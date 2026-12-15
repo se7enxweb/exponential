@@ -33531,6 +33531,6 @@ c98a9aedf31ee9c017a3fee0a89b4553  tests/tests/kernel/private/classes/commands/ex
 f072845b09d0e80aafaa5c0de72f135b  doc/ger-de/bc/6.0/lesereplikat-angemeldete-benutzer.md
 b616093d2b48584de8b73be8a7b52583  tests/tests/lib/ezdb/eZDBSignedInReplicaReadTest.php
 7dabcbb5ce4c8603adb122c3119fce4b  doc/changelogs/6.0/unreleased/php86-compat.md
-b07033927385ec652c83175964bbff9c  doc/eng-us/bc/6.0/php-8.6-support.md
+188f1768c55e60a00edefc1fdfcc9751  doc/eng-us/bc/6.0/php-8.6-support.md
 f98bed890516001870984bd7508d00fc  lib/ezutils/classes/expphpcompat.php
 fd3d5aeec352c5eb9281ed37daf78d2c  tests/tests/lib/ezutils/expPhpCompatTest.php
