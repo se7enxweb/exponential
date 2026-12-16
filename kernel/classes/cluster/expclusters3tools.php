@@ -228,6 +228,9 @@ class expClusterS3Tools
     {
         $ini = eZINI::instance( 'file.ini' );
         $handler = $ini->variable( 'ClusteringSettings', 'FileHandler' );
+        // behind the dispatching handler (caches in a cache store) the stored files are the DFS's
+        if ( strcasecmp( $handler, 'expDispatchClusterFileHandler' ) === 0 && $ini->hasVariable( 'DispatchClusteringSettings', 'StorageHandler' ) )
+            $handler = $ini->variable( 'DispatchClusteringSettings', 'StorageHandler' );
         if ( strcasecmp( $handler, 'eZDFSFileHandler' ) !== 0 )
             throw new RuntimeException( "file.ini [ClusteringSettings] FileHandler is $handler; the metadata is kept by eZDFSFileHandler only." );
         $class = $ini->variable( 'eZDFSClusteringSettings', 'DBBackend' );
