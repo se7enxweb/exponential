@@ -937,7 +937,7 @@ class Copysubtree extends \Exponential\Runnable\ModuleView
             $newParentNodeID = \Exponential\View\Kernel\Content\Copy::selectedNodeID( \eZContentBrowse::result( $Module->currentAction() ) );
             if ( $newParentNodeID === false )
             {
-                return $this->viewResult( isset( $Result ) ? $Result : null, $Module->redirectToView( 'view', array( 'full', $srcNode->attribute( 'parent_node_id' ) ) ) );
+                return $this->viewResult( $Result, $Module->redirectToView( 'view', array( 'full', $srcNode->attribute( 'parent_node_id' ) ) ) );
             }
             if( $chooseVersions or $chooseCreator or $chooseTime )
             {
