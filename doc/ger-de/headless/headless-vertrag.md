@@ -83,7 +83,12 @@ Die Verträge haben keine Inhaltsklassen und gibt es in zwei Größen, beide von
   kleine Plattformen.
 - **extended** (`share/api/exponential-extended.openapi.json`, etwa 1,1 MB): der Kern und jeder weitere
   Funktionsbereich des Kernels (Benachrichtigungen, Benutzer, Cache, Health, Konto, Analysen ...), mit denselben
-  Schemas. Clients für Plattformen, die ihn tragen (TypeScript, Dart, Swift, Kotlin, .NET, Python), generieren daraus.
+  Schemas.
+
+Welcher Client woraus generiert wird: **core** für Amiga, DOS, Win32 C, Haiku, Qt, Vala und C++/WinRT; **extended** für
+TypeScript, Dart, Swift, Kotlin, .NET (und PowerShell), Python (und exponentialcms-cli), PHP, Ruby, Rust und Go. Der
+Generator jedes Clients nimmt `CONTRACT=core` (Standard) oder `CONTRACT=extended`. Ein Dokument je Funktionsbereich ist
+eine mögliche spätere Option für Generatoren, die einzelne Bereiche wählen; es wird noch nicht veröffentlicht.
 
 Die Operationen der Funktionsbereiche sind optional: jede nennt ihren Bereich (`x-exponential-feature-set`), und eine
 Website, die den Bereich nicht eingeschaltet hat (`rest.ini [ApiOperationSettings] EnabledSetList[]`), antwortet 404;
