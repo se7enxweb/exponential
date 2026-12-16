@@ -75,6 +75,13 @@ class Indexcontent extends \Exponential\Runnable\CronjobPart
             {
                 foreach ( $entries as $entry )
                 {
+                    // #16915: a single run (--time-budget) stops between objects; the queue keeps what is left
+                    if ( \eZRunCronjobs::budgetExhausted( 5 ) )
+                    {
+                        $cli->output( 'Time budget used: the rest of the queue is indexed by the next run.' );
+                        \eZRunCronjobs::reportWorkRemains();
+                        break 2;
+                    }
                     $objectID = (int)$entry['param'];
                     $action = $entry['action'];
 

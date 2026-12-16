@@ -3726,6 +3726,12 @@
     ],
     "bin/php/expreadonlycheck.php": [
       "tests/tests/kernel/classes/expWritableDirTest.php"
+    ],
+    "kernel/classes/cron/*": [
+      "tests/tests/kernel/classes/expCronSingleRunTest.php"
+    ],
+    "kernel/classes/ezruncronjobs.php": [
+      "tests/tests/kernel/classes/expCronSingleRunTest.php"
     ]
   },
   "generated": {
