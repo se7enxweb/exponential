@@ -26245,7 +26245,7 @@ b65694da3655c15b9163466f8d814452  kernel/classes/ezcontentclassname.php
 39a0500a696009d0cb46471a8640500a  kernel/classes/ezcontentclassoperations.php
 c363421d42930e0f43208d87f8de7c3a  kernel/classes/ezcontentfunctions.php
 aa1e71691fee63cecbcf9a7a7e583698  kernel/classes/ezcontentlanguage.php
-6bffdcbcd78a8e1db3adb3eedb51ab63  kernel/classes/ezcontentobject.php
+e1b5a430bb122e0862f0be728b7acc70  kernel/classes/ezcontentobject.php
 8d0b64560b90445ae64fdeda995fece9  kernel/classes/ezcontentobjectassignmenthandler.php
 87eb6cd5ef0739b8d4c9a572ad89e078  kernel/classes/ezcontentobjectattribute.php
 5952412606856c73114b64187e87c938  kernel/classes/ezcontentobjectedithandler.php
@@ -26971,7 +26971,7 @@ f0a1b3224bb58f0bb287cc1ac34b5ffb  kernel/classes/user/expusersession.php
 fd1af0ea3aa2fa5ed2c7b032c779dabb  kernel/classes/user/expusersessionreport.php
 f4b2f8e1d863a435cd112aeb68904114  kernel/classes/user/expusersessiontracker.php
 c4e8734634defcebbbf45a17dc92d1e9  kernel/classes/user/expusersettingrepair.php
-22952a7021dba331a6c91fe534376053  kernel/classes/usernotification/expsearchalertnotificationtype.php
+cc0ce9f45515e2c5e9a054c1244e435d  kernel/classes/usernotification/expsearchalertnotificationtype.php
 ff4dd5a60fb9d7eb8ea68c72b9f00b11  kernel/classes/usernotification/expusernotificationpreferences.php
 f17507a4e894ca634ddcb230121b0c46  kernel/classes/vathandlers/ezdefaultvathandler.php
 1f7bd3ec04ba1a43cc0bf7fe19145a62  kernel/classes/viewcount/expviewcountcollector.php
@@ -30211,7 +30211,7 @@ b5be6105b54feb08b90d811fd653f70d  share/translations/ful-SN/translation.ts
 ccf8758ef6ea0b6f639323dd1573c204  share/translations/ger-DE/GUIDE.md
 109960e8e1491b81891da3dcce66c170  share/translations/ger-DE/phrasebook.qph
 f5931abbf601f1654073a3de6f2bbc0d  share/translations/ger-DE/readme.txt
-1f86d40287d91f84540038cb88b1fff3  share/translations/ger-DE/translation.ts
+5a5c813f8aee939a39c62bcf40c1224d  share/translations/ger-DE/translation.ts
 1663811be417a845709468b796268b8e  share/translations/gla-GB/GUIDE.md
 6c290c1ff71c5c7a3eb1814094d4825d  share/translations/gla-GB/translation.ts
 c9c96be6fea59b4e6e70919f636e2de8  share/translations/gle-IE/GUIDE.md
@@ -30851,6 +30851,7 @@ ce237e45c84bc6e21c392934fe4a2192  tests/tests/extension/sevenx_dse/SevenxDseData
 14ed0fd86bd419c3abc2e81c07d0cdc0  tests/tests/extension/sevenx_dse/fixtures/adminneo_runs_to_end.php
 89b118c6d391cbf19c7af686e98794a2  tests/tests/extension/sevenx_dse/fixtures/adminneo_throws_other.php
 9b9e2624830e302e3d2d4a9c14996ffd  tests/tests/extension/syndication/ezSyndicationTest.php
+e6ba77c37253e4e042b3de546c6bf29c  tests/tests/kernel/classes/ContentObjectDeclaredPropertiesTest.php
 ed1dddf79a6686df4ef67e935cbc7bbe  tests/tests/kernel/classes/SettingsToolbarViewTest.php
 1f4224c76e2da45206bd04191d247d87  tests/tests/kernel/classes/SiteAccessDesignAndAdminViewWarningsTest.php
 e3a15cfd7bacc585cbf976016b5ba319  tests/tests/kernel/classes/api/expApiAccessOperationsTest.php
@@ -31896,6 +31897,7 @@ a02fada6c0f8d4cd8e624cf6702adf72  tests/tests/kernel/classes/user/expUserSession
 3242eb3f65d4967f74058c773855efb2  tests/tests/kernel/classes/user/expUserSettingRepairTest.php
 71db98717717a8bafbfbe5a249411024  tests/tests/kernel/classes/user/expWeakPasswordListTest.php
 33240f1b49774968aad5e60e8bb6d47c  tests/tests/kernel/classes/user/expWeakPasswordTestINI.php
+c65868dec3b5a38f62dbe3f23e0b507e  tests/tests/kernel/classes/usernotification/expSearchAlertTextsTest.php
 d2d16a360253bb82ea0e3f050ede9aba  tests/tests/kernel/classes/usernotification/expUserNotificationPreferencesTest.php
 62e818480e3244786150d607db044d26  tests/tests/kernel/classes/velocitylayout/expVelocityConfigLayoutTest.php
 913030b781036f691bd7e4bd55dc0f4c  tests/tests/kernel/classes/velocitylayout/expVelocityConfigTest.php
