@@ -234,6 +234,11 @@
 <p class="a4-empty">{if $suffix|ne( '' )}{'No version matches these filters.'|i18n( 'design/admin/content/history' )} <a href={$base|ezurl}>{'Show all versions'|i18n( 'design/admin/content/history' )}</a>{else}{'This object does not have any versions.'|i18n( 'design/admin/content/history' )}{/if}</p>
 {else}
 <ul class="a4-cards" id="history-list">
+{* The templates of content.ini [HistorySettings] VersionRowTemplates[] (extensions' badges of a version), included in
+   each row's badge list with the row, the object and the versions of the page, so they look the page up at once. *}
+{def $exp_row_templates = cond( ezini_hasvariable( 'HistorySettings', 'VersionRowTemplates', 'content.ini' ), ezini( 'HistorySettings', 'VersionRowTemplates', 'content.ini' ), array() )
+     $exp_row_versions = array()}
+{if $exp_row_templates}{foreach $rows as $exp_row_item}{set $exp_row_versions = $exp_row_versions|append( $exp_row_item.version )}{/foreach}{/if}
 {foreach $rows as $row}
     {def $card_id = concat( 'history-version-', $row.version )
          $actions = $row.actions
@@ -258,6 +263,7 @@
                 <li class="a4-badge {$status_class[$row.status_name]}">{$status_text[$row.status_name]|wash}</li>
                 {if eq( $row.version, $object.current_version )}<li class="a4-badge is-info">{'Current version'|i18n( 'design/admin/content/history' )}</li>{/if}
                 {if eq( $row.creator_id, $user_id )}<li class="a4-badge">{'Yours'|i18n( 'design/admin/content/history' )}</li>{/if}
+                {foreach $exp_row_templates as $exp_row_template}{include uri=concat( 'design:', $exp_row_template ) row=$row object=$object versions=$exp_row_versions}{/foreach}
             </ul>
         </div>
         <div class="a4-actions">
@@ -316,6 +322,7 @@
 </li>
     {undef $card_id $actions $why}
 {/foreach}
+{undef $exp_row_templates $exp_row_versions}
 </ul>
 {/if}
 

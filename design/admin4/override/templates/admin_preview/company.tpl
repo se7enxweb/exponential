@@ -2,7 +2,7 @@
 <div class="content-view-full">
     <div class="class-company">
 
-    <h1>{$node.name|wash} ( {attribute_view_gui attribute=$node.data_map.company_number} )</h1>
+    <h1>{$node.name|wash} ( {attribute_view_gui attribute=$node.data_map.company_number} )</h1>{include uri='design:parts/admin_preview_marks.tpl' attribute=$node.data_map.company_number node=$node}
 
     {if $node.data_map.logo.content}
         <div class="attribute-image">
@@ -12,17 +12,17 @@
 
     <div class="attribute-matrix">
         <h2>{'Contact information'|i18n( 'design/admin/preview/company' )}</h2>
-        {attribute_view_gui attribute=$node.data_map.contact_information}
+        {attribute_view_gui attribute=$node.data_map.contact_information}{include uri='design:parts/admin_preview_marks.tpl' attribute=$node.data_map.contact_information node=$node}
     </div>
 
     <div class="attribute-matrix">
         <h2>{'Address'|i18n( 'design/admin/preview/company' )}</h2>
-        {attribute_view_gui attribute=$node.data_map.company_address}
+        {attribute_view_gui attribute=$node.data_map.company_address}{include uri='design:parts/admin_preview_marks.tpl' attribute=$node.data_map.company_address node=$node}
     </div>
 
     <div class="attribute-long">
         <h2>{'Additional information'|i18n( 'design/admin/preview/company' )}</h2>
-        {attribute_view_gui attribute=$node.data_map.additional_information}
+        {attribute_view_gui attribute=$node.data_map.additional_information}{include uri='design:parts/admin_preview_marks.tpl' attribute=$node.data_map.additional_information node=$node}
     </div>
 
     <div class="attribute-objectrelationlist">
