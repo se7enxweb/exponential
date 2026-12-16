@@ -25852,7 +25852,7 @@ ca22b117445181dbbc99bab874c01079  kernel/classes/api/expapicoreoperations.php
 22228e1ce56ff488e1efaddf3f9db844  kernel/classes/api/expapimediauploads.php
 48a0d547cdc4616074c4fa94a93396c8  kernel/classes/api/expapioperation.php
 3cc150bdb127e4dec02bb625cc090707  kernel/classes/api/expapioperationcall.php
-beb5dc1dc730bf9ab8855115be3ec12f  kernel/classes/api/expapioperationcatalogue.php
+1fedd96b13ea90edb992987b37cbb058  kernel/classes/api/expapioperationcatalogue.php
 b377db5b5ab19edd60b1559cec33b61b  kernel/classes/api/expapioperationeventprovider.php
 92576e73e0b7ae2df0a2b282914b437c  kernel/classes/api/expapioperationgraphqlextension.php
 41700b8aa041a0fd691ee711ed82c2fd  kernel/classes/api/expapioperationprovider.php
@@ -25890,7 +25890,7 @@ d8f42703151241bedc177fbbd0d0ab95  kernel/classes/api/sets/expapiroleoperations.p
 01a570914c4826936ed4c46b856cfcad  kernel/classes/api/sets/expapisearchoperations.php
 d7697901ddd78a8b7332ebcdabbf77fe  kernel/classes/api/sets/expapiseooperations.php
 6a91fd8666b706437e1224a123ab6ccf  kernel/classes/api/sets/expapisiteoperations.php
-010b205a0e88dbce9e0a67b7738242a2  kernel/classes/api/sets/expapitronoperations.php
+4ab2d205a97c5d46a3740f60f510935a  kernel/classes/api/sets/expapitronoperations.php
 818290a60b5bc4eb6f5fea8c852afab7  kernel/classes/api/sets/expapiurlaliasoperations.php
 fabf1c67e52d259ffdee84213dcad7b2  kernel/classes/api/sets/expapiuseroperations.php
 cd0f0376a1647d49dfe8fe8726b5d343  kernel/classes/api/sets/expapiwebhookoperations.php
@@ -31040,7 +31040,7 @@ a05b6c84cfde767e0c4a1f081b3d5ebc  tests/tests/kernel/classes/codetemplate/eZCode
 29315ce2e4e62ac798735f24eccebc02  tests/tests/kernel/classes/collaboration/CollaborationSampleDataTest.php
 590e19ef82e8c8fafa78cf045782eec6  tests/tests/kernel/classes/collaboration/expCollaborationInboxApproverTest.php
 d3b9ec71b788d13e6b73176ace6eb914  tests/tests/kernel/classes/commands/expVelocityHelpTextTest.php
-d7991a0a54eb524d1eae433a914a99dc  tests/tests/kernel/classes/contentapi/expContentApiCoreOperationsTest.php
+fb29cf5e0df9a04389b81654ad2860b5  tests/tests/kernel/classes/contentapi/expContentApiCoreOperationsTest.php
 6108b6a534903824d034cc02ae20fb76  tests/tests/kernel/classes/contentapi/expContentApiGeneratorFriendlyTest.php
 2ed3ac00e1ef501e790f91a52769f9af  tests/tests/kernel/classes/contentapi/expContentApiResolveParameterTest.php
 6df69a890cdf8bcfeb7e16cef58898dd  tests/tests/kernel/classes/contentapi/expContentApiRetiredFieldsTest.php
@@ -33432,7 +33432,7 @@ a55c3bc8c5ea5bf3f6e33f5e38f6517c  doc/eng-us/headless/astro-react-in-10-minutes.
 a43a7e0befd012a59aa5727b698941ed  kernel/classes/contentapi/expcontentapi.php
 cb9f1dbc932b3efe9bfe66b9344ed8b3  kernel/classes/contentapi/expcontentapicontext.php
 7eab6242472e13aa12118684a07159bb  kernel/classes/contentapi/expcontentapifieldmapper.php
-6495c50444e0771d19c36924f5666379  kernel/classes/contentapi/expcontentapiopenapi.php
+e65f685503d7d6f258211bbdc0f11640  kernel/classes/contentapi/expcontentapiopenapi.php
 b2eba2340bc3c0ac1e0b101c94b19987  kernel/classes/contentapi/expcontentapiserializer.php
 ba52e9504d5927d72ac6e70caf846c4a  kernel/classes/contentapi/rest/expcontentapirestcontroller.php
 b6901fbd41496a62165d1faaede6cf93  kernel/classes/contentapi/rest/expcontentapirestprovider.php
