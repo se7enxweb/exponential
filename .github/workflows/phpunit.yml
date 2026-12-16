@@ -657,11 +657,16 @@ jobs:
       - name: Install Microsoft ODBC Driver 18
         run: |
           if ! ls /opt/microsoft/msodbcsql18/lib64/libmsodbcsql-18.*.so.* >/dev/null 2>&1; then
-            # the runner image may already list Microsoft's repository (a second entry with another key breaks apt)
-            if ! grep -rqs packages.microsoft.com /etc/apt/sources.list /etc/apt/sources.list.d/; then
-              curl -fsSL https://packages.microsoft.com/keys/microsoft.asc | sudo gpg --batch --yes --dearmor -o /usr/share/keyrings/microsoft-prod.gpg
-              echo "deb [arch=amd64 signed-by=/usr/share/keyrings/microsoft-prod.gpg] https://packages.microsoft.com/ubuntu/$(lsb_release -rs)/prod $(lsb_release -cs) main" | sudo tee /etc/apt/sources.list.d/mssql-release.list
-            fi
+            # Microsoft's documented setup: packages-microsoft-prod.deb installs the
+            # current signing key and the source list together. Lists the runner
+            # image carries for packages.microsoft.com may point at a key Microsoft
+            # no longer signs with ("no longer signed", 403), so they are replaced.
+            for f in $(grep -rls packages.microsoft.com /etc/apt/sources.list.d/ || true); do
+              sudo mv "$f" "$f.disabled"
+            done
+            curl -fsSL --retry 3 -o "$RUNNER_TEMP/packages-microsoft-prod.deb" \
+              "https://packages.microsoft.com/config/ubuntu/$(lsb_release -rs)/packages-microsoft-prod.deb"
+            sudo dpkg -i "$RUNNER_TEMP/packages-microsoft-prod.deb"
             sudo apt-get -o Acquire::Retries=3 update
             sudo ACCEPT_EULA=Y apt-get -o Acquire::Retries=3 install -y msodbcsql18 unixodbc-dev
           fi
@@ -1267,12 +1272,16 @@ jobs:
 
       - name: Install the ODBC drivers and MDBTools
         run: |
-          if ! ls /opt/microsoft/msodbcsql18/lib64/libmsodbcsql-18.*.so.* >/dev/null 2>&1; then
-            if ! grep -rqs packages.microsoft.com /etc/apt/sources.list /etc/apt/sources.list.d/; then
-              curl -fsSL https://packages.microsoft.com/keys/microsoft.asc | sudo gpg --batch --yes --dearmor -o /usr/share/keyrings/microsoft-prod.gpg
-              echo "deb [arch=amd64 signed-by=/usr/share/keyrings/microsoft-prod.gpg] https://packages.microsoft.com/ubuntu/$(lsb_release -rs)/prod $(lsb_release -cs) main" | sudo tee /etc/apt/sources.list.d/mssql-release.list
-            fi
-          fi
+          # Microsoft's documented setup: packages-microsoft-prod.deb installs the
+          # current signing key and the source list together. Lists the runner
+          # image carries for packages.microsoft.com may point at a key Microsoft
+          # no longer signs with ("no longer signed", 403), so they are replaced.
+          for f in $(grep -rls packages.microsoft.com /etc/apt/sources.list.d/ || true); do
+            sudo mv "$f" "$f.disabled"
+          done
+          curl -fsSL --retry 3 -o "$RUNNER_TEMP/packages-microsoft-prod.deb" \
+            "https://packages.microsoft.com/config/ubuntu/$(lsb_release -rs)/packages-microsoft-prod.deb"
+          sudo dpkg -i "$RUNNER_TEMP/packages-microsoft-prod.deb"
           sudo apt-get -o Acquire::Retries=3 update
           sudo ACCEPT_EULA=Y apt-get -o Acquire::Retries=3 install -y msodbcsql18 unixodbc unixodbc-dev odbcinst \
             odbc-postgresql odbc-mariadb libsqliteodbc mdbtools odbc-mdbtools
