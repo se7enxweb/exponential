@@ -1,0 +1,138 @@
+# Verschlüsselung: gespeicherte Inhalte schützen
+
+Diese Anleitung ist für Administratoren und Entwickler von Exponential 6.0.15+. Sie zeigt, wie die Werte eines
+Klassenattributs verschlüsselt gespeichert werden, wer sie sieht, was Suche, Sortierung und die Caches mit ihnen tun
+und wie die Schlüssel aufbewahrt werden. Das Verschlüsselungssystem des Kernels heißt **expEncryption**; es arbeitet
+mit Treibern, sodass ein gespeichertes Format mehreren Verschlüsselungssystemen dient. Der erste Treiber des Kernels
+ist libsodium (XChaCha20-Poly1305, X25519 Sealed Boxes, Ed25519).
+
+[Anleitungen](../README.md) · Siehe auch: [Geheimnisspeicher](../../funktionen/6.0/geheimnisspeicher.md)
+
+## Was Sie am Ende haben
+
+- Ein Attribut (zum Beispiel die E-Mail-Adresse eines Kontaktformulars oder eine Notiz zu einer Patientenakte), dessen
+  Werte als Umschläge in der Datenbank stehen, lesbar nur für Benutzer mit der Richtlinie `encryption/decrypt`.
+- Den Site-Schlüssel, seinen geheimen Teil im Geheimnisspeicher, und den Schlüssel des Speichers gesichert.
+- `./console exp:encryption:selftest` besteht auf jedem Knoten.
+
+## Bevor Sie beginnen
+
+1. Führen Sie das Upgrade aus, damit die Tabellen existieren: `./console exp:upgrade --apply` (Schritt
+   `6.0.15-encryption-tables`: `exp_encryption_key`, `exp_encryption_setting`, `exp_encryption_audit`; auch
+   `exp_secret` des Geheimnisspeichers).
+2. Prüfen Sie das System: `./console exp:encryption:status` und `./console exp:encryption:selftest`.
+3. **Sichern Sie den Schlüssel des Geheimnisspeichers** (`EXP_SECRET_KEY` oder `var/secrets/exp_secret.key`) zusammen
+   mit der Datenbank. Jeder verschlüsselte Wert hängt von ihm ab: eine Datenbanksicherung ohne ihn entschlüsselt
+   nichts, und genau das ist der Zweck. In einem Cluster ist der Schlüssel auf jedem Knoten derselbe, wie jedes andere
+   Geheimnis.
+
+## Verschlüsselung für ein Attribut einschalten
+
+1. Einstellungen > Klassen, die Klasse bearbeiten, das Attribut suchen (Textzeile, Textblock, E-Mail, ISBN oder
+   XML-Block).
+2. **Verschlüsseln** ankreuzen. Wählen Sie, was der Suchindex erhält:
+   - **Nicht indiziert** (Standard): nichts.
+   - **Nur exakte Treffer**: ein schlüsselabhängiger Hash des Werts (ein Blind-Index); eine Suche nach genau diesem Wert
+     findet ihn, sonst nichts.
+   - **Klartext**: den Wert selbst. Der Suchindex enthält ihn dann unverschlüsselt; wählen Sie das nur, wenn der Index
+     so gut geschützt ist wie die Datenbank.
+3. Die Klasse speichern. Neue und geänderte Werte werden ab jetzt verschlüsselt.
+4. Die vorhandenen Werte verschlüsseln, jede Version, jeden Entwurf und jede Übersetzung:
+
+   ```bash
+   ./console exp:encryption:reencrypt --class-attribute=<id>            # zählt, was sich ändern würde
+   ./console exp:encryption:reencrypt --class-attribute=<id> --apply    # schreibt sie in Paketen neu, leert ihre Caches
+   ```
+
+   Der Befehl kann jederzeit erneut laufen: Werte, die schon stimmen, bleiben unberührt. Nach dem Ausschalten von
+   Verschlüsseln entschlüsselt derselbe Befehl die gespeicherten Werte wieder.
+
+Die erste Verschlüsselung ohne Schlüssel erzeugt den **Site-Schlüssel** (sodium) und legt seinen geheimen Teil in den
+Geheimnisspeicher; `exp:encryption:status` zeigt dann einen Hinweis, den Schlüssel des Speichers zu sichern.
+
+## Wer was sieht
+
+| Wer | Sieht |
+|---|---|
+| Ein Benutzer mit `encryption/decrypt` (begrenzt nach Klasse, Bereich oder Teilbaum, wie `content/read`) | den Wert |
+| Jeder andere Benutzer | einen leeren Wert; Bearbeiten ohne neuen Wert behält den gespeicherten |
+| Suchindex, Sortierung, Objektname und URL-Alias | nichts (oder den Blind-Index) |
+| Die Kommandozeile (`exp:encryption:decrypt`, die Neuverschlüsselung) | den Wert; sie läuft auf dem Server, der die Schlüssel hat |
+
+Administrator hat in einer neuen Installation die vier Richtlinien (`encryption/decrypt`, `encryption/manage`,
+`encryption/userkeys`, `encryption/audit`). Geben Sie `encryption/decrypt` den Rollen, die die Werte brauchen.
+
+## Caches
+
+Eine Seite, die einen entschlüsselten Wert zeigt, wird standardmäßig von keinem Cache gehalten
+(`encryption.ini [EncryptionSettings] CacheMode=never`): kein View-Cache, `Cache-Control: private, no-store`, und der
+rollenbasierte HTTP-Cache, der Antwort-Cache von Velocity, LiteSpeed und Varnish lassen sie aus. `private` erlaubt dem
+Browser, sie zu behalten; `normal` behandelt sie wie jede Seite. Setzen Sie ein verschlüsseltes Attribut nicht in einen
+`{cache-block}` einer Vorlage: ein Cache-Block wird so gespeichert, wie er gerendert wurde.
+
+## Das gespeicherte Format
+
+Ein Wert wird als Text gespeichert, der sagt, wie er entstand:
+
+```
+$expenc$1$sodium$xchacha20poly1305$sodium-3f2a9c41d0b7e655$cca:123$$<payload>
+```
+
+Version, Treiber, Algorithmus, Schlüssel, Kontext (hier Klassenattribut 123) und Flags sind in die Verschlüsselung
+eingebunden: ein in ein anderes Attribut kopierter Wert oder ein geänderter Kopf lässt sich nicht entschlüsseln. Jeder
+Knoten, der den Schlüssel hat, liest ihn, gleich welcher Treiber ihn schrieb.
+
+## Die Kommandozeile
+
+```bash
+./console exp:encryption:status                          # Treiber, Schlüssel, Tabellen, verschlüsselte Attribute
+./console exp:encryption:selftest                        # Durchläufe, Manipulationsprüfungen, Tempo (Exit 1 bei Fehler)
+./console exp:encryption:keys:list
+./console exp:encryption:keys:generate --kind=box --label="Formularschlüssel"   # ein Schlüsselpaar
+echo -n 'Text' | ./console exp:encryption:encrypt --context=note    # ein Umschlag auf stdout
+./console exp:encryption:decrypt --context=note < umschlag.txt      # der Text auf stdout
+```
+
+Klartext geht nie durch eine Datei: encrypt und decrypt lesen stdin und schreiben stdout. `--format=json` für Maschinen.
+
+## Das Protokoll
+
+Jeder erzeugte Schlüssel, jede Änderung der Einstellungen, jede Neuverschlüsselung, jede verweigerte oder
+fehlgeschlagene Entschlüsselung und eine Zusammenfassung der Entschlüsselungen jeder Anfrage werden in
+`var/log/encryption.log` und in die Tabelle `exp_encryption_audit` geschrieben. Keines von beiden enthält je einen Wert,
+einen Schlüssel oder einen Umschlag.
+
+## Für Entwickler: ein Datentyp oder eine Erweiterung
+
+Die Basisklasse `eZDataType` hat die Haken; ein Datentyp, der einen einfachen String in `data_text` speichert, braucht
+keinen Code, er muss nur in `encryption.ini [ContentSettings] StringBackedDatatypes[]` stehen. Ein Datentyp, der seinen
+Wert anderswo speichert, überschreibt sie, wie `toString()`/`fromString()`:
+
+```php
+function isEncryptionSupported();                                        // bietet das Kästchen Verschlüsseln an
+function encryptedStorageFields( $contentObjectAttribute );              // standardmäßig array( 'data_text' )
+function encryptStoredString( $contentObjectAttribute, $field, $plain ); // der zu speichernde Umschlag
+function decryptStoredString( $contentObjectAttribute, $field, $stored );// der Wert oder null
+function encryptionSortKey( $contentObjectAttribute, $plain );           // '' oder der Blind-Index
+```
+
+Jeder Code kann den Dienst direkt verwenden:
+
+```php
+$e = expEncryption::instance();
+$stored = $e->encrypt( $text, array( 'context' => 'myext:invoice' ) );
+$text = $e->decrypt( $stored, array( 'context' => 'myext:invoice' ) );    // null: anderer Kontext, Schlüssel oder geänderter Text
+$signature = $e->sign( $data );  $e->verify( $data, $signature );
+$token = $e->blindIndex( $value, 'myext:invoice' );
+```
+
+Eine Erweiterung fügt ihren eigenen Treiber (eine Klasse, die `expEncryptionDriver` implementiert) in ihrer
+`encryption.ini.append.php` hinzu: `DriverList[]=mydriver` und `DriverClass[mydriver]=myDriverClass`. Ein
+persistentes Objekt, dessen gespeicherte Werte von den Arbeitswerten abweichen, implementiert
+`expPersistentStoreHooks`; `eZPersistentObject::storeObject()` ruft es um jedes Schreiben herum auf.
+
+## Einstellungen
+
+`settings/encryption.ini`: `[EncryptionSettings]` (Enabled, DefaultDriver, DecryptMode, CacheMode,
+AutoCreateSiteKey), `[DriverSettings]`, `[KeySettings]` (KeyringDirectory, RecoveryKey), `[ContentSettings]`
+(StringBackedDatatypes, DefaultSearchMode), `[SearchSettings]`, `[AuditSettings]`, `[PerformanceSettings]`.

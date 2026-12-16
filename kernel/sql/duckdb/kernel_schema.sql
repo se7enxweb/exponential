@@ -2888,3 +2888,74 @@ CREATE TABLE IF NOT EXISTS exp_urlmap_batch_item (
 );
 CREATE INDEX exp_urlmap_batch_item_batch ON exp_urlmap_batch_item ( batch_id, seq );
 
+
+CREATE SEQUENCE IF NOT EXISTS exp_encryption_key_id_seq
+  START 1
+  INCREMENT 1
+  MAXVALUE 9223372036854775807
+  MINVALUE 1;
+CREATE TABLE IF NOT EXISTS exp_encryption_key (
+  algorithm character varying(48) DEFAULT ''::character varying NOT NULL,
+  created integer DEFAULT 0 NOT NULL,
+  creator_id integer DEFAULT 0 NOT NULL,
+  driver character varying(32) DEFAULT ''::character varying NOT NULL,
+  fingerprint character varying(128) DEFAULT ''::character varying NOT NULL,
+  id integer DEFAULT nextval('exp_encryption_key_id_seq'::text) NOT NULL,
+  key_id character varying(64) DEFAULT ''::character varying NOT NULL,
+  kind character varying(16) DEFAULT ''::character varying NOT NULL,
+  label character varying(255) DEFAULT ''::character varying NOT NULL,
+  modified integer DEFAULT 0 NOT NULL,
+  "owner" character varying(64) DEFAULT 'site'::character varying NOT NULL,
+  public_key text,
+  secret_name character varying(128) DEFAULT ''::character varying NOT NULL,
+  status character varying(16) DEFAULT 'active'::character varying NOT NULL,
+  PRIMARY KEY ( id )
+);
+CREATE UNIQUE INDEX exp_encryption_key_key_id ON exp_encryption_key ( key_id );
+
+CREATE INDEX exp_encryption_key_owner ON exp_encryption_key ( "owner", status );
+
+
+CREATE SEQUENCE IF NOT EXISTS exp_encryption_setting_id_seq
+  START 1
+  INCREMENT 1
+  MAXVALUE 9223372036854775807
+  MINVALUE 1;
+CREATE TABLE IF NOT EXISTS exp_encryption_setting (
+  id integer DEFAULT nextval('exp_encryption_setting_id_seq'::text) NOT NULL,
+  modified integer DEFAULT 0 NOT NULL,
+  modifier_id integer DEFAULT 0 NOT NULL,
+  ref_id integer DEFAULT 0 NOT NULL,
+  scope character varying(32) DEFAULT ''::character varying NOT NULL,
+  settings text,
+  "version" integer DEFAULT 0 NOT NULL,
+  PRIMARY KEY ( id )
+);
+CREATE UNIQUE INDEX exp_encryption_setting_ref ON exp_encryption_setting ( scope, ref_id, "version" );
+
+
+CREATE SEQUENCE IF NOT EXISTS exp_encryption_audit_id_seq
+  START 1
+  INCREMENT 1
+  MAXVALUE 9223372036854775807
+  MINVALUE 1;
+CREATE TABLE IF NOT EXISTS exp_encryption_audit (
+  context character varying(64) DEFAULT ''::character varying NOT NULL,
+  created integer DEFAULT 0 NOT NULL,
+  details text,
+  driver character varying(32) DEFAULT ''::character varying NOT NULL,
+  id integer DEFAULT nextval('exp_encryption_audit_id_seq'::text) NOT NULL,
+  ip_hash character varying(64) DEFAULT ''::character varying NOT NULL,
+  item_count integer DEFAULT 0 NOT NULL,
+  key_id character varying(64) DEFAULT ''::character varying NOT NULL,
+  object_id integer DEFAULT 0 NOT NULL,
+  operation character varying(32) DEFAULT ''::character varying NOT NULL,
+  result character varying(16) DEFAULT ''::character varying NOT NULL,
+  siteaccess character varying(64) DEFAULT ''::character varying NOT NULL,
+  user_id integer DEFAULT 0 NOT NULL,
+  PRIMARY KEY ( id )
+);
+CREATE INDEX exp_encryption_audit_created ON exp_encryption_audit ( created );
+
+CREATE INDEX exp_encryption_audit_op ON exp_encryption_audit ( operation, created );
+

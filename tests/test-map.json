@@ -3054,7 +3054,8 @@
     ],
     "kernel/classes/ezpersistentobject.php": [
       "tests/tests/kernel/classes/eZPersistentObjectMongoConditionTest.php",
-      "tests/tests/kernel/classes/eZPersistentObjectShortNameTest.php"
+      "tests/tests/kernel/classes/eZPersistentObjectShortNameTest.php",
+      "tests/tests/kernel/classes/encryption/expEncryptionContentSqliteTest.php"
     ],
     "kernel/classes/migration/expmigrationeditor.php": [
       "tests/tests/kernel/classes/migration/expMigrationEditorTest.php"
@@ -3735,6 +3736,40 @@
     ],
     "lib/ezutils/classes/ezini.php": [
       "tests/tests/lib/ezutils/eZINIEnvironmentSettingsTest.php"
+    ],
+    "kernel/classes/encryption/*": [
+      "tests/tests/kernel/classes/encryption/expEncryptionCoreTest.php",
+      "tests/tests/kernel/classes/encryption/expEncryptionContentSqliteTest.php",
+      "tests/tests/kernel/classes/encryption/expEncryptionTablesTest.php"
+    ],
+    "kernel/classes/exppersistentstorehooks.php": [
+      "tests/tests/kernel/classes/encryption/expEncryptionContentSqliteTest.php"
+    ],
+    "kernel/private/classes/commands/expencryption.php": [
+      "tests/tests/kernel/classes/encryption/expEncryptionTablesTest.php"
+    ],
+    "bin/php/expencryption.php": [
+      "tests/tests/kernel/classes/encryption/expEncryptionTablesTest.php"
+    ],
+    "kernel/encryption/*": [
+      "tests/tests/kernel/classes/encryption/expEncryptionTablesTest.php"
+    ],
+    "settings/encryption.ini": [
+      "tests/tests/kernel/classes/encryption/expEncryptionCoreTest.php",
+      "tests/tests/kernel/classes/encryption/expEncryptionContentSqliteTest.php",
+      "tests/tests/kernel/classes/encryption/expEncryptionTablesTest.php"
+    ],
+    "kernel/classes/upgrade/steps/expupgradestepencryptiontables.php": [
+      "tests/tests/kernel/classes/encryption/expEncryptionTablesTest.php"
+    ],
+    "kernel/classes/ezcontentobjectattribute.php": [
+      "tests/tests/kernel/classes/encryption/expEncryptionContentSqliteTest.php"
+    ],
+    "kernel/classes/ezdatatype.php": [
+      "tests/tests/kernel/classes/encryption/expEncryptionContentSqliteTest.php"
+    ],
+    "kernel/classes/ezcontentclassattribute.php": [
+      "tests/tests/kernel/classes/encryption/expEncryptionContentSqliteTest.php"
     ]
   },
   "generated": {

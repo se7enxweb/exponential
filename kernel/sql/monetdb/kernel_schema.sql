@@ -2419,3 +2419,60 @@ CREATE TABLE IF NOT EXISTS exp_urlmap_batch_item (
 );
 CREATE INDEX exp_urlmap_batch_item_batch ON exp_urlmap_batch_item ( batch_id, seq );
 
+
+CREATE SEQUENCE exp_encryption_key_id_seq AS INTEGER START WITH 1;
+CREATE TABLE IF NOT EXISTS exp_encryption_key (
+  algorithm character varying(48) DEFAULT '' NOT NULL,
+  created integer DEFAULT 0 NOT NULL,
+  creator_id integer DEFAULT 0 NOT NULL,
+  driver character varying(32) DEFAULT '' NOT NULL,
+  fingerprint character varying(128) DEFAULT '' NOT NULL,
+  id integer DEFAULT NEXT VALUE FOR exp_encryption_key_id_seq NOT NULL,
+  key_id character varying(64) DEFAULT '' NOT NULL,
+  kind character varying(16) DEFAULT '' NOT NULL,
+  label character varying(255) DEFAULT '' NOT NULL,
+  modified integer DEFAULT 0 NOT NULL,
+  "owner" character varying(64) DEFAULT 'site' NOT NULL,
+  public_key text,
+  secret_name character varying(128) DEFAULT '' NOT NULL,
+  status character varying(16) DEFAULT 'active' NOT NULL,
+  PRIMARY KEY ( id ),
+  CONSTRAINT exp_encryption_key_key_id UNIQUE ( key_id )
+);
+CREATE INDEX exp_encryption_key_owner ON exp_encryption_key ( "owner", status );
+
+
+CREATE SEQUENCE exp_encryption_setting_id_seq AS INTEGER START WITH 1;
+CREATE TABLE IF NOT EXISTS exp_encryption_setting (
+  id integer DEFAULT NEXT VALUE FOR exp_encryption_setting_id_seq NOT NULL,
+  modified integer DEFAULT 0 NOT NULL,
+  modifier_id integer DEFAULT 0 NOT NULL,
+  ref_id integer DEFAULT 0 NOT NULL,
+  scope character varying(32) DEFAULT '' NOT NULL,
+  settings text,
+  "version" integer DEFAULT 0 NOT NULL,
+  PRIMARY KEY ( id ),
+  CONSTRAINT exp_encryption_setting_ref UNIQUE ( scope, ref_id, "version" )
+);
+
+CREATE SEQUENCE exp_encryption_audit_id_seq AS INTEGER START WITH 1;
+CREATE TABLE IF NOT EXISTS exp_encryption_audit (
+  context character varying(64) DEFAULT '' NOT NULL,
+  created integer DEFAULT 0 NOT NULL,
+  "details" text,
+  driver character varying(32) DEFAULT '' NOT NULL,
+  id integer DEFAULT NEXT VALUE FOR exp_encryption_audit_id_seq NOT NULL,
+  ip_hash character varying(64) DEFAULT '' NOT NULL,
+  item_count integer DEFAULT 0 NOT NULL,
+  key_id character varying(64) DEFAULT '' NOT NULL,
+  object_id integer DEFAULT 0 NOT NULL,
+  operation character varying(32) DEFAULT '' NOT NULL,
+  result character varying(16) DEFAULT '' NOT NULL,
+  siteaccess character varying(64) DEFAULT '' NOT NULL,
+  user_id integer DEFAULT 0 NOT NULL,
+  PRIMARY KEY ( id )
+);
+CREATE INDEX exp_encryption_audit_created ON exp_encryption_audit ( created );
+
+CREATE INDEX exp_encryption_audit_op ON exp_encryption_audit ( operation, created );
+

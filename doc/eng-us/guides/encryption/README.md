@@ -1,0 +1,132 @@
+# Encryption: protecting stored content
+
+This guide is for administrators and developers of Exponential 6.0.15+. It shows how to store the values of a class
+attribute encrypted, who sees them, what search, sorting and the caches do with them, and how the keys are kept. The
+kernel's encryption system is called **expEncryption**; it is driver-based, so one stored format serves several
+encryption systems. The kernel's first driver is libsodium (XChaCha20-Poly1305, X25519 sealed boxes, Ed25519).
+
+[Guides](../README.md) · Related: [Secret store](../../features/6.0/secret-store.md), [Caches](../caches.md)
+
+## What you'll have at the end
+
+- An attribute (for example the e-mail address of a contact form, or a note on a patient record) whose values are
+  stored as envelopes in the database, readable only by users with the policy `encryption/decrypt`.
+- The site key made, its secret part in the secret store, and the store's key backed up.
+- `./console exp:encryption:selftest` passing on every node.
+
+## Before you start
+
+1. Run the upgrade so the tables exist: `./console exp:upgrade --apply` (step `6.0.15-encryption-tables`:
+   `exp_encryption_key`, `exp_encryption_setting`, `exp_encryption_audit`; the secret store's `exp_secret` too).
+2. Check the system: `./console exp:encryption:status` and `./console exp:encryption:selftest`.
+3. **Back up the secret store's key** (`EXP_SECRET_KEY` or `var/secrets/exp_secret.key`) together with the database.
+   Every encrypted value depends on it: a database backup without it can decrypt nothing, and that is the point.
+   On a cluster the key is the same on every node, like every other secret.
+
+## Turning encryption on for an attribute
+
+1. Setup > Classes, edit the class, find the attribute (a text line, text block, e-mail, ISBN or XML block).
+2. Check **Encrypt**. Choose what the search index gets:
+   - **Not indexed** (default): nothing.
+   - **Exact match only**: a keyed hash of the value (a blind index); a search for the exact value finds it, nothing
+     else does.
+   - **Plain text**: the value itself. The search index then holds the value unencrypted; choose this only when the
+     index is protected as well as the database.
+3. Store the class. New and changed values are encrypted from now on.
+4. Encrypt the values that exist already, every version, draft and translation:
+
+   ```bash
+   ./console exp:encryption:reencrypt --class-attribute=<id>            # counts what would change
+   ./console exp:encryption:reencrypt --class-attribute=<id> --apply    # rewrites them in batches, clears their caches
+   ```
+
+   Run it again at any time: values already right are left alone. After turning Encrypt off, the same command
+   decrypts the stored values back.
+
+The first encryption without a key makes the **site key** (sodium) and puts its secret part in the secret store;
+`exp:encryption:status` then shows a notice to back up the store's key.
+
+## Who sees what
+
+| Who | Sees |
+|---|---|
+| A user with `encryption/decrypt` (limited by Class, Section or Subtree, like `content/read`) | the value |
+| Any other user | an empty value; editing without typing a new value keeps the stored one |
+| The search index, sorting, the object name and URL alias | nothing (or the blind index) |
+| The command line (`exp:encryption:decrypt`, the re-encryption) | the value; it runs on the server, which holds the keys |
+
+Administrator has the four policies (`encryption/decrypt`, `encryption/manage`, `encryption/userkeys`,
+`encryption/audit`) in a new installation. Give `encryption/decrypt` to the roles that need the values.
+
+## Caches
+
+A page that shows a decrypted value is kept by no cache by default (`encryption.ini [EncryptionSettings]
+CacheMode=never`): no view cache, `Cache-Control: private, no-store`, and the role-aware HTTP cache, Velocity's
+response cache, LiteSpeed and Varnish skip it. `private` lets the browser keep it; `normal` treats it as any page.
+Do not wrap an encrypted attribute in a template `{cache-block}`: a cache block is stored as rendered.
+
+## The stored format
+
+A value is stored as text that says how it was made:
+
+```
+$expenc$1$sodium$xchacha20poly1305$sodium-3f2a9c41d0b7e655$cca:123$$<payload>
+```
+
+Version, driver, algorithm, key, context (here class attribute 123) and flags are bound into the encryption: a value
+copied into another attribute, or a changed header, does not decrypt. Any node that holds the key reads it, whatever
+driver wrote it.
+
+## The command line
+
+```bash
+./console exp:encryption:status                          # drivers, keys, tables, encrypted attributes
+./console exp:encryption:selftest                        # round trips, tamper checks, speed (exit 1 on a failure)
+./console exp:encryption:keys:list
+./console exp:encryption:keys:generate --kind=box --label="Form key"   # a key pair: encrypt to its public part
+echo -n 'text' | ./console exp:encryption:encrypt --context=note    # an envelope on stdout
+./console exp:encryption:decrypt --context=note < envelope.txt      # the text on stdout
+```
+
+Plain text never goes through a file: encrypt and decrypt read stdin and write stdout. `--format=json` for machines.
+
+## The audit
+
+Every key made, every settings change, every re-encryption, every refused or failed decryption, and a summary of the
+decryptions of each request are written to `var/log/encryption.log` and to the table `exp_encryption_audit`. Neither
+ever holds a value, a key or an envelope.
+
+## For developers: a datatype or extension
+
+The base class `eZDataType` has the hooks; a datatype that keeps a plain string in `data_text` needs no code, it only
+has to be listed in `encryption.ini [ContentSettings] StringBackedDatatypes[]`. A datatype that keeps its value
+elsewhere overrides them, like `toString()`/`fromString()`:
+
+```php
+function isEncryptionSupported();                                        // offers the Encrypt checkbox
+function encryptedStorageFields( $contentObjectAttribute );              // array( 'data_text' ) by default
+function encryptStoredString( $contentObjectAttribute, $field, $plain ); // the envelope to store
+function decryptStoredString( $contentObjectAttribute, $field, $stored );// the value, or null
+function encryptionSortKey( $contentObjectAttribute, $plain );           // '' or the blind index
+```
+
+Any code can use the service directly:
+
+```php
+$e = expEncryption::instance();
+$stored = $e->encrypt( $text, array( 'context' => 'myext:invoice' ) );
+$text = $e->decrypt( $stored, array( 'context' => 'myext:invoice' ) );    // null: another context, key or a changed text
+$signature = $e->sign( $data );  $e->verify( $data, $signature );
+$token = $e->blindIndex( $value, 'myext:invoice' );
+```
+
+An extension adds its own driver (a class implementing `expEncryptionDriver`) in its `encryption.ini.append.php`:
+`DriverList[]=mydriver` and `DriverClass[mydriver]=myDriverClass`. A persistent object whose stored values differ
+from its working ones implements `expPersistentStoreHooks`; `eZPersistentObject::storeObject()` calls it around
+every write.
+
+## Settings
+
+`settings/encryption.ini`: `[EncryptionSettings]` (Enabled, DefaultDriver, DecryptMode, CacheMode,
+AutoCreateSiteKey), `[DriverSettings]`, `[KeySettings]` (KeyringDirectory, RecoveryKey), `[ContentSettings]`
+(StringBackedDatatypes, DefaultSearchMode), `[SearchSettings]`, `[AuditSettings]`, `[PerformanceSettings]`.
