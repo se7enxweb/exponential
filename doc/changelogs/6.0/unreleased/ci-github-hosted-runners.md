@@ -8,3 +8,6 @@
 - Updated: a pull request runs the DB-less PHPUnit shards on PHP 8.1 and 8.6 only, and the database suites once per
   engine (MySQL and MongoDB on PHP 8.3, PostgreSQL 18 on PHP 8.6). Pushes to `main` and `integration/**`, tags, the
   nightly schedule and manual runs keep the full matrix.
+- Updated: the Windows workflow follows the same rule: a pull request runs Windows Server 2025 on PHP 8.1 and 8.5 and
+  one leg of the ODBC and upgrade jobs; a push to `main` now runs every leg (it ran one before, and a pull request
+  every one).
