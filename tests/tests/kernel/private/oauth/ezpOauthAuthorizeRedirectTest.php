@@ -77,9 +77,9 @@ class ezpOauthAuthorizeRedirectTest extends PHPUnit\Framework\TestCase
                            $this->authorize( array( 'redirect_uri' => self::ENDPOINT, 'client_id' => 'known-client', 'response_type' => 'code' ) ) );
     }
 
-    private static function validRequest()
+    private static function validRequest( $responseType = 'code' )
     {
-        return array( 'redirect_uri' => self::ENDPOINT, 'client_id' => 'known-client', 'response_type' => 'code' );
+        return array( 'redirect_uri' => self::ENDPOINT, 'client_id' => 'known-client', 'response_type' => $responseType );
     }
 
     public static function deniedAccessProvider()
@@ -211,6 +211,47 @@ class ezpOauthAuthorizeRedirectTest extends PHPUnit\Framework\TestCase
                            $this->authorize( $request, array(), array( 'ini' => array( 'RequirePkceForPublicClients' => 'disabled' ) ) ) );
         // a confidential client is not affected by default
         $this->assertSame( array( 'reached' => 'login' ), $this->authorize( self::validRequest() ) );
+    }
+
+    public function testAPublicClientUsesS256OnlyEvenWhenPlainIsAllowed()
+    {
+        $request = array( 'redirect_uri' => self::ENDPOINT, 'client_id' => 'public-client', 'response_type' => 'code',
+                          'code_challenge' => self::VERIFIER, 'code_challenge_method' => 'plain' );
+        $this->assertSame( self::ENDPOINT . '?error=invalid_request&error_description=' . urlencode( 'code_challenge_method plain is not allowed, use S256' ),
+                           $this->authorize( $request, array(), array( 'ini' => array( 'AllowPlainPkce' => 'enabled' ) ) )['location'] );
+    }
+
+    public function testAPublicClientGetsNoImplicitToken()
+    {
+        $request = array( 'redirect_uri' => self::ENDPOINT, 'client_id' => 'public-client', 'response_type' => 'token', 'state' => 's9' );
+        $result = $this->authorize( $request, array(), self::signedIn() );
+        $this->assertSame( self::ENDPOINT . '?error=unsupported_response_type&error_description=' . urlencode( 'Use response_type=code with PKCE' ) . '&state=s9',
+                           $result['location'] );
+        $this->assertArrayNotHasKey( 'saved', $result, 'no token was issued' );
+        // a confidential client keeps the implicit grant unless it is switched off
+        $this->assertSame( 'ezpRestToken', $this->authorize( self::validRequest( 'token' ), array(), self::signedIn() )['saved']['class'] ?? null );
+        $off = $this->authorize( self::validRequest( 'token' ), array(), self::signedIn( array( 'ini' => array( 'ImplicitGrant' => 'disabled' ) ) ) );
+        $this->assertStringStartsWith( self::ENDPOINT . '?error=unsupported_response_type', $off['location'] );
+    }
+
+    public function testAPublicClientIsConfirmedOnEverySignIn()
+    {
+        $request = array( 'redirect_uri' => self::ENDPOINT, 'client_id' => 'public-client', 'response_type' => 'code',
+                          'code_challenge' => self::CHALLENGE, 'code_challenge_method' => 'S256' );
+        // authorized before: a confidential client gets its code at once, a public one sees the form again
+        $this->assertSame( array( 'reached' => 'consent' ), $this->authorize( $request, array(), self::signedIn() ) );
+        $posted = $this->authorize( array(), array( 'AuthorizeButton' => '1' ) + $request, self::signedIn() );
+        $this->assertSame( '302 Found', $posted['status'] );
+        $this->assertSame( self::CHALLENGE, $posted['saved']['code_challenge'] );
+        // remembered: as before 6.0.15
+        $remembered = $this->authorize( $request, array(), self::signedIn( array( 'ini' => array( 'PublicClientConsent' => 'remembered' ) ) ) );
+        $this->assertSame( '302 Found', $remembered['status'] );
+    }
+
+    public function testTheCodeRemembersItsRedirectUri()
+    {
+        $result = $this->authorize( self::validRequest(), array(), self::signedIn() );
+        $this->assertSame( self::ENDPOINT, $result['saved']['redirect_uri'] );
     }
 
     public function testTheAuthorizationFormCarriesStateAndChallenge()

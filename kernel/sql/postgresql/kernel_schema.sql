@@ -2465,6 +2465,7 @@ CREATE TABLE ezprest_authcode (
     code_challenge_method character varying(10),
     expirytime bigint DEFAULT '0' NOT NULL,
     id character varying(200) DEFAULT ''::character varying NOT NULL,
+    redirect_uri text,
     scope character varying(200),
     user_id integer DEFAULT 0 NOT NULL
 );
@@ -2497,6 +2498,7 @@ CREATE TABLE ezprest_clients (
     id integer DEFAULT nextval('ezprest_clients_id_seq'::text) NOT NULL,
     name character varying(100),
     owner_id integer DEFAULT 0 NOT NULL,
+    redirect_uris text,
     updated integer DEFAULT 0 NOT NULL,
     "version" integer DEFAULT 0 NOT NULL
 );
@@ -2513,6 +2515,13 @@ CREATE TABLE ezprest_token (
     id character varying(200) DEFAULT ''::character varying NOT NULL,
     refresh_token character varying(200) DEFAULT ''::character varying NOT NULL,
     scope character varying(200),
+    user_id integer DEFAULT 0 NOT NULL
+);
+
+CREATE TABLE ezprest_token_rotated (
+    client_id character varying(200) DEFAULT ''::character varying NOT NULL,
+    expirytime bigint DEFAULT '0' NOT NULL,
+    id character varying(200) DEFAULT ''::character varying NOT NULL,
     user_id integer DEFAULT 0 NOT NULL
 );
 
@@ -4449,6 +4458,7 @@ CREATE UNIQUE INDEX client_id_unique ON ezprest_clients USING btree (client_id, 
 
 
 CREATE INDEX token_client_id ON ezprest_token USING btree (client_id);
+CREATE INDEX token_rotated_expirytime ON ezprest_token_rotated USING btree (expirytime);
 
 
 
@@ -5664,6 +5674,11 @@ ALTER TABLE ONLY ezprest_clients
 
 ALTER TABLE ONLY ezprest_token
     ADD CONSTRAINT ezprest_token_pkey PRIMARY KEY (id);
+
+
+
+ALTER TABLE ONLY ezprest_token_rotated
+    ADD CONSTRAINT ezprest_token_rotated_pkey PRIMARY KEY (id);
 
 
 

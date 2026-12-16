@@ -153,7 +153,8 @@ if ( ( $pResponseType = expModuleViewOauthAuthorizeGetHTTPVariable( 'response_ty
 // PKCE (RFC 7636): checked before the user is asked to sign in, so a request that cannot succeed fails at once
 $pCodeChallenge = expModuleViewOauthAuthorizeGetHTTPVariable( 'code_challenge' );
 $pCodeChallengeMethod = expModuleViewOauthAuthorizeGetHTTPVariable( 'code_challenge_method' );
-$pkceError = expOAuthPkce::checkChallenge( $pCodeChallenge, $pCodeChallengeMethod, expOAuthPkce::plainAllowed( $restINI ) );
+// a public client uses S256 only, whatever AllowPlainPkce says (expOAuthClientPolicy)
+$pkceError = expOAuthPkce::checkChallenge( $pCodeChallenge, $pCodeChallengeMethod, expOAuthClientPolicy::plainPkceAllowed( $application, $restINI ) );
 if ( $pkceError !== null )
 {
     expModuleViewOauthAuthorizeError( $pRedirectUri, 'invalid_request', $pkceError, $pState );
@@ -161,6 +162,13 @@ if ( $pkceError !== null )
 if ( $pResponseType === 'code' && $pCodeChallenge === false && expOAuthPkce::isRequiredFor( $application, $restINI ) )
 {
     expModuleViewOauthAuthorizeError( $pRedirectUri, 'invalid_request', 'code_challenge required', $pState );
+}
+
+// The implicit grant (response_type=token) hands the token to the redirect URI without PKCE: refused for a public
+// client while PKCE is required for it, and for every client with rest.ini [OAuthSettings] ImplicitGrant=disabled
+if ( $pResponseType === 'token' && !expOAuthClientPolicy::responseTypeAllowed( $application, $pResponseType, $restINI ) )
+{
+    expModuleViewOauthAuthorizeError( $pRedirectUri, 'unsupported_response_type', 'Use response_type=code with PKCE', $pState );
 }
 
 // Scope
@@ -201,9 +209,14 @@ if ( !expOAuthAuthorizePolicy::userMayAuthorize( $user, expOAuthAuthorizePolicy:
 }
 
 // Everything is valid. Process to app authorization.
-if ( !$application->isAuthorizedByUser( $pScope, eZUser::currentUser() ) )
+// A public client is confirmed by the user on every sign-in (rest.ini [OAuthSettings] PublicClientConsent=always, the
+// default): its client_id is no secret and another application on the device can claim its redirect URI, so a code
+// is never handed out without the user seeing the request (RFC 8252, section 8.6).
+$consentEveryTime = expOAuthClientPolicy::consentEveryTime( $application, $restINI );
+if ( $consentEveryTime || !$application->isAuthorizedByUser( $pScope, eZUser::currentUser() ) )
 {
     $http = eZHTTPTool::instance();
+    $granted = false;
 
     // authorization denied: redirect
     if ( $http->hasPostVariable( 'DenyButton' ) )
@@ -213,11 +226,13 @@ if ( !$application->isAuthorizedByUser( $pScope, eZUser::currentUser() ) )
 
     elseif ( $http->hasPostVariable( 'AuthorizeButton' ) )
     {
-        $application->authorizeFor( $user );
+        if ( !$application->isAuthorizedByUser( $pScope, eZUser::currentUser() ) )
+            $application->authorizeFor( $user );
+        $granted = true;
     }
 
     // show authorization form
-    if ( !$application->isAuthorizedByUser( $pScope, eZUser::currentUser() ) )
+    if ( $consentEveryTime ? !$granted : !$application->isAuthorizedByUser( $pScope, eZUser::currentUser() ) )
     {
         $tpl = eZTemplate::factory();
 
@@ -294,6 +309,9 @@ elseif ( $pResponseType ==  'code')
         $code->code_challenge = $pCodeChallenge;
         $code->code_challenge_method = expOAuthPkce::normalizeMethod( $pCodeChallengeMethod );
     }
+    // the token end point redeems the code only with this redirect_uri (RFC 6749, section 4.1.3): with several
+    // redirect URIs, and loopback addresses on any port, "one of the client's" is not enough
+    $code->redirect_uri = $pRedirectUri;
 
     $session = ezcPersistentSessionInstance::get();
     $session->save( $code );

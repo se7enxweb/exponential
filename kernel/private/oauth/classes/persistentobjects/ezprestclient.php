@@ -43,6 +43,11 @@ $def->properties['endpoint_uri']->columnName = 'endpoint_uri';
 $def->properties['endpoint_uri']->propertyName = 'endpoint_uri';
 $def->properties['endpoint_uri']->propertyType = ezcPersistentObjectProperty::PHP_TYPE_STRING;
 
+$def->properties['redirect_uris'] = new ezcPersistentObjectProperty;
+$def->properties['redirect_uris']->columnName = 'redirect_uris';
+$def->properties['redirect_uris']->propertyName = 'redirect_uris';
+$def->properties['redirect_uris']->propertyType = ezcPersistentObjectProperty::PHP_TYPE_STRING;
+
 $def->properties['owner_id'] = new ezcPersistentObjectProperty;
 $def->properties['owner_id']->columnName = 'owner_id';
 $def->properties['owner_id']->propertyName = 'owner_id';

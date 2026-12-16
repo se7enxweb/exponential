@@ -1091,6 +1091,7 @@ CREATE TABLE ezprest_authcode (
   code_challenge_method VARCHAR(40) DEFAULT NULL,
   expirytime BIGINT DEFAULT 0 NOT NULL,
   id LVARCHAR(800) DEFAULT '' NOT NULL,
+  redirect_uri LVARCHAR(29125),
   scope LVARCHAR(800) DEFAULT NULL,
   user_id INTEGER DEFAULT 0 NOT NULL
 );
@@ -1115,6 +1116,7 @@ CREATE TABLE ezprest_clients (
   id SERIAL NOT NULL,
   name LVARCHAR(400) DEFAULT NULL,
   owner_id INTEGER DEFAULT 0 NOT NULL,
+  redirect_uris LVARCHAR(29125),
   updated INTEGER DEFAULT 0 NOT NULL,
   version INTEGER DEFAULT 0 NOT NULL
 );
@@ -1131,6 +1133,15 @@ CREATE TABLE ezprest_token (
 );
 ALTER TABLE ezprest_token ADD CONSTRAINT PRIMARY KEY (id) CONSTRAINT pk_ezprest_token;
 CREATE INDEX ezprest_token_token_client_id ON ezprest_token (client_id);
+
+CREATE TABLE ezprest_token_rotated (
+  client_id LVARCHAR(800) DEFAULT '' NOT NULL,
+  expirytime BIGINT DEFAULT 0 NOT NULL,
+  id LVARCHAR(800) DEFAULT '' NOT NULL,
+  user_id INTEGER DEFAULT 0 NOT NULL
+);
+ALTER TABLE ezprest_token_rotated ADD CONSTRAINT PRIMARY KEY (id) CONSTRAINT pk_ezprest_token_rotated;
+CREATE INDEX ezprest_token_rotated_token_rotated_expirytime ON ezprest_token_rotated (expirytime);
 
 CREATE TABLE expapikey (
   created INTEGER DEFAULT 0 NOT NULL,

@@ -110,6 +110,11 @@ class ezpMvcConfiguration implements ezcMvcDispatcherConfiguration
         $prefixFilterOptions->iniVariable = 'PrefixFilterClass';
         $prefixFilterOptions->handlerParams = array( $request, $this->apiPrefix );
 
+        // /.well-known/oauth-authorization-server (RFC 8414, section 3) is outside the API prefix: it is answered by the
+        // route of the auth provider, {ApiPrefix}/auth/v1/oauth/metadata
+        if ( expOAuthServerMetadata::isWellKnownPath( $request->uri ) )
+            $request->uri = $this->apiPrefix . expOAuthServerMetadata::API_PATH;
+
         $prefixFilter = eZExtension::getHandlerClass( $prefixFilterOptions );
         $prefixFilter->filter();
         // We call this method here, so that implementors won't have to remember

@@ -20,6 +20,8 @@ RewriteRule (^|/)\.(?!well-known(/|$)) - [R=404,L]
 RewriteCond %{REQUEST_FILENAME} -f
 RewriteRule ^.+/[^/]+\.(php[0-9]?|phtml|phar)$ - [R=404,L]
 RewriteRule ^api/ index_rest.php [L]
+# OAuth 2.0 Authorization Server Metadata (RFC 8414) of the REST kernel
+RewriteRule ^\.well-known/oauth-authorization-server$ index_rest.php [L]
 RewriteRule ^index_rest\.php - [L]
 # The SOAP server (settings/soap.ini EnableSOAP=true) is index_soap.php since
 # Exponential 6.0.15; soap.php, its old name, only forwards to it. Uncomment

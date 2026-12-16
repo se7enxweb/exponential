@@ -30,6 +30,9 @@ $ViewList['edit'] = array(
                                     'DiscardButton' => 'Discard' ),
     'post_action_parameters' => array( 'Store' => array( 'Name' => 'Name',
                                                          'EndPointURI' => 'EndPointURI',
+                                                         'RedirectURIs' => 'RedirectURIs',
+                                                         'ClientType' => 'ClientType',
+                                                         'ClientIdentifier' => 'ClientIdentifier',
                                                          'Description' => 'Description' ) ),
     'default_navigation_part' => 'ezsetupnavigationpart',
 );

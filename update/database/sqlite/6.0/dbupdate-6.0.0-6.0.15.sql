@@ -43,6 +43,25 @@ ALTER TABLE ezprest_authcode ADD COLUMN code_challenge varchar(128) DEFAULT NULL
 ALTER TABLE ezprest_authcode ADD COLUMN code_challenge_method varchar(10) DEFAULT NULL;
 
 --
+-- OAuth for public and native applications (6.0.15, doc/eng-us/headless/oauth-for-apps.md):
+-- ezprest_clients.redirect_uris, the redirect URIs of a client, one per line (endpoint_uri keeps the first);
+-- ezprest_authcode.redirect_uri, the redirect_uri a code was issued for, which the token request must repeat;
+-- ezprest_token_rotated, the SHA-256 hashes of refresh tokens that were rotated, so their reuse is detected.
+-- Without them the OAuth server issues no code and the oauthadmin pages cannot store a client.
+-- Run once; a second run stops at "duplicate column name", which means the columns are there.
+--
+ALTER TABLE ezprest_clients ADD COLUMN redirect_uris longtext;
+ALTER TABLE ezprest_authcode ADD COLUMN redirect_uri longtext;
+CREATE TABLE IF NOT EXISTS ezprest_token_rotated (
+  client_id varchar(200) NOT NULL DEFAULT '',
+  expirytime integer NOT NULL DEFAULT '0',
+  id varchar(200) NOT NULL DEFAULT '',
+  user_id integer NOT NULL DEFAULT '0',
+  PRIMARY KEY (id)
+);
+CREATE INDEX IF NOT EXISTS idx_ezprest_token_rotated_token_rotated_expirytime ON ezprest_token_rotated ( expirytime );
+
+--
 -- An index on ezcontentobject_trash.trashed_by: the trash view counts the
 -- items per user and filters by user. On a trash of 100,000 rows the list of
 -- users took 100 ms without it and 16 ms with it. Created only when missing.

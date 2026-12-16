@@ -48,6 +48,8 @@ RewriteRule ^.+/[^/]+\.(php[0-9]?|phtml|phar)$ - [R=404,L]
 # this file read it from here so there is one place to change.
 RewriteRule ^ - [E=EZ_VAR_SITE:site]
 RewriteRule ^api/ index_rest.php [L]
+# OAuth 2.0 Authorization Server Metadata (RFC 8414) of the REST kernel
+RewriteRule ^\.well-known/oauth-authorization-server$ index_rest.php [L]
 RewriteRule ^index_rest\.php - [L]
 # The SOAP server (settings/soap.ini EnableSOAP=true) is index_soap.php since
 # Exponential 6.0.15; soap.php, its old name, only forwards to it. Uncomment

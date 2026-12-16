@@ -693,6 +693,7 @@ CREATE TABLE `ezprest_authcode` (
 ,  `code_challenge_method` varchar(10) DEFAULT NULL
 ,  `expirytime` integer NOT NULL DEFAULT '0'
 ,  `id` varchar(200) NOT NULL DEFAULT ''
+,  `redirect_uri` longtext
 ,  `scope` varchar(200) DEFAULT NULL
 ,  `user_id` integer NOT NULL DEFAULT '0'
 ,  PRIMARY KEY (`id`)
@@ -712,6 +713,7 @@ CREATE TABLE `ezprest_clients` (
 ,  `id` integer NOT NULL PRIMARY KEY AUTOINCREMENT
 ,  `name` varchar(100) DEFAULT NULL
 ,  `owner_id` integer NOT NULL DEFAULT '0'
+,  `redirect_uris` longtext
 ,  `updated` integer NOT NULL DEFAULT '0'
 ,  `version` integer NOT NULL DEFAULT '0'
 ,  UNIQUE (`client_id`,`version`)
@@ -722,6 +724,13 @@ CREATE TABLE `ezprest_token` (
 ,  `id` varchar(200) NOT NULL DEFAULT ''
 ,  `refresh_token` varchar(200) NOT NULL DEFAULT ''
 ,  `scope` varchar(200) DEFAULT NULL
+,  `user_id` integer NOT NULL DEFAULT '0'
+,  PRIMARY KEY (`id`)
+);
+CREATE TABLE `ezprest_token_rotated` (
+  `client_id` varchar(200) NOT NULL DEFAULT ''
+,  `expirytime` integer NOT NULL DEFAULT '0'
+,  `id` varchar(200) NOT NULL DEFAULT ''
 ,  `user_id` integer NOT NULL DEFAULT '0'
 ,  PRIMARY KEY (`id`)
 );
@@ -1625,6 +1634,7 @@ CREATE INDEX "idx_expbookmark_view_expbookmark_view_user" ON "expbookmark_view" 
 CREATE INDEX "idx_ezcontentobject_link_ezco_link_from" ON "ezcontentobject_link" (`from_contentobject_id`,`from_contentobject_version`,`contentclassattribute_id`);
 CREATE INDEX "idx_ezcontentobject_link_ezco_link_to_co_id" ON "ezcontentobject_link" (`to_contentobject_id`);
 CREATE INDEX "idx_ezprest_token_token_client_id" ON "ezprest_token" (`client_id`);
+CREATE INDEX "idx_ezprest_token_rotated_token_rotated_expirytime" ON "ezprest_token_rotated" (`expirytime`);
 CREATE UNIQUE INDEX expapikey_prefix ON expapikey ( key_prefix );
 CREATE INDEX expapikey_user ON expapikey ( user_id );
 CREATE UNIQUE INDEX exppasskey_credential ON exppasskey ( credential_hash );
