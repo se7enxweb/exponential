@@ -16,7 +16,8 @@ This change, one pull request each:
 
 - [x] 1 This OpenSpec change with the owner's decisions (#593)
 - [x] 2 Defaults: GraphQL and the content API on by default, anonymous public contract; tests, upgrade note EN/DE (#594)
-- [ ] 2b `webonyx/graphql-php` in `require` (held: conflicts with Platform Legacy and Nexus, see design.md)
+- [x] 2b `webonyx/graphql-php` by default through the php floor: `se7enxweb/exponential-graphql` 1.0.0, floor 1.1.18, 1.2.18,
+      1.3.19; Platform Legacy, Nexus and their starters replace the metapackage
 - [x] 3 Retired fields: removed attributes stay deprecated for one version, class edit warning (admin, admin4,
       translations EN/DE), tests, documentation (#600)
 - [x] 4 Key scopes per class and section; tests, documentation (#598)

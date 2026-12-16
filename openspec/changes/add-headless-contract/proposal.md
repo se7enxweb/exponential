@@ -34,7 +34,7 @@ What is still missing against the acceptance criteria and the decisions:
 
 ## What Changes
 
-- Defaults: `webonyx/graphql-php` moves from `suggest`/`require-dev` to `require`; graphql.ini `Enabled=enabled`;
+- Defaults: `webonyx/graphql-php` comes with every installation through the php floor (`se7enxweb/exponential-graphql`); graphql.ini `Enabled=enabled`;
   the content API follows it (`rest.ini [ContentApiSettings] Enabled=graphql`, unchanged); the contract documents are
   readable anonymously, each requester gets the classes and fields it may read. `Enabled=disabled` switches it off.
 - Versioning: the major version stays in the URL path (`/api/content/v1`, the REST convention `/api/<prefix>/v<N>`

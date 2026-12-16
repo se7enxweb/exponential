@@ -22,11 +22,14 @@ implementation; Ekke reviews the pull requests after they merge on green CI, fix
 
 ### Defaults
 
-- `composer.json`: `webonyx/graphql-php ^15.32.3` in `require`; the `suggest` entry goes; `require-dev` keeps no copy.
-  Without the library (an installation that removed it) `/api/graphql` still answers `503` and nothing else changes.
-  **Held for a decision:** Exponential Platform Legacy and Nexus require `se7enxweb/graphql-php ^0.13`, which replaces
-  `webonyx/graphql-php`, together with `se7enxweb/exponential ^6.0.12`; a hard `^15` requirement in the kernel makes
-  their Composer install unsolvable. The content API and the OpenAPI document need no GraphQL library.
+- The library comes through the php floor, not the kernel's `require` (owner decision 2026-12-15): the metapackage
+  `se7enxweb/exponential-graphql` 1.0.0 requires `webonyx/graphql-php ^15.32.3`, and `se7enxweb/exponential-php-floor`
+  1.1.18, 1.2.18 and 1.3.19 require it, so every kernel installation gets the library by default. Exponential Platform
+  Legacy and Nexus (and their starters) require `se7enxweb/graphql-php ^0.13`, which replaces `webonyx/graphql-php`;
+  their root `composer.json` replaces `se7enxweb/exponential-graphql`, so Composer installs only their own library. A
+  hard requirement in the kernel would have made their install unsolvable (proved with `composer update --dry-run`).
+  Without the library `/api/graphql` answers `503` and nothing else changes; the content API and the OpenAPI document
+  need none. The kernel keeps the library in `suggest` and `require-dev`.
 - `settings/graphql.ini [GraphQLSettings] Enabled=enabled` (was `disabled`), `SiteAccessList[]` empty: every
   siteaccess. A site switches it off with `Enabled=disabled` in an override or a siteaccess, or with
   `./console exp:graphql:disable`.
