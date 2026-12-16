@@ -93,7 +93,7 @@ class expDFSFileHandlerS3Backend implements eZDFSFileHandlerDFSBackendInterface,
         $problems = self::settingsProblems( $settings );
         if ( $problems )
             throw new eZDFSFileHandlerBackendException( 'The S3 DFS backend is not configured: ' . implode( ' ', $problems ) );
-        return new static( self::createClient( $settings ), $settings );
+        return new self( self::createClient( $settings ), $settings );
     }
 
     /** @return array the default of every setting */
