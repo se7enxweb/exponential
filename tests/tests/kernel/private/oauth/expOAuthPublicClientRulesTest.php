@@ -47,7 +47,8 @@ class expOAuthPublicClientRulesTest extends PHPUnit\Framework\TestCase
             }
             public function isEndPointValid( $uri )
             {
-                return expOAuthRedirectUri::matches( $uri, expOAuthRedirectUri::registered( $this->redirect_uris, $this->endpoint_uri ) );
+                return expOAuthRedirectUri::matches( $uri, expOAuthRedirectUri::registered( $this->redirect_uris, $this->endpoint_uri ),
+                                                     !is_string( $this->client_secret ) || $this->client_secret === '' );
             }
         };
     }
@@ -75,6 +76,7 @@ class expOAuthPublicClientRulesTest extends PHPUnit\Framework\TestCase
             'loopback with user information' => array( 'http://evil@127.0.0.1:5/oauth/callback', false ),
             'loopback with a fragment' => array( 'http://127.0.0.1:5/oauth/callback#x', false ),
             'loopback, port out of range' => array( 'http://127.0.0.1:99999/oauth/callback', false ),
+            'loopback, port 0' => array( 'http://127.0.0.1:0/oauth/callback', false ),
             'https exact' => array( 'https://se7enxweb.github.io/exponential-app/auth.html', true ),
             'https other port' => array( 'https://se7enxweb.github.io:444/exponential-app/auth.html', false ),
             'https prefix only' => array( 'https://se7enxweb.github.io/exponential-app/auth.html.evil.com', false ),
@@ -86,6 +88,14 @@ class expOAuthPublicClientRulesTest extends PHPUnit\Framework\TestCase
     public function testRedirectUriMatching( $requested, $expected )
     {
         $this->assertSame( $expected, expOAuthRedirectUri::matches( $requested, self::$registered ) );
+    }
+
+    public function testAConfidentialClientsLoopbackAddressIsComparedExactly()
+    {
+        $this->assertFalse( expOAuthRedirectUri::matches( 'http://127.0.0.1:53111/oauth/callback', self::$registered, false ) );
+        $this->assertTrue( expOAuthRedirectUri::matches( 'http://127.0.0.1/oauth/callback', self::$registered, false ) );
+        $this->assertTrue( self::client( '', self::$registered )->isEndPointValid( 'http://127.0.0.1:53111/oauth/callback' ) );
+        $this->assertFalse( self::client( 'secret', self::$registered )->isEndPointValid( 'http://127.0.0.1:53111/oauth/callback' ) );
     }
 
     public function testARequestThatIsNotAStringNeverMatches()
@@ -114,6 +124,11 @@ class expOAuthPublicClientRulesTest extends PHPUnit\Framework\TestCase
             'relative' => array( 'relative/path', false, false ),
             'white space' => array( 'https://a.example/ c', false, false ),
             'control character' => array( "https://a.example/\x01", false, false ),
+            'backslash in the host' => array( 'https://evil.com\\.good.com/cb', false, false ),
+            'percent encoded host' => array( 'https://evil%2ecom/cb', false, false ),
+            'double dot host' => array( 'https://a..example/cb', false, false ),
+            'IPv4 literal' => array( 'https://192.0.2.1/cb', true, true ),
+            'bad IPv6 literal' => array( 'http://[::zz]/cb', false, false ),
         );
     }
 
@@ -225,7 +240,7 @@ class expOAuthPublicClientRulesTest extends PHPUnit\Framework\TestCase
         $this->assertSame( array( 'S256' ), $doc['code_challenge_methods_supported'] );
         $this->assertSame( array( 'authorization_code', 'refresh_token' ), $doc['grant_types_supported'] );
         $this->assertSame( array( 'client_secret_post', 'none' ), $doc['token_endpoint_auth_methods_supported'] );
-        $this->assertContains( 'code', $doc['response_types_supported'] );
+        $this->assertSame( array( 'code' ), $doc['response_types_supported'], 'the implicit grant is not advertised' );
         $this->assertArrayNotHasKey( 'scopes_supported', $doc, 'an OAuth token cannot be narrowed to a scope' );
         $this->assertTrue( $doc['exp_pkce_required_for_public_clients'] );
         $this->assertSame( 'public', $doc['exp_refresh_token_reuse_detection'] );
@@ -248,12 +263,28 @@ class expOAuthPublicClientRulesTest extends PHPUnit\Framework\TestCase
         $this->assertFalse( expOAuthServerMetadata::enabled( self::ini( array( 'ServerMetadata' => 'disabled' ) ) ) );
     }
 
-    public function testWellKnownAddress()
+    public function testWellKnownAddresses()
     {
-        $this->assertTrue( expOAuthServerMetadata::isWellKnownPath( '/.well-known/oauth-authorization-server' ) );
-        $this->assertTrue( expOAuthServerMetadata::isWellKnownPath( '/.well-known/oauth-authorization-server?x=1' ) );
-        $this->assertFalse( expOAuthServerMetadata::isWellKnownPath( '/.well-known/oauth-authorization-server/extra' ) );
-        $this->assertFalse( expOAuthServerMetadata::isWellKnownPath( '/api/.well-known/oauth-authorization-server' ) );
+        $map = array( 'oauth-authorization-server' => '/auth/v1/oauth/metadata', 'assetlinks.json' => '/appconnect/v1/assetlinks.json',
+                      'evil' => 'https://evil.example/', 'up' => '/a/../b', 'double' => '//evil.example/x' );
+        $this->assertSame( '/auth/v1/oauth/metadata', expRestWellKnown::route( '/.well-known/oauth-authorization-server', $map ) );
+        $this->assertSame( '/auth/v1/oauth/metadata', expRestWellKnown::route( '/.well-known/oauth-authorization-server?x=1', $map ) );
+        $this->assertSame( '/appconnect/v1/assetlinks.json', expRestWellKnown::route( '/.well-known/assetlinks.json', $map ) );
+        $this->assertNull( expRestWellKnown::route( '/.well-known/oauth-authorization-server/extra', $map ) );
+        $this->assertNull( expRestWellKnown::route( '/api/.well-known/oauth-authorization-server', $map ) );
+        $this->assertNull( expRestWellKnown::route( '/.well-known/security.txt', $map ), 'only names of the map' );
+        $this->assertNull( expRestWellKnown::route( '/.well-known/.hidden', array( '.hidden' => '/x' ) ) );
+        foreach ( array( 'evil', 'up', 'double' ) as $name )
+            $this->assertNull( expRestWellKnown::route( '/.well-known/' . $name, $map ), $name . ': a route is a plain path below the prefix' );
+        $this->assertNull( expRestWellKnown::route( array( '/.well-known/assetlinks.json' ), $map ) );
+
+        $ini = new class
+        {
+            public function hasVariable( $section, $name ) { return $section === 'WellKnownSettings' && $name === 'Map'; }
+            public function variable( $section, $name ) { return array( 'oauth-authorization-server' => '/auth/v1/oauth/metadata' ); }
+        };
+        $this->assertSame( array( 'oauth-authorization-server' => '/auth/v1/oauth/metadata' ), expRestWellKnown::map( $ini ) );
+        $this->assertSame( array(), expRestWellKnown::map( null ) );
     }
 
     public function testTheMetadataIsRoutedAndNeedsNoAuthentication()
@@ -268,10 +299,11 @@ class expOAuthPublicClientRulesTest extends PHPUnit\Framework\TestCase
         $ini = (string)file_get_contents( $root . '/settings/rest.ini' );
         $this->assertStringContainsString( "SkipFilter[]=expOAuthMetadataController_metadata\n", $ini );
         $this->assertStringContainsString( "[expOAuthMetadataController_CacheSettings]\nApplicationCache=disabled", $ini );
+        $this->assertStringContainsString( "Map[oauth-authorization-server]=/auth/v1/oauth/metadata\n", $ini );
         foreach ( array( '.htaccess_root', '.htaccess_root_static' ) as $file )
-            $this->assertStringContainsString( 'RewriteRule ^\\.well-known/oauth-authorization-server$ index_rest.php [L]',
+            $this->assertStringContainsString( "RewriteCond %{REQUEST_FILENAME} !-f\nRewriteRule ^\\.well-known/[^/]+$ index_rest.php [L]",
                                                (string)file_get_contents( $root . '/' . $file ), $file );
         $mvc = (string)file_get_contents( $root . '/kernel/private/rest/classes/mvc_configuration.php' );
-        $this->assertStringContainsString( 'expOAuthServerMetadata::isWellKnownPath( $request->uri )', $mvc );
+        $this->assertStringContainsString( 'expRestWellKnown::route( $request->uri, expRestWellKnown::map(', $mvc );
     }
 }

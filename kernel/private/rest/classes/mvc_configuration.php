@@ -110,10 +110,11 @@ class ezpMvcConfiguration implements ezcMvcDispatcherConfiguration
         $prefixFilterOptions->iniVariable = 'PrefixFilterClass';
         $prefixFilterOptions->handlerParams = array( $request, $this->apiPrefix );
 
-        // /.well-known/oauth-authorization-server (RFC 8414, section 3) is outside the API prefix: it is answered by the
-        // route of the auth provider, {ApiPrefix}/auth/v1/oauth/metadata
-        if ( expOAuthServerMetadata::isWellKnownPath( $request->uri ) )
-            $request->uri = $this->apiPrefix . expOAuthServerMetadata::API_PATH;
+        // A well-known URI (RFC 8615) is outside the API prefix: rest.ini [WellKnownSettings] Map[] routes the names it
+        // lists to REST routes below the prefix (oauth-authorization-server: the OAuth metadata, RFC 8414)
+        $wellKnownRoute = expRestWellKnown::route( $request->uri, expRestWellKnown::map( eZINI::instance( 'rest.ini' ) ) );
+        if ( $wellKnownRoute !== null )
+            $request->uri = $this->apiPrefix . $wellKnownRoute;
 
         $prefixFilter = eZExtension::getHandlerClass( $prefixFilterOptions );
         $prefixFilter->filter();

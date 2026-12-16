@@ -150,8 +150,11 @@ server {
         fastcgi_param SCRIPT_NAME /index_rest.php;
         fastcgi_pass unix:/run/php-fpm/www.sock;
     }
-    # OAuth 2.0 Authorization Server Metadata (RFC 8414), vom REST-Kernel beantwortet
-    location = /.well-known/oauth-authorization-server {
+    # Well-known-URIs (RFC 8615): eine Datei auf der Platte, sonst der REST-Kernel (rest.ini [WellKnownSettings] Map[])
+    location ^~ /.well-known/ {
+        try_files $uri @wellknown;
+    }
+    location @wellknown {
         include fastcgi_params;
         fastcgi_param SCRIPT_FILENAME $document_root/index_rest.php;
         fastcgi_param SCRIPT_NAME /index_rest.php;

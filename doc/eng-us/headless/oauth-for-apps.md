@@ -109,7 +109,7 @@ The token request must repeat the redirect URI of the authorization request exac
   "issuer": "https://www.example.com",
   "authorization_endpoint": "https://www.example.com/oauth/authorize",
   "token_endpoint": "https://www.example.com/api/auth/v1/oauth/token",
-  "response_types_supported": ["code", "token"],
+  "response_types_supported": ["code"],
   "response_modes_supported": ["query"],
   "grant_types_supported": ["authorization_code", "refresh_token"],
   "token_endpoint_auth_methods_supported": ["client_secret_post", "none"],
@@ -124,13 +124,15 @@ The token request must repeat the redirect URI of the authorization request exac
 ```
 
 - The same document is at `/api/auth/v1/oauth/metadata`, for web servers that do not pass `/.well-known` to the
-  installation. With Apache the rule is in `.htaccess_root`; with nginx add a block
-  `location = /.well-known/oauth-authorization-server` that passes the request to `index_rest.php` as
-  `location ^~ /api/` does (see [the nginx example](../examples/web-servers/nginx.md)).
+  installation. With Apache the rule is in `.htaccess_root`: a `/.well-known/<name>` that is no file on disk goes to
+  `index_rest.php`; with nginx `location ^~ /.well-known/` tries the file and then the REST kernel (see
+  [the nginx example](../examples/web-servers/nginx.md)). The REST kernel answers the names of `rest.ini
+  [WellKnownSettings] Map[]` and 404 for any other; an extension adds its own (such as `assetlinks.json`) with
+  `Map[<name>]=<route below the API prefix>` and a route of its REST provider.
 - `password` appears in `grant_types_supported` only while `PasswordGrantClients[]` names a client; `plain` in
-  `code_challenge_methods_supported` only with `AllowPlainPkce=enabled` (and never for a public client); `token` in
-  `response_types_supported` only while `ImplicitGrant` is enabled (and never for a public client while PKCE is
-  required for it).
+  `code_challenge_methods_supported` only with `AllowPlainPkce=enabled` (and never for a public client).
+  `response_types_supported` names only `code`: the implicit grant (`ImplicitGrant`) is kept for confidential clients
+  written before, never offered to a public client while PKCE is required for it, and not advertised.
 - There is no `scopes_supported`: an OAuth token acts with the rights of its user, and is not narrowed to a scope
   (`exp_token_scopes: false`). A personal API key can be narrowed ([Authentication, Scopes](authentication.md#scopes)).
 - `issuer` is the scheme and host of the request unless `Issuer` is set. Set it on a site with several host names.
@@ -228,6 +230,13 @@ only when the person chose to stay signed in, never in `localStorage`.
 - The server never stores a refresh token it rotated, only its hash; the table is no use to whoever reads it.
 - A reuse is written to `var/log/security.log` and the debug output with the client and the user, never the token.
 - Set `Issuer` on sites with several host names, so a client always sees the same issuer.
+
+- Every consent form carries a one-time value bound to the session and to the request's parameters: an Authorize POST
+  that did not come from the form shown to that person grants nothing. The page names where the person is sent (the
+  host, or "an app on this device").
+- An authorization code is used once (removed before the tokens are issued) and lives `AuthCodeTTL` seconds (600).
+- Refresh token reuse is decided on a duplicate key only; another database error is an error, not a revocation. A
+  request that won a race with a reused token withdraws its new token when the loser revoked the sign-in meanwhile.
 
 ## Related pages
 

@@ -145,17 +145,20 @@ class expOAuthRedirectUri
         if ( $parts['user'] !== null )
             return 'A redirect URI must not contain user information (user@).';
 
-        if ( $scheme === 'https' )
+        if ( $scheme === 'https' || $scheme === 'http' )
         {
             if ( $parts['host'] === null || $parts['host'] === '' )
-                return 'An https redirect URI needs a host.';
-            return null;
+                return "An $scheme redirect URI needs a host.";
+            // a host is a DNS name or an IP literal: no backslash (browsers read it as /), no percent encoding
+            if ( !self::isValidHost( $parts['host'] ) )
+                return 'The host of the address is not a valid host name or IP address.';
         }
+
+        if ( $scheme === 'https' )
+            return null;
 
         if ( $scheme === 'http' )
         {
-            if ( $parts['host'] === null || $parts['host'] === '' )
-                return 'An http redirect URI needs a host.';
             if ( $publicClient && !self::isLoopbackHost( $parts['host'] ) )
                 return 'A public client may use http only on a loopback address (http://127.0.0.1 or http://[::1], any port); use https otherwise.';
             return null;
@@ -172,9 +175,11 @@ class expOAuthRedirectUri
      *
      * @param mixed $requested the redirect_uri of the request
      * @param string[] $registered
+     * @param bool $loopbackAnyPort a loopback address matches with any port (public clients; a confidential client's
+     *                              addresses are compared exactly, as before 6.0.15)
      * @return bool
      */
-    public static function matches( $requested, array $registered )
+    public static function matches( $requested, array $registered, $loopbackAnyPort = true )
     {
         if ( !is_string( $requested ) || $requested === '' )
             return false;
@@ -185,7 +190,7 @@ class expOAuthRedirectUri
         }
 
         // RFC 8252, section 7.3: a loopback redirect URI matches with any port
-        if ( strpos( $requested, '#' ) !== false || preg_match( '/[\x00-\x20\x7f]/', $requested ) )
+        if ( !$loopbackAnyPort || strpos( $requested, '#' ) !== false || preg_match( '/[\x00-\x20\x7f]/', $requested ) )
             return false;
         $request = self::parse( $requested );
         if ( $request === null || $request['scheme'] !== 'http' || $request['user'] !== null
@@ -203,6 +208,23 @@ class expOAuthRedirectUri
                 return true;
         }
         return false;
+    }
+
+    /**
+     * A DNS name (letters, digits, hyphens, dots; no leading, trailing or double dot) or an IPv4 or bracketed IPv6
+     * literal.
+     *
+     * @param string $host as parse() gives it (lower case)
+     * @return bool
+     */
+    public static function isValidHost( $host )
+    {
+        if ( preg_match( '/^\[([0-9a-f:.]+)\]\z/', $host, $m ) )
+            return filter_var( $m[1], FILTER_VALIDATE_IP, FILTER_FLAG_IPV6 ) !== false;
+        if ( preg_match( '/^[0-9.]+\z/', $host ) )
+            return filter_var( $host, FILTER_VALIDATE_IP, FILTER_FLAG_IPV4 ) !== false;
+        return strlen( $host ) <= 253
+               && (bool)preg_match( '/^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)*[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\z/', $host );
     }
 
     /**

@@ -39,6 +39,70 @@ function expModuleViewOauthAuthorizeError( $redirectUri, $errorCode, $message = 
 }
 }
 
+if ( !function_exists( 'expModuleViewOauthAuthorizeConsentKey' ) ) {
+/**
+ * The key of an authorization request's consent form: a hash of its parameters, so the one-time value of one request
+ * does not authorize another (another redirect URI, challenge or state).
+ *
+ * @param array $parameters
+ * @return string
+ */
+function expModuleViewOauthAuthorizeConsentKey( array $parameters )
+{
+    return substr( hash( 'sha256', json_encode( $parameters ) ), 0, 32 );
+}
+
+/**
+ * A new one-time value for the consent form of $key, kept in the session (at most ten forms at a time).
+ *
+ * @param eZHTTPTool $http
+ * @param string $key
+ * @return string
+ */
+function expModuleViewOauthAuthorizeConsentNonce( $http, $key )
+{
+    $nonces = $http->hasSessionVariable( 'ExpOAuthConsentNonces' ) ? (array)$http->sessionVariable( 'ExpOAuthConsentNonces' ) : array();
+    $nonce = bin2hex( random_bytes( 16 ) );
+    unset( $nonces[$key] );
+    $nonces[$key] = $nonce;
+    $http->setSessionVariable( 'ExpOAuthConsentNonces', array_slice( $nonces, -10, null, true ) );
+    return $nonce;
+}
+
+/**
+ * Whether the one-time value posted with Authorize is the one of the form shown for $key; it is used up either way.
+ *
+ * @param eZHTTPTool $http
+ * @param string $key
+ * @param mixed $posted
+ * @return bool
+ */
+function expModuleViewOauthAuthorizeConsentNonceValid( $http, $key, $posted )
+{
+    $nonces = $http->hasSessionVariable( 'ExpOAuthConsentNonces' ) ? (array)$http->sessionVariable( 'ExpOAuthConsentNonces' ) : array();
+    $expected = isset( $nonces[$key] ) && is_string( $nonces[$key] ) ? $nonces[$key] : '';
+    unset( $nonces[$key] );
+    $http->setSessionVariable( 'ExpOAuthConsentNonces', $nonces );
+    return $expected !== '' && is_string( $posted ) && hash_equals( $expected, $posted );
+}
+
+/**
+ * Where the user is sent after authorizing, as the consent page names it: the host of an https or http address, or
+ * an empty string for an app on this device (a loopback address or a private-use scheme).
+ *
+ * @param string $redirectUri
+ * @return string
+ */
+function expModuleViewOauthAuthorizeRedirectTarget( $redirectUri )
+{
+    $parts = expOAuthRedirectUri::parse( (string)$redirectUri );
+    if ( $parts === null || !in_array( $parts['scheme'], array( 'http', 'https' ), true ) || $parts['host'] === null
+         || expOAuthRedirectUri::isLoopbackHost( $parts['host'] ) )
+        return '';
+    return $parts['host'];
+}
+}
+
 if ( !function_exists( 'expModuleViewOauthAuthorizeLocation' ) ) {
 /**
  * The address of a redirect to the client's end point: its parameters, and the state of the request when it had one.
@@ -213,10 +277,15 @@ if ( !expOAuthAuthorizePolicy::userMayAuthorize( $user, expOAuthAuthorizePolicy:
 // default): its client_id is no secret and another application on the device can claim its redirect URI, so a code
 // is never handed out without the user seeing the request (RFC 8252, section 8.6).
 $consentEveryTime = expOAuthClientPolicy::consentEveryTime( $application, $restINI );
-if ( $consentEveryTime || !$application->isAuthorizedByUser( $pScope, eZUser::currentUser() ) )
+$alreadyAuthorized = $application->isAuthorizedByUser( $pScope, eZUser::currentUser() );
+if ( $consentEveryTime || !$alreadyAuthorized )
 {
     $http = eZHTTPTool::instance();
     $granted = false;
+    // the consent form is bound to this request by a one-time value kept in the session: an Authorize POST that did not
+    // come from the form shown to this user for these parameters (a page of another site posting it) grants nothing
+    $consentKey = expModuleViewOauthAuthorizeConsentKey( array( $pClientId, $pRedirectUri, $pResponseType, $pScope, $pState,
+                                                                $pCodeChallenge, $pCodeChallengeMethod ) );
 
     // authorization denied: redirect
     if ( $http->hasPostVariable( 'DenyButton' ) )
@@ -224,20 +293,23 @@ if ( $consentEveryTime || !$application->isAuthorizedByUser( $pScope, eZUser::cu
         expModuleViewOauthAuthorizeError( $pRedirectUri, 'access_denied', null, $pState );
     }
 
-    elseif ( $http->hasPostVariable( 'AuthorizeButton' ) )
+    elseif ( $http->hasPostVariable( 'AuthorizeButton' )
+             && expModuleViewOauthAuthorizeConsentNonceValid( $http, $consentKey, $http->hasPostVariable( 'ConsentNonce' ) ? $http->postVariable( 'ConsentNonce' ) : null ) )
     {
-        if ( !$application->isAuthorizedByUser( $pScope, eZUser::currentUser() ) )
+        if ( !$alreadyAuthorized )
             $application->authorizeFor( $user );
         $granted = true;
     }
 
     // show authorization form
-    if ( $consentEveryTime ? !$granted : !$application->isAuthorizedByUser( $pScope, eZUser::currentUser() ) )
+    if ( !$granted )
     {
         $tpl = eZTemplate::factory();
 
         $tpl->setVariable( 'application', $application );
         $tpl->setVariable( 'module', $module );
+        // where the user is sent after authorizing: the host of a web address, or an app on this device
+        $tpl->setVariable( 'redirect_target', expModuleViewOauthAuthorizeRedirectTarget( $pRedirectUri ) );
 
         $parameters = array( 'client_id' => $pClientId,
                              'response_type' => $pResponseType,
@@ -251,6 +323,7 @@ if ( $consentEveryTime || !$application->isAuthorizedByUser( $pScope, eZUser::cu
             $parameters['code_challenge'] = $pCodeChallenge;
             $parameters['code_challenge_method'] = expOAuthPkce::normalizeMethod( $pCodeChallengeMethod );
         }
+        $parameters['ConsentNonce'] = expModuleViewOauthAuthorizeConsentNonce( $http, $consentKey );
         $tpl->setVariable( 'httpParameters', $parameters );
 
         $result = array();
@@ -302,7 +375,9 @@ elseif ( $pResponseType ==  'code')
     $code->id = $rCode;
     $code->client_id = $pClientId;
     $code->user_id = $user->attribute( 'contentobject_id' );
-    $code->expirytime = time() + $tokenTTL;
+    // a code lives AuthCodeTTL seconds (600 by default, RFC 6749 section 4.1.2 recommends at most ten minutes)
+    $codeTTL = $restINI->hasVariable( 'OAuthSettings', 'AuthCodeTTL' ) ? (int)$restINI->variable( 'OAuthSettings', 'AuthCodeTTL' ) : 600;
+    $code->expirytime = time() + ( $codeTTL > 0 ? $codeTTL : 600 );
     // PKCE: the token end point redeems the code only with the matching code_verifier
     if ( $pCodeChallenge !== false )
     {
@@ -319,7 +394,7 @@ elseif ( $pResponseType ==  'code')
     // The user has agreed to authorize this app. Redirect to the redirect_uri with the code, its lifetime in seconds
     // and the state of the request.
     $location = expModuleViewOauthAuthorizeLocation( $pRedirectUri,
-                                                     array( 'code' => $rCode, 'expires_in' => $tokenTTL ),
+                                                     array( 'code' => $rCode, 'expires_in' => $codeTTL > 0 ? $codeTTL : 600 ),
                                                      $pState );
 
     expModuleViewOauthAuthorizeResponse( '302 Found', $location );

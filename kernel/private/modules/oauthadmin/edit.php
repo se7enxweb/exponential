@@ -26,16 +26,21 @@ $clientIdentifier = '';
 
 if ( $module->isCurrentAction( 'Store') )
 {
-    $name = trim( (string)$module->actionParameter( 'Name' ) );
+    // a field posted as a list (Name[]=...) is no value: (string) of an array is the text "Array"
+    $postedString = function ( $name ) use ( $module ) {
+        $value = $module->hasActionParameter( $name ) ? $module->actionParameter( $name ) : '';
+        return is_string( $value ) ? $value : '';
+    };
+    $name = trim( $postedString( 'Name' ) );
     $uris = expOAuthRedirectUri::parseList( $module->hasActionParameter( 'RedirectURIs' )
-                                            ? (string)$module->actionParameter( 'RedirectURIs' )
+                                            ? $postedString( 'RedirectURIs' )
                                             // a form of an earlier design posts the single EndPointURI
-                                            : (string)$module->actionParameter( 'EndPointURI' ) );
+                                            : $postedString( 'EndPointURI' ) );
     $redirectUris = implode( "\n", $uris );
     if ( $isNew )
     {
-        $clientType = $module->hasActionParameter( 'ClientType' ) && $module->actionParameter( 'ClientType' ) === 'public' ? 'public' : 'confidential';
-        $clientIdentifier = $module->hasActionParameter( 'ClientIdentifier' ) ? trim( (string)$module->actionParameter( 'ClientIdentifier' ) ) : '';
+        $clientType = $postedString( 'ClientType' ) === 'public' ? 'public' : 'confidential';
+        $clientIdentifier = trim( $postedString( 'ClientIdentifier' ) );
     }
     $public = $isNew ? $clientType === 'public' : $application->isPublic();
 
@@ -51,7 +56,7 @@ if ( $module->isCurrentAction( 'Store') )
     }
 
     $application->name = $name;
-    $application->description = (string)$module->actionParameter( 'Description' );
+    $application->description = $postedString( 'Description' );
 
     if ( !$errors )
     {

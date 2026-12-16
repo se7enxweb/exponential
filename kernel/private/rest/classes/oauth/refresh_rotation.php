@@ -37,6 +37,9 @@ class expOAuthRefreshRotation
     const MODE_ALL = 'all';
     const MODE_DISABLED = 'disabled';
 
+    /** How long a revocation marker is kept (markRevoked()), in seconds: longer than any refresh takes */
+    const MARKER_TTL = 300;
+
     /** How long a rotated token is remembered when refresh tokens do not expire (RefreshTokenTTL=0), in seconds */
     const DEFAULT_MEMORY = 7776000;
 
@@ -99,13 +102,15 @@ class expOAuthRefreshRotation
 
     /**
      * Remembers a refresh token that is being rotated. Fails when it was rotated before (reuse, also by a concurrent
-     * request): the caller then revokes the sign-in.
+     * request): the caller then revokes the sign-in. Any other database error is thrown: a failing database must
+     * not look like a stolen token and sign the user out everywhere.
      *
      * @param string $refreshToken
      * @param string $clientId
      * @param int $userId
      * @param int $refreshTokenTTL
      * @return bool true when it was remembered now, false when it had been rotated already
+     * @throws Exception a database error other than the existing key
      */
     public static function remember( $refreshToken, $clientId, $userId, $refreshTokenTTL )
     {
@@ -123,9 +128,123 @@ class expOAuthRefreshRotation
         catch ( Exception $e )
         {
             // the primary key exists: the token was rotated by another request
-            return false;
+            if ( self::isDuplicateKey( $e ) )
+                return false;
+            throw $e;
         }
         return true;
+    }
+
+    /**
+     * Forgets the rotation of a refresh token again, when issuing its successor failed: a retry with the same token is
+     * then a refresh, not a reuse.
+     *
+     * @param string $refreshToken
+     */
+    public static function forget( $refreshToken )
+    {
+        $session = ezcPersistentSessionInstance::get();
+        $q = $session->createFindQuery( 'expOAuthRotatedToken' );
+        $q->where( $q->expr->eq( 'id', $q->bindValue( self::hash( $refreshToken ) ) ) );
+        foreach ( $session->find( $q, 'expOAuthRotatedToken' ) as $row )
+            $session->delete( $row );
+    }
+
+    /**
+     * Whether a failed insert failed on an existing key: the persistent object layer's own check, or the database's
+     * unique violation (SQLSTATE 23000 or 23505, "UNIQUE constraint", "Duplicate entry", "duplicate key").
+     *
+     * @param Throwable $e
+     * @return bool
+     */
+    public static function isDuplicateKey( $e )
+    {
+        for ( $current = $e; $current !== null; $current = $current->getPrevious() )
+        {
+            if ( class_exists( 'ezcPersistentObjectAlreadyPersistentException', false ) && $current instanceof ezcPersistentObjectAlreadyPersistentException )
+                return true;
+            if ( $current instanceof PDOException && isset( $current->errorInfo[0] ) && in_array( (string)$current->errorInfo[0], array( '23000', '23505' ), true ) )
+                return true;
+            if ( preg_match( '/SQLSTATE\[(23000|23505)\]|UNIQUE constraint failed|Duplicate entry|duplicate key|ORA-00001|E11000/i', (string)$current->getMessage() ) )
+                return true;
+        }
+        return false;
+    }
+
+    /**
+     * Marks the sign-in of a client and user as revoked right now, before revoke() removes its tokens: a request that
+     * won the race for the same refresh token checks it after issuing its successor (wasRevokedSince()) and withdraws
+     * it, so a concurrent reuse leaves no valid token behind (RFC 9700, section 4.14.2).
+     *
+     * @param string $clientId
+     * @param int $userId
+     */
+    public static function markRevoked( $clientId, $userId )
+    {
+        $session = ezcPersistentSessionInstance::get();
+        $id = self::revocationKey( $clientId, $userId );
+        $q = $session->createFindQuery( 'expOAuthRotatedToken' );
+        $q->where( $q->expr->eq( 'id', $q->bindValue( $id ) ) );
+        foreach ( $session->find( $q, 'expOAuthRotatedToken' ) as $row )
+            $session->delete( $row );
+        $marker = new expOAuthRotatedToken();
+        $marker->id = $id;
+        $marker->client_id = (string)$clientId;
+        $marker->user_id = (int)$userId;
+        // expirytime is the time of the revocation plus MARKER_TTL; forgetExpired() removes the marker after that
+        $marker->expirytime = time() + self::MARKER_TTL;
+        try
+        {
+            $session->save( $marker );
+        }
+        catch ( Exception $e )
+        {
+            // two losers at once: one marker is enough
+            if ( !self::isDuplicateKey( $e ) )
+                throw $e;
+        }
+    }
+
+    /**
+     * Whether the sign-in of a client and user was revoked at or after $since (markRevoked()).
+     *
+     * @param string $clientId
+     * @param int $userId
+     * @param int $since
+     * @return bool
+     */
+    public static function wasRevokedSince( $clientId, $userId, $since )
+    {
+        $session = ezcPersistentSessionInstance::get();
+        $q = $session->createFindQuery( 'expOAuthRotatedToken' );
+        $q->where( $q->expr->eq( 'id', $q->bindValue( self::revocationKey( $clientId, $userId ) ) ) );
+        foreach ( $session->find( $q, 'expOAuthRotatedToken' ) as $row )
+        {
+            if ( (int)$row->expirytime - self::MARKER_TTL >= (int)$since )
+                return true;
+        }
+        return false;
+    }
+
+    /** @return string the key of the revocation marker of a client and user */
+    protected static function revocationKey( $clientId, $userId )
+    {
+        return hash( 'sha256', 'exp-oauth-revoked:' . (string)$clientId . ':' . (int)$userId );
+    }
+
+    /**
+     * Removes every rotation remembered for a client (its removal in the administration): a client identifier given by
+     * hand can be registered again, and an old row must not count as reuse there.
+     *
+     * @param string $clientId
+     */
+    public static function forgetClient( $clientId )
+    {
+        $session = ezcPersistentSessionInstance::get();
+        $q = $session->createFindQuery( 'expOAuthRotatedToken' );
+        $q->where( $q->expr->eq( 'client_id', $q->bindValue( (string)$clientId ) ) );
+        foreach ( $session->find( $q, 'expOAuthRotatedToken' ) as $row )
+            $session->delete( $row );
     }
 
     /**

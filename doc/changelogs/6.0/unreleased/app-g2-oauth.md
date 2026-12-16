@@ -20,3 +20,15 @@
   token while PKCE is required for it (`ImplicitGrant`), and a code is redeemed only with the redirect URI it was
   issued for (`ezprest_authcode.redirect_uri`).
 - Updated: `If-None-Match` is in the default `rest.ini [CorsSettings] AllowedHeaders[]`.
+- Updated: The consent form of oauth/authorize carries a one-time value bound to the session and the request, and
+  names where the user is sent; an authorization code is used once (atomically) and lives `AuthCodeTTL` seconds (600,
+  before TokenTTL); a confidential client's loopback redirect URI is still compared exactly.
+- Added: Well-known URIs of the REST kernel (`rest.ini [WellKnownSettings] Map[]`): `/.well-known/<name>` that is no
+  file on disk goes to `index_rest.php` and is routed to the REST route the map names (the OAuth metadata, and routes
+  extensions add).
+
+### Upgrade note
+
+- Run `./console exp:upgrade` (step `6.0.15-oauth-public-clients`) together with the code: until
+  `ezprest_clients.redirect_uris`, `ezprest_authcode.redirect_uri` and `ezprest_token_rotated` exist, the OAuth server
+  and the oauthadmin pages fail for every client.

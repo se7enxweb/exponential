@@ -112,7 +112,7 @@ einzige „Endpoint URI“ als einzige Redirect-URI.
   "issuer": "https://www.example.com",
   "authorization_endpoint": "https://www.example.com/oauth/authorize",
   "token_endpoint": "https://www.example.com/api/auth/v1/oauth/token",
-  "response_types_supported": ["code", "token"],
+  "response_types_supported": ["code"],
   "response_modes_supported": ["query"],
   "grant_types_supported": ["authorization_code", "refresh_token"],
   "token_endpoint_auth_methods_supported": ["client_secret_post", "none"],
@@ -127,13 +127,15 @@ einzige „Endpoint URI“ als einzige Redirect-URI.
 ```
 
 - Dasselbe Dokument liegt unter `/api/auth/v1/oauth/metadata`, für Webserver, die `/.well-known` nicht an die
-  Installation weitergeben. Bei Apache steht die Regel in `.htaccess_root`; bei nginx ergänzen Sie einen Block
-  `location = /.well-known/oauth-authorization-server`, der die Anfrage wie `location ^~ /api/` an `index_rest.php`
-  gibt (siehe [das nginx-Beispiel](../beispiele/webserver/nginx.md)).
+  Installation weitergeben. Bei Apache steht die Regel in `.htaccess_root`: ein `/.well-known/<name>`, der keine
+  Datei ist, geht an `index_rest.php`; bei nginx versucht `location ^~ /.well-known/` erst die Datei, dann den
+  REST-Kernel (siehe [das nginx-Beispiel](../beispiele/webserver/nginx.md)). Der REST-Kernel beantwortet die Namen
+  von `rest.ini [WellKnownSettings] Map[]` und für jeden anderen 404; eine Erweiterung ergänzt eigene (etwa
+  `assetlinks.json`) mit `Map[<name>]=<Route unter dem API-Präfix>` und einer Route ihres REST-Providers.
 - `password` steht nur in `grant_types_supported`, solange `PasswordGrantClients[]` einen Client nennt; `plain` in
-  `code_challenge_methods_supported` nur mit `AllowPlainPkce=enabled` (und nie für einen öffentlichen Client); `token`
-  in `response_types_supported` nur, solange `ImplicitGrant` eingeschaltet ist (und nie für einen öffentlichen Client,
-  solange PKCE für ihn verlangt wird).
+  `code_challenge_methods_supported` nur mit `AllowPlainPkce=enabled` (und nie für einen öffentlichen Client).
+  `response_types_supported` nennt nur `code`: der implizite Grant (`ImplicitGrant`) bleibt für bestehende
+  vertrauliche Clients, wird einem öffentlichen Client nie angeboten, solange PKCE verlangt wird, und nicht beworben.
 - Es gibt kein `scopes_supported`: ein OAuth-Token handelt mit den Rechten seiner Person und wird nicht auf einen Scope
   eingeschränkt (`exp_token_scopes: false`). Ein persönlicher API-Schlüssel lässt sich einschränken
   ([Authentifizierung, Scopes](authentifizierung.md#scopes)).
@@ -240,6 +242,15 @@ nur, wenn die Person angemeldet bleiben wollte, nie in `localStorage`.
 - Eine Wiederverwendung wird mit Client und Person, nie mit dem Token, in `var/log/security.log` und die
   Debug-Ausgabe geschrieben.
 - Setzen Sie `Issuer` auf Sites mit mehreren Hostnamen, damit ein Client immer denselben Issuer sieht.
+
+- Jedes Zustimmungsformular trägt einen Einmalwert, gebunden an die Session und die Parameter der Anfrage: ein
+  Authorize-POST, der nicht aus dem dieser Person gezeigten Formular kommt, gewährt nichts. Die Seite nennt, wohin die
+  Person geschickt wird (den Host oder „eine App auf diesem Gerät“).
+- Ein Autorisierungscode wird einmal verwendet (vor dem Ausstellen der Token entfernt) und gilt `AuthCodeTTL` Sekunden
+  (600).
+- Wiederverwendung eines Refresh-Tokens wird nur an einem doppelten Schlüssel erkannt; ein anderer Datenbankfehler ist
+  ein Fehler, kein Widerruf. Eine Anfrage, die ein Rennen mit einem wiederverwendeten Token gewonnen hat, zieht ihr
+  neues Token zurück, wenn die unterlegene die Anmeldung inzwischen widerrufen hat.
 
 ## Verwandte Seiten
 

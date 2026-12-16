@@ -291,8 +291,8 @@ class ezpRestClient
     }
 
     /**
-     * Validates the redirect URI of a request against the ones registered for the client: the same string, or for
-     * an http address on a loopback IP (127.0.0.1, [::1]) the same address with any port (RFC 8252, section 7.3).
+     * Validates the redirect URI of a request against the ones registered for the client: the same string, or for a
+     * public client an http address on a loopback IP (127.0.0.1, [::1]) with any port (RFC 8252, section 7.3).
      *
      * @param string $endPointUri
      *
@@ -301,7 +301,7 @@ class ezpRestClient
      */
     public function isEndPointValid( $endPointUri )
     {
-        return expOAuthRedirectUri::matches( $endPointUri, $this->redirectUris() );
+        return expOAuthRedirectUri::matches( $endPointUri, $this->redirectUris(), $this->isPublic() );
     }
 
     /**

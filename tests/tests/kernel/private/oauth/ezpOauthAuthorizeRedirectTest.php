@@ -139,7 +139,7 @@ class ezpOauthAuthorizeRedirectTest extends PHPUnit\Framework\TestCase
     {
         $result = $this->authorize( self::validRequest() + array( 'state' => 'xyz /&=+' ), array(), self::signedIn() );
         $this->assertSame( '302 Found', $result['status'] );
-        $this->assertSame( self::ENDPOINT . '?code=harness-code&expires_in=3600&state=' . urlencode( 'xyz /&=+' ), $result['location'] );
+        $this->assertSame( self::ENDPOINT . '?code=harness-code&expires_in=600&state=' . urlencode( 'xyz /&=+' ), $result['location'], 'a code lives AuthCodeTTL seconds' );
     }
 
     public function testTheStateComesBackWithAnError()
@@ -239,13 +239,42 @@ class ezpOauthAuthorizeRedirectTest extends PHPUnit\Framework\TestCase
         $request = array( 'redirect_uri' => self::ENDPOINT, 'client_id' => 'public-client', 'response_type' => 'code',
                           'code_challenge' => self::CHALLENGE, 'code_challenge_method' => 'S256' );
         // authorized before: a confidential client gets its code at once, a public one sees the form again
-        $this->assertSame( array( 'reached' => 'consent' ), $this->authorize( $request, array(), self::signedIn() ) );
-        $posted = $this->authorize( array(), array( 'AuthorizeButton' => '1' ) + $request, self::signedIn() );
+        $form = $this->authorize( $request, array(), self::signedIn() );
+        $this->assertSame( 'consent', $form['reached'] );
+        $this->assertMatchesRegularExpression( '/^[0-9a-f]{32}$/', $form['nonce'] );
+        $this->assertSame( 'client.example', $form['target'], 'the consent page names where the user is sent' );
+
+        // the Authorize POST of that form, in the same session, gets the code
+        $posted = $this->authorize( array(), array( 'AuthorizeButton' => '1', 'ConsentNonce' => $form['nonce'] ) + $request,
+                                    self::signedIn( array( 'session' => $form['session'] ) ) );
         $this->assertSame( '302 Found', $posted['status'] );
         $this->assertSame( self::CHALLENGE, $posted['saved']['code_challenge'] );
+
         // remembered: as before 6.0.15
         $remembered = $this->authorize( $request, array(), self::signedIn( array( 'ini' => array( 'PublicClientConsent' => 'remembered' ) ) ) );
         $this->assertSame( '302 Found', $remembered['status'] );
+    }
+
+    public function testAnAuthorizePostThatDidNotComeFromTheFormGrantsNothing()
+    {
+        $request = array( 'redirect_uri' => self::ENDPOINT, 'client_id' => 'public-client', 'response_type' => 'code',
+                          'code_challenge' => self::CHALLENGE, 'code_challenge_method' => 'S256' );
+        $form = $this->authorize( $request, array(), self::signedIn() );
+        foreach ( array( 'no value' => array(), 'a guessed value' => array( 'ConsentNonce' => str_repeat( 'a', 32 ) ) ) as $label => $nonce )
+        {
+            $posted = $this->authorize( array(), array( 'AuthorizeButton' => '1' ) + $nonce + $request, self::signedIn( array( 'session' => $form['session'] ) ) );
+            $this->assertSame( 'consent', $posted['reached'], $label . ': the form again, no code' );
+            $this->assertArrayNotHasKey( 'saved', $posted, $label );
+        }
+        // the value of one request does not authorize another (another challenge)
+        $other = array( 'code_challenge' => strrev( self::CHALLENGE ) ) + $request;
+        $posted = $this->authorize( array(), array( 'AuthorizeButton' => '1', 'ConsentNonce' => $form['nonce'] ) + $other,
+                                    self::signedIn( array( 'session' => $form['session'] ) ) );
+        $this->assertSame( 'consent', $posted['reached'] );
+        // and a value is used once
+        $first = $this->authorize( array(), array( 'AuthorizeButton' => '1', 'ConsentNonce' => $form['nonce'] ) + $request,
+                                   self::signedIn( array( 'session' => $form['session'] ) ) );
+        $this->assertSame( '302 Found', $first['status'] );
     }
 
     public function testTheCodeRemembersItsRedirectUri()

@@ -1897,6 +1897,7 @@ return array(
       'expOAuthRefreshRotation'                                      => 'kernel/private/rest/classes/oauth/refresh_rotation.php',
       'expOAuthRotatedToken'                                         => 'kernel/private/rest/classes/models/expoauthrotatedtoken.php',
       'expOAuthServerMetadata'                                       => 'kernel/private/rest/classes/oauth/server_metadata.php',
+      'expRestWellKnown'                                             => 'kernel/private/rest/classes/wellknown.php',
       'expOrderSiteaccess'                                           => 'kernel/classes/expordersiteaccess.php',
       'expOrderSiteaccessBackfill'                                   => 'kernel/classes/expordersiteaccessbackfill.php',
       'expPDFExportFile'                                             => 'kernel/classes/pdfexport/exppdfexportfile.php',

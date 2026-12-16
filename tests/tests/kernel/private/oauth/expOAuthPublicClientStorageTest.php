@@ -198,4 +198,33 @@ class expOAuthPublicClientStorageTest extends PHPUnit\Framework\TestCase
         expOAuthRefreshRotation::remember( 'new', 'app', 14, 3600 );
         $this->assertCount( 1, $session->find( $session->createFindQuery( 'expOAuthRotatedToken' ), 'expOAuthRotatedToken' ) );
     }
+
+    public function testOnlyADuplicateKeyCountsAsReuse()
+    {
+        $this->assertTrue( expOAuthRefreshRotation::isDuplicateKey( new ezcPersistentObjectAlreadyPersistentException( 'expOAuthRotatedToken' ) ) );
+        $this->assertTrue( expOAuthRefreshRotation::isDuplicateKey( new Exception( 'SQLSTATE[23000]: Integrity constraint violation: 1062 Duplicate entry' ) ) );
+        $this->assertTrue( expOAuthRefreshRotation::isDuplicateKey( new Exception( 'outer', 0, new Exception( 'SQLSTATE[23505]: duplicate key value' ) ) ) );
+        $this->assertFalse( expOAuthRefreshRotation::isDuplicateKey( new Exception( 'SQLSTATE[HY000]: General error: 2006 MySQL server has gone away' ) ) );
+        $this->assertFalse( expOAuthRefreshRotation::isDuplicateKey( new Exception( 'SQLSTATE[40001]: deadlock' ) ) );
+    }
+
+    public function testAFailedSuccessorIsForgottenAndARevokedSignInIsSeenByTheWinner()
+    {
+        $this->assertTrue( expOAuthRefreshRotation::remember( 'r9', 'app', 14, 3600 ) );
+        expOAuthRefreshRotation::forget( 'r9' );
+        $this->assertNull( expOAuthRefreshRotation::find( 'r9' ) );
+        $this->assertTrue( expOAuthRefreshRotation::remember( 'r9', 'app', 14, 3600 ), 'a retry after a failed successor is a refresh' );
+
+        $since = time();
+        $this->assertFalse( expOAuthRefreshRotation::wasRevokedSince( 'app', 14, $since ) );
+        expOAuthRefreshRotation::markRevoked( 'app', 14 );
+        expOAuthRefreshRotation::markRevoked( 'app', 14 );
+        $this->assertTrue( expOAuthRefreshRotation::wasRevokedSince( 'app', 14, $since ) );
+        $this->assertFalse( expOAuthRefreshRotation::wasRevokedSince( 'app', 15, $since ), 'another user' );
+        $this->assertFalse( expOAuthRefreshRotation::wasRevokedSince( 'app', 14, $since + 5 ), 'a revocation before the rotation' );
+
+        expOAuthRefreshRotation::forgetClient( 'app' );
+        $session = ezcPersistentSessionInstance::get();
+        $this->assertCount( 0, $session->find( $session->createFindQuery( 'expOAuthRotatedToken' ), 'expOAuthRotatedToken' ) );
+    }
 }

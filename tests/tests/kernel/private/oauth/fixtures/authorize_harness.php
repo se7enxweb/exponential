@@ -24,6 +24,7 @@ $request = json_decode( $argv[1], true );
 $_GET = isset( $request['get'] ) ? $request['get'] : array();
 $_POST = isset( $request['post'] ) ? $request['post'] : array();
 $GLOBALS['harnessRequest'] = $request;
+$GLOBALS['harnessSession'] = isset( $request['session'] ) ? $request['session'] : array();
 if ( isset( $request['siteaccess'] ) )
     $GLOBALS['eZCurrentAccess'] = array( 'name' => $request['siteaccess'] );
 
@@ -52,6 +53,9 @@ class eZHTTPTool
     public function postVariable( $name ) { return $_POST[$name]; }
     public function hasGetVariable( $name ) { return isset( $_GET[$name] ); }
     public function getVariable( $name ) { return $_GET[$name]; }
+    public function hasSessionVariable( $name ) { return isset( $GLOBALS['harnessSession'][$name] ); }
+    public function sessionVariable( $name ) { return $GLOBALS['harnessSession'][$name]; }
+    public function setSessionVariable( $name, $value ) { $GLOBALS['harnessSession'][$name] = $value; }
 }
 
 class eZINI
@@ -132,8 +136,12 @@ class ezcPersistentSessionInstance
 class eZTemplate
 {
     public static function factory() { return new self(); }
-    public function setVariable( $name, $value, $namespace = false ) {}
-    public function fetch( $uri ) { harnessResult( array( 'reached' => 'consent' ) ); }
+    public function setVariable( $name, $value, $namespace = false ) { $GLOBALS['harnessTemplate'][$name] = $value; }
+    public function fetch( $uri )
+    {
+        harnessResult( array( 'reached' => 'consent', 'nonce' => $GLOBALS['harnessTemplate']['httpParameters']['ConsentNonce'],
+                              'target' => $GLOBALS['harnessTemplate']['redirect_target'], 'session' => $GLOBALS['harnessSession'] ) );
+    }
 }
 
 class ezpI18n
@@ -169,6 +177,7 @@ require_once dirname( __DIR__, 6 ) . '/kernel/private/rest/classes/oauth/pkce.ph
 require_once dirname( __DIR__, 6 ) . '/kernel/private/rest/classes/oauth/server_metadata.php';
 require_once dirname( __DIR__, 6 ) . '/kernel/private/rest/classes/oauth/refresh_rotation.php';
 require_once dirname( __DIR__, 6 ) . '/kernel/private/rest/classes/oauth/client_policy.php';
+require_once dirname( __DIR__, 6 ) . '/kernel/private/rest/classes/oauth/redirect_uri.php';
 
 $Params = array( 'Module' => null );
 require dirname( __DIR__, 6 ) . '/kernel/private/modules/oauth/authorize.php';

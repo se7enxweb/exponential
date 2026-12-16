@@ -13,7 +13,7 @@
  * application but the site's address and its client_id.
  *
  * The same document is served at {ApiPrefix}/auth/v1/oauth/metadata for hosts that do not pass /.well-known to the
- * installation. rest.ini [OAuthSettings]:
+ * installation; the well-known address is routed by rest.ini [WellKnownSettings] Map[] (expRestWellKnown). rest.ini [OAuthSettings]:
  * - ServerMetadata: enabled (the default) or disabled (both addresses answer 404).
  * - Issuer: the issuer identifier; empty (the default) means the scheme and host of the request. Set it when the
  *   site is reached by several host names, so every one of them names the same issuer.
@@ -37,20 +37,6 @@ class expOAuthServerMetadata
     /** The address of the document, RFC 8414 section 3 */
     const WELL_KNOWN_PATH = '/.well-known/oauth-authorization-server';
 
-    /**
-     * Whether a request address (as the REST request parser leaves it, without the installation's own path) is the
-     * well-known address of the document. The REST kernel then routes it to {ApiPrefix}/auth/v1/oauth/metadata.
-     *
-     * @param mixed $uri
-     * @return bool
-     */
-    public static function isWellKnownPath( $uri )
-    {
-        if ( !is_string( $uri ) )
-            return false;
-        $path = (string)parse_url( $uri, PHP_URL_PATH );
-        return $path === self::WELL_KNOWN_PATH;
-    }
 
     /**
      * Whether the document is served.
@@ -103,9 +89,9 @@ class expOAuthServerMetadata
         if ( expOAuthPkce::plainAllowed( $restINI ) )
             $challengeMethods[] = expOAuthPkce::METHOD_PLAIN;
 
+        // only the authorization code: the implicit grant (response_type=token, ImplicitGrant) is kept for clients
+        // written before, but not offered to new ones (RFC 9700, section 2.1.2)
         $responseTypes = array( 'code' );
-        if ( self::implicitAllowed( $restINI ) )
-            $responseTypes[] = 'token';
 
         return array(
             'issuer' => $issuer,
