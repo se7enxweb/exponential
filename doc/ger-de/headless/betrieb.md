@@ -23,7 +23,7 @@ limits         depth 12, complexity 1000, list 100 (default 25)
 rate limits    600 per user or key, 120 per anonymous address, in 60 s
 persisted      enabled, 1 stored, automatic: signed-in, persisted only: disabled
 cache          persisted queries, at most 86400 s
-introspection  signed-in
+introspection  enabled
 naming         identifier
 schema         fd661f82e524, 92 classes, 894 fields
 extensions     eztags/1 explayouts/2 migration/1 expwt/1 cjw_newsletter/1 cjw_newsletter/events/1
@@ -127,13 +127,14 @@ Programme (Ihr Build, Ihr SSR-Server mit einem Schlüssel) können weiterhin all
 ## Checkliste vor dem Go-live
 
 1. Die Bibliothek ist installiert, und `exp:graphql:status --siteaccess=<public>` sagt `PASS`.
-2. Die API ist nur in den Siteaccesses eingeschaltet, die sie brauchen.
+2. Die API ist nur in den Siteaccesses eingeschaltet, die sie brauchen (standardmäßig ist sie in jedem an: `SiteAccessList[]`,
+   oder `exp:graphql:disable --siteaccess=<name> --apply`, wo sie nicht gewollt ist).
 3. Die Rolle *Anonymous* liest nur, was die Öffentlichkeit sehen darf; prüfen Sie das mit einer anonymen Anfrage eines
    geschützten Knotens (`null` erwartet).
 4. Mutationen sind auf öffentlichen Siteaccesses ausgeschaltet, sofern sie nicht gebraucht werden; schreibende Schlüssel
    gehören eigenen Benutzern mit engen Richtlinien.
 5. Schlüssel sind auf Siteaccesses beschränkt und haben ein Ablaufdatum; ein Rotationstermin steht im Kalender.
-6. `Introspection=signed-in`, `Debug=disabled`.
+6. `Debug=disabled`; `Introspection=signed-in`, wenn der öffentliche Vertrag (der Standard) nicht anonym lesbar sein soll.
 7. CORS listet genau die Origins des Frontends auf, und `ExposedHeaders[]` das, was der Client liest.
 8. Der Request Shield nimmt `/api/**` von der Browserprüfung aus und gibt der API ein Budget
    ([CORS, Ratenlimits und der Request Shield](cors-ratenlimits-und-request-shield.md#regeln-für-api-clients)).
@@ -238,7 +239,7 @@ genaue Anfrage, ihre Zeit, ihren Client und ihren Status.
 | `429` `RATE_LIMITED` | das GraphQL-Ratenlimit | `Retry-After` beachten; das Limit erhöhen; vertrauenswürdige Proxys |
 | `429` mit `Request-Shield-Challenge` | die Browserprüfung des Shield | `challenge-exempt /api/**` |
 | ein Schlüssel scheint ignoriert zu werden, `signedInBy: anonymous` | der Webserver verwirft `Authorization` | den Header an PHP durchreichen |
-| `INTROSPECTION_DISABLED` | anonyme Introspection, oder `contentClasses` anonym | anmelden; `exp:graphql:schema` auf der Konsole verwenden |
+| `INTROSPECTION_DISABLED` | anonyme Introspection, oder `contentClasses` anonym, wo `Introspection=signed-in` gilt | anmelden; `exp:graphql:schema` auf der Konsole verwenden |
 | `VALIDATION` "Cannot query field ..." | ein Feld, das nicht im Schema ist: verborgen, eine Klasse ausgeschlossen, ein anderer Benennungsstil, ein anderer Siteaccess | `exp:graphql:schema --format=summary --siteaccess=<name>` |
 | ein Knoten ist `null` | nicht vorhanden, oder der Benutzer darf ihn nicht lesen, oder seine Klasse ist nicht im Schema | mit `--as=<login>` auf der Konsole prüfen; `ClassList[]` prüfen |
 | `COMPLEXITY_LIMIT` | verschachtelte Listen mit großen Limits | kleineres `limit`, getrennte Anfragen, oder `MaxComplexity` |

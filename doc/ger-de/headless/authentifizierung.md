@@ -85,8 +85,8 @@ Rolle *Anonymous*, wie sie in diesem Siteaccess zugewiesen ist. Diese Rolle lies
 Sektionen der Website.
 
 - Queries: alles, was *Anonymous* lesen darf; der Rest ist `null` oder fehlt.
-- Introspection: standardmäßig abgewiesen (`Introspection=signed-in`); erlauben Sie sie mit `Introspection=enabled`
-  nur auf einem öffentlichen Entwicklungs-Siteaccess.
+- Introspection: standardmäßig erlaubt (`Introspection=enabled`): Anonyme Anfragen lesen den öffentlichen Vertrag, nur die
+  Klassen und Felder, die *Anonymous* lesen darf, und nie die internen Klassen. Mit `Introspection=signed-in` abweisen.
 - Mutationen: abgewiesen (`FORBIDDEN` "Sign in to change content."), es sei denn, `AnonymousMutations=enabled` ist
   gesetzt (ein Gästebuch; die Richtlinien von *Anonymous* entscheiden weiterhin), oder jedes Wurzelfeld der Mutation
   ist eines, das eine Schema-Erweiterung für anonyme Aufrufer öffnet
@@ -375,7 +375,9 @@ Recht, das sein Besitzer nicht besitzt.
 - **Nur lesender öffentlicher Siteaccess.** Für einen Siteaccess, der nur Besucher bedient, `MutationsEnabled=disabled`
   (`./console exp:graphql:disable --siteaccess=<name> --mutations --apply`).
 - **Beschränken Sie anonyme Clients auf Ihre Queries** mit `PersistedQueriesOnly=anonymous`.
-- **Lassen Sie Introspection in der Produktion nur für Angemeldete zu** (`Introspection=signed-in`, der Standard).
+- **Entscheiden Sie über die Introspection**: Der Standard `Introspection=enabled` zeigt anonymen Anfragen den
+  öffentlichen Vertrag (die Klassen, die *Anonymous* lesen darf); `Introspection=signed-in` behält das Schema angemeldeten
+  Anfragen vor.
 - **Lassen Sie `Debug=disabled`** in der Produktion: Die Debug-Ausgabe enthält Pfade und Code.
 - **Beobachten Sie das Audit.** Abweisungen mit dem Grund `secret` oder `unknown` von einer Adresse bedeuten, dass
   jemand rät.

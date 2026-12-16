@@ -89,7 +89,7 @@ class Expgraphqlwebhooks extends \Exponential\Runnable\Command
         $apply = !empty( $options['apply'] );
         $out = $this->cli();
         $webhooks = \expGraphQLWebhooks::fromSettings();
-        if ( \expGraphQL::setting( 'Enabled', 'disabled' ) !== 'enabled' )
+        if ( \expGraphQL::setting( 'Enabled', 'enabled' ) !== 'enabled' )
             $out->warning( 'WARN the GraphQL API is switched off: no events are written and nothing is sent (./console exp:graphql:enable)' );
 
         if ( isset( $options['add'] ) && $options['add'] !== false && $options['add'] !== '' )
