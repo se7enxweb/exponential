@@ -115,6 +115,21 @@ was für mehr auszuführen ist.
 ./console exp:encryption:keys:rotate     # ein neuer Site-Schlüssel; der alte stillgelegt (er entschlüsselt weiter); jeder Wert neu verschlüsselt
 ```
 
+## Ein KMS oder HSM und ein Wiederherstellungsschlüssel
+
+Ist `[KeySettings] KmsProvider` auf eine Klasse gesetzt, die `expEncryptionKmsProvider` implementiert, hält der
+Geheimnisspeicher von jedem neuen Schlüssel nur den eingepackten geheimen Teil; der Dienst packt ihn aus, wenn ein
+Vorgang ihn braucht. Der Kernel bringt `expEncryptionKmsCommandProvider` mit, der zwei Befehle Ihrer Wahl ausführt
+(`[KmsCommandSettings] WrapCommand[]`, `UnwrapCommand[]`: base64 auf stdin, das Ergebnis auf stdout; `{key}` ist die
+Schlüssel-ID), sodass jedes Vault-, Cloud-KMS- oder PKCS#11-Werkzeug das Einpacken übernehmen kann.
+
+Die Hinterlegung ist standardmäßig aus. Ist `[KeySettings] RecoveryKey` auf die ID eines sodium-Schlüsselpaars
+gesetzt, dessen geheimen Teil Sie offline aufbewahren (anderswo erzeugt, als öffentlicher Schlüssel importiert), wird
+der geheime Teil jedes neuen Schlüssels zusätzlich für ihn versiegelt aufbewahrt. Geht der Schlüssel des
+Geheimnisspeichers je verloren, holt `./console exp:encryption:keys:recover --key=<id> < recovery-key` einen Schlüssel
+zurück. Wer den Wiederherstellungsschlüssel hat, kann alles lesen: verwahren Sie ihn wie das Empfindlichste, das Sie
+besitzen.
+
 ## Wer was sieht
 
 | Wer | Sieht |

@@ -105,6 +105,19 @@ decrypts every version, draft and translation; without it, the class store does 
 ./console exp:encryption:keys:rotate     # a new site key; the old one retired (it still decrypts); every value re-encrypted
 ```
 
+## A KMS or HSM, and a recovery key
+
+With `[KeySettings] KmsProvider` set to a class implementing `expEncryptionKmsProvider`, the secret store keeps only the
+wrapped secret part of every new key; the service unwraps it when an operation needs it. The kernel brings
+`expEncryptionKmsCommandProvider`, which runs two commands of your choice (`[KmsCommandSettings] WrapCommand[]`,
+`UnwrapCommand[]`: base64 on stdin, the result on stdout; `{key}` is the key id), so any Vault, cloud KMS or PKCS#11
+tool can do the wrapping.
+
+Escrow is off by default. With `[KeySettings] RecoveryKey` set to the id of a sodium key pair whose secret part you keep
+offline (made elsewhere, imported as a public key), every new key's secret part is also kept sealed to it. If the
+secret store key is ever lost, `./console exp:encryption:keys:recover --key=<id> < recovery-key` brings a key back.
+Whoever holds the recovery key can read everything: keep it like the most sensitive thing you own.
+
 ## Who sees what
 
 | Who | Sees |
