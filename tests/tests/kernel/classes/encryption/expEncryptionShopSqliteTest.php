@@ -14,6 +14,11 @@
  *          encryption is off; anonymize() removes the personal data of old orders or of one customer; exportCustomer()
  *          gives a customer's data decrypted
  *  ES-07 - saveSettings() writes the siteaccess's shop.ini.append.php through the INI editor and audits the change
+ *  ES-08 - Crypto-shredding: an order's data key destroyed, its data cannot be read any more, another order's can;
+ *          anonymize() shreds before it empties the fields
+ *  ES-09 - Item option texts with FieldList item_options: stored encrypted, read for whom may read the order
+ *  ES-10 - A generated order file (an invoice PDF) stored encrypted at rest under the order's data key, read back by
+ *          whom may read the order, null for others, unreadable after crypto-shredding
  *  ES-04 - The access rule: the SiteAccess limitation of encryption/decrypt by the siteaccess's crc32
  *
  * @copyright Copyright (C) 1998 - 2026 Exponential Foundation and 7x; All rights reserved.
@@ -71,7 +76,7 @@ class expEncryptionShopSqliteTest extends PHPUnit\Framework\TestCase
         $schema = expKernelTableSchema::read( expDataTableTestLoader::root() . '/share/db_schema.dba' );
         $messages = array();
         $this->assertTrue( expKernelTableSchema::install( array( 'exp_secret', 'exp_encryption_key', 'exp_encryption_setting', 'exp_encryption_audit',
-                                                                 'ezorder', 'ezuser', 'ezuser_setting', 'ezcontentobject', 'ezcontentclass',
+                                                                 'ezorder', 'ezproductcollection_item', 'ezproductcollection_item_opt', 'ezuser', 'ezuser_setting', 'ezcontentobject', 'ezcontentclass',
                                                                  'ezcontent_language', 'ezuser_role', 'ezrole', 'ezpolicy', 'ezpolicy_limitation',
                                                                  'ezpolicy_limitation_value' ), $this->db, $schema, $messages ), implode( '; ', $messages ) );
         expEncryption::setInstance( null );
@@ -142,7 +147,11 @@ class expEncryptionShopSqliteTest extends PHPUnit\Framework\TestCase
         $this->assertStringNotContainsString( 'Muster', $row['data_text_1'] . $row['data_text_2'] . $row['email'] );
         $this->assertMatchesRegularExpression( '/^b[0-9a-f]{32}$/', $row['email'] );
         $keyID = expEncryptionEnvelope::describe( $row['data_text_1'] )['key'];
-        $this->assertSame( 'shop:shop_de', expEncryption::instance()->keyStore()->get( $keyID )->owner );
+        $key = expEncryption::instance()->keyStore()->get( $keyID );
+        $this->assertSame( 'order:shop_de', $key->owner, 'a data key of its own' );
+        $this->assertStringStartsWith( 'wrapped:$expenc$1$sodium$xchacha20poly1305$', expSecrets::get( $key->secretName ), 'wrapped by the shop key' );
+        $wrapper = expEncryptionEnvelope::describe( substr( expSecrets::get( $key->secretName ), 8 ) )['key'];
+        $this->assertSame( 'shop:shop_de', expEncryption::instance()->keyStore()->get( $wrapper )->owner );
     }
 
     /** ES-02 */
@@ -276,6 +285,78 @@ class expEncryptionShopSqliteTest extends PHPUnit\Framework\TestCase
             foreach ( new RecursiveIteratorIterator( new RecursiveDirectoryIterator( $root, FilesystemIterator::SKIP_DOTS ), RecursiveIteratorIterator::CHILD_FIRST ) as $f )
                 $f->isDir() ? @rmdir( $f->getPathname() ) : @unlink( $f->getPathname() );
             @rmdir( $root );
+        }
+    }
+
+    /** ES-08 */
+    public function testCryptoShredding()
+    {
+        $a = $this->order( 'shop_de' );
+        $b = $this->order( 'shop_de' );
+        $rowA = $this->row( $a->attribute( 'id' ) );
+        $this->assertNotSame( expEncryptionEnvelope::describe( $rowA['data_text_1'] )['key'],
+                              expEncryptionEnvelope::describe( $this->row( $b->attribute( 'id' ) )['data_text_1'] )['key'], 'one data key per order' );
+        $this->newRequest();
+        $this->assertSame( 1, expEncryptionShop::shredOrder( eZOrder::fetch( (int)$a->attribute( 'id' ) ) ) );
+        $this->newRequest();
+        $this->assertSame( '', eZOrder::fetch( (int)$a->attribute( 'id' ) )->attribute( 'data_text_1' ), 'shredded' );
+        $this->assertSame( self::XML, eZOrder::fetch( (int)$b->attribute( 'id' ) )->attribute( 'data_text_1' ), 'the other order is untouched' );
+        $this->assertSame( $rowA['data_text_1'], $this->row( $a->attribute( 'id' ) )['data_text_1'], 'the ciphertext is still there, unreadable' );
+        $this->assertContains( 'key.shred', array_column( (array)expEncryptionAudit::$recordsForTest, 'operation' ), 'audited' );
+    }
+
+    /** ES-09 */
+    public function testItemOptionTexts()
+    {
+        expEncryptionShop::$settingsForTest = array( 'shop_de' => array( 'Enabled' => 'enabled', 'FieldList' => array( 'account', 'item_options' ) ) );
+        expEncryptionShop::$currentSiteaccessForTest = 'shop_de';
+        try
+        {
+            $this->db->query( 'INSERT INTO ezproductcollection_item ( id, productcollection_id, contentobject_id, item_count, price, is_vat_inc, vat_value, discount, name ) VALUES ( 70, 1, 5, 1, 10, 1, 19, 0, \'Ring\' )' );
+            $option = eZProductCollectionItemOption::create( 70, 1, 'Engraving', 'Für Anna, 4711', 0, 5 );
+            $option->store();
+            $row = $this->db->arrayQuery( 'SELECT name, value FROM ezproductcollection_item_opt WHERE id = ' . (int)$option->attribute( 'id' ) )[0];
+            $this->assertStringContainsString( '$ord:shop_de:opt$', $row['value'] );
+            $this->assertStringNotContainsString( 'Anna', $row['value'] . $row['name'] );
+            $this->order( 'shop_de' );
+            $this->newRequest();
+            $read = eZProductCollectionItemOption::fetchList( 70 )[0];
+            $this->assertSame( 'Für Anna, 4711', $read->attribute( 'value' ) );
+            $this->allowed = false;
+            $this->newRequest();
+            $this->assertSame( '', eZProductCollectionItemOption::fetchList( 70 )[0]->attribute( 'value' ) );
+        }
+        finally
+        {
+            expEncryptionShop::$currentSiteaccessForTest = null;
+        }
+    }
+
+    /** ES-10 */
+    public function testOrderFilesAtRest()
+    {
+        $order = $this->order( 'shop_de' );
+        $pdf = "%PDF-1.7\n" . str_repeat( 'Rechnung Jörg Muster ', 50 );
+        $path = expEncryptionShop::storeOrderFile( $order, 'invoice.pdf', $pdf );
+        try
+        {
+            $this->assertStringEndsWith( '/encrypted-orders/' . $order->attribute( 'id' ) . '/invoice.pdf.enc', $path );
+            $stored = (string)eZClusterFileHandler::instance( $path )->fetchContents();
+            $this->assertStringStartsWith( '$expenc$1$sodium$xchacha20poly1305$order-', $stored );
+            $this->assertStringNotContainsString( 'Muster', $stored );
+            $this->newRequest();
+            $this->assertSame( $pdf, expEncryptionShop::readOrderFile( eZOrder::fetch( (int)$order->attribute( 'id' ) ), 'invoice.pdf' ) );
+            $this->allowed = false;
+            $this->newRequest();
+            $this->assertNull( expEncryptionShop::readOrderFile( eZOrder::fetch( (int)$order->attribute( 'id' ) ), 'invoice.pdf' ) );
+            $this->allowed = true;
+            expEncryptionShop::shredOrder( eZOrder::fetch( (int)$order->attribute( 'id' ) ) );
+            $this->newRequest();
+            $this->assertNull( expEncryptionShop::readOrderFile( eZOrder::fetch( (int)$order->attribute( 'id' ) ), 'invoice.pdf' ), 'shredded' );
+        }
+        finally
+        {
+            eZClusterFileHandler::instance( $path )->delete();
         }
     }
 }

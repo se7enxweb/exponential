@@ -95906,5 +95906,9 @@ Sie müssen die Klasse des Knotens mit der Tauschfunktion ändern.</translation>
         <source>The settings could not be written: %reason</source>
         <translation>Die Einstellungen konnten nicht geschrieben werden: %reason</translation>
     </message>
+    <message>
+        <source>Option texts of basket and order items (e.g. an engraving)</source>
+        <translation>Optionstexte von Warenkorb- und Bestellpositionen (z. B. eine Gravur)</translation>
+    </message>
 </context>
 </TS>

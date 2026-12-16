@@ -142,6 +142,15 @@ Aufbewahrung (personenbezogene Daten nach so vielen Tagen entfernt) und den Schl
 erneut abgefragt; das Ein- oder Ausschalten schreibt die vorhandenen Bestellungen neu, im Hintergrund, wenn die
 Job-Warteschlange läuft. Die Einstellungen landen in der `shop.ini.append.php` des Siteaccess, `[EncryptionSettings]`.
 
+Jede Bestellung erhält einen eigenen Datenschlüssel (`OrderKeys=enabled`, der Standard), eingepackt durch den Schlüssel
+des Siteaccess: Aufbewahrungsfrist und Löschung vernichten zuerst diesen Schlüssel (Crypto-Shredding), sodass auch eine
+Kopie der Bestellung anderswo nicht mehr lesbar ist. Die Optionstexte von Warenkorb- und Bestellpositionen (eine
+Gravur, eine Widmung) werden ebenfalls verschlüsselt, wenn die Feldliste `item_options` nennt. Erzeugte Bestelldateien
+(eine Rechnung oder ein Lieferschein als PDF, ein Versandetikett) liegen verschlüsselt über
+`expEncryptionShop::storeOrderFile()` und werden mit `readOrderFile()` gelesen, auf lokaler Platte, DFS oder S3
+gleichermaßen. Beträge und Summen bleiben lesbar: es sind Zahlen, die Statistik und Buchhaltung zusammenrechnen.
+Zahlungsanbieter dürfen nie Kartendaten speichern; ihre eigenen Tabellen schützen sie selbst.
+
 Der Kunde liest seine eigenen Bestellungen; Administratoren brauchen `shop/administrate` und `encryption/decrypt` mit
 der SiteAccess-Begrenzung dieses Shops. Zahlungsanbieter und die Bestellmails erhalten die Bestellung, bevor sie
 gespeichert wird.
