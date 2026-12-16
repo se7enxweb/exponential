@@ -3,8 +3,9 @@
 Diese Anleitung ist für Administratoren und Entwickler von Exponential 6.0.15+. Sie zeigt, wie die Werte eines
 Klassenattributs verschlüsselt gespeichert werden, wer sie sieht, was Suche, Sortierung und die Caches mit ihnen tun
 und wie die Schlüssel aufbewahrt werden. Das Verschlüsselungssystem des Kernels heißt **expEncryption**; es arbeitet
-mit Treibern, sodass ein gespeichertes Format mehreren Verschlüsselungssystemen dient. Der erste Treiber des Kernels
-ist libsodium (XChaCha20-Poly1305, X25519 Sealed Boxes, Ed25519).
+mit Treibern, sodass ein gespeichertes Format mehreren Verschlüsselungssystemen dient. Der Kernel bringt zwei Treiber
+mit: libsodium (XChaCha20-Poly1305, X25519 Sealed Boxes, Ed25519; der Standard) und OpenPGP (GnuPG 2.1+,
+Curve25519-Schlüssel).
 
 [Anleitungen](../README.md) · Siehe auch: [Geheimnisspeicher](../../funktionen/6.0/geheimnisspeicher.md)
 
@@ -94,6 +95,24 @@ echo -n 'Text' | ./console exp:encryption:encrypt --context=note    # ein Umschl
 ```
 
 Klartext geht nie durch eine Datei: encrypt und decrypt lesen stdin und schreiben stdout. `--format=json` für Maschinen.
+
+## OpenPGP-Schlüssel
+
+Der OpenPGP-Treiber führt `gpg` (GnuPG 2.1 oder neuer; Gpg4win unter Windows) über Pipes aus, nie mit einer Datei
+mit Klartext, in einem eigenen Schlüsselbund unter `var/encryption/keyring/gnupg` (außerhalb des Web-Stammverzeichnisses).
+`exp:encryption:status` zeigt, ob gpg gefunden wurde.
+
+```bash
+./console exp:encryption:keys:generate --driver=openpgp --label="OpenPGP-Schlüssel der Site"   # Ed25519 + Curve25519
+./console exp:encryption:keys:export --key=openpgp-<id> > site-key.asc                          # der öffentliche Schlüssel
+./console exp:encryption:keys:import --driver=openpgp --owner=user:14 < user.asc                 # der eines Benutzers
+echo -n 'Text' | ./console exp:encryption:encrypt --key=openpgp-<id>                              # ein Umschlag für ihn
+```
+
+Der geheime Teil eines Schlüssels liegt im Schlüsselbund des Knotens, geschützt durch eine zufällige Passphrase, und im
+Geheimnisspeicher (die Passphrase und der geschützte Schlüssel); ein Knoten eines Clusters, dessen Schlüsselbund ihn
+nicht hat, importiert ihn bei der ersten Verwendung. Werte, die für den öffentlichen Schlüssel eines Benutzers
+verschlüsselt sind, kann nur dieser Benutzer lesen, nie der Server.
 
 ## Das Protokoll
 
