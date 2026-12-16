@@ -1930,5 +1930,9 @@
     "shell:refreshmanifest": {
         "en": "Refresh share/filelist.md5 for the files changed since the manifest last changed, check it, and optionally commit and push it",
         "de": "share/filelist.md5 für die Dateien aktualisieren, die sich seit der letzten Änderung des Manifests geändert haben, es prüfen und optional committen und pushen"
+    },
+    "ini:extension/ezjscore/settings/ezjscore.ini [ezjscServer_usernotification]": {
+        "en": "File=kernel/classes/debugbar/expdebugbarserverfunctions.php",
+        "de": "File=kernel/classes/debugbar/expdebugbarserverfunctions.php"
     }
 }
