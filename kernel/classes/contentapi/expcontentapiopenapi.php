@@ -98,6 +98,17 @@ class expContentApiOpenApi
     }
 
     /**
+     * The content API alone: no classes and no operations of feature sets (what core() was before 6.0.15). The base a
+     * catalogue of operations is added to (exp:api:operations:export, the tests of the sets).
+     *
+     * @return self
+     */
+    public static function contentApi()
+    {
+        return new self( new expGraphQLClassCatalogue( array() ), new expGraphQLNaming() );
+    }
+
+    /**
      * The feature sets whose operations the core document carries: what the editor mode of an app needs besides the
      * reads (drafts, publish and discard, versions and approvals; uploads; what the user may do). Every other set is in
      * the extended document only.
@@ -295,7 +306,38 @@ class expContentApiOpenApi
             if ( $this->optionalOperations )
                 $this->document = self::markOptional( $this->document, $coreProblem );
         }
+        $this->document = self::withConditionalGets( $this->document );
         return $this->document;
+    }
+
+    /**
+     * Every GET that can answer 304 takes If-None-Match: the server compares the ETag of each 200 answer (lists too), and
+     * a generated client needs the header as a parameter to send it.
+     *
+     * @param array $document
+     * @return array
+     */
+    protected static function withConditionalGets( array $document )
+    {
+        foreach ( $document['paths'] as $path => $item )
+        {
+            if ( !isset( $item['get']['responses']['304'] ) )
+                continue;
+            $parameters = isset( $item['get']['parameters'] ) ? $item['get']['parameters'] : array();
+            $has = false;
+            foreach ( $parameters as $parameter )
+            {
+                if ( ( isset( $parameter['$ref'] ) && $parameter['$ref'] === '#/components/parameters/IfNoneMatch' )
+                     || ( isset( $parameter['name'], $parameter['in'] ) && strcasecmp( $parameter['name'], 'If-None-Match' ) === 0 && $parameter['in'] === 'header' ) )
+                    $has = true;
+            }
+            if ( !$has )
+            {
+                $parameters[] = self::parameterRef( 'IfNoneMatch' );
+                $document['paths'][$path]['get']['parameters'] = $parameters;
+            }
+        }
+        return $document;
     }
 
     /**

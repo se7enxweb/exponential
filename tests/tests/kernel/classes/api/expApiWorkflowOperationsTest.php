@@ -91,7 +91,7 @@ class expApiWorkflowOperationsTest extends PHPUnit\Framework\TestCase
             $this->assertSame( $id === 'workflows.processes.cancel' ? 'mutation' : 'query', $operation['kind'], "$id" );
         }
         $this->assertSame( 'edit', $catalogue->operation( 'workflows.processes.cancel' )['scope'] );
-        $document = expContentApiOpenApi::core()->withOperations( $catalogue )->document();
+        $document = expContentApiOpenApi::contentApi()->withOperations( $catalogue )->document();
         $this->assertSame( 'workflowsProcessesCancel', $document['paths']['/workflows/processes/{id}/cancel']['post']['operationId'] );
         $this->assertSame( array( 'waiting', 'stopped', 'all' ), $catalogue->operation( 'workflows.processes' )['input']['properties']['status']['enum'],
                            'the filters of the process list' );

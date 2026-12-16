@@ -43,7 +43,7 @@ class expApiMediaOperationsTest extends PHPUnit\Framework\TestCase
         $this->assertSame( 'mediaFocalPointSet', $set['name'] );
         $this->assertContains( 'expApiMediaOperations', expApiOperationCatalogue::listSetting( 'ProviderList' ) );
         $this->assertNotContains( 'media', expApiOperationCatalogue::listSetting( 'EnabledSetList' ), 'off by default' );
-        $document = expContentApiOpenApi::core()->withOperations( $catalogue )->document();
+        $document = expContentApiOpenApi::contentApi()->withOperations( $catalogue )->document();
         $this->assertSame( 'mediaImage', $document['paths']['/media/images/{contentId}/{attribute}']['get']['operationId'] );
     }
 

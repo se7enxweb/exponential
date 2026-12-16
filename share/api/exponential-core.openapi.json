@@ -3,12 +3,12 @@
     "info": {
         "title": "Exponential content API",
         "description": "The content REST API of an Exponential site, generated from its content classes. Version 1 of the API; the build metadata of info.version is the schema hash.",
-        "version": "1.0.0+f2c92a7e8b1c",
+        "version": "1.0.0+0556a3d039d1",
         "license": {
             "name": "GPL-2.0-or-later",
             "identifier": "GPL-2.0-or-later"
         },
-        "x-exponential-schema-hash": "f2c92a7e8b1c"
+        "x-exponential-schema-hash": "0556a3d039d1"
     },
     "security": [
         {},
@@ -66,6 +66,9 @@
                         },
                         "style": "form",
                         "explode": false
+                    },
+                    {
+                        "$ref": "#/components/parameters/IfNoneMatch"
                     }
                 ],
                 "responses": {
@@ -135,6 +138,9 @@
                         "style": "form",
                         "explode": false,
                         "description": "module/function pairs."
+                    },
+                    {
+                        "$ref": "#/components/parameters/IfNoneMatch"
                     }
                 ],
                 "responses": {
@@ -223,7 +229,12 @@
                     "403": {
                         "$ref": "#/components/responses/Forbidden"
                     }
-                }
+                },
+                "parameters": [
+                    {
+                        "$ref": "#/components/parameters/IfNoneMatch"
+                    }
+                ]
             }
         },
         "/classes/{identifier}": {
@@ -242,6 +253,9 @@
                         "schema": {
                             "type": "string"
                         }
+                    },
+                    {
+                        "$ref": "#/components/parameters/IfNoneMatch"
                     }
                 ],
                 "responses": {
@@ -725,7 +739,12 @@
                 "x-graphql-field": "Query.editorialCapabilities",
                 "x-exponential-scope": "read",
                 "description": "Optional: part of the feature set editorial; a site that has not switched it on (rest.ini [ApiOperationSettings] EnabledSetList[]) answers 404.",
-                "x-exponential-feature-set": "editorial"
+                "x-exponential-feature-set": "editorial",
+                "parameters": [
+                    {
+                        "$ref": "#/components/parameters/IfNoneMatch"
+                    }
+                ]
             }
         },
         "/editorial/content": {
@@ -891,6 +910,9 @@
                             "minimum": 0,
                             "default": 0
                         }
+                    },
+                    {
+                        "$ref": "#/components/parameters/IfNoneMatch"
                     }
                 ],
                 "responses": {
@@ -1228,6 +1250,9 @@
                             "minimum": 0,
                             "default": 0
                         }
+                    },
+                    {
+                        "$ref": "#/components/parameters/IfNoneMatch"
                     }
                 ],
                 "responses": {
@@ -1319,6 +1344,9 @@
                             "description": "Default: the object's main language."
                         },
                         "description": "Default: the object's main language."
+                    },
+                    {
+                        "$ref": "#/components/parameters/IfNoneMatch"
                     }
                 ],
                 "responses": {
@@ -1457,6 +1485,9 @@
                             "type": "integer",
                             "minimum": 1
                         }
+                    },
+                    {
+                        "$ref": "#/components/parameters/IfNoneMatch"
                     }
                 ],
                 "responses": {
@@ -1594,6 +1625,9 @@
                             "type": "integer",
                             "minimum": 1
                         }
+                    },
+                    {
+                        "$ref": "#/components/parameters/IfNoneMatch"
                     }
                 ],
                 "responses": {
@@ -1858,6 +1892,9 @@
                             "minimum": 0,
                             "default": 0
                         }
+                    },
+                    {
+                        "$ref": "#/components/parameters/IfNoneMatch"
                     }
                 ],
                 "responses": {
@@ -1927,6 +1964,9 @@
                             "type": "integer",
                             "minimum": 1
                         }
+                    },
+                    {
+                        "$ref": "#/components/parameters/IfNoneMatch"
                     }
                 ],
                 "responses": {
@@ -2073,6 +2113,9 @@
                             "description": "Default: the draft's initial language."
                         },
                         "description": "Default: the draft's initial language."
+                    },
+                    {
+                        "$ref": "#/components/parameters/IfNoneMatch"
                     }
                 ],
                 "responses": {
@@ -2533,6 +2576,9 @@
                             "minimum": 1,
                             "maximum": 10
                         }
+                    },
+                    {
+                        "$ref": "#/components/parameters/IfNoneMatch"
                     }
                 ],
                 "responses": {
@@ -2621,7 +2667,12 @@
                 "x-graphql-field": "Query.mediaAliases",
                 "x-exponential-scope": "read",
                 "description": "Optional: part of the feature set media; a site that has not switched it on (rest.ini [ApiOperationSettings] EnabledSetList[]) answers 404.",
-                "x-exponential-feature-set": "media"
+                "x-exponential-feature-set": "media",
+                "parameters": [
+                    {
+                        "$ref": "#/components/parameters/IfNoneMatch"
+                    }
+                ]
             }
         },
         "/media/files/{contentId}/{attribute}": {
@@ -2658,6 +2709,9 @@
                             "type": "string",
                             "pattern": "^[a-z]{3}-[A-Z]{2}$"
                         }
+                    },
+                    {
+                        "$ref": "#/components/parameters/IfNoneMatch"
                     }
                 ],
                 "responses": {
@@ -2752,6 +2806,9 @@
                         "style": "form",
                         "explode": false,
                         "description": "The aliases to answer (default: every alias of AliasList[])."
+                    },
+                    {
+                        "$ref": "#/components/parameters/IfNoneMatch"
                     }
                 ],
                 "responses": {
@@ -3026,6 +3083,9 @@
                             "type": "string",
                             "pattern": "^[0-9a-f]{32}$"
                         }
+                    },
+                    {
+                        "$ref": "#/components/parameters/IfNoneMatch"
                     }
                 ],
                 "responses": {
@@ -3169,7 +3229,12 @@
                     "403": {
                         "$ref": "#/components/responses/Forbidden"
                     }
-                }
+                },
+                "parameters": [
+                    {
+                        "$ref": "#/components/parameters/IfNoneMatch"
+                    }
+                ]
             }
         },
         "/resolve": {
@@ -3293,6 +3358,9 @@
                     },
                     {
                         "$ref": "#/components/parameters/Cursor"
+                    },
+                    {
+                        "$ref": "#/components/parameters/IfNoneMatch"
                     }
                 ],
                 "responses": {
@@ -3373,7 +3441,12 @@
                     "429": {
                         "$ref": "#/components/responses/TooManyRequests"
                     }
-                }
+                },
+                "parameters": [
+                    {
+                        "$ref": "#/components/parameters/IfNoneMatch"
+                    }
+                ]
             }
         }
     },

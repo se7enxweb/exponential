@@ -72,7 +72,7 @@ class expApiContentClassOperationsTest extends PHPUnit\Framework\TestCase
             $this->assertNotEmpty( $operation['problems'], "$id names its problems" );
             $this->assertSame( 'query', $operation['kind'], "$id only reads" );
         }
-        $document = expContentApiOpenApi::core()->withOperations( $catalogue )->document();
+        $document = expContentApiOpenApi::contentApi()->withOperations( $catalogue )->document();
         $this->assertSame( 'contentclassesGet', $document['paths']['/contentclasses/{id}']['get']['operationId'] );
         $this->assertSame( 'contentclassesGroups', $document['paths']['/contentclasses/groups']['get']['operationId'] );
         $this->assertArrayHasKey( '/classes', $document['paths'], 'the contract\'s own classes stay where they are' );

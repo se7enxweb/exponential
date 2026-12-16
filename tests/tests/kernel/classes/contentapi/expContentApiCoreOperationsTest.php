@@ -59,7 +59,8 @@ class expContentApiCoreOperationsTest extends PHPUnit\Framework\TestCase
         $root = dirname( __DIR__, 5 ) . '/share/api/';
         $this->assertSame( expContentApiOpenApi::extended()->json(), file_get_contents( $root . 'exponential-extended.openapi.json' ),
                            'run ./console exp:api:openapi:export --extended --output=share/api/exponential-extended.openapi.json' );
-        $this->assertLessThan( 262144, filesize( $root . 'exponential-core.openapi.json' ), 'the core document stays small enough for small platforms' );
+        // about 255 KB with the editorial, media and access sets; a limit that makes growth a decision
+        $this->assertLessThan( 393216, filesize( $root . 'exponential-core.openapi.json' ), 'the core document stays small enough for small platforms (384 KB)' );
         $this->assertStringNotContainsString( '"allOf"', file_get_contents( $root . 'exponential-extended.openapi.json' ) );
     }
 

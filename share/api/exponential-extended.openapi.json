@@ -3,12 +3,12 @@
     "info": {
         "title": "Exponential content API",
         "description": "The content REST API of an Exponential site, generated from its content classes. Version 1 of the API; the build metadata of info.version is the schema hash.",
-        "version": "1.0.0+4bfdb5789df4",
+        "version": "1.0.0+56e60c54c730",
         "license": {
             "name": "GPL-2.0-or-later",
             "identifier": "GPL-2.0-or-later"
         },
-        "x-exponential-schema-hash": "4bfdb5789df4"
+        "x-exponential-schema-hash": "56e60c54c730"
     },
     "security": [
         {},
@@ -194,6 +194,9 @@
                         },
                         "style": "form",
                         "explode": false
+                    },
+                    {
+                        "$ref": "#/components/parameters/IfNoneMatch"
                     }
                 ],
                 "responses": {
@@ -263,6 +266,9 @@
                         "style": "form",
                         "explode": false,
                         "description": "module/function pairs."
+                    },
+                    {
+                        "$ref": "#/components/parameters/IfNoneMatch"
                     }
                 ],
                 "responses": {
@@ -440,7 +446,12 @@
                 "x-graphql-field": "Query.accountApiKeysList",
                 "x-exponential-scope": "read",
                 "description": "Optional: part of the feature set account; a site that has not switched it on (rest.ini [ApiOperationSettings] EnabledSetList[]) answers 404.",
-                "x-exponential-feature-set": "account"
+                "x-exponential-feature-set": "account",
+                "parameters": [
+                    {
+                        "$ref": "#/components/parameters/IfNoneMatch"
+                    }
+                ]
             }
         },
         "/account/api-keys/{id}": {
@@ -741,7 +752,12 @@
                 "x-graphql-field": "Query.accountGdprExport",
                 "x-exponential-scope": "read",
                 "description": "Optional: part of the feature set account; a site that has not switched it on (rest.ini [ApiOperationSettings] EnabledSetList[]) answers 404.",
-                "x-exponential-feature-set": "account"
+                "x-exponential-feature-set": "account",
+                "parameters": [
+                    {
+                        "$ref": "#/components/parameters/IfNoneMatch"
+                    }
+                ]
             }
         },
         "/account/me": {
@@ -790,7 +806,12 @@
                 "x-graphql-field": "Query.accountMe",
                 "x-exponential-scope": "read",
                 "description": "Optional: part of the feature set account; a site that has not switched it on (rest.ini [ApiOperationSettings] EnabledSetList[]) answers 404.",
-                "x-exponential-feature-set": "account"
+                "x-exponential-feature-set": "account",
+                "parameters": [
+                    {
+                        "$ref": "#/components/parameters/IfNoneMatch"
+                    }
+                ]
             }
         },
         "/account/password": {
@@ -912,7 +933,12 @@
                 "x-graphql-field": "Query.accountPreferencesGet",
                 "x-exponential-scope": "read",
                 "description": "Optional: part of the feature set account; a site that has not switched it on (rest.ini [ApiOperationSettings] EnabledSetList[]) answers 404.",
-                "x-exponential-feature-set": "account"
+                "x-exponential-feature-set": "account",
+                "parameters": [
+                    {
+                        "$ref": "#/components/parameters/IfNoneMatch"
+                    }
+                ]
             },
             "patch": {
                 "operationId": "accountPreferencesSet",
@@ -1030,7 +1056,12 @@
                 "x-graphql-field": "Query.accountProfileGet",
                 "x-exponential-scope": "read",
                 "description": "Optional: part of the feature set account; a site that has not switched it on (rest.ini [ApiOperationSettings] EnabledSetList[]) answers 404.",
-                "x-exponential-feature-set": "account"
+                "x-exponential-feature-set": "account",
+                "parameters": [
+                    {
+                        "$ref": "#/components/parameters/IfNoneMatch"
+                    }
+                ]
             },
             "patch": {
                 "operationId": "accountProfileUpdate",
@@ -1158,6 +1189,9 @@
                             "maximum": 100,
                             "default": 10
                         }
+                    },
+                    {
+                        "$ref": "#/components/parameters/IfNoneMatch"
                     }
                 ],
                 "responses": {
@@ -1241,6 +1275,9 @@
                         },
                         "style": "form",
                         "explode": false
+                    },
+                    {
+                        "$ref": "#/components/parameters/IfNoneMatch"
                     }
                 ],
                 "responses": {
@@ -1301,6 +1338,9 @@
                             "type": "integer",
                             "minimum": 1
                         }
+                    },
+                    {
+                        "$ref": "#/components/parameters/IfNoneMatch"
                     }
                 ],
                 "responses": {
@@ -1391,7 +1431,12 @@
                 "x-graphql-field": "Query.auditChains",
                 "x-exponential-scope": "read",
                 "description": "Optional: part of the feature set audit; a site that has not switched it on (rest.ini [ApiOperationSettings] EnabledSetList[]) answers 404.",
-                "x-exponential-feature-set": "audit"
+                "x-exponential-feature-set": "audit",
+                "parameters": [
+                    {
+                        "$ref": "#/components/parameters/IfNoneMatch"
+                    }
+                ]
             }
         },
         "/audit/events": {
@@ -1530,6 +1575,9 @@
                             "minimum": 0,
                             "default": 0
                         }
+                    },
+                    {
+                        "$ref": "#/components/parameters/IfNoneMatch"
                     }
                 ],
                 "responses": {
@@ -1590,6 +1638,9 @@
                             "type": "string",
                             "pattern": "^[A-Za-z0-9_.:\\-]{1,100}$"
                         }
+                    },
+                    {
+                        "$ref": "#/components/parameters/IfNoneMatch"
                     }
                 ],
                 "responses": {
@@ -1740,6 +1791,9 @@
                             "minimum": 0,
                             "default": 0
                         }
+                    },
+                    {
+                        "$ref": "#/components/parameters/IfNoneMatch"
                     }
                 ],
                 "responses": {
@@ -1887,7 +1941,12 @@
                 "x-graphql-field": "Query.bookmarksFolders",
                 "x-exponential-scope": "read",
                 "description": "Optional: part of the feature set bookmarks; a site that has not switched it on (rest.ini [ApiOperationSettings] EnabledSetList[]) answers 404.",
-                "x-exponential-feature-set": "bookmarks"
+                "x-exponential-feature-set": "bookmarks",
+                "parameters": [
+                    {
+                        "$ref": "#/components/parameters/IfNoneMatch"
+                    }
+                ]
             }
         },
         "/bulk/content-job-types": {
@@ -1936,7 +1995,12 @@
                 "x-graphql-field": "Query.bulkContentJobTypes",
                 "x-exponential-scope": "read",
                 "description": "Optional: part of the feature set bulk; a site that has not switched it on (rest.ini [ApiOperationSettings] EnabledSetList[]) answers 404.",
-                "x-exponential-feature-set": "bulk"
+                "x-exponential-feature-set": "bulk",
+                "parameters": [
+                    {
+                        "$ref": "#/components/parameters/IfNoneMatch"
+                    }
+                ]
             }
         },
         "/bulk/content-jobs": {
@@ -1995,6 +2059,9 @@
                             "minimum": 0,
                             "default": 0
                         }
+                    },
+                    {
+                        "$ref": "#/components/parameters/IfNoneMatch"
                     }
                 ],
                 "responses": {
@@ -2129,6 +2196,9 @@
                             "type": "string",
                             "pattern": "^[0-9a-z][0-9a-z-]{5,63}$"
                         }
+                    },
+                    {
+                        "$ref": "#/components/parameters/IfNoneMatch"
                     }
                 ],
                 "responses": {
@@ -2246,6 +2316,9 @@
                             "type": "string",
                             "pattern": "^[0-9a-z][0-9a-z-]{5,63}$"
                         }
+                    },
+                    {
+                        "$ref": "#/components/parameters/IfNoneMatch"
                     }
                 ],
                 "responses": {
@@ -2411,7 +2484,12 @@
                 "x-graphql-field": "Query.cacheStatus",
                 "x-exponential-scope": "read",
                 "description": "Optional: part of the feature set cache; a site that has not switched it on (rest.ini [ApiOperationSettings] EnabledSetList[]) answers 404.",
-                "x-exponential-feature-set": "cache"
+                "x-exponential-feature-set": "cache",
+                "parameters": [
+                    {
+                        "$ref": "#/components/parameters/IfNoneMatch"
+                    }
+                ]
             }
         },
         "/classes": {
@@ -2458,7 +2536,12 @@
                     "403": {
                         "$ref": "#/components/responses/Forbidden"
                     }
-                }
+                },
+                "parameters": [
+                    {
+                        "$ref": "#/components/parameters/IfNoneMatch"
+                    }
+                ]
             }
         },
         "/classes/{identifier}": {
@@ -2477,6 +2560,9 @@
                         "schema": {
                             "type": "string"
                         }
+                    },
+                    {
+                        "$ref": "#/components/parameters/IfNoneMatch"
                     }
                 ],
                 "responses": {
@@ -2576,7 +2662,12 @@
                 "x-graphql-field": "Query.collaborationGroups",
                 "x-exponential-scope": "read",
                 "description": "Optional: part of the feature set collaboration; a site that has not switched it on (rest.ini [ApiOperationSettings] EnabledSetList[]) answers 404.",
-                "x-exponential-feature-set": "collaboration"
+                "x-exponential-feature-set": "collaboration",
+                "parameters": [
+                    {
+                        "$ref": "#/components/parameters/IfNoneMatch"
+                    }
+                ]
             },
             "post": {
                 "operationId": "collaborationGroupsCreate",
@@ -2982,6 +3073,9 @@
                             "minimum": 0,
                             "default": 0
                         }
+                    },
+                    {
+                        "$ref": "#/components/parameters/IfNoneMatch"
                     }
                 ],
                 "responses": {
@@ -3079,6 +3173,9 @@
                             "minimum": 0,
                             "default": 0
                         }
+                    },
+                    {
+                        "$ref": "#/components/parameters/IfNoneMatch"
                     }
                 ],
                 "responses": {
@@ -3590,7 +3687,12 @@
                 "x-graphql-field": "Query.commerceBasketGet",
                 "x-exponential-scope": "read",
                 "description": "Optional: part of the feature set commerce; a site that has not switched it on (rest.ini [ApiOperationSettings] EnabledSetList[]) answers 404.",
-                "x-exponential-feature-set": "commerce"
+                "x-exponential-feature-set": "commerce",
+                "parameters": [
+                    {
+                        "$ref": "#/components/parameters/IfNoneMatch"
+                    }
+                ]
             }
         },
         "/commerce/basket/lines": {
@@ -4408,6 +4510,9 @@
                             "minimum": 0,
                             "default": 0
                         }
+                    },
+                    {
+                        "$ref": "#/components/parameters/IfNoneMatch"
                     }
                 ],
                 "responses": {
@@ -4487,6 +4592,9 @@
                             "type": "integer",
                             "minimum": 1
                         }
+                    },
+                    {
+                        "$ref": "#/components/parameters/IfNoneMatch"
                     }
                 ],
                 "responses": {
@@ -4630,6 +4738,9 @@
                             "minimum": 0,
                             "default": 0
                         }
+                    },
+                    {
+                        "$ref": "#/components/parameters/IfNoneMatch"
                     }
                 ],
                 "responses": {
@@ -4720,6 +4831,9 @@
                             "description": "Also the price in this currency (ISO 4217), by the currency table."
                         },
                         "description": "Also the price in this currency (ISO 4217), by the currency table."
+                    },
+                    {
+                        "$ref": "#/components/parameters/IfNoneMatch"
                     }
                 ],
                 "responses": {
@@ -4848,7 +4962,12 @@
                 "x-graphql-field": "Query.commerceWishlistGet",
                 "x-exponential-scope": "read",
                 "description": "Optional: part of the feature set commerce; a site that has not switched it on (rest.ini [ApiOperationSettings] EnabledSetList[]) answers 404.",
-                "x-exponential-feature-set": "commerce"
+                "x-exponential-feature-set": "commerce",
+                "parameters": [
+                    {
+                        "$ref": "#/components/parameters/IfNoneMatch"
+                    }
+                ]
             }
         },
         "/commerce/wishlist/items": {
@@ -5151,6 +5270,9 @@
                             "minimum": 0,
                             "default": 0
                         }
+                    },
+                    {
+                        "$ref": "#/components/parameters/IfNoneMatch"
                     }
                 ],
                 "responses": {
@@ -5291,6 +5413,9 @@
                             "type": "integer",
                             "minimum": 1
                         }
+                    },
+                    {
+                        "$ref": "#/components/parameters/IfNoneMatch"
                     }
                 ],
                 "responses": {
@@ -5431,6 +5556,9 @@
                             "maximum": 100,
                             "default": 25
                         }
+                    },
+                    {
+                        "$ref": "#/components/parameters/IfNoneMatch"
                     }
                 ],
                 "responses": {
@@ -5659,6 +5787,9 @@
                             "description": "Only containers (true) or only the others (false)."
                         },
                         "description": "Only containers (true) or only the others (false)."
+                    },
+                    {
+                        "$ref": "#/components/parameters/IfNoneMatch"
                     }
                 ],
                 "responses": {
@@ -5773,7 +5904,12 @@
                 "x-graphql-field": "Query.contentclassesDatatypes",
                 "x-exponential-scope": "read",
                 "description": "Optional: part of the feature set contentclasses; a site that has not switched it on (rest.ini [ApiOperationSettings] EnabledSetList[]) answers 404.",
-                "x-exponential-feature-set": "contentclasses"
+                "x-exponential-feature-set": "contentclasses",
+                "parameters": [
+                    {
+                        "$ref": "#/components/parameters/IfNoneMatch"
+                    }
+                ]
             }
         },
         "/contentclasses/groups": {
@@ -5830,7 +5966,12 @@
                 "x-graphql-field": "Query.contentclassesGroups",
                 "x-exponential-scope": "read",
                 "description": "Optional: part of the feature set contentclasses; a site that has not switched it on (rest.ini [ApiOperationSettings] EnabledSetList[]) answers 404.",
-                "x-exponential-feature-set": "contentclasses"
+                "x-exponential-feature-set": "contentclasses",
+                "parameters": [
+                    {
+                        "$ref": "#/components/parameters/IfNoneMatch"
+                    }
+                ]
             }
         },
         "/contentclasses/{id}": {
@@ -5849,6 +5990,9 @@
                             "type": "integer",
                             "minimum": 1
                         }
+                    },
+                    {
+                        "$ref": "#/components/parameters/IfNoneMatch"
                     }
                 ],
                 "responses": {
@@ -6213,7 +6357,12 @@
                 "x-graphql-field": "Query.editorialCapabilities",
                 "x-exponential-scope": "read",
                 "description": "Optional: part of the feature set editorial; a site that has not switched it on (rest.ini [ApiOperationSettings] EnabledSetList[]) answers 404.",
-                "x-exponential-feature-set": "editorial"
+                "x-exponential-feature-set": "editorial",
+                "parameters": [
+                    {
+                        "$ref": "#/components/parameters/IfNoneMatch"
+                    }
+                ]
             }
         },
         "/editorial/content": {
@@ -6379,6 +6528,9 @@
                             "minimum": 0,
                             "default": 0
                         }
+                    },
+                    {
+                        "$ref": "#/components/parameters/IfNoneMatch"
                     }
                 ],
                 "responses": {
@@ -6716,6 +6868,9 @@
                             "minimum": 0,
                             "default": 0
                         }
+                    },
+                    {
+                        "$ref": "#/components/parameters/IfNoneMatch"
                     }
                 ],
                 "responses": {
@@ -6807,6 +6962,9 @@
                             "description": "Default: the object's main language."
                         },
                         "description": "Default: the object's main language."
+                    },
+                    {
+                        "$ref": "#/components/parameters/IfNoneMatch"
                     }
                 ],
                 "responses": {
@@ -6945,6 +7103,9 @@
                             "type": "integer",
                             "minimum": 1
                         }
+                    },
+                    {
+                        "$ref": "#/components/parameters/IfNoneMatch"
                     }
                 ],
                 "responses": {
@@ -7082,6 +7243,9 @@
                             "type": "integer",
                             "minimum": 1
                         }
+                    },
+                    {
+                        "$ref": "#/components/parameters/IfNoneMatch"
                     }
                 ],
                 "responses": {
@@ -7346,6 +7510,9 @@
                             "minimum": 0,
                             "default": 0
                         }
+                    },
+                    {
+                        "$ref": "#/components/parameters/IfNoneMatch"
                     }
                 ],
                 "responses": {
@@ -7415,6 +7582,9 @@
                             "type": "integer",
                             "minimum": 1
                         }
+                    },
+                    {
+                        "$ref": "#/components/parameters/IfNoneMatch"
                     }
                 ],
                 "responses": {
@@ -7561,6 +7731,9 @@
                             "description": "Default: the draft's initial language."
                         },
                         "description": "Default: the draft's initial language."
+                    },
+                    {
+                        "$ref": "#/components/parameters/IfNoneMatch"
                     }
                 ],
                 "responses": {
@@ -7969,6 +8142,9 @@
                             "maximum": 200,
                             "default": 50
                         }
+                    },
+                    {
+                        "$ref": "#/components/parameters/IfNoneMatch"
                     }
                 ],
                 "responses": {
@@ -8059,7 +8235,12 @@
                 "x-graphql-field": "Query.eventsKinds",
                 "x-exponential-scope": "read",
                 "description": "Optional: part of the feature set events; a site that has not switched it on (rest.ini [ApiOperationSettings] EnabledSetList[]) answers 404.",
-                "x-exponential-feature-set": "events"
+                "x-exponential-feature-set": "events",
+                "parameters": [
+                    {
+                        "$ref": "#/components/parameters/IfNoneMatch"
+                    }
+                ]
             }
         },
         "/export/pdf": {
@@ -8167,6 +8348,9 @@
                             "type": "string",
                             "pattern": "^[0-9a-z][0-9a-z-]{5,63}$"
                         }
+                    },
+                    {
+                        "$ref": "#/components/parameters/IfNoneMatch"
                     }
                 ],
                 "responses": {
@@ -8227,6 +8411,9 @@
                             "type": "string",
                             "pattern": "^[0-9a-z][0-9a-z-]{5,63}$"
                         }
+                    },
+                    {
+                        "$ref": "#/components/parameters/IfNoneMatch"
                     }
                 ],
                 "responses": {
@@ -8317,7 +8504,12 @@
                 "x-graphql-field": "Query.feedsList",
                 "x-exponential-scope": "read",
                 "description": "Optional: part of the feature set feeds; a site that has not switched it on (rest.ini [ApiOperationSettings] EnabledSetList[]) answers 404.",
-                "x-exponential-feature-set": "feeds"
+                "x-exponential-feature-set": "feeds",
+                "parameters": [
+                    {
+                        "$ref": "#/components/parameters/IfNoneMatch"
+                    }
+                ]
             }
         },
         "/feeds/feeds/{name}": {
@@ -8336,6 +8528,9 @@
                             "type": "string",
                             "pattern": "^[A-Za-z0-9_.\\-]{1,200}$"
                         }
+                    },
+                    {
+                        "$ref": "#/components/parameters/IfNoneMatch"
                     }
                 ],
                 "responses": {
@@ -8397,6 +8592,9 @@
                             "minimum": 1,
                             "description": "The node of the form."
                         }
+                    },
+                    {
+                        "$ref": "#/components/parameters/IfNoneMatch"
                     }
                 ],
                 "responses": {
@@ -8479,6 +8677,9 @@
                             "minimum": 0,
                             "default": 0
                         }
+                    },
+                    {
+                        "$ref": "#/components/parameters/IfNoneMatch"
                     }
                 ],
                 "responses": {
@@ -8691,7 +8892,12 @@
                 "x-graphql-field": "Query.healthLive",
                 "x-exponential-scope": "read",
                 "description": "Optional: part of the feature set health; a site that has not switched it on (rest.ini [ApiOperationSettings] EnabledSetList[]) answers 404.",
-                "x-exponential-feature-set": "health"
+                "x-exponential-feature-set": "health",
+                "parameters": [
+                    {
+                        "$ref": "#/components/parameters/IfNoneMatch"
+                    }
+                ]
             }
         },
         "/health/ready": {
@@ -8740,7 +8946,12 @@
                 "x-exponential-operation": "health.ready",
                 "x-graphql-field": "Query.healthReady",
                 "x-exponential-scope": "read",
-                "x-exponential-feature-set": "health"
+                "x-exponential-feature-set": "health",
+                "parameters": [
+                    {
+                        "$ref": "#/components/parameters/IfNoneMatch"
+                    }
+                ]
             }
         },
         "/health/status": {
@@ -8789,7 +9000,12 @@
                 "x-graphql-field": "Query.healthStatus",
                 "x-exponential-scope": "read",
                 "description": "Optional: part of the feature set health; a site that has not switched it on (rest.ini [ApiOperationSettings] EnabledSetList[]) answers 404.",
-                "x-exponential-feature-set": "health"
+                "x-exponential-feature-set": "health",
+                "parameters": [
+                    {
+                        "$ref": "#/components/parameters/IfNoneMatch"
+                    }
+                ]
             }
         },
         "/i18n/coverage": {
@@ -8821,6 +9037,9 @@
                             "description": "Every content language, not only those of the siteaccess."
                         },
                         "description": "Every content language, not only those of the siteaccess."
+                    },
+                    {
+                        "$ref": "#/components/parameters/IfNoneMatch"
                     }
                 ],
                 "responses": {
@@ -8911,7 +9130,12 @@
                 "x-graphql-field": "Query.i18nLanguages",
                 "x-exponential-scope": "read",
                 "description": "Optional: part of the feature set i18n; a site that has not switched it on (rest.ini [ApiOperationSettings] EnabledSetList[]) answers 404.",
-                "x-exponential-feature-set": "i18n"
+                "x-exponential-feature-set": "i18n",
+                "parameters": [
+                    {
+                        "$ref": "#/components/parameters/IfNoneMatch"
+                    }
+                ]
             }
         },
         "/i18n/status/{contentId}": {
@@ -8930,6 +9154,9 @@
                             "type": "integer",
                             "minimum": 1
                         }
+                    },
+                    {
+                        "$ref": "#/components/parameters/IfNoneMatch"
                     }
                 ],
                 "responses": {
@@ -9052,6 +9279,9 @@
                             "minimum": 0,
                             "default": 0
                         }
+                    },
+                    {
+                        "$ref": "#/components/parameters/IfNoneMatch"
                     }
                 ],
                 "responses": {
@@ -9128,6 +9358,9 @@
                             "type": "integer",
                             "minimum": 1
                         }
+                    },
+                    {
+                        "$ref": "#/components/parameters/IfNoneMatch"
                     }
                 ],
                 "responses": {
@@ -9402,6 +9635,9 @@
                             "minimum": 1,
                             "maximum": 10
                         }
+                    },
+                    {
+                        "$ref": "#/components/parameters/IfNoneMatch"
                     }
                 ],
                 "responses": {
@@ -9530,6 +9766,9 @@
                             "description": "The token of a link from a mail, for a person who is not signed in."
                         },
                         "description": "The token of a link from a mail, for a person who is not signed in."
+                    },
+                    {
+                        "$ref": "#/components/parameters/IfNoneMatch"
                     }
                 ],
                 "responses": {
@@ -9760,7 +9999,12 @@
                 "x-graphql-field": "Query.mediaAliases",
                 "x-exponential-scope": "read",
                 "description": "Optional: part of the feature set media; a site that has not switched it on (rest.ini [ApiOperationSettings] EnabledSetList[]) answers 404.",
-                "x-exponential-feature-set": "media"
+                "x-exponential-feature-set": "media",
+                "parameters": [
+                    {
+                        "$ref": "#/components/parameters/IfNoneMatch"
+                    }
+                ]
             }
         },
         "/media/files/{contentId}/{attribute}": {
@@ -9797,6 +10041,9 @@
                             "type": "string",
                             "pattern": "^[a-z]{3}-[A-Z]{2}$"
                         }
+                    },
+                    {
+                        "$ref": "#/components/parameters/IfNoneMatch"
                     }
                 ],
                 "responses": {
@@ -9891,6 +10138,9 @@
                         "style": "form",
                         "explode": false,
                         "description": "The aliases to answer (default: every alias of AliasList[])."
+                    },
+                    {
+                        "$ref": "#/components/parameters/IfNoneMatch"
                     }
                 ],
                 "responses": {
@@ -10165,6 +10415,9 @@
                             "type": "string",
                             "pattern": "^[0-9a-f]{32}$"
                         }
+                    },
+                    {
+                        "$ref": "#/components/parameters/IfNoneMatch"
                     }
                 ],
                 "responses": {
@@ -10317,6 +10570,9 @@
                             "description": "Only those of this source: kernel, site, or an extension."
                         },
                         "description": "Only those of this source: kernel, site, or an extension."
+                    },
+                    {
+                        "$ref": "#/components/parameters/IfNoneMatch"
                     }
                 ],
                 "responses": {
@@ -10397,6 +10653,9 @@
                             ],
                             "default": 0
                         }
+                    },
+                    {
+                        "$ref": "#/components/parameters/IfNoneMatch"
                     }
                 ],
                 "responses": {
@@ -10460,6 +10719,9 @@
                             "type": "string",
                             "description": "The id of the run."
                         }
+                    },
+                    {
+                        "$ref": "#/components/parameters/IfNoneMatch"
                     }
                 ],
                 "responses": {
@@ -10564,7 +10826,12 @@
                 "x-graphql-field": "Query.migrationStatus",
                 "x-exponential-scope": "read",
                 "description": "Optional: part of the feature set migration; a site that has not switched it on (rest.ini [ApiOperationSettings] EnabledSetList[]) answers 404.",
-                "x-exponential-feature-set": "migration"
+                "x-exponential-feature-set": "migration",
+                "parameters": [
+                    {
+                        "$ref": "#/components/parameters/IfNoneMatch"
+                    }
+                ]
             }
         },
         "/navigation/breadcrumb": {
@@ -10583,6 +10850,9 @@
                             "type": "integer",
                             "minimum": 1
                         }
+                    },
+                    {
+                        "$ref": "#/components/parameters/IfNoneMatch"
                     }
                 ],
                 "responses": {
@@ -10700,6 +10970,9 @@
                             "description": "Children per level at most."
                         },
                         "description": "Children per level at most."
+                    },
+                    {
+                        "$ref": "#/components/parameters/IfNoneMatch"
                     }
                 ],
                 "responses": {
@@ -10829,6 +11102,9 @@
                             "minimum": 0,
                             "default": 0
                         }
+                    },
+                    {
+                        "$ref": "#/components/parameters/IfNoneMatch"
                     }
                 ],
                 "responses": {
@@ -10944,6 +11220,9 @@
                             "type": "integer",
                             "minimum": 1
                         }
+                    },
+                    {
+                        "$ref": "#/components/parameters/IfNoneMatch"
                     }
                 ],
                 "responses": {
@@ -11124,7 +11403,12 @@
                 "x-graphql-field": "Query.notificationsPreferences",
                 "x-exponential-scope": "read",
                 "description": "Optional: part of the feature set notifications; a site that has not switched it on (rest.ini [ApiOperationSettings] EnabledSetList[]) answers 404.",
-                "x-exponential-feature-set": "notifications"
+                "x-exponential-feature-set": "notifications",
+                "parameters": [
+                    {
+                        "$ref": "#/components/parameters/IfNoneMatch"
+                    }
+                ]
             },
             "put": {
                 "operationId": "notificationsPreferencesSet",
@@ -11373,7 +11657,12 @@
                 "x-graphql-field": "Query.notificationsTypes",
                 "x-exponential-scope": "read",
                 "description": "Optional: part of the feature set notifications; a site that has not switched it on (rest.ini [ApiOperationSettings] EnabledSetList[]) answers 404.",
-                "x-exponential-feature-set": "notifications"
+                "x-exponential-feature-set": "notifications",
+                "parameters": [
+                    {
+                        "$ref": "#/components/parameters/IfNoneMatch"
+                    }
+                ]
             }
         },
         "/notifications/unread-count": {
@@ -11422,7 +11711,12 @@
                 "x-graphql-field": "Query.notificationsUnreadCount",
                 "x-exponential-scope": "read",
                 "description": "Optional: part of the feature set notifications; a site that has not switched it on (rest.ini [ApiOperationSettings] EnabledSetList[]) answers 404.",
-                "x-exponential-feature-set": "notifications"
+                "x-exponential-feature-set": "notifications",
+                "parameters": [
+                    {
+                        "$ref": "#/components/parameters/IfNoneMatch"
+                    }
+                ]
             }
         },
         "/objects/relations/{objectId}": {
@@ -11466,6 +11760,9 @@
                             "maximum": 200,
                             "default": 50
                         }
+                    },
+                    {
+                        "$ref": "#/components/parameters/IfNoneMatch"
                     }
                 ],
                 "responses": {
@@ -11796,7 +12093,12 @@
                 "x-graphql-field": "Query.objectsSections",
                 "x-exponential-scope": "read",
                 "description": "Optional: part of the feature set objects; a site that has not switched it on (rest.ini [ApiOperationSettings] EnabledSetList[]) answers 404.",
-                "x-exponential-feature-set": "objects"
+                "x-exponential-feature-set": "objects",
+                "parameters": [
+                    {
+                        "$ref": "#/components/parameters/IfNoneMatch"
+                    }
+                ]
             }
         },
         "/objects/sections/{sectionId}/assign": {
@@ -11929,6 +12231,9 @@
                             "type": "integer",
                             "minimum": 1
                         }
+                    },
+                    {
+                        "$ref": "#/components/parameters/IfNoneMatch"
                     }
                 ],
                 "responses": {
@@ -12120,6 +12425,9 @@
                             "minimum": 0,
                             "default": 0
                         }
+                    },
+                    {
+                        "$ref": "#/components/parameters/IfNoneMatch"
                     }
                 ],
                 "responses": {
@@ -12370,7 +12678,12 @@
                     "403": {
                         "$ref": "#/components/responses/Forbidden"
                     }
-                }
+                },
+                "parameters": [
+                    {
+                        "$ref": "#/components/parameters/IfNoneMatch"
+                    }
+                ]
             }
         },
         "/operations": {
@@ -12390,6 +12703,9 @@
                             "description": "Only the operations of this set."
                         },
                         "description": "Only the operations of this set."
+                    },
+                    {
+                        "$ref": "#/components/parameters/IfNoneMatch"
                     }
                 ],
                 "responses": {
@@ -12450,6 +12766,9 @@
                             "type": "string",
                             "description": "The id of the operation (search.suggest)."
                         }
+                    },
+                    {
+                        "$ref": "#/components/parameters/IfNoneMatch"
                     }
                 ],
                 "responses": {
@@ -12626,7 +12945,12 @@
                 "x-graphql-field": "Query.rolesList",
                 "x-exponential-scope": "read",
                 "description": "Optional: part of the feature set roles; a site that has not switched it on (rest.ini [ApiOperationSettings] EnabledSetList[]) answers 404.",
-                "x-exponential-feature-set": "roles"
+                "x-exponential-feature-set": "roles",
+                "parameters": [
+                    {
+                        "$ref": "#/components/parameters/IfNoneMatch"
+                    }
+                ]
             }
         },
         "/roles/{id}": {
@@ -12645,6 +12969,9 @@
                             "type": "integer",
                             "minimum": 1
                         }
+                    },
+                    {
+                        "$ref": "#/components/parameters/IfNoneMatch"
                     }
                 ],
                 "responses": {
@@ -12753,6 +13080,9 @@
                             "minimum": 0,
                             "default": 0
                         }
+                    },
+                    {
+                        "$ref": "#/components/parameters/IfNoneMatch"
                     }
                 ],
                 "responses": {
@@ -12856,6 +13186,9 @@
                     },
                     {
                         "$ref": "#/components/parameters/Cursor"
+                    },
+                    {
+                        "$ref": "#/components/parameters/IfNoneMatch"
                     }
                 ],
                 "responses": {
@@ -12914,6 +13247,9 @@
                             "description": "The view parameters of the address after content/search, e.g. /(text)/easter/(class)/2,16/(offset)/10; empty: the empty search page."
                         },
                         "description": "The view parameters of the address after content/search, e.g. /(text)/easter/(class)/2,16/(offset)/10; empty: the empty search page."
+                    },
+                    {
+                        "$ref": "#/components/parameters/IfNoneMatch"
                     }
                 ],
                 "responses": {
@@ -13115,6 +13451,9 @@
                             "maximum": 10000,
                             "default": 0
                         }
+                    },
+                    {
+                        "$ref": "#/components/parameters/IfNoneMatch"
                     }
                 ],
                 "responses": {
@@ -13220,6 +13559,9 @@
                             "maximum": 20,
                             "default": 5
                         }
+                    },
+                    {
+                        "$ref": "#/components/parameters/IfNoneMatch"
                     }
                 ],
                 "responses": {
@@ -13297,6 +13639,9 @@
                             "minLength": 1,
                             "maxLength": 200
                         }
+                    },
+                    {
+                        "$ref": "#/components/parameters/IfNoneMatch"
                     }
                 ],
                 "responses": {
@@ -13377,6 +13722,9 @@
                             "maximum": 20,
                             "default": 6
                         }
+                    },
+                    {
+                        "$ref": "#/components/parameters/IfNoneMatch"
                     }
                 ],
                 "responses": {
@@ -13467,6 +13815,9 @@
                             "description": "true: only phrases that found nothing (content to write)."
                         },
                         "description": "true: only phrases that found nothing (content to write)."
+                    },
+                    {
+                        "$ref": "#/components/parameters/IfNoneMatch"
                     }
                 ],
                 "responses": {
@@ -13527,6 +13878,9 @@
                             "type": "integer",
                             "minimum": 1
                         }
+                    },
+                    {
+                        "$ref": "#/components/parameters/IfNoneMatch"
                     }
                 ],
                 "responses": {
@@ -13599,6 +13953,9 @@
                             "minimum": 0,
                             "default": 0
                         }
+                    },
+                    {
+                        "$ref": "#/components/parameters/IfNoneMatch"
                     }
                 ],
                 "responses": {
@@ -13672,6 +14029,9 @@
                             "description": "The query of the address, for redirects of old addresses with one (id=12)."
                         },
                         "description": "The query of the address, for redirects of old addresses with one (id=12)."
+                    },
+                    {
+                        "$ref": "#/components/parameters/IfNoneMatch"
                     }
                 ],
                 "responses": {
@@ -13769,6 +14129,9 @@
                             "minimum": 0,
                             "default": 0
                         }
+                    },
+                    {
+                        "$ref": "#/components/parameters/IfNoneMatch"
                     }
                 ],
                 "responses": {
@@ -13859,7 +14222,12 @@
                 "x-graphql-field": "Query.sitesList",
                 "x-exponential-scope": "read",
                 "description": "Optional: part of the feature set sites; a site that has not switched it on (rest.ini [ApiOperationSettings] EnabledSetList[]) answers 404.",
-                "x-exponential-feature-set": "sites"
+                "x-exponential-feature-set": "sites",
+                "parameters": [
+                    {
+                        "$ref": "#/components/parameters/IfNoneMatch"
+                    }
+                ]
             }
         },
         "/sites/sites/{name}": {
@@ -13878,6 +14246,9 @@
                             "type": "string",
                             "pattern": "^[A-Za-z0-9_\\-]{1,64}$"
                         }
+                    },
+                    {
+                        "$ref": "#/components/parameters/IfNoneMatch"
                     }
                 ],
                 "responses": {
@@ -13938,6 +14309,9 @@
                             "type": "string",
                             "pattern": "^[A-Za-z0-9_\\-]{1,64}$"
                         }
+                    },
+                    {
+                        "$ref": "#/components/parameters/IfNoneMatch"
                     }
                 ],
                 "responses": {
@@ -14019,6 +14393,9 @@
                             "minimum": 0,
                             "default": 0
                         }
+                    },
+                    {
+                        "$ref": "#/components/parameters/IfNoneMatch"
                     }
                 ],
                 "responses": {
@@ -14342,6 +14719,9 @@
                             "minimum": 0,
                             "default": 0
                         }
+                    },
+                    {
+                        "$ref": "#/components/parameters/IfNoneMatch"
                     }
                 ],
                 "responses": {
@@ -14688,6 +15068,9 @@
                             "minimum": 0,
                             "default": 0
                         }
+                    },
+                    {
+                        "$ref": "#/components/parameters/IfNoneMatch"
                     }
                 ],
                 "responses": {
@@ -14824,7 +15207,12 @@
                 "x-graphql-field": "Query.usersGroups",
                 "x-exponential-scope": "read",
                 "description": "Optional: part of the feature set users; a site that has not switched it on (rest.ini [ApiOperationSettings] EnabledSetList[]) answers 404.",
-                "x-exponential-feature-set": "users"
+                "x-exponential-feature-set": "users",
+                "parameters": [
+                    {
+                        "$ref": "#/components/parameters/IfNoneMatch"
+                    }
+                ]
             }
         },
         "/users/{id}": {
@@ -14844,6 +15232,9 @@
                             "minimum": 1,
                             "description": "The content object id of the account."
                         }
+                    },
+                    {
+                        "$ref": "#/components/parameters/IfNoneMatch"
                     }
                 ],
                 "responses": {
@@ -14956,7 +15347,12 @@
                     "429": {
                         "$ref": "#/components/responses/TooManyRequests"
                     }
-                }
+                },
+                "parameters": [
+                    {
+                        "$ref": "#/components/parameters/IfNoneMatch"
+                    }
+                ]
             }
         },
         "/view/resolve": {
@@ -15011,6 +15407,9 @@
                             "description": "The query of the address, for redirects of old addresses with one."
                         },
                         "description": "The query of the address, for redirects of old addresses with one."
+                    },
+                    {
+                        "$ref": "#/components/parameters/IfNoneMatch"
                     }
                 ],
                 "responses": {
@@ -15095,6 +15494,9 @@
                             "maximum": 500,
                             "default": 50
                         }
+                    },
+                    {
+                        "$ref": "#/components/parameters/IfNoneMatch"
                     }
                 ],
                 "responses": {
@@ -15463,7 +15865,12 @@
                 "x-graphql-field": "Query.webhooksList",
                 "x-exponential-scope": "read",
                 "description": "Optional: part of the feature set webhooks; a site that has not switched it on (rest.ini [ApiOperationSettings] EnabledSetList[]) answers 404.",
-                "x-exponential-feature-set": "webhooks"
+                "x-exponential-feature-set": "webhooks",
+                "parameters": [
+                    {
+                        "$ref": "#/components/parameters/IfNoneMatch"
+                    }
+                ]
             }
         },
         "/webhooks/endpoints/{name}": {
@@ -15575,6 +15982,9 @@
                             "type": "string",
                             "pattern": "^[a-z][a-z0-9_]{0,39}$"
                         }
+                    },
+                    {
+                        "$ref": "#/components/parameters/IfNoneMatch"
                     }
                 ],
                 "responses": {
@@ -16010,7 +16420,12 @@
                 "x-graphql-field": "Query.webhooksEventKinds",
                 "x-exponential-scope": "read",
                 "description": "Optional: part of the feature set webhooks; a site that has not switched it on (rest.ini [ApiOperationSettings] EnabledSetList[]) answers 404.",
-                "x-exponential-feature-set": "webhooks"
+                "x-exponential-feature-set": "webhooks",
+                "parameters": [
+                    {
+                        "$ref": "#/components/parameters/IfNoneMatch"
+                    }
+                ]
             }
         },
         "/workflows/definitions": {
@@ -16031,6 +16446,9 @@
                             "description": "Only the workflows of this group."
                         },
                         "description": "Only the workflows of this group."
+                    },
+                    {
+                        "$ref": "#/components/parameters/IfNoneMatch"
                     }
                 ],
                 "responses": {
@@ -16099,6 +16517,9 @@
                             "type": "integer",
                             "minimum": 1
                         }
+                    },
+                    {
+                        "$ref": "#/components/parameters/IfNoneMatch"
                     }
                 ],
                 "responses": {
@@ -16201,6 +16622,9 @@
                             "minimum": 0,
                             "default": 0
                         }
+                    },
+                    {
+                        "$ref": "#/components/parameters/IfNoneMatch"
                     }
                 ],
                 "responses": {
@@ -16269,6 +16693,9 @@
                             "type": "integer",
                             "minimum": 1
                         }
+                    },
+                    {
+                        "$ref": "#/components/parameters/IfNoneMatch"
                     }
                 ],
                 "responses": {
@@ -16467,7 +16894,12 @@
                 "x-graphql-field": "Query.workflowsTriggers",
                 "x-exponential-scope": "read",
                 "description": "Optional: part of the feature set workflows; a site that has not switched it on (rest.ini [ApiOperationSettings] EnabledSetList[]) answers 404.",
-                "x-exponential-feature-set": "workflows"
+                "x-exponential-feature-set": "workflows",
+                "parameters": [
+                    {
+                        "$ref": "#/components/parameters/IfNoneMatch"
+                    }
+                ]
             }
         }
     },
