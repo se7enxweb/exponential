@@ -4247,6 +4247,7 @@
     "headless/zustand-und-status.md": "headless/health-and-status.md",
     "hilfe/README.md": "help/README.md",
     "hilfe/administratorpasswort-aendern.md": "help/change-the-admin-password.md",
+    "hilfe/verschluesselung.md": "help/encryption.md",
     "hilfe/anmelden-im-editor.md": "help/logging-into-the-editor.md",
     "hilfe/anmelden-in-der-administration.md": "help/logging-into-the-admin.md",
     "hilfe/anwender-umsteiger/bewerten/README.md": "help/adopters/evaluating/README.md",
