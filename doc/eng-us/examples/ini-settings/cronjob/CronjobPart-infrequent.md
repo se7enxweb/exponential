@@ -21,11 +21,15 @@ Never edit `settings/cronjob.ini` itself: an update replaces it. Put the setting
 
 > E-mail preferences retention (mailpreferences.ini \[ConsentSettings\], \[SuppressionSettings\])  
 > Signed-in sessions: expired ones end, ended ones go after site.ini \[UserSessionSettings\] RetentionDays  
+> Account deletion requests of the API set account whose cooling-off period is over (rest.ini \[AccountApiSettings\]  
+> SelfDeletion; nothing while it is disabled, the default; doc/eng-us/headless/accounts.md)  
+> Alerts for saved searches of the API set search: new hits become a user notification (rest.ini \[SearchApiSettings\]  
+> SavedSearchAlerts; nothing while it is disabled, the default; doc/eng-us/headless/search.md)  
 > User audit log: rows go after audit.ini \[UserAuditSettings\] RetentionDays (doc/eng-us/features/6.0/user-audit.md)  
 > Help maintained as content: old answers to "Was this helpful?" go after exphelp.ini \[ContentSettings\] FeedbackKeepDays,  
 > and with DitaHistoryDirectory set the DITA export of the help is recorded in git (doc/eng-us/features/6.0/help-content.md)  
 
-Default: a list of 6: `basket_cleanup.php`, `linkcheck.php`, `mailpreferences.php`, `usersessions.php`, `useraudit.php`, `exphelp.php`.
+Default: a list of 8: `basket_cleanup.php`, `linkcheck.php`, `mailpreferences.php`, `usersessions.php`, `accountdeletions.php`, `searchalerts.php`, `useraudit.php`, `exphelp.php`.
 
 ```ini
 <?php /* #?ini charset="utf-8"?
@@ -37,6 +41,8 @@ Scripts[]=basket_cleanup.php
 Scripts[]=linkcheck.php
 Scripts[]=mailpreferences.php
 Scripts[]=usersessions.php
+Scripts[]=accountdeletions.php
+Scripts[]=searchalerts.php
 Scripts[]=useraudit.php
 Scripts[]=exphelp.php
 */ ?>

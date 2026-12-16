@@ -22,11 +22,12 @@ Never edit `settings/rest.ini` itself: an update replaces it. Put the settings y
 > Context help of help maintained as content for clients with a token (an OAuth token or a personal API key with  
 > the scope help): /api/help/v1/topic/<help\_id>, /api/help/v1/manual/<remote\_id> (doc/eng-us/features/6.0/help-content.md)  
 > The GraphQL API, /api/graphql (settings/graphql.ini, off until enabled; doc/eng-us/features/6.0/graphql.md)  
+> The content REST API (/api/content/v1) and the stable address of its OpenAPI document (/api/openapi.json)  
 > The migrations, read only, for users with migration/read (an OAuth token or a personal API key with the scope  
 > migration:read): /api/migration/v1/status, /api/migration/v1/runs, /api/migration/v1/runs/<run id>,  
 > /api/migration/v1/snapshot  
 
-Default: a hash of 4: `auth=ezpRestAuthProvider`, `help=expHelpRestProvider`, `graphql=expGraphQLRestProvider`, `migration=expMigrationRestProvider`.
+Default: a hash of 6: `auth=ezpRestAuthProvider`, `help=expHelpRestProvider`, `graphql=expGraphQLRestProvider`, `content=expContentApiRestProvider`, `openapi.json=expContentApiSpecProvider`, `migration=expMigrationRestProvider`.
 
 ```ini
 <?php /* #?ini charset="utf-8"?
@@ -37,6 +38,8 @@ ProviderClass[]
 ProviderClass[auth]=ezpRestAuthProvider
 ProviderClass[help]=expHelpRestProvider
 ProviderClass[graphql]=expGraphQLRestProvider
+ProviderClass[content]=expContentApiRestProvider
+ProviderClass[openapi.json]=expContentApiSpecProvider
 ProviderClass[migration]=expMigrationRestProvider
 */ ?>
 ```

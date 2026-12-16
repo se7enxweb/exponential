@@ -10,7 +10,7 @@ generated: exp:help:examples
 ---
 # cronjob.ini
 
-The shipped settings of `settings/cronjob.ini`: 30 blocks, 56 settings.
+The shipped settings of `settings/cronjob.ini`: 32 blocks, 58 settings.
 
 > Exponential configuration file for cronjobs.  
 >
@@ -47,6 +47,8 @@ The shipped settings of `settings/cronjob.ini`: 30 blocks, 56 settings.
 | [CronjobPart-staticpublish](CronjobPart-staticpublish.md) | 1 |
 | [CronjobPart-mailbounces](CronjobPart-mailbounces.md) | 1 |
 | [CronjobPart-usersessions](CronjobPart-usersessions.md) | 1 |
+| [CronjobPart-accountdeletions](CronjobPart-accountdeletions.md) | 1 |
+| [CronjobPart-searchalerts](CronjobPart-searchalerts.md) | 1 |
 | [CronjobPart-useraudit](CronjobPart-useraudit.md) | 1 |
 | [CronjobPart-exphelp](CronjobPart-exphelp.md) | 1 |
 | [linkCheckSettings](linkCheckSettings.md) | 10 |

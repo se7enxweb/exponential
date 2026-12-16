@@ -2,14 +2,14 @@
 title: kernelservices.ini [ContainerSettings]
 audience: developer, admin
 category: examples
-summary: "The settings of [ContainerSettings] in kernelservices.ini: Mode, CacheDir, AutoRebuild, WorkerScope"
-keywords: kernelservices.ini, ContainerSettings, INI, setting, Mode, CacheDir, AutoRebuild, WorkerScope
+summary: "The settings of [ContainerSettings] in kernelservices.ini: Mode, CacheDir, AutoRebuild, WorkerScope, WorkerScopeCheckInterval"
+keywords: kernelservices.ini, ContainerSettings, INI, setting, Mode, CacheDir, AutoRebuild, WorkerScope, WorkerScopeCheckInterval
 type: generated
 generated: exp:help:examples
 ---
 # kernelservices.ini [ContainerSettings]
 
-The block `[ContainerSettings]` of `settings/kernelservices.ini`, with 4 setting(s).
+The block `[ContainerSettings]` of `settings/kernelservices.ini`, with 5 setting(s).
 
 Never edit `settings/kernelservices.ini` itself: an update replaces it. Put the settings you change in an override, which wins over the shipped file:
 
@@ -83,12 +83,17 @@ AutoRebuild=enabled
 > is built once per worker and handed out as a copy afterwards. On Exponential  
 > Velocity a worker serves thousands of requests, so this saves loading every  
 > settings file on every request; on PHP-FPM a worker is one request long.  
-> auto      on only when the INI cache does not check file times either  
+> auto      enabled when the INI cache does not check file times either  
 >           (EZP\_INI\_FILEMTIME\_CHECK false in config.php), so a kept settings  
->           file is exactly what loading it again would give (the default)  
+>           file is exactly what loading it again would give; checked in an  
+>           Exponential Velocity worker otherwise; off on PHP-FPM (the default)  
 > enabled   always (an edited settings file then reaches a Velocity worker  
 >           with the next compile, INI cache clear or restart)  
+> checked   kept, and the files they were read from are looked at again at  
+>           most once every WorkerScopeCheckInterval seconds: an edited or  
+>           removed settings file empties the worker's store  
 > disabled  never  
+> See doc/eng-us/bc/6.0/velocity-worker-settings-and-translations.md  
 
 Default: `auto`.
 
@@ -97,6 +102,21 @@ Default: `auto`.
 # settings/override/kernelservices.ini.append.php
 [ContainerSettings]
 WorkerScope=auto
+*/ ?>
+```
+
+## WorkerScopeCheckInterval
+
+> WorkerScope=checked: seconds between two looks at the settings files of a  
+> worker (0: at every request)  
+
+Default: `2`.
+
+```ini
+<?php /* #?ini charset="utf-8"?
+# settings/override/kernelservices.ini.append.php
+[ContainerSettings]
+WorkerScopeCheckInterval=2
 */ ?>
 ```
 

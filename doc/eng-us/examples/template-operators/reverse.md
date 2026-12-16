@@ -26,6 +26,14 @@ Built from the parameter list above; the values are placeholders (the operator's
 {$value|reverse}
 ```
 
+## In a shipped template
+
+The first use in the templates of this installation, `design/standard/templates/opml_pagelayout.tpl` line 19:
+
+```tpl
+*}{elseif and( is_set( $module_result.path ), $module_result.path|count )}{def $o_path = $module_result.path|reverse}{set $o_title = $o_path.0.text}{undef $o_path}{/if}{*
+```
+
 ## Related
 
 - [All template operators](README.md)

@@ -10,7 +10,7 @@ generated: exp:help:examples
 ---
 # solr.ini
 
-The shipped settings of `settings/solr.ini`: 1 blocks, 9 settings.
+The shipped settings of `settings/solr.ini`: 1 blocks, 12 settings.
 
 > Exponential Solr search server settings.  
 >
@@ -19,17 +19,29 @@ The shipped settings of `settings/solr.ini`: 1 blocks, 9 settings.
 > and enabled here. The exp:solr command reads this file to decide whether Solr  
 > is configured, and, when it is, how to reach or run it.  
 >
-> Enable Solr by setting Enabled=true and either:  
->   - Url  = the base URL of an already-running (local or remote) Solr, or  
->   - BinaryPath = the Solr control binary on this machine (e.g. /opt/solr/bin/solr),  
->     with Host, Port and DataDir for the local instance.  
+> Enable Solr by setting Enabled=true and one of three modes (exp:solr status  
+> names the one in use):  
+>   - remote : Url = the base URL of an already-running Solr, on this box or  
+>     another. exp:solr only checks it (status, ping); starting and stopping it  
+>     is left to whatever runs it. Url wins over BinaryPath.  
+>   - local  : BinaryPath = a modern Solr's control script on this machine  
+>     (e.g. /opt/solr/bin/solr, or the Solr directory holding bin/solr), with  
+>     Host, Port and DataDir for the local instance.  
+>   - bundled: the Solr 4.10.1 shipped with the ezfind extension, a Jetty  
+>     start.jar layout with no bin/solr. Used when BinaryPath names a start.jar  
+>     (or a directory holding one), or when Url and BinaryPath are both empty  
+>     and extension/ezfind/java/start.jar exists. Needs java (JavaPath).  
+>
+> ezfind itself reaches Solr through \[SolrBase\] SearchServerURI in its own  
+> solr.ini (e.g. http://127.0.0.1:8983/solr/ezp-default); point it at the same  
+> Solr this file describes.  
 >
 > Override per installation in settings/override/solr.ini.append.php; never edit  
 > the packaged file for a single machine.  
 
 | Block | Settings |
 |---|---|
-| [SolrSettings](SolrSettings.md) | 9 |
+| [SolrSettings](SolrSettings.md) | 12 |
 
 - [All examples](../../README.md)
 

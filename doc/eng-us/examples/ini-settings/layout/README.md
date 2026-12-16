@@ -10,7 +10,7 @@ generated: exp:help:examples
 ---
 # layout.ini
 
-The shipped settings of `settings/layout.ini`: 3 blocks, 3 settings.
+The shipped settings of `settings/layout.ini`: 7 blocks, 50 settings.
 
 > Exponential configuration file for layout module  
 >
@@ -31,12 +31,24 @@ The shipped settings of `settings/layout.ini`: 3 blocks, 3 settings.
 >                   example : UseAccessPass=false  
 > - UseFullUrl    - Turns usage of full urls on links ON or OFF.  
 >                   example : UseFullUrl=true  
+> - StripElements\[\] - Elements the operators print\_link\_notes and page\_outline take out of the page's content  
+>                   (with everything inside them), for the layouts that use them: script, form, nav ...  
+> - DebugOutput   - disabled: no debug report is appended to the output of the layout, also where  
+>                   \[DebugSettings\] DebugOutput is enabled (for layouts whose output is not HTML).  
+> - StripClasses\[\]  - Classes whose elements those operators take out (a design adds its own: menus, players).  
+>                   An element marked data-exp-print-href="<address>" is first turned into a link to that address.  
+>
+> Guide: doc/eng-us/guides/layout-sets.md  
 
 | Block | Settings |
 |---|---|
+| [LayoutSetSettings](LayoutSetSettings.md) | 15 |
+| [OutlineDatatypes](OutlineDatatypes.md) | 5 |
 | [fullscreen](fullscreen.md) | 1 |
 | [popup](popup.md) | 1 |
-| [print](print.md) | 1 |
+| [print](print.md) | 5 |
+| [opml](opml.md) | 7 |
+| [outline](outline.md) | 16 |
 
 - [All examples](../../README.md)
 

@@ -26,6 +26,14 @@ Built from the parameter list above; the values are placeholders (the operator's
 {$value|md5}
 ```
 
+## In a shipped template
+
+The first use in the templates of this installation, `design/standard/templates/layout_set/page_body.tpl` line 15:
+
+```tpl
+*}{cache-block keys=array( 'layout-set-page', $lsb_set, $lsb_layout.id, $lsb_node_id, $module_result.content|md5, $lsb_user.role_id_list|implode( ',' ), $lsb_user.limited_assignment_value_list|implode( ',' ), $lsb_user.is_logged_in )}{*
+```
+
 ## Related
 
 - [All template operators](README.md)

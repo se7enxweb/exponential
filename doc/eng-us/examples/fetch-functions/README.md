@@ -22,8 +22,9 @@ Every `fetch( 'module', 'function', hash( ... ) )` the kernel and the bundled ex
 | [datatable](datatable/README.md) | 5 | `kernel/datatable/function_definition.php` |
 | [exphelp](exphelp/README.md) | 7 | `kernel/exphelp/function_definition.php` |
 | [expimageeditor](expimageeditor/README.md) | 1 | `extension/expimageeditor/modules/expimageeditor/function_definition.php` |
+| [expworkflow](expworkflow/README.md) | 1 | `extension/expworkflow/modules/expworkflow/function_definition.php` |
 | [infocollector](infocollector/README.md) | 4 | `kernel/infocollector/function_definition.php` |
-| [layout](layout/README.md) | 1 | `kernel/layout/function_definition.php` |
+| [layout](layout/README.md) | 2 | `kernel/layout/function_definition.php` |
 | [migration](migration/README.md) | 2 | `kernel/migration/function_definition.php` |
 | [moderation](moderation/README.md) | 1 | `kernel/moderation/function_definition.php` |
 | [notification](notification/README.md) | 6 | `kernel/notification/function_definition.php` |
@@ -33,12 +34,13 @@ Every `fetch( 'module', 'function', hash( ... ) )` the kernel and the bundled ex
 | [search](search/README.md) | 2 | `kernel/search/function_definition.php` |
 | [section](section/README.md) | 6 | `kernel/section/function_definition.php` |
 | [setup](setup/README.md) | 14 | `kernel/setup/function_definition.php` |
-| [shop](shop/README.md) | 15 | `kernel/shop/function_definition.php` |
+| [shop](shop/README.md) | 16 | `kernel/shop/function_definition.php` |
 | [staticpublish](staticpublish/README.md) | 1 | `kernel/staticpublish/function_definition.php` |
 | [switchlanguage](switchlanguage/README.md) | 1 | `kernel/private/modules/switchlanguage/function_definition.php` |
 | [uiswitch](uiswitch/README.md) | 2 | `kernel/uiswitch/function_definition.php` |
 | [url](url/README.md) | 2 | `kernel/url/function_definition.php` |
 | [user](user/README.md) | 12 | `kernel/user/function_definition.php` |
+| [usernotification](usernotification/README.md) | 2 | `kernel/usernotification/function_definition.php` |
 | [workflow](workflow/README.md) | 2 | `kernel/workflow/function_definition.php` |
 
 - [All examples](../README.md)

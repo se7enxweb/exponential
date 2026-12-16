@@ -13,7 +13,9 @@ The block `[MySQLWireSettings]` of `settings/site.ini`, with 13 setting(s).
 
 > Databases that speak the MySQL protocol (expMySQLWireDB, doc/eng-us/features/6.0/mysql-wire-databases.md):  
 > DatabaseImplementation=tidb (expTiDBDB), vitess or planetscale (expVitessDB), singlestore (expSingleStoreDB),  
-> xpand (expXpandDB), aurora (expAuroraMySQLDB). Server, Port, User, Password and Database come from  
+> xpand (expXpandDB), aurora (expAuroraMySQLDB), percona (expPerconaDB), pxc (expPerconaXtraDBClusterDB),  
+> dolt (expDoltDB), oceanbase (expOceanBaseDB); for data tables starrocks (expStarRocksDB), doris (expDorisDB),  
+> manticore (expManticoreDB). Server, Port, User, Password and Database come from  
 > \[DatabaseSettings\]; each driver is the MySQL driver with the profile of its database.  
 
 Never edit `settings/site.ini` itself: an update replaces it. Put the settings you change in an override, which wins over the shipped file:
@@ -24,7 +26,8 @@ Never edit `settings/site.ini` itself: an update replaces it. Put the settings y
 
 ## Profile
 
-> empty: the driver's own profile; tidb, vitess, singlestore, xpand, aurora, mysql or mariadb  
+> empty: the driver's own profile; tidb, vitess, singlestore, xpand, aurora, percona, pxc, dolt, oceanbase, starrocks,  
+> doris, manticore, mysql or mariadb  
 
 Default: empty.
 

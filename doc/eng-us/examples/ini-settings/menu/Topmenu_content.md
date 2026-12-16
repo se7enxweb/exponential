@@ -36,6 +36,10 @@ The block `[Topmenu_content]` of `settings/menu.ini`, with 6 setting(s).
 > PolicyList\[\] - list of policies, either in "<node\_id>" or "<module>/<function>" form; a module without  
 >                policy functions (visual, class, role, workflow ...) is "<module>/\*"  
 >                In case of node id, content/read is checked!  
+> After - (optional) the tab this tab is shown right after, e.g. After=setup. An extension's tab is appended at  
+>         the end of Tabs\[\] (extension settings are read after the siteaccess's); After places it from the  
+>         extension's own menu.ini. A tab that is not in the list leaves it where it is.  
+> Before - (optional) the same, in front of the named tab; After wins when both are set.  
 
 Never edit `settings/menu.ini` itself: an update replaces it. Put the settings you change in an override, which wins over the shipped file:
 

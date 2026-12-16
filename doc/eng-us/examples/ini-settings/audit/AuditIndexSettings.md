@@ -2,14 +2,14 @@
 title: audit.ini [AuditIndexSettings]
 audience: developer, admin
 category: examples
-summary: "The settings of [AuditIndexSettings] in audit.ini: Index, BatchSize, IndexReads, FullText, KeepDays"
-keywords: audit.ini, AuditIndexSettings, INI, setting, Index, BatchSize, IndexReads, FullText, KeepDays
+summary: "The settings of [AuditIndexSettings] in audit.ini: Index, BatchSize, IndexReads, FullText, KeepDays, NodeName"
+keywords: audit.ini, AuditIndexSettings, INI, setting, Index, BatchSize, IndexReads, FullText, KeepDays, NodeName
 type: generated
 generated: exp:help:examples
 ---
 # audit.ini [AuditIndexSettings]
 
-The block `[AuditIndexSettings]` of `settings/audit.ini`, with 5 setting(s).
+The block `[AuditIndexSettings]` of `settings/audit.ini`, with 6 setting(s).
 
 Never edit `settings/audit.ini` itself: an update replaces it. Put the settings you change in an override, which wins over the shipped file:
 
@@ -87,6 +87,27 @@ Default: `730`.
 # settings/override/audit.ini.append.php
 [AuditIndexSettings]
 KeepDays=730
+*/ ?>
+```
+
+## NodeName
+
+> This node's name in the index's file keys. Every node writes its own channel files, with the same  
+> names on every node (access-<date>.jsonl), each with its own chain and its own line numbers; the  
+> index keeps a live file's rows, cursor and state under <node>/<file>, so the nodes of a cluster that  
+> share one database never claim the same (channel, file, line). Empty: the short host name. Set it  
+> where the host name changes with every start (a container) and the files stay. Letters, digits,  
+> "-" and "\_", at most 24 characters. A cursor of an older release (the file name alone) is taken  
+> over when it follows this node's file; otherwise the file is indexed from its start, and the  
+> records that are in the index already are skipped by their id.  
+
+Default: empty.
+
+```ini
+<?php /* #?ini charset="utf-8"?
+# settings/override/audit.ini.append.php
+[AuditIndexSettings]
+NodeName=
 */ ?>
 ```
 

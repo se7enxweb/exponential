@@ -192,7 +192,7 @@ LinkDescriptions[sessions]=Who is signed in; end sessions.
 
 ## MegaMenuLinks
 
-Default: a list of 11: `accounts`, `sessions`, `access-roles_and_policies`, `access-unactivated`, `access-user_hygiene`, `access-user_audit`, `access-session_report`, `account-edit_profile`, `account-change_password`, `account-my_notifications`, `account-my_mail`.
+Default: a list of 12: `accounts`, `sessions`, `access-roles_and_policies`, `access-unactivated`, `access-user_hygiene`, `access-user_audit`, `access-session_report`, `account-edit_profile`, `account-change_password`, `account-my_notifications`, `account-my_notification_channels`, `account-my_mail`.
 
 ```ini
 <?php /* #?ini charset="utf-8"?
@@ -210,6 +210,7 @@ MegaMenuLinks[]=access-session_report
 MegaMenuLinks[]=account-edit_profile
 MegaMenuLinks[]=account-change_password
 MegaMenuLinks[]=account-my_notifications
+MegaMenuLinks[]=account-my_notification_channels
 MegaMenuLinks[]=account-my_mail
 */ ?>
 ```

@@ -2,7 +2,7 @@
 title: Policies of the search module
 audience: developer, admin
 category: examples
-summary: The policy functions of the search module (0) and their limitations.
+summary: The policy functions of the search module (1) and their limitations.
 keywords: search, policy, policies, role, limitation, permission
 type: generated
 generated: exp:help:examples
@@ -11,7 +11,23 @@ generated: exp:help:examples
 
 The policy functions of `search` and their limitations, from `$FunctionList` in `kernel/search/module.php`. In the administration they are chosen under Roles and policies; a policy on `search/*` grants every function.
 
-The module defines no policy functions: a role needs `search/*` for its views (unless they are in `PolicyOmitList[]`).
+## stats
+
+No view of the module names it; code checks it (`eZUser::hasAccessTo( 'search', 'stats' )` or the `user/has_access_to` fetch).
+
+No limitations: the policy is all or nothing.
+
+```php
+// Give a role the policy (eZRole::appendPolicy( $module, $function, $limitations ))
+$role = eZRole::fetchByName( 'Editor' );
+$role->appendPolicy( 'search', 'stats' );
+```
+
+```tpl
+{if fetch( 'user', 'has_access_to', hash( 'module', 'search', 'function', 'stats' ) )}
+    ...
+{/if}
+```
 
 ## Related
 

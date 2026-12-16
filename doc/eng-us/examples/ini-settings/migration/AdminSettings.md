@@ -2,14 +2,14 @@
 title: migration.ini [AdminSettings]
 audience: developer, admin
 category: examples
-summary: "The settings of [AdminSettings] in migration.ini: PhpCliPath, JobHistory, Background, QueueJobType, LogBytes"
-keywords: migration.ini, AdminSettings, INI, setting, PhpCliPath, JobHistory, Background, QueueJobType, LogBytes
+summary: "The settings of [AdminSettings] in migration.ini: PhpCliPath, JobHistory, Background, QueueJobType, LogBytes, DashboardSummaryTTL"
+keywords: migration.ini, AdminSettings, INI, setting, PhpCliPath, JobHistory, Background, QueueJobType, LogBytes, DashboardSummaryTTL
 type: generated
 generated: exp:help:examples
 ---
 # migration.ini [AdminSettings]
 
-The block `[AdminSettings]` of `settings/migration.ini`, with 5 setting(s).
+The block `[AdminSettings]` of `settings/migration.ini`, with 6 setting(s).
 
 Never edit `settings/migration.ini` itself: an update replaces it. Put the settings you change in an override, which wins over the shipped file:
 
@@ -97,6 +97,23 @@ Default: `262144`.
 # settings/override/migration.ini.append.php
 [AdminSettings]
 LogBytes=262144
+*/ ?>
+```
+
+## DashboardSummaryTTL
+
+> How long the dashboard block "Migrations" keeps its counts, in seconds. Counting them checks every kernel upgrade  
+> step against the database (hundreds of queries), so the dashboard reads them from the cache  
+> (var/<site>/cache/admin-summary/). A run or a migration recorded since makes them new at once; a new upgrade step  
+> from a deploy shows after this time at the latest. Setup > Migrations always reads the status itself. 0: no cache.  
+
+Default: `600`.
+
+```ini
+<?php /* #?ini charset="utf-8"?
+# settings/override/migration.ini.append.php
+[AdminSettings]
+DashboardSummaryTTL=600
 */ ?>
 ```
 

@@ -3,13 +3,13 @@ title: solr.ini [SolrSettings]
 audience: developer, admin
 category: examples
 summary: "The settings of [SolrSettings] in solr.ini: Enabled, Url, BinaryPath, Host, Port, DataDir, RunDir, LogDir ..."
-keywords: solr.ini, SolrSettings, INI, setting, Enabled, Url, BinaryPath, Host, Port, DataDir, RunDir, LogDir, StartTimeout
+keywords: solr.ini, SolrSettings, INI, setting, Enabled, Url, BinaryPath, Host, Port, DataDir, RunDir, LogDir, StartTimeout, StopPort, StopKey, JavaPath
 type: generated
 generated: exp:help:examples
 ---
 # solr.ini [SolrSettings]
 
-The block `[SolrSettings]` of `settings/solr.ini`, with 9 setting(s).
+The block `[SolrSettings]` of `settings/solr.ini`, with 12 setting(s).
 
 Never edit `settings/solr.ini` itself: an update replaces it. Put the settings you change in an override, which wins over the shipped file:
 
@@ -34,10 +34,11 @@ Enabled=false
 
 ## Url
 
-> A running Solr to talk to, base URL including scheme and port, no trailing  
-> path, e.g. http://127.0.0.1:8983 . When set, exp:solr status pings it and  
-> start/stop report that the instance is managed externally (a remote Solr is  
-> not this command's to start or stop).  
+> Remote mode: a running Solr to talk to, base URL including scheme and port,  
+> no trailing path, e.g. http://127.0.0.1:8983 (exp:solr adds /solr/...). When  
+> set, exp:solr status and ping reach it and start/stop/restart exit 4 saying  
+> the instance is managed externally (a remote Solr is not this command's to  
+> start or stop).  
 
 Default: empty.
 
@@ -51,9 +52,14 @@ Url=
 
 ## BinaryPath
 
-> The Solr control binary for a Solr installed on THIS machine, e.g.  
-> /opt/solr/bin/solr . When set (and Url is empty) exp:solr start/stop/restart  
-> manage that local process with its own start/stop subcommands.  
+> Local or bundled mode (used when Url is empty):  
+>   /opt/solr/bin/solr (or /opt/solr)  a modern Solr: exp:solr runs its own  
+>                                      start/stop subcommands (local mode)  
+>   /path/to/java/start.jar (or /path/to/java)  a Jetty start.jar Solr 4.x:  
+>                                      exp:solr runs java -jar start.jar  
+>                                      (bundled mode)  
+> Left empty, the Solr bundled with ezfind (extension/ezfind/java/start.jar)  
+> is used when that extension is installed.  
 
 Default: empty.
 
@@ -95,7 +101,8 @@ Port=8983
 ## DataDir
 
 > Solr home / data directory for the local instance. Left empty, Solr's own  
-> default applies.  
+> default applies (bundled mode: the start.jar directory's solr/, which holds  
+> solr.xml and the ezp-default core).  
 
 Default: empty.
 
@@ -145,6 +152,49 @@ Default: `60`.
 # settings/override/solr.ini.append.php
 [SolrSettings]
 StartTimeout=60
+*/ ?>
+```
+
+## StopPort
+
+> Bundled mode only: Jetty's stop port and key (start passes them as  
+> -DSTOP.PORT/-DSTOP.KEY, stop sends the key there). StopKey left empty is  
+> derived from the installation's path, so start and stop agree.  
+
+Default: `8079`.
+
+```ini
+<?php /* #?ini charset="utf-8"?
+# settings/override/solr.ini.append.php
+[SolrSettings]
+StopPort=8079
+*/ ?>
+```
+
+## StopKey
+
+Default: empty.
+
+```ini
+<?php /* #?ini charset="utf-8"?
+# settings/override/solr.ini.append.php
+[SolrSettings]
+StopKey=
+*/ ?>
+```
+
+## JavaPath
+
+> Bundled mode only: the java binary. Left empty: $JAVA\_HOME/bin/java, else  
+> java on the PATH.  
+
+Default: empty.
+
+```ini
+<?php /* #?ini charset="utf-8"?
+# settings/override/solr.ini.append.php
+[SolrSettings]
+JavaPath=
 */ ?>
 ```
 

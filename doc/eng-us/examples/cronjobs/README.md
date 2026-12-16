@@ -17,8 +17,8 @@ Every cronjob script of the kernel and the bundled extensions and the parts of t
 | Part | Scripts | Run it |
 |---|---|---|
 | (default) | [unpublish.php](unpublish.md), [rssimport.php](rssimport.md), [indexcontent.php](indexcontent.md), [hide.php](hide.md), [internal_drafts_cleanup.php](internal_drafts_cleanup.md) | `php runcronjobs.php` |
-| `infrequent` | [basket_cleanup.php](basket_cleanup.md), [linkcheck.php](linkcheck.md), [mailpreferences.php](mailpreferences.md), [usersessions.php](usersessions.md), [useraudit.php](useraudit.md), [exphelp.php](exphelp.md) | `php runcronjobs.php infrequent` |
-| `frequent` | [notification.php](notification.md), [workflow.php](workflow.md), [contentjobs.php](contentjobs.md), [datatablesync.php](datatablesync.md), [audit.php](audit.md), [mailbounces.php](mailbounces.md), [graphqlwebhooks.php](graphqlwebhooks.md), [imagealiasbacklog.php](imagealiasbacklog.md) | `php runcronjobs.php frequent` |
+| `infrequent` | [basket_cleanup.php](basket_cleanup.md), [linkcheck.php](linkcheck.md), [mailpreferences.php](mailpreferences.md), [usersessions.php](usersessions.md), [accountdeletions.php](accountdeletions.md), [searchalerts.php](searchalerts.md), [useraudit.php](useraudit.md), [exphelp.php](exphelp.md) | `php runcronjobs.php infrequent` |
+| `frequent` | [notification.php](notification.md), [workflow.php](workflow.md), [contentjobs.php](contentjobs.md), [datatablesync.php](datatablesync.md), [audit.php](audit.md), [mailbounces.php](mailbounces.md), [usernotification.php](usernotification.md), [graphqlwebhooks.php](graphqlwebhooks.md), [imagealiasbacklog.php](imagealiasbacklog.md) | `php runcronjobs.php frequent` |
 | `contentcheck` | [contentcheck.php](contentcheck.md) | `php runcronjobs.php contentcheck` |
 | `contentjobs` | [contentjobs.php](contentjobs.md) | `php runcronjobs.php contentjobs` |
 | `datatable` | [datatablesync.php](datatablesync.md) | `php runcronjobs.php datatable` |
@@ -34,6 +34,8 @@ Every cronjob script of the kernel and the bundled extensions and the parts of t
 | `staticpublish` | [staticpublish.php](staticpublish.md) | `php runcronjobs.php staticpublish` |
 | `mailbounces` | [mailbounces.php](mailbounces.md) | `php runcronjobs.php mailbounces` |
 | `usersessions` | [usersessions.php](usersessions.md) | `php runcronjobs.php usersessions` |
+| `accountdeletions` | [accountdeletions.php](accountdeletions.md) | `php runcronjobs.php accountdeletions` |
+| `searchalerts` | [searchalerts.php](searchalerts.md) | `php runcronjobs.php searchalerts` |
 | `useraudit` | [useraudit.php](useraudit.md) | `php runcronjobs.php useraudit` |
 | `exphelp` | [exphelp.php](exphelp.md) | `php runcronjobs.php exphelp` |
 | `unlock` | [unlock.php](unlock.md) | `php runcronjobs.php unlock` |
@@ -45,6 +47,7 @@ Every cronjob script of the kernel and the bundled extensions and the parts of t
 
 | Script | What it does | Parts |
 |---|---|---|
+| [accountdeletions.php](accountdeletions.md) | Account deletion requests (the set account of the API): carries out those whose cooling-off period is over, through "Deactivate and move" or the removal of the administration | infrequent, accountdeletions |
 | [audit.php](audit.md) | Audit: sink spools, alert rules, rotation by day, archives, retention and checkpoints | frequent, audit |
 | [basket_cleanup.php](basket_cleanup.md) | Remove abandoned shopping baskets older than the configured threshold | infrequent |
 | [cachecleanup.php](cachecleanup.md) | Remove expired and old view cache and cache-block files from disk | cache_cleanup |
@@ -69,6 +72,7 @@ Every cronjob script of the kernel and the bundled extensions and the parts of t
 | [old_drafts_cleanup.php](old_drafts_cleanup.md) | Remove user drafts that exceed the configured age limit |  |
 | [querycache_cleanup.php](querycache_cleanup.md) | Remove the result files of the SQL query cache that are older than MaxAge or from before the last clear | cache_cleanup |
 | [rssimport.php](rssimport.md) | Fetch and import configured RSS feeds into the content tree | (default) |
+| [searchalerts.php](searchalerts.md) | Alerts for saved searches (the set search of the API): runs each due alert as its user and notifies the user of new hits, at most AlertNotificationsPerDay a day | infrequent, searchalerts |
 | [session_gc.php](session_gc.md) | Garbage-collect expired user sessions from the session store |  |
 | [staticcache_cleanup.php](staticcache_cleanup.md) | Remove expired and stale entries from the static page cache |  |
 | [staticpublish.php](staticpublish.md) | Static publishing: push again what could not be pushed, publish the pages changed by a content publish (debounced) and the targets whose schedule is due | staticpublish |
@@ -81,6 +85,7 @@ Every cronjob script of the kernel and the bundled extensions and the parts of t
 | [usersessions.php](usersessions.md) | Signed-in sessions ("Your devices"): ends the sessions not used for [Session] SessionTimeout, removes ended ones after [UserSessionSettings] RetentionDays | infrequent, usersessions |
 | [viewcountcollect.php](viewcountcollect.md) | Bring the access logs of every node that serves the installation to the node that counts the page views | view_count_nodes, view_count_collect |
 | [workflow.php](workflow.md) | Process pending workflow events and advance stalled workflows | frequent |
+| [expworkflow.php](expworkflow.md) |  |  |
 
 - [All examples](../README.md)
 

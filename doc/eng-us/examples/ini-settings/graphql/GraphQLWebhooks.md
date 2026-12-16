@@ -36,7 +36,8 @@ Never edit `settings/graphql.ini` itself: an update replaces it. Put the setting
 >   Events\[\]=update  
 >   # only content below the root node of these siteaccesses, in their languages; none: every siteaccess  
 >   SiteAccessList\[\]=eng  
->   # only these classes; none: every class  
+>   # only these classes; none: every class but those of \[GraphQLSettings\] ExcludedClassList\[\] (the user accounts and  
+>   # groups, whose events carry persons' names, and the settings classes); an end point that wants them names them here  
 >   ClassList\[\]=article  
 >   # only content at or below these nodes; none: the whole tree  
 >   SubtreeList\[\]=2  

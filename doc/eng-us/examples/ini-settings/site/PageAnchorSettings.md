@@ -155,7 +155,8 @@ ExcludeLayouts[]=outline
 
 ## Toc
 
-> enabled: a page with TocMinimum or more headings of TocLevels in the content gets the "On this page" list  
+> enabled: a page with TocMinimum or more headings of TocLevels in the content gets the "On this page" list.  
+> Off by default (opt-in): an automatic list does not fit the page flow of every design  
 
 Default: `disabled`.
 
@@ -163,7 +164,7 @@ Default: `disabled`.
 <?php /* #?ini charset="utf-8"?
 # settings/override/site.ini.append.php
 [PageAnchorSettings]
-Toc=enabled
+Toc=disabled
 */ ?>
 ```
 

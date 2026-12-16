@@ -10,7 +10,7 @@ generated: exp:help:examples
 ---
 # kernelservices.ini
 
-The shipped settings of `settings/kernelservices.ini`: 15 blocks, 148 settings.
+The shipped settings of `settings/kernelservices.ini`: 15 blocks, 149 settings.
 
 > The kernel service container: shared objects of the kernel by name, made on  
 > first use, in a scope, and the compiled boot of the web kernel.  
@@ -24,7 +24,7 @@ The shipped settings of `settings/kernelservices.ini`: 15 blocks, 148 settings.
 
 | Block | Settings |
 |---|---|
-| [ContainerSettings](ContainerSettings.md) | 4 |
+| [ContainerSettings](ContainerSettings.md) | 5 |
 | [Service_db](Service_db.md) | 5 |
 | [Service_http](Service_http.md) | 5 |
 | [Service_ini.site](Service_ini.site.md) | 6 |

@@ -65,8 +65,10 @@ ExtensionRepositories[]
 > (doc/eng-us/features/6.0/moderation.md)  
 > The kernel's secret store (doc/eng-us/features/6.0/secret-store.md)  
 > Static publishing: Setup > Static publishing, targets, builds, preview, publish, history (doc/eng-us/help/static-publishing/README.md)  
+> The signed in user's stored notifications: list, open, action (kernel/classes/usernotification)  
+> The policy functions of the webhooks: webhook/read, webhook/manage (no views; doc/eng-us/headless/webhooks-api.md)  
 
-Default: a list of 40: `apikey`, `audit`, `class`, `collaboration`, `contentcheck`, `csp`, `contentfinder`, `content`, `datatable`, `error`, `exphelp`, `graphql` ....
+Default: a list of 43: `analytics`, `apikey`, `audit`, `class`, `collaboration`, `contentcheck`, `csp`, `contentfinder`, `content`, `datatable`, `error`, `exphelp` ....
 
 ```ini
 <?php /* #?ini charset="utf-8"?
@@ -74,6 +76,7 @@ Default: a list of 40: `apikey`, `audit`, `class`, `collaboration`, `contentchec
 [ModuleSettings]
 # an empty "ModuleList[]" first replaces the shipped list; without it the items are added
 ModuleList[]
+ModuleList[]=analytics
 ModuleList[]=apikey
 ModuleList[]=audit
 ModuleList[]=class
@@ -93,8 +96,7 @@ ModuleList[]=mailpreferences
 ModuleList[]=migration
 ModuleList[]=moderation
 ModuleList[]=notification
-ModuleList[]=oauth
-# ... 20 more in the shipped file
+# ... 23 more in the shipped file
 */ ?>
 ```
 

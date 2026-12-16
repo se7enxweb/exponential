@@ -3,13 +3,13 @@ title: velocity.ini [CacheSettings]
 audience: developer, admin
 category: examples
 summary: "The settings of [CacheSettings] in velocity.ini: Enabled, DefaultTtl, Dir, APCu, APCuMaxSize, SweepEvery, SweepMaxAge, FileMode ..."
-keywords: velocity.ini, CacheSettings, INI, setting, Enabled, DefaultTtl, Dir, APCu, APCuMaxSize, SweepEvery, SweepMaxAge, FileMode, DirMode, SkipCookies, StaleWhileRevalidate, NotFoundSeconds, HonorRequestNoCache, MinifyHtml, MiddleOutCompression
+keywords: velocity.ini, CacheSettings, INI, setting, Enabled, DefaultTtl, Dir, APCu, APCuMaxSize, SweepEvery, SweepMaxAge, FileMode, DirMode, SkipCookies, SessionCookiesServed, SessionPaths, StaleWhileRevalidate, NotFoundSeconds, HonorRequestNoCache, MinifyHtml, MiddleOutCompression
 type: generated
 generated: exp:help:examples
 ---
 # velocity.ini [CacheSettings]
 
-The block `[CacheSettings]` of `settings/velocity.ini`, with 15 setting(s).
+The block `[CacheSettings]` of `settings/velocity.ini`, with 17 setting(s).
 
 Never edit `settings/velocity.ini` itself: an update replaces it. Put the settings you change in an override, which wins over the shipped file:
 
@@ -183,6 +183,46 @@ Default: empty.
 # settings/override/velocity.ini.append.php
 [CacheSettings]
 SkipCookies=
+*/ ?>
+```
+
+## SessionCookiesServed
+
+> A request that carries only the session cookie (no is\_logged\_in) is answered  
+> from the response cache: a browser keeps the anonymous session cookie after a  
+> sign-out, or after a look at the sign-in form, and its pages are the  
+> anonymous ones. Nothing rendered for such a request is stored. Signed-in  
+> visitors (is\_logged\_in), credentials and non-GET requests still bypass it.  
+> disabled: the session cookie bypasses the cache, as before 6.0.15.  
+
+Default: `enabled`.
+
+```ini
+<?php /* #?ini charset="utf-8"?
+# settings/override/velocity.ini.append.php
+[CacheSettings]
+SessionCookiesServed=enabled
+*/ ?>
+```
+
+## SessionPaths
+
+> Path parts (matched anywhere in the path) on which the session cookie alone  
+> still bypasses the response cache. Empty means the built-in list: /user/,  
+> /shop/, /basket, /content/edit, /content/action, /content/collectedinfo,  
+> /notification/, /collaboration/, /layout/set, /ezjscore/, /xmlexport.  
+> A list replaces it:  
+>   SessionPaths\[\]  
+>   SessionPaths\[\]=/user/  
+
+Default: an empty list.
+
+```ini
+<?php /* #?ini charset="utf-8"?
+# settings/override/velocity.ini.append.php
+[CacheSettings]
+# an empty "SessionPaths[]" first replaces the shipped list; without it the items are added
+SessionPaths[]
 */ ?>
 ```
 

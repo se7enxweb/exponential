@@ -244,11 +244,6 @@ URIMatchRegexpItem=1
 */ ?>
 ```
 
-## URIMatchSubtextPre and URIMatchSubtextPost
-
-Used with `URIMatchType=text`. Either may be left unset: an unset marker counts as the empty string and logs nothing.
-The same holds for `HostMatchSubtextPre`/`Post` and `IndexMatchSubtextPre`/`Post`.
-
 ## URIMatchMapItems
 
 > URIMatchSubtextPre=  
@@ -383,6 +378,8 @@ HostMatchMethod=strict
 >       rules needs a strict convention between host/uri & match (basis for folder name).  
 >       Uri part is also optional, so you can do pure host matching with this as well.  
 >       Empty hostname parts are not possible.  
+>       The uri part is literal text, not a pattern, and it matches whole leading segments of  
+>       the path: "eng" matches /eng and /eng/news, but not /eng-us.  
 >
 > Ordering: Exponential searches HostUriMatchMapItems\[\] from top to bottom, so place  
 >           more specific entries at the top and entries with empty uri parts at the bottom.  
@@ -399,9 +396,6 @@ HostUriMatchMethodDefault=strict
 ```
 
 ## HostUriMatchMapItems
-
-The uri part of an entry is literal text and matches whole leading segments of the path: `eng` matches `/eng` and
-`/eng/news`, not `/eng-us`. Characters such as `.` or `*` in it mean themselves.
 
 Default: an empty list.
 
@@ -707,7 +701,9 @@ MobileUserAgentCodes=1207|3gso|4thp|501i|502i|503i|504i|505i|506i|6310|6590|770s
 
 > Enabling non automatic conversion of siteaccess names  
 > NormalizeSANames=enabled - for backward compability (all non alpha characters are converted to underscore)  
-> RedirectOnNormalize=enabled - when transformation occurs, the page will hold a 301 status; only a match on the URI is redirected, to the cleaned name followed by the rest of the path  
+> RedirectOnNormalize=enabled - when transformation occurs, the page will hold a 301 status;  
+>   only a match on the URI is redirected, to the cleaned name followed by the rest of the path  
+>   (a match on host, port or index file has no name in the address to move)  
 
 Default: `enabled`.
 
@@ -720,9 +716,6 @@ NormalizeSANames=enabled
 ```
 
 ## RedirectOnNormalize
-
-Only a siteaccess matched on the URI is redirected: the request goes to the cleaned name followed by the rest of the
-path. A match on the host, the port or the index file has no name in the address to move and is never redirected.
 
 Default: `disabled`.
 

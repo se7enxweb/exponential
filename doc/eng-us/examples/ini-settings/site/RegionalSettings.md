@@ -3,13 +3,13 @@ title: site.ini [RegionalSettings]
 audience: developer, admin
 category: examples
 summary: "The settings of [RegionalSettings] in site.ini: Locale, HTTPLocale, SystemLocale, ContentObjectLocale, ContentObjectFallbackLocale, ShowUntranslatedObjects, SiteLanguageList, ContentXMLCharset ..."
-keywords: site.ini, RegionalSettings, INI, setting, Locale, HTTPLocale, SystemLocale, ContentObjectLocale, ContentObjectFallbackLocale, ShowUntranslatedObjects, SiteLanguageList, ContentXMLCharset, TextTranslation, TranslationCache, SharedTranslationCacheDir, TranslationCheckMTime, Debug, DevelopmentMode, TranslationRepository, TranslationExtensions, LanguageSwitcherClass
+keywords: site.ini, RegionalSettings, INI, setting, Locale, HTTPLocale, SystemLocale, ContentObjectLocale, ContentObjectFallbackLocale, ShowUntranslatedObjects, SiteLanguageList, ContentXMLCharset, TextTranslation, TranslationCache, SharedTranslationCacheDir, TranslationCheckMTime, TranslationWorkerCache, Debug, DevelopmentMode, TranslationRepository, TranslationExtensions, LanguageSwitcherClass
 type: generated
 generated: exp:help:examples
 ---
 # site.ini [RegionalSettings]
 
-The block `[RegionalSettings]` of `settings/site.ini`, with 17 setting(s).
+The block `[RegionalSettings]` of `settings/site.ini`, with 18 setting(s).
 
 Never edit `settings/site.ini` itself: an update replaces it. Put the settings you change in an override, which wins over the shipped file:
 
@@ -204,6 +204,26 @@ Default: `enabled`.
 # settings/override/site.ini.append.php
 [RegionalSettings]
 TranslationCheckMTime=enabled
+*/ ?>
+```
+
+## TranslationWorkerCache
+
+> Keep the translations read from the translation cache files in the memory of  
+> the process for later requests: an Exponential Velocity worker reads each  
+> context file once instead of on every request. An entry is used only while its  
+> cache file has the same modification time, size and inode, so a rebuilt or  
+> cleared cache (ezcache.php --clear-tag=translation, a deploy) counts at once.  
+> Not with the cluster file handler. enabled (the default) or disabled.  
+> See doc/eng-us/bc/6.0/velocity-worker-settings-and-translations.md  
+
+Default: `enabled`.
+
+```ini
+<?php /* #?ini charset="utf-8"?
+# settings/override/site.ini.append.php
+[RegionalSettings]
+TranslationWorkerCache=enabled
 */ ?>
 ```
 

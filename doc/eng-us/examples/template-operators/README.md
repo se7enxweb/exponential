@@ -12,7 +12,7 @@ generated: exp:help:examples
 
 Every operator the kernel, its libraries and the bundled extensions register (the `$eZTemplateOperatorArray` of each `eztemplateautoload.php`, and `settings/template.ini` `[PHP] PHPOperatorList[]`), with its parameters and an example. "Used in" says whether a shipped template uses it; its page quotes the first use.
 
-246 operators.
+252 operators.
 
 | Operator | Class | Parameters | Used in a shipped template |
 |---|---|---|---|
@@ -159,7 +159,7 @@ Every operator the kernel, its libraries and the bundled extensions register (th
 | [makedate](makedate.md) | eZTemplateLocaleOperator | 4 |  |
 | [maketime](maketime.md) | eZTemplateLocaleOperator | 7 |  |
 | [max](max.md) | eZTemplateArithmeticOperator | 0 | yes |
-| [md5](md5.md) | eZTemplateDigestOperator | ? |  |
+| [md5](md5.md) | eZTemplateDigestOperator | ? | yes |
 | [merge](merge.md) | eZTemplateArrayOperator | 0 | yes |
 | [metaphone](metaphone.md) | eZTemplateStringsOperator | ? |  |
 | [mimetype_icon](mimetype_icon.md) | eZWordToImageOperator | ? | yes |
@@ -177,8 +177,11 @@ Every operator the kernel, its libraries and the bundled extensions register (th
 | [or](or.md) | eZTemplateLogicOperator | 0 | yes |
 | [ord](ord.md) | eZTemplateStringOperator | 0 |  |
 | [pad](pad.md) | eZTemplateStringOperator | 2 |  |
+| [page_outline](page_outline.md) | expPageOutlineOperator | 1 | yes |
+| [page_outline_tree](page_outline_tree.md) | expPageOutlineTreeOperator | 1 | yes |
 | [pdf](pdf.md) | eZPDF | 1 | yes |
 | [prepend](prepend.md) | eZTemplateArrayOperator | 1 | yes |
+| [print_link_notes](print_link_notes.md) | expPageOutlineOperator | 1 | yes |
 | [quoted_printable_decode](quoted_printable_decode.md) | eZTemplateStringsOperator | ? |  |
 | [quoted_printable_encode](quoted_printable_encode.md) | eZTemplateStringsOperator | ? |  |
 | [quotemeta](quotemeta.md) | eZTemplateStringsOperator | ? |  |
@@ -188,7 +191,7 @@ Every operator the kernel, its libraries and the bundled extensions register (th
 | [remove](remove.md) | eZTemplateArrayOperator | 2 |  |
 | [repeat](repeat.md) | eZTemplateArrayOperator | 1 | yes |
 | [replace](replace.md) | eZTemplateArrayOperator | 2 |  |
-| [reverse](reverse.md) | eZTemplateArrayOperator | 0 |  |
+| [reverse](reverse.md) | eZTemplateArrayOperator | 0 | yes |
 | [ristring](ristring.md) | eZTemplateStringsOperator | ? | yes |
 | [roman](roman.md) | eZTemplateArithmeticOperator | 1 |  |
 | [rot13](rot13.md) | eZTemplateDigestOperator | ? |  |
@@ -205,6 +208,7 @@ Every operator the kernel, its libraries and the bundled extensions register (th
 | [siteaccess_menu_key](siteaccess_menu_key.md) | ezpSiteAccessMenuOperator | 0 | yes |
 | [siteaccess_url](siteaccess_url.md) | ezpSiteAccessURLOperator | 1 | yes |
 | [soundex](soundex.md) | eZTemplateStringsOperator | ? |  |
+| [speculation_rules](speculation_rules.md) | expSpeculationRulesOperator | 0 | yes |
 | [sprintf](sprintf.md) | eZTemplateStringsOperator | ? |  |
 | [str_contains](str_contains.md) | eZTemplateStringsOperator | ? |  |
 | [str_ends_with](str_ends_with.md) | eZTemplateStringsOperator | ? |  |

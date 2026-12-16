@@ -3,13 +3,13 @@ title: site.ini [ContentSettings]
 audience: developer, admin
 category: examples
 summary: "The settings of [ContentSettings] in site.ini: SurplusNode, CacheDir, ViewCaching, CachedViewModes, ViewCacheTweaks, CachedViewPreferences, ComplexDisplayViewModes, CacheThreshold ..."
-keywords: site.ini, ContentSettings, INI, setting, SurplusNode, CacheDir, ViewCaching, CachedViewModes, ViewCacheTweaks, CachedViewPreferences, ComplexDisplayViewModes, CacheThreshold, EditDirtyObjectAction, PreViewCache, PreCacheSiteaccessArray, PreviewCacheUsers, StaticCache, StaticCacheHandler, CacheGenerationTimeout, ContentClassEditHandler, ContentObjectNameLimit, ContentObjectNameLimitSequence, DatatypeBlackListForExternal, RedirectAfterPublish
+keywords: site.ini, ContentSettings, INI, setting, SurplusNode, CacheDir, ViewCaching, CachedViewModes, ViewCacheTweaks, CachedViewPreferences, ComplexDisplayViewModes, CacheThreshold, EditDirtyObjectAction, NodeListDistinct, RequestObjectCache, RequestObjectCacheSize, RequestObjectCacheMaxAge, PreViewCache, PreCacheSiteaccessArray, PreviewCacheUsers, StaticCache, StaticCacheHandler, CacheGenerationTimeout, ContentClassEditHandler, ContentObjectNameLimit, ContentObjectNameLimitSequence, DatatypeBlackListForExternal, RedirectAfterPublish
 type: generated
 generated: exp:help:examples
 ---
 # site.ini [ContentSettings]
 
-The block `[ContentSettings]` of `settings/site.ini`, with 20 setting(s).
+The block `[ContentSettings]` of `settings/site.ini`, with 24 setting(s).
 
 Never edit `settings/site.ini` itself: an update replaces it. Put the settings you change in an override, which wins over the shipped file:
 
@@ -162,6 +162,94 @@ Default: `showversions`.
 # settings/override/site.ini.append.php
 [ContentSettings]
 EditDirtyObjectAction=showversions
+*/ ?>
+```
+
+## NodeListDistinct
+
+> Whether the node lists (fetch( 'content', 'list' ) and 'tree', their counts,  
+> subTreeByNodeID(), subTreeCountByNodeID(), subTreeMultiPaths()) ask the  
+> database for SELECT DISTINCT.  
+> auto    DISTINCT only where a join of the query can give a node more than one  
+>         row: a sort by an attribute, the class name or an object state, an  
+>         attribute filter on an attribute or the class name, an extended  
+>         attribute filter, a group\_by, a Group or StateGroup limitation of the  
+>         user's read policies. Every other list leaves DISTINCT out, and its  
+>         count uses COUNT(\*): each node meets one object, one class and one  
+>         name row there, so DISTINCT removed nothing and only made MariaDB and  
+>         MySQL collect every matching row in a temporary table before the  
+>         limit (a forum's previous/next lookup took 1.85 s instead of 0.3 ms).  
+>         Conditions on node and object columns (path, depth, class, section,  
+>         owner, published, modified\_subnode, visibility, main node only, the  
+>         Subtree, Node, Class, Section and Owner limitations) do not count.  
+> always  DISTINCT in every node list query and COUNT(DISTINCT node\_id) in every  
+>         count, as in every release before 6.0.15. Set it to go back to the  
+>         old queries at once; any value other than auto counts as always.  
+> The lists hold the same nodes in the same order either way; only nodes that  
+> tie on every sort key (the same published date, say) may come in another  
+> order, which no setting ever fixed. See doc/eng-us/guides/content-node-lists.md  
+
+Default: `auto`.
+
+```ini
+<?php /* #?ini charset="utf-8"?
+# settings/override/site.ini.append.php
+[ContentSettings]
+NodeListDistinct=auto
+*/ ?>
+```
+
+## RequestObjectCache
+
+> Keep the rows that one request reads again and again in memory for the rest of  
+> the request: a node by id ($node.parent in a template is fetched once per node),  
+> the main node of an object, the state links of an object, a URL by id and a  
+> user by id. A front page of story lines asked for the same parent, owner and  
+> links hundreds of times. Every write to the tables they come from, every  
+> rollback and the kernel's write paths (publish, move, hide, state, URL changes,  
+> removal, eZContentObject::clearCache()) forget all of them at once, and every  
+> request starts empty, also in a persistent Velocity worker. MySQL/MariaDB,  
+> PostgreSQL and SQLite only; other databases are never cached.  
+> enabled   keep the rows (the default)  
+> disabled  read every time, as before 6.0.15  
+> See doc/eng-us/bc/6.0/request-object-cache.md  
+
+Default: `enabled`.
+
+```ini
+<?php /* #?ini charset="utf-8"?
+# settings/override/site.ini.append.php
+[ContentSettings]
+RequestObjectCache=enabled
+*/ ?>
+```
+
+## RequestObjectCacheSize
+
+> At most this many entries; the least recently used one goes first.  
+
+Default: `2000`.
+
+```ini
+<?php /* #?ini charset="utf-8"?
+# settings/override/site.ini.append.php
+[ContentSettings]
+RequestObjectCacheSize=2000
+*/ ?>
+```
+
+## RequestObjectCacheMaxAge
+
+> An entry older than this many seconds is read again: a script that runs for long  
+> (an import, a cronjob) sees what other processes wrote meanwhile.  
+
+Default: `30`.
+
+```ini
+<?php /* #?ini charset="utf-8"?
+# settings/override/site.ini.append.php
+[ContentSettings]
+RequestObjectCacheMaxAge=30
 */ ?>
 ```
 

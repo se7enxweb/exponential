@@ -2,7 +2,7 @@
 title: Policies of the content module
 audience: developer, admin
 category: examples
-summary: The policy functions of the content module (27) and their limitations.
+summary: The policy functions of the content module (28) and their limitations.
 keywords: content, policy, policies, role, limitation, permission
 type: generated
 generated: exp:help:examples
@@ -458,6 +458,24 @@ $role->appendPolicy( 'content', 'translations' );
 
 ```tpl
 {if fetch( 'user', 'has_access_to', hash( 'module', 'content', 'function', 'translations' ) )}
+    ...
+{/if}
+```
+
+## unlock
+
+No view of the module names it; code checks it (`eZUser::hasAccessTo( 'content', 'unlock' )` or the `user/has_access_to` fetch).
+
+No limitations: the policy is all or nothing.
+
+```php
+// Give a role the policy (eZRole::appendPolicy( $module, $function, $limitations ))
+$role = eZRole::fetchByName( 'Editor' );
+$role->appendPolicy( 'content', 'unlock' );
+```
+
+```tpl
+{if fetch( 'user', 'has_access_to', hash( 'module', 'content', 'function', 'unlock' ) )}
     ...
 {/if}
 ```
