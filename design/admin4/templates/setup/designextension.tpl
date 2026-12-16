@@ -118,9 +118,9 @@
 <span class="a4-meta">{'Everything here is a starting point meant to be edited, not a black box.'|i18n( 'design/admin/setup/rad/designextension' )}</span>
 
 <div class="a4-actions">
-    <button type="button" class="a4-btn a4-btn-small" id="dewAll" data-a4-check-all="input[type=checkbox][name='Parts[]']">{'Tick all'|i18n( 'design/admin/setup/rad/designextension' )}</button>
-    <button type="button" class="a4-btn a4-btn-small" id="dewNone" data-a4-check-all="input[type=checkbox][name='Parts[]']" data-a4-check-value="0">{'Tick none'|i18n( 'design/admin/setup/rad/designextension' )}</button>
-    <button type="submit" class="a4-btn a4-btn-small" name="PreviewButton" value="1">{'Refresh preview'|i18n( 'design/admin/setup/rad/designextension' )}</button>
+    <button type="button" class="a4-btn a4-btn-small" id="dewAll" data-a4-check-all="input[type=checkbox][name='Parts[]']"><span class="a4-icon a4-bi-check2-square" aria-hidden="true"></span>{'Tick all'|i18n( 'design/admin/setup/rad/designextension' )}</button>
+    <button type="button" class="a4-btn a4-btn-small" id="dewNone" data-a4-check-all="input[type=checkbox][name='Parts[]']" data-a4-check-value="0"><span class="a4-icon a4-bi-square" aria-hidden="true"></span>{'Tick none'|i18n( 'design/admin/setup/rad/designextension' )}</button>
+    <button type="submit" class="a4-btn a4-btn-small" name="PreviewButton" value="1"><span class="a4-icon a4-bi-eye" aria-hidden="true"></span>{'Refresh preview'|i18n( 'design/admin/setup/rad/designextension' )}</button>
 </div>
 
 <div class="a4-setup-wz-parts">
@@ -181,8 +181,8 @@
 <span class="a4-meta">{'Click a heading to read one. Nothing here has been written yet.'|i18n( 'design/admin/setup/rad/designextension' )}</span>
 
 <div class="a4-actions">
-    <button type="button" class="a4-btn a4-btn-small" id="dewOpenAll" data-a4-wz-fold="open">{'Open all'|i18n( 'design/admin/setup/rad/designextension' )}</button>
-    <button type="button" class="a4-btn a4-btn-small" id="dewCloseAll" data-a4-wz-fold="close">{'Close all'|i18n( 'design/admin/setup/rad/designextension' )}</button>
+    <button type="button" class="a4-btn a4-btn-small" id="dewOpenAll" data-a4-wz-fold="open"><span class="a4-icon a4-bi-arrows-expand-vertical" aria-hidden="true"></span>{'Open all'|i18n( 'design/admin/setup/rad/designextension' )}</button>
+    <button type="button" class="a4-btn a4-btn-small" id="dewCloseAll" data-a4-wz-fold="close"><span class="a4-icon a4-bi-arrows-collapse-vertical" aria-hidden="true"></span>{'Close all'|i18n( 'design/admin/setup/rad/designextension' )}</button>
 </div>
 
 {foreach $wizard_files as $dew_index => $dew_file}

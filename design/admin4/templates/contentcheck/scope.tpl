@@ -34,10 +34,10 @@
         <nav class="a4-row" aria-labelledby="{$cc_scope_id}-sites">
             <span class="a4-quickpick-label" id="{$cc_scope_id}-sites">{'Sites and sections'|i18n( 'kernel/contentcheck' )}</span>
         {foreach $scope.sites.items as $site}
-            <a class="a4-btn a4-btn-small{if $site.current} a4-btn-primary{elseif $site.within} is-within{/if}" href={concat( '/contentcheck/', $scope.view, '/', $site.node_id, $cc_scope_query )|ezurl}{if $site.current} aria-current="true"{/if}>{$site.name|wash}{if $site.within}<span class="a4-sr-only"> {'(contains the start location)'|i18n( 'kernel/contentcheck' )}</span>{/if}</a>
+            <a class="a4-btn a4-btn-small{if $site.current} a4-btn-primary{elseif $site.within} is-within{/if}" href={concat( '/contentcheck/', $scope.view, '/', $site.node_id, $cc_scope_query )|ezurl}{if $site.current} aria-current="true"{/if}><span class="a4-icon a4-bi-play-fill" aria-hidden="true"></span>{$site.name|wash}{if $site.within}<span class="a4-sr-only"> {'(contains the start location)'|i18n( 'kernel/contentcheck' )}</span>{/if}</a>
         {/foreach}
         {if $scope.sites.more}
-            <a class="a4-btn a4-btn-small a4-btn-ghost" href={$scope.sites.more_url|ezurl} title="{'Choose another site or section with the node picker'|i18n( 'kernel/contentcheck' )|wash}">{'More…'|i18n( 'kernel/contentcheck' )}</a>
+            <a class="a4-btn a4-btn-small a4-btn-ghost" href={$scope.sites.more_url|ezurl} title="{'Choose another site or section with the node picker'|i18n( 'kernel/contentcheck' )|wash}"><span class="a4-icon a4-bi-three-dots" aria-hidden="true"></span>{'More…'|i18n( 'kernel/contentcheck' )}</a>
         {/if}
         </nav>
 {/if}

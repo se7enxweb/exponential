@@ -87,11 +87,11 @@
     <span class="a4-meta">{'Nothing is translated or shown until you do the steps above.'|i18n( 'design/admin/content/translationnew' )}</span>
     <div class="a4-actions">
     {if $is_edit}
-        <button type="submit" class="a4-btn a4-btn-primary" name="ChangeButton" value="{'OK'|i18n( 'design/admin/content/translationnew' )}">{'OK'|i18n( 'design/admin/content/translationnew' )}</button>
+        <button type="submit" class="a4-btn a4-btn-primary" name="ChangeButton" value="{'OK'|i18n( 'design/admin/content/translationnew' )}"><span class="a4-icon a4-bi-check-lg" aria-hidden="true"></span>{'OK'|i18n( 'design/admin/content/translationnew' )}</button>
     {else}
-        <button type="submit" class="a4-btn a4-btn-primary" name="StoreButton" value="{'OK'|i18n( 'design/admin/content/translationnew' )}">{'Add language'|i18n( 'design/admin/content/translationnew' )}</button>
+        <button type="submit" class="a4-btn a4-btn-primary" name="StoreButton" value="{'OK'|i18n( 'design/admin/content/translationnew' )}"><span class="a4-icon a4-bi-floppy" aria-hidden="true"></span>{'Add language'|i18n( 'design/admin/content/translationnew' )}</button>
     {/if}
-        <button type="submit" class="a4-btn" name="CancelButton" value="{'Cancel'|i18n( 'design/admin/content/translationnew' )}">{'Cancel'|i18n( 'design/admin/content/translationnew' )}</button>
+        <button type="submit" class="a4-btn" name="CancelButton" value="{'Cancel'|i18n( 'design/admin/content/translationnew' )}"><span class="a4-icon a4-bi-x-lg" aria-hidden="true"></span>{'Cancel'|i18n( 'design/admin/content/translationnew' )}</button>
     </div>
 </div>
 

@@ -157,18 +157,18 @@ If you do not want to install the package at this time, you can do so later on t
 <div class="a4-toolbar is-bottom">
 {if is_set( $background_job )}
     <div class="a4-actions">
-        <a class="a4-btn" href={concat( 'package/view/full/', $package.name )|ezurl}>{'Back to the package'|i18n('design/admin/package')}</a>
+        <a class="a4-btn" href={concat( 'package/view/full/', $package.name )|ezurl}><span class="a4-icon a4-bi-arrow-left" aria-hidden="true"></span>{'Back to the package'|i18n('design/admin/package')}</a>
     </div>
 {elseif is_set( $drafts_result )}
     <div class="a4-actions">
         <a class="a4-btn a4-btn-primary" href={'content/draft'|ezurl}>{'My drafts'|i18n('design/admin/package')}</a>
-        <a class="a4-btn" href={concat( 'package/view/full/', $package.name )|ezurl}>{'Back to the package'|i18n('design/admin/package')}</a>
+        <a class="a4-btn" href={concat( 'package/view/full/', $package.name )|ezurl}><span class="a4-icon a4-bi-arrow-left" aria-hidden="true"></span>{'Back to the package'|i18n('design/admin/package')}</a>
     </div>
 {else}
     <p class="a4-meta">{'Each item is installed in turn; a step may ask how to handle a conflict.'|i18n('design/admin/package')}</p>
     <div class="a4-actions">
-        <button class="a4-btn a4-btn-primary" type="submit" name="InstallPackageButton" value="1">{'Install package'|i18n('design/admin/package')}</button>
-        <button class="a4-btn" type="submit" name="SkipPackageButton" value="1">{'Skip installation'|i18n('design/admin/package')}</button>
+        <button class="a4-btn a4-btn-primary" type="submit" name="InstallPackageButton" value="1"><span class="a4-icon a4-bi-box-arrow-in-down" aria-hidden="true"></span>{'Install package'|i18n('design/admin/package')}</button>
+        <button class="a4-btn" type="submit" name="SkipPackageButton" value="1"><span class="a4-icon a4-bi-chevron-right" aria-hidden="true"></span>{'Skip installation'|i18n('design/admin/package')}</button>
     </div>
 {/if}
 </div>

@@ -15,8 +15,8 @@
     <form method="post" action={'migration/recording'|ezurl}>
         <input type="hidden" name="StopRecordingID" value="{$exp_recording_id|wash}" />
         <input type="hidden" name="RedirectURI" value="{concat( '/', $module_result.uri|trim( '/' ) )|wash}" />
-        <a class="a4-btn a4-btn-small" href={concat( 'migration/recording/', $exp_recording_id )|ezurl}>{'Show'|i18n( 'design/admin/migration' )}</a>
-        <button type="submit" class="a4-btn a4-btn-small a4-btn-primary" name="StopButton" value="1">{'Stop recording'|i18n( 'design/admin/migration' )}</button>
+        <a class="a4-btn a4-btn-small" href={concat( 'migration/recording/', $exp_recording_id )|ezurl}><span class="a4-icon a4-bi-box-arrow-in-right" aria-hidden="true"></span>{'Show'|i18n( 'design/admin/migration' )}</a>
+        <button type="submit" class="a4-btn a4-btn-small a4-btn-primary" name="StopButton" value="1"><span class="a4-icon a4-bi-stop-fill" aria-hidden="true"></span>{'Stop recording'|i18n( 'design/admin/migration' )}</button>
     </form>
     {undef $exp_recording_id}
     {/if}

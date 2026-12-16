@@ -246,16 +246,16 @@
         {if $cronjob_pause_enabled}
         {if $cronjob_part.pause.paused}
         <button type="submit" class="a4-btn a4-btn-small" name="ResumeCronjobButton" value="{$cronjob_part.name|wash}"
-                title="{'Resume the %part part'|i18n( 'design/admin/setup/cronjobs',, hash( '%part', $cronjob_part.label ) )|wash}">{'Resume'|i18n( 'design/admin/setup/cronjobs' )}</button>
+                title="{'Resume the %part part'|i18n( 'design/admin/setup/cronjobs',, hash( '%part', $cronjob_part.label ) )|wash}"><span class="a4-icon a4-bi-play-fill" aria-hidden="true"></span>{'Resume'|i18n( 'design/admin/setup/cronjobs' )}</button>
         {else}
         <button type="submit" class="a4-btn a4-btn-small" name="PauseCronjobButton" value="{$cronjob_part.name|wash}"
-                title="{'Leave the %part part out until resumed, whoever starts it'|i18n( 'design/admin/setup/cronjobs',, hash( '%part', $cronjob_part.label ) )|wash}">{'Pause'|i18n( 'design/admin/setup/cronjobs' )}</button>
+                title="{'Leave the %part part out until resumed, whoever starts it'|i18n( 'design/admin/setup/cronjobs',, hash( '%part', $cronjob_part.label ) )|wash}"><span class="a4-icon a4-bi-pause-fill" aria-hidden="true"></span>{'Pause'|i18n( 'design/admin/setup/cronjobs' )}</button>
         {/if}
         {/if}
         <button type="submit" class="a4-btn a4-btn-small a4-setup-run" name="LaunchCronjobButton"
                 data-blocked="{if $cronjob_blocked}1{else}0{/if}"
                 value="{$cronjob_part.name|wash}"{if $cronjob_runnable|not} disabled="disabled"{/if}
-                title="{'Run the whole %part part now'|i18n( 'design/admin/setup/cronjobs',, hash( '%part', $cronjob_part.label ) )|wash}">{'Run'|i18n( 'design/admin/setup/cronjobs' )}</button>
+                title="{'Run the whole %part part now'|i18n( 'design/admin/setup/cronjobs',, hash( '%part', $cronjob_part.label ) )|wash}"><span class="a4-icon a4-bi-play-fill" aria-hidden="true"></span>{'Run'|i18n( 'design/admin/setup/cronjobs' )}</button>
     </td>
 </tr>
 <tr class="a4-setup-compact-detail" data-part="{$cronjob_part.name|wash}" hidden>

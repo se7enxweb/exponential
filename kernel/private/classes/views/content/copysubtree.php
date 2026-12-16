@@ -718,12 +718,9 @@ either all version or the current one.
 */
 function expModuleViewContentCopySubtreeChooseOptions( $Module, &$Result, $srcNode, $chooseVersions, $chooseCreator, $chooseTime )
 {
-        $selectedNodeIDArray = eZContentBrowse::result( $Module->currentAction() );
-
-
         $tpl = eZTemplate::factory();
         $tpl->setVariable( 'node', $srcNode );
-        $tpl->setVariable( 'selected_node_id', $selectedNodeIDArray[0] );
+        $tpl->setVariable( 'selected_node_id', \Exponential\View\Kernel\Content\Copy::selectedNodeID( eZContentBrowse::result( $Module->currentAction() ) ) );
         $tpl->setVariable( 'choose_versions', $chooseVersions );
         $tpl->setVariable( 'choose_creator', $chooseCreator );
         $tpl->setVariable( 'choose_time', $chooseTime );
@@ -934,7 +931,14 @@ class Copysubtree extends \Exponential\Runnable\ModuleView
         }
         else if ( $Module->isCurrentAction( 'CopySubtree' ) )
         {
-            // we get here after a user selects target node to place the source object under
+            // we get here after a user selects target node to place the source object under; the browse page can also
+            // return without a usable node, which gave a PHP warning and a copy to an undefined target
+
+            $newParentNodeID = \Exponential\View\Kernel\Content\Copy::selectedNodeID( \eZContentBrowse::result( $Module->currentAction() ) );
+            if ( $newParentNodeID === false )
+            {
+                return $this->viewResult( $Result, $Module->redirectToView( 'view', array( 'full', $srcNode->attribute( 'parent_node_id' ) ) ) );
+            }
             if( $chooseVersions or $chooseCreator or $chooseTime )
             {
                 // redirect to the page with choice of versions to copy
@@ -943,8 +947,6 @@ class Copysubtree extends \Exponential\Runnable\ModuleView
             else
             {
                 // actually do copying of the pre-configured object version(s)
-                $selectedNodeIDArray = \eZContentBrowse::result( $Module->currentAction() );
-                $newParentNodeID = $selectedNodeIDArray[0];
                 if ( $jobResult = $this->jobOrRefusal( $Module, $runAsJob, $NodeID, $newParentNodeID, $srcNode, $allVersions, $keepCreator, $keepTime ) )
                     return $jobResult;
                 expModuleViewContentCopySubtreeCopySubtree( $NodeID, $newParentNodeID, $notifications, $allVersions, $keepCreator, $keepTime );

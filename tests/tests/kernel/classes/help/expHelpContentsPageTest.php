@@ -199,7 +199,7 @@ class expHelpContentsPageTest extends PHPUnit\Framework\TestCase
     public function testNavigationHasAClearFilterButton()
     {
         $button = '<button type="button" class="a4-btn a4-btn-ghost a4-btn-small a4-help-nav-clear" aria-controls="exphelp-nav-filter" data-exphelp-navfilter-clear hidden>'
-            . '<span class="a4-icon a4-bi-x-lg" aria-hidden="true"></span> {\'Clear filter\'|i18n( \'kernel/exphelp\' )}</button>';
+            . '<span class="a4-icon a4-bi-eraser" aria-hidden="true"></span> {\'Clear filter\'|i18n( \'kernel/exphelp\' )}</button>';
         foreach ( array( 'design/admin4', 'design/admin' ) as $design )
         {
             foreach ( array( 'viewer', 'contents' ) as $view )

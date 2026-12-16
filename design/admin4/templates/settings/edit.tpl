@@ -93,7 +93,7 @@
         <select name="SettingType" id="settings-type" data-a4-submit-on-change>
         {foreach $setting_type_array as $type_key => $type_name}<option value="{$type_key|wash}"{if eq( $type_key, $setting_type )} selected="selected"{/if}>{$type_name|wash}</option>{/foreach}
         </select>
-        <noscript><button type="submit" class="a4-btn a4-btn-small" name="ChangeSettingType" value="1" formnovalidate="formnovalidate">{'Change type'|i18n( 'design/admin/settings' )}</button></noscript>
+        <noscript><button type="submit" class="a4-btn a4-btn-small" name="ChangeSettingType" value="1" formnovalidate="formnovalidate"><span class="a4-icon a4-bi-pencil" aria-hidden="true"></span>{'Change type'|i18n( 'design/admin/settings' )}</button></noscript>
     </div>
 </div>
 
@@ -150,8 +150,8 @@
 <div class="a4-toolbar is-bottom">
     <p class="a4-meta">{if $existing}{'The file chosen above gets this value; the other files are not changed.'|i18n( 'design/admin/settings' )}{else}{'The setting is added to the file chosen above.'|i18n( 'design/admin/settings' )}{/if}</p>
     <div class="a4-actions">
-        <button type="submit" class="a4-btn a4-btn-primary" name="WriteSetting" value="1">{'Save'|i18n( 'design/admin/settings' )}</button>
-        <button type="submit" class="a4-btn" name="Cancel" value="1" formnovalidate="formnovalidate">{'Cancel'|i18n( 'design/admin/settings' )}</button>
+        <button type="submit" class="a4-btn a4-btn-primary" name="WriteSetting" value="1"><span class="a4-icon a4-bi-floppy" aria-hidden="true"></span>{'Save'|i18n( 'design/admin/settings' )}</button>
+        <button type="submit" class="a4-btn" name="Cancel" value="1" formnovalidate="formnovalidate"><span class="a4-icon a4-bi-x-lg" aria-hidden="true"></span>{'Cancel'|i18n( 'design/admin/settings' )}</button>
     </div>
 </div>
 

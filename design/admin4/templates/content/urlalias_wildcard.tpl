@@ -89,7 +89,7 @@
         <label class="a4-check" for="wildcard-type"><input type="checkbox" id="wildcard-type" name="WildcardType"{if $wildcardType} checked="checked"{/if} /> <span><strong>{'Redirecting URL'|i18n( 'design/admin/content/urlalias' )}</strong><br /><span class="a4-help">{'Checked, visitors are redirected (HTTP 301) and see the destination address. Unchecked, the destination is shown under the address they asked for.'|i18n( 'design/admin/content/urlalias_wildcard' )}</span></span></label>
     </div>
     <div class="a4-actions">
-        <button type="submit" class="a4-btn a4-btn-primary" name="NewWildcardButton" value="{'Create'|i18n( 'design/admin/content/urlalias_wildcard' )}" title="{'Create a new wildcard URL alias.'|i18n( 'design/admin/content/urlalias_wildcard' )}">{'Create'|i18n( 'design/admin/content/urlalias_wildcard' )}</button>
+        <button type="submit" class="a4-btn a4-btn-primary" name="NewWildcardButton" value="{'Create'|i18n( 'design/admin/content/urlalias_wildcard' )}" title="{'Create a new wildcard URL alias.'|i18n( 'design/admin/content/urlalias_wildcard' )}"><span class="a4-icon a4-bi-plus-lg" aria-hidden="true"></span>{'Create'|i18n( 'design/admin/content/urlalias_wildcard' )}</button>
     </div>
 </div>
 <input type="hidden" name="Offset" value="{$view_parameters.offset|wash}" />
@@ -107,7 +107,7 @@
     <label for="wildcard-test">{'Address'|i18n( 'design/admin/content/urlalias_wildcard' )}</label>
     <div class="a4-searchrow">
         <input type="text" id="wildcard-test" name="test" value="{$test|wash}" spellcheck="false" maxlength="200" aria-describedby="wildcard-test-help" />
-        <button type="submit" class="a4-btn">{'Try'|i18n( 'design/admin/content/urlalias_wildcard' )}</button>
+        <button type="submit" class="a4-btn"><span class="a4-icon a4-bi-play-fill" aria-hidden="true"></span>{'Try'|i18n( 'design/admin/content/urlalias_wildcard' )}</button>
     </div>
     <span class="a4-help" id="wildcard-test-help">{'Without the host, for example news/2026/october.'|i18n( 'design/admin/content/urlalias_wildcard' )}</span>
 </div>
@@ -152,8 +152,8 @@
         <label for="wildcard-search">{'Find a wildcard'|i18n( 'design/admin/content/urlalias_wildcard' )}</label>
         <div class="a4-searchrow">
             <input type="search" id="wildcard-search" name="q" form="wildcard-search-form" value="{$search|wash}" autocomplete="off" spellcheck="false" maxlength="200" aria-describedby="wildcard-search-help" />
-            <button type="submit" class="a4-btn" form="wildcard-search-form">{'Search'|i18n( 'design/admin/content/urlalias_wildcard' )}</button>
-            {if $search|ne( '' )}<a class="a4-btn" href={concat( 'content/urlwildcards/', $kind_part )|ezurl}>{'Clear search'|i18n( 'design/admin/content/urlalias_wildcard' )}</a>{/if}
+            <button type="submit" class="a4-btn" form="wildcard-search-form"><span class="a4-icon a4-bi-search" aria-hidden="true"></span>{'Search'|i18n( 'design/admin/content/urlalias_wildcard' )}</button>
+            {if $search|ne( '' )}<a class="a4-btn" href={concat( 'content/urlwildcards/', $kind_part )|ezurl}><span class="a4-icon a4-bi-search" aria-hidden="true"></span>{'Clear search'|i18n( 'design/admin/content/urlalias_wildcard' )}</a>{/if}
         </div>
         <span class="a4-help" id="wildcard-search-help">{'Any part of the pattern or of the destination.'|i18n( 'design/admin/content/urlalias_wildcard' )}</span>
     </div>
@@ -241,18 +241,18 @@
 <div class="a4-toolbar is-bottom">
 {if $wildcard_list|count|gt( 0 )}
     <div class="a4-actions">
-        <button type="submit" class="a4-btn a4-btn-outline-danger" name="RemoveWildcardButton" value="{'Remove selected'|i18n( 'design/admin/content/urlalias_wildcard' )}" title="{'Remove selected aliases from the list above.'|i18n( 'design/admin/content/urlalias_wildcard' )}" data-a4-confirm="{'Are you sure you want to remove the selected wildcards?'|i18n( 'design/admin/content/urlalias_wildcard' )|wash}">{'Remove selected'|i18n( 'design/admin/content/urlalias_wildcard' )}</button>
+        <button type="submit" class="a4-btn a4-btn-outline-danger" name="RemoveWildcardButton" value="{'Remove selected'|i18n( 'design/admin/content/urlalias_wildcard' )}" title="{'Remove selected aliases from the list above.'|i18n( 'design/admin/content/urlalias_wildcard' )}" data-a4-confirm="{'Are you sure you want to remove the selected wildcards?'|i18n( 'design/admin/content/urlalias_wildcard' )|wash}"><span class="a4-icon a4-bi-trash" aria-hidden="true"></span>{'Remove selected'|i18n( 'design/admin/content/urlalias_wildcard' )}</button>
     </div>
     <p class="a4-meta">{'A removed wildcard stops working at once: its addresses are then answered by URL aliases and modules alone.'|i18n( 'design/admin/content/urlalias_wildcard' )} <span id="wildcard-selected-count" aria-live="polite" data-text-selected="{'%count selected.'|i18n( 'design/admin/content/urlalias_wildcard' )|wash}"></span></p>
     <details class="a4-confirm">
         <summary>{'Remove all'|i18n( 'design/admin/content/urlalias_wildcard' )}</summary>
         <div>
             <p>{'This removes every wildcard, %count in all, not only those shown. It cannot be undone.'|i18n( 'design/admin/content/urlalias_wildcard',, hash( '%count', $total ) )}</p>
-            <button type="submit" class="a4-btn a4-btn-danger" name="RemoveAllWildcardsButton" value="{'Remove all'|i18n( 'design/admin/content/urlalias_wildcard' )}" title="{'Remove all wildcard aliases.'|i18n( 'design/admin/content/urlalias_wildcard' )}">{'Remove all wildcards'|i18n( 'design/admin/content/urlalias_wildcard' )}</button>
+            <button type="submit" class="a4-btn a4-btn-danger" name="RemoveAllWildcardsButton" value="{'Remove all'|i18n( 'design/admin/content/urlalias_wildcard' )}" title="{'Remove all wildcard aliases.'|i18n( 'design/admin/content/urlalias_wildcard' )}"><span class="a4-icon a4-bi-trash" aria-hidden="true"></span>{'Remove all wildcards'|i18n( 'design/admin/content/urlalias_wildcard' )}</button>
         </div>
     </details>
 {else}
-    <button type="submit" class="a4-btn" name="RemoveWildcardButton" value="{'Remove selected'|i18n( 'design/admin/content/urlalias_wildcard' )}" title="{'There are no removable aliases.'|i18n( 'design/admin/content/urlalias_wildcard' )}" disabled="disabled">{'Remove selected'|i18n( 'design/admin/content/urlalias_wildcard' )}</button>
+    <button type="submit" class="a4-btn" name="RemoveWildcardButton" value="{'Remove selected'|i18n( 'design/admin/content/urlalias_wildcard' )}" title="{'There are no removable aliases.'|i18n( 'design/admin/content/urlalias_wildcard' )}" disabled="disabled"><span class="a4-icon a4-bi-trash" aria-hidden="true"></span>{'Remove selected'|i18n( 'design/admin/content/urlalias_wildcard' )}</button>
     <p class="a4-meta">{'There are no removable aliases.'|i18n( 'design/admin/content/urlalias_wildcard' )}</p>
 {/if}
 </div>

@@ -11,7 +11,7 @@
         <h1 class="a4-pagehead-title context-title">{'History of %name'|i18n( 'design/admin/staticpublish',, hash( '%name', $target.name ) )|wash}</h1>
         <p class="a4-pagehead-sub">{'Every publish is a commit with a tag static/%id/<n>. Going back makes a new commit with the files of an earlier publish: the history stays, no tag moves and nothing is forced.'|i18n( 'design/admin/staticpublish',, hash( '%id', $target.id ) )|wash}</p>
     </div>
-    <div class="a4-pagehead-actions"><a class="a4-btn" href={'exphelp/viewer/help/static-publishing/history-and-rollback.md'|ezurl}>{'Help'|i18n( 'design/admin/staticpublish' )}</a></div>
+    <div class="a4-pagehead-actions"><a class="a4-btn" href={'exphelp/viewer/help/static-publishing/history-and-rollback.md'|ezurl}><span class="a4-icon a4-bi-question-circle" aria-hidden="true"></span>{'Help'|i18n( 'design/admin/staticpublish' )}</a></div>
 </div>
 
 {include uri='design:staticpublish/parts/tabs.tpl' target=$target view=$view}
@@ -76,7 +76,7 @@
         </div>
     </div>
     <div class="a4-card-foot a4-actions">
-        <button type="submit" class="a4-btn a4-btn-danger" name="RollbackButton" value="1"{if $running} disabled="disabled"{/if}>{'Roll back'|i18n( 'design/admin/staticpublish' )}</button>
+        <button type="submit" class="a4-btn a4-btn-danger" name="RollbackButton" value="1"{if $running} disabled="disabled"{/if}><span class="a4-icon a4-bi-arrow-left" aria-hidden="true"></span>{'Roll back'|i18n( 'design/admin/staticpublish' )}</button>
     </div>
 </form>
 {/if}

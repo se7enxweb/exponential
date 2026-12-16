@@ -93,8 +93,8 @@
                 {if $tracker.description|ne( '' )}<p>{$tracker.description|i18n( $help_ctx )|wash}</p>{/if}
                 <p class="a4-help-issue-repo"><span class="a4-icon a4-bi-git" aria-hidden="true"></span>{$tracker.slug|wash}</p>
                 <div class="a4-actions">
-                    {if is_set( $help_issue_urls[$tracker.key] )}<a class="a4-btn a4-btn-primary" href="{$help_issue_urls[$tracker.key]|wash}" target="_blank" rel="noopener noreferrer">{'New issue'|i18n( $help_ctx )}<span class="a4-sr-only"> ({'opens GitHub in a new window'|i18n( $help_ctx )})</span><span class="a4-icon a4-bi-box-arrow-up-right" aria-hidden="true"></span></a>{/if}
-                    <a class="a4-btn" href="{$tracker.url|wash}" target="_blank" rel="noopener noreferrer">{'Open issues'|i18n( $help_ctx )}<span class="a4-sr-only"> ({'opens GitHub in a new window'|i18n( $help_ctx )})</span></a>
+                    {if is_set( $help_issue_urls[$tracker.key] )}<a class="a4-btn a4-btn-primary" href="{$help_issue_urls[$tracker.key]|wash}" target="_blank" rel="noopener noreferrer">{'New issue'|i18n( $help_ctx )}<span class="a4-sr-only"> ({'opens GitHub in a new window'|i18n( $help_ctx )})</span><span class="a4-icon a4-bi-plus-lg" aria-hidden="true"></span></a>{/if}
+                    <a class="a4-btn" href="{$tracker.url|wash}" target="_blank" rel="noopener noreferrer"><span class="a4-icon a4-bi-box-arrow-in-right" aria-hidden="true"></span>{'Open issues'|i18n( $help_ctx )}<span class="a4-sr-only"> ({'opens GitHub in a new window'|i18n( $help_ctx )})</span></a>
                 </div>
             </li>
         {/foreach}
@@ -118,13 +118,13 @@
                         {/foreach}
                     </select>
                 </div>
-                <button type="submit" class="a4-btn">{'Use this extension'|i18n( $help_ctx )}</button>
+                <button type="submit" class="a4-btn"><span class="a4-icon a4-bi-check-lg" aria-hidden="true"></span>{'Use this extension'|i18n( $help_ctx )}</button>
             </div>
             {if and( $help_target, is_set( $help_target.extension ) )}
             <p class="a4-help-issue-repo"><span class="a4-icon a4-bi-git" aria-hidden="true"></span>{$help_target.slug|wash}</p>
             <div class="a4-actions">
-                <a class="a4-btn a4-btn-primary" href="{$help_target_url|wash}" target="_blank" rel="noopener noreferrer">{'New issue for %name'|i18n( $help_ctx,, hash( '%name', $help_target.label ) )|wash}<span class="a4-sr-only"> ({'opens GitHub in a new window'|i18n( $help_ctx )})</span><span class="a4-icon a4-bi-box-arrow-up-right" aria-hidden="true"></span></a>
-                <a class="a4-btn" href="{$help_target.url|wash}" target="_blank" rel="noopener noreferrer">{'Open issues'|i18n( $help_ctx )}<span class="a4-sr-only"> ({'opens GitHub in a new window'|i18n( $help_ctx )})</span></a>
+                <a class="a4-btn a4-btn-primary" href="{$help_target_url|wash}" target="_blank" rel="noopener noreferrer">{'New issue for %name'|i18n( $help_ctx,, hash( '%name', $help_target.label ) )|wash}<span class="a4-sr-only"> ({'opens GitHub in a new window'|i18n( $help_ctx )})</span><span class="a4-icon a4-bi-plus-lg" aria-hidden="true"></span></a>
+                <a class="a4-btn" href="{$help_target.url|wash}" target="_blank" rel="noopener noreferrer"><span class="a4-icon a4-bi-box-arrow-in-right" aria-hidden="true"></span>{'Open issues'|i18n( $help_ctx )}<span class="a4-sr-only"> ({'opens GitHub in a new window'|i18n( $help_ctx )})</span></a>
             </div>
             {/if}
         </form>
@@ -202,7 +202,7 @@
                 <textarea id="help-report-expected" name="expected" rows="3" maxlength="1000">{$help_d.expected|wash}</textarea>
             </div>
             <div class="a4-actions">
-                <button type="submit" class="a4-btn a4-btn-primary">{'Prepare the issue'|i18n( $help_ctx )}</button>
+                <button type="submit" class="a4-btn a4-btn-primary"><span class="a4-icon a4-bi-play-fill" aria-hidden="true"></span>{'Prepare the issue'|i18n( $help_ctx )}</button>
             </div>
         </form>
     </section>
@@ -222,7 +222,7 @@
         {/if}
         <div class="a4-help-code a4-help-issue-env">
             <pre class="a4-pre" tabindex="0" aria-label="{'Diagnostics as text'|i18n( $help_ctx )|wash}"><code>{$help_environment_text|wash}</code></pre>
-            <button type="button" class="a4-btn a4-help-copy exp-js-only" data-exphelp-copy aria-label="{'Copy the diagnostics'|i18n( $help_ctx )|wash}" hidden>{'Copy'|i18n( $help_ctx )}</button>
+            <button type="button" class="a4-btn a4-help-copy exp-js-only" data-exphelp-copy aria-label="{'Copy the diagnostics'|i18n( $help_ctx )|wash}" hidden><span class="a4-icon a4-bi-files" aria-hidden="true"></span>{'Copy'|i18n( $help_ctx )}</button>
         </div>
     </section>
 

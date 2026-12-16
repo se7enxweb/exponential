@@ -51,8 +51,8 @@
 
 <div class="a4-toolbar is-bottom">
     <div class="a4-actions">
-        <input class="a4-btn" {if or( not( $template_exists ), not( $is_readable ) )}disabled="disabled" {/if}type="submit" name="OpenReadOnly" value="{'Open as read only'|i18n( 'design/admin/visual/templateedit' )|wash}" />
-        <input class="a4-btn" type="submit" name="Cancel" value="{'Cancel'|i18n( 'design/admin/visual/templateedit' )|wash}" />
+        <button class="a4-btn" {if or( not( $template_exists ), not( $is_readable ) )}disabled="disabled" {/if}type="submit" name="OpenReadOnly" value="{'Open as read only'|i18n( 'design/admin/visual/templateedit' )|wash}"><span class="a4-icon a4-bi-box-arrow-in-right" aria-hidden="true"></span>{'Open as read only'|i18n( 'design/admin/visual/templateedit' )|wash}</button>
+        <button class="a4-btn" type="submit" name="Cancel" value="{'Cancel'|i18n( 'design/admin/visual/templateedit' )|wash}"><span class="a4-icon a4-bi-x-lg" aria-hidden="true"></span>{'Cancel'|i18n( 'design/admin/visual/templateedit' )|wash}</button>
     </div>
 </div>
 

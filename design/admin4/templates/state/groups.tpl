@@ -64,9 +64,9 @@
         <input type="hidden" name="ConfirmRemove" value="1" />
         <div class="a4-actions">
             {if $confirm_remove.groups|count|gt(0)}
-            <button type="submit" class="a4-btn a4-btn-danger" name="RemoveButton" value="1">{'Remove for good'|i18n( 'design/admin/state/groups' )}</button>
+            <button type="submit" class="a4-btn a4-btn-danger" name="RemoveButton" value="1"><span class="a4-icon a4-bi-trash" aria-hidden="true"></span>{'Remove for good'|i18n( 'design/admin/state/groups' )}</button>
             {/if}
-            <a class="a4-btn" href={'/state/groups'|ezurl}>{'Cancel'|i18n( 'design/admin/state/groups' )}</a>
+            <a class="a4-btn" href={'/state/groups'|ezurl}><span class="a4-icon a4-bi-x-lg" aria-hidden="true"></span>{'Cancel'|i18n( 'design/admin/state/groups' )}</a>
         </div>
     </div>
 </form>
@@ -119,10 +119,10 @@
         </div>
         <div class="a4-actions">
             {if $info.internal|not}
-            <a class="a4-btn a4-btn-small" href={concat( '/state/group_edit/', $info.identifier )|ezurl} aria-label="{'Edit the group %group'|i18n( 'design/admin/state/groups',, hash( '%group', $info.name ) )|wash}" title="{'Edit the group %group'|i18n( 'design/admin/state/groups',, hash( '%group', $info.name ) )|wash}">{'Edit'|i18n( 'design/admin/state/groups' )}</a>
+            <a class="a4-btn a4-btn-small" href={concat( '/state/group_edit/', $info.identifier )|ezurl} aria-label="{'Edit the group %group'|i18n( 'design/admin/state/groups',, hash( '%group', $info.name ) )|wash}" title="{'Edit the group %group'|i18n( 'design/admin/state/groups',, hash( '%group', $info.name ) )|wash}"><span class="a4-icon a4-bi-pencil" aria-hidden="true"></span>{'Edit'|i18n( 'design/admin/state/groups' )}</a>
             <label class="a4-pick"><input type="checkbox" name="RemoveIDList[]" value="{$info.id}" data-identifier="{$info.identifier|wash}" /><span>{'Select'|i18n( 'design/admin/state/groups' )}<span class="a4-sr-only"> {$info.name|wash}</span></span></label>
             {/if}
-            <a class="a4-btn a4-btn-small" href={$group_url|ezurl} aria-label="{'Open the group %group'|i18n( 'design/admin/state/groups',, hash( '%group', $info.name ) )|wash}" title="{'Open the group %group'|i18n( 'design/admin/state/groups',, hash( '%group', $info.name ) )|wash}">{'Open'|i18n( 'design/admin/state/groups' )}</a>
+            <a class="a4-btn a4-btn-small" href={$group_url|ezurl} aria-label="{'Open the group %group'|i18n( 'design/admin/state/groups',, hash( '%group', $info.name ) )|wash}" title="{'Open the group %group'|i18n( 'design/admin/state/groups',, hash( '%group', $info.name ) )|wash}"><span class="a4-icon a4-bi-box-arrow-in-right" aria-hidden="true"></span>{'Open'|i18n( 'design/admin/state/groups' )}</a>
         </div>
     </div>
 
@@ -164,8 +164,8 @@
 <div class="a4-toolbar">
     <p class="a4-meta">{'Select groups with their checkbox to remove them. You will see what is removed and what it touches before anything happens.'|i18n( 'design/admin/state/groups' )}</p>
     <div class="a4-actions">
-        <button type="submit" class="a4-btn a4-btn-outline-danger" id="remove_state_group_button" name="RemoveButton" value="1" title="{'Remove selected state groups.'|i18n( 'design/admin/state/groups' )|wash}">{'Remove selected'|i18n( 'design/admin/state/groups' )}</button>
-        <button type="submit" class="a4-btn" id="create_state_group_button" name="CreateButton" value="1" title="{'Create a new state group.'|i18n( 'design/admin/state/groups' )|wash}">{'Create new'|i18n( 'design/admin/state/groups' )}</button>
+        <button type="submit" class="a4-btn a4-btn-outline-danger" id="remove_state_group_button" name="RemoveButton" value="1" title="{'Remove selected state groups.'|i18n( 'design/admin/state/groups' )|wash}"><span class="a4-icon a4-bi-trash" aria-hidden="true"></span>{'Remove selected'|i18n( 'design/admin/state/groups' )}</button>
+        <button type="submit" class="a4-btn" id="create_state_group_button" name="CreateButton" value="1" title="{'Create a new state group.'|i18n( 'design/admin/state/groups' )|wash}"><span class="a4-icon a4-bi-plus-lg" aria-hidden="true"></span>{'Create new'|i18n( 'design/admin/state/groups' )}</button>
     </div>
 </div>
 

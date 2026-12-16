@@ -33,8 +33,8 @@
     </section>
 
     <div class="a4-actions">
-        <button type="submit" class="a4-btn a4-btn-danger" name="ConfirmDestructiveButton" value="1">{$action_name|wash}</button>
-        <button type="submit" class="a4-btn" name="CancelButton" value="1">{'Cancel'|i18n( 'design/admin/moderation' )}</button>
+        <button type="submit" class="a4-btn a4-btn-danger" name="ConfirmDestructiveButton" value="1"><span class="a4-icon a4-bi-check-lg" aria-hidden="true"></span>{$action_name|wash}</button>
+        <button type="submit" class="a4-btn" name="CancelButton" value="1"><span class="a4-icon a4-bi-x-lg" aria-hidden="true"></span>{'Cancel'|i18n( 'design/admin/moderation' )}</button>
     </div>
 </form>
 

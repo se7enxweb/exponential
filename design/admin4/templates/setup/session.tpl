@@ -85,8 +85,8 @@
 <div class="a4-toolbar">
     <p class="a4-meta">{'Removing timed out sessions is safe: nobody is signed out. Removing all sessions signs out everybody, you included.'|i18n( 'design/admin/setup/session' )}</p>
     <div class="a4-actions">
-        <button class="a4-btn" type="submit" name="RemoveTimedOutSessionsButton" value="{'Remove timed out / old sessions'|i18n( 'design/admin/setup/session' )}"{if and( $summary, $summary.expired|eq( 0 ) )} title="{'There are no timed out sessions now.'|i18n( 'design/admin/setup/session' )}"{/if}>{'Remove timed out / old sessions'|i18n( 'design/admin/setup/session' )}</button>
-        <button class="a4-btn a4-btn-outline-danger" type="submit" name="RemoveAllSessionsButton" value="{'Remove all sessions'|i18n( 'design/admin/setup/session' )}" title="{'Asks first.'|i18n( 'design/admin/setup/session' )}">{'Remove all sessions'|i18n( 'design/admin/setup/session' )}</button>
+        <button class="a4-btn" type="submit" name="RemoveTimedOutSessionsButton" value="{'Remove timed out / old sessions'|i18n( 'design/admin/setup/session' )}"{if and( $summary, $summary.expired|eq( 0 ) )} title="{'There are no timed out sessions now.'|i18n( 'design/admin/setup/session' )}"{/if}><span class="a4-icon a4-bi-trash" aria-hidden="true"></span>{'Remove timed out / old sessions'|i18n( 'design/admin/setup/session' )}</button>
+        <button class="a4-btn a4-btn-outline-danger" type="submit" name="RemoveAllSessionsButton" value="{'Remove all sessions'|i18n( 'design/admin/setup/session' )}" title="{'Asks first.'|i18n( 'design/admin/setup/session' )}"><span class="a4-icon a4-bi-trash" aria-hidden="true"></span>{'Remove all sessions'|i18n( 'design/admin/setup/session' )}</button>
     </div>
 </div>
 
@@ -96,7 +96,7 @@
 <div class="a4-toolbar">
     <p class="a4-meta">{if $session_user}{'Displaying sessions for %username'|i18n( 'design/admin/setup/session',, hash( '%username', $session_user.name|wash ) )}{/if} {'Each card is one browser or device this user is signed in with.'|i18n( 'design/admin/setup/session' )}</p>
     <div class="a4-actions">
-        <button class="a4-btn" type="submit" name="ShowAllUsersButton" value="{'Sessions for all users'|i18n( 'design/admin/setup/session' )}">{'Sessions for all users'|i18n( 'design/admin/setup/session' )}</button>
+        <button class="a4-btn" type="submit" name="ShowAllUsersButton" value="{'Sessions for all users'|i18n( 'design/admin/setup/session' )}"><span class="a4-icon a4-bi-box-arrow-in-right" aria-hidden="true"></span>{'Sessions for all users'|i18n( 'design/admin/setup/session' )}</button>
     </div>
 </div>
 {else}
@@ -121,9 +121,9 @@
     </div>
     <div class="a4-field">
         <div class="a4-actions">
-            <button class="a4-btn a4-btn-primary" type="submit" name="ChangeFilterButton" value="{'Update list'|i18n( 'design/admin/setup/session' )}">{'Update list'|i18n( 'design/admin/setup/session' )}</button>
+            <button class="a4-btn a4-btn-primary" type="submit" name="ChangeFilterButton" value="{'Update list'|i18n( 'design/admin/setup/session' )}"><span class="a4-icon a4-bi-arrow-clockwise" aria-hidden="true"></span>{'Update list'|i18n( 'design/admin/setup/session' )}</button>
             {if $search|ne( '' )}
-            <button class="a4-btn" type="submit" name="ClearSessionSearchButton" value="1">{'Clear search'|i18n( 'design/admin/setup/session' )}</button>
+            <button class="a4-btn" type="submit" name="ClearSessionSearchButton" value="1"><span class="a4-icon a4-bi-eraser" aria-hidden="true"></span>{'Clear search'|i18n( 'design/admin/setup/session' )}</button>
             {/if}
         </div>
     </div>
@@ -250,9 +250,9 @@
     <p class="a4-meta" id="session-selection-count" aria-live="polite">{if $user_id}{'The ticked sessions are signed out. Asks first.'|i18n( 'design/admin/setup/session' )}{else}{'Every session of the ticked users is signed out; your own current session stays. Asks first.'|i18n( 'design/admin/setup/session' )}{/if}</p>
     <div class="a4-actions">
     {if $sessions_list}
-        <button class="a4-btn a4-btn-outline-danger" type="submit" name="RemoveSelectedSessionsButton" value="{'Remove selected'|i18n( 'design/admin/setup/session' )}" title="{'Remove selected sessions.'|i18n( 'design/admin/setup/session' )}">{'Remove selected'|i18n( 'design/admin/setup/session' )}</button>
+        <button class="a4-btn a4-btn-outline-danger" type="submit" name="RemoveSelectedSessionsButton" value="{'Remove selected'|i18n( 'design/admin/setup/session' )}" title="{'Remove selected sessions.'|i18n( 'design/admin/setup/session' )}"><span class="a4-icon a4-bi-trash" aria-hidden="true"></span>{'Remove selected'|i18n( 'design/admin/setup/session' )}</button>
     {else}
-        <button class="a4-btn" type="submit" name="RemoveSelectedSessionsButton" value="{'Remove selected'|i18n( 'design/admin/setup/session' )}" disabled="disabled">{'Remove selected'|i18n( 'design/admin/setup/session' )}</button>
+        <button class="a4-btn" type="submit" name="RemoveSelectedSessionsButton" value="{'Remove selected'|i18n( 'design/admin/setup/session' )}" disabled="disabled"><span class="a4-icon a4-bi-trash" aria-hidden="true"></span>{'Remove selected'|i18n( 'design/admin/setup/session' )}</button>
     {/if}
     </div>
 </div>
