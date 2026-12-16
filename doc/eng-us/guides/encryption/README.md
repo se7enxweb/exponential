@@ -113,6 +113,9 @@ on this server, the keys (never their secret parts), the encrypted class attribu
 secret store key; it runs the self-test, makes keys and retires them. The audit is at `encryption/audit` (policy
 `encryption/audit`), filtered by operation with view parameters, e.g. `encryption/audit/(operation)/decrypt`.
 
+Each user adds their own public keys (OpenPGP, SSH, X.509 certificate) at `encryption/userkeys` (My encryption keys,
+policy `encryption/userkeys`, also linked from Setup > Encryption); mail for them is then encrypted to those keys.
+
 ## The command line
 
 ```bash

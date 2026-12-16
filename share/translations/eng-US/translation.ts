@@ -88450,5 +88450,65 @@ You will need to change the class of the node by using the swap functionality.</
         <source>Setup</source>
         <translation>Setup</translation>
     </message>
+    <message>
+        <source>My encryption keys</source>
+        <translation>My encryption keys</translation>
+    </message>
+    <message>
+        <source>Your public keys: mail and values for you are encrypted to them, and only you can read them with your private key.</source>
+        <translation>Your public keys: mail and values for you are encrypted to them, and only you can read them with your private key.</translation>
+    </message>
+    <message>
+        <source>Fingerprint</source>
+        <translation>Fingerprint</translation>
+    </message>
+    <message>
+        <source>Revoke</source>
+        <translation>Revoke</translation>
+    </message>
+    <message>
+        <source>You have no key yet.</source>
+        <translation>You have no key yet.</translation>
+    </message>
+    <message>
+        <source>Add a public key</source>
+        <translation>Add a public key</translation>
+    </message>
+    <message>
+        <source>An OpenPGP public key block, an SSH public key line (ssh-ed25519 or ssh-rsa) or an X.509 certificate (PEM). Never a private key.</source>
+        <translation>An OpenPGP public key block, an SSH public key line (ssh-ed25519 or ssh-rsa) or an X.509 certificate (PEM). Never a private key.</translation>
+    </message>
+    <message>
+        <source>Public key</source>
+        <translation>Public key</translation>
+    </message>
+    <message>
+        <source>Add the key</source>
+        <translation>Add the key</translation>
+    </message>
+    <message>
+        <source>That is a private key. Paste only the public key; keep the private key to yourself.</source>
+        <translation>That is a private key. Paste only the public key; keep the private key to yourself.</translation>
+    </message>
+    <message>
+        <source>Choose the kind of key and paste its public part.</source>
+        <translation>Choose the kind of key and paste its public part.</translation>
+    </message>
+    <message>
+        <source>The key %id was added.</source>
+        <translation>The key %id was added.</translation>
+    </message>
+    <message>
+        <source>The key could not be kept.</source>
+        <translation>The key could not be kept.</translation>
+    </message>
+    <message>
+        <source>Not a public key of that kind.</source>
+        <translation>Not a public key of that kind.</translation>
+    </message>
+    <message>
+        <source>The key %id was revoked: nothing is encrypted to it any more.</source>
+        <translation>The key %id was revoked: nothing is encrypted to it any more.</translation>
+    </message>
 </context>
 </TS>

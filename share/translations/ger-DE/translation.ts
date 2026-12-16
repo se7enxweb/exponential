@@ -95702,5 +95702,65 @@ Sie müssen die Klasse des Knotens mit der Tauschfunktion ändern.</translation>
         <source>Setup</source>
         <translation>Einstellungen</translation>
     </message>
+    <message>
+        <source>My encryption keys</source>
+        <translation>Meine Verschlüsselungsschlüssel</translation>
+    </message>
+    <message>
+        <source>Your public keys: mail and values for you are encrypted to them, and only you can read them with your private key.</source>
+        <translation>Ihre öffentlichen Schlüssel: Mails und Werte für Sie werden für sie verschlüsselt, und nur Sie können sie mit Ihrem privaten Schlüssel lesen.</translation>
+    </message>
+    <message>
+        <source>Fingerprint</source>
+        <translation>Fingerabdruck</translation>
+    </message>
+    <message>
+        <source>Revoke</source>
+        <translation>Widerrufen</translation>
+    </message>
+    <message>
+        <source>You have no key yet.</source>
+        <translation>Sie haben noch keinen Schlüssel.</translation>
+    </message>
+    <message>
+        <source>Add a public key</source>
+        <translation>Einen öffentlichen Schlüssel hinzufügen</translation>
+    </message>
+    <message>
+        <source>An OpenPGP public key block, an SSH public key line (ssh-ed25519 or ssh-rsa) or an X.509 certificate (PEM). Never a private key.</source>
+        <translation>Ein öffentlicher OpenPGP-Schlüsselblock, eine öffentliche SSH-Schlüsselzeile (ssh-ed25519 oder ssh-rsa) oder ein X.509-Zertifikat (PEM). Nie ein privater Schlüssel.</translation>
+    </message>
+    <message>
+        <source>Public key</source>
+        <translation>Öffentlicher Schlüssel</translation>
+    </message>
+    <message>
+        <source>Add the key</source>
+        <translation>Den Schlüssel hinzufügen</translation>
+    </message>
+    <message>
+        <source>That is a private key. Paste only the public key; keep the private key to yourself.</source>
+        <translation>Das ist ein privater Schlüssel. Fügen Sie nur den öffentlichen Schlüssel ein; behalten Sie den privaten für sich.</translation>
+    </message>
+    <message>
+        <source>Choose the kind of key and paste its public part.</source>
+        <translation>Wählen Sie die Schlüsselart und fügen Sie seinen öffentlichen Teil ein.</translation>
+    </message>
+    <message>
+        <source>The key %id was added.</source>
+        <translation>Der Schlüssel %id wurde hinzugefügt.</translation>
+    </message>
+    <message>
+        <source>The key could not be kept.</source>
+        <translation>Der Schlüssel konnte nicht gespeichert werden.</translation>
+    </message>
+    <message>
+        <source>Not a public key of that kind.</source>
+        <translation>Kein öffentlicher Schlüssel dieser Art.</translation>
+    </message>
+    <message>
+        <source>The key %id was revoked: nothing is encrypted to it any more.</source>
+        <translation>Der Schlüssel %id wurde widerrufen: nichts wird mehr für ihn verschlüsselt.</translation>
+    </message>
 </context>
 </TS>
