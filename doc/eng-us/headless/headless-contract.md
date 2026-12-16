@@ -102,7 +102,7 @@ Clients are generated from the contract, in CI, never written by hand:
 - **PowerShell**: [`ExponentialCMS`](https://www.powershellgallery.com/packages/ExponentialCMS) on the PowerShell
   Gallery (`Install-Module ExponentialCMS`), a module on the .NET client for Windows PowerShell 5.1 and PowerShell 7.
 - **Kotlin and Java**: [exponentialcms-client-kotlin](https://github.com/se7enxweb/exponentialcms-client-kotlin) for Android (API 24+) and the
-  JVM (11+), from GitHub Releases and GitHub Packages
+  JVM (11+), on [Maven Central](https://central.sonatype.com/artifact/earth.exponential/exponentialcms-client)
   (`implementation("earth.exponential:exponentialcms-client:0.0.1")`).
 - **C++/Qt** for KDE and other Qt applications: [exponentialcms-client-qt](https://github.com/se7enxweb/exponentialcms-client-qt).
 - **Vala/GObject** for GNOME applications: [exponentialcms-client-vala](https://github.com/se7enxweb/exponentialcms-client-vala).
