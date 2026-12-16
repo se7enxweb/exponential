@@ -1,0 +1,552 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: >-
+  Exponential on AWS Lambda (reference deployment, Redmine #16915): web and console functions from one container
+  image, CloudFront in front of the web function and the S3 buckets, Aurora Serverless v2 (MySQL or PostgreSQL)
+  through RDS Proxy, ElastiCache Serverless for Valkey, scheduled cronjob parts. See deploy/aws-lambda/README.md.
+
+Parameters:
+  ImageUri:
+    Type: String
+    Description: The image built by build.sh, <account>.dkr.ecr.<region>.amazonaws.com/<repository>:<tag>
+  DomainName:
+    Type: String
+    Default: ''
+    Description: The site's domain (empty - the CloudFront domain only)
+  CertificateArn:
+    Type: String
+    Default: ''
+    Description: ACM certificate in us-east-1 for DomainName (empty without a domain)
+  DatabaseEngine:
+    Type: String
+    AllowedValues: [mysql, postgresql]
+    Default: mysql
+    Description: Aurora MySQL or Aurora PostgreSQL (both Serverless v2)
+  DatabaseName:
+    Type: String
+    Default: exponential
+  DatabaseMinCapacity:
+    Type: Number
+    Default: 0.5
+  DatabaseMaxCapacity:
+    Type: Number
+    Default: 4
+  WebMemory:
+    Type: Number
+    Default: 1024
+  WebTimeout:
+    Type: Number
+    Default: 60
+  ConsoleMemory:
+    Type: Number
+    Default: 1024
+  SiteAccessList:
+    Type: String
+    Default: site
+    Description: Siteaccess the scheduled cronjob parts run in
+  FrequentSchedule:
+    Type: String
+    Default: rate(5 minutes)
+  InfrequentSchedule:
+    Type: String
+    Default: rate(1 hour)
+  IndexSchedule:
+    Type: String
+    Default: rate(1 minute)
+
+Conditions:
+  HasDomain: !Not [!Equals [!Ref DomainName, '']]
+  IsMySQL: !Equals [!Ref DatabaseEngine, mysql]
+
+Globals:
+  Function:
+    Architectures: [x86_64]
+    VpcConfig:
+      SecurityGroupIds: [!Ref FunctionSecurityGroup]
+      SubnetIds: [!Ref PrivateSubnetA, !Ref PrivateSubnetB]
+    Environment:
+      Variables:
+        # read-only code, logs to CloudWatch (stderr, JSON)
+        EXP_WRITABLE_DIR: /tmp/exp
+        EXP_LOG_OUTPUT: stderr
+        EXP_LOG_FORMAT: json
+        # settings known at deploy time: EXP_INI__<file>__<section>__<setting> (eZINI::environmentSettings())
+        EXP_INI__site__DatabaseSettings__DatabaseImplementation: !If [IsMySQL, ezmysqli, ezpostgresql]
+        EXP_INI__site__DatabaseSettings__Server: !GetAtt DatabaseProxy.Endpoint
+        EXP_INI__site__DatabaseSettings__Port: !If [IsMySQL, '3306', '5432']
+        EXP_INI__site__DatabaseSettings__Database: !Ref DatabaseName
+        EXP_INI__site__DatabaseSettings__User: !Sub '{{resolve:secretsmanager:${DatabaseSecret}:SecretString:username}}'
+        EXP_INI__site__DatabaseSettings__Password: !Sub '{{resolve:secretsmanager:${DatabaseSecret}:SecretString:password}}'
+        EXP_INI__file__ClusteringSettings__FileHandler: expDispatchClusterFileHandler
+        EXP_INI__file__DispatchClusteringSettings__CacheHandler: sevenxValkeyClusterFileHandler
+        EXP_INI__file__DispatchClusteringSettings__StorageHandler: eZDFSFileHandler
+        EXP_INI__file__eZDFSClusteringSettings__DBBackend: !If [IsMySQL, eZDFSFileHandlerMySQLiBackend, expDFSFileHandlerPostgresqlBackend]
+        EXP_INI__file__eZDFSClusteringSettings__DFSBackend: expDFSFileHandlerS3Backend
+        EXP_INI__file__eZDFSClusteringSettings__DBHost: !GetAtt DatabaseProxy.Endpoint
+        EXP_INI__file__eZDFSClusteringSettings__DBPort: !If [IsMySQL, '3306', '5432']
+        EXP_INI__file__eZDFSClusteringSettings__DBName: !Ref DatabaseName
+        EXP_INI__file__eZDFSClusteringSettings__DBUser: !Sub '{{resolve:secretsmanager:${DatabaseSecret}:SecretString:username}}'
+        EXP_INI__file__eZDFSClusteringSettings__DBPassword: !Sub '{{resolve:secretsmanager:${DatabaseSecret}:SecretString:password}}'
+        EXP_INI__file__eZDFSS3Settings__Bucket: !Ref StorageBucket
+        EXP_INI__file__eZDFSS3Settings__Region: !Ref AWS::Region
+        # PublicBaseUrl stays empty: pages and stored files share the CloudFront host, which routes
+        # /var/*/storage/* to the bucket
+        EXP_INI__site__FileSettings__ExpiryStorage: sevenxValkeyExpiryStorage
+        EXP_INI__valkey__ValkeySettings__Mode: cluster
+        EXP_INI__valkey__ValkeySettings__Seeds: !Sub '["${Cache.Endpoint.Address}:${Cache.Endpoint.Port}"]'
+        EXP_INI__valkey__ValkeySettings__TLS: enabled
+        EXP_INI__valkey__ValkeySettings__Username: exponential
+        EXP_INI__valkey__ValkeySettings__PasswordEnvVar: VALKEY_PASSWORD
+        VALKEY_PASSWORD: !Sub '{{resolve:secretsmanager:${CacheSecret}}}'
+
+Resources:
+  # ---- network: two private subnets, an S3 gateway endpoint, no NAT (add one when the site calls external services)
+  Vpc:
+    Type: AWS::EC2::VPC
+    Properties:
+      CidrBlock: 10.40.0.0/16
+      EnableDnsSupport: true
+      EnableDnsHostnames: true
+  PrivateSubnetA:
+    Type: AWS::EC2::Subnet
+    Properties:
+      VpcId: !Ref Vpc
+      CidrBlock: 10.40.1.0/24
+      AvailabilityZone: !Select [0, !GetAZs '']
+  PrivateSubnetB:
+    Type: AWS::EC2::Subnet
+    Properties:
+      VpcId: !Ref Vpc
+      CidrBlock: 10.40.2.0/24
+      AvailabilityZone: !Select [1, !GetAZs '']
+  PrivateRouteTable:
+    Type: AWS::EC2::RouteTable
+    Properties:
+      VpcId: !Ref Vpc
+  RouteA:
+    Type: AWS::EC2::SubnetRouteTableAssociation
+    Properties:
+      SubnetId: !Ref PrivateSubnetA
+      RouteTableId: !Ref PrivateRouteTable
+  RouteB:
+    Type: AWS::EC2::SubnetRouteTableAssociation
+    Properties:
+      SubnetId: !Ref PrivateSubnetB
+      RouteTableId: !Ref PrivateRouteTable
+  S3Endpoint:
+    Type: AWS::EC2::VPCEndpoint
+    Properties:
+      VpcId: !Ref Vpc
+      ServiceName: !Sub com.amazonaws.${AWS::Region}.s3
+      VpcEndpointType: Gateway
+      RouteTableIds: [!Ref PrivateRouteTable]
+  SecretsEndpoint:
+    Type: AWS::EC2::VPCEndpoint
+    Properties:
+      VpcId: !Ref Vpc
+      ServiceName: !Sub com.amazonaws.${AWS::Region}.secretsmanager
+      VpcEndpointType: Interface
+      PrivateDnsEnabled: true
+      SubnetIds: [!Ref PrivateSubnetA, !Ref PrivateSubnetB]
+      SecurityGroupIds: [!Ref FunctionSecurityGroup]
+  FunctionSecurityGroup:
+    Type: AWS::EC2::SecurityGroup
+    Properties:
+      GroupDescription: Exponential functions
+      VpcId: !Ref Vpc
+  DataSecurityGroup:
+    Type: AWS::EC2::SecurityGroup
+    Properties:
+      GroupDescription: Database, proxy and cache, reachable from the functions only
+      VpcId: !Ref Vpc
+      SecurityGroupIngress:
+        - IpProtocol: tcp
+          FromPort: !If [IsMySQL, 3306, 5432]
+          ToPort: !If [IsMySQL, 3306, 5432]
+          SourceSecurityGroupId: !Ref FunctionSecurityGroup
+        - IpProtocol: tcp
+          FromPort: 6379
+          ToPort: 6380
+          SourceSecurityGroupId: !Ref FunctionSecurityGroup
+  DataSelfIngress:
+    Type: AWS::EC2::SecurityGroupIngress
+    Properties:
+      GroupId: !Ref DataSecurityGroup
+      IpProtocol: tcp
+      FromPort: !If [IsMySQL, 3306, 5432]
+      ToPort: !If [IsMySQL, 3306, 5432]
+      SourceSecurityGroupId: !Ref DataSecurityGroup
+  SecretsIngress:
+    Type: AWS::EC2::SecurityGroupIngress
+    Properties:
+      GroupId: !Ref FunctionSecurityGroup
+      IpProtocol: tcp
+      FromPort: 443
+      ToPort: 443
+      SourceSecurityGroupId: !Ref FunctionSecurityGroup
+
+  # ---- storage: stored files (the DFS bucket) and design assets
+  StorageBucket:
+    Type: AWS::S3::Bucket
+    Properties:
+      VersioningConfiguration: {Status: Enabled}
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        BlockPublicPolicy: true
+        IgnorePublicAcls: true
+        RestrictPublicBuckets: true
+      LifecycleConfiguration:
+        Rules:
+          - Id: upload-staging
+            Status: Enabled
+            Prefix: var/
+            ExpirationInDays: 1
+            TagFilters: [{Key: exp-staging, Value: '1'}]
+  AssetsBucket:
+    Type: AWS::S3::Bucket
+    Properties:
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        BlockPublicPolicy: true
+        IgnorePublicAcls: true
+        RestrictPublicBuckets: true
+  StorageBucketPolicy:
+    Type: AWS::S3::BucketPolicy
+    Properties:
+      Bucket: !Ref StorageBucket
+      PolicyDocument:
+        Statement:
+          - Effect: Allow
+            Principal: {Service: cloudfront.amazonaws.com}
+            Action: s3:GetObject
+            Resource: !Sub '${StorageBucket.Arn}/var/*/storage/*'
+            Condition: {StringEquals: {AWS:SourceArn: !Sub 'arn:aws:cloudfront::${AWS::AccountId}:distribution/${Distribution}'}}
+          - Effect: Allow
+            Principal: {Service: cloudfront.amazonaws.com}
+            Action: s3:GetObject
+            Resource: !Sub '${StorageBucket.Arn}/var/*/cache/public/*'
+            Condition: {StringEquals: {AWS:SourceArn: !Sub 'arn:aws:cloudfront::${AWS::AccountId}:distribution/${Distribution}'}}
+  AssetsBucketPolicy:
+    Type: AWS::S3::BucketPolicy
+    Properties:
+      Bucket: !Ref AssetsBucket
+      PolicyDocument:
+        Statement:
+          - Effect: Allow
+            Principal: {Service: cloudfront.amazonaws.com}
+            Action: s3:GetObject
+            Resource: !Sub '${AssetsBucket.Arn}/*'
+            Condition: {StringEquals: {AWS:SourceArn: !Sub 'arn:aws:cloudfront::${AWS::AccountId}:distribution/${Distribution}'}}
+
+  # ---- database: Aurora Serverless v2 behind RDS Proxy, the password in Secrets Manager
+  DatabaseSecret:
+    Type: AWS::SecretsManager::Secret
+    Properties:
+      GenerateSecretString:
+        SecretStringTemplate: '{"username": "exponential"}'
+        GenerateStringKey: password
+        PasswordLength: 32
+        ExcludePunctuation: true
+  DatabaseSubnets:
+    Type: AWS::RDS::DBSubnetGroup
+    Properties:
+      DBSubnetGroupDescription: Exponential database
+      SubnetIds: [!Ref PrivateSubnetA, !Ref PrivateSubnetB]
+  DatabaseCluster:
+    Type: AWS::RDS::DBCluster
+    DeletionPolicy: Snapshot
+    UpdateReplacePolicy: Snapshot
+    Properties:
+      Engine: !If [IsMySQL, aurora-mysql, aurora-postgresql]
+      DatabaseName: !Ref DatabaseName
+      MasterUsername: !Sub '{{resolve:secretsmanager:${DatabaseSecret}:SecretString:username}}'
+      MasterUserPassword: !Sub '{{resolve:secretsmanager:${DatabaseSecret}:SecretString:password}}'
+      DBSubnetGroupName: !Ref DatabaseSubnets
+      VpcSecurityGroupIds: [!Ref DataSecurityGroup]
+      StorageEncrypted: true
+      ServerlessV2ScalingConfiguration:
+        MinCapacity: !Ref DatabaseMinCapacity
+        MaxCapacity: !Ref DatabaseMaxCapacity
+  DatabaseInstance:
+    Type: AWS::RDS::DBInstance
+    Properties:
+      DBClusterIdentifier: !Ref DatabaseCluster
+      DBInstanceClass: db.serverless
+      Engine: !If [IsMySQL, aurora-mysql, aurora-postgresql]
+  DatabaseProxyRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Statement:
+          - Effect: Allow
+            Principal: {Service: rds.amazonaws.com}
+            Action: sts:AssumeRole
+      Policies:
+        - PolicyName: read-secret
+          PolicyDocument:
+            Statement:
+              - Effect: Allow
+                Action: secretsmanager:GetSecretValue
+                Resource: !Ref DatabaseSecret
+  DatabaseProxy:
+    Type: AWS::RDS::DBProxy
+    Properties:
+      DBProxyName: !Sub '${AWS::StackName}-db'
+      EngineFamily: !If [IsMySQL, MYSQL, POSTGRESQL]
+      RoleArn: !GetAtt DatabaseProxyRole.Arn
+      Auth:
+        - AuthScheme: SECRETS
+          SecretArn: !Ref DatabaseSecret
+          IAMAuth: DISABLED
+      VpcSubnetIds: [!Ref PrivateSubnetA, !Ref PrivateSubnetB]
+      VpcSecurityGroupIds: [!Ref DataSecurityGroup]
+      RequireTLS: true
+  DatabaseProxyTarget:
+    Type: AWS::RDS::DBProxyTargetGroup
+    Properties:
+      DBProxyName: !Ref DatabaseProxy
+      TargetGroupName: default
+      DBClusterIdentifiers: [!Ref DatabaseCluster]
+
+  # ---- cache: ElastiCache Serverless for Valkey, TLS, an ACL user with its password in Secrets Manager
+  CacheSecret:
+    Type: AWS::SecretsManager::Secret
+    Properties:
+      GenerateSecretString:
+        PasswordLength: 32
+        ExcludePunctuation: true
+  CacheUser:
+    Type: AWS::ElastiCache::User
+    Properties:
+      UserId: !Sub '${AWS::StackName}-exponential'
+      UserName: exponential
+      Engine: valkey
+      AccessString: on ~* +@all -@dangerous
+      AuthenticationMode:
+        Type: password
+        Passwords: [!Sub '{{resolve:secretsmanager:${CacheSecret}}}']
+  CacheDefaultUser:
+    Type: AWS::ElastiCache::User
+    Properties:
+      UserId: !Sub '${AWS::StackName}-default'
+      UserName: default
+      Engine: valkey
+      AccessString: off ~* -@all
+      NoPasswordRequired: true
+  CacheUserGroup:
+    Type: AWS::ElastiCache::UserGroup
+    Properties:
+      UserGroupId: !Sub '${AWS::StackName}-users'
+      Engine: valkey
+      UserIds: [!Ref CacheDefaultUser, !Ref CacheUser]
+  Cache:
+    Type: AWS::ElastiCache::ServerlessCache
+    Properties:
+      ServerlessCacheName: !Sub '${AWS::StackName}-cache'
+      Engine: valkey
+      SubnetIds: [!Ref PrivateSubnetA, !Ref PrivateSubnetB]
+      SecurityGroupIds: [!Ref DataSecurityGroup]
+      UserGroupId: !Ref CacheUserGroup
+
+  # ---- functions
+  FunctionRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Statement:
+          - Effect: Allow
+            Principal: {Service: lambda.amazonaws.com}
+            Action: sts:AssumeRole
+      ManagedPolicyArns:
+        - arn:aws:iam::aws:policy/service-role/AWSLambdaVPCAccessExecutionRole
+      Policies:
+        - PolicyName: exponential
+          PolicyDocument:
+            Statement:
+              - Effect: Allow
+                Action: [s3:GetObject, s3:PutObject, s3:DeleteObject, s3:AbortMultipartUpload, s3:ListMultipartUploadParts]
+                Resource: !Sub '${StorageBucket.Arn}/*'
+              - Effect: Allow
+                Action: s3:ListBucket
+                Resource: !GetAtt StorageBucket.Arn
+              - Effect: Allow
+                Action: secretsmanager:GetSecretValue
+                Resource: [!Ref DatabaseSecret, !Ref CacheSecret]
+              - Effect: Allow
+                Action: ses:SendRawEmail
+                Resource: '*'
+  WebFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      PackageType: Image
+      ImageUri: !Ref ImageUri
+      Role: !GetAtt FunctionRole.Arn
+      MemorySize: !Ref WebMemory
+      Timeout: !Ref WebTimeout
+      ImageConfig:
+        Command: [index.php]
+      FunctionUrlConfig:
+        AuthType: AWS_IAM
+  ConsoleFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      PackageType: Image
+      ImageUri: !Ref ImageUri
+      Role: !GetAtt FunctionRole.Arn
+      MemorySize: !Ref ConsoleMemory
+      Timeout: 900
+      ImageConfig:
+        EntryPoint: [/opt/bootstrap]
+        Command: [runcronjobs.php]
+      Environment:
+        Variables:
+          BREF_RUNTIME: console
+  WebFunctionUrlPermission:
+    Type: AWS::Lambda::Permission
+    Properties:
+      FunctionName: !Ref WebFunction
+      Action: lambda:InvokeFunctionUrl
+      Principal: cloudfront.amazonaws.com
+      FunctionUrlAuthType: AWS_IAM
+      SourceArn: !Sub 'arn:aws:cloudfront::${AWS::AccountId}:distribution/${Distribution}'
+
+  # ---- cronjob parts: one schedule per part, single runs with a budget below the 900 s limit
+  SchedulerRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Statement:
+          - Effect: Allow
+            Principal: {Service: scheduler.amazonaws.com}
+            Action: sts:AssumeRole
+      Policies:
+        - PolicyName: invoke-console
+          PolicyDocument:
+            Statement:
+              - Effect: Allow
+                Action: lambda:InvokeFunction
+                Resource: !GetAtt ConsoleFunction.Arn
+  FrequentPart:
+    Type: AWS::Scheduler::Schedule
+    Properties:
+      ScheduleExpression: !Ref FrequentSchedule
+      FlexibleTimeWindow: {Mode: 'OFF'}
+      Target:
+        Arn: !GetAtt ConsoleFunction.Arn
+        RoleArn: !GetAtt SchedulerRole.Arn
+        Input: !Sub '"frequent --siteaccess=${SiteAccessList} --time-budget=840"'
+        RetryPolicy: {MaximumRetryAttempts: 0}
+  InfrequentPart:
+    Type: AWS::Scheduler::Schedule
+    Properties:
+      ScheduleExpression: !Ref InfrequentSchedule
+      FlexibleTimeWindow: {Mode: 'OFF'}
+      Target:
+        Arn: !GetAtt ConsoleFunction.Arn
+        RoleArn: !GetAtt SchedulerRole.Arn
+        Input: !Sub '"infrequent --siteaccess=${SiteAccessList} --time-budget=840"'
+        RetryPolicy: {MaximumRetryAttempts: 0}
+  DefaultPart:
+    Type: AWS::Scheduler::Schedule
+    Properties:
+      ScheduleExpression: !Ref IndexSchedule
+      FlexibleTimeWindow: {Mode: 'OFF'}
+      Target:
+        Arn: !GetAtt ConsoleFunction.Arn
+        RoleArn: !GetAtt SchedulerRole.Arn
+        Input: !Sub '"--siteaccess=${SiteAccessList} --time-budget=840"'
+        RetryPolicy: {MaximumRetryAttempts: 0}
+
+  # ---- CloudFront: assets and stored files from S3, everything else from the web function
+  StorageOAC:
+    Type: AWS::CloudFront::OriginAccessControl
+    Properties:
+      OriginAccessControlConfig:
+        Name: !Sub '${AWS::StackName}-s3'
+        OriginAccessControlOriginType: s3
+        SigningBehavior: always
+        SigningProtocol: sigv4
+  LambdaOAC:
+    Type: AWS::CloudFront::OriginAccessControl
+    Properties:
+      OriginAccessControlConfig:
+        Name: !Sub '${AWS::StackName}-lambda'
+        OriginAccessControlOriginType: lambda
+        SigningBehavior: always
+        SigningProtocol: sigv4
+  Distribution:
+    Type: AWS::CloudFront::Distribution
+    Metadata:
+      cfn-lint:
+        config:
+          # CertificateArn is only used when DomainName is set (HasDomain); its empty default never reaches CloudFront
+          ignore_checks: [W1030]
+    Properties:
+      DistributionConfig:
+        Enabled: true
+        HttpVersion: http2and3
+        Aliases: !If [HasDomain, [!Ref DomainName], !Ref AWS::NoValue]
+        ViewerCertificate: !If
+          - HasDomain
+          - {AcmCertificateArn: !Ref CertificateArn, SslSupportMethod: sni-only, MinimumProtocolVersion: TLSv1.2_2021}
+          - {CloudFrontDefaultCertificate: true}
+        Origins:
+          - Id: web
+            DomainName: !Select [2, !Split ['/', !GetAtt WebFunctionUrl.FunctionUrl]]
+            OriginAccessControlId: !GetAtt LambdaOAC.Id
+            CustomOriginConfig: {OriginProtocolPolicy: https-only}
+          - Id: storage
+            DomainName: !GetAtt StorageBucket.RegionalDomainName
+            OriginAccessControlId: !GetAtt StorageOAC.Id
+            S3OriginConfig: {OriginAccessIdentity: ''}
+          - Id: assets
+            DomainName: !GetAtt AssetsBucket.RegionalDomainName
+            OriginAccessControlId: !GetAtt StorageOAC.Id
+            S3OriginConfig: {OriginAccessIdentity: ''}
+        DefaultCacheBehavior:
+          TargetOriginId: web
+          ViewerProtocolPolicy: redirect-to-https
+          AllowedMethods: [GET, HEAD, OPTIONS, PUT, POST, PATCH, DELETE]
+          # CachingDisabled; the installation's HTTP cache headers can be honoured with a policy of its own
+          CachePolicyId: 4135ea2d-6df8-44a3-9df3-4b5a84be39ad
+          # AllViewerExceptHostHeader
+          OriginRequestPolicyId: b689b0a8-53d0-40ab-baf2-68738e2966ac
+        CacheBehaviors:
+          - PathPattern: /var/*/storage/*
+            TargetOriginId: storage
+            ViewerProtocolPolicy: redirect-to-https
+            CachePolicyId: 658327ea-f89d-4fab-a63d-7e88639e58f6
+          - PathPattern: /var/*/cache/public/*
+            TargetOriginId: storage
+            ViewerProtocolPolicy: redirect-to-https
+            CachePolicyId: 658327ea-f89d-4fab-a63d-7e88639e58f6
+          - PathPattern: /design/*
+            TargetOriginId: assets
+            ViewerProtocolPolicy: redirect-to-https
+            CachePolicyId: 658327ea-f89d-4fab-a63d-7e88639e58f6
+          - PathPattern: /extension/*
+            TargetOriginId: assets
+            ViewerProtocolPolicy: redirect-to-https
+            CachePolicyId: 658327ea-f89d-4fab-a63d-7e88639e58f6
+          - PathPattern: /share/icons/*
+            TargetOriginId: assets
+            ViewerProtocolPolicy: redirect-to-https
+            CachePolicyId: 658327ea-f89d-4fab-a63d-7e88639e58f6
+
+Outputs:
+  SiteUrl:
+    Value: !If [HasDomain, !Sub 'https://${DomainName}', !Sub 'https://${Distribution.DomainName}']
+  DistributionDomain:
+    Value: !GetAtt Distribution.DomainName
+  WebFunction:
+    Value: !Ref WebFunction
+  ConsoleFunction:
+    Value: !Ref ConsoleFunction
+  StorageBucket:
+    Value: !Ref StorageBucket
+  AssetsBucket:
+    Value: !Ref AssetsBucket
+  DatabaseEndpoint:
+    Value: !GetAtt DatabaseProxy.Endpoint
+  CacheEndpoint:
+    Value: !GetAtt Cache.Endpoint.Address

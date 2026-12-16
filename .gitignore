@@ -43,3 +43,4 @@ __pycache__/
 /docker/db_password.txt
 /var-seed/
 /var.build/
+/deploy/local-stack/*_password.txt
