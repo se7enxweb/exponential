@@ -38,7 +38,7 @@ class expEncryptionOpenPGPDriverTest extends PHPUnit\Framework\TestCase
     {
         self::$base = dirname( __DIR__, 5 ) . '/var/tmp/pgp-' . getmypid();
         self::$driver = self::driver( 'a' );
-        if ( !self::$driver->availability()['available'] )
+        if ( !self::$driver->availability()['available'] || ( DIRECTORY_SEPARATOR === '\\' && getenv( 'EXP_TEST_ENCRYPTION_TOOLS' ) !== '1' ) )
             return;
         self::$key = self::$driver->generateKey( array( 'label' => 'Test key', 'uid' => 'Exponential test <test@example.com>' ) );
     }
@@ -68,6 +68,8 @@ class expEncryptionOpenPGPDriverTest extends PHPUnit\Framework\TestCase
 
     protected function setUp(): void
     {
+        if ( DIRECTORY_SEPARATOR === '\\' && getenv( 'EXP_TEST_ENCRYPTION_TOOLS' ) !== '1' )
+            $this->markTestSkipped( 'The interop with gpg is checked on Linux (EXP_TEST_ENCRYPTION_TOOLS=1 runs it on Windows with Gpg4win)' );
         if ( !self::$driver->availability()['available'] )
             $this->markTestSkipped( 'GnuPG 2.1 or later is not installed: ' . self::$driver->availability()['reason'] );
         expEncryption::$settingsForTest = array();

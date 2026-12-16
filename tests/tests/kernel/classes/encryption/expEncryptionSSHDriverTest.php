@@ -48,6 +48,8 @@ class expEncryptionSSHDriverTest extends PHPUnit\Framework\TestCase
 
     private function tool( $name )
     {
+        if ( DIRECTORY_SEPARATOR === '\\' && getenv( 'EXP_TEST_ENCRYPTION_TOOLS' ) !== '1' )
+            $this->markTestSkipped( "The interop with $name is checked on Linux (EXP_TEST_ENCRYPTION_TOOLS=1 runs it on Windows)" );
         $path = expEncryptionProcess::onPath( $name );
         if ( $path === '' )
             $this->markTestSkipped( "$name is not installed" );

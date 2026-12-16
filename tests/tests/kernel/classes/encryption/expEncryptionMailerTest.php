@@ -53,6 +53,8 @@ class expEncryptionMailerTest extends PHPUnit\Framework\TestCase
 
     protected function setUp(): void
     {
+        if ( DIRECTORY_SEPARATOR === '\\' && getenv( 'EXP_TEST_ENCRYPTION_TOOLS' ) !== '1' && $this->name() !== 'testKeysFor' )
+            $this->markTestSkipped( 'The mail checks with gpg and openssl run on Linux (EXP_TEST_ENCRYPTION_TOOLS=1 runs them on Windows)' );
         $this->exceptionHandler = self::exceptionHandler();
         expEncryption::$settingsForTest = array();
         expEncryptionAudit::$recordsForTest = array();
