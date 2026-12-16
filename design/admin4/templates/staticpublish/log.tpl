@@ -9,7 +9,7 @@
     </div>
     <div class="a4-pagehead-actions">
         <a class="a4-btn" href={concat( 'staticpublish/history/', $target_id )|ezurl}>{'History'|i18n( 'design/admin/staticpublish' )}</a>
-        <a class="a4-btn" href={concat( 'staticpublish/preview/', $target_id )|ezurl}>{'Preview'|i18n( 'design/admin/staticpublish' )}</a>
+        <a class="a4-btn" href={concat( 'staticpublish/preview/', $target_id )|ezurl}><span class="a4-icon a4-bi-eye" aria-hidden="true"></span>{'Preview'|i18n( 'design/admin/staticpublish' )}</a>
     </div>
 </div>
 

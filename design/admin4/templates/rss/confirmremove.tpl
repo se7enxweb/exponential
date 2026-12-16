@@ -64,8 +64,8 @@
 <div class="a4-toolbar is-bottom">
     <div class="a4-actions">
         <input type="hidden" name="{$rss_remove_button|wash}" value="1" />
-        <button type="submit" class="a4-btn a4-btn-danger" name="ConfirmRemoveButton" value="1">{if $is_export}{'Remove %count exports'|i18n( 'design/admin/rss/list',, hash( '%count', $rss_remove_items|count ) )}{else}{'Remove %count imports'|i18n( 'design/admin/rss/list',, hash( '%count', $rss_remove_items|count ) )}{/if}</button>
-        <a class="a4-btn exp-cancel" href={'rss/list'|ezurl}>{'Cancel'|i18n( 'design/admin/rss/list' )}</a>
+        <button type="submit" class="a4-btn a4-btn-danger" name="ConfirmRemoveButton" value="1"><span class="a4-icon a4-bi-check-lg" aria-hidden="true"></span>{if $is_export}{'Remove %count exports'|i18n( 'design/admin/rss/list',, hash( '%count', $rss_remove_items|count ) )}{else}{'Remove %count imports'|i18n( 'design/admin/rss/list',, hash( '%count', $rss_remove_items|count ) )}{/if}</button>
+        <a class="a4-btn exp-cancel" href={'rss/list'|ezurl}><span class="a4-icon a4-bi-x-lg" aria-hidden="true"></span>{'Cancel'|i18n( 'design/admin/rss/list' )}</a>
     </div>
     <p class="a4-meta">{'Nothing has been removed yet.'|i18n( 'design/admin/rss/list' )}</p>
 </div>

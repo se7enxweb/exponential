@@ -142,7 +142,7 @@
     <div class="a4-card-body"><p>{'Next'|i18n( 'design/admin/migration' )}: {foreach $report.actions.next as $n}<span class="a4-tag">{$n|wash}</span> {/foreach}</p></div>
     <div class="a4-card-foot a4-actions">
         <label class="a4-check"><input type="checkbox" name="ConfirmApprove" value="1" /> <span>{'Yes, deploy the next stage now'|i18n( 'design/admin/migration' )}</span></label>
-        <button type="submit" class="a4-btn a4-btn-primary" name="ApproveButton" value="1">{'Approve'|i18n( 'design/admin/migration' )}</button>
+        <button type="submit" class="a4-btn a4-btn-primary" name="ApproveButton" value="1"><span class="a4-icon a4-bi-person-check" aria-hidden="true"></span>{'Approve'|i18n( 'design/admin/migration' )}</button>
     </div>
 </section>
 </form>
@@ -154,7 +154,7 @@
         <p class="a4-meta">{'Every remote that applied it (%list) goes back to the caption taken before its run, all at once.'|i18n( 'design/admin/migration',, hash( '%list', $report.actions.applied|implode( ', ' ) ) )|wash}</p></div>
     <div class="a4-card-foot a4-actions">
         <label class="a4-check"><input type="checkbox" name="ConfirmRollback" value="1" /> <span>{'Yes, roll this deploy back now'|i18n( 'design/admin/migration' )}</span></label>
-        <button type="submit" class="a4-btn" name="RollbackButton" value="1">{'Roll back'|i18n( 'design/admin/migration' )}</button>
+        <button type="submit" class="a4-btn" name="RollbackButton" value="1"><span class="a4-icon a4-bi-arrow-left" aria-hidden="true"></span>{'Roll back'|i18n( 'design/admin/migration' )}</button>
     </div>
 </section>
 </form>

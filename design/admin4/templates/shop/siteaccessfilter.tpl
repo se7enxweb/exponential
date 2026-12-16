@@ -22,7 +22,7 @@
     </div>
     <div class="a4-field">
         <div class="a4-actions">
-            <button class="a4-btn a4-btn-primary" type="submit">{'Filter'|i18n( 'design/admin/content/job' )}</button>
+            <button class="a4-btn a4-btn-primary" type="submit"><span class="a4-icon a4-bi-search" aria-hidden="true"></span>{'Filter'|i18n( 'design/admin/content/job' )}</button>
         </div>
     </div>
 </form>

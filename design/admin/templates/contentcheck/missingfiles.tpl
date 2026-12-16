@@ -81,9 +81,9 @@
 {if and( $files.can_fix, $cc_selectable )}
 {set-block variable=cc_actions}<label class="a4-sr-only" for="cc-fix-action">{'With the ticked rows'|i18n( 'kernel/contentcheck' )}</label>
 <select id="cc-fix-action" name="FixAction" aria-describedby="cc-fix-help">{foreach $files.actions as $cc_action}<option value="{$cc_action|wash}">{$cc_action_names[$cc_action]|wash}</option>{/foreach}</select>
-<button type="submit" class="a4-btn a4-btn-primary" name="PreviewButton" value="1" aria-describedby="cc-fix-help">{'Preview'|i18n( 'kernel/contentcheck' )}</button>
+<button type="submit" class="a4-btn a4-btn-primary" name="PreviewButton" value="1" aria-describedby="cc-fix-help"><span class="a4-icon a4-bi-eye" aria-hidden="true"></span>{'Preview'|i18n( 'kernel/contentcheck' )}</button>
 {if $cc_count|gt( $cc_rows|count )}{foreach $files.params.problems as $cc_problem}<input type="hidden" name="Problem[]" value="{$cc_problem|wash}" />{/foreach}{foreach $files.params.versions as $cc_version}<input type="hidden" name="Version[]" value="{$cc_version|wash}" />{/foreach}
-<button type="submit" class="a4-btn" name="AllResultsButton" value="1" aria-describedby="cc-fix-help">{'Preview for all %count results'|i18n( 'kernel/contentcheck',, hash( '%count', $cc_count ) )}</button>{/if}{/set-block}
+<button type="submit" class="a4-btn" name="AllResultsButton" value="1" aria-describedby="cc-fix-help"><span class="a4-icon a4-bi-eye" aria-hidden="true"></span>{'Preview for all %count results'|i18n( 'kernel/contentcheck',, hash( '%count', $cc_count ) )}</button>{/if}{/set-block}
 {include uri='design:contentcheck/bulkbar.tpl' select_all=$files.select_all total=$cc_tickable page_url=$cc_page_url actions=$cc_actions help='The next page shows what will happen to each row and asks you to confirm. At most %count rows at a time; they are done in batches.'|i18n( 'kernel/contentcheck',, hash( '%count', $files.max_items ) ) help_id='cc-fix-help'}
 {/if}
 {if $files.can_fix}

@@ -48,7 +48,7 @@
 {foreach $filter as $key => $value}
             <input type="hidden" name="{$key|wash}" value="{$value|wash}" />
 {/foreach}
-            <button class="a4-btn" type="submit" name="Action" value="readall">{'Mark all as read'|i18n( 'design/admin/usernotification' )}</button>
+            <button class="a4-btn" type="submit" name="Action" value="readall"><span class="a4-icon a4-bi-check-circle-fill" aria-hidden="true"></span>{'Mark all as read'|i18n( 'design/admin/usernotification' )}</button>
         </form>
     </div>
 
@@ -77,9 +77,9 @@
                             <input type="hidden" name="{$key|wash}" value="{$value|wash}" />
 {/foreach}
 {if $row.read}
-                            <button class="a4-btn a4-btn-small" type="submit" name="Action" value="unread">{'Mark as unread'|i18n( 'design/admin/usernotification' )}</button>
+                            <button class="a4-btn a4-btn-small" type="submit" name="Action" value="unread"><span class="a4-icon a4-bi-arrow-counterclockwise" aria-hidden="true"></span>{'Mark as unread'|i18n( 'design/admin/usernotification' )}</button>
 {else}
-                            <button class="a4-btn a4-btn-small" type="submit" name="Action" value="read">{'Mark as read'|i18n( 'design/admin/usernotification' )}</button>
+                            <button class="a4-btn a4-btn-small" type="submit" name="Action" value="read"><span class="a4-icon a4-bi-check-circle-fill" aria-hidden="true"></span>{'Mark as read'|i18n( 'design/admin/usernotification' )}</button>
 {/if}
                             <button class="a4-btn a4-btn-small a4-btn-outline-danger" type="submit" name="Action" value="delete" data-a4-confirm="{'Delete this notification?'|i18n( 'design/admin/usernotification' )|wash}"><span class="a4-icon a4-bi-trash" aria-hidden="true"></span>{'Delete'|i18n( 'design/admin/usernotification' )}</button>
                         </form>

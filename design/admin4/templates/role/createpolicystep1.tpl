@@ -48,15 +48,15 @@
     <div>
         <strong>{'All functions of the module'|i18n( 'design/admin/role/createpolicystep1' )}</strong>
         <p>{'Unlimited access to everything the module does. The policy is added at once.'|i18n( 'design/admin/role/createpolicystep1' )}</p>
-        <button class="a4-btn a4-btn-primary" type="submit" name="AddModule" value="1">{'Grant access to all functions'|i18n( 'design/admin/role/createpolicystep1' )}</button>
+        <button class="a4-btn a4-btn-primary" type="submit" name="AddModule" value="1"><span class="a4-icon a4-bi-shield-check" aria-hidden="true"></span>{'Grant access to all functions'|i18n( 'design/admin/role/createpolicystep1' )}</button>
     </div>
     <div>
         <strong>{'One function'|i18n( 'design/admin/role/createpolicystep1' )}</strong>
         <p>{'Access to one function only, such as reading content; the next step lets you limit it to sections, classes or subtrees where the function supports it.'|i18n( 'design/admin/role/createpolicystep1' )}</p>
         <span class="a4-actions">
-            <button class="a4-btn button-module" type="submit" name="CustomFunction" value="1">{'Grant access to one function'|i18n( 'design/admin/role/createpolicystep1' )}</button>
-            <button class="a4-btn button-function exp-js-only" hidden disabled="disabled" type="submit" name="AddFunction" value="1">{'Grant full access'|i18n( 'design/admin/role/createpolicystep2' )}</button>
-            <button class="a4-btn button-function exp-js-only" hidden disabled="disabled" type="submit" name="Limitation" value="1">{'Grant limited access'|i18n( 'design/admin/role/createpolicystep2' )}</button>
+            <button class="a4-btn button-module" type="submit" name="CustomFunction" value="1"><span class="a4-icon a4-bi-shield-check" aria-hidden="true"></span>{'Grant access to one function'|i18n( 'design/admin/role/createpolicystep1' )}</button>
+            <button class="a4-btn button-function exp-js-only" hidden disabled="disabled" type="submit" name="AddFunction" value="1"><span class="a4-icon a4-bi-shield-check" aria-hidden="true"></span>{'Grant full access'|i18n( 'design/admin/role/createpolicystep2' )}</button>
+            <button class="a4-btn button-function exp-js-only" hidden disabled="disabled" type="submit" name="Limitation" value="1"><span class="a4-icon a4-bi-shield-check" aria-hidden="true"></span>{'Grant limited access'|i18n( 'design/admin/role/createpolicystep2' )}</button>
         </span>
     </div>
 </div>
@@ -64,7 +64,7 @@
 
 <div class="a4-toolbar is-bottom">
     <div class="a4-actions">
-        <button class="a4-btn" type="submit" name="CancelPolicyButton" value="1">{'Cancel'|i18n( 'design/admin/role/createpolicystep1' )}</button>
+        <button class="a4-btn" type="submit" name="CancelPolicyButton" value="1"><span class="a4-icon a4-bi-x-lg" aria-hidden="true"></span>{'Cancel'|i18n( 'design/admin/role/createpolicystep1' )}</button>
     </div>
     <p class="a4-meta">{'Cancel goes back to the role editor; nothing has been added.'|i18n( 'design/admin/role/createpolicystep1' )}</p>
 </div>

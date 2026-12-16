@@ -58,7 +58,7 @@
         </select>
     </div>
     <div class="a4-actions">
-        <button type="submit" class="a4-btn a4-btn-primary" name="ExportButton" value="1">{'Export'|i18n( 'design/admin/content/urlimport' )}</button>
+        <button type="submit" class="a4-btn a4-btn-primary" name="ExportButton" value="1"><span class="a4-icon a4-bi-download" aria-hidden="true"></span>{'Export'|i18n( 'design/admin/content/urlimport' )}</button>
     </div>
 </div>
 </section>

@@ -78,29 +78,29 @@
     <form method="post" action={concat( 'package/view/full/', $package.name, $repo_suffix )|ezurl}>
         {if $package.install_type|eq( 'install' )}
             {* Compare (package/compare): a plain link, it only reads *}
-            <a class="a4-btn" href={concat( 'package/compare/', $package.name )|ezurl} title="{"Compare the package's content with the site's content tree"|i18n( 'design/admin/package' )}">{'Compare'|i18n( 'design/admin/package' )}</a>
+            <a class="a4-btn" href={concat( 'package/compare/', $package.name )|ezurl} title="{"Compare the package's content with the site's content tree"|i18n( 'design/admin/package' )}"><span class="a4-icon a4-bi-file-diff" aria-hidden="true"></span>{'Compare'|i18n( 'design/admin/package' )}</a>
         {/if}
         {if and( $pvf_installable, $pvf_can_install )}
             {if $package.is_installed}
-                <button class="a4-btn" type="submit" name="InstallButton" value="1">{'Reinstall'|i18n( 'design/admin/package')}</button>
+                <button class="a4-btn" type="submit" name="InstallButton" value="1"><span class="a4-icon a4-bi-box-arrow-in-down" aria-hidden="true"></span>{'Reinstall'|i18n( 'design/admin/package')}</button>
             {else}
-                <button class="a4-btn a4-btn-primary" type="submit" name="InstallButton" value="1">{'Install'|i18n( 'design/admin/package')}</button>
+                <button class="a4-btn a4-btn-primary" type="submit" name="InstallButton" value="1"><span class="a4-icon a4-bi-box-arrow-in-down" aria-hidden="true"></span>{'Install'|i18n( 'design/admin/package')}</button>
             {/if}
         {/if}
         {if $pvf_can_export}
-            <a class="a4-btn" href={concat( 'package/export/', $package.name, $repo_suffix, '/(format)/xml' )|ezurl} title="{'Download the package as an .ezpkg file.'|i18n( 'design/admin/package' )}">{'Download'|i18n( 'design/admin/package' )}</a>
-            <a class="a4-btn" href={concat( 'package/export/', $package.name, $repo_suffix, '/(format)/json' )|ezurl} title="{'Download the package in the JSON format (package.json), as a .json.ezpkg file.'|i18n( 'design/admin/package' )}">{'Download as JSON'|i18n( 'design/admin/package' )}</a>
+            <a class="a4-btn" href={concat( 'package/export/', $package.name, $repo_suffix, '/(format)/xml' )|ezurl} title="{'Download the package as an .ezpkg file.'|i18n( 'design/admin/package' )}"><span class="a4-icon a4-bi-download" aria-hidden="true"></span>{'Download'|i18n( 'design/admin/package' )}</a>
+            <a class="a4-btn" href={concat( 'package/export/', $package.name, $repo_suffix, '/(format)/json' )|ezurl} title="{'Download the package in the JSON format (package.json), as a .json.ezpkg file.'|i18n( 'design/admin/package' )}"><span class="a4-icon a4-bi-download" aria-hidden="true"></span>{'Download as JSON'|i18n( 'design/admin/package' )}</a>
         {/if}
         {* the package's validation: every document and, in the JSON format, the schema and the checksums *}
-        <button class="a4-btn" type="submit" name="ValidateButton" value="1" title="{'Check every document of the package and, in the JSON format, the schema and the checksums.'|i18n( 'design/admin/package' )}">{'Validate'|i18n( 'design/admin/package' )}</button>
+        <button class="a4-btn" type="submit" name="ValidateButton" value="1" title="{'Check every document of the package and, in the JSON format, the schema and the checksums.'|i18n( 'design/admin/package' )}"><span class="a4-icon a4-bi-clipboard-check" aria-hidden="true"></span>{'Validate'|i18n( 'design/admin/package' )}</button>
         {if and( $pvf_installable, $pvf_can_install, $package.is_installed )}
-            <button class="a4-btn a4-btn-outline-danger" type="submit" name="UninstallButton" value="1">{'Uninstall'|i18n( 'design/admin/package')}</button>
+            <button class="a4-btn a4-btn-outline-danger" type="submit" name="UninstallButton" value="1"><span class="a4-icon a4-bi-box-arrow-up" aria-hidden="true"></span>{'Uninstall'|i18n( 'design/admin/package')}</button>
         {/if}
     </form>
     {if and( $pvf_can_remove, $card, $card.links|eq( 0 ) )}
     <form method="post" action={cond( $repo_suffix|ne( '' ), concat( '/package/list', $repo_suffix ), '/package/list' )|ezurl}>
         <input type="hidden" name="PackageSelection[]" value="{concat( $package.name, '@', $card.repository_id )|wash}" />
-        <button class="a4-btn a4-btn-outline-danger" type="submit" name="RemovePackageButton" value="1" title="{'Asks first and says what goes.'|i18n( 'design/admin/package' )}">{'Remove'|i18n( 'design/admin/package' )}</button>
+        <button class="a4-btn a4-btn-outline-danger" type="submit" name="RemovePackageButton" value="1" title="{'Asks first and says what goes.'|i18n( 'design/admin/package' )}"><span class="a4-icon a4-bi-trash" aria-hidden="true"></span>{'Remove'|i18n( 'design/admin/package' )}</button>
     </form>
     {/if}
     </div>

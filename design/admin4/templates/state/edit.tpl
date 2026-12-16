@@ -85,8 +85,8 @@
 <div class="a4-toolbar">
     <p class="a4-meta">{'Cancel goes back to the group without saving.'|i18n( 'design/admin/state/edit' )}</p>
     <div class="a4-actions">
-        <button type="submit" class="a4-btn a4-btn-primary" name="StoreButton" value="1" title="{'Save changes to this state.'|i18n( 'design/admin/state/edit' )|wash}">{if $is_new}{'Create state'|i18n( 'design/admin/state/edit' )}{else}{'Save changes'|i18n( 'design/admin/state/edit' )}{/if}</button>
-        <button type="submit" class="a4-btn" name="CancelButton" value="1" formnovalidate="formnovalidate" title="{'Cancel saving any changes.'|i18n( 'design/admin/state/edit' )|wash}">{'Cancel'|i18n( 'design/admin/state/edit' )}</button>
+        <button type="submit" class="a4-btn a4-btn-primary" name="StoreButton" value="1" title="{'Save changes to this state.'|i18n( 'design/admin/state/edit' )|wash}"><span class="a4-icon a4-bi-floppy" aria-hidden="true"></span>{if $is_new}{'Create state'|i18n( 'design/admin/state/edit' )}{else}{'Save changes'|i18n( 'design/admin/state/edit' )}{/if}</button>
+        <button type="submit" class="a4-btn" name="CancelButton" value="1" formnovalidate="formnovalidate" title="{'Cancel saving any changes.'|i18n( 'design/admin/state/edit' )|wash}"><span class="a4-icon a4-bi-x-lg" aria-hidden="true"></span>{'Cancel'|i18n( 'design/admin/state/edit' )}</button>
     </div>
 </div>
 
