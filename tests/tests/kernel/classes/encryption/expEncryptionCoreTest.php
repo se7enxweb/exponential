@@ -21,6 +21,8 @@
  *  EN-11 - The settings of a class attribute are made valid; sodium stays within 5 ms per value; a key's secret part is
  *          not in its description, serialization or debug output
  *  EN-12 - selfTest() passes on a store in memory
+ *  EN-13 - Escrow: with [KeySettings] RecoveryKey a new key's secret part is sealed to the recovery key; recover()
+ *          brings it back with the recovery key pair only
  *
  * @copyright Copyright (C) 1998 - 2026 Exponential Foundation and 7x; All rights reserved.
  * @license GNU General Public License v2.0 (or any later version)
@@ -371,6 +373,24 @@ class expEncryptionCoreTest extends PHPUnit\Framework\TestCase
             $this->assertTrue( $checks[$name]['ok'], $name . ': ' . $checks[$name]['detail'] );
         }
         $this->assertSame( 'selftest', end( expEncryptionAudit::$recordsForTest )['operation'] );
+    }
+
+    /** EN-13 */
+    public function testEscrowAndRecovery()
+    {
+        $recovery = $this->sodium->generateKey( array( 'kind' => 'box' ) );
+        $public = new expEncryptionKey( array( 'id' => $recovery->id, 'driver' => 'sodium', 'kind' => 'public', 'public_key' => $recovery->publicKey ) );
+        $store = expEncryptionKeyStore::memory( array( $public ) );
+        expEncryption::$settingsForTest = array( 'KeySettings' => array( 'RecoveryKey' => $recovery->id ) );
+        $key = $this->sodium->generateKey( array( 'kind' => 'secret' ) );
+        $secret = $key->secret();
+        $store->add( $key );
+        $key->setSecret( null );
+        $other = $this->sodium->generateKey( array( 'kind' => 'box' ) );
+        $this->assertFalse( $store->recover( $key->id, $other->secret() ), 'another recovery key' );
+        $this->assertTrue( $store->recover( $key->id, $recovery->secret() ) );
+        $this->assertSame( $secret, $store->get( $key->id )->secret() );
+        $this->assertFalse( $store->recover( 'sodium-unknown', $recovery->secret() ) );
     }
 }
 

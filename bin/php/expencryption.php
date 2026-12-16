@@ -12,6 +12,7 @@
  * @alias exp:encryption:keys:import
  * @alias exp:encryption:keys:export
  * @alias exp:encryption:keys:rotate
+ * @alias exp:encryption:keys:recover
  * @alias exp:encryption:encrypt
  * @alias exp:encryption:decrypt
  * @alias exp:encryption:reencrypt
