@@ -62420,6 +62420,22 @@ Anda perlu mengubah kelas simpul tersebut menggunakan fungsi tukar.</translation
         <source>The key "%name" is revoked. Requests with it are refused from now on.</source>
         <translation>Kunci "%name" telah dicabut. Permintaan dengan kunci tersebut mulai sekarang ditolak.</translation>
     </message>
+    <message>
+        <source>Content classes</source>
+        <translation>Kelas konten</translation>
+    </message>
+    <message>
+        <source>Sections</source>
+        <translation>Seksi</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every class you may read. Chosen: only these, in every API and in the contract the key reads.</source>
+        <translation>Tidak ada yang dipilih: kunci menjangkau setiap kelas yang boleh Anda baca. Dipilih: hanya kelas ini, di setiap API dan dalam kontrak yang dibaca kunci.</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every section you may read. Chosen: only content in these sections.</source>
+        <translation>Tidak ada yang dipilih: kunci menjangkau setiap seksi yang boleh Anda baca. Dipilih: hanya konten di seksi ini.</translation>
+    </message>
 </context>
 <context>
     <name>kernel/contentcheck</name>

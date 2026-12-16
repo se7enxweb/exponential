@@ -62399,6 +62399,22 @@ Kuzodingeka nishintshe isigaba sendawo yomsuka ngokusebenzisa umsebenzi wokushin
         <source>The key "%name" is revoked. Requests with it are refused from now on.</source>
         <translation>Ukhiye othi “%name”ususiwe. Izicelo ezisebenzisa yena zizokwenqatshwa kusukela manje.</translation>
     </message>
+    <message>
+        <source>Content classes</source>
+        <translation>Amakilasi okuqukethwe</translation>
+    </message>
+    <message>
+        <source>Sections</source>
+        <translation>Izigaba</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every class you may read. Chosen: only these, in every API and in the contract the key reads.</source>
+        <translation>Akukho okukhethiwe: ukhiye ufinyelela kuwo wonke amakilasi eningawafunda. Okukhethiwe: lawa kuphela, kuwo wonke ama-API nakwinkontileka efundwa ngukhiye.</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every section you may read. Chosen: only content in these sections.</source>
+        <translation>Akukho okukhethiwe: ukhiye ufinyelela kuzo zonke izigaba eningazifunda. Okukhethiwe: okuqukethwe kulezi zigaba kuphela.</translation>
+    </message>
 </context>
 <context>
     <name>kernel/contentcheck</name>

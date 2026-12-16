@@ -62420,6 +62420,22 @@ You will need to change the class of the node by using the swap functionality.</
         <source>The key "%name" is revoked. Requests with it are refused from now on.</source>
         <translation>«%name» догӀа юхадаьккхина. Цуьнца дехарш хӀинцалера юхатоьхна ю.</translation>
     </message>
+    <message>
+        <source>Content classes</source>
+        <translation>Чулацаман классаш</translation>
+    </message>
+    <message>
+        <source>Sections</source>
+        <translation>Дакъош</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every class you may read. Chosen: only these, in every API and in the contract the key reads.</source>
+        <translation>Цхьа а харжина дац: догӀа шуна деша мега хӀора классе кхочу. Харжина: уьш бен, хӀора API-хь а, догӀано дешачу бартехь а.</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every section you may read. Chosen: only content in these sections.</source>
+        <translation>Цхьа а харжина дац: догӀа шуна деша мега хӀора дакъане кхочу. Харжина: оцу дакъошкахь долу чулацам бен.</translation>
+    </message>
 </context>
 <context>
     <name>kernel/contentcheck</name>

@@ -62420,6 +62420,22 @@ Nodoaren klasea aldatu beharko duzu trukatze-funtzioa erabiliz.</translation>
         <source>The key "%name" is revoked. Requests with it are refused from now on.</source>
         <translation>"%name" gakoa indargabetu da. Harekin egindako eskaerak ukatu egingo dira hemendik aurrera.</translation>
     </message>
+    <message>
+        <source>Content classes</source>
+        <translation>Eduki-klaseak</translation>
+    </message>
+    <message>
+        <source>Sections</source>
+        <translation>Atalak</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every class you may read. Chosen: only these, in every API and in the contract the key reads.</source>
+        <translation>Ezer hautatu gabe: gakoak irakur ditzakezun klase guztietara iristen da. Hautatuta: hauek bakarrik, API guztietan eta gakoak irakurtzen duen kontratuan.</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every section you may read. Chosen: only content in these sections.</source>
+        <translation>Ezer hautatu gabe: gakoak irakur ditzakezun atal guztietara iristen da. Hautatuta: atal hauetako edukia bakarrik.</translation>
+    </message>
 </context>
 <context>
     <name>kernel/contentcheck</name>

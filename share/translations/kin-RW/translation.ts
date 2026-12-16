@@ -62420,6 +62420,22 @@ Muzakenera guhindura ubwoko bw'ingingo mukoresheje imikorere yo guhinduranya.</t
         <source>The key "%name" is revoked. Requests with it are refused from now on.</source>
         <translation>Urufunguzo "%name" rwakuweho. Ibyifuzo bikoresha rwo byanzwe kuva ubu.</translation>
     </message>
+    <message>
+        <source>Content classes</source>
+        <translation>Ubwoko bw&apos;ibirimo</translation>
+    </message>
+    <message>
+        <source>Sections</source>
+        <translation>Ibice</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every class you may read. Chosen: only these, in every API and in the contract the key reads.</source>
+        <translation>Nta na kimwe cyahiswemo: urufunguzo rugera ku bwoko bwose mwemerewe gusoma. Byahiswemo: ibi gusa, muri buri API no mu masezerano urufunguzo rusoma.</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every section you may read. Chosen: only content in these sections.</source>
+        <translation>Nta na kimwe cyahiswemo: urufunguzo rugera ku gice cyose mwemerewe gusoma. Byahiswemo: ibirimo biri muri ibi bice gusa.</translation>
+    </message>
 </context>
 <context>
     <name>kernel/contentcheck</name>

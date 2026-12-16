@@ -62399,6 +62399,22 @@ Utahitaji kubadilisha darasa la nodi kwa kutumia utendaji wa kubadilisha nafasi.
         <source>The key "%name" is revoked. Requests with it are refused from now on.</source>
         <translation>Ufunguo &quot;%name&quot; umefutwa. Maombi yenye ufunguo huo yanakataliwa kuanzia sasa.</translation>
     </message>
+    <message>
+        <source>Content classes</source>
+        <translation>Madarasa ya maudhui</translation>
+    </message>
+    <message>
+        <source>Sections</source>
+        <translation>Sehemu</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every class you may read. Chosen: only these, in every API and in the contract the key reads.</source>
+        <translation>Hakuna kilichochaguliwa: ufunguo unafikia kila darasa unaloruhusiwa kusoma. Vilivyochaguliwa: haya tu, katika kila API na katika mkataba ambao ufunguo unasoma.</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every section you may read. Chosen: only content in these sections.</source>
+        <translation>Hakuna kilichochaguliwa: ufunguo unafikia kila sehemu unayoruhusiwa kusoma. Vilivyochaguliwa: maudhui katika sehemu hizi tu.</translation>
+    </message>
 </context>
 <context>
     <name>kernel/contentcheck</name>

@@ -62420,6 +62420,22 @@ Feumaidh sibh clas an nòd atharrachadh leis a' ghnìomh iomlaid.</translation>
         <source>The key "%name" is revoked. Requests with it are refused from now on.</source>
         <translation>Tha an iuchair “%name” air a cùl-ghairm. Thèid iarrtasan leatha a dhiùltadh o seo a-mach.</translation>
     </message>
+    <message>
+        <source>Content classes</source>
+        <translation>Clasaichean susbainte</translation>
+    </message>
+    <message>
+        <source>Sections</source>
+        <translation>Earrannan</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every class you may read. Chosen: only these, in every API and in the contract the key reads.</source>
+        <translation>Gun dad air a thaghadh: ruigidh an iuchair gach clas as urrainn dhuibh a leughadh. Air a thaghadh: dìreach iad seo, anns gach API agus sa chùmhnant a leughas an iuchair.</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every section you may read. Chosen: only content in these sections.</source>
+        <translation>Gun dad air a thaghadh: ruigidh an iuchair gach earrann as urrainn dhuibh a leughadh. Air a thaghadh: dìreach susbaint sna h-earrannan seo.</translation>
+    </message>
 </context>
 <context>
     <name>kernel/contentcheck</name>

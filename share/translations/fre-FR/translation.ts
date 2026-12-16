@@ -63769,6 +63769,22 @@ Vous devrez changer la classe du nœud à l&apos;aide de la fonction d&apos;éch
         <source>The key "%name" is revoked. Requests with it are refused from now on.</source>
         <translation>La clé « %name » est révoquée. Les requêtes qui l&apos;utilisent sont désormais refusées.</translation>
     </message>
+    <message>
+        <source>Content classes</source>
+        <translation>Classes de contenu</translation>
+    </message>
+    <message>
+        <source>Sections</source>
+        <translation>Sections</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every class you may read. Chosen: only these, in every API and in the contract the key reads.</source>
+        <translation>Aucune sélection : la clé atteint toutes les classes que vous pouvez lire. Avec sélection : uniquement celles-ci, dans chaque API et dans le contrat que la clé lit.</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every section you may read. Chosen: only content in these sections.</source>
+        <translation>Aucune sélection : la clé atteint toutes les sections que vous pouvez lire. Avec sélection : uniquement le contenu de ces sections.</translation>
+    </message>
 </context>
 <context>
     <name>kernel/contentcheck</name>

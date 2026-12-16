@@ -63652,6 +63652,22 @@ Du må endre klassen til noden ved hjelp av byttefunksjonen.</translation>
         <source>The key "%name" is revoked. Requests with it are refused from now on.</source>
         <translation>Nøkkelen &quot;%name&quot; er tilbakekalt. Forespørsler med den avvises fra nå av.</translation>
     </message>
+    <message>
+        <source>Content classes</source>
+        <translation>Innholdsklasser</translation>
+    </message>
+    <message>
+        <source>Sections</source>
+        <translation>Seksjoner</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every class you may read. Chosen: only these, in every API and in the contract the key reads.</source>
+        <translation>Ingen valgt: nøkkelen når alle klasser du kan lese. Valgt: bare disse, i alle API-er og i kontrakten nøkkelen leser.</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every section you may read. Chosen: only content in these sections.</source>
+        <translation>Ingen valgt: nøkkelen når alle seksjoner du kan lese. Valgt: bare innhold i disse seksjonene.</translation>
+    </message>
 </context>
 <context>
     <name>kernel/contentcheck</name>

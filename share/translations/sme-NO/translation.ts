@@ -62420,6 +62420,22 @@ Don fertet rievdadit čuolmma luohká molsunfunkšuvnna bokte.</translation>
         <source>The key "%name" is revoked. Requests with it are refused from now on.</source>
         <translation>Čoavddas "%name" lea gomihuvvon. Gohččumat dainna biehttaluvvojit dál rájes.</translation>
     </message>
+    <message>
+        <source>Content classes</source>
+        <translation>Sisdoalloluohkkát</translation>
+    </message>
+    <message>
+        <source>Sections</source>
+        <translation>Oasit</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every class you may read. Chosen: only these, in every API and in the contract the key reads.</source>
+        <translation>Ii mihkkege válljejuvvon: čoavdi olaha buot luohkáid maid don sáhtát lohkat. Válljejuvvon: dušše dát, buot API:in ja šiehtadusas maid čoavdi lohká.</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every section you may read. Chosen: only content in these sections.</source>
+        <translation>Ii mihkkege válljejuvvon: čoavdi olaha buot oasiid maid don sáhtát lohkat. Válljejuvvon: dušše sisdoallu dáin oasiin.</translation>
+    </message>
 </context>
 <context>
     <name>kernel/contentcheck</name>

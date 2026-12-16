@@ -62359,6 +62359,22 @@ Peate sõlme klassi vahetamisfunktsiooniga muutma.</translation>
         <source>The key "%name" is revoked. Requests with it are refused from now on.</source>
         <translation>Võti „%name“ on tühistatud. Selle võtmega päringud lükatakse nüüdsest tagasi.</translation>
     </message>
+    <message>
+        <source>Content classes</source>
+        <translation>Sisuklassid</translation>
+    </message>
+    <message>
+        <source>Sections</source>
+        <translation>Jaotised</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every class you may read. Chosen: only these, in every API and in the contract the key reads.</source>
+        <translation>Midagi pole valitud: võti ulatub igasse klassi, mida teil on lubatud lugeda. Valitud: ainult need, igas API-s ja lepingus, mida võti loeb.</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every section you may read. Chosen: only content in these sections.</source>
+        <translation>Midagi pole valitud: võti ulatub igasse jaotisesse, mida teil on lubatud lugeda. Valitud: ainult nende jaotiste sisu.</translation>
+    </message>
 </context>
 <context>
     <name>kernel/contentcheck</name>

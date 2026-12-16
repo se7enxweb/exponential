@@ -62420,6 +62420,22 @@ Yessefk ad tbeddleḍ asmil n tkerrist s useqdec n tawuri n ubeddel.</translatio
         <source>The key "%name" is revoked. Requests with it are refused from now on.</source>
         <translation>Tasarut "%name" tettwaḥbes. Tuttriwin yis-s ttwagint seg tura.</translation>
     </message>
+    <message>
+        <source>Content classes</source>
+        <translation>Ismilen n ugbur</translation>
+    </message>
+    <message>
+        <source>Sections</source>
+        <translation>Tigezmiwin</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every class you may read. Chosen: only these, in every API and in the contract the key reads.</source>
+        <translation>Ulac ayen yettwafernen: tasarut tettaweḍ ɣer yal asmil i tzemreḍ ad t-teɣreḍ. Yettwafren: d wigi kan, deg yal API d deg umtawa i teɣra tsarut.</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every section you may read. Chosen: only content in these sections.</source>
+        <translation>Ulac ayen yettwafernen: tasarut tettaweḍ ɣer yal tigezmi i tzemreḍ ad tt-teɣreḍ. Yettwafren: d agbur yellan deg tgezmiwin-a kan.</translation>
+    </message>
 </context>
 <context>
     <name>kernel/contentcheck</name>

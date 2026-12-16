@@ -62420,6 +62420,22 @@ You will need to change the class of the node by using the swap functionality.</
         <source>The key "%name" is revoked. Requests with it are refused from now on.</source>
         <translation>«%name» բանալին չեղարկված է։ Դրանով հարցումները այսուհետ մերժվում են։</translation>
     </message>
+    <message>
+        <source>Content classes</source>
+        <translation>Բովանդակության դասեր</translation>
+    </message>
+    <message>
+        <source>Sections</source>
+        <translation>Բաժիններ</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every class you may read. Chosen: only these, in every API and in the contract the key reads.</source>
+        <translation>Ոչինչ ընտրված չէ՝ բանալին հասնում է յուրաքանչյուր դասի, որը կարող եք կարդալ։ Ընտրված է՝ միայն սրանք, յուրաքանչյուր API-ում և այն պայմանագրում, որը կարդում է բանալին։</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every section you may read. Chosen: only content in these sections.</source>
+        <translation>Ոչինչ ընտրված չէ՝ բանալին հասնում է յուրաքանչյուր բաժնի, որը կարող եք կարդալ։ Ընտրված է՝ միայն այս բաժիններում գտնվող բովանդակությունը։</translation>
+    </message>
 </context>
 <context>
     <name>kernel/contentcheck</name>

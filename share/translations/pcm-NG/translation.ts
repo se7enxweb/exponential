@@ -62428,6 +62428,22 @@ You go need change di class of di node wit di swap functionality.</translation>
         <source>The key "%name" is revoked. Requests with it are refused from now on.</source>
         <translation>Di key "%name" don revoke. Dem go refuse requests wey get am from now.</translation>
     </message>
+    <message>
+        <source>Content classes</source>
+        <translation>Content classes</translation>
+    </message>
+    <message>
+        <source>Sections</source>
+        <translation>Sections</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every class you may read. Chosen: only these, in every API and in the contract the key reads.</source>
+        <translation>If you no choose any one: di key go reach every class wey you fit read. If you choose: na only dis ones, for every API and for di contract wey di key dey read.</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every section you may read. Chosen: only content in these sections.</source>
+        <translation>If you no choose any one: di key go reach every section wey you fit read. If you choose: na only content wey dey dis sections.</translation>
+    </message>
 </context>
 <context>
     <name>kernel/contentcheck</name>

@@ -62359,6 +62359,22 @@ Klasu čvora morat ćete promijeniti pomoću funkcije zamjene.</translation>
         <source>The key "%name" is revoked. Requests with it are refused from now on.</source>
         <translation>Ključ „%name“ je opozvan. Zahtjevi s njim od sada se odbijaju.</translation>
     </message>
+    <message>
+        <source>Content classes</source>
+        <translation>Klase sadržaja</translation>
+    </message>
+    <message>
+        <source>Sections</source>
+        <translation>Sekcije</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every class you may read. Chosen: only these, in every API and in the contract the key reads.</source>
+        <translation>Ništa nije odabrano: ključ dopire do svake klase koju smijete čitati. Odabrano: samo ove, u svakom API-ju i u ugovoru koji ključ čita.</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every section you may read. Chosen: only content in these sections.</source>
+        <translation>Ništa nije odabrano: ključ dopire do svake sekcije koju smijete čitati. Odabrano: samo sadržaj u ovim sekcijama.</translation>
+    </message>
 </context>
 <context>
     <name>kernel/contentcheck</name>

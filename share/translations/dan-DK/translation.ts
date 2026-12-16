@@ -62796,6 +62796,22 @@ Du skal ændre knudens klasse med ombytningsfunktionen.</translation>
         <source>The key &quot;%name&quot; is revoked. Requests with it are refused from now on.</source>
         <translation>Nøglen &quot;%name&quot; er tilbagekaldt. Forespørgsler med den afvises fra nu af.</translation>
     </message>
+    <message>
+        <source>Content classes</source>
+        <translation>Indholdsklasser</translation>
+    </message>
+    <message>
+        <source>Sections</source>
+        <translation>Sektioner</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every class you may read. Chosen: only these, in every API and in the contract the key reads.</source>
+        <translation>Intet valgt: nøglen når hver klasse, du må læse. Valgt: kun disse, i alle API&apos;er og i den kontrakt, nøglen læser.</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every section you may read. Chosen: only content in these sections.</source>
+        <translation>Intet valgt: nøglen når hver sektion, du må læse. Valgt: kun indhold i disse sektioner.</translation>
+    </message>
 </context>
 <context>
     <name>kernel/contentcheck</name>

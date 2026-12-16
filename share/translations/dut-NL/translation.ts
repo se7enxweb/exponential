@@ -63619,6 +63619,22 @@ Je moet de klasse van de node wijzigen met de wisselfunctie.</translation>
         <source>The key "%name" is revoked. Requests with it are refused from now on.</source>
         <translation>De sleutel &quot;%name&quot; is ingetrokken. Requests met deze sleutel worden vanaf nu geweigerd.</translation>
     </message>
+    <message>
+        <source>Content classes</source>
+        <translation>Inhoudsklassen</translation>
+    </message>
+    <message>
+        <source>Sections</source>
+        <translation>Secties</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every class you may read. Chosen: only these, in every API and in the contract the key reads.</source>
+        <translation>Niets gekozen: de sleutel bereikt elke klasse die je mag lezen. Gekozen: alleen deze, in elke API en in het contract dat de sleutel leest.</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every section you may read. Chosen: only content in these sections.</source>
+        <translation>Niets gekozen: de sleutel bereikt elke sectie die je mag lezen. Gekozen: alleen inhoud in deze secties.</translation>
+    </message>
 </context>
 <context>
     <name>kernel/contentcheck</name>

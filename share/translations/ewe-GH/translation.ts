@@ -62420,6 +62420,22 @@ Ele be nàtrɔ kadodoƒe la ƒe hatsotso to trɔtrɔ dɔwɔnu zãzã me.</transl
         <source>The key "%name" is revoked. Requests with it are refused from now on.</source>
         <translation>Woɖe safui "%name" ɖa. Wogbea biabia siwo me wo le tso azɔ.</translation>
     </message>
+    <message>
+        <source>Content classes</source>
+        <translation>Emenu ƒe hatsotsowo</translation>
+    </message>
+    <message>
+        <source>Sections</source>
+        <translation>Akpawo</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every class you may read. Chosen: only these, in every API and in the contract the key reads.</source>
+        <translation>Ne mètia aɖeke o la, safui la ɖoa hatsotso ɖe sia ɖe si mɔ le asiwò be nàxlẽ la gbɔ. Ne ètia aɖewo la, esiawo ko, le API ɖe sia ɖe me kple le nubabla si safui la xlẽna me.</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every section you may read. Chosen: only content in these sections.</source>
+        <translation>Ne mètia aɖeke o la, safui la ɖoa akpa ɖe sia ɖe si mɔ le asiwò be nàxlẽ la gbɔ. Ne ètia aɖewo la, emenu siwo le akpa siawo me ko.</translation>
+    </message>
 </context>
 <context>
     <name>kernel/contentcheck</name>

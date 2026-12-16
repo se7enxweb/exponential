@@ -62420,6 +62420,22 @@ A haani waylude sifaa nokkuure ndee bee golle lomtugol.</translation>
         <source>The key "%name" is revoked. Requests with it are refused from now on.</source>
         <translation>Saaya "%name" haaytaama. Ñaamdu bee ɗum salete diga jooni.</translation>
     </message>
+    <message>
+        <source>Content classes</source>
+        <translation>Sifaaji loowdi</translation>
+    </message>
+    <message>
+        <source>Sections</source>
+        <translation>Taƴreeji</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every class you may read. Chosen: only these, in every API and in the contract the key reads.</source>
+        <translation>Alaa ko suɓaa: saaya oo yettay sifaa kala ko a yamiraa tarde. Suɓaama: ɗeeɗoo tan, e API kala e e aadorde nde saaya oo tarata.</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every section you may read. Chosen: only content in these sections.</source>
+        <translation>Alaa ko suɓaa: saaya oo yettay taƴre kala ko a yamiraa tarde. Suɓaama: loowdi e ɗeeɗoo taƴreeji tan.</translation>
+    </message>
 </context>
 <context>
     <name>kernel/contentcheck</name>

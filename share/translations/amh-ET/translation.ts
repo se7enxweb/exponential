@@ -62399,6 +62399,22 @@ You will need to change the class of the node by using the swap functionality.</
         <source>The key "%name" is revoked. Requests with it are refused from now on.</source>
         <translation>ቁልፉ «%name» ተሽሯል። ከአሁን በኋላ በዚህ ቁልፍ የሚመጡ ጥያቄዎች ውድቅ ይደረጋሉ።</translation>
     </message>
+    <message>
+        <source>Content classes</source>
+        <translation>የይዘት ክፍሎች</translation>
+    </message>
+    <message>
+        <source>Sections</source>
+        <translation>ክፍሎች</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every class you may read. Chosen: only these, in every API and in the contract the key reads.</source>
+        <translation>ምንም ካልተመረጠ: ቁልፉ ሊያነቡት የሚችሉትን እያንዳንዱን የይዘት ክፍል ይደርሳል። ከተመረጠ: እነዚህ ብቻ፣ በእያንዳንዱ API እና ቁልፉ በሚያነበው ውል ውስጥ።</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every section you may read. Chosen: only content in these sections.</source>
+        <translation>ምንም ካልተመረጠ: ቁልፉ ሊያነቡት የሚችሉትን እያንዳንዱን ክፍል ይደርሳል። ከተመረጠ: በእነዚህ ክፍሎች ውስጥ ያለ ይዘት ብቻ።</translation>
+    </message>
 </context>
 <context>
     <name>kernel/contentcheck</name>

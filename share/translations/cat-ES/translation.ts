@@ -62359,6 +62359,22 @@ Hauràs de canviar la classe del node amb la funció d&apos;intercanvi.</transla
         <source>The key "%name" is revoked. Requests with it are refused from now on.</source>
         <translation>La clau «%name» s&apos;ha revocat. A partir d&apos;ara es rebutgen les sol·licituds que la facin servir.</translation>
     </message>
+    <message>
+        <source>Content classes</source>
+        <translation>Classes de contingut</translation>
+    </message>
+    <message>
+        <source>Sections</source>
+        <translation>Seccions</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every class you may read. Chosen: only these, in every API and in the contract the key reads.</source>
+        <translation>Sense cap selecció: la clau arriba a totes les classes que pots llegir. Amb selecció: només aquestes, a totes les API i al contracte que llegeix la clau.</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every section you may read. Chosen: only content in these sections.</source>
+        <translation>Sense cap selecció: la clau arriba a totes les seccions que pots llegir. Amb selecció: només el contingut d&apos;aquestes seccions.</translation>
+    </message>
 </context>
 <context>
     <name>kernel/contentcheck</name>

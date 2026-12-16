@@ -62359,6 +62359,22 @@ Ikollok tibdel il-klassi tan-nodu bil-funzjonalità tal-iskambju.</translation>
         <source>The key "%name" is revoked. Requests with it are refused from now on.</source>
         <translation>Iċ-ċavetta &quot;%name&quot; ġiet revokata. It-talbiet biha jiġu rrifjutati minn issa &apos;l quddiem.</translation>
     </message>
+    <message>
+        <source>Content classes</source>
+        <translation>Klassijiet tal-kontenut</translation>
+    </message>
+    <message>
+        <source>Sections</source>
+        <translation>Taqsimiet</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every class you may read. Chosen: only these, in every API and in the contract the key reads.</source>
+        <translation>Xejn magħżul: iċ-ċavetta tilħaq kull klassi li tista&apos; taqra. Magħżul: dawn biss, f&apos;kull API u fil-kuntratt li taqra ċ-ċavetta.</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every section you may read. Chosen: only content in these sections.</source>
+        <translation>Xejn magħżul: iċ-ċavetta tilħaq kull taqsima li tista&apos; taqra. Magħżul: il-kontenut f&apos;dawn it-taqsimiet biss.</translation>
+    </message>
 </context>
 <context>
     <name>kernel/contentcheck</name>
