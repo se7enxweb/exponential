@@ -30,6 +30,15 @@ class expEncryptionX509DriverTest extends PHPUnit\Framework\TestCase
             $this->markTestSkipped( $this->driver->availability()['reason'] );
         expEncryption::$settingsForTest = array();
         $this->dir = dirname( __DIR__, 5 ) . '/var/tmp/x509-' . getmypid() . '-' . bin2hex( random_bytes( 3 ) );
+        // openssl_csr_new() needs an openssl.cnf, which a PHP on Windows may lack ([X509Settings] OpenSSLConfig)
+        try
+        {
+            $this->driver->generateKey( array() );
+        }
+        catch ( RuntimeException $e )
+        {
+            $this->markTestSkipped( 'This PHP cannot make certificates: ' . $e->getMessage() );
+        }
     }
 
     protected function tearDown(): void
@@ -88,8 +97,8 @@ class expEncryptionX509DriverTest extends PHPUnit\Framework\TestCase
         $this->assertTrue( $this->driver->verify( 'signed', $signature, $key, 'x509-sha256' ) );
         $this->assertFalse( $this->driver->verify( 'Signed', $signature, $key, 'x509-sha256' ) );
         $openssl = expEncryptionProcess::onPath( 'openssl' );
-        if ( $openssl === '' )
-            $this->markTestSkipped( 'openssl is not installed' );
+        if ( $openssl === '' || ( DIRECTORY_SEPARATOR === '\\' && getenv( 'EXP_TEST_ENCRYPTION_TOOLS' ) !== '1' ) )
+            $this->markTestSkipped( 'The check with the openssl binary runs on Linux (EXP_TEST_ENCRYPTION_TOOLS=1 runs it on Windows)' );
         mkdir( $this->dir, 0700, true );
         file_put_contents( $this->dir . '/cert.pem', $key->publicKey );
         file_put_contents( $this->dir . '/sig', $signature );
