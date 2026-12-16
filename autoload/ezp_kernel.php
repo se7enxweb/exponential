@@ -488,6 +488,8 @@ return array(
       'Exponential\\View\\Kernel\\Rss\\Feed'                         => 'kernel/private/classes/views/rss/feed.php',
       'Exponential\\View\\Kernel\\Rss\\ListView'                     => 'kernel/private/classes/views/rss/list.php',
       'Exponential\\View\\Kernel\\Search\\Stats'                     => 'kernel/private/classes/views/search/stats.php',
+      'Exponential\\View\\Kernel\\Encryption\\Audit'                 => 'kernel/private/classes/views/encryption/audit.php',
+      'Exponential\\View\\Kernel\\Encryption\\Setup'                 => 'kernel/private/classes/views/encryption/setup.php',
       'Exponential\\View\\Kernel\\Secrets\\SecretList'               => 'kernel/private/classes/views/secrets/list.php',
       'Exponential\\View\\Kernel\\Section\\Assign'                   => 'kernel/private/classes/views/section/assign.php',
       'Exponential\\View\\Kernel\\Section\\Edit'                     => 'kernel/private/classes/views/section/edit.php',

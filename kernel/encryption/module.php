@@ -1,8 +1,7 @@
 <?php
 /**
  * The encryption module (expEncryption, doc/eng-us/guides/encryption): the policies of the kernel's encryption
- * system. The administration pages (Setup > Encryption, the keys of a user's profile, the audit) come with their
- * views.
+ * system, Setup > Encryption (encryption/setup) and its audit (encryption/audit).
  *
  *   encryption/decrypt   see the decrypted values of encrypted attributes (limitations Class, Section, Subtree, as
  *                        content/read) and decrypted form submissions
@@ -21,6 +20,23 @@ $Module = array( 'name' => 'Encryption',
                  'variable_params' => false );
 
 $ViewList = array();
+
+// Setup > Encryption: state, drivers, keys, encrypted attributes, self-test, making and retiring keys
+$ViewList['setup'] = array(
+    'default_navigation_part' => 'ezsetupnavigationpart',
+    'script' => 'setup.php',
+    'functions' => array( 'manage' ),
+    'single_post_actions' => array( 'SelfTestButton' => 'SelfTest', 'GenerateKeyButton' => 'GenerateKey', 'InstallTablesButton' => 'InstallTables',
+                                    'BackupDoneButton' => 'BackupDone' ),
+    'params' => array() );
+
+// The audit, newest first: /(operation)/<operation>/(offset)/<n>
+$ViewList['audit'] = array(
+    'default_navigation_part' => 'ezsetupnavigationpart',
+    'script' => 'audit.php',
+    'functions' => array( 'audit' ),
+    'params' => array(),
+    'unordered_params' => array( 'operation' => 'Operation', 'offset' => 'Offset' ) );
 
 $ClassID = array(
     'name' => 'Class',

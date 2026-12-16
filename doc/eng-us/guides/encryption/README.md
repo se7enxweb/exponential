@@ -87,6 +87,13 @@ Version, driver, algorithm, key, context (here class attribute 123) and flags ar
 copied into another attribute, or a changed header, does not decrypt. Any node that holds the key reads it, whatever
 driver wrote it.
 
+## The administration
+
+Setup > Encryption (`encryption/setup`, policy `encryption/manage`) shows the state of the system, the drivers found
+on this server, the keys (never their secret parts), the encrypted class attributes and the notice to back up the
+secret store key; it runs the self-test, makes keys and retires them. The audit is at `encryption/audit` (policy
+`encryption/audit`), filtered by operation with view parameters, e.g. `encryption/audit/(operation)/decrypt`.
+
 ## The command line
 
 ```bash

@@ -118,6 +118,24 @@ class expEncryptionTablesTest extends PHPUnit\Framework\TestCase
         $this->assertSame( 'Encryption', $Module['name'] );
         $this->assertSame( array( 'decrypt', 'manage', 'userkeys', 'audit' ), array_keys( $FunctionList ) );
         $this->assertSame( array( 'Class', 'Section', 'Subtree' ), array_keys( $FunctionList['decrypt'] ) );
+        $this->assertSame( array( 'setup', 'audit' ), array_keys( $ViewList ) );
+        $this->assertSame( array( 'manage' ), $ViewList['setup']['functions'] );
+        $this->assertSame( array( 'audit' ), $ViewList['audit']['functions'] );
+        $this->assertSame( array( 'operation' => 'Operation', 'offset' => 'Offset' ), $ViewList['audit']['unordered_params'], 'view parameters, never GET' );
+        foreach ( array( 'setup' => 'Setup', 'audit' => 'Audit' ) as $view => $class )
+        {
+            $this->assertFileExists( self::root() . "/kernel/encryption/$view.php" );
+            $this->assertTrue( class_exists( 'Exponential\\View\\Kernel\\Encryption\\' . $class ) );
+            foreach ( array( 'admin', 'admin4' ) as $design )
+            {
+                $tpl = self::read( "design/$design/templates/encryption/$view.tpl" );
+                $this->assertStringNotContainsString( 'style=', $tpl );
+                $this->assertStringNotContainsString( '<style', $tpl );
+            }
+        }
+        $menu = self::read( 'settings/menu.ini' );
+        $this->assertStringContainsString( "Links[encryption]=encryption/setup\n", $menu );
+        $this->assertStringContainsString( "PolicyList_encryption[]=encryption/manage\n", $menu );
         $this->assertMatchesRegularExpression( '/^ModuleList\[\]=encryption$/m', self::read( 'settings/module.ini' ) );
         $ini = self::read( 'settings/encryption.ini' );
         $this->assertStringContainsString( 'DriverClass[sodium]=expEncryptionSodiumDriver', $ini );

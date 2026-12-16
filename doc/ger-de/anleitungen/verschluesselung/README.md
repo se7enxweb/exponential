@@ -93,6 +93,14 @@ Version, Treiber, Algorithmus, Schlüssel, Kontext (hier Klassenattribut 123) un
 eingebunden: ein in ein anderes Attribut kopierter Wert oder ein geänderter Kopf lässt sich nicht entschlüsseln. Jeder
 Knoten, der den Schlüssel hat, liest ihn, gleich welcher Treiber ihn schrieb.
 
+## Die Administration
+
+Einstellungen > Verschlüsselung (`encryption/setup`, Richtlinie `encryption/manage`) zeigt den Zustand des Systems,
+die auf diesem Server gefundenen Treiber, die Schlüssel (nie ihre geheimen Teile), die verschlüsselten Klassenattribute
+und den Hinweis, den Schlüssel des Geheimnisspeichers zu sichern; sie führt den Selbsttest aus, erzeugt Schlüssel und
+legt sie still. Das Protokoll steht unter `encryption/audit` (Richtlinie `encryption/audit`), gefiltert nach Vorgang
+mit View-Parametern, z. B. `encryption/audit/(operation)/decrypt`.
+
 ## Die Kommandozeile
 
 ```bash
