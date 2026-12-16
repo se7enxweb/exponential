@@ -2089,6 +2089,7 @@ return array(
       'expEncryptionReencrypt'                                       => 'kernel/classes/encryption/expencryptionreencrypt.php',
       'expEncryptionSetting'                                         => 'kernel/classes/encryption/expencryptionsetting.php',
       'expEncryptionSodiumDriver'                                    => 'kernel/classes/encryption/drivers/expencryptionsodiumdriver.php',
+      'expEncryptionX509Driver'                                      => 'kernel/classes/encryption/drivers/expencryptionx509driver.php',
       'expEncryptionSSHDriver'                                       => 'kernel/classes/encryption/drivers/expencryptionsshdriver.php',
       'expPersistentStoreHooks'                                      => 'kernel/classes/exppersistentstorehooks.php',
       'expSettingsChain'                                             => 'kernel/classes/ini/expsettingschain.php',

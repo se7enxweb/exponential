@@ -153,7 +153,13 @@ class expEncryption
         $purpose = isset( $options['purpose'] ) ? (string)$options['purpose'] : 'encrypt';
         $key = $this->keyFor( $options, $purpose );
         $driver = $this->driverFor( $key->driver );
-        $algorithm = isset( $options['algorithm'] ) ? (string)$options['algorithm'] : $driver->defaultAlgorithm( $purpose );
+        // the key's own algorithm (an RSA certificate, an ssh-rsa key ...), else the driver's for the purpose
+        if ( isset( $options['algorithm'] ) )
+            $algorithm = (string)$options['algorithm'];
+        else if ( $key->algorithm !== '' && $key->kind !== expEncryptionKey::KIND_SIGN )
+            $algorithm = $key->algorithm;
+        else
+            $algorithm = $driver->defaultAlgorithm( $purpose );
         $context = isset( $options['context'] ) ? (string)$options['context'] : '';
         $plain = (string)$plain;
         $flags = array();
