@@ -71,15 +71,18 @@ Class `expDFSFileHandlerS3Backend` in `kernel/private/classes/clusterfilehandler
 | `MultipartThreshold` | `16` | MB; larger files are uploaded in parts |
 | `PartSize` | `16` | MB per part (minimum 5) |
 | `Profile` | empty | named profile from the shared credentials file |
-| `AccessKeyId`, `SecretAccessKey` | empty | static keys, only for environments without a role (D4) |
-| `Endpoint`, `UsePathStyleEndpoint` | empty, `false` | other S3-compatible stores; documented as untested |
+| `AccessKeyIdSecret`, `SecretAccessKeySecret` | empty | names of secrets in the kernel secret store (`env:<VAR>` or a stored secret), only for environments without a role (D4) |
+| `Endpoint`, `UsePathStyleEndpoint` | empty, `false` | other S3-compatible stores (MinIO, STACKIT, OTC OBS, GCS XML API) |
+| `PresignedUploads` | `disabled` | `enabled` lets uploads go from the browser straight to the bucket (D13) |
+| `PresignedUploadTTL` | `900` | seconds a presigned upload stays valid |
 
 ### D4 Credentials
 
 Without static keys the client uses the SDK's default provider chain: environment variables (`AWS_ACCESS_KEY_ID`,
 `AWS_SECRET_ACCESS_KEY`, `AWS_SESSION_TOKEN`, which Lambda sets from the execution role), web identity, shared
-profile, ECS task role, EC2 instance metadata. Temporary credentials refresh inside the SDK. Static keys from the
-INI are used only when both are set. Credentials never reach a log: error messages are built from the operation,
+profile, ECS task role, EC2 instance metadata. Temporary credentials refresh inside the SDK. Static keys are used only when both secret names are
+set and resolve; their values come from `expSecrets` (environment or encrypted store), never from an INI value
+(owner decision 2026-12-15). Credentials never reach a log: error messages are built from the operation,
 bucket, key and the AWS error code only.
 
 ### D5 Key mapping
@@ -143,6 +146,25 @@ throwaway bucket per run), the metadata side a throwaway database. Without Docke
 message that says so. Separate unit tests cover key mapping, the refusal of dot segments, error logging without
 credentials, and the missing-SDK message.
 
+### D13 Presigned direct-to-bucket uploads (owner decision 2026-12-15)
+
+With `PresignedUploads=enabled` and the S3 backend active, an upload does not pass through PHP:
+
+1. The client asks `POST /api/upload/presign` (session or API token, the same policy check as the upload it
+   prepares, a form token for session use) with name, size and MIME type. The server checks the size against the
+   class attribute's limit and the request shield's upload budget, and returns a presigned `PUT` (or `POST` policy
+   with `content-length-range`) for a key below `<Prefix>var/<site>/storage/upload-staging/<random>/`, valid for
+   `PresignedUploadTTL` seconds.
+2. The browser uploads straight to the bucket.
+3. The form (admin edit, front-end form, REST/headless call) submits the staging key instead of the file. The
+   server verifies the object (HEAD: size, type; first bytes for the MIME check), moves it to its final key with
+   `renameOnDFS()` and creates the metadata row, as a normal upload would.
+
+Staging objects older than one day are removed by the cleanup cronjob part (and by a bucket lifecycle rule the
+documentation shows). Without the setting, or with another DFS backend, uploads work as today. Uses: admin file,
+image and media datatypes (ezbinaryfile, ezimage, ezmedia), front-end upload forms, the REST and headless upload
+endpoints. Applies on every platform, and lifts the 6 MB request limit of AWS Lambda for uploads.
+
 ## Risks / Trade-offs
 
 - [Latency and request costs if caches go to the bucket] → caches belong in Valkey
@@ -164,5 +186,4 @@ credentials, and the missing-SDK message.
 
 ## Open Questions
 
-- Whether upstream wants the backend in the kernel or first as an extension: asked in #16915. The design works in
-  either place; only the file locations change.
+- ~~Kernel or extension~~: kernel, off by default (owner decision 2026-12-15).

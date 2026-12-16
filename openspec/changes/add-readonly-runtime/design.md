@@ -34,10 +34,10 @@ Goals: one writable root; seeds for cold starts; logs on stderr; a check. Non-go
 
 ### D1 Writable root
 
-New `site.ini [FileSettings] WritableRoot` (absolute path; empty = off), overridden by the environment variable
-`EXP_WRITABLE_ROOT`. When set, `eZSys::varDirectory()` and every derived directory (cache, log, storage local
+New `site.ini [FileSettings] WritableDir` (absolute path; empty = off), overridden by the environment variable
+`EXP_WRITABLE_DIR` (owner decision 2026-12-15: a new setting, `VarDir` keeps its semantics). When set, `eZSys::varDirectory()` and every derived directory (cache, log, storage local
 copies, expiry, INI cache, template compilation, mutex and lock files) resolve below it, keeping their relative
-layout (`<WritableRoot>/var/<site>/cache/...`). Public caches are not served from it; they live on the file storage
+layout (`<WritableDir>/var/<site>/cache/...`). Public caches are not served from it; they live on the file storage
 (`add-valkey-cache-serverless` D4). The directory is created on first use; failure stops the request with the path
 in the message (Scenario: Writable root missing). Alternative: allow an absolute `VarDir`. Rejected: `VarDir` is also
 used to build public URLs and storage keys; changing its meaning breaks stored paths.
@@ -64,9 +64,17 @@ siteaccess into `SeedDir/ini`, compiles all templates of the active designs into
 `bin/php/eztc.php` does), and packs the JavaScript and CSS of the configured packers to the file storage. Writes a
 summary and exits non-zero on the first error with the file name.
 
+### D3a What `exp:build` builds (owner decision 2026-12-15)
+
+Steps, each with PASS/FAIL and its time: autoloads (kernel and extensions), the INI cache of every siteaccess,
+compiled templates of every design of every siteaccess, the translation cache, packed JavaScript and CSS written
+through the cluster file handler (so they land on the DFS, the bucket, and are served by the CDN through
+`applyServerUri()`), and with `--image-aliases[=<list>]` the image aliases of every stored image. `--only=<steps>`
+and `--skip=<steps>` select steps.
+
 ### D4 Read-only mode for admin functions
 
-`WritableRoot` set means read-only mode. Setup modules that write settings or code (extension activation, INI
+`WritableDir` set means read-only mode. Setup modules that write settings or code (extension activation, INI
 editor, package import, system upgrade) check `eZSys::isReadOnlyMode()` and show a message instead of the form. The
 check uses one new template message, not per-module text.
 
@@ -80,16 +88,22 @@ where available). Masking (spec: No configured secrets in log output) replaces t
 (`site.ini [DatabaseSettings] Password`, cluster `DBPassword`, object storage and Valkey passwords) before writing, in
 both outputs. Alternative: Monolog. Rejected for the kernel: one more dependency for a line formatter.
 
+### D5a Which logs go to standard error (owner decision 2026-12-15)
+
+Everything the installation logs: `eZDebug` errors, warnings and notices (and debug output when it is enabled),
+every `eZLog::write()` file (storage, cluster, cronjob, mail, workflow and the rest by their log name), the access
+log of the request, and the audit log (`eZAudit`). Each JSON line names its log in the field `log`.
+
 ### D6 Read-only check
 
 `exp:readonly:check` resolves every path setting the kernel writes to (the list is kept next to D1 in one method,
-so the check and the resolution cannot drift) for each siteaccess and reports each one outside `WritableRoot`.
+so the check and the resolution cannot drift) for each siteaccess and reports each one outside `WritableDir`.
 
 ### D7 Tests
 
 Unit tests for path resolution (D1), seed lookup with valid and outdated seeds (D2), log line format, escaping,
 masking and request id (D5). Smoke test: the Docker image from `docker/` with the code mounted read-only and
-`EXP_WRITABLE_ROOT=/tmp/exp`, after `exp:build`; requests the front page, a content page, the admin login and an
+`EXP_WRITABLE_DIR=/tmp/exp`, after `exp:build`; requests the front page, a content page, the admin login and an
 image upload, then asserts that the writable root contains the expected tree and the code directory is unchanged
 (`find -newer` on a marker file).
 
@@ -103,5 +117,5 @@ image upload, then asserts that the writable root contains the expected tree and
 
 ## Migration Plan
 
-Opt-in. Set `WritableRoot`/`EXP_WRITABLE_ROOT`, run `exp:build` in the image build, run `exp:readonly:check`.
+Opt-in. Set `WritableDir`/`EXP_WRITABLE_DIR`, run `exp:build` in the image build, run `exp:readonly:check`.
 Rollback: unset the setting.

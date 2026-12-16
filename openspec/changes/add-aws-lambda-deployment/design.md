@@ -52,7 +52,7 @@ of the S3 backend is the CloudFront domain.
 
 ### D4 Data services
 
-- **Database:** Aurora MySQL Serverless v2 (parameter: or an existing RDS MySQL), `utf8mb4`, through RDS Proxy, so
+- **Database:** Aurora MySQL Serverless v2 or Aurora PostgreSQL Serverless v2 (parameter `DatabaseEngine`; or an existing RDS instance), `utf8mb4`, through RDS Proxy, so
   bursts of function instances do not exhaust `max_connections`.
 - **Valkey:** ElastiCache Serverless for Valkey, TLS, user and password, cluster mode (settings from
   `add-valkey-cache-serverless` D1).
@@ -81,6 +81,13 @@ instance changes (Scenario: Login on one instance, next request on another).
   result so EventBridge Scheduler retries only on 1.
 - **Schedules:** one EventBridge Scheduler entry per part, template parameter with defaults (`frequent` every 5
   minutes, `infrequent` hourly, `indexcontent` every minute with budget 840 s).
+
+### D6a Resumable batches and the expqueue alternative (owner decision 2026-12-15)
+
+A queue-processing script that stops at its budget stores a cursor (last processed id) in the lock row of its
+part (`exp_cron_lock.cursor`), so the next run continues after it instead of re-reading from the start. The same
+parts can run as `expqueue` jobs instead (`cronjob.ini [CronjobSettings] Runner=single|expqueue`, default
+`single`): the scheduler then only enqueues, and long-running workers process.
 
 ### D7 Image build
 
