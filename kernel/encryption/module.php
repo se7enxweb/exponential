@@ -30,6 +30,13 @@ $ViewList['setup'] = array(
                                     'BackupDoneButton' => 'BackupDone' ),
     'params' => array() );
 
+// The signed-in user's public keys (OpenPGP, SSH, X.509): mail and values for them are encrypted to them
+$ViewList['userkeys'] = array(
+    'default_navigation_part' => 'ezmynavigationpart',
+    'script' => 'userkeys.php',
+    'functions' => array( 'userkeys' ),
+    'params' => array() );
+
 // The audit, newest first: /(operation)/<operation>/(offset)/<n>
 $ViewList['audit'] = array(
     'default_navigation_part' => 'ezsetupnavigationpart',
