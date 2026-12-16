@@ -217,7 +217,8 @@ abstract class ezpClusterGateway
         catch ( Exception $e )
         {
             $code = method_exists( $e, 'getAwsErrorCode' ) && $e->getAwsErrorCode() ? $e->getAwsErrorCode() : get_class( $e );
-            throw new RuntimeException( "Unable to read '$filepath' from the object store: $code" );
+            // nothing was sent yet when the object is missing: the visitor gets 404, not 500
+            throw new RuntimeException( "Unable to read '$filepath' from the object store: $code", $code === 'NoSuchKey' ? 404 : 0 );
         }
     }
 
@@ -366,7 +367,7 @@ abstract class ezpClusterGateway
         }
         catch ( Exception $e )
         {
-            $this->interrupt( $e->getMessage() );
+            $this->interrupt( $e->getMessage(), $e->getCode() === 404 ? 404 : false, $e->getCode() === 404 ? $filename : false );
         }
 
         $this->close();
