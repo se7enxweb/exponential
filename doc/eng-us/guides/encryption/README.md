@@ -3,8 +3,9 @@
 This guide is for administrators and developers of Exponential 6.0.15+. It shows how to store the values of a class
 attribute encrypted, who sees them, what search, sorting and the caches do with them, and how the keys are kept. The
 kernel's encryption system is called **expEncryption**; it is driver-based, so one stored format serves several
-encryption systems. The kernel brings two drivers: libsodium (XChaCha20-Poly1305, X25519 sealed boxes, Ed25519; the
-default) and OpenPGP (GnuPG 2.1+, Curve25519 keys).
+encryption systems. The kernel brings three drivers: libsodium (XChaCha20-Poly1305, X25519 sealed boxes, Ed25519; the
+default), OpenPGP (GnuPG 2.1+, Curve25519 keys) and SSH keys (the age format to ssh-ed25519 and ssh-rsa keys, SSH
+signatures).
 
 [Guides](../README.md) · Related: [Secret store](../../features/6.0/secret-store.md), [Caches](../caches.md)
 
@@ -107,6 +108,21 @@ echo -n 'text' | ./console exp:encryption:encrypt --key=openpgp-<id>            
 A key's secret part is kept in the node's keyring, protected by a random passphrase, and in the secret store (the
 passphrase and the protected key); a node of a cluster whose keyring lacks it imports it on first use. Values
 encrypted to a user's public key can be read only by that user, never by the server.
+
+## SSH keys
+
+The SSH driver encrypts to SSH public keys in the [age](https://age-encryption.org/v1) format and makes SSH
+signatures in the format of `ssh-keygen -Y sign`. Ed25519 is done in PHP with sodium; encrypting to an `ssh-rsa` key
+uses the `openssl` binary. Keys made here are Ed25519; their secret part is an OpenSSH private key kept in the secret
+store only.
+
+```bash
+./console exp:encryption:keys:generate --driver=ssh --label=site            # ssh-ed25519
+./console exp:encryption:keys:import --driver=ssh --owner=user:14 < id_ed25519.pub
+```
+
+A value encrypted to a user's SSH key without an envelope header is a plain age file: `age -d -i ~/.ssh/id_ed25519`
+reads it. An SSH signature is checked with `ssh-keygen -Y verify -n exponential`.
 
 ## The audit
 
