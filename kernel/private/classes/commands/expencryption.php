@@ -12,6 +12,9 @@
  * @alias exp:encryption:encrypt
  * @alias exp:encryption:decrypt
  * @alias exp:encryption:reencrypt
+ * @alias exp:encryption:shop:reencrypt
+ * @alias exp:encryption:shop:anonymize
+ * @alias exp:encryption:shop:export
  *
  * File containing the exp:encryption:* commands.
  *
@@ -25,7 +28,7 @@ namespace Exponential\Command\Kernel
 
 class Expencryption extends \Exponential\Runnable\Command
 {
-    const ACTIONS = array( 'status', 'selftest', 'keys:list', 'keys:generate', 'keys:import', 'keys:export', 'keys:rotate', 'keys:recover', 'encrypt', 'decrypt', 'reencrypt' );
+    const ACTIONS = array( 'status', 'selftest', 'keys:list', 'keys:generate', 'keys:import', 'keys:export', 'keys:rotate', 'keys:recover', 'encrypt', 'decrypt', 'reencrypt', 'shop:reencrypt', 'shop:anonymize', 'shop:export' );
 
     const SCRIPT = array( 'use-session' => false, 'use-modules' => true, 'use-extensions' => true );
 
@@ -49,10 +52,14 @@ class Expencryption extends \Exponential\Runnable\Command
                              "./console exp:encryption:decrypt [--context=...] < envelope.txt               the plain text on stdout\n" .
                              "./console exp:encryption:reencrypt --class-attribute=<id> [--apply]          encrypt (or, after Encrypt\n" .
                              "        was turned off, decrypt) the stored values of every version, draft and translation in batches\n" .
+                             "./console exp:encryption:shop:reencrypt --shop=<siteaccess> [--apply]     orders in line with its shop encryption\n" .
+                             "./console exp:encryption:shop:anonymize --shop=<siteaccess> [--email=..|--user=<id>] [--apply]\n" .
+                             "        the personal data of orders older than RetentionDays, or of one customer, removed\n" .
+                             "./console exp:encryption:shop:export --shop=<siteaccess> --email=<address>   one customer's data as JSON\n" .
                              "\n" .
                              "Plain text never goes to a file: encrypt and decrypt read stdin and write stdout. --format=json for machines.",
         ) + self::SCRIPT );
-        $options = (array)$this->startup( '[format:][driver:][kind:][label:][owner:][context:][key:][class-attribute:][apply][batch:]', '[action]', array(
+        $options = (array)$this->startup( '[format:][driver:][kind:][label:][owner:][context:][key:][class-attribute:][apply][batch:][shop:][email:][user:]', '[action]', array(
             'format' => 'text (default) or json',
             'driver' => 'keys:generate: the driver (default: encryption.ini DefaultDriver)',
             'kind' => 'keys:generate: secret (default), box (encrypt-only key pair) or sign',
@@ -63,6 +70,9 @@ class Expencryption extends \Exponential\Runnable\Command
             'class-attribute' => 'reencrypt: the class attribute whose stored values are rewritten',
             'apply' => 'reencrypt: write (without it: count only)',
             'batch' => 'reencrypt: values per batch (default encryption.ini BatchSize)',
+            'shop' => 'shop:*: the shop siteaccess',
+            'email' => 'shop:anonymize, shop:export: the customer\'s e-mail address',
+            'user' => 'shop:anonymize: the customer\'s user id',
         ) );
         $this->format = isset( $options['format'] ) && $options['format'] ? (string)$options['format'] : 'text';
         if ( !in_array( $this->format, array( 'text', 'json' ), true ) )
@@ -94,6 +104,10 @@ class Expencryption extends \Exponential\Runnable\Command
                     return $this->decrypt( $options );
                 case 'reencrypt':
                     return $this->reencrypt( $options );
+                case 'shop:reencrypt':
+                case 'shop:anonymize':
+                case 'shop:export':
+                    return $this->shop( $action, $options );
             }
         }
         catch ( \Throwable $e )
@@ -320,6 +334,42 @@ class Expencryption extends \Exponential\Runnable\Command
         $this->output( sprintf( '%s class attribute %d (%s): %d values, %d to change, %d changed, %d already right, %d failed',
                                 $report['apply'] ? 'Rewrote' : 'Dry run (--apply writes):', $id, $report['target'], $report['total'], $report['pending'],
                                 $report['changed'], $report['current'], $report['failed'] ) );
+        $this->shutdown( $report['failed'] ? 1 : 0 );
+        return $report['failed'] ? 1 : 0;
+    }
+
+    protected function shop( $action, array $options )
+    {
+        $siteaccess = isset( $options['shop'] ) ? (string)$options['shop'] : '';
+        if ( !preg_match( '/^[A-Za-z0-9_.-]{1,64}$/', $siteaccess ) )
+            $this->fail( '--shop=<siteaccess> is needed', 2 );
+        if ( $action === 'shop:export' )
+        {
+            if ( empty( $options['email'] ) )
+                $this->fail( '--email=<address> is needed', 2 );
+            return $this->json( array( 'mode' => 'shop-export', 'siteaccess' => $siteaccess,
+                                       'orders' => \expEncryptionShop::exportCustomer( $siteaccess, (string)$options['email'] ) ), 0 );
+        }
+        if ( $action === 'shop:anonymize' )
+        {
+            $customer = array();
+            if ( !empty( $options['email'] ) )
+                $customer['email'] = (string)$options['email'];
+            if ( !empty( $options['user'] ) )
+                $customer['user_id'] = (int)$options['user'];
+            $result = \expEncryptionShop::anonymize( $siteaccess, !empty( $options['apply'] ), $customer );
+            if ( $this->format === 'json' )
+                return $this->json( array( 'mode' => 'shop-anonymize' ) + $result, 0 );
+            $this->output( ( $result['apply'] ? 'Removed the personal data of ' : 'Dry run (--apply removes): ' ) . count( $result['orders'] ) . ' orders' );
+            $this->shutdown( 0 );
+            return 0;
+        }
+        $batch = !empty( $options['batch'] ) ? (int)$options['batch'] : (int)\expEncryption::setting( 'PerformanceSettings', 'BatchSize', 200 );
+        $report = \expEncryptionShop::reencryptOrders( $siteaccess, !empty( $options['apply'] ), $batch );
+        if ( $this->format === 'json' )
+            return $this->json( array( 'mode' => 'shop-reencrypt' ) + $report, $report['failed'] ? 1 : 0 );
+        $this->output( sprintf( '%s %s (%s): %d orders, %d to change, %d changed, %d already right, %d failed', $report['apply'] ? 'Rewrote' : 'Dry run (--apply writes):',
+                                $siteaccess, $report['target'], $report['total'], $report['pending'], $report['changed'], $report['current'], $report['failed'] ) );
         $this->shutdown( $report['failed'] ? 1 : 0 );
         return $report['failed'] ? 1 : 0;
     }
