@@ -86,6 +86,10 @@ Found in the kernel's code with `grep -rn "getInstance()->notify\|getInstance()-
 | `content/cache`, `content/cache/version`, `content/cache/all` | notify | caches of nodes and objects were cleared: `( $nodeList, $contentObjectList )` |
 | `content/class/cache`, `content/section/cache`, `content/state/cache`, `content/translations/cache`, `user/cache/all` | notify | other caches cleared |
 | `content/state/assign` | notify | `( $objectID, $selectedStateIDList )` |
+| `content/publish` | notify | an object version was published: `( $objectID, $versionNumber )` |
+| `content/move` | notify | a node was moved: `( $nodeID, $objectID, $oldParentNodeID, $newParentNodeID )` |
+| `content/location/remove` | notify | a location is about to be removed (a removal, a subtree removal or a move to the trash), sent while the node and its URL aliases still exist: `( $nodeID, $objectID )`; a listener that purges a cache in front of the site by URL collects the page's own addresses here |
+| `content/remove` | notify | nodes were removed: `( $objectIDs, $nodeIDs )`; an object that keeps another location is still there |
 | `content/download/access`, `content/edit/access`, `collaboration/item/access` | filter | a say in access decisions |
 | `content/notification/create` | filter | whether a notification is created |
 | `module/functionlist` | filter | the policy functions of a module (content limitations of extensions use it) |

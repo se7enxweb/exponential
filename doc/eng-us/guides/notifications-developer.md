@@ -223,6 +223,7 @@ has the variable `$object` (the content object) and `$sender` and sets, with `{s
 | `from` | the sender text (the display name; the address is `EmailSender`) |
 | `message_id`, `reply_to`, `references` | `Message-ID`, `In-Reply-To`, `References` |
 | `content_type` | the content type (for an HTML mail) |
+| `body_text` | the plain-text part of an HTML mail (`ezsubtree` only): with `content_type` set to `text/html`, the mail goes out as `multipart/alternative` with this text and the HTML body, for both `[MailSettings] RecipientHeader` modes; without it, or for another type, the mail has one part as before |
 
 The text of the template is the body. The digest uses `notification/handler/ezgeneraldigest/view/plain.tpl`, which asks
 `fetch( notification, digest_handlers, hash( date, ..., address, ... ) )` for the handlers that have items for the address and

@@ -47,6 +47,23 @@ Darunter:
 - Eine Zeile sagt, wie lange ein Feed zwischengespeichert wird: `site.ini [RSSSettings] CacheTime` Sekunden oder „bei jeder
   Anfrage neu geschrieben“, wenn der Wert 0 ist.
 
+Ein Feed ist für jeden Besucher gleich, deshalb lässt `rss/feed` einen gemeinsamen Cache vor der Website (den
+Antwort-Cache von Exponential Velocity, einen Proxy, ein CDN) ihn behalten: Die Antwort trägt
+`Cache-Control: public, max-age=<n>` mit einem `Expires`-Header, wobei `<n>` der Wert von
+`site.ini [RSSSettings] HTTPCacheMaxAge` (Sekunden) ist, oder `CacheTime`, wenn diese Einstellung nicht gesetzt ist,
+abzüglich des Alters der gesendeten zwischengespeicherten Kopie, damit keine Kopie diese Lebensdauer überdauert.
+`HTTPCacheMaxAge=0` behält die bisherigen `no-cache`-Header. Die Einstellung steht nicht in der ausgelieferten
+`site.ini`; setzen Sie sie in einem Override:
+
+```ini
+# settings/override/site.ini.append.php
+[RSSSettings]
+HTTPCacheMaxAge=600
+```
+
+Ein Knoten aus der Liste des Feeds, den kein Eintrag des Exports mehr abbildet (seine Klasse oder seine Stelle hat sich
+seit dem Anlegen des Exports geändert), wird mit einer Warnung im Log ausgelassen; der übrige Feed wird ausgeliefert.
+
 Die Suche und der Filter brauchen JavaScript; ohne JavaScript wird jede Karte angezeigt, und jeder Knopf funktioniert weiterhin.
 
 ## 3. Eine Export-Karte
