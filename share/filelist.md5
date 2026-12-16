@@ -3664,7 +3664,7 @@ b2661906876c559f0a805cd1378d55b7  doc/changelogs/4.4/unstable/CHANGELOG-4.4.0bet
 3c780980b22c0994450e0b01f0ca9918  doc/changelogs/6.0/6.0.12.md
 20b7c5140c27148705a8bd11861002ef  doc/changelogs/6.0/6.0.13.md
 ba21ca58f6986ff6840de87589ad6858  doc/changelogs/6.0/6.0.14.md
-f641c5fd45c08f2c0760a8f905c865b0  doc/changelogs/6.0/6.0.15.md
+d0ef102ff0bd0079aea239688489bade  doc/changelogs/6.0/6.0.15.md
 62a27cc345f6ef69f2f8bc85123ba051  doc/changelogs/6.0/6.0.2.md
 e170c3ef800c56fbe5d1af34b1041349  doc/changelogs/6.0/6.0.3.md
 377335ec93c70a1ae3abf53e956c2bee  doc/changelogs/6.0/6.0.4.md
@@ -29173,7 +29173,7 @@ f7103c5bfddb7fcd5cbd36dc6cab1df1  settings/requestrules.ini
 37a8f220f9602e4aa1348924b8962537  settings/rest.ini
 0e25e6140fca0aab71d94cdb05352146  settings/secrets.ini
 b3347a6b52997f38df6a69248ff11a94  settings/setup.ini
-1afb035381db2deafdb8cab844e11d64  settings/shop.ini
+43eb2f33ecc5afbea5bd19ff719b0d75  settings/shop.ini
 536ebb4ea06f8573c443632e889207d9  settings/shopaccount.ini
 ed205659500464ec20e8cf8d70e0ae18  settings/site.ini
 6ab42322e9bd79fffa4d3ff3e7876b61  settings/siteaccess/mysite/override.ini.append
@@ -33645,7 +33645,7 @@ b5c40f435bfd0d85fe80e5fb38103b0b  share/icons/bootstrap-icons/svg/unlock.svg
 e6ba77c37253e4e042b3de546c6bf29c  tests/tests/kernel/classes/ContentObjectDeclaredPropertiesTest.php
 c65868dec3b5a38f62dbe3f23e0b507e  tests/tests/kernel/classes/usernotification/expSearchAlertTextsTest.php
 409d4237a6dd323e13f41a3f9a91ee85  tests/tests/kernel/datatypes/ezuser/eZLDAPUserRegroupCacheTest.php
-57467dbd34182aacec36534dd845f3f0  bin/php/expencryption.php
+bb85aa9d9c902becbc1bff267fbd4d40  bin/php/expencryption.php
 c9ac8587e5afb97b85618bada19d8ff9  doc/eng-us/guides/encryption/README.md
 0c1bcc3f43082973c55df32b1a6e99c2  doc/ger-de/anleitungen/verschluesselung/README.md
 dc580c42d7a25fb39866bbcc82b6b806  kernel/classes/encryption/drivers/expencryptionsodiumdriver.php
@@ -33667,11 +33667,11 @@ aaf6dfd6c62c9d7c503eac3392af529c  kernel/classes/encryption/expencryptionreencry
 5cf97cb1dbe2ceabe80fd9ae5c11279e  kernel/classes/exppersistentstorehooks.php
 2abf1a58f2b6021fc72db1d0cd978d58  kernel/classes/upgrade/steps/expupgradestepencryptiontables.php
 2b8a3b3846364168d859402808818e94  kernel/encryption/module.php
-764e77e4e13ef696feb9953feed10b3c  kernel/private/classes/commands/expencryption.php
+3e72478e2e65fefe9476ba6adbc7cca6  kernel/private/classes/commands/expencryption.php
 6536858eeb781e3c4467d06f8be1cc68  settings/encryption.ini
 3c942c865be75f27a5b621fea2a0dc12  tests/tests/kernel/classes/encryption/expEncryptionContentSqliteTest.php
 98b63b0191684de7a201d324d3348c0b  tests/tests/kernel/classes/encryption/expEncryptionCoreTest.php
-0d82119e7d8430cfdedc18fb9f47b6db  tests/tests/kernel/classes/encryption/expEncryptionTablesTest.php
+608ad5094e8e8dab17e3dd3e16d9a048  tests/tests/kernel/classes/encryption/expEncryptionTablesTest.php
 93d89a01c07e63b4b32de598b6d72641  kernel/classes/encryption/drivers/expencryptionopenpgpdriver.php
 33dfb321be5f8a530adadb8045887ab4  kernel/classes/encryption/expencryptionprocess.php
 c8829a967888ccb73a586f2aba9b1350  tests/tests/kernel/classes/encryption/expEncryptionOpenPGPDriverTest.php
@@ -33712,5 +33712,5 @@ e62c3bab5f72ccc67bc873f8fed10116  kernel/classes/encryption/expencryptionkmsprov
 4500ed088fe06a370aab118b8400dd02  tests/tests/kernel/classes/encryption/expEncryptionDatabaseTest.php
 f10152a605d6e536c2254caae90df270  doc/eng-us/help/encryption.md
 1d5078a9af75d7dcdae65457071f211c  doc/ger-de/hilfe/verschluesselung.md
-d28c629789611104043649ebb1a08e94  kernel/classes/encryption/expencryptionshop.php
-4e3e4321a84e462a69f9fc39b74f3d34  tests/tests/kernel/classes/encryption/expEncryptionShopSqliteTest.php
+558dd57ff764183b85a42c0f727e40e2  kernel/classes/encryption/expencryptionshop.php
+8b68c6de3e746aa5b7c844cbd0f83961  tests/tests/kernel/classes/encryption/expEncryptionShopSqliteTest.php
