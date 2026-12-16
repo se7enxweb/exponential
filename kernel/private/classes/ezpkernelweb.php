@@ -144,6 +144,10 @@ class ezpKernelWeb implements ezpWebBasedKernelHandler
             require_once __DIR__ . '/../../classes/expkernelservicescope.php';
         expKernelServiceScope::resetRequest();
 
+        // #16915: a read-only code directory writes below the writable directory (EXP_WRITABLE_DIR / WritableDir);
+        // a missing directory that cannot be made stops the request here, with its path
+        expWritableDir::ensure();
+
         // The debug bar's full-render switch, the view parameter (exp_render)/full: taken out of the address before
         // anything reads it, so no URL alias, view parameter, cache key or link ever sees it (expRenderSwitch).
         if ( !class_exists( 'expRenderSwitch' ) )

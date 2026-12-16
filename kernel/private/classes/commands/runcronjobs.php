@@ -39,6 +39,11 @@ function help()
                   "  --script=<file>    run one named script instead of a whole part, for instance\n" .
                   "                     --script=notification.php. The file is looked for in the\n" .
                   "                     directories cronjob.ini names; only its file name is used\n" .
+                  "  --time-budget=<s>  a single run for a scheduler (AWS EventBridge, Cloud Scheduler): the part\n" .
+                  "                     holds a lock shared by all instances, its scripts stop before <s>\n" .
+                  "                     seconds are used, and the exit code says the result: 0 done, 3 work\n" .
+                  "                     remains (the next run continues), 4 already running, 1 failed\n" .
+                  "  --from-queue       run as an expqueue job (cronjob.ini [CronjobSettings] Runner=expqueue)\n" .
                   "  --no-colors        do not use ANSI coloring (default)\n" );
 }
 
@@ -153,7 +158,10 @@ class Runcronjobs extends \Exponential\Runnable\Command
         $cronScript = false;
 
         $optionsWithData = array( 's' );
-        $longOptionsWithData = array( 'siteaccess', 'script' );
+        $longOptionsWithData = array( 'siteaccess', 'script', 'time-budget' );
+        // #16915: single runs for a scheduler (--time-budget) and the expqueue runner
+        $timeBudget = null;
+        $fromQueue = false;
 
         $readOptions = true;
         $siteAccessSet = false;
@@ -200,6 +208,14 @@ class Runcronjobs extends \Exponential\Runnable\Command
                     else if ( $flag == 'script' )
                     {
                         $cronScript = $optionData;
+                    }
+                    else if ( $flag == 'time-budget' )
+                    {
+                        $timeBudget = is_numeric( $optionData ) && (float)$optionData > 0 ? (float)$optionData : null;
+                    }
+                    else if ( $flag == 'from-queue' )
+                    {
+                        $fromQueue = true;
                     }
                     else if ( $flag == 'debug' )
                     {
@@ -461,8 +477,37 @@ class Runcronjobs extends \Exponential\Runnable\Command
             $script->shutdown( 0 );
         }
 
+        // #16915: Runner=expqueue hands the part to the queue's workers instead of running it here
+        $cronjobIni = \eZINI::instance( 'cronjob.ini' );
+        $runner = $cronjobIni->hasVariable( 'CronjobSettings', 'Runner' ) ? (string)$cronjobIni->variable( 'CronjobSettings', 'Runner' ) : 'single';
+        $siteAccessName = $currentAccess !== null ? $currentAccess['name'] : (string)$siteaccess;
+        if ( $runner === 'expqueue' && !$fromQueue && !$single && class_exists( '\expQueue' ) )
+        {
+            $job = \expQueue::enqueue( 'cronjob_part', array( 'part' => $partName, 'siteaccess' => $siteAccessName ),
+                                       array( 'idempotency_key' => 'cronjob_part:' . $siteAccessName . ':' . $partName ) );
+            $cli->output( "Queued the cronjob part '" . ( $partName !== '' ? $partName : 'default' ) . "' for the expqueue workers" );
+            $script->shutdown( 0 );
+        }
+
+        // #16915: a single run (--time-budget) or LockHandler=database holds a lock of the part shared by all instances
+        $partLock = \eZRunCronjobs::partLock( $timeBudget !== null );
+        if ( $partLock !== null )
+        {
+            $lockName = $siteAccessName . ':' . ( $single ? 'script:' . $scripts[0] : ( $partName !== '' ? $partName : 'default' ) );
+            $ttl = $timeBudget !== null ? (int)ceil( $timeBudget ) + 60 : max( 60, (int)\eZRunCronjobs::maxScriptExecutionTime() );
+            if ( !$partLock->acquire( $lockName, $ttl ) )
+            {
+                $cli->notice( "Notice: the cronjob part '$lockName' is already running on another instance." );
+                $script->shutdown( \eZRunCronjobs::EXIT_ALREADY_RUNNING );
+            }
+            \eZRunCronjobs::setLock( $partLock );
+        }
+        \eZRunCronjobs::startBudget( $timeBudget );
+
         $index = 0;
 
+        try
+        {
         foreach ( $scripts as $cronScript )
         {
             foreach ( $scriptDirectories as $scriptDirectory )
@@ -514,9 +559,28 @@ class Runcronjobs extends \Exponential\Runnable\Command
             }
         }
 
+        }
+        catch ( \Throwable $e )
+        {
+            if ( $partLock === null && $timeBudget === null )
+                throw $e;
+            $cli->error( 'The cronjob script ' . ( isset( $scriptFile ) ? $scriptFile : '' ) . ' failed: ' . get_class( $e ) . ': ' . $e->getMessage() );
+            \eZDebug::writeError( 'Cronjob failed: ' . ( isset( $scriptFile ) ? $scriptFile : '' ) . ': ' . $e->getMessage(), 'runcronjobs' );
+            if ( $partLock !== null )
+                $partLock->release();
+            $script->shutdown( \eZRunCronjobs::EXIT_FAILED );
+        }
+        if ( $partLock !== null )
+            $partLock->release();
+
         if ( $recordRun )
             \expCrontabSetup::recordRun( $partName, $currentAccess !== null ? $currentAccess['name'] : (string)$siteaccess, 'finished' );
 
+        if ( $timeBudget !== null && \eZRunCronjobs::workRemains() )
+        {
+            $cli->output( 'Work remains: the next run continues it.' );
+            $script->shutdown( \eZRunCronjobs::EXIT_WORK_REMAINS );
+        }
         $script->shutdown();
     }
 }

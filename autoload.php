@@ -21,6 +21,18 @@ if ( !defined( 'EXP_ROOT_DIR' ) && strncmp( __FILE__, 'phar://', 7 ) !== 0 )
     define( 'EXP_ROOT_DIR', __DIR__ );
 }
 
+// #16915: a read-only code directory (EXP_WRITABLE_DIR): var/ leads into the writable directory, which must exist and
+// hold the build's seed (the extension autoload arrays among it) before anything below reads var/ (expWritableDir).
+// exp:build itself prepares var/ and makes the link, so it is left out.
+if ( getenv( 'EXP_WRITABLE_DIR' ) !== false && getenv( 'EXP_WRITABLE_DIR' ) !== ''
+     && !( PHP_SAPI === 'cli' && isset( $_SERVER['argv'][0] ) && basename( $_SERVER['argv'][0] ) === 'expbuild.php' ) )
+{
+    require_once __DIR__ . '/kernel/classes/expwritabledir.php';
+    if ( expWritableDir::$root === null && defined( 'EXP_ROOT_DIR' ) )
+        expWritableDir::$root = EXP_ROOT_DIR;
+    expWritableDir::ensure();
+}
+
 // PHP functions younger than the oldest usable PHP (7.4, usable without support; 8.0 is the oldest supported), defined only where
 // PHP lacks them; symfony/polyfill-php80 and -php81 add the rest. On 8.1 and
 // later the file is not even read.

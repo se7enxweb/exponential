@@ -9491,5 +9491,6 @@
     "wettbewerb/andere-sprachen.md": "competition/other-languages.md",
     "wettbewerb/php-cms-und-frameworks.md": "competition/php-cms-and-frameworks.md",
     "wettbewerb/proprietaere-dxp-und-saas.md": "competition/proprietary-dxp-and-saas.md",
-    "ziele.md": "goals.md"
+    "ziele.md": "goals.md",
+    "anleitungen/serverless/README.md": "guides/serverless/README.md"
 }
