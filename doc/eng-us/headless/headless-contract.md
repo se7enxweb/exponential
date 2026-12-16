@@ -72,6 +72,14 @@ same rule decides GraphQL and REST, and the documents themselves.
 
 ## Generated clients
 
+The core contract (`share/api/exponential-core.openapi.json`) has no content classes. Since 6.0.15 it carries, besides
+the content API, every operation of the kernel's [feature sets](feature-sets.md) (drafts, versions and publishing,
+approvals, notifications, users, cache, health, access, account, media uploads ...), so a generated client can edit
+and administer as well as read. They are optional: each names its set (`x-exponential-feature-set`) and a site that
+has not switched the set on (`rest.ini [ApiOperationSettings] EnabledSetList[]`) answers 404; their problems are
+`OperationProblem`, the content API's stay `Problem`. The document has no `allOf`, so the generators keep every
+nullable type.
+
 Clients are generated from the contract, in CI, never written by hand:
 
 - **TypeScript**: [`@exponentialcms/client-typescript`](https://github.com/se7enxweb/exponentialcms-client-typescript)

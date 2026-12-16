@@ -75,6 +75,14 @@ Der Vertrag, den eine Anfrage liest, ist der Vertrag dessen, was sie lesen darf:
 
 ## Generierte Clients
 
+Der Kernvertrag (`share/api/exponential-core.openapi.json`) hat keine Inhaltsklassen. Seit 6.0.15 enthält er neben
+der Inhalts-API jede Operation der [Funktionsbereiche](funktionsbereiche.md) des Kernels (Entwürfe, Versionen und
+Veröffentlichen, Freigaben, Benachrichtigungen, Benutzer, Cache, Health, Zugriff, Konto, Medien-Uploads ...), damit ein
+generierter Client auch bearbeiten und verwalten kann. Sie sind optional: jede nennt ihren Bereich
+(`x-exponential-feature-set`), und eine Website, die den Bereich nicht eingeschaltet hat (`rest.ini
+[ApiOperationSettings] EnabledSetList[]`), antwortet 404; ihre Probleme sind `OperationProblem`, die der Inhalts-API
+bleiben `Problem`. Das Dokument hat kein `allOf`, damit die Generatoren jeden nullbaren Typ behalten.
+
 Clients werden aus dem Vertrag generiert, in der CI, nie von Hand geschrieben:
 
 - **TypeScript**: [`@exponentialcms/client-typescript`](https://github.com/se7enxweb/exponentialcms-client-typescript)

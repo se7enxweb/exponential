@@ -42,6 +42,9 @@ class expContentApiOpenApi
     /** @var expApiOperationCatalogue|null the operations of the feature sets (expApiOperationCatalogue::addToDocument()) */
     protected $operations = null;
 
+    /** @var bool the operations are those of every set, switched on or not (the core document) */
+    protected $optionalOperations = false;
+
     /**
      * @param expGraphQLClassCatalogue $catalogue
      * @param expGraphQLNaming $naming
@@ -95,11 +98,21 @@ class expContentApiOpenApi
     }
 
     /**
-     * @return self the core document: no classes
+     * The core document, the one the generated clients are made from (share/api/exponential-core.openapi.json): no
+     * classes, and every operation of the kernel's feature sets as an optional operation. A set a site has not switched
+     * on (rest.ini [ApiOperationSettings] EnabledSetList[]) answers its operations with 404; each operation names its
+     * set (x-exponential-feature-set), so a client can tell "not here" from "not found". Read and write operations of
+     * the editor and administration modes of apps (drafts, versions, approvals, notifications, users, cache, health,
+     * access ...) are therefore part of the contract every client is generated from (API gap G1).
+     *
+     * @return self
      */
     public static function core()
     {
-        return new self( new expGraphQLClassCatalogue( array() ), new expGraphQLNaming() );
+        $generator = new self( new expGraphQLClassCatalogue( array() ), new expGraphQLNaming() );
+        if ( class_exists( 'expApiOperationCatalogue' ) )
+            $generator->withOperations( expApiOperationCatalogue::reference(), true );
+        return $generator;
     }
 
     /**
@@ -109,9 +122,10 @@ class expContentApiOpenApi
      * @param expApiOperationCatalogue $operations
      * @return self
      */
-    public function withOperations( expApiOperationCatalogue $operations )
+    public function withOperations( expApiOperationCatalogue $operations, $optional = false )
     {
         $this->operations = $operations;
+        $this->optionalOperations = (bool)$optional;
         $this->document = null;
         return $this;
     }
@@ -254,8 +268,58 @@ class expContentApiOpenApi
             'x-exponential-api-version' => expContentApi::VERSION,
         );
         if ( $this->operations !== null )
+        {
+            $coreProblem = $this->document['components']['schemas']['Problem'];
             $this->document = $this->operations->addToDocument( $this->document );
+            if ( $this->optionalOperations )
+                $this->document = self::markOptional( $this->document, $coreProblem );
+        }
         return $this->document;
+    }
+
+    /**
+     * Marks the feature-set operations of a document as optional: their set, and the 404 a site answers while the set
+     * is off.
+     *
+     * @param array $document
+     * @return array
+     */
+    protected static function markOptional( array $document, array $coreProblem )
+    {
+        // The core Problem stays as it was (its code enum is part of the contract of the content API); the operations
+        // answer OperationProblem, the Problem with every code the operations name. Their responses name the codes in
+        // the description instead of allOf [Problem, {code: enum}], which generators could not take apart.
+        $document['components']['schemas']['OperationProblem'] = array( 'description' => 'A problem answered by an operation of a feature set (RFC 9457); code is one of the codes the operation names.' )
+                                                                 + array_diff_key( $document['components']['schemas']['Problem'], array( 'description' => true ) );
+        $document['components']['schemas']['Problem'] = $coreProblem;
+        ksort( $document['components']['schemas'] );
+        foreach ( $document['paths'] as $path => $item )
+        {
+            foreach ( $item as $method => $operation )
+            {
+                if ( !is_array( $operation ) || !isset( $operation['x-exponential-operation'], $operation['tags'][0] ) )
+                    continue;
+                $set = (string)$operation['tags'][0];
+                $note = 'Optional: part of the feature set ' . $set . '; a site that has not switched it on (rest.ini '
+                      . '[ApiOperationSettings] EnabledSetList[]) answers 404.';
+                $operation['description'] = trim( ( isset( $operation['description'] ) ? $operation['description'] . ' ' : '' ) . $note );
+                $operation['x-exponential-feature-set'] = $set;
+                $responses = isset( $operation['responses'] ) && is_array( $operation['responses'] ) ? $operation['responses'] : array();
+                foreach ( $responses as $status => $response )
+                {
+                    if ( !isset( $response['content']['application/problem+json']['schema']['allOf'] ) )
+                        continue;
+                    $codes = array();
+                    foreach ( $response['content']['application/problem+json']['schema']['allOf'] as $part )
+                        if ( isset( $part['properties']['code']['enum'] ) )
+                            $codes = $part['properties']['code']['enum'];
+                    $operation['responses'][$status]['content']['application/problem+json']['schema']
+                        = array( '$ref' => '#/components/schemas/OperationProblem' ) + ( $codes ? array( 'description' => 'code: ' . implode( ', ', $codes ) . '.' ) : array() );
+                }
+                $document['paths'][$path][$method] = $operation;
+            }
+        }
+        return $document;
     }
 
     /**
