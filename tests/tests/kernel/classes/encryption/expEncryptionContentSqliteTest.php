@@ -23,6 +23,8 @@
  *          at once, up to SyncLimit; above it the audit says what to run); turning it off decrypts them
  *  EC-11 - A value encrypted in the browser to the site's key pair is accepted by the validation when it decrypts for its
  *          context, refused for another context; it is stored as it came
+ *  EC-12 - A KMS/HSM ([KeySettings] KmsProvider): the secret store keeps only the wrapped secret part; a new request
+ *          unwraps it through the provider
  *  EC-10 - rotateSiteKey(): a new active site key, the old one retired, every value encrypted again with the new key
  *
  * @copyright Copyright (C) 1998 - 2026 Exponential Foundation and 7x; All rights reserved.
@@ -425,6 +427,32 @@ class expEncryptionContentSqliteTest extends PHPUnit\Framework\TestCase
         $this->assertSame( $sealed, $this->row( $id )['data_text'], 'stored as it came' );
         $this->newRequest();
         $this->assertSame( 'typed in the browser', eZContentObjectAttribute::fetch( $id, 1 )->attribute( 'data_text' ) );
+    }
+
+    /** EC-12 */
+    public function testKmsWrapsSecretParts()
+    {
+        $cat = expEncryptionProcess::onPath( 'cat' );
+        if ( $cat === '' )
+            $this->markTestSkipped( 'cat is not installed' );
+        // a stand-in service: "wrapping" hands the base64 back as it is
+        expEncryptionKmsCommandProvider::$commandsForTest = array( 'wrap' => array( $cat ), 'unwrap' => array( $cat ) );
+        expEncryptionKeyStore::setKms( new expEncryptionKmsCommandProvider() );
+        try
+        {
+            $key = expEncryption::instance()->generateKey( 'sodium', 'secret', array( 'label' => 'kms' ) );
+            $stored = $this->db->arrayQuery( "SELECT name FROM exp_secret WHERE name = 'encryption.key." . $key->id . "'" );
+            $this->assertCount( 1, $stored );
+            $this->assertStringStartsWith( 'kms:command:', expSecrets::get( 'encryption.key.' . $key->id ) );
+            $this->newRequest();
+            expSecrets::reset();
+            $this->assertSame( 32, strlen( (string)expEncryption::instance()->keyStore()->get( $key->id )->secret() ) );
+        }
+        finally
+        {
+            expEncryptionKmsCommandProvider::$commandsForTest = null;
+            expEncryptionKeyStore::setKms( null );
+        }
     }
 }
 

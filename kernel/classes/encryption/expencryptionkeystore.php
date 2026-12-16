@@ -155,6 +155,8 @@ class expEncryptionKeyStore
         if ( $this->inMemory )
         {
             $this->keys[$key->id] = $key;
+            if ( $key->secret() !== null )
+                $this->escrow( $key, (string)$key->secret() );
             return true;
         }
         if ( !$this->installed() )
@@ -164,9 +166,13 @@ class expEncryptionKeyStore
         {
             $name = self::SECRET_PREFIX . $key->id;
             $description = 'expEncryption ' . $key->driver . ' ' . $key->kind . ' key ' . $key->id . ( $key->label !== '' ? ' (' . $key->label . ')' : '' );
-            if ( !expSecrets::set( $name, base64_encode( $secret ), self::SECRET_SCOPE, $description ) )
+            // with a KMS/HSM ([KeySettings] KmsProvider) only its wrapped form is kept
+            $kms = self::kms();
+            $stored = $kms !== null ? 'kms:' . $kms->name() . ':' . $kms->wrap( $secret, $key->id ) : base64_encode( $secret );
+            if ( !expSecrets::set( $name, $stored, self::SECRET_SCOPE, $description ) )
                 return false;
             $key->secretName = $name;
+            $this->escrow( $key, $secret );
         }
         $db = eZDB::instance();
         $db->begin();
@@ -224,6 +230,118 @@ class expEncryptionKeyStore
     }
 
     /**
+     * A stored secret part: base64, or "kms:<provider>:<wrapped>" unwrapped by the KMS/HSM.
+     *
+     * @param string|null $value
+     * @param string $keyID
+     * @return string|null
+     */
+    public static function readSecret( $value, $keyID )
+    {
+        if ( $value === null )
+            return null;
+        if ( strncmp( $value, 'kms:', 4 ) === 0 )
+        {
+            $parts = explode( ':', $value, 3 );
+            $kms = self::kms();
+            if ( count( $parts ) !== 3 || $kms === null || $kms->name() !== $parts[1] )
+                return null;
+            return $kms->unwrap( $parts[2], $keyID );
+        }
+        $decoded = base64_decode( $value, true );
+        return $decoded === false ? null : $decoded;
+    }
+
+    /** @var expEncryptionKmsProvider|false|null the provider of this process (false: none) */
+    protected static $kms = null;
+
+    /**
+     * The KMS/HSM of encryption.ini [KeySettings] KmsProvider (a class implementing expEncryptionKmsProvider), or null.
+     *
+     * @return expEncryptionKmsProvider|null
+     */
+    public static function kms()
+    {
+        if ( self::$kms === null )
+        {
+            self::$kms = false;
+            $class = trim( (string)expEncryption::setting( 'KeySettings', 'KmsProvider', '' ) );
+            if ( $class !== '' && class_exists( $class ) )
+            {
+                $provider = new $class();
+                if ( $provider instanceof expEncryptionKmsProvider )
+                    self::$kms = $provider;
+            }
+        }
+        return self::$kms === false ? null : self::$kms;
+    }
+
+    /**
+     * Uses this provider (tests), or forgets it (null).
+     *
+     * @param expEncryptionKmsProvider|null $provider
+     */
+    public static function setKms( ?expEncryptionKmsProvider $provider = null )
+    {
+        self::$kms = $provider === null ? null : $provider;
+    }
+
+    /**
+     * Keeps a copy of a secret part sealed to the recovery key ([KeySettings] RecoveryKey: the id of a sodium key pair
+     * or public key whose secret part is kept offline), so the key can be recovered when the secret store key is lost.
+     * Off by default.
+     *
+     * @param expEncryptionKey $key
+     * @param string $secret
+     * @return bool whether a copy was made
+     */
+    public function escrow( expEncryptionKey $key, $secret )
+    {
+        $recoveryID = trim( (string)expEncryption::setting( 'KeySettings', 'RecoveryKey', '' ) );
+        if ( $recoveryID === '' || $recoveryID === $key->id || !function_exists( 'sodium_crypto_box_seal' ) )
+            return false;
+        $recovery = $this->get( $recoveryID );
+        if ( $recovery === null || $recovery->driver !== 'sodium' || strlen( $recovery->publicKey ) !== SODIUM_CRYPTO_BOX_PUBLICKEYBYTES )
+            return false;
+        $sealed = base64_encode( sodium_crypto_box_seal( 'expEncryption escrow|' . $key->id . '|' . $secret, $recovery->publicKey ) );
+        if ( $this->inMemory )
+        {
+            $this->escrowed[$key->id] = $sealed;
+            return true;
+        }
+        $ok = expSecrets::set( 'encryption.escrow.' . $key->id, $sealed, self::SECRET_SCOPE, 'expEncryption recovery copy of ' . $key->id . ' (sealed to ' . $recoveryID . ')' );
+        if ( $ok )
+            expEncryptionAudit::record( 'key.escrow', array( 'key' => $key->id, 'details' => array( 'recovery' => $recoveryID ) ) );
+        return $ok;
+    }
+
+    /** @var array key id => sealed copy, of a store in memory */
+    protected $escrowed = array();
+
+    /**
+     * Recovers the secret part of a key from its escrow copy with the recovery key pair, and keeps it again.
+     *
+     * @param string $keyID
+     * @param string $recoveryKeyPair the 64 bytes of the recovery key pair (secret . public)
+     * @return bool
+     */
+    public function recover( $keyID, $recoveryKeyPair )
+    {
+        $key = $this->get( $keyID );
+        $sealed = $this->inMemory ? ( $this->escrowed[$keyID] ?? null ) : expSecrets::get( 'encryption.escrow.' . $keyID );
+        if ( $key === null || $sealed === null || strlen( (string)$recoveryKeyPair ) !== SODIUM_CRYPTO_BOX_KEYPAIRBYTES )
+            return false;
+        $opened = @sodium_crypto_box_seal_open( (string)base64_decode( $sealed ), (string)$recoveryKeyPair );
+        $prefix = 'expEncryption escrow|' . $keyID . '|';
+        if ( !is_string( $opened ) || strncmp( $opened, $prefix, strlen( $prefix ) ) !== 0 )
+            return false;
+        $key->setSecret( substr( $opened, strlen( $prefix ) ) );
+        $ok = $this->inMemory ? true : $this->add( $key );
+        expEncryptionAudit::record( 'key.recover', array( 'result' => $ok ? 'ok' : 'failed', 'key' => $keyID ) );
+        return $ok;
+    }
+
+    /**
      * The keyring directory of the drivers that keep files (GnuPG), absolute, outside the web root.
      *
      * @return string
@@ -254,11 +372,7 @@ class expEncryptionKeyStore
         if ( $key->secretName !== '' )
         {
             $key->setSecretLoader( function ( expEncryptionKey $key ) {
-                $value = expSecrets::get( $key->secretName );
-                if ( $value === null )
-                    return null;
-                $decoded = base64_decode( $value, true );
-                return $decoded === false ? null : $decoded;
+                return self::readSecret( expSecrets::get( $key->secretName ), $key->id );
             } );
         }
         return $key;

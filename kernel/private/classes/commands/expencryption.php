@@ -8,6 +8,7 @@
  * @alias exp:encryption:keys:import
  * @alias exp:encryption:keys:export
  * @alias exp:encryption:keys:rotate
+ * @alias exp:encryption:keys:recover
  * @alias exp:encryption:encrypt
  * @alias exp:encryption:decrypt
  * @alias exp:encryption:reencrypt
@@ -24,7 +25,7 @@ namespace Exponential\Command\Kernel
 
 class Expencryption extends \Exponential\Runnable\Command
 {
-    const ACTIONS = array( 'status', 'selftest', 'keys:list', 'keys:generate', 'keys:import', 'keys:export', 'keys:rotate', 'encrypt', 'decrypt', 'reencrypt' );
+    const ACTIONS = array( 'status', 'selftest', 'keys:list', 'keys:generate', 'keys:import', 'keys:export', 'keys:rotate', 'keys:recover', 'encrypt', 'decrypt', 'reencrypt' );
 
     const SCRIPT = array( 'use-session' => false, 'use-modules' => true, 'use-extensions' => true );
 
@@ -43,6 +44,7 @@ class Expencryption extends \Exponential\Runnable\Command
                              "./console exp:encryption:keys:import --driver=openpgp --owner=user:<id> < key.asc    a public key of somebody\n" .
                              "./console exp:encryption:keys:export --key=<id>                     the public part of a key on stdout\n" .
                              "./console exp:encryption:keys:rotate [--kind=secret]               a new site key; the old one retired; values re-encrypted\n" .
+                             "./console exp:encryption:keys:recover --key=<id> < recovery-key     a key's secret part back from its escrow copy\n" .
                              "./console exp:encryption:encrypt [--context=...] [--key=<id>] < plain.txt     the envelope on stdout\n" .
                              "./console exp:encryption:decrypt [--context=...] < envelope.txt               the plain text on stdout\n" .
                              "./console exp:encryption:reencrypt --class-attribute=<id> [--apply]          encrypt (or, after Encrypt\n" .
@@ -84,6 +86,8 @@ class Expencryption extends \Exponential\Runnable\Command
                     return $this->keysExport( $options );
                 case 'keys:rotate':
                     return $this->keysRotate( $options );
+                case 'keys:recover':
+                    return $this->keysRecover( $options );
                 case 'encrypt':
                     return $this->encrypt( $options );
                 case 'decrypt':
@@ -243,6 +247,23 @@ class Expencryption extends \Exponential\Runnable\Command
                 $this->output( "  class attribute $id: {$scheduled['report']['changed']} values encrypted again" );
         }
         $this->output( 'Back up the secret store key with the database.' );
+        $this->shutdown( 0 );
+        return 0;
+    }
+
+    protected function keysRecover( array $options )
+    {
+        if ( empty( $options['key'] ) )
+            $this->fail( '--key=<id> is needed; the recovery key pair (base64url, 64 bytes) comes on stdin', 2 );
+        $pair = \expEncryptionEnvelope::base64UrlDecode( trim( (string)stream_get_contents( STDIN ) ) );
+        $ok = $pair !== null && \expEncryption::instance()->keyStore()->recover( (string)$options['key'], $pair );
+        if ( $pair !== null && function_exists( 'sodium_memzero' ) )
+            sodium_memzero( $pair );
+        if ( !$ok )
+            $this->fail( 'Not recovered: no escrow copy of that key, or another recovery key', 1 );
+        if ( $this->format === 'json' )
+            return $this->json( array( 'mode' => 'recover', 'key' => (string)$options['key'] ), 0 );
+        $this->output( 'The secret part of ' . $options['key'] . ' is back in the secret store.' );
         $this->shutdown( 0 );
         return 0;
     }
