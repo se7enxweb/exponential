@@ -668,6 +668,14 @@
         <source>OK stores the class and updates its objects; Apply stores it and keeps the form open; Cancel throws away the changes and goes back to the page you came from.</source>
         <translation>OK dey save di class and update im objects; Apply dey save am and keep di form open; Cancel dey throw di changes away and carry you go back to di page wey you come from.</translation>
     </message>
+    <message>
+        <source>Removing fields changes the API contract.</source>
+        <translation>To comot fields go change di API contract.</translation>
+    </message>
+    <message>
+        <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
+        <translation>When you press OK, dis fields go comot from di class. Clients of di content API and GraphQL go still keep dem as old fields wey dey read null until di next release, then dem go don comot finish:</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>
@@ -62427,6 +62435,22 @@ You go need change di class of di node wit di swap functionality.</translation>
     <message>
         <source>The key "%name" is revoked. Requests with it are refused from now on.</source>
         <translation>Di key "%name" don revoke. Dem go refuse requests wey get am from now.</translation>
+    </message>
+    <message>
+        <source>Content classes</source>
+        <translation>Content classes</translation>
+    </message>
+    <message>
+        <source>Sections</source>
+        <translation>Sections</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every class you may read. Chosen: only these, in every API and in the contract the key reads.</source>
+        <translation>If you no choose any one: di key go reach every class wey you fit read. If you choose: na only dis ones, for every API and for di contract wey di key dey read.</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every section you may read. Chosen: only content in these sections.</source>
+        <translation>If you no choose any one: di key go reach every section wey you fit read. If you choose: na only content wey dey dis sections.</translation>
     </message>
 </context>
 <context>

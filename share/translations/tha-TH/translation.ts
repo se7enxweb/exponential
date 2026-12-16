@@ -668,6 +668,14 @@
         <source>OK stores the class and updates its objects; Apply stores it and keeps the form open; Cancel throws away the changes and goes back to the page you came from.</source>
         <translation>"ตกลง" จะบันทึกคลาสและอัปเดตออบเจ็กต์ของคลาส "ใช้" จะบันทึกและเปิดฟอร์มไว้ "ยกเลิก" จะทิ้งการเปลี่ยนแปลงและกลับไปยังหน้าที่คุณมา.</translation>
     </message>
+    <message>
+        <source>Removing fields changes the API contract.</source>
+        <translation>การลบฟิลด์จะเปลี่ยนสัญญา API.</translation>
+    </message>
+    <message>
+        <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
+        <translation>เมื่อคุณกด ตกลง ฟิลด์เหล่านี้จะออกจากคลาส. ไคลเอนต์ของ API เนื้อหาและ GraphQL จะเก็บฟิลด์เหล่านี้ไว้เป็นฟิลด์ที่เลิกใช้แล้วซึ่งอ่านค่าเป็น null จนถึงรุ่นถัดไป จากนั้นจะถูกลบออก:</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>
@@ -62419,6 +62427,22 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>The key "%name" is revoked. Requests with it are refused from now on.</source>
         <translation>เพิกถอนคีย์ "%name" แล้ว. คำขอที่ใช้คีย์นี้จะถูกปฏิเสธนับจากนี้.</translation>
+    </message>
+    <message>
+        <source>Content classes</source>
+        <translation>คลาสเนื้อหา</translation>
+    </message>
+    <message>
+        <source>Sections</source>
+        <translation>ส่วน</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every class you may read. Chosen: only these, in every API and in the contract the key reads.</source>
+        <translation>ไม่ได้เลือก: คีย์เข้าถึงทุกคลาสที่คุณอ่านได้. เลือกแล้ว: เฉพาะรายการเหล่านี้ ในทุก API และในสัญญาที่คีย์อ่าน.</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every section you may read. Chosen: only content in these sections.</source>
+        <translation>ไม่ได้เลือก: คีย์เข้าถึงทุกส่วนที่คุณอ่านได้. เลือกแล้ว: เฉพาะเนื้อหาในส่วนเหล่านี้.</translation>
     </message>
 </context>
 <context>

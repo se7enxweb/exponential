@@ -666,6 +666,14 @@
         <source>OK stores the class and updates its objects; Apply stores it and keeps the form open; Cancel throws away the changes and goes back to the page you came from.</source>
         <translation>«እሺ» ክፍሉን ያስቀምጣል እንዲሁም ነገሮቹን ያዘምናል፤ «ተግብር» ያስቀምጣል ቅጹንም ክፍት ያደርገዋል፤ «ሰርዝ» ለውጦቹን ጥሎ ወደመጡበት ገጽ ይመልሳል።</translation>
     </message>
+    <message>
+        <source>Removing fields changes the API contract.</source>
+        <translation>መስኮችን ማስወገድ የAPI ውሉን ይቀይራል።</translation>
+    </message>
+    <message>
+        <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
+        <translation>እሺ ሲጫኑ እነዚህ መስኮች ከክፍሉ ይወጣሉ። የይዘት API እና የGraphQL ደንበኞች እስከሚቀጥለው ልቀት ድረስ null የሚያነቡ ጊዜ ያለፈባቸው መስኮች አድርገው ያቆዩዋቸዋል፣ ከዚያ ይጠፋሉ:</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>
@@ -62398,6 +62406,22 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>The key "%name" is revoked. Requests with it are refused from now on.</source>
         <translation>ቁልፉ «%name» ተሽሯል። ከአሁን በኋላ በዚህ ቁልፍ የሚመጡ ጥያቄዎች ውድቅ ይደረጋሉ።</translation>
+    </message>
+    <message>
+        <source>Content classes</source>
+        <translation>የይዘት ክፍሎች</translation>
+    </message>
+    <message>
+        <source>Sections</source>
+        <translation>ክፍሎች</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every class you may read. Chosen: only these, in every API and in the contract the key reads.</source>
+        <translation>ምንም ካልተመረጠ: ቁልፉ ሊያነቡት የሚችሉትን እያንዳንዱን የይዘት ክፍል ይደርሳል። ከተመረጠ: እነዚህ ብቻ፣ በእያንዳንዱ API እና ቁልፉ በሚያነበው ውል ውስጥ።</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every section you may read. Chosen: only content in these sections.</source>
+        <translation>ምንም ካልተመረጠ: ቁልፉ ሊያነቡት የሚችሉትን እያንዳንዱን ክፍል ይደርሳል። ከተመረጠ: በእነዚህ ክፍሎች ውስጥ ያለ ይዘት ብቻ።</translation>
     </message>
 </context>
 <context>

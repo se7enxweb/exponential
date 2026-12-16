@@ -666,6 +666,14 @@
         <source>OK stores the class and updates its objects; Apply stores it and keeps the form open; Cancel throws away the changes and goes back to the page you came from.</source>
         <translation>D&apos;acord desa la classe i n&apos;actualitza els objectes; Aplica la desa i deixa el formulari obert; Cancel·la descarta els canvis i torna a la pàgina d&apos;on véns.</translation>
     </message>
+    <message>
+        <source>Removing fields changes the API contract.</source>
+        <translation>Treure camps canvia el contracte de l&apos;API.</translation>
+    </message>
+    <message>
+        <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
+        <translation>Quan premis D&apos;acord, aquests camps sortiran de la classe. Els clients de l&apos;API de contingut i de GraphQL els mantenen com a camps obsolets que llegeixen null fins a la propera versió; després desapareixen:</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>
@@ -62358,6 +62366,22 @@ Hauràs de canviar la classe del node amb la funció d&apos;intercanvi.</transla
     <message>
         <source>The key "%name" is revoked. Requests with it are refused from now on.</source>
         <translation>La clau «%name» s&apos;ha revocat. A partir d&apos;ara es rebutgen les sol·licituds que la facin servir.</translation>
+    </message>
+    <message>
+        <source>Content classes</source>
+        <translation>Classes de contingut</translation>
+    </message>
+    <message>
+        <source>Sections</source>
+        <translation>Seccions</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every class you may read. Chosen: only these, in every API and in the contract the key reads.</source>
+        <translation>Sense cap selecció: la clau arriba a totes les classes que pots llegir. Amb selecció: només aquestes, a totes les API i al contracte que llegeix la clau.</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every section you may read. Chosen: only content in these sections.</source>
+        <translation>Sense cap selecció: la clau arriba a totes les seccions que pots llegir. Amb selecció: només el contingut d&apos;aquestes seccions.</translation>
     </message>
 </context>
 <context>

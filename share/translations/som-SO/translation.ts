@@ -666,6 +666,14 @@
         <source>OK stores the class and updates its objects; Apply stores it and keeps the form open; Cancel throws away the changes and goes back to the page you came from.</source>
         <translation>Haye waxay kaydisaa fasalka oo cusboonaysiisaa shayadkiisa; Dabaq waxay kaydisaa oo foomka furan ka dhigtaa; Jooji waxay tirtirtaa isbeddellada oo kuu celisaa bogga aad ka timid.</translation>
     </message>
+    <message>
+        <source>Removing fields changes the API contract.</source>
+        <translation>Ka saarista goobaha waxay beddeshaa heshiiska API.</translation>
+    </message>
+    <message>
+        <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
+        <translation>Markaad riixdo Haye, goobahan waxay ka baxayaan fasalka. Macaamiisha API-ga nuxurka iyo GraphQL waxay u haynayaan sidii goobo duugoobay oo akhriya null ilaa sii daynta xigta, kadibna way baaba&apos;aan:</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>
@@ -62398,6 +62406,22 @@ Waxaad u baahan doontaa inaad beddesho fasalka Node-ka adigoo isticmaalaya shaqa
     <message>
         <source>The key "%name" is revoked. Requests with it are refused from now on.</source>
         <translation>Furaha “%name” waa laga noqday. Codsiyada isaga ah hadda ka dib waa la diidi doonaa.</translation>
+    </message>
+    <message>
+        <source>Content classes</source>
+        <translation>Fasalada nuxurka</translation>
+    </message>
+    <message>
+        <source>Sections</source>
+        <translation>Qaybaha</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every class you may read. Chosen: only these, in every API and in the contract the key reads.</source>
+        <translation>Midna lama dooran: furuhu wuxuu gaaraa fasal kasta oo aad akhrin karto. La doortay: kuwan oo keliya, API kasta iyo heshiiska furuhu akhriyo.</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every section you may read. Chosen: only content in these sections.</source>
+        <translation>Midna lama dooran: furuhu wuxuu gaaraa qayb kasta oo aad akhrin karto. La doortay: nuxurka qaybahan oo keliya.</translation>
     </message>
 </context>
 <context>

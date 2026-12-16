@@ -668,6 +668,14 @@
         <source>OK stores the class and updates its objects; Apply stores it and keeps the form open; Cancel throws away the changes and goes back to the page you came from.</source>
         <translation>OK oñongatu klase ha ombohekopyahu imba'ekuéra; «Emoĩ» oñongatu ha oheja formulario ijurujápe; «Heja» omombo ñemoambue ha ojevy kuatiarogue reju haguégui.</translation>
     </message>
+    <message>
+        <source>Removing fields changes the API contract.</source>
+        <translation>Kora ñemboguete omoambue API ñe&apos;ẽme&apos;ẽ.</translation>
+    </message>
+    <message>
+        <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
+        <translation>Eikutúvo OK, ko&apos;ã kora osẽ klase-gui. Tetepy API ha GraphQL puruhára oñongatu chupekuéra kora ymaguaréicha omoñe&apos;ẽva null peve ñemosarambi oúvape, upéi okañy:</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>
@@ -62407,6 +62415,22 @@ Remoambuevaerã nódo klase swap tembiapo rupive.</translation>
     <message>
         <source>The key "%name" is revoked. Requests with it are refused from now on.</source>
         <translation>Clave "%name" oñembogue. Jerure hendive ojembotove ko'ag̃a guive.</translation>
+    </message>
+    <message>
+        <source>Content classes</source>
+        <translation>Tetepy klase</translation>
+    </message>
+    <message>
+        <source>Sections</source>
+        <translation>Pehẽkuéra</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every class you may read. Chosen: only these, in every API and in the contract the key reads.</source>
+        <translation>Mba&apos;eve ndojeporavói: clave ohupyty opa klase ikatúva relee. Ojeporavóramo: ko&apos;ãva añoite, opa API-pe ha ñe&apos;ẽme&apos;ẽme clave omoñe&apos;ẽva.</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every section you may read. Chosen: only content in these sections.</source>
+        <translation>Mba&apos;eve ndojeporavói: clave ohupyty opa pehẽ ikatúva relee. Ojeporavóramo: tetepy oĩva ko&apos;ã pehẽme añoite.</translation>
     </message>
 </context>
 <context>

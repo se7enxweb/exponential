@@ -668,6 +668,14 @@
         <source>OK stores the class and updates its objects; Apply stores it and keeps the form open; Cancel throws away the changes and goes back to the page you came from.</source>
         <translation>"យល់ព្រម" រក្សាទុកថ្នាក់ ហើយធ្វើបច្ចុប្បន្នភាពវត្ថុរបស់វា។ "អនុវត្ត" រក្សាទុក ហើយទុកទម្រង់ឱ្យបើកដដែល។ "បោះបង់" បោះចោលការផ្លាស់ប្តូរ ហើយត្រឡប់ទៅទំព័រដែលអ្នកមកពី។</translation>
     </message>
+    <message>
+        <source>Removing fields changes the API contract.</source>
+        <translation>ការលុបវាលផ្លាស់ប្ដូរកិច្ចសន្យា API។</translation>
+    </message>
+    <message>
+        <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
+        <translation>នៅពេលអ្នកចុច យល់ព្រម វាលទាំងនេះនឹងចាកចេញពីថ្នាក់។ ម៉ាស៊ីនភ្ញៀវនៃ API មាតិកា និង GraphQL រក្សាវាទុកជាវាលលែងប្រើ ដែលអាន null រហូតដល់ការចេញផ្សាយបន្ទាប់ បន្ទាប់មកវានឹងបាត់៖</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>
@@ -62419,6 +62427,22 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>The key "%name" is revoked. Requests with it are refused from now on.</source>
         <translation>សោ "%name" ត្រូវបានដកហូត។ សំណើដែលមានសោនេះត្រូវបានបដិសេធចាប់ពីពេលនេះ។</translation>
+    </message>
+    <message>
+        <source>Content classes</source>
+        <translation>ថ្នាក់មាតិកា</translation>
+    </message>
+    <message>
+        <source>Sections</source>
+        <translation>ផ្នែក</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every class you may read. Chosen: only these, in every API and in the contract the key reads.</source>
+        <translation>មិនបានជ្រើសរើស៖ សោចូលដល់គ្រប់ថ្នាក់ដែលអ្នកអាចអាន។ បានជ្រើសរើស៖ តែថ្នាក់ទាំងនេះប៉ុណ្ណោះ នៅក្នុងគ្រប់ API និងនៅក្នុងកិច្ចសន្យាដែលសោអាន។</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every section you may read. Chosen: only content in these sections.</source>
+        <translation>មិនបានជ្រើសរើស៖ សោចូលដល់គ្រប់ផ្នែកដែលអ្នកអាចអាន។ បានជ្រើសរើស៖ តែមាតិកានៅក្នុងផ្នែកទាំងនេះប៉ុណ្ណោះ។</translation>
     </message>
 </context>
 <context>

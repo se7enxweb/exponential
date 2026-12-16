@@ -668,6 +668,14 @@
         <source>OK stores the class and updates its objects; Apply stores it and keeps the form open; Cancel throws away the changes and goes back to the page you came from.</source>
         <translation>«OK» nisqaqa t'aqata waqaychan hinaspa objetunkunata musuqchan; «Hunt'achiy» nisqaqa waqaychan hinaspa hunt'ana kichasqallata saqin; «Qhisachay» nisqaqa t'ikraykunata wikch'un hinaspa hamusqayki raphiman kutin.</translation>
     </message>
+    <message>
+        <source>Removing fields changes the API contract.</source>
+        <translation>Qillqanakunata hurquyqa API rimanakuyta tikran.</translation>
+    </message>
+    <message>
+        <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
+        <translation>OK ñitiptiyki, kay qillqanakuna t&apos;aqamanta lluqsinqa. Ukhun API-pa GraphQL-pa clientenkunaqa paykunata ñawpa qillqanakuna hina waqaychanqaku, null ñawinchaspa hamuq lluqsichiykama, chaymanta chinkanqa:</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>
@@ -62419,6 +62427,22 @@ Khipup t'aqanta t'ikrachiy rurayta llamk'achispa hukchanayki.</translation>
     <message>
         <source>The key "%name" is revoked. Requests with it are refused from now on.</source>
         <translation>"%name" kichanaqa qichusqam. Kunanmanta chaywan mañaykunaqa mana chaskisqa.</translation>
+    </message>
+    <message>
+        <source>Content classes</source>
+        <translation>Ukhun t&apos;aqakuna</translation>
+    </message>
+    <message>
+        <source>Sections</source>
+        <translation>Rakikuna</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every class you may read. Chosen: only these, in every API and in the contract the key reads.</source>
+        <translation>Mana imapas akllasqa: kichanaqa ñawinchayta atisqayki llapan t&apos;aqakunaman chayan. Akllasqa: kaykunallaman, sapa API-pi, kichana ñawinchasqan rimanakuypipas.</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every section you may read. Chosen: only content in these sections.</source>
+        <translation>Mana imapas akllasqa: kichanaqa ñawinchayta atisqayki llapan rakikunaman chayan. Akllasqa: kay rakikunapi ukhullan.</translation>
     </message>
 </context>
 <context>

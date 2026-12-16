@@ -739,6 +739,14 @@
         <source>Use this field to configure how the name of the objects are generated. Type in the identifiers of the attributes that should be used. The identifiers must be enclosed in angle brackets. Text outside angle brackets will be included as is.</source>
         <translation type="obsolete">Usar este campo para configurar cómo se generarán los nombres de los objetos. Escribir los identificadores de los atributos que se deben usar. Los identificadores deben estar englobados con paréntesis angulares &quot;&lt;&gt;&quot;. El texto que esté fuera de los paréntesis angulares será incluido tal cual. </translation>
     </message>
+    <message>
+        <source>Removing fields changes the API contract.</source>
+        <translation>Quitar campos cambia el contrato de la API.</translation>
+    </message>
+    <message>
+        <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
+        <translation>Cuando presiones Aceptar, estos campos saldrán de la clase. Los clientes de la API de contenido y de GraphQL los conservan como campos obsoletos que devuelven null hasta la próxima versión; después desaparecen:</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>
@@ -66103,6 +66111,22 @@ Tendrás que cambiar la clase del nudo con la función de intercambio.</translat
     <message>
         <source>The key "%name" is revoked. Requests with it are refused from now on.</source>
         <translation>La clave &quot;%name&quot; está revocada. Las solicitudes con ella se rechazan a partir de ahora.</translation>
+    </message>
+    <message>
+        <source>Content classes</source>
+        <translation>Clases de contenido</translation>
+    </message>
+    <message>
+        <source>Sections</source>
+        <translation>Secciones</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every class you may read. Chosen: only these, in every API and in the contract the key reads.</source>
+        <translation>Sin selección: la clave llega a todas las clases que puedes leer. Con selección: solo estas, en todas las API y en el contrato que lee la clave.</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every section you may read. Chosen: only content in these sections.</source>
+        <translation>Sin selección: la clave llega a todas las secciones que puedes leer. Con selección: solo el contenido de estas secciones.</translation>
     </message>
 </context>
 <context>

@@ -668,6 +668,14 @@
         <source>OK stores the class and updates its objects; Apply stores it and keeps the form open; Cancel throws away the changes and goes back to the page you came from.</source>
         <translation>OK menyimpan kelas dan mengemas kini objeknya; Guna menyimpannya dan memastikan borang kekal terbuka; Batal membuang perubahan dan kembali ke halaman sebelumnya.</translation>
     </message>
+    <message>
+        <source>Removing fields changes the API contract.</source>
+        <translation>Mengalih keluar medan mengubah kontrak API.</translation>
+    </message>
+    <message>
+        <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
+        <translation>Apabila anda menekan OK, medan ini keluar daripada kelas. Klien API kandungan dan GraphQL mengekalkannya sebagai medan lapuk yang membaca null sehingga keluaran seterusnya, kemudian ia hilang:</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>
@@ -62419,6 +62427,22 @@ Anda perlu menukar kelas nod tersebut dengan menggunakan fungsi tukar ganti.</tr
     <message>
         <source>The key "%name" is revoked. Requests with it are refused from now on.</source>
         <translation>Kunci "%name" telah dibatalkan. Permintaan dengannya ditolak mulai sekarang.</translation>
+    </message>
+    <message>
+        <source>Content classes</source>
+        <translation>Kelas kandungan</translation>
+    </message>
+    <message>
+        <source>Sections</source>
+        <translation>Seksyen</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every class you may read. Chosen: only these, in every API and in the contract the key reads.</source>
+        <translation>Tiada yang dipilih: kunci mencapai setiap kelas yang boleh anda baca. Dipilih: hanya yang ini, dalam setiap API dan dalam kontrak yang dibaca oleh kunci.</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every section you may read. Chosen: only content in these sections.</source>
+        <translation>Tiada yang dipilih: kunci mencapai setiap seksyen yang boleh anda baca. Dipilih: hanya kandungan dalam seksyen ini.</translation>
     </message>
 </context>
 <context>

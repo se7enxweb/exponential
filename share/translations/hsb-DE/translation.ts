@@ -668,6 +668,14 @@
         <source>OK stores the class and updates its objects; Apply stores it and keeps the form open; Cancel throws away the changes and goes back to the page you came from.</source>
         <translation>„W porjadku“ składuje klasu a aktualizuje jeje objekty; „Nałožić“ ju składuje a wostaja formular wotewrjeny; „Přetorhnyć“ zaćisnje změny a wjedźe wróćo na stronu, z kotrejež sće přišli.</translation>
     </message>
+    <message>
+        <source>Removing fields changes the API contract.</source>
+        <translation>Wotstronjenje polow změni kontrakt API.</translation>
+    </message>
+    <message>
+        <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
+        <translation>Hdyž W porjadku stłóčiće, tute pola klasu wopušća. Klienća wobsahoweho API a GraphQL je jako zestarjene pola wobchowaja, kotrež hač do přichodneho wudaća null čitaja, potom su preč:</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>
@@ -62419,6 +62427,22 @@ Musyće klasu suka z funkciju wuměny změnić.</translation>
     <message>
         <source>The key "%name" is revoked. Requests with it are refused from now on.</source>
         <translation>Kluč „%name“ je wotwołany. Požadanja z nim so wot nětko wotpokazuja.</translation>
+    </message>
+    <message>
+        <source>Content classes</source>
+        <translation>Klasy wobsaha</translation>
+    </message>
+    <message>
+        <source>Sections</source>
+        <translation>Wotrězki</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every class you may read. Chosen: only these, in every API and in the contract the key reads.</source>
+        <translation>Ničo wubrane: kluč docpěje kóždu klasu, kotruž směće čitać. Wubrane: jenož tute, w kóždym API a w kontrakće, kotryž kluč čita.</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every section you may read. Chosen: only content in these sections.</source>
+        <translation>Ničo wubrane: kluč docpěje kóždy wotrězk, kotryž směće čitać. Wubrane: jenož wobsah w tutych wotrězkach.</translation>
     </message>
 </context>
 <context>

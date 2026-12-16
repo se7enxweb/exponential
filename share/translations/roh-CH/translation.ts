@@ -668,6 +668,14 @@
         <source>OK stores the class and updates its objects; Apply stores it and keeps the form open; Cancel throws away the changes and goes back to the page you came from.</source>
         <translation>OK memorisescha la classa ed actualisescha ses objects; Applitgar la memorisescha e laschia avert il formular; Interrumper refusa las midadas e turna a la pagina da la quala Vus vegnis.</translation>
     </message>
+    <message>
+        <source>Removing fields changes the API contract.</source>
+        <translation>Allontanar champs mida il cuntract da l&apos;API.</translation>
+    </message>
+    <message>
+        <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
+        <translation>Cura che Vus smatgais OK, bandunan quests champs la classa. Ils clients da l&apos;API da cuntegn e da GraphQL als mantegnan sco champs surannads che legian null fin a la proxima versiun, lura svaneschan els:</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>
@@ -62419,6 +62427,22 @@ Vus stuais midar la classa dal nod cun la funcziun da barat.</translation>
     <message>
         <source>The key "%name" is revoked. Requests with it are refused from now on.</source>
         <translation>La clav "%name" è revocada. Dumondas cun ella vegnan refusadas a partir da ussa.</translation>
+    </message>
+    <message>
+        <source>Content classes</source>
+        <translation>Classas da cuntegn</translation>
+    </message>
+    <message>
+        <source>Sections</source>
+        <translation>Secziuns</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every class you may read. Chosen: only these, in every API and in the contract the key reads.</source>
+        <translation>Nagin tschernì: la clav cuntanscha tut las classas che Vus dastgais leger. Tschernì: mo questas, en mintga API ed en il cuntract che la clav legia.</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every section you may read. Chosen: only content in these sections.</source>
+        <translation>Nagin tschernì: la clav cuntanscha tut las secziuns che Vus dastgais leger. Tschernì: mo il cuntegn en questas secziuns.</translation>
     </message>
 </context>
 <context>

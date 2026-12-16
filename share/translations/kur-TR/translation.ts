@@ -666,6 +666,14 @@
         <source>OK stores the class and updates its objects; Apply stores it and keeps the form open; Cancel throws away the changes and goes back to the page you came from.</source>
         <translation>&quot;Temam&quot; çînê tomar dike û heyberên wê nû dike; &quot;Sepandin&quot; wê tomar dike û formê vekirî dihêle; &quot;Betal&quot; guhertinan davêje û vedigere rûpela ku hûn jê hatin.</translation>
     </message>
+    <message>
+        <source>Removing fields changes the API contract.</source>
+        <translation>Rakirina qadan peymana API diguherîne.</translation>
+    </message>
+    <message>
+        <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
+        <translation>Gava hûn Temam bitikînin, ev qad ji çînê derdikevin. Xerîdarên API-ya naverokê û GraphQL wan heta weşana din wekî qadên kevnbûyî yên ku null dixwînin diparêzin, paşê ew winda dibin:</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>
@@ -62398,6 +62406,22 @@ Divê hûn çîna girêkê bi fonksiyona guhertina çînê (swap) biguherînin.<
     <message>
         <source>The key "%name" is revoked. Requests with it are refused from now on.</source>
         <translation>Mifteya &quot;%name&quot; hate vekişandin. Daxwazên bi wê ji niha ve têne redkirin.</translation>
+    </message>
+    <message>
+        <source>Content classes</source>
+        <translation>Çînên naverokê</translation>
+    </message>
+    <message>
+        <source>Sections</source>
+        <translation>Beş</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every class you may read. Chosen: only these, in every API and in the contract the key reads.</source>
+        <translation>Heke tiştek neyê hilbijartin: mift digihîje hemû çînên ku hûn dikarin bixwînin. Heke were hilbijartin: tenê ev, di her API-yê de û di peymana ku mift dixwîne de.</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every section you may read. Chosen: only content in these sections.</source>
+        <translation>Heke tiştek neyê hilbijartin: mift digihîje hemû beşên ku hûn dikarin bixwînin. Heke were hilbijartin: tenê naveroka di van beşan de.</translation>
     </message>
 </context>
 <context>

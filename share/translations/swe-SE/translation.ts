@@ -632,6 +632,14 @@
         <source>OK stores the class and updates its objects; Apply stores it and keeps the form open; Cancel throws away the changes and goes back to the page you came from.</source>
         <translation>OK sparar klassen och uppdaterar dess objekt; Tillämpa sparar den och håller formuläret öppet; Avbryt kastar ändringarna och går tillbaka till sidan du kom från.</translation>
     </message>
+    <message>
+        <source>Removing fields changes the API contract.</source>
+        <translation>Att ta bort fält ändrar API-kontraktet.</translation>
+    </message>
+    <message>
+        <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
+        <translation>När du trycker på OK lämnar dessa fält klassen. Klienter till innehålls-API:et och GraphQL behåller dem som föråldrade fält som returnerar null fram till nästa version, sedan försvinner de:</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>
@@ -63696,6 +63704,22 @@ Du måste ändra nodens klass med hjälp av bytesfunktionen.</translation>
     <message>
         <source>The key "%name" is revoked. Requests with it are refused from now on.</source>
         <translation>Nyckeln &quot;%name&quot; är återkallad. Förfrågningar med den vägras från och med nu.</translation>
+    </message>
+    <message>
+        <source>Content classes</source>
+        <translation>Innehållsklasser</translation>
+    </message>
+    <message>
+        <source>Sections</source>
+        <translation>Sektioner</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every class you may read. Chosen: only these, in every API and in the contract the key reads.</source>
+        <translation>Inget valt: nyckeln når alla klasser du får läsa. Valt: endast dessa, i alla API:er och i kontraktet som nyckeln läser.</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every section you may read. Chosen: only content in these sections.</source>
+        <translation>Inget valt: nyckeln når alla sektioner du får läsa. Valt: endast innehåll i dessa sektioner.</translation>
     </message>
 </context>
 <context>

@@ -666,6 +666,14 @@
         <source>OK stores the class and updates its objects; Apply stores it and keeps the form open; Cancel throws away the changes and goes back to the page you came from.</source>
         <translation>Ọ dị mma na-echekwa klasị a ma melite ihe ya; Tinye na-echekwa ya ma hapụ fọm ahụ ka ọ meghere; Kagbuo na-atụfu mgbanwe ndị a ma laghachi na ibe i si bịa.</translation>
     </message>
+    <message>
+        <source>Removing fields changes the API contract.</source>
+        <translation>Iwepụ ubi na-agbanwe nkwekọrịta API.</translation>
+    </message>
+    <message>
+        <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
+        <translation>Mgbe ị pịrị Ọ dị mma, ubi ndị a na-apụ na klasị ahụ. Ndị ahịa API ọdịnaya na GraphQL na-edobe ha dị ka ubi ochie na-agụ null ruo ntọhapụ ọzọ, mgbe ahụ ha na-apụ n&apos;anya:</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>
@@ -62398,6 +62406,22 @@ Ichọrọ ịgbanwe klasị nke nọdụ ahụ site n&apos;iji ọrụ mgbanwe.
     <message>
         <source>The key "%name" is revoked. Requests with it are refused from now on.</source>
         <translation>E kagbuola igodo “%name”. A ga-ajụ arịrịọ ndị were ya site ugbu a gawa.</translation>
+    </message>
+    <message>
+        <source>Content classes</source>
+        <translation>Klaasị ọdịnaya</translation>
+    </message>
+    <message>
+        <source>Sections</source>
+        <translation>Ngalaba</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every class you may read. Chosen: only these, in every API and in the contract the key reads.</source>
+        <translation>Ọ dịghị ihe a họrọ: igodo ahụ na-eru klasị ọ bụla ị nwere ike ịgụ. A họrọ: naanị ndị a, n&apos;API ọ bụla na n&apos;nkwekọrịta igodo ahụ na-agụ.</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every section you may read. Chosen: only content in these sections.</source>
+        <translation>Ọ dịghị ihe a họrọ: igodo ahụ na-eru ngalaba ọ bụla ị nwere ike ịgụ. A họrọ: naanị ọdịnaya dị na ngalaba ndị a.</translation>
     </message>
 </context>
 <context>

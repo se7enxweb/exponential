@@ -666,6 +666,14 @@
         <source>OK stores the class and updates its objects; Apply stores it and keeps the form open; Cancel throws away the changes and goes back to the page you came from.</source>
         <translation>«سمه ده» کلاس خوندي کوي او د هغه څیزونه تازه کوي؛ «پلي کول» هغه خوندي کوي او فورمه پرانیستې ساتي؛ «لغوه کول» بدلونونه لرې غورځوي او بېرته هغه پاڼه پرانیزي چې له هغې راغلي یاست.</translation>
     </message>
+    <message>
+        <source>Removing fields changes the API contract.</source>
+        <translation>د ساحو لرې کول د API تړون بدلوي.</translation>
+    </message>
+    <message>
+        <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
+        <translation>کله چې تاسو سمه ده کېکاږئ، دا ساحې له کلاس څخه وځي. د منځپانګې API او GraphQL کلاینټونه یې تر راتلونکې خپرونې پورې د زړو ساحو په توګه ساتي چې null لولي، بیا ورکېږي:</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>
@@ -62398,6 +62406,22 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>The key "%name" is revoked. Requests with it are refused from now on.</source>
         <translation>کیلي &quot;%name&quot; لغوه شوه. له اوس وروسته د هغې سره غوښتنې ردېږي.</translation>
+    </message>
+    <message>
+        <source>Content classes</source>
+        <translation>د منځپانګې کلاسونه</translation>
+    </message>
+    <message>
+        <source>Sections</source>
+        <translation>برخې</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every class you may read. Chosen: only these, in every API and in the contract the key reads.</source>
+        <translation>هېڅ نه دی ټاکل شوی: کیلي ټولو هغو کلاسونو ته رسېږي چې تاسو یې لوستلی شئ. ټاکل شوي: یوازې دا، په هر API کې او په هغه تړون کې چې کیلي یې لولي.</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every section you may read. Chosen: only content in these sections.</source>
+        <translation>هېڅ نه دی ټاکل شوی: کیلي ټولو هغو برخو ته رسېږي چې تاسو یې لوستلی شئ. ټاکل شوي: یوازې په دې برخو کې منځپانګه.</translation>
     </message>
 </context>
 <context>

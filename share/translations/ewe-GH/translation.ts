@@ -668,6 +668,14 @@
         <source>OK stores the class and updates its objects; Apply stores it and keeps the form open; Cancel throws away the changes and goes back to the page you came from.</source>
         <translation>OK dzraa hatsotso la ɖo eye wowɔa eƒe nuwo yeye; «Zãe» dzraa ɖo eye wògbea agbalẽvi la ʋuʋu; «Ɖe asi le eŋu» tsɔa tɔtrɔwo ƒua gbe eye wòtrɔa yia axa si me nèto va.</translation>
     </message>
+    <message>
+        <source>Removing fields changes the API contract.</source>
+        <translation>Nuŋɔŋlɔteƒewo ɖeɖeɖa trɔa API ƒe nubabla la.</translation>
+    </message>
+    <message>
+        <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
+        <translation>Ne èzi OK dzi la, nuŋɔŋlɔteƒe siawo adzo le hatsotso la me. Emenu ƒe API kple GraphQL zãlawo alé wo ɖe asi abe nuŋɔŋlɔteƒe xoxo siwo xlẽa null va se ɖe ɖeɖe si kplɔe ɖo dzi, emegbe woabu:</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>
@@ -62419,6 +62427,22 @@ Ele be nàtrɔ kadodoƒe la ƒe hatsotso to trɔtrɔ dɔwɔnu zãzã me.</transl
     <message>
         <source>The key "%name" is revoked. Requests with it are refused from now on.</source>
         <translation>Woɖe safui "%name" ɖa. Wogbea biabia siwo me wo le tso azɔ.</translation>
+    </message>
+    <message>
+        <source>Content classes</source>
+        <translation>Emenu ƒe hatsotsowo</translation>
+    </message>
+    <message>
+        <source>Sections</source>
+        <translation>Akpawo</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every class you may read. Chosen: only these, in every API and in the contract the key reads.</source>
+        <translation>Ne mètia aɖeke o la, safui la ɖoa hatsotso ɖe sia ɖe si mɔ le asiwò be nàxlẽ la gbɔ. Ne ètia aɖewo la, esiawo ko, le API ɖe sia ɖe me kple le nubabla si safui la xlẽna me.</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every section you may read. Chosen: only content in these sections.</source>
+        <translation>Ne mètia aɖeke o la, safui la ɖoa akpa ɖe sia ɖe si mɔ le asiwò be nàxlẽ la gbɔ. Ne ètia aɖewo la, emenu siwo le akpa siawo me ko.</translation>
     </message>
 </context>
 <context>

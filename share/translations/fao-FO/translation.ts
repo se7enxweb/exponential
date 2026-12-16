@@ -668,6 +668,14 @@
         <source>OK stores the class and updates its objects; Apply stores it and keeps the form open; Cancel throws away the changes and goes back to the page you came from.</source>
         <translation>Í lagi goymir flokkin og dagførir lutirnar hjá honum; Nýta goymir hann og letur skjalið standa opið; Ógilda kastar broytingunum burtur og fer aftur til síðuna, tú komst frá.</translation>
     </message>
+    <message>
+        <source>Removing fields changes the API contract.</source>
+        <translation>At strika teigar broytir API-sáttmálan.</translation>
+    </message>
+    <message>
+        <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
+        <translation>Tá ið tú trýstir á Í lagi, fara hesir teigar úr flokkinum. Brúkarar av innihalds-API og GraphQL varðveita teir sum úreltar teigar, ið lesa null til næstu útgávu, síðani eru teir horvnir:</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>
@@ -62419,6 +62427,22 @@ Tú mást broyta flokkin hjá knútanum við býtisfunktiónini.</translation>
     <message>
         <source>The key "%name" is revoked. Requests with it are refused from now on.</source>
         <translation>Lykilin "%name" er afturkallaður. Umbønir við honum verða noktaðar frá nú av.</translation>
+    </message>
+    <message>
+        <source>Content classes</source>
+        <translation>Innihaldsflokkar</translation>
+    </message>
+    <message>
+        <source>Sections</source>
+        <translation>Deildir</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every class you may read. Chosen: only these, in every API and in the contract the key reads.</source>
+        <translation>Einki valt: lykilin røkkur hvønn flokk, tú hevur loyvi at lesa. Valt: bert hesir, í øllum API og í sáttmálanum, sum lykilin lesur.</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every section you may read. Chosen: only content in these sections.</source>
+        <translation>Einki valt: lykilin røkkur hvørja deild, tú hevur loyvi at lesa. Valt: bert innihald í hesum deildum.</translation>
     </message>
 </context>
 <context>

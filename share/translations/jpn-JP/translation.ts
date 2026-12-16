@@ -666,6 +666,14 @@
         <source>OK stores the class and updates its objects; Apply stores it and keeps the form open; Cancel throws away the changes and goes back to the page you came from.</source>
         <translation>「OK」はクラスを保存し、そのオブジェクトを更新します。「適用」はクラスを保存し、フォームを開いたままにします。「キャンセル」は変更を破棄し、元のページに戻ります。</translation>
     </message>
+    <message>
+        <source>Removing fields changes the API contract.</source>
+        <translation>フィールドを削除すると API コントラクトが変わります。</translation>
+    </message>
+    <message>
+        <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
+        <translation>OK を押すと、これらのフィールドはクラスから外れます。コンテンツ API と GraphQL のクライアントでは、次のリリースまで null を返す非推奨フィールドとして残り、その後削除されます：</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>
@@ -62358,6 +62366,22 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>The key "%name" is revoked. Requests with it are refused from now on.</source>
         <translation>キー「%name」は取り消されました。今後、このキーを使用するリクエストは拒否されます。</translation>
+    </message>
+    <message>
+        <source>Content classes</source>
+        <translation>コンテンツクラス</translation>
+    </message>
+    <message>
+        <source>Sections</source>
+        <translation>セクション</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every class you may read. Chosen: only these, in every API and in the contract the key reads.</source>
+        <translation>未選択：キーは閲覧権限のあるすべてのクラスに届きます。選択時：すべての API とキーが読み取るコントラクトで、選択したクラスのみが対象になります。</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every section you may read. Chosen: only content in these sections.</source>
+        <translation>未選択：キーは閲覧権限のあるすべてのセクションに届きます。選択時：選択したセクション内のコンテンツのみが対象になります。</translation>
     </message>
 </context>
 <context>

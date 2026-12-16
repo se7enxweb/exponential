@@ -668,6 +668,14 @@
         <source>OK stores the class and updates its objects; Apply stores it and keeps the form open; Cancel throws away the changes and goes back to the page you came from.</source>
         <translation>"OK" वर्ग के सहेजेला आ ओकरा ऑब्जेक्ट के अपडेट करेला; "लागू करीं" ओकरा के सहेजेला आ फ़ॉर्म खुलल रखेला; "रद्द करीं" बदलाव के छोड़ देला आ ओह पन्ना पर लवट जाला जहाँ से रउआ अइनी।</translation>
     </message>
+    <message>
+        <source>Removing fields changes the API contract.</source>
+        <translation>फ़ील्ड हटवला से API अनुबंध बदल जाला।</translation>
+    </message>
+    <message>
+        <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
+        <translation>जब रउआ ठीक बा दबाइब, ई फ़ील्ड वर्ग से निकल जइहें। सामग्री API आ GraphQL के क्लाइंट एह सभ के अगिला रिलीज ले null पढ़े वाला पुरान फ़ील्ड के रूप में रखेलें, ओकरा बाद ई खतम हो जालें:</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>
@@ -62427,6 +62435,22 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>The key "%name" is revoked. Requests with it are refused from now on.</source>
         <translation>कुंजी "%name" निरस्त कर दिहल गइल बा। एकरा साथे अनुरोध अब से नामंजूर कइल जालें।</translation>
+    </message>
+    <message>
+        <source>Content classes</source>
+        <translation>सामग्री वर्ग</translation>
+    </message>
+    <message>
+        <source>Sections</source>
+        <translation>खंड</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every class you may read. Chosen: only these, in every API and in the contract the key reads.</source>
+        <translation>कुछ ना चुनल: कुंजी हर ओह वर्ग तक पहुँचेले जवन रउआ पढ़ सकत बानी। चुनल: खाली इहे, हर API में आ ओह अनुबंध में जवन कुंजी पढ़ेले।</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every section you may read. Chosen: only content in these sections.</source>
+        <translation>कुछ ना चुनल: कुंजी हर ओह खंड तक पहुँचेले जवन रउआ पढ़ सकत बानी। चुनल: खाली एह खंड सभ के सामग्री।</translation>
     </message>
 </context>
 <context>

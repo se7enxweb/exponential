@@ -668,6 +668,14 @@
         <source>OK stores the class and updates its objects; Apply stores it and keeps the form open; Cancel throws away the changes and goes back to the page you came from.</source>
         <translation>«تأیید» کلاس را ذخیره و اشیای آن را به‌روزرسانی می‌کند؛ «اعمال» آن را ذخیره می‌کند و فرم را باز نگه می‌دارد؛ «لغو» تغییرات را دور می‌اندازد و به صفحه‌ای که از آن آمده بودید بازمی‌گردد.</translation>
     </message>
+    <message>
+        <source>Removing fields changes the API contract.</source>
+        <translation>حذف فیلدها قرارداد API را تغییر می‌دهد.</translation>
+    </message>
+    <message>
+        <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
+        <translation>وقتی تأیید را فشار دهید، این فیلدها از کلاس خارج می‌شوند. کلاینت‌های API محتوا و GraphQL آن‌ها را تا نسخهٔ بعدی به‌عنوان فیلدهای منسوخ که null برمی‌گردانند نگه می‌دارند و پس از آن حذف می‌شوند:</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>
@@ -62419,6 +62427,22 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>The key "%name" is revoked. Requests with it are refused from now on.</source>
         <translation>کلید «%name» ابطال شد. درخواست‌هایی که با آن فرستاده شوند از این پس رد می‌شوند.</translation>
+    </message>
+    <message>
+        <source>Content classes</source>
+        <translation>کلاس‌های محتوا</translation>
+    </message>
+    <message>
+        <source>Sections</source>
+        <translation>بخش‌ها</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every class you may read. Chosen: only these, in every API and in the contract the key reads.</source>
+        <translation>هیچ‌کدام انتخاب نشده: کلید به هر کلاسی که اجازهٔ خواندن آن را دارید دسترسی دارد. انتخاب‌شده: فقط همین‌ها، در هر API و در قراردادی که کلید می‌خواند.</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every section you may read. Chosen: only content in these sections.</source>
+        <translation>هیچ‌کدام انتخاب نشده: کلید به هر بخشی که اجازهٔ خواندن آن را دارید دسترسی دارد. انتخاب‌شده: فقط محتوای این بخش‌ها.</translation>
     </message>
 </context>
 <context>

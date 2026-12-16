@@ -668,6 +668,14 @@
         <source>OK stores the class and updates its objects; Apply stores it and keeps the form open; Cancel throws away the changes and goes back to the page you came from.</source>
         <translation>OK bɛ kilasi mara k'a objɛw kuraya; Waleya bɛ a mara k'a sɛbɛnfura yɛlɛ; Dabila bɛ yɛlɛmaliw fili k'i segin ɲɛ min na i bɔra yen.</translation>
     </message>
+    <message>
+        <source>Removing fields changes the API contract.</source>
+        <translation>Sɛbɛnyɔrɔw bɔli bɛ API bɛnkansɛbɛn yɛlɛma.</translation>
+    </message>
+    <message>
+        <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
+        <translation>N&apos;i ye OK digi, sɛbɛnyɔrɔ ninnu bɛ bɔ kilasi la. Kɔnɔkow API ni GraphQL baarakɛlaw bɛ u mara i ko sɛbɛnyɔrɔ kɔrɔw minnu bɛ null kalan fo bɔli nata, o kɔ u bɛ tunun:</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>
@@ -62419,6 +62427,22 @@ I ka kan ka nɔdi kilasi yɛlɛma ni falen baarakɛcogo ye.</translation>
     <message>
         <source>The key "%name" is revoked. Requests with it are refused from now on.</source>
         <translation>Kile «%name» bɔra baara la. Delili minnu b'a mina, u bɛ ban k'a ta sisan.</translation>
+    </message>
+    <message>
+        <source>Content classes</source>
+        <translation>Kɔnɔkow kilasiw</translation>
+    </message>
+    <message>
+        <source>Sections</source>
+        <translation>Sekisiyɔnw</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every class you may read. Chosen: only these, in every API and in the contract the key reads.</source>
+        <translation>Foyi ma sugandi: kile bɛ se kilasi bɛɛ ma i bɛ se ka min kalan. Sugandilen: olu dɔrɔn, API bɛɛ kɔnɔ ani bɛnkansɛbɛn min bɛ kalan kile fɛ.</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every section you may read. Chosen: only content in these sections.</source>
+        <translation>Foyi ma sugandi: kile bɛ se sekisiyɔn bɛɛ ma i bɛ se ka min kalan. Sugandilen: kɔnɔko minnu bɛ sekisiyɔn ninnu kɔnɔ, olu dɔrɔn.</translation>
     </message>
 </context>
 <context>

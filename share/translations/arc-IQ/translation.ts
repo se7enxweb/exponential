@@ -669,6 +669,14 @@
         <source>OK stores the class and updates its objects; Apply stores it and keeps the form open; Cancel throws away the changes and goes back to the page you came from.</source>
         <translation>„טבא” נטר לזנא ומחדת לצבותא דילה; „מפלחא” נטר לה ושבק לטופסא פתיחא; „בוטלא” שדא לשוחלפא ודער לפאתא דאתיתון מנה.</translation>
     </message>
+    <message>
+        <source>Removing fields changes the API contract.</source>
+        <translation>שקלא דחקלא משחלפא לקיימא ד API.</translation>
+    </message>
+    <message>
+        <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
+        <translation>כד דחקיתון טבא, הלין חקלא נפקין מן זנא. מקבלני API דמליותא ו GraphQL נטרין להון איך חקלא עתיקא דקרין null עדמא לשובקא דאתא, ובתרכן לא איתיהון:</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>
@@ -62428,6 +62436,22 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>The key "%name" is revoked. Requests with it are refused from now on.</source>
         <translation>קלידא „%name” אתבטל. בעותא עמה מתסלין מן השא.</translation>
+    </message>
+    <message>
+        <source>Content classes</source>
+        <translation>זניא דמליותא</translation>
+    </message>
+    <message>
+        <source>Sections</source>
+        <translation>פלגותא</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every class you may read. Chosen: only these, in every API and in the contract the key reads.</source>
+        <translation>כד לא גביתון מדעם: קלידא מטא לכל זנא דשליט לכון למקרא. כד גביתון: הלין בלחוד, בכל API ובקיימא דקלידא קרא.</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every section you may read. Chosen: only content in these sections.</source>
+        <translation>כד לא גביתון מדעם: קלידא מטא לכל פלגותא דשליט לכון למקרא. כד גביתון: מליותא דבהלין פלגותא בלחוד.</translation>
     </message>
 </context>
 <context>

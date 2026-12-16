@@ -668,6 +668,14 @@
         <source>OK stores the class and updates its objects; Apply stores it and keeps the form open; Cancel throws away the changes and goes back to the page you came from.</source>
         <translation>ओके वर्ग जतन करता आनी ताचे ऑब्जेक्ट अपडेट करता; लागू करात तो जतन करता आनी फॉर्म उकतो दवरता; रद्द करात बदल सोडून दिता आनी तुमी जे पानावयल्यान आयल्लें थंय परत व्हरता.</translation>
     </message>
+    <message>
+        <source>Removing fields changes the API contract.</source>
+        <translation>फील्ड काडून उडयल्यार API करार बदलता.</translation>
+    </message>
+    <message>
+        <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
+        <translation>तुमी ओके दाबतकच, हीं फील्डां वर्गांतल्यान भायर सरतात. आशय API आनी GraphQL चे क्लायंट तांकां फुडल्या रिलीज मेरेन null वाचपी कालबाह्य फील्डां म्हूण दवरतात, मागीर तीं ना जातात:</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>
@@ -62419,6 +62427,22 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>The key "%name" is revoked. Requests with it are refused from now on.</source>
         <translation>की “%name” रद्द केली. तिचेवरवीं येवपी विनंती आतां सावन न्हयकारतात.</translation>
+    </message>
+    <message>
+        <source>Content classes</source>
+        <translation>आशय वर्ग</translation>
+    </message>
+    <message>
+        <source>Sections</source>
+        <translation>विभाग</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every class you may read. Chosen: only these, in every API and in the contract the key reads.</source>
+        <translation>कांयच निवडूंक ना: तुमी वाचूंक शकतात त्या दर एका वर्गा मेरेन की पावता. निवडल्यार: फकत हे, दर एका API त आनी की वाचता त्या करारांत.</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every section you may read. Chosen: only content in these sections.</source>
+        <translation>कांयच निवडूंक ना: तुमी वाचूंक शकतात त्या दर एका विभागा मेरेन की पावता. निवडल्यार: फकत ह्या विभागांतलो आशय.</translation>
     </message>
 </context>
 <context>

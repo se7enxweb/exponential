@@ -668,6 +668,14 @@
         <source>OK stores the class and updates its objects; Apply stores it and keeps the form open; Cancel throws away the changes and goes back to the page you came from.</source>
         <translation>Mat eo a enroll ar c'hlasad hag a gemm e objedoù; Arloañ a enroll anezhi ha a zalc'h ar furmskrid digor; Nullañ a daol ar c'hemmoù kuit hag a zistro d'ar bajenn m'oc'h deuet drezi.</translation>
     </message>
+    <message>
+        <source>Removing fields changes the API contract.</source>
+        <translation>Dilemel maeziennoù a cheñch kevrat an API.</translation>
+    </message>
+    <message>
+        <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
+        <translation>Pa bouezot war Mat eo, ar maeziennoù-mañ a guitaio ar c&apos;hlasad. Kliantoù API an endalc&apos;had ha GraphQL a viro anezho evel maeziennoù dispredet a lenn null betek an embann da-heul, goude e vint aet kuit:</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>
@@ -62419,6 +62427,22 @@ Ret e vo deoc'h kemmañ klasad ar skoulm gant an arc'hwel eskemm.</translation>
     <message>
         <source>The key "%name" is revoked. Requests with it are refused from now on.</source>
         <translation>Dizoberet eo an alc'hwez "%name". Nac'het e vez ar rekedoù gantañ a-vremañ.</translation>
+    </message>
+    <message>
+        <source>Content classes</source>
+        <translation>Klasadoù endalc&apos;had</translation>
+    </message>
+    <message>
+        <source>Sections</source>
+        <translation>Rannoù</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every class you may read. Chosen: only these, in every API and in the contract the key reads.</source>
+        <translation>Netra dibabet: an alc&apos;hwez a dizh pep klasad a c&apos;hallit lenn. Dibabet: ar re-mañ hepken, e pep API hag er gevrat a lenn an alc&apos;hwez.</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every section you may read. Chosen: only content in these sections.</source>
+        <translation>Netra dibabet: an alc&apos;hwez a dizh pep rann a c&apos;hallit lenn. Dibabet: an endalc&apos;had er rannoù-mañ hepken.</translation>
     </message>
 </context>
 <context>

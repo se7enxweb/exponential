@@ -666,6 +666,14 @@
         <source>OK stores the class and updates its objects; Apply stores it and keeps the form open; Cancel throws away the changes and goes back to the page you came from.</source>
         <translation>ശരി ക്ലാസ് സംഭരിക്കുകയും അതിന്റെ ഒബ്ജക്റ്റുകൾ അപ്ഡേറ്റ് ചെയ്യുകയും ചെയ്യുന്നു; പ്രയോഗിക്കുക അത് സംഭരിച്ച് ഫോം തുറന്നുതന്നെ നിലനിർത്തുന്നു; റദ്ദാക്കുക മാറ്റങ്ങൾ ഉപേക്ഷിച്ച് നിങ്ങൾ വന്ന പേജിലേക്ക് തിരികെ പോകുന്നു.</translation>
     </message>
+    <message>
+        <source>Removing fields changes the API contract.</source>
+        <translation>ഫീൽഡുകൾ നീക്കം ചെയ്യുന്നത് API കരാർ മാറ്റുന്നു.</translation>
+    </message>
+    <message>
+        <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
+        <translation>നിങ്ങൾ ശരി അമർത്തുമ്പോൾ, ഈ ഫീൽഡുകൾ ക്ലാസിൽ നിന്ന് പുറത്താകും. ഉള്ളടക്ക API-യുടെയും GraphQL-ന്റെയും ക്ലയന്റുകൾ അടുത്ത റിലീസ് വരെ null നൽകുന്ന ഒഴിവാക്കിയ ഫീൽഡുകളായി ഇവ നിലനിർത്തുന്നു, തുടർന്ന് അവ ഇല്ലാതാകും:</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>
@@ -62398,6 +62406,22 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>The key "%name" is revoked. Requests with it are refused from now on.</source>
         <translation>“%name” എന്ന കീ അസാധുവാക്കി. ഇനി മുതൽ അതുപയോഗിച്ചുള്ള അഭ്യർത്ഥനകൾ നിരസിക്കപ്പെടും.</translation>
+    </message>
+    <message>
+        <source>Content classes</source>
+        <translation>ഉള്ളടക്ക ക്ലാസുകൾ</translation>
+    </message>
+    <message>
+        <source>Sections</source>
+        <translation>സെക്ഷനുകൾ</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every class you may read. Chosen: only these, in every API and in the contract the key reads.</source>
+        <translation>ഒന്നും തിരഞ്ഞെടുത്തില്ലെങ്കിൽ: നിങ്ങൾക്ക് വായിക്കാവുന്ന എല്ലാ ക്ലാസുകളിലേക്കും കീ എത്തുന്നു. തിരഞ്ഞെടുത്താൽ: ഇവ മാത്രം, എല്ലാ API-യിലും കീ വായിക്കുന്ന കരാറിലും.</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every section you may read. Chosen: only content in these sections.</source>
+        <translation>ഒന്നും തിരഞ്ഞെടുത്തില്ലെങ്കിൽ: നിങ്ങൾക്ക് വായിക്കാവുന്ന എല്ലാ സെക്ഷനുകളിലേക്കും കീ എത്തുന്നു. തിരഞ്ഞെടുത്താൽ: ഈ സെക്ഷനുകളിലെ ഉള്ളടക്കം മാത്രം.</translation>
     </message>
 </context>
 <context>

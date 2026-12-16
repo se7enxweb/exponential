@@ -668,6 +668,14 @@
         <source>OK stores the class and updates its objects; Apply stores it and keeps the form open; Cancel throws away the changes and goes back to the page you came from.</source>
         <translation>«Լավ»-ը պահպանում է դասը և թարմացնում դրա օբյեկտները. «Կիրառել»-ը պահպանում է այն և թողնում ձևը բաց. «Չեղարկել»-ը մերժում է փոփոխությունները և վերադարձնում Ձեզ նախորդ էջ։</translation>
     </message>
+    <message>
+        <source>Removing fields changes the API contract.</source>
+        <translation>Դաշտերի հեռացումը փոխում է API պայմանագիրը։</translation>
+    </message>
+    <message>
+        <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
+        <translation>Երբ սեղմում եք Լավ, այս դաշտերը դուրս են գալիս դասից։ Բովանդակության API-ի և GraphQL-ի հաճախորդները դրանք պահում են որպես հնացած դաշտեր, որոնք մինչև հաջորդ թողարկումը վերադարձնում են null, այնուհետև դրանք անհետանում են:</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>
@@ -62419,6 +62427,22 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>The key "%name" is revoked. Requests with it are refused from now on.</source>
         <translation>«%name» բանալին չեղարկված է։ Դրանով հարցումները այսուհետ մերժվում են։</translation>
+    </message>
+    <message>
+        <source>Content classes</source>
+        <translation>Բովանդակության դասեր</translation>
+    </message>
+    <message>
+        <source>Sections</source>
+        <translation>Բաժիններ</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every class you may read. Chosen: only these, in every API and in the contract the key reads.</source>
+        <translation>Ոչինչ ընտրված չէ՝ բանալին հասնում է յուրաքանչյուր դասի, որը կարող եք կարդալ։ Ընտրված է՝ միայն սրանք, յուրաքանչյուր API-ում և այն պայմանագրում, որը կարդում է բանալին։</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every section you may read. Chosen: only content in these sections.</source>
+        <translation>Ոչինչ ընտրված չէ՝ բանալին հասնում է յուրաքանչյուր բաժնի, որը կարող եք կարդալ։ Ընտրված է՝ միայն այս բաժիններում գտնվող բովանդակությունը։</translation>
     </message>
 </context>
 <context>

@@ -668,6 +668,14 @@
         <source>OK stores the class and updates its objects; Apply stores it and keeps the form open; Cancel throws away the changes and goes back to the page you came from.</source>
         <translation>OK vurke luohká ja ođasmahttá dan objeavttaid; Geavahit vurke dan ja doalvu skovi rabas; Gaskkalduhttit hilgu rievdadusaid ja máhcá siidui gos bohtet.</translation>
     </message>
+    <message>
+        <source>Removing fields changes the API contract.</source>
+        <translation>Gieddiid sihkkun rievdada API-šiehtadusa.</translation>
+    </message>
+    <message>
+        <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
+        <translation>Go deaddilat OK, dát gieddit váldojuvvojit eret luohkás. Sisdoallo-API ja GraphQL klieanttat doalahit daid boaresmuvvan gieddin mat lohket null boahtte almmuheapmái, ja dasto dat jávket:</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>
@@ -62419,6 +62427,22 @@ Don fertet rievdadit čuolmma luohká molsunfunkšuvnna bokte.</translation>
     <message>
         <source>The key "%name" is revoked. Requests with it are refused from now on.</source>
         <translation>Čoavddas "%name" lea gomihuvvon. Gohččumat dainna biehttaluvvojit dál rájes.</translation>
+    </message>
+    <message>
+        <source>Content classes</source>
+        <translation>Sisdoalloluohkkát</translation>
+    </message>
+    <message>
+        <source>Sections</source>
+        <translation>Oasit</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every class you may read. Chosen: only these, in every API and in the contract the key reads.</source>
+        <translation>Ii mihkkege válljejuvvon: čoavdi olaha buot luohkáid maid don sáhtát lohkat. Válljejuvvon: dušše dát, buot API:in ja šiehtadusas maid čoavdi lohká.</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every section you may read. Chosen: only content in these sections.</source>
+        <translation>Ii mihkkege válljejuvvon: čoavdi olaha buot oasiid maid don sáhtát lohkat. Válljejuvvon: dušše sisdoallu dáin oasiin.</translation>
     </message>
 </context>
 <context>

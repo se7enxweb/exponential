@@ -668,6 +668,14 @@
         <source>OK stores the class and updates its objects; Apply stores it and keeps the form open; Cancel throws away the changes and goes back to the page you came from.</source>
         <translation>«OK» нь ангийг хадгалж, түүний объектуудыг шинэчилнэ. «Хэрэгжүүлэх» нь хадгалаад маягтыг нээлттэй үлдээнэ. «Цуцлах» нь өөрчлөлтийг хаяад өмнөх хуудас руу буцаана.</translation>
     </message>
+    <message>
+        <source>Removing fields changes the API contract.</source>
+        <translation>Талбар хасах нь API гэрээг өөрчилнө.</translation>
+    </message>
+    <message>
+        <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
+        <translation>Та OK дарахад эдгээр талбар ангиас гарна. Агуулгын API болон GraphQL-ийн клиентүүд тэдгээрийг дараагийн хувилбар хүртэл null уншдаг хуучирсан талбар болгон хадгалж, дараа нь тэд алга болно:</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>
@@ -62419,6 +62427,22 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>The key "%name" is revoked. Requests with it are refused from now on.</source>
         <translation>«%name» түлхүүр цуцлагдлаа. Түүнтэй хүсэлтүүдээс одоо хойш татгалзана.</translation>
+    </message>
+    <message>
+        <source>Content classes</source>
+        <translation>Агуулгын ангиуд</translation>
+    </message>
+    <message>
+        <source>Sections</source>
+        <translation>Хэсгүүд</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every class you may read. Chosen: only these, in every API and in the contract the key reads.</source>
+        <translation>Юу ч сонгоогүй бол: түлхүүр таны унших эрхтэй бүх ангид хүрнэ. Сонгосон бол: зөвхөн эдгээрт, бүх API болон түлхүүрийн уншдаг гэрээнд.</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every section you may read. Chosen: only content in these sections.</source>
+        <translation>Юу ч сонгоогүй бол: түлхүүр таны унших эрхтэй бүх хэсэгт хүрнэ. Сонгосон бол: зөвхөн эдгээр хэсгийн агуулгад.</translation>
     </message>
 </context>
 <context>

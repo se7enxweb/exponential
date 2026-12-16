@@ -666,6 +666,14 @@
         <source>OK stores the class and updates its objects; Apply stores it and keeps the form open; Cancel throws away the changes and goes back to the page you came from.</source>
         <translation>To yana ajiye rukunin kuma yana sabunta abubuwansa; Aiwatar yana ajiye shi amma fom ɗin yana nan a buɗe; Soke yana yar da canje-canjen kuma yana komawa shafin da aka fito.</translation>
     </message>
+    <message>
+        <source>Removing fields changes the API contract.</source>
+        <translation>Cire filaye yana canza yarjejeniyar API.</translation>
+    </message>
+    <message>
+        <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
+        <translation>Idan ka danna To, waɗannan filaye za su bar rukunin. Masu amfani da API na abun ciki da GraphQL za su riƙe su a matsayin tsofaffin filaye masu karanta null har zuwa fitowa ta gaba, sannan za su ɓace:</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>
@@ -62398,6 +62406,22 @@ Za a buƙaci a canza rukunin kumburin ta amfani da aikin musanya.</translation>
     <message>
         <source>The key "%name" is revoked. Requests with it are refused from now on.</source>
         <translation>An soke maɓallin “%name”. Daga yanzu za a ƙi buƙatun da aka yi da shi.</translation>
+    </message>
+    <message>
+        <source>Content classes</source>
+        <translation>Azuzuwan abun ciki</translation>
+    </message>
+    <message>
+        <source>Sections</source>
+        <translation>Sassa</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every class you may read. Chosen: only these, in every API and in the contract the key reads.</source>
+        <translation>Babu zaɓi: maɓallin yana kaiwa kowane rukuni da kake da izinin karantawa. An zaɓa: waɗannan kawai, a kowane API da kuma a cikin yarjejeniyar da maɓallin ke karantawa.</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every section you may read. Chosen: only content in these sections.</source>
+        <translation>Babu zaɓi: maɓallin yana kaiwa kowane sashe da kake da izinin karantawa. An zaɓa: abun ciki a cikin waɗannan sassa kawai.</translation>
     </message>
 </context>
 <context>

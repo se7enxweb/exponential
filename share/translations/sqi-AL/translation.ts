@@ -666,6 +666,14 @@
         <source>OK stores the class and updates its objects; Apply stores it and keeps the form open; Cancel throws away the changes and goes back to the page you came from.</source>
         <translation>„OK“ e ruan klasën dhe përditëson objektet e saj; „Zbato“ e ruan atë dhe e mban formularin të hapur; „Anulo“ i hedh poshtë ndryshimet dhe kthehet te faqja nga erdhët.</translation>
     </message>
+    <message>
+        <source>Removing fields changes the API contract.</source>
+        <translation>Heqja e fushave ndryshon kontratën e API.</translation>
+    </message>
+    <message>
+        <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
+        <translation>Kur shtypni OK, këto fusha largohen nga klasa. Klientët e API të përmbajtjes dhe GraphQL i mbajnë si fusha të vjetruara që kthejnë null deri në versionin e ardhshëm, pastaj zhduken:</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>
@@ -62358,6 +62366,22 @@ Duhet ta ndryshoni klasën e nyjes duke përdorur funksionin e shkëmbimit.</tra
     <message>
         <source>The key "%name" is revoked. Requests with it are refused from now on.</source>
         <translation>Çelësi „%name“ u revokua. Kërkesat me të refuzohen që tani e tutje.</translation>
+    </message>
+    <message>
+        <source>Content classes</source>
+        <translation>Klasat e përmbajtjes</translation>
+    </message>
+    <message>
+        <source>Sections</source>
+        <translation>Seksionet</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every class you may read. Chosen: only these, in every API and in the contract the key reads.</source>
+        <translation>Asgjë e zgjedhur: çelësi arrin çdo klasë që ju lejohet të lexoni. E zgjedhur: vetëm këto, në çdo API dhe në kontratën që lexon çelësi.</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every section you may read. Chosen: only content in these sections.</source>
+        <translation>Asgjë e zgjedhur: çelësi arrin çdo seksion që ju lejohet të lexoni. E zgjedhur: vetëm përmbajtja në këto seksione.</translation>
     </message>
 </context>
 <context>

@@ -668,6 +668,14 @@
         <source>OK stores the class and updates its objects; Apply stores it and keeps the form open; Cancel throws away the changes and goes back to the page you came from.</source>
         <translation>Yoo sie kuo no na ɛsesa ne nneɛma; "De yɛ adwuma" sie no na ɛma foma no ka bue; "Gyae" to nsakraeɛ no gu na ɛsan kɔ krataafa a wofiri mu baeɛ no so.</translation>
     </message>
+    <message>
+        <source>Removing fields changes the API contract.</source>
+        <translation>Mmeaeɛ a woyi fi hɔ sesa API apam no.</translation>
+    </message>
+    <message>
+        <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
+        <translation>Sɛ wopia Yoo a, saa mmeaeɛ yi fi kuo no mu. Emu nsɛm API ne GraphQL adwumayɛfoɔ kora wɔn sɛ mmeaeɛ dedaw a ɛkenkan null kosi nsakraeɛ foforɔ a ɛdi hɔ no, afei wɔayera:</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>
@@ -62419,6 +62427,22 @@ Esɛ sɛ wosesa nkɔmmɔbea no kuo de swap dwumadie no di dwuma.</translation>
     <message>
         <source>The key "%name" is revoked. Requests with it are refused from now on.</source>
         <translation>Wɔayi safoa "%name". Wɔpo abisadeɛ a wɔde di dwuma firi seesei.</translation>
+    </message>
+    <message>
+        <source>Content classes</source>
+        <translation>Emu nsɛm kuo</translation>
+    </message>
+    <message>
+        <source>Sections</source>
+        <translation>Ɔfa ahodoɔ</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every class you may read. Chosen: only these, in every API and in the contract the key reads.</source>
+        <translation>Woamfa biara: safoa no du kuo biara a wotumi kenkan so. Wofa bi a: eyinom nko ara, wɔ API biara mu ne apam a safoa no kenkan no mu.</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every section you may read. Chosen: only content in these sections.</source>
+        <translation>Woamfa biara: safoa no du ɔfa biara a wotumi kenkan so. Wofa bi a: nsɛm a ɛwɔ saa ɔfa ahodoɔ yi mu nko ara.</translation>
     </message>
 </context>
 <context>

@@ -666,6 +666,14 @@
         <source>OK stores the class and updates its objects; Apply stores it and keeps the form open; Cancel throws away the changes and goes back to the page you came from.</source>
         <translation>„W pórěźe“ składujo klasu a aktualizěrujo jeje objekty; „Nałožyś“ ju składujo a wóstajijo formular wócynjony; „Pśetergnuś“ zachyśijo změny a wjeźo slědk na bok, wót kótaregož sćo pśišli.</translation>
     </message>
+    <message>
+        <source>Removing fields changes the API contract.</source>
+        <translation>Wótwónoźenje pólow změnijo kontrakt API.</translation>
+    </message>
+    <message>
+        <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
+        <translation>Gaž W pórěźe tłocyśo, wopušćiju toś te póla klasu. Klienty API wopśimjeśa a GraphQL je źarže ako zestarjone póla, kótarež cytaju null až do pśiduceje wersije, pótom su pryč:</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>
@@ -62358,6 +62366,22 @@ Musyśo klasu suka z funkciju wuměnjenja změniś.</translation>
     <message>
         <source>The key "%name" is revoked. Requests with it are refused from now on.</source>
         <translation>Kluc „%name“ jo wótwołany. Napšašowanja z nim se wót něnto wótpokažu.</translation>
+    </message>
+    <message>
+        <source>Content classes</source>
+        <translation>Klase wopśimjeśa</translation>
+    </message>
+    <message>
+        <source>Sections</source>
+        <translation>Wótrězki</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every class you may read. Chosen: only these, in every API and in the contract the key reads.</source>
+        <translation>Nic wubrane: kluc dojźo do kuždeje klase, kótaruž smějośo cytaś. Wubrane: jano toś te, we wšych API a w kontrakśe, kótaryž kluc cyta.</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every section you may read. Chosen: only content in these sections.</source>
+        <translation>Nic wubrane: kluc dojźo do kuždego wótrězka, kótaryž smějośo cytaś. Wubrane: jano wopśimjeśe w toś tych wótrězkach.</translation>
     </message>
 </context>
 <context>

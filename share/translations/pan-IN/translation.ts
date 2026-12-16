@@ -666,6 +666,14 @@
         <source>OK stores the class and updates its objects; Apply stores it and keeps the form open; Cancel throws away the changes and goes back to the page you came from.</source>
         <translation>ਠੀਕ ਹੈ ਕਲਾਸ ਨੂੰ ਸੰਭਾਲਦਾ ਹੈ ਅਤੇ ਇਸ ਦੇ ਆਬਜੈਕਟ ਅੱਪਡੇਟ ਕਰਦਾ ਹੈ; ਲਾਗੂ ਕਰੋ ਇਸ ਨੂੰ ਸੰਭਾਲਦਾ ਹੈ ਅਤੇ ਫਾਰਮ ਖੁੱਲ੍ਹਾ ਰੱਖਦਾ ਹੈ; ਰੱਦ ਕਰੋ ਤਬਦੀਲੀਆਂ ਨੂੰ ਛੱਡ ਦਿੰਦਾ ਹੈ ਅਤੇ ਤੁਹਾਨੂੰ ਉਸ ਸਫ਼ੇ ਉੱਤੇ ਵਾਪਸ ਲੈ ਜਾਂਦਾ ਹੈ ਜਿੱਥੋਂ ਤੁਸੀਂ ਆਏ ਸੀ।</translation>
     </message>
+    <message>
+        <source>Removing fields changes the API contract.</source>
+        <translation>ਖੇਤਰ ਹਟਾਉਣ ਨਾਲ API ਇਕਰਾਰਨਾਮਾ ਬਦਲ ਜਾਂਦਾ ਹੈ।</translation>
+    </message>
+    <message>
+        <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
+        <translation>ਜਦੋਂ ਤੁਸੀਂ ਠੀਕ ਹੈ ਦਬਾਉਂਦੇ ਹੋ, ਇਹ ਖੇਤਰ ਕਲਾਸ ਵਿੱਚੋਂ ਨਿਕਲ ਜਾਂਦੇ ਹਨ। ਸਮੱਗਰੀ API ਅਤੇ GraphQL ਦੇ ਕਲਾਇੰਟ ਇਹਨਾਂ ਨੂੰ ਅਗਲੀ ਰਿਲੀਜ਼ ਤੱਕ null ਪੜ੍ਹਨ ਵਾਲੇ ਪੁਰਾਣੇ ਖੇਤਰਾਂ ਵਜੋਂ ਰੱਖਦੇ ਹਨ, ਫਿਰ ਇਹ ਖ਼ਤਮ ਹੋ ਜਾਂਦੇ ਹਨ:</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>
@@ -62398,6 +62406,22 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>The key "%name" is revoked. Requests with it are refused from now on.</source>
         <translation>ਕੁੰਜੀ “%name” ਰੱਦ ਕਰ ਦਿੱਤੀ ਗਈ ਹੈ। ਹੁਣ ਤੋਂ ਇਸ ਨਾਲ ਆਉਣ ਵਾਲੀਆਂ ਬੇਨਤੀਆਂ ਰੱਦ ਕੀਤੀਆਂ ਜਾਣਗੀਆਂ।</translation>
+    </message>
+    <message>
+        <source>Content classes</source>
+        <translation>ਸਮੱਗਰੀ ਕਲਾਸਾਂ</translation>
+    </message>
+    <message>
+        <source>Sections</source>
+        <translation>ਸੈਕਸ਼ਨ</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every class you may read. Chosen: only these, in every API and in the contract the key reads.</source>
+        <translation>ਕੁਝ ਨਹੀਂ ਚੁਣਿਆ: ਕੁੰਜੀ ਉਹਨਾਂ ਸਾਰੀਆਂ ਕਲਾਸਾਂ ਤੱਕ ਪਹੁੰਚਦੀ ਹੈ ਜੋ ਤੁਸੀਂ ਪੜ੍ਹ ਸਕਦੇ ਹੋ। ਚੁਣਿਆ: ਸਿਰਫ਼ ਇਹੀ, ਹਰ API ਵਿੱਚ ਅਤੇ ਉਸ ਇਕਰਾਰਨਾਮੇ ਵਿੱਚ ਜੋ ਕੁੰਜੀ ਪੜ੍ਹਦੀ ਹੈ।</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every section you may read. Chosen: only content in these sections.</source>
+        <translation>ਕੁਝ ਨਹੀਂ ਚੁਣਿਆ: ਕੁੰਜੀ ਉਹਨਾਂ ਸਾਰੇ ਸੈਕਸ਼ਨਾਂ ਤੱਕ ਪਹੁੰਚਦੀ ਹੈ ਜੋ ਤੁਸੀਂ ਪੜ੍ਹ ਸਕਦੇ ਹੋ। ਚੁਣਿਆ: ਸਿਰਫ਼ ਇਹਨਾਂ ਸੈਕਸ਼ਨਾਂ ਦੀ ਸਮੱਗਰੀ।</translation>
     </message>
 </context>
 <context>

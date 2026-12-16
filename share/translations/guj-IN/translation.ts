@@ -666,6 +666,14 @@
         <source>OK stores the class and updates its objects; Apply stores it and keeps the form open; Cancel throws away the changes and goes back to the page you came from.</source>
         <translation>“ઠીક છે” ક્લાસ સાચવે છે અને તેના ઑબ્જેક્ટ અપડેટ કરે છે; “લાગુ કરો” તેને સાચવે છે અને ફૉર્મ ખુલ્લું રાખે છે; “રદ કરો” ફેરફારો રદ કરે છે અને આપ જે પૃષ્ઠ પરથી આવ્યા હતા ત્યાં પાછા લઈ જાય છે.</translation>
     </message>
+    <message>
+        <source>Removing fields changes the API contract.</source>
+        <translation>ફીલ્ડ દૂર કરવાથી API નો કરાર બદલાય છે.</translation>
+    </message>
+    <message>
+        <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
+        <translation>આપ ઠીક છે દબાવો ત્યારે આ ફીલ્ડ ક્લાસમાંથી નીકળી જાય છે. સામગ્રી API અને GraphQL ના ક્લાયન્ટ તેમને આગામી આવૃત્તિ સુધી null વાંચતા અપ્રચલિત ફીલ્ડ તરીકે રાખે છે, પછી તે દૂર થઈ જાય છે:</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>
@@ -62398,6 +62406,22 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>The key "%name" is revoked. Requests with it are refused from now on.</source>
         <translation>કી “%name” રદ કરવામાં આવી છે. હવેથી તેના સાથેની વિનંતીઓ નકારવામાં આવશે.</translation>
+    </message>
+    <message>
+        <source>Content classes</source>
+        <translation>સામગ્રી ક્લાસ</translation>
+    </message>
+    <message>
+        <source>Sections</source>
+        <translation>વિભાગો</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every class you may read. Chosen: only these, in every API and in the contract the key reads.</source>
+        <translation>કંઈ પસંદ ન કર્યું હોય: કી દરેક એવા ક્લાસ સુધી પહોંચે છે જે આપ વાંચી શકો છો. પસંદ કર્યું હોય: ફક્ત આ જ, દરેક API માં અને કી જે કરાર વાંચે છે તેમાં.</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every section you may read. Chosen: only content in these sections.</source>
+        <translation>કંઈ પસંદ ન કર્યું હોય: કી દરેક એવા વિભાગ સુધી પહોંચે છે જે આપ વાંચી શકો છો. પસંદ કર્યું હોય: ફક્ત આ વિભાગોમાંની સામગ્રી.</translation>
     </message>
 </context>
 <context>

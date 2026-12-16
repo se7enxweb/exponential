@@ -668,6 +668,14 @@
         <source>OK stores the class and updates its objects; Apply stores it and keeps the form open; Cancel throws away the changes and goes back to the page you came from.</source>
         <translation>Ka tiaki a “Āe” i te karaehe, ka whakahōu i ōna ahanoa; ka tiaki a “Whakahāngai” me te waiho i te puka kia tuwhera; ka whakarere a “Whakakore” i ngā panonitanga, ka hoki ki te whārangi i haere mai ai koe.</translation>
     </message>
+    <message>
+        <source>Removing fields changes the API contract.</source>
+        <translation>Mā te tango āpure ka huri te kirimana API.</translation>
+    </message>
+    <message>
+        <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
+        <translation>Ina pēhi koe i Āe, ka wehe ēnei āpure i te karaehe. Ka puritia e ngā kiritaki o te API ihirangi me GraphQL hei āpure kua whakakorehia, e pānui ana i te null tae noa ki te tukunga e whai ake nei, kātahi ka ngaro:</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>
@@ -62419,6 +62427,22 @@ Me whakarerekē koe i te karaehe o te pona mā te whakamahi i te āhei whakawhit
     <message>
         <source>The key "%name" is revoked. Requests with it are refused from now on.</source>
         <translation>Kua whakakorea te kī “%name”. Ka whakakāhoretia ngā tono me ia mai i tēnei wā.</translation>
+    </message>
+    <message>
+        <source>Content classes</source>
+        <translation>Ngā karaehe ihirangi</translation>
+    </message>
+    <message>
+        <source>Sections</source>
+        <translation>Ngā wāhanga</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every class you may read. Chosen: only these, in every API and in the contract the key reads.</source>
+        <translation>Kāore he mea i kōwhiria: ka tae te kī ki ngā karaehe katoa e āhei ana koe ki te pānui. I kōwhiria: ko ēnei anake, i ia API, i te kirimana hoki e pānuitia ana e te kī.</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every section you may read. Chosen: only content in these sections.</source>
+        <translation>Kāore he mea i kōwhiria: ka tae te kī ki ngā wāhanga katoa e āhei ana koe ki te pānui. I kōwhiria: ko te ihirangi anake i ēnei wāhanga.</translation>
     </message>
 </context>
 <context>

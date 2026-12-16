@@ -668,6 +668,14 @@
         <source>OK stores the class and updates its objects; Apply stores it and keeps the form open; Cancel throws away the changes and goes back to the page you came from.</source>
         <translation>D'acòrdi enregistra la classa e met a jorn sos objèctes ; Aplicar l'enregistra e daissa lo formulari dubert ; Anullar abandona los cambiaments e torna a la pagina d'origina.</translation>
     </message>
+    <message>
+        <source>Removing fields changes the API contract.</source>
+        <translation>Levar de camps modifica lo contracte de l&apos;API.</translation>
+    </message>
+    <message>
+        <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
+        <translation>Quand quichatz D&apos;acòrdi, aquestes camps quitan la classa. Los clients de l&apos;API de contengut e de GraphQL los gardan coma camps obsolets que legisson null fins a la version seguenta, puèi desapareisson:</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>
@@ -62419,6 +62427,22 @@ Vos caldrà cambiar la classa del nos amb la foncion d'escambi.</translation>
     <message>
         <source>The key "%name" is revoked. Requests with it are refused from now on.</source>
         <translation>La clau "%name" es revocada. Las requèstas que l'utilizan son refusadas d'ara endavant.</translation>
+    </message>
+    <message>
+        <source>Content classes</source>
+        <translation>Classas de contengut</translation>
+    </message>
+    <message>
+        <source>Sections</source>
+        <translation>Seccions</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every class you may read. Chosen: only these, in every API and in the contract the key reads.</source>
+        <translation>Pas cap de causida: la clau aténh totas las classas que podètz legir. Causidas: solament aquestas, dins cada API e dins lo contracte que la clau legís.</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every section you may read. Chosen: only content in these sections.</source>
+        <translation>Pas cap de causida: la clau aténh totas las seccions que podètz legir. Causidas: solament lo contengut d&apos;aquestas seccions.</translation>
     </message>
 </context>
 <context>

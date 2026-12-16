@@ -668,6 +668,14 @@
         <source>OK stores the class and updates its objects; Apply stores it and keeps the form open; Cancel throws away the changes and goes back to the page you came from.</source>
         <translation>«ⵡⴰⵅⵅⴰ» ⵜⵃⴹⵓ ⴰⵙⵎⵉⵍ ⴷ ⵜⵙⵎⴰⵢⵏⵓ ⵜⵉⵖⴰⵡⵙⵉⵡⵉⵏ ⵏⵏⵙ; «ⵙⵙⵎⵔⵙ» ⵜⵃⴹⵓ ⵜⵏⵜ ⴷ ⵜⵙⵙⴰⵊⵊ ⵜⴰⴼⵔⴽⵉⵜ ⵜⵔⵎⵙ; «ⵙⵔ» ⵜⵙⵙⴰⵊⵊ ⵜⵉⵏⵙⴼⵍⵉⵏ ⴷ ⵜⵓⵖⴰⵍ ⵖⵔ ⵜⵙⵏⴰ ⵏⵏⴰ ⵜⴽⵛⵎⴷ ⵙⵉⴳⵏⵜ.</translation>
     </message>
+    <message>
+        <source>Removing fields changes the API contract.</source>
+        <translation>ⴰⴽⴽⵙ ⵏ ⵉⵏⵙⴰⵏ ⵉⵙⵏⴼⴰⵍ ⴰⵎⴰⵙⵙⵓ ⵏ API.</translation>
+    </message>
+    <message>
+        <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
+        <translation>ⵎⵍⵎⵉ ⴰⵔ ⵜⵙⵙⵓⴷⴷ ⵡⴰⵅⵅⴰ, ⴰⴷ ⴼⴼⵖⵏ ⵉⵏⵙⴰⵏ ⴰ ⵙⴳ ⵓⵙⵎⵉⵍ. ⵉⵎⵙⵖⴰⵏ ⵏ API ⵏ ⵓⴳⴱⵓⵔ ⴷ GraphQL ⴰⴷ ⵜⵏ ⵃⴹⵓⵏ ⵣⵓⵏⴷ ⵉⵏⵙⴰⵏ ⵉⵇⴷⵉⵎⵏ ⵍⵍⵉ ⵉⵖⵔⴰⵏ null ⴰⵔ ⵜⴰⵙⵓⴼⵖⵜ ⴷ ⵉⴷⴷⴰⵏ, ⴷⴼⴼⵉⵔ ⴰⵙ ⴰⴷ ⵅⵙⵙⵉⵏ:</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>
@@ -62419,6 +62427,22 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>The key "%name" is revoked. Requests with it are refused from now on.</source>
         <translation>ⵜⴰⵙⴰⵔⵓⵜ "%name" ⵜⵜⵓⵙⵔ. ⵉⵙⵓⵜⵔⴰ ⵙⵙⵉⵏⵜ ⵜⵜⵓⵔⴼⴰⵏⵜ ⵙⴳ ⵜⴷⵖⵉ.</translation>
+    </message>
+    <message>
+        <source>Content classes</source>
+        <translation>ⵉⵙⵎⵉⵍⵏ ⵏ ⵓⴳⴱⵓⵔ</translation>
+    </message>
+    <message>
+        <source>Sections</source>
+        <translation>ⵜⵉⴳⵣⵎⵉⵡⵉⵏ</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every class you may read. Chosen: only these, in every API and in the contract the key reads.</source>
+        <translation>ⵓⵍⴰ ⵢⴰⵏ ⵓⵔ ⵉⵜⵜⵓⴼⵔⵏ: ⵜⴰⵙⴰⵔⵓⵜ ⵜⵍⴽⵎ ⴽⵓ ⴰⵙⵎⵉⵍ ⵜⵣⵎⵔⴷ ⴰⴷ ⵜ ⵜⵖⵔⴷ. ⵉⵜⵜⵓⴼⵔⵏ: ⵖⴰⵙ ⵡⵉⴷ, ⴳ ⴽⵓ API ⴷ ⴳ ⵓⵎⴰⵙⵙⵓ ⵏⵏⴰ ⵜⵖⵔⴰ ⵜⵙⴰⵔⵓⵜ.</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every section you may read. Chosen: only content in these sections.</source>
+        <translation>ⵓⵍⴰ ⵢⴰⵏ ⵓⵔ ⵉⵜⵜⵓⴼⵔⵏ: ⵜⴰⵙⴰⵔⵓⵜ ⵜⵍⴽⵎ ⴽⵓ ⵜⵉⴳⵣⵎⵉ ⵜⵣⵎⵔⴷ ⴰⴷ ⵜⵜ ⵜⵖⵔⴷ. ⵉⵜⵜⵓⴼⵔⵏ: ⵖⴰⵙ ⴰⴳⴱⵓⵔ ⵏ ⵜⵉⴳⵣⵎⵉⵡⵉⵏ ⴰ.</translation>
     </message>
 </context>
 <context>

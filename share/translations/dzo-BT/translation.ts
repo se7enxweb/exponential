@@ -668,6 +668,14 @@
         <source>OK stores the class and updates its objects; Apply stores it and keeps the form open; Cancel throws away the changes and goes back to the page you came from.</source>
         <translation>"འགྲིག" གིས་རིགས་སྲུང་བཞག་འབད་ཞིནམ་ལས་ དེ་གི་དངོས་པོ་ཚུ་ལུ་དུས་མཐུན་བཟོཝ་ཨིན། "ལག་ལེན་འཐབ།" གིས་སྲུང་བཞག་འབད་ཞིནམ་ལས་ཕྱོགས་རིས་ཁ་ཕྱེ་བཞག་ཨིན། "ཆ་མེད་གཏང་།" གིས་བསྒྱུར་བཅོས་ཚུ་བསྐྱུར་བཏང་ཞིནམ་ལས་ ཁྱོད་རང་འོང་མི་ཤོག་ལེབ་ལུ་ཕྱིར་ལོག་འགྱོཝ་ཨིན།</translation>
     </message>
+    <message>
+        <source>Removing fields changes the API contract.</source>
+        <translation>ས་སྒོ་ཚུ་བཏོན་པ་ཅིན་ API གན་རྒྱ་སོར་འགྱོཝ་ཨིན།</translation>
+    </message>
+    <message>
+        <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
+        <translation>འགྲིག ཨེབ་པ་ཅིན་ ས་སྒོ་འདི་ཚུ་རིགས་ནང་ལས་ཐོན་འགྱོཝ་ཨིན། ནང་དོན་ API དང་ GraphQL གི་མཁོ་མངགས་པ་ཚུ་གིས་ འདི་ཚུ་ འཐོན་རིམ་ཤུལ་མམ་ཚུན་ null ལྷག་མི་ རྙིངམ་ཐལ་བའི་ས་སྒོ་སྦེ་བཞག་འོང་། དེ་ལས་ མེདཔ་ཐལ་འོང་:</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>
@@ -62419,6 +62427,22 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>The key "%name" is revoked. Requests with it are refused from now on.</source>
         <translation>ལྡེ་མིག་ "%name" ཆ་མེད་གཏང་ཡི། དེ་དང་ཅིག་ཁར་ཞུ་བ་ཚུ་ད་ལས་ཕར་ངོས་ལེན་མི་འབད།</translation>
+    </message>
+    <message>
+        <source>Content classes</source>
+        <translation>ནང་དོན་རིགས་ཚུ།</translation>
+    </message>
+    <message>
+        <source>Sections</source>
+        <translation>སྡེ་ཚན་ཚུ།</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every class you may read. Chosen: only these, in every API and in the contract the key reads.</source>
+        <translation>གང་ཡང་མ་གདམ་པ་ཅིན: ལྡེ་མིག་འདི་ཁྱོད་ཀྱིས་ལྷག་ཚུགས་པའི་རིགས་ག་ར་ལུ་ལྷོད་ཚུགས། གདམ་པ་ཅིན: API ག་ར་དང་ ལྡེ་མིག་གིས་ལྷག་མི་གན་རྒྱ་ནང་ འདི་ཚུ་རྐྱངམ་ཅིག།</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every section you may read. Chosen: only content in these sections.</source>
+        <translation>གང་ཡང་མ་གདམ་པ་ཅིན: ལྡེ་མིག་འདི་ཁྱོད་ཀྱིས་ལྷག་ཚུགས་པའི་སྡེ་ཚན་ག་ར་ལུ་ལྷོད་ཚུགས། གདམ་པ་ཅིན: སྡེ་ཚན་འདི་ཚུ་ནང་གི་ནང་དོན་རྐྱངམ་ཅིག།</translation>
     </message>
 </context>
 <context>

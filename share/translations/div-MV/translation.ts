@@ -668,6 +668,14 @@
         <source>OK stores the class and updates its objects; Apply stores it and keeps the form open; Cancel throws away the changes and goes back to the page you came from.</source>
         <translation>"ރަނގަޅު" އިން ކްލާސް ރައްކާކޮށް އޭގެ އޮބްޖެކްޓްތައް އަޕްޑޭޓްކުރޭ؛ "ހިންގާ" އިން ރައްކާކޮށް ފޯމް ހުޅުވިގެން ބަހައްޓާ؛ "ކެންސަލްކުރޭ" އިން ބަދަލުތައް ދޫކޮށްލާ ކުރިން އެ ތިއްބެވި ޞަފްޙާއަށް ފަހަތަށް ގެންދަވާ.</translation>
     </message>
+    <message>
+        <source>Removing fields changes the API contract.</source>
+        <translation>ފީލްޑްތައް ނައްތާލުމުން API އެއްބަސްވުން ބަދަލުވޭ.</translation>
+    </message>
+    <message>
+        <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
+        <translation>ރަނގަޅު އަށް ފިއްތުމުން މި ފީލްޑްތައް ކްލާހުން ނިކުމެގެންދާނެ. ކޮންޓެންޓް API އާއި GraphQL ގެ ކްލައިންޓުތަކުން ދެން އަންނަ ރިލީސްއާ ހަމައަށް މިތައް null ކިޔާ ބާތިލުކުރެވިފައިވާ ފީލްޑްތަކެއްގެ ގޮތުގައި ބަހައްޓާނެ، އޭގެ ފަހުން އެތައް ނެތިގެންދާނެ:</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>
@@ -62419,6 +62427,22 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>The key "%name" is revoked. Requests with it are refused from now on.</source>
         <translation>ކީ "%name" ބާޠިލްކުރެވިފައި. އޭގެ ރިކުއެސްޓްތައް މިހާރުއިން ފެށިގެން ބަލައެއް ނުގަނެވޭނެ.</translation>
+    </message>
+    <message>
+        <source>Content classes</source>
+        <translation>ކޮންޓެންޓް ކްލާސްތައް</translation>
+    </message>
+    <message>
+        <source>Sections</source>
+        <translation>ސެކްޝަންތައް</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every class you may read. Chosen: only these, in every API and in the contract the key reads.</source>
+        <translation>އެއްވެސް އެއް ހޮވިފައި ނުވާނަމަ: ތިޔަފަރާތަށް ކިޔަން ހުއްދަ ހުރިހާ ކްލާހަކަށް ކީއިން ވަދެވޭނެ. ހޮވިފައިވާނަމަ: ހަމައެކަނި މިތައް، ހުރިހާ API އެއްގައި އަދި ކީއިން ކިޔާ އެއްބަސްވުމުގައި.</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every section you may read. Chosen: only content in these sections.</source>
+        <translation>އެއްވެސް އެއް ހޮވިފައި ނުވާނަމަ: ތިޔަފަރާތަށް ކިޔަން ހުއްދަ ހުރިހާ ސެކްޝަނަކަށް ކީއިން ވަދެވޭނެ. ހޮވިފައިވާނަމަ: ހަމައެކަނި މި ސެކްޝަންތަކުގައިވާ ކޮންޓެންޓް.</translation>
     </message>
 </context>
 <context>

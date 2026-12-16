@@ -668,6 +668,14 @@
         <source>OK stores the class and updates its objects; Apply stores it and keeps the form open; Cancel throws away the changes and goes back to the page you came from.</source>
         <translation>"ठीक छ" ले वर्ग सुरक्षित गर्छ र यसका वस्तुहरू अद्यावधिक गर्छ; "लागू गर्नुहोस्" ले यसलाई सुरक्षित गरी फारम खुला राख्छ; "रद्द गर्नुहोस्" ले परिवर्तनहरू त्याग्छ र तपाईं आउनुभएको पृष्ठमा फर्काउँछ।</translation>
     </message>
+    <message>
+        <source>Removing fields changes the API contract.</source>
+        <translation>फिल्डहरू हटाउँदा API सम्झौता परिवर्तन हुन्छ।</translation>
+    </message>
+    <message>
+        <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
+        <translation>तपाईंले ठीक छ थिच्नुभएपछि यी फिल्डहरू वर्गबाट हट्छन्। सामग्री API र GraphQL का क्लाइन्टहरूले तिनलाई अर्को रिलिजसम्म null पढ्ने अप्रचलित फिल्डका रूपमा राख्छन्, त्यसपछि ती हराउँछन्:</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>
@@ -62427,6 +62435,22 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>The key "%name" is revoked. Requests with it are refused from now on.</source>
         <translation>कुञ्जी "%name" खारेज गरियो। यसका साथका अनुरोधहरू अबदेखि अस्वीकार गरिन्छन्।</translation>
+    </message>
+    <message>
+        <source>Content classes</source>
+        <translation>सामग्री वर्गहरू</translation>
+    </message>
+    <message>
+        <source>Sections</source>
+        <translation>खण्डहरू</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every class you may read. Chosen: only these, in every API and in the contract the key reads.</source>
+        <translation>केही नछानिएमा: कुञ्जी तपाईंले पढ्न सक्ने सबै वर्गहरूसम्म पुग्छ। छानिएमा: यिनीहरूमा मात्र, हरेक API मा र कुञ्जीले पढ्ने सम्झौतामा।</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every section you may read. Chosen: only content in these sections.</source>
+        <translation>केही नछानिएमा: कुञ्जी तपाईंले पढ्न सक्ने सबै खण्डहरूसम्म पुग्छ। छानिएमा: यी खण्डहरूको सामग्रीमा मात्र।</translation>
     </message>
 </context>
 <context>

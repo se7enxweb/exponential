@@ -666,6 +666,14 @@
         <source>OK stores the class and updates its objects; Apply stores it and keeps the form open; Cancel throws away the changes and goes back to the page you came from.</source>
         <translation>Tamam sınıfı kaydeder ve nesnelerini günceller; Uygula sınıfı kaydeder ve formu açık tutar; İptal değişiklikleri atar ve geldiğiniz sayfaya geri döner.</translation>
     </message>
+    <message>
+        <source>Removing fields changes the API contract.</source>
+        <translation>Alanları kaldırmak API sözleşmesini değiştirir.</translation>
+    </message>
+    <message>
+        <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
+        <translation>Tamam düğmesine bastığınızda bu alanlar sınıftan çıkar. İçerik API&apos;si ve GraphQL istemcileri bunları bir sonraki sürüme kadar null döndüren kullanımdan kalkmış alanlar olarak tutar, ardından kaldırılırlar:</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>
@@ -62398,6 +62406,22 @@ Düğümün sınıfını değiştirme işlevini kullanarak değiştirmeniz gerek
     <message>
         <source>The key "%name" is revoked. Requests with it are refused from now on.</source>
         <translation>&quot;%name&quot; anahtarı iptal edildi. Bu anahtarla yapılan istekler bundan sonra reddedilir.</translation>
+    </message>
+    <message>
+        <source>Content classes</source>
+        <translation>İçerik sınıfları</translation>
+    </message>
+    <message>
+        <source>Sections</source>
+        <translation>Bölümler</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every class you may read. Chosen: only these, in every API and in the contract the key reads.</source>
+        <translation>Hiçbiri seçilmedi: anahtar, okuyabildiğiniz her sınıfa erişir. Seçildi: yalnızca bunlar, her API&apos;de ve anahtarın okuduğu sözleşmede.</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every section you may read. Chosen: only content in these sections.</source>
+        <translation>Hiçbiri seçilmedi: anahtar, okuyabildiğiniz her bölüme erişir. Seçildi: yalnızca bu bölümlerdeki içerik.</translation>
     </message>
 </context>
 <context>

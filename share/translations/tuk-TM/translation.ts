@@ -668,6 +668,14 @@
         <source>OK stores the class and updates its objects; Apply stores it and keeps the form open; Cancel throws away the changes and goes back to the page you came from.</source>
         <translation>«OK» klasy ýatda saklaýar we onuň obýektlerini täzeleýär; «Ulan» ony ýatda saklaýar we formany açyk goýýar; «Ýatyr» üýtgeşmeleri taşlaýar we gelen sahypaňyza gaýdýar.</translation>
     </message>
+    <message>
+        <source>Removing fields changes the API contract.</source>
+        <translation>Meýdanlary aýyrmak API şertnamasyny üýtgedýär.</translation>
+    </message>
+    <message>
+        <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
+        <translation>OK basanyňyzda bu meýdanlar klasdan aýrylýar. Mazmun API-siniň we GraphQL-iň müşderileri olary indiki wersiýa çenli null gaýtarýan könelişen meýdanlar hökmünde saklaýar, soňra olar ýok bolýar:</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>
@@ -62419,6 +62427,22 @@ Düwüniň klasyny çalyşmak funksiýasy bilen üýtgetmeli bolarsyňyz.</trans
     <message>
         <source>The key "%name" is revoked. Requests with it are refused from now on.</source>
         <translation>«%name» açary ýatyryldy. Onuň bilen edilýän haýyşlar indi ret edilýär.</translation>
+    </message>
+    <message>
+        <source>Content classes</source>
+        <translation>Mazmun klaslary</translation>
+    </message>
+    <message>
+        <source>Sections</source>
+        <translation>Bölümler</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every class you may read. Chosen: only these, in every API and in the contract the key reads.</source>
+        <translation>Hiç zat saýlanmadyk: açar siziň okap bilýän ähli klaslaryňyza ýetýär. Saýlanan: diňe şular, ähli API-lerde we açaryň okaýan şertnamasynda.</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every section you may read. Chosen: only content in these sections.</source>
+        <translation>Hiç zat saýlanmadyk: açar siziň okap bilýän ähli bölümleriňize ýetýär. Saýlanan: diňe şu bölümlerdäki mazmun.</translation>
     </message>
 </context>
 <context>

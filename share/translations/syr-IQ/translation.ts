@@ -668,6 +668,14 @@
         <source>OK stores the class and updates its objects; Apply stores it and keeps the form open; Cancel throws away the changes and goes back to the page you came from.</source>
         <translation>«ܛܒܐ» ܢܛܪ ܠܙܢܐ ܘܡܚܕܬ ܠܨܒ̈ܘܬܐ ܕܝܠܗ؛ «ܡܦܠܚܐ» ܢܛܪ ܠܗ ܘܫܒܩ ܠܛܘܦܣܐ ܦܬܝܚܐ؛ «ܒܘܛܠܐ» ܫܕܐ ܠܫܘ̈ܚܠܦܐ ܘܕܥܪ ܠܦܐܬܐ ܕܐܬܝܬܘܢ ܡܢܗ.</translation>
     </message>
+    <message>
+        <source>Removing fields changes the API contract.</source>
+        <translation>ܫܩܠܐ ܕܚܩܠ̈ܐ ܡܫܚܠܦ ܠܕܝܬܝܩܐ ܕ API.</translation>
+    </message>
+    <message>
+        <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
+        <translation>ܡܐ ܕܕܚܩܬܘܢ ܛܒܐ، ܚܩܠ̈ܐ ܗܠܝܢ ܢܦܩܝܢ ܡܢ ܙܢܐ. ܡܩܒܠ̈ܢܐ ܕ API ܕܡܠܝܘܬܐ ܘ GraphQL ܢܛܪܝܢ ܠܗܘܢ ܐܝܟ ܚܩܠ̈ܐ ܒܛܝܠ̈ܐ ܕܩܪܝܢ null ܥܕܡܐ ܠܦܘܪܣܐ ܕܐܬܐ، ܘܒܬܪܟܢ ܥܒܪܝܢ:</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>
@@ -62427,6 +62435,22 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>The key "%name" is revoked. Requests with it are refused from now on.</source>
         <translation>ܩܠܝܕܐ «%name» ܐܬܒܛܠ. ܒܥܘ̈ܬܐ ܥܡܗ ܡܬܣܠܝܢ ܡܢ ܗܫܐ.</translation>
+    </message>
+    <message>
+        <source>Content classes</source>
+        <translation>ܙ̈ܢܝܐ ܕܡܠܝܘܬܐ</translation>
+    </message>
+    <message>
+        <source>Sections</source>
+        <translation>ܦܠ̈ܓܘܬܐ</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every class you may read. Chosen: only these, in every API and in the contract the key reads.</source>
+        <translation>ܡܕܡ ܠܐ ܐܬܓܒܝ: ܩܠܝܕܐ ܡܛܐ ܠܟܠ ܙܢܐ ܕܡܨܝܬܘܢ ܠܡܩܪܐ. ܓܒܝܐ: ܗܠܝܢ ܒܠܚܘܕ، ܒܟܠ API ܘܒܕܝܬܝܩܐ ܕܩܠܝܕܐ ܩܪܐ.</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every section you may read. Chosen: only content in these sections.</source>
+        <translation>ܡܕܡ ܠܐ ܐܬܓܒܝ: ܩܠܝܕܐ ܡܛܐ ܠܟܠ ܦܠܓܘܬܐ ܕܡܨܝܬܘܢ ܠܡܩܪܐ. ܓܒܝܐ: ܡܠܝܘܬܐ ܕܒܦܠ̈ܓܘܬܐ ܗܠܝܢ ܒܠܚܘܕ.</translation>
     </message>
 </context>
 <context>

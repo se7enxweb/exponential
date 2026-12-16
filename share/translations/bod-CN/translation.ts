@@ -668,6 +668,14 @@
         <source>OK stores the class and updates its objects; Apply stores it and keeps the form open; Cancel throws away the changes and goes back to the page you came from.</source>
         <translation>"ཆོག" ཀྱིས་རིགས་ཉར་ཚགས་བྱས་ནས་དེའི་དངོས་པོ་གསར་སྒྱུར་བྱེད། "ལག་བསྟར།" ཀྱིས་ཉར་ཚགས་བྱས་ནས་རེའུ་མིག་ཁ་ཕྱེ་འཇོག "ཕྱིར་འཐེན།" ཀྱིས་བཟོ་བཅོས་དོར་ནས་ཁྱེད་བྱུང་བའི་ཤོག་ངོས་སུ་ཕྱིར་ལོག།</translation>
     </message>
+    <message>
+        <source>Removing fields changes the API contract.</source>
+        <translation>ཡིག་ཚན་སུབ་ན་ API གན་རྒྱ་འགྱུར་གྱི་ཡོད།</translation>
+    </message>
+    <message>
+        <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
+        <translation>ཆོག མནན་ན་ཡིག་ཚན་འདི་དག་རིགས་ནས་ཕྱིར་འགྲོ། ནང་དོན་ API དང་ GraphQL གི་མཁོ་མཁན་གྱིས་དེ་དག་པར་གཞི་རྗེས་མ་བར་དུ་ null ཀློག་པའི་རྙིང་པར་གྱུར་བའི་ཡིག་ཚན་དུ་ཉར་ཞིང་། དེ་རྗེས་མེད་པར་འགྱུར:</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>
@@ -62419,6 +62427,22 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>The key "%name" is revoked. Requests with it are refused from now on.</source>
         <translation>ལྡེ་མིག་ "%name" ཕྱིར་འཐེན་བྱས་ཟིན། དེ་དང་བཅས་པའི་རེ་ཞུ་ད་ནས་བཟུང་ཁས་མི་ལེན།</translation>
+    </message>
+    <message>
+        <source>Content classes</source>
+        <translation>ནང་དོན་རིགས་ཁག</translation>
+    </message>
+    <message>
+        <source>Sections</source>
+        <translation>སྡེ་ཚན་ཁག</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every class you may read. Chosen: only these, in every API and in the contract the key reads.</source>
+        <translation>གང་ཡང་མ་བདམས་ན: ལྡེ་མིག་གིས་ཁྱེད་རང་ལ་ཀློག་ཆོག་པའི་རིགས་ཚང་མར་འཛུལ་ཐུབ། བདམས་ན: API ཚང་མ་དང་ལྡེ་མིག་གིས་ཀློག་པའི་གན་རྒྱའི་ནང་འདི་དག་ཁོ་ན།</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every section you may read. Chosen: only content in these sections.</source>
+        <translation>གང་ཡང་མ་བདམས་ན: ལྡེ་མིག་གིས་ཁྱེད་རང་ལ་ཀློག་ཆོག་པའི་སྡེ་ཚན་ཚང་མར་འཛུལ་ཐུབ། བདམས་ན: སྡེ་ཚན་འདི་དག་གི་ནང་གི་ནང་དོན་ཁོ་ན།</translation>
     </message>
 </context>
 <context>

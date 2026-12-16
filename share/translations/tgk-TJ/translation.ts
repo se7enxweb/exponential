@@ -668,6 +668,14 @@
         <source>OK stores the class and updates its objects; Apply stores it and keeps the form open; Cancel throws away the changes and goes back to the page you came from.</source>
         <translation>"ХУБ" синфро захира карда, объектҳои онро навсозӣ мекунад; "Татбиқ кардан" онро захира карда, шаклро кушода мегузорад; "Бекор кардан" тағйиротро рад карда, ба саҳифае, ки аз он омадед, бармегардад.</translation>
     </message>
+    <message>
+        <source>Removing fields changes the API contract.</source>
+        <translation>Хориҷ кардани майдонҳо шартномаи API-ро тағйир медиҳад.</translation>
+    </message>
+    <message>
+        <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
+        <translation>Вақте ки шумо ХУБ-ро пахш мекунед, ин майдонҳо аз синф хориҷ мешаванд. Мизоҷони API-и мундариҷа ва GraphQL онҳоро то нашри навбатӣ ҳамчун майдонҳои кӯҳнашуда, ки null бармегардонанд, нигоҳ медоранд, баъд онҳо нест мешаванд:</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>
@@ -62419,6 +62427,22 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>The key "%name" is revoked. Requests with it are refused from now on.</source>
         <translation>Калиди «%name» ботил шудааст. Дархостҳо бо он аз ин лаҳза рад карда мешаванд.</translation>
+    </message>
+    <message>
+        <source>Content classes</source>
+        <translation>Синфҳои мундариҷа</translation>
+    </message>
+    <message>
+        <source>Sections</source>
+        <translation>Бахшҳо</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every class you may read. Chosen: only these, in every API and in the contract the key reads.</source>
+        <translation>Ҳеҷ чиз интихоб нашудааст: калид ба ҳамаи синфҳое, ки шумо хонда метавонед, дастрасӣ дорад. Интихоб шудааст: танҳо инҳо, дар ҳамаи API ва дар шартномае, ки калид мехонад.</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every section you may read. Chosen: only content in these sections.</source>
+        <translation>Ҳеҷ чиз интихоб нашудааст: калид ба ҳамаи бахшҳое, ки шумо хонда метавонед, дастрасӣ дорад. Интихоб шудааст: танҳо мундариҷа дар ин бахшҳо.</translation>
     </message>
 </context>
 <context>

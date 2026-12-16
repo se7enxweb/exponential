@@ -668,6 +668,14 @@
         <source>OK stores the class and updates its objects; Apply stores it and keeps the form open; Cancel throws away the changes and goes back to the page you came from.</source>
         <translation>ٺيڪ ڪلاس کي محفوظ ڪري ٿو ۽ ان جون شيون تازيون ڪري ٿو؛ لاڳو ڪريو ان کي محفوظ ڪري ٿو ۽ فارم کليل رکي ٿو؛ رد ڪريو تبديليون ختم ڪري ان صفحي ڏانهن واپس وٺي وڃي ٿو جتان توهان آيا هئا.</translation>
     </message>
+    <message>
+        <source>Removing fields changes the API contract.</source>
+        <translation>فيلڊ هٽائڻ سان API جو معاهدو بدلجي ٿو.</translation>
+    </message>
+    <message>
+        <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
+        <translation>جڏهن توهان ٺيڪ دٻائيندا، اهي فيلڊ ڪلاس مان نڪري ويندا. مواد API ۽ GraphQL جا ڪلائنٽ انهن کي ايندڙ رليز تائين null موٽائيندڙ فرسوده فيلڊ طور رکندا، پوءِ اهي ختم ٿي ويندا:</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>
@@ -62419,6 +62427,22 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>The key "%name" is revoked. Requests with it are refused from now on.</source>
         <translation>ڪنجي "%name" منسوخ ڪئي وئي آهي. ان سان گذارشون هاڻي کان رد ڪيون وينديون.</translation>
+    </message>
+    <message>
+        <source>Content classes</source>
+        <translation>مواد جا ڪلاس</translation>
+    </message>
+    <message>
+        <source>Sections</source>
+        <translation>سيڪشن</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every class you may read. Chosen: only these, in every API and in the contract the key reads.</source>
+        <translation>ڪجهه به چونڊيل ناهي: ڪنجي هر ان ڪلاس تائين پهچي ٿي جيڪو توهان پڙهي سگهو ٿا. چونڊيل: صرف اهي، هر API ۾ ۽ ان معاهدي ۾ جيڪو ڪنجي پڙهي ٿي.</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every section you may read. Chosen: only content in these sections.</source>
+        <translation>ڪجهه به چونڊيل ناهي: ڪنجي هر ان سيڪشن تائين پهچي ٿي جيڪو توهان پڙهي سگهو ٿا. چونڊيل: صرف انهن سيڪشنن ۾ موجود مواد.</translation>
     </message>
 </context>
 <context>

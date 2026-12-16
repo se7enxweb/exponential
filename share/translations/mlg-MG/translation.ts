@@ -668,6 +668,14 @@
         <source>OK stores the class and updates its objects; Apply stores it and keeps the form open; Cancel throws away the changes and goes back to the page you came from.</source>
         <translation>Ny OK dia mitahiry ny kilasy ary manavao ny zavatra ao aminy; ny Ampiharo dia mitahiry azy ary mavelona misokatra ny taratasy; ny Foano dia mandroaka ny fanovana ary miverina any amin'ny pejy nipoiranao.</translation>
     </message>
+    <message>
+        <source>Removing fields changes the API contract.</source>
+        <translation>Ny fanesorana saha dia manova ny fifanarahana API.</translation>
+    </message>
+    <message>
+        <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
+        <translation>Rehefa manindry Eny ianao, dia miala amin&apos;ny kilasy ireo saha ireo. Ny mpanjifan&apos;ny API votoaty sy GraphQL dia mitazona azy ireo ho saha lany daty mamaky null hatramin&apos;ny famoahana manaraka, avy eo dia tsy misy intsony izy ireo:</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>
@@ -62419,6 +62427,22 @@ Tsy maintsy ovainao ny kilasin'ny fihaonana amin'ny alalan'ny asa fifanakalozana
     <message>
         <source>The key "%name" is revoked. Requests with it are refused from now on.</source>
         <translation>Nofoanana ny lakile "%name". Ny fangatahana miaraka aminy dia lavina manomboka izao.</translation>
+    </message>
+    <message>
+        <source>Content classes</source>
+        <translation>Kilasy votoaty</translation>
+    </message>
+    <message>
+        <source>Sections</source>
+        <translation>Fizarana</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every class you may read. Chosen: only these, in every API and in the contract the key reads.</source>
+        <translation>Tsy misy voafidy: tonga amin&apos;ny kilasy rehetra azonao vakiana ny fanalahidy. Voafidy: ireo ihany, ao amin&apos;ny API rehetra sy ao amin&apos;ny fifanarahana vakian&apos;ny fanalahidy.</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every section you may read. Chosen: only content in these sections.</source>
+        <translation>Tsy misy voafidy: tonga amin&apos;ny fizarana rehetra azonao vakiana ny fanalahidy. Voafidy: ny votoaty ao amin&apos;ireo fizarana ireo ihany.</translation>
     </message>
 </context>
 <context>

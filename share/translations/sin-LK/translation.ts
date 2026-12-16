@@ -668,6 +668,14 @@
         <source>OK stores the class and updates its objects; Apply stores it and keeps the form open; Cancel throws away the changes and goes back to the page you came from.</source>
         <translation>"හරි" මගින් පන්තිය සුරකිමින් එහි වස්තු යාවත්කාලීන කරයි; "යොදන්න" මගින් එය සුරකිමින් පෝරමය විවෘතව තබයි; "අවලංගු කරන්න" මගින් වෙනස්කම් ඉවතලා ඔබ ආ පිටුවට ආපසු යයි.</translation>
     </message>
+    <message>
+        <source>Removing fields changes the API contract.</source>
+        <translation>ක්ෂේත්‍ර ඉවත් කිරීම API ගිවිසුම වෙනස් කරයි.</translation>
+    </message>
+    <message>
+        <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
+        <translation>ඔබ හරි එබූ විට, මෙම ක්ෂේත්‍ර පන්තියෙන් ඉවත් වේ. අන්තර්ගත API සහ GraphQL හි සේවාලාභීන් ඒවා ඊළඟ නිකුතුව දක්වා null කියවන අත්හළ ක්ෂේත්‍ර ලෙස තබා ගනී, ඉන්පසු ඒවා ඉවත් වේ:</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>
@@ -62419,6 +62427,22 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>The key "%name" is revoked. Requests with it are refused from now on.</source>
         <translation>"%name" යතුර අහෝසි කර ඇත. එය සහිත ඉල්ලීම් මෙතැන් සිට ප්‍රතික්ෂේප කරනු ලැබේ.</translation>
+    </message>
+    <message>
+        <source>Content classes</source>
+        <translation>අන්තර්ගත පන්ති</translation>
+    </message>
+    <message>
+        <source>Sections</source>
+        <translation>කොටස්</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every class you may read. Chosen: only these, in every API and in the contract the key reads.</source>
+        <translation>කිසිවක් තෝරා නැත: ඔබට කියවිය හැකි සෑම පන්තියකටම යතුරට ළඟා විය හැක. තෝරා ඇත: මේවා පමණක්, සෑම API එකකම සහ යතුර කියවන ගිවිසුමේ.</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every section you may read. Chosen: only content in these sections.</source>
+        <translation>කිසිවක් තෝරා නැත: ඔබට කියවිය හැකි සෑම කොටසකටම යතුරට ළඟා විය හැක. තෝරා ඇත: මෙම කොටස්වල ඇති අන්තර්ගතය පමණක්.</translation>
     </message>
 </context>
 <context>

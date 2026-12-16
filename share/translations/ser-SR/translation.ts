@@ -666,6 +666,14 @@
         <source>OK stores the class and updates its objects; Apply stores it and keeps the form open; Cancel throws away the changes and goes back to the page you came from.</source>
         <translation>U redu čuva klasu i ažurira njene objekte; Primeni je čuva i ostavlja obrazac otvorenim; Odustani odbacuje izmene i vraća vas na stranicu sa koje ste došli.</translation>
     </message>
+    <message>
+        <source>Removing fields changes the API contract.</source>
+        <translation>Uklanjanje polja menja API ugovor.</translation>
+    </message>
+    <message>
+        <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
+        <translation>Kada pritisnete U redu, ova polja napuštaju klasu. Klijenti API sadržaja i GraphQL zadržavaju ih kao zastarela polja koja vraćaju null do sledećeg izdanja, a zatim nestaju:</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>
@@ -62358,6 +62366,22 @@ Moraćete da promenite klasu čvora korišćenjem funkcije zamene.</translation>
     <message>
         <source>The key "%name" is revoked. Requests with it are refused from now on.</source>
         <translation>Ključ „%name“ je opozvan. Zahtevi sa njim se od sada odbijaju.</translation>
+    </message>
+    <message>
+        <source>Content classes</source>
+        <translation>Klase sadržaja</translation>
+    </message>
+    <message>
+        <source>Sections</source>
+        <translation>Sekcije</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every class you may read. Chosen: only these, in every API and in the contract the key reads.</source>
+        <translation>Ništa nije izabrano: ključ ima pristup svim klasama koje možete da čitate. Izabrano: samo ove klase, u svakom API i u ugovoru koji ključ čita.</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every section you may read. Chosen: only content in these sections.</source>
+        <translation>Ništa nije izabrano: ključ ima pristup svim sekcijama koje možete da čitate. Izabrano: samo sadržaj u ovim sekcijama.</translation>
     </message>
 </context>
 <context>
