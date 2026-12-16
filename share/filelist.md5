@@ -3651,7 +3651,7 @@ a4048f8ac59e8dfa64b8412d8b751c1f  doc/changelogs/6.0/6.0.6.md
 47413b72481c822a7a6b621d984e9a62  doc/changelogs/6.0/6.0.8.md
 610b48c7a8a5bad574fbee57d4ec8ea0  doc/changelogs/6.0/6.0.9.md
 406db7d7822370489aedaea8e3e829d0  doc/changelogs/6.0/unreleased/README.md
-7ab02ba757b366e881e267a478052843  doc/changelogs/6.0/unreleased/docs-6015-catchup-2026-12-15.md
+b4ddcb5b2cf5186711b3b036c5aaf5ab  doc/changelogs/6.0/unreleased/docs-6015-catchup-2026-12-15.md
 16e70da72703957885d94fd2f97a0a25  doc/changelogs/README.md
 0c1895951409ad84bf2e63a6b5e9822c  doc/changelogs/extensions/AdminAid.md
 783edefb5d438cf48e79587a0e5de7d0  doc/changelogs/extensions/README.md
@@ -5836,8 +5836,8 @@ b783b7d15c3bb4f3dd6c7b92aba2b8a4  doc/eng-us/examples/ini-settings/site/PageAnch
 db568a7c6a790ae47b375a22aff291ab  doc/eng-us/examples/ini-settings/site/PortAccessSettings.md
 2baf39c6e6c0f5b973fbdf55827951b7  doc/eng-us/examples/ini-settings/site/PostgreSQLWireSettings.md
 3714ba86f9deca30858e35271af055af  doc/eng-us/examples/ini-settings/site/ProxySettings.md
-7d7a4fd875526cc4b2723352a7708a90  doc/eng-us/examples/ini-settings/site/README.md
-08b294507b813f03bbb995305d430031  doc/eng-us/examples/ini-settings/site/RSSSettings.md
+b71b28f1e47072276ade318130d59c2c  doc/eng-us/examples/ini-settings/site/README.md
+6041c82a6bfc4e24d1e0d6481abf8a11  doc/eng-us/examples/ini-settings/site/RSSSettings.md
 4d12fc781fc7be917617fa4f3d165142  doc/eng-us/examples/ini-settings/site/ReauthGroup_account.md
 abc8f5ba626146a4e03e45d2cd0a21c8  doc/eng-us/examples/ini-settings/site/ReauthGroup_content.md
 f1c2e4d5f7849e72a14d212aba037d8b  doc/eng-us/examples/ini-settings/site/ReauthGroup_delete.md
@@ -7576,7 +7576,7 @@ a18d1933d4f72ad93e278381d78e827f  doc/eng-us/guides/remote-services-and-apps.md
 cf712157689b46d6ffc906a503d24855  doc/eng-us/guides/request-shield.md
 b85ae42d455d4f8a7eb92aade012bacb  doc/eng-us/guides/rest-api-v1-and-v2.md
 cd91a7c1c714e9d97dac609915a069f2  doc/eng-us/guides/roles-and-policies.md
-c36a643b44e31df7ba01210df120dd6f  doc/eng-us/guides/rss-feeds.md
+9db0f1fd0d7b1aa542d56df32da11dac  doc/eng-us/guides/rss-feeds.md
 95673ee9935e9be417754641a1ca13dc  doc/eng-us/guides/sections.md
 b463889508136182598d71961b0464d9  doc/eng-us/guides/security-and-audit.md
 f56d2ea6074f72bef319498c442ce1bb  doc/eng-us/guides/sessions.md
@@ -7635,7 +7635,7 @@ d3d05fbd49424c70b1e24d18c20d6225  doc/eng-us/guides/ui-switch-design.md
 58a0dd992dae8d6a8cd5de5677fd4280  doc/eng-us/guides/upgrade-check.md
 dd4acb3114392fbaac07d6148d4af8c1  doc/eng-us/guides/upgrade-steps-for-extensions.md
 002554fdfcc8f601d20b87149440f06a  doc/eng-us/guides/upgrading-with-the-console.md
-c6403637a2a7383bec7cd40b07c119fa  doc/eng-us/guides/upgrading-with-xne.md
+c5b4ed3d7bf3380b73802047e3d33f2f  doc/eng-us/guides/upgrading-with-xne.md
 03fcda8a0af29207801ae429755b279e  doc/eng-us/guides/upgrading.md
 8c83c286abed55c79cca43869a20860d  doc/eng-us/guides/url-maps.md
 142b88c2c736b1c8c95bc0c9f24e9f45  doc/eng-us/guides/urls-and-aliases.md
@@ -14071,7 +14071,7 @@ fa9c3a0063330326492d2e26107df05b  doc/eng-us/standards/security.md
 965ab8e3c5a29dc3c29e89f7f5a9c31c  doc/eng-us/standards/source-control-and-releases.md
 3c450149b7d5540ce380bf9bd94ea6d2  doc/eng-us/standards/testing-and-ci.md
 da415c78bc129f763956051975d39df0  doc/eng-us/standards/web-platform.md
-a7ed47c606f4a5bd13a5f50691aa5e3b  doc/eng-us/translation-waves.md
+148502b0d171c8949b47ee43641f0b61  doc/eng-us/translation-waves.md
 1bfe80927d309dbfdef43522262579d6  doc/ger-de/.dirnames.json
 c7ae3e71cdde7c033d2304017ac19e05  doc/ger-de/.examples/descriptions/01-command-accesscheck.json
 f77e4834fb4986fb36525405afcd34c1  doc/ger-de/.examples/descriptions/02-command-explogs-file.json
@@ -14140,7 +14140,7 @@ c5116995edb98ed58f67c2614bdb25a3  doc/ger-de/.examples/descriptions/48-notificat
 37391df70ff9ac521a5d285d4dd116ca  doc/ger-de/.examples/descriptions/49-help-command-memory-limit-2026-11-29.json
 8a402beaf3193e249aff30a8a3f81dd2  doc/ger-de/.examples/descriptions/55-graphql-public-key-command-2026-12-04.json
 4b9bdc94071d1a25104997204510ed14  doc/ger-de/.examples/descriptions/56-webhooks-rotation-console-2026-12-05.json
-cf5765d0899dc22047e52c3f9f1704cd  doc/ger-de/.examples/descriptions/58-docs-catchup-2026-12-15.json
+d26062d37bb4daac56d6bda8d7a3b115  doc/ger-de/.examples/descriptions/58-docs-catchup-2026-12-15.json
 91228801a735cee76a501524af253f71  doc/ger-de/.examples/descriptions/datatypes.json
 d3954e5ea37de996d35592e5aed03999  doc/ger-de/.examples/descriptions/workflow-events.json
 84ecf8b47bf44a9a3d53d86b719e8e1b  doc/ger-de/.examples/strings.json
@@ -14159,7 +14159,7 @@ e6bacd0a2c54ce45353b06f97a6367aa  doc/ger-de/INSTALL.md
 1909feb3e32cc14d20faf0a302e0925d  doc/ger-de/UPDATE.md
 48afef40563bb85563b47028b10a5fc7  doc/ger-de/anleitungen/README.md
 8c2b74f8286b5fc50efee14805b92d93  doc/ger-de/anleitungen/aktualisieren-mit-der-konsole.md
-f9600cb4c950134882245ba1380c1093  doc/ger-de/anleitungen/aktualisieren-mit-xne.md
+41198e6ca8edd196a14ae48310f8f3d5  doc/ger-de/anleitungen/aktualisieren-mit-xne.md
 001c98f331e4718ed8451d4a9a715414  doc/ger-de/anleitungen/aktualisieren.md
 ffe048ae8f2c0c4fa60ea259b14457bf  doc/ger-de/anleitungen/api-schluessel.md
 da7ab11cef5bd19657b9d33e0fdd53e8  doc/ger-de/anleitungen/benachrichtigungen-administrator.md
@@ -14261,7 +14261,7 @@ e6b2e42e0fbcb6f71c0d627295536c75  doc/ger-de/anleitungen/pdf-exporte.md
 7695ae99e85177a88db6571d8a285d7d  doc/ger-de/anleitungen/request-shield.md
 9d9d0b45f6e5b598a3afb9b8e8322dd5  doc/ger-de/anleitungen/rest-api-v1-und-v2.md
 296d6912eab7b7915cf59b235283ed90  doc/ger-de/anleitungen/rollen-und-richtlinien.md
-8ada71f837cc3c3ecba0f72d88f8ef08  doc/ger-de/anleitungen/rss-feeds.md
+eb74aa23d2c830563276289dfc95ba04  doc/ger-de/anleitungen/rss-feeds.md
 6ac6476a7a091994adfb311cc475480c  doc/ger-de/anleitungen/seiten-cache-mit-litespeed.md
 d51219b45712e9b421288cac6a38762a  doc/ger-de/anleitungen/seitenanker-auf-aelterem-kernel.md
 c4c130d0ce61ed7d69b279a626547cf4  doc/ger-de/anleitungen/seitenanker-testen-und-fehlersuche.md
@@ -16388,8 +16388,8 @@ de4c6b19cc7bc1e85882dc755def1713  doc/ger-de/beispiele/ini-einstellungen/site/Pa
 9f62066afe0d2e372c41d004b3e5c85f  doc/ger-de/beispiele/ini-einstellungen/site/PortAccessSettings.md
 ce4b353da7adcbe39bd4893f31df0b15  doc/ger-de/beispiele/ini-einstellungen/site/PostgreSQLWireSettings.md
 b55d3fdf378e1bcdc3be626fc28ece22  doc/ger-de/beispiele/ini-einstellungen/site/ProxySettings.md
-5e7034f81a262cf831b6252b45267eda  doc/ger-de/beispiele/ini-einstellungen/site/README.md
-7da3655a4fc717865edb47570dea16fd  doc/ger-de/beispiele/ini-einstellungen/site/RSSSettings.md
+dfc281ff6ee0ab4b7b3c55cbee46437e  doc/ger-de/beispiele/ini-einstellungen/site/README.md
+7a0a8d37c72ec7883f8fbabaf7ecae06  doc/ger-de/beispiele/ini-einstellungen/site/RSSSettings.md
 2a84114d910780aab58cbed6767c7621  doc/ger-de/beispiele/ini-einstellungen/site/ReauthGroup_account.md
 aced08af929c3205955ec65ed29d4727  doc/ger-de/beispiele/ini-einstellungen/site/ReauthGroup_content.md
 395980b3ef7ff8b9c4f52052f7c4cd23  doc/ger-de/beispiele/ini-einstellungen/site/ReauthGroup_delete.md
@@ -24394,7 +24394,7 @@ c14434c498b33fd33143ddec39a92283  doc/ger-de/standards/sicherheit.md
 99d5dbfb2ca3f9100b186de9633679dd  doc/ger-de/standards/tests-und-ci.md
 f1b4a7cf645fcdcd0e1f0c602ecdd3b5  doc/ger-de/standards/versionsverwaltung-und-releases.md
 e7ccb3978c61a327f7b4476323ef77ac  doc/ger-de/standards/webplattform.md
-1b7b5e629d0ba2b16e7e27570072423d  doc/ger-de/uebersetzungswellen.md
+7dc6645719327503b6b3c3906e178d35  doc/ger-de/uebersetzungswellen.md
 76f008d3210ea04134eb2cdd97114e19  doc/ger-de/wettbewerb/README.md
 8d3cd5e943f1c380226f1da2ccc1808f  doc/ger-de/wettbewerb/andere-sprachen.md
 2305f3b9ca92652ba7583ceae2a4ec7d  doc/ger-de/wettbewerb/php-cms-und-frameworks.md
@@ -29360,7 +29360,7 @@ f7103c5bfddb7fcd5cbd36dc6cab1df1  settings/requestrules.ini
 b3347a6b52997f38df6a69248ff11a94  settings/setup.ini
 55888fce5d54995fd4fe569e67d6c56d  settings/shop.ini
 536ebb4ea06f8573c443632e889207d9  settings/shopaccount.ini
-d7a60a32f89278a66bff0babc95f70c8  settings/site.ini
+7cceefd51fabcc4535d1d22cfac77210  settings/site.ini
 6ab42322e9bd79fffa4d3ff3e7876b61  settings/siteaccess/mysite/override.ini.append
 2f9737c378b44049bb74006cdbae6bb9  settings/siteaccess/mysite/site.ini.append
 459570c4f6e440a4f8fdc53cc37675b2  settings/siteaccess/plain/override.ini.append
