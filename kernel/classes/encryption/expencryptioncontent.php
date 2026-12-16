@@ -425,6 +425,67 @@ class expEncryptionContent
         return $value;
     }
 
+    /**
+     * Whether the form posted, for an encrypted class attribute, a value encrypted in the browser (exp_encryption.js)
+     * that decrypts here: an envelope of the attribute's context (cca:<id> for content, ica:<id> for a form submission)
+     * in a field of the attribute (<base>_..._<attribute id>). Its plain value is checked for being empty only; the
+     * datatype then stores the envelope as it came.
+     *
+     * @param string $base
+     * @param eZContentObjectAttribute $attribute
+     * @param bool $collection
+     * @return bool
+     */
+    public static function acceptsBrowserEnvelope( $base, eZContentObjectAttribute $attribute, $collection )
+    {
+        $classAttributeID = (int)$attribute->attribute( 'contentclassattribute_id' );
+        if ( $classAttributeID <= 0 || empty( $_POST ) || !expEncryptionAttributeSettings::isEnabled( $classAttributeID ) )
+            return false;
+        $context = $collection ? self::collectionContext( $classAttributeID ) : self::context( $classAttributeID );
+        $suffix = '_' . (int)$attribute->attribute( 'id' );
+        foreach ( $_POST as $name => $value )
+        {
+            if ( !is_string( $value ) || strpos( (string)$name, (string)$base . '_' ) !== 0
+                 || substr( (string)$name, -strlen( $suffix ) ) !== $suffix || !expEncryptionEnvelope::looksLike( $value ) )
+                continue;
+            $described = expEncryptionEnvelope::describe( $value );
+            if ( $described === null || $described['context'] !== $context )
+                return false;
+            $plain = expEncryptionAccess::asSystem( function () use ( $value, $context ) {
+                return expEncryption::instance()->decrypt( $value, array( 'context' => $context ) );
+            } );
+            if ( $plain === null || ( trim( $plain ) === '' && $attribute->validateIsRequired() ) )
+                return false;
+            expEncryptionAudit::record( 'encrypt', array( 'context' => $context, 'driver' => $described['driver'], 'key' => $described['key'],
+                                                          'object' => (int)$attribute->attribute( 'contentobject_id' ), 'count' => 1,
+                                                          'details' => array( 'via' => 'browser' ) ) );
+            return true;
+        }
+        return false;
+    }
+
+    /**
+     * What a form needs to encrypt in the browser: the site's key pair for sealed boxes (made on first use) and its
+     * public part (exp_encryption_browser_key, exp_encryption.js).
+     *
+     * @return array driver, key, public_key (base64url), algorithm; empty when there is none
+     */
+    public static function browserKey()
+    {
+        try
+        {
+            $key = expEncryption::instance()->siteKey( expEncryptionKey::KIND_BOX );
+        }
+        catch ( Throwable $e )
+        {
+            return array();
+        }
+        if ( $key === null || $key->publicKey === '' )
+            return array();
+        return array( 'driver' => $key->driver, 'key' => $key->id, 'algorithm' => expEncryptionSodiumDriver::SEAL,
+                      'public_key' => expEncryptionEnvelope::base64UrlEncode( $key->publicKey ) );
+    }
+
     /** Forgets the settings read (tests). */
     public static function reset()
     {
