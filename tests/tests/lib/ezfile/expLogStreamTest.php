@@ -59,6 +59,9 @@ class expLogStreamTest extends ezpTestCase
 
         putenv( 'EXP_DB_PASSWORD=env-secret-123' );
         $this->assertContains( 'env-secret-123', expLogStream::secrets() );
+        putenv( 'EXP_INI__site__DatabaseSettings__Password=ini-env-secret-9' );
+        $this->assertContains( 'ini-env-secret-9', expLogStream::secrets() );
+        putenv( 'EXP_INI__site__DatabaseSettings__Password' );
     }
 
     public function testRequestIdFromHeaderOrMadeOnce()

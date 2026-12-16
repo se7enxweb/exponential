@@ -184,6 +184,13 @@ class expLogStream
             if ( $value !== false && $value !== '' )
                 $values[] = $value;
         }
+        // settings given as EXP_INI__<file>__<section>__<setting> whose name says they are secret
+        $environment = getenv();
+        foreach ( is_array( $environment ) ? $environment : array() as $name => $value )
+        {
+            if ( strpos( $name, 'EXP_INI__' ) === 0 && preg_match( '/(password|secret|token|key)$/i', $name ) && $value !== '' && strpos( (string)$value, 'env:' ) !== 0 )
+                $values[] = (string)$value;
+        }
         if ( !class_exists( 'eZINI', false ) )
             return $values;
         $read = function ( $file, $section, $name ) {
