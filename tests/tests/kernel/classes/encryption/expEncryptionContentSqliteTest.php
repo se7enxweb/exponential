@@ -45,6 +45,9 @@ class expEncryptionContentSqliteTest extends PHPUnit\Framework\TestCase
     /** @var mixed */
     private $savedGlobal;
 
+    /** @var array|null the signed-in user before the test ([ value ]), null: none */
+    private $savedUser;
+
     /** @var callable|null */
     private $exceptionHandler = null;
 
@@ -65,6 +68,11 @@ class expEncryptionContentSqliteTest extends PHPUnit\Framework\TestCase
         expSecretKey::setFile( $this->dir . '/exp_secret.key' );
         expSecrets::reset();
         $this->savedGlobal = array_key_exists( 'eZDBGlobalInstance', $GLOBALS ) ? array( $GLOBALS['eZDBGlobalInstance'] ) : null;
+        // a user signed in by a test before belongs to another database: code acting as the current user (the visit
+        // of eZUser) would write to tables this database does not have, inside a transaction. Start as the anonymous
+        // user, as a request without a login does
+        $this->savedUser = array_key_exists( 'eZUserGlobalInstance_', $GLOBALS ) ? array( $GLOBALS['eZUserGlobalInstance_'] ) : null;
+        unset( $GLOBALS['eZUserGlobalInstance_'] );
         $this->db = new eZSQLite3DB( array( 'server' => '', 'port' => false, 'user' => '', 'password' => '', 'database' => ':memory:',
                                             'use_slave_server' => false, 'slave_server' => '', 'slave_port' => false, 'slave_user' => '',
                                             'slave_password' => '', 'slave_database' => '', 'socket' => false, 'charset' => 'utf-8',
@@ -77,7 +85,7 @@ class expEncryptionContentSqliteTest extends PHPUnit\Framework\TestCase
         $tables = array( 'exp_secret', 'exp_encryption_key', 'exp_encryption_setting', 'exp_encryption_audit', 'ezcontentobject_attribute',
                          'ezcontentclass_attribute', 'ezinfocollection_attribute',
                          // the current user (anonymous) the audit and the key rows name
-                         'ezuser', 'ezuser_setting', 'ezcontent_language', 'ezcontentobject', 'ezcontentobject_tree', 'ezcontentclass', 'ezcontentclass_name', 'ezuser_role', 'ezrole',
+                         'ezuser', 'ezuser_setting', 'ezuservisit', 'ezbasket', 'ezcontent_language', 'ezcontentobject', 'ezcontentobject_tree', 'ezcontentclass', 'ezcontentclass_name', 'ezuser_role', 'ezrole',
                          'ezpolicy', 'ezpolicy_limitation', 'ezpolicy_limitation_value', 'ezuser_accountkey' );
         $this->assertTrue( expKernelTableSchema::install( $tables, $this->db, $schema, $messages ), implode( '; ', $messages ) );
         $this->db->query( "INSERT INTO ezcontent_language ( id, locale, name, disabled ) VALUES ( 2, 'eng-GB', 'English (United Kingdom)', 0 )" );
@@ -132,6 +140,10 @@ class expEncryptionContentSqliteTest extends PHPUnit\Framework\TestCase
             unset( $GLOBALS['eZDBGlobalInstance'] );
         else
             $GLOBALS['eZDBGlobalInstance'] = $this->savedGlobal[0];
+        if ( $this->savedUser === null )
+            unset( $GLOBALS['eZUserGlobalInstance_'] );
+        else
+            $GLOBALS['eZUserGlobalInstance_'] = $this->savedUser[0];
         expKernelTableSchema::reset();
         unset( $GLOBALS['eZContentClassAttributeCache'] );
         if ( $this->dir && is_dir( $this->dir ) )

@@ -40,6 +40,9 @@ class expEncryptionShopSqliteTest extends PHPUnit\Framework\TestCase
     /** @var mixed */
     private $savedGlobal;
 
+    /** @var array|null the signed-in user before the test ([ value ]), null: none */
+    private $savedUser;
+
     /** @var callable|null */
     private $exceptionHandler = null;
 
@@ -66,6 +69,11 @@ class expEncryptionShopSqliteTest extends PHPUnit\Framework\TestCase
         expSecretKey::setFile( $this->dir . '/exp_secret.key' );
         expSecrets::reset();
         $this->savedGlobal = array_key_exists( 'eZDBGlobalInstance', $GLOBALS ) ? array( $GLOBALS['eZDBGlobalInstance'] ) : null;
+        // a user signed in by a test before belongs to another database: code acting as the current user (the visit
+        // of eZUser) would write to tables this database does not have, inside a transaction. Start as the anonymous
+        // user, as a request without a login does
+        $this->savedUser = array_key_exists( 'eZUserGlobalInstance_', $GLOBALS ) ? array( $GLOBALS['eZUserGlobalInstance_'] ) : null;
+        unset( $GLOBALS['eZUserGlobalInstance_'] );
         $this->db = new eZSQLite3DB( array( 'server' => '', 'port' => false, 'user' => '', 'password' => '', 'database' => ':memory:',
                                             'use_slave_server' => false, 'slave_server' => '', 'slave_port' => false, 'slave_user' => '',
                                             'slave_password' => '', 'slave_database' => '', 'socket' => false, 'charset' => 'utf-8',
@@ -76,7 +84,7 @@ class expEncryptionShopSqliteTest extends PHPUnit\Framework\TestCase
         $schema = expKernelTableSchema::read( expDataTableTestLoader::root() . '/share/db_schema.dba' );
         $messages = array();
         $this->assertTrue( expKernelTableSchema::install( array( 'exp_secret', 'exp_encryption_key', 'exp_encryption_setting', 'exp_encryption_audit',
-                                                                 'ezorder', 'ezproductcollection_item', 'ezproductcollection_item_opt', 'ezuser', 'ezuser_setting', 'ezcontentobject', 'ezcontentclass',
+                                                                 'ezorder', 'ezproductcollection_item', 'ezproductcollection_item_opt', 'ezuser', 'ezuser_setting', 'ezuservisit', 'ezbasket', 'ezcontentobject', 'ezcontentclass',
                                                                  'ezcontent_language', 'ezuser_role', 'ezrole', 'ezpolicy', 'ezpolicy_limitation',
                                                                  'ezpolicy_limitation_value' ), $this->db, $schema, $messages ), implode( '; ', $messages ) );
         expEncryption::setInstance( null );
@@ -105,6 +113,10 @@ class expEncryptionShopSqliteTest extends PHPUnit\Framework\TestCase
             unset( $GLOBALS['eZDBGlobalInstance'] );
         else
             $GLOBALS['eZDBGlobalInstance'] = $this->savedGlobal[0];
+        if ( $this->savedUser === null )
+            unset( $GLOBALS['eZUserGlobalInstance_'] );
+        else
+            $GLOBALS['eZUserGlobalInstance_'] = $this->savedUser[0];
         expKernelTableSchema::reset();
         if ( $this->dir && is_dir( $this->dir ) )
         {
