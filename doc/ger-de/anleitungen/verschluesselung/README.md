@@ -3,9 +3,10 @@
 Diese Anleitung ist für Administratoren und Entwickler von Exponential 6.0.15+. Sie zeigt, wie die Werte eines
 Klassenattributs verschlüsselt gespeichert werden, wer sie sieht, was Suche, Sortierung und die Caches mit ihnen tun
 und wie die Schlüssel aufbewahrt werden. Das Verschlüsselungssystem des Kernels heißt **expEncryption**; es arbeitet
-mit Treibern, sodass ein gespeichertes Format mehreren Verschlüsselungssystemen dient. Der Kernel bringt drei Treiber
+mit Treibern, sodass ein gespeichertes Format mehreren Verschlüsselungssystemen dient. Der Kernel bringt vier Treiber
 mit: libsodium (XChaCha20-Poly1305, X25519 Sealed Boxes, Ed25519; der Standard), OpenPGP (GnuPG 2.1+,
-Curve25519-Schlüssel) und SSH-Schlüssel (das age-Format für ssh-ed25519- und ssh-rsa-Schlüssel, SSH-Signaturen).
+Curve25519-Schlüssel), SSH-Schlüssel (das age-Format für ssh-ed25519- und ssh-rsa-Schlüssel, SSH-Signaturen) und
+X.509-Zertifikate (EC P-256 oder RSA-3072 mit AES-256-GCM, Signaturen).
 
 [Anleitungen](../README.md) · Siehe auch: [Geheimnisspeicher](../../funktionen/6.0/geheimnisspeicher.md)
 
@@ -128,6 +129,19 @@ privater OpenSSH-Schlüssel, der nur im Geheimnisspeicher liegt.
 
 Ein für den SSH-Schlüssel eines Benutzers verschlüsselter Wert ohne Umschlagkopf ist eine einfache age-Datei:
 `age -d -i ~/.ssh/id_ed25519` liest sie. Eine SSH-Signatur wird mit `ssh-keygen -Y verify -n exponential` geprüft.
+
+## X.509-Zertifikate
+
+Der X.509-Treiber arbeitet im Speicher mit der openssl-Erweiterung von PHP: ein Wert, verschlüsselt für den Schlüssel
+eines Zertifikats (EC P-256 per Schlüsselvereinbarung oder RSA mit eingepacktem Inhaltsschlüssel; jeweils AES-256-GCM),
+und SHA-256-Signaturen, die `openssl dgst -sha256 -verify` liest. Ein hier erzeugter Schlüssel kommt mit einem
+selbstsignierten Zertifikat; das Zertifikat einer Person oder eines Systems von einer CA wird als deren öffentlicher
+Schlüssel importiert.
+
+```bash
+./console exp:encryption:keys:generate --driver=x509 --label="Zertifikat der Site"
+./console exp:encryption:keys:import --driver=x509 --owner=user:14 < user-cert.pem
+```
 
 ## Das Protokoll
 
