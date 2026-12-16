@@ -25,7 +25,7 @@
     {if and( eq( $recording.state, 'recording' ), $may_stop )}
     <form method="post" action={concat( 'migration/recording/', $recording.recording_id )|ezurl}>
         <input type="hidden" name="StopRecordingID" value="{$recording.recording_id|wash}" />
-        <button type="submit" class="a4-btn a4-btn-primary" name="StopButton" value="1">{'Stop recording'|i18n( 'design/admin/migration' )}</button>
+        <button type="submit" class="a4-btn a4-btn-primary" name="StopButton" value="1"><span class="a4-icon a4-bi-stop-fill" aria-hidden="true"></span>{'Stop recording'|i18n( 'design/admin/migration' )}</button>
     </form>
     {/if}
     <a class="a4-btn" href={'migration/recording'|ezurl}>{'All recordings'|i18n( 'design/admin/migration' )}</a>
@@ -59,7 +59,7 @@
         </div>
     </div>
     <div class="a4-card-foot a4-actions">
-        <button type="submit" class="a4-btn a4-btn-primary" name="GenerateButton" value="1">{'Generate migration'|i18n( 'design/admin/migration' )}</button>
+        <button type="submit" class="a4-btn a4-btn-primary" name="GenerateButton" value="1"><span class="a4-icon a4-bi-play-fill" aria-hidden="true"></span>{'Generate migration'|i18n( 'design/admin/migration' )}</button>
     </div>
     </form>
     {/if}
@@ -104,7 +104,7 @@
     <div class="a4-card-foot a4-actions">
         <input type="hidden" name="DiscardRecordingID" value="{$recording.recording_id|wash}" />
         <label class="a4-check"><input type="checkbox" name="ConfirmDiscard" value="1" /> <span>{'Yes, discard this recording'|i18n( 'design/admin/migration' )}</span></label>
-        <button type="submit" class="a4-btn a4-btn-danger" name="DiscardButton" value="1">{'Discard'|i18n( 'design/admin/migration' )}</button>
+        <button type="submit" class="a4-btn a4-btn-danger" name="DiscardButton" value="1"><span class="a4-icon a4-bi-x-lg" aria-hidden="true"></span>{'Discard'|i18n( 'design/admin/migration' )}</button>
     </div>
     </form>
 </section>

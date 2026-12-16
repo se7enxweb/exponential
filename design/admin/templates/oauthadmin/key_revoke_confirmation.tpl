@@ -33,8 +33,8 @@
 <input type="hidden" name="RedirectURI" value="{$redirect_uri|wash}" />
 <div class="a4-toolbar">
     <div class="a4-actions">
-        <button class="a4-btn a4-btn-danger" type="submit" name="RevokeKeyListButton" value="1"><span class="a4-icon a4-bi-x-circle-fill" aria-hidden="true"></span>{'Revoke'|i18n( 'design/admin/oauthadmin' )}</button>
-        <a class="a4-btn" href={$redirect_uri|ezurl}>{'Cancel'|i18n( 'design/admin/oauthadmin' )}</a>
+        <button class="a4-btn a4-btn-danger" type="submit" name="RevokeKeyListButton" value="1"><span class="a4-icon a4-bi-slash-circle" aria-hidden="true"></span>{'Revoke'|i18n( 'design/admin/oauthadmin' )}</button>
+        <a class="a4-btn" href={$redirect_uri|ezurl}><span class="a4-icon a4-bi-x-lg" aria-hidden="true"></span>{'Cancel'|i18n( 'design/admin/oauthadmin' )}</a>
     </div>
 </div>
 </form>

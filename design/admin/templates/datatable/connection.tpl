@@ -146,9 +146,9 @@
 </div>
 
 <div class="a4-card-foot a4-actions">
-    {if $editable}<button type="submit" class="a4-btn a4-btn-primary" name="SaveButton" value="1">{'Save'|i18n( 'design/admin/datatable' )}</button>{/if}
-    <button type="submit" class="a4-btn" name="TestButton" value="1">{'Test connection'|i18n( 'design/admin/datatable' )}</button>
-    <button type="submit" class="a4-btn a4-btn-ghost" name="CancelButton" value="1" formnovalidate="formnovalidate">{'Back to the list'|i18n( 'design/admin/datatable' )}</button>
+    {if $editable}<button type="submit" class="a4-btn a4-btn-primary" name="SaveButton" value="1"><span class="a4-icon a4-bi-floppy" aria-hidden="true"></span>{'Save'|i18n( 'design/admin/datatable' )}</button>{/if}
+    <button type="submit" class="a4-btn" name="TestButton" value="1"><span class="a4-icon a4-bi-clipboard-check" aria-hidden="true"></span>{'Test connection'|i18n( 'design/admin/datatable' )}</button>
+    <button type="submit" class="a4-btn a4-btn-ghost" name="CancelButton" value="1" formnovalidate="formnovalidate"><span class="a4-icon a4-bi-x-lg" aria-hidden="true"></span>{'Back to the list'|i18n( 'design/admin/datatable' )}</button>
 </div>
 </div>
 
@@ -157,7 +157,7 @@
     <summary class="a4-btn a4-btn-outline-danger">{'Remove this connection'|i18n( 'design/admin/datatable' )}</summary>
     <div class="a4-fold-body is-warn">
         <label class="a4-check"><input type="checkbox" name="ConfirmRemove" value="1" /> {'Yes, remove it'|i18n( 'design/admin/datatable' )}</label>
-        <button type="submit" class="a4-btn a4-btn-danger" name="RemoveButton" value="1" formnovalidate="formnovalidate">{'Remove'|i18n( 'design/admin/datatable' )}</button>
+        <button type="submit" class="a4-btn a4-btn-danger" name="RemoveButton" value="1" formnovalidate="formnovalidate"><span class="a4-icon a4-bi-trash" aria-hidden="true"></span>{'Remove'|i18n( 'design/admin/datatable' )}</button>
     </div>
 </details>
 {/if}

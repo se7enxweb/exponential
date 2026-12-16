@@ -22,7 +22,7 @@
     <p>{'If you were signing in, please sign in again.'|i18n( 'design/standard/error/formtoken' )}</p>
     {/if}
     <div class="a4-actions formtoken-actions">
-        <a class="a4-btn a4-btn-primary formtoken-primary" href="{$reload_url|wash}">{'Reload the form'|i18n( 'design/standard/error/formtoken' )}</a>
+        <a class="a4-btn a4-btn-primary formtoken-primary" href="{$reload_url|wash}"><span class="a4-icon a4-bi-arrow-clockwise" aria-hidden="true"></span>{'Reload the form'|i18n( 'design/standard/error/formtoken' )}</a>
         <a class="a4-btn formtoken-secondary" href="{$home_url|wash}">{'Go to the dashboard'|i18n( 'design/standard/error/formtoken' )}</a>
     </div>
 </div>

@@ -118,7 +118,7 @@
     {/foreach}
     </select>
     {if $log_unmasked}<input type="hidden" name="unmask" value="1" />{/if}
-    <div class="a4-setup-log-picker-actions"><button type="submit" class="a4-btn a4-btn-primary">{'Open'|i18n( 'design/admin/setup/logs' )}</button></div>
+    <div class="a4-setup-log-picker-actions"><button type="submit" class="a4-btn a4-btn-primary"><span class="a4-icon a4-bi-box-arrow-in-right" aria-hidden="true"></span>{'Open'|i18n( 'design/admin/setup/logs' )}</button></div>
 </form>
 
 {* The permalink of this view (never with the unmasked choice): selectable without JavaScript, copied with the button *}
@@ -126,7 +126,7 @@
 <div class="a4-row a4-setup-log-permalink">
     <label for="log-permalink">{'Permalink'|i18n( 'design/admin/setup/logs' )}</label>
     <input type="text" id="log-permalink" class="a4-input" readonly="readonly" value={$log_share_link|ezurl( 'double', 'full' )} aria-describedby="log-permalink-help" />
-    <div class="a4-setup-log-picker-actions"><button type="button" class="a4-btn a4-btn-primary" id="log-copy-messages" disabled="disabled" aria-describedby="log-copy-messages-help"><span class="a4-icon a4-bi-files" aria-hidden="true"></span>{'Copy messages'|i18n( 'design/admin/setup/logs' )}</button><button type="button" class="a4-btn a4-btn-primary" id="log-copy-link" disabled="disabled"><span class="a4-icon a4-bi-link-45deg" aria-hidden="true"></span>{'Copy permalink'|i18n( 'design/admin/setup/logs' )}</button></div>
+    <div class="a4-setup-log-picker-actions"><button type="button" class="a4-btn a4-btn-primary" id="log-copy-messages" disabled="disabled" aria-describedby="log-copy-messages-help"><span class="a4-icon a4-bi-files" aria-hidden="true"></span>{'Copy messages'|i18n( 'design/admin/setup/logs' )}</button><button type="button" class="a4-btn a4-btn-primary" id="log-copy-link" disabled="disabled"><span class="a4-icon a4-bi-files" aria-hidden="true"></span>{'Copy permalink'|i18n( 'design/admin/setup/logs' )}</button></div>
     <span class="a4-help" id="log-copy-messages-help">{'Copy messages copies the lines shown as plain text: every kept line while following, the lines in view while paused. They are masked as shown.'|i18n( 'design/admin/setup/logs' )}</span>
     <span class="a4-help" id="log-permalink-help">{'A link to this log and this view (filters, search, paused or following, the focused line), to bookmark or share. It never shows the lines unmasked.'|i18n( 'design/admin/setup/logs' )}</span>
 </div>
@@ -235,7 +235,7 @@
     </fieldset>
     <div class="a4-field a4-field-wide a4-row">
         <button type="submit" class="a4-btn a4-btn-primary"><span class="a4-icon a4-bi-search" aria-hidden="true"></span>{'Search'|i18n( 'design/admin/setup/logs' )}</button>
-        {if $log_searching}<a class="a4-btn" href={concat( $log_base, cond( $log_unmasked, '/(unmask)/1', '' ) )|ezurl}>{'Back to following'|i18n( 'design/admin/setup/logs' )}</a>{/if}
+        {if $log_searching}<a class="a4-btn" href={concat( $log_base, cond( $log_unmasked, '/(unmask)/1', '' ) )|ezurl}><span class="a4-icon a4-bi-arrow-left" aria-hidden="true"></span>{'Back to following'|i18n( 'design/admin/setup/logs' )}</a>{/if}
     </div>
 </form>
 </div>
@@ -296,14 +296,14 @@
 </div>
 
 {if and( $log_searching, is_set( $log_search.cursor ), $log_search.cursor|ne( '' ) )}
-<p class="a4-setup-log-more"><a class="a4-btn" id="log-more" href={$log_more_url|ezurl}>{'More results'|i18n( 'design/admin/setup/logs' )}</a></p>
+<p class="a4-setup-log-more"><a class="a4-btn" id="log-more" href={$log_more_url|ezurl}><span class="a4-icon a4-bi-three-dots" aria-hidden="true"></span>{'More results'|i18n( 'design/admin/setup/logs' )}</a></p>
 {/if}
 
 {* ---- one entry, opened by the script ---- *}
 <section class="a4-card a4-setup-log-detail" id="log-detail" aria-labelledby="log-detail-title" tabindex="-1" hidden>
     <div class="a4-card-head">
         <h2 class="a4-card-title" id="log-detail-title">{'Entry'|i18n( 'design/admin/setup/logs' )}</h2>
-        <div class="a4-card-actions"><button type="button" class="a4-btn a4-btn-small" id="log-detail-close">{'Close'|i18n( 'design/admin/setup/logs' )}</button></div>
+        <div class="a4-card-actions"><button type="button" class="a4-btn a4-btn-small" id="log-detail-close"><span class="a4-icon a4-bi-x-lg" aria-hidden="true"></span>{'Close'|i18n( 'design/admin/setup/logs' )}</button></div>
     </div>
     <div class="a4-card-body">
         <dl class="a4-facts is-rows a4-setup-log-detail-facts" id="log-detail-facts"></dl>
@@ -339,7 +339,7 @@
         <input type="hidden" name="{$log_token_field|wash}" value="{$log_token|wash}" />
         <input type="hidden" name="File" value="{$log_file.id|wash}" />
         {if and( $log_actions.rotate, $log_file.archive|not )}<button type="submit" class="a4-btn a4-btn-primary" name="RotateButton" value="1"><span class="a4-icon a4-bi-arrow-clockwise" aria-hidden="true"></span>{'Rotate now'|i18n( 'design/admin/setup/logs' )}</button>{/if}
-        {if and( $log_actions.truncate, $log_file.archive|not )}<button type="submit" class="a4-btn a4-btn-outline-danger" name="TruncateButton" value="1"><span class="a4-icon a4-bi-x-circle-fill" aria-hidden="true"></span>{'Empty the file'|i18n( 'design/admin/setup/logs' )}</button>{/if}
+        {if and( $log_actions.truncate, $log_file.archive|not )}<button type="submit" class="a4-btn a4-btn-outline-danger" name="TruncateButton" value="1"><span class="a4-icon a4-bi-eraser" aria-hidden="true"></span>{'Empty the file'|i18n( 'design/admin/setup/logs' )}</button>{/if}
         {if and( $log_actions.delete, $log_file.archive )}<button type="submit" class="a4-btn a4-btn-outline-danger" name="DeleteButton" value="1"><span class="a4-icon a4-bi-trash" aria-hidden="true"></span>{'Remove this rotation'|i18n( 'design/admin/setup/logs' )}</button>{/if}
         <p class="a4-help">{'Each of these asks for a confirmation first and is recorded in the audit.'|i18n( 'design/admin/setup/logs' )}</p>
     </form>

@@ -576,6 +576,7 @@ verbindlich:
 
 | Aktion | Icon-Klasse |
 |---|---|
+| Zugriff gewähren | `.a4-bi-shield-check` |
 | Neu, anlegen, hinzufügen | `.a4-bi-plus-lg` |
 | Bearbeiten | `.a4-bi-pencil` |
 | Entfernen, löschen | `.a4-bi-trash` |
@@ -583,7 +584,7 @@ verbindlich:
 | Exportieren, herunterladen | `.a4-bi-download` |
 | Importieren, hochladen | `.a4-bi-upload` |
 | Speichern | `.a4-bi-floppy` |
-| Übernehmen, OK, bestätigen | `.a4-bi-check-lg` |
+| Übernehmen, OK, bestätigen, setzen | `.a4-bi-check-lg` |
 | Abbrechen, verwerfen, schließen | `.a4-bi-x-lg` |
 | Zurück | `.a4-bi-arrow-left` |
 | Eine Ebene nach oben | `.a4-bi-arrow-90deg-up` |
@@ -595,21 +596,58 @@ verbindlich:
 | Verschieben | `.a4-bi-arrows-move` |
 | Sortieren, Reihenfolge ändern | `.a4-bi-arrow-down-up` |
 | Einstellungen, konfigurieren | `.a4-bi-gear` |
-| Aktualisieren, neu berechnen, abgleichen | `.a4-bi-arrow-clockwise` |
-| Rückgängig, zurücksetzen | `.a4-bi-arrow-counterclockwise` |
+| Aktualisieren, neu berechnen, abgleichen, neu erzeugen | `.a4-bi-arrow-clockwise` |
+| Rückgängig, zurücksetzen, wiederherstellen | `.a4-bi-arrow-counterclockwise` |
 | Freigeben | `.a4-bi-person-check` |
-| Ablehnen | `.a4-bi-x-circle-fill` |
-| Starten, fortsetzen | `.a4-bi-play-fill` |
+| Ablehnen, verweigern, als ungültig markieren | `.a4-bi-x-circle-fill` |
+| Starten, fortsetzen, ausführen, bauen, erzeugen | `.a4-bi-play-fill` |
 | Pausieren | `.a4-bi-pause-fill` |
-| Nächster Schritt | `.a4-bi-chevron-right` |
+| Nächster Schritt, überspringen, weiter | `.a4-bi-chevron-right` |
 | Anderswo öffnen | `.a4-bi-box-arrow-up-right` |
 | Statistik | `.a4-bi-bar-chart-line` |
 | Hilfe | `.a4-bi-question-circle` |
+| Ansehen, anzeigen, öffnen | `.a4-bi-box-arrow-in-right` |
+| Aufklappen | `.a4-bi-arrows-expand-vertical` |
+| Zuklappen | `.a4-bi-arrows-collapse-vertical` |
+| Durchsuchen, auswählen | `.a4-bi-folder` |
+| Leeren | `.a4-bi-eraser` |
+| Wiederholen | `.a4-bi-arrow-repeat` |
+| Testen, prüfen, validieren | `.a4-bi-clipboard-check` |
+| Anhalten | `.a4-bi-stop-fill` |
+| Installieren | `.a4-bi-box-arrow-in-down` |
+| Deinstallieren | `.a4-bi-box-arrow-up` |
+| Zuweisen | `.a4-bi-link-45deg` |
+| Einschalten, aktivieren | `.a4-bi-toggle-on` |
+| Ausschalten, deaktivieren | `.a4-bi-toggle-off` |
+| Alle auswählen | `.a4-bi-check2-square` |
+| Keine auswählen | `.a4-bi-square` |
+| Abmelden | `.a4-bi-box-arrow-right` |
+| Vergleichen | `.a4-bi-file-diff` |
+| Benachrichtigen | `.a4-bi-bell` |
+| Benachrichtigungen beenden | `.a4-bi-bell-slash` |
+| Zurückblättern | `.a4-bi-chevron-left` |
+| Mehr | `.a4-bi-three-dots` |
+| Als gültig, bekannt markieren | `.a4-bi-check-circle-fill` |
+| Umbenennen | `.a4-bi-input-cursor-text` |
+| Passwort ändern | `.a4-bi-key` |
+| Entsperren | `.a4-bi-unlock` |
+| Widerrufen | `.a4-bi-slash-circle` |
+| Ausblenden | `.a4-bi-eye-slash` |
+| Komprimieren, archivieren | `.a4-bi-archive` |
+| Reparieren | `.a4-bi-tools` |
+| Drucken | `.a4-bi-printer` |
 
 Veröffentlichen nimmt `send`, nicht `upload`: `upload` steht schon für Importieren und Hochladen, und ein Icon je
 Aktion hält die Zuordnung eindeutig (eine Schaltfläche „Hochladen“ und eine „Veröffentlichen“
 nebeneinander müssen verschieden aussehen). Mail behält `envelope`. `floppy`, `arrow-left` und `send` liegen in
 `share/icons/bootstrap-icons/svg/`, mit `.a4-bi-floppy` und den übrigen in `components.css`.
+
+Ansehen, anzeigen und öffnen nehmen `box-arrow-in-right`, nicht `eye`: `eye` ist die Vorschau, und ein „Ansehen“ in
+einer Liste neben einer „Vorschau“ auf der Bearbeitungsseite muss verschieden aussehen. Ausführen, bauen und
+ausrollen sind ein Start (`play-fill`); einen Filter oder einen Cache zu leeren löscht kein Element, deshalb nimmt
+Leeren `eraser`, nicht `trash`. Icons, die im lokalen Satz fehlen, kommen aus dem Release 1.13.2 von Bootstrap Icons,
+unverändert nach `share/icons/bootstrap-icons/svg/` kopiert, jedes mit seiner `.a4-bi-*`-Regel in beiden
+`components.css` und seiner Zeile `IconList[]` in `settings/design.ini`.
 
 Das Icon ist das erste Kind der Schaltfläche, danach folgt der Beschriftungstext (siehe
 `design/admin4/templates/oauthadmin/view.tpl`):
@@ -620,6 +658,13 @@ Das Icon ist das erste Kind der Schaltfläche, danach folgt der Beschriftungstex
 
 Ein Bedienelement nur mit Icon ist ein `.a4-icon-btn` mit `aria-label` und `title`. Ein
 `<input type="submit" class="a4-btn">` kann kein Icon tragen: Verwenden Sie einen `<button>`.
+
+In den eigenen Templates von admin4 (`design/admin4/templates/**`, `override/templates/**`, `design/admin4l/**`)
+nennt jede `.a4-btn` eine Aktion der Tabelle und trägt deren Icon, und es gibt kein `<input class="a4-btn">`. Einige
+Schaltflächen tragen bewusst kein Icon der Tabelle: ein Navigationslink (ein `<a>`, das nur eine Seite oder Liste
+öffnet, nie eines, das Daten ändert), eine Richtungsschaltfläche (ein Pfeil-Icon trägt oben oder unten), eine
+Schaltfläche mit berechneter Beschriftung und eine Beschriftung, deren Wörter nur wie eine Aktion der Tabelle
+aussehen.
 
 ## In der CI geprüft
 

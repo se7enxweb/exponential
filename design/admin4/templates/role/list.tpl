@@ -43,8 +43,8 @@
         <label for="role-search">{'Find a role'|i18n( 'design/admin/role/list' )}</label>
         <div class="a4-searchrow">
             <input type="search" id="role-search" name="q" value="{$search|wash}" autocomplete="off" maxlength="100" aria-describedby="role-search-help" />
-            <button type="submit" class="a4-btn a4-btn-primary">{'Search'|i18n( 'design/admin/role/list' )}</button>
-            {if $search|ne( '' )}<a class="a4-btn" href={concat( '/role/list', $sort_part )|ezurl}>{'Clear search'|i18n( 'design/admin/role/list' )}</a>{/if}
+            <button type="submit" class="a4-btn a4-btn-primary"><span class="a4-icon a4-bi-search" aria-hidden="true"></span>{'Search'|i18n( 'design/admin/role/list' )}</button>
+            {if $search|ne( '' )}<a class="a4-btn" href={concat( '/role/list', $sort_part )|ezurl}><span class="a4-icon a4-bi-search" aria-hidden="true"></span>{'Clear search'|i18n( 'design/admin/role/list' )}</a>{/if}
         </div>
         <span class="a4-help" id="role-search-help">{'Any part of the name, or the ID. Upper and lower case are the same.'|i18n( 'design/admin/role/list' )}</span>
     </div>
@@ -109,10 +109,10 @@
             </ul>
         </div>
         <div class="a4-actions">
-            <a class="a4-btn a4-btn-small" href={concat( '/role/view/', $role_id )|ezurl} aria-describedby="{$card_id}-title" title="{'View'|i18n( 'design/admin/role/list' )|wash}">{'View'|i18n( 'design/admin/role/list' )}</a>
-            <a class="a4-btn a4-btn-small" href={concat( '/role/edit/', $role_id )|ezurl} aria-describedby="{$card_id}-title" title="{'Edit the <%role_name> role.'|i18n( 'design/admin/role/list',, hash( '%role_name', $role.name ) )|wash}">{'Edit'|i18n( 'design/admin/role/list' )}</a>
-            <a class="a4-btn a4-btn-small" href={concat( '/role/assign/', $role_id )|ezurl} aria-describedby="{$card_id}-title" title="{'Assign the <%role_name> role to a user or a user group.'|i18n( 'design/admin/role/list',, hash( '%role_name', $role.name ) )|wash}">{'Assign'|i18n( 'design/admin/role/list' )}</a>
-            <a class="a4-btn a4-btn-small" href={concat( '/role/copy/', $role_id )|ezurl} aria-describedby="{$card_id}-title" title="{'Copy the <%role_name> role.'|i18n( 'design/admin/role/list',, hash( '%role_name', $role.name ) )|wash}">{'Copy'|i18n( 'design/admin/role/list' )}</a>
+            <a class="a4-btn a4-btn-small" href={concat( '/role/view/', $role_id )|ezurl} aria-describedby="{$card_id}-title" title="{'View'|i18n( 'design/admin/role/list' )|wash}"><span class="a4-icon a4-bi-box-arrow-in-right" aria-hidden="true"></span>{'View'|i18n( 'design/admin/role/list' )}</a>
+            <a class="a4-btn a4-btn-small" href={concat( '/role/edit/', $role_id )|ezurl} aria-describedby="{$card_id}-title" title="{'Edit the <%role_name> role.'|i18n( 'design/admin/role/list',, hash( '%role_name', $role.name ) )|wash}"><span class="a4-icon a4-bi-pencil" aria-hidden="true"></span>{'Edit'|i18n( 'design/admin/role/list' )}</a>
+            <a class="a4-btn a4-btn-small" href={concat( '/role/assign/', $role_id )|ezurl} aria-describedby="{$card_id}-title" title="{'Assign the <%role_name> role to a user or a user group.'|i18n( 'design/admin/role/list',, hash( '%role_name', $role.name ) )|wash}"><span class="a4-icon a4-bi-link-45deg" aria-hidden="true"></span>{'Assign'|i18n( 'design/admin/role/list' )}</a>
+            <a class="a4-btn a4-btn-small" href={concat( '/role/copy/', $role_id )|ezurl} aria-describedby="{$card_id}-title" title="{'Copy the <%role_name> role.'|i18n( 'design/admin/role/list',, hash( '%role_name', $role.name ) )|wash}"><span class="a4-icon a4-bi-files" aria-hidden="true"></span>{'Copy'|i18n( 'design/admin/role/list' )}</a>
         </div>
     </div>
     <dl class="a4-facts">
@@ -152,13 +152,13 @@
 
 <div class="a4-toolbar is-bottom">
     <div class="a4-actions">
-        <button type="submit" class="a4-btn a4-btn-primary" name="NewButton" value="1" title="{'Create a new role.'|i18n( 'design/admin/role/list' )}">{'New role'|i18n( 'design/admin/role/list' )}</button>
+        <button type="submit" class="a4-btn a4-btn-primary" name="NewButton" value="1" title="{'Create a new role.'|i18n( 'design/admin/role/list' )}"><span class="a4-icon a4-bi-plus-lg" aria-hidden="true"></span>{'New role'|i18n( 'design/admin/role/list' )}</button>
         {if $roles|count|gt( 0 )}
         <details class="a4-confirm">
             <summary>{'Remove selected'|i18n( 'design/admin/role/list' )}</summary>
             <div>
                 <p>{'The ticked roles are removed for good, with their policies. Every user and group they are assigned to loses what they gave. This cannot be undone.'|i18n( 'design/admin/role/list' )} <span id="role-selected-count" aria-live="polite"></span></p>
-                <button type="submit" class="a4-btn a4-btn-danger" name="RemoveButton" value="1" title="{'Remove selected roles.'|i18n( 'design/admin/role/list' )}">{'Remove the ticked roles'|i18n( 'design/admin/role/list' )}</button>
+                <button type="submit" class="a4-btn a4-btn-danger" name="RemoveButton" value="1" title="{'Remove selected roles.'|i18n( 'design/admin/role/list' )}"><span class="a4-icon a4-bi-trash" aria-hidden="true"></span>{'Remove the ticked roles'|i18n( 'design/admin/role/list' )}</button>
             </div>
         </details>
         {/if}

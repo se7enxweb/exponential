@@ -87,8 +87,8 @@
             {/if}
         </div>
         <div class="a4-actions">
-            <a class="a4-btn a4-btn-small" href={concat( $module.functions.classlist.uri, '/', $group.id )|ezurl} aria-describedby="{$card_id}-title" title="{'Open'|i18n( 'design/admin/class/grouplist' )|wash}">{'Open'|i18n( 'design/admin/class/grouplist' )}</a>
-            <a class="a4-btn a4-btn-small" href={concat( $module.functions.groupedit.uri, '/', $group.id )|ezurl} aria-describedby="{$card_id}-title" title="{'Edit the <%class_group_name> class group.'|i18n( 'design/admin/class/grouplist',, hash( '%class_group_name', $group.name ) )|wash}">{'Edit'|i18n( 'design/admin/class/grouplist' )}</a>
+            <a class="a4-btn a4-btn-small" href={concat( $module.functions.classlist.uri, '/', $group.id )|ezurl} aria-describedby="{$card_id}-title" title="{'Open'|i18n( 'design/admin/class/grouplist' )|wash}"><span class="a4-icon a4-bi-box-arrow-in-right" aria-hidden="true"></span>{'Open'|i18n( 'design/admin/class/grouplist' )}</a>
+            <a class="a4-btn a4-btn-small" href={concat( $module.functions.groupedit.uri, '/', $group.id )|ezurl} aria-describedby="{$card_id}-title" title="{'Edit the <%class_group_name> class group.'|i18n( 'design/admin/class/grouplist',, hash( '%class_group_name', $group.name ) )|wash}"><span class="a4-icon a4-bi-pencil" aria-hidden="true"></span>{'Edit'|i18n( 'design/admin/class/grouplist' )}</a>
         </div>
     </div>
     {if and( $info, $info.class_count|gt( 0 ) )}
@@ -135,8 +135,8 @@
 
 <div class="a4-toolbar is-bottom">
     <div class="a4-actions">
-        <button type="submit" class="a4-btn a4-btn-outline-danger" name="RemoveGroupButton" value="1" aria-describedby="classgroups-remove-help" title="{'Remove the selected class groups. This will also remove all classes that only exist within the selected groups.'|i18n( 'design/admin/class/grouplist' )}"{if $groups|count|eq( 0 )} disabled="disabled"{/if}>{'Remove selected'|i18n( 'design/admin/class/grouplist' )}</button>
-        <button type="submit" class="a4-btn" name="NewGroupButton" value="1" title="{'Create a new class group.'|i18n( 'design/admin/class/grouplist' )}">{'New class group'|i18n( 'design/admin/class/grouplist' )}</button>
+        <button type="submit" class="a4-btn a4-btn-outline-danger" name="RemoveGroupButton" value="1" aria-describedby="classgroups-remove-help" title="{'Remove the selected class groups. This will also remove all classes that only exist within the selected groups.'|i18n( 'design/admin/class/grouplist' )}"{if $groups|count|eq( 0 )} disabled="disabled"{/if}><span class="a4-icon a4-bi-trash" aria-hidden="true"></span>{'Remove selected'|i18n( 'design/admin/class/grouplist' )}</button>
+        <button type="submit" class="a4-btn" name="NewGroupButton" value="1" title="{'Create a new class group.'|i18n( 'design/admin/class/grouplist' )}"><span class="a4-icon a4-bi-plus-lg" aria-hidden="true"></span>{'New class group'|i18n( 'design/admin/class/grouplist' )}</button>
     </div>
     <p class="a4-meta" id="classgroups-remove-help">{'Remove selected asks for confirmation first and lists the classes and objects that would go.'|i18n( 'design/admin/class/grouplist' )} <span class="exp-selected-count" data-for="DeleteIDArray[]" aria-live="polite"></span></p>
 </div>
@@ -168,7 +168,7 @@
     <td>{if $latest.modifier.contentobject}{$latest.modifier.contentobject.name|wash}{/if}</td>
     <td>{$latest.modified|l10n( shortdatetime )}</td>
     <td class="a4-num">{$latest.object_count}</td>
-    <td><a class="a4-btn a4-btn-small" href={concat( 'class/edit/', $latest.id, '/(language)/', $latest.top_priority_language_locale )|ezurl} title="{'Edit the <%class_name> class.'|i18n( 'design/admin/class/grouplist',, hash( '%class_name', $latest.name ) )|wash}">{'Edit'|i18n( 'design/admin/class/grouplist' )}</a></td>
+    <td><a class="a4-btn a4-btn-small" href={concat( 'class/edit/', $latest.id, '/(language)/', $latest.top_priority_language_locale )|ezurl} title="{'Edit the <%class_name> class.'|i18n( 'design/admin/class/grouplist',, hash( '%class_name', $latest.name ) )|wash}"><span class="a4-icon a4-bi-pencil" aria-hidden="true"></span>{'Edit'|i18n( 'design/admin/class/grouplist' )}</a></td>
 </tr>
 {/foreach}
 </tbody>

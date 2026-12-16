@@ -16,7 +16,7 @@
         {/if}
         <p class="a4-pagehead-sub">{'Nothing is sent or run here: Save writes the settings to settings/override/migration.ini.append.php. The credential is a name; its value stays in Setup > Secrets or in the environment.'|i18n( 'design/admin/migration' )}</p>
     </div>
-    <div class="a4-pagehead-actions"><a class="a4-btn" href={'exphelp/viewer/help/migrations/remotes-and-deploys.md'|ezurl}>{'Help'|i18n( 'design/admin/migration' )}</a></div>
+    <div class="a4-pagehead-actions"><a class="a4-btn" href={'exphelp/viewer/help/migrations/remotes-and-deploys.md'|ezurl}><span class="a4-icon a4-bi-question-circle" aria-hidden="true"></span>{'Help'|i18n( 'design/admin/migration' )}</a></div>
 </div>
 
 {include uri='design:migration/parts/tabs.tpl' view=$view can_run=$can_run can_rollback=$can_rollback}
@@ -59,9 +59,9 @@
         <pre class="a4-pre is-tall" tabindex="0" aria-label="{'The lines that will be written'|i18n( 'design/admin/migration' )|wash}">{$diff|wash}</pre>
     </div>
     <div class="a4-card-foot a4-actions">
-        <button type="submit" class="a4-btn" name="EditButton" value="1">{'Change'|i18n( 'design/admin/migration' )}</button>
-        <button type="submit" class="a4-btn a4-btn-primary" name="SaveButton" value="1">{'Save'|i18n( 'design/admin/migration' )}</button>
-        <a class="a4-btn a4-btn-ghost" href={'migration/remotes'|ezurl}>{'Cancel'|i18n( 'design/admin/migration' )}</a>
+        <button type="submit" class="a4-btn" name="EditButton" value="1"><span class="a4-icon a4-bi-pencil" aria-hidden="true"></span>{'Change'|i18n( 'design/admin/migration' )}</button>
+        <button type="submit" class="a4-btn a4-btn-primary" name="SaveButton" value="1"><span class="a4-icon a4-bi-floppy" aria-hidden="true"></span>{'Save'|i18n( 'design/admin/migration' )}</button>
+        <a class="a4-btn a4-btn-ghost" href={'migration/remotes'|ezurl}><span class="a4-icon a4-bi-x-lg" aria-hidden="true"></span>{'Cancel'|i18n( 'design/admin/migration' )}</a>
     </div>
 </section>
 {else}
@@ -192,9 +192,9 @@
     <div class="a4-card-head"><h2 class="a4-h3 a4-card-title" id="remote-step-5-title">{'5. Review'|i18n( 'design/admin/migration' )}</h2>
         <p class="a4-meta">{'Test the connection with the settings above, then review the lines that will be written.'|i18n( 'design/admin/migration' )}</p></div>
     <div class="a4-card-foot a4-actions">
-        <button type="submit" class="a4-btn" name="TestButton" value="1">{'Test connection'|i18n( 'design/admin/migration' )}</button>
-        <button type="submit" class="a4-btn a4-btn-primary" name="ReviewButton" value="1">{'Review'|i18n( 'design/admin/migration' )}</button>
-        <a class="a4-btn a4-btn-ghost" href={'migration/remotes'|ezurl}>{'Cancel'|i18n( 'design/admin/migration' )}</a>
+        <button type="submit" class="a4-btn" name="TestButton" value="1"><span class="a4-icon a4-bi-clipboard-check" aria-hidden="true"></span>{'Test connection'|i18n( 'design/admin/migration' )}</button>
+        <button type="submit" class="a4-btn a4-btn-primary" name="ReviewButton" value="1"><span class="a4-icon a4-bi-clipboard-check" aria-hidden="true"></span>{'Review'|i18n( 'design/admin/migration' )}</button>
+        <a class="a4-btn a4-btn-ghost" href={'migration/remotes'|ezurl}><span class="a4-icon a4-bi-x-lg" aria-hidden="true"></span>{'Cancel'|i18n( 'design/admin/migration' )}</a>
     </div>
 </section>
 {/if}
@@ -207,7 +207,7 @@
         <p class="a4-meta">{'Its settings are taken out of settings/override/migration.ini.append.php. Nothing changes on the remote, and its deploys stay in the history.'|i18n( 'design/admin/migration' )}</p></div>
     <div class="a4-card-foot a4-actions">
         <label class="a4-check"><input type="checkbox" name="ConfirmRemove" value="1" /> <span>{'Yes, remove this remote'|i18n( 'design/admin/migration' )}</span></label>
-        <button type="submit" class="a4-btn" name="RemoveButton" value="1">{'Remove'|i18n( 'design/admin/migration' )}</button>
+        <button type="submit" class="a4-btn" name="RemoveButton" value="1"><span class="a4-icon a4-bi-trash" aria-hidden="true"></span>{'Remove'|i18n( 'design/admin/migration' )}</button>
     </div>
 </section>
 </form>

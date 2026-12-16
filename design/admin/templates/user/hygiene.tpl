@@ -71,9 +71,9 @@
     <input type="hidden" name="HygieneToken" value="{$hygiene_confirm.token|wash}" />
     <div class="a4-actions">
         {if $hygiene_confirm.result.done}
-        <button class="a4-btn {if eq( $hygiene_confirm.action, 'disable' )}a4-btn-danger{else}a4-btn-primary{/if}" type="submit" name="ConfirmButton" value="1">{$action_names[$hygiene_confirm.action]|wash} ({$hygiene_confirm.result.done|count})</button>
+        <button class="a4-btn {if eq( $hygiene_confirm.action, 'disable' )}a4-btn-danger{else}a4-btn-primary{/if}" type="submit" name="ConfirmButton" value="1"><span class="a4-icon a4-bi-check-lg" aria-hidden="true"></span>{$action_names[$hygiene_confirm.action]|wash} ({$hygiene_confirm.result.done|count})</button>
         {/if}
-        <a class="a4-btn" href={$form_uri|ezurl}>{'Cancel'|i18n( 'design/admin/user/hygiene' )}</a>
+        <a class="a4-btn" href={$form_uri|ezurl}><span class="a4-icon a4-bi-x-lg" aria-hidden="true"></span>{'Cancel'|i18n( 'design/admin/user/hygiene' )}</a>
     </div>
 </section>
 </form>
@@ -166,8 +166,8 @@
     </div>
     <div class="a4-field">
         <div class="a4-actions">
-            <button type="submit" class="a4-btn a4-btn-primary" name="FilterButton" value="1">{'Show'|i18n( 'design/admin/user/hygiene' )}</button>
-            {if or( $hygiene_filters.q|ne( '' ), $hygiene_filters.group|gt( 0 ) )}<a class="a4-btn" href={concat( $uri, $hygiene_clear_query )|ezurl}>{'Clear'|i18n( 'design/admin/user/hygiene' )}</a>{/if}
+            <button type="submit" class="a4-btn a4-btn-primary" name="FilterButton" value="1"><span class="a4-icon a4-bi-search" aria-hidden="true"></span>{'Show'|i18n( 'design/admin/user/hygiene' )}</button>
+            {if or( $hygiene_filters.q|ne( '' ), $hygiene_filters.group|gt( 0 ) )}<a class="a4-btn" href={concat( $uri, $hygiene_clear_query )|ezurl}><span class="a4-icon a4-bi-eraser" aria-hidden="true"></span>{'Clear'|i18n( 'design/admin/user/hygiene' )}</a>{/if}
         </div>
     </div>
 </form>
@@ -240,15 +240,15 @@
 <div class="a4-toolbar is-bottom">
     <div class="a4-actions">
         {if $hygiene_accounts}
-        <button class="a4-btn" type="submit" name="DisableButton" value="1">{'Disable the ticked accounts'|i18n( 'design/admin/user/hygiene' )}</button>
-        <button class="a4-btn" type="submit" name="EnableButton" value="1">{'Enable the ticked accounts'|i18n( 'design/admin/user/hygiene' )}</button>
-        <button class="a4-btn" type="submit" name="UnlockButton" value="1">{'Unlock the ticked accounts'|i18n( 'design/admin/user/hygiene' )}</button>
+        <button class="a4-btn" type="submit" name="DisableButton" value="1"><span class="a4-icon a4-bi-toggle-off" aria-hidden="true"></span>{'Disable the ticked accounts'|i18n( 'design/admin/user/hygiene' )}</button>
+        <button class="a4-btn" type="submit" name="EnableButton" value="1"><span class="a4-icon a4-bi-toggle-on" aria-hidden="true"></span>{'Enable the ticked accounts'|i18n( 'design/admin/user/hygiene' )}</button>
+        <button class="a4-btn" type="submit" name="UnlockButton" value="1"><span class="a4-icon a4-bi-unlock" aria-hidden="true"></span>{'Unlock the ticked accounts'|i18n( 'design/admin/user/hygiene' )}</button>
         {if $hygiene_deactivate}
-        <button class="a4-btn" type="submit" name="DeactivateMoveButton" value="1" formaction={'user/deactivate'|ezurl}>{'Deactivate and move the ticked accounts'|i18n( 'design/admin/user/hygiene' )}</button>
-        <button class="a4-btn" type="submit" name="ReactivateMoveButton" value="1" formaction={'user/deactivate'|ezurl}>{'Reactivate and move back the ticked accounts'|i18n( 'design/admin/user/hygiene' )}</button>
+        <button class="a4-btn" type="submit" name="DeactivateMoveButton" value="1" formaction={'user/deactivate'|ezurl}><span class="a4-icon a4-bi-toggle-off" aria-hidden="true"></span>{'Deactivate and move the ticked accounts'|i18n( 'design/admin/user/hygiene' )}</button>
+        <button class="a4-btn" type="submit" name="ReactivateMoveButton" value="1" formaction={'user/deactivate'|ezurl}><span class="a4-icon a4-bi-arrow-left" aria-hidden="true"></span>{'Reactivate and move back the ticked accounts'|i18n( 'design/admin/user/hygiene' )}</button>
         {/if}
         {/if}
-        <button class="a4-btn" type="submit" name="ExportButton" value="1"{if $hygiene_account_count|eq( 0 )} disabled="disabled"{/if}>{'Export the list as CSV (%count)'|i18n( 'design/admin/user/hygiene',, hash( '%count', $hygiene_account_count ) )}</button>
+        <button class="a4-btn" type="submit" name="ExportButton" value="1"{if $hygiene_account_count|eq( 0 )} disabled="disabled"{/if}><span class="a4-icon a4-bi-download" aria-hidden="true"></span>{'Export the list as CSV (%count)'|i18n( 'design/admin/user/hygiene',, hash( '%count', $hygiene_account_count ) )}</button>
     </div>
     <p class="a4-meta" id="hygiene-selected-count" aria-live="polite"></p>
 </div>

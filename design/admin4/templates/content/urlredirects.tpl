@@ -49,7 +49,7 @@
     <td>{if $redirect.siteaccess|ne( '' )}{$redirect.siteaccess|wash}{else}{'Every siteaccess'|i18n( 'design/admin/content/urlimport' )}{/if}</td>
     <td>{$redirect.language|wash}</td>
     <td>{if $redirect.batch_id|gt( 0 )}<a href={concat( 'content/urlimporthistory/', $redirect.batch_id )|ezurl}>{'Import %id'|i18n( 'design/admin/content/urlimport',, hash( '%id', $redirect.batch_id ) )|wash}</a>{/if}</td>
-    <td><button type="submit" class="a4-btn a4-btn-small a4-btn-outline-danger" name="RemoveRedirectButton" value="{$redirect.id}" aria-label="{'Remove %address'|i18n( 'design/admin/content/urlimport',, hash( '%address', $redirect.source ) )|wash}" data-a4-confirm="{'Remove this redirect?'|i18n( 'design/admin/content/urlimport' )|wash}">{'Remove'|i18n( 'design/admin/content/urlimport' )}</button></td>
+    <td><button type="submit" class="a4-btn a4-btn-small a4-btn-outline-danger" name="RemoveRedirectButton" value="{$redirect.id}" aria-label="{'Remove %address'|i18n( 'design/admin/content/urlimport',, hash( '%address', $redirect.source ) )|wash}" data-a4-confirm="{'Remove this redirect?'|i18n( 'design/admin/content/urlimport' )|wash}"><span class="a4-icon a4-bi-trash" aria-hidden="true"></span>{'Remove'|i18n( 'design/admin/content/urlimport' )}</button></td>
 </tr>
 {/foreach}
 </tbody>
@@ -69,7 +69,7 @@
 
 <div class="a4-toolbar is-bottom">
     <div class="a4-actions">
-        <button type="submit" class="a4-btn a4-btn-outline-danger" name="RemoveSelectedRedirectsButton" value="1" data-a4-confirm="{'Remove the selected redirects?'|i18n( 'design/admin/content/urlimport' )|wash}">{'Remove selected'|i18n( 'design/admin/content/urlimport' )}</button>
+        <button type="submit" class="a4-btn a4-btn-outline-danger" name="RemoveSelectedRedirectsButton" value="1" data-a4-confirm="{'Remove the selected redirects?'|i18n( 'design/admin/content/urlimport' )|wash}"><span class="a4-icon a4-bi-trash" aria-hidden="true"></span>{'Remove selected'|i18n( 'design/admin/content/urlimport' )}</button>
     </div>
     <p class="a4-meta">{'A removed redirect stops working at once.'|i18n( 'design/admin/content/urlimport' )}</p>
 </div>

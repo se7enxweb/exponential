@@ -32,8 +32,8 @@
 
 <div class="a4-toolbar is-bottom">
     <div class="a4-actions">
-        <button class="a4-btn a4-btn-primary" type="submit" name="UpdatePolicy" value="1"{if not( $function_limitations )} disabled="disabled"{/if}>{'OK'|i18n( 'design/admin/role/policyedit' )}</button>
-        <button class="a4-btn" type="submit" name="DiscardChange" value="1">{'Cancel'|i18n( 'design/admin/role/policyedit' )}</button>
+        <button class="a4-btn a4-btn-primary" type="submit" name="UpdatePolicy" value="1"{if not( $function_limitations )} disabled="disabled"{/if}><span class="a4-icon a4-bi-check-lg" aria-hidden="true"></span>{'OK'|i18n( 'design/admin/role/policyedit' )}</button>
+        <button class="a4-btn" type="submit" name="DiscardChange" value="1"><span class="a4-icon a4-bi-x-lg" aria-hidden="true"></span>{'Cancel'|i18n( 'design/admin/role/policyedit' )}</button>
     </div>
     <p class="a4-meta">{'Both go back to the role editor.'|i18n( 'design/admin/role/policyedit' )}</p>
 </div>

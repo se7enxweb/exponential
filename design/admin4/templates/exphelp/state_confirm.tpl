@@ -15,7 +15,7 @@
         <form class="a4-actions" method="post" action={$help_state_url|ezurl}>
             <input type="hidden" name="HelpState" value="{$help_target|wash}" />
             <button type="submit" class="a4-btn a4-btn-danger" name="HelpStateConfirm" value="1">{if eq( $help_target, 'review' )}<span class="a4-icon a4-bi-arrow-counterclockwise" aria-hidden="true"></span> {'Back to Review'|i18n( 'kernel/exphelp' )}{else}<span class="a4-icon a4-bi-arrow-counterclockwise" aria-hidden="true"></span> {'Back to Draft'|i18n( 'kernel/exphelp' )}{/if}</button>
-            <button type="submit" class="a4-btn a4-btn-ghost" name="HelpStateCancel" value="1">{'Cancel'|i18n( 'kernel/exphelp' )}</button>
+            <button type="submit" class="a4-btn a4-btn-ghost" name="HelpStateCancel" value="1"><span class="a4-icon a4-bi-x-lg" aria-hidden="true"></span>{'Cancel'|i18n( 'kernel/exphelp' )}</button>
         </form>
     </section>
 </div>

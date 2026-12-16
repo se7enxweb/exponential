@@ -120,8 +120,8 @@
        panel still posts its fields. *}
     <div class="a4-actions">
         {if $multiedit_autosave_interval|gt(0)}<em id="multiedit-autosave" class="a4-content-multiedit-autosave" role="status" data-autosave-interval="{$multiedit_autosave_interval|wash}" data-autosave-track="{if $multiedit_autosave_track}1{else}0{/if}" data-text-saving="{'Saving drafts...'|i18n('design/admin/content/multiedit')|wash}" data-text-saved="{'Drafts saved at %time'|i18n('design/admin/content/multiedit')|wash}" data-text-error="{'Could not save the drafts'|i18n('design/admin/content/multiedit')|wash}"></em>{/if}
-        <input class="a4-btn a4-btn-small" type="button" id="multiedit-expand" value="{'Expand all'|i18n('design/admin/content/multiedit')}" title="{'Open every item.'|i18n('design/admin/content/multiedit')|wash}" />
-        <input class="a4-btn a4-btn-small" type="button" id="multiedit-collapse" value="{'Collapse all'|i18n('design/admin/content/multiedit')}" title="{'Close every item. Closed items are still saved and published; nothing is left out.'|i18n('design/admin/content/multiedit')|wash}" />
+        <button class="a4-btn a4-btn-small" type="button" id="multiedit-expand" value="{'Expand all'|i18n('design/admin/content/multiedit')}" title="{'Open every item.'|i18n('design/admin/content/multiedit')|wash}"><span class="a4-icon a4-bi-arrows-expand-vertical" aria-hidden="true"></span>{'Expand all'|i18n('design/admin/content/multiedit')}</button>
+        <button class="a4-btn a4-btn-small" type="button" id="multiedit-collapse" value="{'Collapse all'|i18n('design/admin/content/multiedit')}" title="{'Close every item. Closed items are still saved and published; nothing is left out.'|i18n('design/admin/content/multiedit')|wash}"><span class="a4-icon a4-bi-arrows-collapse-vertical" aria-hidden="true"></span>{'Collapse all'|i18n('design/admin/content/multiedit')}</button>
     </div>
 </div>
 

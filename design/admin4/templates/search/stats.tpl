@@ -66,8 +66,8 @@
         <label for="stats-search">{'Find a phrase'|i18n( 'design/admin/search/stats' )}</label>
         <div class="a4-searchrow">
             <input type="search" id="stats-search" name="q" value="{$search|wash}" autocomplete="off" maxlength="200" aria-describedby="stats-search-help" />
-            <button type="submit" class="a4-btn a4-btn-primary">{'Search'|i18n( 'design/admin/search/stats' )}</button>
-            {if $search|ne( '' )}<a class="a4-btn" href={concat( '/search/stats', $sort_part, $show_part )|ezurl}>{'Clear search'|i18n( 'design/admin/search/stats' )}</a>{/if}
+            <button type="submit" class="a4-btn a4-btn-primary"><span class="a4-icon a4-bi-search" aria-hidden="true"></span>{'Search'|i18n( 'design/admin/search/stats' )}</button>
+            {if $search|ne( '' )}<a class="a4-btn" href={concat( '/search/stats', $sort_part, $show_part )|ezurl}><span class="a4-icon a4-bi-search" aria-hidden="true"></span>{'Clear search'|i18n( 'design/admin/search/stats' )}</a>{/if}
         </div>
         <span class="a4-help" id="stats-search-help">{'Any part of a phrase. Upper and lower case are the same.'|i18n( 'design/admin/search/stats' )}</span>
     </div>
@@ -133,7 +133,7 @@
     <td class="a4-num">{$phrase.phrase_count}</td>
     <td class="a4-search-bar-col" aria-hidden="true">{if $page_max|gt( 0 )}<span class="a4-meter{if $phrase.result_count|eq( 0 )} is-warn{/if}"><span class="a4-pct-{div( mul( $phrase.phrase_count, 100 ), $page_max )|round}"></span></span>{/if}</td>
     <td class="a4-num">{$phrase.result_count|l10n( number )}</td>
-    <td>{if is_set( $queries[$phrase.id] )}<a class="a4-btn a4-btn-small" href={concat( '/content/search', $queries[$phrase.id] )|ezurl} title="{'Run this search in the administration interface to see what it finds now.'|i18n( 'design/admin/search/stats' )}">{'Search now'|i18n( 'design/admin/search/stats' )}</a>{/if}</td>
+    <td>{if is_set( $queries[$phrase.id] )}<a class="a4-btn a4-btn-small" href={concat( '/content/search', $queries[$phrase.id] )|ezurl} title="{'Run this search in the administration interface to see what it finds now.'|i18n( 'design/admin/search/stats' )}"><span class="a4-icon a4-bi-search" aria-hidden="true"></span>{'Search now'|i18n( 'design/admin/search/stats' )}</a>{/if}</td>
 </tr>
 {/foreach}
 </tbody>
@@ -171,11 +171,11 @@
         <summary>{'Reset statistics'|i18n( 'design/admin/search/stats' )}</summary>
         <div>
             <p>{'This removes all %count recorded phrases and their counts for good, not only those shown. It cannot be undone.'|i18n( 'design/admin/search/stats',, hash( '%count', $total ) )}</p>
-            <button type="submit" class="a4-btn a4-btn-danger" name="ResetSearchStatsButton" value="{'Reset statistics'|i18n( 'design/admin/search/stats' )}" title="{'Clear the search log.'|i18n( 'design/admin/search/stats' )}">{'Remove all recorded phrases'|i18n( 'design/admin/search/stats' )}</button>
+            <button type="submit" class="a4-btn a4-btn-danger" name="ResetSearchStatsButton" value="{'Reset statistics'|i18n( 'design/admin/search/stats' )}" title="{'Clear the search log.'|i18n( 'design/admin/search/stats' )}"><span class="a4-icon a4-bi-arrow-counterclockwise" aria-hidden="true"></span>{'Remove all recorded phrases'|i18n( 'design/admin/search/stats' )}</button>
         </div>
     </details>
 {else}
-    <button type="submit" class="a4-btn" name="ResetSearchStatsButton" value="{'Reset statistics'|i18n( 'design/admin/search/stats' )}" disabled="disabled">{'Reset statistics'|i18n( 'design/admin/search/stats' )}</button>
+    <button type="submit" class="a4-btn" name="ResetSearchStatsButton" value="{'Reset statistics'|i18n( 'design/admin/search/stats' )}" disabled="disabled"><span class="a4-icon a4-bi-arrow-counterclockwise" aria-hidden="true"></span>{'Reset statistics'|i18n( 'design/admin/search/stats' )}</button>
     <p class="a4-meta">{'There is nothing to reset.'|i18n( 'design/admin/search/stats' )}</p>
 {/if}
 </div>

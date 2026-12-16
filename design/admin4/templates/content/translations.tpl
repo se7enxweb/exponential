@@ -143,8 +143,8 @@
 <div class="a4-toolbar controlbar">
     <p class="a4-meta">{'Removing a language takes away the possibility to write in it. It never deletes content: a language that any object or class has is refused.'|i18n( 'design/admin/content/translations' )}</p>
     <div class="a4-actions">
-        <button type="submit" class="a4-btn a4-btn-danger" name="RemoveButton" id="language-remove" value="{'Remove selected'|i18n( 'design/admin/content/translations' )}" title="{'Remove selected languages.'|i18n( 'design/admin/content/translations' )}"{if $language_summary.removable|eq(0)} disabled="disabled"{/if}>{'Remove selected'|i18n( 'design/admin/content/translations' )}</button>
-        <button type="submit" class="a4-btn" name="NewButton" value="{'Add language'|i18n( 'design/admin/content/translations' )}" title="{'Add a new language. The new language can then be used when translating content.'|i18n( 'design/admin/content/translations' )}">{'Add language'|i18n( 'design/admin/content/translations' )}</button>
+        <button type="submit" class="a4-btn a4-btn-danger" name="RemoveButton" id="language-remove" value="{'Remove selected'|i18n( 'design/admin/content/translations' )}" title="{'Remove selected languages.'|i18n( 'design/admin/content/translations' )}"{if $language_summary.removable|eq(0)} disabled="disabled"{/if}><span class="a4-icon a4-bi-trash" aria-hidden="true"></span>{'Remove selected'|i18n( 'design/admin/content/translations' )}</button>
+        <button type="submit" class="a4-btn" name="NewButton" value="{'Add language'|i18n( 'design/admin/content/translations' )}" title="{'Add a new language. The new language can then be used when translating content.'|i18n( 'design/admin/content/translations' )}"><span class="a4-icon a4-bi-plus-lg" aria-hidden="true"></span>{'Add language'|i18n( 'design/admin/content/translations' )}</button>
     </div>
 </div>
 </section>

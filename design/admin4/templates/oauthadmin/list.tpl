@@ -71,7 +71,7 @@
         </div>
         <div class="a4-card-actions">
             <a class="a4-btn a4-btn-small" href={concat( $module.functions.view.uri, '/', $application.id )|ezurl}
-               aria-label="{'View the application %name'|i18n( 'design/admin/oauthadmin',, hash( '%name', $application.name ) )|wash}"><span class="a4-icon a4-bi-eye" aria-hidden="true"></span>{'View'|i18n( 'design/admin/oauthadmin' )}</a>
+               aria-label="{'View the application %name'|i18n( 'design/admin/oauthadmin',, hash( '%name', $application.name ) )|wash}"><span class="a4-icon a4-bi-box-arrow-in-right" aria-hidden="true"></span>{'View'|i18n( 'design/admin/oauthadmin' )}</a>
             <a class="a4-btn a4-btn-small" href={concat( $module.functions.edit.uri, '/', $application.id )|ezurl}
                aria-label="{'Edit the <%application_name> application.'|i18n( 'extension/oauthadmin',, hash( '%application_name', $application.name ) )|wash}"><span class="a4-icon a4-bi-pencil" aria-hidden="true"></span>{'Edit'|i18n( 'extension/oauthadmin' )}</a>
         </div>

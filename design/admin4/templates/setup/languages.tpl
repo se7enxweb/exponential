@@ -125,7 +125,7 @@
         <option value="fallback"{if $language_show|eq( 'fallback' )} selected="selected"{/if}>{'Translated through a fallback'|i18n( 'design/admin/setup/languages' )}</option>
         <option value="untranslated"{if $language_show|eq( 'untranslated' )} selected="selected"{/if}>{'In the English source texts'|i18n( 'design/admin/setup/languages' )}</option>
     </select>
-    <button type="submit" class="a4-btn">{'Show'|i18n( 'design/admin/setup/languages' )}</button>
+    <button type="submit" class="a4-btn"><span class="a4-icon a4-bi-box-arrow-in-right" aria-hidden="true"></span>{'Show'|i18n( 'design/admin/setup/languages' )}</button>
 </form>
 
 {if $language_rows|count|gt( 0 )}

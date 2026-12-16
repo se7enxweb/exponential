@@ -73,9 +73,9 @@
 <form name="languageform" action={$module.functions.translations.uri|ezurl} method="post" class="a4-actions">
     <input type="hidden" name="DeleteIDArray[]" value="{$translation.id}" />
     {if and( $language.removable, $is_interface|not )}
-    <button type="submit" class="a4-btn a4-btn-danger" name="RemoveButton" value="{'Remove'|i18n( 'design/admin/content/translationview' )}">{'Remove %name'|i18n( 'design/admin/content/translationview',, hash( '%name', $language.name ) )|wash}</button>
+    <button type="submit" class="a4-btn a4-btn-danger" name="RemoveButton" value="{'Remove'|i18n( 'design/admin/content/translationview' )}"><span class="a4-icon a4-bi-trash" aria-hidden="true"></span>{'Remove %name'|i18n( 'design/admin/content/translationview',, hash( '%name', $language.name ) )|wash}</button>
     {else}
-    <button type="submit" class="a4-btn a4-btn-danger button-disabled" name="RemoveButton" value="{'Remove'|i18n( 'design/admin/content/translationview' )}" disabled="disabled">{'Remove %name'|i18n( 'design/admin/content/translationview',, hash( '%name', $language.name ) )|wash}</button>
+    <button type="submit" class="a4-btn a4-btn-danger button-disabled" name="RemoveButton" value="{'Remove'|i18n( 'design/admin/content/translationview' )}" disabled="disabled"><span class="a4-icon a4-bi-trash" aria-hidden="true"></span>{'Remove %name'|i18n( 'design/admin/content/translationview',, hash( '%name', $language.name ) )|wash}</button>
     {/if}
 </form>
 </section>

@@ -33,8 +33,8 @@
 
 <div class="a4-toolbar is-bottom">
     <div class="a4-actions">
-        <button type="submit" class="a4-btn a4-btn-primary" name="CopyRoleButton" value="1"{if first_set( $grant_blocked, 0 )|gt( 0 )} disabled="disabled"{/if}>{'Make the copy'|i18n( 'design/admin/role/copy' )}</button>
-        <button type="submit" class="a4-btn" name="CancelCopyButton" value="1">{'Cancel'|i18n( 'design/admin/role/copy' )}</button>
+        <button type="submit" class="a4-btn a4-btn-primary" name="CopyRoleButton" value="1"{if first_set( $grant_blocked, 0 )|gt( 0 )} disabled="disabled"{/if}><span class="a4-icon a4-bi-files" aria-hidden="true"></span>{'Make the copy'|i18n( 'design/admin/role/copy' )}</button>
+        <button type="submit" class="a4-btn" name="CancelCopyButton" value="1"><span class="a4-icon a4-bi-x-lg" aria-hidden="true"></span>{'Cancel'|i18n( 'design/admin/role/copy' )}</button>
     </div>
 </div>
 

@@ -20,16 +20,16 @@
 
 <div id="controlbar-top" class="controlbar controlbar-fixed a4-toolbar a4-class-editbar">
 <div class="a4-actions">
-    <button class="a4-btn a4-btn-primary" type="submit" name="StoreButton" value="1" title="{'Store changes and exit from edit mode.'|i18n( 'design/admin/class/edit' )|wash}">{'OK'|i18n( 'design/admin/class/edit' )}</button>
+    <button class="a4-btn a4-btn-primary" type="submit" name="StoreButton" value="1" title="{'Store changes and exit from edit mode.'|i18n( 'design/admin/class/edit' )|wash}"><span class="a4-icon a4-bi-floppy" aria-hidden="true"></span>{'OK'|i18n( 'design/admin/class/edit' )}</button>
     {if eq( ezini( 'ClassSettings', 'ApplyButton', 'content.ini' ), 'enabled' )}
-    <button class="a4-btn" type="submit" name="ApplyButton" value="1" title="{'Store changes and continue editing.'|i18n( 'design/admin/class/edit' )|wash}">{'Apply'|i18n( 'design/admin/class/edit' )}</button>
+    <button class="a4-btn" type="submit" name="ApplyButton" value="1" title="{'Store changes and continue editing.'|i18n( 'design/admin/class/edit' )|wash}"><span class="a4-icon a4-bi-check-lg" aria-hidden="true"></span>{'Apply'|i18n( 'design/admin/class/edit' )}</button>
     {/if}
-    <button class="a4-btn" type="submit" name="DiscardButton" value="1" title="{'Discard all changes and exit from edit mode.'|i18n( 'design/admin/class/edit' )|wash}">{'Cancel'|i18n( 'design/admin/class/edit' )}</button>
+    <button class="a4-btn" type="submit" name="DiscardButton" value="1" title="{'Discard all changes and exit from edit mode.'|i18n( 'design/admin/class/edit' )|wash}"><span class="a4-icon a4-bi-x-lg" aria-hidden="true"></span>{'Cancel'|i18n( 'design/admin/class/edit' )}</button>
 </div>
 <div class="a4-actions">
     <label class="a4-sr-only" for="DataTypeStringTop">{'Attribute type'|i18n( 'design/admin/class/edit' )}</label>
     {include uri="design:class/datatypes.tpl" name='DataTypes' id_name='DataTypeStringTop' selection_name='DataTypeString' datatypes=$datatypes current=$datatype}
-    <button class="a4-btn" type="submit" name="NewButton" id="NewButtonTop" value="1" title="{'Add a new attribute to the class. Use the menu on the left to select the attribute type.'|i18n( 'design/admin/class/edit' )|wash}">{'Add attribute'|i18n( 'design/admin/class/edit' )}</button>
+    <button class="a4-btn" type="submit" name="NewButton" id="NewButtonTop" value="1" title="{'Add a new attribute to the class. Use the menu on the left to select the attribute type.'|i18n( 'design/admin/class/edit' )|wash}"><span class="a4-icon a4-bi-plus-lg" aria-hidden="true"></span>{'Add attribute'|i18n( 'design/admin/class/edit' )}</button>
 </div>
 </div>
 
@@ -228,19 +228,19 @@
 
 <div class="a4-toolbar is-bottom">
     <div class="a4-actions">
-        <button class="a4-btn a4-btn-outline-danger" type="submit" name="RemoveButton" value="1" title="{'Remove the selected attributes.'|i18n( 'design/admin/class/edit' )|wash}"{if $attributes|not} disabled="disabled"{/if}>{'Remove selected attributes'|i18n( 'design/admin/class/edit' )}</button>
+        <button class="a4-btn a4-btn-outline-danger" type="submit" name="RemoveButton" value="1" title="{'Remove the selected attributes.'|i18n( 'design/admin/class/edit' )|wash}"{if $attributes|not} disabled="disabled"{/if}><span class="a4-icon a4-bi-trash" aria-hidden="true"></span>{'Remove selected attributes'|i18n( 'design/admin/class/edit' )}</button>
         <label class="a4-sr-only" for="DataTypeString">{'Attribute type'|i18n( 'design/admin/class/edit' )}</label>
         {include uri="design:class/datatypes.tpl" name=DataTypes id_name=DataTypeString datatypes=$datatypes current=$datatype}
-        <button class="a4-btn" type="submit" name="NewButton" value="1" title="{'Add a new attribute to the class. Use the menu on the left to select the attribute type.'|i18n( 'design/admin/class/edit' )|wash}">{'Add attribute'|i18n( 'design/admin/class/edit' )}</button>
+        <button class="a4-btn" type="submit" name="NewButton" value="1" title="{'Add a new attribute to the class. Use the menu on the left to select the attribute type.'|i18n( 'design/admin/class/edit' )|wash}"><span class="a4-icon a4-bi-plus-lg" aria-hidden="true"></span>{'Add attribute'|i18n( 'design/admin/class/edit' )}</button>
     </div>
 </div>
 <div class="a4-toolbar is-bottom">
     <div class="a4-actions">
-        <button class="a4-btn a4-btn-primary" type="submit" name="StoreButton" value="1" title="{'Store changes and exit from edit mode.'|i18n( 'design/admin/class/edit' )|wash}">{'OK'|i18n( 'design/admin/class/edit' )}</button>
+        <button class="a4-btn a4-btn-primary" type="submit" name="StoreButton" value="1" title="{'Store changes and exit from edit mode.'|i18n( 'design/admin/class/edit' )|wash}"><span class="a4-icon a4-bi-floppy" aria-hidden="true"></span>{'OK'|i18n( 'design/admin/class/edit' )}</button>
         {if eq( ezini( 'ClassSettings', 'ApplyButton', 'content.ini' ), 'enabled' )}
-        <button class="a4-btn" type="submit" name="ApplyButton" value="1" title="{'Store changes and continue editing.'|i18n( 'design/admin/class/edit' )|wash}">{'Apply'|i18n( 'design/admin/class/edit' )}</button>
+        <button class="a4-btn" type="submit" name="ApplyButton" value="1" title="{'Store changes and continue editing.'|i18n( 'design/admin/class/edit' )|wash}"><span class="a4-icon a4-bi-check-lg" aria-hidden="true"></span>{'Apply'|i18n( 'design/admin/class/edit' )}</button>
         {/if}
-        <button class="a4-btn" type="submit" name="DiscardButton" value="1" title="{'Discard all changes and exit from edit mode.'|i18n( 'design/admin/class/edit' )|wash}">{'Cancel'|i18n( 'design/admin/class/edit' )}</button>
+        <button class="a4-btn" type="submit" name="DiscardButton" value="1" title="{'Discard all changes and exit from edit mode.'|i18n( 'design/admin/class/edit' )|wash}"><span class="a4-icon a4-bi-x-lg" aria-hidden="true"></span>{'Cancel'|i18n( 'design/admin/class/edit' )}</button>
     </div>
     <p class="a4-meta">{'OK stores the class and updates its objects; Apply stores it and keeps the form open; Cancel throws away the changes and goes back to the page you came from.'|i18n( 'design/admin/class/edit' )}</p>
 </div>

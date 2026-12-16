@@ -26,7 +26,7 @@
 </div>
 <div class="a4-toolbar is-bottom">
     <div class="a4-actions">
-        <button class="a4-btn a4-btn-outline-danger" type="submit" name="RemoveGroupButton" value="1" title="{'Remove the <%class_name> class from the selected class groups.'|i18n( 'design/admin/class/view',, hash( '%class_name', $class.name ) )|wash}">{'Remove from selected'|i18n( 'design/admin/class/view' )}</button>
+        <button class="a4-btn a4-btn-outline-danger" type="submit" name="RemoveGroupButton" value="1" title="{'Remove the <%class_name> class from the selected class groups.'|i18n( 'design/admin/class/view',, hash( '%class_name', $class.name ) )|wash}"><span class="a4-icon a4-bi-trash" aria-hidden="true"></span>{'Remove from selected'|i18n( 'design/admin/class/view' )}</button>
     {if sub( count( $class.group_list ), count( $class.ingroup_list ) )}
         <label class="a4-sr-only" for="classViewAddGroup">{'Class group'|i18n( 'design/admin/class/view' )}</label>
         <select id="classViewAddGroup" class="a4-input is-auto" name="ContentClass_group" title="{'Select a group that the <%class_name> class should be added to.'|i18n( 'design/admin/class/view',, hash( '%class_name', $class.name ) )|wash}">
@@ -36,7 +36,7 @@
             {/if}
         {/foreach}
         </select>
-        <button class="a4-btn" type="submit" name="AddGroupButton" value="1" title="{'Add the <%class_name> class to the group specified in the menu on the left.'|i18n( 'design/admin/class/view',, hash( '%class_name', $class.name ) )|wash}">{'Add to class group'|i18n( 'design/admin/class/view' )}</button>
+        <button class="a4-btn" type="submit" name="AddGroupButton" value="1" title="{'Add the <%class_name> class to the group specified in the menu on the left.'|i18n( 'design/admin/class/view',, hash( '%class_name', $class.name ) )|wash}"><span class="a4-icon a4-bi-plus-lg" aria-hidden="true"></span>{'Add to class group'|i18n( 'design/admin/class/view' )}</button>
     {else}
         <span class="a4-meta">{'The <%class_name> class already exists within all class groups.'|i18n( 'design/admin/class/view',, hash( '%class_name', $class.name ) )|wash}</span>
     {/if}
