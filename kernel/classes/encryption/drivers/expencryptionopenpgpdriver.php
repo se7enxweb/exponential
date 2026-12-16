@@ -140,10 +140,25 @@ class expEncryptionOpenPGPDriver implements expEncryptionDriver
         {
             $fingerprint = $this->ensurePublic( $key );
             if ( expEncryptionProcess::isWindows() )
-                return false;
-            // the signature on descriptor 3, the data on stdin: nothing touches the disk
-            $result = $this->gpg( array( '--status-fd', '2', '--enable-special-filenames', '--verify', '--', '-&3', '-' ), (string)$data,
-                                  array( 3 => (string)$signature ) );
+            {
+                // Windows has no descriptor 3: the signature (public, never the data) goes into a file of the keyring
+                $file = $this->home() . '/verify-' . bin2hex( random_bytes( 8 ) ) . '.sig';
+                file_put_contents( $file, (string)$signature );
+                try
+                {
+                    $result = $this->gpg( array( '--status-fd', '2', '--verify', '--', $file, '-' ), (string)$data );
+                }
+                finally
+                {
+                    @unlink( $file );
+                }
+            }
+            else
+            {
+                // the signature on descriptor 3, the data on stdin: nothing touches the disk
+                $result = $this->gpg( array( '--status-fd', '2', '--enable-special-filenames', '--verify', '--', '-&3', '-' ), (string)$data,
+                                      array( 3 => (string)$signature ) );
+            }
         }
         catch ( Throwable $e )
         {
