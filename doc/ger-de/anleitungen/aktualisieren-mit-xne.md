@@ -12,7 +12,9 @@ xne fügt alles darum herum hinzu: den Plan, die geprüfte Sicherung, die Datei�
 Weg zurück.
 
 Die Angaben auf dieser Seite sind die von **xne 0.3.0.10**, erschienen am 26. November 2026, dem Tag, an dem xne
-öffentlich wurde.
+öffentlich wurde, und die Änderungen bis **0.3.0.105** (16. Dezember 2026), die [Änderungen seit 0.3.0.10](#änderungen-seit-03010)
+auflistet. Das neueste veröffentlichte Release war beim Schreiben v0.3.0.29; was danach kam, erscheint mit dem nächsten
+veröffentlichten Release.
 
 [Anleitungen](README.md) · Verwandt: [Upgrade](aktualisieren.md), [Upgrade mit der Konsole](aktualisieren-mit-der-konsole.md),
 [11. Upgrade](../installation/11-aktualisieren.md), [Die Upgrade-Prüfung](upgrade-pruefung.md),
@@ -48,9 +50,10 @@ Jeder Befehl antwortet mit `PASS`, `FAIL` oder `REFUSED` und einem festen Exit-C
 11. [Mehrere Installationen](#mehrere-installationen)
 12. [Windows](#windows)
 13. [Prüfungen und Benachrichtigungen](#prüfungen-und-benachrichtigungen)
-14. [Befehle und Optionen](#befehle-und-optionen)
-15. [Was xne nie tut](#was-xne-nie-tut)
-16. [Grenzen](#grenzen)
+14. [Änderungen seit 0.3.0.10](#änderungen-seit-03010)
+15. [Befehle und Optionen](#befehle-und-optionen)
+16. [Was xne nie tut](#was-xne-nie-tut)
+17. [Grenzen](#grenzen)
 
 ## Wann xne, wann exp:upgrade allein
 
@@ -379,6 +382,67 @@ sind geplant. Siehe auch [Exponential unter Windows](../hilfe/exponential-unter-
 Die öffentliche API: `GET /status`, `GET /releases`, `GET /advisories?version=6.0.14`, `POST /check` und das signierte
 `POST /report` (HMAC-SHA256 mit einem Zeitstempel; eine Signatur, die mehr als 300 Sekunden abweicht, wird abgelehnt).
 
+## Änderungen seit 0.3.0.10
+
+Was ein Administrator von den Releases nach 0.3.0.10 bemerkt, das neueste zuletzt. `xne version` nennt das Release, das
+Sie haben; `xne help <Befehl>` ist immer das Handbuch dieses Releases.
+
+**Eigene Dateien, die ein Upgrade behält (0.3.0.24).** Eine Website kann eigene Änderungen in Dateien haben, die auch
+das Release ändert, oder eine eigene `robots.txt` oder `favicon.ico`. Nennen Sie sie, Dateien oder Ordner, in
+`settings/override/xne.ini.append.php` unter `[NetworkSettings] Keep[]=<Datei oder Ordner>` (oder `keep=` in
+`xne.conf`). Sie sind geschützt wie `settings/override`: nie geschrieben, nie als lokale Änderung aufgeführt, nie ein
+Unterschied in der Gesundheitsprüfung. Seit 0.3.0.74 bleibt eine behaltene, nicht versionierte Datei auch dann, wenn das
+Ziel-Release eine gleichnamige Datei hinzufügt, und ein Rollback lässt behaltene Dateien aus, die das Ziel gelöscht hat.
+
+**Ältere Installationen (0.3.0.29).** xne bringt eine Installation einer älteren Linie mit der Methode `migrate` auf
+Exponential 6.0.15: jedes Exponential 6.0.x; eZ Publish 3.10 und 4.x und die Community-Project-Builds (2011.9 bis
+2014.11); 5.x-Installationen nur mit Legacy; und 5.x-Hybridprojekte (Symfony), die zu einer eigenständigen Installation
+in einem neuen Ordner werden, den `--into` nennt, während das Projekt selbst unberührt bleibt. `xne detect` nennt das
+Quellprodukt, und `xne plan` zeigt die historische Datenbankkette, die Zuordnung der Extensions (behalten, durch einen
+Nachfolger ersetzt, entfernt, die eigenen der Website) und die Einstellungen, die sich ändern. Die neue Installation
+wird neben der alten aufgebaut und am Ende eingetauscht. Proben Sie es zuerst an einer Kopie.
+
+**Paket-Updates auf einer aktuellen Installation.** `xne upgrade --package=vendor/name:VERSION` bringt ein oder mehrere
+installierte Extension-Pakete oder Bibliotheken auf ein Release, mit Sicherung, einer Prüfung von `composer.lock`
+danach und automatischem Rollback. Es startet nicht und nennt die Dateien, wenn ein Paket, das es aktualisieren würde,
+ein Git-Checkout mit nicht committeten Änderungen ist (0.3.0.101); nicht versionierte Dateien ergeben nur eine Warnung.
+`--adopt` übernimmt eine Extension, die von Hand nach `extension/` kopiert wurde, `--adopt --unshare` eine, die ein Link
+in eine andere Installation ist. `--rebuild-lock` löst `composer.lock` für `composer.json` neu auf. Ein Metapaket, das
+das festgelegte Paket verlangt (etwa `se7enxweb/exponential-php-floor`), bewegt sich innerhalb der Vorgabe der Website
+mit (0.3.0.103); das Festlegen von explayouts 1.5.1 scheitert also nicht mehr an einem Floor-Release, das 1.4 verlangte.
+
+**Weniger halbe Zustände.** Die Bibliotheksstufe lässt Composer in einer bereitgestellten Kopie laufen und tauscht die
+geänderten Ordner auf einmal ein (0.3.0.69); ein Kernel-Upgrade über Git wird ebenso bereitgestellt und eingetauscht
+(0.3.0.97). Ein Fehler in der Bibliotheksstufe wird sofort zurückgerollt, die Datenbank bleibt unberührt (0.3.0.67).
+`maintenance=webserver` (0.3.0.91) lässt den Webserver die Wartungsseite ausliefern, sodass kein Besucher eine 500
+bekommt, während Dateien verschoben werden.
+
+**Ein Upgrade, dessen Lauf abgebrochen ist: `xne finish` (0.3.0.100, Alias `xne resume`).** Ein Lauf, der mittendrin
+beendet wurde (ein Zeitlimit einer Sitzung, ein Neustart), lässt seine Sicherung im Zustand `applying`.
+`xne finish [BACKUP-ID]` schließt ihn vorwärts ab: Es verweigert, solange die Sperre der Installation gehalten wird oder
+noch ein xne-Prozess an der Installation arbeitet, liest, was angekommen ist, verweigert Code, der nicht angekommen ist,
+führt aus, was fehlt (die ausstehenden Stufen von `exp:upgrade`, Schema-Korrekturen, Autoloads, Caches, Neustart,
+Wartung aus), prüft die Seiten und die Gesundheit und markiert die Sicherung als `applied`. Es rollt nie von sich aus
+zurück; `--dry-run` zeigt, was angekommen ist und was laufen würde, `--rollback` beendet den Lauf stattdessen mit einem
+Rollback. Beenden Sie nie ein laufendes xne; lassen Sie lange Upgrades abgekoppelt laufen (zum Beispiel in `screen`).
+
+**Schema-Korrekturen von Extensions.** Die Datenbankaktualisierungen von explayouts 1.5 und seinen Block-UUIDs laufen
+als Schema-Korrekturen der Extension (0.3.0.102). Eine Korrektur, die fehlende Spalten hinzufügt, läuft Anweisung für
+Anweisung und überspringt nur eine Anweisung, deren Objekt schon besteht; eine Tabelle, die eine frühere Stufe halb
+angelegt hat, hält den Lauf also nicht mehr an (0.3.0.104).
+
+**Die Upgrade-Sperre (0.3.0.105).** Eine `var/<site>/upgrade.lock`, die ein früherer Lauf als root mit root als
+Eigentümer hinterlassen hat, erhält vor `exp:upgrade` den Eigentümer der Installation; der Kernel meldet also nicht mehr
+"another upgrade is running", wenn nichts läuft.
+
+**Berichte (0.3.0.74).** Nach jedem Kernel-Upgrade oder jeder Migration (nicht bei einem Probelauf, einem Lauf ohne
+Änderung oder einem reinen Paket-Update) sendet xne einen anonymen Bericht an install.exponential.earth: die Versionen
+vorher und nachher, die PHP-Linie, die Datenbank-Engine und das Ergebnis. Ein langsamer oder nicht erreichbarer
+Empfänger hält das Upgrade nie auf und lässt es nie scheitern. Abschalten mit `telemetry=off` (in `/etc/xne/xne.conf`,
+`--set telemetry=off`, `XNE_TELEMETRY=off` oder `Telemetry=off` im `[NetworkSettings]` der Installation),
+`EXP_SETUP_TELEMETRY=0` oder `DO_NOT_TRACK=1`; die Werkzeuge des Kernels, die xne startet, berichten dann ebenfalls
+nichts.
+
 ## Befehle und Optionen
 
 Globale Optionen: `--root=DIR`, `--json`, `--dry-run`, `--help`, `--php=PFAD`, `--set key=value` (jeder Schlüssel aus
@@ -389,8 +453,9 @@ Globale Optionen: `--root=DIR`, `--json`, `--dry-run`, `--help`, `--php=PFAD`, `
 | `xne detect` | Version, Art der Installation (`git`, `composer`, `files`), PHP, Eigentümer, Datenbanken, Extensions, Siteaccesse, Kernel-Werkzeuge |
 | `xne traps` | die bekannten Fallen, jede mit Stufe und Abhilfe |
 | `xne plan [--channel=stable\|beta\|main\|security] [--to=REF] [--method=auto\|filepatch\|git]` | Ziel, Dateizahlen, lokale Änderungen, Datenbankschritte, Fallen, Warnungen, `blocked`; ändert nichts |
-| `xne upgrade [Plan-Optionen] [--dry-run] [--accept=<id>]` | Plan, Sperre, geprüfte Sicherung, Dateien, Bibliotheken, Datenbank und Skripte, Abschluss, Gesundheitsprüfung; automatisches Rollback bei Fehlern |
+| `xne upgrade [Plan-Optionen] [--package=vendor/name:VERSION] [--adopt] [--rebuild-lock] [--into=DIR] [--dry-run] [--accept=<id>]` | Plan, Sperre, geprüfte Sicherung, Dateien, Bibliotheken, Datenbank und Skripte, Abschluss, Gesundheitsprüfung; automatisches Rollback bei Fehlern |
 | `xne rollback [BACKUP-ID] [--no-db] [--git-tag=TAG] [--dry-run]` | Dateien und Datenbank zurück auf eine Sicherung |
+| `xne finish [BACKUP-ID] [--dry-run] [--rollback]`, `xne resume` | schließt ein Upgrade ab, dessen Lauf abgebrochen ist, vorwärts (oder mit `--rollback` durch ein Rollback); seit 0.3.0.100 |
 | `xne backup`, `xne backups`, `xne verify-backup [BACKUP-ID]` | eine geprüfte Sicherung jetzt; die Liste; eine Sicherung zurückgelesen |
 | `xne sources [--refresh]` | die Release-Quellen in ihrer Rangfolge und das Ziel jedes Kanals |
 | `xne config` | jede wirksame Einstellung und woher sie kommt (Geheimnisse nie angezeigt) |
@@ -403,7 +468,7 @@ Globale Optionen: `--root=DIR`, `--json`, `--dry-run`, `--help`, `--php=PFAD`, `
 
 - Es ändert eine Installation nie ohne geprüfte Sicherung; schlägt die Sicherung fehl, ändert sich nichts.
 - Es hinterlässt nie eine halb aktualisierte Installation: Jeder Fehler nach der Sicherung rollt Dateien und Datenbank
-  zurück.
+  zurück. Einen Lauf, der von außen beendet wurde, schließt `xne finish` ab (siehe [Änderungen seit 0.3.0.10](#änderungen-seit-03010)).
 - Es löscht nie eine Datei: ausgemusterte Dateien und Dateien, die ein Rollback zurücknimmt, kommen in den
   Sicherungsordner.
 - Es überschreibt nie stillschweigend eine lokale Änderung: Jede wird in der Sicherung aufbewahrt und aufgeführt.
@@ -415,12 +480,14 @@ Globale Optionen: `--root=DIR`, `--json`, `--dry-run`, `--help`, `--php=PFAD`, `
 
 ## Grenzen
 
-- **Vorerst nur 6.x.** xne aktualisiert innerhalb von 6.x. Es erkennt 4.x- und 5.x-Installationen und reiht ihre
-  SQL-Update-Dateien in einem Plan auf, aber diese Ketten sind noch nicht fertig und getestet: nur planen, und
+- **Ältere Linien über `migrate` (0.3.0.29).** Bis 0.3.0.10 aktualisierte xne nur innerhalb von 6.x. Seit 0.3.0.29
+  migriert es Installationen von eZ Publish 3.10, 4.x und 5.x auf 6.0.15 (siehe
+  [Änderungen seit 0.3.0.10](#änderungen-seit-03010)); proben Sie es an einer Kopie. Den Hintergrund jedes Schritts
+  beschreiben
   [11.4 Von 3.10 bis 5.3](../installation/11-aktualisieren.md#114-von-310-bis-53-die-alte-kette) und
-  [11.5 Von 5.4 auf 6.0.0](../installation/11-aktualisieren.md#115-von-54-oder-590-auf-600) folgen.
+  [11.5 Von 5.4 auf 6.0.0](../installation/11-aktualisieren.md#115-von-54-oder-590-auf-600).
 - **Datenbanken:** siehe [Datenbanken](#datenbanken); die in 6.0.15 hinzugekommenen Treiber aktualisiert xne noch
   nicht.
 - **Geplant, ohne Termin:** Setup > Network in der Administration und Befehle `exp:network:*` in einer Installation (die
-  Extension `exp_network` im Repository von xne), eine Composer-Methode, die Ketten für 4.x und 5.x, nächtliche und
+  Extension `exp_network` im Repository von xne), eine Composer-Methode, nächtliche und
   Sicherheitskanäle mit automatischer Anwendung und der Windows-Installer.
