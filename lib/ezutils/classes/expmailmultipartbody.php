@@ -28,6 +28,21 @@ class expMailMultipartBody extends ezcMailText
     public $boundary = '';
 
     /**
+     * More parameters of the Content-Type header (name => value), e.g. protocol of multipart/encrypted.
+     *
+     * @var array
+     */
+    public $parameters = array();
+
+    /**
+     * The main type: multipart (the default), or another one for a prepared single part (application/pkcs7-mime of
+     * S/MIME, whose body is already base64).
+     *
+     * @var string
+     */
+    public $mainType = 'multipart';
+
+    /**
      * @param string $text the prepared body: preamble, parts and closing boundary
      * @param string $subType alternative, mixed, related ...
      * @param string $boundary
@@ -71,9 +86,26 @@ class expMailMultipartBody extends ezcMailText
     public function generateHeaders()
     {
         $subType = preg_replace( '/[^A-Za-z0-9!#$&^_.+-]/', '', (string)$this->subType );
-        $this->setHeader( 'Content-Type', 'multipart/' . ( $subType !== '' ? $subType : 'mixed' ) .
-                                          '; boundary="' . self::cleanBoundary( $this->boundary ) . '"' );
-        $this->setHeader( 'Content-Transfer-Encoding', self::identityEncoding( $this->encoding ) );
+        $parameters = '';
+        foreach ( (array)$this->parameters as $name => $value )
+        {
+            $name = preg_replace( '/[^A-Za-z0-9!#$&^_.+-]/', '', (string)$name );
+            if ( $name !== '' )
+                $parameters .= '; ' . $name . '="' . str_replace( array( '"', "\r", "\n" ), '', (string)$value ) . '"';
+        }
+        $mainType = preg_replace( '/[^a-z0-9.+-]/', '', strtolower( (string)$this->mainType ) );
+        if ( $mainType === '' || $mainType === 'multipart' )
+        {
+            $this->setHeader( 'Content-Type', 'multipart/' . ( $subType !== '' ? $subType : 'mixed' ) .
+                                              '; boundary="' . self::cleanBoundary( $this->boundary ) . '"' . $parameters );
+            $this->setHeader( 'Content-Transfer-Encoding', self::identityEncoding( $this->encoding ) );
+        }
+        else
+        {
+            // a prepared single part: its encoding is what the body already is (base64 of S/MIME)
+            $this->setHeader( 'Content-Type', $mainType . '/' . $subType . $parameters );
+            $this->setHeader( 'Content-Transfer-Encoding', strtolower( (string)$this->encoding ) === 'base64' ? 'base64' : self::identityEncoding( $this->encoding ) );
+        }
         // the headers of ezcMailPart (Content-Disposition and the headers set on the part), not the text/* ones of
         // ezcMailText
         return ezcMailPart::generateHeaders();
