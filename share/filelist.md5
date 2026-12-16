@@ -3664,7 +3664,7 @@ b2661906876c559f0a805cd1378d55b7  doc/changelogs/4.4/unstable/CHANGELOG-4.4.0bet
 3c780980b22c0994450e0b01f0ca9918  doc/changelogs/6.0/6.0.12.md
 20b7c5140c27148705a8bd11861002ef  doc/changelogs/6.0/6.0.13.md
 ba21ca58f6986ff6840de87589ad6858  doc/changelogs/6.0/6.0.14.md
-72c8f12e53330c0788a38e8189051eef  doc/changelogs/6.0/6.0.15.md
+74fbe1b538e7dadf28187b27121da944  doc/changelogs/6.0/6.0.15.md
 62a27cc345f6ef69f2f8bc85123ba051  doc/changelogs/6.0/6.0.2.md
 e170c3ef800c56fbe5d1af34b1041349  doc/changelogs/6.0/6.0.3.md
 377335ec93c70a1ae3abf53e956c2bee  doc/changelogs/6.0/6.0.4.md
@@ -26287,7 +26287,7 @@ c363421d42930e0f43208d87f8de7c3a  kernel/classes/ezcontentfunctions.php
 aa1e71691fee63cecbcf9a7a7e583698  kernel/classes/ezcontentlanguage.php
 e1b5a430bb122e0862f0be728b7acc70  kernel/classes/ezcontentobject.php
 8d0b64560b90445ae64fdeda995fece9  kernel/classes/ezcontentobjectassignmenthandler.php
-608863d208f549329e66306c90fbbcd1  kernel/classes/ezcontentobjectattribute.php
+1fbae886e7bb18c8e799810bc1bec287  kernel/classes/ezcontentobjectattribute.php
 5952412606856c73114b64187e87c938  kernel/classes/ezcontentobjectedithandler.php
 8f7544be47cae4af37cb84d75fff631a  kernel/classes/ezcontentobjectoperations.php
 3e181e965109cb4dfeff2a196257e5aa  kernel/classes/ezcontentobjecttranslation.php
@@ -27077,7 +27077,7 @@ cc685aead8cb4855eac2315619942ceb  kernel/common/ezpackageoperator.php
 093f83ea21a740542add106d115b7541  kernel/common/ezpsiteaccessmenuoperator.php
 0962b380283b77d7e8d748fd0c4b64c1  kernel/common/ezpsiteaccessurloperator.php
 6bfdf87fcdba86ebd54462c1f88dae6c  kernel/common/ezsimpletagsoperator.php
-e4bdbf6207b30382f37fa38a41b16959  kernel/common/eztemplateautoload.php
+0b9b3813c24ead846264af06274b8202  kernel/common/eztemplateautoload.php
 15938dcd6161e38f4139194f96a2194e  kernel/common/eztemplatedesignresource.php
 ac7e3938ab7259fdf202ac413202294f  kernel/common/eztemplatesstatisticsreporter.php
 1aa32dd9cfb3ea04f18ddc493fe13d9b  kernel/common/eztocoperator.php
@@ -30542,7 +30542,7 @@ bbf1056a2362f3aa6c8cceea081afffb  tests/runtests.php
 f6aad95f969453408005cbbf976919be  tests/settings/test_ezmail_plain.ini
 ebbc3ce510ff4a7c98c5587991dac113  tests/settings/test_ezmail_ssl.ini
 433535bbea030ca66be73ed16d242a2e  tests/suite.php
-780c72683aa9fec30ab9b37d06a32303  tests/test-map.json
+4ec7de6b2ba73c6eae82a61e37fd2270  tests/test-map.json
 afd064bd1aec4edd6a967a1e00e11387  tests/tests/bin/CiWorkflowPullRequestTest.php
 aab68864c45774a2a976dbdc7ba53f78  tests/tests/bin/ConsoleExtensionAliasTest.php
 b93b286979fa3eef6b6b03fd1197dd31  tests/tests/bin/CopyrightNoticeTest.php
@@ -33646,8 +33646,8 @@ e6ba77c37253e4e042b3de546c6bf29c  tests/tests/kernel/classes/ContentObjectDeclar
 c65868dec3b5a38f62dbe3f23e0b507e  tests/tests/kernel/classes/usernotification/expSearchAlertTextsTest.php
 409d4237a6dd323e13f41a3f9a91ee85  tests/tests/kernel/datatypes/ezuser/eZLDAPUserRegroupCacheTest.php
 2acc3550008bda9b44a4b0e6257c3bdc  bin/php/expencryption.php
-ef2313698e887e4171feb2ecae566640  doc/eng-us/guides/encryption/README.md
-55c31e5c108aab57472a305b8b07bca2  doc/ger-de/anleitungen/verschluesselung/README.md
+bb55e283224120174cddd277130d58d8  doc/eng-us/guides/encryption/README.md
+25d88487448166bdf6311ecc81c54003  doc/ger-de/anleitungen/verschluesselung/README.md
 dc580c42d7a25fb39866bbcc82b6b806  kernel/classes/encryption/drivers/expencryptionsodiumdriver.php
 2e8c4a578460cd78b6b4bb12ef1ba6ee  kernel/classes/encryption/expencryption.php
 9be2bb943ed1714ee8cc86da7997623b  kernel/classes/encryption/expencryptionaccess.php
@@ -33655,7 +33655,7 @@ dc580c42d7a25fb39866bbcc82b6b806  kernel/classes/encryption/drivers/expencryptio
 43d80a51589a896682ac053ec4b482dd  kernel/classes/encryption/expencryptionaudit.php
 5c167c0f48b808a631d79ad272e110b3  kernel/classes/encryption/expencryptionauditrecord.php
 4f14293584f1366cd52f7aeeeea7b511  kernel/classes/encryption/expencryptioncachepolicy.php
-2916f83b722cd41d00a37c37d0cb28ce  kernel/classes/encryption/expencryptioncontent.php
+623e69719314ebaaa04a8c31d933c2c4  kernel/classes/encryption/expencryptioncontent.php
 db12f59cdc7f86d9890e4b887d546e16  kernel/classes/encryption/expencryptiondriver.php
 072ac0bab2baf1dfd83295f1ba5f827b  kernel/classes/encryption/expencryptiondriverregistry.php
 9354af7068504d07632af6f128a3d1b5  kernel/classes/encryption/expencryptionenvelope.php
@@ -33669,7 +33669,7 @@ aaf6dfd6c62c9d7c503eac3392af529c  kernel/classes/encryption/expencryptionreencry
 e3d1c78773e6578702c6ef6de32e8a57  kernel/encryption/module.php
 1a4c9fddc2e282a1011bd0fb19281562  kernel/private/classes/commands/expencryption.php
 8f9e98f73829e4f729d3b86ed1a959f8  settings/encryption.ini
-8ccc1684c07b3c586d49ded25ce0764a  tests/tests/kernel/classes/encryption/expEncryptionContentSqliteTest.php
+9b5eb3f9b74fb44134fb44eb041e3444  tests/tests/kernel/classes/encryption/expEncryptionContentSqliteTest.php
 13185aec54fe9a592cada60982b3c79d  tests/tests/kernel/classes/encryption/expEncryptionCoreTest.php
 4734a1313801c8feaec9203152d5a780  tests/tests/kernel/classes/encryption/expEncryptionTablesTest.php
 93d89a01c07e63b4b32de598b6d72641  kernel/classes/encryption/drivers/expencryptionopenpgpdriver.php
@@ -33679,7 +33679,7 @@ c8829a967888ccb73a586f2aba9b1350  tests/tests/kernel/classes/encryption/expEncry
 552bfc1037c13cfbc631050649dfc893  tests/tests/kernel/classes/encryption/expEncryptionSSHDriverTest.php
 333d072b45ca3dd4eeec57caee1f3bc2  kernel/classes/encryption/drivers/expencryptionx509driver.php
 66fbca0014ee9378574b04704a23fafc  tests/tests/kernel/classes/encryption/expEncryptionX509DriverTest.php
-afc070980d313ab9fd5d2e28b8d6cd6a  kernel/common/expencryptionoperators.php
+9307a31ffde22de7bae7442ddd20fee0  kernel/common/expencryptionoperators.php
 bcd715344ade046e1291eea5a2d44c98  tests/tests/kernel/classes/encryption/expEncryptionOperatorsTest.php
 9460c1a59694b086c5935d9efe93ee91  design/admin/templates/encryption/audit.tpl
 14e6ad70b911376c80b934ec48eb31fb  design/admin/templates/encryption/setup.tpl
@@ -33698,3 +33698,12 @@ acefaec6839718a856900b249b183c62  kernel/encryption/userkeys.php
 888f88c5525f7b65942c20e1a99cb364  kernel/private/classes/views/encryption/userkeys.php
 63732652b9249e498c87a97a423e4c50  kernel/classes/encryption/expencryptionsearch.php
 f7778ac6e86dd4a74fee4f3edead4195  kernel/encryption/function_definition.php
+7e46371e53b3b89bbca3d5e7c8e53cd8  design/standard/javascript/exp_encryption.js
+2ae45c04438d5b7f2d121be50e61f31b  design/standard/javascript/lib/encryption/LICENSE-libsodium.txt
+3000208d539ec061b899bce1d9ce9404  design/standard/javascript/lib/encryption/LICENSE-openpgp.txt
+1495588712c1f435ed2d1d88a6e2ea39  design/standard/javascript/lib/encryption/README.txt
+1b27767cd70ef4105e4b8fb75655a742  design/standard/javascript/lib/encryption/libsodium-wrappers.js
+b765c91057c60d0515ad395b88deaeec  design/standard/javascript/lib/encryption/libsodium.js
+00da3d3cba48774ccd75e25e8232b723  design/standard/javascript/lib/encryption/openpgp.min.js
+1dd897672a74c56eb0a213dd23bcab51  tests/tests/kernel/classes/encryption/expEncryptionBrowserTest.php
+08ce12056316fb37a0bf7770d6318d27  tests/tests/kernel/classes/encryption/js/encrypt_in_browser_scripts.js
