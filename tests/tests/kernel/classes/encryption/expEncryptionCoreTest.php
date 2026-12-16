@@ -226,7 +226,7 @@ class expEncryptionCoreTest extends PHPUnit\Framework\TestCase
         $this->assertTrue( $report['sodium']['available'] );
         $this->assertTrue( $report['sodium']['native'] );
         $this->assertFalse( $report['gone']['available'] );
-        $this->assertSame( array( 'sodium' => 'expEncryptionSodiumDriver', 'openpgp' => 'expEncryptionOpenPGPDriver' ),
+        $this->assertSame( array( 'sodium' => 'expEncryptionSodiumDriver', 'openpgp' => 'expEncryptionOpenPGPDriver', 'ssh' => 'expEncryptionSSHDriver' ),
                            expEncryptionDriverRegistry::configuredClasses(), 'encryption.ini of the kernel' );
     }
 
