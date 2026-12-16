@@ -50,3 +50,11 @@ parameters:
             paths:
                 - lib/ezdb/classes/expcassandraphptransport.php
             reportUnmatched: false
+        # aws/aws-sdk-php is suggested, not required: CI's analysis installs it, a plain checkout does not. Where it
+        # is missing the S3 backend's SDK classes are unknown; where it is installed the entry matches nothing
+        -
+            message: '#Aws\\#'
+            paths:
+                - kernel/private/classes/clusterfilehandlers/dfsbackends/s3.php
+                - kernel/clustering/gateway.php
+            reportUnmatched: false
