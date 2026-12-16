@@ -3674,6 +3674,7 @@ a4048f8ac59e8dfa64b8412d8b751c1f  doc/changelogs/6.0/6.0.6.md
 47413b72481c822a7a6b621d984e9a62  doc/changelogs/6.0/6.0.8.md
 610b48c7a8a5bad574fbee57d4ec8ea0  doc/changelogs/6.0/6.0.9.md
 406db7d7822370489aedaea8e3e829d0  doc/changelogs/6.0/unreleased/README.md
+b13291cc98362b986e0fba2a5af38824  doc/changelogs/6.0/unreleased/app-g1-contract.md
 16e70da72703957885d94fd2f97a0a25  doc/changelogs/README.md
 0c1895951409ad84bf2e63a6b5e9822c  doc/changelogs/extensions/AdminAid.md
 783edefb5d438cf48e79587a0e5de7d0  doc/changelogs/extensions/README.md
@@ -7638,7 +7639,7 @@ d87b2b6205a9cd1119d8f46743877ff7  doc/eng-us/headless/react/reference-source-fil
 fbc40df06f6d1c9ec20cef16c51db2ef  doc/eng-us/headless/react/rendering-and-hydration.md
 ac28cff519d0d20b4d7c0315969af84d  doc/eng-us/headless/react/request-flow.md
 5616519d2a023dda3425515637137199  doc/eng-us/headless/react/request-shield-interplay.md
-648956dc10ffb899f07de28633f97c1b  doc/eng-us/headless/react/rest-content-api.md
+f2561c5c69c5a9fe288c71f6dd181657  doc/eng-us/headless/react/rest-content-api.md
 2ff2e9b4d0eb505dc18eafe644e50410  doc/eng-us/headless/react/rich-text-and-links.md
 079f3fd85a98e479f1f0ebc2e845047b  doc/eng-us/headless/react/rolling-back.md
 6d029c884b22a4812e0a92f5598bb7c8  doc/eng-us/headless/react/running-with-systemd-and-nginx.md
@@ -13985,7 +13986,7 @@ fa9c3a0063330326492d2e26107df05b  doc/eng-us/standards/security.md
 965ab8e3c5a29dc3c29e89f7f5a9c31c  doc/eng-us/standards/source-control-and-releases.md
 3c450149b7d5540ce380bf9bd94ea6d2  doc/eng-us/standards/testing-and-ci.md
 da415c78bc129f763956051975d39df0  doc/eng-us/standards/web-platform.md
-43e0da23bd35bd3bb3e8a086c850e435  doc/eng-us/translation-waves.md
+fe523a9ba8ac271c3f8039ac97d0200d  doc/eng-us/translation-waves.md
 1bfe80927d309dbfdef43522262579d6  doc/ger-de/.dirnames.json
 3c976b142fa219cb538ea2bf1760ba53  doc/ger-de/.examples/descriptions/01-command-accesscheck.json
 0e81113b726d51b19af7e2cfe986c37e  doc/ger-de/.examples/descriptions/02-command-explogs-file.json
@@ -18232,7 +18233,7 @@ e195e41abfdf258c1bdd11719d3203b5  doc/ger-de/headless/react/referenz-umgebungsva
 5b5c062940c729b89ec355128436bcf0  doc/ger-de/headless/react/rendern-und-hydration.md
 664f3d6e4398124cd7d650aa8ec95edf  doc/ger-de/headless/react/renderzeit-grenzen.md
 0fed2d7a52f651da17107173075c6bdb  doc/ger-de/headless/react/request-shield-zusammenspiel.md
-991433d4bc88658297e9454370df9f40  doc/ger-de/headless/react/rest-inhalts-api.md
+ca0f3a19c6a901610e32e360b5162159  doc/ger-de/headless/react/rest-inhalts-api.md
 c06681f9a53c45f5f0e75dd2384a08c5  doc/ger-de/headless/react/rich-text-und-links.md
 3b9bc5b7ea1b8bab72fb71b20e3c2902  doc/ger-de/headless/react/schalter.md
 6e39f8bedb6f8187e1817344d6f6ced1  doc/ger-de/headless/react/seitencache.md
@@ -24185,7 +24186,7 @@ c14434c498b33fd33143ddec39a92283  doc/ger-de/standards/sicherheit.md
 99d5dbfb2ca3f9100b186de9633679dd  doc/ger-de/standards/tests-und-ci.md
 f1b4a7cf645fcdcd0e1f0c602ecdd3b5  doc/ger-de/standards/versionsverwaltung-und-releases.md
 9e515575ffc50620e08b29cbb7a63894  doc/ger-de/standards/webplattform.md
-aeab6cf919ebec0f887712fa875f9ec4  doc/ger-de/uebersetzungswellen.md
+332a0ec6946d917d6fb0a814565c1e9f  doc/ger-de/uebersetzungswellen.md
 76f008d3210ea04134eb2cdd97114e19  doc/ger-de/wettbewerb/README.md
 8d3cd5e943f1c380226f1da2ccc1808f  doc/ger-de/wettbewerb/andere-sprachen.md
 2305f3b9ca92652ba7583ceae2a4ec7d  doc/ger-de/wettbewerb/php-cms-und-frameworks.md
@@ -31038,6 +31039,8 @@ a05b6c84cfde767e0c4a1f081b3d5ebc  tests/tests/kernel/classes/codetemplate/eZCode
 29315ce2e4e62ac798735f24eccebc02  tests/tests/kernel/classes/collaboration/CollaborationSampleDataTest.php
 590e19ef82e8c8fafa78cf045782eec6  tests/tests/kernel/classes/collaboration/expCollaborationInboxApproverTest.php
 d3b9ec71b788d13e6b73176ace6eb914  tests/tests/kernel/classes/commands/expVelocityHelpTextTest.php
+fc4ba0e989aae894c6f472fcdf343b38  tests/tests/kernel/classes/contentapi/expContentApiGeneratorFriendlyTest.php
+2ed3ac00e1ef501e790f91a52769f9af  tests/tests/kernel/classes/contentapi/expContentApiResolveParameterTest.php
 6df69a890cdf8bcfeb7e16cef58898dd  tests/tests/kernel/classes/contentapi/expContentApiRetiredFieldsTest.php
 dc0bd5f65013ca13b25c4da76eab8aec  tests/tests/kernel/classes/contentjob/ContentJobEngineTest.php
 6f68168a795727e8667c41c7265c0a9b  tests/tests/kernel/classes/contentjob/expContentJobWorkerBatchSizeTest.php
@@ -33418,17 +33421,17 @@ ce028f8899362b05bfda993357f4d26c  .github/workflows/api-contract.yml
 36fd1351e338507346fd2ba772f3a275  bin/php/expapiopenapiexport.php
 212d15d29613d1bfaa8afac7e26370fd  bin/php/expgraphqlschemaexport.php
 a55c3bc8c5ea5bf3f6e33f5e38f6517c  doc/eng-us/headless/astro-react-in-10-minutes.md
-a2a7d0e603d2f3669187947b5a702d1a  doc/eng-us/headless/rest-and-openapi.md
+c2cc8596cae1301e796bf620c0f931ee  doc/eng-us/headless/rest-and-openapi.md
 256277a8fba6cd619b358c91e44e3a15  doc/eng-us/headless/search.md
 8ea11da1801df3accd8dc0741d4ab75d  doc/eng-us/headless/seo-and-routing.md
 13832fb28e4a4c712fcde8c41f98da08  doc/ger-de/headless/astro-react-in-10-minuten.md
-9a10270da3af84577f66ee89e36c2af2  doc/ger-de/headless/rest-und-openapi.md
+54d85b7979ecce4774f3d5fcff4106ae  doc/ger-de/headless/rest-und-openapi.md
 a43a7e0befd012a59aa5727b698941ed  kernel/classes/contentapi/expcontentapi.php
 cb9f1dbc932b3efe9bfe66b9344ed8b3  kernel/classes/contentapi/expcontentapicontext.php
 da5132912ac00e68397807a479747801  kernel/classes/contentapi/expcontentapifieldmapper.php
-559d66e3bb4c69cb4be68093b70a9f97  kernel/classes/contentapi/expcontentapiopenapi.php
+b86e3a85dd3f2731e3d7d0fd4bd9e130  kernel/classes/contentapi/expcontentapiopenapi.php
 94b9562e31d8b4fe35213abd5cd3d772  kernel/classes/contentapi/expcontentapiserializer.php
-01daab0c1ad6a0c4c817f71d2d4100a5  kernel/classes/contentapi/rest/expcontentapirestcontroller.php
+ba52e9504d5927d72ac6e70caf846c4a  kernel/classes/contentapi/rest/expcontentapirestcontroller.php
 b6901fbd41496a62165d1faaede6cf93  kernel/classes/contentapi/rest/expcontentapirestprovider.php
 19cb27da277f92fac595704cc5cd8238  kernel/classes/contentapi/rest/expcontentapirestresponse.php
 16697e9c31f9afd9c63637f30464418d  kernel/classes/contentapi/rest/expcontentapispecprovider.php
@@ -33436,7 +33439,7 @@ b6901fbd41496a62165d1faaede6cf93  kernel/classes/contentapi/rest/expcontentapire
 24b885f991ffce31144254b9e7577386  kernel/private/classes/commands/expapicontractcheck.php
 d6421417ceee93609aa1d4cc3eb7b029  kernel/private/classes/commands/expapiopenapiexport.php
 c79c212a6d185e21626ea794a963b3e2  kernel/private/classes/commands/expgraphqlschemaexport.php
-381375a6909cb61b08f6234e908f10e8  share/api/exponential-core.openapi.json
+e27093c97f1142222c5a7d15ce506f7e  share/api/exponential-core.openapi.json
 f1a0f6ffdc1df38b00a031378d18951c  tests/tests/kernel/NoNodeInDefaultInstallTest.php
 db95bd03a66fe5dc93a4a35c4e276f12  tests/tests/kernel/classes/contentapi/expContentApiOpenApiTest.php
 e82d9bc5a6567b494b96579836c0ef41  tests/tests/kernel/classes/audit/expAuditIndexFileKeyTest.php
