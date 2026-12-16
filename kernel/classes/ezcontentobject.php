@@ -3646,7 +3646,9 @@ class eZContentObject extends eZPersistentObject
             throw $e;
         }
         $db->commit();
-        unset( $this->ContentObjectAttributes );
+        // Empty, never unset: an unset declared property is answered by eZPersistentObject::__get() by value, and a later
+        // write of the attribute cache raised "Indirect modification of overloaded property" and left the cache empty.
+        $this->ContentObjectAttributes = array();
         // a store of the edit form or the autosave extends the editor's edit lock (content.ini [EditLockSettings])
         if ( class_exists( 'expContentLock' ) && expContentLock::isEnabled() )
         {
