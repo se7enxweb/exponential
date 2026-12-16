@@ -881,6 +881,7 @@ return array(
       'eZLintSchema'                                                 => 'lib/ezdbschema/classes/ezlintschema.php',
       'eZLocale'                                                     => 'lib/ezlocale/classes/ezlocale.php',
       'eZLog'                                                        => 'lib/ezfile/classes/ezlog.php',
+      'expLogStream'                                                 => 'lib/ezfile/classes/explogstream.php',
       'eZMBStringMapper'                                             => 'lib/ezi18n/classes/ezmbstringmapper.php',
       'eZMD5'                                                        => 'lib/ezfile/classes/ezmd5.php',
       'eZMail'                                                       => 'lib/ezutils/classes/ezmail.php',
