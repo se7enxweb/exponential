@@ -105,8 +105,8 @@
 
 <div class="a4-toolbar is-bottom">
     <div class="a4-actions">
-        <button type="submit" class="a4-btn a4-btn-primary" name="PreviewMapButton" value="1">{'Preview'|i18n( 'design/admin/content/urlimport' )}</button>
-        <button type="submit" class="a4-btn" name="DownloadMapButton" value="1">{'Download as CSV'|i18n( 'design/admin/content/urlimport' )}</button>
+        <button type="submit" class="a4-btn a4-btn-primary" name="PreviewMapButton" value="1"><span class="a4-icon a4-bi-eye" aria-hidden="true"></span>{'Preview'|i18n( 'design/admin/content/urlimport' )}</button>
+        <button type="submit" class="a4-btn" name="DownloadMapButton" value="1"><span class="a4-icon a4-bi-download" aria-hidden="true"></span>{'Download as CSV'|i18n( 'design/admin/content/urlimport' )}</button>
     </div>
     <p class="a4-meta">{'Nothing is written yet. Download the map to complete it in a spreadsheet, or preview it: rows without a new address are shown as not importable.'|i18n( 'design/admin/content/urlimport' )}</p>
 </div>

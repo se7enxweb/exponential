@@ -86,7 +86,7 @@
             <label class="a4-sr-only" for="help-search-q">{'Search the help'|i18n( $help_ctx )}</label>
             <input type="search" id="help-search-q" name="q" value="{$help_q|wash}" placeholder="{'Search guides, settings, commands…'|i18n( $help_ctx )|wash}" autocomplete="off" spellcheck="false" aria-controls="help-search-results" data-exphelp-search-input />
             <kbd class="a4-kbd" aria-hidden="true">/</kbd>
-            <button type="submit" class="a4-btn a4-btn-primary">{'Search'|i18n( $help_ctx )}</button>
+            <button type="submit" class="a4-btn a4-btn-primary"><span class="a4-icon a4-bi-search" aria-hidden="true"></span>{'Search'|i18n( $help_ctx )}</button>
         </div>
         {if $help_ext}<input type="hidden" name="extension" value="{$help_ext|wash}" data-exphelp-filter />{/if}
 
@@ -123,7 +123,7 @@
                 </select>
             </div>
             {/if}
-            <noscript><button type="submit" class="a4-btn">{'Apply filters'|i18n( $help_ctx )}</button></noscript>
+            <noscript><button type="submit" class="a4-btn"><span class="a4-icon a4-bi-check-lg" aria-hidden="true"></span>{'Apply filters'|i18n( $help_ctx )}</button></noscript>
         </div>
     </form>
 
@@ -166,7 +166,7 @@
 
             {if and( is_set( $help_pager ), $help_pager.total|gt( $help_results|count ) )}
             <nav class="a4-help-pager" aria-label="{'Result pages'|i18n( $help_ctx )|wash}">
-                {if $help_pager.prev}<a class="a4-btn" rel="prev" href={$help_pager.prev|ezurl}>{'Previous'|i18n( $help_ctx )}</a>{/if}
+                {if $help_pager.prev}<a class="a4-btn" rel="prev" href={$help_pager.prev|ezurl}><span class="a4-icon a4-bi-chevron-left" aria-hidden="true"></span>{'Previous'|i18n( $help_ctx )}</a>{/if}
                 {if $help_pager.pages|count|gt( 1 )}
                 <ul class="a4-help-pager__pages">
                     {foreach $help_pager.pages as $page}
@@ -175,7 +175,7 @@
                 </ul>
                 {/if}
                 <span class="a4-meta">{'%from–%to of %total'|i18n( $help_ctx,, hash( '%from', $help_pager.from, '%to', $help_pager.to, '%total', $help_pager.total ) )|wash}</span>
-                {if $help_pager.next}<a class="a4-btn" rel="next" href={$help_pager.next|ezurl}>{'Next'|i18n( $help_ctx )}</a>{/if}
+                {if $help_pager.next}<a class="a4-btn" rel="next" href={$help_pager.next|ezurl}><span class="a4-icon a4-bi-chevron-right" aria-hidden="true"></span>{'Next'|i18n( $help_ctx )}</a>{/if}
             </nav>
             {/if}
         {else}
@@ -193,7 +193,7 @@
                     {foreach $help_search.suggest as $word}<a class="a4-tag" href={concat( '/exphelp/search/(q)/', $word|urlencode )|ezurl}>{$word|wash}</a>{delimiter} {/delimiter}{/foreach}
                 </p>
                 {/if}
-                <p><a class="a4-btn" href={'/exphelp/search'|ezurl}>{'Browse all help pages'|i18n( $help_ctx )}</a>
+                <p><a class="a4-btn" href={'/exphelp/search'|ezurl}><span class="a4-icon a4-bi-folder" aria-hidden="true"></span>{'Browse all help pages'|i18n( $help_ctx )}</a>
                    <a class="a4-btn" href={fetch( 'exphelp', 'report_links' ).url|ezurl}><span class="a4-icon a4-bi-exclamation-diamond" aria-hidden="true"></span>{'Missing a page? Tell us'|i18n( $help_ctx )}</a></p>
             </div>
         {/if}

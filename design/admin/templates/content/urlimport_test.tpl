@@ -12,7 +12,7 @@
 <form method="post" action={concat( 'content/urlimport/(plan)/', $token )|ezurl}>
 <p class="a4-help">{'Requests each old address on %base, follows its redirects and checks that it lands on its new address.'|i18n( 'design/admin/content/urlimport',, hash( '%base', $base ) )|wash}</p>
 <div class="a4-actions">
-    <button type="submit" class="a4-btn{if is_array( $test )|not} a4-btn-primary{/if}" name="TestButton" value="1">{if is_array( $test )}{'Test again'|i18n( 'design/admin/content/urlimport' )}{else}{'Test'|i18n( 'design/admin/content/urlimport' )}{/if}</button>
+    <button type="submit" class="a4-btn{if is_array( $test )|not} a4-btn-primary{/if}" name="TestButton" value="1"><span class="a4-icon a4-bi-clipboard-check" aria-hidden="true"></span>{if is_array( $test )}{'Test again'|i18n( 'design/admin/content/urlimport' )}{else}{'Test'|i18n( 'design/admin/content/urlimport' )}{/if}</button>
 </div>
 </form>
 {/if}

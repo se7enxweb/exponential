@@ -66,7 +66,7 @@
     </div>
     {if first_set( $menu_layouts_url, false() )}
     <div class="a4-actions">
-        <a class="a4-btn" href={$menu_layouts_url|ezurl}>{'Open the layout editor'|i18n( 'design/admin/visual/menuconfig' )}</a>
+        <a class="a4-btn" href={$menu_layouts_url|ezurl}><span class="a4-icon a4-bi-box-arrow-in-right" aria-hidden="true"></span>{'Open the layout editor'|i18n( 'design/admin/visual/menuconfig' )}</a>
     </div>
     {/if}
 </section>
@@ -116,7 +116,7 @@
             {/foreach}
             </select>
         </div>
-        <button class="a4-btn" type="submit" name="SelectCurrentSiteAccessButton" value="1">{'Show'|i18n( 'design/admin/visual/menuconfig' )}</button>
+        <button class="a4-btn" type="submit" name="SelectCurrentSiteAccessButton" value="1"><span class="a4-icon a4-bi-box-arrow-in-right" aria-hidden="true"></span>{'Show'|i18n( 'design/admin/visual/menuconfig' )}</button>
     </form>
 
     {if $mc_info}
@@ -274,7 +274,7 @@
             {/if}
             <span class="a4-meta">{if $menu_target_writable}{'Saves for %siteaccess only.'|i18n( 'design/admin/visual/menuconfig',, hash( '%siteaccess', $current_siteaccess|wash ) )}{else}{'The web server cannot write the settings file of %siteaccess, so saving is not possible here.'|i18n( 'design/admin/visual/menuconfig',, hash( '%siteaccess', $current_siteaccess|wash ) )}{/if}</span>
             <div class="a4-actions">
-                <button class="a4-btn{if $mc_relevant} a4-btn-primary{/if}" type="submit" name="StoreButton" value="1"{if $menu_target_writable|not} disabled="disabled"{/if} title="{'Save the chosen arrangement for this siteaccess.'|i18n( 'design/admin/visual/menuconfig' )}">{'Save for %siteaccess'|i18n( 'design/admin/visual/menuconfig',, hash( '%siteaccess', $current_siteaccess|wash ) )}</button>
+                <button class="a4-btn{if $mc_relevant} a4-btn-primary{/if}" type="submit" name="StoreButton" value="1"{if $menu_target_writable|not} disabled="disabled"{/if} title="{'Save the chosen arrangement for this siteaccess.'|i18n( 'design/admin/visual/menuconfig' )}"><span class="a4-icon a4-bi-floppy" aria-hidden="true"></span>{'Save for %siteaccess'|i18n( 'design/admin/visual/menuconfig',, hash( '%siteaccess', $current_siteaccess|wash ) )}</button>
             </div>
         </div>
     </form>
@@ -373,7 +373,7 @@
                 {case match='menu_my_section_left'}{'A left menu for the current section'|i18n( 'design/admin/visual/menuconfig' )}{/case}
                 {case}{'Where the files go'|i18n( 'design/admin/visual/menuconfig' )}{/case}
             {/switch}</h3>
-            <button type="button" class="a4-btn a4-btn-small a4-visual-copy" data-copy="menuconfig-snippet-{$mc_id|wash}" data-copied="{'Copied to the clipboard'|i18n( 'design/admin/visual/menuconfig' )|wash}" data-copy-failed="{'Could not copy'|i18n( 'design/admin/visual/menuconfig' )|wash}" hidden="hidden">{'Copy'|i18n( 'design/admin/visual/menuconfig' )}</button>
+            <button type="button" class="a4-btn a4-btn-small a4-visual-copy" data-copy="menuconfig-snippet-{$mc_id|wash}" data-copied="{'Copied to the clipboard'|i18n( 'design/admin/visual/menuconfig' )|wash}" data-copy-failed="{'Could not copy'|i18n( 'design/admin/visual/menuconfig' )|wash}" hidden="hidden"><span class="a4-icon a4-bi-files" aria-hidden="true"></span>{'Copy'|i18n( 'design/admin/visual/menuconfig' )}</button>
         </div>
         <p>{switch match=$mc_id}
             {case match='pagelayout_menus'}{'Put it where the menus go in your pagelayout.tpl. The cache-block keys are those of design/base: the address, and the roles and limitations of the user, so every visitor gets the selected item of the page and only what their rights allow; the siteaccess is part of every cache-block key by itself, and the block expires whenever content is published.'|i18n( 'design/admin/visual/menuconfig' )}{/case}

@@ -79,9 +79,9 @@
     <input type="hidden" name="RedirectURI" value="{$back|wash}" />
     <div class="a4-actions">
         {if $deactivate_confirm.can_confirm}
-        <button class="a4-btn {if $is_deactivate}a4-btn-danger{else}a4-btn-primary{/if}" type="submit" name="ConfirmButton" value="1">{if $is_deactivate}{'Deactivate and move'|i18n( 'design/admin/user/deactivate' )}{else}{'Reactivate and move back'|i18n( 'design/admin/user/deactivate' )}{/if} ({$done})</button>
+        <button class="a4-btn {if $is_deactivate}a4-btn-danger{else}a4-btn-primary{/if}" type="submit" name="ConfirmButton" value="1"><span class="a4-icon a4-bi-check-lg" aria-hidden="true"></span>{if $is_deactivate}{'Deactivate and move'|i18n( 'design/admin/user/deactivate' )}{else}{'Reactivate and move back'|i18n( 'design/admin/user/deactivate' )}{/if} ({$done})</button>
         {/if}
-        <a class="a4-btn" href={$back|ezurl}>{'Cancel'|i18n( 'design/admin/user/deactivate' )}</a>
+        <a class="a4-btn" href={$back|ezurl}><span class="a4-icon a4-bi-x-lg" aria-hidden="true"></span>{'Cancel'|i18n( 'design/admin/user/deactivate' )}</a>
     </div>
 </section>
 </form>
@@ -105,7 +105,7 @@
     {/if}
 </div>
 <div class="a4-actions">
-    <a class="a4-btn a4-btn-primary" href={$back|ezurl}>{'Back'|i18n( 'design/admin/user/deactivate' )}</a>
+    <a class="a4-btn a4-btn-primary" href={$back|ezurl}><span class="a4-icon a4-bi-arrow-left" aria-hidden="true"></span>{'Back'|i18n( 'design/admin/user/deactivate' )}</a>
 </div>
 {undef $done $is_deactivate}
 
@@ -116,7 +116,7 @@
 {/if}
 <p>{'Choose the accounts on Users > Check user accounts, or use the button on a user’s page.'|i18n( 'design/admin/user/deactivate' )}</p>
 <div class="a4-actions">
-    <a class="a4-btn a4-btn-primary" href={'user/hygiene'|ezurl}>{'Check user accounts'|i18n( 'design/admin/user/deactivate' )}</a>
+    <a class="a4-btn a4-btn-primary" href={'user/hygiene'|ezurl}><span class="a4-icon a4-bi-clipboard-check" aria-hidden="true"></span>{'Check user accounts'|i18n( 'design/admin/user/deactivate' )}</a>
 </div>
 {/if}
 

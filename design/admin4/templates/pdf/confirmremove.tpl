@@ -61,8 +61,8 @@
 <div class="a4-toolbar is-bottom">
     <div class="a4-actions">
         <input type="hidden" name="RemoveExportButton" value="1" />
-        <button type="submit" class="a4-btn a4-btn-danger" name="ConfirmRemoveButton" value="1">{if $pdf_remove_items|count|eq( 1 )}{'Remove the export'|i18n( 'design/admin/pdf/list' )}{else}{'Remove %count exports'|i18n( 'design/admin/pdf/list',, hash( '%count', $pdf_remove_items|count ) )}{/if}</button>
-        <a class="a4-btn exp-cancel" href={'pdf/list'|ezurl}>{'Cancel'|i18n( 'design/admin/pdf/list' )}</a>
+        <button type="submit" class="a4-btn a4-btn-danger" name="ConfirmRemoveButton" value="1"><span class="a4-icon a4-bi-check-lg" aria-hidden="true"></span>{if $pdf_remove_items|count|eq( 1 )}{'Remove the export'|i18n( 'design/admin/pdf/list' )}{else}{'Remove %count exports'|i18n( 'design/admin/pdf/list',, hash( '%count', $pdf_remove_items|count ) )}{/if}</button>
+        <a class="a4-btn exp-cancel" href={'pdf/list'|ezurl}><span class="a4-icon a4-bi-x-lg" aria-hidden="true"></span>{'Cancel'|i18n( 'design/admin/pdf/list' )}</a>
     </div>
     <p class="a4-meta">{'Nothing has been removed yet.'|i18n( 'design/admin/pdf/list' )}</p>
 </div>

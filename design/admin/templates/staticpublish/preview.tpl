@@ -10,7 +10,7 @@
         <h1 class="a4-pagehead-title context-title">{'Preview and publish %name'|i18n( 'design/admin/staticpublish',, hash( '%name', $target.name ) )|wash}</h1>
         <p class="a4-pagehead-sub">{'Check what the build changes, look at it, then publish it or throw it away.'|i18n( 'design/admin/staticpublish' )}</p>
     </div>
-    <div class="a4-pagehead-actions"><a class="a4-btn" href={'exphelp/viewer/help/static-publishing/build-preview-and-publish.md'|ezurl}>{'Help'|i18n( 'design/admin/staticpublish' )}</a></div>
+    <div class="a4-pagehead-actions"><a class="a4-btn" href={'exphelp/viewer/help/static-publishing/build-preview-and-publish.md'|ezurl}><span class="a4-icon a4-bi-question-circle" aria-hidden="true"></span>{'Help'|i18n( 'design/admin/staticpublish' )}</a></div>
 </div>
 
 {include uri='design:staticpublish/parts/tabs.tpl' target=$target view=$view}
@@ -22,7 +22,7 @@
 {if $has_build|not}
 <div class="a4-empty a4-section">
     <p>{'There is no build to check yet.'|i18n( 'design/admin/staticpublish' )}</p>
-    {if $target.permissions.build}<p><a class="a4-btn a4-btn-primary" href={concat( 'staticpublish/build/', $target.id )|ezurl}>{'Build'|i18n( 'design/admin/staticpublish' )}</a></p>{/if}
+    {if $target.permissions.build}<p><a class="a4-btn a4-btn-primary" href={concat( 'staticpublish/build/', $target.id )|ezurl}><span class="a4-icon a4-bi-play-fill" aria-hidden="true"></span>{'Build'|i18n( 'design/admin/staticpublish' )}</a></p>{/if}
 </div>
 {else}
 
@@ -100,7 +100,7 @@
     <div class="a4-card-head"><h2 class="a4-h3 a4-card-title" id="sp-look">{'Look at the build'|i18n( 'design/admin/staticpublish' )}</h2></div>
     <div class="a4-card-body a4-stack">
         <p>{'Opens the build as the host will serve it, from the target\'s folder. The link works for you for an hour.'|i18n( 'design/admin/staticpublish' )}</p>
-        <p><a class="a4-btn" href={$preview_url|ezurl} target="_blank" rel="noopener">{'Open the preview'|i18n( 'design/admin/staticpublish' )}</a></p>
+        <p><a class="a4-btn" href={$preview_url|ezurl} target="_blank" rel="noopener"><span class="a4-icon a4-bi-eye" aria-hidden="true"></span>{'Open the preview'|i18n( 'design/admin/staticpublish' )}</a></p>
         <p class="a4-help">{'On the server: ./console exp:static:serve %id serves it the same way.'|i18n( 'design/admin/staticpublish',, hash( '%id', $target.id ) )|wash}</p>
     </div>
 </section>
@@ -119,7 +119,7 @@
         <label class="a4-check"><input type="checkbox" name="ConfirmPublish" value="1" /> <span>{'I have checked the changes'|i18n( 'design/admin/staticpublish' )}</span></label>
     </div>
     <div class="a4-card-foot a4-actions">
-        <button type="submit" class="a4-btn a4-btn-primary" name="PublishButton" value="1"{if or( $running, $changes|eq( 0 ), $enabled|not )} disabled="disabled"{/if}>{'Publish'|i18n( 'design/admin/staticpublish' )}</button>
+        <button type="submit" class="a4-btn a4-btn-primary" name="PublishButton" value="1"{if or( $running, $changes|eq( 0 ), $enabled|not )} disabled="disabled"{/if}><span class="a4-icon a4-bi-send" aria-hidden="true"></span>{'Publish'|i18n( 'design/admin/staticpublish' )}</button>
     </div>
 </form>
 {/if}
@@ -128,7 +128,7 @@
     <div class="a4-card-head"><h2 class="a4-h3 a4-card-title">{'Discard'|i18n( 'design/admin/staticpublish' )}</h2>
         <p class="a4-meta">{'Throws this build away: the folder holds the last publish again. The live site does not change.'|i18n( 'design/admin/staticpublish' )}</p></div>
     <div class="a4-card-foot a4-actions">
-        <button type="submit" class="a4-btn a4-btn-outline-danger" name="DiscardButton" value="1"{if $running} disabled="disabled"{/if}>{'Discard the build'|i18n( 'design/admin/staticpublish' )}</button>
+        <button type="submit" class="a4-btn a4-btn-outline-danger" name="DiscardButton" value="1"{if $running} disabled="disabled"{/if}><span class="a4-icon a4-bi-x-lg" aria-hidden="true"></span>{'Discard the build'|i18n( 'design/admin/staticpublish' )}</button>
     </div>
 </form>
 {/if}

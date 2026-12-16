@@ -39,7 +39,7 @@
         {if eq( $wf_current, 'review' )}
         {if $wf_can_release}
         <form class="a4-actions" method="post" action={$state_url|ezurl}>
-            <button type="submit" class="a4-btn a4-btn-small a4-btn-primary" name="HelpState" value="released"><span class="a4-icon a4-bi-check-lg" aria-hidden="true"></span> {'Release now'|i18n( 'kernel/exphelp' )}</button>
+            <button type="submit" class="a4-btn a4-btn-small a4-btn-primary" name="HelpState" value="released"><span class="a4-icon a4-bi-send" aria-hidden="true"></span> {'Release now'|i18n( 'kernel/exphelp' )}</button>
         </form>
         {else}
         <p>{'Only a user with the role %role who did not write this version can release it.'|i18n( 'kernel/exphelp',, hash( '%role', 'Help release' ) )|wash}{if $wf_may_release} <a href={$wf_waiting_url|ezurl}>{'Help topics waiting for release'|i18n( 'kernel/exphelp' )}</a>{/if}</p>

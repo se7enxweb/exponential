@@ -11,7 +11,7 @@
     </p></div>
 {/let}
     <div class="a4-actions">
-        <a class="a4-btn a4-btn-primary" href={first_set( $redirect_uri, $redirect_url, '/' )|ezurl}>{'OK'|i18n( 'design/admin/notification/addingresult' )}</a>
-        <a class="a4-btn" href={'notification/settings'|ezurl}>{'My notification settings'|i18n( 'design/admin/notification/addingresult' )}</a>
+        <a class="a4-btn a4-btn-primary" href={first_set( $redirect_uri, $redirect_url, '/' )|ezurl}><span class="a4-icon a4-bi-check-lg" aria-hidden="true"></span>{'OK'|i18n( 'design/admin/notification/addingresult' )}</a>
+        <a class="a4-btn" href={'notification/settings'|ezurl}><span class="a4-icon a4-bi-gear" aria-hidden="true"></span>{'My notification settings'|i18n( 'design/admin/notification/addingresult' )}</a>
     </div>
 </div>

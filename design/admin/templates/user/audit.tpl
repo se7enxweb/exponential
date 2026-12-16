@@ -75,8 +75,8 @@
     </div>
     <div class="a4-field">
         <div class="a4-actions">
-            <button type="submit" class="a4-btn a4-btn-primary" name="FilterButton" value="1">{'Show'|i18n( 'design/admin/user/audit' )}</button>
-            {if $audit_query|ne( '' )}<a class="a4-btn" href={$uri|ezurl}>{'Clear'|i18n( 'design/admin/user/audit' )}</a>{/if}
+            <button type="submit" class="a4-btn a4-btn-primary" name="FilterButton" value="1"><span class="a4-icon a4-bi-search" aria-hidden="true"></span>{'Show'|i18n( 'design/admin/user/audit' )}</button>
+            {if $audit_query|ne( '' )}<a class="a4-btn" href={$uri|ezurl}><span class="a4-icon a4-bi-eraser" aria-hidden="true"></span>{'Clear'|i18n( 'design/admin/user/audit' )}</a>{/if}
         </div>
     </div>
 </form>
@@ -138,7 +138,7 @@
 
 <div class="a4-toolbar is-bottom">
     <div class="a4-actions">
-        <button class="a4-btn" type="submit" name="ExportButton" value="1"{if $audit_count|eq( 0 )} disabled="disabled"{/if}>{'Export the list as CSV (%count)'|i18n( 'design/admin/user/audit',, hash( '%count', $audit_count ) )}</button>
+        <button class="a4-btn" type="submit" name="ExportButton" value="1"{if $audit_count|eq( 0 )} disabled="disabled"{/if}><span class="a4-icon a4-bi-download" aria-hidden="true"></span>{'Export the list as CSV (%count)'|i18n( 'design/admin/user/audit',, hash( '%count', $audit_count ) )}</button>
     </div>
     <p class="a4-meta">{if $audit_retention_days|gt( 0 )}{'Events are kept for %days days.'|i18n( 'design/admin/user/audit',, hash( '%days', $audit_retention_days ) )}{else}{'Events are kept until they are removed by hand.'|i18n( 'design/admin/user/audit' )}{/if}</p>
 </div>

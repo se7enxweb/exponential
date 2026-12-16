@@ -37,7 +37,7 @@
 
 {if $nothing_selected}
 <div class="a4-notice is-warn" role="alert">{'No file was ticked. Tick the files first.'|i18n( 'kernel/contentcheck' )}</div>
-<p><a class="a4-btn" href={concat( '/contentcheck/storage/', $node_id, '/(show)/', $show )|ezurl}>{'Back to the list'|i18n( 'kernel/contentcheck' )}</a></p>
+<p><a class="a4-btn" href={concat( '/contentcheck/storage/', $node_id, '/(show)/', $show )|ezurl}><span class="a4-icon a4-bi-arrow-left" aria-hidden="true"></span>{'Back to the list'|i18n( 'kernel/contentcheck' )}</a></p>
 {else}
 
 <div class="a4-notice is-info" role="status">{'Dry run: nothing has been changed yet.'|i18n( 'kernel/contentcheck' )}</div>
@@ -85,8 +85,8 @@
 {/if}
 <div class="a4-toolbar is-bottom">
     <div class="a4-actions">
-        {if $plan.allowed|count|gt( 0 )}<button type="submit" class="a4-btn {if eq( $plan.action, 'delete' )}a4-btn-danger{else}a4-btn-primary{/if}" name="ConfirmButton" value="1">{'Confirm for %count files'|i18n( 'kernel/contentcheck',, hash( '%count', $plan.allowed|count ) )}</button>{/if}
-        <button type="submit" class="a4-btn" name="CancelButton" value="1" formnovalidate="formnovalidate">{'Cancel'|i18n( 'kernel/contentcheck' )}</button>
+        {if $plan.allowed|count|gt( 0 )}<button type="submit" class="a4-btn {if eq( $plan.action, 'delete' )}a4-btn-danger{else}a4-btn-primary{/if}" name="ConfirmButton" value="1"><span class="a4-icon a4-bi-check-lg" aria-hidden="true"></span>{'Confirm for %count files'|i18n( 'kernel/contentcheck',, hash( '%count', $plan.allowed|count ) )}</button>{/if}
+        <button type="submit" class="a4-btn" name="CancelButton" value="1" formnovalidate="formnovalidate"><span class="a4-icon a4-bi-x-lg" aria-hidden="true"></span>{'Cancel'|i18n( 'kernel/contentcheck' )}</button>
     </div>
 </div>
 </form>

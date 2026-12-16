@@ -120,13 +120,13 @@
         {if $policy_order_editable}
         <span class="a4-role-order policy-order">
             <button type="button" class="a4-grip exp-js-only" hidden draggable="true" data-policy="{$policy.id}" data-position="{sum( $policy_position, 1 )}" aria-describedby="policy-{$policy.id}-text role-edit-grip-help" aria-label="{'Move policy at position %position'|i18n( 'design/admin/role/edit',, hash( '%position', sum( $policy_position, 1 ) ) )}" title="{'Drag to move, or use the up and down arrow keys'|i18n( 'design/admin/role/edit' )}"><span aria-hidden="true">&#10303;</span></button>
-            <button type="submit" class="a4-btn a4-btn-small exp-move-up" name="MovePolicyUp" value="{$policy.id}" title="{'Move up'|i18n( 'design/admin/role/edit' )}" aria-label="{'Move policy %id up'|i18n( 'design/admin/role/edit',, hash( '%id', $policy.id ) )}"{if eq( $policy_position, 0 )} disabled="disabled"{/if}>&#8593;</button>
-            <button type="submit" class="a4-btn a4-btn-small exp-move-down" name="MovePolicyDown" value="{$policy.id}" title="{'Move down'|i18n( 'design/admin/role/edit' )}" aria-label="{'Move policy %id down'|i18n( 'design/admin/role/edit',, hash( '%id', $policy.id ) )}"{if ge( sum( $policy_position, 1 ), $policy_count )} disabled="disabled"{/if}>&#8595;</button>
+            <button type="submit" class="a4-btn a4-btn-small exp-move-up" name="MovePolicyUp" value="{$policy.id}" title="{'Move up'|i18n( 'design/admin/role/edit' )}" aria-label="{'Move policy %id up'|i18n( 'design/admin/role/edit',, hash( '%id', $policy.id ) )}"{if eq( $policy_position, 0 )} disabled="disabled"{/if}><span class="a4-icon a4-bi-arrow-up" aria-hidden="true"></span></button>
+            <button type="submit" class="a4-btn a4-btn-small exp-move-down" name="MovePolicyDown" value="{$policy.id}" title="{'Move down'|i18n( 'design/admin/role/edit' )}" aria-label="{'Move policy %id down'|i18n( 'design/admin/role/edit',, hash( '%id', $policy.id ) )}"{if ge( sum( $policy_position, 1 ), $policy_count )} disabled="disabled"{/if}><span class="a4-icon a4-bi-arrow-down" aria-hidden="true"></span></button>
             {if $policy_count|gt( 2 )}
             <span class="a4-role-moveto">
                 <label for="policy-{$policy.id}-position" class="a4-sr-only">{'Position of policy %id'|i18n( 'design/admin/role/edit',, hash( '%id', $policy.id ) )}</label>
                 <input type="number" id="policy-{$policy.id}-position" name="MovePolicyPosition[{$policy.id}]" value="{sum( $policy_position, 1 )}" min="1" max="{$policy_count}" inputmode="numeric" />
-                <button type="submit" class="a4-btn a4-btn-small" name="MovePolicyTo" value="{$policy.id}" title="{'Move the policy to the position in the field, in the whole list'|i18n( 'design/admin/role/edit' )}">{'Move'|i18n( 'design/admin/role/edit' )}</button>
+                <button type="submit" class="a4-btn a4-btn-small" name="MovePolicyTo" value="{$policy.id}" title="{'Move the policy to the position in the field, in the whole list'|i18n( 'design/admin/role/edit' )}"><span class="a4-icon a4-bi-arrows-move" aria-hidden="true"></span>{'Move'|i18n( 'design/admin/role/edit' )}</button>
             </span>
             {/if}
         </span>
@@ -155,13 +155,13 @@
 
 <div class="a4-toolbar is-bottom">
     <div class="a4-actions">
-        <button class="a4-btn" type="submit" name="CreatePolicy" value="1" title="{'Create a new policy.'|i18n( 'design/admin/role/edit' )}">{'New policy'|i18n( 'design/admin/role/edit' )}</button>
+        <button class="a4-btn" type="submit" name="CreatePolicy" value="1" title="{'Create a new policy.'|i18n( 'design/admin/role/edit' )}"><span class="a4-icon a4-bi-plus-lg" aria-hidden="true"></span>{'New policy'|i18n( 'design/admin/role/edit' )}</button>
         {if $policies}
         <details class="a4-confirm">
             <summary>{'Remove selected'|i18n( 'design/admin/role/edit' )}</summary>
             <div>
                 <p>{'The ticked policies are removed from this draft. Their users lose what they gave when you press Save; Cancel keeps them.'|i18n( 'design/admin/role/edit' )}</p>
-                <button class="a4-btn a4-btn-danger" type="submit" name="RemovePolicies" value="1" title="{'Remove selected policies.'|i18n( 'design/admin/role/edit' )}">{'Remove the ticked policies'|i18n( 'design/admin/role/edit' )}</button>
+                <button class="a4-btn a4-btn-danger" type="submit" name="RemovePolicies" value="1" title="{'Remove selected policies.'|i18n( 'design/admin/role/edit' )}"><span class="a4-icon a4-bi-trash" aria-hidden="true"></span>{'Remove the ticked policies'|i18n( 'design/admin/role/edit' )}</button>
             </div>
         </details>
         {/if}
@@ -171,8 +171,8 @@
 
 <div class="a4-toolbar is-sticky">
     <div class="a4-actions">
-        <button class="a4-btn a4-btn-primary" type="submit" name="Apply" value="1" title="{'Save policy changes to this role'|i18n( 'design/admin/role/edit' )}">{'Save'|i18n( 'design/admin/role/edit' )}</button>
-        <button class="a4-btn" type="submit" name="Discard" value="1" formnovalidate="formnovalidate">{'Cancel'|i18n( 'design/admin/role/edit' )}</button>
+        <button class="a4-btn a4-btn-primary" type="submit" name="Apply" value="1" title="{'Save policy changes to this role'|i18n( 'design/admin/role/edit' )}"><span class="a4-icon a4-bi-floppy" aria-hidden="true"></span>{'Save'|i18n( 'design/admin/role/edit' )}</button>
+        <button class="a4-btn" type="submit" name="Discard" value="1" formnovalidate="formnovalidate"><span class="a4-icon a4-bi-x-lg" aria-hidden="true"></span>{'Cancel'|i18n( 'design/admin/role/edit' )}</button>
     </div>
     <p class="a4-meta"><span class="a4-role-dirty" id="role-edit-dirty"{if not( $differs )} hidden{/if}>&#9679; {'Unsaved changes'|i18n( 'design/admin/role/edit' )}</span> {'Save applies the draft to everyone the role is assigned to. Cancel discards it and goes back.'|i18n( 'design/admin/role/edit' )}</p>
 </div>

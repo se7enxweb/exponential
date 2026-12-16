@@ -11,8 +11,8 @@
         <p class="a4-pagehead-sub">{'Publish a static copy of a site to GitHub Pages or any git host: build it, check the changes, publish, and go back to an earlier publish when you need to.'|i18n( 'design/admin/staticpublish' )}</p>
     </div>
     <div class="a4-pagehead-actions">
-        <a class="a4-btn" href={'exphelp/viewer/help/static-publishing/README.md'|ezurl}>{'Help'|i18n( 'design/admin/staticpublish' )}</a>
-        {if $can_setup}<a class="a4-btn a4-btn-primary" href={'staticpublish/target/new'|ezurl}>{'New target'|i18n( 'design/admin/staticpublish' )}</a>{/if}
+        <a class="a4-btn" href={'exphelp/viewer/help/static-publishing/README.md'|ezurl}><span class="a4-icon a4-bi-question-circle" aria-hidden="true"></span>{'Help'|i18n( 'design/admin/staticpublish' )}</a>
+        {if $can_setup}<a class="a4-btn a4-btn-primary" href={'staticpublish/target/new'|ezurl}><span class="a4-icon a4-bi-plus-lg" aria-hidden="true"></span>{'New target'|i18n( 'design/admin/staticpublish' )}</a>{/if}
     </div>
 </div>
 
@@ -28,7 +28,7 @@
     {if $can_setup}
     <form method="post" action={'staticpublish/dashboard'|ezurl} class="a4-actions">
         <input type="hidden" name="SwitchTo" value="on" />
-        <button type="submit" class="a4-btn a4-btn-primary" name="SwitchButton" value="1">{'Switch on'|i18n( 'design/admin/staticpublish' )}</button>
+        <button type="submit" class="a4-btn a4-btn-primary" name="SwitchButton" value="1"><span class="a4-icon a4-bi-toggle-on" aria-hidden="true"></span>{'Switch on'|i18n( 'design/admin/staticpublish' )}</button>
     </form>
     {/if}
 </div>
@@ -37,7 +37,7 @@
 {if $targets|count|eq( 0 )}
 <div class="a4-empty a4-section">
     <p><strong>{'No target yet.'|i18n( 'design/admin/staticpublish' )}</strong> {'A target is one site published to one place, for example your public site on GitHub Pages.'|i18n( 'design/admin/staticpublish' )}</p>
-    <p>{if $can_setup}<a class="a4-btn a4-btn-primary" href={'staticpublish/target/new'|ezurl}>{'Make a target'|i18n( 'design/admin/staticpublish' )}</a>{/if}
+    <p>{if $can_setup}<a class="a4-btn a4-btn-primary" href={'staticpublish/target/new'|ezurl}><span class="a4-icon a4-bi-plus-lg" aria-hidden="true"></span>{'Make a target'|i18n( 'design/admin/staticpublish' )}</a>{/if}
        <a class="a4-btn" href={'exphelp/viewer/guides/host-static-sites-on-github-pages.md'|ezurl}>{'Read the tutorial'|i18n( 'design/admin/staticpublish' )}</a></p>
 </div>
 {else}
@@ -66,10 +66,10 @@
         {if $t.public_url}<p class="a4-meta">{'Public address'|i18n( 'design/admin/staticpublish' )}: <a href="{$t.public_url|wash}" rel="noopener noreferrer">{$t.public_url|wash}</a></p>{/if}
     </div>
     <div class="a4-card-foot a4-actions">
-        {if $t.permissions.build}<a class="a4-btn{if $t.pending_build|not} a4-btn-primary{/if}" href={concat( 'staticpublish/build/', $t.id )|ezurl}>{'Build'|i18n( 'design/admin/staticpublish' )}</a>{/if}
-        <a class="a4-btn{if $t.pending_build} a4-btn-primary{/if}" href={concat( 'staticpublish/preview/', $t.id )|ezurl}>{'Preview'|i18n( 'design/admin/staticpublish' )}</a>
+        {if $t.permissions.build}<a class="a4-btn{if $t.pending_build|not} a4-btn-primary{/if}" href={concat( 'staticpublish/build/', $t.id )|ezurl}><span class="a4-icon a4-bi-play-fill" aria-hidden="true"></span>{'Build'|i18n( 'design/admin/staticpublish' )}</a>{/if}
+        <a class="a4-btn{if $t.pending_build} a4-btn-primary{/if}" href={concat( 'staticpublish/preview/', $t.id )|ezurl}><span class="a4-icon a4-bi-eye" aria-hidden="true"></span>{'Preview'|i18n( 'design/admin/staticpublish' )}</a>
         <a class="a4-btn" href={concat( 'staticpublish/history/', $t.id )|ezurl}>{'History'|i18n( 'design/admin/staticpublish' )}</a>
-        {if $t.permissions.setup}<a class="a4-btn a4-btn-ghost" href={concat( 'staticpublish/target/', $t.id )|ezurl}>{'Settings'|i18n( 'design/admin/staticpublish' )}</a>{/if}
+        {if $t.permissions.setup}<a class="a4-btn a4-btn-ghost" href={concat( 'staticpublish/target/', $t.id )|ezurl}><span class="a4-icon a4-bi-gear" aria-hidden="true"></span>{'Settings'|i18n( 'design/admin/staticpublish' )}</a>{/if}
     </div>
 </section>
 {/foreach}
@@ -80,7 +80,7 @@
 <form method="post" action={'staticpublish/dashboard'|ezurl} class="a4-actions a4-section">
     <input type="hidden" name="SwitchTo" value="off" />
     <span class="a4-meta">{'Static publishing is switched on.'|i18n( 'design/admin/staticpublish' )}</span>
-    <button type="submit" class="a4-btn a4-btn-ghost" name="SwitchButton" value="1">{'Switch off'|i18n( 'design/admin/staticpublish' )}</button>
+    <button type="submit" class="a4-btn a4-btn-ghost" name="SwitchButton" value="1"><span class="a4-icon a4-bi-toggle-off" aria-hidden="true"></span>{'Switch off'|i18n( 'design/admin/staticpublish' )}</button>
 </form>
 {/if}
 

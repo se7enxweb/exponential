@@ -123,9 +123,9 @@
     <label class="a4-setup-ack"><input type="checkbox" name="ExtensionAcknowledgeRisks" value="1" /> <span>{'I have read the risks above and want to apply these changes anyway.'|i18n( 'design/admin/setup/extensions' )}</span></label>
     {/if}
     <div class="a4-actions">
-        <button type="submit" class="a4-btn {if $plan.needs_ack}a4-btn-danger{else}a4-btn-primary{/if}" name="ExtensionApplyButton" value="1">{'Apply changes'|i18n( 'design/admin/setup/extensions' )}</button>
-        <button type="submit" class="a4-btn" name="ExtensionBackButton" value="1">{'Back to the list'|i18n( 'design/admin/setup/extensions' )}</button>
-        <button type="submit" class="a4-btn" name="ExtensionDiscardButton" value="1">{'Discard changes'|i18n( 'design/admin/setup/extensions' )}</button>
+        <button type="submit" class="a4-btn {if $plan.needs_ack}a4-btn-danger{else}a4-btn-primary{/if}" name="ExtensionApplyButton" value="1"><span class="a4-icon a4-bi-check-lg" aria-hidden="true"></span>{'Apply changes'|i18n( 'design/admin/setup/extensions' )}</button>
+        <button type="submit" class="a4-btn" name="ExtensionBackButton" value="1"><span class="a4-icon a4-bi-arrow-left" aria-hidden="true"></span>{'Back to the list'|i18n( 'design/admin/setup/extensions' )}</button>
+        <button type="submit" class="a4-btn" name="ExtensionDiscardButton" value="1"><span class="a4-icon a4-bi-x-lg" aria-hidden="true"></span>{'Discard changes'|i18n( 'design/admin/setup/extensions' )}</button>
     </div>
 </section>
 {/if}
@@ -134,8 +134,8 @@
 <div class="a4-toolbar a4-setup-bar a4-setup-pending{if $plan.changed} is-dirty{/if}" id="ext-pending"{if or( $plan.changed|not, $extension_review )} hidden{/if} role="status">
     <p class="a4-meta" id="ext-pending-text">{if $plan.changed}{'Not applied yet: %added to activate, %removed to deactivate, %moved moved.'|i18n( 'design/admin/setup/extensions',, hash( '%added', $plan.diff.added|count, '%removed', $plan.diff.removed|count, '%moved', $plan.diff.moved|count ) )}{else}{'The order was changed. Nothing is written until you review and apply it.'|i18n( 'design/admin/setup/extensions' )}{/if}</p>
     <div class="a4-actions">
-        <button type="submit" class="a4-btn a4-btn-primary" name="ExtensionReviewButton" value="1">{'Review changes'|i18n( 'design/admin/setup/extensions' )}</button>
-        <button type="submit" class="a4-btn" name="ExtensionDiscardButton" value="1">{'Discard changes'|i18n( 'design/admin/setup/extensions' )}</button>
+        <button type="submit" class="a4-btn a4-btn-primary" name="ExtensionReviewButton" value="1"><span class="a4-icon a4-bi-clipboard-check" aria-hidden="true"></span>{'Review changes'|i18n( 'design/admin/setup/extensions' )}</button>
+        <button type="submit" class="a4-btn" name="ExtensionDiscardButton" value="1"><span class="a4-icon a4-bi-x-lg" aria-hidden="true"></span>{'Discard changes'|i18n( 'design/admin/setup/extensions' )}</button>
     </div>
 </div>
 
@@ -164,7 +164,7 @@
         </div>
     </fieldset>
     <div class="a4-field a4-setup-nojs-only">
-        <button type="submit" class="a4-btn" name="ExtensionFilterButton" value="1">{'Show'|i18n( 'design/admin/setup/extensions' )}</button>
+        <button type="submit" class="a4-btn" name="ExtensionFilterButton" value="1"><span class="a4-icon a4-bi-box-arrow-in-right" aria-hidden="true"></span>{'Show'|i18n( 'design/admin/setup/extensions' )}</button>
     </div>
     <p class="a4-filter-count" id="ext-count" aria-live="polite"></p>
 </div>
@@ -231,7 +231,7 @@
                 {if $row.copyright}<div><dt>{'Copyright'|i18n( 'design/admin/setup/extensions' )}</dt><dd>{$row.copyright|wash}</dd></div>{/if}
                 {if $row.mtime}<div><dt>{'Modified'|i18n( 'design/admin/setup/extensions' )}</dt><dd><bdi dir="ltr">{$row.mtime|wash}</bdi></dd></div>{/if}
                 <div><dt>{'Download'|i18n( 'design/admin/setup/extensions' )}</dt><dd>
-                    {if $row.export_refusal}<strong class="a4-setup-export-off">{$row.export_refusal|wash}</strong>{else}{foreach array( 'tar.gz', 'zip', 'tar.bz2', 'ezpkg' ) as $format}<button type="submit" class="a4-btn" name="ExtensionDownload" value="{concat( $row.name, '/', $format )|wash}" aria-label="{'Download %name as %format'|i18n( 'design/admin/setup/extensions',, hash( '%name', $row.name, '%format', $format ) )|wash}">{$format|wash}</button>{delimiter} {/delimiter}{/foreach}{/if}</dd></div>
+                    {if $row.export_refusal}<strong class="a4-setup-export-off">{$row.export_refusal|wash}</strong>{else}{foreach array( 'tar.gz', 'zip', 'tar.bz2', 'ezpkg' ) as $format}<button type="submit" class="a4-btn" name="ExtensionDownload" value="{concat( $row.name, '/', $format )|wash}" aria-label="{'Download %name as %format'|i18n( 'design/admin/setup/extensions',, hash( '%name', $row.name, '%format', $format ) )|wash}"><span class="a4-icon a4-bi-download" aria-hidden="true"></span>{$format|wash}</button>{delimiter} {/delimiter}{/foreach}{/if}</dd></div>
             </dl>
             {if $row.problems}
             <ul class="a4-setup-problems">
@@ -246,9 +246,9 @@
             <button type="submit" class="a4-btn a4-btn-icon a4-setup-move" data-move="-1" name="ExtensionAction" value="up:{$row.name|wash}" formaction={concat( '/setup/extensions#ext-', $row.name )|ezurl}{if eq( $row.position, 1 )} disabled="disabled"{/if} title="{'Load earlier'|i18n( 'design/admin/setup/extensions' )|wash}" aria-label="{'Load %name earlier'|i18n( 'design/admin/setup/extensions',, hash( '%name', $row.name ) )|wash}">&#8593;</button>
             <button type="submit" class="a4-btn a4-btn-icon a4-setup-move" data-move="1" name="ExtensionAction" value="down:{$row.name|wash}" formaction={concat( '/setup/extensions#ext-', $row.name )|ezurl}{if eq( $row.position, $active_count )} disabled="disabled"{/if} title="{'Load later'|i18n( 'design/admin/setup/extensions' )|wash}" aria-label="{'Load %name later'|i18n( 'design/admin/setup/extensions',, hash( '%name', $row.name ) )|wash}">&#8595;</button>
         </span>
-        <button type="submit" class="a4-btn a4-btn-small" name="ExtensionAction" value="deactivate:{$row.name|wash}" formaction={concat( '/setup/extensions#ext-', $row.name )|ezurl} aria-label="{'Deactivate %name'|i18n( 'design/admin/setup/extensions',, hash( '%name', $row.name ) )|wash}">{if $row.installed}{'Deactivate'|i18n( 'design/admin/setup/extensions' )}{else}{'Remove from the list'|i18n( 'design/admin/setup/extensions' )}{/if}</button>
+        <button type="submit" class="a4-btn a4-btn-small" name="ExtensionAction" value="deactivate:{$row.name|wash}" formaction={concat( '/setup/extensions#ext-', $row.name )|ezurl} aria-label="{'Deactivate %name'|i18n( 'design/admin/setup/extensions',, hash( '%name', $row.name ) )|wash}"><span class="a4-icon a4-bi-toggle-off" aria-hidden="true"></span>{if $row.installed}{'Deactivate'|i18n( 'design/admin/setup/extensions' )}{else}{'Remove from the list'|i18n( 'design/admin/setup/extensions' )}{/if}</button>
         {elseif $row.installed}
-        <button type="submit" class="a4-btn a4-btn-small" name="ExtensionAction" value="activate:{$row.name|wash}" formaction={concat( '/setup/extensions#ext-', $row.name )|ezurl} aria-label="{'Activate %name'|i18n( 'design/admin/setup/extensions',, hash( '%name', $row.name ) )|wash}">{'Activate'|i18n( 'design/admin/setup/extensions' )}</button>
+        <button type="submit" class="a4-btn a4-btn-small" name="ExtensionAction" value="activate:{$row.name|wash}" formaction={concat( '/setup/extensions#ext-', $row.name )|ezurl} aria-label="{'Activate %name'|i18n( 'design/admin/setup/extensions',, hash( '%name', $row.name ) )|wash}"><span class="a4-icon a4-bi-toggle-on" aria-hidden="true"></span>{'Activate'|i18n( 'design/admin/setup/extensions' )}</button>
         {/if}
     </div>
 </li>
@@ -259,8 +259,8 @@
 <div class="a4-toolbar is-bottom">
     <p class="a4-meta">{'Changes are written only by Apply changes, after the review. Regenerate the autoload arrays after adding classes to an extension.'|i18n( 'design/admin/setup/extensions' )}</p>
     <div class="a4-actions">
-        <button type="submit" class="a4-btn a4-btn-primary" name="ExtensionReviewButton" value="1" id="ext-review-bottom"{if $plan.changed|not} disabled="disabled"{/if}>{'Review changes'|i18n( 'design/admin/setup/extensions' )}</button>
-        <button type="submit" class="a4-btn" name="GenerateAutoloadArraysButton" value="1" title="{'Click this button to regenerate the autoload arrays used by the system for extensions.'|i18n( 'design/admin/setup/extensions' )|wash}">{'Regenerate autoload arrays'|i18n( 'design/admin/setup/extensions' )}</button>
+        <button type="submit" class="a4-btn a4-btn-primary" name="ExtensionReviewButton" value="1" id="ext-review-bottom"{if $plan.changed|not} disabled="disabled"{/if}><span class="a4-icon a4-bi-clipboard-check" aria-hidden="true"></span>{'Review changes'|i18n( 'design/admin/setup/extensions' )}</button>
+        <button type="submit" class="a4-btn" name="GenerateAutoloadArraysButton" value="1" title="{'Click this button to regenerate the autoload arrays used by the system for extensions.'|i18n( 'design/admin/setup/extensions' )|wash}"><span class="a4-icon a4-bi-play-fill" aria-hidden="true"></span>{'Regenerate autoload arrays'|i18n( 'design/admin/setup/extensions' )}</button>
     </div>
 </div>
 

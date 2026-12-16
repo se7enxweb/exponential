@@ -164,8 +164,8 @@
 
 <div class="a4-toolbar is-bottom">
     <div class="a4-actions">
-        <input class="a4-btn a4-btn-primary" type="submit" name="CreateOverrideButton" value="{'OK'|i18n( 'design/admin/visual/templatecreate' )|wash}" />
-        <input class="a4-btn" type="submit" name="CancelOverrideButton" value="{'Cancel'|i18n( 'design/admin/visual/templatecreate' )|wash}" />
+        <button class="a4-btn a4-btn-primary" type="submit" name="CreateOverrideButton" value="{'OK'|i18n( 'design/admin/visual/templatecreate' )|wash}"><span class="a4-icon a4-bi-plus-lg" aria-hidden="true"></span>{'OK'|i18n( 'design/admin/visual/templatecreate' )|wash}</button>
+        <button class="a4-btn" type="submit" name="CancelOverrideButton" value="{'Cancel'|i18n( 'design/admin/visual/templatecreate' )|wash}"><span class="a4-icon a4-bi-x-lg" aria-hidden="true"></span>{'Cancel'|i18n( 'design/admin/visual/templatecreate' )|wash}</button>
     </div>
 </div>
 

@@ -33,10 +33,10 @@
 
 <div class="a4-toolbar is-bottom">
     <div class="a4-actions">
-        <button class="a4-btn a4-btn-primary" type="submit" name="AddLimitation" value="1">{'OK'|i18n( 'design/admin/role/createpolicystep3' )}</button>
-        <button class="a4-btn" type="submit" name="Step2" value="1">{'Go back to step two'|i18n( 'design/admin/role/createpolicystep3' )}</button>
-        <button class="a4-btn" type="submit" name="Step1" value="1">{'Go back to step one'|i18n( 'design/admin/role/createpolicystep3' )}</button>
-        <button class="a4-btn" type="submit" name="Cancel" value="1">{'Cancel'|i18n( 'design/admin/role/createpolicystep3' )}</button>
+        <button class="a4-btn a4-btn-primary" type="submit" name="AddLimitation" value="1"><span class="a4-icon a4-bi-check-lg" aria-hidden="true"></span>{'OK'|i18n( 'design/admin/role/createpolicystep3' )}</button>
+        <button class="a4-btn" type="submit" name="Step2" value="1"><span class="a4-icon a4-bi-arrow-left" aria-hidden="true"></span>{'Go back to step two'|i18n( 'design/admin/role/createpolicystep3' )}</button>
+        <button class="a4-btn" type="submit" name="Step1" value="1"><span class="a4-icon a4-bi-arrow-left" aria-hidden="true"></span>{'Go back to step one'|i18n( 'design/admin/role/createpolicystep3' )}</button>
+        <button class="a4-btn" type="submit" name="Cancel" value="1"><span class="a4-icon a4-bi-x-lg" aria-hidden="true"></span>{'Cancel'|i18n( 'design/admin/role/createpolicystep3' )}</button>
     </div>
 </div>
 

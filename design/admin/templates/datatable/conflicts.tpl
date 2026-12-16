@@ -29,8 +29,8 @@
     </table>
     </div>
     <div class="a4-card-foot a4-actions">
-        <button type="submit" class="a4-btn" name="TakeContentButton[{$c.id}]" value="1">{'Take the content'|i18n( 'design/admin/datatable' )}</button>
-        <button type="submit" class="a4-btn" name="TakeTableButton[{$c.id}]" value="1">{'Take the table'|i18n( 'design/admin/datatable' )}</button>
+        <button type="submit" class="a4-btn" name="TakeContentButton[{$c.id}]" value="1"><span class="a4-icon a4-bi-check-lg" aria-hidden="true"></span>{'Take the content'|i18n( 'design/admin/datatable' )}</button>
+        <button type="submit" class="a4-btn" name="TakeTableButton[{$c.id}]" value="1"><span class="a4-icon a4-bi-check-lg" aria-hidden="true"></span>{'Take the table'|i18n( 'design/admin/datatable' )}</button>
     </div>
 </section>
 {/foreach}

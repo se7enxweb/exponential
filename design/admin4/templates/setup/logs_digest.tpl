@@ -27,7 +27,7 @@
         {/foreach}
         </ul>
     </nav>
-    <a class="a4-btn a4-btn-small a4-btn-ghost" href={$digest_toggle_known|ezurl}>{if $digest_show_known}{'Hide known messages'|i18n( 'design/admin/setup/logs' )}{else}{'Show known messages'|i18n( 'design/admin/setup/logs' )}{/if}</a>
+    <a class="a4-btn a4-btn-small a4-btn-ghost" href={$digest_toggle_known|ezurl}><span class="a4-icon a4-bi-eye-slash" aria-hidden="true"></span>{if $digest_show_known}{'Hide known messages'|i18n( 'design/admin/setup/logs' )}{else}{'Show known messages'|i18n( 'design/admin/setup/logs' )}{/if}</a>
 </div>
 
 <p class="a4-meta">{'Since %time; levels: %levels.'|i18n( 'design/admin/setup/logs',, hash( '%time', $digest_since|l10n( 'shortdatetime' ), '%levels', $digest_levels|implode( ', ' ) ) )|wash}
@@ -72,13 +72,13 @@
                     {if $digest_g.sample|ne( $digest_g.text )}<span class="a4-setup-logdigest-sample">{$digest_g.sample|wash}</span>{/if}</td>
                 <td class="a4-setup-logdigest-last"><a href={$digest_g.entry_link|ezurl} title="{'Open the newest entry'|i18n( 'design/admin/setup/logs' )|wash}">{$digest_g.last|l10n( 'shortdatetime' )}</a></td>
                 <td class="a4-setup-logdigest-actions">
-                    <a class="a4-btn a4-btn-small a4-btn-primary" href={$digest_g.link|ezurl}>{'Show'|i18n( 'design/admin/setup/logs' )}<span class="a4-sr-only"> {$digest_g.text|wash}</span></a>
+                    <a class="a4-btn a4-btn-small a4-btn-primary" href={$digest_g.link|ezurl}><span class="a4-icon a4-bi-box-arrow-in-right" aria-hidden="true"></span>{'Show'|i18n( 'design/admin/setup/logs' )}<span class="a4-sr-only"> {$digest_g.text|wash}</span></a>
                     <form method="post" action={$digest_self|ezurl} class="a4-setup-logdigest-form">
                         <input type="hidden" name="{$digest_token_field|wash}" value="{$digest_token|wash}" />
                         {if $digest_g.known}
-                        <button type="submit" class="a4-btn a4-btn-small" name="UnknownButton" value="{$digest_g.id|wash}">{'List again'|i18n( 'design/admin/setup/logs' )}</button>
+                        <button type="submit" class="a4-btn a4-btn-small" name="UnknownButton" value="{$digest_g.id|wash}"><span class="a4-icon a4-bi-arrow-repeat" aria-hidden="true"></span>{'List again'|i18n( 'design/admin/setup/logs' )}</button>
                         {else}
-                        <button type="submit" class="a4-btn a4-btn-small a4-btn-ghost" name="KnownButton" value="{$digest_g.id|wash}">{'Mark as known'|i18n( 'design/admin/setup/logs' )}</button>
+                        <button type="submit" class="a4-btn a4-btn-small a4-btn-ghost" name="KnownButton" value="{$digest_g.id|wash}"><span class="a4-icon a4-bi-check-circle-fill" aria-hidden="true"></span>{'Mark as known'|i18n( 'design/admin/setup/logs' )}</button>
                         {/if}
                     </form>
                 </td>

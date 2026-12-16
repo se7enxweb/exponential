@@ -133,9 +133,9 @@
         </div>
         <div class="a4-actions">
             {if and( $export.active|eq( 1 ), $export.access_url|ne( '' ) )}
-            <a class="a4-btn a4-btn-small" href="{if and( $info, $info.feed_url|ne( '' ) )}{$info.feed_url|wash}{else}{concat( 'rss/feed/', $export.access_url )|ezurl( 'no' )}{/if}" target="_blank" rel="noopener" aria-describedby="{$card_id}-title">{'Open feed'|i18n( 'design/admin/rss/list' )}</a>
+            <a class="a4-btn a4-btn-small" href="{if and( $info, $info.feed_url|ne( '' ) )}{$info.feed_url|wash}{else}{concat( 'rss/feed/', $export.access_url )|ezurl( 'no' )}{/if}" target="_blank" rel="noopener" aria-describedby="{$card_id}-title"><span class="a4-icon a4-bi-box-arrow-in-right" aria-hidden="true"></span>{'Open feed'|i18n( 'design/admin/rss/list' )}</a>
             {/if}
-            <a class="a4-btn a4-btn-small" href={concat( 'rss/edit_export/', $export.id )|ezurl} aria-describedby="{$card_id}-title" title="{'Edit the <%name> RSS export.'|i18n( 'design/admin/rss/list',, hash( '%name', $export.title ) )|wash}">{'Edit'|i18n( 'design/admin/rss/list' )}</a>
+            <a class="a4-btn a4-btn-small" href={concat( 'rss/edit_export/', $export.id )|ezurl} aria-describedby="{$card_id}-title" title="{'Edit the <%name> RSS export.'|i18n( 'design/admin/rss/list',, hash( '%name', $export.title ) )|wash}"><span class="a4-icon a4-bi-pencil" aria-hidden="true"></span>{'Edit'|i18n( 'design/admin/rss/list' )}</a>
         </div>
     </div>
     <dl class="a4-facts">
@@ -192,7 +192,7 @@
 
 <div class="a4-toolbar is-bottom">
     <div class="a4-actions">
-        <button type="submit" class="a4-btn a4-btn-outline-danger" name="RemoveExportButton" value="1" aria-describedby="rss-export-remove-help" title="{'Remove selected RSS exports.'|i18n( 'design/admin/rss/list' )}"{if $rssexport_list|count|eq( 0 )} disabled="disabled"{/if}>{'Remove selected'|i18n( 'design/admin/rss/list' )}</button>
+        <button type="submit" class="a4-btn a4-btn-outline-danger" name="RemoveExportButton" value="1" aria-describedby="rss-export-remove-help" title="{'Remove selected RSS exports.'|i18n( 'design/admin/rss/list' )}"{if $rssexport_list|count|eq( 0 )} disabled="disabled"{/if}><span class="a4-icon a4-bi-trash" aria-hidden="true"></span>{'Remove selected'|i18n( 'design/admin/rss/list' )}</button>
         <button type="submit" class="a4-btn a4-btn-primary" name="NewExportButton" value="1" title="{'Create a new RSS export.'|i18n( 'design/admin/rss/list' )|wash}"><span class="a4-icon a4-bi-plus-lg" aria-hidden="true"></span>{'New export'|i18n( 'design/admin/rss/list' )}</button>
     </div>
     <p class="a4-meta" id="rss-export-remove-help">{'Remove selected asks for confirmation first and says which feed addresses stop working.'|i18n( 'design/admin/rss/list' )} <span class="exp-selected-count" data-for="DeleteIDArray[]" aria-live="polite"></span></p>
@@ -231,7 +231,7 @@
     {'Active imports are read by the rssimport cronjob (%script) in the %part part:'|i18n( 'design/admin/rss/list',, hash( '%script', 'rssimport.php', '%part', $cronjob.label|wash ) )}
     {if $cronjob.scheduled}<strong>{if $cronjob.schedule_text|ne( '' )}{$cronjob.schedule_text|wash}{else}{'scheduled'|i18n( 'design/admin/rss/list' )}{/if}</strong>{if $cronjob.next_run|gt( 0 )}, {'next run %time'|i18n( 'design/admin/rss/list',, hash( '%time', $cronjob.next_run|l10n( shortdatetime ) ) )}{/if}.
     {else}<strong>{'not scheduled in the crontab'|i18n( 'design/admin/rss/list' )}</strong>. {'Imports are read only when that part is started by hand.'|i18n( 'design/admin/rss/list' )}{/if}</p>
-    <div class="a4-actions"><a class="a4-btn a4-btn-small" href="{'setup/cronjobs'|ezurl( 'no' )}#{$cronjob.anchor|wash}">{'Open the cronjob'|i18n( 'design/admin/rss/list' )}</a></div></div>
+    <div class="a4-actions"><a class="a4-btn a4-btn-small" href="{'setup/cronjobs'|ezurl( 'no' )}#{$cronjob.anchor|wash}"><span class="a4-icon a4-bi-box-arrow-in-right" aria-hidden="true"></span>{'Open the cronjob'|i18n( 'design/admin/rss/list' )}</a></div></div>
     {/if}
 {/if}
 
@@ -258,8 +258,8 @@
             </ul>
         </div>
         <div class="a4-actions">
-            {if $info}{if $info.destination_url|ne( '' )}<a class="a4-btn a4-btn-small" href={$info.destination_url|ezurl} aria-describedby="{$card_id}-title">{'View destination'|i18n( 'design/admin/rss/list' )}</a>{/if}{/if}
-            <a class="a4-btn a4-btn-small" href={concat( 'rss/edit_import/', $import.id )|ezurl} aria-describedby="{$card_id}-title" title="{'Edit the <%name> RSS import.'|i18n( 'design/admin/rss/list',, hash( '%name', $import.name ) )|wash}">{'Edit'|i18n( 'design/admin/rss/list' )}</a>
+            {if $info}{if $info.destination_url|ne( '' )}<a class="a4-btn a4-btn-small" href={$info.destination_url|ezurl} aria-describedby="{$card_id}-title"><span class="a4-icon a4-bi-box-arrow-in-right" aria-hidden="true"></span>{'View destination'|i18n( 'design/admin/rss/list' )}</a>{/if}{/if}
+            <a class="a4-btn a4-btn-small" href={concat( 'rss/edit_import/', $import.id )|ezurl} aria-describedby="{$card_id}-title" title="{'Edit the <%name> RSS import.'|i18n( 'design/admin/rss/list',, hash( '%name', $import.name ) )|wash}"><span class="a4-icon a4-bi-pencil" aria-hidden="true"></span>{'Edit'|i18n( 'design/admin/rss/list' )}</a>
         </div>
     </div>
     <dl class="a4-facts">
@@ -306,7 +306,7 @@
 
 <div class="a4-toolbar is-bottom">
     <div class="a4-actions">
-        <button type="submit" class="a4-btn a4-btn-outline-danger" name="RemoveImportButton" value="1" aria-describedby="rss-import-remove-help" title="{'Remove selected RSS imports.'|i18n( 'design/admin/rss/list' )}"{if $rssimport_list|count|eq( 0 )} disabled="disabled"{/if}>{'Remove selected'|i18n( 'design/admin/rss/list' )}</button>
+        <button type="submit" class="a4-btn a4-btn-outline-danger" name="RemoveImportButton" value="1" aria-describedby="rss-import-remove-help" title="{'Remove selected RSS imports.'|i18n( 'design/admin/rss/list' )}"{if $rssimport_list|count|eq( 0 )} disabled="disabled"{/if}><span class="a4-icon a4-bi-trash" aria-hidden="true"></span>{'Remove selected'|i18n( 'design/admin/rss/list' )}</button>
         <button type="submit" class="a4-btn a4-btn-primary" name="NewImportButton" value="1" title="{'Create a new RSS import.'|i18n( 'design/admin/rss/list' )|wash}"><span class="a4-icon a4-bi-plus-lg" aria-hidden="true"></span>{'New import'|i18n( 'design/admin/rss/list' )}</button>
     </div>
     <p class="a4-meta" id="rss-import-remove-help">{'Remove selected asks for confirmation first. The objects an import created stay in the content tree.'|i18n( 'design/admin/rss/list' )} <span class="exp-selected-count" data-for="DeleteIDArrayImport[]" aria-live="polite"></span></p>

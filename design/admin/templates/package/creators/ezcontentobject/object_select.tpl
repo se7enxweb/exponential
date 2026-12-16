@@ -22,7 +22,7 @@
         <p>{'%count chosen'|i18n( 'design/admin/package',, hash( '%count', $node_list|count ) )|wash}</p>
         <div class="a4-card-actions">
             <button class="a4-btn" type="submit" name="AddNode" value="1"><span class="a4-icon a4-bi-plus-lg is-small" aria-hidden="true"></span> {'Add node'|i18n( 'design/admin/package' )}</button>
-            <button class="a4-btn" type="submit" name="AddSubtree" value="1"><span class="a4-icon a4-bi-diagram-3 is-small" aria-hidden="true"></span> {'Add subtree'|i18n( 'design/admin/package' )}</button>
+            <button class="a4-btn" type="submit" name="AddSubtree" value="1"><span class="a4-icon a4-bi-plus-lg is-small" aria-hidden="true"></span> {'Add subtree'|i18n( 'design/admin/package' )}</button>
         </div>
     </div>
     {if is_set( $errs[$k_nodes] )}<p class="a4-field-error a4-package-pick-error" id="a4-package-nodes-error">{$errs[$k_nodes]|wash}</p>{/if}

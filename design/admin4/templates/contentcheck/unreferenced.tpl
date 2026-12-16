@@ -86,7 +86,7 @@
         <label class="a4-check" for="cc-containers"><input type="checkbox" id="cc-containers" name="Containers" value="1"{if $params.containers} checked="checked"{/if} /> {'Also objects with sub-items'|i18n( 'kernel/contentcheck' )}</label>
     </div>
     <div class="a4-field">
-        <button type="submit" class="a4-btn a4-btn-primary">{'Show'|i18n( 'kernel/contentcheck' )}</button>
+        <button type="submit" class="a4-btn a4-btn-primary"><span class="a4-icon a4-bi-box-arrow-in-right" aria-hidden="true"></span>{'Show'|i18n( 'kernel/contentcheck' )}</button>
     </div>
     {include uri='design:contentcheck/filter_choice.tpl' group='Class' label='Classes'|i18n( 'kernel/contentcheck' )}
 </form>
@@ -134,11 +134,11 @@
 
 {if and( $can_trash, $tickable )}
 {set-block variable=cc_actions}
-        <button type="submit" class="a4-btn a4-btn-outline-danger" name="TrashButton" value="1" aria-describedby="cc-trash-help">{'Move ticked objects to the trash'|i18n( 'kernel/contentcheck' )}</button>
+        <button type="submit" class="a4-btn a4-btn-outline-danger" name="TrashButton" value="1" aria-describedby="cc-trash-help"><span class="a4-icon a4-bi-arrows-move" aria-hidden="true"></span>{'Move ticked objects to the trash'|i18n( 'kernel/contentcheck' )}</button>
         {if $result.count|gt( $rows|count )}
         {foreach $params.class_ids as $class_id}<input type="hidden" name="ClassID[]" value="{$class_id}" />{/foreach}
         {if $params.containers}<input type="hidden" name="Containers" value="1" />{/if}
-        <button type="submit" class="a4-btn a4-btn-outline-danger" name="AllResultsButton" value="1" aria-describedby="cc-trash-help">{'Move all %count results to the trash'|i18n( 'kernel/contentcheck',, hash( '%count', $result.count ) )}</button>
+        <button type="submit" class="a4-btn a4-btn-outline-danger" name="AllResultsButton" value="1" aria-describedby="cc-trash-help"><span class="a4-icon a4-bi-arrows-move" aria-hidden="true"></span>{'Move all %count results to the trash'|i18n( 'kernel/contentcheck',, hash( '%count', $result.count ) )}</button>
         {/if}
 {/set-block}
 {include uri='design:contentcheck/bulkbar.tpl' select_all=$select_all total=$tickable_count

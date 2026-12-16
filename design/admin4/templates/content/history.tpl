@@ -107,7 +107,7 @@
 <section class="a4-section a4-content-history-diff" id="history-diff" aria-labelledby="history-diff-title">
 <div class="a4-section-head">
     <h2 class="a4-h2" id="history-diff-title">{'Differences between versions %oldVersion and %newVersion'|i18n( 'design/admin/content/history',, hash( '%oldVersion', $oldVersion, '%newVersion', $newVersion ) )|wash}</h2>
-    <a class="a4-btn a4-btn-small" href={concat( $base, $suffix )|ezurl}>{'Close the comparison'|i18n( 'design/admin/content/history' )}</a>
+    <a class="a4-btn a4-btn-small" href={concat( $base, $suffix )|ezurl}><span class="a4-icon a4-bi-x-lg" aria-hidden="true"></span>{'Close the comparison'|i18n( 'design/admin/content/history' )}</a>
     {if $cross_language}
     <p>{'The two languages are shown next to each other, without marking words.'|i18n( 'design/admin/content/history' )}</p>
     {else}
@@ -234,6 +234,11 @@
 <p class="a4-empty">{if $suffix|ne( '' )}{'No version matches these filters.'|i18n( 'design/admin/content/history' )} <a href={$base|ezurl}>{'Show all versions'|i18n( 'design/admin/content/history' )}</a>{else}{'This object does not have any versions.'|i18n( 'design/admin/content/history' )}{/if}</p>
 {else}
 <ul class="a4-cards" id="history-list">
+{* The templates of content.ini [HistorySettings] VersionRowTemplates[] (extensions' badges of a version), included in
+   each row's badge list with the row, the object and the versions of the page, so they look the page up at once. *}
+{def $exp_row_templates = cond( ezini_hasvariable( 'HistorySettings', 'VersionRowTemplates', 'content.ini' ), ezini( 'HistorySettings', 'VersionRowTemplates', 'content.ini' ), array() )
+     $exp_row_versions = array()}
+{if $exp_row_templates}{foreach $rows as $exp_row_item}{set $exp_row_versions = $exp_row_versions|append( $exp_row_item.version )}{/foreach}{/if}
 {foreach $rows as $row}
     {def $card_id = concat( 'history-version-', $row.version )
          $actions = $row.actions
@@ -258,17 +263,18 @@
                 <li class="a4-badge {$status_class[$row.status_name]}">{$status_text[$row.status_name]|wash}</li>
                 {if eq( $row.version, $object.current_version )}<li class="a4-badge is-info">{'Current version'|i18n( 'design/admin/content/history' )}</li>{/if}
                 {if eq( $row.creator_id, $user_id )}<li class="a4-badge">{'Yours'|i18n( 'design/admin/content/history' )}</li>{/if}
+                {foreach $exp_row_templates as $exp_row_template}{include uri=concat( 'design:', $exp_row_template ) row=$row object=$object versions=$exp_row_versions}{/foreach}
             </ul>
         </div>
         <div class="a4-actions">
             {if $actions.view.allowed}
-            <a class="a4-btn a4-btn-small" href={concat( '/content/versionview/', $object.id, '/', $row.version, '/', $row.language, '/' )|ezurl} aria-describedby="{$card_id}-title">{'View'|i18n( 'design/admin/content/history' )}</a>
+            <a class="a4-btn a4-btn-small" href={concat( '/content/versionview/', $object.id, '/', $row.version, '/', $row.language, '/' )|ezurl} aria-describedby="{$card_id}-title"><span class="a4-icon a4-bi-box-arrow-in-right" aria-hidden="true"></span>{'View'|i18n( 'design/admin/content/history' )}</a>
             {/if}
             {if $actions.edit.allowed}
-            <button type="submit" class="a4-btn a4-btn-small a4-btn-primary" name="HistoryEditButton[{$row.version}]" value="1" aria-describedby="{$card_id}-title">{'Edit'|i18n( 'design/admin/content/history' )}</button>
+            <button type="submit" class="a4-btn a4-btn-small a4-btn-primary" name="HistoryEditButton[{$row.version}]" value="1" aria-describedby="{$card_id}-title"><span class="a4-icon a4-bi-pencil" aria-hidden="true"></span>{'Edit'|i18n( 'design/admin/content/history' )}</button>
             {/if}
             {if and( $actions.compare.allowed, $object.can_diff, $seen|count|gt( 1 ) )}
-            <button type="submit" class="a4-btn a4-btn-small" name="CompareButton[{$row.version}]" value="1" aria-describedby="{$card_id}-title" title="{if eq( $row.version, $object.current_version )}{'Compare with the newest other version you may read.'|i18n( 'design/admin/content/history' )}{else}{'Compare with the current version.'|i18n( 'design/admin/content/history' )}{/if}">{'Compare'|i18n( 'design/admin/content/history' )}</button>
+            <button type="submit" class="a4-btn a4-btn-small" name="CompareButton[{$row.version}]" value="1" aria-describedby="{$card_id}-title" title="{if eq( $row.version, $object.current_version )}{'Compare with the newest other version you may read.'|i18n( 'design/admin/content/history' )}{else}{'Compare with the current version.'|i18n( 'design/admin/content/history' )}{/if}"><span class="a4-icon a4-bi-file-diff" aria-hidden="true"></span>{'Compare'|i18n( 'design/admin/content/history' )}</button>
             {/if}
         </div>
     </div>
@@ -305,7 +311,7 @@
         <span class="a4-content-history-copy-language" id="{$card_id}-language">{$language_name|wash}</span>
             {/foreach}
         {/if}
-        <button type="submit" class="a4-btn a4-btn-small" name="HistoryCopyVersionButton[{$row.version}]" value="1" aria-describedby="{$card_id}-title">{'Make a new draft'|i18n( 'design/admin/content/history' )}</button>
+        <button type="submit" class="a4-btn a4-btn-small" name="HistoryCopyVersionButton[{$row.version}]" value="1" aria-describedby="{$card_id}-title"><span class="a4-icon a4-bi-plus-lg" aria-hidden="true"></span>{'Make a new draft'|i18n( 'design/admin/content/history' )}</button>
     </div>
     {/if}
     {if $why|count}
@@ -316,6 +322,7 @@
 </li>
     {undef $card_id $actions $why}
 {/foreach}
+{undef $exp_row_templates $exp_row_versions}
 </ul>
 {/if}
 
@@ -383,7 +390,7 @@
         </div>
         <input type="hidden" name="Language" value="{$default_language|wash}" />
         <div class="a4-field">
-            <button type="submit" class="a4-btn a4-btn-primary" name="DiffButton" value="1">{'Show differences'|i18n( 'design/admin/content/history' )}</button>
+            <button type="submit" class="a4-btn a4-btn-primary" name="DiffButton" value="1"><span class="a4-icon a4-bi-file-diff" aria-hidden="true"></span>{'Show differences'|i18n( 'design/admin/content/history' )}</button>
         </div>
     </div>
 </div>
@@ -393,13 +400,13 @@
 <div class="a4-toolbar is-bottom">
     <div class="a4-actions">
         {if is_set( $redirect_uri )}<input type="hidden" name="RedirectURI" value="{$redirect_uri|wash}" />{/if}
-        <button type="submit" class="a4-btn" name="BackButton" value="1">{'Back'|i18n( 'design/admin/content/history' )}</button>
+        <button type="submit" class="a4-btn" name="BackButton" value="1"><span class="a4-icon a4-bi-arrow-left" aria-hidden="true"></span>{'Back'|i18n( 'design/admin/content/history' )}</button>
         {if and( $can_edit, $removable|gt( 0 ) )}
         <details class="a4-confirm" id="history-remove">
             <summary>{'Remove selected versions'|i18n( 'design/admin/content/history' )}</summary>
             <div>
                 <p><span id="history-remove-list">{'The ticked versions are removed for good, with all their translations.'|i18n( 'design/admin/content/history' )}</span> {'The published version and versions in a running workflow are never removed.'|i18n( 'design/admin/content/history' )}</p>
-                <button type="submit" class="a4-btn a4-btn-danger" name="RemoveButton" value="1" id="history-remove-button">{'Remove for good'|i18n( 'design/admin/content/history' )}</button>
+                <button type="submit" class="a4-btn a4-btn-danger" name="RemoveButton" value="1" id="history-remove-button"><span class="a4-icon a4-bi-trash" aria-hidden="true"></span>{'Remove for good'|i18n( 'design/admin/content/history' )}</button>
             </div>
         </details>
         {/if}

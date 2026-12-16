@@ -19,7 +19,7 @@
         {/if}
         <p class="a4-pagehead-sub">{'A target is one site published to one git repository. Nothing is built or published here: Save writes the settings to settings/override/staticcache.ini.append.php.'|i18n( 'design/admin/staticpublish' )}</p>
     </div>
-    <div class="a4-pagehead-actions"><a class="a4-btn" href={'exphelp/viewer/help/static-publishing/the-setup-wizard.md'|ezurl}>{'Help with the wizard'|i18n( 'design/admin/staticpublish' )}</a></div>
+    <div class="a4-pagehead-actions"><a class="a4-btn" href={'exphelp/viewer/help/static-publishing/the-setup-wizard.md'|ezurl}><span class="a4-icon a4-bi-question-circle" aria-hidden="true"></span>{'Help with the wizard'|i18n( 'design/admin/staticpublish' )}</a></div>
 </div>
 
 {if $target}{include uri='design:staticpublish/parts/tabs.tpl' target=$target view=$view}{/if}
@@ -59,9 +59,9 @@
         {if $enabled|not}<label class="a4-check"><input type="checkbox" name="EnableOnSave" value="1"{if $enable} checked="checked"{/if} /> <span><strong>{'Switch static publishing on'|i18n( 'design/admin/staticpublish' )}</strong><span class="a4-help">{'It is switched off: nothing can be built until it is on.'|i18n( 'design/admin/staticpublish' )}</span></span></label>{/if}
     </div>
     <div class="a4-card-foot a4-actions">
-        <button type="submit" class="a4-btn" name="EditButton" value="1">{'Change'|i18n( 'design/admin/staticpublish' )}</button>
-        <button type="submit" class="a4-btn a4-btn-primary" name="SaveButton" value="1">{'Save'|i18n( 'design/admin/staticpublish' )}</button>
-        <a class="a4-btn a4-btn-ghost" href={'staticpublish/dashboard'|ezurl}>{'Cancel'|i18n( 'design/admin/staticpublish' )}</a>
+        <button type="submit" class="a4-btn" name="EditButton" value="1"><span class="a4-icon a4-bi-pencil" aria-hidden="true"></span>{'Change'|i18n( 'design/admin/staticpublish' )}</button>
+        <button type="submit" class="a4-btn a4-btn-primary" name="SaveButton" value="1"><span class="a4-icon a4-bi-floppy" aria-hidden="true"></span>{'Save'|i18n( 'design/admin/staticpublish' )}</button>
+        <a class="a4-btn a4-btn-ghost" href={'staticpublish/dashboard'|ezurl}><span class="a4-icon a4-bi-x-lg" aria-hidden="true"></span>{'Cancel'|i18n( 'design/admin/staticpublish' )}</a>
     </div>
 </section>
 </form>
@@ -134,7 +134,7 @@
             <span class="a4-help">{'Tick one siteaccess, or several that share one host by their URI prefix. The one at the root is served there, the others in the folder of their prefix (/ger/); links between them stay in the copy. Administration siteaccesses are never offered.'|i18n( 'design/admin/staticpublish' )}</span>
         </fieldset>
     </div>
-    <div class="a4-card-foot a4-actions" data-sp-nav="1" hidden="hidden"><button type="button" class="a4-btn a4-btn-primary" data-sp-next="2">{'Next'|i18n( 'design/admin/staticpublish' )}</button><a class="a4-btn a4-btn-ghost" href={'staticpublish/dashboard'|ezurl}>{'Cancel'|i18n( 'design/admin/staticpublish' )}</a></div>
+    <div class="a4-card-foot a4-actions" data-sp-nav="1" hidden="hidden"><button type="button" class="a4-btn a4-btn-primary" data-sp-next="2"><span class="a4-icon a4-bi-chevron-right" aria-hidden="true"></span>{'Next'|i18n( 'design/admin/staticpublish' )}</button><a class="a4-btn a4-btn-ghost" href={'staticpublish/dashboard'|ezurl}><span class="a4-icon a4-bi-x-lg" aria-hidden="true"></span>{'Cancel'|i18n( 'design/admin/staticpublish' )}</a></div>
 </section>
 
 {* 2. the host *}
@@ -160,7 +160,7 @@
         <p class="a4-warn-text">{'The GitHub integration is not available here: %problem. Publishing to the branch works all the same; switch GitHub Pages on in the repository\'s settings.'|i18n( 'design/admin/staticpublish',, hash( '%problem', $github.problem ) )|wash}</p>
         {/if}
     </div>
-    <div class="a4-card-foot a4-actions" data-sp-nav="2" hidden="hidden"><button type="button" class="a4-btn" data-sp-next="1">{'Back'|i18n( 'design/admin/staticpublish' )}</button><button type="button" class="a4-btn a4-btn-primary" data-sp-next="3">{'Next'|i18n( 'design/admin/staticpublish' )}</button><a class="a4-btn a4-btn-ghost" href={'staticpublish/dashboard'|ezurl}>{'Cancel'|i18n( 'design/admin/staticpublish' )}</a></div>
+    <div class="a4-card-foot a4-actions" data-sp-nav="2" hidden="hidden"><button type="button" class="a4-btn" data-sp-next="1"><span class="a4-icon a4-bi-arrow-left" aria-hidden="true"></span>{'Back'|i18n( 'design/admin/staticpublish' )}</button><button type="button" class="a4-btn a4-btn-primary" data-sp-next="3"><span class="a4-icon a4-bi-chevron-right" aria-hidden="true"></span>{'Next'|i18n( 'design/admin/staticpublish' )}</button><a class="a4-btn a4-btn-ghost" href={'staticpublish/dashboard'|ezurl}><span class="a4-icon a4-bi-x-lg" aria-hidden="true"></span>{'Cancel'|i18n( 'design/admin/staticpublish' )}</a></div>
 </section>
 
 {* 3. the credential *}
@@ -191,7 +191,7 @@
         <p class="a4-help">{'A deploy key is kept as the secret %secret.'|i18n( 'design/admin/staticpublish',, hash( '%secret', $key_secret ) )|wash}{if and( $key, $key.exists )} {'This target has one.'|i18n( 'design/admin/staticpublish' )}{/if}</p>
         <p class="a4-help"><a href={'exphelp/viewer/help/static-publishing/connect-to-github-token-key-or-app.md'|ezurl}>{'Which to choose: token, deploy key or GitHub App'|i18n( 'design/admin/staticpublish' )}</a></p>
     </div>
-    <div class="a4-card-foot a4-actions" data-sp-nav="3" hidden="hidden"><button type="button" class="a4-btn" data-sp-next="2">{'Back'|i18n( 'design/admin/staticpublish' )}</button><button type="button" class="a4-btn a4-btn-primary" data-sp-next="4">{'Next'|i18n( 'design/admin/staticpublish' )}</button><a class="a4-btn a4-btn-ghost" href={'staticpublish/dashboard'|ezurl}>{'Cancel'|i18n( 'design/admin/staticpublish' )}</a></div>
+    <div class="a4-card-foot a4-actions" data-sp-nav="3" hidden="hidden"><button type="button" class="a4-btn" data-sp-next="2"><span class="a4-icon a4-bi-arrow-left" aria-hidden="true"></span>{'Back'|i18n( 'design/admin/staticpublish' )}</button><button type="button" class="a4-btn a4-btn-primary" data-sp-next="4"><span class="a4-icon a4-bi-chevron-right" aria-hidden="true"></span>{'Next'|i18n( 'design/admin/staticpublish' )}</button><a class="a4-btn a4-btn-ghost" href={'staticpublish/dashboard'|ezurl}><span class="a4-icon a4-bi-x-lg" aria-hidden="true"></span>{'Cancel'|i18n( 'design/admin/staticpublish' )}</a></div>
 </section>
 
 {* 4. the repository *}
@@ -245,7 +245,7 @@
                 <li><label><input type="radio" name="GitHubVisibility" value="public" checked="checked" /> <span>{'Public'|i18n( 'design/admin/staticpublish' )} <span class="a4-help">{'Needed for GitHub Pages on a free plan.'|i18n( 'design/admin/staticpublish' )}</span></span></label></li>
                 <li><label><input type="radio" name="GitHubVisibility" value="private" /> <span>{'Private'|i18n( 'design/admin/staticpublish' )} <span class="a4-help">{'GitHub Pages serves a private repository only on a paid plan.'|i18n( 'design/admin/staticpublish' )}</span></span></label></li>
             </ul>
-            <div class="a4-actions"><button type="submit" class="a4-btn" name="GitHubSetupButton" value="1">{'Set up on GitHub'|i18n( 'design/admin/staticpublish' )}</button></div>
+            <div class="a4-actions"><button type="submit" class="a4-btn" name="GitHubSetupButton" value="1"><span class="a4-icon a4-bi-check-lg" aria-hidden="true"></span>{'Set up on GitHub'|i18n( 'design/admin/staticpublish' )}</button></div>
             {elseif $is_new}
             <p class="a4-help">{'After saving a target with a GitHub repository and a token or GitHub App, this step can create the repository and switch GitHub Pages on. Otherwise create the repository on GitHub first; an empty one is fine.'|i18n( 'design/admin/staticpublish' )}</p>
             {else}
@@ -253,7 +253,7 @@
             {/if}
         </div>
     </div>
-    <div class="a4-card-foot a4-actions" data-sp-nav="4" hidden="hidden"><button type="button" class="a4-btn" data-sp-next="3">{'Back'|i18n( 'design/admin/staticpublish' )}</button><button type="button" class="a4-btn a4-btn-primary" data-sp-next="5">{'Next'|i18n( 'design/admin/staticpublish' )}</button><a class="a4-btn a4-btn-ghost" href={'staticpublish/dashboard'|ezurl}>{'Cancel'|i18n( 'design/admin/staticpublish' )}</a></div>
+    <div class="a4-card-foot a4-actions" data-sp-nav="4" hidden="hidden"><button type="button" class="a4-btn" data-sp-next="3"><span class="a4-icon a4-bi-arrow-left" aria-hidden="true"></span>{'Back'|i18n( 'design/admin/staticpublish' )}</button><button type="button" class="a4-btn a4-btn-primary" data-sp-next="5"><span class="a4-icon a4-bi-chevron-right" aria-hidden="true"></span>{'Next'|i18n( 'design/admin/staticpublish' )}</button><a class="a4-btn a4-btn-ghost" href={'staticpublish/dashboard'|ezurl}><span class="a4-icon a4-bi-x-lg" aria-hidden="true"></span>{'Cancel'|i18n( 'design/admin/staticpublish' )}</a></div>
 </section>
 
 {* 5. links and base path *}
@@ -285,7 +285,7 @@
             <p><code class="a4-code" id="sp-link-example">{if eq( $settings.Links, 'base-path' )}{$link_base|wash}{else}{$link_relative|wash}{/if}</code></p>
         </div>
     </div>
-    <div class="a4-card-foot a4-actions" data-sp-nav="5" hidden="hidden"><button type="button" class="a4-btn" data-sp-next="4">{'Back'|i18n( 'design/admin/staticpublish' )}</button><button type="button" class="a4-btn a4-btn-primary" data-sp-next="6">{'Next'|i18n( 'design/admin/staticpublish' )}</button><a class="a4-btn a4-btn-ghost" href={'staticpublish/dashboard'|ezurl}>{'Cancel'|i18n( 'design/admin/staticpublish' )}</a></div>
+    <div class="a4-card-foot a4-actions" data-sp-nav="5" hidden="hidden"><button type="button" class="a4-btn" data-sp-next="4"><span class="a4-icon a4-bi-arrow-left" aria-hidden="true"></span>{'Back'|i18n( 'design/admin/staticpublish' )}</button><button type="button" class="a4-btn a4-btn-primary" data-sp-next="6"><span class="a4-icon a4-bi-chevron-right" aria-hidden="true"></span>{'Next'|i18n( 'design/admin/staticpublish' )}</button><a class="a4-btn a4-btn-ghost" href={'staticpublish/dashboard'|ezurl}><span class="a4-icon a4-bi-x-lg" aria-hidden="true"></span>{'Cancel'|i18n( 'design/admin/staticpublish' )}</a></div>
 </section>
 
 {* 6. the custom domain *}
@@ -300,7 +300,7 @@
         </div>
         <div class="a4-inset a4-stack" id="sp-dns">
             <p class="a4-help">{'GitHub Pages: a subdomain (www.example.com) needs a CNAME record to <owner>.github.io; an apex domain (example.com) the A records %ips.'|i18n( 'design/admin/staticpublish',, hash( '%ips', $pages_a|implode( ', ' ) ) )|wash} <a href={'exphelp/viewer/help/static-publishing/use-your-own-domain.md'|ezurl}>{'Use your own domain'|i18n( 'design/admin/staticpublish' )}</a></p>
-            <div class="a4-actions"><button type="submit" class="a4-btn" name="DnsCheckButton" value="1">{'Check the DNS'|i18n( 'design/admin/staticpublish' )}</button></div>
+            <div class="a4-actions"><button type="submit" class="a4-btn" name="DnsCheckButton" value="1"><span class="a4-icon a4-bi-clipboard-check" aria-hidden="true"></span>{'Check the DNS'|i18n( 'design/admin/staticpublish' )}</button></div>
             {if $dns}
             <div role="status">
                 <p><span class="a4-status is-{if $dns.ok}ok{else}bad{/if}"><span class="a4-dot" aria-hidden="true"></span>{if $dns.ok}{'The DNS of %domain points at GitHub Pages.'|i18n( 'design/admin/staticpublish',, hash( '%domain', $dns.domain ) )|wash}{else}{'The DNS of %domain does not point at GitHub Pages yet.'|i18n( 'design/admin/staticpublish',, hash( '%domain', $dns.domain ) )|wash}{/if}</span></p>
@@ -313,7 +313,7 @@
             {/if}
         </div>
     </div>
-    <div class="a4-card-foot a4-actions" data-sp-nav="6" hidden="hidden"><button type="button" class="a4-btn" data-sp-next="5">{'Back'|i18n( 'design/admin/staticpublish' )}</button><button type="button" class="a4-btn a4-btn-primary" data-sp-next="7">{'Next'|i18n( 'design/admin/staticpublish' )}</button><a class="a4-btn a4-btn-ghost" href={'staticpublish/dashboard'|ezurl}>{'Cancel'|i18n( 'design/admin/staticpublish' )}</a></div>
+    <div class="a4-card-foot a4-actions" data-sp-nav="6" hidden="hidden"><button type="button" class="a4-btn" data-sp-next="5"><span class="a4-icon a4-bi-arrow-left" aria-hidden="true"></span>{'Back'|i18n( 'design/admin/staticpublish' )}</button><button type="button" class="a4-btn a4-btn-primary" data-sp-next="7"><span class="a4-icon a4-bi-chevron-right" aria-hidden="true"></span>{'Next'|i18n( 'design/admin/staticpublish' )}</button><a class="a4-btn a4-btn-ghost" href={'staticpublish/dashboard'|ezurl}><span class="a4-icon a4-bi-x-lg" aria-hidden="true"></span>{'Cancel'|i18n( 'design/admin/staticpublish' )}</a></div>
 </section>
 
 {* 7. what is written *}
@@ -426,7 +426,7 @@
             </div>
         </div>
     </div>
-    <div class="a4-card-foot a4-actions" data-sp-nav="7" hidden="hidden"><button type="button" class="a4-btn" data-sp-next="6">{'Back'|i18n( 'design/admin/staticpublish' )}</button><button type="button" class="a4-btn a4-btn-primary" data-sp-next="8">{'Next'|i18n( 'design/admin/staticpublish' )}</button><a class="a4-btn a4-btn-ghost" href={'staticpublish/dashboard'|ezurl}>{'Cancel'|i18n( 'design/admin/staticpublish' )}</a></div>
+    <div class="a4-card-foot a4-actions" data-sp-nav="7" hidden="hidden"><button type="button" class="a4-btn" data-sp-next="6"><span class="a4-icon a4-bi-arrow-left" aria-hidden="true"></span>{'Back'|i18n( 'design/admin/staticpublish' )}</button><button type="button" class="a4-btn a4-btn-primary" data-sp-next="8"><span class="a4-icon a4-bi-chevron-right" aria-hidden="true"></span>{'Next'|i18n( 'design/admin/staticpublish' )}</button><a class="a4-btn a4-btn-ghost" href={'staticpublish/dashboard'|ezurl}><span class="a4-icon a4-bi-x-lg" aria-hidden="true"></span>{'Cancel'|i18n( 'design/admin/staticpublish' )}</a></div>
 </section>
 
 {* 8. triggers *}
@@ -467,7 +467,7 @@
             {/foreach}
         </fieldset>
     </div>
-    <div class="a4-card-foot a4-actions" data-sp-nav="8" hidden="hidden"><button type="button" class="a4-btn" data-sp-next="7">{'Back'|i18n( 'design/admin/staticpublish' )}</button><button type="button" class="a4-btn a4-btn-primary" data-sp-next="9">{'Next'|i18n( 'design/admin/staticpublish' )}</button><a class="a4-btn a4-btn-ghost" href={'staticpublish/dashboard'|ezurl}>{'Cancel'|i18n( 'design/admin/staticpublish' )}</a></div>
+    <div class="a4-card-foot a4-actions" data-sp-nav="8" hidden="hidden"><button type="button" class="a4-btn" data-sp-next="7"><span class="a4-icon a4-bi-arrow-left" aria-hidden="true"></span>{'Back'|i18n( 'design/admin/staticpublish' )}</button><button type="button" class="a4-btn a4-btn-primary" data-sp-next="9"><span class="a4-icon a4-bi-chevron-right" aria-hidden="true"></span>{'Next'|i18n( 'design/admin/staticpublish' )}</button><a class="a4-btn a4-btn-ghost" href={'staticpublish/dashboard'|ezurl}><span class="a4-icon a4-bi-x-lg" aria-hidden="true"></span>{'Cancel'|i18n( 'design/admin/staticpublish' )}</a></div>
 </section>
 
 {* 9. review *}
@@ -477,9 +477,9 @@
         <p>{'Review checks every setting and shows the lines that will be written. Nothing is saved yet.'|i18n( 'design/admin/staticpublish' )}</p>
     </div>
     <div class="a4-card-foot a4-actions">
-        <button type="button" class="a4-btn" data-sp-next="8" data-sp-nav="9" hidden="hidden">{'Back'|i18n( 'design/admin/staticpublish' )}</button>
-        <button type="submit" class="a4-btn a4-btn-primary" name="ReviewButton" value="1">{'Review'|i18n( 'design/admin/staticpublish' )}</button>
-        <a class="a4-btn a4-btn-ghost" href={'staticpublish/dashboard'|ezurl}>{'Cancel'|i18n( 'design/admin/staticpublish' )}</a>
+        <button type="button" class="a4-btn" data-sp-next="8" data-sp-nav="9" hidden="hidden"><span class="a4-icon a4-bi-arrow-left" aria-hidden="true"></span>{'Back'|i18n( 'design/admin/staticpublish' )}</button>
+        <button type="submit" class="a4-btn a4-btn-primary" name="ReviewButton" value="1"><span class="a4-icon a4-bi-clipboard-check" aria-hidden="true"></span>{'Review'|i18n( 'design/admin/staticpublish' )}</button>
+        <a class="a4-btn a4-btn-ghost" href={'staticpublish/dashboard'|ezurl}><span class="a4-icon a4-bi-x-lg" aria-hidden="true"></span>{'Cancel'|i18n( 'design/admin/staticpublish' )}</a>
     </div>
 </section>
 </form>
