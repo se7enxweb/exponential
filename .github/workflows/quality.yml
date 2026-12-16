@@ -227,6 +227,9 @@ jobs:
           # integration (kernel/classes/expvelocity.php) is analysed too, so install it
           # here as a site on PHP 8.1 or later would
           retry composer require --no-scripts --prefer-dist --no-progress --no-interaction --ignore-platform-req=php --ignore-platform-req=ext-mongodb se7enxweb/exponential-velocity:~0.0.4.42
+          # the S3 file backend (kernel/private/classes/clusterfilehandlers/dfsbackends/s3.php) is analysed with the AWS
+          # SDK for PHP it uses, which composer.json only suggests
+          retry composer require --dev --no-scripts --prefer-dist --no-progress --no-interaction --ignore-platform-req=php --ignore-platform-req=ext-mongodb "aws/aws-sdk-php:^3.300"
           COMPOSER=composer.dev.json retry composer install --no-interaction --no-progress
 
       - name: Generate autoloads

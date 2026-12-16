@@ -110,7 +110,11 @@ class eZHTTPFile
             $dest_name = $dir . "/" . bin2hex( random_bytes( 16 ) ) . $suffixString;
         }
 
-        if ( !move_uploaded_file( $this->Filename, $dest_name ) )
+        // a direct upload (expDirectUpload) is a temporary file of this request, not a PHP upload
+        $moved = class_exists( 'expDirectUpload' ) && expDirectUpload::isAdopted( $this->Filename )
+            ? @rename( $this->Filename, $dest_name ) || ( @copy( $this->Filename, $dest_name ) && @unlink( $this->Filename ) )
+            : move_uploaded_file( $this->Filename, $dest_name );
+        if ( !$moved )
         {
             eZDebug::writeError( "Failed moving uploaded file " . $this->Filename . " to destination $dest_name" );
             unlink( $dest_name );
@@ -292,6 +296,9 @@ class eZHTTPFile
      */
     protected static function singleUpload( $httpName )
     {
+        // #16915: a file uploaded straight to the bucket (field <name>__direct) becomes an upload here
+        if ( !isset( $_FILES[$httpName] ) && isset( $_POST[$httpName . '__direct'] ) && class_exists( 'expDirectUpload' ) )
+            expDirectUpload::adopt();
         if ( !isset( $_FILES[$httpName] ) || !is_array( $_FILES[$httpName] ) )
             return null;
         $upload = $_FILES[$httpName];

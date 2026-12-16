@@ -209,6 +209,8 @@ class eZScript
     */
     function startup()
     {
+        // #16915: the writable directory exists before the first INI cache is written (EXP_WRITABLE_DIR)
+        expWritableDir::ensure();
         error_reporting( E_ALL & ~E_DEPRECATED );
 
         eZDebug::setHandleType( eZDebug::HANDLE_TO_PHP );
@@ -262,6 +264,9 @@ class eZScript
     */
     function initialize()
     {
+        // #16915: the writable directory of a read-only code directory (expWritableDir)
+        expWritableDir::ensure();
+
         if ( !ezpKernel::hasInstance() )
         {
             if ( ob_get_length() != 0 )
