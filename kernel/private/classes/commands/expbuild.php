@@ -285,7 +285,9 @@ class Expbuild extends \Exponential\Runnable\Command
         if ( $var === null )
             return array( 1, "$root/var is already a link: build the seed from a fresh checkout" );
         $count = 0;
-        $dirs = array_merge( (array)glob( "$var/cache", GLOB_ONLYDIR ), (array)glob( "$var/*/cache", GLOB_ONLYDIR ) );
+        // the caches, and the autoload arrays of the extensions (var/autoload), which the runtime reads from var/
+        $dirs = array_merge( (array)glob( "$var/autoload", GLOB_ONLYDIR ), (array)glob( "$var/cache", GLOB_ONLYDIR ),
+                             (array)glob( "$var/*/cache", GLOB_ONLYDIR ) );
         foreach ( $dirs as $dir )
         {
             $relative = substr( $dir, strlen( $var ) + 1 );
