@@ -3664,7 +3664,7 @@ b2661906876c559f0a805cd1378d55b7  doc/changelogs/4.4/unstable/CHANGELOG-4.4.0bet
 3c780980b22c0994450e0b01f0ca9918  doc/changelogs/6.0/6.0.12.md
 20b7c5140c27148705a8bd11861002ef  doc/changelogs/6.0/6.0.13.md
 ba21ca58f6986ff6840de87589ad6858  doc/changelogs/6.0/6.0.14.md
-5c4574a6c82a1f8aa6b3d471690f007e  doc/changelogs/6.0/6.0.15.md
+64c597d8e390d65c92b5e5ca408a3a7b  doc/changelogs/6.0/6.0.15.md
 62a27cc345f6ef69f2f8bc85123ba051  doc/changelogs/6.0/6.0.2.md
 e170c3ef800c56fbe5d1af34b1041349  doc/changelogs/6.0/6.0.3.md
 377335ec93c70a1ae3abf53e956c2bee  doc/changelogs/6.0/6.0.4.md
@@ -26342,7 +26342,7 @@ f130958a260a6601b2c5b91ed4f82f3e  kernel/classes/ezpreferences.php
 374fdcfc2f1a352b1c6ca5c34e446746  kernel/classes/ezproductcategory.php
 cb7821687ee30005e7f68b07c7162a48  kernel/classes/ezproductcollection.php
 b6fe84dd4da9c5307bec78f47844b484  kernel/classes/ezproductcollectionitem.php
-377137623c81c7c63a5adc6dfcfd3dd2  kernel/classes/ezproductcollectionitemoption.php
+0a176d38ecb56c0d697231642cf05279  kernel/classes/ezproductcollectionitemoption.php
 feed9e17f0e8655d9fa1ae9ad54e4037  kernel/classes/ezredirectmanager.php
 1a702cd2b7865def3d0adfc5eb9fa638  kernel/classes/ezrole.php
 7729b917b647536eb0d57b516e9cbd22  kernel/classes/ezrssexport.php
@@ -29173,7 +29173,7 @@ f7103c5bfddb7fcd5cbd36dc6cab1df1  settings/requestrules.ini
 37a8f220f9602e4aa1348924b8962537  settings/rest.ini
 0e25e6140fca0aab71d94cdb05352146  settings/secrets.ini
 b3347a6b52997f38df6a69248ff11a94  settings/setup.ini
-43eb2f33ecc5afbea5bd19ff719b0d75  settings/shop.ini
+d3baeb5d1e66f3b37ee970b66409ffa4  settings/shop.ini
 536ebb4ea06f8573c443632e889207d9  settings/shopaccount.ini
 ed205659500464ec20e8cf8d70e0ae18  settings/site.ini
 6ab42322e9bd79fffa4d3ff3e7876b61  settings/siteaccess/mysite/override.ini.append
@@ -30235,7 +30235,7 @@ d1edfc6fda691f10cf3306642f0eb98f  share/translations/dut-NL/GUIDE.md
 27c0828353fe98bea13c97a1d808551c  share/translations/ell-GR/GUIDE.md
 c5be72b9bc1fe5e9e0eb5b94a48788db  share/translations/ell-GR/translation.ts
 8826bc3806c36aac288c2264588108ec  share/translations/eng-AU/translation.ts
-29cf2638d7d9393a5e4df285ed3ddeae  share/translations/eng-US/translation.ts
+7402bdf920e63808f9df80cbe8a5396a  share/translations/eng-US/translation.ts
 c4aefd9911e5b7b7646f05df605f6902  share/translations/epo-EO/GUIDE.md
 2175c72f0ba3c0b0a2b34538eb892600  share/translations/epo-EO/translation.ts
 efca7798a9e1f1f216aa838154d35110  share/translations/esl-ES/GUIDE.md
@@ -30267,7 +30267,7 @@ bfc5ea131b13fbdfe260a932658500b8  share/translations/ful-SN/translation.ts
 ccf8758ef6ea0b6f639323dd1573c204  share/translations/ger-DE/GUIDE.md
 109960e8e1491b81891da3dcce66c170  share/translations/ger-DE/phrasebook.qph
 f5931abbf601f1654073a3de6f2bbc0d  share/translations/ger-DE/readme.txt
-bf51b6f167f509df1ffd7d9224fb42fd  share/translations/ger-DE/translation.ts
+12342af08f0c02a07b5bca7924d47736  share/translations/ger-DE/translation.ts
 1663811be417a845709468b796268b8e  share/translations/gla-GB/GUIDE.md
 b2283dbf44ed902b8cbf208fffba1534  share/translations/gla-GB/translation.ts
 c9c96be6fea59b4e6e70919f636e2de8  share/translations/gle-IE/GUIDE.md
@@ -30464,7 +30464,7 @@ daa355b7881ed531180c0804ac1adc05  share/translations/tur-TR/translation.ts
 8b26a8d47d928d0b0bd5c6885bd87f3f  share/translations/ukr-UA/GUIDE.md
 a679c59b83d52edebc7e54ecdfcca670  share/translations/ukr-UA/translation.ts
 0b1b76b5ad6b2f923afd6fd9a9937a8b  share/translations/untranslated/readme.txt
-a88869b053418ae22b41e76caa25bdaf  share/translations/untranslated/translation.ts
+f92e54be94955f94f92d28cbcfa14527  share/translations/untranslated/translation.ts
 50c0423066d265dc70107a85555ec431  share/translations/urd-PK/GUIDE.md
 3cd7f229483ddfacb2634de32b79ae70  share/translations/urd-PK/translation.ts
 9e9e7eefce4bcdac8cdf37ea44206f6e  share/translations/uzb-UZ/GUIDE.md
@@ -33646,8 +33646,8 @@ e6ba77c37253e4e042b3de546c6bf29c  tests/tests/kernel/classes/ContentObjectDeclar
 c65868dec3b5a38f62dbe3f23e0b507e  tests/tests/kernel/classes/usernotification/expSearchAlertTextsTest.php
 409d4237a6dd323e13f41a3f9a91ee85  tests/tests/kernel/datatypes/ezuser/eZLDAPUserRegroupCacheTest.php
 bb85aa9d9c902becbc1bff267fbd4d40  bin/php/expencryption.php
-007ee3e2ddd23e349f89f42148385353  doc/eng-us/guides/encryption/README.md
-1e78db32654bc155e6c15b1ccae2ad40  doc/ger-de/anleitungen/verschluesselung/README.md
+1184a23b4d48e00b980321c136f476e7  doc/eng-us/guides/encryption/README.md
+8a05124f7109eb09ffcdbba097fd8c3d  doc/ger-de/anleitungen/verschluesselung/README.md
 dc580c42d7a25fb39866bbcc82b6b806  kernel/classes/encryption/drivers/expencryptionsodiumdriver.php
 1d3c29d20a67168354f554424e730375  kernel/classes/encryption/expencryption.php
 9be2bb943ed1714ee8cc86da7997623b  kernel/classes/encryption/expencryptionaccess.php
@@ -33661,7 +33661,7 @@ db12f59cdc7f86d9890e4b887d546e16  kernel/classes/encryption/expencryptiondriver.
 9354af7068504d07632af6f128a3d1b5  kernel/classes/encryption/expencryptionenvelope.php
 a48aa4d3a6bf74d821f49795f6f96a67  kernel/classes/encryption/expencryptionkey.php
 770517d8bd3596995d3129707c57ab41  kernel/classes/encryption/expencryptionkeyrecord.php
-ec5aa53255f36c8a8e11a97d63570098  kernel/classes/encryption/expencryptionkeystore.php
+ca83532ee37f5abc884cfa8f4f86543f  kernel/classes/encryption/expencryptionkeystore.php
 aaf6dfd6c62c9d7c503eac3392af529c  kernel/classes/encryption/expencryptionreencrypt.php
 83b08a06ff300911a2a0ce6cc02f54e3  kernel/classes/encryption/expencryptionsetting.php
 5cf97cb1dbe2ceabe80fd9ae5c11279e  kernel/classes/exppersistentstorehooks.php
@@ -33712,9 +33712,9 @@ e62c3bab5f72ccc67bc873f8fed10116  kernel/classes/encryption/expencryptionkmsprov
 4500ed088fe06a370aab118b8400dd02  tests/tests/kernel/classes/encryption/expEncryptionDatabaseTest.php
 f10152a605d6e536c2254caae90df270  doc/eng-us/help/encryption.md
 1d5078a9af75d7dcdae65457071f211c  doc/ger-de/hilfe/verschluesselung.md
-5dfc38ad29f15f1fe4f8d1179e5d0575  kernel/classes/encryption/expencryptionshop.php
-69f7d0558ab20de166d2b457b897d0cf  tests/tests/kernel/classes/encryption/expEncryptionShopSqliteTest.php
-e1d2ca6280241191785aa16361d369ee  design/admin/templates/encryption/shop.tpl
-e1d2ca6280241191785aa16361d369ee  design/admin4/templates/encryption/shop.tpl
+7b43533540a649135ffd2f895ae650ac  kernel/classes/encryption/expencryptionshop.php
+cc6142234a9895655ec5b8e7c0dbdaa2  tests/tests/kernel/classes/encryption/expEncryptionShopSqliteTest.php
+d3280883442a709cd085e30559f0bef0  design/admin/templates/encryption/shop.tpl
+d3280883442a709cd085e30559f0bef0  design/admin4/templates/encryption/shop.tpl
 df50e72c78004782b310775ad1c5e5c4  kernel/encryption/shop.php
 760c906edbc8c79fe9dfa9decf4d0e1d  kernel/private/classes/views/encryption/shop.php
