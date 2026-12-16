@@ -97,6 +97,8 @@ class expEncryption
         expEncryptionAccess::reset();
         expEncryptionAttributeSettings::reset();
         expEncryptionCachePolicy::reset();
+        if ( class_exists( 'expEncryptionShop', false ) )
+            expEncryptionShop::reset();
     }
 
     /** @return expEncryptionDriverRegistry */

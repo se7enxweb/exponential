@@ -17,7 +17,7 @@
   \sa eZProductCollection eZBasket
 */
 
-class eZOrder extends eZPersistentObject
+class eZOrder extends eZPersistentObject implements expPersistentStoreHooks
 {
     public $ProductCollectionID;
     public $IgnoreVAT;
@@ -34,6 +34,67 @@ class eZOrder extends eZPersistentObject
     const SHOW_NORMAL = 0;
     const SHOW_ARCHIVED = 1;
     const SHOW_ALL = 2;
+
+    /** @var int depth of the row writes in progress (expPersistentStoreHooks): stored values are answered meanwhile */
+    public $ExpEncryptionStoring = 0;
+
+    /**
+     * The value of a field; the personal data of an order of a siteaccess with shop encryption (expEncryptionShop) is
+     * decrypted for code that may see it, '' else, and answered as stored while the row is written. The e-mail column
+     * then holds a keyed hash; its value is the account's e-mail address.
+     *
+     * @param string $attr
+     * @param bool $noFunction
+     * @return mixed
+     */
+    public function attribute( $attr, $noFunction = false )
+    {
+        $value = parent::attribute( $attr, $noFunction );
+        if ( $this->ExpEncryptionStoring === 0 && is_string( $value ) && class_exists( 'expEncryptionShop' ) )
+        {
+            if ( ( $attr === 'data_text_1' || $attr === 'data_text_2' ) && strncmp( $value, '$expenc$', 8 ) === 0 )
+                return expEncryptionShop::readField( $this, $attr, $value );
+            if ( $attr === 'email' && expEncryptionContent::isBlindToken( $value ) )
+                return expEncryptionShop::canDecryptOrder( $this ) ? (string)$this->accountEmail() : '';
+        }
+        return $value;
+    }
+
+    /**
+     * The value of a field as stored, without decrypting.
+     *
+     * @param string $attr
+     * @return mixed
+     */
+    public function rawAttribute( $attr )
+    {
+        return parent::attribute( $attr );
+    }
+
+    /** expPersistentStoreHooks: the personal fields of an order are written encrypted when its siteaccess says so. */
+    public function beforePersistentStore( $fieldFilters = null )
+    {
+        $this->ExpEncryptionStoring++;
+        if ( $this->ExpEncryptionStoring === 1 && class_exists( 'expEncryptionShop' ) )
+        {
+            try
+            {
+                expEncryptionShop::beforeStore( $this );
+            }
+            catch ( Throwable $e )
+            {
+                $this->ExpEncryptionStoring--;
+                throw $e;
+            }
+        }
+    }
+
+    /** expPersistentStoreHooks: the row is written. */
+    public function afterPersistentStore( $fieldFilters = null )
+    {
+        if ( $this->ExpEncryptionStoring > 0 )
+            $this->ExpEncryptionStoring--;
+    }
 
     public function __construct( $row )
     {

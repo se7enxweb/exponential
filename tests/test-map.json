@@ -3747,7 +3747,8 @@
       "tests/tests/kernel/classes/encryption/expEncryptionX509DriverTest.php",
       "tests/tests/kernel/classes/encryption/expEncryptionOperatorsTest.php",
       "tests/tests/kernel/classes/encryption/expEncryptionMailerTest.php",
-      "tests/tests/kernel/classes/encryption/expEncryptionBrowserTest.php"
+      "tests/tests/kernel/classes/encryption/expEncryptionBrowserTest.php",
+      "tests/tests/kernel/classes/encryption/expEncryptionShopSqliteTest.php"
     ],
     "kernel/classes/exppersistentstorehooks.php": [
       "tests/tests/kernel/classes/encryption/expEncryptionContentSqliteTest.php"
@@ -3815,6 +3816,9 @@
     ],
     "design/standard/javascript/lib/encryption/*": [
       "tests/tests/kernel/classes/encryption/expEncryptionBrowserTest.php"
+    ],
+    "kernel/classes/ezorder.php": [
+      "tests/tests/kernel/classes/encryption/expEncryptionShopSqliteTest.php"
     ]
   },
   "generated": {
