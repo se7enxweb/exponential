@@ -7,6 +7,12 @@
  * @package kernel
  */
 
+// #16915: on a read-only code directory this view writes nothing and says so
+if ( $readOnlyResult = expWritableDir::guardView( 'setup/moduletable' ) )
+{
+    return $readOnlyResult;
+}
+
 // The code is in kernel/private/classes/views/setup/moduletable.php (#207); this file is the entry point.
 if ( !class_exists( 'Exponential\\View\\Kernel\\Setup\\Moduletable' ) )
     return get_defined_vars()['Params']['Module']->handleError( eZError::KERNEL_NOT_AVAILABLE, 'kernel' );

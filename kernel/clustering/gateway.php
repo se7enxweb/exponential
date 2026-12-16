@@ -131,6 +131,98 @@ abstract class ezpClusterGateway
     abstract public function close();
 
     /**
+     * Sends the file's data: from the object store when config.cluster.php defines CLUSTER_S3_BUCKET (the S3 DFS
+     * backend, expDFSFileHandlerS3Backend), else through the gateway's passthrough() from the mount point.
+     *
+     * The object store needs CLUSTER_S3_BUCKET and CLUSTER_S3_REGION, optionally CLUSTER_S3_PREFIX,
+     * CLUSTER_S3_ENDPOINT and CLUSTER_S3_PATH_STYLE; the credentials come from the AWS SDK's default provider chain
+     * (environment variables, role, instance profile), never from config.cluster.php. With a CDN in front of the
+     * bucket (PublicBaseUrl) the gateway is not asked for stored files at all. Redmine #16915.
+     *
+     * @param string $filepath
+     * @param int $filesize
+     * @param int|false $offset
+     * @param int|false $length
+     */
+    protected function passthroughFile( $filepath, $filesize, $offset = false, $length = false )
+    {
+        $store = self::objectStore();
+        if ( $store === null )
+        {
+            $this->passthrough( $filepath, $filesize, $offset, $length );
+            return;
+        }
+        self::passthroughObject( $store, $filepath, $offset, $length );
+    }
+
+    /**
+     * The object store of config.cluster.php, or null when CLUSTER_S3_BUCKET is not defined.
+     *
+     * @return array|null bucket, region, prefix, endpoint, path_style
+     */
+    public static function objectStore()
+    {
+        if ( !defined( 'CLUSTER_S3_BUCKET' ) || (string)constant( 'CLUSTER_S3_BUCKET' ) === '' )
+            return null;
+        return array(
+            'bucket' => (string)constant( 'CLUSTER_S3_BUCKET' ),
+            'region' => defined( 'CLUSTER_S3_REGION' ) ? (string)constant( 'CLUSTER_S3_REGION' ) : 'us-east-1',
+            'prefix' => defined( 'CLUSTER_S3_PREFIX' ) ? (string)constant( 'CLUSTER_S3_PREFIX' ) : '',
+            'endpoint' => defined( 'CLUSTER_S3_ENDPOINT' ) ? (string)constant( 'CLUSTER_S3_ENDPOINT' ) : '',
+            'path_style' => defined( 'CLUSTER_S3_PATH_STYLE' ) && constant( 'CLUSTER_S3_PATH_STYLE' ),
+        );
+    }
+
+    /**
+     * Sends a file, or a range of it, from the object store.
+     *
+     * @param array $store of objectStore(); a caller may add 'credentials' (key, secret), config.cluster.php never does
+     * @param string $filepath
+     * @param int|false $offset
+     * @param int|false $length
+     * @throws RuntimeException naming the path and the store's error code, never a credential
+     */
+    public static function passthroughObject( array $store, $filepath, $offset = false, $length = false )
+    {
+        $root = dirname( __DIR__, 2 );
+        if ( !class_exists( 'Aws\\S3\\S3Client' ) && file_exists( $root . '/vendor/autoload.php' ) )
+            require_once $root . '/vendor/autoload.php';
+        // index_cluster.php has no kernel autoloader: the backend's files are loaded by hand when needed
+        $dir = $root . '/kernel/private/classes/clusterfilehandlers/dfsbackends/';
+        if ( !interface_exists( 'eZDFSFileHandlerDFSBackendInterface' ) )
+            require_once $dir . 'ezdfsfilehandlerdfsbackendinterface.php';
+        if ( !interface_exists( 'eZDFSFileHandlerDFSBackendFactoryInterface' ) )
+            require_once $dir . 'ezdfsfilehandlerdfsbackendfactoryinterface.php';
+        if ( !class_exists( 'expDFSFileHandlerS3Backend' ) )
+            require_once $dir . 's3.php';
+        if ( !class_exists( 'Aws\\S3\\S3Client' ) )
+            throw new RuntimeException( 'CLUSTER_S3_BUCKET is set but the AWS SDK for PHP is not installed (composer require aws/aws-sdk-php)' );
+        $config = array( 'version' => '2006-03-01', 'region' => $store['region'] !== '' ? $store['region'] : 'us-east-1',
+                         'request_checksum_calculation' => 'when_required', 'response_checksum_validation' => 'when_required' );
+        if ( !empty( $store['endpoint'] ) )
+            $config['endpoint'] = $store['endpoint'];
+        if ( !empty( $store['path_style'] ) )
+            $config['use_path_style_endpoint'] = true;
+        if ( isset( $store['credentials'] ) )
+            $config['credentials'] = $store['credentials'];
+        $prefix = trim( (string)$store['prefix'], '/' );
+        $key = ( $prefix === '' ? '' : $prefix . '/' ) . ltrim( $filepath, '/' );
+        if ( preg_match( '#(^|/)\\.{1,2}(/|$)#', $key ) )
+            throw new RuntimeException( "Refused path '$filepath'" );
+        try
+        {
+            expDFSFileHandlerS3Backend::streamObject( new Aws\S3\S3Client( $config ), $store['bucket'], $key,
+                                                     $offset === false ? 0 : (int)$offset, $length );
+        }
+        catch ( Exception $e )
+        {
+            $code = method_exists( $e, 'getAwsErrorCode' ) && $e->getAwsErrorCode() ? $e->getAwsErrorCode() : get_class( $e );
+            // nothing was sent yet when the object is missing: the visitor gets 404, not 500
+            throw new RuntimeException( "Unable to read '$filepath' from the object store: $code", $code === 'NoSuchKey' ? 404 : 0 );
+        }
+    }
+
+    /**
      * @TODO: evaluate whether it is the right place for those methods or if it
      *        should belong to other dedicated classes.
      * @TODO: get rid of constants
@@ -271,11 +363,11 @@ abstract class ezpClusterGateway
         // Output file data
         try
         {
-            $this->passthrough( $filename, $filesize, $startOffset, $contentLength );
+            $this->passthroughFile( $filename, $filesize, $startOffset, $contentLength );
         }
         catch ( Exception $e )
         {
-            $this->interrupt( $e->getMessage() );
+            $this->interrupt( $e->getMessage(), $e->getCode() === 404 ? 404 : false, $e->getCode() === 404 ? $filename : false );
         }
 
         $this->close();
