@@ -19,7 +19,7 @@
 {include uri='design:oauthadmin/parts/tabs.tpl' current='applications'}
 
 {if $is_new}
-<p class="exp-intro">{'Name the application choose its type and give the addresses it receives users back at after they authorized it. Its client identifier and, for a confidential client, its secret are made when you store it, and shown on its page.'|i18n( 'design/admin/oauthadmin' )}</p>
+<p class="exp-intro">{'Name the application, choose its type and give the addresses it receives users back at after they authorized it. Its client identifier and, for a confidential client, its secret are made when you store it, and shown on its page.'|i18n( 'design/admin/oauthadmin' )}</p>
 {else}
 <p class="exp-intro">{'Last modified: %modified by %owner'|i18n( 'extension/oauthadmin',, hash( '%modified', $modified|l10n( shortdatetime ), '%owner', $owner_name ) )|wash}</p>
 {/if}

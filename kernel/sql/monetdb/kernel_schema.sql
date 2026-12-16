@@ -1314,6 +1314,7 @@ CREATE TABLE IF NOT EXISTS ezprest_token (
 );
 CREATE INDEX token_client_id ON ezprest_token ( client_id );
 
+
 CREATE TABLE IF NOT EXISTS ezprest_token_rotated (
   client_id character varying(200) DEFAULT '' NOT NULL,
   expirytime bigint DEFAULT 0 NOT NULL,

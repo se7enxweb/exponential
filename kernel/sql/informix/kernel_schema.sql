@@ -1091,7 +1091,7 @@ CREATE TABLE ezprest_authcode (
   code_challenge_method VARCHAR(40) DEFAULT NULL,
   expirytime BIGINT DEFAULT 0 NOT NULL,
   id LVARCHAR(800) DEFAULT '' NOT NULL,
-  redirect_uri LVARCHAR(29125),
+  redirect_uri LVARCHAR(29006),
   scope LVARCHAR(800) DEFAULT NULL,
   user_id INTEGER DEFAULT 0 NOT NULL
 );
@@ -1111,12 +1111,12 @@ CREATE TABLE ezprest_clients (
   client_id LVARCHAR(800) DEFAULT NULL,
   client_secret LVARCHAR(800) DEFAULT NULL,
   created INTEGER DEFAULT 0 NOT NULL,
-  description LVARCHAR(29125),
+  description LVARCHAR(14561),
   endpoint_uri LVARCHAR(800) DEFAULT NULL,
   id SERIAL NOT NULL,
   name LVARCHAR(400) DEFAULT NULL,
   owner_id INTEGER DEFAULT 0 NOT NULL,
-  redirect_uris LVARCHAR(29125),
+  redirect_uris LVARCHAR(14561),
   updated INTEGER DEFAULT 0 NOT NULL,
   version INTEGER DEFAULT 0 NOT NULL
 );

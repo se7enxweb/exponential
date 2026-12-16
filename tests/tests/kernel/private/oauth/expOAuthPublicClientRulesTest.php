@@ -316,7 +316,7 @@ class expOAuthPublicClientRulesTest extends PHPUnit\Framework\TestCase
         $this->assertStringContainsString( "[expOAuthMetadataController_CacheSettings]\nApplicationCache=disabled", $ini );
         $this->assertStringContainsString( "Map[oauth-authorization-server]=/auth/v1/oauth/metadata\n", $ini );
         foreach ( array( '.htaccess_root', '.htaccess_root_static' ) as $file )
-            $this->assertStringContainsString( "RewriteCond %{REQUEST_FILENAME} !-f\nRewriteRule ^\\.well-known/[^/]+$ index_rest.php [L]",
+            $this->assertStringContainsString( "RewriteCond %{SCRIPT_FILENAME} !-f\nRewriteRule ^\\.well-known/[^/]+$ index_rest.php [L]",
                                                (string)file_get_contents( $root . '/' . $file ), $file );
         $mvc = (string)file_get_contents( $root . '/kernel/private/rest/classes/mvc_configuration.php' );
         $this->assertStringContainsString( 'expRestWellKnown::route( $request->uri, expRestWellKnown::map(', $mvc );

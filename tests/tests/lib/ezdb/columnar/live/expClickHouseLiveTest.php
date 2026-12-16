@@ -119,7 +119,7 @@ class expClickHouseLiveTest extends PHPUnit\Framework\TestCase
         $started = microtime( true );
         $this->assertTrue( $handler->insertSchema( array( 'schema' => true, 'data' => true ) ), (string)$db->errorMessage() );
         fwrite( STDERR, sprintf( "\n[clickhouse] the kernel schema and data through the schema handler: %.1f s\n", microtime( true ) - $started ) );
-        $this->assertSame( 157, count( $db->relationList() ) );
+        $this->assertSame( 158, count( $db->relationList() ) ); // 157 + ezprest_token_rotated (6.0.15)
         $this->assertGreaterThan( 0, (int)$db->arrayQuery( 'SELECT count() AS c FROM ezcontentobject_tree' )[0]['c'] );
 
         $schema = eZDbSchema::read( self::root() . '/share/db_schema.dba' );
