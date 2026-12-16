@@ -55125,6 +55125,14 @@ juhiseid.</translation>
         <source>The application %application_name% has requested access to this website on your behalf.</source>
         <translation>Rakendus %application_name% taotles teie nimel juurdepääsu sellele veebisaidile.</translation>
     </message>
+    <message>
+        <source>After you authorize it, you are sent back to %target.</source>
+        <translation>Pärast autoriseerimist suunatakse teid tagasi aadressile %target.</translation>
+    </message>
+    <message>
+        <source>an app on this device</source>
+        <translation>rakendus selles seadmes</translation>
+    </message>
 </context>
 <context>
     <name>extension/oauth/authorize</name>
@@ -62091,6 +62099,42 @@ Peate sõlme klassi vahetamisfunktsiooniga muutma.</translation>
     <message>
         <source>The endpoint URI must be an absolute address, such as https://app.example.com/callback.</source>
         <translation>Lõpp-punkti URI peab olema absoluutne aadress, nt https://app.example.com/callback.</translation>
+    </message>
+    <message>
+        <source>Client type</source>
+        <translation>Kliendi tüüp</translation>
+    </message>
+    <message>
+        <source>Confidential: a server application that keeps a client secret</source>
+        <translation>Konfidentsiaalne: serverirakendus, mis hoiab kliendi saladust</translation>
+    </message>
+    <message>
+        <source>Public: a mobile, desktop or browser application without a secret</source>
+        <translation>Avalik: mobiili-, töölaua- või brauserirakendus ilma saladuseta</translation>
+    </message>
+    <message>
+        <source>A public client has no secret and must sign users in with PKCE (S256). Choose it for apps installed on devices and for single-page web applications. The type cannot be changed later.</source>
+        <translation>Avalikul kliendil pole saladust ja ta peab kasutajad sisse logima PKCE-ga (S256). Vali see seadmetesse paigaldatud rakenduste ja üheleheliste veebirakenduste jaoks. Tüüpi ei saa hiljem muuta.</translation>
+    </message>
+    <message>
+        <source>Leave empty for a random identifier. A public application that is the same everywhere, such as the Exponential App, uses a fixed one (exponential-app): 3 to 64 letters, digits, dots, hyphens or underscores.</source>
+        <translation>Jäta tühjaks juhusliku identifikaatori jaoks. Avalik rakendus, mis on kõikjal sama, näiteks Exponential App, kasutab fikseeritud identifikaatorit (exponential-app): 3 kuni 64 tähte, numbrit, punkti, sidekriipsu või allkriipsu.</translation>
+    </message>
+    <message>
+        <source>Redirect URIs</source>
+        <translation>Ümbersuunamise URI-d</translation>
+    </message>
+    <message>
+        <source>One address per line. Authorization codes and tokens are only ever sent to one of these addresses, compared exactly; an http address on 127.0.0.1 or [::1] matches with any port (desktop applications). A public client may use https, a loopback address or a scheme in reverse domain order, such as com.example.app:/oauth/callback.</source>
+        <translation>Üks aadress rea kohta. Autoriseerimiskoode ja tõendeid saadetakse ainult ühele neist aadressidest, mida võrreldakse täpselt; http-aadress hostil 127.0.0.1 või [::1] sobib mis tahes pordiga (töölauarakendused). Avalik klient võib kasutada https-i, tagasisilmusaadressi või skeemi vastupidises domeenijärjestuses, näiteks com.example.app:/oauth/callback.</translation>
+    </message>
+    <message>
+        <source>None: a public client (PKCE with S256)</source>
+        <translation>Puudub: avalik klient (PKCE koos S256-ga)</translation>
+    </message>
+    <message>
+        <source>Name the application, choose its type and give the addresses it receives users back at after they authorized it. Its client identifier and, for a confidential client, its secret are made when you store it, and shown on its page.</source>
+        <translation>Anna rakendusele nimi, vali selle tüüp ja sisesta aadressid, kuhu see kasutajad pärast autoriseerimist tagasi saadab. Selle kliendi identifikaator ja konfidentsiaalse kliendi puhul ka saladus luuakse salvestamisel ning kuvatakse selle lehel.</translation>
     </message>
 </context>
 <context>

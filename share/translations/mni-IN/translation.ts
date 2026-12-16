@@ -55186,6 +55186,14 @@ your account.</source>
         <source>The application %application_name% has requested access to this website on your behalf.</source>
         <translation>অ্যাপ্লিকেসন %application_name% না নঙ্গী মমিংদা ৱেবসাইট অসিদা একসেসগীদমক অনুরোধ তৌখ্রে.</translation>
     </message>
+    <message>
+        <source>After you authorize it, you are sent back to %target.</source>
+        <translation>মসিবু অনুমোদন তৌরবা মতুংদা, নহাকপু %target দা হল্লক্কনি।</translation>
+    </message>
+    <message>
+        <source>an app on this device</source>
+        <translation>মশিন অসিদা লৈবা এপ অমা</translation>
+    </message>
 </context>
 <context>
     <name>extension/oauth/authorize</name>
@@ -62152,6 +62160,42 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>The endpoint URI must be an absolute address, such as https://app.example.com/callback.</source>
         <translation>এন্দপোইন্ট URI অদু অব্সোলিউট ঠিকানা অমা ওইবা ঙমই, মতাংদা https://app.example.com/callback.</translation>
+    </message>
+    <message>
+        <source>Client type</source>
+        <translation>ক্লাইয়েন্টকী মখল</translation>
+    </message>
+    <message>
+        <source>Confidential: a server application that keeps a client secret</source>
+        <translation>অরুপ: ক্লাইয়েন্ট সিক্রেট পাংথোকপা সর্ভর এপ্লিকেসন অমা</translation>
+    </message>
+    <message>
+        <source>Public: a mobile, desktop or browser application without a secret</source>
+        <translation>মীয়ামগী: সিক্রেট য়াওদবা মোবাইল, ডেস্কটপ নত্ত্রগা ব্রাউজর এপ্লিকেসন অমা</translation>
+    </message>
+    <message>
+        <source>A public client has no secret and must sign users in with PKCE (S256). Choose it for apps installed on devices and for single-page web applications. The type cannot be changed later.</source>
+        <translation>মীয়ামগী ক্লাইয়েন্ট অমদা সিক্রেট য়াওদে অমসুং মহাকনা শিজিন্নবশিংবু PKCE (S256)গা লোয়ননা সাইন ইন তৌহনগদবনি। মশিন শিংদা ইন্সতোল তৌবা এপশিং অমসুং পেজ অমখক্তগী ৱেব এপ্লিকেসনশিংগীদমক মসিবু খনবিয়ু। মখলদু মতুংদা হোংদোকপা ঙমদে।</translation>
+    </message>
+    <message>
+        <source>Leave empty for a random identifier. A public application that is the same everywhere, such as the Exponential App, uses a fixed one (exponential-app): 3 to 64 letters, digits, dots, hyphens or underscores.</source>
+        <translation>রেন্দম পরিচয় অমগীদমক অহাংবা থম্মু। মফম খুদিংদা মান্নবা মীয়ামগী এপ্লিকেসন অমনা, Exponential App গুম্বা, লেপ্লবা পরিচয় অমা শিজিন্নই (exponential-app): ময়েক, মশিং, বিন্দু, হাইফেন নত্ত্রগা অন্দরস্কোর ৩ দগী ৬৪ ফাওবা।</translation>
+    </message>
+    <message>
+        <source>Redirect URIs</source>
+        <translation>রিদাইরেক্ট URIশিং</translation>
+    </message>
+    <message>
+        <source>One address per line. Authorization codes and tokens are only ever sent to one of these addresses, compared exactly; an http address on 127.0.0.1 or [::1] matches with any port (desktop applications). A public client may use https, a loopback address or a scheme in reverse domain order, such as com.example.app:/oauth/callback.</source>
+        <translation>লাইন অমদা এদ্রেস অমা। অথোরাইজেসন কোদ অমসুং তোকেনশিং অসিগী এদ্রেসশিংগী মনুংদগী অমখক্তদা থাদই, চুম্না চান্নই; 127.0.0.1 নত্ত্রগা [::1]দা লৈবা http এদ্রেস অমনা পোর্ট কনাগুম্বা অমগা মান্নই (ডেস্কটপ এপ্লিকেসনশিং)। মীয়ামগী ক্লাইয়েন্টনা https, লুপবেক এদ্রেস নত্ত্রগা অহোংবা দোমেন মথং মনাওগী স্কিম অমা শিজিন্নব ঙম্মি, com.example.app:/oauth/callback গুম্বা।</translation>
+    </message>
+    <message>
+        <source>None: a public client (PKCE with S256)</source>
+        <translation>অমুক ফংদে: মীয়ামগী ক্লাইয়েন্ট (S256গা লোয়ননা PKCE)</translation>
+    </message>
+    <message>
+        <source>Name the application, choose its type and give the addresses it receives users back at after they authorized it. Its client identifier and, for a confidential client, its secret are made when you store it, and shown on its page.</source>
+        <translation>এপ্লিকেসনদু মমিং থোনবিয়ু, মখল খনবিয়ু অমসুং শিজিন্নবশিংনা অয়াবা পীরবা মতুংদা মসিনা মখোয়বু হল্লকপা এদ্রেসশিং পীবিয়ু। মসিগী ক্লাইয়েন্ট পরিচয় অমসুং, অরুপ ক্লাইয়েন্টগীদমক, মসিগী সিক্রেট নহাক্না সেভ তৌবা মতমদা শেম্মি অমসুং মসিগী পেজদা উৎলি।</translation>
     </message>
 </context>
 <context>

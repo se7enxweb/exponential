@@ -55186,6 +55186,14 @@ your account.</source>
         <source>The application %application_name% has requested access to this website on your behalf.</source>
         <translation>Барномаи %application_name% аз номи шумо ба ин сомона дастрасӣ дархост кард.</translation>
     </message>
+    <message>
+        <source>After you authorize it, you are sent back to %target.</source>
+        <translation>Пас аз иҷозат додан ба он, шумо ба %target баргардонида мешавед.</translation>
+    </message>
+    <message>
+        <source>an app on this device</source>
+        <translation>барномае дар ҳамин дастгоҳ</translation>
+    </message>
 </context>
 <context>
     <name>extension/oauth/authorize</name>
@@ -62152,6 +62160,42 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>The endpoint URI must be an absolute address, such as https://app.example.com/callback.</source>
         <translation>URI-и нуқтаи интиҳо бояд суроғаи мутлақ бошад, масалан https://app.example.com/callback.</translation>
+    </message>
+    <message>
+        <source>Client type</source>
+        <translation>Навъи муштарӣ</translation>
+    </message>
+    <message>
+        <source>Confidential: a server application that keeps a client secret</source>
+        <translation>Махфӣ: барномаи сервер, ки рамзи махфии муштариро нигоҳ медорад</translation>
+    </message>
+    <message>
+        <source>Public: a mobile, desktop or browser application without a secret</source>
+        <translation>Оммавӣ: барномаи мобилӣ, мизи корӣ ё браузер бе рамзи махфӣ</translation>
+    </message>
+    <message>
+        <source>A public client has no secret and must sign users in with PKCE (S256). Choose it for apps installed on devices and for single-page web applications. The type cannot be changed later.</source>
+        <translation>Муштарии оммавӣ рамзи махфӣ надорад ва бояд корбаронро бо PKCE (S256) ворид кунад. Онро барои барномаҳое, ки дар дастгоҳҳо насб мешаванд, ва барномаҳои веби яксаҳифагӣ интихоб кунед. Навъро баъдтар тағйир додан мумкин нест.</translation>
+    </message>
+    <message>
+        <source>Leave empty for a random identifier. A public application that is the same everywhere, such as the Exponential App, uses a fixed one (exponential-app): 3 to 64 letters, digits, dots, hyphens or underscores.</source>
+        <translation>Барои муайянкунандаи тасодуфӣ холӣ гузоред. Барномаи оммавӣ, ки дар ҳама ҷо якхела аст, масалан Exponential App, муайянкунандаи собитро истифода мебарад (exponential-app): аз 3 то 64 ҳарф, рақам, нуқта, дефис ё зерхат.</translation>
+    </message>
+    <message>
+        <source>Redirect URIs</source>
+        <translation>URI-ҳои равонакунӣ</translation>
+    </message>
+    <message>
+        <source>One address per line. Authorization codes and tokens are only ever sent to one of these addresses, compared exactly; an http address on 127.0.0.1 or [::1] matches with any port (desktop applications). A public client may use https, a loopback address or a scheme in reverse domain order, such as com.example.app:/oauth/callback.</source>
+        <translation>Дар ҳар сатр як суроға. Рамзҳои иҷозат ва токенҳо танҳо ба яке аз ин суроғаҳо фиристода мешаванд, ки дақиқ муқоиса мешаванд; суроғаи http дар 127.0.0.1 ё [::1] бо ҳар порт мувофиқ аст (барномаҳои мизи корӣ). Муштарии оммавӣ метавонад https, суроғаи loopback ё нақшаро бо тартиби баръакси домен истифода барад, масалан com.example.app:/oauth/callback.</translation>
+    </message>
+    <message>
+        <source>None: a public client (PKCE with S256)</source>
+        <translation>Ҳеҷ: муштарии оммавӣ (PKCE бо S256)</translation>
+    </message>
+    <message>
+        <source>Name the application, choose its type and give the addresses it receives users back at after they authorized it. Its client identifier and, for a confidential client, its secret are made when you store it, and shown on its page.</source>
+        <translation>Ба барнома ном диҳед, навъи онро интихоб кунед ва суроғаҳоеро нишон диҳед, ки он корбаронро пас аз иҷозат доданашон ба он ҷо бармегардонад. Муайянкунандаи муштарии он ва, барои муштарии махфӣ, рамзи махфии он ҳангоми захира сохта мешаванд ва дар саҳифаи он нишон дода мешаванд.</translation>
     </message>
 </context>
 <context>

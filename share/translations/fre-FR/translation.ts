@@ -48152,6 +48152,14 @@ votre compte.</translation>
         <source>The application %application_name% has requested access to this website on your behalf.</source>
         <translation>L&apos;application %application_name% a demandé l&apos;accès à ce site en votre nom.</translation>
     </message>
+    <message>
+        <source>After you authorize it, you are sent back to %target.</source>
+        <translation>Après l&apos;avoir autorisée, vous êtes renvoyé vers %target.</translation>
+    </message>
+    <message>
+        <source>an app on this device</source>
+        <translation>une application sur cet appareil</translation>
+    </message>
 </context>
 <context>
     <name>extension/oauth/authorize</name>
@@ -63501,6 +63509,42 @@ Vous devrez changer la classe du nœud à l&apos;aide de la fonction d&apos;éch
     <message>
         <source>Required</source>
         <translation>Obligatoire</translation>
+    </message>
+    <message>
+        <source>Client type</source>
+        <translation>Type de client</translation>
+    </message>
+    <message>
+        <source>Confidential: a server application that keeps a client secret</source>
+        <translation>Confidentiel : une application serveur qui conserve un secret client</translation>
+    </message>
+    <message>
+        <source>Public: a mobile, desktop or browser application without a secret</source>
+        <translation>Public : une application mobile, de bureau ou de navigateur sans secret</translation>
+    </message>
+    <message>
+        <source>A public client has no secret and must sign users in with PKCE (S256). Choose it for apps installed on devices and for single-page web applications. The type cannot be changed later.</source>
+        <translation>Un client public n&apos;a pas de secret et doit connecter les utilisateurs avec PKCE (S256). Choisissez-le pour les applications installées sur des appareils et pour les applications web monopages. Le type ne peut pas être modifié ultérieurement.</translation>
+    </message>
+    <message>
+        <source>Leave empty for a random identifier. A public application that is the same everywhere, such as the Exponential App, uses a fixed one (exponential-app): 3 to 64 letters, digits, dots, hyphens or underscores.</source>
+        <translation>Laissez vide pour un identifiant aléatoire. Une application publique identique partout, comme l&apos;Exponential App, utilise un identifiant fixe (exponential-app) : 3 à 64 lettres, chiffres, points, traits d&apos;union ou tirets bas.</translation>
+    </message>
+    <message>
+        <source>Redirect URIs</source>
+        <translation>URI de redirection</translation>
+    </message>
+    <message>
+        <source>One address per line. Authorization codes and tokens are only ever sent to one of these addresses, compared exactly; an http address on 127.0.0.1 or [::1] matches with any port (desktop applications). A public client may use https, a loopback address or a scheme in reverse domain order, such as com.example.app:/oauth/callback.</source>
+        <translation>Une adresse par ligne. Les codes d&apos;autorisation et les jetons ne sont envoyés qu&apos;à l&apos;une de ces adresses, comparées à l&apos;identique ; une adresse http sur 127.0.0.1 ou [::1] correspond avec n&apos;importe quel port (applications de bureau). Un client public peut utiliser https, une adresse de bouclage ou un schéma en ordre de domaine inversé, comme com.example.app:/oauth/callback.</translation>
+    </message>
+    <message>
+        <source>None: a public client (PKCE with S256)</source>
+        <translation>Aucune : un client public (PKCE avec S256)</translation>
+    </message>
+    <message>
+        <source>Name the application, choose its type and give the addresses it receives users back at after they authorized it. Its client identifier and, for a confidential client, its secret are made when you store it, and shown on its page.</source>
+        <translation>Nommez l&apos;application, choisissez son type et indiquez les adresses auxquelles elle renvoie les utilisateurs après leur autorisation. Son identifiant client et, pour un client confidentiel, son secret sont créés à l&apos;enregistrement et affichés sur sa page.</translation>
     </message>
 </context>
 <context>

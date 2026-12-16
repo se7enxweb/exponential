@@ -55125,6 +55125,14 @@ your account.</source>
         <source>The application %application_name% has requested access to this website on your behalf.</source>
         <translation>एप्लिकेशन %application_name% ने आपकी ओर से इस वेबसाइट तक पहुँच का अनुरोध किया है।</translation>
     </message>
+    <message>
+        <source>After you authorize it, you are sent back to %target.</source>
+        <translation>इसे अधिकृत करने के बाद आपको %target पर वापस भेजा जाएगा।</translation>
+    </message>
+    <message>
+        <source>an app on this device</source>
+        <translation>इस डिवाइस पर एक ऐप</translation>
+    </message>
 </context>
 <context>
     <name>extension/oauth/authorize</name>
@@ -62091,6 +62099,42 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>The endpoint URI must be an absolute address, such as https://app.example.com/callback.</source>
         <translation>एंडपॉइंट URI एक पूर्ण पता होना चाहिए, जैसे https://app.example.com/callback।</translation>
+    </message>
+    <message>
+        <source>Client type</source>
+        <translation>क्लाइंट प्रकार</translation>
+    </message>
+    <message>
+        <source>Confidential: a server application that keeps a client secret</source>
+        <translation>गोपनीय: एक सर्वर एप्लिकेशन जो क्लाइंट सीक्रेट रखता है</translation>
+    </message>
+    <message>
+        <source>Public: a mobile, desktop or browser application without a secret</source>
+        <translation>सार्वजनिक: सीक्रेट के बिना एक मोबाइल, डेस्कटॉप या ब्राउज़र एप्लिकेशन</translation>
+    </message>
+    <message>
+        <source>A public client has no secret and must sign users in with PKCE (S256). Choose it for apps installed on devices and for single-page web applications. The type cannot be changed later.</source>
+        <translation>सार्वजनिक क्लाइंट के पास कोई सीक्रेट नहीं होता और उसे उपयोगकर्ताओं को PKCE (S256) के साथ साइन इन कराना होता है। इसे डिवाइसों पर इंस्टॉल किए गए ऐप्स और सिंगल-पेज वेब एप्लिकेशनों के लिए चुनें। प्रकार बाद में बदला नहीं जा सकता।</translation>
+    </message>
+    <message>
+        <source>Leave empty for a random identifier. A public application that is the same everywhere, such as the Exponential App, uses a fixed one (exponential-app): 3 to 64 letters, digits, dots, hyphens or underscores.</source>
+        <translation>यादृच्छिक पहचानकर्ता के लिए खाली छोड़ें। हर जगह एक जैसा रहने वाला सार्वजनिक एप्लिकेशन, जैसे Exponential App, एक निश्चित पहचानकर्ता उपयोग करता है (exponential-app): 3 से 64 अक्षर, अंक, बिंदु, हाइफ़न या अंडरस्कोर।</translation>
+    </message>
+    <message>
+        <source>Redirect URIs</source>
+        <translation>रीडायरेक्ट URI</translation>
+    </message>
+    <message>
+        <source>One address per line. Authorization codes and tokens are only ever sent to one of these addresses, compared exactly; an http address on 127.0.0.1 or [::1] matches with any port (desktop applications). A public client may use https, a loopback address or a scheme in reverse domain order, such as com.example.app:/oauth/callback.</source>
+        <translation>प्रति पंक्ति एक पता। प्राधिकरण कोड और टोकन केवल इन्हीं पतों में से किसी एक पर भेजे जाते हैं, जिनकी तुलना सटीक रूप से की जाती है; 127.0.0.1 या [::1] पर http पता किसी भी पोर्ट के साथ मेल खाता है (डेस्कटॉप एप्लिकेशन)। सार्वजनिक क्लाइंट https, लूपबैक पता या उलटे डोमेन क्रम में स्कीम उपयोग कर सकता है, जैसे com.example.app:/oauth/callback।</translation>
+    </message>
+    <message>
+        <source>None: a public client (PKCE with S256)</source>
+        <translation>कोई नहीं: सार्वजनिक क्लाइंट (S256 के साथ PKCE)</translation>
+    </message>
+    <message>
+        <source>Name the application, choose its type and give the addresses it receives users back at after they authorized it. Its client identifier and, for a confidential client, its secret are made when you store it, and shown on its page.</source>
+        <translation>एप्लिकेशन को नाम दें, उसका प्रकार चुनें और वे पते दें जिन पर यह उपयोगकर्ताओं को अधिकृत करने के बाद वापस भेजता है। इसका क्लाइंट पहचानकर्ता और, गोपनीय क्लाइंट के लिए, इसका सीक्रेट सहेजते समय बनाए जाते हैं और इसके पेज पर दिखाए जाते हैं।</translation>
     </message>
 </context>
 <context>

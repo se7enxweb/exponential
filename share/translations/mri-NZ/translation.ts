@@ -55186,6 +55186,14 @@ i tō pūkete.</translation>
         <source>The application %application_name% has requested access to this website on your behalf.</source>
         <translation>Kua tono te tono %application_name% i te urunga ki tēnei paetukutuku mō koe.</translation>
     </message>
+    <message>
+        <source>After you authorize it, you are sent back to %target.</source>
+        <translation>Ka mutu tō whakamana, ka whakahokia koe ki %target.</translation>
+    </message>
+    <message>
+        <source>an app on this device</source>
+        <translation>he taupānga i tēnei pūrere</translation>
+    </message>
 </context>
 <context>
     <name>extension/oauth/authorize</name>
@@ -62152,6 +62160,42 @@ Me whakarerekē koe i te karaehe o te pona mā te whakamahi i te āhei whakawhit
     <message>
         <source>The endpoint URI must be an absolute address, such as https://app.example.com/callback.</source>
         <translation>Me wāhitau tino te URI pūwāhi, pēnei i https://app.example.com/callback.</translation>
+    </message>
+    <message>
+        <source>Client type</source>
+        <translation>Momo kiritaki</translation>
+    </message>
+    <message>
+        <source>Confidential: a server application that keeps a client secret</source>
+        <translation>Matatapu: he taupānga tūmau e pupuri ana i te mea ngaro kiritaki</translation>
+    </message>
+    <message>
+        <source>Public: a mobile, desktop or browser application without a secret</source>
+        <translation>Tūmatanui: he taupānga waea pūkoro, papamahi, pūtirotiro rānei kāore he mea ngaro</translation>
+    </message>
+    <message>
+        <source>A public client has no secret and must sign users in with PKCE (S256). Choose it for apps installed on devices and for single-page web applications. The type cannot be changed later.</source>
+        <translation>Kāore he mea ngaro o tētahi kiritaki tūmatanui, ā, me whakauru e ia ngā kaiwhakamahi mā te PKCE (S256). Kōwhiria mō ngā taupānga kua tāutahia ki ngā pūrere, mō ngā taupānga tukutuku whārangi kotahi hoki. Kāore e taea te huri i te momo ā muri ake.</translation>
+    </message>
+    <message>
+        <source>Leave empty for a random identifier. A public application that is the same everywhere, such as the Exponential App, uses a fixed one (exponential-app): 3 to 64 letters, digits, dots, hyphens or underscores.</source>
+        <translation>Waiho kia piako mō tētahi pūtohu matapōkere. Ka whakamahi tētahi taupānga tūmatanui e ōrite ana ki ngā wāhi katoa, pērā i te Exponential App, i tētahi pūtohu pūmau (exponential-app): 3 ki te 64 pū, mati, ira, tohuhono, raina-ā-raro rānei.</translation>
+    </message>
+    <message>
+        <source>Redirect URIs</source>
+        <translation>Ngā URI tukuatu anō</translation>
+    </message>
+    <message>
+        <source>One address per line. Authorization codes and tokens are only ever sent to one of these addresses, compared exactly; an http address on 127.0.0.1 or [::1] matches with any port (desktop applications). A public client may use https, a loopback address or a scheme in reverse domain order, such as com.example.app:/oauth/callback.</source>
+        <translation>Kotahi wāhitau i ia rārangi. Ka tukuna ngā waehere whakamana me ngā tohu ki tētahi anake o ēnei wāhitau, ka whakatairitea tōtika; ka ōrite tētahi wāhitau http i 127.0.0.1, i [::1] rānei ki tētahi tauranga (ngā taupānga papamahi). Ka taea e tētahi kiritaki tūmatanui te whakamahi i te https, i tētahi wāhitau loopback, i tētahi kaupapa i te raupapa rohe kōaro rānei, pērā i te com.example.app:/oauth/callback.</translation>
+    </message>
+    <message>
+        <source>None: a public client (PKCE with S256)</source>
+        <translation>Kore: he kiritaki tūmatanui (PKCE me S256)</translation>
+    </message>
+    <message>
+        <source>Name the application, choose its type and give the addresses it receives users back at after they authorized it. Its client identifier and, for a confidential client, its secret are made when you store it, and shown on its page.</source>
+        <translation>Tapaina te taupānga, kōwhiria tōna momo, ā, tukuna ngā wāhitau ka whakahokia atu ai e ia ngā kaiwhakamahi i muri i tā rātou whakamana. Ka hangaia tōna pūtohu kiritaki, ā, mō tētahi kiritaki matatapu, tōna mea ngaro hoki ina penapena koe, ā, ka whakaaturia ki tōna whārangi.</translation>
     </message>
 </context>
 <context>

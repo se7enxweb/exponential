@@ -55186,6 +55186,14 @@ wo akawnt.</translation>
         <source>The application %application_name% has requested access to this website on your behalf.</source>
         <translation>Dwumadie %application_name% abisa kwan sɛ ɔbɛkɔ wɛbsaet yi so wɔ wo din mu.</translation>
     </message>
+    <message>
+        <source>After you authorize it, you are sent back to %target.</source>
+        <translation>Sɛ wo ma no tumi wie a, wɔde wo bɛsan akɔ %target.</translation>
+    </message>
+    <message>
+        <source>an app on this device</source>
+        <translation>app bi a ɛwɔ mfiri yi so</translation>
+    </message>
 </context>
 <context>
     <name>extension/oauth/authorize</name>
@@ -62152,6 +62160,42 @@ Esɛ sɛ wosesa nkɔmmɔbea no kuo de swap dwumadie no di dwuma.</translation>
     <message>
         <source>The endpoint URI must be an absolute address, such as https://app.example.com/callback.</source>
         <translation>Endpoint URI no ɛsɛ sɛ ɛyɛ adrɛse pɛpɛɛpɛ, te sɛ https://app.example.com/callback.</translation>
+    </message>
+    <message>
+        <source>Client type</source>
+        <translation>Client su</translation>
+    </message>
+    <message>
+        <source>Confidential: a server application that keeps a client secret</source>
+        <translation>Kokoam: server dwumadi a ɛkora client ahintasɛm</translation>
+    </message>
+    <message>
+        <source>Public: a mobile, desktop or browser application without a secret</source>
+        <translation>Ɛda adi: mobile, desktop anaa browser dwumadi a enni ahintasɛm</translation>
+    </message>
+    <message>
+        <source>A public client has no secret and must sign users in with PKCE (S256). Choose it for apps installed on devices and for single-page web applications. The type cannot be changed later.</source>
+        <translation>Client a ɛda adi nni ahintasɛm na ɛsɛ sɛ ɛde PKCE (S256) ma nnipa a wɔde di dwuma no kɔ mu. Paw no ma app a wɔde ahyɛ mfiri so ne web dwumadi a ɛwɔ krataafa baako pɛ. Wontumi nsesa su no akyiri yi.</translation>
+    </message>
+    <message>
+        <source>Leave empty for a random identifier. A public application that is the same everywhere, such as the Exponential App, uses a fixed one (exponential-app): 3 to 64 letters, digits, dots, hyphens or underscores.</source>
+        <translation>Gyae no hunu ma nsɛnkyerɛnne a wɔapaw no kwa. Dwumadi a ɛda adi a ɛyɛ pɛ wɔ baabiara, te sɛ Exponential App, de nsɛnkyerɛnne a ɛnsesa di dwuma (exponential-app): nkyerɛwde, nɔma, ntɔnkyi, nsensanee anaa ase nsensanee 3 kosi 64.</translation>
+    </message>
+    <message>
+        <source>Redirect URIs</source>
+        <translation>Redirect URI ahorow</translation>
+    </message>
+    <message>
+        <source>One address per line. Authorization codes and tokens are only ever sent to one of these addresses, compared exactly; an http address on 127.0.0.1 or [::1] matches with any port (desktop applications). A public client may use https, a loopback address or a scheme in reverse domain order, such as com.example.app:/oauth/callback.</source>
+        <translation>Address baako wɔ nsensanee biara so. Wɔde tumi krataa kood ne token kɔ address yi mu baako pɛ so, na wɔde toto ho pɛpɛɛpɛ; http address a ɛwɔ 127.0.0.1 anaa [::1] so ne port biara hyia (desktop dwumadi). Client a ɛda adi betumi de https, loopback address anaa scheme a domain no nhyehyɛe dan ani di dwuma, te sɛ com.example.app:/oauth/callback.</translation>
+    </message>
+    <message>
+        <source>None: a public client (PKCE with S256)</source>
+        <translation>Biribiara nni hɔ: client a ɛda adi (PKCE ne S256)</translation>
+    </message>
+    <message>
+        <source>Name the application, choose its type and give the addresses it receives users back at after they authorized it. Its client identifier and, for a confidential client, its secret are made when you store it, and shown on its page.</source>
+        <translation>To dwumadi no din, paw ne su na fa address a ɛde nnipa a wɔde di dwuma san kɔ hɔ wɔ bere a wɔama no tumi akyi no ma. Wɔyɛ ne client nsɛnkyerɛnne ne, client kokoam fam no, n&apos;ahintasɛm bere a wode sie no, na wɔda no adi wɔ ne krataafa so.</translation>
     </message>
 </context>
 <context>

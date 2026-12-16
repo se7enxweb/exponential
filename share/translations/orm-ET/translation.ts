@@ -55186,6 +55186,14 @@ herrega keessan hojii irra oolchaa.</translation>
         <source>The application %application_name% has requested access to this website on your behalf.</source>
         <translation>Appiin %application_name% bakka keessanitti marsariitii kanatti seenuuf gaafateera.</translation>
     </message>
+    <message>
+        <source>After you authorize it, you are sent back to %target.</source>
+        <translation>Erga hayyamtee booda, gara %target tti deebifamta.</translation>
+    </message>
+    <message>
+        <source>an app on this device</source>
+        <translation>appii meeshaa kana irra jiru</translation>
+    </message>
 </context>
 <context>
     <name>extension/oauth/authorize</name>
@@ -62152,6 +62160,42 @@ Gita noodii hojii jijjiiruu fayyadamuun jijjiiruu qabdu.</translation>
     <message>
         <source>The endpoint URI must be an absolute address, such as https://app.example.com/callback.</source>
         <translation>URI xumuraa teessoo guutuu ta'uu qaba, fakkeenyaaf https://app.example.com/callback.</translation>
+    </message>
+    <message>
+        <source>Client type</source>
+        <translation>Gosa kiliyeentii</translation>
+    </message>
+    <message>
+        <source>Confidential: a server application that keeps a client secret</source>
+        <translation>Iccitii: appii sarvarii iccitii kiliyeentii qabatu</translation>
+    </message>
+    <message>
+        <source>Public: a mobile, desktop or browser application without a secret</source>
+        <translation>Ummataa: appii moobaayilaa, desktoppii ykn barbaadduu iccitii hin qabne</translation>
+    </message>
+    <message>
+        <source>A public client has no secret and must sign users in with PKCE (S256). Choose it for apps installed on devices and for single-page web applications. The type cannot be changed later.</source>
+        <translation>Kiliyeentiin ummataa iccitii hin qabu, fayyadamtoota PKCE (S256)n seensisuu qaba. Appiiwwan meeshaalee irratti fe&apos;amaniif fi appiiwwan weebii fuula tokkoof kana filadhu. Gosni booda jijjiiramuu hin danda&apos;u.</translation>
+    </message>
+    <message>
+        <source>Leave empty for a random identifier. A public application that is the same everywhere, such as the Exponential App, uses a fixed one (exponential-app): 3 to 64 letters, digits, dots, hyphens or underscores.</source>
+        <translation>Eenyummeessaa carraa argachuuf duwwaa dhiisi. Appiin ummataa bakka hundatti tokko ta&apos;e, fakkeenyaaf Exponential App, eenyummeessaa dhaabbataa fayyadama (exponential-app): qubee, lakkoofsa, tuqaa, sarara walqabsiisaa ykn sarara jalaa 3 hanga 64.</translation>
+    </message>
+    <message>
+        <source>Redirect URIs</source>
+        <translation>URIwwan qajeelchaa</translation>
+    </message>
+    <message>
+        <source>One address per line. Authorization codes and tokens are only ever sent to one of these addresses, compared exactly; an http address on 127.0.0.1 or [::1] matches with any port (desktop applications). A public client may use https, a loopback address or a scheme in reverse domain order, such as com.example.app:/oauth/callback.</source>
+        <translation>Sarara tokkotti teessoo tokko. Koodiiwwan hayyamaa fi tookanoonni teessoowwan kana keessaa tokkotti qofa ergamu, sirriitti wal bira qabamu; teessoon http 127.0.0.1 ykn [::1] irratti poortii kamiyyuu waliin wal sima (appiiwwan desktoppii). Kiliyeentiin ummataa https, teessoo loopback ykn iskiimii tartiiba domeenii garagalfameen fayyadamuu danda&apos;a, fakkeenyaaf com.example.app:/oauth/callback.</translation>
+    </message>
+    <message>
+        <source>None: a public client (PKCE with S256)</source>
+        <translation>Homaa: kiliyeentii ummataa (PKCE S256 waliin)</translation>
+    </message>
+    <message>
+        <source>Name the application, choose its type and give the addresses it receives users back at after they authorized it. Its client identifier and, for a confidential client, its secret are made when you store it, and shown on its page.</source>
+        <translation>Appiif maqaa kenni, gosa isaa filadhu, teessoowwan fayyadamtoota erga hayyamanii booda itti deebisu galchi. Eenyummeessaan kiliyeentii isaa fi, kiliyeentii iccitiif, iccitiin isaa yeroo olkaawwattu uumamu, fuula isaa irrattis mul&apos;atu.</translation>
     </message>
 </context>
 <context>

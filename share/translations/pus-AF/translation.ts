@@ -55165,6 +55165,14 @@ your account.</source>
         <source>The application %application_name% has requested access to this website on your behalf.</source>
         <translation>اپلیکېشن %application_name% ستاسو په استازیتوب د دغه وېبسایټ د لاسرسي غوښتنه کړې ده.</translation>
     </message>
+    <message>
+        <source>After you authorize it, you are sent back to %target.</source>
+        <translation>وروسته له دې چې اجازه ورکړئ، تاسو بېرته %target ته لېږل کېږئ.</translation>
+    </message>
+    <message>
+        <source>an app on this device</source>
+        <translation>په دې وسیله کې یو اپلیکېشن</translation>
+    </message>
 </context>
 <context>
     <name>extension/oauth/authorize</name>
@@ -62131,6 +62139,42 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>The endpoint URI must be an absolute address, such as https://app.example.com/callback.</source>
         <translation>د پای ټکي URI باید بشپړه پته وي، لکه https://app.example.com/callback.</translation>
+    </message>
+    <message>
+        <source>Client type</source>
+        <translation>د کلاینټ ډول</translation>
+    </message>
+    <message>
+        <source>Confidential: a server application that keeps a client secret</source>
+        <translation>محرم: د سرور اپلیکېشن چې د کلاینټ راز ساتي</translation>
+    </message>
+    <message>
+        <source>Public: a mobile, desktop or browser application without a secret</source>
+        <translation>عامه: د موبایل، ډیسکټاپ یا براوزر اپلیکېشن پرته له راز</translation>
+    </message>
+    <message>
+        <source>A public client has no secret and must sign users in with PKCE (S256). Choose it for apps installed on devices and for single-page web applications. The type cannot be changed later.</source>
+        <translation>عامه کلاینټ راز نه لري او باید کارنان د PKCE (S256) په مرسته ننباسي. دا په وسیلو کې نصب شویو اپلیکېشنونو او یو مخیزو وېب اپلیکېشنونو لپاره وټاکئ. ډول وروسته نشي بدلېدای.</translation>
+    </message>
+    <message>
+        <source>Leave empty for a random identifier. A public application that is the same everywhere, such as the Exponential App, uses a fixed one (exponential-app): 3 to 64 letters, digits, dots, hyphens or underscores.</source>
+        <translation>د تصادفي پېژندونکي لپاره تش یې پرېږدئ. یو عامه اپلیکېشن چې هر ځای یو شان وي، لکه Exponential App، ثابت پېژندونکی کاروي (exponential-app): له 3 تر 64 پورې توري، عددونه، ټکي، ليکې یا لاندې کرښې.</translation>
+    </message>
+    <message>
+        <source>Redirect URIs</source>
+        <translation>د بیا لارښوونې URIګانې</translation>
+    </message>
+    <message>
+        <source>One address per line. Authorization codes and tokens are only ever sent to one of these addresses, compared exactly; an http address on 127.0.0.1 or [::1] matches with any port (desktop applications). A public client may use https, a loopback address or a scheme in reverse domain order, such as com.example.app:/oauth/callback.</source>
+        <translation>په هره کرښه کې یو پته. د اجازې کوډونه او ټوکنونه یوازې دې پتو کې یوې ته لېږل کېږي، چې په دقیق ډول پرتله کېږي؛ په 127.0.0.1 یا [::1] د http پته له هر پورټ سره سمون لري (ډیسکټاپ اپلیکېشنونه). عامه کلاینټ کولای شي https، loopback پته یا د معکوس ډومېن په ترتیب سکیم وکاروي، لکه com.example.app:/oauth/callback.</translation>
+    </message>
+    <message>
+        <source>None: a public client (PKCE with S256)</source>
+        <translation>هېڅ: عامه کلاینټ (PKCE له S256 سره)</translation>
+    </message>
+    <message>
+        <source>Name the application, choose its type and give the addresses it receives users back at after they authorized it. Its client identifier and, for a confidential client, its secret are made when you store it, and shown on its page.</source>
+        <translation>اپلیکېشن ته نوم ورکړئ، ډول یې وټاکئ او هغه پتې ورکړئ چې کارنان له اجازې ورکولو وروسته ورته بېرته لېږي. د هغه د کلاینټ پېژندونکی او، د محرم کلاینټ لپاره، راز یې د ساتلو پر مهال جوړېږي او د هغه په پاڼه کې ښودل کېږي.</translation>
     </message>
 </context>
 <context>

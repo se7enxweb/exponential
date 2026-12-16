@@ -55186,6 +55186,14 @@ your account.</source>
         <source>The application %application_name% has requested access to this website on your behalf.</source>
         <translation>ايپليڪيشن %application_name% توهان جي طرفان هن ويب سائيٽ تائين رسائي جي گذارش ڪئي آهي.</translation>
     </message>
+    <message>
+        <source>After you authorize it, you are sent back to %target.</source>
+        <translation>ان کي اجازت ڏيڻ کان پوءِ، توهان کي %target ڏانهن واپس موڪليو ويندو.</translation>
+    </message>
+    <message>
+        <source>an app on this device</source>
+        <translation>هن ڊوائيس تي هڪ ايپ</translation>
+    </message>
 </context>
 <context>
     <name>extension/oauth/authorize</name>
@@ -62152,6 +62160,42 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>The endpoint URI must be an absolute address, such as https://app.example.com/callback.</source>
         <translation>اينڊ پوائنٽ URI هڪ مڪمل پتو هجڻ گهرجي، جهڙوڪ https://app.example.com/callback.</translation>
+    </message>
+    <message>
+        <source>Client type</source>
+        <translation>ڪلائنٽ جو قسم</translation>
+    </message>
+    <message>
+        <source>Confidential: a server application that keeps a client secret</source>
+        <translation>رازدار: هڪ سرور ايپليڪيشن جيڪا ڪلائنٽ جو ڳجهو رکي ٿي</translation>
+    </message>
+    <message>
+        <source>Public: a mobile, desktop or browser application without a secret</source>
+        <translation>عوامي: ڳجهي کان سواءِ موبائل، ڊيسڪ ٽاپ يا برائوزر ايپليڪيشن</translation>
+    </message>
+    <message>
+        <source>A public client has no secret and must sign users in with PKCE (S256). Choose it for apps installed on devices and for single-page web applications. The type cannot be changed later.</source>
+        <translation>عوامي ڪلائنٽ وٽ ڳجهو ناهي ۽ ان کي استعمال ڪندڙن کي PKCE (S256) سان سائن ان ڪرائڻو آهي. ان کي ڊوائيسن تي انسٽال ٿيل ايپس ۽ هڪ صفحي واري ويب ايپليڪيشنن لاءِ چونڊيو. قسم بعد ۾ تبديل نٿو ڪري سگهجي.</translation>
+    </message>
+    <message>
+        <source>Leave empty for a random identifier. A public application that is the same everywhere, such as the Exponential App, uses a fixed one (exponential-app): 3 to 64 letters, digits, dots, hyphens or underscores.</source>
+        <translation>بي ترتيب سڃاڻپ لاءِ خالي ڇڏيو. هڪ عوامي ايپليڪيشن جيڪا هر هنڌ ساڳي هجي، جهڙوڪ Exponential App، هڪ مقرر سڃاڻپ استعمال ڪري ٿي (exponential-app): 3 کان 64 اکر، انگ، نقطا، هائفن يا انڊر اسڪور.</translation>
+    </message>
+    <message>
+        <source>Redirect URIs</source>
+        <translation>ري ڊائريڪٽ URIs</translation>
+    </message>
+    <message>
+        <source>One address per line. Authorization codes and tokens are only ever sent to one of these addresses, compared exactly; an http address on 127.0.0.1 or [::1] matches with any port (desktop applications). A public client may use https, a loopback address or a scheme in reverse domain order, such as com.example.app:/oauth/callback.</source>
+        <translation>هر سٽ ۾ هڪ پتو. اجازت جا ڪوڊ ۽ ٽوڪن صرف انهن پتن مان ڪنهن هڪ ڏانهن موڪليا وڃن ٿا، جن جو مقابلو بلڪل صحيح ڪيو وڃي ٿو؛ 127.0.0.1 يا [::1] تي http پتو ڪنهن به پورٽ سان ملي ٿو (ڊيسڪ ٽاپ ايپليڪيشنون). عوامي ڪلائنٽ https، لوپ بيڪ پتو يا ابتي ڊومين ترتيب ۾ اسڪيم استعمال ڪري سگهي ٿو، جهڙوڪ com.example.app:/oauth/callback.</translation>
+    </message>
+    <message>
+        <source>None: a public client (PKCE with S256)</source>
+        <translation>ڪوبه نه: عوامي ڪلائنٽ (S256 سان PKCE)</translation>
+    </message>
+    <message>
+        <source>Name the application, choose its type and give the addresses it receives users back at after they authorized it. Its client identifier and, for a confidential client, its secret are made when you store it, and shown on its page.</source>
+        <translation>ايپليڪيشن جو نالو رکو، ان جو قسم چونڊيو ۽ اهي پتا ڏيو جتي اها استعمال ڪندڙن کي اجازت ڏيڻ کان پوءِ واپس موڪلي ٿي. ان جو ڪلائنٽ سڃاڻپ ڪندڙ ۽، رازدار ڪلائنٽ لاءِ، ان جو ڳجهو محفوظ ڪرڻ وقت ٺهن ٿا ۽ ان جي صفحي تي ڏيکاريا وڃن ٿا.</translation>
     </message>
 </context>
 <context>

@@ -48063,6 +48063,14 @@ a aktivujte svůj účet.</translation>
         <source>The application %application_name% has requested access to this website on your behalf.</source>
         <translation>Aplikace %application_name% požádala vaším jménem o přístup k tomuto webu.</translation>
     </message>
+    <message>
+        <source>After you authorize it, you are sent back to %target.</source>
+        <translation>Po autorizaci budete přesměrováni zpět na %target.</translation>
+    </message>
+    <message>
+        <source>an app on this device</source>
+        <translation>aplikace v tomto zařízení</translation>
+    </message>
 </context>
 <context>
     <name>extension/oauth/authorize</name>
@@ -63408,6 +63416,42 @@ Třídu uzlu musíte změnit pomocí funkce záměny.</translation>
     <message>
         <source>Required</source>
         <translation>Povinné</translation>
+    </message>
+    <message>
+        <source>Client type</source>
+        <translation>Typ klienta</translation>
+    </message>
+    <message>
+        <source>Confidential: a server application that keeps a client secret</source>
+        <translation>Důvěrný: serverová aplikace, která uchovává tajný klíč klienta</translation>
+    </message>
+    <message>
+        <source>Public: a mobile, desktop or browser application without a secret</source>
+        <translation>Veřejný: mobilní, desktopová nebo prohlížečová aplikace bez tajného klíče</translation>
+    </message>
+    <message>
+        <source>A public client has no secret and must sign users in with PKCE (S256). Choose it for apps installed on devices and for single-page web applications. The type cannot be changed later.</source>
+        <translation>Veřejný klient nemá tajný klíč a musí přihlašovat uživatele pomocí PKCE (S256). Zvolte ho pro aplikace instalované v zařízeních a pro jednostránkové webové aplikace. Typ nelze později změnit.</translation>
+    </message>
+    <message>
+        <source>Leave empty for a random identifier. A public application that is the same everywhere, such as the Exponential App, uses a fixed one (exponential-app): 3 to 64 letters, digits, dots, hyphens or underscores.</source>
+        <translation>Ponechte prázdné pro náhodný identifikátor. Veřejná aplikace, která je všude stejná, například Exponential App, používá pevný (exponential-app): 3 až 64 písmen, číslic, teček, spojovníků nebo podtržítek.</translation>
+    </message>
+    <message>
+        <source>Redirect URIs</source>
+        <translation>URI pro přesměrování</translation>
+    </message>
+    <message>
+        <source>One address per line. Authorization codes and tokens are only ever sent to one of these addresses, compared exactly; an http address on 127.0.0.1 or [::1] matches with any port (desktop applications). A public client may use https, a loopback address or a scheme in reverse domain order, such as com.example.app:/oauth/callback.</source>
+        <translation>Jedna adresa na řádek. Autorizační kódy a tokeny se posílají pouze na jednu z těchto adres, porovnávaných přesně; adresa http na 127.0.0.1 nebo [::1] odpovídá s libovolným portem (desktopové aplikace). Veřejný klient smí použít https, adresu zpětné smyčky nebo schéma v obráceném pořadí domény, například com.example.app:/oauth/callback.</translation>
+    </message>
+    <message>
+        <source>None: a public client (PKCE with S256)</source>
+        <translation>Žádný: veřejný klient (PKCE s S256)</translation>
+    </message>
+    <message>
+        <source>Name the application, choose its type and give the addresses it receives users back at after they authorized it. Its client identifier and, for a confidential client, its secret are made when you store it, and shown on its page.</source>
+        <translation>Pojmenujte aplikaci, zvolte její typ a zadejte adresy, na které vrací uživatele poté, co ji autorizovali. Její identifikátor klienta a u důvěrného klienta i tajný klíč se vytvoří při uložení a zobrazí se na její stránce.</translation>
     </message>
 </context>
 <context>

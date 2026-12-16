@@ -55186,6 +55186,14 @@ your account.</source>
         <source>The application %application_name% has requested access to this website on your behalf.</source>
         <translation>एप्लिकेशन %application_name% रउआ के तरफ से एह वेबसाइट तक पहुँच के अनुरोध कइले बा।</translation>
     </message>
+    <message>
+        <source>After you authorize it, you are sent back to %target.</source>
+        <translation>एकरा अधिकृत कइला के बाद रउआ के %target पर वापस भेजल जाई।</translation>
+    </message>
+    <message>
+        <source>an app on this device</source>
+        <translation>एह डिवाइस पर एगो ऐप</translation>
+    </message>
 </context>
 <context>
     <name>extension/oauth/authorize</name>
@@ -62160,6 +62168,42 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>The endpoint URI must be an absolute address, such as https://app.example.com/callback.</source>
         <translation>एंडपॉइंट URI एगो पूरा पता होखे के चाहीं, जइसे https://app.example.com/callback।</translation>
+    </message>
+    <message>
+        <source>Client type</source>
+        <translation>क्लाइंट प्रकार</translation>
+    </message>
+    <message>
+        <source>Confidential: a server application that keeps a client secret</source>
+        <translation>गोपनीय: एगो सर्वर एप्लिकेशन जवन क्लाइंट सीक्रेट राखेला</translation>
+    </message>
+    <message>
+        <source>Public: a mobile, desktop or browser application without a secret</source>
+        <translation>सार्वजनिक: सीक्रेट बिना मोबाइल, डेस्कटॉप भा ब्राउज़र एप्लिकेशन</translation>
+    </message>
+    <message>
+        <source>A public client has no secret and must sign users in with PKCE (S256). Choose it for apps installed on devices and for single-page web applications. The type cannot be changed later.</source>
+        <translation>सार्वजनिक क्लाइंट के लगे कवनो सीक्रेट ना होखे आ ओकरा उपयोगकर्ता लोग के PKCE (S256) से साइन इन करावे के पड़ेला। एकरा डिवाइस पर इंस्टॉल ऐप आ सिंगल-पेज वेब एप्लिकेशन खातिर चुनीं। प्रकार बाद में ना बदलल जा सकेला।</translation>
+    </message>
+    <message>
+        <source>Leave empty for a random identifier. A public application that is the same everywhere, such as the Exponential App, uses a fixed one (exponential-app): 3 to 64 letters, digits, dots, hyphens or underscores.</source>
+        <translation>बेतरतीब पहचानकर्ता खातिर खाली छोड़ीं। हर जगह एके जइसन रहे वाला सार्वजनिक एप्लिकेशन, जइसे Exponential App, एगो तय पहचानकर्ता इस्तेमाल करेला (exponential-app): 3 से 64 अक्षर, अंक, बिंदु, हाइफ़न भा अंडरस्कोर।</translation>
+    </message>
+    <message>
+        <source>Redirect URIs</source>
+        <translation>रीडायरेक्ट URI</translation>
+    </message>
+    <message>
+        <source>One address per line. Authorization codes and tokens are only ever sent to one of these addresses, compared exactly; an http address on 127.0.0.1 or [::1] matches with any port (desktop applications). A public client may use https, a loopback address or a scheme in reverse domain order, such as com.example.app:/oauth/callback.</source>
+        <translation>हर लाइन में एगो पता। प्राधिकरण कोड आ टोकन खाली एही पता में से कवनो एगो पर भेजल जाला, जेकर एकदम सही मिलान होला; 127.0.0.1 भा [::1] पर http पता कवनो पोर्ट से मेल खाला (डेस्कटॉप एप्लिकेशन)। सार्वजनिक क्लाइंट https, लूपबैक पता भा उलटा डोमेन क्रम में स्कीम इस्तेमाल कर सकेला, जइसे com.example.app:/oauth/callback।</translation>
+    </message>
+    <message>
+        <source>None: a public client (PKCE with S256)</source>
+        <translation>कवनो ना: सार्वजनिक क्लाइंट (S256 के साथ PKCE)</translation>
+    </message>
+    <message>
+        <source>Name the application, choose its type and give the addresses it receives users back at after they authorized it. Its client identifier and, for a confidential client, its secret are made when you store it, and shown on its page.</source>
+        <translation>एप्लिकेशन के नाम रखीं, ओकर प्रकार चुनीं आ ऊ पता दीं जहाँ ई उपयोगकर्ता लोग के अधिकृत कइला के बाद वापस भेजेला। एकर क्लाइंट पहचानकर्ता आ, गोपनीय क्लाइंट खातिर, एकर सीक्रेट सहेजत घरी बनेला आ एकरा पन्ना पर देखावल जाला।</translation>
     </message>
 </context>
 <context>

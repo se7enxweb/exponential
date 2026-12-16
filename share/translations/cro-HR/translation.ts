@@ -47868,6 +47868,14 @@ svoj račun.</translation>
         <source>The application %application_name% has requested access to this website on your behalf.</source>
         <translation>Aplikacija %application_name% zatražila je pristup ovom web-mjestu u vaše ime.</translation>
     </message>
+    <message>
+        <source>After you authorize it, you are sent back to %target.</source>
+        <translation>Nakon što je autorizirate, bit ćete vraćeni na %target.</translation>
+    </message>
+    <message>
+        <source>an app on this device</source>
+        <translation>aplikacija na ovom uređaju</translation>
+    </message>
 </context>
 <context>
     <name>extension/oauth/authorize</name>
@@ -63179,6 +63187,42 @@ Klasu čvora morat ćete promijeniti pomoću funkcije zamjene.</translation>
     <message>
         <source>Required</source>
         <translation>Obavezno</translation>
+    </message>
+    <message>
+        <source>Client type</source>
+        <translation>Vrsta klijenta</translation>
+    </message>
+    <message>
+        <source>Confidential: a server application that keeps a client secret</source>
+        <translation>Povjerljivo: poslužiteljska aplikacija koja čuva tajnu klijenta</translation>
+    </message>
+    <message>
+        <source>Public: a mobile, desktop or browser application without a secret</source>
+        <translation>Javno: mobilna, desktop ili preglednička aplikacija bez tajne</translation>
+    </message>
+    <message>
+        <source>A public client has no secret and must sign users in with PKCE (S256). Choose it for apps installed on devices and for single-page web applications. The type cannot be changed later.</source>
+        <translation>Javni klijent nema tajnu i mora prijavljivati korisnike pomoću PKCE (S256). Odaberite ga za aplikacije instalirane na uređajima i za jednostranične web-aplikacije. Vrsta se kasnije ne može promijeniti.</translation>
+    </message>
+    <message>
+        <source>Leave empty for a random identifier. A public application that is the same everywhere, such as the Exponential App, uses a fixed one (exponential-app): 3 to 64 letters, digits, dots, hyphens or underscores.</source>
+        <translation>Ostavite prazno za nasumični identifikator. Javna aplikacija koja je svugdje ista, poput Exponential App, koristi fiksni (exponential-app): od 3 do 64 slova, znamenke, točke, crtice ili podvlake.</translation>
+    </message>
+    <message>
+        <source>Redirect URIs</source>
+        <translation>URI-ji za preusmjeravanje</translation>
+    </message>
+    <message>
+        <source>One address per line. Authorization codes and tokens are only ever sent to one of these addresses, compared exactly; an http address on 127.0.0.1 or [::1] matches with any port (desktop applications). A public client may use https, a loopback address or a scheme in reverse domain order, such as com.example.app:/oauth/callback.</source>
+        <translation>Jedna adresa po retku. Autorizacijski kodovi i tokeni šalju se samo na jednu od ovih adresa, uspoređenih točno; http adresa na 127.0.0.1 ili [::1] podudara se s bilo kojim priključkom (desktop aplikacije). Javni klijent smije koristiti https, adresu povratne petlje ili shemu u obrnutom redoslijedu domene, poput com.example.app:/oauth/callback.</translation>
+    </message>
+    <message>
+        <source>None: a public client (PKCE with S256)</source>
+        <translation>Nijedan: javni klijent (PKCE sa S256)</translation>
+    </message>
+    <message>
+        <source>Name the application, choose its type and give the addresses it receives users back at after they authorized it. Its client identifier and, for a confidential client, its secret are made when you store it, and shown on its page.</source>
+        <translation>Imenujte aplikaciju, odaberite njezinu vrstu i navedite adrese na koje vraća korisnike nakon što su je autorizirali. Njezin identifikator klijenta i, za povjerljivog klijenta, njezina tajna stvaraju se kad je spremite i prikazuju se na njezinoj stranici.</translation>
     </message>
 </context>
 <context>

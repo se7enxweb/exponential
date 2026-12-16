@@ -55165,6 +55165,14 @@ your account.</source>
         <source>The application %application_name% has requested access to this website on your behalf.</source>
         <translation>अनुप्रयोग %application_name% ने आपल्या वतीने या वेबसाइटवर प्रवेशाची विनंती केली आहे.</translation>
     </message>
+    <message>
+        <source>After you authorize it, you are sent back to %target.</source>
+        <translation>ते अधिकृत केल्यानंतर तुम्हाला %target वर परत पाठवले जाईल.</translation>
+    </message>
+    <message>
+        <source>an app on this device</source>
+        <translation>या डिव्हाइसवरील एक अॅप</translation>
+    </message>
 </context>
 <context>
     <name>extension/oauth/authorize</name>
@@ -62131,6 +62139,42 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>The endpoint URI must be an absolute address, such as https://app.example.com/callback.</source>
         <translation>एंडपॉइंट URI संपूर्ण (absolute) पत्ता असणे आवश्यक आहे, उदा. https://app.example.com/callback.</translation>
+    </message>
+    <message>
+        <source>Client type</source>
+        <translation>क्लायंट प्रकार</translation>
+    </message>
+    <message>
+        <source>Confidential: a server application that keeps a client secret</source>
+        <translation>गोपनीय: क्लायंट सीक्रेट ठेवणारे सर्व्हर अॅप्लिकेशन</translation>
+    </message>
+    <message>
+        <source>Public: a mobile, desktop or browser application without a secret</source>
+        <translation>सार्वजनिक: सीक्रेटशिवाय मोबाइल, डेस्कटॉप किंवा ब्राउझर अॅप्लिकेशन</translation>
+    </message>
+    <message>
+        <source>A public client has no secret and must sign users in with PKCE (S256). Choose it for apps installed on devices and for single-page web applications. The type cannot be changed later.</source>
+        <translation>सार्वजनिक क्लायंटकडे सीक्रेट नसते आणि त्याने वापरकर्त्यांना PKCE (S256) सह साइन इन करवणे आवश्यक आहे. डिव्हाइसवर इन्स्टॉल केलेल्या अॅप्ससाठी आणि सिंगल-पेज वेब अॅप्लिकेशन्ससाठी हे निवडा. प्रकार नंतर बदलता येत नाही.</translation>
+    </message>
+    <message>
+        <source>Leave empty for a random identifier. A public application that is the same everywhere, such as the Exponential App, uses a fixed one (exponential-app): 3 to 64 letters, digits, dots, hyphens or underscores.</source>
+        <translation>यादृच्छिक अभिज्ञापकासाठी रिकामे सोडा. सर्वत्र सारखे असणारे सार्वजनिक अॅप्लिकेशन, जसे Exponential App, निश्चित अभिज्ञापक वापरते (exponential-app): 3 ते 64 अक्षरे, अंक, बिंदू, हायफन किंवा अंडरस्कोअर.</translation>
+    </message>
+    <message>
+        <source>Redirect URIs</source>
+        <translation>रीडायरेक्ट URI</translation>
+    </message>
+    <message>
+        <source>One address per line. Authorization codes and tokens are only ever sent to one of these addresses, compared exactly; an http address on 127.0.0.1 or [::1] matches with any port (desktop applications). A public client may use https, a loopback address or a scheme in reverse domain order, such as com.example.app:/oauth/callback.</source>
+        <translation>प्रत्येक ओळीत एक पत्ता. अधिकृतता कोड आणि टोकन फक्त यांपैकी एका पत्त्यावरच पाठवले जातात, ज्यांची अचूक तुलना केली जाते; 127.0.0.1 किंवा [::1] वरील http पत्ता कोणत्याही पोर्टशी जुळतो (डेस्कटॉप अॅप्लिकेशन्स). सार्वजनिक क्लायंट https, लूपबॅक पत्ता किंवा उलट्या डोमेन क्रमातील स्कीम वापरू शकतो, जसे com.example.app:/oauth/callback.</translation>
+    </message>
+    <message>
+        <source>None: a public client (PKCE with S256)</source>
+        <translation>काहीही नाही: सार्वजनिक क्लायंट (S256 सह PKCE)</translation>
+    </message>
+    <message>
+        <source>Name the application, choose its type and give the addresses it receives users back at after they authorized it. Its client identifier and, for a confidential client, its secret are made when you store it, and shown on its page.</source>
+        <translation>अॅप्लिकेशनला नाव द्या, त्याचा प्रकार निवडा आणि वापरकर्त्यांनी अधिकृत केल्यानंतर ते त्यांना ज्या पत्त्यांवर परत पाठवते ते द्या. त्याचा क्लायंट अभिज्ञापक आणि, गोपनीय क्लायंटसाठी, त्याचे सीक्रेट जतन करताना तयार होतात आणि त्याच्या पानावर दाखवले जातात.</translation>
     </message>
 </context>
 <context>

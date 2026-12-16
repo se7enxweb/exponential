@@ -55125,6 +55125,14 @@ ohjeita.</translation>
         <source>The application %application_name% has requested access to this website on your behalf.</source>
         <translation>Sovellus %application_name% on pyytänyt puolestasi pääsyä tähän verkkosivustoon.</translation>
     </message>
+    <message>
+        <source>After you authorize it, you are sent back to %target.</source>
+        <translation>Kun olet valtuuttanut sen, sinut palautetaan kohteeseen %target.</translation>
+    </message>
+    <message>
+        <source>an app on this device</source>
+        <translation>tämän laitteen sovellus</translation>
+    </message>
 </context>
 <context>
     <name>extension/oauth/authorize</name>
@@ -62091,6 +62099,42 @@ Solmun luokka on vaihdettava vaihtotoiminnolla.</translation>
     <message>
         <source>The endpoint URI must be an absolute address, such as https://app.example.com/callback.</source>
         <translation>Päätepisteen URI-osoitteen on oltava absoluuttinen osoite, kuten https://app.example.com/callback.</translation>
+    </message>
+    <message>
+        <source>Client type</source>
+        <translation>Asiakasohjelman tyyppi</translation>
+    </message>
+    <message>
+        <source>Confidential: a server application that keeps a client secret</source>
+        <translation>Luottamuksellinen: palvelinsovellus, joka säilyttää asiakasohjelman salaisuuden</translation>
+    </message>
+    <message>
+        <source>Public: a mobile, desktop or browser application without a secret</source>
+        <translation>Julkinen: mobiili-, työpöytä- tai selainsovellus ilman salaisuutta</translation>
+    </message>
+    <message>
+        <source>A public client has no secret and must sign users in with PKCE (S256). Choose it for apps installed on devices and for single-page web applications. The type cannot be changed later.</source>
+        <translation>Julkisella asiakasohjelmalla ei ole salaisuutta, ja sen on kirjattava käyttäjät sisään PKCE:llä (S256). Valitse se laitteisiin asennettaville sovelluksille ja yhden sivun verkkosovelluksille. Tyyppiä ei voi muuttaa myöhemmin.</translation>
+    </message>
+    <message>
+        <source>Leave empty for a random identifier. A public application that is the same everywhere, such as the Exponential App, uses a fixed one (exponential-app): 3 to 64 letters, digits, dots, hyphens or underscores.</source>
+        <translation>Jätä tyhjäksi satunnaista tunnistetta varten. Julkinen sovellus, joka on kaikkialla sama, kuten Exponential App, käyttää kiinteää tunnistetta (exponential-app): 3–64 kirjainta, numeroa, pistettä, yhdysmerkkiä tai alaviivaa.</translation>
+    </message>
+    <message>
+        <source>Redirect URIs</source>
+        <translation>Uudelleenohjauksen URI-osoitteet</translation>
+    </message>
+    <message>
+        <source>One address per line. Authorization codes and tokens are only ever sent to one of these addresses, compared exactly; an http address on 127.0.0.1 or [::1] matches with any port (desktop applications). A public client may use https, a loopback address or a scheme in reverse domain order, such as com.example.app:/oauth/callback.</source>
+        <translation>Yksi osoite riville. Valtuutuskoodit ja tunnukset lähetetään vain johonkin näistä osoitteista, ja niitä verrataan tarkasti; http-osoite osoitteessa 127.0.0.1 tai [::1] täsmää millä tahansa portilla (työpöytäsovellukset). Julkinen asiakasohjelma voi käyttää https:ää, loopback-osoitetta tai skeemaa käänteisessä verkkotunnusjärjestyksessä, kuten com.example.app:/oauth/callback.</translation>
+    </message>
+    <message>
+        <source>None: a public client (PKCE with S256)</source>
+        <translation>Ei mitään: julkinen asiakasohjelma (PKCE ja S256)</translation>
+    </message>
+    <message>
+        <source>Name the application, choose its type and give the addresses it receives users back at after they authorized it. Its client identifier and, for a confidential client, its secret are made when you store it, and shown on its page.</source>
+        <translation>Nimeä sovellus, valitse sen tyyppi ja anna osoitteet, joihin se palauttaa käyttäjät, kun he ovat valtuuttaneet sen. Sen asiakasohjelman tunniste ja luottamuksellisella asiakasohjelmalla myös sen salaisuus luodaan, kun tallennat sen, ja ne näytetään sen sivulla.</translation>
     </message>
 </context>
 <context>

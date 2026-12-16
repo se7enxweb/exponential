@@ -55127,6 +55127,14 @@ your account.</source>
         <source>The application %application_name% has requested access to this website on your behalf.</source>
         <translation>היישום %application_name% ביקש גישה לאתר זה בשמך.</translation>
     </message>
+    <message>
+        <source>After you authorize it, you are sent back to %target.</source>
+        <translation>לאחר מתן ההרשאה, תוחזרו אל %target.</translation>
+    </message>
+    <message>
+        <source>an app on this device</source>
+        <translation>אפליקציה במכשיר הזה</translation>
+    </message>
 </context>
 <context>
     <name>extension/oauth/authorize</name>
@@ -62093,6 +62101,42 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>The endpoint URI must be an absolute address, such as https://app.example.com/callback.</source>
         <translation>כתובת ה־URI של נקודת הקצה חייבת להיות כתובת מוחלטת, כגון https://app.example.com/callback.</translation>
+    </message>
+    <message>
+        <source>Client type</source>
+        <translation>סוג לקוח</translation>
+    </message>
+    <message>
+        <source>Confidential: a server application that keeps a client secret</source>
+        <translation>חסוי: יישום שרת ששומר סוד לקוח</translation>
+    </message>
+    <message>
+        <source>Public: a mobile, desktop or browser application without a secret</source>
+        <translation>ציבורי: יישום לנייד, למחשב שולחני או לדפדפן ללא סוד</translation>
+    </message>
+    <message>
+        <source>A public client has no secret and must sign users in with PKCE (S256). Choose it for apps installed on devices and for single-page web applications. The type cannot be changed later.</source>
+        <translation>ללקוח ציבורי אין סוד והוא חייב להכניס משתמשים באמצעות PKCE ‏(S256). בחרו בו עבור אפליקציות המותקנות במכשירים ועבור יישומי רשת של עמוד יחיד. לא ניתן לשנות את הסוג מאוחר יותר.</translation>
+    </message>
+    <message>
+        <source>Leave empty for a random identifier. A public application that is the same everywhere, such as the Exponential App, uses a fixed one (exponential-app): 3 to 64 letters, digits, dots, hyphens or underscores.</source>
+        <translation>השאירו ריק לקבלת מזהה אקראי. יישום ציבורי שזהה בכל מקום, כמו Exponential App, משתמש במזהה קבוע (exponential-app): בין 3 ל־64 אותיות, ספרות, נקודות, מקפים או קווים תחתונים.</translation>
+    </message>
+    <message>
+        <source>Redirect URIs</source>
+        <translation>כתובות URI להפניה</translation>
+    </message>
+    <message>
+        <source>One address per line. Authorization codes and tokens are only ever sent to one of these addresses, compared exactly; an http address on 127.0.0.1 or [::1] matches with any port (desktop applications). A public client may use https, a loopback address or a scheme in reverse domain order, such as com.example.app:/oauth/callback.</source>
+        <translation>כתובת אחת בכל שורה. קודי הרשאה ואסימונים נשלחים רק לאחת מהכתובות האלה, בהשוואה מדויקת; כתובת http על 127.0.0.1 או [::1] מתאימה עם כל פורט (יישומים שולחניים). לקוח ציבורי רשאי להשתמש ב־https, בכתובת לולאה חוזרת או בסכמה בסדר דומיין הפוך, כגון com.example.app:/oauth/callback.</translation>
+    </message>
+    <message>
+        <source>None: a public client (PKCE with S256)</source>
+        <translation>ללא: לקוח ציבורי (PKCE עם S256)</translation>
+    </message>
+    <message>
+        <source>Name the application, choose its type and give the addresses it receives users back at after they authorized it. Its client identifier and, for a confidential client, its secret are made when you store it, and shown on its page.</source>
+        <translation>תנו שם ליישום, בחרו את סוגו וציינו את הכתובות שאליהן הוא מחזיר משתמשים לאחר שאישרו אותו. מזהה הלקוח שלו, ועבור לקוח חסוי גם הסוד שלו, נוצרים כשאתם שומרים אותו ומוצגים בעמוד שלו.</translation>
     </message>
 </context>
 <context>

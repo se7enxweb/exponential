@@ -55125,6 +55125,14 @@ llogarinë tuaj.</translation>
         <source>The application %application_name% has requested access to this website on your behalf.</source>
         <translation>Aplikacioni %application_name% ka kërkuar qasje në këtë sajt në emrin tuaj.</translation>
     </message>
+    <message>
+        <source>After you authorize it, you are sent back to %target.</source>
+        <translation>Pasi ta autorizoni, do të ktheheni te %target.</translation>
+    </message>
+    <message>
+        <source>an app on this device</source>
+        <translation>një aplikacion në këtë pajisje</translation>
+    </message>
 </context>
 <context>
     <name>extension/oauth/authorize</name>
@@ -62091,6 +62099,42 @@ Duhet ta ndryshoni klasën e nyjes duke përdorur funksionin e shkëmbimit.</tra
     <message>
         <source>The endpoint URI must be an absolute address, such as https://app.example.com/callback.</source>
         <translation>URI-ja e pikës fundore duhet të jetë adresë absolute, si https://app.example.com/callback.</translation>
+    </message>
+    <message>
+        <source>Client type</source>
+        <translation>Lloji i klientit</translation>
+    </message>
+    <message>
+        <source>Confidential: a server application that keeps a client secret</source>
+        <translation>Konfidencial: një aplikacion serveri që ruan një sekret të klientit</translation>
+    </message>
+    <message>
+        <source>Public: a mobile, desktop or browser application without a secret</source>
+        <translation>Publik: një aplikacion celulari, desktopi ose shfletuesi pa sekret</translation>
+    </message>
+    <message>
+        <source>A public client has no secret and must sign users in with PKCE (S256). Choose it for apps installed on devices and for single-page web applications. The type cannot be changed later.</source>
+        <translation>Një klient publik nuk ka sekret dhe duhet t&apos;i identifikojë përdoruesit me PKCE (S256). Zgjidheni për aplikacione të instaluara në pajisje dhe për aplikacione web me një faqe. Lloji nuk mund të ndryshohet më vonë.</translation>
+    </message>
+    <message>
+        <source>Leave empty for a random identifier. A public application that is the same everywhere, such as the Exponential App, uses a fixed one (exponential-app): 3 to 64 letters, digits, dots, hyphens or underscores.</source>
+        <translation>Lëreni bosh për një identifikues të rastësishëm. Një aplikacion publik që është i njëjtë kudo, si Exponential App, përdor një të fiksuar (exponential-app): 3 deri në 64 shkronja, shifra, pika, viza ose nënvija.</translation>
+    </message>
+    <message>
+        <source>Redirect URIs</source>
+        <translation>URI-të e ridrejtimit</translation>
+    </message>
+    <message>
+        <source>One address per line. Authorization codes and tokens are only ever sent to one of these addresses, compared exactly; an http address on 127.0.0.1 or [::1] matches with any port (desktop applications). A public client may use https, a loopback address or a scheme in reverse domain order, such as com.example.app:/oauth/callback.</source>
+        <translation>Një adresë për rresht. Kodet e autorizimit dhe token-ët dërgohen vetëm te një nga këto adresa, të krahasuara saktësisht; një adresë http në 127.0.0.1 ose [::1] përputhet me çdo portë (aplikacione desktopi). Një klient publik mund të përdorë https, një adresë loopback ose një skemë në renditje të kundërt domeni, si com.example.app:/oauth/callback.</translation>
+    </message>
+    <message>
+        <source>None: a public client (PKCE with S256)</source>
+        <translation>Asnjë: një klient publik (PKCE me S256)</translation>
+    </message>
+    <message>
+        <source>Name the application, choose its type and give the addresses it receives users back at after they authorized it. Its client identifier and, for a confidential client, its secret are made when you store it, and shown on its page.</source>
+        <translation>Emërtoni aplikacionin, zgjidhni llojin e tij dhe jepni adresat ku i kthen përdoruesit pasi e kanë autorizuar. Identifikuesi i klientit dhe, për një klient konfidencial, sekreti i tij krijohen kur e ruani dhe shfaqen në faqen e tij.</translation>
     </message>
 </context>
 <context>

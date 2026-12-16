@@ -55186,6 +55186,14 @@ vian konton.</translation>
         <source>The application %application_name% has requested access to this website on your behalf.</source>
         <translation>La aplikaĵo %application_name% petis aliron al ĉi tiu retejo en via nomo.</translation>
     </message>
+    <message>
+        <source>After you authorize it, you are sent back to %target.</source>
+        <translation>Post kiam vi rajtigis ĝin, vi estos resendita al %target.</translation>
+    </message>
+    <message>
+        <source>an app on this device</source>
+        <translation>aplikaĵo en ĉi tiu aparato</translation>
+    </message>
 </context>
 <context>
     <name>extension/oauth/authorize</name>
@@ -62152,6 +62160,42 @@ Vi devos ŝanĝi la klason de la nodo per la interŝanĝa funkcio.</translation>
     <message>
         <source>The endpoint URI must be an absolute address, such as https://app.example.com/callback.</source>
         <translation>La URI de la finpunkto devas esti absoluta adreso, ekzemple https://app.example.com/callback.</translation>
+    </message>
+    <message>
+        <source>Client type</source>
+        <translation>Tipo de kliento</translation>
+    </message>
+    <message>
+        <source>Confidential: a server application that keeps a client secret</source>
+        <translation>Konfidenca: servila aplikaĵo, kiu konservas sekreton de kliento</translation>
+    </message>
+    <message>
+        <source>Public: a mobile, desktop or browser application without a secret</source>
+        <translation>Publika: poŝaparata, labortabla aŭ retumila aplikaĵo sen sekreto</translation>
+    </message>
+    <message>
+        <source>A public client has no secret and must sign users in with PKCE (S256). Choose it for apps installed on devices and for single-page web applications. The type cannot be changed later.</source>
+        <translation>Publika kliento ne havas sekreton kaj devas ensalutigi uzantojn per PKCE (S256). Elektu ĝin por aplikaĵoj instalitaj en aparatoj kaj por unupaĝaj retaplikaĵoj. La tipo ne povas esti ŝanĝita poste.</translation>
+    </message>
+    <message>
+        <source>Leave empty for a random identifier. A public application that is the same everywhere, such as the Exponential App, uses a fixed one (exponential-app): 3 to 64 letters, digits, dots, hyphens or underscores.</source>
+        <translation>Lasu malplena por hazarda identigilo. Publika aplikaĵo, kiu estas sama ĉie, kiel la Exponential App, uzas fiksan (exponential-app): 3 ĝis 64 literoj, ciferoj, punktoj, streketoj aŭ substrekoj.</translation>
+    </message>
+    <message>
+        <source>Redirect URIs</source>
+        <translation>Alidirektaj URI-oj</translation>
+    </message>
+    <message>
+        <source>One address per line. Authorization codes and tokens are only ever sent to one of these addresses, compared exactly; an http address on 127.0.0.1 or [::1] matches with any port (desktop applications). A public client may use https, a loopback address or a scheme in reverse domain order, such as com.example.app:/oauth/callback.</source>
+        <translation>Unu adreso po linio. Rajtigaj kodoj kaj ĵetonoj estas senditaj nur al unu el ĉi tiuj adresoj, komparataj ekzakte; http-adreso ĉe 127.0.0.1 aŭ [::1] kongruas kun ajna pordo (labortablaj aplikaĵoj). Publika kliento rajtas uzi https, cirkuitan adreson aŭ skemon en inversa domajna ordo, ekzemple com.example.app:/oauth/callback.</translation>
+    </message>
+    <message>
+        <source>None: a public client (PKCE with S256)</source>
+        <translation>Neniu: publika kliento (PKCE kun S256)</translation>
+    </message>
+    <message>
+        <source>Name the application, choose its type and give the addresses it receives users back at after they authorized it. Its client identifier and, for a confidential client, its secret are made when you store it, and shown on its page.</source>
+        <translation>Nomu la aplikaĵon, elektu ĝian tipon kaj donu la adresojn, al kiuj ĝi resendas uzantojn post kiam ili rajtigis ĝin. Ĝia identigilo de kliento kaj, por konfidenca kliento, ĝia sekreto estas kreitaj kiam vi konservas ĝin, kaj montrataj en ĝia paĝo.</translation>
     </message>
 </context>
 <context>

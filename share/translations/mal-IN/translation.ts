@@ -55165,6 +55165,14 @@ your account.</source>
         <source>The application %application_name% has requested access to this website on your behalf.</source>
         <translation>%application_name% എന്ന ആപ്ലിക്കേഷൻ നിങ്ങളുടെ പേരിൽ ഈ വെബ്സൈറ്റിലേക്ക് ആക്സസ് അഭ്യർത്ഥിച്ചിരിക്കുന്നു.</translation>
     </message>
+    <message>
+        <source>After you authorize it, you are sent back to %target.</source>
+        <translation>ഇത് അംഗീകരിച്ച ശേഷം നിങ്ങളെ %target-ലേക്ക് തിരികെ അയയ്ക്കും.</translation>
+    </message>
+    <message>
+        <source>an app on this device</source>
+        <translation>ഈ ഉപകരണത്തിലെ ഒരു ആപ്പ്</translation>
+    </message>
 </context>
 <context>
     <name>extension/oauth/authorize</name>
@@ -62131,6 +62139,42 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>The endpoint URI must be an absolute address, such as https://app.example.com/callback.</source>
         <translation>എൻഡ്‌പോയിന്റ് URI ഒരു കേവല വിലാസം ആയിരിക്കണം, ഉദാഹരണത്തിന് https://app.example.com/callback.</translation>
+    </message>
+    <message>
+        <source>Client type</source>
+        <translation>ക്ലയന്റ് തരം</translation>
+    </message>
+    <message>
+        <source>Confidential: a server application that keeps a client secret</source>
+        <translation>രഹസ്യാത്മകം: ക്ലയന്റ് രഹസ്യം സൂക്ഷിക്കുന്ന ഒരു സെർവർ ആപ്ലിക്കേഷൻ</translation>
+    </message>
+    <message>
+        <source>Public: a mobile, desktop or browser application without a secret</source>
+        <translation>പൊതു: രഹസ്യമില്ലാത്ത മൊബൈൽ, ഡെസ്ക്ടോപ്പ് അല്ലെങ്കിൽ ബ്രൗസർ ആപ്ലിക്കേഷൻ</translation>
+    </message>
+    <message>
+        <source>A public client has no secret and must sign users in with PKCE (S256). Choose it for apps installed on devices and for single-page web applications. The type cannot be changed later.</source>
+        <translation>പൊതു ക്ലയന്റിന് രഹസ്യമില്ല, അത് ഉപയോക്താക്കളെ PKCE (S256) ഉപയോഗിച്ച് സൈൻ ഇൻ ചെയ്യിക്കണം. ഉപകരണങ്ങളിൽ ഇൻസ്റ്റാൾ ചെയ്ത ആപ്പുകൾക്കും സിംഗിൾ-പേജ് വെബ് ആപ്ലിക്കേഷനുകൾക്കും ഇത് തിരഞ്ഞെടുക്കുക. തരം പിന്നീട് മാറ്റാൻ കഴിയില്ല.</translation>
+    </message>
+    <message>
+        <source>Leave empty for a random identifier. A public application that is the same everywhere, such as the Exponential App, uses a fixed one (exponential-app): 3 to 64 letters, digits, dots, hyphens or underscores.</source>
+        <translation>ക്രമരഹിതമായ ഐഡന്റിഫയറിനായി ശൂന്യമായി വിടുക. എല്ലായിടത്തും ഒരുപോലെയുള്ള ഒരു പൊതു ആപ്ലിക്കേഷൻ, ഉദാഹരണത്തിന് Exponential App, ഒരു സ്ഥിര ഐഡന്റിഫയർ ഉപയോഗിക്കുന്നു (exponential-app): 3 മുതൽ 64 വരെ അക്ഷരങ്ങൾ, അക്കങ്ങൾ, ഡോട്ടുകൾ, ഹൈഫനുകൾ അല്ലെങ്കിൽ അണ്ടർസ്കോറുകൾ.</translation>
+    </message>
+    <message>
+        <source>Redirect URIs</source>
+        <translation>റീഡയറക്ട് URI-കൾ</translation>
+    </message>
+    <message>
+        <source>One address per line. Authorization codes and tokens are only ever sent to one of these addresses, compared exactly; an http address on 127.0.0.1 or [::1] matches with any port (desktop applications). A public client may use https, a loopback address or a scheme in reverse domain order, such as com.example.app:/oauth/callback.</source>
+        <translation>ഓരോ വരിയിലും ഒരു വിലാസം. അംഗീകാര കോഡുകളും ടോക്കണുകളും ഈ വിലാസങ്ങളിൽ ഒന്നിലേക്ക് മാത്രമേ അയയ്ക്കൂ, കൃത്യമായി താരതമ്യം ചെയ്യുന്നു; 127.0.0.1 അല്ലെങ്കിൽ [::1] ലെ http വിലാസം ഏത് പോർട്ടുമായും പൊരുത്തപ്പെടും (ഡെസ്ക്ടോപ്പ് ആപ്ലിക്കേഷനുകൾ). പൊതു ക്ലയന്റിന് https, ഒരു ലൂപ്ബാക്ക് വിലാസം അല്ലെങ്കിൽ വിപരീത ഡൊമെയ്ൻ ക്രമത്തിലുള്ള സ്കീം ഉപയോഗിക്കാം, ഉദാഹരണത്തിന് com.example.app:/oauth/callback.</translation>
+    </message>
+    <message>
+        <source>None: a public client (PKCE with S256)</source>
+        <translation>ഒന്നുമില്ല: പൊതു ക്ലയന്റ് (S256 ഉള്ള PKCE)</translation>
+    </message>
+    <message>
+        <source>Name the application, choose its type and give the addresses it receives users back at after they authorized it. Its client identifier and, for a confidential client, its secret are made when you store it, and shown on its page.</source>
+        <translation>ആപ്ലിക്കേഷന് പേര് നൽകുക, അതിന്റെ തരം തിരഞ്ഞെടുക്കുക, ഉപയോക്താക്കൾ അംഗീകരിച്ച ശേഷം അത് അവരെ തിരികെ അയയ്ക്കുന്ന വിലാസങ്ങൾ നൽകുക. അതിന്റെ ക്ലയന്റ് ഐഡന്റിഫയറും, രഹസ്യാത്മക ക്ലയന്റിന് അതിന്റെ രഹസ്യവും സംരക്ഷിക്കുമ്പോൾ സൃഷ്ടിക്കപ്പെടുകയും അതിന്റെ പേജിൽ കാണിക്കുകയും ചെയ്യും.</translation>
     </message>
 </context>
 <context>

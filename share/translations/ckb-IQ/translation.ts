@@ -55186,6 +55186,14 @@ your account.</source>
         <source>The application %application_name% has requested access to this website on your behalf.</source>
         <translation>بەرنامەی %application_name% بە ناوی ئێوە داوای دەستگەیشتنی بۆ ئەم ماڵپەڕە کردووە.</translation>
     </message>
+    <message>
+        <source>After you authorize it, you are sent back to %target.</source>
+        <translation>دوای ئەوەی مۆڵەتی پێدەدەیت، دەگەڕێنرێیتەوە بۆ %target.</translation>
+    </message>
+    <message>
+        <source>an app on this device</source>
+        <translation>ئەپێک لەسەر ئەم ئامێرە</translation>
+    </message>
 </context>
 <context>
     <name>extension/oauth/authorize</name>
@@ -62152,6 +62160,42 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>The endpoint URI must be an absolute address, such as https://app.example.com/callback.</source>
         <translation>URI ی کۆتایی دەبێت ناونیشانێکی ڕەها بێت، وەک https://app.example.com/callback.</translation>
+    </message>
+    <message>
+        <source>Client type</source>
+        <translation>جۆری کڕیار</translation>
+    </message>
+    <message>
+        <source>Confidential: a server application that keeps a client secret</source>
+        <translation>نهێنی: ئەپێکی ڕاژەکار کە نهێنی کڕیار هەڵدەگرێت</translation>
+    </message>
+    <message>
+        <source>Public: a mobile, desktop or browser application without a secret</source>
+        <translation>گشتی: ئەپێکی مۆبایل، ڕوومێز یان وێبگەڕ بێ نهێنی</translation>
+    </message>
+    <message>
+        <source>A public client has no secret and must sign users in with PKCE (S256). Choose it for apps installed on devices and for single-page web applications. The type cannot be changed later.</source>
+        <translation>کڕیاری گشتی نهێنی نییە و دەبێت بەکارهێنەران بە PKCE (S256) بچوێنێتە ژوورەوە. بۆ ئەپە دامەزراوەکان لەسەر ئامێرەکان و بۆ ئەپی وێبی تاکەپەڕە هەڵیبژێرە. جۆرەکە دواتر ناگۆڕدرێت.</translation>
+    </message>
+    <message>
+        <source>Leave empty for a random identifier. A public application that is the same everywhere, such as the Exponential App, uses a fixed one (exponential-app): 3 to 64 letters, digits, dots, hyphens or underscores.</source>
+        <translation>بەتاڵی بهێڵەوە بۆ ناسێنەرێکی هەڕەمەکی. ئەپێکی گشتی کە لە هەموو شوێنێک وەک یەکە، وەک Exponential App، ناسێنەرێکی جێگیر بەکاردەهێنێت (exponential-app): 3 بۆ 64 پیت، ژمارە، خاڵ، هێڵی پەیوەندی یان ژێرهێڵ.</translation>
+    </message>
+    <message>
+        <source>Redirect URIs</source>
+        <translation>URIکانی ئاڕاستەکردنەوە</translation>
+    </message>
+    <message>
+        <source>One address per line. Authorization codes and tokens are only ever sent to one of these addresses, compared exactly; an http address on 127.0.0.1 or [::1] matches with any port (desktop applications). A public client may use https, a loopback address or a scheme in reverse domain order, such as com.example.app:/oauth/callback.</source>
+        <translation>یەک ناونیشان لە هەر دێڕێکدا. کۆدەکانی ڕێپێدان و تۆکنەکان تەنها بۆ یەکێک لەم ناونیشانانە دەنێردرێن، بە وردی بەراورد دەکرێن؛ ناونیشانێکی http لەسەر 127.0.0.1 یان [::1] لەگەڵ هەر پۆرتێک دەگونجێت (ئەپەکانی ڕوومێز). کڕیاری گشتی دەتوانێت https، ناونیشانی loopback یان شێوازێک بە ڕیزبەندی پێچەوانەی دۆمەین بەکاربهێنێت، وەک com.example.app:/oauth/callback.</translation>
+    </message>
+    <message>
+        <source>None: a public client (PKCE with S256)</source>
+        <translation>هیچ: کڕیاری گشتی (PKCE لەگەڵ S256)</translation>
+    </message>
+    <message>
+        <source>Name the application, choose its type and give the addresses it receives users back at after they authorized it. Its client identifier and, for a confidential client, its secret are made when you store it, and shown on its page.</source>
+        <translation>ناوێک لە ئەپەکە بنێ، جۆرەکەی هەڵبژێرە و ئەو ناونیشانانە بدە کە بەکارهێنەران دوای ڕێپێدانیان دەگەڕێنێتەوە بۆیان. ناسێنەری کڕیارەکەی و، بۆ کڕیاری نهێنی، نهێنییەکەی کاتێک پاشەکەوتی دەکەیت دروست دەکرێن و لە پەڕەکەیدا پیشان دەدرێن.</translation>
     </message>
 </context>
 <context>

@@ -55186,6 +55186,14 @@ your account.</source>
         <source>The application %application_name% has requested access to this website on your behalf.</source>
         <translation>แอปพลิเคชัน %application_name% ได้ขอสิทธิ์เข้าถึงเว็บไซต์นี้ในนามของคุณ.</translation>
     </message>
+    <message>
+        <source>After you authorize it, you are sent back to %target.</source>
+        <translation>หลังจากคุณอนุญาตแล้ว ระบบจะส่งคุณกลับไปที่ %target</translation>
+    </message>
+    <message>
+        <source>an app on this device</source>
+        <translation>แอปบนอุปกรณ์นี้</translation>
+    </message>
 </context>
 <context>
     <name>extension/oauth/authorize</name>
@@ -62152,6 +62160,42 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>The endpoint URI must be an absolute address, such as https://app.example.com/callback.</source>
         <translation>URI ปลายทางต้องเป็นที่อยู่แบบสมบูรณ์ เช่น https://app.example.com/callback.</translation>
+    </message>
+    <message>
+        <source>Client type</source>
+        <translation>ประเภทไคลเอนต์</translation>
+    </message>
+    <message>
+        <source>Confidential: a server application that keeps a client secret</source>
+        <translation>ลับ: แอปพลิเคชันเซิร์ฟเวอร์ที่เก็บรหัสลับไคลเอนต์</translation>
+    </message>
+    <message>
+        <source>Public: a mobile, desktop or browser application without a secret</source>
+        <translation>สาธารณะ: แอปพลิเคชันมือถือ เดสก์ท็อป หรือเบราว์เซอร์ที่ไม่มีรหัสลับ</translation>
+    </message>
+    <message>
+        <source>A public client has no secret and must sign users in with PKCE (S256). Choose it for apps installed on devices and for single-page web applications. The type cannot be changed later.</source>
+        <translation>ไคลเอนต์สาธารณะไม่มีรหัสลับและต้องให้ผู้ใช้ลงชื่อเข้าใช้ด้วย PKCE (S256) เลือกประเภทนี้สำหรับแอปที่ติดตั้งบนอุปกรณ์และเว็บแอปพลิเคชันหน้าเดียว ไม่สามารถเปลี่ยนประเภทในภายหลังได้</translation>
+    </message>
+    <message>
+        <source>Leave empty for a random identifier. A public application that is the same everywhere, such as the Exponential App, uses a fixed one (exponential-app): 3 to 64 letters, digits, dots, hyphens or underscores.</source>
+        <translation>เว้นว่างไว้เพื่อใช้ตัวระบุแบบสุ่ม แอปพลิเคชันสาธารณะที่เหมือนกันทุกที่ เช่น Exponential App จะใช้ตัวระบุคงที่ (exponential-app): ตัวอักษร ตัวเลข จุด ยัติภังค์ หรือขีดล่าง 3 ถึง 64 ตัว</translation>
+    </message>
+    <message>
+        <source>Redirect URIs</source>
+        <translation>URI การเปลี่ยนเส้นทาง</translation>
+    </message>
+    <message>
+        <source>One address per line. Authorization codes and tokens are only ever sent to one of these addresses, compared exactly; an http address on 127.0.0.1 or [::1] matches with any port (desktop applications). A public client may use https, a loopback address or a scheme in reverse domain order, such as com.example.app:/oauth/callback.</source>
+        <translation>หนึ่งที่อยู่ต่อบรรทัด รหัสการอนุญาตและโทเค็นจะถูกส่งไปยังที่อยู่ใดที่อยู่หนึ่งเหล่านี้เท่านั้น โดยเปรียบเทียบแบบตรงทุกตัว ที่อยู่ http บน 127.0.0.1 หรือ [::1] ตรงกับพอร์ตใดก็ได้ (แอปพลิเคชันเดสก์ท็อป) ไคลเอนต์สาธารณะใช้ https ที่อยู่ลูปแบ็ก หรือสคีมในลำดับโดเมนย้อนกลับได้ เช่น com.example.app:/oauth/callback</translation>
+    </message>
+    <message>
+        <source>None: a public client (PKCE with S256)</source>
+        <translation>ไม่มี: ไคลเอนต์สาธารณะ (PKCE กับ S256)</translation>
+    </message>
+    <message>
+        <source>Name the application, choose its type and give the addresses it receives users back at after they authorized it. Its client identifier and, for a confidential client, its secret are made when you store it, and shown on its page.</source>
+        <translation>ตั้งชื่อแอปพลิเคชัน เลือกประเภท และระบุที่อยู่ที่แอปพลิเคชันส่งผู้ใช้กลับไปหลังจากที่ผู้ใช้อนุญาตแล้ว ตัวระบุไคลเอนต์และรหัสลับ (สำหรับไคลเอนต์แบบลับ) จะถูกสร้างเมื่อคุณบันทึก และแสดงในหน้าของแอปพลิเคชัน</translation>
     </message>
 </context>
 <context>

@@ -55165,6 +55165,14 @@ your account.</source>
         <source>The application %application_name% has requested access to this website on your behalf.</source>
         <translation>অ্যাপ্লিকেশন %application_name% আপনার পক্ষে এই ওয়েবসাইটে অ্যাক্সেসের অনুরোধ করেছে।</translation>
     </message>
+    <message>
+        <source>After you authorize it, you are sent back to %target.</source>
+        <translation>এটি অনুমোদন করার পরে আপনাকে %target-এ ফেরত পাঠানো হবে।</translation>
+    </message>
+    <message>
+        <source>an app on this device</source>
+        <translation>এই ডিভাইসের একটি অ্যাপ</translation>
+    </message>
 </context>
 <context>
     <name>extension/oauth/authorize</name>
@@ -62131,6 +62139,42 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>The endpoint URI must be an absolute address, such as https://app.example.com/callback.</source>
         <translation>এন্ডপয়েন্ট URI অবশ্যই একটি পূর্ণ ঠিকানা হতে হবে, যেমন https://app.example.com/callback।</translation>
+    </message>
+    <message>
+        <source>Client type</source>
+        <translation>ক্লায়েন্টের ধরন</translation>
+    </message>
+    <message>
+        <source>Confidential: a server application that keeps a client secret</source>
+        <translation>গোপনীয়: একটি সার্ভার অ্যাপ্লিকেশন যা ক্লায়েন্ট সিক্রেট রাখে</translation>
+    </message>
+    <message>
+        <source>Public: a mobile, desktop or browser application without a secret</source>
+        <translation>পাবলিক: সিক্রেট ছাড়া একটি মোবাইল, ডেস্কটপ বা ব্রাউজার অ্যাপ্লিকেশন</translation>
+    </message>
+    <message>
+        <source>A public client has no secret and must sign users in with PKCE (S256). Choose it for apps installed on devices and for single-page web applications. The type cannot be changed later.</source>
+        <translation>পাবলিক ক্লায়েন্টের কোনো সিক্রেট নেই এবং ব্যবহারকারীদের PKCE (S256) দিয়ে সাইন ইন করাতে হয়। ডিভাইসে ইনস্টল করা অ্যাপ এবং একক-পৃষ্ঠার ওয়েব অ্যাপ্লিকেশনের জন্য এটি বেছে নিন। ধরন পরে পরিবর্তন করা যায় না।</translation>
+    </message>
+    <message>
+        <source>Leave empty for a random identifier. A public application that is the same everywhere, such as the Exponential App, uses a fixed one (exponential-app): 3 to 64 letters, digits, dots, hyphens or underscores.</source>
+        <translation>এলোমেলো শনাক্তকারীর জন্য খালি রাখুন। সব জায়গায় একই রকম একটি পাবলিক অ্যাপ্লিকেশন, যেমন Exponential App, একটি নির্দিষ্ট শনাক্তকারী ব্যবহার করে (exponential-app): ৩ থেকে ৬৪টি অক্ষর, অঙ্ক, বিন্দু, হাইফেন বা আন্ডারস্কোর।</translation>
+    </message>
+    <message>
+        <source>Redirect URIs</source>
+        <translation>রিডাইরেক্ট URI</translation>
+    </message>
+    <message>
+        <source>One address per line. Authorization codes and tokens are only ever sent to one of these addresses, compared exactly; an http address on 127.0.0.1 or [::1] matches with any port (desktop applications). A public client may use https, a loopback address or a scheme in reverse domain order, such as com.example.app:/oauth/callback.</source>
+        <translation>প্রতি লাইনে একটি ঠিকানা। অনুমোদন কোড ও টোকেন কেবল এই ঠিকানাগুলোর একটিতেই পাঠানো হয়, হুবহু তুলনা করে; 127.0.0.1 বা [::1]-এ একটি http ঠিকানা যেকোনো পোর্টের সাথে মেলে (ডেস্কটপ অ্যাপ্লিকেশন)। পাবলিক ক্লায়েন্ট https, একটি লুপব্যাক ঠিকানা বা উল্টো ডোমেন ক্রমে একটি স্কিম ব্যবহার করতে পারে, যেমন com.example.app:/oauth/callback।</translation>
+    </message>
+    <message>
+        <source>None: a public client (PKCE with S256)</source>
+        <translation>কোনোটিই নয়: পাবলিক ক্লায়েন্ট (S256 সহ PKCE)</translation>
+    </message>
+    <message>
+        <source>Name the application, choose its type and give the addresses it receives users back at after they authorized it. Its client identifier and, for a confidential client, its secret are made when you store it, and shown on its page.</source>
+        <translation>অ্যাপ্লিকেশনটির নাম দিন, এর ধরন বেছে নিন এবং সেই ঠিকানাগুলো দিন যেখানে ব্যবহারকারীরা অনুমোদন দেওয়ার পরে এটি তাদের ফেরত পাঠায়। এর ক্লায়েন্ট শনাক্তকারী এবং, গোপনীয় ক্লায়েন্টের ক্ষেত্রে, এর সিক্রেট সংরক্ষণের সময় তৈরি হয় এবং এর পৃষ্ঠায় দেখানো হয়।</translation>
     </message>
 </context>
 <context>

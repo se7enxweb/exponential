@@ -55186,6 +55186,14 @@ your account.</source>
         <source>The application %application_name% has requested access to this website on your behalf.</source>
         <translation>अनुप्रयोग %application_name% हाणे तुमच्या वतीन ह्या वेबसाइटाचेर प्रवेशाची विनंती केल्या.</translation>
     </message>
+    <message>
+        <source>After you authorize it, you are sent back to %target.</source>
+        <translation>तें अधिकृत केल्या उपरांत तुमकां %target चेर परत धाडटले.</translation>
+    </message>
+    <message>
+        <source>an app on this device</source>
+        <translation>ह्या उपकरणाचेर एक अॅप</translation>
+    </message>
 </context>
 <context>
     <name>extension/oauth/authorize</name>
@@ -62152,6 +62160,42 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>The endpoint URI must be an absolute address, such as https://app.example.com/callback.</source>
         <translation>एंडपॉइंट URI एक पुराय पत्तो आसपाक जाय, दाखला https://app.example.com/callback.</translation>
+    </message>
+    <message>
+        <source>Client type</source>
+        <translation>क्लायंट प्रकार</translation>
+    </message>
+    <message>
+        <source>Confidential: a server application that keeps a client secret</source>
+        <translation>गुपीत: क्लायंट सीक्रेट दवरपी एक सर्वर अॅप्लिकेशन</translation>
+    </message>
+    <message>
+        <source>Public: a mobile, desktop or browser application without a secret</source>
+        <translation>सार्वजनिक: सीक्रेट नासपी मोबायल, डेस्कटॉप वा ब्राउझर अॅप्लिकेशन</translation>
+    </message>
+    <message>
+        <source>A public client has no secret and must sign users in with PKCE (S256). Choose it for apps installed on devices and for single-page web applications. The type cannot be changed later.</source>
+        <translation>सार्वजनिक क्लायंटाकडेन सीक्रेट ना आनी ताणें वापरप्यांक PKCE (S256) वांगडा सायन इन करपाक जाय. उपकरणांचेर इन्स्टॉल केल्ल्या अॅप्सांखातीर आनी एक पानाच्या वेब अॅप्लिकेशनांखातीर तो वेंचात. प्रकार उपरांत बदलूंक जायना.</translation>
+    </message>
+    <message>
+        <source>Leave empty for a random identifier. A public application that is the same everywhere, such as the Exponential App, uses a fixed one (exponential-app): 3 to 64 letters, digits, dots, hyphens or underscores.</source>
+        <translation>यादृच्छिक अभिज्ञापकाखातीर रिकामें दवरात. सगळ्याक एकूच आशिल्लें सार्वजनिक अॅप्लिकेशन, जशें Exponential App, एक थीर अभिज्ञापक वापरता (exponential-app): 3 ते 64 अक्षरां, आंकडे, बिंदू, हायफन वा अंडरस्कोर.</translation>
+    </message>
+    <message>
+        <source>Redirect URIs</source>
+        <translation>रीडायरेक्ट URI</translation>
+    </message>
+    <message>
+        <source>One address per line. Authorization codes and tokens are only ever sent to one of these addresses, compared exactly; an http address on 127.0.0.1 or [::1] matches with any port (desktop applications). A public client may use https, a loopback address or a scheme in reverse domain order, such as com.example.app:/oauth/callback.</source>
+        <translation>दर ओळींत एक पत्तो. अधिकृतताय कोड आनी टोकन फकत ह्या पत्त्यां मदल्या एका पत्त्याचेरूच धाडटात, जांची नेमकी तुळा जाता; 127.0.0.1 वा [::1] चेर http पत्तो खंयच्याय पोर्टा कडेन जुळटा (डेस्कटॉप अॅप्लिकेशनां). सार्वजनिक क्लायंट https, लूपबॅक पत्तो वा उलट्या डोमेन क्रमांतली स्कीम वापरूंक शकता, जशें com.example.app:/oauth/callback.</translation>
+    </message>
+    <message>
+        <source>None: a public client (PKCE with S256)</source>
+        <translation>कांयच ना: सार्वजनिक क्लायंट (S256 वांगडा PKCE)</translation>
+    </message>
+    <message>
+        <source>Name the application, choose its type and give the addresses it receives users back at after they authorized it. Its client identifier and, for a confidential client, its secret are made when you store it, and shown on its page.</source>
+        <translation>अॅप्लिकेशनाक नांव दियात, ताचो प्रकार वेंचात आनी वापरप्यांनी अधिकृत केल्या उपरांत तें तांकां परत धाडटा ते पत्ते दियात. ताचो क्लायंट अभिज्ञापक आनी, गुपीत क्लायंटाखातीर, ताचें सीक्रेट सांबाळटना तयार जातात आनी ताच्या पानार दाखयतात.</translation>
     </message>
 </context>
 <context>

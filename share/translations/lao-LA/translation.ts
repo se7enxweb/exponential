@@ -55186,6 +55186,14 @@ your account.</source>
         <source>The application %application_name% has requested access to this website on your behalf.</source>
         <translation>ແອັບພລິເຄຊັນ %application_name% ໄດ້ຮ້ອງຂໍການເຂົ້າເຖິງເວັບໄຊນີ້ແທນທ່ານ.</translation>
     </message>
+    <message>
+        <source>After you authorize it, you are sent back to %target.</source>
+        <translation>ຫຼັງຈາກທີ່ທ່ານອະນຸຍາດແລ້ວ, ທ່ານຈະຖືກສົ່ງກັບໄປຫາ %target.</translation>
+    </message>
+    <message>
+        <source>an app on this device</source>
+        <translation>ແອັບໃນອຸປະກອນນີ້</translation>
+    </message>
 </context>
 <context>
     <name>extension/oauth/authorize</name>
@@ -62152,6 +62160,42 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>The endpoint URI must be an absolute address, such as https://app.example.com/callback.</source>
         <translation>URI ປາຍທາງຕ້ອງເປັນທີ່ຢູ່ແບບສົມບູນ ເຊັ່ນ https://app.example.com/callback.</translation>
+    </message>
+    <message>
+        <source>Client type</source>
+        <translation>ປະເພດລູກຂ່າຍ</translation>
+    </message>
+    <message>
+        <source>Confidential: a server application that keeps a client secret</source>
+        <translation>ລັບ: ແອັບພລິເຄຊັນເຊີບເວີທີ່ເກັບລະຫັດລັບລູກຂ່າຍ</translation>
+    </message>
+    <message>
+        <source>Public: a mobile, desktop or browser application without a secret</source>
+        <translation>ສາທາລະນະ: ແອັບພລິເຄຊັນມືຖື, ເດັສທັອບ ຫຼື ບຣາວເຊີທີ່ບໍ່ມີລະຫັດລັບ</translation>
+    </message>
+    <message>
+        <source>A public client has no secret and must sign users in with PKCE (S256). Choose it for apps installed on devices and for single-page web applications. The type cannot be changed later.</source>
+        <translation>ລູກຂ່າຍສາທາລະນະບໍ່ມີລະຫັດລັບ ແລະ ຕ້ອງໃຫ້ຜູ້ໃຊ້ເຂົ້າສູ່ລະບົບດ້ວຍ PKCE (S256). ເລືອກປະເພດນີ້ສຳລັບແອັບທີ່ຕິດຕັ້ງໃນອຸປະກອນ ແລະ ແອັບພລິເຄຊັນເວັບໜ້າດຽວ. ບໍ່ສາມາດປ່ຽນປະເພດໄດ້ພາຍຫຼັງ.</translation>
+    </message>
+    <message>
+        <source>Leave empty for a random identifier. A public application that is the same everywhere, such as the Exponential App, uses a fixed one (exponential-app): 3 to 64 letters, digits, dots, hyphens or underscores.</source>
+        <translation>ປະໄວ້ຫວ່າງເພື່ອໃຊ້ຕົວລະບຸແບບສຸ່ມ. ແອັບພລິເຄຊັນສາທາລະນະທີ່ຄືກັນທຸກບ່ອນ ເຊັ່ນ Exponential App ຈະໃຊ້ຕົວລະບຸຄົງທີ່ (exponential-app): ຕົວອັກສອນ, ຕົວເລກ, ຈຸດ, ຂີດຕໍ່ ຫຼື ຂີດກ້ອງ 3 ຫາ 64 ຕົວ.</translation>
+    </message>
+    <message>
+        <source>Redirect URIs</source>
+        <translation>URI ປ່ຽນເສັ້ນທາງ</translation>
+    </message>
+    <message>
+        <source>One address per line. Authorization codes and tokens are only ever sent to one of these addresses, compared exactly; an http address on 127.0.0.1 or [::1] matches with any port (desktop applications). A public client may use https, a loopback address or a scheme in reverse domain order, such as com.example.app:/oauth/callback.</source>
+        <translation>ໜຶ່ງທີ່ຢູ່ຕໍ່ແຖວ. ລະຫັດອະນຸຍາດ ແລະ ໂທເຄັນຈະຖືກສົ່ງໄປຫາທີ່ຢູ່ໃດໜຶ່ງເຫຼົ່ານີ້ເທົ່ານັ້ນ, ໂດຍປຽບທຽບແບບກົງກັນທຸກຕົວ; ທີ່ຢູ່ http ເທິງ 127.0.0.1 ຫຼື [::1] ກົງກັບພອດໃດກໍໄດ້ (ແອັບພລິເຄຊັນເດັສທັອບ). ລູກຂ່າຍສາທາລະນະສາມາດໃຊ້ https, ທີ່ຢູ່ loopback ຫຼື ສະກີມຕາມລຳດັບໂດເມນປີ້ນກັບ ເຊັ່ນ com.example.app:/oauth/callback.</translation>
+    </message>
+    <message>
+        <source>None: a public client (PKCE with S256)</source>
+        <translation>ບໍ່ມີ: ລູກຂ່າຍສາທາລະນະ (PKCE ກັບ S256)</translation>
+    </message>
+    <message>
+        <source>Name the application, choose its type and give the addresses it receives users back at after they authorized it. Its client identifier and, for a confidential client, its secret are made when you store it, and shown on its page.</source>
+        <translation>ຕັ້ງຊື່ແອັບພລິເຄຊັນ, ເລືອກປະເພດ ແລະ ລະບຸທີ່ຢູ່ທີ່ມັນສົ່ງຜູ້ໃຊ້ກັບຄືນຫຼັງຈາກທີ່ພວກເຂົາອະນຸຍາດແລ້ວ. ຕົວລະບຸລູກຂ່າຍ ແລະ, ສຳລັບລູກຂ່າຍລັບ, ລະຫັດລັບຂອງມັນຈະຖືກສ້າງເມື່ອທ່ານບັນທຶກ ແລະ ສະແດງຢູ່ໃນໜ້າຂອງມັນ.</translation>
     </message>
 </context>
 <context>

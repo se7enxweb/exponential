@@ -55165,6 +55165,14 @@ bişopînin.</translation>
         <source>The application %application_name% has requested access to this website on your behalf.</source>
         <translation>Sepana %application_name% li ser navê we daxwaza gihîştina vê malperê kiriye.</translation>
     </message>
+    <message>
+        <source>After you authorize it, you are sent back to %target.</source>
+        <translation>Piştî ku hûn destûrê bidin wê, hûn ê vegerin %target.</translation>
+    </message>
+    <message>
+        <source>an app on this device</source>
+        <translation>sepanek li ser vê cîhazê</translation>
+    </message>
 </context>
 <context>
     <name>extension/oauth/authorize</name>
@@ -62131,6 +62139,42 @@ Divê hûn çîna girêkê bi fonksiyona guhertina çînê (swap) biguherînin.<
     <message>
         <source>The endpoint URI must be an absolute address, such as https://app.example.com/callback.</source>
         <translation>URI ya xala dawî divê navnîşaneke mutleq be, wek https://app.example.com/callback.</translation>
+    </message>
+    <message>
+        <source>Client type</source>
+        <translation>Cureyê klîentê</translation>
+    </message>
+    <message>
+        <source>Confidential: a server application that keeps a client secret</source>
+        <translation>Nepenî: sepaneke serverê ku veşartiya klîentê diparêze</translation>
+    </message>
+    <message>
+        <source>Public: a mobile, desktop or browser application without a secret</source>
+        <translation>Giştî: sepaneke mobîl, sermaseyê an gerokê bê veşartî</translation>
+    </message>
+    <message>
+        <source>A public client has no secret and must sign users in with PKCE (S256). Choose it for apps installed on devices and for single-page web applications. The type cannot be changed later.</source>
+        <translation>Klîenteke giştî veşartiya wê nîne û divê bikarhêneran bi PKCE (S256) têxe hundir. Wê ji bo sepanên li ser cîhazan sazkirî û ji bo sepanên webê yên yek-rûpelî hilbijêre. Cure paşê nayê guhertin.</translation>
+    </message>
+    <message>
+        <source>Leave empty for a random identifier. A public application that is the same everywhere, such as the Exponential App, uses a fixed one (exponential-app): 3 to 64 letters, digits, dots, hyphens or underscores.</source>
+        <translation>Ji bo naskereke tesadufî vala bihêle. Sepaneke giştî ya ku li her derê heman e, wek Exponential App, naskereke sabît bi kar tîne (exponential-app): 3 heta 64 tîp, hejmar, xal, xêzik an binxêz.</translation>
+    </message>
+    <message>
+        <source>Redirect URIs</source>
+        <translation>URIyên beralîkirinê</translation>
+    </message>
+    <message>
+        <source>One address per line. Authorization codes and tokens are only ever sent to one of these addresses, compared exactly; an http address on 127.0.0.1 or [::1] matches with any port (desktop applications). A public client may use https, a loopback address or a scheme in reverse domain order, such as com.example.app:/oauth/callback.</source>
+        <translation>Di her rêzê de navnîşanek. Kodên destûrê û token tenê ji yek ji van navnîşanan re tên şandin, bi rastî têne berhevkirin; navnîşaneke http li ser 127.0.0.1 an [::1] bi her portê re li hev tê (sepanên sermaseyê). Klîenteke giştî dikare https, navnîşaneke loopback an şemayek bi rêza domainê ya berevajî bi kar bîne, wek com.example.app:/oauth/callback.</translation>
+    </message>
+    <message>
+        <source>None: a public client (PKCE with S256)</source>
+        <translation>Tune: klîenteke giştî (PKCE bi S256)</translation>
+    </message>
+    <message>
+        <source>Name the application, choose its type and give the addresses it receives users back at after they authorized it. Its client identifier and, for a confidential client, its secret are made when you store it, and shown on its page.</source>
+        <translation>Navekî bide sepanê, cureyê wê hilbijêre û navnîşanên ku ew bikarhêneran piştî ku destûr dan vedigerîne wan binivîse. Naskera klîentê ya wê û, ji bo klîenteke nepenî, veşartiya wê dema ku tu wê tomar dikî têne çêkirin û li ser rûpela wê têne nîşandan.</translation>
     </message>
 </context>
 <context>

@@ -55165,6 +55165,14 @@ your account.</source>
         <source>The application %application_name% has requested access to this website on your behalf.</source>
         <translation>એપ્લિકેશન %application_name% એ આપની વતી આ વેબસાઇટ પર ઍક્સેસની વિનંતી કરી છે.</translation>
     </message>
+    <message>
+        <source>After you authorize it, you are sent back to %target.</source>
+        <translation>તેને અધિકૃત કર્યા પછી, તમને %target પર પાછા મોકલવામાં આવશે.</translation>
+    </message>
+    <message>
+        <source>an app on this device</source>
+        <translation>આ ઉપકરણ પરની એક ઍપ</translation>
+    </message>
 </context>
 <context>
     <name>extension/oauth/authorize</name>
@@ -62131,6 +62139,42 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>The endpoint URI must be an absolute address, such as https://app.example.com/callback.</source>
         <translation>એન્ડપૉઇન્ટ URI સંપૂર્ણ સરનામું હોવું જોઈએ, જેમ કે https://app.example.com/callback.</translation>
+    </message>
+    <message>
+        <source>Client type</source>
+        <translation>ક્લાયન્ટ પ્રકાર</translation>
+    </message>
+    <message>
+        <source>Confidential: a server application that keeps a client secret</source>
+        <translation>ગોપનીય: એક સર્વર ઍપ્લિકેશન જે ક્લાયન્ટ સિક્રેટ રાખે છે</translation>
+    </message>
+    <message>
+        <source>Public: a mobile, desktop or browser application without a secret</source>
+        <translation>જાહેર: સિક્રેટ વિનાની મોબાઇલ, ડેસ્કટૉપ અથવા બ્રાઉઝર ઍપ્લિકેશન</translation>
+    </message>
+    <message>
+        <source>A public client has no secret and must sign users in with PKCE (S256). Choose it for apps installed on devices and for single-page web applications. The type cannot be changed later.</source>
+        <translation>જાહેર ક્લાયન્ટ પાસે કોઈ સિક્રેટ નથી અને તેણે વપરાશકર્તાઓને PKCE (S256) સાથે સાઇન ઇન કરાવવું પડે છે. ઉપકરણો પર ઇન્સ્ટોલ થયેલી ઍપ અને સિંગલ-પેજ વેબ ઍપ્લિકેશનો માટે તેને પસંદ કરો. પ્રકાર પછીથી બદલી શકાતો નથી.</translation>
+    </message>
+    <message>
+        <source>Leave empty for a random identifier. A public application that is the same everywhere, such as the Exponential App, uses a fixed one (exponential-app): 3 to 64 letters, digits, dots, hyphens or underscores.</source>
+        <translation>રેન્ડમ ઓળખકર્તા માટે ખાલી છોડો. દરેક જગ્યાએ સમાન હોય તેવી જાહેર ઍપ્લિકેશન, જેમ કે Exponential App, નિશ્ચિત ઓળખકર્તા વાપરે છે (exponential-app): 3 થી 64 અક્ષરો, અંકો, બિંદુઓ, હાઇફન અથવા અંડરસ્કોર.</translation>
+    </message>
+    <message>
+        <source>Redirect URIs</source>
+        <translation>રીડાયરેક્ટ URI</translation>
+    </message>
+    <message>
+        <source>One address per line. Authorization codes and tokens are only ever sent to one of these addresses, compared exactly; an http address on 127.0.0.1 or [::1] matches with any port (desktop applications). A public client may use https, a loopback address or a scheme in reverse domain order, such as com.example.app:/oauth/callback.</source>
+        <translation>દરેક લીટીમાં એક સરનામું. અધિકૃતતા કોડ અને ટોકન ફક્ત આ સરનામાંઓમાંથી એક પર જ મોકલાય છે, જેની ચોક્કસ સરખામણી થાય છે; 127.0.0.1 અથવા [::1] પરનું http સરનામું કોઈપણ પોર્ટ સાથે મેળ ખાય છે (ડેસ્કટૉપ ઍપ્લિકેશનો). જાહેર ક્લાયન્ટ https, લૂપબૅક સરનામું અથવા ઊલટા ડોમેન ક્રમમાં સ્કીમ વાપરી શકે છે, જેમ કે com.example.app:/oauth/callback.</translation>
+    </message>
+    <message>
+        <source>None: a public client (PKCE with S256)</source>
+        <translation>કોઈ નહીં: જાહેર ક્લાયન્ટ (S256 સાથે PKCE)</translation>
+    </message>
+    <message>
+        <source>Name the application, choose its type and give the addresses it receives users back at after they authorized it. Its client identifier and, for a confidential client, its secret are made when you store it, and shown on its page.</source>
+        <translation>ઍપ્લિકેશનને નામ આપો, તેનો પ્રકાર પસંદ કરો અને તે સરનામાં આપો જ્યાં તે વપરાશકર્તાઓએ અધિકૃત કર્યા પછી તેમને પાછા મોકલે છે. તેનો ક્લાયન્ટ ઓળખકર્તા અને, ગોપનીય ક્લાયન્ટ માટે, તેનું સિક્રેટ સાચવતી વખતે બને છે અને તેના પેજ પર બતાવાય છે.</translation>
     </message>
 </context>
 <context>

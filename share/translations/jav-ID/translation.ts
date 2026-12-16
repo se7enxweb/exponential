@@ -55186,6 +55186,14 @@ akun panjenengan.</translation>
         <source>The application %application_name% has requested access to this website on your behalf.</source>
         <translation>Aplikasi %application_name% wis njaluk akses menyang situs web iki atas jenengmu panjenengan.</translation>
     </message>
+    <message>
+        <source>After you authorize it, you are sent back to %target.</source>
+        <translation>Sawise sampeyan ngotorisasi, sampeyan bakal dibalekake menyang %target.</translation>
+    </message>
+    <message>
+        <source>an app on this device</source>
+        <translation>aplikasi ing piranti iki</translation>
+    </message>
 </context>
 <context>
     <name>extension/oauth/authorize</name>
@@ -62160,6 +62168,42 @@ Panjenengan kudu ngowahi kelas simpul kasebut nganggo fungsi tukar.</translation
     <message>
         <source>The endpoint URI must be an absolute address, such as https://app.example.com/callback.</source>
         <translation>URI titik pungkasan kudu alamat absolut, kayata https://app.example.com/callback.</translation>
+    </message>
+    <message>
+        <source>Client type</source>
+        <translation>Jinis klien</translation>
+    </message>
+    <message>
+        <source>Confidential: a server application that keeps a client secret</source>
+        <translation>Rahasia: aplikasi server sing nyimpen rahasia klien</translation>
+    </message>
+    <message>
+        <source>Public: a mobile, desktop or browser application without a secret</source>
+        <translation>Umum: aplikasi seluler, desktop, utawa panjlajah tanpa rahasia</translation>
+    </message>
+    <message>
+        <source>A public client has no secret and must sign users in with PKCE (S256). Choose it for apps installed on devices and for single-page web applications. The type cannot be changed later.</source>
+        <translation>Klien umum ora duwe rahasia lan kudu mlebokake pangguna nganggo PKCE (S256). Pilih iki kanggo aplikasi sing dipasang ing piranti lan kanggo aplikasi web sakaca. Jinis ora bisa diganti mengko.</translation>
+    </message>
+    <message>
+        <source>Leave empty for a random identifier. A public application that is the same everywhere, such as the Exponential App, uses a fixed one (exponential-app): 3 to 64 letters, digits, dots, hyphens or underscores.</source>
+        <translation>Kosongna kanggo pengenal acak. Aplikasi umum sing padha ing ngendi wae, kayata Exponential App, nganggo pengenal tetep (exponential-app): 3 nganti 64 aksara, angka, titik, tandha sambung, utawa garis ngisor.</translation>
+    </message>
+    <message>
+        <source>Redirect URIs</source>
+        <translation>URI pangalihan</translation>
+    </message>
+    <message>
+        <source>One address per line. Authorization codes and tokens are only ever sent to one of these addresses, compared exactly; an http address on 127.0.0.1 or [::1] matches with any port (desktop applications). A public client may use https, a loopback address or a scheme in reverse domain order, such as com.example.app:/oauth/callback.</source>
+        <translation>Siji alamat saben baris. Kode otorisasi lan token mung dikirim menyang salah siji alamat iki, dibandhingake persis; alamat http ing 127.0.0.1 utawa [::1] cocog karo port apa wae (aplikasi desktop). Klien umum oleh nganggo https, alamat loopback, utawa skema ing urutan domain kewalik, kayata com.example.app:/oauth/callback.</translation>
+    </message>
+    <message>
+        <source>None: a public client (PKCE with S256)</source>
+        <translation>Ora ana: klien umum (PKCE karo S256)</translation>
+    </message>
+    <message>
+        <source>Name the application, choose its type and give the addresses it receives users back at after they authorized it. Its client identifier and, for a confidential client, its secret are made when you store it, and shown on its page.</source>
+        <translation>Wenehi jeneng aplikasi, pilih jinise, lan wenehake alamat sing dienggo mbalekake pangguna sawise padha ngotorisasi. Pengenal klien lan, kanggo klien rahasia, rahasiane digawe nalika sampeyan nyimpen, lan ditampilake ing kacane.</translation>
     </message>
 </context>
 <context>

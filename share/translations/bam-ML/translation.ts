@@ -55186,6 +55186,14 @@ konti da bila baara la.</translation>
         <source>The application %application_name% has requested access to this website on your behalf.</source>
         <translation>Porogaramu %application_name% ye nin wɛbu siti sɔrɔli delili kɛ i tɔgɔ la.</translation>
     </message>
+    <message>
+        <source>After you authorize it, you are sent back to %target.</source>
+        <translation>I k&apos;a sɔn tuma min na, i bɛ segin %target ma.</translation>
+    </message>
+    <message>
+        <source>an app on this device</source>
+        <translation>aplikasiyɔn dɔ min bɛ nin minɛn kan</translation>
+    </message>
 </context>
 <context>
     <name>extension/oauth/authorize</name>
@@ -62152,6 +62160,42 @@ I ka kan ka nɔdi kilasi yɛlɛma ni falen baarakɛcogo ye.</translation>
     <message>
         <source>The endpoint URI must be an absolute address, such as https://app.example.com/callback.</source>
         <translation>Daminɛyɔrɔ URI ka kan ka kɛ adiresi dafalen ye, i n'a fɔ https://app.example.com/callback.</translation>
+    </message>
+    <message>
+        <source>Client type</source>
+        <translation>Sannikɛla suguya</translation>
+    </message>
+    <message>
+        <source>Confidential: a server application that keeps a client secret</source>
+        <translation>Gundo: sɛriwɛri aplikasiyɔn min bɛ sannikɛla gundo mara</translation>
+    </message>
+    <message>
+        <source>Public: a mobile, desktop or browser application without a secret</source>
+        <translation>Kɛnɛ kan: telefɔni, ɔridinatɛri walima navigatɛri aplikasiyɔn min tɛ ni gundo ye</translation>
+    </message>
+    <message>
+        <source>A public client has no secret and must sign users in with PKCE (S256). Choose it for apps installed on devices and for single-page web applications. The type cannot be changed later.</source>
+        <translation>Sannikɛla kɛnɛ kan tɛ ni gundo ye, a ka kan ka baarakɛlaw donna ni PKCE (S256) ye. A sugandi aplikasiyɔn minnu donna minɛnw kan ani ɛntɛrinɛti aplikasiyɔn minnu bɛ ni ɲɛ kelen ye. Suguya tɛ se ka yɛlɛma kɔfɛ.</translation>
+    </message>
+    <message>
+        <source>Leave empty for a random identifier. A public application that is the same everywhere, such as the Exponential App, uses a fixed one (exponential-app): 3 to 64 letters, digits, dots, hyphens or underscores.</source>
+        <translation>A to lankolon taamaserew bɛnnen kama. Aplikasiyɔn kɛnɛ kan min bɛ kelen ye yɔrɔ bɛɛ, i n&apos;a fɔ Exponential App, o bɛ taamaserew sabatilen dɔ baara (exponential-app): sɛbɛnni, nimɔrɔ, tomi, tirɛ walima duguma tirɛ 3 ka se 64 ma.</translation>
+    </message>
+    <message>
+        <source>Redirect URIs</source>
+        <translation>Ka segin URI-w</translation>
+    </message>
+    <message>
+        <source>One address per line. Authorization codes and tokens are only ever sent to one of these addresses, compared exactly; an http address on 127.0.0.1 or [::1] matches with any port (desktop applications). A public client may use https, a loopback address or a scheme in reverse domain order, such as com.example.app:/oauth/callback.</source>
+        <translation>Adɛrɛsi kelen sira kelen kelen na. Daɲɛ kodiw ni tokenw bɛ ci adɛrɛsi ninnu kelen dɔrɔn de ma, u bɛ suma ka ɲɛ; http adɛrɛsi min bɛ 127.0.0.1 walima [::1] kan, o bɛ bɛn pɔrɔ bɛɛ ma (ɔridinatɛri aplikasiyɔnw). Sannikɛla kɛnɛ kan bɛ se ka https, loopback adɛrɛsi walima domɛni cogo kɔfɛlen sɛbɛnni baara, i n&apos;a fɔ com.example.app:/oauth/callback.</translation>
+    </message>
+    <message>
+        <source>None: a public client (PKCE with S256)</source>
+        <translation>Foyi: sannikɛla kɛnɛ kan (PKCE ni S256)</translation>
+    </message>
+    <message>
+        <source>Name the application, choose its type and give the addresses it receives users back at after they authorized it. Its client identifier and, for a confidential client, its secret are made when you store it, and shown on its page.</source>
+        <translation>Tɔgɔ di aplikasiyɔn ma, a suguya sugandi ani adɛrɛsi minnu fɛ a bɛ baarakɛlaw segin u ka daɲɛ di a ma kɔfɛ, olu di. A ka sannikɛla taamaserew ani, sannikɛla gundo ta la, a gundo bɛ dilan i ka a mara tuma min na, u bɛ jira a ka ɲɛ kan.</translation>
     </message>
 </context>
 <context>

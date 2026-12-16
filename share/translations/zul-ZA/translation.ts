@@ -55165,6 +55165,14 @@ isebenze i-akhawunti yenu.</translation>
         <source>The application %application_name% has requested access to this website on your behalf.</source>
         <translation>Uhlelo lokusebenza %application_name% lucele ukufinyelela kuleli webhusayithi egameni lenu.</translation>
     </message>
+    <message>
+        <source>After you authorize it, you are sent back to %target.</source>
+        <translation>Ngemuva kokuthi uyinikeze imvume, uzobuyiselwa ku-%target.</translation>
+    </message>
+    <message>
+        <source>an app on this device</source>
+        <translation>i-app kule divayisi</translation>
+    </message>
 </context>
 <context>
     <name>extension/oauth/authorize</name>
@@ -62131,6 +62139,42 @@ Kuzodingeka nishintshe isigaba sendawo yomsuka ngokusebenzisa umsebenzi wokushin
     <message>
         <source>The endpoint URI must be an absolute address, such as https://app.example.com/callback.</source>
         <translation>I-URI yendawo yokugcina kufanele ibe yikheli eliphelele, njengo-https://app.example.com/callback.</translation>
+    </message>
+    <message>
+        <source>Client type</source>
+        <translation>Uhlobo lweklayenti</translation>
+    </message>
+    <message>
+        <source>Confidential: a server application that keeps a client secret</source>
+        <translation>Okuyimfihlo: uhlelo lokusebenza lweseva olugcina imfihlo yeklayenti</translation>
+    </message>
+    <message>
+        <source>Public: a mobile, desktop or browser application without a secret</source>
+        <translation>Eyomphakathi: uhlelo lokusebenza lweselula, ledeskithophu noma lwesiphequluli olungenayo imfihlo</translation>
+    </message>
+    <message>
+        <source>A public client has no secret and must sign users in with PKCE (S256). Choose it for apps installed on devices and for single-page web applications. The type cannot be changed later.</source>
+        <translation>Iklayenti lomphakathi alinayo imfihlo futhi kufanele lingenise abasebenzisi nge-PKCE (S256). Likhethe kuma-app afakwe kumadivayisi nakuzinhlelo zokusebenza zewebhu zekhasi elilodwa. Uhlobo alukwazi ukushintshwa kamuva.</translation>
+    </message>
+    <message>
+        <source>Leave empty for a random identifier. A public application that is the same everywhere, such as the Exponential App, uses a fixed one (exponential-app): 3 to 64 letters, digits, dots, hyphens or underscores.</source>
+        <translation>Shiya kungenalutho ukuze uthole isihlonzi esingahleliwe. Uhlelo lokusebenza lomphakathi olufanayo yonke indawo, njenge-Exponential App, lusebenzisa esingashintshi (exponential-app): izinhlamvu, izinombolo, amachashazi, izinhlamvu zokuhlanganisa noma izintambo ezingezansi ezi-3 kuya kwezingama-64.</translation>
+    </message>
+    <message>
+        <source>Redirect URIs</source>
+        <translation>Ama-URI okuqondisa kabusha</translation>
+    </message>
+    <message>
+        <source>One address per line. Authorization codes and tokens are only ever sent to one of these addresses, compared exactly; an http address on 127.0.0.1 or [::1] matches with any port (desktop applications). A public client may use https, a loopback address or a scheme in reverse domain order, such as com.example.app:/oauth/callback.</source>
+        <translation>Ikheli elilodwa ngomugqa. Amakhodi okugunyaza namathokheni athunyelwa kuphela kwelinye lala makheli, aqhathaniswe ngokunembile; ikheli le-http ku-127.0.0.1 noma ku-[::1] lifana nanoma iyiphi imbobo (izinhlelo zokusebenza zedeskithophu). Iklayenti lomphakathi lingasebenzisa i-https, ikheli le-loopback noma uhlelo ngokulandelana kwesizinda okuhlehlisiwe, njenge-com.example.app:/oauth/callback.</translation>
+    </message>
+    <message>
+        <source>None: a public client (PKCE with S256)</source>
+        <translation>Lutho: iklayenti lomphakathi (PKCE ne-S256)</translation>
+    </message>
+    <message>
+        <source>Name the application, choose its type and give the addresses it receives users back at after they authorized it. Its client identifier and, for a confidential client, its secret are made when you store it, and shown on its page.</source>
+        <translation>Qamba uhlelo lokusebenza, khetha uhlobo lwalo bese unikeza amakheli olubuyisela kuwo abasebenzisi ngemuva kokuba belugunyazile. Isihlonzi seklayenti salo futhi, kuklayenti eliyimfihlo, imfihlo yalo kwenziwa lapho uligcina, futhi kuboniswe ekhasini lalo.</translation>
     </message>
 </context>
 <context>

@@ -55186,6 +55186,14 @@ your account.</source>
         <source>The application %application_name% has requested access to this website on your behalf.</source>
         <translation>ایپلی کیشَن %application_name% چھیٚ توٚہۍ ہندِ نِیابَتہٕ یہ ویب سایِٹ تام رَسایی منگۍمژ۔</translation>
     </message>
+    <message>
+        <source>After you authorize it, you are sent back to %target.</source>
+        <translation>یہِ اِجازَت دِنہٕ پَتہٕ سوزنہٕ یِیِو توٚہۍ واپس %target پؠٹھ۔</translation>
+    </message>
+    <message>
+        <source>an app on this device</source>
+        <translation>یَتھ ڈیوایسس پؠٹھ اکھ ایپ</translation>
+    </message>
 </context>
 <context>
     <name>extension/oauth/authorize</name>
@@ -62152,6 +62160,42 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>The endpoint URI must be an absolute address, such as https://app.example.com/callback.</source>
         <translation>اَنڈ پوایِنٹ URI پَزِ آسُن اکھ مُطلَق پَتہٕ، مثلاً https://app.example.com/callback۔</translation>
+    </message>
+    <message>
+        <source>Client type</source>
+        <translation>کلایِنٹ قٕسم</translation>
+    </message>
+    <message>
+        <source>Confidential: a server application that keeps a client secret</source>
+        <translation>رازدار: اکھ سَرور ایپلیکیشَن یُس کلایِنٹ رازٕ کی تھاوان چھُ</translation>
+    </message>
+    <message>
+        <source>Public: a mobile, desktop or browser application without a secret</source>
+        <translation>عوامی: رازٕ کی ورٲے موبایِل، ڈیسک ٹاپ یا براوزَر ایپلیکیشَن</translation>
+    </message>
+    <message>
+        <source>A public client has no secret and must sign users in with PKCE (S256). Choose it for apps installed on devices and for single-page web applications. The type cannot be changed later.</source>
+        <translation>عوامی کلایِنٹس چھُنہٕ کانٛہہ رازٕ کی تہٕ تَمِس چھُ وَرتاوَن والیٚن PKCE (S256) سٟتؠ سائن اِن کرُن۔ اَتھ ژارِو ڈیوایسَن پؠٹھ اِنسٹال ایپَن تہٕ اَکہِ صفحُک ویب ایپلیکیشَنَن خٲطرٕ۔ قٕسم ہیٚکہِ نہٕ پَتہٕ بَدلاوٕنہٕ یِتھ۔</translation>
+    </message>
+    <message>
+        <source>Leave empty for a random identifier. A public application that is the same everywhere, such as the Exponential App, uses a fixed one (exponential-app): 3 to 64 letters, digits, dots, hyphens or underscores.</source>
+        <translation>بے ترتیب شَناخت خٲطرٕ تھٲوِو خٲلی۔ اکھ عوامی ایپلیکیشَن یۆس پرٛتھ جاے اَکھے ہِشہ آسہِ، یِتھہٕ کٕنۍ Exponential App، چھُ اکھ مقرر شَناخت وَرتاوان (exponential-app): 3 پؠٹھہٕ 64 حرف، ہِندسہٕ، نُقطہٕ، ہائفن یا انڈر اسکور۔</translation>
+    </message>
+    <message>
+        <source>Redirect URIs</source>
+        <translation>ری ڈائریکٹ URIs</translation>
+    </message>
+    <message>
+        <source>One address per line. Authorization codes and tokens are only ever sent to one of these addresses, compared exactly; an http address on 127.0.0.1 or [::1] matches with any port (desktop applications). A public client may use https, a loopback address or a scheme in reverse domain order, such as com.example.app:/oauth/callback.</source>
+        <translation>پرٛتھ سَطرس منٛز اکھ پَتہٕ۔ اجازتُک کوڈ تہٕ ٹوکن چھِ صِرف یِمَو پَتَو منٛزٕ اَکِس پؠٹھ سوزنہٕ یِوان، یِمن ہُند مقابلہٕ چھُ بالکل ٹھیک گژھان؛ 127.0.0.1 یا [::1] پؠٹھ http پَتہٕ چھُ کُنہِ تہِ پورٹس سٟتؠ مِلان (ڈیسک ٹاپ ایپلیکیشَن)۔ عوامی کلایِنٹ ہیٚکہِ https، لوپ بیک پَتہٕ یا اُلٹہٕ ڈومین ترتیبس منٛز اسکیم وَرتٲوِتھ، یِتھہٕ کٕنۍ com.example.app:/oauth/callback۔</translation>
+    </message>
+    <message>
+        <source>None: a public client (PKCE with S256)</source>
+        <translation>کانٛہہ نہٕ: عوامی کلایِنٹ (S256 سٟتؠ PKCE)</translation>
+    </message>
+    <message>
+        <source>Name the application, choose its type and give the addresses it receives users back at after they authorized it. Its client identifier and, for a confidential client, its secret are made when you store it, and shown on its page.</source>
+        <translation>ایپلیکیشَنس دِیِو ناو، تٔمۍ سُنٛد قٕسم ژارِو تہٕ تِم پَتہٕ دِیِو یِتھ پؠٹھ یہِ وَرتاوَن والیٚن اجازت دِنہٕ پَتہٕ واپس سوزان چھُ۔ تٔمۍ سٕنٛز کلایِنٹ شَناخت تہٕ، رازدار کلایِنٹ خٲطرٕ، تٔمۍ سُنٛد رازٕ کی چھِ محفوظ کرنہٕ وِزِ بَنان تہٕ تٔمۍ سٕندِس صفحس پؠٹھ ہاونہٕ یِوان۔</translation>
     </message>
 </context>
 <context>

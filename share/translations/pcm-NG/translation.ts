@@ -55186,6 +55186,14 @@ your account.</translation>
         <source>The application %application_name% has requested access to this website on your behalf.</source>
         <translation>Di application %application_name% don request access to dis website for your side.</translation>
     </message>
+    <message>
+        <source>After you authorize it, you are sent back to %target.</source>
+        <translation>After you don authorize am, dem go carry you go back to %target.</translation>
+    </message>
+    <message>
+        <source>an app on this device</source>
+        <translation>one app wey dey this device</translation>
+    </message>
 </context>
 <context>
     <name>extension/oauth/authorize</name>
@@ -62160,6 +62168,42 @@ You go need change di class of di node wit di swap functionality.</translation>
     <message>
         <source>The endpoint URI must be an absolute address, such as https://app.example.com/callback.</source>
         <translation>Di endpoint URI must be absolute address, like https://app.example.com/callback.</translation>
+    </message>
+    <message>
+        <source>Client type</source>
+        <translation>Client kain</translation>
+    </message>
+    <message>
+        <source>Confidential: a server application that keeps a client secret</source>
+        <translation>Secret one: server app wey dey keep client secret</translation>
+    </message>
+    <message>
+        <source>Public: a mobile, desktop or browser application without a secret</source>
+        <translation>For everybody: phone, computer or browser app wey no get secret</translation>
+    </message>
+    <message>
+        <source>A public client has no secret and must sign users in with PKCE (S256). Choose it for apps installed on devices and for single-page web applications. The type cannot be changed later.</source>
+        <translation>Client wey be for everybody no get secret and e must use PKCE (S256) take sign people enter. Choose am for app wey dem install for device and for web app wey get only one page. You no fit change the kain later.</translation>
+    </message>
+    <message>
+        <source>Leave empty for a random identifier. A public application that is the same everywhere, such as the Exponential App, uses a fixed one (exponential-app): 3 to 64 letters, digits, dots, hyphens or underscores.</source>
+        <translation>Leave am empty make e give random identifier. App for everybody wey be the same for everywhere, like the Exponential App, dey use one fixed one (exponential-app): 3 reach 64 letters, numbers, dots, hyphens or underscores.</translation>
+    </message>
+    <message>
+        <source>Redirect URIs</source>
+        <translation>URI dem for redirect</translation>
+    </message>
+    <message>
+        <source>One address per line. Authorization codes and tokens are only ever sent to one of these addresses, compared exactly; an http address on 127.0.0.1 or [::1] matches with any port (desktop applications). A public client may use https, a loopback address or a scheme in reverse domain order, such as com.example.app:/oauth/callback.</source>
+        <translation>One address for each line. Authorization codes and tokens dey go only to one of these addresses, dem dey compare am exactly; http address for 127.0.0.1 or [::1] go match with any port (computer apps). Client wey be for everybody fit use https, loopback address or scheme wey dem write domain for back order, like com.example.app:/oauth/callback.</translation>
+    </message>
+    <message>
+        <source>None: a public client (PKCE with S256)</source>
+        <translation>Nothing: client wey be for everybody (PKCE with S256)</translation>
+    </message>
+    <message>
+        <source>Name the application, choose its type and give the addresses it receives users back at after they authorized it. Its client identifier and, for a confidential client, its secret are made when you store it, and shown on its page.</source>
+        <translation>Give the application name, choose the kain wey e be and put the addresses wey e go send people back to after dem don allow am. Dem go make in client identifier and, for secret client, in secret when you save am, and dem go show dem for in page.</translation>
     </message>
 </context>
 <context>

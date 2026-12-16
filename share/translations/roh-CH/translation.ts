@@ -55186,6 +55186,14 @@ Voss conto.</translation>
         <source>The application %application_name% has requested access to this website on your behalf.</source>
         <translation>L'applicaziun %application_name% ha dumandà access a questa website en Voss num.</translation>
     </message>
+    <message>
+        <source>After you authorize it, you are sent back to %target.</source>
+        <translation>Suenter che Vus l&apos;avais autorisada, vegnis Vus tramess enavos a %target.</translation>
+    </message>
+    <message>
+        <source>an app on this device</source>
+        <translation>ina app sin quest apparat</translation>
+    </message>
 </context>
 <context>
     <name>extension/oauth/authorize</name>
@@ -62152,6 +62160,42 @@ Vus stuais midar la classa dal nod cun la funcziun da barat.</translation>
     <message>
         <source>The endpoint URI must be an absolute address, such as https://app.example.com/callback.</source>
         <translation>L'URI da l'endpoint sto esser ina adressa absoluta, sco https://app.example.com/callback.</translation>
+    </message>
+    <message>
+        <source>Client type</source>
+        <translation>Tip da client</translation>
+    </message>
+    <message>
+        <source>Confidential: a server application that keeps a client secret</source>
+        <translation>Confidenzial: ina applicaziun da server che conserva in secret dal client</translation>
+    </message>
+    <message>
+        <source>Public: a mobile, desktop or browser application without a secret</source>
+        <translation>Public: ina applicaziun mobila, da desktop u da navigatur senza secret</translation>
+    </message>
+    <message>
+        <source>A public client has no secret and must sign users in with PKCE (S256). Choose it for apps installed on devices and for single-page web applications. The type cannot be changed later.</source>
+        <translation>In client public n&apos;ha nagin secret e sto annunziar ils utilisaders cun PKCE (S256). Tscherna el per apps installadas sin apparats e per applicaziuns web d&apos;ina suletta pagina. Il tip na po betg vegnir midà pli tard.</translation>
+    </message>
+    <message>
+        <source>Leave empty for a random identifier. A public application that is the same everywhere, such as the Exponential App, uses a fixed one (exponential-app): 3 to 64 letters, digits, dots, hyphens or underscores.</source>
+        <translation>Laschar vid per in identificatur casual. Ina applicaziun publica ch&apos;è dapertut la medema, sco la Exponential App, dovra in identificatur fix (exponential-app): 3 fin 64 bustabs, cifras, puncts, stritgs u stritgs bass.</translation>
+    </message>
+    <message>
+        <source>Redirect URIs</source>
+        <translation>URIs da renviament</translation>
+    </message>
+    <message>
+        <source>One address per line. Authorization codes and tokens are only ever sent to one of these addresses, compared exactly; an http address on 127.0.0.1 or [::1] matches with any port (desktop applications). A public client may use https, a loopback address or a scheme in reverse domain order, such as com.example.app:/oauth/callback.</source>
+        <translation>Ina adressa per lingia. Codes d&apos;autorisaziun e tokens vegnan mo tramess ad ina da questas adressas, cumparegliadas exactamain; ina adressa http sin 127.0.0.1 u [::1] correspunda cun mintga port (applicaziuns da desktop). In client public dastga duvrar https, ina adressa da loopback u in schema en urden da domena invers, sco com.example.app:/oauth/callback.</translation>
+    </message>
+    <message>
+        <source>None: a public client (PKCE with S256)</source>
+        <translation>Nagina: in client public (PKCE cun S256)</translation>
+    </message>
+    <message>
+        <source>Name the application, choose its type and give the addresses it receives users back at after they authorized it. Its client identifier and, for a confidential client, its secret are made when you store it, and shown on its page.</source>
+        <translation>Dà in num a l&apos;applicaziun, tscherna ses tip e inditgescha las adressas nua ch&apos;ella renviescha ils utilisaders suenter ch&apos;els l&apos;han autorisada. Ses identificatur dal client e, per in client confidenzial, ses secret vegnan creads cura che ti la memorisas e mussads sin sia pagina.</translation>
     </message>
 </context>
 <context>

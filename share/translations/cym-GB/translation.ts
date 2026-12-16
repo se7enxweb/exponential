@@ -55186,6 +55186,14 @@ eich cyfrif.</translation>
         <source>The application %application_name% has requested access to this website on your behalf.</source>
         <translation>Mae'r cymhwysiad %application_name% wedi gofyn am fynediad i'r wefan hon ar eich rhan.</translation>
     </message>
+    <message>
+        <source>After you authorize it, you are sent back to %target.</source>
+        <translation>Ar ôl i chi ei awdurdodi, byddwch yn cael eich anfon yn ôl i %target.</translation>
+    </message>
+    <message>
+        <source>an app on this device</source>
+        <translation>ap ar y ddyfais hon</translation>
+    </message>
 </context>
 <context>
     <name>extension/oauth/authorize</name>
@@ -62152,6 +62160,42 @@ Bydd angen i chi newid dosbarth y nod gan ddefnyddio'r swyddogaeth cyfnewid.</tr
     <message>
         <source>The endpoint URI must be an absolute address, such as https://app.example.com/callback.</source>
         <translation>Rhaid i URI'r pwynt terfyn fod yn gyfeiriad absoliwt, fel https://app.example.com/callback.</translation>
+    </message>
+    <message>
+        <source>Client type</source>
+        <translation>Math o gleient</translation>
+    </message>
+    <message>
+        <source>Confidential: a server application that keeps a client secret</source>
+        <translation>Cyfrinachol: rhaglen gweinydd sy&apos;n cadw cyfrinach cleient</translation>
+    </message>
+    <message>
+        <source>Public: a mobile, desktop or browser application without a secret</source>
+        <translation>Cyhoeddus: rhaglen symudol, bwrdd gwaith neu borwr heb gyfrinach</translation>
+    </message>
+    <message>
+        <source>A public client has no secret and must sign users in with PKCE (S256). Choose it for apps installed on devices and for single-page web applications. The type cannot be changed later.</source>
+        <translation>Nid oes gan gleient cyhoeddus gyfrinach a rhaid iddo fewngofnodi defnyddwyr gyda PKCE (S256). Dewiswch ef ar gyfer apiau sydd wedi&apos;u gosod ar ddyfeisiau ac ar gyfer rhaglenni gwe un dudalen. Nid oes modd newid y math yn nes ymlaen.</translation>
+    </message>
+    <message>
+        <source>Leave empty for a random identifier. A public application that is the same everywhere, such as the Exponential App, uses a fixed one (exponential-app): 3 to 64 letters, digits, dots, hyphens or underscores.</source>
+        <translation>Gadewch yn wag am ddynodydd ar hap. Mae rhaglen gyhoeddus sydd yr un fath ym mhobman, fel yr Exponential App, yn defnyddio un sefydlog (exponential-app): 3 i 64 o lythrennau, digidau, atalnodau llawn, cysylltnodau neu danlinellau.</translation>
+    </message>
+    <message>
+        <source>Redirect URIs</source>
+        <translation>URIau ailgyfeirio</translation>
+    </message>
+    <message>
+        <source>One address per line. Authorization codes and tokens are only ever sent to one of these addresses, compared exactly; an http address on 127.0.0.1 or [::1] matches with any port (desktop applications). A public client may use https, a loopback address or a scheme in reverse domain order, such as com.example.app:/oauth/callback.</source>
+        <translation>Un cyfeiriad i bob llinell. Dim ond i un o&apos;r cyfeiriadau hyn y caiff codau awdurdodi a thocynnau eu hanfon, wedi&apos;u cymharu&apos;n union; mae cyfeiriad http ar 127.0.0.1 neu [::1] yn cyfateb gydag unrhyw borth (rhaglenni bwrdd gwaith). Gall cleient cyhoeddus ddefnyddio https, cyfeiriad loopback neu gynllun mewn trefn parth wrthdro, fel com.example.app:/oauth/callback.</translation>
+    </message>
+    <message>
+        <source>None: a public client (PKCE with S256)</source>
+        <translation>Dim: cleient cyhoeddus (PKCE gydag S256)</translation>
+    </message>
+    <message>
+        <source>Name the application, choose its type and give the addresses it receives users back at after they authorized it. Its client identifier and, for a confidential client, its secret are made when you store it, and shown on its page.</source>
+        <translation>Enwch y rhaglen, dewiswch ei math a rhowch y cyfeiriadau y mae&apos;n anfon defnyddwyr yn ôl iddynt ar ôl iddynt ei hawdurdodi. Caiff ei dynodydd cleient ac, ar gyfer cleient cyfrinachol, ei chyfrinach eu creu pan fyddwch yn ei chadw, a&apos;u dangos ar ei thudalen.</translation>
     </message>
 </context>
 <context>

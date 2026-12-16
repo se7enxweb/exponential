@@ -55186,6 +55186,14 @@ E-Mail-Adress geschéckt. Follegt den Instruktiounen an där E-Mail, fir
         <source>The application %application_name% has requested access to this website on your behalf.</source>
         <translation>D'Applikatioun %application_name% huet a Ärem Numm Zougang zu dëser Websäit ugefrot.</translation>
     </message>
+    <message>
+        <source>After you authorize it, you are sent back to %target.</source>
+        <translation>Nodeems Dir se autoriséiert hutt, gitt Dir op %target zréckgeschéckt.</translation>
+    </message>
+    <message>
+        <source>an app on this device</source>
+        <translation>eng App op dësem Apparat</translation>
+    </message>
 </context>
 <context>
     <name>extension/oauth/authorize</name>
@@ -62152,6 +62160,42 @@ Dir musst d'Klass vum Knuet mat der Tauschfunktioun änneren.</translation>
     <message>
         <source>The endpoint URI must be an absolute address, such as https://app.example.com/callback.</source>
         <translation>D'Endpunkt-URI muss eng absolut Adress sinn, zum Beispill https://app.example.com/callback.</translation>
+    </message>
+    <message>
+        <source>Client type</source>
+        <translation>Client-Typ</translation>
+    </message>
+    <message>
+        <source>Confidential: a server application that keeps a client secret</source>
+        <translation>Vertraulech: eng Serverapplikatioun, déi e Client-Geheimnis bewaart</translation>
+    </message>
+    <message>
+        <source>Public: a mobile, desktop or browser application without a secret</source>
+        <translation>Ëffentlech: eng Handy-, Desktop- oder Browserapplikatioun ouni Geheimnis</translation>
+    </message>
+    <message>
+        <source>A public client has no secret and must sign users in with PKCE (S256). Choose it for apps installed on devices and for single-page web applications. The type cannot be changed later.</source>
+        <translation>En ëffentleche Client huet kee Geheimnis a muss Benotzer mat PKCE (S256) umellen. Wielt en fir Appen, déi op Apparater installéiert sinn, a fir Single-Page-Webapplikatiounen. Den Typ kann herno net méi geännert ginn.</translation>
+    </message>
+    <message>
+        <source>Leave empty for a random identifier. A public application that is the same everywhere, such as the Exponential App, uses a fixed one (exponential-app): 3 to 64 letters, digits, dots, hyphens or underscores.</source>
+        <translation>Eidel loossen fir e zoufällegen Identifiant. Eng ëffentlech Applikatioun, déi iwwerall d&apos;selwecht ass, wéi d&apos;Exponential App, benotzt e fixen (exponential-app): 3 bis 64 Buschtawen, Zifferen, Punkten, Bindestrécher oder Ënnerstrécher.</translation>
+    </message>
+    <message>
+        <source>Redirect URIs</source>
+        <translation>Weiderleedungs-URIen</translation>
+    </message>
+    <message>
+        <source>One address per line. Authorization codes and tokens are only ever sent to one of these addresses, compared exactly; an http address on 127.0.0.1 or [::1] matches with any port (desktop applications). A public client may use https, a loopback address or a scheme in reverse domain order, such as com.example.app:/oauth/callback.</source>
+        <translation>Eng Adress pro Zeil. Autorisatiounscoden an Tokens ginn nëmmen un eng vun dësen Adressen geschéckt, exakt verglach; eng http-Adress op 127.0.0.1 oder [::1] passt mat all Port (Desktopapplikatiounen). En ëffentleche Client däerf https, eng Loopback-Adress oder e Schema an ëmgedréinter Domain-Reiefolleg benotzen, wéi com.example.app:/oauth/callback.</translation>
+    </message>
+    <message>
+        <source>None: a public client (PKCE with S256)</source>
+        <translation>Keng: en ëffentleche Client (PKCE mat S256)</translation>
+    </message>
+    <message>
+        <source>Name the application, choose its type and give the addresses it receives users back at after they authorized it. Its client identifier and, for a confidential client, its secret are made when you store it, and shown on its page.</source>
+        <translation>Gitt der Applikatioun en Numm, wielt hiren Typ a gitt d&apos;Adressen un, op déi si d&apos;Benotzer no hirer Autorisatioun zréckschéckt. Hire Client-Identifiant an, fir e vertraulechen Client, hiert Geheimnis ginn beim Späichere gemaach an op hirer Säit gewisen.</translation>
     </message>
 </context>
 <context>

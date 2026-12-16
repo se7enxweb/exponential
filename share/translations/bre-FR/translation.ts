@@ -55186,6 +55186,14 @@ gweredekaat ho kont.</translation>
         <source>The application %application_name% has requested access to this website on your behalf.</source>
         <translation>An arloadenn %application_name% en deus goulennet haeziñ al lec'hienn-mañ en ho anv.</translation>
     </message>
+    <message>
+        <source>After you authorize it, you are sent back to %target.</source>
+        <translation>Goude m&apos;ho po he aotreet, e viot kaset en-dro da %target.</translation>
+    </message>
+    <message>
+        <source>an app on this device</source>
+        <translation>un arload war an ardivink-mañ</translation>
+    </message>
 </context>
 <context>
     <name>extension/oauth/authorize</name>
@@ -62152,6 +62160,42 @@ Ret e vo deoc'h kemmañ klasad ar skoulm gant an arc'hwel eskemm.</translation>
     <message>
         <source>The endpoint URI must be an absolute address, such as https://app.example.com/callback.</source>
         <translation>URI ar poent-termen a rank bezañ ur chomlec'h dizave, da skouer https://app.example.com/callback.</translation>
+    </message>
+    <message>
+        <source>Client type</source>
+        <translation>Seurt arval</translation>
+    </message>
+    <message>
+        <source>Confidential: a server application that keeps a client secret</source>
+        <translation>Kevrinek: un arload servijer a vir ur c&apos;huzh an arval</translation>
+    </message>
+    <message>
+        <source>Public: a mobile, desktop or browser application without a secret</source>
+        <translation>Foran: un arload pellgomz hezoug, burev pe merdeer hep kuzh</translation>
+    </message>
+    <message>
+        <source>A public client has no secret and must sign users in with PKCE (S256). Choose it for apps installed on devices and for single-page web applications. The type cannot be changed later.</source>
+        <translation>N&apos;en deus kuzh ebet un arval foran ha ret eo dezhañ kevreañ an implijerien gant PKCE (S256). Dibabit anezhañ evit an arloadoù staliet war ardivinkoù hag evit an arloadoù web unpajenn. N&apos;haller ket kemmañ ar seurt diwezhatoc&apos;h.</translation>
+    </message>
+    <message>
+        <source>Leave empty for a random identifier. A public application that is the same everywhere, such as the Exponential App, uses a fixed one (exponential-app): 3 to 64 letters, digits, dots, hyphens or underscores.</source>
+        <translation>Lezit goullo evit un anaouder dre zegouezh. Un arload foran a zo heñvel e pep lec&apos;h, evel an Exponential App, a implij unan start (exponential-app): eus 3 da 64 lizherenn, sifr, poent, barrennig-stagañ pe isvarrenn.</translation>
+    </message>
+    <message>
+        <source>Redirect URIs</source>
+        <translation>URIoù adkas</translation>
+    </message>
+    <message>
+        <source>One address per line. Authorization codes and tokens are only ever sent to one of these addresses, compared exactly; an http address on 127.0.0.1 or [::1] matches with any port (desktop applications). A public client may use https, a loopback address or a scheme in reverse domain order, such as com.example.app:/oauth/callback.</source>
+        <translation>Ur chomlec&apos;h dre linenn. Ne vez kaset ar c&apos;hodoù aotren hag an tokennoù nemet d&apos;unan eus ar chomlec&apos;hioù-se, keñveriet resis; ur chomlec&apos;h http war 127.0.0.1 pe [::1] a glot gant ne vern pe borzh (arloadoù burev). Un arval foran a c&apos;hall implijout https, ur chomlec&apos;h loopback pe ur steuñv e urzh domani tuginet, evel com.example.app:/oauth/callback.</translation>
+    </message>
+    <message>
+        <source>None: a public client (PKCE with S256)</source>
+        <translation>Hini ebet: un arval foran (PKCE gant S256)</translation>
+    </message>
+    <message>
+        <source>Name the application, choose its type and give the addresses it receives users back at after they authorized it. Its client identifier and, for a confidential client, its secret are made when you store it, and shown on its page.</source>
+        <translation>Roit un anv d&apos;an arload, dibabit e seurt ha roit ar chomlec&apos;hioù ma kas an implijerien en-dro goude m&apos;o deus e aotreet. E anaouder an arval ha, evit un arval kevrinek, e guzh a vez krouet pa enrollit anezhañ, hag a vez diskouezet war e bajenn.</translation>
     </message>
 </context>
 <context>

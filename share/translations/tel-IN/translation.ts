@@ -55165,6 +55165,14 @@ your account.</source>
         <source>The application %application_name% has requested access to this website on your behalf.</source>
         <translation>%application_name% అప్లికేషన్ మీ తరపున ఈ వెబ్‌సైట్‌కు యాక్సెస్ అభ్యర్థించింది.</translation>
     </message>
+    <message>
+        <source>After you authorize it, you are sent back to %target.</source>
+        <translation>దీనికి అధికారం ఇచ్చిన తర్వాత, మీరు %target కు తిరిగి పంపబడతారు.</translation>
+    </message>
+    <message>
+        <source>an app on this device</source>
+        <translation>ఈ పరికరంలోని ఒక యాప్</translation>
+    </message>
 </context>
 <context>
     <name>extension/oauth/authorize</name>
@@ -62131,6 +62139,42 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>The endpoint URI must be an absolute address, such as https://app.example.com/callback.</source>
         <translation>ఎండ్‌పాయింట్ URI తప్పనిసరిగా https://app.example.com/callback వంటి సంపూర్ణ చిరునామా అయి ఉండాలి.</translation>
+    </message>
+    <message>
+        <source>Client type</source>
+        <translation>క్లయింట్ రకం</translation>
+    </message>
+    <message>
+        <source>Confidential: a server application that keeps a client secret</source>
+        <translation>గోప్యమైనది: క్లయింట్ సీక్రెట్‌ను ఉంచుకునే సర్వర్ అప్లికేషన్</translation>
+    </message>
+    <message>
+        <source>Public: a mobile, desktop or browser application without a secret</source>
+        <translation>పబ్లిక్: సీక్రెట్ లేని మొబైల్, డెస్క్‌టాప్ లేదా బ్రౌజర్ అప్లికేషన్</translation>
+    </message>
+    <message>
+        <source>A public client has no secret and must sign users in with PKCE (S256). Choose it for apps installed on devices and for single-page web applications. The type cannot be changed later.</source>
+        <translation>పబ్లిక్ క్లయింట్‌కు సీక్రెట్ ఉండదు మరియు అది వినియోగదారులను PKCE (S256)తో సైన్ ఇన్ చేయించాలి. పరికరాలలో ఇన్‌స్టాల్ చేసిన యాప్‌ల కోసం మరియు సింగిల్-పేజీ వెబ్ అప్లికేషన్‌ల కోసం దీన్ని ఎంచుకోండి. రకాన్ని తర్వాత మార్చలేరు.</translation>
+    </message>
+    <message>
+        <source>Leave empty for a random identifier. A public application that is the same everywhere, such as the Exponential App, uses a fixed one (exponential-app): 3 to 64 letters, digits, dots, hyphens or underscores.</source>
+        <translation>యాదృచ్ఛిక ఐడెంటిఫైయర్ కోసం ఖాళీగా వదిలేయండి. ప్రతిచోటా ఒకేలా ఉండే పబ్లిక్ అప్లికేషన్, ఉదాహరణకు Exponential App, స్థిర ఐడెంటిఫైయర్‌ను ఉపయోగిస్తుంది (exponential-app): 3 నుండి 64 అక్షరాలు, అంకెలు, చుక్కలు, హైఫన్‌లు లేదా అండర్‌స్కోర్‌లు.</translation>
+    </message>
+    <message>
+        <source>Redirect URIs</source>
+        <translation>రీడైరెక్ట్ URIలు</translation>
+    </message>
+    <message>
+        <source>One address per line. Authorization codes and tokens are only ever sent to one of these addresses, compared exactly; an http address on 127.0.0.1 or [::1] matches with any port (desktop applications). A public client may use https, a loopback address or a scheme in reverse domain order, such as com.example.app:/oauth/callback.</source>
+        <translation>ప్రతి పంక్తికి ఒక చిరునామా. అధికార కోడ్‌లు మరియు టోకెన్‌లు ఈ చిరునామాలలో ఒకదానికి మాత్రమే పంపబడతాయి, ఖచ్చితంగా పోల్చబడతాయి; 127.0.0.1 లేదా [::1]లోని http చిరునామా ఏ పోర్ట్‌తోనైనా సరిపోలుతుంది (డెస్క్‌టాప్ అప్లికేషన్‌లు). పబ్లిక్ క్లయింట్ https, లూప్‌బ్యాక్ చిరునామా లేదా రివర్స్ డొమైన్ క్రమంలోని స్కీమ్‌ను ఉపయోగించవచ్చు, ఉదాహరణకు com.example.app:/oauth/callback.</translation>
+    </message>
+    <message>
+        <source>None: a public client (PKCE with S256)</source>
+        <translation>ఏదీ లేదు: పబ్లిక్ క్లయింట్ (S256తో PKCE)</translation>
+    </message>
+    <message>
+        <source>Name the application, choose its type and give the addresses it receives users back at after they authorized it. Its client identifier and, for a confidential client, its secret are made when you store it, and shown on its page.</source>
+        <translation>అప్లికేషన్‌కు పేరు పెట్టండి, దాని రకాన్ని ఎంచుకోండి మరియు వినియోగదారులు అధికారం ఇచ్చిన తర్వాత అది వారిని తిరిగి పంపే చిరునామాలను ఇవ్వండి. దాని క్లయింట్ ఐడెంటిఫైయర్ మరియు, గోప్య క్లయింట్ కోసం, దాని సీక్రెట్ మీరు దాన్ని సేవ్ చేసినప్పుడు సృష్టించబడి దాని పేజీలో చూపబడతాయి.</translation>
     </message>
 </context>
 <context>

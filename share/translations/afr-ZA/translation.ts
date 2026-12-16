@@ -55125,6 +55125,14 @@ u rekening te aktiveer.</translation>
         <source>The application %application_name% has requested access to this website on your behalf.</source>
         <translation>Die toepassing %application_name% het namens u toegang tot hierdie webwerf aangevra.</translation>
     </message>
+    <message>
+        <source>After you authorize it, you are sent back to %target.</source>
+        <translation>Nadat jy dit gemagtig het, word jy teruggestuur na %target.</translation>
+    </message>
+    <message>
+        <source>an app on this device</source>
+        <translation>&apos;n toep op hierdie toestel</translation>
+    </message>
 </context>
 <context>
     <name>extension/oauth/authorize</name>
@@ -62091,6 +62099,42 @@ Die klas van die nodus moet met die ruil-funksie verander word.</translation>
     <message>
         <source>The endpoint URI must be an absolute address, such as https://app.example.com/callback.</source>
         <translation>Die eindpunt-URI moet &apos;n absolute adres wees, soos https://app.example.com/callback.</translation>
+    </message>
+    <message>
+        <source>Client type</source>
+        <translation>Kliënttipe</translation>
+    </message>
+    <message>
+        <source>Confidential: a server application that keeps a client secret</source>
+        <translation>Vertroulik: &apos;n bedienertoepassing wat &apos;n kliëntgeheim bewaar</translation>
+    </message>
+    <message>
+        <source>Public: a mobile, desktop or browser application without a secret</source>
+        <translation>Publiek: &apos;n mobiele, rekenaar- of blaaiertoepassing sonder &apos;n geheim</translation>
+    </message>
+    <message>
+        <source>A public client has no secret and must sign users in with PKCE (S256). Choose it for apps installed on devices and for single-page web applications. The type cannot be changed later.</source>
+        <translation>&apos;n Publieke kliënt het geen geheim nie en moet gebruikers met PKCE (S256) aanmeld. Kies dit vir toeps wat op toestelle geïnstalleer is en vir enkelbladsy-webtoepassings. Die tipe kan nie later verander word nie.</translation>
+    </message>
+    <message>
+        <source>Leave empty for a random identifier. A public application that is the same everywhere, such as the Exponential App, uses a fixed one (exponential-app): 3 to 64 letters, digits, dots, hyphens or underscores.</source>
+        <translation>Laat leeg vir &apos;n ewekansige identifiseerder. &apos;n Publieke toepassing wat oral dieselfde is, soos die Exponential App, gebruik &apos;n vaste een (exponential-app): 3 tot 64 letters, syfers, punte, koppeltekens of onderstrepe.</translation>
+    </message>
+    <message>
+        <source>Redirect URIs</source>
+        <translation>Herlei-URI&apos;s</translation>
+    </message>
+    <message>
+        <source>One address per line. Authorization codes and tokens are only ever sent to one of these addresses, compared exactly; an http address on 127.0.0.1 or [::1] matches with any port (desktop applications). A public client may use https, a loopback address or a scheme in reverse domain order, such as com.example.app:/oauth/callback.</source>
+        <translation>Een adres per reël. Magtigingskodes en tokens word slegs na een van hierdie adresse gestuur, presies vergelyk; &apos;n http-adres op 127.0.0.1 of [::1] pas by enige poort (rekenaartoepassings). &apos;n Publieke kliënt mag https, &apos;n teruglus-adres of &apos;n skema in omgekeerde domeinvolgorde gebruik, soos com.example.app:/oauth/callback.</translation>
+    </message>
+    <message>
+        <source>None: a public client (PKCE with S256)</source>
+        <translation>Geen: &apos;n publieke kliënt (PKCE met S256)</translation>
+    </message>
+    <message>
+        <source>Name the application, choose its type and give the addresses it receives users back at after they authorized it. Its client identifier and, for a confidential client, its secret are made when you store it, and shown on its page.</source>
+        <translation>Gee die toepassing &apos;n naam, kies sy tipe en gee die adresse waarheen dit gebruikers terugstuur nadat hulle dit gemagtig het. Sy kliëntidentifiseerder en, vir &apos;n vertroulike kliënt, sy geheim word geskep wanneer jy dit stoor, en op sy bladsy gewys.</translation>
     </message>
 </context>
 <context>

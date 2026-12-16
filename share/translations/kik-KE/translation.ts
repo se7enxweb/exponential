@@ -55186,6 +55186,14 @@ akaunti yaku.</translation>
         <source>The application %application_name% has requested access to this website on your behalf.</source>
         <translation>Porogiramu %application_name% nĩ ĩhooyete gũkinyĩra saiti ĩno ĩrũgamĩrĩire.</translation>
     </message>
+    <message>
+        <source>After you authorize it, you are sent back to %target.</source>
+        <translation>Thutha wa kũmĩhe rũtha, nĩũgũcookio %target.</translation>
+    </message>
+    <message>
+        <source>an app on this device</source>
+        <translation>apu ĩrĩ kĩndũ-inĩ gĩkĩ</translation>
+    </message>
 </context>
 <context>
     <name>extension/oauth/authorize</name>
@@ -62152,6 +62160,42 @@ Nĩũgũkĩrĩrwo nĩ gũcenjia kĩrathi kĩa nodi ũhũthĩrĩte wĩra wa gũti
     <message>
         <source>The endpoint URI must be an absolute address, such as https://app.example.com/callback.</source>
         <translation>URI ya handũ ha mũthia (endpoint) nĩĩgĩrĩirũo gũkorũo ĩrĩ anwani yothe, ta https://app.example.com/callback.</translation>
+    </message>
+    <message>
+        <source>Client type</source>
+        <translation>Mũthemba wa client</translation>
+    </message>
+    <message>
+        <source>Confidential: a server application that keeps a client secret</source>
+        <translation>Ya hithũ: porogiramu ya seva ĩrĩa ĩigaga kĩhithĩ kĩa client</translation>
+    </message>
+    <message>
+        <source>Public: a mobile, desktop or browser application without a secret</source>
+        <translation>Ya andũ othe: porogiramu ya thimũ, kompiuta kana kĩrorera ĩtarĩ na kĩhithĩ</translation>
+    </message>
+    <message>
+        <source>A public client has no secret and must sign users in with PKCE (S256). Choose it for apps installed on devices and for single-page web applications. The type cannot be changed later.</source>
+        <translation>Client ya andũ othe ndĩrĩ na kĩhithĩ na no nginya ĩtoonyie atũmĩri na PKCE (S256). Mĩthuure nĩ ũndũ wa apu iria ciĩkĩrĩtwo indo-inĩ na porogiramu cia mbuthi irĩ na rũrenda rũmwe. Mũthemba ndũngĩgarũrwo thutha.</translation>
+    </message>
+    <message>
+        <source>Leave empty for a random identifier. A public application that is the same everywhere, such as the Exponential App, uses a fixed one (exponential-app): 3 to 64 letters, digits, dots, hyphens or underscores.</source>
+        <translation>Tiga kũrĩ gũtheri nĩ getha ũgĩe na kĩmenyo gĩa kũhiũrwo. Porogiramu ya andũ othe ĩrĩa ĩhaanaine kũndũ guothe, ta Exponential App, ĩhũthagĩra kĩmenyo kĩrũmu (exponential-app): ndeto, namba, ndobo, mĩhari mĩnini kana mĩhari ya thĩ 3 nginya 64.</translation>
+    </message>
+    <message>
+        <source>Redirect URIs</source>
+        <translation>URI cia gũcookia</translation>
+    </message>
+    <message>
+        <source>One address per line. Authorization codes and tokens are only ever sent to one of these addresses, compared exactly; an http address on 127.0.0.1 or [::1] matches with any port (desktop applications). A public client may use https, a loopback address or a scheme in reverse domain order, such as com.example.app:/oauth/callback.</source>
+        <translation>Adiresi ĩmwe o mũhari-inĩ. Codes cia rũtha na tokens itũmagwo o adiresi-inĩ ĩmwe ya ici, ikĩgerekanio wega mũno; adiresi ya http ĩrĩ 127.0.0.1 kana [::1] ĩiganaine na port o yothe (porogiramu cia kompiuta). Client ya andũ othe no ĩhũthĩre https, adiresi ya loopback kana mũbango ũrĩ mũtaratara-inĩ wa domain ũgarũrĩtwo, ta com.example.app:/oauth/callback.</translation>
+    </message>
+    <message>
+        <source>None: a public client (PKCE with S256)</source>
+        <translation>Gũtirĩ: client ya andũ othe (PKCE na S256)</translation>
+    </message>
+    <message>
+        <source>Name the application, choose its type and give the addresses it receives users back at after they authorized it. Its client identifier and, for a confidential client, its secret are made when you store it, and shown on its page.</source>
+        <translation>Heana rĩĩtwa harĩ porogiramu, thuura mũthemba wayo na ũheane adiresi iria ĩcookagia atũmĩri thutha wa kũmĩhe rũtha. Kĩmenyo kĩa client yayo na, harĩ client ya hithũ, kĩhithĩ kĩayo nĩ gĩthondekagwo rĩrĩa wamĩiga, na kĩonanagio rũrenda-inĩ rwayo.</translation>
     </message>
 </context>
 <context>

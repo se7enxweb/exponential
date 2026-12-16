@@ -55125,6 +55125,14 @@ svoje konto.</translation>
         <source>The application %application_name% has requested access to this website on your behalf.</source>
         <translation>Aplikácia %application_name% požiadala vo vašom mene o prístup k tejto webovej lokalite.</translation>
     </message>
+    <message>
+        <source>After you authorize it, you are sent back to %target.</source>
+        <translation>Po autorizácii budete presmerovaní späť na %target.</translation>
+    </message>
+    <message>
+        <source>an app on this device</source>
+        <translation>aplikácia v tomto zariadení</translation>
+    </message>
 </context>
 <context>
     <name>extension/oauth/authorize</name>
@@ -62091,6 +62099,42 @@ Triedu uzla budete musieť zmeniť pomocou funkcie výmeny.</translation>
     <message>
         <source>The endpoint URI must be an absolute address, such as https://app.example.com/callback.</source>
         <translation>URI koncového bodu musí byť absolútna adresa, napríklad https://app.example.com/callback.</translation>
+    </message>
+    <message>
+        <source>Client type</source>
+        <translation>Typ klienta</translation>
+    </message>
+    <message>
+        <source>Confidential: a server application that keeps a client secret</source>
+        <translation>Dôverný: serverová aplikácia, ktorá uchováva tajný kľúč klienta</translation>
+    </message>
+    <message>
+        <source>Public: a mobile, desktop or browser application without a secret</source>
+        <translation>Verejný: mobilná, desktopová alebo prehliadačová aplikácia bez tajného kľúča</translation>
+    </message>
+    <message>
+        <source>A public client has no secret and must sign users in with PKCE (S256). Choose it for apps installed on devices and for single-page web applications. The type cannot be changed later.</source>
+        <translation>Verejný klient nemá tajný kľúč a musí prihlasovať používateľov pomocou PKCE (S256). Zvoľte ho pre aplikácie nainštalované v zariadeniach a pre jednostránkové webové aplikácie. Typ nemožno neskôr zmeniť.</translation>
+    </message>
+    <message>
+        <source>Leave empty for a random identifier. A public application that is the same everywhere, such as the Exponential App, uses a fixed one (exponential-app): 3 to 64 letters, digits, dots, hyphens or underscores.</source>
+        <translation>Nechajte prázdne pre náhodný identifikátor. Verejná aplikácia, ktorá je všade rovnaká, napríklad Exponential App, používa pevný (exponential-app): 3 až 64 písmen, číslic, bodiek, spojovníkov alebo podčiarkovníkov.</translation>
+    </message>
+    <message>
+        <source>Redirect URIs</source>
+        <translation>URI presmerovania</translation>
+    </message>
+    <message>
+        <source>One address per line. Authorization codes and tokens are only ever sent to one of these addresses, compared exactly; an http address on 127.0.0.1 or [::1] matches with any port (desktop applications). A public client may use https, a loopback address or a scheme in reverse domain order, such as com.example.app:/oauth/callback.</source>
+        <translation>Jedna adresa na riadok. Autorizačné kódy a tokeny sa posielajú iba na jednu z týchto adries, porovnávaných presne; adresa http na 127.0.0.1 alebo [::1] zodpovedá s ľubovoľným portom (desktopové aplikácie). Verejný klient môže použiť https, adresu spätnej slučky alebo schému v obrátenom poradí domény, napríklad com.example.app:/oauth/callback.</translation>
+    </message>
+    <message>
+        <source>None: a public client (PKCE with S256)</source>
+        <translation>Žiadny: verejný klient (PKCE s S256)</translation>
+    </message>
+    <message>
+        <source>Name the application, choose its type and give the addresses it receives users back at after they authorized it. Its client identifier and, for a confidential client, its secret are made when you store it, and shown on its page.</source>
+        <translation>Pomenujte aplikáciu, zvoľte jej typ a zadajte adresy, na ktoré vracia používateľov po tom, ako ju autorizovali. Jej identifikátor klienta a pri dôvernom klientovi aj tajný kľúč sa vytvoria pri uložení a zobrazia sa na jej stránke.</translation>
     </message>
 </context>
 <context>

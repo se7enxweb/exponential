@@ -55125,6 +55125,14 @@ el teu compte.</translation>
         <source>The application %application_name% has requested access to this website on your behalf.</source>
         <translation>L&apos;aplicació %application_name% ha sol·licitat accés a aquest lloc web en nom teu.</translation>
     </message>
+    <message>
+        <source>After you authorize it, you are sent back to %target.</source>
+        <translation>Després d&apos;autoritzar-la, tornaràs a %target.</translation>
+    </message>
+    <message>
+        <source>an app on this device</source>
+        <translation>una aplicació d&apos;aquest dispositiu</translation>
+    </message>
 </context>
 <context>
     <name>extension/oauth/authorize</name>
@@ -62091,6 +62099,42 @@ Hauràs de canviar la classe del node amb la funció d&apos;intercanvi.</transla
     <message>
         <source>The endpoint URI must be an absolute address, such as https://app.example.com/callback.</source>
         <translation>L&apos;URI del punt final ha de ser una adreça absoluta, com ara https://app.example.com/callback.</translation>
+    </message>
+    <message>
+        <source>Client type</source>
+        <translation>Tipus de client</translation>
+    </message>
+    <message>
+        <source>Confidential: a server application that keeps a client secret</source>
+        <translation>Confidencial: una aplicació de servidor que guarda un secret de client</translation>
+    </message>
+    <message>
+        <source>Public: a mobile, desktop or browser application without a secret</source>
+        <translation>Públic: una aplicació mòbil, d&apos;escriptori o de navegador sense secret</translation>
+    </message>
+    <message>
+        <source>A public client has no secret and must sign users in with PKCE (S256). Choose it for apps installed on devices and for single-page web applications. The type cannot be changed later.</source>
+        <translation>Un client públic no té secret i ha d&apos;iniciar la sessió dels usuaris amb PKCE (S256). Trieu-lo per a aplicacions instal·lades en dispositius i per a aplicacions web d&apos;una sola pàgina. El tipus no es pot canviar més endavant.</translation>
+    </message>
+    <message>
+        <source>Leave empty for a random identifier. A public application that is the same everywhere, such as the Exponential App, uses a fixed one (exponential-app): 3 to 64 letters, digits, dots, hyphens or underscores.</source>
+        <translation>Deixeu-ho buit per a un identificador aleatori. Una aplicació pública que és igual a tot arreu, com l&apos;Exponential App, fa servir un identificador fix (exponential-app): de 3 a 64 lletres, xifres, punts, guions o guions baixos.</translation>
+    </message>
+    <message>
+        <source>Redirect URIs</source>
+        <translation>URI de redirecció</translation>
+    </message>
+    <message>
+        <source>One address per line. Authorization codes and tokens are only ever sent to one of these addresses, compared exactly; an http address on 127.0.0.1 or [::1] matches with any port (desktop applications). A public client may use https, a loopback address or a scheme in reverse domain order, such as com.example.app:/oauth/callback.</source>
+        <translation>Una adreça per línia. Els codis d&apos;autorització i els testimonis només s&apos;envien a una d&apos;aquestes adreces, comparades exactament; una adreça http a 127.0.0.1 o [::1] coincideix amb qualsevol port (aplicacions d&apos;escriptori). Un client públic pot fer servir https, una adreça de bucle local o un esquema en ordre de domini invers, com ara com.example.app:/oauth/callback.</translation>
+    </message>
+    <message>
+        <source>None: a public client (PKCE with S256)</source>
+        <translation>Cap: un client públic (PKCE amb S256)</translation>
+    </message>
+    <message>
+        <source>Name the application, choose its type and give the addresses it receives users back at after they authorized it. Its client identifier and, for a confidential client, its secret are made when you store it, and shown on its page.</source>
+        <translation>Poseu nom a l&apos;aplicació, trieu-ne el tipus i indiqueu les adreces on retorna els usuaris després que l&apos;hagin autoritzada. El seu identificador de client i, per a un client confidencial, el seu secret es creen en desar-la i es mostren a la seva pàgina.</translation>
     </message>
 </context>
 <context>

@@ -55186,6 +55186,14 @@ your account.</source>
         <source>The application %application_name% has requested access to this website on your behalf.</source>
         <translation>%application_name% кушымтасы Сезнең исемнән бу сайтка керү соравы җибәрде.</translation>
     </message>
+    <message>
+        <source>After you authorize it, you are sent back to %target.</source>
+        <translation>Аңа рөхсәт биргәннән соң, сез %target адресына кайтарылачаксыз.</translation>
+    </message>
+    <message>
+        <source>an app on this device</source>
+        <translation>бу җайланмадагы кушымта</translation>
+    </message>
 </context>
 <context>
     <name>extension/oauth/authorize</name>
@@ -62152,6 +62160,42 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>The endpoint URI must be an absolute address, such as https://app.example.com/callback.</source>
         <translation>Ахыргы нокта URI абсолют адрес булырга тиеш, мәсәлән, https://app.example.com/callback.</translation>
+    </message>
+    <message>
+        <source>Client type</source>
+        <translation>Клиент төре</translation>
+    </message>
+    <message>
+        <source>Confidential: a server application that keeps a client secret</source>
+        <translation>Яшерен: клиент серын саклый торган сервер кушымтасы</translation>
+    </message>
+    <message>
+        <source>Public: a mobile, desktop or browser application without a secret</source>
+        <translation>Ачык: серсез мобиль, өстәл яки браузер кушымтасы</translation>
+    </message>
+    <message>
+        <source>A public client has no secret and must sign users in with PKCE (S256). Choose it for apps installed on devices and for single-page web applications. The type cannot be changed later.</source>
+        <translation>Ачык клиентның сере юк һәм ул кулланучыларны PKCE (S256) ярдәмендә кертергә тиеш. Аны җайланмаларга урнаштырылган кушымталар һәм бер битле веб-кушымталар өчен сайлагыз. Төрне соңыннан үзгәртеп булмый.</translation>
+    </message>
+    <message>
+        <source>Leave empty for a random identifier. A public application that is the same everywhere, such as the Exponential App, uses a fixed one (exponential-app): 3 to 64 letters, digits, dots, hyphens or underscores.</source>
+        <translation>Очраклы идентификатор өчен буш калдырыгыз. Һәр җирдә бертөрле булган ачык кушымта, мәсәлән Exponential App, даими идентификатор куллана (exponential-app): 3 тән 64 кә кадәр хәреф, сан, нокта, дефис яки аскы сызык.</translation>
+    </message>
+    <message>
+        <source>Redirect URIs</source>
+        <translation>Юнәлтү URI-лары</translation>
+    </message>
+    <message>
+        <source>One address per line. Authorization codes and tokens are only ever sent to one of these addresses, compared exactly; an http address on 127.0.0.1 or [::1] matches with any port (desktop applications). A public client may use https, a loopback address or a scheme in reverse domain order, such as com.example.app:/oauth/callback.</source>
+        <translation>Һәр юлга бер адрес. Авторизация кодлары һәм токеннар бу адресларның берсенә генә җибәрелә, төгәл чагыштырыла; 127.0.0.1 яки [::1] дагы http адресы теләсә нинди порт белән туры килә (өстәл кушымталары). Ачык клиент https, loopback адресын яки кире домен тәртибендәге схеманы куллана ала, мәсәлән com.example.app:/oauth/callback.</translation>
+    </message>
+    <message>
+        <source>None: a public client (PKCE with S256)</source>
+        <translation>Юк: ачык клиент (S256 белән PKCE)</translation>
+    </message>
+    <message>
+        <source>Name the application, choose its type and give the addresses it receives users back at after they authorized it. Its client identifier and, for a confidential client, its secret are made when you store it, and shown on its page.</source>
+        <translation>Кушымтага исем бирегез, төрен сайлагыз һәм кулланучылар рөхсәт биргәннән соң аларны кайтара торган адресларны күрсәтегез. Аның клиент идентификаторы һәм, яшерен клиент өчен, сере саклаганда ясала һәм аның битендә күрсәтелә.</translation>
     </message>
 </context>
 <context>

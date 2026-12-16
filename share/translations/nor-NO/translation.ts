@@ -56379,6 +56379,14 @@ kontoen din.</translation>
         <source>The application %application_name% has requested access to this website on your behalf.</source>
         <translation>Applikasjonen %application_name% har bedt om tilgang til dette nettstedet på dine vegne.</translation>
     </message>
+    <message>
+        <source>After you authorize it, you are sent back to %target.</source>
+        <translation>Når du har godkjent den, sendes du tilbake til %target.</translation>
+    </message>
+    <message>
+        <source>an app on this device</source>
+        <translation>en app på denne enheten</translation>
+    </message>
 </context>
 <context>
     <name>extension/oauth/authorize</name>
@@ -63384,6 +63392,42 @@ Du må endre klassen til noden ved hjelp av byttefunksjonen.</translation>
     <message>
         <source>Required</source>
         <translation>Påkrevet</translation>
+    </message>
+    <message>
+        <source>Client type</source>
+        <translation>Klienttype</translation>
+    </message>
+    <message>
+        <source>Confidential: a server application that keeps a client secret</source>
+        <translation>Konfidensiell: en serverapplikasjon som oppbevarer en klienthemmelighet</translation>
+    </message>
+    <message>
+        <source>Public: a mobile, desktop or browser application without a secret</source>
+        <translation>Offentlig: en mobil-, skrivebords- eller nettleserapplikasjon uten hemmelighet</translation>
+    </message>
+    <message>
+        <source>A public client has no secret and must sign users in with PKCE (S256). Choose it for apps installed on devices and for single-page web applications. The type cannot be changed later.</source>
+        <translation>En offentlig klient har ingen hemmelighet og må logge inn brukere med PKCE (S256). Velg den for apper som er installert på enheter, og for nettapplikasjoner med én side. Typen kan ikke endres senere.</translation>
+    </message>
+    <message>
+        <source>Leave empty for a random identifier. A public application that is the same everywhere, such as the Exponential App, uses a fixed one (exponential-app): 3 to 64 letters, digits, dots, hyphens or underscores.</source>
+        <translation>La stå tomt for en tilfeldig identifikator. En offentlig applikasjon som er lik overalt, som Exponential App, bruker en fast (exponential-app): 3 til 64 bokstaver, sifre, punktum, bindestreker eller understreker.</translation>
+    </message>
+    <message>
+        <source>Redirect URIs</source>
+        <translation>Omdirigerings-URI-er</translation>
+    </message>
+    <message>
+        <source>One address per line. Authorization codes and tokens are only ever sent to one of these addresses, compared exactly; an http address on 127.0.0.1 or [::1] matches with any port (desktop applications). A public client may use https, a loopback address or a scheme in reverse domain order, such as com.example.app:/oauth/callback.</source>
+        <translation>Én adresse per linje. Autorisasjonskoder og tokener sendes bare til en av disse adressene, sammenlignet nøyaktig; en http-adresse på 127.0.0.1 eller [::1] samsvarer med hvilken som helst port (skrivebordsapplikasjoner). En offentlig klient kan bruke https, en loopback-adresse eller et skjema i omvendt domenerekkefølge, for eksempel com.example.app:/oauth/callback.</translation>
+    </message>
+    <message>
+        <source>None: a public client (PKCE with S256)</source>
+        <translation>Ingen: en offentlig klient (PKCE med S256)</translation>
+    </message>
+    <message>
+        <source>Name the application, choose its type and give the addresses it receives users back at after they authorized it. Its client identifier and, for a confidential client, its secret are made when you store it, and shown on its page.</source>
+        <translation>Gi applikasjonen et navn, velg typen og oppgi adressene den sender brukerne tilbake til etter at de har autorisert den. Klientidentifikatoren og, for en konfidensiell klient, hemmeligheten opprettes når du lagrer den, og vises på siden dens.</translation>
     </message>
 </context>
 <context>

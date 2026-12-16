@@ -55186,6 +55186,14 @@ your account.</source>
         <source>The application %application_name% has requested access to this website on your behalf.</source>
         <translation>Приложени %application_name% шун цӀеро и сайтана тӀекхачар деънера.</translation>
     </message>
+    <message>
+        <source>After you authorize it, you are sent back to %target.</source>
+        <translation>Ахьа цунна бакъо елчул тӀаьхьа, хьо %target тӀе юхаваийта.</translation>
+    </message>
+    <message>
+        <source>an app on this device</source>
+        <translation>хӀокху гӀирсахь долу хӀоттам</translation>
+    </message>
 </context>
 <context>
     <name>extension/oauth/authorize</name>
@@ -62152,6 +62160,42 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>The endpoint URI must be an absolute address, such as https://app.example.com/callback.</source>
         <translation>Endpoint URI нийса адрес хила веза, масала, https://app.example.com/callback.</translation>
+    </message>
+    <message>
+        <source>Client type</source>
+        <translation>Клиентан тайпа</translation>
+    </message>
+    <message>
+        <source>Confidential: a server application that keeps a client secret</source>
+        <translation>Къайлаха: клиентан къайле лардеш йолу серверан хӀоттам</translation>
+    </message>
+    <message>
+        <source>Public: a mobile, desktop or browser application without a secret</source>
+        <translation>Массарна: къайле йоцу мобильни, десктопан я браузеран хӀоттам</translation>
+    </message>
+    <message>
+        <source>A public client has no secret and must sign users in with PKCE (S256). Choose it for apps installed on devices and for single-page web applications. The type cannot be changed later.</source>
+        <translation>Массарна клиентан къайле дац, цо лелорхой PKCE (S256) гӀоьнца чубаха беза. Иза харжа гӀирсашкахь дӀахӀиттийначу хӀоттамашна а, цхьа агӀо йолчу веб-хӀоттамашна а. Тайпа тӀаьхьо хийца йиш яц.</translation>
+    </message>
+    <message>
+        <source>Leave empty for a random identifier. A public application that is the same everywhere, such as the Exponential App, uses a fixed one (exponential-app): 3 to 64 letters, digits, dots, hyphens or underscores.</source>
+        <translation>Ца хаьа идентификаторна еса йита. Массо а меттехь цхьаъ болу массарна хӀоттам, масала Exponential App, буьйцу идентификатор лелош ю (exponential-app): 3 тӀера 64 кхаччалц элпаш, терахьаш, тӀадамаш, дефисаш я лахара сизаш.</translation>
+    </message>
+    <message>
+        <source>Redirect URIs</source>
+        <translation>ДӀасахьажоран URI</translation>
+    </message>
+    <message>
+        <source>One address per line. Authorization codes and tokens are only ever sent to one of these addresses, compared exactly; an http address on 127.0.0.1 or [::1] matches with any port (desktop applications). A public client may use https, a loopback address or a scheme in reverse domain order, such as com.example.app:/oauth/callback.</source>
+        <translation>ХӀора могӀанехь цхьа адрес. Авторизацин кодаш а, токенаш а оцу адресех цхьаьнга бен ца дохуьйту, нийса дуьстина; 127.0.0.1 я [::1] тӀехь болу http адрес муьлххачу портаца нийса догӀу (десктопан хӀоттамаш). Массарна клиента https, loopback адрес я домен юхадерзийначу рогӀехь схема лело мегар ду, масала com.example.app:/oauth/callback.</translation>
+    </message>
+    <message>
+        <source>None: a public client (PKCE with S256)</source>
+        <translation>Цхьа а яц: массарна клиент (PKCE S256 цхьаьна)</translation>
+    </message>
+    <message>
+        <source>Name the application, choose its type and give the addresses it receives users back at after they authorized it. Its client identifier and, for a confidential client, its secret are made when you store it, and shown on its page.</source>
+        <translation>ХӀоттамна цӀе тилла, цуьнан тайпа харжа, лелорхоша бакъо елчул тӀаьхьа цо уьш юхадохуьйту адресаш язъе. Цуьнан клиентан идентификатор а, къайлаха клиентан къайле а Ӏалашйеш кхоллало, цуьнан агӀонгахь гойту.</translation>
     </message>
 </context>
 <context>

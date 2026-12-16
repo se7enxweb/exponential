@@ -48176,6 +48176,14 @@ per attivare il tuo account.</translation>
         <source>The application %application_name% has requested access to this website on your behalf.</source>
         <translation>L&apos;applicazione %application_name% ha richiesto accesso a questo sito web per tuo conto.</translation>
     </message>
+    <message>
+        <source>After you authorize it, you are sent back to %target.</source>
+        <translation>Dopo averla autorizzata, verrai rimandato a %target.</translation>
+    </message>
+    <message>
+        <source>an app on this device</source>
+        <translation>un&apos;app su questo dispositivo</translation>
+    </message>
 </context>
 <context>
     <name>extension/oauth/authorize</name>
@@ -63533,6 +63541,42 @@ Devi cambiare la classe del nodo usando la funzione di scambio.</translation>
     <message>
         <source>Required</source>
         <translation>Obbligatorio</translation>
+    </message>
+    <message>
+        <source>Client type</source>
+        <translation>Tipo di client</translation>
+    </message>
+    <message>
+        <source>Confidential: a server application that keeps a client secret</source>
+        <translation>Riservato: un&apos;applicazione server che conserva un segreto client</translation>
+    </message>
+    <message>
+        <source>Public: a mobile, desktop or browser application without a secret</source>
+        <translation>Pubblico: un&apos;applicazione mobile, desktop o browser senza segreto</translation>
+    </message>
+    <message>
+        <source>A public client has no secret and must sign users in with PKCE (S256). Choose it for apps installed on devices and for single-page web applications. The type cannot be changed later.</source>
+        <translation>Un client pubblico non ha segreto e deve far accedere gli utenti con PKCE (S256). Sceglilo per le app installate sui dispositivi e per le applicazioni web a pagina singola. Il tipo non può essere modificato in seguito.</translation>
+    </message>
+    <message>
+        <source>Leave empty for a random identifier. A public application that is the same everywhere, such as the Exponential App, uses a fixed one (exponential-app): 3 to 64 letters, digits, dots, hyphens or underscores.</source>
+        <translation>Lascia vuoto per un identificatore casuale. Un&apos;applicazione pubblica uguale ovunque, come la Exponential App, usa un identificatore fisso (exponential-app): da 3 a 64 lettere, cifre, punti, trattini o trattini bassi.</translation>
+    </message>
+    <message>
+        <source>Redirect URIs</source>
+        <translation>URI di reindirizzamento</translation>
+    </message>
+    <message>
+        <source>One address per line. Authorization codes and tokens are only ever sent to one of these addresses, compared exactly; an http address on 127.0.0.1 or [::1] matches with any port (desktop applications). A public client may use https, a loopback address or a scheme in reverse domain order, such as com.example.app:/oauth/callback.</source>
+        <translation>Un indirizzo per riga. Codici di autorizzazione e token vengono inviati solo a uno di questi indirizzi, confrontati esattamente; un indirizzo http su 127.0.0.1 o [::1] corrisponde con qualsiasi porta (applicazioni desktop). Un client pubblico può usare https, un indirizzo di loopback o uno schema in ordine di dominio inverso, come com.example.app:/oauth/callback.</translation>
+    </message>
+    <message>
+        <source>None: a public client (PKCE with S256)</source>
+        <translation>Nessuna: un client pubblico (PKCE con S256)</translation>
+    </message>
+    <message>
+        <source>Name the application, choose its type and give the addresses it receives users back at after they authorized it. Its client identifier and, for a confidential client, its secret are made when you store it, and shown on its page.</source>
+        <translation>Dai un nome all&apos;applicazione, scegli il suo tipo e indica gli indirizzi a cui riporta gli utenti dopo che l&apos;hanno autorizzata. Il suo identificatore del client e, per un client riservato, il suo segreto vengono creati al salvataggio e mostrati nella sua pagina.</translation>
     </message>
 </context>
 <context>

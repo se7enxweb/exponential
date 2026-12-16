@@ -62820,6 +62820,14 @@ Bitte folgen Sie den Hinweisen in der Email, um Ihr Konto zu aktivieren.</transl
         <source>The application %application_name% has requested access to this website on your behalf.</source>
         <translation>Die Anwendung %application_name% hat in Ihrem Namen Zugriff auf diese Website angefordert.</translation>
     </message>
+    <message>
+        <source>After you authorize it, you are sent back to %target.</source>
+        <translation>Nachdem Sie sie autorisiert haben, werden Sie zu %target zurückgeleitet.</translation>
+    </message>
+    <message>
+        <source>an app on this device</source>
+        <translation>eine App auf diesem Gerät</translation>
+    </message>
 </context>
 <context>
     <name>extension/oauth/authorize</name>
@@ -79588,6 +79596,42 @@ Sie müssen die Klasse des Knotens mit der Tauschfunktion ändern.</translation>
     <message>
         <source>The endpoint URI must be an absolute address, such as https://app.example.com/callback.</source>
         <translation>Die Endpunkt-URI muss eine absolute Adresse sein, etwa https://app.example.com/callback.</translation>
+    </message>
+    <message>
+        <source>Client type</source>
+        <translation>Client-Typ</translation>
+    </message>
+    <message>
+        <source>Confidential: a server application that keeps a client secret</source>
+        <translation>Vertraulich: eine Serveranwendung, die ein Client-Geheimnis aufbewahrt</translation>
+    </message>
+    <message>
+        <source>Public: a mobile, desktop or browser application without a secret</source>
+        <translation>Öffentlich: eine Mobil-, Desktop- oder Browseranwendung ohne Geheimnis</translation>
+    </message>
+    <message>
+        <source>A public client has no secret and must sign users in with PKCE (S256). Choose it for apps installed on devices and for single-page web applications. The type cannot be changed later.</source>
+        <translation>Ein öffentlicher Client hat kein Geheimnis und muss Benutzer mit PKCE (S256) anmelden. Wählen Sie ihn für auf Geräten installierte Apps und für Single-Page-Webanwendungen. Der Typ kann später nicht geändert werden.</translation>
+    </message>
+    <message>
+        <source>Leave empty for a random identifier. A public application that is the same everywhere, such as the Exponential App, uses a fixed one (exponential-app): 3 to 64 letters, digits, dots, hyphens or underscores.</source>
+        <translation>Leer lassen für eine zufällige Kennung. Eine öffentliche Anwendung, die überall gleich ist, wie die Exponential App, verwendet eine feste (exponential-app): 3 bis 64 Buchstaben, Ziffern, Punkte, Bindestriche oder Unterstriche.</translation>
+    </message>
+    <message>
+        <source>Redirect URIs</source>
+        <translation>Weiterleitungs-URIs</translation>
+    </message>
+    <message>
+        <source>One address per line. Authorization codes and tokens are only ever sent to one of these addresses, compared exactly; an http address on 127.0.0.1 or [::1] matches with any port (desktop applications). A public client may use https, a loopback address or a scheme in reverse domain order, such as com.example.app:/oauth/callback.</source>
+        <translation>Eine Adresse pro Zeile. Autorisierungscodes und Tokens werden nur an eine dieser Adressen gesendet, exakt verglichen; eine http-Adresse auf 127.0.0.1 oder [::1] passt zu jedem Port (Desktop-Anwendungen). Ein öffentlicher Client darf https, eine Loopback-Adresse oder ein Schema in umgekehrter Domain-Reihenfolge verwenden, etwa com.example.app:/oauth/callback.</translation>
+    </message>
+    <message>
+        <source>None: a public client (PKCE with S256)</source>
+        <translation>Keine: ein öffentlicher Client (PKCE mit S256)</translation>
+    </message>
+    <message>
+        <source>Name the application, choose its type and give the addresses it receives users back at after they authorized it. Its client identifier and, for a confidential client, its secret are made when you store it, and shown on its page.</source>
+        <translation>Benennen Sie die Anwendung, wählen Sie ihren Typ und geben Sie die Adressen an, an die sie Benutzer nach der Autorisierung zurückleitet. Ihre Client-Kennung und, bei einem vertraulichen Client, ihr Geheimnis werden beim Speichern erzeugt und auf ihrer Seite angezeigt.</translation>
     </message>
 </context>
 <context>
