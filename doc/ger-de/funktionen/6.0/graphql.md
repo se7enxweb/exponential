@@ -87,7 +87,7 @@ Phasen hinzufügen, steht unter [Was als Nächstes kommt](#was-als-nächstes-kom
    end point      /api/graphql
    library        webonyx/graphql-php 15.39.0
    limits         depth 12, complexity 1000, list 100 (default 25)
-   introspection  signed-in
+   introspection  enabled
    naming         identifier
    schema         50c68965a5da, 88 classes, 828 fields
    string only    cjwnewsletteredition cjwnewsletterlist cjwnewsletterlistvirtual ezgmaplocation ezmultioption ezoption ezsrrating ezsubtreesubscription eztags ngclasslist ngenhancedlink sckenhancedselection xrowmetadata
@@ -260,7 +260,8 @@ im Benennungsstil des Siteaccess, für die Klassen und Attribute, die das Schema
 | `fields[].options` | die Auswahlmöglichkeiten eines Attributs `ezselection` (`id`, `name`); leer bei jedem anderen Datentyp |
 
 Die Antwort ist das Schema, deshalb ist sie dort erlaubt, wo [Introspection](#sicherheit) es ist: standardmäßig für
-angemeldete Anfragen (`Introspection=signed-in`), sonst abgelehnt mit `INTROSPECTION_DISABLED`. Ein Generator meldet
+jede Anfrage (`Introspection=enabled`, jede sieht die Klassen, die sie lesen darf); mit `Introspection=signed-in` werden
+anonyme Anfragen mit `INTROSPECTION_DISABLED` abgelehnt. Ein Generator meldet
 sich mit einem persönlichen API-Schlüssel an (`graphql:read` genügt), liest `contentClasses` und
 `siteaccess { schemaHash }` zusammen und schreibt seine Typen nur dann neu, wenn sich der Hash geändert hat. Dieselbe
 Übersicht, ohne Anmeldung, gibt `./console exp:graphql:schema --format=summary --siteaccess=<siteaccess>`.
@@ -1425,9 +1426,9 @@ und muss sie `SubscriptionMaxDuration` lang offen lassen.
   Benutzers es erlauben. `AnonymousAllowedFieldList[]` nennt die Adressen, die öffentlich sein sollen
   (`contact/public_email`, oder `*/public_email` in jeder Klasse); `AnonymousHiddenDatatypeList[]` allein, eine leere
   Liste, schaltet die Regel ab.
-- **Introspection** (das Schema lesen, wie es ein GraphQL-Client oder der Playground tut) ist standardmäßig nur für
-  angemeldete Anfragen erlaubt (`Introspection=signed-in`): Anonyme Besucher können Abfragen ausführen, aber das Schema
-  nicht auflisten. `enabled` erlaubt sie allen, `disabled` niemandem (die Konsolenbefehle geben es trotzdem aus).
+- **Introspection** (das Schema lesen, wie es ein GraphQL-Client oder der Playground tut) ist standardmäßig für jede
+  Anfrage erlaubt (`Introspection=enabled`): Anonyme Besucher lesen den öffentlichen Vertrag, nur die Klassen, die sie
+  lesen dürfen. `signed-in` beschränkt sie auf angemeldete Anfragen, `disabled` erlaubt sie niemandem (die Konsolenbefehle geben es trotzdem aus).
 - **Grenzen, geprüft, bevor eine Abfrage läuft.** `MaxDepth` (12): die tiefste Verschachtelung von Feldern.
   `MaxComplexity` (1000): Jedes Feld zählt 1, ein Listenfeld zählt sein `limit` oder `first` (oder `DefaultListLimit`)
   mal die Felder darunter, sodass eine Liste von 100 Einträgen mit einer Liste von 100 darunter sofort abgelehnt wird:

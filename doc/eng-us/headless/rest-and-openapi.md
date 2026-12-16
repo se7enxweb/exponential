@@ -187,13 +187,15 @@ The same credentials as the GraphQL API ([Authentication](authentication.md)), a
 |---|---|---|
 | `Enabled` | `graphql` | `graphql`: on wherever the GraphQL API is on (one switch for headless); `enabled` (with `SiteAccessList[]`) or `disabled` |
 | `SiteAccessList[]` | empty | with `Enabled=enabled`: the siteaccesses; empty: all |
-| `SchemaAccess` | `graphql` | who reads the OpenAPI document, the classes and the SDL: `graphql` follows graphql.ini `Introspection` (signed-in by default); `signed-in`, `enabled` or `disabled`. `/version` is always open |
+| `SchemaAccess` | `graphql` | who reads the OpenAPI document, the classes and the SDL: `graphql` follows graphql.ini `Introspection` (everybody by default: anonymous requests read the public contract); `signed-in`, `enabled` or `disabled`. `/version` is always open |
 | `DefaultLimit`, `MaxLimit` | 25, 100 | page sizes |
 | `AnonymousMaxAge` | 60 | seconds a shared cache may keep an anonymous answer |
 | `ImageAliases[]` | `original` | the aliases an image field lists by default |
 
-Switch headless on in one command: `./console exp:graphql:enable --siteaccess=site --apply` (see
-[Operations](operations.md#switching-the-api-on)); the REST API follows.
+Headless is on by default in every siteaccess (graphql.ini `Enabled=enabled`); the REST API follows. Switch it off with
+`./console exp:graphql:disable --siteaccess=site --apply`, or set up CORS and a key in one command with
+`./console exp:graphql:enable --siteaccess=site --origin=... --key-for=... --apply` (see
+[Operations](operations.md#switching-the-api-on)).
 
 ## When a class changes
 
