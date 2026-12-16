@@ -59,32 +59,32 @@
 {* Clear all and by tag, each confirmed in place *}
 <div class="a4-toolbar">
     <details class="a4-setup-confirm">
-        <summary class="a4-btn a4-btn-primary">{'Clear all caches…'|i18n( 'design/admin/setup/cache' )}</summary>
+        <summary class="a4-btn a4-btn-primary"><span class="a4-icon a4-bi-eraser" aria-hidden="true"></span>{'Clear all caches…'|i18n( 'design/admin/setup/cache' )}</summary>
         <div class="a4-setup-confirm-body">
             <p><strong>{'These %count caches are cleared:'|i18n( 'design/admin/setup/cache',, hash( '%count', $cache_all.names|count ) )}</strong></p>
             <ul>{foreach $cache_all.names as $cp_name}<li>{$cp_name|wash}</li>{/foreach}</ul>
             <p>{'The site is slow until they are made again, on every server that shares var/.'|i18n( 'design/admin/setup/cache' )}{if $cache_all.restart} {'Restart Velocity afterwards: it keeps settings in memory.'|i18n( 'design/admin/setup/cache' )}{/if}</p>
             <p><code>php bin/php/ezcache.php --clear-all --allow-root-user</code></p>
-            <input class="a4-btn a4-btn-danger" type="submit" name="ClearAllCacheButton" value="{'Clear all caches'|i18n( 'design/admin/setup/cache' )}" />
+            <button class="a4-btn a4-btn-danger" type="submit" name="ClearAllCacheButton" value="{'Clear all caches'|i18n( 'design/admin/setup/cache' )}"><span class="a4-icon a4-bi-eraser" aria-hidden="true"></span>{'Clear all caches'|i18n( 'design/admin/setup/cache' )}</button>
         </div>
     </details>
     {foreach $cp_tag_buttons as $cp_tag}
     {set $cp_consequence = $cache_tags[$cp_tag.tag]}
     <details class="a4-setup-confirm">
-        <summary class="a4-btn">{$cp_tag.label|wash}…</summary>
+        <summary class="a4-btn"><span class="a4-icon a4-bi-eraser" aria-hidden="true"></span>{$cp_tag.label|wash}…</summary>
         <div class="a4-setup-confirm-body">
             <p><strong>{'The caches tagged %tag:'|i18n( 'design/admin/setup/cache',, hash( '%tag', $cp_tag.tag ) )}</strong></p>
             <ul>{foreach $cp_consequence.names as $cp_name}<li>{$cp_name|wash}</li>{/foreach}</ul>
             {if $cp_consequence.restart}<p>{'Restart Velocity afterwards: it keeps settings in memory.'|i18n( 'design/admin/setup/cache' )}</p>{/if}
             <p><code>php bin/php/ezcache.php --clear-tag={$cp_tag.tag|wash} --allow-root-user</code></p>
-            <input class="a4-btn a4-btn-danger" type="submit" name="{$cp_tag.name|wash}" value="{$cp_tag.label|wash}" />
+            <button class="a4-btn a4-btn-danger" type="submit" name="{$cp_tag.name|wash}" value="{$cp_tag.label|wash}"><span class="a4-icon a4-bi-eraser" aria-hidden="true"></span>{$cp_tag.label|wash}</button>
         </div>
     </details>
     {/foreach}
     {if $cache_sizes}
         <a class="a4-btn" href={'/setup/cache'|ezurl}>{'Without sizes (faster)'|i18n( 'design/admin/setup/cache' )}</a>
     {else}
-        <a class="a4-btn" href={'/setup/cache/(sizes)/1'|ezurl}>{'Measure sizes'|i18n( 'design/admin/setup/cache' )}</a>
+        <a class="a4-btn" href={'/setup/cache/(sizes)/1'|ezurl}><span class="a4-icon a4-bi-arrow-clockwise" aria-hidden="true"></span>{'Measure sizes'|i18n( 'design/admin/setup/cache' )}</a>
     {/if}
     <p class="a4-meta">{if $cache_sizes}{'Sizes were measured for this view, within three seconds; a size marked ≥ was cut short.'|i18n( 'design/admin/setup/cache' )}{else}{'Sizes are measured only on request, as that reads every file.'|i18n( 'design/admin/setup/cache' )}{/if}</p>
 <p class="a4-meta">{if $cache_overview.audit}{'Last cleared comes from the audit trail, with who cleared: clears through this page, System information, ./console exp:cache and bin/php/ezcache.php (which exp:velocity deploy runs) are recorded; a shell is named by its operating system user.'|i18n( 'design/admin/setup/cache' )}{if $cache_overview.audit_who|not} {'Who cleared is shown to users who may read the system channel of the audit.'|i18n( 'design/admin/setup/cache' )}{/if}{else}{'Last cleared comes from the expiry times the kernel records; the audit trail is not available here.'|i18n( 'design/admin/setup/cache' )}{/if}</p>
@@ -157,12 +157,12 @@
     {if $cp_group.ids}
     <div class="a4-setup-group-foot">
         <details class="a4-setup-confirm">
-            <summary class="a4-btn">{'Clear this group…'|i18n( 'design/admin/setup/cache' )}</summary>
+            <summary class="a4-btn"><span class="a4-icon a4-bi-eraser" aria-hidden="true"></span>{'Clear this group…'|i18n( 'design/admin/setup/cache' )}</summary>
             <div class="a4-setup-confirm-body">
                 <p><strong>{'These %count caches are cleared:'|i18n( 'design/admin/setup/cache',, hash( '%count', $cp_group.ids|count ) )}</strong></p>
                 <ul>{foreach $cp_group.items as $cp_item}{if $cp_item.enabled}<li>{$cp_item.name|wash}</li>{/if}{/foreach}</ul>
                 {if $cp_group.restart}<p>{'Restart Velocity afterwards: it keeps settings in memory.'|i18n( 'design/admin/setup/cache' )}</p>{/if}
-                <button class="a4-btn a4-btn-danger" type="submit" name="ClearGroupButton" value="{$cp_key|wash}">{'Clear %group'|i18n( 'design/admin/setup/cache',, hash( '%group', $cp_group.title|wash ) )}</button>
+                <button class="a4-btn a4-btn-danger" type="submit" name="ClearGroupButton" value="{$cp_key|wash}"><span class="a4-icon a4-bi-eraser" aria-hidden="true"></span>{'Clear %group'|i18n( 'design/admin/setup/cache',, hash( '%group', $cp_group.title|wash ) )}</button>
             </div>
         </details>
         <code>{$cp_group.command|wash}</code>
@@ -176,17 +176,17 @@
             <div class="a4-setup-server-text"><strong>{'Whole pages (HTTP cache)'|i18n( 'design/admin/setup/cache' )}</strong> <span class="a4-badge {if $http_cache_enabled}is-ok{/if}">{if $http_cache_enabled}{'enabled'|i18n( 'design/admin/setup/cache' )}{else}{'off'|i18n( 'design/admin/setup/cache' )}{/if}</span>
                 <small>{'Hit rates and entries are on'|i18n( 'design/admin/setup/cache' )} <a href="{'/setup/info'|ezurl( 'no' )}#http-cache">{'System information'|i18n( 'design/admin/setup/cache' )}</a>. {'Publishing already purges the pages it affects.'|i18n( 'design/admin/setup/cache' )}</small></div>
             <div class="a4-actions">
-                <input class="a4-btn a4-btn-small" type="submit" name="ClearHttpCacheButton" value="{'Clear HTTP cache'|i18n( 'design/admin/setup/cache' )}"{if $http_cache_enabled|not} disabled="disabled"{/if} />
-                <button class="a4-btn a4-btn-small" type="submit" name="HttpCacheAction" value="gc"{if $http_cache_enabled|not} disabled="disabled"{/if}>{'Remove dead entries'|i18n( 'design/admin/setup/cache' )}</button>
-                <button class="a4-btn a4-btn-small" type="submit" name="HttpCacheAction" value="reset"{if $http_cache_enabled|not} disabled="disabled"{/if}>{'Reset counters'|i18n( 'design/admin/setup/cache' )}</button>
+                <button class="a4-btn a4-btn-small" type="submit" name="ClearHttpCacheButton" value="{'Clear HTTP cache'|i18n( 'design/admin/setup/cache' )}"{if $http_cache_enabled|not} disabled="disabled"{/if}><span class="a4-icon a4-bi-eraser" aria-hidden="true"></span>{'Clear HTTP cache'|i18n( 'design/admin/setup/cache' )}</button>
+                <button class="a4-btn a4-btn-small" type="submit" name="HttpCacheAction" value="gc"{if $http_cache_enabled|not} disabled="disabled"{/if}><span class="a4-icon a4-bi-trash" aria-hidden="true"></span>{'Remove dead entries'|i18n( 'design/admin/setup/cache' )}</button>
+                <button class="a4-btn a4-btn-small" type="submit" name="HttpCacheAction" value="reset"{if $http_cache_enabled|not} disabled="disabled"{/if}><span class="a4-icon a4-bi-arrow-counterclockwise" aria-hidden="true"></span>{'Reset counters'|i18n( 'design/admin/setup/cache' )}</button>
             </div>
         </li>
         <li>
             <div class="a4-setup-server-text"><strong>{'Database query results (SQL query cache)'|i18n( 'design/admin/setup/cache' )}</strong> <span class="a4-badge {if $query_cache_enabled}is-ok{/if}">{if $query_cache_enabled}{$query_cache_mode|wash}{else}{'off'|i18n( 'design/admin/setup/cache' )}{/if}</span>
                 <small>{'Writes already invalidate the tables they touch; clear it after changing the database outside Exponential.'|i18n( 'design/admin/setup/cache' )}</small></div>
             <div class="a4-actions">
-                <input class="a4-btn a4-btn-small" type="submit" name="ClearQueryCacheButton" value="{'Clear query cache'|i18n( 'design/admin/setup/cache' )}" />
-                <button class="a4-btn a4-btn-small" type="submit" name="QueryCacheAction" value="reset">{'Reset the counters'|i18n( 'design/admin/setup/cache' )}</button>
+                <button class="a4-btn a4-btn-small" type="submit" name="ClearQueryCacheButton" value="{'Clear query cache'|i18n( 'design/admin/setup/cache' )}"><span class="a4-icon a4-bi-eraser" aria-hidden="true"></span>{'Clear query cache'|i18n( 'design/admin/setup/cache' )}</button>
+                <button class="a4-btn a4-btn-small" type="submit" name="QueryCacheAction" value="reset"><span class="a4-icon a4-bi-arrow-counterclockwise" aria-hidden="true"></span>{'Reset the counters'|i18n( 'design/admin/setup/cache' )}</button>
             </div>
         </li>
         <li>
@@ -194,9 +194,9 @@
                 <small>{'Each request writes how many statements it ran to var/tmp/sql_profile.log, on every server.'|i18n( 'design/admin/setup/cache' )}</small></div>
             <div class="a4-actions">
             {if $sql_profile_on}
-                <button class="a4-btn a4-btn-small" type="submit" name="SQLProfileAction" value="off">{'Switch the SQL profile off'|i18n( 'design/admin/setup/cache' )}</button>
+                <button class="a4-btn a4-btn-small" type="submit" name="SQLProfileAction" value="off"><span class="a4-icon a4-bi-toggle-off" aria-hidden="true"></span>{'Switch the SQL profile off'|i18n( 'design/admin/setup/cache' )}</button>
             {else}
-                <button class="a4-btn a4-btn-small" type="submit" name="SQLProfileAction" value="on">{'Switch the SQL profile on'|i18n( 'design/admin/setup/cache' )}</button>
+                <button class="a4-btn a4-btn-small" type="submit" name="SQLProfileAction" value="on"><span class="a4-icon a4-bi-toggle-on" aria-hidden="true"></span>{'Switch the SQL profile on'|i18n( 'design/admin/setup/cache' )}</button>
             {/if}
             </div>
         </li>
@@ -206,7 +206,7 @@
                 <span class="a4-badge">{'%files files, %size'|i18n( 'design/admin/setup/cache',, hash( '%files', $velocity_cache.files|wash, '%size', $velocity_cache.size|wash ) )}</span>
                 <small>{'Pages Velocity answers without PHP, for a few seconds each.'|i18n( 'design/admin/setup/cache' )} {if $velocity_cache.cleared}{'Last cleared %time.'|i18n( 'design/admin/setup/cache',, hash( '%time', $velocity_cache.cleared|wash ) )}{/if} <code>./console exp:velocity cache clear --apply</code></small></div>
             <div class="a4-actions">
-                <input class="a4-btn a4-btn-small" type="submit" name="ClearVelocityCacheButton" value="{'Clear Velocity\'s response cache'|i18n( 'design/admin/setup/cache' )}" />
+                <button class="a4-btn a4-btn-small" type="submit" name="ClearVelocityCacheButton" value="{'Clear Velocity\'s response cache'|i18n( 'design/admin/setup/cache' )}"><span class="a4-icon a4-bi-eraser" aria-hidden="true"></span>{'Clear Velocity\'s response cache'|i18n( 'design/admin/setup/cache' )}</button>
             </div>
         </li>
         {/if}
@@ -214,14 +214,14 @@
             <div class="a4-setup-server-text"><strong>{'OPcache (compiled PHP scripts)'|i18n( 'design/admin/setup/cache' )}</strong> <span class="a4-badge">{$php_cache_state.opcache.text|wash}</span>
                 <small>{'Of the server process that answered this page only; another server or pool keeps its own.'|i18n( 'design/admin/setup/cache' )}</small></div>
             <div class="a4-actions">
-                <input class="a4-btn a4-btn-small" type="submit" name="ResetOPcacheButton" value="{'Reset OPcache'|i18n( 'design/admin/setup/cache' )}"{if $php_cache_state.opcache.available|not} disabled="disabled"{/if} />
+                <button class="a4-btn a4-btn-small" type="submit" name="ResetOPcacheButton" value="{'Reset OPcache'|i18n( 'design/admin/setup/cache' )}"{if $php_cache_state.opcache.available|not} disabled="disabled"{/if}><span class="a4-icon a4-bi-arrow-counterclockwise" aria-hidden="true"></span>{'Reset OPcache'|i18n( 'design/admin/setup/cache' )}</button>
             </div>
         </li>
         <li>
             <div class="a4-setup-server-text"><strong>{'APCu (data in shared memory)'|i18n( 'design/admin/setup/cache' )}</strong> <span class="a4-badge">{$php_cache_state.apcu.text|wash}</span>
                 <small>{'Every entry any application stored there is gone, including the memory tier of Velocity\'s response cache.'|i18n( 'design/admin/setup/cache' )}</small></div>
             <div class="a4-actions">
-                <input class="a4-btn a4-btn-small" type="submit" name="ClearAPCuButton" value="{'Empty APCu'|i18n( 'design/admin/setup/cache' )}"{if $php_cache_state.apcu.available|not} disabled="disabled"{/if} />
+                <button class="a4-btn a4-btn-small" type="submit" name="ClearAPCuButton" value="{'Empty APCu'|i18n( 'design/admin/setup/cache' )}"{if $php_cache_state.apcu.available|not} disabled="disabled"{/if}><span class="a4-icon a4-bi-eraser" aria-hidden="true"></span>{'Empty APCu'|i18n( 'design/admin/setup/cache' )}</button>
             </div>
         </li>
     </ul>
@@ -233,14 +233,14 @@
 <div class="a4-toolbar is-sticky" id="exp-cache-selected">
     <label class="a4-btn a4-btn-small" for="exp-cache-select-all" hidden id="exp-cache-select-all-label"><input type="checkbox" id="exp-cache-select-all" /> {'Select all shown'|i18n( 'design/admin/setup/cache' )}</label>
     <span class="a4-meta" id="exp-cache-selection" role="status" aria-live="polite">{'Tick caches in the lists above, then clear them.'|i18n( 'design/admin/setup/cache' )}</span>
-    <input class="a4-btn a4-btn-primary" type="submit" name="ClearCacheButton" id="exp-cache-clear-selected" value="{'Clear selected'|i18n( 'design/admin/setup/cache' )}" />
+    <button class="a4-btn a4-btn-primary" type="submit" name="ClearCacheButton" id="exp-cache-clear-selected" value="{'Clear selected'|i18n( 'design/admin/setup/cache' )}"><span class="a4-icon a4-bi-eraser" aria-hidden="true"></span>{'Clear selected'|i18n( 'design/admin/setup/cache' )}</button>
 </div>
 <div class="a4-notice is-warn" id="exp-cache-confirm" hidden role="alertdialog" aria-labelledby="exp-cache-confirm-title">
     <p><strong id="exp-cache-confirm-title">{'These caches are cleared:'|i18n( 'design/admin/setup/cache' )}</strong></p>
     <ul id="exp-cache-confirm-list"></ul>
     <div class="a4-actions">
-        <button class="a4-btn a4-btn-danger" type="button" id="exp-cache-confirm-yes">{'Clear them'|i18n( 'design/admin/setup/cache' )}</button>
-        <button class="a4-btn" type="button" id="exp-cache-confirm-no">{'Cancel'|i18n( 'design/admin/setup/cache' )}</button>
+        <button class="a4-btn a4-btn-danger" type="button" id="exp-cache-confirm-yes"><span class="a4-icon a4-bi-eraser" aria-hidden="true"></span>{'Clear them'|i18n( 'design/admin/setup/cache' )}</button>
+        <button class="a4-btn" type="button" id="exp-cache-confirm-no"><span class="a4-icon a4-bi-x-lg" aria-hidden="true"></span>{'Cancel'|i18n( 'design/admin/setup/cache' )}</button>
     </div>
 </div>
 
@@ -279,8 +279,8 @@
             </div>
         </div>
         <div class="a4-actions">
-            <input class="a4-btn a4-btn-primary" id="staticcache-start" type="submit" name="RegenerateStaticCacheButton" value="{'Create new'|i18n( 'design/admin/setup/cache' )}" title="{'Fetches every url of the chosen site that the site itself links to and stores the page, so the web server can answer the next visitor from a file instead of starting the CMS. This can take some time on a large site. If you encounter time-out problems, use the &quot;bin/php/makestaticcache.php&quot; shell script.'|i18n( 'design/admin/setup/cache' )}" />
-            <input class="a4-btn" id="staticcache-stop" type="button" disabled="disabled" value="{'Stop'|i18n( 'design/admin/setup/cache' )}" />
+            <button class="a4-btn a4-btn-primary" id="staticcache-start" type="submit" name="RegenerateStaticCacheButton" value="{'Create new'|i18n( 'design/admin/setup/cache' )}" title="{'Fetches every url of the chosen site that the site itself links to and stores the page, so the web server can answer the next visitor from a file instead of starting the CMS. This can take some time on a large site. If you encounter time-out problems, use the &quot;bin/php/makestaticcache.php&quot; shell script.'|i18n( 'design/admin/setup/cache' )}"><span class="a4-icon a4-bi-arrow-clockwise" aria-hidden="true"></span>{'Create new'|i18n( 'design/admin/setup/cache' )}</button>
+            <button class="a4-btn" id="staticcache-stop" type="button" disabled="disabled" value="{'Stop'|i18n( 'design/admin/setup/cache' )}"><span class="a4-icon a4-bi-stop-fill" aria-hidden="true"></span>{'Stop'|i18n( 'design/admin/setup/cache' )}</button>
             <span id="staticcache-status"></span>
         </div>
         {if $static_cache_enabled|not}

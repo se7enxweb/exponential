@@ -169,7 +169,7 @@
 
 <div class="a4-toolbar is-bottom">
     <div class="a4-actions">
-        <button type="submit" class="a4-btn a4-btn-primary" name="StoreButton" value="1" title="{'Click this button to store changes if you have modified any of the fields above.'|i18n( 'design/admin/trigger/list' )}">{'Apply changes'|i18n( 'design/admin/trigger/list' )}</button>
+        <button type="submit" class="a4-btn a4-btn-primary" name="StoreButton" value="1" title="{'Click this button to store changes if you have modified any of the fields above.'|i18n( 'design/admin/trigger/list' )}"><span class="a4-icon a4-bi-floppy" aria-hidden="true"></span>{'Apply changes'|i18n( 'design/admin/trigger/list' )}</button>
     </div>
     <p class="a4-meta">{'A change takes effect for the next operation; processes already waiting keep the workflow they started with.'|i18n( 'design/admin/trigger/list' )} <span id="trigger-changed-count" aria-live="polite"></span></p>
 </div>
@@ -201,7 +201,7 @@
 </div>
 <div class="a4-toolbar is-bottom">
     <div class="a4-actions">
-        <button type="submit" class="a4-btn a4-btn-outline-danger" name="RemoveButton" value="1">{'Remove selected'|i18n( 'design/admin/trigger/list' )}</button>
+        <button type="submit" class="a4-btn a4-btn-outline-danger" name="RemoveButton" value="1"><span class="a4-icon a4-bi-trash" aria-hidden="true"></span>{'Remove selected'|i18n( 'design/admin/trigger/list' )}</button>
     </div>
     <p class="a4-meta">{'Removing one of these changes nothing that runs now: an operation not offered here does not run its triggers. The workflow stays.'|i18n( 'design/admin/trigger/list' )}</p>
 </div>

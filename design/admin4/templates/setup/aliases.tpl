@@ -137,7 +137,7 @@
     </dl>
     {if and( $can_manage, $d.source, or( $d.source.paused, $d.source.failures|gt( 0 ) ) )}
     <form method="post" action={'setup/aliases'|ezurl}>
-        <button type="submit" class="a4-btn" name="ResetSourceButton" value="1">{'Reset the failures and ask the source again'|i18n( 'design/admin/setup/aliases' )}</button>
+        <button type="submit" class="a4-btn" name="ResetSourceButton" value="1"><span class="a4-icon a4-bi-arrow-counterclockwise" aria-hidden="true"></span>{'Reset the failures and ask the source again'|i18n( 'design/admin/setup/aliases' )}</button>
     </form>
     {/if}
     </div>
@@ -178,7 +178,7 @@
         <details class="a4-confirm">
             <summary class="a4-btn">{'Rotate the key'|i18n( 'design/admin/setup/aliases' )}</summary>
             <p>{'Addresses signed with the current key keep working for the grace period (SigningKeyGrace), then they answer placeholders until the pages are made again.'|i18n( 'design/admin/setup/aliases' )}</p>
-            <button type="submit" class="a4-btn a4-btn-danger" name="RotateKeyButton" value="1">{'Rotate now'|i18n( 'design/admin/setup/aliases' )}</button>
+            <button type="submit" class="a4-btn a4-btn-danger" name="RotateKeyButton" value="1"><span class="a4-icon a4-bi-arrow-clockwise" aria-hidden="true"></span>{'Rotate now'|i18n( 'design/admin/setup/aliases' )}</button>
         </details>
     </form>
     {/if}
@@ -225,7 +225,7 @@
     </dl>
     {if and( $can_manage, $job.can_cancel )}
     <form method="post" action={'setup/aliases'|ezurl} id="ia-job-cancel">
-        <button type="submit" class="a4-btn a4-btn-outline-danger" name="CancelJobButton" value="{$job.id}">{'Cancel this job'|i18n( 'design/admin/setup/aliases' )}</button>
+        <button type="submit" class="a4-btn a4-btn-outline-danger" name="CancelJobButton" value="{$job.id}"><span class="a4-icon a4-bi-x-lg" aria-hidden="true"></span>{'Cancel this job'|i18n( 'design/admin/setup/aliases' )}</button>
     </form>
     {/if}
     </div>
@@ -257,11 +257,11 @@
     {if $can_manage}
     <form method="post" action={'setup/aliases'|ezurl} class="a4-row">
         {if $bulk_pause}
-        <button type="submit" class="a4-btn a4-btn-primary" name="ResumeBulkButton" value="1">{'Resume bulk runs'|i18n( 'design/admin/setup/aliases' )}</button>
+        <button type="submit" class="a4-btn a4-btn-primary" name="ResumeBulkButton" value="1"><span class="a4-icon a4-bi-play-fill" aria-hidden="true"></span>{'Resume bulk runs'|i18n( 'design/admin/setup/aliases' )}</button>
         {else}
         <label class="a4-sr-only" for="ia-pause-reason">{'Reason (optional)'|i18n( 'design/admin/setup/aliases' )}</label>
         <input type="text" class="a4-input a4-setup-alias-reason" id="ia-pause-reason" name="PauseReason" maxlength="200" placeholder="{'Reason (optional)'|i18n( 'design/admin/setup/aliases' )|wash}" />
-        <button type="submit" class="a4-btn" name="PauseBulkButton" value="1">{'Pause bulk runs'|i18n( 'design/admin/setup/aliases' )}</button>
+        <button type="submit" class="a4-btn" name="PauseBulkButton" value="1"><span class="a4-icon a4-bi-pause-fill" aria-hidden="true"></span>{'Pause bulk runs'|i18n( 'design/admin/setup/aliases' )}</button>
         {/if}
     </form>
     {/if}
@@ -325,7 +325,7 @@
         <label class="a4-check"><input type="checkbox" name="Run[overwrite]" value="1"{if $run_input.overwrite} checked="checked"{/if} /> <span>{'Overwrite files that differ (resync)'|i18n( 'design/admin/setup/aliases' )}</span></label>
     </div>
     <div class="a4-actions">
-        <button type="submit" class="a4-btn a4-btn-primary" name="StartRunButton" value="1">{'Start the run'|i18n( 'design/admin/setup/aliases' )}</button>
+        <button type="submit" class="a4-btn a4-btn-primary" name="StartRunButton" value="1"><span class="a4-icon a4-bi-play-fill" aria-hidden="true"></span>{'Start the run'|i18n( 'design/admin/setup/aliases' )}</button>
     </div>
     </form>
     </div>
@@ -355,7 +355,7 @@
     <td><span class="a4-badge{switch match=$ia_job.state}{case match='done'} is-ok{/case}{case match='dead'} is-bad{/case}{case match='running'} is-info{/case}{case match='cancelled'}{/case}{case} is-warn{/case}{/switch}">{$ia_job.state|wash}</span></td>
     <td class="a4-num">{if $ia_job.total|gt( 0 )}{$ia_job.done} / {$ia_job.total}{else}&mdash;{/if}</td>
     <td class="a4-nowrap">{$ia_job.created|l10n( shortdatetime )}</td>
-    <td>{if and( $can_manage, $ia_job.can_cancel )}<form method="post" action={'setup/aliases'|ezurl}><button type="submit" class="a4-btn a4-btn-small" name="CancelJobButton" value="{$ia_job.id}">{'Cancel'|i18n( 'design/admin/setup/aliases' )}</button></form>{/if}</td>
+    <td>{if and( $can_manage, $ia_job.can_cancel )}<form method="post" action={'setup/aliases'|ezurl}><button type="submit" class="a4-btn a4-btn-small" name="CancelJobButton" value="{$ia_job.id}"><span class="a4-icon a4-bi-x-lg" aria-hidden="true"></span>{'Cancel'|i18n( 'design/admin/setup/aliases' )}</button></form>{/if}</td>
 </tr>
 {/foreach}
 </tbody>
@@ -382,7 +382,7 @@
         </select>
         <label class="a4-sr-only" for="ia-test-id">{'Id'|i18n( 'design/admin/setup/aliases' )}</label>
         <input type="text" inputmode="numeric" class="a4-input" id="ia-test-id" name="TestImageID" maxlength="10" value="{if $test_node|gt( 0 )}{$test_node}{elseif $test_object|gt( 0 )}{$test_object}{/if}" />
-        <button type="submit" class="a4-btn a4-btn-primary" name="TestImageButton" value="1">{'Show'|i18n( 'design/admin/setup/aliases' )}</button>
+        <button type="submit" class="a4-btn a4-btn-primary" name="TestImageButton" value="1"><span class="a4-icon a4-bi-clipboard-check" aria-hidden="true"></span>{'Show'|i18n( 'design/admin/setup/aliases' )}</button>
     </form>
 
     {if $test_image}
@@ -416,7 +416,7 @@
             <td><code class="a4-setup-alias-path">{$ia_alias.url|wash}</code></td>
             <td>{if $can_manage}<form method="post" action={'setup/aliases'|ezurl}>
                 <input type="hidden" name="TestNodeID" value="{$test_node}" /><input type="hidden" name="TestObjectID" value="{$test_object}" />
-                <button type="submit" class="a4-btn a4-btn-small" name="MakeAliasButton" value="{concat( $ia_image.attribute, '|', $ia_image.version, '|', $ia_image.language, '|', $ia_alias.alias, '|', $ia_alias.siteaccess )|wash}">{if $ia_alias.exists}{'Check'|i18n( 'design/admin/setup/aliases' )}{else}{'Make'|i18n( 'design/admin/setup/aliases' )}{/if}</button>
+                <button type="submit" class="a4-btn a4-btn-small" name="MakeAliasButton" value="{concat( $ia_image.attribute, '|', $ia_image.version, '|', $ia_image.language, '|', $ia_alias.alias, '|', $ia_alias.siteaccess )|wash}"><span class="a4-icon a4-bi-clipboard-check" aria-hidden="true"></span>{if $ia_alias.exists}{'Check'|i18n( 'design/admin/setup/aliases' )}{else}{'Make'|i18n( 'design/admin/setup/aliases' )}{/if}</button>
             </form>{/if}</td>
         </tr>
         {/foreach}
@@ -453,7 +453,7 @@
             </select></div>
         <div class="a4-field a4-field-wide"><label for="ia-source-path">{'Storage path (optional)'|i18n( 'design/admin/setup/aliases' )}</label>
             <input type="text" class="a4-input" id="ia-source-path" name="SourcePath" maxlength="500" placeholder="var/site/storage/images/..." /></div>
-        <div class="a4-field"><button type="submit" class="a4-btn a4-btn-primary" name="TestSourceButton" value="1">{'Test the connection'|i18n( 'design/admin/setup/aliases' )}</button></div>
+        <div class="a4-field"><button type="submit" class="a4-btn a4-btn-primary" name="TestSourceButton" value="1"><span class="a4-icon a4-bi-clipboard-check" aria-hidden="true"></span>{'Test the connection'|i18n( 'design/admin/setup/aliases' )}</button></div>
     </form>
     {/if}
     {else}
@@ -491,7 +491,7 @@
         <input type="text" class="a4-input" id="ia-history-text" name="HistoryText" data-name="text" value="{$filter.text|wash}" maxlength="200" /></div>
     <div class="a4-field"><label for="ia-history-lines">{'Lines'|i18n( 'design/admin/setup/aliases' )}</label>
         <select class="a4-input" id="ia-history-lines" name="HistoryLines" data-name="lines">{foreach array( 50, 100, 200, 500 ) as $ia_lines}<option value="{$ia_lines}"{if eq( $filter.lines, $ia_lines )} selected="selected"{/if}>{$ia_lines}</option>{/foreach}</select></div>
-    <div class="a4-field"><button type="submit" class="a4-btn a4-btn-primary" name="HistoryFilterButton" value="1">{'Filter'|i18n( 'design/admin/setup/aliases' )}</button></div>
+    <div class="a4-field"><button type="submit" class="a4-btn a4-btn-primary" name="HistoryFilterButton" value="1"><span class="a4-icon a4-bi-search" aria-hidden="true"></span>{'Filter'|i18n( 'design/admin/setup/aliases' )}</button></div>
 </form>
 <p class="a4-row a4-setup-js-only" hidden><label class="a4-check" for="ia-follow"><input type="checkbox" id="ia-follow" checked="checked" /> <span>{'Follow: show new lines as they are written'|i18n( 'design/admin/setup/aliases' )}</span></label> <span class="a4-meta" id="ia-follow-state" aria-live="polite"></span></p>
 <div class="a4-table-wrap" role="region" aria-labelledby="ia-history-title" tabindex="0">
@@ -579,8 +579,8 @@
 {if $can_manage}
 <div class="a4-toolbar is-bottom">
     <div class="a4-actions">
-        <button type="submit" class="a4-btn" name="PreviewSettingsButton" value="1">{'Preview the changes'|i18n( 'design/admin/setup/aliases' )}</button>
-        <button type="submit" class="a4-btn a4-btn-primary" name="SaveSettingsButton" value="1">{'Save'|i18n( 'design/admin/setup/aliases' )}</button>
+        <button type="submit" class="a4-btn" name="PreviewSettingsButton" value="1"><span class="a4-icon a4-bi-eye" aria-hidden="true"></span>{'Preview the changes'|i18n( 'design/admin/setup/aliases' )}</button>
+        <button type="submit" class="a4-btn a4-btn-primary" name="SaveSettingsButton" value="1"><span class="a4-icon a4-bi-floppy" aria-hidden="true"></span>{'Save'|i18n( 'design/admin/setup/aliases' )}</button>
     </div>
 </div>
 {/if}

@@ -93,7 +93,7 @@
                 {/foreach}
             </select>
         </div>
-        <div class="a4-actions"><button type="submit" class="a4-btn a4-btn-primary">{'Create folder'|i18n( 'design/admin/content/bookmark' )}</button></div>
+        <div class="a4-actions"><button type="submit" class="a4-btn a4-btn-primary"><span class="a4-icon a4-bi-plus-lg" aria-hidden="true"></span>{'Create folder'|i18n( 'design/admin/content/bookmark' )}</button></div>
     </form>
     </div>
 </details>
@@ -126,7 +126,7 @@
                     <label for="bm-rename">{'New name'|i18n( 'design/admin/content/bookmark' )}</label>
                     <input type="text" id="bm-rename" name="FolderName" value="{$current.name|wash}" maxlength="255" required="required" autocomplete="off" />
                 </div>
-                <div class="a4-actions"><button type="submit" class="a4-btn a4-btn-primary">{'Save name'|i18n( 'design/admin/content/bookmark' )}</button></div>
+                <div class="a4-actions"><button type="submit" class="a4-btn a4-btn-primary"><span class="a4-icon a4-bi-floppy" aria-hidden="true"></span>{'Save name'|i18n( 'design/admin/content/bookmark' )}</button></div>
             </form>
             </div>
         </details>
@@ -146,14 +146,14 @@
                     </select>
                     <span class="a4-help">{'Its bookmarks and folders move with it.'|i18n( 'design/admin/content/bookmark' )}</span>
                 </div>
-                <div class="a4-actions"><button type="submit" class="a4-btn a4-btn-primary">{'Move folder'|i18n( 'design/admin/content/bookmark' )}</button></div>
+                <div class="a4-actions"><button type="submit" class="a4-btn a4-btn-primary"><span class="a4-icon a4-bi-arrows-move" aria-hidden="true"></span>{'Move folder'|i18n( 'design/admin/content/bookmark' )}</button></div>
             </form>
             {if or( $bp.current_siblings.first|not, $bp.current_siblings.last|not )}
             <form method="post" action={$bp.here|ezurl} class="a4-content-bookmark-inline-form a4-card-body">
                 <span class="a4-label">{'Order among its neighbours'|i18n( 'design/admin/content/bookmark' )}</span>
                 <div class="a4-actions a4-content-bookmark-actions-tight">
-                    {if $bp.current_siblings.first|not}<button type="submit" class="a4-btn a4-btn-small" name="BookmarkShiftButton" value="fup-{$current.id}">{'Move up'|i18n( 'design/admin/content/bookmark' )}</button>{/if}
-                    {if $bp.current_siblings.last|not}<button type="submit" class="a4-btn a4-btn-small" name="BookmarkShiftButton" value="fdown-{$current.id}">{'Move down'|i18n( 'design/admin/content/bookmark' )}</button>{/if}
+                    {if $bp.current_siblings.first|not}<button type="submit" class="a4-btn a4-btn-small" name="BookmarkShiftButton" value="fup-{$current.id}"><span class="a4-icon a4-bi-arrow-up" aria-hidden="true"></span>{'Move up'|i18n( 'design/admin/content/bookmark' )}</button>{/if}
+                    {if $bp.current_siblings.last|not}<button type="submit" class="a4-btn a4-btn-small" name="BookmarkShiftButton" value="fdown-{$current.id}"><span class="a4-icon a4-bi-arrow-down" aria-hidden="true"></span>{'Move down'|i18n( 'design/admin/content/bookmark' )}</button>{/if}
                 </div>
             </form>
             {/if}
@@ -173,7 +173,7 @@
                         <span>{'Remove everything inside with it (bookmarks: %all, folders: %folders).'|i18n( 'design/admin/content/bookmark',, hash( '%all', $current.count, '%folders', $current.subfolders ) )}</span></label>
                 </fieldset>
                 <p class="a4-help">{'Only bookmarks are removed, never the items they point to.'|i18n( 'design/admin/content/bookmark' )}</p>
-                <div class="a4-actions"><button type="submit" class="a4-btn a4-btn-danger">{'Remove folder'|i18n( 'design/admin/content/bookmark' )}</button></div>
+                <div class="a4-actions"><button type="submit" class="a4-btn a4-btn-danger"><span class="a4-icon a4-bi-trash" aria-hidden="true"></span>{'Remove folder'|i18n( 'design/admin/content/bookmark' )}</button></div>
             </form>
             </div>
         </details>
@@ -189,8 +189,8 @@
         <label for="bm-search">{'Find a bookmark'|i18n( 'design/admin/content/bookmark' )}</label>
         <div class="a4-searchrow">
             <input type="search" id="bm-search" name="q" value="{$bp.search|wash}" autocomplete="off" maxlength="100" aria-describedby="bm-search-help" />
-            <button type="submit" class="a4-btn a4-btn-primary">{'Search'|i18n( 'design/admin/content/bookmark' )}</button>
-            {if $bp.search|ne( '' )}<a class="a4-btn" href={$bp.base_sorted|ezurl}>{'Clear search'|i18n( 'design/admin/content/bookmark' )}</a>{/if}
+            <button type="submit" class="a4-btn a4-btn-primary"><span class="a4-icon a4-bi-search" aria-hidden="true"></span>{'Search'|i18n( 'design/admin/content/bookmark' )}</button>
+            {if $bp.search|ne( '' )}<a class="a4-btn" href={$bp.base_sorted|ezurl}><span class="a4-icon a4-bi-search" aria-hidden="true"></span>{'Clear search'|i18n( 'design/admin/content/bookmark' )}</a>{/if}
         </div>
         <span class="a4-help" id="bm-search-help">{if eq( $bp.scope_key, 'all' )}{'Searches the names, types, locations and folders of all your bookmarks.'|i18n( 'design/admin/content/bookmark' )}{else}{'Searches this folder only. Choose All bookmarks to search everywhere.'|i18n( 'design/admin/content/bookmark' )}{/if}</span>
     </div>
@@ -220,7 +220,7 @@
     {if $bp.count|gt( 0 )}
     <span class="a4-meta">{'%from to %to of %count'|i18n( 'design/admin/content/bookmark',, hash( '%from', sum( $bp.offset, 1 ), '%to', min( sum( $bp.offset, $bp.limit ), $bp.count ), '%count', $bp.count ) )}</span>
     <label class="a4-meta a4-content-bookmark-selectall" hidden><input type="checkbox" id="bm-select-all" /> {'Select all on this page'|i18n( 'design/admin/content/bookmark' )}</label>
-    <button type="submit" class="a4-btn a4-btn-primary a4-btn-small a4-content-bookmark-addtop" name="AddButton" value="1" title="{if ne( $bp.scope_key, 'all' )}{'Items you add go into this folder.'|i18n( 'design/admin/content/bookmark' )}{else}{'Add items to your personal bookmark list.'|i18n( 'design/admin/content/bookmark' )}{/if}">{'Add items'|i18n( 'design/admin/content/bookmark' )}</button>
+    <button type="submit" class="a4-btn a4-btn-primary a4-btn-small a4-content-bookmark-addtop" name="AddButton" value="1" title="{if ne( $bp.scope_key, 'all' )}{'Items you add go into this folder.'|i18n( 'design/admin/content/bookmark' )}{else}{'Add items to your personal bookmark list.'|i18n( 'design/admin/content/bookmark' )}{/if}"><span class="a4-icon a4-bi-plus-lg" aria-hidden="true"></span>{'Add items'|i18n( 'design/admin/content/bookmark' )}</button>
     {/if}
 </div>
 {if $bp.count|gt( 0 )}
@@ -238,17 +238,17 @@
 {if $bp.search|ne( '' )}
     <strong>{'No bookmark matches this search.'|i18n( 'design/admin/content/bookmark' )}</strong>
     {'Check the spelling, search for a shorter part of the name, or search all bookmarks.'|i18n( 'design/admin/content/bookmark' )}
-    <div class="a4-actions"><a class="a4-btn" href={$bp.base_sorted|ezurl}>{'Clear search'|i18n( 'design/admin/content/bookmark' )}</a>{if ne( $bp.scope_key, 'all' )} <a class="a4-btn" href={concat( 'content/bookmark', $bp.search_suffix )|ezurl}>{'Search all bookmarks'|i18n( 'design/admin/content/bookmark' )}</a>{/if}</div>
+    <div class="a4-actions"><a class="a4-btn" href={$bp.base_sorted|ezurl}><span class="a4-icon a4-bi-search" aria-hidden="true"></span>{'Clear search'|i18n( 'design/admin/content/bookmark' )}</a>{if ne( $bp.scope_key, 'all' )} <a class="a4-btn" href={concat( 'content/bookmark', $bp.search_suffix )|ezurl}><span class="a4-icon a4-bi-search" aria-hidden="true"></span>{'Search all bookmarks'|i18n( 'design/admin/content/bookmark' )}</a>{/if}</div>
 {elseif $summary.bookmarks|eq( 0 )}
     <strong>{'You have no bookmarks yet.'|i18n( 'design/admin/content/bookmark' )}</strong>
     {'Add items here, or choose Add to bookmarks in the menu of any item in the content tree.'|i18n( 'design/admin/content/bookmark' )}
-    <div class="a4-actions"><button type="submit" class="a4-btn a4-btn-primary" name="AddButton" value="1">{'Add items'|i18n( 'design/admin/content/bookmark' )}</button></div>
+    <div class="a4-actions"><button type="submit" class="a4-btn a4-btn-primary" name="AddButton" value="1"><span class="a4-icon a4-bi-plus-lg" aria-hidden="true"></span>{'Add items'|i18n( 'design/admin/content/bookmark' )}</button></div>
 {elseif eq( $bp.scope_key, 'top' )}
     <strong>{'Every bookmark is in a folder.'|i18n( 'design/admin/content/bookmark' )}</strong>
 {else}
     <strong>{'This folder is empty.'|i18n( 'design/admin/content/bookmark' )}</strong>
     {'Add items to it, or select bookmarks in another folder and move them here.'|i18n( 'design/admin/content/bookmark' )}
-    <div class="a4-actions"><button type="submit" class="a4-btn a4-btn-primary" name="AddButton" value="1">{'Add items'|i18n( 'design/admin/content/bookmark' )}</button></div>
+    <div class="a4-actions"><button type="submit" class="a4-btn a4-btn-primary" name="AddButton" value="1"><span class="a4-icon a4-bi-plus-lg" aria-hidden="true"></span>{'Add items'|i18n( 'design/admin/content/bookmark' )}</button></div>
 {/if}
 </div>
 {else}
@@ -291,10 +291,10 @@
             </div>
             <div class="a4-actions a4-content-bookmark-actions-tight">
                 {if and( eq( $item.kind, 'view' ), eq( $item.state, 'ok' ) )}
-                <a class="a4-btn a4-btn-small" href={concat( '/', $item.uri )|ezurl} aria-describedby="{$card_id}-title">{'Open'|i18n( 'design/admin/content/bookmark' )}</a>
+                <a class="a4-btn a4-btn-small" href={concat( '/', $item.uri )|ezurl} aria-describedby="{$card_id}-title"><span class="a4-icon a4-bi-box-arrow-in-right" aria-hidden="true"></span>{'Open'|i18n( 'design/admin/content/bookmark' )}</a>
                 {elseif or( eq( $item.state, 'gone' ), eq( $item.state, 'denied' ), eq( $item.kind, 'view' ) )|not}
-                <a class="a4-btn a4-btn-small" href={concat( 'content/view/full/', $item.node_id )|ezurl} aria-describedby="{$card_id}-title" title="{'View'|i18n( 'design/admin/content/bookmark' )|wash}">{'View'|i18n( 'design/admin/content/bookmark' )}</a>
-                {if $item.can_edit}<a class="a4-btn a4-btn-small" href={concat( 'content/edit/', $item.contentobject_id )|ezurl} aria-describedby="{$card_id}-title" title="{'Edit'|i18n( 'design/admin/content/bookmark' )|wash}">{'Edit'|i18n( 'design/admin/content/bookmark' )}</a>{/if}
+                <a class="a4-btn a4-btn-small" href={concat( 'content/view/full/', $item.node_id )|ezurl} aria-describedby="{$card_id}-title" title="{'View'|i18n( 'design/admin/content/bookmark' )|wash}"><span class="a4-icon a4-bi-box-arrow-in-right" aria-hidden="true"></span>{'View'|i18n( 'design/admin/content/bookmark' )}</a>
+                {if $item.can_edit}<a class="a4-btn a4-btn-small" href={concat( 'content/edit/', $item.contentobject_id )|ezurl} aria-describedby="{$card_id}-title" title="{'Edit'|i18n( 'design/admin/content/bookmark' )|wash}"><span class="a4-icon a4-bi-pencil" aria-hidden="true"></span>{'Edit'|i18n( 'design/admin/content/bookmark' )}</a>{/if}
                 {/if}
                 {if $bp.order_buttons}
                 <button type="submit" class="a4-btn a4-btn-small a4-btn-icon" name="BookmarkShiftButton" value="up-{$item.id}" title="{'Move up'|i18n( 'design/admin/content/bookmark' )|wash}" aria-label="{'Move %name up'|i18n( 'design/admin/content/bookmark',, hash( '%name', $item.name ) )|wash}"{if $bp.first_last.first|contains( $item.id )} disabled="disabled"{/if}><span class="a4-icon a4-bi-arrow-up" aria-hidden="true"></span></button>
@@ -328,7 +328,7 @@
                         <input type="text" id="{$card_id}-name" name="BookmarkRenameName[{$item.id}]" value="{$item.name|wash}" maxlength="255" autocomplete="off" />
                         <input type="hidden" name="BookmarkRenameShown[{$item.id}]" value="{$item.name|wash}" />
                     </div>
-                    <div class="a4-actions"><button type="submit" class="a4-btn a4-btn-primary a4-btn-small" name="BookmarkRenameButton" value="{$item.id}" aria-describedby="{$card_id}-title">{'Save name'|i18n( 'design/admin/content/bookmark' )}</button></div>
+                    <div class="a4-actions"><button type="submit" class="a4-btn a4-btn-primary a4-btn-small" name="BookmarkRenameButton" value="{$item.id}" aria-describedby="{$card_id}-title"><span class="a4-icon a4-bi-input-cursor-text" aria-hidden="true"></span>{'Save name'|i18n( 'design/admin/content/bookmark' )}</button></div>
                 </div>
             </div>
         </details>
@@ -354,7 +354,7 @@
             <input class="a4-input is-auto" type="number" id="{$card_id}-position" name="BookmarkPosition[{$item.id}]" value="{$item.folder_position}" min="1" max="{$item.folder_count}" inputmode="numeric" aria-describedby="{$card_id}-of" />
             <input type="hidden" name="BookmarkPositionShown[{$item.id}]" value="{$item.folder_position}" />
             <span class="a4-meta" id="{$card_id}-of">{'of %count'|i18n( 'design/admin/content/bookmark',, hash( '%count', $item.folder_count ) )}</span>
-            <button type="submit" class="a4-btn a4-btn-small" name="BookmarkPositionButton" value="{$item.id}" aria-describedby="{$card_id}-title" title="{'Move the bookmark to this position in its folder, also across pages'|i18n( 'design/admin/content/bookmark' )}">{'Move'|i18n( 'design/admin/content/bookmark' )}</button>
+            <button type="submit" class="a4-btn a4-btn-small" name="BookmarkPositionButton" value="{$item.id}" aria-describedby="{$card_id}-title" title="{'Move the bookmark to this position in its folder, also across pages'|i18n( 'design/admin/content/bookmark' )}"><span class="a4-icon a4-bi-arrows-move" aria-hidden="true"></span>{'Move'|i18n( 'design/admin/content/bookmark' )}</button>
         </div>
         {/if}
         </div>
@@ -402,13 +402,13 @@
                 {/foreach}
             </select>
         </div>
-        <button type="submit" class="a4-btn" name="MoveSelectedButton" value="1">{'Move selected'|i18n( 'design/admin/content/bookmark' )}</button>
+        <button type="submit" class="a4-btn" name="MoveSelectedButton" value="1"><span class="a4-icon a4-bi-arrows-move" aria-hidden="true"></span>{'Move selected'|i18n( 'design/admin/content/bookmark' )}</button>
     </div>
     <details class="a4-confirm">
         <summary>{'Remove selected'|i18n( 'design/admin/content/bookmark' )}</summary>
         <div>
             <p>{'The selected bookmarks are removed from your list. The items they point to are not changed.'|i18n( 'design/admin/content/bookmark' )}</p>
-            <button type="submit" class="a4-btn a4-btn-danger" name="RemoveButton" value="1">{'Remove the selected bookmarks'|i18n( 'design/admin/content/bookmark' )}</button>
+            <button type="submit" class="a4-btn a4-btn-danger" name="RemoveButton" value="1"><span class="a4-icon a4-bi-trash" aria-hidden="true"></span>{'Remove the selected bookmarks'|i18n( 'design/admin/content/bookmark' )}</button>
         </div>
     </details>
     <p class="a4-meta" id="bm-selected-count" aria-live="polite" data-text-selected="{'%count selected.'|i18n( 'design/admin/content/bookmark' )|wash}">{'Tick bookmarks to move or remove them.'|i18n( 'design/admin/content/bookmark' )}</p>

@@ -140,12 +140,12 @@
             {/if}
         </div>
         <div class="a4-actions">
-            <a class="a4-btn a4-btn-small" href={concat( '/section/view/', $section.id )|ezurl} aria-describedby="{$sec_id}-title" title="{'View'|i18n( 'design/admin/section/list' )|wash}">{'View'|i18n( 'design/admin/section/list' )}</a>
+            <a class="a4-btn a4-btn-small" href={concat( '/section/view/', $section.id )|ezurl} aria-describedby="{$sec_id}-title" title="{'View'|i18n( 'design/admin/section/list' )|wash}"><span class="a4-icon a4-bi-box-arrow-in-right" aria-hidden="true"></span>{'View'|i18n( 'design/admin/section/list' )}</a>
             {if $can_edit}
-            <a class="a4-btn a4-btn-small" href={concat( '/section/edit/', $section.id, '/' )|ezurl} aria-describedby="{$sec_id}-title" title="{'Edit the <%section_name> section.'|i18n( 'design/admin/section/list',, hash( '%section_name', $section.name ) )|wash}">{'Edit'|i18n( 'design/admin/section/list' )}</a>
+            <a class="a4-btn a4-btn-small" href={concat( '/section/edit/', $section.id, '/' )|ezurl} aria-describedby="{$sec_id}-title" title="{'Edit the <%section_name> section.'|i18n( 'design/admin/section/list',, hash( '%section_name', $section.name ) )|wash}"><span class="a4-icon a4-bi-pencil" aria-hidden="true"></span>{'Edit'|i18n( 'design/admin/section/list' )}</a>
             {/if}
             {if $can_assign}
-            <a class="a4-btn a4-btn-small" href={concat( '/section/assign/', $section.id, '/' )|ezurl} aria-describedby="{$sec_id}-title" title="{'Assign a subtree to the <%section_name> section.'|i18n( 'design/admin/section/list',, hash( '%section_name', $section.name ) )|wash}">{'Assign content'|i18n( 'design/admin/section/list' )}</a>
+            <a class="a4-btn a4-btn-small" href={concat( '/section/assign/', $section.id, '/' )|ezurl} aria-describedby="{$sec_id}-title" title="{'Assign a subtree to the <%section_name> section.'|i18n( 'design/admin/section/list',, hash( '%section_name', $section.name ) )|wash}"><span class="a4-icon a4-bi-link-45deg" aria-hidden="true"></span>{'Assign content'|i18n( 'design/admin/section/list' )}</a>
             {else}
             <span class="a4-btn a4-btn-small is-disabled" aria-disabled="true" title="{'You are not allowed to assign the <%section_name> section.'|i18n( 'design/admin/section/list',, hash( '%section_name', $section.name ) )|wash}">{'Assign content'|i18n( 'design/admin/section/list' )}</span>
             {/if}
@@ -204,8 +204,8 @@
 {if $can_edit}
 <div class="a4-toolbar is-bottom">
     <div class="a4-actions">
-        <button type="submit" class="a4-btn a4-btn-outline-danger" name="RemoveSectionButton" value="1" id="section-remove" aria-describedby="section-remove-help" title="{'Remove selected sections.'|i18n( 'design/admin/section/list' )}">{'Remove selected'|i18n( 'design/admin/section/list' )}</button>
-        <button type="submit" class="a4-btn" name="CreateSectionButton" value="1" title="{'Create a new section.'|i18n( 'design/admin/section/list' )}">{'New section'|i18n( 'design/admin/section/list' )}</button>
+        <button type="submit" class="a4-btn a4-btn-outline-danger" name="RemoveSectionButton" value="1" id="section-remove" aria-describedby="section-remove-help" title="{'Remove selected sections.'|i18n( 'design/admin/section/list' )}"><span class="a4-icon a4-bi-trash" aria-hidden="true"></span>{'Remove selected'|i18n( 'design/admin/section/list' )}</button>
+        <button type="submit" class="a4-btn" name="CreateSectionButton" value="1" title="{'Create a new section.'|i18n( 'design/admin/section/list' )}"><span class="a4-icon a4-bi-plus-lg" aria-hidden="true"></span>{'New section'|i18n( 'design/admin/section/list' )}</button>
     </div>
     <p class="a4-meta" id="section-remove-help">{'Remove selected asks for confirmation first. A section that still holds objects, or that a role or role assignment names, is never removed.'|i18n( 'design/admin/section/list' )} <span id="section-selected-count" aria-live="polite"></span></p>
 </div>

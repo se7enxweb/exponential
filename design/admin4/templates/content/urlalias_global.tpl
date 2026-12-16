@@ -138,7 +138,7 @@
 </div>
 </div>
 <div class="a4-actions a4-card-body">
-    <button type="submit" class="a4-btn a4-btn-primary" name="NewAliasButton" value="{'Create'|i18n( 'design/admin/content/urlalias_global' )}" title="{'Create a new global URL alias.'|i18n( 'design/admin/content/urlalias_global' )}">{'Create'|i18n( 'design/admin/content/urlalias_global' )}</button>
+    <button type="submit" class="a4-btn a4-btn-primary" name="NewAliasButton" value="{'Create'|i18n( 'design/admin/content/urlalias_global' )}" title="{'Create a new global URL alias.'|i18n( 'design/admin/content/urlalias_global' )}"><span class="a4-icon a4-bi-plus-lg" aria-hidden="true"></span>{'Create'|i18n( 'design/admin/content/urlalias_global' )}</button>
 </div>
 </section>
 
@@ -158,8 +158,8 @@
         <label for="alias-search">{'Find an alias'|i18n( 'design/admin/content/urlalias_global' )}</label>
         <div class="a4-searchrow">
             <input type="search" id="alias-search" name="q" form="alias-search-form" value="{$search|wash}" autocomplete="off" spellcheck="false" maxlength="200" aria-describedby="alias-search-help" />
-            <button type="submit" class="a4-btn" form="alias-search-form">{'Search'|i18n( 'design/admin/content/urlalias_global' )}</button>
-            {if $search|ne( '' )}<a class="a4-btn" href={concat( 'content/urltranslator/', $kind_part )|ezurl}>{'Clear search'|i18n( 'design/admin/content/urlalias_global' )}</a>{/if}
+            <button type="submit" class="a4-btn" form="alias-search-form"><span class="a4-icon a4-bi-search" aria-hidden="true"></span>{'Search'|i18n( 'design/admin/content/urlalias_global' )}</button>
+            {if $search|ne( '' )}<a class="a4-btn" href={concat( 'content/urltranslator/', $kind_part )|ezurl}><span class="a4-icon a4-bi-search" aria-hidden="true"></span>{'Clear search'|i18n( 'design/admin/content/urlalias_global' )}</a>{/if}
         </div>
         <span class="a4-help" id="alias-search-help">{'Any part of the last segment of the alias (login in campaign/login) or of its destination.'|i18n( 'design/admin/content/urlalias_global' )}</span>
     </div>
@@ -278,18 +278,18 @@
 <div class="a4-toolbar is-bottom">
 {if $aliasList|count|gt( 0 )}
     <div class="a4-actions">
-        <button type="submit" class="a4-btn a4-btn-outline-danger" name="RemoveAliasButton" value="{'Remove selected'|i18n( 'design/admin/content/urlalias_global' )}" title="{'Remove selected aliases from the list above.'|i18n( 'design/admin/content/urlalias_global' )}" data-a4-confirm="{'Are you sure you want to remove the selected aliases?'|i18n( 'design/admin/content/urlalias_global' )|wash}">{'Remove selected'|i18n( 'design/admin/content/urlalias_global' )}</button>
+        <button type="submit" class="a4-btn a4-btn-outline-danger" name="RemoveAliasButton" value="{'Remove selected'|i18n( 'design/admin/content/urlalias_global' )}" title="{'Remove selected aliases from the list above.'|i18n( 'design/admin/content/urlalias_global' )}" data-a4-confirm="{'Are you sure you want to remove the selected aliases?'|i18n( 'design/admin/content/urlalias_global' )|wash}"><span class="a4-icon a4-bi-trash" aria-hidden="true"></span>{'Remove selected'|i18n( 'design/admin/content/urlalias_global' )}</button>
     </div>
     <p class="a4-meta">{'A removed alias stops working at once; links to it then lead to an error page. The destination itself is not changed.'|i18n( 'design/admin/content/urlalias_global' )} <span id="alias-selected-count" aria-live="polite" data-text-selected="{'%count selected.'|i18n( 'design/admin/content/urlalias_global' )|wash}"></span></p>
     <details class="a4-confirm">
         <summary>{'Remove all'|i18n( 'design/admin/content/urlalias_global' )}</summary>
         <div>
             <p>{'This removes every global alias, %count in all, not only those shown. Aliases of content nodes are kept. It cannot be undone.'|i18n( 'design/admin/content/urlalias_global',, hash( '%count', $alias_total ) )}</p>
-            <button type="submit" class="a4-btn a4-btn-danger" name="RemoveAllAliasesButton" value="{'Remove all'|i18n( 'design/admin/content/urlalias_global' )}" title="{'Remove all global aliases.'|i18n( 'design/admin/content/urlalias_global' )}">{'Remove all global aliases'|i18n( 'design/admin/content/urlalias_global' )}</button>
+            <button type="submit" class="a4-btn a4-btn-danger" name="RemoveAllAliasesButton" value="{'Remove all'|i18n( 'design/admin/content/urlalias_global' )}" title="{'Remove all global aliases.'|i18n( 'design/admin/content/urlalias_global' )}"><span class="a4-icon a4-bi-trash" aria-hidden="true"></span>{'Remove all global aliases'|i18n( 'design/admin/content/urlalias_global' )}</button>
         </div>
     </details>
 {else}
-    <button type="submit" class="a4-btn" name="RemoveAliasButton" value="{'Remove selected'|i18n( 'design/admin/content/urlalias_global' )}" title="{'There are no removable aliases.'|i18n( 'design/admin/content/urlalias_global' )}" disabled="disabled">{'Remove selected'|i18n( 'design/admin/content/urlalias_global' )}</button>
+    <button type="submit" class="a4-btn" name="RemoveAliasButton" value="{'Remove selected'|i18n( 'design/admin/content/urlalias_global' )}" title="{'There are no removable aliases.'|i18n( 'design/admin/content/urlalias_global' )}" disabled="disabled"><span class="a4-icon a4-bi-trash" aria-hidden="true"></span>{'Remove selected'|i18n( 'design/admin/content/urlalias_global' )}</button>
     <p class="a4-meta">{'There are no removable aliases.'|i18n( 'design/admin/content/urlalias_global' )}</p>
 {/if}
 </div>

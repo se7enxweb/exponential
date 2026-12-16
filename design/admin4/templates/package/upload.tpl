@@ -53,8 +53,8 @@
 
 <div class="a4-toolbar is-bottom">
     <div class="a4-actions">
-        <button class="a4-btn a4-btn-primary" type="submit" name="UploadPackageButton" value="1">{'Import package'|i18n('design/admin/package')}</button>
-        <button class="a4-btn" type="submit" name="UploadCancelButton" value="1">{'Cancel'|i18n('design/admin/package')}</button>
+        <button class="a4-btn a4-btn-primary" type="submit" name="UploadPackageButton" value="1"><span class="a4-icon a4-bi-upload" aria-hidden="true"></span>{'Import package'|i18n('design/admin/package')}</button>
+        <button class="a4-btn" type="submit" name="UploadCancelButton" value="1"><span class="a4-icon a4-bi-upload" aria-hidden="true"></span>{'Cancel'|i18n('design/admin/package')}</button>
     </div>
 </div>
 

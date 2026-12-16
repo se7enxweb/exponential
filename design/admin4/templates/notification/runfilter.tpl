@@ -18,8 +18,8 @@
     <form class="a4-card a4-stack" method="post" action={'notification/runfilter'|ezurl}>
         <p class="a4-help">{'The time event makes the digests that are due ready to be sent by the next run.'|i18n( 'design/admin/notification/runfilter' )}</p>
         <div class="a4-actions">
-            <input class="a4-btn a4-btn-primary" type="submit" name="RunFilterButton" value="{'Run notification filter'|i18n( 'design/admin/notification/runfilter' )}" />
-            <input class="a4-btn" type="submit" name="SpawnTimeEventButton" value="{'Spawn time event'|i18n( 'design/admin/notification/runfilter' )}" />
+            <button class="a4-btn a4-btn-primary" type="submit" name="RunFilterButton" value="{'Run notification filter'|i18n( 'design/admin/notification/runfilter' )}"><span class="a4-icon a4-bi-play-fill" aria-hidden="true"></span>{'Run notification filter'|i18n( 'design/admin/notification/runfilter' )}</button>
+            <button class="a4-btn" type="submit" name="SpawnTimeEventButton" value="{'Spawn time event'|i18n( 'design/admin/notification/runfilter' )}"><span class="a4-icon a4-bi-play-fill" aria-hidden="true"></span>{'Spawn time event'|i18n( 'design/admin/notification/runfilter' )}</button>
             <a class="a4-btn" href={'notification/status'|ezurl}>{'Notification status'|i18n( 'design/admin/notification/runfilter' )}</a>
         </div>
     </form>

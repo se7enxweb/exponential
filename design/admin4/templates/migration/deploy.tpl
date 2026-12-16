@@ -10,7 +10,7 @@
         <h1 class="a4-pagehead-title context-title">{'Deploys'|i18n( 'design/admin/migration' )}</h1>
         <p class="a4-pagehead-sub">{'A deploy sends this installation\'s migrations to the remotes chosen and runs them there as %user, all at once and in sync: every remote is checked first, and when one fails, every remote that applied is taken back. It goes on in the background, and its page shows every remote as it goes.'|i18n( 'design/admin/migration',, hash( '%user', $login ) )|wash}</p>
     </div>
-    <div class="a4-pagehead-actions"><a class="a4-btn" href={'exphelp/viewer/help/migrations/remotes-and-deploys.md'|ezurl}>{'Help'|i18n( 'design/admin/migration' )}</a></div>
+    <div class="a4-pagehead-actions"><a class="a4-btn" href={'exphelp/viewer/help/migrations/remotes-and-deploys.md'|ezurl}><span class="a4-icon a4-bi-question-circle" aria-hidden="true"></span>{'Help'|i18n( 'design/admin/migration' )}</a></div>
 </div>
 
 {include uri='design:migration/parts/tabs.tpl' view=$view can_run=$can_run can_rollback=$can_rollback}
@@ -85,16 +85,16 @@
         </div>
     </div>
     <div class="a4-card-foot a4-actions">
-        <button type="submit" class="a4-btn" name="PreflightButton" value="1"{if $job} disabled="disabled"{/if}>{'Preflight only'|i18n( 'design/admin/migration' )}</button>
+        <button type="submit" class="a4-btn" name="PreflightButton" value="1"{if $job} disabled="disabled"{/if}><span class="a4-icon a4-bi-clipboard-check" aria-hidden="true"></span>{'Preflight only'|i18n( 'design/admin/migration' )}</button>
         <label class="a4-check"><input type="checkbox" name="ConfirmDeploy" value="1" /> <span>{'Yes, deploy now'|i18n( 'design/admin/migration' )}</span></label>
-        <button type="submit" class="a4-btn a4-btn-primary" name="DeployButton" value="1"{if $job} disabled="disabled"{/if}>{'Deploy'|i18n( 'design/admin/migration' )}</button>
+        <button type="submit" class="a4-btn a4-btn-primary" name="DeployButton" value="1"{if $job} disabled="disabled"{/if}><span class="a4-icon a4-bi-play-fill" aria-hidden="true"></span>{'Deploy'|i18n( 'design/admin/migration' )}</button>
     </div>
 </section>
 </form>
 {elseif $remotes|count|not}
 <div class="a4-empty a4-section">
     <p>{'No remote is set up yet.'|i18n( 'design/admin/migration' )}</p>
-    {if $can_edit}<p><a class="a4-btn a4-btn-primary" href={'migration/remote/new'|ezurl}>{'New remote'|i18n( 'design/admin/migration' )}</a></p>{/if}
+    {if $can_edit}<p><a class="a4-btn a4-btn-primary" href={'migration/remote/new'|ezurl}><span class="a4-icon a4-bi-plus-lg" aria-hidden="true"></span>{'New remote'|i18n( 'design/admin/migration' )}</a></p>{/if}
 </div>
 {/if}
 

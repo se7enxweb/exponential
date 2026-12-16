@@ -72,7 +72,7 @@
 
 <div class="a4-actions a4-search-selection">
     {* data-multiedit-url: built with ezurl so it carries this installation's siteaccess and index file. *}
-    <input class="a4-btn a4-btn-small" type="button" id="ezsearch-multiedit" data-multiedit-url="{'content/multiedit'|ezurl('no')|wash}" value="{'Edit selected'|i18n( 'design/admin/content/search' )}" title="{'Edit every ticked result in one form.'|i18n( 'design/admin/content/search' )|wash}" />
+    <button class="a4-btn a4-btn-small" type="button" id="ezsearch-multiedit" data-multiedit-url="{'content/multiedit'|ezurl('no')|wash}" value="{'Edit selected'|i18n( 'design/admin/content/search' )}" title="{'Edit every ticked result in one form.'|i18n( 'design/admin/content/search' )|wash}"><span class="a4-icon a4-bi-pencil" aria-hidden="true"></span>{'Edit selected'|i18n( 'design/admin/content/search' )}</button>
 </div>
 
 {ezscript( array( 'page/content_searchresult.js' ) )}

@@ -45,8 +45,8 @@ You can also remove the package without uninstalling it from the package list.'|
 
 <div class="a4-toolbar is-bottom">
     <div class="a4-actions">
-        <button class="a4-btn a4-btn-danger" type="submit" name="UninstallPackageButton" value="1">{'Uninstall package'|i18n('design/admin/package')}</button>
-        <button class="a4-btn" type="submit" name="SkipPackageButton" value="1">{'Skip uninstallation'|i18n('design/admin/package')}</button>
+        <button class="a4-btn a4-btn-danger" type="submit" name="UninstallPackageButton" value="1"><span class="a4-icon a4-bi-box-arrow-up" aria-hidden="true"></span>{'Uninstall package'|i18n('design/admin/package')}</button>
+        <button class="a4-btn" type="submit" name="SkipPackageButton" value="1"><span class="a4-icon a4-bi-chevron-right" aria-hidden="true"></span>{'Skip uninstallation'|i18n('design/admin/package')}</button>
     </div>
 </div>
 

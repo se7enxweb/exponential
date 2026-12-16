@@ -13,10 +13,10 @@
     <div class="a4-pagehead-actions">
         {if $supported}
         <form method="post" action={'migration/dryrun'|ezurl}>
-            <button type="submit" class="a4-btn" name="SimulateButton" value="1">{'Simulate'|i18n( 'design/admin/migration' )}</button>
+            <button type="submit" class="a4-btn" name="SimulateButton" value="1"><span class="a4-icon a4-bi-clipboard-check" aria-hidden="true"></span>{'Simulate'|i18n( 'design/admin/migration' )}</button>
         </form>
         {/if}
-        <a class="a4-btn a4-btn-primary" href={'migration/run'|ezurl}>{'Run'|i18n( 'design/admin/migration' )}</a>
+        <a class="a4-btn a4-btn-primary" href={'migration/run'|ezurl}><span class="a4-icon a4-bi-play-fill" aria-hidden="true"></span>{'Run'|i18n( 'design/admin/migration' )}</a>
     </div>
     {/if}
 </div>

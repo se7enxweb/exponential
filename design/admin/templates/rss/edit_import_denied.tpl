@@ -21,8 +21,8 @@
 
 <div class="a4-toolbar is-bottom">
     <div class="a4-actions">
-        <button class="a4-btn a4-btn-primary" type="submit" name="RetryButton" value="1">{'Retry'|i18n( 'design/standard/rss' )}</button>
-        <a class="a4-btn" href={'rss/list'|ezurl}>{'Back to the RSS list'|i18n( 'design/admin/rss/list' )}</a>
+        <button class="a4-btn a4-btn-primary" type="submit" name="RetryButton" value="1"><span class="a4-icon a4-bi-arrow-repeat" aria-hidden="true"></span>{'Retry'|i18n( 'design/standard/rss' )}</button>
+        <a class="a4-btn" href={'rss/list'|ezurl}><span class="a4-icon a4-bi-arrow-left" aria-hidden="true"></span>{'Back to the RSS list'|i18n( 'design/admin/rss/list' )}</a>
     </div>
 </div>
 

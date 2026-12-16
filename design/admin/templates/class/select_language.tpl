@@ -39,8 +39,8 @@
 
 <div class="a4-toolbar is-bottom">
     <div class="a4-actions">
-        <button class="a4-btn a4-btn-primary" type="submit" name="SelectLanguageButton" value="1">{'Edit'|i18n( 'design/admin/class/edit_language' )}</button>
-        <button class="a4-btn" type="submit" name="DiscardButton" value="1">{'Cancel'|i18n( 'design/admin/class/select_language' )}</button>
+        <button class="a4-btn a4-btn-primary" type="submit" name="SelectLanguageButton" value="1"><span class="a4-icon a4-bi-pencil" aria-hidden="true"></span>{'Edit'|i18n( 'design/admin/class/edit_language' )}</button>
+        <button class="a4-btn" type="submit" name="DiscardButton" value="1"><span class="a4-icon a4-bi-x-lg" aria-hidden="true"></span>{'Cancel'|i18n( 'design/admin/class/select_language' )}</button>
     </div>
 </div>
 

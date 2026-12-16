@@ -29,8 +29,8 @@
         <input type="hidden" name="ContentClassID" value="{$class_id|wash}" />
         <input type="hidden" name="ContentClassLanguageCode" value="{$language_code|wash}" />
         <input type="hidden" name="ConfirmRemoval" value="1" />
-        <button class="a4-btn a4-btn-danger" type="submit" name="RemoveTranslationButton" value="1">{'OK'|i18n( 'design/admin/class/removetranslation' )}</button>
-        <button class="a4-btn" type="submit" name="CancelButton" value="1" title="{'Cancel the removal of translations.'|i18n( 'design/admin/class/removetranslation' )}">{'Cancel'|i18n( 'design/admin/class/removetranslation' )}</button>
+        <button class="a4-btn a4-btn-danger" type="submit" name="RemoveTranslationButton" value="1"><span class="a4-icon a4-bi-trash" aria-hidden="true"></span>{'OK'|i18n( 'design/admin/class/removetranslation' )}</button>
+        <button class="a4-btn" type="submit" name="CancelButton" value="1" title="{'Cancel the removal of translations.'|i18n( 'design/admin/class/removetranslation' )}"><span class="a4-icon a4-bi-x-lg" aria-hidden="true"></span>{'Cancel'|i18n( 'design/admin/class/removetranslation' )}</button>
     </div>
 </div>
 

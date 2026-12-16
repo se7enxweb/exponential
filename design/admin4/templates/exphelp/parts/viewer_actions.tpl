@@ -8,7 +8,7 @@
 <div class="a4-help-actions" role="group" aria-label="{'Print or download this page'|i18n( 'kernel/exphelp' )|wash}">
     <button type="button" class="a4-btn a4-btn-small a4-btn-ghost" data-exphelp-print hidden><span class="a4-icon a4-bi-printer" aria-hidden="true"></span> {'Print this page'|i18n( 'kernel/exphelp' )}</button>
     {if $actions_pdf}
-    <a class="a4-btn a4-btn-small a4-btn-ghost" href={concat( 'exphelp/pdf/', $actions_page.id )|ezurl} type="application/pdf" download data-exphelp-pdf><span class="a4-icon a4-bi-file-earmark-pdf" aria-hidden="true"></span> {'Download as PDF'|i18n( 'kernel/exphelp' )}</a>
+    <a class="a4-btn a4-btn-small a4-btn-ghost" href={concat( 'exphelp/pdf/', $actions_page.id )|ezurl} type="application/pdf" download data-exphelp-pdf><span class="a4-icon a4-bi-download" aria-hidden="true"></span> {'Download as PDF'|i18n( 'kernel/exphelp' )}</a>
     {/if}
 </div>
 <p class="a4-help-print-url">{'Address:'|i18n( 'kernel/exphelp' )} <span dir="ltr">{concat( 'exphelp/viewer/', $actions_page.id )|ezurl( 'no', 'full' )}</span></p>

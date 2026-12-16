@@ -157,8 +157,8 @@
     </div>
     <div class="a4-field">
         <div class="a4-actions">
-            <button type="submit" class="a4-btn a4-btn-primary">{'Apply'|i18n( 'design/admin/package/list' )}</button>
-            {if $filtered}<a class="a4-btn" href={$package_clear_uri|ezurl}>{'Clear'|i18n( 'design/admin/package/list' )}</a>{/if}
+            <button type="submit" class="a4-btn a4-btn-primary"><span class="a4-icon a4-bi-check-lg" aria-hidden="true"></span>{'Apply'|i18n( 'design/admin/package/list' )}</button>
+            {if $filtered}<a class="a4-btn" href={$package_clear_uri|ezurl}><span class="a4-icon a4-bi-eraser" aria-hidden="true"></span>{'Clear'|i18n( 'design/admin/package/list' )}</a>{/if}
         </div>
     </div>
 </form>
@@ -201,10 +201,10 @@
             </ul>
         </div>
         <div class="a4-actions">
-            <a class="a4-btn a4-btn-small" href={$view_uri|ezurl} aria-describedby="{$card_id|wash}-title">{'View'|i18n( 'design/admin/package/list' )}</a>
+            <a class="a4-btn a4-btn-small" href={$view_uri|ezurl} aria-describedby="{$card_id|wash}-title"><span class="a4-icon a4-bi-box-arrow-in-right" aria-hidden="true"></span>{'View'|i18n( 'design/admin/package/list' )}</a>
             {if and( $can_export, $can_open_export )}
-            <a class="a4-btn a4-btn-small" href={concat( '/package/export/', $card.name, '/', $card.repository_id, '/(format)/xml' )|ezurl} aria-describedby="{$card_id|wash}-title" title="{'Download the package as an .ezpkg file.'|i18n( 'design/admin/package/list' )}">{'Download'|i18n( 'design/admin/package/list' )}</a>
-            <a class="a4-btn a4-btn-small" href={concat( '/package/export/', $card.name, '/', $card.repository_id, '/(format)/json' )|ezurl} aria-describedby="{$card_id|wash}-title" title="{'Download the package in the JSON format (package.json), as a .json.ezpkg file.'|i18n( 'design/admin/package/list' )}">{'JSON'|i18n( 'design/admin/package/list' )}</a>
+            <a class="a4-btn a4-btn-small" href={concat( '/package/export/', $card.name, '/', $card.repository_id, '/(format)/xml' )|ezurl} aria-describedby="{$card_id|wash}-title" title="{'Download the package as an .ezpkg file.'|i18n( 'design/admin/package/list' )}"><span class="a4-icon a4-bi-download" aria-hidden="true"></span>{'Download'|i18n( 'design/admin/package/list' )}</a>
+            <a class="a4-btn a4-btn-small" href={concat( '/package/export/', $card.name, '/', $card.repository_id, '/(format)/json' )|ezurl} aria-describedby="{$card_id|wash}-title" title="{'Download the package in the JSON format (package.json), as a .json.ezpkg file.'|i18n( 'design/admin/package/list' )}"><span class="a4-icon a4-bi-download" aria-hidden="true"></span>{'JSON'|i18n( 'design/admin/package/list' )}</a>
             {/if}
         </div>
     </div>
@@ -272,9 +272,9 @@
 <div class="a4-toolbar is-bottom">
     <p class="a4-meta">{if $package_can_remove}{'Remove selected asks first and says what goes. Removing a package deletes its files from the repository; what it installed stays on the site.'|i18n( 'design/admin/package/list' )}{else}{'You are not allowed to remove packages (package/remove).'|i18n( 'design/admin/package/list' )}{/if}</p>
     <div class="a4-actions">
-        <button type="submit" class="a4-btn a4-btn-outline-danger" name="RemovePackageButton" value="1"{if or( $package_can_remove|not, $package_cards|count|eq( 0 ) )} disabled="disabled"{/if}>{'Remove selected'|i18n( 'design/admin/package/list' )}</button>
-        {if $can_open_upload}<button type="submit" class="a4-btn" name="InstallPackageButton" value="1"{if $package_can_import|not} disabled="disabled" title="{'You are not allowed to import packages (package/import).'|i18n( 'design/admin/package/list' )}"{/if}>{'Import new package'|i18n( 'design/admin/package/list' )}</button>{/if}
-        {if $can_open_create}<button type="submit" class="a4-btn a4-btn-primary" name="CreatePackageButton" value="1"{if $package_can_create|not} disabled="disabled" title="{'You are not allowed to create packages (package/create).'|i18n( 'design/admin/package/list' )}"{/if}>{'Create new package'|i18n( 'design/admin/package/list' )}</button>{/if}
+        <button type="submit" class="a4-btn a4-btn-outline-danger" name="RemovePackageButton" value="1"{if or( $package_can_remove|not, $package_cards|count|eq( 0 ) )} disabled="disabled"{/if}><span class="a4-icon a4-bi-trash" aria-hidden="true"></span>{'Remove selected'|i18n( 'design/admin/package/list' )}</button>
+        {if $can_open_upload}<button type="submit" class="a4-btn" name="InstallPackageButton" value="1"{if $package_can_import|not} disabled="disabled" title="{'You are not allowed to import packages (package/import).'|i18n( 'design/admin/package/list' )}"{/if}><span class="a4-icon a4-bi-box-arrow-in-down" aria-hidden="true"></span>{'Import new package'|i18n( 'design/admin/package/list' )}</button>{/if}
+        {if $can_open_create}<button type="submit" class="a4-btn a4-btn-primary" name="CreatePackageButton" value="1"{if $package_can_create|not} disabled="disabled" title="{'You are not allowed to create packages (package/create).'|i18n( 'design/admin/package/list' )}"{/if}><span class="a4-icon a4-bi-plus-lg" aria-hidden="true"></span>{'Create new package'|i18n( 'design/admin/package/list' )}</button>{/if}
     </div>
 </div>
 

@@ -114,14 +114,14 @@
         <form method="post" action={concat( 'setup/logsmanage/', $log.key )|ezurl} class="a4-setup-logmanage-actions">
             <input type="hidden" name="{$log_token_field|wash}" value="{$log_token|wash}" />
             <input type="hidden" name="Key" value="{$log.key|wash}" />
-            {if $log_switches.Rotate}<button type="submit" class="a4-btn a4-btn-small a4-btn-primary" name="Op" value="rotate">{'Rotate now…'|i18n( 'design/admin/setup/logs' )}</button>{/if}
-            {if $log_switches.Truncate}<button type="submit" class="a4-btn a4-btn-small a4-btn-outline-danger" name="Op" value="truncate">{'Empty (archive first)…'|i18n( 'design/admin/setup/logs' )}</button>{/if}
-            {if and( $log_switches.Compress, $log.archives|count )}<button type="submit" class="a4-btn a4-btn-small" name="Op" value="compress">{'Compress archives…'|i18n( 'design/admin/setup/logs' )}</button>{/if}
+            {if $log_switches.Rotate}<button type="submit" class="a4-btn a4-btn-small a4-btn-primary" name="Op" value="rotate"><span class="a4-icon a4-bi-arrow-clockwise" aria-hidden="true"></span>{'Rotate now…'|i18n( 'design/admin/setup/logs' )}</button>{/if}
+            {if $log_switches.Truncate}<button type="submit" class="a4-btn a4-btn-small a4-btn-outline-danger" name="Op" value="truncate"><span class="a4-icon a4-bi-archive" aria-hidden="true"></span>{'Empty (archive first)…'|i18n( 'design/admin/setup/logs' )}</button>{/if}
+            {if and( $log_switches.Compress, $log.archives|count )}<button type="submit" class="a4-btn a4-btn-small" name="Op" value="compress"><span class="a4-icon a4-bi-archive" aria-hidden="true"></span>{'Compress archives…'|i18n( 'design/admin/setup/logs' )}</button>{/if}
             {if and( $log_switches.DeleteArchives, $log.archives|count )}
             <span class="a4-setup-logmanage-days">
                 <label for="log-days-{$log.key|wash}">{'Older than (days)'|i18n( 'design/admin/setup/logs' )}</label>
                 <input type="number" min="0" max="3650" class="a4-input" id="log-days-{$log.key|wash}" name="Days" value="{if $log.limits.max_age_days|gt( 0 )}{$log.limits.max_age_days|wash}{else}30{/if}" />
-                <button type="submit" class="a4-btn a4-btn-small a4-btn-outline-danger" name="Op" value="prune">{'Delete archives…'|i18n( 'design/admin/setup/logs' )}</button>
+                <button type="submit" class="a4-btn a4-btn-small a4-btn-outline-danger" name="Op" value="prune"><span class="a4-icon a4-bi-trash" aria-hidden="true"></span>{'Delete archives…'|i18n( 'design/admin/setup/logs' )}</button>
             </span>
             {/if}
         </form>

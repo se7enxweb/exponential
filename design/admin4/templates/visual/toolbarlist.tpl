@@ -34,7 +34,7 @@
 
 <div class="a4-toolbar is-bottom">
 <div class="a4-actions">
-        <input class="a4-btn" type="submit" name="SelectCurrentSiteAccessButton" value="{'Set'|i18n( 'design/admin/visual/toolbar' )}" />
+        <button class="a4-btn" type="submit" name="SelectCurrentSiteAccessButton" value="{'Set'|i18n( 'design/admin/visual/toolbar' )}"><span class="a4-icon a4-bi-check-lg" aria-hidden="true"></span>{'Set'|i18n( 'design/admin/visual/toolbar' )}</button>
 </div>
 </div>
 
