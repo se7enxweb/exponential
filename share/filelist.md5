@@ -13955,7 +13955,7 @@ fa9c3a0063330326492d2e26107df05b  doc/eng-us/standards/security.md
 965ab8e3c5a29dc3c29e89f7f5a9c31c  doc/eng-us/standards/source-control-and-releases.md
 3c450149b7d5540ce380bf9bd94ea6d2  doc/eng-us/standards/testing-and-ci.md
 da415c78bc129f763956051975d39df0  doc/eng-us/standards/web-platform.md
-9ccef452ae9f926757b743fcbcb15f13  doc/eng-us/translation-waves.md
+3b6bf661b683762d95c4e9a9d47ae77f  doc/eng-us/translation-waves.md
 1bfe80927d309dbfdef43522262579d6  doc/ger-de/.dirnames.json
 3c976b142fa219cb538ea2bf1760ba53  doc/ger-de/.examples/descriptions/01-command-accesscheck.json
 0e81113b726d51b19af7e2cfe986c37e  doc/ger-de/.examples/descriptions/02-command-explogs-file.json
@@ -24153,7 +24153,7 @@ c14434c498b33fd33143ddec39a92283  doc/ger-de/standards/sicherheit.md
 99d5dbfb2ca3f9100b186de9633679dd  doc/ger-de/standards/tests-und-ci.md
 f1b4a7cf645fcdcd0e1f0c602ecdd3b5  doc/ger-de/standards/versionsverwaltung-und-releases.md
 9e515575ffc50620e08b29cbb7a63894  doc/ger-de/standards/webplattform.md
-b2356307512282716cbe8625ddfaeb10  doc/ger-de/uebersetzungswellen.md
+72ca3401f5d0e9fe01b0463e48670aba  doc/ger-de/uebersetzungswellen.md
 76f008d3210ea04134eb2cdd97114e19  doc/ger-de/wettbewerb/README.md
 8d3cd5e943f1c380226f1da2ccc1808f  doc/ger-de/wettbewerb/andere-sprachen.md
 2305f3b9ca92652ba7583ceae2a4ec7d  doc/ger-de/wettbewerb/php-cms-und-frameworks.md
@@ -30471,7 +30471,7 @@ bbf7725461035c86849d38862a196496  support/ezlupdate-qt4.5/shared/translatortools
 c4f7cef541445ce48194d36532f7d356  templates/classcreatelist.ctpl
 5b4b301a1e393f6412807579526ffd9e  templates/classlistfrompolicy.ctpl
 25e70e1788eace5f8699ebb1e3e3fb1d  tests/benchmark/baseline.json
-a5034cc6b8c2a1776f4a161d0e52c850  tests/bin/bootsmoke.php
+6715ff79e71a6fe7eae9b6b0ce9d5984  tests/bin/bootsmoke.php
 a08f3fc912ea0e876de1c21aabc43b5f  tests/bin/ezp_lint_patched.php
 dcb0be529f3de24870b2394d954788b8  tests/bin/ezptestrunner.php
 88c4286f77c95330396db2199b7e9253  tests/bin/ezptestrunner_all_tests.php
@@ -30543,7 +30543,7 @@ c2cdb3e79f1f7d57cf06df987bcae156  tests/tests/design/AdminJobTranslationsTest.ph
 771e2a778a72d9236ad7ed0c6e41e40e  tests/tests/design/AdminLandmarksTest.php
 4b1a09a8bed8b7eb1ba2570d49616fe8  tests/tests/design/AdminLanguageBadgeTest.php
 2fdcfff8cec448992a45782c5ec69e59  tests/tests/design/AdminLanguageStatesTest.php
-35b41eb5a7662d7cd777fef78af35155  tests/tests/design/AdminLayoutEditorWithoutJQueryTest.php
+ae3927a24f4fc1ff15e337e1809c2790  tests/tests/design/AdminLayoutEditorWithoutJQueryTest.php
 8d052b257b3a0e608fe59a2e441bf53f  tests/tests/design/AdminLeftColumnFontTest.php
 193ae3ee9f3867c05fb734057629710a  tests/tests/design/AdminLeftMenuGroupsTest.php
 71a1d5341f285f91d8c43b0c9ae93760  tests/tests/design/AdminLegacyControlsTest.php

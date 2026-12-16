@@ -40,6 +40,7 @@ class AdminLayoutEditorWithoutJQueryTest extends PHPUnit\Framework\TestCase
         'explayouts-tiptap.js',
         'netgen-layouts.js',
         'explayouts-mobile.js',
+        'explayouts-translation.js',
         'explayouts-app.js',
     );
 
