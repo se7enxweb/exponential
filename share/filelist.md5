@@ -33718,3 +33718,4 @@ d3280883442a709cd085e30559f0bef0  design/admin/templates/encryption/shop.tpl
 d3280883442a709cd085e30559f0bef0  design/admin4/templates/encryption/shop.tpl
 df50e72c78004782b310775ad1c5e5c4  kernel/encryption/shop.php
 760c906edbc8c79fe9dfa9decf4d0e1d  kernel/private/classes/views/encryption/shop.php
+f5d55f5b71eca875dca13c7245ba9716  tests/tests/kernel/classes/encryption/expEncryptionShopDatabaseTest.php
