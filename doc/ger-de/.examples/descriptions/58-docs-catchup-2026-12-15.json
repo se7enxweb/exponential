@@ -1934,5 +1934,9 @@
     "ini:extension/ezjscore/settings/ezjscore.ini [ezjscServer_usernotification]": {
         "en": "File=kernel/classes/debugbar/expdebugbarserverfunctions.php",
         "de": "File=kernel/classes/debugbar/expdebugbarserverfunctions.php"
+    },
+    "ini:settings/site.ini [RSSSettings] HTTPCacheMaxAge": {
+        "en": "How long a shared cache in front of the site (Exponential Velocity's\nresponse cache, a proxy, a CDN) may keep a feed, in seconds: rss/feed\nanswers \"Cache-Control: public, max-age=<n>\", less the age of the cached\ncopy it sends. Empty: CacheTime is used. 0 keeps the no-cache headers.\nExample: HTTPCacheMaxAge=600",
+        "de": "Wie lange ein gemeinsamer Cache vor der Website (der Antwort-Cache von\nExponential Velocity, ein Proxy, ein CDN) einen Feed behalten darf, in\nSekunden: rss/feed antwortet \"Cache-Control: public, max-age=<n>\", abzüglich\ndes Alters der gesendeten zwischengespeicherten Kopie. Leer: CacheTime gilt.\n0 behält die no-cache-Header.\nBeispiel: HTTPCacheMaxAge=600"
     }
 }
