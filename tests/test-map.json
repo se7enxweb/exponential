@@ -3711,6 +3711,21 @@
     ],
     "lib/ezfile/classes/explogstream.php": [
       "tests/tests/lib/ezfile/expLogStreamTest.php"
+    ],
+    "kernel/classes/expwritabledir.php": [
+      "tests/tests/kernel/classes/expWritableDirTest.php"
+    ],
+    "kernel/private/classes/commands/expbuild.php": [
+      "tests/tests/kernel/classes/expWritableDirTest.php"
+    ],
+    "kernel/private/classes/commands/expreadonlycheck.php": [
+      "tests/tests/kernel/classes/expWritableDirTest.php"
+    ],
+    "bin/php/expbuild.php": [
+      "tests/tests/kernel/classes/expWritableDirTest.php"
+    ],
+    "bin/php/expreadonlycheck.php": [
+      "tests/tests/kernel/classes/expWritableDirTest.php"
     ]
   },
   "generated": {

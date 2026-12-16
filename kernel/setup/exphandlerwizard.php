@@ -8,6 +8,12 @@
  */
 
 
+// #16915: on a read-only code directory this view writes nothing and says so
+if ( $readOnlyResult = expWritableDir::guardView( 'setup/exphandlerwizard' ) )
+{
+    return $readOnlyResult;
+}
+
 if ( !class_exists( 'expHandlerWizard', false ) ) {
 /**
  * Builds a handler: a class named by an ini setting that the kernel loads in

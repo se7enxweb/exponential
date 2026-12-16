@@ -41,3 +41,5 @@ __pycache__/
 
 # The database password of the docker/compose.*.yml examples
 /docker/db_password.txt
+/var-seed/
+/var.build/
