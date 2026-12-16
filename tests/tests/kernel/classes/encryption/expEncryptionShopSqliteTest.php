@@ -10,6 +10,9 @@
  *          address for the first and '' for the second; the hash finds the order by e-mail (exact match)
  *  ES-03 - Another siteaccess's key cannot read them; a siteaccess without shop encryption stores orders as before
  *  ES-05 - Order mails: encrypted (S/MIME here) for a receiver with a key, else the notice with the order link only
+ *  ES-06 - Orders stored before are encrypted by reencryptOrders() (counted first), decrypted back when the shop
+ *          encryption is off; anonymize() removes the personal data of old orders or of one customer; exportCustomer()
+ *          gives a customer's data decrypted
  *  ES-04 - The access rule: the SiteAccess limitation of encryption/decrypt by the siteaccess's crc32
  *
  * @copyright Copyright (C) 1998 - 2026 Exponential Foundation and 7x; All rights reserved.
@@ -217,6 +220,36 @@ class expEncryptionShopSqliteTest extends PHPUnit\Framework\TestCase
         $this->assertSame( 'encrypted', expEncryptionShop::protectMail( $mail, $order, $text ) );
         $this->assertStringNotContainsString( 'Muster', $mail->body() );
         expEncryption::$settingsForTest = null;
+    }
+
+    /** ES-06 */
+    public function testExistingOrdersRetentionAndCustomerRights()
+    {
+        expEncryptionShop::$settingsForTest = array( 'shop_de' => array( 'Enabled' => 'disabled' ) );
+        expEncryptionShop::reset();
+        $old = $this->order( 'shop_de' );
+        $this->assertSame( self::XML, $this->row( $old->attribute( 'id' ) )['data_text_1'] );
+        expEncryptionShop::$settingsForTest = array( 'shop_de' => array( 'Enabled' => 'enabled', 'RetentionDays' => 30 ) );
+        $count = expEncryptionShop::reencryptOrders( 'shop_de', false );
+        $this->assertSame( array( 'encrypt', 1, 1, 0 ), array( $count['target'], $count['total'], $count['pending'], $count['changed'] ) );
+        $done = expEncryptionShop::reencryptOrders( 'shop_de', true );
+        $this->assertSame( 1, $done['changed'] );
+        $row = $this->row( $old->attribute( 'id' ) );
+        $this->assertStringStartsWith( '$expenc$', $row['data_text_1'] );
+        $this->assertTrue( expEncryptionContent::isBlindToken( $row['email'] ) );
+
+        $this->newRequest();
+        $export = expEncryptionShop::exportCustomer( 'shop_de', 'joerg@example.com' );
+        $this->assertSame( self::XML, $export[0]['account'] );
+
+        $this->db->query( 'UPDATE ezorder SET created = ' . ( time() - 40 * 86400 ) . ' WHERE id = ' . (int)$old->attribute( 'id' ) );
+        $new = $this->order( 'shop_de' );
+        $this->assertSame( array( (int)$old->attribute( 'id' ) ), expEncryptionShop::anonymize( 'shop_de', false )['orders'] );
+        expEncryptionShop::anonymize( 'shop_de', true );
+        $this->assertSame( array( '', '', '' ), array_values( array_intersect_key( $this->row( $old->attribute( 'id' ) ), array_flip( array( 'data_text_1', 'data_text_2', 'email' ) ) ) ) );
+        $this->assertStringStartsWith( '$expenc$', $this->row( $new->attribute( 'id' ) )['data_text_1'], 'a young order keeps its data' );
+        $this->assertSame( array( (int)$new->attribute( 'id' ) ), expEncryptionShop::anonymize( 'shop_de', true, array( 'email' => 'joerg@example.com' ) )['orders'] );
+        $this->assertSame( '', $this->row( $new->attribute( 'id' ) )['data_text_1'], 'the right to erasure' );
     }
 }
 
