@@ -248,8 +248,75 @@ class expEncryptionKeyStore
                 return null;
             return $kms->unwrap( $parts[2], $keyID );
         }
+        // a key wrapped by another key of the system (an order's data key under its shop key): an envelope of key:<id>
+        if ( strncmp( $value, 'wrapped:', 8 ) === 0 )
+        {
+            $envelope = substr( $value, 8 );
+            $inner = expEncryptionAccess::asSystem( function () use ( $envelope, $keyID ) {
+                return expEncryption::instance()->decrypt( $envelope, array( 'context' => 'key:' . $keyID ) );
+            } );
+            $decoded = $inner === null ? false : base64_decode( $inner, true );
+            return $decoded === false ? null : $decoded;
+        }
         $decoded = base64_decode( $value, true );
         return $decoded === false ? null : $decoded;
+    }
+
+    /**
+     * Keeps a key whose secret part is wrapped by another key of the system (an envelope of the context key:<id>
+     * under $wrapKey), so it is read only through that key, and can be destroyed on its own (shred()).
+     *
+     * @param expEncryptionKey $key with its secret part in memory
+     * @param expEncryptionKey $wrapKey
+     * @return bool
+     */
+    public function addWrapped( expEncryptionKey $key, expEncryptionKey $wrapKey )
+    {
+        $secret = $key->secret();
+        if ( $secret === null || !expEncryptionEnvelope::validField( 'key', $key->id ) )
+            return false;
+        $wrapped = 'wrapped:' . expEncryption::instance()->encrypt( base64_encode( $secret ), array( 'key' => $wrapKey, 'context' => 'key:' . $key->id ) );
+        if ( $this->inMemory )
+        {
+            $this->keys[$key->id] = $key;
+            $this->wrappedForTest[$key->id] = $wrapped;
+            return true;
+        }
+        if ( !$this->installed() )
+            return false;
+        $name = self::SECRET_PREFIX . $key->id;
+        if ( !expSecrets::set( $name, $wrapped, self::SECRET_SCOPE, 'expEncryption ' . $key->kind . ' key ' . $key->id . ' wrapped by ' . $wrapKey->id ) )
+            return false;
+        $key->secretName = $name;
+        $row = expEncryptionKeyRecord::fromKey( $key, expEncryptionKeyRecord::fetchByKeyID( $key->id ) );
+        $row->store();
+        $this->keys[$key->id] = $this->withLoader( $key );
+        return true;
+    }
+
+    /** @var array key id => wrapped secret, of a store in memory */
+    protected $wrappedForTest = array();
+
+    /**
+     * Destroys the secret part of a key (crypto-shredding): every value encrypted with it can no longer be read here.
+     * The key stays listed, revoked.
+     *
+     * @param string $id
+     * @return bool
+     */
+    public function shred( $id )
+    {
+        $key = $this->get( $id );
+        if ( $key === null )
+            return false;
+        if ( !$this->inMemory && $key->secretName !== '' )
+            expSecrets::remove( $key->secretName );
+        unset( $this->wrappedForTest[$id] );
+        $key->setSecretLoader( null );
+        $key->forgetSecret();
+        $this->setStatus( $id, expEncryptionKey::STATUS_REVOKED );
+        expEncryptionAudit::record( 'key.shred', array( 'key' => (string)$id, 'driver' => $key->driver ) );
+        return true;
     }
 
     /** @var expEncryptionKmsProvider|false|null the provider of this process (false: none) */

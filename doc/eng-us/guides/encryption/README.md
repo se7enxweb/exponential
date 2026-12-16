@@ -129,6 +129,14 @@ e-mail" working), the order mails to receivers without a key (a notice with a li
 rewrites the existing orders, in the background when the job queue runs. The settings land in the siteaccess's
 `shop.ini.append.php`, `[EncryptionSettings]`.
 
+Each order gets a data key of its own (`OrderKeys=enabled`, the default), wrapped by the siteaccess key: retention and
+erasure destroy that key first (crypto-shredding), so a copy of the order elsewhere can no longer be read either. The
+option texts of basket and order items (an engraving, a dedication) are encrypted too when the field list names
+`item_options`. Generated order files (an invoice or delivery note PDF, a shipping label) are kept encrypted at rest
+through `expEncryptionShop::storeOrderFile()` and read with `readOrderFile()`, on local disk, DFS or S3 alike. Amounts
+and totals stay readable: they are numbers that statistics and accounting add up. Payment gateways must never store
+card data; their own tables are theirs to protect.
+
 The customer reads their own orders; administrators need `shop/administrate` and `encryption/decrypt` with the
 SiteAccess limitation of that shop. Payment gateways and the order mails get the order before it is stored.
 
