@@ -11,8 +11,9 @@ Collections und einem Testplan, ist
 eine Installation Schritt für Schritt und Abschnitt 26 für die bekannten Grenzen.
 
 > **Unterstützte Datenbanken (Exponential 6.0.x), in der Reihenfolge der Präferenz:** 1. SQLite 3 (der Standard) ·
-> 2. PostgreSQL · 3. MongoDB · 4. MariaDB · 5. Oracle · 6. MySQL. Microsoft SQL Server ist derzeit mit zusätzlichem
-> Aufwand bekanntermaßen möglich. Einzelheiten: [Datenbankunterstützung](../../hilfe/datenbankunterstuetzung.md).
+> 2. PostgreSQL · 3. MongoDB · 4. MariaDB · 5. Oracle · 6. MySQL · 7. Microsoft SQL Server und Azure SQL (weitere
+> Datenbanken ab 6.0.15: [Eine Datenbank wählen](../../hilfe/datenbank-waehlen.md)). Einzelheiten:
+> [Datenbankunterstützung](../../hilfe/datenbankunterstuetzung.md).
 
 ## Was hinzugekommen ist
 
@@ -31,6 +32,7 @@ eine Installation Schritt für Schritt und Abschnitt 26 für die bekannten Grenz
 |---|---|---|---|---|
 | `settings/site.ini` | `[DatabaseSettings]` | `DatabaseImplementation` | `mongodb` | Siteaccess |
 | `settings/site.ini` | `[DatabaseSettings]` | `ImplementationAlias[mongodb]` | `expMongoDB` | global |
+| `settings/site.ini` | `[DatabaseSettings]` | `MongoSQLFallback`, `MongoSQLFallbackMaxRows`, `MongoSQLFallbackLifetime` | `enabled`, `200000`, `2` | global |
 | `settings/dbschema.ini` | `[SchemaSettings]` | `SchemaHandlerClasses[mongo]` | `expMongoSchema` | global |
 | `settings/setup.ini` | `[DatabaseSettings]` | `DefaultType` | `sqlite3`; wählen Sie im Assistenten `mongodb` | global |
 
@@ -54,21 +56,29 @@ PHP 8.5 als getestete Kombination.
    ```
 5. Führen Sie die Cronjobs einmal aus, um den Suchindex aufzubauen (`php runcronjobs.php`).
 
-## Was funktioniert und was nicht (Juni 2026)
+## Was funktioniert und was nicht (6.0.15, November 2026)
 
-Funktioniert: Bearbeiten und Veröffentlichen von Inhalten, der Inhaltsbaum, URL-Aliase, Rollen für die
-Zugriffskontrolle, die Administrationsoberfläche, die Front-Website, der Einrichtungsassistent.
+Funktioniert: Bearbeiten und Veröffentlichen von Inhalten, der Inhaltsbaum, URL-Aliase (auch nach einem Verschieben),
+Rollen und ihre Listen, die Administrationsoberfläche, die Front-Website, `eztags`, die Suche, die Cronjob-Teile, der
+Einrichtungsassistent, der Kickstarter und `exp:install --db=mongodb`.
 
-Grenzen, mit denen Sie planen müssen (vollständige Liste in Abschnitt 26 der Referenz):
+Seit 6.0.15 wird ein SELECT, das der Adapter nicht in MongoDB-Operationen übersetzen kann (Joins, `GROUP BY` mit
+`HAVING`, `UNION`, Unterabfragen), vom **SQL-Fallback** beantwortet: Die Collections, die es nennt, werden in eine
+SQLite-Datenbank im Arbeitsspeicher kopiert, und die Anweisung läuft dort, sodass handgeschriebenes SQL in den
+Administrationsansichten, Berichten, Cronjobs und Erweiterungen dieselben Zeilen erhält wie auf den SQL-Engines statt
+eines leeren Ergebnisses. `site.ini [DatabaseSettings]` `MongoSQLFallback` (`enabled`), `MongoSQLFallbackMaxRows`
+(`200000`) und `MongoSQLFallbackLifetime` (`2` Sekunden) steuern es; Einzelheiten in
+[MongoDB: Grenzen und Betrieb](../../hilfe/datenbankadministratoren/mongodb-grenzen-und-betrieb.md).
 
-- Das tiefe Neuerzeugen von URL-Aliasen nach dem Verschieben von Teilbäumen ist unvollständig.
-- Die Listenseiten für Rollen und Richtlinien können leer sein, obwohl die Berechtigungen durchgesetzt werden.
-- Einige Cronjobs (Aufräumen des statischen Caches, Benachrichtigung, Speicherbereinigung der Sitzungen) sind nicht
-  portiert.
-- Die Extension `eztags` ist auf MongoDB nicht verwendbar.
-- Der Bestellvorgang des Shops und die Planung von Blöcken in `ezflow` sind nicht durchgehend getestet.
-- Der Adapter führt nie echtes SQL aus: Code, der handgeschriebenes SQL über `arrayQuery()` sendet, erhält nichts zurück
-  und protokolliert eine Warnung (suchen Sie in den Protokollen nach `MONGO TODO`).
+Grenzen, mit denen Sie planen müssen:
+
+- Ein SELECT über eine Collection mit mehr Dokumenten als `MongoSQLFallbackMaxRows` und ein Schreibvorgang, der einen
+  Join oder eine Unterabfrage braucht, werden abgelehnt und protokolliert (suchen Sie in `var/log/error.log` nach
+  `sqlFallback`).
+- Der SQL-Abfrage-Cache gilt nicht, und es gibt keine SQL-Aktualisierungsdateien.
+
+Der gemessene Gleichstand mit den SQL-Engines (Seiten, Administrationsansichten, Schreibpfade) steht in
+[Datenbankunterstützung](../../hilfe/datenbankunterstuetzung.md#engine-parität-gemessen).
 
 ## Dasselbe Release hat andere Engines verbessert
 

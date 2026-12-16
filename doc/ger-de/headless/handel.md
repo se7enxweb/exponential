@@ -54,7 +54,8 @@ berühren Exponential nie.
 
 ## Wunschliste
 
-`commerce.wishlist.get`, `.add`, `.remove`: nur angemeldete Benutzer, mit dem aktuellen Preis jedes Produkts.
+`commerce.wishlist.get`, `.add`, `.remove`: nur angemeldete Benutzer, jeder Eintrag mit seiner Anzahl (seit 6.0.15, das
+Mengenfeld der Wunschlistenseite) und dem aktuellen Preis des Produkts.
 
 ## Probleme
 

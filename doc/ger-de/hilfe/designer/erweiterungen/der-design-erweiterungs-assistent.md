@@ -61,10 +61,11 @@ Assistent schreibt den Ordner, das Design, die Einstellungen, die Metadaten, ein
 ## Was Sie danach prüfen
 
 - `php -l extension/<name>/ezinfo.php` und `xmllint --noout extension/<name>/extension.xml` laufen fehlerfrei durch.
-- Ab Exponential 6.0.15 schreibt der Assistent `extra.ezpublish-legacy-extension-name` in `composer.json`, eine
+- Ab Exponential 6.0.15 schreibt der Assistent `composer.json` mit dem Typ `exponential-extension`, einer Anforderung
+  von `se7enxweb/exponential-legacy-installer` `^2.2.6` und `extra.exponential-extension-name`, und er schreibt eine
   funktionierende `page_head.tpl` und `pagelayout.tpl`, die Frontend-Listen für Stylesheets und Skripte und, mit
   **Template-Operatoren**, `autoloads/eztemplateautoload.php`. Bei einem Theme, das ein älterer Assistent erzeugt hat:
-  - `composer.json`: Fügen Sie unter `extra` `"ezpublish-legacy-extension-name": "<name>"` hinzu
+  - `composer.json`: Fügen Sie unter `extra` `"exponential-extension-name": "<name>"` hinzu
     ([Der Composer-Installer und der Ordnername](composer-installer-und-erweiterungsname.md)).
   - Die erzeugten `page_head.tpl` und `pagelayout.tpl`: Korrigieren Sie den Titel, geben Sie die Stylesheets und Skripte
     aus und schreiben Sie einen einfachen Zeichensatz

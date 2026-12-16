@@ -64,7 +64,7 @@ Quelle: [Was eine Erweiterung ist](../../../erweiterungsentwicklung/teil-1-vom-b
 3. **Der Schalter** (3 Minuten). `ActiveExtensions[]` für die ganze Installation, `ActiveAccessExtensions[]` für
    einen Siteaccess. Lektion 7.3 geht tiefer darauf ein.
 4. **Was eine Erweiterung nicht ist** (2 Minuten). Keine Änderung in `kernel/`, keine Composer-Bibliothek (auch wenn
-   Composer sie mit dem Pakettyp `ezpublish-legacy-extension` installieren kann), kein Inhalt.
+   Composer sie mit dem Pakettyp `exponential-extension` installieren kann), kein Inhalt.
 
 ### Häufige Fragen
 

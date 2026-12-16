@@ -13,7 +13,12 @@ erscheinen soll.
 - **Hilfeseiten** (`/exphelp/viewer/<page>`): jede von git verfolgte Markdown- und Textdatei unter `doc/`, gerendert
   mit Überschriften, einem Inhaltsverzeichnis, Tabellen, Hinweiskästen, hervorgehobenem Code und Bildern, mit der
   Navigation ihres Abschnitts, der vorherigen und nächsten Seite und einem Link zur Datei auf GitHub. `<page>` ist der
-  Pfad unterhalb von `doc/` (`/exphelp/viewer/features/6.0/help-system.md`).
+  Pfad unterhalb von `doc/` (`/exphelp/viewer/features/6.0/help-system.md`). Eine lange Seite kommt eingeklappt: Mit
+  mehr h2-Abschnitten als `exphelp.ini [ViewerSettings] FoldSectionsAbove` (40) werden die Abschnitte nach den ersten
+  `OpenSections` (2) geschlossen gesendet (`hidden="until-found"`), sodass der Browser nur die offenen setzt, und „Auf
+  dieser Seite“ listet nur die h2-Überschriften. Jeder Abschnitt behält seine Schaltfläche zum Ein- und Ausblenden; die
+  Suche in der Seite und ein Link auf eine Überschrift öffnen einen geschlossenen Abschnitt. Das Änderungsprotokoll von
+  6.0.15 (720 Abschnitte, 2,6 MB HTML) brauchte ausgeklappt 13 s des Prozessors eines Telefons und eingeklappt unter 2 s.
 - **Suche** (`/exphelp/search/(q)/<words>`, siehe „Eine Seite finden“): findet Seiten nach Titel, Überschriften und Text, mit Filtern für Zielgruppe, Kategorie
   und Typ. Das Suchfeld der Hilfeseiten zeigt Ergebnisse schon während der Eingabe; drücken Sie `/`, um es zu fokussieren.
 - **Benutzerhandbuch** (`/exphelp/viewer/help/manual/README.md`, die Kategorie **Benutzerhandbuch**): eine Seite pro

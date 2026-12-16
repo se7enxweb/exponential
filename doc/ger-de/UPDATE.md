@@ -53,6 +53,10 @@ ergänzen Sie `--allow-root-user`. `./console` ist eine Verknüpfung auf `php bi
   je Release, zum Beispiel [Changelog 6.0.15](../changelogs/6.0/6.0.15.md)). Jede nennt die Datenbankaktualisierung,
   die einmalig auszuführenden Skripte und die zu prüfenden Verhaltensänderungen. Die Checkliste je Zeitraum steht in
   [Upgrade, Teil C3](anleitungen/aktualisieren.md).
+- **Wechsel auf PHP 8.6?** Aktualisieren Sie zuerst Exponential, auf dem PHP, das Sie jetzt verwenden, und wechseln Sie
+  dann die PHP-Version. Exponential 6.0.15 unterstützt PHP 8.6 ohne weitere Schritte: Lesen Sie
+  [Unterstützung für PHP 8.6](bc/6.0/php-8.6-unterstuetzung.md) für die Verhaltensänderungen (Sitzungen, die
+  Template-Operatoren `strcoll`, `metaphone` und `is_integer`). Leeren Sie nach dem Wechsel den Template-Cache.
 - **Probieren Sie es zuerst an einer Kopie.** Spielen Sie die Sicherung aus Schritt 2 auf einem Staging-Rechner ein,
   aktualisieren Sie dort und erst danach die Live-Website.
 - **Planen Sie ein Wartungsfenster.** Der Wartungsmodus beantwortet jeden Besuch mit einer 503-Seite, während Sie
@@ -220,6 +224,21 @@ php update/common/scripts/6.0/movetrashrecords.php --remove-file
 ./console exp:user-login-check --allow-root-user                 # listet Anmeldenamen, die zwei Konten teilen
 ./console exp:user-login-check --fix-index --allow-root-user     # legt den eindeutigen Index an, sobald es keine mehr gibt
 ```
+
+Eine Installation mit Exponential Layouts, die auf explayouts 1.5.1 wechselt (veröffentlicht am 16. Dezember 2026,
+mit explayouts_core 1.0.20, explayouts_ui 1.3.39 und explayouts_ui_api 1.3.47), führt dessen Upgrade einmal je
+Datenbank aus, bevor der neue Code Anfragen beantwortet; bis dahin werden Layouts nicht gezeichnet, und das Dashboard
+und die Setup-Ansichten melden, dass das Upgrade aussteht. Danach leeren Sie die Caches:
+
+```bash
+php extension/explayouts/bin/php/upgrade.php -s <siteaccess> --dry-run
+php extension/explayouts/bin/php/upgrade.php -s <siteaccess>
+```
+
+Die Block-UUIDs des GraphQL-Layout-Editors brauchen die Datenbankaktualisierung
+`extension/explayouts/update/database/<engine>/1.4/dbupdate-1.4.57-1.4.58.sql` und danach
+`php bin/php/ezexec.php extension/explayouts/bin/php/backfill_block_uuids.php` (optional: der Code funktioniert auch
+ohne die Spalte).
 
 `./console exp:checkdbfiles --allow-root-user` prüft, ob alle Aktualisierungsdateien Ihrer Linie vorhanden sind. Die
 Versionszeile danach (die Zeilennamen behalten absichtlich ihre historische Schreibweise):

@@ -20,7 +20,8 @@ jeder Erweiterung unter [Erweiterungen](../../funktionen/6.0/erweiterungen/READM
 3. Durchsuchen Sie Ihre eigenen Erweiterungen und Designs nach den Mustern der Abschnitte 1, 4 und 6 unten.
 4. Prüfen Sie Rollen auf umbenannte und neue Richtlinien (Abschnitt 7) und handeln Sie bei den Sicherheitskorrekturen
    (Abschnitt 9).
-5. Erneuern Sie alles, was gepackte Skripte und Styles cacht (`ezjscore` 1.5; `--clear-tag=template,content`).
+5. Erneuern Sie alles, was gepackte Skripte und Styles cacht (`ezjscore` 1.5; `--clear-id=ezjscore-packer`, das auch
+   die Caches content, exphttpcache und template-block leert; ein Leeren nach Tag erreicht den Packer nicht mehr).
 
 ## 1. Persistente PHP-Worker: Modul-Views deklarieren auf Dateiebene nicht mehr ohne Schutz
 

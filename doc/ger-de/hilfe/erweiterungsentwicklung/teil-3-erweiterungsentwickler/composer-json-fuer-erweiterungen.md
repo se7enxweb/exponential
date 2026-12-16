@@ -4,7 +4,7 @@ audience: developer, app-creator
 category: extension-development
 order: 60
 summary: Die composer.json, die eine Erweiterung nach extension/<name> installiert - Pakettyp, Installer, Name der Erweiterung, Anforderungen an PHP und Kernel, Lizenz, Autoren, mit zwei echten Beispielen.
-keywords: Composer, Paketname, Lizenz, Autoren, PHP-Version, Anforderungen, composer.json, composer, packagist, ezpublish-legacy-extension, ezpublish-legacy-extension-name, installer, require, php version, license, authors, support, package name
+keywords: Composer, Paketname, Lizenz, Autoren, PHP-Version, Anforderungen, composer.json, composer, packagist, exponential-extension, ezpublish-legacy-extension, exponential-extension-name, ezpublish-legacy-extension-name, installer, require, php version, license, authors, support, package name
 type: help
 ---
 # composer.json für eine Erweiterung
@@ -21,7 +21,7 @@ Die `composer.json` von `se7enxweb/expqueue` (gekürzt):
 {
     "name": "se7enxweb/expqueue",
     "description": "The Exponential job queue: a generic, database-backed job queue ...",
-    "type": "ezpublish-legacy-extension",
+    "type": "exponential-extension",
     "homepage": "https://github.com/se7enxweb/expqueue",
     "license": "GPL-2.0-or-later",
     "authors": [
@@ -36,10 +36,10 @@ Die `composer.json` von `se7enxweb/expqueue` (gekürzt):
         "ext-json": "*",
         "ext-mbstring": "*",
         "se7enxweb/exponential": "^6.0.14",
-        "se7enxweb/ezpublish-legacy-installer": "*"
+        "se7enxweb/exponential-legacy-installer": "^2.2.6"
     },
     "extra": {
-        "ezpublish-legacy-extension-name": "expqueue"
+        "exponential-extension-name": "expqueue"
     }
 }
 ```
@@ -49,10 +49,10 @@ Die `composer.json` von `se7enxweb/expqueue` (gekürzt):
 | Feld | Was Sie eintragen | Warum |
 |---|---|---|
 | `name` | `<vendor>/<package>`, in Kleinbuchstaben | der Name auf Packagist; meist der Name des Repositorys |
-| `type` | `ezpublish-legacy-extension` | sagt dem Installer, dass das Paket nach `extension/` gehört |
-| `extra.ezpublish-legacy-extension-name` | der Ordnername | der Installer benennt den Ordner danach; ohne diesen Eintrag wird der Paketname verwendet |
+| `type` | `exponential-extension` | sagt dem Installer, dass das Paket nach `extension/` gehört |
+| `extra.exponential-extension-name` | der Ordnername | der Installer benennt den Ordner danach; ohne diesen Eintrag wird der Paketname verwendet |
 | `require.php` | die PHP-Versionen, die Sie getestet haben | `>=8.0` oder eine Liste wie `^8.0 \|\| ^8.1 \|\| ^8.2 \|\| ^8.3 \|\| ^8.4` |
-| `require` eines Legacy-Installers | `se7enxweb/ezpublish-legacy-installer` oder `se7enxweb/exponential-legacy-installer` | das Composer-Plugin, das den Erweiterungstyp kennt (die `composer.json` des Kernels verlangt beide) |
+| `require` des Installers | `"se7enxweb/exponential-legacy-installer": "^2.2.6"` | das Composer-Plugin, das den Erweiterungstyp kennt; 2.2.6 ist die erste Version, die `exponential-extension` kennt (eine ältere würde das Paket nach `vendor/` legen) |
 | `require.se7enxweb/exponential` | die Kernel-Versionen, die Ihr Code braucht, wenn er neue APIs des Kernels verwendet | Composer verweigert eine Installation mit einem älteren Kernel |
 | `require.ext-*` | PHP-Erweiterungen, die Sie aufrufen | eine klare Fehlermeldung statt eines fatalen Fehlers zur Laufzeit |
 | `license` | ein SPDX-Bezeichner: `GPL-2.0-or-later` | Packagist und Werkzeuge lesen ihn |
@@ -64,6 +64,33 @@ Tragen Sie `version` nicht in die `composer.json` ein, es sei denn, Sie halten e
 Packagist nimmt die Versionen aus den Tags. Wenn Sie es doch führen, erhöhen Sie es zusammen mit `ezinfo.php` und
 `extension.xml`
 ([ezinfo.php und extension.xml hochzählen](../teil-7-veroeffentlichen/ezinfo-und-extension-xml-anheben.md)).
+
+## Der Typ `exponential-extension` und der ältere `ezpublish-legacy-extension`
+
+Ab `se7enxweb/exponential-legacy-installer` 2.2.6 ist der Erweiterungstyp `exponential-extension` und der Schlüssel für
+den Ordner `extra.exponential-extension-name`. Die Einrichtungsassistenten schreiben beide ab Exponential 6.0.15, und die
+Erweiterungen von se7enxweb wurden damit neu veröffentlicht.
+
+> **Hinweis: Der alte Typ und der alte Schlüssel funktionieren weiter.** Das ist kein Bruch der Kompatibilität. Der
+> Installer akzeptiert weiterhin den ursprünglichen Typ `ezpublish-legacy-extension` und den ursprünglichen Schlüssel
+> `extra.ezpublish-legacy-extension-name`, sodass sich jedes damit veröffentlichte Paket genau wie bisher in denselben
+> Ordner installiert. Trägt ein Paket beide Schlüssel, gewinnt `exponential-extension-name`. Die einzige Voraussetzung
+> des neuen Typs ist der Installer: Mit einem Installer älter als 2.2.6 wird ein Paket vom Typ `exponential-extension`
+> nicht erkannt und landet in `vendor/`.
+
+So stellen Sie eine Erweiterung um, die Sie pflegen:
+
+1. Setzen Sie `"type": "exponential-extension"`.
+2. Verlangen Sie `"se7enxweb/exponential-legacy-installer": "^2.2.6"`; entfernen Sie eine Anforderung von
+   `ezsystems/ezpublish-legacy-installer` oder `se7enxweb/ezpublish-legacy-installer` (2.2.6 ersetzt beide).
+3. Fügen Sie `"exponential-extension-name": "<folder>"` unter `extra` hinzu, mit genau dem Ordnernamen, den die
+   Erweiterung heute hat. Sie können `ezpublish-legacy-extension-name` mit demselben Wert daneben behalten; die Pakete
+   von se7enxweb tun das.
+4. Führen Sie `composer validate` aus, installieren Sie das Paket in einer Testinstallation und prüfen Sie, dass es im
+   selben `extension/<folder>` landet; taggen Sie dann ein neues Release. Ändern Sie nie den Tag eines bereits
+   veröffentlichten Release.
+
+Nichts erzwingt die Umstellung: Eine Erweiterung, die den alten Typ behält, installiert sich weiterhin.
 
 ## Den ursprünglichen Autor nennen
 

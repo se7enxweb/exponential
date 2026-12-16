@@ -34,6 +34,7 @@ Die ausgelieferten Einstellungen von `settings/site.ini`: 85 Blöcke, 718 Einste
 | [SiteSearchSuggestSettings](SiteSearchSuggestSettings.md) | 10 |
 | [DatabaseSettings](DatabaseSettings.md) | 32 |
 | [PageAnchorSettings](PageAnchorSettings.md) | 20 |
+| [SpeculationSettings](../../../../eng-us/examples/ini-settings/site/SpeculationSettings.md) | 7 |
 | [Event](Event.md) | 1 |
 | [RunnableSettings](RunnableSettings.md) | 2 |
 | [ExtensionSettings](ExtensionSettings.md) | 6 |

@@ -3,8 +3,8 @@ title: "composer.json für ein Theme"
 audience: designer, developer
 category: theme-extensions
 order: 300
-summary: Die composer.json schreiben, die ein Theme mit composer require installierbar macht - Name, Beschreibung, Typ ezpublish-legacy-extension, Lizenz, Autoren, Support, require, suggest und der Name der Erweiterung - mit einem vollständigen Beispiel eines veröffentlichten Themes.
-keywords: composer.json, Composer, Packagist, ezpublish-legacy-extension, type, extra, ezpublish-legacy-extension-name, Lizenz, Autoren, Support, composer validate, license, authors, support
+summary: Die composer.json schreiben, die ein Theme mit composer require installierbar macht - Name, Beschreibung, Typ exponential-extension, Lizenz, Autoren, Support, require, suggest und der Name der Erweiterung - mit einem vollständigen Beispiel eines veröffentlichten Themes.
+keywords: composer.json, Composer, Packagist, exponential-extension, ezpublish-legacy-extension, type, extra, exponential-extension-name, ezpublish-legacy-extension-name, Lizenz, Autoren, Support, composer validate, license, authors, support
 type: help
 ---
 # composer.json für ein Theme
@@ -20,7 +20,7 @@ Diese Seite ist für Designer, die möchten, dass Nutzer ihr Theme mit einem Bef
 {
     "name": "se7enxweb/cjw_themes_jumper",
     "description": "CJW Themes Jumper: the design starter for Exponential, served by the starter siteaccesses (port of the Nexus v2 starter look)",
-    "type": "ezpublish-legacy-extension",
+    "type": "exponential-extension",
     "keywords": [ "Exponential", "Exponential 6", "legacy extension", "design", "theme" ],
     "homepage": "https://github.com/se7enxweb/cjw_themes_jumper",
     "license": "GPL-2.0-or-later",
@@ -33,10 +33,10 @@ Diese Seite ist für Designer, die möchten, dass Nutzer ihr Theme mit einem Bef
     },
     "require": {
         "php": ">=8.0",
-        "se7enxweb/ezpublish-legacy-installer": "*"
+        "se7enxweb/exponential-legacy-installer": "^2.2.6"
     },
     "extra": {
-        "ezpublish-legacy-extension-name": "cjw_themes_jumper"
+        "exponential-extension-name": "cjw_themes_jumper"
     }
 }
 ```
@@ -47,12 +47,12 @@ Diese Seite ist für Designer, die möchten, dass Nutzer ihr Theme mit einem Bef
 |---|---|
 | `name` | `vendor/package`, kleingeschrieben. Es ist der Name, den Nutzer verlangen und Packagist listet |
 | `description` | Wird auf Packagist und in Suchergebnissen angezeigt |
-| `type: ezpublish-legacy-extension` | Lässt den Legacy-Installer das Paket unter `extension/` ablegen |
+| `type: exponential-extension` | Lässt den Legacy-Installer das Paket unter `extension/` ablegen |
 | `license` | Ein SPDX-Bezeichner, dieselbe Lizenz wie in der Datei `LICENSE` |
 | `authors`, `homepage`, `support` | Wer es gemacht hat und wo man fragt |
 | `require` | PHP-Versionen, das Installer-Plugin, Erweiterungen, ohne die das Theme nicht funktioniert |
 | `suggest` | Erweiterungen, mit denen es besser funktioniert ([require und suggest](composer-require-und-suggest.md)) |
-| `extra.ezpublish-legacy-extension-name` | Der Ordnername unter `extension/` ([Der Composer-Installer und der Ordnername](composer-installer-und-erweiterungsname.md)) |
+| `extra.exponential-extension-name` | Der Ordnername unter `extension/` ([Der Composer-Installer und der Ordnername](composer-installer-und-erweiterungsname.md)) |
 | `version` | Meist weggelassen: Packagist liest die Version aus dem Tag. Wenn Sie es behalten, halten Sie es synchron |
 
 ## Schritt für Schritt

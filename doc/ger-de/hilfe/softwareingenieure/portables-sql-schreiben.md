@@ -9,7 +9,7 @@ type: help
 ---
 # Portables SQL schreiben
 
-Diese Seite richtet sich an Ingenieure, die SQL in Kernel- oder Erweiterungscode schreiben. Exponential läuft auf sechs
+Diese Seite richtet sich an Ingenieure, die SQL in Kernel- oder Erweiterungscode schreiben. Exponential läuft auf sieben
 Datenbanken; eine Abfrage, die auf Ihrer Entwicklungsdatenbank funktioniert, ist also nicht fertig, bis sie auf den
 anderen funktioniert. Die Regeln und die Dialekttabelle stammen aus
 [Standards für Datenbanken und SQL](../../standards/datenbanken-und-sql.md).

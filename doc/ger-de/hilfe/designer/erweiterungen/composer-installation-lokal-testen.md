@@ -34,7 +34,7 @@ jemand anderes versucht. Verwenden Sie eine Wegwerf-Installation, nie eine Live-
    Erwartet: Composer meldet, dass es `yourvendor/mytheme` aus dem path-Repository installiert.
 
 3. Prüfen Sie den Ordner: `ls extension/mytheme/ezinfo.php extension/mytheme/extension.xml`. Hat der Ordner einen anderen
-   Namen, korrigieren Sie `extra.ezpublish-legacy-extension-name`
+   Namen, korrigieren Sie `extra.exponential-extension-name`
    ([Der Composer-Installer und der Ordnername](composer-installer-und-erweiterungsname.md)).
 4. Aktivieren Sie das Theme, erzeugen Sie die Autoloads neu, leeren Sie die Caches und öffnen Sie eine Seite eines
    Siteaccess, der es verwendet ([Ein Theme aktivieren](eine-theme-erweiterung-aktivieren.md)).

@@ -73,15 +73,17 @@ sein Operator wird nie registriert: Fügen Sie die Datei selbst hinzu ([Template
 |---|---|---|
 | **ezinfo.php** | an | `ezinfo.php` ([ezinfo.php](ezinfo-php.md)) |
 | **extension.xml** | an | `extension.xml` ([extension.xml](extension-xml.md)) |
-| **composer.json** | an | `composer.json` mit `name` = `<vendor>/<name with dashes>`, `type` = `ezpublish-legacy-extension`, `license`, `require.php` = `>=7.4`, `extra.ezpublish-legacy-extension-name` und `extra.installer-name` = `<name>` |
+| **composer.json** | an | `composer.json` mit `name` = `<vendor>/<name with dashes>`, `type` = `exponential-extension`, `license`, `require.php` = `>=7.4`, `require.se7enxweb/exponential-legacy-installer` = `^2.2.6`, `extra.exponential-extension-name` und `extra.installer-name` = `<name>` |
 | **README.md** | an | Was es ist, wie man es einschaltet, was enthalten ist |
 | **.gitignore** | an | Hält Editor-Reste und Build-Ausgaben aus dem Repository heraus |
 | **LICENSE** | an | Der Text der gewählten Lizenz |
 
 Erhöhen Sie `require.php` in `composer.json` auf die PHP-Versionen, die Sie wirklich testen. Ab 6.0.15 schreibt der
-Assistent `extra.ezpublish-legacy-extension-name`, den Schlüssel, den der Installer liest, sodass sich das Paket nach
-`extension/<name>` installiert. Eine `composer.json` von einem älteren Assistenten hat nur `installer-name`, das der
-Installer nicht liest: Fügen Sie `"ezpublish-legacy-extension-name": "<name>"` unter `extra` hinzu
+Assistent `extra.exponential-extension-name`, den Schlüssel, den der Installer liest, sodass sich das Paket nach
+`extension/<name>` installiert. Der Typ `exponential-extension` braucht den Installer 2.2.6 oder neuer, deshalb verlangt
+der Assistent ihn; ein älterer Installer würde das Paket nach `vendor/` legen. Eine `composer.json` von einem älteren
+Assistenten hat den ursprünglichen Typ `ezpublish-legacy-extension`, der weiter funktioniert, und nur `installer-name`,
+das der Installer nicht liest: Fügen Sie `"exponential-extension-name": "<name>"` unter `extra` hinzu
 ([Der Composer-Installer und der Ordnername](composer-installer-und-erweiterungsname.md)).
 
 ## Verwandte Seiten

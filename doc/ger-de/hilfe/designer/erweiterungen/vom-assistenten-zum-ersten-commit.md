@@ -32,7 +32,7 @@ sauberen ersten Commit.
 
    Erwartet: `No syntax errors detected` und keine Ausgabe von `xmllint`.
 
-3. **Korrigieren Sie `composer.json`**: Prüfen Sie, dass `extra` den Eintrag `"ezpublish-legacy-extension-name": "mytheme"`
+3. **Korrigieren Sie `composer.json`**: Prüfen Sie, dass `extra` den Eintrag `"exponential-extension-name": "mytheme"`
    hat (ab Exponential 6.0.15 vom Assistenten geschrieben; ergänzen Sie ihn bei der Ausgabe eines älteren Assistenten),
    setzen Sie die PHP-Versionen, die Sie testen, und fügen Sie `homepage`, `support` und `authors` hinzu
    ([composer.json für ein Theme](composer-json-fuer-ein-theme.md)). Prüfen: `composer validate extension/mytheme/composer.json`.

@@ -12,7 +12,7 @@ type: help
 Teil 4, Kapitel 5. Eine Deprecation hält Ihren Code nicht an. Mit ihr teilt PHP Ihnen mit, dass eine spätere Version
 es tun wird. Dieses Kapitel listet Version für Version die Deprecations auf, auf die alter Erweiterungscode am
 häufigsten trifft, und für jede eine Lösung, die auf jedem PHP funktioniert, das Exponential 6 unterstützt, von 8.0
-bis 8.5.
+bis 8.6.
 
 ## Warum etwas beheben, das noch funktioniert
 

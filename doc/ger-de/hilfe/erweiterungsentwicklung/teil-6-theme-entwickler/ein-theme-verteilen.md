@@ -64,15 +64,15 @@ Ein Theme wird wie jede Erweiterung installiert ([composer.json modernisieren](.
 {
     "name": "your-account/mytheme",
     "description": "My theme: a clean, responsive theme for Exponential 6 sites, with dark mode.",
-    "type": "ezpublish-legacy-extension",
+    "type": "exponential-extension",
     "license": "GPL-2.0-or-later",
     "keywords": ["exponential", "theme", "design"],
     "require": {
         "php": "^8.0",
-        "se7enxweb/ezpublish-legacy-installer": "*"
+        "se7enxweb/exponential-legacy-installer": "^2.2.6"
     },
     "extra": {
-        "ezpublish-legacy-extension-name": "mytheme"
+        "exponential-extension-name": "mytheme"
     }
 }
 ```

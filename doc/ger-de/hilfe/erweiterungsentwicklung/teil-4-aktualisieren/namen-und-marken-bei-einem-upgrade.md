@@ -50,9 +50,14 @@ Lizenzkopf, der das alte Produkt als das Werk nennt, für das er geschrieben wur
 Lizenzhinweises).
 
 > **Hinweis**
-> Ändern Sie keinen Text in einem String, der ein Bezeichner ist: Ein `type` `ezpublish-legacy-extension` in
-> `composer.json` oder ein `extra`-Schlüssel `ezpublish-legacy-extension-name` sind Namen, nach denen der
-> Composer-Installer sucht. Sie bleiben genau, wie sie sind.
+> Ändern Sie keinen Text in einem String, der ein Bezeichner ist, nur weil er den alten Namen trägt. Der `type` in
+> `composer.json` und der `extra`-Schlüssel sind Namen, nach denen der Composer-Installer sucht; ändern Sie sie also nur
+> in die Namen, die er kennt: `ezpublish-legacy-extension` darf zu `exponential-extension` werden und
+> `ezpublish-legacy-extension-name` zu `exponential-extension-name`, zusammen mit einer Anforderung von
+> `se7enxweb/exponential-legacy-installer` `^2.2.6`
+> ([den Typ umstellen](../teil-3-erweiterungsentwickler/composer-json-fuer-erweiterungen.md#der-typ-exponential-extension-und-der-ältere-ezpublish-legacy-extension)).
+> Die alten Namen funktionieren weiter, sie stehen zu lassen ist also ebenfalls in Ordnung. Jede andere Schreibweise
+> bricht die Installation.
 
 ## Das ez-Präfix und neuer Code
 

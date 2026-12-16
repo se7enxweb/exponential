@@ -51,6 +51,8 @@ Installationshandbuch: [10.12 Performance-Tuning](../installation/10-nach-der-in
 - [13. Die Performance-Prüfung der CI](#13-die-performance-prüfung-der-ci)
 - [14. Fehlerbehebung](#14-fehlerbehebung)
 - [15. Alle Optionen](#15-alle-optionen)
+- [Smarty-Templates](#smarty-templates)
+- [Twig-Templates](#twig-templates)
 - [Quellen](#quellen)
 
 ## 1. Was exp:benchmark misst und was nicht
@@ -894,6 +896,22 @@ Rest für alle.
 | `--all-checks` | | jeden Vergleich zeigen, nicht nur die Regressionen |
 | `--force` | http | mehr als die höflichen Grenzen gegen einen Host erlauben, der nicht Loopback ist |
 | `-s <siteaccess>`, `-q`, `--allow-root-user`, `-d` | | die allgemeinen Optionen jedes Skripts: Siteaccess, still (Fortschritt aus, Ergebnis bleibt), als root ausführen, Debug-Ausgabe |
+
+## Smarty-Templates
+
+Der Vergleich eines `.tpl`-Designs mit seiner Smarty-Portierung (`.stpl`) folgt denselben Regeln: dieselben Caches
+aufgewärmt, derselbe Debug-Zustand, Mediane, ein Server, der nicht überlastet ist. Die Messungen des Media-Designs in
+beiden Engines, unter Apache mit PHP-FPM und unter Velocity, und was die Smarty-Seiten schnell gemacht hat:
+[Smarty-Templates: Leistung (Geschwindigkeit)](smarty-templates-leistung.md).
+
+## Twig-Templates
+
+Dasselbe gilt für eine Twig-Portierung (`.twig`), mit einer weiteren Regel für gecachte Seiten: Messen Sie von einem
+Client aus, dessen Adresse nicht in der Debug-Liste steht, sonst trägt jede Antwort den Debug-Bericht und umgeht die
+Seiten-Caches. Das Media-Design, gemessen in allen drei Engines, gecacht und ungecacht, unter Apache mit PHP-FPM und
+unter Velocity, mit der Last jedes Laufs: [Twig-Templates: Leistung (Geschwindigkeit)](twig-templates-leistung.md);
+alle drei Engines nebeneinander, gecacht, ungecacht und mit der Debug-Ausgabe, mit den Bedingungen jedes Laufs:
+[Geschwindigkeit der drei Template-Engines](template-engines-geschwindigkeit.md).
 
 ## Quellen
 

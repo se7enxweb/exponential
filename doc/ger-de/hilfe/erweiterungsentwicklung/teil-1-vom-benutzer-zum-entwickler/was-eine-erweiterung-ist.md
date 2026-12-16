@@ -121,7 +121,7 @@ Stelle lernt. Die kuratierte Beschreibung jedes Eintrags ist [Extension points](
 | Sie ist nicht | Weil |
 |---|---|
 | Eine Änderung an einer Datei in `kernel/` | Die geht beim nächsten Upgrade verloren. Verwenden Sie stattdessen eine Einstellung, einen Override oder ein Event. |
-| Eine Composer-Bibliothek | Eine Bibliothek unter `vendor/` ist reiner PHP-Code. Eine Erweiterung *kann* von Composer installiert werden (ihr Pakettyp ist `ezpublish-legacy-extension`), landet aber trotzdem in `extension/`. |
+| Eine Composer-Bibliothek | Eine Bibliothek unter `vendor/` ist reiner PHP-Code. Eine Erweiterung *kann* von Composer installiert werden (ihr Pakettyp ist `exponential-extension`), landet aber trotzdem in `extension/`. |
 | Inhalt | Inhalte liegen in der Datenbank. Eine Erweiterung kann Inhaltsklassen *anlegen* oder Beispielinhalte in einem Paket mitliefern, aber die Inhalte selbst gehören der Website. |
 | Automatisch sicher | Eine Erweiterung läuft mit denselben Rechten wie der Kernel. Lesen Sie [Eine alte Erweiterung bewerten](eine-alte-erweiterung-bewerten.md), bevor Sie eine installieren, die Sie nicht kennen. |
 

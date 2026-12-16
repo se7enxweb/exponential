@@ -51,8 +51,9 @@ oder SQLite sowie GD oder ImageMagick; ein Webserver ist mit Velocity optional
 
 ## Welche Datenbanken werden unterstützt?
 
-In der offiziellen Reihenfolge: SQLite 3 (Voreinstellung), PostgreSQL, MongoDB, MariaDB, Oracle, MySQL. Microsoft SQL
-Server ist mit zusätzlichem Aufwand möglich ([Datenbankunterstützung](../../datenbankunterstuetzung.md)).
+In der offiziellen Reihenfolge: SQLite 3 (Voreinstellung), PostgreSQL, MongoDB, MariaDB, Oracle, MySQL und ab 6.0.15
+Microsoft SQL Server und Azure SQL ([Datenbankunterstützung](../../datenbankunterstuetzung.md)); die weiteren, die
+6.0.15 erreicht, stehen unter [Eine Datenbank wählen](../../datenbank-waehlen.md).
 
 ## Welche Webserver?
 

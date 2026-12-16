@@ -63,7 +63,9 @@ Cluster-Daten, damit sich die beiden Mengen von Transaktionen nicht vermischen.
 | `expDFSFileHandlerOracleBackend` | Oracle 12.1 und neuer | der Kernel (`kernel/private/classes/clusterfilehandlers/dfsbackends/oracle.php`), Tabellen in `kernel/sql/oracle/cluster_dfs_schema.sql`, Gateway `dfsoracle`; `DBName` ist die Verbindungszeichenkette, `DBHost`, `DBPort` und `DBSocket` werden nicht verwendet. [Clustering mit Oracle](../../funktionen/6.0/oracle-dfs-cluster.md) |
 | `eZDFSFileHandlerOracleBackend` | Oracle | die Erweiterung `ezoracle` (`clusterfilehandlers/dfsbackends/oracle.php`), ersetzt durch das des Kernels; `kernel/sql/oracle/cluster_dfs_schema_upgrade.sql` aktualisiert seine Tabelle |
 
-Jede Datenbank, die Exponential unterstützt, hat ein Cluster-Backend im Kernel.
+Jede Datenbank, die Exponential unterstützt, hat ein Cluster-Backend im Kernel; [Clustering mit PostgreSQL, „Weitere
+Datenbanken“](../../funktionen/6.0/postgresql-dfs-cluster.md#weitere-datenbanken-oracle-mongodb-sql-server-und-sqlite)
+vergleicht sie.
 
 ## Die Einstellungen
 

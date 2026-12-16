@@ -369,7 +369,7 @@ Entscheidung nennt die Regel, die sie getroffen hat, und die Regeln sind reiner 
 
 **Seit Exponential 6.0.15 gehört sie zur Standardinstallation.** Die `composer.json` im Wurzelverzeichnis verlangt die
 Erweiterung `exp_request_shield` (`se7enxweb/exp_request_shield`), die request-shield 0.4.0 zusammen mit einem PHP-7.4-Build
-derselben Dateien (PHP 7.4 bis 8.5), die Exponential-Regeln und **Setup** > **Request Shield** in der Administration
+derselben Dateien (PHP 7.4 bis 8.6), die Exponential-Regeln und **Setup** > **Request Shield** in der Administration
 mitbringt. Neue Installationen setzen sie ab der ersten Anfrage durch. Die Bibliothek bleibt ein Projekt der JAC Systeme
 GmbH / des CJW Network unter der MIT-Lizenz; die Erweiterung steht unter GPL-2.0-or-later. Was sie tut, Seite für
 Seite: [Request Shield](../funktionen/6.0/request-shield.md); die Abläufe: [Anleitung Request Shield](../anleitungen/request-shield.md);

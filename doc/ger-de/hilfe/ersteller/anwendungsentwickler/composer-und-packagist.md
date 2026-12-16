@@ -4,7 +4,7 @@ audience: app-creator, developer
 category: app-creation
 order: 450
 summary: Eine Erweiterung als Composer-Paket veröffentlichen - Paketname und Typ, Versionsbedingungen, Tags, Packagist und sein Webhook, ein Paket in eine Installation installieren und sicher aktualisieren.
-keywords: Composer, Packagist, Paket, Versionsbedingung, Tilde, Tag, Webhook, Aktualisieren, Anwendungsentwickler, composer.json, package, version constraint, tilde, tag, webhook, composer require, composer update, ezpublish-legacy-extension, app creator
+keywords: Composer, Packagist, Paket, Versionsbedingung, Tilde, Tag, Webhook, Aktualisieren, Anwendungsentwickler, composer.json, package, version constraint, tilde, tag, webhook, composer require, composer update, exponential-extension, ezpublish-legacy-extension, app creator
 type: help
 ---
 # Composer-Pakete und Packagist
@@ -26,8 +26,8 @@ Diese Seite ist für Anwendungsentwickler, die ihre Erweiterung veröffentlichen
 | Schlüssel | Wert |
 |---|---|
 | `name` | `vendor/name` in Kleinbuchstaben |
-| `type` | `ezpublish-legacy-extension` |
-| `extra.ezpublish-legacy-extension-name` | der Verzeichnisname unter `extension/` |
+| `type` | `exponential-extension` |
+| `extra.exponential-extension-name` | der Verzeichnisname unter `extension/` |
 | `license` | eine SPDX-Kennung, zum Beispiel `GPL-2.0-or-later` |
 | `require` | PHP-Version und Bibliotheken |
 

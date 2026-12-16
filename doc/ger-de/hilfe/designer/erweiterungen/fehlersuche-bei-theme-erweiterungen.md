@@ -20,7 +20,7 @@ Anzeichen, lesen Sie die Ursache, wenden Sie die Abhilfe an. Für Probleme inner
 | Eine neue `.tpl`-Datei wird ignoriert; die Seite ist leer | Der Cache der Template-Overrides hat noch die alte Liste | `php bin/php/ezcache.php --clear-id=template-override --allow-root-user` |
 | Das Template eines anderen Themes gewinnt | Ladereihenfolge | [Ladereihenfolge und welches Theme gewinnt](ladereihenfolge-von-themes.md) |
 | Die Seite Über zeigt einen Strich als Version | `ezinfo.php` oder `extension.xml` fehlt sie, oder `extension.xml` hat einen anderen Wert | [Alle Versionsfelder synchron halten](versionsfelder-synchron-halten.md) |
-| Composer legt das Theme nach `extension/my-theme` | `extra.ezpublish-legacy-extension-name` fehlt | [Der Composer-Installer und der Ordnername](composer-installer-und-erweiterungsname.md) |
+| Composer legt das Theme nach `extension/my-theme` | `extra.exponential-extension-name` fehlt | [Der Composer-Installer und der Ordnername](composer-installer-und-erweiterungsname.md) |
 | „Unknown template operator“ für den Operator des Themes | `autoloads/eztemplateautoload.php` oder `ExtensionAutoloadPath[]` fehlt | [Template-Operatoren in einem Theme](template-operatoren-in-einem-theme.md) |
 | Eine neue PHP-Klasse wird nicht gefunden | Autoload-Array nicht neu erzeugt oder PHP-Dienst nicht neu geladen | `php bin/php/ezpgenerateautoloads.php -e`, dann PHP-FPM oder Velocity neu laden |
 | Texte des Themes bleiben englisch | `TranslationExtensions[]` fehlt, oder der Übersetzungs-Cache | [Übersetzungen in einem Theme](uebersetzungen-in-einem-theme.md) |
