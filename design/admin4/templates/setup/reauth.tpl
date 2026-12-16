@@ -75,7 +75,7 @@
 
 <div class="a4-toolbar">
     <p class="a4-meta">{if eq( $scope, '' )}{'Saved to settings/override/site.ini.append.php, for every siteaccess. Saving asks you to confirm it is you.'|i18n( 'design/admin/setup/reauth' )}{else}{'Saved to settings/siteaccess/%name/site.ini.append.php. A value in settings/override wins over it. Saving asks you to confirm it is you.'|i18n( 'design/admin/setup/reauth',, hash( '%name', $scope ) )|wash}{/if}</p>
-    <div class="a4-actions"><button class="a4-btn a4-btn-primary" type="submit" name="SaveReauthButton" value="1">{'Save'|i18n( 'design/admin/setup/reauth' )}</button></div>
+    <div class="a4-actions"><button class="a4-btn a4-btn-primary" type="submit" name="SaveReauthButton" value="1"><span class="a4-icon a4-bi-floppy" aria-hidden="true"></span>{'Save'|i18n( 'design/admin/setup/reauth' )}</button></div>
 </div>
 
 </form>

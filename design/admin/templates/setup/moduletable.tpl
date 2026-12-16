@@ -79,7 +79,7 @@
             </div>
             <div class="a4-field">
                 <span class="a4-label">&nbsp;</span>
-                <button type="submit" class="a4-btn" name="UseFieldsButton" value="1">{'Copy its fields into the list'|i18n( 'design/admin/datatable' )}</button>
+                <button type="submit" class="a4-btn" name="UseFieldsButton" value="1"><span class="a4-icon a4-bi-files" aria-hidden="true"></span>{'Copy its fields into the list'|i18n( 'design/admin/datatable' )}</button>
             </div>
         </div>
         <div class="a4-field a4-field-wide">
@@ -125,14 +125,14 @@
 
 <div class="a4-toolbar a4-section">
     <div class="a4-actions">
-        <button type="submit" class="a4-btn" name="PreviewButton" value="1">{'Show the files'|i18n( 'design/admin/datatable' )}</button>
+        <button type="submit" class="a4-btn" name="PreviewButton" value="1"><span class="a4-icon a4-bi-eye" aria-hidden="true"></span>{'Show the files'|i18n( 'design/admin/datatable' )}</button>
         {if $ready}
-            {if $can_write}<button type="submit" class="a4-btn a4-btn-primary" name="WriteButton" value="1">{if $extension_exists}{'Add to the extension'|i18n( 'design/admin/datatable' )}{else}{'Write the extension'|i18n( 'design/admin/datatable' )}{/if}</button>{/if}
-            <button type="submit" class="a4-btn" name="DownloadButton" value="1">{'Download as zip'|i18n( 'design/admin/datatable' )}</button>
-            <button type="submit" class="a4-btn" name="CreateTableButton" value="1">{if $table_exists}{'Bring the table up to date'|i18n( 'design/admin/datatable' )}{else}{'Create the table'|i18n( 'design/admin/datatable' )}{/if}</button>
+            {if $can_write}<button type="submit" class="a4-btn a4-btn-primary" name="WriteButton" value="1"><span class="a4-icon a4-bi-plus-lg" aria-hidden="true"></span>{if $extension_exists}{'Add to the extension'|i18n( 'design/admin/datatable' )}{else}{'Write the extension'|i18n( 'design/admin/datatable' )}{/if}</button>{/if}
+            <button type="submit" class="a4-btn" name="DownloadButton" value="1"><span class="a4-icon a4-bi-download" aria-hidden="true"></span>{'Download as zip'|i18n( 'design/admin/datatable' )}</button>
+            <button type="submit" class="a4-btn" name="CreateTableButton" value="1"><span class="a4-icon a4-bi-plus-lg" aria-hidden="true"></span>{if $table_exists}{'Bring the table up to date'|i18n( 'design/admin/datatable' )}{else}{'Create the table'|i18n( 'design/admin/datatable' )}{/if}</button>
         {/if}
         {if $extension_exists}
-            <button type="submit" class="a4-btn" name="ActivateButton" value="1">{if $extension_active}{'Refresh: autoloads and caches'|i18n( 'design/admin/datatable' )}{else}{'Activate the extension'|i18n( 'design/admin/datatable' )}{/if}</button>
+            <button type="submit" class="a4-btn" name="ActivateButton" value="1"><span class="a4-icon a4-bi-toggle-on" aria-hidden="true"></span>{if $extension_active}{'Refresh: autoloads and caches'|i18n( 'design/admin/datatable' )}{else}{'Activate the extension'|i18n( 'design/admin/datatable' )}{/if}</button>
         {/if}
     </div>
     <p class="a4-meta">

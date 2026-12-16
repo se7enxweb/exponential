@@ -58,8 +58,8 @@
 <div class="a4-toolbar" id="controlbar-bottom">
     <span class="a4-meta">{if $is_new}{'Cancel removes this new application again.'|i18n( 'design/admin/oauthadmin' )}{else}{'Cancel leaves the application as it was.'|i18n( 'design/admin/oauthadmin' )}{/if}</span>
     <div class="a4-actions">
-        <button class="a4-btn" type="submit" name="DiscardButton" value="{'Cancel'|i18n( 'design/admin/class/edit' )}" formnovalidate="formnovalidate" title="{'Discard all changes and exit from edit mode.'|i18n( 'design/admin/class/edit' )|wash}">{'Cancel'|i18n( 'design/admin/class/edit' )}</button>
-        <button class="a4-btn a4-btn-primary" type="submit" name="StoreButton" value="{'OK'|i18n( 'extension/oauthadmin' )}" title="{'Store changes and exit from edit mode.'|i18n( 'design/admin/class/edit' )|wash}"><span class="a4-icon a4-bi-check-lg" aria-hidden="true"></span>{'OK'|i18n( 'extension/oauthadmin' )}</button>
+        <button class="a4-btn" type="submit" name="DiscardButton" value="{'Cancel'|i18n( 'design/admin/class/edit' )}" formnovalidate="formnovalidate" title="{'Discard all changes and exit from edit mode.'|i18n( 'design/admin/class/edit' )|wash}"><span class="a4-icon a4-bi-x-lg" aria-hidden="true"></span>{'Cancel'|i18n( 'design/admin/class/edit' )}</button>
+        <button class="a4-btn a4-btn-primary" type="submit" name="StoreButton" value="{'OK'|i18n( 'extension/oauthadmin' )}" title="{'Store changes and exit from edit mode.'|i18n( 'design/admin/class/edit' )|wash}"><span class="a4-icon a4-bi-floppy" aria-hidden="true"></span>{'OK'|i18n( 'extension/oauthadmin' )}</button>
     </div>
 </div>
 

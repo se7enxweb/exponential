@@ -92,13 +92,13 @@
     <label class="a4-package-confirm-tick"><input type="checkbox" name="ConfirmInstallerSourceRemoval" value="1" /> {'I understand that %count installer source(s) will be deleted, and that new installations and published packages depend on them.'|i18n( 'design/admin/package/list',, hash( '%count', $plan.installer_sources ) )}</label>
     {/if}
     <div class="a4-actions">
-        <button type="submit" class="a4-btn a4-btn-danger" name="ConfirmRemovePackageButton" value="1">{'Remove %count package(s)'|i18n( 'design/admin/package/list',, hash( '%count', $plan.items|count ) )}</button>
-        <button type="submit" class="a4-btn" name="CancelRemovePackageButton" value="1">{'Cancel'|i18n( 'design/admin/package/list' )}</button>
+        <button type="submit" class="a4-btn a4-btn-danger" name="ConfirmRemovePackageButton" value="1"><span class="a4-icon a4-bi-check-lg" aria-hidden="true"></span>{'Remove %count package(s)'|i18n( 'design/admin/package/list',, hash( '%count', $plan.items|count ) )}</button>
+        <button type="submit" class="a4-btn" name="CancelRemovePackageButton" value="1"><span class="a4-icon a4-bi-x-lg" aria-hidden="true"></span>{'Cancel'|i18n( 'design/admin/package/list' )}</button>
     </div>
     {else}
     <p class="a4-meta">{'Nothing selected can be removed.'|i18n( 'design/admin/package/list' )}</p>
     <div class="a4-actions">
-        <button type="submit" class="a4-btn a4-btn-primary" name="CancelRemovePackageButton" value="1">{'Back to the packages'|i18n( 'design/admin/package/list' )}</button>
+        <button type="submit" class="a4-btn a4-btn-primary" name="CancelRemovePackageButton" value="1"><span class="a4-icon a4-bi-x-lg" aria-hidden="true"></span>{'Back to the packages'|i18n( 'design/admin/package/list' )}</button>
     </div>
     {/if}
 </div>

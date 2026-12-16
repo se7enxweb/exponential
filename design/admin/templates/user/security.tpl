@@ -62,7 +62,7 @@
     <div class="a4-pagehead-actions">
         <a class="a4-btn" href={$sessions_url|ezurl}><span class="a4-icon a4-bi-laptop" aria-hidden="true"></span> {if $security_own}{'Your devices'|i18n( 'design/admin/user/security' )}{else}{'Sessions'|i18n( 'design/admin/user/security' )}{/if}</a>
         {if $security_own}<a class="a4-btn" href={'user/password'|ezurl}><span class="a4-icon a4-bi-key" aria-hidden="true"></span> {'Change password'|i18n( 'design/admin/user/security' )}</a>{/if}
-        <a class="a4-btn" href={cond( $security_own, 'user/edit', concat( 'user/edit/', $security_user_id ) )|ezurl}>{'Back to the account'|i18n( 'design/admin/user/security' )}</a>
+        <a class="a4-btn" href={cond( $security_own, 'user/edit', concat( 'user/edit/', $security_user_id ) )|ezurl}><span class="a4-icon a4-bi-arrow-left" aria-hidden="true"></span>{'Back to the account'|i18n( 'design/admin/user/security' )}</a>
     </div>
 </div>
 
@@ -91,7 +91,7 @@
                 <summary class="a4-btn a4-btn-outline-danger">{'Secure your account'|i18n( 'design/admin/user/security' )}</summary>
                 <div class="a4-fold-body is-warn">
                     <p>{'Every device except this one is signed out at its next request. Then you choose a new password.'|i18n( 'design/admin/user/security' )}</p>
-                    <button type="submit" class="a4-btn a4-btn-danger" name="SecureButton" value="1">{'Yes, sign out the other devices'|i18n( 'design/admin/user/security' )}</button>
+                    <button type="submit" class="a4-btn a4-btn-danger" name="SecureButton" value="1"><span class="a4-icon a4-bi-box-arrow-right" aria-hidden="true"></span>{'Yes, sign out the other devices'|i18n( 'design/admin/user/security' )}</button>
                 </div>
             </details>
         </form>
@@ -143,7 +143,7 @@
                 <form class="a4-actions" method="post" action={'user/security'|ezurl}>
                     <input type="hidden" name="SecurityToken" value="{$security_form_token|wash}" />
                     <span class="a4-timeline-meta"><strong>{'Was this you?'|i18n( 'design/admin/user/security' )}</strong></span>
-                    <button type="submit" class="a4-btn a4-btn-small" name="ConfirmEventButton" value="{$e.id|wash}">{'Yes, it was me'|i18n( 'design/admin/user/security' )}</button>
+                    <button type="submit" class="a4-btn a4-btn-small" name="ConfirmEventButton" value="{$e.id|wash}"><span class="a4-icon a4-bi-check-lg" aria-hidden="true"></span>{'Yes, it was me'|i18n( 'design/admin/user/security' )}</button>
                     <a class="a4-btn a4-btn-small a4-btn-outline-danger" href={'user/security/(secure)/1'|ezurl}>{'No, secure my account'|i18n( 'design/admin/user/security' )}</a>
                 </form>
                 {/if}

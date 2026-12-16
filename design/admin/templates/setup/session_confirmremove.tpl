@@ -56,11 +56,11 @@
 <div class="a4-toolbar is-bottom">
     <div class="a4-actions">
     {if eq( $confirm_type, 'all' )}
-        <button class="a4-btn a4-btn-danger" type="submit" name="RemoveAllSessionsButton" value="1">{'Remove all sessions'|i18n( 'design/admin/setup/session' )}</button>
+        <button class="a4-btn a4-btn-danger" type="submit" name="RemoveAllSessionsButton" value="1"><span class="a4-icon a4-bi-trash" aria-hidden="true"></span>{'Remove all sessions'|i18n( 'design/admin/setup/session' )}</button>
     {else}
-        <button class="a4-btn a4-btn-danger" type="submit" name="RemoveSelectedSessionsButton" value="1">{'Remove the sessions'|i18n( 'design/admin/setup/session' )}</button>
+        <button class="a4-btn a4-btn-danger" type="submit" name="RemoveSelectedSessionsButton" value="1"><span class="a4-icon a4-bi-trash" aria-hidden="true"></span>{'Remove the sessions'|i18n( 'design/admin/setup/session' )}</button>
     {/if}
-        <a class="a4-btn" href={$base_uri|ezurl}>{'Cancel'|i18n( 'design/admin/setup/session' )}</a>
+        <a class="a4-btn" href={$base_uri|ezurl}><span class="a4-icon a4-bi-x-lg" aria-hidden="true"></span>{'Cancel'|i18n( 'design/admin/setup/session' )}</a>
     </div>
 </div>
 

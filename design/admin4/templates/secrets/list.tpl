@@ -40,13 +40,13 @@
             <div class="a4-fold-body is-warn">
                 <p>{'A new key is made, every secret is encrypted again with it, and the old key is kept as the .previous file. Back up the new key file afterwards.'|i18n( 'design/admin/secrets' )}</p>
                 <label class="a4-check"><input type="checkbox" name="ConfirmRotate" value="1" /> {'Yes, rotate the key'|i18n( 'design/admin/secrets' )}</label>
-                <button type="submit" class="a4-btn a4-btn-primary" name="RotateKeyButton" value="1">{'Rotate'|i18n( 'design/admin/secrets' )}</button>
+                <button type="submit" class="a4-btn a4-btn-primary" name="RotateKeyButton" value="1"><span class="a4-icon a4-bi-arrow-clockwise" aria-hidden="true"></span>{'Rotate'|i18n( 'design/admin/secrets' )}</button>
             </div>
         </details>
         {else}
         <p class="a4-meta">{'To rotate a key from the environment: set the new key as EXP_SECRET_KEY and the old one as EXP_SECRET_KEY_PREVIOUS, then encrypt every secret again here.'|i18n( 'design/admin/secrets' )}</p>
         {/if}
-        <button type="submit" class="a4-btn" name="ReencryptButton" value="1">{'Encrypt every secret again with the current key'|i18n( 'design/admin/secrets' )}</button>
+        <button type="submit" class="a4-btn" name="ReencryptButton" value="1"><span class="a4-icon a4-bi-arrow-clockwise" aria-hidden="true"></span>{'Encrypt every secret again with the current key'|i18n( 'design/admin/secrets' )}</button>
     </form>
     {/if}
 </section>
@@ -55,7 +55,7 @@
 <div class="a4-notice is-warn" role="status">
     <p class="a4-notice-title">{'The table exp_secret is missing'|i18n( 'design/admin/secrets' )}</p>
     <p>{'Until it is created, only the secrets of secrets.ini and environment variables (env:NAME) can be used.'|i18n( 'design/admin/secrets' )}</p>
-    <form method="post" action={'secrets/list'|ezurl}><button type="submit" class="a4-btn a4-btn-primary" name="CreateTableButton" value="1">{'Create the table'|i18n( 'design/admin/secrets' )}</button></form>
+    <form method="post" action={'secrets/list'|ezurl}><button type="submit" class="a4-btn a4-btn-primary" name="CreateTableButton" value="1"><span class="a4-icon a4-bi-plus-lg" aria-hidden="true"></span>{'Create the table'|i18n( 'design/admin/secrets' )}</button></form>
 </div>
 {/if}
 
@@ -87,7 +87,7 @@
                     <summary class="a4-btn a4-btn-small a4-btn-outline-danger">{'Remove'|i18n( 'design/admin/secrets' )}<span class="a4-sr-only"> {$s.name|wash}</span></summary>
                     <div class="a4-fold-body is-warn">
                         <label class="a4-check"><input type="checkbox" name="ConfirmRemove[{$s.name|wash}]" value="1" /> {'Yes, remove %name'|i18n( 'design/admin/secrets',, hash( '%name', $s.name ) )|wash}</label>
-                        <button type="submit" class="a4-btn a4-btn-small a4-btn-danger" name="RemoveButton[{$s.name|wash}]" value="1">{'Remove'|i18n( 'design/admin/secrets' )}</button>
+                        <button type="submit" class="a4-btn a4-btn-small a4-btn-danger" name="RemoveButton[{$s.name|wash}]" value="1"><span class="a4-icon a4-bi-trash" aria-hidden="true"></span>{'Remove'|i18n( 'design/admin/secrets' )}</button>
                     </div>
                 </details>{/if}</td>
         </tr>
@@ -125,7 +125,7 @@
             <input class="a4-input" id="secret-description" name="SecretDescription" maxlength="255" value="{$form.description|wash}" />
         </div>
     </div>
-    <div class="a4-card-foot a4-actions"><button type="submit" class="a4-btn a4-btn-primary" name="SaveSecretButton" value="1">{'Store'|i18n( 'design/admin/secrets' )}</button></div>
+    <div class="a4-card-foot a4-actions"><button type="submit" class="a4-btn a4-btn-primary" name="SaveSecretButton" value="1"><span class="a4-icon a4-bi-floppy" aria-hidden="true"></span>{'Store'|i18n( 'design/admin/secrets' )}</button></div>
 </section>
 </form>
 {/if}

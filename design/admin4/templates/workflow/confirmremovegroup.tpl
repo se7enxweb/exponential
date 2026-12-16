@@ -70,8 +70,8 @@
 <div class="a4-toolbar is-bottom">
     <div class="a4-actions">
         <input type="hidden" name="DeleteGroupButton" value="1" />
-        <button type="submit" class="a4-btn a4-btn-danger" name="ConfirmRemoveButton" value="1">{'Remove %count groups'|i18n( 'design/admin/workflow/grouplist',, hash( '%count', $remove_groups|count ) )}</button>
-        <a class="a4-btn" href={concat( $module.functions.grouplist.uri )|ezurl}>{'Cancel'|i18n( 'design/admin/workflow/grouplist' )}</a>
+        <button type="submit" class="a4-btn a4-btn-danger" name="ConfirmRemoveButton" value="1"><span class="a4-icon a4-bi-check-lg" aria-hidden="true"></span>{'Remove %count groups'|i18n( 'design/admin/workflow/grouplist',, hash( '%count', $remove_groups|count ) )}</button>
+        <a class="a4-btn" href={concat( $module.functions.grouplist.uri )|ezurl}><span class="a4-icon a4-bi-x-lg" aria-hidden="true"></span>{'Cancel'|i18n( 'design/admin/workflow/grouplist' )}</a>
     </div>
     <p class="a4-meta">{'Nothing has been removed yet.'|i18n( 'design/admin/workflow/grouplist' )}</p>
 </div>

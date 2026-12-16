@@ -52,7 +52,7 @@
         <form class="a4-card a4-stack" method="post" action={'notification/settings'|ezurl}>
             <h2 class="a4-h2">{$other.name|wash}</h2>
             {include name=other uri=concat( 'design:notification/handler/', $other.id_string, '/settings/edit.tpl' ) handler=$other}
-            <div class="a4-actions"><input class="a4-btn a4-btn-primary" type="submit" name="Store" value="{'Save'|i18n( 'design/admin/notification/settings' )}" /></div>
+            <div class="a4-actions"><button class="a4-btn a4-btn-primary" type="submit" name="Store" value="{'Save'|i18n( 'design/admin/notification/settings' )}"><span class="a4-icon a4-bi-floppy" aria-hidden="true"></span>{'Save'|i18n( 'design/admin/notification/settings' )}</button></div>
         </form>
     {/if}
 {/foreach}

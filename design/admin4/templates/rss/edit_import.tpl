@@ -58,7 +58,7 @@
         <label for="rssImportUrl">{'Source URL'|i18n( 'design/admin/rss/edit_import' )}</label>
         <div class="a4-searchrow">
             <input id="rssImportUrl" type="text" name="url" value="{$rss_import.url|wash}" spellcheck="false" placeholder="https://" aria-describedby="rssImportUrl-help" />
-            <button class="a4-btn" type="submit" name="AnalyzeFeedButton" value="1" title="{'Click this button to proceed and analyze the import feed.'|i18n( 'design/admin/rss/edit_import' )}">{'Update'|i18n( 'design/admin/rss/edit_import' )}</button>
+            <button class="a4-btn" type="submit" name="AnalyzeFeedButton" value="1" title="{'Click this button to proceed and analyze the import feed.'|i18n( 'design/admin/rss/edit_import' )}"><span class="a4-icon a4-bi-arrow-clockwise" aria-hidden="true"></span>{'Update'|i18n( 'design/admin/rss/edit_import' )}</button>
         </div>
         <span class="a4-help" id="rssImportUrl-help">{'The http or https address of the feed. Update reads it and finds its format; the fields below appear once it has been read.'|i18n( 'design/admin/rss/edit_import' )}</span>
         {if $analysed}<span class="a4-badge is-ok">{'RSS Version'|i18n( 'design/admin/rss/edit_import' )}: {$rss_import.import_description_array.rss_version|wash}</span>
@@ -77,7 +77,7 @@
         <label for="rssImportDest">{'Destination path'|i18n( 'design/admin/rss/edit_import' )}</label>
         <div class="a4-searchrow">
             <input type="text" id="rssImportDest" readonly="readonly" value="{$rss_import.destination_path|wash}" placeholder="{'No location chosen'|i18n( 'design/admin/rss/edit_import' )}" aria-describedby="rssImportDest-help" />
-            <button class="a4-btn" type="submit" name="DestinationBrowse" value="1">{'Browse'|i18n( 'design/admin/rss/edit_import' )}</button>
+            <button class="a4-btn" type="submit" name="DestinationBrowse" value="1"><span class="a4-icon a4-bi-folder" aria-hidden="true"></span>{'Browse'|i18n( 'design/admin/rss/edit_import' )}</button>
         </div>
         <span class="a4-help" id="rssImportDest-help">{'Click this button to select the destination node where objects created by the import are located.'|i18n( 'design/admin/rss/edit_import' )}</span>
     </div>
@@ -86,7 +86,7 @@
         <span class="a4-label">{'Imported objects will be owned by'|i18n( 'design/admin/rss/edit_import' )}</span>
         <div class="a4-searchrow">
             <input type="text" readonly="readonly" value="{$rss_import.object_owner.contentobject.name|wash}" aria-label="{'Imported objects will be owned by'|i18n( 'design/admin/rss/edit_import' )}" />
-            <button class="a4-btn" type="submit" name="UserBrowse" value="1">{'Change user'|i18n( 'design/admin/rss/edit_import' )}</button>
+            <button class="a4-btn" type="submit" name="UserBrowse" value="1"><span class="a4-icon a4-bi-folder" aria-hidden="true"></span>{'Change user'|i18n( 'design/admin/rss/edit_import' )}</button>
         </div>
         <span class="a4-help">{'Click this button to select the user who should own the objects created by the import.'|i18n( 'design/admin/rss/edit_import' )}</span>
     </div>
@@ -112,7 +112,7 @@
                 <option value="{$:item.id}"{if eq( $:item.id, $rss_import.class_id )} selected="selected"{/if}>{$:item.name|wash}</option>
             {/section}
             </select>
-            <button class="a4-btn" type="submit" name="Update_Class" value="1">{'Set'|i18n( 'design/admin/rss/edit_import' )}</button>
+            <button class="a4-btn" type="submit" name="Update_Class" value="1"><span class="a4-icon a4-bi-check-lg" aria-hidden="true"></span>{'Set'|i18n( 'design/admin/rss/edit_import' )}</button>
         </div>
         <span class="a4-help">{'Click this button to load the correct values into the drop-down fields below. Use the drop-down menu on the left to select the class.'|i18n( 'design/admin/rss/edit_import' )}</span>
     </div>
@@ -168,8 +168,8 @@
 
 <div class="a4-toolbar is-bottom">
     <div class="a4-actions">
-        <button class="a4-btn a4-btn-primary" type="submit" name="StoreButton" value="1" title="{'Apply the changes and return to the RSS overview.'|i18n( 'design/admin/rss/edit_import' )}">{'OK'|i18n( 'design/admin/rss/edit_import' )}</button>
-        <button class="a4-btn" type="submit" name="RemoveButton" value="1" title="{'Cancel the changes and return to the RSS overview.'|i18n( 'design/admin/rss/edit_import' )}">{'Cancel'|i18n( 'design/admin/rss/edit_import' )}</button>
+        <button class="a4-btn a4-btn-primary" type="submit" name="StoreButton" value="1" title="{'Apply the changes and return to the RSS overview.'|i18n( 'design/admin/rss/edit_import' )}"><span class="a4-icon a4-bi-floppy" aria-hidden="true"></span>{'OK'|i18n( 'design/admin/rss/edit_import' )}</button>
+        <button class="a4-btn" type="submit" name="RemoveButton" value="1" title="{'Cancel the changes and return to the RSS overview.'|i18n( 'design/admin/rss/edit_import' )}"><span class="a4-icon a4-bi-trash" aria-hidden="true"></span>{'Cancel'|i18n( 'design/admin/rss/edit_import' )}</button>
     </div>
     <p class="a4-meta">{'OK saves the import and goes back to the RSS list. Cancel throws away the changes made since the import was opened and goes back to the list.'|i18n( 'design/admin/rss/edit_import' )}</p>
 </div>

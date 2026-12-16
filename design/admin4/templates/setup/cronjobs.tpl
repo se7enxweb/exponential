@@ -61,13 +61,13 @@
         {/if}
     </div>
     <div class="a4-actions">
-        <button type="submit" class="a4-btn" id="cronjob-stop" name="StopCronjobButton" value="1"{if $cronjob_status.running|not} disabled="disabled"{/if}>{'Stop running job'|i18n( 'design/admin/setup/cronjobs' )}</button>
-        <button type="submit" class="a4-btn" id="cronjob-clear" name="ClearCronjobLogButton" value="1">{'Clear logs'|i18n( 'design/admin/setup/cronjobs' )}</button>
+        <button type="submit" class="a4-btn" id="cronjob-stop" name="StopCronjobButton" value="1"{if $cronjob_status.running|not} disabled="disabled"{/if}><span class="a4-icon a4-bi-stop-fill" aria-hidden="true"></span>{'Stop running job'|i18n( 'design/admin/setup/cronjobs' )}</button>
+        <button type="submit" class="a4-btn" id="cronjob-clear" name="ClearCronjobLogButton" value="1"><span class="a4-icon a4-bi-eraser" aria-hidden="true"></span>{'Clear logs'|i18n( 'design/admin/setup/cronjobs' )}</button>
         {if $cronjob_pause_enabled}
         {if $cronjob_pause_all.paused}
-        <button type="submit" class="a4-btn" id="cronjob-resume-all" name="ResumeCronjobButton" value="all">{'Resume all parts'|i18n( 'design/admin/setup/cronjobs' )}</button>
+        <button type="submit" class="a4-btn" id="cronjob-resume-all" name="ResumeCronjobButton" value="all"><span class="a4-icon a4-bi-play-fill" aria-hidden="true"></span>{'Resume all parts'|i18n( 'design/admin/setup/cronjobs' )}</button>
         {else}
-        <button type="submit" class="a4-btn" id="cronjob-pause-all" name="PauseCronjobButton" value="all" title="{'Leave every cronjob part out until resumed, whoever starts it'|i18n( 'design/admin/setup/cronjobs' )|wash}">{'Pause all parts'|i18n( 'design/admin/setup/cronjobs' )}</button>
+        <button type="submit" class="a4-btn" id="cronjob-pause-all" name="PauseCronjobButton" value="all" title="{'Leave every cronjob part out until resumed, whoever starts it'|i18n( 'design/admin/setup/cronjobs' )|wash}"><span class="a4-icon a4-bi-pause-fill" aria-hidden="true"></span>{'Pause all parts'|i18n( 'design/admin/setup/cronjobs' )}</button>
         {/if}
         {/if}
     </div>
@@ -246,16 +246,16 @@
         {if $cronjob_pause_enabled}
         {if $cronjob_part.pause.paused}
         <button type="submit" class="a4-btn a4-btn-small" name="ResumeCronjobButton" value="{$cronjob_part.name|wash}"
-                title="{'Resume the %part part'|i18n( 'design/admin/setup/cronjobs',, hash( '%part', $cronjob_part.label ) )|wash}">{'Resume'|i18n( 'design/admin/setup/cronjobs' )}</button>
+                title="{'Resume the %part part'|i18n( 'design/admin/setup/cronjobs',, hash( '%part', $cronjob_part.label ) )|wash}"><span class="a4-icon a4-bi-play-fill" aria-hidden="true"></span>{'Resume'|i18n( 'design/admin/setup/cronjobs' )}</button>
         {else}
         <button type="submit" class="a4-btn a4-btn-small" name="PauseCronjobButton" value="{$cronjob_part.name|wash}"
-                title="{'Leave the %part part out until resumed, whoever starts it'|i18n( 'design/admin/setup/cronjobs',, hash( '%part', $cronjob_part.label ) )|wash}">{'Pause'|i18n( 'design/admin/setup/cronjobs' )}</button>
+                title="{'Leave the %part part out until resumed, whoever starts it'|i18n( 'design/admin/setup/cronjobs',, hash( '%part', $cronjob_part.label ) )|wash}"><span class="a4-icon a4-bi-pause-fill" aria-hidden="true"></span>{'Pause'|i18n( 'design/admin/setup/cronjobs' )}</button>
         {/if}
         {/if}
         <button type="submit" class="a4-btn a4-btn-small a4-setup-run" name="LaunchCronjobButton"
                 data-blocked="{if $cronjob_blocked}1{else}0{/if}"
                 value="{$cronjob_part.name|wash}"{if $cronjob_runnable|not} disabled="disabled"{/if}
-                title="{'Run the whole %part part now'|i18n( 'design/admin/setup/cronjobs',, hash( '%part', $cronjob_part.label ) )|wash}">{'Run'|i18n( 'design/admin/setup/cronjobs' )}</button>
+                title="{'Run the whole %part part now'|i18n( 'design/admin/setup/cronjobs',, hash( '%part', $cronjob_part.label ) )|wash}"><span class="a4-icon a4-bi-play-fill" aria-hidden="true"></span>{'Run'|i18n( 'design/admin/setup/cronjobs' )}</button>
     </td>
 </tr>
 <tr class="a4-setup-compact-detail" data-part="{$cronjob_part.name|wash}" hidden>
@@ -313,10 +313,10 @@
         {if $cronjob_pause_enabled}
         {if $cronjob_part.pause.paused}
         <button type="submit" class="a4-btn" name="ResumeCronjobButton" value="{$cronjob_part.name|wash}"
-                title="{'Resume the %part part'|i18n( 'design/admin/setup/cronjobs',, hash( '%part', $cronjob_part.label ) )|wash}">{'Resume'|i18n( 'design/admin/setup/cronjobs' )}</button>
+                title="{'Resume the %part part'|i18n( 'design/admin/setup/cronjobs',, hash( '%part', $cronjob_part.label ) )|wash}"><span class="a4-icon a4-bi-play-fill" aria-hidden="true"></span>{'Resume'|i18n( 'design/admin/setup/cronjobs' )}</button>
         {else}
         <button type="submit" class="a4-btn" name="PauseCronjobButton" value="{$cronjob_part.name|wash}"
-                title="{'Leave the %part part out until resumed, whoever starts it'|i18n( 'design/admin/setup/cronjobs',, hash( '%part', $cronjob_part.label ) )|wash}">{'Pause'|i18n( 'design/admin/setup/cronjobs' )}</button>
+                title="{'Leave the %part part out until resumed, whoever starts it'|i18n( 'design/admin/setup/cronjobs',, hash( '%part', $cronjob_part.label ) )|wash}"><span class="a4-icon a4-bi-pause-fill" aria-hidden="true"></span>{'Pause'|i18n( 'design/admin/setup/cronjobs' )}</button>
         {/if}
         {/if}
         {* The button carries the part name as its own value, so one form serves every part and launching needs no
@@ -361,7 +361,7 @@
         <code class="a4-setup-cmd" aria-labelledby="{$cronjob_part_id|wash}-cmd-label">{$cronjob_part.command.head|wash}<span class="a4-setup-cmd-sa">{$cronjob_default_siteaccess|wash}</span>{$cronjob_part.command.tail|wash}</code>
         <button type="button" class="a4-btn a4-btn-small a4-setup-copy a4-setup-js-only" hidden
                 data-cmd-head="{$cronjob_part.command.head|wash}" data-cmd-tail="{$cronjob_part.command.tail|wash}"
-                aria-label="{'Copy the command that runs %part'|i18n( 'design/admin/setup/cronjobs',, hash( '%part', $cronjob_part.label ) )|wash}">{'Copy'|i18n( 'design/admin/setup/cronjobs' )}</button>
+                aria-label="{'Copy the command that runs %part'|i18n( 'design/admin/setup/cronjobs',, hash( '%part', $cronjob_part.label ) )|wash}"><span class="a4-icon a4-bi-files" aria-hidden="true"></span>{'Copy'|i18n( 'design/admin/setup/cronjobs' )}</button>
     </div>
 
     {* Folded to one line of script names; open, it says what each script does and runs one on its own. *}
@@ -384,14 +384,14 @@
                     {if $cronjob_script.path|ne(false())}
                     <button type="button" class="a4-btn a4-btn-small a4-btn-ghost a4-setup-copy a4-setup-js-only" hidden
                             data-cmd-head="{$cronjob_script.command.head|wash}" data-cmd-tail="{$cronjob_script.command.tail|wash}"
-                            aria-label="{'Copy the command that runs %script on its own'|i18n( 'design/admin/setup/cronjobs',, hash( '%script', $cronjob_script.name ) )|wash}">{'Copy command'|i18n( 'design/admin/setup/cronjobs' )}</button>
+                            aria-label="{'Copy the command that runs %script on its own'|i18n( 'design/admin/setup/cronjobs',, hash( '%script', $cronjob_script.name ) )|wash}"><span class="a4-icon a4-bi-files" aria-hidden="true"></span>{'Copy command'|i18n( 'design/admin/setup/cronjobs' )}</button>
                     {/if}
                     {if and( $cronjob_script.path|ne(false()), $cronjob_part.forbidden|not )}
                     <button type="submit" class="a4-btn a4-btn-small a4-setup-run" name="LaunchCronjobScriptButton"
                             data-blocked="{if or( $cronjob_php_binary|eq(''), $cronjob_paused )}1{else}0{/if}"
                             value="{$cronjob_part.name|wash}|{$cronjob_script.name|wash}"{if or( $cronjob_status.running, $cronjob_php_binary|eq(''), $cronjob_paused )} disabled="disabled"{/if}
                             aria-label="{'Run %script on its own'|i18n( 'design/admin/setup/cronjobs',, hash( '%script', $cronjob_script.name ) )|wash}"
-                            title="{'Run %script on its own'|i18n( 'design/admin/setup/cronjobs',, hash( '%script', $cronjob_script.name ) )|wash}">{'Run'|i18n( 'design/admin/setup/cronjobs' )}</button>
+                            title="{'Run %script on its own'|i18n( 'design/admin/setup/cronjobs',, hash( '%script', $cronjob_script.name ) )|wash}"><span class="a4-icon a4-bi-play-fill" aria-hidden="true"></span>{'Run'|i18n( 'design/admin/setup/cronjobs' )}</button>
                     {else}
                     <span class="a4-meta">{'This script cannot be run from here'|i18n( 'design/admin/setup/cronjobs' )}</span>
                     {/if}
@@ -555,7 +555,7 @@
         <p class="a4-meta">{'Written by this page from the paths below, for the parts nothing currently runs. Nothing adds them for you.'|i18n( 'design/admin/setup/cronjobs' )}</p>
         {if $cronjob_crontab_suggested|ne('')}
         <pre class="a4-setup-crontab" id="cronjob-crontab-suggested" tabindex="0">{$cronjob_crontab_suggested|wash}</pre>
-        <button type="button" class="a4-btn a4-btn-small a4-setup-copy a4-setup-js-only" data-copy-from="cronjob-crontab-suggested" hidden>{'Copy the suggested entries'|i18n( 'design/admin/setup/cronjobs' )}</button>
+        <button type="button" class="a4-btn a4-btn-small a4-setup-copy a4-setup-js-only" data-copy-from="cronjob-crontab-suggested" hidden><span class="a4-icon a4-bi-files" aria-hidden="true"></span>{'Copy the suggested entries'|i18n( 'design/admin/setup/cronjobs' )}</button>
         {else}
         <p class="a4-meta">{'Every part is scheduled.'|i18n( 'design/admin/setup/cronjobs' )}</p>
         {/if}

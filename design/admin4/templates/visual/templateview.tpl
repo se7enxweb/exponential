@@ -66,7 +66,7 @@
             <option value="{$SiteAccess:item|wash}"{if eq( $current_siteaccess, $:item )} selected="selected"{/if}>{$:item|wash}</option>
         {/section}
         </select>
-        <input class="a4-btn" type="submit" name="SelectCurrentSiteAccessButton" value="{'Set'|i18n( 'design/admin/visual/templateview' )}" />
+        <button class="a4-btn" type="submit" name="SelectCurrentSiteAccessButton" value="{'Set'|i18n( 'design/admin/visual/templateview' )}"><span class="a4-icon a4-bi-check-lg" aria-hidden="true"></span>{'Set'|i18n( 'design/admin/visual/templateview' )}</button>
     </div>
 </div>
 

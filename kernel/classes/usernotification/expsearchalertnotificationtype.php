@@ -29,8 +29,11 @@ class expSearchAlertNotificationType extends expUserNotificationBaseType
     public function text( $notification, expUserNotificationView $view )
     {
         $data = $this->data( $notification );
+        $count = isset( $data['count'] ) ? (int)$data['count'] : 0;
+        if ( $count === 1 )
+            return ezpI18n::tr( 'kernel/usernotification', 'One new hit was published since the last look.' );
         return ezpI18n::tr( 'kernel/usernotification', '%count new hits were published since the last look.', null,
-                            array( '%count' => isset( $data['count'] ) ? (int)$data['count'] : 0 ) );
+                            array( '%count' => $count ) );
     }
 
     public function url( $notification, expUserNotificationView $view )

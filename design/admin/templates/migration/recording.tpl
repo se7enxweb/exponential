@@ -42,10 +42,10 @@
     </div>
     <div class="a4-card-foot a4-actions">
         {if $mine}
-        <a class="a4-btn" href={concat( 'migration/recording/', $mine.recording_id )|ezurl}>{'Show what it captured'|i18n( 'design/admin/migration' )}</a>
-        <button type="submit" class="a4-btn a4-btn-primary" name="StopButton" value="1">{'Stop recording'|i18n( 'design/admin/migration' )}</button>
+        <a class="a4-btn" href={concat( 'migration/recording/', $mine.recording_id )|ezurl}><span class="a4-icon a4-bi-box-arrow-in-right" aria-hidden="true"></span>{'Show what it captured'|i18n( 'design/admin/migration' )}</a>
+        <button type="submit" class="a4-btn a4-btn-primary" name="StopButton" value="1"><span class="a4-icon a4-bi-stop-fill" aria-hidden="true"></span>{'Stop recording'|i18n( 'design/admin/migration' )}</button>
         {else}
-        <button type="submit" class="a4-btn a4-btn-primary" name="StartButton" value="1">{'Start recording my changes'|i18n( 'design/admin/migration' )}</button>
+        <button type="submit" class="a4-btn a4-btn-primary" name="StartButton" value="1"><span class="a4-icon a4-bi-play-fill" aria-hidden="true"></span>{'Start recording my changes'|i18n( 'design/admin/migration' )}</button>
         {/if}
     </div>
     </form>
@@ -75,10 +75,10 @@
     </div>
     <div class="a4-card-foot a4-actions">
         {if $site}
-        <a class="a4-btn" href={concat( 'migration/recording/', $site.recording_id )|ezurl}>{'Show what it captured'|i18n( 'design/admin/migration' )}</a>
-        <button type="submit" class="a4-btn a4-btn-primary" name="StopButton" value="1">{'Close the window'|i18n( 'design/admin/migration' )}</button>
+        <a class="a4-btn" href={concat( 'migration/recording/', $site.recording_id )|ezurl}><span class="a4-icon a4-bi-box-arrow-in-right" aria-hidden="true"></span>{'Show what it captured'|i18n( 'design/admin/migration' )}</a>
+        <button type="submit" class="a4-btn a4-btn-primary" name="StopButton" value="1"><span class="a4-icon a4-bi-stop-fill" aria-hidden="true"></span>{'Close the window'|i18n( 'design/admin/migration' )}</button>
         {else}
-        <button type="submit" class="a4-btn" name="StartSiteButton" value="1">{'Open the site-wide window'|i18n( 'design/admin/migration' )}</button>
+        <button type="submit" class="a4-btn" name="StartSiteButton" value="1"><span class="a4-icon a4-bi-play-fill" aria-hidden="true"></span>{'Open the site-wide window'|i18n( 'design/admin/migration' )}</button>
         {/if}
     </div>
     </form>

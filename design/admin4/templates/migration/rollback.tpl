@@ -70,8 +70,8 @@
         {/if}
     </div>
     <div class="a4-card-foot a4-actions">
-        <button type="submit" class="a4-btn a4-btn-danger" name="RollbackButton" value="1"{if $job} disabled="disabled"{/if}>{'Roll back'|i18n( 'design/admin/migration' )}</button>
-        <a class="a4-btn" href={'migration/rollback'|ezurl}>{'Cancel'|i18n( 'design/admin/migration' )}</a>
+        <button type="submit" class="a4-btn a4-btn-danger" name="RollbackButton" value="1"{if $job} disabled="disabled"{/if}><span class="a4-icon a4-bi-arrow-left" aria-hidden="true"></span>{'Roll back'|i18n( 'design/admin/migration' )}</button>
+        <a class="a4-btn" href={'migration/rollback'|ezurl}><span class="a4-icon a4-bi-x-lg" aria-hidden="true"></span>{'Cancel'|i18n( 'design/admin/migration' )}</a>
     </div>
 </section>
 </form>
@@ -95,7 +95,7 @@
             <td><code class="a4-code">{$run.run_id|wash}</code></td>
             <td>{include uri='design:migration/parts/state.tpl' state=$run.state kind=$run.kind}</td>
             <td>{if $run.started_ts}{$run.started_ts|l10n( 'shortdatetime' )}{else}-{/if}</td>
-            <td><a class="a4-btn a4-btn-small" href={concat( 'migration/rollback/', $run.run_id )|ezurl}>{'Choose'|i18n( 'design/admin/migration' )}<span class="a4-sr-only"> {$run.run_id|wash}</span></a></td>
+            <td><a class="a4-btn a4-btn-small" href={concat( 'migration/rollback/', $run.run_id )|ezurl}><span class="a4-icon a4-bi-folder" aria-hidden="true"></span>{'Choose'|i18n( 'design/admin/migration' )}<span class="a4-sr-only"> {$run.run_id|wash}</span></a></td>
         </tr>
         {/foreach}
         </tbody>
@@ -122,7 +122,7 @@
         <tr>
             <td><code class="a4-code">{$m.id|wash}</code>{if $m.description}<br /><span class="a4-meta">{$m.description|wash}</span>{/if}</td>
             <td>{$m.source|wash}</td>
-            <td><a class="a4-btn a4-btn-small" href={concat( 'migration/rollback/', $m.id|rawurlencode )|ezurl}>{'Choose'|i18n( 'design/admin/migration' )}<span class="a4-sr-only"> {$m.id|wash}</span></a></td>
+            <td><a class="a4-btn a4-btn-small" href={concat( 'migration/rollback/', $m.id|rawurlencode )|ezurl}><span class="a4-icon a4-bi-folder" aria-hidden="true"></span>{'Choose'|i18n( 'design/admin/migration' )}<span class="a4-sr-only"> {$m.id|wash}</span></a></td>
         </tr>
         {/foreach}
         </tbody>
@@ -151,7 +151,7 @@
             <td><code class="a4-code">{$c.id|wash}</code></td>
             <td>{$c.label|wash}</td>
             <td>{if $c.created}{$c.created|l10n( 'shortdatetime' )}{else}-{/if}</td>
-            <td><a class="a4-btn a4-btn-small" href={concat( 'migration/rollback/', $c.id|rawurlencode )|ezurl}>{'Choose'|i18n( 'design/admin/migration' )}<span class="a4-sr-only"> {$c.id|wash}</span></a></td>
+            <td><a class="a4-btn a4-btn-small" href={concat( 'migration/rollback/', $c.id|rawurlencode )|ezurl}><span class="a4-icon a4-bi-folder" aria-hidden="true"></span>{'Choose'|i18n( 'design/admin/migration' )}<span class="a4-sr-only"> {$c.id|wash}</span></a></td>
         </tr>
         {/foreach}
         </tbody>
