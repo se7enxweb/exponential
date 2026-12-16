@@ -19,7 +19,7 @@ e8b84d423e6abf61319f85fe9d99485e  .github/workflows/mysqlwire-engines.yml
 00e3d027217dd3690fe04a0dd0bfcaf2  .github/workflows/performance.yml
 649d586fbe61aaae752085b01213dd92  .github/workflows/phpunit.yml
 680dc70b4f6e6d7ea3878b8668188a3f  .github/workflows/quality.yml
-52be9882030cd7f2a1e73fcde193e04d  .github/workflows/windows.yml
+6c731ae4aa7f3b4e6dd16888bf144b48  .github/workflows/windows.yml
 e0789eab0276845d6e161898fbc6aef7  .gitignore
 1942bd02f05e39a47b6f0c82d826f841  .htaccess_root
 611220d94480211641f3087b69ad7c11  .htaccess_root_static
@@ -3641,7 +3641,7 @@ b2661906876c559f0a805cd1378d55b7  doc/changelogs/4.4/unstable/CHANGELOG-4.4.0bet
 3c780980b22c0994450e0b01f0ca9918  doc/changelogs/6.0/6.0.12.md
 20b7c5140c27148705a8bd11861002ef  doc/changelogs/6.0/6.0.13.md
 ba21ca58f6986ff6840de87589ad6858  doc/changelogs/6.0/6.0.14.md
-e31d730ebed2ab255471746f4dc0da71  doc/changelogs/6.0/6.0.15.md
+0a8ac4192333b18b6ed56e7afc063766  doc/changelogs/6.0/6.0.15.md
 62a27cc345f6ef69f2f8bc85123ba051  doc/changelogs/6.0/6.0.2.md
 e170c3ef800c56fbe5d1af34b1041349  doc/changelogs/6.0/6.0.3.md
 377335ec93c70a1ae3abf53e956c2bee  doc/changelogs/6.0/6.0.4.md
@@ -14027,7 +14027,7 @@ c5116995edb98ed58f67c2614bdb25a3  doc/ger-de/.examples/descriptions/48-notificat
 91228801a735cee76a501524af253f71  doc/ger-de/.examples/descriptions/datatypes.json
 d3954e5ea37de996d35592e5aed03999  doc/ger-de/.examples/descriptions/workflow-events.json
 84ecf8b47bf44a9a3d53d86b719e8e1b  doc/ger-de/.examples/strings.json
-1a2a3301121c0de6ed75ee857c12ada0  doc/ger-de/.paths.json
+4c67a6cd4e55176c588769d1d10cd0c7  doc/ger-de/.paths.json
 b1da09a83d9f617f5d2af8b8a5db2ac1  doc/ger-de/COMMUNITY.md
 04ae4aab99cdae2a54397c67f4f735fb  doc/ger-de/CONFIGURING.md
 17d052424e80cdbd2a4be372b6cff7c2  doc/ger-de/DISTRIBUTIONS.md
@@ -33621,3 +33621,5 @@ b765c91057c60d0515ad395b88deaeec  design/standard/javascript/lib/encryption/libs
 4a145656a84bf6e4d5b79f0d49ee2e13  kernel/classes/encryption/expencryptionkmscommandprovider.php
 e62c3bab5f72ccc67bc873f8fed10116  kernel/classes/encryption/expencryptionkmsprovider.php
 4500ed088fe06a370aab118b8400dd02  tests/tests/kernel/classes/encryption/expEncryptionDatabaseTest.php
+f10152a605d6e536c2254caae90df270  doc/eng-us/help/encryption.md
+1d5078a9af75d7dcdae65457071f211c  doc/ger-de/hilfe/verschluesselung.md
