@@ -81,7 +81,16 @@ class expEncryptionContentSqliteTest extends PHPUnit\Framework\TestCase
                          'ezpolicy', 'ezpolicy_limitation', 'ezpolicy_limitation_value', 'ezuser_accountkey' );
         $this->assertTrue( expKernelTableSchema::install( $tables, $this->db, $schema, $messages ), implode( '; ', $messages ) );
         $this->db->query( "INSERT INTO ezcontent_language ( id, locale, name, disabled ) VALUES ( 2, 'eng-GB', 'English (United Kingdom)', 0 )" );
-        eZContentLanguage::fetchList( true );
+        // the languages of this database, set as fetchList() sets them but without writing the language cache file:
+        // in a shared tree that file is read by the tests that run next (or at the same time) on their own database
+        eZContentLanguage::expireCache( false );
+        $GLOBALS['eZContentLanguageList'] = array();
+        $GLOBALS['eZContentLanguageMask'] = 1;
+        foreach ( eZPersistentObject::fetchObjectList( eZContentLanguage::definition() ) as $language )
+        {
+            $GLOBALS['eZContentLanguageList'][$language->attribute( 'id' )] = $language;
+            $GLOBALS['eZContentLanguageMask'] += $language->attribute( 'id' );
+        }
         $this->db->query( "INSERT INTO ezcontentclass_attribute ( id, version, contentclass_id, identifier, data_type_string, placement, is_searchable, can_translate, serialized_name_list )
                            VALUES ( " . self::CLASS_ATTRIBUTE . ", 0, 90, 'secret_note', 'ezstring', 1, 1, 1, 'a:2:{s:6:\"eng-GB\";s:4:\"Note\";s:16:\"always-available\";s:6:\"eng-GB\";}' )" );
         $this->db->query( "INSERT INTO ezcontentclass_attribute ( id, version, contentclass_id, identifier, data_type_string, placement, is_searchable, can_translate, serialized_name_list )
@@ -114,6 +123,8 @@ class expEncryptionContentSqliteTest extends PHPUnit\Framework\TestCase
         expEncryption::resetRequest();
         expEncryption::setInstance( null );
         expEncryptionContent::reset();
+        // the in-memory language list of this database goes with it
+        eZContentLanguage::expireCache( false );
         putenv( 'EXP_SECRET_KEY' );
         expSecretKey::setFile( null );
         expSecrets::reset();
