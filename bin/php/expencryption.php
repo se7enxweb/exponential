@@ -9,6 +9,8 @@
  * @alias exp:encryption:selftest
  * @alias exp:encryption:keys:list
  * @alias exp:encryption:keys:generate
+ * @alias exp:encryption:keys:import
+ * @alias exp:encryption:keys:export
  * @alias exp:encryption:encrypt
  * @alias exp:encryption:decrypt
  * @alias exp:encryption:reencrypt

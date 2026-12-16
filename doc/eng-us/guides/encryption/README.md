@@ -3,7 +3,8 @@
 This guide is for administrators and developers of Exponential 6.0.15+. It shows how to store the values of a class
 attribute encrypted, who sees them, what search, sorting and the caches do with them, and how the keys are kept. The
 kernel's encryption system is called **expEncryption**; it is driver-based, so one stored format serves several
-encryption systems. The kernel's first driver is libsodium (XChaCha20-Poly1305, X25519 sealed boxes, Ed25519).
+encryption systems. The kernel brings two drivers: libsodium (XChaCha20-Poly1305, X25519 sealed boxes, Ed25519; the
+default) and OpenPGP (GnuPG 2.1+, Curve25519 keys).
 
 [Guides](../README.md) · Related: [Secret store](../../features/6.0/secret-store.md), [Caches](../caches.md)
 
@@ -89,6 +90,23 @@ echo -n 'text' | ./console exp:encryption:encrypt --context=note    # an envelop
 ```
 
 Plain text never goes through a file: encrypt and decrypt read stdin and write stdout. `--format=json` for machines.
+
+## OpenPGP keys
+
+The OpenPGP driver runs `gpg` (GnuPG 2.1 or later; Gpg4win on Windows) through pipes, never with a file of plain
+text, in its own keyring below `var/encryption/keyring/gnupg` (outside the web root). `exp:encryption:status` shows
+whether gpg was found.
+
+```bash
+./console exp:encryption:keys:generate --driver=openpgp --label="Site OpenPGP key"   # Ed25519 + Curve25519
+./console exp:encryption:keys:export --key=openpgp-<id> > site-key.asc               # the public key, to hand out
+./console exp:encryption:keys:import --driver=openpgp --owner=user:14 < user.asc      # a user's public key
+echo -n 'text' | ./console exp:encryption:encrypt --key=openpgp-<id>                   # an envelope for that key
+```
+
+A key's secret part is kept in the node's keyring, protected by a random passphrase, and in the secret store (the
+passphrase and the protected key); a node of a cluster whose keyring lacks it imports it on first use. Values
+encrypted to a user's public key can be read only by that user, never by the server.
 
 ## The audit
 
