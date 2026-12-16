@@ -101,6 +101,27 @@ class expEncryptionOpenPGPDriver implements expEncryptionDriver
         return $result['stdout'];
     }
 
+    /**
+     * An armored OpenPGP message for several recipients (mail: PGP/MIME), any OpenPGP program decrypts it.
+     *
+     * @param string $plain
+     * @param expEncryptionKey[] $keys
+     * @return string -----BEGIN PGP MESSAGE-----
+     */
+    public function encryptMessage( $plain, array $keys )
+    {
+        $arguments = array( '--trust-model', 'always', '--armor' );
+        foreach ( $keys as $key )
+            array_push( $arguments, '--recipient', $this->ensurePublic( $key ) );
+        if ( count( $arguments ) === 3 )
+            throw new RuntimeException( 'expEncryptionOpenPGPDriver: no recipient' );
+        $arguments[] = '--encrypt';
+        $result = $this->gpg( $arguments, (string)$plain );
+        if ( $result['code'] !== 0 || strpos( $result['stdout'], '-----BEGIN PGP MESSAGE-----' ) === false )
+            throw new RuntimeException( 'expEncryptionOpenPGPDriver: gpg could not encrypt the message: ' . self::firstError( $result['stderr'] ) );
+        return $result['stdout'];
+    }
+
     public function decrypt( $payload, expEncryptionKey $key, $algorithm, $aad )
     {
         try

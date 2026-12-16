@@ -46,7 +46,7 @@ class expEncryptionX509Driver implements expEncryptionDriver
     public function availability()
     {
         $ok = function_exists( 'openssl_pkey_new' ) && function_exists( 'openssl_pkey_derive' ) && in_array( 'aes-256-gcm', openssl_get_cipher_methods(), true );
-        return array( 'available' => $ok, 'native' => true, 'binary' => '', 'version' => $ok && defined( 'OPENSSL_VERSION_TEXT' ) ? OPENSSL_VERSION_TEXT : '',
+        return array( 'available' => $ok, 'native' => true, 'binary' => expEncryptionProcess::binary( 'X509Settings', 'OpenSSLBinary', array( 'openssl' ) ), 'version' => $ok && defined( 'OPENSSL_VERSION_TEXT' ) ? OPENSSL_VERSION_TEXT : '',
                       'reason' => $ok ? '' : 'the PHP extension openssl (with ECDH and AES-256-GCM) is not loaded' );
     }
 
@@ -128,6 +128,65 @@ class expEncryptionX509Driver implements expEncryptionDriver
         {
             return null;
         }
+    }
+
+    /**
+     * An S/MIME enveloped message (CMS, AES-256) of a MIME entity for several certificates, by the openssl binary: the
+     * entity on stdin, the certificates on descriptors 3, 4 ... (Windows: files of the certificates, which are public).
+     *
+     * @param string $entity the MIME entity to protect (its headers and body)
+     * @param expEncryptionKey[] $keys
+     * @return array headers (name => value), body (base64 lines)
+     */
+    public function smimeEncrypt( $entity, array $keys )
+    {
+        $openssl = expEncryptionProcess::binary( 'X509Settings', 'OpenSSLBinary', array( 'openssl' ) );
+        if ( $openssl === '' )
+            throw new RuntimeException( 'expEncryptionX509Driver: S/MIME needs the openssl binary' );
+        if ( !$keys )
+            throw new RuntimeException( 'expEncryptionX509Driver: no recipient' );
+        $command = array( $openssl, 'cms', '-encrypt', '-binary', '-aes256', '-outform', 'SMIME' );
+        $inputs = array();
+        $files = array();
+        try
+        {
+            foreach ( array_values( $keys ) as $i => $key )
+            {
+                if ( @openssl_x509_read( $key->publicKey ) === false )
+                    throw new RuntimeException( "expEncryptionX509Driver: the key '{$key->id}' has no certificate" );
+                if ( expEncryptionProcess::isWindows() )
+                {
+                    $file = expEncryptionKeyStore::keyringDirectory() . '/smime-' . bin2hex( random_bytes( 8 ) ) . '.pem';
+                    @mkdir( dirname( $file ), 0700, true );
+                    file_put_contents( $file, $key->publicKey );
+                    $files[] = $command[] = $file;
+                }
+                else
+                {
+                    $inputs[3 + $i] = $key->publicKey;
+                    $command[] = '/dev/fd/' . ( 3 + $i );
+                }
+            }
+            $result = expEncryptionProcess::run( $command, (string)$entity, $inputs );
+        }
+        finally
+        {
+            foreach ( $files as $file )
+                @unlink( $file );
+        }
+        $parts = preg_split( '/\r?\n\r?\n/', (string)$result['stdout'], 2 );
+        if ( $result['code'] !== 0 || count( $parts ) !== 2 )
+            throw new RuntimeException( 'expEncryptionX509Driver: openssl could not make the S/MIME message' );
+        $headers = array();
+        foreach ( preg_split( '/\r?\n(?![ \t])/', $parts[0] ) as $line )
+        {
+            if ( strpos( $line, ':' ) !== false )
+            {
+                list( $name, $value ) = explode( ':', $line, 2 );
+                $headers[trim( $name )] = trim( preg_replace( '/\s+/', ' ', $value ) );
+            }
+        }
+        return array( 'headers' => $headers, 'body' => trim( $parts[1] ) . "\n" );
     }
 
     public function sign( $data, expEncryptionKey $key, $algorithm )
