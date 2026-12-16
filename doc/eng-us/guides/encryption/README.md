@@ -118,6 +118,27 @@ offline (made elsewhere, imported as a public key), every new key's secret part 
 secret store key is ever lost, `./console exp:encryption:keys:recover --key=<id> < recovery-key` brings a key back.
 Whoever holds the recovery key can read everything: keep it like the most sensitive thing you own.
 
+## Shop encryption
+
+Each shop siteaccess can store the personal data of its orders encrypted under a key of its own, so one site's key
+reads none of another's orders. It is off by default. Setup > Encryption > Shop encryption (`encryption/shop`) has one
+switch per siteaccess and its choices: the fields (the account data: name, e-mail, addresses, phone, company, VAT id;
+the extra data of the account handler), the e-mail search (a keyed hash keeps the customer list and "orders by this
+e-mail" working), the order mails to receivers without a key (a notice with a link, or as rendered), the retention
+(personal data removed after so many days) and the key. Saving asks for your password again; switching on or off
+rewrites the existing orders, in the background when the job queue runs. The settings land in the siteaccess's
+`shop.ini.append.php`, `[EncryptionSettings]`.
+
+The customer reads their own orders; administrators need `shop/administrate` and `encryption/decrypt` with the
+SiteAccess limitation of that shop. Payment gateways and the order mails get the order before it is stored.
+
+```bash
+./console exp:encryption:shop:reencrypt --shop=<siteaccess> --apply           # existing orders, also after a key change
+./console exp:encryption:shop:anonymize --shop=<siteaccess> --apply           # orders older than RetentionDays
+./console exp:encryption:shop:anonymize --shop=<siteaccess> --email=<a> --apply   # one customer's right to erasure
+./console exp:encryption:shop:export --shop=<siteaccess> --email=<a>          # one customer's data, decrypted, as JSON
+```
+
 ## Who sees what
 
 | Who | Sees |

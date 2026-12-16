@@ -118,12 +118,12 @@ class expEncryptionTablesTest extends PHPUnit\Framework\TestCase
         $this->assertSame( 'Encryption', $Module['name'] );
         $this->assertSame( array( 'decrypt', 'manage', 'userkeys', 'audit' ), array_keys( $FunctionList ) );
         $this->assertSame( array( 'Class', 'Section', 'Subtree', 'SiteAccess' ), array_keys( $FunctionList['decrypt'] ) );
-        $this->assertSame( array( 'setup', 'userkeys', 'audit' ), array_keys( $ViewList ) );
+        $this->assertSame( array( 'setup', 'shop', 'userkeys', 'audit' ), array_keys( $ViewList ) );
         $this->assertSame( array( 'userkeys' ), $ViewList['userkeys']['functions'] );
         $this->assertSame( array( 'manage' ), $ViewList['setup']['functions'] );
         $this->assertSame( array( 'audit' ), $ViewList['audit']['functions'] );
         $this->assertSame( array( 'operation' => 'Operation', 'offset' => 'Offset' ), $ViewList['audit']['unordered_params'], 'view parameters, never GET' );
-        foreach ( array( 'setup' => 'Setup', 'userkeys' => 'UserKeys', 'audit' => 'Audit' ) as $view => $class )
+        foreach ( array( 'setup' => 'Setup', 'shop' => 'Shop', 'userkeys' => 'UserKeys', 'audit' => 'Audit' ) as $view => $class )
         {
             $this->assertFileExists( self::root() . "/kernel/encryption/$view.php" );
             $this->assertTrue( class_exists( 'Exponential\\View\\Kernel\\Encryption\\' . $class ) );

@@ -13,6 +13,7 @@
  *  ES-06 - Orders stored before are encrypted by reencryptOrders() (counted first), decrypted back when the shop
  *          encryption is off; anonymize() removes the personal data of old orders or of one customer; exportCustomer()
  *          gives a customer's data decrypted
+ *  ES-07 - saveSettings() writes the siteaccess's shop.ini.append.php through the INI editor and audits the change
  *  ES-04 - The access rule: the SiteAccess limitation of encryption/decrypt by the siteaccess's crc32
  *
  * @copyright Copyright (C) 1998 - 2026 Exponential Foundation and 7x; All rights reserved.
@@ -250,6 +251,32 @@ class expEncryptionShopSqliteTest extends PHPUnit\Framework\TestCase
         $this->assertStringStartsWith( '$expenc$', $this->row( $new->attribute( 'id' ) )['data_text_1'], 'a young order keeps its data' );
         $this->assertSame( array( (int)$new->attribute( 'id' ) ), expEncryptionShop::anonymize( 'shop_de', true, array( 'email' => 'joerg@example.com' ) )['orders'] );
         $this->assertSame( '', $this->row( $new->attribute( 'id' ) )['data_text_1'], 'the right to erasure' );
+    }
+
+    /** ES-07 */
+    public function testSettingsAreWrittenForTheSiteaccess()
+    {
+        $root = expDataTableTestLoader::root() . '/var/tmp/expencryption-shop-ini-' . getmypid();
+        mkdir( $root . '/settings/siteaccess/shop_de', 0700, true );
+        expIniEditor::setRoot( $root, array(), array( 'shop_de' ) );
+        try
+        {
+            $result = expEncryptionShop::saveSettings( 'shop_de', array( 'enabled' => true, 'fields' => array( 'account', 'bogus' ), 'search' => 'none',
+                                                                        'mail' => 'plain', 'retention' => 365, 'key' => '' ) );
+            $file = (string)file_get_contents( $root . '/settings/siteaccess/shop_de/shop.ini.append.php' );
+            foreach ( array( '[EncryptionSettings]', 'Enabled=enabled', 'FieldList[]=account', 'SearchMode=none', 'MailMode=plain', 'RetentionDays=365', 'KeyId=' ) as $line )
+                $this->assertStringContainsString( $line, $file );
+            $this->assertStringNotContainsString( 'bogus', $file );
+            $this->assertArrayHasKey( 'changed', $result );
+            $this->assertSame( 'shop.settings', end( expEncryptionAudit::$recordsForTest )['operation'] );
+        }
+        finally
+        {
+            expIniEditor::setRoot( null );
+            foreach ( new RecursiveIteratorIterator( new RecursiveDirectoryIterator( $root, FilesystemIterator::SKIP_DOTS ), RecursiveIteratorIterator::CHILD_FIRST ) as $f )
+                $f->isDir() ? @rmdir( $f->getPathname() ) : @unlink( $f->getPathname() );
+            @rmdir( $root );
+        }
     }
 }
 

@@ -483,6 +483,72 @@ class expEncryptionShop
         return $out;
     }
 
+    /**
+     * Writes the shop encryption settings of a siteaccess into its shop.ini.append.php (settings/siteaccess/<name>/),
+     * through the kernel's INI editor (a backup of the file first).
+     *
+     * @param string $siteaccess
+     * @param array $settings enabled (bool), fields (names of FIELDS), search, mail, retention, key
+     * @return array before, after (normalized), changed (bool)
+     */
+    public static function saveSettings( $siteaccess, array $settings )
+    {
+        $before = self::settings( $siteaccess );
+        $editor = new expIniEditor( expIniEditor::scope( 'siteaccess:' . $siteaccess ), 'shop.ini' );
+        $block = 'EncryptionSettings';
+        $editor->set( $block, 'Enabled', !empty( $settings['enabled'] ) ? 'enabled' : 'disabled' );
+        $editor->clearArray( $block, 'FieldList' );
+        foreach ( (array)( $settings['fields'] ?? array() ) as $name )
+        {
+            if ( isset( self::FIELDS[$name] ) )
+                $editor->add( $block, 'FieldList', $name );
+        }
+        $editor->set( $block, 'SearchMode', ( $settings['search'] ?? 'blind' ) === 'none' ? 'none' : 'blind' );
+        $editor->set( $block, 'MailMode', ( $settings['mail'] ?? 'notice' ) === 'plain' ? 'plain' : 'notice' );
+        $editor->set( $block, 'RetentionDays', (string)max( 0, (int)( $settings['retention'] ?? 0 ) ) );
+        $key = trim( (string)( $settings['key'] ?? '' ) );
+        $editor->set( $block, 'KeyId', expEncryptionEnvelope::validField( 'key', $key ) ? $key : '' );
+        $editor->save();
+        unset( self::$settings[(string)$siteaccess] );
+        eZINI::resetAllInstances( false );
+        $after = self::settings( $siteaccess );
+        expEncryptionAudit::record( 'shop.settings', array( 'context' => self::context( $siteaccess, '*' ),
+                                                            'details' => array( 'before' => json_encode( $before ), 'after' => json_encode( $after ) ) ) );
+        return array( 'before' => $before, 'after' => $after, 'changed' => $before != $after );
+    }
+
+    /**
+     * Rewrites the orders of a siteaccess after its shop encryption was switched: in the background with expqueue
+     * (job encryption.reencrypt with payload shop), else at once up to [PerformanceSettings] SyncLimit orders; more wait
+     * for ./console exp:encryption:shop:reencrypt.
+     *
+     * @param string $siteaccess
+     * @return array queued (bool), report (when run at once), pending (when left for the command)
+     */
+    public static function schedule( $siteaccess )
+    {
+        if ( class_exists( 'expQueue' ) && class_exists( 'expQueueConfig' ) && class_exists( 'expEncryptionReencryptQueueHandler' ) )
+        {
+            try
+            {
+                if ( expQueue::installed() && expQueueConfig::instance()->jobType( expEncryptionReencrypt::JOB_TYPE ) !== null )
+                {
+                    expQueue::enqueue( expEncryptionReencrypt::JOB_TYPE, array( 'shop' => (string)$siteaccess ),
+                                       array( 'idempotency_key' => 'encryption-shop:' . $siteaccess . ':' . time(), 'resource' => 'encryption:shop:' . $siteaccess ) );
+                    return array( 'queued' => true, 'report' => null );
+                }
+            }
+            catch ( Throwable $e )
+            {
+                eZDebug::writeWarning( 'The order rewrite could not be queued, it runs at once: ' . $e->getMessage(), __METHOD__ );
+            }
+        }
+        $count = (int)eZPersistentObject::count( eZOrder::definition(), array( 'siteaccess' => (string)$siteaccess ) );
+        if ( $count > max( 0, (int)expEncryption::setting( 'PerformanceSettings', 'SyncLimit', 1000 ) ) )
+            return array( 'queued' => false, 'report' => null, 'pending' => $count );
+        return array( 'queued' => false, 'report' => self::reencryptOrders( $siteaccess, true ) );
+    }
+
     /** Forgets the settings read (start of a request, tests). */
     public static function reset()
     {
