@@ -139,8 +139,10 @@ einzige „Endpoint URI“ als einzige Redirect-URI.
 - Es gibt kein `scopes_supported`: ein OAuth-Token handelt mit den Rechten seiner Person und wird nicht auf einen Scope
   eingeschränkt (`exp_token_scopes: false`). Ein persönlicher API-Schlüssel lässt sich einschränken
   ([Authentifizierung, Scopes](authentifizierung.md#scopes)).
-- `issuer` sind Schema und Host der Anfrage, solange `Issuer` nicht gesetzt ist. Setzen Sie ihn auf einer Site mit
-  mehreren Hostnamen.
+- `issuer` ist `Issuer`, wenn gesetzt, sonst `site.ini [SiteSettings] SiteURL` mit `https://` davor; nie der Host,
+  den eine Anfrage nennt. Ohne beides wird das Dokument nicht ausgeliefert (404 und eine Zeile im Fehlerprotokoll).
+- Ein öffentlicher Client erhält nie den Passwort-Grant, auch wenn `PasswordGrantClients[]` ihn nennt (eine Warnung
+  wird protokolliert).
 
 ## Anmelden
 
@@ -230,7 +232,7 @@ nur, wenn die Person angemeldet bleiben wollte, nie in `localStorage`.
 | `PublicClientConsent` | `always` | `always`: einen öffentlichen Client bei jeder Anmeldung bestätigen; `remembered`: einmal |
 | `RefreshTokenReuseDetection` | `public` | `public`, `all` oder `disabled` |
 | `ServerMetadata` | `enabled` | das Metadaten-Dokument ausliefern |
-| `Issuer` | leer | der Issuer; leer: Schema und Host der Anfrage |
+| `Issuer` | leer | der Issuer; leer: `https://` + site.ini `SiteURL` |
 | `AuthorizationEndpoint` | leer | leer: `{issuer}/oauth/authorize`; setzen, wenn die Anmeldung auf einem anderen Siteaccess läuft |
 | `TokenTTL`, `RefreshTokenTTL` | `3600`, `2592000` | Lebensdauer in Sekunden |
 

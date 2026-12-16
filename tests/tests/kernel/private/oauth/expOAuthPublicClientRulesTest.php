@@ -260,8 +260,20 @@ class expOAuthPublicClientRulesTest extends PHPUnit\Framework\TestCase
 
     public function testServerMetadataIssuerAndSwitch()
     {
-        $this->assertSame( 'https://req.example', expOAuthServerMetadata::issuer( self::ini(), 'https://req.example' ) );
-        $this->assertSame( 'https://fixed.example', expOAuthServerMetadata::issuer( self::ini( array( 'Issuer' => 'https://fixed.example/' ) ), 'https://req.example' ) );
+        $site = function ( $url ) {
+            return new class( $url )
+            {
+                private $url;
+                public function __construct( $url ) { $this->url = $url; }
+                public function hasVariable( $section, $name ) { return $section === 'SiteSettings' && $name === 'SiteURL' && $this->url !== null; }
+                public function variable( $section, $name ) { return $this->url; }
+            };
+        };
+        $this->assertSame( 'https://fixed.example', expOAuthServerMetadata::issuer( self::ini( array( 'Issuer' => 'https://fixed.example/' ) ), $site( 'www.example.com' ) ) );
+        $this->assertSame( 'https://www.example.com', expOAuthServerMetadata::issuer( self::ini(), $site( 'www.example.com' ) ), 'SiteURL, never the request host' );
+        $this->assertSame( 'http://intranet.example/site', expOAuthServerMetadata::issuer( self::ini(), $site( 'http://intranet.example/site/' ) ) );
+        $this->assertNull( expOAuthServerMetadata::issuer( self::ini(), $site( '' ) ), 'nothing set: no document' );
+        $this->assertNull( expOAuthServerMetadata::issuer( self::ini(), $site( null ) ) );
         $this->assertTrue( expOAuthServerMetadata::enabled( self::ini() ) );
         $this->assertFalse( expOAuthServerMetadata::enabled( self::ini( array( 'ServerMetadata' => 'disabled' ) ) ) );
     }

@@ -227,4 +227,20 @@ class expOAuthPublicClientStorageTest extends PHPUnit\Framework\TestCase
         $session = ezcPersistentSessionInstance::get();
         $this->assertCount( 0, $session->find( $session->createFindQuery( 'expOAuthRotatedToken' ), 'expOAuthRotatedToken' ) );
     }
+
+    public function testAPublicClientNeverGetsThePasswordGrant()
+    {
+        expOAuthClientRegistration::register( array( 'name' => 'App', 'public' => true, 'client_id' => 'pw-public-app',
+                                                     'redirect_uris' => array( 'com.example.app:/cb' ) ) );
+        try
+        {
+            expOAuthPasswordGrant::issue( 'pw-public-app', null, 'someone', 'secret' );
+            $this->fail( 'a public client got past the password grant' );
+        }
+        catch ( ezpOauthInvalidRequestException $e )
+        {
+            $this->assertStringStartsWith( 'unauthorized_client', $e->getMessage() );
+            $this->assertStringContainsString( 'public client', $e->getMessage() );
+        }
+    }
 }

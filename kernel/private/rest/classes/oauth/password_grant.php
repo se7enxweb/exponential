@@ -120,6 +120,16 @@ class expOAuthPasswordGrant
         if ( !$client instanceof ezpRestClient || !expOAuthPkce::clientAuthenticates( $client, $clientSecret ) )
             throw new ezpOauthInvalidRequestException( ezpOauthTokenEndpointErrorType::INVALID_CLIENT );
 
+        // A public client (no secret) never gets the password grant, also when PasswordGrantClients[] lists it: anyone can
+        // send its client_id, so the list would open the grant to every program that asks
+        if ( $client->isPublic() )
+        {
+            if ( self::clientAllowed( $clientId, self::clients( $restINI ) ) )
+                eZDebug::writeWarning( "rest.ini [OAuthSettings] PasswordGrantClients[] lists the public client '$clientId'; a public client never gets the password grant", __METHOD__ );
+            throw new ezpOauthInvalidRequestException( ezpOauthTokenEndpointErrorType::UNAUTHORIZED_CLIENT
+                                                       . ': A public client is not allowed the password grant.' );
+        }
+
         if ( !self::clientAllowed( $clientId, self::clients( $restINI ) ) )
             throw new ezpOauthInvalidRequestException( ezpOauthTokenEndpointErrorType::UNAUTHORIZED_CLIENT
                                                        . ': The client is not allowed the password grant.' );

@@ -22,8 +22,12 @@ class expOAuthMetadataController extends ezcMvcController
         if ( !expOAuthServerMetadata::enabled( $restINI ) )
             throw new ezpContentNotFoundException( 'The OAuth server metadata is not published (rest.ini [OAuthSettings] ServerMetadata)' );
 
-        $hostUri = $this->request instanceof ezpRestRequest ? $this->request->getHostURI() : '';
-        $issuer = expOAuthServerMetadata::issuer( $restINI, $hostUri );
+        $issuer = expOAuthServerMetadata::issuer( $restINI, eZINI::instance( 'site.ini' ) );
+        if ( $issuer === null )
+        {
+            eZDebug::writeError( 'The OAuth server metadata is not served: set rest.ini [OAuthSettings] Issuer or site.ini [SiteSettings] SiteURL', __METHOD__ );
+            throw new ezpContentNotFoundException( 'The OAuth server metadata has no issuer (rest.ini [OAuthSettings] Issuer, site.ini [SiteSettings] SiteURL)' );
+        }
         $document = expOAuthServerMetadata::document( $restINI, $issuer,
                                                       (string)$restINI->variable( 'System', 'ApiPrefix' ),
                                                       expOAuthPasswordGrant::clients() );

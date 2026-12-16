@@ -33,6 +33,9 @@
 - Fixed: The Vary header of a REST answer keeps `Origin`: the content API's own Vary replaced the one of the CORS
   handling, so a shared cache could serve one origin's answer to another.
 
+- Updated: The issuer of the OAuth metadata is `Issuer` or else `site.ini [SiteSettings] SiteURL`, never the Host header
+  of the request; a public client never gets the password grant, also when `PasswordGrantClients[]` lists it.
+
 ### Upgrade note
 
 - A client that still asks `response_type=token` gets `error=unsupported_response_type` until the site sets

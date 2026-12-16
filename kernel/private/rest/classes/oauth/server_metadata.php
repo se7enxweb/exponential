@@ -15,8 +15,8 @@
  * The same document is served at {ApiPrefix}/auth/v1/oauth/metadata for hosts that do not pass /.well-known to the
  * installation; the well-known address is routed by rest.ini [WellKnownSettings] Map[] (expRestWellKnown). rest.ini [OAuthSettings]:
  * - ServerMetadata: enabled (the default) or disabled (both addresses answer 404).
- * - Issuer: the issuer identifier; empty (the default) means the scheme and host of the request. Set it when the
- *   site is reached by several host names, so every one of them names the same issuer.
+ * - Issuer: the issuer identifier; empty (the default) means site.ini [SiteSettings] SiteURL with https:// (never the
+ *   Host header of the request). Without either the document is not served (404, and a line in the error log).
  * - AuthorizationEndpoint: empty (the default) means {issuer}/oauth/authorize; set it when the sign-in runs on another
  *   siteaccess, such as https://www.example.com/en/oauth/authorize.
  *
@@ -52,16 +52,24 @@ class expOAuthServerMetadata
     }
 
     /**
-     * The issuer: rest.ini [OAuthSettings] Issuer, or the scheme and host of the request.
+     * The issuer: rest.ini [OAuthSettings] Issuer, or else the site's own address, site.ini [SiteSettings] SiteURL
+     * (https:// in front unless it names a scheme). Never the Host header of the request: a request naming another
+     * host would get endpoints on that host in the document. null when neither is set; the document is then not served.
      *
      * @param eZINI|object|null $restINI
-     * @param string $hostUri scheme://host[:port] of the request, without a trailing slash
-     * @return string
+     * @param eZINI|object|null $siteINI site.ini
+     * @return string|null
      */
-    public static function issuer( $restINI, $hostUri )
+    public static function issuer( $restINI, $siteINI )
     {
         $issuer = self::setting( $restINI, 'Issuer' );
-        return rtrim( $issuer !== '' ? $issuer : (string)$hostUri, '/' );
+        if ( $issuer === '' && is_object( $siteINI ) && $siteINI->hasVariable( 'SiteSettings', 'SiteURL' ) )
+        {
+            $siteUrl = trim( (string)$siteINI->variable( 'SiteSettings', 'SiteURL' ) );
+            if ( $siteUrl !== '' )
+                $issuer = preg_match( '#^https?://#i', $siteUrl ) ? $siteUrl : 'https://' . $siteUrl;
+        }
+        return $issuer !== '' ? rtrim( $issuer, '/' ) : null;
     }
 
     /**

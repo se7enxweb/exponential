@@ -135,7 +135,9 @@ The token request must repeat the redirect URI of the authorization request exac
   written before, never offered to a public client while PKCE is required for it, and not advertised.
 - There is no `scopes_supported`: an OAuth token acts with the rights of its user, and is not narrowed to a scope
   (`exp_token_scopes: false`). A personal API key can be narrowed ([Authentication, Scopes](authentication.md#scopes)).
-- `issuer` is the scheme and host of the request unless `Issuer` is set. Set it on a site with several host names.
+- `issuer` is `Issuer` when set, otherwise `site.ini [SiteSettings] SiteURL` with `https://` in front; never the host
+  a request names. With neither, the document is not served (404, and a line in the error log).
+- A public client never gets the password grant, also when `PasswordGrantClients[]` lists it (a warning is logged).
 
 ## Signing in
 
@@ -219,7 +221,7 @@ only when the person chose to stay signed in, never in `localStorage`.
 | `PublicClientConsent` | `always` | `always`: confirm a public client on every sign-in; `remembered`: once |
 | `RefreshTokenReuseDetection` | `public` | `public`, `all` or `disabled` |
 | `ServerMetadata` | `enabled` | serve the metadata document |
-| `Issuer` | empty | the issuer; empty: scheme and host of the request |
+| `Issuer` | empty | the issuer; empty: `https://` + site.ini `SiteURL` |
 | `AuthorizationEndpoint` | empty | empty: `{issuer}/oauth/authorize`; set it when people sign in on another siteaccess |
 | `TokenTTL`, `RefreshTokenTTL` | `3600`, `2592000` | lifetimes in seconds |
 
