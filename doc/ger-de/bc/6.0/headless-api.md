@@ -31,7 +31,7 @@ SQLite):
 ## Schritt für Schritt einschalten
 
 1. **Die GraphQL-API** eines Siteaccess: `./console exp:graphql:enable --siteaccess=site --apply` (ein Probelauf ohne
-   `--apply`). Sie braucht `webonyx/graphql-php` ^15 (in der `composer.json` des Kernels); ohne es antwortet
+   `--apply`). Sie braucht `webonyx/graphql-php` ^15 (es kommt mit jeder Installation über `se7enxweb/exponential-php-floor` 1.1.18, 1.2.18, 1.3.19 und das Metapaket `se7enxweb/exponential-graphql`; Platform Legacy und Nexus ersetzen dieses Metapaket und behalten ihre eigene Bibliothek); ohne es antwortet
    `/api/graphql` mit `503`, und sonst ändert sich nichts. Siehe [Betrieb](../../headless/betrieb.md#die-api-einschalten).
 2. **Die Content-REST-API** folgt: `rest.ini [ContentApiSettings] Enabled=graphql` (der Standard) bedeutet, dass sie
    überall an ist, wo GraphQL an ist. Setzen Sie `Enabled=disabled`, um sie aus zu lassen. Das OpenAPI-Dokument und die

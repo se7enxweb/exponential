@@ -21,6 +21,7 @@ Inhaltsklasse auf einer Website mit Clients ändern, und wenn Sie den Vertrag in
 | Export | `./console exp:api:openapi:export`, `./console exp:graphql:schema:export` |
 | Prüfung | `./console exp:api:contract:check --against=<baseline>` endet bei einer brechenden Änderung mit 1 |
 | Clients | aus dem Vertrag generiert, nie von Hand geschrieben; `@exponentialcms/client-typescript` für den Kernvertrag |
+| GraphQL-Bibliothek | `webonyx/graphql-php` 15, standardmäßig installiert über `se7enxweb/exponential-php-floor` und das Metapaket `se7enxweb/exponential-graphql`; eine Distribution mit eigener GraphQL-Bibliothek (Platform Legacy, Nexus) ersetzt dieses Metapaket in ihrer Root-`composer.json` |
 | Node.js | auf dem Server nie nötig; nur Frontends nutzen es, beim Bauen |
 
 ## Eine Quelle, zwei Formate

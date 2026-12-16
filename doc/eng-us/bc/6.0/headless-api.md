@@ -30,7 +30,7 @@ The upgrade adds these tables and rows; `./console exp:upgrade` applies each ste
 ## Switching it on, step by step
 
 1. **The GraphQL API** of a siteaccess: `./console exp:graphql:enable --siteaccess=site --apply` (a dry run without
-   `--apply`). It needs `webonyx/graphql-php` ^15 (in the kernel's `composer.json`); without it `/api/graphql` answers
+   `--apply`). It needs `webonyx/graphql-php` ^15 (it comes with every installation through `se7enxweb/exponential-php-floor` 1.1.18, 1.2.18, 1.3.19 and the metapackage `se7enxweb/exponential-graphql`; Platform Legacy and Nexus replace that metapackage and keep their own library); without it `/api/graphql` answers
    `503` and nothing else changes. See [Operations](../../headless/operations.md#switching-the-api-on).
 2. **The content REST API** follows: `rest.ini [ContentApiSettings] Enabled=graphql` (the default) means it is on
    wherever GraphQL is on. Set `Enabled=disabled` to keep it off. The OpenAPI document and the SDL are readable by

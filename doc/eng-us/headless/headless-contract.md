@@ -20,6 +20,7 @@ site that has clients, and when you wire the contract into CI.
 | Export | `./console exp:api:openapi:export`, `./console exp:graphql:schema:export` |
 | Check | `./console exp:api:contract:check --against=<baseline>` exits 1 on a breaking change |
 | Clients | generated from the contract, never written by hand; `@exponentialcms/client-typescript` for the core contract |
+| GraphQL library | `webonyx/graphql-php` 15, installed by default through `se7enxweb/exponential-php-floor` and the metapackage `se7enxweb/exponential-graphql`; a distribution with its own GraphQL library (Platform Legacy, Nexus) replaces that metapackage in its root `composer.json` |
 | Node.js | never needed on the server; only front ends use it, at build time |
 
 ## One source, two formats
