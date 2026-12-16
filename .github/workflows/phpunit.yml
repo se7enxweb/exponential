@@ -483,6 +483,8 @@ jobs:
           if php -r 'exit(PHP_VERSION_ID < 80400 ? 0 : 1);'; then
             COMPOSER="${CI_COMPOSER_FILE}" composer require --dev --no-update --no-interaction "phpunit/phpunit:^11.5"
           fi
+          # the S3 file backend's tests need the AWS SDK for PHP (only suggested in composer.json)
+          COMPOSER="${CI_COMPOSER_FILE}" composer require --dev --no-update --no-interaction "aws/aws-sdk-php:^3.300"
           for attempt in 1 2 3; do
             COMPOSER="${CI_COMPOSER_FILE}" composer update --with-all-dependencies --prefer-dist --no-progress --no-interaction --ignore-platform-req=php && break
             [ "$attempt" = 3 ] && exit 1
@@ -494,11 +496,28 @@ jobs:
       - name: Generate autoloads
         run: php bin/php/ezpgenerateautoloads.php -s -e
 
+      # The S3 file backend against MinIO. A service container cannot be given MinIO's "server" argument, so it is
+      # started here; the image comes from Chainguard because MinIO no longer publishes images on Docker Hub.
+      - name: Start MinIO (S3-compatible store)
+        run: |
+          echo "EXP_TEST_S3_SECRET_KEY=$(openssl rand -hex 20)" >> "$GITHUB_ENV"
+          . "$GITHUB_ENV"
+          docker run -d --name minio -p 127.0.0.1:9000:9000 -e MINIO_ROOT_USER=expci -e MINIO_ROOT_PASSWORD="$EXP_TEST_S3_SECRET_KEY" \
+            cgr.dev/chainguard/minio:latest server /tmp/data
+          for i in $(seq 1 30); do
+            curl -sf http://127.0.0.1:9000/minio/health/live && exit 0
+            sleep 2
+          done
+          docker logs minio
+          exit 1
+
       - name: Run the backend tests
         env:
           EXP_TEST_PGCLUSTER_DSN: pgsql://postgres@127.0.0.1:5432/postgres
           EXP_TEST_MYCLUSTER_DSN: mysql://root@127.0.0.1:3306
           EXP_TEST_DFS_MONGODB_URI: mongodb://127.0.0.1:27017
+          EXP_TEST_S3_ENDPOINT: http://127.0.0.1:9000
+          EXP_TEST_S3_ACCESS_KEY: expci
         run: |
           php vendor/bin/phpunit --colors=always --fail-on-skipped \
             tests/tests/kernel/classes/clusterfilehandlers/dfsbackends/expDFSPostgresqlBackendIntegrationTest.php
@@ -518,6 +537,16 @@ jobs:
             tests/tests/kernel/classes/clusterfilehandlers/dfsbackends/expDFSMongoDBBackendIntegrationTest.php
           php vendor/bin/phpunit --colors=always \
             tests/tests/kernel/classes/clusterfilehandlers/dfsbackends/expDFSFileHandlerMongoDBBackendTest.php
+          # S3 file backend (MinIO): its own checks, and the parity checks with the metadata in SQLite and the files in
+          # a bucket
+          php vendor/bin/phpunit --colors=always --fail-on-skipped \
+            tests/tests/kernel/classes/clusterfilehandlers/dfsbackends/expDFSS3BackendIntegrationTest.php
+          php vendor/bin/phpunit --colors=always --fail-on-skipped \
+            tests/tests/kernel/classes/clusterfilehandlers/dfsbackends/expDFSS3SQLiteParityTest.php
+          php vendor/bin/phpunit --colors=always \
+            tests/tests/kernel/classes/clusterfilehandlers/dfsbackends/expDFSFileHandlerS3BackendTest.php
+          php vendor/bin/phpunit --colors=always --fail-on-skipped \
+            tests/tests/kernel/classes/clusterfilehandlers/dfsbackends/expDirectUploadTest.php
 
       - name: Clean CI Composer overlay
         if: always()

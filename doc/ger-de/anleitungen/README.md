@@ -20,6 +20,8 @@ kennen und den kürzesten Weg zu einem bestimmten Ergebnis suchen.
 >
 > **Mit Varnish davor** beginnen Sie mit der mitgelieferten Referenzkonfiguration [`share/varnish/default.vcl`](../../../share/varnish/default.vcl) und der Anleitung [Varnish vor Exponential](varnish/README.md).
 >
+> **Ohne eigene Server:** AWS Lambda, Google Cloud Run und andere Plattformen mit Dateien in S3, Caches in Valkey und schreibgeschütztem Code: [Serverless betreiben](serverless/README.md).
+
 > **LiteSpeed statt Varnish:** OpenLiteSpeed oder LiteSpeed Enterprise bewahren Seiten nach den eigenen Headern des Kernels auf und werden von `exp_proxy_purge` geleert: [LiteSpeed Cache vor Exponential](litespeed/README.md).
 
 Eine Anleitung ist ein Tutorial. Sie arbeiten sie von oben nach unten durch und brauchen kein Vorwissen. Am Ende haben Sie ein funktionierendes

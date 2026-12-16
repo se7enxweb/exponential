@@ -12,5 +12,11 @@
  * @package kernel
  */
 
+// #16915: on a read-only code directory this view writes nothing and says so
+if ( $readOnlyResult = expWritableDir::guardView( 'setup/datatype' ) )
+{
+    return $readOnlyResult;
+}
+
 // The code is in kernel/private/classes/views/setup/datatype.php (#207); this file is the entry point.
 return \Exponential\View\Kernel\Setup\Datatype::main( __FILE__, get_defined_vars() );

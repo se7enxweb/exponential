@@ -30,6 +30,13 @@ throwaway bucket per run. Run lines of suites are copied from `.github/workflows
 - [ ] 4.2 Manual check against a real AWS bucket in `eu-central-1` with an IAM role (no keys): check command, migration of a small storage, page and image delivery; record the result in the verify notes.
 - [ ] 4.3 Kernel table row in AGENTS.md for the new files and the `file.ini` block; verify `openspec/bin/ref --check` reports 0 errors.
 
+## 5. Owner decisions 2026-12-15
+
+- [ ] 5.1 Secret names instead of key values (`AccessKeyIdSecret`, `SecretAccessKeySecret`) through `expSecrets`; verify an INI with only `env:` names connects to MINIO and no value appears in any log line.
+- [ ] 5.2 Endpoint and path-style tested against MINIO in CI; feature page sections for STACKIT, OTC OBS and GCS.
+- [ ] 5.3 Presigned uploads (D13) for the admin datatypes, front-end forms with the request shield's upload budget, and the REST/headless upload endpoint; verify against MINIO: upload, MIME refusal, size refusal, expired URL, staging cleanup.
+- [ ] 5.4 Throwaway copy of a real installation on MinIO (podman on the build host): page, image and download delivery, upload, migration and rollback; listed for removal afterwards.
+
 ## Workflow follow-up
 
 - Offer the change upstream as a PR to `se7enxweb/exponential` with #16915 in the description.

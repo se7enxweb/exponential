@@ -46,6 +46,13 @@ class Workflow extends \Exponential\Runnable\CronjobPart
         $statusMap = array();
         foreach( $workflowProcessList as $process )
         {
+            // #16915: a single run (--time-budget) stops between processes; the next run takes the rest
+            if ( \eZRunCronjobs::budgetExhausted( 5 ) )
+            {
+                \eZCLI::instance()->output( 'Time budget used: the remaining processes run in the next run.' );
+                \eZRunCronjobs::reportWorkRemains();
+                break;
+            }
             $db->begin();
 
             $workflow = \eZWorkflow::fetch( $process->attribute( "workflow_id" ) );

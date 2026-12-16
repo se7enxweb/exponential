@@ -7,6 +7,12 @@
  * @package kernel
  */
 
+// #16915: on a read-only code directory this view writes nothing and says so
+if ( $readOnlyResult = expWritableDir::guardView( 'setup/expmoduletablewizard' ) )
+{
+    return $readOnlyResult;
+}
+
 require_once 'kernel/setup/expextensionwizard.php';
 require_once 'kernel/setup/expmoduletablecode.php';
 

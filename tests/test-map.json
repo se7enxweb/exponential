@@ -3664,6 +3664,77 @@
     ],
     "kernel/private/classes/httpcache/ezplitespeedcache.php": [
       "tests/tests/kernel/classes/httpcache/ezpLiteSpeedCacheTest.php"
+    ],
+    "kernel/private/classes/clusterfilehandlers/dfsbackends/s3.php": [
+      "tests/tests/kernel/classes/clusterfilehandlers/dfsbackends/expDFSFileHandlerS3BackendTest.php"
+    ],
+    "kernel/classes/cluster/expclusters3tools.php": [
+      "tests/tests/kernel/classes/clusterfilehandlers/dfsbackends/expDFSFileHandlerS3BackendTest.php"
+    ],
+    "kernel/private/classes/commands/expclusters3check.php": [
+      "tests/tests/kernel/classes/clusterfilehandlers/dfsbackends/expDFSFileHandlerS3BackendTest.php"
+    ],
+    "kernel/private/classes/commands/expclusters3migrate.php": [
+      "tests/tests/kernel/classes/clusterfilehandlers/dfsbackends/expDFSFileHandlerS3BackendTest.php"
+    ],
+    "bin/php/expclusters3check.php": [
+      "tests/tests/kernel/classes/clusterfilehandlers/dfsbackends/expDFSFileHandlerS3BackendTest.php"
+    ],
+    "bin/php/expclusters3migrate.php": [
+      "tests/tests/kernel/classes/clusterfilehandlers/dfsbackends/expDFSFileHandlerS3BackendTest.php"
+    ],
+    "kernel/classes/directupload/expdirectupload.php": [
+      "tests/tests/kernel/classes/clusterfilehandlers/dfsbackends/expDirectUploadTest.php"
+    ],
+    "kernel/directupload/*": [
+      "tests/tests/kernel/classes/clusterfilehandlers/dfsbackends/expDirectUploadTest.php"
+    ],
+    "kernel/private/classes/cronjobs/directuploadcleanup.php": [
+      "tests/tests/kernel/classes/clusterfilehandlers/dfsbackends/expDirectUploadTest.php"
+    ],
+    "cronjobs/directuploadcleanup.php": [
+      "tests/tests/kernel/classes/clusterfilehandlers/dfsbackends/expDirectUploadTest.php"
+    ],
+    "lib/ezutils/classes/ezhttpfile.php": [
+      "tests/tests/kernel/classes/clusterfilehandlers/dfsbackends/expDirectUploadTest.php"
+    ],
+    "kernel/private/classes/clusterfilehandlers/expdispatchclusterfilehandler.php": [
+      "tests/tests/kernel/classes/clusterfilehandlers/expDispatchClusterFileHandlerTest.php"
+    ],
+    "lib/ezutils/classes/expexpirystorage.php": [
+      "tests/tests/lib/ezutils/expExpiryStorageTest.php"
+    ],
+    "lib/ezutils/classes/ezexpiryhandler.php": [
+      "tests/tests/lib/ezutils/expExpiryStorageTest.php",
+      "tests/tests/lib/ezutils/eZExpiryHandlerLockTest.php",
+      "tests/tests/lib/ezutils/eZExpiryHandlerFreshReadTest.php"
+    ],
+    "lib/ezfile/classes/explogstream.php": [
+      "tests/tests/lib/ezfile/expLogStreamTest.php"
+    ],
+    "kernel/classes/expwritabledir.php": [
+      "tests/tests/kernel/classes/expWritableDirTest.php"
+    ],
+    "kernel/private/classes/commands/expbuild.php": [
+      "tests/tests/kernel/classes/expWritableDirTest.php"
+    ],
+    "kernel/private/classes/commands/expreadonlycheck.php": [
+      "tests/tests/kernel/classes/expWritableDirTest.php"
+    ],
+    "bin/php/expbuild.php": [
+      "tests/tests/kernel/classes/expWritableDirTest.php"
+    ],
+    "bin/php/expreadonlycheck.php": [
+      "tests/tests/kernel/classes/expWritableDirTest.php"
+    ],
+    "kernel/classes/cron/*": [
+      "tests/tests/kernel/classes/expCronSingleRunTest.php"
+    ],
+    "kernel/classes/ezruncronjobs.php": [
+      "tests/tests/kernel/classes/expCronSingleRunTest.php"
+    ],
+    "lib/ezutils/classes/ezini.php": [
+      "tests/tests/lib/ezutils/eZINIEnvironmentSettingsTest.php"
     ]
   },
   "generated": {
