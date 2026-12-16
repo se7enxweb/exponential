@@ -3708,6 +3708,9 @@
       "tests/tests/lib/ezutils/expExpiryStorageTest.php",
       "tests/tests/lib/ezutils/eZExpiryHandlerLockTest.php",
       "tests/tests/lib/ezutils/eZExpiryHandlerFreshReadTest.php"
+    ],
+    "lib/ezfile/classes/explogstream.php": [
+      "tests/tests/lib/ezfile/expLogStreamTest.php"
     ]
   },
   "generated": {
