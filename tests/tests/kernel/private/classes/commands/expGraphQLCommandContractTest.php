@@ -43,7 +43,7 @@ class expGraphQLCommandContractTest extends PHPUnit\Framework\TestCase
         'expgraphqlpersist' => array( 'name', 'list', 'remove', 'apply', 'format' ),
         'expgraphqlenable' => array( 'siteaccess', 'origin', 'mutations', 'draft-editing', 'layout-editor', 'key-for', 'key-name', 'key-limited', 'key-public', 'scope', 'days', 'apply' ),
         'expgraphqldisable' => array( 'siteaccess', 'mutations', 'apply' ),
-        'expgraphqlkeys' => array( 'list', 'create', 'for', 'name', 'scope', 'key-siteaccess', 'public', 'days', 'revoke', 'format', 'apply' ),
+        'expgraphqlkeys' => array( 'list', 'create', 'for', 'name', 'scope', 'key-siteaccess', 'key-class', 'key-section', 'public', 'days', 'revoke', 'format', 'apply' ),
         'expgraphqlpublickey' => array( 'siteaccess', 'name', 'days', 'new', 'list', 'revoke', 'apply' ),
         'expgraphqlstarter' => array( 'kit', 'to', 'endpoint', 'list', 'apply' ),
         'expgraphqlbench' => array( 'url', 'id', 'variables', 'query-file', 'requests', 'runs', 'rows', 'siteaccess-header', 'insecure', 'format' ),

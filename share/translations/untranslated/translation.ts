@@ -61995,6 +61995,22 @@ You will need to change the class of the node by using the swap functionality.</
 <context>
     <name>design/standard/apikey</name>
     <message>
+        <source>Content classes</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Sections</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every class you may read. Chosen: only these, in every API and in the contract the key reads.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every section you may read. Chosen: only content in these sections.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>API access</source>
         <translation type="unfinished"></translation>
     </message>
