@@ -116,7 +116,12 @@ class Collectinformation extends \Exponential\Runnable\ModuleView
 
         $tpl->setVariable( 'collection', $collection );
         $tpl->setVariable( 'object', $object );
-        $templateResult = $tpl->fetch( 'design:content/collectedinfomail/' . $informationCollectionTemplate . '.tpl' );
+        // the mail leaves the site: encrypted values go out as a notice to read them after signing in (expEncryption)
+        $templateResult = class_exists( 'expEncryptionContent' )
+            ? \expEncryptionContent::outgoing( function () use ( $tpl, $informationCollectionTemplate ) {
+                return $tpl->fetch( 'design:content/collectedinfomail/' . $informationCollectionTemplate . '.tpl' );
+            } )
+            : $tpl->fetch( 'design:content/collectedinfomail/' . $informationCollectionTemplate . '.tpl' );
 
         $subject = $tpl->variable( 'subject' );
         $receiver = $tpl->variable( 'email_receiver' );
