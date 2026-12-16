@@ -1,0 +1,53 @@
+# The serverless reference deployments (Redmine #16915): the SAM template with sam validate --lint and cfn-lint, the
+# Terraform / OpenTofu module with tofu validate, the shell scripts with bash -n and the compose file as YAML. Nothing
+# is deployed; a deployment to a real account is the manual checklist of doc/eng-us/guides/serverless/README.md.
+name: Serverless deployments
+
+on:
+  push:
+    branches: [main]
+    paths: ['deploy/**', '.github/workflows/serverless-deploy.yml']
+  pull_request:
+    paths: ['deploy/**', '.github/workflows/serverless-deploy.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: SAM, CloudFormation and OpenTofu validation
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+
+      - name: Install SAM CLI and cfn-lint
+        run: pip install --quiet aws-sam-cli cfn-lint
+
+      - name: cfn-lint
+        run: cfn-lint deploy/aws-lambda/template.yaml
+
+      - name: sam validate --lint
+        env:
+          AWS_DEFAULT_REGION: eu-central-1
+          SAM_CLI_TELEMETRY: '0'
+        run: sam validate --lint --template-file deploy/aws-lambda/template.yaml --region eu-central-1
+
+      - uses: opentofu/setup-opentofu@v1
+
+      - name: tofu validate
+        working-directory: deploy/terraform
+        run: |
+          tofu init -backend=false -input=false
+          tofu validate
+          tofu fmt -check -diff || echo "::warning::tofu fmt would change the module"
+
+      - name: Shell scripts and compose file
+        run: |
+          for f in deploy/aws-lambda/build.sh deploy/local-stack/*.sh; do bash -n "$f"; done
+          python3 -c "import yaml; yaml.safe_load(open('deploy/local-stack/compose.yml'))"

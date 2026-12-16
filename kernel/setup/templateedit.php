@@ -7,6 +7,12 @@
  * @package kernel
  */
 
+// #16915: on a read-only code directory this view writes nothing and says so
+if ( $readOnlyResult = expWritableDir::guardView( 'setup/templateedit' ) )
+{
+    return $readOnlyResult;
+}
+
 // Redirect to visual module which is the correct place for this functionality
 
 // The code is in kernel/private/classes/views/setup/templateedit.php (#207); this file is the entry point.

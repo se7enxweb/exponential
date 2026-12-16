@@ -19,6 +19,8 @@ and want the shortest way to one result.
 >
 > **With Varnish in front,** start from the shipped reference configuration [`share/varnish/default.vcl`](../../../share/varnish/default.vcl) and the guide [Varnish in front of Exponential](varnish/README.md).
 >
+> **Without servers to maintain:** AWS Lambda, Google Cloud Run and other platforms with stored files in S3, caches in Valkey and read-only code: [Running serverless](serverless/README.md).
+
 > **LiteSpeed instead of Varnish:** OpenLiteSpeed or LiteSpeed Enterprise keep pages by the kernel's own headers and are purged by `exp_proxy_purge`: [LiteSpeed Cache in front of Exponential](litespeed/README.md).
 
 A guide is a tutorial. You follow it from top to bottom and need no prior knowledge. At the end you have a working
