@@ -3641,7 +3641,7 @@ b2661906876c559f0a805cd1378d55b7  doc/changelogs/4.4/unstable/CHANGELOG-4.4.0bet
 3c780980b22c0994450e0b01f0ca9918  doc/changelogs/6.0/6.0.12.md
 20b7c5140c27148705a8bd11861002ef  doc/changelogs/6.0/6.0.13.md
 ba21ca58f6986ff6840de87589ad6858  doc/changelogs/6.0/6.0.14.md
-d9c3dfe798d61c69714095a3a0163936  doc/changelogs/6.0/6.0.15.md
+1845fd8344f537294b1703b1badd286c  doc/changelogs/6.0/6.0.15.md
 62a27cc345f6ef69f2f8bc85123ba051  doc/changelogs/6.0/6.0.2.md
 e170c3ef800c56fbe5d1af34b1041349  doc/changelogs/6.0/6.0.3.md
 377335ec93c70a1ae3abf53e956c2bee  doc/changelogs/6.0/6.0.4.md
@@ -25941,7 +25941,7 @@ dca63696f6279b3c4056f72e6ef5ec24  kernel/classes/cloudnosql/expdynamodbreader.ph
 6b7db9abd89a682ec3b07f4d40e464a2  kernel/classes/clusterfilehandlers/dbbackends/mysqlbackenderror.php
 921123380760cdabf435b849eea631a4  kernel/classes/clusterfilehandlers/ezfsfilehandler.php
 0deba96dbc910731e6709e1f00b3336d  kernel/classes/collaborationhandlers/ezapprove/ezapprovecollaborationhandler.php
-87f5fd76e5b202e15c3b0f5061fa5fb1  kernel/classes/confirmorderhandlers/ezdefaultconfirmorderhandler.php
+85f35bd1c80c995f0e9f7f615a3199c5  kernel/classes/confirmorderhandlers/ezdefaultconfirmorderhandler.php
 5b069f24e66ee2b7e62d4477ea4a209c  kernel/classes/contentcheck/expcontentcheck.php
 76abd3900a3df3edd06339a91903a620  kernel/classes/contentcheck/expcontentcheckbrokenrelations.php
 44cd81b858b1c67c1a4dfd157397ee47  kernel/classes/contentcheck/expcontentcheckfilefix.php
@@ -29117,7 +29117,7 @@ f7103c5bfddb7fcd5cbd36dc6cab1df1  settings/requestrules.ini
 37a8f220f9602e4aa1348924b8962537  settings/rest.ini
 0e25e6140fca0aab71d94cdb05352146  settings/secrets.ini
 b3347a6b52997f38df6a69248ff11a94  settings/setup.ini
-af89728e83631e9e29db5c937b4478e9  settings/shop.ini
+1afb035381db2deafdb8cab844e11d64  settings/shop.ini
 536ebb4ea06f8573c443632e889207d9  settings/shopaccount.ini
 d7a60a32f89278a66bff0babc95f70c8  settings/site.ini
 6ab42322e9bd79fffa4d3ff3e7876b61  settings/siteaccess/mysite/override.ini.append
@@ -30179,7 +30179,7 @@ f7a3b5d1fc6a8080b963dc7b0a82e639  share/translations/dzo-BT/translation.ts
 27c0828353fe98bea13c97a1d808551c  share/translations/ell-GR/GUIDE.md
 55f1b3cbebf63ce17c10a5a0aa968a76  share/translations/ell-GR/translation.ts
 47e9293d9c5e67cf774ae40b73587b0c  share/translations/eng-AU/translation.ts
-8143b8c5f534ded814276b0629a2d6c7  share/translations/eng-US/translation.ts
+4e1dd9116994216557bbd2c6bacaacbb  share/translations/eng-US/translation.ts
 c4aefd9911e5b7b7646f05df605f6902  share/translations/epo-EO/GUIDE.md
 ada6588ab0ad884f0c29881e7bcce8cd  share/translations/epo-EO/translation.ts
 efca7798a9e1f1f216aa838154d35110  share/translations/esl-ES/GUIDE.md
@@ -30211,7 +30211,7 @@ b5be6105b54feb08b90d811fd653f70d  share/translations/ful-SN/translation.ts
 ccf8758ef6ea0b6f639323dd1573c204  share/translations/ger-DE/GUIDE.md
 109960e8e1491b81891da3dcce66c170  share/translations/ger-DE/phrasebook.qph
 f5931abbf601f1654073a3de6f2bbc0d  share/translations/ger-DE/readme.txt
-3b742a89d477516f6877884e04406c49  share/translations/ger-DE/translation.ts
+7d5261621132ac00d3541993a254c218  share/translations/ger-DE/translation.ts
 1663811be417a845709468b796268b8e  share/translations/gla-GB/GUIDE.md
 6c290c1ff71c5c7a3eb1814094d4825d  share/translations/gla-GB/translation.ts
 c9c96be6fea59b4e6e70919f636e2de8  share/translations/gle-IE/GUIDE.md
@@ -30408,7 +30408,7 @@ bff4ddac8f41e4308ec4bacd36e6cffb  share/translations/ton-TO/translation.ts
 8b26a8d47d928d0b0bd5c6885bd87f3f  share/translations/ukr-UA/GUIDE.md
 28f7654a964470daea9dfae78baea5c8  share/translations/ukr-UA/translation.ts
 0b1b76b5ad6b2f923afd6fd9a9937a8b  share/translations/untranslated/readme.txt
-378895c11aa4419cd38f57b9d803aa42  share/translations/untranslated/translation.ts
+28a94ba97f3a41faea3108b49b17f9eb  share/translations/untranslated/translation.ts
 50c0423066d265dc70107a85555ec431  share/translations/urd-PK/GUIDE.md
 c40f1cd77cd15887aa8a71ebc6618568  share/translations/urd-PK/translation.ts
 9e9e7eefce4bcdac8cdf37ea44206f6e  share/translations/uzb-UZ/GUIDE.md
@@ -33623,5 +33623,5 @@ e62c3bab5f72ccc67bc873f8fed10116  kernel/classes/encryption/expencryptionkmsprov
 4500ed088fe06a370aab118b8400dd02  tests/tests/kernel/classes/encryption/expEncryptionDatabaseTest.php
 f10152a605d6e536c2254caae90df270  doc/eng-us/help/encryption.md
 1d5078a9af75d7dcdae65457071f211c  doc/ger-de/hilfe/verschluesselung.md
-9da992dd119ea141a227e96b31947072  kernel/classes/encryption/expencryptionshop.php
-9a953070e55c9c813891c691f20af6b3  tests/tests/kernel/classes/encryption/expEncryptionShopSqliteTest.php
+d28c629789611104043649ebb1a08e94  kernel/classes/encryption/expencryptionshop.php
+4e3e4321a84e462a69f9fc39b74f3d34  tests/tests/kernel/classes/encryption/expEncryptionShopSqliteTest.php
