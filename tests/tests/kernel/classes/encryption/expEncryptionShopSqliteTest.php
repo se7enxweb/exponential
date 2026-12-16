@@ -9,6 +9,7 @@
  *  ES-02 - Read back by a user who may (the decider), '' for one who may not; attribute('email') is the account's
  *          address for the first and '' for the second; the hash finds the order by e-mail (exact match)
  *  ES-03 - Another siteaccess's key cannot read them; a siteaccess without shop encryption stores orders as before
+ *  ES-05 - Order mails: encrypted (S/MIME here) for a receiver with a key, else the notice with the order link only
  *  ES-04 - The access rule: the SiteAccess limitation of encryption/decrypt by the siteaccess's crc32
  *
  * @copyright Copyright (C) 1998 - 2026 Exponential Foundation and 7x; All rights reserved.
@@ -183,6 +184,39 @@ class expEncryptionShopSqliteTest extends PHPUnit\Framework\TestCase
         $policies = array( 1 => array( 'SiteAccess' => array( $crc ) ) );
         $this->assertSame( 1, count( array_filter( $policies, function ( $l ) use ( $crc ) { return in_array( $crc, $l['SiteAccess'], true ); } ) ) );
         $this->assertFalse( expEncryptionAccess::matchesPolicies( $policies, 1, 1, array( '/1/2/' ) ), 'a SiteAccess policy reads no content attribute' );
+    }
+
+    /** ES-05 */
+    public function testOrderMails()
+    {
+        $order = $this->order( 'shop_de' );
+        $text = "Order for Jörg Muster, Hauptstr. 1";
+        $mail = new eZMail();
+        $mail->setReceiver( 'nobody@example.invalid' );
+        $mail->setBody( $text );
+        $this->assertSame( 'notice', expEncryptionShop::protectMail( $mail, $order, $text ) );
+        $this->assertStringContainsString( 'shop/orderview/' . $order->attribute( 'id' ), $mail->body() );
+        $this->assertStringNotContainsString( 'Muster', $mail->body() );
+
+        $x509 = new expEncryptionX509Driver();
+        try
+        {
+            $cert = $x509->generateKey( array( 'label' => 'admin' ) );
+        }
+        catch ( RuntimeException $e )
+        {
+            $this->markTestSkipped( 'This PHP cannot make certificates' );
+        }
+        if ( expEncryptionProcess::onPath( 'openssl' ) === '' || DIRECTORY_SEPARATOR === '\\' )
+            $this->markTestSkipped( 'S/MIME needs the openssl binary' );
+        expEncryption::instance()->keyStore()->add( $cert );
+        expEncryption::$settingsForTest = array( 'MailSettings' => array( 'Format' => 'smime', 'RecipientKeys' => array( 'admin@example.com' => $cert->id ) ) );
+        $mail = new eZMail();
+        $mail->setReceiver( 'admin@example.com' );
+        $mail->setBody( $text );
+        $this->assertSame( 'encrypted', expEncryptionShop::protectMail( $mail, $order, $text ) );
+        $this->assertStringNotContainsString( 'Muster', $mail->body() );
+        expEncryption::$settingsForTest = null;
     }
 }
 

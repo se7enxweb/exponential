@@ -87791,6 +87791,10 @@ You will need to change the class of the node by using the swap functionality.</
         <source>This value is encrypted. Sign in to read it: %url</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <source>Your order %number was received. Its details are kept encrypted; read them after signing in: %url</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>design/admin/encryption</name>
