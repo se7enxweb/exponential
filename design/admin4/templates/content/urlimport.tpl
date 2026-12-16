@@ -98,7 +98,7 @@
 
 <div class="a4-toolbar is-bottom">
     <div class="a4-actions">
-        <button type="submit" class="a4-btn a4-btn-primary" name="PreviewButton" value="1">{'Preview'|i18n( 'design/admin/content/urlimport' )}</button>
+        <button type="submit" class="a4-btn a4-btn-primary" name="PreviewButton" value="1"><span class="a4-icon a4-bi-eye" aria-hidden="true"></span>{'Preview'|i18n( 'design/admin/content/urlimport' )}</button>
     </div>
     <p class="a4-meta">{'Nothing is written yet: the next page shows what each row would do.'|i18n( 'design/admin/content/urlimport' )}</p>
 </div>

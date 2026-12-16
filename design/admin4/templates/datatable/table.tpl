@@ -12,7 +12,7 @@
     </div>
     <div class="a4-pagehead-actions a4-actions">
         {if $description.exists}<a class="a4-btn" href={concat( 'datatable/rows/', $entry.class )|ezurl}>{'Rows'|i18n( 'design/admin/datatable' )}</a>{/if}
-        {if and( $can_manage, $entry.error|not )}<a class="a4-btn" href={concat( 'datatable/schema/(class)/', $entry.class )|ezurl}>{if $description.exists}{'Upgrade the table'|i18n( 'design/admin/datatable' )}{else}{'Create the table'|i18n( 'design/admin/datatable' )}{/if}</a>{/if}
+        {if and( $can_manage, $entry.error|not )}<a class="a4-btn" href={concat( 'datatable/schema/(class)/', $entry.class )|ezurl}><span class="a4-icon a4-bi-box-arrow-in-down" aria-hidden="true"></span>{if $description.exists}{'Upgrade the table'|i18n( 'design/admin/datatable' )}{else}{'Create the table'|i18n( 'design/admin/datatable' )}{/if}</a>{/if}
     </div>
 </div>
 

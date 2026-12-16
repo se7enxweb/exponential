@@ -68,12 +68,12 @@
     <input type="hidden" name="Op" value="{$log_op|wash}" />
     <input type="hidden" name="Key" value="{$log_key|wash}" />
     <input type="hidden" name="Days" value="{$log_days|wash}" />
-    <button type="submit" class="a4-btn {if or( $log_op|eq( 'truncate' ), $log_op|eq( 'prune' ), $log_op|eq( 'prune_all' ) )}a4-btn-danger{else}a4-btn-primary{/if}" name="ConfirmButton" value="1">{'Carry out %count steps'|i18n( 'design/admin/setup/logs',, hash( '%count', $log_plan.steps|count ) )|wash}</button>
-    <button type="submit" class="a4-btn" name="CancelButton" value="1">{'Cancel'|i18n( 'design/admin/setup/logs' )}</button>
+    <button type="submit" class="a4-btn {if or( $log_op|eq( 'truncate' ), $log_op|eq( 'prune' ), $log_op|eq( 'prune_all' ) )}a4-btn-danger{else}a4-btn-primary{/if}" name="ConfirmButton" value="1"><span class="a4-icon a4-bi-check-lg" aria-hidden="true"></span>{'Carry out %count steps'|i18n( 'design/admin/setup/logs',, hash( '%count', $log_plan.steps|count ) )|wash}</button>
+    <button type="submit" class="a4-btn" name="CancelButton" value="1"><span class="a4-icon a4-bi-x-lg" aria-hidden="true"></span>{'Cancel'|i18n( 'design/admin/setup/logs' )}</button>
 </form>
 {else}
 <div class="a4-notice is-info" role="status">{'Nothing to do: no file needs this action now.'|i18n( 'design/admin/setup/logs' )}</div>
-<p><a class="a4-btn" href={'setup/logsmanage'|ezurl}>{'Back to the logs'|i18n( 'design/admin/setup/logs' )}</a></p>
+<p><a class="a4-btn" href={'setup/logsmanage'|ezurl}><span class="a4-icon a4-bi-arrow-left" aria-hidden="true"></span>{'Back to the logs'|i18n( 'design/admin/setup/logs' )}</a></p>
 {/if}
 {if $log_plan.unknown|count}
 <p class="a4-meta">{'Not managed here: %keys'|i18n( 'design/admin/setup/logs',, hash( '%keys', $log_plan.unknown|implode( ', ' ) ) )|wash}</p>

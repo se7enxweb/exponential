@@ -57,8 +57,8 @@
         {/if}
     </div>
     <div class="a4-card-foot">
-        <button class="a4-btn" type="submit" name="BrowseLimitationNodeButton" value="1">{'Add nodes'|i18n( $i18n_context )}</button>
-        <button class="a4-btn a4-btn-outline-danger" type="submit" name="DeleteNodeButton" value="1"{if not( $node_list )} disabled="disabled"{/if}>{'Remove selected'|i18n( $i18n_context )}</button>
+        <button class="a4-btn" type="submit" name="BrowseLimitationNodeButton" value="1"><span class="a4-icon a4-bi-folder" aria-hidden="true"></span>{'Add nodes'|i18n( $i18n_context )}</button>
+        <button class="a4-btn a4-btn-outline-danger" type="submit" name="DeleteNodeButton" value="1"{if not( $node_list )} disabled="disabled"{/if}><span class="a4-icon a4-bi-trash" aria-hidden="true"></span>{'Remove selected'|i18n( $i18n_context )}</button>
     </div>
 </section>
 {elseif eq( $limitation.name, 'Subtree' )}
@@ -79,8 +79,8 @@
         {/if}
     </div>
     <div class="a4-card-foot">
-        <button class="a4-btn" type="submit" name="BrowseLimitationSubtreeButton" value="1">{'Add subtrees'|i18n( $i18n_context )}</button>
-        <button class="a4-btn a4-btn-outline-danger" type="submit" name="DeleteSubtreeButton" value="1"{if not( $subtree_list )} disabled="disabled"{/if}>{'Remove selected'|i18n( $i18n_context )}</button>
+        <button class="a4-btn" type="submit" name="BrowseLimitationSubtreeButton" value="1"><span class="a4-icon a4-bi-folder" aria-hidden="true"></span>{'Add subtrees'|i18n( $i18n_context )}</button>
+        <button class="a4-btn a4-btn-outline-danger" type="submit" name="DeleteSubtreeButton" value="1"{if not( $subtree_list )} disabled="disabled"{/if}><span class="a4-icon a4-bi-trash" aria-hidden="true"></span>{'Remove selected'|i18n( $i18n_context )}</button>
     </div>
 </section>
 {/if}

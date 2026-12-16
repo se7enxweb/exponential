@@ -54,7 +54,7 @@
             <form class="a4-help-menu-search" action={'/exphelp/search'|ezurl} method="post" role="search">
                 <label class="a4-sr-only" for="a4-help-menu-q">{'Search the help'|i18n( 'kernel/exphelp' )|wash}</label>
                 <input type="search" id="a4-help-menu-q" class="a4-input" name="q" maxlength="200" autocomplete="off" placeholder="{'Search the help'|i18n( 'kernel/exphelp' )|wash}" />
-                <button type="submit" class="a4-btn">{'Search'|i18n( 'kernel/exphelp' )|wash}</button>
+                <button type="submit" class="a4-btn"><span class="a4-icon a4-bi-search" aria-hidden="true"></span>{'Search'|i18n( 'kernel/exphelp' )|wash}</button>
             </form>
             <a class="a4-help-menu-center" href={'/exphelp/dashboard'|ezurl}>
                 <span class="a4-site-menu-name">{'Open the Help center'|i18n( 'kernel/exphelp' )|wash}</span>

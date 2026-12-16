@@ -95301,6 +95301,26 @@ Sie müssen die Klasse des Knotens mit der Tauschfunktion ändern.</translation>
 <context>
     <name>kernel/usernotification</name>
     <message>
+        <source>New hits for a saved search</source>
+        <translation>Neue Treffer einer gespeicherten Suche</translation>
+    </message>
+    <message>
+        <source>New hits for "%name"</source>
+        <translation>Neue Treffer für „%name“</translation>
+    </message>
+    <message>
+        <source>One new hit was published since the last look.</source>
+        <translation>Seit dem letzten Blick wurde ein neuer Treffer veröffentlicht.</translation>
+    </message>
+    <message>
+        <source>%count new hits were published since the last look.</source>
+        <translation>Seit dem letzten Blick wurden %count neue Treffer veröffentlicht.</translation>
+    </message>
+    <message>
+        <source>New hits for a saved search: %count</source>
+        <translation>Neue Treffer einer gespeicherten Suche: %count</translation>
+    </message>
+    <message>
         <source>Notifications</source>
         <translation>Benachrichtigungen</translation>
     </message>

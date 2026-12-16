@@ -67,8 +67,8 @@
     </div>
     <div class="a4-field">
         <div class="a4-actions">
-            <button class="a4-btn a4-btn-primary" type="submit" name="InfoFilterButton" value="1">{'Update list'|i18n( 'design/admin/infocollector/overview' )}</button>
-            {if $search|ne( '' )}<button class="a4-btn" type="submit" name="InfoClearSearchButton" value="1">{'Clear search'|i18n( 'design/admin/infocollector/overview' )}</button>{/if}
+            <button class="a4-btn a4-btn-primary" type="submit" name="InfoFilterButton" value="1"><span class="a4-icon a4-bi-arrow-clockwise" aria-hidden="true"></span>{'Update list'|i18n( 'design/admin/infocollector/overview' )}</button>
+            {if $search|ne( '' )}<button class="a4-btn" type="submit" name="InfoClearSearchButton" value="1"><span class="a4-icon a4-bi-search" aria-hidden="true"></span>{'Clear search'|i18n( 'design/admin/infocollector/overview' )}</button>{/if}
         </div>
     </div>
 </div>
@@ -125,7 +125,7 @@
         </div>
         <div class="a4-actions">
             <a class="a4-btn a4-btn-small a4-btn-primary" href={concat( '/infocollector/collectionlist/', $item.contentobject_id )|ezurl}>{'Collections'|i18n( 'design/admin/infocollector/overview' )}</a>
-            <a class="a4-btn a4-btn-small" href={concat( '/infocollector/export/', $item.contentobject_id )|ezurl} title="{'Download every collection of this object as a CSV file for a spreadsheet.'|i18n( 'design/admin/infocollector/overview' )}">{'Export CSV'|i18n( 'design/admin/infocollector/overview' )}</a>
+            <a class="a4-btn a4-btn-small" href={concat( '/infocollector/export/', $item.contentobject_id )|ezurl} title="{'Download every collection of this object as a CSV file for a spreadsheet.'|i18n( 'design/admin/infocollector/overview' )}"><span class="a4-icon a4-bi-download" aria-hidden="true"></span>{'Export CSV'|i18n( 'design/admin/infocollector/overview' )}</a>
             <a class="a4-btn a4-btn-small" href={concat( '/content/view/full/', $item.main_node_id )|ezurl} title="{'Object'|i18n( 'design/admin/infocollector/overview' )|wash}">{'Object'|i18n( 'design/admin/infocollector/overview' )}</a>
         </div>
     </div>
@@ -170,9 +170,9 @@
     <p class="a4-meta">{'Removing deletes every collection of the ticked objects; the objects themselves stay. Asks first.'|i18n( 'design/admin/infocollector/overview' )}</p>
     <div class="a4-actions">
     {if $object_array}
-        <button class="a4-btn a4-btn-outline-danger" type="submit" name="RemoveObjectCollectionButton" value="{'Remove selected'|i18n( 'design/admin/infocollector/overview' )}" title="{'Remove all information that was collected by the selected objects.'|i18n( 'design/admin/infocollector/overview' )}">{'Remove selected'|i18n( 'design/admin/infocollector/overview' )}</button>
+        <button class="a4-btn a4-btn-outline-danger" type="submit" name="RemoveObjectCollectionButton" value="{'Remove selected'|i18n( 'design/admin/infocollector/overview' )}" title="{'Remove all information that was collected by the selected objects.'|i18n( 'design/admin/infocollector/overview' )}"><span class="a4-icon a4-bi-trash" aria-hidden="true"></span>{'Remove selected'|i18n( 'design/admin/infocollector/overview' )}</button>
     {else}
-        <button class="a4-btn" type="submit" name="RemoveObjectCollectionButton" value="{'Remove selected'|i18n( 'design/admin/infocollector/overview' )}" disabled="disabled">{'Remove selected'|i18n( 'design/admin/infocollector/overview' )}</button>
+        <button class="a4-btn" type="submit" name="RemoveObjectCollectionButton" value="{'Remove selected'|i18n( 'design/admin/infocollector/overview' )}" disabled="disabled"><span class="a4-icon a4-bi-trash" aria-hidden="true"></span>{'Remove selected'|i18n( 'design/admin/infocollector/overview' )}</button>
     {/if}
     </div>
 </div>

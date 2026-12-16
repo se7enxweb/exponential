@@ -41,14 +41,14 @@
         <div class="a4-notice is-warn" role="status"><p>{'Run now needs a background process: %reason'|i18n( 'design/admin/notification/status',, hash( '%reason', $job_error ) )|wash} {'Use the console: ./console exp:notification:run --apply'|i18n( 'design/admin/notification/status' )}</p></div>
 {/if}
         <div class="a4-actions">
-            <button type="button" class="a4-btn a4-btn-primary" id="nf-run-now"{if $job_available|not} disabled="disabled"{/if}>{'Run now'|i18n( 'design/admin/notification/status' )}</button>
-            <button type="button" class="a4-btn" id="nf-run-dry"{if $job_available|not} disabled="disabled"{/if}>{'Preview (dry run)'|i18n( 'design/admin/notification/status' )}</button>
+            <button type="button" class="a4-btn a4-btn-primary" id="nf-run-now"{if $job_available|not} disabled="disabled"{/if}><span class="a4-icon a4-bi-play-fill" aria-hidden="true"></span>{'Run now'|i18n( 'design/admin/notification/status' )}</button>
+            <button type="button" class="a4-btn" id="nf-run-dry"{if $job_available|not} disabled="disabled"{/if}><span class="a4-icon a4-bi-eye" aria-hidden="true"></span>{'Preview (dry run)'|i18n( 'design/admin/notification/status' )}</button>
         </div>
         <p class="a4-help" id="nf-run-state" role="status" aria-live="polite"></p>
         <pre class="a4-pre" id="nf-console" hidden="hidden" data-job-url={'notification/job'|ezurl} data-text-starting="{'Starting in the background...'|i18n( 'design/admin/notification/status' )|wash}" data-text-finished="{'Finished. Reload the page to see the new numbers.'|i18n( 'design/admin/notification/status' )|wash}" data-text-failed="{'The run failed or stopped. See the lines above.'|i18n( 'design/admin/notification/status' )|wash}" data-text-confirm="{'Run the notifications now? Messages that are due are sent.'|i18n( 'design/admin/notification/status' )|wash}"></pre>
         <form method="post" action={'notification/runfilter'|ezurl} class="a4-help">
             {'Without JavaScript:'|i18n( 'design/admin/notification/status' )}
-            <input class="a4-btn" type="submit" name="RunFilterButton" value="{'Run notification filter'|i18n( 'design/admin/notification/runfilter' )}" />
+            <button class="a4-btn" type="submit" name="RunFilterButton" value="{'Run notification filter'|i18n( 'design/admin/notification/runfilter' )}"><span class="a4-icon a4-bi-play-fill" aria-hidden="true"></span>{'Run notification filter'|i18n( 'design/admin/notification/runfilter' )}</button>
         </form>
     </section>
 
@@ -88,7 +88,7 @@
 {/if}
             <form method="post" action={'notification/status'|ezurl}>
                 <div class="a4-actions">
-                    <input class="a4-btn" type="submit" name="CleanupHandled" value="{'Remove handled events with nothing left to send'|i18n( 'design/admin/notification/status' )}"{if $status.handled_orphans|eq( 0 )} disabled="disabled"{/if} />
+                    <button class="a4-btn" type="submit" name="CleanupHandled" value="{'Remove handled events with nothing left to send'|i18n( 'design/admin/notification/status' )}"{if $status.handled_orphans|eq( 0 )} disabled="disabled"{/if}><span class="a4-icon a4-bi-trash" aria-hidden="true"></span>{'Remove handled events with nothing left to send'|i18n( 'design/admin/notification/status' )}</button>
                 </div>
             </form>
             <form method="post" action={'notification/status'|ezurl} data-a4-confirm="{'Remove all events older than the chosen age, with their waiting messages? This cannot be undone.'|i18n( 'design/admin/notification/status' )|wash}">
@@ -100,7 +100,7 @@
                         <option value="180d">{'180 days'|i18n( 'design/admin/notification/status' )}</option>
                         <option value="365d">{'1 year'|i18n( 'design/admin/notification/status' )}</option>
                     </select>
-                    <input class="a4-btn a4-btn-outline-danger" type="submit" name="CleanupOld" value="{'Remove'|i18n( 'design/admin/notification/status' )}" />
+                    <button class="a4-btn a4-btn-outline-danger" type="submit" name="CleanupOld" value="{'Remove'|i18n( 'design/admin/notification/status' )}"><span class="a4-icon a4-bi-trash" aria-hidden="true"></span>{'Remove'|i18n( 'design/admin/notification/status' )}</button>
                 </div>
             </form>
         </section>
@@ -122,7 +122,7 @@
 {/if}
 {if $missing_rules|gt( 0 )}
             <form method="post" action={'notification/status'|ezurl}>
-                <div class="a4-actions"><input class="a4-btn a4-btn-outline-danger" type="submit" name="RemoveMissingRules" value="{'Remove %count subscriptions whose content is gone'|i18n( 'design/admin/notification/status',, hash( '%count', $missing_rules ) )}" /></div>
+                <div class="a4-actions"><button class="a4-btn a4-btn-outline-danger" type="submit" name="RemoveMissingRules" value="{'Remove %count subscriptions whose content is gone'|i18n( 'design/admin/notification/status',, hash( '%count', $missing_rules ) )}"><span class="a4-icon a4-bi-trash" aria-hidden="true"></span>{'Remove %count subscriptions whose content is gone'|i18n( 'design/admin/notification/status',, hash( '%count', $missing_rules ) )}</button></div>
             </form>
 {/if}
         </section>

@@ -31,7 +31,7 @@
                 <span class="a4-icon a4-bi-search" aria-hidden="true"></span>
                 <label class="a4-sr-only" for="help-landing-q">{'Search the help for %audience'|i18n( $help_ctx,, hash( '%audience', $help_l.name ) )|wash}</label>
                 <input type="search" id="help-landing-q" name="q" value="" placeholder="{'Search the help for %audience'|i18n( $help_ctx,, hash( '%audience', $help_l.name ) )|wash}" autocomplete="off" spellcheck="false" />
-                <button type="submit" class="a4-btn a4-btn-primary">{'Search'|i18n( $help_ctx )}</button>
+                <button type="submit" class="a4-btn a4-btn-primary"><span class="a4-icon a4-bi-search" aria-hidden="true"></span>{'Search'|i18n( $help_ctx )}</button>
             </div>
         </form>
         <div class="a4-help-landing-actions">

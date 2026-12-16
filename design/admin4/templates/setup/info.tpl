@@ -52,14 +52,14 @@
 </div>
 
 <div class="a4-toolbar">
-    <button type="button" class="a4-btn a4-btn-primary" id="exp-sysinfo-copy" hidden data-done="{'The report was copied to the clipboard.'|i18n( 'design/admin/setup/info' )|wash}" data-manual="{'Select the text of the report below and copy it.'|i18n( 'design/admin/setup/info' )|wash}">{'Copy report as text'|i18n( 'design/admin/setup/info' )}</button>
-    <a class="a4-btn" href={'/setup/info/report'|ezurl}>{'Download report (.txt)'|i18n( 'design/admin/setup/info' )}</a>
-    <a class="a4-btn" href={'/setup/info/json'|ezurl}>{'Download as JSON'|i18n( 'design/admin/setup/info' )}</a>
+    <button type="button" class="a4-btn a4-btn-primary" id="exp-sysinfo-copy" hidden data-done="{'The report was copied to the clipboard.'|i18n( 'design/admin/setup/info' )|wash}" data-manual="{'Select the text of the report below and copy it.'|i18n( 'design/admin/setup/info' )|wash}"><span class="a4-icon a4-bi-files" aria-hidden="true"></span>{'Copy report as text'|i18n( 'design/admin/setup/info' )}</button>
+    <a class="a4-btn" href={'/setup/info/report'|ezurl}><span class="a4-icon a4-bi-download" aria-hidden="true"></span>{'Download report (.txt)'|i18n( 'design/admin/setup/info' )}</a>
+    <a class="a4-btn" href={'/setup/info/json'|ezurl}><span class="a4-icon a4-bi-download" aria-hidden="true"></span>{'Download as JSON'|i18n( 'design/admin/setup/info' )}</a>
     {if $si.sizes}
         <a class="a4-btn" href={'/setup/info'|ezurl}>{'Without sizes (faster)'|i18n( 'design/admin/setup/info' )}</a>
-        <form method="post" action={'/setup/info/sizes'|ezurl} class="a4-actions"><button type="submit" class="a4-btn" name="RefreshSizesButton" value="1">{'Measure again'|i18n( 'design/admin/setup/info' )}</button></form>
+        <form method="post" action={'/setup/info/sizes'|ezurl} class="a4-actions"><button type="submit" class="a4-btn" name="RefreshSizesButton" value="1"><span class="a4-icon a4-bi-arrow-clockwise" aria-hidden="true"></span>{'Measure again'|i18n( 'design/admin/setup/info' )}</button></form>
     {else}
-        <a class="a4-btn" href={'/setup/info/sizes'|ezurl}>{'Measure sizes'|i18n( 'design/admin/setup/info' )}</a>
+        <a class="a4-btn" href={'/setup/info/sizes'|ezurl}><span class="a4-icon a4-bi-arrow-clockwise" aria-hidden="true"></span>{'Measure sizes'|i18n( 'design/admin/setup/info' )}</a>
     {/if}
     <span class="a4-meta a4-ok-text" id="exp-sysinfo-copy-status" role="status" aria-live="polite"></span>
     <p class="a4-meta">{'Generated %time.'|i18n( 'design/admin/setup/info',, hash( '%time', $si.generated|wash ) )}
@@ -308,8 +308,8 @@
                 </dl>
                 {if $sa.readable|not}<p class="a4-help">{'The settings of this siteaccess could not be read.'|i18n( 'design/admin/setup/info' )}</p>{/if}
                 <p class="a4-actions">
-                    {if $sa.url}<a class="a4-btn a4-btn-small" href="{$sa.url|wash}" aria-label="{'Open %siteaccess'|i18n( 'design/admin/setup/info',, hash( '%siteaccess', $sa.name ) )|wash}">{'Open'|i18n( 'design/admin/setup/info' )}</a>{/if}
-                    {if $sa.settings_path}<a class="a4-btn a4-btn-small" href={concat( '/', $sa.settings_path )|ezurl} aria-label="{'Settings of %siteaccess'|i18n( 'design/admin/setup/info',, hash( '%siteaccess', $sa.name ) )|wash}" title="{'Settings of %siteaccess'|i18n( 'design/admin/setup/info',, hash( '%siteaccess', $sa.name ) )|wash}">{'site.ini settings'|i18n( 'design/admin/setup/info' )}</a>{/if}
+                    {if $sa.url}<a class="a4-btn a4-btn-small" href="{$sa.url|wash}" aria-label="{'Open %siteaccess'|i18n( 'design/admin/setup/info',, hash( '%siteaccess', $sa.name ) )|wash}"><span class="a4-icon a4-bi-box-arrow-in-right" aria-hidden="true"></span>{'Open'|i18n( 'design/admin/setup/info' )}</a>{/if}
+                    {if $sa.settings_path}<a class="a4-btn a4-btn-small" href={concat( '/', $sa.settings_path )|ezurl} aria-label="{'Settings of %siteaccess'|i18n( 'design/admin/setup/info',, hash( '%siteaccess', $sa.name ) )|wash}" title="{'Settings of %siteaccess'|i18n( 'design/admin/setup/info',, hash( '%siteaccess', $sa.name ) )|wash}"><span class="a4-icon a4-bi-gear" aria-hidden="true"></span>{'site.ini settings'|i18n( 'design/admin/setup/info' )}</a>{/if}
                 </p>
                 {if $sa.url}<p class="a4-help a4-setup-sa-url"><code>{$sa.url|wash}</code></p>{/if}
             </li>
@@ -526,9 +526,9 @@
             <ul class="a4-setup-inline">{foreach $http_cache.settings as $name => $value}<li><code>{$name|wash}</code> {$value|wash}</li>{/foreach}<li><code>{$http_cache.dir|wash}</code></li></ul>
             {if $can_flush_caches}
             <form method="post" action={'/setup/info'|ezurl} class="a4-actions">
-                <button type="submit" class="a4-btn a4-btn-small" name="HttpCacheAction" value="purge" data-a4-confirm="{'Purge every cached page?'|i18n( 'design/admin/setup/info' )|wash}">{'Purge all pages'|i18n( 'design/admin/setup/info' )}</button>
-                <button type="submit" class="a4-btn a4-btn-small" name="HttpCacheAction" value="gc">{'Remove dead entries'|i18n( 'design/admin/setup/info' )}</button>
-                {if $http_cache.stats}<button type="submit" class="a4-btn a4-btn-small" name="HttpCacheAction" value="reset">{'Reset counters'|i18n( 'design/admin/setup/info' )}</button>{/if}
+                <button type="submit" class="a4-btn a4-btn-small" name="HttpCacheAction" value="purge" data-a4-confirm="{'Purge every cached page?'|i18n( 'design/admin/setup/info' )|wash}"><span class="a4-icon a4-bi-eraser" aria-hidden="true"></span>{'Purge all pages'|i18n( 'design/admin/setup/info' )}</button>
+                <button type="submit" class="a4-btn a4-btn-small" name="HttpCacheAction" value="gc"><span class="a4-icon a4-bi-trash" aria-hidden="true"></span>{'Remove dead entries'|i18n( 'design/admin/setup/info' )}</button>
+                {if $http_cache.stats}<button type="submit" class="a4-btn a4-btn-small" name="HttpCacheAction" value="reset"><span class="a4-icon a4-bi-arrow-counterclockwise" aria-hidden="true"></span>{'Reset counters'|i18n( 'design/admin/setup/info' )}</button>{/if}
             </form>
             {/if}
         {/if}
@@ -585,8 +585,8 @@
             {/if}
             {if $can_flush_caches}
             <form method="post" action={'/setup/info'|ezurl} class="a4-actions">
-                <button type="submit" class="a4-btn a4-btn-small" name="QueryCacheAction" value="clear">{'Clear the query cache'|i18n( 'design/admin/setup/info' )}</button>
-                {if $query_cache.counters}<button type="submit" class="a4-btn a4-btn-small" name="QueryCacheAction" value="reset">{'Reset the counters'|i18n( 'design/admin/setup/info' )}</button>{/if}
+                <button type="submit" class="a4-btn a4-btn-small" name="QueryCacheAction" value="clear"><span class="a4-icon a4-bi-eraser" aria-hidden="true"></span>{'Clear the query cache'|i18n( 'design/admin/setup/info' )}</button>
+                {if $query_cache.counters}<button type="submit" class="a4-btn a4-btn-small" name="QueryCacheAction" value="reset"><span class="a4-icon a4-bi-arrow-counterclockwise" aria-hidden="true"></span>{'Reset the counters'|i18n( 'design/admin/setup/info' )}</button>{/if}
             </form>
             {/if}
         </div>
@@ -635,9 +635,9 @@
             {if $can_flush_caches}
             <form method="post" action={'/setup/info'|ezurl} class="a4-actions">
                 {if $sql_profile.on}
-                    <button type="submit" class="a4-btn a4-btn-small" name="SQLProfileAction" value="off">{'Switch the SQL profile off'|i18n( 'design/admin/setup/info' )}</button>
+                    <button type="submit" class="a4-btn a4-btn-small" name="SQLProfileAction" value="off"><span class="a4-icon a4-bi-toggle-off" aria-hidden="true"></span>{'Switch the SQL profile off'|i18n( 'design/admin/setup/info' )}</button>
                 {else}
-                    <button type="submit" class="a4-btn a4-btn-small" name="SQLProfileAction" value="on">{'Switch the SQL profile on'|i18n( 'design/admin/setup/info' )}</button>
+                    <button type="submit" class="a4-btn a4-btn-small" name="SQLProfileAction" value="on"><span class="a4-icon a4-bi-toggle-on" aria-hidden="true"></span>{'Switch the SQL profile on'|i18n( 'design/admin/setup/info' )}</button>
                 {/if}
             </form>
             {/if}

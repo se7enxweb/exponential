@@ -38,12 +38,12 @@
     <div>
         <strong>{'Full access to the function'|i18n( 'design/admin/role/createpolicystep2' )}</strong>
         <p>{'Everywhere, without limitations. The policy is added at once.'|i18n( 'design/admin/role/createpolicystep2' )}</p>
-        <button class="a4-btn a4-btn-primary" type="submit" name="AddFunction" value="1">{'Grant full access'|i18n( 'design/admin/role/createpolicystep2' )}</button>
+        <button class="a4-btn a4-btn-primary" type="submit" name="AddFunction" value="1"><span class="a4-icon a4-bi-shield-check" aria-hidden="true"></span>{'Grant full access'|i18n( 'design/admin/role/createpolicystep2' )}</button>
     </div>
     <div>
         <strong>{'Limited access'|i18n( 'design/admin/role/createpolicystep2' )}</strong>
         <p>{'Only in some sections, classes, subtrees, languages or siteaccesses, as the function supports. If it supports none, the policy gives full access to it.'|i18n( 'design/admin/role/createpolicystep2' )}</p>
-        <button class="a4-btn" type="submit" name="Limitation" value="1">{'Grant limited access'|i18n( 'design/admin/role/createpolicystep2' )}</button>
+        <button class="a4-btn" type="submit" name="Limitation" value="1"><span class="a4-icon a4-bi-shield-check" aria-hidden="true"></span>{'Grant limited access'|i18n( 'design/admin/role/createpolicystep2' )}</button>
     </div>
 </div>
 </div>
@@ -59,8 +59,8 @@
 
 <div class="a4-toolbar is-bottom">
     <div class="a4-actions">
-        <button class="a4-btn" type="submit" name="Step1" value="1">{'Go back to step one'|i18n( 'design/admin/role/createpolicystep2' )}</button>
-        <button class="a4-btn" type="submit" name="CancelPolicyButton" value="1">{'Cancel'|i18n( 'design/admin/role/createpolicystep2' )}</button>
+        <button class="a4-btn" type="submit" name="Step1" value="1"><span class="a4-icon a4-bi-arrow-left" aria-hidden="true"></span>{'Go back to step one'|i18n( 'design/admin/role/createpolicystep2' )}</button>
+        <button class="a4-btn" type="submit" name="CancelPolicyButton" value="1"><span class="a4-icon a4-bi-x-lg" aria-hidden="true"></span>{'Cancel'|i18n( 'design/admin/role/createpolicystep2' )}</button>
     </div>
     <p class="a4-meta">{'Cancel goes back to the role editor; nothing has been added.'|i18n( 'design/admin/role/createpolicystep1' )}</p>
 </div>

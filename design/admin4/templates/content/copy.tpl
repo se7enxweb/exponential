@@ -26,8 +26,8 @@
 
 <div class="a4-toolbar is-bottom">
     <div class="a4-actions">
-        <button class="a4-btn a4-btn-primary" type="submit" name="CopyButton" value="1">{'Copy'|i18n( 'design/standard/content/copy' )}</button>
-        <button class="a4-btn" type="submit" name="CancelButton" value="1">{'Cancel'|i18n( 'design/standard/content/copy' )}</button>
+        <button class="a4-btn a4-btn-primary" type="submit" name="CopyButton" value="1"><span class="a4-icon a4-bi-files" aria-hidden="true"></span>{'Copy'|i18n( 'design/standard/content/copy' )}</button>
+        <button class="a4-btn" type="submit" name="CancelButton" value="1"><span class="a4-icon a4-bi-x-lg" aria-hidden="true"></span>{'Cancel'|i18n( 'design/standard/content/copy' )}</button>
     </div>
 </div>
 

@@ -14,24 +14,24 @@
 
         {* Short description. *}
         <div class="attribute-short">
-           {attribute_view_gui attribute=$node.data_map.short_description}
+           {attribute_view_gui attribute=$node.data_map.short_description}{include uri='design:parts/admin_preview_marks.tpl' attribute=$node.data_map.short_description node=$node}
         </div>
 
         {* Description. *}
         <div class="attribute-long">
-           {attribute_view_gui attribute=$node.data_map.description}
+           {attribute_view_gui attribute=$node.data_map.description}{include uri='design:parts/admin_preview_marks.tpl' attribute=$node.data_map.description node=$node}
         </div>
 
         {* Price. *}
         <div class="attribute-price">
-          <p>{attribute_view_gui attribute=$node.data_map.price}</p>
+          <p>{attribute_view_gui attribute=$node.data_map.price}</p>{include uri='design:parts/admin_preview_marks.tpl' attribute=$node.data_map.price node=$node}
         </div>
 
         {* Category. *}
         {def $product_category_attribute=ezini( 'VATSettings', 'ProductCategoryAttribute', 'shop.ini' )}
         {if and( $product_category_attribute, is_set( $node.data_map.$product_category_attribute ) )}
         <div class="attribute-long">
-          <p>Category:&nbsp;{attribute_view_gui attribute=$node.data_map.$product_category_attribute}</p>
+          <p>Category:&nbsp;{attribute_view_gui attribute=$node.data_map.$product_category_attribute}</p>{include uri='design:parts/admin_preview_marks.tpl' attribute=$node.data_map.$product_category_attribute node=$node}
         </div>
         {/if}
         {undef $product_category_attribute}

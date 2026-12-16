@@ -80,22 +80,22 @@
                 <span class="a4-meta">{$source.path|wash}</span>
                 <span class="a4-meta">{'%class, section %section, node %id, %children direct children'|i18n( 'design/admin/pdf/edit',, hash( '%class', $source.class_name, '%section', cond( $source.section|ne( '' ), $source.section, '?' ), '%id', $source.node_id, '%children', $source.children ) )|wash}</span>
             </div>
-            <input class="a4-btn" type="submit" name="ExportPDFBrowse" value="{'Browse'|i18n( 'design/admin/pdf/edit' )}" title="{'Choose another source node. What is typed in the form is kept.'|i18n( 'design/admin/pdf/edit' )}" />
+            <button class="a4-btn" type="submit" name="ExportPDFBrowse" value="{'Browse'|i18n( 'design/admin/pdf/edit' )}" title="{'Choose another source node. What is typed in the form is kept.'|i18n( 'design/admin/pdf/edit' )}"><span class="a4-icon a4-bi-folder" aria-hidden="true"></span>{'Browse'|i18n( 'design/admin/pdf/edit' )}</button>
         </div>
         {elseif and( $source, $source.exists|not )}
         <div class="a4-pdf-source is-bad" aria-labelledby="pdf-source-label">
             <div class="a4-pdf-source-text"><strong>{'Node %id no longer exists.'|i18n( 'design/admin/pdf/edit',, hash( '%id', $source.node_id ) )}</strong> {'Choose another source node.'|i18n( 'design/admin/pdf/edit' )}</div>
-            <input class="a4-btn" type="submit" name="ExportPDFBrowse" value="{'Browse'|i18n( 'design/admin/pdf/edit' )}" />
+            <button class="a4-btn" type="submit" name="ExportPDFBrowse" value="{'Browse'|i18n( 'design/admin/pdf/edit' )}"><span class="a4-icon a4-bi-folder" aria-hidden="true"></span>{'Browse'|i18n( 'design/admin/pdf/edit' )}</button>
         </div>
         {elseif and( is_set( $pdf_source )|not, $pdf_export.source_node )}
         <div class="a4-pdf-source" aria-labelledby="pdf-source-label">
             <div class="a4-pdf-source-text"><strong>{$pdf_export.source_node.name|wash}</strong> <span class="a4-meta">{$pdf_export.source_node.class_name|wash}</span></div>
-            <input class="a4-btn" type="submit" name="ExportPDFBrowse" value="{'Browse'|i18n( 'design/admin/pdf/edit' )}" />
+            <button class="a4-btn" type="submit" name="ExportPDFBrowse" value="{'Browse'|i18n( 'design/admin/pdf/edit' )}"><span class="a4-icon a4-bi-folder" aria-hidden="true"></span>{'Browse'|i18n( 'design/admin/pdf/edit' )}</button>
         </div>
         {else}
         <div class="a4-pdf-source" aria-labelledby="pdf-source-label">
             <div class="a4-pdf-source-text">{'There is no source node.'|i18n( 'design/admin/pdf/edit' )} {'Choose the node the PDF starts from.'|i18n( 'design/admin/pdf/edit' )}</div>
-            <input class="a4-btn a4-btn-primary" type="submit" name="ExportPDFBrowse" value="{'Browse'|i18n( 'design/admin/pdf/edit' )}" />
+            <button class="a4-btn a4-btn-primary" type="submit" name="ExportPDFBrowse" value="{'Browse'|i18n( 'design/admin/pdf/edit' )}"><span class="a4-icon a4-bi-folder" aria-hidden="true"></span>{'Browse'|i18n( 'design/admin/pdf/edit' )}</button>
         </div>
         {/if}
         {if is_set( $errors.SourceNode )}<span class="a4-field-error" id="pdfSource-error">{$errors.SourceNode.message|wash}</span>{/if}
@@ -192,8 +192,8 @@
 
 <div class="a4-toolbar is-bottom">
     <div class="a4-actions">
-        <button type="submit" class="a4-btn a4-btn-primary" name="ExportPDFButton" value="{'OK'|i18n( 'design/admin/pdf/edit' )}">{'OK'|i18n( 'design/admin/pdf/edit' )}</button>
-        <button type="submit" class="a4-btn" name="DiscardButton" value="{'Cancel'|i18n( 'design/admin/pdf/edit' )}" formnovalidate="formnovalidate">{'Cancel'|i18n( 'design/admin/pdf/edit' )}</button>
+        <button type="submit" class="a4-btn a4-btn-primary" name="ExportPDFButton" value="{'OK'|i18n( 'design/admin/pdf/edit' )}"><span class="a4-icon a4-bi-download" aria-hidden="true"></span>{'OK'|i18n( 'design/admin/pdf/edit' )}</button>
+        <button type="submit" class="a4-btn" name="DiscardButton" value="{'Cancel'|i18n( 'design/admin/pdf/edit' )}" formnovalidate="formnovalidate"><span class="a4-icon a4-bi-x-lg" aria-hidden="true"></span>{'Cancel'|i18n( 'design/admin/pdf/edit' )}</button>
     </div>
     <p class="a4-meta">{'OK stores the export and, when it is generated once, writes its file; that can take a while for a large tree. Cancel throws away the changes made here.'|i18n( 'design/admin/pdf/edit' )}</p>
 </div>

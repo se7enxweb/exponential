@@ -68,10 +68,10 @@
 <div class="a4-toolbar is-bottom">
     <div class="a4-actions">
     {if $allowed_sections_count}
-        <button type="submit" class="a4-btn a4-btn-danger" name="ConfirmRemoveSectionButton" value="1">{'Remove these sections'|i18n( 'design/admin/section/confirmremove' )}</button>
-        <button type="submit" class="a4-btn" name="CancelButton" value="1">{'Cancel'|i18n( 'design/admin/section/confirmremove' )}</button>
+        <button type="submit" class="a4-btn a4-btn-danger" name="ConfirmRemoveSectionButton" value="1"><span class="a4-icon a4-bi-check-lg" aria-hidden="true"></span>{'Remove these sections'|i18n( 'design/admin/section/confirmremove' )}</button>
+        <button type="submit" class="a4-btn" name="CancelButton" value="1"><span class="a4-icon a4-bi-x-lg" aria-hidden="true"></span>{'Cancel'|i18n( 'design/admin/section/confirmremove' )}</button>
     {else}
-        <button type="submit" class="a4-btn a4-btn-primary" name="BackButton" value="1">{'Back to the sections'|i18n( 'design/admin/section/confirmremove' )}</button>
+        <button type="submit" class="a4-btn a4-btn-primary" name="BackButton" value="1"><span class="a4-icon a4-bi-arrow-left" aria-hidden="true"></span>{'Back to the sections'|i18n( 'design/admin/section/confirmremove' )}</button>
     {/if}
     </div>
     {if $allowed_sections_count}<p class="a4-meta">{'Cancel keeps every section.'|i18n( 'design/admin/section/confirmremove' )}</p>{/if}

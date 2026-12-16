@@ -144,7 +144,7 @@
 </div>
 
 <div class="a4-actions">
-    <button type="submit" class="a4-btn a4-btn-small" name="ConnectButton" value="1">{'Connect and list tables'|i18n( 'design/admin/setup/rad/moduleextension' )}</button>
+    <button type="submit" class="a4-btn a4-btn-small" name="ConnectButton" value="1"><span class="a4-icon a4-bi-clipboard-check" aria-hidden="true"></span>{'Connect and list tables'|i18n( 'design/admin/setup/rad/moduleextension' )}</button>
     <span class="a4-meta">{'%count tables visible'|i18n( 'design/admin/setup/rad/moduleextension',, hash( '%count', $wizard_table_count ) )}</span>
 </div>
 </div>
@@ -155,8 +155,8 @@
 
 <div class="a4-actions">
     <input aria-labelledby="a4f-h-mewFilter" aria-describedby="a4f-m-mewFilter" type="text" id="mewFilter" class="a4-input is-auto" placeholder="{'Filter'|i18n( 'design/admin/setup/rad/moduleextension' )}" />
-    <button type="button" class="a4-btn a4-btn-small" id="mewNone" data-a4-check-all="input[type=checkbox][name='Tables[]']" data-a4-check-value="0">{'Tick none'|i18n( 'design/admin/setup/rad/moduleextension' )}</button>
-    <button type="submit" class="a4-btn a4-btn-small" name="PreviewButton" value="1">{'Refresh preview'|i18n( 'design/admin/setup/rad/moduleextension' )}</button>
+    <button type="button" class="a4-btn a4-btn-small" id="mewNone" data-a4-check-all="input[type=checkbox][name='Tables[]']" data-a4-check-value="0"><span class="a4-icon a4-bi-square" aria-hidden="true"></span>{'Tick none'|i18n( 'design/admin/setup/rad/moduleextension' )}</button>
+    <button type="submit" class="a4-btn a4-btn-small" name="PreviewButton" value="1"><span class="a4-icon a4-bi-eye" aria-hidden="true"></span>{'Refresh preview'|i18n( 'design/admin/setup/rad/moduleextension' )}</button>
 </div>
 
 {if $wizard_tables|count|gt( 0 )}
@@ -310,8 +310,8 @@
 </div>
 
 <div class="a4-actions">
-    <button type="button" class="a4-btn a4-btn-small" id="mewOpenAll" data-a4-wz-fold="open">{'Open all'|i18n( 'design/admin/setup/rad/moduleextension' )}</button>
-    <button type="button" class="a4-btn a4-btn-small" id="mewCloseAll" data-a4-wz-fold="close">{'Close all'|i18n( 'design/admin/setup/rad/moduleextension' )}</button>
+    <button type="button" class="a4-btn a4-btn-small" id="mewOpenAll" data-a4-wz-fold="open"><span class="a4-icon a4-bi-arrows-expand-vertical" aria-hidden="true"></span>{'Open all'|i18n( 'design/admin/setup/rad/moduleextension' )}</button>
+    <button type="button" class="a4-btn a4-btn-small" id="mewCloseAll" data-a4-wz-fold="close"><span class="a4-icon a4-bi-arrows-collapse-vertical" aria-hidden="true"></span>{'Close all'|i18n( 'design/admin/setup/rad/moduleextension' )}</button>
 </div>
 
 {foreach $wizard_files as $mew_file}

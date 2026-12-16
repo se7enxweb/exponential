@@ -33,8 +33,8 @@
     <p class="a4-meta">{'Counted %time'|i18n( 'design/admin/class/datatype',, hash( '%time', $datatype_counted|l10n( shortdatetime ) ) )|wash}</p>
     <div class="a4-actions">
         <a class="a4-btn" href={'class/datatype/list'|ezurl}>{'All datatypes'|i18n( 'design/admin/class/datatype' )}</a>
-        {if $datatype_help_page}<a class="a4-btn" href={concat( 'exphelp/viewer/', $datatype_help_page )|ezurl}>{'Help page'|i18n( 'design/admin/class/datatype' )}</a>{/if}
-        <a class="a4-btn" href={concat( 'class/datatype/view/', $dt.string, '/(refresh)/1' )|ezurl}>{'Count again'|i18n( 'design/admin/class/datatype' )}</a>
+        {if $datatype_help_page}<a class="a4-btn" href={concat( 'exphelp/viewer/', $datatype_help_page )|ezurl}><span class="a4-icon a4-bi-question-circle" aria-hidden="true"></span>{'Help page'|i18n( 'design/admin/class/datatype' )}</a>{/if}
+        <a class="a4-btn" href={concat( 'class/datatype/view/', $dt.string, '/(refresh)/1' )|ezurl}><span class="a4-icon a4-bi-arrow-repeat" aria-hidden="true"></span>{'Count again'|i18n( 'design/admin/class/datatype' )}</a>
     </div>
 </div>
 
@@ -185,7 +185,7 @@
     </div>
     <div class="a4-field">
         <div class="a4-actions">
-            <button type="submit" class="a4-btn a4-btn-primary" name="DataTypeNodeFilterButton" value="1">{'Show'|i18n( 'design/admin/class/datatype' )}</button>
+            <button type="submit" class="a4-btn a4-btn-primary" name="DataTypeNodeFilterButton" value="1"><span class="a4-icon a4-bi-box-arrow-in-right" aria-hidden="true"></span>{'Show'|i18n( 'design/admin/class/datatype' )}</button>
         </div>
     </div>
 </form>
