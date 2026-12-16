@@ -33,6 +33,12 @@ Valkey cluster with TLS (docker compose file in CWT `tests/`).
 
 - [ ] 4.1 Test installation with the S3 backend (MinIO) as storage handler and the Valkey cache handler: publish, clear caches, image upload, two PHP-FPM containers in front of one Valkey; verify every scenario of `cache-store-valkey` once end to end and record timings with and without Valkey.
 
+## 5. Owner decisions 2026-12-15
+
+- [ ] 5.1 `PasswordSecret` through the kernel secret store next to `PasswordEnvVar`; verify no password value in any log line.
+- [ ] 5.2 Releases of `sevenx_valkey` and `sevenx_valkey_cache` with the last position raised, `ezinfo.php` and `extension.xml` in step.
+- [ ] 5.3 Throwaway copy of a real installation with every cache in Valkey (podman on the build host), together with the S3 backend on MinIO.
+
 ## Workflow follow-up
 
 - PRs to `se7enxweb/sevenx_valkey`, `se7enxweb/sevenx_valkey_cache` and `se7enxweb/exponential`, each naming #16915.

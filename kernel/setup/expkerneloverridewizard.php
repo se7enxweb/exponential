@@ -20,6 +20,12 @@
  */
 
 
+// #16915: on a read-only code directory this view writes nothing and says so
+if ( $readOnlyResult = expWritableDir::guardView( 'setup/expkerneloverridewizard' ) )
+{
+    return $readOnlyResult;
+}
+
 if ( !class_exists( 'expKernelOverrideWizard', false ) ) {
 class expKernelOverrideWizard extends expExtensionWizard
 {

@@ -1,12 +1,12 @@
 # Tasks
 
 Abbreviations (`$WT_ROOT` = the local worktree root on the external disk): **WT** = worktree `$WT_ROOT/exponential-readonly`. **ROSMOKE** = the image
-from `docker/` with the code mounted read-only (`-v $WT:/var/www/html:ro`), `EXP_WRITABLE_ROOT=/tmp/exp`, a throwaway
+from `docker/` with the code mounted read-only (`-v $WT:/var/www/html:ro`), `EXP_WRITABLE_DIR=/tmp/exp`, a throwaway
 database, after `exp:build`.
 
 ## 1. Writable root
 
-- [ ] 1.1 Tests first for path resolution, then `WritableRoot` / `EXP_WRITABLE_ROOT` in `eZSys` and every derived directory (D1); verify unit tests for cache, log, storage copies, expiry, INI cache, template compilation and mutex paths (Scenario: Writable root missing; Scenario: Existing installation).
+- [ ] 1.1 Tests first for path resolution, then `WritableDir` / `EXP_WRITABLE_DIR` in `eZSys` and every derived directory (D1); verify unit tests for cache, log, storage copies, expiry, INI cache, template compilation and mutex paths (Scenario: Writable root missing; Scenario: Existing installation).
 - [ ] 1.2 `exp:readonly:check` sharing the path list with 1.1 (D6); verify it reports an absolute `LogDir` outside the root (Scenario: Log directory outside).
 
 ## 2. Seeds and build
@@ -29,6 +29,13 @@ database, after `exp:build`.
 
 - [ ] 5.1 ROSMOKE: front page, content page, admin login, image upload; assert the code directory is unchanged and no template or INI file was compiled on the first request (Scenario: Read-only container; Scenario: Cold start).
 - [ ] 5.2 Feature page `doc/eng-us/features/6.0/readonly-runtime.md` and comments in `site.ini`; AGENTS.md kernel-table rows; verify the commands on the page run as written and `openspec/bin/ref --check` reports 0 errors.
+
+## 6. Owner decisions 2026-12-15
+
+- [ ] 6.1 `WritableDir` / `EXP_WRITABLE_DIR` (the new name); verify `VarDir` URLs and storage keys are unchanged with it set.
+- [ ] 6.2 `exp:build` translations step and `--image-aliases`; verify on the demo installation.
+- [ ] 6.3 stderr JSON for every eZLog file, access and audit log; verify one line per entry with the log name.
+- [ ] 6.4 Throwaway copy of a real installation with the code tree read-only, S3 on MinIO and caches in Valkey.
 
 ## Workflow follow-up
 

@@ -58,6 +58,7 @@ cleaned up. New keys:
 | `TLSCAFile` | empty | own CA file |
 | `Username` | empty | ACL user |
 | `PasswordEnvVar` | empty | name of the environment variable holding the password |
+| `PasswordSecret` | empty | name of a secret in the kernel secret store (`env:<VAR>` or stored); used when `PasswordEnvVar` is empty |
 | `ConnectTimeout`, `ReadTimeout` | `1.0`, `1.0` | seconds |
 
 `Database` is ignored in cluster mode (only database 0 exists); the factory logs that once. Existing keys keep
