@@ -95524,7 +95524,7 @@ Sie müssen die Klasse des Knotens mit der Tauschfunktion ändern.</translation>
     </message>
     <message>
         <source>Detail</source>
-        <translation>Detail</translation>
+        <translation>Einzelheiten</translation>
     </message>
     <message>
         <source>pass</source>

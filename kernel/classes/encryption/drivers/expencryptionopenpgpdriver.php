@@ -248,8 +248,8 @@ class expEncryptionOpenPGPDriver implements expEncryptionDriver
         $home = $this->home !== null ? $this->home : expEncryptionKeyStore::keyringDirectory() . '/gnupg';
         if ( !is_dir( $home ) )
         {
-            @mkdir( $home, 0700, true );
-            @chmod( $home, 0700 );
+            @mkdir( $home, eZDir::dirMode( 0700 ), true );
+            @chmod( $home, eZDir::dirMode( 0700 ) );
             $deny = dirname( $home ) . '/.htaccess';
             if ( !is_file( $deny ) )
                 @file_put_contents( $deny, "Require all denied\nDeny from all\n" );

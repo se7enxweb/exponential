@@ -45,6 +45,8 @@ class expSmartyParameterOperatorTest extends PHPUnit\Framework\TestCase
         'view_parameter' => 'input', 'x18n' => 'input', 'cache_until' => 'input', 'seconds_until' => 'input',
         'page_outline' => 'input', 'print_link_notes' => 'input', 'page_outline_tree' => 'input',
         'anchors' => 'input', 'anchor_id' => 'input',
+        'exp_encrypt' => 'input', 'exp_decrypt' => 'input', 'exp_sign' => 'input', 'exp_verify' => 'input',
+        'exp_encryption_protected' => 'input', 'exp_encryption_browser_key' => 'input',
     );
 
     /** @var string directory of this class's template files */
