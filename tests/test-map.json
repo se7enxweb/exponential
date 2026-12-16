@@ -3687,7 +3687,8 @@
       "tests/tests/kernel/classes/encryption/expEncryptionTablesTest.php"
     ],
     "kernel/encryption/*": [
-      "tests/tests/kernel/classes/encryption/expEncryptionTablesTest.php"
+      "tests/tests/kernel/classes/encryption/expEncryptionTablesTest.php",
+      "tests/tests/kernel/classes/encryption/expEncryptionContentSqliteTest.php"
     ],
     "settings/encryption.ini": [
       "tests/tests/kernel/classes/encryption/expEncryptionCoreTest.php",
