@@ -25852,7 +25852,7 @@ ca22b117445181dbbc99bab874c01079  kernel/classes/api/expapicoreoperations.php
 22228e1ce56ff488e1efaddf3f9db844  kernel/classes/api/expapimediauploads.php
 48a0d547cdc4616074c4fa94a93396c8  kernel/classes/api/expapioperation.php
 3cc150bdb127e4dec02bb625cc090707  kernel/classes/api/expapioperationcall.php
-1fedd96b13ea90edb992987b37cbb058  kernel/classes/api/expapioperationcatalogue.php
+94b46a6eb2126865a5d7437fcc226680  kernel/classes/api/expapioperationcatalogue.php
 b377db5b5ab19edd60b1559cec33b61b  kernel/classes/api/expapioperationeventprovider.php
 92576e73e0b7ae2df0a2b282914b437c  kernel/classes/api/expapioperationgraphqlextension.php
 41700b8aa041a0fd691ee711ed82c2fd  kernel/classes/api/expapioperationprovider.php
@@ -25863,7 +25863,7 @@ b377db5b5ab19edd60b1559cec33b61b  kernel/classes/api/expapioperationeventprovide
 4bfaea2e407e437ee6c7787c2ecc50dc  kernel/classes/api/ezjscore/expapifunction.php
 15b066720b6311efa73a0a5e04d97c7f  kernel/classes/api/rest/expapioperationrestcontroller.php
 17f3ea0e01b144c631e90baaa2fd3157  kernel/classes/api/sets/expapiaccessoperations.php
-bd5cbb1334309b83b63e0d71cd225699  kernel/classes/api/sets/expapiaccountoperations.php
+294d16e524a8acc1bf4b3c1705ddffee  kernel/classes/api/sets/expapiaccountoperations.php
 aff49465767d1493865576806c630b7b  kernel/classes/api/sets/expapianalyticsoperations.php
 c1b40345a7e4662d4b036fd3ed14daf9  kernel/classes/api/sets/expapiauditoperations.php
 84d2082073a4dad81837fa689446f48e  kernel/classes/api/sets/expapibookmarkoperations.php
@@ -29205,7 +29205,7 @@ afcfaf8a2c01707a9cd2d9376fbd85d0  settings/velocity.ini
 38b904d75d6c87157a8e9d252efccab2  settings/wordmatch.ini
 6f773749b4c713e99a244a801d9d1b66  settings/wordtoimage.ini
 717c76a1de0b9c38257fb218a17f3eb4  settings/workflow.ini
-60e2c24a903a9ef687e07c40f0952e39  share/api/exponential-extended.openapi.json
+b22554851590af63cce799034bd774f0  share/api/exponential-extended.openapi.json
 a8ea23c49aee2749387be12ad67db586  share/codepages/adobe-standard-encoding
 80cbad17c72af932e18354c2aa4d44a5  share/codepages/cp437
 4dbad63960f25fbf87dcf6f87ac521e5  share/codepages/cp737
@@ -33442,7 +33442,7 @@ b6901fbd41496a62165d1faaede6cf93  kernel/classes/contentapi/rest/expcontentapire
 24b885f991ffce31144254b9e7577386  kernel/private/classes/commands/expapicontractcheck.php
 27cd836e58b2e0b778f8223c85685d2b  kernel/private/classes/commands/expapiopenapiexport.php
 c79c212a6d185e21626ea794a963b3e2  kernel/private/classes/commands/expgraphqlschemaexport.php
-cd2b911cdf48b81751a95791198dff07  share/api/exponential-core.openapi.json
+c863a73667fe13026844695c28dca490  share/api/exponential-core.openapi.json
 f1a0f6ffdc1df38b00a031378d18951c  tests/tests/kernel/NoNodeInDefaultInstallTest.php
 db95bd03a66fe5dc93a4a35c4e276f12  tests/tests/kernel/classes/contentapi/expContentApiOpenApiTest.php
 e82d9bc5a6567b494b96579836c0ef41  tests/tests/kernel/classes/audit/expAuditIndexFileKeyTest.php
@@ -33536,7 +33536,7 @@ f3d07fd05661b2b343172f4549ca1d76  doc/eng-us/headless/versions-and-editorial.md
 b2b09d443ecff78480d16b7e1c5c4eb1  doc/ger-de/funktionen/6.0/bearbeitungssperren.md
 b8871cc3c5c319abcbdd03c7f4fdda6d  doc/ger-de/headless/versionen-und-redaktion.md
 e59daf274c75dba5633df961b7b06286  kernel/classes/api/expapieditorialevents.php
-08680554ed72d5777425e46fb444dcff  kernel/classes/api/sets/expapieditorialoperations.php
+1e2f04902186d72033da127a19f46192  kernel/classes/api/sets/expapieditorialoperations.php
 fd30c6f8b37f0843b6cc192cb5e52be1  kernel/classes/expcontentlock.php
 fec5d5a8486520b95a93fb7031bdae6b  kernel/classes/upgrade/steps/expupgradestepcontentlocktable.php
 7d12148d6a35f6e8e0907bddc8672982  openspec/changes/add-api-content-locks/proposal.md
