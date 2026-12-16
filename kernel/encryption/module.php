@@ -30,6 +30,14 @@ $ViewList['setup'] = array(
                                     'BackupDoneButton' => 'BackupDone' ),
     'params' => array() );
 
+// Shop encryption per shop siteaccess: /(siteaccess)/<name>
+$ViewList['shop'] = array(
+    'default_navigation_part' => 'ezsetupnavigationpart',
+    'script' => 'shop.php',
+    'functions' => array( 'manage' ),
+    'params' => array(),
+    'unordered_params' => array( 'siteaccess' => 'SiteAccess' ) );
+
 // The signed-in user's public keys (OpenPGP, SSH, X.509): mail and values for them are encrypted to them
 $ViewList['userkeys'] = array(
     'default_navigation_part' => 'ezmynavigationpart',

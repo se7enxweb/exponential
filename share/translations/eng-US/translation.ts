@@ -88538,5 +88538,145 @@ You will need to change the class of the node by using the swap functionality.</
         <source>The key %id was revoked: nothing is encrypted to it any more.</source>
         <translation>The key %id was revoked: nothing is encrypted to it any more.</translation>
     </message>
+    <message>
+        <source>Shop encryption</source>
+        <translation>Shop encryption</translation>
+    </message>
+    <message>
+        <source>The personal data of the orders of a shop siteaccess stored encrypted under its own key. Off by default; one switch per siteaccess.</source>
+        <translation>The personal data of the orders of a shop siteaccess stored encrypted under its own key. Off by default; one switch per siteaccess.</translation>
+    </message>
+    <message>
+        <source>Siteaccesses</source>
+        <translation>Siteaccesses</translation>
+    </message>
+    <message>
+        <source>Siteaccess</source>
+        <translation>Siteaccess</translation>
+    </message>
+    <message>
+        <source>Order mails</source>
+        <translation>Order mails</translation>
+    </message>
+    <message>
+        <source>Retention</source>
+        <translation>Retention</translation>
+    </message>
+    <message>
+        <source>off</source>
+        <translation>off</translation>
+    </message>
+    <message>
+        <source>as rendered</source>
+        <translation>as rendered</translation>
+    </message>
+    <message>
+        <source>encrypted or notice</source>
+        <translation>encrypted or notice</translation>
+    </message>
+    <message>
+        <source>%days days</source>
+        <translation>%days days</translation>
+    </message>
+    <message>
+        <source>kept</source>
+        <translation>kept</translation>
+    </message>
+    <message>
+        <source>Shop encryption of %siteaccess</source>
+        <translation>Shop encryption of %siteaccess</translation>
+    </message>
+    <message>
+        <source>Switching on encrypts the existing orders too, in the background when the job queue runs. Payment gateways and order mails get the order before it is stored.</source>
+        <translation>Switching on encrypts the existing orders too, in the background when the job queue runs. Payment gateways and order mails get the order before it is stored.</translation>
+    </message>
+    <message>
+        <source>Encrypt the orders of this siteaccess</source>
+        <translation>Encrypt the orders of this siteaccess</translation>
+    </message>
+    <message>
+        <source>Fields</source>
+        <translation>Fields</translation>
+    </message>
+    <message>
+        <source>Account data: name, e-mail, addresses, phone, company, VAT id</source>
+        <translation>Account data: name, e-mail, addresses, phone, company, VAT id</translation>
+    </message>
+    <message>
+        <source>Extra data of the account handler</source>
+        <translation>Extra data of the account handler</translation>
+    </message>
+    <message>
+        <source>E-mail search</source>
+        <translation>E-mail search</translation>
+    </message>
+    <message>
+        <source>Exact match only (customer list and lookups keep working)</source>
+        <translation>Exact match only (customer list and lookups keep working)</translation>
+    </message>
+    <message>
+        <source>Not kept</source>
+        <translation>Not kept</translation>
+    </message>
+    <message>
+        <source>Order mails to receivers without a key</source>
+        <translation>Order mails to receivers without a key</translation>
+    </message>
+    <message>
+        <source>A notice with a link</source>
+        <translation>A notice with a link</translation>
+    </message>
+    <message>
+        <source>As rendered</source>
+        <translation>As rendered</translation>
+    </message>
+    <message>
+        <source>Remove personal data after (days, 0: keep)</source>
+        <translation>Remove personal data after (days, 0: keep)</translation>
+    </message>
+    <message>
+        <source>The siteaccess’s own key (made on first use)</source>
+        <translation>The siteaccess’s own key (made on first use)</translation>
+    </message>
+    <message>
+        <source>If I switch it off: yes, decrypt the stored orders of this siteaccess</source>
+        <translation>If I switch it off: yes, decrypt the stored orders of this siteaccess</translation>
+    </message>
+    <message>
+        <source>Your password (verify it’s you)</source>
+        <translation>Your password (verify it’s you)</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Save</translation>
+    </message>
+    <message>
+        <source>Enter your password to change the shop encryption.</source>
+        <translation>Enter your password to change the shop encryption.</translation>
+    </message>
+    <message>
+        <source>Switching off decrypts the stored orders of %siteaccess. Tick the confirmation to do it.</source>
+        <translation>Switching off decrypts the stored orders of %siteaccess. Tick the confirmation to do it.</translation>
+    </message>
+    <message>
+        <source>The shop encryption of %siteaccess was saved.</source>
+        <translation>The shop encryption of %siteaccess was saved.</translation>
+    </message>
+    <message>
+        <source>The existing orders are rewritten in the background (Setup &gt; Job queue).</source>
+        <translation>The existing orders are rewritten in the background (Setup &gt; Job queue).</translation>
+    </message>
+    <message>
+        <source>%count orders wait: ./console exp:encryption:shop:reencrypt --shop=%siteaccess --apply</source>
+        <translation>%count orders wait: ./console exp:encryption:shop:reencrypt --shop=%siteaccess --apply</translation>
+    </message>
+    <message>
+        <source>%count orders were rewritten.</source>
+        <translation>%count orders were rewritten.</translation>
+    </message>
+    <message>
+        <source>The settings could not be written: %reason</source>
+        <translation>The settings could not be written: %reason</translation>
+    </message>
 </context>
 </TS>

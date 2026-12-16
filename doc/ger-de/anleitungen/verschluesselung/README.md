@@ -130,6 +130,29 @@ Geheimnisspeichers je verloren, holt `./console exp:encryption:keys:recover --ke
 zurück. Wer den Wiederherstellungsschlüssel hat, kann alles lesen: verwahren Sie ihn wie das Empfindlichste, das Sie
 besitzen.
 
+## Shop-Verschlüsselung
+
+Jeder Shop-Siteaccess kann die personenbezogenen Daten seiner Bestellungen verschlüsselt unter einem eigenen Schlüssel
+speichern, sodass der Schlüssel einer Site keine Bestellungen einer anderen liest. Sie ist standardmäßig aus.
+Einstellungen > Verschlüsselung > Shop-Verschlüsselung (`encryption/shop`) hat einen Schalter je Siteaccess und seine
+Wahlmöglichkeiten: die Felder (die Kontodaten: Name, E-Mail, Adressen, Telefon, Firma, USt-IdNr.; die Zusatzdaten des
+Konto-Handlers), die E-Mail-Suche (ein schlüsselabhängiger Hash hält die Kundenliste und „Bestellungen zu dieser
+E-Mail" lauffähig), die Bestellmails an Empfänger ohne Schlüssel (ein Hinweis mit Link oder wie gerendert), die
+Aufbewahrung (personenbezogene Daten nach so vielen Tagen entfernt) und den Schlüssel. Beim Speichern wird Ihr Passwort
+erneut abgefragt; das Ein- oder Ausschalten schreibt die vorhandenen Bestellungen neu, im Hintergrund, wenn die
+Job-Warteschlange läuft. Die Einstellungen landen in der `shop.ini.append.php` des Siteaccess, `[EncryptionSettings]`.
+
+Der Kunde liest seine eigenen Bestellungen; Administratoren brauchen `shop/administrate` und `encryption/decrypt` mit
+der SiteAccess-Begrenzung dieses Shops. Zahlungsanbieter und die Bestellmails erhalten die Bestellung, bevor sie
+gespeichert wird.
+
+```bash
+./console exp:encryption:shop:reencrypt --shop=<siteaccess> --apply           # vorhandene Bestellungen, auch nach einem Schlüsselwechsel
+./console exp:encryption:shop:anonymize --shop=<siteaccess> --apply           # Bestellungen älter als RetentionDays
+./console exp:encryption:shop:anonymize --shop=<siteaccess> --email=<a> --apply   # das Recht auf Löschung eines Kunden
+./console exp:encryption:shop:export --shop=<siteaccess> --email=<a>          # die Daten eines Kunden, entschlüsselt, als JSON
+```
+
 ## Wer was sieht
 
 | Wer | Sieht |
