@@ -3675,7 +3675,7 @@ a4048f8ac59e8dfa64b8412d8b751c1f  doc/changelogs/6.0/6.0.6.md
 47413b72481c822a7a6b621d984e9a62  doc/changelogs/6.0/6.0.8.md
 610b48c7a8a5bad574fbee57d4ec8ea0  doc/changelogs/6.0/6.0.9.md
 406db7d7822370489aedaea8e3e829d0  doc/changelogs/6.0/unreleased/README.md
-10955aebf299800c53a5df42794d1b88  doc/changelogs/6.0/unreleased/app-g2-oauth.md
+a3eb7186d8ea561d4cd2fff86069d19a  doc/changelogs/6.0/unreleased/app-g2-oauth.md
 16e70da72703957885d94fd2f97a0a25  doc/changelogs/README.md
 0c1895951409ad84bf2e63a6b5e9822c  doc/changelogs/extensions/AdminAid.md
 783edefb5d438cf48e79587a0e5de7d0  doc/changelogs/extensions/README.md
@@ -7577,7 +7577,7 @@ b9c93cccd92d128397e271f2bbcf76bd  doc/eng-us/headless/i18n.md
 36b2257465c85fa125fd46bc3357c7b1  doc/eng-us/headless/mail-preferences.md
 c38533c8781996075314ffad5fc68d04  doc/eng-us/headless/navigation.md
 0eaf0074b1c9e21d33eab8681cb1fc6f  doc/eng-us/headless/notifications.md
-ba0b2e2cd59698b48f9726c13a36013a  doc/eng-us/headless/oauth-for-apps.md
+b6ed5c619fc909e60621bcd421745dde  doc/eng-us/headless/oauth-for-apps.md
 bc032eca928e0b5492f347847b6265f9  doc/eng-us/headless/objects.md
 3ae19d4d0314e45c4b862a6ae7f69da7  doc/eng-us/headless/pdf-export.md
 5f074a4b5849310722db5d965c6d4ad1  doc/eng-us/headless/react/README.md
@@ -13989,7 +13989,7 @@ fa9c3a0063330326492d2e26107df05b  doc/eng-us/standards/security.md
 965ab8e3c5a29dc3c29e89f7f5a9c31c  doc/eng-us/standards/source-control-and-releases.md
 3c450149b7d5540ce380bf9bd94ea6d2  doc/eng-us/standards/testing-and-ci.md
 da415c78bc129f763956051975d39df0  doc/eng-us/standards/web-platform.md
-58816a5d5fa229c6097731ec3cb1414a  doc/eng-us/translation-waves.md
+cce15e1e97b3dfc6dc20dfe34b34c0ac  doc/eng-us/translation-waves.md
 1bfe80927d309dbfdef43522262579d6  doc/ger-de/.dirnames.json
 3c976b142fa219cb538ea2bf1760ba53  doc/ger-de/.examples/descriptions/01-command-accesscheck.json
 0e81113b726d51b19af7e2cfe986c37e  doc/ger-de/.examples/descriptions/02-command-explogs-file.json
@@ -18172,7 +18172,7 @@ f09277a6026e3652ef09147d999ba1f3  doc/ger-de/headless/kollaboration.md
 35641c6a84b6f74f1fb9e584cc810f17  doc/ger-de/headless/links.md
 65d48468019ba02d0c93206fdb3b3fe4  doc/ger-de/headless/mail-einstellungen.md
 1f5fb6fef944245e531a70251d342469  doc/ger-de/headless/navigation.md
-6d976ebfda4fb15d9af99860c7dc6128  doc/ger-de/headless/oauth-fuer-apps.md
+8cae9a501569fe50a9cb22ddf38de4f9  doc/ger-de/headless/oauth-fuer-apps.md
 fc5cc6339d72903faf6d07f022b956a4  doc/ger-de/headless/objekte.md
 8a5264a8607e843de52506ee2866f289  doc/ger-de/headless/pdf-export.md
 b1c97fcc82f1bf31de8d5831d441bb70  doc/ger-de/headless/react/README.md
@@ -24191,7 +24191,7 @@ c14434c498b33fd33143ddec39a92283  doc/ger-de/standards/sicherheit.md
 99d5dbfb2ca3f9100b186de9633679dd  doc/ger-de/standards/tests-und-ci.md
 f1b4a7cf645fcdcd0e1f0c602ecdd3b5  doc/ger-de/standards/versionsverwaltung-und-releases.md
 9e515575ffc50620e08b29cbb7a63894  doc/ger-de/standards/webplattform.md
-9e960578dd8b99f47f9247bd9afcfadf  doc/ger-de/uebersetzungswellen.md
+abf82392c9a7779426dd9b636ea0d6e8  doc/ger-de/uebersetzungswellen.md
 76f008d3210ea04134eb2cdd97114e19  doc/ger-de/wettbewerb/README.md
 8d3cd5e943f1c380226f1da2ccc1808f  doc/ger-de/wettbewerb/andere-sprachen.md
 2305f3b9ca92652ba7583ceae2a4ec7d  doc/ger-de/wettbewerb/php-cms-und-frameworks.md
@@ -28124,7 +28124,7 @@ cbd12637bc68f7a956c9613584f3dbff  kernel/private/rest/classes/oauth/password_gra
 4915b88291c729ae97aebb7fca6e95be  kernel/private/rest/classes/oauth/pkce.php
 f4abb2c5139823b64f6ac77d0a14ce2b  kernel/private/rest/classes/oauth/redirect_uri.php
 d1e9b2706e08f2e518d8b192b4e8fedb  kernel/private/rest/classes/oauth/refresh_rotation.php
-b551b100cf513df41fa0a8d32082fdbc  kernel/private/rest/classes/oauth/server_metadata.php
+4046b776eef49ee3fc065a3fe11ac0fa  kernel/private/rest/classes/oauth/server_metadata.php
 064f9ebff6509a396dbe85ec447c9f61  kernel/private/rest/classes/oauth/utility.php
 40af7bdaf3bff8a906aa2da6e2c93abf  kernel/private/rest/classes/oauth_token_endpoint_error.php
 6de182fee5db1db50d99ff351c0bf36d  kernel/private/rest/classes/outh_error_type.php
@@ -28136,7 +28136,7 @@ a8fa121b14f0b367a0431b147a222f8b  kernel/private/rest/classes/prefix_filter.php
 1770119324ce599e401043c010f8f0e1  kernel/private/rest/classes/request/http_parser.php
 477bcfdcd35cec841ba33a1a2e6fb215  kernel/private/rest/classes/request/rest_request.php
 1b94b93b2b6cd763fc5b215c9e74f6da  kernel/private/rest/classes/response/result.php
-8c6da1ba1c286db1feba7e9644dc7173  kernel/private/rest/classes/rest_http_response_writer.php
+f0b643c3f13169336002b26da6a8bd67  kernel/private/rest/classes/rest_http_response_writer.php
 27f4541a872fe9de3ac7d2b524d40176  kernel/private/rest/classes/rest_provider.php
 504675901b71ac3a29f70e7c5bc9307f  kernel/private/rest/classes/restkernel_functions.php
 2eb43972abc5159b186e780a71aa5c55  kernel/private/rest/classes/router.php
@@ -29191,7 +29191,7 @@ cd6e72f7a165cd2867446bc7bc7aad5a  settings/package.ini
 21696fbd63b02afd759ad1e39c5a8e8a  settings/rad.ini
 ed3939b3ee8263c326063584d635acc9  settings/requestclassifier.ini
 f7103c5bfddb7fcd5cbd36dc6cab1df1  settings/requestrules.ini
-4225d768aeaf26bef9971b92a162def7  settings/rest.ini
+311eab09414df7f0e267701a0673289a  settings/rest.ini
 0e25e6140fca0aab71d94cdb05352146  settings/secrets.ini
 b3347a6b52997f38df6a69248ff11a94  settings/setup.ini
 55888fce5d54995fd4fe569e67d6c56d  settings/shop.ini
@@ -32210,9 +32210,9 @@ fc02824b8705f41cbddbe5aed611199e  tests/tests/kernel/private/oauth/expOAuthAutho
 6f037892ca7b91a20f38c0a08eb6c3d3  tests/tests/kernel/private/oauth/expOAuthPasswordGrantTest.php
 61c7816af1f1470a8b9efc7358bd2f24  tests/tests/kernel/private/oauth/expOAuthPkceSchemaTest.php
 00bff0349911cbde167285e0ce064323  tests/tests/kernel/private/oauth/expOAuthPkceTest.php
-91ea4867f11d2eab075bc00f3c722ad0  tests/tests/kernel/private/oauth/expOAuthPublicClientRulesTest.php
+da89d847a417978f69af4be3ed5fe775  tests/tests/kernel/private/oauth/expOAuthPublicClientRulesTest.php
 d33bca38c6da32bec4752142e611dbd9  tests/tests/kernel/private/oauth/expOAuthPublicClientStorageTest.php
-e4e7e50ef463c2599970e63be254984f  tests/tests/kernel/private/oauth/ezpOauthAuthorizeRedirectTest.php
+5c6b05a56cb2ce19304e64fcf7030a95  tests/tests/kernel/private/oauth/ezpOauthAuthorizeRedirectTest.php
 1badec472c6768dea91bc06e79d2b59a  tests/tests/kernel/private/oauth/ezpOauthGrantChecksTest.php
 79d506d4a215f61ae905217e0f50e023  tests/tests/kernel/private/oauth/fixtures/authorize_harness.php
 a90367187d6a8404d955ad84b2875146  tests/tests/kernel/private/rest/abstract_test.php
