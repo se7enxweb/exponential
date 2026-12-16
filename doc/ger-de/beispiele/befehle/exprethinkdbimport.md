@@ -2,14 +2,14 @@
 title: exp:exprethinkdbimport
 audience: developer, admin
 category: examples
-summary: Import the tables of a RethinkDB database into the site's database or a data table connection.
+summary: Die Tabellen einer RethinkDB-Datenbank in die Datenbank der Website oder eine Datentabellen-Verbindung importieren.
 keywords: Konsole, Befehl, exp:exprethinkdbimport, exprethinkdbimport, console, command, CLI, exprethinkdbimport.php, exp:rethinkdb:import
 type: generated
 generated: exp:help:examples
 ---
 # exp:exprethinkdbimport
 
-Import the tables of a RethinkDB database into the site's database or a data table connection.
+Die Tabellen einer RethinkDB-Datenbank in die Datenbank der Website oder eine Datentabellen-Verbindung importieren.
 
 Skript `bin/php/exprethinkdbimport.php`, Code in `kernel/private/classes/commands/exprethinkdbimport.php`. Führen Sie es im Wurzelverzeichnis der Installation aus, als der Benutzer, unter dem der Webserver läuft:
 

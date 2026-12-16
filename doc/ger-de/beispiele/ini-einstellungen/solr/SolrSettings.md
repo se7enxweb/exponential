@@ -3,13 +3,13 @@ title: solr.ini [SolrSettings]
 audience: developer, admin
 category: examples
 summary: "Die Einstellungen von [SolrSettings] in solr.ini: Enabled, Url, BinaryPath, Host, Port, DataDir, RunDir, LogDir ..."
-keywords: Einstellung, solr.ini, SolrSettings, INI, setting, Enabled, Url, BinaryPath, Host, Port, DataDir, RunDir, LogDir, StartTimeout
+keywords: Einstellung, solr.ini, SolrSettings, INI, setting, Enabled, Url, BinaryPath, Host, Port, DataDir, RunDir, LogDir, StartTimeout, StopPort, StopKey, JavaPath
 type: generated
 generated: exp:help:examples
 ---
 # solr.ini [SolrSettings]
 
-Der Block `[SolrSettings]` von `settings/solr.ini`, mit 9 Einstellung(en).
+Der Block `[SolrSettings]` von `settings/solr.ini`, mit 12 Einstellung(en).
 
 Bearbeiten Sie `settings/solr.ini` nie selbst: Ein Update ersetzt die Datei. Schreiben Sie die Einstellungen, die Sie ändern, in ein Override, das Vorrang vor der ausgelieferten Datei hat:
 
@@ -34,10 +34,11 @@ Enabled=false
 
 ## Url
 
-> Ein laufendes Solr, mit dem gesprochen wird, Basis-URL mit Schema und Port, ohne nachfolgenden  
-> Pfad, z. B. http://127.0.0.1:8983 . Wenn gesetzt, pingt exp:solr status es an, und  
-> start/stop melden, dass die Instanz extern verwaltet wird (ein entferntes Solr zu starten oder zu stoppen  
-> ist nicht Sache dieses Befehls).  
+> Modus remote: ein laufendes Solr, mit dem gesprochen wird, Basis-URL mit Schema und Port,  
+> ohne nachfolgenden Pfad, z. B. http://127.0.0.1:8983 (exp:solr fügt /solr/... hinzu). Wenn  
+> gesetzt, erreichen exp:solr status und ping es, und start/stop/restart beenden sich mit 4 und melden,  
+> dass die Instanz extern verwaltet wird (ein entferntes Solr zu starten oder zu stoppen ist nicht Sache  
+> dieses Befehls).  
 
 Standard: leer.
 
@@ -51,9 +52,14 @@ Url=
 
 ## BinaryPath
 
-> Die Steuerdatei von Solr für ein auf DIESEM Rechner installiertes Solr, z. B.  
-> /opt/solr/bin/solr . Wenn gesetzt (und Url leer ist), verwalten exp:solr start/stop/restart  
-> diesen lokalen Prozess mit dessen eigenen Unterbefehlen start/stop.  
+> Modus local oder bundled (verwendet, wenn Url leer ist):  
+>   /opt/solr/bin/solr (or /opt/solr)  ein modernes Solr: exp:solr führt dessen eigene  
+>                                      Unterbefehle start/stop aus (Modus local)  
+>   /path/to/java/start.jar (or /path/to/java)  ein Solr 4.x mit Jetty-start.jar:  
+>                                      exp:solr führt java -jar start.jar aus  
+>                                      (Modus bundled)  
+> Leer gelassen, wird das mit ezfind gebündelte Solr (extension/ezfind/java/start.jar)  
+> verwendet, wenn diese Erweiterung installiert ist.  
 
 Standard: leer.
 
@@ -95,7 +101,8 @@ Port=8983
 ## DataDir
 
 > Solr-Home-/Datenverzeichnis der lokalen Instanz. Wenn leer, gilt der eigene  
-> Standard von Solr.  
+> Standard von Solr (Modus bundled: solr/ im Verzeichnis von start.jar, das  
+> solr.xml und den Core ezp-default enthält).  
 
 Standard: leer.
 
@@ -145,6 +152,49 @@ Standard: `60`.
 # settings/override/solr.ini.append.php
 [SolrSettings]
 StartTimeout=60
+*/ ?>
+```
+
+## StopPort
+
+> Nur Modus bundled: Stopp-Port und Schlüssel von Jetty (start übergibt sie als  
+> -DSTOP.PORT/-DSTOP.KEY, stop sendet den Schlüssel dorthin). Ein leer gelassenes StopKey wird  
+> aus dem Pfad der Installation abgeleitet, sodass start und stop übereinstimmen.  
+
+Standard: `8079`.
+
+```ini
+<?php /* #?ini charset="utf-8"?
+# settings/override/solr.ini.append.php
+[SolrSettings]
+StopPort=8079
+*/ ?>
+```
+
+## StopKey
+
+Standard: leer.
+
+```ini
+<?php /* #?ini charset="utf-8"?
+# settings/override/solr.ini.append.php
+[SolrSettings]
+StopKey=
+*/ ?>
+```
+
+## JavaPath
+
+> Nur Modus bundled: das java-Binary. Leer: $JAVA\_HOME/bin/java, sonst  
+> java im PATH.  
+
+Standard: leer.
+
+```ini
+<?php /* #?ini charset="utf-8"?
+# settings/override/solr.ini.append.php
+[SolrSettings]
+JavaPath=
 */ ?>
 ```
 

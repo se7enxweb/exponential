@@ -2,14 +2,14 @@
 title: exp:expimagealiasdrain
 audience: developer, admin
 category: examples
-summary: Make the image aliases waiting in the backlog of this server, as a process of its own (started by a web request).
+summary: Die im Rückstau dieses Servers wartenden Bild-Aliase erzeugen, als eigener Prozess (von einer Webanfrage gestartet).
 keywords: Konsole, Befehl, exp:expimagealiasdrain, expimagealiasdrain, console, command, CLI, expimagealiasdrain.php
 type: generated
 generated: exp:help:examples
 ---
 # exp:expimagealiasdrain
 
-Make the image aliases waiting in the backlog of this server, as a process of its own (started by a web request).
+Die im Rückstau dieses Servers wartenden Bild-Aliase erzeugen, als eigener Prozess (von einer Webanfrage gestartet).
 
 Skript `bin/php/expimagealiasdrain.php`, Code in `kernel/private/classes/commands/expimagealiasdrain.php`. Führen Sie es im Wurzelverzeichnis der Installation aus, als der Benutzer, unter dem der Webserver läuft:
 
@@ -32,7 +32,7 @@ one process per drainer slot (--slot, 0 to MaxParallel - 1).
 
 | Option | Wert | Hilfe |
 |---|---|---|
-| `--slot` | erforderlich | the drainer slot this process holds (0 to MaxParallel - 1) |
+| `--slot` | erforderlich | der Drainer-Slot, den dieser Prozess belegt (0 bis MaxParallel - 1) |
 
 Aus den Optionsdefinitionen im Code gelesen (`startup()`, `getOptions()`, `options()` oder `ezcConsoleOption`). Jedes Skript nimmt außerdem die Standardoptionen des Skript-Frameworks (`--help`, `--siteaccess`, `--debug`, `--quiet`, `--allow-root-user` ...).
 

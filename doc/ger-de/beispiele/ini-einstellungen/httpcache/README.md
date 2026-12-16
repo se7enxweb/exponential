@@ -10,7 +10,7 @@ generated: exp:help:examples
 ---
 # httpcache.ini
 
-Die ausgelieferten Einstellungen von `settings/httpcache.ini`: 1 Blöcke, 11 Einstellungen.
+Die ausgelieferten Einstellungen von `settings/httpcache.ini`: 2 Blöcke, 22 Einstellungen.
 
 > Der rollenbewusste HTTP-Cache: gerenderte Inhaltsansichten, pro Berechtigungs-  
 > kontext gehalten und ausgeliefert, bevor der Kernel startet (früher Ausstieg in config.php), oder vom  
@@ -19,7 +19,8 @@ Die ausgelieferten Einstellungen von `settings/httpcache.ini`: 1 Blöcke, 11 Ein
 
 | Block | Einstellungen |
 |---|---|
-| [HttpCacheSettings](HttpCacheSettings.md) | 11 |
+| [HttpCacheSettings](HttpCacheSettings.md) | 14 |
+| [LiteSpeedSettings](LiteSpeedSettings.md) | 8 |
 
 - [Alle Beispiele](../../README.md)
 

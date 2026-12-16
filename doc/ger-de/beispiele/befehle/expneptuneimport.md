@@ -2,14 +2,14 @@
 title: exp:expneptuneimport
 audience: developer, admin
 category: examples
-summary: Import the node labels and relationship types of a Amazon Neptune database into the site's database or a data table connection.
+summary: Die Knoten-Labels und Beziehungstypen einer Amazon-Neptune-Datenbank in die Datenbank der Website oder eine Datentabellen-Verbindung importieren.
 keywords: Konsole, Befehl, exp:expneptuneimport, expneptuneimport, console, command, CLI, expneptuneimport.php, exp:neptune:import
 type: generated
 generated: exp:help:examples
 ---
 # exp:expneptuneimport
 
-Import the node labels and relationship types of a Amazon Neptune database into the site's database or a data table connection.
+Die Knoten-Labels und Beziehungstypen einer Amazon-Neptune-Datenbank in die Datenbank der Website oder eine Datentabellen-Verbindung importieren.
 
 Skript `bin/php/expneptuneimport.php`, Code in `kernel/private/classes/commands/expneptuneimport.php`. Führen Sie es im Wurzelverzeichnis der Installation aus, als der Benutzer, unter dem der Webserver läuft:
 

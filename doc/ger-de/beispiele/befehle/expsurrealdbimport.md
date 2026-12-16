@@ -2,14 +2,14 @@
 title: exp:expsurrealdbimport
 audience: developer, admin
 category: examples
-summary: Import the tables and relation tables of a SurrealDB database into the site's database or a data table connection.
+summary: Die Tabellen und Beziehungstabellen einer SurrealDB-Datenbank in die Datenbank der Website oder eine Datentabellen-Verbindung importieren.
 keywords: Konsole, Befehl, exp:expsurrealdbimport, expsurrealdbimport, console, command, CLI, expsurrealdbimport.php, exp:surrealdb:import
 type: generated
 generated: exp:help:examples
 ---
 # exp:expsurrealdbimport
 
-Import the tables and relation tables of a SurrealDB database into the site's database or a data table connection.
+Die Tabellen und Beziehungstabellen einer SurrealDB-Datenbank in die Datenbank der Website oder eine Datentabellen-Verbindung importieren.
 
 Skript `bin/php/expsurrealdbimport.php`, Code in `kernel/private/classes/commands/expsurrealdbimport.php`. Führen Sie es im Wurzelverzeichnis der Installation aus, als der Benutzer, unter dem der Webserver läuft:
 

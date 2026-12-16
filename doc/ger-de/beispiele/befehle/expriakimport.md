@@ -2,14 +2,14 @@
 title: exp:expriakimport
 audience: developer, admin
 category: examples
-summary: Import the buckets of a Riak KV bucket type into the site's database or a data table connection.
+summary: Die Buckets eines Riak-KV-Bucket-Typs in die Datenbank der Website oder eine Datentabellen-Verbindung importieren.
 keywords: Konsole, Befehl, exp:expriakimport, expriakimport, console, command, CLI, expriakimport.php, exp:riak:import
 type: generated
 generated: exp:help:examples
 ---
 # exp:expriakimport
 
-Import the buckets of a Riak KV bucket type into the site's database or a data table connection.
+Die Buckets eines Riak-KV-Bucket-Typs in die Datenbank der Website oder eine Datentabellen-Verbindung importieren.
 
 Skript `bin/php/expriakimport.php`, Code in `kernel/private/classes/commands/expriakimport.php`. Führen Sie es im Wurzelverzeichnis der Installation aus, als der Benutzer, unter dem der Webserver läuft:
 

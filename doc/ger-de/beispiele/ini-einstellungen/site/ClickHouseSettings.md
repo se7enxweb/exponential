@@ -11,9 +11,9 @@ generated: exp:help:examples
 
 Der Block `[ClickHouseSettings]` von `settings/site.ini`, mit 6 Einstellung(en).
 
-> ClickHouse (expClickHouseDB): data table connections and import sources on a ClickHouse server, over its HTTP  
-> interface (port 8123, 8443 with TLS). Not a database for a whole site: no transactions, no enforced keys, no  
-> sequences. A data table connection sets these through its options; these are the defaults.  
+> ClickHouse (expClickHouseDB): Datentabellen-Verbindungen und Importquellen auf einem ClickHouse-Server, über seine HTTP-  
+> Schnittstelle (Port 8123, 8443 mit TLS). Keine Datenbank für eine ganze Website: keine Transaktionen, keine erzwungenen Schlüssel, keine  
+> Sequenzen. Eine Datentabellen-Verbindung setzt diese über ihre Optionen; dies sind die Standardwerte.  
 
 Bearbeiten Sie `settings/site.ini` nie selbst: Ein Update ersetzt die Datei. Schreiben Sie die Einstellungen, die Sie ändern, in ein Override, das Vorrang vor der ausgelieferten Datei hat:
 
@@ -23,7 +23,7 @@ Bearbeiten Sie `settings/site.ini` nie selbst: Ein Update ersetzt die Datei. Sch
 
 ## Secure
 
-> enabled: HTTPS (port 8443 unless one is given)  
+> enabled: HTTPS (Port 8443, sofern keiner angegeben ist)  
 
 Standard: `disabled`.
 
@@ -37,7 +37,7 @@ Secure=disabled
 
 ## VerifyTLS
 
-> disabled: accept any certificate (a test server)  
+> disabled: jedes Zertifikat akzeptieren (ein Testserver)  
 
 Standard: `enabled`.
 
@@ -51,7 +51,7 @@ VerifyTLS=enabled
 
 ## ConnectTimeout
 
-> Seconds to connect, and seconds a statement may take  
+> Sekunden für den Verbindungsaufbau und Sekunden, die eine Anweisung dauern darf  
 
 Standard: `10`.
 
@@ -77,7 +77,7 @@ Timeout=300
 
 ## MutationsSync
 
-> What an ALTER TABLE ... UPDATE/DELETE (a mutation) waits for: 0 nothing, 1 this server, 2 every replica  
+> Worauf ein ALTER TABLE ... UPDATE/DELETE (eine Mutation) wartet: 0 nichts, 1 dieser Server, 2 jedes Replikat  
 
 Standard: `2`.
 
@@ -91,7 +91,7 @@ MutationsSync=2
 
 ## Settings
 
-> ClickHouse settings sent with every statement, Settings\[<name>\]=<value> (e.g. Settings\[max\_execution\_time\]=60)  
+> ClickHouse-Einstellungen, die mit jeder Anweisung gesendet werden, Settings\[<name>\]=<value> (z. B. Settings\[max\_execution\_time\]=60)  
 
 Standard: eine leere Liste.
 

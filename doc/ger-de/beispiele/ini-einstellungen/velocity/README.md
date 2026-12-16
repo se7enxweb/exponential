@@ -10,7 +10,7 @@ generated: exp:help:examples
 ---
 # velocity.ini
 
-Die ausgelieferten Einstellungen von `settings/velocity.ini`: 15 Blöcke, 148 Einstellungen.
+Die ausgelieferten Einstellungen von `settings/velocity.ini`: 15 Blöcke, 150 Einstellungen.
 
 | Block | Einstellungen |
 |---|---|
@@ -18,7 +18,7 @@ Die ausgelieferten Einstellungen von `settings/velocity.ini`: 15 Blöcke, 148 Ei
 | [ErrorDocumentSettings](ErrorDocumentSettings.md) | 2 |
 | [HostFallbackSettings](HostFallbackSettings.md) | 7 |
 | [LogSettings](LogSettings.md) | 7 |
-| [CacheSettings](CacheSettings.md) | 15 |
+| [CacheSettings](CacheSettings.md) | 17 |
 | [LayoutSettings](LayoutSettings.md) | 3 |
 | [DashboardSettings](DashboardSettings.md) | 2 |
 | [HTTPSSettings](HTTPSSettings.md) | 6 |

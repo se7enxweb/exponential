@@ -2,14 +2,14 @@
 title: site.ini [DatabaseSettings]
 audience: developer, admin
 category: examples
-summary: "Die Einstellungen von [DatabaseSettings] in site.ini: SQLitePragmas, SQLiteTransactionWait, SQLiteCLITransactionWait, SQLiteBusyTimeout, SQLiteCLIBusyTimeout, DatabaseImplementation, Server, Port ..."
-keywords: Einstellung, site.ini, DatabaseSettings, INI, setting, SQLitePragmas, SQLiteTransactionWait, SQLiteCLITransactionWait, SQLiteBusyTimeout, SQLiteCLIBusyTimeout, DatabaseImplementation, Server, Port, User, Password, Database, UseSlaveServer, SlaveServerStatusCheck, SlaveServerMaxLag, SlaveServerCatchUp, SlaveServerCatchUpWait, ConnectRetries, Charset, UseBuiltinEncoding, Socket, QueryAnalysisOutput, SQLOutput, SlowQueriesOutput, DebugTransactions, InListChunkSize, InListChunkSizes, ImplementationAlias, MongoSQLFallback, MongoSQLFallbackMaxRows, MongoSQLFallbackLifetime
+summary: "Die Einstellungen von [DatabaseSettings] in site.ini: SQLitePragmas, SQLiteTransactionWait, SQLiteCLITransactionWait, SQLiteBusyTimeout, SQLiteCLIBusyTimeout, SQLiteEncryptionKey, SQLiteLockDirectory, DatabaseImplementation ..."
+keywords: Einstellung, site.ini, DatabaseSettings, INI, setting, SQLitePragmas, SQLiteTransactionWait, SQLiteCLITransactionWait, SQLiteBusyTimeout, SQLiteCLIBusyTimeout, SQLiteEncryptionKey, SQLiteLockDirectory, DatabaseImplementation, Server, Port, User, Password, Database, UseSlaveServer, SlaveServerStatusCheck, SlaveServerConnectionName, SlaveServerMaxLag, SignedInReadsReplica, SignedInPrimaryStickySeconds, SlaveServerCatchUp, SlaveServerCatchUpWait, ConnectRetries, Charset, UseBuiltinEncoding, Socket, QueryAnalysisOutput, SQLOutput, SlowQueriesOutput, DebugTransactions, InListChunkSize
 type: generated
 generated: exp:help:examples
 ---
 # site.ini [DatabaseSettings]
 
-Der Block `[DatabaseSettings]` von `settings/site.ini`, mit 32 Einstellung(en).
+Der Block `[DatabaseSettings]` von `settings/site.ini`, mit 37 Einstellung(en).
 
 Bearbeiten Sie `settings/site.ini` nie selbst: Ein Update ersetzt die Datei. Schreiben Sie die Einstellungen, die Sie ändern, in ein Override, das Vorrang vor der ausgelieferten Datei hat:
 
@@ -111,6 +111,40 @@ SQLiteCLIBusyTimeout=30000
 */ ?>
 ```
 
+## SQLiteEncryptionKey
+
+> SQLCipher (eine verschlüsselte SQLite-Datei): wo der Schlüssel liegt, nie der Schlüssel selbst.  
+> env:NAME (eine Umgebungsvariable von PHP), file:/path (ihre erste Zeile),  
+> secret:NAME (secrets.ini \[SecretSettings\] Secrets\[NAME\]) oder x'<64 hex>'.  
+> Braucht das sqlite3 von PHP gegen SQLCipher gelinkt (PRAGMA cipher\_version antwortet);  
+> mit einem einfachen SQLite öffnet die Website die Datei nicht. Leer: nicht verschlüsselt.  
+
+Standard: leer.
+
+```ini
+<?php /* #?ini charset="utf-8"?
+# settings/override/site.ini.append.php
+[DatabaseSettings]
+SQLiteEncryptionKey=
+*/ ?>
+```
+
+## SQLiteLockDirectory
+
+> Das Verzeichnis der Sperrdateien des Schreib-Gates (<database>.writer-lock und  
+> .writer-queue). Leer: neben der Datenbank. Für eine Datenbank in einem LiteFS-  
+> Mount setzen (der Mount enthält nur Datenbanken), z. B. var/sqlite-locks.  
+
+Standard: leer.
+
+```ini
+<?php /* #?ini charset="utf-8"?
+# settings/override/site.ini.append.php
+[DatabaseSettings]
+SQLiteLockDirectory=
+*/ ?>
+```
+
 ## DatabaseImplementation
 
 Standard: `ezmysqli`.
@@ -206,12 +240,17 @@ UseSlaveServer=disabled
 > SlaverServerUser\[\]=nextgen  
 > SlaverServerPassword\[\]=nextgen  
 > SlaverServerDatabase\[\]=nextgen  
-> Since 6.0.15 a statement runs on the replica only when it is a plain SELECT, no transaction is open,  
-> nothing was written earlier in the request (the first write pins the rest of it to the primary), the  
-> request is an anonymous GET or HEAD web request (cronjobs, scripts, POST and signed-in users always use  
-> the primary) and the replica is current; any error there runs the statement on the primary.  
-> PostgreSQL, MySQL/MariaDB and Oracle (ezoracle); SQLite ignores the setting (one file, no replica).  
-> MySQL/MariaDB and Oracle: whether the replica's status is checked (enabled), or trusted (disabled)  
+> Seit 6.0.15 läuft eine Anweisung nur dann auf dem Replikat, wenn sie ein einfaches SELECT ist, keine Transaktion offen ist,  
+> früher in der Anfrage nichts geschrieben wurde (der erste Schreibvorgang bindet den Rest an den Primärserver), die  
+> Anfrage eine anonyme GET- oder HEAD-Webanfrage ist (Cronjobs, Skripte, POST und angemeldete Benutzer verwenden den  
+> Primärserver, siehe SignedInReadsReplica) und das Replikat aktuell ist; jeder Fehler dort führt die Anweisung auf  
+> dem Primärserver aus.  
+> PostgreSQL, MySQL/MariaDB und Oracle (ezoracle); SQLite ignoriert die Einstellung (eine Datei, kein Replikat).  
+> MySQL/MariaDB und Oracle: ob der Status des Replikats geprüft wird (enabled) oder ihm vertraut wird (disabled)  
+> MariaDB mit benannten Replikationsverbindungen (Multi-Source, CHANGE MASTER 'name' TO ...): Hat SHOW  
+> REPLICA STATUS keine Zeile, wird SHOW ALL REPLICAS STATUS gelesen. Ohne das Privileg REPLICA MONITOR (MariaDB) oder  
+> REPLICATION CLIENT kann der Status nicht gelesen werden: Die Anfrage liest den Primärserver, und die Debug-  
+> Ausgabe sagt, warum.  
 
 Standard: `enabled`.
 
@@ -223,9 +262,24 @@ SlaveServerStatusCheck=enabled
 */ ?>
 ```
 
+## SlaveServerConnectionName
+
+> MySQL/MariaDB: die Replikationsverbindung (MariaDB Connection\_name, MySQL Channel\_Name), deren Status  
+> entscheidet. Leer: die Standardverbindung, andernfalls muss jede benannte Verbindung lesbar sein.  
+
+Standard: leer.
+
+```ini
+<?php /* #?ini charset="utf-8"?
+# settings/override/site.ini.append.php
+[DatabaseSettings]
+SlaveServerConnectionName=
+*/ ?>
+```
+
 ## SlaveServerMaxLag
 
-> MySQL/MariaDB and Oracle: the most seconds the replica may be behind its primary to be read  
+> MySQL/MariaDB und Oracle: die meisten Sekunden, die das Replikat hinter seinem Primärserver liegen darf, um gelesen zu werden  
 
 Standard: `0`.
 
@@ -237,10 +291,46 @@ SlaveServerMaxLag=0
 */ ?>
 ```
 
+## SignedInReadsReplica
+
+> MySQL/MariaDB und PostgreSQL: ob GET- und HEAD-Anfragen angemeldeter Benutzer ebenfalls das Replikat lesen.  
+> Nur zusammen mit SlaveServerCatchUp (jede Anfrage wartet, bis das Replikat angewendet hat, was der  
+> Primärserver bei ihrem Beginn committet hatte, sonst liest sie den Primärserver) und einer GTID-/WAL-Position, auf die gewartet  
+> werden kann. Nie POST, Transaktionen, Schreibvorgänge oder Code, der nach dem Primärserver fragt. Eine Sitzung, die geschrieben hat, liest  
+> den Primärserver für SignedInPrimaryStickySeconds (in der Sitzung festgehalten, kein Cookie); ihre Anweisungen, bevor  
+> die Sitzung geladen ist, laufen auf dem Primärserver.  
+
+Standard: `disabled`.
+
+```ini
+<?php /* #?ini charset="utf-8"?
+# settings/override/site.ini.append.php
+[DatabaseSettings]
+SignedInReadsReplica=disabled
+*/ ?>
+```
+
+## SignedInPrimaryStickySeconds
+
+> Sekunden, die eine angemeldete Sitzung den Primärserver liest, nachdem sie geschrieben hat (Buchführung über Sitzung und Besuch zählt  
+> nicht); 0: nur das Aufholen hält sie konsistent  
+
+Standard: `10`.
+
+```ini
+<?php /* #?ini charset="utf-8"?
+# settings/override/site.ini.append.php
+[DatabaseSettings]
+SignedInPrimaryStickySeconds=10
+*/ ?>
+```
+
 ## SlaveServerCatchUp
 
-> MySQL/MariaDB: the replica must have applied the primary's GTID position of the start of the  
-> request (an edit is seen at once, on every node); Oracle: STANDBY\_MAX\_DATA\_DELAY on the standby  
+> MySQL/MariaDB: Das Replikat muss die GTID-Position des Primärservers vom Beginn der  
+> Anfrage angewendet haben (eine Bearbeitung ist sofort sichtbar, auf jedem Knoten); PostgreSQL: Der Standby muss die  
+> WAL-Position des Primärservers (pg\_current\_wal\_lsn()) vom Beginn der Anfrage wiedergegeben haben; Oracle:  
+> STANDBY\_MAX\_DATA\_DELAY auf dem Standby  
 
 Standard: `enabled`.
 
@@ -254,7 +344,7 @@ SlaveServerCatchUp=enabled
 
 ## SlaveServerCatchUpWait
 
-> MariaDB: how long (ms) the first statement waits for the replica to reach that position  
+> MariaDB und PostgreSQL: wie lange (ms) die erste Anweisung wartet, bis das Replikat diese Position erreicht  
 
 Standard: `100`.
 
@@ -268,7 +358,7 @@ SlaveServerCatchUpWait=100
 
 ## ConnectRetries
 
-> The number of times to reconnect if the first fails  
+> Wie oft neu verbunden wird, wenn die erste Verbindung scheitert  
 
 Standard: `0`.
 
@@ -426,20 +516,27 @@ InListChunkSizes[]
 
 ## ImplementationAlias
 
-> Alias for implementations  
-> Columnar databases: MonetDB (a whole site; \[MonetDBSettings\]) and ClickHouse (data tables and imports only;  
+> Alias für Implementierungen  
+> Datenbanken des MongoDB-Wire-Protokolls (expMongoDB mit dem Profil der Datenbank, expMongoWireProfile; Einstellungen  
+> in \[MongoWireSettings\]): FerretDB, Amazon DocumentDB, Azure Cosmos DB for MongoDB (Request Units und vCore)  
+> Spaltenorientierte Datenbanken: MonetDB (eine ganze Website; \[MonetDBSettings\]) und ClickHouse (nur Datentabellen und Importe;  
 > \[ClickHouseSettings\])  
-> Databases of the PostgreSQL wire protocol (expPostgreSQLWireDB; settings in \[PostgreSQLWireSettings\])  
-> PostgreSQL with an extension of its own (site databases): AlloyDB (Omni), TimescaleDB, Citus (Azure Cosmos DB for  
-> PostgreSQL is Citus)  
-> Analytical and streaming databases of the protocol (data table connections, not a site database)  
-> Apache Cassandra and ScyllaDB (expCassandraDB, expScyllaDB; settings in \[CassandraSettings\]): a data table connection and  
-> an import source, not a site database  
-> libSQL and Turso over HTTP (expLibSQLDB, the SQLite driver with a remote transport; settings in \[LibSQLSettings\])  
-> Document databases: Couchbase through SQL++ (expCouchbaseDB, \[CouchbaseSettings\]), Apache CouchDB through its HTTP  
-> API (expCouchDBDB, \[CouchDBSettings\]): data table connections and import sources, see their driver pages  
+> Datenbanken des PostgreSQL-Wire-Protokolls (expPostgreSQLWireDB; Einstellungen in \[PostgreSQLWireSettings\])  
+> PostgreSQL mit einer eigenen Erweiterung (Website-Datenbanken): AlloyDB (Omni), TimescaleDB, Citus (Azure Cosmos DB for  
+> PostgreSQL ist Citus)  
+> Analyse- und Streaming-Datenbanken des Protokolls (Datentabellen-Verbindungen, keine Website-Datenbank)  
+> Apache Cassandra und ScyllaDB (expCassandraDB, expScyllaDB; Einstellungen in \[CassandraSettings\]): eine Datentabellen-Verbindung und  
+> eine Importquelle, keine Website-Datenbank  
+> libSQL und Turso über HTTP (expLibSQLDB, der SQLite-Treiber mit einem entfernten Transport; Einstellungen in \[LibSQLSettings\])  
+> rqlite (verteiltes SQLite über Raft, seine HTTP-API) und Cloudflare D1 (seine REST-API): der SQLite-Treiber mit ihren  
+> eigenen Transporten; keiner hat interaktive Transaktionen (Einstellungen in \[RqliteSettings\] und \[LibSQLSettings\])  
+> Dokumentdatenbanken: Couchbase über SQL++ (expCouchbaseDB, \[CouchbaseSettings\]), Apache CouchDB über seine HTTP-  
+> API (expCouchDBDB, \[CouchDBSettings\]): Datentabellen-Verbindungen und Importquellen, siehe ihre Treiberseiten  
+> Graph- und Multi-Model-Datenbanken über HTTP (expGraphDB: das SQL wird so beantwortet, wie der CouchDB-Treiber es beantwortet): Neo4j  
+> (\[Neo4jSettings\]), Amazon Neptune (\[NeptuneSettings\]), ArangoDB (\[ArangoDBSettings\]), SurrealDB (\[SurrealDBSettings\]);  
+> Datentabellen-Verbindungen und Importquellen, siehe doc/eng-us/features/6.0/graph-databases.md  
 
-Standard: ein Hash mit 74: `mysql=eZMySQLiDB`, `mysqli=eZMySQLiDB`, `postgresql=eZPostgreSQLDB`, `ezmysql=eZMySQLiDB`, `ezmysqli=eZMySQLiDB`, `ezpostgresql=eZPostgreSQLDB`, `pgsql=eZPostgreSQLDB`, `sqlite3=eZSQLite3DB`, `mongodb=expMongoDB`, `sqlserver=expSQLServerDB`, `mssql=expSQLServerDB`, `sqlsrv=expSQLServerDB` ....
+Standard: ein Hash mit 96: `mysql=eZMySQLiDB`, `mysqli=eZMySQLiDB`, `postgresql=eZPostgreSQLDB`, `ezmysql=eZMySQLiDB`, `ezmysqli=eZMySQLiDB`, `ezpostgresql=eZPostgreSQLDB`, `pgsql=eZPostgreSQLDB`, `sqlite3=eZSQLite3DB`, `mongodb=expMongoDB`, `ferretdb=expFerretDB`, `ferret=expFerretDB`, `documentdb=expDocumentDB` ....
 
 ```ini
 <?php /* #?ini charset="utf-8"?
@@ -456,28 +553,28 @@ ImplementationAlias[ezpostgresql]=eZPostgreSQLDB
 ImplementationAlias[pgsql]=eZPostgreSQLDB
 ImplementationAlias[sqlite3]=eZSQLite3DB
 ImplementationAlias[mongodb]=expMongoDB
+ImplementationAlias[ferretdb]=expFerretDB
+ImplementationAlias[ferret]=expFerretDB
+ImplementationAlias[documentdb]=expDocumentDB
+ImplementationAlias[docdb]=expDocumentDB
+ImplementationAlias[cosmosdb]=expCosmosMongoDB
+ImplementationAlias[cosmos]=expCosmosMongoDB
+ImplementationAlias[cosmosdbvcore]=expCosmosVCoreDB
+ImplementationAlias[cosmosvcore]=expCosmosVCoreDB
 ImplementationAlias[sqlserver]=expSQLServerDB
 ImplementationAlias[mssql]=expSQLServerDB
 ImplementationAlias[sqlsrv]=expSQLServerDB
-ImplementationAlias[firebird]=expFirebirdDB
-ImplementationAlias[fb]=expFirebirdDB
-ImplementationAlias[db2]=expDb2DB
-ImplementationAlias[ibm_db2]=expDb2DB
-ImplementationAlias[informix]=expInformixDB
-ImplementationAlias[ifx]=expInformixDB
-ImplementationAlias[hana]=expHANADB
-ImplementationAlias[saphana]=expHANADB
-# ... 54 weitere in der ausgelieferten Datei
+# ... 76 weitere in der ausgelieferten Datei
 */ ?>
 ```
 
 ## MongoSQLFallback
 
-> MongoDB only (expMongoDB): a SELECT the adapter cannot turn into MongoDB operations  
-> (joins, GROUP BY with HAVING, UNION, derived tables) runs on an in-memory SQLite copy  
-> of the collections it names, so it gives the answer MySQL, PostgreSQL and SQLite give  
-> instead of an empty result. Needs PHP's sqlite3 extension; disabled = the empty result  
-> and a "MONGO TODO" warning, as before 6.0.15.  
+> Nur MongoDB (expMongoDB): Ein SELECT, das der Adapter nicht in MongoDB-Operationen umwandeln kann  
+> (Joins, GROUP BY mit HAVING, UNION, abgeleitete Tabellen), läuft auf einer SQLite-Kopie im Speicher  
+> der Sammlungen, die es nennt, sodass es die Antwort liefert, die MySQL, PostgreSQL und SQLite liefern,  
+> statt eines leeren Ergebnisses. Braucht die sqlite3-Erweiterung von PHP; disabled = das leere Ergebnis  
+> und eine Warnung "MONGO TODO", wie vor 6.0.15.  
 
 Standard: `enabled`.
 
@@ -491,7 +588,7 @@ MongoSQLFallback=enabled
 
 ## MongoSQLFallbackMaxRows
 
-> A collection with more documents than this is not copied: the statement is refused.  
+> Eine Sammlung mit mehr Dokumenten als diesen wird nicht kopiert: Die Anweisung wird abgelehnt.  
 
 Standard: `200000`.
 
@@ -505,7 +602,7 @@ MongoSQLFallbackMaxRows=200000
 
 ## MongoSQLFallbackLifetime
 
-> Seconds a copy keeps answering when no write went through the adapter in between.  
+> Sekunden, die eine Kopie weiter antwortet, wenn dazwischen kein Schreibvorgang über den Adapter lief.  
 
 Standard: `2`.
 

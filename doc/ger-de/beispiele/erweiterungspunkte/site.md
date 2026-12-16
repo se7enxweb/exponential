@@ -2,7 +2,7 @@
 title: Erweiterungspunkte in site.ini
 audience: developer, admin
 category: examples
-summary: Einstellungen von site.ini, die Handler, Klassen oder Verzeichnisse auflisten, die eine Erweiterung ergänzen kann (37, am Namen erkannt).
+summary: Einstellungen von site.ini, die Handler, Klassen oder Verzeichnisse auflisten, die eine Erweiterung ergänzen kann (38, am Namen erkannt).
 keywords: Erweiterungspunkt, Erweiterung, site.ini, extension point, handler, extension, hook
 type: generated
 generated: exp:help:examples
@@ -94,6 +94,18 @@ Ausgeliefert: `enabled`. [Die Einstellung](../ini-einstellungen/site/DatabaseSet
 # extension/expexample/settings/site.ini.append.php
 [DatabaseSettings]
 SlaveServerStatusCheck=enabled    # durch Ihre Klasse oder Ihren Wert ersetzen
+*/ ?>
+```
+
+## PageAnchorSettings ExistingLinkClasses
+
+Ausgeliefert: eine Liste mit 2: `exp-anchor`, `home-anchor`. [Die Einstellung](../ini-einstellungen/site/PageAnchorSettings.md#existinglinkclasses).
+
+```ini
+<?php /* #?ini charset="utf-8"?
+# extension/expexample/settings/site.ini.append.php
+[PageAnchorSettings]
+ExistingLinkClasses[]=expExampleExistingLinkClasse    # Ihre Klasse oder Ihr Wert, zur Liste hinzugefügt
 */ ?>
 ```
 

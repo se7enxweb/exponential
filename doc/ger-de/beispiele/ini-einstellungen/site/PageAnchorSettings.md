@@ -19,10 +19,10 @@ Bearbeiten Sie `settings/site.ini` nie selbst: Ein Update ersetzt die Datei. Sch
 
 ## PageAnchors
 
-> Direct links to headings, sections and cards: every heading of a page gets an id (a slug of its text) and a small  
-> "#" link after it, every section or card an id its first heading links to, and a page with enough sections an  
-> "On this page" list. Ids a template wrote are never changed. Documentation: doc/eng-us/features/6.0/page-anchors.md  
-> enabled: the siteaccess filters every HTML page it sends (response/preoutput). Disabled by default.  
+> Direkte Links zu Überschriften, Abschnitten und Karten: Jede Überschrift einer Seite erhält eine ID (einen Slug ihres Texts) und einen kleinen  
+> "#"-Link dahinter, jeder Abschnitt und jede Karte eine ID, auf die ihre erste Überschrift verlinkt, und eine Seite mit genügend Abschnitten eine  
+> Liste "On this page". IDs, die ein Template geschrieben hat, werden nie geändert. Dokumentation: doc/eng-us/features/6.0/page-anchors.md  
+> enabled: Der Siteaccess filtert jede HTML-Seite, die er sendet (response/preoutput). Standardmäßig ausgeschaltet.  
 
 Standard: `disabled`.
 
@@ -36,7 +36,7 @@ PageAnchors=disabled
 
 ## HeadingLevels
 
-> Heading levels that get ids and "#" links: single levels or a range (1..4)  
+> Überschriftenebenen, die IDs und "#"-Links erhalten: einzelne Ebenen oder ein Bereich (1..4)  
 
 Standard: eine Liste mit 1: `1..4`.
 
@@ -52,8 +52,8 @@ HeadingLevels[]=1..4
 
 ## ContainerSelectors
 
-> Elements that are a section or a card: their first heading links to them, and they get an id (the slug of that  
-> heading) when they have none. Simple selectors: tag, .class, #id, \[attr\], \[attr=value\], combined (div.card)  
+> Elemente, die ein Abschnitt oder eine Karte sind: Ihre erste Überschrift verlinkt auf sie, und sie erhalten eine ID (den Slug dieser  
+> Überschrift), wenn sie keine haben. Einfache Selektoren: tag, .class, #id, \[attr\], \[attr=value\], kombiniert (div.card)  
 
 Standard: eine Liste mit 3: `section`, `article`, `.card`.
 
@@ -71,7 +71,7 @@ ContainerSelectors[]=.card
 
 ## ContainerIdPrefix
 
-> A prefix for the ids given to a kind of container, e.g. the lines of a blog: ContainerIdPrefix\[.line-blog\_post\]=post  
+> Ein Präfix für die IDs, die einer Art von Container gegeben werden, z. B. den Zeilen eines Blogs: ContainerIdPrefix\[.line-blog\_post\]=post  
 
 Standard: eine leere Liste.
 
@@ -86,7 +86,7 @@ ContainerIdPrefix[]
 
 ## ExcludeSelectors
 
-> Nothing inside these elements is touched. A heading with class="no-anchor" or data-anchor="off" is left out too.  
+> Nichts innerhalb dieser Elemente wird angefasst. Eine Überschrift mit class="no-anchor" oder data-anchor="off" wird ebenfalls ausgelassen.  
 
 Standard: eine Liste mit 4: `nav`, `.exp-toc`, `.no-anchors`, `[data-anchors=off]`.
 
@@ -105,7 +105,7 @@ ExcludeSelectors[]=[data-anchors=off]
 
 ## ExistingLinkClasses
 
-> A heading that already holds a link with one of these classes keeps it (and the list uses its target)  
+> Eine Überschrift, die schon einen Link mit einer dieser Klassen enthält, behält ihn (und die Liste verwendet sein Ziel)  
 
 Standard: eine Liste mit 2: `exp-anchor`, `home-anchor`.
 
@@ -122,9 +122,9 @@ ExistingLinkClasses[]=home-anchor
 
 ## ContentSelector
 
-> The element that holds the page's own content: the "On this page" list lists its headings and goes right before the  
-> first of them (before the section or card it opens). A template can place the list itself with <!--exp-anchors:toc--> and keep it off a page with  
-> <!--exp-anchors:no-toc-->; <!--exp-anchors:off--> keeps the whole page as it is.  
+> Das Element, das den eigenen Inhalt der Seite enthält: Die Liste "On this page" listet seine Überschriften und steht direkt vor der  
+> ersten davon (vor dem Abschnitt oder der Karte, die sie eröffnet). Ein Template kann die Liste selbst mit <!--exp-anchors:toc--> platzieren und sie mit  
+> <!--exp-anchors:no-toc--> von einer Seite fernhalten; <!--exp-anchors:off--> lässt die ganze Seite, wie sie ist.  
 
 Standard: `main`.
 
@@ -138,7 +138,7 @@ ContentSelector=main
 
 ## ExcludeLayouts
 
-> Layouts the anchors stay out of (/layout/set/<layout>/...): a page made for paper or an outline has its own  
+> Layouts, von denen die Anker fernbleiben (/layout/set/<layout>/...): Eine für Papier oder eine Gliederung gemachte Seite hat ihre eigenen  
 
 Standard: eine Liste mit 2: `print`, `outline`.
 
@@ -155,15 +155,16 @@ ExcludeLayouts[]=outline
 
 ## Toc
 
-> enabled: a page with TocMinimum or more headings of TocLevels in the content gets the "On this page" list  
+> enabled: Eine Seite mit TocMinimum oder mehr Überschriften aus TocLevels im Inhalt erhält die Liste "On this page".  
+> Standardmäßig aus (Opt-in): Eine automatische Liste passt nicht in den Seitenfluss jedes Designs  
 
-Standard: `enabled`.
+Standard: `disabled`.
 
 ```ini
 <?php /* #?ini charset="utf-8"?
 # settings/override/site.ini.append.php
 [PageAnchorSettings]
-Toc=enabled
+Toc=disabled
 */ ?>
 ```
 
@@ -196,7 +197,7 @@ TocMinimum=4
 
 ## LinkText
 
-> The text of the link, its label for screen readers, and the title of the list (translated, context kernel/pageanchors)  
+> Der Text des Links, seine Beschriftung für Screenreader und der Titel der Liste (übersetzt, Kontext kernel/pageanchors)  
 
 Standard: `#`.
 
@@ -234,11 +235,11 @@ TocTitle=On this page
 
 ## OffsetSelectors
 
-> What covers the top of the window on this siteaccess (its design): the script measures the elements of these  
-> selectors that are fixed or sticky (a header bar, a sub-navigation, a notice bar, the website toolbar) at every  
-> jump, on resize and when they change size, and stops anchors that far below them plus OffsetGap pixels. Empty: any  
-> fixed or sticky bar across the top of the window. OffsetFallback (px, rem or em) when none of them is on screen;  
-> without JavaScript the design's stylesheet sets --exp-anchor-offset (per breakpoint).  
+> Was den oberen Rand des Fensters auf diesem Siteaccess (seinem Design) verdeckt: Das Skript misst die Elemente dieser  
+> Selektoren, die fixed oder sticky sind (eine Kopfleiste, eine Unternavigation, eine Hinweisleiste, die Website-Toolbar), bei jedem  
+> Sprung, bei Größenänderung und wenn sie ihre Größe ändern, und hält Anker so weit unter ihnen plus OffsetGap Pixel an. Leer: jede  
+> fixierte oder sticky Leiste über den oberen Rand des Fensters. OffsetFallback (px, rem oder em), wenn keines davon auf dem Bildschirm ist;  
+> ohne JavaScript setzt das Stylesheet des Designs --exp-anchor-offset (je Breakpoint).  
 
 Standard: eine leere Liste.
 
@@ -277,8 +278,8 @@ OffsetGap=8
 
 ## InjectAssets
 
-> enabled: the filter adds the stylesheet and the script below to the page head (paths from the web root, or URLs).  
-> disabled: the siteaccess loads them itself, e.g. through its own stylesheet and script lists.  
+> enabled: Der Filter fügt das Stylesheet und das Skript unten in den Head der Seite ein (Pfade ab dem Web-Root oder URLs).  
+> disabled: Der Siteaccess lädt sie selbst, z. B. über seine eigenen Stylesheet- und Skriptlisten.  
 
 Standard: `enabled`.
 

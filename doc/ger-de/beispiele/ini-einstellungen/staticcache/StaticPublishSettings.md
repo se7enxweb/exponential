@@ -3,13 +3,13 @@ title: staticcache.ini [StaticPublishSettings]
 audience: developer, admin
 category: examples
 summary: "Die Einstellungen von [StaticPublishSettings] in staticcache.ini: Enabled, TargetList, WorkDir, MaxSiteBytes, MaxFileBytes, Push, CommitName, CommitEmail ..."
-keywords: Einstellung, staticcache.ini, StaticPublishSettings, INI, setting, Enabled, TargetList, WorkDir, MaxSiteBytes, MaxFileBytes, Push, CommitName, CommitEmail, JobHistory, GitHubAPI, GitHubAPIURL, GitHubAppId, GitHubAppKey, GitHubOAuthClientId, FormEndpoint, FormTokenDays, FormRateLimit, FormRateWindow, FormFallbackText, FormFallbackLink, SearchMaxBytes, PublishDebounce, NotifyEmail, WebhookSecret
+keywords: Einstellung, staticcache.ini, StaticPublishSettings, INI, setting, Enabled, TargetList, WorkDir, MaxSiteBytes, MaxFileBytes, Push, CommitName, CommitEmail, JobHistory, DashboardSummaryTTL, GitHubAPI, GitHubAPIURL, GitHubAppId, GitHubAppKey, GitHubOAuthClientId, FormEndpoint, FormTokenDays, FormRateLimit, FormRateWindow, FormFallbackText, FormFallbackLink, SearchMaxBytes, PublishDebounce, NotifyEmail, WebhookSecret
 type: generated
 generated: exp:help:examples
 ---
 # staticcache.ini [StaticPublishSettings]
 
-Der Block `[StaticPublishSettings]` von `settings/staticcache.ini`, mit 24 Einstellung(en).
+Der Block `[StaticPublishSettings]` von `settings/staticcache.ini`, mit 25 Einstellung(en).
 
 Bearbeiten Sie `settings/staticcache.ini` nie selbst: Ein Update ersetzt die Datei. Schreiben Sie die Einstellungen, die Sie ändern, in ein Override, das Vorrang vor der ausgelieferten Datei hat:
 
@@ -155,6 +155,23 @@ Standard: `50`.
 # settings/override/staticcache.ini.append.php
 [StaticPublishSettings]
 JobHistory=50
+*/ ?>
+```
+
+## DashboardSummaryTTL
+
+> Wie lange der Dashboard-Block "Static publishing" je Ziel behält, ob ein Build auf seine Veröffentlichung wartet,  
+> in Sekunden. Das festzustellen führt git im Ordner des Ziels aus, daher liest das Dashboard es aus dem  
+> Cache (var/<site>/cache/admin-summary/), solange der letzte Lauf, der laufende Job sowie git-Index und HEAD  
+> des Ordners unverändert sind. Setup > Static publishing fragt git immer selbst. 0: kein Cache.  
+
+Standard: `600`.
+
+```ini
+<?php /* #?ini charset="utf-8"?
+# settings/override/staticcache.ini.append.php
+[StaticPublishSettings]
+DashboardSummaryTTL=600
 */ ?>
 ```
 

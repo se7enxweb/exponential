@@ -2,14 +2,14 @@
 title: exp:expodbcimport
 audience: developer, admin
 category: examples
-summary: Import the tables of an ODBC platform (Snowflake, BigQuery, Databricks, Teradata, OpenEdge, FileMaker, Exasol, Ingres) into the site's database or a data table connection.
+summary: Die Tabellen einer ODBC-Plattform (Snowflake, BigQuery, Databricks, Teradata, OpenEdge, FileMaker, Exasol, Ingres) in die Datenbank der Website oder eine Datentabellen-Verbindung importieren.
 keywords: Konsole, Befehl, exp:expodbcimport, expodbcimport, console, command, CLI, expodbcimport.php, exp:odbc:import
 type: generated
 generated: exp:help:examples
 ---
 # exp:expodbcimport
 
-Import the tables of an ODBC platform (Snowflake, BigQuery, Databricks, Teradata, OpenEdge, FileMaker, Exasol, Ingres) into the site's database or a data table connection.
+Die Tabellen einer ODBC-Plattform (Snowflake, BigQuery, Databricks, Teradata, OpenEdge, FileMaker, Exasol, Ingres) in die Datenbank der Website oder eine Datentabellen-Verbindung importieren.
 
 Skript `bin/php/expodbcimport.php`, Code in `kernel/private/classes/commands/expodbcimport.php`. Führen Sie es im Wurzelverzeichnis der Installation aus, als der Benutzer, unter dem der Webserver läuft:
 
@@ -42,15 +42,15 @@ Exit code: 0 done (or planned); 1 a table or row failed; 2 wrong options or no c
 
 | Option | Wert | Hilfe |
 |---|---|---|
-| `--source` | erforderlich | The data table connection to read (engine snowflake, bigquery, databricks, teradata, openedge, filemaker, exasol, ingres, or odbc with such a dialect) |
-| `--list` |  | List the tables of the source with their columns, and stop |
-| `--apply` |  | Make the tables and copy the rows (without it: show the plan only) |
-| `--dry-run` |  | Show the plan only (the default) |
-| `--connection` | erforderlich | The database to import into: site (the default) or the identifier of a data table connection |
-| `--tables` | erforderlich | Only these tables (a comma list; names as the source lists them) |
-| `--keys` | erforderlich | Primary keys of the new tables: table:column[+column],table:column ... (the source enforces none) |
-| `--prefix` | erforderlich | Put this in front of every table name (lower case letters, digits, _), e.g. wh_ |
-| `--mode` | erforderlich | create (the default: new tables only), append (add rows), replace (delete the rows first) |
+| `--source` | erforderlich | Die zu lesende Datentabellen-Verbindung (Engine snowflake, bigquery, databricks, teradata, openedge, filemaker, exasol, ingres oder odbc mit einem solchen Dialekt) |
+| `--list` |  | Die Tabellen der Quelle mit ihren Spalten auflisten und anhalten |
+| `--apply` |  | Die Tabellen anlegen und die Zeilen kopieren (ohne die Option: nur den Plan zeigen) |
+| `--dry-run` |  | Nur den Plan zeigen (der Standard) |
+| `--connection` | erforderlich | Die Datenbank, in die importiert wird: site (der Standard) oder der Bezeichner einer Datentabellen-Verbindung |
+| `--tables` | erforderlich | Nur diese Tabellen (eine Kommaliste; Namen so, wie die Quelle sie auflistet) |
+| `--keys` | erforderlich | Primärschlüssel der neuen Tabellen: table:column[+column],table:column ... (die Quelle erzwingt keine) |
+| `--prefix` | erforderlich | Dies vor jeden Tabellennamen setzen (Kleinbuchstaben, Ziffern, _), z. B. wh_ |
+| `--mode` | erforderlich | create (der Standard: nur neue Tabellen), append (Zeilen hinzufügen), replace (zuerst die Zeilen löschen) |
 | `--format` | erforderlich | text (Standard) oder json |
 
 Aus den Optionsdefinitionen im Code gelesen (`startup()`, `getOptions()`, `options()` oder `ezcConsoleOption`). Jedes Skript nimmt außerdem die Standardoptionen des Skript-Frameworks (`--help`, `--siteaccess`, `--debug`, `--quiet`, `--allow-root-user` ...).

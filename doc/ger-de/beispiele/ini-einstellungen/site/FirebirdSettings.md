@@ -11,10 +11,10 @@ generated: exp:help:examples
 
 Der Block `[FirebirdSettings]` von `settings/site.ini`, mit 6 Einstellung(en).
 
-> Firebird 4.0 and 5.0 (DatabaseImplementation=firebird, expFirebirdDB) over pdo\_firebird of PHP 8.4 or later.  
-> Server, Port, User, Password and Database come from \[DatabaseSettings\]; Database is an alias of the server's  
-> databases.conf or the path of the database file on the server. The database must exist (isql: CREATE DATABASE  
-> '...' PAGE\_SIZE 16384 DEFAULT CHARACTER SET UTF8): Firebird creates databases outside a connection.  
+> Firebird 4.0 und 5.0 (DatabaseImplementation=firebird, expFirebirdDB) über pdo\_firebird von PHP 8.4 oder neuer.  
+> Server, Port, User, Password und Database kommen aus \[DatabaseSettings\]; Database ist ein Alias aus der databases.conf  
+> des Servers oder der Pfad der Datenbankdatei auf dem Server. Die Datenbank muss existieren (isql: CREATE DATABASE  
+> '...' PAGE\_SIZE 16384 DEFAULT CHARACTER SET UTF8): Firebird legt Datenbanken außerhalb einer Verbindung an.  
 
 Bearbeiten Sie `settings/site.ini` nie selbst: Ein Update ersetzt die Datei. Schreiben Sie die Einstellungen, die Sie ändern, in ein Override, das Vorrang vor der ausgelieferten Datei hat:
 
@@ -24,7 +24,7 @@ Bearbeiten Sie `settings/site.ini` nie selbst: Ein Update ersetzt die Datei. Sch
 
 ## Role
 
-> The SQL role of the connection; empty: none  
+> Die SQL-Rolle der Verbindung; leer: keine  
 
 Standard: leer.
 
@@ -38,7 +38,7 @@ Role=
 
 ## Charset
 
-> The connection character set; UTF8 is the one Exponential's text needs  
+> Der Zeichensatz der Verbindung; UTF8 ist der, den der Text von Exponential braucht  
 
 Standard: `UTF8`.
 
@@ -52,7 +52,7 @@ Charset=UTF8
 
 ## DeadlockRetries
 
-> How often a single statement outside a transaction is sent again after an update conflict or a deadlock  
+> Wie oft eine einzelne Anweisung außerhalb einer Transaktion nach einem Update-Konflikt oder einem Deadlock erneut gesendet wird  
 
 Standard: `3`.
 
@@ -66,7 +66,7 @@ DeadlockRetries=3
 
 ## DeadlockRetryWait
 
-> Milliseconds before the first retry (doubled, tripled ... for the next)  
+> Millisekunden vor der ersten Wiederholung (verdoppelt, verdreifacht ... für die nächsten)  
 
 Standard: `50`.
 
@@ -80,7 +80,7 @@ DeadlockRetryWait=50
 
 ## ReconnectOnLoss
 
-> enabled: a lost connection outside a transaction is opened again (persistent Velocity workers)  
+> enabled: eine verlorene Verbindung außerhalb einer Transaktion wird erneut geöffnet (persistente Velocity-Worker)  
 
 Standard: `enabled`.
 
@@ -94,7 +94,7 @@ ReconnectOnLoss=enabled
 
 ## InListChunkSize
 
-> Values per IN list of generateSQLINStatement() (Firebird 4 takes 1,500)  
+> Werte pro IN-Liste von generateSQLINStatement() (Firebird 4 nimmt 1,500)  
 
 Standard: `1500`.
 

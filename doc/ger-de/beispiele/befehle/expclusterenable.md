@@ -2,14 +2,14 @@
 title: exp:expclusterenable
 audience: developer, admin
 category: examples
-summary: "Make the installation a one-node DFS cluster: the share, the cluster tables, the settings, the files moved in; a dry run unless --apply."
+summary: "Die Installation zu einem DFS-Cluster mit einem Knoten machen: die Freigabe, die Cluster-Tabellen, die Einstellungen, die Dateien hineinverschoben; ein Probelauf ohne --apply."
 keywords: Konsole, Befehl, exp:expclusterenable, expclusterenable, console, command, CLI, expclusterenable.php, exp:cluster:enable
 type: generated
 generated: exp:help:examples
 ---
 # exp:expclusterenable
 
-Make the installation a one-node DFS cluster: the share, the cluster tables, the settings, the files moved in; a dry run unless --apply.
+Die Installation zu einem DFS-Cluster mit einem Knoten machen: die Freigabe, die Cluster-Tabellen, die Einstellungen, die Dateien hineinverschoben; ein Probelauf ohne --apply.
 
 Skript `bin/php/expclusterenable.php`, Code in `kernel/private/classes/commands/expclusterenable.php`. Führen Sie es im Wurzelverzeichnis der Installation aus, als der Benutzer, unter dem der Webserver läuft:
 
@@ -48,9 +48,9 @@ options or the installation cannot be a cluster (its database, its own cluster s
 
 | Option | Wert | Hilfe |
 |---|---|---|
-| `--share` | erforderlich | the share folder, an absolute path outside the installation (default: dfs next to it) |
-| `--backend` | erforderlich | auto (the default: the site's database), mysqli, postgresql, sqlite, mongodb, oracle or sqlserver |
-| `--no-move` |  | do not move the stored files in now (run bin/php/clusterize.php yourself) |
+| `--share` | erforderlich | der Freigabeordner, ein absoluter Pfad außerhalb der Installation (Standard: dfs daneben) |
+| `--backend` | erforderlich | auto (der Standard: die Datenbank der Website), mysqli, postgresql, sqlite, mongodb, oracle oder sqlserver |
+| `--no-move` |  | die gespeicherten Dateien jetzt nicht hineinverschieben (selbst bin/php/clusterize.php ausführen) |
 | `--apply` |  | schreiben; ohne diese Option wird nichts geändert |
 
 Aus den Optionsdefinitionen im Code gelesen (`startup()`, `getOptions()`, `options()` oder `ezcConsoleOption`). Jedes Skript nimmt außerdem die Standardoptionen des Skript-Frameworks (`--help`, `--siteaccess`, `--debug`, `--quiet`, `--allow-root-user` ...).

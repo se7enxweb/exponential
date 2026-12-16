@@ -15,7 +15,7 @@ Wo eine Erweiterung sich über Einstellungen in den Kernel einklinkt: INI-Einste
 | INI-Datei | Aus | Einstellungen | Beispiele |
 |---|---|---|---|
 | [expservices.ini](expservices-expservices.md) | expservices | 7 | ForumClass, ForumContainerClass, TopicClass, ReplyClass, CommentClass, PollClass ... |
-| [ezjscore.ini](ezjscore-ezjscore.md) | ezjscore | 7 | Class, Class, Class, Class, Class, Class ... |
+| [ezjscore.ini](ezjscore-ezjscore.md) | ezjscore | 8 | Class, Class, Class, Class, Class, Class ... |
 | [ezoe.ini](ezoe-ezoe.md) | ezoe | 3 | UploadExtensionCheck, Plugins, ExternalPlugins |
 | [admininterface.ini](admininterface.md) | Kernel | 1 | PageHitClasses |
 | [audit.ini](audit.md) | Kernel | 25 | Sinks, Sinks, Sinks, Sinks, Sinks, Classes ... |
@@ -32,13 +32,14 @@ Wo eine Erweiterung sich über Einstellungen in den Kernel einklinkt: INI-Einste
 | [editorpolicies.ini](editorpolicies.md) | Kernel | 1 | Classes |
 | [error.ini](error.md) | Kernel | 3 | DefaultErrorHandler, ErrorHandler, ErrorHandler |
 | [exphelp.ini](exphelp.md) | Kernel | 2 | Providers, BookChecks |
-| [expqueue.ini](expqueue.md) | Kernel | 6 | Handler, Class, Handler, Class, Handler, Class |
+| [expqueue.ini](expqueue.md) | Kernel | 8 | Handler, Class, Handler, Class, Handler, Class ... |
 | [ezxml.ini](ezxml.md) | Kernel | 4 | HandlerClass, AliasClasses, HandlerClass, AliasClasses |
 | [file.ini](file.md) | Kernel | 5 | Handler, SystemUserCheck, Handlers, FileHandler, Listener |
 | [graphql.ini](graphql.md) | Kernel | 2 | ClassList, ExcludedClassList |
 | [image.ini](image.md) | Kernel | 16 | PreferredConverter, Filters, Filters, Filters, Filters, Filters ... |
 | [ini.ini](ini.md) | Kernel | 1 | ScopeProviders |
 | [kernelservices.ini](kernelservices.md) | Kernel | 25 | Class, Factory, Class, Factory, Class, Factory ... |
+| [layout.ini](layout.md) | Kernel | 6 | Handler, DefaultHandler, StripClasses, StripClasses, SubtreeClasses, StripClasses |
 | [ldap.ini](ldap.md) | Kernel | 2 | LDAPSearchFilters, LDAPGroupClass |
 | [mailpreferences.ini](mailpreferences.md) | Kernel | 11 | HandlerClass, HandlerClass, HandlerClass, HandlerClass, HandlerClass, HandlerClass ... |
 | [membermanagement.ini](membermanagement.md) | Kernel | 1 | GuardedClasses |
@@ -52,7 +53,7 @@ Wo eine Erweiterung sich über Einstellungen in den Kernel einklinkt: INI-Einste
 | [setup.ini](setup.md) | Kernel | 1 | TestClass |
 | [shop.ini](shop.md) | Kernel | 7 | MathHandler, ExchangeRatesUpdateHandler, ExtensionDirectories, ExtensionDirectories, Handler, ExtensionDirectories ... |
 | [shopaccount.ini](shopaccount.md) | Kernel | 4 | Repositories, ExtensionRepositories, Handler, Handler |
-| [site.ini](site.md) | Kernel | 37 | ClearListeners, purgeClass, purgeClass, ExcludeClasses, IncludeClasses, DatabaseImplementation ... |
+| [site.ini](site.md) | Kernel | 38 | ClearListeners, purgeClass, purgeClass, ExcludeClasses, IncludeClasses, DatabaseImplementation ... |
 | [smarty.ini](smarty.md) | Kernel | 2 | CompileCheck, SecurityStaticClassList |
 | [subitemscolumns.ini](subitemscolumns.md) | Kernel | 112 | Class, Class, Class, Class, Class, Class ... |
 | [syscard.ini](syscard.md) | Kernel | 1 | ProviderClasses |
@@ -60,6 +61,7 @@ Wo eine Erweiterung sich über Einstellungen in den Kernel einklinkt: INI-Einste
 | [twig.ini](twig.md) | Kernel | 1 | SecurityAllowedFilterList |
 | [uiswitch.ini](uiswitch.md) | Kernel | 2 | Class, Class |
 | [upload.ini](upload.md) | Kernel | 2 | ClassList, DefaultClass |
+| [usernotification.ini](usernotification.md) | Kernel | 1 | Class |
 | [webdav.ini](webdav.md) | Kernel | 2 | FolderClasses, FolderClass |
 | [workflow.ini](workflow.md) | Kernel | 1 | ExtensionDirectories |
 

@@ -10,12 +10,13 @@ generated: exp:help:examples
 ---
 # Das Modul graphql
 
-Name `GraphQL`, definiert in `kernel/graphql/module.php`. 2 Ansichten.
+Name `GraphQL`, definiert in `kernel/graphql/module.php`. 3 Ansichten.
 
 | Ansicht | Adresse | Richtlinienfunktionen |
 |---|---|---|
 | [playground](playground.md) | `/graphql/playground` | playground |
 | [query](query.md) | `/graphql/query` | query |
+| [token](token.md) | `/graphql/token` | query |
 
 - [Die Richtlinien dieses Moduls](../../richtlinien/graphql.md)
 

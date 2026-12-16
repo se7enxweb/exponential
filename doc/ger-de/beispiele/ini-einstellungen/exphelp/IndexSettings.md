@@ -165,11 +165,13 @@ AssetSuffixes[]=webp
 
 ## ExcludePatterns
 
-> Nie ausgeliefert, auch wenn versioniert (Shell-Muster auf den Pfad relativ zum Wurzelverzeichnis der Installation; ein Muster ohne  
-> "/" passt auch auf den Dateinamen): erzeugte Dokumentation, HTML, SVG (es kann Skripte enthalten) und PHP, und  
+> Nie ausgeliefert, auch wenn versioniert (Shell-Muster auf dem Pfad relativ zum Wurzelverzeichnis der Installation; ein Muster ohne  
+> "/" passt auch auf den Dateinamen): generierte Dokumentation, HTML, SVG (es kann Skripte enthalten) und PHP sowie  
 > doc/README.md (die Liste der Sprachverzeichnisse für Leser des Repositorys; die Hilfe wählt die Sprache)  
+> und die Changelog-Fragmente von Pull-Requests (doc/changelogs/<series>/unreleased/, nach dem Merge in den Changelog  
+> des Release auf main eingearbeitet: ./console exp:changelog fold)  
 
-Standard: eine Liste mit 6: `doc/eng-us/doxygen/*`, `doc/README.md`, `*.html`, `*.htm`, `*.svg`, `*.php`.
+Standard: eine Liste mit 7: `doc/eng-us/doxygen/*`, `doc/README.md`, `doc/changelogs/*/unreleased/*`, `*.html`, `*.htm`, `*.svg`, `*.php`.
 
 ```ini
 <?php /* #?ini charset="utf-8"?
@@ -179,6 +181,7 @@ Standard: eine Liste mit 6: `doc/eng-us/doxygen/*`, `doc/README.md`, `*.html`, `
 ExcludePatterns[]
 ExcludePatterns[]=doc/eng-us/doxygen/*
 ExcludePatterns[]=doc/README.md
+ExcludePatterns[]=doc/changelogs/*/unreleased/*
 ExcludePatterns[]=*.html
 ExcludePatterns[]=*.htm
 ExcludePatterns[]=*.svg

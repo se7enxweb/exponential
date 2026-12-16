@@ -2,7 +2,7 @@
 title: Richtlinien des Moduls content
 audience: developer, admin
 category: examples
-summary: Die Richtlinienfunktionen des Moduls content (27) und ihre Einschränkungen.
+summary: Die Richtlinienfunktionen des Moduls content (28) und ihre Einschränkungen.
 keywords: Richtlinie, Richtlinien, Rolle, Einschränkung, Berechtigung, content, policy, policies, role, limitation, permission
 type: generated
 generated: exp:help:examples
@@ -458,6 +458,24 @@ $role->appendPolicy( 'content', 'translations' );
 
 ```tpl
 {if fetch( 'user', 'has_access_to', hash( 'module', 'content', 'function', 'translations' ) )}
+    ...
+{/if}
+```
+
+## unlock
+
+Keine Ansicht des Moduls nennt sie; Code prüft sie (`eZUser::hasAccessTo( 'content', 'unlock' )` oder der Fetch `user/has_access_to`).
+
+Keine Einschränkungen: Die Richtlinie gilt ganz oder gar nicht.
+
+```php
+// Einer Rolle die Richtlinie geben (eZRole::appendPolicy( $module, $function, $limitations ))
+$role = eZRole::fetchByName( 'Editor' );
+$role->appendPolicy( 'content', 'unlock' );
+```
+
+```tpl
+{if fetch( 'user', 'has_access_to', hash( 'module', 'content', 'function', 'unlock' ) )}
     ...
 {/if}
 ```

@@ -10,7 +10,7 @@ generated: exp:help:examples
 ---
 # site.ini
 
-Die ausgelieferten Einstellungen von `settings/site.ini`: 85 Blöcke, 718 Einstellungen.
+Die ausgelieferten Einstellungen von `settings/site.ini`: 93 Blöcke, 806 Einstellungen.
 
 > Exponential-Konfigurationsdatei.  
 >
@@ -32,9 +32,9 @@ Die ausgelieferten Einstellungen von `settings/site.ini`: 85 Blöcke, 718 Einste
 | [Cache_twig](Cache_twig.md) | 4 |
 | [Cache_searchsuggest](Cache_searchsuggest.md) | 5 |
 | [SiteSearchSuggestSettings](SiteSearchSuggestSettings.md) | 10 |
-| [DatabaseSettings](DatabaseSettings.md) | 32 |
+| [DatabaseSettings](DatabaseSettings.md) | 37 |
 | [PageAnchorSettings](PageAnchorSettings.md) | 20 |
-| [SpeculationSettings](../../../../eng-us/examples/ini-settings/site/SpeculationSettings.md) | 7 |
+| [SpeculationSettings](SpeculationSettings.md) | 7 |
 | [Event](Event.md) | 1 |
 | [RunnableSettings](RunnableSettings.md) | 2 |
 | [ExtensionSettings](ExtensionSettings.md) | 6 |
@@ -50,12 +50,12 @@ Die ausgelieferten Einstellungen von `settings/site.ini`: 85 Blöcke, 718 Einste
 | [AdminEnvironment](AdminEnvironment.md) | 7 |
 | [AdminSiteAccessMenu](AdminSiteAccessMenu.md) | 5 |
 | [SiteDataSettings](SiteDataSettings.md) | 1 |
-| [SearchSettings](SearchSettings.md) | 14 |
+| [SearchSettings](SearchSettings.md) | 15 |
 | [UserSettings](UserSettings.md) | 45 |
 | [PasswordSettings](PasswordSettings.md) | 11 |
 | [PasswordChangeRequiredSettings](PasswordChangeRequiredSettings.md) | 1 |
 | [SignInSecondFactorSettings](SignInSecondFactorSettings.md) | 2 |
-| [PasskeySettings](PasskeySettings.md) | 21 |
+| [PasskeySettings](PasskeySettings.md) | 23 |
 | [ContentFieldMarkerSettings](ContentFieldMarkerSettings.md) | 1 |
 | [ReauthSettings](ReauthSettings.md) | 8 |
 | [ReauthGroup_account](ReauthGroup_account.md) | 2 |
@@ -70,14 +70,14 @@ Die ausgelieferten Einstellungen von `settings/site.ini`: 85 Blöcke, 718 Einste
 | [ConfigurationSettings](ConfigurationSettings.md) | 1 |
 | [SiteAccessRules](SiteAccessRules.md) | 2 |
 | [DesignSettings](DesignSettings.md) | 8 |
-| [SetupSettings](SetupSettings.md) | 6 |
-| [RegionalSettings](RegionalSettings.md) | 17 |
+| [SetupSettings](SetupSettings.md) | 8 |
+| [RegionalSettings](RegionalSettings.md) | 18 |
 | [UnitSettings](UnitSettings.md) | 2 |
 | [FileSettings](FileSettings.md) | 22 |
 | [PageLayoutHooks](PageLayoutHooks.md) | 1 |
 | [TemplateSettings](TemplateSettings.md) | 26 |
 | [TemplateBridgeSettings](TemplateBridgeSettings.md) | 4 |
-| [ContentSettings](ContentSettings.md) | 20 |
+| [ContentSettings](ContentSettings.md) | 24 |
 | [MailSettings](MailSettings.md) | 23 |
 | [ShopSettings](ShopSettings.md) | 4 |
 | [OverrideSettings](OverrideSettings.md) | 1 |
@@ -96,6 +96,7 @@ Die ausgelieferten Einstellungen von `settings/site.ini`: 85 Blöcke, 718 Einste
 | [SettingsViewSettings](SettingsViewSettings.md) | 5 |
 | [PostgreSQLWireSettings](PostgreSQLWireSettings.md) | 14 |
 | [SQLServerSettings](SQLServerSettings.md) | 18 |
+| [MongoWireSettings](MongoWireSettings.md) | 8 |
 | [MySQLWireSettings](MySQLWireSettings.md) | 13 |
 | [ODBCSettings](ODBCSettings.md) | 5 |
 | [MSAccessSettings](MSAccessSettings.md) | 6 |
@@ -105,8 +106,13 @@ Die ausgelieferten Einstellungen von `settings/site.ini`: 85 Blöcke, 718 Einste
 | [DuckDBSettings](DuckDBSettings.md) | 10 |
 | [CassandraSettings](CassandraSettings.md) | 21 |
 | [LibSQLSettings](LibSQLSettings.md) | 9 |
+| [RqliteSettings](RqliteSettings.md) | 1 |
 | [CouchbaseSettings](CouchbaseSettings.md) | 13 |
 | [CouchDBSettings](CouchDBSettings.md) | 9 |
+| [Neo4jSettings](Neo4jSettings.md) | 9 |
+| [NeptuneSettings](NeptuneSettings.md) | 9 |
+| [ArangoDBSettings](ArangoDBSettings.md) | 9 |
+| [SurrealDBSettings](SurrealDBSettings.md) | 10 |
 | [MonetDBSettings](MonetDBSettings.md) | 3 |
 | [ClickHouseSettings](ClickHouseSettings.md) | 6 |
 | [HANASettings](HANASettings.md) | 13 |

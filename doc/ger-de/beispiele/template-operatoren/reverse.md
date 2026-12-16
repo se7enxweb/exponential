@@ -26,6 +26,14 @@ Aus der Parameterliste oben gebildet; die Werte sind Platzhalter (die Template-H
 {$value|reverse}
 ```
 
+## In einem ausgelieferten Template
+
+Die erste Verwendung in den Templates dieser Installation, `design/standard/templates/opml_pagelayout.tpl` Zeile 19:
+
+```tpl
+*}{elseif and( is_set( $module_result.path ), $module_result.path|count )}{def $o_path = $module_result.path|reverse}{set $o_title = $o_path.0.text}{undef $o_path}{/if}{*
+```
+
 ## Siehe auch
 
 - [Alle Template-Operatoren](README.md)

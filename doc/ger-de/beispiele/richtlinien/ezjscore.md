@@ -17,7 +17,7 @@ Geprüft von den Ansichten: [call](../modulansichten/ezjscore/call.md).
 
 | Einschränkung | Werte stammen aus |
 |---|---|
-| FunctionList | fest: ezjsctemplate (ezjsctemplate), ezjscnode (ezjscnode), ezajaxuploader (ezajaxuploader) |
+| FunctionList | fest: expworkflow (expworkflow), ezjsctemplate (ezjsctemplate), ezjscnode (ezjscnode), ezajaxuploader (ezajaxuploader), usernotification (usernotification) |
 
 ```php
 // Einer Rolle die Richtlinie geben (eZRole::appendPolicy( $module, $function, $limitations ))

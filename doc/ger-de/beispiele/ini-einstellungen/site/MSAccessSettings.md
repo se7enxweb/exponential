@@ -11,9 +11,9 @@ generated: exp:help:examples
 
 Der Block `[MSAccessSettings]` von `settings/site.ini`, mit 6 Einstellung(en).
 
-> Microsoft Access (DatabaseImplementation=msaccess, expMSAccessDB): Database is the .accdb or .mdb file. Windows with  
-> Microsoft's Access Database Engine (x64) reads and writes. On Linux Access files are read by exp:access:import  
-> (MDBTools). Not for a site: use it to import data or for a small data table connection on Windows.  
+> Microsoft Access (DatabaseImplementation=msaccess, expMSAccessDB): Database ist die .accdb- oder .mdb-Datei. Windows mit  
+> der Access Database Engine (x64) von Microsoft liest und schreibt. Unter Linux werden Access-Dateien von exp:access:import gelesen  
+> (MDBTools). Nicht für eine Website: Verwenden Sie es, um Daten zu importieren, oder für eine kleine Datentabellen-Verbindung unter Windows.  
 
 Bearbeiten Sie `settings/site.ini` nie selbst: Ein Update ersetzt die Datei. Schreiben Sie die Einstellungen, die Sie ändern, in ein Override, das Vorrang vor der ausgelieferten Datei hat:
 
@@ -23,7 +23,7 @@ Bearbeiten Sie `settings/site.ini` nie selbst: Ein Update ersetzt die Datei. Sch
 
 ## Driver
 
-> empty: Microsoft Access Driver (\*.mdb, \*.accdb) on Windows, MDBTools elsewhere  
+> leer: Microsoft Access Driver (\*.mdb, \*.accdb) unter Windows, sonst MDBTools  
 
 Standard: leer.
 
@@ -37,7 +37,7 @@ Driver=
 
 ## ExtendedAnsiSQL
 
-> ANSI-92 mode (DEFAULT and DECIMAL in CREATE TABLE, BAND and BOR); ACE's driver only  
+> ANSI-92-Modus (DEFAULT und DECIMAL in CREATE TABLE, BAND und BOR); nur der Treiber von ACE  
 
 Standard: `enabled`.
 
@@ -51,7 +51,7 @@ ExtendedAnsiSQL=enabled
 
 ## ReadOnly
 
-> enabled: open the file read only  
+> enabled: die Datei schreibgeschützt öffnen  
 
 Standard: `disabled`.
 
@@ -65,7 +65,7 @@ ReadOnly=disabled
 
 ## Exclusive
 
-> enabled: no other process may open the file  
+> enabled: kein anderer Prozess darf die Datei öffnen  
 
 Standard: `disabled`.
 
@@ -91,7 +91,7 @@ ConnectionString=
 
 ## Layer
 
-> auto (the odbc extension first: only SQLTables lists Access's tables), odbc or pdo\_odbc  
+> auto (zuerst die odbc-Erweiterung: nur SQLTables listet die Tabellen von Access), odbc oder pdo\_odbc  
 
 Standard: `auto`.
 

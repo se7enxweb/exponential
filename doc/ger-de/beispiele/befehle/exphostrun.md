@@ -2,14 +2,14 @@
 title: exp:exphostrun
 audience: developer, admin
 category: examples
-summary: Run a console command (or, with --shell, a command line) in this installation on one host of settings/cluster.ini, over ssh.
+summary: Einen Konsolenbefehl (oder mit --shell eine Befehlszeile) in dieser Installation auf einem Host aus settings/cluster.ini über ssh ausführen.
 keywords: Konsole, Befehl, exp:exphostrun, exphostrun, console, command, CLI, exphostrun.php, exp:host:run
 type: generated
 generated: exp:help:examples
 ---
 # exp:exphostrun
 
-Run a console command (or, with --shell, a command line) in this installation on one host of settings/cluster.ini, over ssh.
+Einen Konsolenbefehl (oder mit --shell eine Befehlszeile) in dieser Installation auf einem Host aus settings/cluster.ini über ssh ausführen.
 
 Skript `bin/php/exphostrun.php`, Code in `kernel/private/classes/commands/exphostrun.php`. Führen Sie es im Wurzelverzeichnis der Installation aus, als der Benutzer, unter dem der Webserver läuft:
 

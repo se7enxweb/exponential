@@ -2,7 +2,7 @@
 title: Erweiterungspunkte in expqueue.ini
 audience: developer, admin
 category: examples
-summary: Einstellungen von expqueue.ini, die Handler, Klassen oder Verzeichnisse auflisten, die eine Erweiterung ergänzen kann (6, am Namen erkannt).
+summary: Einstellungen von expqueue.ini, die Handler, Klassen oder Verzeichnisse auflisten, die eine Erweiterung ergänzen kann (8, am Namen erkannt).
 keywords: Erweiterungspunkt, Erweiterung, expqueue.ini, extension point, handler, extension, hook
 type: generated
 generated: exp:help:examples
@@ -82,6 +82,30 @@ Ausgeliefert: `bulk`. [Die Einstellung](../ini-einstellungen/expqueue/JobType_im
 # extension/expexample/settings/expqueue.ini.append.php
 [JobType_image.alias.resync]
 Class=bulk    # durch Ihre Klasse oder Ihren Wert ersetzen
+*/ ?>
+```
+
+## JobType_graphql.webhook Handler
+
+Ausgeliefert: `expGraphQLWebhookQueueHandler`. [Die Einstellung](../ini-einstellungen/expqueue/JobType_graphql.webhook.md#handler).
+
+```ini
+<?php /* #?ini charset="utf-8"?
+# extension/expexample/settings/expqueue.ini.append.php
+[JobType_graphql.webhook]
+Handler=expGraphQLWebhookQueueHandler    # durch Ihre Klasse oder Ihren Wert ersetzen
+*/ ?>
+```
+
+## JobType_graphql.webhook Class
+
+Ausgeliefert: `editorial`. [Die Einstellung](../ini-einstellungen/expqueue/JobType_graphql.webhook.md#class).
+
+```ini
+<?php /* #?ini charset="utf-8"?
+# extension/expexample/settings/expqueue.ini.append.php
+[JobType_graphql.webhook]
+Class=editorial    # durch Ihre Klasse oder Ihren Wert ersetzen
 */ ?>
 ```
 

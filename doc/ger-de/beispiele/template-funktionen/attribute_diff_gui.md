@@ -33,7 +33,7 @@ Der Variablenname ist der `input_name` der Regel; der Wert ist ein Platzhalter.
 
 ## In einem ausgelieferten Template
 
-Die erste Verwendung in den Templates dieser Installation, `design/admin/templates/content/history.tpl` Zeile 124:
+Die erste Verwendung in den Templates dieser Installation, `design/admin/templates/content/history.tpl` Zeile 128:
 
 ```tpl
 {attribute_diff_gui view=diff attribute=$attr old=$oldVersion new=$newVersion diff=$diff[$attr.contentclassattribute_id]}

@@ -2,14 +2,14 @@
 title: exp:expclusterdeploy
 audience: developer, admin
 category: examples
-summary: "Deploy this installation on every host of settings/cluster.ini: exp:velocity deploy on each, with the host's own options."
+summary: "Diese Installation auf jedem Host aus settings/cluster.ini bereitstellen: exp:velocity deploy auf jedem, mit den eigenen Optionen des Hosts."
 keywords: Konsole, Befehl, exp:expclusterdeploy, expclusterdeploy, console, command, CLI, expclusterdeploy.php, exp:cluster:deploy
 type: generated
 generated: exp:help:examples
 ---
 # exp:expclusterdeploy
 
-Deploy this installation on every host of settings/cluster.ini: exp:velocity deploy on each, with the host's own options.
+Diese Installation auf jedem Host aus settings/cluster.ini bereitstellen: exp:velocity deploy auf jedem, mit den eigenen Optionen des Hosts.
 
 Skript `bin/php/expclusterdeploy.php`, Code in `kernel/private/classes/commands/expclusterdeploy.php`. Führen Sie es im Wurzelverzeichnis der Installation aus, als der Benutzer, unter dem der Webserver läuft:
 

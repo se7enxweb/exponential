@@ -187,12 +187,12 @@ StopWordThresholdPercent=60
 
 ## ExcludedSubtreeNodeIDs
 
-> Teilbäume, die aus der Suche herausgehalten werden, eine Knoten-ID pro Zeile: Der Knoten und alles darunter werden  
-> von der eingebauten Suchmaschine (content/search, content/advancedsearch, fetch( 'content', 'search' ) und die  
-> Suchvorschläge) nie gefunden, wer auch immer sucht. Ein Objekt wird ausgelassen, wenn sein Hauptknoten in einem  
-> solchen Teilbaum liegt. Verwenden Sie es für einen Test- oder Staging-Ordner, der lesbar bleiben, aber nicht gefunden  
-> werden soll. Der Index selbst wird nicht geändert: Eine aus der Liste entfernte ID wird sofort wieder gefunden.  
-> Leer: Nichts wird ausgelassen.  
+> Von der Suche ausgenommene Teilbäume, eine Knoten-ID pro Zeile: Der Knoten und alles darunter werden von der  
+> eingebauten Suchmaschine nie gefunden (content/search, content/advancedsearch, fetch( 'content', 'search' ) und die Such-  
+> vorschläge), egal wer sucht. Ein Objekt wird ausgelassen, wenn sein Hauptknoten in einem solchen Teilbaum liegt. Verwenden Sie es für einen  
+> Test- oder Staging-Ordner, der lesbar bleiben, aber nicht gefunden werden soll. Der Index selbst wird nicht geändert: Eine  
+> aus der Liste entfernte ID wird sofort wieder gefunden. Leer: Nichts wird ausgelassen.  
+> ExcludedSubtreeNodeIDs\[\]=1234  
 
 Standard: eine leere Liste.
 

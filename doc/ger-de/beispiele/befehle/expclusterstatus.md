@@ -2,14 +2,14 @@
 title: exp:expclusterstatus
 audience: developer, admin
 category: examples
-summary: "The state of this installation on every host of settings/cluster.ini: version, PHP, git head, maintenance and Velocity."
+summary: "Der Zustand dieser Installation auf jedem Host aus settings/cluster.ini: Version, PHP, Git-Head, Wartungsmodus und Velocity."
 keywords: Konsole, Befehl, exp:expclusterstatus, expclusterstatus, console, command, CLI, expclusterstatus.php, exp:cluster:status
 type: generated
 generated: exp:help:examples
 ---
 # exp:expclusterstatus
 
-The state of this installation on every host of settings/cluster.ini: version, PHP, git head, maintenance and Velocity.
+Der Zustand dieser Installation auf jedem Host aus settings/cluster.ini: Version, PHP, Git-Head, Wartungsmodus und Velocity.
 
 Skript `bin/php/expclusterstatus.php`, Code in `kernel/private/classes/commands/expclusterstatus.php`. Führen Sie es im Wurzelverzeichnis der Installation aus, als der Benutzer, unter dem der Webserver läuft:
 

@@ -13,7 +13,7 @@ Die Richtlinienfunktionen von `setup` und ihre Einschränkungen, aus `$FunctionL
 
 ## administrate
 
-Geprüft von den Ansichten: [maintenance](../modulansichten/setup/maintenance.md), [menu](../modulansichten/setup/menu.md), [session](../modulansichten/setup/session.md).
+Geprüft von den Ansichten: [maintenance](../modulansichten/setup/maintenance.md), [menu](../modulansichten/setup/menu.md), [session](../modulansichten/setup/session.md), [telemetry](../modulansichten/setup/telemetry.md).
 
 Keine Einschränkungen: Die Richtlinie gilt ganz oder gar nicht.
 

@@ -19,9 +19,9 @@ Bearbeiten Sie `settings/velocity.ini` nie selbst: Ein Update ersetzt die Datei.
 
 ## Hosts
 
-> Apache's ErrorDocument for the answers the server makes itself (403 for a  
-> path it refuses, 404 ...), per host name: Documents\[<status>\]=<file>, such  
-> as Plesk's error\_docs. Pages the application renders are not touched.  
+> Das ErrorDocument von Apache für die Antworten, die der Server selbst erzeugt (403 für einen  
+> Pfad, den er ablehnt, 404 ...), je Hostname: Documents\[<status>\]=<file>, etwa  
+> die error\_docs von Plesk. Seiten, die die Anwendung rendert, werden nicht angefasst.  
 
 Standard: eine leere Liste.
 

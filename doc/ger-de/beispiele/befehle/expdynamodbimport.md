@@ -2,14 +2,14 @@
 title: exp:expdynamodbimport
 audience: developer, admin
 category: examples
-summary: Import the tables of an Amazon DynamoDB region into the site's database or a data table connection.
+summary: Die Tabellen einer Amazon-DynamoDB-Region in die Datenbank der Website oder eine Datentabellen-Verbindung importieren.
 keywords: Konsole, Befehl, exp:expdynamodbimport, expdynamodbimport, console, command, CLI, expdynamodbimport.php, exp:dynamodb:import
 type: generated
 generated: exp:help:examples
 ---
 # exp:expdynamodbimport
 
-Import the tables of an Amazon DynamoDB region into the site's database or a data table connection.
+Die Tabellen einer Amazon-DynamoDB-Region in die Datenbank der Website oder eine Datentabellen-Verbindung importieren.
 
 Skript `bin/php/expdynamodbimport.php`, Code in `kernel/private/classes/commands/expdynamodbimport.php`. Führen Sie es im Wurzelverzeichnis der Installation aus, als der Benutzer, unter dem der Webserver läuft:
 

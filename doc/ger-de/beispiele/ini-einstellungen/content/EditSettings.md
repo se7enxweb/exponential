@@ -40,9 +40,10 @@ ExtensionDirectories[]
 > Eine Liste zusätzlicher Templates, die aus dem Template content/edit.tpl eingebunden werden  
 > Zum Beispiel  
 > AdditionalTemplates\[\]=content/edit/autosave.tpl  
-> bindet design:content/edit/autosave.tpl ein  
+> löst das Einbinden von design:content/edit/autosave.tpl aus  
+> Der Hinweis der Bearbeitungssperren (\[EditLockSettings\]): sagt nichts, solange Sperren ausgeschaltet sind  
 
-Standard: eine leere Liste.
+Standard: eine Liste mit 1: `content/edit/lock_notice.tpl`.
 
 ```ini
 <?php /* #?ini charset="utf-8"?
@@ -50,6 +51,7 @@ Standard: eine leere Liste.
 [EditSettings]
 # ein leeres "AdditionalTemplates[]" zuerst ersetzt die ausgelieferte Liste; ohne es werden die Einträge hinzugefügt
 AdditionalTemplates[]
+AdditionalTemplates[]=content/edit/lock_notice.tpl
 */ ?>
 ```
 

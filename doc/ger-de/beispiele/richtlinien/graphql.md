@@ -49,7 +49,7 @@ $role->appendPolicy( 'graphql', 'playground' );
 
 ## query
 
-Geprüft von den Ansichten: [query](../modulansichten/graphql/query.md).
+Geprüft von den Ansichten: [query](../modulansichten/graphql/query.md), [token](../modulansichten/graphql/token.md).
 
 Keine Einschränkungen: Die Richtlinie gilt ganz oder gar nicht.
 

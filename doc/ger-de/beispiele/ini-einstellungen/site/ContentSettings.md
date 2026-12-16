@@ -3,13 +3,13 @@ title: site.ini [ContentSettings]
 audience: developer, admin
 category: examples
 summary: "Die Einstellungen von [ContentSettings] in site.ini: SurplusNode, CacheDir, ViewCaching, CachedViewModes, ViewCacheTweaks, CachedViewPreferences, ComplexDisplayViewModes, CacheThreshold ..."
-keywords: Einstellung, site.ini, ContentSettings, INI, setting, SurplusNode, CacheDir, ViewCaching, CachedViewModes, ViewCacheTweaks, CachedViewPreferences, ComplexDisplayViewModes, CacheThreshold, EditDirtyObjectAction, PreViewCache, PreCacheSiteaccessArray, PreviewCacheUsers, StaticCache, StaticCacheHandler, CacheGenerationTimeout, ContentClassEditHandler, ContentObjectNameLimit, ContentObjectNameLimitSequence, DatatypeBlackListForExternal, RedirectAfterPublish
+keywords: Einstellung, site.ini, ContentSettings, INI, setting, SurplusNode, CacheDir, ViewCaching, CachedViewModes, ViewCacheTweaks, CachedViewPreferences, ComplexDisplayViewModes, CacheThreshold, EditDirtyObjectAction, NodeListDistinct, RequestObjectCache, RequestObjectCacheSize, RequestObjectCacheMaxAge, PreViewCache, PreCacheSiteaccessArray, PreviewCacheUsers, StaticCache, StaticCacheHandler, CacheGenerationTimeout, ContentClassEditHandler, ContentObjectNameLimit, ContentObjectNameLimitSequence, DatatypeBlackListForExternal, RedirectAfterPublish
 type: generated
 generated: exp:help:examples
 ---
 # site.ini [ContentSettings]
 
-Der Block `[ContentSettings]` von `settings/site.ini`, mit 20 Einstellung(en).
+Der Block `[ContentSettings]` von `settings/site.ini`, mit 24 Einstellung(en).
 
 Bearbeiten Sie `settings/site.ini` nie selbst: Ein Update ersetzt die Datei. Schreiben Sie die Einstellungen, die Sie ändern, in ein Override, das Vorrang vor der ausgelieferten Datei hat:
 
@@ -162,6 +162,94 @@ Standard: `showversions`.
 # settings/override/site.ini.append.php
 [ContentSettings]
 EditDirtyObjectAction=showversions
+*/ ?>
+```
+
+## NodeListDistinct
+
+> Ob die Knotenlisten (fetch( 'content', 'list' ) und 'tree', ihre Zählungen,  
+> subTreeByNodeID(), subTreeCountByNodeID(), subTreeMultiPaths()) die  
+> Datenbank nach SELECT DISTINCT fragen.  
+> auto    DISTINCT nur dort, wo ein Join der Abfrage einem Knoten mehr als eine  
+>         Zeile geben kann: eine Sortierung nach einem Attribut, dem Klassennamen oder einem Objektzustand, ein  
+>         Attributfilter auf ein Attribut oder den Klassennamen, ein erweiterter  
+>         Attributfilter, ein group\_by, eine Beschränkung Group oder StateGroup der  
+>         Leserichtlinien des Benutzers. Jede andere Liste lässt DISTINCT weg, und ihre  
+>         Zählung verwendet COUNT(\*): Jeder Knoten trifft dort auf ein Objekt, eine Klasse und eine  
+>         Namenszeile, sodass DISTINCT nichts entfernte und MariaDB und  
+>         MySQL nur dazu brachte, jede passende Zeile vor dem Limit in einer temporären Tabelle  
+>         zu sammeln (das Vorher/Nachher-Nachschlagen eines Forums brauchte 1.85 s statt 0.3 ms).  
+>         Bedingungen auf Knoten- und Objektspalten (path, depth, class, section,  
+>         owner, published, modified\_subnode, Sichtbarkeit, nur Hauptknoten, die  
+>         Beschränkungen Subtree, Node, Class, Section und Owner) zählen nicht.  
+> always  DISTINCT in jeder Knotenlisten-Abfrage und COUNT(DISTINCT node\_id) in jeder  
+>         Zählung, wie in jedem Release vor 6.0.15. Setzen Sie es, um sofort zu den  
+>         alten Abfragen zurückzukehren; jeder andere Wert als auto zählt als always.  
+> Die Listen enthalten so oder so dieselben Knoten in derselben Reihenfolge; nur Knoten, die  
+> bei jedem Sortierschlüssel gleich sind (etwa dasselbe Veröffentlichungsdatum), können in anderer  
+> Reihenfolge kommen, was keine Einstellung je festgelegt hat. Siehe doc/eng-us/guides/content-node-lists.md  
+
+Standard: `auto`.
+
+```ini
+<?php /* #?ini charset="utf-8"?
+# settings/override/site.ini.append.php
+[ContentSettings]
+NodeListDistinct=auto
+*/ ?>
+```
+
+## RequestObjectCache
+
+> Die Zeilen, die eine Anfrage immer wieder liest, für den Rest der Anfrage im Speicher  
+> behalten: ein Knoten nach ID ($node.parent in einem Template wird einmal je Knoten geholt),  
+> der Hauptknoten eines Objekts, die Zustandsverknüpfungen eines Objekts, eine URL nach ID und ein  
+> Benutzer nach ID. Eine Startseite mit Storylines fragte Hunderte Male nach demselben Elternknoten, Eigentümer und  
+> denselben Links. Jeder Schreibvorgang in die Tabellen, aus denen sie stammen, jedes  
+> Rollback und die Schreibpfade des Kernels (Veröffentlichen, Verschieben, Verbergen, Zustand, URL-Änderungen,  
+> Entfernen, eZContentObject::clearCache()) vergessen alle auf einmal, und jede  
+> Anfrage beginnt leer, auch in einem persistenten Velocity-Worker. Nur MySQL/MariaDB,  
+> PostgreSQL und SQLite; andere Datenbanken werden nie gecacht.  
+> enabled   die Zeilen behalten (der Standard)  
+> disabled  jedes Mal lesen, wie vor 6.0.15  
+> Siehe doc/eng-us/bc/6.0/request-object-cache.md  
+
+Standard: `enabled`.
+
+```ini
+<?php /* #?ini charset="utf-8"?
+# settings/override/site.ini.append.php
+[ContentSettings]
+RequestObjectCache=enabled
+*/ ?>
+```
+
+## RequestObjectCacheSize
+
+> Höchstens so viele Einträge; der am längsten nicht verwendete geht zuerst.  
+
+Standard: `2000`.
+
+```ini
+<?php /* #?ini charset="utf-8"?
+# settings/override/site.ini.append.php
+[ContentSettings]
+RequestObjectCacheSize=2000
+*/ ?>
+```
+
+## RequestObjectCacheMaxAge
+
+> Ein Eintrag, der älter als so viele Sekunden ist, wird erneut gelesen: Ein Skript, das lange läuft  
+> (ein Import, ein Cronjob), sieht, was andere Prozesse inzwischen geschrieben haben.  
+
+Standard: `30`.
+
+```ini
+<?php /* #?ini charset="utf-8"?
+# settings/override/site.ini.append.php
+[ContentSettings]
+RequestObjectCacheMaxAge=30
 */ ?>
 ```
 

@@ -11,10 +11,10 @@ generated: exp:help:examples
 
 Der Block `[MonetDBSettings]` von `settings/site.ini`, mit 3 Einstellung(en).
 
-> MonetDB (DatabaseImplementation=monetdb, expMonetDBDB): a whole site on a MonetDB server (Dec2023 and later), over  
-> MonetDB's own protocol MAPI in plain PHP (no extension). Server, Port (50000), User, Password and Database of  
-> \[DatabaseSettings\]; the database is made on the server with "monetdb create" (monetdbd). See the MonetDB driver  
-> documentation for what works and what does not.  
+> MonetDB (DatabaseImplementation=monetdb, expMonetDBDB): eine ganze Website auf einem MonetDB-Server (Dec2023 und neuer), über  
+> das eigene Protokoll MAPI von MonetDB in reinem PHP (keine Erweiterung). Server, Port (50000), User, Password und Database aus  
+> \[DatabaseSettings\]; die Datenbank wird auf dem Server mit "monetdb create" angelegt (monetdbd). Siehe die Dokumentation des MonetDB-Treibers  
+> für das, was funktioniert und was nicht.  
 
 Bearbeiten Sie `settings/site.ini` nie selbst: Ein Update ersetzt die Datei. Schreiben Sie die Einstellungen, die Sie ändern, in ein Override, das Vorrang vor der ausgelieferten Datei hat:
 
@@ -24,7 +24,7 @@ Bearbeiten Sie `settings/site.ini` nie selbst: Ein Update ersetzt die Datei. Sch
 
 ## Schema
 
-> The schema the site's tables are in; empty: the user's default schema (SET SCHEMA at every connection otherwise)  
+> Das Schema, in dem die Tabellen der Website liegen; leer: das Standardschema des Benutzers (sonst SET SCHEMA bei jeder Verbindung)  
 
 Standard: leer.
 
@@ -38,7 +38,7 @@ Schema=
 
 ## ConnectTimeout
 
-> Seconds to connect and log in  
+> Sekunden für Verbindungsaufbau und Anmeldung  
 
 Standard: `10`.
 
@@ -52,7 +52,7 @@ ConnectTimeout=10
 
 ## ReadTimeout
 
-> Seconds a statement may take  
+> Sekunden, die eine Anweisung dauern darf  
 
 Standard: `300`.
 

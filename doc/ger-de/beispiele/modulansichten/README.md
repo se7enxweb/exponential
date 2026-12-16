@@ -14,6 +14,7 @@ Jedes Modul des Kernels und der mitgelieferten Erweiterungen, aus seiner `module
 
 | Modul | Ansichten | Definiert in |
 |---|---|---|
+| [analytics](analytics/README.md) | 0 | `kernel/analytics/module.php` |
 | [apikey](apikey/README.md) | 1 | `kernel/apikey/module.php` |
 | [audit](audit/README.md) | 9 | `kernel/audit/module.php` |
 | [class](class/README.md) | 12 | `kernel/class/module.php` |
@@ -26,10 +27,11 @@ Jedes Modul des Kernels und der mitgelieferten Erweiterungen, aus seiner `module
 | [error](error/README.md) | 1 | `kernel/error/module.php` |
 | [exphelp](exphelp/README.md) | 16 | `kernel/exphelp/module.php` |
 | [expimageeditor](expimageeditor/README.md) | 1 | `extension/expimageeditor/modules/expimageeditor/module.php` |
+| [expworkflow](expworkflow/README.md) | 11 | `extension/expworkflow/modules/expworkflow/module.php` |
 | [ezinfo](ezinfo/README.md) | 3 | `kernel/ezinfo/module.php` |
 | [ezjscore](ezjscore/README.md) | 3 | `extension/ezjscore/modules/ezjscore/module.php` |
 | [ezoe](ezoe/README.md) | 8 | `extension/ezoe/modules/ezoe/module.php` |
-| [graphql](graphql/README.md) | 2 | `kernel/graphql/module.php` |
+| [graphql](graphql/README.md) | 3 | `kernel/graphql/module.php` |
 | [infocollector](infocollector/README.md) | 4 | `kernel/infocollector/module.php` |
 | [layout](layout/README.md) | 1 | `kernel/layout/module.php` |
 | [mailpreferences](mailpreferences/README.md) | 7 | `kernel/mailpreferences/module.php` |
@@ -46,7 +48,7 @@ Jedes Modul des Kernels und der mitgelieferten Erweiterungen, aus seiner `module
 | [secrets](secrets/README.md) | 1 | `kernel/secrets/module.php` |
 | [section](section/README.md) | 4 | `kernel/section/module.php` |
 | [settings](settings/README.md) | 2 | `kernel/settings/module.php` |
-| [setup](setup/README.md) | 47 | `kernel/setup/module.php` |
+| [setup](setup/README.md) | 48 | `kernel/setup/module.php` |
 | [shop](shop/README.md) | 37 | `kernel/shop/module.php` |
 | [state](state/README.md) | 6 | `kernel/state/module.php` |
 | [staticpublish](staticpublish/README.md) | 10 | `kernel/staticpublish/module.php` |
@@ -55,7 +57,9 @@ Jedes Modul des Kernels und der mitgelieferten Erweiterungen, aus seiner `module
 | [uiswitch](uiswitch/README.md) | 2 | `kernel/uiswitch/module.php` |
 | [url](url/README.md) | 3 | `kernel/url/module.php` |
 | [user](user/README.md) | 20 | `kernel/user/module.php` |
+| [usernotification](usernotification/README.md) | 4 | `kernel/usernotification/module.php` |
 | [visual](visual/README.md) | 7 | `kernel/visual/module.php` |
+| [webhook](webhook/README.md) | 0 | `kernel/webhook/module.php` |
 | [workflow](workflow/README.md) | 11 | `kernel/workflow/module.php` |
 
 - [Alle Beispiele](../README.md)

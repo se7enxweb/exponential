@@ -19,33 +19,49 @@ Bearbeiten Sie `settings/datatable.ini` nie selbst: Ein Update ersetzt die Datei
 
 ## Engines
 
-> The engines that may be used for a connection (sqlite, mysql, postgresql, oracle, sqlserver, mongodb, odbc, msaccess,  
+> Die Engines, die für eine Verbindung verwendet werden dürfen (sqlite, mysql, postgresql, oracle, sqlserver, mongodb, odbc, msaccess,  
 > firebird, duckdb, cockroachdb, yugabytedb, spanner, neon, supabase, aurorapostgresql, alloydb, timescaledb, citus,  
 > questdb, materialize, risingwave, cratedb, db2, informix, cassandra,  
-> scylladb, libsql, turso, couchbase, couchdb, hana, ase). firebird: Firebird 4 and 5 over pdo\_firebird of PHP 8.4 or later. duckdb: a DuckDB file in  
-> one of the SQLiteDirectories (.duckdb, .ddb or .db), through PHP's FFI extension. db2: IBM Db2 11.5 and 12.1,  
-> informix: IBM Informix 14.10 and 15 through its DRDA listener, both over pdo\_ibm or ibm\_db2. libsql: a libSQL server  
-> (sqld), turso: Turso's cloud, SQLite over HTTP with PHP's curl extension (options url and tls; the password is  
-> the auth token). hana: SAP HANA through SAP's HANA ODBC  
-> driver (the database is a schema; options odbc\_driver, layer, tenant, encrypt, connection\_string). ase: SAP ASE  
-> (Sybase) through FreeTDS's pdo\_dblib or ODBC (options layer, odbc\_driver); not tested against a server.  
-> odbc reaches any database through its ODBC driver, the SQL dialect in the connection's options (dialect=sqlserver,  
-> postgresql, mysql, sqlite, oracle or generic; odbc\_driver, connection\_string, layer); msaccess is an Access file in  
-> one of the SQLiteDirectories (Windows with Microsoft's Access driver; on Linux use exp:access:import instead).  
-> cockroachdb, yugabytedb, spanner (PostgreSQL dialect, through PGAdapter), neon, supabase and aurorapostgresql are databases of the  
-> PostgreSQL wire protocol (PHP's pgsql extension; options sslmode and pooler). alloydb (AlloyDB Omni), timescaledb and  
-> citus (also Azure Cosmos DB for PostgreSQL) are PostgreSQL with an extension of its own; questdb, materialize, risingwave  
-> and cratedb are analytical and streaming databases of the protocol without sequences: a new row names its own id.  
-> cassandra and scylladb: Apache Cassandra and ScyllaDB through CQL (PHP 8.1 and the library mroosz/php-cassandra; Database  
-> is the keyspace; options ssl, ssl\_ca, consistency); see the Cassandra and ScyllaDB driver page for what they answer.  
-> couchbase: a scope of a Couchbase bucket through the Query service's SQL++ (Database bucket.scope; options ssl, ssl\_ca,  
-> scan\_consistency); couchdb: a CouchDB database through its HTTP API, the SQL answered on an in-memory SQLite copy  
-> (options ssl, ssl\_ca). Both need PHP's curl extension; see the Couchbase and CouchDB driver pages.  
-> monetdb: a MonetDB server over its own protocol (no PHP extension; option schema). clickhouse: a ClickHouse server over  
-> HTTP (curl or PHP's HTTP stream; options secure and verify\_tls): no transactions and no enforced keys, for analytics  
-> tables written in chunks.  
+> scylladb, libsql, turso, couchbase, couchdb, neo4j, neptune, arangodb, surrealdb, hana, ase). firebird: Firebird 4 und 5 über pdo\_firebird von PHP 8.4 oder neuer. duckdb: eine DuckDB-Datei in  
+> einem der SQLiteDirectories (.duckdb, .ddb oder .db), über die FFI-Erweiterung von PHP. db2: IBM Db2 11.5 und 12.1,  
+> informix: IBM Informix 14.10 und 15 über seinen DRDA-Listener, beide über pdo\_ibm oder ibm\_db2. libsql: ein libSQL-Server  
+> (sqld), turso: die Cloud von Turso, SQLite über HTTP mit der curl-Erweiterung von PHP (Optionen url und tls; das Passwort ist  
+> das Auth-Token). hana: SAP HANA über den HANA-ODBC-Treiber  
+> von SAP (die Datenbank ist ein Schema; Optionen odbc\_driver, layer, tenant, encrypt, connection\_string). ase: SAP ASE  
+> (Sybase) über pdo\_dblib von FreeTDS oder ODBC (Optionen layer, odbc\_driver); nicht gegen einen Server getestet.  
+> odbc erreicht jede Datenbank über ihren ODBC-Treiber, der SQL-Dialekt steht in den Optionen der Verbindung (dialect=sqlserver,  
+> postgresql, mysql, sqlite, oracle oder generic; odbc\_driver, connection\_string, layer); msaccess ist eine Access-Datei in  
+> einem der SQLiteDirectories (Windows mit dem Access-Treiber von Microsoft; unter Linux stattdessen exp:access:import verwenden).  
+> cockroachdb, yugabytedb, spanner (PostgreSQL-Dialekt, über PGAdapter), neon, supabase und aurorapostgresql sind Datenbanken des  
+> PostgreSQL-Wire-Protokolls (die pgsql-Erweiterung von PHP; Optionen sslmode und pooler). alloydb (AlloyDB Omni), timescaledb und  
+> citus (auch Azure Cosmos DB for PostgreSQL) sind PostgreSQL mit einer eigenen Erweiterung; questdb, materialize, risingwave  
+> und cratedb sind Analyse- und Streaming-Datenbanken des Protokolls ohne Sequenzen: Eine neue Zeile nennt ihre eigene ID.  
+> cassandra und scylladb: Apache Cassandra und ScyllaDB über CQL (PHP 8.1 und die Bibliothek mroosz/php-cassandra; Database  
+> ist der Keyspace; Optionen ssl, ssl\_ca, consistency); siehe die Treiberseite zu Cassandra und ScyllaDB für das, was sie beantworten.  
+> couchbase: ein Scope eines Couchbase-Buckets über SQL++ des Query-Dienstes (Database bucket.scope; Optionen ssl, ssl\_ca,  
+> scan\_consistency); couchdb: eine CouchDB-Datenbank über ihre HTTP-API, das SQL wird auf einer SQLite-Kopie im Speicher beantwortet  
+> (Optionen ssl, ssl\_ca). Beide brauchen die curl-Erweiterung von PHP; siehe die Treiberseiten zu Couchbase und CouchDB.  
+> neo4j, neptune, arangodb, surrealdb: die Graphdatenbanken Neo4j (Cypher), Amazon Neptune (openCypher; nicht getestet, nur  
+> AWS), ArangoDB (AQL) und SurrealDB (SurrealQL) über HTTP, das SQL wird wie bei couchdb beantwortet (Optionen ssl, ssl\_ca;  
+> surrealdb: namespace); siehe die Seite zu den Graphdatenbanken.  
+> monetdb: ein MonetDB-Server über sein eigenes Protokoll (keine PHP-Erweiterung; Option schema). clickhouse: ein ClickHouse-Server über  
+> HTTP (curl oder der HTTP-Stream von PHP; Optionen secure und verify\_tls): keine Transaktionen und keine erzwungenen Schlüssel, für Analyse-  
+> tabellen, die in Blöcken geschrieben werden.  
+> snowflake, bigquery, databricks, teradata, openedge, filemaker, exasol, ingres: diese Plattformen über die ODBC-Treiber  
+> ihrer Hersteller (expODBCDB mit der Plattform als Dialekt; Optionen odbc\_driver, odbc\_dsn, connection\_string, layer):  
+> Datentabellen und exp:odbc:import, keine Website-Datenbanken. Siehe die Seite zu den ODBC-Plattformen.  
+> redis, valkey, riak, rethinkdb, ravendb: Importquellen, nie als Datenbank von Datentabellen geöffnet. Eine Verbindung  
+> dieser Engines nennt den Speicher für ihren Importbefehl (exp:redis:import --source=<identifier>, exp:valkey:import,  
+> exp:riak:import, exp:rethinkdb:import, exp:ravendb:import). Database ist die Nummer der logischen Datenbank (redis, valkey),  
+> der Bucket-Typ (riak) oder die Datenbank (rethinkdb, ravendb); Optionen TLS, SSLCA, VerifyTLS und für RavenDB das  
+> Client-Zertifikat SSLCert und SSLKey (PEM-Dateien). Siehe die Seite "Key-value imports".  
+> dynamodb, firestore, datastore und cosmosdb: Amazon DynamoDB (Database die Region, User die Access-Key-ID), Google  
+> Firestore (Database project oder project/database), Google Cloud Datastore (Database project oder project/namespace) und  
+> Azure Cosmos DB for NoSQL (Server das Konto, Database die Datenbank-ID) über ihre HTTP-APIs (curl); nur  
+> Importquellen, gelesen von exp:dynamodb:import, exp:firestore:import, exp:datastore:import und exp:cosmosdb:import (Optionen tls,  
+> ssl\_ca, verify\_tls); siehe die Seite zum Import aus Cloud-Dokumentdatenbanken.  
 
-Standard: eine Liste mit 35: `sqlite`, `mysql`, `postgresql`, `oracle`, `sqlserver`, `mongodb`, `odbc`, `msaccess`, `firebird`, `duckdb`, `cockroachdb`, `yugabytedb` ....
+Standard: eine Liste mit 56: `sqlite`, `mysql`, `postgresql`, `oracle`, `sqlserver`, `mongodb`, `odbc`, `msaccess`, `firebird`, `duckdb`, `cockroachdb`, `yugabytedb` ....
 
 ```ini
 <?php /* #?ini charset="utf-8"?
@@ -73,7 +89,7 @@ Engines[]=alloydb
 Engines[]=timescaledb
 Engines[]=citus
 Engines[]=questdb
-# ... 15 weitere in der ausgelieferten Datei
+# ... 36 weitere in der ausgelieferten Datei
 */ ?>
 ```
 

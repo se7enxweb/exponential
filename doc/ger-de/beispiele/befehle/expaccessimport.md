@@ -2,14 +2,14 @@
 title: exp:expaccessimport
 audience: developer, admin
 category: examples
-summary: Import the tables of a Microsoft Access file (.accdb, .mdb) into the site's database or a data table connection.
+summary: Die Tabellen einer Microsoft-Access-Datei (.accdb, .mdb) in die Datenbank der Website oder eine Datentabellen-Verbindung importieren.
 keywords: Konsole, Befehl, exp:expaccessimport, expaccessimport, console, command, CLI, expaccessimport.php, exp:access:import
 type: generated
 generated: exp:help:examples
 ---
 # exp:expaccessimport
 
-Import the tables of a Microsoft Access file (.accdb, .mdb) into the site's database or a data table connection.
+Die Tabellen einer Microsoft-Access-Datei (.accdb, .mdb) in die Datenbank der Website oder eine Datentabellen-Verbindung importieren.
 
 Skript `bin/php/expaccessimport.php`, Code in `kernel/private/classes/commands/expaccessimport.php`. Führen Sie es im Wurzelverzeichnis der Installation aus, als der Benutzer, unter dem der Webserver läuft:
 
@@ -41,16 +41,16 @@ Exit code: 0 done (or planned); 1 a table or row failed; 2 wrong options or an u
 
 | Option | Wert | Hilfe |
 |---|---|---|
-| `--list` |  | List the tables of the file with their columns, and stop |
-| `--apply` |  | Make the tables and copy the rows (without it: show the plan only) |
-| `--dry-run` |  | Show the plan only (the default) |
-| `--connection` | erforderlich | The database to import into: site (the default) or the identifier of a data table connection |
-| `--tables` | erforderlich | Only these Access tables (a comma list; names as in the file) |
-| `--prefix` | erforderlich | Put this in front of every table name (lower case letters, digits, _), e.g. shop_ |
-| `--mode` | erforderlich | create (the default: new tables only), append (add rows), replace (delete the rows first) |
-| `--reader` | erforderlich | auto (the default), mdbtools or odbc |
-| `--mdbtools-bin` | erforderlich | The directory of the MDBTools programs (default: the PATH) |
-| `--driver` | erforderlich | The ODBC driver for --reader=odbc (default: Microsoft Access Driver (*.mdb, *.accdb)) |
+| `--list` |  | Die Tabellen der Datei mit ihren Spalten auflisten und anhalten |
+| `--apply` |  | Die Tabellen anlegen und die Zeilen kopieren (ohne die Option: nur den Plan zeigen) |
+| `--dry-run` |  | Nur den Plan zeigen (der Standard) |
+| `--connection` | erforderlich | Die Datenbank, in die importiert wird: site (der Standard) oder der Bezeichner einer Datentabellen-Verbindung |
+| `--tables` | erforderlich | Nur diese Access-Tabellen (eine Kommaliste; Namen wie in der Datei) |
+| `--prefix` | erforderlich | Dies vor jeden Tabellennamen setzen (Kleinbuchstaben, Ziffern, _), z. B. shop_ |
+| `--mode` | erforderlich | create (der Standard: nur neue Tabellen), append (Zeilen hinzufügen), replace (zuerst die Zeilen löschen) |
+| `--reader` | erforderlich | auto (der Standard), mdbtools oder odbc |
+| `--mdbtools-bin` | erforderlich | Das Verzeichnis der MDBTools-Programme (Standard: der PATH) |
+| `--driver` | erforderlich | Der ODBC-Treiber für --reader=odbc (Standard: Microsoft Access Driver (*.mdb, *.accdb)) |
 | `--format` | erforderlich | text (Standard) oder json |
 
 Aus den Optionsdefinitionen im Code gelesen (`startup()`, `getOptions()`, `options()` oder `ezcConsoleOption`). Jedes Skript nimmt außerdem die Standardoptionen des Skript-Frameworks (`--help`, `--siteaccess`, `--debug`, `--quiet`, `--allow-root-user` ...).

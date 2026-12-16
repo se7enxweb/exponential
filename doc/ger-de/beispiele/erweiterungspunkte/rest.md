@@ -27,7 +27,7 @@ PrefixFilterClass=ezpRestDefaultRegexpPrefixFilter    # durch Ihre Klasse oder I
 
 ## ApiProvider ProviderClass
 
-Ausgeliefert: ein Hash mit 4: `auth=ezpRestAuthProvider`, `help=expHelpRestProvider`, `graphql=expGraphQLRestProvider`, `migration=expMigrationRestProvider`. [Die Einstellung](../ini-einstellungen/rest/ApiProvider.md#providerclass).
+Ausgeliefert: ein Hash mit 6: `auth=ezpRestAuthProvider`, `help=expHelpRestProvider`, `graphql=expGraphQLRestProvider`, `content=expContentApiRestProvider`, `openapi.json=expContentApiSpecProvider`, `migration=expMigrationRestProvider`. [Die Einstellung](../ini-einstellungen/rest/ApiProvider.md#providerclass).
 
 ```ini
 <?php /* #?ini charset="utf-8"?

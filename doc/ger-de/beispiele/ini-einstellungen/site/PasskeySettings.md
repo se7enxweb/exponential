@@ -3,13 +3,13 @@ title: site.ini [PasskeySettings]
 audience: developer, admin
 category: examples
 summary: "Die Einstellungen von [PasskeySettings] in site.ini: Passkeys, SignInForm, RelyingPartyID, RelyingPartyName, AllowedOrigins, UserVerification, Algorithms, ChallengeSeconds ..."
-keywords: Einstellung, site.ini, PasskeySettings, INI, setting, Passkeys, SignInForm, RelyingPartyID, RelyingPartyName, AllowedOrigins, UserVerification, Algorithms, ChallengeSeconds, MaxPerUser, Attestation, RelyingPartyIDMap, AuthenticatorNames, Policy, PasswordSignIn, GroupPolicy, GroupPasswordSignIn, UserPolicy, UserPasswordSignIn, PolicyHandlers, ExemptViews, ConsoleSlots
+keywords: Einstellung, site.ini, PasskeySettings, INI, setting, Passkeys, SignInForm, RelyingPartyID, RelyingPartyName, AllowedOrigins, UserVerification, Algorithms, ChallengeSeconds, MaxPerUser, Attestation, RelyingPartyIDMap, AuthenticatorNames, Policy, PasswordSignIn, GroupPolicy, GroupPasswordSignIn, UserPolicy, UserPasswordSignIn, PolicyHandlers, ExemptViews, PromptExcludeUserIDs, PromptExcludeGroupIDs, ConsoleSlots
 type: generated
 generated: exp:help:examples
 ---
 # site.ini [PasskeySettings]
 
-Der Block `[PasskeySettings]` von `settings/site.ini`, mit 21 Einstellung(en).
+Der Block `[PasskeySettings]` von `settings/site.ini`, mit 23 Einstellung(en).
 
 Bearbeiten Sie `settings/site.ini` nie selbst: Ein Update ersetzt die Datei. Schreiben Sie die Einstellungen, die Sie ändern, in ein Override, das Vorrang vor der ausgelieferten Datei hat:
 
@@ -334,6 +334,44 @@ ExemptViews[]=user/password
 ExemptViews[]=user2fa
 ExemptViews[]=ezjscore
 ExemptViews[]=user/preferences
+*/ ?>
+```
+
+## PromptExcludeUserIDs
+
+> Konten, die nie aufgefordert werden, einen Passkey zu verwenden (Anleitung: "Accounts without passkey  
+> prompts"). Nur diese Einstellungen entscheiden das; der Benutzer kann es nicht ändern. Ein aufgeführtes Konto:  
+> "Verify it's you" fragt zuerst ohne Passkey (das Passwort oder das Passwort und den  
+> Code der Authenticator-App) und bietet seine Passkeys nur als "Or:" an; es wird nie durch Policy=preferred aufgefordert,  
+> einen Passkey hinzuzufügen (required bleibt required); und der Browser, mit dem es sich anmeldet,  
+> startet kein Passkey-Autofill im Anmeldeformular (Cookie ExpPasskeyQuiet, gesetzt, solange  
+> das Konto angemeldet ist, gelöscht, wenn sich dort ein nicht aufgeführtes Konto anmeldet).  
+> Seine gespeicherten Passkeys bleiben und melden weiterhin an, wenn sie bewusst gewählt werden.  
+> Eine Benutzer-Objekt-ID oder ein Anmeldename pro Zeile: PromptExcludeUserIDs\[\]=14  
+
+Standard: eine leere Liste.
+
+```ini
+<?php /* #?ini charset="utf-8"?
+# settings/override/site.ini.append.php
+[PasskeySettings]
+# ein leeres "PromptExcludeUserIDs[]" zuerst ersetzt die ausgelieferte Liste; ohne es werden die Einträge hinzugefügt
+PromptExcludeUserIDs[]
+*/ ?>
+```
+
+## PromptExcludeGroupIDs
+
+> Eine Objekt-ID einer Benutzergruppe pro Zeile: PromptExcludeGroupIDs\[\]=12  
+
+Standard: eine leere Liste.
+
+```ini
+<?php /* #?ini charset="utf-8"?
+# settings/override/site.ini.append.php
+[PasskeySettings]
+# ein leeres "PromptExcludeGroupIDs[]" zuerst ersetzt die ausgelieferte Liste; ohne es werden die Einträge hinzugefügt
+PromptExcludeGroupIDs[]
 */ ?>
 ```
 

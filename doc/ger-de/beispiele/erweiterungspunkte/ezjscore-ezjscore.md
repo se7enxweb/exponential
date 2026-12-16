@@ -2,7 +2,7 @@
 title: Erweiterungspunkte in ezjscore.ini
 audience: developer, admin
 category: examples
-summary: Einstellungen von ezjscore.ini, die Handler, Klassen oder Verzeichnisse auflisten, die eine Erweiterung ergänzen kann (7, am Namen erkannt).
+summary: Einstellungen von ezjscore.ini, die Handler, Klassen oder Verzeichnisse auflisten, die eine Erweiterung ergänzen kann (8, am Namen erkannt).
 keywords: Erweiterungspunkt, Erweiterung, ezjscore.ini, extension point, handler, extension, hook
 type: generated
 generated: exp:help:examples
@@ -58,6 +58,18 @@ Ausgeliefert: `expDebugBarServerFunctions`. [Die Einstellung](../ini-einstellung
 # extension/expexample/settings/ezjscore.ini.append.php
 [ezjscServer_expdebugbar]
 Class=expDebugBarServerFunctions    # durch Ihre Klasse oder Ihren Wert ersetzen
+*/ ?>
+```
+
+## ezjscServer_usernotification Class
+
+Ausgeliefert: `expUserNotificationServerFunctions`. [Die Einstellung](../ini-einstellungen/ezjscore-ezjscore/ezjscServer_usernotification.md#class).
+
+```ini
+<?php /* #?ini charset="utf-8"?
+# extension/expexample/settings/ezjscore.ini.append.php
+[ezjscServer_usernotification]
+Class=expUserNotificationServerFunctions    # durch Ihre Klasse oder Ihren Wert ersetzen
 */ ?>
 ```
 

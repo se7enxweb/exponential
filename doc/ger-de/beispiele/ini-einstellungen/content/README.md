@@ -10,7 +10,7 @@ generated: exp:help:examples
 ---
 # content.ini
 
-Die ausgelieferten Einstellungen von `settings/content.ini`: 57 Blöcke, 153 Einstellungen.
+Die ausgelieferten Einstellungen von `settings/content.ini`: 58 Blöcke, 155 Einstellungen.
 
 > Exponential-Konfigurationsdatei für das Modul content  
 >
@@ -68,6 +68,7 @@ Die ausgelieferten Einstellungen von `settings/content.ini`: 57 Blöcke, 153 Ein
 | [ReverseRelationSettings](ReverseRelationSettings.md) | 1 |
 | [CopySettings](CopySettings.md) | 6 |
 | [ContentJobSettings](ContentJobSettings.md) | 12 |
+| [EditLockSettings](EditLockSettings.md) | 2 |
 | [ReviewHoldSettings](ReviewHoldSettings.md) | 3 |
 | [ModerationSettings](ModerationSettings.md) | 2 |
 | [RSSImportSettings](RSSImportSettings.md) | 1 |

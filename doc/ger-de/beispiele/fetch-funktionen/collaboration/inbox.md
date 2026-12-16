@@ -46,7 +46,7 @@ $result = eZFunctionHandler::execute( 'collaboration', 'inbox', array( 'status' 
 
 ## In einem ausgelieferten Template
 
-Die erste Verwendung in den Templates dieser Installation, `design/admin4/templates/parts/my/menu.tpl` Zeile 21:
+Die erste Verwendung in den Templates dieser Installation, `design/admin4/templates/parts/my/menu.tpl` Zeile 22:
 
 ```tpl
 {def $cb_counts = fetch( 'collaboration', 'inbox', hash( 'limit', 1 ) ).counts}

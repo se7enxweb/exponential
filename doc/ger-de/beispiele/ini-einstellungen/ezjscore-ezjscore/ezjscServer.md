@@ -24,9 +24,10 @@ Bearbeiten Sie `extension/ezjscore/settings/ezjscore.ini` nie selbst: Ein Update
 
 > Liste der Berechtigungsfunktionen, wie sie das Berechtigungssystem von Exponential verwendet  
 > ezjscnode::load, ::subtree und ::updatepriority, wenn \[ezjscServer\_ezjscnode\] RequirePolicy=enabled  
-> ezajaxuploader (der AJAX-Uploader von Verknüpfungsattributen), wenn \[ezjscServer\_ezajaxuploader\] RequirePolicy=enabled  
+> ezajaxuploader (der AJAX-Uploader der Beziehungsattribute), wenn \[ezjscServer\_ezajaxuploader\] RequirePolicy=enabled  
+> usernotification::notices (der Feed der Benachrichtigungsglocke), für Richtlinien, die auf eine Funktionsliste beschränkt sind  
 
-Standard: eine Liste mit 3: `ezjsctemplate`, `ezjscnode`, `ezajaxuploader`.
+Standard: eine Liste mit 4: `ezjsctemplate`, `ezjscnode`, `ezajaxuploader`, `usernotification`.
 
 ```ini
 <?php /* #?ini charset="utf-8"?
@@ -37,6 +38,7 @@ FunctionList[]
 FunctionList[]=ezjsctemplate
 FunctionList[]=ezjscnode
 FunctionList[]=ezajaxuploader
+FunctionList[]=usernotification
 */ ?>
 ```
 

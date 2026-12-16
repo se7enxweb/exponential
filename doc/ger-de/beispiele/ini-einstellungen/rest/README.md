@@ -10,7 +10,7 @@ generated: exp:help:examples
 ---
 # rest.ini
 
-Die ausgelieferten Einstellungen von `settings/rest.ini`: 19 Blöcke, 57 Einstellungen.
+Die ausgelieferten Einstellungen von `settings/rest.ini`: 29 Blöcke, 90 Einstellungen.
 
 > Exponential-Konfigurationsdatei für Module  
 >
@@ -33,6 +33,7 @@ Die ausgelieferten Einstellungen von `settings/rest.ini`: 19 Blöcke, 57 Einstel
 | [CacheSettings](CacheSettings.md) | 5 |
 | [expHelpRestController_CacheSettings](expHelpRestController_CacheSettings.md) | 1 |
 | [expGraphQLRestController_CacheSettings](expGraphQLRestController_CacheSettings.md) | 1 |
+| [expContentApiRestController_CacheSettings](expContentApiRestController_CacheSettings.md) | 1 |
 | [expMigrationRestController_CacheSettings](expMigrationRestController_CacheSettings.md) | 1 |
 | [Authentication](Authentication.md) | 4 |
 | [OAuthSettings](OAuthSettings.md) | 11 |
@@ -43,6 +44,15 @@ Die ausgelieferten Einstellungen von `settings/rest.ini`: 19 Blöcke, 57 Einstel
 | [RequestFilters](RequestFilters.md) | 1 |
 | [ResultFilters](ResultFilters.md) | 1 |
 | [ResponseFilters](ResponseFilters.md) | 1 |
+| [ContentApiSettings](ContentApiSettings.md) | 7 |
+| [ApiOperationSettings](ApiOperationSettings.md) | 3 |
+| [SearchApiSettings](SearchApiSettings.md) | 6 |
+| [AccountApiSettings](AccountApiSettings.md) | 6 |
+| [MediaApiSettings](MediaApiSettings.md) | 1 |
+| [BulkApiSettings](BulkApiSettings.md) | 4 |
+| [EventsApiSettings](EventsApiSettings.md) | 1 |
+| [SitesApiSettings](SitesApiSettings.md) | 2 |
+| [EzjscoreBridgeSettings](EzjscoreBridgeSettings.md) | 2 |
 
 - [Alle Beispiele](../../README.md)
 
