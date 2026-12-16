@@ -30,16 +30,17 @@ curl -s "$EXP/api/graphql" -H 'Content-Type: application/json' -H "Authorization
 4. [Persönliche API-Schlüssel](#persönliche-api-schlüssel)
 5. [Scopes](#scopes)
 6. [Auf Siteaccesses beschränkte Schlüssel](#auf-siteaccesses-beschränkte-schlüssel)
-7. [Öffentliche Leseschlüssel](#öffentliche-leseschlüssel)
-8. [Schlüssel anlegen](#schlüssel-anlegen)
-9. [Schlüssel rotieren](#schlüssel-rotieren)
-10. [Schlüssel widerrufen und auf Vorfälle reagieren](#schlüssel-widerrufen-und-auf-vorfälle-reagieren)
-11. [OAuth-Token](#oauth-token)
-12. [Die Session der Administration](#die-session-der-administration)
-13. [Benötigte Rollen und Richtlinien](#benötigte-rollen-und-richtlinien)
-14. [Was geschieht, wenn Zugangsdaten abgewiesen werden](#was-geschieht-wenn-zugangsdaten-abgewiesen-werden)
-15. [Sicherheitshinweise](#sicherheitshinweise)
-16. [Einstellungen](#einstellungen)
+7. [Auf Klassen und Sektionen beschränkte Schlüssel](#auf-klassen-und-sektionen-beschränkte-schlüssel)
+8. [Öffentliche Leseschlüssel](#öffentliche-leseschlüssel)
+9. [Schlüssel anlegen](#schlüssel-anlegen)
+10. [Schlüssel rotieren](#schlüssel-rotieren)
+11. [Schlüssel widerrufen und auf Vorfälle reagieren](#schlüssel-widerrufen-und-auf-vorfälle-reagieren)
+12. [OAuth-Token](#oauth-token)
+13. [Die Session der Administration](#die-session-der-administration)
+14. [Benötigte Rollen und Richtlinien](#benötigte-rollen-und-richtlinien)
+15. [Was geschieht, wenn Zugangsdaten abgewiesen werden](#was-geschieht-wenn-zugangsdaten-abgewiesen-werden)
+16. [Sicherheitshinweise](#sicherheitshinweise)
+17. [Einstellungen](#einstellungen)
 
 ## Das Modell: Jede Anfrage ist ein Benutzer
 
@@ -161,6 +162,29 @@ Anlegen des Schlüssels festgelegt: Um sie zu ändern, legen Sie einen neuen Sch
 Response-Cache bewahrt die Beschränkung zusammen mit gemerkten Zugangsdaten auf, sodass eine frühe Antwort einem
 beschränkten Schlüssel niemals eine Antwort ausliefert, die in einem anderen Siteaccess entstanden ist.
 
+## Auf Klassen und Sektionen beschränkte Schlüssel
+
+Ein Schlüssel kann auch auf Inhaltsklassen und Sektionen beschränkt werden. Er handelt dann als sein Besitzer,
+eingeschränkt auf diese: Jede Prüfung des Moduls `content`, deren Richtlinien die Limitierungen Class und Section haben
+(`read`, `versionread`, `create`, `edit`, `publish`, `remove`, `hide`, `manage_locations`, `translate`, `diff`,
+`view_embed`, `versionremove`, `pdf`), behält nur, was innerhalb der Klassen und Sektionen des Schlüssels liegt. Die
+eigenen Limitierungen des Besitzers (Teilbaum, Knoten, Besitzer, Zustände) bleiben; ein Schlüssel erreicht nie mehr als
+sein Besitzer.
+
+Die Regel gilt überall, wo der Schlüssel verwendet wird: in der Content-REST-API, in GraphQL und im Vertrag, den der
+Schlüssel liest. Das OpenAPI-Dokument, die SDL und `contentClasses` eines solchen Schlüssels listen nur seine Klassen,
+sodass ein damit generierter Client nur diese kennt.
+
+```bash
+./console exp:graphql:keys --create --for=newsroom --scope=graphql:read --key-class=article,image --key-section=1 --apply
+```
+
+Auf der Seite **API-Zugang** (`/apikey/list`) wählt der Besitzer Klassen und Sektionen im Formular, das den Schlüssel
+anlegt; keine Auswahl bedeutet jede Klasse und Sektion, die der Besitzer lesen darf. Die Beschränkung wird als Einträge
+`class:<identifier>` und `section:<id>` in der Spalte `scopes` des Schlüssels gespeichert und beim Anlegen festgelegt.
+Gecachte Antworten bleiben getrennt: Die Rechte, nach denen ein Cache unterscheidet, enthalten die Beschränkung des
+Schlüssels.
+
 ## Öffentliche Leseschlüssel
 
 Ein öffentlicher Leseschlüssel ist die einzige Art von Schlüssel, die dafür entworfen ist, in einem Browser oder einer
@@ -207,7 +231,7 @@ neuen Schlüssel.
 | Wo | Wer | Wie |
 |---|---|---|
 | Die Benutzerseite **API-Zugang** (`/apikey/list`, verlinkt unter **Mein Konto**) | der Benutzer, mit der Richtlinie `apikey/create` | Name, Scopes (nur jene, die die Rechte des Benutzers erlauben), Siteaccesses, Lebensdauer; einmal angezeigt |
-| Die Konsole | ein Betreiber | `./console exp:graphql:keys --create --for=<login> --name='...' --scope=graphql:read[,graphql:write] [--key-siteaccess=a,b] [--public] [--days=90] --apply` |
+| Die Konsole | ein Betreiber | `./console exp:graphql:keys --create --for=<login> --name='...' --scope=graphql:read[,graphql:write] [--key-siteaccess=a,b] [--key-class=a,b] [--key-section=1,2] [--public] [--days=90] --apply` |
 | Beim Einschalten | ein Betreiber | `./console exp:graphql:enable --siteaccess=site --key-for=<login> [--key-name='...'] [--key-limited] [--key-public] [--scope=...] [--days=...] --apply` |
 | Ein öffentlicher Leseschlüssel mit seinem Besitzer | ein Betreiber | `./console exp:graphql:public-key --siteaccess=site[,site_de] [--name='...'] [--new] [--days=...] --apply` |
 | Setup > GraphQL | ein Administrator mit `graphql/administrate` | führt die API-Schlüssel jedes Benutzers auf |
