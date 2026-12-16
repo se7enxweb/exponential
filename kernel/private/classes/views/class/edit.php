@@ -1029,6 +1029,8 @@ class Edit extends \Exponential\Runnable\ModuleView
                 if ( $dataType = $attribute->dataType() )
                 {
                     $dataType->fetchClassAttributeHTTPInput( $http, 'ContentClass', $attribute );
+                    // the "Encrypt" checkbox of the attribute (expEncryption), for every datatype that supports it
+                    $dataType->fetchClassAttributeEncryptionHTTPInput( $http, 'ContentClass', $attribute );
                 }
                 else
                 {

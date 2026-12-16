@@ -104,6 +104,7 @@
     "anleitungen/statische-websites-auf-github-pages-hosten.md": "guides/host-static-sites-on-github-pages.md",
     "anleitungen/statisches-veroeffentlichen-ci-und-github-actions.md": "guides/static-publishing-ci-and-github-actions.md",
     "anleitungen/statisches-veroeffentlichen-deploy-keys.md": "guides/static-publishing-deploy-keys.md",
+    "anleitungen/verschluesselung/README.md": "guides/encryption/README.md",
     "anleitungen/statisches-veroeffentlichen-dynamische-funktionen.md": "guides/static-publishing-dynamic-features.md",
     "anleitungen/statisches-veroeffentlichen-eigene-domains-und-dns.md": "guides/static-publishing-custom-domains-and-dns.md",
     "anleitungen/statisches-veroeffentlichen-fehlerbehebung.md": "guides/static-publishing-troubleshooting.md",

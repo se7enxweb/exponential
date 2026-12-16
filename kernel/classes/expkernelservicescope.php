@@ -73,6 +73,9 @@ class expKernelServiceScope
         'urlredirect' => array( 'expUrlRedirect', 'resetRequest' ),
         // the page expiry {cache_until()} calls of the previous request set (expCacheUntil)
         'cacheuntil'  => array( 'expCacheUntil', 'reset' ),
+        // the encryption system: the values decrypted, the access decided and the settings read for the request before,
+        // its cache mode, and the decryption summary it left for the audit (expEncryption)
+        'encryption'  => array( 'expEncryption', 'resetRequest' ),
         // the HTTP page cache of the request before: its view, the tags its page added (a signed-in user's "mu<id>"),
         // its contract and its store() listener, so no page is stored or keyed with another user's or session's state
         'httpcache'   => array( 'ezpHttpCacheListener', 'resetRequest' ),

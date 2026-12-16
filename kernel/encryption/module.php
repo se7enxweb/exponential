@@ -1,0 +1,58 @@
+<?php
+/**
+ * The encryption module (expEncryption, doc/eng-us/guides/encryption): the policies of the kernel's encryption
+ * system. The administration pages (Setup > Encryption, the keys of a user's profile, the audit) come with their
+ * views.
+ *
+ *   encryption/decrypt   see the decrypted values of encrypted attributes (limitations Class, Section, Subtree, as
+ *                        content/read) and decrypted form submissions
+ *   encryption/manage    Setup > Encryption: settings, keys, rotation, self-test
+ *   encryption/userkeys  upload and remove one's own public keys
+ *   encryption/audit     the audit of the encryption system
+ *
+ * Only Administrator has them in a new installation.
+ *
+ * @copyright Copyright (C) 1998 - 2026 Exponential Foundation and 7x; All rights reserved.
+ * @license GNU General Public License v2.0 (or any later version)
+ * @package kernel
+ */
+
+$Module = array( 'name' => 'Encryption',
+                 'variable_params' => false );
+
+$ViewList = array();
+
+$ClassID = array(
+    'name' => 'Class',
+    'values' => array(),
+    'class' => 'eZContentClass',
+    'function' => 'fetchList',
+    'parameter' => array( 0, false, false, array( 'name' => 'asc' ) )
+    );
+
+$SectionID = array(
+    'name' => 'Section',
+    'values' => array(),
+    'class' => 'eZSection',
+    'function' => 'fetchList',
+    'parameter' => array( false )
+    );
+
+$Subtree = array(
+    'name' => 'Subtree',
+    'values' => array()
+    );
+
+$FunctionList = array();
+// See decrypted values: of the classes, sections and subtrees the limitations name
+$FunctionList['decrypt'] = array( 'Class' => $ClassID,
+                                  'Section' => $SectionID,
+                                  'Subtree' => $Subtree );
+// Setup > Encryption: settings, keys, rotation, self-test
+$FunctionList['manage'] = array();
+// One's own public keys (OpenPGP, SSH, X.509) in the user profile
+$FunctionList['userkeys'] = array();
+// The audit of the encryption system
+$FunctionList['audit'] = array();
+
+?>
