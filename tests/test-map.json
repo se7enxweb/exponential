@@ -3697,6 +3697,17 @@
     ],
     "lib/ezutils/classes/ezhttpfile.php": [
       "tests/tests/kernel/classes/clusterfilehandlers/dfsbackends/expDirectUploadTest.php"
+    ],
+    "kernel/private/classes/clusterfilehandlers/expdispatchclusterfilehandler.php": [
+      "tests/tests/kernel/classes/clusterfilehandlers/expDispatchClusterFileHandlerTest.php"
+    ],
+    "lib/ezutils/classes/expexpirystorage.php": [
+      "tests/tests/lib/ezutils/expExpiryStorageTest.php"
+    ],
+    "lib/ezutils/classes/ezexpiryhandler.php": [
+      "tests/tests/lib/ezutils/expExpiryStorageTest.php",
+      "tests/tests/lib/ezutils/eZExpiryHandlerLockTest.php",
+      "tests/tests/lib/ezutils/eZExpiryHandlerFreshReadTest.php"
     ]
   },
   "generated": {
