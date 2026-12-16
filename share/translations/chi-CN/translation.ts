@@ -674,6 +674,34 @@
         <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
         <translation>按下 确定 后，这些字段将从类中移除。内容 API 和 GraphQL 的客户端会将其保留为已弃用字段，在下一个版本之前读取为 null，之后将被删除：</translation>
     </message>
+    <message>
+        <source>Encrypt</source>
+        <translation>加密</translation>
+    </message>
+    <message>
+        <source>Exact match only</source>
+        <translation>仅精确匹配</translation>
+    </message>
+    <message>
+        <source>Not indexed</source>
+        <translation>不编入索引</translation>
+    </message>
+    <message>
+        <source>Plain text (the index is not encrypted)</source>
+        <translation>明文（索引不加密）</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>搜索</translation>
+    </message>
+    <message>
+        <source>Store the values of this attribute encrypted. Only users with the policy encryption/decrypt see them; search, sorting and object names do not use them.</source>
+        <translation>加密存储此属性的值。只有拥有策略 encryption/decrypt 的用户才能看到；搜索、排序和对象名称不使用这些值。</translation>
+    </message>
+    <message>
+        <source>What the search index gets of an encrypted value.</source>
+        <translation>搜索索引从加密值中获得的内容。</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>
@@ -15534,6 +15562,14 @@ Note: The packages will not be uninstalled.</source>
     <message>
         <source>What the installation reports to install.exponential.earth, the last report, and the switch.</source>
         <translation>本安装向 install.exponential.earth 报告的内容、最近一次报告以及开关。</translation>
+    </message>
+    <message>
+        <source>Encrypted attributes and form submissions, the keys, the drivers, the self-test and the audit.</source>
+        <translation>加密的属性和表单提交、密钥、驱动程序、自检和审计。</translation>
+    </message>
+    <message>
+        <source>Encryption</source>
+        <translation>加密</translation>
     </message>
 </context>
 <context>
@@ -87947,6 +87983,580 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>%name holds the edit lock until %expires. Your changes stay in your draft.</source>
         <translation>%name 持有编辑锁定直到 %expires。您的更改保留在您的草稿中。</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/encryption</name>
+    <message>
+        <source>%count checks failed</source>
+        <translation>%count 项检查失败</translation>
+    </message>
+    <message>
+        <source>%count orders wait: ./console exp:encryption:shop:reencrypt --shop=%siteaccess --apply</source>
+        <translation>%count 个订单待处理：./console exp:encryption:shop:reencrypt --shop=%siteaccess --apply</translation>
+    </message>
+    <message>
+        <source>%count orders were rewritten.</source>
+        <translation>已重写 %count 个订单。</translation>
+    </message>
+    <message>
+        <source>%count records</source>
+        <translation>%count 条记录</translation>
+    </message>
+    <message>
+        <source>%days days</source>
+        <translation>%days 天</translation>
+    </message>
+    <message>
+        <source>A notice with a link</source>
+        <translation>带链接的通知</translation>
+    </message>
+    <message>
+        <source>Account data: name, e-mail, addresses, phone, company, VAT id</source>
+        <translation>账户数据：姓名、电子邮件、地址、电话、公司、税号</translation>
+    </message>
+    <message>
+        <source>Add a public key</source>
+        <translation>添加公钥</translation>
+    </message>
+    <message>
+        <source>Add the key</source>
+        <translation>添加此密钥</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>全部</translation>
+    </message>
+    <message>
+        <source>An OpenPGP public key block, an SSH public key line (ssh-ed25519 or ssh-rsa) or an X.509 certificate (PEM). Never a private key.</source>
+        <translation>OpenPGP 公钥块、SSH 公钥行（ssh-ed25519 或 ssh-rsa）或 X.509 证书（PEM）。切勿粘贴私钥。</translation>
+    </message>
+    <message>
+        <source>As rendered</source>
+        <translation>按显示内容</translation>
+    </message>
+    <message>
+        <source>Attribute</source>
+        <translation>属性</translation>
+    </message>
+    <message>
+        <source>Audit</source>
+        <translation>审计</translation>
+    </message>
+    <message>
+        <source>Back up the secret store key</source>
+        <translation>备份机密存储密钥</translation>
+    </message>
+    <message>
+        <source>Check</source>
+        <translation>检查</translation>
+    </message>
+    <message>
+        <source>Choose a driver and a kind of key.</source>
+        <translation>请选择驱动程序和密钥类型。</translation>
+    </message>
+    <message>
+        <source>Choose the kind of key and paste its public part.</source>
+        <translation>请选择密钥类型并粘贴其公钥部分。</translation>
+    </message>
+    <message>
+        <source>Class</source>
+        <translation>类</translation>
+    </message>
+    <message>
+        <source>Class attributes, form submissions and values of extensions stored encrypted, readable only with the policy encryption/decrypt. The keys live in the secret store.</source>
+        <translation>类属性、表单提交和扩展的值以加密方式存储，只有拥有策略 encryption/decrypt 才能读取。密钥保存在机密存储中。</translation>
+    </message>
+    <message>
+        <source>Context</source>
+        <translation>上下文</translation>
+    </message>
+    <message>
+        <source>Create the tables</source>
+        <translation>创建数据表</translation>
+    </message>
+    <message>
+        <source>Default driver</source>
+        <translation>默认驱动程序</translation>
+    </message>
+    <message>
+        <source>Detail</source>
+        <translation>详情</translation>
+    </message>
+    <message>
+        <source>Does</source>
+        <translation>功能</translation>
+    </message>
+    <message>
+        <source>Driver</source>
+        <translation>驱动程序</translation>
+    </message>
+    <message>
+        <source>Drivers</source>
+        <translation>驱动程序</translation>
+    </message>
+    <message>
+        <source>E-mail search</source>
+        <translation>电子邮件搜索</translation>
+    </message>
+    <message>
+        <source>Encrypt the orders of this siteaccess</source>
+        <translation>加密此站点访问的订单</translation>
+    </message>
+    <message>
+        <source>Encrypted class attributes</source>
+        <translation>加密的类属性</translation>
+    </message>
+    <message>
+        <source>Encryption</source>
+        <translation>加密</translation>
+    </message>
+    <message>
+        <source>Encryption audit</source>
+        <translation>加密审计</translation>
+    </message>
+    <message>
+        <source>Enter your password to change the shop encryption.</source>
+        <translation>请输入密码以更改商店加密。</translation>
+    </message>
+    <message>
+        <source>Every check passed</source>
+        <translation>所有检查均已通过</translation>
+    </message>
+    <message>
+        <source>Exact match only (customer list and lookups keep working)</source>
+        <translation>仅精确匹配（客户列表和查找仍可使用）</translation>
+    </message>
+    <message>
+        <source>Extra data of the account handler</source>
+        <translation>账户处理程序的附加数据</translation>
+    </message>
+    <message>
+        <source>Fields</source>
+        <translation>字段</translation>
+    </message>
+    <message>
+        <source>Fingerprint</source>
+        <translation>指纹</translation>
+    </message>
+    <message>
+        <source>Id</source>
+        <translation>ID</translation>
+    </message>
+    <message>
+        <source>If I switch it off: yes, decrypt the stored orders of this siteaccess</source>
+        <translation>如果我关闭它：是，解密此站点访问已存储的订单</translation>
+    </message>
+    <message>
+        <source>Key</source>
+        <translation>密钥</translation>
+    </message>
+    <message>
+        <source>Key pair</source>
+        <translation>密钥对</translation>
+    </message>
+    <message>
+        <source>Keys</source>
+        <translation>密钥</translation>
+    </message>
+    <message>
+        <source>Keys made, settings changed, values re-encrypted, and a summary of the decryptions of each request. Never a value, a key or an envelope. The same lines are in %file.</source>
+        <translation>已生成的密钥、已更改的设置、已重新加密的值，以及每个请求的解密摘要。从不记录值、密钥或信封。相同的记录也写在 %file 中。</translation>
+    </message>
+    <message>
+        <source>Kind</source>
+        <translation>类型</translation>
+    </message>
+    <message>
+        <source>Label</source>
+        <translation>标签</translation>
+    </message>
+    <message>
+        <source>Made</source>
+        <translation>生成时间</translation>
+    </message>
+    <message>
+        <source>Make a key</source>
+        <translation>生成密钥</translation>
+    </message>
+    <message>
+        <source>Make the key</source>
+        <translation>生成此密钥</translation>
+    </message>
+    <message>
+        <source>My encryption keys</source>
+        <translation>我的加密密钥</translation>
+    </message>
+    <message>
+        <source>No class attribute is encrypted yet.</source>
+        <translation>尚无加密的类属性。</translation>
+    </message>
+    <message>
+        <source>No key yet. The site key is made on the first encryption.</source>
+        <translation>尚无密钥。站点密钥会在首次加密时生成。</translation>
+    </message>
+    <message>
+        <source>No record yet.</source>
+        <translation>尚无记录。</translation>
+    </message>
+    <message>
+        <source>Not a public key of that kind.</source>
+        <translation>不是该类型的公钥。</translation>
+    </message>
+    <message>
+        <source>Not kept</source>
+        <translation>不保留</translation>
+    </message>
+    <message>
+        <source>Noted: the secret store key is backed up.</source>
+        <translation>已记录：机密存储密钥已备份。</translation>
+    </message>
+    <message>
+        <source>Operation</source>
+        <translation>操作</translation>
+    </message>
+    <message>
+        <source>Option texts of basket and order items (e.g. an engraving)</source>
+        <translation>购物车和订单项目的选项文本（例如刻字）</translation>
+    </message>
+    <message>
+        <source>Order mails</source>
+        <translation>订单邮件</translation>
+    </message>
+    <message>
+        <source>Order mails to receivers without a key</source>
+        <translation>发给无密钥收件人的订单邮件</translation>
+    </message>
+    <message>
+        <source>Owner</source>
+        <translation>所有者</translation>
+    </message>
+    <message>
+        <source>PHP</source>
+        <translation>PHP</translation>
+    </message>
+    <message>
+        <source>Pages with decrypted values</source>
+        <translation>包含解密值的页面</translation>
+    </message>
+    <message>
+        <source>Public key</source>
+        <translation>公钥</translation>
+    </message>
+    <message>
+        <source>Remove personal data after (days, 0: keep)</source>
+        <translation>删除个人数据的期限（天，0：保留）</translation>
+    </message>
+    <message>
+        <source>Result</source>
+        <translation>结果</translation>
+    </message>
+    <message>
+        <source>Retention</source>
+        <translation>保留期限</translation>
+    </message>
+    <message>
+        <source>Retire</source>
+        <translation>停用</translation>
+    </message>
+    <message>
+        <source>Revoke</source>
+        <translation>撤销</translation>
+    </message>
+    <message>
+        <source>Run the self-test</source>
+        <translation>运行自检</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>保存</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>搜索</translation>
+    </message>
+    <message>
+        <source>Secret</source>
+        <translation>对称密钥</translation>
+    </message>
+    <message>
+        <source>Secret parts are in the secret store and never shown. A retired key still decrypts what it encrypted.</source>
+        <translation>机密部分保存在机密存储中，从不显示。已停用的密钥仍可解密它加密过的内容。</translation>
+    </message>
+    <message>
+        <source>Secret store</source>
+        <translation>机密存储</translation>
+    </message>
+    <message>
+        <source>Secret: encrypts and decrypts (the site key). Key pair: anyone with the public part encrypts, only this site decrypts. Signing: signatures.</source>
+        <translation>对称密钥：加密和解密（站点密钥）。密钥对：任何持有公钥部分的人都可加密，只有本站点能解密。签名：用于签名。</translation>
+    </message>
+    <message>
+        <source>Self-test</source>
+        <translation>自检</translation>
+    </message>
+    <message>
+        <source>Setup</source>
+        <translation>设置</translation>
+    </message>
+    <message>
+        <source>Shop encryption</source>
+        <translation>商店加密</translation>
+    </message>
+    <message>
+        <source>Shop encryption of %siteaccess</source>
+        <translation>%siteaccess 的商店加密</translation>
+    </message>
+    <message>
+        <source>Signing</source>
+        <translation>签名</translation>
+    </message>
+    <message>
+        <source>Site key</source>
+        <translation>站点密钥</translation>
+    </message>
+    <message>
+        <source>Siteaccess</source>
+        <translation>站点访问</translation>
+    </message>
+    <message>
+        <source>Siteaccesses</source>
+        <translation>站点访问</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>状态</translation>
+    </message>
+    <message>
+        <source>Switching off decrypts the stored orders of %siteaccess. Tick the confirmation to do it.</source>
+        <translation>关闭后将解密 %siteaccess 已存储的订单。请勾选确认后执行。</translation>
+    </message>
+    <message>
+        <source>Switching on encrypts the existing orders too, in the background when the job queue runs. Payment gateways and order mails get the order before it is stored.</source>
+        <translation>开启后也会加密现有订单，在作业队列运行时于后台进行。支付网关和订单邮件会在订单存储之前收到订单。</translation>
+    </message>
+    <message>
+        <source>Tables are missing</source>
+        <translation>缺少数据表</translation>
+    </message>
+    <message>
+        <source>That is a private key. Paste only the public key; keep the private key to yourself.</source>
+        <translation>这是私钥。只粘贴公钥；私钥请自行保管。</translation>
+    </message>
+    <message>
+        <source>The encryption system needs its tables and the secret store. ./console exp:upgrade --apply creates them, or:</source>
+        <translation>加密系统需要其数据表和机密存储。./console exp:upgrade --apply 会创建它们，或者：</translation>
+    </message>
+    <message>
+        <source>The existing orders are rewritten in the background (Setup &gt; Job queue).</source>
+        <translation>现有订单将在后台重写（设置 &gt; 作业队列）。</translation>
+    </message>
+    <message>
+        <source>The key %id is retired: it still decrypts what it encrypted, nothing new is encrypted with it.</source>
+        <translation>密钥 %id 已停用：它仍可解密它加密过的内容，但不再用它加密任何新内容。</translation>
+    </message>
+    <message>
+        <source>The key %id was added.</source>
+        <translation>已添加密钥 %id。</translation>
+    </message>
+    <message>
+        <source>The key %id was made. Its secret part is in the secret store: back up the secret store key with the database.</source>
+        <translation>已生成密钥 %id。其机密部分保存在机密存储中：请将机密存储密钥与数据库一起备份。</translation>
+    </message>
+    <message>
+        <source>The key %id was revoked: nothing is encrypted to it any more.</source>
+        <translation>密钥 %id 已撤销：不再为其加密任何内容。</translation>
+    </message>
+    <message>
+        <source>The key %key was made automatically. Every encrypted value depends on the secret store key (EXP_SECRET_KEY or var/secrets/exp_secret.key): keep a copy of it with every database backup, in a safe place of its own.</source>
+        <translation>已自动生成密钥 %key。每个加密值都依赖机密存储密钥（EXP_SECRET_KEY 或 var/secrets/exp_secret.key）：每次备份数据库时都保存一份副本，并单独放在安全的地方。</translation>
+    </message>
+    <message>
+        <source>The key could not be kept.</source>
+        <translation>无法保存密钥。</translation>
+    </message>
+    <message>
+        <source>The key could not be made: %reason</source>
+        <translation>无法生成密钥：%reason</translation>
+    </message>
+    <message>
+        <source>The key is backed up</source>
+        <translation>密钥已备份</translation>
+    </message>
+    <message>
+        <source>The personal data of the orders of a shop siteaccess stored encrypted under its own key. Off by default; one switch per siteaccess.</source>
+        <translation>商店站点访问的订单个人数据使用其自己的密钥加密存储。默认关闭；每个站点访问一个开关。</translation>
+    </message>
+    <message>
+        <source>The settings could not be written: %reason</source>
+        <translation>无法写入设置：%reason</translation>
+    </message>
+    <message>
+        <source>The shop encryption of %siteaccess was saved.</source>
+        <translation>%siteaccess 的商店加密已保存。</translation>
+    </message>
+    <message>
+        <source>The siteaccess’s own key (made on first use)</source>
+        <translation>站点访问自己的密钥（首次使用时生成）</translation>
+    </message>
+    <message>
+        <source>The table exp_encryption_audit is missing: ./console exp:upgrade --apply.</source>
+        <translation>缺少数据表 exp_encryption_audit：./console exp:upgrade --apply。</translation>
+    </message>
+    <message>
+        <source>The tables were created.</source>
+        <translation>数据表已创建。</translation>
+    </message>
+    <message>
+        <source>Tick the box beside the key to retire it.</source>
+        <translation>勾选密钥旁的复选框即可停用它。</translation>
+    </message>
+    <message>
+        <source>Time</source>
+        <translation>时间</translation>
+    </message>
+    <message>
+        <source>Turned on with the Encrypt checkbox of the class edit. ./console exp:encryption:reencrypt --class-attribute=&lt;id&gt; --apply encrypts the values stored before.</source>
+        <translation>通过类编辑中的“加密”复选框开启。./console exp:encryption:reencrypt --class-attribute=&lt;id&gt; --apply 会加密之前存储的值。</translation>
+    </message>
+    <message>
+        <source>User</source>
+        <translation>用户</translation>
+    </message>
+    <message>
+        <source>Uses</source>
+        <translation>使用</translation>
+    </message>
+    <message>
+        <source>Values</source>
+        <translation>值</translation>
+    </message>
+    <message>
+        <source>When</source>
+        <translation>时间</translation>
+    </message>
+    <message>
+        <source>Yes, retire %id</source>
+        <translation>是，停用 %id</translation>
+    </message>
+    <message>
+        <source>You have no key yet.</source>
+        <translation>您还没有密钥。</translation>
+    </message>
+    <message>
+        <source>Your password (verify it’s you)</source>
+        <translation>您的密码（确认是您本人）</translation>
+    </message>
+    <message>
+        <source>Your public keys: mail and values for you are encrypted to them, and only you can read them with your private key.</source>
+        <translation>您的公钥：发给您的邮件和值会用它们加密，只有您能用自己的私钥读取。</translation>
+    </message>
+    <message>
+        <source>active</source>
+        <translation>活动</translation>
+    </message>
+    <message>
+        <source>and the table exp_encryption_audit</source>
+        <translation>以及数据表 exp_encryption_audit</translation>
+    </message>
+    <message>
+        <source>as rendered</source>
+        <translation>按显示内容</translation>
+    </message>
+    <message>
+        <source>available</source>
+        <translation>可用</translation>
+    </message>
+    <message>
+        <source>cached like any page</source>
+        <translation>与其他页面一样缓存</translation>
+    </message>
+    <message>
+        <source>encrypted or notice</source>
+        <translation>加密或通知</translation>
+    </message>
+    <message>
+        <source>exact match only</source>
+        <translation>仅精确匹配</translation>
+    </message>
+    <message>
+        <source>fail</source>
+        <translation>失败</translation>
+    </message>
+    <message>
+        <source>kept</source>
+        <translation>保留</translation>
+    </message>
+    <message>
+        <source>kept by no cache</source>
+        <translation>不被任何缓存保留</translation>
+    </message>
+    <message>
+        <source>kept by the browser only</source>
+        <translation>仅由浏览器保留</translation>
+    </message>
+    <message>
+        <source>key file</source>
+        <translation>密钥文件</translation>
+    </message>
+    <message>
+        <source>made on the first encryption</source>
+        <translation>首次加密时生成</translation>
+    </message>
+    <message>
+        <source>missing</source>
+        <translation>缺失</translation>
+    </message>
+    <message>
+        <source>not available</source>
+        <translation>不可用</translation>
+    </message>
+    <message>
+        <source>not indexed</source>
+        <translation>不编入索引</translation>
+    </message>
+    <message>
+        <source>off</source>
+        <translation>关</translation>
+    </message>
+    <message>
+        <source>off: nothing new is encrypted</source>
+        <translation>关：不加密任何新内容</translation>
+    </message>
+    <message>
+        <source>on</source>
+        <translation>开</translation>
+    </message>
+    <message>
+        <source>pass</source>
+        <translation>通过</translation>
+    </message>
+    <message>
+        <source>plain text</source>
+        <translation>明文</translation>
+    </message>
+    <message>
+        <source>ready</source>
+        <translation>就绪</translation>
+    </message>
+    <message>
+        <source>retired</source>
+        <translation>已停用</translation>
+    </message>
+    <message>
+        <source>revoked</source>
+        <translation>已撤销</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/encryption</name>
+    <message>
+        <source>This value is encrypted. Sign in to read it: %url</source>
+        <translation>此值已加密。请登录后阅读：%url</translation>
+    </message>
+    <message>
+        <source>Your order %number was received. Its details are kept encrypted; read them after signing in: %url</source>
+        <translation>您的订单 %number 已收到。其详情以加密方式保存；请登录后查看：%url</translation>
     </message>
 </context>
 </TS>

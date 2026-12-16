@@ -676,6 +676,34 @@
         <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
         <translation>As jo op OK drukke, ferlitte dizze fjilden de klasse. Kliïnten fan de ynhâlds-API en GraphQL hâlde se as ferâldere fjilden dy&apos;t null lêze oant de folgjende útjefte, dêrnei binne se fuort:</translation>
     </message>
+    <message>
+        <source>Encrypt</source>
+        <translation>Fersiferje</translation>
+    </message>
+    <message>
+        <source>Exact match only</source>
+        <translation>Allinnich krekte oerienkomst</translation>
+    </message>
+    <message>
+        <source>Not indexed</source>
+        <translation>Net yndeksearre</translation>
+    </message>
+    <message>
+        <source>Plain text (the index is not encrypted)</source>
+        <translation>Platte tekst (de yndeks is net fersifere)</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Sykje</translation>
+    </message>
+    <message>
+        <source>Store the values of this attribute encrypted. Only users with the policy encryption/decrypt see them; search, sorting and object names do not use them.</source>
+        <translation>De wearden fan dit attribút fersifere bewarje. Allinnich brûkers mei it belied encryption/decrypt sjogge se; sykjen, sortearjen en objektnammen brûke se net.</translation>
+    </message>
+    <message>
+        <source>What the search index gets of an encrypted value.</source>
+        <translation>Wat de sykyndeks fan in fersifere wearde kriget.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>
@@ -15536,6 +15564,14 @@ Let op: de pakketten wurde net de-ynstallearre.</translation>
     <message>
         <source>What the installation reports to install.exponential.earth, the last report, and the switch.</source>
         <translation>Wat de ynstallaasje rapportearret oan install.exponential.earth, it lêste rapport en de skeakel.</translation>
+    </message>
+    <message>
+        <source>Encrypted attributes and form submissions, the keys, the drivers, the self-test and the audit.</source>
+        <translation>Fersifere attributen en formulierynstjoeringen, de kaaien, de stjoerprogramma's, de selstest en it kontrôlespoar.</translation>
+    </message>
+    <message>
+        <source>Encryption</source>
+        <translation>Fersifering</translation>
     </message>
 </context>
 <context>
@@ -87949,6 +87985,580 @@ Jo moatte de klasse fan it knooppunt wizigje mei de wikselfunksje.</translation>
     <message>
         <source>The setting could not be written to %file.</source>
         <translation>De ynstelling koe net nei %file skreaun wurde.</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/encryption</name>
+    <message>
+        <source>%count checks failed</source>
+        <translation>%count kontrôles mislearre</translation>
+    </message>
+    <message>
+        <source>%count orders wait: ./console exp:encryption:shop:reencrypt --shop=%siteaccess --apply</source>
+        <translation>%count bestellingen wachtsje: ./console exp:encryption:shop:reencrypt --shop=%siteaccess --apply</translation>
+    </message>
+    <message>
+        <source>%count orders were rewritten.</source>
+        <translation>%count bestellingen binne op 'e nij skreaun.</translation>
+    </message>
+    <message>
+        <source>%count records</source>
+        <translation>%count rigels</translation>
+    </message>
+    <message>
+        <source>%days days</source>
+        <translation>%days dagen</translation>
+    </message>
+    <message>
+        <source>A notice with a link</source>
+        <translation>In melding mei in keppeling</translation>
+    </message>
+    <message>
+        <source>Account data: name, e-mail, addresses, phone, company, VAT id</source>
+        <translation>Accountgegevens: namme, e-mail, adressen, telefoan, bedriuw, btw-nûmer</translation>
+    </message>
+    <message>
+        <source>Add a public key</source>
+        <translation>In publike kaai tafoegje</translation>
+    </message>
+    <message>
+        <source>Add the key</source>
+        <translation>De kaai tafoegje</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Alle</translation>
+    </message>
+    <message>
+        <source>An OpenPGP public key block, an SSH public key line (ssh-ed25519 or ssh-rsa) or an X.509 certificate (PEM). Never a private key.</source>
+        <translation>In OpenPGP-blok mei in publike kaai, in rigel mei in publike SSH-kaai (ssh-ed25519 of ssh-rsa) of in X.509-sertifikaat (PEM). Nea in privee kaai.</translation>
+    </message>
+    <message>
+        <source>As rendered</source>
+        <translation>Sa't it werjûn wurdt</translation>
+    </message>
+    <message>
+        <source>Attribute</source>
+        <translation>Attribút</translation>
+    </message>
+    <message>
+        <source>Audit</source>
+        <translation>Kontrôlespoar</translation>
+    </message>
+    <message>
+        <source>Back up the secret store key</source>
+        <translation>In reservekopy meitsje fan de kaai fan de geheimenopslach</translation>
+    </message>
+    <message>
+        <source>Check</source>
+        <translation>Kontrôle</translation>
+    </message>
+    <message>
+        <source>Choose a driver and a kind of key.</source>
+        <translation>Kies in stjoerprogramma en in soarte kaai.</translation>
+    </message>
+    <message>
+        <source>Choose the kind of key and paste its public part.</source>
+        <translation>Kies de soarte kaai en plak it publike diel derfan.</translation>
+    </message>
+    <message>
+        <source>Class</source>
+        <translation>Klasse</translation>
+    </message>
+    <message>
+        <source>Class attributes, form submissions and values of extensions stored encrypted, readable only with the policy encryption/decrypt. The keys live in the secret store.</source>
+        <translation>Klasse-attributen, formulierynstjoeringen en wearden fan útwreidingen fersifere bewarre, allinnich te lêzen mei it belied encryption/decrypt. De kaaien steane yn de geheimenopslach.</translation>
+    </message>
+    <message>
+        <source>Context</source>
+        <translation>Kontekst</translation>
+    </message>
+    <message>
+        <source>Create the tables</source>
+        <translation>De tabellen oanmeitsje</translation>
+    </message>
+    <message>
+        <source>Default driver</source>
+        <translation>Standert stjoerprogramma</translation>
+    </message>
+    <message>
+        <source>Detail</source>
+        <translation>Details</translation>
+    </message>
+    <message>
+        <source>Does</source>
+        <translation>Kin</translation>
+    </message>
+    <message>
+        <source>Driver</source>
+        <translation>Stjoerprogramma</translation>
+    </message>
+    <message>
+        <source>Drivers</source>
+        <translation>Stjoerprogramma's</translation>
+    </message>
+    <message>
+        <source>E-mail search</source>
+        <translation>Sykje op e-mail</translation>
+    </message>
+    <message>
+        <source>Encrypt the orders of this siteaccess</source>
+        <translation>De bestellingen fan dizze websidetagong fersiferje</translation>
+    </message>
+    <message>
+        <source>Encrypted class attributes</source>
+        <translation>Fersifere klasse-attributen</translation>
+    </message>
+    <message>
+        <source>Encryption</source>
+        <translation>Fersifering</translation>
+    </message>
+    <message>
+        <source>Encryption audit</source>
+        <translation>Kontrôlespoar fan de fersifering</translation>
+    </message>
+    <message>
+        <source>Enter your password to change the shop encryption.</source>
+        <translation>Fier jo wachtwurd yn om de winkelfersifering te feroarjen.</translation>
+    </message>
+    <message>
+        <source>Every check passed</source>
+        <translation>Alle kontrôles slagge</translation>
+    </message>
+    <message>
+        <source>Exact match only (customer list and lookups keep working)</source>
+        <translation>Allinnich krekte oerienkomst (klantelist en opsykjen bliuwe wurkjen)</translation>
+    </message>
+    <message>
+        <source>Extra data of the account handler</source>
+        <translation>Ekstra gegevens fan de accounthandler</translation>
+    </message>
+    <message>
+        <source>Fields</source>
+        <translation>Fjilden</translation>
+    </message>
+    <message>
+        <source>Fingerprint</source>
+        <translation>Fingerôfdruk</translation>
+    </message>
+    <message>
+        <source>Id</source>
+        <translation>ID</translation>
+    </message>
+    <message>
+        <source>If I switch it off: yes, decrypt the stored orders of this siteaccess</source>
+        <translation>As ik it útskeakelje: ja, de bewarre bestellingen fan dizze websidetagong ûntsiferje</translation>
+    </message>
+    <message>
+        <source>Key</source>
+        <translation>Kaai</translation>
+    </message>
+    <message>
+        <source>Key pair</source>
+        <translation>Kaaipear</translation>
+    </message>
+    <message>
+        <source>Keys</source>
+        <translation>Kaaien</translation>
+    </message>
+    <message>
+        <source>Keys made, settings changed, values re-encrypted, and a summary of the decryptions of each request. Never a value, a key or an envelope. The same lines are in %file.</source>
+        <translation>Makke kaaien, feroare ynstellingen, op 'e nij fersifere wearden en in oersjoch fan de ûntsiferingen fan elk fersyk. Nea in wearde, in kaai of in envelop. Deselde rigels steane yn %file.</translation>
+    </message>
+    <message>
+        <source>Kind</source>
+        <translation>Soarte</translation>
+    </message>
+    <message>
+        <source>Label</source>
+        <translation>Etiket</translation>
+    </message>
+    <message>
+        <source>Made</source>
+        <translation>Makke</translation>
+    </message>
+    <message>
+        <source>Make a key</source>
+        <translation>In kaai meitsje</translation>
+    </message>
+    <message>
+        <source>Make the key</source>
+        <translation>De kaai meitsje</translation>
+    </message>
+    <message>
+        <source>My encryption keys</source>
+        <translation>Myn fersiferingskaaien</translation>
+    </message>
+    <message>
+        <source>No class attribute is encrypted yet.</source>
+        <translation>Der is noch gjin klasse-attribút fersifere.</translation>
+    </message>
+    <message>
+        <source>No key yet. The site key is made on the first encryption.</source>
+        <translation>Noch gjin kaai. De websidekaai wurdt by de earste fersifering makke.</translation>
+    </message>
+    <message>
+        <source>No record yet.</source>
+        <translation>Noch gjin rigels.</translation>
+    </message>
+    <message>
+        <source>Not a public key of that kind.</source>
+        <translation>Gjin publike kaai fan dy soarte.</translation>
+    </message>
+    <message>
+        <source>Not kept</source>
+        <translation>Net bewarre</translation>
+    </message>
+    <message>
+        <source>Noted: the secret store key is backed up.</source>
+        <translation>Notearre: fan de kaai fan de geheimenopslach is in reservekopy makke.</translation>
+    </message>
+    <message>
+        <source>Operation</source>
+        <translation>Hanneling</translation>
+    </message>
+    <message>
+        <source>Option texts of basket and order items (e.g. an engraving)</source>
+        <translation>Opsjeteksten fan winkelkarre- en bestelrigels (bgl. in gravuere)</translation>
+    </message>
+    <message>
+        <source>Order mails</source>
+        <translation>Bestelmails</translation>
+    </message>
+    <message>
+        <source>Order mails to receivers without a key</source>
+        <translation>Bestelmails oan ûntfangers sûnder kaai</translation>
+    </message>
+    <message>
+        <source>Owner</source>
+        <translation>Eigner</translation>
+    </message>
+    <message>
+        <source>PHP</source>
+        <translation>PHP</translation>
+    </message>
+    <message>
+        <source>Pages with decrypted values</source>
+        <translation>Siden mei ûntsifere wearden</translation>
+    </message>
+    <message>
+        <source>Public key</source>
+        <translation>Publike kaai</translation>
+    </message>
+    <message>
+        <source>Remove personal data after (days, 0: keep)</source>
+        <translation>Persoansgegevens fuortsmite nei (dagen, 0: bewarje)</translation>
+    </message>
+    <message>
+        <source>Result</source>
+        <translation>Resultaat</translation>
+    </message>
+    <message>
+        <source>Retention</source>
+        <translation>Bewartermyn</translation>
+    </message>
+    <message>
+        <source>Retire</source>
+        <translation>Bûten gebrûk stelle</translation>
+    </message>
+    <message>
+        <source>Revoke</source>
+        <translation>Ynlûke</translation>
+    </message>
+    <message>
+        <source>Run the self-test</source>
+        <translation>De selstest útfiere</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Bewarje</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Sykje</translation>
+    </message>
+    <message>
+        <source>Secret</source>
+        <translation>Geheim</translation>
+    </message>
+    <message>
+        <source>Secret parts are in the secret store and never shown. A retired key still decrypts what it encrypted.</source>
+        <translation>Geheime dielen steane yn de geheimenopslach en wurde nea toand. In kaai bûten gebrûk ûntsiferet noch altyd wat er fersifere hat.</translation>
+    </message>
+    <message>
+        <source>Secret store</source>
+        <translation>Geheimenopslach</translation>
+    </message>
+    <message>
+        <source>Secret: encrypts and decrypts (the site key). Key pair: anyone with the public part encrypts, only this site decrypts. Signing: signatures.</source>
+        <translation>Geheim: fersiferet en ûntsiferet (de websidekaai). Kaaipear: elkenien mei it publike diel fersiferet, allinnich dizze webside ûntsiferet. Undertekenje: hantekeningen.</translation>
+    </message>
+    <message>
+        <source>Self-test</source>
+        <translation>Selstest</translation>
+    </message>
+    <message>
+        <source>Setup</source>
+        <translation>Ynstelle</translation>
+    </message>
+    <message>
+        <source>Shop encryption</source>
+        <translation>Winkelfersifering</translation>
+    </message>
+    <message>
+        <source>Shop encryption of %siteaccess</source>
+        <translation>Winkelfersifering fan %siteaccess</translation>
+    </message>
+    <message>
+        <source>Signing</source>
+        <translation>Undertekenje</translation>
+    </message>
+    <message>
+        <source>Site key</source>
+        <translation>Websidekaai</translation>
+    </message>
+    <message>
+        <source>Siteaccess</source>
+        <translation>Websidetagong</translation>
+    </message>
+    <message>
+        <source>Siteaccesses</source>
+        <translation>Websidetagongen</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Steat</translation>
+    </message>
+    <message>
+        <source>Switching off decrypts the stored orders of %siteaccess. Tick the confirmation to do it.</source>
+        <translation>Utskeakeljen ûntsiferet de bewarre bestellingen fan %siteaccess. Finkje de befêstiging oan om dat te dwaan.</translation>
+    </message>
+    <message>
+        <source>Switching on encrypts the existing orders too, in the background when the job queue runs. Payment gateways and order mails get the order before it is stored.</source>
+        <translation>Ynskeakeljen fersiferet ek de besteande bestellingen, op 'e eftergrûn as de taakwachtrige rint. Betellingsproviders en bestelmails krije de bestelling foardat dy bewarre wurdt.</translation>
+    </message>
+    <message>
+        <source>Tables are missing</source>
+        <translation>Tabellen ûntbrekke</translation>
+    </message>
+    <message>
+        <source>That is a private key. Paste only the public key; keep the private key to yourself.</source>
+        <translation>Dat is in privee kaai. Plak allinnich de publike kaai; hâld de privee kaai foar josels.</translation>
+    </message>
+    <message>
+        <source>The encryption system needs its tables and the secret store. ./console exp:upgrade --apply creates them, or:</source>
+        <translation>It fersiferingssysteem hat syn tabellen en de geheimenopslach nedich. ./console exp:upgrade --apply makket se oan, of:</translation>
+    </message>
+    <message>
+        <source>The existing orders are rewritten in the background (Setup &gt; Job queue).</source>
+        <translation>De besteande bestellingen wurde op 'e eftergrûn op 'e nij skreaun (Ynstelle &gt; Taakwachtrige).</translation>
+    </message>
+    <message>
+        <source>The key %id is retired: it still decrypts what it encrypted, nothing new is encrypted with it.</source>
+        <translation>De kaai %id is bûten gebrûk steld: hy ûntsiferet noch wat er fersifere hat, der wurdt neat nijs mear mei fersifere.</translation>
+    </message>
+    <message>
+        <source>The key %id was added.</source>
+        <translation>De kaai %id is tafoege.</translation>
+    </message>
+    <message>
+        <source>The key %id was made. Its secret part is in the secret store: back up the secret store key with the database.</source>
+        <translation>De kaai %id is makke. It geheime diel stiet yn de geheimenopslach: meitsje tegearre mei de database in reservekopy fan de kaai fan de geheimenopslach.</translation>
+    </message>
+    <message>
+        <source>The key %id was revoked: nothing is encrypted to it any more.</source>
+        <translation>De kaai %id is ynlutsen: der wurdt neat mear foar fersifere.</translation>
+    </message>
+    <message>
+        <source>The key %key was made automatically. Every encrypted value depends on the secret store key (EXP_SECRET_KEY or var/secrets/exp_secret.key): keep a copy of it with every database backup, in a safe place of its own.</source>
+        <translation>De kaai %key is automatysk makke. Elke fersifere wearde hinget ôf fan de kaai fan de geheimenopslach (EXP_SECRET_KEY of var/secrets/exp_secret.key): bewarje by elke reservekopy fan de database in kopy derfan, op in eigen feilich plak.</translation>
+    </message>
+    <message>
+        <source>The key could not be kept.</source>
+        <translation>De kaai koe net bewarre wurde.</translation>
+    </message>
+    <message>
+        <source>The key could not be made: %reason</source>
+        <translation>De kaai koe net makke wurde: %reason</translation>
+    </message>
+    <message>
+        <source>The key is backed up</source>
+        <translation>Fan de kaai is in reservekopy makke</translation>
+    </message>
+    <message>
+        <source>The personal data of the orders of a shop siteaccess stored encrypted under its own key. Off by default; one switch per siteaccess.</source>
+        <translation>De persoansgegevens fan de bestellingen fan in winkel-websidetagong fersifere bewarre ûnder in eigen kaai. Standert út; ien skeakel per websidetagong.</translation>
+    </message>
+    <message>
+        <source>The settings could not be written: %reason</source>
+        <translation>De ynstellingen koene net skreaun wurde: %reason</translation>
+    </message>
+    <message>
+        <source>The shop encryption of %siteaccess was saved.</source>
+        <translation>De winkelfersifering fan %siteaccess is bewarre.</translation>
+    </message>
+    <message>
+        <source>The siteaccess’s own key (made on first use)</source>
+        <translation>De eigen kaai fan de websidetagong (makke by it earste gebrûk)</translation>
+    </message>
+    <message>
+        <source>The table exp_encryption_audit is missing: ./console exp:upgrade --apply.</source>
+        <translation>De tabel exp_encryption_audit ûntbrekt: ./console exp:upgrade --apply.</translation>
+    </message>
+    <message>
+        <source>The tables were created.</source>
+        <translation>De tabellen binne oanmakke.</translation>
+    </message>
+    <message>
+        <source>Tick the box beside the key to retire it.</source>
+        <translation>Finkje it fakje neist de kaai oan om him bûten gebrûk te stellen.</translation>
+    </message>
+    <message>
+        <source>Time</source>
+        <translation>Tiid</translation>
+    </message>
+    <message>
+        <source>Turned on with the Encrypt checkbox of the class edit. ./console exp:encryption:reencrypt --class-attribute=&lt;id&gt; --apply encrypts the values stored before.</source>
+        <translation>Ynskeakele mei it karfakje Fersiferje by it bewurkjen fan de klasse. ./console exp:encryption:reencrypt --class-attribute=&lt;id&gt; --apply fersiferet de earder bewarre wearden.</translation>
+    </message>
+    <message>
+        <source>User</source>
+        <translation>Brûker</translation>
+    </message>
+    <message>
+        <source>Uses</source>
+        <translation>Brûkt</translation>
+    </message>
+    <message>
+        <source>Values</source>
+        <translation>Wearden</translation>
+    </message>
+    <message>
+        <source>When</source>
+        <translation>Wannear</translation>
+    </message>
+    <message>
+        <source>Yes, retire %id</source>
+        <translation>Ja, %id bûten gebrûk stelle</translation>
+    </message>
+    <message>
+        <source>You have no key yet.</source>
+        <translation>Jo hawwe noch gjin kaai.</translation>
+    </message>
+    <message>
+        <source>Your password (verify it’s you)</source>
+        <translation>Jo wachtwurd (befêstigje dat jo it binne)</translation>
+    </message>
+    <message>
+        <source>Your public keys: mail and values for you are encrypted to them, and only you can read them with your private key.</source>
+        <translation>Jo publike kaaien: mail en wearden foar jo wurde dêrfoar fersifere, en allinnich jo kinne se lêze mei jo privee kaai.</translation>
+    </message>
+    <message>
+        <source>active</source>
+        <translation>aktyf</translation>
+    </message>
+    <message>
+        <source>and the table exp_encryption_audit</source>
+        <translation>en de tabel exp_encryption_audit</translation>
+    </message>
+    <message>
+        <source>as rendered</source>
+        <translation>sa't it werjûn wurdt</translation>
+    </message>
+    <message>
+        <source>available</source>
+        <translation>beskikber</translation>
+    </message>
+    <message>
+        <source>cached like any page</source>
+        <translation>yn 'e cache lykas elke side</translation>
+    </message>
+    <message>
+        <source>encrypted or notice</source>
+        <translation>fersifere of melding</translation>
+    </message>
+    <message>
+        <source>exact match only</source>
+        <translation>allinnich krekte oerienkomst</translation>
+    </message>
+    <message>
+        <source>fail</source>
+        <translation>mislearre</translation>
+    </message>
+    <message>
+        <source>kept</source>
+        <translation>bewarre</translation>
+    </message>
+    <message>
+        <source>kept by no cache</source>
+        <translation>troch gjin cache bewarre</translation>
+    </message>
+    <message>
+        <source>kept by the browser only</source>
+        <translation>allinnich troch de browser bewarre</translation>
+    </message>
+    <message>
+        <source>key file</source>
+        <translation>kaaibestân</translation>
+    </message>
+    <message>
+        <source>made on the first encryption</source>
+        <translation>makke by de earste fersifering</translation>
+    </message>
+    <message>
+        <source>missing</source>
+        <translation>ûntbrekt</translation>
+    </message>
+    <message>
+        <source>not available</source>
+        <translation>net beskikber</translation>
+    </message>
+    <message>
+        <source>not indexed</source>
+        <translation>net yndeksearre</translation>
+    </message>
+    <message>
+        <source>off</source>
+        <translation>út</translation>
+    </message>
+    <message>
+        <source>off: nothing new is encrypted</source>
+        <translation>út: der wurdt neat nijs fersifere</translation>
+    </message>
+    <message>
+        <source>on</source>
+        <translation>oan</translation>
+    </message>
+    <message>
+        <source>pass</source>
+        <translation>slagge</translation>
+    </message>
+    <message>
+        <source>plain text</source>
+        <translation>platte tekst</translation>
+    </message>
+    <message>
+        <source>ready</source>
+        <translation>klear</translation>
+    </message>
+    <message>
+        <source>retired</source>
+        <translation>bûten gebrûk</translation>
+    </message>
+    <message>
+        <source>revoked</source>
+        <translation>ynlutsen</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/encryption</name>
+    <message>
+        <source>This value is encrypted. Sign in to read it: %url</source>
+        <translation>Dizze wearde is fersifere. Meld jo oan om him te lêzen: %url</translation>
+    </message>
+    <message>
+        <source>Your order %number was received. Its details are kept encrypted; read them after signing in: %url</source>
+        <translation>Jo bestelling %number is ûntfongen. De details wurde fersifere bewarre; lês se nei it oanmelden: %url</translation>
     </message>
 </context>
 </TS>

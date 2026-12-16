@@ -676,6 +676,34 @@
         <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
         <translation>وقتی تأیید را فشار دهید، این فیلدها از کلاس خارج می‌شوند. کلاینت‌های API محتوا و GraphQL آن‌ها را تا نسخهٔ بعدی به‌عنوان فیلدهای منسوخ که null برمی‌گردانند نگه می‌دارند و پس از آن حذف می‌شوند:</translation>
     </message>
+    <message>
+        <source>Encrypt</source>
+        <translation>رمزنگاری</translation>
+    </message>
+    <message>
+        <source>Exact match only</source>
+        <translation>فقط تطابق دقیق</translation>
+    </message>
+    <message>
+        <source>Not indexed</source>
+        <translation>فهرست‌بندی نمی‌شود</translation>
+    </message>
+    <message>
+        <source>Plain text (the index is not encrypted)</source>
+        <translation>متن ساده (فهرست رمزنگاری نشده است)</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>جستجو</translation>
+    </message>
+    <message>
+        <source>Store the values of this attribute encrypted. Only users with the policy encryption/decrypt see them; search, sorting and object names do not use them.</source>
+        <translation>مقادیر این ویژگی به‌صورت رمزنگاری‌شده ذخیره شوند. فقط کاربرانی با خط‌مشی encryption/decrypt آن‌ها را می‌بینند؛ جستجو، مرتب‌سازی و نام اشیا از آن‌ها استفاده نمی‌کنند.</translation>
+    </message>
+    <message>
+        <source>What the search index gets of an encrypted value.</source>
+        <translation>آنچه فهرست جستجو از یک مقدار رمزنگاری‌شده دریافت می‌کند.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>
@@ -15536,6 +15564,14 @@ Note: The packages will not be uninstalled.</source>
     <message>
         <source>What the installation reports to install.exponential.earth, the last report, and the switch.</source>
         <translation>آنچه این نصب به install.exponential.earth گزارش می‌دهد، آخرین گزارش و کلید روشن و خاموش.</translation>
+    </message>
+    <message>
+        <source>Encrypted attributes and form submissions, the keys, the drivers, the self-test and the audit.</source>
+        <translation>ویژگی‌ها و فورم‌های ارسال‌شدهٔ رمزنگاری‌شده، کلیدها، درایورها، خودآزمایی و ممیزی.</translation>
+    </message>
+    <message>
+        <source>Encryption</source>
+        <translation>رمزنگاری</translation>
     </message>
 </context>
 <context>
@@ -87949,6 +87985,580 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>The setting could not be written to %file.</source>
         <translation>تنظیم در %file نوشته نشد.</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/encryption</name>
+    <message>
+        <source>%count checks failed</source>
+        <translation>%count بررسی ناموفق بود</translation>
+    </message>
+    <message>
+        <source>%count orders wait: ./console exp:encryption:shop:reencrypt --shop=%siteaccess --apply</source>
+        <translation>%count فرمایش در انتظار است: ./console exp:encryption:shop:reencrypt --shop=%siteaccess --apply</translation>
+    </message>
+    <message>
+        <source>%count orders were rewritten.</source>
+        <translation>%count فرمایش دوباره نوشته شد.</translation>
+    </message>
+    <message>
+        <source>%count records</source>
+        <translation>%count رکورد</translation>
+    </message>
+    <message>
+        <source>%days days</source>
+        <translation>%days روز</translation>
+    </message>
+    <message>
+        <source>A notice with a link</source>
+        <translation>اطلاعیه با پیوند</translation>
+    </message>
+    <message>
+        <source>Account data: name, e-mail, addresses, phone, company, VAT id</source>
+        <translation>داده‌های حساب: نام، ایمیل، آدرس‌ها، تلفن، شرکت، شناسهٔ مالیات بر ارزش افزوده</translation>
+    </message>
+    <message>
+        <source>Add a public key</source>
+        <translation>افزودن یک کلید عمومی</translation>
+    </message>
+    <message>
+        <source>Add the key</source>
+        <translation>افزودن کلید</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>همه</translation>
+    </message>
+    <message>
+        <source>An OpenPGP public key block, an SSH public key line (ssh-ed25519 or ssh-rsa) or an X.509 certificate (PEM). Never a private key.</source>
+        <translation>یک بلوک کلید عمومی OpenPGP، یک سطر کلید عمومی SSH (ssh-ed25519 یا ssh-rsa) یا یک گواهی X.509 (PEM). هرگز کلید خصوصی.</translation>
+    </message>
+    <message>
+        <source>As rendered</source>
+        <translation>به‌صورت نمایش‌یافته</translation>
+    </message>
+    <message>
+        <source>Attribute</source>
+        <translation>ویژگی</translation>
+    </message>
+    <message>
+        <source>Audit</source>
+        <translation>ممیزی</translation>
+    </message>
+    <message>
+        <source>Back up the secret store key</source>
+        <translation>پشتیبان‌گیری از کلید مخزن اسرار</translation>
+    </message>
+    <message>
+        <source>Check</source>
+        <translation>بررسی</translation>
+    </message>
+    <message>
+        <source>Choose a driver and a kind of key.</source>
+        <translation>یک درایور و نوع کلید را انتخاب کنید.</translation>
+    </message>
+    <message>
+        <source>Choose the kind of key and paste its public part.</source>
+        <translation>نوع کلید را انتخاب کنید و بخش عمومی آن را بچسبانید.</translation>
+    </message>
+    <message>
+        <source>Class</source>
+        <translation>کلاس</translation>
+    </message>
+    <message>
+        <source>Class attributes, form submissions and values of extensions stored encrypted, readable only with the policy encryption/decrypt. The keys live in the secret store.</source>
+        <translation>ویژگی‌های کلاس، فورم‌های ارسال‌شده و مقادیر افزونه‌ها به‌صورت رمزنگاری‌شده ذخیره می‌شوند و فقط با خط‌مشی encryption/decrypt خواندنی هستند. کلیدها در مخزن اسرار قرار دارند.</translation>
+    </message>
+    <message>
+        <source>Context</source>
+        <translation>زمینه</translation>
+    </message>
+    <message>
+        <source>Create the tables</source>
+        <translation>ایجاد جدول‌ها</translation>
+    </message>
+    <message>
+        <source>Default driver</source>
+        <translation>درایور پیش‌فرض</translation>
+    </message>
+    <message>
+        <source>Detail</source>
+        <translation>جزئیات</translation>
+    </message>
+    <message>
+        <source>Does</source>
+        <translation>قابلیت</translation>
+    </message>
+    <message>
+        <source>Driver</source>
+        <translation>درایور</translation>
+    </message>
+    <message>
+        <source>Drivers</source>
+        <translation>درایورها</translation>
+    </message>
+    <message>
+        <source>E-mail search</source>
+        <translation>جستجوی ایمیل</translation>
+    </message>
+    <message>
+        <source>Encrypt the orders of this siteaccess</source>
+        <translation>رمزنگاری فرمایش‌های این دسترسی سایت</translation>
+    </message>
+    <message>
+        <source>Encrypted class attributes</source>
+        <translation>ویژگی‌های رمزنگاری‌شدهٔ کلاس</translation>
+    </message>
+    <message>
+        <source>Encryption</source>
+        <translation>رمزنگاری</translation>
+    </message>
+    <message>
+        <source>Encryption audit</source>
+        <translation>ممیزی رمزنگاری</translation>
+    </message>
+    <message>
+        <source>Enter your password to change the shop encryption.</source>
+        <translation>برای تغییر رمزنگاری فروشگاه، رمز عبور خود را وارد کنید.</translation>
+    </message>
+    <message>
+        <source>Every check passed</source>
+        <translation>همهٔ بررسی‌ها موفق بودند</translation>
+    </message>
+    <message>
+        <source>Exact match only (customer list and lookups keep working)</source>
+        <translation>فقط تطابق دقیق (فهرست مشتریان و جستجوها کار می‌کنند)</translation>
+    </message>
+    <message>
+        <source>Extra data of the account handler</source>
+        <translation>دادهٔ اضافی گردانندهٔ حساب</translation>
+    </message>
+    <message>
+        <source>Fields</source>
+        <translation>فیلدها</translation>
+    </message>
+    <message>
+        <source>Fingerprint</source>
+        <translation>اثر انگشت</translation>
+    </message>
+    <message>
+        <source>Id</source>
+        <translation>شناسه</translation>
+    </message>
+    <message>
+        <source>If I switch it off: yes, decrypt the stored orders of this siteaccess</source>
+        <translation>اگر آن را خاموش کنم: بله، فرمایش‌های ذخیره‌شدهٔ این دسترسی سایت رمزگشایی شوند</translation>
+    </message>
+    <message>
+        <source>Key</source>
+        <translation>کلید</translation>
+    </message>
+    <message>
+        <source>Key pair</source>
+        <translation>جفت کلید</translation>
+    </message>
+    <message>
+        <source>Keys</source>
+        <translation>کلیدها</translation>
+    </message>
+    <message>
+        <source>Keys made, settings changed, values re-encrypted, and a summary of the decryptions of each request. Never a value, a key or an envelope. The same lines are in %file.</source>
+        <translation>کلیدهای ساخته‌شده، تنظیمات تغییریافته، مقادیر دوباره رمزنگاری‌شده و خلاصه‌ای از رمزگشایی‌های هر درخواست. هرگز یک مقدار، یک کلید یا یک پاکت. همین سطرها در %file هستند.</translation>
+    </message>
+    <message>
+        <source>Kind</source>
+        <translation>نوع</translation>
+    </message>
+    <message>
+        <source>Label</source>
+        <translation>برچسپ</translation>
+    </message>
+    <message>
+        <source>Made</source>
+        <translation>ساخته‌شده</translation>
+    </message>
+    <message>
+        <source>Make a key</source>
+        <translation>ساختن یک کلید</translation>
+    </message>
+    <message>
+        <source>Make the key</source>
+        <translation>ساختن کلید</translation>
+    </message>
+    <message>
+        <source>My encryption keys</source>
+        <translation>کلیدهای رمزنگاری من</translation>
+    </message>
+    <message>
+        <source>No class attribute is encrypted yet.</source>
+        <translation>هنوز هیچ ویژگی کلاسی رمزنگاری نشده است.</translation>
+    </message>
+    <message>
+        <source>No key yet. The site key is made on the first encryption.</source>
+        <translation>هنوز کلیدی نیست. کلید سایت در نخستین رمزنگاری ساخته می‌شود.</translation>
+    </message>
+    <message>
+        <source>No record yet.</source>
+        <translation>هنوز رکوردی نیست.</translation>
+    </message>
+    <message>
+        <source>Not a public key of that kind.</source>
+        <translation>این کلید عمومی از آن نوع نیست.</translation>
+    </message>
+    <message>
+        <source>Not kept</source>
+        <translation>نگه‌داری نمی‌شود</translation>
+    </message>
+    <message>
+        <source>Noted: the secret store key is backed up.</source>
+        <translation>ثبت شد: از کلید مخزن اسرار پشتیبان گرفته شده است.</translation>
+    </message>
+    <message>
+        <source>Operation</source>
+        <translation>عملیات</translation>
+    </message>
+    <message>
+        <source>Option texts of basket and order items (e.g. an engraving)</source>
+        <translation>متن‌های گزینهٔ اقلام سبد خرید و فرمایش (مثلاً یک حکاکی)</translation>
+    </message>
+    <message>
+        <source>Order mails</source>
+        <translation>ایمیل‌های فرمایش</translation>
+    </message>
+    <message>
+        <source>Order mails to receivers without a key</source>
+        <translation>ایمیل‌های فرمایش به گیرندگان بدون کلید</translation>
+    </message>
+    <message>
+        <source>Owner</source>
+        <translation>مالک</translation>
+    </message>
+    <message>
+        <source>PHP</source>
+        <translation>PHP</translation>
+    </message>
+    <message>
+        <source>Pages with decrypted values</source>
+        <translation>صفحه‌های دارای مقادیر رمزگشایی‌شده</translation>
+    </message>
+    <message>
+        <source>Public key</source>
+        <translation>کلید عمومی</translation>
+    </message>
+    <message>
+        <source>Remove personal data after (days, 0: keep)</source>
+        <translation>حذف داده‌های شخصی پس از (روز، 0: نگه‌داری)</translation>
+    </message>
+    <message>
+        <source>Result</source>
+        <translation>نتیجه</translation>
+    </message>
+    <message>
+        <source>Retention</source>
+        <translation>نگه‌داری</translation>
+    </message>
+    <message>
+        <source>Retire</source>
+        <translation>بازنشسته کردن</translation>
+    </message>
+    <message>
+        <source>Revoke</source>
+        <translation>لغو کردن</translation>
+    </message>
+    <message>
+        <source>Run the self-test</source>
+        <translation>اجرای خودآزمایی</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>ذخیره</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>جستجو</translation>
+    </message>
+    <message>
+        <source>Secret</source>
+        <translation>محرمانه</translation>
+    </message>
+    <message>
+        <source>Secret parts are in the secret store and never shown. A retired key still decrypts what it encrypted.</source>
+        <translation>بخش‌های محرمانه در مخزن اسرار هستند و هرگز نمایش داده نمی‌شوند. کلید بازنشسته هنوز آنچه را رمزنگاری کرده است رمزگشایی می‌کند.</translation>
+    </message>
+    <message>
+        <source>Secret store</source>
+        <translation>مخزن اسرار</translation>
+    </message>
+    <message>
+        <source>Secret: encrypts and decrypts (the site key). Key pair: anyone with the public part encrypts, only this site decrypts. Signing: signatures.</source>
+        <translation>محرمانه: رمزنگاری و رمزگشایی می‌کند (کلید سایت). جفت کلید: هر کسی با بخش عمومی رمزنگاری می‌کند، فقط این سایت رمزگشایی می‌کند. امضا: امضاها.</translation>
+    </message>
+    <message>
+        <source>Self-test</source>
+        <translation>خودآزمایی</translation>
+    </message>
+    <message>
+        <source>Setup</source>
+        <translation>راه‌اندازی</translation>
+    </message>
+    <message>
+        <source>Shop encryption</source>
+        <translation>رمزنگاری فروشگاه</translation>
+    </message>
+    <message>
+        <source>Shop encryption of %siteaccess</source>
+        <translation>رمزنگاری فروشگاه %siteaccess</translation>
+    </message>
+    <message>
+        <source>Signing</source>
+        <translation>امضا</translation>
+    </message>
+    <message>
+        <source>Site key</source>
+        <translation>کلید سایت</translation>
+    </message>
+    <message>
+        <source>Siteaccess</source>
+        <translation>دسترسی سایت</translation>
+    </message>
+    <message>
+        <source>Siteaccesses</source>
+        <translation>دسترسی‌های سایت</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>وضعیت</translation>
+    </message>
+    <message>
+        <source>Switching off decrypts the stored orders of %siteaccess. Tick the confirmation to do it.</source>
+        <translation>خاموش کردن، فرمایش‌های ذخیره‌شدهٔ %siteaccess را رمزگشایی می‌کند. برای انجام آن، تأیید را علامت بزنید.</translation>
+    </message>
+    <message>
+        <source>Switching on encrypts the existing orders too, in the background when the job queue runs. Payment gateways and order mails get the order before it is stored.</source>
+        <translation>روشن کردن، فرمایش‌های موجود را نیز رمزنگاری می‌کند، در پس‌زمینه هنگام اجرای صف کارها. درگاه‌های پرداخت و ایمیل‌های فرمایش، فرمایش را پیش از ذخیره شدن دریافت می‌کنند.</translation>
+    </message>
+    <message>
+        <source>Tables are missing</source>
+        <translation>جدول‌ها موجود نیستند</translation>
+    </message>
+    <message>
+        <source>That is a private key. Paste only the public key; keep the private key to yourself.</source>
+        <translation>این یک کلید خصوصی است. فقط کلید عمومی را بچسبانید؛ کلید خصوصی را نزد خود نگه دارید.</translation>
+    </message>
+    <message>
+        <source>The encryption system needs its tables and the secret store. ./console exp:upgrade --apply creates them, or:</source>
+        <translation>سیستم رمزنگاری به جدول‌های خود و مخزن اسرار نیاز دارد. ./console exp:upgrade --apply آن‌ها را ایجاد می‌کند، یا:</translation>
+    </message>
+    <message>
+        <source>The existing orders are rewritten in the background (Setup &gt; Job queue).</source>
+        <translation>فرمایش‌های موجود در پس‌زمینه دوباره نوشته می‌شوند (راه‌اندازی &gt; صف کارها).</translation>
+    </message>
+    <message>
+        <source>The key %id is retired: it still decrypts what it encrypted, nothing new is encrypted with it.</source>
+        <translation>کلید %id بازنشسته شد: هنوز آنچه را رمزنگاری کرده رمزگشایی می‌کند، اما چیز تازه‌ای با آن رمزنگاری نمی‌شود.</translation>
+    </message>
+    <message>
+        <source>The key %id was added.</source>
+        <translation>کلید %id افزوده شد.</translation>
+    </message>
+    <message>
+        <source>The key %id was made. Its secret part is in the secret store: back up the secret store key with the database.</source>
+        <translation>کلید %id ساخته شد. بخش محرمانهٔ آن در مخزن اسرار است: از کلید مخزن اسرار همراه با پایگاه داده پشتیبان بگیرید.</translation>
+    </message>
+    <message>
+        <source>The key %id was revoked: nothing is encrypted to it any more.</source>
+        <translation>کلید %id لغو شد: دیگر چیزی برای آن رمزنگاری نمی‌شود.</translation>
+    </message>
+    <message>
+        <source>The key %key was made automatically. Every encrypted value depends on the secret store key (EXP_SECRET_KEY or var/secrets/exp_secret.key): keep a copy of it with every database backup, in a safe place of its own.</source>
+        <translation>کلید %key به‌طور خودکار ساخته شد. هر مقدار رمزنگاری‌شده به کلید مخزن اسرار وابسته است (EXP_SECRET_KEY یا var/secrets/exp_secret.key): یک نسخه از آن را همراه هر پشتیبان پایگاه داده، در جای امن جداگانه نگه دارید.</translation>
+    </message>
+    <message>
+        <source>The key could not be kept.</source>
+        <translation>کلید نگه‌داری نشد.</translation>
+    </message>
+    <message>
+        <source>The key could not be made: %reason</source>
+        <translation>کلید ساخته نشد: %reason</translation>
+    </message>
+    <message>
+        <source>The key is backed up</source>
+        <translation>از کلید پشتیبان گرفته شده است</translation>
+    </message>
+    <message>
+        <source>The personal data of the orders of a shop siteaccess stored encrypted under its own key. Off by default; one switch per siteaccess.</source>
+        <translation>داده‌های شخصی فرمایش‌های یک دسترسی سایت فروشگاه، رمزنگاری‌شده با کلید خودش ذخیره می‌شوند. به‌طور پیش‌فرض خاموش؛ یک کلید روشن/خاموش برای هر دسترسی سایت.</translation>
+    </message>
+    <message>
+        <source>The settings could not be written: %reason</source>
+        <translation>تنظیمات نوشته نشد: %reason</translation>
+    </message>
+    <message>
+        <source>The shop encryption of %siteaccess was saved.</source>
+        <translation>رمزنگاری فروشگاه %siteaccess ذخیره شد.</translation>
+    </message>
+    <message>
+        <source>The siteaccess’s own key (made on first use)</source>
+        <translation>کلید خود دسترسی سایت (در نخستین استفاده ساخته می‌شود)</translation>
+    </message>
+    <message>
+        <source>The table exp_encryption_audit is missing: ./console exp:upgrade --apply.</source>
+        <translation>جدول exp_encryption_audit موجود نیست: ./console exp:upgrade --apply.</translation>
+    </message>
+    <message>
+        <source>The tables were created.</source>
+        <translation>جدول‌ها ایجاد شدند.</translation>
+    </message>
+    <message>
+        <source>Tick the box beside the key to retire it.</source>
+        <translation>برای بازنشسته کردن کلید، خانهٔ کنار آن را علامت بزنید.</translation>
+    </message>
+    <message>
+        <source>Time</source>
+        <translation>زمان</translation>
+    </message>
+    <message>
+        <source>Turned on with the Encrypt checkbox of the class edit. ./console exp:encryption:reencrypt --class-attribute=&lt;id&gt; --apply encrypts the values stored before.</source>
+        <translation>با خانهٔ رمزنگاری در ویرایش کلاس روشن می‌شود. ./console exp:encryption:reencrypt --class-attribute=&lt;id&gt; --apply مقادیری را که پیش‌تر ذخیره شده‌اند رمزنگاری می‌کند.</translation>
+    </message>
+    <message>
+        <source>User</source>
+        <translation>کاربر</translation>
+    </message>
+    <message>
+        <source>Uses</source>
+        <translation>استفاده می‌کند</translation>
+    </message>
+    <message>
+        <source>Values</source>
+        <translation>مقادیر</translation>
+    </message>
+    <message>
+        <source>When</source>
+        <translation>زمان</translation>
+    </message>
+    <message>
+        <source>Yes, retire %id</source>
+        <translation>بله، %id بازنشسته شود</translation>
+    </message>
+    <message>
+        <source>You have no key yet.</source>
+        <translation>شما هنوز کلیدی ندارید.</translation>
+    </message>
+    <message>
+        <source>Your password (verify it’s you)</source>
+        <translation>رمز عبور شما (تأیید کنید که خودتان هستید)</translation>
+    </message>
+    <message>
+        <source>Your public keys: mail and values for you are encrypted to them, and only you can read them with your private key.</source>
+        <translation>کلیدهای عمومی شما: ایمیل‌ها و مقادیر برای شما با آن‌ها رمزنگاری می‌شوند و فقط شما می‌توانید با کلید خصوصی خود آن‌ها را بخوانید.</translation>
+    </message>
+    <message>
+        <source>active</source>
+        <translation>فعال</translation>
+    </message>
+    <message>
+        <source>and the table exp_encryption_audit</source>
+        <translation>و جدول exp_encryption_audit</translation>
+    </message>
+    <message>
+        <source>as rendered</source>
+        <translation>به‌صورت نمایش‌یافته</translation>
+    </message>
+    <message>
+        <source>available</source>
+        <translation>در دسترس</translation>
+    </message>
+    <message>
+        <source>cached like any page</source>
+        <translation>مانند هر صفحه در حافظهٔ پنهان</translation>
+    </message>
+    <message>
+        <source>encrypted or notice</source>
+        <translation>رمزنگاری‌شده یا اطلاعیه</translation>
+    </message>
+    <message>
+        <source>exact match only</source>
+        <translation>فقط تطابق دقیق</translation>
+    </message>
+    <message>
+        <source>fail</source>
+        <translation>ناموفق</translation>
+    </message>
+    <message>
+        <source>kept</source>
+        <translation>نگه‌داری‌شده</translation>
+    </message>
+    <message>
+        <source>kept by no cache</source>
+        <translation>در هیچ حافظهٔ پنهانی نگه‌داری نمی‌شود</translation>
+    </message>
+    <message>
+        <source>kept by the browser only</source>
+        <translation>فقط در مرورگر نگه‌داری می‌شود</translation>
+    </message>
+    <message>
+        <source>key file</source>
+        <translation>فایل کلید</translation>
+    </message>
+    <message>
+        <source>made on the first encryption</source>
+        <translation>در نخستین رمزنگاری ساخته می‌شود</translation>
+    </message>
+    <message>
+        <source>missing</source>
+        <translation>موجود نیست</translation>
+    </message>
+    <message>
+        <source>not available</source>
+        <translation>در دسترس نیست</translation>
+    </message>
+    <message>
+        <source>not indexed</source>
+        <translation>فهرست‌بندی نمی‌شود</translation>
+    </message>
+    <message>
+        <source>off</source>
+        <translation>خاموش</translation>
+    </message>
+    <message>
+        <source>off: nothing new is encrypted</source>
+        <translation>خاموش: چیز تازه‌ای رمزنگاری نمی‌شود</translation>
+    </message>
+    <message>
+        <source>on</source>
+        <translation>روشن</translation>
+    </message>
+    <message>
+        <source>pass</source>
+        <translation>موفق</translation>
+    </message>
+    <message>
+        <source>plain text</source>
+        <translation>متن ساده</translation>
+    </message>
+    <message>
+        <source>ready</source>
+        <translation>آماده</translation>
+    </message>
+    <message>
+        <source>retired</source>
+        <translation>بازنشسته</translation>
+    </message>
+    <message>
+        <source>revoked</source>
+        <translation>لغوشده</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/encryption</name>
+    <message>
+        <source>This value is encrypted. Sign in to read it: %url</source>
+        <translation>این مقدار رمزنگاری شده است. برای خواندن آن وارد شوید: %url</translation>
+    </message>
+    <message>
+        <source>Your order %number was received. Its details are kept encrypted; read them after signing in: %url</source>
+        <translation>فرمایش شما %number دریافت شد. جزئیات آن رمزنگاری‌شده نگه‌داری می‌شود؛ پس از ورود آن‌ها را بخوانید: %url</translation>
     </message>
 </context>
 </TS>

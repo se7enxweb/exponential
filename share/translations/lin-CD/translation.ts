@@ -676,6 +676,34 @@
         <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
         <translation>Ntango okofina Malamu, bisika oyo ekolongwa na kalasi. Bakiliya ya API ya makambo mpe ya GraphQL bakobatela yango lokola bisika ya kala oyo etángaka null kino na libimisi oyo ekoya, sima ekolimwa:</translation>
     </message>
+    <message>
+        <source>Encrypt</source>
+        <translation>Sala chiffrement</translation>
+    </message>
+    <message>
+        <source>Exact match only</source>
+        <translation>Bokokani ya sikisiki kaka</translation>
+    </message>
+    <message>
+        <source>Not indexed</source>
+        <translation>Ekɔtisami na index te</translation>
+    </message>
+    <message>
+        <source>Plain text (the index is not encrypted)</source>
+        <translation>Makomi ya polele (index ezali na chiffrement te)</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Boluki</translation>
+    </message>
+    <message>
+        <source>Store the values of this attribute encrypted. Only users with the policy encryption/decrypt see them; search, sorting and object names do not use them.</source>
+        <translation>Bómbá motuya ya ezaleli oyo na chiffrement. Kaka basaleli oyo bazali na mobeko encryption/decrypt bakoki komona yango; boluki, botandami mpe nkómbó ya biloko basalelaka yango te.</translation>
+    </message>
+    <message>
+        <source>What the search index gets of an encrypted value.</source>
+        <translation>Oyo index ya boluki ezwaka na motuya oyo ezali na chiffrement.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>
@@ -15536,6 +15564,14 @@ Nkomba: Ba-paquet ekolongolama na système te.</translation>
     <message>
         <source>What the installation reports to install.exponential.earth, the last report, and the switch.</source>
         <translation>Makambo oyo installation oyo etindaka na install.exponential.earth, rapport ya nsuka mpe bouton ya kopelisa/kokufa.</translation>
+    </message>
+    <message>
+        <source>Encrypted attributes and form submissions, the keys, the drivers, the self-test and the audit.</source>
+        <translation>Bizaleli mpe ba-formulaire oyo etindami na chiffrement, bafungola, ba-driver, komeka ya yango moko mpe audit.</translation>
+    </message>
+    <message>
+        <source>Encryption</source>
+        <translation>Chiffrement</translation>
     </message>
 </context>
 <context>
@@ -87949,6 +87985,580 @@ Osengeli kobongola kalasi ya nœud na kosalela mosala ya swap.</translation>
     <message>
         <source>The setting could not be written to %file.</source>
         <translation>Paramètre ekokaki kokomama na %file te.</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/encryption</name>
+    <message>
+        <source>%count checks failed</source>
+        <translation>Botali %count elongi te</translation>
+    </message>
+    <message>
+        <source>%count orders wait: ./console exp:encryption:shop:reencrypt --shop=%siteaccess --apply</source>
+        <translation>Ba-commande %count bazali kozela: ./console exp:encryption:shop:reencrypt --shop=%siteaccess --apply</translation>
+    </message>
+    <message>
+        <source>%count orders were rewritten.</source>
+        <translation>Ba-commande %count bakomami lisusu.</translation>
+    </message>
+    <message>
+        <source>%count records</source>
+        <translation>Makomi %count</translation>
+    </message>
+    <message>
+        <source>%days days</source>
+        <translation>Mikolo %days</translation>
+    </message>
+    <message>
+        <source>A notice with a link</source>
+        <translation>Liyebisi na lien</translation>
+    </message>
+    <message>
+        <source>Account data: name, e-mail, addresses, phone, company, VAT id</source>
+        <translation>Bansango ya compte: nkómbó, e-mail, ba-adresse, telefone, kompanyi, nimero ya TVA</translation>
+    </message>
+    <message>
+        <source>Add a public key</source>
+        <translation>Bakisá fungola ya polele</translation>
+    </message>
+    <message>
+        <source>Add the key</source>
+        <translation>Bakisá fungola</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Nyɔ́nsɔ</translation>
+    </message>
+    <message>
+        <source>An OpenPGP public key block, an SSH public key line (ssh-ed25519 or ssh-rsa) or an X.509 certificate (PEM). Never a private key.</source>
+        <translation>Bloc ya fungola ya polele OpenPGP, molɔngɔ ya fungola ya polele SSH (ssh-ed25519 to ssh-rsa) to certificat X.509 (PEM). Fungola ya sekele te ata mokolo moko.</translation>
+    </message>
+    <message>
+        <source>As rendered</source>
+        <translation>Ndenge emonisami</translation>
+    </message>
+    <message>
+        <source>Attribute</source>
+        <translation>Ezaleli</translation>
+    </message>
+    <message>
+        <source>Audit</source>
+        <translation>Lisolo ya audit</translation>
+    </message>
+    <message>
+        <source>Back up the secret store key</source>
+        <translation>Bómbá copie ya fungola ya ebombelo ya bisekele</translation>
+    </message>
+    <message>
+        <source>Check</source>
+        <translation>Botali</translation>
+    </message>
+    <message>
+        <source>Choose a driver and a kind of key.</source>
+        <translation>Pona driver mpe lolenge ya fungola.</translation>
+    </message>
+    <message>
+        <source>Choose the kind of key and paste its public part.</source>
+        <translation>Pona lolenge ya fungola mpe tyá eteni na yango ya polele.</translation>
+    </message>
+    <message>
+        <source>Class</source>
+        <translation>Kalasi</translation>
+    </message>
+    <message>
+        <source>Class attributes, form submissions and values of extensions stored encrypted, readable only with the policy encryption/decrypt. The keys live in the secret store.</source>
+        <translation>Bizaleli ya kalasi, ba-formulaire oyo etindami mpe motuya ya ba-extension ebombami na chiffrement, ekoki kotangama kaka na mobeko encryption/decrypt. Bafungola bazali na ebombelo ya bisekele.</translation>
+    </message>
+    <message>
+        <source>Context</source>
+        <translation>Contexte</translation>
+    </message>
+    <message>
+        <source>Create the tables</source>
+        <translation>Salá ba-table</translation>
+    </message>
+    <message>
+        <source>Default driver</source>
+        <translation>Driver ya liboso</translation>
+    </message>
+    <message>
+        <source>Detail</source>
+        <translation>Makambo mingi</translation>
+    </message>
+    <message>
+        <source>Does</source>
+        <translation>Esalaka</translation>
+    </message>
+    <message>
+        <source>Driver</source>
+        <translation>Driver</translation>
+    </message>
+    <message>
+        <source>Drivers</source>
+        <translation>Ba-driver</translation>
+    </message>
+    <message>
+        <source>E-mail search</source>
+        <translation>Boluki na e-mail</translation>
+    </message>
+    <message>
+        <source>Encrypt the orders of this siteaccess</source>
+        <translation>Sala chiffrement ya ba-commande ya siteaccess oyo</translation>
+    </message>
+    <message>
+        <source>Encrypted class attributes</source>
+        <translation>Bizaleli ya kalasi na chiffrement</translation>
+    </message>
+    <message>
+        <source>Encryption</source>
+        <translation>Chiffrement</translation>
+    </message>
+    <message>
+        <source>Encryption audit</source>
+        <translation>Audit ya chiffrement</translation>
+    </message>
+    <message>
+        <source>Enter your password to change the shop encryption.</source>
+        <translation>Kotisá liloba na yo ya sekele mpo na kobongola chiffrement ya magazini.</translation>
+    </message>
+    <message>
+        <source>Every check passed</source>
+        <translation>Botali nyɔ́nsɔ elongi</translation>
+    </message>
+    <message>
+        <source>Exact match only (customer list and lookups keep working)</source>
+        <translation>Bokokani ya sikisiki kaka (liste ya bakiliya mpe boluki ekobi kosala)</translation>
+    </message>
+    <message>
+        <source>Extra data of the account handler</source>
+        <translation>Bansango ya kobakisa ya mosali ya compte</translation>
+    </message>
+    <message>
+        <source>Fields</source>
+        <translation>Bisika</translation>
+    </message>
+    <message>
+        <source>Fingerprint</source>
+        <translation>Empreinte</translation>
+    </message>
+    <message>
+        <source>Id</source>
+        <translation>ID</translation>
+    </message>
+    <message>
+        <source>If I switch it off: yes, decrypt the stored orders of this siteaccess</source>
+        <translation>Soki nazimi yango: ɛɛ, longolá chiffrement ya ba-commande oyo ebombami ya siteaccess oyo</translation>
+    </message>
+    <message>
+        <source>Key</source>
+        <translation>Fungola</translation>
+    </message>
+    <message>
+        <source>Key pair</source>
+        <translation>Mibale ya bafungola</translation>
+    </message>
+    <message>
+        <source>Keys</source>
+        <translation>Bafungola</translation>
+    </message>
+    <message>
+        <source>Keys made, settings changed, values re-encrypted, and a summary of the decryptions of each request. Never a value, a key or an envelope. The same lines are in %file.</source>
+        <translation>Bafungola oyo esalemi, ba-paramètre oyo ebongwani, motuya oyo esalemi chiffrement lisusu, mpe bokuse ya ba-déchiffrement ya bosɛngi moko na moko. Motuya, fungola to enveloppe te ata mokolo moko. Milɔngɔ yango moko ezali na %file.</translation>
+    </message>
+    <message>
+        <source>Kind</source>
+        <translation>Lolenge</translation>
+    </message>
+    <message>
+        <source>Label</source>
+        <translation>Etiketi</translation>
+    </message>
+    <message>
+        <source>Made</source>
+        <translation>Esalemi</translation>
+    </message>
+    <message>
+        <source>Make a key</source>
+        <translation>Salá fungola</translation>
+    </message>
+    <message>
+        <source>Make the key</source>
+        <translation>Salá fungola oyo</translation>
+    </message>
+    <message>
+        <source>My encryption keys</source>
+        <translation>Bafungola na ngai ya chiffrement</translation>
+    </message>
+    <message>
+        <source>No class attribute is encrypted yet.</source>
+        <translation>Ezaleli moko te ya kalasi ezali naino na chiffrement.</translation>
+    </message>
+    <message>
+        <source>No key yet. The site key is made on the first encryption.</source>
+        <translation>Fungola ezali naino te. Fungola ya site ekosalema na chiffrement ya liboso.</translation>
+    </message>
+    <message>
+        <source>No record yet.</source>
+        <translation>Makomi ezali naino te.</translation>
+    </message>
+    <message>
+        <source>Not a public key of that kind.</source>
+        <translation>Ezali fungola ya polele ya lolenge yango te.</translation>
+    </message>
+    <message>
+        <source>Not kept</source>
+        <translation>Ebombami te</translation>
+    </message>
+    <message>
+        <source>Noted: the secret store key is backed up.</source>
+        <translation>Ekomami: copie ya fungola ya ebombelo ya bisekele ebombami.</translation>
+    </message>
+    <message>
+        <source>Operation</source>
+        <translation>Mosala</translation>
+    </message>
+    <message>
+        <source>Option texts of basket and order items (e.g. an engraving)</source>
+        <translation>Makomi ya ba-option ya biloko ya panier mpe ya commande (ndakisa, gravure)</translation>
+    </message>
+    <message>
+        <source>Order mails</source>
+        <translation>Ba-mail ya commande</translation>
+    </message>
+    <message>
+        <source>Order mails to receivers without a key</source>
+        <translation>Ba-mail ya commande epai ya bazwi oyo bazali na fungola te</translation>
+    </message>
+    <message>
+        <source>Owner</source>
+        <translation>Nkolo</translation>
+    </message>
+    <message>
+        <source>PHP</source>
+        <translation>PHP</translation>
+    </message>
+    <message>
+        <source>Pages with decrypted values</source>
+        <translation>Nkasa oyo ezali na motuya oyo elongolami chiffrement</translation>
+    </message>
+    <message>
+        <source>Public key</source>
+        <translation>Fungola ya polele</translation>
+    </message>
+    <message>
+        <source>Remove personal data after (days, 0: keep)</source>
+        <translation>Longolá bansango ya moto sima ya (mikolo, 0: bómbá)</translation>
+    </message>
+    <message>
+        <source>Result</source>
+        <translation>Mbuma</translation>
+    </message>
+    <message>
+        <source>Retention</source>
+        <translation>Bobombi</translation>
+    </message>
+    <message>
+        <source>Retire</source>
+        <translation>Pemisá</translation>
+    </message>
+    <message>
+        <source>Revoke</source>
+        <translation>Bomá</translation>
+    </message>
+    <message>
+        <source>Run the self-test</source>
+        <translation>Sala komeka ya yango moko</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Bómbá</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Boluki</translation>
+    </message>
+    <message>
+        <source>Secret</source>
+        <translation>Ya sekele</translation>
+    </message>
+    <message>
+        <source>Secret parts are in the secret store and never shown. A retired key still decrypts what it encrypted.</source>
+        <translation>Biteni ya sekele bizali na ebombelo ya bisekele mpe bimonisamaka soko moke te. Fungola oyo epemisami ekobi kolongola chiffrement ya oyo esalaki chiffrement.</translation>
+    </message>
+    <message>
+        <source>Secret store</source>
+        <translation>Ebombelo ya bisekele</translation>
+    </message>
+    <message>
+        <source>Secret: encrypts and decrypts (the site key). Key pair: anyone with the public part encrypts, only this site decrypts. Signing: signatures.</source>
+        <translation>Ya sekele: esalaka mpe elongolaka chiffrement (fungola ya site). Mibale ya bafungola: moto nyonso oyo azali na eteni ya polele akoki kosala chiffrement, kaka site oyo ekoki kolongola yango. Signature: ba-signature.</translation>
+    </message>
+    <message>
+        <source>Self-test</source>
+        <translation>Komeka ya yango moko</translation>
+    </message>
+    <message>
+        <source>Setup</source>
+        <translation>Bobongisi</translation>
+    </message>
+    <message>
+        <source>Shop encryption</source>
+        <translation>Chiffrement ya magazini</translation>
+    </message>
+    <message>
+        <source>Shop encryption of %siteaccess</source>
+        <translation>Chiffrement ya magazini ya %siteaccess</translation>
+    </message>
+    <message>
+        <source>Signing</source>
+        <translation>Signature</translation>
+    </message>
+    <message>
+        <source>Site key</source>
+        <translation>Fungola ya site</translation>
+    </message>
+    <message>
+        <source>Siteaccess</source>
+        <translation>Siteaccess</translation>
+    </message>
+    <message>
+        <source>Siteaccesses</source>
+        <translation>Ba-siteaccess</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Ezalela</translation>
+    </message>
+    <message>
+        <source>Switching off decrypts the stored orders of %siteaccess. Tick the confirmation to do it.</source>
+        <translation>Kozima ekolongola chiffrement ya ba-commande oyo ebombami ya %siteaccess. Tyá elembo na bondimi mpo na kosala yango.</translation>
+    </message>
+    <message>
+        <source>Switching on encrypts the existing orders too, in the background when the job queue runs. Payment gateways and order mails get the order before it is stored.</source>
+        <translation>Kopelisa ekosala mpe chiffrement ya ba-commande oyo ezali kala, na nsima ntango file ya misala ezali kosala. Ba-passerelle ya kofuta mpe ba-mail ya commande bazwaka commande liboso ete ebombama.</translation>
+    </message>
+    <message>
+        <source>Tables are missing</source>
+        <translation>Ba-table ezangi</translation>
+    </message>
+    <message>
+        <source>That is a private key. Paste only the public key; keep the private key to yourself.</source>
+        <translation>Wana ezali fungola ya sekele. Tyá kaka fungola ya polele; bómbá fungola ya sekele epai na yo.</translation>
+    </message>
+    <message>
+        <source>The encryption system needs its tables and the secret store. ./console exp:upgrade --apply creates them, or:</source>
+        <translation>Système ya chiffrement esengeli na ba-table na yango mpe na ebombelo ya bisekele. ./console exp:upgrade --apply esalaka yango, to:</translation>
+    </message>
+    <message>
+        <source>The existing orders are rewritten in the background (Setup &gt; Job queue).</source>
+        <translation>Ba-commande oyo ezali kala ekokomama lisusu na nsima (Bobongisi &gt; File ya misala).</translation>
+    </message>
+    <message>
+        <source>The key %id is retired: it still decrypts what it encrypted, nothing new is encrypted with it.</source>
+        <translation>Fungola %id epemisami: ekobi kolongola chiffrement ya oyo esalaki chiffrement, kasi eloko ya sika esalemaka chiffrement na yango te.</translation>
+    </message>
+    <message>
+        <source>The key %id was added.</source>
+        <translation>Fungola %id ebakisami.</translation>
+    </message>
+    <message>
+        <source>The key %id was made. Its secret part is in the secret store: back up the secret store key with the database.</source>
+        <translation>Fungola %id esalemi. Eteni na yango ya sekele ezali na ebombelo ya bisekele: bómbá copie ya fungola ya ebombelo ya bisekele elongo na base de données.</translation>
+    </message>
+    <message>
+        <source>The key %id was revoked: nothing is encrypted to it any more.</source>
+        <translation>Fungola %id ebomami: eloko moko te esalemaka lisusu chiffrement mpo na yango.</translation>
+    </message>
+    <message>
+        <source>The key %key was made automatically. Every encrypted value depends on the secret store key (EXP_SECRET_KEY or var/secrets/exp_secret.key): keep a copy of it with every database backup, in a safe place of its own.</source>
+        <translation>Fungola %key esalemi yango moko. Motuya nyonso na chiffrement etaleli fungola ya ebombelo ya bisekele (EXP_SECRET_KEY to var/secrets/exp_secret.key): bómbá copie na yango elongo na sauvegarde nyonso ya base de données, na esika ya kobatelama ya yango moko.</translation>
+    </message>
+    <message>
+        <source>The key could not be kept.</source>
+        <translation>Fungola ekokaki kobombama te.</translation>
+    </message>
+    <message>
+        <source>The key could not be made: %reason</source>
+        <translation>Fungola ekokaki kosalema te: %reason</translation>
+    </message>
+    <message>
+        <source>The key is backed up</source>
+        <translation>Copie ya fungola ebombami</translation>
+    </message>
+    <message>
+        <source>The personal data of the orders of a shop siteaccess stored encrypted under its own key. Off by default; one switch per siteaccess.</source>
+        <translation>Bansango ya moto ya ba-commande ya siteaccess ya magazini ebombami na chiffrement na fungola na yango moko. Ezimami na ebandeli; bouton moko mpo na siteaccess moko na moko.</translation>
+    </message>
+    <message>
+        <source>The settings could not be written: %reason</source>
+        <translation>Ba-paramètre ekokaki kokomama te: %reason</translation>
+    </message>
+    <message>
+        <source>The shop encryption of %siteaccess was saved.</source>
+        <translation>Chiffrement ya magazini ya %siteaccess ebombami.</translation>
+    </message>
+    <message>
+        <source>The siteaccess’s own key (made on first use)</source>
+        <translation>Fungola ya siteaccess yango moko (esalemaka na bosaleli ya liboso)</translation>
+    </message>
+    <message>
+        <source>The table exp_encryption_audit is missing: ./console exp:upgrade --apply.</source>
+        <translation>Table exp_encryption_audit ezangi: ./console exp:upgrade --apply.</translation>
+    </message>
+    <message>
+        <source>The tables were created.</source>
+        <translation>Ba-table esalemi.</translation>
+    </message>
+    <message>
+        <source>Tick the box beside the key to retire it.</source>
+        <translation>Tyá elembo na kesi pembeni ya fungola mpo na kopemisa yango.</translation>
+    </message>
+    <message>
+        <source>Time</source>
+        <translation>Ntángo</translation>
+    </message>
+    <message>
+        <source>Turned on with the Encrypt checkbox of the class edit. ./console exp:encryption:reencrypt --class-attribute=&lt;id&gt; --apply encrypts the values stored before.</source>
+        <translation>Epelisamaka na case Sala chiffrement ya bobongoli kalasi. ./console exp:encryption:reencrypt --class-attribute=&lt;id&gt; --apply esalaka chiffrement ya motuya oyo ebombamaki liboso.</translation>
+    </message>
+    <message>
+        <source>User</source>
+        <translation>Mosaleli</translation>
+    </message>
+    <message>
+        <source>Uses</source>
+        <translation>Esalelaka</translation>
+    </message>
+    <message>
+        <source>Values</source>
+        <translation>Motuya</translation>
+    </message>
+    <message>
+        <source>When</source>
+        <translation>Ntángo nini</translation>
+    </message>
+    <message>
+        <source>Yes, retire %id</source>
+        <translation>ɛɛ, pemisá %id</translation>
+    </message>
+    <message>
+        <source>You have no key yet.</source>
+        <translation>Ozali naino na fungola te.</translation>
+    </message>
+    <message>
+        <source>Your password (verify it’s you)</source>
+        <translation>Liloba na yo ya sekele (ndimisá ete ozali yo)</translation>
+    </message>
+    <message>
+        <source>Your public keys: mail and values for you are encrypted to them, and only you can read them with your private key.</source>
+        <translation>Bafungola na yo ya polele: ba-mail mpe motuya mpo na yo esalemaka chiffrement na yango, mpe kaka yo okoki kotanga yango na fungola na yo ya sekele.</translation>
+    </message>
+    <message>
+        <source>active</source>
+        <translation>ezali kosala</translation>
+    </message>
+    <message>
+        <source>and the table exp_encryption_audit</source>
+        <translation>mpe table exp_encryption_audit</translation>
+    </message>
+    <message>
+        <source>as rendered</source>
+        <translation>ndenge emonisami</translation>
+    </message>
+    <message>
+        <source>available</source>
+        <translation>ezali</translation>
+    </message>
+    <message>
+        <source>cached like any page</source>
+        <translation>ebombami na cache lokola lokasa nyonso</translation>
+    </message>
+    <message>
+        <source>encrypted or notice</source>
+        <translation>na chiffrement to liyebisi</translation>
+    </message>
+    <message>
+        <source>exact match only</source>
+        <translation>bokokani ya sikisiki kaka</translation>
+    </message>
+    <message>
+        <source>fail</source>
+        <translation>elongi te</translation>
+    </message>
+    <message>
+        <source>kept</source>
+        <translation>ebombami</translation>
+    </message>
+    <message>
+        <source>kept by no cache</source>
+        <translation>cache moko te ebombaka yango</translation>
+    </message>
+    <message>
+        <source>kept by the browser only</source>
+        <translation>kaka navigateur ebombaka yango</translation>
+    </message>
+    <message>
+        <source>key file</source>
+        <translation>fichier ya fungola</translation>
+    </message>
+    <message>
+        <source>made on the first encryption</source>
+        <translation>esalemaka na chiffrement ya liboso</translation>
+    </message>
+    <message>
+        <source>missing</source>
+        <translation>ezangi</translation>
+    </message>
+    <message>
+        <source>not available</source>
+        <translation>ezali te</translation>
+    </message>
+    <message>
+        <source>not indexed</source>
+        <translation>ekɔtisami na index te</translation>
+    </message>
+    <message>
+        <source>off</source>
+        <translation>ezimami</translation>
+    </message>
+    <message>
+        <source>off: nothing new is encrypted</source>
+        <translation>ezimami: eloko ya sika esalemaka chiffrement te</translation>
+    </message>
+    <message>
+        <source>on</source>
+        <translation>epelisami</translation>
+    </message>
+    <message>
+        <source>pass</source>
+        <translation>elongi</translation>
+    </message>
+    <message>
+        <source>plain text</source>
+        <translation>makomi ya polele</translation>
+    </message>
+    <message>
+        <source>ready</source>
+        <translation>ebongi</translation>
+    </message>
+    <message>
+        <source>retired</source>
+        <translation>epemisami</translation>
+    </message>
+    <message>
+        <source>revoked</source>
+        <translation>ebomami</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/encryption</name>
+    <message>
+        <source>This value is encrypted. Sign in to read it: %url</source>
+        <translation>Motuya oyo ezali na chiffrement. Kɔtá mpo na kotanga yango: %url</translation>
+    </message>
+    <message>
+        <source>Your order %number was received. Its details are kept encrypted; read them after signing in: %url</source>
+        <translation>Commande na yo %number ezwami. Makambo na yango ebombami na chiffrement; tangá yango sima ya kokɔta: %url</translation>
     </message>
 </context>
 </TS>

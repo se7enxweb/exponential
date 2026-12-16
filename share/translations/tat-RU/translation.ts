@@ -676,6 +676,34 @@
         <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
         <translation>OK төймәсенә баскач, бу кырлар класстан чыга. Эчтәлек API һәм GraphQL клиентлары аларны киләсе чыгарылышка кадәр null кайтаручы искергән кырлар итеп саклый, аннары алар юкка чыга:</translation>
     </message>
+    <message>
+        <source>Encrypt</source>
+        <translation>Шифрлау</translation>
+    </message>
+    <message>
+        <source>Exact match only</source>
+        <translation>Төгәл туры килү генә</translation>
+    </message>
+    <message>
+        <source>Not indexed</source>
+        <translation>Индексланмый</translation>
+    </message>
+    <message>
+        <source>Plain text (the index is not encrypted)</source>
+        <translation>Гади текст (индекс шифрланмаган)</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Эзләү</translation>
+    </message>
+    <message>
+        <source>Store the values of this attribute encrypted. Only users with the policy encryption/decrypt see them; search, sorting and object names do not use them.</source>
+        <translation>Бу атрибутның кыйммәтләрен шифрланган хәлдә саклау. Аларны encryption/decrypt сәясәте булган кулланучылар гына күрә; эзләү, тәртипкә салу һәм объект исемнәре аларны кулланмый.</translation>
+    </message>
+    <message>
+        <source>What the search index gets of an encrypted value.</source>
+        <translation>Эзләү индексы шифрланган кыйммәттән нәрсә ала.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>
@@ -15536,6 +15564,14 @@ Note: The packages will not be uninstalled.</source>
     <message>
         <source>What the installation reports to install.exponential.earth, the last report, and the switch.</source>
         <translation>Урнаштыру install.exponential.earth адресына нәрсә хәбәр итә, соңгы хисап һәм күчергеч.</translation>
+    </message>
+    <message>
+        <source>Encrypted attributes and form submissions, the keys, the drivers, the self-test and the audit.</source>
+        <translation>Шифрланган атрибутлар һәм форма җибәрүләре, ачкычлар, драйверлар, үзтикшерү һәм аудит.</translation>
+    </message>
+    <message>
+        <source>Encryption</source>
+        <translation>Шифрлау</translation>
     </message>
 </context>
 <context>
@@ -87949,6 +87985,580 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>The setting could not be written to %file.</source>
         <translation>Көйләүне %file файлына язып булмады.</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/encryption</name>
+    <message>
+        <source>%count checks failed</source>
+        <translation>%count тикшерү уңышсыз булды</translation>
+    </message>
+    <message>
+        <source>%count orders wait: ./console exp:encryption:shop:reencrypt --shop=%siteaccess --apply</source>
+        <translation>%count заказ көтә: ./console exp:encryption:shop:reencrypt --shop=%siteaccess --apply</translation>
+    </message>
+    <message>
+        <source>%count orders were rewritten.</source>
+        <translation>%count заказ яңадан язылды.</translation>
+    </message>
+    <message>
+        <source>%count records</source>
+        <translation>%count язма</translation>
+    </message>
+    <message>
+        <source>%days days</source>
+        <translation>%days көн</translation>
+    </message>
+    <message>
+        <source>A notice with a link</source>
+        <translation>Сылтамалы искәрмә</translation>
+    </message>
+    <message>
+        <source>Account data: name, e-mail, addresses, phone, company, VAT id</source>
+        <translation>Хисап язмасы мәгълүматлары: исем, электрон почта, адреслар, телефон, компания, ӨКС номеры</translation>
+    </message>
+    <message>
+        <source>Add a public key</source>
+        <translation>Ачык ачкыч өстәү</translation>
+    </message>
+    <message>
+        <source>Add the key</source>
+        <translation>Ачкычны өстәү</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Барысы</translation>
+    </message>
+    <message>
+        <source>An OpenPGP public key block, an SSH public key line (ssh-ed25519 or ssh-rsa) or an X.509 certificate (PEM). Never a private key.</source>
+        <translation>OpenPGP ачык ачкыч блогы, SSH ачык ачкыч юлы (ssh-ed25519 яки ssh-rsa) яки X.509 сертификаты (PEM). Беркайчан да ябык ачкыч түгел.</translation>
+    </message>
+    <message>
+        <source>As rendered</source>
+        <translation>Күрсәтелгәнчә</translation>
+    </message>
+    <message>
+        <source>Attribute</source>
+        <translation>Атрибут</translation>
+    </message>
+    <message>
+        <source>Audit</source>
+        <translation>Аудит</translation>
+    </message>
+    <message>
+        <source>Back up the secret store key</source>
+        <translation>Серләр саклагычы ачкычының резерв күчермәсен ясау</translation>
+    </message>
+    <message>
+        <source>Check</source>
+        <translation>Тикшерү</translation>
+    </message>
+    <message>
+        <source>Choose a driver and a kind of key.</source>
+        <translation>Драйвер һәм ачкыч төрен сайлагыз.</translation>
+    </message>
+    <message>
+        <source>Choose the kind of key and paste its public part.</source>
+        <translation>Ачкыч төрен сайлагыз һәм аның ачык өлешен кертегез.</translation>
+    </message>
+    <message>
+        <source>Class</source>
+        <translation>Класс</translation>
+    </message>
+    <message>
+        <source>Class attributes, form submissions and values of extensions stored encrypted, readable only with the policy encryption/decrypt. The keys live in the secret store.</source>
+        <translation>Шифрланган хәлдә сакланган класс атрибутлары, форма җибәрүләре һәм киңәйтүләр кыйммәтләре, encryption/decrypt сәясәте белән генә укыла. Ачкычлар серләр саклагычында.</translation>
+    </message>
+    <message>
+        <source>Context</source>
+        <translation>Контекст</translation>
+    </message>
+    <message>
+        <source>Create the tables</source>
+        <translation>Таблицаларны булдыру</translation>
+    </message>
+    <message>
+        <source>Default driver</source>
+        <translation>Килешенгән драйвер</translation>
+    </message>
+    <message>
+        <source>Detail</source>
+        <translation>Тулырак</translation>
+    </message>
+    <message>
+        <source>Does</source>
+        <translation>Эшли</translation>
+    </message>
+    <message>
+        <source>Driver</source>
+        <translation>Драйвер</translation>
+    </message>
+    <message>
+        <source>Drivers</source>
+        <translation>Драйверлар</translation>
+    </message>
+    <message>
+        <source>E-mail search</source>
+        <translation>Электрон почта буенча эзләү</translation>
+    </message>
+    <message>
+        <source>Encrypt the orders of this siteaccess</source>
+        <translation>Бу сайтка керү ноктасының заказларын шифрлау</translation>
+    </message>
+    <message>
+        <source>Encrypted class attributes</source>
+        <translation>Шифрланган класс атрибутлары</translation>
+    </message>
+    <message>
+        <source>Encryption</source>
+        <translation>Шифрлау</translation>
+    </message>
+    <message>
+        <source>Encryption audit</source>
+        <translation>Шифрлау аудиты</translation>
+    </message>
+    <message>
+        <source>Enter your password to change the shop encryption.</source>
+        <translation>Кибет шифрлавын үзгәртү өчен серсүзегезне кертегез.</translation>
+    </message>
+    <message>
+        <source>Every check passed</source>
+        <translation>Барлык тикшерүләр дә уңышлы</translation>
+    </message>
+    <message>
+        <source>Exact match only (customer list and lookups keep working)</source>
+        <translation>Төгәл туры килү генә (клиентлар исемлеге һәм эзләүләр эшләвен дәвам итә)</translation>
+    </message>
+    <message>
+        <source>Extra data of the account handler</source>
+        <translation>Хисап язмасы эшкәрткеченең өстәмә мәгълүматлары</translation>
+    </message>
+    <message>
+        <source>Fields</source>
+        <translation>Кырлар</translation>
+    </message>
+    <message>
+        <source>Fingerprint</source>
+        <translation>Бармак эзе</translation>
+    </message>
+    <message>
+        <source>Id</source>
+        <translation>ID</translation>
+    </message>
+    <message>
+        <source>If I switch it off: yes, decrypt the stored orders of this siteaccess</source>
+        <translation>Сүндерсәм: әйе, бу сайтка керү ноктасының сакланган заказларын шифрдан чыгарырга</translation>
+    </message>
+    <message>
+        <source>Key</source>
+        <translation>Ачкыч</translation>
+    </message>
+    <message>
+        <source>Key pair</source>
+        <translation>Ачкыч пары</translation>
+    </message>
+    <message>
+        <source>Keys</source>
+        <translation>Ачкычлар</translation>
+    </message>
+    <message>
+        <source>Keys made, settings changed, values re-encrypted, and a summary of the decryptions of each request. Never a value, a key or an envelope. The same lines are in %file.</source>
+        <translation>Ясалган ачкычлар, үзгәртелгән көйләүләр, яңадан шифрланган кыйммәтләр һәм һәр сорау буенча шифрдан чыгаруларның йомгагы. Беркайчан да кыйммәт, ачкыч яки конверт түгел. Шул ук юллар %file эчендә.</translation>
+    </message>
+    <message>
+        <source>Kind</source>
+        <translation>Төр</translation>
+    </message>
+    <message>
+        <source>Label</source>
+        <translation>Тамга</translation>
+    </message>
+    <message>
+        <source>Made</source>
+        <translation>Ясалды</translation>
+    </message>
+    <message>
+        <source>Make a key</source>
+        <translation>Ачкыч ясау</translation>
+    </message>
+    <message>
+        <source>Make the key</source>
+        <translation>Ачкычны ясау</translation>
+    </message>
+    <message>
+        <source>My encryption keys</source>
+        <translation>Минем шифрлау ачкычларым</translation>
+    </message>
+    <message>
+        <source>No class attribute is encrypted yet.</source>
+        <translation>Әлегә бер класс атрибуты да шифрланмаган.</translation>
+    </message>
+    <message>
+        <source>No key yet. The site key is made on the first encryption.</source>
+        <translation>Әлегә ачкыч юк. Сайт ачкычы беренче шифрлаганда ясала.</translation>
+    </message>
+    <message>
+        <source>No record yet.</source>
+        <translation>Әлегә язма юк.</translation>
+    </message>
+    <message>
+        <source>Not a public key of that kind.</source>
+        <translation>Бу андый төрдәге ачык ачкыч түгел.</translation>
+    </message>
+    <message>
+        <source>Not kept</source>
+        <translation>Сакланмый</translation>
+    </message>
+    <message>
+        <source>Noted: the secret store key is backed up.</source>
+        <translation>Билгеләнде: серләр саклагычы ачкычының резерв күчермәсе бар.</translation>
+    </message>
+    <message>
+        <source>Operation</source>
+        <translation>Гамәл</translation>
+    </message>
+    <message>
+        <source>Option texts of basket and order items (e.g. an engraving)</source>
+        <translation>Кәрзин һәм заказ әйберләренең опция текстлары (мәсәлән, гравировка)</translation>
+    </message>
+    <message>
+        <source>Order mails</source>
+        <translation>Заказ хатлары</translation>
+    </message>
+    <message>
+        <source>Order mails to receivers without a key</source>
+        <translation>Ачкычсыз алучыларга заказ хатлары</translation>
+    </message>
+    <message>
+        <source>Owner</source>
+        <translation>Хуҗа</translation>
+    </message>
+    <message>
+        <source>PHP</source>
+        <translation>PHP</translation>
+    </message>
+    <message>
+        <source>Pages with decrypted values</source>
+        <translation>Шифрдан чыгарылган кыйммәтле битләр</translation>
+    </message>
+    <message>
+        <source>Public key</source>
+        <translation>Ачык ачкыч</translation>
+    </message>
+    <message>
+        <source>Remove personal data after (days, 0: keep)</source>
+        <translation>Шәхси мәгълүматларны бетерү вакыты (көннәр, 0: саклау)</translation>
+    </message>
+    <message>
+        <source>Result</source>
+        <translation>Нәтиҗә</translation>
+    </message>
+    <message>
+        <source>Retention</source>
+        <translation>Саклау срогы</translation>
+    </message>
+    <message>
+        <source>Retire</source>
+        <translation>Кулланудан чыгару</translation>
+    </message>
+    <message>
+        <source>Revoke</source>
+        <translation>Кире алу</translation>
+    </message>
+    <message>
+        <source>Run the self-test</source>
+        <translation>Үзтикшерүне башлау</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Саклау</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Эзләү</translation>
+    </message>
+    <message>
+        <source>Secret</source>
+        <translation>Серле</translation>
+    </message>
+    <message>
+        <source>Secret parts are in the secret store and never shown. A retired key still decrypts what it encrypted.</source>
+        <translation>Серле өлешләр серләр саклагычында һәм беркайчан да күрсәтелми. Кулланудан чыгарылган ачкыч үзе шифрлаганны шифрдан чыгаруын дәвам итә.</translation>
+    </message>
+    <message>
+        <source>Secret store</source>
+        <translation>Серләр саклагычы</translation>
+    </message>
+    <message>
+        <source>Secret: encrypts and decrypts (the site key). Key pair: anyone with the public part encrypts, only this site decrypts. Signing: signatures.</source>
+        <translation>Серле: шифрлый һәм шифрдан чыгара (сайт ачкычы). Ачкыч пары: ачык өлеше булган һәркем шифрлый, бу сайт кына шифрдан чыгара. Имза салу: имзалар.</translation>
+    </message>
+    <message>
+        <source>Self-test</source>
+        <translation>Үзтикшерү</translation>
+    </message>
+    <message>
+        <source>Setup</source>
+        <translation>Көйләү</translation>
+    </message>
+    <message>
+        <source>Shop encryption</source>
+        <translation>Кибет шифрлавы</translation>
+    </message>
+    <message>
+        <source>Shop encryption of %siteaccess</source>
+        <translation>%siteaccess кибет шифрлавы</translation>
+    </message>
+    <message>
+        <source>Signing</source>
+        <translation>Имза салу</translation>
+    </message>
+    <message>
+        <source>Site key</source>
+        <translation>Сайт ачкычы</translation>
+    </message>
+    <message>
+        <source>Siteaccess</source>
+        <translation>Сайтка керү ноктасы</translation>
+    </message>
+    <message>
+        <source>Siteaccesses</source>
+        <translation>Сайтка керү нокталары</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Халәт</translation>
+    </message>
+    <message>
+        <source>Switching off decrypts the stored orders of %siteaccess. Tick the confirmation to do it.</source>
+        <translation>Сүндерү %siteaccess сакланган заказларын шифрдан чыгара. Моны эшләү өчен раслауны билгеләгез.</translation>
+    </message>
+    <message>
+        <source>Switching on encrypts the existing orders too, in the background when the job queue runs. Payment gateways and order mails get the order before it is stored.</source>
+        <translation>Кабызу булган заказларны да шифрлый, эшләр чираты эшләгәндә фонда. Түләү шлюзлары һәм заказ хатлары заказны ул сакланганчы ала.</translation>
+    </message>
+    <message>
+        <source>Tables are missing</source>
+        <translation>Таблицалар юк</translation>
+    </message>
+    <message>
+        <source>That is a private key. Paste only the public key; keep the private key to yourself.</source>
+        <translation>Бу ябык ачкыч. Ачык ачкычны гына кертегез; ябык ачкычны үзегездә саклагыз.</translation>
+    </message>
+    <message>
+        <source>The encryption system needs its tables and the secret store. ./console exp:upgrade --apply creates them, or:</source>
+        <translation>Шифрлау системасына үз таблицалары һәм серләр саклагычы кирәк. Аларны ./console exp:upgrade --apply булдыра, яки:</translation>
+    </message>
+    <message>
+        <source>The existing orders are rewritten in the background (Setup &gt; Job queue).</source>
+        <translation>Булган заказлар фонда яңадан языла (Көйләү &gt; Эшләр чираты).</translation>
+    </message>
+    <message>
+        <source>The key %id is retired: it still decrypts what it encrypted, nothing new is encrypted with it.</source>
+        <translation>%id ачкычы кулланудан чыгарылды: ул үзе шифрлаганны шифрдан чыгаруын дәвам итә, аның белән яңа берни дә шифрланмый.</translation>
+    </message>
+    <message>
+        <source>The key %id was added.</source>
+        <translation>%id ачкычы өстәлде.</translation>
+    </message>
+    <message>
+        <source>The key %id was made. Its secret part is in the secret store: back up the secret store key with the database.</source>
+        <translation>%id ачкычы ясалды. Аның серле өлеше серләр саклагычында: серләр саклагычы ачкычының резерв күчермәсен мәгълүмат базасы белән бергә ясагыз.</translation>
+    </message>
+    <message>
+        <source>The key %id was revoked: nothing is encrypted to it any more.</source>
+        <translation>%id ачкычы кире алынды: аның өчен инде берни дә шифрланмый.</translation>
+    </message>
+    <message>
+        <source>The key %key was made automatically. Every encrypted value depends on the secret store key (EXP_SECRET_KEY or var/secrets/exp_secret.key): keep a copy of it with every database backup, in a safe place of its own.</source>
+        <translation>%key ачкычы автомат рәвештә ясалды. Һәр шифрланган кыйммәт серләр саклагычы ачкычына бәйле (EXP_SECRET_KEY яки var/secrets/exp_secret.key): аның күчермәсен мәгълүмат базасының һәр резерв күчермәсе белән аерым куркынычсыз урында саклагыз.</translation>
+    </message>
+    <message>
+        <source>The key could not be kept.</source>
+        <translation>Ачкычны саклап булмады.</translation>
+    </message>
+    <message>
+        <source>The key could not be made: %reason</source>
+        <translation>Ачкычны ясап булмады: %reason</translation>
+    </message>
+    <message>
+        <source>The key is backed up</source>
+        <translation>Ачкычның резерв күчермәсе бар</translation>
+    </message>
+    <message>
+        <source>The personal data of the orders of a shop siteaccess stored encrypted under its own key. Off by default; one switch per siteaccess.</source>
+        <translation>Кибет сайтка керү ноктасы заказларының шәхси мәгълүматлары, аның үз ачкычы белән шифрланган хәлдә саклана. Килешү буенча сүндерелгән; һәр сайтка керү ноктасына бер күчергеч.</translation>
+    </message>
+    <message>
+        <source>The settings could not be written: %reason</source>
+        <translation>Көйләүләрне язып булмады: %reason</translation>
+    </message>
+    <message>
+        <source>The shop encryption of %siteaccess was saved.</source>
+        <translation>%siteaccess кибет шифрлавы сакланды.</translation>
+    </message>
+    <message>
+        <source>The siteaccess’s own key (made on first use)</source>
+        <translation>Сайтка керү ноктасының үз ачкычы (беренче кулланганда ясала)</translation>
+    </message>
+    <message>
+        <source>The table exp_encryption_audit is missing: ./console exp:upgrade --apply.</source>
+        <translation>exp_encryption_audit таблицасы юк: ./console exp:upgrade --apply.</translation>
+    </message>
+    <message>
+        <source>The tables were created.</source>
+        <translation>Таблицалар булдырылды.</translation>
+    </message>
+    <message>
+        <source>Tick the box beside the key to retire it.</source>
+        <translation>Ачкычны кулланудан чыгару өчен аның янындагы тартманы билгеләгез.</translation>
+    </message>
+    <message>
+        <source>Time</source>
+        <translation>Вакыт</translation>
+    </message>
+    <message>
+        <source>Turned on with the Encrypt checkbox of the class edit. ./console exp:encryption:reencrypt --class-attribute=&lt;id&gt; --apply encrypts the values stored before.</source>
+        <translation>Класс төзәтүендәге Шифрлау билгесе белән кабызыла. ./console exp:encryption:reencrypt --class-attribute=&lt;id&gt; --apply элек сакланган кыйммәтләрне шифрлый.</translation>
+    </message>
+    <message>
+        <source>User</source>
+        <translation>Кулланучы</translation>
+    </message>
+    <message>
+        <source>Uses</source>
+        <translation>Куллана</translation>
+    </message>
+    <message>
+        <source>Values</source>
+        <translation>Кыйммәтләр</translation>
+    </message>
+    <message>
+        <source>When</source>
+        <translation>Кайчан</translation>
+    </message>
+    <message>
+        <source>Yes, retire %id</source>
+        <translation>Әйе, %id кулланудан чыгару</translation>
+    </message>
+    <message>
+        <source>You have no key yet.</source>
+        <translation>Сездә әлегә ачкыч юк.</translation>
+    </message>
+    <message>
+        <source>Your password (verify it’s you)</source>
+        <translation>Серсүзегез (бу Сез икәнне раслагыз)</translation>
+    </message>
+    <message>
+        <source>Your public keys: mail and values for you are encrypted to them, and only you can read them with your private key.</source>
+        <translation>Сезнең ачык ачкычларыгыз: Сезгә хатлар һәм кыйммәтләр алар белән шифрлана, һәм аларны ябык ачкычыгыз белән Сез генә укый аласыз.</translation>
+    </message>
+    <message>
+        <source>active</source>
+        <translation>актив</translation>
+    </message>
+    <message>
+        <source>and the table exp_encryption_audit</source>
+        <translation>һәм exp_encryption_audit таблицасы</translation>
+    </message>
+    <message>
+        <source>as rendered</source>
+        <translation>күрсәтелгәнчә</translation>
+    </message>
+    <message>
+        <source>available</source>
+        <translation>бар</translation>
+    </message>
+    <message>
+        <source>cached like any page</source>
+        <translation>теләсә кайсы бит кебек кэшлана</translation>
+    </message>
+    <message>
+        <source>encrypted or notice</source>
+        <translation>шифрланган яки искәрмә</translation>
+    </message>
+    <message>
+        <source>exact match only</source>
+        <translation>төгәл туры килү генә</translation>
+    </message>
+    <message>
+        <source>fail</source>
+        <translation>уңышсыз</translation>
+    </message>
+    <message>
+        <source>kept</source>
+        <translation>саклана</translation>
+    </message>
+    <message>
+        <source>kept by no cache</source>
+        <translation>бер кэшта да сакланмый</translation>
+    </message>
+    <message>
+        <source>kept by the browser only</source>
+        <translation>браузерда гына саклана</translation>
+    </message>
+    <message>
+        <source>key file</source>
+        <translation>ачкыч файлы</translation>
+    </message>
+    <message>
+        <source>made on the first encryption</source>
+        <translation>беренче шифрлаганда ясала</translation>
+    </message>
+    <message>
+        <source>missing</source>
+        <translation>юк</translation>
+    </message>
+    <message>
+        <source>not available</source>
+        <translation>мөмкин түгел</translation>
+    </message>
+    <message>
+        <source>not indexed</source>
+        <translation>индексланмый</translation>
+    </message>
+    <message>
+        <source>off</source>
+        <translation>сүндерелгән</translation>
+    </message>
+    <message>
+        <source>off: nothing new is encrypted</source>
+        <translation>сүндерелгән: яңа берни дә шифрланмый</translation>
+    </message>
+    <message>
+        <source>on</source>
+        <translation>кабызылган</translation>
+    </message>
+    <message>
+        <source>pass</source>
+        <translation>уңышлы</translation>
+    </message>
+    <message>
+        <source>plain text</source>
+        <translation>гади текст</translation>
+    </message>
+    <message>
+        <source>ready</source>
+        <translation>әзер</translation>
+    </message>
+    <message>
+        <source>retired</source>
+        <translation>кулланудан чыгарылган</translation>
+    </message>
+    <message>
+        <source>revoked</source>
+        <translation>кире алынган</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/encryption</name>
+    <message>
+        <source>This value is encrypted. Sign in to read it: %url</source>
+        <translation>Бу кыйммәт шифрланган. Аны уку өчен керегез: %url</translation>
+    </message>
+    <message>
+        <source>Your order %number was received. Its details are kept encrypted; read them after signing in: %url</source>
+        <translation>Сезнең %number заказыгыз кабул ителде. Аның тулы мәгълүматлары шифрланган хәлдә саклана; аларны кергәннән соң укыгыз: %url</translation>
     </message>
 </context>
 </TS>

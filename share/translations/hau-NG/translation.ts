@@ -674,6 +674,34 @@
         <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
         <translation>Idan ka danna To, waɗannan filaye za su bar rukunin. Masu amfani da API na abun ciki da GraphQL za su riƙe su a matsayin tsofaffin filaye masu karanta null har zuwa fitowa ta gaba, sannan za su ɓace:</translation>
     </message>
+    <message>
+        <source>Encrypt</source>
+        <translation>Ɓoye</translation>
+    </message>
+    <message>
+        <source>Exact match only</source>
+        <translation>Daidai sosai kawai</translation>
+    </message>
+    <message>
+        <source>Not indexed</source>
+        <translation>Ba a saka a fihirisa ba</translation>
+    </message>
+    <message>
+        <source>Plain text (the index is not encrypted)</source>
+        <translation>Rubutu bayyananne (ba a ɓoye fihirisar ba)</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Nema</translation>
+    </message>
+    <message>
+        <source>Store the values of this attribute encrypted. Only users with the policy encryption/decrypt see them; search, sorting and object names do not use them.</source>
+        <translation>Adana ƙimomin wannan sifa a ɓoye. Masu manufar encryption/decrypt kaɗai ke ganin su; nema, tsarawa da sunayen abubuwa ba sa amfani da su.</translation>
+    </message>
+    <message>
+        <source>What the search index gets of an encrypted value.</source>
+        <translation>Abin da fihirisar nema ke samu daga ƙimar da aka ɓoye.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>
@@ -15534,6 +15562,14 @@ Lura: Ba za a cire shigarwar fakitin ba.</translation>
     <message>
         <source>What the installation reports to install.exponential.earth, the last report, and the switch.</source>
         <translation>Abin da shigarwar ke aikawa zuwa install.exponential.earth, rahoton ƙarshe, da maɓallin kunnawa.</translation>
+    </message>
+    <message>
+        <source>Encrypted attributes and form submissions, the keys, the drivers, the self-test and the audit.</source>
+        <translation>Sifofi da fom ɗin da aka aika waɗanda aka ɓoye, maɓallai, direbobi, gwajin kai da bincike.</translation>
+    </message>
+    <message>
+        <source>Encryption</source>
+        <translation>Ɓoyayyen rubutu</translation>
     </message>
 </context>
 <context>
@@ -87947,6 +87983,580 @@ Za a buƙaci a canza rukunin kumburin ta amfani da aikin musanya.</translation>
     <message>
         <source>%name holds the edit lock until %expires. Your changes stay in your draft.</source>
         <translation>%name yana riƙe da kullen gyara har zuwa %expires. Canje-canjenka suna nan a daftarinka.</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/encryption</name>
+    <message>
+        <source>%count checks failed</source>
+        <translation>Bincike %count sun gaza</translation>
+    </message>
+    <message>
+        <source>%count orders wait: ./console exp:encryption:shop:reencrypt --shop=%siteaccess --apply</source>
+        <translation>Oda %count suna jira: ./console exp:encryption:shop:reencrypt --shop=%siteaccess --apply</translation>
+    </message>
+    <message>
+        <source>%count orders were rewritten.</source>
+        <translation>An sake rubuta oda %count.</translation>
+    </message>
+    <message>
+        <source>%count records</source>
+        <translation>Bayanai %count</translation>
+    </message>
+    <message>
+        <source>%days days</source>
+        <translation>Kwanaki %days</translation>
+    </message>
+    <message>
+        <source>A notice with a link</source>
+        <translation>Sanarwa tare da mahaɗi</translation>
+    </message>
+    <message>
+        <source>Account data: name, e-mail, addresses, phone, company, VAT id</source>
+        <translation>Bayanan asusu: suna, imel, adireshi, waya, kamfani, lambar VAT</translation>
+    </message>
+    <message>
+        <source>Add a public key</source>
+        <translation>Ƙara maɓallin jama'a</translation>
+    </message>
+    <message>
+        <source>Add the key</source>
+        <translation>Ƙara maɓallin</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Duka</translation>
+    </message>
+    <message>
+        <source>An OpenPGP public key block, an SSH public key line (ssh-ed25519 or ssh-rsa) or an X.509 certificate (PEM). Never a private key.</source>
+        <translation>Toshen maɓallin jama'a na OpenPGP, layin maɓallin jama'a na SSH (ssh-ed25519 ko ssh-rsa) ko takardar shaidar X.509 (PEM). Kada a taɓa saka maɓallin sirri.</translation>
+    </message>
+    <message>
+        <source>As rendered</source>
+        <translation>Kamar yadda aka nuna</translation>
+    </message>
+    <message>
+        <source>Attribute</source>
+        <translation>Sifa</translation>
+    </message>
+    <message>
+        <source>Audit</source>
+        <translation>Bincike</translation>
+    </message>
+    <message>
+        <source>Back up the secret store key</source>
+        <translation>Yi ajiyar maɓallin ma'ajiyar sirri</translation>
+    </message>
+    <message>
+        <source>Check</source>
+        <translation>Duba</translation>
+    </message>
+    <message>
+        <source>Choose a driver and a kind of key.</source>
+        <translation>Zaɓi direba da irin maɓalli.</translation>
+    </message>
+    <message>
+        <source>Choose the kind of key and paste its public part.</source>
+        <translation>Zaɓi irin maɓallin, sannan ka liƙa sashinsa na jama'a.</translation>
+    </message>
+    <message>
+        <source>Class</source>
+        <translation>Rukuni</translation>
+    </message>
+    <message>
+        <source>Class attributes, form submissions and values of extensions stored encrypted, readable only with the policy encryption/decrypt. The keys live in the secret store.</source>
+        <translation>Sifofin rukuni, fom ɗin da aka aika da ƙimomin ƙari da aka adana a ɓoye, waɗanda ake karantawa ne kawai da manufar encryption/decrypt. Maɓallan suna cikin ma'ajiyar sirri.</translation>
+    </message>
+    <message>
+        <source>Context</source>
+        <translation>Mahalli</translation>
+    </message>
+    <message>
+        <source>Create the tables</source>
+        <translation>Ƙirƙiri teburori</translation>
+    </message>
+    <message>
+        <source>Default driver</source>
+        <translation>Direban asali</translation>
+    </message>
+    <message>
+        <source>Detail</source>
+        <translation>Dalla-dalla</translation>
+    </message>
+    <message>
+        <source>Does</source>
+        <translation>Abin da yake yi</translation>
+    </message>
+    <message>
+        <source>Driver</source>
+        <translation>Direba</translation>
+    </message>
+    <message>
+        <source>Drivers</source>
+        <translation>Direbobi</translation>
+    </message>
+    <message>
+        <source>E-mail search</source>
+        <translation>Neman imel</translation>
+    </message>
+    <message>
+        <source>Encrypt the orders of this siteaccess</source>
+        <translation>Ɓoye odar wannan hanyar shiga shafi</translation>
+    </message>
+    <message>
+        <source>Encrypted class attributes</source>
+        <translation>Sifofin rukuni da aka ɓoye</translation>
+    </message>
+    <message>
+        <source>Encryption</source>
+        <translation>Ɓoyayyen rubutu</translation>
+    </message>
+    <message>
+        <source>Encryption audit</source>
+        <translation>Binciken ɓoyayyen rubutu</translation>
+    </message>
+    <message>
+        <source>Enter your password to change the shop encryption.</source>
+        <translation>Shigar da kalmar sirrinka don canja ɓoyewar shago.</translation>
+    </message>
+    <message>
+        <source>Every check passed</source>
+        <translation>Duk binciken sun wuce</translation>
+    </message>
+    <message>
+        <source>Exact match only (customer list and lookups keep working)</source>
+        <translation>Daidai sosai kawai (jerin abokan ciniki da bincike suna ci gaba da aiki)</translation>
+    </message>
+    <message>
+        <source>Extra data of the account handler</source>
+        <translation>Ƙarin bayanai na mai sarrafa asusu</translation>
+    </message>
+    <message>
+        <source>Fields</source>
+        <translation>Filaye</translation>
+    </message>
+    <message>
+        <source>Fingerprint</source>
+        <translation>Hoton yatsa</translation>
+    </message>
+    <message>
+        <source>Id</source>
+        <translation>Lamba</translation>
+    </message>
+    <message>
+        <source>If I switch it off: yes, decrypt the stored orders of this siteaccess</source>
+        <translation>Idan na kashe shi: Ee, buɗe ɓoyayyun odar da aka adana na wannan hanyar shiga shafi</translation>
+    </message>
+    <message>
+        <source>Key</source>
+        <translation>Maɓalli</translation>
+    </message>
+    <message>
+        <source>Key pair</source>
+        <translation>Haɗin maɓallai</translation>
+    </message>
+    <message>
+        <source>Keys</source>
+        <translation>Maɓallai</translation>
+    </message>
+    <message>
+        <source>Keys made, settings changed, values re-encrypted, and a summary of the decryptions of each request. Never a value, a key or an envelope. The same lines are in %file.</source>
+        <translation>Maɓallan da aka ƙirƙira, saitunan da aka canja, ƙimomin da aka sake ɓoyewa, da taƙaitaccen buɗe ɓoyewa na kowace buƙata. Ba a taɓa rubuta ƙima, maɓalli ko ambulan ba. Layukan guda suna cikin %file.</translation>
+    </message>
+    <message>
+        <source>Kind</source>
+        <translation>Iri</translation>
+    </message>
+    <message>
+        <source>Label</source>
+        <translation>Lakabi</translation>
+    </message>
+    <message>
+        <source>Made</source>
+        <translation>An ƙirƙira</translation>
+    </message>
+    <message>
+        <source>Make a key</source>
+        <translation>Ƙirƙiri maɓalli</translation>
+    </message>
+    <message>
+        <source>Make the key</source>
+        <translation>Ƙirƙiri maɓallin</translation>
+    </message>
+    <message>
+        <source>My encryption keys</source>
+        <translation>Maɓallan ɓoyewa na</translation>
+    </message>
+    <message>
+        <source>No class attribute is encrypted yet.</source>
+        <translation>Babu sifar rukuni da aka ɓoye tukuna.</translation>
+    </message>
+    <message>
+        <source>No key yet. The site key is made on the first encryption.</source>
+        <translation>Babu maɓalli tukuna. Ana ƙirƙirar maɓallin shafi a ɓoyewa ta farko.</translation>
+    </message>
+    <message>
+        <source>No record yet.</source>
+        <translation>Babu bayani tukuna.</translation>
+    </message>
+    <message>
+        <source>Not a public key of that kind.</source>
+        <translation>Wannan ba maɓallin jama'a na irin nan ba ne.</translation>
+    </message>
+    <message>
+        <source>Not kept</source>
+        <translation>Ba a adana ba</translation>
+    </message>
+    <message>
+        <source>Noted: the secret store key is backed up.</source>
+        <translation>An lura: an yi ajiyar maɓallin ma'ajiyar sirri.</translation>
+    </message>
+    <message>
+        <source>Operation</source>
+        <translation>Aiki</translation>
+    </message>
+    <message>
+        <source>Option texts of basket and order items (e.g. an engraving)</source>
+        <translation>Rubutun zaɓuɓɓuka na kwandon siyayya da abubuwan oda (misali rubutun sassaƙa)</translation>
+    </message>
+    <message>
+        <source>Order mails</source>
+        <translation>Wasiƙun oda</translation>
+    </message>
+    <message>
+        <source>Order mails to receivers without a key</source>
+        <translation>Wasiƙun oda zuwa ga masu karɓa marasa maɓalli</translation>
+    </message>
+    <message>
+        <source>Owner</source>
+        <translation>Mamallaki</translation>
+    </message>
+    <message>
+        <source>PHP</source>
+        <translation>PHP</translation>
+    </message>
+    <message>
+        <source>Pages with decrypted values</source>
+        <translation>Shafuka masu ƙimomin da aka buɗe</translation>
+    </message>
+    <message>
+        <source>Public key</source>
+        <translation>Maɓallin jama'a</translation>
+    </message>
+    <message>
+        <source>Remove personal data after (days, 0: keep)</source>
+        <translation>Cire bayanan sirri bayan (kwanaki, 0: a ajiye)</translation>
+    </message>
+    <message>
+        <source>Result</source>
+        <translation>Sakamako</translation>
+    </message>
+    <message>
+        <source>Retention</source>
+        <translation>Lokacin ajiyewa</translation>
+    </message>
+    <message>
+        <source>Retire</source>
+        <translation>Yi ritaya</translation>
+    </message>
+    <message>
+        <source>Revoke</source>
+        <translation>Janye</translation>
+    </message>
+    <message>
+        <source>Run the self-test</source>
+        <translation>Gudanar da gwajin kai</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Ajiye</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Nema</translation>
+    </message>
+    <message>
+        <source>Secret</source>
+        <translation>Sirri</translation>
+    </message>
+    <message>
+        <source>Secret parts are in the secret store and never shown. A retired key still decrypts what it encrypted.</source>
+        <translation>Sassan sirri suna cikin ma'ajiyar sirri kuma ba a taɓa nuna su ba. Maɓallin da ya yi ritaya yana ci gaba da buɗe abin da ya ɓoye.</translation>
+    </message>
+    <message>
+        <source>Secret store</source>
+        <translation>Ma'ajiyar sirri</translation>
+    </message>
+    <message>
+        <source>Secret: encrypts and decrypts (the site key). Key pair: anyone with the public part encrypts, only this site decrypts. Signing: signatures.</source>
+        <translation>Sirri: yana ɓoyewa kuma yana buɗewa (maɓallin shafi). Haɗin maɓallai: duk mai sashin jama'a yana iya ɓoyewa, wannan shafi kaɗai ke buɗewa. Sa hannu: sa hannun dijital.</translation>
+    </message>
+    <message>
+        <source>Self-test</source>
+        <translation>Gwajin kai</translation>
+    </message>
+    <message>
+        <source>Setup</source>
+        <translation>Saitin farko</translation>
+    </message>
+    <message>
+        <source>Shop encryption</source>
+        <translation>Ɓoyewar shago</translation>
+    </message>
+    <message>
+        <source>Shop encryption of %siteaccess</source>
+        <translation>Ɓoyewar shago na %siteaccess</translation>
+    </message>
+    <message>
+        <source>Signing</source>
+        <translation>Sa hannu</translation>
+    </message>
+    <message>
+        <source>Site key</source>
+        <translation>Maɓallin shafi</translation>
+    </message>
+    <message>
+        <source>Siteaccess</source>
+        <translation>Hanyar shiga shafi</translation>
+    </message>
+    <message>
+        <source>Siteaccesses</source>
+        <translation>Hanyoyin shiga shafi</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Hali</translation>
+    </message>
+    <message>
+        <source>Switching off decrypts the stored orders of %siteaccess. Tick the confirmation to do it.</source>
+        <translation>Kashewa yana buɗe ɓoyayyun odar da aka adana na %siteaccess. Yi alama kan tabbatarwa don yin hakan.</translation>
+    </message>
+    <message>
+        <source>Switching on encrypts the existing orders too, in the background when the job queue runs. Payment gateways and order mails get the order before it is stored.</source>
+        <translation>Kunnawa yana ɓoye odar da ke akwai ma, a bango lokacin da layin ayyuka ke gudana. Hanyoyin biyan kuɗi da wasiƙun oda suna samun odar kafin a adana ta.</translation>
+    </message>
+    <message>
+        <source>Tables are missing</source>
+        <translation>Teburori sun ɓace</translation>
+    </message>
+    <message>
+        <source>That is a private key. Paste only the public key; keep the private key to yourself.</source>
+        <translation>Wannan maɓallin sirri ne. Liƙa maɓallin jama'a kawai; ka riƙe maɓallin sirri a wurinka.</translation>
+    </message>
+    <message>
+        <source>The encryption system needs its tables and the secret store. ./console exp:upgrade --apply creates them, or:</source>
+        <translation>Tsarin ɓoyewa yana buƙatar teburorinsa da ma'ajiyar sirri. ./console exp:upgrade --apply yana ƙirƙirar su, ko kuma:</translation>
+    </message>
+    <message>
+        <source>The existing orders are rewritten in the background (Setup &gt; Job queue).</source>
+        <translation>Ana sake rubuta odar da ke akwai a bango (Saitin farko &gt; Layin ayyuka).</translation>
+    </message>
+    <message>
+        <source>The key %id is retired: it still decrypts what it encrypted, nothing new is encrypted with it.</source>
+        <translation>Maɓallin %id ya yi ritaya: yana ci gaba da buɗe abin da ya ɓoye, ba a ɓoye wani sabon abu da shi.</translation>
+    </message>
+    <message>
+        <source>The key %id was added.</source>
+        <translation>An ƙara maɓallin %id.</translation>
+    </message>
+    <message>
+        <source>The key %id was made. Its secret part is in the secret store: back up the secret store key with the database.</source>
+        <translation>An ƙirƙiri maɓallin %id. Sashinsa na sirri yana cikin ma'ajiyar sirri: yi ajiyar maɓallin ma'ajiyar sirri tare da rumbun bayanai.</translation>
+    </message>
+    <message>
+        <source>The key %id was revoked: nothing is encrypted to it any more.</source>
+        <translation>An janye maɓallin %id: ba a ƙara ɓoye komai gare shi.</translation>
+    </message>
+    <message>
+        <source>The key %key was made automatically. Every encrypted value depends on the secret store key (EXP_SECRET_KEY or var/secrets/exp_secret.key): keep a copy of it with every database backup, in a safe place of its own.</source>
+        <translation>An ƙirƙiri maɓallin %key kai tsaye. Kowace ƙimar da aka ɓoye ta dogara ga maɓallin ma'ajiyar sirri (EXP_SECRET_KEY ko var/secrets/exp_secret.key): ajiye kwafinsa tare da kowace ajiyar rumbun bayanai, a wuri mai aminci na daban.</translation>
+    </message>
+    <message>
+        <source>The key could not be kept.</source>
+        <translation>Ba a iya adana maɓallin ba.</translation>
+    </message>
+    <message>
+        <source>The key could not be made: %reason</source>
+        <translation>Ba a iya ƙirƙirar maɓallin ba: %reason</translation>
+    </message>
+    <message>
+        <source>The key is backed up</source>
+        <translation>An yi ajiyar maɓallin</translation>
+    </message>
+    <message>
+        <source>The personal data of the orders of a shop siteaccess stored encrypted under its own key. Off by default; one switch per siteaccess.</source>
+        <translation>Ana adana bayanan sirri na odar hanyar shiga shafi ta shago a ɓoye ƙarƙashin maɓallinta. A kashe yake a asali; maɓallin kunnawa ɗaya ga kowace hanyar shiga shafi.</translation>
+    </message>
+    <message>
+        <source>The settings could not be written: %reason</source>
+        <translation>Ba a iya rubuta saitunan ba: %reason</translation>
+    </message>
+    <message>
+        <source>The shop encryption of %siteaccess was saved.</source>
+        <translation>An ajiye ɓoyewar shago na %siteaccess.</translation>
+    </message>
+    <message>
+        <source>The siteaccess’s own key (made on first use)</source>
+        <translation>Maɓallin hanyar shiga shafi na kanta (ana ƙirƙira shi a amfani na farko)</translation>
+    </message>
+    <message>
+        <source>The table exp_encryption_audit is missing: ./console exp:upgrade --apply.</source>
+        <translation>Teburin exp_encryption_audit ya ɓace: ./console exp:upgrade --apply.</translation>
+    </message>
+    <message>
+        <source>The tables were created.</source>
+        <translation>An ƙirƙiri teburori.</translation>
+    </message>
+    <message>
+        <source>Tick the box beside the key to retire it.</source>
+        <translation>Yi alama a akwatin da ke gefen maɓallin don sa shi ya yi ritaya.</translation>
+    </message>
+    <message>
+        <source>Time</source>
+        <translation>Lokaci</translation>
+    </message>
+    <message>
+        <source>Turned on with the Encrypt checkbox of the class edit. ./console exp:encryption:reencrypt --class-attribute=&lt;id&gt; --apply encrypts the values stored before.</source>
+        <translation>Ana kunnawa da akwatin Ɓoye na gyaran rukuni. ./console exp:encryption:reencrypt --class-attribute=&lt;id&gt; --apply yana ɓoye ƙimomin da aka adana a baya.</translation>
+    </message>
+    <message>
+        <source>User</source>
+        <translation>Mai amfani</translation>
+    </message>
+    <message>
+        <source>Uses</source>
+        <translation>Amfani</translation>
+    </message>
+    <message>
+        <source>Values</source>
+        <translation>Ƙimomi</translation>
+    </message>
+    <message>
+        <source>When</source>
+        <translation>Yaushe</translation>
+    </message>
+    <message>
+        <source>Yes, retire %id</source>
+        <translation>Ee, sa %id ya yi ritaya</translation>
+    </message>
+    <message>
+        <source>You have no key yet.</source>
+        <translation>Ba ka da maɓalli tukuna.</translation>
+    </message>
+    <message>
+        <source>Your password (verify it’s you)</source>
+        <translation>Kalmar sirrinka (tabbatar cewa kai ne)</translation>
+    </message>
+    <message>
+        <source>Your public keys: mail and values for you are encrypted to them, and only you can read them with your private key.</source>
+        <translation>Maɓallanka na jama'a: ana ɓoye wasiƙu da ƙimomin da suka shafe ka da su, kuma kai kaɗai ne za ka iya karanta su da maɓallinka na sirri.</translation>
+    </message>
+    <message>
+        <source>active</source>
+        <translation>mai aiki</translation>
+    </message>
+    <message>
+        <source>and the table exp_encryption_audit</source>
+        <translation>da teburin exp_encryption_audit</translation>
+    </message>
+    <message>
+        <source>as rendered</source>
+        <translation>kamar yadda aka nuna</translation>
+    </message>
+    <message>
+        <source>available</source>
+        <translation>akwai shi</translation>
+    </message>
+    <message>
+        <source>cached like any page</source>
+        <translation>ana adana shi na ɗan lokaci kamar kowane shafi</translation>
+    </message>
+    <message>
+        <source>encrypted or notice</source>
+        <translation>ɓoyayye ko sanarwa</translation>
+    </message>
+    <message>
+        <source>exact match only</source>
+        <translation>daidai sosai kawai</translation>
+    </message>
+    <message>
+        <source>fail</source>
+        <translation>ya gaza</translation>
+    </message>
+    <message>
+        <source>kept</source>
+        <translation>an adana</translation>
+    </message>
+    <message>
+        <source>kept by no cache</source>
+        <translation>babu ma'ajiyar ɗan lokaci da ke adana shi</translation>
+    </message>
+    <message>
+        <source>kept by the browser only</source>
+        <translation>mai bincike kaɗai ke adana shi</translation>
+    </message>
+    <message>
+        <source>key file</source>
+        <translation>fayil ɗin maɓalli</translation>
+    </message>
+    <message>
+        <source>made on the first encryption</source>
+        <translation>ana ƙirƙira shi a ɓoyewa ta farko</translation>
+    </message>
+    <message>
+        <source>missing</source>
+        <translation>babu</translation>
+    </message>
+    <message>
+        <source>not available</source>
+        <translation>babu shi</translation>
+    </message>
+    <message>
+        <source>not indexed</source>
+        <translation>ba a saka a fihirisa ba</translation>
+    </message>
+    <message>
+        <source>off</source>
+        <translation>a kashe</translation>
+    </message>
+    <message>
+        <source>off: nothing new is encrypted</source>
+        <translation>a kashe: ba a ɓoye wani sabon abu</translation>
+    </message>
+    <message>
+        <source>on</source>
+        <translation>a kunne</translation>
+    </message>
+    <message>
+        <source>pass</source>
+        <translation>ya wuce</translation>
+    </message>
+    <message>
+        <source>plain text</source>
+        <translation>rubutu bayyananne</translation>
+    </message>
+    <message>
+        <source>ready</source>
+        <translation>a shirye</translation>
+    </message>
+    <message>
+        <source>retired</source>
+        <translation>ya yi ritaya</translation>
+    </message>
+    <message>
+        <source>revoked</source>
+        <translation>an janye</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/encryption</name>
+    <message>
+        <source>This value is encrypted. Sign in to read it: %url</source>
+        <translation>An ɓoye wannan ƙima. Shiga don karanta ta: %url</translation>
+    </message>
+    <message>
+        <source>Your order %number was received. Its details are kept encrypted; read them after signing in: %url</source>
+        <translation>An karɓi odarka %number. Ana adana bayananta a ɓoye; karanta su bayan ka shiga: %url</translation>
     </message>
 </context>
 </TS>

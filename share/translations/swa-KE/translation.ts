@@ -674,6 +674,34 @@
         <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
         <translation>Unapobonyeza Sawa, sehemu hizi za data zinaondoka kwenye darasa. Wateja wa API ya maudhui na GraphQL wanazihifadhi kama sehemu za data zilizopitwa na wakati zinazosoma null hadi toleo lijalo, kisha zinatoweka:</translation>
     </message>
+    <message>
+        <source>Encrypt</source>
+        <translation>Simba kwa fiche</translation>
+    </message>
+    <message>
+        <source>Exact match only</source>
+        <translation>Ulinganifu kamili pekee</translation>
+    </message>
+    <message>
+        <source>Not indexed</source>
+        <translation>Haijaorodheshwa</translation>
+    </message>
+    <message>
+        <source>Plain text (the index is not encrypted)</source>
+        <translation>Maandishi wazi (faharasa haijasimbwa)</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Utafutaji</translation>
+    </message>
+    <message>
+        <source>Store the values of this attribute encrypted. Only users with the policy encryption/decrypt see them; search, sorting and object names do not use them.</source>
+        <translation>Hifadhi thamani za sifa hii zikiwa zimesimbwa. Ni watumiaji wenye sera ya encryption/decrypt pekee wanaoziona; utafutaji, upangaji na majina ya vitu havizitumii.</translation>
+    </message>
+    <message>
+        <source>What the search index gets of an encrypted value.</source>
+        <translation>Kile faharasa ya utafutaji inachopata kutoka kwa thamani iliyosimbwa.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>
@@ -15534,6 +15562,14 @@ Kumbuka: Usakinishaji wa vifurushi hautaondolewa.</translation>
     <message>
         <source>What the installation reports to install.exponential.earth, the last report, and the switch.</source>
         <translation>Kile ambacho usakinishaji huripoti kwa install.exponential.earth, ripoti ya mwisho, na swichi.</translation>
+    </message>
+    <message>
+        <source>Encrypted attributes and form submissions, the keys, the drivers, the self-test and the audit.</source>
+        <translation>Sifa na mawasilisho ya fomu yaliyosimbwa, funguo, viendeshi, jaribio binafsi na ukaguzi.</translation>
+    </message>
+    <message>
+        <source>Encryption</source>
+        <translation>Usimbaji fiche</translation>
     </message>
 </context>
 <context>
@@ -87947,6 +87983,580 @@ Utahitaji kubadilisha darasa la nodi kwa kutumia utendaji wa kubadilisha nafasi.
     <message>
         <source>%name holds the edit lock until %expires. Your changes stay in your draft.</source>
         <translation>%name ana kufuli la kuhariri hadi %expires. Mabadiliko yako yanabaki kwenye rasimu yako.</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/encryption</name>
+    <message>
+        <source>%count checks failed</source>
+        <translation>Ukaguzi %count umeshindwa</translation>
+    </message>
+    <message>
+        <source>%count orders wait: ./console exp:encryption:shop:reencrypt --shop=%siteaccess --apply</source>
+        <translation>Maagizo %count yanasubiri: ./console exp:encryption:shop:reencrypt --shop=%siteaccess --apply</translation>
+    </message>
+    <message>
+        <source>%count orders were rewritten.</source>
+        <translation>Maagizo %count yameandikwa upya.</translation>
+    </message>
+    <message>
+        <source>%count records</source>
+        <translation>Rekodi %count</translation>
+    </message>
+    <message>
+        <source>%days days</source>
+        <translation>Siku %days</translation>
+    </message>
+    <message>
+        <source>A notice with a link</source>
+        <translation>Arifa yenye kiungo</translation>
+    </message>
+    <message>
+        <source>Account data: name, e-mail, addresses, phone, company, VAT id</source>
+        <translation>Data ya akaunti: jina, barua pepe, anwani, simu, kampuni, nambari ya VAT</translation>
+    </message>
+    <message>
+        <source>Add a public key</source>
+        <translation>Ongeza ufunguo wa umma</translation>
+    </message>
+    <message>
+        <source>Add the key</source>
+        <translation>Ongeza ufunguo</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Zote</translation>
+    </message>
+    <message>
+        <source>An OpenPGP public key block, an SSH public key line (ssh-ed25519 or ssh-rsa) or an X.509 certificate (PEM). Never a private key.</source>
+        <translation>Kizuizi cha ufunguo wa umma wa OpenPGP, mstari wa ufunguo wa umma wa SSH (ssh-ed25519 au ssh-rsa) au cheti cha X.509 (PEM). Kamwe si ufunguo wa faragha.</translation>
+    </message>
+    <message>
+        <source>As rendered</source>
+        <translation>Kama inavyoonyeshwa</translation>
+    </message>
+    <message>
+        <source>Attribute</source>
+        <translation>Sifa</translation>
+    </message>
+    <message>
+        <source>Audit</source>
+        <translation>Ukaguzi wa kumbukumbu</translation>
+    </message>
+    <message>
+        <source>Back up the secret store key</source>
+        <translation>Hifadhi nakala ya ufunguo wa hifadhi ya siri</translation>
+    </message>
+    <message>
+        <source>Check</source>
+        <translation>Ukaguzi</translation>
+    </message>
+    <message>
+        <source>Choose a driver and a kind of key.</source>
+        <translation>Chagua kiendeshi na aina ya ufunguo.</translation>
+    </message>
+    <message>
+        <source>Choose the kind of key and paste its public part.</source>
+        <translation>Chagua aina ya ufunguo na ubandike sehemu yake ya umma.</translation>
+    </message>
+    <message>
+        <source>Class</source>
+        <translation>Darasa</translation>
+    </message>
+    <message>
+        <source>Class attributes, form submissions and values of extensions stored encrypted, readable only with the policy encryption/decrypt. The keys live in the secret store.</source>
+        <translation>Sifa za darasa, mawasilisho ya fomu na thamani za viendelezi zilizohifadhiwa zikiwa zimesimbwa, zinazosomeka tu kwa sera ya encryption/decrypt. Funguo ziko katika hifadhi ya siri.</translation>
+    </message>
+    <message>
+        <source>Context</source>
+        <translation>Muktadha</translation>
+    </message>
+    <message>
+        <source>Create the tables</source>
+        <translation>Unda majedwali</translation>
+    </message>
+    <message>
+        <source>Default driver</source>
+        <translation>Kiendeshi chaguomsingi</translation>
+    </message>
+    <message>
+        <source>Detail</source>
+        <translation>Maelezo</translation>
+    </message>
+    <message>
+        <source>Does</source>
+        <translation>Hufanya</translation>
+    </message>
+    <message>
+        <source>Driver</source>
+        <translation>Kiendeshi</translation>
+    </message>
+    <message>
+        <source>Drivers</source>
+        <translation>Viendeshi</translation>
+    </message>
+    <message>
+        <source>E-mail search</source>
+        <translation>Utafutaji wa barua pepe</translation>
+    </message>
+    <message>
+        <source>Encrypt the orders of this siteaccess</source>
+        <translation>Simba kwa fiche maagizo ya siteaccess hii</translation>
+    </message>
+    <message>
+        <source>Encrypted class attributes</source>
+        <translation>Sifa za darasa zilizosimbwa</translation>
+    </message>
+    <message>
+        <source>Encryption</source>
+        <translation>Usimbaji fiche</translation>
+    </message>
+    <message>
+        <source>Encryption audit</source>
+        <translation>Ukaguzi wa usimbaji fiche</translation>
+    </message>
+    <message>
+        <source>Enter your password to change the shop encryption.</source>
+        <translation>Weka nenosiri lako ili kubadilisha usimbaji fiche wa duka.</translation>
+    </message>
+    <message>
+        <source>Every check passed</source>
+        <translation>Ukaguzi wote umefaulu</translation>
+    </message>
+    <message>
+        <source>Exact match only (customer list and lookups keep working)</source>
+        <translation>Ulinganifu kamili pekee (orodha ya wateja na utafutaji vinaendelea kufanya kazi)</translation>
+    </message>
+    <message>
+        <source>Extra data of the account handler</source>
+        <translation>Data ya ziada ya kishughulikia akaunti</translation>
+    </message>
+    <message>
+        <source>Fields</source>
+        <translation>Sehemu</translation>
+    </message>
+    <message>
+        <source>Fingerprint</source>
+        <translation>Alama ya kidole</translation>
+    </message>
+    <message>
+        <source>Id</source>
+        <translation>Kitambulisho</translation>
+    </message>
+    <message>
+        <source>If I switch it off: yes, decrypt the stored orders of this siteaccess</source>
+        <translation>Nikiizima: ndiyo, simbua maagizo yaliyohifadhiwa ya siteaccess hii</translation>
+    </message>
+    <message>
+        <source>Key</source>
+        <translation>Ufunguo</translation>
+    </message>
+    <message>
+        <source>Key pair</source>
+        <translation>Jozi ya funguo</translation>
+    </message>
+    <message>
+        <source>Keys</source>
+        <translation>Funguo</translation>
+    </message>
+    <message>
+        <source>Keys made, settings changed, values re-encrypted, and a summary of the decryptions of each request. Never a value, a key or an envelope. The same lines are in %file.</source>
+        <translation>Funguo zilizoundwa, mipangilio iliyobadilishwa, thamani zilizosimbwa upya, na muhtasari wa usimbuaji wa kila ombi. Kamwe si thamani, ufunguo au bahasha. Mistari hiyo hiyo iko katika %file.</translation>
+    </message>
+    <message>
+        <source>Kind</source>
+        <translation>Aina</translation>
+    </message>
+    <message>
+        <source>Label</source>
+        <translation>Lebo</translation>
+    </message>
+    <message>
+        <source>Made</source>
+        <translation>Iliundwa</translation>
+    </message>
+    <message>
+        <source>Make a key</source>
+        <translation>Unda ufunguo</translation>
+    </message>
+    <message>
+        <source>Make the key</source>
+        <translation>Unda ufunguo huu</translation>
+    </message>
+    <message>
+        <source>My encryption keys</source>
+        <translation>Funguo zangu za usimbaji fiche</translation>
+    </message>
+    <message>
+        <source>No class attribute is encrypted yet.</source>
+        <translation>Bado hakuna sifa ya darasa iliyosimbwa.</translation>
+    </message>
+    <message>
+        <source>No key yet. The site key is made on the first encryption.</source>
+        <translation>Bado hakuna ufunguo. Ufunguo wa tovuti huundwa wakati wa usimbaji wa kwanza.</translation>
+    </message>
+    <message>
+        <source>No record yet.</source>
+        <translation>Bado hakuna rekodi.</translation>
+    </message>
+    <message>
+        <source>Not a public key of that kind.</source>
+        <translation>Si ufunguo wa umma wa aina hiyo.</translation>
+    </message>
+    <message>
+        <source>Not kept</source>
+        <translation>Haukuhifadhiwa</translation>
+    </message>
+    <message>
+        <source>Noted: the secret store key is backed up.</source>
+        <translation>Imebainishwa: ufunguo wa hifadhi ya siri una nakala rudufu.</translation>
+    </message>
+    <message>
+        <source>Operation</source>
+        <translation>Operesheni</translation>
+    </message>
+    <message>
+        <source>Option texts of basket and order items (e.g. an engraving)</source>
+        <translation>Maandishi ya chaguo ya vipengee vya kikapu na agizo (k.m. uchongaji)</translation>
+    </message>
+    <message>
+        <source>Order mails</source>
+        <translation>Barua pepe za maagizo</translation>
+    </message>
+    <message>
+        <source>Order mails to receivers without a key</source>
+        <translation>Barua pepe za maagizo kwa wapokeaji wasio na ufunguo</translation>
+    </message>
+    <message>
+        <source>Owner</source>
+        <translation>Mmiliki</translation>
+    </message>
+    <message>
+        <source>PHP</source>
+        <translation>PHP</translation>
+    </message>
+    <message>
+        <source>Pages with decrypted values</source>
+        <translation>Kurasa zenye thamani zilizosimbuliwa</translation>
+    </message>
+    <message>
+        <source>Public key</source>
+        <translation>Ufunguo wa umma</translation>
+    </message>
+    <message>
+        <source>Remove personal data after (days, 0: keep)</source>
+        <translation>Ondoa data ya kibinafsi baada ya (siku, 0: weka)</translation>
+    </message>
+    <message>
+        <source>Result</source>
+        <translation>Matokeo</translation>
+    </message>
+    <message>
+        <source>Retention</source>
+        <translation>Uhifadhi</translation>
+    </message>
+    <message>
+        <source>Retire</source>
+        <translation>Staafisha</translation>
+    </message>
+    <message>
+        <source>Revoke</source>
+        <translation>Batilisha</translation>
+    </message>
+    <message>
+        <source>Run the self-test</source>
+        <translation>Endesha jaribio binafsi</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Hifadhi</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Utafutaji</translation>
+    </message>
+    <message>
+        <source>Secret</source>
+        <translation>Siri</translation>
+    </message>
+    <message>
+        <source>Secret parts are in the secret store and never shown. A retired key still decrypts what it encrypted.</source>
+        <translation>Sehemu za siri ziko katika hifadhi ya siri na hazionyeshwi kamwe. Ufunguo uliostaafishwa bado husimbua kile ulichosimba.</translation>
+    </message>
+    <message>
+        <source>Secret store</source>
+        <translation>Hifadhi ya siri</translation>
+    </message>
+    <message>
+        <source>Secret: encrypts and decrypts (the site key). Key pair: anyone with the public part encrypts, only this site decrypts. Signing: signatures.</source>
+        <translation>Siri: husimba na kusimbua (ufunguo wa tovuti). Jozi ya funguo: yeyote mwenye sehemu ya umma husimba, tovuti hii pekee husimbua. Kutia sahihi: sahihi.</translation>
+    </message>
+    <message>
+        <source>Self-test</source>
+        <translation>Jaribio binafsi</translation>
+    </message>
+    <message>
+        <source>Setup</source>
+        <translation>Usanidi</translation>
+    </message>
+    <message>
+        <source>Shop encryption</source>
+        <translation>Usimbaji fiche wa duka</translation>
+    </message>
+    <message>
+        <source>Shop encryption of %siteaccess</source>
+        <translation>Usimbaji fiche wa duka wa %siteaccess</translation>
+    </message>
+    <message>
+        <source>Signing</source>
+        <translation>Kutia sahihi</translation>
+    </message>
+    <message>
+        <source>Site key</source>
+        <translation>Ufunguo wa tovuti</translation>
+    </message>
+    <message>
+        <source>Siteaccess</source>
+        <translation>Siteaccess</translation>
+    </message>
+    <message>
+        <source>Siteaccesses</source>
+        <translation>Siteaccess zote</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Hali</translation>
+    </message>
+    <message>
+        <source>Switching off decrypts the stored orders of %siteaccess. Tick the confirmation to do it.</source>
+        <translation>Kuzima husimbua maagizo yaliyohifadhiwa ya %siteaccess. Weka alama kwenye uthibitisho ili kufanya hivyo.</translation>
+    </message>
+    <message>
+        <source>Switching on encrypts the existing orders too, in the background when the job queue runs. Payment gateways and order mails get the order before it is stored.</source>
+        <translation>Kuwasha husimba pia maagizo yaliyopo, chinichini foleni ya kazi inapoendeshwa. Lango za malipo na barua pepe za maagizo hupata agizo kabla ya kuhifadhiwa.</translation>
+    </message>
+    <message>
+        <source>Tables are missing</source>
+        <translation>Majedwali hayapo</translation>
+    </message>
+    <message>
+        <source>That is a private key. Paste only the public key; keep the private key to yourself.</source>
+        <translation>Huo ni ufunguo wa faragha. Bandika ufunguo wa umma pekee; weka ufunguo wa faragha kwako mwenyewe.</translation>
+    </message>
+    <message>
+        <source>The encryption system needs its tables and the secret store. ./console exp:upgrade --apply creates them, or:</source>
+        <translation>Mfumo wa usimbaji fiche unahitaji majedwali yake na hifadhi ya siri. ./console exp:upgrade --apply huyaunda, au:</translation>
+    </message>
+    <message>
+        <source>The existing orders are rewritten in the background (Setup &gt; Job queue).</source>
+        <translation>Maagizo yaliyopo yanaandikwa upya chinichini (Usanidi &gt; Foleni ya kazi).</translation>
+    </message>
+    <message>
+        <source>The key %id is retired: it still decrypts what it encrypted, nothing new is encrypted with it.</source>
+        <translation>Ufunguo %id umestaafishwa: bado husimbua kile ulichosimba, hakuna kipya kinachosimbwa nao.</translation>
+    </message>
+    <message>
+        <source>The key %id was added.</source>
+        <translation>Ufunguo %id umeongezwa.</translation>
+    </message>
+    <message>
+        <source>The key %id was made. Its secret part is in the secret store: back up the secret store key with the database.</source>
+        <translation>Ufunguo %id umeundwa. Sehemu yake ya siri iko katika hifadhi ya siri: hifadhi nakala ya ufunguo wa hifadhi ya siri pamoja na hifadhidata.</translation>
+    </message>
+    <message>
+        <source>The key %id was revoked: nothing is encrypted to it any more.</source>
+        <translation>Ufunguo %id umebatilishwa: hakuna kitakachosimbwa kwake tena.</translation>
+    </message>
+    <message>
+        <source>The key %key was made automatically. Every encrypted value depends on the secret store key (EXP_SECRET_KEY or var/secrets/exp_secret.key): keep a copy of it with every database backup, in a safe place of its own.</source>
+        <translation>Ufunguo %key umeundwa kiotomatiki. Kila thamani iliyosimbwa inategemea ufunguo wa hifadhi ya siri (EXP_SECRET_KEY au var/secrets/exp_secret.key): weka nakala yake pamoja na kila nakala rudufu ya hifadhidata, mahali salama pake peke yake.</translation>
+    </message>
+    <message>
+        <source>The key could not be kept.</source>
+        <translation>Ufunguo haukuweza kuhifadhiwa.</translation>
+    </message>
+    <message>
+        <source>The key could not be made: %reason</source>
+        <translation>Ufunguo haukuweza kuundwa: %reason</translation>
+    </message>
+    <message>
+        <source>The key is backed up</source>
+        <translation>Ufunguo una nakala rudufu</translation>
+    </message>
+    <message>
+        <source>The personal data of the orders of a shop siteaccess stored encrypted under its own key. Off by default; one switch per siteaccess.</source>
+        <translation>Data ya kibinafsi ya maagizo ya siteaccess ya duka huhifadhiwa ikiwa imesimbwa kwa ufunguo wake yenyewe. Imezimwa kwa chaguomsingi; swichi moja kwa kila siteaccess.</translation>
+    </message>
+    <message>
+        <source>The settings could not be written: %reason</source>
+        <translation>Mipangilio haikuweza kuandikwa: %reason</translation>
+    </message>
+    <message>
+        <source>The shop encryption of %siteaccess was saved.</source>
+        <translation>Usimbaji fiche wa duka wa %siteaccess umehifadhiwa.</translation>
+    </message>
+    <message>
+        <source>The siteaccess’s own key (made on first use)</source>
+        <translation>Ufunguo wa siteaccess yenyewe (huundwa inapotumika mara ya kwanza)</translation>
+    </message>
+    <message>
+        <source>The table exp_encryption_audit is missing: ./console exp:upgrade --apply.</source>
+        <translation>Jedwali exp_encryption_audit halipo: ./console exp:upgrade --apply.</translation>
+    </message>
+    <message>
+        <source>The tables were created.</source>
+        <translation>Majedwali yameundwa.</translation>
+    </message>
+    <message>
+        <source>Tick the box beside the key to retire it.</source>
+        <translation>Weka alama kwenye kisanduku kando ya ufunguo ili kuustaafisha.</translation>
+    </message>
+    <message>
+        <source>Time</source>
+        <translation>Saa</translation>
+    </message>
+    <message>
+        <source>Turned on with the Encrypt checkbox of the class edit. ./console exp:encryption:reencrypt --class-attribute=&lt;id&gt; --apply encrypts the values stored before.</source>
+        <translation>Huwashwa kwa kisanduku cha kuteua cha Simba kwa fiche katika uhariri wa darasa. ./console exp:encryption:reencrypt --class-attribute=&lt;id&gt; --apply husimba thamani zilizohifadhiwa awali.</translation>
+    </message>
+    <message>
+        <source>User</source>
+        <translation>Mtumiaji</translation>
+    </message>
+    <message>
+        <source>Uses</source>
+        <translation>Hutumia</translation>
+    </message>
+    <message>
+        <source>Values</source>
+        <translation>Thamani</translation>
+    </message>
+    <message>
+        <source>When</source>
+        <translation>Lini</translation>
+    </message>
+    <message>
+        <source>Yes, retire %id</source>
+        <translation>Ndiyo, staafisha %id</translation>
+    </message>
+    <message>
+        <source>You have no key yet.</source>
+        <translation>Bado huna ufunguo.</translation>
+    </message>
+    <message>
+        <source>Your password (verify it’s you)</source>
+        <translation>Nenosiri lako (thibitisha kuwa ni wewe)</translation>
+    </message>
+    <message>
+        <source>Your public keys: mail and values for you are encrypted to them, and only you can read them with your private key.</source>
+        <translation>Funguo zako za umma: barua pepe na thamani kwa ajili yako husimbwa kwazo, na ni wewe pekee unayeweza kuzisoma kwa ufunguo wako wa faragha.</translation>
+    </message>
+    <message>
+        <source>active</source>
+        <translation>amilifu</translation>
+    </message>
+    <message>
+        <source>and the table exp_encryption_audit</source>
+        <translation>na jedwali exp_encryption_audit</translation>
+    </message>
+    <message>
+        <source>as rendered</source>
+        <translation>kama inavyoonyeshwa</translation>
+    </message>
+    <message>
+        <source>available</source>
+        <translation>inapatikana</translation>
+    </message>
+    <message>
+        <source>cached like any page</source>
+        <translation>huhifadhiwa kwenye akiba kama ukurasa wowote</translation>
+    </message>
+    <message>
+        <source>encrypted or notice</source>
+        <translation>imesimbwa au arifa</translation>
+    </message>
+    <message>
+        <source>exact match only</source>
+        <translation>ulinganifu kamili pekee</translation>
+    </message>
+    <message>
+        <source>fail</source>
+        <translation>imeshindwa</translation>
+    </message>
+    <message>
+        <source>kept</source>
+        <translation>imehifadhiwa</translation>
+    </message>
+    <message>
+        <source>kept by no cache</source>
+        <translation>haihifadhiwi na akiba yoyote</translation>
+    </message>
+    <message>
+        <source>kept by the browser only</source>
+        <translation>huhifadhiwa na kivinjari pekee</translation>
+    </message>
+    <message>
+        <source>key file</source>
+        <translation>faili la ufunguo</translation>
+    </message>
+    <message>
+        <source>made on the first encryption</source>
+        <translation>huundwa wakati wa usimbaji wa kwanza</translation>
+    </message>
+    <message>
+        <source>missing</source>
+        <translation>haipo</translation>
+    </message>
+    <message>
+        <source>not available</source>
+        <translation>haipatikani</translation>
+    </message>
+    <message>
+        <source>not indexed</source>
+        <translation>haijaorodheshwa</translation>
+    </message>
+    <message>
+        <source>off</source>
+        <translation>imezimwa</translation>
+    </message>
+    <message>
+        <source>off: nothing new is encrypted</source>
+        <translation>imezimwa: hakuna kipya kinachosimbwa</translation>
+    </message>
+    <message>
+        <source>on</source>
+        <translation>imewashwa</translation>
+    </message>
+    <message>
+        <source>pass</source>
+        <translation>imefaulu</translation>
+    </message>
+    <message>
+        <source>plain text</source>
+        <translation>maandishi wazi</translation>
+    </message>
+    <message>
+        <source>ready</source>
+        <translation>tayari</translation>
+    </message>
+    <message>
+        <source>retired</source>
+        <translation>umestaafishwa</translation>
+    </message>
+    <message>
+        <source>revoked</source>
+        <translation>umebatilishwa</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/encryption</name>
+    <message>
+        <source>This value is encrypted. Sign in to read it: %url</source>
+        <translation>Thamani hii imesimbwa. Ingia ili kuisoma: %url</translation>
+    </message>
+    <message>
+        <source>Your order %number was received. Its details are kept encrypted; read them after signing in: %url</source>
+        <translation>Agizo lako %number limepokelewa. Maelezo yake yanahifadhiwa yakiwa yamesimbwa; yasome baada ya kuingia: %url</translation>
     </message>
 </context>
 </TS>

@@ -676,6 +676,34 @@
         <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
         <translation>ເມື່ອທ່ານກົດ ຕົກລົງ, ຊ່ອງຂໍ້ມູນເຫຼົ່ານີ້ຈະອອກຈາກຄລາສ. ລູກຂ່າຍຂອງ API ເນື້ອຫາ ແລະ GraphQL ຈະຮັກສາພວກມັນໄວ້ເປັນຊ່ອງຂໍ້ມູນທີ່ເຊົາໃຊ້ ເຊິ່ງອ່ານໄດ້ null ຈົນຮອດລຸ້ນຕໍ່ໄປ, ຈາກນັ້ນພວກມັນຈະຫາຍໄປ:</translation>
     </message>
+    <message>
+        <source>Encrypt</source>
+        <translation>ເຂົ້າລະຫັດ</translation>
+    </message>
+    <message>
+        <source>Exact match only</source>
+        <translation>ກົງກັນທຸກຕົວເທົ່ານັ້ນ</translation>
+    </message>
+    <message>
+        <source>Not indexed</source>
+        <translation>ບໍ່ໄດ້ສ້າງດັດຊະນີ</translation>
+    </message>
+    <message>
+        <source>Plain text (the index is not encrypted)</source>
+        <translation>ຂໍ້ຄວາມທຳມະດາ (ດັດຊະນີບໍ່ໄດ້ເຂົ້າລະຫັດ)</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>ຄົ້ນຫາ</translation>
+    </message>
+    <message>
+        <source>Store the values of this attribute encrypted. Only users with the policy encryption/decrypt see them; search, sorting and object names do not use them.</source>
+        <translation>ບັນທຶກຄ່າຂອງຄຸນລັກສະນະນີ້ແບບເຂົ້າລະຫັດ. ມີແຕ່ຜູ້ໃຊ້ທີ່ມີນະໂຍບາຍ encryption/decrypt ເທົ່ານັ້ນທີ່ເຫັນ; ການຄົ້ນຫາ, ການຈັດລຽງ ແລະຊື່ວັດຖຸບໍ່ໃຊ້ຄ່າເຫຼົ່ານີ້.</translation>
+    </message>
+    <message>
+        <source>What the search index gets of an encrypted value.</source>
+        <translation>ສິ່ງທີ່ດັດຊະນີຄົ້ນຫາໄດ້ຮັບຈາກຄ່າທີ່ເຂົ້າລະຫັດ.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>
@@ -15536,6 +15564,14 @@ Note: The packages will not be uninstalled.</source>
     <message>
         <source>What the installation reports to install.exponential.earth, the last report, and the switch.</source>
         <translation>ສິ່ງທີ່ການຕິດຕັ້ງນີ້ລາຍງານໄປຫາ install.exponential.earth, ລາຍງານລ່າສຸດ ແລະ ສະວິດເປີດ/ປິດ.</translation>
+    </message>
+    <message>
+        <source>Encrypted attributes and form submissions, the keys, the drivers, the self-test and the audit.</source>
+        <translation>ຄຸນລັກສະນະ ແລະການສົ່ງແບບຟອມທີ່ເຂົ້າລະຫັດ, ກະແຈ, ໄດຣເວີ, ການທົດສອບຕົນເອງ ແລະການກວດສອບບັນຊີ.</translation>
+    </message>
+    <message>
+        <source>Encryption</source>
+        <translation>ການເຂົ້າລະຫັດ</translation>
     </message>
 </context>
 <context>
@@ -87949,6 +87985,580 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>The setting could not be written to %file.</source>
         <translation>ບໍ່ສາມາດຂຽນການຕັ້ງຄ່າລົງໃນ %file ໄດ້.</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/encryption</name>
+    <message>
+        <source>%count checks failed</source>
+        <translation>ການກວດສອບ %count ລາຍການລົ້ມເຫຼວ</translation>
+    </message>
+    <message>
+        <source>%count orders wait: ./console exp:encryption:shop:reencrypt --shop=%siteaccess --apply</source>
+        <translation>ຄຳສັ່ງຊື້ %count ລາຍການກຳລັງລໍຖ້າ: ./console exp:encryption:shop:reencrypt --shop=%siteaccess --apply</translation>
+    </message>
+    <message>
+        <source>%count orders were rewritten.</source>
+        <translation>ຂຽນຄຳສັ່ງຊື້ %count ລາຍການຄືນໃໝ່ແລ້ວ.</translation>
+    </message>
+    <message>
+        <source>%count records</source>
+        <translation>%count ບັນທຶກ</translation>
+    </message>
+    <message>
+        <source>%days days</source>
+        <translation>%days ມື້</translation>
+    </message>
+    <message>
+        <source>A notice with a link</source>
+        <translation>ແຈ້ງການພ້ອມລິ້ງ</translation>
+    </message>
+    <message>
+        <source>Account data: name, e-mail, addresses, phone, company, VAT id</source>
+        <translation>ຂໍ້ມູນບັນຊີ: ຊື່, ອີເມວ, ທີ່ຢູ່, ໂທລະສັບ, ບໍລິສັດ, ເລກປະຈຳຕົວຜູ້ເສຍອາກອນ</translation>
+    </message>
+    <message>
+        <source>Add a public key</source>
+        <translation>ເພີ່ມກະແຈສາທາລະນະ</translation>
+    </message>
+    <message>
+        <source>Add the key</source>
+        <translation>ເພີ່ມກະແຈ</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>ທັງໝົດ</translation>
+    </message>
+    <message>
+        <source>An OpenPGP public key block, an SSH public key line (ssh-ed25519 or ssh-rsa) or an X.509 certificate (PEM). Never a private key.</source>
+        <translation>ບລັອກກະແຈສາທາລະນະ OpenPGP, ແຖວກະແຈສາທາລະນະ SSH (ssh-ed25519 ຫຼື ssh-rsa) ຫຼືໃບຢັ້ງຢືນ X.509 (PEM). ຫ້າມໃຊ້ກະແຈສ່ວນຕົວ.</translation>
+    </message>
+    <message>
+        <source>As rendered</source>
+        <translation>ຕາມທີ່ສະແດງ</translation>
+    </message>
+    <message>
+        <source>Attribute</source>
+        <translation>ຄຸນລັກສະນະ</translation>
+    </message>
+    <message>
+        <source>Audit</source>
+        <translation>ການກວດສອບບັນຊີ</translation>
+    </message>
+    <message>
+        <source>Back up the secret store key</source>
+        <translation>ສຳຮອງກະແຈຂອງບ່ອນເກັບຄວາມລັບ</translation>
+    </message>
+    <message>
+        <source>Check</source>
+        <translation>ການກວດສອບ</translation>
+    </message>
+    <message>
+        <source>Choose a driver and a kind of key.</source>
+        <translation>ເລືອກໄດຣເວີ ແລະປະເພດກະແຈ.</translation>
+    </message>
+    <message>
+        <source>Choose the kind of key and paste its public part.</source>
+        <translation>ເລືອກປະເພດກະແຈ ແລະວາງສ່ວນສາທາລະນະຂອງມັນ.</translation>
+    </message>
+    <message>
+        <source>Class</source>
+        <translation>ຄລາສ</translation>
+    </message>
+    <message>
+        <source>Class attributes, form submissions and values of extensions stored encrypted, readable only with the policy encryption/decrypt. The keys live in the secret store.</source>
+        <translation>ຄຸນລັກສະນະຄລາສ, ການສົ່ງແບບຟອມ ແລະຄ່າຂອງສ່ວນຂະຫຍາຍທີ່ບັນທຶກແບບເຂົ້າລະຫັດ, ອ່ານໄດ້ສະເພາະກັບນະໂຍບາຍ encryption/decrypt ເທົ່ານັ້ນ. ກະແຈຢູ່ໃນບ່ອນເກັບຄວາມລັບ.</translation>
+    </message>
+    <message>
+        <source>Context</source>
+        <translation>ບໍລິບົດ</translation>
+    </message>
+    <message>
+        <source>Create the tables</source>
+        <translation>ສ້າງຕາຕະລາງ</translation>
+    </message>
+    <message>
+        <source>Default driver</source>
+        <translation>ໄດຣເວີເລີ່ມຕົ້ນ</translation>
+    </message>
+    <message>
+        <source>Detail</source>
+        <translation>ລາຍລະອຽດ</translation>
+    </message>
+    <message>
+        <source>Does</source>
+        <translation>ເຮັດໄດ້</translation>
+    </message>
+    <message>
+        <source>Driver</source>
+        <translation>ໄດຣເວີ</translation>
+    </message>
+    <message>
+        <source>Drivers</source>
+        <translation>ໄດຣເວີທັງໝົດ</translation>
+    </message>
+    <message>
+        <source>E-mail search</source>
+        <translation>ຄົ້ນຫາອີເມວ</translation>
+    </message>
+    <message>
+        <source>Encrypt the orders of this siteaccess</source>
+        <translation>ເຂົ້າລະຫັດຄຳສັ່ງຊື້ຂອງການເຂົ້າເຖິງໄຊນີ້</translation>
+    </message>
+    <message>
+        <source>Encrypted class attributes</source>
+        <translation>ຄຸນລັກສະນະຄລາສທີ່ເຂົ້າລະຫັດ</translation>
+    </message>
+    <message>
+        <source>Encryption</source>
+        <translation>ການເຂົ້າລະຫັດ</translation>
+    </message>
+    <message>
+        <source>Encryption audit</source>
+        <translation>ການກວດສອບການເຂົ້າລະຫັດ</translation>
+    </message>
+    <message>
+        <source>Enter your password to change the shop encryption.</source>
+        <translation>ປ້ອນລະຫັດຜ່ານຂອງທ່ານເພື່ອປ່ຽນການເຂົ້າລະຫັດຮ້ານຄ້າ.</translation>
+    </message>
+    <message>
+        <source>Every check passed</source>
+        <translation>ຜ່ານການກວດສອບທັງໝົດ</translation>
+    </message>
+    <message>
+        <source>Exact match only (customer list and lookups keep working)</source>
+        <translation>ກົງກັນທຸກຕົວເທົ່ານັ້ນ (ລາຍຊື່ລູກຄ້າ ແລະການຊອກຫາຍັງເຮັດວຽກໄດ້)</translation>
+    </message>
+    <message>
+        <source>Extra data of the account handler</source>
+        <translation>ຂໍ້ມູນເພີ່ມເຕີມຂອງຕົວຈັດການບັນຊີ</translation>
+    </message>
+    <message>
+        <source>Fields</source>
+        <translation>ຊ່ອງຂໍ້ມູນ</translation>
+    </message>
+    <message>
+        <source>Fingerprint</source>
+        <translation>ລາຍນິ້ວມື</translation>
+    </message>
+    <message>
+        <source>Id</source>
+        <translation>ID</translation>
+    </message>
+    <message>
+        <source>If I switch it off: yes, decrypt the stored orders of this siteaccess</source>
+        <translation>ຖ້າຂ້ອຍປິດ: ແມ່ນ, ຖອດລະຫັດຄຳສັ່ງຊື້ທີ່ບັນທຶກໄວ້ຂອງການເຂົ້າເຖິງໄຊນີ້</translation>
+    </message>
+    <message>
+        <source>Key</source>
+        <translation>ກະແຈ</translation>
+    </message>
+    <message>
+        <source>Key pair</source>
+        <translation>ຄູ່ກະແຈ</translation>
+    </message>
+    <message>
+        <source>Keys</source>
+        <translation>ກະແຈ</translation>
+    </message>
+    <message>
+        <source>Keys made, settings changed, values re-encrypted, and a summary of the decryptions of each request. Never a value, a key or an envelope. The same lines are in %file.</source>
+        <translation>ກະແຈທີ່ສ້າງ, ການຕັ້ງຄ່າທີ່ປ່ຽນ, ຄ່າທີ່ເຂົ້າລະຫັດຄືນໃໝ່ ແລະສະຫຼຸບການຖອດລະຫັດຂອງແຕ່ລະຄຳຮ້ອງຂໍ. ບໍ່ມີຄ່າ, ກະແຈ ຫຼືຊອງໃດໆເລີຍ. ແຖວດຽວກັນຢູ່ໃນ %file.</translation>
+    </message>
+    <message>
+        <source>Kind</source>
+        <translation>ປະເພດ</translation>
+    </message>
+    <message>
+        <source>Label</source>
+        <translation>ປ້າຍຊື່</translation>
+    </message>
+    <message>
+        <source>Made</source>
+        <translation>ສ້າງເມື່ອ</translation>
+    </message>
+    <message>
+        <source>Make a key</source>
+        <translation>ສ້າງກະແຈ</translation>
+    </message>
+    <message>
+        <source>Make the key</source>
+        <translation>ສ້າງກະແຈນີ້</translation>
+    </message>
+    <message>
+        <source>My encryption keys</source>
+        <translation>ກະແຈເຂົ້າລະຫັດຂອງຂ້ອຍ</translation>
+    </message>
+    <message>
+        <source>No class attribute is encrypted yet.</source>
+        <translation>ຍັງບໍ່ມີຄຸນລັກສະນະຄລາສໃດຖືກເຂົ້າລະຫັດ.</translation>
+    </message>
+    <message>
+        <source>No key yet. The site key is made on the first encryption.</source>
+        <translation>ຍັງບໍ່ມີກະແຈ. ກະແຈໄຊຈະຖືກສ້າງເມື່ອເຂົ້າລະຫັດຄັ້ງທຳອິດ.</translation>
+    </message>
+    <message>
+        <source>No record yet.</source>
+        <translation>ຍັງບໍ່ມີບັນທຶກ.</translation>
+    </message>
+    <message>
+        <source>Not a public key of that kind.</source>
+        <translation>ບໍ່ແມ່ນກະແຈສາທາລະນະປະເພດນັ້ນ.</translation>
+    </message>
+    <message>
+        <source>Not kept</source>
+        <translation>ບໍ່ໄດ້ເກັບໄວ້</translation>
+    </message>
+    <message>
+        <source>Noted: the secret store key is backed up.</source>
+        <translation>ບັນທຶກແລ້ວ: ໄດ້ສຳຮອງກະແຈຂອງບ່ອນເກັບຄວາມລັບແລ້ວ.</translation>
+    </message>
+    <message>
+        <source>Operation</source>
+        <translation>ການດຳເນີນການ</translation>
+    </message>
+    <message>
+        <source>Option texts of basket and order items (e.g. an engraving)</source>
+        <translation>ຂໍ້ຄວາມຕົວເລືອກຂອງລາຍການໃນກະຕ່າ ແລະຄຳສັ່ງຊື້ (ເຊັ່ນ: ການແກະສະຫຼັກ)</translation>
+    </message>
+    <message>
+        <source>Order mails</source>
+        <translation>ອີເມວຄຳສັ່ງຊື້</translation>
+    </message>
+    <message>
+        <source>Order mails to receivers without a key</source>
+        <translation>ອີເມວຄຳສັ່ງຊື້ເຖິງຜູ້ຮັບທີ່ບໍ່ມີກະແຈ</translation>
+    </message>
+    <message>
+        <source>Owner</source>
+        <translation>ເຈົ້າຂອງ</translation>
+    </message>
+    <message>
+        <source>PHP</source>
+        <translation>PHP</translation>
+    </message>
+    <message>
+        <source>Pages with decrypted values</source>
+        <translation>ໜ້າທີ່ມີຄ່າທີ່ຖອດລະຫັດແລ້ວ</translation>
+    </message>
+    <message>
+        <source>Public key</source>
+        <translation>ກະແຈສາທາລະນະ</translation>
+    </message>
+    <message>
+        <source>Remove personal data after (days, 0: keep)</source>
+        <translation>ລຶບຂໍ້ມູນສ່ວນຕົວຫຼັງຈາກ (ມື້, 0: ເກັບໄວ້)</translation>
+    </message>
+    <message>
+        <source>Result</source>
+        <translation>ຜົນລັບ</translation>
+    </message>
+    <message>
+        <source>Retention</source>
+        <translation>ການເກັບຮັກສາ</translation>
+    </message>
+    <message>
+        <source>Retire</source>
+        <translation>ເຊົາໃຊ້</translation>
+    </message>
+    <message>
+        <source>Revoke</source>
+        <translation>ຖອນຄືນ</translation>
+    </message>
+    <message>
+        <source>Run the self-test</source>
+        <translation>ດຳເນີນການທົດສອບຕົນເອງ</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>ບັນທຶກ</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>ຄົ້ນຫາ</translation>
+    </message>
+    <message>
+        <source>Secret</source>
+        <translation>ຄວາມລັບ</translation>
+    </message>
+    <message>
+        <source>Secret parts are in the secret store and never shown. A retired key still decrypts what it encrypted.</source>
+        <translation>ສ່ວນທີ່ເປັນຄວາມລັບຢູ່ໃນບ່ອນເກັບຄວາມລັບ ແລະບໍ່ເຄີຍສະແດງ. ກະແຈທີ່ເຊົາໃຊ້ແລ້ວຍັງຖອດລະຫັດສິ່ງທີ່ມັນເຂົ້າລະຫັດໄດ້.</translation>
+    </message>
+    <message>
+        <source>Secret store</source>
+        <translation>ບ່ອນເກັບຄວາມລັບ</translation>
+    </message>
+    <message>
+        <source>Secret: encrypts and decrypts (the site key). Key pair: anyone with the public part encrypts, only this site decrypts. Signing: signatures.</source>
+        <translation>ຄວາມລັບ: ເຂົ້າລະຫັດ ແລະຖອດລະຫັດ (ກະແຈໄຊ). ຄູ່ກະແຈ: ທຸກຄົນທີ່ມີສ່ວນສາທາລະນະເຂົ້າລະຫັດໄດ້, ມີແຕ່ໄຊນີ້ທີ່ຖອດລະຫັດ. ການລົງລາຍເຊັນ: ລາຍເຊັນ.</translation>
+    </message>
+    <message>
+        <source>Self-test</source>
+        <translation>ການທົດສອບຕົນເອງ</translation>
+    </message>
+    <message>
+        <source>Setup</source>
+        <translation>ຕັ້ງຄ່າລະບົບ</translation>
+    </message>
+    <message>
+        <source>Shop encryption</source>
+        <translation>ການເຂົ້າລະຫັດຮ້ານຄ້າ</translation>
+    </message>
+    <message>
+        <source>Shop encryption of %siteaccess</source>
+        <translation>ການເຂົ້າລະຫັດຮ້ານຄ້າຂອງ %siteaccess</translation>
+    </message>
+    <message>
+        <source>Signing</source>
+        <translation>ການລົງລາຍເຊັນ</translation>
+    </message>
+    <message>
+        <source>Site key</source>
+        <translation>ກະແຈໄຊ</translation>
+    </message>
+    <message>
+        <source>Siteaccess</source>
+        <translation>ການເຂົ້າເຖິງໄຊ</translation>
+    </message>
+    <message>
+        <source>Siteaccesses</source>
+        <translation>ການເຂົ້າເຖິງໄຊທັງໝົດ</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>ສະຖານະ</translation>
+    </message>
+    <message>
+        <source>Switching off decrypts the stored orders of %siteaccess. Tick the confirmation to do it.</source>
+        <translation>ການປິດຈະຖອດລະຫັດຄຳສັ່ງຊື້ທີ່ບັນທຶກໄວ້ຂອງ %siteaccess. ໝາຍຕິກການຢືນຢັນເພື່ອເຮັດສິ່ງນີ້.</translation>
+    </message>
+    <message>
+        <source>Switching on encrypts the existing orders too, in the background when the job queue runs. Payment gateways and order mails get the order before it is stored.</source>
+        <translation>ການເປີດຈະເຂົ້າລະຫັດຄຳສັ່ງຊື້ທີ່ມີຢູ່ແລ້ວນຳ, ໃນເບື້ອງຫຼັງເມື່ອຄິວວຽກເຮັດວຽກ. ຊ່ອງທາງການຊຳລະເງິນ ແລະອີເມວຄຳສັ່ງຊື້ໄດ້ຮັບຄຳສັ່ງຊື້ກ່ອນທີ່ມັນຈະຖືກບັນທຶກ.</translation>
+    </message>
+    <message>
+        <source>Tables are missing</source>
+        <translation>ບໍ່ມີຕາຕະລາງ</translation>
+    </message>
+    <message>
+        <source>That is a private key. Paste only the public key; keep the private key to yourself.</source>
+        <translation>ນັ້ນແມ່ນກະແຈສ່ວນຕົວ. ວາງສະເພາະກະແຈສາທາລະນະ; ເກັບກະແຈສ່ວນຕົວໄວ້ກັບຕົວທ່ານເອງ.</translation>
+    </message>
+    <message>
+        <source>The encryption system needs its tables and the secret store. ./console exp:upgrade --apply creates them, or:</source>
+        <translation>ລະບົບການເຂົ້າລະຫັດຕ້ອງການຕາຕະລາງຂອງມັນ ແລະບ່ອນເກັບຄວາມລັບ. ./console exp:upgrade --apply ຈະສ້າງພວກມັນ, ຫຼື:</translation>
+    </message>
+    <message>
+        <source>The existing orders are rewritten in the background (Setup &gt; Job queue).</source>
+        <translation>ຄຳສັ່ງຊື້ທີ່ມີຢູ່ແລ້ວຖືກຂຽນຄືນໃໝ່ໃນເບື້ອງຫຼັງ (ຕັ້ງຄ່າລະບົບ &gt; ຄິວວຽກ).</translation>
+    </message>
+    <message>
+        <source>The key %id is retired: it still decrypts what it encrypted, nothing new is encrypted with it.</source>
+        <translation>ກະແຈ %id ເຊົາໃຊ້ແລ້ວ: ມັນຍັງຖອດລະຫັດສິ່ງທີ່ມັນເຂົ້າລະຫັດໄດ້, ບໍ່ມີສິ່ງໃໝ່ຖືກເຂົ້າລະຫັດດ້ວຍມັນ.</translation>
+    </message>
+    <message>
+        <source>The key %id was added.</source>
+        <translation>ເພີ່ມກະແຈ %id ແລ້ວ.</translation>
+    </message>
+    <message>
+        <source>The key %id was made. Its secret part is in the secret store: back up the secret store key with the database.</source>
+        <translation>ສ້າງກະແຈ %id ແລ້ວ. ສ່ວນຄວາມລັບຂອງມັນຢູ່ໃນບ່ອນເກັບຄວາມລັບ: ສຳຮອງກະແຈຂອງບ່ອນເກັບຄວາມລັບພ້ອມກັບຖານຂໍ້ມູນ.</translation>
+    </message>
+    <message>
+        <source>The key %id was revoked: nothing is encrypted to it any more.</source>
+        <translation>ຖອນຄືນກະແຈ %id ແລ້ວ: ບໍ່ມີສິ່ງໃດຖືກເຂົ້າລະຫັດເຖິງມັນອີກ.</translation>
+    </message>
+    <message>
+        <source>The key %key was made automatically. Every encrypted value depends on the secret store key (EXP_SECRET_KEY or var/secrets/exp_secret.key): keep a copy of it with every database backup, in a safe place of its own.</source>
+        <translation>ກະແຈ %key ຖືກສ້າງອັດຕະໂນມັດ. ທຸກຄ່າທີ່ເຂົ້າລະຫັດຂຶ້ນກັບກະແຈຂອງບ່ອນເກັບຄວາມລັບ (EXP_SECRET_KEY ຫຼື var/secrets/exp_secret.key): ເກັບສຳເນົາຂອງມັນໄວ້ກັບທຸກການສຳຮອງຖານຂໍ້ມູນ, ໃນບ່ອນປອດໄພແຍກຕ່າງຫາກ.</translation>
+    </message>
+    <message>
+        <source>The key could not be kept.</source>
+        <translation>ບໍ່ສາມາດເກັບກະແຈໄວ້ໄດ້.</translation>
+    </message>
+    <message>
+        <source>The key could not be made: %reason</source>
+        <translation>ບໍ່ສາມາດສ້າງກະແຈໄດ້: %reason</translation>
+    </message>
+    <message>
+        <source>The key is backed up</source>
+        <translation>ສຳຮອງກະແຈແລ້ວ</translation>
+    </message>
+    <message>
+        <source>The personal data of the orders of a shop siteaccess stored encrypted under its own key. Off by default; one switch per siteaccess.</source>
+        <translation>ຂໍ້ມູນສ່ວນຕົວຂອງຄຳສັ່ງຊື້ຂອງການເຂົ້າເຖິງໄຊຮ້ານຄ້າ ບັນທຶກແບບເຂົ້າລະຫັດດ້ວຍກະແຈຂອງມັນເອງ. ປິດໄວ້ເປັນຄ່າເລີ່ມຕົ້ນ; ໜຶ່ງສະວິດຕໍ່ການເຂົ້າເຖິງໄຊ.</translation>
+    </message>
+    <message>
+        <source>The settings could not be written: %reason</source>
+        <translation>ບໍ່ສາມາດຂຽນການຕັ້ງຄ່າໄດ້: %reason</translation>
+    </message>
+    <message>
+        <source>The shop encryption of %siteaccess was saved.</source>
+        <translation>ບັນທຶກການເຂົ້າລະຫັດຮ້ານຄ້າຂອງ %siteaccess ແລ້ວ.</translation>
+    </message>
+    <message>
+        <source>The siteaccess’s own key (made on first use)</source>
+        <translation>ກະແຈຂອງການເຂົ້າເຖິງໄຊເອງ (ສ້າງເມື່ອໃຊ້ຄັ້ງທຳອິດ)</translation>
+    </message>
+    <message>
+        <source>The table exp_encryption_audit is missing: ./console exp:upgrade --apply.</source>
+        <translation>ບໍ່ມີຕາຕະລາງ exp_encryption_audit: ./console exp:upgrade --apply.</translation>
+    </message>
+    <message>
+        <source>The tables were created.</source>
+        <translation>ສ້າງຕາຕະລາງແລ້ວ.</translation>
+    </message>
+    <message>
+        <source>Tick the box beside the key to retire it.</source>
+        <translation>ໝາຍຕິກກ່ອງຂ້າງກະແຈເພື່ອເຊົາໃຊ້ມັນ.</translation>
+    </message>
+    <message>
+        <source>Time</source>
+        <translation>ເວລາ</translation>
+    </message>
+    <message>
+        <source>Turned on with the Encrypt checkbox of the class edit. ./console exp:encryption:reencrypt --class-attribute=&lt;id&gt; --apply encrypts the values stored before.</source>
+        <translation>ເປີດດ້ວຍກ່ອງໝາຍ ເຂົ້າລະຫັດ ໃນການແກ້ໄຂຄລາສ. ./console exp:encryption:reencrypt --class-attribute=&lt;id&gt; --apply ເຂົ້າລະຫັດຄ່າທີ່ບັນທຶກໄວ້ກ່ອນໜ້າ.</translation>
+    </message>
+    <message>
+        <source>User</source>
+        <translation>ຜູ້ໃຊ້</translation>
+    </message>
+    <message>
+        <source>Uses</source>
+        <translation>ໃຊ້</translation>
+    </message>
+    <message>
+        <source>Values</source>
+        <translation>ຄ່າ</translation>
+    </message>
+    <message>
+        <source>When</source>
+        <translation>ເມື່ອໃດ</translation>
+    </message>
+    <message>
+        <source>Yes, retire %id</source>
+        <translation>ແມ່ນ, ເຊົາໃຊ້ %id</translation>
+    </message>
+    <message>
+        <source>You have no key yet.</source>
+        <translation>ທ່ານຍັງບໍ່ມີກະແຈ.</translation>
+    </message>
+    <message>
+        <source>Your password (verify it’s you)</source>
+        <translation>ລະຫັດຜ່ານຂອງທ່ານ (ຢືນຢັນວ່າແມ່ນທ່ານ)</translation>
+    </message>
+    <message>
+        <source>Your public keys: mail and values for you are encrypted to them, and only you can read them with your private key.</source>
+        <translation>ກະແຈສາທາລະນະຂອງທ່ານ: ອີເມວ ແລະຄ່າສຳລັບທ່ານຖືກເຂົ້າລະຫັດເຖິງພວກມັນ, ແລະມີແຕ່ທ່ານທີ່ອ່ານໄດ້ດ້ວຍກະແຈສ່ວນຕົວຂອງທ່ານ.</translation>
+    </message>
+    <message>
+        <source>active</source>
+        <translation>ໃຊ້ງານຢູ່</translation>
+    </message>
+    <message>
+        <source>and the table exp_encryption_audit</source>
+        <translation>ແລະຕາຕະລາງ exp_encryption_audit</translation>
+    </message>
+    <message>
+        <source>as rendered</source>
+        <translation>ຕາມທີ່ສະແດງ</translation>
+    </message>
+    <message>
+        <source>available</source>
+        <translation>ມີໃຫ້ໃຊ້</translation>
+    </message>
+    <message>
+        <source>cached like any page</source>
+        <translation>ແຄຊໄວ້ຄືກັບໜ້າອື່ນໆ</translation>
+    </message>
+    <message>
+        <source>encrypted or notice</source>
+        <translation>ເຂົ້າລະຫັດ ຫຼືແຈ້ງການ</translation>
+    </message>
+    <message>
+        <source>exact match only</source>
+        <translation>ກົງກັນທຸກຕົວເທົ່ານັ້ນ</translation>
+    </message>
+    <message>
+        <source>fail</source>
+        <translation>ລົ້ມເຫຼວ</translation>
+    </message>
+    <message>
+        <source>kept</source>
+        <translation>ເກັບໄວ້</translation>
+    </message>
+    <message>
+        <source>kept by no cache</source>
+        <translation>ບໍ່ມີແຄຊໃດເກັບໄວ້</translation>
+    </message>
+    <message>
+        <source>kept by the browser only</source>
+        <translation>ເກັບໄວ້ໂດຍບຣາວເຊີເທົ່ານັ້ນ</translation>
+    </message>
+    <message>
+        <source>key file</source>
+        <translation>ໄຟລ໌ກະແຈ</translation>
+    </message>
+    <message>
+        <source>made on the first encryption</source>
+        <translation>ສ້າງເມື່ອເຂົ້າລະຫັດຄັ້ງທຳອິດ</translation>
+    </message>
+    <message>
+        <source>missing</source>
+        <translation>ບໍ່ມີ</translation>
+    </message>
+    <message>
+        <source>not available</source>
+        <translation>ບໍ່ມີໃຫ້ໃຊ້</translation>
+    </message>
+    <message>
+        <source>not indexed</source>
+        <translation>ບໍ່ໄດ້ສ້າງດັດຊະນີ</translation>
+    </message>
+    <message>
+        <source>off</source>
+        <translation>ປິດ</translation>
+    </message>
+    <message>
+        <source>off: nothing new is encrypted</source>
+        <translation>ປິດ: ບໍ່ມີສິ່ງໃໝ່ຖືກເຂົ້າລະຫັດ</translation>
+    </message>
+    <message>
+        <source>on</source>
+        <translation>ເປີດ</translation>
+    </message>
+    <message>
+        <source>pass</source>
+        <translation>ຜ່ານ</translation>
+    </message>
+    <message>
+        <source>plain text</source>
+        <translation>ຂໍ້ຄວາມທຳມະດາ</translation>
+    </message>
+    <message>
+        <source>ready</source>
+        <translation>ພ້ອມ</translation>
+    </message>
+    <message>
+        <source>retired</source>
+        <translation>ເຊົາໃຊ້ແລ້ວ</translation>
+    </message>
+    <message>
+        <source>revoked</source>
+        <translation>ຖອນຄືນແລ້ວ</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/encryption</name>
+    <message>
+        <source>This value is encrypted. Sign in to read it: %url</source>
+        <translation>ຄ່ານີ້ຖືກເຂົ້າລະຫັດ. ເຂົ້າສູ່ລະບົບເພື່ອອ່ານ: %url</translation>
+    </message>
+    <message>
+        <source>Your order %number was received. Its details are kept encrypted; read them after signing in: %url</source>
+        <translation>ໄດ້ຮັບຄຳສັ່ງຊື້ %number ຂອງທ່ານແລ້ວ. ລາຍລະອຽດຖືກເກັບແບບເຂົ້າລະຫັດ; ອ່ານໄດ້ຫຼັງຈາກເຂົ້າສູ່ລະບົບ: %url</translation>
     </message>
 </context>
 </TS>

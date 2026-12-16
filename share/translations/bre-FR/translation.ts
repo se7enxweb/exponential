@@ -676,6 +676,34 @@
         <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
         <translation>Pa bouezot war Mat eo, ar maeziennoù-mañ a guitaio ar c&apos;hlasad. Kliantoù API an endalc&apos;had ha GraphQL a viro anezho evel maeziennoù dispredet a lenn null betek an embann da-heul, goude e vint aet kuit:</translation>
     </message>
+    <message>
+        <source>Encrypt</source>
+        <translation>Sifrañ</translation>
+    </message>
+    <message>
+        <source>Exact match only</source>
+        <translation>Klotadur rik hepken</translation>
+    </message>
+    <message>
+        <source>Not indexed</source>
+        <translation>N'eo ket ibiliet</translation>
+    </message>
+    <message>
+        <source>Plain text (the index is not encrypted)</source>
+        <translation>Testenn blaen (n'eo ket sifret an ibil)</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Klask</translation>
+    </message>
+    <message>
+        <source>Store the values of this attribute encrypted. Only users with the policy encryption/decrypt see them; search, sorting and object names do not use them.</source>
+        <translation>Enrollañ talvoudoù an doareenn-mañ sifret. An implijerien gant ar reolenn encryption/decrypt hepken a wel anezho; ar c'hlask, ar rummañ hag anvioù an traezoù na implijont ket anezho.</translation>
+    </message>
+    <message>
+        <source>What the search index gets of an encrypted value.</source>
+        <translation>Ar pezh a resev ibil ar c'hlask eus un talvoud sifret.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>
@@ -15536,6 +15564,14 @@ Notenn: ne vo ket distaliet ar pakadoù.</translation>
     <message>
         <source>What the installation reports to install.exponential.earth, the last report, and the switch.</source>
         <translation>Ar pezh a gas ar staliadur da install.exponential.earth, an danevell ziwezhañ, hag ar bouton.</translation>
+    </message>
+    <message>
+        <source>Encrypted attributes and form submissions, the keys, the drivers, the self-test and the audit.</source>
+        <translation>Doareennoù ha kasadennoù furmskridoù sifret, an alc'hwezioù, ar bilotoù, an emamprouenn hag ar roudoù aodit.</translation>
+    </message>
+    <message>
+        <source>Encryption</source>
+        <translation>Sifrañ</translation>
     </message>
 </context>
 <context>
@@ -87949,6 +87985,580 @@ Ret e vo deoc'h kemmañ klasad ar skoulm gant an arc'hwel eskemm.</translation>
     <message>
         <source>The setting could not be written to %file.</source>
         <translation>N'eus ket bet gallet skrivañ an arventenn e %file.</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/encryption</name>
+    <message>
+        <source>%count checks failed</source>
+        <translation>%count gwiriadenn c'hwitet</translation>
+    </message>
+    <message>
+        <source>%count orders wait: ./console exp:encryption:shop:reencrypt --shop=%siteaccess --apply</source>
+        <translation>%count urzhiad o c'hortoz: ./console exp:encryption:shop:reencrypt --shop=%siteaccess --apply</translation>
+    </message>
+    <message>
+        <source>%count orders were rewritten.</source>
+        <translation>%count urzhiad a zo bet adskrivet.</translation>
+    </message>
+    <message>
+        <source>%count records</source>
+        <translation>%count enrolladenn</translation>
+    </message>
+    <message>
+        <source>%days days</source>
+        <translation>%days devezh</translation>
+    </message>
+    <message>
+        <source>A notice with a link</source>
+        <translation>Ur c'hemenn gant ul liamm</translation>
+    </message>
+    <message>
+        <source>Account data: name, e-mail, addresses, phone, company, VAT id</source>
+        <translation>Roadennoù ar gont: anv, postel, chomlec'hioù, pellgomz, embregerezh, niverenn TVA</translation>
+    </message>
+    <message>
+        <source>Add a public key</source>
+        <translation>Ouzhpennañ un alc'hwez foran</translation>
+    </message>
+    <message>
+        <source>Add the key</source>
+        <translation>Ouzhpennañ an alc'hwez</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>An holl</translation>
+    </message>
+    <message>
+        <source>An OpenPGP public key block, an SSH public key line (ssh-ed25519 or ssh-rsa) or an X.509 certificate (PEM). Never a private key.</source>
+        <translation>Ur bloc'had alc'hwez foran OpenPGP, ul linenn alc'hwez foran SSH (ssh-ed25519 pe ssh-rsa) pe un testeni X.509 (PEM). Morse un alc'hwez prevez.</translation>
+    </message>
+    <message>
+        <source>As rendered</source>
+        <translation>Evel m'eo diskouezet</translation>
+    </message>
+    <message>
+        <source>Attribute</source>
+        <translation>Doareenn</translation>
+    </message>
+    <message>
+        <source>Audit</source>
+        <translation>Roudoù aodit</translation>
+    </message>
+    <message>
+        <source>Back up the secret store key</source>
+        <translation>Gwareziñ alc'hwez ar mirlec'h sekredoù</translation>
+    </message>
+    <message>
+        <source>Check</source>
+        <translation>Gwiriadenn</translation>
+    </message>
+    <message>
+        <source>Choose a driver and a kind of key.</source>
+        <translation>Dibabit ur bilot hag ur seurt alc'hwez.</translation>
+    </message>
+    <message>
+        <source>Choose the kind of key and paste its public part.</source>
+        <translation>Dibabit ar seurt alc'hwez ha pegit e lodenn foran.</translation>
+    </message>
+    <message>
+        <source>Class</source>
+        <translation>Klasad</translation>
+    </message>
+    <message>
+        <source>Class attributes, form submissions and values of extensions stored encrypted, readable only with the policy encryption/decrypt. The keys live in the secret store.</source>
+        <translation>Doareennoù klasad, kasadennoù furmskridoù ha talvoudoù an astennoù enrollet sifret, lennus gant ar reolenn encryption/decrypt hepken. An alc'hwezioù a zo er mirlec'h sekredoù.</translation>
+    </message>
+    <message>
+        <source>Context</source>
+        <translation>Kendestenn</translation>
+    </message>
+    <message>
+        <source>Create the tables</source>
+        <translation>Krouiñ an taolennoù</translation>
+    </message>
+    <message>
+        <source>Default driver</source>
+        <translation>Bilot dre ziouer</translation>
+    </message>
+    <message>
+        <source>Detail</source>
+        <translation>Munud</translation>
+    </message>
+    <message>
+        <source>Does</source>
+        <translation>A ra</translation>
+    </message>
+    <message>
+        <source>Driver</source>
+        <translation>Bilot</translation>
+    </message>
+    <message>
+        <source>Drivers</source>
+        <translation>Bilotoù</translation>
+    </message>
+    <message>
+        <source>E-mail search</source>
+        <translation>Klask dre bostel</translation>
+    </message>
+    <message>
+        <source>Encrypt the orders of this siteaccess</source>
+        <translation>Sifrañ urzhiadoù an haeziñ lec'hienn-mañ</translation>
+    </message>
+    <message>
+        <source>Encrypted class attributes</source>
+        <translation>Doareennoù klasad sifret</translation>
+    </message>
+    <message>
+        <source>Encryption</source>
+        <translation>Sifrañ</translation>
+    </message>
+    <message>
+        <source>Encryption audit</source>
+        <translation>Roudoù aodit ar sifrañ</translation>
+    </message>
+    <message>
+        <source>Enter your password to change the shop encryption.</source>
+        <translation>Roit ho ker-tremen evit cheñch sifrañ ar stal.</translation>
+    </message>
+    <message>
+        <source>Every check passed</source>
+        <translation>Tremenet eo an holl wiriadennoù</translation>
+    </message>
+    <message>
+        <source>Exact match only (customer list and lookups keep working)</source>
+        <translation>Klotadur rik hepken (roll ar pratikoù hag ar c'hlaskoù a gendalc'h da vont en-dro)</translation>
+    </message>
+    <message>
+        <source>Extra data of the account handler</source>
+        <translation>Roadennoù ouzhpenn embreger ar gont</translation>
+    </message>
+    <message>
+        <source>Fields</source>
+        <translation>Maeziennoù</translation>
+    </message>
+    <message>
+        <source>Fingerprint</source>
+        <translation>Roudenn-biz</translation>
+    </message>
+    <message>
+        <source>Id</source>
+        <translation>Naoudi</translation>
+    </message>
+    <message>
+        <source>If I switch it off: yes, decrypt the stored orders of this siteaccess</source>
+        <translation>Ma lazhan anezhañ: ya, disifrañ urzhiadoù enrollet an haeziñ lec'hienn-mañ</translation>
+    </message>
+    <message>
+        <source>Key</source>
+        <translation>Alc'hwez</translation>
+    </message>
+    <message>
+        <source>Key pair</source>
+        <translation>Daouad alc'hwezioù</translation>
+    </message>
+    <message>
+        <source>Keys</source>
+        <translation>Alc'hwezioù</translation>
+    </message>
+    <message>
+        <source>Keys made, settings changed, values re-encrypted, and a summary of the decryptions of each request. Never a value, a key or an envelope. The same lines are in %file.</source>
+        <translation>Alc'hwezioù krouet, arventennoù cheñchet, talvoudoù adsifret hag un diverradur eus disifradurioù pep goulenn. Morse un talvoud, un alc'hwez pe ur golo-lizher. An hevelep linennoù a zo e %file.</translation>
+    </message>
+    <message>
+        <source>Kind</source>
+        <translation>Seurt</translation>
+    </message>
+    <message>
+        <source>Label</source>
+        <translation>Tikedenn</translation>
+    </message>
+    <message>
+        <source>Made</source>
+        <translation>Krouet</translation>
+    </message>
+    <message>
+        <source>Make a key</source>
+        <translation>Krouiñ un alc'hwez</translation>
+    </message>
+    <message>
+        <source>Make the key</source>
+        <translation>Krouiñ an alc'hwez</translation>
+    </message>
+    <message>
+        <source>My encryption keys</source>
+        <translation>Ma alc'hwezioù sifrañ</translation>
+    </message>
+    <message>
+        <source>No class attribute is encrypted yet.</source>
+        <translation>N'eus doareenn klasad sifret ebet c'hoazh.</translation>
+    </message>
+    <message>
+        <source>No key yet. The site key is made on the first encryption.</source>
+        <translation>Alc'hwez ebet c'hoazh. Alc'hwez al lec'hienn a vez krouet gant ar sifrañ kentañ.</translation>
+    </message>
+    <message>
+        <source>No record yet.</source>
+        <translation>Enrolladenn ebet c'hoazh.</translation>
+    </message>
+    <message>
+        <source>Not a public key of that kind.</source>
+        <translation>N'eo ket un alc'hwez foran eus ar seurt-se.</translation>
+    </message>
+    <message>
+        <source>Not kept</source>
+        <translation>N'eo ket miret</translation>
+    </message>
+    <message>
+        <source>Noted: the secret store key is backed up.</source>
+        <translation>Notennet: gwarezet eo alc'hwez ar mirlec'h sekredoù.</translation>
+    </message>
+    <message>
+        <source>Operation</source>
+        <translation>Oberiadenn</translation>
+    </message>
+    <message>
+        <source>Option texts of basket and order items (e.g. an engraving)</source>
+        <translation>Testennoù dibarzh elfennoù ar boutin-prenañ hag an urzhiad (sk. ur c'hizelladur)</translation>
+    </message>
+    <message>
+        <source>Order mails</source>
+        <translation>Posteloù urzhiad</translation>
+    </message>
+    <message>
+        <source>Order mails to receivers without a key</source>
+        <translation>Posteloù urzhiad d'ar resevourien hep alc'hwez</translation>
+    </message>
+    <message>
+        <source>Owner</source>
+        <translation>Perc'henn</translation>
+    </message>
+    <message>
+        <source>PHP</source>
+        <translation>PHP</translation>
+    </message>
+    <message>
+        <source>Pages with decrypted values</source>
+        <translation>Pajennoù gant talvoudoù disifret</translation>
+    </message>
+    <message>
+        <source>Public key</source>
+        <translation>Alc'hwez foran</translation>
+    </message>
+    <message>
+        <source>Remove personal data after (days, 0: keep)</source>
+        <translation>Dilemel ar roadennoù personel goude (devezhioù, 0: mirout)</translation>
+    </message>
+    <message>
+        <source>Result</source>
+        <translation>Disoc'h</translation>
+    </message>
+    <message>
+        <source>Retention</source>
+        <translation>Mirout</translation>
+    </message>
+    <message>
+        <source>Retire</source>
+        <translation>Lakaat er-maez a implij</translation>
+    </message>
+    <message>
+        <source>Revoke</source>
+        <translation>Dizober</translation>
+    </message>
+    <message>
+        <source>Run the self-test</source>
+        <translation>Lañsañ an emamprouenn</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Enrollañ</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Klask</translation>
+    </message>
+    <message>
+        <source>Secret</source>
+        <translation>Sekred</translation>
+    </message>
+    <message>
+        <source>Secret parts are in the secret store and never shown. A retired key still decrypts what it encrypted.</source>
+        <translation>Al lodennoù sekred a zo er mirlec'h sekredoù ha morse n'int diskouezet. Un alc'hwez er-maez a implij a zisifr c'hoazh ar pezh en deus sifret.</translation>
+    </message>
+    <message>
+        <source>Secret store</source>
+        <translation>Mirlec'h sekredoù</translation>
+    </message>
+    <message>
+        <source>Secret: encrypts and decrypts (the site key). Key pair: anyone with the public part encrypts, only this site decrypts. Signing: signatures.</source>
+        <translation>Sekred: sifrañ ha disifrañ (alc'hwez al lec'hienn). Daouad alc'hwezioù: kement den en deus al lodenn foran a sifr, al lec'hienn-mañ hepken a zisifr. Sinañ: sinadurioù.</translation>
+    </message>
+    <message>
+        <source>Self-test</source>
+        <translation>Emamprouenn</translation>
+    </message>
+    <message>
+        <source>Setup</source>
+        <translation>Kefluniañ</translation>
+    </message>
+    <message>
+        <source>Shop encryption</source>
+        <translation>Sifrañ ar stal</translation>
+    </message>
+    <message>
+        <source>Shop encryption of %siteaccess</source>
+        <translation>Sifrañ ar stal evit %siteaccess</translation>
+    </message>
+    <message>
+        <source>Signing</source>
+        <translation>Sinañ</translation>
+    </message>
+    <message>
+        <source>Site key</source>
+        <translation>Alc'hwez al lec'hienn</translation>
+    </message>
+    <message>
+        <source>Siteaccess</source>
+        <translation>Haeziñ al lec'hienn</translation>
+    </message>
+    <message>
+        <source>Siteaccesses</source>
+        <translation>Haeziñ al lec'hienn</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Stad</translation>
+    </message>
+    <message>
+        <source>Switching off decrypts the stored orders of %siteaccess. Tick the confirmation to do it.</source>
+        <translation>Lazhañ a zisifr urzhiadoù enrollet %siteaccess. Askit ar c'hadarnaat evit ober an dra-se.</translation>
+    </message>
+    <message>
+        <source>Switching on encrypts the existing orders too, in the background when the job queue runs. Payment gateways and order mails get the order before it is stored.</source>
+        <translation>Enaouiñ a sifr ivez an urzhiadoù a zo anezho, en drekleur pa ya renkad an trevelloù en-dro. An dorioù paeañ hag ar posteloù urzhiad a resev an urzhiad a-raok ma vez enrollet.</translation>
+    </message>
+    <message>
+        <source>Tables are missing</source>
+        <translation>Mankout a ra taolennoù</translation>
+    </message>
+    <message>
+        <source>That is a private key. Paste only the public key; keep the private key to yourself.</source>
+        <translation>Un alc'hwez prevez eo hennezh. Pegit an alc'hwez foran hepken; mirit an alc'hwez prevez evidoc'h hoc'h-unan.</translation>
+    </message>
+    <message>
+        <source>The encryption system needs its tables and the secret store. ./console exp:upgrade --apply creates them, or:</source>
+        <translation>Ezhomm en deus ar reizhiad sifrañ eus e daolennoù hag eus ar mirlec'h sekredoù. ./console exp:upgrade --apply a grou anezho, pe:</translation>
+    </message>
+    <message>
+        <source>The existing orders are rewritten in the background (Setup &gt; Job queue).</source>
+        <translation>An urzhiadoù a zo anezho a vez adskrivet en drekleur (Kefluniañ &gt; Renkad an trevelloù).</translation>
+    </message>
+    <message>
+        <source>The key %id is retired: it still decrypts what it encrypted, nothing new is encrypted with it.</source>
+        <translation>Lakaet eo bet an alc'hwez %id er-maez a implij: disifrañ a ra c'hoazh ar pezh en deus sifret, netra nevez ne vez sifret gantañ.</translation>
+    </message>
+    <message>
+        <source>The key %id was added.</source>
+        <translation>Ouzhpennet eo bet an alc'hwez %id.</translation>
+    </message>
+    <message>
+        <source>The key %id was made. Its secret part is in the secret store: back up the secret store key with the database.</source>
+        <translation>Krouet eo bet an alc'hwez %id. E lodenn sekred a zo er mirlec'h sekredoù: gwarezit alc'hwez ar mirlec'h sekredoù gant an diaz roadennoù.</translation>
+    </message>
+    <message>
+        <source>The key %id was revoked: nothing is encrypted to it any more.</source>
+        <translation>Dizobret eo bet an alc'hwez %id: netra ne vez sifret evitañ ken.</translation>
+    </message>
+    <message>
+        <source>The key %key was made automatically. Every encrypted value depends on the secret store key (EXP_SECRET_KEY or var/secrets/exp_secret.key): keep a copy of it with every database backup, in a safe place of its own.</source>
+        <translation>Krouet eo bet an alc'hwez %key ent emgefreek. Pep talvoud sifret a zalc'h war alc'hwez ar mirlec'h sekredoù (EXP_SECRET_KEY pe var/secrets/exp_secret.key): mirit un eilskrid anezhañ gant pep gwarezadenn eus an diaz roadennoù, en ul lec'h diogel dezhañ e-unan.</translation>
+    </message>
+    <message>
+        <source>The key could not be kept.</source>
+        <translation>N'eus ket bet gallet mirout an alc'hwez.</translation>
+    </message>
+    <message>
+        <source>The key could not be made: %reason</source>
+        <translation>N'eus ket bet gallet krouiñ an alc'hwez: %reason</translation>
+    </message>
+    <message>
+        <source>The key is backed up</source>
+        <translation>Gwarezet eo an alc'hwez</translation>
+    </message>
+    <message>
+        <source>The personal data of the orders of a shop siteaccess stored encrypted under its own key. Off by default; one switch per siteaccess.</source>
+        <translation>Roadennoù personel urzhiadoù un haeziñ lec'hienn stal enrollet sifret dindan e alc'hwez dezhañ e-unan. Lazhet dre ziouer; ur bouton dre haeziñ lec'hienn.</translation>
+    </message>
+    <message>
+        <source>The settings could not be written: %reason</source>
+        <translation>N'eus ket bet gallet skrivañ an arventennoù: %reason</translation>
+    </message>
+    <message>
+        <source>The shop encryption of %siteaccess was saved.</source>
+        <translation>Enrollet eo bet sifrañ ar stal evit %siteaccess.</translation>
+    </message>
+    <message>
+        <source>The siteaccess’s own key (made on first use)</source>
+        <translation>Alc'hwez an haeziñ lec'hienn e-unan (krouet d'an implij kentañ)</translation>
+    </message>
+    <message>
+        <source>The table exp_encryption_audit is missing: ./console exp:upgrade --apply.</source>
+        <translation>Mankout a ra an daolenn exp_encryption_audit: ./console exp:upgrade --apply.</translation>
+    </message>
+    <message>
+        <source>The tables were created.</source>
+        <translation>Krouet eo bet an taolennoù.</translation>
+    </message>
+    <message>
+        <source>Tick the box beside the key to retire it.</source>
+        <translation>Askit ar boest e-kichen an alc'hwez evit e lakaat er-maez a implij.</translation>
+    </message>
+    <message>
+        <source>Time</source>
+        <translation>Eur</translation>
+    </message>
+    <message>
+        <source>Turned on with the Encrypt checkbox of the class edit. ./console exp:encryption:reencrypt --class-attribute=&lt;id&gt; --apply encrypts the values stored before.</source>
+        <translation>Enaouet gant ar voest Sifrañ e kemm ar c'hlasad. ./console exp:encryption:reencrypt --class-attribute=&lt;id&gt; --apply a sifr an talvoudoù enrollet a-raok.</translation>
+    </message>
+    <message>
+        <source>User</source>
+        <translation>Implijer</translation>
+    </message>
+    <message>
+        <source>Uses</source>
+        <translation>A implij</translation>
+    </message>
+    <message>
+        <source>Values</source>
+        <translation>Talvoudoù</translation>
+    </message>
+    <message>
+        <source>When</source>
+        <translation>Pegoulz</translation>
+    </message>
+    <message>
+        <source>Yes, retire %id</source>
+        <translation>Ya, lakaat %id er-maez a implij</translation>
+    </message>
+    <message>
+        <source>You have no key yet.</source>
+        <translation>N'ho peus alc'hwez ebet c'hoazh.</translation>
+    </message>
+    <message>
+        <source>Your password (verify it’s you)</source>
+        <translation>Ho ker-tremen (gwiriañ ez eo c'hwi)</translation>
+    </message>
+    <message>
+        <source>Your public keys: mail and values for you are encrypted to them, and only you can read them with your private key.</source>
+        <translation>Hoc'h alc'hwezioù foran: ar posteloù hag an talvoudoù evidoc'h a vez sifret evito, ha c'hwi hepken a c'hall o lenn gant hoc'h alc'hwez prevez.</translation>
+    </message>
+    <message>
+        <source>active</source>
+        <translation>oberiant</translation>
+    </message>
+    <message>
+        <source>and the table exp_encryption_audit</source>
+        <translation>hag an daolenn exp_encryption_audit</translation>
+    </message>
+    <message>
+        <source>as rendered</source>
+        <translation>evel m'eo diskouezet</translation>
+    </message>
+    <message>
+        <source>available</source>
+        <translation>hegerz</translation>
+    </message>
+    <message>
+        <source>cached like any page</source>
+        <translation>krubuilhet evel kement pajenn</translation>
+    </message>
+    <message>
+        <source>encrypted or notice</source>
+        <translation>sifret pe kemenn</translation>
+    </message>
+    <message>
+        <source>exact match only</source>
+        <translation>klotadur rik hepken</translation>
+    </message>
+    <message>
+        <source>fail</source>
+        <translation>c'hwitet</translation>
+    </message>
+    <message>
+        <source>kept</source>
+        <translation>miret</translation>
+    </message>
+    <message>
+        <source>kept by no cache</source>
+        <translation>miret gant krubuilh ebet</translation>
+    </message>
+    <message>
+        <source>kept by the browser only</source>
+        <translation>miret gant ar merdeer hepken</translation>
+    </message>
+    <message>
+        <source>key file</source>
+        <translation>restr an alc'hwez</translation>
+    </message>
+    <message>
+        <source>made on the first encryption</source>
+        <translation>krouet gant ar sifrañ kentañ</translation>
+    </message>
+    <message>
+        <source>missing</source>
+        <translation>o vankout</translation>
+    </message>
+    <message>
+        <source>not available</source>
+        <translation>dihegerz</translation>
+    </message>
+    <message>
+        <source>not indexed</source>
+        <translation>n'eo ket ibiliet</translation>
+    </message>
+    <message>
+        <source>off</source>
+        <translation>lazhet</translation>
+    </message>
+    <message>
+        <source>off: nothing new is encrypted</source>
+        <translation>lazhet: netra nevez ne vez sifret</translation>
+    </message>
+    <message>
+        <source>on</source>
+        <translation>enaouet</translation>
+    </message>
+    <message>
+        <source>pass</source>
+        <translation>tremenet</translation>
+    </message>
+    <message>
+        <source>plain text</source>
+        <translation>testenn blaen</translation>
+    </message>
+    <message>
+        <source>ready</source>
+        <translation>prest</translation>
+    </message>
+    <message>
+        <source>retired</source>
+        <translation>er-maez a implij</translation>
+    </message>
+    <message>
+        <source>revoked</source>
+        <translation>dizobret</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/encryption</name>
+    <message>
+        <source>This value is encrypted. Sign in to read it: %url</source>
+        <translation>Sifret eo an talvoud-mañ. Kevreit evit e lenn: %url</translation>
+    </message>
+    <message>
+        <source>Your order %number was received. Its details are kept encrypted; read them after signing in: %url</source>
+        <translation>Resevet eo bet hoc'h urzhiad %number. E vunudoù a vez miret sifret; lennit anezho goude bezañ kevreet: %url</translation>
     </message>
 </context>
 </TS>

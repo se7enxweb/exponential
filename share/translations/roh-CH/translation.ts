@@ -676,6 +676,34 @@
         <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
         <translation>Cura che Vus smatgais OK, bandunan quests champs la classa. Ils clients da l&apos;API da cuntegn e da GraphQL als mantegnan sco champs surannads che legian null fin a la proxima versiun, lura svaneschan els:</translation>
     </message>
+    <message>
+        <source>Encrypt</source>
+        <translation>Encriptar</translation>
+    </message>
+    <message>
+        <source>Exact match only</source>
+        <translation>Mo correspundenza exacta</translation>
+    </message>
+    <message>
+        <source>Not indexed</source>
+        <translation>Betg indexà</translation>
+    </message>
+    <message>
+        <source>Plain text (the index is not encrypted)</source>
+        <translation>Text simpel (l'index n'è betg encriptà)</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Tschertga</translation>
+    </message>
+    <message>
+        <source>Store the values of this attribute encrypted. Only users with the policy encryption/decrypt see them; search, sorting and object names do not use them.</source>
+        <translation>Memorisar las valurs da quest attribut encriptadas. Mo utilisaders cun la directiva encryption/decrypt las vesan; la tschertga, la successiun e numbs d'objects na las dovran betg.</translation>
+    </message>
+    <message>
+        <source>What the search index gets of an encrypted value.</source>
+        <translation>Tge che l'index da tschertga survegn d'ina valur encriptada.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>
@@ -15536,6 +15564,14 @@ Avertiment: Ils pachets na vegnan betg deinstallads.</translation>
     <message>
         <source>What the installation reports to install.exponential.earth, the last report, and the switch.</source>
         <translation>Tge che l'installaziun rapporta a install.exponential.earth, l'ultim rapport e l'interruptur.</translation>
+    </message>
+    <message>
+        <source>Encrypted attributes and form submissions, the keys, the drivers, the self-test and the audit.</source>
+        <translation>Attributs e formulars tramess encriptads, las clavs, ils drivers, l'autotest e l'audit.</translation>
+    </message>
+    <message>
+        <source>Encryption</source>
+        <translation>Encrypziun</translation>
     </message>
 </context>
 <context>
@@ -87949,6 +87985,580 @@ Vus stuais midar la classa dal nod cun la funcziun da barat.</translation>
     <message>
         <source>The setting could not be written to %file.</source>
         <translation>Il parameter n'ha betg pudì vegnir scrit en %file.</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/encryption</name>
+    <message>
+        <source>%count checks failed</source>
+        <translation>%count controllas n'èn betg reussidas</translation>
+    </message>
+    <message>
+        <source>%count orders wait: ./console exp:encryption:shop:reencrypt --shop=%siteaccess --apply</source>
+        <translation>%count empustaziuns spetgan: ./console exp:encryption:shop:reencrypt --shop=%siteaccess --apply</translation>
+    </message>
+    <message>
+        <source>%count orders were rewritten.</source>
+        <translation>%count empustaziuns èn vegnidas scrittas da nov.</translation>
+    </message>
+    <message>
+        <source>%count records</source>
+        <translation>%count inscripziuns</translation>
+    </message>
+    <message>
+        <source>%days days</source>
+        <translation>%days dis</translation>
+    </message>
+    <message>
+        <source>A notice with a link</source>
+        <translation>Ina indicaziun cun ina colliaziun</translation>
+    </message>
+    <message>
+        <source>Account data: name, e-mail, addresses, phone, company, VAT id</source>
+        <translation>Datas dal conto: num, e-mail, adressas, telefon, firma, numer da TPV</translation>
+    </message>
+    <message>
+        <source>Add a public key</source>
+        <translation>Agiuntar ina clav publica</translation>
+    </message>
+    <message>
+        <source>Add the key</source>
+        <translation>Agiuntar la clav</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Tut</translation>
+    </message>
+    <message>
+        <source>An OpenPGP public key block, an SSH public key line (ssh-ed25519 or ssh-rsa) or an X.509 certificate (PEM). Never a private key.</source>
+        <translation>In bloc da clav publica OpenPGP, ina lingia da clav publica SSH (ssh-ed25519 u ssh-rsa) u in certificat X.509 (PEM). Mai ina clav privata.</translation>
+    </message>
+    <message>
+        <source>As rendered</source>
+        <translation>Sco represchentà</translation>
+    </message>
+    <message>
+        <source>Attribute</source>
+        <translation>Attribut</translation>
+    </message>
+    <message>
+        <source>Audit</source>
+        <translation>Audit</translation>
+    </message>
+    <message>
+        <source>Back up the secret store key</source>
+        <translation>Far ina copia da segirezza da la clav da la deposita secreta</translation>
+    </message>
+    <message>
+        <source>Check</source>
+        <translation>Controlla</translation>
+    </message>
+    <message>
+        <source>Choose a driver and a kind of key.</source>
+        <translation>Tscherner in driver ed in tip da clav.</translation>
+    </message>
+    <message>
+        <source>Choose the kind of key and paste its public part.</source>
+        <translation>Tscherner il tip da clav e encollar sia part publica.</translation>
+    </message>
+    <message>
+        <source>Class</source>
+        <translation>Classa</translation>
+    </message>
+    <message>
+        <source>Class attributes, form submissions and values of extensions stored encrypted, readable only with the policy encryption/decrypt. The keys live in the secret store.</source>
+        <translation>Attributs da classa, formulars tramess e valurs d'extensiuns memorisads encriptads, legibels mo cun la directiva encryption/decrypt. Las clavs sa chattan en la deposita secreta.</translation>
+    </message>
+    <message>
+        <source>Context</source>
+        <translation>Context</translation>
+    </message>
+    <message>
+        <source>Create the tables</source>
+        <translation>Crear las tabellas</translation>
+    </message>
+    <message>
+        <source>Default driver</source>
+        <translation>Driver standard</translation>
+    </message>
+    <message>
+        <source>Detail</source>
+        <translation>Detagl</translation>
+    </message>
+    <message>
+        <source>Does</source>
+        <translation>Po</translation>
+    </message>
+    <message>
+        <source>Driver</source>
+        <translation>Driver</translation>
+    </message>
+    <message>
+        <source>Drivers</source>
+        <translation>Drivers</translation>
+    </message>
+    <message>
+        <source>E-mail search</source>
+        <translation>Tschertga d'e-mail</translation>
+    </message>
+    <message>
+        <source>Encrypt the orders of this siteaccess</source>
+        <translation>Encriptar las empustaziuns da quest access a la website</translation>
+    </message>
+    <message>
+        <source>Encrypted class attributes</source>
+        <translation>Attributs da classa encriptads</translation>
+    </message>
+    <message>
+        <source>Encryption</source>
+        <translation>Encrypziun</translation>
+    </message>
+    <message>
+        <source>Encryption audit</source>
+        <translation>Audit da l'encrypziun</translation>
+    </message>
+    <message>
+        <source>Enter your password to change the shop encryption.</source>
+        <translation>Endatai Voss pled-clav per midar l'encrypziun da la butia.</translation>
+    </message>
+    <message>
+        <source>Every check passed</source>
+        <translation>Tut las controllas èn reussidas</translation>
+    </message>
+    <message>
+        <source>Exact match only (customer list and lookups keep working)</source>
+        <translation>Mo correspundenza exacta (la glista da clients e las tschertgas funcziunan vinavant)</translation>
+    </message>
+    <message>
+        <source>Extra data of the account handler</source>
+        <translation>Datas supplementaras dal manipulader da contos</translation>
+    </message>
+    <message>
+        <source>Fields</source>
+        <translation>Champs</translation>
+    </message>
+    <message>
+        <source>Fingerprint</source>
+        <translation>Impressiun digitala</translation>
+    </message>
+    <message>
+        <source>Id</source>
+        <translation>ID</translation>
+    </message>
+    <message>
+        <source>If I switch it off: yes, decrypt the stored orders of this siteaccess</source>
+        <translation>Sche jau deactivesch: gea, decriptar las empustaziuns memorisadas da quest access a la website</translation>
+    </message>
+    <message>
+        <source>Key</source>
+        <translation>Clav</translation>
+    </message>
+    <message>
+        <source>Key pair</source>
+        <translation>Pèr da clavs</translation>
+    </message>
+    <message>
+        <source>Keys</source>
+        <translation>Clavs</translation>
+    </message>
+    <message>
+        <source>Keys made, settings changed, values re-encrypted, and a summary of the decryptions of each request. Never a value, a key or an envelope. The same lines are in %file.</source>
+        <translation>Clavs creadas, parameters midads, valurs encriptadas da nov ed in resumaziun da las decrypziuns da mintga dumonda. Mai ina valur, ina clav u in cuvert. Las medemas lingias sa chattan en %file.</translation>
+    </message>
+    <message>
+        <source>Kind</source>
+        <translation>Sort</translation>
+    </message>
+    <message>
+        <source>Label</source>
+        <translation>Etichetta</translation>
+    </message>
+    <message>
+        <source>Made</source>
+        <translation>Creà</translation>
+    </message>
+    <message>
+        <source>Make a key</source>
+        <translation>Crear ina clav</translation>
+    </message>
+    <message>
+        <source>Make the key</source>
+        <translation>Crear la clav</translation>
+    </message>
+    <message>
+        <source>My encryption keys</source>
+        <translation>Mias clavs d'encrypziun</translation>
+    </message>
+    <message>
+        <source>No class attribute is encrypted yet.</source>
+        <translation>Anc nagin attribut da classa n'è encriptà.</translation>
+    </message>
+    <message>
+        <source>No key yet. The site key is made on the first encryption.</source>
+        <translation>Anc nagina clav. La clav da la website vegn creada tar l'emprima encrypziun.</translation>
+    </message>
+    <message>
+        <source>No record yet.</source>
+        <translation>Anc nagina inscripziun.</translation>
+    </message>
+    <message>
+        <source>Not a public key of that kind.</source>
+        <translation>Betg ina clav publica da quest tip.</translation>
+    </message>
+    <message>
+        <source>Not kept</source>
+        <translation>Betg conservà</translation>
+    </message>
+    <message>
+        <source>Noted: the secret store key is backed up.</source>
+        <translation>Notà: per la clav da la deposita secreta exista ina copia da segirezza.</translation>
+    </message>
+    <message>
+        <source>Operation</source>
+        <translation>Operaziun</translation>
+    </message>
+    <message>
+        <source>Option texts of basket and order items (e.g. an engraving)</source>
+        <translation>Texts d'opziun dals artitgels en il chanastret ed en l'empustaziun (p.ex. ina gravura)</translation>
+    </message>
+    <message>
+        <source>Order mails</source>
+        <translation>E-mails d'empustaziun</translation>
+    </message>
+    <message>
+        <source>Order mails to receivers without a key</source>
+        <translation>E-mails d'empustaziun a destinaturs senza clav</translation>
+    </message>
+    <message>
+        <source>Owner</source>
+        <translation>Possessur</translation>
+    </message>
+    <message>
+        <source>PHP</source>
+        <translation>PHP</translation>
+    </message>
+    <message>
+        <source>Pages with decrypted values</source>
+        <translation>Paginas cun valurs decriptadas</translation>
+    </message>
+    <message>
+        <source>Public key</source>
+        <translation>Clav publica</translation>
+    </message>
+    <message>
+        <source>Remove personal data after (days, 0: keep)</source>
+        <translation>Stizzar datas persunalas suenter (dis, 0: conservar)</translation>
+    </message>
+    <message>
+        <source>Result</source>
+        <translation>Resultat</translation>
+    </message>
+    <message>
+        <source>Retention</source>
+        <translation>Conservaziun</translation>
+    </message>
+    <message>
+        <source>Retire</source>
+        <translation>Retrair</translation>
+    </message>
+    <message>
+        <source>Revoke</source>
+        <translation>Revocar</translation>
+    </message>
+    <message>
+        <source>Run the self-test</source>
+        <translation>Exequir l'autotest</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Memorisar</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Tschertga</translation>
+    </message>
+    <message>
+        <source>Secret</source>
+        <translation>Secret</translation>
+    </message>
+    <message>
+        <source>Secret parts are in the secret store and never shown. A retired key still decrypts what it encrypted.</source>
+        <translation>Las parts secretas èn en la deposita secreta e na vegnan mai mussadas. Ina clav retratga decriptescha anc quai ch'ella ha encriptà.</translation>
+    </message>
+    <message>
+        <source>Secret store</source>
+        <translation>Deposita secreta</translation>
+    </message>
+    <message>
+        <source>Secret: encrypts and decrypts (the site key). Key pair: anyone with the public part encrypts, only this site decrypts. Signing: signatures.</source>
+        <translation>Secret: encriptescha e decriptescha (la clav da la website). Pèr da clavs: mintgin cun la part publica encriptescha, mo questa website decriptescha. Suttascripziun: suttascripziuns.</translation>
+    </message>
+    <message>
+        <source>Self-test</source>
+        <translation>Autotest</translation>
+    </message>
+    <message>
+        <source>Setup</source>
+        <translation>Configuraziun</translation>
+    </message>
+    <message>
+        <source>Shop encryption</source>
+        <translation>Encrypziun da la butia</translation>
+    </message>
+    <message>
+        <source>Shop encryption of %siteaccess</source>
+        <translation>Encrypziun da la butia da %siteaccess</translation>
+    </message>
+    <message>
+        <source>Signing</source>
+        <translation>Suttascripziun</translation>
+    </message>
+    <message>
+        <source>Site key</source>
+        <translation>Clav da la website</translation>
+    </message>
+    <message>
+        <source>Siteaccess</source>
+        <translation>Access a la website</translation>
+    </message>
+    <message>
+        <source>Siteaccesses</source>
+        <translation>Accessos a la website</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Stadi</translation>
+    </message>
+    <message>
+        <source>Switching off decrypts the stored orders of %siteaccess. Tick the confirmation to do it.</source>
+        <translation>La deactivaziun decriptescha las empustaziuns memorisadas da %siteaccess. Marcai la confermaziun per far quai.</translation>
+    </message>
+    <message>
+        <source>Switching on encrypts the existing orders too, in the background when the job queue runs. Payment gateways and order mails get the order before it is stored.</source>
+        <translation>L'activaziun encriptescha er las empustaziuns existentas, en il fund cura che la fila d'incumbensas vegn exequida. Ils sistems da pajament e las e-mails d'empustaziun survegnan l'empustaziun avant ch'ella vegn memorisada.</translation>
+    </message>
+    <message>
+        <source>Tables are missing</source>
+        <translation>I mancan tabellas</translation>
+    </message>
+    <message>
+        <source>That is a private key. Paste only the public key; keep the private key to yourself.</source>
+        <translation>Quai è ina clav privata. Encollai mo la clav publica; tegnai la clav privata per Vus.</translation>
+    </message>
+    <message>
+        <source>The encryption system needs its tables and the secret store. ./console exp:upgrade --apply creates them, or:</source>
+        <translation>Il sistem d'encrypziun dovra sias tabellas e la deposita secreta. ./console exp:upgrade --apply las creescha, u:</translation>
+    </message>
+    <message>
+        <source>The existing orders are rewritten in the background (Setup &gt; Job queue).</source>
+        <translation>Las empustaziuns existentas vegnan scrittas da nov en il fund (Configuraziun &gt; Fila d'incumbensas).</translation>
+    </message>
+    <message>
+        <source>The key %id is retired: it still decrypts what it encrypted, nothing new is encrypted with it.</source>
+        <translation>La clav %id è retratga: ella decriptescha anc quai ch'ella ha encriptà, nagut nov na vegn encriptà cun ella.</translation>
+    </message>
+    <message>
+        <source>The key %id was added.</source>
+        <translation>La clav %id è vegnida agiuntada.</translation>
+    </message>
+    <message>
+        <source>The key %id was made. Its secret part is in the secret store: back up the secret store key with the database.</source>
+        <translation>La clav %id è vegnida creada. Sia part secreta è en la deposita secreta: faschai ina copia da segirezza da la clav da la deposita secreta ensemen cun la banca da datas.</translation>
+    </message>
+    <message>
+        <source>The key %id was revoked: nothing is encrypted to it any more.</source>
+        <translation>La clav %id è vegnida revocada: nagut na vegn pli encriptà per ella.</translation>
+    </message>
+    <message>
+        <source>The key %key was made automatically. Every encrypted value depends on the secret store key (EXP_SECRET_KEY or var/secrets/exp_secret.key): keep a copy of it with every database backup, in a safe place of its own.</source>
+        <translation>La clav %key è vegnida creada automaticamain. Mintga valur encriptada dependa da la clav da la deposita secreta (EXP_SECRET_KEY u var/secrets/exp_secret.key): tegnai ina copia da quella cun mintga copia da segirezza da la banca da datas, en in lieu segir separà.</translation>
+    </message>
+    <message>
+        <source>The key could not be kept.</source>
+        <translation>La clav n'ha betg pudì vegnir conservada.</translation>
+    </message>
+    <message>
+        <source>The key could not be made: %reason</source>
+        <translation>La clav n'ha betg pudì vegnir creada: %reason</translation>
+    </message>
+    <message>
+        <source>The key is backed up</source>
+        <translation>Per la clav exista ina copia da segirezza</translation>
+    </message>
+    <message>
+        <source>The personal data of the orders of a shop siteaccess stored encrypted under its own key. Off by default; one switch per siteaccess.</source>
+        <translation>Las datas persunalas da las empustaziuns d'in access a la website da butia, memorisadas encriptadas cun ina atgna clav. Deactivà sco standard; in interruptur per access a la website.</translation>
+    </message>
+    <message>
+        <source>The settings could not be written: %reason</source>
+        <translation>Ils parameters n'han betg pudì vegnir scrits: %reason</translation>
+    </message>
+    <message>
+        <source>The shop encryption of %siteaccess was saved.</source>
+        <translation>L'encrypziun da la butia da %siteaccess è vegnida memorisada.</translation>
+    </message>
+    <message>
+        <source>The siteaccess’s own key (made on first use)</source>
+        <translation>L'atgna clav da l'access a la website (creada tar l'emprima utilisaziun)</translation>
+    </message>
+    <message>
+        <source>The table exp_encryption_audit is missing: ./console exp:upgrade --apply.</source>
+        <translation>La tabella exp_encryption_audit manca: ./console exp:upgrade --apply.</translation>
+    </message>
+    <message>
+        <source>The tables were created.</source>
+        <translation>Las tabellas èn vegnidas creadas.</translation>
+    </message>
+    <message>
+        <source>Tick the box beside the key to retire it.</source>
+        <translation>Marcai la chaschetta sper la clav per la retrair.</translation>
+    </message>
+    <message>
+        <source>Time</source>
+        <translation>Temp</translation>
+    </message>
+    <message>
+        <source>Turned on with the Encrypt checkbox of the class edit. ./console exp:encryption:reencrypt --class-attribute=&lt;id&gt; --apply encrypts the values stored before.</source>
+        <translation>Activà cun la chaschetta Encriptar en la modificaziun da la classa. ./console exp:encryption:reencrypt --class-attribute=&lt;id&gt; --apply encriptescha las valurs memorisadas pli baud.</translation>
+    </message>
+    <message>
+        <source>User</source>
+        <translation>Utilisader</translation>
+    </message>
+    <message>
+        <source>Uses</source>
+        <translation>Dovra</translation>
+    </message>
+    <message>
+        <source>Values</source>
+        <translation>Valurs</translation>
+    </message>
+    <message>
+        <source>When</source>
+        <translation>Cura</translation>
+    </message>
+    <message>
+        <source>Yes, retire %id</source>
+        <translation>Gea, retrair %id</translation>
+    </message>
+    <message>
+        <source>You have no key yet.</source>
+        <translation>Vus n'avais anc nagina clav.</translation>
+    </message>
+    <message>
+        <source>Your password (verify it’s you)</source>
+        <translation>Voss pled-clav (confermar ch'i sajas Vus)</translation>
+    </message>
+    <message>
+        <source>Your public keys: mail and values for you are encrypted to them, and only you can read them with your private key.</source>
+        <translation>Vossas clavs publicas: e-mails e valurs per Vus vegnan encriptads per ellas, e mo Vus als pudais leger cun Vossa clav privata.</translation>
+    </message>
+    <message>
+        <source>active</source>
+        <translation>activ</translation>
+    </message>
+    <message>
+        <source>and the table exp_encryption_audit</source>
+        <translation>e la tabella exp_encryption_audit</translation>
+    </message>
+    <message>
+        <source>as rendered</source>
+        <translation>sco represchentà</translation>
+    </message>
+    <message>
+        <source>available</source>
+        <translation>disponibel</translation>
+    </message>
+    <message>
+        <source>cached like any page</source>
+        <translation>en il cache sco mintga pagina</translation>
+    </message>
+    <message>
+        <source>encrypted or notice</source>
+        <translation>encriptà u indicaziun</translation>
+    </message>
+    <message>
+        <source>exact match only</source>
+        <translation>mo correspundenza exacta</translation>
+    </message>
+    <message>
+        <source>fail</source>
+        <translation>betg reussì</translation>
+    </message>
+    <message>
+        <source>kept</source>
+        <translation>conservà</translation>
+    </message>
+    <message>
+        <source>kept by no cache</source>
+        <translation>conservà da nagin cache</translation>
+    </message>
+    <message>
+        <source>kept by the browser only</source>
+        <translation>conservà mo dal navigatur</translation>
+    </message>
+    <message>
+        <source>key file</source>
+        <translation>datoteca da clav</translation>
+    </message>
+    <message>
+        <source>made on the first encryption</source>
+        <translation>creada tar l'emprima encrypziun</translation>
+    </message>
+    <message>
+        <source>missing</source>
+        <translation>manca</translation>
+    </message>
+    <message>
+        <source>not available</source>
+        <translation>betg disponibel</translation>
+    </message>
+    <message>
+        <source>not indexed</source>
+        <translation>betg indexà</translation>
+    </message>
+    <message>
+        <source>off</source>
+        <translation>deactivà</translation>
+    </message>
+    <message>
+        <source>off: nothing new is encrypted</source>
+        <translation>deactivà: nagut nov na vegn encriptà</translation>
+    </message>
+    <message>
+        <source>on</source>
+        <translation>activà</translation>
+    </message>
+    <message>
+        <source>pass</source>
+        <translation>reussì</translation>
+    </message>
+    <message>
+        <source>plain text</source>
+        <translation>text simpel</translation>
+    </message>
+    <message>
+        <source>ready</source>
+        <translation>pront</translation>
+    </message>
+    <message>
+        <source>retired</source>
+        <translation>retratga</translation>
+    </message>
+    <message>
+        <source>revoked</source>
+        <translation>revocada</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/encryption</name>
+    <message>
+        <source>This value is encrypted. Sign in to read it: %url</source>
+        <translation>Questa valur è encriptada. S'annunziai per la leger: %url</translation>
+    </message>
+    <message>
+        <source>Your order %number was received. Its details are kept encrypted; read them after signing in: %url</source>
+        <translation>Vossa empustaziun %number è arrivada. Ils detagls vegnan conservads encriptads; als legiai suenter l'annunzia: %url</translation>
     </message>
 </context>
 </TS>

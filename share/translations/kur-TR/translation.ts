@@ -674,6 +674,34 @@
         <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
         <translation>Gava hûn Temam bitikînin, ev qad ji çînê derdikevin. Xerîdarên API-ya naverokê û GraphQL wan heta weşana din wekî qadên kevnbûyî yên ku null dixwînin diparêzin, paşê ew winda dibin:</translation>
     </message>
+    <message>
+        <source>Encrypt</source>
+        <translation>Şîfre bike</translation>
+    </message>
+    <message>
+        <source>Exact match only</source>
+        <translation>Tenê lihevhatina tam</translation>
+    </message>
+    <message>
+        <source>Not indexed</source>
+        <translation>Nehatiye îndekskirin</translation>
+    </message>
+    <message>
+        <source>Plain text (the index is not encrypted)</source>
+        <translation>Nivîsa sade (îndeks nehatiye şîfrekirin)</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Lêgerîn</translation>
+    </message>
+    <message>
+        <source>Store the values of this attribute encrypted. Only users with the policy encryption/decrypt see them; search, sorting and object names do not use them.</source>
+        <translation>Nirxên vê taybetmendiyê şîfrekirî tomar bike. Tenê bikarhênerên bi polîtîkaya encryption/decrypt wan dibînin; lêgerîn, rêzkirin û navên objeyan wan bikar naynin.</translation>
+    </message>
+    <message>
+        <source>What the search index gets of an encrypted value.</source>
+        <translation>Îndeksa lêgerînê ji nirxekî şîfrekirî çi distîne.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>
@@ -15534,6 +15562,14 @@ Têbînî: Sazkirina pakêtan nayê rakirin.</translation>
     <message>
         <source>What the installation reports to install.exponential.earth, the last report, and the switch.</source>
         <translation>Sazkirin çi ji install.exponential.earth re radigihîne, rapora dawî û bişkoka vekirin û girtinê.</translation>
+    </message>
+    <message>
+        <source>Encrypted attributes and form submissions, the keys, the drivers, the self-test and the audit.</source>
+        <translation>Taybetmendî û formên şandî yên şîfrekirî, mifte, ajokar, xweceribandin û kontrol.</translation>
+    </message>
+    <message>
+        <source>Encryption</source>
+        <translation>Şîfrekirin</translation>
     </message>
 </context>
 <context>
@@ -87947,6 +87983,580 @@ Divê hûn çîna girêkê bi fonksiyona guhertina çînê (swap) biguherînin.<
     <message>
         <source>%name holds the edit lock until %expires. Your changes stay in your draft.</source>
         <translation>%name heta %expires kilîta sererastkirinê digire. Guhertinên te di reşnivîsa te de dimînin.</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/encryption</name>
+    <message>
+        <source>%count checks failed</source>
+        <translation>%count lênihêrîn têk çûn</translation>
+    </message>
+    <message>
+        <source>%count orders wait: ./console exp:encryption:shop:reencrypt --shop=%siteaccess --apply</source>
+        <translation>%count sipariş li bendê ne: ./console exp:encryption:shop:reencrypt --shop=%siteaccess --apply</translation>
+    </message>
+    <message>
+        <source>%count orders were rewritten.</source>
+        <translation>%count sipariş ji nû ve hatin nivîsandin.</translation>
+    </message>
+    <message>
+        <source>%count records</source>
+        <translation>%count tomar</translation>
+    </message>
+    <message>
+        <source>%days days</source>
+        <translation>%days roj</translation>
+    </message>
+    <message>
+        <source>A notice with a link</source>
+        <translation>Agahdariyek bi girêdanekê</translation>
+    </message>
+    <message>
+        <source>Account data: name, e-mail, addresses, phone, company, VAT id</source>
+        <translation>Daneyên hesabê: nav, e-name, navnîşan, telefon, şirket, hejmara bacê</translation>
+    </message>
+    <message>
+        <source>Add a public key</source>
+        <translation>Mifteyeke giştî lê zêde bike</translation>
+    </message>
+    <message>
+        <source>Add the key</source>
+        <translation>Miftê lê zêde bike</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Hemû</translation>
+    </message>
+    <message>
+        <source>An OpenPGP public key block, an SSH public key line (ssh-ed25519 or ssh-rsa) or an X.509 certificate (PEM). Never a private key.</source>
+        <translation>Blokeke mifteya giştî ya OpenPGP, rêzeke mifteya giştî ya SSH (ssh-ed25519 an ssh-rsa) an sertîfîkayeke X.509 (PEM). Qet ne mifteyeke taybet.</translation>
+    </message>
+    <message>
+        <source>As rendered</source>
+        <translation>Wekî tê nîşandan</translation>
+    </message>
+    <message>
+        <source>Attribute</source>
+        <translation>Taybetmendî</translation>
+    </message>
+    <message>
+        <source>Audit</source>
+        <translation>Kontrol</translation>
+    </message>
+    <message>
+        <source>Back up the secret store key</source>
+        <translation>Ji mifteya depoya nehêniyan paşkeftinekê bigire</translation>
+    </message>
+    <message>
+        <source>Check</source>
+        <translation>Lênihêrîn</translation>
+    </message>
+    <message>
+        <source>Choose a driver and a kind of key.</source>
+        <translation>Ajokarekî û cureyekî miftê hilbijêre.</translation>
+    </message>
+    <message>
+        <source>Choose the kind of key and paste its public part.</source>
+        <translation>Cureyê miftê hilbijêre û beşa wê ya giştî bixe.</translation>
+    </message>
+    <message>
+        <source>Class</source>
+        <translation>Çîn</translation>
+    </message>
+    <message>
+        <source>Class attributes, form submissions and values of extensions stored encrypted, readable only with the policy encryption/decrypt. The keys live in the secret store.</source>
+        <translation>Taybetmendiyên çînan, formên şandî û nirxên pêvekan şîfrekirî tên tomarkirin û tenê bi polîtîkaya encryption/decrypt tên xwendin. Mifte di depoya nehêniyan de ne.</translation>
+    </message>
+    <message>
+        <source>Context</source>
+        <translation>Çarçove</translation>
+    </message>
+    <message>
+        <source>Create the tables</source>
+        <translation>Tabloyan biafirîne</translation>
+    </message>
+    <message>
+        <source>Default driver</source>
+        <translation>Ajokara standard</translation>
+    </message>
+    <message>
+        <source>Detail</source>
+        <translation>Hûrgulî</translation>
+    </message>
+    <message>
+        <source>Does</source>
+        <translation>Çi dike</translation>
+    </message>
+    <message>
+        <source>Driver</source>
+        <translation>Ajokar</translation>
+    </message>
+    <message>
+        <source>Drivers</source>
+        <translation>Ajokar</translation>
+    </message>
+    <message>
+        <source>E-mail search</source>
+        <translation>Lêgerîna e-nameyê</translation>
+    </message>
+    <message>
+        <source>Encrypt the orders of this siteaccess</source>
+        <translation>Siparîşên vê gihîştina malperê şîfre bike</translation>
+    </message>
+    <message>
+        <source>Encrypted class attributes</source>
+        <translation>Taybetmendiyên çînan ên şîfrekirî</translation>
+    </message>
+    <message>
+        <source>Encryption</source>
+        <translation>Şîfrekirin</translation>
+    </message>
+    <message>
+        <source>Encryption audit</source>
+        <translation>Kontrola şîfrekirinê</translation>
+    </message>
+    <message>
+        <source>Enter your password to change the shop encryption.</source>
+        <translation>Ji bo guhertina şîfrekirina firoşgehê şîfreya xwe binivîse.</translation>
+    </message>
+    <message>
+        <source>Every check passed</source>
+        <translation>Hemû lênihêrîn derbas bûn</translation>
+    </message>
+    <message>
+        <source>Exact match only (customer list and lookups keep working)</source>
+        <translation>Tenê lihevhatina tam (lîsteya xerîdaran û lêgerîn hîn dixebitin)</translation>
+    </message>
+    <message>
+        <source>Extra data of the account handler</source>
+        <translation>Daneyên zêde yên rêvebirê hesabê</translation>
+    </message>
+    <message>
+        <source>Fields</source>
+        <translation>Qad</translation>
+    </message>
+    <message>
+        <source>Fingerprint</source>
+        <translation>Şopa tiliyê</translation>
+    </message>
+    <message>
+        <source>Id</source>
+        <translation>ID</translation>
+    </message>
+    <message>
+        <source>If I switch it off: yes, decrypt the stored orders of this siteaccess</source>
+        <translation>Ger ez wê bigirim: erê, şîfreya siparîşên tomarkirî yên vê gihîştina malperê veke</translation>
+    </message>
+    <message>
+        <source>Key</source>
+        <translation>Mifte</translation>
+    </message>
+    <message>
+        <source>Key pair</source>
+        <translation>Cotê miftan</translation>
+    </message>
+    <message>
+        <source>Keys</source>
+        <translation>Mifte</translation>
+    </message>
+    <message>
+        <source>Keys made, settings changed, values re-encrypted, and a summary of the decryptions of each request. Never a value, a key or an envelope. The same lines are in %file.</source>
+        <translation>Mifteyên çêkirî, mîhengên guherî, nirxên ji nû ve şîfrekirî û kurteyeke şîfrevekirinên her daxwazê. Qet ne nirxek, ne mifteyek, ne jî zerfek. Heman rêz di %file de ne.</translation>
+    </message>
+    <message>
+        <source>Kind</source>
+        <translation>Cure</translation>
+    </message>
+    <message>
+        <source>Label</source>
+        <translation>Etîket</translation>
+    </message>
+    <message>
+        <source>Made</source>
+        <translation>Hat çêkirin</translation>
+    </message>
+    <message>
+        <source>Make a key</source>
+        <translation>Mifteyekê çêke</translation>
+    </message>
+    <message>
+        <source>Make the key</source>
+        <translation>Miftê çêke</translation>
+    </message>
+    <message>
+        <source>My encryption keys</source>
+        <translation>Mifteyên min ên şîfrekirinê</translation>
+    </message>
+    <message>
+        <source>No class attribute is encrypted yet.</source>
+        <translation>Hîn tu taybetmendiyeke çînê nehatiye şîfrekirin.</translation>
+    </message>
+    <message>
+        <source>No key yet. The site key is made on the first encryption.</source>
+        <translation>Hîn mifte tune. Mifteya malperê di şîfrekirina yekem de tê çêkirin.</translation>
+    </message>
+    <message>
+        <source>No record yet.</source>
+        <translation>Hîn tomar tune.</translation>
+    </message>
+    <message>
+        <source>Not a public key of that kind.</source>
+        <translation>Ne mifteyeke giştî ya wî cureyî ye.</translation>
+    </message>
+    <message>
+        <source>Not kept</source>
+        <translation>Nehatiye parastin</translation>
+    </message>
+    <message>
+        <source>Noted: the secret store key is backed up.</source>
+        <translation>Hat nîşankirin: paşkefta mifteya depoya nehêniyan hatiye girtin.</translation>
+    </message>
+    <message>
+        <source>Operation</source>
+        <translation>Kar</translation>
+    </message>
+    <message>
+        <source>Option texts of basket and order items (e.g. an engraving)</source>
+        <translation>Nivîsên vebijarkan ên hêmanên selikê û siparîşê (mînak gravurek)</translation>
+    </message>
+    <message>
+        <source>Order mails</source>
+        <translation>E-nameyên siparîşê</translation>
+    </message>
+    <message>
+        <source>Order mails to receivers without a key</source>
+        <translation>E-nameyên siparîşê ji bo wergirên bê mifte</translation>
+    </message>
+    <message>
+        <source>Owner</source>
+        <translation>Xwedî</translation>
+    </message>
+    <message>
+        <source>PHP</source>
+        <translation>PHP</translation>
+    </message>
+    <message>
+        <source>Pages with decrypted values</source>
+        <translation>Rûpelên bi nirxên şîfrevekirî</translation>
+    </message>
+    <message>
+        <source>Public key</source>
+        <translation>Mifteya giştî</translation>
+    </message>
+    <message>
+        <source>Remove personal data after (days, 0: keep)</source>
+        <translation>Daneyên kesane jê bibe piştî (roj, 0: biparêze)</translation>
+    </message>
+    <message>
+        <source>Result</source>
+        <translation>Encam</translation>
+    </message>
+    <message>
+        <source>Retention</source>
+        <translation>Parastin</translation>
+    </message>
+    <message>
+        <source>Retire</source>
+        <translation>Ji kar derxe</translation>
+    </message>
+    <message>
+        <source>Revoke</source>
+        <translation>Vekişandin</translation>
+    </message>
+    <message>
+        <source>Run the self-test</source>
+        <translation>Xweceribandinê bimeşîne</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Tomarkirin</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Lêgerîn</translation>
+    </message>
+    <message>
+        <source>Secret</source>
+        <translation>Veşartî</translation>
+    </message>
+    <message>
+        <source>Secret parts are in the secret store and never shown. A retired key still decrypts what it encrypted.</source>
+        <translation>Beşên veşartî di depoya nehêniyan de ne û qet nayên nîşandan. Mifteyeke ji kar derxistî hîn jî tiştên ku şîfre kiribûn vedike.</translation>
+    </message>
+    <message>
+        <source>Secret store</source>
+        <translation>Depoya nehêniyan</translation>
+    </message>
+    <message>
+        <source>Secret: encrypts and decrypts (the site key). Key pair: anyone with the public part encrypts, only this site decrypts. Signing: signatures.</source>
+        <translation>Veşartî: şîfre dike û vedike (mifteya malperê). Cotê miftan: her kesê ku beşa giştî heye şîfre dike, tenê ev malper vedike. Îmzekirin: îmze.</translation>
+    </message>
+    <message>
+        <source>Self-test</source>
+        <translation>Xweceribandin</translation>
+    </message>
+    <message>
+        <source>Setup</source>
+        <translation>Sazkirin</translation>
+    </message>
+    <message>
+        <source>Shop encryption</source>
+        <translation>Şîfrekirina firoşgehê</translation>
+    </message>
+    <message>
+        <source>Shop encryption of %siteaccess</source>
+        <translation>Şîfrekirina firoşgehê ya %siteaccess</translation>
+    </message>
+    <message>
+        <source>Signing</source>
+        <translation>Îmzekirin</translation>
+    </message>
+    <message>
+        <source>Site key</source>
+        <translation>Mifteya malperê</translation>
+    </message>
+    <message>
+        <source>Siteaccess</source>
+        <translation>Gihîştina malperê</translation>
+    </message>
+    <message>
+        <source>Siteaccesses</source>
+        <translation>Gihîştinên malperê</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Rewş</translation>
+    </message>
+    <message>
+        <source>Switching off decrypts the stored orders of %siteaccess. Tick the confirmation to do it.</source>
+        <translation>Girtin şîfreya siparîşên tomarkirî yên %siteaccess vedike. Ji bo vê yekê pejirandinê nîşan bike.</translation>
+    </message>
+    <message>
+        <source>Switching on encrypts the existing orders too, in the background when the job queue runs. Payment gateways and order mails get the order before it is stored.</source>
+        <translation>Vekirin siparîşên heyî jî şîfre dike, li paşxaneyê dema ku rêza karan dimeşe. Dergehên dayînê û e-nameyên siparîşê siparîşê berî tomarkirinê distînin.</translation>
+    </message>
+    <message>
+        <source>Tables are missing</source>
+        <translation>Tablo kêm in</translation>
+    </message>
+    <message>
+        <source>That is a private key. Paste only the public key; keep the private key to yourself.</source>
+        <translation>Ev mifteyeke taybet e. Tenê mifteya giştî bixe; mifteya taybet ji xwe re bihêle.</translation>
+    </message>
+    <message>
+        <source>The encryption system needs its tables and the secret store. ./console exp:upgrade --apply creates them, or:</source>
+        <translation>Pergala şîfrekirinê pêdiviya wê bi tabloyên xwe û depoya nehêniyan heye. ./console exp:upgrade --apply wan diafirîne, an jî:</translation>
+    </message>
+    <message>
+        <source>The existing orders are rewritten in the background (Setup &gt; Job queue).</source>
+        <translation>Siparîşên heyî li paşxaneyê ji nû ve tên nivîsandin (Sazkirin &gt; Rêzkarên karan).</translation>
+    </message>
+    <message>
+        <source>The key %id is retired: it still decrypts what it encrypted, nothing new is encrypted with it.</source>
+        <translation>Mifteya %id ji kar hat derxistin: ew hîn jî tiştên ku şîfre kiribûn vedike, tiştekî nû pê nayê şîfrekirin.</translation>
+    </message>
+    <message>
+        <source>The key %id was added.</source>
+        <translation>Mifteya %id hat zêdekirin.</translation>
+    </message>
+    <message>
+        <source>The key %id was made. Its secret part is in the secret store: back up the secret store key with the database.</source>
+        <translation>Mifteya %id hat çêkirin. Beşa wê ya veşartî di depoya nehêniyan de ye: paşkefta mifteya depoya nehêniyan bi databasê re bigire.</translation>
+    </message>
+    <message>
+        <source>The key %id was revoked: nothing is encrypted to it any more.</source>
+        <translation>Mifteya %id hat vekişandin: êdî tiştek ji bo wê nayê şîfrekirin.</translation>
+    </message>
+    <message>
+        <source>The key %key was made automatically. Every encrypted value depends on the secret store key (EXP_SECRET_KEY or var/secrets/exp_secret.key): keep a copy of it with every database backup, in a safe place of its own.</source>
+        <translation>Mifteya %key bixweber hat çêkirin. Her nirxê şîfrekirî bi mifteya depoya nehêniyan ve girêdayî ye (EXP_SECRET_KEY an var/secrets/exp_secret.key): bi her paşkefta databasê re kopiyekê jê biparêze, li cihekî ewle yê cuda.</translation>
+    </message>
+    <message>
+        <source>The key could not be kept.</source>
+        <translation>Mifte nehat parastin.</translation>
+    </message>
+    <message>
+        <source>The key could not be made: %reason</source>
+        <translation>Mifte nehat çêkirin: %reason</translation>
+    </message>
+    <message>
+        <source>The key is backed up</source>
+        <translation>Paşkefta miftê hatiye girtin</translation>
+    </message>
+    <message>
+        <source>The personal data of the orders of a shop siteaccess stored encrypted under its own key. Off by default; one switch per siteaccess.</source>
+        <translation>Daneyên kesane yên siparîşên gihîştina malperê ya firoşgehê bi mifteya wê ya xwe şîfrekirî tên tomarkirin. Bi awayê standard girtî ye; ji bo her gihîştina malperê guhêrbarek.</translation>
+    </message>
+    <message>
+        <source>The settings could not be written: %reason</source>
+        <translation>Mîheng nehatin nivîsandin: %reason</translation>
+    </message>
+    <message>
+        <source>The shop encryption of %siteaccess was saved.</source>
+        <translation>Şîfrekirina firoşgehê ya %siteaccess hat tomarkirin.</translation>
+    </message>
+    <message>
+        <source>The siteaccess’s own key (made on first use)</source>
+        <translation>Mifteya xwe ya gihîştina malperê (di bikaranîna yekem de tê çêkirin)</translation>
+    </message>
+    <message>
+        <source>The table exp_encryption_audit is missing: ./console exp:upgrade --apply.</source>
+        <translation>Tabloya exp_encryption_audit tune: ./console exp:upgrade --apply.</translation>
+    </message>
+    <message>
+        <source>The tables were created.</source>
+        <translation>Tablo hatin afirandin.</translation>
+    </message>
+    <message>
+        <source>Tick the box beside the key to retire it.</source>
+        <translation>Ji bo ji kar derxistina miftê qutîka li kêleka wê nîşan bike.</translation>
+    </message>
+    <message>
+        <source>Time</source>
+        <translation>Dem</translation>
+    </message>
+    <message>
+        <source>Turned on with the Encrypt checkbox of the class edit. ./console exp:encryption:reencrypt --class-attribute=&lt;id&gt; --apply encrypts the values stored before.</source>
+        <translation>Bi qutîka «Şîfre bike» ya guherandina çînê tê vekirin. ./console exp:encryption:reencrypt --class-attribute=&lt;id&gt; --apply nirxên berê tomarkirî şîfre dike.</translation>
+    </message>
+    <message>
+        <source>User</source>
+        <translation>Bikarhêner</translation>
+    </message>
+    <message>
+        <source>Uses</source>
+        <translation>Bikar tîne</translation>
+    </message>
+    <message>
+        <source>Values</source>
+        <translation>Nirx</translation>
+    </message>
+    <message>
+        <source>When</source>
+        <translation>Kengî</translation>
+    </message>
+    <message>
+        <source>Yes, retire %id</source>
+        <translation>Erê, %id ji kar derxe</translation>
+    </message>
+    <message>
+        <source>You have no key yet.</source>
+        <translation>Hîn mifteya te tune.</translation>
+    </message>
+    <message>
+        <source>Your password (verify it’s you)</source>
+        <translation>Şîfreya te (piştrast bike ku tu yî)</translation>
+    </message>
+    <message>
+        <source>Your public keys: mail and values for you are encrypted to them, and only you can read them with your private key.</source>
+        <translation>Mifteyên te yên giştî: e-name û nirxên ji bo te bi wan tên şîfrekirin, û tenê tu dikarî wan bi mifteya xwe ya taybet bixwînî.</translation>
+    </message>
+    <message>
+        <source>active</source>
+        <translation>çalak</translation>
+    </message>
+    <message>
+        <source>and the table exp_encryption_audit</source>
+        <translation>û tabloya exp_encryption_audit</translation>
+    </message>
+    <message>
+        <source>as rendered</source>
+        <translation>wekî tê nîşandan</translation>
+    </message>
+    <message>
+        <source>available</source>
+        <translation>berdest</translation>
+    </message>
+    <message>
+        <source>cached like any page</source>
+        <translation>wekî her rûpelê tê keşkirin</translation>
+    </message>
+    <message>
+        <source>encrypted or notice</source>
+        <translation>şîfrekirî an agahdarî</translation>
+    </message>
+    <message>
+        <source>exact match only</source>
+        <translation>tenê lihevhatina tam</translation>
+    </message>
+    <message>
+        <source>fail</source>
+        <translation>têk çû</translation>
+    </message>
+    <message>
+        <source>kept</source>
+        <translation>parastî</translation>
+    </message>
+    <message>
+        <source>kept by no cache</source>
+        <translation>ji aliyê tu keşê ve nayê parastin</translation>
+    </message>
+    <message>
+        <source>kept by the browser only</source>
+        <translation>tenê ji aliyê gerokê ve tê parastin</translation>
+    </message>
+    <message>
+        <source>key file</source>
+        <translation>pela miftê</translation>
+    </message>
+    <message>
+        <source>made on the first encryption</source>
+        <translation>di şîfrekirina yekem de tê çêkirin</translation>
+    </message>
+    <message>
+        <source>missing</source>
+        <translation>kêm e</translation>
+    </message>
+    <message>
+        <source>not available</source>
+        <translation>ne berdest e</translation>
+    </message>
+    <message>
+        <source>not indexed</source>
+        <translation>nehatiye îndekskirin</translation>
+    </message>
+    <message>
+        <source>off</source>
+        <translation>girtî</translation>
+    </message>
+    <message>
+        <source>off: nothing new is encrypted</source>
+        <translation>girtî: tiştekî nû nayê şîfrekirin</translation>
+    </message>
+    <message>
+        <source>on</source>
+        <translation>vekirî</translation>
+    </message>
+    <message>
+        <source>pass</source>
+        <translation>derbas bû</translation>
+    </message>
+    <message>
+        <source>plain text</source>
+        <translation>nivîsa sade</translation>
+    </message>
+    <message>
+        <source>ready</source>
+        <translation>amade</translation>
+    </message>
+    <message>
+        <source>retired</source>
+        <translation>ji kar derxistî</translation>
+    </message>
+    <message>
+        <source>revoked</source>
+        <translation>vekişandî</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/encryption</name>
+    <message>
+        <source>This value is encrypted. Sign in to read it: %url</source>
+        <translation>Ev nirx şîfrekirî ye. Ji bo xwendinê têkeve: %url</translation>
+    </message>
+    <message>
+        <source>Your order %number was received. Its details are kept encrypted; read them after signing in: %url</source>
+        <translation>Siparîşa te %number hat wergirtin. Hûrguliyên wê şîfrekirî tên parastin; piştî têketinê wan bixwîne: %url</translation>
     </message>
 </context>
 </TS>

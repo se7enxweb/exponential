@@ -676,6 +676,34 @@
         <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
         <translation>Nuair a bhriogas sibh air Ceart ma-thà, fàgaidh na raointean seo an clas. Cumaidh cliantan API na susbainte agus GraphQL iad mar raointean a dh&apos;fhalbh à feum a leughas null gus an ath fhoillseachadh, agus an uairsin bidh iad air falbh:</translation>
     </message>
+    <message>
+        <source>Encrypt</source>
+        <translation>Crioptaich</translation>
+    </message>
+    <message>
+        <source>Exact match only</source>
+        <translation>Co-fhreagairt cheart a-mhàin</translation>
+    </message>
+    <message>
+        <source>Not indexed</source>
+        <translation>Gun inneacs</translation>
+    </message>
+    <message>
+        <source>Plain text (the index is not encrypted)</source>
+        <translation>Teacsa lom (chan eil an t-inneacs crioptaichte)</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Lorg</translation>
+    </message>
+    <message>
+        <source>Store the values of this attribute encrypted. Only users with the policy encryption/decrypt see them; search, sorting and object names do not use them.</source>
+        <translation>Stòr luachan a’ bhuaidh seo crioptaichte. Chan fhaic ach cleachdaichean aig a bheil am poileasaidh encryption/decrypt iad; cha chleachd lorg, seòrsachadh no ainmean nan oibseactan iad.</translation>
+    </message>
+    <message>
+        <source>What the search index gets of an encrypted value.</source>
+        <translation>Na gheibh an t-inneacs luirg bho luach crioptaichte.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>
@@ -15536,6 +15564,14 @@ An aire: Cha tèid na pacaidean a dhì-stàladh.</translation>
     <message>
         <source>What the installation reports to install.exponential.earth, the last report, and the switch.</source>
         <translation>Na tha an stàladh ag aithris gu install.exponential.earth, an aithisg mu dheireadh agus an suidse.</translation>
+    </message>
+    <message>
+        <source>Encrypted attributes and form submissions, the keys, the drivers, the self-test and the audit.</source>
+        <translation>Buadhan is foirmean crioptaichte, na h-iuchraichean, na draibhearan, an fhèin-dheuchainn agus an sgrùdadh.</translation>
+    </message>
+    <message>
+        <source>Encryption</source>
+        <translation>Crioptachadh</translation>
     </message>
 </context>
 <context>
@@ -87949,6 +87985,580 @@ Feumaidh sibh clas an nòd atharrachadh leis a' ghnìomh iomlaid.</translation>
     <message>
         <source>The setting could not be written to %file.</source>
         <translation>Cha b' urrainn dhuinn an roghainn a sgrìobhadh gu %file.</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/encryption</name>
+    <message>
+        <source>%count checks failed</source>
+        <translation>Dh’fhàillig %count dearbhaidhean</translation>
+    </message>
+    <message>
+        <source>%count orders wait: ./console exp:encryption:shop:reencrypt --shop=%siteaccess --apply</source>
+        <translation>Tha %count òrdughan a’ feitheamh: ./console exp:encryption:shop:reencrypt --shop=%siteaccess --apply</translation>
+    </message>
+    <message>
+        <source>%count orders were rewritten.</source>
+        <translation>Chaidh %count òrdughan ath-sgrìobhadh.</translation>
+    </message>
+    <message>
+        <source>%count records</source>
+        <translation>%count reacordan</translation>
+    </message>
+    <message>
+        <source>%days days</source>
+        <translation>%days làithean</translation>
+    </message>
+    <message>
+        <source>A notice with a link</source>
+        <translation>Brath le ceangal</translation>
+    </message>
+    <message>
+        <source>Account data: name, e-mail, addresses, phone, company, VAT id</source>
+        <translation>Dàta a’ chunntais: ainm, post-d, seòlaidhean, fòn, companaidh, àireamh VAT</translation>
+    </message>
+    <message>
+        <source>Add a public key</source>
+        <translation>Cuir iuchair phoblach ris</translation>
+    </message>
+    <message>
+        <source>Add the key</source>
+        <translation>Cuir an iuchair ris</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Na h-uile</translation>
+    </message>
+    <message>
+        <source>An OpenPGP public key block, an SSH public key line (ssh-ed25519 or ssh-rsa) or an X.509 certificate (PEM). Never a private key.</source>
+        <translation>Bloca iuchrach poblaich OpenPGP, loidhne iuchrach poblaich SSH (ssh-ed25519 no ssh-rsa) no teisteanas X.509 (PEM). Chan e iuchair phrìobhaideach a-chaoidh.</translation>
+    </message>
+    <message>
+        <source>As rendered</source>
+        <translation>Mar a nochdas e</translation>
+    </message>
+    <message>
+        <source>Attribute</source>
+        <translation>Buadh</translation>
+    </message>
+    <message>
+        <source>Audit</source>
+        <translation>Sgrùdadh</translation>
+    </message>
+    <message>
+        <source>Back up the secret store key</source>
+        <translation>Dèan lethbhreac-glèidhidh de dh’iuchair an stòrais dhìomhair</translation>
+    </message>
+    <message>
+        <source>Check</source>
+        <translation>Dearbhadh</translation>
+    </message>
+    <message>
+        <source>Choose a driver and a kind of key.</source>
+        <translation>Tagh draibhear agus seòrsa iuchrach.</translation>
+    </message>
+    <message>
+        <source>Choose the kind of key and paste its public part.</source>
+        <translation>Tagh seòrsa na h-iuchrach agus cuir a pàirt phoblach a-steach.</translation>
+    </message>
+    <message>
+        <source>Class</source>
+        <translation>Clas</translation>
+    </message>
+    <message>
+        <source>Class attributes, form submissions and values of extensions stored encrypted, readable only with the policy encryption/decrypt. The keys live in the secret store.</source>
+        <translation>Buadhan chlasaichean, foirmean a chaidh a chur a-steach agus luachan leudachain air an stòradh crioptaichte, rim leughadh leis a’ phoileasaidh encryption/decrypt a-mhàin. Tha na h-iuchraichean san stòras dhìomhair.</translation>
+    </message>
+    <message>
+        <source>Context</source>
+        <translation>Co-theacsa</translation>
+    </message>
+    <message>
+        <source>Create the tables</source>
+        <translation>Cruthaich na clàir</translation>
+    </message>
+    <message>
+        <source>Default driver</source>
+        <translation>Draibhear bunaiteach</translation>
+    </message>
+    <message>
+        <source>Detail</source>
+        <translation>Mion-fhiosrachadh</translation>
+    </message>
+    <message>
+        <source>Does</source>
+        <translation>Na nì e</translation>
+    </message>
+    <message>
+        <source>Driver</source>
+        <translation>Draibhear</translation>
+    </message>
+    <message>
+        <source>Drivers</source>
+        <translation>Draibhearan</translation>
+    </message>
+    <message>
+        <source>E-mail search</source>
+        <translation>Lorg puist-d</translation>
+    </message>
+    <message>
+        <source>Encrypt the orders of this siteaccess</source>
+        <translation>Crioptaich òrdughan an inntrigidh làraich seo</translation>
+    </message>
+    <message>
+        <source>Encrypted class attributes</source>
+        <translation>Buadhan clas crioptaichte</translation>
+    </message>
+    <message>
+        <source>Encryption</source>
+        <translation>Crioptachadh</translation>
+    </message>
+    <message>
+        <source>Encryption audit</source>
+        <translation>Sgrùdadh crioptachaidh</translation>
+    </message>
+    <message>
+        <source>Enter your password to change the shop encryption.</source>
+        <translation>Cuir a-steach am facal-faire agad gus crioptachadh na bùtha atharrachadh.</translation>
+    </message>
+    <message>
+        <source>Every check passed</source>
+        <translation>Shoirbhich leis gach dearbhadh</translation>
+    </message>
+    <message>
+        <source>Exact match only (customer list and lookups keep working)</source>
+        <translation>Co-fhreagairt cheart a-mhàin (obraichidh liosta nan custamairean is lorgan fhathast)</translation>
+    </message>
+    <message>
+        <source>Extra data of the account handler</source>
+        <translation>Dàta a bharrachd aig làimhsichear nan cunntasan</translation>
+    </message>
+    <message>
+        <source>Fields</source>
+        <translation>Raointean</translation>
+    </message>
+    <message>
+        <source>Fingerprint</source>
+        <translation>Làrach-mheòir</translation>
+    </message>
+    <message>
+        <source>Id</source>
+        <translation>ID</translation>
+    </message>
+    <message>
+        <source>If I switch it off: yes, decrypt the stored orders of this siteaccess</source>
+        <translation>Ma chuireas mi dheth e: tha, dì-chrioptaich na h-òrdughan stòraichte aig an inntrigeadh làraich seo</translation>
+    </message>
+    <message>
+        <source>Key</source>
+        <translation>Iuchair</translation>
+    </message>
+    <message>
+        <source>Key pair</source>
+        <translation>Paidhir iuchraichean</translation>
+    </message>
+    <message>
+        <source>Keys</source>
+        <translation>Iuchraichean</translation>
+    </message>
+    <message>
+        <source>Keys made, settings changed, values re-encrypted, and a summary of the decryptions of each request. Never a value, a key or an envelope. The same lines are in %file.</source>
+        <translation>Iuchraichean a chaidh a chruthachadh, roghainnean a chaidh atharrachadh, luachan a chaidh ath-chrioptachadh, agus geàrr-chunntas air dì-chrioptachaidhean gach iarrtais. Chan eil luach, iuchair no cèis ann idir. Tha na h-aon loidhnichean ann an %file.</translation>
+    </message>
+    <message>
+        <source>Kind</source>
+        <translation>Seòrsa</translation>
+    </message>
+    <message>
+        <source>Label</source>
+        <translation>Leubail</translation>
+    </message>
+    <message>
+        <source>Made</source>
+        <translation>Air a cruthachadh</translation>
+    </message>
+    <message>
+        <source>Make a key</source>
+        <translation>Cruthaich iuchair</translation>
+    </message>
+    <message>
+        <source>Make the key</source>
+        <translation>Cruthaich an iuchair</translation>
+    </message>
+    <message>
+        <source>My encryption keys</source>
+        <translation>Na h-iuchraichean crioptachaidh agam</translation>
+    </message>
+    <message>
+        <source>No class attribute is encrypted yet.</source>
+        <translation>Chan eil buadh clas crioptaichte fhathast.</translation>
+    </message>
+    <message>
+        <source>No key yet. The site key is made on the first encryption.</source>
+        <translation>Chan eil iuchair ann fhathast. Thèid iuchair na làraich a chruthachadh leis a’ chiad chrioptachadh.</translation>
+    </message>
+    <message>
+        <source>No record yet.</source>
+        <translation>Chan eil reacord ann fhathast.</translation>
+    </message>
+    <message>
+        <source>Not a public key of that kind.</source>
+        <translation>Chan e iuchair phoblach dhen t-seòrsa sin a th’ ann.</translation>
+    </message>
+    <message>
+        <source>Not kept</source>
+        <translation>Gun ghleidheadh</translation>
+    </message>
+    <message>
+        <source>Noted: the secret store key is backed up.</source>
+        <translation>Air a chlàradh: tha lethbhreac-glèidhidh ann de dh’iuchair an stòrais dhìomhair.</translation>
+    </message>
+    <message>
+        <source>Operation</source>
+        <translation>Gnìomh</translation>
+    </message>
+    <message>
+        <source>Option texts of basket and order items (e.g. an engraving)</source>
+        <translation>Teacsaichean roghainn de nithean a’ bhasgaid is an òrduigh (m.e. gràbhaladh)</translation>
+    </message>
+    <message>
+        <source>Order mails</source>
+        <translation>Puist-d òrduigh</translation>
+    </message>
+    <message>
+        <source>Order mails to receivers without a key</source>
+        <translation>Puist-d òrduigh gu faightearan gun iuchair</translation>
+    </message>
+    <message>
+        <source>Owner</source>
+        <translation>Sealbhadair</translation>
+    </message>
+    <message>
+        <source>PHP</source>
+        <translation>PHP</translation>
+    </message>
+    <message>
+        <source>Pages with decrypted values</source>
+        <translation>Duilleagan le luachan dì-chrioptaichte</translation>
+    </message>
+    <message>
+        <source>Public key</source>
+        <translation>Iuchair phoblach</translation>
+    </message>
+    <message>
+        <source>Remove personal data after (days, 0: keep)</source>
+        <translation>Thoir air falbh dàta pearsanta às dèidh (làithean, 0: cùm)</translation>
+    </message>
+    <message>
+        <source>Result</source>
+        <translation>Toradh</translation>
+    </message>
+    <message>
+        <source>Retention</source>
+        <translation>Glèidheadh</translation>
+    </message>
+    <message>
+        <source>Retire</source>
+        <translation>Cuir à feum</translation>
+    </message>
+    <message>
+        <source>Revoke</source>
+        <translation>Cùl-ghairm</translation>
+    </message>
+    <message>
+        <source>Run the self-test</source>
+        <translation>Ruith an fhèin-dheuchainn</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Sàbhail</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Lorg</translation>
+    </message>
+    <message>
+        <source>Secret</source>
+        <translation>Dìomhair</translation>
+    </message>
+    <message>
+        <source>Secret parts are in the secret store and never shown. A retired key still decrypts what it encrypted.</source>
+        <translation>Tha na pàirtean dìomhair san stòras dhìomhair is cha tèid an sealltainn idir. Dì-chrioptaichidh iuchair a chaidh a chur à feum na chrioptaich i fhathast.</translation>
+    </message>
+    <message>
+        <source>Secret store</source>
+        <translation>Stòras dìomhair</translation>
+    </message>
+    <message>
+        <source>Secret: encrypts and decrypts (the site key). Key pair: anyone with the public part encrypts, only this site decrypts. Signing: signatures.</source>
+        <translation>Dìomhair: crioptaichidh is dì-chrioptaichidh i (iuchair na làraich). Paidhir iuchraichean: crioptaichidh duine sam bith aig a bheil a’ phàirt phoblach, cha dì-chrioptaich ach an làrach seo. Soidhneadh: soidhnidhean.</translation>
+    </message>
+    <message>
+        <source>Self-test</source>
+        <translation>Fèin-dheuchainn</translation>
+    </message>
+    <message>
+        <source>Setup</source>
+        <translation>Suidheachadh</translation>
+    </message>
+    <message>
+        <source>Shop encryption</source>
+        <translation>Crioptachadh na bùtha</translation>
+    </message>
+    <message>
+        <source>Shop encryption of %siteaccess</source>
+        <translation>Crioptachadh na bùtha aig %siteaccess</translation>
+    </message>
+    <message>
+        <source>Signing</source>
+        <translation>Soidhneadh</translation>
+    </message>
+    <message>
+        <source>Site key</source>
+        <translation>Iuchair na làraich</translation>
+    </message>
+    <message>
+        <source>Siteaccess</source>
+        <translation>Inntrigeadh làraich</translation>
+    </message>
+    <message>
+        <source>Siteaccesses</source>
+        <translation>Inntrigidhean làraich</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Staid</translation>
+    </message>
+    <message>
+        <source>Switching off decrypts the stored orders of %siteaccess. Tick the confirmation to do it.</source>
+        <translation>Ma chuireas tu dheth e, thèid òrdughan stòraichte %siteaccess a dhì-chrioptachadh. Cuir cromag ris an dearbhadh airson seo a dhèanamh.</translation>
+    </message>
+    <message>
+        <source>Switching on encrypts the existing orders too, in the background when the job queue runs. Payment gateways and order mails get the order before it is stored.</source>
+        <translation>Ma chuireas tu air e, thèid na h-òrdughan a tha ann mu thràth a chrioptachadh cuideachd, sa chùlaibh nuair a ruitheas an ciudha obrach. Gheibh na geataichean pàighidh is puist-d òrduigh an t-òrdugh mus tèid a stòradh.</translation>
+    </message>
+    <message>
+        <source>Tables are missing</source>
+        <translation>Tha clàir a dhìth</translation>
+    </message>
+    <message>
+        <source>That is a private key. Paste only the public key; keep the private key to yourself.</source>
+        <translation>Seo iuchair phrìobhaideach. Cuir a-steach an iuchair phoblach a-mhàin; cùm an iuchair phrìobhaideach agad fhèin.</translation>
+    </message>
+    <message>
+        <source>The encryption system needs its tables and the secret store. ./console exp:upgrade --apply creates them, or:</source>
+        <translation>Feumaidh an siostam crioptachaidh a chlàir agus an stòras dìomhair. Cruthaichidh ./console exp:upgrade --apply iad, no:</translation>
+    </message>
+    <message>
+        <source>The existing orders are rewritten in the background (Setup &gt; Job queue).</source>
+        <translation>Thèid na h-òrdughan a tha ann ath-sgrìobhadh sa chùlaibh (Suidheachadh &gt; Ciudha obrach).</translation>
+    </message>
+    <message>
+        <source>The key %id is retired: it still decrypts what it encrypted, nothing new is encrypted with it.</source>
+        <translation>Chaidh an iuchair %id a chur à feum: dì-chrioptaichidh i na chrioptaich i fhathast, cha tèid dad ùr a chrioptachadh leatha.</translation>
+    </message>
+    <message>
+        <source>The key %id was added.</source>
+        <translation>Chaidh an iuchair %id a chur ris.</translation>
+    </message>
+    <message>
+        <source>The key %id was made. Its secret part is in the secret store: back up the secret store key with the database.</source>
+        <translation>Chaidh an iuchair %id a chruthachadh. Tha a pàirt dhìomhair san stòras dhìomhair: dèan lethbhreac-glèidhidh de dh’iuchair an stòrais dhìomhair còmhla ris an stòr-dàta.</translation>
+    </message>
+    <message>
+        <source>The key %id was revoked: nothing is encrypted to it any more.</source>
+        <translation>Chaidh an iuchair %id a chùl-ghairm: cha tèid dad a chrioptachadh dhi tuilleadh.</translation>
+    </message>
+    <message>
+        <source>The key %key was made automatically. Every encrypted value depends on the secret store key (EXP_SECRET_KEY or var/secrets/exp_secret.key): keep a copy of it with every database backup, in a safe place of its own.</source>
+        <translation>Chaidh an iuchair %key a chruthachadh gu fèin-obrachail. Tha gach luach crioptaichte an urra ri iuchair an stòrais dhìomhair (EXP_SECRET_KEY no var/secrets/exp_secret.key): cùm lethbhreac dhith le gach lethbhreac-glèidhidh dhen stòr-dàta, ann an àite sàbhailte leis fhèin.</translation>
+    </message>
+    <message>
+        <source>The key could not be kept.</source>
+        <translation>Cha b’ urrainn dhuinn an iuchair a ghleidheadh.</translation>
+    </message>
+    <message>
+        <source>The key could not be made: %reason</source>
+        <translation>Cha b’ urrainn dhuinn an iuchair a chruthachadh: %reason</translation>
+    </message>
+    <message>
+        <source>The key is backed up</source>
+        <translation>Tha lethbhreac-glèidhidh dhen iuchair ann</translation>
+    </message>
+    <message>
+        <source>The personal data of the orders of a shop siteaccess stored encrypted under its own key. Off by default; one switch per siteaccess.</source>
+        <translation>Dàta pearsanta òrdughan inntrigidh làraich bùtha, air a stòradh crioptaichte fo iuchair fhèin. Dheth a ghnàth; aon suidse do gach inntrigeadh làraich.</translation>
+    </message>
+    <message>
+        <source>The settings could not be written: %reason</source>
+        <translation>Cha b’ urrainn dhuinn na roghainnean a sgrìobhadh: %reason</translation>
+    </message>
+    <message>
+        <source>The shop encryption of %siteaccess was saved.</source>
+        <translation>Chaidh crioptachadh na bùtha aig %siteaccess a shàbhaladh.</translation>
+    </message>
+    <message>
+        <source>The siteaccess’s own key (made on first use)</source>
+        <translation>Iuchair an inntrigidh làraich fhèin (air a cruthachadh sa chiad chleachdadh)</translation>
+    </message>
+    <message>
+        <source>The table exp_encryption_audit is missing: ./console exp:upgrade --apply.</source>
+        <translation>Tha an clàr exp_encryption_audit a dhìth: ./console exp:upgrade --apply.</translation>
+    </message>
+    <message>
+        <source>The tables were created.</source>
+        <translation>Chaidh na clàir a chruthachadh.</translation>
+    </message>
+    <message>
+        <source>Tick the box beside the key to retire it.</source>
+        <translation>Cuir cromag sa bhogsa ri taobh na h-iuchrach gus a cur à feum.</translation>
+    </message>
+    <message>
+        <source>Time</source>
+        <translation>Àm</translation>
+    </message>
+    <message>
+        <source>Turned on with the Encrypt checkbox of the class edit. ./console exp:encryption:reencrypt --class-attribute=&lt;id&gt; --apply encrypts the values stored before.</source>
+        <translation>Air a chur air le bogsa-cromaige “Crioptaich” ann an deasachadh a’ chlas. Crioptaichidh ./console exp:encryption:reencrypt --class-attribute=&lt;id&gt; --apply na luachan a chaidh a stòradh roimhe.</translation>
+    </message>
+    <message>
+        <source>User</source>
+        <translation>Cleachdaiche</translation>
+    </message>
+    <message>
+        <source>Uses</source>
+        <translation>Cleachdaidhean</translation>
+    </message>
+    <message>
+        <source>Values</source>
+        <translation>Luachan</translation>
+    </message>
+    <message>
+        <source>When</source>
+        <translation>Cuin</translation>
+    </message>
+    <message>
+        <source>Yes, retire %id</source>
+        <translation>Tha, cuir %id à feum</translation>
+    </message>
+    <message>
+        <source>You have no key yet.</source>
+        <translation>Chan eil iuchair agad fhathast.</translation>
+    </message>
+    <message>
+        <source>Your password (verify it’s you)</source>
+        <translation>Am facal-faire agad (dearbhaich gur tusa a th’ ann)</translation>
+    </message>
+    <message>
+        <source>Your public keys: mail and values for you are encrypted to them, and only you can read them with your private key.</source>
+        <translation>Na h-iuchraichean poblach agad: thèid post is luachan dhut a chrioptachadh dhaibh, is chan urrainn ach dhutsa an leughadh leis an iuchair phrìobhaideach agad.</translation>
+    </message>
+    <message>
+        <source>active</source>
+        <translation>gnìomhach</translation>
+    </message>
+    <message>
+        <source>and the table exp_encryption_audit</source>
+        <translation>agus an clàr exp_encryption_audit</translation>
+    </message>
+    <message>
+        <source>as rendered</source>
+        <translation>mar a nochdas e</translation>
+    </message>
+    <message>
+        <source>available</source>
+        <translation>ri fhaighinn</translation>
+    </message>
+    <message>
+        <source>cached like any page</source>
+        <translation>air a thasgadh mar dhuilleag sam bith</translation>
+    </message>
+    <message>
+        <source>encrypted or notice</source>
+        <translation>crioptaichte no brath</translation>
+    </message>
+    <message>
+        <source>exact match only</source>
+        <translation>co-fhreagairt cheart a-mhàin</translation>
+    </message>
+    <message>
+        <source>fail</source>
+        <translation>dh’fhàillig</translation>
+    </message>
+    <message>
+        <source>kept</source>
+        <translation>air a ghleidheadh</translation>
+    </message>
+    <message>
+        <source>kept by no cache</source>
+        <translation>cha ghlèidh tasgadan sam bith e</translation>
+    </message>
+    <message>
+        <source>kept by the browser only</source>
+        <translation>air a ghleidheadh leis a’ bhrabhsair a-mhàin</translation>
+    </message>
+    <message>
+        <source>key file</source>
+        <translation>faidhle iuchrach</translation>
+    </message>
+    <message>
+        <source>made on the first encryption</source>
+        <translation>air a cruthachadh leis a’ chiad chrioptachadh</translation>
+    </message>
+    <message>
+        <source>missing</source>
+        <translation>a dhìth</translation>
+    </message>
+    <message>
+        <source>not available</source>
+        <translation>chan eil e ri fhaighinn</translation>
+    </message>
+    <message>
+        <source>not indexed</source>
+        <translation>gun inneacs</translation>
+    </message>
+    <message>
+        <source>off</source>
+        <translation>dheth</translation>
+    </message>
+    <message>
+        <source>off: nothing new is encrypted</source>
+        <translation>dheth: cha tèid dad ùr a chrioptachadh</translation>
+    </message>
+    <message>
+        <source>on</source>
+        <translation>air</translation>
+    </message>
+    <message>
+        <source>pass</source>
+        <translation>shoirbhich</translation>
+    </message>
+    <message>
+        <source>plain text</source>
+        <translation>teacsa lom</translation>
+    </message>
+    <message>
+        <source>ready</source>
+        <translation>deiseil</translation>
+    </message>
+    <message>
+        <source>retired</source>
+        <translation>air a cur à feum</translation>
+    </message>
+    <message>
+        <source>revoked</source>
+        <translation>air a cùl-ghairm</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/encryption</name>
+    <message>
+        <source>This value is encrypted. Sign in to read it: %url</source>
+        <translation>Tha an luach seo crioptaichte. Clàraich a-steach airson a leughadh: %url</translation>
+    </message>
+    <message>
+        <source>Your order %number was received. Its details are kept encrypted; read them after signing in: %url</source>
+        <translation>Fhuair sinn an t-òrdugh %number agad. Tha a mhion-fhiosrachadh air a ghleidheadh crioptaichte; leugh e às dèidh clàradh a-steach: %url</translation>
     </message>
 </context>
 </TS>

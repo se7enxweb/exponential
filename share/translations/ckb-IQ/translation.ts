@@ -676,6 +676,34 @@
         <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
         <translation>کاتێک باشە دادەگرن، ئەم خانانە پۆلەکە جێدەهێڵن. کلاینتەکانی API ی ناوەڕۆک و GraphQL وەک خانەی کۆن هەڵیاندەگرن کە تا وەشانی داهاتوو null دەخوێننەوە، پاشان نامێنن:</translation>
     </message>
+    <message>
+        <source>Encrypt</source>
+        <translation>کۆدکردن</translation>
+    </message>
+    <message>
+        <source>Exact match only</source>
+        <translation>تەنها هاوتایی تەواو</translation>
+    </message>
+    <message>
+        <source>Not indexed</source>
+        <translation>ئیندێکس نەکراو</translation>
+    </message>
+    <message>
+        <source>Plain text (the index is not encrypted)</source>
+        <translation>دەقی ئاسایی (ئیندێکسەکە کۆد نەکراوە)</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>گەڕان</translation>
+    </message>
+    <message>
+        <source>Store the values of this attribute encrypted. Only users with the policy encryption/decrypt see them; search, sorting and object names do not use them.</source>
+        <translation>بەهاکانی ئەم تایبەتمەندییە بە کۆدکراوی پاشەکەوت بکە. تەنها ئەو بەکارهێنەرانەی سیاسەتی encryption/decrypt یان هەیە دەیانبینن؛ گەڕان، ڕیزکردن و ناوی ئۆبجێکتەکان بەکاریان ناهێنن.</translation>
+    </message>
+    <message>
+        <source>What the search index gets of an encrypted value.</source>
+        <translation>ئەوەی ئیندێکسی گەڕان لە بەهایەکی کۆدکراو وەریدەگرێت.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>
@@ -15536,6 +15564,14 @@ Note: The packages will not be uninstalled.</source>
     <message>
         <source>What the installation reports to install.exponential.earth, the last report, and the switch.</source>
         <translation>ئەوەی دامەزراندنەکە ڕاپۆرتی دەکات بۆ install.exponential.earth، دوایین ڕاپۆرت، و سویچەکە.</translation>
+    </message>
+    <message>
+        <source>Encrypted attributes and form submissions, the keys, the drivers, the self-test and the audit.</source>
+        <translation>تایبەتمەندی و فۆرمە نێردراوە کۆدکراوەکان، کلیلەکان، درایڤەرەکان، تاقیکردنەوەی خۆیی و ئۆدیت.</translation>
+    </message>
+    <message>
+        <source>Encryption</source>
+        <translation>کۆدکردن</translation>
     </message>
 </context>
 <context>
@@ -87949,6 +87985,580 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>The setting could not be written to %file.</source>
         <translation>ڕێکخستنەکە نەتوانرا لە %file بنووسرێت.</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/encryption</name>
+    <message>
+        <source>%count checks failed</source>
+        <translation>%count پشکنین سەرکەوتوو نەبوون</translation>
+    </message>
+    <message>
+        <source>%count orders wait: ./console exp:encryption:shop:reencrypt --shop=%siteaccess --apply</source>
+        <translation>%count داواکاری چاوەڕێن: ./console exp:encryption:shop:reencrypt --shop=%siteaccess --apply</translation>
+    </message>
+    <message>
+        <source>%count orders were rewritten.</source>
+        <translation>%count داواکاری دووبارە نووسرانەوە.</translation>
+    </message>
+    <message>
+        <source>%count records</source>
+        <translation>%count تۆمار</translation>
+    </message>
+    <message>
+        <source>%days days</source>
+        <translation>%days ڕۆژ</translation>
+    </message>
+    <message>
+        <source>A notice with a link</source>
+        <translation>ئاگادارییەک لەگەڵ بەستەرێک</translation>
+    </message>
+    <message>
+        <source>Account data: name, e-mail, addresses, phone, company, VAT id</source>
+        <translation>زانیاریی هەژمار: ناو، ئیمەیڵ، ناونیشانەکان، تەلەفۆن، کۆمپانیا، ژمارەی باج (VAT)</translation>
+    </message>
+    <message>
+        <source>Add a public key</source>
+        <translation>زیادکردنی کلیلێکی گشتی</translation>
+    </message>
+    <message>
+        <source>Add the key</source>
+        <translation>زیادکردنی کلیلەکە</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>هەموو</translation>
+    </message>
+    <message>
+        <source>An OpenPGP public key block, an SSH public key line (ssh-ed25519 or ssh-rsa) or an X.509 certificate (PEM). Never a private key.</source>
+        <translation>بلۆکێکی کلیلی گشتیی OpenPGP، هێڵێکی کلیلی گشتیی SSH (ssh-ed25519 یان ssh-rsa) یان بڕوانامەیەکی X.509 (PEM). هەرگیز کلیلێکی تایبەت نا.</translation>
+    </message>
+    <message>
+        <source>As rendered</source>
+        <translation>وەک پیشاندراو</translation>
+    </message>
+    <message>
+        <source>Attribute</source>
+        <translation>تایبەتمەندی</translation>
+    </message>
+    <message>
+        <source>Audit</source>
+        <translation>ئۆدیت</translation>
+    </message>
+    <message>
+        <source>Back up the secret store key</source>
+        <translation>یەدەگگرتنی کلیلی کۆگای نهێنی</translation>
+    </message>
+    <message>
+        <source>Check</source>
+        <translation>پشکنین</translation>
+    </message>
+    <message>
+        <source>Choose a driver and a kind of key.</source>
+        <translation>درایڤەرێک و جۆرێکی کلیل هەڵبژێرن.</translation>
+    </message>
+    <message>
+        <source>Choose the kind of key and paste its public part.</source>
+        <translation>جۆری کلیل هەڵبژێرن و بەشە گشتییەکەی بلکێنن.</translation>
+    </message>
+    <message>
+        <source>Class</source>
+        <translation>پۆل</translation>
+    </message>
+    <message>
+        <source>Class attributes, form submissions and values of extensions stored encrypted, readable only with the policy encryption/decrypt. The keys live in the secret store.</source>
+        <translation>تایبەتمەندییەکانی پۆل، فۆرمە نێردراوەکان و بەهاکانی پێوەکراوەکان بە کۆدکراوی پاشەکەوت کراون و تەنها بە سیاسەتی encryption/decrypt دەخوێندرێنەوە. کلیلەکان لە کۆگای نهێنیدان.</translation>
+    </message>
+    <message>
+        <source>Context</source>
+        <translation>چوارچێوە</translation>
+    </message>
+    <message>
+        <source>Create the tables</source>
+        <translation>دروستکردنی خشتەکان</translation>
+    </message>
+    <message>
+        <source>Default driver</source>
+        <translation>درایڤەری بنەڕەت</translation>
+    </message>
+    <message>
+        <source>Detail</source>
+        <translation>وردەکاری</translation>
+    </message>
+    <message>
+        <source>Does</source>
+        <translation>دەکات</translation>
+    </message>
+    <message>
+        <source>Driver</source>
+        <translation>درایڤەر</translation>
+    </message>
+    <message>
+        <source>Drivers</source>
+        <translation>درایڤەرەکان</translation>
+    </message>
+    <message>
+        <source>E-mail search</source>
+        <translation>گەڕانی ئیمەیڵ</translation>
+    </message>
+    <message>
+        <source>Encrypt the orders of this siteaccess</source>
+        <translation>داواکارییەکانی ئەم دەستگەیشتنی ماڵپەڕە کۆد بکە</translation>
+    </message>
+    <message>
+        <source>Encrypted class attributes</source>
+        <translation>تایبەتمەندییە کۆدکراوەکانی پۆل</translation>
+    </message>
+    <message>
+        <source>Encryption</source>
+        <translation>کۆدکردن</translation>
+    </message>
+    <message>
+        <source>Encryption audit</source>
+        <translation>ئۆدیتی کۆدکردن</translation>
+    </message>
+    <message>
+        <source>Enter your password to change the shop encryption.</source>
+        <translation>وشەی نهێنیی خۆتان بنووسن بۆ گۆڕینی کۆدکردنی فرۆشگا.</translation>
+    </message>
+    <message>
+        <source>Every check passed</source>
+        <translation>هەموو پشکنینەکان سەرکەوتوو بوون</translation>
+    </message>
+    <message>
+        <source>Exact match only (customer list and lookups keep working)</source>
+        <translation>تەنها هاوتایی تەواو (لیستی کڕیاران و گەڕانەکان هەر کار دەکەن)</translation>
+    </message>
+    <message>
+        <source>Extra data of the account handler</source>
+        <translation>زانیاریی زیادەی بەڕێوەبەری هەژمار</translation>
+    </message>
+    <message>
+        <source>Fields</source>
+        <translation>خانەکان</translation>
+    </message>
+    <message>
+        <source>Fingerprint</source>
+        <translation>شوێنپەنجە</translation>
+    </message>
+    <message>
+        <source>Id</source>
+        <translation>ناسنامە (ID)</translation>
+    </message>
+    <message>
+        <source>If I switch it off: yes, decrypt the stored orders of this siteaccess</source>
+        <translation>ئەگەر بیکوژێنمەوە: بەڵێ، کۆد لە داواکارییە پاشەکەوتکراوەکانی ئەم دەستگەیشتنی ماڵپەڕە لابە</translation>
+    </message>
+    <message>
+        <source>Key</source>
+        <translation>کلیل</translation>
+    </message>
+    <message>
+        <source>Key pair</source>
+        <translation>جووتە کلیل</translation>
+    </message>
+    <message>
+        <source>Keys</source>
+        <translation>کلیلەکان</translation>
+    </message>
+    <message>
+        <source>Keys made, settings changed, values re-encrypted, and a summary of the decryptions of each request. Never a value, a key or an envelope. The same lines are in %file.</source>
+        <translation>کلیلە دروستکراوەکان، ڕێکخستنە گۆڕدراوەکان، بەها دووبارە کۆدکراوەکان و پوختەیەکی کۆد لابردنەکانی هەر داواکارییەک. هەرگیز بەهایەک، کلیلێک یان زەرفێک نا. هەمان هێڵەکان لە %file دان.</translation>
+    </message>
+    <message>
+        <source>Kind</source>
+        <translation>جۆر</translation>
+    </message>
+    <message>
+        <source>Label</source>
+        <translation>نیشانە</translation>
+    </message>
+    <message>
+        <source>Made</source>
+        <translation>دروستکرا</translation>
+    </message>
+    <message>
+        <source>Make a key</source>
+        <translation>دروستکردنی کلیلێک</translation>
+    </message>
+    <message>
+        <source>Make the key</source>
+        <translation>دروستکردنی کلیلەکە</translation>
+    </message>
+    <message>
+        <source>My encryption keys</source>
+        <translation>کلیلەکانی کۆدکردنی من</translation>
+    </message>
+    <message>
+        <source>No class attribute is encrypted yet.</source>
+        <translation>هێشتا هیچ تایبەتمەندییەکی پۆل کۆد نەکراوە.</translation>
+    </message>
+    <message>
+        <source>No key yet. The site key is made on the first encryption.</source>
+        <translation>هێشتا کلیل نییە. کلیلی ماڵپەڕ لە یەکەم کۆدکردندا دروست دەکرێت.</translation>
+    </message>
+    <message>
+        <source>No record yet.</source>
+        <translation>هێشتا تۆمار نییە.</translation>
+    </message>
+    <message>
+        <source>Not a public key of that kind.</source>
+        <translation>کلیلێکی گشتیی لەو جۆرە نییە.</translation>
+    </message>
+    <message>
+        <source>Not kept</source>
+        <translation>هەڵنەگیراوە</translation>
+    </message>
+    <message>
+        <source>Noted: the secret store key is backed up.</source>
+        <translation>تۆمار کرا: یەدەگی کلیلی کۆگای نهێنی گیراوە.</translation>
+    </message>
+    <message>
+        <source>Operation</source>
+        <translation>کردار</translation>
+    </message>
+    <message>
+        <source>Option texts of basket and order items (e.g. an engraving)</source>
+        <translation>دەقی هەڵبژاردەی بڕگەکانی سەبەتە و داواکاری (بۆ نموونە هەڵکۆڵینێک)</translation>
+    </message>
+    <message>
+        <source>Order mails</source>
+        <translation>ئیمەیڵی داواکاری</translation>
+    </message>
+    <message>
+        <source>Order mails to receivers without a key</source>
+        <translation>ئیمەیڵی داواکاری بۆ وەرگرانی بێ کلیل</translation>
+    </message>
+    <message>
+        <source>Owner</source>
+        <translation>خاوەن</translation>
+    </message>
+    <message>
+        <source>PHP</source>
+        <translation>PHP</translation>
+    </message>
+    <message>
+        <source>Pages with decrypted values</source>
+        <translation>لاپەڕەکان بە بەهای کۆد لابراوەوە</translation>
+    </message>
+    <message>
+        <source>Public key</source>
+        <translation>کلیلی گشتی</translation>
+    </message>
+    <message>
+        <source>Remove personal data after (days, 0: keep)</source>
+        <translation>سڕینەوەی زانیاریی کەسی دوای (ڕۆژ، 0: هەڵگرتن)</translation>
+    </message>
+    <message>
+        <source>Result</source>
+        <translation>ئەنجام</translation>
+    </message>
+    <message>
+        <source>Retention</source>
+        <translation>ماوەی هەڵگرتن</translation>
+    </message>
+    <message>
+        <source>Retire</source>
+        <translation>لەکارخستن</translation>
+    </message>
+    <message>
+        <source>Revoke</source>
+        <translation>باتڵکردن</translation>
+    </message>
+    <message>
+        <source>Run the self-test</source>
+        <translation>کارپێکردنی تاقیکردنەوەی خۆیی</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>پاشەکەوتکردن</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>گەڕان</translation>
+    </message>
+    <message>
+        <source>Secret</source>
+        <translation>نهێنی</translation>
+    </message>
+    <message>
+        <source>Secret parts are in the secret store and never shown. A retired key still decrypts what it encrypted.</source>
+        <translation>بەشە نهێنییەکان لە کۆگای نهێنیدان و هەرگیز پیشان نادرێن. کلیلێکی لەکارخراو هێشتا کۆد لەوە لادەبات کە کۆدی کردووە.</translation>
+    </message>
+    <message>
+        <source>Secret store</source>
+        <translation>کۆگای نهێنی</translation>
+    </message>
+    <message>
+        <source>Secret: encrypts and decrypts (the site key). Key pair: anyone with the public part encrypts, only this site decrypts. Signing: signatures.</source>
+        <translation>نهێنی: کۆد دەکات و کۆد لادەبات (کلیلی ماڵپەڕ). جووتە کلیل: هەر کەسێک بەشە گشتییەکەی هەبێت کۆد دەکات، تەنها ئەم ماڵپەڕە کۆد لادەبات. واژۆکردن: واژۆکان.</translation>
+    </message>
+    <message>
+        <source>Self-test</source>
+        <translation>تاقیکردنەوەی خۆیی</translation>
+    </message>
+    <message>
+        <source>Setup</source>
+        <translation>دامەزراندن</translation>
+    </message>
+    <message>
+        <source>Shop encryption</source>
+        <translation>کۆدکردنی فرۆشگا</translation>
+    </message>
+    <message>
+        <source>Shop encryption of %siteaccess</source>
+        <translation>کۆدکردنی فرۆشگای %siteaccess</translation>
+    </message>
+    <message>
+        <source>Signing</source>
+        <translation>واژۆکردن</translation>
+    </message>
+    <message>
+        <source>Site key</source>
+        <translation>کلیلی ماڵپەڕ</translation>
+    </message>
+    <message>
+        <source>Siteaccess</source>
+        <translation>دەستگەیشتنی ماڵپەڕ</translation>
+    </message>
+    <message>
+        <source>Siteaccesses</source>
+        <translation>دەستگەیشتنەکانی ماڵپەڕ</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>دۆخ</translation>
+    </message>
+    <message>
+        <source>Switching off decrypts the stored orders of %siteaccess. Tick the confirmation to do it.</source>
+        <translation>کوژاندنەوە کۆد لە داواکارییە پاشەکەوتکراوەکانی %siteaccess لادەبات. بۆ ئەنجامدانی، پشتڕاستکردنەوەکە نیشان بکەن.</translation>
+    </message>
+    <message>
+        <source>Switching on encrypts the existing orders too, in the background when the job queue runs. Payment gateways and order mails get the order before it is stored.</source>
+        <translation>هەڵکردن داواکارییە هەبووەکانیش کۆد دەکات، لە پاشبنەمادا کاتێک ڕیزی کارەکان کار دەکات. دەروازەکانی پارەدان و ئیمەیڵی داواکاری، داواکارییەکە پێش پاشەکەوتکردنی وەردەگرن.</translation>
+    </message>
+    <message>
+        <source>Tables are missing</source>
+        <translation>خشتەکان نین</translation>
+    </message>
+    <message>
+        <source>That is a private key. Paste only the public key; keep the private key to yourself.</source>
+        <translation>ئەوە کلیلێکی تایبەتە. تەنها کلیلە گشتییەکە بلکێنن؛ کلیلە تایبەتەکە لای خۆتان بهێڵنەوە.</translation>
+    </message>
+    <message>
+        <source>The encryption system needs its tables and the secret store. ./console exp:upgrade --apply creates them, or:</source>
+        <translation>سیستەمی کۆدکردن پێویستی بە خشتەکانی و کۆگای نهێنی هەیە. ./console exp:upgrade --apply دروستیان دەکات، یان:</translation>
+    </message>
+    <message>
+        <source>The existing orders are rewritten in the background (Setup &gt; Job queue).</source>
+        <translation>داواکارییە هەبووەکان لە پاشبنەمادا دووبارە دەنووسرێنەوە (دامەزراندن &gt; ڕیزی کارەکان).</translation>
+    </message>
+    <message>
+        <source>The key %id is retired: it still decrypts what it encrypted, nothing new is encrypted with it.</source>
+        <translation>کلیلی %id لەکارخرا: هێشتا کۆد لەوە لادەبات کە کۆدی کردووە، هیچ شتێکی نوێ پێی کۆد ناکرێت.</translation>
+    </message>
+    <message>
+        <source>The key %id was added.</source>
+        <translation>کلیلی %id زیاد کرا.</translation>
+    </message>
+    <message>
+        <source>The key %id was made. Its secret part is in the secret store: back up the secret store key with the database.</source>
+        <translation>کلیلی %id دروست کرا. بەشە نهێنییەکەی لە کۆگای نهێنیدایە: یەدەگی کلیلی کۆگای نهێنی لەگەڵ بنکەدراوەکە بگرن.</translation>
+    </message>
+    <message>
+        <source>The key %id was revoked: nothing is encrypted to it any more.</source>
+        <translation>کلیلی %id باتڵ کرا: ئیتر هیچ شتێک بۆی کۆد ناکرێت.</translation>
+    </message>
+    <message>
+        <source>The key %key was made automatically. Every encrypted value depends on the secret store key (EXP_SECRET_KEY or var/secrets/exp_secret.key): keep a copy of it with every database backup, in a safe place of its own.</source>
+        <translation>کلیلی %key بە شێوەی خۆکار دروست کرا. هەموو بەهایەکی کۆدکراو پشت بە کلیلی کۆگای نهێنی دەبەستێت (EXP_SECRET_KEY یان var/secrets/exp_secret.key): کۆپییەکی لەگەڵ هەر یەدەگێکی بنکەدراوە، لە شوێنێکی پارێزراوی جیادا هەڵبگرن.</translation>
+    </message>
+    <message>
+        <source>The key could not be kept.</source>
+        <translation>نەتوانرا کلیلەکە هەڵبگیرێت.</translation>
+    </message>
+    <message>
+        <source>The key could not be made: %reason</source>
+        <translation>نەتوانرا کلیلەکە دروست بکرێت: %reason</translation>
+    </message>
+    <message>
+        <source>The key is backed up</source>
+        <translation>یەدەگی کلیلەکە گیراوە</translation>
+    </message>
+    <message>
+        <source>The personal data of the orders of a shop siteaccess stored encrypted under its own key. Off by default; one switch per siteaccess.</source>
+        <translation>زانیارییە کەسییەکانی داواکارییەکانی دەستگەیشتنێکی ماڵپەڕی فرۆشگا، بە کلیلی تایبەتی خۆی کۆدکراو پاشەکەوت دەکرێن. بە بنەڕەت کوژاوەتەوە؛ یەک سویچ بۆ هەر دەستگەیشتنێکی ماڵپەڕ.</translation>
+    </message>
+    <message>
+        <source>The settings could not be written: %reason</source>
+        <translation>نەتوانرا ڕێکخستنەکان بنووسرێن: %reason</translation>
+    </message>
+    <message>
+        <source>The shop encryption of %siteaccess was saved.</source>
+        <translation>کۆدکردنی فرۆشگای %siteaccess پاشەکەوت کرا.</translation>
+    </message>
+    <message>
+        <source>The siteaccess’s own key (made on first use)</source>
+        <translation>کلیلی تایبەتی دەستگەیشتنی ماڵپەڕ (لە یەکەم بەکارهێناندا دروست دەکرێت)</translation>
+    </message>
+    <message>
+        <source>The table exp_encryption_audit is missing: ./console exp:upgrade --apply.</source>
+        <translation>خشتەی exp_encryption_audit نییە: ./console exp:upgrade --apply.</translation>
+    </message>
+    <message>
+        <source>The tables were created.</source>
+        <translation>خشتەکان دروست کران.</translation>
+    </message>
+    <message>
+        <source>Tick the box beside the key to retire it.</source>
+        <translation>بۆ لەکارخستنی کلیلەکە، چوارگۆشەی تەنیشتی نیشان بکەن.</translation>
+    </message>
+    <message>
+        <source>Time</source>
+        <translation>کات</translation>
+    </message>
+    <message>
+        <source>Turned on with the Encrypt checkbox of the class edit. ./console exp:encryption:reencrypt --class-attribute=&lt;id&gt; --apply encrypts the values stored before.</source>
+        <translation>بە چوارگۆشەی «کۆدکردن» لە دەستکاریکردنی پۆلدا هەڵدەکرێت. ./console exp:encryption:reencrypt --class-attribute=&lt;id&gt; --apply ئەو بەهایانە کۆد دەکات کە پێشتر پاشەکەوت کراون.</translation>
+    </message>
+    <message>
+        <source>User</source>
+        <translation>بەکارهێنەر</translation>
+    </message>
+    <message>
+        <source>Uses</source>
+        <translation>بەکاردەهێنێت</translation>
+    </message>
+    <message>
+        <source>Values</source>
+        <translation>بەهاکان</translation>
+    </message>
+    <message>
+        <source>When</source>
+        <translation>کەی</translation>
+    </message>
+    <message>
+        <source>Yes, retire %id</source>
+        <translation>بەڵێ، %id لەکار بخە</translation>
+    </message>
+    <message>
+        <source>You have no key yet.</source>
+        <translation>هێشتا هیچ کلیلێکتان نییە.</translation>
+    </message>
+    <message>
+        <source>Your password (verify it’s you)</source>
+        <translation>وشەی نهێنیتان (پشتڕاستی بکەنەوە کە خۆتانن)</translation>
+    </message>
+    <message>
+        <source>Your public keys: mail and values for you are encrypted to them, and only you can read them with your private key.</source>
+        <translation>کلیلە گشتییەکانتان: ئیمەیڵ و بەهاکان بۆ ئێوە بەوان کۆد دەکرێن، و تەنها ئێوە دەتوانن بە کلیلە تایبەتەکەتان بیانخوێننەوە.</translation>
+    </message>
+    <message>
+        <source>active</source>
+        <translation>چالاک</translation>
+    </message>
+    <message>
+        <source>and the table exp_encryption_audit</source>
+        <translation>و خشتەی exp_encryption_audit</translation>
+    </message>
+    <message>
+        <source>as rendered</source>
+        <translation>وەک پیشاندراو</translation>
+    </message>
+    <message>
+        <source>available</source>
+        <translation>بەردەست</translation>
+    </message>
+    <message>
+        <source>cached like any page</source>
+        <translation>وەک هەر لاپەڕەیەک کاش دەکرێت</translation>
+    </message>
+    <message>
+        <source>encrypted or notice</source>
+        <translation>کۆدکراو یان ئاگاداری</translation>
+    </message>
+    <message>
+        <source>exact match only</source>
+        <translation>تەنها هاوتایی تەواو</translation>
+    </message>
+    <message>
+        <source>fail</source>
+        <translation>سەرنەکەوتوو</translation>
+    </message>
+    <message>
+        <source>kept</source>
+        <translation>هەڵگیراو</translation>
+    </message>
+    <message>
+        <source>kept by no cache</source>
+        <translation>هیچ کاشێک هەڵی ناگرێت</translation>
+    </message>
+    <message>
+        <source>kept by the browser only</source>
+        <translation>تەنها وێبگەڕ هەڵیدەگرێت</translation>
+    </message>
+    <message>
+        <source>key file</source>
+        <translation>فایلی کلیل</translation>
+    </message>
+    <message>
+        <source>made on the first encryption</source>
+        <translation>لە یەکەم کۆدکردندا دروست دەکرێت</translation>
+    </message>
+    <message>
+        <source>missing</source>
+        <translation>نییە</translation>
+    </message>
+    <message>
+        <source>not available</source>
+        <translation>بەردەست نییە</translation>
+    </message>
+    <message>
+        <source>not indexed</source>
+        <translation>ئیندێکس نەکراو</translation>
+    </message>
+    <message>
+        <source>off</source>
+        <translation>کوژاوە</translation>
+    </message>
+    <message>
+        <source>off: nothing new is encrypted</source>
+        <translation>کوژاوە: هیچ شتێکی نوێ کۆد ناکرێت</translation>
+    </message>
+    <message>
+        <source>on</source>
+        <translation>هەڵکراو</translation>
+    </message>
+    <message>
+        <source>pass</source>
+        <translation>سەرکەوتوو</translation>
+    </message>
+    <message>
+        <source>plain text</source>
+        <translation>دەقی ئاسایی</translation>
+    </message>
+    <message>
+        <source>ready</source>
+        <translation>ئامادە</translation>
+    </message>
+    <message>
+        <source>retired</source>
+        <translation>لەکارخراو</translation>
+    </message>
+    <message>
+        <source>revoked</source>
+        <translation>باتڵکراو</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/encryption</name>
+    <message>
+        <source>This value is encrypted. Sign in to read it: %url</source>
+        <translation>ئەم بەهایە کۆد کراوە. بۆ خوێندنەوەی بچنە ژوورەوە: %url</translation>
+    </message>
+    <message>
+        <source>Your order %number was received. Its details are kept encrypted; read them after signing in: %url</source>
+        <translation>داواکارییەکەتان %number وەرگیرا. وردەکارییەکانی بە کۆدکراوی هەڵدەگیرێن؛ دوای چوونەژوورەوە بیانخوێننەوە: %url</translation>
     </message>
 </context>
 </TS>

@@ -676,6 +676,34 @@
         <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
         <translation>Mi ara tsiteḍ ɣef IH, iurtiten-a ad ffɣen seg usmil. Imsaɣen n API n ugbur d GraphQL ad ten-ḥerzen am yiurtiten iqburen ara d-yeɣren null alamma d lqem i d-iteddun, syin ad ruḥen:</translation>
     </message>
+    <message>
+        <source>Encrypt</source>
+        <translation>Wgelhen</translation>
+    </message>
+    <message>
+        <source>Exact match only</source>
+        <translation>Amṣada umneɣ kan</translation>
+    </message>
+    <message>
+        <source>Not indexed</source>
+        <translation>Ur yettwasmiter ara</translation>
+    </message>
+    <message>
+        <source>Plain text (the index is not encrypted)</source>
+        <translation>Aḍris aččuran (amatar ur yettwawgelhen ara)</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Anadi</translation>
+    </message>
+    <message>
+        <source>Store the values of this attribute encrypted. Only users with the policy encryption/decrypt see them; search, sorting and object names do not use them.</source>
+        <translation>Kles azalen n wayla-a s uwgelhen. Ala iseqdacen yesɛan tasertit encryption/decrypt i ten-yettwalin; anadi, asmizzwer d yismawen n yiɣawsen ur ten-sseqdacen ara.</translation>
+    </message>
+    <message>
+        <source>What the search index gets of an encrypted value.</source>
+        <translation>Ayen i d-yettawi umatar n unadi seg wazal yettwawgelhen.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>
@@ -15536,6 +15564,14 @@ Azen: ikemmusen ur ttwakksen ara asebded-nsen.</translation>
     <message>
         <source>What the installation reports to install.exponential.earth, the last report, and the switch.</source>
         <translation>Ayen i yettazen usebded ɣer install.exponential.earth, aneqqis aneggaru d tqeffalt n usermed d usensi.</translation>
+    </message>
+    <message>
+        <source>Encrypted attributes and form submissions, the keys, the drivers, the self-test and the audit.</source>
+        <translation>Ilaylaten d tuzzunin n tferkiwin yettwawgelhen, tisura, isuddasen, asekyed iman-is d usenqed.</translation>
+    </message>
+    <message>
+        <source>Encryption</source>
+        <translation>Awgelhen</translation>
     </message>
 </context>
 <context>
@@ -87949,6 +87985,580 @@ Yessefk ad tbeddleḍ asmil n tkerrist s useqdec n tawuri n ubeddel.</translatio
     <message>
         <source>The setting could not be written to %file.</source>
         <translation>Aɣewwar ur yezmir ara ad yettwaru deg %file.</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/encryption</name>
+    <message>
+        <source>%count checks failed</source>
+        <translation>%count n yisenqaden ur yeddukklen ara</translation>
+    </message>
+    <message>
+        <source>%count orders wait: ./console exp:encryption:shop:reencrypt --shop=%siteaccess --apply</source>
+        <translation>%count n tladniwin ttrajunt: ./console exp:encryption:shop:reencrypt --shop=%siteaccess --apply</translation>
+    </message>
+    <message>
+        <source>%count orders were rewritten.</source>
+        <translation>%count n tladniwin ttwaarunt tikkelt-nniḍen.</translation>
+    </message>
+    <message>
+        <source>%count records</source>
+        <translation>%count n yikalasen</translation>
+    </message>
+    <message>
+        <source>%days days</source>
+        <translation>%days n wussan</translation>
+    </message>
+    <message>
+        <source>A notice with a link</source>
+        <translation>Alɣu s useɣwen</translation>
+    </message>
+    <message>
+        <source>Account data: name, e-mail, addresses, phone, company, VAT id</source>
+        <translation>Isefka n umiḍan: isem, imayl, tansiwin, tilifun, takebbanit, uṭṭun n TVA</translation>
+    </message>
+    <message>
+        <source>Add a public key</source>
+        <translation>Rnu tasarut tazayezt</translation>
+    </message>
+    <message>
+        <source>Add the key</source>
+        <translation>Rnu tasarut</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Akk</translation>
+    </message>
+    <message>
+        <source>An OpenPGP public key block, an SSH public key line (ssh-ed25519 or ssh-rsa) or an X.509 certificate (PEM). Never a private key.</source>
+        <translation>Iḥder n tsarut tazayezt OpenPGP, izirig n tsarut tazayezt SSH (ssh-ed25519 neɣ ssh-rsa) neɣ aselkin X.509 (PEM). Werǧin tasarut tusligt.</translation>
+    </message>
+    <message>
+        <source>As rendered</source>
+        <translation>Akken d-yettwasken</translation>
+    </message>
+    <message>
+        <source>Attribute</source>
+        <translation>Ayla</translation>
+    </message>
+    <message>
+        <source>Audit</source>
+        <translation>Asenqed</translation>
+    </message>
+    <message>
+        <source>Back up the secret store key</source>
+        <translation>Ḥrez tasarut n uḥraz uffir</translation>
+    </message>
+    <message>
+        <source>Check</source>
+        <translation>Asenqed</translation>
+    </message>
+    <message>
+        <source>Choose a driver and a kind of key.</source>
+        <translation>Fren asuddas d wanaw n tsarut.</translation>
+    </message>
+    <message>
+        <source>Choose the kind of key and paste its public part.</source>
+        <translation>Fren anaw n tsarut syen senteḍ aḥric-is azayez.</translation>
+    </message>
+    <message>
+        <source>Class</source>
+        <translation>Asmil</translation>
+    </message>
+    <message>
+        <source>Class attributes, form submissions and values of extensions stored encrypted, readable only with the policy encryption/decrypt. The keys live in the secret store.</source>
+        <translation>Ilaylaten n yismilen, tuzzunin n tferkiwin d wazalen n yisiɣzaf ttwakelsen s uwgelhen, ttwaɣran kan s tsertit encryption/decrypt. Tisura llant deg uḥraz uffir.</translation>
+    </message>
+    <message>
+        <source>Context</source>
+        <translation>Asatal</translation>
+    </message>
+    <message>
+        <source>Create the tables</source>
+        <translation>Snulfu-d tifelwin</translation>
+    </message>
+    <message>
+        <source>Default driver</source>
+        <translation>Asuddas amezwer</translation>
+    </message>
+    <message>
+        <source>Detail</source>
+        <translation>Talqayt</translation>
+    </message>
+    <message>
+        <source>Does</source>
+        <translation>Ayen yettxedmen</translation>
+    </message>
+    <message>
+        <source>Driver</source>
+        <translation>Asuddas</translation>
+    </message>
+    <message>
+        <source>Drivers</source>
+        <translation>Isuddasen</translation>
+    </message>
+    <message>
+        <source>E-mail search</source>
+        <translation>Anadi s imayl</translation>
+    </message>
+    <message>
+        <source>Encrypt the orders of this siteaccess</source>
+        <translation>Wgelhen tiladniwin n unekcum-a ɣer usmel</translation>
+    </message>
+    <message>
+        <source>Encrypted class attributes</source>
+        <translation>Ilaylaten n yismilen yettwawgelhen</translation>
+    </message>
+    <message>
+        <source>Encryption</source>
+        <translation>Awgelhen</translation>
+    </message>
+    <message>
+        <source>Encryption audit</source>
+        <translation>Asenqed n uwgelhen</translation>
+    </message>
+    <message>
+        <source>Enter your password to change the shop encryption.</source>
+        <translation>Sekcem awal-ik uffir akken ad tbeddleḍ awgelhen n tḥanut.</translation>
+    </message>
+    <message>
+        <source>Every check passed</source>
+        <translation>Akk isenqaden ddan</translation>
+    </message>
+    <message>
+        <source>Exact match only (customer list and lookups keep working)</source>
+        <translation>Amṣada umneɣ kan (tabdart n yimsaɣen d unadi ttkemmilen ttedun)</translation>
+    </message>
+    <message>
+        <source>Extra data of the account handler</source>
+        <translation>Isefka-nniḍen n umsefrak n umiḍan</translation>
+    </message>
+    <message>
+        <source>Fields</source>
+        <translation>Urtiten</translation>
+    </message>
+    <message>
+        <source>Fingerprint</source>
+        <translation>Aḍar n uḍaḍ</translation>
+    </message>
+    <message>
+        <source>Id</source>
+        <translation>ID</translation>
+    </message>
+    <message>
+        <source>If I switch it off: yes, decrypt the stored orders of this siteaccess</source>
+        <translation>Ma sseneɣ-t: ih, kkes awgelhen i tladniwin yettwakelsen n unekcum-a ɣer usmel</translation>
+    </message>
+    <message>
+        <source>Key</source>
+        <translation>Tasarut</translation>
+    </message>
+    <message>
+        <source>Key pair</source>
+        <translation>Tayuga n tsura</translation>
+    </message>
+    <message>
+        <source>Keys</source>
+        <translation>Tisura</translation>
+    </message>
+    <message>
+        <source>Keys made, settings changed, values re-encrypted, and a summary of the decryptions of each request. Never a value, a key or an envelope. The same lines are in %file.</source>
+        <translation>Tisura yettwaxedmen, iɣewwaren yettwabeddlen, azalen yettwawgelhen tikkelt-nniḍen d ugzul n tukksiwin n uwgelhen n yal asuter. Werǧin azal, tasarut neɣ tabwalit. Izirigen-a ttilin deg %file.</translation>
+    </message>
+    <message>
+        <source>Kind</source>
+        <translation>Anaw</translation>
+    </message>
+    <message>
+        <source>Label</source>
+        <translation>Tabzimt</translation>
+    </message>
+    <message>
+        <source>Made</source>
+        <translation>Yettwaxdem</translation>
+    </message>
+    <message>
+        <source>Make a key</source>
+        <translation>Xdem tasarut</translation>
+    </message>
+    <message>
+        <source>Make the key</source>
+        <translation>Xdem tasarut-a</translation>
+    </message>
+    <message>
+        <source>My encryption keys</source>
+        <translation>Tisura-inu n uwgelhen</translation>
+    </message>
+    <message>
+        <source>No class attribute is encrypted yet.</source>
+        <translation>Ulac ayla n usmil yettwawgelhen ar tura.</translation>
+    </message>
+    <message>
+        <source>No key yet. The site key is made on the first encryption.</source>
+        <translation>Ulac tasarut ar tura. Tasarut n usmel tettwaxdam deg uwgelhen amezwaru.</translation>
+    </message>
+    <message>
+        <source>No record yet.</source>
+        <translation>Ulac akalas ar tura.</translation>
+    </message>
+    <message>
+        <source>Not a public key of that kind.</source>
+        <translation>Mačči d tasarut tazayezt n wanaw-nni.</translation>
+    </message>
+    <message>
+        <source>Not kept</source>
+        <translation>Ur yettwaḥrez ara</translation>
+    </message>
+    <message>
+        <source>Noted: the secret store key is backed up.</source>
+        <translation>Yettwaru: tasarut n uḥraz uffir tettwaḥrez.</translation>
+    </message>
+    <message>
+        <source>Operation</source>
+        <translation>Tamahilt</translation>
+    </message>
+    <message>
+        <source>Option texts of basket and order items (e.g. an engraving)</source>
+        <translation>Iḍrisen n textiṛiyin n yiferdisen n tqecwalt d tladniwin (amedya aḍris yettwagzen)</translation>
+    </message>
+    <message>
+        <source>Order mails</source>
+        <translation>Imaylen n tladniwin</translation>
+    </message>
+    <message>
+        <source>Order mails to receivers without a key</source>
+        <translation>Imaylen n tladniwin i yimeṭṭafen ur nesɛi tasarut</translation>
+    </message>
+    <message>
+        <source>Owner</source>
+        <translation>Bab</translation>
+    </message>
+    <message>
+        <source>PHP</source>
+        <translation>PHP</translation>
+    </message>
+    <message>
+        <source>Pages with decrypted values</source>
+        <translation>Isebtar s wazalen ur nettwawgelhen ara</translation>
+    </message>
+    <message>
+        <source>Public key</source>
+        <translation>Tasarut tazayezt</translation>
+    </message>
+    <message>
+        <source>Remove personal data after (days, 0: keep)</source>
+        <translation>Kkes isefka udmawanen deffir (ussan, 0: ḥrez)</translation>
+    </message>
+    <message>
+        <source>Result</source>
+        <translation>Agmuḍ</translation>
+    </message>
+    <message>
+        <source>Retention</source>
+        <translation>Aḥraz</translation>
+    </message>
+    <message>
+        <source>Retire</source>
+        <translation>Sbedd</translation>
+    </message>
+    <message>
+        <source>Revoke</source>
+        <translation>Ḥbes</translation>
+    </message>
+    <message>
+        <source>Run the self-test</source>
+        <translation>Sekker asekyed iman-is</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Sekles</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Anadi</translation>
+    </message>
+    <message>
+        <source>Secret</source>
+        <translation>Uffir</translation>
+    </message>
+    <message>
+        <source>Secret parts are in the secret store and never shown. A retired key still decrypts what it encrypted.</source>
+        <translation>Iḥricen uffiren llan deg uḥraz uffir u werǧin ttwaseknen. Tasarut yettwasbedden mazal tekkes awgelhen i wayen i tewgelhen.</translation>
+    </message>
+    <message>
+        <source>Secret store</source>
+        <translation>Aḥraz uffir</translation>
+    </message>
+    <message>
+        <source>Secret: encrypts and decrypts (the site key). Key pair: anyone with the public part encrypts, only this site decrypts. Signing: signatures.</source>
+        <translation>Uffir: yettwgelhin u yekkes awgelhen (tasarut n usmel). Tayuga n tsura: yal win yesɛan aḥric azayez yettwgelhin, ala asmel-a i yekkesen awgelhen. Azmul: izmulen.</translation>
+    </message>
+    <message>
+        <source>Self-test</source>
+        <translation>Asekyed iman-is</translation>
+    </message>
+    <message>
+        <source>Setup</source>
+        <translation>Asbadu</translation>
+    </message>
+    <message>
+        <source>Shop encryption</source>
+        <translation>Awgelhen n tḥanut</translation>
+    </message>
+    <message>
+        <source>Shop encryption of %siteaccess</source>
+        <translation>Awgelhen n tḥanut n %siteaccess</translation>
+    </message>
+    <message>
+        <source>Signing</source>
+        <translation>Azmul</translation>
+    </message>
+    <message>
+        <source>Site key</source>
+        <translation>Tasarut n usmel</translation>
+    </message>
+    <message>
+        <source>Siteaccess</source>
+        <translation>Anekcum ɣer usmel</translation>
+    </message>
+    <message>
+        <source>Siteaccesses</source>
+        <translation>Inekcumen ɣer usmel</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Addad</translation>
+    </message>
+    <message>
+        <source>Switching off decrypts the stored orders of %siteaccess. Tick the confirmation to do it.</source>
+        <translation>Asensi ad yekkes awgelhen i tladniwin yettwakelsen n %siteaccess. Ṛcem asentem akken ad t-tgeḍ.</translation>
+    </message>
+    <message>
+        <source>Switching on encrypts the existing orders too, in the background when the job queue runs. Payment gateways and order mails get the order before it is stored.</source>
+        <translation>Asermed ad iwgelhen daɣen tiladniwin yellan, deg ugilal mi ara teddu tfilit n yimahilen. Tiwwura n lexlaṣ d yimaylen n tladniwin ad d-awin taladna uqbel ad tettwakles.</translation>
+    </message>
+    <message>
+        <source>Tables are missing</source>
+        <translation>Ulac tifelwin</translation>
+    </message>
+    <message>
+        <source>That is a private key. Paste only the public key; keep the private key to yourself.</source>
+        <translation>Ta d tasarut tusligt. Senteḍ kan tasarut tazayezt; ḥrez tasarut tusligt i yiman-ik.</translation>
+    </message>
+    <message>
+        <source>The encryption system needs its tables and the secret store. ./console exp:upgrade --apply creates them, or:</source>
+        <translation>Anagraw n uwgelhen yesra tifelwin-is d uḥraz uffir. ./console exp:upgrade --apply ad ten-yesnulfu, neɣ:</translation>
+    </message>
+    <message>
+        <source>The existing orders are rewritten in the background (Setup &gt; Job queue).</source>
+        <translation>Tiladniwin yellan ttwarunt tikkelt-nniḍen deg ugilal (Asbadu &gt; Tafilit n yimahilen).</translation>
+    </message>
+    <message>
+        <source>The key %id is retired: it still decrypts what it encrypted, nothing new is encrypted with it.</source>
+        <translation>Tasarut %id tettwasbedd: mazal tekkes awgelhen i wayen i tewgelhen, ulac ayen amaynut ara yettwawgelhen yis-s.</translation>
+    </message>
+    <message>
+        <source>The key %id was added.</source>
+        <translation>Tasarut %id tettwarna.</translation>
+    </message>
+    <message>
+        <source>The key %id was made. Its secret part is in the secret store: back up the secret store key with the database.</source>
+        <translation>Tasarut %id tettwaxdem. Aḥric-is uffir yella deg uḥraz uffir: ḥrez tasarut n uḥraz uffir akked taffa n yisefka.</translation>
+    </message>
+    <message>
+        <source>The key %id was revoked: nothing is encrypted to it any more.</source>
+        <translation>Tasarut %id tettwaḥbes: ulac ayen ara yettwawgelhen fell-as.</translation>
+    </message>
+    <message>
+        <source>The key %key was made automatically. Every encrypted value depends on the secret store key (EXP_SECRET_KEY or var/secrets/exp_secret.key): keep a copy of it with every database backup, in a safe place of its own.</source>
+        <translation>Tasarut %key tettwaxdem s wudem awurman. Yal azal yettwawgelhen yeqqen ɣer tsarut n uḥraz uffir (EXP_SECRET_KEY neɣ var/secrets/exp_secret.key): ḥrez anɣel-is akked yal aḥraz n taffa n yisefka, deg wadeg aɣelsan i yiman-is.</translation>
+    </message>
+    <message>
+        <source>The key could not be kept.</source>
+        <translation>Tasarut ur tezmir ara ad tettwaḥrez.</translation>
+    </message>
+    <message>
+        <source>The key could not be made: %reason</source>
+        <translation>Tasarut ur tezmir ara ad tettwaxdem: %reason</translation>
+    </message>
+    <message>
+        <source>The key is backed up</source>
+        <translation>Tasarut tettwaḥrez</translation>
+    </message>
+    <message>
+        <source>The personal data of the orders of a shop siteaccess stored encrypted under its own key. Off by default; one switch per siteaccess.</source>
+        <translation>Isefka udmawanen n tladniwin n unekcum ɣer usmel n tḥanut ttwakelsen s uwgelhen s tsarut-is. Yensa s wudem amezwer; yiwen n usenfal i yal anekcum ɣer usmel.</translation>
+    </message>
+    <message>
+        <source>The settings could not be written: %reason</source>
+        <translation>Iɣewwaren ur zmiren ara ad ttwarun: %reason</translation>
+    </message>
+    <message>
+        <source>The shop encryption of %siteaccess was saved.</source>
+        <translation>Awgelhen n tḥanut n %siteaccess yettwakles.</translation>
+    </message>
+    <message>
+        <source>The siteaccess’s own key (made on first use)</source>
+        <translation>Tasarut n unekcum ɣer usmel (tettwaxdam deg useqdec amezwaru)</translation>
+    </message>
+    <message>
+        <source>The table exp_encryption_audit is missing: ./console exp:upgrade --apply.</source>
+        <translation>Tafelwit exp_encryption_audit ulac-itt: ./console exp:upgrade --apply.</translation>
+    </message>
+    <message>
+        <source>The tables were created.</source>
+        <translation>Tifelwin ttwasnulfunt.</translation>
+    </message>
+    <message>
+        <source>Tick the box beside the key to retire it.</source>
+        <translation>Ṛcem tanaka ɣer yidis n tsarut akken ad tt-tesbeddeḍ.</translation>
+    </message>
+    <message>
+        <source>Time</source>
+        <translation>Akud</translation>
+    </message>
+    <message>
+        <source>Turned on with the Encrypt checkbox of the class edit. ./console exp:encryption:reencrypt --class-attribute=&lt;id&gt; --apply encrypts the values stored before.</source>
+        <translation>Yettwasermad s tnaka Wgelhen deg usiẓreg n usmil. ./console exp:encryption:reencrypt --class-attribute=&lt;id&gt; --apply yettwgelhin azalen yettwakelsen send.</translation>
+    </message>
+    <message>
+        <source>User</source>
+        <translation>Aseqdac</translation>
+    </message>
+    <message>
+        <source>Uses</source>
+        <translation>Yesseqdac</translation>
+    </message>
+    <message>
+        <source>Values</source>
+        <translation>Azalen</translation>
+    </message>
+    <message>
+        <source>When</source>
+        <translation>Melmi</translation>
+    </message>
+    <message>
+        <source>Yes, retire %id</source>
+        <translation>Ih, sbedd %id</translation>
+    </message>
+    <message>
+        <source>You have no key yet.</source>
+        <translation>Ur tesɛiḍ ara tasarut ar tura.</translation>
+    </message>
+    <message>
+        <source>Your password (verify it’s you)</source>
+        <translation>Awal-ik uffir (sentem d kečč)</translation>
+    </message>
+    <message>
+        <source>Your public keys: mail and values for you are encrypted to them, and only you can read them with your private key.</source>
+        <translation>Tisura-ik tizuyaz: imaylen d wazalen i k-yettusenfaren ttwawgelhen s yis-sent, u d kečč kan i yezmren ad ten-teɣreḍ s tsarut-ik tusligt.</translation>
+    </message>
+    <message>
+        <source>active</source>
+        <translation>urmid</translation>
+    </message>
+    <message>
+        <source>and the table exp_encryption_audit</source>
+        <translation>d tfelwit exp_encryption_audit</translation>
+    </message>
+    <message>
+        <source>as rendered</source>
+        <translation>akken d-yettwasken</translation>
+    </message>
+    <message>
+        <source>available</source>
+        <translation>yella</translation>
+    </message>
+    <message>
+        <source>cached like any page</source>
+        <translation>yettwaḥrez deg tzarkatut am yal asebter</translation>
+    </message>
+    <message>
+        <source>encrypted or notice</source>
+        <translation>yettwawgelhen neɣ alɣu</translation>
+    </message>
+    <message>
+        <source>exact match only</source>
+        <translation>amṣada umneɣ kan</translation>
+    </message>
+    <message>
+        <source>fail</source>
+        <translation>ur yeddi ara</translation>
+    </message>
+    <message>
+        <source>kept</source>
+        <translation>yettwaḥrez</translation>
+    </message>
+    <message>
+        <source>kept by no cache</source>
+        <translation>ulac tazarkatut i t-yeṭṭfen</translation>
+    </message>
+    <message>
+        <source>kept by the browser only</source>
+        <translation>yettwaḥrez kan sɣur iminig</translation>
+    </message>
+    <message>
+        <source>key file</source>
+        <translation>afaylu n tsarut</translation>
+    </message>
+    <message>
+        <source>made on the first encryption</source>
+        <translation>tettwaxdam deg uwgelhen amezwaru</translation>
+    </message>
+    <message>
+        <source>missing</source>
+        <translation>ulac-it</translation>
+    </message>
+    <message>
+        <source>not available</source>
+        <translation>ulac-it</translation>
+    </message>
+    <message>
+        <source>not indexed</source>
+        <translation>ur yettwasmiter ara</translation>
+    </message>
+    <message>
+        <source>off</source>
+        <translation>yensa</translation>
+    </message>
+    <message>
+        <source>off: nothing new is encrypted</source>
+        <translation>yensa: ulac ayen amaynut ara yettwawgelhen</translation>
+    </message>
+    <message>
+        <source>on</source>
+        <translation>yermed</translation>
+    </message>
+    <message>
+        <source>pass</source>
+        <translation>yedda</translation>
+    </message>
+    <message>
+        <source>plain text</source>
+        <translation>aḍris aččuran</translation>
+    </message>
+    <message>
+        <source>ready</source>
+        <translation>yewjed</translation>
+    </message>
+    <message>
+        <source>retired</source>
+        <translation>yettwasbedd</translation>
+    </message>
+    <message>
+        <source>revoked</source>
+        <translation>yettwaḥbes</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/encryption</name>
+    <message>
+        <source>This value is encrypted. Sign in to read it: %url</source>
+        <translation>Azal-a yettwawgelhen. Qqen akken ad t-teɣreḍ: %url</translation>
+    </message>
+    <message>
+        <source>Your order %number was received. Its details are kept encrypted; read them after signing in: %url</source>
+        <translation>Taladna-ik %number tewweḍ-d. Talqayt-is tettwaḥrez s uwgelhen; ɣer-itt mi ara teqqneḍ: %url</translation>
     </message>
 </context>
 </TS>

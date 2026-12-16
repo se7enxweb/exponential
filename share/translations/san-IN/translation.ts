@@ -676,6 +676,34 @@
         <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
         <translation>यदा भवान् सम्मतम् नुदति, तदा एतानि क्षेत्राणि वर्गात् निर्गच्छन्ति। विषय-API तथा GraphQL इत्येतयोः ग्राहकाः तानि आगामिप्रकाशनपर्यन्तं null पठन्ति अप्रचलितक्षेत्राणि इव धारयन्ति, ततः परं तानि लुप्यन्ते:</translation>
     </message>
+    <message>
+        <source>Encrypt</source>
+        <translation>कूटलेखनम्</translation>
+    </message>
+    <message>
+        <source>Exact match only</source>
+        <translation>यथातथमेलनमेव</translation>
+    </message>
+    <message>
+        <source>Not indexed</source>
+        <translation>अनुक्रमणिकायाम् अस्थापितम्</translation>
+    </message>
+    <message>
+        <source>Plain text (the index is not encrypted)</source>
+        <translation>सरलपाठः (अनुक्रमणिका कूटलिखिता नास्ति)</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>अन्वेषणम्</translation>
+    </message>
+    <message>
+        <source>Store the values of this attribute encrypted. Only users with the policy encryption/decrypt see them; search, sorting and object names do not use them.</source>
+        <translation>अस्य गुणधर्मस्य मूल्यानि कूटलिखितानि संरक्षतु। encryption/decrypt नीतियुक्ताः उपयोक्तारः एव तानि पश्यन्ति; अन्वेषणं, क्रमव्यवस्था, वस्तुनामानि च तानि न उपयुञ्जते।</translation>
+    </message>
+    <message>
+        <source>What the search index gets of an encrypted value.</source>
+        <translation>कूटलिखितस्य मूल्यस्य किम् अन्वेषणानुक्रमणिका प्राप्नोति।</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>
@@ -15536,6 +15564,14 @@ Note: The packages will not be uninstalled.</source>
     <message>
         <source>What the installation reports to install.exponential.earth, the last report, and the switch.</source>
         <translation>स्थापना install.exponential.earth प्रति यत् निवेदयति, अन्तिमं प्रतिवेदनं, परिवर्तकः च।</translation>
+    </message>
+    <message>
+        <source>Encrypted attributes and form submissions, the keys, the drivers, the self-test and the audit.</source>
+        <translation>कूटलिखिताः गुणधर्माः प्रपत्रप्रेषणानि च, कुञ्जयः, चालकाः, स्वपरीक्षा, लेखापरीक्षा च।</translation>
+    </message>
+    <message>
+        <source>Encryption</source>
+        <translation>कूटलेखनम्</translation>
     </message>
 </context>
 <context>
@@ -87949,6 +87985,580 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>The setting could not be written to %file.</source>
         <translation>विन्यासः %file मध्ये लेखितुं न शक्तः।</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/encryption</name>
+    <message>
+        <source>%count checks failed</source>
+        <translation>%count परीक्षाः विफलाः</translation>
+    </message>
+    <message>
+        <source>%count orders wait: ./console exp:encryption:shop:reencrypt --shop=%siteaccess --apply</source>
+        <translation>%count आदेशाः प्रतीक्षन्ते: ./console exp:encryption:shop:reencrypt --shop=%siteaccess --apply</translation>
+    </message>
+    <message>
+        <source>%count orders were rewritten.</source>
+        <translation>%count आदेशाः पुनर्लिखिताः।</translation>
+    </message>
+    <message>
+        <source>%count records</source>
+        <translation>%count अभिलेखाः</translation>
+    </message>
+    <message>
+        <source>%days days</source>
+        <translation>%days दिनानि</translation>
+    </message>
+    <message>
+        <source>A notice with a link</source>
+        <translation>सम्पर्कसहिता सूचना</translation>
+    </message>
+    <message>
+        <source>Account data: name, e-mail, addresses, phone, company, VAT id</source>
+        <translation>खातादत्तांशः: नाम, ई-पत्रम्, सङ्केताः, दूरभाषः, संस्था, VAT-सङ्ख्या</translation>
+    </message>
+    <message>
+        <source>Add a public key</source>
+        <translation>सार्वजनिककुञ्जीं योजयतु</translation>
+    </message>
+    <message>
+        <source>Add the key</source>
+        <translation>कुञ्जीं योजयतु</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>सर्वम्</translation>
+    </message>
+    <message>
+        <source>An OpenPGP public key block, an SSH public key line (ssh-ed25519 or ssh-rsa) or an X.509 certificate (PEM). Never a private key.</source>
+        <translation>OpenPGP सार्वजनिककुञ्जीखण्डः, SSH सार्वजनिककुञ्जीपङ्क्तिः (ssh-ed25519 अथवा ssh-rsa) अथवा X.509 प्रमाणपत्रम् (PEM)। कदापि निजकुञ्जी न।</translation>
+    </message>
+    <message>
+        <source>As rendered</source>
+        <translation>यथाप्रदर्शितम्</translation>
+    </message>
+    <message>
+        <source>Attribute</source>
+        <translation>गुणधर्मः</translation>
+    </message>
+    <message>
+        <source>Audit</source>
+        <translation>लेखापरीक्षा</translation>
+    </message>
+    <message>
+        <source>Back up the secret store key</source>
+        <translation>गुप्तभाण्डारकुञ्ज्याः प्रतिलिपिं रक्षतु</translation>
+    </message>
+    <message>
+        <source>Check</source>
+        <translation>परीक्षा</translation>
+    </message>
+    <message>
+        <source>Choose a driver and a kind of key.</source>
+        <translation>चालकं कुञ्जीप्रकारं च चिनोतु।</translation>
+    </message>
+    <message>
+        <source>Choose the kind of key and paste its public part.</source>
+        <translation>कुञ्जीप्रकारं चित्वा तस्याः सार्वजनिकभागं निवेशयतु।</translation>
+    </message>
+    <message>
+        <source>Class</source>
+        <translation>वर्गः</translation>
+    </message>
+    <message>
+        <source>Class attributes, form submissions and values of extensions stored encrypted, readable only with the policy encryption/decrypt. The keys live in the secret store.</source>
+        <translation>वर्गगुणधर्माः, प्रपत्रप्रेषणानि, विस्तारकाणां मूल्यानि च कूटलिखितानि संरक्ष्यन्ते, encryption/decrypt नीत्या एव पठनीयानि। कुञ्जयः गुप्तभाण्डारे वसन्ति।</translation>
+    </message>
+    <message>
+        <source>Context</source>
+        <translation>सन्दर्भः</translation>
+    </message>
+    <message>
+        <source>Create the tables</source>
+        <translation>सारणीः रचयतु</translation>
+    </message>
+    <message>
+        <source>Default driver</source>
+        <translation>पूर्वनिर्धारितचालकः</translation>
+    </message>
+    <message>
+        <source>Detail</source>
+        <translation>विवरणम्</translation>
+    </message>
+    <message>
+        <source>Does</source>
+        <translation>करोति</translation>
+    </message>
+    <message>
+        <source>Driver</source>
+        <translation>चालकः</translation>
+    </message>
+    <message>
+        <source>Drivers</source>
+        <translation>चालकाः</translation>
+    </message>
+    <message>
+        <source>E-mail search</source>
+        <translation>ई-पत्रान्वेषणम्</translation>
+    </message>
+    <message>
+        <source>Encrypt the orders of this siteaccess</source>
+        <translation>अस्य जालस्थलप्रवेशस्य आदेशान् कूटलिखतु</translation>
+    </message>
+    <message>
+        <source>Encrypted class attributes</source>
+        <translation>कूटलिखिताः वर्गगुणधर्माः</translation>
+    </message>
+    <message>
+        <source>Encryption</source>
+        <translation>कूटलेखनम्</translation>
+    </message>
+    <message>
+        <source>Encryption audit</source>
+        <translation>कूटलेखनलेखापरीक्षा</translation>
+    </message>
+    <message>
+        <source>Enter your password to change the shop encryption.</source>
+        <translation>आपणकूटलेखनं परिवर्तयितुं स्वगुप्तशब्दं लिखतु।</translation>
+    </message>
+    <message>
+        <source>Every check passed</source>
+        <translation>सर्वाः परीक्षाः उत्तीर्णाः</translation>
+    </message>
+    <message>
+        <source>Exact match only (customer list and lookups keep working)</source>
+        <translation>यथातथमेलनमेव (ग्राहकसूची अन्वेषणानि च कार्यरतानि तिष्ठन्ति)</translation>
+    </message>
+    <message>
+        <source>Extra data of the account handler</source>
+        <translation>खातासञ्चालकस्य अतिरिक्तदत्तांशः</translation>
+    </message>
+    <message>
+        <source>Fields</source>
+        <translation>क्षेत्राणि</translation>
+    </message>
+    <message>
+        <source>Fingerprint</source>
+        <translation>अङ्गुलिचिह्नम्</translation>
+    </message>
+    <message>
+        <source>Id</source>
+        <translation>परिचयः</translation>
+    </message>
+    <message>
+        <source>If I switch it off: yes, decrypt the stored orders of this siteaccess</source>
+        <translation>यदि अहम् इदं निष्क्रियं करोमि: आम्, अस्य जालस्थलप्रवेशस्य संरक्षितान् आदेशान् विकूटयतु</translation>
+    </message>
+    <message>
+        <source>Key</source>
+        <translation>कुञ्जी</translation>
+    </message>
+    <message>
+        <source>Key pair</source>
+        <translation>कुञ्जीयुगलम्</translation>
+    </message>
+    <message>
+        <source>Keys</source>
+        <translation>कुञ्जयः</translation>
+    </message>
+    <message>
+        <source>Keys made, settings changed, values re-encrypted, and a summary of the decryptions of each request. Never a value, a key or an envelope. The same lines are in %file.</source>
+        <translation>रचिताः कुञ्जयः, परिवर्तिताः विन्यासाः, पुनः कूटलिखितानि मूल्यानि, प्रत्येकस्य अनुरोधस्य विकूटनानां सारांशः च। कदापि मूल्यं, कुञ्जी, आवरणं वा न। एताः एव पङ्क्तयः %file मध्ये सन्ति।</translation>
+    </message>
+    <message>
+        <source>Kind</source>
+        <translation>प्रकारः</translation>
+    </message>
+    <message>
+        <source>Label</source>
+        <translation>नामपत्रम्</translation>
+    </message>
+    <message>
+        <source>Made</source>
+        <translation>रचितम्</translation>
+    </message>
+    <message>
+        <source>Make a key</source>
+        <translation>कुञ्जीं रचयतु</translation>
+    </message>
+    <message>
+        <source>Make the key</source>
+        <translation>कुञ्जीरचना</translation>
+    </message>
+    <message>
+        <source>My encryption keys</source>
+        <translation>मम कूटलेखनकुञ्जयः</translation>
+    </message>
+    <message>
+        <source>No class attribute is encrypted yet.</source>
+        <translation>अद्यापि कोऽपि वर्गगुणधर्मः कूटलिखितः नास्ति।</translation>
+    </message>
+    <message>
+        <source>No key yet. The site key is made on the first encryption.</source>
+        <translation>अद्यापि कुञ्जी नास्ति। प्रथमकूटलेखने जालस्थलकुञ्जी रच्यते।</translation>
+    </message>
+    <message>
+        <source>No record yet.</source>
+        <translation>अद्यापि अभिलेखः नास्ति।</translation>
+    </message>
+    <message>
+        <source>Not a public key of that kind.</source>
+        <translation>तत्प्रकारस्य सार्वजनिककुञ्जी नास्ति।</translation>
+    </message>
+    <message>
+        <source>Not kept</source>
+        <translation>न रक्षितम्</translation>
+    </message>
+    <message>
+        <source>Noted: the secret store key is backed up.</source>
+        <translation>अङ्कितम्: गुप्तभाण्डारकुञ्ज्याः प्रतिलिपिः रक्षिता।</translation>
+    </message>
+    <message>
+        <source>Operation</source>
+        <translation>क्रिया</translation>
+    </message>
+    <message>
+        <source>Option texts of basket and order items (e.g. an engraving)</source>
+        <translation>पुटस्य आदेशवस्तूनां च विकल्पपाठाः (यथा उत्कीर्णनम्)</translation>
+    </message>
+    <message>
+        <source>Order mails</source>
+        <translation>आदेशपत्राणि</translation>
+    </message>
+    <message>
+        <source>Order mails to receivers without a key</source>
+        <translation>कुञ्जीरहितेभ्यः प्राप्तृभ्यः आदेशपत्राणि</translation>
+    </message>
+    <message>
+        <source>Owner</source>
+        <translation>स्वामी</translation>
+    </message>
+    <message>
+        <source>PHP</source>
+        <translation>PHP</translation>
+    </message>
+    <message>
+        <source>Pages with decrypted values</source>
+        <translation>विकूटितमूल्ययुक्तानि पृष्ठानि</translation>
+    </message>
+    <message>
+        <source>Public key</source>
+        <translation>सार्वजनिककुञ्जी</translation>
+    </message>
+    <message>
+        <source>Remove personal data after (days, 0: keep)</source>
+        <translation>व्यक्तिगतदत्तांशम् अनन्तरम् अपसारयतु (दिनानि, 0: रक्षतु)</translation>
+    </message>
+    <message>
+        <source>Result</source>
+        <translation>परिणामः</translation>
+    </message>
+    <message>
+        <source>Retention</source>
+        <translation>धारणम्</translation>
+    </message>
+    <message>
+        <source>Retire</source>
+        <translation>निवर्तयतु</translation>
+    </message>
+    <message>
+        <source>Revoke</source>
+        <translation>प्रत्याहरतु</translation>
+    </message>
+    <message>
+        <source>Run the self-test</source>
+        <translation>स्वपरीक्षां चालयतु</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>संरक्षणम्</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>अन्वेषणम्</translation>
+    </message>
+    <message>
+        <source>Secret</source>
+        <translation>गुप्तम्</translation>
+    </message>
+    <message>
+        <source>Secret parts are in the secret store and never shown. A retired key still decrypts what it encrypted.</source>
+        <translation>गुप्तभागाः गुप्तभाण्डारे सन्ति, कदापि न दर्श्यन्ते। निवृत्ता कुञ्जी स्वकूटलिखितं अद्यापि विकूटयति।</translation>
+    </message>
+    <message>
+        <source>Secret store</source>
+        <translation>गुप्तभाण्डारः</translation>
+    </message>
+    <message>
+        <source>Secret: encrypts and decrypts (the site key). Key pair: anyone with the public part encrypts, only this site decrypts. Signing: signatures.</source>
+        <translation>गुप्तम्: कूटलिखति विकूटयति च (जालस्थलकुञ्जी)। कुञ्जीयुगलम्: सार्वजनिकभागधारी कोऽपि कूटलिखति, इदं जालस्थलम् एव विकूटयति। हस्ताक्षरणम्: हस्ताक्षराणि।</translation>
+    </message>
+    <message>
+        <source>Self-test</source>
+        <translation>स्वपरीक्षा</translation>
+    </message>
+    <message>
+        <source>Setup</source>
+        <translation>स्थापना</translation>
+    </message>
+    <message>
+        <source>Shop encryption</source>
+        <translation>आपणकूटलेखनम्</translation>
+    </message>
+    <message>
+        <source>Shop encryption of %siteaccess</source>
+        <translation>%siteaccess इत्यस्य आपणकूटलेखनम्</translation>
+    </message>
+    <message>
+        <source>Signing</source>
+        <translation>हस्ताक्षरणम्</translation>
+    </message>
+    <message>
+        <source>Site key</source>
+        <translation>जालस्थलकुञ्जी</translation>
+    </message>
+    <message>
+        <source>Siteaccess</source>
+        <translation>जालस्थलप्रवेशः</translation>
+    </message>
+    <message>
+        <source>Siteaccesses</source>
+        <translation>जालस्थलप्रवेशाः</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>स्थितिः</translation>
+    </message>
+    <message>
+        <source>Switching off decrypts the stored orders of %siteaccess. Tick the confirmation to do it.</source>
+        <translation>निष्क्रियीकरणं %siteaccess इत्यस्य संरक्षितान् आदेशान् विकूटयति। तत् कर्तुं पुष्टिं चिह्नयतु।</translation>
+    </message>
+    <message>
+        <source>Switching on encrypts the existing orders too, in the background when the job queue runs. Payment gateways and order mails get the order before it is stored.</source>
+        <translation>सक्रियीकरणं विद्यमानान् आदेशान् अपि पृष्ठभूमौ कूटलिखति, यदा कार्यपङ्क्तिः चलति। भुगतानद्वाराणि आदेशपत्राणि च आदेशं संरक्षणात् पूर्वम् एव प्राप्नुवन्ति।</translation>
+    </message>
+    <message>
+        <source>Tables are missing</source>
+        <translation>सारण्यः अनुपलब्धाः</translation>
+    </message>
+    <message>
+        <source>That is a private key. Paste only the public key; keep the private key to yourself.</source>
+        <translation>सा निजकुञ्जी अस्ति। सार्वजनिककुञ्जीम् एव निवेशयतु; निजकुञ्जीं स्वसमीपे रक्षतु।</translation>
+    </message>
+    <message>
+        <source>The encryption system needs its tables and the secret store. ./console exp:upgrade --apply creates them, or:</source>
+        <translation>कूटलेखनव्यवस्थायै तस्याः सारण्यः गुप्तभाण्डारः च आवश्यकाः। ./console exp:upgrade --apply ताः रचयति, अथवा:</translation>
+    </message>
+    <message>
+        <source>The existing orders are rewritten in the background (Setup &gt; Job queue).</source>
+        <translation>विद्यमानाः आदेशाः पृष्ठभूमौ पुनर्लिख्यन्ते (स्थापना &gt; कार्यपङ्क्तिः)।</translation>
+    </message>
+    <message>
+        <source>The key %id is retired: it still decrypts what it encrypted, nothing new is encrypted with it.</source>
+        <translation>कुञ्जी %id निवृत्ता: स्वकूटलिखितं अद्यापि विकूटयति, तया किमपि नवं न कूटलिख्यते।</translation>
+    </message>
+    <message>
+        <source>The key %id was added.</source>
+        <translation>कुञ्जी %id योजिता।</translation>
+    </message>
+    <message>
+        <source>The key %id was made. Its secret part is in the secret store: back up the secret store key with the database.</source>
+        <translation>कुञ्जी %id रचिता। तस्याः गुप्तभागः गुप्तभाण्डारे अस्ति: गुप्तभाण्डारकुञ्ज्याः प्रतिलिपिं दत्तांशकोशेन सह रक्षतु।</translation>
+    </message>
+    <message>
+        <source>The key %id was revoked: nothing is encrypted to it any more.</source>
+        <translation>कुञ्जी %id प्रत्याहृता: तस्यै इतः परं किमपि न कूटलिख्यते।</translation>
+    </message>
+    <message>
+        <source>The key %key was made automatically. Every encrypted value depends on the secret store key (EXP_SECRET_KEY or var/secrets/exp_secret.key): keep a copy of it with every database backup, in a safe place of its own.</source>
+        <translation>कुञ्जी %key स्वचालितरूपेण रचिता। प्रत्येकं कूटलिखितं मूल्यं गुप्तभाण्डारकुञ्ज्याम् (EXP_SECRET_KEY अथवा var/secrets/exp_secret.key) आश्रितम्: प्रत्येकेन दत्तांशकोशप्रतिलिपिना सह तस्याः प्रतिलिपिं पृथक् सुरक्षितस्थाने रक्षतु।</translation>
+    </message>
+    <message>
+        <source>The key could not be kept.</source>
+        <translation>कुञ्जी रक्षितुं न शक्यते स्म।</translation>
+    </message>
+    <message>
+        <source>The key could not be made: %reason</source>
+        <translation>कुञ्जी रचयितुं न शक्यते स्म: %reason</translation>
+    </message>
+    <message>
+        <source>The key is backed up</source>
+        <translation>कुञ्ज्याः प्रतिलिपिः रक्षिता</translation>
+    </message>
+    <message>
+        <source>The personal data of the orders of a shop siteaccess stored encrypted under its own key. Off by default; one switch per siteaccess.</source>
+        <translation>आपणजालस्थलप्रवेशस्य आदेशानां व्यक्तिगतदत्तांशः तस्य स्वकुञ्ज्या कूटलिखितः संरक्ष्यते। पूर्वनिर्धारितरूपेण निष्क्रियम्; प्रतिजालस्थलप्रवेशम् एकः स्विच्।</translation>
+    </message>
+    <message>
+        <source>The settings could not be written: %reason</source>
+        <translation>विन्यासाः लेखितुं न शक्यन्ते स्म: %reason</translation>
+    </message>
+    <message>
+        <source>The shop encryption of %siteaccess was saved.</source>
+        <translation>%siteaccess इत्यस्य आपणकूटलेखनं संरक्षितम्।</translation>
+    </message>
+    <message>
+        <source>The siteaccess’s own key (made on first use)</source>
+        <translation>जालस्थलप्रवेशस्य स्वकुञ्जी (प्रथमोपयोगे रचिता)</translation>
+    </message>
+    <message>
+        <source>The table exp_encryption_audit is missing: ./console exp:upgrade --apply.</source>
+        <translation>exp_encryption_audit सारणी अनुपलब्धा: ./console exp:upgrade --apply.</translation>
+    </message>
+    <message>
+        <source>The tables were created.</source>
+        <translation>सारण्यः रचिताः।</translation>
+    </message>
+    <message>
+        <source>Tick the box beside the key to retire it.</source>
+        <translation>कुञ्जीं निवर्तयितुं तस्याः पार्श्वे स्थितं कोष्ठं चिह्नयतु।</translation>
+    </message>
+    <message>
+        <source>Time</source>
+        <translation>समयः</translation>
+    </message>
+    <message>
+        <source>Turned on with the Encrypt checkbox of the class edit. ./console exp:encryption:reencrypt --class-attribute=&lt;id&gt; --apply encrypts the values stored before.</source>
+        <translation>वर्गसम्पादनस्य कूटलेखनचिह्नकोष्ठेन सक्रियम्। ./console exp:encryption:reencrypt --class-attribute=&lt;id&gt; --apply पूर्वसंरक्षितानि मूल्यानि कूटलिखति।</translation>
+    </message>
+    <message>
+        <source>User</source>
+        <translation>उपयोक्ता</translation>
+    </message>
+    <message>
+        <source>Uses</source>
+        <translation>उपयोगाः</translation>
+    </message>
+    <message>
+        <source>Values</source>
+        <translation>मूल्यानि</translation>
+    </message>
+    <message>
+        <source>When</source>
+        <translation>कदा</translation>
+    </message>
+    <message>
+        <source>Yes, retire %id</source>
+        <translation>आम्, %id निवर्तयतु</translation>
+    </message>
+    <message>
+        <source>You have no key yet.</source>
+        <translation>भवतः अद्यापि कुञ्जी नास्ति।</translation>
+    </message>
+    <message>
+        <source>Your password (verify it’s you)</source>
+        <translation>भवतः गुप्तशब्दः (भवान् एव इति पुष्ट्यै)</translation>
+    </message>
+    <message>
+        <source>Your public keys: mail and values for you are encrypted to them, and only you can read them with your private key.</source>
+        <translation>भवतः सार्वजनिककुञ्जयः: भवदर्थं पत्राणि मूल्यानि च ताभ्यः कूटलिख्यन्ते, भवान् एव स्वनिजकुञ्ज्या तानि पठितुं शक्नोति।</translation>
+    </message>
+    <message>
+        <source>active</source>
+        <translation>सक्रियम्</translation>
+    </message>
+    <message>
+        <source>and the table exp_encryption_audit</source>
+        <translation>exp_encryption_audit सारणी च</translation>
+    </message>
+    <message>
+        <source>as rendered</source>
+        <translation>यथाप्रदर्शितम्</translation>
+    </message>
+    <message>
+        <source>available</source>
+        <translation>उपलब्धम्</translation>
+    </message>
+    <message>
+        <source>cached like any page</source>
+        <translation>यथा किमपि पृष्ठं तथा सञ्चितम्</translation>
+    </message>
+    <message>
+        <source>encrypted or notice</source>
+        <translation>कूटलिखितम् अथवा सूचना</translation>
+    </message>
+    <message>
+        <source>exact match only</source>
+        <translation>यथातथमेलनमेव</translation>
+    </message>
+    <message>
+        <source>fail</source>
+        <translation>विफलम्</translation>
+    </message>
+    <message>
+        <source>kept</source>
+        <translation>रक्षितम्</translation>
+    </message>
+    <message>
+        <source>kept by no cache</source>
+        <translation>केनापि सञ्चयेन न रक्षितम्</translation>
+    </message>
+    <message>
+        <source>kept by the browser only</source>
+        <translation>विचरकेण एव रक्षितम्</translation>
+    </message>
+    <message>
+        <source>key file</source>
+        <translation>कुञ्जीसञ्चिका</translation>
+    </message>
+    <message>
+        <source>made on the first encryption</source>
+        <translation>प्रथमकूटलेखने रचितम्</translation>
+    </message>
+    <message>
+        <source>missing</source>
+        <translation>अनुपलब्धम्</translation>
+    </message>
+    <message>
+        <source>not available</source>
+        <translation>न उपलब्धम्</translation>
+    </message>
+    <message>
+        <source>not indexed</source>
+        <translation>अनुक्रमणिकायाम् अस्थापितम्</translation>
+    </message>
+    <message>
+        <source>off</source>
+        <translation>निष्क्रियम्</translation>
+    </message>
+    <message>
+        <source>off: nothing new is encrypted</source>
+        <translation>निष्क्रियम्: किमपि नवं न कूटलिख्यते</translation>
+    </message>
+    <message>
+        <source>on</source>
+        <translation>सक्रियम्</translation>
+    </message>
+    <message>
+        <source>pass</source>
+        <translation>उत्तीर्णम्</translation>
+    </message>
+    <message>
+        <source>plain text</source>
+        <translation>सरलपाठः</translation>
+    </message>
+    <message>
+        <source>ready</source>
+        <translation>सज्जम्</translation>
+    </message>
+    <message>
+        <source>retired</source>
+        <translation>निवृत्तम्</translation>
+    </message>
+    <message>
+        <source>revoked</source>
+        <translation>प्रत्याहृतम्</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/encryption</name>
+    <message>
+        <source>This value is encrypted. Sign in to read it: %url</source>
+        <translation>इदं मूल्यं कूटलिखितम् अस्ति। पठितुं प्रविशतु: %url</translation>
+    </message>
+    <message>
+        <source>Your order %number was received. Its details are kept encrypted; read them after signing in: %url</source>
+        <translation>भवतः आदेशः %number प्राप्तः। तस्य विवरणानि कूटलिखितानि रक्ष्यन्ते; प्रवेशानन्तरं तानि पठतु: %url</translation>
     </message>
 </context>
 </TS>

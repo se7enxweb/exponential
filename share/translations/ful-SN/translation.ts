@@ -676,6 +676,34 @@
         <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
         <translation>So a ñoƴƴii Ɗum moƴƴii, ɗeeɗoo fowrooji ina njaltoo e sifaa oo. Kuutorɗe API loowdi e GraphQL ina ndeenoo ɗe wano fowrooji kiiɗɗi tarooji null haa yaltinal garoyngal, caggal ɗuum ɗe majjat:</translation>
     </message>
+    <message>
+        <source>Encrypt</source>
+        <translation>Dammu</translation>
+    </message>
+    <message>
+        <source>Exact match only</source>
+        <translation>Nanndugol tigi tan</translation>
+    </message>
+    <message>
+        <source>Not indexed</source>
+        <translation>Wonaa e loowdi</translation>
+    </message>
+    <message>
+        <source>Plain text (the index is not encrypted)</source>
+        <translation>Binndi laaɓɗi (loowdi ndii dammaaka)</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Yiylo</translation>
+    </message>
+    <message>
+        <source>Store the values of this attribute encrypted. Only users with the policy encryption/decrypt see them; search, sorting and object names do not use them.</source>
+        <translation>Mooftu keɗe jikku ndee ko ɗe dammaa. Kuutorɓe jogiiɓe doosgol encryption/decrypt tan njiyata ɗe; yiylo, tuugo e inɗe geɗe kuutortaa ɗe.</translation>
+    </message>
+    <message>
+        <source>What the search index gets of an encrypted value.</source>
+        <translation>Ko loowdi yiylo heɓata e keɗol dammangol.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>
@@ -15536,6 +15564,14 @@ Maandu: Paketji ɗin ittaaka aafugo maɓɓe.</translation>
     <message>
         <source>What the installation reports to install.exponential.earth, the last report, and the switch.</source>
         <translation>Ko aafgol ngol habrata install.exponential.earth, ciimtol cakkitiingol, e taƴtorde nde.</translation>
+    </message>
+    <message>
+        <source>Encrypted attributes and form submissions, the keys, the drivers, the self-test and the audit.</source>
+        <translation>Jikkuuji e neldaaɗe fomiyeeji dammaaɗi, kiɗɗe, doggirɗe, laartol hoore e taskaano.</translation>
+    </message>
+    <message>
+        <source>Encryption</source>
+        <translation>Dammugal</translation>
     </message>
 </context>
 <context>
@@ -87949,6 +87985,580 @@ A haani waylude sifaa nokkuure ndee bee golle lomtugol.</translation>
     <message>
         <source>The setting could not be written to %file.</source>
         <translation>Teelte nde waawaa winndeede e %file.</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/encryption</name>
+    <message>
+        <source>%count checks failed</source>
+        <translation>Laarooje %count ronkii</translation>
+    </message>
+    <message>
+        <source>%count orders wait: ./console exp:encryption:shop:reencrypt --shop=%siteaccess --apply</source>
+        <translation>Yamiroore %count na fadi: ./console exp:encryption:shop:reencrypt --shop=%siteaccess --apply</translation>
+    </message>
+    <message>
+        <source>%count orders were rewritten.</source>
+        <translation>Yamiroore %count binndiraa.</translation>
+    </message>
+    <message>
+        <source>%count records</source>
+        <translation>Winndannde %count</translation>
+    </message>
+    <message>
+        <source>%days days</source>
+        <translation>Ñalɗi %days</translation>
+    </message>
+    <message>
+        <source>A notice with a link</source>
+        <translation>Tintinol e jokkol</translation>
+    </message>
+    <message>
+        <source>Account data: name, e-mail, addresses, phone, company, VAT id</source>
+        <translation>Keɓe konte: innde, iimeel, ñiiɓirɗe, telefon, isiiwal, limoore TVA</translation>
+    </message>
+    <message>
+        <source>Add a public key</source>
+        <translation>Ɓeydu coktirgal renndinaangal</translation>
+    </message>
+    <message>
+        <source>Add the key</source>
+        <translation>Ɓeydu kiɗ oo</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Fof</translation>
+    </message>
+    <message>
+        <source>An OpenPGP public key block, an SSH public key line (ssh-ed25519 or ssh-rsa) or an X.509 certificate (PEM). Never a private key.</source>
+        <translation>Ɓolol coktirgal renndinaangal OpenPGP, diidol coktirgal renndinaangal SSH (ssh-ed25519 walla ssh-rsa) walla seedantaagal X.509 (PEM). Hay gooto kiɗ suuɗiiɗo.</translation>
+    </message>
+    <message>
+        <source>As rendered</source>
+        <translation>No hollirtee</translation>
+    </message>
+    <message>
+        <source>Attribute</source>
+        <translation>Jikku</translation>
+    </message>
+    <message>
+        <source>Audit</source>
+        <translation>Taskaano</translation>
+    </message>
+    <message>
+        <source>Back up the secret store key</source>
+        <translation>Mooftu nate kiɗ ngesa sirruuji</translation>
+    </message>
+    <message>
+        <source>Check</source>
+        <translation>Laar</translation>
+    </message>
+    <message>
+        <source>Choose a driver and a kind of key.</source>
+        <translation>Suɓo doggirgal e noone kiɗ.</translation>
+    </message>
+    <message>
+        <source>Choose the kind of key and paste its public part.</source>
+        <translation>Suɓo noone kiɗ ngam fawaa geɗal mum renndinaangal.</translation>
+    </message>
+    <message>
+        <source>Class</source>
+        <translation>Sifaa</translation>
+    </message>
+    <message>
+        <source>Class attributes, form submissions and values of extensions stored encrypted, readable only with the policy encryption/decrypt. The keys live in the secret store.</source>
+        <translation>Jikkuuji sifaa, neldaaɗe fomiyeeji e keɗe ɓeydaaɗe moofaaɗe ko dammaaɗe, njanngetee e doosgol encryption/decrypt tan. Kiɗɗe ɗe ngoni ko e ngesa sirruuji.</translation>
+    </message>
+    <message>
+        <source>Context</source>
+        <translation>Kontekst</translation>
+    </message>
+    <message>
+        <source>Create the tables</source>
+        <translation>Sos taabluuji ɗii</translation>
+    </message>
+    <message>
+        <source>Default driver</source>
+        <translation>Doggirgal tuugnaangal</translation>
+    </message>
+    <message>
+        <source>Detail</source>
+        <translation>Cariiɗa</translation>
+    </message>
+    <message>
+        <source>Does</source>
+        <translation>Ko waɗata</translation>
+    </message>
+    <message>
+        <source>Driver</source>
+        <translation>Doggirgal</translation>
+    </message>
+    <message>
+        <source>Drivers</source>
+        <translation>Doggirɗe</translation>
+    </message>
+    <message>
+        <source>E-mail search</source>
+        <translation>Yiylo iimeel</translation>
+    </message>
+    <message>
+        <source>Encrypt the orders of this siteaccess</source>
+        <translation>Dammu yamiroore siteaccess ndee</translation>
+    </message>
+    <message>
+        <source>Encrypted class attributes</source>
+        <translation>Jikkuuji sifaa dammaaɗi</translation>
+    </message>
+    <message>
+        <source>Encryption</source>
+        <translation>Dammugal</translation>
+    </message>
+    <message>
+        <source>Encryption audit</source>
+        <translation>Taskaano dammugal</translation>
+    </message>
+    <message>
+        <source>Enter your password to change the shop encryption.</source>
+        <translation>Naatnu finnde maa ngam waylude dammugal bitik.</translation>
+    </message>
+    <message>
+        <source>Every check passed</source>
+        <translation>Laarooje fof ndaɓɓii</translation>
+    </message>
+    <message>
+        <source>Exact match only (customer list and lookups keep working)</source>
+        <translation>Nanndugol tigi tan (doggol kliyaan e yiylooji ina njokki gollude)</translation>
+    </message>
+    <message>
+        <source>Extra data of the account handler</source>
+        <translation>Keɓe ɓeydaaɗe ardiiɗo konte</translation>
+    </message>
+    <message>
+        <source>Fields</source>
+        <translation>Fowrooji</translation>
+    </message>
+    <message>
+        <source>Fingerprint</source>
+        <translation>Maande seedantaagal</translation>
+    </message>
+    <message>
+        <source>Id</source>
+        <translation>Limoore</translation>
+    </message>
+    <message>
+        <source>If I switch it off: yes, decrypt the stored orders of this siteaccess</source>
+        <translation>So mi uddii ɗum: eey, ummit yamiroore moofaaɗe siteaccess ndee</translation>
+    </message>
+    <message>
+        <source>Key</source>
+        <translation>Kiɗ</translation>
+    </message>
+    <message>
+        <source>Key pair</source>
+        <translation>Kiɗɗe ɗiɗi</translation>
+    </message>
+    <message>
+        <source>Keys</source>
+        <translation>Kiɗɗe</translation>
+    </message>
+    <message>
+        <source>Keys made, settings changed, values re-encrypted, and a summary of the decryptions of each request. Never a value, a key or an envelope. The same lines are in %file.</source>
+        <translation>Kiɗɗe sosaaɗe, teelte waylaaɗe, keɗe dammaaɗe kadi, e tonngol ummitooje kala ɗaɓɓaande. Hay gooto keɗol, kiɗ walla wuddere. Diidi ɗii ina ngoni e %file.</translation>
+    </message>
+    <message>
+        <source>Kind</source>
+        <translation>Noone</translation>
+    </message>
+    <message>
+        <source>Label</source>
+        <translation>Maande</translation>
+    </message>
+    <message>
+        <source>Made</source>
+        <translation>Sosaa</translation>
+    </message>
+    <message>
+        <source>Make a key</source>
+        <translation>Sos kiɗ</translation>
+    </message>
+    <message>
+        <source>Make the key</source>
+        <translation>Sos kiɗ oo</translation>
+    </message>
+    <message>
+        <source>My encryption keys</source>
+        <translation>Kiɗɗe dammugal am</translation>
+    </message>
+    <message>
+        <source>No class attribute is encrypted yet.</source>
+        <translation>Alaa jikku sifaa dammaaɗo tawo.</translation>
+    </message>
+    <message>
+        <source>No key yet. The site key is made on the first encryption.</source>
+        <translation>Alaa kiɗ tawo. Kiɗ lowre ndee sosetee ko e dammugal adanngal.</translation>
+    </message>
+    <message>
+        <source>No record yet.</source>
+        <translation>Alaa winndannde tawo.</translation>
+    </message>
+    <message>
+        <source>Not a public key of that kind.</source>
+        <translation>Wonaa coktirgal renndinaangal noone ndee.</translation>
+    </message>
+    <message>
+        <source>Not kept</source>
+        <translation>Moofaaka</translation>
+    </message>
+    <message>
+        <source>Noted: the secret store key is backed up.</source>
+        <translation>Winndaama: kiɗ ngesa sirruuji ina moofaa nate.</translation>
+    </message>
+    <message>
+        <source>Operation</source>
+        <translation>Golle</translation>
+    </message>
+    <message>
+        <source>Option texts of basket and order items (e.g. an engraving)</source>
+        <translation>Binndi suɓaaɗi geɗe pañe e yamiroore (e.m. ciiftol)</translation>
+    </message>
+    <message>
+        <source>Order mails</source>
+        <translation>Iimeeluuji yamiroore</translation>
+    </message>
+    <message>
+        <source>Order mails to receivers without a key</source>
+        <translation>Iimeeluuji yamiroore to heɓooɓe alaaɓe kiɗ</translation>
+    </message>
+    <message>
+        <source>Owner</source>
+        <translation>Jom</translation>
+    </message>
+    <message>
+        <source>PHP</source>
+        <translation>PHP</translation>
+    </message>
+    <message>
+        <source>Pages with decrypted values</source>
+        <translation>Hello jogiiɗe keɗe ummitaaɗe</translation>
+    </message>
+    <message>
+        <source>Public key</source>
+        <translation>Coktirgal renndinaangal</translation>
+    </message>
+    <message>
+        <source>Remove personal data after (days, 0: keep)</source>
+        <translation>Momtu keɓe neɗɗo caggal (ñalɗi, 0: mooftu)</translation>
+    </message>
+    <message>
+        <source>Result</source>
+        <translation>Njaɓɓi</translation>
+    </message>
+    <message>
+        <source>Retention</source>
+        <translation>Mooftugol</translation>
+    </message>
+    <message>
+        <source>Retire</source>
+        <translation>Ɗaccu</translation>
+    </message>
+    <message>
+        <source>Revoke</source>
+        <translation>Haaytu</translation>
+    </message>
+    <message>
+        <source>Run the self-test</source>
+        <translation>Huutor laartol hoore</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Mooftu</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Yiylo</translation>
+    </message>
+    <message>
+        <source>Secret</source>
+        <translation>Sirru</translation>
+    </message>
+    <message>
+        <source>Secret parts are in the secret store and never shown. A retired key still decrypts what it encrypted.</source>
+        <translation>Geɗe sirruuji ina ngoni e ngesa sirruuji, kollirtaake abadaa. Kiɗ ɗaccaaɗo ina ummitoo ko o dammi.</translation>
+    </message>
+    <message>
+        <source>Secret store</source>
+        <translation>Ngesa sirruuji</translation>
+    </message>
+    <message>
+        <source>Secret: encrypts and decrypts (the site key). Key pair: anyone with the public part encrypts, only this site decrypts. Signing: signatures.</source>
+        <translation>Sirru: ina dammoo ina ummitoo (kiɗ lowre). Kiɗɗe ɗiɗi: kala jogiiɗo geɗal renndinaangal ina dammoo, ko lowre ndee tan ummitata. Siifgol: siifooje.</translation>
+    </message>
+    <message>
+        <source>Self-test</source>
+        <translation>Laartol hoore</translation>
+    </message>
+    <message>
+        <source>Setup</source>
+        <translation>Teeltugol</translation>
+    </message>
+    <message>
+        <source>Shop encryption</source>
+        <translation>Dammugal bitik</translation>
+    </message>
+    <message>
+        <source>Shop encryption of %siteaccess</source>
+        <translation>Dammugal bitik %siteaccess</translation>
+    </message>
+    <message>
+        <source>Signing</source>
+        <translation>Siifgol</translation>
+    </message>
+    <message>
+        <source>Site key</source>
+        <translation>Kiɗ lowre</translation>
+    </message>
+    <message>
+        <source>Siteaccess</source>
+        <translation>Naatirde lowre</translation>
+    </message>
+    <message>
+        <source>Siteaccesses</source>
+        <translation>Naatirɗe lowre</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Ngonka</translation>
+    </message>
+    <message>
+        <source>Switching off decrypts the stored orders of %siteaccess. Tick the confirmation to do it.</source>
+        <translation>Uddugol ina ummita yamiroore moofaaɗe %siteaccess. Maande daɗndu ngam waɗde ɗum.</translation>
+    </message>
+    <message>
+        <source>Switching on encrypts the existing orders too, in the background when the job queue runs. Payment gateways and order mails get the order before it is stored.</source>
+        <translation>Udditgol ina dammoo yamiroore woodnde ndee kadi, caggal, nde reeniroowo golle doggi. Laabi njoɓdi e iimeeluuji yamiroore ina keɓa yamiroore hade nde mooftee.</translation>
+    </message>
+    <message>
+        <source>Tables are missing</source>
+        <translation>Taabluuji ina ŋakki</translation>
+    </message>
+    <message>
+        <source>That is a private key. Paste only the public key; keep the private key to yourself.</source>
+        <translation>Ɗum ko kiɗ suuɗiiɗo. Fawaa coktirgal renndinaangal tan; mooftan hoore maa kiɗ suuɗiiɗo oo.</translation>
+    </message>
+    <message>
+        <source>The encryption system needs its tables and the secret store. ./console exp:upgrade --apply creates them, or:</source>
+        <translation>Yuɓɓo dammugal ina haani taabluuji mum e ngesa sirruuji. ./console exp:upgrade --apply ina sosa ɗi, walla:</translation>
+    </message>
+    <message>
+        <source>The existing orders are rewritten in the background (Setup &gt; Job queue).</source>
+        <translation>Yamiroore woodnde ndee ina binndiree caggal (Teeltugol &gt; Reeniroowo golle).</translation>
+    </message>
+    <message>
+        <source>The key %id is retired: it still decrypts what it encrypted, nothing new is encrypted with it.</source>
+        <translation>Kiɗ %id ɗaccaama: ina ummitoo ko o dammi, hay huunde kesere dammirtaako mo.</translation>
+    </message>
+    <message>
+        <source>The key %id was added.</source>
+        <translation>Kiɗ %id ɓeydaama.</translation>
+    </message>
+    <message>
+        <source>The key %id was made. Its secret part is in the secret store: back up the secret store key with the database.</source>
+        <translation>Kiɗ %id sosaama. Geɗal mum sirruujo ina e ngesa sirruuji: mooftu nate kiɗ ngesa sirruuji e ngesa keɓe.</translation>
+    </message>
+    <message>
+        <source>The key %id was revoked: nothing is encrypted to it any more.</source>
+        <translation>Kiɗ %id haaytaama: hay huunde dammataake mo kadi.</translation>
+    </message>
+    <message>
+        <source>The key %key was made automatically. Every encrypted value depends on the secret store key (EXP_SECRET_KEY or var/secrets/exp_secret.key): keep a copy of it with every database backup, in a safe place of its own.</source>
+        <translation>Kiɗ %key sosaama e hoore mum. Keɗol dammangol kala ina tuugi e kiɗ ngesa sirruuji (EXP_SECRET_KEY walla var/secrets/exp_secret.key): mooftu nate mum e kala nate ngesa keɓe, e nokku hisnaaɗo feere.</translation>
+    </message>
+    <message>
+        <source>The key could not be kept.</source>
+        <translation>Kiɗ oo mooftaaki.</translation>
+    </message>
+    <message>
+        <source>The key could not be made: %reason</source>
+        <translation>Kiɗ oo sosaaki: %reason</translation>
+    </message>
+    <message>
+        <source>The key is backed up</source>
+        <translation>Kiɗ oo ina moofaa nate</translation>
+    </message>
+    <message>
+        <source>The personal data of the orders of a shop siteaccess stored encrypted under its own key. Off by default; one switch per siteaccess.</source>
+        <translation>Keɓe neɗɗo e yamiroore siteaccess bitik ina moofee ko dammaaɗe e kiɗ mum. Ko uddaa e tuugnorgal; doftorgal gootal e kala siteaccess.</translation>
+    </message>
+    <message>
+        <source>The settings could not be written: %reason</source>
+        <translation>Teelte ɗee mbinndaaki: %reason</translation>
+    </message>
+    <message>
+        <source>The shop encryption of %siteaccess was saved.</source>
+        <translation>Dammugal bitik %siteaccess mooftaama.</translation>
+    </message>
+    <message>
+        <source>The siteaccess’s own key (made on first use)</source>
+        <translation>Kiɗ siteaccess oo e hoore mum (sosetee ko e huutoragol adanngol)</translation>
+    </message>
+    <message>
+        <source>The table exp_encryption_audit is missing: ./console exp:upgrade --apply.</source>
+        <translation>Taabal exp_encryption_audit ina ŋakki: ./console exp:upgrade --apply.</translation>
+    </message>
+    <message>
+        <source>The tables were created.</source>
+        <translation>Taabluuji ɗii sosaama.</translation>
+    </message>
+    <message>
+        <source>Tick the box beside the key to retire it.</source>
+        <translation>Maande daɗndu takko kiɗ oo ngam ɗaccude mo.</translation>
+    </message>
+    <message>
+        <source>Time</source>
+        <translation>Waktu</translation>
+    </message>
+    <message>
+        <source>Turned on with the Encrypt checkbox of the class edit. ./console exp:encryption:reencrypt --class-attribute=&lt;id&gt; --apply encrypts the values stored before.</source>
+        <translation>Ina uddita e daɗndu Dammu e taƴtorde sifaa. ./console exp:encryption:reencrypt --class-attribute=&lt;id&gt; --apply ina dammoo keɗe moofaaɗe adii.</translation>
+    </message>
+    <message>
+        <source>User</source>
+        <translation>Kuutoro</translation>
+    </message>
+    <message>
+        <source>Uses</source>
+        <translation>Kuutortooɗe</translation>
+    </message>
+    <message>
+        <source>Values</source>
+        <translation>Keɗe</translation>
+    </message>
+    <message>
+        <source>When</source>
+        <translation>Nde</translation>
+    </message>
+    <message>
+        <source>Yes, retire %id</source>
+        <translation>Eey, ɗaccu %id</translation>
+    </message>
+    <message>
+        <source>You have no key yet.</source>
+        <translation>A alaa kiɗ tawo.</translation>
+    </message>
+    <message>
+        <source>Your password (verify it’s you)</source>
+        <translation>Finnde maa (seedin ko an woni)</translation>
+    </message>
+    <message>
+        <source>Your public keys: mail and values for you are encrypted to them, and only you can read them with your private key.</source>
+        <translation>Coktirɗe maa renndinaaɗe: iimeeluuji e keɗe maa ina dammee e majji, ko an tan waawi janngude ɗe e kiɗ maa suuɗiiɗo.</translation>
+    </message>
+    <message>
+        <source>active</source>
+        <translation>ina golloo</translation>
+    </message>
+    <message>
+        <source>and the table exp_encryption_audit</source>
+        <translation>e taabal exp_encryption_audit</translation>
+    </message>
+    <message>
+        <source>as rendered</source>
+        <translation>no hollirtee</translation>
+    </message>
+    <message>
+        <source>available</source>
+        <translation>ina heɓoo</translation>
+    </message>
+    <message>
+        <source>cached like any page</source>
+        <translation>moofaa no hello goɗɗo fof</translation>
+    </message>
+    <message>
+        <source>encrypted or notice</source>
+        <translation>dammaa walla tintinol</translation>
+    </message>
+    <message>
+        <source>exact match only</source>
+        <translation>nanndugol tigi tan</translation>
+    </message>
+    <message>
+        <source>fail</source>
+        <translation>ronkii</translation>
+    </message>
+    <message>
+        <source>kept</source>
+        <translation>moofaa</translation>
+    </message>
+    <message>
+        <source>kept by no cache</source>
+        <translation>hay cache moofaani</translation>
+    </message>
+    <message>
+        <source>kept by the browser only</source>
+        <translation>ko wanngorde tan moofi</translation>
+    </message>
+    <message>
+        <source>key file</source>
+        <translation>fiilde kiɗ</translation>
+    </message>
+    <message>
+        <source>made on the first encryption</source>
+        <translation>sosetee ko e dammugal adanngal</translation>
+    </message>
+    <message>
+        <source>missing</source>
+        <translation>ina ŋakki</translation>
+    </message>
+    <message>
+        <source>not available</source>
+        <translation>heɓotaako</translation>
+    </message>
+    <message>
+        <source>not indexed</source>
+        <translation>wonaa e loowdi</translation>
+    </message>
+    <message>
+        <source>off</source>
+        <translation>uddaama</translation>
+    </message>
+    <message>
+        <source>off: nothing new is encrypted</source>
+        <translation>uddaama: hay huunde kesere dammataake</translation>
+    </message>
+    <message>
+        <source>on</source>
+        <translation>udditaama</translation>
+    </message>
+    <message>
+        <source>pass</source>
+        <translation>ndaɓɓii</translation>
+    </message>
+    <message>
+        <source>plain text</source>
+        <translation>binndi laaɓɗi</translation>
+    </message>
+    <message>
+        <source>ready</source>
+        <translation>ina hebori</translation>
+    </message>
+    <message>
+        <source>retired</source>
+        <translation>ɗaccaama</translation>
+    </message>
+    <message>
+        <source>revoked</source>
+        <translation>haaytaama</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/encryption</name>
+    <message>
+        <source>This value is encrypted. Sign in to read it: %url</source>
+        <translation>Keɗol ngol ko dammangol. Naatu ngam janngude ngol: %url</translation>
+    </message>
+    <message>
+        <source>Your order %number was received. Its details are kept encrypted; read them after signing in: %url</source>
+        <translation>Yamiroore maa %number heɓaama. Cariiɗa mum ina moofaa ko dammaaɗe; jangu ɗe caggal naatgol: %url</translation>
     </message>
 </context>
 </TS>
