@@ -3664,6 +3664,24 @@
     ],
     "kernel/private/classes/httpcache/ezplitespeedcache.php": [
       "tests/tests/kernel/classes/httpcache/ezpLiteSpeedCacheTest.php"
+    ],
+    "kernel/private/classes/clusterfilehandlers/dfsbackends/s3.php": [
+      "tests/tests/kernel/classes/clusterfilehandlers/dfsbackends/expDFSFileHandlerS3BackendTest.php"
+    ],
+    "kernel/classes/cluster/expclusters3tools.php": [
+      "tests/tests/kernel/classes/clusterfilehandlers/dfsbackends/expDFSFileHandlerS3BackendTest.php"
+    ],
+    "kernel/private/classes/commands/expclusters3check.php": [
+      "tests/tests/kernel/classes/clusterfilehandlers/dfsbackends/expDFSFileHandlerS3BackendTest.php"
+    ],
+    "kernel/private/classes/commands/expclusters3migrate.php": [
+      "tests/tests/kernel/classes/clusterfilehandlers/dfsbackends/expDFSFileHandlerS3BackendTest.php"
+    ],
+    "bin/php/expclusters3check.php": [
+      "tests/tests/kernel/classes/clusterfilehandlers/dfsbackends/expDFSFileHandlerS3BackendTest.php"
+    ],
+    "bin/php/expclusters3migrate.php": [
+      "tests/tests/kernel/classes/clusterfilehandlers/dfsbackends/expDFSFileHandlerS3BackendTest.php"
     ]
   },
   "generated": {
