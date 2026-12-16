@@ -27,7 +27,16 @@
   file on disk goes to `index_rest.php` and is routed to the REST route the map names (the OAuth metadata, and routes
   extensions add).
 
+- Updated: The implicit grant (`response_type=token`) is off by default (`rest.ini [OAuthSettings] ImplicitGrant=disabled`),
+  in new installations and after an upgrade: its token travels in the redirect address (RFC 9700, section 2.1.2). A
+  site whose old clients still use it sets `ImplicitGrant=enabled`; a public client never gets it while PKCE is required.
+- Fixed: The Vary header of a REST answer keeps `Origin`: the content API's own Vary replaced the one of the CORS
+  handling, so a shared cache could serve one origin's answer to another.
+
 ### Upgrade note
+
+- A client that still asks `response_type=token` gets `error=unsupported_response_type` until the site sets
+  `rest.ini [OAuthSettings] ImplicitGrant=enabled`. Move such clients to the authorization code with PKCE.
 
 - Run `./console exp:upgrade` (step `6.0.15-oauth-public-clients`) together with the code: until
   `ezprest_clients.redirect_uris`, `ezprest_authcode.redirect_uri` and `ezprest_token_rotated` exist, the OAuth server

@@ -213,7 +213,7 @@ nur, wenn die Person angemeldet bleiben wollte, nie in `localStorage`.
 |---|---|---|
 | Client-Geheimnis | ja, einmal angezeigt | keines |
 | PKCE | optional (`RequirePkceForConfidentialClients`) | verlangt, nur `S256` |
-| `response_type=token` (implizit) | solange `ImplicitGrant=enabled` | abgelehnt, solange PKCE verlangt wird |
+| `response_type=token` (implizit) | nur mit `ImplicitGrant=enabled` (standardmäßig aus) | abgelehnt, solange PKCE verlangt wird |
 | Zustimmung | einmal gefragt | bei jeder Anmeldung (`PublicClientConsent`) |
 | Erkennung wiederverwendeter Refresh-Token | mit `RefreshTokenReuseDetection=all` | ja |
 | Redirect-URIs | wie bisher, auch einfaches http | https, Loopback, Schema in umgekehrter Domain-Schreibweise |
@@ -226,7 +226,7 @@ nur, wenn die Person angemeldet bleiben wollte, nie in `localStorage`.
 |---|---|---|
 | `RequirePkceForPublicClients` | `enabled` | ein öffentlicher Client muss eine `code_challenge` senden |
 | `AllowPlainPkce` | `disabled` | `plain` annehmen (nur vertrauliche Clients) |
-| `ImplicitGrant` | `enabled` | `response_type=token` anbieten; nie einem öffentlichen Client, solange PKCE für ihn verlangt wird |
+| `ImplicitGrant` | `disabled` | `response_type=token` anbieten (seit 6.0.15 aus); nie einem öffentlichen Client, solange PKCE für ihn verlangt wird |
 | `PublicClientConsent` | `always` | `always`: einen öffentlichen Client bei jeder Anmeldung bestätigen; `remembered`: einmal |
 | `RefreshTokenReuseDetection` | `public` | `public`, `all` oder `disabled` |
 | `ServerMetadata` | `enabled` | das Metadaten-Dokument ausliefern |

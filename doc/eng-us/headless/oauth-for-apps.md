@@ -202,7 +202,7 @@ only when the person chose to stay signed in, never in `localStorage`.
 |---|---|---|
 | Client secret | yes, shown once | none |
 | PKCE | optional (`RequirePkceForConfidentialClients`) | required, `S256` only |
-| `response_type=token` (implicit) | while `ImplicitGrant=enabled` | refused while PKCE is required |
+| `response_type=token` (implicit) | only with `ImplicitGrant=enabled` (off by default) | refused while PKCE is required |
 | Consent | asked once | asked on every sign-in (`PublicClientConsent`) |
 | Refresh token reuse detection | with `RefreshTokenReuseDetection=all` | yes |
 | Redirect URIs | as before, also plain http | https, loopback, reverse domain scheme |
@@ -215,7 +215,7 @@ only when the person chose to stay signed in, never in `localStorage`.
 |---|---|---|
 | `RequirePkceForPublicClients` | `enabled` | a public client must send a `code_challenge` |
 | `AllowPlainPkce` | `disabled` | accept `plain` (confidential clients only) |
-| `ImplicitGrant` | `enabled` | offer `response_type=token`; never to a public client while PKCE is required for it |
+| `ImplicitGrant` | `disabled` | offer `response_type=token` (off since 6.0.15); never to a public client while PKCE is required for it |
 | `PublicClientConsent` | `always` | `always`: confirm a public client on every sign-in; `remembered`: once |
 | `RefreshTokenReuseDetection` | `public` | `public`, `all` or `disabled` |
 | `ServerMetadata` | `enabled` | serve the metadata document |

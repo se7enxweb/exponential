@@ -113,16 +113,17 @@ class expOAuthServerMetadata
     }
 
     /**
-     * Whether response_type=token (the implicit grant) is still offered: rest.ini [OAuthSettings] ImplicitGrant,
-     * enabled by default as before 6.0.15. It is never offered to a public client while RequirePkceForPublicClients
-     * is enabled (the token would bypass PKCE); see expOAuthClientPolicy::responseTypeAllowed().
+     * Whether response_type=token (the implicit grant) is offered: rest.ini [OAuthSettings] ImplicitGrant=enabled. Off
+     * by default since 6.0.15 (RFC 9700, section 2.1.2); a site that still has clients using it switches it back on.
+     * It is never offered to a public client while RequirePkceForPublicClients is enabled (the token would bypass
+     * PKCE); see expOAuthClientPolicy::responseTypeAllowed().
      *
      * @param eZINI|object|null $restINI
      * @return bool
      */
     public static function implicitAllowed( $restINI )
     {
-        return strtolower( self::setting( $restINI, 'ImplicitGrant' ) ) !== 'disabled';
+        return strtolower( self::setting( $restINI, 'ImplicitGrant' ) ) === 'enabled';
     }
 
     /** @return string a trimmed string setting of [OAuthSettings], '' when it is not set */

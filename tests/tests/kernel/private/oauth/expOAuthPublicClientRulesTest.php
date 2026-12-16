@@ -177,8 +177,11 @@ class expOAuthPublicClientRulesTest extends PHPUnit\Framework\TestCase
         $public = self::client( '' );
         $this->assertTrue( expOAuthClientPolicy::responseTypeAllowed( $public, 'code', self::ini() ) );
         $this->assertFalse( expOAuthClientPolicy::responseTypeAllowed( $public, 'token', self::ini() ) );
-        $this->assertTrue( expOAuthClientPolicy::responseTypeAllowed( $public, 'token', self::ini( array( 'RequirePkceForPublicClients' => 'disabled' ) ) ) );
-        $this->assertTrue( expOAuthClientPolicy::responseTypeAllowed( self::client( 's' ), 'token', self::ini() ) );
+        $this->assertFalse( expOAuthClientPolicy::responseTypeAllowed( self::client( 's' ), 'token', self::ini() ), 'off by default since 6.0.15' );
+        $on = array( 'ImplicitGrant' => 'enabled' );
+        $this->assertTrue( expOAuthClientPolicy::responseTypeAllowed( $public, 'token', self::ini( $on + array( 'RequirePkceForPublicClients' => 'disabled' ) ) ) );
+        $this->assertFalse( expOAuthClientPolicy::responseTypeAllowed( $public, 'token', self::ini( $on ) ) );
+        $this->assertTrue( expOAuthClientPolicy::responseTypeAllowed( self::client( 's' ), 'token', self::ini( $on ) ) );
         $this->assertFalse( expOAuthClientPolicy::responseTypeAllowed( self::client( 's' ), 'token', self::ini( array( 'ImplicitGrant' => 'disabled' ) ) ) );
         $this->assertFalse( expOAuthClientPolicy::responseTypeAllowed( $public, 'id_token', self::ini() ) );
         $this->assertFalse( expOAuthClientPolicy::responseTypeAllowed( $public, array( 'code' ), self::ini() ) );
@@ -305,5 +308,16 @@ class expOAuthPublicClientRulesTest extends PHPUnit\Framework\TestCase
                                                (string)file_get_contents( $root . '/' . $file ), $file );
         $mvc = (string)file_get_contents( $root . '/kernel/private/rest/classes/mvc_configuration.php' );
         $this->assertStringContainsString( 'expRestWellKnown::route( $request->uri, expRestWellKnown::map(', $mvc );
+    }
+
+    public function testVaryValuesAreMerged()
+    {
+        $this->assertSame( 'Origin, Accept-Language, Authorization, X-Siteaccess',
+                           ezpRestHttpResponseWriter::mergeVary( array( 'Access-Control-Allow-Origin: https://a.example', 'Vary: Origin' ),
+                                                                'Accept-Language, Authorization, X-Siteaccess' ) );
+        $this->assertSame( 'origin, Authorization', ezpRestHttpResponseWriter::mergeVary( array( 'vary: origin, Authorization' ), 'Origin' ),
+                           'each field once, compared without case' );
+        $this->assertSame( 'Accept-Encoding', ezpRestHttpResponseWriter::mergeVary( array(), 'Accept-Encoding' ) );
+        $this->assertSame( '*', ezpRestHttpResponseWriter::mergeVary( array( 'Vary: Origin' ), '*' ) );
     }
 }

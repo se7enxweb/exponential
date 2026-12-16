@@ -228,10 +228,11 @@ class ezpOauthAuthorizeRedirectTest extends PHPUnit\Framework\TestCase
         $this->assertSame( self::ENDPOINT . '?error=unsupported_response_type&error_description=' . urlencode( 'Use response_type=code with PKCE' ) . '&state=s9',
                            $result['location'] );
         $this->assertArrayNotHasKey( 'saved', $result, 'no token was issued' );
-        // a confidential client keeps the implicit grant unless it is switched off
-        $this->assertSame( 'ezpRestToken', $this->authorize( self::validRequest( 'token' ), array(), self::signedIn() )['saved']['class'] ?? null );
-        $off = $this->authorize( self::validRequest( 'token' ), array(), self::signedIn( array( 'ini' => array( 'ImplicitGrant' => 'disabled' ) ) ) );
+        // a confidential client gets the implicit grant only where the site switched it on (off by default since 6.0.15)
+        $off = $this->authorize( self::validRequest( 'token' ), array(), self::signedIn() );
         $this->assertStringStartsWith( self::ENDPOINT . '?error=unsupported_response_type', $off['location'] );
+        $on = $this->authorize( self::validRequest( 'token' ), array(), self::signedIn( array( 'ini' => array( 'ImplicitGrant' => 'enabled' ) ) ) );
+        $this->assertSame( 'ezpRestToken', $on['saved']['class'] ?? null );
     }
 
     public function testAPublicClientIsConfirmedOnEverySignIn()
