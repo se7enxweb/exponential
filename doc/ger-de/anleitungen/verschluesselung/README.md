@@ -3,9 +3,9 @@
 Diese Anleitung ist für Administratoren und Entwickler von Exponential 6.0.15+. Sie zeigt, wie die Werte eines
 Klassenattributs verschlüsselt gespeichert werden, wer sie sieht, was Suche, Sortierung und die Caches mit ihnen tun
 und wie die Schlüssel aufbewahrt werden. Das Verschlüsselungssystem des Kernels heißt **expEncryption**; es arbeitet
-mit Treibern, sodass ein gespeichertes Format mehreren Verschlüsselungssystemen dient. Der Kernel bringt zwei Treiber
-mit: libsodium (XChaCha20-Poly1305, X25519 Sealed Boxes, Ed25519; der Standard) und OpenPGP (GnuPG 2.1+,
-Curve25519-Schlüssel).
+mit Treibern, sodass ein gespeichertes Format mehreren Verschlüsselungssystemen dient. Der Kernel bringt drei Treiber
+mit: libsodium (XChaCha20-Poly1305, X25519 Sealed Boxes, Ed25519; der Standard), OpenPGP (GnuPG 2.1+,
+Curve25519-Schlüssel) und SSH-Schlüssel (das age-Format für ssh-ed25519- und ssh-rsa-Schlüssel, SSH-Signaturen).
 
 [Anleitungen](../README.md) · Siehe auch: [Geheimnisspeicher](../../funktionen/6.0/geheimnisspeicher.md)
 
@@ -113,6 +113,21 @@ Der geheime Teil eines Schlüssels liegt im Schlüsselbund des Knotens, geschüt
 Geheimnisspeicher (die Passphrase und der geschützte Schlüssel); ein Knoten eines Clusters, dessen Schlüsselbund ihn
 nicht hat, importiert ihn bei der ersten Verwendung. Werte, die für den öffentlichen Schlüssel eines Benutzers
 verschlüsselt sind, kann nur dieser Benutzer lesen, nie der Server.
+
+## SSH-Schlüssel
+
+Der SSH-Treiber verschlüsselt für öffentliche SSH-Schlüssel im Format [age](https://age-encryption.org/v1) und erzeugt
+SSH-Signaturen im Format von `ssh-keygen -Y sign`. Ed25519 erledigt PHP mit sodium; die Verschlüsselung für einen
+`ssh-rsa`-Schlüssel verwendet das Programm `openssl`. Hier erzeugte Schlüssel sind Ed25519; ihr geheimer Teil ist ein
+privater OpenSSH-Schlüssel, der nur im Geheimnisspeicher liegt.
+
+```bash
+./console exp:encryption:keys:generate --driver=ssh --label=site            # ssh-ed25519
+./console exp:encryption:keys:import --driver=ssh --owner=user:14 < id_ed25519.pub
+```
+
+Ein für den SSH-Schlüssel eines Benutzers verschlüsselter Wert ohne Umschlagkopf ist eine einfache age-Datei:
+`age -d -i ~/.ssh/id_ed25519` liest sie. Eine SSH-Signatur wird mit `ssh-keygen -Y verify -n exponential` geprüft.
 
 ## Das Protokoll
 
