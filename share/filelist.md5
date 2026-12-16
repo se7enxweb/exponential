@@ -3674,6 +3674,7 @@ a4048f8ac59e8dfa64b8412d8b751c1f  doc/changelogs/6.0/6.0.6.md
 47413b72481c822a7a6b621d984e9a62  doc/changelogs/6.0/6.0.8.md
 610b48c7a8a5bad574fbee57d4ec8ea0  doc/changelogs/6.0/6.0.9.md
 406db7d7822370489aedaea8e3e829d0  doc/changelogs/6.0/unreleased/README.md
+92c98a64ce92f4d5a4a98b6b2a327310  doc/changelogs/6.0/unreleased/headless-guide-more-clients.md
 16e70da72703957885d94fd2f97a0a25  doc/changelogs/README.md
 0c1895951409ad84bf2e63a6b5e9822c  doc/changelogs/extensions/AdminAid.md
 783edefb5d438cf48e79587a0e5de7d0  doc/changelogs/extensions/README.md
@@ -7567,7 +7568,7 @@ d333d13ae8621b5210de2e1ea86c1aaa  doc/eng-us/headless/content-classes.md
 587aebd0268826d83529f35bb19f36e0  doc/eng-us/headless/events-feed.md
 98d9551b6b5ec816199bb188a1a09174  doc/eng-us/headless/feature-sets.md
 57d05326715db8f1fc3859cdb0a2bde2  doc/eng-us/headless/feeds.md
-734fb97de59abfd5d4da6329b8eca47f  doc/eng-us/headless/headless-contract.md
+747eed14591e44db0fa1fc56749bc8db  doc/eng-us/headless/headless-contract.md
 7547292d23359433013bdd264cd1e885  doc/eng-us/headless/health-and-status.md
 b9c93cccd92d128397e271f2bbcf76bd  doc/eng-us/headless/i18n.md
 3e3784b053ec4395b1d9a6ad929e115d  doc/eng-us/headless/links.md
@@ -13985,7 +13986,7 @@ fa9c3a0063330326492d2e26107df05b  doc/eng-us/standards/security.md
 965ab8e3c5a29dc3c29e89f7f5a9c31c  doc/eng-us/standards/source-control-and-releases.md
 3c450149b7d5540ce380bf9bd94ea6d2  doc/eng-us/standards/testing-and-ci.md
 da415c78bc129f763956051975d39df0  doc/eng-us/standards/web-platform.md
-6c92286e61580ede7654322c3dc33e5b  doc/eng-us/translation-waves.md
+43e0da23bd35bd3bb3e8a086c850e435  doc/eng-us/translation-waves.md
 1bfe80927d309dbfdef43522262579d6  doc/ger-de/.dirnames.json
 3c976b142fa219cb538ea2bf1760ba53  doc/ger-de/.examples/descriptions/01-command-accesscheck.json
 0e81113b726d51b19af7e2cfe986c37e  doc/ger-de/.examples/descriptions/02-command-explogs-file.json
@@ -18160,7 +18161,7 @@ ea4074bdb3a490c3083c4fa6a67c28a6  doc/ger-de/headless/dienste-bruecke.md
 750fe1f4647878b394758b12e70bd204  doc/ger-de/headless/ereignis-feed.md
 a6999a917602510d16c9156bcaf6ab0e  doc/ger-de/headless/feeds.md
 98f1f5b4c0714ca1b8d1da813e9f19b2  doc/ger-de/headless/funktionsbereiche.md
-ba01721509fee65fb41df130636be7ac  doc/ger-de/headless/headless-vertrag.md
+5749ead48a486c25c10bdb533abaa521  doc/ger-de/headless/headless-vertrag.md
 c8fee310eeabb7d9642e8e66163a0667  doc/ger-de/headless/inhaltsklassen.md
 f09277a6026e3652ef09147d999ba1f3  doc/ger-de/headless/kollaboration.md
 550f36db3f1492eae3873819a2f8206b  doc/ger-de/headless/lesezeichen.md
@@ -24185,7 +24186,7 @@ c14434c498b33fd33143ddec39a92283  doc/ger-de/standards/sicherheit.md
 99d5dbfb2ca3f9100b186de9633679dd  doc/ger-de/standards/tests-und-ci.md
 f1b4a7cf645fcdcd0e1f0c602ecdd3b5  doc/ger-de/standards/versionsverwaltung-und-releases.md
 9e515575ffc50620e08b29cbb7a63894  doc/ger-de/standards/webplattform.md
-902092163062b144557feb5645afcc7e  doc/ger-de/uebersetzungswellen.md
+aeab6cf919ebec0f887712fa875f9ec4  doc/ger-de/uebersetzungswellen.md
 76f008d3210ea04134eb2cdd97114e19  doc/ger-de/wettbewerb/README.md
 8d3cd5e943f1c380226f1da2ccc1808f  doc/ger-de/wettbewerb/andere-sprachen.md
 2305f3b9ca92652ba7583ceae2a4ec7d  doc/ger-de/wettbewerb/php-cms-und-frameworks.md

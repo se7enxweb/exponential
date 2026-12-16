@@ -81,8 +81,24 @@ Clients are generated from the contract, in CI, never written by hand:
 - **Dart and Flutter**: [`exponentialcms_client`](https://pub.dev/packages/exponentialcms_client) on pub.dev
   (`dart pub add exponentialcms_client`), generated from the same core contract, with a small Flutter reader app as an
   example: [exponentialcms-example-flutter](https://github.com/se7enxweb/exponentialcms-example-flutter).
-- One repository per language follows the same pattern (`se7enxweb/exponentialcms-client-<language>`: PHP, Dart,
-  Swift, C++/Qt, Vala/GObject, Python), each generated and released from the contract by its CI, starting at 0.0.1.
+- **PHP**: [`se7enxweb/exponentialcms-client-php`](https://packagist.org/packages/se7enxweb/exponentialcms-client-php) on
+  Packagist (`composer require se7enxweb/exponentialcms-client-php`).
+- **Python**: [`exponentialcms-client`](https://pypi.org/project/exponentialcms-client/) on PyPI
+  (`pip install exponentialcms-client`), usable from PyQt and PyGObject applications too.
+- **Swift and Objective-C**: [exponentialcms-client-swift](https://github.com/se7enxweb/exponentialcms-client-swift), a
+  Swift Package Manager package for Linux and Apple platforms, listed on the
+  [Swift Package Index](https://swiftpackageindex.com/se7enxweb/exponentialcms-client-swift); from 0.0.2 with an
+  Objective-C bridge (the product `ExponentialClientObjC`) and SwiftUI reader examples for macOS, iOS/iPadOS and Mac
+  Catalyst.
+- **C++/Qt** for KDE and other Qt applications: [exponentialcms-client-qt](https://github.com/se7enxweb/exponentialcms-client-qt).
+- **Vala/GObject** for GNOME applications: [exponentialcms-client-vala](https://github.com/se7enxweb/exponentialcms-client-vala).
+- **Haiku**: [exponentialcms-client-haiku](https://github.com/se7enxweb/exponentialcms-client-haiku), native C++ on the
+  Network Kit, with a HaikuPorts recipe; the Qt client builds on Haiku too.
+- **Amiga**: [exponentialcms-client-amiga](https://github.com/se7enxweb/exponentialcms-client-amiga), a C89 library for
+  AmigaOS 3.x (68020+) on bsdsocket.library with HTTPS through AmiSSL, with a Shell command and an Intuition reader; it
+  also builds for AmigaOS 4.x and MorphOS (http only there), and every release carries LHA archives.
+
+Each client is generated and released from the contract by its own CI; the first version of each is 0.0.1.
 
 ## No Node.js on the server
 
