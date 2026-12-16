@@ -3,12 +3,12 @@
     "info": {
         "title": "Exponential content API",
         "description": "The content REST API of an Exponential site, generated from its content classes. Version 1 of the API; the build metadata of info.version is the schema hash.",
-        "version": "1.0.0+5ee6adedee7e",
+        "version": "1.0.0+7bce772daad2",
         "license": {
             "name": "GPL-2.0-or-later",
             "identifier": "GPL-2.0-or-later"
         },
-        "x-exponential-schema-hash": "5ee6adedee7e"
+        "x-exponential-schema-hash": "7bce772daad2"
     },
     "security": [
         {},
@@ -742,11 +742,115 @@
             },
             "Content": {
                 "description": "Content of any class.",
-                "allOf": [
-                    {
-                        "$ref": "#/components/schemas/ContentBase"
+                "type": "object",
+                "required": [
+                    "id",
+                    "remoteId",
+                    "classIdentifier",
+                    "className",
+                    "name",
+                    "language",
+                    "languages",
+                    "mainLanguage",
+                    "published",
+                    "modified",
+                    "ownerId",
+                    "sectionId",
+                    "mainLocationId",
+                    "url",
+                    "location",
+                    "href",
+                    "fields"
+                ],
+                "properties": {
+                    "id": {
+                        "type": "integer",
+                        "description": "The content object id."
+                    },
+                    "remoteId": {
+                        "type": "string"
+                    },
+                    "classIdentifier": {
+                        "type": "string"
+                    },
+                    "className": {
+                        "type": "string"
+                    },
+                    "name": {
+                        "type": "string",
+                        "description": "The name, in the translation read."
+                    },
+                    "language": {
+                        "type": "string",
+                        "description": "The translation the fields are read in (eng-GB)."
+                    },
+                    "languages": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        }
+                    },
+                    "mainLanguage": {
+                        "type": "string"
+                    },
+                    "published": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "format": "date-time"
+                    },
+                    "modified": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "format": "date-time"
+                    },
+                    "ownerId": {
+                        "type": [
+                            "integer",
+                            "null"
+                        ]
+                    },
+                    "sectionId": {
+                        "type": [
+                            "integer",
+                            "null"
+                        ]
+                    },
+                    "mainLocationId": {
+                        "type": [
+                            "integer",
+                            "null"
+                        ]
+                    },
+                    "url": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "description": "The address on the site, in this siteaccess."
+                    },
+                    "location": {
+                        "oneOf": [
+                            {
+                                "$ref": "#/components/schemas/Location"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ]
+                    },
+                    "href": {
+                        "type": "string",
+                        "description": "This content in the API."
+                    },
+                    "fields": {
+                        "type": "object",
+                        "additionalProperties": true
                     }
-                ]
+                }
             },
             "ContentBase": {
                 "type": "object",

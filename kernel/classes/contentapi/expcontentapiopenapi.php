@@ -227,7 +227,10 @@ class expContentApiOpenApi
         $schemas['Content'] = $union
             ? array( 'description' => 'Content of any class, told apart by classIdentifier.', 'oneOf' => $union,
                      'discriminator' => array( 'propertyName' => 'classIdentifier', 'mapping' => $mapping ) )
-            : array( 'description' => 'Content of any class.', 'allOf' => array( expContentApiFieldMapper::ref( 'ContentBase' ) ) );
+            // without classes: the properties of ContentBase themselves, not allOf. OpenAPI Generator dropped the 3.1
+            // nullable types ("type": ["string", "null"]) when it copied a property out of allOf, so the generated
+            // Content said published, location ... are never null, and real answers failed to decode
+            : array( 'description' => 'Content of any class.' ) + array_diff_key( $schemas['ContentBase'], array( 'description' => true ) );
         ksort( $schemas );
         ksort( $paths );
         $this->document = array(
