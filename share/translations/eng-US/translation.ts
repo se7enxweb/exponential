@@ -88678,5 +88678,9 @@ You will need to change the class of the node by using the swap functionality.</
         <source>The settings could not be written: %reason</source>
         <translation>The settings could not be written: %reason</translation>
     </message>
+    <message>
+        <source>Option texts of basket and order items (e.g. an engraving)</source>
+        <translation>Option texts of basket and order items (e.g. an engraving)</translation>
+    </message>
 </context>
 </TS>

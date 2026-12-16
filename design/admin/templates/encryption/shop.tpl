@@ -47,6 +47,7 @@
             {foreach $fields as $f}
             <label class="a4-check"><input type="checkbox" name="ShopEncryptionFields[]" value="{$f|wash}"{if $settings.fields|contains( $field_columns[$f] )} checked="checked"{/if} /> {if eq( $f, 'account' )}{'Account data: name, e-mail, addresses, phone, company, VAT id'|i18n( 'design/admin/encryption' )}{else}{'Extra data of the account handler'|i18n( 'design/admin/encryption' )}{/if}</label>
             {/foreach}
+            <label class="a4-check"><input type="checkbox" name="ShopEncryptionFields[]" value="item_options"{if $settings.extras|contains( 'item_options' )} checked="checked"{/if} /> {'Option texts of basket and order items (e.g. an engraving)'|i18n( 'design/admin/encryption' )}</label>
         </fieldset>
         <div class="a4-grid">
             <div class="a4-field">

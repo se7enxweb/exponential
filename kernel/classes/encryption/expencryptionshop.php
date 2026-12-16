@@ -32,6 +32,9 @@ class expEncryptionShop
 {
     const FIELDS = array( 'account' => 'data_text_1', 'account_extra' => 'data_text_2' );
 
+    /** Further things a siteaccess can encrypt (FieldList), besides the order's fields */
+    const EXTRAS = array( 'item_options' );
+
     /** @var array|null siteaccess => settings, for tests */
     public static $settingsForTest = null;
 
@@ -73,14 +76,19 @@ class expEncryptionShop
     public static function normalize( array $values )
     {
         $fields = array();
+        $extras = array();
         foreach ( isset( $values['FieldList'] ) ? (array)$values['FieldList'] : array_keys( self::FIELDS ) as $name )
         {
             if ( isset( self::FIELDS[$name] ) )
                 $fields[] = self::FIELDS[$name];
+            else if ( in_array( $name, self::EXTRAS, true ) )
+                $extras[] = $name;
         }
         return array( 'enabled' => isset( $values['Enabled'] ) && $values['Enabled'] === 'enabled',
+                      'extras' => $extras,
                       'mail' => isset( $values['MailMode'] ) && $values['MailMode'] === 'plain' ? 'plain' : 'notice',
                       'retention' => isset( $values['RetentionDays'] ) ? max( 0, (int)$values['RetentionDays'] ) : 0,
+                      'order_keys' => !isset( $values['OrderKeys'] ) || $values['OrderKeys'] !== 'disabled',
                       'fields' => $fields,
                       'search' => isset( $values['SearchMode'] ) && $values['SearchMode'] === 'none' ? 'none' : 'blind',
                       'key' => isset( $values['KeyId'] ) ? trim( (string)$values['KeyId'] ) : '' );
@@ -144,12 +152,188 @@ class expEncryptionShop
             $raw = $order->rawAttribute( $field );
             if ( !is_string( $raw ) || $raw === '' || expEncryptionEnvelope::looksLike( $raw ) )
                 continue;
-            $key = $key ?: self::key( $siteaccess );
+            $key = $key ?: ( $settings['order_keys'] ? self::orderKey( $order, $siteaccess ) : self::key( $siteaccess ) );
             $order->setAttribute( $field, $encryption->encrypt( $raw, array( 'key' => $key, 'context' => self::context( $siteaccess, $field ) ) ) );
         }
         $email = $order->rawAttribute( 'email' );
         if ( is_string( $email ) && $email !== '' && !expEncryptionContent::isBlindToken( $email ) )
             $order->setAttribute( 'email', $settings['search'] === 'blind' ? self::emailToken( $siteaccess, $email ) : '' );
+    }
+
+    /**
+     * eZPersistentObject::storeObject() is about to write an option text of a basket or order item: encrypted under the
+     * key of the current siteaccess when its FieldList names item_options (context opt:<siteaccess>).
+     *
+     * @param eZProductCollectionItemOption $option
+     */
+    public static function beforeStoreOption( eZProductCollectionItemOption $option )
+    {
+        $siteaccess = isset( $GLOBALS['eZCurrentAccess']['name'] ) ? (string)$GLOBALS['eZCurrentAccess']['name'] : '';
+        if ( self::$currentSiteaccessForTest !== null )
+            $siteaccess = self::$currentSiteaccessForTest;
+        $settings = self::settings( $siteaccess );
+        if ( !$settings['enabled'] || !in_array( 'item_options', $settings['extras'], true ) || !expEncryption::enabled() )
+            return;
+        $encryption = expEncryption::instance();
+        foreach ( array( 'name', 'value' ) as $field )
+        {
+            $raw = $option->attribute( $field );
+            if ( is_string( $raw ) && $raw !== '' && !expEncryptionEnvelope::looksLike( $raw ) )
+                $option->setAttribute( $field, $encryption->encrypt( $raw, array( 'key' => self::key( $siteaccess ), 'context' => self::context( $siteaccess, 'opt' ) ) ) );
+        }
+    }
+
+    /** @var string|null the siteaccess of the request, for tests */
+    public static $currentSiteaccessForTest = null;
+
+    /**
+     * An encrypted option text for the current user: who may read the order of the item (or the request that wrote it,
+     * or trusted kernel work), else ''.
+     *
+     * @param eZProductCollectionItemOption $option
+     * @param string $stored
+     * @return string
+     */
+    public static function readOption( eZProductCollectionItemOption $option, $stored )
+    {
+        $described = expEncryptionEnvelope::describe( $stored );
+        if ( $described === null || strpos( $described['context'], 'ord:' ) !== 0 || substr( $described['context'], -4 ) !== ':opt' )
+            return '';
+        $encryption = expEncryption::instance();
+        $allowed = $encryption->isOwn( $stored ) || expEncryptionAccess::isSystem();
+        if ( !$allowed )
+        {
+            $order = self::orderOfItem( (int)$option->attribute( 'item_id' ) );
+            // a basket item not ordered yet: only the request (session) that added it saw it
+            $allowed = $order instanceof eZOrder && self::canDecryptOrder( $order );
+        }
+        if ( !$allowed )
+            return '';
+        $plain = $encryption->decrypt( $stored, array( 'context' => $described['context'] ) );
+        return $plain === null ? '' : $plain;
+    }
+
+    /**
+     * The order an item of a product collection belongs to, or null.
+     *
+     * @param int $itemID
+     * @return eZOrder|null
+     */
+    public static function orderOfItem( $itemID )
+    {
+        $item = eZPersistentObject::fetchObject( eZProductCollectionItem::definition(), array( 'productcollection_id' ), array( 'id' => (int)$itemID ), false );
+        if ( !is_array( $item ) )
+            return null;
+        $order = eZPersistentObject::fetchObject( eZOrder::definition(), null, array( 'productcollection_id' => (int)$item['productcollection_id'], 'is_temporary' => 0 ) );
+        return $order instanceof eZOrder ? $order : null;
+    }
+
+    /**
+     * Stores a generated file of an order (an invoice or delivery note PDF, a shipping label, an export) encrypted at
+     * rest through the cluster file handler (local disk, DFS or S3 alike): <storage>/encrypted-orders/<order id>/<name>.enc,
+     * the bytes as an envelope under the order's data key (or the siteaccess key). Without shop encryption for the
+     * order's siteaccess the file is stored as it is.
+     *
+     * @param eZOrder $order
+     * @param string $name a file name: [A-Za-z0-9_.-]
+     * @param string $bytes
+     * @return string the path the file was stored at
+     */
+    public static function storeOrderFile( eZOrder $order, $name, $bytes )
+    {
+        $name = preg_replace( '/[^A-Za-z0-9_.-]/', '_', (string)$name );
+        $siteaccess = self::siteaccessOf( $order );
+        $settings = self::settings( $siteaccess );
+        $dir = eZSys::storageDirectory() . '/encrypted-orders/' . (int)$order->attribute( 'id' ) . '/';
+        if ( !$settings['enabled'] )
+        {
+            eZClusterFileHandler::instance( $dir . $name )->storeContents( (string)$bytes, 'orderfile', 'application/octet-stream' );
+            return $dir . $name;
+        }
+        $key = $settings['order_keys'] ? self::orderKey( $order, $siteaccess ) : self::key( $siteaccess );
+        $envelope = expEncryption::instance()->encrypt( (string)$bytes, array( 'key' => $key, 'context' => self::context( $siteaccess, 'file' ), 'compress' => true ) );
+        eZClusterFileHandler::instance( $dir . $name . '.enc' )->storeContents( $envelope, 'orderfile', 'application/octet-stream' );
+        expEncryptionAudit::record( 'shop.file', array( 'context' => self::context( $siteaccess, 'file' ), 'object' => (int)$order->attribute( 'id' ), 'key' => $key->id ) );
+        return $dir . $name . '.enc';
+    }
+
+    /**
+     * Reads a file of storeOrderFile() for the current user: the bytes when they may read the order, else null.
+     *
+     * @param eZOrder $order
+     * @param string $name
+     * @return string|null
+     */
+    public static function readOrderFile( eZOrder $order, $name )
+    {
+        $name = preg_replace( '/[^A-Za-z0-9_.-]/', '_', (string)$name );
+        $dir = eZSys::storageDirectory() . '/encrypted-orders/' . (int)$order->attribute( 'id' ) . '/';
+        $handler = eZClusterFileHandler::instance( $dir . $name . '.enc' );
+        if ( !$handler->exists() )
+        {
+            $plain = eZClusterFileHandler::instance( $dir . $name );
+            return $plain->exists() ? (string)$plain->fetchContents() : null;
+        }
+        if ( !self::canDecryptOrder( $order ) )
+            return null;
+        $siteaccess = self::siteaccessOf( $order );
+        $bytes = expEncryption::instance()->decrypt( (string)$handler->fetchContents(), array( 'context' => self::context( $siteaccess, 'file' ) ) );
+        if ( $bytes !== null )
+        {
+            expEncryptionAudit::noteDecrypt( self::context( $siteaccess, 'file' ), (int)$order->attribute( 'id' ) );
+            expEncryptionCachePolicy::decryptedShown( 'never' );
+        }
+        return $bytes;
+    }
+
+    /**
+     * The data key of one order ([EncryptionSettings] OrderKeys, on by default): the key its stored fields already
+     * name, else a new sodium key (owner order:<siteaccess>) wrapped by the siteaccess's key. Removing it
+     * (crypto-shredding, anonymize()) makes the order's personal data unreadable without touching another order.
+     *
+     * @param eZOrder $order
+     * @param string $siteaccess
+     * @return expEncryptionKey
+     */
+    public static function orderKey( eZOrder $order, $siteaccess )
+    {
+        $store = expEncryption::instance()->keyStore();
+        foreach ( array( 'data_text_1', 'data_text_2' ) as $field )
+        {
+            $described = expEncryptionEnvelope::describe( $order->rawAttribute( $field ) );
+            if ( $described !== null && strpos( $described['key'], 'order-' ) === 0 )
+            {
+                $key = $store->get( $described['key'] );
+                if ( $key !== null && $key->isActive() )
+                    return $key;
+            }
+        }
+        $sodium = expEncryption::instance()->registry()->get( expEncryptionSodiumDriver::NAME );
+        $key = $sodium->generateKey( array( 'kind' => expEncryptionKey::KIND_SECRET, 'owner' => 'order:' . preg_replace( '/[^A-Za-z0-9_.-]/', '_', (string)$siteaccess ),
+                                            'label' => 'Order data key' ) );
+        $key->id = 'order-' . substr( $key->fingerprint, 0, 20 );
+        if ( !$store->addWrapped( $key, self::key( $siteaccess ) ) )
+            throw new RuntimeException( 'expEncryptionShop: the data key of the order could not be kept (./console exp:upgrade --apply)' );
+        return $key;
+    }
+
+    /**
+     * Destroys the data keys of an order (crypto-shredding).
+     *
+     * @param eZOrder $order
+     * @return int keys destroyed
+     */
+    public static function shredOrder( eZOrder $order )
+    {
+        $store = expEncryption::instance()->keyStore();
+        $done = array();
+        foreach ( array( 'data_text_1', 'data_text_2' ) as $field )
+        {
+            $described = expEncryptionEnvelope::describe( $order->rawAttribute( $field ) );
+            if ( $described !== null && strpos( $described['key'], 'order-' ) === 0 && !isset( $done[$described['key']] ) && $store->shred( $described['key'] ) )
+                $done[$described['key']] = true;
+        }
+        return count( $done );
     }
 
     /**
@@ -365,7 +549,7 @@ class expEncryptionShop
                     if ( $raw === '' )
                         continue;
                     $isEnvelope = expEncryptionEnvelope::looksLike( $raw );
-                    if ( $settings['enabled'] ? ( !$isEnvelope && in_array( $field, $settings['fields'], true ) ) || ( $isEnvelope && ( expEncryptionEnvelope::describe( $raw )['key'] ?? '' ) !== $keyID ) : $isEnvelope )
+                    if ( $settings['enabled'] ? ( !$isEnvelope && in_array( $field, $settings['fields'], true ) ) || ( $isEnvelope && !in_array( expEncryptionEnvelope::describe( $raw )['key'] ?? '', array( $keyID ), true ) && strpos( expEncryptionEnvelope::describe( $raw )['key'] ?? '', 'order-' ) !== 0 ) : $isEnvelope )
                         $pending = true;
                 }
                 if ( !$pending )
@@ -443,6 +627,8 @@ class expEncryptionShop
                 $order = eZOrder::fetch( $id );
                 if ( !$order instanceof eZOrder )
                     continue;
+                // its own data keys first: a copy of the order elsewhere (a replica, an export) stays unreadable too
+                self::shredOrder( $order );
                 $order->setAttribute( 'data_text_1', '' );
                 $order->setAttribute( 'data_text_2', '' );
                 $order->setAttribute( 'email', '' );
@@ -500,7 +686,7 @@ class expEncryptionShop
         $editor->clearArray( $block, 'FieldList' );
         foreach ( (array)( $settings['fields'] ?? array() ) as $name )
         {
-            if ( isset( self::FIELDS[$name] ) )
+            if ( isset( self::FIELDS[$name] ) || in_array( $name, self::EXTRAS, true ) )
                 $editor->add( $block, 'FieldList', $name );
         }
         $editor->set( $block, 'SearchMode', ( $settings['search'] ?? 'blind' ) === 'none' ? 'none' : 'blind' );
