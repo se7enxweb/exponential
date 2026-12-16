@@ -2,14 +2,26 @@
 # (share/api/exponential-core.openapi.json, kept current by expContentApiOpenApiTest) is valid OpenAPI 3.1, and
 # TypeScript generated from it with @exponentialcms/codegen type-checks in strict mode. Node runs here only, in CI:
 # the kernel itself never needs it.
+#
+# contract-check: a pull request may change the core document only compatibly. The document of its base branch is the
+# baseline; exp:api:contract:check --current compares the pull request's document with it and exits 1 on a breaking
+# change (a class, path or field removed without deprecation, a changed type or nullability), which fails the run.
+#
+# no-node: the default installation needs no Node.js. The kernel's container image (docker/Dockerfile, stage build)
+# is built, the job asserts that no node, npm, npx, yarn, pnpm, bun or corepack is in it, installs a site on SQLite
+# with exp:install inside it and runs the contract tests there.
 name: API contract
 
 on:
   push:
     branches: [main]
-    paths: ['share/api/**', 'kernel/classes/contentapi/**', '.github/workflows/api-contract.yml']
+    paths: ['share/api/**', 'kernel/classes/contentapi/**', 'kernel/classes/graphql/**', 'kernel/classes/apikey/**',
+            'kernel/private/classes/commands/expapi*.php', 'kernel/private/classes/commands/expgraphql*.php',
+            'settings/graphql.ini', 'settings/rest.ini', 'composer.json', 'docker/**', '.github/workflows/api-contract.yml']
   pull_request:
-    paths: ['share/api/**', 'kernel/classes/contentapi/**', '.github/workflows/api-contract.yml']
+    paths: ['share/api/**', 'kernel/classes/contentapi/**', 'kernel/classes/graphql/**', 'kernel/classes/apikey/**',
+            'kernel/private/classes/commands/expapi*.php', 'kernel/private/classes/commands/expgraphql*.php',
+            'settings/graphql.ini', 'settings/rest.ini', 'composer.json', 'docker/**', '.github/workflows/api-contract.yml']
 
 permissions:
   contents: read
@@ -52,3 +64,64 @@ jobs:
           node codegen/dist/esm/cli.js --openapi "$GITHUB_WORKSPACE/share/api/exponential-core.openapi.json" --out generated/exponential.ts
           npx tsc --strict --noUncheckedIndexedAccess --exactOptionalPropertyTypes --noUnusedLocals --target ES2022 \
             --module NodeNext --moduleResolution NodeNext --lib ES2022,DOM --noEmit generated/exponential.ts
+
+  contract-check:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          coverage: none
+          tools: composer:v2
+      - name: Install dependencies
+        run: composer install --no-dev --no-scripts --prefer-dist --no-progress --no-interaction --ignore-platform-reqs
+      - name: The core contract of the pull request is compatible with its base
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          base="$RUNNER_TEMP/base.openapi.json"
+          if ! git show "$BASE_SHA:share/api/exponential-core.openapi.json" > "$base" 2>/dev/null; then
+            echo "SKIP the base has no core document yet"; exit 0
+          fi
+          php bin/php/expapicontractcheck.php --against="$base" --current=share/api/exponential-core.openapi.json
+
+  no-node:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+      - name: Build the kernel image (stage build, PHP 8.3)
+        run: docker build -f docker/Dockerfile --build-arg PHP_VERSION=8.3 --target build -t exp-no-node .
+      - name: No Node.js in the image
+        run: |
+          docker run --rm --entrypoint sh exp-no-node -c '
+            found=0
+            for b in node nodejs npm npx yarn pnpm bun corepack; do
+              if command -v "$b" >/dev/null 2>&1; then echo "FAIL $b found: $(command -v "$b")"; found=1; fi
+            done
+            [ "$found" = 0 ] && echo "PASS no node, npm, npx, yarn, pnpm, bun or corepack"
+            exit "$found"'
+      - name: Install a site on SQLite and run the contract tests, without Node.js
+        run: |
+          pw="Ci-NoNode-$(openssl rand -hex 12)"
+          echo "::add-mask::$pw"
+          # the image carries no tests: the checkout's are mounted
+          docker run --rm -e PW="$pw" -e EXP_TELEMETRY_CHANNEL_INTERNAL=1 -e EXP_TEST_THROWAWAY=disabled \
+            -v "$GITHUB_WORKSPACE/tests:/var/www/exponential/tests" --entrypoint sh exp-no-node -c '
+            set -e
+            # the test tools only (PHPUnit); still no Node.js
+            composer update --no-progress --no-interaction --ignore-platform-req=ext-mongodb --ignore-platform-req=ext-oci8
+            for b in node npm npx; do ! command -v "$b" >/dev/null 2>&1; done
+            php bin/php/console exp:install --apply --db=sqlite --password="$PW" --url=http://127.0.0.1 \
+              --email=nospam@exponential.earth --allow-root-user
+            ls settings/siteaccess/site settings/siteaccess/admin >/dev/null
+            php vendor/bin/phpunit --colors=always tests/tests/kernel/NoNodeInDefaultInstallTest.php
+            php vendor/bin/phpunit --colors=always tests/tests/kernel/classes/contentapi
+            php vendor/bin/phpunit --colors=always tests/tests/kernel/classes/graphql/expGraphQLSchemaTest.php
+            php bin/php/expapicontractcheck.php --allow-root-user --against=share/api/exponential-core.openapi.json \
+              --current=share/api/exponential-core.openapi.json'
