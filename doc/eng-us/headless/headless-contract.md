@@ -90,8 +90,28 @@ Clients are generated from the contract, in CI, never written by hand:
   [Swift Package Index](https://swiftpackageindex.com/se7enxweb/exponentialcms-client-swift); from 0.0.2 with an
   Objective-C bridge (the product `ExponentialClientObjC`) and SwiftUI reader examples for macOS, iOS/iPadOS and Mac
   Catalyst.
+- **Ruby**: [`exponentialcms-client`](https://rubygems.org/gems/exponentialcms-client) on RubyGems
+  (`gem install exponentialcms-client`), for Ruby 3.1+, with Faraday 2 and the problems as exceptions.
+- **Rust**: [`exponentialcms-client`](https://crates.io/crates/exponentialcms-client) on crates.io
+  (`cargo add exponentialcms-client`, [docs.rs](https://docs.rs/exponentialcms-client/0.0.1/exponentialcms_client/)),
+  async with reqwest and Tokio, with an optional blocking feature.
+- **Go**: [`exponentialcms-client-go`](https://pkg.go.dev/github.com/se7enxweb/exponentialcms-client-go)
+  (`go get github.com/se7enxweb/exponentialcms-client-go@v0.0.1`), on the standard library's net/http.
+- **.NET (C#)**: [`ExponentialCMS.Client`](https://www.nuget.org/packages/ExponentialCMS.Client) on NuGet
+  (`dotnet add package ExponentialCMS.Client`), for .NET 8 and .NET Standard 2.0 (.NET Framework 4.6.2+, Unity, MAUI).
+- **PowerShell**: [`ExponentialCMS`](https://www.powershellgallery.com/packages/ExponentialCMS) on the PowerShell
+  Gallery (`Install-Module ExponentialCMS`), a module on the .NET client for Windows PowerShell 5.1 and PowerShell 7.
+- **Kotlin and Java**: [exponentialcms-client-kotlin](https://github.com/se7enxweb/exponentialcms-client-kotlin) for Android (API 24+) and the
+  JVM (11+), from GitHub Releases and GitHub Packages
+  (`implementation("earth.exponential:exponentialcms-client:0.0.1")`).
 - **C++/Qt** for KDE and other Qt applications: [exponentialcms-client-qt](https://github.com/se7enxweb/exponentialcms-client-qt).
 - **Vala/GObject** for GNOME applications: [exponentialcms-client-vala](https://github.com/se7enxweb/exponentialcms-client-vala).
+- **C++/WinRT**: [exponentialcms-client-cppwinrt](https://github.com/se7enxweb/exponentialcms-client-cppwinrt), header-only on
+  Windows.Web.Http, for desktop and packaged apps on Windows 10 1809 and later.
+- **C for Windows**: [exponentialcms-client-win32](https://github.com/se7enxweb/exponentialcms-client-win32), on WinHTTP from Windows 7 SP1 to 11
+  (x86, x64, ARM64), with a legacy build for Windows 2000 to Vista, `expcat.exe` and the reader `ExpReader.exe`.
+- **C for DOS**: [exponentialcms-client-dos](https://github.com/se7enxweb/exponentialcms-client-dos), 32-bit DOS with DJGPP, Watt-32 and a packet
+  driver, TLS through Mbed TLS, with `EXPCAT.EXE` and the text-mode reader `EXPREAD.EXE`.
 - **Haiku**: [exponentialcms-client-haiku](https://github.com/se7enxweb/exponentialcms-client-haiku), native C++ on the
   Network Kit, with a HaikuPorts recipe; the Qt client builds on Haiku too.
 - **Amiga**: [exponentialcms-client-amiga](https://github.com/se7enxweb/exponentialcms-client-amiga), a C89 library for
