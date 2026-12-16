@@ -668,6 +668,14 @@
         <source>OK stores the class and updates its objects; Apply stores it and keeps the form open; Cancel throws away the changes and goes back to the page you came from.</source>
         <translation>OK späichert d'Klass an aktualiséiert hir Objeten; Uwenden späichert se a léisst de Formulaire op; Ofbriechen verwerft d'Ännerungen a geet zréck op d'Säit, vun där Dir koumt.</translation>
     </message>
+    <message>
+        <source>Removing fields changes the API contract.</source>
+        <translation>D&apos;Ewechhuele vu Felder ännert den API-Kontrakt.</translation>
+    </message>
+    <message>
+        <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
+        <translation>Wann Dir op OK dréckt, verloossen dës Felder d&apos;Klass. Clientë vun der Inhalts-API a vu GraphQL behalen se als veralt Felder, déi null liesen, bis zur nächster Versioun, duerno sinn se fort:</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>
@@ -62419,6 +62427,22 @@ Dir musst d'Klass vum Knuet mat der Tauschfunktioun änneren.</translation>
     <message>
         <source>The key "%name" is revoked. Requests with it are refused from now on.</source>
         <translation>De Schlëssel "%name" ass widderruff. Ufroe domat ginn elo refuséiert.</translation>
+    </message>
+    <message>
+        <source>Content classes</source>
+        <translation>Inhaltsklassen</translation>
+    </message>
+    <message>
+        <source>Sections</source>
+        <translation>Sektiounen</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every class you may read. Chosen: only these, in every API and in the contract the key reads.</source>
+        <translation>Näischt ausgewielt: de Schlëssel erreecht all Klass, déi Dir liese dierft. Ausgewielt: nëmmen dës, an all API an am Kontrakt, deen de Schlëssel liest.</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every section you may read. Chosen: only content in these sections.</source>
+        <translation>Näischt ausgewielt: de Schlëssel erreecht all Sektioun, déi Dir liese dierft. Ausgewielt: nëmmen Inhalt an dëse Sektiounen.</translation>
     </message>
 </context>
 <context>

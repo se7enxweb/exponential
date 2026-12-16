@@ -668,6 +668,14 @@
         <source>OK stores the class and updates its objects; Apply stores it and keeps the form open; Cancel throws away the changes and goes back to the page you came from.</source>
         <translation>Zvakanaka inochengetedza kirasi uye inovandudza zvinhu zvayo; Shandisa inoichengetedza ichichengetedza fomu yakavhurika; Kanzura inorasa shanduko ichidzokera kupeji ramakabva.</translation>
     </message>
+    <message>
+        <source>Removing fields changes the API contract.</source>
+        <translation>Kubvisa minda kunoshandura chibvumirano che API.</translation>
+    </message>
+    <message>
+        <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
+        <translation>Paunodzvanya Zvakanaka, minda iyi inobva mukirasi. Vatengi ve API yezvirimo ne GraphQL vanoichengeta seminda yakasiiwa inoverenga null kusvikira pakuburitswa kunotevera, ipapo inobva yabviswa:</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>
@@ -62419,6 +62427,22 @@ Munofanira kuchinja kirasi yenodhi muchishandisa kushandurana.</translation>
     <message>
         <source>The key "%name" is revoked. Requests with it are refused from now on.</source>
         <translation>Kiyi “%name” yabviswa mvumo. Zvikumbiro zvinoishandisa zvinorambwa kubva zvino.</translation>
+    </message>
+    <message>
+        <source>Content classes</source>
+        <translation>Makirasi ezvirimo</translation>
+    </message>
+    <message>
+        <source>Sections</source>
+        <translation>Zvikamu</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every class you may read. Chosen: only these, in every API and in the contract the key reads.</source>
+        <translation>Hapana chasarudzwa: kiyi inosvika kumakirasi ese aunobvumirwa kuverenga. Zvasarudzwa: izvi chete, mune API yega yega uye muchibvumirano chinoverengwa nekiyi.</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every section you may read. Chosen: only content in these sections.</source>
+        <translation>Hapana chasarudzwa: kiyi inosvika kuzvikamu zvese zvaunobvumirwa kuverenga. Zvasarudzwa: zvirimo muzvikamu izvi chete.</translation>
     </message>
 </context>
 <context>

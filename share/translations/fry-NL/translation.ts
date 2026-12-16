@@ -668,6 +668,14 @@
         <source>OK stores the class and updates its objects; Apply stores it and keeps the form open; Cancel throws away the changes and goes back to the page you came from.</source>
         <translation>OK bewarret de klasse en wurket de objekten by; Tapasse bewarret har en hâldt it formulier iepen; Annulearje smyt de wizigingen fuort en giet werom nei de side dêr't jo wei kamen.</translation>
     </message>
+    <message>
+        <source>Removing fields changes the API contract.</source>
+        <translation>It fuortheljen fan fjilden feroaret it API-kontrakt.</translation>
+    </message>
+    <message>
+        <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
+        <translation>As jo op OK drukke, ferlitte dizze fjilden de klasse. Kliïnten fan de ynhâlds-API en GraphQL hâlde se as ferâldere fjilden dy&apos;t null lêze oant de folgjende útjefte, dêrnei binne se fuort:</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>
@@ -62419,6 +62427,22 @@ Jo moatte de klasse fan it knooppunt wizigje mei de wikselfunksje.</translation>
     <message>
         <source>The key "%name" is revoked. Requests with it are refused from now on.</source>
         <translation>De kaai "%name" is ynlutsen. Fersiken mei dizze kaai wurde fan no ôf wegere.</translation>
+    </message>
+    <message>
+        <source>Content classes</source>
+        <translation>Ynhâldsklassen</translation>
+    </message>
+    <message>
+        <source>Sections</source>
+        <translation>Seksjes</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every class you may read. Chosen: only these, in every API and in the contract the key reads.</source>
+        <translation>Neat keazen: de kaai berikt elke klasse dy&apos;t jo lêze meie. Keazen: allinnich dizze, yn elke API en yn it kontrakt dat de kaai lêst.</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every section you may read. Chosen: only content in these sections.</source>
+        <translation>Neat keazen: de kaai berikt elke seksje dy&apos;t jo lêze meie. Keazen: allinnich ynhâld yn dizze seksjes.</translation>
     </message>
 </context>
 <context>

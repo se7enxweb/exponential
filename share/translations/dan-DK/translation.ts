@@ -678,6 +678,14 @@
         <source>Edit &lt;%class_name&gt; [Class]</source>
         <translation type="obsolete">Rediger &lt;%class_name&gt; [Class]</translation>
     </message>
+    <message>
+        <source>Removing fields changes the API contract.</source>
+        <translation>Fjernelse af felter ændrer API-kontrakten.</translation>
+    </message>
+    <message>
+        <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
+        <translation>Når du trykker på OK, forlader disse felter klassen. Klienter af indholds-API&apos;et og GraphQL beholder dem som forældede felter, der læser null indtil næste udgivelse, og derefter er de væk:</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>
@@ -62795,6 +62803,22 @@ Du skal ændre knudens klasse med ombytningsfunktionen.</translation>
     <message>
         <source>The key &quot;%name&quot; is revoked. Requests with it are refused from now on.</source>
         <translation>Nøglen &quot;%name&quot; er tilbagekaldt. Forespørgsler med den afvises fra nu af.</translation>
+    </message>
+    <message>
+        <source>Content classes</source>
+        <translation>Indholdsklasser</translation>
+    </message>
+    <message>
+        <source>Sections</source>
+        <translation>Sektioner</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every class you may read. Chosen: only these, in every API and in the contract the key reads.</source>
+        <translation>Intet valgt: nøglen når hver klasse, du må læse. Valgt: kun disse, i alle API&apos;er og i den kontrakt, nøglen læser.</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every section you may read. Chosen: only content in these sections.</source>
+        <translation>Intet valgt: nøglen når hver sektion, du må læse. Valgt: kun indhold i disse sektioner.</translation>
     </message>
 </context>
 <context>

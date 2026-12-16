@@ -666,6 +666,14 @@
         <source>OK stores the class and updates its objects; Apply stores it and keeps the form open; Cancel throws away the changes and goes back to the page you came from.</source>
         <translation>சரி என்பது வகுப்பைச் சேமித்து அதன் பொருட்களைப் புதுப்பிக்கும்; பயன்படுத்து என்பது சேமித்து படிவத்தைத் திறந்தே வைத்திருக்கும்; ரத்துசெய் என்பது மாற்றங்களை நிராகரித்து நீங்கள் வந்த பக்கத்திற்குத் திரும்பும்.</translation>
     </message>
+    <message>
+        <source>Removing fields changes the API contract.</source>
+        <translation>புலங்களை நீக்குவது API ஒப்பந்தத்தை மாற்றுகிறது.</translation>
+    </message>
+    <message>
+        <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
+        <translation>நீங்கள் சரி அழுத்தும்போது, இந்தப் புலங்கள் வகுப்பிலிருந்து நீங்கும். உள்ளடக்க API மற்றும் GraphQL இன் கிளையன்ட்கள் அடுத்த வெளியீடு வரை இவற்றை null தரும் நீக்கத்திற்குரிய புலங்களாக வைத்திருக்கும், பின்னர் அவை நீக்கப்படும்:</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>
@@ -62398,6 +62406,22 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>The key "%name" is revoked. Requests with it are refused from now on.</source>
         <translation>“%name” விசை ரத்துசெய்யப்பட்டது. இனி அதனுடன் வரும் கோரிக்கைகள் நிராகரிக்கப்படும்.</translation>
+    </message>
+    <message>
+        <source>Content classes</source>
+        <translation>உள்ளடக்க வகுப்புகள்</translation>
+    </message>
+    <message>
+        <source>Sections</source>
+        <translation>பிரிவுகள்</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every class you may read. Chosen: only these, in every API and in the contract the key reads.</source>
+        <translation>எதுவும் தேர்ந்தெடுக்கப்படவில்லை: நீங்கள் படிக்கக்கூடிய ஒவ்வொரு வகுப்பையும் விசை அணுகும். தேர்ந்தெடுக்கப்பட்டவை: இவை மட்டும், ஒவ்வொரு API இலும் விசை படிக்கும் ஒப்பந்தத்திலும்.</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every section you may read. Chosen: only content in these sections.</source>
+        <translation>எதுவும் தேர்ந்தெடுக்கப்படவில்லை: நீங்கள் படிக்கக்கூடிய ஒவ்வொரு பிரிவையும் விசை அணுகும். தேர்ந்தெடுக்கப்பட்டவை: இந்தப் பிரிவுகளில் உள்ள உள்ளடக்கம் மட்டும்.</translation>
     </message>
 </context>
 <context>

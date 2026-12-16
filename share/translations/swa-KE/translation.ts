@@ -666,6 +666,14 @@
         <source>OK stores the class and updates its objects; Apply stores it and keeps the form open; Cancel throws away the changes and goes back to the page you came from.</source>
         <translation>Sawa huhifadhi darasa na kusasisha vitu vyake; Tumia huhifadhi na kuacha fomu wazi; Ghairi hutupa mabadiliko na kurudi kwenye ukurasa ulikotoka.</translation>
     </message>
+    <message>
+        <source>Removing fields changes the API contract.</source>
+        <translation>Kuondoa sehemu za data kunabadilisha mkataba wa API.</translation>
+    </message>
+    <message>
+        <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
+        <translation>Unapobonyeza Sawa, sehemu hizi za data zinaondoka kwenye darasa. Wateja wa API ya maudhui na GraphQL wanazihifadhi kama sehemu za data zilizopitwa na wakati zinazosoma null hadi toleo lijalo, kisha zinatoweka:</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>
@@ -62398,6 +62406,22 @@ Utahitaji kubadilisha darasa la nodi kwa kutumia utendaji wa kubadilisha nafasi.
     <message>
         <source>The key "%name" is revoked. Requests with it are refused from now on.</source>
         <translation>Ufunguo &quot;%name&quot; umefutwa. Maombi yenye ufunguo huo yanakataliwa kuanzia sasa.</translation>
+    </message>
+    <message>
+        <source>Content classes</source>
+        <translation>Madarasa ya maudhui</translation>
+    </message>
+    <message>
+        <source>Sections</source>
+        <translation>Sehemu</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every class you may read. Chosen: only these, in every API and in the contract the key reads.</source>
+        <translation>Hakuna kilichochaguliwa: ufunguo unafikia kila darasa unaloruhusiwa kusoma. Vilivyochaguliwa: haya tu, katika kila API na katika mkataba ambao ufunguo unasoma.</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every section you may read. Chosen: only content in these sections.</source>
+        <translation>Hakuna kilichochaguliwa: ufunguo unafikia kila sehemu unayoruhusiwa kusoma. Vilivyochaguliwa: maudhui katika sehemu hizi tu.</translation>
     </message>
 </context>
 <context>

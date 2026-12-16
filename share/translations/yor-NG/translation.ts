@@ -666,6 +666,14 @@
         <source>OK stores the class and updates its objects; Apply stores it and keeps the form open; Cancel throws away the changes and goes back to the page you came from.</source>
         <translation>O DÁA yóò fi kíláàsì pamọ́, yóò sì ṣe àtúnṣe àwọn ohun rẹ̀; Lò yóò fi pamọ́, yóò sì jẹ́ kí fọ́ọ̀mù wà ní ṣíṣí; Fagilé yóò pa àwọn àyípadà tì, yóò sì padà sí ojú ìwé tí ẹ ti wá.</translation>
     </message>
+    <message>
+        <source>Removing fields changes the API contract.</source>
+        <translation>Yíyọ àwọn pápá kúrò ń yí àdéhùn API padà.</translation>
+    </message>
+    <message>
+        <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
+        <translation>Nígbà tí ẹ bá tẹ O DÁA, àwọn pápá wọ̀nyí yóò kúrò nínú kíláàsì náà. Àwọn oníbàárà API àkóónú àti GraphQL yóò pa wọ́n mọ́ gẹ́gẹ́ bí pápá tí a ti fẹ̀yìntì tí ń ka null títí di ìtúsílẹ̀ tó kàn, lẹ́yìn náà wọn yóò lọ:</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>
@@ -62398,6 +62406,22 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>The key "%name" is revoked. Requests with it are refused from now on.</source>
         <translation>A ti fagilé kọ́kọ́rọ́ “%name”. A kò ní gba àwọn ìbéèrè tí ó lò ó mọ́ láti àkókò yìí lọ.</translation>
+    </message>
+    <message>
+        <source>Content classes</source>
+        <translation>Àwọn kíláàsì àkóónú</translation>
+    </message>
+    <message>
+        <source>Sections</source>
+        <translation>Àwọn ìpín</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every class you may read. Chosen: only these, in every API and in the contract the key reads.</source>
+        <translation>Kò sí ohun tí a yàn: kọ́kọ́rọ́ náà dé gbogbo kíláàsì tí ẹ lè kà. Tí a yàn: àwọn wọ̀nyí nìkan, nínú gbogbo API àti nínú àdéhùn tí kọ́kọ́rọ́ náà ń kà.</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every section you may read. Chosen: only content in these sections.</source>
+        <translation>Kò sí ohun tí a yàn: kọ́kọ́rọ́ náà dé gbogbo ìpín tí ẹ lè kà. Tí a yàn: àkóónú inú àwọn ìpín wọ̀nyí nìkan.</translation>
     </message>
 </context>
 <context>

@@ -666,6 +666,14 @@
         <source>OK stores the class and updates its objects; Apply stores it and keeps the form open; Cancel throws away the changes and goes back to the page you came from.</source>
         <translation>Az OK menti az osztályt és frissíti az objektumait; az „Alkalmazás” menti, és nyitva hagyja az űrlapot; a „Mégse” elveti a módosításokat, és visszatér az előző oldalra.</translation>
     </message>
+    <message>
+        <source>Removing fields changes the API contract.</source>
+        <translation>A mezők eltávolítása megváltoztatja az API-szerződést.</translation>
+    </message>
+    <message>
+        <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
+        <translation>Az OK megnyomásakor ezek a mezők kikerülnek az osztályból. A tartalom-API és a GraphQL kliensei elavult mezőkként megtartják őket, amelyek a következő kiadásig null értéket adnak, utána eltűnnek:</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>
@@ -62358,6 +62366,22 @@ A csomópont osztályát a csere funkcióval kell módosítania.</translation>
     <message>
         <source>The key "%name" is revoked. Requests with it are refused from now on.</source>
         <translation>A(z) „%name” kulcs visszavonva. A vele érkező kérések mostantól elutasításra kerülnek.</translation>
+    </message>
+    <message>
+        <source>Content classes</source>
+        <translation>Tartalomosztályok</translation>
+    </message>
+    <message>
+        <source>Sections</source>
+        <translation>Szakaszok</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every class you may read. Chosen: only these, in every API and in the contract the key reads.</source>
+        <translation>Nincs kijelölés: a kulcs minden olyan osztályt elér, amelyet Ön olvashat. Kijelölés esetén: csak ezeket, minden API-ban és a kulcs által olvasott szerződésben.</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every section you may read. Chosen: only content in these sections.</source>
+        <translation>Nincs kijelölés: a kulcs minden olyan szakaszt elér, amelyet Ön olvashat. Kijelölés esetén: csak az ezekben a szakaszokban lévő tartalmat.</translation>
     </message>
 </context>
 <context>

@@ -668,6 +668,14 @@
         <source>OK stores the class and updates its objects; Apply stores it and keeps the form open; Cancel throws away the changes and goes back to the page you came from.</source>
         <translation>"Ados" aukerak klasea gordetzen du eta bere objektuak eguneratzen ditu; "Aplikatu" aukerak gorde egiten du eta formularioa irekita uzten du; "Utzi" aukerak aldaketak baztertzen ditu eta jatorrizko orrira itzultzen da.</translation>
     </message>
+    <message>
+        <source>Removing fields changes the API contract.</source>
+        <translation>Eremuak kentzeak APIaren kontratua aldatzen du.</translation>
+    </message>
+    <message>
+        <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
+        <translation>Ados sakatzen duzunean, eremu hauek klasetik aterako dira. Eduki-APIaren eta GraphQLren bezeroek zaharkitutako eremu gisa gordetzen dituzte, null irakurtzen dutenak hurrengo bertsiora arte, eta gero desagertu egiten dira:</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>
@@ -62419,6 +62427,22 @@ Nodoaren klasea aldatu beharko duzu trukatze-funtzioa erabiliz.</translation>
     <message>
         <source>The key "%name" is revoked. Requests with it are refused from now on.</source>
         <translation>"%name" gakoa indargabetu da. Harekin egindako eskaerak ukatu egingo dira hemendik aurrera.</translation>
+    </message>
+    <message>
+        <source>Content classes</source>
+        <translation>Eduki-klaseak</translation>
+    </message>
+    <message>
+        <source>Sections</source>
+        <translation>Atalak</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every class you may read. Chosen: only these, in every API and in the contract the key reads.</source>
+        <translation>Ezer hautatu gabe: gakoak irakur ditzakezun klase guztietara iristen da. Hautatuta: hauek bakarrik, API guztietan eta gakoak irakurtzen duen kontratuan.</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every section you may read. Chosen: only content in these sections.</source>
+        <translation>Ezer hautatu gabe: gakoak irakur ditzakezun atal guztietara iristen da. Hautatuta: atal hauetako edukia bakarrik.</translation>
     </message>
 </context>
 <context>

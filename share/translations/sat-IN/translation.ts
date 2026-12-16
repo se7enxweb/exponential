@@ -668,6 +668,14 @@
         <source>OK stores the class and updates its objects; Apply stores it and keeps the form open; Cancel throws away the changes and goes back to the page you came from.</source>
         <translation>ᱴᱷᱤᱠ ᱫᱚ ᱠᱞᱟᱥ ᱨᱟᱠᱷᱟᱣ ᱟᱨ ᱚᱱᱟᱜ ᱡᱤᱱᱤᱥ ᱠᱚ ᱱᱟᱣᱟ ᱮᱫᱟ; ᱞᱟᱜᱟᱣ ᱫᱚ ᱨᱟᱠᱷᱟᱣ ᱟᱨ ᱯᱷᱚᱨᱢ ᱠᱷᱩᱞᱟᱹ ᱛᱟᱦᱮᱸ ᱮᱫᱟ; ᱵᱟᱛᱟᱞ ᱫᱚ ᱵᱚᱫᱚᱞ ᱪᱷᱟᱰᱟᱣ ᱟᱨ ᱪᱟᱞᱟᱜ ᱠᱷᱚᱱ ᱛᱟᱭᱚᱢ ᱯᱷᱚᱛᱟ ᱥᱮᱱ ᱮᱫᱟ᱾</translation>
     </message>
+    <message>
+        <source>Removing fields changes the API contract.</source>
+        <translation>ᱯᱷᱤᱞᱰ ᱠᱚ ᱚᱪᱚᱜ ᱞᱮᱠᱷᱟᱱ API ᱠᱚᱨᱟᱨ ᱵᱚᱫᱚᱞᱚᱜᱼᱟ᱾</translation>
+    </message>
+    <message>
+        <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
+        <translation>ᱡᱚᱠᱷᱚᱱ ᱟᱢ ᱴᱷᱤᱠ ᱚᱛᱟ ᱟᱢ, ᱱᱚᱶᱟ ᱯᱷᱤᱞᱰ ᱠᱚ ᱠᱞᱟᱥ ᱠᱷᱚᱱ ᱚᱪᱚᱜᱚᱜᱼᱟ᱾ ᱨᱮᱫ API ᱟᱨ GraphQL ᱨᱮᱭᱟᱜ ᱠᱞᱟᱭᱮᱱᱴ ᱠᱚ ᱫᱚ ᱩᱱᱠᱩ ᱫᱚᱥᱟᱨ ᱨᱤᱞᱤᱡ ᱦᱟᱹᱵᱤᱡ null ᱯᱟᱲᱦᱟᱣ ᱯᱩᱨᱟᱹᱱ ᱯᱷᱤᱞᱰ ᱞᱮᱠᱟᱛᱮ ᱫᱚᱦᱚᱭᱟ ᱠᱚᱣᱟ, ᱚᱱᱟ ᱛᱟᱭᱚᱢ ᱩᱱᱠᱩ ᱵᱟᱝ ᱛᱟᱦᱮᱸᱱᱟ:</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>
@@ -62419,6 +62427,22 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>The key "%name" is revoked. Requests with it are refused from now on.</source>
         <translation>"%name" ᱪᱟᱵᱷᱤ ᱵᱟᱛᱟᱞ ᱟᱠᱟᱫᱼᱟ᱾ ᱚᱱᱟ ᱥᱟᱶᱛᱮ ᱠᱩᱞᱤ ᱱᱤᱛᱚᱜ ᱠᱷᱚᱱ ᱵᱟᱝ ᱧᱟᱢᱟ᱾</translation>
+    </message>
+    <message>
+        <source>Content classes</source>
+        <translation>ᱨᱮᱫ ᱠᱞᱟᱥ ᱠᱚ</translation>
+    </message>
+    <message>
+        <source>Sections</source>
+        <translation>ᱥᱮᱠᱥᱚᱱ ᱠᱚ</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every class you may read. Chosen: only these, in every API and in the contract the key reads.</source>
+        <translation>ᱪᱮᱫᱚᱜ ᱦᱚᱸ ᱵᱟᱝ ᱵᱟᱪᱷᱟᱣ ᱟᱠᱟᱱᱟ: ᱪᱟᱵᱤ ᱫᱚ ᱡᱚᱛᱚ ᱠᱞᱟᱥ ᱠᱚ ᱫᱷᱟᱹᱵᱤᱡ ᱥᱮᱴᱮᱨᱚᱜᱼᱟ ᱡᱟᱦᱟᱸ ᱟᱢ ᱯᱟᱲᱦᱟᱣ ᱫᱟᱲᱮᱭᱟᱜ ᱟ᱾ ᱵᱟᱪᱷᱟᱣ ᱟᱠᱟᱱᱟ: ᱮᱠᱮᱱ ᱱᱚᱶᱟ ᱠᱚ, ᱡᱚᱛᱚ API ᱨᱮ ᱟᱨ ᱪᱟᱵᱤ ᱯᱟᱲᱦᱟᱣ ᱠᱚᱨᱟᱨ ᱨᱮ᱾</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every section you may read. Chosen: only content in these sections.</source>
+        <translation>ᱪᱮᱫᱚᱜ ᱦᱚᱸ ᱵᱟᱝ ᱵᱟᱪᱷᱟᱣ ᱟᱠᱟᱱᱟ: ᱪᱟᱵᱤ ᱫᱚ ᱡᱚᱛᱚ ᱥᱮᱠᱥᱚᱱ ᱠᱚ ᱫᱷᱟᱹᱵᱤᱡ ᱥᱮᱴᱮᱨᱚᱜᱼᱟ ᱡᱟᱦᱟᱸ ᱟᱢ ᱯᱟᱲᱦᱟᱣ ᱫᱟᱲᱮᱭᱟᱜ ᱟ᱾ ᱵᱟᱪᱷᱟᱣ ᱟᱠᱟᱱᱟ: ᱮᱠᱮᱱ ᱱᱚᱶᱟ ᱥᱮᱠᱥᱚᱱ ᱠᱚ ᱨᱮᱭᱟᱜ ᱨᱮᱫ᱾</translation>
     </message>
 </context>
 <context>

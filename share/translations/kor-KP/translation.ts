@@ -668,6 +668,14 @@
         <source>OK stores the class and updates its objects; Apply stores it and keeps the form open; Cancel throws away the changes and goes back to the page you came from.</source>
         <translation>《확인》은 클라스를 저장하고 해당 객체를 갱신합니다. 《적용》은 클라스를 저장하고 양식을 열어둡니다. 《취소》는 변경내용을 버리고 이전 페지로 돌아갑니다.</translation>
     </message>
+    <message>
+        <source>Removing fields changes the API contract.</source>
+        <translation>마당을 제거하면 API 계약이 변경됩니다.</translation>
+    </message>
+    <message>
+        <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
+        <translation>확인를 누르면 이 마당들은 클라스에서 제거됩니다. 콘텐츠 API와 GraphQL의 클라이언트들에서는 다음 발행판까지 null을 읽는 사용중지된 마당으로 남아있다가 그후에 없어집니다:</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>
@@ -62419,6 +62427,22 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>The key "%name" is revoked. Requests with it are refused from now on.</source>
         <translation>키 《%name》이(가) 해지되였습니다. 이제부터 이 키를 사용한 요청은 거부됩니다.</translation>
+    </message>
+    <message>
+        <source>Content classes</source>
+        <translation>콘텐츠클라스</translation>
+    </message>
+    <message>
+        <source>Sections</source>
+        <translation>섹션</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every class you may read. Chosen: only these, in every API and in the contract the key reads.</source>
+        <translation>선택하지 않으면 키는 읽을수 있는 모든 클라스에 접근합니다. 선택하면 모든 API와 키가 읽는 계약에서 이 클라스들에만 접근합니다.</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every section you may read. Chosen: only content in these sections.</source>
+        <translation>선택하지 않으면 키는 읽을수 있는 모든 섹션에 접근합니다. 선택하면 이 섹션들의 콘텐츠에만 접근합니다.</translation>
     </message>
 </context>
 <context>

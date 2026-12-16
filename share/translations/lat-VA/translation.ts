@@ -669,6 +669,14 @@
         <source>OK stores the class and updates its objects; Apply stores it and keeps the form open; Cancel throws away the changes and goes back to the page you came from.</source>
         <translation>&quot;Fiat&quot; classem servat et res eius renovat; &quot;Adhibere&quot; eam servat et formam apertam relinquit; &quot;Abrogare&quot; mutationes abicit et ad paginam redit unde venisti.</translation>
     </message>
+    <message>
+        <source>Removing fields changes the API contract.</source>
+        <translation>Remotio camporum pactum API mutat.</translation>
+    </message>
+    <message>
+        <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
+        <translation>Cum Fiat premis, hi campi classem relinquunt. Clientes API contenti et GraphQL eos ut campos obsoletos servant, qui null legunt usque ad editionem proximam, deinde evanescunt:</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>
@@ -62361,6 +62369,22 @@ Classem nodi functione permutandi mutare debebis.</translation>
     <message>
         <source>The key "%name" is revoked. Requests with it are refused from now on.</source>
         <translation>Clavis &quot;%name&quot; revocata est. Petitiones cum ea posthac recusantur.</translation>
+    </message>
+    <message>
+        <source>Content classes</source>
+        <translation>Classes contenti</translation>
+    </message>
+    <message>
+        <source>Sections</source>
+        <translation>Sectiones</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every class you may read. Chosen: only these, in every API and in the contract the key reads.</source>
+        <translation>Nulla electa: clavis ad omnes classes pervenit quas legere tibi licet. Electae: hae solae, in omni API et in pacto quod clavis legit.</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every section you may read. Chosen: only content in these sections.</source>
+        <translation>Nulla electa: clavis ad omnes sectiones pervenit quas legere tibi licet. Electae: solum contentum in his sectionibus.</translation>
     </message>
 </context>
 <context>

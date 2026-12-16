@@ -668,6 +668,14 @@
         <source>OK stores the class and updates its objects; Apply stores it and keeps the form open; Cancel throws away the changes and goes back to the page you came from.</source>
         <translation>«OK» классты сактап, анын объекттерин жаңыртат; «Колдонуу» аны сактап, форманы ачык калтырат; «Жокко чыгаруу» өзгөрүүлөрдү таштап, келген барагыңызга кайтарат.</translation>
     </message>
+    <message>
+        <source>Removing fields changes the API contract.</source>
+        <translation>Талааларды алып салуу API келишимин өзгөртөт.</translation>
+    </message>
+    <message>
+        <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
+        <translation>OK баскычын басканыңызда, бул талаалар класстан чыгат. Мазмун API жана GraphQL кардарлары аларды кийинки чыгарылышка чейин null кайтарган эскирген талаалар катары сактайт, андан кийин алар жок болот:</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>
@@ -62419,6 +62427,22 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>The key "%name" is revoked. Requests with it are refused from now on.</source>
         <translation>«%name» ачкычы жокко чыгарылды. Аны менен жасалган суроолор азыртан баштап четке кагылат.</translation>
+    </message>
+    <message>
+        <source>Content classes</source>
+        <translation>Мазмун класстары</translation>
+    </message>
+    <message>
+        <source>Sections</source>
+        <translation>Бөлүмдөр</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every class you may read. Chosen: only these, in every API and in the contract the key reads.</source>
+        <translation>Эч нерсе тандалган жок: ачкыч сиз окуй ала турган ар бир класска жетет. Тандалган: ушулар гана, ар бир API-де жана ачкыч окуган келишимде.</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every section you may read. Chosen: only content in these sections.</source>
+        <translation>Эч нерсе тандалган жок: ачкыч сиз окуй ала турган ар бир бөлүмгө жетет. Тандалган: ушул бөлүмдөрдөгү мазмун гана.</translation>
     </message>
 </context>
 <context>

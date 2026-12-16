@@ -668,6 +668,14 @@
         <source>OK stores the class and updates its objects; Apply stores it and keeps the form open; Cancel throws away the changes and goes back to the page you came from.</source>
         <translation>Mālama ka ʻAe i ka papa a hōʻano hou i kāna mau mea; mālama ka Hoʻohana iā ia a waiho i ka palapala ma ka wehe ʻia; hoʻolei ka Kāpae i nā hoʻololi a hoʻi i ka ʻaoʻao i hele mai ai ʻoe.</translation>
     </message>
+    <message>
+        <source>Removing fields changes the API contract.</source>
+        <translation>Hoʻololi ka wehe ʻana i nā pahu i ka ʻaelike API.</translation>
+    </message>
+    <message>
+        <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
+        <translation>Ke kaomi ʻoe i ka ʻAe, haʻalele kēia mau pahu i ka papa. Mālama nā polokalamu e hoʻohana ana i ka API ʻike a me GraphQL iā lākou ma ke ʻano he mau pahu kahiko e heluhelu ana i ka null a hiki i ka hoʻopuka aʻe, a laila nalowale lākou:</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>
@@ -62419,6 +62427,22 @@ Pono ʻoe e hoʻololi i ka papa o ka hīpuʻu ma o ka hana hoʻololi.</translati
     <message>
         <source>The key "%name" is revoked. Requests with it are refused from now on.</source>
         <translation>Ua hoʻopau ʻia ke kī "%name". Hōʻole ʻia nā noi me ia mai kēia manawa aku.</translation>
+    </message>
+    <message>
+        <source>Content classes</source>
+        <translation>Nā papa ʻike</translation>
+    </message>
+    <message>
+        <source>Sections</source>
+        <translation>Nā māhele</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every class you may read. Chosen: only these, in every API and in the contract the key reads.</source>
+        <translation>ʻAʻohe mea i koho ʻia: hiki i ke kī i nā papa a pau āu e ʻae ʻia ai e heluhelu. Ua koho ʻia: ʻo kēia mau mea wale nō, ma nā API a pau a ma ka ʻaelike a ke kī e heluhelu ai.</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every section you may read. Chosen: only content in these sections.</source>
+        <translation>ʻAʻohe mea i koho ʻia: hiki i ke kī i nā māhele a pau āu e ʻae ʻia ai e heluhelu. Ua koho ʻia: ka ʻike ma kēia mau māhele wale nō.</translation>
     </message>
 </context>
 <context>

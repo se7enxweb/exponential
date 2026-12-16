@@ -666,6 +666,14 @@
         <source>OK stores the class and updates its objects; Apply stores it and keeps the form open; Cancel throws away the changes and goes back to the page you came from.</source>
         <translation>Sábhálann OK an aicme agus nuashonraíonn sé a hoibiachtaí; sábhálann “Cuir i bhfeidhm” í agus fágann sé an fhoirm oscailte; caitheann “Cealaigh” na hathruithe uait agus filleann sé ar an leathanach as ar tháinig tú.</translation>
     </message>
+    <message>
+        <source>Removing fields changes the API contract.</source>
+        <translation>Athraíonn baint réimsí conradh an API.</translation>
+    </message>
+    <message>
+        <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
+        <translation>Nuair a bhrúnn tú OK, fágann na réimsí seo an aicme. Coinníonn cliaint API an ábhair agus GraphQL iad mar réimsí dímholta a léann null go dtí an chéad eisiúint eile, agus ansin imíonn siad:</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>
@@ -62358,6 +62366,22 @@ Beidh ort aicme an nóid a athrú le feidhm na babhtála.</translation>
     <message>
         <source>The key "%name" is revoked. Requests with it are refused from now on.</source>
         <translation>Tá an eochair &quot;%name&quot; cúlghairthe. Diúltaítear d’iarratais léi as seo amach.</translation>
+    </message>
+    <message>
+        <source>Content classes</source>
+        <translation>Aicmí ábhair</translation>
+    </message>
+    <message>
+        <source>Sections</source>
+        <translation>Rannáin</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every class you may read. Chosen: only these, in every API and in the contract the key reads.</source>
+        <translation>Gan aon cheann roghnaithe: sroicheann an eochair gach aicme ar féidir leat í a léamh. Roghnaithe: iad seo amháin, i ngach API agus sa chonradh a léann an eochair.</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every section you may read. Chosen: only content in these sections.</source>
+        <translation>Gan aon cheann roghnaithe: sroicheann an eochair gach rannán ar féidir leat é a léamh. Roghnaithe: ábhar sna rannáin seo amháin.</translation>
     </message>
 </context>
 <context>

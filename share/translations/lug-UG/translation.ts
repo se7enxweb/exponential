@@ -668,6 +668,14 @@
         <source>OK stores the class and updates its objects; Apply stores it and keeps the form open; Cancel throws away the changes and goes back to the page you came from.</source>
         <translation>OK etereka kiraasi n'ezza obuggya ebintu byayo; Kozesa etereka n'eleka foomu nga eggule; Sazaamu esuula enkyukakyuka n'edda ku lupapula gye wava.</translation>
     </message>
+    <message>
+        <source>Removing fields changes the API contract.</source>
+        <translation>Okuggyamu ebifo by&apos;okuwandiika kukyusa endagaano ya API.</translation>
+    </message>
+    <message>
+        <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
+        <translation>Bw&apos;onyiga OK, ebifo bino eby&apos;okuwandiika biva mu kiraasi. Abakozesa API y&apos;ebirimu ne GraphQL babikuuma ng&apos;ebifo ebikadde ebisoma null okutuusa ku kufulumya okuddako, oluvannyuma ne bibulawo:</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>
@@ -62419,6 +62427,22 @@ Olina okukyusa kiraasi ya nodi ng'okozesa fankisoni y'okuwanyisiganya.</translat
     <message>
         <source>The key "%name" is revoked. Requests with it are refused from now on.</source>
         <translation>Ekisumuluzo «%name» kisaziddwamu. Okusaba okukikozesa kugaanibwa okuva kati.</translation>
+    </message>
+    <message>
+        <source>Content classes</source>
+        <translation>Kiraasi z&apos;ebirimu</translation>
+    </message>
+    <message>
+        <source>Sections</source>
+        <translation>Ebitundu</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every class you may read. Chosen: only these, in every API and in the contract the key reads.</source>
+        <translation>Bw&apos;otalondako: ekisumuluzo kituuka ku kiraasi zonna z&apos;osobola okusoma. Bw&apos;olondako: zino zokka, mu API zonna ne mu ndagaano ekisumuluzo gye kisoma.</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every section you may read. Chosen: only content in these sections.</source>
+        <translation>Bw&apos;otalondako: ekisumuluzo kituuka ku bitundu byonna by&apos;osobola okusoma. Bw&apos;olondako: ebirimu mu bitundu bino byokka.</translation>
     </message>
 </context>
 <context>

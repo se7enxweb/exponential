@@ -668,6 +668,14 @@
         <source>OK stores the class and updates its objects; Apply stores it and keeps the form open; Cancel throws away the changes and goes back to the page you came from.</source>
         <translation>Mae Iawn yn cadw'r dosbarth ac yn diweddaru ei wrthrychau; mae Gweithredu yn ei gadw ac yn cadw'r ffurflen ar agor; mae Canslo yn gwaredu'r newidiadau ac yn mynd yn ôl i'r dudalen y daethoch ohoni.</translation>
     </message>
+    <message>
+        <source>Removing fields changes the API contract.</source>
+        <translation>Mae tynnu meysydd yn newid contract yr API.</translation>
+    </message>
+    <message>
+        <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
+        <translation>Pan fyddwch yn pwyso Iawn, bydd y meysydd hyn yn gadael y dosbarth. Mae cleientiaid yr API cynnwys a GraphQL yn eu cadw fel meysydd anghymeradwy sy&apos;n darllen null tan y rhyddhad nesaf, yna maen nhw&apos;n diflannu:</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>
@@ -62419,6 +62427,22 @@ Bydd angen i chi newid dosbarth y nod gan ddefnyddio'r swyddogaeth cyfnewid.</tr
     <message>
         <source>The key "%name" is revoked. Requests with it are refused from now on.</source>
         <translation>Mae'r allwedd "%name" wedi'i dirymu. Gwrthodir ceisiadau gyda hi o hyn ymlaen.</translation>
+    </message>
+    <message>
+        <source>Content classes</source>
+        <translation>Dosbarthiadau cynnwys</translation>
+    </message>
+    <message>
+        <source>Sections</source>
+        <translation>Adrannau</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every class you may read. Chosen: only these, in every API and in the contract the key reads.</source>
+        <translation>Dim wedi&apos;i ddewis: mae&apos;r allwedd yn cyrraedd pob dosbarth y cewch ei ddarllen. Wedi&apos;u dewis: y rhain yn unig, ym mhob API ac yn y contract y mae&apos;r allwedd yn ei ddarllen.</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every section you may read. Chosen: only content in these sections.</source>
+        <translation>Dim wedi&apos;i ddewis: mae&apos;r allwedd yn cyrraedd pob adran y cewch ei darllen. Wedi&apos;u dewis: cynnwys yr adrannau hyn yn unig.</translation>
     </message>
 </context>
 <context>

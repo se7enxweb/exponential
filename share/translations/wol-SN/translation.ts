@@ -668,6 +668,14 @@
         <source>OK stores the class and updates its objects; Apply stores it and keeps the form open; Cancel throws away the changes and goes back to the page you came from.</source>
         <translation>OK dafay denc klaas bi te yeesal objeeam yi; Jëfandikoo dafay denc ko te bàyyi formileer bi ubbi; Neenal dafay sànni soppi yi te dellu ci xët wi nga jóge.</translation>
     </message>
+    <message>
+        <source>Removing fields changes the API contract.</source>
+        <translation>Dindi tool yi dafay soppi kontaraa API bi.</translation>
+    </message>
+    <message>
+        <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
+        <translation>Boo bësee OK, tool yii dinañu génn ci klaas bi. Kiliyaan yu API li ci biir ak GraphQL dinañu leen denc niki tool yu màggat yuy jàng null ba siiwal bi ci topp, gannaaw loolu dinañu réer:</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>
@@ -62419,6 +62427,22 @@ War nga soppi klaasu noo bi ak fonksiyoŋu wuutu bi.</translation>
     <message>
         <source>The key "%name" is revoked. Requests with it are refused from now on.</source>
         <translation>Caabiy bi "%name" dindi nañu sañ-sañam. Laaj yu ñu ko def dañu leen di gàntu ba tey.</translation>
+    </message>
+    <message>
+        <source>Content classes</source>
+        <translation>Klaasu li ci biir yi</translation>
+    </message>
+    <message>
+        <source>Sections</source>
+        <translation>Xaaj yi</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every class you may read. Chosen: only these, in every API and in the contract the key reads.</source>
+        <translation>Tànnuñu dara: caabi bi mën na dugg ci bépp klaas boo mën a jàng. Tànn nañu: yii rekk, ci bépp API ak ci kontaraa bi caabi bi di jàng.</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every section you may read. Chosen: only content in these sections.</source>
+        <translation>Tànnuñu dara: caabi bi mën na dugg ci bépp xaaj boo mën a jàng. Tànn nañu: li ci biir xaaj yii rekk.</translation>
     </message>
 </context>
 <context>

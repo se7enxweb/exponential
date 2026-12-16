@@ -666,6 +666,14 @@
         <source>OK stores the class and updates its objects; Apply stores it and keeps the form open; Cancel throws away the changes and goes back to the page you came from.</source>
         <translation>OK salvestab klassi ja uuendab selle objekte; „Rakenda“ salvestab klassi ja jätab vormi avatuks; „Loobu“ hülgab muudatused ja viib tagasi lehele, kust tulite.</translation>
     </message>
+    <message>
+        <source>Removing fields changes the API contract.</source>
+        <translation>Väljade eemaldamine muudab API lepingut.</translation>
+    </message>
+    <message>
+        <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
+        <translation>Kui vajutate OK, lahkuvad need väljad klassist. Sisu-API ja GraphQL-i kliendid säilitavad need iganenud väljadena, mis loevad null kuni järgmise väljalaskeni, seejärel need kaovad:</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>
@@ -62358,6 +62366,22 @@ Peate sõlme klassi vahetamisfunktsiooniga muutma.</translation>
     <message>
         <source>The key "%name" is revoked. Requests with it are refused from now on.</source>
         <translation>Võti „%name“ on tühistatud. Selle võtmega päringud lükatakse nüüdsest tagasi.</translation>
+    </message>
+    <message>
+        <source>Content classes</source>
+        <translation>Sisuklassid</translation>
+    </message>
+    <message>
+        <source>Sections</source>
+        <translation>Jaotised</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every class you may read. Chosen: only these, in every API and in the contract the key reads.</source>
+        <translation>Midagi pole valitud: võti ulatub igasse klassi, mida teil on lubatud lugeda. Valitud: ainult need, igas API-s ja lepingus, mida võti loeb.</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every section you may read. Chosen: only content in these sections.</source>
+        <translation>Midagi pole valitud: võti ulatub igasse jaotisesse, mida teil on lubatud lugeda. Valitud: ainult nende jaotiste sisu.</translation>
     </message>
 </context>
 <context>

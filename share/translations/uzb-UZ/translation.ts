@@ -668,6 +668,14 @@
         <source>OK stores the class and updates its objects; Apply stores it and keeps the form open; Cancel throws away the changes and goes back to the page you came from.</source>
         <translation>"OK" sinfni saqlaydi va uning obyektlarini yangilaydi; "Qoʻllash" uni saqlaydi va shaklni ochiq qoldiradi; "Bekor qilish" oʻzgarishlarni tashlab yuboradi va siz kelgan sahifaga qaytaradi.</translation>
     </message>
+    <message>
+        <source>Removing fields changes the API contract.</source>
+        <translation>Maydonlarni olib tashlash API shartnomasini oʻzgartiradi.</translation>
+    </message>
+    <message>
+        <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
+        <translation>OK tugmasini bosganingizda bu maydonlar sinfdan chiqariladi. Kontent API va GraphQL mijozlari ularni keyingi relizgacha null qaytaradigan eskirgan maydonlar sifatida saqlaydi, keyin ular yoʻqoladi:</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>
@@ -62419,6 +62427,22 @@ Tugunning sinfini almashtirish funksiyasi yordamida oʻzgartirishingiz kerak bo�
     <message>
         <source>The key "%name" is revoked. Requests with it are refused from now on.</source>
         <translation>"%name" kaliti qaytarib olindi. U bilan soʻrovlar bundan buyon rad etiladi.</translation>
+    </message>
+    <message>
+        <source>Content classes</source>
+        <translation>Kontent sinflari</translation>
+    </message>
+    <message>
+        <source>Sections</source>
+        <translation>Boʻlimlar</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every class you may read. Chosen: only these, in every API and in the contract the key reads.</source>
+        <translation>Hech narsa tanlanmagan: kalit siz oʻqiy oladigan barcha sinflarga kira oladi. Tanlangan: faqat shular, barcha API larda va kalit oʻqiydigan shartnomada.</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every section you may read. Chosen: only content in these sections.</source>
+        <translation>Hech narsa tanlanmagan: kalit siz oʻqiy oladigan barcha boʻlimlarga kira oladi. Tanlangan: faqat shu boʻlimlardagi kontent.</translation>
     </message>
 </context>
 <context>

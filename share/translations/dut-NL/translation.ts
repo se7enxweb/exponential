@@ -633,6 +633,14 @@
         <source>OK stores the class and updates its objects; Apply stores it and keeps the form open; Cancel throws away the changes and goes back to the page you came from.</source>
         <translation>OK slaat de klasse op en werkt de objecten bij; Toepassen slaat haar op en houdt het formulier open; Annuleren gooit de wijzigingen weg en gaat terug naar de pagina waar je vandaan kwam.</translation>
     </message>
+    <message>
+        <source>Removing fields changes the API contract.</source>
+        <translation>Het verwijderen van velden wijzigt het API-contract.</translation>
+    </message>
+    <message>
+        <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
+        <translation>Als je op OK drukt, verlaten deze velden de klasse. Clients van de inhouds-API en GraphQL houden ze als verouderde velden die null lezen tot de volgende versie; daarna zijn ze weg:</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>
@@ -63618,6 +63626,22 @@ Je moet de klasse van de node wijzigen met de wisselfunctie.</translation>
     <message>
         <source>The key "%name" is revoked. Requests with it are refused from now on.</source>
         <translation>De sleutel &quot;%name&quot; is ingetrokken. Requests met deze sleutel worden vanaf nu geweigerd.</translation>
+    </message>
+    <message>
+        <source>Content classes</source>
+        <translation>Inhoudsklassen</translation>
+    </message>
+    <message>
+        <source>Sections</source>
+        <translation>Secties</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every class you may read. Chosen: only these, in every API and in the contract the key reads.</source>
+        <translation>Niets gekozen: de sleutel bereikt elke klasse die je mag lezen. Gekozen: alleen deze, in elke API en in het contract dat de sleutel leest.</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every section you may read. Chosen: only content in these sections.</source>
+        <translation>Niets gekozen: de sleutel bereikt elke sectie die je mag lezen. Gekozen: alleen inhoud in deze secties.</translation>
     </message>
 </context>
 <context>

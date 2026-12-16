@@ -668,6 +668,14 @@
         <source>OK stores the class and updates its objects; Apply stores it and keeps the form open; Cancel throws away the changes and goes back to the page you came from.</source>
         <translation>«OK» классны саклый һәм аның объектларын яңарта; «Куллану» аны саклый һәм форманы ачык калдыра; «Баш тарту» үзгәрешләрне ташлый һәм сез килгән биткә кире кайтара.</translation>
     </message>
+    <message>
+        <source>Removing fields changes the API contract.</source>
+        <translation>Кырларны бетерү API килешүен үзгәртә.</translation>
+    </message>
+    <message>
+        <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
+        <translation>OK төймәсенә баскач, бу кырлар класстан чыга. Эчтәлек API һәм GraphQL клиентлары аларны киләсе чыгарылышка кадәр null кайтаручы искергән кырлар итеп саклый, аннары алар юкка чыга:</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>
@@ -62419,6 +62427,22 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>The key "%name" is revoked. Requests with it are refused from now on.</source>
         <translation>«%name» ачкычы кире алынды. Аның белән сорауларга хәзергә кадәр кире кагыла.</translation>
+    </message>
+    <message>
+        <source>Content classes</source>
+        <translation>Эчтәлек класслары</translation>
+    </message>
+    <message>
+        <source>Sections</source>
+        <translation>Бүлекләр</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every class you may read. Chosen: only these, in every API and in the contract the key reads.</source>
+        <translation>Берни сайланмаган: ачкыч сез укый алган барлык классларга керә ала. Сайланган: бары тик болар гына, барлык API-ларда һәм ачкыч укый торган килешүдә.</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every section you may read. Chosen: only content in these sections.</source>
+        <translation>Берни сайланмаган: ачкыч сез укый алган барлык бүлекләргә керә ала. Сайланган: бары тик бу бүлекләрдәге эчтәлек.</translation>
     </message>
 </context>
 <context>

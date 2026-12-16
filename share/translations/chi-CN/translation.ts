@@ -666,6 +666,14 @@
         <source>OK stores the class and updates its objects; Apply stores it and keeps the form open; Cancel throws away the changes and goes back to the page you came from.</source>
         <translation>“确定”会保存类并更新其对象；“应用”会保存并保持表单打开；“取消”会丢弃更改并返回上一个页面。</translation>
     </message>
+    <message>
+        <source>Removing fields changes the API contract.</source>
+        <translation>移除字段会更改 API 契约。</translation>
+    </message>
+    <message>
+        <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
+        <translation>按下 确定 后，这些字段将从类中移除。内容 API 和 GraphQL 的客户端会将其保留为已弃用字段，在下一个版本之前读取为 null，之后将被删除：</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>
@@ -62398,6 +62406,22 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>The key "%name" is revoked. Requests with it are refused from now on.</source>
         <translation>密钥“%name”已撤销。使用该密钥的请求今后将被拒绝。</translation>
+    </message>
+    <message>
+        <source>Content classes</source>
+        <translation>内容类</translation>
+    </message>
+    <message>
+        <source>Sections</source>
+        <translation>分区</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every class you may read. Chosen: only these, in every API and in the contract the key reads.</source>
+        <translation>未选择：密钥可访问您有权读取的所有类。已选择：仅限这些类，适用于所有 API 以及密钥读取的契约。</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every section you may read. Chosen: only content in these sections.</source>
+        <translation>未选择：密钥可访问您有权读取的所有分区。已选择：仅限这些分区中的内容。</translation>
     </message>
 </context>
 <context>

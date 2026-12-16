@@ -682,6 +682,14 @@
         <source>The draft of the class definition was successfully stored.</source>
         <translation>Utkastet til klassedefinisjonen ble lagret.</translation>
     </message>
+    <message>
+        <source>Removing fields changes the API contract.</source>
+        <translation>Når felter fjernes, endres API-kontrakten.</translation>
+    </message>
+    <message>
+        <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
+        <translation>Når du trykker OK, forlater disse feltene klassen. Klienter av innholds-API-et og GraphQL beholder dem som utfasede felter som leser null frem til neste utgivelse, deretter forsvinner de:</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>
@@ -63651,6 +63659,22 @@ Du må endre klassen til noden ved hjelp av byttefunksjonen.</translation>
     <message>
         <source>The key "%name" is revoked. Requests with it are refused from now on.</source>
         <translation>Nøkkelen &quot;%name&quot; er tilbakekalt. Forespørsler med den avvises fra nå av.</translation>
+    </message>
+    <message>
+        <source>Content classes</source>
+        <translation>Innholdsklasser</translation>
+    </message>
+    <message>
+        <source>Sections</source>
+        <translation>Seksjoner</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every class you may read. Chosen: only these, in every API and in the contract the key reads.</source>
+        <translation>Ingen valgt: nøkkelen når alle klasser du kan lese. Valgt: bare disse, i alle API-er og i kontrakten nøkkelen leser.</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every section you may read. Chosen: only content in these sections.</source>
+        <translation>Ingen valgt: nøkkelen når alle seksjoner du kan lese. Valgt: bare innhold i disse seksjonene.</translation>
     </message>
 </context>
 <context>

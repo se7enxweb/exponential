@@ -668,6 +668,14 @@
         <source>OK stores the class and updates its objects; Apply stores it and keeps the form open; Cancel throws away the changes and goes back to the page you came from.</source>
         <translation>„Во ред“ ја зачувува класата и ги ажурира нејзините објекти; „Примени“ ја зачувува и го остава формуларот отворен; „Откажи“ ги отфрла измените и се враќа на страницата од која сте дошле.</translation>
     </message>
+    <message>
+        <source>Removing fields changes the API contract.</source>
+        <translation>Отстранувањето полиња го менува договорот на API.</translation>
+    </message>
+    <message>
+        <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
+        <translation>Кога ќе притиснете Во ред, овие полиња ја напуштаат класата. Клиентите на API за содржина и на GraphQL ги задржуваат како застарени полиња што читаат null до следното издание, а потоа исчезнуваат:</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>
@@ -62419,6 +62427,22 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>The key "%name" is revoked. Requests with it are refused from now on.</source>
         <translation>Клучот "%name" е отповикан. Барањата со него се одбиваат отсега.</translation>
+    </message>
+    <message>
+        <source>Content classes</source>
+        <translation>Класи на содржина</translation>
+    </message>
+    <message>
+        <source>Sections</source>
+        <translation>Секции</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every class you may read. Chosen: only these, in every API and in the contract the key reads.</source>
+        <translation>Ништо не е избрано: клучот ги достигнува сите класи што смеете да ги читате. Избрано: само овие, во секој API и во договорот што го чита клучот.</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every section you may read. Chosen: only content in these sections.</source>
+        <translation>Ништо не е избрано: клучот ги достигнува сите секции што смеете да ги читате. Избрано: само содржина во овие секции.</translation>
     </message>
 </context>
 <context>

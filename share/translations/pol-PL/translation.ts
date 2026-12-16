@@ -632,6 +632,14 @@
         <source>OK stores the class and updates its objects; Apply stores it and keeps the form open; Cancel throws away the changes and goes back to the page you came from.</source>
         <translation>OK zapisuje klasę i aktualizuje jej obiekty; „Zastosować” zapisuje ją i pozostawia formularz otwarty; „Anulować” odrzuca zmiany i wraca do poprzedniej strony.</translation>
     </message>
+    <message>
+        <source>Removing fields changes the API contract.</source>
+        <translation>Usunięcie pól zmienia kontrakt API.</translation>
+    </message>
+    <message>
+        <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
+        <translation>Po naciśnięciu OK te pola opuszczą klasę. Klienci API treści i GraphQL zachowają je jako przestarzałe pola zwracające null do następnego wydania, potem znikną:</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>
@@ -63605,6 +63613,22 @@ Należy zmienić klasę węzła za pomocą funkcji zamiany.</translation>
     <message>
         <source>The key "%name" is revoked. Requests with it are refused from now on.</source>
         <translation>Klucz „%name” został unieważniony. Żądania z jego użyciem są od teraz odrzucane.</translation>
+    </message>
+    <message>
+        <source>Content classes</source>
+        <translation>Klasy treści</translation>
+    </message>
+    <message>
+        <source>Sections</source>
+        <translation>Sekcje</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every class you may read. Chosen: only these, in every API and in the contract the key reads.</source>
+        <translation>Nic nie wybrano: klucz obejmuje wszystkie klasy, które można odczytywać. Wybrano: tylko te, w każdym API i w kontrakcie, który odczytuje klucz.</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every section you may read. Chosen: only content in these sections.</source>
+        <translation>Nic nie wybrano: klucz obejmuje wszystkie sekcje, które można odczytywać. Wybrano: tylko treść w tych sekcjach.</translation>
     </message>
 </context>
 <context>

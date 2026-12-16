@@ -666,6 +666,14 @@
         <source>OK stores the class and updates its objects; Apply stores it and keeps the form open; Cancel throws away the changes and goes back to the page you came from.</source>
         <translation>„Labi“ saglabā klasi un atjaunina tās objektus; „Lietot“ saglabā to un atstāj veidlapu atvērtu; „Atcelt“ atmet izmaiņas un atgriežas lapā, no kuras atnācāt.</translation>
     </message>
+    <message>
+        <source>Removing fields changes the API contract.</source>
+        <translation>Lauku noņemšana maina API līgumu.</translation>
+    </message>
+    <message>
+        <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
+        <translation>Kad nospiedīsiet Labi, šie lauki tiks izņemti no klases. Satura API un GraphQL klienti tos saglabās kā novecojušus laukus, kas nolasa null līdz nākamajam laidienam, pēc tam tie pazudīs:</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>
@@ -62358,6 +62366,22 @@ Mezgla klase jāmaina, izmantojot apmaiņas funkciju.</translation>
     <message>
         <source>The key "%name" is revoked. Requests with it are refused from now on.</source>
         <translation>Atslēga „%name“ ir atsaukta. Pieprasījumi ar to turpmāk tiek noraidīti.</translation>
+    </message>
+    <message>
+        <source>Content classes</source>
+        <translation>Satura klases</translation>
+    </message>
+    <message>
+        <source>Sections</source>
+        <translation>Sadaļas</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every class you may read. Chosen: only these, in every API and in the contract the key reads.</source>
+        <translation>Nekas nav izvēlēts: atslēga piekļūst visām klasēm, kuras jūs drīkstat lasīt. Izvēlēts: tikai šīm, visās API un līgumā, ko atslēga lasa.</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every section you may read. Chosen: only content in these sections.</source>
+        <translation>Nekas nav izvēlēts: atslēga piekļūst visām sadaļām, kuras jūs drīkstat lasīt. Izvēlēts: tikai saturam šajās sadaļās.</translation>
     </message>
 </context>
 <context>

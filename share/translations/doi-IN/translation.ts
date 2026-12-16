@@ -668,6 +668,14 @@
         <source>OK stores the class and updates its objects; Apply stores it and keeps the form open; Cancel throws away the changes and goes back to the page you came from.</source>
         <translation>"ठीक ऐ" क्लास गी सहेजदा ऐ ते उदे ऑब्जेक्ट अपडेट करदा ऐ; "लागू करो" क्लास गी सहेजदा ऐ ते फार्म खुल्ला रखदा ऐ; "रद्द करो" बदलावें गी छड्डी दिंदा ऐ ते उस सफे पर पिच्छें लेई जंदा ऐ जित्थूं तुस आए हे।</translation>
     </message>
+    <message>
+        <source>Removing fields changes the API contract.</source>
+        <translation>खेत्तर हटाने कन्नै API अनुबंध बदली जंदा ऐ।</translation>
+    </message>
+    <message>
+        <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
+        <translation>जिसलै तुस ठीक ऐ दबांदे ओ, एह् खेत्तर क्लास थमां निकली जंदे न। सामग्री API ते GraphQL दे क्लाइंट इनेंगी अगली रिलीज़ तगर null पढ़ने आह्ले पुराने खेत्तरें दे रूप च रखदे न, उसदे बाद एह् खत्म होई जंदे न:</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>
@@ -62419,6 +62427,22 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>The key "%name" is revoked. Requests with it are refused from now on.</source>
         <translation>कुंजी "%name" निरस्त करी दित्ती गेई ऐ। इसदे कन्नै दरखास्तां हून थमां नामंजूर कीतियां जंदियां न।</translation>
+    </message>
+    <message>
+        <source>Content classes</source>
+        <translation>सामग्री क्लास</translation>
+    </message>
+    <message>
+        <source>Sections</source>
+        <translation>खंड</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every class you may read. Chosen: only these, in every API and in the contract the key reads.</source>
+        <translation>किश नेईं चुनेआ: कुंजी हर उस क्लास तगर पुज्जदी ऐ जेहड़ी तुस पढ़ी सकदे ओ। चुनेआ: सिर्फ एह्, हर API च ते उस अनुबंध च जेहड़ा कुंजी पढ़दी ऐ।</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every section you may read. Chosen: only content in these sections.</source>
+        <translation>किश नेईं चुनेआ: कुंजी हर उस खंड तगर पुज्जदी ऐ जेहड़ा तुस पढ़ी सकदे ओ। चुनेआ: सिर्फ इनें खंडें दी सामग्री।</translation>
     </message>
 </context>
 <context>

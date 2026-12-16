@@ -668,6 +668,14 @@
         <source>OK stores the class and updates its objects; Apply stores it and keeps the form open; Cancel throws away the changes and goes back to the page you came from.</source>
         <translation>OK sinfi yadda saxlayır və onun obyektlərini yeniləyir; "Tətbiq et" onu yadda saxlayır və formu açıq saxlayır; "Ləğv et" dəyişiklikləri atır və gəldiyiniz səhifəyə qayıdır.</translation>
     </message>
+    <message>
+        <source>Removing fields changes the API contract.</source>
+        <translation>Sahələrin silinməsi API müqaviləsini dəyişir.</translation>
+    </message>
+    <message>
+        <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
+        <translation>OK düyməsini basdığınız zaman bu sahələr sinifdən çıxır. Məzmun API-si və GraphQL müştəriləri onları növbəti buraxılışa qədər null oxuyan köhnəlmiş sahələr kimi saxlayır, sonra onlar yox olur:</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>
@@ -62419,6 +62427,22 @@ Düyünün sinfini dəyişdirmə funksiyasından istifadə edərək dəyişməli
     <message>
         <source>The key "%name" is revoked. Requests with it are refused from now on.</source>
         <translation>"%name" açarı etibarsız edildi. Onunla edilən sorğular bundan sonra rədd edilir.</translation>
+    </message>
+    <message>
+        <source>Content classes</source>
+        <translation>Məzmun sinifləri</translation>
+    </message>
+    <message>
+        <source>Sections</source>
+        <translation>Bölmələr</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every class you may read. Chosen: only these, in every API and in the contract the key reads.</source>
+        <translation>Heç nə seçilməyib: açar oxuya biləcəyiniz hər sinfə çatır. Seçilib: yalnız bunlar, hər API-də və açarın oxuduğu müqavilədə.</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every section you may read. Chosen: only content in these sections.</source>
+        <translation>Heç nə seçilməyib: açar oxuya biləcəyiniz hər bölməyə çatır. Seçilib: yalnız bu bölmələrdəki məzmun.</translation>
     </message>
 </context>
 <context>

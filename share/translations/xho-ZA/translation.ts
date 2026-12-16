@@ -666,6 +666,14 @@
         <source>OK stores the class and updates its objects; Apply stores it and keeps the form open; Cancel throws away the changes and goes back to the page you came from.</source>
         <translation>KWANDI igcina iklasi iphinde ihlaziye iintho zayo; Faka iyigcina ishiye ifom ivuliwe; Rhoxisa iyilahla iinguqulelo ibuyisele kwiphepha eniye nivela kulo.</translation>
     </message>
+    <message>
+        <source>Removing fields changes the API contract.</source>
+        <translation>Ukususa amabala kutshintsha isivumelwano se-API.</translation>
+    </message>
+    <message>
+        <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
+        <translation>Xa ninqakraza u-KWANDI, la mabala aphuma kwiklasi. Abathengi be-API yomxholo ne-GraphQL bawagcina njengamabala angasasetyenziswayo afunda u-null de kube kukhupho olulandelayo, emva koko ayaphela:</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>
@@ -62398,6 +62406,22 @@ Kuya kufuneka niyitshintshe iklasi yendawo yomthi ngokusebenzisa umsebenzi wokut
     <message>
         <source>The key "%name" is revoked. Requests with it are refused from now on.</source>
         <translation>Ikhi “%name” irhoxisiwe. Izicelo ezisebenzisa yona ziyaliwa ukusukela ngoku.</translation>
+    </message>
+    <message>
+        <source>Content classes</source>
+        <translation>Iiklasi zomxholo</translation>
+    </message>
+    <message>
+        <source>Sections</source>
+        <translation>Amacandelo</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every class you may read. Chosen: only these, in every API and in the contract the key reads.</source>
+        <translation>Akukho nto ikhethiweyo: isitshixo sifikelela kuyo yonke iklasi eninokuyifunda. Ikhethiwe: ezi kuphela, kuzo zonke ii-API nakwisivumelwano esifundwa sisitshixo.</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every section you may read. Chosen: only content in these sections.</source>
+        <translation>Akukho nto ikhethiweyo: isitshixo sifikelela kulo lonke icandelo eninokulifunda. Ikhethiwe: umxholo okula macandelo kuphela.</translation>
     </message>
 </context>
 <context>

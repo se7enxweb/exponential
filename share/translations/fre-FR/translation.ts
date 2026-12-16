@@ -632,6 +632,14 @@
         <source>OK stores the class and updates its objects; Apply stores it and keeps the form open; Cancel throws away the changes and goes back to the page you came from.</source>
         <translation>OK enregistre la classe et met à jour ses objets ; Appliquer l&apos;enregistre et garde le formulaire ouvert ; Annuler abandonne les modifications et revient à la page d&apos;origine.</translation>
     </message>
+    <message>
+        <source>Removing fields changes the API contract.</source>
+        <translation>La suppression de champs modifie le contrat de l&apos;API.</translation>
+    </message>
+    <message>
+        <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
+        <translation>Lorsque vous appuyez sur OK, ces champs quittent la classe. Les clients de l&apos;API de contenu et de GraphQL les conservent comme champs obsolètes renvoyant null jusqu&apos;à la prochaine version, puis ils disparaissent :</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>
@@ -63768,6 +63776,22 @@ Vous devrez changer la classe du nœud à l&apos;aide de la fonction d&apos;éch
     <message>
         <source>The key "%name" is revoked. Requests with it are refused from now on.</source>
         <translation>La clé « %name » est révoquée. Les requêtes qui l&apos;utilisent sont désormais refusées.</translation>
+    </message>
+    <message>
+        <source>Content classes</source>
+        <translation>Classes de contenu</translation>
+    </message>
+    <message>
+        <source>Sections</source>
+        <translation>Sections</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every class you may read. Chosen: only these, in every API and in the contract the key reads.</source>
+        <translation>Aucune sélection : la clé atteint toutes les classes que vous pouvez lire. Avec sélection : uniquement celles-ci, dans chaque API et dans le contrat que la clé lit.</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every section you may read. Chosen: only content in these sections.</source>
+        <translation>Aucune sélection : la clé atteint toutes les sections que vous pouvez lire. Avec sélection : uniquement le contenu de ces sections.</translation>
     </message>
 </context>
 <context>

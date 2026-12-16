@@ -666,6 +666,14 @@
         <source>OK stores the class and updates its objects; Apply stores it and keeps the form open; Cancel throws away the changes and goes back to the page you came from.</source>
         <translation>ଠିକ୍ ଅଛି କ୍ଲାସ୍ ସଞ୍ଚୟ କରେ ଏବଂ ଏହାର ଅବଜେକ୍ଟଗୁଡ଼ିକୁ ଅଦ୍ୟତନ କରେ; ଲାଗୁ କରନ୍ତୁ ଏହାକୁ ସଞ୍ଚୟ କରି ଫର୍ମ ଖୋଲା ରଖେ; ବାତିଲ କରନ୍ତୁ ପରିବର୍ତ୍ତନଗୁଡ଼ିକୁ ପରିତ୍ୟାଗ କରି ଆପଣ ଯେଉଁ ପୃଷ୍ଠାରୁ ଆସିଥିଲେ ସେଠାକୁ ଫେରାଏ।</translation>
     </message>
+    <message>
+        <source>Removing fields changes the API contract.</source>
+        <translation>କ୍ଷେତ୍ର ହଟାଇଲେ API ଚୁକ୍ତି ବଦଳିଯାଏ।</translation>
+    </message>
+    <message>
+        <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
+        <translation>ଆପଣ ଠିକ୍ ଅଛି ଦବାଇଲେ, ଏହି କ୍ଷେତ୍ରଗୁଡ଼ିକ କ୍ଲାସ୍‌ରୁ ବାହାରିଯିବ। ବିଷୟବସ୍ତୁ API ଏବଂ GraphQL ର କ୍ଲାଏଣ୍ଟଗୁଡ଼ିକ ପରବର୍ତ୍ତୀ ରିଲିଜ୍ ପର୍ଯ୍ୟନ୍ତ ସେଗୁଡ଼ିକୁ null ପଢ଼ୁଥିବା ଅପ୍ରଚଳିତ କ୍ଷେତ୍ର ଭାବେ ରଖନ୍ତି, ତାପରେ ସେଗୁଡ଼ିକ ଚାଲିଯାଏ:</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>
@@ -62398,6 +62406,22 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>The key "%name" is revoked. Requests with it are refused from now on.</source>
         <translation>କୀ “%name” ପ୍ରତ୍ୟାହୃତ ହୋଇଛି। ଏହାର ଅନୁରୋଧଗୁଡ଼ିକ ଏଣିକି ପ୍ରତ୍ୟାଖ୍ୟାନ କରାଯିବ।</translation>
+    </message>
+    <message>
+        <source>Content classes</source>
+        <translation>ବିଷୟବସ୍ତୁ କ୍ଲାସ୍</translation>
+    </message>
+    <message>
+        <source>Sections</source>
+        <translation>ବିଭାଗଗୁଡ଼ିକ</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every class you may read. Chosen: only these, in every API and in the contract the key reads.</source>
+        <translation>କିଛି ବଛା ନ ଗଲେ: କୀ ଆପଣ ପଢ଼ିପାରୁଥିବା ସମସ୍ତ କ୍ଲାସ୍ ପର୍ଯ୍ୟନ୍ତ ପହଞ୍ଚେ। ବଛାଗଲେ: କେବଳ ଏଗୁଡ଼ିକ, ପ୍ରତ୍ୟେକ API ରେ ଏବଂ କୀ ପଢ଼ୁଥିବା ଚୁକ୍ତିରେ।</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every section you may read. Chosen: only content in these sections.</source>
+        <translation>କିଛି ବଛା ନ ଗଲେ: କୀ ଆପଣ ପଢ଼ିପାରୁଥିବା ସମସ୍ତ ବିଭାଗ ପର୍ଯ୍ୟନ୍ତ ପହଞ୍ଚେ। ବଛାଗଲେ: କେବଳ ଏହି ବିଭାଗଗୁଡ଼ିକର ବିଷୟବସ୍ତୁ।</translation>
     </message>
 </context>
 <context>

@@ -668,6 +668,14 @@
         <source>OK stores the class and updates its objects; Apply stores it and keeps the form open; Cancel throws away the changes and goes back to the page you came from.</source>
         <translation>Yego ibika ubwoko ikanavugurura ibintu byabwo; Gushyira mu bikorwa kibika ariko igakomeza gufungura ifishi; Kureka bireka impinduka ikasubira ku rupapuro mwaturutseho.</translation>
     </message>
+    <message>
+        <source>Removing fields changes the API contract.</source>
+        <translation>Gukuraho imirima bihindura amasezerano ya API.</translation>
+    </message>
+    <message>
+        <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
+        <translation>Nimukanda Yego, iyi mirima izava mu bwoko. Abakiriya ba API y&apos;ibirimo na GraphQL bazayigumana nk&apos;imirima ishaje isoma null kugeza ku isohoka rikurikira, hanyuma izavaho:</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>
@@ -62419,6 +62427,22 @@ Muzakenera guhindura ubwoko bw'ingingo mukoresheje imikorere yo guhinduranya.</t
     <message>
         <source>The key "%name" is revoked. Requests with it are refused from now on.</source>
         <translation>Urufunguzo "%name" rwakuweho. Ibyifuzo bikoresha rwo byanzwe kuva ubu.</translation>
+    </message>
+    <message>
+        <source>Content classes</source>
+        <translation>Ubwoko bw&apos;ibirimo</translation>
+    </message>
+    <message>
+        <source>Sections</source>
+        <translation>Ibice</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every class you may read. Chosen: only these, in every API and in the contract the key reads.</source>
+        <translation>Nta na kimwe cyahiswemo: urufunguzo rugera ku bwoko bwose mwemerewe gusoma. Byahiswemo: ibi gusa, muri buri API no mu masezerano urufunguzo rusoma.</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every section you may read. Chosen: only content in these sections.</source>
+        <translation>Nta na kimwe cyahiswemo: urufunguzo rugera ku gice cyose mwemerewe gusoma. Byahiswemo: ibirimo biri muri ibi bice gusa.</translation>
     </message>
 </context>
 <context>

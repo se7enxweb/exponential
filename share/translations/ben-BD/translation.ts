@@ -666,6 +666,14 @@
         <source>OK stores the class and updates its objects; Apply stores it and keeps the form open; Cancel throws away the changes and goes back to the page you came from.</source>
         <translation>ঠিক আছে ক্লাসটি সংরক্ষণ করে এর অবজেক্টগুলো হালনাগাদ করে; প্রয়োগ করুন এটি সংরক্ষণ করে ফর্মটি খোলা রাখে; বাতিল করুন পরিবর্তনগুলো বাদ দিয়ে আপনি যে পৃষ্ঠা থেকে এসেছিলেন সেখানে ফিরে যায়।</translation>
     </message>
+    <message>
+        <source>Removing fields changes the API contract.</source>
+        <translation>ক্ষেত্র সরালে API চুক্তি বদলে যায়।</translation>
+    </message>
+    <message>
+        <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
+        <translation>আপনি ঠিক আছে চাপলে এই ক্ষেত্রগুলো ক্লাস থেকে সরে যাবে। কনটেন্ট API ও GraphQL-এর ক্লায়েন্টরা পরবর্তী রিলিজ পর্যন্ত এগুলোকে null পড়া অপ্রচলিত ক্ষেত্র হিসেবে রাখে, তারপর এগুলো মুছে যায়:</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>
@@ -62398,6 +62406,22 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>The key "%name" is revoked. Requests with it are refused from now on.</source>
         <translation>“%name” কী-টি প্রত্যাহার করা হয়েছে। এখন থেকে এটি দিয়ে করা অনুরোধ প্রত্যাখ্যান করা হবে।</translation>
+    </message>
+    <message>
+        <source>Content classes</source>
+        <translation>কনটেন্ট ক্লাস</translation>
+    </message>
+    <message>
+        <source>Sections</source>
+        <translation>সেকশন</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every class you may read. Chosen: only these, in every API and in the contract the key reads.</source>
+        <translation>কিছু বাছাই করা নেই: কী-টি আপনার পড়ার অনুমতি থাকা প্রতিটি ক্লাসে পৌঁছায়। বাছাই করা হলে: শুধু এগুলো, প্রতিটি API-তে এবং কী-টি যে চুক্তি পড়ে তাতে।</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every section you may read. Chosen: only content in these sections.</source>
+        <translation>কিছু বাছাই করা নেই: কী-টি আপনার পড়ার অনুমতি থাকা প্রতিটি সেকশনে পৌঁছায়। বাছাই করা হলে: শুধু এই সেকশনগুলোর কনটেন্ট।</translation>
     </message>
 </context>
 <context>

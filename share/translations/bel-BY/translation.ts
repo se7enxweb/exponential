@@ -668,6 +668,14 @@
         <source>OK stores the class and updates its objects; Apply stores it and keeps the form open; Cancel throws away the changes and goes back to the page you came from.</source>
         <translation>"OK" захоўвае клас і абнаўляе яго аб'екты; "Ужыць" захоўвае яго і пакідае форму адкрытай; "Скасаваць" адкідае змены і вяртае вас на папярэднюю старонку.</translation>
     </message>
+    <message>
+        <source>Removing fields changes the API contract.</source>
+        <translation>Выдаленне палёў змяняе кантракт API.</translation>
+    </message>
+    <message>
+        <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
+        <translation>Калі вы націснеце OK, гэтыя палі пакінуць клас. Кліенты API змесціва і GraphQL захоўваюць іх як састарэлыя палі, якія вяртаюць null да наступнага выпуску, пасля чаго яны знікаюць:</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>
@@ -62419,6 +62427,22 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>The key "%name" is revoked. Requests with it are refused from now on.</source>
         <translation>Ключ "%name" адкліканы. Запыты з ім адхіляюцца з гэтага моманту.</translation>
+    </message>
+    <message>
+        <source>Content classes</source>
+        <translation>Класы змесціва</translation>
+    </message>
+    <message>
+        <source>Sections</source>
+        <translation>Раздзелы</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every class you may read. Chosen: only these, in every API and in the contract the key reads.</source>
+        <translation>Нічога не выбрана: ключ дае доступ да кожнага класа, які вы можаце чытаць. Выбрана: толькі гэтыя, ва ўсіх API і ў кантракце, які чытае ключ.</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every section you may read. Chosen: only content in these sections.</source>
+        <translation>Нічога не выбрана: ключ дае доступ да кожнага раздзела, які вы можаце чытаць. Выбрана: толькі змесціва ў гэтых раздзелах.</translation>
     </message>
 </context>
 <context>

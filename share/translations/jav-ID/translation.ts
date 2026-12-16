@@ -668,6 +668,14 @@
         <source>OK stores the class and updates its objects; Apply stores it and keeps the form open; Cancel throws away the changes and goes back to the page you came from.</source>
         <translation>OK nyimpen kelas lan nganyari objeke; Trapake nyimpen kelas lan nahan formulir tetep mbukak; Batal mbuang owah-owahan lan bali menyang kaca asal panjenengan.</translation>
     </message>
+    <message>
+        <source>Removing fields changes the API contract.</source>
+        <translation>Mbusak kolom ngowahi kontrak API.</translation>
+    </message>
+    <message>
+        <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
+        <translation>Yen panjenengan mencet OK, kolom-kolom iki metu saka kelas. Klien API isi lan GraphQL nyimpen kolom kasebut minangka kolom lawas sing maca null nganti rilis sabanjure, banjur ilang:</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>
@@ -62427,6 +62435,22 @@ Panjenengan kudu ngowahi kelas simpul kasebut nganggo fungsi tukar.</translation
     <message>
         <source>The key "%name" is revoked. Requests with it are refused from now on.</source>
         <translation>Kunci "%name" wis dicabut. Panjaluk kanthi kunci kuwi ditolak wiwit saiki.</translation>
+    </message>
+    <message>
+        <source>Content classes</source>
+        <translation>Kelas isi</translation>
+    </message>
+    <message>
+        <source>Sections</source>
+        <translation>Seksi</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every class you may read. Chosen: only these, in every API and in the contract the key reads.</source>
+        <translation>Ora ana sing dipilih: kunci tekan saben kelas sing oleh panjenengan waca. Dipilih: mung iki, ing saben API lan ing kontrak sing diwaca kunci.</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every section you may read. Chosen: only content in these sections.</source>
+        <translation>Ora ana sing dipilih: kunci tekan saben seksi sing oleh panjenengan waca. Dipilih: mung isi ing seksi-seksi iki.</translation>
     </message>
 </context>
 <context>

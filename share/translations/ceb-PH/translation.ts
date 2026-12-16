@@ -668,6 +668,14 @@
         <source>OK stores the class and updates its objects; Apply stores it and keeps the form open; Cancel throws away the changes and goes back to the page you came from.</source>
         <translation>Ang OK motipig sa klase ug mag-update sa mga butang niini; ang I-apply motipig niini ug magpabilin nga abli ang porma; ang Kanselaha mosalikway sa mga kausaban ug mobalik sa panid nga gikan nimo.</translation>
     </message>
+    <message>
+        <source>Removing fields changes the API contract.</source>
+        <translation>Ang pagtangtang sa mga field mag-usab sa kontrata sa API.</translation>
+    </message>
+    <message>
+        <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
+        <translation>Kung imong pugson ang OK, kini nga mga field mobiya sa klase. Ang mga kliyente sa API sa sulod ug sa GraphQL magtipig niini isip mga daan na nga field nga mobasa og null hangtod sa sunod nga pagpagawas, unya mawala na sila:</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>
@@ -62419,6 +62427,22 @@ Kinahanglan nimong usbon ang klase sa node gamit ang swap functionality.</transl
     <message>
         <source>The key "%name" is revoked. Requests with it are refused from now on.</source>
         <translation>Ang key nga "%name" gibawi. Gisalikway na ang mga request nga naggamit niini sukad karon.</translation>
+    </message>
+    <message>
+        <source>Content classes</source>
+        <translation>Mga klase sa sulod</translation>
+    </message>
+    <message>
+        <source>Sections</source>
+        <translation>Mga seksyon</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every class you may read. Chosen: only these, in every API and in the contract the key reads.</source>
+        <translation>Walay gipili: ang yawe makaabot sa matag klase nga mahimo nimong basahon. Gipili: kini lamang, sa matag API ug sa kontrata nga gibasa sa yawe.</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every section you may read. Chosen: only content in these sections.</source>
+        <translation>Walay gipili: ang yawe makaabot sa matag seksyon nga mahimo nimong basahon. Gipili: ang sulod lamang niining mga seksyon.</translation>
     </message>
 </context>
 <context>

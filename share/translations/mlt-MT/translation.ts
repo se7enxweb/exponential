@@ -666,6 +666,14 @@
         <source>OK stores the class and updates its objects; Apply stores it and keeps the form open; Cancel throws away the changes and goes back to the page you came from.</source>
         <translation>“OK” jissalva l-klassi u jaġġorna l-oġġetti tagħha; “Applika” jissalvaha u jżomm il-formola miftuħa; “Ikkanċella” jarmi l-bidliet u jmur lura għall-paġna minn fejn ġejt.</translation>
     </message>
+    <message>
+        <source>Removing fields changes the API contract.</source>
+        <translation>It-tneħħija ta&apos; oqsma tbiddel il-kuntratt tal-API.</translation>
+    </message>
+    <message>
+        <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
+        <translation>Meta tagħfas OK, dawn l-oqsma joħorġu mill-klassi. Il-klijenti tal-API tal-kontenut u ta&apos; GraphQL iżommuhom bħala oqsma deprekati li jaqraw null sar-rilaxx li jmiss, imbagħad jisparixxu:</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>
@@ -62358,6 +62366,22 @@ Ikollok tibdel il-klassi tan-nodu bil-funzjonalità tal-iskambju.</translation>
     <message>
         <source>The key "%name" is revoked. Requests with it are refused from now on.</source>
         <translation>Iċ-ċavetta &quot;%name&quot; ġiet revokata. It-talbiet biha jiġu rrifjutati minn issa &apos;l quddiem.</translation>
+    </message>
+    <message>
+        <source>Content classes</source>
+        <translation>Klassijiet tal-kontenut</translation>
+    </message>
+    <message>
+        <source>Sections</source>
+        <translation>Taqsimiet</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every class you may read. Chosen: only these, in every API and in the contract the key reads.</source>
+        <translation>Xejn magħżul: iċ-ċavetta tilħaq kull klassi li tista&apos; taqra. Magħżul: dawn biss, f&apos;kull API u fil-kuntratt li taqra ċ-ċavetta.</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every section you may read. Chosen: only content in these sections.</source>
+        <translation>Xejn magħżul: iċ-ċavetta tilħaq kull taqsima li tista&apos; taqra. Magħżul: il-kontenut f&apos;dawn it-taqsimiet biss.</translation>
     </message>
 </context>
 <context>

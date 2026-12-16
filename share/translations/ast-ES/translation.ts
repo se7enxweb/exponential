@@ -668,6 +668,14 @@
         <source>OK stores the class and updates its objects; Apply stores it and keeps the form open; Cancel throws away the changes and goes back to the page you came from.</source>
         <translation>Aceutar guarda la clas y anueva los sos oxetos; Aplicar guárdala y caltién abierto'l formulariu; Encaboxar descarta los cambios y vuelve a la páxina d'onde veniés.</translation>
     </message>
+    <message>
+        <source>Removing fields changes the API contract.</source>
+        <translation>Quitar campos camuda&apos;l contratu de la API.</translation>
+    </message>
+    <message>
+        <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
+        <translation>Cuando primes Aceutar, estos campos salen de la clase. Los clientes de la API de conteníu y de GraphQL caltiénenlos como campos obsoletos que lleen null hasta la próxima versión; depués desapaecen:</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>
@@ -62419,6 +62427,22 @@ Tendrás de camudar la clas del nodu cola función d'intercambiu.</translation>
     <message>
         <source>The key "%name" is revoked. Requests with it are refused from now on.</source>
         <translation>Revocóse la clave "%name". A partir d'agora refúganse les solicitúes con ella.</translation>
+    </message>
+    <message>
+        <source>Content classes</source>
+        <translation>Clases de conteníu</translation>
+    </message>
+    <message>
+        <source>Sections</source>
+        <translation>Seiciones</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every class you may read. Chosen: only these, in every API and in the contract the key reads.</source>
+        <translation>Ensin escoyer nada: la clave algama toles clases que pues lleer. Con escoyeta: namái estes, en toles API y nel contratu que llee la clave.</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every section you may read. Chosen: only content in these sections.</source>
+        <translation>Ensin escoyer nada: la clave algama toles seiciones que pues lleer. Con escoyeta: namái el conteníu d&apos;estes seiciones.</translation>
     </message>
 </context>
 <context>

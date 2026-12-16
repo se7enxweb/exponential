@@ -668,6 +668,14 @@
         <source>OK stores the class and updates its objects; Apply stores it and keeps the form open; Cancel throws away the changes and goes back to the page you came from.</source>
         <translation>"جەزملە" تىپنى ساقلايدۇ ۋە ئۇنىڭ ئوبيېكتلىرىنى يېڭىلايدۇ؛ "قوللان" ئۇنى ساقلايدۇ ۋە جەدۋەلنى ئوچۇق قالدۇرىدۇ؛ "ۋاز كەچ" ئۆزگەرتىشلەرنى تاشلاپ، ئالدىنقى بەتكە قايتىدۇ.</translation>
     </message>
+    <message>
+        <source>Removing fields changes the API contract.</source>
+        <translation>مەيدانلارنى ئۆچۈرۈش API توختامىنى ئۆزگەرتىدۇ.</translation>
+    </message>
+    <message>
+        <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
+        <translation>جەزملە نى باسقىنىڭىزدا، بۇ مەيدانلار تىپتىن ئايرىلىدۇ. مەزمۇن API ۋە GraphQL خېرىدارلىرى ئۇلارنى كېيىنكى ئېلانغىچە null قايتۇرىدىغان ئەمەلدىن قالغان مەيدانلار سۈپىتىدە ساقلايدۇ، ئاندىن ئۇلار يوقىلىدۇ:</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>
@@ -62419,6 +62427,22 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>The key "%name" is revoked. Requests with it are refused from now on.</source>
         <translation>"%name" ئاچقۇچى ئەمەلدىن قالدۇرۇلدى. ئۇ بىلەن قىلىنغان ئىلتىماسلار بۇنىڭدىن كېيىن رەت قىلىنىدۇ.</translation>
+    </message>
+    <message>
+        <source>Content classes</source>
+        <translation>مەزمۇن تىپلىرى</translation>
+    </message>
+    <message>
+        <source>Sections</source>
+        <translation>بۆلەكلەر</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every class you may read. Chosen: only these, in every API and in the contract the key reads.</source>
+        <translation>ھېچنېمە تاللانمىغان: ئاچقۇچ سىز ئوقۇيالايدىغان بارلىق تىپلارغا يېتەلەيدۇ. تاللانغان: پەقەت بۇلارلا، بارلىق API لاردا ۋە ئاچقۇچ ئوقۇيدىغان توختامدا.</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every section you may read. Chosen: only content in these sections.</source>
+        <translation>ھېچنېمە تاللانمىغان: ئاچقۇچ سىز ئوقۇيالايدىغان بارلىق بۆلەكلەرگە يېتەلەيدۇ. تاللانغان: پەقەت بۇ بۆلەكلەردىكى مەزمۇنلا.</translation>
     </message>
 </context>
 <context>

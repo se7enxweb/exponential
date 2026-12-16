@@ -668,6 +668,14 @@
         <source>OK stores the class and updates its objects; Apply stores it and keeps the form open; Cancel throws away the changes and goes back to the page you came from.</source>
         <translation>"ঠিক আছে"ই শ্ৰেণীটো সঞ্চয় কৰে আৰু ইয়াৰ বস্তুবোৰ আপডেট কৰে; "প্ৰয়োগ কৰক"ে ইয়াক সঞ্চয় কৰে আৰু ফৰ্মটো খোলা ৰাখে; "বাতিল কৰক"ে পৰিৱৰ্তনবোৰ বাদ দি আপুনি আহা পৃষ্ঠালৈ উভতি যায়।</translation>
     </message>
+    <message>
+        <source>Removing fields changes the API contract.</source>
+        <translation>ক্ষেত্ৰ আঁতৰালে API চুক্তি সলনি হয়।</translation>
+    </message>
+    <message>
+        <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
+        <translation>আপুনি ঠিক আছে টিপিলে এই ক্ষেত্ৰসমূহ শ্ৰেণীটোৰ পৰা আঁতৰি যাব। সমল API আৰু GraphQLৰ ক্লায়েণ্টসমূহে পৰৱৰ্তী মুক্তিলৈকে এইবোৰক null পঢ়া অপ্ৰচলিত ক্ষেত্ৰ হিচাপে ৰাখে, তাৰ পিছত সেইবোৰ নাইকিয়া হয়:</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>
@@ -62419,6 +62427,22 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>The key "%name" is revoked. Requests with it are refused from now on.</source>
         <translation>"%name" চাবিটো প্ৰত্যাহাৰ কৰা হ'ল। ইয়াৰ সৈতে কৰা অনুৰোধ এতিয়াৰ পৰা অস্বীকাৰ কৰা হ'ব।</translation>
+    </message>
+    <message>
+        <source>Content classes</source>
+        <translation>সমল শ্ৰেণী</translation>
+    </message>
+    <message>
+        <source>Sections</source>
+        <translation>শাখা</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every class you may read. Chosen: only these, in every API and in the contract the key reads.</source>
+        <translation>একো বছা হোৱা নাই: চাবিটোৱে আপুনি পঢ়িব পৰা প্ৰতিটো শ্ৰেণীলৈ প্ৰৱেশ পায়। বছা হ&apos;লে: কেৱল এইবোৰ, প্ৰতিটো API আৰু চাবিটোৱে পঢ়া চুক্তিত।</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every section you may read. Chosen: only content in these sections.</source>
+        <translation>একো বছা হোৱা নাই: চাবিটোৱে আপুনি পঢ়িব পৰা প্ৰতিটো শাখালৈ প্ৰৱেশ পায়। বছা হ&apos;লে: কেৱল এই শাখাসমূহৰ সমল।</translation>
     </message>
 </context>
 <context>

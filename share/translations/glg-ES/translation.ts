@@ -668,6 +668,14 @@
         <source>OK stores the class and updates its objects; Apply stores it and keeps the form open; Cancel throws away the changes and goes back to the page you came from.</source>
         <translation>Aceptar garda a clase e actualiza os seus obxectos; Aplicar gárdaa e mantén aberto o formulario; Cancelar descarta os cambios e volve á páxina de onde viña.</translation>
     </message>
+    <message>
+        <source>Removing fields changes the API contract.</source>
+        <translation>Eliminar campos cambia o contrato da API.</translation>
+    </message>
+    <message>
+        <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
+        <translation>Ao premer Aceptar, estes campos saen da clase. Os clientes da API de contido e de GraphQL consérvanos como campos obsoletos que len null ata a seguinte versión; despois desaparecen:</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>
@@ -62419,6 +62427,22 @@ Terá que cambiar a clase do nodo coa función de intercambio.</translation>
     <message>
         <source>The key "%name" is revoked. Requests with it are refused from now on.</source>
         <translation>A chave "%name" está revogada. As peticións con ela rexéitanse a partir de agora.</translation>
+    </message>
+    <message>
+        <source>Content classes</source>
+        <translation>Clases de contido</translation>
+    </message>
+    <message>
+        <source>Sections</source>
+        <translation>Seccións</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every class you may read. Chosen: only these, in every API and in the contract the key reads.</source>
+        <translation>Sen selección: a clave chega a todas as clases que pode ler. Con selección: só estas, en cada API e no contrato que le a clave.</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every section you may read. Chosen: only content in these sections.</source>
+        <translation>Sen selección: a clave chega a todas as seccións que pode ler. Con selección: só o contido destas seccións.</translation>
     </message>
 </context>
 <context>

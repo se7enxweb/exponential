@@ -668,6 +668,14 @@
         <source>OK stores the class and updates its objects; Apply stores it and keeps the form open; Cancel throws away the changes and goes back to the page you came from.</source>
         <translation>"सम्मतम्" वर्गं संरक्षति तस्य पदार्थान् च नवीकरोति; "प्रयोगः" तं संरक्षति प्रपत्रं च उद्घाटितं स्थापयति; "रद्दीकरणम्" परिवर्तनानि परित्यजति यतः आगतवान् तत् पृष्ठं प्रति च प्रत्यागच्छति।</translation>
     </message>
+    <message>
+        <source>Removing fields changes the API contract.</source>
+        <translation>क्षेत्राणां निष्कासनं API अनुबन्धं परिवर्तयति।</translation>
+    </message>
+    <message>
+        <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
+        <translation>यदा भवान् सम्मतम् नुदति, तदा एतानि क्षेत्राणि वर्गात् निर्गच्छन्ति। विषय-API तथा GraphQL इत्येतयोः ग्राहकाः तानि आगामिप्रकाशनपर्यन्तं null पठन्ति अप्रचलितक्षेत्राणि इव धारयन्ति, ततः परं तानि लुप्यन्ते:</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>
@@ -62419,6 +62427,22 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>The key "%name" is revoked. Requests with it are refused from now on.</source>
         <translation>कुञ्जिका "%name" प्रतिसंहृता। तया सह अनुरोधाः इतः परं प्रत्याख्यायन्ते।</translation>
+    </message>
+    <message>
+        <source>Content classes</source>
+        <translation>विषयवर्गाः</translation>
+    </message>
+    <message>
+        <source>Sections</source>
+        <translation>विभागाः</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every class you may read. Chosen: only these, in every API and in the contract the key reads.</source>
+        <translation>किमपि न चितम्: कुञ्चिका भवता पठितुं शक्यान् सर्वान् वर्गान् प्राप्नोति। चितम्: केवलम् एते, प्रत्येकस्मिन् API इत्यस्मिन् कुञ्चिकया पठ्यमाने अनुबन्धे च।</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every section you may read. Chosen: only content in these sections.</source>
+        <translation>किमपि न चितम्: कुञ्चिका भवता पठितुं शक्यान् सर्वान् विभागान् प्राप्नोति। चितम्: केवलम् एतेषु विभागेषु विद्यमानः विषयः।</translation>
     </message>
 </context>
 <context>

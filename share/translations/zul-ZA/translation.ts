@@ -666,6 +666,14 @@
         <source>OK stores the class and updates its objects; Apply stores it and keeps the form open; Cancel throws away the changes and goes back to the page you came from.</source>
         <translation>Kulungile kulondoloza isigaba futhi kubuyekeze izinto zaso; Faka kuyalondoloza futhi kugcine ifomu livuliwe; Khansela kulahla izinguquko futhi kubuyele ekhasini eniphuma kulo.</translation>
     </message>
+    <message>
+        <source>Removing fields changes the API contract.</source>
+        <translation>Ukususa izinkambu kushintsha inkontileka ye-API.</translation>
+    </message>
+    <message>
+        <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
+        <translation>Uma ninqakraza u-Kulungile, lezi zinkambu ziyaphuma ekilasini. Amakhasimende e-API yokuqukethwe ne-GraphQL azigcina njengezinkambu eziyekiwe ezifunda u-null kuze kube ukukhishwa okulandelayo, bese ziyanyamalala:</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>
@@ -62398,6 +62406,22 @@ Kuzodingeka nishintshe isigaba sendawo yomsuka ngokusebenzisa umsebenzi wokushin
     <message>
         <source>The key "%name" is revoked. Requests with it are refused from now on.</source>
         <translation>Ukhiye othi “%name”ususiwe. Izicelo ezisebenzisa yena zizokwenqatshwa kusukela manje.</translation>
+    </message>
+    <message>
+        <source>Content classes</source>
+        <translation>Amakilasi okuqukethwe</translation>
+    </message>
+    <message>
+        <source>Sections</source>
+        <translation>Izigaba</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every class you may read. Chosen: only these, in every API and in the contract the key reads.</source>
+        <translation>Akukho okukhethiwe: ukhiye ufinyelela kuwo wonke amakilasi eningawafunda. Okukhethiwe: lawa kuphela, kuwo wonke ama-API nakwinkontileka efundwa ngukhiye.</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every section you may read. Chosen: only content in these sections.</source>
+        <translation>Akukho okukhethiwe: ukhiye ufinyelela kuzo zonke izigaba eningazifunda. Okukhethiwe: okuqukethwe kulezi zigaba kuphela.</translation>
     </message>
 </context>
 <context>
