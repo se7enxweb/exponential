@@ -483,6 +483,8 @@ jobs:
           if php -r 'exit(PHP_VERSION_ID < 80400 ? 0 : 1);'; then
             COMPOSER="${CI_COMPOSER_FILE}" composer require --dev --no-update --no-interaction "phpunit/phpunit:^11.5"
           fi
+          # the S3 file backend's tests need the AWS SDK for PHP (only suggested in composer.json)
+          COMPOSER="${CI_COMPOSER_FILE}" composer require --dev --no-update --no-interaction "aws/aws-sdk-php:^3.300"
           for attempt in 1 2 3; do
             COMPOSER="${CI_COMPOSER_FILE}" composer update --with-all-dependencies --prefer-dist --no-progress --no-interaction --ignore-platform-req=php && break
             [ "$attempt" = 3 ] && exit 1
