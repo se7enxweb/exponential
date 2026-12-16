@@ -32,7 +32,7 @@ SQLite):
 
 1. **Die GraphQL-API** ist in jedem Siteaccess an (graphql.ini `Enabled=enabled`, `SiteAccessList[]` leer). Aus schaltet
    sie `./console exp:graphql:disable --siteaccess=site --apply`; `exp:graphql:enable` schreibt CORS-Origins und
-   Schlüssel (ein Probelauf ohne `--apply`). Sie braucht `webonyx/graphql-php` ^15 (in der `composer.json` des Kernels); ohne es antwortet
+   Schlüssel (ein Probelauf ohne `--apply`). Sie braucht `webonyx/graphql-php` ^15 (es kommt mit jeder Installation über `se7enxweb/exponential-php-floor` 1.1.18, 1.2.18, 1.3.19 und das Metapaket `se7enxweb/exponential-graphql`; Platform Legacy und Nexus ersetzen dieses Metapaket und behalten ihre eigene Bibliothek); ohne es antwortet
    `/api/graphql` mit `503`, und sonst ändert sich nichts. Siehe [Betrieb](../../headless/betrieb.md#die-api-einschalten).
 2. **Die Content-REST-API** folgt: `rest.ini [ContentApiSettings] Enabled=graphql` (der Standard) bedeutet, dass sie
    überall an ist, wo GraphQL an ist. Setzen Sie `Enabled=disabled`, um sie aus zu lassen. Das OpenAPI-Dokument und die

@@ -1,0 +1,101 @@
+# Der Headless-Vertrag
+
+**Was das ist.** Der Vertrag zwischen einer Exponential-Installation und jedem Programm, das sie headless liest: ein
+Klassenkatalog, veröffentlicht in zwei Formaten (ein OpenAPI-3.1-Dokument und ein GraphQL-Schema), versioniert,
+gehasht, nach den Rechten der Anfrage gefiltert, auf brechende Änderungen geprüft und die Quelle, aus der jeder Client
+generiert wird. Diese Seite ist die Übersicht; die Einzelheiten stehen in
+[Die Content-REST-API und der Vertrag](rest-und-openapi.md).
+
+**Wann Sie sie brauchen.** Lesen Sie sie, bevor Sie ein Frontend oder eine Integration bauen, bevor Sie eine
+Inhaltsklasse auf einer Website mit Clients ändern, und wenn Sie den Vertrag in Ihre CI einbinden.
+
+## Kurz
+
+| | |
+|---|---|
+| Adressen | REST `/api/content/v1/...`, OpenAPI-Dokument `/api/openapi.json`, GraphQL `/api/graphql`, SDL `/api/graphql/schema.graphql`, jeweils pro Siteaccess |
+| Standardmäßig an | ja (graphql.ini `Enabled=enabled`); `./console exp:graphql:disable --siteaccess=<name> --apply` schaltet ihn aus |
+| Version | die Hauptversion steht im Pfad (`v1`); Änderungen innerhalb davon sind additiv |
+| Hash | jede Antwort: `X-Exponential-Schema` (REST), `X-GraphQL-Schema` (GraphQL); `info.version` = `1.0.0+<hash>` |
+| Wer was sieht | dieselbe Regel in beiden Formaten: die Klassen und Felder, die die Anfrage lesen darf; anonyme Anfragen lesen den öffentlichen Vertrag, nie Benutzer, Benutzergruppen oder Einstellungen |
+| Export | `./console exp:api:openapi:export`, `./console exp:graphql:schema:export` |
+| Prüfung | `./console exp:api:contract:check --against=<baseline>` endet bei einer brechenden Änderung mit 1 |
+| Clients | aus dem Vertrag generiert, nie von Hand geschrieben; `@exponentialcms/client-typescript` für den Kernvertrag |
+| GraphQL-Bibliothek | `webonyx/graphql-php` 15, standardmäßig installiert über `se7enxweb/exponential-php-floor` und das Metapaket `se7enxweb/exponential-graphql`; eine Distribution mit eigener GraphQL-Bibliothek (Platform Legacy, Nexus) ersetzt dieses Metapaket in ihrer Root-`composer.json` |
+| Node.js | auf dem Server nie nötig; nur Frontends nutzen es, beim Bauen |
+
+## Eine Quelle, zwei Formate
+
+Der Klassenkatalog (`expGraphQLClassCatalogue`) wird einmal aus den definierten Inhaltsklassen und den
+Freigabeeinstellungen der graphql.ini gebaut (`ClassList[]`, `ExcludedClassList[]`, `HiddenFieldList[]`,
+`HiddenDatatypeList[]`). Das OpenAPI-Dokument und das GraphQL-Schema werden beide daraus generiert, deshalb nennen sie
+immer dieselben Klassen, dieselben Felder, dieselbe Nullbarkeit und dieselben Veraltungen. Ein Kernel-Test belegt das
+für jeden Datentyp (`expContentApiOpenApiTest::testBothFormatsAreOneContractSameClassesFieldsAndNullability`).
+
+## Versionen und Hashes
+
+- Die Hauptversion ist Teil des Pfads: `/api/content/v1`. Eine brechende Änderung der API selbst bekommt einen neuen
+  Pfad, nie eine Änderung von `v1`.
+- Das Inhaltsmodell ist die andere Hälfte des Vertrags. Sein Hash ändert sich mit jeder Klassenänderung und wird mit
+  jeder Antwort gesendet. Generierter Code exportiert den Hash, aus dem er generiert wurde (`SCHEMA_HASH`); ein Client
+  vergleicht beide und weiß, wann er neu generiert werden muss.
+
+## Klassenänderungen sind Vertragsänderungen
+
+- **Hinzufügen** einer Klasse oder eines Felds ist additiv: Clients arbeiten weiter; generieren Sie neu, um es zu nutzen.
+- **Entfernen** eines Felds: Die Klassenbearbeitung warnt, bevor OK gedrückt wird ("Das Entfernen von Feldern ändert
+  den API-Vertrag"). Das Feld bleibt für den Rest des Releases in beiden Formaten, mit seinem Typ, als veraltet
+  markiert, und liefert null (oder den leeren Wert eines Typs ohne null). Mit dem nächsten Release ist es entfernt, und
+  die Vertragsprüfung akzeptiert das, weil das Feld in der Baseline als veraltet markiert war. Eine Website kann ein Feld
+  auch vorher bewusst als veraltet markieren: graphql.ini `DeprecatedFieldList[]`.
+- **Ändern** des Typs oder der Nullbarkeit eines Felds oder das Entfernen einer Klasse ist brechend:
+  `exp:api:contract:check` endet mit 1. Führen Sie die Prüfung in Ihrer CI gegen das Dokument aus, das Sie vor der
+  Änderung exportiert haben:
+
+  ```bash
+  ./console exp:api:openapi:export --siteaccess=site --output=contract/openapi.json        # the baseline, in your repository
+  ./console exp:api:contract:check --siteaccess=site --against=contract/openapi.json
+  ./console exp:api:contract:check --against=old.json --current=new.json                    # two files, no site
+  ```
+
+  Die CI des Kernels tut dasselbe mit ihrem Kerndokument für jeden Pull Request.
+
+## Rechte
+
+Der Vertrag, den eine Anfrage liest, ist der Vertrag dessen, was sie lesen darf: die Klassen ihrer
+`content/read`-Richtlinien. Dieselbe Regel entscheidet über GraphQL, REST und die Dokumente selbst.
+
+| Anfrage | Vertrag |
+|---|---|
+| anonym | der öffentliche Vertrag: die Klassen, die die Rolle *Anonymous* lesen darf; nie `user`, `user_group`, die Einstellungsklassen oder eine Klasse mit einem Konto- oder Passwortfeld |
+| ein persönlicher API-Schlüssel (die Standard-Zugangsdaten, `/apikey/list`) | die Klassen des Besitzers, eingeschränkt auf die Klassen und Sektionen des Schlüssels, wenn er welche hat ([Authentifizierung](authentifizierung.md#auf-klassen-und-sektionen-beschränkte-schlüssel)) |
+| ein OAuth-Token (PKCE) | die Klassen des angemeldeten Benutzers, dieselben Rechte wie bei GraphQL |
+
+`Introspection=signed-in` in der graphql.ini beschränkt den Vertrag auf angemeldete Anfragen.
+
+## Generierte Clients
+
+Clients werden aus dem Vertrag generiert, in der CI, nie von Hand geschrieben:
+
+- **TypeScript**: [`@exponentialcms/client-typescript`](https://github.com/se7enxweb/exponentialcms-client-typescript)
+  wird aus dem Kernvertrag des Kernels (`share/api/exponential-core.openapi.json`) generiert und neu generiert, wenn er
+  sich ändert. Für die eigenen Klassen einer Website generieren Sie aus deren Dokument:
+  `npx exponential-codegen --openapi https://www.example.com/api/openapi.json --out src/exponential.ts`.
+- **Dart und Flutter**: [`exponentialcms_client`](https://pub.dev/packages/exponentialcms_client) auf pub.dev
+  (`dart pub add exponentialcms_client`), aus demselben Kernvertrag generiert, mit einer kleinen Flutter-Lese-App als
+  Beispiel: [exponentialcms-example-flutter](https://github.com/se7enxweb/exponentialcms-example-flutter).
+- Ein Repository pro Sprache folgt demselben Muster (`se7enxweb/exponentialcms-client-<sprache>`: PHP, Dart, Swift,
+  C++/Qt, Vala/GObject, Python), jedes von seiner CI aus dem Vertrag generiert und veröffentlicht, beginnend mit 0.0.1.
+
+## Kein Node.js auf dem Server
+
+Die Standardinstallation installiert, aktualisiert und liefert den Vertrag ohne Node.js oder npm aus. Ein Kernel-Test
+liest den Installationsweg (`NoNodeInDefaultInstallTest`), und ein CI-Job baut das Container-Image, stellt sicher, dass
+kein node, npm, npx, yarn, pnpm, bun oder corepack darin ist, installiert eine Website auf SQLite und führt dort die
+Vertragstests aus.
+
+## Weiter
+
+- In zehn Minuten von einer Installation zu einer typisierten App: [Headless mit Astro und React in 10 Minuten](astro-react-in-10-minuten.md)
+- Jede Route, jeder Header, jede Einstellung: [Die Content-REST-API und der Vertrag](rest-und-openapi.md)
+- Schlüssel, Token und Sessions: [Authentifizierung](authentifizierung.md)
