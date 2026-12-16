@@ -9,7 +9,7 @@
         <h1 class="a4-pagehead-title context-title">{'Encryption'|i18n( 'design/admin/encryption' )}</h1>
         <p class="a4-pagehead-sub">{'Class attributes, form submissions and values of extensions stored encrypted, readable only with the policy encryption/decrypt. The keys live in the secret store.'|i18n( 'design/admin/encryption' )}</p>
     </div>
-    <div class="a4-pagehead-actions"><a class="a4-btn" href={'encryption/userkeys'|ezurl}>{'My encryption keys'|i18n( 'design/admin/encryption' )}</a> <a class="a4-btn" href={'encryption/audit'|ezurl}>{'Audit'|i18n( 'design/admin/encryption' )}</a></div>
+    <div class="a4-pagehead-actions"><a class="a4-btn" href={'encryption/shop'|ezurl}>{'Shop encryption'|i18n( 'design/admin/encryption' )}</a> <a class="a4-btn" href={'encryption/userkeys'|ezurl}>{'My encryption keys'|i18n( 'design/admin/encryption' )}</a> <a class="a4-btn" href={'encryption/audit'|ezurl}>{'Audit'|i18n( 'design/admin/encryption' )}</a></div>
 </div>
 
 {foreach $messages as $m}

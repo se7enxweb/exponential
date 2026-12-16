@@ -95818,5 +95818,145 @@ Sie müssen die Klasse des Knotens mit der Tauschfunktion ändern.</translation>
         <source>The key %id was revoked: nothing is encrypted to it any more.</source>
         <translation>Der Schlüssel %id wurde widerrufen: nichts wird mehr für ihn verschlüsselt.</translation>
     </message>
+    <message>
+        <source>Shop encryption</source>
+        <translation>Shop-Verschlüsselung</translation>
+    </message>
+    <message>
+        <source>The personal data of the orders of a shop siteaccess stored encrypted under its own key. Off by default; one switch per siteaccess.</source>
+        <translation>Die personenbezogenen Daten der Bestellungen eines Shop-Siteaccess verschlüsselt unter seinem eigenen Schlüssel gespeichert. Standardmäßig aus; ein Schalter je Siteaccess.</translation>
+    </message>
+    <message>
+        <source>Siteaccesses</source>
+        <translation>Siteaccesses</translation>
+    </message>
+    <message>
+        <source>Siteaccess</source>
+        <translation>Siteaccess</translation>
+    </message>
+    <message>
+        <source>Order mails</source>
+        <translation>Bestellmails</translation>
+    </message>
+    <message>
+        <source>Retention</source>
+        <translation>Aufbewahrung</translation>
+    </message>
+    <message>
+        <source>off</source>
+        <translation>aus</translation>
+    </message>
+    <message>
+        <source>as rendered</source>
+        <translation>wie gerendert</translation>
+    </message>
+    <message>
+        <source>encrypted or notice</source>
+        <translation>verschlüsselt oder Hinweis</translation>
+    </message>
+    <message>
+        <source>%days days</source>
+        <translation>%days Tage</translation>
+    </message>
+    <message>
+        <source>kept</source>
+        <translation>aufbewahrt</translation>
+    </message>
+    <message>
+        <source>Shop encryption of %siteaccess</source>
+        <translation>Shop-Verschlüsselung von %siteaccess</translation>
+    </message>
+    <message>
+        <source>Switching on encrypts the existing orders too, in the background when the job queue runs. Payment gateways and order mails get the order before it is stored.</source>
+        <translation>Das Einschalten verschlüsselt auch die vorhandenen Bestellungen, im Hintergrund, wenn die Job-Warteschlange läuft. Zahlungsanbieter und Bestellmails erhalten die Bestellung, bevor sie gespeichert wird.</translation>
+    </message>
+    <message>
+        <source>Encrypt the orders of this siteaccess</source>
+        <translation>Die Bestellungen dieses Siteaccess verschlüsseln</translation>
+    </message>
+    <message>
+        <source>Fields</source>
+        <translation>Felder</translation>
+    </message>
+    <message>
+        <source>Account data: name, e-mail, addresses, phone, company, VAT id</source>
+        <translation>Kontodaten: Name, E-Mail, Adressen, Telefon, Firma, USt-IdNr.</translation>
+    </message>
+    <message>
+        <source>Extra data of the account handler</source>
+        <translation>Zusatzdaten des Konto-Handlers</translation>
+    </message>
+    <message>
+        <source>E-mail search</source>
+        <translation>E-Mail-Suche</translation>
+    </message>
+    <message>
+        <source>Exact match only (customer list and lookups keep working)</source>
+        <translation>Nur exakte Treffer (Kundenliste und Suche funktionieren weiter)</translation>
+    </message>
+    <message>
+        <source>Not kept</source>
+        <translation>Nicht aufbewahrt</translation>
+    </message>
+    <message>
+        <source>Order mails to receivers without a key</source>
+        <translation>Bestellmails an Empfänger ohne Schlüssel</translation>
+    </message>
+    <message>
+        <source>A notice with a link</source>
+        <translation>Ein Hinweis mit Link</translation>
+    </message>
+    <message>
+        <source>As rendered</source>
+        <translation>Wie gerendert</translation>
+    </message>
+    <message>
+        <source>Remove personal data after (days, 0: keep)</source>
+        <translation>Personenbezogene Daten entfernen nach (Tagen, 0: aufbewahren)</translation>
+    </message>
+    <message>
+        <source>The siteaccess’s own key (made on first use)</source>
+        <translation>Der eigene Schlüssel des Siteaccess (bei der ersten Verwendung erzeugt)</translation>
+    </message>
+    <message>
+        <source>If I switch it off: yes, decrypt the stored orders of this siteaccess</source>
+        <translation>Wenn ich sie ausschalte: ja, die gespeicherten Bestellungen dieses Siteaccess entschlüsseln</translation>
+    </message>
+    <message>
+        <source>Your password (verify it’s you)</source>
+        <translation>Ihr Passwort (bestätigen Sie, dass Sie es sind)</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Speichern</translation>
+    </message>
+    <message>
+        <source>Enter your password to change the shop encryption.</source>
+        <translation>Geben Sie Ihr Passwort ein, um die Shop-Verschlüsselung zu ändern.</translation>
+    </message>
+    <message>
+        <source>Switching off decrypts the stored orders of %siteaccess. Tick the confirmation to do it.</source>
+        <translation>Das Ausschalten entschlüsselt die gespeicherten Bestellungen von %siteaccess. Kreuzen Sie die Bestätigung an, um es zu tun.</translation>
+    </message>
+    <message>
+        <source>The shop encryption of %siteaccess was saved.</source>
+        <translation>Die Shop-Verschlüsselung von %siteaccess wurde gespeichert.</translation>
+    </message>
+    <message>
+        <source>The existing orders are rewritten in the background (Setup &gt; Job queue).</source>
+        <translation>Die vorhandenen Bestellungen werden im Hintergrund neu geschrieben (Einstellungen &gt; Job-Warteschlange).</translation>
+    </message>
+    <message>
+        <source>%count orders wait: ./console exp:encryption:shop:reencrypt --shop=%siteaccess --apply</source>
+        <translation>%count Bestellungen warten: ./console exp:encryption:shop:reencrypt --shop=%siteaccess --apply</translation>
+    </message>
+    <message>
+        <source>%count orders were rewritten.</source>
+        <translation>%count Bestellungen wurden neu geschrieben.</translation>
+    </message>
+    <message>
+        <source>The settings could not be written: %reason</source>
+        <translation>Die Einstellungen konnten nicht geschrieben werden: %reason</translation>
+    </message>
 </context>
 </TS>
