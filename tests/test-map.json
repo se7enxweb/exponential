@@ -3682,6 +3682,21 @@
     ],
     "bin/php/expclusters3migrate.php": [
       "tests/tests/kernel/classes/clusterfilehandlers/dfsbackends/expDFSFileHandlerS3BackendTest.php"
+    ],
+    "kernel/classes/directupload/expdirectupload.php": [
+      "tests/tests/kernel/classes/clusterfilehandlers/dfsbackends/expDirectUploadTest.php"
+    ],
+    "kernel/directupload/*": [
+      "tests/tests/kernel/classes/clusterfilehandlers/dfsbackends/expDirectUploadTest.php"
+    ],
+    "kernel/private/classes/cronjobs/directuploadcleanup.php": [
+      "tests/tests/kernel/classes/clusterfilehandlers/dfsbackends/expDirectUploadTest.php"
+    ],
+    "cronjobs/directuploadcleanup.php": [
+      "tests/tests/kernel/classes/clusterfilehandlers/dfsbackends/expDirectUploadTest.php"
+    ],
+    "lib/ezutils/classes/ezhttpfile.php": [
+      "tests/tests/kernel/classes/clusterfilehandlers/dfsbackends/expDirectUploadTest.php"
     ]
   },
   "generated": {
