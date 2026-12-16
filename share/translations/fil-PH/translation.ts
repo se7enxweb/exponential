@@ -62428,6 +62428,22 @@ Kailangan mong palitan ang class ng node gamit ang swap functionality.</translat
         <source>The key "%name" is revoked. Requests with it are refused from now on.</source>
         <translation>Binawi ang key na "%name". Tinatanggihan na mula ngayon ang mga request na gumagamit nito.</translation>
     </message>
+    <message>
+        <source>Content classes</source>
+        <translation>Mga class ng nilalaman</translation>
+    </message>
+    <message>
+        <source>Sections</source>
+        <translation>Mga seksyon</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every class you may read. Chosen: only these, in every API and in the contract the key reads.</source>
+        <translation>Walang napili: maaabot ng key ang bawat class na maaari mong basahin. May napili: ang mga ito lamang, sa bawat API at sa kontratang binabasa ng key.</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every section you may read. Chosen: only content in these sections.</source>
+        <translation>Walang napili: maaabot ng key ang bawat seksyon na maaari mong basahin. May napili: ang nilalaman lamang sa mga seksyong ito.</translation>
+    </message>
 </context>
 <context>
     <name>kernel/contentcheck</name>

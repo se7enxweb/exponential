@@ -62428,6 +62428,22 @@ Nĩũgũkĩrĩrwo nĩ gũcenjia kĩrathi kĩa nodi ũhũthĩrĩte wĩra wa gũti
         <source>The key "%name" is revoked. Requests with it are refused from now on.</source>
         <translation>Kĩhingũro "%name" nĩkĩacooriirwo. Ihooyo irĩ nakĩo nĩirĩregagwo kuuma rĩu.</translation>
     </message>
+    <message>
+        <source>Content classes</source>
+        <translation>Irathi cia ũhoro</translation>
+    </message>
+    <message>
+        <source>Sections</source>
+        <translation>Ikũnjĩ</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every class you may read. Chosen: only these, in every API and in the contract the key reads.</source>
+        <translation>Gũtirĩ kĩthuurĩtwo: ihingũro nĩ rĩkinyaga kĩrathi o gĩothe ũrĩ na rũtha rwa gũthoma. Gĩthuurĩtwo: ici tu, API-inĩ o yothe na kĩrĩkanĩro-inĩ kĩrĩa ihingũro rĩthomaga.</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every section you may read. Chosen: only content in these sections.</source>
+        <translation>Gũtirĩ kĩthuurĩtwo: ihingũro nĩ rĩkinyaga gĩcunjĩ o gĩothe ũrĩ na rũtha rwa gũthoma. Gĩthuurĩtwo: ũhoro wa ikũnjĩ ici tu.</translation>
+    </message>
 </context>
 <context>
     <name>kernel/contentcheck</name>

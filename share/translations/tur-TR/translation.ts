@@ -62407,6 +62407,22 @@ Düğümün sınıfını değiştirme işlevini kullanarak değiştirmeniz gerek
         <source>The key "%name" is revoked. Requests with it are refused from now on.</source>
         <translation>&quot;%name&quot; anahtarı iptal edildi. Bu anahtarla yapılan istekler bundan sonra reddedilir.</translation>
     </message>
+    <message>
+        <source>Content classes</source>
+        <translation>İçerik sınıfları</translation>
+    </message>
+    <message>
+        <source>Sections</source>
+        <translation>Bölümler</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every class you may read. Chosen: only these, in every API and in the contract the key reads.</source>
+        <translation>Hiçbiri seçilmedi: anahtar, okuyabildiğiniz her sınıfa erişir. Seçildi: yalnızca bunlar, her API&apos;de ve anahtarın okuduğu sözleşmede.</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every section you may read. Chosen: only content in these sections.</source>
+        <translation>Hiçbiri seçilmedi: anahtar, okuyabildiğiniz her bölüme erişir. Seçildi: yalnızca bu bölümlerdeki içerik.</translation>
+    </message>
 </context>
 <context>
     <name>kernel/contentcheck</name>

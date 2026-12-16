@@ -62407,6 +62407,22 @@ Waxaad u baahan doontaa inaad beddesho fasalka Node-ka adigoo isticmaalaya shaqa
         <source>The key "%name" is revoked. Requests with it are refused from now on.</source>
         <translation>Furaha “%name” waa laga noqday. Codsiyada isaga ah hadda ka dib waa la diidi doonaa.</translation>
     </message>
+    <message>
+        <source>Content classes</source>
+        <translation>Fasalada nuxurka</translation>
+    </message>
+    <message>
+        <source>Sections</source>
+        <translation>Qaybaha</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every class you may read. Chosen: only these, in every API and in the contract the key reads.</source>
+        <translation>Midna lama dooran: furuhu wuxuu gaaraa fasal kasta oo aad akhrin karto. La doortay: kuwan oo keliya, API kasta iyo heshiiska furuhu akhriyo.</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every section you may read. Chosen: only content in these sections.</source>
+        <translation>Midna lama dooran: furuhu wuxuu gaaraa qayb kasta oo aad akhrin karto. La doortay: nuxurka qaybahan oo keliya.</translation>
+    </message>
 </context>
 <context>
     <name>kernel/contentcheck</name>

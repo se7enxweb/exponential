@@ -63684,6 +63684,22 @@ Třídu uzlu musíte změnit pomocí funkce záměny.</translation>
         <source>The key &quot;%name&quot; is revoked. Requests with it are refused from now on.</source>
         <translation>Klíč „%name“ byl odvolán. Požadavky s ním jsou od nynějška odmítány.</translation>
     </message>
+    <message>
+        <source>Content classes</source>
+        <translation>Třídy obsahu</translation>
+    </message>
+    <message>
+        <source>Sections</source>
+        <translation>Sekce</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every class you may read. Chosen: only these, in every API and in the contract the key reads.</source>
+        <translation>Nic nevybráno: klíč dosáhne na každou třídu, kterou smíte číst. Vybráno: jen tyto, v každém API i ve smlouvě, kterou klíč čte.</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every section you may read. Chosen: only content in these sections.</source>
+        <translation>Nic nevybráno: klíč dosáhne na každou sekci, kterou smíte číst. Vybráno: jen obsah v těchto sekcích.</translation>
+    </message>
 </context>
 <context>
     <name>kernel/contentcheck</name>

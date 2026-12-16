@@ -62407,6 +62407,22 @@ Kuya kufuneka niyitshintshe iklasi yendawo yomthi ngokusebenzisa umsebenzi wokut
         <source>The key "%name" is revoked. Requests with it are refused from now on.</source>
         <translation>Ikhi “%name” irhoxisiwe. Izicelo ezisebenzisa yona ziyaliwa ukusukela ngoku.</translation>
     </message>
+    <message>
+        <source>Content classes</source>
+        <translation>Iiklasi zomxholo</translation>
+    </message>
+    <message>
+        <source>Sections</source>
+        <translation>Amacandelo</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every class you may read. Chosen: only these, in every API and in the contract the key reads.</source>
+        <translation>Akukho nto ikhethiweyo: isitshixo sifikelela kuyo yonke iklasi eninokuyifunda. Ikhethiwe: ezi kuphela, kuzo zonke ii-API nakwisivumelwano esifundwa sisitshixo.</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every section you may read. Chosen: only content in these sections.</source>
+        <translation>Akukho nto ikhethiweyo: isitshixo sifikelela kulo lonke icandelo eninokulifunda. Ikhethiwe: umxholo okula macandelo kuphela.</translation>
+    </message>
 </context>
 <context>
     <name>kernel/contentcheck</name>

@@ -62367,6 +62367,22 @@ Die klas van die nodus moet met die ruil-funksie verander word.</translation>
         <source>The key "%name" is revoked. Requests with it are refused from now on.</source>
         <translation>Die sleutel “%name” is herroep. Versoeke daarmee word van nou af geweier.</translation>
     </message>
+    <message>
+        <source>Content classes</source>
+        <translation>Inhoudklasse</translation>
+    </message>
+    <message>
+        <source>Sections</source>
+        <translation>Afdelings</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every class you may read. Chosen: only these, in every API and in the contract the key reads.</source>
+        <translation>Niks gekies nie: die sleutel bereik elke klas wat u mag lees. Gekies: slegs hierdie, in elke API en in die kontrak wat die sleutel lees.</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every section you may read. Chosen: only content in these sections.</source>
+        <translation>Niks gekies nie: die sleutel bereik elke afdeling wat u mag lees. Gekies: slegs inhoud in hierdie afdelings.</translation>
+    </message>
 </context>
 <context>
     <name>kernel/contentcheck</name>

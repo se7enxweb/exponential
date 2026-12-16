@@ -62367,6 +62367,22 @@ Duhet ta ndryshoni klasën e nyjes duke përdorur funksionin e shkëmbimit.</tra
         <source>The key "%name" is revoked. Requests with it are refused from now on.</source>
         <translation>Çelësi „%name“ u revokua. Kërkesat me të refuzohen që tani e tutje.</translation>
     </message>
+    <message>
+        <source>Content classes</source>
+        <translation>Klasat e përmbajtjes</translation>
+    </message>
+    <message>
+        <source>Sections</source>
+        <translation>Seksionet</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every class you may read. Chosen: only these, in every API and in the contract the key reads.</source>
+        <translation>Asgjë e zgjedhur: çelësi arrin çdo klasë që ju lejohet të lexoni. E zgjedhur: vetëm këto, në çdo API dhe në kontratën që lexon çelësi.</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every section you may read. Chosen: only content in these sections.</source>
+        <translation>Asgjë e zgjedhur: çelësi arrin çdo seksion që ju lejohet të lexoni. E zgjedhur: vetëm përmbajtja në këto seksione.</translation>
+    </message>
 </context>
 <context>
     <name>kernel/contentcheck</name>

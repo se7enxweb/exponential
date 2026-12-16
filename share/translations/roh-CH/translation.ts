@@ -62428,6 +62428,22 @@ Vus stuais midar la classa dal nod cun la funcziun da barat.</translation>
         <source>The key "%name" is revoked. Requests with it are refused from now on.</source>
         <translation>La clav "%name" è revocada. Dumondas cun ella vegnan refusadas a partir da ussa.</translation>
     </message>
+    <message>
+        <source>Content classes</source>
+        <translation>Classas da cuntegn</translation>
+    </message>
+    <message>
+        <source>Sections</source>
+        <translation>Secziuns</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every class you may read. Chosen: only these, in every API and in the contract the key reads.</source>
+        <translation>Nagin tschernì: la clav cuntanscha tut las classas che Vus dastgais leger. Tschernì: mo questas, en mintga API ed en il cuntract che la clav legia.</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every section you may read. Chosen: only content in these sections.</source>
+        <translation>Nagin tschernì: la clav cuntanscha tut las secziuns che Vus dastgais leger. Tschernì: mo il cuntegn en questas secziuns.</translation>
+    </message>
 </context>
 <context>
     <name>kernel/contentcheck</name>

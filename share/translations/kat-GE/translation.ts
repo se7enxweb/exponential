@@ -62428,6 +62428,22 @@ You will need to change the class of the node by using the swap functionality.</
         <source>The key "%name" is revoked. Requests with it are refused from now on.</source>
         <translation>გასაღები „%name“ გაუქმებულია. მისით მოთხოვნები ამიერიდან უარყოფილი იქნება.</translation>
     </message>
+    <message>
+        <source>Content classes</source>
+        <translation>შიგთავსის კლასები</translation>
+    </message>
+    <message>
+        <source>Sections</source>
+        <translation>სექციები</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every class you may read. Chosen: only these, in every API and in the contract the key reads.</source>
+        <translation>არაფერია არჩეული: გასაღები წვდება ყველა კლასს, რომლის წაკითხვაც შეგიძლიათ. არჩეულია: მხოლოდ ესენი, ყველა API-ში და კონტრაქტში, რომელსაც გასაღები კითხულობს.</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every section you may read. Chosen: only content in these sections.</source>
+        <translation>არაფერია არჩეული: გასაღები წვდება ყველა სექციას, რომლის წაკითხვაც შეგიძლიათ. არჩეულია: მხოლოდ ამ სექციების შიგთავსი.</translation>
+    </message>
 </context>
 <context>
     <name>kernel/contentcheck</name>

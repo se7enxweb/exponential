@@ -62428,6 +62428,22 @@ Jo moatte de klasse fan it knooppunt wizigje mei de wikselfunksje.</translation>
         <source>The key "%name" is revoked. Requests with it are refused from now on.</source>
         <translation>De kaai "%name" is ynlutsen. Fersiken mei dizze kaai wurde fan no ôf wegere.</translation>
     </message>
+    <message>
+        <source>Content classes</source>
+        <translation>Ynhâldsklassen</translation>
+    </message>
+    <message>
+        <source>Sections</source>
+        <translation>Seksjes</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every class you may read. Chosen: only these, in every API and in the contract the key reads.</source>
+        <translation>Neat keazen: de kaai berikt elke klasse dy&apos;t jo lêze meie. Keazen: allinnich dizze, yn elke API en yn it kontrakt dat de kaai lêst.</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every section you may read. Chosen: only content in these sections.</source>
+        <translation>Neat keazen: de kaai berikt elke seksje dy&apos;t jo lêze meie. Keazen: allinnich ynhâld yn dizze seksjes.</translation>
+    </message>
 </context>
 <context>
     <name>kernel/contentcheck</name>

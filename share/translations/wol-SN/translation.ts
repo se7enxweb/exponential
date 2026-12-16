@@ -62428,6 +62428,22 @@ War nga soppi klaasu noo bi ak fonksiyoŋu wuutu bi.</translation>
         <source>The key "%name" is revoked. Requests with it are refused from now on.</source>
         <translation>Caabiy bi "%name" dindi nañu sañ-sañam. Laaj yu ñu ko def dañu leen di gàntu ba tey.</translation>
     </message>
+    <message>
+        <source>Content classes</source>
+        <translation>Klaasu li ci biir yi</translation>
+    </message>
+    <message>
+        <source>Sections</source>
+        <translation>Xaaj yi</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every class you may read. Chosen: only these, in every API and in the contract the key reads.</source>
+        <translation>Tànnuñu dara: caabi bi mën na dugg ci bépp klaas boo mën a jàng. Tànn nañu: yii rekk, ci bépp API ak ci kontaraa bi caabi bi di jàng.</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every section you may read. Chosen: only content in these sections.</source>
+        <translation>Tànnuñu dara: caabi bi mën na dugg ci bépp xaaj boo mën a jàng. Tànn nañu: li ci biir xaaj yii rekk.</translation>
+    </message>
 </context>
 <context>
     <name>kernel/contentcheck</name>

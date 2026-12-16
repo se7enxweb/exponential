@@ -62428,6 +62428,22 @@ Tsy maintsy ovainao ny kilasin'ny fihaonana amin'ny alalan'ny asa fifanakalozana
         <source>The key "%name" is revoked. Requests with it are refused from now on.</source>
         <translation>Nofoanana ny lakile "%name". Ny fangatahana miaraka aminy dia lavina manomboka izao.</translation>
     </message>
+    <message>
+        <source>Content classes</source>
+        <translation>Kilasy votoaty</translation>
+    </message>
+    <message>
+        <source>Sections</source>
+        <translation>Fizarana</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every class you may read. Chosen: only these, in every API and in the contract the key reads.</source>
+        <translation>Tsy misy voafidy: tonga amin&apos;ny kilasy rehetra azonao vakiana ny fanalahidy. Voafidy: ireo ihany, ao amin&apos;ny API rehetra sy ao amin&apos;ny fifanarahana vakian&apos;ny fanalahidy.</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every section you may read. Chosen: only content in these sections.</source>
+        <translation>Tsy misy voafidy: tonga amin&apos;ny fizarana rehetra azonao vakiana ny fanalahidy. Voafidy: ny votoaty ao amin&apos;ireo fizarana ireo ihany.</translation>
+    </message>
 </context>
 <context>
     <name>kernel/contentcheck</name>

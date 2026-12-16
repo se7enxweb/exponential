@@ -62407,6 +62407,22 @@ Za a buƙaci a canza rukunin kumburin ta amfani da aikin musanya.</translation>
         <source>The key "%name" is revoked. Requests with it are refused from now on.</source>
         <translation>An soke maɓallin “%name”. Daga yanzu za a ƙi buƙatun da aka yi da shi.</translation>
     </message>
+    <message>
+        <source>Content classes</source>
+        <translation>Azuzuwan abun ciki</translation>
+    </message>
+    <message>
+        <source>Sections</source>
+        <translation>Sassa</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every class you may read. Chosen: only these, in every API and in the contract the key reads.</source>
+        <translation>Babu zaɓi: maɓallin yana kaiwa kowane rukuni da kake da izinin karantawa. An zaɓa: waɗannan kawai, a kowane API da kuma a cikin yarjejeniyar da maɓallin ke karantawa.</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every section you may read. Chosen: only content in these sections.</source>
+        <translation>Babu zaɓi: maɓallin yana kaiwa kowane sashe da kake da izinin karantawa. An zaɓa: abun ciki a cikin waɗannan sassa kawai.</translation>
+    </message>
 </context>
 <context>
     <name>kernel/contentcheck</name>

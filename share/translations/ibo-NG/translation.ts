@@ -62407,6 +62407,22 @@ Ichọrọ ịgbanwe klasị nke nọdụ ahụ site n&apos;iji ọrụ mgbanwe.
         <source>The key "%name" is revoked. Requests with it are refused from now on.</source>
         <translation>E kagbuola igodo “%name”. A ga-ajụ arịrịọ ndị were ya site ugbu a gawa.</translation>
     </message>
+    <message>
+        <source>Content classes</source>
+        <translation>Klaasị ọdịnaya</translation>
+    </message>
+    <message>
+        <source>Sections</source>
+        <translation>Ngalaba</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every class you may read. Chosen: only these, in every API and in the contract the key reads.</source>
+        <translation>Ọ dịghị ihe a họrọ: igodo ahụ na-eru klasị ọ bụla ị nwere ike ịgụ. A họrọ: naanị ndị a, n&apos;API ọ bụla na n&apos;nkwekọrịta igodo ahụ na-agụ.</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every section you may read. Chosen: only content in these sections.</source>
+        <translation>Ọ dịghị ihe a họrọ: igodo ahụ na-eru ngalaba ọ bụla ị nwere ike ịgụ. A họrọ: naanị ọdịnaya dị na ngalaba ndị a.</translation>
+    </message>
 </context>
 <context>
     <name>kernel/contentcheck</name>

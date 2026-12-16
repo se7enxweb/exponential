@@ -62428,6 +62428,22 @@ Vi devos ŝanĝi la klason de la nodo per la interŝanĝa funkcio.</translation>
         <source>The key "%name" is revoked. Requests with it are refused from now on.</source>
         <translation>La ŝlosilo "%name" estas revokita. Petoj kun ĝi estas rifuzataj ekde nun.</translation>
     </message>
+    <message>
+        <source>Content classes</source>
+        <translation>Enhavoklasoj</translation>
+    </message>
+    <message>
+        <source>Sections</source>
+        <translation>Sekcioj</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every class you may read. Chosen: only these, in every API and in the contract the key reads.</source>
+        <translation>Nenio elektita: la ŝlosilo atingas ĉiun klason, kiun vi rajtas legi. Elektitaj: nur ĉi tiuj, en ĉiu API kaj en la kontrakto, kiun la ŝlosilo legas.</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every section you may read. Chosen: only content in these sections.</source>
+        <translation>Nenio elektita: la ŝlosilo atingas ĉiun sekcion, kiun vi rajtas legi. Elektitaj: nur enhavo en ĉi tiuj sekcioj.</translation>
+    </message>
 </context>
 <context>
     <name>kernel/contentcheck</name>

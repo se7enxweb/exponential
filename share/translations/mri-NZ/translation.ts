@@ -62428,6 +62428,22 @@ Me whakarerekē koe i te karaehe o te pona mā te whakamahi i te āhei whakawhit
         <source>The key "%name" is revoked. Requests with it are refused from now on.</source>
         <translation>Kua whakakorea te kī “%name”. Ka whakakāhoretia ngā tono me ia mai i tēnei wā.</translation>
     </message>
+    <message>
+        <source>Content classes</source>
+        <translation>Ngā karaehe ihirangi</translation>
+    </message>
+    <message>
+        <source>Sections</source>
+        <translation>Ngā wāhanga</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every class you may read. Chosen: only these, in every API and in the contract the key reads.</source>
+        <translation>Kāore he mea i kōwhiria: ka tae te kī ki ngā karaehe katoa e āhei ana koe ki te pānui. I kōwhiria: ko ēnei anake, i ia API, i te kirimana hoki e pānuitia ana e te kī.</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every section you may read. Chosen: only content in these sections.</source>
+        <translation>Kāore he mea i kōwhiria: ka tae te kī ki ngā wāhanga katoa e āhei ana koe ki te pānui. I kōwhiria: ko te ihirangi anake i ēnei wāhanga.</translation>
+    </message>
 </context>
 <context>
     <name>kernel/contentcheck</name>

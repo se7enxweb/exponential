@@ -62367,6 +62367,22 @@ Razred vozlišča boste morali spremeniti s funkcijo zamenjave.</translation>
         <source>The key "%name" is revoked. Requests with it are refused from now on.</source>
         <translation>Ključ „%name“ je preklican. Zahteve z njim so odslej zavrnjene.</translation>
     </message>
+    <message>
+        <source>Content classes</source>
+        <translation>Razredi vsebine</translation>
+    </message>
+    <message>
+        <source>Sections</source>
+        <translation>Sekcije</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every class you may read. Chosen: only these, in every API and in the contract the key reads.</source>
+        <translation>Nič izbrano: ključ doseže vse razrede, ki jih smete brati. Izbrano: samo ti, v vseh API in v pogodbi, ki jo ključ bere.</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every section you may read. Chosen: only content in these sections.</source>
+        <translation>Nič izbrano: ključ doseže vse sekcije, ki jih smete brati. Izbrano: samo vsebina v teh sekcijah.</translation>
+    </message>
 </context>
 <context>
     <name>kernel/contentcheck</name>

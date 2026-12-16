@@ -62407,6 +62407,22 @@ Divê hûn çîna girêkê bi fonksiyona guhertina çînê (swap) biguherînin.<
         <source>The key "%name" is revoked. Requests with it are refused from now on.</source>
         <translation>Mifteya &quot;%name&quot; hate vekişandin. Daxwazên bi wê ji niha ve têne redkirin.</translation>
     </message>
+    <message>
+        <source>Content classes</source>
+        <translation>Çînên naverokê</translation>
+    </message>
+    <message>
+        <source>Sections</source>
+        <translation>Beş</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every class you may read. Chosen: only these, in every API and in the contract the key reads.</source>
+        <translation>Heke tiştek neyê hilbijartin: mift digihîje hemû çînên ku hûn dikarin bixwînin. Heke were hilbijartin: tenê ev, di her API-yê de û di peymana ku mift dixwîne de.</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every section you may read. Chosen: only content in these sections.</source>
+        <translation>Heke tiştek neyê hilbijartin: mift digihîje hemû beşên ku hûn dikarin bixwînin. Heke were hilbijartin: tenê naveroka di van beşan de.</translation>
+    </message>
 </context>
 <context>
     <name>kernel/contentcheck</name>

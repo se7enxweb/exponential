@@ -62428,6 +62428,22 @@ Terá que cambiar a clase do nodo coa función de intercambio.</translation>
         <source>The key "%name" is revoked. Requests with it are refused from now on.</source>
         <translation>A chave "%name" está revogada. As peticións con ela rexéitanse a partir de agora.</translation>
     </message>
+    <message>
+        <source>Content classes</source>
+        <translation>Clases de contido</translation>
+    </message>
+    <message>
+        <source>Sections</source>
+        <translation>Seccións</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every class you may read. Chosen: only these, in every API and in the contract the key reads.</source>
+        <translation>Sen selección: a clave chega a todas as clases que pode ler. Con selección: só estas, en cada API e no contrato que le a clave.</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every section you may read. Chosen: only content in these sections.</source>
+        <translation>Sen selección: a clave chega a todas as seccións que pode ler. Con selección: só o contido destas seccións.</translation>
+    </message>
 </context>
 <context>
     <name>kernel/contentcheck</name>

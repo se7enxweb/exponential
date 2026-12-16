@@ -62367,6 +62367,22 @@ You will need to change the class of the node by using the swap functionality.</
         <source>The key "%name" is revoked. Requests with it are refused from now on.</source>
         <translation>Ключ «%name» отозван. Запросы с ним теперь отклоняются.</translation>
     </message>
+    <message>
+        <source>Content classes</source>
+        <translation>Классы содержимого</translation>
+    </message>
+    <message>
+        <source>Sections</source>
+        <translation>Секции</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every class you may read. Chosen: only these, in every API and in the contract the key reads.</source>
+        <translation>Ничего не выбрано: ключ даёт доступ ко всем классам, которые вы можете читать. Выбрано: только эти классы — во всех API и в контракте, который читает ключ.</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every section you may read. Chosen: only content in these sections.</source>
+        <translation>Ничего не выбрано: ключ даёт доступ ко всем секциям, которые вы можете читать. Выбрано: только содержимое в этих секциях.</translation>
+    </message>
 </context>
 <context>
     <name>kernel/contentcheck</name>

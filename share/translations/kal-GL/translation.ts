@@ -62367,6 +62367,22 @@ Inissisimaffiup klassia taarseraanermik atortussaq atorlugu allanngortittariaqas
         <source>The key "%name" is revoked. Requests with it are refused from now on.</source>
         <translation>Kodi »%name« atorunnaarsinneqarpoq. Qinnutit taassuminnga atuisut maanngaanniit itigartinneqartassapput.</translation>
     </message>
+    <message>
+        <source>Content classes</source>
+        <translation>Imarisat klassii</translation>
+    </message>
+    <message>
+        <source>Sections</source>
+        <translation>Immikkoortut</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every class you may read. Chosen: only these, in every API and in the contract the key reads.</source>
+        <translation>Toqqagaqanngitsoq: ilisarnaat klassinut tamanut atuarsinnaasannut anguvoq. Toqqagaqartoq: makkua kisimik, API tamani isumaqatigiissummilu ilisarnaatip atuagaani.</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every section you may read. Chosen: only content in these sections.</source>
+        <translation>Toqqagaqanngitsoq: ilisarnaat immikkoortunut tamanut atuarsinnaasannut anguvoq. Toqqagaqartoq: immikkoortuni makkunani imarisat kisimik.</translation>
+    </message>
 </context>
 <context>
     <name>kernel/contentcheck</name>

@@ -62428,6 +62428,22 @@ Esɛ sɛ wosesa nkɔmmɔbea no kuo de swap dwumadie no di dwuma.</translation>
         <source>The key "%name" is revoked. Requests with it are refused from now on.</source>
         <translation>Wɔayi safoa "%name". Wɔpo abisadeɛ a wɔde di dwuma firi seesei.</translation>
     </message>
+    <message>
+        <source>Content classes</source>
+        <translation>Emu nsɛm kuo</translation>
+    </message>
+    <message>
+        <source>Sections</source>
+        <translation>Ɔfa ahodoɔ</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every class you may read. Chosen: only these, in every API and in the contract the key reads.</source>
+        <translation>Woamfa biara: safoa no du kuo biara a wotumi kenkan so. Wofa bi a: eyinom nko ara, wɔ API biara mu ne apam a safoa no kenkan no mu.</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every section you may read. Chosen: only content in these sections.</source>
+        <translation>Woamfa biara: safoa no du ɔfa biara a wotumi kenkan so. Wofa bi a: nsɛm a ɛwɔ saa ɔfa ahodoɔ yi mu nko ara.</translation>
+    </message>
 </context>
 <context>
     <name>kernel/contentcheck</name>

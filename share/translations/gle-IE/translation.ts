@@ -62367,6 +62367,22 @@ Beidh ort aicme an nóid a athrú le feidhm na babhtála.</translation>
         <source>The key "%name" is revoked. Requests with it are refused from now on.</source>
         <translation>Tá an eochair &quot;%name&quot; cúlghairthe. Diúltaítear d’iarratais léi as seo amach.</translation>
     </message>
+    <message>
+        <source>Content classes</source>
+        <translation>Aicmí ábhair</translation>
+    </message>
+    <message>
+        <source>Sections</source>
+        <translation>Rannáin</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every class you may read. Chosen: only these, in every API and in the contract the key reads.</source>
+        <translation>Gan aon cheann roghnaithe: sroicheann an eochair gach aicme ar féidir leat í a léamh. Roghnaithe: iad seo amháin, i ngach API agus sa chonradh a léann an eochair.</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every section you may read. Chosen: only content in these sections.</source>
+        <translation>Gan aon cheann roghnaithe: sroicheann an eochair gach rannán ar féidir leat é a léamh. Roghnaithe: ábhar sna rannáin seo amháin.</translation>
+    </message>
 </context>
 <context>
     <name>kernel/contentcheck</name>

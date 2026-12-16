@@ -62428,6 +62428,22 @@ You will need to change the class of the node by using the swap functionality.</
         <source>The key "%name" is revoked. Requests with it are refused from now on.</source>
         <translation>សោ "%name" ត្រូវបានដកហូត។ សំណើដែលមានសោនេះត្រូវបានបដិសេធចាប់ពីពេលនេះ។</translation>
     </message>
+    <message>
+        <source>Content classes</source>
+        <translation>ថ្នាក់មាតិកា</translation>
+    </message>
+    <message>
+        <source>Sections</source>
+        <translation>ផ្នែក</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every class you may read. Chosen: only these, in every API and in the contract the key reads.</source>
+        <translation>មិនបានជ្រើសរើស៖ សោចូលដល់គ្រប់ថ្នាក់ដែលអ្នកអាចអាន។ បានជ្រើសរើស៖ តែថ្នាក់ទាំងនេះប៉ុណ្ណោះ នៅក្នុងគ្រប់ API និងនៅក្នុងកិច្ចសន្យាដែលសោអាន។</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every section you may read. Chosen: only content in these sections.</source>
+        <translation>មិនបានជ្រើសរើស៖ សោចូលដល់គ្រប់ផ្នែកដែលអ្នកអាចអាន។ បានជ្រើសរើស៖ តែមាតិកានៅក្នុងផ្នែកទាំងនេះប៉ុណ្ណោះ។</translation>
+    </message>
 </context>
 <context>
     <name>kernel/contentcheck</name>

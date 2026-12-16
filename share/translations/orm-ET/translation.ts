@@ -62428,6 +62428,22 @@ Gita noodii hojii jijjiiruu fayyadamuun jijjiiruu qabdu.</translation>
         <source>The key "%name" is revoked. Requests with it are refused from now on.</source>
         <translation>Furtuun "%name" haqameera. Gaaffiin isaan waliin dhufu amma kaasee ni didama.</translation>
     </message>
+    <message>
+        <source>Content classes</source>
+        <translation>Gitoota qabiyyee</translation>
+    </message>
+    <message>
+        <source>Sections</source>
+        <translation>Kutaawwan</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every class you may read. Chosen: only these, in every API and in the contract the key reads.</source>
+        <translation>Homtuu hin filatamne: furtuun gitoota dubbisuu dandeessan hunda ga&apos;a. Filatame: kanneen qofa, API hunda keessattii fi kakuu furtuun dubbisu keessatti.</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every section you may read. Chosen: only content in these sections.</source>
+        <translation>Homtuu hin filatamne: furtuun kutaawwan dubbisuu dandeessan hunda ga&apos;a. Filatame: qabiyyee kutaawwan kanneen keessa jiru qofa.</translation>
+    </message>
 </context>
 <context>
     <name>kernel/contentcheck</name>

@@ -62370,6 +62370,22 @@ Sor Daq buv DachoHnIS; tammeH vangghach yIlo&apos;.</translation>
         <source>The key "%name" is revoked. Requests with it are refused from now on.</source>
         <translation>ngaQHa&apos;moHwI&apos; &quot;%name&quot; nge&apos;lu&apos;ta&apos;. DaHvo&apos; lo&apos;bogh tlhobghachmey lajQo&apos;lu&apos;.</translation>
     </message>
+    <message>
+        <source>Content classes</source>
+        <translation>De&apos; buvmey</translation>
+    </message>
+    <message>
+        <source>Sections</source>
+        <translation>&apos;ay&apos;mey</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every class you may read. Chosen: only these, in every API and in the contract the key reads.</source>
+        <translation>pagh wIvlu&apos;pu&apos;: Hoch buv DalaDlaHbogh Suq ngaQHa&apos;moHwI&apos;. wIvlu&apos;pu&apos;bogh: buvmeyvam neH, Hoch API Daq &apos;ej mab laDbogh ngaQHa&apos;moHwI&apos; Daq.</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every section you may read. Chosen: only content in these sections.</source>
+        <translation>pagh wIvlu&apos;pu&apos;: Hoch &apos;ay&apos; DalaDlaHbogh Suq ngaQHa&apos;moHwI&apos;. wIvlu&apos;pu&apos;bogh: &apos;ay&apos;meyvamDaq De&apos; neH.</translation>
+    </message>
 </context>
 <context>
     <name>kernel/contentcheck</name>

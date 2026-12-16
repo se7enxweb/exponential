@@ -62367,6 +62367,22 @@ Musyśo klasu suka z funkciju wuměnjenja změniś.</translation>
         <source>The key "%name" is revoked. Requests with it are refused from now on.</source>
         <translation>Kluc „%name“ jo wótwołany. Napšašowanja z nim se wót něnto wótpokažu.</translation>
     </message>
+    <message>
+        <source>Content classes</source>
+        <translation>Klase wopśimjeśa</translation>
+    </message>
+    <message>
+        <source>Sections</source>
+        <translation>Wótrězki</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every class you may read. Chosen: only these, in every API and in the contract the key reads.</source>
+        <translation>Nic wubrane: kluc dojźo do kuždeje klase, kótaruž smějośo cytaś. Wubrane: jano toś te, we wšych API a w kontrakśe, kótaryž kluc cyta.</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every section you may read. Chosen: only content in these sections.</source>
+        <translation>Nic wubrane: kluc dojźo do kuždego wótrězka, kótaryž smějośo cytaś. Wubrane: jano wopśimjeśe w toś tych wótrězkach.</translation>
+    </message>
 </context>
 <context>
     <name>kernel/contentcheck</name>

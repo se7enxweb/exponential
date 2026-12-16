@@ -62367,6 +62367,22 @@ Será necessário alterar a classe do nó utilizando a funcionalidade de troca.<
         <source>The key "%name" is revoked. Requests with it are refused from now on.</source>
         <translation>A chave «%name» foi revogada. Os pedidos com esta chave são recusados a partir de agora.</translation>
     </message>
+    <message>
+        <source>Content classes</source>
+        <translation>Classes de conteúdo</translation>
+    </message>
+    <message>
+        <source>Sections</source>
+        <translation>Secções</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every class you may read. Chosen: only these, in every API and in the contract the key reads.</source>
+        <translation>Nenhuma escolhida: a chave alcança todas as classes que pode ler. Escolhidas: apenas estas, em todas as APIs e no contrato que a chave lê.</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every section you may read. Chosen: only content in these sections.</source>
+        <translation>Nenhuma escolhida: a chave alcança todas as secções que pode ler. Escolhidas: apenas o conteúdo destas secções.</translation>
+    </message>
 </context>
 <context>
     <name>kernel/contentcheck</name>

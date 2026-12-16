@@ -62416,6 +62416,22 @@ Remoambuevaerã nódo klase swap tembiapo rupive.</translation>
         <source>The key "%name" is revoked. Requests with it are refused from now on.</source>
         <translation>Clave "%name" oñembogue. Jerure hendive ojembotove ko'ag̃a guive.</translation>
     </message>
+    <message>
+        <source>Content classes</source>
+        <translation>Tetepy klase</translation>
+    </message>
+    <message>
+        <source>Sections</source>
+        <translation>Pehẽkuéra</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every class you may read. Chosen: only these, in every API and in the contract the key reads.</source>
+        <translation>Mba&apos;eve ndojeporavói: clave ohupyty opa klase ikatúva relee. Ojeporavóramo: ko&apos;ãva añoite, opa API-pe ha ñe&apos;ẽme&apos;ẽme clave omoñe&apos;ẽva.</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every section you may read. Chosen: only content in these sections.</source>
+        <translation>Mba&apos;eve ndojeporavói: clave ohupyty opa pehẽ ikatúva relee. Ojeporavóramo: tetepy oĩva ko&apos;ã pehẽme añoite.</translation>
+    </message>
 </context>
 <context>
     <name>kernel/contentcheck</name>

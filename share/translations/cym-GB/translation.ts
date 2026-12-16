@@ -62428,6 +62428,22 @@ Bydd angen i chi newid dosbarth y nod gan ddefnyddio'r swyddogaeth cyfnewid.</tr
         <source>The key "%name" is revoked. Requests with it are refused from now on.</source>
         <translation>Mae'r allwedd "%name" wedi'i dirymu. Gwrthodir ceisiadau gyda hi o hyn ymlaen.</translation>
     </message>
+    <message>
+        <source>Content classes</source>
+        <translation>Dosbarthiadau cynnwys</translation>
+    </message>
+    <message>
+        <source>Sections</source>
+        <translation>Adrannau</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every class you may read. Chosen: only these, in every API and in the contract the key reads.</source>
+        <translation>Dim wedi&apos;i ddewis: mae&apos;r allwedd yn cyrraedd pob dosbarth y cewch ei ddarllen. Wedi&apos;u dewis: y rhain yn unig, ym mhob API ac yn y contract y mae&apos;r allwedd yn ei ddarllen.</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every section you may read. Chosen: only content in these sections.</source>
+        <translation>Dim wedi&apos;i ddewis: mae&apos;r allwedd yn cyrraedd pob adran y cewch ei darllen. Wedi&apos;u dewis: cynnwys yr adrannau hyn yn unig.</translation>
+    </message>
 </context>
 <context>
     <name>kernel/contentcheck</name>

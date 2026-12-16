@@ -62428,6 +62428,22 @@ Tú mást broyta flokkin hjá knútanum við býtisfunktiónini.</translation>
         <source>The key "%name" is revoked. Requests with it are refused from now on.</source>
         <translation>Lykilin "%name" er afturkallaður. Umbønir við honum verða noktaðar frá nú av.</translation>
     </message>
+    <message>
+        <source>Content classes</source>
+        <translation>Innihaldsflokkar</translation>
+    </message>
+    <message>
+        <source>Sections</source>
+        <translation>Deildir</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every class you may read. Chosen: only these, in every API and in the contract the key reads.</source>
+        <translation>Einki valt: lykilin røkkur hvønn flokk, tú hevur loyvi at lesa. Valt: bert hesir, í øllum API og í sáttmálanum, sum lykilin lesur.</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every section you may read. Chosen: only content in these sections.</source>
+        <translation>Einki valt: lykilin røkkur hvørja deild, tú hevur loyvi at lesa. Valt: bert innihald í hesum deildum.</translation>
+    </message>
 </context>
 <context>
     <name>kernel/contentcheck</name>

@@ -62367,6 +62367,22 @@ Triedu uzla budete musieť zmeniť pomocou funkcie výmeny.</translation>
         <source>The key "%name" is revoked. Requests with it are refused from now on.</source>
         <translation>Kľúč „%name“ je odvolaný. Požiadavky s ním sa odteraz odmietajú.</translation>
     </message>
+    <message>
+        <source>Content classes</source>
+        <translation>Triedy obsahu</translation>
+    </message>
+    <message>
+        <source>Sections</source>
+        <translation>Sekcie</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every class you may read. Chosen: only these, in every API and in the contract the key reads.</source>
+        <translation>Nič nevybrané: kľúč má prístup ku všetkým triedam, ktoré môžete čítať. Vybrané: iba tieto, vo všetkých API a v kontrakte, ktorý kľúč číta.</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every section you may read. Chosen: only content in these sections.</source>
+        <translation>Nič nevybrané: kľúč má prístup ku všetkým sekciám, ktoré môžete čítať. Vybrané: iba obsah v týchto sekciách.</translation>
+    </message>
 </context>
 <context>
     <name>kernel/contentcheck</name>

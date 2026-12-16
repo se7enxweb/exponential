@@ -62428,6 +62428,22 @@ Khipup t'aqanta t'ikrachiy rurayta llamk'achispa hukchanayki.</translation>
         <source>The key "%name" is revoked. Requests with it are refused from now on.</source>
         <translation>"%name" kichanaqa qichusqam. Kunanmanta chaywan mañaykunaqa mana chaskisqa.</translation>
     </message>
+    <message>
+        <source>Content classes</source>
+        <translation>Ukhun t&apos;aqakuna</translation>
+    </message>
+    <message>
+        <source>Sections</source>
+        <translation>Rakikuna</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every class you may read. Chosen: only these, in every API and in the contract the key reads.</source>
+        <translation>Mana imapas akllasqa: kichanaqa ñawinchayta atisqayki llapan t&apos;aqakunaman chayan. Akllasqa: kaykunallaman, sapa API-pi, kichana ñawinchasqan rimanakuypipas.</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every section you may read. Chosen: only content in these sections.</source>
+        <translation>Mana imapas akllasqa: kichanaqa ñawinchayta atisqayki llapan rakikunaman chayan. Akllasqa: kay rakikunapi ukhullan.</translation>
+    </message>
 </context>
 <context>
     <name>kernel/contentcheck</name>

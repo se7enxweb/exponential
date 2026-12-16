@@ -62367,6 +62367,22 @@ A csomópont osztályát a csere funkcióval kell módosítania.</translation>
         <source>The key "%name" is revoked. Requests with it are refused from now on.</source>
         <translation>A(z) „%name” kulcs visszavonva. A vele érkező kérések mostantól elutasításra kerülnek.</translation>
     </message>
+    <message>
+        <source>Content classes</source>
+        <translation>Tartalomosztályok</translation>
+    </message>
+    <message>
+        <source>Sections</source>
+        <translation>Szakaszok</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every class you may read. Chosen: only these, in every API and in the contract the key reads.</source>
+        <translation>Nincs kijelölés: a kulcs minden olyan osztályt elér, amelyet Ön olvashat. Kijelölés esetén: csak ezeket, minden API-ban és a kulcs által olvasott szerződésben.</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every section you may read. Chosen: only content in these sections.</source>
+        <translation>Nincs kijelölés: a kulcs minden olyan szakaszt elér, amelyet Ön olvashat. Kijelölés esetén: csak az ezekben a szakaszokban lévő tartalmat.</translation>
+    </message>
 </context>
 <context>
     <name>kernel/contentcheck</name>
