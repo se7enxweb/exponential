@@ -28,6 +28,9 @@ class Expbuild extends \Exponential\Runnable\Command
 
     public function run()
     {
+        // the build writes the seed into var/ of the checkout and makes the link; EXP_WRITABLE_DIR of the runtime
+        // must not stop it
+        \expWritableDir::$building = true;
         $this->script( array( 'description' => "Prepares the installation for a read-only code directory (AWS Lambda, containers)\n" .
                                                "Steps (each PASS/FAIL with its time): autoloads, ini (compiled INI files of every siteaccess),\n" .
                                                "templates (compiled templates of every design of every siteaccess), translations, assets\n" .
@@ -173,6 +176,9 @@ class Expbuild extends \Exponential\Runnable\Command
             $command .= ' --allow-root-user';
         $output = array();
         $code = 0;
+        // the steps prepare var/ before it leads into the writable directory: without EXP_WRITABLE_DIR
+        if ( getenv( 'EXP_WRITABLE_DIR' ) !== false )
+            $command = 'env -u EXP_WRITABLE_DIR ' . $command;
         exec( 'cd ' . escapeshellarg( \eZSys::rootDir() ) . ' && ' . $command . ' 2>&1', $output, $code );
         return array( (int)$code, implode( "\n", array_slice( $output, -20 ) ) );
     }

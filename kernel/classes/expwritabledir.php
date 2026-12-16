@@ -40,6 +40,9 @@ class expWritableDir
     /** @var bool|null whether ensure() ran successfully in this process */
     private static $ensured = null;
 
+    /** @var bool set by exp:build: the build prepares var/ itself and runs before the link exists */
+    public static $building = false;
+
     /** @var string|null test seam: the installation root */
     public static $root = null;
 
@@ -88,7 +91,7 @@ class expWritableDir
      */
     public static function ensure()
     {
-        if ( self::$ensured )
+        if ( self::$ensured || self::$building )
             return;
         $dir = self::path();
         if ( $dir === '' )
