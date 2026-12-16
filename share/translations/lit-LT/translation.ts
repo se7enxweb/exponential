@@ -62359,6 +62359,22 @@ Turesite pakeisti mazgo klasę naudodami sukeitimo funkciją.</translation>
         <source>The key "%name" is revoked. Requests with it are refused from now on.</source>
         <translation>Raktas „%name“ atšauktas. Užklausos su juo nuo šiol atmetamos.</translation>
     </message>
+    <message>
+        <source>Content classes</source>
+        <translation>Turinio klasės</translation>
+    </message>
+    <message>
+        <source>Sections</source>
+        <translation>Skyriai</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every class you may read. Chosen: only these, in every API and in the contract the key reads.</source>
+        <translation>Nieko nepasirinkus: raktas pasiekia visas klases, kurias galite skaityti. Pasirinkus: tik šias, visose API ir sutartyje, kurią raktas skaito.</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every section you may read. Chosen: only content in these sections.</source>
+        <translation>Nieko nepasirinkus: raktas pasiekia visus skyrius, kuriuos galite skaityti. Pasirinkus: tik šių skyrių turinį.</translation>
+    </message>
 </context>
 <context>
     <name>kernel/contentcheck</name>

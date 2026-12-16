@@ -62420,6 +62420,22 @@ Düyünün sinfini dəyişdirmə funksiyasından istifadə edərək dəyişməli
         <source>The key "%name" is revoked. Requests with it are refused from now on.</source>
         <translation>"%name" açarı etibarsız edildi. Onunla edilən sorğular bundan sonra rədd edilir.</translation>
     </message>
+    <message>
+        <source>Content classes</source>
+        <translation>Məzmun sinifləri</translation>
+    </message>
+    <message>
+        <source>Sections</source>
+        <translation>Bölmələr</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every class you may read. Chosen: only these, in every API and in the contract the key reads.</source>
+        <translation>Heç nə seçilməyib: açar oxuya biləcəyiniz hər sinfə çatır. Seçilib: yalnız bunlar, hər API-də və açarın oxuduğu müqavilədə.</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every section you may read. Chosen: only content in these sections.</source>
+        <translation>Heç nə seçilməyib: açar oxuya biləcəyiniz hər bölməyə çatır. Seçilib: yalnız bu bölmələrdəki məzmun.</translation>
+    </message>
 </context>
 <context>
     <name>kernel/contentcheck</name>

@@ -62420,6 +62420,22 @@ Pono ʻoe e hoʻololi i ka papa o ka hīpuʻu ma o ka hana hoʻololi.</translati
         <source>The key "%name" is revoked. Requests with it are refused from now on.</source>
         <translation>Ua hoʻopau ʻia ke kī "%name". Hōʻole ʻia nā noi me ia mai kēia manawa aku.</translation>
     </message>
+    <message>
+        <source>Content classes</source>
+        <translation>Nā papa ʻike</translation>
+    </message>
+    <message>
+        <source>Sections</source>
+        <translation>Nā māhele</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every class you may read. Chosen: only these, in every API and in the contract the key reads.</source>
+        <translation>ʻAʻohe mea i koho ʻia: hiki i ke kī i nā papa a pau āu e ʻae ʻia ai e heluhelu. Ua koho ʻia: ʻo kēia mau mea wale nō, ma nā API a pau a ma ka ʻaelike a ke kī e heluhelu ai.</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every section you may read. Chosen: only content in these sections.</source>
+        <translation>ʻAʻohe mea i koho ʻia: hiki i ke kī i nā māhele a pau āu e ʻae ʻia ai e heluhelu. Ua koho ʻia: ka ʻike ma kēia mau māhele wale nō.</translation>
+    </message>
 </context>
 <context>
     <name>kernel/contentcheck</name>

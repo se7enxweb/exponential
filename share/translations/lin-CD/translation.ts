@@ -62420,6 +62420,22 @@ Osengeli kobongola kalasi ya nœud na kosalela mosala ya swap.</translation>
         <source>The key "%name" is revoked. Requests with it are refused from now on.</source>
         <translation>Clé "%name" ebomami. Demande na yango eboyami banda sikoyo.</translation>
     </message>
+    <message>
+        <source>Content classes</source>
+        <translation>Bakalasi ya makambo</translation>
+    </message>
+    <message>
+        <source>Sections</source>
+        <translation>Biteni</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every class you may read. Chosen: only these, in every API and in the contract the key reads.</source>
+        <translation>Soki eponami te: clé ekokoma na bakalasi nyonso oyo okoki kotánga. Soki eponami: kaka oyo, na API nyonso mpe na contrat oyo clé etángaka.</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every section you may read. Chosen: only content in these sections.</source>
+        <translation>Soki eponami te: clé ekokoma na biteni nyonso oyo okoki kotánga. Soki eponami: kaka makambo ya biteni oyo.</translation>
+    </message>
 </context>
 <context>
     <name>kernel/contentcheck</name>

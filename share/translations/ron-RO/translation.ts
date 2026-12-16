@@ -62359,6 +62359,22 @@ Va trebui să schimbați clasa nodului folosind funcția de interschimbare.</tra
         <source>The key "%name" is revoked. Requests with it are refused from now on.</source>
         <translation>Cheia „%name” este revocată. Solicitările cu aceasta sunt refuzate de acum înainte.</translation>
     </message>
+    <message>
+        <source>Content classes</source>
+        <translation>Clase de conținut</translation>
+    </message>
+    <message>
+        <source>Sections</source>
+        <translation>Secțiuni</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every class you may read. Chosen: only these, in every API and in the contract the key reads.</source>
+        <translation>Niciuna aleasă: cheia ajunge la toate clasele pe care le puteți citi. Alese: doar acestea, în fiecare API și în contractul pe care îl citește cheia.</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every section you may read. Chosen: only content in these sections.</source>
+        <translation>Niciuna aleasă: cheia ajunge la toate secțiunile pe care le puteți citi. Alese: doar conținutul din aceste secțiuni.</translation>
+    </message>
 </context>
 <context>
     <name>kernel/contentcheck</name>

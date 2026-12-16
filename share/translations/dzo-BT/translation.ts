@@ -62420,6 +62420,22 @@ You will need to change the class of the node by using the swap functionality.</
         <source>The key "%name" is revoked. Requests with it are refused from now on.</source>
         <translation>ལྡེ་མིག་ "%name" ཆ་མེད་གཏང་ཡི། དེ་དང་ཅིག་ཁར་ཞུ་བ་ཚུ་ད་ལས་ཕར་ངོས་ལེན་མི་འབད།</translation>
     </message>
+    <message>
+        <source>Content classes</source>
+        <translation>ནང་དོན་རིགས་ཚུ།</translation>
+    </message>
+    <message>
+        <source>Sections</source>
+        <translation>སྡེ་ཚན་ཚུ།</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every class you may read. Chosen: only these, in every API and in the contract the key reads.</source>
+        <translation>གང་ཡང་མ་གདམ་པ་ཅིན: ལྡེ་མིག་འདི་ཁྱོད་ཀྱིས་ལྷག་ཚུགས་པའི་རིགས་ག་ར་ལུ་ལྷོད་ཚུགས། གདམ་པ་ཅིན: API ག་ར་དང་ ལྡེ་མིག་གིས་ལྷག་མི་གན་རྒྱ་ནང་ འདི་ཚུ་རྐྱངམ་ཅིག།</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every section you may read. Chosen: only content in these sections.</source>
+        <translation>གང་ཡང་མ་གདམ་པ་ཅིན: ལྡེ་མིག་འདི་ཁྱོད་ཀྱིས་ལྷག་ཚུགས་པའི་སྡེ་ཚན་ག་ར་ལུ་ལྷོད་ཚུགས། གདམ་པ་ཅིན: སྡེ་ཚན་འདི་ཚུ་ནང་གི་ནང་དོན་རྐྱངམ་ཅིག།</translation>
+    </message>
 </context>
 <context>
     <name>kernel/contentcheck</name>

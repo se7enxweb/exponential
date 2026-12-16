@@ -62428,6 +62428,22 @@ You will need to change the class of the node by using the swap functionality.</
         <source>The key "%name" is revoked. Requests with it are refused from now on.</source>
         <translation>कुंजी "%name" निरस्त क' देल गेल अछि। एकरा संग अनुरोध आब सँ अस्वीकार कयल जाइत अछि।</translation>
     </message>
+    <message>
+        <source>Content classes</source>
+        <translation>सामग्री वर्ग</translation>
+    </message>
+    <message>
+        <source>Sections</source>
+        <translation>खण्ड</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every class you may read. Chosen: only these, in every API and in the contract the key reads.</source>
+        <translation>किछु नहि चुनल: कुंजी ओहि सभ वर्ग धरि पहुँचैत अछि जे अहाँ पढ़ि सकैत छी। चुनल: केवल एतबे, सभ API मे आ ओहि अनुबंध मे जे कुंजी पढ़ैत अछि।</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every section you may read. Chosen: only content in these sections.</source>
+        <translation>किछु नहि चुनल: कुंजी ओहि सभ खण्ड धरि पहुँचैत अछि जे अहाँ पढ़ि सकैत छी। चुनल: केवल एहि खण्ड सभक सामग्री।</translation>
+    </message>
 </context>
 <context>
     <name>kernel/contentcheck</name>

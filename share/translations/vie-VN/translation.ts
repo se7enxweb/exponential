@@ -62420,6 +62420,22 @@ Bạn sẽ cần thay đổi lớp của nút bằng chức năng hoán đổi.<
         <source>The key "%name" is revoked. Requests with it are refused from now on.</source>
         <translation>Khóa "%name" đã bị thu hồi. Các yêu cầu dùng khóa này sẽ bị từ chối từ bây giờ.</translation>
     </message>
+    <message>
+        <source>Content classes</source>
+        <translation>Lớp nội dung</translation>
+    </message>
+    <message>
+        <source>Sections</source>
+        <translation>Khu vực</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every class you may read. Chosen: only these, in every API and in the contract the key reads.</source>
+        <translation>Không chọn gì: khóa truy cập mọi lớp bạn được phép đọc. Đã chọn: chỉ các lớp này, trong mọi API và trong hợp đồng mà khóa đọc.</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every section you may read. Chosen: only content in these sections.</source>
+        <translation>Không chọn gì: khóa truy cập mọi khu vực bạn được phép đọc. Đã chọn: chỉ nội dung trong các khu vực này.</translation>
+    </message>
 </context>
 <context>
     <name>kernel/contentcheck</name>

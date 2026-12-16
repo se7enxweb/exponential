@@ -28,16 +28,17 @@ curl -s "$EXP/api/graphql" -H 'Content-Type: application/json' -H "Authorization
 4. [Personal API keys](#personal-api-keys)
 5. [Scopes](#scopes)
 6. [Keys limited to siteaccesses](#keys-limited-to-siteaccesses)
-7. [Public read keys](#public-read-keys)
-8. [Creating keys](#creating-keys)
-9. [Rotating keys](#rotating-keys)
-10. [Revoking keys and incident response](#revoking-keys-and-incident-response)
-11. [OAuth tokens](#oauth-tokens)
-12. [The session of the administration](#the-session-of-the-administration)
-13. [Roles and policies you need](#roles-and-policies-you-need)
-14. [What happens when a credential is refused](#what-happens-when-a-credential-is-refused)
-15. [Security guidance](#security-guidance)
-16. [Settings](#settings)
+7. [Keys limited to classes and sections](#keys-limited-to-classes-and-sections)
+8. [Public read keys](#public-read-keys)
+9. [Creating keys](#creating-keys)
+10. [Rotating keys](#rotating-keys)
+11. [Revoking keys and incident response](#revoking-keys-and-incident-response)
+12. [OAuth tokens](#oauth-tokens)
+13. [The session of the administration](#the-session-of-the-administration)
+14. [Roles and policies you need](#roles-and-policies-you-need)
+15. [What happens when a credential is refused](#what-happens-when-a-credential-is-refused)
+16. [Security guidance](#security-guidance)
+17. [Settings](#settings)
 
 ## The model: every request is a user
 
@@ -148,6 +149,27 @@ The limit is stored as `siteaccess:<name>` entries in the key's `scopes` column 
 change it, make a new key and revoke the old one. The response cache keeps the limit with a remembered credential, so
 an early answer never serves a limited key an answer made in another siteaccess.
 
+## Keys limited to classes and sections
+
+A key may also be limited to content classes and to sections. It then acts as its owner narrowed to them: every check
+of the module `content` whose policies have the limitations Class and Section (`read`, `versionread`, `create`,
+`edit`, `publish`, `remove`, `hide`, `manage_locations`, `translate`, `diff`, `view_embed`, `versionremove`, `pdf`)
+keeps only what lies inside the key's classes and sections. The owner's own limitations (subtree, node, owner, states)
+stay; a key never reaches more than its owner.
+
+The rule is the same everywhere the key is used: the content REST API, GraphQL, and the contract the key reads. The
+OpenAPI document, the SDL and `contentClasses` of such a key list only its classes, so a client generated with it
+knows only them.
+
+```bash
+./console exp:graphql:keys --create --for=newsroom --scope=graphql:read --key-class=article,image --key-section=1 --apply
+```
+
+On the page **API access** (`/apikey/list`) the owner chooses classes and sections in the form that makes the key;
+none chosen means every class and section the owner may read. The limit is stored as `class:<identifier>` and
+`section:<id>` entries in the key's `scopes` column and is fixed when the key is made. Cached answers are kept apart:
+the rights a cache keys on include the key's limit.
+
 ## Public read keys
 
 A public read key is the one kind of key designed to be shipped in a browser or an app. The kernel refuses to make one
@@ -191,7 +213,7 @@ replace it when it is abused; the front end needs a deploy with the new key.
 | Where | Who | How |
 |---|---|---|
 | The user's page **API access** (`/apikey/list`, linked from **My account**) | the user, with the policy `apikey/create` | name, scopes (only those the user's rights allow), siteaccesses, lifetime; shown once |
-| The console | an operator | `./console exp:graphql:keys --create --for=<login> --name='...' --scope=graphql:read[,graphql:write] [--key-siteaccess=a,b] [--public] [--days=90] --apply` |
+| The console | an operator | `./console exp:graphql:keys --create --for=<login> --name='...' --scope=graphql:read[,graphql:write] [--key-siteaccess=a,b] [--key-class=a,b] [--key-section=1,2] [--public] [--days=90] --apply` |
 | While switching on | an operator | `./console exp:graphql:enable --siteaccess=site --key-for=<login> [--key-name='...'] [--key-limited] [--key-public] [--scope=...] [--days=...] --apply` |
 | A public read key with its owner | an operator | `./console exp:graphql:public-key --siteaccess=site[,site_de] [--name='...'] [--new] [--days=...] --apply` |
 | Setup > GraphQL | an administrator with `graphql/administrate` | lists the API keys of every user |

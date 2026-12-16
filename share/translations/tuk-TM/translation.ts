@@ -62420,6 +62420,22 @@ Düwüniň klasyny çalyşmak funksiýasy bilen üýtgetmeli bolarsyňyz.</trans
         <source>The key "%name" is revoked. Requests with it are refused from now on.</source>
         <translation>«%name» açary ýatyryldy. Onuň bilen edilýän haýyşlar indi ret edilýär.</translation>
     </message>
+    <message>
+        <source>Content classes</source>
+        <translation>Mazmun klaslary</translation>
+    </message>
+    <message>
+        <source>Sections</source>
+        <translation>Bölümler</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every class you may read. Chosen: only these, in every API and in the contract the key reads.</source>
+        <translation>Hiç zat saýlanmadyk: açar siziň okap bilýän ähli klaslaryňyza ýetýär. Saýlanan: diňe şular, ähli API-lerde we açaryň okaýan şertnamasynda.</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every section you may read. Chosen: only content in these sections.</source>
+        <translation>Hiç zat saýlanmadyk: açar siziň okap bilýän ähli bölümleriňize ýetýär. Saýlanan: diňe şu bölümlerdäki mazmun.</translation>
+    </message>
 </context>
 <context>
     <name>kernel/contentcheck</name>

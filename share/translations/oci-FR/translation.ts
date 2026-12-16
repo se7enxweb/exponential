@@ -62420,6 +62420,22 @@ Vos caldrà cambiar la classa del nos amb la foncion d'escambi.</translation>
         <source>The key "%name" is revoked. Requests with it are refused from now on.</source>
         <translation>La clau "%name" es revocada. Las requèstas que l'utilizan son refusadas d'ara endavant.</translation>
     </message>
+    <message>
+        <source>Content classes</source>
+        <translation>Classas de contengut</translation>
+    </message>
+    <message>
+        <source>Sections</source>
+        <translation>Seccions</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every class you may read. Chosen: only these, in every API and in the contract the key reads.</source>
+        <translation>Pas cap de causida: la clau aténh totas las classas que podètz legir. Causidas: solament aquestas, dins cada API e dins lo contracte que la clau legís.</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every section you may read. Chosen: only content in these sections.</source>
+        <translation>Pas cap de causida: la clau aténh totas las seccions que podètz legir. Causidas: solament lo contengut d&apos;aquestas seccions.</translation>
+    </message>
 </context>
 <context>
     <name>kernel/contentcheck</name>

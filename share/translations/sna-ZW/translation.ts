@@ -62420,6 +62420,22 @@ Munofanira kuchinja kirasi yenodhi muchishandisa kushandurana.</translation>
         <source>The key "%name" is revoked. Requests with it are refused from now on.</source>
         <translation>Kiyi “%name” yabviswa mvumo. Zvikumbiro zvinoishandisa zvinorambwa kubva zvino.</translation>
     </message>
+    <message>
+        <source>Content classes</source>
+        <translation>Makirasi ezvirimo</translation>
+    </message>
+    <message>
+        <source>Sections</source>
+        <translation>Zvikamu</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every class you may read. Chosen: only these, in every API and in the contract the key reads.</source>
+        <translation>Hapana chasarudzwa: kiyi inosvika kumakirasi ese aunobvumirwa kuverenga. Zvasarudzwa: izvi chete, mune API yega yega uye muchibvumirano chinoverengwa nekiyi.</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every section you may read. Chosen: only content in these sections.</source>
+        <translation>Hapana chasarudzwa: kiyi inosvika kuzvikamu zvese zvaunobvumirwa kuverenga. Zvasarudzwa: zvirimo muzvikamu izvi chete.</translation>
+    </message>
 </context>
 <context>
     <name>kernel/contentcheck</name>

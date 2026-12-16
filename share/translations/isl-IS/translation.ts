@@ -62359,6 +62359,22 @@ You will need to change the class of the node by using the swap functionality.</
         <source>The key "%name" is revoked. Requests with it are refused from now on.</source>
         <translation>Lykillinn „%name“ hefur verið afturkallaður. Beiðnum með honum er héðan í frá hafnað.</translation>
     </message>
+    <message>
+        <source>Content classes</source>
+        <translation>Efnisklasar</translation>
+    </message>
+    <message>
+        <source>Sections</source>
+        <translation>Hlutar</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every class you may read. Chosen: only these, in every API and in the contract the key reads.</source>
+        <translation>Ekkert valið: lykillinn nær til allra klasa sem þú mátt lesa. Valið: aðeins þessir, í öllum API og í samningnum sem lykillinn les.</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every section you may read. Chosen: only content in these sections.</source>
+        <translation>Ekkert valið: lykillinn nær til allra hluta sem þú mátt lesa. Valið: aðeins efni í þessum hlutum.</translation>
+    </message>
 </context>
 <context>
     <name>kernel/contentcheck</name>

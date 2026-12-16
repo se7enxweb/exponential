@@ -62399,6 +62399,22 @@ You will need to change the class of the node by using the swap functionality.</
         <source>The key "%name" is revoked. Requests with it are refused from now on.</source>
         <translation>金鑰「%name」已撤銷。從現在起，使用它的要求會遭到拒絕。</translation>
     </message>
+    <message>
+        <source>Content classes</source>
+        <translation>內容類別</translation>
+    </message>
+    <message>
+        <source>Sections</source>
+        <translation>區段</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every class you may read. Chosen: only these, in every API and in the contract the key reads.</source>
+        <translation>未選擇：金鑰可存取您有權讀取的所有類別。已選擇：僅限這些類別，適用於所有 API 以及金鑰讀取的合約。</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every section you may read. Chosen: only content in these sections.</source>
+        <translation>未選擇：金鑰可存取您有權讀取的所有區段。已選擇：僅限這些區段中的內容。</translation>
+    </message>
 </context>
 <context>
     <name>kernel/contentcheck</name>

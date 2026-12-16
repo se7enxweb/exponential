@@ -62420,6 +62420,22 @@ You will need to change the class of the node by using the swap functionality.</
         <source>The key "%name" is revoked. Requests with it are refused from now on.</source>
         <translation>ກະແຈ "%name" ຖືກເພີກຖອນແລ້ວ. ຄຳຮ້ອງຂໍທີ່ໃຊ້ມັນຈະຖືກປະຕິເສດຕັ້ງແຕ່ນີ້ເປັນຕົ້ນໄປ.</translation>
     </message>
+    <message>
+        <source>Content classes</source>
+        <translation>ຄລາສເນື້ອຫາ</translation>
+    </message>
+    <message>
+        <source>Sections</source>
+        <translation>ພາກສ່ວນ</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every class you may read. Chosen: only these, in every API and in the contract the key reads.</source>
+        <translation>ບໍ່ໄດ້ເລືອກ: ກະແຈເຂົ້າເຖິງທຸກຄລາສທີ່ທ່ານອ່ານໄດ້. ເລືອກແລ້ວ: ສະເພາະລາຍການເຫຼົ່ານີ້, ໃນທຸກ API ແລະໃນສັນຍາທີ່ກະແຈອ່ານ.</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every section you may read. Chosen: only content in these sections.</source>
+        <translation>ບໍ່ໄດ້ເລືອກ: ກະແຈເຂົ້າເຖິງທຸກພາກສ່ວນທີ່ທ່ານອ່ານໄດ້. ເລືອກແລ້ວ: ສະເພາະເນື້ອຫາໃນພາກສ່ວນເຫຼົ່ານີ້.</translation>
+    </message>
 </context>
 <context>
     <name>kernel/contentcheck</name>

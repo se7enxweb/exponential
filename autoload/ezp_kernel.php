@@ -1267,6 +1267,7 @@ return array(
       'expApiKey'                                                    => 'kernel/classes/apikey/expapikey.php',
       'expApiKeyAuthFilter'                                          => 'kernel/private/rest/classes/auth/apikey_auth_filter.php',
       'expApiKeyFunctionCollection'                                  => 'kernel/classes/apikey/expapikeyfunctioncollection.php',
+      'expApiKeyUser'                                                => 'kernel/classes/apikey/expapikeyuser.php',
       'expApiKeyRest'                                                => 'kernel/private/rest/classes/auth/apikey_rest.php',
       'expApiKeySchema'                                              => 'kernel/classes/apikey/expapikeyschema.php',
       'expApiLinkOperations'                                         => 'kernel/classes/api/sets/expapilinkoperations.php',

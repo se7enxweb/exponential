@@ -62428,6 +62428,22 @@ Anjeun kedah ngarobih kelas simpul éta nganggo fungsi tukeur.</translation>
         <source>The key "%name" is revoked. Requests with it are refused from now on.</source>
         <translation>Konci "%name" parantos dicabut. Paménta nu nganggo éta ditolak ti ayeuna.</translation>
     </message>
+    <message>
+        <source>Content classes</source>
+        <translation>Kelas eusi</translation>
+    </message>
+    <message>
+        <source>Sections</source>
+        <translation>Séksi</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every class you may read. Chosen: only these, in every API and in the contract the key reads.</source>
+        <translation>Teu aya nu dipilih: konci ngahontal unggal kelas anu anjeun tiasa baca. Dipilih: ngan ieu wungkul, dina unggal API sareng dina kontrak anu dibaca ku konci.</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every section you may read. Chosen: only content in these sections.</source>
+        <translation>Teu aya nu dipilih: konci ngahontal unggal séksi anu anjeun tiasa baca. Dipilih: ngan eusi dina séksi-séksi ieu.</translation>
+    </message>
 </context>
 <context>
     <name>kernel/contentcheck</name>

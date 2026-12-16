@@ -62420,6 +62420,22 @@ I ka kan ka nɔdi kilasi yɛlɛma ni falen baarakɛcogo ye.</translation>
         <source>The key "%name" is revoked. Requests with it are refused from now on.</source>
         <translation>Kile «%name» bɔra baara la. Delili minnu b'a mina, u bɛ ban k'a ta sisan.</translation>
     </message>
+    <message>
+        <source>Content classes</source>
+        <translation>Kɔnɔkow kilasiw</translation>
+    </message>
+    <message>
+        <source>Sections</source>
+        <translation>Sekisiyɔnw</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every class you may read. Chosen: only these, in every API and in the contract the key reads.</source>
+        <translation>Foyi ma sugandi: kile bɛ se kilasi bɛɛ ma i bɛ se ka min kalan. Sugandilen: olu dɔrɔn, API bɛɛ kɔnɔ ani bɛnkansɛbɛn min bɛ kalan kile fɛ.</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every section you may read. Chosen: only content in these sections.</source>
+        <translation>Foyi ma sugandi: kile bɛ se sekisiyɔn bɛɛ ma i bɛ se ka min kalan. Sugandilen: kɔnɔko minnu bɛ sekisiyɔn ninnu kɔnɔ, olu dɔrɔn.</translation>
+    </message>
 </context>
 <context>
     <name>kernel/contentcheck</name>

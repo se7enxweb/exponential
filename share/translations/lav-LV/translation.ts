@@ -62359,6 +62359,22 @@ Mezgla klase jāmaina, izmantojot apmaiņas funkciju.</translation>
         <source>The key "%name" is revoked. Requests with it are refused from now on.</source>
         <translation>Atslēga „%name“ ir atsaukta. Pieprasījumi ar to turpmāk tiek noraidīti.</translation>
     </message>
+    <message>
+        <source>Content classes</source>
+        <translation>Satura klases</translation>
+    </message>
+    <message>
+        <source>Sections</source>
+        <translation>Sadaļas</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every class you may read. Chosen: only these, in every API and in the contract the key reads.</source>
+        <translation>Nekas nav izvēlēts: atslēga piekļūst visām klasēm, kuras jūs drīkstat lasīt. Izvēlēts: tikai šīm, visās API un līgumā, ko atslēga lasa.</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every section you may read. Chosen: only content in these sections.</source>
+        <translation>Nekas nav izvēlēts: atslēga piekļūst visām sadaļām, kuras jūs drīkstat lasīt. Izvēlēts: tikai saturam šajās sadaļās.</translation>
+    </message>
 </context>
 <context>
     <name>kernel/contentcheck</name>

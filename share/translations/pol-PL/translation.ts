@@ -63606,6 +63606,22 @@ Należy zmienić klasę węzła za pomocą funkcji zamiany.</translation>
         <source>The key "%name" is revoked. Requests with it are refused from now on.</source>
         <translation>Klucz „%name” został unieważniony. Żądania z jego użyciem są od teraz odrzucane.</translation>
     </message>
+    <message>
+        <source>Content classes</source>
+        <translation>Klasy treści</translation>
+    </message>
+    <message>
+        <source>Sections</source>
+        <translation>Sekcje</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every class you may read. Chosen: only these, in every API and in the contract the key reads.</source>
+        <translation>Nic nie wybrano: klucz obejmuje wszystkie klasy, które można odczytywać. Wybrano: tylko te, w każdym API i w kontrakcie, który odczytuje klucz.</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every section you may read. Chosen: only content in these sections.</source>
+        <translation>Nic nie wybrano: klucz obejmuje wszystkie sekcje, które można odczytywać. Wybrano: tylko treść w tych sekcjach.</translation>
+    </message>
 </context>
 <context>
     <name>kernel/contentcheck</name>

@@ -43,13 +43,15 @@ class Expgraphqlkeys extends \Exponential\Runnable\Command
                               'use-session' => false,
                               'use-modules' => true,
                               'use-extensions' => true ) );
-        $options = $this->startup( '[list][create][for:][name:][scope:][key-siteaccess:][public][days:][revoke:][format:][apply]', '',
+        $options = $this->startup( '[list][create][for:][name:][scope:][key-siteaccess:][key-class:][key-section:][public][days:][revoke:][format:][apply]', '',
                                    array( 'list' => 'list the keys (the default)',
                                           'create' => 'make a key (with --for)',
                                           'for' => 'the owner of the new key (a login)',
                                           'name' => 'the name of the new key (default: GraphQL)',
                                           'scope' => 'the scopes of the new key, comma separated: graphql:read (the default), graphql:write',
                                           'key-siteaccess' => 'the only siteaccesses the new key works in, comma separated (default: every siteaccess)',
+                                          'key-class' => 'the only content classes the new key reaches, identifiers, comma separated (default: every class its owner may read)',
+                                          'key-section' => 'the only sections the new key reaches, ids, comma separated (default: every section its owner may read)',
                                           'public' => 'a public read key a front end may ship: only graphql:read, at least one --key-siteaccess, an owner who only reads; its own rate limit (graphql.ini RateLimitPublicKey)',
                                           'days' => 'the lifetime of the new key in days (rest.ini [ApiKeySettings] ExpiryChoices[]; default 90)',
                                           'revoke' => 'revoke the key of this prefix (expk_...) or id',
@@ -89,6 +91,14 @@ class Expgraphqlkeys extends \Exponential\Runnable\Command
             foreach ( $siteAccesses as $siteAccess )
                 if ( !in_array( $siteAccess, \expIniEditor::knownSiteAccesses(), true ) )
                     $this->usage( "--key-siteaccess: there is no siteaccess $siteAccess" );
+            $classes = Expgraphqlenable::listOption( $options, 'key-class' );
+            foreach ( $classes as $identifier )
+                if ( !\eZContentClass::classIDByIdentifier( $identifier ) )
+                    $this->usage( "--key-class: there is no class $identifier" );
+            $sections = Expgraphqlenable::listOption( $options, 'key-section' );
+            foreach ( $sections as $section )
+                if ( !ctype_digit( (string)$section ) || !\eZSection::fetch( (int)$section ) )
+                    $this->usage( "--key-section: there is no section $section" );
             $public = !empty( $options['public'] );
             if ( $public )
             {
@@ -100,10 +110,12 @@ class Expgraphqlkeys extends \Exponential\Runnable\Command
             {
                 $out->output( 'DRY RUN would make the ' . ( $public ? 'public read key "' : 'key "' ) . $name . '" for ' . $options['for'] . ' with ' . implode( ' ', $scopes )
                               . ( $siteAccesses ? ', in the siteaccesses ' . implode( ', ', $siteAccesses ) : '' )
+                              . ( $classes ? ', for the classes ' . implode( ', ', $classes ) : '' )
+                              . ( $sections ? ', in the sections ' . implode( ', ', $sections ) : '' )
                               . ( $expires ? ', valid until ' . date( 'Y-m-d', $expires ) : ', never expiring' ) . '; run again with --apply' );
                 $this->shutdown( self::EXIT_OK );
             }
-            $made = self::make( $owner, $name, $scopes, $expires, $siteAccesses, $public );
+            $made = self::make( $owner, $name, $scopes, $expires, $siteAccesses, $public, $classes, $sections );
             if ( $made === null )
             {
                 $out->error( 'FAIL the key could not be made' );
@@ -175,12 +187,14 @@ class Expgraphqlkeys extends \Exponential\Runnable\Command
      * @param bool $public a public read key (checked already: expApiKey::publicProblem())
      * @return array|null prefix, token
      */
-    public static function make( \eZUser $owner, $name, array $scopes, $expires, array $siteAccesses = array(), $public = false )
+    public static function make( \eZUser $owner, $name, array $scopes, $expires, array $siteAccesses = array(), $public = false,
+                                 array $classes = array(), array $sections = array() )
     {
         try
         {
             $by = \eZUser::currentUser();
-            $made = \expApiKey::create( (int)$owner->attribute( 'contentobject_id' ), $name, $scopes, (int)$expires, (int)$by->attribute( 'contentobject_id' ), $siteAccesses, $public );
+            $made = \expApiKey::create( (int)$owner->attribute( 'contentobject_id' ), $name, $scopes, (int)$expires, (int)$by->attribute( 'contentobject_id' ), $siteAccesses, $public,
+                                          $classes, array_map( 'intval', $sections ) );
         }
         catch ( \Exception $e )
         {
@@ -189,7 +203,7 @@ class Expgraphqlkeys extends \Exponential\Runnable\Command
         }
         if ( class_exists( 'expAudit' ) )
             \expAudit::event( 'access.apikey.create', array( 'object' => $made['key']->auditObject(),
-                                                              'after' => array( 'scopes' => $scopes, 'siteaccesses' => $siteAccesses, 'public' => (bool)$public,
+                                                              'after' => array( 'scopes' => $scopes, 'siteaccesses' => $siteAccesses, 'classes' => $classes, 'sections' => $sections, 'public' => (bool)$public,
                                                                                 'expires' => (int)$expires, 'by' => 'console' ) ) );
         return array( 'prefix' => (string)$made['key']->attribute( 'key_prefix' ), 'token' => (string)$made['token'] );
     }

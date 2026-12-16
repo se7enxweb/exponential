@@ -62420,6 +62420,22 @@ Anda perlu menukar kelas nod tersebut dengan menggunakan fungsi tukar ganti.</tr
         <source>The key "%name" is revoked. Requests with it are refused from now on.</source>
         <translation>Kunci "%name" telah dibatalkan. Permintaan dengannya ditolak mulai sekarang.</translation>
     </message>
+    <message>
+        <source>Content classes</source>
+        <translation>Kelas kandungan</translation>
+    </message>
+    <message>
+        <source>Sections</source>
+        <translation>Seksyen</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every class you may read. Chosen: only these, in every API and in the contract the key reads.</source>
+        <translation>Tiada yang dipilih: kunci mencapai setiap kelas yang boleh anda baca. Dipilih: hanya yang ini, dalam setiap API dan dalam kontrak yang dibaca oleh kunci.</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every section you may read. Chosen: only content in these sections.</source>
+        <translation>Tiada yang dipilih: kunci mencapai setiap seksyen yang boleh anda baca. Dipilih: hanya kandungan dalam seksyen ini.</translation>
+    </message>
 </context>
 <context>
     <name>kernel/contentcheck</name>

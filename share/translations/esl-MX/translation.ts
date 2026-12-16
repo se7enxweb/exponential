@@ -66104,6 +66104,22 @@ Tendrás que cambiar la clase del nudo con la función de intercambio.</translat
         <source>The key "%name" is revoked. Requests with it are refused from now on.</source>
         <translation>La clave &quot;%name&quot; está revocada. Las solicitudes con ella se rechazan a partir de ahora.</translation>
     </message>
+    <message>
+        <source>Content classes</source>
+        <translation>Clases de contenido</translation>
+    </message>
+    <message>
+        <source>Sections</source>
+        <translation>Secciones</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every class you may read. Chosen: only these, in every API and in the contract the key reads.</source>
+        <translation>Sin selección: la clave llega a todas las clases que puedes leer. Con selección: solo estas, en todas las API y en el contrato que lee la clave.</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every section you may read. Chosen: only content in these sections.</source>
+        <translation>Sin selección: la clave llega a todas las secciones que puedes leer. Con selección: solo el contenido de estas secciones.</translation>
+    </message>
 </context>
 <context>
     <name>kernel/contentcheck</name>

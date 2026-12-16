@@ -62420,6 +62420,22 @@ Kinahanglan nimong usbon ang klase sa node gamit ang swap functionality.</transl
         <source>The key "%name" is revoked. Requests with it are refused from now on.</source>
         <translation>Ang key nga "%name" gibawi. Gisalikway na ang mga request nga naggamit niini sukad karon.</translation>
     </message>
+    <message>
+        <source>Content classes</source>
+        <translation>Mga klase sa sulod</translation>
+    </message>
+    <message>
+        <source>Sections</source>
+        <translation>Mga seksyon</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every class you may read. Chosen: only these, in every API and in the contract the key reads.</source>
+        <translation>Walay gipili: ang yawe makaabot sa matag klase nga mahimo nimong basahon. Gipili: kini lamang, sa matag API ug sa kontrata nga gibasa sa yawe.</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every section you may read. Chosen: only content in these sections.</source>
+        <translation>Walay gipili: ang yawe makaabot sa matag seksyon nga mahimo nimong basahon. Gipili: ang sulod lamang niining mga seksyon.</translation>
+    </message>
 </context>
 <context>
     <name>kernel/contentcheck</name>

@@ -62420,6 +62420,22 @@ Tendrás de camudar la clas del nodu cola función d'intercambiu.</translation>
         <source>The key "%name" is revoked. Requests with it are refused from now on.</source>
         <translation>Revocóse la clave "%name". A partir d'agora refúganse les solicitúes con ella.</translation>
     </message>
+    <message>
+        <source>Content classes</source>
+        <translation>Clases de conteníu</translation>
+    </message>
+    <message>
+        <source>Sections</source>
+        <translation>Seiciones</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every class you may read. Chosen: only these, in every API and in the contract the key reads.</source>
+        <translation>Ensin escoyer nada: la clave algama toles clases que pues lleer. Con escoyeta: namái estes, en toles API y nel contratu que llee la clave.</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every section you may read. Chosen: only content in these sections.</source>
+        <translation>Ensin escoyer nada: la clave algama toles seiciones que pues lleer. Con escoyeta: namái el conteníu d&apos;estes seiciones.</translation>
+    </message>
 </context>
 <context>
     <name>kernel/contentcheck</name>

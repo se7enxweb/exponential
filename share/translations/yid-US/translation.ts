@@ -62420,6 +62420,22 @@ You will need to change the class of the node by using the swap functionality.</
         <source>The key "%name" is revoked. Requests with it are refused from now on.</source>
         <translation>דער שליסל "%name" איז צוריקגערופֿן. בקשות מיט אים ווערן פֿון איצט אָן אָפּגעזאָגט.</translation>
     </message>
+    <message>
+        <source>Content classes</source>
+        <translation>אינהאַלט־קלאַסן</translation>
+    </message>
+    <message>
+        <source>Sections</source>
+        <translation>אָפּטיילן</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every class you may read. Chosen: only these, in every API and in the contract the key reads.</source>
+        <translation>גאָרנישט אויסגעקליבן: דער שליסל דערגרייכט יעדן קלאַס וואָס איר מעגט לייענען. אויסגעקליבן: נאָר די דאָזיקע, אין יעדן API און אינעם קאָנטראַקט וואָס דער שליסל לייענט.</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every section you may read. Chosen: only content in these sections.</source>
+        <translation>גאָרנישט אויסגעקליבן: דער שליסל דערגרייכט יעדן אָפּטייל וואָס איר מעגט לייענען. אויסגעקליבן: נאָר אינהאַלט אין די דאָזיקע אָפּטיילן.</translation>
+    </message>
 </context>
 <context>
     <name>kernel/contentcheck</name>

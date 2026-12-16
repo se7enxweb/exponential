@@ -62420,6 +62420,22 @@ Ret e vo deoc'h kemmañ klasad ar skoulm gant an arc'hwel eskemm.</translation>
         <source>The key "%name" is revoked. Requests with it are refused from now on.</source>
         <translation>Dizoberet eo an alc'hwez "%name". Nac'het e vez ar rekedoù gantañ a-vremañ.</translation>
     </message>
+    <message>
+        <source>Content classes</source>
+        <translation>Klasadoù endalc&apos;had</translation>
+    </message>
+    <message>
+        <source>Sections</source>
+        <translation>Rannoù</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every class you may read. Chosen: only these, in every API and in the contract the key reads.</source>
+        <translation>Netra dibabet: an alc&apos;hwez a dizh pep klasad a c&apos;hallit lenn. Dibabet: ar re-mañ hepken, e pep API hag er gevrat a lenn an alc&apos;hwez.</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every section you may read. Chosen: only content in these sections.</source>
+        <translation>Netra dibabet: an alc&apos;hwez a dizh pep rann a c&apos;hallit lenn. Dibabet: an endalc&apos;had er rannoù-mañ hepken.</translation>
+    </message>
 </context>
 <context>
     <name>kernel/contentcheck</name>

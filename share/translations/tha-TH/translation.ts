@@ -62420,6 +62420,22 @@ You will need to change the class of the node by using the swap functionality.</
         <source>The key "%name" is revoked. Requests with it are refused from now on.</source>
         <translation>เพิกถอนคีย์ "%name" แล้ว. คำขอที่ใช้คีย์นี้จะถูกปฏิเสธนับจากนี้.</translation>
     </message>
+    <message>
+        <source>Content classes</source>
+        <translation>คลาสเนื้อหา</translation>
+    </message>
+    <message>
+        <source>Sections</source>
+        <translation>ส่วน</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every class you may read. Chosen: only these, in every API and in the contract the key reads.</source>
+        <translation>ไม่ได้เลือก: คีย์เข้าถึงทุกคลาสที่คุณอ่านได้. เลือกแล้ว: เฉพาะรายการเหล่านี้ ในทุก API และในสัญญาที่คีย์อ่าน.</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every section you may read. Chosen: only content in these sections.</source>
+        <translation>ไม่ได้เลือก: คีย์เข้าถึงทุกส่วนที่คุณอ่านได้. เลือกแล้ว: เฉพาะเนื้อหาในส่วนเหล่านี้.</translation>
+    </message>
 </context>
 <context>
     <name>kernel/contentcheck</name>
