@@ -16,7 +16,7 @@ over SSE and WebSocket. What later phases add is listed under [What comes next](
 |---|---|
 | End point | `POST /api/graphql` (and `GET`) in each siteaccess; the session end point `POST /graphql/query` |
 | Off until | `settings/graphql.ini` `[GraphQLSettings] Enabled=enabled`, optionally for the siteaccesses of `SiteAccessList[]` |
-| Library | `webonyx/graphql-php` 15 (`^15.32.3`), optional: suggested by the kernel, installed by the kernel's own Composer set-up and by the platforms that use version 15; see [The library](#the-library) |
+| Library | `webonyx/graphql-php` 15 (`^15.32.3`), optional: suggested by the kernel, installed by the kernel's own Composer set-up, by `se7enxweb/exponential-php-floor` 1.0.10, 1.1.18, 1.2.18, 1.3.19 and later (through `se7enxweb/exponential-graphql`) and by the platforms that use version 15; see [The library](#the-library) |
 | Sign-in | an OAuth token, a personal API key with the scope `graphql:read` (and `graphql:write` for mutations), the session (playground), or none (anonymous) |
 | Mutations | on together with the end point (`MutationsEnabled=enabled`, the default; `disabled` per siteaccess for a read-only API); policy-checked, workflows run, audited, `POST` only, signed in |
 | Real time | webhooks (signed POSTs of publish, update, trash, delete, move, hide, reveal and mutation events, with retries) and subscriptions (`/api/graphql/subscribe`: SSE everywhere, a WebSocket with `graphql-transport-ws` on Velocity), each event checked against the subscriber's rights; packages add [event kinds of their own](#event-kinds-of-packages) (since 6.0.15) |
@@ -638,7 +638,7 @@ blocks, so a front end can lay out a page as the site does.
   a collection), `items` (the content of its collection at their locations, as the user may read it: placed by hand,
   or the result of a dynamic collection's query), `children` (the blocks of a container).
 - `id` is the id of a row: the draft and every publish copy the blocks into new rows. `uuid` is the block itself, the
-  same in the draft and after the publish (since 6.0.15 with explayouts 1.4.58 and explayouts_core 1.0.16; a block
+  same in the draft and after the publish (since 6.0.15 with explayouts 1.5.1 and explayouts_core 1.0.20; a block
   stored before and not yet backfilled answers `block-<id>`, which changes on publish).
 - `layout` takes exactly one of `id`, `identifier`, `urlAlias`; an explicit `null` is no argument, so `layout(id: null)`
   is refused with `BAD_USER_INPUT`, never answered with the front page.
@@ -701,7 +701,7 @@ mutation { createLayoutPreviewToken(layoutId: 29, contents: [{ id: 59338, versio
 mutation { publishLayout(id: 29) { status published { id modified } } }
 ```
 
-An installation that updates explayouts to 1.4.58 runs `update/database/<engine>/1.4/dbupdate-1.4.57-1.4.58.sql` of
+An installation that updates explayouts to 1.5.1 runs `update/database/<engine>/1.4/dbupdate-1.4.57-1.4.58.sql` of
 explayouts and then `php bin/php/ezexec.php extension/explayouts/bin/php/backfill_block_uuids.php`, which gives the
 blocks of a draft the uuids of the published blocks they were copied from.
 
@@ -1113,7 +1113,7 @@ digits at the end, at most 100). They are the event's `purgeTags`, in the webhoo
 
 **The kinds the kernel ships.** The schema extension of explayouts declares `layout.publish` (fields `layoutId`,
 `identifier`, `shared`; policy `explayouts_ui_api/read`; purge tag `lay<layoutId>`), noted once by every publish of a
-layout, through `publishLayout` or through the layout editor (explayouts_core 1.0.16 and later).
+layout, through `publishLayout` or through the layout editor (explayouts_core 1.0.20 and later).
 
 **Who gets it.** A webhook gets a package event only when its `Events[]` names the kind or its namespace
 (`Events[]=shop.*`); an end point that names no events keeps getting the kernel's kinds only, as before. A
@@ -1954,14 +1954,19 @@ taken out on 31 October 2026):
 | Installation | GraphQL library it installs | The GraphQL API of the kernel |
 |---|---|---|
 | The kernel on its own (`composer create-project`, or a checkout and `composer install`), PHP 7.4 to 8.6 | `webonyx/graphql-php` 15 (through `require-dev`) | available |
-| The kernel installed with `--no-dev` | none | unavailable until `composer require webonyx/graphql-php:^15.32.3` |
+| The kernel installed with `--no-dev` | `webonyx/graphql-php` 15 through `se7enxweb/exponential-php-floor` 1.0.10, 1.1.18, 1.2.18, 1.3.19 or later (since 16 December 2026); none with an older floor release | available; with an older floor release unavailable until `composer update se7enxweb/exponential-php-floor` or `composer require webonyx/graphql-php:^15.32.3` |
 | Exponential Platform Legacy 4.6.x on PHP 8.0 and later, Platform Legacy 5.x | `webonyx/graphql-php` 15 (the platform's) | available |
 | Exponential Platform Legacy 4.6.x on PHP 7.4 | `se7enxweb/graphql-php` 14.11 (the platform's) | unavailable: another major version |
 | Exponential Platform Legacy 3.x | `ibexa/graphql-php` 0.13 (the platform's) | unavailable: another major version |
 
-The metapackage `se7enxweb/exponential-php-floor` does not install the library either, on any PHP line, for the same
-reason: Platform Legacy 3.x runs on every PHP version from 8.0 and Platform Legacy 4.6.x on PHP 7.4, so a floor release
-that required it would fail there. This was checked with Composer 2.10.3 and security blocking on, on 31 October 2026.
+**Through the floor metapackage (since 16 December 2026).** The kernel itself still does not require the library, but
+the metapackage `se7enxweb/exponential-php-floor`, which the kernel requires, does on every PHP line from 1.0.10 (PHP
+7.4), 1.1.18 (PHP 8.0), 1.2.18 (PHP 8.1 to 8.3) and 1.3.19 (PHP 8.4 and later) on: it requires the metapackage
+`se7enxweb/exponential-graphql` 1.0, which requires `webonyx/graphql-php` `^15.32.3`. A production install
+(`composer install --no-dev`) of the kernel therefore has the library. Distributions that bring a GraphQL library of
+their own (Platform Legacy, Nexus) replace `se7enxweb/exponential-graphql` in their root `composer.json`, so the floor
+installs there as before. Floor releases older than these did not install the library on any PHP line, for the reason
+above (checked with Composer 2.10.3 and security blocking on, on 31 October 2026).
 
 **Without the library, or with another major version,** nothing else is affected: the end points answer `503` with a
 GraphQL error (`extensions.code` `INTERNAL`), Setup > GraphQL says the library is not installed, and

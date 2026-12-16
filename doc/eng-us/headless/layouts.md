@@ -104,7 +104,7 @@ mutation {
 mutation { publishLayout(id: 29) { status published { id } } }
 ```
 
-An installation that updates explayouts to 1.4.58 runs that release's database update and
+An installation that updates explayouts to 1.5.1 runs that release's database update and
 `php bin/php/ezexec.php extension/explayouts/bin/php/backfill_block_uuids.php` once, so the blocks of existing drafts
 get the uuids of the blocks they were copied from.
 

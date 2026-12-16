@@ -18,7 +18,7 @@ Phasen hinzufügen, steht unter [Was als Nächstes kommt](#was-als-nächstes-kom
 |---|---|
 | Endpunkt | `POST /api/graphql` (und `GET`) in jedem Siteaccess; der Sitzungs-Endpunkt `POST /graphql/query` |
 | Aus, bis | `settings/graphql.ini` `[GraphQLSettings] Enabled=enabled`, wahlweise nur für die Siteaccesses aus `SiteAccessList[]` |
-| Bibliothek | `webonyx/graphql-php` 15 (`^15.32.3`), optional: vom Kernel empfohlen, installiert von der eigenen Composer-Einrichtung des Kernels und von den Plattformen, die Version 15 verwenden; siehe [Die Bibliothek](#die-bibliothek) |
+| Bibliothek | `webonyx/graphql-php` 15 (`^15.32.3`), optional: vom Kernel empfohlen, installiert von der eigenen Composer-Einrichtung des Kernels, von `se7enxweb/exponential-php-floor` 1.0.10, 1.1.18, 1.2.18, 1.3.19 und neuer (über `se7enxweb/exponential-graphql`) und von den Plattformen, die Version 15 verwenden; siehe [Die Bibliothek](#die-bibliothek) |
 | Anmeldung | ein OAuth-Token, ein persönlicher API-Schlüssel mit dem Bereich `graphql:read` (und `graphql:write` für Mutationen), die Sitzung (Playground) oder keine (anonym) |
 | Mutationen | zusammen mit dem Endpunkt eingeschaltet (`MutationsEnabled=enabled`, der Standard; `disabled` je Siteaccess für eine API, die nur liest); gegen Richtlinien geprüft, mit Workflows, im Audit, nur `POST`, nur angemeldet |
 | Echtzeit | Webhooks (signierte POSTs der Ereignisse publish, update, trash, delete, move, hide, reveal und mutation, mit Wiederholungen) und Subscriptions (`/api/graphql/subscribe`: SSE überall, ein WebSocket mit `graphql-transport-ws` mit Velocity), jedes Ereignis gegen die Rechte des Abonnenten geprüft; Pakete fügen [eigene Ereignisarten](#ereignisarten-von-paketen) hinzu (seit 6.0.15) |
@@ -631,8 +631,8 @@ Seitenbaukastens, seine Zonen und deren Blöcke, damit ein Frontend eine Seite s
   ohne Sammlung), `items` (die Inhalte seiner Sammlung an ihren Orten, so wie der Benutzer sie lesen darf: von Hand
   gelegt oder das Ergebnis der Abfrage einer dynamischen Sammlung), `children` (die Blöcke eines Containers).
 - `id` ist die ID einer Zeile: Der Entwurf und jede Veröffentlichung kopieren die Blöcke in neue Zeilen. `uuid` ist
-  der Block selbst, im Entwurf und nach der Veröffentlichung derselbe (seit 6.0.15 mit explayouts 1.4.58 und
-  explayouts_core 1.0.16; ein vorher gespeicherter und noch nicht nachgetragener Block antwortet `block-<id>`, was sich
+  der Block selbst, im Entwurf und nach der Veröffentlichung derselbe (seit 6.0.15 mit explayouts 1.5.1 und
+  explayouts_core 1.0.20; ein vorher gespeicherter und noch nicht nachgetragener Block antwortet `block-<id>`, was sich
   beim Veröffentlichen ändert).
 - `layout` nimmt genau eines von `id`, `identifier`, `urlAlias`; ein ausdrückliches `null` ist kein Argument, also
   wird `layout(id: null)` mit `BAD_USER_INPUT` abgelehnt und nie mit dem Layout der Startseite beantwortet.
@@ -700,7 +700,7 @@ mutation { createLayoutPreviewToken(layoutId: 29, contents: [{ id: 59338, versio
 mutation { publishLayout(id: 29) { status published { id modified } } }
 ```
 
-Eine Installation, die explayouts auf 1.4.58 aktualisiert, führt `update/database/<engine>/1.4/dbupdate-1.4.57-1.4.58.sql`
+Eine Installation, die explayouts auf 1.5.1 aktualisiert, führt `update/database/<engine>/1.4/dbupdate-1.4.57-1.4.58.sql`
 von explayouts aus und dann `php bin/php/ezexec.php extension/explayouts/bin/php/backfill_block_uuids.php`, das den
 Blöcken eines Entwurfs die uuids der veröffentlichten Blöcke gibt, aus denen sie kopiert wurden.
 
@@ -1128,7 +1128,7 @@ Webhooks und in einer Subscription.
 
 **Die Arten, die der Kernel mitbringt.** Die Schema-Erweiterung von explayouts meldet `layout.publish` an (Felder
 `layoutId`, `identifier`, `shared`; Richtlinie `explayouts_ui_api/read`; Purge-Tag `lay<layoutId>`), einmal vermerkt
-bei jedem Veröffentlichen eines Layouts, über `publishLayout` oder über den Layout-Editor (ab explayouts_core 1.0.16).
+bei jedem Veröffentlichen eines Layouts, über `publishLayout` oder über den Layout-Editor (ab explayouts_core 1.0.20).
 
 **Wer es bekommt.** Ein Webhook bekommt ein Paketereignis nur, wenn seine `Events[]` die Art oder ihren Namensraum
 nennen (`Events[]=shop.*`); ein Endpunkt, der keine Ereignisse nennt, bekommt weiter nur die Arten des Kernels, wie
@@ -1970,15 +1970,20 @@ neben `webonyx/graphql-php` 15 installieren lässt. Eine feste Voraussetzung lie
 | Installation | GraphQL-Bibliothek, die sie installiert | Die GraphQL-API des Kernels |
 |---|---|---|
 | Der Kernel allein (`composer create-project`, oder ein Checkout und `composer install`), PHP 7.4 bis 8.6 | `webonyx/graphql-php` 15 (über `require-dev`) | verfügbar |
-| Der Kernel, installiert mit `--no-dev` | keine | nicht verfügbar, bis `composer require webonyx/graphql-php:^15.32.3` |
+| Der Kernel, installiert mit `--no-dev` | `webonyx/graphql-php` 15 über `se7enxweb/exponential-php-floor` 1.0.10, 1.1.18, 1.2.18, 1.3.19 oder neuer (seit 16. Dezember 2026); keine mit einem älteren Floor-Release | verfügbar; mit einem älteren Floor-Release nicht verfügbar, bis `composer update se7enxweb/exponential-php-floor` oder `composer require webonyx/graphql-php:^15.32.3` |
 | Exponential Platform Legacy 4.6.x ab PHP 8.0, Platform Legacy 5.x | `webonyx/graphql-php` 15 (die der Plattform) | verfügbar |
 | Exponential Platform Legacy 4.6.x auf PHP 7.4 | `se7enxweb/graphql-php` 14.11 (die der Plattform) | nicht verfügbar: eine andere Hauptversion |
 | Exponential Platform Legacy 3.x | `ibexa/graphql-php` 0.13 (die der Plattform) | nicht verfügbar: eine andere Hauptversion |
 
-Das Metapaket `se7enxweb/exponential-php-floor` installiert die Bibliothek aus demselben Grund auf keiner PHP-Linie:
-Platform Legacy 3.x läuft auf jeder PHP-Version ab 8.0 und Platform Legacy 4.6.x auf PHP 7.4, ein Floor-Release, das sie
-verlangte, scheiterte dort. Geprüft mit Composer 2.10.3 und eingeschalteter Sperre bei Sicherheitshinweisen am
-31. Oktober 2026.
+**Über das Floor-Metapaket (seit 16. Dezember 2026).** Der Kernel selbst verlangt die Bibliothek weiterhin nicht, aber
+das Metapaket `se7enxweb/exponential-php-floor`, das der Kernel verlangt, tut es auf jeder PHP-Linie ab 1.0.10 (PHP
+7.4), 1.1.18 (PHP 8.0), 1.2.18 (PHP 8.1 bis 8.3) und 1.3.19 (PHP 8.4 und neuer): Es verlangt das Metapaket
+`se7enxweb/exponential-graphql` 1.0, das `webonyx/graphql-php` `^15.32.3` verlangt. Eine Produktionsinstallation
+(`composer install --no-dev`) des Kernels hat die Bibliothek deshalb. Distributionen mit einer eigenen
+GraphQL-Bibliothek (Platform Legacy, Nexus) ersetzen `se7enxweb/exponential-graphql` in ihrer Wurzel-`composer.json`
+(`replace`), sodass sich das Floor-Metapaket dort wie bisher installiert. Ältere Floor-Releases installierten die
+Bibliothek aus dem oben genannten Grund auf keiner PHP-Linie (geprüft mit Composer 2.10.3 und eingeschalteter Sperre
+bei Sicherheitshinweisen am 31. Oktober 2026).
 
 **Ohne die Bibliothek, oder mit einer anderen Hauptversion,** ist sonst nichts betroffen: Die Endpunkte antworten mit
 `503` und einem GraphQL-Fehler (`extensions.code` `INTERNAL`), Setup > GraphQL sagt, dass die Bibliothek nicht

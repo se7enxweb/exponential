@@ -336,7 +336,7 @@ export function purge(tags: string[]) {
   are the same.
 - **Layouts.** Answers of `layout` carry the tags of their items and, since 6.0.15, `lay<id>` of the layout and of the
   layouts its linked zones show (a shared header or footer). Publishing a layout (the layout editor with
-  explayouts_core 1.0.16 or later, or `publishLayout`) notes the event `layout.publish`, whose `purgeTags` are
+  explayouts_core 1.0.20 or later, or `publishLayout`) notes the event `layout.publish`, whose `purgeTags` are
   `lay<id>`: purge them. With an older explayouts_core a publish through the editor notes nothing; give pages with
   layouts a TTL there.
 - **Image aliases.** An alias made on demand is a new file, not a content change; its URL is stable once made.
