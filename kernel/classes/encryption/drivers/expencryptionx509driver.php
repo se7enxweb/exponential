@@ -157,7 +157,7 @@ class expEncryptionX509Driver implements expEncryptionDriver
                 if ( expEncryptionProcess::isWindows() )
                 {
                     $file = expEncryptionKeyStore::keyringDirectory() . '/smime-' . bin2hex( random_bytes( 8 ) ) . '.pem';
-                    @mkdir( dirname( $file ), 0700, true );
+                    @mkdir( dirname( $file ), eZDir::dirMode( 0700 ), true );
                     file_put_contents( $file, $key->publicKey );
                     $files[] = $command[] = $file;
                 }

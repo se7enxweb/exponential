@@ -66,7 +66,15 @@ class expEncryptionMailer
             }
             if ( $found === null && class_exists( 'eZUser' ) )
             {
-                $user = eZUser::fetchByEmail( $email );
+                try
+                {
+                    $user = eZUser::fetchByEmail( $email );
+                }
+                catch ( Throwable $e )
+                {
+                    // no database to ask: the receiver has no key here
+                    $user = null;
+                }
                 if ( $user instanceof eZUser )
                 {
                     $owner = 'user:' . (int)$user->id();
