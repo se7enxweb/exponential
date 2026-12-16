@@ -998,7 +998,7 @@ class eZLDAPUser extends eZUser
                 $db->commit();
 
                 // Finally, clear object view cache if something was changed. The user cache is purged once more after
-                // the commit: the purges of store() and removeThis() run inside the re-mapping, and a request
+                // the commit: the purges of store() and of the location removal run inside the re-mapping, and a request
                 // in between could rebuild the cached rights from the old groups.
                 if ( $objectIsChanged )
                 {
