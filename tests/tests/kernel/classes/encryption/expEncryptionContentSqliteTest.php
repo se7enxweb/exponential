@@ -248,6 +248,14 @@ class expEncryptionContentSqliteTest extends PHPUnit\Framework\TestCase
         $this->assertSame( $tokenA, eZContentObjectAttribute::fetch( $a->attribute( 'id' ), 1 )->metaData(), 'from the stored token, no decryption' );
         $this->assertSame( $tokenA, expEncryption::instance()->blindIndex( 'alice@example.com', 'cca:' . self::CLASS_ATTRIBUTE ) );
 
+        // exact match without the search engine: the same token in the sort key of the current version
+        $this->db->query( "INSERT INTO ezcontentclass ( id, version, identifier, serialized_name_list, is_container ) VALUES ( 90, 0, 'note', 'a:1:{s:6:\"eng-GB\";s:4:\"Note\";}', 0 )" );
+        foreach ( array( 1002, 1003 ) as $objectID )
+            $this->db->query( "INSERT INTO ezcontentobject ( id, current_version, contentclass_id, section_id, owner_id, status, name ) VALUES ( $objectID, 1, 90, 1, 14, 1, 'x' )" );
+        $this->assertSame( array( 1002, 1003 ), expEncryptionSearch::objectIDs( ' ALICE@example.com', self::CLASS_ATTRIBUTE ) );
+        $this->assertSame( array(), expEncryptionSearch::objectIDs( 'alice@example.org' ) );
+        $this->assertSame( array(), expEncryptionSearch::objectIDs( '' ) );
+
         expEncryptionAttributeSettings::store( self::CLASS_ATTRIBUTE, 0, array( 'enabled' => true, 'search' => 'plain' ) );
         $this->newRequest();
         $this->assertSame( 'alice@example.com', eZContentObjectAttribute::fetch( $id, 1 )->metaData(), 'plain: indexed as trusted kernel work' );

@@ -52,6 +52,19 @@ X.509-Zertifikate (EC P-256 oder RSA-3072 mit AES-256-GCM, Signaturen).
 Die erste Verschlüsselung ohne Schlüssel erzeugt den **Site-Schlüssel** (sodium) und legt seinen geheimen Teil in den
 Geheimnisspeicher; `exp:encryption:status` zeigt dann einen Hinweis, den Schlüssel des Speichers zu sichern.
 
+## Einen verschlüsselten Wert finden
+
+Ein Attribut im Suchmodus **Nur exakte Treffer** hält einen schlüsselabhängigen Hash seines Werts in seinem
+Sortierschlüssel. Eine Vorlage findet die Objekte, deren veröffentlichte Version einen Wert enthält, ohne dass der Wert
+je im Klartext gespeichert wird, auf jeder Datenbank:
+
+```
+{def $found = fetch( 'encryption', 'exact_match', hash( 'value', $email, 'class_attribute', 123 ) )}
+```
+
+Die Objekte sind nach `content/read` gefiltert; ihre Werte werden nur Benutzern mit `encryption/decrypt` entschlüsselt
+gezeigt.
+
 ## Formulareinsendungen
 
 Ein Attribut, das Informationen sammelt (ein Feld eines Kontaktformulars), verwendet dasselbe Kästchen

@@ -48,6 +48,17 @@ signatures) and X.509 certificates (EC P-256 or RSA-3072 with AES-256-GCM, signa
 The first encryption without a key makes the **site key** (sodium) and puts its secret part in the secret store;
 `exp:encryption:status` then shows a notice to back up the store's key.
 
+## Finding an encrypted value
+
+An attribute in the search mode **Exact match only** keeps a keyed hash of its value in its sort key. A template finds
+the objects whose published version holds a value without the value ever being stored in clear, on every database:
+
+```
+{def $found = fetch( 'encryption', 'exact_match', hash( 'value', $email, 'class_attribute', 123 ) )}
+```
+
+The objects are filtered by `content/read`; their values are shown decrypted only to users with `encryption/decrypt`.
+
 ## Form submissions
 
 An attribute that collects information (a contact form field) uses the same **Encrypt** checkbox: each submitted

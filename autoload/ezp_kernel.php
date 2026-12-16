@@ -2110,6 +2110,7 @@ return array(
       'expEncryptionProcess'                                         => 'kernel/classes/encryption/expencryptionprocess.php',
       'expEncryptionReencrypt'                                       => 'kernel/classes/encryption/expencryptionreencrypt.php',
       'expEncryptionReencryptQueueHandler'                           => 'kernel/classes/encryption/expencryptionreencryptqueuehandler.php',
+      'expEncryptionSearch'                                          => 'kernel/classes/encryption/expencryptionsearch.php',
       'expEncryptionSetting'                                         => 'kernel/classes/encryption/expencryptionsetting.php',
       'expEncryptionSodiumDriver'                                    => 'kernel/classes/encryption/drivers/expencryptionsodiumdriver.php',
       'expEncryptionX509Driver'                                      => 'kernel/classes/encryption/drivers/expencryptionx509driver.php',
