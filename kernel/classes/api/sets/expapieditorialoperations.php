@@ -361,7 +361,7 @@ class expApiEditorialOperations implements expApiOperationEventProvider
                    'output' => $ref( 'EditorialInboxItem' ), 'policy' => 'user',
                    'problems' => array( 404 => array( 'not_found' ), 409 => array( 'closed', 'no_messages' ), 422 => array( 'invalid', 'too_long' ) ),
                    'handler' => array( __CLASS__, 'comment' ) ) + $internal,
-        ), self::contentOperations(), expContentLock::isEnabled() ? self::lockOperations() : array() );
+        ), self::contentOperations(), expApiOperationCatalogue::buildingReference() || expContentLock::isEnabled() ? self::lockOperations() : array() );
     }
 
     /**

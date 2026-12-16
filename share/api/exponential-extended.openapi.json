@@ -3,12 +3,12 @@
     "info": {
         "title": "Exponential content API",
         "description": "The content REST API of an Exponential site, generated from its content classes. Version 1 of the API; the build metadata of info.version is the schema hash.",
-        "version": "1.0.0+fe3b5e369ba0",
+        "version": "1.0.0+42698a490206",
         "license": {
             "name": "GPL-2.0-or-later",
             "identifier": "GPL-2.0-or-later"
         },
-        "x-exponential-schema-hash": "fe3b5e369ba0"
+        "x-exponential-schema-hash": "42698a490206"
     },
     "security": [
         {},
@@ -706,6 +706,176 @@
                 "x-exponential-feature-set": "account"
             }
         },
+        "/account/gdpr/deletion": {
+            "delete": {
+                "operationId": "accountGdprDeletionCancel",
+                "tags": [
+                    "account"
+                ],
+                "summary": "Cancel the deletion request before it is due.",
+                "responses": {
+                    "200": {
+                        "description": "Cancel the deletion request before it is due.",
+                        "headers": {
+                            "X-Exponential-Schema": {
+                                "$ref": "#/components/headers/X-Exponential-Schema"
+                            }
+                        },
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/AccountDeletion"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "$ref": "#/components/responses/BadRequest"
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthorized"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Forbidden"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/NotFound"
+                    },
+                    "429": {
+                        "$ref": "#/components/responses/TooManyRequests"
+                    }
+                },
+                "x-exponential-operation": "account.gdpr.deletion.cancel",
+                "x-graphql-field": "Mutation.accountGdprDeletionCancel",
+                "x-exponential-scope": "edit",
+                "description": "Optional: part of the feature set account; a site that has not switched it on (rest.ini [ApiOperationSettings] EnabledSetList[]) answers 404.",
+                "x-exponential-feature-set": "account"
+            },
+            "post": {
+                "operationId": "accountGdprDeletionRequest",
+                "tags": [
+                    "account"
+                ],
+                "summary": "Ask to delete the account, with the current password and the login typed again; carried out after the cooling-off period. Not with an API key, not for two-step accounts.",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "additionalProperties": false,
+                                "required": [
+                                    "currentPassword",
+                                    "confirmLogin"
+                                ],
+                                "properties": {
+                                    "currentPassword": {
+                                        "type": "string",
+                                        "minLength": 1,
+                                        "maxLength": 4096
+                                    },
+                                    "confirmLogin": {
+                                        "type": "string",
+                                        "minLength": 1,
+                                        "maxLength": 150,
+                                        "description": "The login of the account, typed again."
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Ask to delete the account, with the current password and the login typed again; carried out after the cooling-off period. Not with an API key, not for two-step accounts.",
+                        "headers": {
+                            "X-Exponential-Schema": {
+                                "$ref": "#/components/headers/X-Exponential-Schema"
+                            }
+                        },
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/AccountDeletion"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "$ref": "#/components/responses/BadRequest"
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthorized"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Forbidden"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/NotFound"
+                    },
+                    "429": {
+                        "$ref": "#/components/responses/TooManyRequests"
+                    }
+                },
+                "x-exponential-operation": "account.gdpr.deletion.request",
+                "x-graphql-field": "Mutation.accountGdprDeletionRequest",
+                "x-exponential-scope": "edit",
+                "description": "Optional: part of the feature set account; a site that has not switched it on (rest.ini [ApiOperationSettings] EnabledSetList[]) answers 404.",
+                "x-exponential-feature-set": "account"
+            },
+            "get": {
+                "operationId": "accountGdprDeletionStatus",
+                "tags": [
+                    "account"
+                ],
+                "summary": "Whether the user asked to delete the account, and when it is due.",
+                "responses": {
+                    "200": {
+                        "description": "Whether the user asked to delete the account, and when it is due.",
+                        "headers": {
+                            "X-Exponential-Schema": {
+                                "$ref": "#/components/headers/X-Exponential-Schema"
+                            }
+                        },
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/AccountDeletion"
+                                }
+                            }
+                        }
+                    },
+                    "304": {
+                        "$ref": "#/components/responses/NotModified"
+                    },
+                    "400": {
+                        "$ref": "#/components/responses/BadRequest"
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthorized"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Forbidden"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/NotFound"
+                    },
+                    "429": {
+                        "$ref": "#/components/responses/TooManyRequests"
+                    }
+                },
+                "x-exponential-operation": "account.gdpr.deletion.status",
+                "x-graphql-field": "Query.accountGdprDeletionStatus",
+                "x-exponential-scope": "read",
+                "description": "Optional: part of the feature set account; a site that has not switched it on (rest.ini [ApiOperationSettings] EnabledSetList[]) answers 404.",
+                "x-exponential-feature-set": "account",
+                "parameters": [
+                    {
+                        "$ref": "#/components/parameters/IfNoneMatch"
+                    }
+                ]
+            }
+        },
         "/account/gdpr/export": {
             "get": {
                 "operationId": "accountGdprExport",
@@ -1142,6 +1312,163 @@
                 },
                 "x-exponential-operation": "account.profile.update",
                 "x-graphql-field": "Mutation.accountProfileUpdate",
+                "x-exponential-scope": "edit",
+                "description": "Optional: part of the feature set account; a site that has not switched it on (rest.ini [ApiOperationSettings] EnabledSetList[]) answers 404.",
+                "x-exponential-feature-set": "account"
+            }
+        },
+        "/account/sessions": {
+            "get": {
+                "operationId": "accountSessionsList",
+                "tags": [
+                    "account"
+                ],
+                "summary": "The user's signed-in sessions now, the current one first.",
+                "responses": {
+                    "200": {
+                        "description": "The user's signed-in sessions now, the current one first.",
+                        "headers": {
+                            "X-Exponential-Schema": {
+                                "$ref": "#/components/headers/X-Exponential-Schema"
+                            }
+                        },
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/AccountSessions"
+                                }
+                            }
+                        }
+                    },
+                    "304": {
+                        "$ref": "#/components/responses/NotModified"
+                    },
+                    "400": {
+                        "$ref": "#/components/responses/BadRequest"
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthorized"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Forbidden"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/NotFound"
+                    },
+                    "429": {
+                        "$ref": "#/components/responses/TooManyRequests"
+                    }
+                },
+                "x-exponential-operation": "account.sessions.list",
+                "x-graphql-field": "Query.accountSessionsList",
+                "x-exponential-scope": "read",
+                "description": "Optional: part of the feature set account; a site that has not switched it on (rest.ini [ApiOperationSettings] EnabledSetList[]) answers 404.",
+                "x-exponential-feature-set": "account",
+                "parameters": [
+                    {
+                        "$ref": "#/components/parameters/IfNoneMatch"
+                    }
+                ]
+            }
+        },
+        "/account/sessions/revoke-others": {
+            "post": {
+                "operationId": "accountSessionsRevokeOthers",
+                "tags": [
+                    "account"
+                ],
+                "summary": "Ends every session of the user but the one of this request.",
+                "responses": {
+                    "200": {
+                        "description": "Ends every session of the user but the one of this request.",
+                        "headers": {
+                            "X-Exponential-Schema": {
+                                "$ref": "#/components/headers/X-Exponential-Schema"
+                            }
+                        },
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/AccountRevokedSessions"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "$ref": "#/components/responses/BadRequest"
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthorized"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Forbidden"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/NotFound"
+                    },
+                    "429": {
+                        "$ref": "#/components/responses/TooManyRequests"
+                    }
+                },
+                "x-exponential-operation": "account.sessions.revokeOthers",
+                "x-graphql-field": "Mutation.accountSessionsRevokeOthers",
+                "x-exponential-scope": "edit",
+                "description": "Optional: part of the feature set account; a site that has not switched it on (rest.ini [ApiOperationSettings] EnabledSetList[]) answers 404.",
+                "x-exponential-feature-set": "account"
+            }
+        },
+        "/account/sessions/{id}": {
+            "delete": {
+                "operationId": "accountSessionsRevoke",
+                "tags": [
+                    "account"
+                ],
+                "summary": "Ends one of the user's sessions.",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "minimum": 1
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Ends one of the user's sessions.",
+                        "headers": {
+                            "X-Exponential-Schema": {
+                                "$ref": "#/components/headers/X-Exponential-Schema"
+                            }
+                        },
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/AccountRevokedSessions"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "$ref": "#/components/responses/BadRequest"
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthorized"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Forbidden"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/NotFound"
+                    },
+                    "429": {
+                        "$ref": "#/components/responses/TooManyRequests"
+                    }
+                },
+                "x-exponential-operation": "account.sessions.revoke",
+                "x-graphql-field": "Mutation.accountSessionsRevoke",
                 "x-exponential-scope": "edit",
                 "description": "Optional: part of the feature set account; a site that has not switched it on (rest.ini [ApiOperationSettings] EnabledSetList[]) answers 404.",
                 "x-exponential-feature-set": "account"
@@ -7222,6 +7549,357 @@
                 },
                 "x-exponential-operation": "editorial.location.add",
                 "x-graphql-field": "Mutation.editorialLocationAdd",
+                "x-exponential-scope": "edit",
+                "description": "Optional: part of the feature set editorial; a site that has not switched it on (rest.ini [ApiOperationSettings] EnabledSetList[]) answers 404.",
+                "x-exponential-feature-set": "editorial"
+            }
+        },
+        "/editorial/objects/{objectId}/lock": {
+            "post": {
+                "operationId": "editorialLockAcquire",
+                "tags": [
+                    "editorial"
+                ],
+                "summary": "Takes the edit lock of an object in a language, or extends one's own; 409 locked while another user holds it.",
+                "requestBody": {
+                    "required": false,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "additionalProperties": false,
+                                "properties": {
+                                    "language": {
+                                        "type": "string",
+                                        "pattern": "^[a-z]{3}-[A-Z]{2}$",
+                                        "description": "Default: the object's main language."
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "objectId",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "minimum": 1
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Takes the edit lock of an object in a language, or extends one's own; 409 locked while another user holds it.",
+                        "headers": {
+                            "X-Exponential-Schema": {
+                                "$ref": "#/components/headers/X-Exponential-Schema"
+                            }
+                        },
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/EditorialLock"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "$ref": "#/components/responses/BadRequest"
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthorized"
+                    },
+                    "403": {
+                        "description": "A problem: forbidden, insufficient_scope.",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/OperationProblem",
+                                    "description": "code: forbidden, insufficient_scope."
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "A problem: not_found.",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/OperationProblem",
+                                    "description": "code: not_found."
+                                }
+                            }
+                        }
+                    },
+                    "409": {
+                        "description": "A problem: locked.",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/OperationProblem",
+                                    "description": "code: locked."
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "A problem: invalid.",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/OperationProblem",
+                                    "description": "code: invalid."
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "$ref": "#/components/responses/TooManyRequests"
+                    }
+                },
+                "x-exponential-operation": "editorial.lock.acquire",
+                "x-graphql-field": "Mutation.editorialLockAcquire",
+                "x-exponential-scope": "edit",
+                "description": "Optional: part of the feature set editorial; a site that has not switched it on (rest.ini [ApiOperationSettings] EnabledSetList[]) answers 404.",
+                "x-exponential-feature-set": "editorial"
+            },
+            "get": {
+                "operationId": "editorialLockGet",
+                "tags": [
+                    "editorial"
+                ],
+                "summary": "Who holds an object in a language for editing, since when and until when.",
+                "parameters": [
+                    {
+                        "name": "objectId",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "minimum": 1
+                        }
+                    },
+                    {
+                        "name": "language",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "pattern": "^[a-z]{3}-[A-Z]{2}$",
+                            "description": "Default: the object's main language."
+                        },
+                        "description": "Default: the object's main language."
+                    },
+                    {
+                        "$ref": "#/components/parameters/IfNoneMatch"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Who holds an object in a language for editing, since when and until when.",
+                        "headers": {
+                            "X-Exponential-Schema": {
+                                "$ref": "#/components/headers/X-Exponential-Schema"
+                            }
+                        },
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/EditorialLock"
+                                }
+                            }
+                        }
+                    },
+                    "304": {
+                        "$ref": "#/components/responses/NotModified"
+                    },
+                    "400": {
+                        "$ref": "#/components/responses/BadRequest"
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthorized"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Forbidden"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/NotFound"
+                    },
+                    "429": {
+                        "$ref": "#/components/responses/TooManyRequests"
+                    }
+                },
+                "x-exponential-operation": "editorial.lock.get",
+                "x-graphql-field": "Query.editorialLockGet",
+                "x-exponential-scope": "read",
+                "description": "Optional: part of the feature set editorial; a site that has not switched it on (rest.ini [ApiOperationSettings] EnabledSetList[]) answers 404.",
+                "x-exponential-feature-set": "editorial"
+            }
+        },
+        "/editorial/objects/{objectId}/lock/force-release": {
+            "post": {
+                "operationId": "editorialLockForceRelease",
+                "tags": [
+                    "editorial"
+                ],
+                "summary": "Breaks the edit lock of another user (content/unlock); the break is audited and its holder told at the next store.",
+                "requestBody": {
+                    "required": false,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "additionalProperties": false,
+                                "properties": {
+                                    "language": {
+                                        "type": "string",
+                                        "pattern": "^[a-z]{3}-[A-Z]{2}$",
+                                        "description": "Default: the object's main language."
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "objectId",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "minimum": 1
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Breaks the edit lock of another user (content/unlock); the break is audited and its holder told at the next store.",
+                        "headers": {
+                            "X-Exponential-Schema": {
+                                "$ref": "#/components/headers/X-Exponential-Schema"
+                            }
+                        },
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/EditorialLock"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "$ref": "#/components/responses/BadRequest"
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthorized"
+                    },
+                    "403": {
+                        "description": "A problem: forbidden, insufficient_scope.",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/OperationProblem",
+                                    "description": "code: forbidden, insufficient_scope."
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "A problem: not_found.",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/OperationProblem",
+                                    "description": "code: not_found."
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "$ref": "#/components/responses/TooManyRequests"
+                    }
+                },
+                "x-exponential-operation": "editorial.lock.forceRelease",
+                "x-graphql-field": "Mutation.editorialLockForceRelease",
+                "x-exponential-scope": "edit",
+                "description": "Optional: part of the feature set editorial; a site that has not switched it on (rest.ini [ApiOperationSettings] EnabledSetList[]) answers 404.",
+                "x-exponential-feature-set": "editorial"
+            }
+        },
+        "/editorial/objects/{objectId}/lock/release": {
+            "post": {
+                "operationId": "editorialLockRelease",
+                "tags": [
+                    "editorial"
+                ],
+                "summary": "Gives back one's own edit lock of an object in a language.",
+                "requestBody": {
+                    "required": false,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "additionalProperties": false,
+                                "properties": {
+                                    "language": {
+                                        "type": "string",
+                                        "pattern": "^[a-z]{3}-[A-Z]{2}$",
+                                        "description": "Default: the object's main language."
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "objectId",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "minimum": 1
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Gives back one's own edit lock of an object in a language.",
+                        "headers": {
+                            "X-Exponential-Schema": {
+                                "$ref": "#/components/headers/X-Exponential-Schema"
+                            }
+                        },
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/EditorialLock"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "$ref": "#/components/responses/BadRequest"
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthorized"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Forbidden"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/NotFound"
+                    },
+                    "429": {
+                        "$ref": "#/components/responses/TooManyRequests"
+                    }
+                },
+                "x-exponential-operation": "editorial.lock.release",
+                "x-graphql-field": "Mutation.editorialLockRelease",
                 "x-exponential-scope": "edit",
                 "description": "Optional: part of the feature set editorial; a site that has not switched it on (rest.ini [ApiOperationSettings] EnabledSetList[]) answers 404.",
                 "x-exponential-feature-set": "editorial"
@@ -25329,6 +26007,7 @@
                             "invalid_language",
                             "invalid_placeholder",
                             "last_language",
+                            "locked",
                             "main_group",
                             "main_language",
                             "no_checkout",
@@ -29434,5 +30113,5 @@
         }
     },
     "x-exponential-api-version": 1,
-    "x-exponential-operations-hash": "0b765b91ea90"
+    "x-exponential-operations-hash": "6a872d44fa23"
 }

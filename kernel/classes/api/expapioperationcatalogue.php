@@ -248,7 +248,31 @@ class expApiOperationCatalogue
             if ( $provider->isAvailable() )
                 $providers[] = $provider;
         }
-        return new self( $providers, self::reservedPaths(), self::reservedSchemas() );
+        // operations a site offers only where a setting or a table allows them (sessions, deletion requests, edit locks)
+        // are part of the contract: a client is generated once for every site
+        self::$buildingReference = true;
+        try
+        {
+            return new self( $providers, self::reservedPaths(), self::reservedSchemas() );
+        }
+        finally
+        {
+            self::$buildingReference = false;
+        }
+    }
+
+    /** @var bool kernelReference() is collecting the operations */
+    protected static $buildingReference = false;
+
+    /**
+     * Whether the operations are collected for the kernel's contract documents: a provider then lists the operations
+     * it offers only on some sites (a setting, a table), so the documents are the same wherever they are made.
+     *
+     * @return bool
+     */
+    public static function buildingReference()
+    {
+        return self::$buildingReference;
     }
 
     /**

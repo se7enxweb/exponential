@@ -3,12 +3,12 @@
     "info": {
         "title": "Exponential content API",
         "description": "The content REST API of an Exponential site, generated from its content classes. Version 1 of the API; the build metadata of info.version is the schema hash.",
-        "version": "1.0.0+2e7c258377b7",
+        "version": "1.0.0+32822b8b68a6",
         "license": {
             "name": "GPL-2.0-or-later",
             "identifier": "GPL-2.0-or-later"
         },
-        "x-exponential-schema-hash": "2e7c258377b7"
+        "x-exponential-schema-hash": "32822b8b68a6"
     },
     "security": [
         {},
@@ -1604,6 +1604,357 @@
                 },
                 "x-exponential-operation": "editorial.location.add",
                 "x-graphql-field": "Mutation.editorialLocationAdd",
+                "x-exponential-scope": "edit",
+                "description": "Optional: part of the feature set editorial; a site that has not switched it on (rest.ini [ApiOperationSettings] EnabledSetList[]) answers 404.",
+                "x-exponential-feature-set": "editorial"
+            }
+        },
+        "/editorial/objects/{objectId}/lock": {
+            "post": {
+                "operationId": "editorialLockAcquire",
+                "tags": [
+                    "editorial"
+                ],
+                "summary": "Takes the edit lock of an object in a language, or extends one's own; 409 locked while another user holds it.",
+                "requestBody": {
+                    "required": false,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "additionalProperties": false,
+                                "properties": {
+                                    "language": {
+                                        "type": "string",
+                                        "pattern": "^[a-z]{3}-[A-Z]{2}$",
+                                        "description": "Default: the object's main language."
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "objectId",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "minimum": 1
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Takes the edit lock of an object in a language, or extends one's own; 409 locked while another user holds it.",
+                        "headers": {
+                            "X-Exponential-Schema": {
+                                "$ref": "#/components/headers/X-Exponential-Schema"
+                            }
+                        },
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/EditorialLock"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "$ref": "#/components/responses/BadRequest"
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthorized"
+                    },
+                    "403": {
+                        "description": "A problem: forbidden, insufficient_scope.",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/OperationProblem",
+                                    "description": "code: forbidden, insufficient_scope."
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "A problem: not_found.",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/OperationProblem",
+                                    "description": "code: not_found."
+                                }
+                            }
+                        }
+                    },
+                    "409": {
+                        "description": "A problem: locked.",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/OperationProblem",
+                                    "description": "code: locked."
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "A problem: invalid.",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/OperationProblem",
+                                    "description": "code: invalid."
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "$ref": "#/components/responses/TooManyRequests"
+                    }
+                },
+                "x-exponential-operation": "editorial.lock.acquire",
+                "x-graphql-field": "Mutation.editorialLockAcquire",
+                "x-exponential-scope": "edit",
+                "description": "Optional: part of the feature set editorial; a site that has not switched it on (rest.ini [ApiOperationSettings] EnabledSetList[]) answers 404.",
+                "x-exponential-feature-set": "editorial"
+            },
+            "get": {
+                "operationId": "editorialLockGet",
+                "tags": [
+                    "editorial"
+                ],
+                "summary": "Who holds an object in a language for editing, since when and until when.",
+                "parameters": [
+                    {
+                        "name": "objectId",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "minimum": 1
+                        }
+                    },
+                    {
+                        "name": "language",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "pattern": "^[a-z]{3}-[A-Z]{2}$",
+                            "description": "Default: the object's main language."
+                        },
+                        "description": "Default: the object's main language."
+                    },
+                    {
+                        "$ref": "#/components/parameters/IfNoneMatch"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Who holds an object in a language for editing, since when and until when.",
+                        "headers": {
+                            "X-Exponential-Schema": {
+                                "$ref": "#/components/headers/X-Exponential-Schema"
+                            }
+                        },
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/EditorialLock"
+                                }
+                            }
+                        }
+                    },
+                    "304": {
+                        "$ref": "#/components/responses/NotModified"
+                    },
+                    "400": {
+                        "$ref": "#/components/responses/BadRequest"
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthorized"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Forbidden"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/NotFound"
+                    },
+                    "429": {
+                        "$ref": "#/components/responses/TooManyRequests"
+                    }
+                },
+                "x-exponential-operation": "editorial.lock.get",
+                "x-graphql-field": "Query.editorialLockGet",
+                "x-exponential-scope": "read",
+                "description": "Optional: part of the feature set editorial; a site that has not switched it on (rest.ini [ApiOperationSettings] EnabledSetList[]) answers 404.",
+                "x-exponential-feature-set": "editorial"
+            }
+        },
+        "/editorial/objects/{objectId}/lock/force-release": {
+            "post": {
+                "operationId": "editorialLockForceRelease",
+                "tags": [
+                    "editorial"
+                ],
+                "summary": "Breaks the edit lock of another user (content/unlock); the break is audited and its holder told at the next store.",
+                "requestBody": {
+                    "required": false,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "additionalProperties": false,
+                                "properties": {
+                                    "language": {
+                                        "type": "string",
+                                        "pattern": "^[a-z]{3}-[A-Z]{2}$",
+                                        "description": "Default: the object's main language."
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "objectId",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "minimum": 1
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Breaks the edit lock of another user (content/unlock); the break is audited and its holder told at the next store.",
+                        "headers": {
+                            "X-Exponential-Schema": {
+                                "$ref": "#/components/headers/X-Exponential-Schema"
+                            }
+                        },
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/EditorialLock"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "$ref": "#/components/responses/BadRequest"
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthorized"
+                    },
+                    "403": {
+                        "description": "A problem: forbidden, insufficient_scope.",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/OperationProblem",
+                                    "description": "code: forbidden, insufficient_scope."
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "A problem: not_found.",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/OperationProblem",
+                                    "description": "code: not_found."
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "$ref": "#/components/responses/TooManyRequests"
+                    }
+                },
+                "x-exponential-operation": "editorial.lock.forceRelease",
+                "x-graphql-field": "Mutation.editorialLockForceRelease",
+                "x-exponential-scope": "edit",
+                "description": "Optional: part of the feature set editorial; a site that has not switched it on (rest.ini [ApiOperationSettings] EnabledSetList[]) answers 404.",
+                "x-exponential-feature-set": "editorial"
+            }
+        },
+        "/editorial/objects/{objectId}/lock/release": {
+            "post": {
+                "operationId": "editorialLockRelease",
+                "tags": [
+                    "editorial"
+                ],
+                "summary": "Gives back one's own edit lock of an object in a language.",
+                "requestBody": {
+                    "required": false,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "additionalProperties": false,
+                                "properties": {
+                                    "language": {
+                                        "type": "string",
+                                        "pattern": "^[a-z]{3}-[A-Z]{2}$",
+                                        "description": "Default: the object's main language."
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "objectId",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "minimum": 1
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Gives back one's own edit lock of an object in a language.",
+                        "headers": {
+                            "X-Exponential-Schema": {
+                                "$ref": "#/components/headers/X-Exponential-Schema"
+                            }
+                        },
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/EditorialLock"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "$ref": "#/components/responses/BadRequest"
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthorized"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Forbidden"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/NotFound"
+                    },
+                    "429": {
+                        "$ref": "#/components/responses/TooManyRequests"
+                    }
+                },
+                "x-exponential-operation": "editorial.lock.release",
+                "x-graphql-field": "Mutation.editorialLockRelease",
                 "x-exponential-scope": "edit",
                 "description": "Optional: part of the feature set editorial; a site that has not switched it on (rest.ini [ApiOperationSettings] EnabledSetList[]) answers 404.",
                 "x-exponential-feature-set": "editorial"
@@ -4781,6 +5132,61 @@
                     }
                 }
             },
+            "EditorialLock": {
+                "type": "object",
+                "required": [
+                    "objectId",
+                    "language",
+                    "held",
+                    "userId",
+                    "userName",
+                    "acquired",
+                    "expires",
+                    "mine"
+                ],
+                "properties": {
+                    "objectId": {
+                        "type": "integer"
+                    },
+                    "language": {
+                        "type": "string"
+                    },
+                    "held": {
+                        "type": "boolean",
+                        "description": "Somebody holds the object in the language now."
+                    },
+                    "userId": {
+                        "type": [
+                            "integer",
+                            "null"
+                        ],
+                        "description": "The holder."
+                    },
+                    "userName": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "acquired": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "description": "ISO 8601."
+                    },
+                    "expires": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "description": "ISO 8601: the lock ends then unless it is extended."
+                    },
+                    "mine": {
+                        "type": "boolean"
+                    }
+                }
+            },
             "EditorialMyDraft": {
                 "type": "object",
                 "required": [
@@ -6059,6 +6465,7 @@
                             "internal",
                             "invalid",
                             "last_language",
+                            "locked",
                             "main_language",
                             "no_messages",
                             "not_a_draft",
@@ -6826,5 +7233,5 @@
         }
     },
     "x-exponential-api-version": 1,
-    "x-exponential-operations-hash": "53802c1521c9"
+    "x-exponential-operations-hash": "0b5a77c6e879"
 }
