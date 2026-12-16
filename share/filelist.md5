@@ -25907,7 +25907,7 @@ f4c04c3d12806e743c0149983805da84  kernel/classes/audit/alerts/expauditscheduleru
 762e10f264e6f4b1ded8b30f6a17be81  kernel/classes/audit/archive/expauditarchiver.php
 a3a640e87f055d7dce41c470d7973b8a  kernel/classes/audit/archive/expauditexporter.php
 7b6c831b307c252e1070867904c1fd6f  kernel/classes/audit/archive/expauditimporter.php
-8e1333ebb4c130d05b5017e0ce809fa6  kernel/classes/audit/archive/expauditmaintenance.php
+226eb86a994f77562a7185fa5dbacd5c  kernel/classes/audit/archive/expauditmaintenance.php
 508198ba58ec9dc33ab9ece419e5e2e9  kernel/classes/audit/bridge/expauditbridge.php
 25eea3b0d0b0bc1bd701f5b56accd985  kernel/classes/audit/console/expauditconsole.php
 ae5d68410981a5c2cef9a4d3669c3970  kernel/classes/audit/console/expauditexportstream.php
@@ -30955,7 +30955,7 @@ db34746340d69ed15d1a7a9c9128af2a  tests/tests/kernel/classes/apikey/ApiKeyLiveTe
 206f5826b3438ab0c7bc3e1d88453968  tests/tests/kernel/classes/apikey/expApiKeyTest.php
 a1feb3631ab6d0a0496a833d9fd9a80a  tests/tests/kernel/classes/apikey/expRestLiveTestCleanup.php
 8dc4b59f4e38d87335213f3e902b80e7  tests/tests/kernel/classes/audit/expAuditAlertsTest.php
-09515900ad3403d824d62c1628b7f3a8  tests/tests/kernel/classes/audit/expAuditArchiveTest.php
+908a7331aae59b7820d0272042d0aef6  tests/tests/kernel/classes/audit/expAuditArchiveTest.php
 6ebf53cf883ee16befc047aaac5a2818  tests/tests/kernel/classes/audit/expAuditBufferTest.php
 980de1350059fee5e82afdb3f41eb433  tests/tests/kernel/classes/audit/expAuditChainTest.php
 dab22bc98deab2e8cd1d8f1165eee8a8  tests/tests/kernel/classes/audit/expAuditCompatTest.php
