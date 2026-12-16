@@ -802,6 +802,8 @@ class eZOrder extends eZPersistentObject implements expPersistentStoreHooks
     {
         $db = eZDB::instance();
         $CustomID =(int) $CustomID;
+        // the address itself and, for the shop siteaccesses that encrypt orders, its keyed hash (expEncryptionShop)
+        $EmailIn = class_exists( 'expEncryptionShop' ) ? expEncryptionShop::emailCondition( (string)$Email ) : "'" . $db->escapeString( $Email ) . "'";
         $Email = $db->escapeString( $Email );
         if ( $Email == false )
         {
@@ -817,7 +819,7 @@ class eZOrder extends eZPersistentObject implements expPersistentStoreHooks
                                             WHERE user_id='$CustomID'
                                               AND is_archived='0'
                                               AND is_temporary='0'
-                                              AND email='$Email'
+                                              AND email IN ( $EmailIn )
                                          ORDER BY order_nr" );
         }
         $retOrders = array();
@@ -835,6 +837,8 @@ class eZOrder extends eZPersistentObject implements expPersistentStoreHooks
     {
         $db = eZDB::instance();
         $CustomID =(int) $CustomID;
+        // the address itself and, for the shop siteaccesses that encrypt orders, its keyed hash (expEncryptionShop)
+        $EmailIn = class_exists( 'expEncryptionShop' ) ? expEncryptionShop::emailCondition( (string)$Email ) : "'" . $db->escapeString( $Email ) . "'";
         $Email = $db->escapeString( $Email );
         if ( $Email == false )
         {
@@ -854,7 +858,7 @@ class eZOrder extends eZPersistentObject implements expPersistentStoreHooks
                                                   AND user_id='$CustomID'
                                                   AND is_archived='0'
                                                   AND is_temporary='0'
-                                                  AND email='$Email'
+                                                  AND email IN ( $EmailIn )
                                              ORDER BY contentobject_id, currency_code" );
         }
         $currentContentObjectID = 0;

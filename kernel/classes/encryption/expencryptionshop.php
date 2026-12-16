@@ -163,6 +163,52 @@ class expEncryptionShop
     }
 
     /**
+     * The values of ezorder.email an e-mail address has: the address, and its keyed hash for every siteaccess of the
+     * site that encrypts orders, as a list for SQL IN ( ... ), escaped.
+     *
+     * @param string $email
+     * @return string
+     */
+    public static function emailCondition( $email )
+    {
+        $db = eZDB::instance();
+        $values = array( "'" . $db->escapeString( (string)$email ) . "'" );
+        if ( trim( (string)$email ) !== '' )
+        {
+            foreach ( self::siteaccesses() as $siteaccess )
+            {
+                $settings = self::settings( $siteaccess );
+                if ( $settings['enabled'] && $settings['search'] === 'blind' )
+                {
+                    try
+                    {
+                        $values[] = "'" . $db->escapeString( self::emailToken( $siteaccess, $email ) ) . "'";
+                    }
+                    catch ( Throwable $e )
+                    {
+                    }
+                }
+            }
+        }
+        return implode( ', ', array_unique( $values ) );
+    }
+
+    /** @return string[] the siteaccesses of the site (site.ini AvailableSiteAccessList; the test settings in tests) */
+    public static function siteaccesses()
+    {
+        if ( self::$settingsForTest !== null )
+            return array_keys( self::$settingsForTest );
+        try
+        {
+            return array_values( array_unique( (array)eZINI::instance()->variable( 'SiteAccessSettings', 'AvailableSiteAccessList' ) ) );
+        }
+        catch ( Throwable $e )
+        {
+            return array();
+        }
+    }
+
+    /**
      * eZOrder::attribute() met a stored envelope: the value for code that may decrypt the order, else ''.
      *
      * @param eZOrder $order

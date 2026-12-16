@@ -157,6 +157,8 @@ class expEncryptionShopSqliteTest extends PHPUnit\Framework\TestCase
         $this->assertSame( $token, $this->row( $id )['email'] );
         $found = $this->db->arrayQuery( "SELECT id FROM ezorder WHERE email = '" . $this->db->escapeString( $token ) . "'" );
         $this->assertSame( array( $id ), array_map( 'intval', array_column( $found, 'id' ) ) );
+        $in = $this->db->arrayQuery( 'SELECT id FROM ezorder WHERE email IN ( ' . expEncryptionShop::emailCondition( 'joerg@example.com' ) . ' )' );
+        $this->assertSame( array( $id ), array_map( 'intval', array_column( $in, 'id' ) ), 'the customer views find the orders by address' );
     }
 
     /** ES-03 */
