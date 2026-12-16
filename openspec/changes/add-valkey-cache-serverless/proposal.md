@@ -6,7 +6,21 @@ goes to `se7enxweb/sevenx_valkey_cache` (https://github.com/se7enxweb/sevenx_val
 `add-dfs-s3-backend` (files), `add-valkey-cache-serverless` (caches), `add-readonly-runtime`,
 `add-aws-lambda-deployment`.
 
-## Why
+## Owner decisions (2026-12-15)
+
+These decisions override the text below where they differ.
+
+- **The connection layer lives in `sevenx_valkey` exactly as D1 specifies** (TLS, ACL user, password from the
+  environment, cluster mode, read replica).
+- **Valkey stays optional.** It is required only for serverless mode (no shared or writable file system). Normal
+  installations keep their file caches; nothing changes without the new settings.
+- **Kernel pieces** (`expDispatchClusterFileHandler`, `expExpiryStorage`) ship in the kernel, off by default, in
+  6.0.15. Extension releases raise the last position of their version (for example 1.0.2.13 -> 1.0.2.14).
+- **Passwords never in an INI file:** `PasswordEnvVar` as in D1, or `PasswordSecret` naming a secret of the
+  kernel's secret store (`env:<VAR>` or an encrypted stored secret).
+- **Tests:** a Valkey container in CI; on the maintainers' build host Valkey runs as a podman container.
+  ElastiCache Serverless is tested once an AWS account exists.
+
 
 `sevenx_valkey_cache` already keeps the content view cache, the compiled INI cache and `{valkey-block}` entries in
 Redis or Valkey, with generation locks and node and subtree indexes. Three things stop it from carrying a
