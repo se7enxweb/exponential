@@ -17,6 +17,8 @@
  *   {$data|exp_sign}  {$data|exp_sign( $key_id )}        a signature text ($expsig$...)
  *   {$data|exp_verify( $signature )}                     true when the signature is valid
  *   {$attribute|exp_encryption_protected}                whether an object attribute's stored value is encrypted
+ *   {def $key = exp_encryption_browser_key()}            the site's public key for encryption in the browser (driver,
+ *                                                        key, public_key, algorithm; exp_encryption.js)
  *
  * Every operator runs when the template runs, never when it is compiled (no template hints), and a failure is a
  * notice in the debug output and an empty result, never an error of the page. Content attributes need none of these:
@@ -28,7 +30,7 @@
 class expEncryptionOperators
 {
     /** @var string[] */
-    public $Operators = array( 'exp_encrypt', 'exp_decrypt', 'exp_sign', 'exp_verify', 'exp_encryption_protected' );
+    public $Operators = array( 'exp_encrypt', 'exp_decrypt', 'exp_sign', 'exp_verify', 'exp_encryption_protected', 'exp_encryption_browser_key' );
 
     function operatorList()
     {
@@ -47,7 +49,7 @@ class expEncryptionOperators
                       'exp_decrypt' => array( 'context' => array( 'type' => 'mixed', 'required' => false, 'default' => null ) ),
                       'exp_sign' => array( 'key' => $string() ),
                       'exp_verify' => array( 'signature' => array( 'type' => 'string', 'required' => true, 'default' => '' ) ),
-                      'exp_encryption_protected' => array() );
+                      'exp_encryption_protected' => array(), 'exp_encryption_browser_key' => array() );
     }
 
     function modify( $tpl, $operatorName, $operatorParameters, $rootNamespace, $currentNamespace, &$operatorValue, $namedParameters, $placement = false )
@@ -104,6 +106,8 @@ class expEncryptionOperators
                 return $encryption->verify( (string)$value, (string)( $parameters['signature'] ?? '' ) );
             case 'exp_encryption_protected':
                 return $value instanceof eZContentObjectAttribute && expEncryptionContent::isProtected( $value );
+            case 'exp_encryption_browser_key':
+                return expEncryptionContent::browserKey();
         }
         return '';
     }

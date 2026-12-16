@@ -74,6 +74,26 @@ gelesen. Die Mail, die ein Formular an seinen Empfänger schickt, enthält einen
 standardmäßig steht dort ein Hinweis mit einem Link, um die Einsendung nach der Anmeldung zu lesen
 (`encryption.ini [MailSettings] MissingKeyFallback=notice`; `plain` sendet die Werte, `refuse` lässt sie weg).
 
+## Verschlüsselung im Browser
+
+Ein Formular kann seine Felder verschlüsseln, bevor es gesendet wird, sodass der Klartext den Browser des Besuchers nie
+verlässt. Der Kernel liefert die Bibliotheken selbst aus (libsodium.js und OpenPGP.js in
+`design/standard/javascript/lib/encryption`, kein CDN). In der Vorlage des Formulars:
+
+```
+{def $key = exp_encryption_browser_key()}
+{ezscript_require( array( 'lib/encryption/libsodium.js', 'lib/encryption/libsodium-wrappers.js', 'exp_encryption.js' ) )}
+<form method="post" action={'content/action'|ezurl} data-exp-encrypt-key="{$key.public_key|wash}" data-exp-encrypt-key-id="{$key.key|wash}">
+    <input type="text" name="ContentObjectAttribute_ezstring_data_text_{$attribute.id}"
+           data-exp-encrypt-context="ica:{$attribute.contentclassattribute_id}" />
+```
+
+Verwenden Sie `cca:<Klassenattribut-ID>` als Kontext in einem Bearbeitungsformular und `ica:<Klassenattribut-ID>` in
+einem Formular, das Informationen sammelt. Jeder Wert wird eine Sealed Box für das Schlüsselpaar der Site (bei der
+ersten Verwendung erzeugt); der Server nimmt ihn an, wenn er sich für diesen Kontext entschlüsseln lässt, und speichert
+ihn so, wie er kam. Mit `data-exp-encrypt-driver="openpgp"` und einem öffentlichen OpenPGP-Schlüssel (armored) erzeugt
+OpenPGP.js stattdessen eine OpenPGP-Nachricht.
+
 ## Verschlüsselte Mail
 
 Hat jeder Empfänger der Mail eines Formulars einen Schlüssel, geht die Mail verschlüsselt mit den Werten selbst

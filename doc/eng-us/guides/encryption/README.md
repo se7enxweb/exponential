@@ -67,6 +67,25 @@ information by users with `encryption/decrypt` on the form. The mail a form send
 encrypted value in clear: by default it has a notice with a link to read the submission after signing in
 (`encryption.ini [MailSettings] MissingKeyFallback=notice`; `plain` sends the values, `refuse` leaves them out).
 
+## Encryption in the browser
+
+A form can encrypt its fields before it is sent, so the plain value never leaves the visitor's browser. The kernel
+serves the libraries itself (libsodium.js and OpenPGP.js in `design/standard/javascript/lib/encryption`, no CDN). In the
+template of the form:
+
+```
+{def $key = exp_encryption_browser_key()}
+{ezscript_require( array( 'lib/encryption/libsodium.js', 'lib/encryption/libsodium-wrappers.js', 'exp_encryption.js' ) )}
+<form method="post" action={'content/action'|ezurl} data-exp-encrypt-key="{$key.public_key|wash}" data-exp-encrypt-key-id="{$key.key|wash}">
+    <input type="text" name="ContentObjectAttribute_ezstring_data_text_{$attribute.id}"
+           data-exp-encrypt-context="ica:{$attribute.contentclassattribute_id}" />
+```
+
+Use `cca:<class attribute id>` as the context in a content edit form and `ica:<class attribute id>` in a form that
+collects information. Each value becomes a sealed box to the site's key pair (made on first use); the server accepts
+it when it decrypts for that context and stores it as it came. With `data-exp-encrypt-driver="openpgp"` and an armored
+OpenPGP public key, OpenPGP.js makes an OpenPGP message instead.
+
 ## Encrypted mail
 
 When every receiver of a form's mail has a key, the mail is sent encrypted with the values themselves: PGP/MIME

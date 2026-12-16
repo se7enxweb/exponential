@@ -3675,7 +3675,8 @@
       "tests/tests/kernel/classes/encryption/expEncryptionSSHDriverTest.php",
       "tests/tests/kernel/classes/encryption/expEncryptionX509DriverTest.php",
       "tests/tests/kernel/classes/encryption/expEncryptionOperatorsTest.php",
-      "tests/tests/kernel/classes/encryption/expEncryptionMailerTest.php"
+      "tests/tests/kernel/classes/encryption/expEncryptionMailerTest.php",
+      "tests/tests/kernel/classes/encryption/expEncryptionBrowserTest.php"
     ],
     "kernel/classes/exppersistentstorehooks.php": [
       "tests/tests/kernel/classes/encryption/expEncryptionContentSqliteTest.php"
@@ -3737,6 +3738,12 @@
       "tests/tests/lib/ezutils/eZMailTest.php",
       "tests/tests/lib/ezutils/eZMailMultipartSmtpTest.php",
       "tests/tests/kernel/classes/mail/expMailTemplateBodyTest.php"
+    ],
+    "design/standard/javascript/exp_encryption.js": [
+      "tests/tests/kernel/classes/encryption/expEncryptionBrowserTest.php"
+    ],
+    "design/standard/javascript/lib/encryption/*": [
+      "tests/tests/kernel/classes/encryption/expEncryptionBrowserTest.php"
     ]
   },
   "generated": {
