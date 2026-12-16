@@ -79,6 +79,7 @@ class expEncryptionShop
                 $fields[] = self::FIELDS[$name];
         }
         return array( 'enabled' => isset( $values['Enabled'] ) && $values['Enabled'] === 'enabled',
+                      'mail' => isset( $values['MailMode'] ) && $values['MailMode'] === 'plain' ? 'plain' : 'notice',
                       'fields' => $fields,
                       'search' => isset( $values['SearchMode'] ) && $values['SearchMode'] === 'none' ? 'none' : 'blind',
                       'key' => isset( $values['KeyId'] ) ? trim( (string)$values['KeyId'] ) : '' );
@@ -290,6 +291,44 @@ class expEncryptionShop
         if ( $siteaccess === '' && isset( $GLOBALS['eZCurrentAccess']['name'] ) )
             $siteaccess = (string)$GLOBALS['eZCurrentAccess']['name'];
         return $siteaccess;
+    }
+
+    /**
+     * An order mail (confirmation, status) of a siteaccess that encrypts orders: encrypted (PGP/MIME or S/MIME) when
+     * the receiver has a key, else [EncryptionSettings] MailMode decides: notice (default: the order number and a link
+     * to read it after signing in, without the personal data), plain (as rendered).
+     *
+     * @param eZMail $mail the mail as rendered
+     * @param eZOrder $order
+     * @param string $text the rendered text
+     * @param string $type text/plain or text/html
+     * @return string encrypted, notice, plain
+     */
+    public static function protectMail( eZMail $mail, eZOrder $order, $text, $type = 'text/plain' )
+    {
+        $siteaccess = self::siteaccessOf( $order );
+        $settings = self::settings( $siteaccess );
+        if ( !$settings['enabled'] )
+            return 'plain';
+        if ( expEncryptionMailer::protectIfPossible( $mail, function () use ( $text ) { return $text; }, $type ) )
+            return 'encrypted';
+        if ( $settings['mail'] === 'plain' )
+            return 'plain';
+        $url = 'shop/orderview/' . (int)$order->attribute( 'id' );
+        try
+        {
+            eZURI::transformURI( $url, false, 'full' );
+        }
+        catch ( Throwable $e )
+        {
+        }
+        $notice = 'Your order %number was received. Its details are kept encrypted; read them after signing in: %url';
+        $params = array( '%number' => (string)$order->attribute( 'order_nr' ), '%url' => $url );
+        $notice = class_exists( 'ezpI18n' ) ? ezpI18n::tr( 'kernel/encryption', $notice, null, $params ) : strtr( $notice, $params );
+        $mail->setContentType( 'text/plain' );
+        $mail->setBody( $notice . "\n" );
+        expEncryptionAudit::record( 'mail.notice', array( 'context' => self::context( $siteaccess, 'mail' ), 'object' => (int)$order->attribute( 'id' ) ) );
+        return 'notice';
     }
 
     /** Forgets the settings read (start of a request, tests). */

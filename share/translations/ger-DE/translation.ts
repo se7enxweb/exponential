@@ -95395,6 +95395,10 @@ Sie müssen die Klasse des Knotens mit der Tauschfunktion ändern.</translation>
         <source>This value is encrypted. Sign in to read it: %url</source>
         <translation>Dieser Wert ist verschlüsselt. Melden Sie sich an, um ihn zu lesen: %url</translation>
     </message>
+    <message>
+        <source>Your order %number was received. Its details are kept encrypted; read them after signing in: %url</source>
+        <translation>Ihre Bestellung %number ist eingegangen. Ihre Einzelheiten werden verschlüsselt aufbewahrt; lesen Sie sie nach der Anmeldung: %url</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/encryption</name>
