@@ -3,12 +3,12 @@
     "info": {
         "title": "Exponential content API",
         "description": "The content REST API of an Exponential site, generated from its content classes. Version 1 of the API; the build metadata of info.version is the schema hash.",
-        "version": "1.0.0+006bf620072d",
+        "version": "1.0.0+4bfdb5789df4",
         "license": {
             "name": "GPL-2.0-or-later",
             "identifier": "GPL-2.0-or-later"
         },
-        "x-exponential-schema-hash": "006bf620072d"
+        "x-exponential-schema-hash": "4bfdb5789df4"
     },
     "security": [
         {},
@@ -75,7 +75,7 @@
         },
         {
             "name": "editorial",
-            "description": "Versions, drafts, differences, the schedule, the collaboration inbox and approvals."
+            "description": "Versions, drafts, differences, the schedule, the collaboration inbox and approvals; content, translations and locations changed as the GraphQL mutations change them."
         },
         {
             "name": "events",
@@ -6167,6 +6167,148 @@
                 "x-exponential-feature-set": "editorial"
             }
         },
+        "/editorial/capabilities": {
+            "get": {
+                "operationId": "editorialCapabilities",
+                "tags": [
+                    "editorial"
+                ],
+                "summary": "What a client needs to know before it edits: settings, upload limit, languages.",
+                "responses": {
+                    "200": {
+                        "description": "What a client needs to know before it edits: settings, upload limit, languages.",
+                        "headers": {
+                            "X-Exponential-Schema": {
+                                "$ref": "#/components/headers/X-Exponential-Schema"
+                            }
+                        },
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/EditorialCapabilities"
+                                }
+                            }
+                        }
+                    },
+                    "304": {
+                        "$ref": "#/components/responses/NotModified"
+                    },
+                    "400": {
+                        "$ref": "#/components/responses/BadRequest"
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthorized"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Forbidden"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/NotFound"
+                    },
+                    "429": {
+                        "$ref": "#/components/responses/TooManyRequests"
+                    }
+                },
+                "x-exponential-operation": "editorial.capabilities",
+                "x-graphql-field": "Query.editorialCapabilities",
+                "x-exponential-scope": "read",
+                "description": "Optional: part of the feature set editorial; a site that has not switched it on (rest.ini [ApiOperationSettings] EnabledSetList[]) answers 404.",
+                "x-exponential-feature-set": "editorial"
+            }
+        },
+        "/editorial/content": {
+            "post": {
+                "operationId": "editorialContentCreate",
+                "tags": [
+                    "editorial"
+                ],
+                "summary": "Creates content below a location (GraphQL createContent), a draft unless publish is true.",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "additionalProperties": false,
+                                "required": [
+                                    "parentNodeId",
+                                    "classIdentifier",
+                                    "fields"
+                                ],
+                                "properties": {
+                                    "parentNodeId": {
+                                        "type": "integer",
+                                        "minimum": 1
+                                    },
+                                    "classIdentifier": {
+                                        "type": "string",
+                                        "pattern": "^[a-z0-9_]{1,64}$"
+                                    },
+                                    "fields": {
+                                        "type": "array",
+                                        "maxItems": 200,
+                                        "items": {
+                                            "$ref": "#/components/schemas/EditorialField"
+                                        }
+                                    },
+                                    "language": {
+                                        "type": "string",
+                                        "pattern": "^[a-z]{3}-[A-Z]{2}$"
+                                    },
+                                    "remoteId": {
+                                        "type": "string",
+                                        "minLength": 1,
+                                        "maxLength": 100
+                                    },
+                                    "publish": {
+                                        "type": "boolean",
+                                        "default": false,
+                                        "description": "true: publish through content/publish."
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Creates content below a location (GraphQL createContent), a draft unless publish is true.",
+                        "headers": {
+                            "X-Exponential-Schema": {
+                                "$ref": "#/components/headers/X-Exponential-Schema"
+                            }
+                        },
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/EditorialContentResult"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "$ref": "#/components/responses/BadRequest"
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthorized"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Forbidden"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/NotFound"
+                    },
+                    "429": {
+                        "$ref": "#/components/responses/TooManyRequests"
+                    }
+                },
+                "x-exponential-operation": "editorial.content.create",
+                "x-graphql-field": "Mutation.editorialContentCreate",
+                "x-exponential-scope": "edit",
+                "description": "Optional: part of the feature set editorial; a site that has not switched it on (rest.ini [ApiOperationSettings] EnabledSetList[]) answers 404.",
+                "x-exponential-feature-set": "editorial"
+            }
+        },
         "/editorial/inbox": {
             "get": {
                 "operationId": "editorialInbox",
@@ -6276,6 +6418,343 @@
                 },
                 "x-exponential-operation": "editorial.inbox",
                 "x-graphql-field": "Query.editorialInbox",
+                "x-exponential-scope": "read",
+                "description": "Optional: part of the feature set editorial; a site that has not switched it on (rest.ini [ApiOperationSettings] EnabledSetList[]) answers 404.",
+                "x-exponential-feature-set": "editorial"
+            }
+        },
+        "/editorial/locations/{nodeId}": {
+            "delete": {
+                "operationId": "editorialLocationRemove",
+                "tags": [
+                    "editorial"
+                ],
+                "summary": "Removes a location, to the trash by default (GraphQL deleteContent).",
+                "requestBody": {
+                    "required": false,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "additionalProperties": false,
+                                "properties": {
+                                    "moveToTrash": {
+                                        "type": "boolean",
+                                        "default": true
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "nodeId",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "minimum": 1
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Removes a location, to the trash by default (GraphQL deleteContent).",
+                        "headers": {
+                            "X-Exponential-Schema": {
+                                "$ref": "#/components/headers/X-Exponential-Schema"
+                            }
+                        },
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/EditorialContentResult"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "$ref": "#/components/responses/BadRequest"
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthorized"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Forbidden"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/NotFound"
+                    },
+                    "429": {
+                        "$ref": "#/components/responses/TooManyRequests"
+                    }
+                },
+                "x-exponential-operation": "editorial.location.remove",
+                "x-graphql-field": "Mutation.editorialLocationRemove",
+                "x-exponential-scope": "edit",
+                "description": "Optional: part of the feature set editorial; a site that has not switched it on (rest.ini [ApiOperationSettings] EnabledSetList[]) answers 404.",
+                "x-exponential-feature-set": "editorial"
+            }
+        },
+        "/editorial/locations/{nodeId}/hide": {
+            "post": {
+                "operationId": "editorialLocationHide",
+                "tags": [
+                    "editorial"
+                ],
+                "summary": "Hides a location and what is below it (GraphQL hideContent).",
+                "parameters": [
+                    {
+                        "name": "nodeId",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "minimum": 1
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Hides a location and what is below it (GraphQL hideContent).",
+                        "headers": {
+                            "X-Exponential-Schema": {
+                                "$ref": "#/components/headers/X-Exponential-Schema"
+                            }
+                        },
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/EditorialContentResult"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "$ref": "#/components/responses/BadRequest"
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthorized"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Forbidden"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/NotFound"
+                    },
+                    "429": {
+                        "$ref": "#/components/responses/TooManyRequests"
+                    }
+                },
+                "x-exponential-operation": "editorial.location.hide",
+                "x-graphql-field": "Mutation.editorialLocationHide",
+                "x-exponential-scope": "edit",
+                "description": "Optional: part of the feature set editorial; a site that has not switched it on (rest.ini [ApiOperationSettings] EnabledSetList[]) answers 404.",
+                "x-exponential-feature-set": "editorial"
+            }
+        },
+        "/editorial/locations/{nodeId}/move": {
+            "post": {
+                "operationId": "editorialLocationMove",
+                "tags": [
+                    "editorial"
+                ],
+                "summary": "Moves a location below another (GraphQL moveContent).",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "additionalProperties": false,
+                                "required": [
+                                    "newParentNodeId"
+                                ],
+                                "properties": {
+                                    "newParentNodeId": {
+                                        "type": "integer",
+                                        "minimum": 1
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "nodeId",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "minimum": 1
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Moves a location below another (GraphQL moveContent).",
+                        "headers": {
+                            "X-Exponential-Schema": {
+                                "$ref": "#/components/headers/X-Exponential-Schema"
+                            }
+                        },
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/EditorialContentResult"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "$ref": "#/components/responses/BadRequest"
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthorized"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Forbidden"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/NotFound"
+                    },
+                    "429": {
+                        "$ref": "#/components/responses/TooManyRequests"
+                    }
+                },
+                "x-exponential-operation": "editorial.location.move",
+                "x-graphql-field": "Mutation.editorialLocationMove",
+                "x-exponential-scope": "edit",
+                "description": "Optional: part of the feature set editorial; a site that has not switched it on (rest.ini [ApiOperationSettings] EnabledSetList[]) answers 404.",
+                "x-exponential-feature-set": "editorial"
+            }
+        },
+        "/editorial/locations/{nodeId}/reveal": {
+            "post": {
+                "operationId": "editorialLocationReveal",
+                "tags": [
+                    "editorial"
+                ],
+                "summary": "Reveals a hidden location (GraphQL revealContent).",
+                "parameters": [
+                    {
+                        "name": "nodeId",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "minimum": 1
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Reveals a hidden location (GraphQL revealContent).",
+                        "headers": {
+                            "X-Exponential-Schema": {
+                                "$ref": "#/components/headers/X-Exponential-Schema"
+                            }
+                        },
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/EditorialContentResult"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "$ref": "#/components/responses/BadRequest"
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthorized"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Forbidden"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/NotFound"
+                    },
+                    "429": {
+                        "$ref": "#/components/responses/TooManyRequests"
+                    }
+                },
+                "x-exponential-operation": "editorial.location.reveal",
+                "x-graphql-field": "Mutation.editorialLocationReveal",
+                "x-exponential-scope": "edit",
+                "description": "Optional: part of the feature set editorial; a site that has not switched it on (rest.ini [ApiOperationSettings] EnabledSetList[]) answers 404.",
+                "x-exponential-feature-set": "editorial"
+            }
+        },
+        "/editorial/my-drafts": {
+            "get": {
+                "operationId": "editorialMyDrafts",
+                "tags": [
+                    "editorial"
+                ],
+                "summary": "The drafts of the requester, newest first (content/draft).",
+                "parameters": [
+                    {
+                        "name": "limit",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 100,
+                            "default": 20
+                        }
+                    },
+                    {
+                        "name": "offset",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "default": 0
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "The drafts of the requester, newest first (content/draft).",
+                        "headers": {
+                            "X-Exponential-Schema": {
+                                "$ref": "#/components/headers/X-Exponential-Schema"
+                            }
+                        },
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/EditorialMyDraftPage"
+                                }
+                            }
+                        }
+                    },
+                    "304": {
+                        "$ref": "#/components/responses/NotModified"
+                    },
+                    "400": {
+                        "$ref": "#/components/responses/BadRequest"
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthorized"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Forbidden"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/NotFound"
+                    },
+                    "429": {
+                        "$ref": "#/components/responses/TooManyRequests"
+                    }
+                },
+                "x-exponential-operation": "editorial.myDrafts",
+                "x-graphql-field": "Query.editorialMyDrafts",
                 "x-exponential-scope": "read",
                 "description": "Optional: part of the feature set editorial; a site that has not switched it on (rest.ini [ApiOperationSettings] EnabledSetList[]) answers 404.",
                 "x-exponential-feature-set": "editorial"
@@ -6510,6 +6989,83 @@
                 "x-exponential-feature-set": "editorial"
             }
         },
+        "/editorial/objects/{objectId}/locations": {
+            "post": {
+                "operationId": "editorialLocationAdd",
+                "tags": [
+                    "editorial"
+                ],
+                "summary": "Places content at one more location (GraphQL addLocation).",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "additionalProperties": false,
+                                "required": [
+                                    "parentNodeId"
+                                ],
+                                "properties": {
+                                    "parentNodeId": {
+                                        "type": "integer",
+                                        "minimum": 1
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "objectId",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "minimum": 1
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Places content at one more location (GraphQL addLocation).",
+                        "headers": {
+                            "X-Exponential-Schema": {
+                                "$ref": "#/components/headers/X-Exponential-Schema"
+                            }
+                        },
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/EditorialContentResult"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "$ref": "#/components/responses/BadRequest"
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthorized"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Forbidden"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/NotFound"
+                    },
+                    "429": {
+                        "$ref": "#/components/responses/TooManyRequests"
+                    }
+                },
+                "x-exponential-operation": "editorial.location.add",
+                "x-graphql-field": "Mutation.editorialLocationAdd",
+                "x-exponential-scope": "edit",
+                "description": "Optional: part of the feature set editorial; a site that has not switched it on (rest.ini [ApiOperationSettings] EnabledSetList[]) answers 404.",
+                "x-exponential-feature-set": "editorial"
+            }
+        },
         "/editorial/objects/{objectId}/schedule": {
             "get": {
                 "operationId": "editorialSchedule",
@@ -6566,6 +7122,171 @@
                 "x-exponential-operation": "editorial.schedule",
                 "x-graphql-field": "Query.editorialSchedule",
                 "x-exponential-scope": "read",
+                "description": "Optional: part of the feature set editorial; a site that has not switched it on (rest.ini [ApiOperationSettings] EnabledSetList[]) answers 404.",
+                "x-exponential-feature-set": "editorial"
+            }
+        },
+        "/editorial/objects/{objectId}/translations/{language}": {
+            "post": {
+                "operationId": "editorialTranslationAdd",
+                "tags": [
+                    "editorial"
+                ],
+                "summary": "Adds a translation copied from the main language, with these fields (GraphQL translateContent).",
+                "requestBody": {
+                    "required": false,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "additionalProperties": false,
+                                "properties": {
+                                    "fields": {
+                                        "type": "array",
+                                        "maxItems": 200,
+                                        "items": {
+                                            "$ref": "#/components/schemas/EditorialField"
+                                        }
+                                    },
+                                    "publish": {
+                                        "type": "boolean",
+                                        "default": true
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "objectId",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "minimum": 1
+                        }
+                    },
+                    {
+                        "name": "language",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "pattern": "^[a-z]{3}-[A-Z]{2}$"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Adds a translation copied from the main language, with these fields (GraphQL translateContent).",
+                        "headers": {
+                            "X-Exponential-Schema": {
+                                "$ref": "#/components/headers/X-Exponential-Schema"
+                            }
+                        },
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/EditorialContentResult"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "$ref": "#/components/responses/BadRequest"
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthorized"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Forbidden"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/NotFound"
+                    },
+                    "429": {
+                        "$ref": "#/components/responses/TooManyRequests"
+                    }
+                },
+                "x-exponential-operation": "editorial.translation.add",
+                "x-graphql-field": "Mutation.editorialTranslationAdd",
+                "x-exponential-scope": "edit",
+                "description": "Optional: part of the feature set editorial; a site that has not switched it on (rest.ini [ApiOperationSettings] EnabledSetList[]) answers 404.",
+                "x-exponential-feature-set": "editorial"
+            },
+            "delete": {
+                "operationId": "editorialTranslationRemove",
+                "tags": [
+                    "editorial"
+                ],
+                "summary": "Removes a translation (content/removetranslation); never the main or the last language.",
+                "parameters": [
+                    {
+                        "name": "objectId",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "minimum": 1
+                        }
+                    },
+                    {
+                        "name": "language",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "pattern": "^[a-z]{3}-[A-Z]{2}$"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Removes a translation (content/removetranslation); never the main or the last language.",
+                        "headers": {
+                            "X-Exponential-Schema": {
+                                "$ref": "#/components/headers/X-Exponential-Schema"
+                            }
+                        },
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/EditorialContentResult"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "$ref": "#/components/responses/BadRequest"
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthorized"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Forbidden"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/NotFound"
+                    },
+                    "409": {
+                        "description": "A problem: last_language, main_language.",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/OperationProblem",
+                                    "description": "code: last_language, main_language."
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "$ref": "#/components/responses/TooManyRequests"
+                    }
+                },
+                "x-exponential-operation": "editorial.translation.remove",
+                "x-graphql-field": "Mutation.editorialTranslationRemove",
+                "x-exponential-scope": "edit",
                 "description": "Optional: part of the feature set editorial; a site that has not switched it on (rest.ini [ApiOperationSettings] EnabledSetList[]) answers 404.",
                 "x-exponential-feature-set": "editorial"
             }
@@ -6918,6 +7639,94 @@
                 "x-exponential-operation": "editorial.drafts.form",
                 "x-graphql-field": "Query.editorialDraftsForm",
                 "x-exponential-scope": "read",
+                "description": "Optional: part of the feature set editorial; a site that has not switched it on (rest.ini [ApiOperationSettings] EnabledSetList[]) answers 404.",
+                "x-exponential-feature-set": "editorial"
+            }
+        },
+        "/editorial/objects/{objectId}/versions/{version}/preview-token": {
+            "post": {
+                "operationId": "editorialPreviewToken",
+                "tags": [
+                    "editorial"
+                ],
+                "summary": "A short-lived token to read a version with preview(token:) (GraphQL createPreviewToken).",
+                "requestBody": {
+                    "required": false,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "additionalProperties": false,
+                                "properties": {
+                                    "language": {
+                                        "type": "string",
+                                        "pattern": "^[a-z]{3}-[A-Z]{2}$"
+                                    },
+                                    "ttl": {
+                                        "type": "integer",
+                                        "minimum": 1,
+                                        "description": "Seconds (at most MaxPreviewTokenTtl)."
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "objectId",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "minimum": 1
+                        }
+                    },
+                    {
+                        "name": "version",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "minimum": 1
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "A short-lived token to read a version with preview(token:) (GraphQL createPreviewToken).",
+                        "headers": {
+                            "X-Exponential-Schema": {
+                                "$ref": "#/components/headers/X-Exponential-Schema"
+                            }
+                        },
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/EditorialPreviewToken"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "$ref": "#/components/responses/BadRequest"
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthorized"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Forbidden"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/NotFound"
+                    },
+                    "429": {
+                        "$ref": "#/components/responses/TooManyRequests"
+                    }
+                },
+                "x-exponential-operation": "editorial.previewToken",
+                "x-graphql-field": "Mutation.editorialPreviewToken",
+                "x-exponential-scope": "edit",
                 "description": "Optional: part of the feature set editorial; a site that has not switched it on (rest.ini [ApiOperationSettings] EnabledSetList[]) answers 404.",
                 "x-exponential-feature-set": "editorial"
             }
@@ -19673,6 +20482,85 @@
                     }
                 }
             },
+            "EditorialCapabilities": {
+                "type": "object",
+                "required": [
+                    "mutationsEnabled",
+                    "draftEditing",
+                    "editLocks",
+                    "maxUploadSize",
+                    "languages"
+                ],
+                "properties": {
+                    "mutationsEnabled": {
+                        "type": "boolean",
+                        "description": "graphql.ini MutationsEnabled."
+                    },
+                    "draftEditing": {
+                        "type": "boolean",
+                        "description": "graphql.ini DraftEditing."
+                    },
+                    "editLocks": {
+                        "type": "boolean",
+                        "description": "content.ini [EditLockSettings] Enabled."
+                    },
+                    "maxUploadSize": {
+                        "type": "integer",
+                        "description": "Bytes (graphql.ini MaxUploadSize)."
+                    },
+                    "languages": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        },
+                        "description": "SiteLanguageList, by priority."
+                    }
+                }
+            },
+            "EditorialContentResult": {
+                "type": "object",
+                "required": [
+                    "status",
+                    "contentId",
+                    "nodeId",
+                    "version"
+                ],
+                "description": "What a change did (the GraphQL ContentPayload without content).",
+                "properties": {
+                    "status": {
+                        "type": "string",
+                        "enum": [
+                            "PUBLISHED",
+                            "DRAFT",
+                            "PENDING",
+                            "CANCELLED",
+                            "DONE",
+                            "TRASHED",
+                            "DELETED"
+                        ],
+                        "description": "PENDING: a workflow holds it; CANCELLED: nothing changed."
+                    },
+                    "contentId": {
+                        "type": [
+                            "integer",
+                            "null"
+                        ]
+                    },
+                    "nodeId": {
+                        "type": [
+                            "integer",
+                            "null"
+                        ],
+                        "description": "The location changed or made."
+                    },
+                    "version": {
+                        "type": [
+                            "integer",
+                            "null"
+                        ]
+                    }
+                }
+            },
             "EditorialDiff": {
                 "type": "object",
                 "required": [
@@ -19790,6 +20678,38 @@
                     "modified": {
                         "type": "string",
                         "description": "ISO 8601: the last change of the draft."
+                    }
+                }
+            },
+            "EditorialField": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                    "identifier"
+                ],
+                "description": "A field to write (the GraphQL FieldInput without upload).",
+                "properties": {
+                    "identifier": {
+                        "type": "string",
+                        "minLength": 1,
+                        "description": "The attribute identifier."
+                    },
+                    "value": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "description": "The value in the string format of the datatype."
+                    },
+                    "format": {
+                        "type": "string",
+                        "enum": [
+                            "RAW",
+                            "TEXT",
+                            "HTML"
+                        ],
+                        "default": "RAW",
+                        "description": "Rich text only: TEXT or HTML."
                     }
                 }
             },
@@ -20289,6 +21209,128 @@
                     },
                     "mine": {
                         "type": "boolean"
+                    }
+                }
+            },
+            "EditorialMyDraft": {
+                "type": "object",
+                "required": [
+                    "objectId",
+                    "version",
+                    "status",
+                    "creatorId",
+                    "mine",
+                    "created",
+                    "modified",
+                    "initialLanguage",
+                    "languages",
+                    "language",
+                    "name",
+                    "classIdentifier"
+                ],
+                "properties": {
+                    "objectId": {
+                        "type": "integer"
+                    },
+                    "version": {
+                        "type": "integer"
+                    },
+                    "status": {
+                        "type": "string",
+                        "enum": [
+                            "draft",
+                            "published",
+                            "pending",
+                            "archived",
+                            "rejected",
+                            "internal_draft"
+                        ]
+                    },
+                    "creatorId": {
+                        "type": "integer"
+                    },
+                    "mine": {
+                        "type": "boolean"
+                    },
+                    "created": {
+                        "type": "string",
+                        "description": "ISO 8601."
+                    },
+                    "modified": {
+                        "type": "string",
+                        "description": "ISO 8601."
+                    },
+                    "initialLanguage": {
+                        "type": "string"
+                    },
+                    "languages": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        }
+                    },
+                    "language": {
+                        "type": "string"
+                    },
+                    "name": {
+                        "type": "string"
+                    },
+                    "classIdentifier": {
+                        "type": "string"
+                    }
+                }
+            },
+            "EditorialMyDraftPage": {
+                "type": "object",
+                "required": [
+                    "items",
+                    "total",
+                    "offset",
+                    "limit"
+                ],
+                "properties": {
+                    "items": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/EditorialMyDraft"
+                        }
+                    },
+                    "total": {
+                        "type": "integer"
+                    },
+                    "offset": {
+                        "type": "integer"
+                    },
+                    "limit": {
+                        "type": "integer"
+                    }
+                }
+            },
+            "EditorialPreviewToken": {
+                "type": "object",
+                "required": [
+                    "token",
+                    "expires",
+                    "contentId",
+                    "version",
+                    "language"
+                ],
+                "properties": {
+                    "token": {
+                        "type": "string"
+                    },
+                    "expires": {
+                        "type": "string",
+                        "description": "ISO 8601."
+                    },
+                    "contentId": {
+                        "type": "integer"
+                    },
+                    "version": {
+                        "type": "integer"
+                    },
+                    "language": {
+                        "type": "string"
                     }
                 }
             },
@@ -23854,7 +24896,9 @@
                             "invalid",
                             "invalid_language",
                             "invalid_placeholder",
+                            "last_language",
                             "main_group",
+                            "main_language",
                             "no_checkout",
                             "no_handler",
                             "no_messages",
@@ -27904,5 +28948,5 @@
         }
     },
     "x-exponential-api-version": 1,
-    "x-exponential-operations-hash": "bc49e93b1117"
+    "x-exponential-operations-hash": "0b765b91ea90"
 }
