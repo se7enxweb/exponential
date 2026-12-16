@@ -13666,7 +13666,7 @@ e9e96bfe1a547715698636f3b5ca4a07  doc/eng-us/install/migration/other-application
 0abfe339c3b8505840a67bc0ead04f08  doc/eng-us/install/migration/static-html.md
 77086c0914a9e5e8d960262ffd85eccc  doc/eng-us/install/migration/symfony-apps.md
 470354c857d794827531e5cf374d7859  doc/eng-us/install/migration/wordpress.md
-99f57e9ba7810c0271f4cb70b8c26b69  doc/eng-us/languages.md
+7d5198d5c5620287c53ea93940618552  doc/eng-us/languages.md
 a01cfab17abd8fe9afb536c336665f82  doc/eng-us/reference/template-check-rules.md
 7fd547b3e5bba61137f6fd583ac6b6c1  doc/eng-us/reference/template-check-schema.json
 5ca19bde368970c0a22a6a314de2c9af  doc/eng-us/release-overview
@@ -13955,7 +13955,7 @@ fa9c3a0063330326492d2e26107df05b  doc/eng-us/standards/security.md
 965ab8e3c5a29dc3c29e89f7f5a9c31c  doc/eng-us/standards/source-control-and-releases.md
 3c450149b7d5540ce380bf9bd94ea6d2  doc/eng-us/standards/testing-and-ci.md
 da415c78bc129f763956051975d39df0  doc/eng-us/standards/web-platform.md
-9ccef452ae9f926757b743fcbcb15f13  doc/eng-us/translation-waves.md
+5f43f6df893730c3a39a66cdda69b15b  doc/eng-us/translation-waves.md
 1bfe80927d309dbfdef43522262579d6  doc/ger-de/.dirnames.json
 3c976b142fa219cb538ea2bf1760ba53  doc/ger-de/.examples/descriptions/01-command-accesscheck.json
 0e81113b726d51b19af7e2cfe986c37e  doc/ger-de/.examples/descriptions/02-command-explogs-file.json
@@ -23948,7 +23948,7 @@ c26c10f120d2b58bf79e3ceefedb7568  doc/ger-de/spezifikationen/6.0/velocity-http2-
 abde9c42a1d4341895fe65062fdf54ff  doc/ger-de/spezifikationen/trunk/webdav/design.txt
 98f1a02b1408223d32f67fdbc303ab53  doc/ger-de/spezifikationen/trunk/webdav/readme.txt
 51bc2087567b61328ee13ab371704a59  doc/ger-de/spezifikationen/trunk/webdav/testing.txt
-f59f6438ad57f0cbb133d868f61c558b  doc/ger-de/sprachen.md
+4c304a7e58edffbe42eb9934ec4159ad  doc/ger-de/sprachen.md
 646670ae34963ff3e0c2c29b89df73d0  doc/ger-de/standards/README.md
 aa6410529e6e248086ac638655440bc5  doc/ger-de/standards/apis-und-protokolle.md
 0b0f0ca714c2ab620eab9538302ed3dc  doc/ger-de/standards/architektur/kernel-architektur.md
@@ -24153,7 +24153,7 @@ c14434c498b33fd33143ddec39a92283  doc/ger-de/standards/sicherheit.md
 99d5dbfb2ca3f9100b186de9633679dd  doc/ger-de/standards/tests-und-ci.md
 f1b4a7cf645fcdcd0e1f0c602ecdd3b5  doc/ger-de/standards/versionsverwaltung-und-releases.md
 9e515575ffc50620e08b29cbb7a63894  doc/ger-de/standards/webplattform.md
-b2356307512282716cbe8625ddfaeb10  doc/ger-de/uebersetzungswellen.md
+d37793cebd87d70b68c35bd2135acced  doc/ger-de/uebersetzungswellen.md
 76f008d3210ea04134eb2cdd97114e19  doc/ger-de/wettbewerb/README.md
 8d3cd5e943f1c380226f1da2ccc1808f  doc/ger-de/wettbewerb/andere-sprachen.md
 2305f3b9ca92652ba7583ceae2a4ec7d  doc/ger-de/wettbewerb/php-cms-und-frameworks.md
@@ -29101,7 +29101,7 @@ ba6e66cae9f5129ae41b55cec743f423  settings/logfile.ini
 473463c7f61e8acbcf8e30e022d70c59  settings/logviewer.ini
 f38064dccc9974bbc272bd49a25b4a96  settings/mailpreferences.ini
 c1f0320332dab25bd13faf6ea46c6a74  settings/membermanagement.ini
-65036775ecc209b821221520c45743f2  settings/menu.ini
+a9563a0549ee07e9792a08c22f7e5119  settings/menu.ini
 d10f5d6ed391b8a5e1285bc639953fdc  settings/migration.ini
 1ea7a5a7f850ed6ab09c189e4c9eaa40  settings/mime.ini
 5ef9c939c89c06359cc4886eb6a9e119  settings/module.ini
@@ -30211,7 +30211,7 @@ b5be6105b54feb08b90d811fd653f70d  share/translations/ful-SN/translation.ts
 ccf8758ef6ea0b6f639323dd1573c204  share/translations/ger-DE/GUIDE.md
 109960e8e1491b81891da3dcce66c170  share/translations/ger-DE/phrasebook.qph
 f5931abbf601f1654073a3de6f2bbc0d  share/translations/ger-DE/readme.txt
-dfd400b5649204aa6564e28b6c44f8e8  share/translations/ger-DE/translation.ts
+3b742a89d477516f6877884e04406c49  share/translations/ger-DE/translation.ts
 1663811be417a845709468b796268b8e  share/translations/gla-GB/GUIDE.md
 6c290c1ff71c5c7a3eb1814094d4825d  share/translations/gla-GB/translation.ts
 c9c96be6fea59b4e6e70919f636e2de8  share/translations/gle-IE/GUIDE.md
@@ -32713,7 +32713,7 @@ e7a16ed76a9a07e94c84d901f9ed710c  tests/tests/lib/ezutils/server/vh/view/winvist
 ecba496b84cc725e8644f5e6be11d0d2  tests/tests/lib/ezversion/ExponentialSDKPackageServerPathTest.php
 63f99e424ca44eb992757f04298ae506  tests/tests/lib/smarty/expSmartyDebugBarTest.php
 7dab1c65abc966371f5fc77fcd16581e  tests/tests/lib/smarty/expSmartyOperatorParityTest.php
-caa02610dd77ced6f1081c7f9298c181  tests/tests/lib/smarty/expSmartyParameterOperatorTest.php
+db27c87be6b63de41bcc9fb049b27347  tests/tests/lib/smarty/expSmartyParameterOperatorTest.php
 2ed39971c7a5905e86f9dbc7a69f63bd  tests/tests/lib/smarty/expSmartyReverseConverterTest.php
 ed30e24484598d33e4c35e13eecda1a0  tests/tests/lib/smarty/expSmartySecurityTest.php
 7bbe1cd69fd587c2ca18ba8b49dc9872  tests/tests/lib/smarty/expSmartyTemplateRenderTest.php
@@ -33583,12 +33583,12 @@ e3d1c78773e6578702c6ef6de32e8a57  kernel/encryption/module.php
 3c942c865be75f27a5b621fea2a0dc12  tests/tests/kernel/classes/encryption/expEncryptionContentSqliteTest.php
 98b63b0191684de7a201d324d3348c0b  tests/tests/kernel/classes/encryption/expEncryptionCoreTest.php
 39f6e60670f71fa5535f06c581662d54  tests/tests/kernel/classes/encryption/expEncryptionTablesTest.php
-93d89a01c07e63b4b32de598b6d72641  kernel/classes/encryption/drivers/expencryptionopenpgpdriver.php
+2fbb99a60580da0b54c9c7caa66f76b8  kernel/classes/encryption/drivers/expencryptionopenpgpdriver.php
 33dfb321be5f8a530adadb8045887ab4  kernel/classes/encryption/expencryptionprocess.php
 c8829a967888ccb73a586f2aba9b1350  tests/tests/kernel/classes/encryption/expEncryptionOpenPGPDriverTest.php
-45af3e3bf931530ead4e7c8bb5abf7ca  kernel/classes/encryption/drivers/expencryptionsshdriver.php
+4c0cde9022629f4ab1e1de186f2f8756  kernel/classes/encryption/drivers/expencryptionsshdriver.php
 552bfc1037c13cfbc631050649dfc893  tests/tests/kernel/classes/encryption/expEncryptionSSHDriverTest.php
-333d072b45ca3dd4eeec57caee1f3bc2  kernel/classes/encryption/drivers/expencryptionx509driver.php
+e2f1d953cb4e2ad0b52fa9bbfed01a67  kernel/classes/encryption/drivers/expencryptionx509driver.php
 66fbca0014ee9378574b04704a23fafc  tests/tests/kernel/classes/encryption/expEncryptionX509DriverTest.php
 9307a31ffde22de7bae7442ddd20fee0  kernel/common/expencryptionoperators.php
 bcd715344ade046e1291eea5a2d44c98  tests/tests/kernel/classes/encryption/expEncryptionOperatorsTest.php
@@ -33601,7 +33601,7 @@ c0fbe157a6f5293f4b43b44d5935b0c7  kernel/encryption/audit.php
 1065b48957d20fcf89d090e166b8dc35  kernel/private/classes/views/encryption/audit.php
 d7e72337300bdcf8fa1b7c5ac4bb02ac  kernel/private/classes/views/encryption/setup.php
 29523fe9c113aec438312f472dbe87ed  kernel/classes/encryption/expencryptionreencryptqueuehandler.php
-5599a07cd82910f7e556d68168678095  kernel/classes/encryption/expencryptionmailer.php
+a4b0ef434dce9224ce78df815b50aae4  kernel/classes/encryption/expencryptionmailer.php
 383b790417203a9b8318f7d5987c3f3f  tests/tests/kernel/classes/encryption/expEncryptionMailerTest.php
 80375428c9c5bc0690d74e22c75a3689  design/admin/templates/encryption/userkeys.tpl
 80375428c9c5bc0690d74e22c75a3689  design/admin4/templates/encryption/userkeys.tpl
