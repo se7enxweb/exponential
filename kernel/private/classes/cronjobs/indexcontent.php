@@ -78,7 +78,7 @@ class Indexcontent extends \Exponential\Runnable\CronjobPart
                     // #16915: a single run (--time-budget) stops between objects; the queue keeps what is left
                     if ( \eZRunCronjobs::budgetExhausted( 5 ) )
                     {
-                        $cli->output( 'Time budget used: the rest of the queue is indexed by the next run.' );
+                        \eZCLI::instance()->output( 'Time budget used: the rest of the queue is indexed by the next run.' );
                         \eZRunCronjobs::reportWorkRemains();
                         break 2;
                     }
