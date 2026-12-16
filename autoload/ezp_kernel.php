@@ -1384,6 +1384,7 @@ return array(
       'expContentApiContext'                                         => 'kernel/classes/contentapi/expcontentapicontext.php',
       'expContentApiFieldMapper'                                     => 'kernel/classes/contentapi/expcontentapifieldmapper.php',
       'expContentApiOpenApi'                                         => 'kernel/classes/contentapi/expcontentapiopenapi.php',
+      'expContentApiRetiredFields'                                   => 'kernel/classes/contentapi/expcontentapiretiredfields.php',
       'expContentApiRestController'                                  => 'kernel/classes/contentapi/rest/expcontentapirestcontroller.php',
       'expContentApiRestProvider'                                    => 'kernel/classes/contentapi/rest/expcontentapirestprovider.php',
       'expContentApiRestResponse'                                    => 'kernel/classes/contentapi/rest/expcontentapirestresponse.php',

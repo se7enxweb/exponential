@@ -169,6 +169,13 @@ Anfragende lesen kann. Die Konsole (`exp:api:openapi:export`) exportiert die ges
   Das Feld ist dann im OpenAPI-Dokument `deprecated: true` und in der SDL `@deprecated(reason: "Use title.")`;
   generierter TypeScript-Code kennzeichnet es in seinem Doc-Kommentar. Entfernen Sie das Attribut in einem späteren
   Release.
+- **Ein entferntes Feld bleibt eine Version lang.** Entfernt ein Administrator ein Attribut aus einer Klasse des
+  Vertrags, warnt die Klassenbearbeitung, bevor OK gedrückt wird ("Das Entfernen von Feldern ändert den API-Vertrag").
+  Nach dem Speichern ist das Feld in beiden Formaten noch vorhanden, mit seinem Typ und als veraltet markiert ("Removed
+  from the class in 6.0.15; reads null and leaves the contract with the next release."); es liefert `null` oder den
+  leeren Wert eines Typs ohne null (eine leere Liste, `false`, `""`). Mit dem nächsten Release der Installation verlässt
+  es den Vertrag, und die Vertragsprüfung akzeptiert das, weil das Feld in der Baseline als veraltet markiert war. Der
+  Eintrag ist eine Zeile von `ezsite_data` (`exp_api_retired_fields`).
 - **Prüfen, bevor eine Klassenänderung live geht**, gegen das zuletzt exportierte Dokument:
 
   ```bash

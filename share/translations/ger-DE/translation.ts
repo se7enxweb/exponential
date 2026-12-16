@@ -404,6 +404,14 @@
 <context>
     <name>design/admin/class/edit</name>
     <message>
+        <source>Removing fields changes the API contract.</source>
+        <translation>Das Entfernen von Feldern ändert den API-Vertrag.</translation>
+    </message>
+    <message>
+        <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
+        <translation>Wenn Sie OK drücken, verlassen diese Felder die Klasse. Clients der Content-API und von GraphQL behalten sie bis zum nächsten Release als veraltete Felder, die null liefern; danach sind sie entfernt:</translation>
+    </message>
+    <message>
         <source>The class definition could not be stored.</source>
         <translation>Die Klassendefinition konnte nicht gespeichert werden.</translation>
     </message>
@@ -47720,6 +47728,14 @@ Konto zu aktivieren.</translation>
 </context>
 <context>
     <name>design/standard/class/edit</name>
+    <message>
+        <source>Removing fields changes the API contract.</source>
+        <translation>Das Entfernen von Feldern ändert den API-Vertrag.</translation>
+    </message>
+    <message>
+        <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
+        <translation>Wenn Sie OK drücken, verlassen diese Felder die Klasse. Clients der Content-API und von GraphQL behalten sie bis zum nächsten Release als veraltete Felder, die null liefern; danach sind sie entfernt:</translation>
+    </message>
     <message>
         <source>Input did not validate</source>
         <translation>Die Eingabe ist ungültig</translation>

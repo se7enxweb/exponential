@@ -161,6 +161,13 @@ console (`exp:api:openapi:export`) exports the whole API.
 
   The field is then `deprecated: true` in the OpenAPI document and `@deprecated(reason: "Use title.")` in the SDL;
   generated TypeScript marks it in its doc comment. Remove the attribute in a later release.
+- **A removed field stays for one version.** When an administrator removes an attribute from a class of the contract,
+  the class edit warns before OK is pressed ("Removing fields changes the API contract"). After the store the field is
+  still in both formats, with its type, marked deprecated ("Removed from the class in 6.0.15; reads null and leaves
+  the contract with the next release."); it reads `null`, or the empty value of a type without null (an empty list,
+  `false`, `""`). With the installation's next release it leaves the contract, and the contract check accepts that,
+  because the field was deprecated in the baseline. The record is one row of `ezsite_data`
+  (`exp_api_retired_fields`).
 - **Check before a class change goes live**, against the last exported document:
 
   ```bash
