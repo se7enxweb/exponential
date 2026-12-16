@@ -668,6 +668,14 @@
         <source>OK stores the class and updates its objects; Apply stores it and keeps the form open; Cancel throws away the changes and goes back to the page you came from.</source>
         <translation>«OK» нь ангийг хадгалж, түүний объектуудыг шинэчилнэ. «Хэрэгжүүлэх» нь хадгалаад маягтыг нээлттэй үлдээнэ. «Цуцлах» нь өөрчлөлтийг хаяад өмнөх хуудас руу буцаана.</translation>
     </message>
+    <message>
+        <source>Removing fields changes the API contract.</source>
+        <translation>Талбар хасах нь API гэрээг өөрчилнө.</translation>
+    </message>
+    <message>
+        <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
+        <translation>Та OK дарахад эдгээр талбар ангиас гарна. Агуулгын API болон GraphQL-ийн клиентүүд тэдгээрийг дараагийн хувилбар хүртэл null уншдаг хуучирсан талбар болгон хадгалж, дараа нь тэд алга болно:</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>

@@ -666,6 +666,14 @@
         <source>OK stores the class and updates its objects; Apply stores it and keeps the form open; Cancel throws away the changes and goes back to the page you came from.</source>
         <translation>「OK」はクラスを保存し、そのオブジェクトを更新します。「適用」はクラスを保存し、フォームを開いたままにします。「キャンセル」は変更を破棄し、元のページに戻ります。</translation>
     </message>
+    <message>
+        <source>Removing fields changes the API contract.</source>
+        <translation>フィールドを削除すると API コントラクトが変わります。</translation>
+    </message>
+    <message>
+        <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
+        <translation>OK を押すと、これらのフィールドはクラスから外れます。コンテンツ API と GraphQL のクライアントでは、次のリリースまで null を返す非推奨フィールドとして残り、その後削除されます：</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>

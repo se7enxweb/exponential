@@ -666,6 +666,14 @@
         <source>OK stores the class and updates its objects; Apply stores it and keeps the form open; Cancel throws away the changes and goes back to the page you came from.</source>
         <translation>„V redu“ shrani razred in posodobi njegove objekte; „Uporabi“ ga shrani in pusti obrazec odprt; „Prekliči“ zavrže spremembe in se vrne na stran, s katere ste prišli.</translation>
     </message>
+    <message>
+        <source>Removing fields changes the API contract.</source>
+        <translation>Odstranjevanje polj spremeni pogodbo API.</translation>
+    </message>
+    <message>
+        <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
+        <translation>Ko pritisnete V redu, ta polja zapustijo razred. Odjemalci vsebinskega API in GraphQL jih do naslednje izdaje obdržijo kot zastarela polja, ki vračajo null, nato izginejo:</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>

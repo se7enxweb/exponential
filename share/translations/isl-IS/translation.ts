@@ -666,6 +666,14 @@
         <source>OK stores the class and updates its objects; Apply stores it and keeps the form open; Cancel throws away the changes and goes back to the page you came from.</source>
         <translation>„Í lagi“ vistar klasann og uppfærir hluti hans; „Nota“ vistar hann og heldur eyðublaðinu opnu; „Hætta við“ hendir breytingunum og fer aftur á síðuna sem þú komst frá.</translation>
     </message>
+    <message>
+        <source>Removing fields changes the API contract.</source>
+        <translation>Að fjarlægja svið breytir API-samningnum.</translation>
+    </message>
+    <message>
+        <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
+        <translation>Þegar þú ýtir á Í lagi fara þessi svið úr klasanum. Biðlarar efnis-API og GraphQL halda þeim sem úreltum sviðum sem skila null fram að næstu útgáfu, síðan hverfa þau:</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>

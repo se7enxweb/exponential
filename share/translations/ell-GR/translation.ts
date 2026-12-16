@@ -666,6 +666,14 @@
         <source>OK stores the class and updates its objects; Apply stores it and keeps the form open; Cancel throws away the changes and goes back to the page you came from.</source>
         <translation>Το «OK» αποθηκεύει την κλάση και ενημερώνει τα αντικείμενά της· η «Εφαρμογή» την αποθηκεύει και κρατά τη φόρμα ανοιχτή· το «Άκυρο» απορρίπτει τις αλλαγές και επιστρέφει στη σελίδα από την οποία ήρθατε.</translation>
     </message>
+    <message>
+        <source>Removing fields changes the API contract.</source>
+        <translation>Η αφαίρεση πεδίων αλλάζει το συμβόλαιο του API.</translation>
+    </message>
+    <message>
+        <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
+        <translation>Όταν πατήσετε OK, αυτά τα πεδία αφαιρούνται από την κλάση. Οι πελάτες του API περιεχομένου και του GraphQL τα διατηρούν ως καταργημένα πεδία που επιστρέφουν null έως την επόμενη έκδοση και μετά εξαφανίζονται:</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>

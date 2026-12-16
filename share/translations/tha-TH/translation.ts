@@ -668,6 +668,14 @@
         <source>OK stores the class and updates its objects; Apply stores it and keeps the form open; Cancel throws away the changes and goes back to the page you came from.</source>
         <translation>"ตกลง" จะบันทึกคลาสและอัปเดตออบเจ็กต์ของคลาส "ใช้" จะบันทึกและเปิดฟอร์มไว้ "ยกเลิก" จะทิ้งการเปลี่ยนแปลงและกลับไปยังหน้าที่คุณมา.</translation>
     </message>
+    <message>
+        <source>Removing fields changes the API contract.</source>
+        <translation>การลบฟิลด์จะเปลี่ยนสัญญา API.</translation>
+    </message>
+    <message>
+        <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
+        <translation>เมื่อคุณกด ตกลง ฟิลด์เหล่านี้จะออกจากคลาส. ไคลเอนต์ของ API เนื้อหาและ GraphQL จะเก็บฟิลด์เหล่านี้ไว้เป็นฟิลด์ที่เลิกใช้แล้วซึ่งอ่านค่าเป็น null จนถึงรุ่นถัดไป จากนั้นจะถูกลบออก:</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>

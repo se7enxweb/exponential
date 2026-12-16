@@ -682,6 +682,14 @@
         <source>Edit &lt;%class_name&gt; (%object_count)</source>
         <translation type="obsolete">Editar &lt;%class_name&gt; (%object_count)</translation>
     </message>
+    <message>
+        <source>Removing fields changes the API contract.</source>
+        <translation>Quitar campos cambia el contrato de la API.</translation>
+    </message>
+    <message>
+        <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
+        <translation>Cuando pulses De acuerdo, estos campos saldrán de la clase. Los clientes de la API de contenido y de GraphQL los conservan como campos obsoletos que devuelven null hasta la próxima versión; después desaparecen:</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>

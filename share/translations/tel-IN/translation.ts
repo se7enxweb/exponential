@@ -666,6 +666,14 @@
         <source>OK stores the class and updates its objects; Apply stores it and keeps the form open; Cancel throws away the changes and goes back to the page you came from.</source>
         <translation>సరే క్లాస్‌ను నిల్వ చేసి దాని ఆబ్జెక్ట్‌లను నవీకరిస్తుంది; వర్తింపజేయండి దానిని నిల్వ చేసి ఫారం తెరిచి ఉంచుతుంది; రద్దు చేయండి మార్పులను వదిలివేసి మీరు వచ్చిన పేజీకి తిరిగి వెళ్తుంది.</translation>
     </message>
+    <message>
+        <source>Removing fields changes the API contract.</source>
+        <translation>ఫీల్డ్‌లను తొలగించడం API ఒప్పందాన్ని మారుస్తుంది.</translation>
+    </message>
+    <message>
+        <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
+        <translation>మీరు సరే నొక్కినప్పుడు, ఈ ఫీల్డ్‌లు క్లాస్ నుండి తొలగిపోతాయి. కంటెంట్ API మరియు GraphQL క్లయింట్‌లు వీటిని తదుపరి విడుదల వరకు null చదివే నిరుపయోగ ఫీల్డ్‌లుగా ఉంచుతాయి, ఆ తర్వాత అవి తొలగిపోతాయి:</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>

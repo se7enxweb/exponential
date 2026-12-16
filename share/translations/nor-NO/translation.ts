@@ -682,6 +682,14 @@
         <source>The draft of the class definition was successfully stored.</source>
         <translation>Utkastet til klassedefinisjonen ble lagret.</translation>
     </message>
+    <message>
+        <source>Removing fields changes the API contract.</source>
+        <translation>Når felter fjernes, endres API-kontrakten.</translation>
+    </message>
+    <message>
+        <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
+        <translation>Når du trykker OK, forlater disse feltene klassen. Klienter av innholds-API-et og GraphQL beholder dem som utfasede felter som leser null frem til neste utgivelse, deretter forsvinner de:</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>

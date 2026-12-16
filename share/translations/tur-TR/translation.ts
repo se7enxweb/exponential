@@ -666,6 +666,14 @@
         <source>OK stores the class and updates its objects; Apply stores it and keeps the form open; Cancel throws away the changes and goes back to the page you came from.</source>
         <translation>Tamam sınıfı kaydeder ve nesnelerini günceller; Uygula sınıfı kaydeder ve formu açık tutar; İptal değişiklikleri atar ve geldiğiniz sayfaya geri döner.</translation>
     </message>
+    <message>
+        <source>Removing fields changes the API contract.</source>
+        <translation>Alanları kaldırmak API sözleşmesini değiştirir.</translation>
+    </message>
+    <message>
+        <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
+        <translation>Tamam düğmesine bastığınızda bu alanlar sınıftan çıkar. İçerik API&apos;si ve GraphQL istemcileri bunları bir sonraki sürüme kadar null döndüren kullanımdan kalkmış alanlar olarak tutar, ardından kaldırılırlar:</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>

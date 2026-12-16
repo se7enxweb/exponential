@@ -632,6 +632,14 @@
         <source>OK stores the class and updates its objects; Apply stores it and keeps the form open; Cancel throws away the changes and goes back to the page you came from.</source>
         <translation>OK zapisuje klasę i aktualizuje jej obiekty; „Zastosować” zapisuje ją i pozostawia formularz otwarty; „Anulować” odrzuca zmiany i wraca do poprzedniej strony.</translation>
     </message>
+    <message>
+        <source>Removing fields changes the API contract.</source>
+        <translation>Usunięcie pól zmienia kontrakt API.</translation>
+    </message>
+    <message>
+        <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
+        <translation>Po naciśnięciu OK te pola opuszczą klasę. Klienci API treści i GraphQL zachowają je jako przestarzałe pola zwracające null do następnego wydania, potem znikną:</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>

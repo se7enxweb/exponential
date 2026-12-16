@@ -668,6 +668,14 @@
         <source>OK stores the class and updates its objects; Apply stores it and keeps the form open; Cancel throws away the changes and goes back to the page you came from.</source>
         <translation>"យល់ព្រម" រក្សាទុកថ្នាក់ ហើយធ្វើបច្ចុប្បន្នភាពវត្ថុរបស់វា។ "អនុវត្ត" រក្សាទុក ហើយទុកទម្រង់ឱ្យបើកដដែល។ "បោះបង់" បោះចោលការផ្លាស់ប្តូរ ហើយត្រឡប់ទៅទំព័រដែលអ្នកមកពី។</translation>
     </message>
+    <message>
+        <source>Removing fields changes the API contract.</source>
+        <translation>ការលុបវាលផ្លាស់ប្ដូរកិច្ចសន្យា API។</translation>
+    </message>
+    <message>
+        <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
+        <translation>នៅពេលអ្នកចុច យល់ព្រម វាលទាំងនេះនឹងចាកចេញពីថ្នាក់។ ម៉ាស៊ីនភ្ញៀវនៃ API មាតិកា និង GraphQL រក្សាវាទុកជាវាលលែងប្រើ ដែលអាន null រហូតដល់ការចេញផ្សាយបន្ទាប់ បន្ទាប់មកវានឹងបាត់៖</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>

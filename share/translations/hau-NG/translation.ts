@@ -666,6 +666,14 @@
         <source>OK stores the class and updates its objects; Apply stores it and keeps the form open; Cancel throws away the changes and goes back to the page you came from.</source>
         <translation>To yana ajiye rukunin kuma yana sabunta abubuwansa; Aiwatar yana ajiye shi amma fom ɗin yana nan a buɗe; Soke yana yar da canje-canjen kuma yana komawa shafin da aka fito.</translation>
     </message>
+    <message>
+        <source>Removing fields changes the API contract.</source>
+        <translation>Cire filaye yana canza yarjejeniyar API.</translation>
+    </message>
+    <message>
+        <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
+        <translation>Idan ka danna To, waɗannan filaye za su bar rukunin. Masu amfani da API na abun ciki da GraphQL za su riƙe su a matsayin tsofaffin filaye masu karanta null har zuwa fitowa ta gaba, sannan za su ɓace:</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>

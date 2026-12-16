@@ -69,6 +69,13 @@
 </div>
 {/if}
 
+{if $contract_removals|count}
+<div class="a4-notice is-warn" role="status">
+    <p><strong>{'Removing fields changes the API contract.'|i18n( 'design/admin/class/edit' )}</strong> {'When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:'|i18n( 'design/admin/class/edit' )}</p>
+    <ul>{foreach $contract_removals as $removed_identifier}<li>{$removed_identifier|wash}</li>{/foreach}</ul>
+</div>
+{/if}
+
 <div class="a4-toolbar">
     {def $locale = fetch( 'content', 'locale', hash( 'locale_code', $language_code ) )}
     <p class="a4-meta">{'Last modified'|i18n( 'design/admin/class/edit' )}: {$class.modified|l10n( shortdatetime )}{if $class.modifier.contentobject}, {$class.modifier.contentobject.name|wash}{/if}

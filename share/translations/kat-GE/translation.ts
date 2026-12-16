@@ -668,6 +668,14 @@
         <source>OK stores the class and updates its objects; Apply stores it and keeps the form open; Cancel throws away the changes and goes back to the page you came from.</source>
         <translation>„კარგი“ ინახავს კლასს და ანახლებს მის ობიექტებს; „გამოყენება“ ინახავს მას და ფორმას ღიად ტოვებს; „გაუქმება“ ცვლილებებს უარყოფს და იმ გვერდზე გაბრუნებთ, საიდანაც მოხვედით.</translation>
     </message>
+    <message>
+        <source>Removing fields changes the API contract.</source>
+        <translation>ველების წაშლა ცვლის API-ს კონტრაქტს.</translation>
+    </message>
+    <message>
+        <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
+        <translation>როცა კარგი-ს დააჭერთ, ეს ველები კლასს ტოვებს. შიგთავსის API-სა და GraphQL-ის კლიენტები მათ შეინარჩუნებენ მოძველებულ ველებად, რომლებიც შემდეგ გამოშვებამდე null-ს აბრუნებს, შემდეგ კი ქრება:</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>

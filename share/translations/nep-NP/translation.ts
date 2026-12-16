@@ -668,6 +668,14 @@
         <source>OK stores the class and updates its objects; Apply stores it and keeps the form open; Cancel throws away the changes and goes back to the page you came from.</source>
         <translation>"ठीक छ" ले वर्ग सुरक्षित गर्छ र यसका वस्तुहरू अद्यावधिक गर्छ; "लागू गर्नुहोस्" ले यसलाई सुरक्षित गरी फारम खुला राख्छ; "रद्द गर्नुहोस्" ले परिवर्तनहरू त्याग्छ र तपाईं आउनुभएको पृष्ठमा फर्काउँछ।</translation>
     </message>
+    <message>
+        <source>Removing fields changes the API contract.</source>
+        <translation>फिल्डहरू हटाउँदा API सम्झौता परिवर्तन हुन्छ।</translation>
+    </message>
+    <message>
+        <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
+        <translation>तपाईंले ठीक छ थिच्नुभएपछि यी फिल्डहरू वर्गबाट हट्छन्। सामग्री API र GraphQL का क्लाइन्टहरूले तिनलाई अर्को रिलिजसम्म null पढ्ने अप्रचलित फिल्डका रूपमा राख्छन्, त्यसपछि ती हराउँछन्:</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>

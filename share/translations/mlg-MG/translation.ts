@@ -668,6 +668,14 @@
         <source>OK stores the class and updates its objects; Apply stores it and keeps the form open; Cancel throws away the changes and goes back to the page you came from.</source>
         <translation>Ny OK dia mitahiry ny kilasy ary manavao ny zavatra ao aminy; ny Ampiharo dia mitahiry azy ary mavelona misokatra ny taratasy; ny Foano dia mandroaka ny fanovana ary miverina any amin'ny pejy nipoiranao.</translation>
     </message>
+    <message>
+        <source>Removing fields changes the API contract.</source>
+        <translation>Ny fanesorana saha dia manova ny fifanarahana API.</translation>
+    </message>
+    <message>
+        <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
+        <translation>Rehefa manindry Eny ianao, dia miala amin&apos;ny kilasy ireo saha ireo. Ny mpanjifan&apos;ny API votoaty sy GraphQL dia mitazona azy ireo ho saha lany daty mamaky null hatramin&apos;ny famoahana manaraka, avy eo dia tsy misy intsony izy ireo:</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>

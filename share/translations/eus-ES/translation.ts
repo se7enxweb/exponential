@@ -668,6 +668,14 @@
         <source>OK stores the class and updates its objects; Apply stores it and keeps the form open; Cancel throws away the changes and goes back to the page you came from.</source>
         <translation>"Ados" aukerak klasea gordetzen du eta bere objektuak eguneratzen ditu; "Aplikatu" aukerak gorde egiten du eta formularioa irekita uzten du; "Utzi" aukerak aldaketak baztertzen ditu eta jatorrizko orrira itzultzen da.</translation>
     </message>
+    <message>
+        <source>Removing fields changes the API contract.</source>
+        <translation>Eremuak kentzeak APIaren kontratua aldatzen du.</translation>
+    </message>
+    <message>
+        <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
+        <translation>Ados sakatzen duzunean, eremu hauek klasetik aterako dira. Eduki-APIaren eta GraphQLren bezeroek zaharkitutako eremu gisa gordetzen dituzte, null irakurtzen dutenak hurrengo bertsiora arte, eta gero desagertu egiten dira:</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>

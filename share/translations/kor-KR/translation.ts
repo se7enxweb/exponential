@@ -666,6 +666,14 @@
         <source>OK stores the class and updates its objects; Apply stores it and keeps the form open; Cancel throws away the changes and goes back to the page you came from.</source>
         <translation>“확인”은 클래스를 저장하고 해당 개체를 업데이트합니다. “적용”은 클래스를 저장하고 양식을 열어 둡니다. “취소”는 변경 내용을 버리고 이전 페이지로 돌아갑니다.</translation>
     </message>
+    <message>
+        <source>Removing fields changes the API contract.</source>
+        <translation>필드를 제거하면 API 계약이 변경됩니다.</translation>
+    </message>
+    <message>
+        <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
+        <translation>확인를 누르면 이 필드가 클래스에서 제거됩니다. 콘텐츠 API와 GraphQL 클라이언트에서는 다음 릴리스까지 null을 반환하는 사용 중단 필드로 유지되며, 그 후에는 없어집니다:</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>

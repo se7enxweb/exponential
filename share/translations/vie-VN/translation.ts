@@ -668,6 +668,14 @@
         <source>OK stores the class and updates its objects; Apply stores it and keeps the form open; Cancel throws away the changes and goes back to the page you came from.</source>
         <translation>OK lưu lớp và cập nhật các đối tượng của lớp; Áp dụng lưu lớp và giữ biểu mẫu mở; Hủy loại bỏ các thay đổi và quay lại trang trước đó.</translation>
     </message>
+    <message>
+        <source>Removing fields changes the API contract.</source>
+        <translation>Xóa trường sẽ thay đổi hợp đồng API.</translation>
+    </message>
+    <message>
+        <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
+        <translation>Khi bạn nhấn OK, các trường này sẽ rời khỏi lớp. Các máy khách của API nội dung và GraphQL giữ chúng dưới dạng trường lỗi thời trả về null cho đến bản phát hành tiếp theo, sau đó chúng biến mất:</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>

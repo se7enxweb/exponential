@@ -379,6 +379,14 @@
 <context>
     <name>design/admin/class/edit</name>
     <message>
+        <source>Removing fields changes the API contract.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>The class definition could not be stored.</source>
         <translation type="unfinished"></translation>
     </message>

@@ -668,6 +668,14 @@
         <source>OK stores the class and updates its objects; Apply stores it and keeps the form open; Cancel throws away the changes and goes back to the page you came from.</source>
         <translation>ٺيڪ ڪلاس کي محفوظ ڪري ٿو ۽ ان جون شيون تازيون ڪري ٿو؛ لاڳو ڪريو ان کي محفوظ ڪري ٿو ۽ فارم کليل رکي ٿو؛ رد ڪريو تبديليون ختم ڪري ان صفحي ڏانهن واپس وٺي وڃي ٿو جتان توهان آيا هئا.</translation>
     </message>
+    <message>
+        <source>Removing fields changes the API contract.</source>
+        <translation>فيلڊ هٽائڻ سان API جو معاهدو بدلجي ٿو.</translation>
+    </message>
+    <message>
+        <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
+        <translation>جڏهن توهان ٺيڪ دٻائيندا، اهي فيلڊ ڪلاس مان نڪري ويندا. مواد API ۽ GraphQL جا ڪلائنٽ انهن کي ايندڙ رليز تائين null موٽائيندڙ فرسوده فيلڊ طور رکندا، پوءِ اهي ختم ٿي ويندا:</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>

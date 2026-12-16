@@ -666,6 +666,14 @@
         <source>OK stores the class and updates its objects; Apply stores it and keeps the form open; Cancel throws away the changes and goes back to the page you came from.</source>
         <translation>„OK“ e ruan klasën dhe përditëson objektet e saj; „Zbato“ e ruan atë dhe e mban formularin të hapur; „Anulo“ i hedh poshtë ndryshimet dhe kthehet te faqja nga erdhët.</translation>
     </message>
+    <message>
+        <source>Removing fields changes the API contract.</source>
+        <translation>Heqja e fushave ndryshon kontratën e API.</translation>
+    </message>
+    <message>
+        <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
+        <translation>Kur shtypni OK, këto fusha largohen nga klasa. Klientët e API të përmbajtjes dhe GraphQL i mbajnë si fusha të vjetruara që kthejnë null deri në versionin e ardhshëm, pastaj zhduken:</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>

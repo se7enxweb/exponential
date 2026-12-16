@@ -668,6 +668,14 @@
         <source>OK stores the class and updates its objects; Apply stores it and keeps the form open; Cancel throws away the changes and goes back to the page you came from.</source>
         <translation>Mae Iawn yn cadw'r dosbarth ac yn diweddaru ei wrthrychau; mae Gweithredu yn ei gadw ac yn cadw'r ffurflen ar agor; mae Canslo yn gwaredu'r newidiadau ac yn mynd yn ôl i'r dudalen y daethoch ohoni.</translation>
     </message>
+    <message>
+        <source>Removing fields changes the API contract.</source>
+        <translation>Mae tynnu meysydd yn newid contract yr API.</translation>
+    </message>
+    <message>
+        <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
+        <translation>Pan fyddwch yn pwyso Iawn, bydd y meysydd hyn yn gadael y dosbarth. Mae cleientiaid yr API cynnwys a GraphQL yn eu cadw fel meysydd anghymeradwy sy&apos;n darllen null tan y rhyddhad nesaf, yna maen nhw&apos;n diflannu:</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>

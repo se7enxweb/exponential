@@ -666,6 +666,14 @@
         <source>OK stores the class and updates its objects; Apply stores it and keeps the form open; Cancel throws away the changes and goes back to the page you came from.</source>
         <translation>„Labi“ saglabā klasi un atjaunina tās objektus; „Lietot“ saglabā to un atstāj veidlapu atvērtu; „Atcelt“ atmet izmaiņas un atgriežas lapā, no kuras atnācāt.</translation>
     </message>
+    <message>
+        <source>Removing fields changes the API contract.</source>
+        <translation>Lauku noņemšana maina API līgumu.</translation>
+    </message>
+    <message>
+        <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
+        <translation>Kad nospiedīsiet Labi, šie lauki tiks izņemti no klases. Satura API un GraphQL klienti tos saglabās kā novecojušus laukus, kas nolasa null līdz nākamajam laidienam, pēc tam tie pazudīs:</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>

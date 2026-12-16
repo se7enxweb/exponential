@@ -668,6 +668,14 @@
         <source>OK stores the class and updates its objects; Apply stores it and keeps the form open; Cancel throws away the changes and goes back to the page you came from.</source>
         <translation>„גוט“ היט אויף דעם קלאַס און דערהייַנטיקט זייַנע אָביעקטן; „צולייגן“ היט אים אויף און לאָזט דעם פֿאָרמולאַר אָפֿן; „אַנולירן“ וואַרפֿט אַוועק די ענדערונגען און גייט צוריק צום בלאַט פֿון וואַנען איר זענט געקומען.</translation>
     </message>
+    <message>
+        <source>Removing fields changes the API contract.</source>
+        <translation>אַוועקנעמען פֿעלדער ענדערט דעם API־קאָנטראַקט.</translation>
+    </message>
+    <message>
+        <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
+        <translation>ווען איר דריקט גוט, פֿאַרלאָזן די דאָזיקע פֿעלדער דעם קלאַס. קליענטן פֿונעם אינהאַלט־API און GraphQL האַלטן זיי ווי פֿאַרעלטערטע פֿעלדער וואָס לייענען null ביז דער קומענדיקער אַרויסגאַבע, דערנאָך פֿאַרשווינדן זיי:</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>

@@ -668,6 +668,14 @@
         <source>OK stores the class and updates its objects; Apply stores it and keeps the form open; Cancel throws away the changes and goes back to the page you came from.</source>
         <translation>Tole gita olkaa'ee wantoota isaa haaromsa; Hojiirra oolchi olkaa'ee foormii banaa dhiisa; Dhiisi jijjiirama gatee fuula irraa dhufte irratti ni deebisa.</translation>
     </message>
+    <message>
+        <source>Removing fields changes the API contract.</source>
+        <translation>Dirreewwan haquun kakuu API jijjiira.</translation>
+    </message>
+    <message>
+        <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
+        <translation>Yeroo Tole tuqxan, dirreewwan kunniin gitaa keessaa ba&apos;u. Maamiltoonni API qabiyyee fi GraphQL hanga gadi-lakkisa itti aanutti akka dirreewwan dulloomaa null dubbisanitti isaan qabatu, achii booda ni badu:</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>

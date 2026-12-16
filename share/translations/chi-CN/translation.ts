@@ -666,6 +666,14 @@
         <source>OK stores the class and updates its objects; Apply stores it and keeps the form open; Cancel throws away the changes and goes back to the page you came from.</source>
         <translation>“确定”会保存类并更新其对象；“应用”会保存并保持表单打开；“取消”会丢弃更改并返回上一个页面。</translation>
     </message>
+    <message>
+        <source>Removing fields changes the API contract.</source>
+        <translation>移除字段会更改 API 契约。</translation>
+    </message>
+    <message>
+        <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
+        <translation>按下 确定 后，这些字段将从类中移除。内容 API 和 GraphQL 的客户端会将其保留为已弃用字段，在下一个版本之前读取为 null，之后将被删除：</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>
