@@ -95329,4 +95329,11 @@ Sie müssen die Klasse des Knotens mit der Tauschfunktion ändern.</translation>
         <translation>Kanäle</translation>
     </message>
 </context>
+<context>
+    <name>kernel/encryption</name>
+    <message>
+        <source>This value is encrypted. Sign in to read it: %url</source>
+        <translation>Dieser Wert ist verschlüsselt. Melden Sie sich an, um ihn zu lesen: %url</translation>
+    </message>
+</context>
 </TS>

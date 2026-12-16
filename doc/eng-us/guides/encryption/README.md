@@ -48,6 +48,14 @@ signatures) and X.509 certificates (EC P-256 or RSA-3072 with AES-256-GCM, signa
 The first encryption without a key makes the **site key** (sodium) and puts its secret part in the secret store;
 `exp:encryption:status` then shows a notice to back up the store's key.
 
+## Form submissions
+
+An attribute that collects information (a contact form field) uses the same **Encrypt** checkbox: each submitted
+value is stored encrypted in the collected information, with its own context, and read in Setup > Collected
+information by users with `encryption/decrypt` on the form. The mail a form sends to its receiver never carries an
+encrypted value in clear: by default it has a notice with a link to read the submission after signing in
+(`encryption.ini [MailSettings] MissingKeyFallback=notice`; `plain` sends the values, `refuse` leaves them out).
+
 ## Who sees what
 
 | Who | Sees |

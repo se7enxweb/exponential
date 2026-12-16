@@ -3709,6 +3709,12 @@
     ],
     "kernel/common/expencryptionoperators.php": [
       "tests/tests/kernel/classes/encryption/expEncryptionOperatorsTest.php"
+    ],
+    "kernel/classes/ezinformationcollectionattribute.php": [
+      "tests/tests/kernel/classes/encryption/expEncryptionContentSqliteTest.php"
+    ],
+    "kernel/private/classes/views/content/collectinformation.php": [
+      "tests/tests/kernel/classes/encryption/expEncryptionContentSqliteTest.php"
     ]
   },
   "generated": {

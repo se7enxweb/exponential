@@ -88077,4 +88077,11 @@ You will need to change the class of the node by using the swap functionality.</
         <translation>Channels</translation>
     </message>
 </context>
+<context>
+    <name>kernel/encryption</name>
+    <message>
+        <source>This value is encrypted. Sign in to read it: %url</source>
+        <translation>This value is encrypted. Sign in to read it: %url</translation>
+    </message>
+</context>
 </TS>
