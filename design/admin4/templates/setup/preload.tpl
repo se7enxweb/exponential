@@ -80,11 +80,11 @@
     </div>
     <div class="a4-actions">
     {if $running}
-        <a class="a4-btn" href={'setup/preload'|ezurl()} id="exp-preload-refresh">{'Refresh'|i18n( 'design/admin/setup/preload' )}</a>
+        <a class="a4-btn" href={'setup/preload'|ezurl()} id="exp-preload-refresh"><span class="a4-icon a4-bi-arrow-clockwise" aria-hidden="true"></span>{'Refresh'|i18n( 'design/admin/setup/preload' )}</a>
         {if $running.id|ne( '' )}
         <form method="post" action={'setup/preload'|ezurl()}>
             <input type="hidden" name="JobID" value="{$running.id|wash}" />
-            <button class="a4-btn a4-btn-outline-danger" type="submit" name="Action" value="stop" id="exp-preload-stop">{'Stop'|i18n( 'design/admin/setup/preload' )}</button>
+            <button class="a4-btn a4-btn-outline-danger" type="submit" name="Action" value="stop" id="exp-preload-stop"><span class="a4-icon a4-bi-stop-fill" aria-hidden="true"></span>{'Stop'|i18n( 'design/admin/setup/preload' )}</button>
         </form>
         {/if}
     {/if}
@@ -138,8 +138,8 @@
         </div>
     </div>
     <div class="a4-setup-formbar">
-        <button class="a4-btn a4-btn-primary" type="submit" name="Action" value="start" id="preload-start"{if or( $running, $targets|count|eq( 0 ) )} disabled="disabled"{/if}>{'Start preloading'|i18n( 'design/admin/setup/preload' )}</button>
-        <button class="a4-btn" type="submit" name="Action" value="dryrun" id="preload-dryrun"{if $targets|count|eq( 0 )} disabled="disabled"{/if}>{'Dry run'|i18n( 'design/admin/setup/preload' )}</button>
+        <button class="a4-btn a4-btn-primary" type="submit" name="Action" value="start" id="preload-start"{if or( $running, $targets|count|eq( 0 ) )} disabled="disabled"{/if}><span class="a4-icon a4-bi-play-fill" aria-hidden="true"></span>{'Start preloading'|i18n( 'design/admin/setup/preload' )}</button>
+        <button class="a4-btn" type="submit" name="Action" value="dryrun" id="preload-dryrun"{if $targets|count|eq( 0 )} disabled="disabled"{/if}><span class="a4-icon a4-bi-clipboard-check" aria-hidden="true"></span>{'Dry run'|i18n( 'design/admin/setup/preload' )}</button>
         <p class="a4-meta" id="preload-start-note">{if $running}{'A preload is running; the next one can start when it has ended.'|i18n( 'design/admin/setup/preload' )}{else}{'The run goes on in the background. One preload runs at a time.'|i18n( 'design/admin/setup/preload' )}{/if}</p>
     </div>
 </form>

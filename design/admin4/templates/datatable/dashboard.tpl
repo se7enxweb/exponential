@@ -28,7 +28,7 @@
     {if $can_manage}{'They are created on this database with the button below; nothing else changes.'|i18n( 'design/admin/datatable' )}{else}{'Someone with the policy datatable/manage can create them here.'|i18n( 'design/admin/datatable' )}{/if}</p>
     {if $can_manage}
     <form method="post" action={'datatable/dashboard'|ezurl}>
-        <button type="submit" class="a4-btn a4-btn-primary" name="CreateTablesButton" value="1">{'Create the tables'|i18n( 'design/admin/datatable' )}</button>
+        <button type="submit" class="a4-btn a4-btn-primary" name="CreateTablesButton" value="1"><span class="a4-icon a4-bi-plus-lg" aria-hidden="true"></span>{'Create the tables'|i18n( 'design/admin/datatable' )}</button>
     </form>
     {/if}
 </div>
@@ -41,7 +41,7 @@
     </div>
     <div class="a4-field">
         <span class="a4-label">&nbsp;</span>
-        <button type="submit" class="a4-btn">{'Filter'|i18n( 'design/admin/datatable' )}</button>
+        <button type="submit" class="a4-btn"><span class="a4-icon a4-bi-search" aria-hidden="true"></span>{'Filter'|i18n( 'design/admin/datatable' )}</button>
     </div>
 </form>
 
@@ -93,7 +93,7 @@
 {if $can_manage}
 <form method="post" action={'datatable/dashboard'|ezurl} class="a4-toolbar is-bottom">
     <p class="a4-meta">{'The catalogue is made from the autoload arrays and kept until they change.'|i18n( 'design/admin/datatable' )}</p>
-    <div class="a4-actions"><button type="submit" class="a4-btn" name="RebuildCatalogueButton" value="1">{'Make the catalogue again'|i18n( 'design/admin/datatable' )}</button></div>
+    <div class="a4-actions"><button type="submit" class="a4-btn" name="RebuildCatalogueButton" value="1"><span class="a4-icon a4-bi-arrow-repeat" aria-hidden="true"></span>{'Make the catalogue again'|i18n( 'design/admin/datatable' )}</button></div>
 </form>
 {/if}
 

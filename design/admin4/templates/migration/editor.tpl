@@ -54,9 +54,9 @@
         </div>
     </div>
     <div class="a4-card-foot a4-actions">
-        <button type="submit" class="a4-btn" name="CheckButton" value="1">{'Check'|i18n( 'design/admin/migration' )}</button>
+        <button type="submit" class="a4-btn" name="CheckButton" value="1"><span class="a4-icon a4-bi-clipboard-check" aria-hidden="true"></span>{'Check'|i18n( 'design/admin/migration' )}</button>
         {if or( not( $migration ), and( not( $migration.applied ), $migration.writable ) )}
-        <button type="submit" class="a4-btn a4-btn-primary" name="SaveButton" value="1">{'Save'|i18n( 'design/admin/migration' )}</button>
+        <button type="submit" class="a4-btn a4-btn-primary" name="SaveButton" value="1"><span class="a4-icon a4-bi-floppy" aria-hidden="true"></span>{'Save'|i18n( 'design/admin/migration' )}</button>
         {/if}
     </div>
 </section>
@@ -79,10 +79,10 @@
             <td><code class="a4-code">{$s.type|wash}{if $s.mode}/{$s.mode|wash}{/if}</code></td>
             <td>{$s.summary|wash}</td>
             <td class="a4-nowrap"><span class="a4-actions">
-                {if $s.form}<button type="submit" class="a4-btn a4-btn-small" name="EditStepButton" value="{$s.list|wash}:{$s.index}">{'Edit'|i18n( 'design/admin/migration' )}</button>{/if}
+                {if $s.form}<button type="submit" class="a4-btn a4-btn-small" name="EditStepButton" value="{$s.list|wash}:{$s.index}"><span class="a4-icon a4-bi-pencil" aria-hidden="true"></span>{'Edit'|i18n( 'design/admin/migration' )}</button>{/if}
                 <button type="submit" class="a4-btn a4-btn-small a4-btn-ghost" name="MoveUpButton" value="{$s.list|wash}:{$s.index}" aria-label="{'Move up'|i18n( 'design/admin/migration' )|wash}" title="{'Move up'|i18n( 'design/admin/migration' )|wash}"><i class="a4-bi-arrow-up" aria-hidden="true"></i></button>
                 <button type="submit" class="a4-btn a4-btn-small a4-btn-ghost" name="MoveDownButton" value="{$s.list|wash}:{$s.index}" aria-label="{'Move down'|i18n( 'design/admin/migration' )|wash}" title="{'Move down'|i18n( 'design/admin/migration' )|wash}"><i class="a4-bi-arrow-down" aria-hidden="true"></i></button>
-                <button type="submit" class="a4-btn a4-btn-small a4-btn-outline-danger" name="RemoveStepButton" value="{$s.list|wash}:{$s.index}">{'Remove'|i18n( 'design/admin/migration' )}</button>
+                <button type="submit" class="a4-btn a4-btn-small a4-btn-outline-danger" name="RemoveStepButton" value="{$s.list|wash}:{$s.index}"><span class="a4-icon a4-bi-trash" aria-hidden="true"></span>{'Remove'|i18n( 'design/admin/migration' )}</button>
             </span></td>
         </tr>
         {/foreach}
@@ -107,7 +107,7 @@
                 </select>
             </div>
             <div class="a4-field a4-end">
-                <button type="submit" class="a4-btn" name="ChooseTypeButton" value="1">{'Show its form'|i18n( 'design/admin/migration' )}</button>
+                <button type="submit" class="a4-btn" name="ChooseTypeButton" value="1"><span class="a4-icon a4-bi-box-arrow-in-right" aria-hidden="true"></span>{'Show its form'|i18n( 'design/admin/migration' )}</button>
             </div>
         </div>
         {if $builder}
@@ -189,7 +189,7 @@
     </div>
     {if $builder}
     <div class="a4-card-foot a4-actions">
-        <button type="submit" class="a4-btn a4-btn-primary" name="AddStepButton" value="1">{if ne( $builder_index, '' )}{'Change step'|i18n( 'design/admin/migration' )}{else}{'Add step'|i18n( 'design/admin/migration' )}{/if}</button>
+        <button type="submit" class="a4-btn a4-btn-primary" name="AddStepButton" value="1"><span class="a4-icon a4-bi-plus-lg" aria-hidden="true"></span>{if ne( $builder_index, '' )}{'Change step'|i18n( 'design/admin/migration' )}{else}{'Add step'|i18n( 'design/admin/migration' )}{/if}</button>
     </div>
     {/if}
 </section>
@@ -218,7 +218,7 @@
 <section class="a4-card is-flush a4-section" aria-labelledby="migration-editor-files">
     <div class="a4-card-head"><h2 class="a4-h3 a4-card-title" id="migration-editor-files">{'YAML migrations'|i18n( 'design/admin/migration' )}</h2></div>
     <div class="a4-card-body">
-        {if $migration}<p><a class="a4-btn" href={'migration/editor'|ezurl}>{'New migration'|i18n( 'design/admin/migration' )}</a></p>{/if}
+        {if $migration}<p><a class="a4-btn" href={'migration/editor'|ezurl}><span class="a4-icon a4-bi-plus-lg" aria-hidden="true"></span>{'New migration'|i18n( 'design/admin/migration' )}</a></p>{/if}
         {if $files|count}
         <ul class="a4-setup-editor-files">
         {foreach $files as $f}

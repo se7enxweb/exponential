@@ -39,8 +39,8 @@
 <div class="a4-toolbar">
     <p class="a4-meta">{'A user has every policy of every role assigned to them or to one of their groups. Changing the policies of this role changes what all of them may do.'|i18n( 'design/admin/role/view' )}</p>
     <div class="a4-actions">
-        <button class="a4-btn a4-btn-primary" type="submit" name="EditRoleButton" value="1" title="{'Edit this role.'|i18n( 'design/admin/role/view' )}">{'Edit'|i18n( 'design/admin/role/view' )}</button>
-        <a class="a4-btn" href={concat( '/role/copy/', $role.id )|ezurl}>{'Copy'|i18n( 'design/admin/role/view' )}</a>
+        <button class="a4-btn a4-btn-primary" type="submit" name="EditRoleButton" value="1" title="{'Edit this role.'|i18n( 'design/admin/role/view' )}"><span class="a4-icon a4-bi-pencil" aria-hidden="true"></span>{'Edit'|i18n( 'design/admin/role/view' )}</button>
+        <a class="a4-btn" href={concat( '/role/copy/', $role.id )|ezurl}><span class="a4-icon a4-bi-files" aria-hidden="true"></span>{'Copy'|i18n( 'design/admin/role/view' )}</a>
         <a class="a4-btn" href={'/role/list'|ezurl}>{'All roles'|i18n( 'design/admin/role/view' )}</a>
     </div>
 </div>
@@ -159,8 +159,8 @@
         <label for="role-assignment-filter">{'Name contains'|i18n( 'design/admin/role/view' )}</label>
         <div class="a4-searchrow">
             <input type="search" id="role-assignment-filter" name="AssignmentFilter" value="{$assignment_filter|wash}" maxlength="100" title="{'Show only the users and user groups whose name contains this text.'|i18n( 'design/admin/role/view' )}" />
-            <button class="a4-btn a4-btn-primary" type="submit" name="AssignmentFilterButton" value="1">{'Filter'|i18n( 'design/admin/role/view' )}</button>
-            {if $assignment_filter}<button class="a4-btn" type="submit" name="AssignmentFilterClearButton" value="1">{'Show all'|i18n( 'design/admin/role/view' )}</button>{/if}
+            <button class="a4-btn a4-btn-primary" type="submit" name="AssignmentFilterButton" value="1"><span class="a4-icon a4-bi-search" aria-hidden="true"></span>{'Filter'|i18n( 'design/admin/role/view' )}</button>
+            {if $assignment_filter}<button class="a4-btn" type="submit" name="AssignmentFilterClearButton" value="1"><span class="a4-icon a4-bi-box-arrow-in-right" aria-hidden="true"></span>{'Show all'|i18n( 'design/admin/role/view' )}</button>{/if}
         </div>
         {if $assignment_filter}<span class="a4-help">{'%count of %total match "%filter".'|i18n( 'design/admin/role/view',, hash( '%count', $assignment_count, '%total', $assignment_total, '%filter', $assignment_filter ) )|wash}</span>{/if}
     </div>
@@ -231,7 +231,7 @@
 
 <div class="a4-toolbar is-bottom">
     <div class="a4-actions">
-        <button class="a4-btn a4-btn-primary" type="submit" name="AssignRoleButton" value="1" title="{'Assign the <%role_name> role to a user or a user group.'|i18n( 'design/admin/role/view',, hash( '%role_name', $role.name ) )|wash}">{'Assign'|i18n( 'design/admin/role/view' )}</button>
+        <button class="a4-btn a4-btn-primary" type="submit" name="AssignRoleButton" value="1" title="{'Assign the <%role_name> role to a user or a user group.'|i18n( 'design/admin/role/view',, hash( '%role_name', $role.name ) )|wash}"><span class="a4-icon a4-bi-link-45deg" aria-hidden="true"></span>{'Assign'|i18n( 'design/admin/role/view' )}</button>
         <span class="a4-field">
             <label for="role-assign-type" class="a4-sr-only">{'Select limitation.'|i18n( 'design/admin/role/view' )}</label>
             <select id="role-assign-type" name="AssignRoleType" title="{'Select limitation.'|i18n( 'design/admin/role/view' )}">
@@ -239,13 +239,13 @@
                 <option value="section">{'Section'|i18n( 'design/admin/role/view' )}</option>
             </select>
         </span>
-        <button class="a4-btn" type="submit" name="AssignRoleLimitedButton" value="1" title="{'Assign the <%role_name> role with limitation (specified to the left) to a user or a user group.'|i18n( 'design/admin/role/view',, hash( '%role_name', $role.name ) )|wash}">{'Assign with limitation'|i18n( 'design/admin/role/view' )}</button>
+        <button class="a4-btn" type="submit" name="AssignRoleLimitedButton" value="1" title="{'Assign the <%role_name> role with limitation (specified to the left) to a user or a user group.'|i18n( 'design/admin/role/view',, hash( '%role_name', $role.name ) )|wash}"><span class="a4-icon a4-bi-link-45deg" aria-hidden="true"></span>{'Assign with limitation'|i18n( 'design/admin/role/view' )}</button>
         {if $user_array}
         <details class="a4-confirm">
             <summary>{'Remove selected'|i18n( 'design/admin/role/view' )}</summary>
             <div>
                 <p>{'The ticked users and groups lose this role at once: they keep only what other roles give them. The users and groups themselves are not removed.'|i18n( 'design/admin/role/view' )}</p>
-                <button class="a4-btn a4-btn-danger" type="submit" name="RemoveRoleAssignmentButton" value="1" title="{'Remove selected users and/or user groups.'|i18n( 'design/admin/role/view' )}">{'Remove the ticked assignments'|i18n( 'design/admin/role/view' )}</button>
+                <button class="a4-btn a4-btn-danger" type="submit" name="RemoveRoleAssignmentButton" value="1" title="{'Remove selected users and/or user groups.'|i18n( 'design/admin/role/view' )}"><span class="a4-icon a4-bi-trash" aria-hidden="true"></span>{'Remove the ticked assignments'|i18n( 'design/admin/role/view' )}</button>
             </div>
         </details>
         {/if}

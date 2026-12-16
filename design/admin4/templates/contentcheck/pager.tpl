@@ -24,8 +24,8 @@
     </p>
     <div class="a4-pager">
     {if $item_count|lt( 0 )}
-        {if $start_url|ne( '' )}<a class="a4-btn" href={$start_url|ezurl}>{'From the start'|i18n( 'kernel/contentcheck' )}</a>{/if}
-        {if $next_url|ne( '' )}<a class="a4-btn" href={$next_url|ezurl}>{'Next page'|i18n( 'kernel/contentcheck' )}</a>{/if}
+        {if $start_url|ne( '' )}<a class="a4-btn" href={$start_url|ezurl}><span class="a4-icon a4-bi-play-fill" aria-hidden="true"></span>{'From the start'|i18n( 'kernel/contentcheck' )}</a>{/if}
+        {if $next_url|ne( '' )}<a class="a4-btn" href={$next_url|ezurl}><span class="a4-icon a4-bi-chevron-right" aria-hidden="true"></span>{'Next page'|i18n( 'kernel/contentcheck' )}</a>{/if}
     {else}
     {include name=navigator
              uri='design:navigator/google.tpl'

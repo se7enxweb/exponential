@@ -22,7 +22,7 @@
         <tr>
             <td><a href={$waiting_t.url|ezurl} dir="auto">{$waiting_t.title|wash}</a><br /><span class="a4-meta">{$waiting_t.help_id|wash}</span></td>
             <td>{if $waiting_t.modified}{$waiting_t.modified|l10n( shortdate )}{/if}</td>
-            <td>{if $waiting_t.is_author}<span class="a4-meta">{'You wrote the current version, so someone else with the release role releases it.'|i18n( 'kernel/exphelp' )}</span>{else}<form method="post" action={concat( 'exphelp/state/', $waiting_t.help_id )|ezurl}><button type="submit" class="a4-btn a4-btn-small a4-btn-primary" name="HelpState" value="released"><span class="a4-icon a4-bi-check-lg" aria-hidden="true"></span> {'Release'|i18n( 'kernel/exphelp' )}<span class="a4-sr-only">: {$waiting_t.title|wash}</span></button></form>{/if}</td>
+            <td>{if $waiting_t.is_author}<span class="a4-meta">{'You wrote the current version, so someone else with the release role releases it.'|i18n( 'kernel/exphelp' )}</span>{else}<form method="post" action={concat( 'exphelp/state/', $waiting_t.help_id )|ezurl}><button type="submit" class="a4-btn a4-btn-small a4-btn-primary" name="HelpState" value="released"><span class="a4-icon a4-bi-send" aria-hidden="true"></span> {'Release'|i18n( 'kernel/exphelp' )}<span class="a4-sr-only">: {$waiting_t.title|wash}</span></button></form>{/if}</td>
         </tr>
         {/foreach}
         </tbody>

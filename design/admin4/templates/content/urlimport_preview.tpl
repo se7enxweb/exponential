@@ -98,7 +98,7 @@
         <label class="a4-check"><input type="radio" name="OnConflict" value="overwrite"{if eq( $import_options.on_conflict, 'overwrite' )} checked="checked"{/if} /> <span>{'Replace the entry'|i18n( 'design/admin/content/urlimport' )}</span></label>
     </fieldset>
     <div class="a4-actions">
-        <button type="submit" class="a4-btn" name="ReplanButton" value="1">{'Plan again'|i18n( 'design/admin/content/urlimport' )}</button>
+        <button type="submit" class="a4-btn" name="ReplanButton" value="1"><span class="a4-icon a4-bi-arrow-repeat" aria-hidden="true"></span>{'Plan again'|i18n( 'design/admin/content/urlimport' )}</button>
     </div>
 </div>
 </section>
@@ -171,14 +171,14 @@
 <div class="a4-toolbar is-bottom">
     <div class="a4-actions">
     {if $done|not}
-        <button type="submit" class="a4-btn a4-btn-primary" name="ImportButton" value="1">{'Import'|i18n( 'design/admin/content/urlimport' )}</button>
-        <button type="submit" class="a4-btn" name="DryRunButton" value="1">{'Dry run'|i18n( 'design/admin/content/urlimport' )}</button>
-        <button type="submit" class="a4-btn" name="SaveDecisionsButton" value="1">{'Keep the ticks'|i18n( 'design/admin/content/urlimport' )}</button>
+        <button type="submit" class="a4-btn a4-btn-primary" name="ImportButton" value="1"><span class="a4-icon a4-bi-upload" aria-hidden="true"></span>{'Import'|i18n( 'design/admin/content/urlimport' )}</button>
+        <button type="submit" class="a4-btn" name="DryRunButton" value="1"><span class="a4-icon a4-bi-clipboard-check" aria-hidden="true"></span>{'Dry run'|i18n( 'design/admin/content/urlimport' )}</button>
+        <button type="submit" class="a4-btn" name="SaveDecisionsButton" value="1"><span class="a4-icon a4-bi-floppy" aria-hidden="true"></span>{'Keep the ticks'|i18n( 'design/admin/content/urlimport' )}</button>
     {/if}
-        <a class="a4-btn" href={concat( $base, '/(report)/csv' )|ezurl}>{'Plan as CSV'|i18n( 'design/admin/content/urlimport' )}</a>
-        <a class="a4-btn" href={concat( $base, '/(report)/json' )|ezurl}>{'Plan as JSON'|i18n( 'design/admin/content/urlimport' )}</a>
+        <a class="a4-btn" href={concat( $base, '/(report)/csv' )|ezurl}><span class="a4-icon a4-bi-download" aria-hidden="true"></span>{'Plan as CSV'|i18n( 'design/admin/content/urlimport' )}</a>
+        <a class="a4-btn" href={concat( $base, '/(report)/json' )|ezurl}><span class="a4-icon a4-bi-download" aria-hidden="true"></span>{'Plan as JSON'|i18n( 'design/admin/content/urlimport' )}</a>
     {if $done|not}
-        <button type="submit" class="a4-btn a4-btn-outline-danger" name="CancelImportButton" value="1">{'Throw away'|i18n( 'design/admin/content/urlimport' )}</button>
+        <button type="submit" class="a4-btn a4-btn-outline-danger" name="CancelImportButton" value="1"><span class="a4-icon a4-bi-x-lg" aria-hidden="true"></span>{'Throw away'|i18n( 'design/admin/content/urlimport' )}</button>
     {/if}
     </div>
     {if $done|not}<p class="a4-meta">{'Import writes the ticked rows of every page as one import, which can be undone from the import history; you confirm who you are first. Dry run checks every row against the site again and counts what the import would do, without writing.'|i18n( 'design/admin/content/urlimport' )}</p>{/if}

@@ -32,7 +32,7 @@
     <li class="a4-help-meta-item"><span class="a4-icon a4-bi-hourglass-split" aria-hidden="true"></span>{'%count min read'|i18n( 'kernel/exphelp',, hash( '%count', $meta_minutes ) )|wash}</li>
     {/if}
     {if $meta_edit_url|ne( '' )}
-    <li class="a4-help-meta-item is-edit"><a class="a4-btn a4-btn-small a4-btn-ghost" href="{$meta_edit_url|wash}" rel="noopener noreferrer" target="_blank"><span class="a4-icon a4-bi-git" aria-hidden="true"></span> {'Edit on GitHub'|i18n( 'kernel/exphelp' )}<span class="a4-sr-only"> {'(opens in a new window)'|i18n( 'kernel/exphelp' )}</span></a></li>
+    <li class="a4-help-meta-item is-edit"><a class="a4-btn a4-btn-small a4-btn-ghost" href="{$meta_edit_url|wash}" rel="noopener noreferrer" target="_blank"><span class="a4-icon a4-bi-pencil" aria-hidden="true"></span> {'Edit on GitHub'|i18n( 'kernel/exphelp' )}<span class="a4-sr-only"> {'(opens in a new window)'|i18n( 'kernel/exphelp' )}</span></a></li>
     {/if}
 </ul>
 {undef $meta_minutes $meta_changed $meta_cat_name $meta_cat_icon}

@@ -75,7 +75,7 @@
     {if $filter_user_id|gt(0)}<input type="hidden" name="UserID" value="{$filter_user_id}" />{/if}
     <div class="a4-actions">
         <button type="submit" class="a4-btn a4-btn-primary"><span class="a4-icon a4-bi-search" aria-hidden="true"></span>{'Show'|i18n( 'design/admin/oauthadmin' )}</button>
-        {if or( $search|ne(''), $status|ne('') )}<a class="a4-btn" href={concat( $oa_base, $oa_user_part )|ezurl}>{'Clear'|i18n( 'design/admin/oauthadmin' )}</a>{/if}
+        {if or( $search|ne(''), $status|ne('') )}<a class="a4-btn" href={concat( $oa_base, $oa_user_part )|ezurl}><span class="a4-icon a4-bi-eraser" aria-hidden="true"></span>{'Clear'|i18n( 'design/admin/oauthadmin' )}</a>{/if}
     </div>
 </form>
 </section>
@@ -148,7 +148,7 @@
         <td class="a4-setup-oauth-key-actions">
             {if $key_status|ne('revoked')}
             <button type="submit" class="a4-btn a4-btn-small a4-btn-outline-danger" name="RevokeOneKeyButton" value="{$key.id}"
-                    aria-label="{'Revoke the key %name of %owner'|i18n( 'design/admin/oauthadmin',, hash( '%name', $key.name, '%owner', $key.owner_name ) )|wash}">{'Revoke'|i18n( 'design/admin/oauthadmin' )}</button>
+                    aria-label="{'Revoke the key %name of %owner'|i18n( 'design/admin/oauthadmin',, hash( '%name', $key.name, '%owner', $key.owner_name ) )|wash}"><span class="a4-icon a4-bi-slash-circle" aria-hidden="true"></span>{'Revoke'|i18n( 'design/admin/oauthadmin' )}</button>
             {/if}
         </td>
     </tr>
@@ -174,7 +174,7 @@
 <div class="a4-toolbar is-bottom">
     <span class="a4-meta">{'Revoking cannot be undone: the owner makes a new key if one is still needed.'|i18n( 'design/admin/oauthadmin' )}</span>
     <div class="a4-actions">
-        <button type="submit" class="a4-btn a4-btn-danger" name="RevokeKeyListButton" value="1"{if $keys|count|eq(0)} disabled="disabled"{/if}>{'Revoke selected'|i18n( 'design/admin/oauthadmin' )}</button>
+        <button type="submit" class="a4-btn a4-btn-danger" name="RevokeKeyListButton" value="1"{if $keys|count|eq(0)} disabled="disabled"{/if}><span class="a4-icon a4-bi-slash-circle" aria-hidden="true"></span>{'Revoke selected'|i18n( 'design/admin/oauthadmin' )}</button>
     </div>
 </div>
 </section>

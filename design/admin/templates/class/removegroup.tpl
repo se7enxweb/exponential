@@ -50,8 +50,8 @@
 
 <div class="a4-toolbar is-bottom">
     <div class="a4-actions">
-        <button class="a4-btn a4-btn-danger" type="submit" name="ConfirmButton" value="1">{'OK'|i18n( 'design/admin/class/removegroup' )}</button>
-        <button class="a4-btn" type="submit" name="CancelButton" value="1">{'Cancel'|i18n( 'design/admin/class/removegroup' )}</button>
+        <button class="a4-btn a4-btn-danger" type="submit" name="ConfirmButton" value="1"><span class="a4-icon a4-bi-check-lg" aria-hidden="true"></span>{'OK'|i18n( 'design/admin/class/removegroup' )}</button>
+        <button class="a4-btn" type="submit" name="CancelButton" value="1"><span class="a4-icon a4-bi-x-lg" aria-hidden="true"></span>{'Cancel'|i18n( 'design/admin/class/removegroup' )}</button>
     </div>
     <p class="a4-meta">{'Nothing has been removed yet.'|i18n( 'design/admin/class/removegroup' )}</p>
 </div>

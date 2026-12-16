@@ -170,7 +170,7 @@
         <div class="a4-setup-danger-box">
             <label class="a4-check" for="maintenance-confirm"><input type="checkbox" id="maintenance-confirm" required="required" /> <span>{'I understand that the public site goes offline for every visitor not listed above, until I switch maintenance off again.'|i18n( 'design/admin/setup/maintenance' )}</span></label>
             <div class="a4-setup-confirm-row">
-                <button type="submit" class="a4-btn a4-btn-danger a4-btn-large" name="SwitchOnButton" value="1"><span class="a4-icon a4-bi-power is-medium" aria-hidden="true"></span>{'Take the site offline'|i18n( 'design/admin/setup/maintenance' )}</button>
+                <button type="submit" class="a4-btn a4-btn-danger a4-btn-large" name="SwitchOnButton" value="1"><span class="a4-icon a4-bi-toggle-on is-medium" aria-hidden="true"></span>{'Take the site offline'|i18n( 'design/admin/setup/maintenance' )}</button>
                 <span class="a4-meta">{'Also empties the caches that answer ahead of the site.'|i18n( 'design/admin/setup/maintenance' )}</span>
             </div>
         </div>
@@ -211,7 +211,7 @@
                 <span class="a4-setup-cmd-label" id="maintenance-cmd-{$mt_cmd.key|wash}">{$mt_cmd.label|wash}</span>
                 <code class="a4-setup-cmd" id="maintenance-cmd-{$mt_cmd.key|wash}-text" aria-labelledby="maintenance-cmd-{$mt_cmd.key|wash}">{$mt_cmd.command|wash}</code>
                 <button type="button" class="a4-btn a4-btn-small a4-setup-copy a4-setup-js-only" data-copy-from="maintenance-cmd-{$mt_cmd.key|wash}-text" hidden
-                        aria-label="{'Copy the command: %what'|i18n( 'design/admin/setup/maintenance',, hash( '%what', $mt_cmd.label ) )|wash}">{'Copy'|i18n( 'design/admin/setup/maintenance' )}</button>
+                        aria-label="{'Copy the command: %what'|i18n( 'design/admin/setup/maintenance',, hash( '%what', $mt_cmd.label ) )|wash}"><span class="a4-icon a4-bi-files" aria-hidden="true"></span>{'Copy'|i18n( 'design/admin/setup/maintenance' )}</button>
             </li>
             {/foreach}
         </ul>

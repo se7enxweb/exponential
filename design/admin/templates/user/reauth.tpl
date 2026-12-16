@@ -87,7 +87,7 @@
 <div class="a4-notice is-warn" role="status">{'This account has no way to confirm who you are (no password, passkey or authenticator app). Sign out and in again, or ask an administrator.'|i18n( 'design/standard/user/reauth' )}</div>
 {/if}
 
-<p class="a4-actions"><a class="a4-btn a4-btn-ghost" href={$cancel_uri|ezurl}>{'Cancel'|i18n( 'design/standard/user/reauth' )}</a></p>
+<p class="a4-actions"><a class="a4-btn a4-btn-ghost" href={$cancel_uri|ezurl}><span class="a4-icon a4-bi-x-lg" aria-hidden="true"></span>{'Cancel'|i18n( 'design/standard/user/reauth' )}</a></p>
 
 </div></div></div>
 

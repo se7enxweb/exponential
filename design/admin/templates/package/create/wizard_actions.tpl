@@ -11,12 +11,12 @@
 
 <div class="a4-toolbar is-bottom a4-package-wizard-actions">
     <div class="a4-actions">
-        <button class="a4-btn" type="submit" name="PreviousStepButton" value="1">{'%arrowleft Back'|i18n( 'design/admin/package',, hash( '%arrowleft', '&laquo;' ) )}</button>
+        <button class="a4-btn" type="submit" name="PreviousStepButton" value="1"><span class="a4-icon a4-bi-chevron-left" aria-hidden="true"></span>{'%arrowleft Back'|i18n( 'design/admin/package',, hash( '%arrowleft', '&laquo;' ) )}</button>
         {if $current_step.next_step}
-        <button class="a4-btn a4-btn-primary" type="submit" name="NextStepButton" value="1">{'Continue'|i18n( 'design/admin/package' )}</button>
+        <button class="a4-btn a4-btn-primary" type="submit" name="NextStepButton" value="1"><span class="a4-icon a4-bi-chevron-right" aria-hidden="true"></span>{'Continue'|i18n( 'design/admin/package' )}</button>
         {else}
-        <button class="a4-btn a4-btn-primary" type="submit" name="NextStepButton" value="1"><span class="a4-icon a4-bi-box-seam is-small" aria-hidden="true"></span> {'Create package'|i18n( 'design/admin/package' )}</button>
+        <button class="a4-btn a4-btn-primary" type="submit" name="NextStepButton" value="1"><span class="a4-icon a4-bi-chevron-right is-small" aria-hidden="true"></span> {'Create package'|i18n( 'design/admin/package' )}</button>
         {/if}
     </div>
-    <a class="a4-btn a4-btn-ghost a4-package-wizard-cancel" href={'package/list'|ezurl}>{'Cancel'|i18n( 'design/admin/package' )}</a>
+    <a class="a4-btn a4-btn-ghost a4-package-wizard-cancel" href={'package/list'|ezurl}><span class="a4-icon a4-bi-x-lg" aria-hidden="true"></span>{'Cancel'|i18n( 'design/admin/package' )}</a>
 </div>

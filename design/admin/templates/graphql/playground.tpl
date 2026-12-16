@@ -64,14 +64,14 @@
             {if $can_administrate}
             <td class="a4-actions">
                 {if $s.enabled}
-                <button type="submit" class="a4-btn a4-btn-small" name="DisableButton[{$s.name|wash}]" value="1">{'Switch off'|i18n( 'design/admin/graphql' )}<span class="a4-sr-only"> {$s.name|wash}</span></button>
+                <button type="submit" class="a4-btn a4-btn-small" name="DisableButton[{$s.name|wash}]" value="1"><span class="a4-icon a4-bi-toggle-off" aria-hidden="true"></span>{'Switch off'|i18n( 'design/admin/graphql' )}<span class="a4-sr-only"> {$s.name|wash}</span></button>
                 {if $s.mutations}
-                <button type="submit" class="a4-btn a4-btn-small" name="MutationsOffButton[{$s.name|wash}]" value="1">{'Mutations off'|i18n( 'design/admin/graphql' )}<span class="a4-sr-only"> {$s.name|wash}</span></button>
+                <button type="submit" class="a4-btn a4-btn-small" name="MutationsOffButton[{$s.name|wash}]" value="1"><span class="a4-icon a4-bi-toggle-off" aria-hidden="true"></span>{'Mutations off'|i18n( 'design/admin/graphql' )}<span class="a4-sr-only"> {$s.name|wash}</span></button>
                 {else}
-                <button type="submit" class="a4-btn a4-btn-small" name="MutationsOnButton[{$s.name|wash}]" value="1">{'Mutations on'|i18n( 'design/admin/graphql' )}<span class="a4-sr-only"> {$s.name|wash}</span></button>
+                <button type="submit" class="a4-btn a4-btn-small" name="MutationsOnButton[{$s.name|wash}]" value="1"><span class="a4-icon a4-bi-toggle-on" aria-hidden="true"></span>{'Mutations on'|i18n( 'design/admin/graphql' )}<span class="a4-sr-only"> {$s.name|wash}</span></button>
                 {/if}
                 {else}
-                <button type="submit" class="a4-btn a4-btn-small a4-btn-primary" name="EnableButton[{$s.name|wash}]" value="1">{'Switch on'|i18n( 'design/admin/graphql' )}<span class="a4-sr-only"> {$s.name|wash}</span></button>
+                <button type="submit" class="a4-btn a4-btn-small a4-btn-primary" name="EnableButton[{$s.name|wash}]" value="1"><span class="a4-icon a4-bi-toggle-on" aria-hidden="true"></span>{'Switch on'|i18n( 'design/admin/graphql' )}<span class="a4-sr-only"> {$s.name|wash}</span></button>
                 {/if}
             </td>
             {/if}
@@ -109,7 +109,7 @@
     </div>
     {if $can_administrate}
     <form method="post" action={'graphql/playground'|ezurl} class="a4-card-foot a4-actions">
-        <button type="submit" class="a4-btn" name="ClearCacheButton" value="1">{'Clear the response cache'|i18n( 'design/admin/graphql' )}</button>
+        <button type="submit" class="a4-btn" name="ClearCacheButton" value="1"><span class="a4-icon a4-bi-eraser" aria-hidden="true"></span>{'Clear the response cache'|i18n( 'design/admin/graphql' )}</button>
     </form>
     {/if}
 </section>
@@ -142,7 +142,7 @@
                     <summary>{'Remove'|i18n( 'design/admin/graphql' )}</summary>
                     <div>
                         <label class="a4-check"><input type="checkbox" name="ConfirmRemovePersisted[{$q.hash|wash}]" value="1" /> {'Yes, remove this query'|i18n( 'design/admin/graphql' )}</label>
-                        <button type="submit" class="a4-btn a4-btn-small a4-btn-danger" name="RemovePersistedButton[{$q.hash|wash}]" value="1">{'Remove'|i18n( 'design/admin/graphql' )}</button>
+                        <button type="submit" class="a4-btn a4-btn-small a4-btn-danger" name="RemovePersistedButton[{$q.hash|wash}]" value="1"><span class="a4-icon a4-bi-trash" aria-hidden="true"></span>{'Remove'|i18n( 'design/admin/graphql' )}</button>
                     </div>
                 </details>{/if}</td>
             {/if}
@@ -190,12 +190,12 @@
             <td>{if $w.last}{$w.last.time|l10n( 'shortdatetime' )} <span class="a4-badge{if eq( $w.last.result, 'sent' )} is-ok{elseif eq( $w.last.result, 'retry' )} is-warn{else} is-bad{/if}">{$w.last.result|wash}</span>{else}<span class="a4-muted">{'never'|i18n( 'design/admin/graphql' )}</span>{/if}</td>
             {if $can_manage_webhooks}
             <td class="a4-actions">
-                <button type="submit" class="a4-btn a4-btn-small" name="TestWebhookButton[{$w.name|wash}]" value="1">{'Send a test'|i18n( 'design/admin/graphql' )}<span class="a4-sr-only"> {$w.name|wash}</span></button>
+                <button type="submit" class="a4-btn a4-btn-small" name="TestWebhookButton[{$w.name|wash}]" value="1"><span class="a4-icon a4-bi-clipboard-check" aria-hidden="true"></span>{'Send a test'|i18n( 'design/admin/graphql' )}<span class="a4-sr-only"> {$w.name|wash}</span></button>
                 <details class="a4-confirm">
                     <summary>{'Remove'|i18n( 'design/admin/graphql' )}</summary>
                     <div>
                         <label class="a4-check"><input type="checkbox" name="ConfirmRemoveWebhook[{$w.name|wash}]" value="1" /> {'Yes, remove this webhook'|i18n( 'design/admin/graphql' )}</label>
-                        <button type="submit" class="a4-btn a4-btn-small a4-btn-danger" name="RemoveWebhookButton[{$w.name|wash}]" value="1">{'Remove'|i18n( 'design/admin/graphql' )}</button>
+                        <button type="submit" class="a4-btn a4-btn-small a4-btn-danger" name="RemoveWebhookButton[{$w.name|wash}]" value="1"><span class="a4-icon a4-bi-trash" aria-hidden="true"></span>{'Remove'|i18n( 'design/admin/graphql' )}</button>
                     </div>
                 </details>
             </td>
@@ -232,7 +232,7 @@
                 <option value="">{'Every siteaccess'|i18n( 'design/admin/graphql' )}</option>
                 {foreach $known_siteaccesses as $s}<option value="{$s|wash}">{$s|wash}</option>{/foreach}
             </select></div>
-        <div class="a4-actions"><button type="submit" class="a4-btn a4-btn-primary" name="AddWebhookButton" value="1">{'Add'|i18n( 'design/admin/graphql' )}</button></div>
+        <div class="a4-actions"><button type="submit" class="a4-btn a4-btn-primary" name="AddWebhookButton" value="1"><span class="a4-icon a4-bi-plus-lg" aria-hidden="true"></span>{'Add'|i18n( 'design/admin/graphql' )}</button></div>
     </div>
     {/if}
     {if $deliveries|count}
@@ -329,7 +329,7 @@
                 <textarea id="exp-graphql-variables" class="a4-graphql-variables" name="variables" spellcheck="false" autocapitalize="off"></textarea>
             </div>
             <div class="a4-actions">
-                <button type="submit" class="a4-btn a4-btn-primary" id="exp-graphql-run">{'Run'|i18n( 'design/admin/graphql' )}</button>
+                <button type="submit" class="a4-btn a4-btn-primary" id="exp-graphql-run"><span class="a4-icon a4-bi-play-fill" aria-hidden="true"></span>{'Run'|i18n( 'design/admin/graphql' )}</button>
                 <span class="a4-meta">{'The query runs with your rights, signed in with this session.'|i18n( 'design/admin/graphql' )}</span>
             </div>
         </div>

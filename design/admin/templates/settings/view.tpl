@@ -79,7 +79,7 @@
         </select>
     </div>
     <div class="a4-field">
-        <div class="a4-actions"><button type="submit" class="a4-btn a4-btn-primary" name="ChangeINIFile" value="1">{'Show settings'|i18n( 'design/admin/settings' )}</button></div>
+        <div class="a4-actions"><button type="submit" class="a4-btn a4-btn-primary" name="ChangeINIFile" value="1"><span class="a4-icon a4-bi-gear" aria-hidden="true"></span>{'Show settings'|i18n( 'design/admin/settings' )}</button></div>
     </div>
 </div>
 </form>
@@ -161,8 +161,8 @@
     <div class="a4-field">
         <label class="a4-check"><input type="checkbox" name="changed" value="1"{if $changed_only} checked="checked"{/if} />{'Only settings changed from the default'|i18n( 'design/admin/settings' )}</label>
         <div class="a4-actions">
-            <button type="submit" class="a4-btn a4-btn-primary">{'Show'|i18n( 'design/admin/settings' )}</button>
-            {if or( $filtered, $compare_with, $search_all )}<a class="a4-btn" href={$base_url|ezurl}>{'Show all'|i18n( 'design/admin/settings' )}</a>{/if}
+            <button type="submit" class="a4-btn a4-btn-primary"><span class="a4-icon a4-bi-box-arrow-in-right" aria-hidden="true"></span>{'Show'|i18n( 'design/admin/settings' )}</button>
+            {if or( $filtered, $compare_with, $search_all )}<a class="a4-btn" href={$base_url|ezurl}><span class="a4-icon a4-bi-box-arrow-in-right" aria-hidden="true"></span>{'Show all'|i18n( 'design/admin/settings' )}</a>{/if}
         </div>
     </div>
 </div>
@@ -248,7 +248,7 @@
     <h3 class="a4-h3" id="{$b.anchor|wash}-h">[{$b.name|wash}]</h3>
     <div class="a4-actions">
         <span class="a4-muted">{if ne( $b.settings|count, $b.total )}{'%shown of %total settings'|i18n( 'design/admin/settings',, hash( '%shown', $b.settings|count, '%total', $b.total ) )|wash}{else}{'%total settings'|i18n( 'design/admin/settings',, hash( '%total', $b.total ) )|wash}{/if}</span>
-        {if and( $can_edit, is_set( $settings[$b.name] ), $settings[$b.name].editable )}<a class="a4-btn a4-btn-small" href={concat( 'settings/edit/', $current_siteaccess, '/', $ini_file, '/', $b.name )|ezurl} title="{'Add setting'|i18n( 'design/admin/settings' )|wash}">{'Add setting'|i18n( 'design/admin/settings' )}</a>{/if}
+        {if and( $can_edit, is_set( $settings[$b.name] ), $settings[$b.name].editable )}<a class="a4-btn a4-btn-small" href={concat( 'settings/edit/', $current_siteaccess, '/', $ini_file, '/', $b.name )|ezurl} title="{'Add setting'|i18n( 'design/admin/settings' )|wash}"><span class="a4-icon a4-bi-plus-lg" aria-hidden="true"></span>{'Add setting'|i18n( 'design/admin/settings' )}</a>{/if}
     </div>
 </div>
 <ul class="a4-plain">
@@ -317,7 +317,7 @@
     </div>
     <div class="a4-settings-set-side">
         {if and( ne( $row.kind, 'plain' ), $row.sources )}<span class="a4-muted a4-settings-set-from">{'from'|i18n( 'design/admin/settings' )}</span>{foreach $row.sources as $source}{include uri='design:settings/exp_origin.tpl' origin=$source}{/foreach}{else}{include uri='design:settings/exp_origin.tpl' origin=$row.origin}{/if}
-        {if and( $can_edit, $row.editable )}<a class="a4-btn a4-btn-small" href={concat( 'settings/edit/', $current_siteaccess, '/', $ini_file, '/', $b.name, '/', $row.name, '/', $row.edit_placement )|ezurl} aria-label="{'Edit %setting'|i18n( 'design/admin/settings',, hash( '%setting', $row.name ) )|wash}" title="{'Edit %setting'|i18n( 'design/admin/settings',, hash( '%setting', $row.name ) )|wash}">{'Edit'|i18n( 'design/admin/settings' )}</a>{/if}
+        {if and( $can_edit, $row.editable )}<a class="a4-btn a4-btn-small" href={concat( 'settings/edit/', $current_siteaccess, '/', $ini_file, '/', $b.name, '/', $row.name, '/', $row.edit_placement )|ezurl} aria-label="{'Edit %setting'|i18n( 'design/admin/settings',, hash( '%setting', $row.name ) )|wash}" title="{'Edit %setting'|i18n( 'design/admin/settings',, hash( '%setting', $row.name ) )|wash}"><span class="a4-icon a4-bi-pencil" aria-hidden="true"></span>{'Edit'|i18n( 'design/admin/settings' )}</a>{/if}
     </div>
 </li>
 {/foreach}
@@ -329,7 +329,7 @@
 {if $can_edit}
 <div class="a4-toolbar is-bottom">
     <p class="a4-meta">{'Remove takes a ticked setting out of settings/override or the siteaccess file that sets it last; the value of the next file down, or the default, takes over. Settings from settings/%file and from extensions cannot be removed here.'|i18n( 'design/admin/settings',, hash( '%file', $ini_file ) )|wash}</p>
-    <button type="submit" class="a4-btn a4-btn-outline-danger" name="RemoveButton" value="1">{'Remove selected'|i18n( 'design/admin/settings' )}</button>
+    <button type="submit" class="a4-btn a4-btn-outline-danger" name="RemoveButton" value="1"><span class="a4-icon a4-bi-trash" aria-hidden="true"></span>{'Remove selected'|i18n( 'design/admin/settings' )}</button>
 </div>
 {/if}
 </form>

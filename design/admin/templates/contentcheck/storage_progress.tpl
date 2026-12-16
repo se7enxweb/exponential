@@ -21,8 +21,8 @@
 <input type="hidden" name="Show" value="{$show|wash}" />
 <div class="a4-toolbar is-bottom">
     <div class="a4-actions">
-        <button type="submit" class="a4-btn a4-btn-primary" name="ContinueButton" value="1" data-a4-autocontinue="1">{'Continue the scan'|i18n( 'kernel/contentcheck' )}</button>
-        <button type="submit" class="a4-btn" name="CancelButton" value="1" data-a4-stop="1">{'Stop here'|i18n( 'kernel/contentcheck' )}</button>
+        <button type="submit" class="a4-btn a4-btn-primary" name="ContinueButton" value="1" data-a4-autocontinue="1"><span class="a4-icon a4-bi-chevron-right" aria-hidden="true"></span>{'Continue the scan'|i18n( 'kernel/contentcheck' )}</button>
+        <button type="submit" class="a4-btn" name="CancelButton" value="1" data-a4-stop="1"><span class="a4-icon a4-bi-x-lg" aria-hidden="true"></span>{'Stop here'|i18n( 'kernel/contentcheck' )}</button>
     </div>
     <p class="a4-meta">{'The scan goes on by itself. Stop it at any time; it can be continued later.'|i18n( 'kernel/contentcheck' )}</p>
 </div>

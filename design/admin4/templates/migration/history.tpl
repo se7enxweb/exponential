@@ -61,10 +61,10 @@
                 {if and( $can_run, $run.resumable, $running|not )}
                 <form method="post" action={'migration/run'|ezurl}>
                     <input type="hidden" name="ResumeRunID" value="{$run.run_id|wash}" />
-                    <button type="submit" class="a4-btn a4-btn-small" name="ResumeButton" value="1">{'Resume'|i18n( 'design/admin/migration' )}<span class="a4-sr-only"> {$run.run_id|wash}</span></button>
+                    <button type="submit" class="a4-btn a4-btn-small" name="ResumeButton" value="1"><span class="a4-icon a4-bi-play-fill" aria-hidden="true"></span>{'Resume'|i18n( 'design/admin/migration' )}<span class="a4-sr-only"> {$run.run_id|wash}</span></button>
                 </form>
                 {/if}
-                {if and( $can_rollback, $run.caption_pre, ne( $run.state, 'running' ) )}<a class="a4-btn a4-btn-small" href={concat( 'migration/rollback/', $run.run_id )|ezurl}>{'Roll back'|i18n( 'design/admin/migration' )}<span class="a4-sr-only"> {$run.run_id|wash}</span></a>{/if}
+                {if and( $can_rollback, $run.caption_pre, ne( $run.state, 'running' ) )}<a class="a4-btn a4-btn-small" href={concat( 'migration/rollback/', $run.run_id )|ezurl}><span class="a4-icon a4-bi-arrow-left" aria-hidden="true"></span>{'Roll back'|i18n( 'design/admin/migration' )}<span class="a4-sr-only"> {$run.run_id|wash}</span></a>{/if}
             </td>
         </tr>
         {/foreach}

@@ -29,7 +29,7 @@
         {if $sa.selected}
         <span class="a4-badge is-info">{'Shown below'|i18n( 'design/admin/visual/menuconfig' )}</span>
         {else}
-        <a class="a4-btn a4-btn-small" href={concat( '/visual/menuconfig/(siteaccess)/', $sa.siteaccess )|ezurl}>{'Show its settings'|i18n( 'design/admin/visual/menuconfig' )}<span class="a4-sr-only"> ({$sa.siteaccess|wash})</span></a>
+        <a class="a4-btn a4-btn-small" href={concat( '/visual/menuconfig/(siteaccess)/', $sa.siteaccess )|ezurl}><span class="a4-icon a4-bi-gear" aria-hidden="true"></span>{'Show its settings'|i18n( 'design/admin/visual/menuconfig' )}<span class="a4-sr-only"> ({$sa.siteaccess|wash})</span></a>
         {/if}
     </div>
 </li>

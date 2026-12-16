@@ -83,8 +83,8 @@
 
 <div class="a4-toolbar is-bottom">
     <div class="a4-actions">
-        <button type="submit" class="a4-btn a4-btn-primary" name="StoreButton" value="1">{if $is_new}{'Create section'|i18n( 'design/admin/section/edit' )}{else}{'Save section'|i18n( 'design/admin/section/edit' )}{/if}</button>
-        <button type="submit" class="a4-btn" name="CancelButton" value="1" formnovalidate="formnovalidate">{'Cancel'|i18n( 'design/admin/section/edit' )}</button>
+        <button type="submit" class="a4-btn a4-btn-primary" name="StoreButton" value="1"><span class="a4-icon a4-bi-floppy" aria-hidden="true"></span>{if $is_new}{'Create section'|i18n( 'design/admin/section/edit' )}{else}{'Save section'|i18n( 'design/admin/section/edit' )}{/if}</button>
+        <button type="submit" class="a4-btn" name="CancelButton" value="1" formnovalidate="formnovalidate"><span class="a4-icon a4-bi-x-lg" aria-hidden="true"></span>{'Cancel'|i18n( 'design/admin/section/edit' )}</button>
     </div>
     <p class="a4-meta">{'Cancel goes back to the section list without saving.'|i18n( 'design/admin/section/edit' )}</p>
 </div>

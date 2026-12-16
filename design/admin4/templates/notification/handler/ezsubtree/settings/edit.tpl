@@ -20,8 +20,8 @@
         <input type="hidden" name="RemoveRule_{$handler.id_string}" value="1" />
         <input type="hidden" name="UseConfirm" value="1" />
         <div class="a4-actions">
-            <input class="a4-btn a4-btn-outline-danger" type="submit" name="ConfirmRemoveRule" value="{'Remove'|i18n( 'design/admin/notification/settings' )}" />
-            <input class="a4-btn" type="submit" name="CancelRemoveRule" value="{'Cancel'|i18n( 'design/admin/notification/settings' )}" />
+            <button class="a4-btn a4-btn-outline-danger" type="submit" name="ConfirmRemoveRule" value="{'Remove'|i18n( 'design/admin/notification/settings' )}"><span class="a4-icon a4-bi-trash" aria-hidden="true"></span>{'Remove'|i18n( 'design/admin/notification/settings' )}</button>
+            <button class="a4-btn" type="submit" name="CancelRemoveRule" value="{'Cancel'|i18n( 'design/admin/notification/settings' )}"><span class="a4-icon a4-bi-x-lg" aria-hidden="true"></span>{'Cancel'|i18n( 'design/admin/notification/settings' )}</button>
         </div>
     </form>
 {/if}
@@ -38,9 +38,9 @@
         {/foreach}
             </select>
     {/if}
-            <input class="a4-btn" type="submit" name="FilterSubscriptions" value="{'Filter'|i18n( 'design/admin/notification/settings' )}" />
+            <button class="a4-btn" type="submit" name="FilterSubscriptions" value="{'Filter'|i18n( 'design/admin/notification/settings' )}"><span class="a4-icon a4-bi-search" aria-hidden="true"></span>{'Filter'|i18n( 'design/admin/notification/settings' )}</button>
     {if or( $q|ne( '' ), $cls|ne( '' ) )}
-            <input class="a4-btn" type="submit" name="ClearFilter" value="{'Show all'|i18n( 'design/admin/notification/settings' )}" />
+            <button class="a4-btn" type="submit" name="ClearFilter" value="{'Show all'|i18n( 'design/admin/notification/settings' )}"><span class="a4-icon a4-bi-eraser" aria-hidden="true"></span>{'Show all'|i18n( 'design/admin/notification/settings' )}</button>
     {/if}
         </form>
     </div>
@@ -82,9 +82,9 @@
         </div>
 {/if}
         <div class="a4-actions">
-            <input class="a4-btn a4-btn-primary" type="submit" name="NewRule_{$handler.id_string}" value="{'Add items'|i18n( 'design/admin/notification/settings' )}" title="{'Add items to your personal notification list.'|i18n( 'design/admin/notification/settings' )|wash}" />
+            <button class="a4-btn a4-btn-primary" type="submit" name="NewRule_{$handler.id_string}" value="{'Add items'|i18n( 'design/admin/notification/settings' )}" title="{'Add items to your personal notification list.'|i18n( 'design/admin/notification/settings' )|wash}"><span class="a4-icon a4-bi-plus-lg" aria-hidden="true"></span>{'Add items'|i18n( 'design/admin/notification/settings' )}</button>
 {if $subscriptions|count|gt( 0 )}
-            <input class="a4-btn a4-btn-outline-danger" type="submit" name="RemoveRule_{$handler.id_string}" value="{'Remove selected'|i18n( 'design/admin/notification/settings' )}" title="{'Remove selected items.'|i18n( 'design/admin/notification/settings' )|wash}" />
+            <button class="a4-btn a4-btn-outline-danger" type="submit" name="RemoveRule_{$handler.id_string}" value="{'Remove selected'|i18n( 'design/admin/notification/settings' )}" title="{'Remove selected items.'|i18n( 'design/admin/notification/settings' )|wash}"><span class="a4-icon a4-bi-trash" aria-hidden="true"></span>{'Remove selected'|i18n( 'design/admin/notification/settings' )}</button>
 {/if}
         </div>
     </form>

@@ -8,7 +8,7 @@
         <h1 class="a4-pagehead-title context-title">{'Build %name'|i18n( 'design/admin/staticpublish',, hash( '%name', $target.name ) )|wash}</h1>
         <p class="a4-pagehead-sub">{'A build fetches every page of %site as a visitor who is not signed in sees it, rewrites the links, copies the files and writes the result to the target\'s folder. Nothing is published until you check the build and press Publish.'|i18n( 'design/admin/staticpublish',, hash( '%site', $target.siteaccess ) )|wash}</p>
     </div>
-    <div class="a4-pagehead-actions"><a class="a4-btn" href={'exphelp/viewer/help/static-publishing/build-preview-and-publish.md'|ezurl}>{'Help'|i18n( 'design/admin/staticpublish' )}</a></div>
+    <div class="a4-pagehead-actions"><a class="a4-btn" href={'exphelp/viewer/help/static-publishing/build-preview-and-publish.md'|ezurl}><span class="a4-icon a4-bi-question-circle" aria-hidden="true"></span>{'Help'|i18n( 'design/admin/staticpublish' )}</a></div>
 </div>
 
 {include uri='design:staticpublish/parts/tabs.tpl' target=$target view=$view}
@@ -25,9 +25,9 @@
     </div>
     <div class="a4-card-foot a4-actions">
         <form method="post" action={concat( 'staticpublish/build/', $target.id )|ezurl}>
-            <button type="submit" class="a4-btn a4-btn-primary" name="BuildButton" value="1"{if or( $job_running, $enabled|not, $target.errors|count )} disabled="disabled"{/if}>{'Build'|i18n( 'design/admin/staticpublish' )}</button>
+            <button type="submit" class="a4-btn a4-btn-primary" name="BuildButton" value="1"{if or( $job_running, $enabled|not, $target.errors|count )} disabled="disabled"{/if}><span class="a4-icon a4-bi-play-fill" aria-hidden="true"></span>{'Build'|i18n( 'design/admin/staticpublish' )}</button>
         </form>
-        {if and( $job, $job.ended, eq( $job.exit, 0 ) )}<a class="a4-btn" href={concat( 'staticpublish/preview/', $target.id )|ezurl}>{'Preview the build'|i18n( 'design/admin/staticpublish' )}</a>{/if}
+        {if and( $job, $job.ended, eq( $job.exit, 0 ) )}<a class="a4-btn" href={concat( 'staticpublish/preview/', $target.id )|ezurl}><span class="a4-icon a4-bi-eye" aria-hidden="true"></span>{'Preview the build'|i18n( 'design/admin/staticpublish' )}</a>{/if}
     </div>
 </section>
 

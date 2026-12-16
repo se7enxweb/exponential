@@ -90,11 +90,11 @@
     <p class="a4-meta">{if $is_new}{'Cancel goes back to the list of groups without creating anything.'|i18n( 'design/admin/state/group_edit' )}{else}{'Cancel goes back to the list of groups without saving.'|i18n( 'design/admin/state/group_edit' )}{/if}</p>
     <div class="a4-actions">
         {if $is_new}
-        <button type="submit" class="a4-btn a4-btn-primary" name="StoreButton" value="1" title="{'Create this state group.'|i18n( 'design/admin/state/group_edit' )|wash}">{'Create'|i18n( 'design/admin/state/group_edit' )}</button>
-        <button type="submit" class="a4-btn" name="CancelButton" value="1" formnovalidate="formnovalidate" title="{'Cancel creating this state group.'|i18n( 'design/admin/state/group_edit' )|wash}">{'Cancel'|i18n( 'design/admin/state/group_edit' )}</button>
+        <button type="submit" class="a4-btn a4-btn-primary" name="StoreButton" value="1" title="{'Create this state group.'|i18n( 'design/admin/state/group_edit' )|wash}"><span class="a4-icon a4-bi-floppy" aria-hidden="true"></span>{'Create'|i18n( 'design/admin/state/group_edit' )}</button>
+        <button type="submit" class="a4-btn" name="CancelButton" value="1" formnovalidate="formnovalidate" title="{'Cancel creating this state group.'|i18n( 'design/admin/state/group_edit' )|wash}"><span class="a4-icon a4-bi-x-lg" aria-hidden="true"></span>{'Cancel'|i18n( 'design/admin/state/group_edit' )}</button>
         {else}
-        <button type="submit" class="a4-btn a4-btn-primary" name="StoreButton" value="1" title="{'Save changes to this state group.'|i18n( 'design/admin/state/group_edit' )|wash}">{'Save changes'|i18n( 'design/admin/state/group_edit' )}</button>
-        <button type="submit" class="a4-btn" name="CancelButton" value="1" formnovalidate="formnovalidate" title="{'Cancel saving any changes.'|i18n( 'design/admin/state/group_edit' )|wash}">{'Cancel'|i18n( 'design/admin/state/group_edit' )}</button>
+        <button type="submit" class="a4-btn a4-btn-primary" name="StoreButton" value="1" title="{'Save changes to this state group.'|i18n( 'design/admin/state/group_edit' )|wash}"><span class="a4-icon a4-bi-floppy" aria-hidden="true"></span>{'Save changes'|i18n( 'design/admin/state/group_edit' )}</button>
+        <button type="submit" class="a4-btn" name="CancelButton" value="1" formnovalidate="formnovalidate" title="{'Cancel saving any changes.'|i18n( 'design/admin/state/group_edit' )|wash}"><span class="a4-icon a4-bi-x-lg" aria-hidden="true"></span>{'Cancel'|i18n( 'design/admin/state/group_edit' )}</button>
         {/if}
     </div>
 </div>
