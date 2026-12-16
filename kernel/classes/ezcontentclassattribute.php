@@ -356,9 +356,14 @@ class eZContentClassAttribute extends eZPersistentObject
             {
                 $encryptionChange = expEncryptionAttributeSettings::storeVersioned( $this->ID, $version );
                 if ( $encryptionChange !== null )
+                {
                     expEncryptionAudit::record( 'attribute.settings', array( 'context' => expEncryptionContent::context( $this->ID ),
                                                                              'details' => array( 'before' => json_encode( $encryptionChange['before'] ),
                                                                                                  'after' => json_encode( $encryptionChange['after'] ) ) ) );
+                    // Encrypt turned on or off: the stored values follow, in the background with expqueue
+                    if ( (int)$version === eZContentClass::VERSION_STATUS_DEFINED )
+                        expEncryptionReencrypt::settingsChanged( $this->ID, $encryptionChange );
+                }
             }
         }
         catch ( Throwable $e )

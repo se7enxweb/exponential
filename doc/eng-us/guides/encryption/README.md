@@ -56,6 +56,17 @@ information by users with `encryption/decrypt` on the form. The mail a form send
 encrypted value in clear: by default it has a notice with a link to read the submission after signing in
 (`encryption.ini [MailSettings] MissingKeyFallback=notice`; `plain` sends the values, `refuse` leaves them out).
 
+## Turning Encrypt on or off, and rotating the key
+
+Storing the class after checking or unchecking **Encrypt** brings the stored values in line: with the job queue
+(expqueue) active, a background job (`encryption.reencrypt`, with progress in Setup > Job queue) encrypts or
+decrypts every version, draft and translation; without it, the class store does it at once for up to
+`[PerformanceSettings] SyncLimit` values (1000) and records in the audit what to run for more.
+
+```bash
+./console exp:encryption:keys:rotate     # a new site key; the old one retired (it still decrypts); every value re-encrypted
+```
+
 ## Who sees what
 
 | Who | Sees |
