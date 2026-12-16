@@ -348,6 +348,24 @@ class expEncryptionContent
     }
 
     /**
+     * Whether a collection (form submission) holds a value stored encrypted.
+     *
+     * @param eZInformationCollection|null $collection
+     * @return bool
+     */
+    public static function collectionHasProtected( $collection )
+    {
+        if ( !$collection instanceof eZInformationCollection )
+            return false;
+        foreach ( (array)$collection->informationCollectionAttributes() as $attribute )
+        {
+            if ( $attribute instanceof eZInformationCollectionAttribute && expEncryptionEnvelope::looksLike( $attribute->rawAttribute( 'data_text' ) ) )
+                return true;
+        }
+        return false;
+    }
+
+    /**
      * eZPersistentObject::storeObject() is about to write a collected value (eZInformationCollectionAttribute): the
      * value of a class attribute with "Encrypt" on becomes an envelope of the context ica:<class attribute id>.
      *

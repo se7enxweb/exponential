@@ -61,6 +61,15 @@ gelesen. Die Mail, die ein Formular an seinen Empfänger schickt, enthält einen
 standardmäßig steht dort ein Hinweis mit einem Link, um die Einsendung nach der Anmeldung zu lesen
 (`encryption.ini [MailSettings] MissingKeyFallback=notice`; `plain` sendet die Werte, `refuse` lässt sie weg).
 
+## Verschlüsselte Mail
+
+Hat jeder Empfänger der Mail eines Formulars einen Schlüssel, geht die Mail verschlüsselt mit den Werten selbst
+hinaus: PGP/MIME (`encryption.ini [MailSettings] Format=pgpmime`, der Standard) für ihre OpenPGP-Schlüssel oder S/MIME
+(`Format=smime`) für ihre X.509-Zertifikate. Der Schlüssel eines Empfängers ist ein öffentlicher Schlüssel des Benutzers
+mit dieser Adresse (importiert für `user:<id>`) oder einer, der in `[MailSettings] RecipientKeys[<e-mail>]=<key id>`
+steht. Hat ein Empfänger keinen Schlüssel, geht die Mail stattdessen mit dem Hinweis und dem Link hinaus. Das gilt für
+SMTP, sendmail und den Datei-Transport gleichermaßen.
+
 ## Verschlüsseln ein- oder ausschalten und den Schlüssel wechseln
 
 Wird die Klasse nach dem An- oder Abwählen von **Verschlüsseln** gespeichert, folgen die gespeicherten Werte: mit

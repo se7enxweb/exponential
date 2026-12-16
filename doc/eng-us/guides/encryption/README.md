@@ -56,6 +56,14 @@ information by users with `encryption/decrypt` on the form. The mail a form send
 encrypted value in clear: by default it has a notice with a link to read the submission after signing in
 (`encryption.ini [MailSettings] MissingKeyFallback=notice`; `plain` sends the values, `refuse` leaves them out).
 
+## Encrypted mail
+
+When every receiver of a form's mail has a key, the mail is sent encrypted with the values themselves: PGP/MIME
+(`encryption.ini [MailSettings] Format=pgpmime`, the default) to their OpenPGP keys, or S/MIME (`Format=smime`) to
+their X.509 certificates. A receiver's key is a public key of the user with that address (imported for
+`user:<id>`) or one named in `[MailSettings] RecipientKeys[<e-mail>]=<key id>`. When one receiver has no key, the mail
+goes out with the notice and the link instead. The same works through SMTP, sendmail and the file transport.
+
 ## Turning Encrypt on or off, and rotating the key
 
 Storing the class after checking or unchecking **Encrypt** brings the stored values in line: with the job queue
