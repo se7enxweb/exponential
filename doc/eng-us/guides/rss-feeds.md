@@ -51,7 +51,7 @@ A feed is the same for every visitor, so `rss/feed` lets a shared cache in front
 response cache, a proxy, a CDN) keep it: it answers `Cache-Control: public, max-age=<n>` with an `Expires` header, where
 `<n>` is `site.ini [RSSSettings] HTTPCacheMaxAge` (seconds), or `CacheTime` when that setting is not set, less the age
 of the cached copy it sends, so no copy outlives that lifetime. `HTTPCacheMaxAge=0` keeps the earlier `no-cache`
-headers. The setting is not in the shipped `site.ini`; add it in an override:
+headers. The shipped `site.ini` leaves it empty (CacheTime applies); set it in an override:
 
 ```ini
 # settings/override/site.ini.append.php

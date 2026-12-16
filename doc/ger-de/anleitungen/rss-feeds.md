@@ -52,8 +52,8 @@ Antwort-Cache von Exponential Velocity, einen Proxy, ein CDN) ihn behalten: Die 
 `Cache-Control: public, max-age=<n>` mit einem `Expires`-Header, wobei `<n>` der Wert von
 `site.ini [RSSSettings] HTTPCacheMaxAge` (Sekunden) ist, oder `CacheTime`, wenn diese Einstellung nicht gesetzt ist,
 abzüglich des Alters der gesendeten zwischengespeicherten Kopie, damit keine Kopie diese Lebensdauer überdauert.
-`HTTPCacheMaxAge=0` behält die bisherigen `no-cache`-Header. Die Einstellung steht nicht in der ausgelieferten
-`site.ini`; setzen Sie sie in einem Override:
+`HTTPCacheMaxAge=0` behält die bisherigen `no-cache`-Header. Die ausgelieferte `site.ini` lässt die Einstellung
+leer (dann gilt `CacheTime`); setzen Sie sie in einem Override:
 
 ```ini
 # settings/override/site.ini.append.php
