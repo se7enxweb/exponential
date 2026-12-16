@@ -476,6 +476,11 @@ Resources:
         SigningProtocol: sigv4
   Distribution:
     Type: AWS::CloudFront::Distribution
+    Metadata:
+      cfn-lint:
+        config:
+          # CertificateArn is only used when DomainName is set (HasDomain); its empty default never reaches CloudFront
+          ignore_checks: [W1030]
     Properties:
       DistributionConfig:
         Enabled: true
