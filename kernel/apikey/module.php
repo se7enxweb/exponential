@@ -30,6 +30,8 @@ $ViewList['list'] = array(
     'post_action_parameters' => array( 'CreateKey' => array( 'Name' => 'ApiKeyName',
                                                              'Scopes' => 'ApiKeyScopes',
                                                              'SiteAccesses' => 'ApiKeySiteAccesses',
+                                                             'Classes' => 'ApiKeyClasses',
+                                                             'Sections' => 'ApiKeySections',
                                                              'Expiry' => 'ApiKeyExpiry',
                                                              'Nonce' => 'ApiKeyNonce' ),
                                        'RevokeKey' => array( 'KeyID' => 'RevokeKeyButton' ),

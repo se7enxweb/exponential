@@ -79593,6 +79593,22 @@ Sie müssen die Klasse des Knotens mit der Tauschfunktion ändern.</translation>
 <context>
     <name>design/standard/apikey</name>
     <message>
+        <source>Content classes</source>
+        <translation>Inhaltsklassen</translation>
+    </message>
+    <message>
+        <source>Sections</source>
+        <translation>Sektionen</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every class you may read. Chosen: only these, in every API and in the contract the key reads.</source>
+        <translation>Keine gewählt: Der Schlüssel erreicht jede Klasse, die Sie lesen dürfen. Gewählt: nur diese, in jeder API und im Vertrag, den der Schlüssel liest.</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every section you may read. Chosen: only content in these sections.</source>
+        <translation>Keine gewählt: Der Schlüssel erreicht jede Sektion, die Sie lesen dürfen. Gewählt: nur Inhalte in diesen Sektionen.</translation>
+    </message>
+    <message>
         <source>API access</source>
         <translation>API-Zugang</translation>
     </message>

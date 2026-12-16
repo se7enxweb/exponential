@@ -120,6 +120,8 @@
                     <ul class="ak-badges">{foreach $key.scope_list as $scope}<li class="ak-badge ak-badge-info">{if is_set( $scope_catalogue[$scope] )}{$scope_catalogue[$scope].name|wash}{else}{$scope|wash}{/if}</li>{/foreach}{if $key.is_public}<li class="ak-badge ak-badge-warn">{'Public'|i18n( 'design/admin/staticpublish' )}</li>{/if}</ul>
                 </dd></div>
                 {if $key.siteaccess_list|count}<div><dt>{'Siteaccesses'|i18n( 'design/admin/setup/info' )}</dt><dd><ul class="ak-badges">{foreach $key.siteaccess_list as $sa}<li class="ak-badge">{$sa|wash}</li>{/foreach}</ul></dd></div>{/if}
+                {if $key.class_list|count}<div><dt>{'Content classes'|i18n( 'design/standard/apikey' )}</dt><dd><ul class="ak-badges">{foreach $key.class_list as $identifier}<li class="ak-badge">{$identifier|wash}</li>{/foreach}</ul></dd></div>{/if}
+                {if $key.section_list|count}<div><dt>{'Sections'|i18n( 'design/standard/apikey' )}</dt><dd><ul class="ak-badges">{foreach $key.section_list as $section_id}<li class="ak-badge">{if is_set( $known_sections[$section_id] )}{$known_sections[$section_id]|wash}{else}{$section_id}{/if}</li>{/foreach}</ul></dd></div>{/if}
                 <div><dt>{'Made'|i18n( 'design/standard/apikey' )}</dt><dd>{$key.created|l10n( shortdatetime )}</dd></div>
                 <div><dt>{'Last used'|i18n( 'design/standard/apikey' )}</dt><dd>{if $key.last_used|gt(0)}{$key.last_used|l10n( shortdatetime )}{if $key.last_ip|ne('')}<br /><span class="ak-muted">{'from %address'|i18n( 'design/standard/apikey',, hash( '%address', $key.last_ip ) )|wash}</span>{/if}{else}<span class="ak-muted">{'Never'|i18n( 'design/standard/apikey' )}</span>{/if}</dd></div>
                 <div><dt>{if $ak_status|eq('revoked')}{'Revoked'|i18n( 'design/standard/apikey' )}{else}{'Expires'|i18n( 'design/standard/apikey' )}{/if}</dt><dd>
@@ -178,6 +180,24 @@
             </ul>
         </fieldset>
         {/if}
+        <div class="ak-field">
+            <label for="ak-classes">{'Content classes'|i18n( 'design/standard/apikey' )}</label>
+            <select id="ak-classes" name="ApiKeyClasses[]" multiple="multiple" size="6" aria-describedby="ak-classes-hint">
+            {foreach $known_classes as $identifier => $class_name}
+                <option value="{$identifier|wash}"{if $form.classes|contains( $identifier )} selected="selected"{/if}>{$class_name|wash} ({$identifier|wash})</option>
+            {/foreach}
+            </select>
+            <span class="ak-hint" id="ak-classes-hint">{'None chosen: the key reaches every class you may read. Chosen: only these, in every API and in the contract the key reads.'|i18n( 'design/standard/apikey' )}</span>
+        </div>
+        <div class="ak-field">
+            <label for="ak-sections">{'Sections'|i18n( 'design/standard/apikey' )}</label>
+            <select id="ak-sections" name="ApiKeySections[]" multiple="multiple" size="4" aria-describedby="ak-sections-hint">
+            {foreach $known_sections as $section_id => $section_name}
+                <option value="{$section_id}"{if $form.sections|contains( $section_id )} selected="selected"{/if}>{$section_name|wash}</option>
+            {/foreach}
+            </select>
+            <span class="ak-hint" id="ak-sections-hint">{'None chosen: the key reaches every section you may read. Chosen: only content in these sections.'|i18n( 'design/standard/apikey' )}</span>
+        </div>
         <div class="ak-field">
             <label for="ak-expiry">{'Valid for'|i18n( 'design/standard/apikey' )}</label>
             <select id="ak-expiry" name="ApiKeyExpiry">

@@ -374,7 +374,7 @@ npx exponential-codegen --openapi https://www.example.com/api/openapi.json --out
 ```
 
 The site's `/api/openapi.json` contains its classes and the operations of its switched-on sets, readable by
-signed-in requests by default ([The content REST API and the contract](rest-and-openapi.md#generating-clients)).
+every request by default (each sees the classes it may read) ([The content REST API and the contract](rest-and-openapi.md#generating-clients)).
 
 ### How the kernel lines up with @exponentialcms/api 1.0.3
 

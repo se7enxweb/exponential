@@ -130,7 +130,7 @@ class Playground extends \Exponential\Runnable\ModuleView
                                                                                                       '%default' => \expGraphQL::intSetting( 'DefaultListLimit', 25 ) ) ) ),
             array( 'label' => $t( 'Requests per user or key' ), 'value' => $rate( \expGraphQL::setting( 'RateLimit', 600 ) ) ),
             array( 'label' => $t( 'Requests per anonymous address' ), 'value' => $rate( \expGraphQL::setting( 'RateLimitAnonymous', 120 ) ) ),
-            array( 'label' => $t( 'Introspection' ), 'value' => (string)\expGraphQL::setting( 'Introspection', 'signed-in' ) ),
+            array( 'label' => $t( 'Introspection' ), 'value' => (string)\expGraphQL::setting( 'Introspection', 'enabled' ) ),
             array( 'label' => $t( 'Persisted queries only' ), 'value' => (string)\expGraphQL::setting( 'PersistedQueriesOnly', 'disabled' ) ),
             array( 'label' => $t( 'Largest query' ), 'value' => $t( '%bytes bytes', array( '%bytes' => \expGraphQL::intSetting( 'MaxQueryLength', \expGraphQLServer::MAX_QUERY_BYTES ) ) ) ),
             array( 'label' => $t( 'Largest upload' ), 'value' => $t( '%bytes bytes', array( '%bytes' => \expGraphQLUpload::maxBytes() ) ) ),
