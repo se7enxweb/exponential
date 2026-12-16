@@ -34,7 +34,7 @@ b7540fdcef018ec86a7185ccc734ac2f  Makefile
 b67b045d3ca88732fa20de9a4b17eec7  README.md
 edc8679bb8f166efb213766609d84034  SECURITY.md
 8025001109447b28cbca68c761ad0c51  autoload.php
-2bac3bdc2efc0841a7046c58d55d67f4  autoload/ezp_kernel.php
+f690b37a72fd8eb6dee202b99e1c9101  autoload/ezp_kernel.php
 4f5aae97c4777e3d9fe309fc409be8d6  benchmarks/classes/ezbenchmark.php
 9c88f2cf9ede23d32cabee36659239f2  benchmarks/classes/ezbenchmarkcase.php
 dbc264cff80d6c4b0b5fd393d1b45297  benchmarks/classes/ezbenchmarkclirunner.php
@@ -3664,7 +3664,7 @@ b2661906876c559f0a805cd1378d55b7  doc/changelogs/4.4/unstable/CHANGELOG-4.4.0bet
 3c780980b22c0994450e0b01f0ca9918  doc/changelogs/6.0/6.0.12.md
 20b7c5140c27148705a8bd11861002ef  doc/changelogs/6.0/6.0.13.md
 ba21ca58f6986ff6840de87589ad6858  doc/changelogs/6.0/6.0.14.md
-21091055c3d1fc39c36f046b5cd63980  doc/changelogs/6.0/6.0.15.md
+e265d6065a1b47631d89e6d6e5e8a196  doc/changelogs/6.0/6.0.15.md
 62a27cc345f6ef69f2f8bc85123ba051  doc/changelogs/6.0/6.0.2.md
 e170c3ef800c56fbe5d1af34b1041349  doc/changelogs/6.0/6.0.3.md
 377335ec93c70a1ae3abf53e956c2bee  doc/changelogs/6.0/6.0.4.md
@@ -30542,7 +30542,7 @@ bbf1056a2362f3aa6c8cceea081afffb  tests/runtests.php
 f6aad95f969453408005cbbf976919be  tests/settings/test_ezmail_plain.ini
 ebbc3ce510ff4a7c98c5587991dac113  tests/settings/test_ezmail_ssl.ini
 433535bbea030ca66be73ed16d242a2e  tests/suite.php
-f3a97bdf47843aaf25a2fea20c5184a6  tests/test-map.json
+a31c5683a19c3dad1c6226c2ee1e82b6  tests/test-map.json
 afd064bd1aec4edd6a967a1e00e11387  tests/tests/bin/CiWorkflowPullRequestTest.php
 aab68864c45774a2a976dbdc7ba53f78  tests/tests/bin/ConsoleExtensionAliasTest.php
 b93b286979fa3eef6b6b03fd1197dd31  tests/tests/bin/CopyrightNoticeTest.php
@@ -33646,8 +33646,8 @@ e6ba77c37253e4e042b3de546c6bf29c  tests/tests/kernel/classes/ContentObjectDeclar
 c65868dec3b5a38f62dbe3f23e0b507e  tests/tests/kernel/classes/usernotification/expSearchAlertTextsTest.php
 409d4237a6dd323e13f41a3f9a91ee85  tests/tests/kernel/datatypes/ezuser/eZLDAPUserRegroupCacheTest.php
 e408352952a9cf8a798620ed0f51a760  bin/php/expencryption.php
-abb1484441099294777d5c05ad4d7ee1  doc/eng-us/guides/encryption/README.md
-eba484f493b8df92e235bdcdaa032fdc  doc/ger-de/anleitungen/verschluesselung/README.md
+729511cbde517eb940cc6a50fffdb630  doc/eng-us/guides/encryption/README.md
+06232aaa5014d0aba03b358c352ccd20  doc/ger-de/anleitungen/verschluesselung/README.md
 dc580c42d7a25fb39866bbcc82b6b806  kernel/classes/encryption/drivers/expencryptionsodiumdriver.php
 fe84d96959f16a884e086afd8229319f  kernel/classes/encryption/expencryption.php
 b13174607bc8b9f7b8ce02340d36d2bd  kernel/classes/encryption/expencryptionaccess.php
@@ -33668,10 +33668,12 @@ fa534437405333b1a83157732759e486  kernel/classes/encryption/expencryptionreencry
 2abf1a58f2b6021fc72db1d0cd978d58  kernel/classes/upgrade/steps/expupgradestepencryptiontables.php
 844a9e9641057e79049ffbdcc6f4d273  kernel/encryption/module.php
 7591cb9b7cdcd6c29b0d9229e8c84266  kernel/private/classes/commands/expencryption.php
-45bf81daebdefb610dc7b4159405e2a8  settings/encryption.ini
+9a98a3ce8cc00df10ebd06e3cd094af7  settings/encryption.ini
 48107bdb60366b9871a99f46e5224c92  tests/tests/kernel/classes/encryption/expEncryptionContentSqliteTest.php
-5cea7f1f00aff9ae02064a1b8af2d01e  tests/tests/kernel/classes/encryption/expEncryptionCoreTest.php
+5e789364289d1ff700e22aec84899cb3  tests/tests/kernel/classes/encryption/expEncryptionCoreTest.php
 d09674c80391aa2261bd2fccd79f0a8a  tests/tests/kernel/classes/encryption/expEncryptionTablesTest.php
 279de4aa834e668c59291d5bc6d355ba  kernel/classes/encryption/drivers/expencryptionopenpgpdriver.php
 33dfb321be5f8a530adadb8045887ab4  kernel/classes/encryption/expencryptionprocess.php
 4a7800534352b15cc423c0f7265ed35a  tests/tests/kernel/classes/encryption/expEncryptionOpenPGPDriverTest.php
+45af3e3bf931530ead4e7c8bb5abf7ca  kernel/classes/encryption/drivers/expencryptionsshdriver.php
+2eb9a17b4952b05387414d5814215c44  tests/tests/kernel/classes/encryption/expEncryptionSSHDriverTest.php
