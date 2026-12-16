@@ -122,6 +122,10 @@ und den Hinweis, den Schlüssel des Geheimnisspeichers zu sichern; sie führt de
 legt sie still. Das Protokoll steht unter `encryption/audit` (Richtlinie `encryption/audit`), gefiltert nach Vorgang
 mit View-Parametern, z. B. `encryption/audit/(operation)/decrypt`.
 
+Jeder Benutzer fügt seine eigenen öffentlichen Schlüssel (OpenPGP, SSH, X.509-Zertifikat) unter `encryption/userkeys`
+hinzu (Meine Verschlüsselungsschlüssel, Richtlinie `encryption/userkeys`, auch von Einstellungen > Verschlüsselung
+verlinkt); Mails für ihn werden dann für diese Schlüssel verschlüsselt.
+
 ## Die Kommandozeile
 
 ```bash
