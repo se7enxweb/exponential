@@ -301,6 +301,10 @@ class expEncryptionContentSqliteTest extends PHPUnit\Framework\TestCase
         $this->assertNull( expEncryptionSetting::fetchFor( 'class_attribute', 503, 1 ), 'the draft settings moved' );
         $this->assertSame( 'attribute.settings', expEncryptionAudit::$recordsForTest[0]['operation'] ?? '' );
         expEncryptionAudit::$recordsForTest = null;
+        $this->assertTrue( expEncryptionAttributeSettings::store( 503, 1, array( 'enabled' => false ) ) );
+        expEncryptionAttributeSettings::discardDraft( 90 );
+        $this->assertNull( expEncryptionSetting::fetchFor( 'class_attribute', 503, 1 ), 'a discarded class edit leaves no draft settings' );
+        $this->assertTrue( expEncryptionAttributeSettings::isEnabled( 503 ), 'the defined ones stay' );
         expEncryptionAttributeSettings::remove( 503 );
         $this->assertFalse( expEncryptionAttributeSettings::isEnabled( 503 ) );
     }

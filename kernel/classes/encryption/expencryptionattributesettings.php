@@ -176,6 +176,21 @@ class expEncryptionAttributeSettings
         self::$defined = null;
     }
 
+    /**
+     * The class edit was discarded: the settings of its draft (version 1) are gone, so the next edit starts from the
+     * defined ones.
+     *
+     * @param int $classID
+     */
+    public static function discardDraft( $classID )
+    {
+        if ( !self::installed() )
+            return;
+        $rows = eZDB::instance()->arrayQuery( 'SELECT DISTINCT id FROM ezcontentclass_attribute WHERE contentclass_id = ' . (int)$classID );
+        foreach ( is_array( $rows ) ? $rows : array() as $row )
+            self::remove( (int)$row['id'], eZContentClass::VERSION_STATUS_TEMPORARY );
+    }
+
     /** @return array class attribute id => settings, of every class attribute with settings in the defined version */
     public static function defined()
     {
