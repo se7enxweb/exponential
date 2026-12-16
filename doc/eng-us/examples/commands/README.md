@@ -109,6 +109,7 @@ Every command of `./console` (`bin/php/console`): each `bin/php/<name>.php` is `
 | [exp:expmigrationstatus](expmigrationstatus.md) | exp:migration:status | Migration status: every migration with its state (done, pending, not-needed, failed, unknown), the latest runs and what waits |
 | [exp:expneo4jimport](expneo4jimport.md) | exp:neo4j:import | Import the node labels and relationship types of a Neo4j database into the site's database or a data table connection |
 | [exp:expneptuneimport](expneptuneimport.md) | exp:neptune:import | Import the node labels and relationship types of a Amazon Neptune database into the site's database or a data table connection |
+| [exp:expoauthclient](expoauthclient.md) | exp:oauth:client | Register and list OAuth clients: public clients for mobile, desktop and browser applications (PKCE, no secret) and confidential ones, with several redirect URIs |
 | [exp:expodbcimport](expodbcimport.md) | exp:odbc:import | Import the tables of an ODBC platform (Snowflake, BigQuery, Databricks, Teradata, OpenEdge, FileMaker, Exasol, Ingres) into the site's database or a data table connection |
 | [exp:exppatterncatalogue](exppatterncatalogue.md) |  |  |
 | [exp:expravendbimport](expravendbimport.md) | exp:ravendb:import | Import the collections of a RavenDB database into the site's database or a data table connection |

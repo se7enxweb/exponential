@@ -1,0 +1,22 @@
+## 16 December 2026: OAuth for apps: public clients, several redirect URIs, discovery and refresh token rotation
+
+### Added
+
+- Added: Public OAuth clients for mobile, desktop and browser apps: a client type in Setup > oAuth admin and the
+  console command `exp:oauth:client` (list, show, create, redirect-uris), no secret, PKCE with S256 only, a fixed
+  client identifier such as `exponential-app` (doc/eng-us/headless/oauth-for-apps.md).
+- Added: Several redirect URIs per client (`ezprest_clients.redirect_uris`), checked per RFC 8252: https, http on
+  127.0.0.1 or [::1] matched with any port, private-use schemes in reverse domain order; never a fragment, user
+  information or a scheme such as `javascript:`.
+- Added: OAuth 2.0 Authorization Server Metadata (RFC 8414) at `/.well-known/oauth-authorization-server` and
+  `/api/auth/v1/oauth/metadata` (`rest.ini [OAuthSettings] ServerMetadata`, `Issuer`, `AuthorizationEndpoint`).
+- Added: Refresh token reuse detection (`RefreshTokenReuseDetection`, public clients by default): a refresh token is
+  used once, also under concurrent requests; a rotated one presented again revokes the sign-in (`ezprest_token_rotated`).
+- Added: Upgrade step `6.0.15-oauth-public-clients` for every engine, and the lines in the 6.0.0 to 6.0.15 update files.
+
+### Updated
+
+- Updated: A public client is confirmed by the user on every sign-in (`PublicClientConsent=always`), gets no implicit
+  token while PKCE is required for it (`ImplicitGrant`), and a code is redeemed only with the redirect URI it was
+  issued for (`ezprest_authcode.redirect_uri`).
+- Updated: `If-None-Match` is in the default `rest.ini [CorsSettings] AllowedHeaders[]`.

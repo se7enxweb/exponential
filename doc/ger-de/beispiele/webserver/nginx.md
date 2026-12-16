@@ -150,6 +150,13 @@ server {
         fastcgi_param SCRIPT_NAME /index_rest.php;
         fastcgi_pass unix:/run/php-fpm/www.sock;
     }
+    # OAuth 2.0 Authorization Server Metadata (RFC 8414), vom REST-Kernel beantwortet
+    location = /.well-known/oauth-authorization-server {
+        include fastcgi_params;
+        fastcgi_param SCRIPT_FILENAME $document_root/index_rest.php;
+        fastcgi_param SCRIPT_NAME /index_rest.php;
+        fastcgi_pass unix:/run/php-fpm/www.sock;
+    }
     # The SOAP server (soap.ini EnableSOAP=true) is index_soap.php since
     # Exponential 6.0.15; soap.php only forwards to it. Uncomment with SOAP on:
     #location = /index_soap.php {
