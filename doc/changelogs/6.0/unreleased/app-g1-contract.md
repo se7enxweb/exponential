@@ -8,8 +8,8 @@
 - Updated: `Content` in the core contract (`share/api/exponential-core.openapi.json`) carries the properties of
   `ContentBase` instead of `allOf`; OpenAPI Generator dropped the nullable types of properties copied out of `allOf`,
   so generated clients failed to decode content without a published date, owner or URL.
-- Updated: The core contract carries every operation of the kernel's feature sets as optional operations
-  (`x-exponential-feature-set`, 404 where the set is off, problems as `OperationProblem`): the editor and administration
-  operations apps need (drafts, versions, publish, approvals, notifications, users, cache, health, access ...) are
-  generated into every client (API gap G1 of the Exponential App). Additive: exp:api:contract:check finds 158 additions
-  and no breaking change.
+- Updated: The core contract carries the operations of the feature sets an app edits with (`editorial`, `media`,
+  `access`) as optional operations (`x-exponential-feature-set`, 404 where the set is off, problems as
+  `OperationProblem`); the new extended contract (`share/api/exponential-extended.openapi.json`, `exp:api:openapi:export
+  --extended`) carries every feature set of the kernel with the same schemas (API gap G1 of the Exponential App). Core
+  about 210 KB, extended about 1.1 MB; additive (exp:api:contract:check: no breaking change).

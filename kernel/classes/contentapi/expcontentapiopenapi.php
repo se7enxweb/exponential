@@ -98,16 +98,37 @@ class expContentApiOpenApi
     }
 
     /**
-     * The core document, the one the generated clients are made from (share/api/exponential-core.openapi.json): no
-     * classes, and every operation of the kernel's feature sets as an optional operation. A set a site has not switched
-     * on (rest.ini [ApiOperationSettings] EnabledSetList[]) answers its operations with 404; each operation names its
-     * set (x-exponential-feature-set), so a client can tell "not here" from "not found". Read and write operations of
-     * the editor and administration modes of apps (drafts, versions, approvals, notifications, users, cache, health,
-     * access ...) are therefore part of the contract every client is generated from (API gap G1).
+     * The feature sets whose operations the core document carries: what the editor mode of an app needs besides the
+     * reads (drafts, publish and discard, versions and approvals; uploads; what the user may do). Every other set is in
+     * the extended document only.
+     */
+    const CORE_SETS = array( 'access', 'editorial', 'media' );
+
+    /**
+     * The core document, the one every generated client is made from (share/api/exponential-core.openapi.json): no
+     * classes, the content API, and the operations of the feature sets in CORE_SETS as optional operations. A set a
+     * site has not switched on (rest.ini [ApiOperationSettings] EnabledSetList[]) answers its operations with 404;
+     * each operation names its set (x-exponential-feature-set). Kept small, so a client on a small platform can carry
+     * it; the other sets are in extended().
      *
      * @return self
      */
     public static function core()
+    {
+        $generator = new self( new expGraphQLClassCatalogue( array() ), new expGraphQLNaming() );
+        if ( class_exists( 'expApiOperationCatalogue' ) )
+            $generator->withOperations( expApiOperationCatalogue::reference()->onlySets( self::CORE_SETS ), true );
+        return $generator;
+    }
+
+    /**
+     * The extended document (share/api/exponential-extended.openapi.json): the core document plus the operations of
+     * every other feature set of the kernel (notifications, users, cache, health, account, analytics ...), with the
+     * same schemas. Clients that can carry it generate from it; the others from core().
+     *
+     * @return self
+     */
+    public static function extended()
     {
         $generator = new self( new expGraphQLClassCatalogue( array() ), new expGraphQLNaming() );
         if ( class_exists( 'expApiOperationCatalogue' ) )

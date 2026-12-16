@@ -1,10 +1,11 @@
 <?php
 /**
- * The core contract (share/api/exponential-core.openapi.json) carries the operations of the kernel's feature sets as
- * optional operations (API gap G1 of the Exponential App): the editor and administration operations of apps (drafts,
- * versions, publish, approvals, notifications, users, cache, health, access ...) are generated into every client. Each
- * names its set and the 404 of a site that has not switched it on; the operations answer OperationProblem, and the
- * core Problem is the one of the content API. No database.
+ * The contracts the clients are generated from (API gap G1 of the Exponential App): the core document
+ * (share/api/exponential-core.openapi.json) carries the operations of the feature sets an app edits with (drafts,
+ * publish, versions, approvals, uploads, access), the extended document (exponential-extended.openapi.json) every other
+ * set besides (notifications, users, cache, health ...), with the same schemas. Each operation names its set and the
+ * 404 of a site that has not switched it on; the operations answer OperationProblem, and the core Problem is the one of
+ * the content API. Both committed documents are current. No database.
  *
  * Run: php vendor/bin/phpunit tests/tests/kernel/classes/contentapi/expContentApiCoreOperationsTest.php
  *
@@ -29,12 +30,19 @@ class expContentApiCoreOperationsTest extends PHPUnit\Framework\TestCase
 
     public function testTheAppOperationsAreInTheCoreContract()
     {
-        $operations = self::operations( expContentApiOpenApi::core()->document() );
-        foreach ( array( 'accessCapabilities', 'accessCheck', 'accountMe', 'editorialDraftsCreate', 'editorialDraftsPublish',
-                         'editorialDraftsDiscard', 'editorialVersions', 'editorialDiff', 'editorialInbox', 'editorialApprovalApprove',
-                         'editorialApprovalReject', 'notificationsList', 'notificationsUnreadCount', 'notificationsMarkRead',
-                         'usersList', 'usersGet', 'cacheStatus', 'cachePurge', 'healthStatus', 'mediaUploadSign',
-                         'mediaUploadCommit', 'objectsTrash', 'objectsTrashRestore', 'analyticsPublishing' ) as $id )
+        $core = self::operations( expContentApiOpenApi::core()->document() );
+        $extended = self::operations( expContentApiOpenApi::extended()->document() );
+        $coreIds = array( 'accessCapabilities', 'accessCheck', 'editorialDraftsCreate', 'editorialDraftsPublish', 'editorialDraftsDiscard',
+                          'editorialVersions', 'editorialDiff', 'editorialInbox', 'editorialApprovalApprove', 'editorialApprovalReject',
+                          'mediaUploadSign', 'mediaUploadCommit' );
+        $extendedIds = array( 'accountMe', 'notificationsList', 'notificationsUnreadCount', 'notificationsMarkRead', 'usersList', 'usersGet',
+                              'cacheStatus', 'cachePurge', 'healthStatus', 'objectsTrash', 'objectsTrashRestore', 'analyticsPublishing' );
+        foreach ( $extendedIds as $id )
+            $this->assertArrayNotHasKey( $id, $core, $id . ' is in the extended document only' );
+        foreach ( $core as $id => $operation )
+            $this->assertArrayHasKey( $id, $extended, $id . ': the extended document is a superset of the core' );
+        $operations = $extended;
+        foreach ( array_merge( $coreIds, $extendedIds ) as $id )
         {
             $this->assertArrayHasKey( $id, $operations, $id );
             $this->assertArrayHasKey( 'x-exponential-feature-set', $operations[$id], $id );
@@ -42,6 +50,17 @@ class expContentApiCoreOperationsTest extends PHPUnit\Framework\TestCase
         }
         // the core operations of the content API stay as they were: no feature set
         $this->assertArrayNotHasKey( 'x-exponential-feature-set', $operations['resolvePath'] );
+        foreach ( $coreIds as $id )
+            $this->assertArrayHasKey( $id, $core, $id );
+    }
+
+    public function testTheCommittedDocumentsAreCurrent()
+    {
+        $root = dirname( __DIR__, 5 ) . '/share/api/';
+        $this->assertSame( expContentApiOpenApi::extended()->json(), file_get_contents( $root . 'exponential-extended.openapi.json' ),
+                           'run ./console exp:api:openapi:export --extended --output=share/api/exponential-extended.openapi.json' );
+        $this->assertLessThan( 262144, filesize( $root . 'exponential-core.openapi.json' ), 'the core document stays small enough for small platforms' );
+        $this->assertStringNotContainsString( '"allOf"', file_get_contents( $root . 'exponential-extended.openapi.json' ) );
     }
 
     public function testOperationsAnswerOperationProblemAndTheCoreProblemIsUnchanged()

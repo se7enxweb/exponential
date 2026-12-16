@@ -75,13 +75,20 @@ Der Vertrag, den eine Anfrage liest, ist der Vertrag dessen, was sie lesen darf:
 
 ## Generierte Clients
 
-Der Kernvertrag (`share/api/exponential-core.openapi.json`) hat keine Inhaltsklassen. Seit 6.0.15 enthält er neben
-der Inhalts-API jede Operation der [Funktionsbereiche](funktionsbereiche.md) des Kernels (Entwürfe, Versionen und
-Veröffentlichen, Freigaben, Benachrichtigungen, Benutzer, Cache, Health, Zugriff, Konto, Medien-Uploads ...), damit ein
-generierter Client auch bearbeiten und verwalten kann. Sie sind optional: jede nennt ihren Bereich
-(`x-exponential-feature-set`), und eine Website, die den Bereich nicht eingeschaltet hat (`rest.ini
-[ApiOperationSettings] EnabledSetList[]`), antwortet 404; ihre Probleme sind `OperationProblem`, die der Inhalts-API
-bleiben `Problem`. Das Dokument hat kein `allOf`, damit die Generatoren jeden nullbaren Typ behalten.
+Die Verträge haben keine Inhaltsklassen und gibt es in zwei Größen, beide von `exp:api:openapi:export` erzeugt:
+
+- **core** (`share/api/exponential-core.openapi.json`, etwa 210 KB): die Inhalts-API und, seit 6.0.15, die
+  Operationen der [Funktionsbereiche](funktionsbereiche.md), mit denen eine App bearbeitet (`editorial`: Entwürfe,
+  Versionen, Veröffentlichen, Freigaben; `media`: Uploads; `access`). Jeder Client wird daraus generiert, auch die für
+  kleine Plattformen.
+- **extended** (`share/api/exponential-extended.openapi.json`, etwa 1,1 MB): der Kern und jeder weitere
+  Funktionsbereich des Kernels (Benachrichtigungen, Benutzer, Cache, Health, Konto, Analysen ...), mit denselben
+  Schemas. Clients für Plattformen, die ihn tragen (TypeScript, Dart, Swift, Kotlin, .NET, Python), generieren daraus.
+
+Die Operationen der Funktionsbereiche sind optional: jede nennt ihren Bereich (`x-exponential-feature-set`), und eine
+Website, die den Bereich nicht eingeschaltet hat (`rest.ini [ApiOperationSettings] EnabledSetList[]`), antwortet 404;
+ihre Probleme sind `OperationProblem`, die der Inhalts-API bleiben `Problem`. Keines der Dokumente hat `allOf`, damit
+die Generatoren jeden nullbaren Typ behalten. Die CI prüft beide und vergleicht beide mit der Basis eines Pull Requests.
 
 Clients werden aus dem Vertrag generiert, in der CI, nie von Hand geschrieben:
 
