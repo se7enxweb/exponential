@@ -2101,6 +2101,8 @@ return array(
       'expEncryptionKey'                                             => 'kernel/classes/encryption/expencryptionkey.php',
       'expEncryptionKeyRecord'                                       => 'kernel/classes/encryption/expencryptionkeyrecord.php',
       'expEncryptionKeyStore'                                        => 'kernel/classes/encryption/expencryptionkeystore.php',
+      'expEncryptionOpenPGPDriver'                                   => 'kernel/classes/encryption/drivers/expencryptionopenpgpdriver.php',
+      'expEncryptionProcess'                                         => 'kernel/classes/encryption/expencryptionprocess.php',
       'expEncryptionReencrypt'                                       => 'kernel/classes/encryption/expencryptionreencrypt.php',
       'expEncryptionSetting'                                         => 'kernel/classes/encryption/expencryptionsetting.php',
       'expEncryptionSodiumDriver'                                    => 'kernel/classes/encryption/drivers/expencryptionsodiumdriver.php',

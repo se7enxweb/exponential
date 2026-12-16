@@ -5,6 +5,8 @@
  * @alias exp:encryption:selftest
  * @alias exp:encryption:keys:list
  * @alias exp:encryption:keys:generate
+ * @alias exp:encryption:keys:import
+ * @alias exp:encryption:keys:export
  * @alias exp:encryption:encrypt
  * @alias exp:encryption:decrypt
  * @alias exp:encryption:reencrypt
@@ -21,7 +23,7 @@ namespace Exponential\Command\Kernel
 
 class Expencryption extends \Exponential\Runnable\Command
 {
-    const ACTIONS = array( 'status', 'selftest', 'keys:list', 'keys:generate', 'encrypt', 'decrypt', 'reencrypt' );
+    const ACTIONS = array( 'status', 'selftest', 'keys:list', 'keys:generate', 'keys:import', 'keys:export', 'encrypt', 'decrypt', 'reencrypt' );
 
     const SCRIPT = array( 'use-session' => false, 'use-modules' => true, 'use-extensions' => true );
 
@@ -36,7 +38,9 @@ class Expencryption extends \Exponential\Runnable\Command
                              "./console exp:encryption:status                     drivers, keys, tables, encrypted attributes\n" .
                              "./console exp:encryption:selftest                   round trips, tamper checks, speed; exit 1 on a failure\n" .
                              "./console exp:encryption:keys:list\n" .
-                             "./console exp:encryption:keys:generate --kind=secret|box|sign [--driver=sodium] [--label=...]\n" .
+                             "./console exp:encryption:keys:generate --kind=secret|box|sign [--driver=sodium|openpgp] [--label=...]\n" .
+                             "./console exp:encryption:keys:import --driver=openpgp --owner=user:<id> < key.asc    a public key of somebody\n" .
+                             "./console exp:encryption:keys:export --key=<id>                     the public part of a key on stdout\n" .
                              "./console exp:encryption:encrypt [--context=...] [--key=<id>] < plain.txt     the envelope on stdout\n" .
                              "./console exp:encryption:decrypt [--context=...] < envelope.txt               the plain text on stdout\n" .
                              "./console exp:encryption:reencrypt --class-attribute=<id> [--apply]          encrypt (or, after Encrypt\n" .
@@ -44,11 +48,12 @@ class Expencryption extends \Exponential\Runnable\Command
                              "\n" .
                              "Plain text never goes to a file: encrypt and decrypt read stdin and write stdout. --format=json for machines.",
         ) + self::SCRIPT );
-        $options = (array)$this->startup( '[format:][driver:][kind:][label:][context:][key:][class-attribute:][apply][batch:]', '[action]', array(
+        $options = (array)$this->startup( '[format:][driver:][kind:][label:][owner:][context:][key:][class-attribute:][apply][batch:]', '[action]', array(
             'format' => 'text (default) or json',
             'driver' => 'keys:generate: the driver (default: encryption.ini DefaultDriver)',
             'kind' => 'keys:generate: secret (default), box (encrypt-only key pair) or sign',
             'label' => 'keys:generate: a label for the key',
+            'owner' => 'keys:import: whose key it is (user:<id>, form:<id>)',
             'context' => 'encrypt/decrypt: the context bound into the value (cca:<class attribute id> for content)',
             'key' => 'encrypt: the key id (default: the site key)',
             'class-attribute' => 'reencrypt: the class attribute whose stored values are rewritten',
@@ -71,6 +76,10 @@ class Expencryption extends \Exponential\Runnable\Command
                     return $this->keysList();
                 case 'keys:generate':
                     return $this->keysGenerate( $options );
+                case 'keys:import':
+                    return $this->keysImport( $options );
+                case 'keys:export':
+                    return $this->keysExport( $options );
                 case 'encrypt':
                     return $this->encrypt( $options );
                 case 'decrypt':
@@ -162,13 +171,51 @@ class Expencryption extends \Exponential\Runnable\Command
         if ( !in_array( $kind, array( \expEncryptionKey::KIND_SECRET, \expEncryptionKey::KIND_BOX, \expEncryptionKey::KIND_SIGN ), true ) )
             $this->fail( "--kind must be secret, box or sign, not $kind", 2 );
         $key = \expEncryption::instance()->generateKey( $driver, $kind, array( 'label' => isset( $options['label'] ) ? (string)$options['label'] : '' ) );
-        $public = $key->publicKey === '' ? '' : \expEncryptionEnvelope::base64UrlEncode( $key->publicKey );
+        $public = $key->publicKey === '' ? '' : ( $key->driver === 'sodium' ? \expEncryptionEnvelope::base64UrlEncode( $key->publicKey ) : $key->publicKey );
         if ( $this->format === 'json' )
             return $this->json( array( 'mode' => 'generate', 'key' => $key->describe(), 'public_key' => $public ), 0 );
         $this->output( "Key {$key->id} ({$key->driver} {$key->kind} {$key->algorithm}), fingerprint {$key->fingerprint}" );
         if ( $public !== '' )
-            $this->output( "Public part (base64url): $public" );
+            $this->output( "Public part:\n" . rtrim( $public ) );
         $this->output( 'The secret part is in the secret store (' . $key->secretName . '); back up the secret store key with the database.' );
+        $this->shutdown( 0 );
+        return 0;
+    }
+
+    protected function keysImport( array $options )
+    {
+        $driverName = !empty( $options['driver'] ) ? (string)$options['driver'] : 'openpgp';
+        $driver = \expEncryption::instance()->registry()->get( $driverName );
+        if ( $driver === null || !method_exists( $driver, 'importPublicKey' ) )
+            $this->fail( "The driver '$driverName' does not import public keys", 2 );
+        $owner = isset( $options['owner'] ) ? (string)$options['owner'] : '';
+        if ( !preg_match( '/^(site|user:\d+|form:\d+|[a-z]+:[A-Za-z0-9_.-]+)$/', $owner ) )
+            $this->fail( '--owner=user:<id> (or site, form:<id>) is needed', 2 );
+        $key = $driver->importPublicKey( (string)stream_get_contents( STDIN ), $owner );
+        if ( isset( $options['label'] ) && $options['label'] )
+            $key->label = (string)$options['label'];
+        if ( !\expEncryption::instance()->keyStore()->add( $key ) )
+            $this->fail( 'The key could not be kept (./console exp:upgrade --apply)', 1 );
+        \expEncryptionAudit::record( 'key.import', array( 'driver' => $driverName, 'key' => $key->id, 'details' => array( 'owner' => $owner ) ) );
+        if ( $this->format === 'json' )
+            return $this->json( array( 'mode' => 'import', 'key' => $key->describe() ), 0 );
+        $this->output( "Imported {$key->id} ({$key->driver} public key of $owner), fingerprint {$key->fingerprint}" );
+        $this->shutdown( 0 );
+        return 0;
+    }
+
+    protected function keysExport( array $options )
+    {
+        $key = !empty( $options['key'] ) ? \expEncryption::instance()->keyStore()->get( (string)$options['key'] ) : null;
+        if ( $key === null )
+            $this->fail( '--key=<id> of an existing key is needed (exp:encryption:keys:list)', 2 );
+        if ( $key->publicKey === '' )
+            $this->fail( "The key {$key->id} is a secret key: it has no public part (secret parts are never exported here)", 1 );
+        $public = $key->driver === 'sodium' ? \expEncryptionEnvelope::base64UrlEncode( $key->publicKey ) : $key->publicKey;
+        \expEncryptionAudit::record( 'key.export', array( 'driver' => $key->driver, 'key' => $key->id, 'details' => array( 'part' => 'public' ) ) );
+        if ( $this->format === 'json' )
+            return $this->json( array( 'mode' => 'export', 'key' => $key->describe(), 'public_key' => $public ), 0 );
+        fwrite( STDOUT, rtrim( $public ) . "\n" );
         $this->shutdown( 0 );
         return 0;
     }
