@@ -10,7 +10,7 @@ generated: exp:help:examples
 ---
 # site.ini
 
-Die ausgelieferten Einstellungen von `settings/site.ini`: 93 Blöcke, 806 Einstellungen.
+Die ausgelieferten Einstellungen von `settings/site.ini`: 93 Blöcke, 807 Einstellungen.
 
 > Exponential-Konfigurationsdatei.  
 >
@@ -82,7 +82,7 @@ Die ausgelieferten Einstellungen von `settings/site.ini`: 93 Blöcke, 806 Einste
 | [ShopSettings](ShopSettings.md) | 4 |
 | [OverrideSettings](OverrideSettings.md) | 1 |
 | [FormProcessSettings](FormProcessSettings.md) | 1 |
-| [RSSSettings](RSSSettings.md) | 8 |
+| [RSSSettings](RSSSettings.md) | 9 |
 | [BackwardCompatibilitySettings](BackwardCompatibilitySettings.md) | 3 |
 | [TipAFriend](TipAFriend.md) | 3 |
 | [SSLZoneSettings](SSLZoneSettings.md) | 3 |

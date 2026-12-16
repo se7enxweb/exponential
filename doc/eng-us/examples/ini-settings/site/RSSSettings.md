@@ -2,14 +2,14 @@
 title: site.ini [RSSSettings]
 audience: developer, admin
 category: examples
-summary: "The settings of [RSSSettings] in site.ini: ActiveExtensions, NumberOfObjectsList, NumberOfObjectsDefault, CacheTime, AvailableVersionList, OPMLMaxOutlines, DefaultVersion, DefaultFeedItemClasses"
-keywords: site.ini, RSSSettings, INI, setting, ActiveExtensions, NumberOfObjectsList, NumberOfObjectsDefault, CacheTime, AvailableVersionList, OPMLMaxOutlines, DefaultVersion, DefaultFeedItemClasses
+summary: "The settings of [RSSSettings] in site.ini: ActiveExtensions, NumberOfObjectsList, NumberOfObjectsDefault, CacheTime, HTTPCacheMaxAge, AvailableVersionList, OPMLMaxOutlines, DefaultVersion ..."
+keywords: site.ini, RSSSettings, INI, setting, ActiveExtensions, NumberOfObjectsList, NumberOfObjectsDefault, CacheTime, HTTPCacheMaxAge, AvailableVersionList, OPMLMaxOutlines, DefaultVersion, DefaultFeedItemClasses
 type: generated
 generated: exp:help:examples
 ---
 # site.ini [RSSSettings]
 
-The block `[RSSSettings]` of `settings/site.ini`, with 8 setting(s).
+The block `[RSSSettings]` of `settings/site.ini`, with 9 setting(s).
 
 > Settings for RSS  
 
@@ -96,6 +96,24 @@ Default: `1200`.
 # settings/override/site.ini.append.php
 [RSSSettings]
 CacheTime=1200
+*/ ?>
+```
+
+## HTTPCacheMaxAge
+
+> How long a shared cache in front of the site (Exponential Velocity's  
+> response cache, a proxy, a CDN) may keep a feed, in seconds: rss/feed  
+> answers "Cache-Control: public, max-age=<n>", less the age of the cached  
+> copy it sends. Empty: CacheTime is used. 0 keeps the no-cache headers.  
+> Example: HTTPCacheMaxAge=600  
+
+Default: empty.
+
+```ini
+<?php /* #?ini charset="utf-8"?
+# settings/override/site.ini.append.php
+[RSSSettings]
+HTTPCacheMaxAge=
 */ ?>
 ```
 
