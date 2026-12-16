@@ -143,7 +143,7 @@ class expEncryptionTablesTest extends PHPUnit\Framework\TestCase
         $this->assertStringContainsString( 'CacheMode=never', $ini );
         $this->assertStringContainsString( 'DecryptMode=server', $ini );
         $bin = self::read( 'bin/php/expencryption.php' );
-        foreach ( array( 'status', 'selftest', 'keys:list', 'keys:generate', 'keys:import', 'keys:export', 'keys:rotate', 'keys:recover', 'encrypt', 'decrypt', 'reencrypt' ) as $action )
+        foreach ( array( 'status', 'selftest', 'keys:list', 'keys:generate', 'keys:import', 'keys:export', 'keys:rotate', 'keys:recover', 'encrypt', 'decrypt', 'reencrypt', 'shop:reencrypt', 'shop:anonymize', 'shop:export' ) as $action )
         {
             $this->assertStringContainsString( "@alias exp:encryption:$action\n", $bin );
             $this->assertContains( $action, \Exponential\Command\Kernel\Expencryption::ACTIONS );

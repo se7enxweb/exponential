@@ -80,6 +80,7 @@ class expEncryptionShop
         }
         return array( 'enabled' => isset( $values['Enabled'] ) && $values['Enabled'] === 'enabled',
                       'mail' => isset( $values['MailMode'] ) && $values['MailMode'] === 'plain' ? 'plain' : 'notice',
+                      'retention' => isset( $values['RetentionDays'] ) ? max( 0, (int)$values['RetentionDays'] ) : 0,
                       'fields' => $fields,
                       'search' => isset( $values['SearchMode'] ) && $values['SearchMode'] === 'none' ? 'none' : 'blind',
                       'key' => isset( $values['KeyId'] ) ? trim( (string)$values['KeyId'] ) : '' );
@@ -329,6 +330,157 @@ class expEncryptionShop
         $mail->setBody( $notice . "\n" );
         expEncryptionAudit::record( 'mail.notice', array( 'context' => self::context( $siteaccess, 'mail' ), 'object' => (int)$order->attribute( 'id' ) ) );
         return 'notice';
+    }
+
+    /**
+     * Brings the stored orders of a siteaccess in line with its shop encryption: encrypted when it is on (also values
+     * of another key than the siteaccess's after a rotation), decrypted back when it is off. Batches; a run that stopped
+     * is run again.
+     *
+     * @param string $siteaccess
+     * @param bool $apply false: count only
+     * @param int $batch
+     * @return array target, total, pending, changed, current, failed
+     */
+    public static function reencryptOrders( $siteaccess, $apply, $batch = 200 )
+    {
+        if ( !eZOrder::hasSiteaccessColumn() )
+            throw new RuntimeException( 'expEncryptionShop: ezorder has no siteaccess column yet (./console exp:upgrade --apply)' );
+        $settings = self::settings( $siteaccess );
+        $report = array( 'siteaccess' => (string)$siteaccess, 'target' => $settings['enabled'] ? 'encrypt' : 'decrypt', 'apply' => (bool)$apply,
+                         'total' => 0, 'pending' => 0, 'changed' => 0, 'current' => 0, 'failed' => 0 );
+        $conditions = array( 'siteaccess' => (string)$siteaccess );
+        $report['total'] = (int)eZPersistentObject::count( eZOrder::definition(), $conditions );
+        $keyID = $settings['enabled'] ? self::key( $siteaccess )->id : null;
+        for ( $offset = 0; $offset < $report['total']; $offset += max( 1, (int)$batch ) )
+        {
+            $orders = eZPersistentObject::fetchObjectList( eZOrder::definition(), null, $conditions, array( 'id' => 'asc' ),
+                                                           array( 'offset' => $offset, 'limit' => max( 1, (int)$batch ) ) );
+            foreach ( is_array( $orders ) ? $orders : array() as $order )
+            {
+                $pending = false;
+                foreach ( array( 'data_text_1', 'data_text_2' ) as $field )
+                {
+                    $raw = (string)$order->rawAttribute( $field );
+                    if ( $raw === '' )
+                        continue;
+                    $isEnvelope = expEncryptionEnvelope::looksLike( $raw );
+                    if ( $settings['enabled'] ? ( !$isEnvelope && in_array( $field, $settings['fields'], true ) ) || ( $isEnvelope && ( expEncryptionEnvelope::describe( $raw )['key'] ?? '' ) !== $keyID ) : $isEnvelope )
+                        $pending = true;
+                }
+                if ( !$pending )
+                {
+                    $report['current']++;
+                    continue;
+                }
+                $report['pending']++;
+                if ( !$apply )
+                    continue;
+                $ok = expEncryptionAccess::asSystem( function () use ( $order, $siteaccess ) {
+                    foreach ( array( 'data_text_1', 'data_text_2' ) as $field )
+                    {
+                        $raw = (string)$order->rawAttribute( $field );
+                        if ( !expEncryptionEnvelope::looksLike( $raw ) )
+                            continue;
+                        $plain = expEncryption::instance()->decrypt( $raw, array( 'context' => self::context( $siteaccess, $field ) ) );
+                        if ( $plain === null )
+                            return false;
+                        $order->setAttribute( $field, $plain );
+                    }
+                    $order->store();
+                    return true;
+                } );
+                $report[$ok ? 'changed' : 'failed']++;
+            }
+        }
+        expEncryptionAudit::record( 'shop.reencrypt', array( 'result' => $report['failed'] ? 'failed' : 'ok', 'context' => self::context( $siteaccess, '*' ),
+                                                             'count' => $report['changed'], 'details' => array( 'target' => $report['target'], 'apply' => (bool)$apply ) ) );
+        return $report;
+    }
+
+    /**
+     * Removes the personal data of orders: of a siteaccess older than its [EncryptionSettings] RetentionDays (the
+     * retention policy), or of one customer (the right to erasure). The order, its items and totals stay for the
+     * accounts; the account data, the extra data and the e-mail column are emptied.
+     *
+     * @param string $siteaccess
+     * @param bool $apply
+     * @param array $customer email or user_id, for one customer's orders; empty: by age
+     * @return array orders (the ids), apply
+     */
+    public static function anonymize( $siteaccess, $apply, array $customer = array() )
+    {
+        if ( !eZOrder::hasSiteaccessColumn() )
+            throw new RuntimeException( 'expEncryptionShop: ezorder has no siteaccess column yet (./console exp:upgrade --apply)' );
+        $settings = self::settings( $siteaccess );
+        $ids = array();
+        if ( $customer )
+        {
+            $db = eZDB::instance();
+            $where = array( "siteaccess = '" . $db->escapeString( (string)$siteaccess ) . "'" );
+            if ( isset( $customer['user_id'] ) )
+                $where[] = 'user_id = ' . (int)$customer['user_id'];
+            if ( isset( $customer['email'] ) )
+                $where[] = 'email IN ( ' . self::emailCondition( (string)$customer['email'] ) . ' )';
+            foreach ( (array)$db->arrayQuery( 'SELECT id FROM ezorder WHERE ' . implode( ' AND ', $where ) ) as $row )
+                $ids[] = (int)$row['id'];
+        }
+        else
+        {
+            if ( $settings['retention'] <= 0 )
+                return array( 'orders' => array(), 'apply' => (bool)$apply );
+            $before = time() - $settings['retention'] * 86400;
+            $rows = eZPersistentObject::fetchObjectList( eZOrder::definition(), array( 'id', 'created' ), array( 'siteaccess' => (string)$siteaccess ), null, null, false );
+            foreach ( is_array( $rows ) ? $rows : array() as $row )
+                if ( (int)$row['created'] < $before )
+                    $ids[] = (int)$row['id'];
+        }
+        sort( $ids );
+        if ( $apply )
+        {
+            foreach ( $ids as $id )
+            {
+                $order = eZOrder::fetch( $id );
+                if ( !$order instanceof eZOrder )
+                    continue;
+                $order->setAttribute( 'data_text_1', '' );
+                $order->setAttribute( 'data_text_2', '' );
+                $order->setAttribute( 'email', '' );
+                $order->store();
+            }
+        }
+        expEncryptionAudit::record( 'shop.anonymize', array( 'context' => self::context( $siteaccess, '*' ), 'count' => count( $ids ),
+                                                             'details' => array( 'apply' => (bool)$apply, 'reason' => $customer ? 'customer' : 'retention' ) ) );
+        return array( 'orders' => $ids, 'apply' => (bool)$apply );
+    }
+
+    /**
+     * The personal data of one customer's orders, decrypted (the right of access), as an array for JSON. Audited.
+     *
+     * @param string $siteaccess
+     * @param string $email
+     * @return array[] id, order_nr, created, account (the account XML), extra
+     */
+    public static function exportCustomer( $siteaccess, $email )
+    {
+        if ( !eZOrder::hasSiteaccessColumn() )
+            throw new RuntimeException( 'expEncryptionShop: ezorder has no siteaccess column yet (./console exp:upgrade --apply)' );
+        $db = eZDB::instance();
+        $rows = (array)$db->arrayQuery( "SELECT id FROM ezorder WHERE siteaccess = '" . $db->escapeString( (string)$siteaccess ) . "' AND email IN ( "
+                                        . self::emailCondition( (string)$email ) . ' ) ORDER BY id' );
+        $out = array();
+        expEncryptionAccess::asSystem( function () use ( $rows, &$out ) {
+            foreach ( $rows as $row )
+            {
+                $order = eZOrder::fetch( (int)$row['id'] );
+                if ( $order instanceof eZOrder )
+                    $out[] = array( 'id' => (int)$order->attribute( 'id' ), 'order_nr' => (int)$order->attribute( 'order_nr' ),
+                                    'created' => (int)$order->attribute( 'created' ), 'account' => (string)$order->attribute( 'data_text_1' ),
+                                    'extra' => (string)$order->attribute( 'data_text_2' ) );
+            }
+        } );
+        expEncryptionAudit::record( 'shop.export', array( 'context' => self::context( $siteaccess, '*' ), 'count' => count( $out ) ) );
+        return $out;
     }
 
     /** Forgets the settings read (start of a request, tests). */
