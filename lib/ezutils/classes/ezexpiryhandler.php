@@ -21,7 +21,32 @@ class eZExpiryHandler
         $this->IsModified = false;
 
         $this->CacheFile = eZClusterFileHandler::instance( self::filePath() );
+        // #16915: site.ini [FileSettings] ExpiryStorage moves the timestamps from expiry.php into a shared store
+        $this->Storage = self::createStorage( self::filePath() );
         $this->restore();
+    }
+
+    /**
+     * The store of site.ini [FileSettings] ExpiryStorage for an expiry file path, or null for expiry.php itself
+     * (empty setting, the default).
+     *
+     * @param string $filePath
+     * @return expExpiryStorage|null
+     */
+    static function createStorage( $filePath )
+    {
+        $ini = eZINI::instance();
+        $class = $ini->hasVariable( 'FileSettings', 'ExpiryStorage' ) ? trim( (string)$ini->variable( 'FileSettings', 'ExpiryStorage' ) ) : '';
+        if ( $class === '' )
+        {
+            return null;
+        }
+        if ( !class_exists( $class ) || !is_subclass_of( $class, 'expExpiryStorage' ) )
+        {
+            eZDebug::writeError( "site.ini [FileSettings] ExpiryStorage=$class is not an expExpiryStorage class; expiry.php is used", __METHOD__ );
+            return null;
+        }
+        return new $class( $filePath );
     }
 
     /**
@@ -56,6 +81,12 @@ class eZExpiryHandler
      */
     function restore()
     {
+        if ( $this->Storage !== null )
+        {
+            $this->Timestamps = $this->Storage->load();
+            $this->IsModified = false;
+            return;
+        }
         $Timestamps = $this->CacheFile->processFile( array( $this, 'fetchData' ) );
         if ( $Timestamps === false )
         {
@@ -167,6 +198,13 @@ class eZExpiryHandler
         }
 
         $modifiedTimestamps = $this->Timestamps;
+        if ( $this->Storage !== null )
+        {
+            // the store raises each value atomically: the larger one wins, as under the file lock
+            $this->Storage->raise( $modifiedTimestamps );
+            $this->IsModified = false;
+            return;
+        }
         self::withLock( function() use ( $modifiedTimestamps )
         {
             $this->mergeAndWrite( $modifiedTimestamps );
@@ -295,6 +333,17 @@ class eZExpiryHandler
     {
         $handler = self::instance();
         $pending = $handler->Timestamps;
+        if ( $handler->Storage !== null )
+        {
+            if ( is_array( $pending ) && $handler->IsModified )
+            {
+                $handler->Storage->raise( $pending );
+            }
+            $value = (int)$handler->Storage->increment( $name );
+            $handler->Timestamps[$name] = $value;
+            $handler->IsModified = false;
+            return $value;
+        }
         return self::withLock( function() use ( $handler, $pending, $name )
         {
             $current = $handler->CacheFile->processFile( array( 'eZExpiryHandler', 'fetchData' ) );
@@ -317,6 +366,17 @@ class eZExpiryHandler
      */
     static function currentValues( array $names )
     {
+        $storage = self::hasInstance() ? self::instance()->Storage : self::createStorage( self::filePath() );
+        if ( $storage !== null )
+        {
+            $values = $storage->values( $names );
+            $result = array();
+            foreach ( $names as $name )
+            {
+                $result[$name] = isset( $values[$name] ) ? $values[$name] : null;
+            }
+            return $result;
+        }
         $stored = eZClusterFileHandler::instance( self::filePath() )->processFile( array( 'eZExpiryHandler', 'fetchData' ) );
         if ( !is_array( $stored ) )
         {
@@ -487,7 +547,13 @@ class eZExpiryHandler
     public $IsModified;
 
     public $CacheFile;
-    
+
+    /**
+     * The shared store of site.ini [FileSettings] ExpiryStorage, or null for expiry.php
+     * @var expExpiryStorage|null
+     */
+    public $Storage = null;
+
 }
 
 ?>
