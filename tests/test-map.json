@@ -3732,6 +3732,9 @@
     ],
     "kernel/classes/ezruncronjobs.php": [
       "tests/tests/kernel/classes/expCronSingleRunTest.php"
+    ],
+    "lib/ezutils/classes/ezini.php": [
+      "tests/tests/lib/ezutils/eZINIEnvironmentSettingsTest.php"
     ]
   },
   "generated": {

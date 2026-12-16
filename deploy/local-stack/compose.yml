@@ -1,0 +1,116 @@
+# Exponential in serverless mode on one machine: stored files in MinIO (S3 API), every cache in Valkey, the database
+# in MariaDB. Works with docker compose and podman compose (Redmine #16915; guide
+# doc/eng-us/features/6.0/running-serverless.md).
+#
+#   cd deploy/local-stack
+#   for f in db minio valkey; do openssl rand -hex 24 | tr -d '\n' > ${f}_password.txt; done
+#   podman compose up -d          (or: docker compose up -d)
+#
+# The site answers on http://localhost:8080/. Settings come from EXP_INI__ variables (eZINI::environmentSettings()),
+# passwords from the secret files, never from this file. MinIO's console: http://localhost:9001/.
+name: exponential-serverless
+
+x-exponential: &exponential
+  build:
+    context: .
+    dockerfile: Dockerfile
+  environment: &environment
+    EXP_DB: mysql
+    EXP_DB_HOST: db
+    EXP_DB_NAME: exponential
+    EXP_DB_USER: exponential
+    EXP_DB_PASSWORD_FILE: /run/secrets/db_password
+    EXP_SITE_URL: ${EXP_SITE_URL:-localhost:8080}
+    EXP_LOG_OUTPUT: both
+    # files: the DFS cluster with its metadata in MariaDB and the files in MinIO
+    EXP_INI__file__ClusteringSettings__FileHandler: expDispatchClusterFileHandler
+    EXP_INI__file__DispatchClusteringSettings__CacheHandler: sevenxValkeyClusterFileHandler
+    EXP_INI__file__DispatchClusteringSettings__StorageHandler: eZDFSFileHandler
+    EXP_INI__file__eZDFSClusteringSettings__DBBackend: eZDFSFileHandlerMySQLiBackend
+    EXP_INI__file__eZDFSClusteringSettings__DFSBackend: expDFSFileHandlerS3Backend
+    EXP_INI__file__eZDFSClusteringSettings__DBHost: db
+    EXP_INI__file__eZDFSClusteringSettings__DBPort: "3306"
+    EXP_INI__file__eZDFSClusteringSettings__DBName: exponential
+    EXP_INI__file__eZDFSClusteringSettings__DBUser: exponential
+    EXP_INI__file__eZDFSS3Settings__Bucket: exponential
+    EXP_INI__file__eZDFSS3Settings__Region: us-east-1
+    EXP_INI__file__eZDFSS3Settings__Endpoint: http://minio:9000
+    EXP_INI__file__eZDFSS3Settings__UsePathStyleEndpoint: "true"
+    EXP_INI__file__eZDFSS3Settings__AccessKeyIdSecret: env:S3_ACCESS_KEY_ID
+    EXP_INI__file__eZDFSS3Settings__SecretAccessKeySecret: env:S3_SECRET_ACCESS_KEY
+    S3_ACCESS_KEY_ID: exponential
+    # caches: Valkey with an ACL user
+    EXP_INI__site__FileSettings__ExpiryStorage: sevenxValkeyExpiryStorage
+    EXP_INI__valkey__ValkeySettings__Host: valkey
+    EXP_INI__valkey__ValkeySettings__Username: exponential
+    EXP_INI__valkey__ValkeySettings__PasswordEnvVar: VALKEY_PASSWORD
+  secrets: [db_password, minio_password, valkey_password]
+  depends_on:
+    db: {condition: service_healthy}
+    minio-bucket: {condition: service_completed_successfully}
+    valkey: {condition: service_started}
+  restart: unless-stopped
+
+services:
+  web:
+    <<: *exponential
+    ports: ["${EXP_PORT:-8080}:8080"]
+    command: ["web"]
+
+  cron:
+    <<: *exponential
+    command: ["cron"]
+    environment:
+      <<: *environment
+      EXP_INSTALL: never
+      EXP_CRON_INTERVAL: "300"
+
+  db:
+    image: docker.io/library/mariadb:11.8
+    command: ["--character-set-server=utf8mb4", "--collation-server=utf8mb4_unicode_ci"]
+    environment:
+      MARIADB_DATABASE: exponential
+      MARIADB_USER: exponential
+      MARIADB_PASSWORD_FILE: /run/secrets/db_password
+      MARIADB_RANDOM_ROOT_PASSWORD: "1"
+    secrets: [db_password]
+    volumes: [db:/var/lib/mysql]
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      retries: 30
+
+  # MinIO no longer publishes images on Docker Hub; Chainguard builds it from source
+  minio:
+    image: cgr.dev/chainguard/minio:latest
+    command: ["server", "/data", "--console-address", ":9001"]
+    environment:
+      MINIO_ROOT_USER: exponential
+      MINIO_ROOT_PASSWORD_FILE: minio_password
+    secrets: [minio_password]
+    ports: ["127.0.0.1:9001:9001"]
+    volumes: [minio:/data]
+
+  # creates the bucket once
+  minio-bucket:
+    image: cgr.dev/chainguard/minio-client:latest
+    entrypoint: ["/bin/sh", "/bucket.sh"]
+    volumes: ["./bucket.sh:/bucket.sh:ro"]
+    secrets: [minio_password]
+    depends_on: [minio]
+    restart: "no"
+
+  valkey:
+    image: docker.io/valkey/valkey:8
+    entrypoint: ["/bin/sh", "/valkey.sh"]
+    volumes: ["./valkey.sh:/valkey.sh:ro"]
+    secrets: [valkey_password]
+
+secrets:
+  db_password: {file: ./db_password.txt}
+  minio_password: {file: ./minio_password.txt}
+  valkey_password: {file: ./valkey_password.txt}
+
+volumes:
+  db:
+  minio:
