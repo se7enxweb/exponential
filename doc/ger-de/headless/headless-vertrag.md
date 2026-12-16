@@ -81,6 +81,9 @@ Clients werden aus dem Vertrag generiert, in der CI, nie von Hand geschrieben:
   wird aus dem Kernvertrag des Kernels (`share/api/exponential-core.openapi.json`) generiert und neu generiert, wenn er
   sich ändert. Für die eigenen Klassen einer Website generieren Sie aus deren Dokument:
   `npx exponential-codegen --openapi https://www.example.com/api/openapi.json --out src/exponential.ts`.
+- **Dart und Flutter**: [`exponentialcms_client`](https://pub.dev/packages/exponentialcms_client) auf pub.dev
+  (`dart pub add exponentialcms_client`), aus demselben Kernvertrag generiert, mit einer kleinen Flutter-Lese-App als
+  Beispiel: [exponentialcms-example-flutter](https://github.com/se7enxweb/exponentialcms-example-flutter).
 - Ein Repository pro Sprache folgt demselben Muster (`se7enxweb/exponentialcms-client-<sprache>`: PHP, Dart, Swift,
   C++/Qt, Vala/GObject, Python), jedes von seiner CI aus dem Vertrag generiert und veröffentlicht, beginnend mit 0.0.1.
 
