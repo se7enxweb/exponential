@@ -314,7 +314,7 @@ class expGraphQLContext
      */
     public function allowsIntrospection()
     {
-        $setting = (string)expGraphQL::setting( 'Introspection', 'signed-in' );
+        $setting = (string)expGraphQL::setting( 'Introspection', 'enabled' );
         if ( $setting === 'enabled' )
             return true;
         if ( $setting === 'disabled' )

@@ -23,7 +23,7 @@ limits         depth 12, complexity 1000, list 100 (default 25)
 rate limits    600 per user or key, 120 per anonymous address, in 60 s
 persisted      enabled, 1 stored, automatic: signed-in, persisted only: disabled
 cache          persisted queries, at most 86400 s
-introspection  signed-in
+introspection  enabled
 naming         identifier
 schema         fd661f82e524, 92 classes, 894 fields
 extensions     eztags/1 explayouts/2 migration/1 expwt/1 cjw_newsletter/1 cjw_newsletter/events/1
@@ -124,12 +124,13 @@ SSR server with a key) can still send anything.
 ## Checklist before go-live
 
 1. The library is installed and `exp:graphql:status --siteaccess=<public>` says `PASS`.
-2. The API is on only in the siteaccesses that need it.
+2. The API is on only in the siteaccesses that need it (it is on in every siteaccess by default: `SiteAccessList[]`, or
+   `exp:graphql:disable --siteaccess=<name> --apply` where it is not wanted).
 3. The role *Anonymous* reads only what the public may see; check with an anonymous request of a protected node
    (`null` expected).
 4. Mutations are off on public siteaccesses unless needed; writing keys belong to dedicated users with narrow policies.
 5. Keys are limited to siteaccesses and have an expiry; a rotation date is in the calendar.
-6. `Introspection=signed-in`, `Debug=disabled`.
+6. `Debug=disabled`; `Introspection=signed-in` if the public contract (the default) should not be readable anonymously.
 7. CORS lists exactly the front end's origins, and `ExposedHeaders[]` what the client reads.
 8. The request shield exempts `/api/**` from the browser check and gives the API a budget
    ([CORS, rate limits and the request shield](cors-rate-limits-and-shield.md#rules-for-api-clients)).
@@ -234,7 +235,7 @@ request, its time, its client and its status.
 | `429` `RATE_LIMITED` | the GraphQL rate limit | honor `Retry-After`; raise the limit; trusted proxies |
 | `429` with `Request-Shield-Challenge` | the shield's browser check | `challenge-exempt /api/**` |
 | a key seems ignored, `signedInBy: anonymous` | the web server drops `Authorization` | pass it through to PHP |
-| `INTROSPECTION_DISABLED` | anonymous introspection, or `contentClasses` anonymously | sign in; use `exp:graphql:schema` on the console |
+| `INTROSPECTION_DISABLED` | anonymous introspection, or `contentClasses` anonymously, where `Introspection=signed-in` | sign in; use `exp:graphql:schema` on the console |
 | `VALIDATION` "Cannot query field ..." | a field not in the schema: hidden, a class excluded, another naming style, another siteaccess | `exp:graphql:schema --format=summary --siteaccess=<name>` |
 | a node is `null` | not there, or the user may not read it, or its class is not in the schema | check with `--as=<login>` on the console; check `ClassList[]` |
 | `COMPLEXITY_LIMIT` | nested lists with large limits | smaller `limit`, separate requests, or `MaxComplexity` |

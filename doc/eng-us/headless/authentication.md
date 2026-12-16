@@ -81,8 +81,8 @@ A request without `Authorization` runs as the anonymous user (`site.ini [UserSet
 role *Anonymous* as assigned in that siteaccess. That role usually reads the public sections of the site.
 
 - Queries: everything *Anonymous* may read; the rest is `null` or left out.
-- Introspection: refused by default (`Introspection=signed-in`); allow it with `Introspection=enabled` on a public
-  development siteaccess only.
+- Introspection: allowed by default (`Introspection=enabled`): anonymous requests read the public contract, only the
+  classes and fields *Anonymous* may read and never the internal classes. Refuse it with `Introspection=signed-in`.
 - Mutations: refused (`FORBIDDEN` "Sign in to change content.") unless `AnonymousMutations=enabled` (a guest book; the
   policies of *Anonymous* still decide), or every root field of the mutation is one a schema extension opens to
   anonymous callers (`expGraphQLMutationExtension::anonymousMutationFields()`).
@@ -369,7 +369,8 @@ with status `401`: fix the key, do not retry.
 - **Read-only public siteaccess.** For a siteaccess that only serves visitors, `MutationsEnabled=disabled` (`./console
   exp:graphql:disable --siteaccess=<name> --mutations --apply`).
 - **Lock anonymous clients to your queries** with `PersistedQueriesOnly=anonymous`.
-- **Keep introspection signed-in** in production (`Introspection=signed-in`, the default).
+- **Decide on introspection**: the default `Introspection=enabled` shows anonymous requests the public contract (the
+  classes *Anonymous* may read); `Introspection=signed-in` keeps the schema to signed-in requests.
 - **Keep `Debug=disabled`** in production: debug output contains paths and code.
 - **Watch the audit.** Refusals with reason `secret` or `unknown` from one address are someone guessing.
 - **Mutations are audited per user**: a key per program makes the audit say which program changed what.
