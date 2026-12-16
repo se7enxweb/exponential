@@ -197,7 +197,8 @@ abstract class ezpClusterGateway
             require_once $dir . 's3.php';
         if ( !class_exists( 'Aws\\S3\\S3Client' ) )
             throw new RuntimeException( 'CLUSTER_S3_BUCKET is set but the AWS SDK for PHP is not installed (composer require aws/aws-sdk-php)' );
-        $config = array( 'version' => '2006-03-01', 'region' => $store['region'] !== '' ? $store['region'] : 'us-east-1' );
+        $config = array( 'version' => '2006-03-01', 'region' => $store['region'] !== '' ? $store['region'] : 'us-east-1',
+                         'request_checksum_calculation' => 'when_required', 'response_checksum_validation' => 'when_required' );
         if ( !empty( $store['endpoint'] ) )
             $config['endpoint'] = $store['endpoint'];
         if ( !empty( $store['path_style'] ) )

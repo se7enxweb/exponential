@@ -204,6 +204,10 @@ class expDFSFileHandlerS3Backend implements eZDFSFileHandlerDFSBackendInterface,
             'version' => '2006-03-01',
             'region' => $settings['Region'],
             'http' => array( 'connect_timeout' => (float)$settings['ConnectTimeout'] ),
+            // checksums only where S3 requires them: S3-compatible stores (MinIO, LocalStack, OBS) differ in the
+            // newer default checksums, and a ranged read has no checksum of its own
+            'request_checksum_calculation' => 'when_required',
+            'response_checksum_validation' => 'when_required',
         );
         if ( (float)$settings['Timeout'] > 0 )
             $config['http']['timeout'] = (float)$settings['Timeout'];

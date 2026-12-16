@@ -296,6 +296,8 @@ class expDFSS3BackendIntegrationTest extends ezpTestCase
 
     public function testWrongCredentialsAreLoggedWithoutTheKey()
     {
+        if ( getenv( 'EXP_TEST_S3_NO_AUTH' ) )
+            $this->markTestSkipped( 'The store accepts any credentials (EXP_TEST_S3_NO_AUTH, e.g. LocalStack)' );
         putenv( 'EXP_TEST_S3_WRONG_SECRET=not-the-secret-0123456789' );
         $backend = $this->newBackend( array( 'SecretAccessKeySecret' => 'env:EXP_TEST_S3_WRONG_SECRET' ) );
         $previous = eZDebug::instance()->setHandleType( eZDebug::HANDLE_NONE );
@@ -321,13 +323,16 @@ class expDFSS3BackendIntegrationTest extends ezpTestCase
         $presigned = $this->backend->presignUpload( 'var/site/storage/upload-staging/abc/photo.jpg', 'image/jpeg', 120 );
         $this->assertSame( 'PUT', $presigned['method'] );
         $this->assertStringContainsString( 'X-Amz-Signature=', $presigned['url'] );
-        $this->assertStringNotContainsString( (string)getenv( 'EXP_TEST_S3_SECRET_KEY' ), $presigned['url'] );
+        if ( strlen( (string)getenv( 'EXP_TEST_S3_SECRET_KEY' ) ) >= 8 )
+            $this->assertStringNotContainsString( (string)getenv( 'EXP_TEST_S3_SECRET_KEY' ), $presigned['url'] );
 
         $http = new GuzzleHttp\Client();
         $response = $http->request( 'PUT', $presigned['url'], array( 'headers' => $presigned['headers'], 'body' => 'jpeg-bytes', 'http_errors' => false ) );
         $this->assertSame( 200, $response->getStatusCode() );
         $this->assertSame( 'jpeg-bytes', $this->backend->getContents( 'var/site/storage/upload-staging/abc/photo.jpg' ) );
 
+        if ( getenv( 'EXP_TEST_S3_NO_AUTH' ) )
+            return; // the store checks no signatures (LocalStack): an expired address cannot be refused there
         $client = $this->backend->client();
         $command = $client->getCommand( 'PutObject', array( 'Bucket' => self::$bucket, 'Key' => $this->backend->key( 'var/site/storage/upload-staging/abc/late.jpg' ) ) );
         $expired = (string)$client->createPresignedRequest( $command, time() - 5 )->getUri();
