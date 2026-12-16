@@ -13,3 +13,18 @@
   `OperationProblem`); the new extended contract (`share/api/exponential-extended.openapi.json`, `exp:api:openapi:export
   --extended`) carries every feature set of the kernel with the same schemas (API gap G1 of the Exponential App). Core
   about 210 KB, extended about 1.1 MB; additive (exp:api:contract:check: no breaking change).
+
+### Added
+
+- Added: The feature set `editorial` changes content the way the GraphQL mutations do, through the same writer, audit,
+  cache expiry and event journal, so REST clients generated from the core contract can edit (API gaps G1, G3, G5 of
+  the Exponential App): `editorialContentCreate` (`POST /editorial/content`, a draft unless `publish`),
+  `editorialTranslationAdd` and `editorialTranslationRemove` (`POST`/`DELETE
+  /editorial/objects/{objectId}/translations/{language}`; the removal through content/removetranslation, never the main
+  or the last language: 409), `editorialLocationAdd`, `editorialLocationMove`, `editorialLocationHide`,
+  `editorialLocationReveal`, `editorialLocationRemove` (to the trash by default) and `editorialPreviewToken`. Writer
+  errors answer 403, 404, 400 or 409.
+- Added: `GET /editorial/my-drafts` (`editorialMyDrafts`): the requester's drafts across all objects, newest first, as
+  My drafts lists them; `GET /editorial/capabilities` (`editorialCapabilities`): whether the GraphQL mutations and draft
+  editing are on, edit locks, the largest upload and the languages of the siteaccess. Both contract documents carry
+  them (core about 256 KB, additive).
