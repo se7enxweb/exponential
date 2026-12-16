@@ -122,6 +122,23 @@ jobs:
           CI: '1'
         run: php vendor/bin/phpunit --colors=always --log-events-text "$RUNNER_TEMP/events-lib.txt" --testsuite lib
 
+      # The encryption system against the Windows tools: Gpg4win's gpg (installed here), Windows OpenSSH's ssh-keygen and
+      # the openssl of Git for Windows. The kernel-classes step runs the PHP-native paths; this one the interop
+      # (EXP_TEST_ENCRYPTION_TOOLS=1). Allowed to fail while the Windows paths are new; its log says what to fix.
+      - name: Encryption interop with the Windows tools
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        shell: bash
+        timeout-minutes: 15
+        env:
+          CI: '1'
+          EXP_TEST_ENCRYPTION_TOOLS: '1'
+        run: |
+          choco install gnupg --no-progress -y > /dev/null || echo "gnupg not installed"
+          export PATH="/c/Program Files (x86)/GnuPG/bin:/c/Program Files/GnuPG/bin:/c/Windows/System32/OpenSSH:$PATH"
+          gpg --version | head -1 || true
+          php vendor/bin/phpunit --colors=always --log-events-text "$RUNNER_TEMP/events-encryption.txt" --group encryption
+
       - name: PHPUnit events
         if: always()
         shell: bash
