@@ -34,7 +34,7 @@ b7540fdcef018ec86a7185ccc734ac2f  Makefile
 b67b045d3ca88732fa20de9a4b17eec7  README.md
 edc8679bb8f166efb213766609d84034  SECURITY.md
 8025001109447b28cbca68c761ad0c51  autoload.php
-8f84affc131d0a6fb876dc6f24668d4b  autoload/ezp_kernel.php
+d1c1df383e2e22181bb1703e2cd2842d  autoload/ezp_kernel.php
 4f5aae97c4777e3d9fe309fc409be8d6  benchmarks/classes/ezbenchmark.php
 9c88f2cf9ede23d32cabee36659239f2  benchmarks/classes/ezbenchmarkcase.php
 dbc264cff80d6c4b0b5fd393d1b45297  benchmarks/classes/ezbenchmarkclirunner.php
@@ -3664,7 +3664,7 @@ b2661906876c559f0a805cd1378d55b7  doc/changelogs/4.4/unstable/CHANGELOG-4.4.0bet
 3c780980b22c0994450e0b01f0ca9918  doc/changelogs/6.0/6.0.12.md
 20b7c5140c27148705a8bd11861002ef  doc/changelogs/6.0/6.0.13.md
 ba21ca58f6986ff6840de87589ad6858  doc/changelogs/6.0/6.0.14.md
-95c71584b88116d8f746fb4d6cc87beb  doc/changelogs/6.0/6.0.15.md
+4bd0958e142f00087ca025a92056456e  doc/changelogs/6.0/6.0.15.md
 62a27cc345f6ef69f2f8bc85123ba051  doc/changelogs/6.0/6.0.2.md
 e170c3ef800c56fbe5d1af34b1041349  doc/changelogs/6.0/6.0.3.md
 377335ec93c70a1ae3abf53e956c2bee  doc/changelogs/6.0/6.0.4.md
@@ -30235,7 +30235,7 @@ d1edfc6fda691f10cf3306642f0eb98f  share/translations/dut-NL/GUIDE.md
 27c0828353fe98bea13c97a1d808551c  share/translations/ell-GR/GUIDE.md
 c5be72b9bc1fe5e9e0eb5b94a48788db  share/translations/ell-GR/translation.ts
 8826bc3806c36aac288c2264588108ec  share/translations/eng-AU/translation.ts
-60aa8ba43285797cb96d0ea0d647d9fc  share/translations/eng-US/translation.ts
+ee9bafb64c4811b9892468990e12a33b  share/translations/eng-US/translation.ts
 c4aefd9911e5b7b7646f05df605f6902  share/translations/epo-EO/GUIDE.md
 2175c72f0ba3c0b0a2b34538eb892600  share/translations/epo-EO/translation.ts
 efca7798a9e1f1f216aa838154d35110  share/translations/esl-ES/GUIDE.md
@@ -30267,7 +30267,7 @@ bfc5ea131b13fbdfe260a932658500b8  share/translations/ful-SN/translation.ts
 ccf8758ef6ea0b6f639323dd1573c204  share/translations/ger-DE/GUIDE.md
 109960e8e1491b81891da3dcce66c170  share/translations/ger-DE/phrasebook.qph
 f5931abbf601f1654073a3de6f2bbc0d  share/translations/ger-DE/readme.txt
-00ff4ee1a1d8a830b7e162a39bf09f77  share/translations/ger-DE/translation.ts
+7afd8104c22740561cafd3a64bb02850  share/translations/ger-DE/translation.ts
 1663811be417a845709468b796268b8e  share/translations/gla-GB/GUIDE.md
 b2283dbf44ed902b8cbf208fffba1534  share/translations/gla-GB/translation.ts
 c9c96be6fea59b4e6e70919f636e2de8  share/translations/gle-IE/GUIDE.md
@@ -30464,7 +30464,7 @@ daa355b7881ed531180c0804ac1adc05  share/translations/tur-TR/translation.ts
 8b26a8d47d928d0b0bd5c6885bd87f3f  share/translations/ukr-UA/GUIDE.md
 a679c59b83d52edebc7e54ecdfcca670  share/translations/ukr-UA/translation.ts
 0b1b76b5ad6b2f923afd6fd9a9937a8b  share/translations/untranslated/readme.txt
-f365f47f6b3b7abd3f06f80cfd4b7403  share/translations/untranslated/translation.ts
+512ad226a4078b5d5aabd62f749ccba0  share/translations/untranslated/translation.ts
 50c0423066d265dc70107a85555ec431  share/translations/urd-PK/GUIDE.md
 3cd7f229483ddfacb2634de32b79ae70  share/translations/urd-PK/translation.ts
 9e9e7eefce4bcdac8cdf37ea44206f6e  share/translations/uzb-UZ/GUIDE.md
@@ -33646,8 +33646,8 @@ e6ba77c37253e4e042b3de546c6bf29c  tests/tests/kernel/classes/ContentObjectDeclar
 c65868dec3b5a38f62dbe3f23e0b507e  tests/tests/kernel/classes/usernotification/expSearchAlertTextsTest.php
 409d4237a6dd323e13f41a3f9a91ee85  tests/tests/kernel/datatypes/ezuser/eZLDAPUserRegroupCacheTest.php
 2acc3550008bda9b44a4b0e6257c3bdc  bin/php/expencryption.php
-b6867f13c5fd202b9db72bc45b82ddd7  doc/eng-us/guides/encryption/README.md
-cc24f40b64671ecf245685c742a03d5d  doc/ger-de/anleitungen/verschluesselung/README.md
+536c1eee1a1a5d463164c520f8e0f61c  doc/eng-us/guides/encryption/README.md
+d5917ffe311e73ecc1697c02df12018e  doc/ger-de/anleitungen/verschluesselung/README.md
 dc580c42d7a25fb39866bbcc82b6b806  kernel/classes/encryption/drivers/expencryptionsodiumdriver.php
 2e8c4a578460cd78b6b4bb12ef1ba6ee  kernel/classes/encryption/expencryption.php
 9be2bb943ed1714ee8cc86da7997623b  kernel/classes/encryption/expencryptionaccess.php
@@ -33666,12 +33666,12 @@ aaf6dfd6c62c9d7c503eac3392af529c  kernel/classes/encryption/expencryptionreencry
 83b08a06ff300911a2a0ce6cc02f54e3  kernel/classes/encryption/expencryptionsetting.php
 5cf97cb1dbe2ceabe80fd9ae5c11279e  kernel/classes/exppersistentstorehooks.php
 2abf1a58f2b6021fc72db1d0cd978d58  kernel/classes/upgrade/steps/expupgradestepencryptiontables.php
-74069e5ee92996ef5b2f299f1aeaf599  kernel/encryption/module.php
+e3d1c78773e6578702c6ef6de32e8a57  kernel/encryption/module.php
 1a4c9fddc2e282a1011bd0fb19281562  kernel/private/classes/commands/expencryption.php
 8f9e98f73829e4f729d3b86ed1a959f8  settings/encryption.ini
 09d80a30bdced996a726485bbbe2711a  tests/tests/kernel/classes/encryption/expEncryptionContentSqliteTest.php
 13185aec54fe9a592cada60982b3c79d  tests/tests/kernel/classes/encryption/expEncryptionCoreTest.php
-5461e22f2c5b0717efcd41ea3547c636  tests/tests/kernel/classes/encryption/expEncryptionTablesTest.php
+4734a1313801c8feaec9203152d5a780  tests/tests/kernel/classes/encryption/expEncryptionTablesTest.php
 93d89a01c07e63b4b32de598b6d72641  kernel/classes/encryption/drivers/expencryptionopenpgpdriver.php
 33dfb321be5f8a530adadb8045887ab4  kernel/classes/encryption/expencryptionprocess.php
 4a7800534352b15cc423c0f7265ed35a  tests/tests/kernel/classes/encryption/expEncryptionOpenPGPDriverTest.php
@@ -33682,9 +33682,9 @@ f61d5153c6e653747b9feeda6f787787  tests/tests/kernel/classes/encryption/expEncry
 afc070980d313ab9fd5d2e28b8d6cd6a  kernel/common/expencryptionoperators.php
 bcd715344ade046e1291eea5a2d44c98  tests/tests/kernel/classes/encryption/expEncryptionOperatorsTest.php
 9460c1a59694b086c5935d9efe93ee91  design/admin/templates/encryption/audit.tpl
-297fddf25cfae1ff5f5a7e2b48e52e91  design/admin/templates/encryption/setup.tpl
+14e6ad70b911376c80b934ec48eb31fb  design/admin/templates/encryption/setup.tpl
 9460c1a59694b086c5935d9efe93ee91  design/admin4/templates/encryption/audit.tpl
-297fddf25cfae1ff5f5a7e2b48e52e91  design/admin4/templates/encryption/setup.tpl
+14e6ad70b911376c80b934ec48eb31fb  design/admin4/templates/encryption/setup.tpl
 c0fbe157a6f5293f4b43b44d5935b0c7  kernel/encryption/audit.php
 07a1bda6def77b57ea365edb05b58332  kernel/encryption/setup.php
 1065b48957d20fcf89d090e166b8dc35  kernel/private/classes/views/encryption/audit.php
@@ -33692,3 +33692,7 @@ d7e72337300bdcf8fa1b7c5ac4bb02ac  kernel/private/classes/views/encryption/setup.
 29523fe9c113aec438312f472dbe87ed  kernel/classes/encryption/expencryptionreencryptqueuehandler.php
 5599a07cd82910f7e556d68168678095  kernel/classes/encryption/expencryptionmailer.php
 f4195c9d691c80cfc8734f9165638e8f  tests/tests/kernel/classes/encryption/expEncryptionMailerTest.php
+80375428c9c5bc0690d74e22c75a3689  design/admin/templates/encryption/userkeys.tpl
+80375428c9c5bc0690d74e22c75a3689  design/admin4/templates/encryption/userkeys.tpl
+acefaec6839718a856900b249b183c62  kernel/encryption/userkeys.php
+888f88c5525f7b65942c20e1a99cb364  kernel/private/classes/views/encryption/userkeys.php
