@@ -61,6 +61,18 @@ gelesen. Die Mail, die ein Formular an seinen Empfänger schickt, enthält einen
 standardmäßig steht dort ein Hinweis mit einem Link, um die Einsendung nach der Anmeldung zu lesen
 (`encryption.ini [MailSettings] MissingKeyFallback=notice`; `plain` sendet die Werte, `refuse` lässt sie weg).
 
+## Verschlüsseln ein- oder ausschalten und den Schlüssel wechseln
+
+Wird die Klasse nach dem An- oder Abwählen von **Verschlüsseln** gespeichert, folgen die gespeicherten Werte: mit
+aktiver Job-Warteschlange (expqueue) ver- oder entschlüsselt ein Hintergrundjob (`encryption.reencrypt`, mit
+Fortschritt unter Einstellungen > Job-Warteschlange) jede Version, jeden Entwurf und jede Übersetzung; ohne sie erledigt
+das Speichern der Klasse es sofort für bis zu `[PerformanceSettings] SyncLimit` Werte (1000) und vermerkt im Protokoll,
+was für mehr auszuführen ist.
+
+```bash
+./console exp:encryption:keys:rotate     # ein neuer Site-Schlüssel; der alte stillgelegt (er entschlüsselt weiter); jeder Wert neu verschlüsselt
+```
+
 ## Wer was sieht
 
 | Wer | Sieht |

@@ -3323,7 +3323,8 @@
       "tests/tests/kernel/classes/imagealias/expImageAliasFormatsTest.php"
     ],
     "settings/expqueue.ini": [
-      "tests/tests/kernel/classes/imagealias/expImageAliasQueueTest.php"
+      "tests/tests/kernel/classes/imagealias/expImageAliasQueueTest.php",
+      "tests/tests/kernel/classes/encryption/expEncryptionContentSqliteTest.php"
     ],
     "kernel/setup/aliases.php": [
       "tests/tests/kernel/classes/imagealias/expImageAliasAdminTest.php"

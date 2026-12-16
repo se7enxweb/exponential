@@ -119,7 +119,9 @@ class expEncryptionAttributeSettings
         $row = expEncryptionSetting::fetchFor( expEncryptionSetting::SCOPE_CLASS_ATTRIBUTE, (int)$classAttributeID, (int)$version );
         if ( !$row instanceof expEncryptionSetting )
         {
-            if ( $settings == self::defaults() )
+            // nothing to keep for a class attribute that never had settings; a class being edited keeps even the
+            // defaults, so turning Encrypt off reaches the defined version when the class is stored
+            if ( $settings == self::defaults() && ( (int)$version === 0 || !isset( self::defined()[(int)$classAttributeID] ) ) )
                 return true;
             $row = new expEncryptionSetting( array( 'scope' => expEncryptionSetting::SCOPE_CLASS_ATTRIBUTE, 'ref_id' => (int)$classAttributeID,
                                                     'version' => (int)$version ) );

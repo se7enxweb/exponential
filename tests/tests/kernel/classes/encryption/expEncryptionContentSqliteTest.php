@@ -19,6 +19,9 @@
  *  EC-07 - A datatype that is not string-backed (ezinteger) never encrypts; is_encryptable of the datatypes
  *  EC-08 - A form submission: the collected value of an encrypted class attribute is stored as an envelope of the
  *          context ica:<id>; read back by policy; a mail rendered with outgoing() shows the notice, never the value
+ *  EC-09 - Turning Encrypt on in the class edit and storing the class encrypts the values stored before (no expqueue:
+ *          at once, up to SyncLimit; above it the audit says what to run); turning it off decrypts them
+ *  EC-10 - rotateSiteKey(): a new active site key, the old one retired, every value encrypted again with the new key
  *
  * @copyright Copyright (C) 1998 - 2026 Exponential Foundation and 7x; All rights reserved.
  * @license GNU General Public License v2.0 (or any later version)
@@ -70,7 +73,7 @@ class expEncryptionContentSqliteTest extends PHPUnit\Framework\TestCase
         $tables = array( 'exp_secret', 'exp_encryption_key', 'exp_encryption_setting', 'exp_encryption_audit', 'ezcontentobject_attribute',
                          'ezcontentclass_attribute', 'ezinfocollection_attribute',
                          // the current user (anonymous) the audit and the key rows name
-                         'ezuser', 'ezuser_setting', 'ezcontent_language', 'ezcontentobject', 'ezcontentobject_tree', 'ezuser_role', 'ezrole',
+                         'ezuser', 'ezuser_setting', 'ezcontent_language', 'ezcontentobject', 'ezcontentobject_tree', 'ezcontentclass', 'ezcontentclass_name', 'ezuser_role', 'ezrole',
                          'ezpolicy', 'ezpolicy_limitation', 'ezpolicy_limitation_value', 'ezuser_accountkey' );
         $this->assertTrue( expKernelTableSchema::install( $tables, $this->db, $schema, $messages ), implode( '; ', $messages ) );
         $this->db->query( "INSERT INTO ezcontent_language ( id, locale, name, disabled ) VALUES ( 2, 'eng-GB', 'English (United Kingdom)', 0 )" );
@@ -335,6 +338,49 @@ class expEncryptionContentSqliteTest extends PHPUnit\Framework\TestCase
         $this->allowed = false;
         $read = eZPersistentObject::fetchObject( eZInformationCollectionAttribute::definition(), null, array( 'informationcollection_id' => 77 ) );
         $this->assertSame( '', $read->attribute( 'data_text' ) );
+    }
+
+    /** EC-09 */
+    public function testStoringTheClassRewritesTheStoredValues()
+    {
+        expEncryptionAttributeSettings::store( self::CLASS_ATTRIBUTE, 0, array( 'enabled' => false ) );
+        $id = $this->attribute( 'stored before' )->attribute( 'id' );
+        $this->assertSame( 'stored before', $this->row( $id )['data_text'] );
+        $classAttribute = eZContentClassAttribute::fetch( self::CLASS_ATTRIBUTE );
+        expEncryptionAttributeSettings::store( self::CLASS_ATTRIBUTE, 1, array( 'enabled' => true ) );
+        $classAttribute->storeVersioned( 0 );
+        $this->assertStringStartsWith( '$expenc$', $this->row( $id )['data_text'], 'encrypted when the class was stored' );
+        expEncryptionAttributeSettings::store( self::CLASS_ATTRIBUTE, 1, array( 'enabled' => false ) );
+        $classAttribute->storeVersioned( 0 );
+        $this->assertSame( 'stored before', $this->row( $id )['data_text'], 'decrypted when Encrypt was turned off' );
+
+        expEncryption::$settingsForTest = array( 'PerformanceSettings' => array( 'SyncLimit' => 0 ) );
+        expEncryptionAudit::$recordsForTest = array();
+        expEncryptionAttributeSettings::store( self::CLASS_ATTRIBUTE, 1, array( 'enabled' => true ) );
+        $classAttribute->storeVersioned( 0 );
+        $this->assertSame( 'stored before', $this->row( $id )['data_text'], 'too many for a request: left for the command' );
+        $pending = array_values( array_filter( expEncryptionAudit::$recordsForTest, function ( $r ) { return $r['result'] === 'pending'; } ) );
+        $this->assertCount( 1, $pending );
+        $this->assertStringContainsString( 'exp:encryption:reencrypt --class-attribute=' . self::CLASS_ATTRIBUTE . ' --apply', $pending[0]['details'] );
+        expEncryptionAudit::$recordsForTest = null;
+        expEncryption::$settingsForTest = null;
+    }
+
+    /** EC-10 */
+    public function testKeyRotation()
+    {
+        $id = $this->attribute( 'rotate me' )->attribute( 'id' );
+        $oldKey = expEncryptionEnvelope::describe( $this->row( $id )['data_text'] )['key'];
+        $this->newRequest();
+        $result = expEncryptionReencrypt::rotateSiteKey();
+        $this->assertSame( array( $oldKey ), $result['retired'] );
+        $this->assertNotSame( $oldKey, $result['key']['id'] );
+        $this->assertSame( 1, $result['attributes'][self::CLASS_ATTRIBUTE]['report']['changed'] );
+        $stored = $this->row( $id )['data_text'];
+        $this->assertSame( $result['key']['id'], expEncryptionEnvelope::describe( $stored )['key'] );
+        $this->assertSame( 'retired', expEncryption::instance()->keyStore()->get( $oldKey )->status );
+        $this->newRequest();
+        $this->assertSame( 'rotate me', eZContentObjectAttribute::fetch( $id, 1 )->attribute( 'data_text' ) );
     }
 }
 

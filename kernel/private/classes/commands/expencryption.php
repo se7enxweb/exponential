@@ -7,6 +7,7 @@
  * @alias exp:encryption:keys:generate
  * @alias exp:encryption:keys:import
  * @alias exp:encryption:keys:export
+ * @alias exp:encryption:keys:rotate
  * @alias exp:encryption:encrypt
  * @alias exp:encryption:decrypt
  * @alias exp:encryption:reencrypt
@@ -23,7 +24,7 @@ namespace Exponential\Command\Kernel
 
 class Expencryption extends \Exponential\Runnable\Command
 {
-    const ACTIONS = array( 'status', 'selftest', 'keys:list', 'keys:generate', 'keys:import', 'keys:export', 'encrypt', 'decrypt', 'reencrypt' );
+    const ACTIONS = array( 'status', 'selftest', 'keys:list', 'keys:generate', 'keys:import', 'keys:export', 'keys:rotate', 'encrypt', 'decrypt', 'reencrypt' );
 
     const SCRIPT = array( 'use-session' => false, 'use-modules' => true, 'use-extensions' => true );
 
@@ -41,6 +42,7 @@ class Expencryption extends \Exponential\Runnable\Command
                              "./console exp:encryption:keys:generate --kind=secret|box|sign [--driver=sodium|openpgp] [--label=...]\n" .
                              "./console exp:encryption:keys:import --driver=openpgp --owner=user:<id> < key.asc    a public key of somebody\n" .
                              "./console exp:encryption:keys:export --key=<id>                     the public part of a key on stdout\n" .
+                             "./console exp:encryption:keys:rotate [--kind=secret]               a new site key; the old one retired; values re-encrypted\n" .
                              "./console exp:encryption:encrypt [--context=...] [--key=<id>] < plain.txt     the envelope on stdout\n" .
                              "./console exp:encryption:decrypt [--context=...] < envelope.txt               the plain text on stdout\n" .
                              "./console exp:encryption:reencrypt --class-attribute=<id> [--apply]          encrypt (or, after Encrypt\n" .
@@ -80,6 +82,8 @@ class Expencryption extends \Exponential\Runnable\Command
                     return $this->keysImport( $options );
                 case 'keys:export':
                     return $this->keysExport( $options );
+                case 'keys:rotate':
+                    return $this->keysRotate( $options );
                 case 'encrypt':
                     return $this->encrypt( $options );
                 case 'decrypt':
@@ -216,6 +220,29 @@ class Expencryption extends \Exponential\Runnable\Command
         if ( $this->format === 'json' )
             return $this->json( array( 'mode' => 'export', 'key' => $key->describe(), 'public_key' => $public ), 0 );
         fwrite( STDOUT, rtrim( $public ) . "\n" );
+        $this->shutdown( 0 );
+        return 0;
+    }
+
+    protected function keysRotate( array $options )
+    {
+        $kind = !empty( $options['kind'] ) ? (string)$options['kind'] : \expEncryptionKey::KIND_SECRET;
+        if ( !in_array( $kind, array( \expEncryptionKey::KIND_SECRET, \expEncryptionKey::KIND_BOX, \expEncryptionKey::KIND_SIGN ), true ) )
+            $this->fail( "--kind must be secret, box or sign, not $kind", 2 );
+        $result = \expEncryptionReencrypt::rotateSiteKey( $kind );
+        if ( $this->format === 'json' )
+            return $this->json( array( 'mode' => 'rotate' ) + $result, 0 );
+        $this->output( 'New site key ' . $result['key']['id'] . ( $result['retired'] ? '; retired ' . implode( ', ', $result['retired'] ) : '' ) );
+        foreach ( $result['attributes'] as $id => $scheduled )
+        {
+            if ( $scheduled['queued'] )
+                $this->output( "  class attribute $id: queued (Setup > Job queue)" );
+            elseif ( isset( $scheduled['pending'] ) )
+                $this->output( "  class attribute $id: {$scheduled['pending']} values, run ./console exp:encryption:reencrypt --class-attribute=$id --apply" );
+            else
+                $this->output( "  class attribute $id: {$scheduled['report']['changed']} values encrypted again" );
+        }
+        $this->output( 'Back up the secret store key with the database.' );
         $this->shutdown( 0 );
         return 0;
     }
