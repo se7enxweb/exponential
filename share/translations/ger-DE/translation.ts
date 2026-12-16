@@ -18310,6 +18310,14 @@ Hinweis: Die Pakete werden nicht deinstalliert.</translation>
         <source>What the installation reports to install.exponential.earth, the last report, and the switch.</source>
         <translation>Was die Installation an install.exponential.earth meldet, die letzte Meldung und der Schalter.</translation>
     </message>
+    <message>
+        <source>Encryption</source>
+        <translation>Verschlüsselung</translation>
+    </message>
+    <message>
+        <source>Encrypted attributes and form submissions, the keys, the drivers, the self-test and the audit.</source>
+        <translation>Verschlüsselte Attribute und Formulareinsendungen, die Schlüssel, die Treiber, der Selbsttest und das Protokoll.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>
@@ -95386,6 +95394,365 @@ Sie müssen die Klasse des Knotens mit der Tauschfunktion ändern.</translation>
     <message>
         <source>This value is encrypted. Sign in to read it: %url</source>
         <translation>Dieser Wert ist verschlüsselt. Melden Sie sich an, um ihn zu lesen: %url</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/encryption</name>
+    <message>
+        <source>Encryption</source>
+        <translation>Verschlüsselung</translation>
+    </message>
+    <message>
+        <source>Class attributes, form submissions and values of extensions stored encrypted, readable only with the policy encryption/decrypt. The keys live in the secret store.</source>
+        <translation>Klassenattribute, Formulareinsendungen und Werte von Erweiterungen verschlüsselt gespeichert, lesbar nur mit der Richtlinie encryption/decrypt. Die Schlüssel liegen im Geheimnisspeicher.</translation>
+    </message>
+    <message>
+        <source>Audit</source>
+        <translation>Protokoll</translation>
+    </message>
+    <message>
+        <source>Back up the secret store key</source>
+        <translation>Den Schlüssel des Geheimnisspeichers sichern</translation>
+    </message>
+    <message>
+        <source>The key %key was made automatically. Every encrypted value depends on the secret store key (EXP_SECRET_KEY or var/secrets/exp_secret.key): keep a copy of it with every database backup, in a safe place of its own.</source>
+        <translation>Der Schlüssel %key wurde automatisch erzeugt. Jeder verschlüsselte Wert hängt vom Schlüssel des Geheimnisspeichers ab (EXP_SECRET_KEY oder var/secrets/exp_secret.key): bewahren Sie eine Kopie davon mit jeder Datenbanksicherung auf, an einem eigenen sicheren Ort.</translation>
+    </message>
+    <message>
+        <source>The key is backed up</source>
+        <translation>Der Schlüssel ist gesichert</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Zustand</translation>
+    </message>
+    <message>
+        <source>on</source>
+        <translation>an</translation>
+    </message>
+    <message>
+        <source>off: nothing new is encrypted</source>
+        <translation>aus: nichts Neues wird verschlüsselt</translation>
+    </message>
+    <message>
+        <source>Default driver</source>
+        <translation>Standardtreiber</translation>
+    </message>
+    <message>
+        <source>Site key</source>
+        <translation>Site-Schlüssel</translation>
+    </message>
+    <message>
+        <source>made on the first encryption</source>
+        <translation>wird bei der ersten Verschlüsselung erzeugt</translation>
+    </message>
+    <message>
+        <source>Secret store</source>
+        <translation>Geheimnisspeicher</translation>
+    </message>
+    <message>
+        <source>ready</source>
+        <translation>bereit</translation>
+    </message>
+    <message>
+        <source>key file</source>
+        <translation>Schlüsseldatei</translation>
+    </message>
+    <message>
+        <source>missing</source>
+        <translation>fehlt</translation>
+    </message>
+    <message>
+        <source>Pages with decrypted values</source>
+        <translation>Seiten mit entschlüsselten Werten</translation>
+    </message>
+    <message>
+        <source>kept by no cache</source>
+        <translation>von keinem Cache gehalten</translation>
+    </message>
+    <message>
+        <source>kept by the browser only</source>
+        <translation>nur vom Browser gehalten</translation>
+    </message>
+    <message>
+        <source>cached like any page</source>
+        <translation>wie jede Seite zwischengespeichert</translation>
+    </message>
+    <message>
+        <source>and the table exp_encryption_audit</source>
+        <translation>und die Tabelle exp_encryption_audit</translation>
+    </message>
+    <message>
+        <source>Tables are missing</source>
+        <translation>Tabellen fehlen</translation>
+    </message>
+    <message>
+        <source>The encryption system needs its tables and the secret store. ./console exp:upgrade --apply creates them, or:</source>
+        <translation>Das Verschlüsselungssystem braucht seine Tabellen und den Geheimnisspeicher. ./console exp:upgrade --apply legt sie an, oder:</translation>
+    </message>
+    <message>
+        <source>Create the tables</source>
+        <translation>Die Tabellen anlegen</translation>
+    </message>
+    <message>
+        <source>Run the self-test</source>
+        <translation>Den Selbsttest ausführen</translation>
+    </message>
+    <message>
+        <source>Self-test</source>
+        <translation>Selbsttest</translation>
+    </message>
+    <message>
+        <source>%count checks failed</source>
+        <translation>%count Prüfungen fehlgeschlagen</translation>
+    </message>
+    <message>
+        <source>Every check passed</source>
+        <translation>Jede Prüfung bestanden</translation>
+    </message>
+    <message>
+        <source>Check</source>
+        <translation>Prüfung</translation>
+    </message>
+    <message>
+        <source>Result</source>
+        <translation>Ergebnis</translation>
+    </message>
+    <message>
+        <source>Time</source>
+        <translation>Zeit</translation>
+    </message>
+    <message>
+        <source>Detail</source>
+        <translation>Detail</translation>
+    </message>
+    <message>
+        <source>pass</source>
+        <translation>bestanden</translation>
+    </message>
+    <message>
+        <source>fail</source>
+        <translation>fehlgeschlagen</translation>
+    </message>
+    <message>
+        <source>Drivers</source>
+        <translation>Treiber</translation>
+    </message>
+    <message>
+        <source>Driver</source>
+        <translation>Treiber</translation>
+    </message>
+    <message>
+        <source>Uses</source>
+        <translation>Verwendet</translation>
+    </message>
+    <message>
+        <source>Does</source>
+        <translation>Kann</translation>
+    </message>
+    <message>
+        <source>available</source>
+        <translation>verfügbar</translation>
+    </message>
+    <message>
+        <source>not available</source>
+        <translation>nicht verfügbar</translation>
+    </message>
+    <message>
+        <source>PHP</source>
+        <translation>PHP</translation>
+    </message>
+    <message>
+        <source>Keys</source>
+        <translation>Schlüssel</translation>
+    </message>
+    <message>
+        <source>Secret parts are in the secret store and never shown. A retired key still decrypts what it encrypted.</source>
+        <translation>Geheime Teile liegen im Geheimnisspeicher und werden nie angezeigt. Ein stillgelegter Schlüssel entschlüsselt weiterhin, was er verschlüsselt hat.</translation>
+    </message>
+    <message>
+        <source>Key</source>
+        <translation>Schlüssel</translation>
+    </message>
+    <message>
+        <source>Kind</source>
+        <translation>Art</translation>
+    </message>
+    <message>
+        <source>Owner</source>
+        <translation>Eigentümer</translation>
+    </message>
+    <message>
+        <source>Made</source>
+        <translation>Erzeugt</translation>
+    </message>
+    <message>
+        <source>Retire</source>
+        <translation>Stilllegen</translation>
+    </message>
+    <message>
+        <source>active</source>
+        <translation>aktiv</translation>
+    </message>
+    <message>
+        <source>retired</source>
+        <translation>stillgelegt</translation>
+    </message>
+    <message>
+        <source>revoked</source>
+        <translation>widerrufen</translation>
+    </message>
+    <message>
+        <source>Yes, retire %id</source>
+        <translation>Ja, %id stilllegen</translation>
+    </message>
+    <message>
+        <source>No key yet. The site key is made on the first encryption.</source>
+        <translation>Noch kein Schlüssel. Der Site-Schlüssel wird bei der ersten Verschlüsselung erzeugt.</translation>
+    </message>
+    <message>
+        <source>Make a key</source>
+        <translation>Einen Schlüssel erzeugen</translation>
+    </message>
+    <message>
+        <source>Secret: encrypts and decrypts (the site key). Key pair: anyone with the public part encrypts, only this site decrypts. Signing: signatures.</source>
+        <translation>Geheim: verschlüsselt und entschlüsselt (der Site-Schlüssel). Schlüsselpaar: jeder mit dem öffentlichen Teil verschlüsselt, nur diese Site entschlüsselt. Signatur: Signaturen.</translation>
+    </message>
+    <message>
+        <source>Secret</source>
+        <translation>Geheim</translation>
+    </message>
+    <message>
+        <source>Key pair</source>
+        <translation>Schlüsselpaar</translation>
+    </message>
+    <message>
+        <source>Signing</source>
+        <translation>Signatur</translation>
+    </message>
+    <message>
+        <source>Label</source>
+        <translation>Bezeichnung</translation>
+    </message>
+    <message>
+        <source>Make the key</source>
+        <translation>Den Schlüssel erzeugen</translation>
+    </message>
+    <message>
+        <source>Encrypted class attributes</source>
+        <translation>Verschlüsselte Klassenattribute</translation>
+    </message>
+    <message>
+        <source>Turned on with the Encrypt checkbox of the class edit. ./console exp:encryption:reencrypt --class-attribute=&lt;id&gt; --apply encrypts the values stored before.</source>
+        <translation>Eingeschaltet mit dem Kästchen Verschlüsseln der Klassenbearbeitung. ./console exp:encryption:reencrypt --class-attribute=&lt;id&gt; --apply verschlüsselt die zuvor gespeicherten Werte.</translation>
+    </message>
+    <message>
+        <source>Class</source>
+        <translation>Klasse</translation>
+    </message>
+    <message>
+        <source>Attribute</source>
+        <translation>Attribut</translation>
+    </message>
+    <message>
+        <source>Id</source>
+        <translation>ID</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Suche</translation>
+    </message>
+    <message>
+        <source>not indexed</source>
+        <translation>nicht indiziert</translation>
+    </message>
+    <message>
+        <source>exact match only</source>
+        <translation>nur exakte Treffer</translation>
+    </message>
+    <message>
+        <source>plain text</source>
+        <translation>Klartext</translation>
+    </message>
+    <message>
+        <source>No class attribute is encrypted yet.</source>
+        <translation>Noch kein Klassenattribut ist verschlüsselt.</translation>
+    </message>
+    <message>
+        <source>Encryption audit</source>
+        <translation>Protokoll der Verschlüsselung</translation>
+    </message>
+    <message>
+        <source>Keys made, settings changed, values re-encrypted, and a summary of the decryptions of each request. Never a value, a key or an envelope. The same lines are in %file.</source>
+        <translation>Erzeugte Schlüssel, geänderte Einstellungen, neu verschlüsselte Werte und eine Zusammenfassung der Entschlüsselungen jeder Anfrage. Nie ein Wert, ein Schlüssel oder ein Umschlag. Dieselben Zeilen stehen in %file.</translation>
+    </message>
+    <message>
+        <source>Operation</source>
+        <translation>Vorgang</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Alle</translation>
+    </message>
+    <message>
+        <source>%count records</source>
+        <translation>%count Einträge</translation>
+    </message>
+    <message>
+        <source>The table exp_encryption_audit is missing: ./console exp:upgrade --apply.</source>
+        <translation>Die Tabelle exp_encryption_audit fehlt: ./console exp:upgrade --apply.</translation>
+    </message>
+    <message>
+        <source>When</source>
+        <translation>Wann</translation>
+    </message>
+    <message>
+        <source>User</source>
+        <translation>Benutzer</translation>
+    </message>
+    <message>
+        <source>Context</source>
+        <translation>Kontext</translation>
+    </message>
+    <message>
+        <source>Values</source>
+        <translation>Werte</translation>
+    </message>
+    <message>
+        <source>No record yet.</source>
+        <translation>Noch kein Eintrag.</translation>
+    </message>
+    <message>
+        <source>The tables were created.</source>
+        <translation>Die Tabellen wurden angelegt.</translation>
+    </message>
+    <message>
+        <source>Choose a driver and a kind of key.</source>
+        <translation>Wählen Sie einen Treiber und eine Schlüsselart.</translation>
+    </message>
+    <message>
+        <source>The key %id was made. Its secret part is in the secret store: back up the secret store key with the database.</source>
+        <translation>Der Schlüssel %id wurde erzeugt. Sein geheimer Teil liegt im Geheimnisspeicher: sichern Sie den Schlüssel des Geheimnisspeichers mit der Datenbank.</translation>
+    </message>
+    <message>
+        <source>The key could not be made: %reason</source>
+        <translation>Der Schlüssel konnte nicht erzeugt werden: %reason</translation>
+    </message>
+    <message>
+        <source>The key %id is retired: it still decrypts what it encrypted, nothing new is encrypted with it.</source>
+        <translation>Der Schlüssel %id ist stillgelegt: er entschlüsselt weiterhin, was er verschlüsselt hat; nichts Neues wird mit ihm verschlüsselt.</translation>
+    </message>
+    <message>
+        <source>Tick the box beside the key to retire it.</source>
+        <translation>Kreuzen Sie das Kästchen neben dem Schlüssel an, um ihn stillzulegen.</translation>
+    </message>
+    <message>
+        <source>Noted: the secret store key is backed up.</source>
+        <translation>Vermerkt: der Schlüssel des Geheimnisspeichers ist gesichert.</translation>
+    </message>
+    <message>
+        <source>Setup</source>
+        <translation>Einstellungen</translation>
     </message>
 </context>
 </TS>

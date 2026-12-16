@@ -3786,6 +3786,13 @@
     ],
     "kernel/private/classes/views/content/collectinformation.php": [
       "tests/tests/kernel/classes/encryption/expEncryptionContentSqliteTest.php"
+    ],
+    "kernel/private/classes/views/encryption/*": [
+      "tests/tests/kernel/classes/encryption/expEncryptionTablesTest.php"
+    ],
+    "design/*/templates/encryption/*": [
+      "tests/tests/kernel/classes/encryption/expEncryptionTablesTest.php",
+      "tests/tests/design/AdminStylingRulesTest.php"
     ]
   },
   "generated": {
