@@ -755,6 +755,34 @@
         <source>OK stores the class and updates its objects; Apply stores it and keeps the form open; Cancel throws away the changes and goes back to the page you came from.</source>
         <translation>OK speichert die Klasse und aktualisiert ihre Objekte; „Übernehmen“ speichert sie und lässt das Formular offen; „Abbrechen“ verwirft die Änderungen und kehrt zur vorherigen Seite zurück.</translation>
     </message>
+    <message>
+        <source>Store the values of this attribute encrypted. Only users with the policy encryption/decrypt see them; search, sorting and object names do not use them.</source>
+        <translation>Die Werte dieses Attributs verschlüsselt speichern. Nur Benutzer mit der Richtlinie encryption/decrypt sehen sie; Suche, Sortierung und Objektnamen verwenden sie nicht.</translation>
+    </message>
+    <message>
+        <source>Encrypt</source>
+        <translation>Verschlüsseln</translation>
+    </message>
+    <message>
+        <source>What the search index gets of an encrypted value.</source>
+        <translation>Was der Suchindex von einem verschlüsselten Wert erhält.</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Suche</translation>
+    </message>
+    <message>
+        <source>Not indexed</source>
+        <translation>Nicht indiziert</translation>
+    </message>
+    <message>
+        <source>Exact match only</source>
+        <translation>Nur exakte Treffer</translation>
+    </message>
+    <message>
+        <source>Plain text (the index is not encrypted)</source>
+        <translation>Klartext (der Index ist nicht verschlüsselt)</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>
