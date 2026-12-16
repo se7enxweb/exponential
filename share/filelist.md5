@@ -13696,7 +13696,7 @@ e9e96bfe1a547715698636f3b5ca4a07  doc/eng-us/install/migration/other-application
 0abfe339c3b8505840a67bc0ead04f08  doc/eng-us/install/migration/static-html.md
 77086c0914a9e5e8d960262ffd85eccc  doc/eng-us/install/migration/symfony-apps.md
 470354c857d794827531e5cf374d7859  doc/eng-us/install/migration/wordpress.md
-99f57e9ba7810c0271f4cb70b8c26b69  doc/eng-us/languages.md
+7d5198d5c5620287c53ea93940618552  doc/eng-us/languages.md
 a01cfab17abd8fe9afb536c336665f82  doc/eng-us/reference/template-check-rules.md
 7fd547b3e5bba61137f6fd583ac6b6c1  doc/eng-us/reference/template-check-schema.json
 5ca19bde368970c0a22a6a314de2c9af  doc/eng-us/release-overview
@@ -13985,7 +13985,7 @@ fa9c3a0063330326492d2e26107df05b  doc/eng-us/standards/security.md
 965ab8e3c5a29dc3c29e89f7f5a9c31c  doc/eng-us/standards/source-control-and-releases.md
 3c450149b7d5540ce380bf9bd94ea6d2  doc/eng-us/standards/testing-and-ci.md
 da415c78bc129f763956051975d39df0  doc/eng-us/standards/web-platform.md
-43e0da23bd35bd3bb3e8a086c850e435  doc/eng-us/translation-waves.md
+052c38bee3ac806105d4a50cfebb2037  doc/eng-us/translation-waves.md
 1bfe80927d309dbfdef43522262579d6  doc/ger-de/.dirnames.json
 3c976b142fa219cb538ea2bf1760ba53  doc/ger-de/.examples/descriptions/01-command-accesscheck.json
 0e81113b726d51b19af7e2cfe986c37e  doc/ger-de/.examples/descriptions/02-command-explogs-file.json
@@ -23980,7 +23980,7 @@ c26c10f120d2b58bf79e3ceefedb7568  doc/ger-de/spezifikationen/6.0/velocity-http2-
 abde9c42a1d4341895fe65062fdf54ff  doc/ger-de/spezifikationen/trunk/webdav/design.txt
 98f1a02b1408223d32f67fdbc303ab53  doc/ger-de/spezifikationen/trunk/webdav/readme.txt
 51bc2087567b61328ee13ab371704a59  doc/ger-de/spezifikationen/trunk/webdav/testing.txt
-f59f6438ad57f0cbb133d868f61c558b  doc/ger-de/sprachen.md
+4c304a7e58edffbe42eb9934ec4159ad  doc/ger-de/sprachen.md
 646670ae34963ff3e0c2c29b89df73d0  doc/ger-de/standards/README.md
 aa6410529e6e248086ac638655440bc5  doc/ger-de/standards/apis-und-protokolle.md
 0b0f0ca714c2ab620eab9538302ed3dc  doc/ger-de/standards/architektur/kernel-architektur.md
@@ -24185,7 +24185,7 @@ c14434c498b33fd33143ddec39a92283  doc/ger-de/standards/sicherheit.md
 99d5dbfb2ca3f9100b186de9633679dd  doc/ger-de/standards/tests-und-ci.md
 f1b4a7cf645fcdcd0e1f0c602ecdd3b5  doc/ger-de/standards/versionsverwaltung-und-releases.md
 9e515575ffc50620e08b29cbb7a63894  doc/ger-de/standards/webplattform.md
-aeab6cf919ebec0f887712fa875f9ec4  doc/ger-de/uebersetzungswellen.md
+b31d69e41793aec1f58f0fb7268c1e57  doc/ger-de/uebersetzungswellen.md
 76f008d3210ea04134eb2cdd97114e19  doc/ger-de/wettbewerb/README.md
 8d3cd5e943f1c380226f1da2ccc1808f  doc/ger-de/wettbewerb/andere-sprachen.md
 2305f3b9ca92652ba7583ceae2a4ec7d  doc/ger-de/wettbewerb/php-cms-und-frameworks.md
