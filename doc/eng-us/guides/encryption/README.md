@@ -136,6 +136,22 @@ person or a system is imported as their public key.
 ./console exp:encryption:keys:import --driver=x509 --owner=user:14 < user-cert.pem
 ```
 
+## Templates
+
+Content attributes need nothing in a template: the datatype gets the decrypted value for a user who may see it. For
+values of your own (a form field, a value of an extension) there are four operators, each evaluated when the template
+runs:
+
+```
+{$text|exp_encrypt( 'myform:notes' )}            an envelope (the site key; a key id as the second parameter)
+{$envelope|exp_decrypt( 'myform:notes' )}        the text for a user with encryption/decrypt without limitations, '' else
+{$data|exp_sign}                                 a signature text
+{$data|exp_verify( $signature )}                 true when the signature is valid
+{$attribute|exp_encryption_protected}            whether an object attribute's stored value is encrypted
+```
+
+A page on which `exp_decrypt` shows a value is kept out of the caches like a page with a decrypted attribute.
+
 ## The audit
 
 Every key made, every settings change, every re-encryption, every refused or failed decryption, and a summary of the

@@ -3672,7 +3672,8 @@
       "tests/tests/kernel/classes/encryption/expEncryptionTablesTest.php",
       "tests/tests/kernel/classes/encryption/expEncryptionOpenPGPDriverTest.php",
       "tests/tests/kernel/classes/encryption/expEncryptionSSHDriverTest.php",
-      "tests/tests/kernel/classes/encryption/expEncryptionX509DriverTest.php"
+      "tests/tests/kernel/classes/encryption/expEncryptionX509DriverTest.php",
+      "tests/tests/kernel/classes/encryption/expEncryptionOperatorsTest.php"
     ],
     "kernel/classes/exppersistentstorehooks.php": [
       "tests/tests/kernel/classes/encryption/expEncryptionContentSqliteTest.php"
@@ -3705,6 +3706,9 @@
     ],
     "kernel/classes/ezcontentclassattribute.php": [
       "tests/tests/kernel/classes/encryption/expEncryptionContentSqliteTest.php"
+    ],
+    "kernel/common/expencryptionoperators.php": [
+      "tests/tests/kernel/classes/encryption/expEncryptionOperatorsTest.php"
     ]
   },
   "generated": {
