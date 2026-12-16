@@ -107,8 +107,8 @@
 {/if}
 
 <div class="a4-actions">
-    <button type="button" class="a4-btn a4-btn-small" id="wfeTriggersNone" data-a4-check-all="input[type=checkbox][name='Triggers[]']" data-a4-check-value="0">{'Tick none'|i18n( 'design/admin/setup/rad/workflowevent' )}</button>
-    <button type="submit" class="a4-btn a4-btn-small" name="PreviewButton" value="1">{'Refresh preview'|i18n( 'design/admin/setup/rad/workflowevent' )}</button>
+    <button type="button" class="a4-btn a4-btn-small" id="wfeTriggersNone" data-a4-check-all="input[type=checkbox][name='Triggers[]']" data-a4-check-value="0"><span class="a4-icon a4-bi-square" aria-hidden="true"></span>{'Tick none'|i18n( 'design/admin/setup/rad/workflowevent' )}</button>
+    <button type="submit" class="a4-btn a4-btn-small" name="PreviewButton" value="1"><span class="a4-icon a4-bi-eye" aria-hidden="true"></span>{'Refresh preview'|i18n( 'design/admin/setup/rad/workflowevent' )}</button>
 </div>
 
 {foreach $wizard_matrix as $wfe_module}
@@ -260,8 +260,8 @@
 </div>
 
 <div class="a4-actions">
-    <button type="button" class="a4-btn a4-btn-small" id="wfeOpenAll" data-a4-wz-fold="open">{'Open all'|i18n( 'design/admin/setup/rad/workflowevent' )}</button>
-    <button type="button" class="a4-btn a4-btn-small" id="wfeCloseAll" data-a4-wz-fold="close">{'Close all'|i18n( 'design/admin/setup/rad/workflowevent' )}</button>
+    <button type="button" class="a4-btn a4-btn-small" id="wfeOpenAll" data-a4-wz-fold="open"><span class="a4-icon a4-bi-arrows-expand-vertical" aria-hidden="true"></span>{'Open all'|i18n( 'design/admin/setup/rad/workflowevent' )}</button>
+    <button type="button" class="a4-btn a4-btn-small" id="wfeCloseAll" data-a4-wz-fold="close"><span class="a4-icon a4-bi-arrows-collapse-vertical" aria-hidden="true"></span>{'Close all'|i18n( 'design/admin/setup/rad/workflowevent' )}</button>
 </div>
 
 {foreach $wizard_files as $wfe_file}

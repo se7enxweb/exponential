@@ -36,12 +36,12 @@
     <input type="hidden" name="{$log_token_field|wash}" value="{$log_token|wash}" />
     <input type="hidden" name="File" value="{$log_file.id|wash}" />
     <input type="hidden" name="LogAction" value="{$log_action|wash}" />
-    <button type="submit" class="a4-btn {if $log_action|eq( 'rotate' )}a4-btn-primary{else}a4-btn-danger{/if}" name="ConfirmButton" value="1">{switch match=$log_action}
+    <button type="submit" class="a4-btn {if $log_action|eq( 'rotate' )}a4-btn-primary{else}a4-btn-danger{/if}" name="ConfirmButton" value="1"><span class="a4-icon a4-bi-check-lg" aria-hidden="true"></span>{switch match=$log_action}
         {case match='rotate'}{'Rotate now'|i18n( 'design/admin/setup/logs' )}{/case}
         {case match='truncate'}{'Empty the file'|i18n( 'design/admin/setup/logs' )}{/case}
         {case}{'Remove this rotation'|i18n( 'design/admin/setup/logs' )}{/case}
     {/switch}</button>
-    <button type="submit" class="a4-btn" name="CancelButton" value="1">{'Cancel'|i18n( 'design/admin/setup/logs' )}</button>
+    <button type="submit" class="a4-btn" name="CancelButton" value="1"><span class="a4-icon a4-bi-x-lg" aria-hidden="true"></span>{'Cancel'|i18n( 'design/admin/setup/logs' )}</button>
 </form>
 
 </div></div></div>

@@ -55,7 +55,7 @@
 <label class="a4-check"><input type="checkbox" name="UndoForce" value="1" /> <span><strong>{'Also undo the entries changed after the import'|i18n( 'design/admin/content/urlimport' )}</strong><span class="a4-help">{'Without it they are kept and the import becomes partly undone (the console\'s --force).'|i18n( 'design/admin/content/urlimport' )}</span></span></label>
 {/if}
 <div class="a4-actions">
-    <button type="submit" class="a4-btn a4-btn-danger" name="UndoButton" value="1" data-a4-confirm="{'Undo this import?'|i18n( 'design/admin/content/urlimport' )|wash}">{'Undo import'|i18n( 'design/admin/content/urlimport' )}</button>
+    <button type="submit" class="a4-btn a4-btn-danger" name="UndoButton" value="1" data-a4-confirm="{'Undo this import?'|i18n( 'design/admin/content/urlimport' )|wash}"><span class="a4-icon a4-bi-arrow-counterclockwise" aria-hidden="true"></span>{'Undo import'|i18n( 'design/admin/content/urlimport' )}</button>
 </div>
 </div>
 </section>

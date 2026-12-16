@@ -34,8 +34,8 @@
     <div class="a4-actions a4-section">
         <a class="a4-btn" href={concat( 'content/urlimport/(example)/', $example.id )|ezurl} download="{$example.file|wash}"><span class="a4-icon a4-bi-download" aria-hidden="true"></span> {'Download'|i18n( 'design/admin/content/urlimport' )}</a>
         {if $example.is_text}
-        <button type="button" class="a4-btn" data-a4-copy="{$example.text|wash}" data-a4-copy-name="{$example.file|wash}" data-a4-copied="{'Copied to the clipboard'|i18n( 'design/admin/content/urlimport' )|wash}" data-a4-copy-failed="{'Could not copy'|i18n( 'design/admin/content/urlimport' )|wash}">{'Copy'|i18n( 'design/admin/content/urlimport' )}</button>
-        <a class="a4-btn a4-btn-primary" href={concat( 'content/urlimport/(use)/', $example.id )|ezurl}>{'Open in the import'|i18n( 'design/admin/content/urlimport' )}</a>
+        <button type="button" class="a4-btn" data-a4-copy="{$example.text|wash}" data-a4-copy-name="{$example.file|wash}" data-a4-copied="{'Copied to the clipboard'|i18n( 'design/admin/content/urlimport' )|wash}" data-a4-copy-failed="{'Could not copy'|i18n( 'design/admin/content/urlimport' )|wash}"><span class="a4-icon a4-bi-files" aria-hidden="true"></span>{'Copy'|i18n( 'design/admin/content/urlimport' )}</button>
+        <a class="a4-btn a4-btn-primary" href={concat( 'content/urlimport/(use)/', $example.id )|ezurl}><span class="a4-icon a4-bi-upload" aria-hidden="true"></span>{'Open in the import'|i18n( 'design/admin/content/urlimport' )}</a>
         {/if}
     </div>
 </div>

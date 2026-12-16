@@ -102,8 +102,8 @@
             {/if}
         </div>
         <div class="a4-actions">
-            <a class="a4-btn a4-btn-small" href={concat( $module.functions.workflowlist.uri, '/', $group.id )|ezurl} aria-describedby="{$card_id}-title" title="{'Open'|i18n( 'design/admin/workflow/grouplist' )|wash}">{'Open'|i18n( 'design/admin/workflow/grouplist' )}</a>
-            <a class="a4-btn a4-btn-small" href={concat( $module.functions.groupedit.uri, '/', $group.id )|ezurl} aria-describedby="{$card_id}-title" title="{'Edit the <%workflow_group_name> workflow group.'|i18n( 'design/admin/workflow/grouplist',, hash( '%workflow_group_name', $group.name ) )|wash}">{'Edit'|i18n( 'design/admin/workflow/grouplist' )}</a>
+            <a class="a4-btn a4-btn-small" href={concat( $module.functions.workflowlist.uri, '/', $group.id )|ezurl} aria-describedby="{$card_id}-title" title="{'Open'|i18n( 'design/admin/workflow/grouplist' )|wash}"><span class="a4-icon a4-bi-box-arrow-in-right" aria-hidden="true"></span>{'Open'|i18n( 'design/admin/workflow/grouplist' )}</a>
+            <a class="a4-btn a4-btn-small" href={concat( $module.functions.groupedit.uri, '/', $group.id )|ezurl} aria-describedby="{$card_id}-title" title="{'Edit the <%workflow_group_name> workflow group.'|i18n( 'design/admin/workflow/grouplist',, hash( '%workflow_group_name', $group.name ) )|wash}"><span class="a4-icon a4-bi-pencil" aria-hidden="true"></span>{'Edit'|i18n( 'design/admin/workflow/grouplist' )}</a>
         </div>
     </div>
     {if $info}
@@ -165,8 +165,8 @@
 
 <div class="a4-toolbar is-bottom">
     <div class="a4-actions">
-        <button type="submit" class="a4-btn a4-btn-outline-danger" name="DeleteGroupButton" value="1" aria-describedby="wfgroups-remove-help" title="{'Remove selected workflow groups.'|i18n( 'design/admin/workflow/grouplist' )}"{if $groups|count|eq( 0 )} disabled="disabled"{/if}>{'Remove selected'|i18n( 'design/admin/workflow/grouplist' )}</button>
-        <button type="submit" class="a4-btn" name="NewGroupButton" value="1" title="{'Create a new workflow group.'|i18n( 'design/admin/workflow/grouplist' )}">{'New workflow group'|i18n( 'design/admin/workflow/grouplist' )}</button>
+        <button type="submit" class="a4-btn a4-btn-outline-danger" name="DeleteGroupButton" value="1" aria-describedby="wfgroups-remove-help" title="{'Remove selected workflow groups.'|i18n( 'design/admin/workflow/grouplist' )}"{if $groups|count|eq( 0 )} disabled="disabled"{/if}><span class="a4-icon a4-bi-trash" aria-hidden="true"></span>{'Remove selected'|i18n( 'design/admin/workflow/grouplist' )}</button>
+        <button type="submit" class="a4-btn" name="NewGroupButton" value="1" title="{'Create a new workflow group.'|i18n( 'design/admin/workflow/grouplist' )}"><span class="a4-icon a4-bi-plus-lg" aria-hidden="true"></span>{'New workflow group'|i18n( 'design/admin/workflow/grouplist' )}</button>
     </div>
     <p class="a4-meta" id="wfgroups-remove-help">{'Remove selected asks for confirmation first and lists the workflows, triggers and waiting processes it affects.'|i18n( 'design/admin/workflow/grouplist' )} <span class="a4-workflow-selected-count" data-for="ContentClass_id_checked[]" aria-live="polite"></span></p>
 </div>

@@ -87,10 +87,10 @@
     <label class="a4-check"><input type="checkbox" name="Sync_state" value="disabled"{if eq( $form.state, 'disabled' )} checked="checked"{/if} /> {'Switched off (no scheduled or live runs)'|i18n( 'design/admin/datatable' )}</label>
 </div>
 <div class="a4-card-foot a4-actions">
-    <button type="submit" class="a4-btn a4-btn-primary" name="SaveButton" value="1">{'Save'|i18n( 'design/admin/datatable' )}</button>
-    <button type="submit" class="a4-btn" name="SaveRunButton" value="1">{'Save and run now'|i18n( 'design/admin/datatable' )}</button>
-    <button type="submit" class="a4-btn" name="ProposeButton" value="1" formnovalidate="formnovalidate">{'Propose the map'|i18n( 'design/admin/datatable' )}</button>
-    <button type="submit" class="a4-btn a4-btn-ghost" name="CancelButton" value="1" formnovalidate="formnovalidate">{'Back to the list'|i18n( 'design/admin/datatable' )}</button>
+    <button type="submit" class="a4-btn a4-btn-primary" name="SaveButton" value="1"><span class="a4-icon a4-bi-floppy" aria-hidden="true"></span>{'Save'|i18n( 'design/admin/datatable' )}</button>
+    <button type="submit" class="a4-btn" name="SaveRunButton" value="1"><span class="a4-icon a4-bi-floppy" aria-hidden="true"></span>{'Save and run now'|i18n( 'design/admin/datatable' )}</button>
+    <button type="submit" class="a4-btn" name="ProposeButton" value="1" formnovalidate="formnovalidate"><span class="a4-icon a4-bi-play-fill" aria-hidden="true"></span>{'Propose the map'|i18n( 'design/admin/datatable' )}</button>
+    <button type="submit" class="a4-btn a4-btn-ghost" name="CancelButton" value="1" formnovalidate="formnovalidate"><span class="a4-icon a4-bi-x-lg" aria-hidden="true"></span>{'Back to the list'|i18n( 'design/admin/datatable' )}</button>
 </div>
 </div>
 
@@ -100,7 +100,7 @@
     <div class="a4-fold-body is-warn">
         <p>{'The rows and the content stay; only the pairing and the open conflicts go.'|i18n( 'design/admin/datatable' )}</p>
         <label class="a4-check"><input type="checkbox" name="ConfirmRemove" value="1" /> {'Yes, remove it'|i18n( 'design/admin/datatable' )}</label>
-        <button type="submit" class="a4-btn a4-btn-danger" name="RemoveButton" value="1" formnovalidate="formnovalidate">{'Remove'|i18n( 'design/admin/datatable' )}</button>
+        <button type="submit" class="a4-btn a4-btn-danger" name="RemoveButton" value="1" formnovalidate="formnovalidate"><span class="a4-icon a4-bi-trash" aria-hidden="true"></span>{'Remove'|i18n( 'design/admin/datatable' )}</button>
     </div>
 </details>
 {/if}

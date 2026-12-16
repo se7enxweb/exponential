@@ -103,8 +103,8 @@
         <label for="unact-search">{'Find a registration'|i18n( 'design/admin/user/unactivated' )}</label>
         <div class="a4-searchrow">
             <input type="search" id="unact-search" name="q" value="{$search|wash}" autocomplete="off" maxlength="100" aria-describedby="unact-search-help" />
-            <button type="submit" class="a4-btn a4-btn-primary">{'Search'|i18n( 'design/admin/user/unactivated' )}</button>
-            {if $search|ne( '' )}<a class="a4-btn" href={concat( $uri, $sort_part )|ezurl}>{'Clear search'|i18n( 'design/admin/user/unactivated' )}</a>{/if}
+            <button type="submit" class="a4-btn a4-btn-primary"><span class="a4-icon a4-bi-search" aria-hidden="true"></span>{'Search'|i18n( 'design/admin/user/unactivated' )}</button>
+            {if $search|ne( '' )}<a class="a4-btn" href={concat( $uri, $sort_part )|ezurl}><span class="a4-icon a4-bi-search" aria-hidden="true"></span>{'Clear search'|i18n( 'design/admin/user/unactivated' )}</a>{/if}
         </div>
         <span class="a4-help" id="unact-search-help">{'Any part of the login, the e-mail address or the name.'|i18n( 'design/admin/user/unactivated' )}</span>
     </div>
@@ -195,21 +195,21 @@
             <summary>{'Activate selected users'|i18n( 'design/admin/user' )}</summary>
             <div>
                 <p>{'The ticked accounts work at once, as if their owners had clicked the activation link. Only do this when you know the e-mail addresses are theirs.'|i18n( 'design/admin/user/unactivated' )}</p>
-                <button class="a4-btn a4-btn-primary" type="submit" name="ActivateButton" value="1" title="{'Activate selected users.'|i18n( 'design/admin/user' )}">{'Activate the ticked users'|i18n( 'design/admin/user/unactivated' )}</button>
+                <button class="a4-btn a4-btn-primary" type="submit" name="ActivateButton" value="1" title="{'Activate selected users.'|i18n( 'design/admin/user' )}"><span class="a4-icon a4-bi-toggle-on" aria-hidden="true"></span>{'Activate the ticked users'|i18n( 'design/admin/user/unactivated' )}</button>
             </div>
         </details>
         <details class="a4-confirm">
             <summary>{'Send the activation mail again'|i18n( 'design/admin/user/unactivated' )}</summary>
             <div>
                 <p>{'Each ticked user gets a new activation mail with a new link; the link of the earlier mail stops working.'|i18n( 'design/admin/user/unactivated' )}{if $transport|ne( '' )} {'Mail is sent with the transport “%transport” (site.ini [MailSettings]).'|i18n( 'design/admin/user/unactivated',, hash( '%transport', $transport ) )|wash}{/if}</p>
-                <button class="a4-btn" type="submit" name="ResendButton" value="1">{'Send the mail to the ticked users'|i18n( 'design/admin/user/unactivated' )}</button>
+                <button class="a4-btn" type="submit" name="ResendButton" value="1"><span class="a4-icon a4-bi-envelope" aria-hidden="true"></span>{'Send the mail to the ticked users'|i18n( 'design/admin/user/unactivated' )}</button>
             </div>
         </details>
         <details class="a4-confirm">
             <summary>{'Remove selected users'|i18n( 'design/admin/user' )}</summary>
             <div>
                 <p>{'The ticked registrations are removed for good, with their user objects. This cannot be undone. Activated users are never removed here.'|i18n( 'design/admin/user/unactivated' )}</p>
-                <button class="a4-btn a4-btn-danger" type="submit" name="RemoveButton" value="1" title="{'Remove selected users.'|i18n( 'design/admin/user' )}">{'Remove the ticked users'|i18n( 'design/admin/user/unactivated' )}</button>
+                <button class="a4-btn a4-btn-danger" type="submit" name="RemoveButton" value="1" title="{'Remove selected users.'|i18n( 'design/admin/user' )}"><span class="a4-icon a4-bi-trash" aria-hidden="true"></span>{'Remove the ticked users'|i18n( 'design/admin/user/unactivated' )}</button>
             </div>
         </details>
         <details class="a4-confirm" id="unact-remove-all">
@@ -217,7 +217,7 @@
             <div>
                 <p>{if $search|ne( '' )}{'The %count unactivated users matching “%search” are removed for good, on every page, not only this one. This cannot be undone.'|i18n( 'design/admin/user/unactivated',, hash( '%count', $unactivated_count, '%search', $search ) )|wash}{else}{'All %count unactivated users are removed for good, on every page, not only this one. This cannot be undone.'|i18n( 'design/admin/user/unactivated',, hash( '%count', $unactivated_count ) )}{/if}
                 {'Each one is checked again just before it is removed: anyone activated meanwhile, the anonymous user, the administrator account and you are kept.'|i18n( 'design/admin/user/unactivated' )}</p>
-                <button class="a4-btn a4-btn-danger" type="submit" name="RemoveAllButton" value="1">{if $search|ne( '' )}{'Remove the %count matching users'|i18n( 'design/admin/user/unactivated',, hash( '%count', $unactivated_count ) )}{else}{'Remove all %count'|i18n( 'design/admin/user/unactivated',, hash( '%count', $unactivated_count ) )}{/if}</button>
+                <button class="a4-btn a4-btn-danger" type="submit" name="RemoveAllButton" value="1"><span class="a4-icon a4-bi-trash" aria-hidden="true"></span>{if $search|ne( '' )}{'Remove the %count matching users'|i18n( 'design/admin/user/unactivated',, hash( '%count', $unactivated_count ) )}{else}{'Remove all %count'|i18n( 'design/admin/user/unactivated',, hash( '%count', $unactivated_count ) )}{/if}</button>
             </div>
         </details>
     </div>

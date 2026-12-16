@@ -61,8 +61,8 @@
     </div>
     <div class="a4-field">
         <div class="a4-actions">
-            <button class="a4-btn a4-btn-primary" type="submit" name="ChangeFilterButton" value="{'Update list'|i18n( 'design/admin/setup/session' )}">{'Update list'|i18n( 'design/admin/setup/session' )}</button>
-            {if $search|ne( '' )}<button class="a4-btn" type="submit" name="ClearSessionSearchButton" value="1">{'Clear search'|i18n( 'design/admin/setup/session' )}</button>{/if}
+            <button class="a4-btn a4-btn-primary" type="submit" name="ChangeFilterButton" value="{'Update list'|i18n( 'design/admin/setup/session' )}"><span class="a4-icon a4-bi-arrow-clockwise" aria-hidden="true"></span>{'Update list'|i18n( 'design/admin/setup/session' )}</button>
+            {if $search|ne( '' )}<button class="a4-btn" type="submit" name="ClearSessionSearchButton" value="1"><span class="a4-icon a4-bi-eraser" aria-hidden="true"></span>{'Clear search'|i18n( 'design/admin/setup/session' )}</button>{/if}
         </div>
     </div>
 </div>

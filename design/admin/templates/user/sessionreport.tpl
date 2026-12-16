@@ -94,7 +94,7 @@
         <div class="a4-searchrow">
             <label class="a4-sr-only" for="report-signout-user">{'User ID, username or e-mail address'|i18n( 'design/admin/user/sessionreport' )}</label>
             <input class="a4-input" type="text" id="report-signout-user" name="SignOutUser" autocomplete="off" placeholder="{'User ID, username or e-mail address'|i18n( 'design/admin/user/sessionreport' )|wash}" />
-            <button type="submit" class="a4-btn a4-btn-outline-danger" name="ForceSignOutButton" value="1">{'Sign out everywhere'|i18n( 'design/admin/user/sessionreport' )}</button>
+            <button type="submit" class="a4-btn a4-btn-outline-danger" name="ForceSignOutButton" value="1"><span class="a4-icon a4-bi-box-arrow-right" aria-hidden="true"></span>{'Sign out everywhere'|i18n( 'design/admin/user/sessionreport' )}</button>
         </div>
     </div>
 </section>
@@ -121,7 +121,7 @@
             <td>{if $s.ip}{$s.ip_full|wash}{else}<span class="a4-meta">{'Not recorded'|i18n( 'design/admin/user/sessionreport' )}</span>{/if}{if $s.location} <span class="a4-meta">{$s.location|wash}</span>{/if}</td>
             <td class="a4-nowrap">{$s.created|l10n( 'shortdatetime' )} <span class="a4-meta">{first_set( $methods[$s.method], $s.method )|wash}</span></td>
             <td class="a4-nowrap">{$s.last_active|l10n( 'shortdatetime' )}</td>
-            <td>{if $s.current|not}<button type="submit" class="a4-btn a4-btn-small a4-btn-outline-danger" name="RevokeSessionButton" value="{$s.id}">{'Sign out'|i18n( 'design/admin/user/sessionreport' )}</button>{/if}</td>
+            <td>{if $s.current|not}<button type="submit" class="a4-btn a4-btn-small a4-btn-outline-danger" name="RevokeSessionButton" value="{$s.id}"><span class="a4-icon a4-bi-box-arrow-right" aria-hidden="true"></span>{'Sign out'|i18n( 'design/admin/user/sessionreport' )}</button>{/if}</td>
         </tr>
         {/foreach}
         </tbody>

@@ -22,10 +22,10 @@
         {if and( $can_run, $run.resumable, $job_running|not )}
         <form method="post" action={'migration/run'|ezurl}>
             <input type="hidden" name="ResumeRunID" value="{$run.run_id|wash}" />
-            <button type="submit" class="a4-btn" name="ResumeButton" value="1">{'Resume this run'|i18n( 'design/admin/migration' )}</button>
+            <button type="submit" class="a4-btn" name="ResumeButton" value="1"><span class="a4-icon a4-bi-play-fill" aria-hidden="true"></span>{'Resume this run'|i18n( 'design/admin/migration' )}</button>
         </form>
         {/if}
-        {if and( $can_rollback, $run.caption_pre, ne( $run.state, 'running' ) )}<a class="a4-btn" href={concat( 'migration/rollback/', $run.run_id )|ezurl}>{'Roll back this run'|i18n( 'design/admin/migration' )}</a>{/if}
+        {if and( $can_rollback, $run.caption_pre, ne( $run.state, 'running' ) )}<a class="a4-btn" href={concat( 'migration/rollback/', $run.run_id )|ezurl}><span class="a4-icon a4-bi-arrow-left" aria-hidden="true"></span>{'Roll back this run'|i18n( 'design/admin/migration' )}</a>{/if}
     </div>
     {/if}
 </div>

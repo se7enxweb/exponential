@@ -11,8 +11,8 @@
         <p class="a4-pagehead-sub">{'The other installations this one deploys its migrations to: a deploy sends the migrations to the remotes chosen and runs them there, all at once and in sync. A remote never holds a secret: its credential names one in Setup > Secrets.'|i18n( 'design/admin/migration' )}</p>
     </div>
     <div class="a4-pagehead-actions">
-        {if $can_edit}<a class="a4-btn a4-btn-primary" href={'migration/remote/new'|ezurl}>{'New remote'|i18n( 'design/admin/migration' )}</a>{/if}
-        <a class="a4-btn" href={'exphelp/viewer/help/migrations/remotes-and-deploys.md'|ezurl}>{'Help'|i18n( 'design/admin/migration' )}</a>
+        {if $can_edit}<a class="a4-btn a4-btn-primary" href={'migration/remote/new'|ezurl}><span class="a4-icon a4-bi-plus-lg" aria-hidden="true"></span>{'New remote'|i18n( 'design/admin/migration' )}</a>{/if}
+        <a class="a4-btn" href={'exphelp/viewer/help/migrations/remotes-and-deploys.md'|ezurl}><span class="a4-icon a4-bi-question-circle" aria-hidden="true"></span>{'Help'|i18n( 'design/admin/migration' )}</a>
     </div>
 </div>
 
@@ -64,9 +64,9 @@
             <td class="a4-actions">
                 <form method="post" action={'migration/remotes'|ezurl}>
                     <input type="hidden" name="TestRemoteID" value="{$r.id|wash}" />
-                    <button type="submit" class="a4-btn" name="TestButton" value="1">{'Test connection'|i18n( 'design/admin/migration' )}</button>
+                    <button type="submit" class="a4-btn" name="TestButton" value="1"><span class="a4-icon a4-bi-clipboard-check" aria-hidden="true"></span>{'Test connection'|i18n( 'design/admin/migration' )}</button>
                 </form>
-                <a class="a4-btn a4-btn-ghost" href={concat( 'migration/remote/', $r.id )|ezurl}>{'Edit'|i18n( 'design/admin/migration' )}</a>
+                <a class="a4-btn a4-btn-ghost" href={concat( 'migration/remote/', $r.id )|ezurl}><span class="a4-icon a4-bi-pencil" aria-hidden="true"></span>{'Edit'|i18n( 'design/admin/migration' )}</a>
             </td>
             {/if}
         </tr>
@@ -87,11 +87,11 @@
     </div>
 </section>
 {/if}
-{if $can_deploy}<p class="a4-section"><a class="a4-btn" href={'migration/deploy'|ezurl}>{'Deploy to remotes'|i18n( 'design/admin/migration' )}</a></p>{/if}
+{if $can_deploy}<p class="a4-section"><a class="a4-btn" href={'migration/deploy'|ezurl}><span class="a4-icon a4-bi-play-fill" aria-hidden="true"></span>{'Deploy to remotes'|i18n( 'design/admin/migration' )}</a></p>{/if}
 {else}
 <div class="a4-empty a4-section">
     <p>{'No remote is set up yet.'|i18n( 'design/admin/migration' )}</p>
-    {if $can_edit}<p><a class="a4-btn a4-btn-primary" href={'migration/remote/new'|ezurl}>{'New remote'|i18n( 'design/admin/migration' )}</a></p>{/if}
+    {if $can_edit}<p><a class="a4-btn a4-btn-primary" href={'migration/remote/new'|ezurl}><span class="a4-icon a4-bi-plus-lg" aria-hidden="true"></span>{'New remote'|i18n( 'design/admin/migration' )}</a></p>{/if}
 </div>
 {/if}
 

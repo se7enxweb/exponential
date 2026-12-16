@@ -38,7 +38,7 @@
         <td>{if $c.server}{$c.server|wash}{if $c.port}:{$c.port}{/if} / {/if}<code class="a4-code">{$c.database|wash}</code></td>
         <td>{if $c.secret}<code class="a4-code">{$c.secret|wash}</code> {if $c.secret_set}<span class="a4-badge is-ok">{'set'|i18n( 'design/admin/datatable' )}</span>{else}<span class="a4-badge is-bad">{'not set'|i18n( 'design/admin/datatable' )}</span>{/if}{else}<span class="a4-muted">-</span>{/if}</td>
         <td>{switch match=$c.origin}{case match='site'}{'site.ini'|i18n( 'design/admin/datatable' )}{/case}{case match='settings'}{'datatable.ini'|i18n( 'design/admin/datatable' )}{/case}{case}{'the administration'|i18n( 'design/admin/datatable' )}{/case}{/switch}</td>
-        <td class="a4-nowrap"><button type="submit" class="a4-btn a4-btn-small" name="TestButton[{$c.identifier|wash}]" value="1">{'Test'|i18n( 'design/admin/datatable' )}</button></td>
+        <td class="a4-nowrap"><button type="submit" class="a4-btn a4-btn-small" name="TestButton[{$c.identifier|wash}]" value="1"><span class="a4-icon a4-bi-clipboard-check" aria-hidden="true"></span>{'Test'|i18n( 'design/admin/datatable' )}</button></td>
     </tr>
     {if $c.test}
     <tr>

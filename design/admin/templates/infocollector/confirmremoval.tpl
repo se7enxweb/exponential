@@ -40,8 +40,8 @@
 
 <div class="a4-toolbar is-bottom">
     <div class="a4-actions">
-        <button class="a4-btn a4-btn-danger" type="submit" name="ConfirmRemoveButton" value="{'OK'|i18n( 'design/admin/infocollector/confirmremoval' )}">{'Remove'|i18n( 'design/admin/infocollector/confirmremoval' )}</button>
-        <button class="a4-btn" type="submit" name="CancelButton" value="{'Cancel'|i18n( 'design/admin/infocollector/confirmremoval' )}">{'Cancel'|i18n( 'design/admin/infocollector/confirmremoval' )}</button>
+        <button class="a4-btn a4-btn-danger" type="submit" name="ConfirmRemoveButton" value="{'OK'|i18n( 'design/admin/infocollector/confirmremoval' )}"><span class="a4-icon a4-bi-check-lg" aria-hidden="true"></span>{'Remove'|i18n( 'design/admin/infocollector/confirmremoval' )}</button>
+        <button class="a4-btn" type="submit" name="CancelButton" value="{'Cancel'|i18n( 'design/admin/infocollector/confirmremoval' )}"><span class="a4-icon a4-bi-x-lg" aria-hidden="true"></span>{'Cancel'|i18n( 'design/admin/infocollector/confirmremoval' )}</button>
     </div>
 </div>
 

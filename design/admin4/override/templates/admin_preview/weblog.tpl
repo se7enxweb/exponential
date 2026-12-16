@@ -32,7 +32,7 @@
         </div>
 
         <div class="attribute-message">
-           {attribute_view_gui attribute=$node.data_map.message}
+           {attribute_view_gui attribute=$node.data_map.message}{include uri='design:parts/admin_preview_marks.tpl' attribute=$node.data_map.message node=$node}
         </div>
 
    </div>

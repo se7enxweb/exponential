@@ -37,7 +37,7 @@
     </div>
     <div class="a4-pagehead-actions">
         <a class="a4-btn" href={cond( $sessions_own, 'user/security', concat( 'user/security/', $sessions_user_id ) )|ezurl}><span class="a4-icon a4-bi-shield-lock" aria-hidden="true"></span> {'Security activity'|i18n( 'design/admin/user/sessions' )}</a>
-        <a class="a4-btn" href={cond( $sessions_own, 'user/edit', concat( 'user/edit/', $sessions_user_id ) )|ezurl}>{'Back to the account'|i18n( 'design/admin/user/sessions' )}</a>
+        <a class="a4-btn" href={cond( $sessions_own, 'user/edit', concat( 'user/edit/', $sessions_user_id ) )|ezurl}><span class="a4-icon a4-bi-arrow-left" aria-hidden="true"></span>{'Back to the account'|i18n( 'design/admin/user/sessions' )}</a>
     </div>
 </div>
 
@@ -77,7 +77,7 @@
         <summary class="a4-btn a4-btn-outline-danger">{if $sessions_own}{'Sign out all other sessions'|i18n( 'design/admin/user/sessions' )}{else}{'Sign out everywhere'|i18n( 'design/admin/user/sessions' )}{/if}</summary>
         <div class="a4-fold-body is-warn">
             <p>{if $sessions_own}{'Every device except this one is signed out at its next request, also those that stay signed in with Remember me.'|i18n( 'design/admin/user/sessions' )}{else}{'Every session of this user is signed out at its next request, also those that stay signed in with Remember me.'|i18n( 'design/admin/user/sessions' )}{/if}</p>
-            <button type="submit" class="a4-btn a4-btn-danger" name="RevokeOthersButton" value="1">{if $sessions_own}{'Yes, sign out the other sessions'|i18n( 'design/admin/user/sessions' )}{else}{'Yes, sign out every session'|i18n( 'design/admin/user/sessions' )}{/if}</button>
+            <button type="submit" class="a4-btn a4-btn-danger" name="RevokeOthersButton" value="1"><span class="a4-icon a4-bi-box-arrow-right" aria-hidden="true"></span>{if $sessions_own}{'Yes, sign out the other sessions'|i18n( 'design/admin/user/sessions' )}{else}{'Yes, sign out every session'|i18n( 'design/admin/user/sessions' )}{/if}</button>
         </div>
     </details>
     {/if}
@@ -104,7 +104,7 @@
         {if $s.current}
         <p class="a4-meta">{'To end this session, sign out.'|i18n( 'design/admin/user/sessions' )} <a href={'user/logout'|ezurl}>{'Sign out'|i18n( 'design/admin/user/sessions' )}</a></p>
         {else}
-        <button type="submit" class="a4-btn a4-btn-outline-danger" name="RevokeSessionButton" value="{$s.id}">{'Sign out this session'|i18n( 'design/admin/user/sessions' )}</button>
+        <button type="submit" class="a4-btn a4-btn-outline-danger" name="RevokeSessionButton" value="{$s.id}"><span class="a4-icon a4-bi-box-arrow-right" aria-hidden="true"></span>{'Sign out this session'|i18n( 'design/admin/user/sessions' )}</button>
         {/if}
     </li>
 {/foreach}
@@ -121,7 +121,7 @@
         {if $sessions_mail_setting}
         <label class="a4-check"><input type="checkbox" name="SignInMail" value="1"{if $sessions_mail} checked="checked"{/if} /> {'E-mail me when my account signs in from a new device or browser'|i18n( 'design/admin/user/sessions' )}</label>
         <p class="a4-help">{'Sent to %email. It tells you the device, the approximate place and the time, and links to this page.'|i18n( 'design/admin/user/sessions',, hash( '%email', $sessions_user.email ) )|wash}</p>
-        <div><button type="submit" class="a4-btn" name="SaveMailButton" value="1">{'Save'|i18n( 'design/admin/user/sessions' )}</button></div>
+        <div><button type="submit" class="a4-btn" name="SaveMailButton" value="1"><span class="a4-icon a4-bi-floppy" aria-hidden="true"></span>{'Save'|i18n( 'design/admin/user/sessions' )}</button></div>
         {else}
         <p class="a4-meta">{'This site does not send sign-in alerts.'|i18n( 'design/admin/user/sessions' )}</p>
         {/if}

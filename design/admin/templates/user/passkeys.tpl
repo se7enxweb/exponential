@@ -35,7 +35,7 @@
     <span class="a4-notice-title">{if eq( $policy, 'required' )}{'Your account needs a passkey'|i18n( 'design/standard/user/passkeys' )}{else}{'Add a passkey to your account'|i18n( 'design/standard/user/passkeys' )}{/if}</span>
     {if eq( $policy, 'required' )}{'Add a passkey to go on. You then sign in with it instead of a password alone.'|i18n( 'design/standard/user/passkeys' )}
     {else}{'Signing in with a passkey is faster and safer than a password. Add one now, or go on without it.'|i18n( 'design/standard/user/passkeys' )}
-    <form method="post" action={$action_uri|ezurl} class="a4-actions"><button class="a4-btn a4-btn-ghost" type="submit" name="SkipPasskeyButton" value="1">{'Not now'|i18n( 'design/standard/user/passkeys' )}</button></form>{/if}
+    <form method="post" action={$action_uri|ezurl} class="a4-actions"><button class="a4-btn a4-btn-ghost" type="submit" name="SkipPasskeyButton" value="1"><span class="a4-icon a4-bi-chevron-right" aria-hidden="true"></span>{'Not now'|i18n( 'design/standard/user/passkeys' )}</button></form>{/if}
 </div>
 {/if}
 
@@ -53,8 +53,8 @@
     <p>{if $own}{'It can no longer sign in to this account. Remove it from your device or password manager as well.'|i18n( 'design/standard/user/passkeys' )}{else}{'It can no longer sign in to this account. If it was the last one, the owner signs in with the password, or you set a new one.'|i18n( 'design/standard/user/passkeys' )}{/if}</p>
     <form method="post" action={$action_uri|ezurl} class="a4-actions">
         <input type="hidden" name="PasskeyID" value="{$confirm_passkey.id}" />
-        <button class="a4-btn a4-btn-danger" type="submit" name="ConfirmRemovePasskeyButton" value="1">{if $own}{'Remove the passkey'|i18n( 'design/standard/user/passkeys' )}{else}{'Revoke the passkey'|i18n( 'design/standard/user/passkeys' )}{/if}</button>
-        <a class="a4-btn" href={$action_uri|ezurl}>{'Cancel'|i18n( 'design/standard/user/passkeys' )}</a>
+        <button class="a4-btn a4-btn-danger" type="submit" name="ConfirmRemovePasskeyButton" value="1"><span class="a4-icon a4-bi-check-lg" aria-hidden="true"></span>{if $own}{'Remove the passkey'|i18n( 'design/standard/user/passkeys' )}{else}{'Revoke the passkey'|i18n( 'design/standard/user/passkeys' )}{/if}</button>
+        <a class="a4-btn" href={$action_uri|ezurl}><span class="a4-icon a4-bi-x-lg" aria-hidden="true"></span>{'Cancel'|i18n( 'design/standard/user/passkeys' )}</a>
     </form>
 </div>
 </section>
@@ -97,7 +97,7 @@
                         <label for="passkey-name-{$passkey.id}">{'New name'|i18n( 'design/standard/user/passkeys' )}</label>
                         <input type="text" id="passkey-name-{$passkey.id}" name="PasskeyNewName" value="{$passkey.name|wash}" maxlength="100" required="required" />
                     </div>
-                    <div class="a4-actions"><button class="a4-btn" type="submit" name="RenamePasskeyButton" value="1">{'Save the name'|i18n( 'design/standard/user/passkeys' )}</button></div>
+                    <div class="a4-actions"><button class="a4-btn" type="submit" name="RenamePasskeyButton" value="1"><span class="a4-icon a4-bi-input-cursor-text" aria-hidden="true"></span>{'Save the name'|i18n( 'design/standard/user/passkeys' )}</button></div>
                 </form>
             </details>
             {/if}
@@ -106,7 +106,7 @@
             {else}
             <form method="post" action={$action_uri|ezurl} class="a4-actions">
                 <input type="hidden" name="PasskeyID" value="{$passkey.id}" />
-                <button class="a4-btn a4-btn-outline-danger a4-btn-small" type="submit" name="RemovePasskeyButton" value="1">{if $own}{'Remove'|i18n( 'design/standard/user/passkeys' )}{else}{'Revoke'|i18n( 'design/standard/user/passkeys' )}{/if}</button>
+                <button class="a4-btn a4-btn-outline-danger a4-btn-small" type="submit" name="RemovePasskeyButton" value="1"><span class="a4-icon a4-bi-trash" aria-hidden="true"></span>{if $own}{'Remove'|i18n( 'design/standard/user/passkeys' )}{else}{'Revoke'|i18n( 'design/standard/user/passkeys' )}{/if}</button>
             </form>
             {/if}
         </td>

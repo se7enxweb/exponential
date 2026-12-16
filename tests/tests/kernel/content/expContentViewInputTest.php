@@ -24,6 +24,18 @@ class expContentViewInputTest extends PHPUnit\Framework\TestCase
         $this->assertSame( 7, $class::selectedNodeID( array( '7' ) ) );
     }
 
+    /**
+     * The CopySubtree action reads the node chosen on the browse page through the same check as content/copy: a browse
+     * confirmed without a usable node must neither warn nor copy to an undefined target.
+     */
+    public function testCopySubtreeReadsTheSelectedNodeThroughTheCheck()
+    {
+        $source = (string)file_get_contents( __DIR__ . '/../../../../kernel/private/classes/views/content/copysubtree.php' );
+        $this->assertStringNotContainsString( '$selectedNodeIDArray[0]', $source );
+        $this->assertSame( 2, substr_count( $source, '\\Exponential\\View\\Kernel\\Content\\Copy::selectedNodeID(' ) );
+        $this->assertMatchesRegularExpression( '/isCurrentAction\( \'CopySubtree\' \).*?selectedNodeID\(.*?=== false.*?redirectToView/s', $source );
+    }
+
     public function testCancelURI()
     {
         $class = 'Exponential\View\Kernel\Content\Upload';

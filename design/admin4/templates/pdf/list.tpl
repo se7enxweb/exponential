@@ -81,8 +81,8 @@
             <span class="a4-help" id="pdf-search-help">{'Title, file name, ID, source node or class. Every word must match.'|i18n( 'design/admin/pdf/list' )}</span>
         </div>
         <div class="a4-actions">
-            <button type="submit" class="a4-btn">{'Search'|i18n( 'design/admin/pdf/list' )}</button>
-            {if $search|ne( '' )}<a class="a4-btn" href={$pdfexport_search_action|ezurl}>{'Clear'|i18n( 'design/admin/pdf/list' )}</a>{/if}
+            <button type="submit" class="a4-btn"><span class="a4-icon a4-bi-search" aria-hidden="true"></span>{'Search'|i18n( 'design/admin/pdf/list' )}</button>
+            {if $search|ne( '' )}<a class="a4-btn" href={$pdfexport_search_action|ezurl}><span class="a4-icon a4-bi-eraser" aria-hidden="true"></span>{'Clear'|i18n( 'design/admin/pdf/list' )}</a>{/if}
         </div>
     </form>
     <div class="a4-pdf-row">
@@ -150,9 +150,9 @@
             <a class="a4-btn a4-btn-small" href={concat( 'pdf/edit/', $export.id, '/generate' )|ezurl} aria-describedby="{$card_id}-title" title="{if $export.status|eq( 2 )}{'Generate the PDF now and download it.'|i18n( 'design/admin/pdf/list' )}{else}{'Download the stored file.'|i18n( 'design/admin/pdf/list' )}{/if}"><span class="a4-icon a4-bi-download" aria-hidden="true"></span>{'Download'|i18n( 'design/admin/pdf/list' )}</a>
             {/if}
             {if and( $info, $info.is_stored )}
-            <button type="submit" class="a4-btn a4-btn-small" name="RegenerateButton" value="{$export.id}" aria-describedby="{$card_id}-title{if $info.can_regenerate|not} {$card_id}-noregen{/if}"{if $info.can_regenerate|not} disabled="disabled"{/if} title="{'Generate the stored file anew from the current content.'|i18n( 'design/admin/pdf/list' )}">{'Regenerate'|i18n( 'design/admin/pdf/list' )}</button>
+            <button type="submit" class="a4-btn a4-btn-small" name="RegenerateButton" value="{$export.id}" aria-describedby="{$card_id}-title{if $info.can_regenerate|not} {$card_id}-noregen{/if}"{if $info.can_regenerate|not} disabled="disabled"{/if} title="{'Generate the stored file anew from the current content.'|i18n( 'design/admin/pdf/list' )}"><span class="a4-icon a4-bi-arrow-clockwise" aria-hidden="true"></span>{'Regenerate'|i18n( 'design/admin/pdf/list' )}</button>
             {/if}
-            <a class="a4-btn a4-btn-small" href={concat( 'pdf/edit/', $export.id )|ezurl} aria-describedby="{$card_id}-title" title="{'Edit the <%pdf_export_name> PDF export.'|i18n( 'design/admin/pdf/list',, hash( '%pdf_export_name', $export.title ) )|wash}">{'Edit'|i18n( 'design/admin/pdf/list' )}</a>
+            <a class="a4-btn a4-btn-small" href={concat( 'pdf/edit/', $export.id )|ezurl} aria-describedby="{$card_id}-title" title="{'Edit the <%pdf_export_name> PDF export.'|i18n( 'design/admin/pdf/list',, hash( '%pdf_export_name', $export.title ) )|wash}"><span class="a4-icon a4-bi-pencil" aria-hidden="true"></span>{'Edit'|i18n( 'design/admin/pdf/list' )}</a>
         </div>
     </div>
     {if $info}
@@ -231,7 +231,7 @@
 
 <div class="a4-toolbar is-bottom">
     <div class="a4-actions">
-        <button type="submit" class="a4-btn a4-btn-outline-danger" name="RemoveExportButton" value="1" aria-describedby="pdf-remove-help" title="{'Remove selected PDF exports.'|i18n( 'design/admin/pdf/list' )}"{if $pdfexport_list|count|eq( 0 )} disabled="disabled"{/if}>{'Remove selected'|i18n( 'design/admin/pdf/list' )}</button>
+        <button type="submit" class="a4-btn a4-btn-outline-danger" name="RemoveExportButton" value="1" aria-describedby="pdf-remove-help" title="{'Remove selected PDF exports.'|i18n( 'design/admin/pdf/list' )}"{if $pdfexport_list|count|eq( 0 )} disabled="disabled"{/if}><span class="a4-icon a4-bi-trash" aria-hidden="true"></span>{'Remove selected'|i18n( 'design/admin/pdf/list' )}</button>
         <button type="submit" class="a4-btn a4-btn-primary" name="NewPDFExport" value="1" title="{'Create a new PDF export.'|i18n( 'design/admin/pdf/list' )|wash}"><span class="a4-icon a4-bi-plus-lg" aria-hidden="true"></span>{'New PDF export'|i18n( 'design/admin/pdf/list' )}</button>
     </div>
     <p class="a4-meta" id="pdf-remove-help">{'Remove selected asks for confirmation first and says which stored files go with the exports.'|i18n( 'design/admin/pdf/list' )} <span class="exp-selected-count" data-for="DeleteIDArray[]" aria-live="polite"></span></p>

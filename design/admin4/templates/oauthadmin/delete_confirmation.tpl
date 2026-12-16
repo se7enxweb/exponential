@@ -34,7 +34,7 @@
             <button class="a4-btn a4-btn-danger" type="submit" name="DeleteApplicationListButton" value="{'Confirm'|i18n( 'extension/oauthadmin' )}" title="{'Confirm removal of these applications.'|i18n( 'extension/oauthadmin' )}"><span class="a4-icon a4-bi-trash" aria-hidden="true"></span>{'Confirm'|i18n( 'extension/oauthadmin' )}</button>
         </form>
         <form method="get" action={$module.functions.list.uri|ezurl}>
-            <button class="a4-btn" type="submit" name="Cancel" value="{'Cancel'|i18n( 'extension/oauthadmin' )}">{'Cancel'|i18n( 'extension/oauthadmin' )}</button>
+            <button class="a4-btn" type="submit" name="Cancel" value="{'Cancel'|i18n( 'extension/oauthadmin' )}"><span class="a4-icon a4-bi-x-lg" aria-hidden="true"></span>{'Cancel'|i18n( 'extension/oauthadmin' )}</button>
         </form>
     </div>
 </div>

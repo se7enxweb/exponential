@@ -104,9 +104,9 @@
     <p class="a4-meta">{if $locked}{'This state belongs to a system group and cannot be edited.'|i18n( 'design/admin/state/view' )}{else}{'Edit changes the identifier, the names and the descriptions.'|i18n( 'design/admin/state/view' )}{/if}</p>
     <div class="a4-actions">
         {if $locked|not}
-        <button type="submit" class="a4-btn a4-btn-primary" name="EditButton" value="1">{'Edit'|i18n( 'design/admin/state/view' )}</button>
+        <button type="submit" class="a4-btn a4-btn-primary" name="EditButton" value="1"><span class="a4-icon a4-bi-pencil" aria-hidden="true"></span>{'Edit'|i18n( 'design/admin/state/view' )}</button>
         {/if}
-        <a class="a4-btn" href={$group_url|ezurl}>{'Back to the group'|i18n( 'design/admin/state/view' )}</a>
+        <a class="a4-btn" href={$group_url|ezurl}><span class="a4-icon a4-bi-arrow-left" aria-hidden="true"></span>{'Back to the group'|i18n( 'design/admin/state/view' )}</a>
     </div>
 </div>
 

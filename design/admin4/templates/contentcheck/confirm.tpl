@@ -14,7 +14,7 @@
 
 {if $nothing_selected}
 <div class="a4-notice is-warn" role="alert">{'No object was ticked. Tick the objects to move first.'|i18n( 'kernel/contentcheck' )}</div>
-<p><a class="a4-btn" href={concat( '/contentcheck/unreferenced/', $node_id )|ezurl}>{'Back to the list'|i18n( 'kernel/contentcheck' )}</a></p>
+<p><a class="a4-btn" href={concat( '/contentcheck/unreferenced/', $node_id )|ezurl}><span class="a4-icon a4-bi-arrow-left" aria-hidden="true"></span>{'Back to the list'|i18n( 'kernel/contentcheck' )}</a></p>
 {else}
 
 {if $plan.too_many}
@@ -59,8 +59,8 @@
 {/foreach}
 <div class="a4-toolbar is-bottom">
     <div class="a4-actions">
-        {if $plan.allowed|count|gt( 0 )}<button type="submit" class="a4-btn a4-btn-danger" name="ConfirmButton" value="1">{'Move %count objects to the trash'|i18n( 'kernel/contentcheck',, hash( '%count', $plan.allowed|count ) )}</button>{/if}
-        <button type="submit" class="a4-btn" name="CancelButton" value="1">{'Cancel'|i18n( 'kernel/contentcheck' )}</button>
+        {if $plan.allowed|count|gt( 0 )}<button type="submit" class="a4-btn a4-btn-danger" name="ConfirmButton" value="1"><span class="a4-icon a4-bi-check-lg" aria-hidden="true"></span>{'Move %count objects to the trash'|i18n( 'kernel/contentcheck',, hash( '%count', $plan.allowed|count ) )}</button>{/if}
+        <button type="submit" class="a4-btn" name="CancelButton" value="1"><span class="a4-icon a4-bi-x-lg" aria-hidden="true"></span>{'Cancel'|i18n( 'kernel/contentcheck' )}</button>
     </div>
 </div>
 </form>

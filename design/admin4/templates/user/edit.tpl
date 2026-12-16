@@ -40,9 +40,9 @@
 <div class="a4-toolbar">
     <p class="a4-meta">{if $own}{'Your account at a glance, and every page to change it from.'|i18n( 'design/admin/user/edit' )}{else}{'The account of this user at a glance, and every page to change it from.'|i18n( 'design/admin/user/edit' )}{/if}</p>
     <div class="a4-actions">
-        <button class="a4-btn a4-btn-primary" type="submit" name="EditButton" value="1">{'Edit profile'|i18n( 'design/admin/user/edit' )}</button>
-        {if $acc.node_id}<a class="a4-btn" href={concat( 'content/view/full/', $acc.node_id )|ezurl}>{'Show in the content tree'|i18n( 'design/admin/user/edit' )}</a>{/if}
-        <button class="a4-btn" type="submit" name="CancelButton" value="1">{'Cancel'|i18n( 'design/admin/user/edit' )}</button>
+        <button class="a4-btn a4-btn-primary" type="submit" name="EditButton" value="1"><span class="a4-icon a4-bi-pencil" aria-hidden="true"></span>{'Edit profile'|i18n( 'design/admin/user/edit' )}</button>
+        {if $acc.node_id}<a class="a4-btn" href={concat( 'content/view/full/', $acc.node_id )|ezurl}><span class="a4-icon a4-bi-box-arrow-in-right" aria-hidden="true"></span>{'Show in the content tree'|i18n( 'design/admin/user/edit' )}</a>{/if}
+        <button class="a4-btn" type="submit" name="CancelButton" value="1"><span class="a4-icon a4-bi-x-lg" aria-hidden="true"></span>{'Cancel'|i18n( 'design/admin/user/edit' )}</button>
     </div>
 </div>
 
@@ -199,9 +199,9 @@
 {/foreach}
 {else}
     <li class="a4-card"><div class="a4-card-head"><h3 class="a4-h3">{'Password'|i18n( 'design/admin/user/edit' )}</h3></div>
-        <button class="a4-btn" type="submit" name="ChangePasswordButton" value="1">{'Change password'|i18n( 'design/admin/user/edit' )}</button></li>
+        <button class="a4-btn" type="submit" name="ChangePasswordButton" value="1"><span class="a4-icon a4-bi-key" aria-hidden="true"></span>{'Change password'|i18n( 'design/admin/user/edit' )}</button></li>
     <li class="a4-card"><div class="a4-card-head"><h3 class="a4-h3">{'Account settings'|i18n( 'design/admin/user/edit' )}</h3></div>
-        <button class="a4-btn" type="submit" name="ChangeSettingButton" value="1">{'Open settings'|i18n( 'design/admin/user/edit' )}</button></li>
+        <button class="a4-btn" type="submit" name="ChangeSettingButton" value="1"><span class="a4-icon a4-bi-gear" aria-hidden="true"></span>{'Open settings'|i18n( 'design/admin/user/edit' )}</button></li>
 {/if}
 </ul>
 </section>

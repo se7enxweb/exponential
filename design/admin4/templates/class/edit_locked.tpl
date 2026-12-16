@@ -33,8 +33,8 @@
 
 <div class="a4-toolbar is-bottom">
     <div class="a4-actions">
-        <button class="a4-btn a4-btn-primary" type="submit" name="RetryButton" value="1">{'Retry'|i18n( 'design/standard/class/edit_locked' )}</button>
-        <button class="a4-btn" type="submit" name="CancelConflictButton" value="1">{'Cancel'|i18n( 'design/standard/class/edit_locked' )}</button>
+        <button class="a4-btn a4-btn-primary" type="submit" name="RetryButton" value="1"><span class="a4-icon a4-bi-arrow-repeat" aria-hidden="true"></span>{'Retry'|i18n( 'design/standard/class/edit_locked' )}</button>
+        <button class="a4-btn" type="submit" name="CancelConflictButton" value="1"><span class="a4-icon a4-bi-x-lg" aria-hidden="true"></span>{'Cancel'|i18n( 'design/standard/class/edit_locked' )}</button>
     </div>
 </div>
 

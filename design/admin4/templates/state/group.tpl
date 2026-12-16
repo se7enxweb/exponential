@@ -61,8 +61,8 @@
         {foreach $confirm_remove.ids as $remove_id}<input type="hidden" name="RemoveIDList[]" value="{$remove_id}" />{/foreach}
         <input type="hidden" name="ConfirmRemove" value="1" />
         <div class="a4-actions">
-            <button type="submit" class="a4-btn a4-btn-danger" name="RemoveButton" value="1">{'Remove for good'|i18n( 'design/admin/state/group' )}</button>
-            <a class="a4-btn" href={$base_url|ezurl}>{'Cancel'|i18n( 'design/admin/state/group' )}</a>
+            <button type="submit" class="a4-btn a4-btn-danger" name="RemoveButton" value="1"><span class="a4-icon a4-bi-trash" aria-hidden="true"></span>{'Remove for good'|i18n( 'design/admin/state/group' )}</button>
+            <a class="a4-btn" href={$base_url|ezurl}><span class="a4-icon a4-bi-x-lg" aria-hidden="true"></span>{'Cancel'|i18n( 'design/admin/state/group' )}</a>
         </div>
     </div>
 </form>
@@ -130,7 +130,7 @@
         {if $locked|not}
         <button type="button" class="a4-btn a4-btn-small a4-btn-icon exp-move-up exp-js-only" hidden aria-label="{'Move %state up'|i18n( 'design/admin/state/group',, hash( '%state', $state_info.name ) )|wash}" title="{'Move up'|i18n( 'design/admin/state/group' )|wash}"><span class="a4-icon a4-bi-caret-up-fill" aria-hidden="true"></span></button>
         <button type="button" class="a4-btn a4-btn-small a4-btn-icon exp-move-down exp-js-only" hidden aria-label="{'Move %state down'|i18n( 'design/admin/state/group',, hash( '%state', $state_info.name ) )|wash}" title="{'Move down'|i18n( 'design/admin/state/group' )|wash}"><span class="a4-icon a4-bi-caret-down-fill" aria-hidden="true"></span></button>
-        <a class="a4-btn a4-btn-small" href={concat( '/state/edit/', $group.identifier, '/', $state_info.identifier )|ezurl} aria-label="{'Edit the state %state'|i18n( 'design/admin/state/group',, hash( '%state', $state_info.name ) )|wash}" title="{'Edit the state %state'|i18n( 'design/admin/state/group',, hash( '%state', $state_info.name ) )|wash}">{'Edit'|i18n( 'design/admin/state/group' )}</a>
+        <a class="a4-btn a4-btn-small" href={concat( '/state/edit/', $group.identifier, '/', $state_info.identifier )|ezurl} aria-label="{'Edit the state %state'|i18n( 'design/admin/state/group',, hash( '%state', $state_info.name ) )|wash}" title="{'Edit the state %state'|i18n( 'design/admin/state/group',, hash( '%state', $state_info.name ) )|wash}"><span class="a4-icon a4-bi-pencil" aria-hidden="true"></span>{'Edit'|i18n( 'design/admin/state/group' )}</a>
         <label class="a4-pick"><input type="checkbox" name="RemoveIDList[]" value="{$state_info.id}" /><span>{'Select'|i18n( 'design/admin/state/group' )}<span class="a4-sr-only"> {$state_info.name|wash}</span></span></label>
         {/if}
     </div>
@@ -146,12 +146,12 @@
     <p class="a4-meta">{'Save order keeps the positions above. Remove selected asks first and says where the objects of the removed states go.'|i18n( 'design/admin/state/group' )}</p>
     <div class="a4-actions">
         {if $info.states|count|gt(1)}
-        <button type="submit" class="a4-btn a4-btn-primary" name="UpdateOrderButton" value="1" title="{'Update the order of the content object states in this group.'|i18n( 'design/admin/state/group' )|wash}">{'Save order'|i18n( 'design/admin/state/group' )}</button>
+        <button type="submit" class="a4-btn a4-btn-primary" name="UpdateOrderButton" value="1" title="{'Update the order of the content object states in this group.'|i18n( 'design/admin/state/group' )|wash}"><span class="a4-icon a4-bi-arrow-clockwise" aria-hidden="true"></span>{'Save order'|i18n( 'design/admin/state/group' )}</button>
         {/if}
         {if $info.states|count|gt(0)}
-        <button type="submit" class="a4-btn a4-btn-outline-danger" id="remove_state_button" name="RemoveButton" value="1" title="{'Remove selected states.'|i18n( 'design/admin/state/group' )|wash}">{'Remove selected'|i18n( 'design/admin/state/group' )}</button>
+        <button type="submit" class="a4-btn a4-btn-outline-danger" id="remove_state_button" name="RemoveButton" value="1" title="{'Remove selected states.'|i18n( 'design/admin/state/group' )|wash}"><span class="a4-icon a4-bi-trash" aria-hidden="true"></span>{'Remove selected'|i18n( 'design/admin/state/group' )}</button>
         {/if}
-        <button type="submit" class="a4-btn" id="create_state_button" name="CreateButton" value="1" title="{'Create a new state.'|i18n( 'design/admin/state/group' )|wash}">{'Create new'|i18n( 'design/admin/state/group' )}</button>
+        <button type="submit" class="a4-btn" id="create_state_button" name="CreateButton" value="1" title="{'Create a new state.'|i18n( 'design/admin/state/group' )|wash}"><span class="a4-icon a4-bi-plus-lg" aria-hidden="true"></span>{'Create new'|i18n( 'design/admin/state/group' )}</button>
     </div>
 </div>
 {/if}
@@ -162,7 +162,7 @@
 <div class="a4-section-head">
     <h2 class="a4-h2" id="state-translations-title">{'Translations (%count)'|i18n( 'design/admin/state/group',, hash( '%count', $group.languages|count ) )}</h2>
     {if $locked|not}
-    <button type="submit" class="a4-btn" name="EditButton" value="1">{'Edit group and translations'|i18n( 'design/admin/state/group' )}</button>
+    <button type="submit" class="a4-btn" name="EditButton" value="1"><span class="a4-icon a4-bi-pencil" aria-hidden="true"></span>{'Edit group and translations'|i18n( 'design/admin/state/group' )}</button>
     {/if}
 </div>
 <div class="a4-table-wrap">
