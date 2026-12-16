@@ -173,6 +173,12 @@ class eZINI
     static protected $injectedSettings = array();
 
     /**
+     * Settings from EXP_INI__ environment variables, read once (environmentSettings())
+     * @var array|null
+     */
+    static protected $environmentSettings = null;
+
+    /**
      * Settings injected at runtime that are merged with
      * other *array* value found in local .ini and override files.
      * Structure:
@@ -3059,6 +3065,15 @@ class eZINI
      */
     static function instance( $fileName = 'site.ini', $rootDir = 'settings', $useTextCodec = null, $useCache = null, $useLocalOverrides = null, $directAccess = false, $addArrayDefinition = false )
     {
+        if ( self::$environmentSettings === null )
+        {
+            // #16915: EXP_INI__ environment variables override the settings files
+            $fromEnvironment = self::environmentSettings();
+            if ( $fromEnvironment )
+            {
+                self::$injectedSettings = array_replace_recursive( $fromEnvironment, self::$injectedSettings );
+            }
+        }
         // One file read directly ({ezini( ..., <file>, <path> )}, another siteaccess's site.ini.append.php): built from
         // that file alone, the same for every request of this generation, so a worker with a settings store keeps it
         // there too instead of reading the file again at every call (a page asked for the same files a dozen times).
@@ -3408,7 +3423,64 @@ class eZINI
      */
     static function injectSettings( array $settings )
     {
-        self::$injectedSettings = $settings;
+        // #16915: settings from the environment (EXP_INI__...) stay injected; the caller's settings win
+        self::$injectedSettings = array_replace_recursive( self::environmentSettings(), $settings );
+    }
+
+    /**
+     * Settings from environment variables, for containers and function platforms whose endpoints and secrets are
+     * known only at deploy time (Redmine #16915). A variable
+     *
+     *   EXP_INI__<file without .ini>__<section>__<setting>=<value>
+     *
+     * sets that setting above every settings file, e.g. EXP_INI__site__DatabaseSettings__Server=db.example.com. A
+     * value that starts with "[" or "{" is read as JSON (an array setting). The variables are read once per process.
+     *
+     * @param array|null $environment name => value; getenv() by default
+     * @return array file => section => setting => value
+     */
+    static function environmentSettings( ?array $environment = null )
+    {
+        if ( $environment === null )
+        {
+            if ( self::$environmentSettings !== null )
+            {
+                return self::$environmentSettings;
+            }
+            $environment = getenv();
+            if ( !is_array( $environment ) )
+            {
+                $environment = array();
+            }
+        }
+        $settings = array();
+        foreach ( $environment as $name => $value )
+        {
+            if ( strpos( $name, 'EXP_INI__' ) !== 0 )
+            {
+                continue;
+            }
+            $parts = explode( '__', substr( $name, 9 ) );
+            if ( count( $parts ) !== 3 || in_array( '', $parts, true ) || !preg_match( '/^[A-Za-z0-9_.-]+$/', $parts[0] ) )
+            {
+                continue;
+            }
+            $value = (string)$value;
+            if ( $value !== '' && ( $value[0] === '[' || $value[0] === '{' ) )
+            {
+                $decoded = json_decode( $value, true );
+                if ( is_array( $decoded ) )
+                {
+                    $value = $decoded;
+                }
+            }
+            $settings[$parts[0] . '.ini'][$parts[1]][$parts[2]] = $value;
+        }
+        if ( func_num_args() === 0 || $environment === null )
+        {
+            self::$environmentSettings = $settings;
+        }
+        return $settings;
     }
 
     /**

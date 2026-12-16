@@ -28,6 +28,15 @@ test account, region `eu-central-1`. Depends on `add-dfs-s3-backend`, `add-valke
 
 - [ ] 4.1 `doc/eng-us/features/6.0/aws-lambda.md` and `deploy/aws-lambda/README.md`: architecture, parameters, IAM, limits, costs, migration of an existing installation, rollback; verify a second person deploys from the page alone on TESTACC.
 
+## 5. Owner decisions 2026-12-15
+
+- [ ] 5.1 Cursor batches (`exp_cron_lock.cursor`) and `Runner=single|expqueue`; verify both runners on a queue fixture.
+- [ ] 5.2 Terraform/OpenTofu module `deploy/terraform/`; verify `tofu validate`.
+- [ ] 5.3 Cloud Run guide; local stack `deploy/local-stack/` (compose file usable by docker compose and podman compose) with MinIO, Valkey and a database; verify it starts with podman.
+- [ ] 5.4 Aurora PostgreSQL variant in the template; verify `sam validate` for both engines.
+- [ ] 5.5 Template exercised against LocalStack and MinIO (podman on the build host).
+- [ ] 5.6 Guides "Running serverless" in English and German.
+
 ## Workflow follow-up
 
 - PR to `se7enxweb/exponential` naming #16915.

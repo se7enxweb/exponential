@@ -4,7 +4,22 @@ Redmine: #16915 (https://pm.team.in-mv.com/issues/16915). Meant for **upstream**
 Exponential installation. Part of the AWS Lambda series: `add-dfs-s3-backend`, `add-valkey-cache-serverless`,
 `add-readonly-runtime`, `add-aws-lambda-deployment`.
 
-## Why
+## Owner decisions (2026-12-15)
+
+These decisions override the text below where they differ.
+
+- **A new setting `WritableDir`** names the writable root (environment variable `EXP_WRITABLE_DIR`). `VarDir`
+  keeps its meaning (relative to the installation, used for public URLs and storage keys). The name `WritableDir`
+  of D1 is replaced by `WritableDir` throughout.
+- **`exp:build` builds:** autoloads, the INI cache of every siteaccess, compiled templates of every design,
+  packed JavaScript and CSS to the file storage (DFS, bucket or CDN), translations (the translation cache), and,
+  optionally (`--image-aliases`), pre-generated image aliases.
+- **Read-only mode** covers every Setup function that writes files (extension activation, INI editing, package
+  import, system upgrade, RAD/code generation, cache tools that write to the code tree, translation import).
+- **Log output on standard error as JSON** covers errors and warnings, every eZLog file (storage, cluster,
+  cronjob, mail, workflow ...), the access and audit logs, and debug output when debug output is enabled.
+- Ships in 6.0.15, off by default; built after the S3 and Valkey changes.
+
 
 Exponential writes below its installation directory at runtime: `var/` for caches, local copies, logs and locks,
 `var/cache/ini` for compiled INI files, the template compilation directory, and the logs. `site.ini` says an

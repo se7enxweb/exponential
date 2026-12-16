@@ -8,6 +8,12 @@
  */
 
 
+// #16915: on a read-only code directory this view writes nothing and says so
+if ( $readOnlyResult = expWritableDir::guardView( 'setup/expworkfloweventwizard' ) )
+{
+    return $readOnlyResult;
+}
+
 if ( !class_exists( 'expWorkflowEventWizard', false ) ) {
 /**
  * Builds a workflow event type: a step a workflow can take when something is

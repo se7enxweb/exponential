@@ -7,5 +7,11 @@
  * @package kernel
  */
 
+// #16915: on a read-only code directory this view writes nothing and says so
+if ( $readOnlyResult = expWritableDir::guardView( 'package/uninstall' ) )
+{
+    return $readOnlyResult;
+}
+
 // The code is in kernel/private/classes/views/package/uninstall.php (#207); this file is the entry point.
 return \Exponential\View\Kernel\Package\Uninstall::main( __FILE__, get_defined_vars() );
