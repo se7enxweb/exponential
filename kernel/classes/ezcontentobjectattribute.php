@@ -652,7 +652,12 @@ class eZContentObjectAttribute extends eZPersistentObject implements expPersiste
         {
             $this->setInputParameters( $inputParameters );
             $this->setValidationParameters( $validationParameters );
-            $this->IsValid = $dataType->validateObjectAttributeHTTPInput( $http, $base, $this );
+            // a value encrypted in the browser to the site's key (expEncryption): accepted when it decrypts here, without
+            // the datatype's checks of the plain value, which the server only sees in this check
+            if ( class_exists( 'expEncryptionContent' ) && expEncryptionContent::acceptsBrowserEnvelope( $base, $this, false ) )
+                $this->IsValid = eZInputValidator::STATE_ACCEPTED;
+            else
+                $this->IsValid = $dataType->validateObjectAttributeHTTPInput( $http, $base, $this );
             $this->unsetValidationParameters();
             $this->unsetInputParameters();
         }
@@ -781,7 +786,12 @@ class eZContentObjectAttribute extends eZPersistentObject implements expPersiste
         {
             $this->setInputParameters( $inputParameters );
             $this->setValidationParameters( $validationParameters );
-            $this->IsValid = $dataType->validateCollectionAttributeHTTPInput( $http, $base, $this );
+            // a value encrypted in the browser to the site's key (expEncryption): accepted when it decrypts here, without
+            // the datatype's checks of the plain value, which the server only sees in this check
+            if ( class_exists( 'expEncryptionContent' ) && expEncryptionContent::acceptsBrowserEnvelope( $base, $this, true ) )
+                $this->IsValid = eZInputValidator::STATE_ACCEPTED;
+            else
+                $this->IsValid = $dataType->validateCollectionAttributeHTTPInput( $http, $base, $this );
             $this->unsetValidationParameters();
             $this->unsetInputParameters();
         }

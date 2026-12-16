@@ -21,6 +21,8 @@
  *          context ica:<id>; read back by policy; a mail rendered with outgoing() shows the notice, never the value
  *  EC-09 - Turning Encrypt on in the class edit and storing the class encrypts the values stored before (no expqueue:
  *          at once, up to SyncLimit; above it the audit says what to run); turning it off decrypts them
+ *  EC-11 - A value encrypted in the browser to the site's key pair is accepted by the validation when it decrypts for its
+ *          context, refused for another context; it is stored as it came
  *  EC-10 - rotateSiteKey(): a new active site key, the old one retired, every value encrypted again with the new key
  *
  * @copyright Copyright (C) 1998 - 2026 Exponential Foundation and 7x; All rights reserved.
@@ -393,6 +395,36 @@ class expEncryptionContentSqliteTest extends PHPUnit\Framework\TestCase
         $this->assertSame( 'retired', expEncryption::instance()->keyStore()->get( $oldKey )->status );
         $this->newRequest();
         $this->assertSame( 'rotate me', eZContentObjectAttribute::fetch( $id, 1 )->attribute( 'data_text' ) );
+    }
+
+    /** EC-11 */
+    public function testBrowserEnvelopeIsAccepted()
+    {
+        $attribute = $this->attribute( '' );
+        $id = (int)$attribute->attribute( 'id' );
+        $key = expEncryptionContent::browserKey();
+        $this->assertSame( 'sealedbox-x25519', $key['algorithm'] );
+        $public = new expEncryptionKey( array( 'id' => $key['key'], 'driver' => 'sodium', 'kind' => 'public',
+                                               'public_key' => expEncryptionEnvelope::base64UrlDecode( $key['public_key'] ) ) );
+        $sealed = expEncryption::instance()->encrypt( 'typed in the browser', array( 'key' => $public, 'purpose' => 'seal', 'context' => 'cca:' . self::CLASS_ATTRIBUTE ) );
+        $this->newRequest();
+        $_POST = array( 'ContentObjectAttribute_ezstring_data_text_' . $id => $sealed );
+        try
+        {
+            $this->assertTrue( expEncryptionContent::acceptsBrowserEnvelope( 'ContentObjectAttribute', $attribute, false ) );
+            $this->assertFalse( expEncryptionContent::acceptsBrowserEnvelope( 'ContentObjectAttribute', $attribute, true ), 'a form submission has another context' );
+            $_POST = array( 'ContentObjectAttribute_ezstring_data_text_' . ( $id + 1 ) => $sealed );
+            $this->assertFalse( expEncryptionContent::acceptsBrowserEnvelope( 'ContentObjectAttribute', $attribute, false ), 'not a field of this attribute' );
+        }
+        finally
+        {
+            $_POST = array();
+        }
+        $attribute->setAttribute( 'data_text', $sealed );
+        $attribute->storeData();
+        $this->assertSame( $sealed, $this->row( $id )['data_text'], 'stored as it came' );
+        $this->newRequest();
+        $this->assertSame( 'typed in the browser', eZContentObjectAttribute::fetch( $id, 1 )->attribute( 'data_text' ) );
     }
 }
 
