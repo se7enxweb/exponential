@@ -99,7 +99,7 @@ class expWritableDir
         if ( $dir[0] !== '/' && !preg_match( '#^[A-Za-z]:[\\\\/]#', $dir ) )
             throw new RuntimeException( "The writable directory '$dir' (EXP_WRITABLE_DIR / site.ini [FileSettings] WritableDir) must be an absolute path" );
         $var = $dir . '/var';
-        if ( !is_dir( $var ) && !@mkdir( $var, 0770, true ) && !is_dir( $var ) )
+        if ( !is_dir( $var ) && !@mkdir( $var, self::dirMode( 0770 ), true ) && !is_dir( $var ) )
             throw new RuntimeException( "The writable directory '$var' does not exist and cannot be created" );
         $root = self::root();
         self::copyOnce( $root . '/' . self::SEED, $var );
@@ -109,6 +109,25 @@ class expWritableDir
             throw new RuntimeException( "The installation's var directory ($root/var) does not lead to the writable directory '$var': "
                                         . "build the image with exp:build --writable-dir=$dir" );
         self::$ensured = true;
+    }
+
+    /**
+     * A directory mode within the installation's limit (eZDir::dirMode()), loading eZDir and eZFile by path when the
+     * kernel autoloader is not there yet (autoload.php calls ensure() first).
+     *
+     * @param int $mode
+     * @return int
+     */
+    private static function dirMode( $mode )
+    {
+        if ( !class_exists( 'eZDir', false ) )
+        {
+            $lib = dirname( __DIR__, 2 ) . '/lib/ezfile/classes/';
+            if ( !class_exists( 'eZFile', false ) )
+                require_once $lib . 'ezfile.php';
+            require_once $lib . 'ezdir.php';
+        }
+        return eZDir::dirMode( $mode );
     }
 
     /**
@@ -133,7 +152,7 @@ class expWritableDir
             if ( $item->isDir() )
             {
                 if ( !is_dir( $target ) )
-                    @mkdir( $target, 0770, true );
+                    @mkdir( $target, self::dirMode( 0770 ), true );
                 continue;
             }
             if ( file_exists( $target ) )

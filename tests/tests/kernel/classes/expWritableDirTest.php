@@ -52,6 +52,8 @@ class expWritableDirTest extends ezpTestCase
 
     public function testEnsureMakesTheDirectoryAndCopiesTheSeedOnce()
     {
+        if ( PHP_OS_FAMILY === 'Windows' )
+            $this->markTestSkipped( 'var/ as a link into the writable directory is a Linux deployment (AWS Lambda, containers)' );
         $root = $this->base . '/root';
         mkdir( "$root/var-seed/site/cache/template/compiled", 0770, true );
         file_put_contents( "$root/var-seed/site/cache/template/compiled/a.php", '<?php return 1;' );

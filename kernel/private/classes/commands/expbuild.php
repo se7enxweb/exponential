@@ -299,7 +299,7 @@ class Expbuild extends \Exponential\Runnable\Command
                     continue;
                 $target = "$seed/$relative/$sub";
                 if ( !is_dir( dirname( $target ) ) )
-                    mkdir( dirname( $target ), 0775, true );
+                    \eZDir::mkdir( dirname( $target ), false, true );
                 if ( !copy( $file->getPathname(), $target ) )
                     return array( 1, "cannot copy " . $file->getPathname() );
                 touch( $target, $file->getMTime() );
