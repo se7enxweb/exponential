@@ -668,6 +668,14 @@
         <source>OK stores the class and updates its objects; Apply stores it and keeps the form open; Cancel throws away the changes and goes back to the page you came from.</source>
         <translation>"හරි" මගින් පන්තිය සුරකිමින් එහි වස්තු යාවත්කාලීන කරයි; "යොදන්න" මගින් එය සුරකිමින් පෝරමය විවෘතව තබයි; "අවලංගු කරන්න" මගින් වෙනස්කම් ඉවතලා ඔබ ආ පිටුවට ආපසු යයි.</translation>
     </message>
+    <message>
+        <source>Removing fields changes the API contract.</source>
+        <translation>ක්ෂේත්‍ර ඉවත් කිරීම API ගිවිසුම වෙනස් කරයි.</translation>
+    </message>
+    <message>
+        <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
+        <translation>ඔබ හරි එබූ විට, මෙම ක්ෂේත්‍ර පන්තියෙන් ඉවත් වේ. අන්තර්ගත API සහ GraphQL හි සේවාලාභීන් ඒවා ඊළඟ නිකුතුව දක්වා null කියවන අත්හළ ක්ෂේත්‍ර ලෙස තබා ගනී, ඉන්පසු ඒවා ඉවත් වේ:</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>

@@ -668,6 +668,14 @@
         <source>OK stores the class and updates its objects; Apply stores it and keeps the form open; Cancel throws away the changes and goes back to the page you came from.</source>
         <translation>"အိုကေ" သည် အတန်းအစားကို သိမ်းပြီး ၎င်း၏ အရာဝတ္ထုများကို ပြင်ဆင်သည်။ "အသုံးချရန်" သည် သိမ်းပြီး ဖောင်ကို ဖွင့်ထားသည်။ "ပယ်ဖျက်ရန်" သည် ပြောင်းလဲမှုများကို စွန့်ပစ်ပြီး သင်လာခဲ့သည့် စာမျက်နှာသို့ ပြန်သွားသည်။</translation>
     </message>
+    <message>
+        <source>Removing fields changes the API contract.</source>
+        <translation>ကွက်လပ်များကို ဖယ်ရှားခြင်းသည် API စာချုပ်ကို ပြောင်းလဲစေသည်။</translation>
+    </message>
+    <message>
+        <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
+        <translation>အိုကေ ကို နှိပ်သောအခါ ဤကွက်လပ်များသည် အတန်းအစားမှ ထွက်သွားမည်။ အကြောင်းအရာ API နှင့် GraphQL ၏ ကလိုင်းယင့်များသည် ၎င်းတို့ကို နောက်ထွက်မည့် ဗားရှင်းအထိ null ကို ဖတ်သော အသုံးမပြုတော့သည့် ကွက်လပ်များအဖြစ် ဆက်ထားပြီး ထို့နောက် ပျောက်သွားမည်:</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>

@@ -668,6 +668,14 @@
         <source>OK stores the class and updates its objects; Apply stores it and keeps the form open; Cancel throws away the changes and goes back to the page you came from.</source>
         <translation>"ຕົກລົງ" ຈະບັນທຶກຄລາສ ແລະ ອັບເດດອອບເຈັກຂອງມັນ; "ນຳໃຊ້" ຈະບັນທຶກມັນ ແລະ ເປີດແບບຟອມໄວ້; "ຍົກເລີກ" ຈະປະຖິ້ມການປ່ຽນແປງ ແລະ ກັບຄືນໄປໜ້າທີ່ທ່ານມາ.</translation>
     </message>
+    <message>
+        <source>Removing fields changes the API contract.</source>
+        <translation>ການເອົາຊ່ອງຂໍ້ມູນອອກຈະປ່ຽນສັນຍາ API.</translation>
+    </message>
+    <message>
+        <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
+        <translation>ເມື່ອທ່ານກົດ ຕົກລົງ, ຊ່ອງຂໍ້ມູນເຫຼົ່ານີ້ຈະອອກຈາກຄລາສ. ລູກຂ່າຍຂອງ API ເນື້ອຫາ ແລະ GraphQL ຈະຮັກສາພວກມັນໄວ້ເປັນຊ່ອງຂໍ້ມູນທີ່ເຊົາໃຊ້ ເຊິ່ງອ່ານໄດ້ null ຈົນຮອດລຸ້ນຕໍ່ໄປ, ຈາກນັ້ນພວກມັນຈະຫາຍໄປ:</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>

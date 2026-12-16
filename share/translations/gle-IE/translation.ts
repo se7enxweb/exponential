@@ -666,6 +666,14 @@
         <source>OK stores the class and updates its objects; Apply stores it and keeps the form open; Cancel throws away the changes and goes back to the page you came from.</source>
         <translation>Sábhálann OK an aicme agus nuashonraíonn sé a hoibiachtaí; sábhálann “Cuir i bhfeidhm” í agus fágann sé an fhoirm oscailte; caitheann “Cealaigh” na hathruithe uait agus filleann sé ar an leathanach as ar tháinig tú.</translation>
     </message>
+    <message>
+        <source>Removing fields changes the API contract.</source>
+        <translation>Athraíonn baint réimsí conradh an API.</translation>
+    </message>
+    <message>
+        <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
+        <translation>Nuair a bhrúnn tú OK, fágann na réimsí seo an aicme. Coinníonn cliaint API an ábhair agus GraphQL iad mar réimsí dímholta a léann null go dtí an chéad eisiúint eile, agus ansin imíonn siad:</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>

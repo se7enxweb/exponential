@@ -666,6 +666,14 @@
         <source>OK stores the class and updates its objects; Apply stores it and keeps the form open; Cancel throws away the changes and goes back to the page you came from.</source>
         <translation>D&apos;acord desa la classe i n&apos;actualitza els objectes; Aplica la desa i deixa el formulari obert; Cancel·la descarta els canvis i torna a la pàgina d&apos;on véns.</translation>
     </message>
+    <message>
+        <source>Removing fields changes the API contract.</source>
+        <translation>Treure camps canvia el contracte de l&apos;API.</translation>
+    </message>
+    <message>
+        <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
+        <translation>Quan premis D&apos;acord, aquests camps sortiran de la classe. Els clients de l&apos;API de contingut i de GraphQL els mantenen com a camps obsolets que llegeixen null fins a la propera versió; després desapareixen:</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>

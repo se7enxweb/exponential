@@ -668,6 +668,14 @@
         <source>OK stores the class and updates its objects; Apply stores it and keeps the form open; Cancel throws away the changes and goes back to the page you came from.</source>
         <translation>OK bewarret de klasse en wurket de objekten by; Tapasse bewarret har en hâldt it formulier iepen; Annulearje smyt de wizigingen fuort en giet werom nei de side dêr't jo wei kamen.</translation>
     </message>
+    <message>
+        <source>Removing fields changes the API contract.</source>
+        <translation>It fuortheljen fan fjilden feroaret it API-kontrakt.</translation>
+    </message>
+    <message>
+        <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
+        <translation>As jo op OK drukke, ferlitte dizze fjilden de klasse. Kliïnten fan de ynhâlds-API en GraphQL hâlde se as ferâldere fjilden dy&apos;t null lêze oant de folgjende útjefte, dêrnei binne se fuort:</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>

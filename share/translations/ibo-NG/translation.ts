@@ -666,6 +666,14 @@
         <source>OK stores the class and updates its objects; Apply stores it and keeps the form open; Cancel throws away the changes and goes back to the page you came from.</source>
         <translation>Ọ dị mma na-echekwa klasị a ma melite ihe ya; Tinye na-echekwa ya ma hapụ fọm ahụ ka ọ meghere; Kagbuo na-atụfu mgbanwe ndị a ma laghachi na ibe i si bịa.</translation>
     </message>
+    <message>
+        <source>Removing fields changes the API contract.</source>
+        <translation>Iwepụ ubi na-agbanwe nkwekọrịta API.</translation>
+    </message>
+    <message>
+        <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
+        <translation>Mgbe ị pịrị Ọ dị mma, ubi ndị a na-apụ na klasị ahụ. Ndị ahịa API ọdịnaya na GraphQL na-edobe ha dị ka ubi ochie na-agụ null ruo ntọhapụ ọzọ, mgbe ahụ ha na-apụ n&apos;anya:</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>

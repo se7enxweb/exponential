@@ -668,6 +668,14 @@
         <source>OK stores the class and updates its objects; Apply stores it and keeps the form open; Cancel throws away the changes and goes back to the page you came from.</source>
         <translation>&quot;אישור&quot; שומר את המחלקה ומעדכן את האובייקטים שלה; &quot;החלה&quot; שומרת אותה ומשאירה את הטופס פתוח; &quot;ביטול&quot; מוחק את השינויים וחוזר לעמוד הקודם.</translation>
     </message>
+    <message>
+        <source>Removing fields changes the API contract.</source>
+        <translation>הסרת שדות משנה את חוזה ה־API.</translation>
+    </message>
+    <message>
+        <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
+        <translation>בלחיצה על אישור השדות האלה יוצאים מהמחלקה. לקוחות של API התוכן ושל GraphQL שומרים אותם כשדות שהוצאו משימוש ומחזירים null עד הגרסה הבאה, ואז הם נעלמים:</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>

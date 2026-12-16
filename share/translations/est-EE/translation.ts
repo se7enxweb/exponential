@@ -666,6 +666,14 @@
         <source>OK stores the class and updates its objects; Apply stores it and keeps the form open; Cancel throws away the changes and goes back to the page you came from.</source>
         <translation>OK salvestab klassi ja uuendab selle objekte; „Rakenda“ salvestab klassi ja jätab vormi avatuks; „Loobu“ hülgab muudatused ja viib tagasi lehele, kust tulite.</translation>
     </message>
+    <message>
+        <source>Removing fields changes the API contract.</source>
+        <translation>Väljade eemaldamine muudab API lepingut.</translation>
+    </message>
+    <message>
+        <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
+        <translation>Kui vajutate OK, lahkuvad need väljad klassist. Sisu-API ja GraphQL-i kliendid säilitavad need iganenud väljadena, mis loevad null kuni järgmise väljalaskeni, seejärel need kaovad:</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>

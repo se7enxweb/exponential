@@ -668,6 +668,14 @@
         <source>OK stores the class and updates its objects; Apply stores it and keeps the form open; Cancel throws away the changes and goes back to the page you came from.</source>
         <translation>Bone konservas la klason kaj ĝisdatigas ĝiajn objektojn; Apliki konservas ĝin kaj lasas la formularon malfermita; Nuligi forĵetas la ŝanĝojn kaj revenas al la paĝo, de kie vi venis.</translation>
     </message>
+    <message>
+        <source>Removing fields changes the API contract.</source>
+        <translation>Forigo de kampoj ŝanĝas la API-kontrakton.</translation>
+    </message>
+    <message>
+        <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
+        <translation>Kiam vi premas Bone, ĉi tiuj kampoj forlasas la klason. Klientoj de la enhava API kaj de GraphQL konservas ilin kiel malrekomenditajn kampojn, kiuj legas null ĝis la venonta eldono, poste ili malaperas:</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>

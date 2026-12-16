@@ -678,6 +678,14 @@
         <source>Edit &lt;%class_name&gt; [Class]</source>
         <translation type="obsolete">Rediger &lt;%class_name&gt; [Class]</translation>
     </message>
+    <message>
+        <source>Removing fields changes the API contract.</source>
+        <translation>Fjernelse af felter ændrer API-kontrakten.</translation>
+    </message>
+    <message>
+        <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
+        <translation>Når du trykker på OK, forlader disse felter klassen. Klienter af indholds-API&apos;et og GraphQL beholder dem som forældede felter, der læser null indtil næste udgivelse, og derefter er de væk:</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>

@@ -668,6 +668,14 @@
         <source>OK stores the class and updates its objects; Apply stores it and keeps the form open; Cancel throws away the changes and goes back to the page you came from.</source>
         <translation>Aceutar guarda la clas y anueva los sos oxetos; Aplicar guárdala y caltién abierto'l formulariu; Encaboxar descarta los cambios y vuelve a la páxina d'onde veniés.</translation>
     </message>
+    <message>
+        <source>Removing fields changes the API contract.</source>
+        <translation>Quitar campos camuda&apos;l contratu de la API.</translation>
+    </message>
+    <message>
+        <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
+        <translation>Cuando primes Aceutar, estos campos salen de la clase. Los clientes de la API de conteníu y de GraphQL caltiénenlos como campos obsoletos que lleen null hasta la próxima versión; depués desapaecen:</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>

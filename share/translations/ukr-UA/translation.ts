@@ -666,6 +666,14 @@
         <source>OK stores the class and updates its objects; Apply stores it and keeps the form open; Cancel throws away the changes and goes back to the page you came from.</source>
         <translation>OK зберігає клас і оновлює його об&apos;єкти; «Застосувати» зберігає його й залишає форму відкритою; «Скасувати» відкидає зміни й повертає на сторінку, з якої ви прийшли.</translation>
     </message>
+    <message>
+        <source>Removing fields changes the API contract.</source>
+        <translation>Видалення полів змінює контракт API.</translation>
+    </message>
+    <message>
+        <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
+        <translation>Коли ви натиснете Гаразд, ці поля буде вилучено з класу. Клієнти API вмісту та GraphQL зберігатимуть їх як застарілі поля, що повертають null, до наступного випуску, після чого вони зникнуть:</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>

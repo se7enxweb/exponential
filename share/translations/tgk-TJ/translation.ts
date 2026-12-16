@@ -668,6 +668,14 @@
         <source>OK stores the class and updates its objects; Apply stores it and keeps the form open; Cancel throws away the changes and goes back to the page you came from.</source>
         <translation>"ХУБ" синфро захира карда, объектҳои онро навсозӣ мекунад; "Татбиқ кардан" онро захира карда, шаклро кушода мегузорад; "Бекор кардан" тағйиротро рад карда, ба саҳифае, ки аз он омадед, бармегардад.</translation>
     </message>
+    <message>
+        <source>Removing fields changes the API contract.</source>
+        <translation>Хориҷ кардани майдонҳо шартномаи API-ро тағйир медиҳад.</translation>
+    </message>
+    <message>
+        <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
+        <translation>Вақте ки шумо ХУБ-ро пахш мекунед, ин майдонҳо аз синф хориҷ мешаванд. Мизоҷони API-и мундариҷа ва GraphQL онҳоро то нашри навбатӣ ҳамчун майдонҳои кӯҳнашуда, ки null бармегардонанд, нигоҳ медоранд, баъд онҳо нест мешаванд:</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>

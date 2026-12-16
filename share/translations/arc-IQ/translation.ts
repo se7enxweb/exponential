@@ -669,6 +669,14 @@
         <source>OK stores the class and updates its objects; Apply stores it and keeps the form open; Cancel throws away the changes and goes back to the page you came from.</source>
         <translation>„טבא” נטר לזנא ומחדת לצבותא דילה; „מפלחא” נטר לה ושבק לטופסא פתיחא; „בוטלא” שדא לשוחלפא ודער לפאתא דאתיתון מנה.</translation>
     </message>
+    <message>
+        <source>Removing fields changes the API contract.</source>
+        <translation>שקלא דחקלא משחלפא לקיימא ד API.</translation>
+    </message>
+    <message>
+        <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
+        <translation>כד דחקיתון טבא, הלין חקלא נפקין מן זנא. מקבלני API דמליותא ו GraphQL נטרין להון איך חקלא עתיקא דקרין null עדמא לשובקא דאתא, ובתרכן לא איתיהון:</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>

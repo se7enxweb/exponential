@@ -632,6 +632,14 @@
         <source>OK stores the class and updates its objects; Apply stores it and keeps the form open; Cancel throws away the changes and goes back to the page you came from.</source>
         <translation>OK salva la classe e aggiorna i suoi oggetti; Applica la salva e lascia aperto il modulo; Annulla scarta le modifiche e torna alla pagina da cui sei arrivato.</translation>
     </message>
+    <message>
+        <source>Removing fields changes the API contract.</source>
+        <translation>La rimozione dei campi modifica il contratto dell&apos;API.</translation>
+    </message>
+    <message>
+        <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
+        <translation>Quando premi OK, questi campi escono dalla classe. I client dell&apos;API dei contenuti e di GraphQL li mantengono come campi deprecati che restituiscono null fino alla prossima versione, poi scompaiono:</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>
