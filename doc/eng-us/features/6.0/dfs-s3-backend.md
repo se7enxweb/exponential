@@ -23,9 +23,10 @@ directory, no instance needs a shared or writable file system.
 6. [Moving an existing installation](#moving-an-existing-installation)
 7. [S3-compatible stores](#s3-compatible-stores)
 8. [IAM policy](#iam-policy)
-9. [How it behaves](#how-it-behaves)
-10. [Tests](#tests)
-11. [Limits](#limits)
+9. [Direct uploads to the bucket](#direct-uploads-to-the-bucket)
+10. [How it behaves](#how-it-behaves)
+11. [Tests](#tests)
+12. [Limits](#limits)
 
 ## Requirements
 
@@ -167,6 +168,44 @@ Least privilege for one bucket and prefix (replace `my-exponential-files` and `s
 
 `exp:cluster:s3:check` also calls `HeadBucket`, which `s3:ListBucket` covers.
 
+## Direct uploads to the bucket
+
+With `PresignedUploads=enabled` a file chosen in a form goes from the browser straight to the bucket; the request to
+the site carries only a signed ticket. This lifts the 6 MB request limit of AWS Lambda for uploads and spares PHP the
+bytes on every platform.
+
+```ini
+[eZDFSS3Settings]
+PresignedUploads=enabled
+PresignedUploadTTL=900
+PresignedUploadMaxSize=1024
+```
+
+1. The script `exp_direct_upload.js` (in the front-end and administration script lists, inert while the setting is off)
+   sees a form with a chosen file, asks `directupload/presign` for an address (name, size, type, the form token) and
+   puts the file into `var/<site>/storage/upload-staging/<random>/<name>` of the bucket.
+2. The form is sent with the field `<file field>__direct` holding the ticket instead of the file.
+3. `eZHTTPFile` takes the ticket (signature, lifetime, the same session, the staging folder), copies the object into a
+   temporary file, checks it has the announced size, and hands it to the datatype as an upload. So the file, image and
+   media datatypes, front-end forms and the API endpoints that take multipart uploads all work unchanged.
+4. Abandoned staging objects are removed after a day by the cronjob `directuploadcleanup.php` (part `infrequent`).
+
+**Who may upload:** the policy `directupload/presign`. Administrator has it; give it to the editors' roles, and to
+Anonymous only when front-end forms take files. **How often:** a budget of the request shield, e.g.
+
+```
+limit EXP-UPLOADS 30/hour at /directupload/presign
+```
+
+**Refused:** file names ending in `.php`, `.phtml`, `.phar` and other executable endings, empty files, and files above
+`PresignedUploadMaxSize`. The datatypes check their own limits (`MaxFileSize`) as for any upload.
+
+**The bucket's CORS rule** must allow `PUT` from the site's address:
+
+```json
+[{ "AllowedOrigins": ["https://www.example.com"], "AllowedMethods": ["PUT"], "AllowedHeaders": ["Content-Type"], "MaxAgeSeconds": 3600 }]
+```
+
 ## How it behaves
 
 - **Keys:** `Prefix` + the DFS path (`var/site/storage/images/a/b.png`). A path with a `.` or `..` segment is refused
@@ -213,6 +252,6 @@ CI runs them in the job "DFS cluster backends" with a MinIO container.
 
 - Real AWS and STACKIT accounts are not part of CI; the backend is tested against MinIO.
 - Signed download URLs for private files are not generated; private files go through PHP as before.
-- Uploads still pass through PHP. Direct uploads from the browser to the bucket (presigned addresses, design D13 of
-  the OpenSpec change `add-dfs-s3-backend`) follow in their own change.
+- Direct uploads arrive in PHP once, when the form is submitted (the file is copied from the bucket into a temporary
+  file for the datatype); the browser's request never carries the bytes.
 - `exp:cluster:s3:migrate` copies the files the metadata lists, not every file on the share.

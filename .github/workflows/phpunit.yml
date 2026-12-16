@@ -545,6 +545,8 @@ jobs:
             tests/tests/kernel/classes/clusterfilehandlers/dfsbackends/expDFSS3SQLiteParityTest.php
           php vendor/bin/phpunit --colors=always \
             tests/tests/kernel/classes/clusterfilehandlers/dfsbackends/expDFSFileHandlerS3BackendTest.php
+          php vendor/bin/phpunit --colors=always --fail-on-skipped \
+            tests/tests/kernel/classes/clusterfilehandlers/dfsbackends/expDirectUploadTest.php
 
       - name: Clean CI Composer overlay
         if: always()
