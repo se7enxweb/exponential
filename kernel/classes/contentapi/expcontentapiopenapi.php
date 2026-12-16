@@ -128,7 +128,7 @@ class expContentApiOpenApi
     {
         $generator = new self( new expGraphQLClassCatalogue( array() ), new expGraphQLNaming() );
         if ( class_exists( 'expApiOperationCatalogue' ) )
-            $generator->withOperations( expApiOperationCatalogue::reference()->onlySets( self::CORE_SETS ), true );
+            $generator->withOperations( expApiOperationCatalogue::kernelReference()->onlySets( self::CORE_SETS ), true );
         return $generator;
     }
 
@@ -143,7 +143,7 @@ class expContentApiOpenApi
     {
         $generator = new self( new expGraphQLClassCatalogue( array() ), new expGraphQLNaming() );
         if ( class_exists( 'expApiOperationCatalogue' ) )
-            $generator->withOperations( expApiOperationCatalogue::reference(), true );
+            $generator->withOperations( expApiOperationCatalogue::kernelReference(), true );
         return $generator;
     }
 

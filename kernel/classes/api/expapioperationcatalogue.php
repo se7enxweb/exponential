@@ -229,6 +229,49 @@ class expApiOperationCatalogue
     }
 
     /**
+     * The catalogue of the kernel's own contract (the core and extended documents of share/api): the providers the
+     * kernel's settings/rest.ini lists, without the ones extensions add, and without a provider that needs an extension
+     * to be there (requiresExtension(), tron). The same on every installation and in CI, whatever is installed.
+     *
+     * @return self
+     */
+    public static function kernelReference()
+    {
+        $providers = array();
+        foreach ( array_unique( array_merge( array( 'expApiCoreOperations' ), self::kernelProviderList() ) ) as $class )
+        {
+            if ( !class_exists( $class ) || !is_subclass_of( $class, 'expApiOperationProvider' ) )
+                continue;
+            $provider = new $class();
+            if ( method_exists( $provider, 'requiresExtension' ) && $provider->requiresExtension() )
+                continue;
+            if ( $provider->isAvailable() )
+                $providers[] = $provider;
+        }
+        return new self( $providers, self::reservedPaths(), self::reservedSchemas() );
+    }
+
+    /**
+     * @return string[] ProviderList[] of [ApiOperationSettings] in the kernel's own settings/rest.ini (no override, no
+     *         extension)
+     */
+    public static function kernelProviderList()
+    {
+        $file = dirname( __DIR__, 3 ) . '/settings/rest.ini';
+        $section = '';
+        $list = array();
+        foreach ( is_file( $file ) ? (array)file( $file, FILE_IGNORE_NEW_LINES ) : array() as $line )
+        {
+            $line = trim( $line );
+            if ( preg_match( '/^\[([^\]]+)\]$/', $line, $m ) )
+                $section = $m[1];
+            else if ( $section === 'ApiOperationSettings' && preg_match( '/^ProviderList\[\]=(\S+)$/', $line, $m ) )
+                $list[] = $m[1];
+        }
+        return $list;
+    }
+
+    /**
      * @param string $name
      * @return string[] a list setting of rest.ini [ApiOperationSettings]
      */

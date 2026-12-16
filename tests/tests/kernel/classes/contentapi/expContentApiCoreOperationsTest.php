@@ -75,4 +75,16 @@ class expContentApiCoreOperationsTest extends PHPUnit\Framework\TestCase
             if ( isset( $response['content']['application/problem+json'] ) )
                 $this->assertSame( '#/components/schemas/OperationProblem', $response['content']['application/problem+json']['schema']['$ref'], (string)$status );
     }
+
+    public function testTheContractsDoNotDependOnWhatIsInstalled()
+    {
+        $kernel = expApiOperationCatalogue::kernelProviderList();
+        $this->assertContains( 'expApiEditorialOperations', $kernel );
+        $this->assertNotContains( 'xrowMetaDataApiOperations', $kernel, 'a provider an extension adds is not in the kernel contract' );
+        $this->assertTrue( ( new expApiTronOperations() )->requiresExtension() );
+        $sets = array_keys( expApiOperationCatalogue::kernelReference()->sets() );
+        $this->assertNotContains( 'tron', $sets, 'tron needs its extension' );
+        $this->assertNotContains( 'meta', $sets );
+        $this->assertContains( 'editorial', $sets );
+    }
 }

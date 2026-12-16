@@ -60,6 +60,17 @@ class expApiTronOperations implements expApiOperationProvider
     /**
      * @return bool tron is installed: its core classes and the kernel binding are there
      */
+    /**
+     * The set needs the tron extension: it is not part of the kernel's own contract documents (share/api), which stay
+     * the same whether or not tron is installed; a site with tron has it in its own document.
+     *
+     * @return bool
+     */
+    public function requiresExtension()
+    {
+        return true;
+    }
+
     public function isAvailable()
     {
         foreach ( array( 'tronRegistry', 'tronTool', 'tronFactory', 'tronKernel' ) as $class )
