@@ -143,6 +143,23 @@ Schlüssel importiert.
 ./console exp:encryption:keys:import --driver=x509 --owner=user:14 < user-cert.pem
 ```
 
+## Vorlagen
+
+Inhaltsattribute brauchen in einer Vorlage nichts: der Datentyp erhält den entschlüsselten Wert für einen Benutzer, der
+ihn sehen darf. Für eigene Werte (ein Formularfeld, ein Wert einer Erweiterung) gibt es vier Operatoren, die jeweils
+ausgewertet werden, wenn die Vorlage läuft:
+
+```
+{$text|exp_encrypt( 'myform:notes' )}            ein Umschlag (der Site-Schlüssel; eine Schlüssel-ID als zweiter Parameter)
+{$envelope|exp_decrypt( 'myform:notes' )}        der Text für einen Benutzer mit encryption/decrypt ohne Begrenzung, sonst ''
+{$data|exp_sign}                                 ein Signaturtext
+{$data|exp_verify( $signature )}                 true, wenn die Signatur gültig ist
+{$attribute|exp_encryption_protected}            ob der gespeicherte Wert eines Objektattributs verschlüsselt ist
+```
+
+Eine Seite, auf der `exp_decrypt` einen Wert zeigt, wird wie eine Seite mit einem entschlüsselten Attribut von den
+Caches ausgenommen.
+
 ## Das Protokoll
 
 Jeder erzeugte Schlüssel, jede Änderung der Einstellungen, jede Neuverschlüsselung, jede verweigerte oder

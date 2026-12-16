@@ -151,6 +151,30 @@ class expEncryptionAccess
         return false;
     }
 
+    /**
+     * Whether the current user may see decrypted values that belong to no object (a template's exp_decrypt): the
+     * policy encryption/decrypt without limitations, or trusted kernel work.
+     *
+     * @return bool
+     */
+    public static function canDecryptAny()
+    {
+        if ( self::$system > 0 )
+            return true;
+        if ( self::$deciderForTest !== null )
+        {
+            $decider = self::$deciderForTest;
+            return (bool)$decider( 0 );
+        }
+        if ( !class_exists( 'eZUser' ) )
+            return false;
+        $user = eZUser::currentUser();
+        if ( !$user instanceof eZUser )
+            return false;
+        $access = $user->hasAccessTo( 'encryption', 'decrypt' );
+        return $access['accessWord'] === 'yes';
+    }
+
     /** Forgets the decisions of this request. */
     public static function reset()
     {
