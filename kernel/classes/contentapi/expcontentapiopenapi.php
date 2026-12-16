@@ -483,8 +483,15 @@ class expContentApiOpenApi
                                                                                            'description' => 'How deep (default 1: the children).', 'schema' => array( 'type' => 'integer', 'minimum' => 1, 'maximum' => 10 ) ) ) ),
                                                                          'responses' => self::responses( 'ContentPage', true ) ) ),
             '/resolve' => array( 'get' => array( 'operationId' => 'resolvePath', 'tags' => array( 'content' ), 'summary' => 'The content at a URL alias of the site (/about/company).',
-                                                 'parameters' => array_merge( array( array( 'name' => 'path', 'in' => 'query', 'required' => true,
-                                                                                            'description' => 'The URL alias; / is the root of the siteaccess.', 'schema' => array( 'type' => 'string' ) ) ), $content ),
+                                                 // urlAlias since 6.0.15: a parameter named path collided with the local variable of the
+                                                 // request path in generated clients (the Dart client sent path=/resolve); path stays,
+                                                 // deprecated, for one release, and urlAlias wins when both are sent
+                                                 'description' => 'Send urlAlias; path is the same parameter under its old name, deprecated. One of them is required (400 without).',
+                                                 'parameters' => array_merge( array( array( 'name' => 'urlAlias', 'in' => 'query', 'required' => false,
+                                                                                            'description' => 'The URL alias; / is the root of the siteaccess.', 'schema' => array( 'type' => 'string' ) ),
+                                                                                     array( 'name' => 'path', 'in' => 'query', 'required' => false, 'deprecated' => true,
+                                                                                            'description' => 'Deprecated since 6.0.15, use urlAlias: the URL alias; urlAlias wins when both are sent.',
+                                                                                            'schema' => array( 'type' => 'string' ) ) ), $content ),
                                                  'responses' => self::responses( 'Content', true ) ) ),
             '/search' => array( 'get' => array( 'operationId' => 'search', 'tags' => array( 'content' ), 'summary' => 'Search with the search engine of the site.',
                                                 'parameters' => array_merge( array( array( 'name' => 'q', 'in' => 'query', 'required' => true, 'description' => 'The words to search for.',

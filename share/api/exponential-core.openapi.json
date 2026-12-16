@@ -3,12 +3,12 @@
     "info": {
         "title": "Exponential content API",
         "description": "The content REST API of an Exponential site, generated from its content classes. Version 1 of the API; the build metadata of info.version is the schema hash.",
-        "version": "1.0.0+da5fb4df49c5",
+        "version": "1.0.0+5ee6adedee7e",
         "license": {
             "name": "GPL-2.0-or-later",
             "identifier": "GPL-2.0-or-later"
         },
-        "x-exponential-schema-hash": "da5fb4df49c5"
+        "x-exponential-schema-hash": "5ee6adedee7e"
     },
     "security": [
         {},
@@ -473,12 +473,23 @@
                     "content"
                 ],
                 "summary": "The content at a URL alias of the site (/about/company).",
+                "description": "Send urlAlias; path is the same parameter under its old name, deprecated. One of them is required (400 without).",
                 "parameters": [
+                    {
+                        "name": "urlAlias",
+                        "in": "query",
+                        "required": false,
+                        "description": "The URL alias; / is the root of the siteaccess.",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
                     {
                         "name": "path",
                         "in": "query",
-                        "required": true,
-                        "description": "The URL alias; / is the root of the siteaccess.",
+                        "required": false,
+                        "deprecated": true,
+                        "description": "Deprecated since 6.0.15, use urlAlias: the URL alias; urlAlias wins when both are sent.",
                         "schema": {
                             "type": "string"
                         }

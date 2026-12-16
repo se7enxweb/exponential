@@ -63,7 +63,7 @@ Alle Adressen gelten pro Siteaccess, wie jede REST-Route (Host, Pfad oder der He
 | `GET /api/content/v1/content/remote/{remoteId}` | `getContentByRemoteId` | ein Inhalt über seine Remote-ID |
 | `GET /api/content/v1/locations/{locationId}` | `getLocation` | der Inhalt an einer Location (Knoten) |
 | `GET /api/content/v1/locations/{locationId}/children` | `listChildren` | eine Seite der darunterliegenden Inhalte |
-| `GET /api/content/v1/resolve?path=/about/company` | `resolvePath` | der Inhalt an einem URL-Alias (`/` ist die Wurzel) |
+| `GET /api/content/v1/resolve?urlAlias=/about/company` | `resolvePath` | der Inhalt an einem URL-Alias (`/` ist die Wurzel); `path` ist der alte Name von `urlAlias`, seit 6.0.15 veraltet |
 | `GET /api/content/v1/search?q=...` | `search` | eine Seite von Suchergebnissen (die Suchmaschine der Site) |
 
 ### Parameter

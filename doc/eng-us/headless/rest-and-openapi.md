@@ -61,7 +61,7 @@ All addresses are per siteaccess, like every REST route (host, path, or the `X-S
 | `GET /api/content/v1/content/remote/{remoteId}` | `getContentByRemoteId` | one content by remote id |
 | `GET /api/content/v1/locations/{locationId}` | `getLocation` | the content at a location |
 | `GET /api/content/v1/locations/{locationId}/children` | `listChildren` | a page of the content below it |
-| `GET /api/content/v1/resolve?path=/about/company` | `resolvePath` | the content at a URL alias (`/` is the root) |
+| `GET /api/content/v1/resolve?urlAlias=/about/company` | `resolvePath` | the content at a URL alias (`/` is the root); `path` is the old name of `urlAlias`, deprecated since 6.0.15 |
 | `GET /api/content/v1/search?q=...` | `search` | a page of search results (the site's search engine) |
 
 ### Parameters
