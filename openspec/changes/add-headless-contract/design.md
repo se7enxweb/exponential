@@ -24,6 +24,9 @@ implementation; Ekke reviews the pull requests after they merge on green CI, fix
 
 - `composer.json`: `webonyx/graphql-php ^15.32.3` in `require`; the `suggest` entry goes; `require-dev` keeps no copy.
   Without the library (an installation that removed it) `/api/graphql` still answers `503` and nothing else changes.
+  **Held for a decision:** Exponential Platform Legacy and Nexus require `se7enxweb/graphql-php ^0.13`, which replaces
+  `webonyx/graphql-php`, together with `se7enxweb/exponential ^6.0.12`; a hard `^15` requirement in the kernel makes
+  their Composer install unsolvable. The content API and the OpenAPI document need no GraphQL library.
 - `settings/graphql.ini [GraphQLSettings] Enabled=enabled` (was `disabled`), `SiteAccessList[]` empty: every
   siteaccess. A site switches it off with `Enabled=disabled` in an override or a siteaccess, or with
   `./console exp:graphql:disable`.
@@ -39,10 +42,11 @@ implementation; Ekke reviews the pull requests after they merge on green CI, fix
 - When a defined class is stored (`eZContentClass::storeVersioned()` calls `expContentApi::classChanged()`), the
   attributes of the previous defined version that are gone are recorded with the kernel release
   (`eZPublishSDK::version()`) in the site data row `exp_api_retired_fields` (table `ezsite_data`, no new table).
-- The class catalogue adds a recorded field to its class as `deprecated` ("Removed in <release>.") with
-  `retired: true`; both formats show it nullable; reads answer `null` (an empty list for a list type).
-- A record is dropped when the installation runs a later release than the one recorded (one version), or by
-  `./console exp:api:retired --purge`.
+- The class catalogue adds a recorded field to its class as `deprecated` ("Removed from the class in <release>; ...")
+  with `retired: true`. Both formats keep the field's type (a nullability change would itself be breaking); reads
+  answer `null`, or the empty value of a type without null (an empty list, `false`, `""`).
+- A record is active only while the installation runs the release recorded (one version); with the next release the
+  field leaves the contract.
 - `exp:api:contract:check` already accepts the removal of a field deprecated in the baseline, so the next release's
   check passes, and a direct removal without the retirement still fails.
 - The class edit (`kernel/class/edit.php`, designs admin and admin4) shows a warning when a stored attribute is

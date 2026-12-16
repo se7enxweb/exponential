@@ -14,12 +14,12 @@ Already in 6.0.15 before this change (#401, #463, #555):
 
 This change, one pull request each:
 
-- [ ] 1 This OpenSpec change with the owner's decisions
-- [ ] 2 Defaults: `webonyx/graphql-php` required, GraphQL and the content API on by default, anonymous public
-      contract; tests, upgrade note EN/DE
-- [ ] 3 Retired fields: removed attributes stay deprecated for one version, class edit warning (admin, admin4,
-      translations EN/DE), tests, documentation
-- [ ] 4 Key scopes per class and section; tests, documentation
+- [x] 1 This OpenSpec change with the owner's decisions (#593)
+- [x] 2 Defaults: GraphQL and the content API on by default, anonymous public contract; tests, upgrade note EN/DE (#594)
+- [ ] 2b `webonyx/graphql-php` in `require` (held: conflicts with Platform Legacy and Nexus, see design.md)
+- [x] 3 Retired fields: removed attributes stay deprecated for one version, class edit warning (admin, admin4,
+      translations EN/DE), tests, documentation (#600)
+- [x] 4 Key scopes per class and section; tests, documentation (#598)
 - [ ] 5 CI: contract check against the base branch; No-Node container job running the contract tests
 - [ ] 6 Kernel guide "Headless contract", EN and DE
 - [ ] 7 `exponentialcms-client-typescript` generated and released by CI (0.0.1), then PHP, Dart, Swift, C++/Qt,

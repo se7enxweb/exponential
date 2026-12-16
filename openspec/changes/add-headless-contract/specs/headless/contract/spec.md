@@ -27,13 +27,14 @@ and fields the anonymous user may read, and never the user accounts, the user gr
 - **THEN** both show the same classes, fields and nullability
 
 ### Requirement: A removed field stays deprecated for one version
-When an attribute is removed from a class the contract shows, the field SHALL stay in both formats as deprecated and
-nullable, reading null, until the installation runs a later release; the class edit SHALL warn before the removal.
+When an attribute is removed from a class the contract shows, the field SHALL stay in both formats as deprecated, with
+its type, reading null (or the empty value of a type without null), until the installation runs a later release; the
+class edit SHALL warn before the removal.
 
 #### Scenario: Attribute removed
 - **WHEN** an administrator removes the attribute `short_title` of the class `article` and stores the class
 - **THEN** the class edit warned that the field leaves the API contract, and the contract still has
-  `article.short_title`, deprecated, nullable, its value null
+  `article.short_title`, deprecated, with its type, its value null
 
 #### Scenario: Next release
 - **WHEN** the installation is upgraded to the next release
