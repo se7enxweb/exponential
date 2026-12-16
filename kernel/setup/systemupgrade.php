@@ -7,5 +7,11 @@
  * @package kernel
  */
 
+// #16915: on a read-only code directory this view writes nothing and says so
+if ( $readOnlyResult = expWritableDir::guardView( 'setup/systemupgrade' ) )
+{
+    return $readOnlyResult;
+}
+
 // The code is in kernel/private/classes/views/setup/systemupgrade.php (#207); this file is the entry point.
 return \Exponential\View\Kernel\Setup\Systemupgrade::main( __FILE__, get_defined_vars() );

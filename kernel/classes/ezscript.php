@@ -262,6 +262,9 @@ class eZScript
     */
     function initialize()
     {
+        // #16915: the writable directory of a read-only code directory (expWritableDir)
+        expWritableDir::ensure();
+
         if ( !ezpKernel::hasInstance() )
         {
             if ( ob_get_length() != 0 )
