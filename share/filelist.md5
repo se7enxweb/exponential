@@ -22,8 +22,8 @@ d06a3c8c73048472a128cae37637f992  .github/workflows/quality.yml
 b1661dde33431f1db0841cd01357015b  .github/workflows/serverless-deploy.yml
 6231f0d9abb620b335efcc8e76d6e89d  .github/workflows/windows.yml
 47bd499ea5269e12493b7652c76294f9  .gitignore
-68be446d3188270acaa0ea5f2de7c7ea  .htaccess_root
-e5ee8370b3c471946daf9155aa2a8b08  .htaccess_root_static
+4db35d283c2a2c24de558df020117876  .htaccess_root
+137f68392b346564004e9072c5ac3d7e  .htaccess_root_static
 6f1b96d8c290abdef88145a2d5c34a83  .travis.yml
 0885554911d27ce3062e28ef667da050  CODE_OF_CONDUCT.md
 86788fb27117fbd71bab53112e36a405  CONTRIBUTING.md
@@ -824,7 +824,7 @@ bad8545e8a97034967109a6e5b74543e  design/admin/templates/notification/runfilter.
 d01bbc72014abdbc972a2a2245c13083  design/admin/templates/notification/settings.tpl
 356fb3577f391588eacaff35f6964731  design/admin/templates/notification/status.tpl
 da88c0327643e27473f852cd02b7cc50  design/admin/templates/oauthadmin/delete_confirmation.tpl
-2bd263dd1703203a8b8a2d4342de1760  design/admin/templates/oauthadmin/edit.tpl
+5b960739380c13e2690c83f2ef61b1e1  design/admin/templates/oauthadmin/edit.tpl
 5a26c96bd3f5f90b1688469cf8297832  design/admin/templates/oauthadmin/key_revoke_confirmation.tpl
 8a82b0ac37e4c718613a7fb6b8584b36  design/admin/templates/oauthadmin/keys.tpl
 2cb26b91ca27a57ef5ea3ff8a329d1d4  design/admin/templates/oauthadmin/list.tpl
@@ -1686,7 +1686,7 @@ c6e87246db5909394dd5c1a15b4d4896  design/admin4/templates/notification/removeres
 7c353de6a68f9d766b68512469625e8f  design/admin4/templates/notification/settings.tpl
 a9075951edbbfa727c0b16a9852a3f15  design/admin4/templates/notification/status.tpl
 da88c0327643e27473f852cd02b7cc50  design/admin4/templates/oauthadmin/delete_confirmation.tpl
-2bd263dd1703203a8b8a2d4342de1760  design/admin4/templates/oauthadmin/edit.tpl
+5b960739380c13e2690c83f2ef61b1e1  design/admin4/templates/oauthadmin/edit.tpl
 5a26c96bd3f5f90b1688469cf8297832  design/admin4/templates/oauthadmin/key_revoke_confirmation.tpl
 8a82b0ac37e4c718613a7fb6b8584b36  design/admin4/templates/oauthadmin/keys.tpl
 2cb26b91ca27a57ef5ea3ff8a329d1d4  design/admin4/templates/oauthadmin/list.tpl
@@ -3136,7 +3136,7 @@ e31a23d16b7cad35f42d8263d6f686b5  design/standard/templates/notification/setting
 245f2b3fb52c5826ac06dfb492caa4cb  design/standard/templates/oauth/authorize.tpl
 043859ab737abdb5f606dd9dc9ab1e24  design/standard/templates/oauth/view.tpl
 da8126514c92201917304896ecc354f7  design/standard/templates/oauthadmin/delete_confirmation.tpl
-580f729caefe424b8ca90e656089372a  design/standard/templates/oauthadmin/edit.tpl
+490440f9cc5099eb70290a9166c5b0d3  design/standard/templates/oauthadmin/edit.tpl
 e8443218eefc1d1973c28d97d08512cf  design/standard/templates/oauthadmin/key_revoke_confirmation.tpl
 5ce1af8960b02423bf8d406a9a23e9c5  design/standard/templates/oauthadmin/keys.tpl
 ca32686e25a3c3a274803507eb52f860  design/standard/templates/oauthadmin/list.tpl
@@ -4549,7 +4549,7 @@ d8ecf8a36f51610f9879784a8776ab80  doc/eng-us/examples/fetch-functions/user/membe
 42a70c11641a0fce108e4659cd159987  doc/eng-us/examples/fetch-functions/workflow/workflow_statuses.md
 e2a0d933b995c654fb8d0b0d61460b08  doc/eng-us/examples/fetch-functions/workflow/workflow_type_statuses.md
 afabb952a48810ef8ebb35f166d11f22  doc/eng-us/examples/hooks/template-check-pre-commit.sh
-6f63880f2d7fb2d971809ee6ce054188  doc/eng-us/examples/htaccess
+defd51137cbaf6a94a407d546b3ddb64  doc/eng-us/examples/htaccess
 15e09124158136d83d3ed8f00fe79467  doc/eng-us/examples/ini-settings/README.md
 6522da4a85b1b6fbd3b3c71c41603590  doc/eng-us/examples/ini-settings/admininterface/AdditionalMenuSettings.md
 00dd82562f4f4fcb17497b31e0f32f2f  doc/eng-us/examples/ini-settings/admininterface/AdditionalTab_audit.md
@@ -13989,7 +13989,7 @@ fa9c3a0063330326492d2e26107df05b  doc/eng-us/standards/security.md
 965ab8e3c5a29dc3c29e89f7f5a9c31c  doc/eng-us/standards/source-control-and-releases.md
 3c450149b7d5540ce380bf9bd94ea6d2  doc/eng-us/standards/testing-and-ci.md
 da415c78bc129f763956051975d39df0  doc/eng-us/standards/web-platform.md
-39dc2acaaa14cc2e4fe1a78024711922  doc/eng-us/translation-waves.md
+19510c3b1dfc4d3d21dea236b817c956  doc/eng-us/translation-waves.md
 1bfe80927d309dbfdef43522262579d6  doc/ger-de/.dirnames.json
 3c976b142fa219cb538ea2bf1760ba53  doc/ger-de/.examples/descriptions/01-command-accesscheck.json
 0e81113b726d51b19af7e2cfe986c37e  doc/ger-de/.examples/descriptions/02-command-explogs-file.json
@@ -14990,7 +14990,7 @@ f6cef0867c4076eae774a91ce3f812cb  doc/ger-de/beispiele/fetch-funktionen/user/use
 8383861c182b6605aac7f6f6d7819b37  doc/ger-de/beispiele/fetch-funktionen/workflow/README.md
 c747569ce52d239c1f42255fd4fd9d7a  doc/ger-de/beispiele/fetch-funktionen/workflow/workflow_statuses.md
 410651a2685ea7f1a673cc9a58b14277  doc/ger-de/beispiele/fetch-funktionen/workflow/workflow_type_statuses.md
-68da1f96edb1e3fc8bad951dd0ebe96a  doc/ger-de/beispiele/htaccess
+d0df884011697a82602ad477e7f56bd3  doc/ger-de/beispiele/htaccess
 ac325384b472392c17566e4b4ce2ff73  doc/ger-de/beispiele/ini-einstellungen/README.md
 88a9e6f3da744f06b838a30f640c9750  doc/ger-de/beispiele/ini-einstellungen/admininterface/AdditionalMenuSettings.md
 61b7500c6da46b1684d61841b2c0b331  doc/ger-de/beispiele/ini-einstellungen/admininterface/AdditionalTab_audit.md
@@ -24191,7 +24191,7 @@ c14434c498b33fd33143ddec39a92283  doc/ger-de/standards/sicherheit.md
 99d5dbfb2ca3f9100b186de9633679dd  doc/ger-de/standards/tests-und-ci.md
 f1b4a7cf645fcdcd0e1f0c602ecdd3b5  doc/ger-de/standards/versionsverwaltung-und-releases.md
 9e515575ffc50620e08b29cbb7a63894  doc/ger-de/standards/webplattform.md
-4fade7299c3ef6212c2b37f45be7f8b4  doc/ger-de/uebersetzungswellen.md
+0c19d3b939fb3dad96a23a7389c412b5  doc/ger-de/uebersetzungswellen.md
 76f008d3210ea04134eb2cdd97114e19  doc/ger-de/wettbewerb/README.md
 8d3cd5e943f1c380226f1da2ccc1808f  doc/ger-de/wettbewerb/andere-sprachen.md
 2305f3b9ca92652ba7583ceae2a4ec7d  doc/ger-de/wettbewerb/php-cms-und-frameworks.md
@@ -28341,7 +28341,7 @@ ec75ffafc1089117dcb7f4a973f5dc52  kernel/shop/vatrules.php
 72659f67dabc74ed596017e160199a72  kernel/shop/vattype.php
 3d618b0a67165f72bf6e5554fc23ab5a  kernel/shop/wishlist.php
 ecb61d81b5bf14b44112c2954a9bf629  kernel/sql/common/cleandata.sql
-e983ff7235d4f17b7cf670ec12fbdc7c  kernel/sql/monetdb/kernel_schema.sql
+b77e28991913f15d39fbe5dcbd20446a  kernel/sql/monetdb/kernel_schema.sql
 6f660e2cbd2c89d75246a5b9190815c8  kernel/sql/mongodb/cluster_dfs_schema.json
 b68f5306ae401ec3a8a2c007a3f2ed35  kernel/sql/mysql/cluster_db_schema.sql
 97ef2253452a05bf3e490680a0d385ce  kernel/sql/mysql/cluster_dfs_schema.sql
@@ -30256,7 +30256,7 @@ a25bcc16c95732f14299e5fc5df2a518  share/translations/dzo-BT/translation.ts
 27c0828353fe98bea13c97a1d808551c  share/translations/ell-GR/GUIDE.md
 b9c1cf0f5b99b8cd83f80aa710db348c  share/translations/ell-GR/translation.ts
 7541618d49382b8b7a0824054276c522  share/translations/eng-AU/translation.ts
-0789df6c558f9ce07e624cb76adff2be  share/translations/eng-US/translation.ts
+19a89457a3e1781c839784cc6792f2da  share/translations/eng-US/translation.ts
 c4aefd9911e5b7b7646f05df605f6902  share/translations/epo-EO/GUIDE.md
 b3d2fe36e786033f5d01ac3e0b065274  share/translations/epo-EO/translation.ts
 efca7798a9e1f1f216aa838154d35110  share/translations/esl-ES/GUIDE.md
@@ -30485,7 +30485,7 @@ ea10e3d9cdb279abe64ad0e265107466  share/translations/uig-CN/translation.ts
 8b26a8d47d928d0b0bd5c6885bd87f3f  share/translations/ukr-UA/GUIDE.md
 c4845d6b7be49c09f1ffb8a9ee533e1f  share/translations/ukr-UA/translation.ts
 0b1b76b5ad6b2f923afd6fd9a9937a8b  share/translations/untranslated/readme.txt
-f5598973d62f24c9cfa0c34ae6cdbef1  share/translations/untranslated/translation.ts
+ff4705f5609e9392d57610b8be15ff6c  share/translations/untranslated/translation.ts
 50c0423066d265dc70107a85555ec431  share/translations/urd-PK/GUIDE.md
 d6b5833ade9a74b04d705ddb9998dd61  share/translations/urd-PK/translation.ts
 9e9e7eefce4bcdac8cdf37ea44206f6e  share/translations/uzb-UZ/GUIDE.md
@@ -30633,7 +30633,7 @@ ed957b3b2be581af19f9c749499f1c2f  tests/tests/design/AdminNewsletterPreviewTest.
 9e3b68f64742fa75b291916ebc8ce241  tests/tests/design/AdminNodeTabsHeightTest.php
 58671a6fb76d37ef4c2b262b57a4974f  tests/tests/design/AdminNodeUploadButtonTest.php
 f6ca1cf0144ca6fafd80310adc96c527  tests/tests/design/AdminNoticesTest.php
-be869fb4710a7ecfa8cade1ccae0e0c4  tests/tests/design/AdminOauthadminPagesTest.php
+ce950d8948adf9cdbe3ea92f4d31bbae  tests/tests/design/AdminOauthadminPagesTest.php
 b99470ba4d31a02f1fb10722d8deda0d  tests/tests/design/AdminPackageWizardTest.php
 5f21f0b7ce550580d85f00c927ade3fe  tests/tests/design/AdminPageHeaderTest.php
 1f8dbd8831eb9a46d71acee84a1fbfb9  tests/tests/design/AdminPageScriptsWithoutJQueryTest.php
@@ -32210,7 +32210,7 @@ fc02824b8705f41cbddbe5aed611199e  tests/tests/kernel/private/oauth/expOAuthAutho
 6f037892ca7b91a20f38c0a08eb6c3d3  tests/tests/kernel/private/oauth/expOAuthPasswordGrantTest.php
 61c7816af1f1470a8b9efc7358bd2f24  tests/tests/kernel/private/oauth/expOAuthPkceSchemaTest.php
 00bff0349911cbde167285e0ce064323  tests/tests/kernel/private/oauth/expOAuthPkceTest.php
-6e81cff3c58661898d0ffa43124a4e5f  tests/tests/kernel/private/oauth/expOAuthPublicClientRulesTest.php
+694183d08373ac8d5811581e0c5b1495  tests/tests/kernel/private/oauth/expOAuthPublicClientRulesTest.php
 d23d66b42dce409d8e68bf7a8bb3b8e7  tests/tests/kernel/private/oauth/expOAuthPublicClientStorageTest.php
 5dd3996a23feeb3e9f84a4a02468c973  tests/tests/kernel/private/oauth/expOAuthRotatedTokenMongoIndexTest.php
 5c6b05a56cb2ce19304e64fcf7030a95  tests/tests/kernel/private/oauth/ezpOauthAuthorizeRedirectTest.php
@@ -32253,7 +32253,7 @@ b10a6c4b58ab316d019c4e394229d74e  tests/tests/kernel/private/restapi/expRestCors
 bdcebf5caff3b4c001246a26f61a2516  tests/tests/kernel/private/restapi/ezpRestRequestTest.php
 f59141a1d201b171371d590ad3175fec  tests/tests/kernel/private/restapi/ezpRestRouteMatchingTest.php
 40ff7534f4854c0b42e0c76bddd5c3b9  tests/tests/kernel/private/restapi/ezpRestRouteSecurityTest.php
-a14fb7dbd772fab536c3de584c40c3a7  tests/tests/kernel/private/restapi/ezpRestStatusAndErrorTest.php
+c5cf50e2dafbd336b2aaf23c926e376d  tests/tests/kernel/private/restapi/ezpRestStatusAndErrorTest.php
 11762f382a1da0d444851c0edf802a59  tests/tests/kernel/private/views/ContentHistoryCompareLanguagesTest.php
 95fccd22c98db01b26be1aa086049f4e  tests/tests/kernel/private/views/ContentHistoryComparedSideTest.php
 c8d476c7f7045bc51ccb870aa1bdf77a  tests/tests/kernel/private/views/PackageViewRedirectTest.php
@@ -32454,9 +32454,9 @@ d1be0474d26d0296eb5ec6979a203130  tests/tests/lib/ezdb/columnar/expClickHouseSch
 024ee0e17ca0f2850e57943067d2de6d  tests/tests/lib/ezdb/columnar/expMonetDBDBTest.php
 f41ef6a1b2cda0a7d205054b454a2fa3  tests/tests/lib/ezdb/columnar/expMonetDBDialectTest.php
 d01ee9288e0d3308514766d9f4f54f56  tests/tests/lib/ezdb/columnar/expMonetDBMapiTest.php
-933b2aaf80dc0dc6289cd495a4949ead  tests/tests/lib/ezdb/columnar/expMonetDBSchemaTest.php
-55d764d2504d7d36ff896d29741ef06a  tests/tests/lib/ezdb/columnar/live/expClickHouseLiveTest.php
-46069a19a35866ee7a59f192f0b0bf6b  tests/tests/lib/ezdb/columnar/live/expMonetDBLiveTest.php
+9df2161cd623c52a4533fc894c847fcf  tests/tests/lib/ezdb/columnar/expMonetDBSchemaTest.php
+9f908b2c265c84d649e014234543caa0  tests/tests/lib/ezdb/columnar/live/expClickHouseLiveTest.php
+c5b0fbfb66b9f7f54068cabefb49c65e  tests/tests/lib/ezdb/columnar/live/expMonetDBLiveTest.php
 300be83b0130f7204036b2f1b54f6e22  tests/tests/lib/ezdb/eZDBExceptionCodeTest.php
 21c2bb2553193dcd8b830599d2e874a2  tests/tests/lib/ezdb/eZDBInterfaceHelpersTest.php
 c9f8655269a6d767e56cc39b7544f715  tests/tests/lib/ezdb/eZDBInterfaceTest.php
@@ -33077,7 +33077,7 @@ c0e1d34a3b541f2906e2577dd3859045  tests/tests/lib/ezdb/firebird/expFirebirdTestK
 9af2a6e65831e50c40d7d842200facfe  tests/tests/lib/ezdb/firebird/live/expFirebirdLiveTest.php
 8361fefa08a013be989fc6c508ce4bc9  tests/tests/lib/ezdb/firebird/live/expFirebirdSchemaLiveTest.php
 f16e60da83135f08f1a99b7114ccb35c  tests/tests/lib/ezdbschema/expFirebirdSchemaTest.php
-31599ca1516d73c0ca6922f35312f85a  kernel/sql/duckdb/kernel_schema.sql
+7bb43f4a2a2f085c93e2ac0111bed257  kernel/sql/duckdb/kernel_schema.sql
 ca2edd7518efd920fad847af48fee7c7  tests/tests/lib/ezdb/duckdb/expDuckDBDBTest.php
 445fa0022d997eef42996de95d35b3f0  tests/tests/lib/ezdb/duckdb/expDuckDBDialectTest.php
 524c42491a5e181555e0f54749156549  tests/tests/lib/ezdb/duckdb/expDuckDBSchemaTest.php
@@ -33101,7 +33101,7 @@ cf1a6b66e56089599a689061142ce6ec  doc/eng-us/features/6.0/informix-database-driv
 2b722bf205a235558f97d0ce4bb3ff53  doc/ger-de/funktionen/6.0/db2-datenbanktreiber.md
 ba527aa6c72d199aec3117f725a4fcc1  doc/ger-de/funktionen/6.0/informix-datenbanktreiber.md
 77f86fc9dea8885094c60ef68e997ca8  kernel/sql/db2/kernel_schema.sql
-8aa37cbf1fa567c81e0f3486a3b4889d  kernel/sql/informix/kernel_schema.sql
+dcc83fd0f88546412e5cd7f1b70ad586  kernel/sql/informix/kernel_schema.sql
 3747a8eeb4643e45216124ce81520044  lib/ezdb/classes/expdb2db.php
 3a4c8081ffa673edbb6cf4d826b5568d  lib/ezdb/classes/expdb2dialect.php
 7e85a9bfac111b1c6dede8be82ae2ba1  lib/ezdb/classes/expdb2ibmdb2transport.php
