@@ -3,9 +3,9 @@
 This guide is for administrators and developers of Exponential 6.0.15+. It shows how to store the values of a class
 attribute encrypted, who sees them, what search, sorting and the caches do with them, and how the keys are kept. The
 kernel's encryption system is called **expEncryption**; it is driver-based, so one stored format serves several
-encryption systems. The kernel brings three drivers: libsodium (XChaCha20-Poly1305, X25519 sealed boxes, Ed25519; the
-default), OpenPGP (GnuPG 2.1+, Curve25519 keys) and SSH keys (the age format to ssh-ed25519 and ssh-rsa keys, SSH
-signatures).
+encryption systems. The kernel brings four drivers: libsodium (XChaCha20-Poly1305, X25519 sealed boxes, Ed25519; the
+default), OpenPGP (GnuPG 2.1+, Curve25519 keys), SSH keys (the age format to ssh-ed25519 and ssh-rsa keys, SSH
+signatures) and X.509 certificates (EC P-256 or RSA-3072 with AES-256-GCM, signatures).
 
 [Guides](../README.md) · Related: [Secret store](../../features/6.0/secret-store.md), [Caches](../caches.md)
 
@@ -123,6 +123,18 @@ store only.
 
 A value encrypted to a user's SSH key without an envelope header is a plain age file: `age -d -i ~/.ssh/id_ed25519`
 reads it. An SSH signature is checked with `ssh-keygen -Y verify -n exponential`.
+
+## X.509 certificates
+
+The X.509 driver works in memory with PHP's openssl extension: a value encrypted to the key of a certificate (EC
+P-256 by key agreement, or RSA with a wrapped content key; AES-256-GCM either way) and SHA-256 signatures that
+`openssl dgst -sha256 -verify` reads. A key made here comes with a self-signed certificate; a CA's certificate of a
+person or a system is imported as their public key.
+
+```bash
+./console exp:encryption:keys:generate --driver=x509 --label="Site certificate"
+./console exp:encryption:keys:import --driver=x509 --owner=user:14 < user-cert.pem
+```
 
 ## The audit
 
