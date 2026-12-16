@@ -169,6 +169,13 @@ Anfragende lesen kann. Die Konsole (`exp:api:openapi:export`) exportiert die ges
   Das Feld ist dann im OpenAPI-Dokument `deprecated: true` und in der SDL `@deprecated(reason: "Use title.")`;
   generierter TypeScript-Code kennzeichnet es in seinem Doc-Kommentar. Entfernen Sie das Attribut in einem späteren
   Release.
+- **Ein entferntes Feld bleibt eine Version lang.** Entfernt ein Administrator ein Attribut aus einer Klasse des
+  Vertrags, warnt die Klassenbearbeitung, bevor OK gedrückt wird ("Das Entfernen von Feldern ändert den API-Vertrag").
+  Nach dem Speichern ist das Feld in beiden Formaten noch vorhanden, mit seinem Typ und als veraltet markiert ("Removed
+  from the class in 6.0.15; reads null and leaves the contract with the next release."); es liefert `null` oder den
+  leeren Wert eines Typs ohne null (eine leere Liste, `false`, `""`). Mit dem nächsten Release der Installation verlässt
+  es den Vertrag, und die Vertragsprüfung akzeptiert das, weil das Feld in der Baseline als veraltet markiert war. Der
+  Eintrag ist eine Zeile von `ezsite_data` (`exp_api_retired_fields`).
 - **Prüfen, bevor eine Klassenänderung live geht**, gegen das zuletzt exportierte Dokument:
 
   ```bash
@@ -180,6 +187,8 @@ Anfragende lesen kann. Die Konsole (`exp:api:openapi:export`) exportiert die ges
   Brechend (Exit 1): eine entfernte Klasse, ein entfernter Pfad oder ein entferntes Feld (ein Feld darf entfallen,
   wenn es in der Baseline als veraltet markiert war), ein Feld, dessen Typ oder Nullbarkeit sich geändert hat. Neue
   Klassen, Felder und Pfade sind additiv (Exit 0); neue Veraltungen werden aufgelistet.
+  Zwei Dokumente ohne Website: `--against=<baseline> --current=<dokument>`; die CI des Kernels prüft so ihr Kerndokument
+  gegen den Basis-Branch jedes Pull Requests.
 
 ## Authentifizierung
 
@@ -197,13 +206,15 @@ Dieselben Zugangsdaten wie bei der GraphQL-API ([Authentifizierung](authentifizi
 |---|---|---|
 | `Enabled` | `graphql` | `graphql`: an, wo die GraphQL-API an ist (ein Schalter für Headless); `enabled` (mit `SiteAccessList[]`) oder `disabled` |
 | `SiteAccessList[]` | leer | mit `Enabled=enabled`: die Siteaccesses; leer: alle |
-| `SchemaAccess` | `graphql` | wer das OpenAPI-Dokument, die Klassen und die SDL liest: `graphql` folgt graphql.ini `Introspection` (standardmäßig angemeldet); `signed-in`, `enabled` oder `disabled`. `/version` ist immer offen |
+| `SchemaAccess` | `graphql` | wer das OpenAPI-Dokument, die Klassen und die SDL liest: `graphql` folgt graphql.ini `Introspection` (standardmäßig jeder: anonyme Anfragen lesen den öffentlichen Vertrag); `signed-in`, `enabled` oder `disabled`. `/version` ist immer offen |
 | `DefaultLimit`, `MaxLimit` | 25, 100 | Seitengrößen |
 | `AnonymousMaxAge` | 60 | Sekunden, die ein gemeinsamer Cache eine anonyme Antwort behalten darf |
 | `ImageAliases[]` | `original` | die Aliase, die ein Bildfeld standardmäßig auflistet |
 
-Schalten Sie Headless mit einem Befehl ein: `./console exp:graphql:enable --siteaccess=site --apply` (siehe
-[Betrieb](betrieb.md#die-api-einschalten)); die REST-API folgt.
+Headless ist standardmäßig in jedem Siteaccess an (graphql.ini `Enabled=enabled`); die REST-API folgt. Aus schaltet es
+`./console exp:graphql:disable --siteaccess=site --apply`; CORS und einen Schlüssel richtet
+`./console exp:graphql:enable --siteaccess=site --origin=... --key-for=... --apply` in einem Befehl ein (siehe
+[Betrieb](betrieb.md#die-api-einschalten)).
 
 ## Wenn sich eine Klasse ändert
 

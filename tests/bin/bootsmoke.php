@@ -90,14 +90,28 @@ foreach ( array( 'array_is_list' ) as $function )
 if ( function_exists( 'array_is_list' ) && ( !array_is_list( array( 1, 2 ) ) || array_is_list( array( 1 => 1 ) ) ) )
     $failures[] = 'array_is_list() answers wrongly';
 
-// 3. the GraphQL API without its library: composer.json only suggests webonyx/graphql-php, so a production
-// install (--no-dev, the PHP 7.4 and 8.0 jobs) has none, or a platform's other version; the API must say so
+// 3. the GraphQL API and its library: composer.json only suggests webonyx/graphql-php, so a production install
+// may have none, or a platform's other version; the API must say so. A package can bring the library too
+// (exponential-php-floor 1.1.18 and later require se7enxweb/exponential-graphql): then the status would also build
+// the schema, which reads the content classes from a database this test does not have, so only the library is checked
 if ( class_exists( 'expGraphQL' ) )
 {
     try
     {
         $graphqlState = expGraphQL::libraryState();
-        $graphqlStatus = expGraphQLSetup::status();
+        if ( $graphqlState === expGraphQL::LIBRARY_AVAILABLE )
+        {
+            if ( !expGraphQL::loadLibrary() || expGraphQL::libraryProblem() )
+                $failures[] = 'the GraphQL library is available but does not load cleanly';
+            else
+                $cli->output( '  GraphQL library: ' . $graphqlState . ' (' . expGraphQL::libraryVersion() . ')' );
+            $graphqlStatus = null;
+        }
+        else
+            $graphqlStatus = expGraphQLSetup::status();
+        if ( $graphqlStatus === null )
+            ;
+        else if ( $graphqlStatus['library'] !== ( $graphqlState === expGraphQL::LIBRARY_AVAILABLE ) )
         if ( $graphqlStatus['library'] !== ( $graphqlState === expGraphQL::LIBRARY_AVAILABLE ) )
             $failures[] = 'the GraphQL status disagrees with the library state ' . $graphqlState;
         else if ( $graphqlState !== expGraphQL::LIBRARY_AVAILABLE && !$graphqlStatus['libraryProblem'] )

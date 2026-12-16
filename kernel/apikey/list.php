@@ -53,7 +53,15 @@ $newKey = null;
 $newToken = null;
 $message = null;
 $confirmKey = null;
-$form = array( 'name' => '', 'scopes' => $allowedScopes ? array( $allowedScopes[0] ) : array(), 'expiry' => $defaultDays, 'siteaccesses' => array() );
+$form = array( 'name' => '', 'scopes' => $allowedScopes ? array( $allowedScopes[0] ) : array(), 'expiry' => $defaultDays, 'siteaccesses' => array(),
+               'classes' => array(), 'sections' => array() );
+// the content classes and sections a key can be limited to (none chosen: every one its owner may read)
+$knownClasses = array();
+foreach ( (array)eZContentClass::fetchList( eZContentClass::VERSION_STATUS_DEFINED, true, false, array( 'identifier' => 'asc' ) ) as $class )
+    $knownClasses[(string)$class->attribute( 'identifier' )] = (string)$class->attribute( 'name' );
+$knownSections = array();
+foreach ( (array)eZSection::fetchList() as $section )
+    $knownSections[(int)$section->attribute( 'id' )] = (string)$section->attribute( 'name' );
 // the siteaccesses a key can be limited to
 $knownSiteAccesses = class_exists( 'expIniEditor' ) ? array_values( (array)expIniEditor::knownSiteAccesses() ) : array();
 
@@ -65,6 +73,10 @@ if ( $module->isCurrentAction( 'CreateKey' ) && expApiKey::enabled() )
     // none chosen: the key works in every siteaccess
     $form['siteaccesses'] = $module->hasActionParameter( 'SiteAccesses' )
         ? array_values( array_intersect( $knownSiteAccesses, (array)$module->actionParameter( 'SiteAccesses' ) ) ) : array();
+    $form['classes'] = $module->hasActionParameter( 'Classes' )
+        ? array_values( array_intersect( array_keys( $knownClasses ), (array)$module->actionParameter( 'Classes' ) ) ) : array();
+    $form['sections'] = $module->hasActionParameter( 'Sections' )
+        ? array_values( array_intersect( array_keys( $knownSections ), array_map( 'intval', (array)$module->actionParameter( 'Sections' ) ) ) ) : array();
     $nonce = (string)$module->actionParameter( 'Nonce' );
     $expected = $http->hasSessionVariable( 'ExpApiKeyNonce' ) ? (string)$http->sessionVariable( 'ExpApiKeyNonce' ) : '';
 
@@ -90,14 +102,17 @@ if ( $module->isCurrentAction( 'CreateKey' ) && expApiKey::enabled() )
         if ( !$errors )
         {
             $http->removeSessionVariable( 'ExpApiKeyNonce' );
-            $made = expApiKey::create( $userID, $form['name'], $scopes, $expires, $userID, $form['siteaccesses'] );
+            $made = expApiKey::create( $userID, $form['name'], $scopes, $expires, $userID, $form['siteaccesses'], false,
+                                       $form['classes'], $form['sections'] );
             $newKey = $made['key'];
             $newToken = $made['token'];
             if ( class_exists( 'expAudit' ) )
                 expAudit::event( 'access.apikey.create', array( 'object' => $newKey->auditObject(),
                                                                  'after' => array( 'scopes' => $scopes, 'siteaccesses' => $form['siteaccesses'],
+                                                                                   'classes' => $form['classes'], 'sections' => $form['sections'],
                                                                                    'expires' => (int)$expires ) ) );
-            $form = array( 'name' => '', 'scopes' => $allowedScopes ? array( $allowedScopes[0] ) : array(), 'expiry' => $defaultDays, 'siteaccesses' => array() );
+            $form = array( 'name' => '', 'scopes' => $allowedScopes ? array( $allowedScopes[0] ) : array(), 'expiry' => $defaultDays, 'siteaccesses' => array(),
+                           'classes' => array(), 'sections' => array() );
         }
     }
 }
@@ -159,6 +174,8 @@ $tpl->setVariable( 'max_keys', $maxKeys );
 $tpl->setVariable( 'active_count', expApiKey::activeCountForUser( $userID ) );
 $tpl->setVariable( 'form', $form );
 $tpl->setVariable( 'known_siteaccesses', $knownSiteAccesses );
+$tpl->setVariable( 'known_classes', $knownClasses );
+$tpl->setVariable( 'known_sections', $knownSections );
 $tpl->setVariable( 'errors', $errors );
 $tpl->setVariable( 'message', $message );
 $tpl->setVariable( 'new_key', $newKey );

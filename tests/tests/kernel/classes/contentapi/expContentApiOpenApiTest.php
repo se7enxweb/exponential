@@ -433,6 +433,20 @@ class expContentApiOpenApiTest extends PHPUnit\Framework\TestCase
             new expContentApiTestUser( array( 'accessWord' => 'limited', 'policies' => array( array( 'Class' => array( '2' ) ) ) ) ), true ), new expGraphQLNaming() ) )->classNames() );
         $this->assertSame( array( 'Article' ), $names, 'the OpenAPI document of that user has only Article' );
     }
+
+    public function testAKeyLimitedToClassesSeesOnlyThemInBothFormats()
+    {
+        // the owner reads everything; the key is limited to the class article (id 2)
+        $owner = new expApiKeyUser( array( 'contentobject_id' => 14, 'login' => 'admin' ) );
+        $owner->AccessArray = array( '*' => array( '*' => array( '*' => '*' ) ) );
+        $owner->setKeyLimit( array( 2 ), array() );
+        $readable = ( new expGraphQLClassCatalogue( self::classes() ) )->readableBy( $owner, false );
+        $this->assertSame( array( 'article' ), $readable->identifiers() );
+        $this->assertSame( array( 'Article' ), array_keys( ( new expContentApiOpenApi( $readable, new expGraphQLNaming() ) )->classNames() ),
+                           'the OpenAPI document of the key has only Article' );
+        $sdl = ( new expGraphQLSchemaBuilder( $readable, new expGraphQLNaming() ) )->catalogue()->identifiers();
+        $this->assertSame( array( 'article' ), $sdl, 'the GraphQL schema of the key: the same class' );
+    }
 }
 
 ?>

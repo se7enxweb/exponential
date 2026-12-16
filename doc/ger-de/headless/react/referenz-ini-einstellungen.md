@@ -69,7 +69,7 @@ EnabledSetList[]=search     # search.page: the search page drawn by React
 
 | Einstellung | Standard | Bedeutung |
 |---|---|---|
-| `[GraphQLSettings] Enabled` | `disabled` | muss für den Siteaccess `enabled` sein (`exp:graphql:enable --siteaccess=react --apply`); aus, antworten `/api/graphql` und `<prefix>/graphql/query` mit 404 |
+| `[GraphQLSettings] Enabled` | `enabled` | muss für den Siteaccess `enabled` bleiben (`exp:graphql:enable --siteaccess=react --apply`, falls eine Website sie ausgeschaltet hat); aus, antworten `/api/graphql` und `<prefix>/graphql/query` mit 404 |
 | `SiteAccessList[]` | leer: jeder Siteaccess | der React-Siteaccess muss darin stehen, wenn die Liste nicht leer ist |
 | `SchemaExtensionList[]` | enthält `expGraphQLLayoutsExtension`, `expGraphQLTagsExtension`, `expGraphQLAccountFormsExtension`, `expApiOperationGraphQLExtension` | Layouts, Tags, Kontoformulare und die Funktionsbereiche in GraphQL |
 | `RateLimitAnonymous` | `120` | die Grenze des Dienstes pro Minute ohne Schlüssel |

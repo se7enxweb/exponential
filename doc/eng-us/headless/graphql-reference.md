@@ -72,7 +72,7 @@ classes of the media site (`ng_article`, `ng_recipe` ...): put your own class id
 |---|---|---|
 | `/api/graphql` | `POST`, `GET` | queries and mutations (mutations: `POST` only) |
 | `/api/graphql/subscribe` | `POST`, `GET` | subscriptions as Server-Sent Events (graphql-sse); WebSocket through Velocity |
-| `/api/graphql/schema.graphql` | `GET` | the SDL of the siteaccess, with `ETag` and `X-GraphQL-Schema` (its hash); readable as `rest.ini [ContentApiSettings] SchemaAccess` says (by default as introspection: signed-in requests) |
+| `/api/graphql/schema.graphql` | `GET` | the SDL of the siteaccess, with `ETag` and `X-GraphQL-Schema` (its hash); readable as `rest.ini [ContentApiSettings] SchemaAccess` says (by default as introspection: every request, each sees the classes it may read) |
 | `/api/graphql/playground` | `GET` | redirects to the playground of the administration (`/graphql/playground`) |
 | `/graphql/query` | `POST` | the session end point: the signed-in browser session of the administration (policy `graphql/query`; mutations need the header `X-CSRF-Token`) |
 
@@ -854,8 +854,8 @@ SHA-256 or does not match the text.
 
 ## Introspection, the schema hash and code generation
 
-- **Introspection** (`__schema`, `__type`) is allowed by `Introspection`: `signed-in` (the default: a key, a token,
-  a session), `enabled` (everybody) or `disabled` (only the console). Refused: `INTROSPECTION_DISABLED`.
+- **Introspection** (`__schema`, `__type`) is allowed by `Introspection`: `enabled` (the default: everybody, each requester sees the
+  classes it may read), `signed-in` (a key, a token, a session) or `disabled` (only the console). Refused: `INTROSPECTION_DISABLED`.
 - `contentClasses(identifiers:)` lists the classes of the schema with each field's `identifier`, `fieldName`,
   `datatype`, `graphqlType`, `mapped` (the datatype has a mapping of its own), `required`, `translatable`,
   `searchable` and `options` (selection options): what `@exponentialcms/codegen` reads. Allowed where introspection is.

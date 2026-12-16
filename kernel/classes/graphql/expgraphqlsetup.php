@@ -354,7 +354,7 @@ class expGraphQLSetup
                                                'stored' => expGraphQLPersistedQueries::fromSettings()->count() ),
                          'responseCache' => array( 'enabled' => expGraphQL::setting( 'ResponseCache', 'enabled' ) === 'enabled',
                                                    'ttl' => (int)expGraphQL::setting( 'ResponseCacheTtl', 86400 ) ),
-                         'introspection' => (string)expGraphQL::setting( 'Introspection', 'signed-in' ),
+                         'introspection' => (string)expGraphQL::setting( 'Introspection', 'enabled' ),
                          'naming' => expGraphQLNaming::fromSettings()->style(),
                          'schemaHash' => null, 'classes' => 0, 'fields' => 0, 'extensions' => array(), 'unmappedDatatypes' => array() );
         if ( $library )

@@ -9,10 +9,10 @@ API-Schlüssel) für sie ändern. Die Funktionen selbst erklärt [Headless Expon
 | | |
 |---|---|
 | Was sich ändert | 6.0.15 ist das erste Release mit den Headless-Funktionen: die GraphQL-API unter `/api/graphql` (Abfragen, Mutationen, gespeicherte Abfragen, Subscriptions), die Content-REST-API unter `/api/content/v1` mit einem OpenAPI-3.1-Dokument unter `/api/openapi.json` und der SDL unter `/api/graphql/schema.graphql`, die Funktionsbereiche des Operationskatalogs, das Ereignisjournal mit signierten Webhooks, persönliche API-Schlüssel mit Scopes und öffentliche Leseschlüssel, CORS für die REST-Schicht. |
-| Wen es betrifft | Niemanden, der sie nicht einschaltet: Jede davon ist **standardmäßig aus**. Eine Website, die die API einschaltet, bekommt neue Routen unter `/api/`; eine Installation mit eigenen Routen dort sollte auf Überschneidungen prüfen. |
+| Wen es betrifft | Jede Installation: Die GraphQL-API, die Content-REST-API und die Vertragsdokumente sind **standardmäßig an**, in jedem Siteaccess, und anonyme Anfragen lesen den öffentlichen Vertrag (nur die Klassen und Felder, die die Rolle *Anonymous* lesen darf, nie Benutzer, Benutzergruppen oder Einstellungen). Eine Installation mit eigenen Routen unter `/api/` sollte auf Überschneidungen prüfen. Die Funktionsbereiche, Webhooks, die Mutationen des Live-Editors und CORS bleiben aus, bis sie eingeschaltet werden. |
 | Was bleibt | Die REST-API v1/v2 (`/api/ezp/v1`, `/api/ezp/v2`), ezjscore und expservices antworten wie bisher. Templates, die Administration und das Inhaltsmodell bleiben unberührt. Nichts auf dem Server braucht Node.js. |
 | Wie prüfen | `./console exp:upgrade --plan` listet die noch auszuführenden Datenbankschritte; `./console exp:graphql:status --siteaccess=site` zeigt den Zustand der API; `curl -s https://www.example.com/api/content/v1/version` antwortet, sobald sie an ist. |
-| Was tun | `./console exp:upgrade` ausführen (oder die SQL-Update-Datei Ihrer Datenbank), dann `exp:velocity deploy` (oder die INI-Caches leeren, PHP-FPM neu laden und Velocity neu starten). Schalten Sie die API nur dort ein, wo Sie sie wollen: `./console exp:graphql:enable --siteaccess=site --apply`. |
+| Was tun | `./console exp:upgrade` ausführen (oder die SQL-Update-Datei Ihrer Datenbank), dann `exp:velocity deploy` (oder die INI-Caches leeren, PHP-FPM neu laden und Velocity neu starten). Schalten Sie die API dort aus, wo Sie sie nicht wollen: `./console exp:graphql:disable --siteaccess=site --apply` (oder graphql.ini `Enabled=disabled` in `settings/override`); mit `Introspection=signed-in` bleibt der Vertrag angemeldeten Anfragen vorbehalten. |
 
 ## Die Datenbankschritte
 
@@ -30,13 +30,15 @@ SQLite):
 
 ## Schritt für Schritt einschalten
 
-1. **Die GraphQL-API** eines Siteaccess: `./console exp:graphql:enable --siteaccess=site --apply` (ein Probelauf ohne
-   `--apply`). Sie braucht `webonyx/graphql-php` ^15 (es kommt mit jeder Installation über `se7enxweb/exponential-php-floor` 1.1.18, 1.2.18, 1.3.19 und das Metapaket `se7enxweb/exponential-graphql`; Platform Legacy und Nexus ersetzen dieses Metapaket und behalten ihre eigene Bibliothek); ohne es antwortet
+1. **Die GraphQL-API** ist in jedem Siteaccess an (graphql.ini `Enabled=enabled`, `SiteAccessList[]` leer). Aus schaltet
+   sie `./console exp:graphql:disable --siteaccess=site --apply`; `exp:graphql:enable` schreibt CORS-Origins und
+   Schlüssel (ein Probelauf ohne `--apply`). Sie braucht `webonyx/graphql-php` ^15 (es kommt mit jeder Installation über `se7enxweb/exponential-php-floor` 1.1.18, 1.2.18, 1.3.19 und das Metapaket `se7enxweb/exponential-graphql`; Platform Legacy und Nexus ersetzen dieses Metapaket und behalten ihre eigene Bibliothek); ohne es antwortet
    `/api/graphql` mit `503`, und sonst ändert sich nichts. Siehe [Betrieb](../../headless/betrieb.md#die-api-einschalten).
 2. **Die Content-REST-API** folgt: `rest.ini [ContentApiSettings] Enabled=graphql` (der Standard) bedeutet, dass sie
    überall an ist, wo GraphQL an ist. Setzen Sie `Enabled=disabled`, um sie aus zu lassen. Das OpenAPI-Dokument und die
-   SDL sind für angemeldete Anfragen lesbar (`SchemaAccess=graphql`, das der graphql.ini-Einstellung `Introspection`
-   folgt).
+   SDL sind für jede Anfrage lesbar (`SchemaAccess=graphql`, das der graphql.ini-Einstellung `Introspection=enabled`
+   folgt); jede Anfrage bekommt die Klassen und Felder, die sie lesen darf. `Introspection=signed-in` beschränkt sie auf
+   angemeldete Anfragen.
 3. **Funktionsbereiche** sind einzeln aus, bis sie in `rest.ini [ApiOperationSettings] EnabledSetList[]` genannt werden
    ([Funktionsbereiche](../../headless/funktionsbereiche.md)). Solange keiner an ist, sind das Schema und seine Hashes
    die der Inhaltsklassen allein.

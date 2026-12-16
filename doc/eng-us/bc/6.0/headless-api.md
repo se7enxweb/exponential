@@ -9,10 +9,10 @@ features themselves are taught in [Headless Exponential: start here](../../headl
 | | |
 |---|---|
 | What changed | 6.0.15 is the first release with the headless features: the GraphQL API at `/api/graphql` (queries, mutations, persisted queries, subscriptions), the content REST API at `/api/content/v1` with an OpenAPI 3.1 document at `/api/openapi.json` and the SDL at `/api/graphql/schema.graphql`, the feature sets of the operation catalogue, the event journal with signed webhooks, personal API keys with scopes and public read keys, CORS for the REST layer. |
-| Who is affected | Nobody who does not switch them on: every one of them is **off by default**. A site that switches the API on gains new routes under `/api/`; an installation with its own routes there should check for clashes. |
+| Who is affected | Every installation: the GraphQL API, the content REST API and the contract documents are **on by default** in every siteaccess, and anonymous requests read the public contract (only the classes and fields the role *Anonymous* may read, never users, user groups or settings). An installation with its own routes under `/api/` should check for clashes. The feature sets, webhooks, mutations of the live editor and CORS stay off until switched on. |
 | What stays | The REST API v1/v2 (`/api/ezp/v1`, `/api/ezp/v2`), ezjscore and expservices answer as before. Templates, the administration and the content model are untouched. Nothing on the server needs Node.js. |
 | How to check | `./console exp:upgrade --plan` lists the database steps still to run; `./console exp:graphql:status --siteaccess=site` shows the API's state; `curl -s https://www.example.com/api/content/v1/version` answers once it is on. |
-| How to fix | Run `./console exp:upgrade` (or the SQL update file of your engine), then `exp:velocity deploy` (or clear the INI caches, reload PHP-FPM and restart Velocity). Switch the API on only where you want it: `./console exp:graphql:enable --siteaccess=site --apply`. |
+| How to fix | Run `./console exp:upgrade` (or the SQL update file of your engine), then `exp:velocity deploy` (or clear the INI caches, reload PHP-FPM and restart Velocity). Keep the API off where you do not want it: `./console exp:graphql:disable --siteaccess=site --apply` (or graphql.ini `Enabled=disabled` in `settings/override`); keep the contract to signed-in requests with `Introspection=signed-in`. |
 
 ## The database steps
 
@@ -29,12 +29,14 @@ The upgrade adds these tables and rows; `./console exp:upgrade` applies each ste
 
 ## Switching it on, step by step
 
-1. **The GraphQL API** of a siteaccess: `./console exp:graphql:enable --siteaccess=site --apply` (a dry run without
-   `--apply`). It needs `webonyx/graphql-php` ^15 (it comes with every installation through `se7enxweb/exponential-php-floor` 1.1.18, 1.2.18, 1.3.19 and the metapackage `se7enxweb/exponential-graphql`; Platform Legacy and Nexus replace that metapackage and keep their own library); without it `/api/graphql` answers
+1. **The GraphQL API** is on in every siteaccess (graphql.ini `Enabled=enabled`, `SiteAccessList[]` empty). Switch it
+   off with `./console exp:graphql:disable --siteaccess=site --apply`; `exp:graphql:enable` writes CORS origins and keys
+   (a dry run without `--apply`). It needs `webonyx/graphql-php` ^15 (it comes with every installation through `se7enxweb/exponential-php-floor` 1.1.18, 1.2.18, 1.3.19 and the metapackage `se7enxweb/exponential-graphql`; Platform Legacy and Nexus replace that metapackage and keep their own library); without it `/api/graphql` answers
    `503` and nothing else changes. See [Operations](../../headless/operations.md#switching-the-api-on).
 2. **The content REST API** follows: `rest.ini [ContentApiSettings] Enabled=graphql` (the default) means it is on
    wherever GraphQL is on. Set `Enabled=disabled` to keep it off. The OpenAPI document and the SDL are readable by
-   signed-in requests (`SchemaAccess=graphql`, which follows graphql.ini `Introspection`).
+   every request (`SchemaAccess=graphql`, which follows graphql.ini `Introspection=enabled`), each requester gets the
+   classes and fields it may read; `Introspection=signed-in` keeps them to signed-in requests.
 3. **Feature sets** are off one by one until named in `rest.ini [ApiOperationSettings] EnabledSetList[]`
    ([Feature sets](../../headless/feature-sets.md)). While none is on, the schema and its hashes are those of the
    content classes alone.
