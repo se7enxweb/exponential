@@ -96,6 +96,11 @@ Alle Adressen gelten pro Siteaccess, wie jede REST-Route (Host, Pfad oder der He
 Ein Relationsfeld liefert `ContentReference`-Werte (nur Inhalte, die der Benutzer lesen darf); folgen Sie `href` für
 den vollständigen Inhalt.
 
+**Tags (eztags).** Ein eztags-Feld behält seine eigene Eigenschaft, die serialisierte Zeichenkette von eztags, für ein
+Release als veraltetes Feld (seit 6.0.15). Daneben listet `<identifier>_tags` seine Tags als `Tag`-Objekte (`id`,
+`keyword` in der Übersetzung des Feldes, `remoteId`, `parentId`, `mainTagId` bei einem Synonym, `depth`, `pathString`,
+`languages`), eine leere Liste ohne Tags. Lesen Sie die Liste; die Zeichenkette verlässt den Vertrag im nächsten Release.
+
 ### Eine Seite
 
 ```json

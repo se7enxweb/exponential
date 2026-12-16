@@ -28,3 +28,6 @@
   My drafts lists them; `GET /editorial/capabilities` (`editorialCapabilities`): whether the GraphQL mutations and draft
   editing are on, edit locks, the largest upload and the languages of the siteaccess. Both contract documents carry
   them (core about 256 KB, additive).
+- Updated: Every GET of the contracts that can answer 304 takes the `If-None-Match` parameter, the lists included.
+- Added: An eztags field of the content REST API has `<identifier>_tags`, its tags as `Tag` objects; its own property,
+  the serialized string of eztags, is deprecated and leaves the contract in the next release (API gap G11).

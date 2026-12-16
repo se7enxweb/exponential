@@ -3,12 +3,12 @@
     "info": {
         "title": "Exponential content API",
         "description": "The content REST API of an Exponential site, generated from its content classes. Version 1 of the API; the build metadata of info.version is the schema hash.",
-        "version": "1.0.0+0556a3d039d1",
+        "version": "1.0.0+2e7c258377b7",
         "license": {
             "name": "GPL-2.0-or-later",
             "identifier": "GPL-2.0-or-later"
         },
-        "x-exponential-schema-hash": "0556a3d039d1"
+        "x-exponential-schema-hash": "2e7c258377b7"
     },
     "security": [
         {},
@@ -6499,6 +6499,60 @@
                             "string",
                             "null"
                         ]
+                    }
+                }
+            },
+            "Tag": {
+                "type": "object",
+                "description": "A tag of eztags: a keyword in a tree of keywords (the keyword in the translation of the field).",
+                "required": [
+                    "id",
+                    "keyword",
+                    "remoteId",
+                    "parentId",
+                    "mainTagId",
+                    "depth",
+                    "pathString",
+                    "languages"
+                ],
+                "properties": {
+                    "id": {
+                        "type": "integer"
+                    },
+                    "keyword": {
+                        "type": "string"
+                    },
+                    "remoteId": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "parentId": {
+                        "type": "integer",
+                        "description": "0 for a top tag."
+                    },
+                    "mainTagId": {
+                        "type": "integer",
+                        "description": "The tag this one is a synonym of (0: none)."
+                    },
+                    "depth": {
+                        "type": [
+                            "integer",
+                            "null"
+                        ]
+                    },
+                    "pathString": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "languages": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        }
                     }
                 }
             },

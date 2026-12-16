@@ -93,6 +93,11 @@ All addresses are per siteaccess, like every REST route (host, path, or the `X-S
 
 A relation field gives `ContentReference` values (only content the user may read); follow `href` for all of it.
 
+**Tags (eztags).** An eztags field keeps its own property, the serialized string of eztags, for one release as a
+deprecated field (since 6.0.15). Beside it, `<identifier>_tags` lists its tags as `Tag` objects (`id`, `keyword` in the
+translation of the field, `remoteId`, `parentId`, `mainTagId` for a synonym, `depth`, `pathString`, `languages`), an
+empty list without tags. Read the list; the string leaves the contract in the next release.
+
 ### A page
 
 ```json

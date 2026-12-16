@@ -222,6 +222,9 @@ class expContentApiOpenApi
         {
             $class = $this->catalogue->classByIdentifier( $info['identifier'] );
             $properties = array();
+            $identifiers = array();
+            foreach ( $class['attributes'] as $attribute )
+                $identifiers[] = (string)$attribute['identifier'];
             foreach ( $class['attributes'] as $attribute )
             {
                 $property = $mapper->schema( $attribute );
@@ -241,6 +244,15 @@ class expContentApiOpenApi
                     $property = array( 'description' => trim( $description . ' Read by signed-in requests only (null for an anonymous request).' ) ) + $property;
                 }
                 $properties[(string)$attribute['identifier']] = $property;
+                // a structured form beside the old one (eztags: the list of tags; the string stays, deprecated)
+                $companions = expContentApiFieldMapper::companions( $attribute, $identifiers );
+                if ( $companions )
+                {
+                    $properties[(string)$attribute['identifier']]['deprecated'] = true;
+                    $properties[(string)$attribute['identifier']]['description'] .= ' Deprecated since 6.0.15: the serialized form; read '
+                                                                                   . implode( ', ', array_keys( $companions ) ) . ' instead.';
+                    $properties += $companions;
+                }
             }
             $schemas[$name . 'Fields'] = array( 'type' => 'object',
                                                 'description' => 'The fields of ' . $class['name'] . ' (' . $info['identifier'] . '), by attribute identifier.',
