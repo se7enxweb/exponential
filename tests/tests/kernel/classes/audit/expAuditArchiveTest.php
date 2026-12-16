@@ -18,6 +18,7 @@
  *          and what is left still verifies intact (the first manifest's link is in the ledger)
  *  AR-05 — key rotation: a new signing key becomes active, later manifests carry it, older ones still verify
  *  AR-06 — the daily run of the cronjob part: rotation, verification, archiving and the checkpoint in one go
+ *  AR-07 — the daily run applies the index retention (KeepDays) as well, not only exp:audit purge
  *
  * @copyright Copyright (C) 1998 - 2026 Exponential Foundation and 7x; All rights reserved.
  * @license GNU General Public License v2.0 (or any later version)
@@ -403,6 +404,39 @@ class expAuditArchiveTest extends PHPUnit\Framework\TestCase
         $this->assertSame( 'intact', $r['daily']['verified']['content'] );
         $this->assertSame( array( '2026-10-02', '2026-10-03', '2026-10-04', '2026-10-05' ), array_keys( $r['daily']['archived']['content'] ), 'older than LiveDays (2) on 2026-10-08' );
         $this->assertFalse( $m->dailyDue(), 'once a day' );
+        $this->assertNull( $r['daily']['indexPurged'], 'test settings never touch the index' );
+    }
+
+    /** AR-07 */
+    public function testDailyRunPurgesTheIndex()
+    {
+        $this->days( 5 );
+        expAudit::setNow( null );
+        $now = self::DAY1 + 6 * self::DAY + 3600;
+        $m = new expAuditIndexPurgeTestMaintenance( null, $now );
+        $r = $m->run( array( 'daily' => true ) );
+        $this->assertSame( 1, $m->calls, 'once in the daily run' );
+        $this->assertSame( $now, $m->nowSeen, 'with the run\'s clock' );
+        $this->assertSame( array( 'ok' => true, 'rows' => 3, 'error' => '' ), $r['daily']['indexPurged'] );
+        $m->run();
+        $this->assertSame( 1, $m->calls, 'not again on the same day' );
+    }
+}
+
+/**
+ * Records the call of the index retention instead of touching a database.
+ */
+class expAuditIndexPurgeTestMaintenance extends expAuditMaintenance
+{
+    public $calls = 0;
+
+    public $nowSeen = null;
+
+    public function purgeIndex()
+    {
+        $this->calls++;
+        $this->nowSeen = $this->now();
+        return array( 'ok' => true, 'rows' => 3, 'error' => '' );
     }
 }
 
