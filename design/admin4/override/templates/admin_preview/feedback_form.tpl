@@ -6,39 +6,39 @@
 
         {* Description. *}
         <div class="attribute-short">
-            {attribute_view_gui attribute=$node.data_map.description}
+            {attribute_view_gui attribute=$node.data_map.description}{include uri='design:parts/admin_preview_marks.tpl' attribute=$node.data_map.description node=$node}
         </div>
 
         {* Email address (information collector). *}
         <div class="attribute-email">
             <label>{'Your email address'|i18n( 'design/admin/preview/feedbackform' )}:</label>
-            {attribute_view_gui attribute=$node.data_map.email}
+            {attribute_view_gui attribute=$node.data_map.email}{include uri='design:parts/admin_preview_marks.tpl' attribute=$node.data_map.email node=$node}
         </div>
 
         {* Sender name (information collector). *}
         {if is_set( $node.data_map.sender_name )}
             <div class="attribute-email">
                 <label>{'Your name'|i18n( 'design/admin/preview/feedbackform' )}:</label>
-                {attribute_view_gui attribute=$node.data_map.sender_name}
+                {attribute_view_gui attribute=$node.data_map.sender_name}{include uri='design:parts/admin_preview_marks.tpl' attribute=$node.data_map.sender_name node=$node}
             </div>
         {/if}
 
         {* Subject (information collector). *}
         <div class="attribute-subject">
             <label>{'Subject'|i18n( 'design/admin/preview/feedbackform' )}:</label>
-            {attribute_view_gui attribute=$node.data_map.subject}
+            {attribute_view_gui attribute=$node.data_map.subject}{include uri='design:parts/admin_preview_marks.tpl' attribute=$node.data_map.subject node=$node}
         </div>
 
         {* Message (information collector). *}
         <div class="attribute-message">
             <label>{'Message'|i18n( 'design/admin/preview/feedbackform' )}:</label>
-            {attribute_view_gui attribute=$node.data_map.message}
+            {attribute_view_gui attribute=$node.data_map.message}{include uri='design:parts/admin_preview_marks.tpl' attribute=$node.data_map.message node=$node}
         </div>
 
         {* Recipient. *}
         <div class="content-control">
             <label>{'Recipient'|i18n( 'design/admin/preview/feedbackform' )}:</label>
-            {attribute_view_gui attribute=$node.data_map.recipient}
+            {attribute_view_gui attribute=$node.data_map.recipient}{include uri='design:parts/admin_preview_marks.tpl' attribute=$node.data_map.recipient node=$node}
         </div>
 
     </div>

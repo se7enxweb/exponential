@@ -6,11 +6,11 @@
         <h1>{$node.name|wash()}</h1>
 
         <div class="attribute-short">
-        {attribute_view_gui attribute=$node.data_map.description}
+        {attribute_view_gui attribute=$node.data_map.description}{include uri='design:parts/admin_preview_marks.tpl' attribute=$node.data_map.description node=$node}
         </div>
 
         <div class="content-question">
-        {attribute_view_gui attribute=$node.data_map.question}
+        {attribute_view_gui attribute=$node.data_map.question}{include uri='design:parts/admin_preview_marks.tpl' attribute=$node.data_map.question node=$node}
         </div>
 
         <div class="attribute-link">
