@@ -187,6 +187,8 @@ Anfragende lesen kann. Die Konsole (`exp:api:openapi:export`) exportiert die ges
   Brechend (Exit 1): eine entfernte Klasse, ein entfernter Pfad oder ein entferntes Feld (ein Feld darf entfallen,
   wenn es in der Baseline als veraltet markiert war), ein Feld, dessen Typ oder Nullbarkeit sich geändert hat. Neue
   Klassen, Felder und Pfade sind additiv (Exit 0); neue Veraltungen werden aufgelistet.
+  Zwei Dokumente ohne Website: `--against=<baseline> --current=<dokument>`; die CI des Kernels prüft so ihr Kerndokument
+  gegen den Basis-Branch jedes Pull Requests.
 
 ## Authentifizierung
 

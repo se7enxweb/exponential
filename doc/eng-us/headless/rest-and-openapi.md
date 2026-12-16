@@ -178,6 +178,8 @@ console (`exp:api:openapi:export`) exports the whole API.
 
   Breaking (exit 1): a class, path or field removed (a field may go once it was deprecated in the baseline), a field
   whose type or nullability changed. New classes, fields and paths are additive (exit 0); new deprecations are listed.
+  Two documents without a site: `--against=<baseline> --current=<document>`; the kernel's CI checks its core document
+  this way against the base branch of every pull request.
 
 ## Authentication
 
