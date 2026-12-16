@@ -35,9 +35,9 @@ eine Welle gemacht und geprüft wird. Die Sprachen, ihre Locales und ihre Übers
 
 | Was | Umfang |
 |---|---:|
-| Administration: Texte in `share/translations/untranslated/translation.ts`, in 12 Teilen | **21.573** (145.145 Wörter) |
+| Administration: Texte in `share/translations/untranslated/translation.ts`, in 12 Teilen | **21.609** (145.376 Wörter) |
 | Mitgelieferte Erweiterungen (`expimageeditor`, `expworkflow`, `ezjscore`, `ezoe`) | **1.223** Texte |
-| Hilfe: Seiten unter `doc/eng-us/` (ohne die erzeugten Beispielseiten) | **6.346** Seiten, 5.840.820 Wörter |
+| Hilfe: Seiten unter `doc/eng-us/` (ohne die erzeugten Beispielseiten) | **6.346** Seiten, 5.840.997 Wörter |
 | Hilfe: Tabellen der erzeugten Beispielseiten (`.examples/`) | **4.495** Einträge, 126.360 Wörter |
 | Übersetzungen der Administration, davon vollständig | **156**, 3 |
 | davon im täglichen Gebrauch (Administration, Erweiterungen und Hilfe des Alltags ≥ 97 %) | **2** |
@@ -211,7 +211,7 @@ Prozent der Texte (Administration, Erweiterungen) und der Wörter (Hilfe), abger
 
 | Stufe | Abschnitte | Seiten | Wörter | Teile |
 |---|---|---:|---:|---:|
-| Alltag: Redakteure, Benutzer, Anleitungen für Administratoren | `help`, `help/manual`, `help/non-technical-people`, `guides`, `help/book-learning`, `help/book-building-a-site` | 396 | 530.863 | 20 |
+| Alltag: Redakteure, Benutzer, Anleitungen für Administratoren | `help`, `help/manual`, `help/non-technical-people`, `guides`, `help/book-learning`, `help/book-building-a-site` | 396 | 531.040 | 20 |
 | Produkt- und Zielgruppen-Leitfäden | `install`, `features`, `competition`, `headless`, `help/adopters`, `help/advocates`, `help/business`, `help/businesses` und 30 weitere | 4.104 | 3.395.366 | 135 |
 | Entwicklerreferenz | `help/extension-development`, `help/template-language`, `help/template-operators`, `help/build-two-ways`, `help/php-developers`, `help/cms-developers`, `help/dxp-developers`, `help/software-engineers` und 12 weitere | 1.846 | 1.914.591 | 74 |
 | Tabellen der erzeugten Beispiele | `examples` | 4.495 Einträge | 126.360 | 5 |
@@ -228,7 +228,7 @@ Prozent der Texte (Administration, Erweiterungen) und der Wörter (Hilfe), abger
 | `H-help-manual-02` | daily | 44 | 18.763 | `help/manual/how-do-i-move-a-user-to-another-group.md` … `help/manual/why-does-search-not-find-an-item.md` |
 | `H-help-non-technical-people` | daily | 48 | 28.376 | `help/non-technical-people/a-website-without-hosting-costs.md` … `help/non-technical-people/words/the-site-and-the-administration.md` |
 | `H-guides-01` | daily | 15 | 43.086 | `guides/README.md` … `guides/content-languages.md` |
-| `H-guides-02` | daily | 15 | 31.155 | `guides/content-model-and-editing.md` … `guides/from-static-cache-to-static-publishing.md` |
+| `H-guides-02` | daily | 15 | 31.332 | `guides/content-model-and-editing.md` … `guides/from-static-cache-to-static-publishing.md` |
 | `H-guides-03` | daily | 15 | 24.180 | `guides/from-static-html-to-exponential-and-back.md` … `guides/litespeed/testing.md` |
 | `H-guides-04` | daily | 15 | 35.571 | `guides/mail-preferences-administrator.md` … `guides/migrations.md` |
 | `H-guides-05` | daily | 15 | 35.466 | `guides/missing-files.md` … `guides/rest-api-v1-and-v2.md` |
@@ -471,8 +471,8 @@ Prozent der Texte (Administration, Erweiterungen) und der Wörter (Hilfe), abger
 | `A08` | 1.840 | 13.075 | `kernel/content` … `kernel/contentfinder` |
 | `A09` | 1.953 | 10.385 | `design/admin/audit` … `design/admin/mailpreferences` |
 | `A10` | 1.953 | 13.339 | `design/standard/mailpreferences` … `kernel/user/security/mail` |
-| `A11` | 1.956 | 12.412 | `design/admin/graphql` … `kernel/encryption` |
-| `A12` | 104 | 533 | `design/admin/encryption` … `design/admin/encryption` |
+| `A11` | 1.957 | 12.428 | `design/admin/graphql` … `kernel/encryption` |
+| `A12` | 139 | 748 | `design/admin/encryption` … `design/admin/encryption` |
 
 </details>
 
@@ -542,38 +542,38 @@ Die Sprachen der mitgelieferten Locales, die die Administration auf Englisch zei
 | 1 | `ger-DE/E` | Deutsch | Mitgelieferte Erweiterungen | 135 von 1.223 Texten | 2 | `GUIDE.md` |
 | 2 | `ara-SA/A01` | Arabisch | Administration, Teil A01 | 20 von 1.989 Texten | 4 | `GUIDE.md`, RTL |
 | 3 | `ara-SA/A02` | Arabisch | Administration, Teil A02 | 20 von 1.928 Texten | 4 | `GUIDE.md`, RTL |
-| 4 | `ara-SA/A11` | Arabisch | Administration, Teil A11 | 20 von 1.956 Texten | 4 | `GUIDE.md`, RTL |
-| 5 | `ara-SA/A12` | Arabisch | Administration, Teil A12 | 104 von 104 Texten | 4 | `GUIDE.md`, RTL |
+| 4 | `ara-SA/A11` | Arabisch | Administration, Teil A11 | 20 von 1.957 Texten | 4 | `GUIDE.md`, RTL |
+| 5 | `ara-SA/A12` | Arabisch | Administration, Teil A12 | 139 von 139 Texten | 4 | `GUIDE.md`, RTL |
 | 6 | `ara-SA/E` | Arabisch | Mitgelieferte Erweiterungen | 661 von 1.223 Texten | 4 | `GUIDE.md`, RTL |
 | 7 | `tur-TR/A01` | Türkisch | Administration, Teil A01 | 20 von 1.989 Texten | 2 | `GUIDE.md` |
 | 8 | `tur-TR/A02` | Türkisch | Administration, Teil A02 | 20 von 1.928 Texten | 2 | `GUIDE.md` |
-| 9 | `tur-TR/A11` | Türkisch | Administration, Teil A11 | 20 von 1.956 Texten | 2 | `GUIDE.md` |
-| 10 | `tur-TR/A12` | Türkisch | Administration, Teil A12 | 104 von 104 Texten | 2 | `GUIDE.md` |
+| 9 | `tur-TR/A11` | Türkisch | Administration, Teil A11 | 20 von 1.957 Texten | 2 | `GUIDE.md` |
+| 10 | `tur-TR/A12` | Türkisch | Administration, Teil A12 | 139 von 139 Texten | 2 | `GUIDE.md` |
 | 11 | `tur-TR/E` | Türkisch | Mitgelieferte Erweiterungen | 661 von 1.223 Texten | 2 | `GUIDE.md` |
 | 12 | `ukr-UA/A01` | Ukrainisch | Administration, Teil A01 | 20 von 1.989 Texten | 3 | `GUIDE.md` |
 | 13 | `ukr-UA/A02` | Ukrainisch | Administration, Teil A02 | 20 von 1.928 Texten | 3 | `GUIDE.md` |
-| 14 | `ukr-UA/A11` | Ukrainisch | Administration, Teil A11 | 20 von 1.956 Texten | 3 | `GUIDE.md` |
-| 15 | `ukr-UA/A12` | Ukrainisch | Administration, Teil A12 | 104 von 104 Texten | 3 | `GUIDE.md` |
+| 14 | `ukr-UA/A11` | Ukrainisch | Administration, Teil A11 | 20 von 1.957 Texten | 3 | `GUIDE.md` |
+| 15 | `ukr-UA/A12` | Ukrainisch | Administration, Teil A12 | 139 von 139 Texten | 3 | `GUIDE.md` |
 | 16 | `ukr-UA/E` | Ukrainisch | Mitgelieferte Erweiterungen | 661 von 1.223 Texten | 3 | `GUIDE.md` |
 | 17 | `rus-RU/A01` | Russisch | Administration, Teil A01 | 20 von 1.989 Texten | 3 | `GUIDE.md` |
 | 18 | `rus-RU/A02` | Russisch | Administration, Teil A02 | 20 von 1.928 Texten | 3 | `GUIDE.md` |
-| 19 | `rus-RU/A11` | Russisch | Administration, Teil A11 | 20 von 1.956 Texten | 3 | `GUIDE.md` |
-| 20 | `rus-RU/A12` | Russisch | Administration, Teil A12 | 104 von 104 Texten | 3 | `GUIDE.md` |
+| 19 | `rus-RU/A11` | Russisch | Administration, Teil A11 | 20 von 1.957 Texten | 3 | `GUIDE.md` |
+| 20 | `rus-RU/A12` | Russisch | Administration, Teil A12 | 139 von 139 Texten | 3 | `GUIDE.md` |
 | 21 | `rus-RU/E` | Russisch | Mitgelieferte Erweiterungen | 661 von 1.223 Texten | 3 | `GUIDE.md` |
 | 22 | `fas-IR/A01` | Persisch | Administration, Teil A01 | 20 von 1.989 Texten | 4 | `GUIDE.md`, RTL |
 | 23 | `fas-IR/A02` | Persisch | Administration, Teil A02 | 20 von 1.928 Texten | 4 | `GUIDE.md`, RTL |
-| 24 | `fas-IR/A11` | Persisch | Administration, Teil A11 | 20 von 1.956 Texten | 4 | `GUIDE.md`, RTL |
-| 25 | `fas-IR/A12` | Persisch | Administration, Teil A12 | 104 von 104 Texten | 4 | `GUIDE.md`, RTL |
+| 24 | `fas-IR/A11` | Persisch | Administration, Teil A11 | 20 von 1.957 Texten | 4 | `GUIDE.md`, RTL |
+| 25 | `fas-IR/A12` | Persisch | Administration, Teil A12 | 139 von 139 Texten | 4 | `GUIDE.md`, RTL |
 | 26 | `fas-IR/E` | Persisch | Mitgelieferte Erweiterungen | 661 von 1.223 Texten | 4 | `GUIDE.md`, RTL |
 | 27 | `pus-AF/A01` | Paschtu | Administration, Teil A01 | 20 von 1.989 Texten | 5 | `GUIDE.md`, RTL |
 | 28 | `pus-AF/A02` | Paschtu | Administration, Teil A02 | 20 von 1.928 Texten | 5 | `GUIDE.md`, RTL |
-| 29 | `pus-AF/A11` | Paschtu | Administration, Teil A11 | 20 von 1.956 Texten | 5 | `GUIDE.md`, RTL |
-| 30 | `pus-AF/A12` | Paschtu | Administration, Teil A12 | 104 von 104 Texten | 5 | `GUIDE.md`, RTL |
+| 29 | `pus-AF/A11` | Paschtu | Administration, Teil A11 | 20 von 1.957 Texten | 5 | `GUIDE.md`, RTL |
+| 30 | `pus-AF/A12` | Paschtu | Administration, Teil A12 | 139 von 139 Texten | 5 | `GUIDE.md`, RTL |
 | 31 | `pus-AF/E` | Paschtu | Mitgelieferte Erweiterungen | 661 von 1.223 Texten | 5 | `GUIDE.md`, RTL |
 | 32 | `kur-TR/A01` | Kurdisch (Kurmandschi) | Administration, Teil A01 | 20 von 1.989 Texten | 3 | `GUIDE.md` |
 | 33 | `kur-TR/A02` | Kurdisch (Kurmandschi) | Administration, Teil A02 | 20 von 1.928 Texten | 3 | `GUIDE.md` |
-| 34 | `kur-TR/A11` | Kurdisch (Kurmandschi) | Administration, Teil A11 | 20 von 1.956 Texten | 3 | `GUIDE.md` |
-| 35 | `kur-TR/A12` | Kurdisch (Kurmandschi) | Administration, Teil A12 | 104 von 104 Texten | 3 | `GUIDE.md` |
+| 34 | `kur-TR/A11` | Kurdisch (Kurmandschi) | Administration, Teil A11 | 20 von 1.957 Texten | 3 | `GUIDE.md` |
+| 35 | `kur-TR/A12` | Kurdisch (Kurmandschi) | Administration, Teil A12 | 139 von 139 Texten | 3 | `GUIDE.md` |
 | 36 | `kur-TR/E` | Kurdisch (Kurmandschi) | Mitgelieferte Erweiterungen | 661 von 1.223 Texten | 3 | `GUIDE.md` |
 | 37 | `ger-DE/H-guides-03` | Deutsch | Hilfe `H-guides-03` | 15 Seiten, 5.320 Wörter | 2 | `GUIDE.md`, Wellen `S` und Administration |
 | 38 | `ger-DE/H-guides-10` | Deutsch | Hilfe `H-guides-10` | 15 Seiten, 1.680 Wörter | 2 | `GUIDE.md`, Wellen `S` und Administration |
@@ -603,7 +603,7 @@ Die Sprachen der mitgelieferten Locales, die die Administration auf Englisch zei
 Die ganze Warteschlange und die Seiten einer Welle: `./console exp:i18n waves --list`, `./console exp:i18n waves --wave=<Welle>`.
 
 Erzeugt mit `./console exp:i18n waves`; `./console exp:i18n waves --check` und der Test `expI18nTranslationWavesTest` schlagen fehl, sobald ein Prozentwert nicht mehr stimmt oder ein Umfang um mehr als 3 % abweicht.
-<!-- exp:i18n waves data {"status":{"afr-ZA":[99,46,0,0],"aka-GH":[99,46,0,0],"amh-ET":[99,46,0,0],"ara-SA":[99,46,0,0],"arc-IQ":[99,46,0,0],"asm-IN":[99,46,0,0],"ast-ES":[99,46,0,0],"aze-AZ":[99,46,0,0],"bam-ML":[99,46,0,0],"bel-BY":[99,46,0,0],"ben-BD":[99,46,0,0],"bho-IN":[99,46,0,0],"bod-CN":[99,46,0,0],"bos-BA":[99,46,0,0],"bre-FR":[99,46,0,0],"brx-IN":[99,46,0,0],"bul-BG":[99,46,0,0],"cat-ES":[99,46,0,0],"ceb-PH":[99,46,0,0],"che-RU":[99,46,0,0],"chi-CN":[99,46,0,0],"chi-TW":[99,46,0,0],"ckb-IQ":[99,46,0,0],"cro-HR":[99,46,0,0],"cym-GB":[99,46,0,0],"cze-CZ":[99,46,0,0],"dan-DK":[99,46,0,0],"div-MV":[99,46,0,0],"doi-IN":[99,46,0,0],"dsb-DE":[99,46,0,0],"dut-NL":[99,46,0,0],"dzo-BT":[99,46,0,0],"ell-GR":[99,46,0,0],"eng-AU":[100,100,100,100],"eng-US":[100,100,100,100],"epo-EO":[99,46,0,0],"esl-ES":[99,46,0,0],"esl-MX":[99,46,0,0],"est-EE":[99,46,0,0],"eus-ES":[99,46,0,0],"ewe-GH":[99,46,0,0],"fao-FO":[99,46,0,0],"fas-AF":[99,46,0,0],"fas-IR":[99,46,0,0],"fil-PH":[99,46,0,0],"fin-FI":[99,46,0,0],"fre-FR":[99,46,0,0],"fry-NL":[99,46,0,0],"ful-SN":[99,46,0,0],"ger-DE":[100,89,98,99],"gla-GB":[99,46,0,0],"gle-IE":[99,46,0,0],"glg-ES":[99,46,0,0],"grn-PY":[99,37,0,0],"guj-IN":[99,46,0,0],"hau-NG":[99,46,0,0],"haw-US":[99,46,0,0],"heb-IL":[99,46,0,0],"hin-IN":[99,46,0,0],"hsb-DE":[99,46,0,0],"hun-HU":[99,46,0,0],"huy-IL":[99,46,0,0],"hye-AM":[99,46,0,0],"ibo-NG":[99,46,0,0],"ind-ID":[99,46,0,0],"isl-IS":[99,46,0,0],"ita-IT":[99,46,0,0],"jav-ID":[99,46,0,0],"jpn-JP":[99,46,0,0],"kab-DZ":[99,46,0,0],"kal-GL":[99,46,0,0],"kan-IN":[99,46,0,0],"kas-IN":[99,46,0,0],"kat-GE":[99,46,0,0],"kaz-KZ":[99,46,0,0],"khm-KH":[99,46,0,0],"kik-KE":[99,46,0,0],"kin-RW":[99,46,0,0],"kir-KG":[99,46,0,0],"kok-IN":[99,46,0,0],"kor-KP":[99,46,0,0],"kor-KR":[99,46,0,0],"kur-TR":[99,46,0,0],"lao-LA":[99,46,0,0],"lat-VA":[99,46,0,0],"lav-LV":[99,46,0,0],"lin-CD":[99,46,0,0],"lit-LT":[99,46,0,0],"ltz-LU":[99,46,0,0],"lug-UG":[99,46,0,0],"mai-IN":[99,46,0,0],"mal-IN":[99,46,0,0],"mar-IN":[99,46,0,0],"mkd-MK":[99,46,0,0],"mlg-MG":[99,46,0,0],"mlt-MT":[99,46,0,0],"mni-IN":[99,46,0,0],"mon-MN":[99,46,0,0],"mri-NZ":[99,46,0,0],"msa-MY":[99,46,0,0],"mya-MM":[99,46,0,0],"nep-NP":[99,46,0,0],"nor-NO":[99,46,0,0],"nqo-GN":[99,46,0,0],"oci-FR":[99,46,0,0],"ori-IN":[99,46,0,0],"orm-ET":[99,46,0,0],"pan-IN":[99,46,0,0],"pcm-NG":[99,46,0,0],"pnb-PK":[99,46,0,0],"pol-PL":[99,46,0,0],"por-BR":[99,46,0,0],"por-PT":[99,46,0,0],"pus-AF":[99,46,0,0],"que-PE":[99,46,0,0],"roh-CH":[99,46,0,0],"ron-RO":[99,46,0,0],"run-BI":[99,46,0,0],"rus-RU":[99,46,0,0],"san-IN":[99,46,0,0],"sat-IN":[99,46,0,0],"ser-SR":[99,46,0,0],"sin-LK":[99,46,0,0],"slk-SK":[99,46,0,0],"slv-SI":[99,46,0,0],"sme-NO":[99,46,0,0],"sna-ZW":[99,46,0,0],"snd-PK":[99,46,0,0],"som-SO":[99,46,0,0],"sqi-AL":[99,46,0,0],"srp-RS":[99,46,0,0],"sun-ID":[99,46,0,0],"swa-KE":[99,46,0,0],"swe-SE":[99,46,0,0],"syr-IQ":[99,46,0,0],"tam-IN":[99,46,0,0],"tat-RU":[99,46,0,0],"tel-IN":[99,46,0,0],"tgk-TJ":[99,46,0,0],"tha-TH":[99,46,0,0],"tir-ET":[99,46,0,0],"tlh-QO":[99,46,0,0],"ton-TO":[99,46,0,0],"tuk-TM":[99,46,0,0],"tur-TR":[99,46,0,0],"uig-CN":[99,46,0,0],"ukr-UA":[99,46,0,0],"urd-PK":[99,46,0,0],"uzb-UZ":[99,46,0,0],"vie-VN":[99,46,0,0],"wol-SN":[99,46,0,0],"xho-ZA":[99,46,0,0],"yid-US":[99,46,0,0],"yor-NG":[99,46,0,0],"zgh-MA":[99,46,0,0],"zul-ZA":[99,46,0,0]},"sizes":{"messages":21573,"extensions":1223,"parts":234,"daily_pages":396,"daily_words":530863,"guides_pages":4104,"guides_words":3395366,"reference_pages":1846,"reference_words":1914591,"tables_pages":0,"tables_words":126360},"waves":37242,"untranslated":["hat-HT","skr-PK","tsn-ZA","dyu-CI","nya-MW","nso-ZA","sot-ZA","mos-BF","azb-IR","kau-NG","vmw-MZ","kon-CD","luy-KE","tso-ZA","umb-AO","luo-KE","sag-CF","bal-PK","kln-KE","lua-CD","suk-TZ","ale-US","arn-CL","aym-BO","chr-US","cre-CA","ems-US","esu-US","gwi-US","hai-US","iku-CA","ipk-US","lkt-US","moh-CA","nah-MX","nav-US","oji-CA","quc-GT","tli-US","tsi-US","yua-MX"]} -->
+<!-- exp:i18n waves data {"status":{"afr-ZA":[99,46,0,0],"aka-GH":[99,46,0,0],"amh-ET":[99,46,0,0],"ara-SA":[99,46,0,0],"arc-IQ":[99,46,0,0],"asm-IN":[99,46,0,0],"ast-ES":[99,46,0,0],"aze-AZ":[99,46,0,0],"bam-ML":[99,46,0,0],"bel-BY":[99,46,0,0],"ben-BD":[99,46,0,0],"bho-IN":[99,46,0,0],"bod-CN":[99,46,0,0],"bos-BA":[99,46,0,0],"bre-FR":[99,46,0,0],"brx-IN":[99,46,0,0],"bul-BG":[99,46,0,0],"cat-ES":[99,46,0,0],"ceb-PH":[99,46,0,0],"che-RU":[99,46,0,0],"chi-CN":[99,46,0,0],"chi-TW":[99,46,0,0],"ckb-IQ":[99,46,0,0],"cro-HR":[99,46,0,0],"cym-GB":[99,46,0,0],"cze-CZ":[99,46,0,0],"dan-DK":[99,46,0,0],"div-MV":[99,46,0,0],"doi-IN":[99,46,0,0],"dsb-DE":[99,46,0,0],"dut-NL":[99,46,0,0],"dzo-BT":[99,46,0,0],"ell-GR":[99,46,0,0],"eng-AU":[100,100,100,100],"eng-US":[100,100,100,100],"epo-EO":[99,46,0,0],"esl-ES":[99,46,0,0],"esl-MX":[99,46,0,0],"est-EE":[99,46,0,0],"eus-ES":[99,46,0,0],"ewe-GH":[99,46,0,0],"fao-FO":[99,46,0,0],"fas-AF":[99,46,0,0],"fas-IR":[99,46,0,0],"fil-PH":[99,46,0,0],"fin-FI":[99,46,0,0],"fre-FR":[99,46,0,0],"fry-NL":[99,46,0,0],"ful-SN":[99,46,0,0],"ger-DE":[100,89,98,99],"gla-GB":[99,46,0,0],"gle-IE":[99,46,0,0],"glg-ES":[99,46,0,0],"grn-PY":[99,37,0,0],"guj-IN":[99,46,0,0],"hau-NG":[99,46,0,0],"haw-US":[99,46,0,0],"heb-IL":[99,46,0,0],"hin-IN":[99,46,0,0],"hsb-DE":[99,46,0,0],"hun-HU":[99,46,0,0],"huy-IL":[99,46,0,0],"hye-AM":[99,46,0,0],"ibo-NG":[99,46,0,0],"ind-ID":[99,46,0,0],"isl-IS":[99,46,0,0],"ita-IT":[99,46,0,0],"jav-ID":[99,46,0,0],"jpn-JP":[99,46,0,0],"kab-DZ":[99,46,0,0],"kal-GL":[99,46,0,0],"kan-IN":[99,46,0,0],"kas-IN":[99,46,0,0],"kat-GE":[99,46,0,0],"kaz-KZ":[99,46,0,0],"khm-KH":[99,46,0,0],"kik-KE":[99,46,0,0],"kin-RW":[99,46,0,0],"kir-KG":[99,46,0,0],"kok-IN":[99,46,0,0],"kor-KP":[99,46,0,0],"kor-KR":[99,46,0,0],"kur-TR":[99,46,0,0],"lao-LA":[99,46,0,0],"lat-VA":[99,46,0,0],"lav-LV":[99,46,0,0],"lin-CD":[99,46,0,0],"lit-LT":[99,46,0,0],"ltz-LU":[99,46,0,0],"lug-UG":[99,46,0,0],"mai-IN":[99,46,0,0],"mal-IN":[99,46,0,0],"mar-IN":[99,46,0,0],"mkd-MK":[99,46,0,0],"mlg-MG":[99,46,0,0],"mlt-MT":[99,46,0,0],"mni-IN":[99,46,0,0],"mon-MN":[99,46,0,0],"mri-NZ":[99,46,0,0],"msa-MY":[99,46,0,0],"mya-MM":[99,46,0,0],"nep-NP":[99,46,0,0],"nor-NO":[99,46,0,0],"nqo-GN":[99,46,0,0],"oci-FR":[99,46,0,0],"ori-IN":[99,46,0,0],"orm-ET":[99,46,0,0],"pan-IN":[99,46,0,0],"pcm-NG":[99,46,0,0],"pnb-PK":[99,46,0,0],"pol-PL":[99,46,0,0],"por-BR":[99,46,0,0],"por-PT":[99,46,0,0],"pus-AF":[99,46,0,0],"que-PE":[99,46,0,0],"roh-CH":[99,46,0,0],"ron-RO":[99,46,0,0],"run-BI":[99,46,0,0],"rus-RU":[99,46,0,0],"san-IN":[99,46,0,0],"sat-IN":[99,46,0,0],"ser-SR":[99,46,0,0],"sin-LK":[99,46,0,0],"slk-SK":[99,46,0,0],"slv-SI":[99,46,0,0],"sme-NO":[99,46,0,0],"sna-ZW":[99,46,0,0],"snd-PK":[99,46,0,0],"som-SO":[99,46,0,0],"sqi-AL":[99,46,0,0],"srp-RS":[99,46,0,0],"sun-ID":[99,46,0,0],"swa-KE":[99,46,0,0],"swe-SE":[99,46,0,0],"syr-IQ":[99,46,0,0],"tam-IN":[99,46,0,0],"tat-RU":[99,46,0,0],"tel-IN":[99,46,0,0],"tgk-TJ":[99,46,0,0],"tha-TH":[99,46,0,0],"tir-ET":[99,46,0,0],"tlh-QO":[99,46,0,0],"ton-TO":[99,46,0,0],"tuk-TM":[99,46,0,0],"tur-TR":[99,46,0,0],"uig-CN":[99,46,0,0],"ukr-UA":[99,46,0,0],"urd-PK":[99,46,0,0],"uzb-UZ":[99,46,0,0],"vie-VN":[99,46,0,0],"wol-SN":[99,46,0,0],"xho-ZA":[99,46,0,0],"yid-US":[99,46,0,0],"yor-NG":[99,46,0,0],"zgh-MA":[99,46,0,0],"zul-ZA":[99,46,0,0]},"sizes":{"messages":21609,"extensions":1223,"parts":234,"daily_pages":396,"daily_words":531040,"guides_pages":4104,"guides_words":3395366,"reference_pages":1846,"reference_words":1914591,"tables_pages":0,"tables_words":126360},"waves":37242,"untranslated":["hat-HT","skr-PK","tsn-ZA","dyu-CI","nya-MW","nso-ZA","sot-ZA","mos-BF","azb-IR","kau-NG","vmw-MZ","kon-CD","luy-KE","tso-ZA","umb-AO","luo-KE","sag-CF","bal-PK","kln-KE","lua-CD","suk-TZ","ale-US","arn-CL","aym-BO","chr-US","cre-CA","ems-US","esu-US","gwi-US","hai-US","iku-CA","ipk-US","lkt-US","moh-CA","nah-MX","nav-US","oji-CA","quc-GT","tli-US","tsi-US","yua-MX"]} -->
 <!-- generated: exp:i18n waves (end) -->
 
 ## Was die Wellen sind
