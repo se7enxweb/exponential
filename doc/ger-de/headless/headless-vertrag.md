@@ -84,8 +84,25 @@ Clients werden aus dem Vertrag generiert, in der CI, nie von Hand geschrieben:
 - **Dart und Flutter**: [`exponentialcms_client`](https://pub.dev/packages/exponentialcms_client) auf pub.dev
   (`dart pub add exponentialcms_client`), aus demselben Kernvertrag generiert, mit einer kleinen Flutter-Lese-App als
   Beispiel: [exponentialcms-example-flutter](https://github.com/se7enxweb/exponentialcms-example-flutter).
-- Ein Repository pro Sprache folgt demselben Muster (`se7enxweb/exponentialcms-client-<sprache>`: PHP, Dart, Swift,
-  C++/Qt, Vala/GObject, Python), jedes von seiner CI aus dem Vertrag generiert und veröffentlicht, beginnend mit 0.0.1.
+- **PHP**: [`se7enxweb/exponentialcms-client-php`](https://packagist.org/packages/se7enxweb/exponentialcms-client-php) auf
+  Packagist (`composer require se7enxweb/exponentialcms-client-php`).
+- **Python**: [`exponentialcms-client`](https://pypi.org/project/exponentialcms-client/) auf PyPI
+  (`pip install exponentialcms-client`), auch aus PyQt- und PyGObject-Anwendungen nutzbar.
+- **Swift und Objective-C**: [exponentialcms-client-swift](https://github.com/se7enxweb/exponentialcms-client-swift), ein
+  Swift-Package-Manager-Paket für Linux und Apple-Plattformen, im
+  [Swift Package Index](https://swiftpackageindex.com/se7enxweb/exponentialcms-client-swift) gelistet; ab 0.0.2 mit
+  einer Objective-C-Brücke (das Produkt `ExponentialClientObjC`) und SwiftUI-Lese-Beispielen für macOS, iOS/iPadOS und
+  Mac Catalyst.
+- **C++/Qt** für KDE und andere Qt-Anwendungen: [exponentialcms-client-qt](https://github.com/se7enxweb/exponentialcms-client-qt).
+- **Vala/GObject** für GNOME-Anwendungen: [exponentialcms-client-vala](https://github.com/se7enxweb/exponentialcms-client-vala).
+- **Haiku**: [exponentialcms-client-haiku](https://github.com/se7enxweb/exponentialcms-client-haiku), natives C++ auf dem
+  Network Kit, mit einem HaikuPorts-Rezept; der Qt-Client lässt sich auch auf Haiku bauen.
+- **Amiga**: [exponentialcms-client-amiga](https://github.com/se7enxweb/exponentialcms-client-amiga), eine C89-Bibliothek
+  für AmigaOS 3.x (68020+) auf bsdsocket.library mit HTTPS über AmiSSL, mit einem Shell-Befehl und einem
+  Intuition-Reader; sie lässt sich auch für AmigaOS 4.x und MorphOS bauen (dort nur http), und jede Version enthält
+  LHA-Archive.
+
+Jeder Client wird von seiner eigenen CI aus dem Vertrag generiert und veröffentlicht; die erste Version ist jeweils 0.0.1.
 
 ## Kein Node.js auf dem Server
 
