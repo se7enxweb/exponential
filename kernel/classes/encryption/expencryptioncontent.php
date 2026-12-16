@@ -34,6 +34,57 @@ class expEncryptionContent
     /** @var array|null datatype string => true, of [ContentSettings] StringBackedDatatypes */
     protected static $stringBacked = null;
 
+    /** @var int depth of outgoing() calls: what is rendered leaves the site (a mail) */
+    protected static $outgoing = 0;
+
+    /**
+     * Renders something that leaves the site (the mail of a form submission) with encrypted values replaced by a
+     * notice and a link to read them after signing in ([MailSettings] MissingKeyFallback=notice, the default), the
+     * value itself (plain), or nothing (refuse): the request that collected a value does not hand it out in clear.
+     *
+     * @param callable $render
+     * @return mixed what $render returns
+     */
+    public static function outgoing( $render )
+    {
+        self::$outgoing++;
+        try
+        {
+            return $render();
+        }
+        finally
+        {
+            self::$outgoing--;
+        }
+    }
+
+    /**
+     * What an outgoing rendering shows for an encrypted collected value.
+     *
+     * @param int $collectionID
+     * @return string|null null: the value itself (MissingKeyFallback=plain)
+     */
+    public static function outgoingNotice( $collectionID )
+    {
+        $mode = (string)expEncryption::setting( 'MailSettings', 'MissingKeyFallback', 'notice' );
+        if ( $mode === 'plain' )
+            return null;
+        if ( $mode === 'refuse' )
+            return '';
+        $url = 'infocollector/view/' . (int)$collectionID;
+        try
+        {
+            eZURI::transformURI( $url, false, 'full' );
+        }
+        catch ( Throwable $e )
+        {
+        }
+        $text = 'This value is encrypted. Sign in to read it: %url';
+        if ( class_exists( 'ezpI18n' ) )
+            return ezpI18n::tr( 'kernel/encryption', $text, null, array( '%url' => $url ) );
+        return str_replace( '%url', $url, $text );
+    }
+
     /**
      * The context of the values of a class attribute.
      *
@@ -283,6 +334,77 @@ class expEncryptionContent
     public static function isBlindToken( $value )
     {
         return is_string( $value ) && preg_match( '/^b[0-9a-f]{8,64}$/', $value ) === 1;
+    }
+
+    /**
+     * The context of the collected values of a class attribute (form submissions).
+     *
+     * @param int $classAttributeID
+     * @return string
+     */
+    public static function collectionContext( $classAttributeID )
+    {
+        return 'ica:' . (int)$classAttributeID;
+    }
+
+    /**
+     * eZPersistentObject::storeObject() is about to write a collected value (eZInformationCollectionAttribute): the
+     * value of a class attribute with "Encrypt" on becomes an envelope of the context ica:<class attribute id>.
+     *
+     * @param eZInformationCollectionAttribute $attribute
+     */
+    public static function beforeStoreCollection( eZInformationCollectionAttribute $attribute )
+    {
+        $classAttributeID = (int)$attribute->rawAttribute( 'contentclass_attribute_id' );
+        if ( $classAttributeID <= 0 || !expEncryption::enabled() || !expEncryptionAttributeSettings::isEnabled( $classAttributeID ) )
+            return;
+        $raw = $attribute->rawAttribute( 'data_text' );
+        if ( !is_string( $raw ) || $raw === '' || expEncryptionEnvelope::looksLike( $raw ) )
+            return;
+        $classAttribute = eZContentClassAttribute::fetch( $classAttributeID );
+        $dataType = $classAttribute instanceof eZContentClassAttribute ? $classAttribute->dataType() : null;
+        if ( !$dataType instanceof eZDataType || !$dataType->isEncryptionSupported() )
+            return;
+        $attribute->setAttribute( 'data_text', expEncryption::instance()->encrypt( $raw, array( 'context' => self::collectionContext( $classAttributeID ) ) ) );
+    }
+
+    /**
+     * A collected value stored encrypted, for the current user: the value with encryption/decrypt on the form's object
+     * (or for the request that collected it), else ''.
+     *
+     * @param eZInformationCollectionAttribute $attribute
+     * @param string $stored
+     * @return string
+     */
+    public static function readCollectionField( eZInformationCollectionAttribute $attribute, $stored )
+    {
+        $encryption = expEncryption::instance();
+        $objectID = (int)$attribute->rawAttribute( 'contentobject_id' );
+        $context = self::collectionContext( $attribute->rawAttribute( 'contentclass_attribute_id' ) );
+        if ( self::$outgoing > 0 )
+        {
+            $notice = self::outgoingNotice( $attribute->rawAttribute( 'informationcollection_id' ) );
+            if ( $notice !== null )
+                return $notice;
+            return (string)expEncryptionAccess::asSystem( function () use ( $encryption, $stored, $context ) {
+                return $encryption->decrypt( $stored, array( 'context' => $context ) );
+            } );
+        }
+        if ( !$encryption->isOwn( $stored ) && !expEncryptionAccess::canDecryptObject( $objectID ) )
+        {
+            expEncryptionAudit::noteDecrypt( $context, $objectID, true );
+            return '';
+        }
+        $again = $encryption->cached( $stored ) !== null || $encryption->isOwn( $stored );
+        $value = $encryption->decrypt( $stored, array( 'context' => $context ) );
+        if ( $value === null )
+            return '';
+        if ( !$again && !expEncryptionAccess::isSystem() )
+        {
+            expEncryptionAudit::noteDecrypt( $context, $objectID );
+            expEncryptionCachePolicy::decryptedShown( expEncryptionAttributeSettings::forClassAttribute( (int)$attribute->rawAttribute( 'contentclass_attribute_id' ) )['cache'] );
+        }
+        return $value;
     }
 
     /** Forgets the settings read (tests). */

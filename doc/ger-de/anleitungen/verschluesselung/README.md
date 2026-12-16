@@ -52,6 +52,15 @@ X.509-Zertifikate (EC P-256 oder RSA-3072 mit AES-256-GCM, Signaturen).
 Die erste Verschlüsselung ohne Schlüssel erzeugt den **Site-Schlüssel** (sodium) und legt seinen geheimen Teil in den
 Geheimnisspeicher; `exp:encryption:status` zeigt dann einen Hinweis, den Schlüssel des Speichers zu sichern.
 
+## Formulareinsendungen
+
+Ein Attribut, das Informationen sammelt (ein Feld eines Kontaktformulars), verwendet dasselbe Kästchen
+**Verschlüsseln**: jeder eingesandte Wert wird verschlüsselt in den gesammelten Informationen gespeichert, mit eigenem
+Kontext, und unter Einstellungen > Gesammelte Informationen von Benutzern mit `encryption/decrypt` für das Formular
+gelesen. Die Mail, die ein Formular an seinen Empfänger schickt, enthält einen verschlüsselten Wert nie im Klartext:
+standardmäßig steht dort ein Hinweis mit einem Link, um die Einsendung nach der Anmeldung zu lesen
+(`encryption.ini [MailSettings] MissingKeyFallback=notice`; `plain` sendet die Werte, `refuse` lässt sie weg).
+
 ## Wer was sieht
 
 | Wer | Sieht |

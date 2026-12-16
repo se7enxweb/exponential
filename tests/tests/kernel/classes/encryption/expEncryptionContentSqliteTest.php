@@ -17,6 +17,8 @@
  *  EC-06 - The class edit's settings: version 1 moves to the defined version when the class attribute is stored; the
  *          change is audited; removing the attribute removes its settings
  *  EC-07 - A datatype that is not string-backed (ezinteger) never encrypts; is_encryptable of the datatypes
+ *  EC-08 - A form submission: the collected value of an encrypted class attribute is stored as an envelope of the
+ *          context ica:<id>; read back by policy; a mail rendered with outgoing() shows the notice, never the value
  *
  * @copyright Copyright (C) 1998 - 2026 Exponential Foundation and 7x; All rights reserved.
  * @license GNU General Public License v2.0 (or any later version)
@@ -66,7 +68,7 @@ class expEncryptionContentSqliteTest extends PHPUnit\Framework\TestCase
         $schema = expKernelTableSchema::read( expDataTableTestLoader::root() . '/share/db_schema.dba' );
         $messages = array();
         $tables = array( 'exp_secret', 'exp_encryption_key', 'exp_encryption_setting', 'exp_encryption_audit', 'ezcontentobject_attribute',
-                         'ezcontentclass_attribute',
+                         'ezcontentclass_attribute', 'ezinfocollection_attribute',
                          // the current user (anonymous) the audit and the key rows name
                          'ezuser', 'ezuser_setting', 'ezcontent_language', 'ezcontentobject', 'ezcontentobject_tree', 'ezuser_role', 'ezrole',
                          'ezpolicy', 'ezpolicy_limitation', 'ezpolicy_limitation_value', 'ezuser_accountkey' );
@@ -310,6 +312,29 @@ class expEncryptionContentSqliteTest extends PHPUnit\Framework\TestCase
         foreach ( array( 'ezstring', 'eztext', 'ezemail', 'ezisbn', 'ezxmltext' ) as $type )
             $this->assertTrue( eZDataType::create( $type )->isEncryptionSupported(), $type );
         $this->assertContains( 'is_encryptable', eZDataType::create( 'ezstring' )->attributes() );
+    }
+
+    /** EC-08 */
+    public function testFormSubmission()
+    {
+        $collected = new eZInformationCollectionAttribute( array( 'informationcollection_id' => 77, 'contentclass_attribute_id' => self::CLASS_ATTRIBUTE,
+                                                                  'contentobject_attribute_id' => 0, 'contentobject_id' => 1010, 'data_text' => 'Telefon 0151 2345',
+                                                                  'data_int' => 0, 'data_float' => 0 ) );
+        $collected->store();
+        $rows = $this->db->arrayQuery( 'SELECT data_text FROM ezinfocollection_attribute WHERE informationcollection_id = 77' );
+        $this->assertStringStartsWith( '$expenc$1$sodium$xchacha20poly1305$', $rows[0]['data_text'] );
+        $this->assertStringContainsString( '$ica:' . self::CLASS_ATTRIBUTE . '$', $rows[0]['data_text'] );
+        $this->assertStringNotContainsString( '2345', $rows[0]['data_text'] );
+        $mail = expEncryptionContent::outgoing( function () use ( $collected ) { return $collected->attribute( 'data_text' ); } );
+        $this->assertStringContainsString( 'infocollector/view/77', $mail );
+        $this->assertStringNotContainsString( '2345', $mail, 'the request that collected it does not mail it in clear' );
+        $this->newRequest();
+        $read = eZPersistentObject::fetchObject( eZInformationCollectionAttribute::definition(), null, array( 'informationcollection_id' => 77 ) );
+        $this->assertSame( 'Telefon 0151 2345', $read->attribute( 'data_text' ) );
+        $this->newRequest();
+        $this->allowed = false;
+        $read = eZPersistentObject::fetchObject( eZInformationCollectionAttribute::definition(), null, array( 'informationcollection_id' => 77 ) );
+        $this->assertSame( '', $read->attribute( 'data_text' ) );
     }
 }
 
