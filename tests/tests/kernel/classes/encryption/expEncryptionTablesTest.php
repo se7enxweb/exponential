@@ -117,7 +117,7 @@ class expEncryptionTablesTest extends PHPUnit\Framework\TestCase
         include self::root() . '/kernel/encryption/module.php';
         $this->assertSame( 'Encryption', $Module['name'] );
         $this->assertSame( array( 'decrypt', 'manage', 'userkeys', 'audit' ), array_keys( $FunctionList ) );
-        $this->assertSame( array( 'Class', 'Section', 'Subtree' ), array_keys( $FunctionList['decrypt'] ) );
+        $this->assertSame( array( 'Class', 'Section', 'Subtree', 'SiteAccess' ), array_keys( $FunctionList['decrypt'] ) );
         $this->assertSame( array( 'setup', 'userkeys', 'audit' ), array_keys( $ViewList ) );
         $this->assertSame( array( 'userkeys' ), $ViewList['userkeys']['functions'] );
         $this->assertSame( array( 'manage' ), $ViewList['setup']['functions'] );

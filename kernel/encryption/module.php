@@ -66,11 +66,21 @@ $Subtree = array(
     'values' => array()
     );
 
+// the shop siteaccesses whose encrypted orders a user with shop/administrate may read (expEncryptionShop)
+$SiteAccess = array(
+    'name' => 'SiteAccess',
+    'values' => array(),
+    'class' => 'eZSiteAccess',
+    'function' => 'siteAccessList',
+    'parameter' => array()
+    );
+
 $FunctionList = array();
 // See decrypted values: of the classes, sections and subtrees the limitations name
 $FunctionList['decrypt'] = array( 'Class' => $ClassID,
                                   'Section' => $SectionID,
-                                  'Subtree' => $Subtree );
+                                  'Subtree' => $Subtree,
+                                  'SiteAccess' => $SiteAccess );
 // Setup > Encryption: settings, keys, rotation, self-test
 $FunctionList['manage'] = array();
 // One's own public keys (OpenPGP, SSH, X.509) in the user profile
