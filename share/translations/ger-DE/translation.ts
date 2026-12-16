@@ -404,6 +404,14 @@
 <context>
     <name>design/admin/class/edit</name>
     <message>
+        <source>Removing fields changes the API contract.</source>
+        <translation>Das Entfernen von Feldern ändert den API-Vertrag.</translation>
+    </message>
+    <message>
+        <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
+        <translation>Wenn Sie OK drücken, verlassen diese Felder die Klasse. Clients der Content-API und von GraphQL behalten sie bis zum nächsten Release als veraltete Felder, die null liefern; danach sind sie entfernt:</translation>
+    </message>
+    <message>
         <source>The class definition could not be stored.</source>
         <translation>Die Klassendefinition konnte nicht gespeichert werden.</translation>
     </message>
@@ -47721,6 +47729,14 @@ Konto zu aktivieren.</translation>
 <context>
     <name>design/standard/class/edit</name>
     <message>
+        <source>Removing fields changes the API contract.</source>
+        <translation>Das Entfernen von Feldern ändert den API-Vertrag.</translation>
+    </message>
+    <message>
+        <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
+        <translation>Wenn Sie OK drücken, verlassen diese Felder die Klasse. Clients der Content-API und von GraphQL behalten sie bis zum nächsten Release als veraltete Felder, die null liefern; danach sind sie entfernt:</translation>
+    </message>
+    <message>
         <source>Input did not validate</source>
         <translation>Die Eingabe ist ungültig</translation>
     </message>
@@ -79576,6 +79592,22 @@ Sie müssen die Klasse des Knotens mit der Tauschfunktion ändern.</translation>
 </context>
 <context>
     <name>design/standard/apikey</name>
+    <message>
+        <source>Content classes</source>
+        <translation>Inhaltsklassen</translation>
+    </message>
+    <message>
+        <source>Sections</source>
+        <translation>Sektionen</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every class you may read. Chosen: only these, in every API and in the contract the key reads.</source>
+        <translation>Keine gewählt: Der Schlüssel erreicht jede Klasse, die Sie lesen dürfen. Gewählt: nur diese, in jeder API und im Vertrag, den der Schlüssel liest.</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every section you may read. Chosen: only content in these sections.</source>
+        <translation>Keine gewählt: Der Schlüssel erreicht jede Sektion, die Sie lesen dürfen. Gewählt: nur Inhalte in diesen Sektionen.</translation>
+    </message>
     <message>
         <source>API access</source>
         <translation>API-Zugang</translation>

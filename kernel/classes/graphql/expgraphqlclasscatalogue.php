@@ -8,7 +8,9 @@
  * An attribute: array( 'id', 'identifier', 'datatype', 'name', 'description', 'required', 'translatable', 'searchable',
  *              'options', 'deprecated', 'anonymous' ) (options: the choices of a selection, id => name; deprecated: the
  *              reason of graphql.ini DeprecatedFieldList[<class>/<attribute>], absent when the field is not deprecated;
- *              anonymous: false when an anonymous request reads the field as null, an e-mail address by default)
+ *              anonymous: false when an anonymous request reads the field as null, an e-mail address by default;
+ *              retired: true for a field removed from the class that stays deprecated until the next release,
+ *              expContentApiRetiredFields)
  *
  * The same catalogue makes the GraphQL schema and the OpenAPI document of the content API (one contract, two formats).
  * readableBy() narrows it to what a user may read (the classes of the user's content/read policies; for a public
@@ -81,6 +83,9 @@ class expGraphQLClassCatalogue
                                 'container' => (bool)$class->attribute( 'is_container' ),
                                 'attributes' => $attributes );
         }
+        // fields removed from a class stay, deprecated and null, until the installation's next release
+        if ( class_exists( 'expContentApiRetiredFields' ) )
+            $classes = expContentApiRetiredFields::mergeInto( $classes, expContentApiRetiredFields::current() );
         return self::filtered( $classes, self::settings() );
     }
 
@@ -96,7 +101,8 @@ class expGraphQLClassCatalogue
     {
         $handler = eZExpiryHandler::instance();
         $classTime = $handler->hasTimestamp( 'class-identifier-cache' ) ? (int)$handler->timestamp( 'class-identifier-cache' ) : 0;
-        $key = substr( sha1( json_encode( array( 4, expGraphQL::currentSiteAccess(), self::settings(), $classTime,
+        $retired = class_exists( 'expContentApiRetiredFields' ) ? expContentApiRetiredFields::current() : array();
+        $key = substr( sha1( json_encode( array( 5, expGraphQL::currentSiteAccess(), self::settings(), $classTime, $retired,
                                                  array_values( (array)eZContentLanguage::prioritizedLanguageCodes() ) ) ) ), 0, 20 );
         $dir = self::cacheDirectory();
         $file = $dir . '/catalogue-' . $key . '.php';

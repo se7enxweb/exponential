@@ -107,7 +107,7 @@ class expGraphQL
      */
     public static function isEnabled( $siteAccess = null )
     {
-        if ( self::setting( 'Enabled', 'disabled' ) !== 'enabled' )
+        if ( self::setting( 'Enabled', 'enabled' ) !== 'enabled' )
             return false;
         $list = self::listSetting( 'SiteAccessList' );
         if ( !$list )

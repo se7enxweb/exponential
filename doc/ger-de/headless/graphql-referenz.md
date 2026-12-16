@@ -73,7 +73,7 @@ Klassenbezeichner ein.
 |---|---|---|
 | `/api/graphql` | `POST`, `GET` | Abfragen und Mutationen (Mutationen: nur `POST`) |
 | `/api/graphql/subscribe` | `POST`, `GET` | Subscriptions als Server-Sent Events (graphql-sse); WebSocket über Velocity |
-| `/api/graphql/schema.graphql` | `GET` | die SDL des Siteaccess, mit `ETag` und `X-GraphQL-Schema` (ihrem Hash); lesbar, wie `rest.ini [ContentApiSettings] SchemaAccess` es sagt (standardmäßig wie die Introspection: angemeldete Anfragen) |
+| `/api/graphql/schema.graphql` | `GET` | die SDL des Siteaccess, mit `ETag` und `X-GraphQL-Schema` (ihrem Hash); lesbar, wie `rest.ini [ContentApiSettings] SchemaAccess` es sagt (standardmäßig wie die Introspection: jede Anfrage, jede sieht die Klassen, die sie lesen darf) |
 | `/api/graphql/playground` | `GET` | leitet zum Playground der Administration weiter (`/graphql/playground`) |
 | `/graphql/query` | `POST` | der Sitzungs-Endpunkt: die angemeldete Browsersitzung der Administration (Richtlinie `graphql/query`; Mutationen brauchen den Header `X-CSRF-Token`) |
 
@@ -873,8 +873,8 @@ SHA-256 ist oder nicht zum Text passt.
 
 ## Introspektion, der Schema-Hash und Codegenerierung
 
-- **Introspektion** (`__schema`, `__type`) wird durch `Introspection` erlaubt: `signed-in` (der Standard: ein
-  Schlüssel, ein Token, eine Sitzung), `enabled` (jeder) oder `disabled` (nur die Konsole). Abgelehnt:
+- **Introspektion** (`__schema`, `__type`) wird durch `Introspection` erlaubt: `enabled` (der Standard: jeder, jede Anfrage sieht die
+  Klassen, die sie lesen darf), `signed-in` (ein Schlüssel, ein Token, eine Sitzung) oder `disabled` (nur die Konsole). Abgelehnt:
   `INTROSPECTION_DISABLED`.
 - `contentClasses(identifiers:)` führt die Klassen des Schemas auf, mit `identifier`, `fieldName`, `datatype`,
   `graphqlType`, `mapped` (der Datentyp hat eine eigene Abbildung), `required`, `translatable`, `searchable` und

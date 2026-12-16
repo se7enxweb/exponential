@@ -386,7 +386,7 @@ npx exponential-codegen --openapi https://www.example.com/api/openapi.json --out
 ```
 
 Das `/api/openapi.json` der Website enthält ihre Klassen und die Operationen ihrer eingeschalteten Bereiche und ist
-standardmäßig für angemeldete Anfragen lesbar ([Die Content-REST-API und der Vertrag](rest-und-openapi.md#clients-generieren)).
+standardmäßig für jede Anfrage lesbar (jede sieht die Klassen, die sie lesen darf) ([Die Content-REST-API und der Vertrag](rest-und-openapi.md#clients-generieren)).
 
 ### Wie der Kernel zu @exponentialcms/api 1.0.3 passt
 

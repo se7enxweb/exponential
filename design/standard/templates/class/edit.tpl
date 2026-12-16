@@ -100,6 +100,14 @@
 </table>
 
 
+{if $contract_removals|count}
+<div class="message-warning">
+<h2>{"Removing fields changes the API contract."|i18n("design/standard/class/edit")}</h2>
+<p>{"When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:"|i18n("design/standard/class/edit")}</p>
+<ul>{foreach $contract_removals as $removed_identifier}<li>{$removed_identifier|wash}</li>{/foreach}</ul>
+</div>
+{/if}
+
 {section show=$validation.processed}
 
 {section show=or($validation.attributes,$validation.groups)}
