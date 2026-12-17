@@ -1064,6 +1064,41 @@ jobs:
           fi
           docker start ifx >/dev/null
 
+      # setup-php builds pdo_ibm and ibm_db2 against IBM's Data Server Driver for ODBC and CLI, which it downloads from
+      # public.dhe.ibm.com in one try and without a word when it fails: the next line is "Could not install pdo_ibm"
+      # (every run from 2026-12-17 00:10 UTC, when that host refused connections). The driver is put in
+      # /opt/ibm/clidriver here first, where setup-php finds it and downloads nothing: from IBM's download host with
+      # retries, else from IBM's own copy of the same archive on GitHub (ibmdb/db2drivers). No driver still fails the job.
+      - name: Install the IBM Db2 CLI driver
+        run: |
+          home=/opt/ibm
+          archive=linuxx64_odbc_cli.tar.gz
+          tmp="$RUNNER_TEMP/$archive"
+          got=
+          for url in "https://public.dhe.ibm.com/ibmdl/export/pub/software/data/db2/drivers/odbc_cli/$archive" \
+                     "https://github.com/ibmdb/db2drivers/raw/main/clidriver/$archive"; do
+            if curl -fsSL --retry 3 --retry-connrefused --retry-delay 15 --connect-timeout 20 --max-time 300 \
+                 -o "$tmp" "$url" && gzip -t "$tmp"; then
+              got=$url
+              break
+            fi
+            echo "::warning::the IBM Db2 CLI driver did not download from $url"
+          done
+          [ -n "$got" ] || { echo "::error::the IBM Db2 CLI driver could not be downloaded"; exit 1; }
+          echo "IBM Db2 CLI driver from $got"
+          sudo mkdir -p "$home"
+          sudo tar -xzf "$tmp" -C "$home"
+          rm -f "$tmp"
+          [ -f "$home/clidriver/include/sqlcli1.h" ] || { echo "::error::the IBM Db2 CLI driver has no include/sqlcli1.h"; exit 1; }
+          # what setup-php does after its own download, and skips when the driver is already in place
+          echo "$home/clidriver/lib" | sudo tee /etc/ld.so.conf.d/ibm_db2.conf >/dev/null
+          sudo ldconfig
+          if ! ldconfig -p | grep -q 'libxml2\.so\.2 '; then
+            libxml2=$(ldconfig -p | awk '$1 == "libxml2.so.16" {print $NF; exit}')
+            if [ -n "$libxml2" ]; then sudo ln -sfn "$libxml2" "$(dirname "$libxml2")/libxml2.so.2"; fi
+          fi
+          ls "$home/clidriver"
+
       - name: Setup PHP
         uses: shivammathur/setup-php@v2
         with:
