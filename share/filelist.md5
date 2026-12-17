@@ -31,7 +31,7 @@ b1661dde33431f1db0841cd01357015b  .github/workflows/serverless-deploy.yml
 761c87979ac8e92df40378abdecee23c  LICENSE
 70a6fb77793402ca3a6cb15cb42d56f2  LICENSE.md
 b7540fdcef018ec86a7185ccc734ac2f  Makefile
-72b75ad69e29d8d5f520946d642480aa  README.md
+46d7c5927b660b8e28c605d18208b235  README.md
 edc8679bb8f166efb213766609d84034  SECURITY.md
 8025001109447b28cbca68c761ad0c51  autoload.php
 616745da5b3cea7dca9ab9642c66d68f  autoload/ezp_kernel.php
