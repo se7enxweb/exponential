@@ -23,6 +23,9 @@ class expUpgradeLock
     /** @var expMigrationLock|null the lock this process holds through this class */
     protected static $lock;
 
+    /** @var string why the last acquire() failed, when the lock file could not be opened ('' : another run holds it) */
+    protected static $refusal = '';
+
     /** @var bool whether acquire() took the lock (false: this process held it already) */
     protected static $owned = false;
 
@@ -40,16 +43,31 @@ class expUpgradeLock
      */
     public static function acquire( $file = null )
     {
+        self::$refusal = '';
         if ( self::$lock )
             return true;
         $lock = expMigrationLock::installation( $file ?: self::file() );
         // held already by this process (a migration run that runs upgrade steps): used, and left to its holder
         $heldBefore = $lock->isHeld();
         if ( !$lock->acquire( array( 'purpose' => 'exp:upgrade', 'user' => self::user() ) ) )
+        {
+            self::$refusal = $lock->openProblem();
             return false;
+        }
         self::$lock = $lock;
         self::$owned = !$heldBefore;
         return true;
+    }
+
+    /**
+     * The error for a failed acquire(): "another upgrade is running" when another run holds the lock, else why the
+     * lock file could not be opened.
+     *
+     * @return string
+     */
+    public static function refusal()
+    {
+        return self::$refusal !== '' ? self::$refusal : 'another upgrade is running (lock ' . self::file() . ')';
     }
 
     /** Lets go of the lock (not one this process held before acquire() was called). */

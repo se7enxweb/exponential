@@ -11,6 +11,7 @@
  *  RF-04 the contract check: retiring is not breaking, and dropping the retired field at the next release is not either
  *  RF-05 the class edit warns only for classes of the contract, about the fields the draft lost
  *  RF-06 a retired field reads null, or the empty value of a type without null
+ *  RF-07 the warning counts the contract served in any siteaccess, not only in the siteaccess of the class edit
  *
  * @copyright Copyright (C) 1998 - 2026 Exponential Foundation and 7x; All rights reserved.
  * @license GNU General Public License v2.0 (or any later version)
@@ -130,5 +131,14 @@ class expContentApiRetiredFieldsTest extends PHPUnit\Framework\TestCase
                 \GraphQL\Type\Definition\Type::listOf( \GraphQL\Type\Definition\Type::nonNull( \GraphQL\Type\Definition\Type::string() ) ) ) ) );
             $this->assertFalse( expContentApiRetiredFields::emptyGraphQLValue( \GraphQL\Type\Definition\Type::nonNull( \GraphQL\Type\Definition\Type::boolean() ) ) );
         }
+    }
+
+    /** RF-07 */
+    public function testTheContractCountsWhenServedInAnySiteaccess()
+    {
+        $this->assertTrue( expContentApiRetiredFields::servedAnywhere( 'enabled', 'graphql' ), 'GraphQL on, limited to the public siteaccesses' );
+        $this->assertTrue( expContentApiRetiredFields::servedAnywhere( 'disabled', 'enabled' ), 'only the content API' );
+        $this->assertFalse( expContentApiRetiredFields::servedAnywhere( 'disabled', 'graphql' ), 'the content API follows GraphQL, which is off' );
+        $this->assertFalse( expContentApiRetiredFields::servedAnywhere( 'disabled', 'disabled' ) );
     }
 }

@@ -3665,7 +3665,7 @@ b2661906876c559f0a805cd1378d55b7  doc/changelogs/4.4/unstable/CHANGELOG-4.4.0bet
 3c780980b22c0994450e0b01f0ca9918  doc/changelogs/6.0/6.0.12.md
 20b7c5140c27148705a8bd11861002ef  doc/changelogs/6.0/6.0.13.md
 ba21ca58f6986ff6840de87589ad6858  doc/changelogs/6.0/6.0.14.md
-667d315f165db8ac4cafafc4bc2b3022  doc/changelogs/6.0/6.0.15.md
+a03af124e6d359a8fe05fc1602388165  doc/changelogs/6.0/6.0.15.md
 62a27cc345f6ef69f2f8bc85123ba051  doc/changelogs/6.0/6.0.2.md
 e170c3ef800c56fbe5d1af34b1041349  doc/changelogs/6.0/6.0.3.md
 377335ec93c70a1ae3abf53e956c2bee  doc/changelogs/6.0/6.0.4.md
@@ -3675,7 +3675,6 @@ a4048f8ac59e8dfa64b8412d8b751c1f  doc/changelogs/6.0/6.0.6.md
 47413b72481c822a7a6b621d984e9a62  doc/changelogs/6.0/6.0.8.md
 610b48c7a8a5bad574fbee57d4ec8ea0  doc/changelogs/6.0/6.0.9.md
 406db7d7822370489aedaea8e3e829d0  doc/changelogs/6.0/unreleased/README.md
-5f6b9bf8d0ace06d8fed350974377a89  doc/changelogs/6.0/unreleased/app-g1-contract.md
 16e70da72703957885d94fd2f97a0a25  doc/changelogs/README.md
 0c1895951409ad84bf2e63a6b5e9822c  doc/changelogs/extensions/AdminAid.md
 783edefb5d438cf48e79587a0e5de7d0  doc/changelogs/extensions/README.md
@@ -7383,7 +7382,7 @@ a235207d4187ef3e8b41219d5b0dbb6c  doc/eng-us/features/6.0/view-count-across-node
 9a239d46246c4ca0e1d8f6ddd3bf6a24  doc/eng-us/features/6.0/website-sidebar.md
 d402589ef88c8816aa7ed29ee68112a1  doc/eng-us/glossary.md
 f753db68ddb71a186a195a96bd705b9d  doc/eng-us/goals.md
-512953ca5520b007be73867a12b8f675  doc/eng-us/guides/README.md
+ad4e061dcfd5235a3595ae6666cd098b  doc/eng-us/guides/README.md
 c3cd4759e8cbd9569458f6ad5c01021a  doc/eng-us/guides/a-static-blog-with-exponential.md
 cb328df2d889368b2297e4864f4c9c19  doc/eng-us/guides/a-static-documentation-site.md
 f3821be18d7d1deb97ea9ddfec7b7065  doc/eng-us/guides/api-keys.md
@@ -7410,6 +7409,7 @@ ab00d66607f66a79d69efd28d9fba855  doc/eng-us/guides/drafts-and-pending.md
 a518e62944d14435eac07c9fde4b2306  doc/eng-us/guides/extensions-page.md
 dc7df4a8b8bf80b65720ba927742619e  doc/eng-us/guides/extensions.md
 cdac22058aa72ebee655751b3f933e83  doc/eng-us/guides/finding-an-error-by-its-reference.md
+03fc4b74770296ec1f9cc672c01f1d62  doc/eng-us/guides/fork-exponential.md
 894669d16b286513e23b77f1636e365b  doc/eng-us/guides/from-static-cache-to-static-publishing.md
 c690e4c835b4e22552064ed34d2157ac  doc/eng-us/guides/from-static-html-to-exponential-and-back.md
 996ecbfce279c75c2c2fdfdd94d6a171  doc/eng-us/guides/getting-started.md
@@ -7570,7 +7570,7 @@ d333d13ae8621b5210de2e1ea86c1aaa  doc/eng-us/headless/content-classes.md
 587aebd0268826d83529f35bb19f36e0  doc/eng-us/headless/events-feed.md
 98d9551b6b5ec816199bb188a1a09174  doc/eng-us/headless/feature-sets.md
 57d05326715db8f1fc3859cdb0a2bde2  doc/eng-us/headless/feeds.md
-27aa5b80a4eefb08c1076d650e62be31  doc/eng-us/headless/headless-contract.md
+91cc26c5a4d41b973ae3efc616f36042  doc/eng-us/headless/headless-contract.md
 7547292d23359433013bdd264cd1e885  doc/eng-us/headless/health-and-status.md
 b9c93cccd92d128397e271f2bbcf76bd  doc/eng-us/headless/i18n.md
 3e3784b053ec4395b1d9a6ad929e115d  doc/eng-us/headless/links.md
@@ -13989,7 +13989,7 @@ fa9c3a0063330326492d2e26107df05b  doc/eng-us/standards/security.md
 965ab8e3c5a29dc3c29e89f7f5a9c31c  doc/eng-us/standards/source-control-and-releases.md
 3c450149b7d5540ce380bf9bd94ea6d2  doc/eng-us/standards/testing-and-ci.md
 da415c78bc129f763956051975d39df0  doc/eng-us/standards/web-platform.md
-5843b148d874c0dd22f29e2090723f14  doc/eng-us/translation-waves.md
+052f1bd662777f50c70f925ed333222c  doc/eng-us/translation-waves.md
 1bfe80927d309dbfdef43522262579d6  doc/ger-de/.dirnames.json
 3c976b142fa219cb538ea2bf1760ba53  doc/ger-de/.examples/descriptions/01-command-accesscheck.json
 0e81113b726d51b19af7e2cfe986c37e  doc/ger-de/.examples/descriptions/02-command-explogs-file.json
@@ -14061,7 +14061,7 @@ c5116995edb98ed58f67c2614bdb25a3  doc/ger-de/.examples/descriptions/48-notificat
 91228801a735cee76a501524af253f71  doc/ger-de/.examples/descriptions/datatypes.json
 d3954e5ea37de996d35592e5aed03999  doc/ger-de/.examples/descriptions/workflow-events.json
 84ecf8b47bf44a9a3d53d86b719e8e1b  doc/ger-de/.examples/strings.json
-0d65211ec2a4d0c7d9304678de92b7f1  doc/ger-de/.paths.json
+53d3c1b6a4da45579e0c5951a9d79d60  doc/ger-de/.paths.json
 b1da09a83d9f617f5d2af8b8a5db2ac1  doc/ger-de/COMMUNITY.md
 04ae4aab99cdae2a54397c67f4f735fb  doc/ger-de/CONFIGURING.md
 17d052424e80cdbd2a4be372b6cff7c2  doc/ger-de/DISTRIBUTIONS.md
@@ -14074,7 +14074,7 @@ e6bacd0a2c54ce45353b06f97a6367aa  doc/ger-de/INSTALL.md
 ddbb3c2493e9b29f1d3369b5cc346376  doc/ger-de/SUPPORT.md
 35f2e2b3176ed05cb4e6cd1a8e7adf0f  doc/ger-de/UNINSTALL.md
 f368ac89a4250a82b12418d58921dabe  doc/ger-de/UPDATE.md
-fc204d412dcacfff9424d3587ff6351a  doc/ger-de/anleitungen/README.md
+356394f1688ab9cad664758be0b00e29  doc/ger-de/anleitungen/README.md
 8c2b74f8286b5fc50efee14805b92d93  doc/ger-de/anleitungen/aktualisieren-mit-der-konsole.md
 f9600cb4c950134882245ba1380c1093  doc/ger-de/anleitungen/aktualisieren-mit-xne.md
 001c98f331e4718ed8451d4a9a715414  doc/ger-de/anleitungen/aktualisieren.md
@@ -14141,6 +14141,7 @@ da2fd34417b7d95107e2b27cb760034b  doc/ger-de/anleitungen/erste-schritte.md
 b46a9b6d49368114bc4afd10d03a0d0a  doc/ger-de/anleitungen/extensions.md
 3780cc5c14a7bd4ee4f1f46f373163ca  doc/ger-de/anleitungen/fehlende-dateien.md
 df3154102d4ccbaaf89b86f7fc6d13a7  doc/ger-de/anleitungen/fehler-anhand-der-referenz-finden.md
+552df6f3f7793089b842fee2f6d0fc0d  doc/ger-de/anleitungen/forken-mit-fork-exponential.md
 01c462f0c79a43b1f70a945e62a60dd8  doc/ger-de/anleitungen/gesammelte-informationen.md
 8cbb1f7ebb059884890299f06405994b  doc/ger-de/anleitungen/graphql-rezepte.md
 f237d7f079e85e2a79062ff79b40ca29  doc/ger-de/anleitungen/graphql-schritt-fuer-schritt.md
@@ -18165,7 +18166,7 @@ ea4074bdb3a490c3083c4fa6a67c28a6  doc/ger-de/headless/dienste-bruecke.md
 750fe1f4647878b394758b12e70bd204  doc/ger-de/headless/ereignis-feed.md
 a6999a917602510d16c9156bcaf6ab0e  doc/ger-de/headless/feeds.md
 98f1f5b4c0714ca1b8d1da813e9f19b2  doc/ger-de/headless/funktionsbereiche.md
-d3bea120a47122f6e85fa9616826c0c1  doc/ger-de/headless/headless-vertrag.md
+6946e9a1f4e64818e63a35b5fac998e5  doc/ger-de/headless/headless-vertrag.md
 c8fee310eeabb7d9642e8e66163a0667  doc/ger-de/headless/inhaltsklassen.md
 f09277a6026e3652ef09147d999ba1f3  doc/ger-de/headless/kollaboration.md
 550f36db3f1492eae3873819a2f8206b  doc/ger-de/headless/lesezeichen.md
@@ -24191,7 +24192,7 @@ c14434c498b33fd33143ddec39a92283  doc/ger-de/standards/sicherheit.md
 99d5dbfb2ca3f9100b186de9633679dd  doc/ger-de/standards/tests-und-ci.md
 f1b4a7cf645fcdcd0e1f0c602ecdd3b5  doc/ger-de/standards/versionsverwaltung-und-releases.md
 9e515575ffc50620e08b29cbb7a63894  doc/ger-de/standards/webplattform.md
-24fa50ecb30c7b8bbc9080cef99adb2e  doc/ger-de/uebersetzungswellen.md
+31f94b96d0e2c5fb0cde8de6c4f88224  doc/ger-de/uebersetzungswellen.md
 76f008d3210ea04134eb2cdd97114e19  doc/ger-de/wettbewerb/README.md
 8d3cd5e943f1c380226f1da2ccc1808f  doc/ger-de/wettbewerb/andere-sprachen.md
 2305f3b9ca92652ba7583ceae2a4ec7d  doc/ger-de/wettbewerb/php-cms-und-frameworks.md
@@ -25982,7 +25983,7 @@ dca63696f6279b3c4056f72e6ef5ec24  kernel/classes/cloudnosql/expdynamodbreader.ph
 921123380760cdabf435b849eea631a4  kernel/classes/clusterfilehandlers/ezfsfilehandler.php
 0deba96dbc910731e6709e1f00b3336d  kernel/classes/collaborationhandlers/ezapprove/ezapprovecollaborationhandler.php
 85f35bd1c80c995f0e9f7f615a3199c5  kernel/classes/confirmorderhandlers/ezdefaultconfirmorderhandler.php
-97ee22611d16acf639a4ff6681d5a106  kernel/classes/contentapi/expcontentapiretiredfields.php
+83d722d3968a33c1861dc46cfb5cc634  kernel/classes/contentapi/expcontentapiretiredfields.php
 5b069f24e66ee2b7e62d4477ea4a209c  kernel/classes/contentcheck/expcontentcheck.php
 76abd3900a3df3edd06339a91903a620  kernel/classes/contentcheck/expcontentcheckbrokenrelations.php
 44cd81b858b1c67c1a4dfd157397ee47  kernel/classes/contentcheck/expcontentcheckfilefix.php
@@ -26623,7 +26624,7 @@ d376bf6e157d6fcfed490d72b31fca67  kernel/classes/migration/expmigrationidmap.php
 07d890c3bb3e5e64a73a2e35f6bdca5f  kernel/classes/migration/expmigrationinstall.php
 fadb3303d93c4d49bb888022e02fb1a9  kernel/classes/migration/expmigrationjob.php
 bf88d239f3138a32d955e6184350d77f  kernel/classes/migration/expmigrationlocator.php
-fb76583d4b0170eadb91f9800532810c  kernel/classes/migration/expmigrationlock.php
+628c3a4a982fafc8ef12a4bf0755458c  kernel/classes/migration/expmigrationlock.php
 7a64f64aacc6929994af9e5efed484ff  kernel/classes/migration/expmigrationpartlyrevertiblesteptype.php
 45ecc334c7049775835841fa12f4ce43  kernel/classes/migration/expmigrationphp.php
 2e3c49942ae9971b8e294b8510ba989c  kernel/classes/migration/expmigrationprocess.php
@@ -26888,7 +26889,7 @@ f15de844a6f48039d87fced91d51c2c3  kernel/classes/transfer/expkerneltransferrunsc
 7e13a9af23255faac1bcfc8a3d140aa8  kernel/classes/uiswitch/expuiswitchlanguageprovider.php
 f45e34d12ad6a7e1568acf45fa911975  kernel/classes/uiswitch/expuiswitchprovider.php
 4825d31b955a10f61cc0471d83819048  kernel/classes/uiswitch/expuiswitchproviderinterface.php
-39236f8f1e4b7dcbea2b1f747ab3e9b8  kernel/classes/upgrade/expupgrade.php
+3a8b0029c750a91691f7042552baa226  kernel/classes/upgrade/expupgrade.php
 83a0f152dfdaddb1167fcf37a154e73d  kernel/classes/upgrade/expupgradebackup.php
 db01749d43797cb195a44fad8511aea4  kernel/classes/upgrade/expupgradebasestep.php
 94bb0a92580e87e39256145b525166bd  kernel/classes/upgrade/expupgradecaption.php
@@ -26897,10 +26898,10 @@ db01749d43797cb195a44fad8511aea4  kernel/classes/upgrade/expupgradebasestep.php
 f32e5c9ced19378ae45cab2e980662a4  kernel/classes/upgrade/expupgradecontext.php
 7345d98b55be90282eb99450410536c1  kernel/classes/upgrade/expupgradefinishstep.php
 cb3fdd4dcec474185b4ad94053ddb888  kernel/classes/upgrade/expupgradegit.php
-50322945130ef8b052b873e5c5575cb9  kernel/classes/upgrade/expupgradelock.php
+9ba073d342ce0b892d520693afc06100  kernel/classes/upgrade/expupgradelock.php
 b0743e50c5d9b1b70d049149899776d2  kernel/classes/upgrade/expupgraderecord.php
 aff112a9b1e696886ba563bbfe7a2b91  kernel/classes/upgrade/expupgraderegistry.php
-ad43f52a1abdd49b637adfa5c693c942  kernel/classes/upgrade/expupgraderollback.php
+ac8eadddddc3310ea013161878c6040f  kernel/classes/upgrade/expupgraderollback.php
 75631a8287189a63e30a02b161743f50  kernel/classes/upgrade/expupgradeschemastep.php
 c82aa283628d800244510cc82cc771e0  kernel/classes/upgrade/expupgradescriptstep.php
 a20ef0c5bfdccb72081e9d37df57c19c  kernel/classes/upgrade/expupgradestep.php
@@ -30751,7 +30752,7 @@ ef93349942fa412c310453923ca38de7  tests/tests/extension/cjw_newsletter/cjwNewsle
 7d4de8525a470babc76ac6df2f3b2821  tests/tests/extension/cjw_newsletter/cjwNewsletterMailTest.php
 a484ed3c1deae45f0ac2d90f07b7a625  tests/tests/extension/cjw_newsletter/cjwNewsletterMailboxTest.php
 4497a1da210e7cc3fc44de42036374be  tests/tests/extension/cjw_newsletter/cjwNewsletterMiscTest.php
-7c5e5361e6a06c494247b28db28e8347  tests/tests/extension/cjw_newsletter/cjwNewsletterPersistentClassesTest.php
+9deca9af98370497d3302a4270a17b75  tests/tests/extension/cjw_newsletter/cjwNewsletterPersistentClassesTest.php
 9d7735086364782c25e5af6907c12c45  tests/tests/extension/cjw_newsletter/cjwNewsletterPlaceholdersTest.php
 d2e30ff9d571fff943adc446ea7b2190  tests/tests/extension/cjw_newsletter/cjwNewsletterRenderingTest.php
 5a42d8de825b49ca7d53f8b665b6dd9b  tests/tests/extension/cjw_newsletter/cjwNewsletterRunnerTest.php
@@ -31064,7 +31065,7 @@ d3b9ec71b788d13e6b73176ace6eb914  tests/tests/kernel/classes/commands/expVelocit
 870ed0d750dc6981ecd2e28f5aa5a0ba  tests/tests/kernel/classes/contentapi/expContentApiCoreOperationsTest.php
 6108b6a534903824d034cc02ae20fb76  tests/tests/kernel/classes/contentapi/expContentApiGeneratorFriendlyTest.php
 2ed3ac00e1ef501e790f91a52769f9af  tests/tests/kernel/classes/contentapi/expContentApiResolveParameterTest.php
-6df69a890cdf8bcfeb7e16cef58898dd  tests/tests/kernel/classes/contentapi/expContentApiRetiredFieldsTest.php
+d34d23d1bbca369ea05ba75a5c235684  tests/tests/kernel/classes/contentapi/expContentApiRetiredFieldsTest.php
 b89017f9483aeb94e20a709a4abf5591  tests/tests/kernel/classes/contentapi/expContentApiTagsFieldTest.php
 dc0bd5f65013ca13b25c4da76eab8aec  tests/tests/kernel/classes/contentjob/ContentJobEngineTest.php
 6f68168a795727e8667c41c7265c0a9b  tests/tests/kernel/classes/contentjob/expContentJobWorkerBatchSizeTest.php
@@ -31597,6 +31598,7 @@ f0815a4600bad0dcbb0404f19d72a9c7  tests/tests/kernel/classes/migration/expMigrat
 b89d3f18d220f70b82addd744eecd384  tests/tests/kernel/classes/migration/expMigrationLayoutHttpMailCommandStepsTest.php
 f90c2a041b31933565d9f194225048a3  tests/tests/kernel/classes/migration/expMigrationLegacyRecordFixture.php
 4547f81928e2fbb874a5953d54911501  tests/tests/kernel/classes/migration/expMigrationLocatorTest.php
+3f3cf4624fb3ca0289d8ea789a4fb08e  tests/tests/kernel/classes/migration/expMigrationLockOpenProblemTest.php
 6f1a2d91712f60039cbf43469f06de03  tests/tests/kernel/classes/migration/expMigrationLongRunTest.php
 db7fb3d273fb673de983c40380c44c3d  tests/tests/kernel/classes/migration/expMigrationPerformanceDatabaseTest.php
 440a2a962fba9ba003b63463a4a20f8c  tests/tests/kernel/classes/migration/expMigrationPerformanceEngineChecks.php
@@ -32847,7 +32849,7 @@ f590a05362aed567d89bc31e15bdd8c8  tests/toolkit/ezptestdatabasehelper.php
 d571e7734c85fc6e93103b0477e1ebc7  tests/toolkit/ezptestregressionsuite.php
 69a1e3e9cf0549bee590f3b2026b2fbf  tests/toolkit/ezptestrunner.php
 15e3483462faedaa46bb6fbaff98b81a  tests/toolkit/ezptestsuite.php
-d7f01e176ffc361dce6a6373e0fbf542  tests/toolkit/ezpthrowawaydatabase.php
+39cea0fd5b8ba164d5ca3ea34e98a484  tests/toolkit/ezpthrowawaydatabase.php
 fccf8b2cb8b58e57ad99254e2f4f346f  tests/xdebug.ini
 f92d890ddfcc48de1aa5de017166aac2  update/common/scripts/4.0/updatebinaryfile.php
 c5864cb68549315172bbf46baed55efc  update/common/scripts/4.0/updatetipafriendpolicy.php

@@ -86,7 +86,7 @@ class expUpgradeRollback
             }
             if ( $apply && !expUpgradeLock::acquire( isset( $options['lock-file'] ) ? $options['lock-file'] : null ) )
             {
-                $report['errors'][] = 'another upgrade is running';
+                $report['errors'][] = expUpgradeLock::refusal();
                 $report['exit'] = expUpgrade::EXIT_FAILED;
                 return $report;
             }

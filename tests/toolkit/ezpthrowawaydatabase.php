@@ -452,6 +452,9 @@ class ezpThrowawayDatabase
         unset( $GLOBALS['eZUserGlobalInstance_'] );
         // the cronjob mode of the content languages (every language visible) belongs to the class that switched it on
         unset( $GLOBALS['eZContentLanguageCronjobMode'] );
+        // the participants of a collaboration item are kept by item id, and the next database hands the same ids to
+        // other items
+        unset( $GLOBALS['eZCollaborationItemParticipantLinkListCache'], $GLOBALS['eZCollaborationItemParticipantLinkCache'] );
     }
 
     /**
