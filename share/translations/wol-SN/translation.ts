@@ -55222,6 +55222,14 @@ sa kont.</translation>
         <source>The application %application_name% has requested access to this website on your behalf.</source>
         <translation>Prograam bi %application_name% sàkku na dugg ci sit bii ci sa tur.</translation>
     </message>
+    <message>
+        <source>After you authorize it, you are sent back to %target.</source>
+        <translation>Su nga ko nanguwee, dinañu la delloo ci %target.</translation>
+    </message>
+    <message>
+        <source>an app on this device</source>
+        <translation>benn app ci jumtukaay bii</translation>
+    </message>
 </context>
 <context>
     <name>extension/oauth/authorize</name>
@@ -62188,6 +62196,42 @@ War nga soppi klaasu noo bi ak fonksiyoŋu wuutu bi.</translation>
     <message>
         <source>The endpoint URI must be an absolute address, such as https://app.example.com/callback.</source>
         <translation>URI bu bunt bi war na doon adrees bu mat, ni https://app.example.com/callback.</translation>
+    </message>
+    <message>
+        <source>Client type</source>
+        <translation>Xeetu kiliyaan</translation>
+    </message>
+    <message>
+        <source>Confidential: a server application that keeps a client secret</source>
+        <translation>Kumpa: app serwëër bu denc pexe kiliyaan</translation>
+    </message>
+    <message>
+        <source>Public: a mobile, desktop or browser application without a secret</source>
+        <translation>Siiwu: app telefon, ordinatëer walla wër-wërukaay bu amul pexe</translation>
+    </message>
+    <message>
+        <source>A public client has no secret and must sign users in with PKCE (S256). Choose it for apps installed on devices and for single-page web applications. The type cannot be changed later.</source>
+        <translation>Kiliyaan bu siiwu amul pexe te war na dugal jëfandikukat yi ak PKCE (S256). Tànn ko ngir app yi ñu samp ci jumtukaay yi ak app web yu am benn xët. Xeet bi mënul soppeeku ginaaw.</translation>
+    </message>
+    <message>
+        <source>Leave empty for a random identifier. A public application that is the same everywhere, such as the Exponential App, uses a fixed one (exponential-app): 3 to 64 letters, digits, dots, hyphens or underscores.</source>
+        <translation>Bàyyi ko neen ngir màndarga xammeeu bu ñu tànn ci kaw. App bu siiwu bu yem fépp, ni Exponential App, dafay jëfandikoo màndarga bu dul soppeeku (exponential-app): araf, nimero, tomb, rëdd walla rëdd ci suuf 3 ba 64.</translation>
+    </message>
+    <message>
+        <source>Redirect URIs</source>
+        <translation>URI yu delloo</translation>
+    </message>
+    <message>
+        <source>One address per line. Authorization codes and tokens are only ever sent to one of these addresses, compared exactly; an http address on 127.0.0.1 or [::1] matches with any port (desktop applications). A public client may use https, a loopback address or a scheme in reverse domain order, such as com.example.app:/oauth/callback.</source>
+        <translation>Benn adrees ci benn rëdd. Kood yu sañ-sañ ak token yi dañu leen di yónne rekk ci benn ci adrees yii, ñu mengale leen bu wóor; adrees http ci 127.0.0.1 walla [::1] dafa dëppoo ak bépp port (app ordinatëer). Kiliyaan bu siiwu mën na jëfandikoo https, adrees loopback walla tëralin ci toftal domen bu ñu dellooñu, ni com.example.app:/oauth/callback.</translation>
+    </message>
+    <message>
+        <source>None: a public client (PKCE with S256)</source>
+        <translation>Dara: kiliyaan bu siiwu (PKCE ak S256)</translation>
+    </message>
+    <message>
+        <source>Name the application, choose its type and give the addresses it receives users back at after they authorized it. Its client identifier and, for a confidential client, its secret are made when you store it, and shown on its page.</source>
+        <translation>Tudd app bi, tànn xeetam te joxe adrees yi muy delloo jëfandikukat yi ginaaw bi ñu ko sañale. Màndarga xammeeu kiliyaanam ak, ngir kiliyaan bu kumpa, pexeem dañu leen di sàkk bu nga ko dencee, te ñu wone leen ci xëtam.</translation>
     </message>
 </context>
 <context>

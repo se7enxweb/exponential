@@ -55222,6 +55222,14 @@ be nàna wò akɔnta nawɔ dɔ.</translation>
         <source>The application %application_name% has requested access to this website on your behalf.</source>
         <translation>Dɔwɔnu %application_name% bia mɔ be wòage ɖe nyatakakaɖoƒe sia me le wò ŋkɔ me.</translation>
     </message>
+    <message>
+        <source>After you authorize it, you are sent back to %target.</source>
+        <translation>Ne èna mɔɖeɖe wo vɔ la, woagbugbɔ wò aɖo ɖe %target.</translation>
+    </message>
+    <message>
+        <source>an app on this device</source>
+        <translation>dɔwɔnu aɖe si le mɔ̃ sia dzi</translation>
+    </message>
 </context>
 <context>
     <name>extension/oauth/authorize</name>
@@ -62188,6 +62196,42 @@ Ele be nàtrɔ kadodoƒe la ƒe hatsotso to trɔtrɔ dɔwɔnu zãzã me.</transl
     <message>
         <source>The endpoint URI must be an absolute address, such as https://app.example.com/callback.</source>
         <translation>Nuwuwu ƒe URI la le be wòanye adrɛs blibo, abe https://app.example.com/callback ene.</translation>
+    </message>
+    <message>
+        <source>Client type</source>
+        <translation>Nuƒla ƒomevi</translation>
+    </message>
+    <message>
+        <source>Confidential: a server application that keeps a client secret</source>
+        <translation>Adzame: server dɔwɔnu si léa nuƒla ƒe ŋuti me ɖe asi</translation>
+    </message>
+    <message>
+        <source>Public: a mobile, desktop or browser application without a secret</source>
+        <translation>Dutoƒo: asitelefon, kɔmpiuta alo browser dɔwɔnu si me ŋuti meli o</translation>
+    </message>
+    <message>
+        <source>A public client has no secret and must sign users in with PKCE (S256). Choose it for apps installed on devices and for single-page web applications. The type cannot be changed later.</source>
+        <translation>Nuƒla dutoƒo ŋuti mele esi o eye ele be wòatsɔ PKCE (S256) ana ezãlawo nage ɖe eme. Tiae na dɔwɔnu siwo wode mɔ̃wo dzi kple web dɔwɔnu siwo ƒe axa ɖeka koe li. Womate ŋu atrɔ ƒomevi la emegbe o.</translation>
+    </message>
+    <message>
+        <source>Leave empty for a random identifier. A public application that is the same everywhere, such as the Exponential App, uses a fixed one (exponential-app): 3 to 64 letters, digits, dots, hyphens or underscores.</source>
+        <translation>Gblẽe ƒuƒlu na dzesidenu si wotia vɔvɔ. Dɔwɔnu dutoƒo si le ɖeka le afisiafi, abe Exponential App ene, zãa esi meɖɔlizãna o (exponential-app): agbalẽŋɔŋlɔ, xexlẽdzesi, kpɔɖeŋu, ka kpui alo ete ka 3 va se ɖe 64.</translation>
+    </message>
+    <message>
+        <source>Redirect URIs</source>
+        <translation>Mɔfiafia URI-wo</translation>
+    </message>
+    <message>
+        <source>One address per line. Authorization codes and tokens are only ever sent to one of these addresses, compared exactly; an http address on 127.0.0.1 or [::1] matches with any port (desktop applications). A public client may use https, a loopback address or a scheme in reverse domain order, such as com.example.app:/oauth/callback.</source>
+        <translation>Adrɛs ɖeka le fli ɖesiaɖe dzi. Mɔɖeɖe kod kple token-wo yia adrɛs siawo dometɔ ɖeka ko gbɔ, wotsɔa wo sɔna pɛpɛpɛ; http adrɛs si le 127.0.0.1 alo [::1] dzi sɔ kple port ɖesiaɖe (kɔmpiuta dɔwɔnuwo). Nuƒla dutoƒo ate ŋu azã https, loopback adrɛs alo ɖoɖo si le domain ƒe ɖoɖo si wotrɔ megbe me, abe com.example.app:/oauth/callback ene.</translation>
+    </message>
+    <message>
+        <source>None: a public client (PKCE with S256)</source>
+        <translation>Naneke: nuƒla dutoƒo (PKCE kple S256)</translation>
+    </message>
+    <message>
+        <source>Name the application, choose its type and give the addresses it receives users back at after they authorized it. Its client identifier and, for a confidential client, its secret are made when you store it, and shown on its page.</source>
+        <translation>Na ŋkɔ dɔwɔnu la, tia eƒe ƒomevi eye nàna adrɛs siwo gbɔ wògbugbɔa ezãlawo ɖona le esi wona mɔe vɔ megbe. Wowɔa eƒe nuƒla ƒe dzesidenu kple, na nuƒla adzame la, eƒe ŋuti ne èdzrae ɖo, eye woɖenɛ fiana le eƒe axa dzi.</translation>
     </message>
 </context>
 <context>

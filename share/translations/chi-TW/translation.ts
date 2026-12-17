@@ -55201,6 +55201,14 @@ your account.</source>
         <source>The application %application_name% has requested access to this website on your behalf.</source>
         <translation>應用程式 %application_name% 已代表您要求存取此網站。</translation>
     </message>
+    <message>
+        <source>After you authorize it, you are sent back to %target.</source>
+        <translation>授權後，您會被導回 %target。</translation>
+    </message>
+    <message>
+        <source>an app on this device</source>
+        <translation>此裝置上的 App</translation>
+    </message>
 </context>
 <context>
     <name>extension/oauth/authorize</name>
@@ -62167,6 +62175,42 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>The endpoint URI must be an absolute address, such as https://app.example.com/callback.</source>
         <translation>端點 URI 必須是絕對位址，例如 https://app.example.com/callback。</translation>
+    </message>
+    <message>
+        <source>Client type</source>
+        <translation>用戶端類型</translation>
+    </message>
+    <message>
+        <source>Confidential: a server application that keeps a client secret</source>
+        <translation>機密：保存用戶端祕密的伺服器應用程式</translation>
+    </message>
+    <message>
+        <source>Public: a mobile, desktop or browser application without a secret</source>
+        <translation>公開：沒有祕密的行動、桌面或瀏覽器應用程式</translation>
+    </message>
+    <message>
+        <source>A public client has no secret and must sign users in with PKCE (S256). Choose it for apps installed on devices and for single-page web applications. The type cannot be changed later.</source>
+        <translation>公開用戶端沒有祕密，必須使用 PKCE（S256）讓使用者登入。請為安裝在裝置上的 App 與單頁網頁應用程式選擇此類型。類型之後無法變更。</translation>
+    </message>
+    <message>
+        <source>Leave empty for a random identifier. A public application that is the same everywhere, such as the Exponential App, uses a fixed one (exponential-app): 3 to 64 letters, digits, dots, hyphens or underscores.</source>
+        <translation>留空即產生隨機識別碼。在各處都相同的公開應用程式（例如 Exponential App）使用固定識別碼（exponential-app）：3 到 64 個字母、數字、句點、連字號或底線。</translation>
+    </message>
+    <message>
+        <source>Redirect URIs</source>
+        <translation>重新導向 URI</translation>
+    </message>
+    <message>
+        <source>One address per line. Authorization codes and tokens are only ever sent to one of these addresses, compared exactly; an http address on 127.0.0.1 or [::1] matches with any port (desktop applications). A public client may use https, a loopback address or a scheme in reverse domain order, such as com.example.app:/oauth/callback.</source>
+        <translation>每行一個位址。授權碼與權杖只會傳送到其中一個位址，並以完全相符方式比對；127.0.0.1 或 [::1] 上的 http 位址可符合任何連接埠（桌面應用程式）。公開用戶端可使用 https、迴路位址或以反向網域順序表示的配置，例如 com.example.app:/oauth/callback。</translation>
+    </message>
+    <message>
+        <source>None: a public client (PKCE with S256)</source>
+        <translation>無：公開用戶端（PKCE 搭配 S256）</translation>
+    </message>
+    <message>
+        <source>Name the application, choose its type and give the addresses it receives users back at after they authorized it. Its client identifier and, for a confidential client, its secret are made when you store it, and shown on its page.</source>
+        <translation>為應用程式命名、選擇其類型，並填寫使用者授權後它將使用者導回的位址。其用戶端識別碼以及（機密用戶端的）祕密會在儲存時產生，並顯示於其頁面。</translation>
     </message>
 </context>
 <context>

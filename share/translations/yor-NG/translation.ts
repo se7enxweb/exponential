@@ -55201,6 +55201,14 @@ your account.</source>
         <source>The application %application_name% has requested access to this website on your behalf.</source>
         <translation>Ohun èlò %application_name% ti béèrè ìwọlé sí sáìtì yìí ní orúkọ yín.</translation>
     </message>
+    <message>
+        <source>After you authorize it, you are sent back to %target.</source>
+        <translation>Lẹ́yìn tí o bá fún un ní àṣẹ, a ó dá ọ padà sí %target.</translation>
+    </message>
+    <message>
+        <source>an app on this device</source>
+        <translation>áàpù kan lórí ẹ̀rọ yìí</translation>
+    </message>
 </context>
 <context>
     <name>extension/oauth/authorize</name>
@@ -62167,6 +62175,42 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>The endpoint URI must be an absolute address, such as https://app.example.com/callback.</source>
         <translation>URI ibùdó ìpẹ̀kun gbọ́dọ̀ jẹ́ àdírẹ́sì pípé, bíi https://app.example.com/callback.</translation>
+    </message>
+    <message>
+        <source>Client type</source>
+        <translation>Irú oníbàárà</translation>
+    </message>
+    <message>
+        <source>Confidential: a server application that keeps a client secret</source>
+        <translation>Àṣírí: ohun èlò olupin tí ó ń tọ́jú àṣírí oníbàárà</translation>
+    </message>
+    <message>
+        <source>Public: a mobile, desktop or browser application without a secret</source>
+        <translation>Gbangba: ohun èlò fóònù, kọ̀mpútà tàbí aṣàwákiri tí kò ní àṣírí</translation>
+    </message>
+    <message>
+        <source>A public client has no secret and must sign users in with PKCE (S256). Choose it for apps installed on devices and for single-page web applications. The type cannot be changed later.</source>
+        <translation>Oníbàárà gbangba kò ní àṣírí, ó sì gbọ́dọ̀ mú àwọn olùmúlò wọlé pẹ̀lú PKCE (S256). Yàn án fún àwọn áàpù tí a fi sórí ẹ̀rọ àti fún àwọn ohun èlò wẹ́ẹ̀bù olójú-ìwé kan. A kò lè yí irú náà padà lẹ́yìn náà.</translation>
+    </message>
+    <message>
+        <source>Leave empty for a random identifier. A public application that is the same everywhere, such as the Exponential App, uses a fixed one (exponential-app): 3 to 64 letters, digits, dots, hyphens or underscores.</source>
+        <translation>Fi sílẹ̀ lófo fún atọ́ka ìdánimọ̀ àìròtẹ́lẹ̀. Ohun èlò gbangba tí ó jẹ́ bákan náà níbi gbogbo, bí Exponential App, máa ń lo èyí tí ó dúró (exponential-app): lẹ́tà, nọ́mbà, àmì àyọkà, àmì ìsopọ̀ tàbí àmì ìlà ìsàlẹ̀ 3 sí 64.</translation>
+    </message>
+    <message>
+        <source>Redirect URIs</source>
+        <translation>Àwọn URI ìdarí</translation>
+    </message>
+    <message>
+        <source>One address per line. Authorization codes and tokens are only ever sent to one of these addresses, compared exactly; an http address on 127.0.0.1 or [::1] matches with any port (desktop applications). A public client may use https, a loopback address or a scheme in reverse domain order, such as com.example.app:/oauth/callback.</source>
+        <translation>Àdírẹ́sì kan ní ìlà kọ̀ọ̀kan. Kóòdù àṣẹ àti tókìnì ni a máa ń fi ránṣẹ́ sí ọ̀kan nínú àwọn àdírẹ́sì wọ̀nyí nìkan, tí a fi wéra ní pàtó; àdírẹ́sì http lórí 127.0.0.1 tàbí [::1] bá èbúté èyíkéyìí mu (àwọn ohun èlò kọ̀mpútà). Oníbàárà gbangba lè lo https, àdírẹ́sì loopback tàbí ètò ní ìtòlẹ́sẹẹsẹ ààyè-orúkọ yíyípadà, bí com.example.app:/oauth/callback.</translation>
+    </message>
+    <message>
+        <source>None: a public client (PKCE with S256)</source>
+        <translation>Kò sí: oníbàárà gbangba (PKCE pẹ̀lú S256)</translation>
+    </message>
+    <message>
+        <source>Name the application, choose its type and give the addresses it receives users back at after they authorized it. Its client identifier and, for a confidential client, its secret are made when you store it, and shown on its page.</source>
+        <translation>Sọ ohun èlò náà ní orúkọ, yan irú rẹ̀ kí o sì fún un ní àwọn àdírẹ́sì tí ó ń dá àwọn olùmúlò padà sí lẹ́yìn tí wọ́n fún un láṣẹ. Atọ́ka ìdánimọ̀ oníbàárà rẹ̀ àti, fún oníbàárà àṣírí, àṣírí rẹ̀ ni a ń ṣẹ̀dá nígbà tí o bá fi pamọ́, a sì ń fi hàn lójú-ìwé rẹ̀.</translation>
     </message>
 </context>
 <context>

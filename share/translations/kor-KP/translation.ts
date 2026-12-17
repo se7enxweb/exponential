@@ -55222,6 +55222,14 @@ your account.</source>
         <source>The application %application_name% has requested access to this website on your behalf.</source>
         <translation>%application_name% 응용프로그람이 사용자를 대신하여 이 웨브싸이트에 대한 접근을 요청했습니다.</translation>
     </message>
+    <message>
+        <source>After you authorize it, you are sent back to %target.</source>
+        <translation>권한을 부여하면 %target(으)로 돌아갑니다.</translation>
+    </message>
+    <message>
+        <source>an app on this device</source>
+        <translation>이 장치의 응용프로그람</translation>
+    </message>
 </context>
 <context>
     <name>extension/oauth/authorize</name>
@@ -62188,6 +62196,42 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>The endpoint URI must be an absolute address, such as https://app.example.com/callback.</source>
         <translation>엔드포인트 URI는 https://app.example.com/callback과 같은 절대 주소여야 합니다.</translation>
+    </message>
+    <message>
+        <source>Client type</source>
+        <translation>클라이언트 류형</translation>
+    </message>
+    <message>
+        <source>Confidential: a server application that keeps a client secret</source>
+        <translation>기밀: 클라이언트 비밀 값을 보관하는 봉사기 응용프로그람</translation>
+    </message>
+    <message>
+        <source>Public: a mobile, desktop or browser application without a secret</source>
+        <translation>공개: 비밀 값이 없는 휴대, 탁상 또는 열람기 응용프로그람</translation>
+    </message>
+    <message>
+        <source>A public client has no secret and must sign users in with PKCE (S256). Choose it for apps installed on devices and for single-page web applications. The type cannot be changed later.</source>
+        <translation>공개 클라이언트는 비밀 값이 없으며 PKCE(S256)로 사용자를 가입시켜야 합니다. 장치에 설치되는 응용프로그람과 단일페지 웨브 응용프로그람에 선택하십시오. 류형은 후에 변경할수 없습니다.</translation>
+    </message>
+    <message>
+        <source>Leave empty for a random identifier. A public application that is the same everywhere, such as the Exponential App, uses a fixed one (exponential-app): 3 to 64 letters, digits, dots, hyphens or underscores.</source>
+        <translation>우연식별자를 쓰려면 비워두십시오. Exponential App처럼 어디서나 같은 공개 응용프로그람은 고정식별자(exponential-app)를 씁니다: 영문자, 수자, 점, 련결부호 또는 밑줄 3~64자.</translation>
+    </message>
+    <message>
+        <source>Redirect URIs</source>
+        <translation>재지정 URI</translation>
+    </message>
+    <message>
+        <source>One address per line. Authorization codes and tokens are only ever sent to one of these addresses, compared exactly; an http address on 127.0.0.1 or [::1] matches with any port (desktop applications). A public client may use https, a loopback address or a scheme in reverse domain order, such as com.example.app:/oauth/callback.</source>
+        <translation>한 행에 주소 하나. 인증코드와 토큰은 정확히 비교된 이 주소들중 하나로만 보내집니다. 127.0.0.1 또는 [::1]의 http 주소는 임의의 포구와 일치합니다(탁상 응용프로그람). 공개 클라이언트는 https, 되돌이 주소 또는 거꿀 령역순서의 방식(실례: com.example.app:/oauth/callback)을 쓸수 있습니다.</translation>
+    </message>
+    <message>
+        <source>None: a public client (PKCE with S256)</source>
+        <translation>없음: 공개 클라이언트(S256을 쓰는 PKCE)</translation>
+    </message>
+    <message>
+        <source>Name the application, choose its type and give the addresses it receives users back at after they authorized it. Its client identifier and, for a confidential client, its secret are made when you store it, and shown on its page.</source>
+        <translation>응용프로그람의 이름을 정하고 류형을 선택한 다음 사용자가 승인한 후 사용자를 돌려보낼 주소를 입력하십시오. 클라이언트 식별자와 기밀 클라이언트인 경우 비밀 값은 보관할 때 생성되며 해당 페지에 표시됩니다.</translation>
     </message>
 </context>
 <context>

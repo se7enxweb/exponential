@@ -55161,6 +55161,14 @@ Wašo konto aktiwěrowali.</translation>
         <source>The application %application_name% has requested access to this website on your behalf.</source>
         <translation>Aplikacija %application_name% jo we Wašom mjenju pśistup k toś tomu websedłoju pominała.</translation>
     </message>
+    <message>
+        <source>After you authorize it, you are sent back to %target.</source>
+        <translation>Za tym až sćo jo awtorizěrowali, sćelo se wam slědk na %target.</translation>
+    </message>
+    <message>
+        <source>an app on this device</source>
+        <translation>nałoženje na toś tom rěźe</translation>
+    </message>
 </context>
 <context>
     <name>extension/oauth/authorize</name>
@@ -62127,6 +62135,42 @@ Musyśo klasu suka z funkciju wuměnjenja změniś.</translation>
     <message>
         <source>The endpoint URI must be an absolute address, such as https://app.example.com/callback.</source>
         <translation>URI kóńcnego dypka musy absolutna adresa byś, na pś. https://app.example.com/callback.</translation>
+    </message>
+    <message>
+        <source>Client type</source>
+        <translation>Typ klienta</translation>
+    </message>
+    <message>
+        <source>Confidential: a server application that keeps a client secret</source>
+        <translation>Dowěrny: serwerowe nałoženje, kótarež składujo pótajmstwo klienta</translation>
+    </message>
+    <message>
+        <source>Public: a mobile, desktop or browser application without a secret</source>
+        <translation>Zjawny: mobilne, desktopowe abo wobglědowakowe nałoženje bźez pótajmstwa</translation>
+    </message>
+    <message>
+        <source>A public client has no secret and must sign users in with PKCE (S256). Choose it for apps installed on devices and for single-page web applications. The type cannot be changed later.</source>
+        <translation>Zjawny klient njama pótajmstwo a musy wužywarjow z PKCE (S256) pśizjawiś. Wubjeŕśo jen za nałoženja, instalěrowane na rědach, a za webnałoženja z jadnym bokom. Typ njedajo se pózdźej změniś.</translation>
+    </message>
+    <message>
+        <source>Leave empty for a random identifier. A public application that is the same everywhere, such as the Exponential App, uses a fixed one (exponential-app): 3 to 64 letters, digits, dots, hyphens or underscores.</source>
+        <translation>Wóstajśo prozne za pśipadny identifikator. Zjawne nałoženje, kótarež jo wšuźi jadnake, ako Exponential App, wužywa kšuty (exponential-app): 3 až 64 pismikow, cyfrow, dypkow, wězawkow abo pódsmužkow.</translation>
+    </message>
+    <message>
+        <source>Redirect URIs</source>
+        <translation>URI pśesměrowanja</translation>
+    </message>
+    <message>
+        <source>One address per line. Authorization codes and tokens are only ever sent to one of these addresses, compared exactly; an http address on 127.0.0.1 or [::1] matches with any port (desktop applications). A public client may use https, a loopback address or a scheme in reverse domain order, such as com.example.app:/oauth/callback.</source>
+        <translation>Jadna adresa na smužku. Awtorizěrowańske kody a tokeny se jano na jadnu z tych adresow sćelu, kótarež se eksaktnje pśirownuju; http-adresa na 127.0.0.1 abo [::1] wótpowědujo z kuždym portom (desktopowe nałoženja). Zjawny klient smějo https, loopback-adresu abo šemu we wobrośonem pórěźe domeny wužywaś, na pś. com.example.app:/oauth/callback.</translation>
+    </message>
+    <message>
+        <source>None: a public client (PKCE with S256)</source>
+        <translation>Žedna: zjawny klient (PKCE z S256)</translation>
+    </message>
+    <message>
+        <source>Name the application, choose its type and give the addresses it receives users back at after they authorized it. Its client identifier and, for a confidential client, its secret are made when you store it, and shown on its page.</source>
+        <translation>Pomjeńśo nałoženje, wubjeŕśo jogo typ a pódajśo adrese, na kótarež wóno wužywarjow slědk sćelo, za tym až su jo awtorizěrowali. Jogo identifikator klienta a, za dowěrnego klienta, jogo pótajmstwo se pśi składowanju napóraju a na jogo boku pokazuju.</translation>
     </message>
 </context>
 <context>

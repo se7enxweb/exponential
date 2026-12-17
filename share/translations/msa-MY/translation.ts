@@ -55222,6 +55222,14 @@ akaun anda.</translation>
         <source>The application %application_name% has requested access to this website on your behalf.</source>
         <translation>Aplikasi %application_name% telah meminta akses ke laman web ini bagi pihak anda.</translation>
     </message>
+    <message>
+        <source>After you authorize it, you are sent back to %target.</source>
+        <translation>Selepas anda membenarkannya, anda dihantar kembali ke %target.</translation>
+    </message>
+    <message>
+        <source>an app on this device</source>
+        <translation>aplikasi pada peranti ini</translation>
+    </message>
 </context>
 <context>
     <name>extension/oauth/authorize</name>
@@ -62188,6 +62196,42 @@ Anda perlu menukar kelas nod tersebut dengan menggunakan fungsi tukar ganti.</tr
     <message>
         <source>The endpoint URI must be an absolute address, such as https://app.example.com/callback.</source>
         <translation>URI titik akhir mesti alamat mutlak, seperti https://app.example.com/callback.</translation>
+    </message>
+    <message>
+        <source>Client type</source>
+        <translation>Jenis klien</translation>
+    </message>
+    <message>
+        <source>Confidential: a server application that keeps a client secret</source>
+        <translation>Sulit: aplikasi pelayan yang menyimpan rahsia klien</translation>
+    </message>
+    <message>
+        <source>Public: a mobile, desktop or browser application without a secret</source>
+        <translation>Awam: aplikasi mudah alih, desktop atau pelayar tanpa rahsia</translation>
+    </message>
+    <message>
+        <source>A public client has no secret and must sign users in with PKCE (S256). Choose it for apps installed on devices and for single-page web applications. The type cannot be changed later.</source>
+        <translation>Klien awam tidak mempunyai rahsia dan mesti mendaftar masuk pengguna dengan PKCE (S256). Pilih ini untuk aplikasi yang dipasang pada peranti dan untuk aplikasi web satu halaman. Jenis tidak boleh diubah kemudian.</translation>
+    </message>
+    <message>
+        <source>Leave empty for a random identifier. A public application that is the same everywhere, such as the Exponential App, uses a fixed one (exponential-app): 3 to 64 letters, digits, dots, hyphens or underscores.</source>
+        <translation>Biarkan kosong untuk pengecam rawak. Aplikasi awam yang sama di mana-mana, seperti Exponential App, menggunakan pengecam tetap (exponential-app): 3 hingga 64 huruf, digit, titik, tanda sempang atau garis bawah.</translation>
+    </message>
+    <message>
+        <source>Redirect URIs</source>
+        <translation>URI ubah hala</translation>
+    </message>
+    <message>
+        <source>One address per line. Authorization codes and tokens are only ever sent to one of these addresses, compared exactly; an http address on 127.0.0.1 or [::1] matches with any port (desktop applications). A public client may use https, a loopback address or a scheme in reverse domain order, such as com.example.app:/oauth/callback.</source>
+        <translation>Satu alamat bagi setiap baris. Kod kebenaran dan token hanya dihantar ke salah satu alamat ini, dibandingkan dengan tepat; alamat http pada 127.0.0.1 atau [::1] sepadan dengan sebarang port (aplikasi desktop). Klien awam boleh menggunakan https, alamat loopback atau skema dalam susunan domain terbalik, seperti com.example.app:/oauth/callback.</translation>
+    </message>
+    <message>
+        <source>None: a public client (PKCE with S256)</source>
+        <translation>Tiada: klien awam (PKCE dengan S256)</translation>
+    </message>
+    <message>
+        <source>Name the application, choose its type and give the addresses it receives users back at after they authorized it. Its client identifier and, for a confidential client, its secret are made when you store it, and shown on its page.</source>
+        <translation>Namakan aplikasi, pilih jenisnya dan berikan alamat yang menjadi tempat ia mengembalikan pengguna selepas mereka membenarkannya. Pengecam klien dan, bagi klien sulit, rahsianya dicipta apabila anda menyimpannya, dan dipaparkan pada halamannya.</translation>
     </message>
 </context>
 <context>

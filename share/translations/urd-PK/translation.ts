@@ -55201,6 +55201,14 @@ your account.</source>
         <source>The application %application_name% has requested access to this website on your behalf.</source>
         <translation>ایپلیکیشن %application_name% نے آپ کی جانب سے اس ویب سائٹ تک رسائی کی درخواست کی ہے۔</translation>
     </message>
+    <message>
+        <source>After you authorize it, you are sent back to %target.</source>
+        <translation>اسے اجازت دینے کے بعد آپ کو %target پر واپس بھیج دیا جائے گا۔</translation>
+    </message>
+    <message>
+        <source>an app on this device</source>
+        <translation>اس ڈیوائس پر ایک ایپ</translation>
+    </message>
 </context>
 <context>
     <name>extension/oauth/authorize</name>
@@ -62167,6 +62175,42 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>The endpoint URI must be an absolute address, such as https://app.example.com/callback.</source>
         <translation>اینڈ پوائنٹ URI ایک مکمل ایڈریس ہونا چاہیے، جیسے https://app.example.com/callback۔</translation>
+    </message>
+    <message>
+        <source>Client type</source>
+        <translation>کلائنٹ کی قسم</translation>
+    </message>
+    <message>
+        <source>Confidential: a server application that keeps a client secret</source>
+        <translation>خفیہ: ایک سرور ایپلیکیشن جو کلائنٹ خفیہ کلید رکھتی ہے</translation>
+    </message>
+    <message>
+        <source>Public: a mobile, desktop or browser application without a secret</source>
+        <translation>عوامی: خفیہ کلید کے بغیر موبائل، ڈیسک ٹاپ یا براؤزر ایپلیکیشن</translation>
+    </message>
+    <message>
+        <source>A public client has no secret and must sign users in with PKCE (S256). Choose it for apps installed on devices and for single-page web applications. The type cannot be changed later.</source>
+        <translation>عوامی کلائنٹ کے پاس خفیہ کلید نہیں ہوتی اور اسے صارفین کو PKCE (S256) کے ساتھ سائن ان کرنا ہوتا ہے۔ اسے آلات پر انسٹال ایپس اور سنگل پیج ویب ایپلیکیشنز کے لیے منتخب کریں۔ قسم بعد میں تبدیل نہیں کی جا سکتی۔</translation>
+    </message>
+    <message>
+        <source>Leave empty for a random identifier. A public application that is the same everywhere, such as the Exponential App, uses a fixed one (exponential-app): 3 to 64 letters, digits, dots, hyphens or underscores.</source>
+        <translation>بے ترتیب شناخت کے لیے خالی چھوڑیں۔ ایک عوامی ایپلیکیشن جو ہر جگہ ایک جیسی ہو، جیسے Exponential App، ایک مقررہ شناخت استعمال کرتی ہے (exponential-app): 3 سے 64 حروف، ہندسے، نقطے، ہائفن یا انڈر اسکور۔</translation>
+    </message>
+    <message>
+        <source>Redirect URIs</source>
+        <translation>ری ڈائریکٹ URIs</translation>
+    </message>
+    <message>
+        <source>One address per line. Authorization codes and tokens are only ever sent to one of these addresses, compared exactly; an http address on 127.0.0.1 or [::1] matches with any port (desktop applications). A public client may use https, a loopback address or a scheme in reverse domain order, such as com.example.app:/oauth/callback.</source>
+        <translation>ہر سطر میں ایک پتہ۔ اجازت کے کوڈ اور ٹوکن صرف انہی پتوں میں سے کسی ایک پر بھیجے جاتے ہیں، جن کا موازنہ بالکل درست کیا جاتا ہے؛ 127.0.0.1 یا [::1] پر http پتہ کسی بھی پورٹ کے ساتھ مماثل ہوتا ہے (ڈیسک ٹاپ ایپلیکیشنز)۔ عوامی کلائنٹ https، لوپ بیک پتہ یا الٹی ڈومین ترتیب میں اسکیم استعمال کر سکتا ہے، جیسے com.example.app:/oauth/callback۔</translation>
+    </message>
+    <message>
+        <source>None: a public client (PKCE with S256)</source>
+        <translation>کوئی نہیں: عوامی کلائنٹ (S256 کے ساتھ PKCE)</translation>
+    </message>
+    <message>
+        <source>Name the application, choose its type and give the addresses it receives users back at after they authorized it. Its client identifier and, for a confidential client, its secret are made when you store it, and shown on its page.</source>
+        <translation>ایپلیکیشن کا نام رکھیں، اس کی قسم منتخب کریں اور وہ پتے دیں جن پر یہ صارفین کو اجازت دینے کے بعد واپس بھیجتی ہے۔ اس کا کلائنٹ شناخت کنندہ اور، خفیہ کلائنٹ کے لیے، اس کی خفیہ کلید محفوظ کرتے وقت بنتی ہیں اور اس کے صفحے پر دکھائی جاتی ہیں۔</translation>
     </message>
 </context>
 <context>

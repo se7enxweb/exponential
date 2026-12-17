@@ -55222,6 +55222,14 @@ la to cuenta.</translation>
         <source>The application %application_name% has requested access to this website on your behalf.</source>
         <translation>L'aplicación %application_name% solicitó accesu a esti sitiu web en nome tuyu.</translation>
     </message>
+    <message>
+        <source>After you authorize it, you are sent back to %target.</source>
+        <translation>Dempués d&apos;autorizala, vas volver a %target.</translation>
+    </message>
+    <message>
+        <source>an app on this device</source>
+        <translation>una aplicación d&apos;esti preséu</translation>
+    </message>
 </context>
 <context>
     <name>extension/oauth/authorize</name>
@@ -62188,6 +62196,42 @@ Tendrás de camudar la clas del nodu cola función d'intercambiu.</translation>
     <message>
         <source>The endpoint URI must be an absolute address, such as https://app.example.com/callback.</source>
         <translation>L'URI del puntu de destín tien de ser una direición absoluta, como https://app.example.com/callback.</translation>
+    </message>
+    <message>
+        <source>Client type</source>
+        <translation>Tipu de veceru</translation>
+    </message>
+    <message>
+        <source>Confidential: a server application that keeps a client secret</source>
+        <translation>Confidencial: una aplicación de sirvidor que guarda una clave secreta del veceru</translation>
+    </message>
+    <message>
+        <source>Public: a mobile, desktop or browser application without a secret</source>
+        <translation>Públicu: una aplicación móvil, d&apos;escritoriu o de navegador ensin clave secreta</translation>
+    </message>
+    <message>
+        <source>A public client has no secret and must sign users in with PKCE (S256). Choose it for apps installed on devices and for single-page web applications. The type cannot be changed later.</source>
+        <translation>Un veceru públicu nun tien clave secreta y tien d&apos;aniciar la sesión de los usuarios con PKCE (S256). Escuéyelu pa aplicaciones instalaes en preseos y pa aplicaciones web d&apos;una sola páxina. El tipu nun se pue camudar más tarde.</translation>
+    </message>
+    <message>
+        <source>Leave empty for a random identifier. A public application that is the same everywhere, such as the Exponential App, uses a fixed one (exponential-app): 3 to 64 letters, digits, dots, hyphens or underscores.</source>
+        <translation>Déxalu baleru pa un identificador al debalu. Una aplicación pública que ye igual en toes partes, como la Exponential App, usa ún fixu (exponential-app): de 3 a 64 lletres, díxitos, puntos, guiones o guiones baxos.</translation>
+    </message>
+    <message>
+        <source>Redirect URIs</source>
+        <translation>URI de redireición</translation>
+    </message>
+    <message>
+        <source>One address per line. Authorization codes and tokens are only ever sent to one of these addresses, compared exactly; an http address on 127.0.0.1 or [::1] matches with any port (desktop applications). A public client may use https, a loopback address or a scheme in reverse domain order, such as com.example.app:/oauth/callback.</source>
+        <translation>Una direición per llinia. Los códigos d&apos;autorización y los tokens namái s&apos;unvien a una d&apos;estes direiciones, comparaes esactamente; una direición http en 127.0.0.1 o [::1] concasa con cualquier puertu (aplicaciones d&apos;escritoriu). Un veceru públicu pue usar https, una direición de loopback o un esquema n&apos;orde de dominiu inversu, como com.example.app:/oauth/callback.</translation>
+    </message>
+    <message>
+        <source>None: a public client (PKCE with S256)</source>
+        <translation>Nenguna: un veceru públicu (PKCE con S256)</translation>
+    </message>
+    <message>
+        <source>Name the application, choose its type and give the addresses it receives users back at after they authorized it. Its client identifier and, for a confidential client, its secret are made when you store it, and shown on its page.</source>
+        <translation>Pon nome a l&apos;aplicación, escueyi&apos;l so tipu y indica les direiciones a les que devuelve a los usuarios dempués d&apos;autorizala. El so identificador del veceru y, pa un veceru confidencial, la so clave secreta créense al guardala y amuésense na so páxina.</translation>
     </message>
 </context>
 <context>

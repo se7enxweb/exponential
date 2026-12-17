@@ -55222,6 +55222,14 @@ your account.</source>
         <source>The application %application_name% has requested access to this website on your behalf.</source>
         <translation>Прыкладанне %application_name% запытала доступ да гэтага сайта ад вашага імя.</translation>
     </message>
+    <message>
+        <source>After you authorize it, you are sent back to %target.</source>
+        <translation>Пасля таго як вы яе аўтарызуеце, вас вернуць на %target.</translation>
+    </message>
+    <message>
+        <source>an app on this device</source>
+        <translation>праграма на гэтай прыладзе</translation>
+    </message>
 </context>
 <context>
     <name>extension/oauth/authorize</name>
@@ -62188,6 +62196,42 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>The endpoint URI must be an absolute address, such as https://app.example.com/callback.</source>
         <translation>URI канчатковай кропкі павінен быць абсалютным адрасам, напрыклад https://app.example.com/callback.</translation>
+    </message>
+    <message>
+        <source>Client type</source>
+        <translation>Тып кліента</translation>
+    </message>
+    <message>
+        <source>Confidential: a server application that keeps a client secret</source>
+        <translation>Канфідэнцыйны: серверная праграма, якая захоўвае сакрэт кліента</translation>
+    </message>
+    <message>
+        <source>Public: a mobile, desktop or browser application without a secret</source>
+        <translation>Публічны: мабільная, настольная або браўзерная праграма без сакрэту</translation>
+    </message>
+    <message>
+        <source>A public client has no secret and must sign users in with PKCE (S256). Choose it for apps installed on devices and for single-page web applications. The type cannot be changed later.</source>
+        <translation>Публічны кліент не мае сакрэту і павінен выконваць уваход карыстальнікаў з PKCE (S256). Выбірайце яго для праграм, усталяваных на прыладах, і для аднастаронкавых вэб-праграм. Тып нельга змяніць пазней.</translation>
+    </message>
+    <message>
+        <source>Leave empty for a random identifier. A public application that is the same everywhere, such as the Exponential App, uses a fixed one (exponential-app): 3 to 64 letters, digits, dots, hyphens or underscores.</source>
+        <translation>Пакіньце пустым для выпадковага ідэнтыфікатара. Публічная праграма, аднолькавая ўсюды, напрыклад Exponential App, выкарыстоўвае фіксаваны (exponential-app): ад 3 да 64 літар, лічбаў, кропак, злучкоў або падкрэсліванняў.</translation>
+    </message>
+    <message>
+        <source>Redirect URIs</source>
+        <translation>URI перанакіравання</translation>
+    </message>
+    <message>
+        <source>One address per line. Authorization codes and tokens are only ever sent to one of these addresses, compared exactly; an http address on 127.0.0.1 or [::1] matches with any port (desktop applications). A public client may use https, a loopback address or a scheme in reverse domain order, such as com.example.app:/oauth/callback.</source>
+        <translation>Адзін адрас на радок. Коды аўтарызацыі і токены адпраўляюцца толькі на адзін з гэтых адрасоў, якія параўноўваюцца дакладна; http-адрас на 127.0.0.1 або [::1] супадае з любым портам (настольныя праграмы). Публічны кліент можа выкарыстоўваць https, loopback-адрас або схему ў адваротным парадку дамена, напрыклад com.example.app:/oauth/callback.</translation>
+    </message>
+    <message>
+        <source>None: a public client (PKCE with S256)</source>
+        <translation>Няма: публічны кліент (PKCE з S256)</translation>
+    </message>
+    <message>
+        <source>Name the application, choose its type and give the addresses it receives users back at after they authorized it. Its client identifier and, for a confidential client, its secret are made when you store it, and shown on its page.</source>
+        <translation>Назавіце праграму, выберыце яе тып і ўкажыце адрасы, на якія яна вяртае карыстальнікаў пасля аўтарызацыі. Яе ідэнтыфікатар кліента і, для канфідэнцыйнага кліента, сакрэт ствараюцца пры захаванні і паказваюцца на яе старонцы.</translation>
     </message>
 </context>
 <context>

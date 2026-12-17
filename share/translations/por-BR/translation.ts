@@ -57095,6 +57095,14 @@ sua conta.</translation>
         <source>The application %application_name% has requested access to this website on your behalf.</source>
         <translation>O aplicativo %application_name% solicitou acesso para este website em seu nome.</translation>
     </message>
+    <message>
+        <source>After you authorize it, you are sent back to %target.</source>
+        <translation>Depois de autorizá-lo, você será enviado de volta para %target.</translation>
+    </message>
+    <message>
+        <source>an app on this device</source>
+        <translation>um app neste dispositivo</translation>
+    </message>
 </context>
 <context>
     <name>extension/oauth/authorize</name>
@@ -64154,6 +64162,42 @@ Você precisará alterar a classe do nó usando a função de troca.</translatio
     <message>
         <source>Required</source>
         <translation>Obrigatório</translation>
+    </message>
+    <message>
+        <source>Client type</source>
+        <translation>Tipo de cliente</translation>
+    </message>
+    <message>
+        <source>Confidential: a server application that keeps a client secret</source>
+        <translation>Confidencial: um aplicativo de servidor que guarda um segredo do cliente</translation>
+    </message>
+    <message>
+        <source>Public: a mobile, desktop or browser application without a secret</source>
+        <translation>Público: um aplicativo móvel, de desktop ou de navegador sem segredo</translation>
+    </message>
+    <message>
+        <source>A public client has no secret and must sign users in with PKCE (S256). Choose it for apps installed on devices and for single-page web applications. The type cannot be changed later.</source>
+        <translation>Um cliente público não tem segredo e deve fazer o login dos usuários com PKCE (S256). Escolha-o para aplicativos instalados em dispositivos e para aplicações web de página única. O tipo não pode ser alterado depois.</translation>
+    </message>
+    <message>
+        <source>Leave empty for a random identifier. A public application that is the same everywhere, such as the Exponential App, uses a fixed one (exponential-app): 3 to 64 letters, digits, dots, hyphens or underscores.</source>
+        <translation>Deixe em branco para um identificador aleatório. Um aplicativo público que é igual em todo lugar, como o Exponential App, usa um identificador fixo (exponential-app): de 3 a 64 letras, dígitos, pontos, hifens ou sublinhados.</translation>
+    </message>
+    <message>
+        <source>Redirect URIs</source>
+        <translation>URIs de redirecionamento</translation>
+    </message>
+    <message>
+        <source>One address per line. Authorization codes and tokens are only ever sent to one of these addresses, compared exactly; an http address on 127.0.0.1 or [::1] matches with any port (desktop applications). A public client may use https, a loopback address or a scheme in reverse domain order, such as com.example.app:/oauth/callback.</source>
+        <translation>Um endereço por linha. Códigos de autorização e tokens só são enviados para um destes endereços, comparados exatamente; um endereço http em 127.0.0.1 ou [::1] corresponde a qualquer porta (aplicativos de desktop). Um cliente público pode usar https, um endereço de loopback ou um esquema em ordem de domínio invertida, como com.example.app:/oauth/callback.</translation>
+    </message>
+    <message>
+        <source>None: a public client (PKCE with S256)</source>
+        <translation>Nenhum: um cliente público (PKCE com S256)</translation>
+    </message>
+    <message>
+        <source>Name the application, choose its type and give the addresses it receives users back at after they authorized it. Its client identifier and, for a confidential client, its secret are made when you store it, and shown on its page.</source>
+        <translation>Dê um nome ao aplicativo, escolha seu tipo e informe os endereços para os quais ele devolve os usuários depois que eles o autorizaram. Seu identificador do cliente e, para um cliente confidencial, seu segredo são criados quando você o salva e mostrados na página dele.</translation>
     </message>
 </context>
 <context>

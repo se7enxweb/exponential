@@ -55222,6 +55222,14 @@ your account.</source>
         <source>The application %application_name% has requested access to this website on your behalf.</source>
         <translation>აპლიკაციამ %application_name% თქვენი სახელით მოითხოვა წვდომა ამ ვებსაიტზე.</translation>
     </message>
+    <message>
+        <source>After you authorize it, you are sent back to %target.</source>
+        <translation>ავტორიზაციის შემდეგ დაბრუნდებით %target-ზე.</translation>
+    </message>
+    <message>
+        <source>an app on this device</source>
+        <translation>აპი ამ მოწყობილობაზე</translation>
+    </message>
 </context>
 <context>
     <name>extension/oauth/authorize</name>
@@ -62188,6 +62196,42 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>The endpoint URI must be an absolute address, such as https://app.example.com/callback.</source>
         <translation>საბოლოო წერტილის URI აბსოლუტური მისამართი უნდა იყოს, მაგალითად https://app.example.com/callback.</translation>
+    </message>
+    <message>
+        <source>Client type</source>
+        <translation>კლიენტის ტიპი</translation>
+    </message>
+    <message>
+        <source>Confidential: a server application that keeps a client secret</source>
+        <translation>კონფიდენციალური: სერვერული აპლიკაცია, რომელიც ინახავს კლიენტის საიდუმლო გასაღებს</translation>
+    </message>
+    <message>
+        <source>Public: a mobile, desktop or browser application without a secret</source>
+        <translation>საჯარო: მობილური, დესკტოპის ან ბრაუზერის აპლიკაცია საიდუმლო გასაღების გარეშე</translation>
+    </message>
+    <message>
+        <source>A public client has no secret and must sign users in with PKCE (S256). Choose it for apps installed on devices and for single-page web applications. The type cannot be changed later.</source>
+        <translation>საჯარო კლიენტს არ აქვს საიდუმლო გასაღები და მომხმარებლების შესვლა PKCE-ით (S256) უნდა მოახდინოს. აირჩიეთ ის მოწყობილობებზე დაინსტალირებული აპებისა და ერთგვერდიანი ვებაპლიკაციებისთვის. ტიპის შეცვლა მოგვიანებით შეუძლებელია.</translation>
+    </message>
+    <message>
+        <source>Leave empty for a random identifier. A public application that is the same everywhere, such as the Exponential App, uses a fixed one (exponential-app): 3 to 64 letters, digits, dots, hyphens or underscores.</source>
+        <translation>დატოვეთ ცარიელი შემთხვევითი იდენტიფიკატორისთვის. საჯარო აპლიკაცია, რომელიც ყველგან ერთნაირია, მაგალითად Exponential App, ფიქსირებულს იყენებს (exponential-app): 3-დან 64-მდე ასო, ციფრი, წერტილი, დეფისი ან ქვედა ტირე.</translation>
+    </message>
+    <message>
+        <source>Redirect URIs</source>
+        <translation>გადამისამართების URI-ები</translation>
+    </message>
+    <message>
+        <source>One address per line. Authorization codes and tokens are only ever sent to one of these addresses, compared exactly; an http address on 127.0.0.1 or [::1] matches with any port (desktop applications). A public client may use https, a loopback address or a scheme in reverse domain order, such as com.example.app:/oauth/callback.</source>
+        <translation>თითო მისამართი თითო ხაზზე. ავტორიზაციის კოდები და ტოკენები იგზავნება მხოლოდ ამ მისამართებიდან ერთ-ერთზე, ზუსტი შედარებით; http მისამართი 127.0.0.1-ზე ან [::1]-ზე ემთხვევა ნებისმიერ პორტს (დესკტოპის აპლიკაციები). საჯარო კლიენტს შეუძლია გამოიყენოს https, loopback მისამართი ან სქემა დომენის შებრუნებული რიგით, მაგალითად com.example.app:/oauth/callback.</translation>
+    </message>
+    <message>
+        <source>None: a public client (PKCE with S256)</source>
+        <translation>არცერთი: საჯარო კლიენტი (PKCE S256-ით)</translation>
+    </message>
+    <message>
+        <source>Name the application, choose its type and give the addresses it receives users back at after they authorized it. Its client identifier and, for a confidential client, its secret are made when you store it, and shown on its page.</source>
+        <translation>დაარქვით აპლიკაციას სახელი, აირჩიეთ მისი ტიპი და მიუთითეთ მისამართები, რომლებზეც ის აბრუნებს მომხმარებლებს ავტორიზაციის შემდეგ. მისი კლიენტის იდენტიფიკატორი და, კონფიდენციალური კლიენტისთვის, მისი საიდუმლო გასაღები იქმნება შენახვისას და ჩანს მის გვერდზე.</translation>
     </message>
 </context>
 <context>

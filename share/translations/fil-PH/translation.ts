@@ -55222,6 +55222,14 @@ ang iyong account.</translation>
         <source>The application %application_name% has requested access to this website on your behalf.</source>
         <translation>Humiling ang application na %application_name% ng access sa website na ito sa ngalan mo.</translation>
     </message>
+    <message>
+        <source>After you authorize it, you are sent back to %target.</source>
+        <translation>Pagkatapos mo itong pahintulutan, ibabalik ka sa %target.</translation>
+    </message>
+    <message>
+        <source>an app on this device</source>
+        <translation>isang app sa device na ito</translation>
+    </message>
 </context>
 <context>
     <name>extension/oauth/authorize</name>
@@ -62188,6 +62196,42 @@ Kailangan mong palitan ang class ng node gamit ang swap functionality.</translat
     <message>
         <source>The endpoint URI must be an absolute address, such as https://app.example.com/callback.</source>
         <translation>Ang endpoint URI ay dapat na ganap na address, tulad ng https://app.example.com/callback.</translation>
+    </message>
+    <message>
+        <source>Client type</source>
+        <translation>Uri ng client</translation>
+    </message>
+    <message>
+        <source>Confidential: a server application that keeps a client secret</source>
+        <translation>Kumpidensyal: isang server application na nag-iingat ng secret ng client</translation>
+    </message>
+    <message>
+        <source>Public: a mobile, desktop or browser application without a secret</source>
+        <translation>Pampubliko: isang mobile, desktop o browser application na walang secret</translation>
+    </message>
+    <message>
+        <source>A public client has no secret and must sign users in with PKCE (S256). Choose it for apps installed on devices and for single-page web applications. The type cannot be changed later.</source>
+        <translation>Walang secret ang pampublikong client at kailangan nitong i-sign in ang mga user gamit ang PKCE (S256). Piliin ito para sa mga app na naka-install sa mga device at para sa mga single-page web application. Hindi na mababago ang uri sa ibang pagkakataon.</translation>
+    </message>
+    <message>
+        <source>Leave empty for a random identifier. A public application that is the same everywhere, such as the Exponential App, uses a fixed one (exponential-app): 3 to 64 letters, digits, dots, hyphens or underscores.</source>
+        <translation>Iwanang blangko para sa random na identifier. Ang pampublikong application na pareho saanman, gaya ng Exponential App, ay gumagamit ng nakapirming identifier (exponential-app): 3 hanggang 64 na titik, numero, tuldok, gitling o underscore.</translation>
+    </message>
+    <message>
+        <source>Redirect URIs</source>
+        <translation>Mga redirect URI</translation>
+    </message>
+    <message>
+        <source>One address per line. Authorization codes and tokens are only ever sent to one of these addresses, compared exactly; an http address on 127.0.0.1 or [::1] matches with any port (desktop applications). A public client may use https, a loopback address or a scheme in reverse domain order, such as com.example.app:/oauth/callback.</source>
+        <translation>Isang address bawat linya. Ang mga authorization code at token ay ipinapadala lamang sa isa sa mga address na ito, na eksaktong ikinukumpara; ang http address sa 127.0.0.1 o [::1] ay tumutugma sa anumang port (mga desktop application). Ang pampublikong client ay maaaring gumamit ng https, isang loopback address o isang scheme sa baligtad na pagkakasunod ng domain, gaya ng com.example.app:/oauth/callback.</translation>
+    </message>
+    <message>
+        <source>None: a public client (PKCE with S256)</source>
+        <translation>Wala: isang pampublikong client (PKCE na may S256)</translation>
+    </message>
+    <message>
+        <source>Name the application, choose its type and give the addresses it receives users back at after they authorized it. Its client identifier and, for a confidential client, its secret are made when you store it, and shown on its page.</source>
+        <translation>Pangalanan ang application, piliin ang uri nito at ibigay ang mga address kung saan nito ibinabalik ang mga user pagkatapos nilang i-authorize ito. Ang identifier ng client nito at, para sa kumpidensyal na client, ang secret nito ay ginagawa kapag sine-save mo ito, at ipinapakita sa pahina nito.</translation>
     </message>
 </context>
 <context>

@@ -1267,6 +1267,7 @@ CREATE TABLE IF NOT EXISTS ezprest_authcode (
   code_challenge_method character varying(10) DEFAULT NULL,
   expirytime bigint DEFAULT 0 NOT NULL,
   id character varying(200) DEFAULT '' NOT NULL,
+  redirect_uri text,
   scope character varying(200) DEFAULT NULL,
   user_id integer DEFAULT 0 NOT NULL,
   PRIMARY KEY ( id )
@@ -1295,6 +1296,7 @@ CREATE TABLE IF NOT EXISTS ezprest_clients (
   id integer DEFAULT NEXT VALUE FOR ezprest_clients_id_seq NOT NULL,
   name character varying(100) DEFAULT NULL,
   owner_id integer DEFAULT 0 NOT NULL,
+  redirect_uris text,
   updated integer DEFAULT 0 NOT NULL,
   "version" integer DEFAULT 0 NOT NULL,
   PRIMARY KEY ( id ),
@@ -1311,6 +1313,16 @@ CREATE TABLE IF NOT EXISTS ezprest_token (
   PRIMARY KEY ( id )
 );
 CREATE INDEX token_client_id ON ezprest_token ( client_id );
+
+
+CREATE TABLE IF NOT EXISTS ezprest_token_rotated (
+  client_id character varying(200) DEFAULT '' NOT NULL,
+  expirytime bigint DEFAULT 0 NOT NULL,
+  id character varying(200) DEFAULT '' NOT NULL,
+  user_id integer DEFAULT 0 NOT NULL,
+  PRIMARY KEY ( id )
+);
+CREATE INDEX token_rotated_expirytime ON ezprest_token_rotated ( expirytime );
 
 
 CREATE SEQUENCE expapikey_id_seq AS INTEGER START WITH 1;

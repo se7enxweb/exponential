@@ -148,7 +148,7 @@ Copyright (C) 1999 - 2014 eZ Systems AS. See [COPYRIGHT.md](COPYRIGHT.md) and
 
 ## Fork Exponential: your own copy, kept in sync
 
-Want Exponential under your own GitHub organization, to build on it, review every change before it reaches you,
+Want Exponential under your own GitHub or GitLab organization, to build on it, review every change before it reaches you,
 or keep a long-term copy for your clients? Use **[fork-exponential](https://github.com/se7enxweb/fork-exponential)**.
 
 Exponential is spread over many repositories: the kernel, its libraries, extensions, themes, clients, apps and
@@ -163,6 +163,11 @@ fork-exponential fork   --required --target=my-org             # fork what a wor
 fork-exponential status --required --target=my-org             # how far each fork is ahead or behind
 fork-exponential sync   --required --target=my-org             # bring every fork up to date
 ```
+
+It works across hosts in any direction: GitHub to GitHub, GitHub to GitLab, GitLab to GitLab and GitLab back to
+GitHub, including a self-hosted GitLab, with Gitea and Forgejo as targets too. Re-syncing an existing pair never
+overwrites history that has diverged unless you ask for it with `--force-with-lease`, and `--two-way` sends your own
+commits back the other way.
 
 That makes even very large upstream changes easy to follow from a distance: `status` shows at a glance which of
 your forks are behind and by how much, and `sync` brings all of them forward in one run instead of one repository

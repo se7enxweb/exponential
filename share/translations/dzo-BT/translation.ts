@@ -55222,6 +55222,14 @@ your account.</source>
         <source>The application %application_name% has requested access to this website on your behalf.</source>
         <translation>ཉེར་སྤྱོད་ %application_name% གིས་ ཁྱོད་རང་གི་ཚབ་ལུ་དྲྭ་ཚིགས་འདི་ལུ་འཛུལ་ཞུགས་ཀྱི་ཞུ་བ་འབད་ཡི།</translation>
     </message>
+    <message>
+        <source>After you authorize it, you are sent back to %target.</source>
+        <translation>ཁྱོད་ཀྱིས་དེ་ལུ་དབང་བསྒྱུར་འབད་ཞིནམ་ལས་ ཁྱོད་ %target ལུ་ལོག་གཏང་འོང་།</translation>
+    </message>
+    <message>
+        <source>an app on this device</source>
+        <translation>ཐབས་འཕྲུལ་འདི་གུ་གི་གློག་རིམ་ཅིག</translation>
+    </message>
 </context>
 <context>
     <name>extension/oauth/authorize</name>
@@ -62188,6 +62196,42 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>The endpoint URI must be an absolute address, such as https://app.example.com/callback.</source>
         <translation>མཇུག་ཚེག URI འདི་ https://app.example.com/callback བཟུམ་མའི་ཁ་བྱང་ཧྲིལ་བུ་ཨིན་དགོ།</translation>
+    </message>
+    <message>
+        <source>Client type</source>
+        <translation>མཁོ་ཞུ་པའི་དབྱེ་བ།</translation>
+    </message>
+    <message>
+        <source>Confidential: a server application that keeps a client secret</source>
+        <translation>གསང་བ། མཁོ་ཞུ་པའི་གསང་བ་བཞག་མི་ སར་བར་གློག་རིམ།</translation>
+    </message>
+    <message>
+        <source>Public: a mobile, desktop or browser application without a secret</source>
+        <translation>མང་ཚོགས། གསང་བ་མེད་པའི་ ལག་ཐོགས་ ཅོག་སྟེང་ ཡང་ན་ བརྡ་འཚོལ་ཆས་ཀྱི་གློག་རིམ།</translation>
+    </message>
+    <message>
+        <source>A public client has no secret and must sign users in with PKCE (S256). Choose it for apps installed on devices and for single-page web applications. The type cannot be changed later.</source>
+        <translation>མང་ཚོགས་ཀྱི་མཁོ་ཞུ་པ་ལུ་ གསང་བ་མེད་ ལག་ལེན་པ་ཚུ་ PKCE (S256) གིས་ ནང་བསྐྱོད་འབད་དགོ། ཐབས་འཕྲུལ་གུ་ གཞི་བཙུགས་འབད་མི་ གློག་རིམ་དང་ ཤོག་ལེབ་གཅིག་གི་ ཝེབ་གློག་རིམ་ཚུ་གི་དོན་ལུ་ འདི་གདམ་ཁ་རྐྱབ། དབྱེ་བ་ ཤུལ་ལས་ སོར་མི་ཚུགས།</translation>
+    </message>
+    <message>
+        <source>Leave empty for a random identifier. A public application that is the same everywhere, such as the Exponential App, uses a fixed one (exponential-app): 3 to 64 letters, digits, dots, hyphens or underscores.</source>
+        <translation>ངོས་འཛིན་རྟགས་ གང་བྱུང་གི་དོན་ལུ་ སྟོངམ་བཞག ག་ཏེ་ཡང་ འདྲ་མཉམ་ཨིན་པའི་ མང་ཚོགས་གློག་རིམ་ དཔེར་ན་ Exponential App གིས་ གཏན་འཇགས་ཅིག་ལག་ལེན་འཐབ (exponential-app)། ཡིག་འབྲུ་ ཨང་ ཚེག་ ཐིག་ཕྲན་ ཡང་ན་ འོག་ཐིག་ 3 ལས་ 64 ཚུན།</translation>
+    </message>
+    <message>
+        <source>Redirect URIs</source>
+        <translation>ལོག་སྟེ་གཏང་ནིའི་ URI ཚུ།</translation>
+    </message>
+    <message>
+        <source>One address per line. Authorization codes and tokens are only ever sent to one of these addresses, compared exactly; an http address on 127.0.0.1 or [::1] matches with any port (desktop applications). A public client may use https, a loopback address or a scheme in reverse domain order, such as com.example.app:/oauth/callback.</source>
+        <translation>གྲལ་ཐིག་རེ་ལུ་ ཁ་བྱང་གཅིག ཆོག་ཐམ་ཨང་རྟགས་དང་ token ཚུ་ ཁ་བྱང་འདི་ཚུ་གི་ནང་ལས་ གཅིག་ལུ་རྐྱངམ་ཅིག་གཏངམ་ཨིན་ ཏག་ཏག་ག་བསྡུར་འབདཝ་ཨིན། 127.0.0.1 ཡང་ན་ [::1] གུ་གི་ http ཁ་བྱང་ port ག་ཅི་ལུ་ཡང་མཐུནམ་ཨིན (ཅོག་སྟེང་གློག་རིམ)། མང་ཚོགས་ཀྱི་མཁོ་ཞུ་པ་གིས་ https དང་ loopback ཁ་བྱང་ ཡང་ན་ ཌོ་མེན་གོ་རིམ་ལོག་མི་ scheme ཅིག་ལག་ལེན་འཐབ་ཆོག དཔེར་ན་ com.example.app:/oauth/callback།</translation>
+    </message>
+    <message>
+        <source>None: a public client (PKCE with S256)</source>
+        <translation>མེདཔ། མང་ཚོགས་ཀྱི་མཁོ་ཞུ་པ (S256 དང་གཅིག་ཁར་ PKCE)</translation>
+    </message>
+    <message>
+        <source>Name the application, choose its type and give the addresses it receives users back at after they authorized it. Its client identifier and, for a confidential client, its secret are made when you store it, and shown on its page.</source>
+        <translation>གློག་རིམ་ལུ་མིང་བཏགས་ དེའི་དབྱེ་བ་གདམ་ཁ་རྐྱབ་ཞིནམ་ལས་ ལག་ལེན་པ་ཚུ་གིས་ ཆོག་ཐམ་བྱིན་ཞིནམ་ལས་ དེ་གིས་ ཁོང་ཚུ་ལོག་གཏང་སའི་ ཁ་བྱང་ཚུ་བྱིན། དེའི་མཁོ་ཞུ་པའི་ངོས་འཛིན་རྟགས་དང་ གསང་བའི་མཁོ་ཞུ་པ་ཨིན་པ་ཅིན་ དེའི་གསང་བ་ སྲུང་བཞག་འབད་བའི་སྐབས་ བཟོཝ་ཨིན་ དེའི་ཤོག་ལེབ་གུ་སྟོནམ་ཨིན།</translation>
     </message>
 </context>
 <context>

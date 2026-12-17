@@ -48029,6 +48029,14 @@ ze wskazówkami zawartymi w tej wiadomości.</translation>
         <source>The application %application_name% has requested access to this website on your behalf.</source>
         <translation>Aplikacja %application_name% poprosiła o dostęp do tej witryny w imieniu bieżącego użytkownika.</translation>
     </message>
+    <message>
+        <source>After you authorize it, you are sent back to %target.</source>
+        <translation>Po autoryzacji zostaniesz przekierowany z powrotem do %target.</translation>
+    </message>
+    <message>
+        <source>an app on this device</source>
+        <translation>aplikacja na tym urządzeniu</translation>
+    </message>
 </context>
 <context>
     <name>extension/oauth/authorize</name>
@@ -63374,6 +63382,42 @@ Należy zmienić klasę węzła za pomocą funkcji zamiany.</translation>
     <message>
         <source>Required</source>
         <translation>Wymagane</translation>
+    </message>
+    <message>
+        <source>Client type</source>
+        <translation>Typ klienta</translation>
+    </message>
+    <message>
+        <source>Confidential: a server application that keeps a client secret</source>
+        <translation>Poufny: aplikacja serwerowa, która przechowuje klucz tajny klienta</translation>
+    </message>
+    <message>
+        <source>Public: a mobile, desktop or browser application without a secret</source>
+        <translation>Publiczny: aplikacja mobilna, desktopowa lub przeglądarkowa bez klucza tajnego</translation>
+    </message>
+    <message>
+        <source>A public client has no secret and must sign users in with PKCE (S256). Choose it for apps installed on devices and for single-page web applications. The type cannot be changed later.</source>
+        <translation>Klient publiczny nie ma klucza tajnego i musi logować użytkowników za pomocą PKCE (S256). Wybierz go dla aplikacji instalowanych na urządzeniach i dla jednostronicowych aplikacji internetowych. Typu nie można później zmienić.</translation>
+    </message>
+    <message>
+        <source>Leave empty for a random identifier. A public application that is the same everywhere, such as the Exponential App, uses a fixed one (exponential-app): 3 to 64 letters, digits, dots, hyphens or underscores.</source>
+        <translation>Pozostaw puste, aby uzyskać losowy identyfikator. Aplikacja publiczna, która wszędzie jest taka sama, jak Exponential App, używa stałego (exponential-app): od 3 do 64 liter, cyfr, kropek, łączników lub podkreśleń.</translation>
+    </message>
+    <message>
+        <source>Redirect URIs</source>
+        <translation>Adresy URI przekierowania</translation>
+    </message>
+    <message>
+        <source>One address per line. Authorization codes and tokens are only ever sent to one of these addresses, compared exactly; an http address on 127.0.0.1 or [::1] matches with any port (desktop applications). A public client may use https, a loopback address or a scheme in reverse domain order, such as com.example.app:/oauth/callback.</source>
+        <translation>Jeden adres w wierszu. Kody autoryzacji i tokeny są wysyłane wyłącznie na jeden z tych adresów, porównywanych dokładnie; adres http na 127.0.0.1 lub [::1] pasuje przy dowolnym porcie (aplikacje desktopowe). Klient publiczny może używać https, adresu pętli zwrotnej lub schematu w odwróconej kolejności domeny, np. com.example.app:/oauth/callback.</translation>
+    </message>
+    <message>
+        <source>None: a public client (PKCE with S256)</source>
+        <translation>Brak: klient publiczny (PKCE z S256)</translation>
+    </message>
+    <message>
+        <source>Name the application, choose its type and give the addresses it receives users back at after they authorized it. Its client identifier and, for a confidential client, its secret are made when you store it, and shown on its page.</source>
+        <translation>Nazwij aplikację, wybierz jej typ i podaj adresy, na które odsyła użytkowników po jej autoryzacji. Jej identyfikator klienta oraz, w przypadku klienta poufnego, klucz tajny są tworzone podczas zapisywania i wyświetlane na jej stronie.</translation>
     </message>
 </context>
 <context>

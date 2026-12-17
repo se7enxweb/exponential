@@ -55222,6 +55222,14 @@ your account.</source>
         <source>The application %application_name% has requested access to this website on your behalf.</source>
         <translation>%application_name% යෙදුම ඔබ වෙනුවෙන් මෙම වෙබ් අඩවියට ප්‍රවේශය ඉල්ලා ඇත.</translation>
     </message>
+    <message>
+        <source>After you authorize it, you are sent back to %target.</source>
+        <translation>ඔබ එයට අවසර දුන් පසු, ඔබව %target වෙත ආපසු යවනු ලැබේ.</translation>
+    </message>
+    <message>
+        <source>an app on this device</source>
+        <translation>මෙම උපාංගයේ යෙදුමක්</translation>
+    </message>
 </context>
 <context>
     <name>extension/oauth/authorize</name>
@@ -62188,6 +62196,42 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>The endpoint URI must be an absolute address, such as https://app.example.com/callback.</source>
         <translation>අන්ත ලක්ෂ්‍ය URI එක https://app.example.com/callback වැනි නිරපේක්ෂ ලිපිනයක් විය යුතුය.</translation>
+    </message>
+    <message>
+        <source>Client type</source>
+        <translation>සේවාලාභී වර්ගය</translation>
+    </message>
+    <message>
+        <source>Confidential: a server application that keeps a client secret</source>
+        <translation>රහසිගත: සේවාලාභී රහස තබා ගන්නා සේවාදායක යෙදුමක්</translation>
+    </message>
+    <message>
+        <source>Public: a mobile, desktop or browser application without a secret</source>
+        <translation>පොදු: රහසක් නොමැති ජංගම, ඩෙස්ක්ටොප් හෝ බ්‍රවුසර යෙදුමක්</translation>
+    </message>
+    <message>
+        <source>A public client has no secret and must sign users in with PKCE (S256). Choose it for apps installed on devices and for single-page web applications. The type cannot be changed later.</source>
+        <translation>පොදු සේවාලාභියෙකුට රහසක් නැති අතර එය පරිශීලකයින් PKCE (S256) සමඟ පුරනය කළ යුතුය. උපාංගවල ස්ථාපනය කළ යෙදුම් සහ තනි පිටු වෙබ් යෙදුම් සඳහා එය තෝරන්න. වර්ගය පසුව වෙනස් කළ නොහැක.</translation>
+    </message>
+    <message>
+        <source>Leave empty for a random identifier. A public application that is the same everywhere, such as the Exponential App, uses a fixed one (exponential-app): 3 to 64 letters, digits, dots, hyphens or underscores.</source>
+        <translation>අහඹු හඳුන්වනයක් සඳහා හිස්ව තබන්න. සෑම තැනකම එක හා සමාන පොදු යෙදුමක්, Exponential App වැනි, ස්ථාවර හඳුන්වනයක් භාවිත කරයි (exponential-app): අකුරු, ඉලක්කම්, තිත්, යා ඉරි හෝ යටි ඉරි 3 සිට 64 දක්වා.</translation>
+    </message>
+    <message>
+        <source>Redirect URIs</source>
+        <translation>යළි යොමු URI</translation>
+    </message>
+    <message>
+        <source>One address per line. Authorization codes and tokens are only ever sent to one of these addresses, compared exactly; an http address on 127.0.0.1 or [::1] matches with any port (desktop applications). A public client may use https, a loopback address or a scheme in reverse domain order, such as com.example.app:/oauth/callback.</source>
+        <translation>පේළියකට එක් ලිපිනයක්. අවසර කේත සහ ටෝකන යවනු ලබන්නේ මෙම ලිපිනවලින් එකකට පමණි, ඒවා නිවැරදිව සසඳනු ලැබේ; 127.0.0.1 හෝ [::1] මත http ලිපිනයක් ඕනෑම තොටක් සමඟ ගැළපේ (ඩෙස්ක්ටොප් යෙදුම්). පොදු සේවාලාභියෙකුට https, loopback ලිපිනයක් හෝ ප්‍රතිලෝම වසම් අනුපිළිවෙලින් යෝජනා ක්‍රමයක් භාවිත කළ හැක, උදා. com.example.app:/oauth/callback.</translation>
+    </message>
+    <message>
+        <source>None: a public client (PKCE with S256)</source>
+        <translation>කිසිවක් නැත: පොදු සේවාලාභියෙක් (S256 සමඟ PKCE)</translation>
+    </message>
+    <message>
+        <source>Name the application, choose its type and give the addresses it receives users back at after they authorized it. Its client identifier and, for a confidential client, its secret are made when you store it, and shown on its page.</source>
+        <translation>යෙදුම නම් කරන්න, එහි වර්ගය තෝරන්න සහ පරිශීලකයින් අවසර දුන් පසු එය ඔවුන් ආපසු යවන ලිපින ලබා දෙන්න. එහි සේවාලාභී හඳුන්වනය සහ, රහසිගත සේවාලාභියෙකු සඳහා, එහි රහස ඔබ එය සුරකින විට සාදනු ලබන අතර එහි පිටුවේ පෙන්වනු ලැබේ.</translation>
     </message>
 </context>
 <context>

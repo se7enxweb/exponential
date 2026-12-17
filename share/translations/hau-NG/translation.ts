@@ -55201,6 +55201,14 @@ asusunka.</translation>
         <source>The application %application_name% has requested access to this website on your behalf.</source>
         <translation>Aikace-aikacen %application_name% ya nemi samun dama ga wannan shafin yanar gizo a madadinka.</translation>
     </message>
+    <message>
+        <source>After you authorize it, you are sent back to %target.</source>
+        <translation>Bayan ka ba ta izini, za a mayar da kai zuwa %target.</translation>
+    </message>
+    <message>
+        <source>an app on this device</source>
+        <translation>wata manhaja a wannan na&apos;urar</translation>
+    </message>
 </context>
 <context>
     <name>extension/oauth/authorize</name>
@@ -62167,6 +62175,42 @@ Za a buƙaci a canza rukunin kumburin ta amfani da aikin musanya.</translation>
     <message>
         <source>The endpoint URI must be an absolute address, such as https://app.example.com/callback.</source>
         <translation>URI na endpoint dole ne ya zama cikakken adireshi, kamar https://app.example.com/callback.</translation>
+    </message>
+    <message>
+        <source>Client type</source>
+        <translation>Nau&apos;in abokin ciniki</translation>
+    </message>
+    <message>
+        <source>Confidential: a server application that keeps a client secret</source>
+        <translation>Na sirri: manhajar sabar da ke adana sirrin abokin ciniki</translation>
+    </message>
+    <message>
+        <source>Public: a mobile, desktop or browser application without a secret</source>
+        <translation>Na jama&apos;a: manhajar wayar hannu, kwamfuta ko burauza ba tare da sirri ba</translation>
+    </message>
+    <message>
+        <source>A public client has no secret and must sign users in with PKCE (S256). Choose it for apps installed on devices and for single-page web applications. The type cannot be changed later.</source>
+        <translation>Abokin ciniki na jama&apos;a ba shi da sirri kuma dole ne ya shigar da masu amfani da PKCE (S256). Zaɓe shi don manhajojin da aka girka a na&apos;urori da kuma manhajojin yanar gizo masu shafi ɗaya. Ba za a iya canza nau&apos;in daga baya ba.</translation>
+    </message>
+    <message>
+        <source>Leave empty for a random identifier. A public application that is the same everywhere, such as the Exponential App, uses a fixed one (exponential-app): 3 to 64 letters, digits, dots, hyphens or underscores.</source>
+        <translation>Bar shi babu komai don mai ganewa bazuwar. Manhaja ta jama&apos;a da take iri ɗaya a ko&apos;ina, kamar Exponential App, tana amfani da tsayayye (exponential-app): haruffa, lambobi, ɗigo, karan haɗi ko karan ƙasa 3 zuwa 64.</translation>
+    </message>
+    <message>
+        <source>Redirect URIs</source>
+        <translation>URI na turawa</translation>
+    </message>
+    <message>
+        <source>One address per line. Authorization codes and tokens are only ever sent to one of these addresses, compared exactly; an http address on 127.0.0.1 or [::1] matches with any port (desktop applications). A public client may use https, a loopback address or a scheme in reverse domain order, such as com.example.app:/oauth/callback.</source>
+        <translation>Adireshi ɗaya a kowane layi. Ana aika lambobin izini da alamomi kawai zuwa ɗaya daga cikin waɗannan adiresoshin, ana kwatanta su daidai; adireshin http a kan 127.0.0.1 ko [::1] yana dacewa da kowace tashar sadarwa (port) (manhajojin kwamfuta). Abokin ciniki na jama&apos;a zai iya amfani da https, adireshin loopback ko tsari a jerin yanki da aka juya, kamar com.example.app:/oauth/callback.</translation>
+    </message>
+    <message>
+        <source>None: a public client (PKCE with S256)</source>
+        <translation>Babu: abokin ciniki na jama&apos;a (PKCE tare da S256)</translation>
+    </message>
+    <message>
+        <source>Name the application, choose its type and give the addresses it receives users back at after they authorized it. Its client identifier and, for a confidential client, its secret are made when you store it, and shown on its page.</source>
+        <translation>Sanya wa manhajar suna, zaɓi nau&apos;inta kuma ka ba da adiresoshin da take mayar da masu amfani bayan sun ba ta izini. Ana ƙirƙirar mai ganewa na abokin cinikinta da, ga abokin ciniki na sirri, sirrinta lokacin da ka adana ta, kuma ana nuna su a shafinta.</translation>
     </message>
 </context>
 <context>

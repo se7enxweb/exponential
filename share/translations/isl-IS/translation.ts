@@ -55161,6 +55161,14 @@ reikninginn þinn.</translation>
         <source>The application %application_name% has requested access to this website on your behalf.</source>
         <translation>Forritið %application_name% hefur beðið um aðgang að þessum vef fyrir þína hönd.</translation>
     </message>
+    <message>
+        <source>After you authorize it, you are sent back to %target.</source>
+        <translation>Eftir að þú heimilar það ertu sendur aftur á %target.</translation>
+    </message>
+    <message>
+        <source>an app on this device</source>
+        <translation>forrit á þessu tæki</translation>
+    </message>
 </context>
 <context>
     <name>extension/oauth/authorize</name>
@@ -62127,6 +62135,42 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>The endpoint URI must be an absolute address, such as https://app.example.com/callback.</source>
         <translation>URI-endapunkturinn verður að vera algild slóð, t.d. https://app.example.com/callback.</translation>
+    </message>
+    <message>
+        <source>Client type</source>
+        <translation>Tegund biðlara</translation>
+    </message>
+    <message>
+        <source>Confidential: a server application that keeps a client secret</source>
+        <translation>Trúnaðar: netþjónsforrit sem geymir leyndarmál biðlara</translation>
+    </message>
+    <message>
+        <source>Public: a mobile, desktop or browser application without a secret</source>
+        <translation>Opið: farsíma-, borðtölvu- eða vafraforrit án leyndarmáls</translation>
+    </message>
+    <message>
+        <source>A public client has no secret and must sign users in with PKCE (S256). Choose it for apps installed on devices and for single-page web applications. The type cannot be changed later.</source>
+        <translation>Opinn biðlari hefur ekkert leyndarmál og verður að skrá notendur inn með PKCE (S256). Veldu hann fyrir forrit sem eru sett upp á tækjum og fyrir vefforrit á einni síðu. Ekki er hægt að breyta tegundinni síðar.</translation>
+    </message>
+    <message>
+        <source>Leave empty for a random identifier. A public application that is the same everywhere, such as the Exponential App, uses a fixed one (exponential-app): 3 to 64 letters, digits, dots, hyphens or underscores.</source>
+        <translation>Skildu eftir autt fyrir handahófskennt auðkenni. Opið forrit sem er eins alls staðar, eins og Exponential App, notar fast auðkenni (exponential-app): 3 til 64 bókstafir, tölustafir, punktar, bandstrik eða undirstrik.</translation>
+    </message>
+    <message>
+        <source>Redirect URIs</source>
+        <translation>Framsendingar-URI</translation>
+    </message>
+    <message>
+        <source>One address per line. Authorization codes and tokens are only ever sent to one of these addresses, compared exactly; an http address on 127.0.0.1 or [::1] matches with any port (desktop applications). A public client may use https, a loopback address or a scheme in reverse domain order, such as com.example.app:/oauth/callback.</source>
+        <translation>Eitt vistfang í hverri línu. Heimildarkóðar og tókar eru aðeins sendir á eitt þessara vistfanga, borin saman nákvæmlega; http-vistfang á 127.0.0.1 eða [::1] passar við hvaða gátt sem er (borðtölvuforrit). Opinn biðlari má nota https, bakhringsvistfang eða skema í öfugri lénaröð, til dæmis com.example.app:/oauth/callback.</translation>
+    </message>
+    <message>
+        <source>None: a public client (PKCE with S256)</source>
+        <translation>Ekkert: opinn biðlari (PKCE með S256)</translation>
+    </message>
+    <message>
+        <source>Name the application, choose its type and give the addresses it receives users back at after they authorized it. Its client identifier and, for a confidential client, its secret are made when you store it, and shown on its page.</source>
+        <translation>Gefðu forritinu nafn, veldu tegund þess og tilgreindu vistföngin sem það sendir notendur aftur á eftir að þeir hafa heimilað það. Auðkenni biðlara og, fyrir trúnaðarbiðlara, leyndarmál þess verða til þegar þú vistar það og birtast á síðu þess.</translation>
     </message>
 </context>
 <context>
