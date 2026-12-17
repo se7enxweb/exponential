@@ -3675,7 +3675,7 @@ a4048f8ac59e8dfa64b8412d8b751c1f  doc/changelogs/6.0/6.0.6.md
 47413b72481c822a7a6b621d984e9a62  doc/changelogs/6.0/6.0.8.md
 610b48c7a8a5bad574fbee57d4ec8ea0  doc/changelogs/6.0/6.0.9.md
 406db7d7822370489aedaea8e3e829d0  doc/changelogs/6.0/unreleased/README.md
-3fa148f1ae4c1859d019da9cb6f954c9  doc/changelogs/6.0/unreleased/oauth-client-postgresql-and-console.md
+a41ab01eaeec2027950d91fe701d1a16  doc/changelogs/6.0/unreleased/oauth-client-postgresql-and-console.md
 16e70da72703957885d94fd2f97a0a25  doc/changelogs/README.md
 0c1895951409ad84bf2e63a6b5e9822c  doc/changelogs/extensions/AdminAid.md
 783edefb5d438cf48e79587a0e5de7d0  doc/changelogs/extensions/README.md
@@ -26058,7 +26058,7 @@ cbe9a08c29ffd2a90e2f051e3f6cb388  ezpm.php
 855e225a60e154204dde78feafe5d1b5  ezpublish.cron
 91b1aa0e8f21ce629c9cf29eef5a4569  favicon.ico
 abafa2d6977dcbcb1f05a13dbf40a6f8  index.js
-f5b5f06221a271e2d71ad696c3c26a3a  index.php
+b4227db583e37fdd622ed6cca1821396  index.php
 c152df423c6b74ee65b5bb3bb295551f  index_cluster.php
 6569b144dc9e9b6eedf926abe8c397c1  index_image.php
 c77419e5d2bef3925fd14205557cedb8  index_rest.php
@@ -32471,6 +32471,7 @@ d23d66b42dce409d8e68bf7a8bb3b8e7  tests/tests/kernel/private/oauth/expOAuthPubli
 a90367187d6a8404d955ad84b2875146  tests/tests/kernel/private/rest/abstract_test.php
 40a09bfb865ccfaf0b604672e24d5780  tests/tests/kernel/private/rest/application_cache_test.php
 66f52a631c5b315ed67ef8ae99df545b  tests/tests/kernel/private/rest/controller_test.php
+0770d070df04a9d2c5fc80ea05c9c9f4  tests/tests/kernel/private/rest/expRestWellKnownIndexFallbackTest.php
 2e96ad70e4c1619decb93fe6ea5c279a  tests/tests/kernel/private/rest/ezpMvcConfigurationUriPrefixTest.php
 109c93d627e45405273d19c89651a674  tests/tests/kernel/private/rest/ezpRestHttpRequestParserRecordedRequestsTest.php
 6d08d242f62519b86c2aa230aa438bed  tests/tests/kernel/private/rest/ezpRestHttpResponseWriterStatusLineTest.php
