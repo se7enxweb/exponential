@@ -71,7 +71,7 @@ class expApiHealthOperationsTest extends PHPUnit\Framework\TestCase
             function ( $id ) { return strpos( $id, 'health.' ) === 0; } ) ) );
         $this->assertContains( 'expApiHealthOperations', expApiOperationCatalogue::listSetting( 'ProviderList' ) );
         $this->assertNotContains( 'health', expApiOperationCatalogue::listSetting( 'EnabledSetList' ), 'off by default' );
-        $document = expContentApiOpenApi::core()->withOperations( $catalogue )->document();
+        $document = expContentApiOpenApi::contentApi()->withOperations( $catalogue )->document();
         $this->assertSame( 'healthReady', $document['paths']['/health/ready']['get']['operationId'] );
     }
 

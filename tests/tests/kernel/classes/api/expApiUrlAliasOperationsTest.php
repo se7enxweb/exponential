@@ -75,7 +75,7 @@ class expApiUrlAliasOperationsTest extends PHPUnit\Framework\TestCase
             if ( $writes === 'mutation' )
                 $this->assertSame( 'edit', $operation['scope'], $id );
         }
-        $document = expContentApiOpenApi::core()->withOperations( $catalogue )->document();
+        $document = expContentApiOpenApi::contentApi()->withOperations( $catalogue )->document();
         $this->assertSame( 'urlaliasesNodeRemove', $document['paths']['/urlaliases/nodes/{nodeId}/aliases/{key}']['delete']['operationId'] );
         $this->assertSame( 1, preg_match( '/' . expApiUrlAliasOperations::KEY_PATTERN . '/', '0.' . md5( 'about' ) . '.eng-US' ), 'the key of the page\'s checkboxes' );
     }

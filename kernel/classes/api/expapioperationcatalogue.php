@@ -229,6 +229,76 @@ class expApiOperationCatalogue
     }
 
     /**
+     * The catalogue of the kernel's own contract (the core and extended documents of share/api): the providers the
+     * kernel's settings/rest.ini lists, without the ones extensions add, and without a provider whose inKernelContract()
+     * says no (tron needs its extension; the services bridge offers what each site allowlists). Every operation a
+     * provider offers only under a condition (a setting, a table) is in it: providers list them while
+     * buildingReference() is true. The same on every installation and in CI, whatever is installed or switched on;
+     * expApiKernelReferenceTest checks that.
+     *
+     * @return self
+     */
+    public static function kernelReference()
+    {
+        $providers = array();
+        foreach ( array_unique( array_merge( array( 'expApiCoreOperations' ), self::kernelProviderList() ) ) as $class )
+        {
+            if ( !class_exists( $class ) || !is_subclass_of( $class, 'expApiOperationProvider' ) )
+                continue;
+            $provider = new $class();
+            if ( method_exists( $provider, 'inKernelContract' ) && !$provider->inKernelContract() )
+                continue;
+            if ( $provider->isAvailable() )
+                $providers[] = $provider;
+        }
+        // operations a site offers only where a setting or a table allows them (sessions, deletion requests, edit locks)
+        // are part of the contract: a client is generated once for every site
+        self::$buildingReference = true;
+        try
+        {
+            return new self( $providers, self::reservedPaths(), self::reservedSchemas() );
+        }
+        finally
+        {
+            self::$buildingReference = false;
+        }
+    }
+
+    /** @var bool kernelReference() is collecting the operations */
+    protected static $buildingReference = false;
+
+    /**
+     * Whether the operations are collected for the kernel's contract documents: a provider then lists the operations
+     * it offers only on some sites (a setting, a table), so the documents are the same wherever they are made.
+     *
+     * @return bool
+     */
+    public static function buildingReference()
+    {
+        return self::$buildingReference;
+    }
+
+    /**
+     * @return string[] ProviderList[] of [ApiOperationSettings] in the kernel's own settings/rest.ini (no override, no
+     *         extension)
+     */
+    public static function kernelProviderList()
+    {
+        $file = dirname( __DIR__, 3 ) . '/settings/rest.ini';
+        $section = '';
+        $list = array();
+        foreach ( is_file( $file ) ? (array)file( $file, FILE_IGNORE_NEW_LINES ) : array() as $line )
+        {
+            $line = trim( $line );
+            if ( preg_match( '/^\[([^\]]+)\]$/', $line, $m ) )
+                $section = $m[1];
+            else if ( $section === 'ApiOperationSettings' && preg_match( '/^ProviderList\[\]=(\S+)$/', $line, $m ) )
+                $list[] = $m[1];
+        }
+        return $list;
+    }
+
+    /**
      * @param string $name
      * @return string[] a list setting of rest.ini [ApiOperationSettings]
      */
