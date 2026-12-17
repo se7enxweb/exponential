@@ -26699,7 +26699,7 @@ a622917738e4dc21066db3f8f9aab65d  kernel/classes/help/content/exphelpcontentexpo
 fc615a2b387abc98cb9215319d355be8  kernel/classes/help/content/exphelpcontentmetadata.php
 f97007880d0298602035840388e62152  kernel/classes/help/content/exphelpcontentpackage.php
 ba329201274dde4f5106b1e0873b3836  kernel/classes/help/content/exphelpcontentprovider.php
-4112986889eff56829baa2d789da37b5  kernel/classes/help/content/exphelpcontentrepository.php
+2cbb003f67aa426662a5f692a6ca4236  kernel/classes/help/content/exphelpcontentrepository.php
 e5c52696870cd062fa8b754ce06b92da  kernel/classes/help/content/exphelpcontentreview.php
 b2a9f09105e121c5d995690ca7e26042  kernel/classes/help/content/exphelpcontentschema.php
 6d12efd1a6c0b5d2a985af0580ed324f  kernel/classes/help/content/exphelpcontentseeder.php
@@ -29402,7 +29402,7 @@ db2bae948264a3a4af9be5be6760321b  settings/debugbar.ini
 f9d765207323a6251af411c9721fc7fd  settings/design.ini
 b244336d7be89b1697f8232f4f0fe201  settings/editorpolicies.ini
 ab00f79238eebe7e595134867213df63  settings/error.ini
-87f6750d55ec3e23713870182ea1405a  settings/exphelp.ini
+6b8583ab0bc1588703d66682f66ca235  settings/exphelp.ini
 890f9e682249b385ae7c879a60f51a79  settings/expqueue.ini
 4209ce0fc8d74237bef6f2415d450959  settings/extendedattributefilter.ini
 e87b6557bf97b4e7a43f052afcca7015  settings/ezxml.ini
@@ -31698,6 +31698,7 @@ eb7c53cc786b39a737e311d291b22f4e  tests/tests/kernel/classes/help/expHelpContent
 c1b2927c92d8a65e168f67f9e4c40ba3  tests/tests/kernel/classes/help/expHelpContentMetaDataTest.php
 67f9865707c6b64878c88b7be82c2d33  tests/tests/kernel/classes/help/expHelpContentPackageTest.php
 31f1bfedeae2e8e5a16242fbff3e9751  tests/tests/kernel/classes/help/expHelpContentReviewTest.php
+a5471b309bd41b73356984236eee9f20  tests/tests/kernel/classes/help/expHelpContentStampCacheTest.php
 b7c2c9338c2f1e5edc7e0b5f85931a41  tests/tests/kernel/classes/help/expHelpContentTest.php
 41c5d4d41cb8189439a0c9709d7669bc  tests/tests/kernel/classes/help/expHelpContentTranslationsTest.php
 7484b0d4f9af0d0dfd92f43bf42034a2  tests/tests/kernel/classes/help/expHelpContentWorkflowTest.php
