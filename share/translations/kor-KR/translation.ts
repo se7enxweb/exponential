@@ -55161,6 +55161,14 @@ your account.</source>
         <source>The application %application_name% has requested access to this website on your behalf.</source>
         <translation>%application_name% 응용 프로그램이 사용자를 대신하여 이 웹 사이트에 대한 액세스를 요청했습니다.</translation>
     </message>
+    <message>
+        <source>After you authorize it, you are sent back to %target.</source>
+        <translation>권한을 부여하면 %target(으)로 돌아갑니다.</translation>
+    </message>
+    <message>
+        <source>an app on this device</source>
+        <translation>이 기기의 앱</translation>
+    </message>
 </context>
 <context>
     <name>extension/oauth/authorize</name>
@@ -62127,6 +62135,42 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>The endpoint URI must be an absolute address, such as https://app.example.com/callback.</source>
         <translation>엔드포인트 URI는 https://app.example.com/callback과 같은 절대 주소여야 합니다.</translation>
+    </message>
+    <message>
+        <source>Client type</source>
+        <translation>클라이언트 유형</translation>
+    </message>
+    <message>
+        <source>Confidential: a server application that keeps a client secret</source>
+        <translation>기밀: 클라이언트 비밀 값을 보관하는 서버 애플리케이션</translation>
+    </message>
+    <message>
+        <source>Public: a mobile, desktop or browser application without a secret</source>
+        <translation>공개: 비밀 값이 없는 모바일, 데스크톱 또는 브라우저 애플리케이션</translation>
+    </message>
+    <message>
+        <source>A public client has no secret and must sign users in with PKCE (S256). Choose it for apps installed on devices and for single-page web applications. The type cannot be changed later.</source>
+        <translation>공개 클라이언트는 비밀 값이 없으며 PKCE(S256)로 사용자를 로그인시켜야 합니다. 기기에 설치되는 앱과 단일 페이지 웹 애플리케이션에 선택하십시오. 유형은 나중에 변경할 수 없습니다.</translation>
+    </message>
+    <message>
+        <source>Leave empty for a random identifier. A public application that is the same everywhere, such as the Exponential App, uses a fixed one (exponential-app): 3 to 64 letters, digits, dots, hyphens or underscores.</source>
+        <translation>무작위 식별자를 사용하려면 비워 두십시오. Exponential App처럼 어디서나 동일한 공개 애플리케이션은 고정 식별자(exponential-app)를 사용합니다: 영문자, 숫자, 점, 하이픈 또는 밑줄 3~64자.</translation>
+    </message>
+    <message>
+        <source>Redirect URIs</source>
+        <translation>리디렉션 URI</translation>
+    </message>
+    <message>
+        <source>One address per line. Authorization codes and tokens are only ever sent to one of these addresses, compared exactly; an http address on 127.0.0.1 or [::1] matches with any port (desktop applications). A public client may use https, a loopback address or a scheme in reverse domain order, such as com.example.app:/oauth/callback.</source>
+        <translation>한 줄에 주소 하나. 인증 코드와 토큰은 정확히 비교된 이 주소 중 하나로만 전송됩니다. 127.0.0.1 또는 [::1]의 http 주소는 모든 포트와 일치합니다(데스크톱 애플리케이션). 공개 클라이언트는 https, 루프백 주소 또는 역방향 도메인 순서의 스킴(예: com.example.app:/oauth/callback)을 사용할 수 있습니다.</translation>
+    </message>
+    <message>
+        <source>None: a public client (PKCE with S256)</source>
+        <translation>없음: 공개 클라이언트(S256을 사용하는 PKCE)</translation>
+    </message>
+    <message>
+        <source>Name the application, choose its type and give the addresses it receives users back at after they authorized it. Its client identifier and, for a confidential client, its secret are made when you store it, and shown on its page.</source>
+        <translation>애플리케이션의 이름을 지정하고 유형을 선택한 다음, 사용자가 승인한 후 사용자를 돌려보낼 주소를 입력하십시오. 클라이언트 식별자와 기밀 클라이언트의 경우 비밀 값은 저장할 때 생성되며 해당 페이지에 표시됩니다.</translation>
     </message>
 </context>
 <context>

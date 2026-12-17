@@ -55201,6 +55201,14 @@ your account.</source>
         <source>The application %application_name% has requested access to this website on your behalf.</source>
         <translation>%application_name% ಅಪ್ಲಿಕೇಶನ್ ನಿಮ್ಮ ಪರವಾಗಿ ಈ ವೆಬ್‌ಸೈಟ್‌ಗೆ ಪ್ರವೇಶವನ್ನು ವಿನಂತಿಸಿದೆ.</translation>
     </message>
+    <message>
+        <source>After you authorize it, you are sent back to %target.</source>
+        <translation>ಇದನ್ನು ಅಧಿಕೃತಗೊಳಿಸಿದ ನಂತರ ನಿಮ್ಮನ್ನು %target ಗೆ ಹಿಂದಿರುಗಿಸಲಾಗುತ್ತದೆ.</translation>
+    </message>
+    <message>
+        <source>an app on this device</source>
+        <translation>ಈ ಸಾಧನದಲ್ಲಿನ ಒಂದು ಆ್ಯಪ್</translation>
+    </message>
 </context>
 <context>
     <name>extension/oauth/authorize</name>
@@ -62167,6 +62175,42 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>The endpoint URI must be an absolute address, such as https://app.example.com/callback.</source>
         <translation>ಎಂಡ್‌ಪಾಯಿಂಟ್ URI ಒಂದು ಸಂಪೂರ್ಣ ವಿಳಾಸವಾಗಿರಬೇಕು, ಉದಾಹರಣೆಗೆ https://app.example.com/callback.</translation>
+    </message>
+    <message>
+        <source>Client type</source>
+        <translation>ಕ್ಲೈಂಟ್ ಪ್ರಕಾರ</translation>
+    </message>
+    <message>
+        <source>Confidential: a server application that keeps a client secret</source>
+        <translation>ಗೋಪ್ಯ: ಕ್ಲೈಂಟ್ ಗುಪ್ತಕೀಯನ್ನು ಇಟ್ಟುಕೊಳ್ಳುವ ಸರ್ವರ್ ಅಪ್ಲಿಕೇಶನ್</translation>
+    </message>
+    <message>
+        <source>Public: a mobile, desktop or browser application without a secret</source>
+        <translation>ಸಾರ್ವಜನಿಕ: ಗುಪ್ತಕೀ ಇಲ್ಲದ ಮೊಬೈಲ್, ಡೆಸ್ಕ್‌ಟಾಪ್ ಅಥವಾ ಬ್ರೌಸರ್ ಅಪ್ಲಿಕೇಶನ್</translation>
+    </message>
+    <message>
+        <source>A public client has no secret and must sign users in with PKCE (S256). Choose it for apps installed on devices and for single-page web applications. The type cannot be changed later.</source>
+        <translation>ಸಾರ್ವಜನಿಕ ಕ್ಲೈಂಟ್‌ಗೆ ಗುಪ್ತಕೀ ಇರುವುದಿಲ್ಲ ಮತ್ತು ಅದು ಬಳಕೆದಾರರನ್ನು PKCE (S256) ಮೂಲಕ ಸೈನ್ ಇನ್ ಮಾಡಿಸಬೇಕು. ಸಾಧನಗಳಲ್ಲಿ ಸ್ಥಾಪಿಸಲಾದ ಆ್ಯಪ್‌ಗಳಿಗೆ ಮತ್ತು ಏಕ-ಪುಟ ವೆಬ್ ಅಪ್ಲಿಕೇಶನ್‌ಗಳಿಗೆ ಇದನ್ನು ಆರಿಸಿ. ಪ್ರಕಾರವನ್ನು ನಂತರ ಬದಲಾಯಿಸಲಾಗುವುದಿಲ್ಲ.</translation>
+    </message>
+    <message>
+        <source>Leave empty for a random identifier. A public application that is the same everywhere, such as the Exponential App, uses a fixed one (exponential-app): 3 to 64 letters, digits, dots, hyphens or underscores.</source>
+        <translation>ಯಾದೃಚ್ಛಿಕ ಗುರುತಿಸುವಿಕೆಗಾಗಿ ಖಾಲಿ ಬಿಡಿ. ಎಲ್ಲೆಡೆ ಒಂದೇ ರೀತಿಯಾಗಿರುವ ಸಾರ್ವಜನಿಕ ಅಪ್ಲಿಕೇಶನ್, ಉದಾಹರಣೆಗೆ Exponential App, ಸ್ಥಿರ ಗುರುತಿಸುವಿಕೆಯನ್ನು ಬಳಸುತ್ತದೆ (exponential-app): 3 ರಿಂದ 64 ಅಕ್ಷರಗಳು, ಅಂಕೆಗಳು, ಚುಕ್ಕೆಗಳು, ಹೈಫನ್‌ಗಳು ಅಥವಾ ಅಂಡರ್‌ಸ್ಕೋರ್‌ಗಳು.</translation>
+    </message>
+    <message>
+        <source>Redirect URIs</source>
+        <translation>ಮರುನಿರ್ದೇಶನ URIಗಳು</translation>
+    </message>
+    <message>
+        <source>One address per line. Authorization codes and tokens are only ever sent to one of these addresses, compared exactly; an http address on 127.0.0.1 or [::1] matches with any port (desktop applications). A public client may use https, a loopback address or a scheme in reverse domain order, such as com.example.app:/oauth/callback.</source>
+        <translation>ಪ್ರತಿ ಸಾಲಿಗೆ ಒಂದು ವಿಳಾಸ. ಅಧಿಕಾರ ಕೋಡ್‌ಗಳು ಮತ್ತು ಟೋಕನ್‌ಗಳನ್ನು ಈ ವಿಳಾಸಗಳಲ್ಲಿ ಒಂದಕ್ಕೆ ಮಾತ್ರ ಕಳುಹಿಸಲಾಗುತ್ತದೆ, ನಿಖರವಾಗಿ ಹೋಲಿಸಲಾಗುತ್ತದೆ; 127.0.0.1 ಅಥವಾ [::1] ನಲ್ಲಿನ http ವಿಳಾಸ ಯಾವುದೇ ಪೋರ್ಟ್‌ನೊಂದಿಗೆ ಹೊಂದುತ್ತದೆ (ಡೆಸ್ಕ್‌ಟಾಪ್ ಅಪ್ಲಿಕೇಶನ್‌ಗಳು). ಸಾರ್ವಜನಿಕ ಕ್ಲೈಂಟ್ https, ಲೂಪ್‌ಬ್ಯಾಕ್ ವಿಳಾಸ ಅಥವಾ ಹಿಮ್ಮುಖ ಡೊಮೇನ್ ಕ್ರಮದ ಸ್ಕೀಮ್ ಬಳಸಬಹುದು, ಉದಾಹರಣೆಗೆ com.example.app:/oauth/callback.</translation>
+    </message>
+    <message>
+        <source>None: a public client (PKCE with S256)</source>
+        <translation>ಯಾವುದೂ ಇಲ್ಲ: ಸಾರ್ವಜನಿಕ ಕ್ಲೈಂಟ್ (S256 ಜೊತೆ PKCE)</translation>
+    </message>
+    <message>
+        <source>Name the application, choose its type and give the addresses it receives users back at after they authorized it. Its client identifier and, for a confidential client, its secret are made when you store it, and shown on its page.</source>
+        <translation>ಅಪ್ಲಿಕೇಶನ್‌ಗೆ ಹೆಸರು ನೀಡಿ, ಅದರ ಪ್ರಕಾರವನ್ನು ಆರಿಸಿ ಮತ್ತು ಬಳಕೆದಾರರು ಅಧಿಕಾರ ನೀಡಿದ ನಂತರ ಅದು ಅವರನ್ನು ಹಿಂದಿರುಗಿಸುವ ವಿಳಾಸಗಳನ್ನು ನೀಡಿ. ಅದರ ಕ್ಲೈಂಟ್ ಗುರುತಿಸುವಿಕೆ ಮತ್ತು, ಗೋಪ್ಯ ಕ್ಲೈಂಟ್‌ಗೆ, ಅದರ ಗುಪ್ತಕೀ ಉಳಿಸುವಾಗ ರಚನೆಯಾಗಿ ಅದರ ಪುಟದಲ್ಲಿ ತೋರಿಸಲಾಗುತ್ತದೆ.</translation>
     </message>
 </context>
 <context>

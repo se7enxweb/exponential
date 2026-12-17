@@ -55222,6 +55222,14 @@ your account.</source>
         <source>The application %application_name% has requested access to this website on your behalf.</source>
         <translation>%application_name% এপ্লিকেচনে আপোনাৰ হৈ এই ৱেবছাইটত প্ৰৱেশৰ অনুৰোধ কৰিছে।</translation>
     </message>
+    <message>
+        <source>After you authorize it, you are sent back to %target.</source>
+        <translation>ইয়াক অনুমোদন কৰাৰ পিছত আপোনাক %target লৈ ঘূৰাই পঠিওৱা হ&apos;ব।</translation>
+    </message>
+    <message>
+        <source>an app on this device</source>
+        <translation>এই ডিভাইচত থকা এটা এপ</translation>
+    </message>
 </context>
 <context>
     <name>extension/oauth/authorize</name>
@@ -62188,6 +62196,42 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>The endpoint URI must be an absolute address, such as https://app.example.com/callback.</source>
         <translation>এণ্ডপইণ্ট URI এটা পূৰ্ণ ঠিকনা হ'ব লাগিব, যেনে https://app.example.com/callback।</translation>
+    </message>
+    <message>
+        <source>Client type</source>
+        <translation>ক্লায়েণ্টৰ প্ৰকাৰ</translation>
+    </message>
+    <message>
+        <source>Confidential: a server application that keeps a client secret</source>
+        <translation>গোপনীয়: ক্লায়েণ্ট গোপন চাবি ৰখা এটা চাৰ্ভাৰ এপ্লিকেচন</translation>
+    </message>
+    <message>
+        <source>Public: a mobile, desktop or browser application without a secret</source>
+        <translation>ৰাজহুৱা: গোপন চাবি নোহোৱা এটা ম&apos;বাইল, ডেস্কটপ বা ব্ৰাউজাৰ এপ্লিকেচন</translation>
+    </message>
+    <message>
+        <source>A public client has no secret and must sign users in with PKCE (S256). Choose it for apps installed on devices and for single-page web applications. The type cannot be changed later.</source>
+        <translation>ৰাজহুৱা ক্লায়েণ্টৰ কোনো গোপন চাবি নাথাকে আৰু ই ব্যৱহাৰকাৰীসকলক PKCE (S256)ৰ সৈতে ছাইন ইন কৰাব লাগিব। ডিভাইচত ইনষ্টল কৰা এপ আৰু একক-পৃষ্ঠাৰ ৱেব এপ্লিকেচনৰ বাবে ইয়াক বাছক। প্ৰকাৰ পিছত সলনি কৰিব নোৱাৰি।</translation>
+    </message>
+    <message>
+        <source>Leave empty for a random identifier. A public application that is the same everywhere, such as the Exponential App, uses a fixed one (exponential-app): 3 to 64 letters, digits, dots, hyphens or underscores.</source>
+        <translation>যাদৃচ্ছিক চিনাক্তকাৰীৰ বাবে খালী ৰাখক। সকলোতে একে থকা ৰাজহুৱা এপ্লিকেচন, যেনে Exponential App, এটা নিৰ্দিষ্ট চিনাক্তকাৰী ব্যৱহাৰ কৰে (exponential-app): ৩ৰ পৰা ৬৪টা আখৰ, অংক, বিন্দু, হাইফেন বা আণ্ডাৰস্ক&apos;ৰ।</translation>
+    </message>
+    <message>
+        <source>Redirect URIs</source>
+        <translation>ৰিডাইৰেক্ট URI</translation>
+    </message>
+    <message>
+        <source>One address per line. Authorization codes and tokens are only ever sent to one of these addresses, compared exactly; an http address on 127.0.0.1 or [::1] matches with any port (desktop applications). A public client may use https, a loopback address or a scheme in reverse domain order, such as com.example.app:/oauth/callback.</source>
+        <translation>প্ৰতি শাৰীত এটা ঠিকনা। কৰ্তৃত্ব প্ৰদান ক&apos;ড আৰু টোকেন কেৱল এই ঠিকনাবোৰৰ এটালৈহে পঠিওৱা হয়, যাৰ হুবহু তুলনা কৰা হয়; 127.0.0.1 বা [::1]ত থকা http ঠিকনা যিকোনো পৰ্টৰ সৈতে মিলে (ডেস্কটপ এপ্লিকেচন)। ৰাজহুৱা ক্লায়েণ্টে https, লুপবেক ঠিকনা বা ওলোটা ড&apos;মেইন ক্ৰমত এটা স্কিম ব্যৱহাৰ কৰিব পাৰে, যেনে com.example.app:/oauth/callback।</translation>
+    </message>
+    <message>
+        <source>None: a public client (PKCE with S256)</source>
+        <translation>একো নাই: ৰাজহুৱা ক্লায়েণ্ট (S256ৰ সৈতে PKCE)</translation>
+    </message>
+    <message>
+        <source>Name the application, choose its type and give the addresses it receives users back at after they authorized it. Its client identifier and, for a confidential client, its secret are made when you store it, and shown on its page.</source>
+        <translation>এপ্লিকেচনটোৰ নাম দিয়ক, ইয়াৰ প্ৰকাৰ বাছক আৰু ব্যৱহাৰকাৰীসকলে কৰ্তৃত্ব দিয়াৰ পিছত ই তেওঁলোকক উভতাই পঠিওৱা ঠিকনাবোৰ দিয়ক। ইয়াৰ ক্লায়েণ্ট চিনাক্তকাৰী আৰু, গোপনীয় ক্লায়েণ্টৰ বাবে, ইয়াৰ গোপন চাবি সংৰক্ষণ কৰোঁতে সৃষ্টি হয় আৰু ইয়াৰ পৃষ্ঠাত দেখুওৱা হয়।</translation>
     </message>
 </context>
 <context>

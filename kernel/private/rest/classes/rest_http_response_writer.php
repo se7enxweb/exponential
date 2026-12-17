@@ -67,6 +67,10 @@ class ezpRestHttpResponseWriter extends ezcMvcHttpResponseWriter
         $status = self::takeStatusCode( $this->headers );
         foreach ( $this->headers as $header => $value )
         {
+            // Vary is merged with one sent before (Vary: Origin of the CORS handling): replacing it lost Origin, so a
+            // cache could give one origin's answer to another
+            if ( strcasecmp( (string)$header, 'Vary' ) === 0 )
+                $value = self::mergeVary( headers_list(), (string)$value );
             header( "$header: $value" );
         }
         if ( $status !== null )
@@ -121,4 +125,33 @@ class ezpRestHttpResponseWriter extends ezcMvcHttpResponseWriter
             (bool)$cookie->httpOnly
         );
     }
+
+    /**
+     * The value of a Vary header that keeps the fields of the Vary headers sent before: each field once (compared
+     * without case), in the order they came, "*" alone when any of them is "*".
+     *
+     * @param string[] $sentHeaders headers_list()
+     * @param string $value the new Vary value
+     * @return string
+     */
+    public static function mergeVary( array $sentHeaders, $value )
+    {
+        $fields = array();
+        $add = function ( $list ) use ( &$fields ) {
+            foreach ( explode( ',', (string)$list ) as $field )
+            {
+                $field = trim( $field );
+                if ( $field !== '' && !isset( $fields[strtolower( $field )] ) )
+                    $fields[strtolower( $field )] = $field;
+            }
+        };
+        foreach ( $sentHeaders as $line )
+        {
+            if ( stripos( (string)$line, 'vary:' ) === 0 )
+                $add( substr( (string)$line, 5 ) );
+        }
+        $add( $value );
+        return isset( $fields['*'] ) ? '*' : implode( ', ', $fields );
+    }
 }
+

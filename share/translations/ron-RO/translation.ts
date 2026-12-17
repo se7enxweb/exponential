@@ -55161,6 +55161,14 @@ activa contul.</translation>
         <source>The application %application_name% has requested access to this website on your behalf.</source>
         <translation>Aplicația %application_name% a solicitat acces la acest site web în numele dumneavoastră.</translation>
     </message>
+    <message>
+        <source>After you authorize it, you are sent back to %target.</source>
+        <translation>După ce o autorizați, veți fi trimis înapoi la %target.</translation>
+    </message>
+    <message>
+        <source>an app on this device</source>
+        <translation>o aplicație de pe acest dispozitiv</translation>
+    </message>
 </context>
 <context>
     <name>extension/oauth/authorize</name>
@@ -62127,6 +62135,42 @@ Va trebui să schimbați clasa nodului folosind funcția de interschimbare.</tra
     <message>
         <source>The endpoint URI must be an absolute address, such as https://app.example.com/callback.</source>
         <translation>URI-ul punctului final trebuie să fie o adresă absolută, de exemplu https://app.example.com/callback.</translation>
+    </message>
+    <message>
+        <source>Client type</source>
+        <translation>Tip de client</translation>
+    </message>
+    <message>
+        <source>Confidential: a server application that keeps a client secret</source>
+        <translation>Confidențial: o aplicație de server care păstrează un secret client</translation>
+    </message>
+    <message>
+        <source>Public: a mobile, desktop or browser application without a secret</source>
+        <translation>Public: o aplicație mobilă, desktop sau de browser fără secret</translation>
+    </message>
+    <message>
+        <source>A public client has no secret and must sign users in with PKCE (S256). Choose it for apps installed on devices and for single-page web applications. The type cannot be changed later.</source>
+        <translation>Un client public nu are secret și trebuie să autentifice utilizatorii cu PKCE (S256). Alegeți-l pentru aplicațiile instalate pe dispozitive și pentru aplicațiile web cu o singură pagină. Tipul nu poate fi schimbat ulterior.</translation>
+    </message>
+    <message>
+        <source>Leave empty for a random identifier. A public application that is the same everywhere, such as the Exponential App, uses a fixed one (exponential-app): 3 to 64 letters, digits, dots, hyphens or underscores.</source>
+        <translation>Lăsați gol pentru un identificator aleatoriu. O aplicație publică ce este aceeași peste tot, cum ar fi Exponential App, folosește unul fix (exponential-app): 3 până la 64 de litere, cifre, puncte, cratime sau liniuțe de subliniere.</translation>
+    </message>
+    <message>
+        <source>Redirect URIs</source>
+        <translation>URI-uri de redirecționare</translation>
+    </message>
+    <message>
+        <source>One address per line. Authorization codes and tokens are only ever sent to one of these addresses, compared exactly; an http address on 127.0.0.1 or [::1] matches with any port (desktop applications). A public client may use https, a loopback address or a scheme in reverse domain order, such as com.example.app:/oauth/callback.</source>
+        <translation>O adresă pe linie. Codurile de autorizare și tokenurile sunt trimise doar către una dintre aceste adrese, comparate exact; o adresă http pe 127.0.0.1 sau [::1] se potrivește cu orice port (aplicații desktop). Un client public poate folosi https, o adresă loopback sau o schemă în ordinea inversă a domeniului, cum ar fi com.example.app:/oauth/callback.</translation>
+    </message>
+    <message>
+        <source>None: a public client (PKCE with S256)</source>
+        <translation>Niciuna: un client public (PKCE cu S256)</translation>
+    </message>
+    <message>
+        <source>Name the application, choose its type and give the addresses it receives users back at after they authorized it. Its client identifier and, for a confidential client, its secret are made when you store it, and shown on its page.</source>
+        <translation>Denumiți aplicația, alegeți-i tipul și indicați adresele la care îi trimite înapoi pe utilizatori după ce aceștia au autorizat-o. Identificatorul ei client și, pentru un client confidențial, secretul ei sunt create când o salvați și afișate pe pagina ei.</translation>
     </message>
 </context>
 <context>

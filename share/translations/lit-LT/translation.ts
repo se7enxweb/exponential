@@ -55161,6 +55161,14 @@ savo paskyrą.</translation>
         <source>The application %application_name% has requested access to this website on your behalf.</source>
         <translation>Programa %application_name% paprašė prieigos prie šios interneto svetainės jūsų vardu.</translation>
     </message>
+    <message>
+        <source>After you authorize it, you are sent back to %target.</source>
+        <translation>Kai ją įgaliosite, būsite grąžinti į %target.</translation>
+    </message>
+    <message>
+        <source>an app on this device</source>
+        <translation>programėlė šiame įrenginyje</translation>
+    </message>
 </context>
 <context>
     <name>extension/oauth/authorize</name>
@@ -62127,6 +62135,42 @@ Turesite pakeisti mazgo klasę naudodami sukeitimo funkciją.</translation>
     <message>
         <source>The endpoint URI must be an absolute address, such as https://app.example.com/callback.</source>
         <translation>Galinio taško URI turi būti absoliutusis adresas, pavyzdžiui, https://app.example.com/callback.</translation>
+    </message>
+    <message>
+        <source>Client type</source>
+        <translation>Kliento tipas</translation>
+    </message>
+    <message>
+        <source>Confidential: a server application that keeps a client secret</source>
+        <translation>Konfidencialus: serverio programa, kuri saugo kliento paslaptį</translation>
+    </message>
+    <message>
+        <source>Public: a mobile, desktop or browser application without a secret</source>
+        <translation>Vieša: mobilioji, darbalaukio ar naršyklės programa be paslapties</translation>
+    </message>
+    <message>
+        <source>A public client has no secret and must sign users in with PKCE (S256). Choose it for apps installed on devices and for single-page web applications. The type cannot be changed later.</source>
+        <translation>Viešas klientas neturi paslapties ir turi prijungti naudotojus naudodamas PKCE (S256). Pasirinkite jį įrenginiuose įdiegtoms programėlėms ir vieno puslapio žiniatinklio programoms. Tipo vėliau pakeisti negalima.</translation>
+    </message>
+    <message>
+        <source>Leave empty for a random identifier. A public application that is the same everywhere, such as the Exponential App, uses a fixed one (exponential-app): 3 to 64 letters, digits, dots, hyphens or underscores.</source>
+        <translation>Palikite tuščią atsitiktiniam identifikatoriui. Vieša programa, kuri visur ta pati, pavyzdžiui, Exponential App, naudoja fiksuotą (exponential-app): nuo 3 iki 64 raidžių, skaitmenų, taškų, brūkšnelių ar pabraukimų.</translation>
+    </message>
+    <message>
+        <source>Redirect URIs</source>
+        <translation>Peradresavimo URI</translation>
+    </message>
+    <message>
+        <source>One address per line. Authorization codes and tokens are only ever sent to one of these addresses, compared exactly; an http address on 127.0.0.1 or [::1] matches with any port (desktop applications). A public client may use https, a loopback address or a scheme in reverse domain order, such as com.example.app:/oauth/callback.</source>
+        <translation>Vienas adresas eilutėje. Autorizacijos kodai ir prieigos raktai siunčiami tik į vieną iš šių adresų, lyginant tiksliai; http adresas 127.0.0.1 arba [::1] atitinka su bet kuriuo prievadu (darbalaukio programos). Viešas klientas gali naudoti https, grįžtamojo ryšio adresą arba schemą atvirkštine domeno tvarka, pavyzdžiui, com.example.app:/oauth/callback.</translation>
+    </message>
+    <message>
+        <source>None: a public client (PKCE with S256)</source>
+        <translation>Nėra: viešas klientas (PKCE su S256)</translation>
+    </message>
+    <message>
+        <source>Name the application, choose its type and give the addresses it receives users back at after they authorized it. Its client identifier and, for a confidential client, its secret are made when you store it, and shown on its page.</source>
+        <translation>Pavadinkite programą, pasirinkite jos tipą ir nurodykite adresus, į kuriuos ji grąžina naudotojus, kai šie ją autorizuoja. Jos kliento identifikatorius ir, konfidencialiam klientui, jos paslaptis sukuriami, kai ją išsaugote, ir rodomi jos puslapyje.</translation>
     </message>
 </context>
 <context>

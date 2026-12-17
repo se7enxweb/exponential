@@ -48,6 +48,10 @@ RewriteRule ^.+/[^/]+\.(php[0-9]?|phtml|phar)$ - [R=404,L]
 # this file read it from here so there is one place to change.
 RewriteRule ^ - [E=EZ_VAR_SITE:site]
 RewriteRule ^api/ index_rest.php [L]
+# Well-known URIs (RFC 8615) that are no file on disk go to the REST kernel, which answers the names of
+# rest.ini [WellKnownSettings] Map[] (the OAuth metadata, RFC 8414, and those of extensions) and 404 otherwise
+RewriteCond %{SCRIPT_FILENAME} !-f
+RewriteRule ^\.well-known/[^/]+$ index_rest.php [L]
 RewriteRule ^index_rest\.php - [L]
 # The SOAP server (settings/soap.ini EnableSOAP=true) is index_soap.php since
 # Exponential 6.0.15; soap.php, its old name, only forwards to it. Uncomment

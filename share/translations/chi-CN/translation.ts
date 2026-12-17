@@ -55201,6 +55201,14 @@ your account.</source>
         <source>The application %application_name% has requested access to this website on your behalf.</source>
         <translation>应用 %application_name% 已代表您请求访问此网站。</translation>
     </message>
+    <message>
+        <source>After you authorize it, you are sent back to %target.</source>
+        <translation>授权后，您将被送回 %target。</translation>
+    </message>
+    <message>
+        <source>an app on this device</source>
+        <translation>此设备上的应用</translation>
+    </message>
 </context>
 <context>
     <name>extension/oauth/authorize</name>
@@ -62167,6 +62175,42 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>The endpoint URI must be an absolute address, such as https://app.example.com/callback.</source>
         <translation>端点 URI 必须是绝对地址，例如 https://app.example.com/callback。</translation>
+    </message>
+    <message>
+        <source>Client type</source>
+        <translation>客户端类型</translation>
+    </message>
+    <message>
+        <source>Confidential: a server application that keeps a client secret</source>
+        <translation>机密：保存客户端机密的服务器应用程序</translation>
+    </message>
+    <message>
+        <source>Public: a mobile, desktop or browser application without a secret</source>
+        <translation>公开：没有机密的移动、桌面或浏览器应用程序</translation>
+    </message>
+    <message>
+        <source>A public client has no secret and must sign users in with PKCE (S256). Choose it for apps installed on devices and for single-page web applications. The type cannot be changed later.</source>
+        <translation>公开客户端没有机密，必须使用 PKCE（S256）让用户登录。请为安装在设备上的应用和单页 Web 应用程序选择此类型。类型以后无法更改。</translation>
+    </message>
+    <message>
+        <source>Leave empty for a random identifier. A public application that is the same everywhere, such as the Exponential App, uses a fixed one (exponential-app): 3 to 64 letters, digits, dots, hyphens or underscores.</source>
+        <translation>留空则生成随机标识符。在各处都相同的公开应用程序（例如 Exponential App）使用固定标识符（exponential-app）：3 到 64 个字母、数字、点、连字符或下划线。</translation>
+    </message>
+    <message>
+        <source>Redirect URIs</source>
+        <translation>重定向 URI</translation>
+    </message>
+    <message>
+        <source>One address per line. Authorization codes and tokens are only ever sent to one of these addresses, compared exactly; an http address on 127.0.0.1 or [::1] matches with any port (desktop applications). A public client may use https, a loopback address or a scheme in reverse domain order, such as com.example.app:/oauth/callback.</source>
+        <translation>每行一个地址。授权码和令牌只会发送到其中一个地址，并按完全一致进行比较；127.0.0.1 或 [::1] 上的 http 地址可匹配任意端口（桌面应用程序）。公开客户端可以使用 https、环回地址或按反向域名顺序的方案，例如 com.example.app:/oauth/callback。</translation>
+    </message>
+    <message>
+        <source>None: a public client (PKCE with S256)</source>
+        <translation>无：公开客户端（PKCE 搭配 S256）</translation>
+    </message>
+    <message>
+        <source>Name the application, choose its type and give the addresses it receives users back at after they authorized it. Its client identifier and, for a confidential client, its secret are made when you store it, and shown on its page.</source>
+        <translation>为应用程序命名，选择其类型，并填写用户授权后它将用户送回的地址。其客户端标识符以及（对于机密客户端）其机密会在保存时生成，并显示在其页面上。</translation>
     </message>
 </context>
 <context>

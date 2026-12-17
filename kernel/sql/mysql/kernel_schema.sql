@@ -1184,6 +1184,7 @@ CREATE TABLE ezprest_authcode (
   code_challenge_method varchar(10) default NULL,
   expirytime bigint(20) NOT NULL default '0',
   id varchar(200) NOT NULL default '',
+  redirect_uri longtext,
   scope varchar(200) default NULL,
   user_id int(11) NOT NULL default '0',
   PRIMARY KEY  (id),
@@ -1216,6 +1217,7 @@ CREATE TABLE ezprest_clients (
   id int(11) NOT NULL auto_increment,
   name varchar(100) default NULL,
   owner_id int(11) NOT NULL default '0',
+  redirect_uris longtext,
   updated int(11) NOT NULL default '0',
   version int(1) NOT NULL default '0',
   PRIMARY KEY  (id),
@@ -1235,6 +1237,15 @@ CREATE TABLE ezprest_token (
   user_id int(11) NOT NULL default '0',
   PRIMARY KEY  (id),
   KEY token_client_id (client_id)
+) ENGINE=InnoDB;
+
+CREATE TABLE ezprest_token_rotated (
+  client_id varchar(200) NOT NULL default '',
+  expirytime bigint(20) NOT NULL default '0',
+  id varchar(200) NOT NULL default '',
+  user_id int(11) NOT NULL default '0',
+  PRIMARY KEY  (id),
+  KEY token_rotated_expirytime (expirytime)
 ) ENGINE=InnoDB;
 
 

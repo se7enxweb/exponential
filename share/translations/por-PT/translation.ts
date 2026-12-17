@@ -55161,6 +55161,14 @@ a conta.</translation>
         <source>The application %application_name% has requested access to this website on your behalf.</source>
         <translation>A aplicação %application_name% solicitou acesso a este sítio web em nome do utilizador.</translation>
     </message>
+    <message>
+        <source>After you authorize it, you are sent back to %target.</source>
+        <translation>Depois de a autorizar, é reencaminhado para %target.</translation>
+    </message>
+    <message>
+        <source>an app on this device</source>
+        <translation>uma aplicação neste dispositivo</translation>
+    </message>
 </context>
 <context>
     <name>extension/oauth/authorize</name>
@@ -62127,6 +62135,42 @@ Será necessário alterar a classe do nó utilizando a funcionalidade de troca.<
     <message>
         <source>The endpoint URI must be an absolute address, such as https://app.example.com/callback.</source>
         <translation>O URI do ponto de acesso deve ser um endereço absoluto, como https://app.example.com/callback.</translation>
+    </message>
+    <message>
+        <source>Client type</source>
+        <translation>Tipo de cliente</translation>
+    </message>
+    <message>
+        <source>Confidential: a server application that keeps a client secret</source>
+        <translation>Confidencial: uma aplicação de servidor que guarda um segredo do cliente</translation>
+    </message>
+    <message>
+        <source>Public: a mobile, desktop or browser application without a secret</source>
+        <translation>Público: uma aplicação móvel, de computador ou de navegador sem segredo</translation>
+    </message>
+    <message>
+        <source>A public client has no secret and must sign users in with PKCE (S256). Choose it for apps installed on devices and for single-page web applications. The type cannot be changed later.</source>
+        <translation>Um cliente público não tem segredo e tem de iniciar a sessão dos utilizadores com PKCE (S256). Escolha-o para aplicações instaladas em dispositivos e para aplicações web de página única. O tipo não pode ser alterado mais tarde.</translation>
+    </message>
+    <message>
+        <source>Leave empty for a random identifier. A public application that is the same everywhere, such as the Exponential App, uses a fixed one (exponential-app): 3 to 64 letters, digits, dots, hyphens or underscores.</source>
+        <translation>Deixe vazio para um identificador aleatório. Uma aplicação pública que é igual em todo o lado, como a Exponential App, usa um identificador fixo (exponential-app): 3 a 64 letras, algarismos, pontos, hífenes ou sublinhados.</translation>
+    </message>
+    <message>
+        <source>Redirect URIs</source>
+        <translation>URIs de redirecionamento</translation>
+    </message>
+    <message>
+        <source>One address per line. Authorization codes and tokens are only ever sent to one of these addresses, compared exactly; an http address on 127.0.0.1 or [::1] matches with any port (desktop applications). A public client may use https, a loopback address or a scheme in reverse domain order, such as com.example.app:/oauth/callback.</source>
+        <translation>Um endereço por linha. Os códigos de autorização e os tokens só são enviados para um destes endereços, comparados exatamente; um endereço http em 127.0.0.1 ou [::1] corresponde a qualquer porta (aplicações de computador). Um cliente público pode usar https, um endereço de loopback ou um esquema em ordem de domínio inversa, como com.example.app:/oauth/callback.</translation>
+    </message>
+    <message>
+        <source>None: a public client (PKCE with S256)</source>
+        <translation>Nenhum: um cliente público (PKCE com S256)</translation>
+    </message>
+    <message>
+        <source>Name the application, choose its type and give the addresses it receives users back at after they authorized it. Its client identifier and, for a confidential client, its secret are made when you store it, and shown on its page.</source>
+        <translation>Dê um nome à aplicação, escolha o seu tipo e indique os endereços para onde devolve os utilizadores depois de a terem autorizado. O seu identificador do cliente e, para um cliente confidencial, o seu segredo são criados ao guardá-la e apresentados na sua página.</translation>
     </message>
 </context>
 <context>

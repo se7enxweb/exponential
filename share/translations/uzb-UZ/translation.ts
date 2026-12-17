@@ -55222,6 +55222,14 @@ shu xatdagi yoʻriqnomaga amal qiling.</translation>
         <source>The application %application_name% has requested access to this website on your behalf.</source>
         <translation>%application_name% ilovasi Sizning nomingizdan ushbu veb-saytga kirishni soʻradi.</translation>
     </message>
+    <message>
+        <source>After you authorize it, you are sent back to %target.</source>
+        <translation>Unga ruxsat berganingizdan soʻng, siz %target manziliga qaytarilasiz.</translation>
+    </message>
+    <message>
+        <source>an app on this device</source>
+        <translation>ushbu qurilmadagi ilova</translation>
+    </message>
 </context>
 <context>
     <name>extension/oauth/authorize</name>
@@ -62188,6 +62196,42 @@ Tugunning sinfini almashtirish funksiyasi yordamida oʻzgartirishingiz kerak bo�
     <message>
         <source>The endpoint URI must be an absolute address, such as https://app.example.com/callback.</source>
         <translation>Oxirgi nuqta URI mutlaq manzil boʻlishi kerak, masalan https://app.example.com/callback.</translation>
+    </message>
+    <message>
+        <source>Client type</source>
+        <translation>Mijoz turi</translation>
+    </message>
+    <message>
+        <source>Confidential: a server application that keeps a client secret</source>
+        <translation>Maxfiy: mijoz sirini saqlaydigan server ilovasi</translation>
+    </message>
+    <message>
+        <source>Public: a mobile, desktop or browser application without a secret</source>
+        <translation>Ochiq: siri boʻlmagan mobil, ish stoli yoki brauzer ilovasi</translation>
+    </message>
+    <message>
+        <source>A public client has no secret and must sign users in with PKCE (S256). Choose it for apps installed on devices and for single-page web applications. The type cannot be changed later.</source>
+        <translation>Ochiq mijozning siri yoʻq va u foydalanuvchilarni PKCE (S256) bilan kiritishi kerak. Uni qurilmalarga oʻrnatiladigan ilovalar va bir sahifali veb-ilovalar uchun tanlang. Turini keyinroq oʻzgartirib boʻlmaydi.</translation>
+    </message>
+    <message>
+        <source>Leave empty for a random identifier. A public application that is the same everywhere, such as the Exponential App, uses a fixed one (exponential-app): 3 to 64 letters, digits, dots, hyphens or underscores.</source>
+        <translation>Tasodifiy identifikator uchun boʻsh qoldiring. Hamma joyda bir xil boʻlgan ochiq ilova, masalan Exponential App, doimiy identifikatordan foydalanadi (exponential-app): 3 dan 64 tagacha harf, raqam, nuqta, defis yoki pastki chiziq.</translation>
+    </message>
+    <message>
+        <source>Redirect URIs</source>
+        <translation>Qayta yoʻnaltirish URI manzillari</translation>
+    </message>
+    <message>
+        <source>One address per line. Authorization codes and tokens are only ever sent to one of these addresses, compared exactly; an http address on 127.0.0.1 or [::1] matches with any port (desktop applications). A public client may use https, a loopback address or a scheme in reverse domain order, such as com.example.app:/oauth/callback.</source>
+        <translation>Har bir qatorda bitta manzil. Avtorizatsiya kodlari va tokenlar faqat shu manzillardan biriga yuboriladi, aniq solishtiriladi; 127.0.0.1 yoki [::1] dagi http manzil istalgan port bilan mos keladi (ish stoli ilovalari). Ochiq mijoz https, loopback manzil yoki teskari domen tartibidagi sxemadan foydalanishi mumkin, masalan com.example.app:/oauth/callback.</translation>
+    </message>
+    <message>
+        <source>None: a public client (PKCE with S256)</source>
+        <translation>Yoʻq: ochiq mijoz (S256 bilan PKCE)</translation>
+    </message>
+    <message>
+        <source>Name the application, choose its type and give the addresses it receives users back at after they authorized it. Its client identifier and, for a confidential client, its secret are made when you store it, and shown on its page.</source>
+        <translation>Ilovaga nom bering, turini tanlang va foydalanuvchilar ruxsat berganidan keyin ularni qaytaradigan manzillarni kiriting. Uning mijoz identifikatori va maxfiy mijoz uchun siri saqlaganingizda yaratiladi va uning sahifasida koʻrsatiladi.</translation>
     </message>
 </context>
 <context>

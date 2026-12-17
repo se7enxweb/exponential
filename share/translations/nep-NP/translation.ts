@@ -55222,6 +55222,14 @@ your account.</source>
         <source>The application %application_name% has requested access to this website on your behalf.</source>
         <translation>एप्लिकेसन %application_name% ले तपाईंको तर्फबाट यस वेबसाइटमा पहुँचको अनुरोध गरेको छ।</translation>
     </message>
+    <message>
+        <source>After you authorize it, you are sent back to %target.</source>
+        <translation>यसलाई अधिकृत गरेपछि तपाईंलाई %target मा फर्काइनेछ।</translation>
+    </message>
+    <message>
+        <source>an app on this device</source>
+        <translation>यस यन्त्रमा रहेको एउटा एप</translation>
+    </message>
 </context>
 <context>
     <name>extension/oauth/authorize</name>
@@ -62196,6 +62204,42 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>The endpoint URI must be an absolute address, such as https://app.example.com/callback.</source>
         <translation>एन्डपोइन्ट URI पूर्ण ठेगाना हुनुपर्छ, जस्तै https://app.example.com/callback।</translation>
+    </message>
+    <message>
+        <source>Client type</source>
+        <translation>क्लाइन्ट प्रकार</translation>
+    </message>
+    <message>
+        <source>Confidential: a server application that keeps a client secret</source>
+        <translation>गोप्य: क्लाइन्ट सिक्रेट राख्ने सर्भर एप्लिकेसन</translation>
+    </message>
+    <message>
+        <source>Public: a mobile, desktop or browser application without a secret</source>
+        <translation>सार्वजनिक: सिक्रेट बिनाको मोबाइल, डेस्कटप वा ब्राउजर एप्लिकेसन</translation>
+    </message>
+    <message>
+        <source>A public client has no secret and must sign users in with PKCE (S256). Choose it for apps installed on devices and for single-page web applications. The type cannot be changed later.</source>
+        <translation>सार्वजनिक क्लाइन्टसँग सिक्रेट हुँदैन र उसले प्रयोगकर्ताहरूलाई PKCE (S256) सँग साइन इन गराउनुपर्छ। यन्त्रहरूमा स्थापना गरिएका एपहरू र एकल-पृष्ठ वेब एप्लिकेसनहरूका लागि यसलाई छान्नुहोस्। प्रकार पछि परिवर्तन गर्न सकिँदैन।</translation>
+    </message>
+    <message>
+        <source>Leave empty for a random identifier. A public application that is the same everywhere, such as the Exponential App, uses a fixed one (exponential-app): 3 to 64 letters, digits, dots, hyphens or underscores.</source>
+        <translation>अनियमित पहिचानकर्ताका लागि खाली छोड्नुहोस्। जताततै उस्तै हुने सार्वजनिक एप्लिकेसन, जस्तै Exponential App, ले निश्चित पहिचानकर्ता प्रयोग गर्छ (exponential-app): ३ देखि ६४ अक्षर, अङ्क, थोप्ला, हाइफन वा अन्डरस्कोर।</translation>
+    </message>
+    <message>
+        <source>Redirect URIs</source>
+        <translation>रिडाइरेक्ट URI हरू</translation>
+    </message>
+    <message>
+        <source>One address per line. Authorization codes and tokens are only ever sent to one of these addresses, compared exactly; an http address on 127.0.0.1 or [::1] matches with any port (desktop applications). A public client may use https, a loopback address or a scheme in reverse domain order, such as com.example.app:/oauth/callback.</source>
+        <translation>प्रति पङ्क्ति एउटा ठेगाना। प्राधिकरण कोड र टोकनहरू यीमध्ये कुनै एउटा ठेगानामा मात्र पठाइन्छन्, जसको ठ्याक्कै तुलना गरिन्छ; 127.0.0.1 वा [::1] मा रहेको http ठेगाना जुनसुकै पोर्टसँग मिल्छ (डेस्कटप एप्लिकेसनहरू)। सार्वजनिक क्लाइन्टले https, लूपब्याक ठेगाना वा उल्टो डोमेन क्रमको स्किम प्रयोग गर्न सक्छ, जस्तै com.example.app:/oauth/callback।</translation>
+    </message>
+    <message>
+        <source>None: a public client (PKCE with S256)</source>
+        <translation>कुनै पनि छैन: सार्वजनिक क्लाइन्ट (S256 सहित PKCE)</translation>
+    </message>
+    <message>
+        <source>Name the application, choose its type and give the addresses it receives users back at after they authorized it. Its client identifier and, for a confidential client, its secret are made when you store it, and shown on its page.</source>
+        <translation>एप्लिकेसनको नाम राख्नुहोस्, यसको प्रकार छान्नुहोस् र प्रयोगकर्ताहरूले अधिकार दिएपछि यसले उनीहरूलाई फर्काउने ठेगानाहरू दिनुहोस्। यसको क्लाइन्ट पहिचानकर्ता र, गोप्य क्लाइन्टका लागि, यसको सिक्रेट सुरक्षित गर्दा बनाइन्छन् र यसको पृष्ठमा देखाइन्छन्।</translation>
     </message>
 </context>
 <context>

@@ -55201,6 +55201,14 @@ hawlgeliso akoonkaaga.</translation>
         <source>The application %application_name% has requested access to this website on your behalf.</source>
         <translation>Codsiga %application_name% wuxuu magacaaga ku weydiistay gelitaan mareegtan.</translation>
     </message>
+    <message>
+        <source>After you authorize it, you are sent back to %target.</source>
+        <translation>Kadib markaad oggolaato, waxaa lagu celin doonaa %target.</translation>
+    </message>
+    <message>
+        <source>an app on this device</source>
+        <translation>app ku jira qalabkan</translation>
+    </message>
 </context>
 <context>
     <name>extension/oauth/authorize</name>
@@ -62167,6 +62175,42 @@ Waxaad u baahan doontaa inaad beddesho fasalka Node-ka adigoo isticmaalaya shaqa
     <message>
         <source>The endpoint URI must be an absolute address, such as https://app.example.com/callback.</source>
         <translation>URI-ga endpoint-ku waa inuu noqdaa cinwaan buuxa, tusaale ahaan https://app.example.com/callback.</translation>
+    </message>
+    <message>
+        <source>Client type</source>
+        <translation>Nooca macmiilka</translation>
+    </message>
+    <message>
+        <source>Confidential: a server application that keeps a client secret</source>
+        <translation>Qarsoodi: codsi server ah oo haya sirta macmiilka</translation>
+    </message>
+    <message>
+        <source>Public: a mobile, desktop or browser application without a secret</source>
+        <translation>Dadweyne: codsi mobile, desktop ama browser ah oo aan sir lahayn</translation>
+    </message>
+    <message>
+        <source>A public client has no secret and must sign users in with PKCE (S256). Choose it for apps installed on devices and for single-page web applications. The type cannot be changed later.</source>
+        <translation>Macmiilka dadweynuhu ma laha sir waana inuu isticmaalayaasha ku galiyaa PKCE (S256). Dooro kan codsiyada lagu rakibay qalabka iyo codsiyada webka ee hal bog ah. Nooca lama beddeli karo hadhow.</translation>
+    </message>
+    <message>
+        <source>Leave empty for a random identifier. A public application that is the same everywhere, such as the Exponential App, uses a fixed one (exponential-app): 3 to 64 letters, digits, dots, hyphens or underscores.</source>
+        <translation>Banaan u daa aqoonsi random ah. Codsi dadweyne oo meel kasta isku mid ah, sida Exponential App, wuxuu isticmaalaa aqoonsi go&apos;an (exponential-app): 3 ilaa 64 xaraf, tiro, dhibco, xariiqyo ama hoos-xariiqyo.</translation>
+    </message>
+    <message>
+        <source>Redirect URIs</source>
+        <translation>URI-yada dib-u-jiheynta</translation>
+    </message>
+    <message>
+        <source>One address per line. Authorization codes and tokens are only ever sent to one of these addresses, compared exactly; an http address on 127.0.0.1 or [::1] matches with any port (desktop applications). A public client may use https, a loopback address or a scheme in reverse domain order, such as com.example.app:/oauth/callback.</source>
+        <translation>Hal cinwaan sadarkiiba. Koodhadhka oggolaanshaha iyo tokens-ka waxaa loo diraa oo keliya mid ka mid ah cinwaannadan, si sax ah ayaa la isu barbardhigaa; cinwaan http ah oo ku yaal 127.0.0.1 ama [::1] wuxuu la mid yahay port kasta (codsiyada desktop). Macmiil dadweyne wuxuu isticmaali karaa https, cinwaan loopback ah ama qorshe ku jira habka domain-ka ee rogan, sida com.example.app:/oauth/callback.</translation>
+    </message>
+    <message>
+        <source>None: a public client (PKCE with S256)</source>
+        <translation>Midna: macmiil dadweyne (PKCE oo leh S256)</translation>
+    </message>
+    <message>
+        <source>Name the application, choose its type and give the addresses it receives users back at after they authorized it. Its client identifier and, for a confidential client, its secret are made when you store it, and shown on its page.</source>
+        <translation>Magac u bixi codsiga, dooro noociisa oo geli cinwaannada uu isticmaalayaasha dib ugu celiyo kadib markay oggolaadaan. Aqoonsiga macmiilkiisa iyo, macmiil qarsoodi ah, sirtiisa waxaa la abuuraa markaad kaydiso, waxaana lagu muujiyaa boggiisa.</translation>
     </message>
 </context>
 <context>

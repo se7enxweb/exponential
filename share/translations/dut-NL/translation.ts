@@ -48042,6 +48042,14 @@ te activeren.</translation>
         <source>The application %application_name% has requested access to this website on your behalf.</source>
         <translation>De applicatie %application_name% heeft namens jou toegang tot deze website aangevraagd.</translation>
     </message>
+    <message>
+        <source>After you authorize it, you are sent back to %target.</source>
+        <translation>Nadat u haar hebt geautoriseerd, wordt u teruggestuurd naar %target.</translation>
+    </message>
+    <message>
+        <source>an app on this device</source>
+        <translation>een app op dit apparaat</translation>
+    </message>
 </context>
 <context>
     <name>extension/oauth/authorize</name>
@@ -63387,6 +63395,42 @@ Je moet de klasse van de node wijzigen met de wisselfunctie.</translation>
     <message>
         <source>Required</source>
         <translation>Verplicht</translation>
+    </message>
+    <message>
+        <source>Client type</source>
+        <translation>Clienttype</translation>
+    </message>
+    <message>
+        <source>Confidential: a server application that keeps a client secret</source>
+        <translation>Vertrouwelijk: een servertoepassing die een clientgeheim bewaart</translation>
+    </message>
+    <message>
+        <source>Public: a mobile, desktop or browser application without a secret</source>
+        <translation>Openbaar: een mobiele, desktop- of browsertoepassing zonder geheim</translation>
+    </message>
+    <message>
+        <source>A public client has no secret and must sign users in with PKCE (S256). Choose it for apps installed on devices and for single-page web applications. The type cannot be changed later.</source>
+        <translation>Een openbare client heeft geen geheim en moet gebruikers aanmelden met PKCE (S256). Kies dit voor apps die op apparaten zijn geïnstalleerd en voor webapplicaties met één pagina. Het type kan later niet worden gewijzigd.</translation>
+    </message>
+    <message>
+        <source>Leave empty for a random identifier. A public application that is the same everywhere, such as the Exponential App, uses a fixed one (exponential-app): 3 to 64 letters, digits, dots, hyphens or underscores.</source>
+        <translation>Laat leeg voor een willekeurige identificatie. Een openbare applicatie die overal gelijk is, zoals de Exponential App, gebruikt een vaste (exponential-app): 3 tot 64 letters, cijfers, punten, koppeltekens of underscores.</translation>
+    </message>
+    <message>
+        <source>Redirect URIs</source>
+        <translation>Omleidings-URI&apos;s</translation>
+    </message>
+    <message>
+        <source>One address per line. Authorization codes and tokens are only ever sent to one of these addresses, compared exactly; an http address on 127.0.0.1 or [::1] matches with any port (desktop applications). A public client may use https, a loopback address or a scheme in reverse domain order, such as com.example.app:/oauth/callback.</source>
+        <translation>Eén adres per regel. Autorisatiecodes en tokens worden alleen naar een van deze adressen gestuurd, exact vergeleken; een http-adres op 127.0.0.1 of [::1] komt overeen met elke poort (desktopapplicaties). Een openbare client mag https, een loopbackadres of een schema in omgekeerde domeinvolgorde gebruiken, zoals com.example.app:/oauth/callback.</translation>
+    </message>
+    <message>
+        <source>None: a public client (PKCE with S256)</source>
+        <translation>Geen: een openbare client (PKCE met S256)</translation>
+    </message>
+    <message>
+        <source>Name the application, choose its type and give the addresses it receives users back at after they authorized it. Its client identifier and, for a confidential client, its secret are made when you store it, and shown on its page.</source>
+        <translation>Geef de applicatie een naam, kies het type en geef de adressen op waarnaar zij gebruikers terugstuurt nadat zij haar hebben geautoriseerd. De client-identificatie en, voor een vertrouwelijke client, het geheim worden bij het opslaan aangemaakt en op de pagina ervan getoond.</translation>
     </message>
 </context>
 <context>

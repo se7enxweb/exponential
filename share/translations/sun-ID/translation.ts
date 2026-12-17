@@ -55222,6 +55222,14 @@ akun anjeun.</translation>
         <source>The application %application_name% has requested access to this website on your behalf.</source>
         <translation>Aplikasi %application_name% parantos nyuhunkeun aksés ka situs wéb ieu atas nama anjeun.</translation>
     </message>
+    <message>
+        <source>After you authorize it, you are sent back to %target.</source>
+        <translation>Sanggeus anjeun ngotorisasina, anjeun bakal dipulangkeun ka %target.</translation>
+    </message>
+    <message>
+        <source>an app on this device</source>
+        <translation>aplikasi dina piranti ieu</translation>
+    </message>
 </context>
 <context>
     <name>extension/oauth/authorize</name>
@@ -62196,6 +62204,42 @@ Anjeun kedah ngarobih kelas simpul éta nganggo fungsi tukeur.</translation>
     <message>
         <source>The endpoint URI must be an absolute address, such as https://app.example.com/callback.</source>
         <translation>URI titik tungtung kudu mangrupa alamat mutlak, sapertos https://app.example.com/callback.</translation>
+    </message>
+    <message>
+        <source>Client type</source>
+        <translation>Jinis klién</translation>
+    </message>
+    <message>
+        <source>Confidential: a server application that keeps a client secret</source>
+        <translation>Rusiah: aplikasi server anu nyimpen rusiah klién</translation>
+    </message>
+    <message>
+        <source>Public: a mobile, desktop or browser application without a secret</source>
+        <translation>Umum: aplikasi sélulér, desktop, atawa panyungsi tanpa rusiah</translation>
+    </message>
+    <message>
+        <source>A public client has no secret and must sign users in with PKCE (S256). Choose it for apps installed on devices and for single-page web applications. The type cannot be changed later.</source>
+        <translation>Klién umum teu boga rusiah sarta kudu ngasupkeun pamaké maké PKCE (S256). Pilih ieu pikeun aplikasi anu dipasang dina piranti sarta pikeun aplikasi wéb hiji kaca. Jinis teu bisa dirobah engké.</translation>
+    </message>
+    <message>
+        <source>Leave empty for a random identifier. A public application that is the same everywhere, such as the Exponential App, uses a fixed one (exponential-app): 3 to 64 letters, digits, dots, hyphens or underscores.</source>
+        <translation>Antepkeun kosong pikeun idéntifikasi acak. Aplikasi umum anu sarua di mana waé, saperti Exponential App, maké idéntifikasi tetep (exponential-app): 3 nepi ka 64 hurup, angka, titik, tanda sambung, atawa garis handap.</translation>
+    </message>
+    <message>
+        <source>Redirect URIs</source>
+        <translation>URI pangalihan</translation>
+    </message>
+    <message>
+        <source>One address per line. Authorization codes and tokens are only ever sent to one of these addresses, compared exactly; an http address on 127.0.0.1 or [::1] matches with any port (desktop applications). A public client may use https, a loopback address or a scheme in reverse domain order, such as com.example.app:/oauth/callback.</source>
+        <translation>Hiji alamat unggal baris. Kode otorisasi jeung token ngan dikirim ka salah sahiji alamat ieu, dibandingkeun persis; alamat http dina 127.0.0.1 atawa [::1] cocog jeung port naon waé (aplikasi desktop). Klién umum bisa maké https, alamat loopback, atawa skéma dina urutan domain tibalik, saperti com.example.app:/oauth/callback.</translation>
+    </message>
+    <message>
+        <source>None: a public client (PKCE with S256)</source>
+        <translation>Euweuh: klién umum (PKCE jeung S256)</translation>
+    </message>
+    <message>
+        <source>Name the application, choose its type and give the addresses it receives users back at after they authorized it. Its client identifier and, for a confidential client, its secret are made when you store it, and shown on its page.</source>
+        <translation>Béré ngaran aplikasi, pilih jinisna, sarta lebetkeun alamat tempat aplikasi mulangkeun pamaké sanggeus maranéhna ngotorisasina. Idéntifikasi klién jeung, pikeun klién rusiah, rusiahna dijieun nalika anjeun nyimpen, sarta ditémbongkeun dina kacana.</translation>
     </message>
 </context>
 <context>

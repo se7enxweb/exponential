@@ -1049,6 +1049,7 @@ CREATE TABLE ezprest_authcode (
   code_challenge_method NVARCHAR(10) CONSTRAINT [DF_ezprest_authcode_code_challenge_method] DEFAULT NULL NULL,
   expirytime BIGINT CONSTRAINT [DF_ezprest_authcode_expirytime] DEFAULT 0 NOT NULL,
   id NVARCHAR(200) CONSTRAINT [DF_ezprest_authcode_id] DEFAULT N'' NOT NULL,
+  redirect_uri NVARCHAR(MAX) NULL,
   scope NVARCHAR(200) CONSTRAINT [DF_ezprest_authcode_scope] DEFAULT NULL NULL,
   user_id INT CONSTRAINT [DF_ezprest_authcode_user_id] DEFAULT 0 NOT NULL
 );
@@ -1073,6 +1074,7 @@ CREATE TABLE ezprest_clients (
   id INT IDENTITY(1,1) NOT NULL,
   name NVARCHAR(100) CONSTRAINT [DF_ezprest_clients_name] DEFAULT NULL NULL,
   owner_id INT CONSTRAINT [DF_ezprest_clients_owner_id] DEFAULT 0 NOT NULL,
+  redirect_uris NVARCHAR(MAX) NULL,
   updated INT CONSTRAINT [DF_ezprest_clients_updated] DEFAULT 0 NOT NULL,
   version INT CONSTRAINT [DF_ezprest_clients_version] DEFAULT 0 NOT NULL
 );
@@ -1089,6 +1091,15 @@ CREATE TABLE ezprest_token (
 );
 ALTER TABLE ezprest_token ADD CONSTRAINT [PK_ezprest_token] PRIMARY KEY (id);
 CREATE INDEX [token_client_id] ON ezprest_token (client_id);
+
+CREATE TABLE ezprest_token_rotated (
+  client_id NVARCHAR(200) CONSTRAINT [DF_ezprest_token_rotated_client_id] DEFAULT N'' NOT NULL,
+  expirytime BIGINT CONSTRAINT [DF_ezprest_token_rotated_expirytime] DEFAULT 0 NOT NULL,
+  id NVARCHAR(200) CONSTRAINT [DF_ezprest_token_rotated_id] DEFAULT N'' NOT NULL,
+  user_id INT CONSTRAINT [DF_ezprest_token_rotated_user_id] DEFAULT 0 NOT NULL
+);
+ALTER TABLE ezprest_token_rotated ADD CONSTRAINT [PK_ezprest_token_rotated] PRIMARY KEY (id);
+CREATE INDEX [token_rotated_expirytime] ON ezprest_token_rotated (expirytime);
 
 CREATE TABLE expapikey (
   created INT CONSTRAINT [DF_expapikey_created] DEFAULT 0 NOT NULL,

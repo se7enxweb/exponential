@@ -55222,6 +55222,14 @@ your account.</source>
         <source>The application %application_name% has requested access to this website on your behalf.</source>
         <translation>एप्लिकेशन %application_name% अहाँक दिस सँ एहि वेबसाइट धरि पहुँच क अनुरोध कयने अछि।</translation>
     </message>
+    <message>
+        <source>After you authorize it, you are sent back to %target.</source>
+        <translation>एकरा अधिकृत केलाक बाद अहाँकेँ %target पर घुरा पठाओल जाएत।</translation>
+    </message>
+    <message>
+        <source>an app on this device</source>
+        <translation>एहि डिवाइस पर एकटा ऐप</translation>
+    </message>
 </context>
 <context>
     <name>extension/oauth/authorize</name>
@@ -62196,6 +62204,42 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>The endpoint URI must be an absolute address, such as https://app.example.com/callback.</source>
         <translation>एंडपॉइंट URI एक पूर्ण पता होबक चाही, जेना https://app.example.com/callback।</translation>
+    </message>
+    <message>
+        <source>Client type</source>
+        <translation>क्लाइंट प्रकार</translation>
+    </message>
+    <message>
+        <source>Confidential: a server application that keeps a client secret</source>
+        <translation>गोपनीय: एकटा सर्वर एप्लिकेशन जे क्लाइंट सीक्रेट रखैत अछि</translation>
+    </message>
+    <message>
+        <source>Public: a mobile, desktop or browser application without a secret</source>
+        <translation>सार्वजनिक: सीक्रेट बिना मोबाइल, डेस्कटॉप वा ब्राउज़र एप्लिकेशन</translation>
+    </message>
+    <message>
+        <source>A public client has no secret and must sign users in with PKCE (S256). Choose it for apps installed on devices and for single-page web applications. The type cannot be changed later.</source>
+        <translation>सार्वजनिक क्लाइंट लग कोनो सीक्रेट नहि रहैत अछि आ ओकरा उपयोगकर्ता सभकेँ PKCE (S256) सँ साइन इन करबाबए पड़ैत अछि। एकरा डिवाइस पर इंस्टॉल ऐप सभ आ सिंगल-पेज वेब एप्लिकेशन सभ लेल चुनू। प्रकार बादमे नहि बदलल जा सकैत अछि।</translation>
+    </message>
+    <message>
+        <source>Leave empty for a random identifier. A public application that is the same everywhere, such as the Exponential App, uses a fixed one (exponential-app): 3 to 64 letters, digits, dots, hyphens or underscores.</source>
+        <translation>यादृच्छिक पहिचानकर्ता लेल खाली छोड़ू। सभ ठाम एके रंग रहयबला सार्वजनिक एप्लिकेशन, जेना Exponential App, एकटा स्थिर पहिचानकर्ता उपयोग करैत अछि (exponential-app): 3 सँ 64 अक्षर, अंक, बिंदु, हाइफ़न वा अंडरस्कोर।</translation>
+    </message>
+    <message>
+        <source>Redirect URIs</source>
+        <translation>रीडायरेक्ट URI</translation>
+    </message>
+    <message>
+        <source>One address per line. Authorization codes and tokens are only ever sent to one of these addresses, compared exactly; an http address on 127.0.0.1 or [::1] matches with any port (desktop applications). A public client may use https, a loopback address or a scheme in reverse domain order, such as com.example.app:/oauth/callback.</source>
+        <translation>प्रति पाँती एकटा पता। प्राधिकरण कोड आ टोकन मात्र एहि पता सभमे सँ कोनो एकटा पर पठाओल जाइत अछि, जकर सटीक तुलना होइत अछि; 127.0.0.1 वा [::1] पर http पता कोनो पोर्ट सँ मेल खाइत अछि (डेस्कटॉप एप्लिकेशन)। सार्वजनिक क्लाइंट https, लूपबैक पता वा उनटा डोमेन क्रममे स्कीम उपयोग कऽ सकैत अछि, जेना com.example.app:/oauth/callback।</translation>
+    </message>
+    <message>
+        <source>None: a public client (PKCE with S256)</source>
+        <translation>कोनो नहि: सार्वजनिक क्लाइंट (S256 सँ PKCE)</translation>
+    </message>
+    <message>
+        <source>Name the application, choose its type and give the addresses it receives users back at after they authorized it. Its client identifier and, for a confidential client, its secret are made when you store it, and shown on its page.</source>
+        <translation>एप्लिकेशनक नाम राखू, ओकर प्रकार चुनू आ ओ पता सभ दिअ जतए ई उपयोगकर्ता सभकेँ अधिकृत केलाक बाद घुरा पठबैत अछि। एकर क्लाइंट पहिचानकर्ता आ, गोपनीय क्लाइंट लेल, एकर सीक्रेट सहेजबा काल बनैत अछि आ एकर पन्ना पर देखाओल जाइत अछि।</translation>
     </message>
 </context>
 <context>

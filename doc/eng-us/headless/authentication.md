@@ -292,6 +292,8 @@ POST /api/auth/v1/oauth/token
 Send the access token as `Authorization: Bearer <token>`. It expires after `rest.ini [OAuthSettings] TokenTTL` (one
 hour by default); refresh it with `grant_type=refresh_token`. Register the app at **Setup > oAuth admin >
 Applications**. PKCE and `state` are described in [PKCE and state for the OAuth server](../bc/6.0/oauth-pkce.md).
+A mobile, desktop or browser app is a **public client** without a secret, with several redirect URIs, discovery at
+`/.well-known/oauth-authorization-server` and refresh token rotation: [OAuth for apps](oauth-for-apps.md).
 
 With the SDK:
 

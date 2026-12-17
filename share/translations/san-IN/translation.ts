@@ -55222,6 +55222,14 @@ your account.</source>
         <source>The application %application_name% has requested access to this website on your behalf.</source>
         <translation>अनुप्रयोगः %application_name% भवतः पक्षतः अस्य जालस्थलस्य प्रवेशम् अयाचत।</translation>
     </message>
+    <message>
+        <source>After you authorize it, you are sent back to %target.</source>
+        <translation>अधिकारदानात् परं भवान् %target प्रति प्रतिप्रेष्यते।</translation>
+    </message>
+    <message>
+        <source>an app on this device</source>
+        <translation>अस्मिन् उपकरणे कश्चन अनुप्रयोगः</translation>
+    </message>
 </context>
 <context>
     <name>extension/oauth/authorize</name>
@@ -62188,6 +62196,42 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>The endpoint URI must be an absolute address, such as https://app.example.com/callback.</source>
         <translation>अन्तिमबिन्दु URI पूर्णः सङ्केतः भवेत्, यथा https://app.example.com/callback।</translation>
+    </message>
+    <message>
+        <source>Client type</source>
+        <translation>ग्राहकप्रकारः</translation>
+    </message>
+    <message>
+        <source>Confidential: a server application that keeps a client secret</source>
+        <translation>गोपनीयम्: सर्वर-अनुप्रयोगः यः ग्राहकगुप्तं रक्षति</translation>
+    </message>
+    <message>
+        <source>Public: a mobile, desktop or browser application without a secret</source>
+        <translation>सार्वजनिकम्: गुप्तरहितः चलदूरभाष-डेस्कटॉप-ब्राउज़र-अनुप्रयोगः</translation>
+    </message>
+    <message>
+        <source>A public client has no secret and must sign users in with PKCE (S256). Choose it for apps installed on devices and for single-page web applications. The type cannot be changed later.</source>
+        <translation>सार्वजनिकग्राहकस्य गुप्तं नास्ति, सः उपयोक्तॄन् PKCE (S256) द्वारा प्रवेशयेत्। उपकरणेषु स्थापितानाम् अनुप्रयोगाणां तथा एकपृष्ठीयजालानुप्रयोगाणां कृते एतं चिनोतु। प्रकारः पश्चात् परिवर्तयितुं न शक्यते।</translation>
+    </message>
+    <message>
+        <source>Leave empty for a random identifier. A public application that is the same everywhere, such as the Exponential App, uses a fixed one (exponential-app): 3 to 64 letters, digits, dots, hyphens or underscores.</source>
+        <translation>यादृच्छिक-अभिज्ञापकाय रिक्तं त्यजतु। सर्वत्र समानः सार्वजनिकानुप्रयोगः, यथा Exponential App, स्थिरम् अभिज्ञापकं प्रयुङ्क्ते (exponential-app): 3 तः 64 पर्यन्तम् अक्षराणि, अङ्काः, बिन्दवः, योजकचिह्नानि अधोरेखाः वा।</translation>
+    </message>
+    <message>
+        <source>Redirect URIs</source>
+        <translation>पुनर्निर्देशन-URI</translation>
+    </message>
+    <message>
+        <source>One address per line. Authorization codes and tokens are only ever sent to one of these addresses, compared exactly; an http address on 127.0.0.1 or [::1] matches with any port (desktop applications). A public client may use https, a loopback address or a scheme in reverse domain order, such as com.example.app:/oauth/callback.</source>
+        <translation>प्रतिपङ्क्ति एकं सङ्केतस्थानम्। प्राधिकरणसङ्केताः टोकनानि च केवलम् एषु सङ्केतस्थानेषु एकस्मै एव प्रेष्यन्ते, यथावत् तुलितानि; 127.0.0.1 अथवा [::1] इत्यत्र http सङ्केतस्थानं कयापि पोर्ट् सह मेलति (डेस्कटॉप-अनुप्रयोगाः)। सार्वजनिकग्राहकः https, लूपबैक्-सङ्केतस्थानं विपरीतडोमेनक्रमे योजनां वा प्रयोक्तुं शक्नोति, यथा com.example.app:/oauth/callback।</translation>
+    </message>
+    <message>
+        <source>None: a public client (PKCE with S256)</source>
+        <translation>कोऽपि नास्ति: सार्वजनिकग्राहकः (S256 सह PKCE)</translation>
+    </message>
+    <message>
+        <source>Name the application, choose its type and give the addresses it receives users back at after they authorized it. Its client identifier and, for a confidential client, its secret are made when you store it, and shown on its page.</source>
+        <translation>अनुप्रयोगस्य नाम ददातु, तस्य प्रकारं चिनोतु, उपयोक्तृभिः प्राधिकृते सति सः यत्र तान् प्रतिप्रेषयति तानि सङ्केतस्थानानि ददातु। तस्य ग्राहकाभिज्ञापकं, गोपनीयग्राहकस्य कृते तस्य गुप्तं च रक्षणसमये निर्मीयन्ते, तस्य पृष्ठे दर्श्यन्ते च।</translation>
     </message>
 </context>
 <context>

@@ -55222,6 +55222,14 @@ Waše konto aktiwizowali.</translation>
         <source>The application %application_name% has requested access to this website on your behalf.</source>
         <translation>Aplikacija %application_name% je w Wašim mjenje přistup k tutomu websydłu požadała.</translation>
     </message>
+    <message>
+        <source>After you authorize it, you are sent back to %target.</source>
+        <translation>Po tym zo sće ju awtorizowali, sćele so wam wróćo na %target.</translation>
+    </message>
+    <message>
+        <source>an app on this device</source>
+        <translation>aplikacija na tutym graće</translation>
+    </message>
 </context>
 <context>
     <name>extension/oauth/authorize</name>
@@ -62188,6 +62196,42 @@ Musyće klasu suka z funkciju wuměny změnić.</translation>
     <message>
         <source>The endpoint URI must be an absolute address, such as https://app.example.com/callback.</source>
         <translation>URI kónčneho dypka dyrbi absolutna adresa być, na př. https://app.example.com/callback.</translation>
+    </message>
+    <message>
+        <source>Client type</source>
+        <translation>Typ klienta</translation>
+    </message>
+    <message>
+        <source>Confidential: a server application that keeps a client secret</source>
+        <translation>Dowěrny: serwerowa aplikacija, kotraž tajny kluč klienta składuje</translation>
+    </message>
+    <message>
+        <source>Public: a mobile, desktop or browser application without a secret</source>
+        <translation>Zjawny: mobilna, desktopowa abo wobhladowakowa aplikacija bjez tajneho kluča</translation>
+    </message>
+    <message>
+        <source>A public client has no secret and must sign users in with PKCE (S256). Choose it for apps installed on devices and for single-page web applications. The type cannot be changed later.</source>
+        <translation>Zjawny klient nima tajny kluč a dyrbi wužiwarjow z PKCE (S256) přizjewić. Wubjerće jón za aplikacije instalowane na gratach a za webaplikacije z jednej stronu. Typ njeda so pozdźišo změnić.</translation>
+    </message>
+    <message>
+        <source>Leave empty for a random identifier. A public application that is the same everywhere, such as the Exponential App, uses a fixed one (exponential-app): 3 to 64 letters, digits, dots, hyphens or underscores.</source>
+        <translation>Wostajće prózdne za připadny identifikator. Zjawna aplikacija, kotraž je wšudźe jenaka, kaž Exponential App, wužiwa kruty (exponential-app): 3 hač 64 pismikow, cyfrow, dypkow, wjazawkow abo podsmužkow.</translation>
+    </message>
+    <message>
+        <source>Redirect URIs</source>
+        <translation>URI přesměrowanja</translation>
+    </message>
+    <message>
+        <source>One address per line. Authorization codes and tokens are only ever sent to one of these addresses, compared exactly; an http address on 127.0.0.1 or [::1] matches with any port (desktop applications). A public client may use https, a loopback address or a scheme in reverse domain order, such as com.example.app:/oauth/callback.</source>
+        <translation>Jedna adresa na linku. Awtorizaciske kody a tokeny so jenož na jednu z tutych adresow sćelu, kotrež so eksaktnje přirunuja; http-adresa na 127.0.0.1 abo [::1] wotpowěduje z kóždym portom (desktopowe aplikacije). Zjawny klient smě https, loopback-adresu abo šemu w nawopačnym porjedźe domeny wužiwać, na př. com.example.app:/oauth/callback.</translation>
+    </message>
+    <message>
+        <source>None: a public client (PKCE with S256)</source>
+        <translation>Žadyn: zjawny klient (PKCE z S256)</translation>
+    </message>
+    <message>
+        <source>Name the application, choose its type and give the addresses it receives users back at after they authorized it. Its client identifier and, for a confidential client, its secret are made when you store it, and shown on its page.</source>
+        <translation>Pomjenujće aplikaciju, wubjerće jeje typ a podajće adresy, na kotrež wona wužiwarjow wróćo sćele, po tym zo su ju awtorizowali. Jeje identifikator klienta a, za dowěrneho klienta, jeje tajny kluč so při składowanju wutworja a na jeje stronje pokazuja.</translation>
     </message>
 </context>
 <context>

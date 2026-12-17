@@ -317,7 +317,9 @@ POST /api/auth/v1/oauth/token
 Senden Sie das Access-Token als `Authorization: Bearer <token>`. Es läuft nach `rest.ini [OAuthSettings] TokenTTL` ab
 (standardmäßig eine Stunde); erneuern Sie es mit `grant_type=refresh_token`. Registrieren Sie die App unter
 **Setup > oAuth-Verwaltung > Anwendungen**. PKCE und `state` sind in
-[PKCE und state für den OAuth-Server](../bc/6.0/oauth-pkce-und-state.md) beschrieben.
+[PKCE und state für den OAuth-Server](../bc/6.0/oauth-pkce-und-state.md) beschrieben. Eine Mobil-, Desktop- oder
+Browser-App ist ein **öffentlicher Client** ohne Geheimnis, mit mehreren Redirect-URIs, Discovery unter
+`/.well-known/oauth-authorization-server` und Rotation der Refresh-Token: [OAuth für Apps](oauth-fuer-apps.md).
 
 Mit dem SDK:
 

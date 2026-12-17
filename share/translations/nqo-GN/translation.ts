@@ -55222,6 +55222,14 @@ your account.</source>
         <source>The application %application_name% has requested access to this website on your behalf.</source>
         <translation>ߔߏߙߏߜ߳ߙߊߡߎ %application_name% ߦߋ ߣߌ߲ ߥߍߓߎ ߛߌߕߌ ߛߐߙߐߟߌ ߘߍߟߌ ߞߍ ߌ ߕߐߜ߳ߐ ߟߊ.</translation>
     </message>
+    <message>
+        <source>After you authorize it, you are sent back to %target.</source>
+        <translation>ߌ ߘߴߊ߬ ߛߐ߲߬ ߞߐ߫ ߸ ߌ ߘߌ߫ ߓߊ߲߫ ߞߊ߬ ߛߋ߬ߦߌ߲߬ %target ߡߊ߬.</translation>
+    </message>
+    <message>
+        <source>an app on this device</source>
+        <translation>ߊߔߟߌߞߊߛߌߦߐ߲ ߘߏ߫ ߡߍ߲ ߦߋ߫ ߡߊ߬ߟߋ߲߫ ߣߌ߲߬ ߞߊ߲߬</translation>
+    </message>
 </context>
 <context>
     <name>extension/oauth/authorize</name>
@@ -62188,6 +62196,42 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>The endpoint URI must be an absolute address, such as https://app.example.com/callback.</source>
         <translation>ߘߊߡߌߣߍߦߐߙߐ URI ߞߊ ߞߊ߲ ߞߊ ߞߍ ߊߘߌߙߍߛߌ ߘߊߝߊߟߍ߲ ߦߋ߸ ߌ ߣߌ ߊ ߝߐ https://app.example.com/callback.</translation>
+    </message>
+    <message>
+        <source>Client type</source>
+        <translation>ߛߊߣߌߞߍߟߊ ߛߎߜ߳ߎߦߊ</translation>
+    </message>
+    <message>
+        <source>Confidential: a server application that keeps a client secret</source>
+        <translation>ߜ߳ߎ߲ߘߏ: ߛߊ߲ߓߊ߫ ߊߔߟߌߞߊߛߌߦߐ߲ ߡߍ߲ ߦߋ߫ ߛߊߣߌߞߍߟߊ ߜ߳ߎ߲ߘߏ ߟߊߡߊߙߊ߫</translation>
+    </message>
+    <message>
+        <source>Public: a mobile, desktop or browser application without a secret</source>
+        <translation>ߞߍߣߍ: ߕߟߋߝߐߣߌ߫ ߸ ߐߙߘߌߣߊߕߍߙߌ߫ ߥߟߊ߫ ߣߊߝߌߛߊ߲ ߊߔߟߌߞߊߛߌߦߐ߲ ߡߍ߲ ߕߍ߫ ߜ߳ߎ߲ߘߏ ߛߐ߰߫</translation>
+    </message>
+    <message>
+        <source>A public client has no secret and must sign users in with PKCE (S256). Choose it for apps installed on devices and for single-page web applications. The type cannot be changed later.</source>
+        <translation>ߛߊߣߌߞߍߟߊ ߞߍߣߍ ߕߍ߫ ߜ߳ߎ߲ߘߏ ߛߐ߰߫ ߸ ߊ߬ ߞߊ߬ ߞߊ߲߬ ߞߊ߬ ߟߊߓߊ߰ߙߊߓߊ߯ߟߊ ߟߎ߬ ߟߊߘߏ߲߬ ߠߊ߫ PKCE (S256) ߟߊ߫. ߊ߬ ߓߊߛߎߥߊ߲߬ ߊߔߟߌߞߊߛߌߦߐ߲ ߡߍ߲ ߠߎ߬ ߟߊߘߏ߲߬ߣߍ߲߫ ߘߌߦߊ߯ߘߊ߲ ߠߎ߬ ߞߊ߲߬ ߊ߬ ߣߌ߫ ߓߟߐߟߐ߫ ߞߐߜߍ߫ ߞߋߟߋ߲߫ ߊߔߟߌߞߊߛߌߦߐ߲ ߠߎ߬ ߦߋ߫. ߛߎߜ߳ߎߦߊ ߕߍ߫ ߛߋ߫ ߡߊߝߊ߬ߟߋ߲߬ ߠߊ߫ ߞߐ߫ ߟߊ߫.</translation>
+    </message>
+    <message>
+        <source>Leave empty for a random identifier. A public application that is the same everywhere, such as the Exponential App, uses a fixed one (exponential-app): 3 to 64 letters, digits, dots, hyphens or underscores.</source>
+        <translation>ߊ߬ ߟߊߖߌ߰ ߟߊ߫ ߝߏߦߌ߫ ߕߊߡߊߛߍߙߍ߲ ߓߍ߲߬ߣߍ߲ ߞߊ߲ߡߊ. ߞߍߣߍ ߊߔߟߌߞߊߛߌߦߐ߲ ߡߍ߲ ߦߋ߫ ߞߋߟߋ߲߫ ߘߌ߫ ߦߙߐ߫ ߓߍ߯ ߟߊ߫ ߸ ߌ ߣߊ߫ ߊ߬ ߝߐ߫ Exponential App ߸ ߏ߬ ߦߋ߫ ߕߊߡߊߛߍߙߍ߲ ߛߊߓߌߟߊ߬ߣߍ߲ ߠߊߓߊ߰ߙߊ߫ (exponential-app): ߛߓߍߘߋ߲߫ ߸ ߖߊ߰ߕߋ߬ߘߋ߲߫ ߸ ߕߐ߲ߓߏ߫ ߸ ߝߘߊ߬ߘߐ߫ ߥߟߊ߫ ߘߎ߰ߞߟߏ߬ ߝߘߊ߬ߘߐ߫ 3 ߡߊ߬ ߝߏ߫ 64.</translation>
+    </message>
+    <message>
+        <source>Redirect URIs</source>
+        <translation>ߞߊ߬ ߛߋ߬ߦߌ߲߬ ߛߌߟߊ URI ߟߎ߬</translation>
+    </message>
+    <message>
+        <source>One address per line. Authorization codes and tokens are only ever sent to one of these addresses, compared exactly; an http address on 127.0.0.1 or [::1] matches with any port (desktop applications). A public client may use https, a loopback address or a scheme in reverse domain order, such as com.example.app:/oauth/callback.</source>
+        <translation>ߊߘߙߍߛߌ߫ ߞߋߟߋ߲߫ ߛߌߟߊ߫ ߞߋߟߋ߲߫ ߞߋߟߋ߲߫ ߘߐ߫. ߟߊ߬ߘߌ߬ߢߍ߬ ߞߏߘ ߠߎ߬ ߣߌ߫ ߕߏߞߍ߲ ߠߎ߬ ߦߋ߫ ߗߋ߫ ߊߘߙߍߛߌ߫ ߣߌ߲߬ ߠߎ߬ ߞߋߟߋ߲߫ ߘߐߙߐ߲߫ ߠߋ߬ ߡߊ߬ ߸ ߞߊ߬ ߓߍ߲߬ ߞߏߟߌ߫ ߞߏߟߌ߫; http ߊߘߙߍߛߌ߫ ߡߍ߲ ߦߋ߫ 127.0.0.1 ߥߟߊ߫ [::1] ߞߊ߲߬ ߸ ߏ߬ ߦߋ߫ ߓߍ߲߬ ߔߐߙߏ߫ ߓߍ߯ ߡߊ߬ (ߐߙߘߌߣߊߕߍߙߌ߫ ߊߔߟߌߞߊߛߌߦߐ߲ ߠߎ߬). ߛߊߣߌߞߍߟߊ ߞߍߣߍ ߛߋ߫ ߘߊ߫ https ߸ loopback ߊߘߙߍߛߌ߫ ߥߟߊ߫ ߘߏߡߍ߲ ߟߊ߬ߓߍ߲߬ ߞߐ߫ ߟߊ߫ ߛߓߍߟߌ ߟߊߓߊ߰ߙߊ߫ ߟߊ߫ ߸ ߌ ߣߊ߫ ߊ߬ ߝߐ߫ com.example.app:/oauth/callback.</translation>
+    </message>
+    <message>
+        <source>None: a public client (PKCE with S256)</source>
+        <translation>ߝߏߦߌ: ߛߊߣߌߞߍߟߊ ߞߍߣߍ (PKCE ߣߌ߫ S256)</translation>
+    </message>
+    <message>
+        <source>Name the application, choose its type and give the addresses it receives users back at after they authorized it. Its client identifier and, for a confidential client, its secret are made when you store it, and shown on its page.</source>
+        <translation>ߕߐ߮ ߘߌ߫ ߊߔߟߌߞߊߛߌߦߐ߲ ߡߊ߬ ߸ ߊ߬ ߛߎߜ߳ߎߦߊ ߓߊߛߎߥߊ߲߬ ߸ ߊ߬ ߦߋ߫ ߟߊߓߊ߰ߙߊߓߊ߯ߟߊ ߟߎ߬ ߟߊߛߋ߬ߦߌ߲߬ ߠߊ߫ ߊߘߙߍߛߌ߫ ߡߍ߲ ߠߎ߬ ߡߊ߬ ߸ ߏ߬ ߟߎ߬ ߘߌ߫ ߞߊ߬ ߓߊ߲߫ ߞߊ߬ ߟߊ߬ߘߌ߬ߢߍ߬ ߘߌ߫ ߊ߬ ߡߊ߬ ߸ ߏ߬ ߟߎ߬ ߘߌ߫. ߊ߬ ߟߊ߫ ߛߊߣߌߞߍߟߊ ߕߊߡߊߛߍߙߍ߲ ߣߌ߫ ߸ ߛߊߣߌߞߍߟߊ ߜ߳ߎ߲ߘߏ ߕߊ߫ ߟߊ߫ ߸ ߊ߬ ߟߊ߫ ߜ߳ߎ߲ߘߏ ߦߋ߫ ߘߊ߲߬ߝߊ߬ ߌ ߓߘߊ߫ ߊ߬ ߟߊߡߊߙߊ߫ ߕߎ߬ߡߊ ߡߍ߲ ߠߊ߫ ߸ ߞߊ߬ ߦߌߟߊ߬ ߊ߬ ߟߊ߫ ߞߐߜߍ ߞߊ߲߬.</translation>
     </message>
 </context>
 <context>

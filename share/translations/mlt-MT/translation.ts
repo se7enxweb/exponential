@@ -55161,6 +55161,14 @@ il-kont tiegħek.</translation>
         <source>The application %application_name% has requested access to this website on your behalf.</source>
         <translation>L-applikazzjoni %application_name% talbet aċċess għal dan is-sit web f&apos;ismek.</translation>
     </message>
+    <message>
+        <source>After you authorize it, you are sent back to %target.</source>
+        <translation>Wara li tawtorizzaha, tintbagħat lura lejn %target.</translation>
+    </message>
+    <message>
+        <source>an app on this device</source>
+        <translation>app fuq dan l-apparat</translation>
+    </message>
 </context>
 <context>
     <name>extension/oauth/authorize</name>
@@ -62127,6 +62135,42 @@ Ikollok tibdel il-klassi tan-nodu bil-funzjonalità tal-iskambju.</translation>
     <message>
         <source>The endpoint URI must be an absolute address, such as https://app.example.com/callback.</source>
         <translation>L-URI tal-endpoint irid ikun indirizz assolut, bħal https://app.example.com/callback.</translation>
+    </message>
+    <message>
+        <source>Client type</source>
+        <translation>Tip ta&apos; klijent</translation>
+    </message>
+    <message>
+        <source>Confidential: a server application that keeps a client secret</source>
+        <translation>Kunfidenzjali: applikazzjoni tas-server li żżomm sigriet tal-klijent</translation>
+    </message>
+    <message>
+        <source>Public: a mobile, desktop or browser application without a secret</source>
+        <translation>Pubbliku: applikazzjoni mobbli, tad-desktop jew tal-browser mingħajr sigriet</translation>
+    </message>
+    <message>
+        <source>A public client has no secret and must sign users in with PKCE (S256). Choose it for apps installed on devices and for single-page web applications. The type cannot be changed later.</source>
+        <translation>Klijent pubbliku m&apos;għandux sigriet u għandu jdaħħal lill-utenti b&apos;PKCE (S256). Agħżlu għal apps installati fuq apparati u għal applikazzjonijiet web ta&apos; paġna waħda. It-tip ma jistax jinbidel aktar tard.</translation>
+    </message>
+    <message>
+        <source>Leave empty for a random identifier. A public application that is the same everywhere, such as the Exponential App, uses a fixed one (exponential-app): 3 to 64 letters, digits, dots, hyphens or underscores.</source>
+        <translation>Ħallih vojt għal identifikatur każwali. Applikazzjoni pubblika li hija l-istess kullimkien, bħall-Exponential App, tuża wieħed fiss (exponential-app): minn 3 sa 64 ittra, ċifra, tikka, sing jew underscore.</translation>
+    </message>
+    <message>
+        <source>Redirect URIs</source>
+        <translation>URIs ta&apos; ridirezzjoni</translation>
+    </message>
+    <message>
+        <source>One address per line. Authorization codes and tokens are only ever sent to one of these addresses, compared exactly; an http address on 127.0.0.1 or [::1] matches with any port (desktop applications). A public client may use https, a loopback address or a scheme in reverse domain order, such as com.example.app:/oauth/callback.</source>
+        <translation>Indirizz wieħed għal kull linja. Il-kodiċijiet ta&apos; awtorizzazzjoni u t-tokens jintbagħtu biss lil wieħed minn dawn l-indirizzi, imqabbla eżattament; indirizz http fuq 127.0.0.1 jew [::1] jaqbel ma&apos; kwalunkwe port (applikazzjonijiet tad-desktop). Klijent pubbliku jista&apos; juża https, indirizz loopback jew skema f&apos;ordni ta&apos; dominju maqluba, bħal com.example.app:/oauth/callback.</translation>
+    </message>
+    <message>
+        <source>None: a public client (PKCE with S256)</source>
+        <translation>Xejn: klijent pubbliku (PKCE b&apos;S256)</translation>
+    </message>
+    <message>
+        <source>Name the application, choose its type and give the addresses it receives users back at after they authorized it. Its client identifier and, for a confidential client, its secret are made when you store it, and shown on its page.</source>
+        <translation>Semmi l-applikazzjoni, agħżel it-tip tagħha u agħti l-indirizzi fejn terġa&apos; tibgħat lill-utenti wara li jkunu awtorizzawha. L-identifikatur tal-klijent tagħha u, għal klijent kunfidenzjali, is-sigriet tagħha jinħolqu meta taħżinha, u jintwerew fil-paġna tagħha.</translation>
     </message>
 </context>
 <context>

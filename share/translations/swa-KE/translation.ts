@@ -55201,6 +55201,14 @@ akaunti yako.</translation>
         <source>The application %application_name% has requested access to this website on your behalf.</source>
         <translation>Programu %application_name% imeomba ufikiaji wa tovuti hii kwa niaba yako.</translation>
     </message>
+    <message>
+        <source>After you authorize it, you are sent back to %target.</source>
+        <translation>Baada ya kuiidhinisha, utarudishwa kwenye %target.</translation>
+    </message>
+    <message>
+        <source>an app on this device</source>
+        <translation>programu kwenye kifaa hiki</translation>
+    </message>
 </context>
 <context>
     <name>extension/oauth/authorize</name>
@@ -62167,6 +62175,42 @@ Utahitaji kubadilisha darasa la nodi kwa kutumia utendaji wa kubadilisha nafasi.
     <message>
         <source>The endpoint URI must be an absolute address, such as https://app.example.com/callback.</source>
         <translation>URI ya sehemu ya mwisho (endpoint) lazima iwe anwani kamili, kama https://app.example.com/callback.</translation>
+    </message>
+    <message>
+        <source>Client type</source>
+        <translation>Aina ya kiteja</translation>
+    </message>
+    <message>
+        <source>Confidential: a server application that keeps a client secret</source>
+        <translation>Siri: programu ya seva inayohifadhi siri ya kiteja</translation>
+    </message>
+    <message>
+        <source>Public: a mobile, desktop or browser application without a secret</source>
+        <translation>Umma: programu ya simu, kompyuta au kivinjari isiyo na siri</translation>
+    </message>
+    <message>
+        <source>A public client has no secret and must sign users in with PKCE (S256). Choose it for apps installed on devices and for single-page web applications. The type cannot be changed later.</source>
+        <translation>Kiteja cha umma hakina siri na lazima kiwaingize watumiaji kwa PKCE (S256). Kichague kwa programu zilizosakinishwa kwenye vifaa na kwa programu za wavuti za ukurasa mmoja. Aina haiwezi kubadilishwa baadaye.</translation>
+    </message>
+    <message>
+        <source>Leave empty for a random identifier. A public application that is the same everywhere, such as the Exponential App, uses a fixed one (exponential-app): 3 to 64 letters, digits, dots, hyphens or underscores.</source>
+        <translation>Acha wazi kwa kitambulisho cha nasibu. Programu ya umma iliyo sawa kila mahali, kama Exponential App, hutumia kitambulisho kisichobadilika (exponential-app): herufi, tarakimu, nukta, vistari au mistari ya chini 3 hadi 64.</translation>
+    </message>
+    <message>
+        <source>Redirect URIs</source>
+        <translation>URI za kuelekeza upya</translation>
+    </message>
+    <message>
+        <source>One address per line. Authorization codes and tokens are only ever sent to one of these addresses, compared exactly; an http address on 127.0.0.1 or [::1] matches with any port (desktop applications). A public client may use https, a loopback address or a scheme in reverse domain order, such as com.example.app:/oauth/callback.</source>
+        <translation>Anwani moja kwa kila mstari. Misimbo ya uidhinishaji na tokeni hutumwa tu kwa mojawapo ya anwani hizi, zikilinganishwa kwa usahihi; anwani ya http kwenye 127.0.0.1 au [::1] inalingana na mlango wowote (programu za kompyuta). Kiteja cha umma kinaweza kutumia https, anwani ya loopback au mpango katika mpangilio wa kikoa uliogeuzwa, kama com.example.app:/oauth/callback.</translation>
+    </message>
+    <message>
+        <source>None: a public client (PKCE with S256)</source>
+        <translation>Hakuna: kiteja cha umma (PKCE na S256)</translation>
+    </message>
+    <message>
+        <source>Name the application, choose its type and give the addresses it receives users back at after they authorized it. Its client identifier and, for a confidential client, its secret are made when you store it, and shown on its page.</source>
+        <translation>Ipe programu jina, chagua aina yake na utoe anwani ambazo inawarudisha watumiaji baada ya kuiidhinisha. Kitambulisho cha kiteja chake na, kwa kiteja cha siri, siri yake huundwa unapoihifadhi, na huonyeshwa kwenye ukurasa wake.</translation>
     </message>
 </context>
 <context>

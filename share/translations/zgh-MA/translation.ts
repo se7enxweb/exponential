@@ -55222,6 +55222,14 @@ your account.</source>
         <source>The application %application_name% has requested access to this website on your behalf.</source>
         <translation>ⴰⵙⵖⵣⴰⵏ %application_name% ⵢⵔⵣⵓ ⴰⴽⵛⵛⵓⵎ ⵖⵔ ⵓⵙⵎⵍ ⴰ ⵙ ⵉⵙⵎ ⵏⵏⴽ.</translation>
     </message>
+    <message>
+        <source>After you authorize it, you are sent back to %target.</source>
+        <translation>ⴰⵔ ⴷⴰⵜ ⵏ ⵜⵙⵓⵔⴳⴷ ⵜ, ⴰⴷ ⴽ ⵏⵔⴰⵔ ⵖⵔ %target.</translation>
+    </message>
+    <message>
+        <source>an app on this device</source>
+        <translation>ⴰⵙⵖⵣⴰⵏ ⴳ ⵓⵎⴰⵙⵙ ⴰ</translation>
+    </message>
 </context>
 <context>
     <name>extension/oauth/authorize</name>
@@ -62188,6 +62196,42 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>The endpoint URI must be an absolute address, such as https://app.example.com/callback.</source>
         <translation>URI ⵏ ⵜⵔⴰⴳⴰ ⵉⵅⵚⵚⴰ ⴰⴷ ⵉⵍⵉ ⴷ ⵜⴰⵏⵙⴰ ⵜⴰⵎⵓⵔⵜ, ⴰⵎⴷⵢⴰ https://app.example.com/callback.</translation>
+    </message>
+    <message>
+        <source>Client type</source>
+        <translation>ⴰⵏⴰⵡ ⵏ ⵓⵎⵙⴰⵖ</translation>
+    </message>
+    <message>
+        <source>Confidential: a server application that keeps a client secret</source>
+        <translation>ⵓⴼⴼⵉⵔ: ⴰⵙⵏⵙ ⵏ ⵓⵎⴰⴽⴽⴰⵢ ⵉⵃⴹⵓⵎ ⴰⵙⵔⴷⴰⵙ ⵏ ⵓⵎⵙⴰⵖ</translation>
+    </message>
+    <message>
+        <source>Public: a mobile, desktop or browser application without a secret</source>
+        <translation>ⴰⵎⴰⴳⴷⴰⵢ: ⴰⵙⵏⵙ ⵏ ⵜⵉⵍⵉⴼⵓⵏ, ⵏ ⵓⵙⵔⵔⴰⵢ ⵏⵖ ⵏ ⵓⵎⵙⴰⴳⴰⵍ ⴱⵍⴰ ⴰⵙⵔⴷⴰⵙ</translation>
+    </message>
+    <message>
+        <source>A public client has no secret and must sign users in with PKCE (S256). Choose it for apps installed on devices and for single-page web applications. The type cannot be changed later.</source>
+        <translation>ⴰⵎⵙⴰⵖ ⴰⵎⴰⴳⴷⴰⵢ ⵓⵔ ⴷⴰⵔⵙ ⴰⵙⵔⴷⴰⵙ ⵉⵍⴰⵇ ⴰⴷ ⵉⵙⴽⵛⵎ ⵉⵎⵙⵙⵎⵔⵙⵏ ⵙ PKCE (S256). ⵙⵜⵉ ⵜ ⵉ ⵉⵙⵏⵙⵏ ⵉⵜⵜⵓⵙⵔⵙⵏ ⵖⴼ ⵉⵎⴰⵙⵙⵏ ⴷ ⵉⵙⵏⵙⵏ ⵏ ⵡⵉⴱ ⵏ ⵢⴰⵜ ⵜⴰⵙⵏⴰ. ⴰⵏⴰⵡ ⵓⵔ ⵉⵣⵎⵉⵔ ⴰⴷ ⵉⵜⵜⵓⵙⵏⴼⵍ ⴷⴼⴼⵉⵔ.</translation>
+    </message>
+    <message>
+        <source>Leave empty for a random identifier. A public application that is the same everywhere, such as the Exponential App, uses a fixed one (exponential-app): 3 to 64 letters, digits, dots, hyphens or underscores.</source>
+        <translation>ⴰⴷⵊ ⵜ ⵉⵅⵡⴰ ⵉ ⵓⵙⵓⵍⴰⵢ ⴰⴳⴰⵎⴰⵏ. ⴰⵙⵏⵙ ⴰⵎⴰⴳⴷⴰⵢ ⵉⵎⵢⴰⵏⴰⵡⵏ ⴳ ⴽⵓ ⴰⴷⵖⴰⵔ, ⵣⵓⵏⴷ Exponential App, ⵉⵙⵙⵎⵔⵙ ⴰⵙⵓⵍⴰⵢ ⵉⵜⵜⵓⵙⵏⵜⵎⵏ (exponential-app): ⵙⴳ 3 ⴰⵔ 64 ⵏ ⵉⵙⴽⴽⵉⵍⵏ, ⵓⵟⵟⵓⵏⵏ, ⵜⵉⵏⵇⵇⵉⴹⵉⵏ, ⵉⵣⵔⵉⵔⴳⵏ ⵏⵖ ⵉⵣⵔⵉⵔⴳⵏ ⵏ ⵡⴰⴷⴷⴰ.</translation>
+    </message>
+    <message>
+        <source>Redirect URIs</source>
+        <translation>URI ⵏ ⵓⵙⵙⵓⴹⵏ</translation>
+    </message>
+    <message>
+        <source>One address per line. Authorization codes and tokens are only ever sent to one of these addresses, compared exactly; an http address on 127.0.0.1 or [::1] matches with any port (desktop applications). A public client may use https, a loopback address or a scheme in reverse domain order, such as com.example.app:/oauth/callback.</source>
+        <translation>ⵢⴰⵜ ⵜⵏⵙⴰ ⴳ ⴽⵓ ⴰⵣⵔⵉⵔⴳ. ⵜⵉⴳⵏⴰⵜⵉⵏ ⵏ ⵓⵙⵓⵔⵔⴳ ⴷ ⵉⵜⵓⴽⵉⵏ ⵜⵜⵓⵣⵏⵏ ⵖⴰⵙ ⵖⵔ ⵢⴰⵜ ⴳ ⵜⵏⵙⵉⵡⵉⵏ ⴰ, ⵜⵜⵓⵙⵏⵎⴰⵍⴰⵏⵜ ⵙ ⵜⵉⴷⵜ; ⵜⴰⵏⵙⴰ http ⵖⴼ 127.0.0.1 ⵏⵖ [::1] ⵜⵎⵙⴰⵙⴰ ⴷ ⴽⵓ ⵜⴰⵡⵡⵓⵔⵜ (ⵉⵙⵏⵙⵏ ⵏ ⵓⵙⵔⵔⴰⵢ). ⴰⵎⵙⴰⵖ ⴰⵎⴰⴳⴷⴰⵢ ⵉⵣⵎⵔ ⴰⴷ ⵉⵙⵙⵎⵔⵙ https, ⵜⴰⵏⵙⴰ loopback ⵏⵖ ⴰⵖⴰⵔⴰⵙ ⵙ ⵓⵙⵏⵓⵜⵍ ⵏ ⵉⴳⵔ ⵉⵜⵜⵓⵙⵏⴼⵍⵏ, ⵣⵓⵏⴷ com.example.app:/oauth/callback.</translation>
+    </message>
+    <message>
+        <source>None: a public client (PKCE with S256)</source>
+        <translation>ⵓⵍⴰ ⵢⴰⵏ: ⴰⵎⵙⴰⵖ ⴰⵎⴰⴳⴷⴰⵢ (PKCE ⵙ S256)</translation>
+    </message>
+    <message>
+        <source>Name the application, choose its type and give the addresses it receives users back at after they authorized it. Its client identifier and, for a confidential client, its secret are made when you store it, and shown on its page.</source>
+        <translation>ⴼⴽ ⵢⴰⵏ ⵉⵙⵎ ⵉ ⵓⵙⵏⵙ, ⵙⵜⵉ ⴰⵏⴰⵡ ⵏⵏⵙ ⴰⵔ ⵜⴼⴽⴷ ⵜⵉⵏⵙⵉⵡⵉⵏ ⵙ ⵉⵜⵜⵔⴰⵔⴰ ⵉⵎⵙⵙⵎⵔⵙⵏ ⴰⵔ ⴷⴰⵜ ⵏ ⵜⵜ ⵙⵓⵔⵔⴳⵏ. ⴰⵙⵓⵍⴰⵢ ⵏ ⵓⵎⵙⴰⵖ ⵏⵏⵙ ⴷ, ⵉ ⵓⵎⵙⴰⵖ ⵓⴼⴼⵉⵔ, ⴰⵙⵔⴷⴰⵙ ⵏⵏⵙ ⵜⵜⵓⵙⵏⵓⵍⴼⴰⵏ ⵎⵍⵎⵉ ⵜ ⵜⵃⴹⵓⵎⴷ, ⴰⵔ ⵜⵜⵓⵙⵎⴰⵍⴰⵏ ⴳ ⵜⴰⵙⵏⴰ ⵏⵏⵙ.</translation>
     </message>
 </context>
 <context>

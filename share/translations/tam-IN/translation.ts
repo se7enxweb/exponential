@@ -55201,6 +55201,14 @@ your account.</source>
         <source>The application %application_name% has requested access to this website on your behalf.</source>
         <translation>%application_name% பயன்பாடு உங்கள் சார்பாக இந்த இணையதளத்துக்கான அணுகலைக் கோரியுள்ளது.</translation>
     </message>
+    <message>
+        <source>After you authorize it, you are sent back to %target.</source>
+        <translation>இதை அங்கீகரித்த பிறகு, நீங்கள் %target க்குத் திருப்பி அனுப்பப்படுவீர்கள்.</translation>
+    </message>
+    <message>
+        <source>an app on this device</source>
+        <translation>இந்தச் சாதனத்தில் உள்ள ஒரு ஆப்ஸ்</translation>
+    </message>
 </context>
 <context>
     <name>extension/oauth/authorize</name>
@@ -62167,6 +62175,42 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>The endpoint URI must be an absolute address, such as https://app.example.com/callback.</source>
         <translation>எண்ட்பாயிண்ட் URI ஒரு முழுமையான முகவரியாக இருக்க வேண்டும், எடுத்துக்காட்டாக https://app.example.com/callback.</translation>
+    </message>
+    <message>
+        <source>Client type</source>
+        <translation>கிளையன்ட் வகை</translation>
+    </message>
+    <message>
+        <source>Confidential: a server application that keeps a client secret</source>
+        <translation>ரகசியமானது: கிளையன்ட் ரகசியத்தை வைத்திருக்கும் சேவையக பயன்பாடு</translation>
+    </message>
+    <message>
+        <source>Public: a mobile, desktop or browser application without a secret</source>
+        <translation>பொது: ரகசியம் இல்லாத மொபைல், டெஸ்க்டாப் அல்லது உலாவி பயன்பாடு</translation>
+    </message>
+    <message>
+        <source>A public client has no secret and must sign users in with PKCE (S256). Choose it for apps installed on devices and for single-page web applications. The type cannot be changed later.</source>
+        <translation>பொது கிளையன்டுக்கு ரகசியம் இல்லை, அது பயனர்களை PKCE (S256) மூலம் உள்நுழையச் செய்ய வேண்டும். சாதனங்களில் நிறுவப்பட்ட ஆப்ஸ்களுக்கும் ஒற்றைப் பக்க இணையப் பயன்பாடுகளுக்கும் இதைத் தேர்ந்தெடுக்கவும். வகையைப் பின்னர் மாற்ற முடியாது.</translation>
+    </message>
+    <message>
+        <source>Leave empty for a random identifier. A public application that is the same everywhere, such as the Exponential App, uses a fixed one (exponential-app): 3 to 64 letters, digits, dots, hyphens or underscores.</source>
+        <translation>சீரற்ற அடையாளங்காட்டிக்கு காலியாக விடவும். எல்லா இடத்திலும் ஒரே மாதிரியான பொது பயன்பாடு, எடுத்துக்காட்டாக Exponential App, நிலையான அடையாளங்காட்டியைப் பயன்படுத்துகிறது (exponential-app): 3 முதல் 64 எழுத்துகள், இலக்கங்கள், புள்ளிகள், இணைப்புக்கோடுகள் அல்லது அடிக்கோடுகள்.</translation>
+    </message>
+    <message>
+        <source>Redirect URIs</source>
+        <translation>திசைதிருப்பல் URIகள்</translation>
+    </message>
+    <message>
+        <source>One address per line. Authorization codes and tokens are only ever sent to one of these addresses, compared exactly; an http address on 127.0.0.1 or [::1] matches with any port (desktop applications). A public client may use https, a loopback address or a scheme in reverse domain order, such as com.example.app:/oauth/callback.</source>
+        <translation>ஒரு வரிக்கு ஒரு முகவரி. அங்கீகாரக் குறியீடுகளும் டோக்கன்களும் இந்த முகவரிகளில் ஒன்றுக்கு மட்டுமே அனுப்பப்படும், அவை துல்லியமாக ஒப்பிடப்படும்; 127.0.0.1 அல்லது [::1] இல் உள்ள http முகவரி எந்தப் போர்ட்டுடனும் பொருந்தும் (டெஸ்க்டாப் பயன்பாடுகள்). பொது கிளையன்ட் https, லூப்பேக் முகவரி அல்லது தலைகீழ் டொமைன் வரிசையிலான திட்டத்தைப் பயன்படுத்தலாம், எடுத்துக்காட்டாக com.example.app:/oauth/callback.</translation>
+    </message>
+    <message>
+        <source>None: a public client (PKCE with S256)</source>
+        <translation>எதுவுமில்லை: பொது கிளையன்ட் (S256 உடன் PKCE)</translation>
+    </message>
+    <message>
+        <source>Name the application, choose its type and give the addresses it receives users back at after they authorized it. Its client identifier and, for a confidential client, its secret are made when you store it, and shown on its page.</source>
+        <translation>பயன்பாட்டுக்குப் பெயரிடவும், அதன் வகையைத் தேர்ந்தெடுக்கவும், பயனர்கள் அங்கீகரித்த பிறகு அது அவர்களைத் திருப்பி அனுப்பும் முகவரிகளைக் கொடுக்கவும். அதன் கிளையன்ட் அடையாளங்காட்டியும், ரகசிய கிளையன்டுக்கு அதன் ரகசியமும் நீங்கள் சேமிக்கும்போது உருவாக்கப்பட்டு அதன் பக்கத்தில் காட்டப்படும்.</translation>
     </message>
 </context>
 <context>

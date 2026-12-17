@@ -48120,6 +48120,14 @@ ditt konto.</translation>
         <source>The application %application_name% has requested access to this website on your behalf.</source>
         <translation>Applikationen %application_name% har begärt åtkomst till webbplatsen åt dig.</translation>
     </message>
+    <message>
+        <source>After you authorize it, you are sent back to %target.</source>
+        <translation>När du har auktoriserat den skickas du tillbaka till %target.</translation>
+    </message>
+    <message>
+        <source>an app on this device</source>
+        <translation>en app på den här enheten</translation>
+    </message>
 </context>
 <context>
     <name>extension/oauth/authorize</name>
@@ -63465,6 +63473,42 @@ Du måste ändra nodens klass med hjälp av bytesfunktionen.</translation>
     <message>
         <source>Required</source>
         <translation>Obligatorisk</translation>
+    </message>
+    <message>
+        <source>Client type</source>
+        <translation>Klienttyp</translation>
+    </message>
+    <message>
+        <source>Confidential: a server application that keeps a client secret</source>
+        <translation>Konfidentiell: ett serverprogram som förvarar en klienthemlighet</translation>
+    </message>
+    <message>
+        <source>Public: a mobile, desktop or browser application without a secret</source>
+        <translation>Publik: ett mobil-, skrivbords- eller webbläsarprogram utan hemlighet</translation>
+    </message>
+    <message>
+        <source>A public client has no secret and must sign users in with PKCE (S256). Choose it for apps installed on devices and for single-page web applications. The type cannot be changed later.</source>
+        <translation>En publik klient har ingen hemlighet och måste logga in användare med PKCE (S256). Välj den för appar som installeras på enheter och för webbapplikationer med en enda sida. Typen kan inte ändras senare.</translation>
+    </message>
+    <message>
+        <source>Leave empty for a random identifier. A public application that is the same everywhere, such as the Exponential App, uses a fixed one (exponential-app): 3 to 64 letters, digits, dots, hyphens or underscores.</source>
+        <translation>Lämna tomt för en slumpmässig identifierare. En publik applikation som är densamma överallt, till exempel Exponential App, använder en fast (exponential-app): 3 till 64 bokstäver, siffror, punkter, bindestreck eller understreck.</translation>
+    </message>
+    <message>
+        <source>Redirect URIs</source>
+        <translation>Omdirigerings-URI:er</translation>
+    </message>
+    <message>
+        <source>One address per line. Authorization codes and tokens are only ever sent to one of these addresses, compared exactly; an http address on 127.0.0.1 or [::1] matches with any port (desktop applications). A public client may use https, a loopback address or a scheme in reverse domain order, such as com.example.app:/oauth/callback.</source>
+        <translation>En adress per rad. Auktoriseringskoder och token skickas bara till en av dessa adresser, som jämförs exakt; en http-adress på 127.0.0.1 eller [::1] matchar med vilken port som helst (skrivbordsapplikationer). En publik klient får använda https, en loopback-adress eller ett schema i omvänd domänordning, till exempel com.example.app:/oauth/callback.</translation>
+    </message>
+    <message>
+        <source>None: a public client (PKCE with S256)</source>
+        <translation>Inga: en publik klient (PKCE med S256)</translation>
+    </message>
+    <message>
+        <source>Name the application, choose its type and give the addresses it receives users back at after they authorized it. Its client identifier and, for a confidential client, its secret are made when you store it, and shown on its page.</source>
+        <translation>Namnge applikationen, välj dess typ och ange de adresser den skickar tillbaka användarna till efter att de har auktoriserat den. Dess klientidentifierare och, för en konfidentiell klient, dess hemlighet skapas när du sparar den och visas på dess sida.</translation>
     </message>
 </context>
 <context>

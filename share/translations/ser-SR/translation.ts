@@ -55161,6 +55161,14 @@ vaš nalog.</translation>
         <source>The application %application_name% has requested access to this website on your behalf.</source>
         <translation>Aplikacija %application_name% je zatražila pristup ovom veb-sajtu u vaše ime.</translation>
     </message>
+    <message>
+        <source>After you authorize it, you are sent back to %target.</source>
+        <translation>Nakon što je autorizujete, bićete vraćeni na %target.</translation>
+    </message>
+    <message>
+        <source>an app on this device</source>
+        <translation>aplikacija na ovom uređaju</translation>
+    </message>
 </context>
 <context>
     <name>extension/oauth/authorize</name>
@@ -62127,6 +62135,42 @@ Moraćete da promenite klasu čvora korišćenjem funkcije zamene.</translation>
     <message>
         <source>The endpoint URI must be an absolute address, such as https://app.example.com/callback.</source>
         <translation>URI krajnje tačke mora biti apsolutna adresa, na primer https://app.example.com/callback.</translation>
+    </message>
+    <message>
+        <source>Client type</source>
+        <translation>Vrsta klijenta</translation>
+    </message>
+    <message>
+        <source>Confidential: a server application that keeps a client secret</source>
+        <translation>Poverljivo: serverska aplikacija koja čuva tajni ključ klijenta</translation>
+    </message>
+    <message>
+        <source>Public: a mobile, desktop or browser application without a secret</source>
+        <translation>Javno: mobilna, desktop ili aplikacija za pregledač bez tajnog ključa</translation>
+    </message>
+    <message>
+        <source>A public client has no secret and must sign users in with PKCE (S256). Choose it for apps installed on devices and for single-page web applications. The type cannot be changed later.</source>
+        <translation>Javni klijent nema tajni ključ i mora da prijavljuje korisnike pomoću PKCE (S256). Izaberite ga za aplikacije instalirane na uređajima i za veb-aplikacije sa jednom stranicom. Vrsta se kasnije ne može promeniti.</translation>
+    </message>
+    <message>
+        <source>Leave empty for a random identifier. A public application that is the same everywhere, such as the Exponential App, uses a fixed one (exponential-app): 3 to 64 letters, digits, dots, hyphens or underscores.</source>
+        <translation>Ostavite prazno za nasumični identifikator. Javna aplikacija koja je svuda ista, kao Exponential App, koristi fiksni (exponential-app): od 3 do 64 slova, cifre, tačke, crtice ili donje crte.</translation>
+    </message>
+    <message>
+        <source>Redirect URIs</source>
+        <translation>URI-ji za preusmeravanje</translation>
+    </message>
+    <message>
+        <source>One address per line. Authorization codes and tokens are only ever sent to one of these addresses, compared exactly; an http address on 127.0.0.1 or [::1] matches with any port (desktop applications). A public client may use https, a loopback address or a scheme in reverse domain order, such as com.example.app:/oauth/callback.</source>
+        <translation>Jedna adresa po redu. Autorizacioni kodovi i tokeni šalju se samo na jednu od ovih adresa, upoređenih tačno; http adresa na 127.0.0.1 ili [::1] odgovara sa bilo kojim portom (desktop aplikacije). Javni klijent sme da koristi https, loopback adresu ili šemu u obrnutom redosledu domena, kao com.example.app:/oauth/callback.</translation>
+    </message>
+    <message>
+        <source>None: a public client (PKCE with S256)</source>
+        <translation>Nijedan: javni klijent (PKCE sa S256)</translation>
+    </message>
+    <message>
+        <source>Name the application, choose its type and give the addresses it receives users back at after they authorized it. Its client identifier and, for a confidential client, its secret are made when you store it, and shown on its page.</source>
+        <translation>Imenujte aplikaciju, izaberite njenu vrstu i navedite adrese na koje vraća korisnike nakon što su je autorizovali. Njen identifikator klijenta i, za poverljivog klijenta, njen tajni ključ kreiraju se kada je sačuvate i prikazuju se na njenoj stranici.</translation>
     </message>
 </context>
 <context>

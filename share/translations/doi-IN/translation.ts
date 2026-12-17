@@ -55222,6 +55222,14 @@ your account.</source>
         <source>The application %application_name% has requested access to this website on your behalf.</source>
         <translation>एप्लीकेशन %application_name% ने तुंदी तरफा इस वेबसाइट तकर पुज्जने दा अनुरोध कीता ऐ।</translation>
     </message>
+    <message>
+        <source>After you authorize it, you are sent back to %target.</source>
+        <translation>इसी अधिकार देने परैंत तुसेंगी %target पर बापस भेजेआ जाग।</translation>
+    </message>
+    <message>
+        <source>an app on this device</source>
+        <translation>इस डिवाइस पर इक ऐप</translation>
+    </message>
 </context>
 <context>
     <name>extension/oauth/authorize</name>
@@ -62188,6 +62196,42 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>The endpoint URI must be an absolute address, such as https://app.example.com/callback.</source>
         <translation>एंडपाइंट URI इक पूरा पता होना चाहिदा ऐ, जिय्यां https://app.example.com/callback।</translation>
+    </message>
+    <message>
+        <source>Client type</source>
+        <translation>क्लाइंट किस्म</translation>
+    </message>
+    <message>
+        <source>Confidential: a server application that keeps a client secret</source>
+        <translation>गोपनीय: इक सर्वर एप्लीकेशन जेहड़ी क्लाइंट सीक्रेट रखदी ऐ</translation>
+    </message>
+    <message>
+        <source>Public: a mobile, desktop or browser application without a secret</source>
+        <translation>सार्वजनक: सीक्रेट दे बगैर मोबाइल, डेस्कटॉप जां ब्राउज़र एप्लीकेशन</translation>
+    </message>
+    <message>
+        <source>A public client has no secret and must sign users in with PKCE (S256). Choose it for apps installed on devices and for single-page web applications. The type cannot be changed later.</source>
+        <translation>सार्वजनक क्लाइंट कोल कोई सीक्रेट नेईं होंदा ते उसी बरतूनियें गी PKCE (S256) कन्नै साइन इन करोआना पौंदा ऐ। इसी डिवाइसें पर इंस्टॉल ऐपें ते इक सफे आह्‌ली वेब एप्लीकेशनें आस्तै चुनो। किस्म बाद च बदली नेईं जाई सकदी।</translation>
+    </message>
+    <message>
+        <source>Leave empty for a random identifier. A public application that is the same everywhere, such as the Exponential App, uses a fixed one (exponential-app): 3 to 64 letters, digits, dots, hyphens or underscores.</source>
+        <translation>बेतरतीब पछान आस्तै खाली छोड़ो। हर थाह्‌र इक्कै नेही रौह्‌ने आह्‌ली सार्वजनक एप्लीकेशन, जि&apos;यां Exponential App, इक पक्की पछान बरतदी ऐ (exponential-app): 3 थमां 64 अक्खर, अंक, बिंदु, हाइफ़न जां अंडरस्कोर।</translation>
+    </message>
+    <message>
+        <source>Redirect URIs</source>
+        <translation>रीडायरेक्ट URI</translation>
+    </message>
+    <message>
+        <source>One address per line. Authorization codes and tokens are only ever sent to one of these addresses, compared exactly; an http address on 127.0.0.1 or [::1] matches with any port (desktop applications). A public client may use https, a loopback address or a scheme in reverse domain order, such as com.example.app:/oauth/callback.</source>
+        <translation>हर लाइन च इक पता। अधिकार कोड ते टोकन सिर्फ इनें पतें चा कुसै इक पर भेजे जंदे न, जिंदा ठीक-ठीक मलान कीता जंदा ऐ; 127.0.0.1 जां [::1] पर http पता कुसै बी पोर्ट कन्नै मेल खंदा ऐ (डेस्कटॉप एप्लीकेशनां)। सार्वजनक क्लाइंट https, लूपबैक पता जां उल्टे डोमेन क्रम च स्कीम बरती सकदा ऐ, जि&apos;यां com.example.app:/oauth/callback।</translation>
+    </message>
+    <message>
+        <source>None: a public client (PKCE with S256)</source>
+        <translation>कोई नेईं: सार्वजनक क्लाइंट (S256 कन्नै PKCE)</translation>
+    </message>
+    <message>
+        <source>Name the application, choose its type and give the addresses it receives users back at after they authorized it. Its client identifier and, for a confidential client, its secret are made when you store it, and shown on its page.</source>
+        <translation>एप्लीकेशन दा नां रक्खो, इसदी किस्म चुनो ते ओह् पते देओ जित्थें एह् बरतूनियें गी अधिकार देने परैंत बापस भेजदी ऐ। इसदी क्लाइंट पछान ते, गोपनीय क्लाइंट आस्तै, इसदा सीक्रेट सांभने बेल्लै बनदे न ते इसदे सफे पर दस्से जंदे न।</translation>
     </message>
 </context>
 <context>

@@ -55201,6 +55201,14 @@ o e-postadaki yönergeleri izleyin.</translation>
         <source>The application %application_name% has requested access to this website on your behalf.</source>
         <translation>%application_name% uygulaması sizin adınıza bu web sitesine erişim istedi.</translation>
     </message>
+    <message>
+        <source>After you authorize it, you are sent back to %target.</source>
+        <translation>Yetkilendirdikten sonra %target adresine geri gönderilirsiniz.</translation>
+    </message>
+    <message>
+        <source>an app on this device</source>
+        <translation>bu cihazdaki bir uygulama</translation>
+    </message>
 </context>
 <context>
     <name>extension/oauth/authorize</name>
@@ -62167,6 +62175,42 @@ Düğümün sınıfını değiştirme işlevini kullanarak değiştirmeniz gerek
     <message>
         <source>Required</source>
         <translation>Gerekli</translation>
+    </message>
+    <message>
+        <source>Client type</source>
+        <translation>İstemci türü</translation>
+    </message>
+    <message>
+        <source>Confidential: a server application that keeps a client secret</source>
+        <translation>Gizli: istemci gizli anahtarını saklayan bir sunucu uygulaması</translation>
+    </message>
+    <message>
+        <source>Public: a mobile, desktop or browser application without a secret</source>
+        <translation>Herkese açık: gizli anahtarı olmayan bir mobil, masaüstü veya tarayıcı uygulaması</translation>
+    </message>
+    <message>
+        <source>A public client has no secret and must sign users in with PKCE (S256). Choose it for apps installed on devices and for single-page web applications. The type cannot be changed later.</source>
+        <translation>Herkese açık bir istemcinin gizli anahtarı yoktur ve kullanıcıların oturumunu PKCE (S256) ile açmalıdır. Cihazlara kurulan uygulamalar ve tek sayfalı web uygulamaları için bunu seçin. Tür daha sonra değiştirilemez.</translation>
+    </message>
+    <message>
+        <source>Leave empty for a random identifier. A public application that is the same everywhere, such as the Exponential App, uses a fixed one (exponential-app): 3 to 64 letters, digits, dots, hyphens or underscores.</source>
+        <translation>Rastgele bir tanımlayıcı için boş bırakın. Her yerde aynı olan herkese açık bir uygulama, örneğin Exponential App, sabit bir tanımlayıcı kullanır (exponential-app): 3 ile 64 arasında harf, rakam, nokta, kısa çizgi veya alt çizgi.</translation>
+    </message>
+    <message>
+        <source>Redirect URIs</source>
+        <translation>Yönlendirme URI&apos;leri</translation>
+    </message>
+    <message>
+        <source>One address per line. Authorization codes and tokens are only ever sent to one of these addresses, compared exactly; an http address on 127.0.0.1 or [::1] matches with any port (desktop applications). A public client may use https, a loopback address or a scheme in reverse domain order, such as com.example.app:/oauth/callback.</source>
+        <translation>Her satıra bir adres. Yetkilendirme kodları ve belirteçler yalnızca bu adreslerden birine gönderilir, adresler tam olarak karşılaştırılır; 127.0.0.1 veya [::1] üzerindeki bir http adresi herhangi bir bağlantı noktasıyla eşleşir (masaüstü uygulamaları). Herkese açık bir istemci https, bir geri döngü adresi veya ters alan adı sırasında bir şema kullanabilir, örneğin com.example.app:/oauth/callback.</translation>
+    </message>
+    <message>
+        <source>None: a public client (PKCE with S256)</source>
+        <translation>Hiçbiri: herkese açık bir istemci (S256 ile PKCE)</translation>
+    </message>
+    <message>
+        <source>Name the application, choose its type and give the addresses it receives users back at after they authorized it. Its client identifier and, for a confidential client, its secret are made when you store it, and shown on its page.</source>
+        <translation>Uygulamaya ad verin, türünü seçin ve kullanıcılar onu yetkilendirdikten sonra onları geri gönderdiği adresleri girin. İstemci tanımlayıcısı ve gizli bir istemci için gizli anahtarı, kaydettiğinizde oluşturulur ve sayfasında gösterilir.</translation>
     </message>
 </context>
 <context>
