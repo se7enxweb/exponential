@@ -3665,7 +3665,7 @@ b2661906876c559f0a805cd1378d55b7  doc/changelogs/4.4/unstable/CHANGELOG-4.4.0bet
 3c780980b22c0994450e0b01f0ca9918  doc/changelogs/6.0/6.0.12.md
 20b7c5140c27148705a8bd11861002ef  doc/changelogs/6.0/6.0.13.md
 ba21ca58f6986ff6840de87589ad6858  doc/changelogs/6.0/6.0.14.md
-d021cc6bff9ed585c5e52381c27a9951  doc/changelogs/6.0/6.0.15.md
+faf45fd18d5749f91a1c30fa5e0300c6  doc/changelogs/6.0/6.0.15.md
 62a27cc345f6ef69f2f8bc85123ba051  doc/changelogs/6.0/6.0.2.md
 e170c3ef800c56fbe5d1af34b1041349  doc/changelogs/6.0/6.0.3.md
 377335ec93c70a1ae3abf53e956c2bee  doc/changelogs/6.0/6.0.4.md
@@ -3922,8 +3922,9 @@ dfbe5b08839ffcb2e80c97a9356c1f21  doc/eng-us/bc/6.0/trash.md
 69d804d80e2da3a6139cf129f4fba8de  doc/eng-us/bc/6.0/user-account-approval.md
 7928239ba6369a6bb899ee998ce94b05  doc/eng-us/bc/6.0/user-password-change.md
 e37c2dcbaa794657ef0b6ade79057808  doc/eng-us/bc/6.0/velocity-engine-upgrade-notes.md
-8b1afecdd7fcd247a643e58d5dcfe18d  doc/eng-us/bc/6.0/velocity-engines.md
+6e6753dbda02e4ac263ac4173097729e  doc/eng-us/bc/6.0/velocity-engines.md
 308dc577e917e96bd27c826e958d21b4  doc/eng-us/bc/6.0/velocity-ondisk-layout.md
+b1c9d7404921a8df26def1855e49b08f  doc/eng-us/bc/6.0/velocity-protocols.md
 4a126e058dbc83024b374941e06092ab  doc/eng-us/bc/6.0/view-count-multi-site.md
 9b429d7d4f93a93dfca9de098c81823a  doc/eng-us/bc/6.0/view_full_security.md
 47fd2bff5c237dc0a50c3deb40ab5f34  doc/eng-us/bc/6.0/weak-passwords-and-reset-key-lifetime.md
@@ -7533,7 +7534,7 @@ ab00d66607f66a79d69efd28d9fba855  doc/eng-us/guides/drafts-and-pending.md
 a518e62944d14435eac07c9fde4b2306  doc/eng-us/guides/extensions-page.md
 b8fc8094ed26aa76244fed84ab968f9e  doc/eng-us/guides/extensions.md
 cdac22058aa72ebee655751b3f933e83  doc/eng-us/guides/finding-an-error-by-its-reference.md
-03fc4b74770296ec1f9cc672c01f1d62  doc/eng-us/guides/fork-exponential.md
+25ec706b04aafc412b31d6d6185aa6d7  doc/eng-us/guides/fork-exponential.md
 894669d16b286513e23b77f1636e365b  doc/eng-us/guides/from-static-cache-to-static-publishing.md
 c690e4c835b4e22552064ed34d2157ac  doc/eng-us/guides/from-static-html-to-exponential-and-back.md
 996ecbfce279c75c2c2fdfdd94d6a171  doc/eng-us/guides/getting-started.md
@@ -7694,7 +7695,7 @@ d333d13ae8621b5210de2e1ea86c1aaa  doc/eng-us/headless/content-classes.md
 587aebd0268826d83529f35bb19f36e0  doc/eng-us/headless/events-feed.md
 98d9551b6b5ec816199bb188a1a09174  doc/eng-us/headless/feature-sets.md
 57d05326715db8f1fc3859cdb0a2bde2  doc/eng-us/headless/feeds.md
-91cc26c5a4d41b973ae3efc616f36042  doc/eng-us/headless/headless-contract.md
+69807cd4fbbf3c63f8f5e8a7f8ad5648  doc/eng-us/headless/headless-contract.md
 7547292d23359433013bdd264cd1e885  doc/eng-us/headless/health-and-status.md
 b9c93cccd92d128397e271f2bbcf76bd  doc/eng-us/headless/i18n.md
 3e3784b053ec4395b1d9a6ad929e115d  doc/eng-us/headless/links.md
@@ -9036,7 +9037,7 @@ ff468b8e02ccdb0729605357e6a63157  doc/eng-us/help/database-administrators/the-da
 62012bfcd6f730d0e61f3f6a5a6cedee  doc/eng-us/help/database-administrators/the-dba-schema-format.md
 f85e926222be76f7c7824babb37ab731  doc/eng-us/help/database-administrators/troubleshooting-database-errors.md
 af3f48bcdd35b6e2d502eaabd70ed791  doc/eng-us/help/database-administrators/upgrades-and-sql-update-files.md
-1bbba7d67104f2127b51824ed31db0ef  doc/eng-us/help/database-support.md
+635f8ced421c70685dcaa34c5f38593f  doc/eng-us/help/database-support.md
 9839872697178f8aa366d091c7a02b2c  doc/eng-us/help/default-administrator-password.md
 2ddd3cd22544975c86c9b217d2ddfe49  doc/eng-us/help/demo-mode-faq.md
 dac637795aab4d352c9738272efd804c  doc/eng-us/help/demo-mode.md
@@ -11934,7 +11935,7 @@ a35ab542c06677d676137a04361130e5  doc/eng-us/help/non-technical-people/words/ext
 1a347509c57ffe6a37b75a78500c1e27  doc/eng-us/help/non-technical-people/words/hosting-domains-and-https-explained.md
 df2d2e801d3bae3023d2a35f9013dcf3  doc/eng-us/help/non-technical-people/words/roles-and-permissions-explained.md
 9b4774907a23c3d0fbfcb1550b3b066d  doc/eng-us/help/non-technical-people/words/the-site-and-the-administration.md
-d835514727b783c619a24e0749a5c410  doc/eng-us/help/os-support.md
+d253c4f4f56dccd0c2675095a60e8e3f  doc/eng-us/help/os-support.md
 7a1559f7bd7ec271732c0128eb8625c4  doc/eng-us/help/outline-browser.md
 d19b3903e4e8a4a276504a817dddbdd7  doc/eng-us/help/page-anchors.md
 1f576afa9b39498c85031c5fcb7a5256  doc/eng-us/help/partners/application-checklist.md
@@ -12051,7 +12052,7 @@ c8b13b92e9b90ab579eadedea6635aa5  doc/eng-us/help/php-developers/security-in-php
 681c9735a721c1fea2555599a1097e0a  doc/eng-us/help/php-developers/static-analysis-with-phpstan.md
 9f8e4744139e7ae61fa9b34fdfbf68a9  doc/eng-us/help/php-developers/static-publishing-from-the-command-line-and-ci.md
 9bda36c70848dc6e03ffc867d27cea91  doc/eng-us/help/php-developers/static-state-traps.md
-52cf0e86c45810aabcf30976fa7efd19  doc/eng-us/help/php-developers/supported-php-versions.md
+26c0ca8518d9a21b885fb04526c09e86  doc/eng-us/help/php-developers/supported-php-versions.md
 dfe1719906a2ed1eb8f50b52c2164f07  doc/eng-us/help/php-developers/the-coding-standard.md
 38e6578336d6aab99048c76d8044638b  doc/eng-us/help/php-developers/the-debug-bar-for-php-developers.md
 3e66706cbebac52faa1cdafe347d712d  doc/eng-us/help/php-developers/the-engine-phar-for-php-developers.md
@@ -12503,7 +12504,7 @@ f36b1de86c35316aeb6882b01053ec74  doc/eng-us/help/site-packages/your-own/running
 9c47de91deb99e9d52d551cf720f7f95  doc/eng-us/help/site-packages/your-own/testing-in-a-sandbox.md
 749f337878a5603d49d484cf18a3f5f9  doc/eng-us/help/site-packages/your-own/versioning-your-own-packages.md
 d666a3713984d2315a5adb6cc7f39fa9  doc/eng-us/help/software-engineers/api-design-rest-ezjscore-headless.md
-deaa858891dafda4d5030ad49c9bae04  doc/eng-us/help/software-engineers/application-servers.md
+01e76508b194106b8d9e9c57b6091a54  doc/eng-us/help/software-engineers/application-servers.md
 cedd9c0bed62aecf3fb0a2e4c4bc2359  doc/eng-us/help/software-engineers/architecture-overview.md
 fdc7a41b22b4149739c0afb6c8097b9a  doc/eng-us/help/software-engineers/authentication-sessions-and-2fa.md
 5c1dafaa0aa85e7f0bfea57d10ca31d7  doc/eng-us/help/software-engineers/backward-compatibility-policy.md
@@ -13783,7 +13784,7 @@ cd0b6a85e34fba589a0baf3632bf2fc6  doc/eng-us/images/languages/coverage-map.svg
 cff5e250d6fd7deb062328fd2fac4734  doc/eng-us/images/languages/coverage-map.webp
 fa3733d7d5fa00676ab2bc74eafca985  doc/eng-us/images/languages/world-outline.svg
 99e2aa0bc7bdecddb90225f17609de13  doc/eng-us/install/01-introduction.md
-5b64103ab6a7843530eeea2455f20b66  doc/eng-us/install/02-requirements.md
+5f9a6f409ddc2dfbbac156179a563a23  doc/eng-us/install/02-requirements.md
 32816e929eacf2e16146f0c9dbd6c19e  doc/eng-us/install/03-getting-the-code.md
 d3248ba618a795e355b992750019bb49  doc/eng-us/install/04-choosing-an-install-method.md
 0700cc19f14da1d34a3890ec2b5f2ae0  doc/eng-us/install/05-setup-wizard.md
@@ -13865,7 +13866,7 @@ e14335da02fc54b98c731ab8152fbda6  doc/eng-us/specifications/4.3/comment_system/f
 eda0b07008cb76a441bdf3174151403c  doc/eng-us/specifications/6.0/audit-event-model.md
 abe08b4c1433579efbb54605157734a1  doc/eng-us/specifications/6.0/bccie.md
 3b236abbadda99711e6f6484b0ba2d48  doc/eng-us/specifications/6.0/cjw_newsletter.md
-8086de8ff114b0329da27020ba442c8b  doc/eng-us/specifications/6.0/continuous-integration.md
+4bf918d5fbedc4f69adc3c4a16964460  doc/eng-us/specifications/6.0/continuous-integration.md
 ed4655b6f42ce8207a9f65b3b9eda5d9  doc/eng-us/specifications/6.0/database-drivers-2026-09.md
 72a569391bfcbb9dc2ccdb0075ff3fee  doc/eng-us/specifications/6.0/database-drivers-sqlite-oracle.md
 bf49bf4081ca354836b5074963f34999  doc/eng-us/specifications/6.0/datatype-input-hardening.md
@@ -14113,7 +14114,7 @@ fa9c3a0063330326492d2e26107df05b  doc/eng-us/standards/security.md
 965ab8e3c5a29dc3c29e89f7f5a9c31c  doc/eng-us/standards/source-control-and-releases.md
 3c450149b7d5540ce380bf9bd94ea6d2  doc/eng-us/standards/testing-and-ci.md
 da415c78bc129f763956051975d39df0  doc/eng-us/standards/web-platform.md
-2cbd736145ae4cf0c0449604a278ee72  doc/eng-us/translation-waves.md
+fee752264241fa88be1f0d16cc78d3da  doc/eng-us/translation-waves.md
 1bfe80927d309dbfdef43522262579d6  doc/ger-de/.dirnames.json
 c7ae3e71cdde7c033d2304017ac19e05  doc/ger-de/.examples/descriptions/01-command-accesscheck.json
 f77e4834fb4986fb36525405afcd34c1  doc/ger-de/.examples/descriptions/02-command-explogs-file.json
@@ -14186,7 +14187,7 @@ d26062d37bb4daac56d6bda8d7a3b115  doc/ger-de/.examples/descriptions/58-docs-catc
 91228801a735cee76a501524af253f71  doc/ger-de/.examples/descriptions/datatypes.json
 d3954e5ea37de996d35592e5aed03999  doc/ger-de/.examples/descriptions/workflow-events.json
 84ecf8b47bf44a9a3d53d86b719e8e1b  doc/ger-de/.examples/strings.json
-f824dffb39e4f60d5dc639e4324ce41c  doc/ger-de/.paths.json
+b708fe5acc6784159aa6d83e65588450  doc/ger-de/.paths.json
 b1da09a83d9f617f5d2af8b8a5db2ac1  doc/ger-de/COMMUNITY.md
 04ae4aab99cdae2a54397c67f4f735fb  doc/ger-de/CONFIGURING.md
 17d052424e80cdbd2a4be372b6cff7c2  doc/ger-de/DISTRIBUTIONS.md
@@ -14276,7 +14277,7 @@ da2fd34417b7d95107e2b27cb760034b  doc/ger-de/anleitungen/erste-schritte.md
 b72f6956e2f8fcacf4926f5a49517937  doc/ger-de/anleitungen/extensions.md
 3780cc5c14a7bd4ee4f1f46f373163ca  doc/ger-de/anleitungen/fehlende-dateien.md
 df3154102d4ccbaaf89b86f7fc6d13a7  doc/ger-de/anleitungen/fehler-anhand-der-referenz-finden.md
-552df6f3f7793089b842fee2f6d0fc0d  doc/ger-de/anleitungen/forken-mit-fork-exponential.md
+39479349a6e96790cb24c0ee820f573d  doc/ger-de/anleitungen/forken-mit-fork-exponential.md
 01c462f0c79a43b1f70a945e62a60dd8  doc/ger-de/anleitungen/gesammelte-informationen.md
 8cbb1f7ebb059884890299f06405994b  doc/ger-de/anleitungen/graphql-rezepte.md
 f237d7f079e85e2a79062ff79b40ca29  doc/ger-de/anleitungen/graphql-schritt-fuer-schritt.md
@@ -14530,7 +14531,8 @@ fb7e473b95d422399e463bfe56d9395d  doc/ger-de/bc/6.0/ui-umschalter.md
 6444af39a4f005b744ebce2ec72a46cf  doc/ger-de/bc/6.0/unterelemente-weitere-aktionen-verstecken-einblenden.md
 22bc65a307d1512fbbf434892dde300a  doc/ger-de/bc/6.0/url-zuordnungen-importieren.md
 271c73727f0fff7506e5831158e4122d  doc/ger-de/bc/6.0/velocity-engine-upgrade-hinweise.md
-cd18a79015cf5c95bbfe98c1a583f80b  doc/ger-de/bc/6.0/velocity-engines.md
+22d3d8c299e656777ac73414b21830eb  doc/ger-de/bc/6.0/velocity-engines.md
+df27614cb4c939406ff7f592a50c9f96  doc/ger-de/bc/6.0/velocity-protokolle.md
 5d2e214aff835b2b72b2c43b01fd5ffa  doc/ger-de/bc/6.0/velocity-verzeichnisstruktur.md
 4aeba63c2be778203d1647f0888e060f  doc/ger-de/bc/6.0/velocity-worker-einstellungen-und-uebersetzungen.md
 b394e2bfa5c164ac5be930b2766569d7  doc/ger-de/bc/6.0/verhaltensaenderungen-2026-07-08.md
@@ -18424,7 +18426,7 @@ ea4074bdb3a490c3083c4fa6a67c28a6  doc/ger-de/headless/dienste-bruecke.md
 750fe1f4647878b394758b12e70bd204  doc/ger-de/headless/ereignis-feed.md
 a6999a917602510d16c9156bcaf6ab0e  doc/ger-de/headless/feeds.md
 98f1f5b4c0714ca1b8d1da813e9f19b2  doc/ger-de/headless/funktionsbereiche.md
-6946e9a1f4e64818e63a35b5fac998e5  doc/ger-de/headless/headless-vertrag.md
+007940fc2063403ae5774598e65ce6f6  doc/ger-de/headless/headless-vertrag.md
 c8fee310eeabb7d9642e8e66163a0667  doc/ger-de/headless/inhaltsklassen.md
 f09277a6026e3652ef09147d999ba1f3  doc/ger-de/headless/kollaboration.md
 550f36db3f1492eae3873819a2f8206b  doc/ger-de/headless/lesezeichen.md
@@ -21846,7 +21848,7 @@ c3a61289ca948e9b152733bd800f252a  doc/ger-de/hilfe/seitenpakete/sevenx-multisite
 27f30d5a9f89ed9593b599f2582c1bdc  doc/ger-de/hilfe/seitenpakete/sevenx-multisite/woraus-sevenx-multisite-besteht.md
 8cbc3874e8747fe374017a878c1e3fca  doc/ger-de/hilfe/sicherheitshaertung.md
 c702aca91ab21f76627d538e4011e007  doc/ger-de/hilfe/softwareingenieure/abhaengigkeitsverwaltung-mit-composer.md
-476e52a10fdca789926b377d7d701538  doc/ger-de/hilfe/softwareingenieure/anwendungsserver.md
+7371224404613a0b3820187286ed456b  doc/ger-de/hilfe/softwareingenieure/anwendungsserver.md
 16ca1b6ae817219cafef0719d6fb6ea3  doc/ger-de/hilfe/softwareingenieure/api-design-rest-ezjscore-headless.md
 1c9e9ee95780e5c1e7d54f555e851ac6  doc/ger-de/hilfe/softwareingenieure/architekturueberblick.md
 c2ad7e04e73bc039c3529e9c93d01f23  doc/ger-de/hilfe/softwareingenieure/authentifizierung-sessions-und-2fa.md
@@ -24142,7 +24144,7 @@ e8f9765cd175a6159a4fd7691ad31898  doc/ger-de/hilfe/zwei-wege-zum-bauen/warum-ers
 3b542781e7b9593616e5ebe02ac6493e  doc/ger-de/hilfe/zwei-wege-zum-bauen/zuordnung-block-zu-template.md
 7b4de1d134e1317c82fbce40572f8ae4  doc/ger-de/hilfe/zwei-wege-zum-bauen/zwei-wege-zum-bauen.md
 e96bb45c01e486c089200060ac9e7d3d  doc/ger-de/installation/01-einfuehrung.md
-d9890af628bc8235e98e15602441a154  doc/ger-de/installation/02-voraussetzungen.md
+ffb3e7bf9a2d9fab8aa9deb5c341f5de  doc/ger-de/installation/02-voraussetzungen.md
 c5e3d3f1a5a5029a2c37c82f44f94cd8  doc/ger-de/installation/03-den-code-beschaffen.md
 431f04f389a37c1bf84bfb1e948c4a97  doc/ger-de/installation/04-installationsweg-waehlen.md
 05b99dec9a4c01ff3a581ceeb8c3398b  doc/ger-de/installation/05-setup-assistent.md
@@ -24219,7 +24221,7 @@ ec43191225aa0d9f8213af10faf78ab4  doc/ger-de/spezifikationen/6.0/hilfe-stilricht
 cc4f4cfcb807decb333edd4f8f0396a6  doc/ger-de/spezifikationen/6.0/hilfesystem.md
 96b78f92e050e7582a8ff94a2dac5be3  doc/ger-de/spezifikationen/6.0/ini-override-platzierungen.md
 093832af7105cdeffcc7ce6760fc3927  doc/ger-de/spezifikationen/6.0/installer-protokolle-und-startdaten.md
-ab2f4ba7b1d6be85f420092042a09ca1  doc/ger-de/spezifikationen/6.0/kontinuierliche-integration.md
+48a426ccf683a8e5606b73c71ed02422  doc/ger-de/spezifikationen/6.0/kontinuierliche-integration.md
 970f82b85e4686d5e5b90c13cf2d36ca  doc/ger-de/spezifikationen/6.0/legacy-bridge-bundle.md
 0409cc35dd3129da348f9d6b08a6c5d2  doc/ger-de/spezifikationen/6.0/mail-einstellungen-cli.md
 da71ae2edb8e08a7c2003f78957321a1  doc/ger-de/spezifikationen/6.0/mail-einstellungen-compliance.md
@@ -24450,7 +24452,7 @@ c14434c498b33fd33143ddec39a92283  doc/ger-de/standards/sicherheit.md
 99d5dbfb2ca3f9100b186de9633679dd  doc/ger-de/standards/tests-und-ci.md
 f1b4a7cf645fcdcd0e1f0c602ecdd3b5  doc/ger-de/standards/versionsverwaltung-und-releases.md
 e7ccb3978c61a327f7b4476323ef77ac  doc/ger-de/standards/webplattform.md
-cb1ca0ff06e30b5dd3b97c8f711bf6ee  doc/ger-de/uebersetzungswellen.md
+c1463e13b8036e4b46b69f23d1328947  doc/ger-de/uebersetzungswellen.md
 76f008d3210ea04134eb2cdd97114e19  doc/ger-de/wettbewerb/README.md
 8d3cd5e943f1c380226f1da2ccc1808f  doc/ger-de/wettbewerb/andere-sprachen.md
 2305f3b9ca92652ba7583ceae2a4ec7d  doc/ger-de/wettbewerb/php-cms-und-frameworks.md
@@ -33674,7 +33676,7 @@ dd9f94fa956861a416027ecc3facbb60  openspec/specs/newsletter/queue-delivery/spec.
 75064b22ffe1126067b8f7725acf556b  doc/eng-us/headless/README.md
 6b72f5d550b3883fb6d6ddf8eaf36324  doc/eng-us/headless/accounts.md
 3afdbd91b4320ffc08e4feedded2305b  doc/eng-us/headless/analytics-and-audit.md
-8efd0ca216e57be3173ebb8dd778fde5  doc/eng-us/headless/overview.md
+d8cb00d260312210eca9d4c2ccb46cd3  doc/eng-us/headless/overview.md
 fe5aa812eb5fbc93629b2942658af674  doc/eng-us/headless/graphql-reference.md
 4c9d92b6368089f7e8bf6afdd3b7fd0e  doc/eng-us/headless/datatypes.md
 e86385ad0c8fb50435d34a77a31cfeb5  doc/eng-us/headless/authentication.md
@@ -33706,7 +33708,7 @@ aa948bd9c810de631efa9e1e35c6a247  doc/ger-de/headless/analyse-und-audit.md
 7667c45dc184549427c2ac7d12cecd3d  doc/ger-de/headless/sprachen-i18n.md
 b4b4c7a12de8f1382cf8b0e8f183353c  doc/ger-de/headless/suche.md
 f81bb9f1cf07b0e236b204500bfb2e2e  doc/ger-de/headless/tron-werkzeuge.md
-54d28332d2bc4aea95d64e8d102548f1  doc/ger-de/headless/ueberblick.md
+9948451d675d9c877bb783e5b268193b  doc/ger-de/headless/ueberblick.md
 01ba09d714a77ca3bb5469da3fcc2d4b  doc/ger-de/headless/webhooks-api.md
 a89def77a36cdfe445b58bc2270edf1a  .github/workflows/api-contract.yml
 5edc726a64fb386dca3c3c63a7091ee6  bin/php/expapicontract.php
