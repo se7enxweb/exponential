@@ -55222,6 +55222,14 @@ your account.</source>
         <source>The application %application_name% has requested access to this website on your behalf.</source>
         <translation>အပလီကေးရှင်း %application_name% သည် သင့်ကိုယ်စား ဤဝက်ဘ်ဆိုက်သို့ ဝင်ရောက်ခွင့် တောင်းဆိုထားသည်။</translation>
     </message>
+    <message>
+        <source>After you authorize it, you are sent back to %target.</source>
+        <translation>၎င်းကို ခွင့်ပြုပြီးနောက် သင့်ကို %target သို့ ပြန်ပို့ပါမည်။</translation>
+    </message>
+    <message>
+        <source>an app on this device</source>
+        <translation>ဤစက်ပစ္စည်းပေါ်ရှိ အက်ပ်တစ်ခု</translation>
+    </message>
 </context>
 <context>
     <name>extension/oauth/authorize</name>
@@ -62188,6 +62196,42 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>The endpoint URI must be an absolute address, such as https://app.example.com/callback.</source>
         <translation>endpoint URI သည် https://app.example.com/callback ကဲ့သို့ အပြည့်အစုံလိပ်စာ ဖြစ်ရမည်။</translation>
+    </message>
+    <message>
+        <source>Client type</source>
+        <translation>ကလိုင်းယင့် အမျိုးအစား</translation>
+    </message>
+    <message>
+        <source>Confidential: a server application that keeps a client secret</source>
+        <translation>လျှို့ဝှက်: ကလိုင်းယင့် လျှို့ဝှက်ချက်ကို သိမ်းထားသော ဆာဗာ အက်ပလီကေးရှင်း</translation>
+    </message>
+    <message>
+        <source>Public: a mobile, desktop or browser application without a secret</source>
+        <translation>အများသုံး: လျှို့ဝှက်ချက်မရှိသော မိုဘိုင်း၊ ဒက်စ်တော့ သို့မဟုတ် ဘရောက်ဇာ အက်ပလီကေးရှင်း</translation>
+    </message>
+    <message>
+        <source>A public client has no secret and must sign users in with PKCE (S256). Choose it for apps installed on devices and for single-page web applications. The type cannot be changed later.</source>
+        <translation>အများသုံး ကလိုင်းယင့်တွင် လျှို့ဝှက်ချက်မရှိဘဲ အသုံးပြုသူများကို PKCE (S256) ဖြင့် ဝင်ရောက်စေရမည်။ စက်ပစ္စည်းများပေါ်တွင် ထည့်သွင်းထားသော အက်ပ်များနှင့် စာမျက်နှာတစ်ခုတည်း ဝဘ်အက်ပလီကေးရှင်းများအတွက် ၎င်းကို ရွေးပါ။ အမျိုးအစားကို နောက်မှ ပြောင်း၍မရပါ။</translation>
+    </message>
+    <message>
+        <source>Leave empty for a random identifier. A public application that is the same everywhere, such as the Exponential App, uses a fixed one (exponential-app): 3 to 64 letters, digits, dots, hyphens or underscores.</source>
+        <translation>ကျပန်း ခွဲခြားသတ်မှတ်စနစ်အတွက် အလွတ်ထားပါ။ နေရာတိုင်းတွင် တူညီသော အများသုံး အက်ပလီကေးရှင်း၊ ဥပမာ Exponential App သည် ပုံသေတစ်ခုကို သုံးသည် (exponential-app): စာလုံး၊ ဂဏန်း၊ အစက်၊ တုံးတို သို့မဟုတ် အောက်မျဉ်း 3 မှ 64 လုံး။</translation>
+    </message>
+    <message>
+        <source>Redirect URIs</source>
+        <translation>ပြန်လွှဲ URI များ</translation>
+    </message>
+    <message>
+        <source>One address per line. Authorization codes and tokens are only ever sent to one of these addresses, compared exactly; an http address on 127.0.0.1 or [::1] matches with any port (desktop applications). A public client may use https, a loopback address or a scheme in reverse domain order, such as com.example.app:/oauth/callback.</source>
+        <translation>တစ်ကြောင်းလျှင် လိပ်စာတစ်ခု။ ခွင့်ပြုချက်ကုဒ်များနှင့် တိုကင်များကို ဤလိပ်စာများထဲမှ တစ်ခုထံသို့သာ ပို့ပြီး တိကျစွာ နှိုင်းယှဉ်သည်။ 127.0.0.1 သို့မဟုတ် [::1] ပေါ်ရှိ http လိပ်စာသည် မည်သည့်ပို့တ်နှင့်မဆို ကိုက်ညီသည် (ဒက်စ်တော့ အက်ပလီကေးရှင်းများ)။ အများသုံး ကလိုင်းယင့်သည် https၊ loopback လိပ်စာ သို့မဟုတ် ပြောင်းပြန် ဒိုမိန်းအစီအစဉ်ရှိ စကီးမ်ကို သုံးနိုင်သည်၊ ဥပမာ com.example.app:/oauth/callback။</translation>
+    </message>
+    <message>
+        <source>None: a public client (PKCE with S256)</source>
+        <translation>မရှိ: အများသုံး ကလိုင်းယင့် (S256 ပါ PKCE)</translation>
+    </message>
+    <message>
+        <source>Name the application, choose its type and give the addresses it receives users back at after they authorized it. Its client identifier and, for a confidential client, its secret are made when you store it, and shown on its page.</source>
+        <translation>အက်ပလီကေးရှင်းကို အမည်ပေးပါ၊ ၎င်း၏ အမျိုးအစားကို ရွေးပြီး အသုံးပြုသူများ ခွင့်ပြုပြီးနောက် ၎င်းက သူတို့ကို ပြန်ပို့မည့် လိပ်စာများကို ထည့်ပါ။ ၎င်း၏ ကလိုင်းယင့် ခွဲခြားသတ်မှတ်စနစ်နှင့် လျှို့ဝှက် ကလိုင်းယင့်အတွက် ၎င်း၏ လျှို့ဝှက်ချက်ကို သိမ်းဆည်းသည့်အခါ ဖန်တီးပြီး ၎င်း၏ စာမျက်နှာတွင် ပြသသည်။</translation>
     </message>
 </context>
 <context>

@@ -55161,6 +55161,14 @@ your account.</source>
         <source>The application %application_name% has requested access to this website on your behalf.</source>
         <translation>Застосунок %application_name% запитав доступ до цього вебсайту від вашого імені.</translation>
     </message>
+    <message>
+        <source>After you authorize it, you are sent back to %target.</source>
+        <translation>Після авторизації вас буде повернуто на %target.</translation>
+    </message>
+    <message>
+        <source>an app on this device</source>
+        <translation>застосунок на цьому пристрої</translation>
+    </message>
 </context>
 <context>
     <name>extension/oauth/authorize</name>
@@ -62127,6 +62135,42 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>Required</source>
         <translation>Обов&apos;язковий</translation>
+    </message>
+    <message>
+        <source>Client type</source>
+        <translation>Тип клієнта</translation>
+    </message>
+    <message>
+        <source>Confidential: a server application that keeps a client secret</source>
+        <translation>Конфіденційний: серверний застосунок, що зберігає секрет клієнта</translation>
+    </message>
+    <message>
+        <source>Public: a mobile, desktop or browser application without a secret</source>
+        <translation>Публічний: мобільний, настільний або браузерний застосунок без секрету</translation>
+    </message>
+    <message>
+        <source>A public client has no secret and must sign users in with PKCE (S256). Choose it for apps installed on devices and for single-page web applications. The type cannot be changed later.</source>
+        <translation>Публічний клієнт не має секрету й мусить виконувати вхід користувачів із PKCE (S256). Обирайте його для застосунків, встановлених на пристроях, і для односторінкових вебзастосунків. Тип не можна змінити пізніше.</translation>
+    </message>
+    <message>
+        <source>Leave empty for a random identifier. A public application that is the same everywhere, such as the Exponential App, uses a fixed one (exponential-app): 3 to 64 letters, digits, dots, hyphens or underscores.</source>
+        <translation>Залиште порожнім для випадкового ідентифікатора. Публічний застосунок, однаковий скрізь, як-от Exponential App, використовує фіксований (exponential-app): від 3 до 64 літер, цифр, крапок, дефісів або підкреслень.</translation>
+    </message>
+    <message>
+        <source>Redirect URIs</source>
+        <translation>URI переспрямування</translation>
+    </message>
+    <message>
+        <source>One address per line. Authorization codes and tokens are only ever sent to one of these addresses, compared exactly; an http address on 127.0.0.1 or [::1] matches with any port (desktop applications). A public client may use https, a loopback address or a scheme in reverse domain order, such as com.example.app:/oauth/callback.</source>
+        <translation>Одна адреса на рядок. Коди авторизації та токени надсилаються лише на одну з цих адрес, що порівнюються точно; http-адреса на 127.0.0.1 або [::1] збігається з будь-яким портом (настільні застосунки). Публічний клієнт може використовувати https, loopback-адресу або схему у зворотному порядку домену, наприклад com.example.app:/oauth/callback.</translation>
+    </message>
+    <message>
+        <source>None: a public client (PKCE with S256)</source>
+        <translation>Немає: публічний клієнт (PKCE з S256)</translation>
+    </message>
+    <message>
+        <source>Name the application, choose its type and give the addresses it receives users back at after they authorized it. Its client identifier and, for a confidential client, its secret are made when you store it, and shown on its page.</source>
+        <translation>Назвіть застосунок, виберіть його тип і вкажіть адреси, на які він повертає користувачів після того, як вони його авторизували. Його ідентифікатор клієнта та, для конфіденційного клієнта, секрет створюються під час збереження й показуються на його сторінці.</translation>
     </message>
 </context>
 <context>

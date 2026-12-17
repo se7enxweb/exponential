@@ -55164,6 +55164,14 @@ yIlob.</translation>
         <source>The application %application_name% has requested access to this website on your behalf.</source>
         <translation>%application_name% lo&apos;meH ngoq&apos;e&apos; Dumuchmo&apos; yoSvam &apos;el chaw&apos; tlhob.</translation>
     </message>
+    <message>
+        <source>After you authorize it, you are sent back to %target.</source>
+        <translation>Dachaw&apos;DI&apos;, %target Daq DacheghmoHlu&apos;.</translation>
+    </message>
+    <message>
+        <source>an app on this device</source>
+        <translation>De&apos;wI&apos; mIw naQvam Daq</translation>
+    </message>
 </context>
 <context>
     <name>extension/oauth/authorize</name>
@@ -62130,6 +62138,42 @@ Sor Daq buv DachoHnIS; tammeH vangghach yIlo&apos;.</translation>
     <message>
         <source>The endpoint URI must be an absolute address, such as https://app.example.com/callback.</source>
         <translation>ghoch URI Daq naQ &apos;oHnIS, https://app.example.com/callback rur.</translation>
+    </message>
+    <message>
+        <source>Client type</source>
+        <translation>tlhobwI&apos; Segh</translation>
+    </message>
+    <message>
+        <source>Confidential: a server application that keeps a client secret</source>
+        <translation>pegh: De&apos;wI&apos; mIw jo&apos;wI&apos; &apos;ej tlhobwI&apos; pegh pol</translation>
+    </message>
+    <message>
+        <source>Public: a mobile, desktop or browser application without a secret</source>
+        <translation>Hoch: ghogh HablI&apos;, De&apos;wI&apos; Qeb, Qum Qeb mIw je, pegh ghajbe&apos;</translation>
+    </message>
+    <message>
+        <source>A public client has no secret and must sign users in with PKCE (S256). Choose it for apps installed on devices and for single-page web applications. The type cannot be changed later.</source>
+        <translation>tlhobwI&apos; Hoch ghaj pegh ghajbe&apos; &apos;ej PKCE (S256) lo&apos;taHvIS lo&apos;wI&apos;pu&apos; &apos;el&apos;eghmoHnIS. janmey cherlu&apos;bogh mIwmey &apos;ej wa&apos; nav QIn mIwmey DaghajnIStaH vaj yIwIv. ret Segh choHlaHbe&apos;lu&apos;.</translation>
+    </message>
+    <message>
+        <source>Leave empty for a random identifier. A public application that is the same everywhere, such as the Exponential App, uses a fixed one (exponential-app): 3 to 64 letters, digits, dots, hyphens or underscores.</source>
+        <translation>ngu&apos;wI&apos; tlhopbe&apos;lu&apos;bogh DaneHchugh yIchImmoH. Hoch mIw Dat rap, Exponential App rur, ngu&apos;wI&apos; ratlh lo&apos; (exponential-app): 3 vo&apos; 64 ghItlhmey, mI&apos;mey, Dopmey, tlhegh mach pagh tlhegh bIng.</translation>
+    </message>
+    <message>
+        <source>Redirect URIs</source>
+        <translation>URI Dochmey ghoS</translation>
+    </message>
+    <message>
+        <source>One address per line. Authorization codes and tokens are only ever sent to one of these addresses, compared exactly; an http address on 127.0.0.1 or [::1] matches with any port (desktop applications). A public client may use https, a loopback address or a scheme in reverse domain order, such as com.example.app:/oauth/callback.</source>
+        <translation>wa&apos; Daq wa&apos; tlhegh. chaw&apos; ngoqmey &apos;ej token wa&apos; Daq neH ngeHlu&apos;, Hoch rapmo&apos; bobDarlu&apos;; 127.0.0.1 pagh [::1] Daq http Daq vay&apos; lojmIt mI&apos; rap (De&apos;wI&apos; Qeb mIwmey). tlhobwI&apos; Hoch ghaj https, loopback Daq, pagh mIw ngoq yo&apos;mey tlhegh Dop lo&apos;laH, com.example.app:/oauth/callback rur.</translation>
+    </message>
+    <message>
+        <source>None: a public client (PKCE with S256)</source>
+        <translation>pagh: tlhobwI&apos; Hoch (PKCE S256 je)</translation>
+    </message>
+    <message>
+        <source>Name the application, choose its type and give the addresses it receives users back at after they authorized it. Its client identifier and, for a confidential client, its secret are made when you store it, and shown on its page.</source>
+        <translation>mIw ponglIj yInob, Segh yIwIv, &apos;ej lo&apos;wI&apos;pu&apos; chaw&apos;pu&apos;DI&apos; lo&apos;wI&apos;pu&apos; cheghmoHmeH Daqmey yInob. tlhobwI&apos; ngu&apos;wI&apos; &apos;ej, tlhobwI&apos; pegh Hutlh, pegh chenmoHlu&apos; DapolDI&apos;, &apos;ej nav Daq &apos;aghlu&apos;.</translation>
     </message>
 </context>
 <context>

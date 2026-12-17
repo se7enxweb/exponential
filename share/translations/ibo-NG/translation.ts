@@ -55201,6 +55201,14 @@ akaụntụ gị rụọ ọrụ.</translation>
         <source>The application %application_name% has requested access to this website on your behalf.</source>
         <translation>Ngwa %application_name% arịọla nnweta na webụsaịtị a n&apos;aha gị.</translation>
     </message>
+    <message>
+        <source>After you authorize it, you are sent back to %target.</source>
+        <translation>Mgbe i nyesịrị ya ikike, a ga-eziga gị azụ na %target.</translation>
+    </message>
+    <message>
+        <source>an app on this device</source>
+        <translation>otu ngwa dị na ngwaọrụ a</translation>
+    </message>
 </context>
 <context>
     <name>extension/oauth/authorize</name>
@@ -62167,6 +62175,42 @@ Ichọrọ ịgbanwe klasị nke nọdụ ahụ site n&apos;iji ọrụ mgbanwe.
     <message>
         <source>The endpoint URI must be an absolute address, such as https://app.example.com/callback.</source>
         <translation>URI endpoint ga-abụrịrị adreesị zuru ezu, dịka https://app.example.com/callback.</translation>
+    </message>
+    <message>
+        <source>Client type</source>
+        <translation>Ụdị onye ahịa</translation>
+    </message>
+    <message>
+        <source>Confidential: a server application that keeps a client secret</source>
+        <translation>Nzuzo: ngwa sava na-edobe ihe nzuzo ndị ahịa</translation>
+    </message>
+    <message>
+        <source>Public: a mobile, desktop or browser application without a secret</source>
+        <translation>Ọha: ngwa ekwentị, kọmputa ma ọ bụ ihe nchọgharị na-enweghị ihe nzuzo</translation>
+    </message>
+    <message>
+        <source>A public client has no secret and must sign users in with PKCE (S256). Choose it for apps installed on devices and for single-page web applications. The type cannot be changed later.</source>
+        <translation>Onye ahịa ọha enweghị ihe nzuzo ma ga-eji PKCE (S256) banye ndị ọrụ. Họrọ ya maka ngwa etinyere na ngwaọrụ na maka ngwa weebụ nwere otu peeji. Enweghị ike ịgbanwe ụdị ahụ ma emechaa.</translation>
+    </message>
+    <message>
+        <source>Leave empty for a random identifier. A public application that is the same everywhere, such as the Exponential App, uses a fixed one (exponential-app): 3 to 64 letters, digits, dots, hyphens or underscores.</source>
+        <translation>Hapụ ya efu maka njirimara enweghị usoro. Ngwa ọha nke dị otu ebe niile, dị ka Exponential App, na-eji nke a kapịrị ọnụ (exponential-app): mkpụrụedemede, ọnụọgụ, ntụpọ, akara njikọ ma ọ bụ akara n&apos;okpuru 3 ruo 64.</translation>
+    </message>
+    <message>
+        <source>Redirect URIs</source>
+        <translation>URI ntụgharị</translation>
+    </message>
+    <message>
+        <source>One address per line. Authorization codes and tokens are only ever sent to one of these addresses, compared exactly; an http address on 127.0.0.1 or [::1] matches with any port (desktop applications). A public client may use https, a loopback address or a scheme in reverse domain order, such as com.example.app:/oauth/callback.</source>
+        <translation>Otu adreesị n&apos;ahịrị ọ bụla. A na-eziga koodu ikike na tokens naanị n&apos;otu n&apos;ime adreesị ndị a, a na-atụnyere ha kpọmkwem; adreesị http na 127.0.0.1 ma ọ bụ [::1] dabara na ọdụ ọ bụla (ngwa kọmputa). Onye ahịa ọha nwere ike iji https, adreesị loopback ma ọ bụ atụmatụ n&apos;usoro ngalaba gbanwere agbanwe, dị ka com.example.app:/oauth/callback.</translation>
+    </message>
+    <message>
+        <source>None: a public client (PKCE with S256)</source>
+        <translation>Enweghị: onye ahịa ọha (PKCE na S256)</translation>
+    </message>
+    <message>
+        <source>Name the application, choose its type and give the addresses it receives users back at after they authorized it. Its client identifier and, for a confidential client, its secret are made when you store it, and shown on its page.</source>
+        <translation>Kpọọ ngwa ahụ aha, họrọ ụdị ya ma nye adreesị ọ na-eweghachi ndị ọrụ mgbe ha nyesịrị ya ikike. A na-emepụta njirimara onye ahịa ya na, maka onye ahịa nzuzo, ihe nzuzo ya mgbe ị chekwara ya, ma gosi ha na peeji ya.</translation>
     </message>
 </context>
 <context>

@@ -55222,6 +55222,14 @@ konte maaɗa.</translation>
         <source>The application %application_name% has requested access to this website on your behalf.</source>
         <translation>Programme %application_name% ƴamii naatgol e lowre ndee e innde maa.</translation>
     </message>
+    <message>
+        <source>After you authorize it, you are sent back to %target.</source>
+        <translation>Caggal nde jaɓɗaa ngal, a ruttete e %target.</translation>
+    </message>
+    <message>
+        <source>an app on this device</source>
+        <translation>jaaɓnirgal e ngal kaɓirgal</translation>
+    </message>
 </context>
 <context>
     <name>extension/oauth/authorize</name>
@@ -62188,6 +62196,42 @@ A haani waylude sifaa nokkuure ndee bee golle lomtugol.</translation>
     <message>
         <source>The endpoint URI must be an absolute address, such as https://app.example.com/callback.</source>
         <translation>URI endpoint haani wonde ñiiɓirde timmunde, wa'i https://app.example.com/callback.</translation>
+    </message>
+    <message>
+        <source>Client type</source>
+        <translation>Sifaa coodoowo</translation>
+    </message>
+    <message>
+        <source>Confidential: a server application that keeps a client secret</source>
+        <translation>Suuɗaaɗo: jaaɓnirgal sarwoor mo marata suuɗal coodoowo</translation>
+    </message>
+    <message>
+        <source>Public: a mobile, desktop or browser application without a secret</source>
+        <translation>Kala neɗɗo: jaaɓnirgal cinndel, ordinateer walla wanngorde mo alaa suuɗal</translation>
+    </message>
+    <message>
+        <source>A public client has no secret and must sign users in with PKCE (S256). Choose it for apps installed on devices and for single-page web applications. The type cannot be changed later.</source>
+        <translation>Coodoowo kala neɗɗo alaa suuɗal, tee ina foti naatnude huutortooɓe ɓee e PKCE (S256). Suɓo mo ngam jaaɓnirɗe njowaaɗe e kaɓirɗe e jaaɓnirɗe geese kelle gooto. Sifaa ngaa waawaa waylude caggal.</translation>
+    </message>
+    <message>
+        <source>Leave empty for a random identifier. A public application that is the same everywhere, such as the Exponential App, uses a fixed one (exponential-app): 3 to 64 letters, digits, dots, hyphens or underscores.</source>
+        <translation>Accu ɗum meho ngam anndinirde nde heɓaa no feewi. Jaaɓnirgal kala neɗɗo mo nanndi e nokkuuji fof, wano Exponential App, ina huutoroo anndinirde tabitnde (exponential-app): alkule, limle, toɓɓe, diidaaɗe walla diidaaɗe les 3 haa 64.</translation>
+    </message>
+    <message>
+        <source>Redirect URIs</source>
+        <translation>URI ruttingol</translation>
+    </message>
+    <message>
+        <source>One address per line. Authorization codes and tokens are only ever sent to one of these addresses, compared exactly; an http address on 127.0.0.1 or [::1] matches with any port (desktop applications). A public client may use https, a loopback address or a scheme in reverse domain order, such as com.example.app:/oauth/callback.</source>
+        <translation>Ñiiɓirde wootere e kala diidol. Kodde jamirde e tokenji ina neldee tan e ñiiɓirde wootere e ɗeeɗoo, kawrintinaaɗe no feewi; ñiiɓirde http e 127.0.0.1 walla [::1] ina hawri e kala poor (jaaɓnirɗe ordinateer). Coodoowo kala neɗɗo ina waawi huutorde https, ñiiɓirde loopback walla feere e doggol domen bennditaaɗo, wano com.example.app:/oauth/callback.</translation>
+    </message>
+    <message>
+        <source>None: a public client (PKCE with S256)</source>
+        <translation>Alaa: coodoowo kala neɗɗo (PKCE e S256)</translation>
+    </message>
+    <message>
+        <source>Name the application, choose its type and give the addresses it receives users back at after they authorized it. Its client identifier and, for a confidential client, its secret are made when you store it, and shown on its page.</source>
+        <translation>Inndi jaaɓnirgal ngal, suɓo sifaa mayru tee hokku ñiiɓirɗe ɗe ngal ruttirta huutortooɓe ɓee caggal nde ɓe jamiri ngal. Anndinirde coodoowo mayru e, ngam coodoowo suuɗaaɗo, suuɗal mayru ina tafee nde danndaa ngal, tee ina njiyee e hello mayru.</translation>
     </message>
 </context>
 <context>

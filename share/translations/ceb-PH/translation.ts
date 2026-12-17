@@ -55222,6 +55222,14 @@ ang imong account.</translation>
         <source>The application %application_name% has requested access to this website on your behalf.</source>
         <translation>Ang aplikasyon nga %application_name% nagpangayo og access niini nga website alang kanimo.</translation>
     </message>
+    <message>
+        <source>After you authorize it, you are sent back to %target.</source>
+        <translation>Human nimo kini tugoti, ibalik ka sa %target.</translation>
+    </message>
+    <message>
+        <source>an app on this device</source>
+        <translation>usa ka app niini nga device</translation>
+    </message>
 </context>
 <context>
     <name>extension/oauth/authorize</name>
@@ -62188,6 +62196,42 @@ Kinahanglan nimong usbon ang klase sa node gamit ang swap functionality.</transl
     <message>
         <source>The endpoint URI must be an absolute address, such as https://app.example.com/callback.</source>
         <translation>Ang endpoint URI kinahanglan hingpit nga address, sama sa https://app.example.com/callback.</translation>
+    </message>
+    <message>
+        <source>Client type</source>
+        <translation>Matang sa kliyente</translation>
+    </message>
+    <message>
+        <source>Confidential: a server application that keeps a client secret</source>
+        <translation>Kompidensyal: usa ka server application nga nagtipig og sekreto sa kliyente</translation>
+    </message>
+    <message>
+        <source>Public: a mobile, desktop or browser application without a secret</source>
+        <translation>Publiko: usa ka mobile, desktop o browser application nga walay sekreto</translation>
+    </message>
+    <message>
+        <source>A public client has no secret and must sign users in with PKCE (S256). Choose it for apps installed on devices and for single-page web applications. The type cannot be changed later.</source>
+        <translation>Ang publikong kliyente walay sekreto ug kinahanglang mo-sign in sa mga user gamit ang PKCE (S256). Pilia kini para sa mga app nga naka-install sa mga device ug para sa mga single-page web application. Dili na mausab ang matang sa ulahi.</translation>
+    </message>
+    <message>
+        <source>Leave empty for a random identifier. A public application that is the same everywhere, such as the Exponential App, uses a fixed one (exponential-app): 3 to 64 letters, digits, dots, hyphens or underscores.</source>
+        <translation>Biyai nga blangko para sa random nga identifier. Ang publikong application nga pareho bisan asa, sama sa Exponential App, mogamit og pirmi nga identifier (exponential-app): 3 hangtod 64 ka letra, numero, tuldok, hyphen o underscore.</translation>
+    </message>
+    <message>
+        <source>Redirect URIs</source>
+        <translation>Mga redirect URI</translation>
+    </message>
+    <message>
+        <source>One address per line. Authorization codes and tokens are only ever sent to one of these addresses, compared exactly; an http address on 127.0.0.1 or [::1] matches with any port (desktop applications). A public client may use https, a loopback address or a scheme in reverse domain order, such as com.example.app:/oauth/callback.</source>
+        <translation>Usa ka address matag linya. Ang mga authorization code ug token ipadala lamang sa usa niini nga mga address, nga eksaktong gikumpara; ang http address sa 127.0.0.1 o [::1] motakdo sa bisan unsang port (mga desktop application). Ang publikong kliyente mahimong mogamit og https, usa ka loopback address o usa ka scheme sa balit-ad nga han-ay sa domain, sama sa com.example.app:/oauth/callback.</translation>
+    </message>
+    <message>
+        <source>None: a public client (PKCE with S256)</source>
+        <translation>Wala: usa ka publikong kliyente (PKCE uban sa S256)</translation>
+    </message>
+    <message>
+        <source>Name the application, choose its type and give the addresses it receives users back at after they authorized it. Its client identifier and, for a confidential client, its secret are made when you store it, and shown on its page.</source>
+        <translation>Nganli ang application, pilia ang matang niini ug ihatag ang mga address diin niini ibalik ang mga user human nila kini gitugotan. Ang identifier sa kliyente niini ug, para sa kompidensyal nga kliyente, ang sekreto niini mabuhat kung imo kining i-save, ug ipakita sa panid niini.</translation>
     </message>
 </context>
 <context>

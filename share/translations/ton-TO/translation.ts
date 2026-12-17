@@ -55222,6 +55222,14 @@ fakaʻaongaʻi ho ʻakauni.</translation>
         <source>The application %application_name% has requested access to this website on your behalf.</source>
         <translation>Kuo kole ʻe he polokalama %application_name% ke hū ki he uepisaiti ni ʻi hoʻo hingoa.</translation>
     </message>
+    <message>
+        <source>After you authorize it, you are sent back to %target.</source>
+        <translation>Hili hoʻo fakangofuaʻi ia, ʻe fakafoki koe ki he %target.</translation>
+    </message>
+    <message>
+        <source>an app on this device</source>
+        <translation>ha ʻapi ʻi he naunau ko ʻeni</translation>
+    </message>
 </context>
 <context>
     <name>extension/oauth/authorize</name>
@@ -62188,6 +62196,42 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>The endpoint URI must be an absolute address, such as https://app.example.com/callback.</source>
         <translation>Ko e URI ʻo e ngataʻanga ʻoku totonu ke ko ha tuʻasila kakato, ʻo hangē ko e https://app.example.com/callback.</translation>
+    </message>
+    <message>
+        <source>Client type</source>
+        <translation>Faʻahinga ʻo e kasitomaa</translation>
+    </message>
+    <message>
+        <source>Confidential: a server application that keeps a client secret</source>
+        <translation>Fakapulipuli: ko ha polokalama sēvā ʻoku ne tauhi ha fakafufū ʻo e kasitomaa</translation>
+    </message>
+    <message>
+        <source>Public: a mobile, desktop or browser application without a secret</source>
+        <translation>Fakapuleʻanga: ko ha polokalama telefoni toʻotoʻo, komipiuta pe palausa ʻoku ʻikai ha fakafufū</translation>
+    </message>
+    <message>
+        <source>A public client has no secret and must sign users in with PKCE (S256). Choose it for apps installed on devices and for single-page web applications. The type cannot be changed later.</source>
+        <translation>ʻOku ʻikai ha fakafufū ʻa ha kasitomaa fakapuleʻanga pea kuo pau ke ne fakahū ʻa e kau fakaʻaongaʻi ʻaki ʻa e PKCE (S256). Fili ia ki he ngaahi ʻapi kuo fakahū ki he ngaahi naunau mo e ngaahi polokalama uepi peesi pē taha. ʻOku ʻikai lava ke liliu ʻa e faʻahinga ʻamui ange.</translation>
+    </message>
+    <message>
+        <source>Leave empty for a random identifier. A public application that is the same everywhere, such as the Exponential App, uses a fixed one (exponential-app): 3 to 64 letters, digits, dots, hyphens or underscores.</source>
+        <translation>Tuku ke maʻa ki ha fakaʻilonga noa pē. Ko ha polokalama fakapuleʻanga ʻoku tatau ʻi he feituʻu kotoa, hangē ko e Exponential App, ʻoku ne fakaʻaongaʻi ha fakaʻilonga paʻanga (exponential-app): mataʻitohi, fika, toti, sēini pe laine ʻi lalo ʻe 3 ki he 64.</translation>
+    </message>
+    <message>
+        <source>Redirect URIs</source>
+        <translation>Ngaahi URI fakafoki</translation>
+    </message>
+    <message>
+        <source>One address per line. Authorization codes and tokens are only ever sent to one of these addresses, compared exactly; an http address on 127.0.0.1 or [::1] matches with any port (desktop applications). A public client may use https, a loopback address or a scheme in reverse domain order, such as com.example.app:/oauth/callback.</source>
+        <translation>Tuʻasila ʻe taha ʻi he laine taki taha. ʻOku ʻave ʻa e ngaahi kouti fakangofua mo e ngaahi token ki he taha pē ʻo e ngaahi tuʻasila ko ʻeni, ʻoku fakahoa totonu; ko ha tuʻasila http ʻi he 127.0.0.1 pe [::1] ʻoku tatau mo ha matapā pē (ngaahi polokalama komipiuta). ʻE lava ha kasitomaa fakapuleʻanga ʻo fakaʻaongaʻi ʻa e https, ha tuʻasila loopback pe ha palani ʻi he hokohoko ʻo e tomeine kuo fakafoki, hangē ko e com.example.app:/oauth/callback.</translation>
+    </message>
+    <message>
+        <source>None: a public client (PKCE with S256)</source>
+        <translation>ʻIkai ha meʻa: ko ha kasitomaa fakapuleʻanga (PKCE mo e S256)</translation>
+    </message>
+    <message>
+        <source>Name the application, choose its type and give the addresses it receives users back at after they authorized it. Its client identifier and, for a confidential client, its secret are made when you store it, and shown on its page.</source>
+        <translation>Fakahingoa ʻa e polokalama, fili hono faʻahinga pea ʻoange ʻa e ngaahi tuʻasila ʻoku ne fakafoki ki ai ʻa e kau fakaʻaongaʻi hili ʻenau fakangofuaʻi ia. ʻOku faʻu hono fakaʻilonga ʻo e kasitomaa pea, ki ha kasitomaa fakapulipuli, mo hono fakafufū ʻi hoʻo tauhi ia, pea ʻoku fakahāhā ʻi hono peesi.</translation>
     </message>
 </context>
 <context>

@@ -6675,6 +6675,11 @@ $schema = array (
         'not_null' => '1',
         'default' => '',
       ),
+      'redirect_uri' => 
+      array (
+        'type' => 'longtext',
+        'default' => false,
+      ),
       'scope' => 
       array (
         'length' => 200,
@@ -6812,6 +6817,11 @@ $schema = array (
         'not_null' => '1',
         'default' => 0,
       ),
+      'redirect_uris' => 
+      array (
+        'type' => 'longtext',
+        'default' => false,
+      ),
       'updated' => 
       array (
         'length' => 11,
@@ -6911,6 +6921,60 @@ $schema = array (
         'fields' =>
         array (
           0 => 'client_id',
+        ),
+      ),
+    ),
+  ),
+  'ezprest_token_rotated' =>
+  array (
+    'name' => 'ezprest_token_rotated',
+    'fields' =>
+    array (
+      'client_id' =>
+      array (
+        'length' => 200,
+        'type' => 'varchar',
+        'not_null' => '1',
+        'default' => '',
+      ),
+      'expirytime' =>
+      array (
+        'length' => 20,
+        'type' => 'bigint',
+        'not_null' => '1',
+        'default' => '0',
+      ),
+      'id' =>
+      array (
+        'length' => 200,
+        'type' => 'varchar',
+        'not_null' => '1',
+        'default' => '',
+      ),
+      'user_id' =>
+      array (
+        'length' => 11,
+        'type' => 'int',
+        'not_null' => '1',
+        'default' => 0,
+      ),
+    ),
+    'indexes' =>
+    array (
+      'PRIMARY' =>
+      array (
+        'type' => 'primary',
+        'fields' =>
+        array (
+          0 => 'id',
+        ),
+      ),
+      'token_rotated_expirytime' =>
+      array (
+        'type' => 'non-unique',
+        'fields' =>
+        array (
+          0 => 'expirytime',
         ),
       ),
     ),

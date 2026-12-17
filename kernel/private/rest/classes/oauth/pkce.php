@@ -179,7 +179,8 @@ class expOAuthPkce
             if ( !$hasVerifier )
                 return 'Missing code_verifier';
             $method = isset( $code->code_challenge_method ) ? $code->code_challenge_method : self::METHOD_PLAIN;
-            return self::verify( $verifier, $challenge, $method, self::plainAllowed( $restINI ) ) ? null : 'Invalid code_verifier';
+            // a public client is held to S256 also for a code stored while it could still use plain
+            return self::verify( $verifier, $challenge, $method, expOAuthClientPolicy::plainPkceAllowed( $client, $restINI ) ) ? null : 'Invalid code_verifier';
         }
 
         if ( $hasVerifier )

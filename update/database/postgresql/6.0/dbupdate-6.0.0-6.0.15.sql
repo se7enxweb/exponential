@@ -964,6 +964,24 @@ $$;
 ALTER TABLE ezprest_authcode ADD COLUMN IF NOT EXISTS code_challenge character varying(128);
 ALTER TABLE ezprest_authcode ADD COLUMN IF NOT EXISTS code_challenge_method character varying(10);
 
+--
+-- OAuth for public and native applications (6.0.15, doc/eng-us/headless/oauth-for-apps.md):
+-- ezprest_clients.redirect_uris, the redirect URIs of a client, one per line (endpoint_uri keeps the first);
+-- ezprest_authcode.redirect_uri, the redirect_uri a code was issued for, which the token request must repeat;
+-- ezprest_token_rotated, the SHA-256 hashes of refresh tokens that were rotated, so their reuse is detected.
+-- Without them the OAuth server issues no code and the oauthadmin pages cannot store a client.
+--
+ALTER TABLE ezprest_clients ADD COLUMN IF NOT EXISTS redirect_uris text;
+ALTER TABLE ezprest_authcode ADD COLUMN IF NOT EXISTS redirect_uri text;
+CREATE TABLE IF NOT EXISTS ezprest_token_rotated (
+    client_id character varying(200) DEFAULT ''::character varying NOT NULL,
+    expirytime bigint DEFAULT '0' NOT NULL,
+    id character varying(200) DEFAULT ''::character varying NOT NULL,
+    user_id integer DEFAULT 0 NOT NULL,
+    CONSTRAINT ezprest_token_rotated_pkey PRIMARY KEY (id)
+);
+CREATE INDEX IF NOT EXISTS token_rotated_expirytime ON ezprest_token_rotated USING btree (expirytime);
+
 -- Passkeys (doc/eng-us/guides/passkeys.md).
 --
 -- One row per passkey (WebAuthn credential) a user registered on user/passkeys. credential_id

@@ -55222,6 +55222,14 @@ compte na yo.</translation>
         <source>The application %application_name% has requested access to this website on your behalf.</source>
         <translation>Application %application_name% esengi kokɔta na site oyo na nkombo na yo.</translation>
     </message>
+    <message>
+        <source>After you authorize it, you are sent back to %target.</source>
+        <translation>Sima ya kopesa yango ndingisa, okozongisama na %target.</translation>
+    </message>
+    <message>
+        <source>an app on this device</source>
+        <translation>app moko na esaleli oyo</translation>
+    </message>
 </context>
 <context>
     <name>extension/oauth/authorize</name>
@@ -62188,6 +62196,42 @@ Osengeli kobongola kalasi ya nœud na kosalela mosala ya swap.</translation>
     <message>
         <source>The endpoint URI must be an absolute address, such as https://app.example.com/callback.</source>
         <translation>URI ya endpoint esengeli kozala adresi mobimba, lokola https://app.example.com/callback.</translation>
+    </message>
+    <message>
+        <source>Client type</source>
+        <translation>Lolenge ya client</translation>
+    </message>
+    <message>
+        <source>Confidential: a server application that keeps a client secret</source>
+        <translation>Ya sekele: programɛ ya serveur oyo ebombaka sekele ya client</translation>
+    </message>
+    <message>
+        <source>Public: a mobile, desktop or browser application without a secret</source>
+        <translation>Ya polele: programɛ ya telefone, ya ordinatɛrɛ to ya navigateur oyo ezali na sekele te</translation>
+    </message>
+    <message>
+        <source>A public client has no secret and must sign users in with PKCE (S256). Choose it for apps installed on devices and for single-page web applications. The type cannot be changed later.</source>
+        <translation>Client ya polele ezali na sekele te mpe esengeli kokɔtisa basaleli na PKCE (S256). Pona yango mpo na ba-app oyo batii na bisaleli mpe mpo na ba-application ya web ya lokasa moko. Lolenge ekoki kobongwana sima te.</translation>
+    </message>
+    <message>
+        <source>Leave empty for a random identifier. A public application that is the same everywhere, such as the Exponential App, uses a fixed one (exponential-app): 3 to 64 letters, digits, dots, hyphens or underscores.</source>
+        <translation>Tika mpamba mpo na elembo ya ntango nyonso. Application ya polele oyo ezali ndenge moko bisika nyonso, lokola Exponential App, esalelaka elembo oyo ebongwanaka te (exponential-app): mikanda, mituya, matɔ́ngɔ, minkɔ́nzi to minkɔ́nzi ya nse 3 kino 64.</translation>
+    </message>
+    <message>
+        <source>Redirect URIs</source>
+        <translation>Ba-URI ya kozongisa</translation>
+    </message>
+    <message>
+        <source>One address per line. Authorization codes and tokens are only ever sent to one of these addresses, compared exactly; an http address on 127.0.0.1 or [::1] matches with any port (desktop applications). A public client may use https, a loopback address or a scheme in reverse domain order, such as com.example.app:/oauth/callback.</source>
+        <translation>Adresi moko na molɔngɔ moko na moko. Ba-code ya ndingisa mpe ba-token etindamaka kaka na moko ya ba-adresi oyo, ekokanisami malamu penza; adresi ya http na 127.0.0.1 to [::1] ekokani na port nyonso (ba-application ya ordinatɛrɛ). Client ya polele ekoki kosalela https, adresi ya loopback to schéma na molɔngɔ ya domaine oyo ebalusami, lokola com.example.app:/oauth/callback.</translation>
+    </message>
+    <message>
+        <source>None: a public client (PKCE with S256)</source>
+        <translation>Eloko te: client ya polele (PKCE na S256)</translation>
+    </message>
+    <message>
+        <source>Name the application, choose its type and give the addresses it receives users back at after they authorized it. Its client identifier and, for a confidential client, its secret are made when you store it, and shown on its page.</source>
+        <translation>Pesa application nkombo, pona lolenge na yango mpe pesa ba-adresi esika ezongisaka basaleli sima ya kopesa yango ndingisa. Elembo ya client na yango mpe, mpo na client ya sekele, sekele na yango esalemaka ntango obombi yango, mpe emonisamaka na lokasa na yango.</translation>
     </message>
 </context>
 <context>

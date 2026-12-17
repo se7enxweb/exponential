@@ -55161,6 +55161,14 @@ tajā sniegtos norādījumus.</translation>
         <source>The application %application_name% has requested access to this website on your behalf.</source>
         <translation>Lietojumprogramma %application_name% jūsu vārdā ir pieprasījusi piekļuvi šai tīmekļa vietnei.</translation>
     </message>
+    <message>
+        <source>After you authorize it, you are sent back to %target.</source>
+        <translation>Pēc autorizēšanas jūs tiksiet novirzīts atpakaļ uz %target.</translation>
+    </message>
+    <message>
+        <source>an app on this device</source>
+        <translation>lietotne šajā ierīcē</translation>
+    </message>
 </context>
 <context>
     <name>extension/oauth/authorize</name>
@@ -62127,6 +62135,42 @@ Mezgla klase jāmaina, izmantojot apmaiņas funkciju.</translation>
     <message>
         <source>The endpoint URI must be an absolute address, such as https://app.example.com/callback.</source>
         <translation>Galapunkta URI jābūt absolūtai adresei, piemēram, https://app.example.com/callback.</translation>
+    </message>
+    <message>
+        <source>Client type</source>
+        <translation>Klienta tips</translation>
+    </message>
+    <message>
+        <source>Confidential: a server application that keeps a client secret</source>
+        <translation>Konfidenciāls: servera lietojumprogramma, kas glabā klienta noslēpumu</translation>
+    </message>
+    <message>
+        <source>Public: a mobile, desktop or browser application without a secret</source>
+        <translation>Publisks: mobilā, darbvirsmas vai pārlūka lietojumprogramma bez noslēpuma</translation>
+    </message>
+    <message>
+        <source>A public client has no secret and must sign users in with PKCE (S256). Choose it for apps installed on devices and for single-page web applications. The type cannot be changed later.</source>
+        <translation>Publiskam klientam nav noslēpuma, un tam lietotāji jāpieteic ar PKCE (S256). Izvēlieties to ierīcēs instalētām lietotnēm un vienas lapas tīmekļa lietojumprogrammām. Tipu vēlāk nevar mainīt.</translation>
+    </message>
+    <message>
+        <source>Leave empty for a random identifier. A public application that is the same everywhere, such as the Exponential App, uses a fixed one (exponential-app): 3 to 64 letters, digits, dots, hyphens or underscores.</source>
+        <translation>Atstājiet tukšu nejaušam identifikatoram. Publiska lietojumprogramma, kas visur ir vienāda, piemēram, Exponential App, izmanto fiksētu (exponential-app): 3 līdz 64 burti, cipari, punkti, defises vai pasvītras.</translation>
+    </message>
+    <message>
+        <source>Redirect URIs</source>
+        <translation>Pāradresācijas URI</translation>
+    </message>
+    <message>
+        <source>One address per line. Authorization codes and tokens are only ever sent to one of these addresses, compared exactly; an http address on 127.0.0.1 or [::1] matches with any port (desktop applications). A public client may use https, a loopback address or a scheme in reverse domain order, such as com.example.app:/oauth/callback.</source>
+        <translation>Viena adrese katrā rindā. Autorizācijas kodi un marķieri tiek sūtīti tikai uz kādu no šīm adresēm, salīdzinot precīzi; http adrese uz 127.0.0.1 vai [::1] atbilst ar jebkuru portu (darbvirsmas lietojumprogrammas). Publisks klients drīkst izmantot https, cilpas adresi vai shēmu apgrieztā domēna secībā, piemēram, com.example.app:/oauth/callback.</translation>
+    </message>
+    <message>
+        <source>None: a public client (PKCE with S256)</source>
+        <translation>Nav: publisks klients (PKCE ar S256)</translation>
+    </message>
+    <message>
+        <source>Name the application, choose its type and give the addresses it receives users back at after they authorized it. Its client identifier and, for a confidential client, its secret are made when you store it, and shown on its page.</source>
+        <translation>Nosauciet lietojumprogrammu, izvēlieties tās tipu un norādiet adreses, uz kurām tā atgriež lietotājus pēc tam, kad viņi to ir autorizējuši. Tās klienta identifikators un, konfidenciālam klientam, tās noslēpums tiek izveidoti, kad to saglabājat, un parādīti tās lapā.</translation>
     </message>
 </context>
 <context>

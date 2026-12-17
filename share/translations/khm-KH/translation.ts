@@ -55222,6 +55222,14 @@ your account.</source>
         <source>The application %application_name% has requested access to this website on your behalf.</source>
         <translation>កម្មវិធី %application_name% បានស្នើសុំចូលគេហទំព័រនេះក្នុងនាមអ្នក។</translation>
     </message>
+    <message>
+        <source>After you authorize it, you are sent back to %target.</source>
+        <translation>បន្ទាប់ពីអ្នកអនុញ្ញាតវា អ្នកនឹងត្រូវបញ្ជូនត្រឡប់ទៅ %target វិញ។</translation>
+    </message>
+    <message>
+        <source>an app on this device</source>
+        <translation>កម្មវិធីមួយនៅលើឧបករណ៍នេះ</translation>
+    </message>
 </context>
 <context>
     <name>extension/oauth/authorize</name>
@@ -62188,6 +62196,42 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>The endpoint URI must be an absolute address, such as https://app.example.com/callback.</source>
         <translation>URI ចំណុចបញ្ចប់ត្រូវតែជាអាសយដ្ឋានពេញលេញ ដូចជា https://app.example.com/callback។</translation>
+    </message>
+    <message>
+        <source>Client type</source>
+        <translation>ប្រភេទម៉ាស៊ីនភ្ញៀវ</translation>
+    </message>
+    <message>
+        <source>Confidential: a server application that keeps a client secret</source>
+        <translation>សម្ងាត់៖ កម្មវិធីម៉ាស៊ីនមេដែលរក្សាសម្ងាត់ម៉ាស៊ីនភ្ញៀវ</translation>
+    </message>
+    <message>
+        <source>Public: a mobile, desktop or browser application without a secret</source>
+        <translation>សាធារណៈ៖ កម្មវិធីទូរសព្ទ កុំព្យូទ័រ ឬកម្មវិធីរុករក ដែលគ្មានសម្ងាត់</translation>
+    </message>
+    <message>
+        <source>A public client has no secret and must sign users in with PKCE (S256). Choose it for apps installed on devices and for single-page web applications. The type cannot be changed later.</source>
+        <translation>ម៉ាស៊ីនភ្ញៀវសាធារណៈគ្មានសម្ងាត់ ហើយត្រូវឱ្យអ្នកប្រើចូលដោយប្រើ PKCE (S256)។ ជ្រើសវាសម្រាប់កម្មវិធីដែលដំឡើងលើឧបករណ៍ និងកម្មវិធីបណ្ដាញទំព័រតែមួយ។ ប្រភេទមិនអាចប្ដូរនៅពេលក្រោយបានទេ។</translation>
+    </message>
+    <message>
+        <source>Leave empty for a random identifier. A public application that is the same everywhere, such as the Exponential App, uses a fixed one (exponential-app): 3 to 64 letters, digits, dots, hyphens or underscores.</source>
+        <translation>ទុកទទេសម្រាប់អត្តសញ្ញាណចៃដន្យ។ កម្មវិធីសាធារណៈដែលដូចគ្នាគ្រប់ទីកន្លែង ដូចជា Exponential App ប្រើអត្តសញ្ញាណថេរ (exponential-app)៖ អក្សរ លេខ ចំណុច សហសញ្ញា ឬសញ្ញាគូសក្រោម ពី 3 ដល់ 64។</translation>
+    </message>
+    <message>
+        <source>Redirect URIs</source>
+        <translation>URI បញ្ជូនបន្ត</translation>
+    </message>
+    <message>
+        <source>One address per line. Authorization codes and tokens are only ever sent to one of these addresses, compared exactly; an http address on 127.0.0.1 or [::1] matches with any port (desktop applications). A public client may use https, a loopback address or a scheme in reverse domain order, such as com.example.app:/oauth/callback.</source>
+        <translation>អាសយដ្ឋានមួយក្នុងមួយបន្ទាត់។ កូដអនុញ្ញាត និងថូខឹនត្រូវបានផ្ញើទៅអាសយដ្ឋានមួយក្នុងចំណោមអាសយដ្ឋានទាំងនេះប៉ុណ្ណោះ ដោយប្រៀបធៀបយ៉ាងជាក់លាក់។ អាសយដ្ឋាន http លើ 127.0.0.1 ឬ [::1] ត្រូវគ្នានឹងច្រកណាមួយ (កម្មវិធីកុំព្យូទ័រ)។ ម៉ាស៊ីនភ្ញៀវសាធារណៈអាចប្រើ https អាសយដ្ឋាន loopback ឬគ្រោងការណ៍តាមលំដាប់ដែនបញ្ច្រាស ដូចជា com.example.app:/oauth/callback។</translation>
+    </message>
+    <message>
+        <source>None: a public client (PKCE with S256)</source>
+        <translation>គ្មាន៖ ម៉ាស៊ីនភ្ញៀវសាធារណៈ (PKCE ជាមួយ S256)</translation>
+    </message>
+    <message>
+        <source>Name the application, choose its type and give the addresses it receives users back at after they authorized it. Its client identifier and, for a confidential client, its secret are made when you store it, and shown on its page.</source>
+        <translation>ដាក់ឈ្មោះកម្មវិធី ជ្រើសប្រភេទរបស់វា ហើយផ្ដល់អាសយដ្ឋានដែលវាបញ្ជូនអ្នកប្រើត្រឡប់ទៅវិញ បន្ទាប់ពីពួកគេបានអនុញ្ញាត។ អត្តសញ្ញាណម៉ាស៊ីនភ្ញៀវរបស់វា និងសម្ងាត់របស់វា (សម្រាប់ម៉ាស៊ីនភ្ញៀវសម្ងាត់) ត្រូវបានបង្កើតនៅពេលអ្នករក្សាទុក ហើយបង្ហាញនៅលើទំព័ររបស់វា។</translation>
     </message>
 </context>
 <context>
