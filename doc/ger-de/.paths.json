@@ -41,6 +41,7 @@
     "anleitungen/extensions.md": "guides/extensions.md",
     "anleitungen/fehlende-dateien.md": "guides/missing-files.md",
     "anleitungen/fehler-anhand-der-referenz-finden.md": "guides/finding-an-error-by-its-reference.md",
+    "anleitungen/forken-mit-fork-exponential.md": "guides/fork-exponential.md",
     "anleitungen/gesammelte-informationen.md": "guides/collected-information.md",
     "anleitungen/graphql-rezepte.md": "guides/graphql-recipes.md",
     "anleitungen/graphql-schritt-fuer-schritt.md": "guides/graphql-walkthrough.md",

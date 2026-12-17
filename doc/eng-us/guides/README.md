@@ -194,6 +194,7 @@ Read them in this order the first time. Each one also stands on its own.
 | [Upgrading with xne](upgrading-with-xne.md) | An installation detected, its traps read, the upgrade planned, run with a verified backup and an automatic rollback, and rolled back by hand; on Linux, macOS and Windows | 20 minutes |
 | [Upgrading with the console](upgrading-with-the-console.md) | The state of every upgrade step read, a dry run, the upgrade applied with a backup in one call, a failure resumed, drift found, the same from a pipeline | 15 minutes |
 | [Contributing to Exponential Components](contributing-to-expcomponents.md) | A fix to one of the kernel's libraries (the fork of the Zeta Components) cloned, tested on every supported PHP version, committed with its ChangeLog entry and offered as a pull request; how releases, versions and upstream syncs work | 30 minutes, then the fix |
+| [Forking the official Exponential repositories with fork-exponential](fork-exponential.md) | The official repositories, or only those a working installation needs, forked into your own organization or account on GitHub, GitLab, Gitea or Forgejo, kept in sync with upstream and compared with it; the token it needs and what the license asks of you | 15 minutes |
 | [Upgrade steps for extensions](upgrade-steps-for-extensions.md) | A table, a column and a default row of an extension made upgrade steps, registered, tested fresh, old, twice and half applied | 30 minutes |
 | [The upgrade check](upgrade-check.md) | The files and the database compared with the release on Setup > Upgrade check, every kind of finding read and dealt with, the report downloaded, the same check run from a shell | 15 minutes |
 | [Migrations](migrations.md) | What a migration is and when to use one, the life cycle from writing to pushing, where files live, order, environments, the record, transactions, the lock, every default and switch | 15 minutes |
@@ -268,6 +269,7 @@ You write extensions, templates with logic, commands and integrations.
 6. Tests and compatibility: [Continuous integration](../specifications/6.0/continuous-integration.md), [PHP 8 support](../bc/6.0/php8.md).
    The kernel's libraries (`ezc*` classes): [Exponential Components](../features/6.0/expcomponents.md) and
    [Contributing to Exponential Components](contributing-to-expcomponents.md).
+   Your own copies of the official repositories, kept in sync with upstream: [Forking the official Exponential repositories with fork-exponential](fork-exponential.md).
    Content from your own PHP code (scripts, imports, integrations): [Writing content from PHP with expContentWriter](writing-content-from-php.md).
    Changes to a site's database and content in code: [Migrations](migrations.md), starting with [the tutorial](migrations-tutorial.md), then [PHP migrations](migrations-php.md) and [the file format](../specifications/6.0/migration-file-format.md).
 7. Bridges to the Symfony platform: [Legacy bridge](../features/6.0/legacy-bridge.md), [the platform repositories](../history/ecosystem.md).
