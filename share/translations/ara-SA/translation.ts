@@ -674,6 +674,34 @@
         <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
         <translation>عند الضغط على موافق، تخرج هذه الحقول من الفئة. يحتفظ عملاء API المحتوى وGraphQL بها كحقول مهملة تُرجع null حتى الإصدار التالي، ثم تختفي:</translation>
     </message>
+    <message>
+        <source>Encrypt</source>
+        <translation>تشفير</translation>
+    </message>
+    <message>
+        <source>Exact match only</source>
+        <translation>تطابق تام فقط</translation>
+    </message>
+    <message>
+        <source>Not indexed</source>
+        <translation>غير مفهرس</translation>
+    </message>
+    <message>
+        <source>Plain text (the index is not encrypted)</source>
+        <translation>نص عادي (الفهرس غير مشفّر)</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>بحث</translation>
+    </message>
+    <message>
+        <source>Store the values of this attribute encrypted. Only users with the policy encryption/decrypt see them; search, sorting and object names do not use them.</source>
+        <translation>تخزين قيم هذه السمة مشفّرة. لا يراها إلا المستخدمون الذين لديهم السياسة encryption/decrypt؛ ولا يستخدمها البحث والفرز وأسماء الكائنات.</translation>
+    </message>
+    <message>
+        <source>What the search index gets of an encrypted value.</source>
+        <translation>ما يحصل عليه فهرس البحث من قيمة مشفّرة.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>
@@ -15475,6 +15503,14 @@ Note: The packages will not be uninstalled.</source>
     <message>
         <source>What the installation reports to install.exponential.earth, the last report, and the switch.</source>
         <translation>ما يُبلغ به التثبيت install.exponential.earth، وآخر تقرير، ومفتاح التشغيل.</translation>
+    </message>
+    <message>
+        <source>Encrypted attributes and form submissions, the keys, the drivers, the self-test and the audit.</source>
+        <translation>السمات وإرسالات النماذج المشفّرة، والمفاتيح، والمشغّلات، والاختبار الذاتي، والتدقيق.</translation>
+    </message>
+    <message>
+        <source>Encryption</source>
+        <translation>التشفير</translation>
     </message>
 </context>
 <context>
@@ -55125,6 +55161,14 @@ your account.</source>
         <source>The application %application_name% has requested access to this website on your behalf.</source>
         <translation>طلب التطبيق %application_name% الوصول إلى هذا الموقع نيابة عنك.</translation>
     </message>
+    <message>
+        <source>After you authorize it, you are sent back to %target.</source>
+        <translation>بعد تفويضه، ستتم إعادتك إلى %target.</translation>
+    </message>
+    <message>
+        <source>an app on this device</source>
+        <translation>تطبيق على هذا الجهاز</translation>
+    </message>
 </context>
 <context>
     <name>extension/oauth/authorize</name>
@@ -62091,6 +62135,42 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>The endpoint URI must be an absolute address, such as https://app.example.com/callback.</source>
         <translation>يجب أن يكون URI نقطة النهاية عنوانًا مطلقًا، مثل https://app.example.com/callback.</translation>
+    </message>
+    <message>
+        <source>Client type</source>
+        <translation>نوع العميل</translation>
+    </message>
+    <message>
+        <source>Confidential: a server application that keeps a client secret</source>
+        <translation>سري: تطبيق خادم يحتفظ بسر العميل</translation>
+    </message>
+    <message>
+        <source>Public: a mobile, desktop or browser application without a secret</source>
+        <translation>عام: تطبيق للجوال أو سطح المكتب أو المتصفح بدون سر</translation>
+    </message>
+    <message>
+        <source>A public client has no secret and must sign users in with PKCE (S256). Choose it for apps installed on devices and for single-page web applications. The type cannot be changed later.</source>
+        <translation>العميل العام ليس له سر ويجب أن يسجّل دخول المستخدمين باستخدام PKCE (S256). اختره للتطبيقات المثبتة على الأجهزة ولتطبيقات الويب أحادية الصفحة. لا يمكن تغيير النوع لاحقًا.</translation>
+    </message>
+    <message>
+        <source>Leave empty for a random identifier. A public application that is the same everywhere, such as the Exponential App, uses a fixed one (exponential-app): 3 to 64 letters, digits, dots, hyphens or underscores.</source>
+        <translation>اتركه فارغًا للحصول على معرّف عشوائي. التطبيق العام الذي يكون نفسه في كل مكان، مثل Exponential App، يستخدم معرّفًا ثابتًا (exponential-app): من 3 إلى 64 حرفًا أو رقمًا أو نقطة أو شرطة أو شرطة سفلية.</translation>
+    </message>
+    <message>
+        <source>Redirect URIs</source>
+        <translation>عناوين URI لإعادة التوجيه</translation>
+    </message>
+    <message>
+        <source>One address per line. Authorization codes and tokens are only ever sent to one of these addresses, compared exactly; an http address on 127.0.0.1 or [::1] matches with any port (desktop applications). A public client may use https, a loopback address or a scheme in reverse domain order, such as com.example.app:/oauth/callback.</source>
+        <translation>عنوان واحد في كل سطر. لا تُرسل رموز التفويض والرموز المميزة إلا إلى أحد هذه العناوين، مع مقارنة مطابقة تمامًا؛ عنوان http على 127.0.0.1 أو [::1] يتطابق مع أي منفذ (تطبيقات سطح المكتب). يمكن للعميل العام استخدام https أو عنوان استرجاع (loopback) أو مخطط بترتيب نطاق معكوس، مثل com.example.app:/oauth/callback.</translation>
+    </message>
+    <message>
+        <source>None: a public client (PKCE with S256)</source>
+        <translation>لا شيء: عميل عام (PKCE مع S256)</translation>
+    </message>
+    <message>
+        <source>Name the application, choose its type and give the addresses it receives users back at after they authorized it. Its client identifier and, for a confidential client, its secret are made when you store it, and shown on its page.</source>
+        <translation>سمِّ التطبيق واختر نوعه وأدخل العناوين التي يعيد المستخدمين إليها بعد أن يفوّضوه. يُنشأ معرّف العميل الخاص به، وسره في حالة العميل السري، عند حفظه، ويُعرضان في صفحته.</translation>
     </message>
 </context>
 <context>
@@ -87979,6 +88059,580 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>The setting could not be written to %file.</source>
         <translation>تعذّرت كتابة الإعداد في %file.</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/encryption</name>
+    <message>
+        <source>%count checks failed</source>
+        <translation>فشل %count من الفحوصات</translation>
+    </message>
+    <message>
+        <source>%count orders wait: ./console exp:encryption:shop:reencrypt --shop=%siteaccess --apply</source>
+        <translation>%count من الطلبات في الانتظار: ./console exp:encryption:shop:reencrypt --shop=%siteaccess --apply</translation>
+    </message>
+    <message>
+        <source>%count orders were rewritten.</source>
+        <translation>أُعيدت كتابة %count من الطلبات.</translation>
+    </message>
+    <message>
+        <source>%count records</source>
+        <translation>%count من السجلات</translation>
+    </message>
+    <message>
+        <source>%days days</source>
+        <translation>%days يوم</translation>
+    </message>
+    <message>
+        <source>A notice with a link</source>
+        <translation>إشعار مع رابط</translation>
+    </message>
+    <message>
+        <source>Account data: name, e-mail, addresses, phone, company, VAT id</source>
+        <translation>بيانات الحساب: الاسم، البريد الإلكتروني، العناوين، الهاتف، الشركة، الرقم الضريبي</translation>
+    </message>
+    <message>
+        <source>Add a public key</source>
+        <translation>إضافة مفتاح عام</translation>
+    </message>
+    <message>
+        <source>Add the key</source>
+        <translation>إضافة المفتاح</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>الكل</translation>
+    </message>
+    <message>
+        <source>An OpenPGP public key block, an SSH public key line (ssh-ed25519 or ssh-rsa) or an X.509 certificate (PEM). Never a private key.</source>
+        <translation>كتلة مفتاح عام OpenPGP، أو سطر مفتاح عام SSH (ssh-ed25519 أو ssh-rsa) أو شهادة X.509 (PEM). لا مفتاح خاص أبدًا.</translation>
+    </message>
+    <message>
+        <source>As rendered</source>
+        <translation>كما يُعرض</translation>
+    </message>
+    <message>
+        <source>Attribute</source>
+        <translation>السمة</translation>
+    </message>
+    <message>
+        <source>Audit</source>
+        <translation>التدقيق</translation>
+    </message>
+    <message>
+        <source>Back up the secret store key</source>
+        <translation>نسخ مفتاح مخزن الأسرار احتياطيًا</translation>
+    </message>
+    <message>
+        <source>Check</source>
+        <translation>الفحص</translation>
+    </message>
+    <message>
+        <source>Choose a driver and a kind of key.</source>
+        <translation>اختر مشغّلًا ونوع مفتاح.</translation>
+    </message>
+    <message>
+        <source>Choose the kind of key and paste its public part.</source>
+        <translation>اختر نوع المفتاح والصق جزءه العام.</translation>
+    </message>
+    <message>
+        <source>Class</source>
+        <translation>الفئة</translation>
+    </message>
+    <message>
+        <source>Class attributes, form submissions and values of extensions stored encrypted, readable only with the policy encryption/decrypt. The keys live in the secret store.</source>
+        <translation>سمات الفئات وإرسالات النماذج وقيم الإضافات مخزّنة مشفّرة، ولا تُقرأ إلا بالسياسة encryption/decrypt. المفاتيح موجودة في مخزن الأسرار.</translation>
+    </message>
+    <message>
+        <source>Context</source>
+        <translation>السياق</translation>
+    </message>
+    <message>
+        <source>Create the tables</source>
+        <translation>إنشاء الجداول</translation>
+    </message>
+    <message>
+        <source>Default driver</source>
+        <translation>المشغّل الافتراضي</translation>
+    </message>
+    <message>
+        <source>Detail</source>
+        <translation>التفاصيل</translation>
+    </message>
+    <message>
+        <source>Does</source>
+        <translation>الوظيفة</translation>
+    </message>
+    <message>
+        <source>Driver</source>
+        <translation>المشغّل</translation>
+    </message>
+    <message>
+        <source>Drivers</source>
+        <translation>المشغّلات</translation>
+    </message>
+    <message>
+        <source>E-mail search</source>
+        <translation>البحث بالبريد الإلكتروني</translation>
+    </message>
+    <message>
+        <source>Encrypt the orders of this siteaccess</source>
+        <translation>تشفير طلبات هذا الـ siteaccess</translation>
+    </message>
+    <message>
+        <source>Encrypted class attributes</source>
+        <translation>سمات الفئات المشفّرة</translation>
+    </message>
+    <message>
+        <source>Encryption</source>
+        <translation>التشفير</translation>
+    </message>
+    <message>
+        <source>Encryption audit</source>
+        <translation>تدقيق التشفير</translation>
+    </message>
+    <message>
+        <source>Enter your password to change the shop encryption.</source>
+        <translation>أدخل كلمة المرور لتغيير تشفير المتجر.</translation>
+    </message>
+    <message>
+        <source>Every check passed</source>
+        <translation>نجحت جميع الفحوصات</translation>
+    </message>
+    <message>
+        <source>Exact match only (customer list and lookups keep working)</source>
+        <translation>تطابق تام فقط (قائمة العملاء وعمليات البحث تبقى عاملة)</translation>
+    </message>
+    <message>
+        <source>Extra data of the account handler</source>
+        <translation>بيانات إضافية لمعالج الحساب</translation>
+    </message>
+    <message>
+        <source>Fields</source>
+        <translation>الحقول</translation>
+    </message>
+    <message>
+        <source>Fingerprint</source>
+        <translation>البصمة</translation>
+    </message>
+    <message>
+        <source>Id</source>
+        <translation>المعرّف</translation>
+    </message>
+    <message>
+        <source>If I switch it off: yes, decrypt the stored orders of this siteaccess</source>
+        <translation>إذا أوقفته: نعم، فك تشفير الطلبات المخزّنة لهذا الـ siteaccess</translation>
+    </message>
+    <message>
+        <source>Key</source>
+        <translation>المفتاح</translation>
+    </message>
+    <message>
+        <source>Key pair</source>
+        <translation>زوج مفاتيح</translation>
+    </message>
+    <message>
+        <source>Keys</source>
+        <translation>المفاتيح</translation>
+    </message>
+    <message>
+        <source>Keys made, settings changed, values re-encrypted, and a summary of the decryptions of each request. Never a value, a key or an envelope. The same lines are in %file.</source>
+        <translation>المفاتيح المنشأة والإعدادات المغيّرة والقيم المعاد تشفيرها وملخص لعمليات فك التشفير في كل طلب. لا قيمة ولا مفتاح ولا مغلّف أبدًا. الأسطر نفسها موجودة في %file.</translation>
+    </message>
+    <message>
+        <source>Kind</source>
+        <translation>النوع</translation>
+    </message>
+    <message>
+        <source>Label</source>
+        <translation>التسمية</translation>
+    </message>
+    <message>
+        <source>Made</source>
+        <translation>أُنشئ</translation>
+    </message>
+    <message>
+        <source>Make a key</source>
+        <translation>إنشاء مفتاح</translation>
+    </message>
+    <message>
+        <source>Make the key</source>
+        <translation>إنشاء المفتاح</translation>
+    </message>
+    <message>
+        <source>My encryption keys</source>
+        <translation>مفاتيح التشفير الخاصة بي</translation>
+    </message>
+    <message>
+        <source>No class attribute is encrypted yet.</source>
+        <translation>لا توجد سمة فئة مشفّرة بعد.</translation>
+    </message>
+    <message>
+        <source>No key yet. The site key is made on the first encryption.</source>
+        <translation>لا يوجد مفتاح بعد. يُنشأ مفتاح الموقع عند أول تشفير.</translation>
+    </message>
+    <message>
+        <source>No record yet.</source>
+        <translation>لا يوجد سجل بعد.</translation>
+    </message>
+    <message>
+        <source>Not a public key of that kind.</source>
+        <translation>ليس مفتاحًا عامًا من هذا النوع.</translation>
+    </message>
+    <message>
+        <source>Not kept</source>
+        <translation>غير محفوظ</translation>
+    </message>
+    <message>
+        <source>Noted: the secret store key is backed up.</source>
+        <translation>تمت الملاحظة: مفتاح مخزن الأسرار منسوخ احتياطيًا.</translation>
+    </message>
+    <message>
+        <source>Operation</source>
+        <translation>العملية</translation>
+    </message>
+    <message>
+        <source>Option texts of basket and order items (e.g. an engraving)</source>
+        <translation>نصوص الخيارات لعناصر السلة والطلب (مثل نقش)</translation>
+    </message>
+    <message>
+        <source>Order mails</source>
+        <translation>رسائل الطلبات</translation>
+    </message>
+    <message>
+        <source>Order mails to receivers without a key</source>
+        <translation>رسائل الطلبات إلى مستلمين بلا مفتاح</translation>
+    </message>
+    <message>
+        <source>Owner</source>
+        <translation>المالك</translation>
+    </message>
+    <message>
+        <source>PHP</source>
+        <translation>PHP</translation>
+    </message>
+    <message>
+        <source>Pages with decrypted values</source>
+        <translation>صفحات بقيم مفكوكة التشفير</translation>
+    </message>
+    <message>
+        <source>Public key</source>
+        <translation>المفتاح العام</translation>
+    </message>
+    <message>
+        <source>Remove personal data after (days, 0: keep)</source>
+        <translation>حذف البيانات الشخصية بعد (أيام، 0: الاحتفاظ)</translation>
+    </message>
+    <message>
+        <source>Result</source>
+        <translation>النتيجة</translation>
+    </message>
+    <message>
+        <source>Retention</source>
+        <translation>الاحتفاظ</translation>
+    </message>
+    <message>
+        <source>Retire</source>
+        <translation>إيقاف</translation>
+    </message>
+    <message>
+        <source>Revoke</source>
+        <translation>إبطال</translation>
+    </message>
+    <message>
+        <source>Run the self-test</source>
+        <translation>تشغيل الاختبار الذاتي</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>حفظ</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>بحث</translation>
+    </message>
+    <message>
+        <source>Secret</source>
+        <translation>سرّي</translation>
+    </message>
+    <message>
+        <source>Secret parts are in the secret store and never shown. A retired key still decrypts what it encrypted.</source>
+        <translation>الأجزاء السرية موجودة في مخزن الأسرار ولا تُعرض أبدًا. المفتاح الموقوف يظل يفك تشفير ما شفّره.</translation>
+    </message>
+    <message>
+        <source>Secret store</source>
+        <translation>مخزن الأسرار</translation>
+    </message>
+    <message>
+        <source>Secret: encrypts and decrypts (the site key). Key pair: anyone with the public part encrypts, only this site decrypts. Signing: signatures.</source>
+        <translation>سرّي: يشفّر ويفك التشفير (مفتاح الموقع). زوج مفاتيح: يشفّر أي شخص لديه الجزء العام، ولا يفك التشفير إلا هذا الموقع. التوقيع: التواقيع.</translation>
+    </message>
+    <message>
+        <source>Self-test</source>
+        <translation>الاختبار الذاتي</translation>
+    </message>
+    <message>
+        <source>Setup</source>
+        <translation>الإعداد</translation>
+    </message>
+    <message>
+        <source>Shop encryption</source>
+        <translation>تشفير المتجر</translation>
+    </message>
+    <message>
+        <source>Shop encryption of %siteaccess</source>
+        <translation>تشفير المتجر لـ %siteaccess</translation>
+    </message>
+    <message>
+        <source>Signing</source>
+        <translation>التوقيع</translation>
+    </message>
+    <message>
+        <source>Site key</source>
+        <translation>مفتاح الموقع</translation>
+    </message>
+    <message>
+        <source>Siteaccess</source>
+        <translation>siteaccess</translation>
+    </message>
+    <message>
+        <source>Siteaccesses</source>
+        <translation>siteaccesses</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>الحالة</translation>
+    </message>
+    <message>
+        <source>Switching off decrypts the stored orders of %siteaccess. Tick the confirmation to do it.</source>
+        <translation>الإيقاف يفك تشفير الطلبات المخزّنة لـ %siteaccess. حدّد التأكيد لتنفيذ ذلك.</translation>
+    </message>
+    <message>
+        <source>Switching on encrypts the existing orders too, in the background when the job queue runs. Payment gateways and order mails get the order before it is stored.</source>
+        <translation>التشغيل يشفّر الطلبات الموجودة أيضًا، في الخلفية عند تشغيل قائمة انتظار المهام. تتلقى بوابات الدفع ورسائل الطلبات الطلب قبل تخزينه.</translation>
+    </message>
+    <message>
+        <source>Tables are missing</source>
+        <translation>الجداول مفقودة</translation>
+    </message>
+    <message>
+        <source>That is a private key. Paste only the public key; keep the private key to yourself.</source>
+        <translation>هذا مفتاح خاص. الصق المفتاح العام فقط؛ واحتفظ بالمفتاح الخاص لنفسك.</translation>
+    </message>
+    <message>
+        <source>The encryption system needs its tables and the secret store. ./console exp:upgrade --apply creates them, or:</source>
+        <translation>يحتاج نظام التشفير إلى جداوله وإلى مخزن الأسرار. ./console exp:upgrade --apply ينشئها، أو:</translation>
+    </message>
+    <message>
+        <source>The existing orders are rewritten in the background (Setup &gt; Job queue).</source>
+        <translation>تُعاد كتابة الطلبات الموجودة في الخلفية (الإعداد &gt; قائمة انتظار المهام).</translation>
+    </message>
+    <message>
+        <source>The key %id is retired: it still decrypts what it encrypted, nothing new is encrypted with it.</source>
+        <translation>المفتاح %id موقوف: يظل يفك تشفير ما شفّره، ولا يُشفَّر به شيء جديد.</translation>
+    </message>
+    <message>
+        <source>The key %id was added.</source>
+        <translation>أُضيف المفتاح %id.</translation>
+    </message>
+    <message>
+        <source>The key %id was made. Its secret part is in the secret store: back up the secret store key with the database.</source>
+        <translation>أُنشئ المفتاح %id. جزؤه السري موجود في مخزن الأسرار: انسخ مفتاح مخزن الأسرار احتياطيًا مع قاعدة البيانات.</translation>
+    </message>
+    <message>
+        <source>The key %id was revoked: nothing is encrypted to it any more.</source>
+        <translation>أُبطل المفتاح %id: لم يعد يُشفَّر له أي شيء.</translation>
+    </message>
+    <message>
+        <source>The key %key was made automatically. Every encrypted value depends on the secret store key (EXP_SECRET_KEY or var/secrets/exp_secret.key): keep a copy of it with every database backup, in a safe place of its own.</source>
+        <translation>أُنشئ المفتاح %key تلقائيًا. كل قيمة مشفّرة تعتمد على مفتاح مخزن الأسرار (EXP_SECRET_KEY أو var/secrets/exp_secret.key): احتفظ بنسخة منه مع كل نسخة احتياطية لقاعدة البيانات، في مكان آمن خاص بها.</translation>
+    </message>
+    <message>
+        <source>The key could not be kept.</source>
+        <translation>تعذّر حفظ المفتاح.</translation>
+    </message>
+    <message>
+        <source>The key could not be made: %reason</source>
+        <translation>تعذّر إنشاء المفتاح: %reason</translation>
+    </message>
+    <message>
+        <source>The key is backed up</source>
+        <translation>المفتاح منسوخ احتياطيًا</translation>
+    </message>
+    <message>
+        <source>The personal data of the orders of a shop siteaccess stored encrypted under its own key. Off by default; one switch per siteaccess.</source>
+        <translation>البيانات الشخصية لطلبات siteaccess متجر مخزّنة مشفّرة بمفتاحه الخاص. موقوف افتراضيًا؛ مفتاح تشغيل واحد لكل siteaccess.</translation>
+    </message>
+    <message>
+        <source>The settings could not be written: %reason</source>
+        <translation>تعذّرت كتابة الإعدادات: %reason</translation>
+    </message>
+    <message>
+        <source>The shop encryption of %siteaccess was saved.</source>
+        <translation>حُفظ تشفير المتجر لـ %siteaccess.</translation>
+    </message>
+    <message>
+        <source>The siteaccess’s own key (made on first use)</source>
+        <translation>المفتاح الخاص بالـ siteaccess (يُنشأ عند أول استخدام)</translation>
+    </message>
+    <message>
+        <source>The table exp_encryption_audit is missing: ./console exp:upgrade --apply.</source>
+        <translation>الجدول exp_encryption_audit مفقود: ./console exp:upgrade --apply.</translation>
+    </message>
+    <message>
+        <source>The tables were created.</source>
+        <translation>أُنشئت الجداول.</translation>
+    </message>
+    <message>
+        <source>Tick the box beside the key to retire it.</source>
+        <translation>حدّد المربع بجانب المفتاح لإيقافه.</translation>
+    </message>
+    <message>
+        <source>Time</source>
+        <translation>الوقت</translation>
+    </message>
+    <message>
+        <source>Turned on with the Encrypt checkbox of the class edit. ./console exp:encryption:reencrypt --class-attribute=&lt;id&gt; --apply encrypts the values stored before.</source>
+        <translation>يُشغَّل بخانة الاختيار «تشفير» في تحرير الفئة. ./console exp:encryption:reencrypt --class-attribute=&lt;id&gt; --apply يشفّر القيم المخزّنة سابقًا.</translation>
+    </message>
+    <message>
+        <source>User</source>
+        <translation>المستخدم</translation>
+    </message>
+    <message>
+        <source>Uses</source>
+        <translation>يستخدم</translation>
+    </message>
+    <message>
+        <source>Values</source>
+        <translation>القيم</translation>
+    </message>
+    <message>
+        <source>When</source>
+        <translation>متى</translation>
+    </message>
+    <message>
+        <source>Yes, retire %id</source>
+        <translation>نعم، أوقف %id</translation>
+    </message>
+    <message>
+        <source>You have no key yet.</source>
+        <translation>ليس لديك مفتاح بعد.</translation>
+    </message>
+    <message>
+        <source>Your password (verify it’s you)</source>
+        <translation>كلمة المرور (تحقّق أنك أنت)</translation>
+    </message>
+    <message>
+        <source>Your public keys: mail and values for you are encrypted to them, and only you can read them with your private key.</source>
+        <translation>مفاتيحك العامة: تُشفَّر لها الرسائل والقيم الموجّهة إليك، ولا يمكن لأحد غيرك قراءتها بمفتاحك الخاص.</translation>
+    </message>
+    <message>
+        <source>active</source>
+        <translation>نشط</translation>
+    </message>
+    <message>
+        <source>and the table exp_encryption_audit</source>
+        <translation>والجدول exp_encryption_audit</translation>
+    </message>
+    <message>
+        <source>as rendered</source>
+        <translation>كما يُعرض</translation>
+    </message>
+    <message>
+        <source>available</source>
+        <translation>متاح</translation>
+    </message>
+    <message>
+        <source>cached like any page</source>
+        <translation>مخزّن مؤقتًا مثل أي صفحة</translation>
+    </message>
+    <message>
+        <source>encrypted or notice</source>
+        <translation>مشفّر أو إشعار</translation>
+    </message>
+    <message>
+        <source>exact match only</source>
+        <translation>تطابق تام فقط</translation>
+    </message>
+    <message>
+        <source>fail</source>
+        <translation>فشل</translation>
+    </message>
+    <message>
+        <source>kept</source>
+        <translation>محفوظ</translation>
+    </message>
+    <message>
+        <source>kept by no cache</source>
+        <translation>لا تحفظه أي ذاكرة مؤقتة</translation>
+    </message>
+    <message>
+        <source>kept by the browser only</source>
+        <translation>يحفظه المتصفح فقط</translation>
+    </message>
+    <message>
+        <source>key file</source>
+        <translation>ملف المفتاح</translation>
+    </message>
+    <message>
+        <source>made on the first encryption</source>
+        <translation>يُنشأ عند أول تشفير</translation>
+    </message>
+    <message>
+        <source>missing</source>
+        <translation>مفقود</translation>
+    </message>
+    <message>
+        <source>not available</source>
+        <translation>غير متاح</translation>
+    </message>
+    <message>
+        <source>not indexed</source>
+        <translation>غير مفهرس</translation>
+    </message>
+    <message>
+        <source>off</source>
+        <translation>متوقف</translation>
+    </message>
+    <message>
+        <source>off: nothing new is encrypted</source>
+        <translation>متوقف: لا يُشفَّر شيء جديد</translation>
+    </message>
+    <message>
+        <source>on</source>
+        <translation>مشغّل</translation>
+    </message>
+    <message>
+        <source>pass</source>
+        <translation>نجح</translation>
+    </message>
+    <message>
+        <source>plain text</source>
+        <translation>نص عادي</translation>
+    </message>
+    <message>
+        <source>ready</source>
+        <translation>جاهز</translation>
+    </message>
+    <message>
+        <source>retired</source>
+        <translation>موقوف</translation>
+    </message>
+    <message>
+        <source>revoked</source>
+        <translation>مُبطل</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/encryption</name>
+    <message>
+        <source>This value is encrypted. Sign in to read it: %url</source>
+        <translation>هذه القيمة مشفّرة. سجّل الدخول لقراءتها: %url</translation>
+    </message>
+    <message>
+        <source>Your order %number was received. Its details are kept encrypted; read them after signing in: %url</source>
+        <translation>تم استلام طلبك %number. تفاصيله محفوظة مشفّرة؛ اقرأها بعد تسجيل الدخول: %url</translation>
     </message>
 </context>
 </TS>

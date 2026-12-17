@@ -60,8 +60,12 @@ class AdminOauthadminPagesTest extends PHPUnit\Framework\TestCase
         foreach ( array( 'name="DeleteIDArray[]"', 'name="DeleteApplicationListButton"', 'name="NewApplicationButton"', 'oauthadmin_list.js', 'id="oauth-select-all"' ) as $part )
             $this->assertStringContainsString( $part, $list );
         $edit = self::tpl( 'admin4', 'edit.tpl' );
-        foreach ( array( 'name="Name"', 'name="Description"', 'name="EndPointURI"', 'name="StoreButton"', 'name="DiscardButton"' ) as $part )
+        // RedirectURIs replaced the single EndPointURI in 6.0.15; the view still takes EndPointURI from a form of an earlier design
+        foreach ( array( 'name="Name"', 'name="Description"', 'name="RedirectURIs"', 'name="ClientType"', 'name="ClientIdentifier"', 'name="StoreButton"', 'name="DiscardButton"' ) as $part )
             $this->assertStringContainsString( $part, $edit );
+        $module = (string)file_get_contents( dirname( __DIR__, 3 ) . '/kernel/private/modules/oauthadmin/module.php' );
+        foreach ( array( 'RedirectURIs', 'ClientType', 'ClientIdentifier', 'EndPointURI' ) as $parameter )
+            $this->assertStringContainsString( "'$parameter' => '$parameter'", $module );
         $this->assertStringContainsString( 'name="ConfirmDelete"', self::tpl( 'admin4', 'delete_confirmation.tpl' ) );
         $keys = self::tpl( 'admin4', 'keys.tpl' );
         foreach ( array( 'name="RevokeKeyIDArray[]"', 'name="RevokeOneKeyButton"', 'name="RevokeKeyListButton"', 'name="RedirectURI"', 'name="q"', 'name="Status"' ) as $part )

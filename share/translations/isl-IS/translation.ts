@@ -674,6 +674,34 @@
         <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
         <translation>Þegar þú ýtir á Í lagi fara þessi svið úr klasanum. Biðlarar efnis-API og GraphQL halda þeim sem úreltum sviðum sem skila null fram að næstu útgáfu, síðan hverfa þau:</translation>
     </message>
+    <message>
+        <source>Encrypt</source>
+        <translation>Dulrita</translation>
+    </message>
+    <message>
+        <source>Exact match only</source>
+        <translation>Aðeins nákvæm samsvörun</translation>
+    </message>
+    <message>
+        <source>Not indexed</source>
+        <translation>Ekki í leitarskrá</translation>
+    </message>
+    <message>
+        <source>Plain text (the index is not encrypted)</source>
+        <translation>Ódulritaður texti (leitarskráin er ekki dulrituð)</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Leit</translation>
+    </message>
+    <message>
+        <source>Store the values of this attribute encrypted. Only users with the policy encryption/decrypt see them; search, sorting and object names do not use them.</source>
+        <translation>Vista gildi þessarar eigindar dulrituð. Aðeins notendur með stefnuna encryption/decrypt sjá þau; leit, röðun og heiti hluta nota þau ekki.</translation>
+    </message>
+    <message>
+        <source>What the search index gets of an encrypted value.</source>
+        <translation>Það sem leitarskráin fær af dulrituðu gildi.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>
@@ -15475,6 +15503,14 @@ Athugaðu: uppsetning pakkanna verður ekki fjarlægð.</translation>
     <message>
         <source>What the installation reports to install.exponential.earth, the last report, and the switch.</source>
         <translation>Það sem uppsetningin tilkynnir til install.exponential.earth, síðasta skýrslan og rofinn.</translation>
+    </message>
+    <message>
+        <source>Encrypted attributes and form submissions, the keys, the drivers, the self-test and the audit.</source>
+        <translation>Dulritaðar eigindir og innsend eyðublöð, lyklarnir, reklarnir, sjálfsprófunin og úttektin.</translation>
+    </message>
+    <message>
+        <source>Encryption</source>
+        <translation>Dulritun</translation>
     </message>
 </context>
 <context>
@@ -55125,6 +55161,14 @@ reikninginn þinn.</translation>
         <source>The application %application_name% has requested access to this website on your behalf.</source>
         <translation>Forritið %application_name% hefur beðið um aðgang að þessum vef fyrir þína hönd.</translation>
     </message>
+    <message>
+        <source>After you authorize it, you are sent back to %target.</source>
+        <translation>Eftir að þú heimilar það ertu sendur aftur á %target.</translation>
+    </message>
+    <message>
+        <source>an app on this device</source>
+        <translation>forrit á þessu tæki</translation>
+    </message>
 </context>
 <context>
     <name>extension/oauth/authorize</name>
@@ -62091,6 +62135,42 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>The endpoint URI must be an absolute address, such as https://app.example.com/callback.</source>
         <translation>URI-endapunkturinn verður að vera algild slóð, t.d. https://app.example.com/callback.</translation>
+    </message>
+    <message>
+        <source>Client type</source>
+        <translation>Tegund biðlara</translation>
+    </message>
+    <message>
+        <source>Confidential: a server application that keeps a client secret</source>
+        <translation>Trúnaðar: netþjónsforrit sem geymir leyndarmál biðlara</translation>
+    </message>
+    <message>
+        <source>Public: a mobile, desktop or browser application without a secret</source>
+        <translation>Opið: farsíma-, borðtölvu- eða vafraforrit án leyndarmáls</translation>
+    </message>
+    <message>
+        <source>A public client has no secret and must sign users in with PKCE (S256). Choose it for apps installed on devices and for single-page web applications. The type cannot be changed later.</source>
+        <translation>Opinn biðlari hefur ekkert leyndarmál og verður að skrá notendur inn með PKCE (S256). Veldu hann fyrir forrit sem eru sett upp á tækjum og fyrir vefforrit á einni síðu. Ekki er hægt að breyta tegundinni síðar.</translation>
+    </message>
+    <message>
+        <source>Leave empty for a random identifier. A public application that is the same everywhere, such as the Exponential App, uses a fixed one (exponential-app): 3 to 64 letters, digits, dots, hyphens or underscores.</source>
+        <translation>Skildu eftir autt fyrir handahófskennt auðkenni. Opið forrit sem er eins alls staðar, eins og Exponential App, notar fast auðkenni (exponential-app): 3 til 64 bókstafir, tölustafir, punktar, bandstrik eða undirstrik.</translation>
+    </message>
+    <message>
+        <source>Redirect URIs</source>
+        <translation>Framsendingar-URI</translation>
+    </message>
+    <message>
+        <source>One address per line. Authorization codes and tokens are only ever sent to one of these addresses, compared exactly; an http address on 127.0.0.1 or [::1] matches with any port (desktop applications). A public client may use https, a loopback address or a scheme in reverse domain order, such as com.example.app:/oauth/callback.</source>
+        <translation>Eitt vistfang í hverri línu. Heimildarkóðar og tókar eru aðeins sendir á eitt þessara vistfanga, borin saman nákvæmlega; http-vistfang á 127.0.0.1 eða [::1] passar við hvaða gátt sem er (borðtölvuforrit). Opinn biðlari má nota https, bakhringsvistfang eða skema í öfugri lénaröð, til dæmis com.example.app:/oauth/callback.</translation>
+    </message>
+    <message>
+        <source>None: a public client (PKCE with S256)</source>
+        <translation>Ekkert: opinn biðlari (PKCE með S256)</translation>
+    </message>
+    <message>
+        <source>Name the application, choose its type and give the addresses it receives users back at after they authorized it. Its client identifier and, for a confidential client, its secret are made when you store it, and shown on its page.</source>
+        <translation>Gefðu forritinu nafn, veldu tegund þess og tilgreindu vistföngin sem það sendir notendur aftur á eftir að þeir hafa heimilað það. Auðkenni biðlara og, fyrir trúnaðarbiðlara, leyndarmál þess verða til þegar þú vistar það og birtast á síðu þess.</translation>
     </message>
 </context>
 <context>
@@ -87979,6 +88059,580 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>The setting could not be written to %file.</source>
         <translation>Ekki tókst að skrifa stillinguna í %file.</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/encryption</name>
+    <message>
+        <source>%count checks failed</source>
+        <translation>%count athuganir mistókust</translation>
+    </message>
+    <message>
+        <source>%count orders wait: ./console exp:encryption:shop:reencrypt --shop=%siteaccess --apply</source>
+        <translation>%count pantanir bíða: ./console exp:encryption:shop:reencrypt --shop=%siteaccess --apply</translation>
+    </message>
+    <message>
+        <source>%count orders were rewritten.</source>
+        <translation>%count pantanir voru endurskrifaðar.</translation>
+    </message>
+    <message>
+        <source>%count records</source>
+        <translation>%count færslur</translation>
+    </message>
+    <message>
+        <source>%days days</source>
+        <translation>%days dagar</translation>
+    </message>
+    <message>
+        <source>A notice with a link</source>
+        <translation>Tilkynning með tengli</translation>
+    </message>
+    <message>
+        <source>Account data: name, e-mail, addresses, phone, company, VAT id</source>
+        <translation>Reikningsgögn: nafn, netfang, heimilisföng, sími, fyrirtæki, VSK-númer</translation>
+    </message>
+    <message>
+        <source>Add a public key</source>
+        <translation>Bæta við opinberum lykli</translation>
+    </message>
+    <message>
+        <source>Add the key</source>
+        <translation>Bæta lyklinum við</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Allt</translation>
+    </message>
+    <message>
+        <source>An OpenPGP public key block, an SSH public key line (ssh-ed25519 or ssh-rsa) or an X.509 certificate (PEM). Never a private key.</source>
+        <translation>OpenPGP-opinber lykilblokk, SSH-opinber lykillína (ssh-ed25519 eða ssh-rsa) eða X.509-skilríki (PEM). Aldrei einkalykill.</translation>
+    </message>
+    <message>
+        <source>As rendered</source>
+        <translation>Eins og birt</translation>
+    </message>
+    <message>
+        <source>Attribute</source>
+        <translation>Eigind</translation>
+    </message>
+    <message>
+        <source>Audit</source>
+        <translation>Úttekt</translation>
+    </message>
+    <message>
+        <source>Back up the secret store key</source>
+        <translation>Taktu afrit af lykli leyndargeymslunnar</translation>
+    </message>
+    <message>
+        <source>Check</source>
+        <translation>Athugun</translation>
+    </message>
+    <message>
+        <source>Choose a driver and a kind of key.</source>
+        <translation>Veldu rekil og tegund lykils.</translation>
+    </message>
+    <message>
+        <source>Choose the kind of key and paste its public part.</source>
+        <translation>Veldu tegund lykils og límdu inn opinbera hluta hans.</translation>
+    </message>
+    <message>
+        <source>Class</source>
+        <translation>Klasi</translation>
+    </message>
+    <message>
+        <source>Class attributes, form submissions and values of extensions stored encrypted, readable only with the policy encryption/decrypt. The keys live in the secret store.</source>
+        <translation>Klasaeigindir, innsend eyðublöð og gildi viðbóta vistuð dulrituð, aðeins læsileg með stefnunni encryption/decrypt. Lyklarnir eru í leyndargeymslunni.</translation>
+    </message>
+    <message>
+        <source>Context</source>
+        <translation>Samhengi</translation>
+    </message>
+    <message>
+        <source>Create the tables</source>
+        <translation>Búa til töflurnar</translation>
+    </message>
+    <message>
+        <source>Default driver</source>
+        <translation>Sjálfgefinn rekill</translation>
+    </message>
+    <message>
+        <source>Detail</source>
+        <translation>Nánar</translation>
+    </message>
+    <message>
+        <source>Does</source>
+        <translation>Gerir</translation>
+    </message>
+    <message>
+        <source>Driver</source>
+        <translation>Rekill</translation>
+    </message>
+    <message>
+        <source>Drivers</source>
+        <translation>Reklar</translation>
+    </message>
+    <message>
+        <source>E-mail search</source>
+        <translation>Leit eftir netfangi</translation>
+    </message>
+    <message>
+        <source>Encrypt the orders of this siteaccess</source>
+        <translation>Dulrita pantanir þessa vefaðgangs</translation>
+    </message>
+    <message>
+        <source>Encrypted class attributes</source>
+        <translation>Dulritaðar klasaeigindir</translation>
+    </message>
+    <message>
+        <source>Encryption</source>
+        <translation>Dulritun</translation>
+    </message>
+    <message>
+        <source>Encryption audit</source>
+        <translation>Úttekt dulritunar</translation>
+    </message>
+    <message>
+        <source>Enter your password to change the shop encryption.</source>
+        <translation>Sláðu inn aðgangsorðið þitt til að breyta dulritun verslunarinnar.</translation>
+    </message>
+    <message>
+        <source>Every check passed</source>
+        <translation>Allar athuganir stóðust</translation>
+    </message>
+    <message>
+        <source>Exact match only (customer list and lookups keep working)</source>
+        <translation>Aðeins nákvæm samsvörun (viðskiptavinalisti og uppflettingar virka áfram)</translation>
+    </message>
+    <message>
+        <source>Extra data of the account handler</source>
+        <translation>Aukagögn reikningsmeðhöndlarans</translation>
+    </message>
+    <message>
+        <source>Fields</source>
+        <translation>Svið</translation>
+    </message>
+    <message>
+        <source>Fingerprint</source>
+        <translation>Fingrafar</translation>
+    </message>
+    <message>
+        <source>Id</source>
+        <translation>Auðkenni</translation>
+    </message>
+    <message>
+        <source>If I switch it off: yes, decrypt the stored orders of this siteaccess</source>
+        <translation>Ef ég slekk á því: já, afdulrita vistaðar pantanir þessa vefaðgangs</translation>
+    </message>
+    <message>
+        <source>Key</source>
+        <translation>Lykill</translation>
+    </message>
+    <message>
+        <source>Key pair</source>
+        <translation>Lyklapar</translation>
+    </message>
+    <message>
+        <source>Keys</source>
+        <translation>Lyklar</translation>
+    </message>
+    <message>
+        <source>Keys made, settings changed, values re-encrypted, and a summary of the decryptions of each request. Never a value, a key or an envelope. The same lines are in %file.</source>
+        <translation>Lyklar búnir til, stillingum breytt, gildi endurdulrituð og samantekt afdulritana hverrar beiðni. Aldrei gildi, lykill eða umslag. Sömu línur eru í %file.</translation>
+    </message>
+    <message>
+        <source>Kind</source>
+        <translation>Tegund</translation>
+    </message>
+    <message>
+        <source>Label</source>
+        <translation>Merkimiði</translation>
+    </message>
+    <message>
+        <source>Made</source>
+        <translation>Búinn til</translation>
+    </message>
+    <message>
+        <source>Make a key</source>
+        <translation>Búa til lykil</translation>
+    </message>
+    <message>
+        <source>Make the key</source>
+        <translation>Búa til lykilinn</translation>
+    </message>
+    <message>
+        <source>My encryption keys</source>
+        <translation>Dulritunarlyklarnir mínir</translation>
+    </message>
+    <message>
+        <source>No class attribute is encrypted yet.</source>
+        <translation>Engin klasaeigind er dulrituð enn.</translation>
+    </message>
+    <message>
+        <source>No key yet. The site key is made on the first encryption.</source>
+        <translation>Enginn lykill enn. Lykill vefsins er búinn til við fyrstu dulritun.</translation>
+    </message>
+    <message>
+        <source>No record yet.</source>
+        <translation>Engin færsla enn.</translation>
+    </message>
+    <message>
+        <source>Not a public key of that kind.</source>
+        <translation>Ekki opinber lykill af þeirri tegund.</translation>
+    </message>
+    <message>
+        <source>Not kept</source>
+        <translation>Ekki geymt</translation>
+    </message>
+    <message>
+        <source>Noted: the secret store key is backed up.</source>
+        <translation>Skráð: afrit hefur verið tekið af lykli leyndargeymslunnar.</translation>
+    </message>
+    <message>
+        <source>Operation</source>
+        <translation>Aðgerð</translation>
+    </message>
+    <message>
+        <source>Option texts of basket and order items (e.g. an engraving)</source>
+        <translation>Valkostatextar karfa- og pöntunarliða (t.d. áletrun)</translation>
+    </message>
+    <message>
+        <source>Order mails</source>
+        <translation>Pöntunarpóstar</translation>
+    </message>
+    <message>
+        <source>Order mails to receivers without a key</source>
+        <translation>Pöntunarpóstar til viðtakenda án lykils</translation>
+    </message>
+    <message>
+        <source>Owner</source>
+        <translation>Eigandi</translation>
+    </message>
+    <message>
+        <source>PHP</source>
+        <translation>PHP</translation>
+    </message>
+    <message>
+        <source>Pages with decrypted values</source>
+        <translation>Síður með afdulrituðum gildum</translation>
+    </message>
+    <message>
+        <source>Public key</source>
+        <translation>Opinber lykill</translation>
+    </message>
+    <message>
+        <source>Remove personal data after (days, 0: keep)</source>
+        <translation>Fjarlægja persónuupplýsingar eftir (dagar, 0: halda)</translation>
+    </message>
+    <message>
+        <source>Result</source>
+        <translation>Niðurstaða</translation>
+    </message>
+    <message>
+        <source>Retention</source>
+        <translation>Varðveisla</translation>
+    </message>
+    <message>
+        <source>Retire</source>
+        <translation>Taka úr notkun</translation>
+    </message>
+    <message>
+        <source>Revoke</source>
+        <translation>Afturkalla</translation>
+    </message>
+    <message>
+        <source>Run the self-test</source>
+        <translation>Keyra sjálfsprófun</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Vista</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Leita</translation>
+    </message>
+    <message>
+        <source>Secret</source>
+        <translation>Leynilykill</translation>
+    </message>
+    <message>
+        <source>Secret parts are in the secret store and never shown. A retired key still decrypts what it encrypted.</source>
+        <translation>Leynihlutar eru í leyndargeymslunni og aldrei sýndir. Lykill sem tekinn er úr notkun afdulritar enn það sem hann dulritaði.</translation>
+    </message>
+    <message>
+        <source>Secret store</source>
+        <translation>Leyndargeymsla</translation>
+    </message>
+    <message>
+        <source>Secret: encrypts and decrypts (the site key). Key pair: anyone with the public part encrypts, only this site decrypts. Signing: signatures.</source>
+        <translation>Leynilykill: dulritar og afdulritar (lykill vefsins). Lyklapar: allir með opinbera hlutann dulrita, aðeins þessi vefur afdulritar. Undirritun: undirskriftir.</translation>
+    </message>
+    <message>
+        <source>Self-test</source>
+        <translation>Sjálfsprófun</translation>
+    </message>
+    <message>
+        <source>Setup</source>
+        <translation>Uppsetning</translation>
+    </message>
+    <message>
+        <source>Shop encryption</source>
+        <translation>Dulritun verslunar</translation>
+    </message>
+    <message>
+        <source>Shop encryption of %siteaccess</source>
+        <translation>Dulritun verslunar fyrir %siteaccess</translation>
+    </message>
+    <message>
+        <source>Signing</source>
+        <translation>Undirritun</translation>
+    </message>
+    <message>
+        <source>Site key</source>
+        <translation>Lykill vefsins</translation>
+    </message>
+    <message>
+        <source>Siteaccess</source>
+        <translation>Vefaðgangur</translation>
+    </message>
+    <message>
+        <source>Siteaccesses</source>
+        <translation>Vefaðgangar</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Staða</translation>
+    </message>
+    <message>
+        <source>Switching off decrypts the stored orders of %siteaccess. Tick the confirmation to do it.</source>
+        <translation>Að slökkva afdulritar vistaðar pantanir %siteaccess. Hakaðu við staðfestinguna til að gera það.</translation>
+    </message>
+    <message>
+        <source>Switching on encrypts the existing orders too, in the background when the job queue runs. Payment gateways and order mails get the order before it is stored.</source>
+        <translation>Að kveikja dulritar líka fyrirliggjandi pantanir, í bakgrunni þegar verkröðin keyrir. Greiðslugáttir og pöntunarpóstar fá pöntunina áður en hún er vistuð.</translation>
+    </message>
+    <message>
+        <source>Tables are missing</source>
+        <translation>Töflur vantar</translation>
+    </message>
+    <message>
+        <source>That is a private key. Paste only the public key; keep the private key to yourself.</source>
+        <translation>Þetta er einkalykill. Límdu aðeins inn opinbera lykilinn; haltu einkalyklinum fyrir þig.</translation>
+    </message>
+    <message>
+        <source>The encryption system needs its tables and the secret store. ./console exp:upgrade --apply creates them, or:</source>
+        <translation>Dulritunarkerfið þarf töflurnar sínar og leyndargeymsluna. ./console exp:upgrade --apply býr þær til, eða:</translation>
+    </message>
+    <message>
+        <source>The existing orders are rewritten in the background (Setup &gt; Job queue).</source>
+        <translation>Fyrirliggjandi pantanir eru endurskrifaðar í bakgrunni (Uppsetning &gt; Verkröð).</translation>
+    </message>
+    <message>
+        <source>The key %id is retired: it still decrypts what it encrypted, nothing new is encrypted with it.</source>
+        <translation>Lykillinn %id hefur verið tekinn úr notkun: hann afdulritar enn það sem hann dulritaði, ekkert nýtt er dulritað með honum.</translation>
+    </message>
+    <message>
+        <source>The key %id was added.</source>
+        <translation>Lyklinum %id var bætt við.</translation>
+    </message>
+    <message>
+        <source>The key %id was made. Its secret part is in the secret store: back up the secret store key with the database.</source>
+        <translation>Lykillinn %id var búinn til. Leynihluti hans er í leyndargeymslunni: taktu afrit af lykli leyndargeymslunnar ásamt gagnagrunninum.</translation>
+    </message>
+    <message>
+        <source>The key %id was revoked: nothing is encrypted to it any more.</source>
+        <translation>Lykillinn %id var afturkallaður: ekkert er lengur dulritað til hans.</translation>
+    </message>
+    <message>
+        <source>The key %key was made automatically. Every encrypted value depends on the secret store key (EXP_SECRET_KEY or var/secrets/exp_secret.key): keep a copy of it with every database backup, in a safe place of its own.</source>
+        <translation>Lykillinn %key var búinn til sjálfkrafa. Hvert dulritað gildi er háð lykli leyndargeymslunnar (EXP_SECRET_KEY eða var/secrets/exp_secret.key): geymdu afrit af honum með hverju afriti gagnagrunnsins, á sérstökum öruggum stað.</translation>
+    </message>
+    <message>
+        <source>The key could not be kept.</source>
+        <translation>Ekki tókst að geyma lykilinn.</translation>
+    </message>
+    <message>
+        <source>The key could not be made: %reason</source>
+        <translation>Ekki tókst að búa til lykilinn: %reason</translation>
+    </message>
+    <message>
+        <source>The key is backed up</source>
+        <translation>Afrit hefur verið tekið af lyklinum</translation>
+    </message>
+    <message>
+        <source>The personal data of the orders of a shop siteaccess stored encrypted under its own key. Off by default; one switch per siteaccess.</source>
+        <translation>Persónuupplýsingar pantana í vefaðgangi verslunar vistaðar dulritaðar með eigin lykli. Slökkt sjálfgefið; einn rofi fyrir hvern vefaðgang.</translation>
+    </message>
+    <message>
+        <source>The settings could not be written: %reason</source>
+        <translation>Ekki tókst að skrifa stillingarnar: %reason</translation>
+    </message>
+    <message>
+        <source>The shop encryption of %siteaccess was saved.</source>
+        <translation>Dulritun verslunar fyrir %siteaccess var vistuð.</translation>
+    </message>
+    <message>
+        <source>The siteaccess’s own key (made on first use)</source>
+        <translation>Eigin lykill vefaðgangsins (búinn til við fyrstu notkun)</translation>
+    </message>
+    <message>
+        <source>The table exp_encryption_audit is missing: ./console exp:upgrade --apply.</source>
+        <translation>Töfluna exp_encryption_audit vantar: ./console exp:upgrade --apply.</translation>
+    </message>
+    <message>
+        <source>The tables were created.</source>
+        <translation>Töflurnar voru búnar til.</translation>
+    </message>
+    <message>
+        <source>Tick the box beside the key to retire it.</source>
+        <translation>Hakaðu í reitinn við lykilinn til að taka hann úr notkun.</translation>
+    </message>
+    <message>
+        <source>Time</source>
+        <translation>Tími</translation>
+    </message>
+    <message>
+        <source>Turned on with the Encrypt checkbox of the class edit. ./console exp:encryption:reencrypt --class-attribute=&lt;id&gt; --apply encrypts the values stored before.</source>
+        <translation>Kveikt með gátreitnum Dulrita í klasabreytingu. ./console exp:encryption:reencrypt --class-attribute=&lt;id&gt; --apply dulritar gildin sem vistuð voru áður.</translation>
+    </message>
+    <message>
+        <source>User</source>
+        <translation>Notandi</translation>
+    </message>
+    <message>
+        <source>Uses</source>
+        <translation>Notar</translation>
+    </message>
+    <message>
+        <source>Values</source>
+        <translation>Gildi</translation>
+    </message>
+    <message>
+        <source>When</source>
+        <translation>Hvenær</translation>
+    </message>
+    <message>
+        <source>Yes, retire %id</source>
+        <translation>Já, taka %id úr notkun</translation>
+    </message>
+    <message>
+        <source>You have no key yet.</source>
+        <translation>Þú átt engan lykil enn.</translation>
+    </message>
+    <message>
+        <source>Your password (verify it’s you)</source>
+        <translation>Aðgangsorðið þitt (staðfestu að þetta sért þú)</translation>
+    </message>
+    <message>
+        <source>Your public keys: mail and values for you are encrypted to them, and only you can read them with your private key.</source>
+        <translation>Opinberu lyklarnir þínir: póstur og gildi til þín eru dulrituð með þeim og aðeins þú getur lesið þau með einkalyklinum þínum.</translation>
+    </message>
+    <message>
+        <source>active</source>
+        <translation>virkur</translation>
+    </message>
+    <message>
+        <source>and the table exp_encryption_audit</source>
+        <translation>og taflan exp_encryption_audit</translation>
+    </message>
+    <message>
+        <source>as rendered</source>
+        <translation>eins og birt</translation>
+    </message>
+    <message>
+        <source>available</source>
+        <translation>tiltækt</translation>
+    </message>
+    <message>
+        <source>cached like any page</source>
+        <translation>skyndiminni eins og hver önnur síða</translation>
+    </message>
+    <message>
+        <source>encrypted or notice</source>
+        <translation>dulritað eða tilkynning</translation>
+    </message>
+    <message>
+        <source>exact match only</source>
+        <translation>aðeins nákvæm samsvörun</translation>
+    </message>
+    <message>
+        <source>fail</source>
+        <translation>mistókst</translation>
+    </message>
+    <message>
+        <source>kept</source>
+        <translation>geymt</translation>
+    </message>
+    <message>
+        <source>kept by no cache</source>
+        <translation>ekki geymt í neinu skyndiminni</translation>
+    </message>
+    <message>
+        <source>kept by the browser only</source>
+        <translation>aðeins geymt í vafranum</translation>
+    </message>
+    <message>
+        <source>key file</source>
+        <translation>lykilskrá</translation>
+    </message>
+    <message>
+        <source>made on the first encryption</source>
+        <translation>búinn til við fyrstu dulritun</translation>
+    </message>
+    <message>
+        <source>missing</source>
+        <translation>vantar</translation>
+    </message>
+    <message>
+        <source>not available</source>
+        <translation>ekki tiltækt</translation>
+    </message>
+    <message>
+        <source>not indexed</source>
+        <translation>ekki í leitarskrá</translation>
+    </message>
+    <message>
+        <source>off</source>
+        <translation>slökkt</translation>
+    </message>
+    <message>
+        <source>off: nothing new is encrypted</source>
+        <translation>slökkt: ekkert nýtt er dulritað</translation>
+    </message>
+    <message>
+        <source>on</source>
+        <translation>kveikt</translation>
+    </message>
+    <message>
+        <source>pass</source>
+        <translation>stóðst</translation>
+    </message>
+    <message>
+        <source>plain text</source>
+        <translation>ódulritaður texti</translation>
+    </message>
+    <message>
+        <source>ready</source>
+        <translation>tilbúið</translation>
+    </message>
+    <message>
+        <source>retired</source>
+        <translation>úr notkun</translation>
+    </message>
+    <message>
+        <source>revoked</source>
+        <translation>afturkallaður</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/encryption</name>
+    <message>
+        <source>This value is encrypted. Sign in to read it: %url</source>
+        <translation>Þetta gildi er dulritað. Skráðu þig inn til að lesa það: %url</translation>
+    </message>
+    <message>
+        <source>Your order %number was received. Its details are kept encrypted; read them after signing in: %url</source>
+        <translation>Pöntun þín %number var móttekin. Upplýsingar hennar eru geymdar dulritaðar; lestu þær eftir innskráningu: %url</translation>
     </message>
 </context>
 </TS>

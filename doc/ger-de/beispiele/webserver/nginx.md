@@ -150,6 +150,16 @@ server {
         fastcgi_param SCRIPT_NAME /index_rest.php;
         fastcgi_pass unix:/run/php-fpm/www.sock;
     }
+    # Well-known-URIs (RFC 8615): eine Datei auf der Platte, sonst der REST-Kernel (rest.ini [WellKnownSettings] Map[])
+    location ^~ /.well-known/ {
+        try_files $uri @wellknown;
+    }
+    location @wellknown {
+        include fastcgi_params;
+        fastcgi_param SCRIPT_FILENAME $document_root/index_rest.php;
+        fastcgi_param SCRIPT_NAME /index_rest.php;
+        fastcgi_pass unix:/run/php-fpm/www.sock;
+    }
     # The SOAP server (soap.ini EnableSOAP=true) is index_soap.php since
     # Exponential 6.0.15; soap.php only forwards to it. Uncomment with SOAP on:
     #location = /index_soap.php {

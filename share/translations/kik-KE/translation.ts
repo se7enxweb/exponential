@@ -676,6 +676,34 @@
         <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
         <translation>Wahũra Nĩ wega, mĩhianĩre ĩno nĩ ĩkuuma kĩrathi-inĩ. Atũmĩri a API ya ũhoro na GraphQL nĩ makaamĩiga ta mĩhianĩre ĩkũrũ ĩthomaga null nginya kũrekio kũrĩa kũrũmĩrĩire, thuutha ũcio ĩthire:</translation>
     </message>
+    <message>
+        <source>Encrypt</source>
+        <translation>Thĩnjĩra</translation>
+    </message>
+    <message>
+        <source>Exact match only</source>
+        <translation>Kũringana biũ tu</translation>
+    </message>
+    <message>
+        <source>Not indexed</source>
+        <translation>Gũtiandĩkĩtwo indekithi-inĩ</translation>
+    </message>
+    <message>
+        <source>Plain text (the index is not encrypted)</source>
+        <translation>Ũhoro ũtathĩnjĩrĩtwo (indekithi ndĩthĩnjĩrĩtwo)</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Gũcaria</translation>
+    </message>
+    <message>
+        <source>Store the values of this attribute encrypted. Only users with the policy encryption/decrypt see them; search, sorting and object names do not use them.</source>
+        <translation>Iga mĩigana ya mũhianĩre ũyũ ĩthĩnjĩrĩtwo. No ahũthiri arĩa marĩ na watho encryption/decrypt tu mangĩmĩona; gũcaria, kũbanga na marĩĩtwa ma indo itimĩhũthagĩra.</translation>
+    </message>
+    <message>
+        <source>What the search index gets of an encrypted value.</source>
+        <translation>Kĩrĩa indekithi ya gũcaria ĩkuuaga kuuma mũigana ũthĩnjĩrĩtwo.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>
@@ -15536,6 +15564,14 @@ Rũmbũiya: Ikĩohe ndigaruta mũingĩrĩrie.</translation>
     <message>
         <source>What the installation reports to install.exponential.earth, the last report, and the switch.</source>
         <translation>Kĩrĩa ũhandi ũtũmaga kũrĩ install.exponential.earth, ripoti ya mũthia, na swichi.</translation>
+    </message>
+    <message>
+        <source>Encrypted attributes and form submissions, the keys, the drivers, the self-test and the audit.</source>
+        <translation>Mĩhianĩre na fomu iria itũmĩtwo ithĩnjĩrĩtwo, ihingũro, ahũthĩri, kwĩgeria na gũthingata.</translation>
+    </message>
+    <message>
+        <source>Encryption</source>
+        <translation>Gũthĩnjĩra</translation>
     </message>
 </context>
 <context>
@@ -55186,6 +55222,14 @@ akaunti yaku.</translation>
         <source>The application %application_name% has requested access to this website on your behalf.</source>
         <translation>Porogiramu %application_name% nĩ ĩhooyete gũkinyĩra saiti ĩno ĩrũgamĩrĩire.</translation>
     </message>
+    <message>
+        <source>After you authorize it, you are sent back to %target.</source>
+        <translation>Thutha wa kũmĩhe rũtha, nĩũgũcookio %target.</translation>
+    </message>
+    <message>
+        <source>an app on this device</source>
+        <translation>apu ĩrĩ kĩndũ-inĩ gĩkĩ</translation>
+    </message>
 </context>
 <context>
     <name>extension/oauth/authorize</name>
@@ -62152,6 +62196,42 @@ Nĩũgũkĩrĩrwo nĩ gũcenjia kĩrathi kĩa nodi ũhũthĩrĩte wĩra wa gũti
     <message>
         <source>The endpoint URI must be an absolute address, such as https://app.example.com/callback.</source>
         <translation>URI ya handũ ha mũthia (endpoint) nĩĩgĩrĩirũo gũkorũo ĩrĩ anwani yothe, ta https://app.example.com/callback.</translation>
+    </message>
+    <message>
+        <source>Client type</source>
+        <translation>Mũthemba wa client</translation>
+    </message>
+    <message>
+        <source>Confidential: a server application that keeps a client secret</source>
+        <translation>Ya hithũ: porogiramu ya seva ĩrĩa ĩigaga kĩhithĩ kĩa client</translation>
+    </message>
+    <message>
+        <source>Public: a mobile, desktop or browser application without a secret</source>
+        <translation>Ya andũ othe: porogiramu ya thimũ, kompiuta kana kĩrorera ĩtarĩ na kĩhithĩ</translation>
+    </message>
+    <message>
+        <source>A public client has no secret and must sign users in with PKCE (S256). Choose it for apps installed on devices and for single-page web applications. The type cannot be changed later.</source>
+        <translation>Client ya andũ othe ndĩrĩ na kĩhithĩ na no nginya ĩtoonyie atũmĩri na PKCE (S256). Mĩthuure nĩ ũndũ wa apu iria ciĩkĩrĩtwo indo-inĩ na porogiramu cia mbuthi irĩ na rũrenda rũmwe. Mũthemba ndũngĩgarũrwo thutha.</translation>
+    </message>
+    <message>
+        <source>Leave empty for a random identifier. A public application that is the same everywhere, such as the Exponential App, uses a fixed one (exponential-app): 3 to 64 letters, digits, dots, hyphens or underscores.</source>
+        <translation>Tiga kũrĩ gũtheri nĩ getha ũgĩe na kĩmenyo gĩa kũhiũrwo. Porogiramu ya andũ othe ĩrĩa ĩhaanaine kũndũ guothe, ta Exponential App, ĩhũthagĩra kĩmenyo kĩrũmu (exponential-app): ndeto, namba, ndobo, mĩhari mĩnini kana mĩhari ya thĩ 3 nginya 64.</translation>
+    </message>
+    <message>
+        <source>Redirect URIs</source>
+        <translation>URI cia gũcookia</translation>
+    </message>
+    <message>
+        <source>One address per line. Authorization codes and tokens are only ever sent to one of these addresses, compared exactly; an http address on 127.0.0.1 or [::1] matches with any port (desktop applications). A public client may use https, a loopback address or a scheme in reverse domain order, such as com.example.app:/oauth/callback.</source>
+        <translation>Adiresi ĩmwe o mũhari-inĩ. Codes cia rũtha na tokens itũmagwo o adiresi-inĩ ĩmwe ya ici, ikĩgerekanio wega mũno; adiresi ya http ĩrĩ 127.0.0.1 kana [::1] ĩiganaine na port o yothe (porogiramu cia kompiuta). Client ya andũ othe no ĩhũthĩre https, adiresi ya loopback kana mũbango ũrĩ mũtaratara-inĩ wa domain ũgarũrĩtwo, ta com.example.app:/oauth/callback.</translation>
+    </message>
+    <message>
+        <source>None: a public client (PKCE with S256)</source>
+        <translation>Gũtirĩ: client ya andũ othe (PKCE na S256)</translation>
+    </message>
+    <message>
+        <source>Name the application, choose its type and give the addresses it receives users back at after they authorized it. Its client identifier and, for a confidential client, its secret are made when you store it, and shown on its page.</source>
+        <translation>Heana rĩĩtwa harĩ porogiramu, thuura mũthemba wayo na ũheane adiresi iria ĩcookagia atũmĩri thutha wa kũmĩhe rũtha. Kĩmenyo kĩa client yayo na, harĩ client ya hithũ, kĩhithĩ kĩayo nĩ gĩthondekagwo rĩrĩa wamĩiga, na kĩonanagio rũrenda-inĩ rwayo.</translation>
     </message>
 </context>
 <context>
@@ -87949,6 +88029,580 @@ Nĩũgũkĩrĩrwo nĩ gũcenjia kĩrathi kĩa nodi ũhũthĩrĩte wĩra wa gũti
     <message>
         <source>The setting could not be written to %file.</source>
         <translation>Mũhaarĩrie ndũngĩandĩkirwo thĩinĩ wa %file.</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/encryption</name>
+    <message>
+        <source>%count checks failed</source>
+        <translation>Matiiri %count nĩ maremeirwo</translation>
+    </message>
+    <message>
+        <source>%count orders wait: ./console exp:encryption:shop:reencrypt --shop=%siteaccess --apply</source>
+        <translation>Oda %count nĩ irĩetereire: ./console exp:encryption:shop:reencrypt --shop=%siteaccess --apply</translation>
+    </message>
+    <message>
+        <source>%count orders were rewritten.</source>
+        <translation>Oda %count nĩ ciandĩkirwo rĩngĩ.</translation>
+    </message>
+    <message>
+        <source>%count records</source>
+        <translation>Rekondi %count</translation>
+    </message>
+    <message>
+        <source>%days days</source>
+        <translation>Mĩthenya %days</translation>
+    </message>
+    <message>
+        <source>A notice with a link</source>
+        <translation>Ũhoro wa kũmenyithia ũrĩ na kĩhoti</translation>
+    </message>
+    <message>
+        <source>Account data: name, e-mail, addresses, phone, company, VAT id</source>
+        <translation>Ũhoro wa akaũnti: rĩĩtwa, e-mail, anwani, thimũ, kambũni, namba ya VAT</translation>
+    </message>
+    <message>
+        <source>Add a public key</source>
+        <translation>Ongerera kĩhingũro kĩa andũ othe</translation>
+    </message>
+    <message>
+        <source>Add the key</source>
+        <translation>Ongerera kĩhingũro</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Ciothe</translation>
+    </message>
+    <message>
+        <source>An OpenPGP public key block, an SSH public key line (ssh-ed25519 or ssh-rsa) or an X.509 certificate (PEM). Never a private key.</source>
+        <translation>Kĩhimba kĩa kĩhingũro kĩa andũ othe kĩa OpenPGP, mũstari wa kĩhingũro kĩa andũ othe kĩa SSH (ssh-ed25519 kana ssh-rsa) kana gĩthibitithio kĩa X.509 (PEM). Ti kĩhingũro kĩa hitho o na rĩ.</translation>
+    </message>
+    <message>
+        <source>As rendered</source>
+        <translation>Ta ũrĩa ĩkonanagio</translation>
+    </message>
+    <message>
+        <source>Attribute</source>
+        <translation>Mũhianĩre</translation>
+    </message>
+    <message>
+        <source>Audit</source>
+        <translation>Gũthingata</translation>
+    </message>
+    <message>
+        <source>Back up the secret store key</source>
+        <translation>Iga mũhiano wa kĩhingũro gĩa kĩigĩro kĩa hitho</translation>
+    </message>
+    <message>
+        <source>Check</source>
+        <translation>Gũtiira</translation>
+    </message>
+    <message>
+        <source>Choose a driver and a kind of key.</source>
+        <translation>Thuura mũhũthĩri na mũthemba wa kĩhingũro.</translation>
+    </message>
+    <message>
+        <source>Choose the kind of key and paste its public part.</source>
+        <translation>Thuura mũthemba wa kĩhingũro na ũbandĩke gĩcunjĩ gĩakĩo kĩa andũ othe.</translation>
+    </message>
+    <message>
+        <source>Class</source>
+        <translation>Kĩrathi</translation>
+    </message>
+    <message>
+        <source>Class attributes, form submissions and values of extensions stored encrypted, readable only with the policy encryption/decrypt. The keys live in the secret store.</source>
+        <translation>Mĩhianĩre ya kĩrathi, fomu iria itũmĩtwo na mĩigana ya iongerereo ciigĩtwo ithĩnjĩrĩtwo, ikĩhota gũthomwo tu na watho encryption/decrypt. Ihingũro irĩ kĩigĩro-inĩ kĩa hitho.</translation>
+    </message>
+    <message>
+        <source>Context</source>
+        <translation>Ũhoro ũrĩa ũthiũrũrũkĩirie</translation>
+    </message>
+    <message>
+        <source>Create the tables</source>
+        <translation>Thondeka metha</translation>
+    </message>
+    <message>
+        <source>Default driver</source>
+        <translation>Mũhũthĩri wa kĩambĩrĩria</translation>
+    </message>
+    <message>
+        <source>Detail</source>
+        <translation>Ũhoro mũiganu</translation>
+    </message>
+    <message>
+        <source>Does</source>
+        <translation>Nĩ ĩhotaga</translation>
+    </message>
+    <message>
+        <source>Driver</source>
+        <translation>Mũhũthĩri</translation>
+    </message>
+    <message>
+        <source>Drivers</source>
+        <translation>Ahũthĩri</translation>
+    </message>
+    <message>
+        <source>E-mail search</source>
+        <translation>Gũcaria e-mail</translation>
+    </message>
+    <message>
+        <source>Encrypt the orders of this siteaccess</source>
+        <translation>Thĩnjĩra oda cia njĩra ĩno ya saiti</translation>
+    </message>
+    <message>
+        <source>Encrypted class attributes</source>
+        <translation>Mĩhianĩre ya kĩrathi ĩthĩnjĩrĩtwo</translation>
+    </message>
+    <message>
+        <source>Encryption</source>
+        <translation>Gũthĩnjĩra</translation>
+    </message>
+    <message>
+        <source>Encryption audit</source>
+        <translation>Gũthingata gũthĩnjĩra</translation>
+    </message>
+    <message>
+        <source>Enter your password to change the shop encryption.</source>
+        <translation>Andĩka kiugo gĩaku kĩa hitho nĩguo ũcenjie gũthĩnjĩra kwa nduka.</translation>
+    </message>
+    <message>
+        <source>Every check passed</source>
+        <translation>Matiiri mothe nĩ mahotekete</translation>
+    </message>
+    <message>
+        <source>Exact match only (customer list and lookups keep working)</source>
+        <translation>Kũringana biũ tu (mũhari wa agũri na gũcaria nĩ ciendeleaga kũruta wĩra)</translation>
+    </message>
+    <message>
+        <source>Extra data of the account handler</source>
+        <translation>Ũhoro wa kwongerera wa mũrũgamĩrĩri wa akaũnti</translation>
+    </message>
+    <message>
+        <source>Fields</source>
+        <translation>Mĩhianĩre</translation>
+    </message>
+    <message>
+        <source>Fingerprint</source>
+        <translation>Kĩrũũmo kĩa kĩara</translation>
+    </message>
+    <message>
+        <source>Id</source>
+        <translation>Namba ya kũmenyithia</translation>
+    </message>
+    <message>
+        <source>If I switch it off: yes, decrypt the stored orders of this siteaccess</source>
+        <translation>Ingĩmĩhorohia: ĩĩ, hingũra oda iria ciigĩtwo cia njĩra ĩno ya saiti</translation>
+    </message>
+    <message>
+        <source>Key</source>
+        <translation>Kĩhingũro</translation>
+    </message>
+    <message>
+        <source>Key pair</source>
+        <translation>Ihingũro igĩrĩ</translation>
+    </message>
+    <message>
+        <source>Keys</source>
+        <translation>Ihingũro</translation>
+    </message>
+    <message>
+        <source>Keys made, settings changed, values re-encrypted, and a summary of the decryptions of each request. Never a value, a key or an envelope. The same lines are in %file.</source>
+        <translation>Ihingũro iria ithondekeetwo, mĩtaratara ĩrĩa ĩcenjetio, mĩigana ĩrĩa ĩthĩnjĩrĩtwo rĩngĩ na ũhoro mũkuhĩ wa ũhingũri wa ũhooi o wothe. Ti mũigana, kĩhingũro kana bahaasha o na rĩ. Mĩstari o ĩyo nĩ ĩrĩ thĩinĩ wa %file.</translation>
+    </message>
+    <message>
+        <source>Kind</source>
+        <translation>Mũthemba</translation>
+    </message>
+    <message>
+        <source>Label</source>
+        <translation>Kĩmenyithia</translation>
+    </message>
+    <message>
+        <source>Made</source>
+        <translation>Nĩkĩathondekirwo</translation>
+    </message>
+    <message>
+        <source>Make a key</source>
+        <translation>Thondeka kĩhingũro</translation>
+    </message>
+    <message>
+        <source>Make the key</source>
+        <translation>Thondeka kĩhingũro kĩu</translation>
+    </message>
+    <message>
+        <source>My encryption keys</source>
+        <translation>Ihingũro ciakwa cia gũthĩnjĩra</translation>
+    </message>
+    <message>
+        <source>No class attribute is encrypted yet.</source>
+        <translation>Gũtirĩ mũhianĩre wa kĩrathi ũthĩnjĩrĩtwo nginya rĩu.</translation>
+    </message>
+    <message>
+        <source>No key yet. The site key is made on the first encryption.</source>
+        <translation>Gũtirĩ kĩhingũro nginya rĩu. Kĩhingũro kĩa saiti gĩthondekagwo rĩrĩa gũthĩnjĩra kwa mbere gwekwo.</translation>
+    </message>
+    <message>
+        <source>No record yet.</source>
+        <translation>Gũtirĩ rekondi nginya rĩu.</translation>
+    </message>
+    <message>
+        <source>Not a public key of that kind.</source>
+        <translation>Gĩkĩ ti kĩhingũro kĩa andũ othe kĩa mũthemba ũcio.</translation>
+    </message>
+    <message>
+        <source>Not kept</source>
+        <translation>Gĩtiigĩtwo</translation>
+    </message>
+    <message>
+        <source>Noted: the secret store key is backed up.</source>
+        <translation>Nĩ kwandĩkĩtwo: mũhiano wa kĩhingũro gĩa kĩigĩro kĩa hitho nĩ mũigĩtwo.</translation>
+    </message>
+    <message>
+        <source>Operation</source>
+        <translation>Wĩra</translation>
+    </message>
+    <message>
+        <source>Option texts of basket and order items (e.g. an engraving)</source>
+        <translation>Ũhoro wa mathuuri ma indo cia gĩkabũ na cia oda (ta mwandĩko wa gũcorwo)</translation>
+    </message>
+    <message>
+        <source>Order mails</source>
+        <translation>Marũa ma oda</translation>
+    </message>
+    <message>
+        <source>Order mails to receivers without a key</source>
+        <translation>Marũa ma oda kũrĩ arĩa matarĩ na kĩhingũro</translation>
+    </message>
+    <message>
+        <source>Owner</source>
+        <translation>Mwene</translation>
+    </message>
+    <message>
+        <source>PHP</source>
+        <translation>PHP</translation>
+    </message>
+    <message>
+        <source>Pages with decrypted values</source>
+        <translation>Mathandũkũ marĩ na mĩigana ĩhingũrĩtwo</translation>
+    </message>
+    <message>
+        <source>Public key</source>
+        <translation>Kĩhingũro kĩa andũ othe</translation>
+    </message>
+    <message>
+        <source>Remove personal data after (days, 0: keep)</source>
+        <translation>Ehereria ũhoro wa mũndũ thutha wa (mĩthenya, 0: iga)</translation>
+    </message>
+    <message>
+        <source>Result</source>
+        <translation>Ũthiĩ</translation>
+    </message>
+    <message>
+        <source>Retention</source>
+        <translation>Kũiga</translation>
+    </message>
+    <message>
+        <source>Retire</source>
+        <translation>Tiga kũhũthĩra</translation>
+    </message>
+    <message>
+        <source>Revoke</source>
+        <translation>Cooria</translation>
+    </message>
+    <message>
+        <source>Run the self-test</source>
+        <translation>Ruta kwĩgeria</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Iga</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Caria</translation>
+    </message>
+    <message>
+        <source>Secret</source>
+        <translation>Hitho</translation>
+    </message>
+    <message>
+        <source>Secret parts are in the secret store and never shown. A retired key still decrypts what it encrypted.</source>
+        <translation>Icunjĩ cia hitho irĩ kĩigĩro-inĩ kĩa hitho na itionanagio o na rĩ. Kĩhingũro gĩtigĩtwo kũhũthĩrwo no gĩkĩhingũraga kĩrĩa gĩathĩnjĩrire.</translation>
+    </message>
+    <message>
+        <source>Secret store</source>
+        <translation>Kĩigĩro kĩa hitho</translation>
+    </message>
+    <message>
+        <source>Secret: encrypts and decrypts (the site key). Key pair: anyone with the public part encrypts, only this site decrypts. Signing: signatures.</source>
+        <translation>Hitho: nĩ gĩthĩnjĩragĩra na gĩkahingũra (kĩhingũro kĩa saiti). Ihingũro igĩrĩ: mũndũ o wothe ũrĩ na gĩcunjĩ kĩa andũ othe nĩ athĩnjĩragĩra, no saiti ĩno tu ĩhingũraga. Gũthaĩnia: mathaĩni.</translation>
+    </message>
+    <message>
+        <source>Self-test</source>
+        <translation>Kwĩgeria</translation>
+    </message>
+    <message>
+        <source>Setup</source>
+        <translation>Mwambĩrĩria</translation>
+    </message>
+    <message>
+        <source>Shop encryption</source>
+        <translation>Gũthĩnjĩra kwa nduka</translation>
+    </message>
+    <message>
+        <source>Shop encryption of %siteaccess</source>
+        <translation>Gũthĩnjĩra kwa nduka kwa %siteaccess</translation>
+    </message>
+    <message>
+        <source>Signing</source>
+        <translation>Gũthaĩnia</translation>
+    </message>
+    <message>
+        <source>Site key</source>
+        <translation>Kĩhingũro kĩa saiti</translation>
+    </message>
+    <message>
+        <source>Siteaccess</source>
+        <translation>Njĩra ya saiti</translation>
+    </message>
+    <message>
+        <source>Siteaccesses</source>
+        <translation>Njĩra cia saiti</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Hali</translation>
+    </message>
+    <message>
+        <source>Switching off decrypts the stored orders of %siteaccess. Tick the confirmation to do it.</source>
+        <translation>Kũhorohia nĩ kũhingũraga oda iria ciigĩtwo cia %siteaccess. Tiira gĩthibitithio nĩguo gwĩkwo.</translation>
+    </message>
+    <message>
+        <source>Switching on encrypts the existing orders too, in the background when the job queue runs. Payment gateways and order mails get the order before it is stored.</source>
+        <translation>Kwakia nĩ gũthĩnjĩragĩra oda iria irĩ ho o nacio, na thutha rĩrĩa mũtararo wa wĩra ũrarutwo. Njĩra cia kũrĩha na marũa ma oda nĩ ciamũkagĩra oda mbere ya kũigwo.</translation>
+    </message>
+    <message>
+        <source>Tables are missing</source>
+        <translation>Metha ndĩrĩ ho</translation>
+    </message>
+    <message>
+        <source>That is a private key. Paste only the public key; keep the private key to yourself.</source>
+        <translation>Kĩu nĩ kĩhingũro kĩa hitho. Bandĩka kĩhingũro kĩa andũ othe tu; iga kĩhingũro kĩa hitho kĩrĩ gĩaku wiki.</translation>
+    </message>
+    <message>
+        <source>The encryption system needs its tables and the secret store. ./console exp:upgrade --apply creates them, or:</source>
+        <translation>Mũtaratara wa gũthĩnjĩra nĩ ũbataraga metha ciaguo na kĩigĩro kĩa hitho. ./console exp:upgrade --apply nĩ ĩcithondekaga, kana:</translation>
+    </message>
+    <message>
+        <source>The existing orders are rewritten in the background (Setup &gt; Job queue).</source>
+        <translation>Oda iria irĩ ho ciandĩkagwo rĩngĩ na thutha (Mwambĩrĩria &gt; Mũtararo wa wĩra).</translation>
+    </message>
+    <message>
+        <source>The key %id is retired: it still decrypts what it encrypted, nothing new is encrypted with it.</source>
+        <translation>Kĩhingũro %id nĩ gĩtigĩtwo kũhũthĩrwo: no gĩkĩhingũraga kĩrĩa gĩathĩnjĩrire, no gũtirĩ kĩndũ kĩerũ gĩgũthĩnjĩrwo nakĩo.</translation>
+    </message>
+    <message>
+        <source>The key %id was added.</source>
+        <translation>Kĩhingũro %id nĩ kĩongereirwo.</translation>
+    </message>
+    <message>
+        <source>The key %id was made. Its secret part is in the secret store: back up the secret store key with the database.</source>
+        <translation>Kĩhingũro %id nĩ gĩthondeketwo. Gĩcunjĩ gĩakĩo kĩa hitho kĩrĩ kĩigĩro-inĩ kĩa hitho: iga mũhiano wa kĩhingũro gĩa kĩigĩro kĩa hitho hamwe na database.</translation>
+    </message>
+    <message>
+        <source>The key %id was revoked: nothing is encrypted to it any more.</source>
+        <translation>Kĩhingũro %id nĩ kĩcoorio: gũtirĩ kĩndũ gĩgũthĩnjĩrwo nĩ ũndũ wakĩo rĩngĩ.</translation>
+    </message>
+    <message>
+        <source>The key %key was made automatically. Every encrypted value depends on the secret store key (EXP_SECRET_KEY or var/secrets/exp_secret.key): keep a copy of it with every database backup, in a safe place of its own.</source>
+        <translation>Kĩhingũro %key nĩ gĩthondekirwo kĩiyũrĩrie. Mũigana o wothe ũthĩnjĩrĩtwo wĩtĩkĩtie kĩhingũro gĩa kĩigĩro kĩa hitho (EXP_SECRET_KEY kana var/secrets/exp_secret.key): iga mũhiano wakĩo hamwe na mũhiano o wothe wa database, handũ hagĩkũ harĩ hega hatarĩ ha kĩndũ kĩngĩ.</translation>
+    </message>
+    <message>
+        <source>The key could not be kept.</source>
+        <translation>Kĩhingũro gĩtiahotire kũigwo.</translation>
+    </message>
+    <message>
+        <source>The key could not be made: %reason</source>
+        <translation>Kĩhingũro gĩtiahotire gũthondekwo: %reason</translation>
+    </message>
+    <message>
+        <source>The key is backed up</source>
+        <translation>Mũhiano wa kĩhingũro nĩ mũigĩtwo</translation>
+    </message>
+    <message>
+        <source>The personal data of the orders of a shop siteaccess stored encrypted under its own key. Off by default; one switch per siteaccess.</source>
+        <translation>Ũhoro wa andũ wa oda cia njĩra ya saiti ya nduka ũigĩtwo ũthĩnjĩrĩtwo na kĩhingũro gĩayo kĩene. Nĩ kĩhorohie kĩambĩrĩria; swichi ĩmwe o njĩra ya saiti.</translation>
+    </message>
+    <message>
+        <source>The settings could not be written: %reason</source>
+        <translation>Mĩtaratara ndĩahotire kwandĩkwo: %reason</translation>
+    </message>
+    <message>
+        <source>The shop encryption of %siteaccess was saved.</source>
+        <translation>Gũthĩnjĩra kwa nduka kwa %siteaccess nĩ kũigĩtwo.</translation>
+    </message>
+    <message>
+        <source>The siteaccess’s own key (made on first use)</source>
+        <translation>Kĩhingũro kĩa njĩra ya saiti kĩene (gĩthondekagwo rĩrĩa kĩrahũthĩrwo mbere)</translation>
+    </message>
+    <message>
+        <source>The table exp_encryption_audit is missing: ./console exp:upgrade --apply.</source>
+        <translation>Metha exp_encryption_audit ndĩrĩ ho: ./console exp:upgrade --apply.</translation>
+    </message>
+    <message>
+        <source>The tables were created.</source>
+        <translation>Metha nĩ ciathondekirwo.</translation>
+    </message>
+    <message>
+        <source>Tick the box beside the key to retire it.</source>
+        <translation>Tiira kabogithi karĩa karĩ hakuhĩ na kĩhingũro nĩguo gĩtigwo kũhũthĩrwo.</translation>
+    </message>
+    <message>
+        <source>Time</source>
+        <translation>Ihinda</translation>
+    </message>
+    <message>
+        <source>Turned on with the Encrypt checkbox of the class edit. ./console exp:encryption:reencrypt --class-attribute=&lt;id&gt; --apply encrypts the values stored before.</source>
+        <translation>Kĩakagio na kabogithi ka Thĩnjĩra rĩrĩa kĩrathi gĩgũcenjio. ./console exp:encryption:reencrypt --class-attribute=&lt;id&gt; --apply nĩ ĩthĩnjĩragĩra mĩigana ĩrĩa yaigirwo mbere.</translation>
+    </message>
+    <message>
+        <source>User</source>
+        <translation>Mũhũthiri</translation>
+    </message>
+    <message>
+        <source>Uses</source>
+        <translation>Ĩhũthagĩra</translation>
+    </message>
+    <message>
+        <source>Values</source>
+        <translation>Mĩigana</translation>
+    </message>
+    <message>
+        <source>When</source>
+        <translation>Rĩ</translation>
+    </message>
+    <message>
+        <source>Yes, retire %id</source>
+        <translation>Ĩĩ, tiga kũhũthĩra %id</translation>
+    </message>
+    <message>
+        <source>You have no key yet.</source>
+        <translation>Ndũrĩ na kĩhingũro nginya rĩu.</translation>
+    </message>
+    <message>
+        <source>Your password (verify it’s you)</source>
+        <translation>Kiugo gĩaku kĩa hitho (onania atĩ nĩ wee)</translation>
+    </message>
+    <message>
+        <source>Your public keys: mail and values for you are encrypted to them, and only you can read them with your private key.</source>
+        <translation>Ihingũro ciaku cia andũ othe: marũa na mĩigana ya gũkũ wee ĩthĩnjĩragĩrwo nacio, na nĩ wee wiki ũngĩmathoma na kĩhingũro gĩaku kĩa hitho.</translation>
+    </message>
+    <message>
+        <source>active</source>
+        <translation>nĩ kĩrutaga wĩra</translation>
+    </message>
+    <message>
+        <source>and the table exp_encryption_audit</source>
+        <translation>na metha exp_encryption_audit</translation>
+    </message>
+    <message>
+        <source>as rendered</source>
+        <translation>ta ũrĩa ĩkonanagio</translation>
+    </message>
+    <message>
+        <source>available</source>
+        <translation>kĩrĩ ho</translation>
+    </message>
+    <message>
+        <source>cached like any page</source>
+        <translation>kĩigagwo cache ta ithandũkũ o rĩothe</translation>
+    </message>
+    <message>
+        <source>encrypted or notice</source>
+        <translation>ĩthĩnjĩrĩtwo kana ũhoro wa kũmenyithia</translation>
+    </message>
+    <message>
+        <source>exact match only</source>
+        <translation>kũringana biũ tu</translation>
+    </message>
+    <message>
+        <source>fail</source>
+        <translation>nĩ kwaremwo</translation>
+    </message>
+    <message>
+        <source>kept</source>
+        <translation>nĩ kĩigĩtwo</translation>
+    </message>
+    <message>
+        <source>kept by no cache</source>
+        <translation>gũtirĩ cache ĩkĩigaga</translation>
+    </message>
+    <message>
+        <source>kept by the browser only</source>
+        <translation>kĩigagwo nĩ browser tu</translation>
+    </message>
+    <message>
+        <source>key file</source>
+        <translation>faili ya kĩhingũro</translation>
+    </message>
+    <message>
+        <source>made on the first encryption</source>
+        <translation>gĩthondekagwo rĩrĩa gũthĩnjĩra kwa mbere gwekwo</translation>
+    </message>
+    <message>
+        <source>missing</source>
+        <translation>gĩtirĩ ho</translation>
+    </message>
+    <message>
+        <source>not available</source>
+        <translation>gĩtirĩ ho gũkinyĩrwo</translation>
+    </message>
+    <message>
+        <source>not indexed</source>
+        <translation>gũtiandĩkĩtwo indekithi-inĩ</translation>
+    </message>
+    <message>
+        <source>off</source>
+        <translation>nĩ kĩhorohie</translation>
+    </message>
+    <message>
+        <source>off: nothing new is encrypted</source>
+        <translation>nĩ kĩhorohie: gũtirĩ kĩndũ kĩerũ gĩgũthĩnjĩrwo</translation>
+    </message>
+    <message>
+        <source>on</source>
+        <translation>nĩ kĩakĩtio</translation>
+    </message>
+    <message>
+        <source>pass</source>
+        <translation>nĩ kwahotekire</translation>
+    </message>
+    <message>
+        <source>plain text</source>
+        <translation>ũhoro ũtathĩnjĩrĩtwo</translation>
+    </message>
+    <message>
+        <source>ready</source>
+        <translation>nĩ kĩhaarĩrie</translation>
+    </message>
+    <message>
+        <source>retired</source>
+        <translation>gĩtigĩtwo kũhũthĩrwo</translation>
+    </message>
+    <message>
+        <source>revoked</source>
+        <translation>nĩ kĩcoorio</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/encryption</name>
+    <message>
+        <source>This value is encrypted. Sign in to read it: %url</source>
+        <translation>Mũigana ũyũ nĩ mũthĩnjĩre. Ingĩra nĩguo ũũthome: %url</translation>
+    </message>
+    <message>
+        <source>Your order %number was received. Its details are kept encrypted; read them after signing in: %url</source>
+        <translation>Oda yaku %number nĩ yamũkĩrĩtwo. Ũhoro wayo ũigĩtwo ũthĩnjĩrĩtwo; ũthome thutha wa gũtoonya: %url</translation>
     </message>
 </context>
 </TS>

@@ -145,3 +145,34 @@ that the eZ Publish based Non-Free 'Professional Licenses' are no longer availab
 Exponential Copyright © 1998-2026 Exponential Foundation and 7x. Originally developed by eZ Systems AS as eZ Publish:
 Copyright (C) 1999 - 2014 eZ Systems AS. See [COPYRIGHT.md](COPYRIGHT.md) and
 [Copyright and copyleft](doc/eng-us/help/copyright-and-copyleft.md).
+
+## Fork Exponential: your own copy, kept in sync
+
+Want Exponential under your own GitHub or GitLab organization, to build on it, review every change before it reaches you,
+or keep a long-term copy for your clients? Use **[fork-exponential](https://github.com/se7enxweb/fork-exponential)**.
+
+Exponential is spread over many repositories: the kernel, its libraries, extensions, themes, clients, apps and
+documentation. fork-exponential knows the official list (more than 200 public repositories, grouped and marked
+when a working install needs them), so one command forks exactly the part you need and another keeps it current:
+
+```bash
+composer global require se7enxweb/fork-exponential   # or download the PHAR from its releases
+
+fork-exponential fork   --required --target=my-org --dry-run   # see the plan first
+fork-exponential fork   --required --target=my-org             # fork what a working install needs
+fork-exponential status --required --target=my-org             # how far each fork is ahead or behind
+fork-exponential sync   --required --target=my-org             # bring every fork up to date
+```
+
+It works across hosts in any direction: GitHub to GitHub, GitHub to GitLab, GitLab to GitLab and GitLab back to
+GitHub, including a self-hosted GitLab, with Gitea and Forgejo as targets too. Re-syncing an existing pair never
+overwrites history that has diverged unless you ask for it with `--force-with-lease`, and `--two-way` sends your own
+commits back the other way.
+
+That makes even very large upstream changes easy to follow from a distance: `status` shows at a glance which of
+your forks are behind and by how much, and `sync` brings all of them forward in one run instead of one repository
+at a time. Every command has a `--dry-run` and a `--json` mode for scripts and scheduled jobs, waits out API rate
+limits on its own, and never forks anything you did not select.
+
+**[Get fork-exponential](https://github.com/se7enxweb/fork-exponential)** and keep your Exponential in step with
+the project.

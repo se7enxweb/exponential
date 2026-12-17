@@ -74,6 +74,7 @@ with HTTP 404, switch it on first: [Operations, "Switching the API on"](operatio
 | 2z | [Layouts](layouts.md) | pages of Exponential Layouts: the published layout with zones and blocks, shared layouts, cache tags, the opt-in layout editor (drafts, blocks, publish, previews), the SDK package |
 | 2a | [Datatypes in GraphQL](datatypes.md) | the GraphQL shape of every datatype when read, and the string format of every datatype when written |
 | 3 | [Authentication](authentication.md) | anonymous access, personal API keys, public read keys, keys limited to siteaccesses, OAuth tokens, sessions; rotation; the roles and policies needed |
+| 3a | [OAuth for apps](oauth-for-apps.md) | public clients for mobile, desktop and browser apps: PKCE with S256, several redirect URIs (loopback with any port, private-use schemes), discovery at `/.well-known/oauth-authorization-server`, refresh token rotation with reuse detection, CORS for browser apps |
 | 4 | [Cache tags and invalidation](caching.md) | the response cache, ETags, HTTP caching, CDN purging and the SDK's cache |
 | 5 | [Events, webhooks and subscriptions](events-and-webhooks.md) | the event journal, every event's payload, webhook signing and verification (Node, PHP), retries, ordering, idempotency, replay, the job queue |
 | 6 | [CORS, rate limits and the request shield](cors-rate-limits-and-shield.md) | calling the API from browsers and programs without being refused |

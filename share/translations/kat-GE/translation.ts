@@ -676,6 +676,34 @@
         <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
         <translation>როცა კარგი-ს დააჭერთ, ეს ველები კლასს ტოვებს. შიგთავსის API-სა და GraphQL-ის კლიენტები მათ შეინარჩუნებენ მოძველებულ ველებად, რომლებიც შემდეგ გამოშვებამდე null-ს აბრუნებს, შემდეგ კი ქრება:</translation>
     </message>
+    <message>
+        <source>Encrypt</source>
+        <translation>დაშიფვრა</translation>
+    </message>
+    <message>
+        <source>Exact match only</source>
+        <translation>მხოლოდ ზუსტი დამთხვევა</translation>
+    </message>
+    <message>
+        <source>Not indexed</source>
+        <translation>არ ინდექსირდება</translation>
+    </message>
+    <message>
+        <source>Plain text (the index is not encrypted)</source>
+        <translation>ჩვეულებრივი ტექსტი (ინდექსი არ არის დაშიფრული)</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>ძიება</translation>
+    </message>
+    <message>
+        <source>Store the values of this attribute encrypted. Only users with the policy encryption/decrypt see them; search, sorting and object names do not use them.</source>
+        <translation>ამ ატრიბუტის მნიშვნელობების დაშიფრულად შენახვა. მათ ხედავენ მხოლოდ encryption/decrypt პოლიტიკის მქონე მომხმარებლები; ძიება, დალაგება და ობიექტების სახელები მათ არ იყენებენ.</translation>
+    </message>
+    <message>
+        <source>What the search index gets of an encrypted value.</source>
+        <translation>რას იღებს საძიებო ინდექსი დაშიფრული მნიშვნელობიდან.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>
@@ -15536,6 +15564,14 @@ Note: The packages will not be uninstalled.</source>
     <message>
         <source>What the installation reports to install.exponential.earth, the last report, and the switch.</source>
         <translation>რას აცნობებს ინსტალაცია install.exponential.earth-ს, ბოლო ანგარიში და გადამრთველი.</translation>
+    </message>
+    <message>
+        <source>Encrypted attributes and form submissions, the keys, the drivers, the self-test and the audit.</source>
+        <translation>დაშიფრული ატრიბუტები და გაგზავნილი ფორმები, გასაღებები, დრაივერები, თვითშემოწმება და აუდიტი.</translation>
+    </message>
+    <message>
+        <source>Encryption</source>
+        <translation>დაშიფვრა</translation>
     </message>
 </context>
 <context>
@@ -55186,6 +55222,14 @@ your account.</source>
         <source>The application %application_name% has requested access to this website on your behalf.</source>
         <translation>აპლიკაციამ %application_name% თქვენი სახელით მოითხოვა წვდომა ამ ვებსაიტზე.</translation>
     </message>
+    <message>
+        <source>After you authorize it, you are sent back to %target.</source>
+        <translation>ავტორიზაციის შემდეგ დაბრუნდებით %target-ზე.</translation>
+    </message>
+    <message>
+        <source>an app on this device</source>
+        <translation>აპი ამ მოწყობილობაზე</translation>
+    </message>
 </context>
 <context>
     <name>extension/oauth/authorize</name>
@@ -62152,6 +62196,42 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>The endpoint URI must be an absolute address, such as https://app.example.com/callback.</source>
         <translation>საბოლოო წერტილის URI აბსოლუტური მისამართი უნდა იყოს, მაგალითად https://app.example.com/callback.</translation>
+    </message>
+    <message>
+        <source>Client type</source>
+        <translation>კლიენტის ტიპი</translation>
+    </message>
+    <message>
+        <source>Confidential: a server application that keeps a client secret</source>
+        <translation>კონფიდენციალური: სერვერული აპლიკაცია, რომელიც ინახავს კლიენტის საიდუმლო გასაღებს</translation>
+    </message>
+    <message>
+        <source>Public: a mobile, desktop or browser application without a secret</source>
+        <translation>საჯარო: მობილური, დესკტოპის ან ბრაუზერის აპლიკაცია საიდუმლო გასაღების გარეშე</translation>
+    </message>
+    <message>
+        <source>A public client has no secret and must sign users in with PKCE (S256). Choose it for apps installed on devices and for single-page web applications. The type cannot be changed later.</source>
+        <translation>საჯარო კლიენტს არ აქვს საიდუმლო გასაღები და მომხმარებლების შესვლა PKCE-ით (S256) უნდა მოახდინოს. აირჩიეთ ის მოწყობილობებზე დაინსტალირებული აპებისა და ერთგვერდიანი ვებაპლიკაციებისთვის. ტიპის შეცვლა მოგვიანებით შეუძლებელია.</translation>
+    </message>
+    <message>
+        <source>Leave empty for a random identifier. A public application that is the same everywhere, such as the Exponential App, uses a fixed one (exponential-app): 3 to 64 letters, digits, dots, hyphens or underscores.</source>
+        <translation>დატოვეთ ცარიელი შემთხვევითი იდენტიფიკატორისთვის. საჯარო აპლიკაცია, რომელიც ყველგან ერთნაირია, მაგალითად Exponential App, ფიქსირებულს იყენებს (exponential-app): 3-დან 64-მდე ასო, ციფრი, წერტილი, დეფისი ან ქვედა ტირე.</translation>
+    </message>
+    <message>
+        <source>Redirect URIs</source>
+        <translation>გადამისამართების URI-ები</translation>
+    </message>
+    <message>
+        <source>One address per line. Authorization codes and tokens are only ever sent to one of these addresses, compared exactly; an http address on 127.0.0.1 or [::1] matches with any port (desktop applications). A public client may use https, a loopback address or a scheme in reverse domain order, such as com.example.app:/oauth/callback.</source>
+        <translation>თითო მისამართი თითო ხაზზე. ავტორიზაციის კოდები და ტოკენები იგზავნება მხოლოდ ამ მისამართებიდან ერთ-ერთზე, ზუსტი შედარებით; http მისამართი 127.0.0.1-ზე ან [::1]-ზე ემთხვევა ნებისმიერ პორტს (დესკტოპის აპლიკაციები). საჯარო კლიენტს შეუძლია გამოიყენოს https, loopback მისამართი ან სქემა დომენის შებრუნებული რიგით, მაგალითად com.example.app:/oauth/callback.</translation>
+    </message>
+    <message>
+        <source>None: a public client (PKCE with S256)</source>
+        <translation>არცერთი: საჯარო კლიენტი (PKCE S256-ით)</translation>
+    </message>
+    <message>
+        <source>Name the application, choose its type and give the addresses it receives users back at after they authorized it. Its client identifier and, for a confidential client, its secret are made when you store it, and shown on its page.</source>
+        <translation>დაარქვით აპლიკაციას სახელი, აირჩიეთ მისი ტიპი და მიუთითეთ მისამართები, რომლებზეც ის აბრუნებს მომხმარებლებს ავტორიზაციის შემდეგ. მისი კლიენტის იდენტიფიკატორი და, კონფიდენციალური კლიენტისთვის, მისი საიდუმლო გასაღები იქმნება შენახვისას და ჩანს მის გვერდზე.</translation>
     </message>
 </context>
 <context>
@@ -87949,6 +88029,580 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>The setting could not be written to %file.</source>
         <translation>პარამეტრის ჩაწერა ფაილში %file ვერ მოხერხდა.</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/encryption</name>
+    <message>
+        <source>%count checks failed</source>
+        <translation>წარუმატებელი შემოწმებები: %count</translation>
+    </message>
+    <message>
+        <source>%count orders wait: ./console exp:encryption:shop:reencrypt --shop=%siteaccess --apply</source>
+        <translation>მოლოდინში მყოფი შეკვეთები: %count: ./console exp:encryption:shop:reencrypt --shop=%siteaccess --apply</translation>
+    </message>
+    <message>
+        <source>%count orders were rewritten.</source>
+        <translation>ხელახლა ჩაწერილი შეკვეთები: %count.</translation>
+    </message>
+    <message>
+        <source>%count records</source>
+        <translation>ჩანაწერები: %count</translation>
+    </message>
+    <message>
+        <source>%days days</source>
+        <translation>%days დღე</translation>
+    </message>
+    <message>
+        <source>A notice with a link</source>
+        <translation>შეტყობინება ბმულით</translation>
+    </message>
+    <message>
+        <source>Account data: name, e-mail, addresses, phone, company, VAT id</source>
+        <translation>ანგარიშის მონაცემები: სახელი, ელფოსტა, მისამართები, ტელეფონი, კომპანია, დღგ-ის ნომერი</translation>
+    </message>
+    <message>
+        <source>Add a public key</source>
+        <translation>საჯარო გასაღების დამატება</translation>
+    </message>
+    <message>
+        <source>Add the key</source>
+        <translation>გასაღების დამატება</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>ყველა</translation>
+    </message>
+    <message>
+        <source>An OpenPGP public key block, an SSH public key line (ssh-ed25519 or ssh-rsa) or an X.509 certificate (PEM). Never a private key.</source>
+        <translation>OpenPGP საჯარო გასაღების ბლოკი, SSH საჯარო გასაღების სტრიქონი (ssh-ed25519 ან ssh-rsa) ან X.509 სერტიფიკატი (PEM). არასოდეს პირადი გასაღები.</translation>
+    </message>
+    <message>
+        <source>As rendered</source>
+        <translation>როგორც გამოჩნდება</translation>
+    </message>
+    <message>
+        <source>Attribute</source>
+        <translation>ატრიბუტი</translation>
+    </message>
+    <message>
+        <source>Audit</source>
+        <translation>აუდიტი</translation>
+    </message>
+    <message>
+        <source>Back up the secret store key</source>
+        <translation>საიდუმლოებების საცავის გასაღების სარეზერვო ასლის შექმნა</translation>
+    </message>
+    <message>
+        <source>Check</source>
+        <translation>შემოწმება</translation>
+    </message>
+    <message>
+        <source>Choose a driver and a kind of key.</source>
+        <translation>აირჩიეთ დრაივერი და გასაღების სახეობა.</translation>
+    </message>
+    <message>
+        <source>Choose the kind of key and paste its public part.</source>
+        <translation>აირჩიეთ გასაღების სახეობა და ჩასვით მისი საჯარო ნაწილი.</translation>
+    </message>
+    <message>
+        <source>Class</source>
+        <translation>კლასი</translation>
+    </message>
+    <message>
+        <source>Class attributes, form submissions and values of extensions stored encrypted, readable only with the policy encryption/decrypt. The keys live in the secret store.</source>
+        <translation>კლასის ატრიბუტები, გაგზავნილი ფორმები და გაფართოებების მნიშვნელობები ინახება დაშიფრულად და იკითხება მხოლოდ encryption/decrypt პოლიტიკით. გასაღებები საიდუმლოებების საცავშია.</translation>
+    </message>
+    <message>
+        <source>Context</source>
+        <translation>კონტექსტი</translation>
+    </message>
+    <message>
+        <source>Create the tables</source>
+        <translation>ცხრილების შექმნა</translation>
+    </message>
+    <message>
+        <source>Default driver</source>
+        <translation>ნაგულისხმევი დრაივერი</translation>
+    </message>
+    <message>
+        <source>Detail</source>
+        <translation>დეტალები</translation>
+    </message>
+    <message>
+        <source>Does</source>
+        <translation>შეუძლია</translation>
+    </message>
+    <message>
+        <source>Driver</source>
+        <translation>დრაივერი</translation>
+    </message>
+    <message>
+        <source>Drivers</source>
+        <translation>დრაივერები</translation>
+    </message>
+    <message>
+        <source>E-mail search</source>
+        <translation>ელფოსტით ძიება</translation>
+    </message>
+    <message>
+        <source>Encrypt the orders of this siteaccess</source>
+        <translation>ამ საიტზე წვდომის შეკვეთების დაშიფვრა</translation>
+    </message>
+    <message>
+        <source>Encrypted class attributes</source>
+        <translation>დაშიფრული კლასის ატრიბუტები</translation>
+    </message>
+    <message>
+        <source>Encryption</source>
+        <translation>დაშიფვრა</translation>
+    </message>
+    <message>
+        <source>Encryption audit</source>
+        <translation>დაშიფვრის აუდიტი</translation>
+    </message>
+    <message>
+        <source>Enter your password to change the shop encryption.</source>
+        <translation>მაღაზიის დაშიფვრის შესაცვლელად შეიყვანეთ თქვენი პაროლი.</translation>
+    </message>
+    <message>
+        <source>Every check passed</source>
+        <translation>ყველა შემოწმება გავიდა</translation>
+    </message>
+    <message>
+        <source>Exact match only (customer list and lookups keep working)</source>
+        <translation>მხოლოდ ზუსტი დამთხვევა (მომხმარებელთა სია და ძიება კვლავ მუშაობს)</translation>
+    </message>
+    <message>
+        <source>Extra data of the account handler</source>
+        <translation>ანგარიშის დამმუშავებლის დამატებითი მონაცემები</translation>
+    </message>
+    <message>
+        <source>Fields</source>
+        <translation>ველები</translation>
+    </message>
+    <message>
+        <source>Fingerprint</source>
+        <translation>ანაბეჭდი</translation>
+    </message>
+    <message>
+        <source>Id</source>
+        <translation>ID</translation>
+    </message>
+    <message>
+        <source>If I switch it off: yes, decrypt the stored orders of this siteaccess</source>
+        <translation>თუ გამოვრთავ: დიახ, გაშიფრე ამ საიტზე წვდომის შენახული შეკვეთები</translation>
+    </message>
+    <message>
+        <source>Key</source>
+        <translation>გასაღები</translation>
+    </message>
+    <message>
+        <source>Key pair</source>
+        <translation>გასაღებების წყვილი</translation>
+    </message>
+    <message>
+        <source>Keys</source>
+        <translation>გასაღებები</translation>
+    </message>
+    <message>
+        <source>Keys made, settings changed, values re-encrypted, and a summary of the decryptions of each request. Never a value, a key or an envelope. The same lines are in %file.</source>
+        <translation>შექმნილი გასაღებები, შეცვლილი პარამეტრები, ხელახლა დაშიფრული მნიშვნელობები და თითოეული მოთხოვნის გაშიფვრების შეჯამება. არასოდეს მნიშვნელობა, გასაღები ან კონვერტი. იგივე სტრიქონები არის %file-ში.</translation>
+    </message>
+    <message>
+        <source>Kind</source>
+        <translation>სახეობა</translation>
+    </message>
+    <message>
+        <source>Label</source>
+        <translation>ჭდე</translation>
+    </message>
+    <message>
+        <source>Made</source>
+        <translation>შეიქმნა</translation>
+    </message>
+    <message>
+        <source>Make a key</source>
+        <translation>გასაღების შექმნა</translation>
+    </message>
+    <message>
+        <source>Make the key</source>
+        <translation>გასაღების შექმნა</translation>
+    </message>
+    <message>
+        <source>My encryption keys</source>
+        <translation>ჩემი დაშიფვრის გასაღებები</translation>
+    </message>
+    <message>
+        <source>No class attribute is encrypted yet.</source>
+        <translation>ჯერ არცერთი კლასის ატრიბუტი არ არის დაშიფრული.</translation>
+    </message>
+    <message>
+        <source>No key yet. The site key is made on the first encryption.</source>
+        <translation>გასაღები ჯერ არ არის. საიტის გასაღები იქმნება პირველი დაშიფვრისას.</translation>
+    </message>
+    <message>
+        <source>No record yet.</source>
+        <translation>ჩანაწერი ჯერ არ არის.</translation>
+    </message>
+    <message>
+        <source>Not a public key of that kind.</source>
+        <translation>ეს არ არის ამ სახეობის საჯარო გასაღები.</translation>
+    </message>
+    <message>
+        <source>Not kept</source>
+        <translation>არ ინახება</translation>
+    </message>
+    <message>
+        <source>Noted: the secret store key is backed up.</source>
+        <translation>აღინიშნა: საიდუმლოებების საცავის გასაღების სარეზერვო ასლი შექმნილია.</translation>
+    </message>
+    <message>
+        <source>Operation</source>
+        <translation>ოპერაცია</translation>
+    </message>
+    <message>
+        <source>Option texts of basket and order items (e.g. an engraving)</source>
+        <translation>კალათისა და შეკვეთის ელემენტების ოფციების ტექსტები (მაგ. გრავირება)</translation>
+    </message>
+    <message>
+        <source>Order mails</source>
+        <translation>შეკვეთის წერილები</translation>
+    </message>
+    <message>
+        <source>Order mails to receivers without a key</source>
+        <translation>შეკვეთის წერილები გასაღების არმქონე მიმღებებისთვის</translation>
+    </message>
+    <message>
+        <source>Owner</source>
+        <translation>მფლობელი</translation>
+    </message>
+    <message>
+        <source>PHP</source>
+        <translation>PHP</translation>
+    </message>
+    <message>
+        <source>Pages with decrypted values</source>
+        <translation>გვერდები გაშიფრული მნიშვნელობებით</translation>
+    </message>
+    <message>
+        <source>Public key</source>
+        <translation>საჯარო გასაღები</translation>
+    </message>
+    <message>
+        <source>Remove personal data after (days, 0: keep)</source>
+        <translation>პერსონალური მონაცემების წაშლა (დღის შემდეგ, 0: შენახვა)</translation>
+    </message>
+    <message>
+        <source>Result</source>
+        <translation>შედეგი</translation>
+    </message>
+    <message>
+        <source>Retention</source>
+        <translation>შენახვის ვადა</translation>
+    </message>
+    <message>
+        <source>Retire</source>
+        <translation>გამოყენებიდან ამოღება</translation>
+    </message>
+    <message>
+        <source>Revoke</source>
+        <translation>გაუქმება</translation>
+    </message>
+    <message>
+        <source>Run the self-test</source>
+        <translation>თვითშემოწმების გაშვება</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>შენახვა</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>ძიება</translation>
+    </message>
+    <message>
+        <source>Secret</source>
+        <translation>საიდუმლო</translation>
+    </message>
+    <message>
+        <source>Secret parts are in the secret store and never shown. A retired key still decrypts what it encrypted.</source>
+        <translation>საიდუმლო ნაწილები საიდუმლოებების საცავშია და არასოდეს ჩანს. გამოყენებიდან ამოღებული გასაღები კვლავ გაშიფრავს იმას, რაც დაშიფრა.</translation>
+    </message>
+    <message>
+        <source>Secret store</source>
+        <translation>საიდუმლოებების საცავი</translation>
+    </message>
+    <message>
+        <source>Secret: encrypts and decrypts (the site key). Key pair: anyone with the public part encrypts, only this site decrypts. Signing: signatures.</source>
+        <translation>საიდუმლო: შიფრავს და გაშიფრავს (საიტის გასაღები). გასაღებების წყვილი: საჯარო ნაწილის მქონე ნებისმიერი შიფრავს, მხოლოდ ეს საიტი გაშიფრავს. ხელმოწერა: ხელმოწერები.</translation>
+    </message>
+    <message>
+        <source>Self-test</source>
+        <translation>თვითშემოწმება</translation>
+    </message>
+    <message>
+        <source>Setup</source>
+        <translation>კონფიგურაცია</translation>
+    </message>
+    <message>
+        <source>Shop encryption</source>
+        <translation>მაღაზიის დაშიფვრა</translation>
+    </message>
+    <message>
+        <source>Shop encryption of %siteaccess</source>
+        <translation>%siteaccess-ის მაღაზიის დაშიფვრა</translation>
+    </message>
+    <message>
+        <source>Signing</source>
+        <translation>ხელმოწერა</translation>
+    </message>
+    <message>
+        <source>Site key</source>
+        <translation>საიტის გასაღები</translation>
+    </message>
+    <message>
+        <source>Siteaccess</source>
+        <translation>საიტზე წვდომა</translation>
+    </message>
+    <message>
+        <source>Siteaccesses</source>
+        <translation>საიტზე წვდომები</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>მდგომარეობა</translation>
+    </message>
+    <message>
+        <source>Switching off decrypts the stored orders of %siteaccess. Tick the confirmation to do it.</source>
+        <translation>გამორთვა გაშიფრავს %siteaccess-ის შენახულ შეკვეთებს. ამისთვის მონიშნეთ დადასტურება.</translation>
+    </message>
+    <message>
+        <source>Switching on encrypts the existing orders too, in the background when the job queue runs. Payment gateways and order mails get the order before it is stored.</source>
+        <translation>ჩართვა არსებულ შეკვეთებსაც შიფრავს, ფონურ რეჟიმში, როცა დავალებების რიგი მუშაობს. გადახდის შლუზები და შეკვეთის წერილები შეკვეთას იღებენ მის შენახვამდე.</translation>
+    </message>
+    <message>
+        <source>Tables are missing</source>
+        <translation>ცხრილები აკლია</translation>
+    </message>
+    <message>
+        <source>That is a private key. Paste only the public key; keep the private key to yourself.</source>
+        <translation>ეს პირადი გასაღებია. ჩასვით მხოლოდ საჯარო გასაღები; პირადი გასაღები თავად შეინახეთ.</translation>
+    </message>
+    <message>
+        <source>The encryption system needs its tables and the secret store. ./console exp:upgrade --apply creates them, or:</source>
+        <translation>დაშიფვრის სისტემას სჭირდება თავისი ცხრილები და საიდუმლოებების საცავი. ./console exp:upgrade --apply ქმნის მათ, ან:</translation>
+    </message>
+    <message>
+        <source>The existing orders are rewritten in the background (Setup &gt; Job queue).</source>
+        <translation>არსებული შეკვეთები ხელახლა იწერება ფონურ რეჟიმში (კონფიგურაცია &gt; დავალებების რიგი).</translation>
+    </message>
+    <message>
+        <source>The key %id is retired: it still decrypts what it encrypted, nothing new is encrypted with it.</source>
+        <translation>გასაღები %id ამოღებულია გამოყენებიდან: ის კვლავ გაშიფრავს იმას, რაც დაშიფრა, მაგრამ მით ახალი არაფერი იშიფრება.</translation>
+    </message>
+    <message>
+        <source>The key %id was added.</source>
+        <translation>გასაღები %id დაემატა.</translation>
+    </message>
+    <message>
+        <source>The key %id was made. Its secret part is in the secret store: back up the secret store key with the database.</source>
+        <translation>გასაღები %id შეიქმნა. მისი საიდუმლო ნაწილი საიდუმლოებების საცავშია: შექმენით საიდუმლოებების საცავის გასაღების სარეზერვო ასლი მონაცემთა ბაზასთან ერთად.</translation>
+    </message>
+    <message>
+        <source>The key %id was revoked: nothing is encrypted to it any more.</source>
+        <translation>გასაღები %id გაუქმდა: მისთვის აღარაფერი იშიფრება.</translation>
+    </message>
+    <message>
+        <source>The key %key was made automatically. Every encrypted value depends on the secret store key (EXP_SECRET_KEY or var/secrets/exp_secret.key): keep a copy of it with every database backup, in a safe place of its own.</source>
+        <translation>გასაღები %key ავტომატურად შეიქმნა. ყოველი დაშიფრული მნიშვნელობა დამოკიდებულია საიდუმლოებების საცავის გასაღებზე (EXP_SECRET_KEY ან var/secrets/exp_secret.key): შეინახეთ მისი ასლი მონაცემთა ბაზის ყოველ სარეზერვო ასლთან ერთად, ცალკე უსაფრთხო ადგილას.</translation>
+    </message>
+    <message>
+        <source>The key could not be kept.</source>
+        <translation>გასაღების შენახვა ვერ მოხერხდა.</translation>
+    </message>
+    <message>
+        <source>The key could not be made: %reason</source>
+        <translation>გასაღების შექმნა ვერ მოხერხდა: %reason</translation>
+    </message>
+    <message>
+        <source>The key is backed up</source>
+        <translation>გასაღების სარეზერვო ასლი შექმნილია</translation>
+    </message>
+    <message>
+        <source>The personal data of the orders of a shop siteaccess stored encrypted under its own key. Off by default; one switch per siteaccess.</source>
+        <translation>მაღაზიის საიტზე წვდომის შეკვეთების პერსონალური მონაცემები ინახება დაშიფრულად მისივე გასაღებით. ნაგულისხმევად გამორთულია; თითო გადამრთველი თითოეულ საიტზე წვდომაზე.</translation>
+    </message>
+    <message>
+        <source>The settings could not be written: %reason</source>
+        <translation>პარამეტრების ჩაწერა ვერ მოხერხდა: %reason</translation>
+    </message>
+    <message>
+        <source>The shop encryption of %siteaccess was saved.</source>
+        <translation>%siteaccess-ის მაღაზიის დაშიფვრა შენახულია.</translation>
+    </message>
+    <message>
+        <source>The siteaccess’s own key (made on first use)</source>
+        <translation>საიტზე წვდომის საკუთარი გასაღები (იქმნება პირველი გამოყენებისას)</translation>
+    </message>
+    <message>
+        <source>The table exp_encryption_audit is missing: ./console exp:upgrade --apply.</source>
+        <translation>ცხრილი exp_encryption_audit აკლია: ./console exp:upgrade --apply.</translation>
+    </message>
+    <message>
+        <source>The tables were created.</source>
+        <translation>ცხრილები შეიქმნა.</translation>
+    </message>
+    <message>
+        <source>Tick the box beside the key to retire it.</source>
+        <translation>გასაღების გამოყენებიდან ამოსაღებად მონიშნეთ მის გვერდით მდებარე ველი.</translation>
+    </message>
+    <message>
+        <source>Time</source>
+        <translation>დრო</translation>
+    </message>
+    <message>
+        <source>Turned on with the Encrypt checkbox of the class edit. ./console exp:encryption:reencrypt --class-attribute=&lt;id&gt; --apply encrypts the values stored before.</source>
+        <translation>ირთვება კლასის რედაქტირებაში დაშიფვრის მოსანიშნი ველით. ./console exp:encryption:reencrypt --class-attribute=&lt;id&gt; --apply შიფრავს ადრე შენახულ მნიშვნელობებს.</translation>
+    </message>
+    <message>
+        <source>User</source>
+        <translation>მომხმარებელი</translation>
+    </message>
+    <message>
+        <source>Uses</source>
+        <translation>იყენებს</translation>
+    </message>
+    <message>
+        <source>Values</source>
+        <translation>მნიშვნელობები</translation>
+    </message>
+    <message>
+        <source>When</source>
+        <translation>როდის</translation>
+    </message>
+    <message>
+        <source>Yes, retire %id</source>
+        <translation>დიახ, %id-ის გამოყენებიდან ამოღება</translation>
+    </message>
+    <message>
+        <source>You have no key yet.</source>
+        <translation>ჯერ გასაღები არ გაქვთ.</translation>
+    </message>
+    <message>
+        <source>Your password (verify it’s you)</source>
+        <translation>თქვენი პაროლი (დაადასტურეთ, რომ ეს თქვენ ხართ)</translation>
+    </message>
+    <message>
+        <source>Your public keys: mail and values for you are encrypted to them, and only you can read them with your private key.</source>
+        <translation>თქვენი საჯარო გასაღებები: თქვენთვის განკუთვნილი წერილები და მნიშვნელობები მათით იშიფრება და მხოლოდ თქვენ შეგიძლიათ მათი წაკითხვა თქვენი პირადი გასაღებით.</translation>
+    </message>
+    <message>
+        <source>active</source>
+        <translation>აქტიური</translation>
+    </message>
+    <message>
+        <source>and the table exp_encryption_audit</source>
+        <translation>და ცხრილი exp_encryption_audit</translation>
+    </message>
+    <message>
+        <source>as rendered</source>
+        <translation>როგორც გამოჩნდება</translation>
+    </message>
+    <message>
+        <source>available</source>
+        <translation>ხელმისაწვდომია</translation>
+    </message>
+    <message>
+        <source>cached like any page</source>
+        <translation>ქეშირდება ნებისმიერი გვერდის მსგავსად</translation>
+    </message>
+    <message>
+        <source>encrypted or notice</source>
+        <translation>დაშიფრული ან შეტყობინება</translation>
+    </message>
+    <message>
+        <source>exact match only</source>
+        <translation>მხოლოდ ზუსტი დამთხვევა</translation>
+    </message>
+    <message>
+        <source>fail</source>
+        <translation>ჩავარდა</translation>
+    </message>
+    <message>
+        <source>kept</source>
+        <translation>ინახება</translation>
+    </message>
+    <message>
+        <source>kept by no cache</source>
+        <translation>არცერთი ქეში არ ინახავს</translation>
+    </message>
+    <message>
+        <source>kept by the browser only</source>
+        <translation>ინახავს მხოლოდ ბრაუზერი</translation>
+    </message>
+    <message>
+        <source>key file</source>
+        <translation>გასაღების ფაილი</translation>
+    </message>
+    <message>
+        <source>made on the first encryption</source>
+        <translation>იქმნება პირველი დაშიფვრისას</translation>
+    </message>
+    <message>
+        <source>missing</source>
+        <translation>აკლია</translation>
+    </message>
+    <message>
+        <source>not available</source>
+        <translation>მიუწვდომელია</translation>
+    </message>
+    <message>
+        <source>not indexed</source>
+        <translation>არ ინდექსირდება</translation>
+    </message>
+    <message>
+        <source>off</source>
+        <translation>გამორთული</translation>
+    </message>
+    <message>
+        <source>off: nothing new is encrypted</source>
+        <translation>გამორთული: ახალი არაფერი იშიფრება</translation>
+    </message>
+    <message>
+        <source>on</source>
+        <translation>ჩართული</translation>
+    </message>
+    <message>
+        <source>pass</source>
+        <translation>გავიდა</translation>
+    </message>
+    <message>
+        <source>plain text</source>
+        <translation>ჩვეულებრივი ტექსტი</translation>
+    </message>
+    <message>
+        <source>ready</source>
+        <translation>მზადაა</translation>
+    </message>
+    <message>
+        <source>retired</source>
+        <translation>ამოღებულია გამოყენებიდან</translation>
+    </message>
+    <message>
+        <source>revoked</source>
+        <translation>გაუქმებულია</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/encryption</name>
+    <message>
+        <source>This value is encrypted. Sign in to read it: %url</source>
+        <translation>ეს მნიშვნელობა დაშიფრულია. მის წასაკითხად შედით სისტემაში: %url</translation>
+    </message>
+    <message>
+        <source>Your order %number was received. Its details are kept encrypted; read them after signing in: %url</source>
+        <translation>თქვენი შეკვეთა %number მიღებულია. მისი დეტალები ინახება დაშიფრულად; წაიკითხეთ ისინი სისტემაში შესვლის შემდეგ: %url</translation>
     </message>
 </context>
 </TS>

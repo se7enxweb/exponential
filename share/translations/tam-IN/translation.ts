@@ -674,6 +674,34 @@
         <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
         <translation>நீங்கள் சரி அழுத்தும்போது, இந்தப் புலங்கள் வகுப்பிலிருந்து நீங்கும். உள்ளடக்க API மற்றும் GraphQL இன் கிளையன்ட்கள் அடுத்த வெளியீடு வரை இவற்றை null தரும் நீக்கத்திற்குரிய புலங்களாக வைத்திருக்கும், பின்னர் அவை நீக்கப்படும்:</translation>
     </message>
+    <message>
+        <source>Encrypt</source>
+        <translation>குறியாக்கு</translation>
+    </message>
+    <message>
+        <source>Exact match only</source>
+        <translation>சரியான பொருத்தம் மட்டும்</translation>
+    </message>
+    <message>
+        <source>Not indexed</source>
+        <translation>அட்டவணைப்படுத்தப்படவில்லை</translation>
+    </message>
+    <message>
+        <source>Plain text (the index is not encrypted)</source>
+        <translation>வெற்று உரை (அட்டவணை குறியாக்கம் செய்யப்படவில்லை)</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>தேடல்</translation>
+    </message>
+    <message>
+        <source>Store the values of this attribute encrypted. Only users with the policy encryption/decrypt see them; search, sorting and object names do not use them.</source>
+        <translation>இந்தப் பண்பின் மதிப்புகளைக் குறியாக்கம் செய்து சேமி. encryption/decrypt கொள்கை உள்ள பயனர்கள் மட்டுமே அவற்றைப் பார்ப்பர்; தேடல், வரிசைப்படுத்தல், பொருள் பெயர்கள் அவற்றைப் பயன்படுத்தாது.</translation>
+    </message>
+    <message>
+        <source>What the search index gets of an encrypted value.</source>
+        <translation>குறியாக்கம் செய்த மதிப்பிலிருந்து தேடல் அட்டவணை பெறுவது.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>
@@ -15534,6 +15562,14 @@ Note: The packages will not be uninstalled.</source>
     <message>
         <source>What the installation reports to install.exponential.earth, the last report, and the switch.</source>
         <translation>நிறுவல் install.exponential.earth க்கு என்ன தெரிவிக்கிறது, கடைசி அறிக்கை மற்றும் சுவிட்ச்.</translation>
+    </message>
+    <message>
+        <source>Encrypted attributes and form submissions, the keys, the drivers, the self-test and the audit.</source>
+        <translation>குறியாக்கம் செய்த பண்புகள், படிவச் சமர்ப்பிப்புகள், விசைகள், இயக்கிகள், சுய சோதனை, தணிக்கை.</translation>
+    </message>
+    <message>
+        <source>Encryption</source>
+        <translation>குறியாக்கம்</translation>
     </message>
 </context>
 <context>
@@ -55165,6 +55201,14 @@ your account.</source>
         <source>The application %application_name% has requested access to this website on your behalf.</source>
         <translation>%application_name% பயன்பாடு உங்கள் சார்பாக இந்த இணையதளத்துக்கான அணுகலைக் கோரியுள்ளது.</translation>
     </message>
+    <message>
+        <source>After you authorize it, you are sent back to %target.</source>
+        <translation>இதை அங்கீகரித்த பிறகு, நீங்கள் %target க்குத் திருப்பி அனுப்பப்படுவீர்கள்.</translation>
+    </message>
+    <message>
+        <source>an app on this device</source>
+        <translation>இந்தச் சாதனத்தில் உள்ள ஒரு ஆப்ஸ்</translation>
+    </message>
 </context>
 <context>
     <name>extension/oauth/authorize</name>
@@ -62131,6 +62175,42 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>The endpoint URI must be an absolute address, such as https://app.example.com/callback.</source>
         <translation>எண்ட்பாயிண்ட் URI ஒரு முழுமையான முகவரியாக இருக்க வேண்டும், எடுத்துக்காட்டாக https://app.example.com/callback.</translation>
+    </message>
+    <message>
+        <source>Client type</source>
+        <translation>கிளையன்ட் வகை</translation>
+    </message>
+    <message>
+        <source>Confidential: a server application that keeps a client secret</source>
+        <translation>ரகசியமானது: கிளையன்ட் ரகசியத்தை வைத்திருக்கும் சேவையக பயன்பாடு</translation>
+    </message>
+    <message>
+        <source>Public: a mobile, desktop or browser application without a secret</source>
+        <translation>பொது: ரகசியம் இல்லாத மொபைல், டெஸ்க்டாப் அல்லது உலாவி பயன்பாடு</translation>
+    </message>
+    <message>
+        <source>A public client has no secret and must sign users in with PKCE (S256). Choose it for apps installed on devices and for single-page web applications. The type cannot be changed later.</source>
+        <translation>பொது கிளையன்டுக்கு ரகசியம் இல்லை, அது பயனர்களை PKCE (S256) மூலம் உள்நுழையச் செய்ய வேண்டும். சாதனங்களில் நிறுவப்பட்ட ஆப்ஸ்களுக்கும் ஒற்றைப் பக்க இணையப் பயன்பாடுகளுக்கும் இதைத் தேர்ந்தெடுக்கவும். வகையைப் பின்னர் மாற்ற முடியாது.</translation>
+    </message>
+    <message>
+        <source>Leave empty for a random identifier. A public application that is the same everywhere, such as the Exponential App, uses a fixed one (exponential-app): 3 to 64 letters, digits, dots, hyphens or underscores.</source>
+        <translation>சீரற்ற அடையாளங்காட்டிக்கு காலியாக விடவும். எல்லா இடத்திலும் ஒரே மாதிரியான பொது பயன்பாடு, எடுத்துக்காட்டாக Exponential App, நிலையான அடையாளங்காட்டியைப் பயன்படுத்துகிறது (exponential-app): 3 முதல் 64 எழுத்துகள், இலக்கங்கள், புள்ளிகள், இணைப்புக்கோடுகள் அல்லது அடிக்கோடுகள்.</translation>
+    </message>
+    <message>
+        <source>Redirect URIs</source>
+        <translation>திசைதிருப்பல் URIகள்</translation>
+    </message>
+    <message>
+        <source>One address per line. Authorization codes and tokens are only ever sent to one of these addresses, compared exactly; an http address on 127.0.0.1 or [::1] matches with any port (desktop applications). A public client may use https, a loopback address or a scheme in reverse domain order, such as com.example.app:/oauth/callback.</source>
+        <translation>ஒரு வரிக்கு ஒரு முகவரி. அங்கீகாரக் குறியீடுகளும் டோக்கன்களும் இந்த முகவரிகளில் ஒன்றுக்கு மட்டுமே அனுப்பப்படும், அவை துல்லியமாக ஒப்பிடப்படும்; 127.0.0.1 அல்லது [::1] இல் உள்ள http முகவரி எந்தப் போர்ட்டுடனும் பொருந்தும் (டெஸ்க்டாப் பயன்பாடுகள்). பொது கிளையன்ட் https, லூப்பேக் முகவரி அல்லது தலைகீழ் டொமைன் வரிசையிலான திட்டத்தைப் பயன்படுத்தலாம், எடுத்துக்காட்டாக com.example.app:/oauth/callback.</translation>
+    </message>
+    <message>
+        <source>None: a public client (PKCE with S256)</source>
+        <translation>எதுவுமில்லை: பொது கிளையன்ட் (S256 உடன் PKCE)</translation>
+    </message>
+    <message>
+        <source>Name the application, choose its type and give the addresses it receives users back at after they authorized it. Its client identifier and, for a confidential client, its secret are made when you store it, and shown on its page.</source>
+        <translation>பயன்பாட்டுக்குப் பெயரிடவும், அதன் வகையைத் தேர்ந்தெடுக்கவும், பயனர்கள் அங்கீகரித்த பிறகு அது அவர்களைத் திருப்பி அனுப்பும் முகவரிகளைக் கொடுக்கவும். அதன் கிளையன்ட் அடையாளங்காட்டியும், ரகசிய கிளையன்டுக்கு அதன் ரகசியமும் நீங்கள் சேமிக்கும்போது உருவாக்கப்பட்டு அதன் பக்கத்தில் காட்டப்படும்.</translation>
     </message>
 </context>
 <context>
@@ -87947,6 +88027,580 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>%name holds the edit lock until %expires. Your changes stay in your draft.</source>
         <translation>%name %expires வரை திருத்தப் பூட்டை வைத்திருக்கிறார். உங்கள் மாற்றங்கள் உங்கள் வரைவில் இருக்கும்.</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/encryption</name>
+    <message>
+        <source>%count checks failed</source>
+        <translation>%count சோதனைகள் தோல்வியடைந்தன</translation>
+    </message>
+    <message>
+        <source>%count orders wait: ./console exp:encryption:shop:reencrypt --shop=%siteaccess --apply</source>
+        <translation>%count ஆர்டர்கள் காத்திருக்கின்றன: ./console exp:encryption:shop:reencrypt --shop=%siteaccess --apply</translation>
+    </message>
+    <message>
+        <source>%count orders were rewritten.</source>
+        <translation>%count ஆர்டர்கள் மீண்டும் எழுதப்பட்டன.</translation>
+    </message>
+    <message>
+        <source>%count records</source>
+        <translation>%count பதிவுகள்</translation>
+    </message>
+    <message>
+        <source>%days days</source>
+        <translation>%days நாட்கள்</translation>
+    </message>
+    <message>
+        <source>A notice with a link</source>
+        <translation>இணைப்புடன் ஒரு அறிவிப்பு</translation>
+    </message>
+    <message>
+        <source>Account data: name, e-mail, addresses, phone, company, VAT id</source>
+        <translation>கணக்குத் தரவு: பெயர், மின்னஞ்சல், முகவரிகள், தொலைபேசி, நிறுவனம், VAT எண்</translation>
+    </message>
+    <message>
+        <source>Add a public key</source>
+        <translation>பொது விசையைச் சேர்</translation>
+    </message>
+    <message>
+        <source>Add the key</source>
+        <translation>விசையைச் சேர்</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>அனைத்தும்</translation>
+    </message>
+    <message>
+        <source>An OpenPGP public key block, an SSH public key line (ssh-ed25519 or ssh-rsa) or an X.509 certificate (PEM). Never a private key.</source>
+        <translation>ஒரு OpenPGP பொது விசைத் தொகுதி, ஒரு SSH பொது விசை வரி (ssh-ed25519 அல்லது ssh-rsa) அல்லது ஒரு X.509 சான்றிதழ் (PEM). ஒருபோதும் தனிப்பட்ட விசை அல்ல.</translation>
+    </message>
+    <message>
+        <source>As rendered</source>
+        <translation>காட்டியபடி</translation>
+    </message>
+    <message>
+        <source>Attribute</source>
+        <translation>பண்பு</translation>
+    </message>
+    <message>
+        <source>Audit</source>
+        <translation>தணிக்கை</translation>
+    </message>
+    <message>
+        <source>Back up the secret store key</source>
+        <translation>ரகசியக் களஞ்சிய விசையைக் காப்புப்பிரதி எடு</translation>
+    </message>
+    <message>
+        <source>Check</source>
+        <translation>சோதனை</translation>
+    </message>
+    <message>
+        <source>Choose a driver and a kind of key.</source>
+        <translation>ஒரு இயக்கியையும் விசை வகையையும் தேர்ந்தெடு.</translation>
+    </message>
+    <message>
+        <source>Choose the kind of key and paste its public part.</source>
+        <translation>விசையின் வகையைத் தேர்ந்தெடுத்து அதன் பொதுப் பகுதியை ஒட்டு.</translation>
+    </message>
+    <message>
+        <source>Class</source>
+        <translation>வகுப்பு</translation>
+    </message>
+    <message>
+        <source>Class attributes, form submissions and values of extensions stored encrypted, readable only with the policy encryption/decrypt. The keys live in the secret store.</source>
+        <translation>வகுப்புப் பண்புகள், படிவச் சமர்ப்பிப்புகள், நீட்சிகளின் மதிப்புகள் குறியாக்கம் செய்து சேமிக்கப்படுகின்றன; encryption/decrypt கொள்கையுடன் மட்டுமே படிக்கலாம். விசைகள் ரகசியக் களஞ்சியத்தில் உள்ளன.</translation>
+    </message>
+    <message>
+        <source>Context</source>
+        <translation>சூழல்</translation>
+    </message>
+    <message>
+        <source>Create the tables</source>
+        <translation>அட்டவணைகளை உருவாக்கு</translation>
+    </message>
+    <message>
+        <source>Default driver</source>
+        <translation>இயல்புநிலை இயக்கி</translation>
+    </message>
+    <message>
+        <source>Detail</source>
+        <translation>விவரம்</translation>
+    </message>
+    <message>
+        <source>Does</source>
+        <translation>செய்வது</translation>
+    </message>
+    <message>
+        <source>Driver</source>
+        <translation>இயக்கி</translation>
+    </message>
+    <message>
+        <source>Drivers</source>
+        <translation>இயக்கிகள்</translation>
+    </message>
+    <message>
+        <source>E-mail search</source>
+        <translation>மின்னஞ்சல் தேடல்</translation>
+    </message>
+    <message>
+        <source>Encrypt the orders of this siteaccess</source>
+        <translation>இந்தத் தள அணுகலின் ஆர்டர்களைக் குறியாக்கு</translation>
+    </message>
+    <message>
+        <source>Encrypted class attributes</source>
+        <translation>குறியாக்கம் செய்த வகுப்புப் பண்புகள்</translation>
+    </message>
+    <message>
+        <source>Encryption</source>
+        <translation>குறியாக்கம்</translation>
+    </message>
+    <message>
+        <source>Encryption audit</source>
+        <translation>குறியாக்கத் தணிக்கை</translation>
+    </message>
+    <message>
+        <source>Enter your password to change the shop encryption.</source>
+        <translation>கடை குறியாக்கத்தை மாற்ற உங்கள் கடவுச்சொல்லை உள்ளிடவும்.</translation>
+    </message>
+    <message>
+        <source>Every check passed</source>
+        <translation>எல்லாச் சோதனைகளும் தேறின</translation>
+    </message>
+    <message>
+        <source>Exact match only (customer list and lookups keep working)</source>
+        <translation>சரியான பொருத்தம் மட்டும் (வாடிக்கையாளர் பட்டியலும் தேடல்களும் தொடர்ந்து இயங்கும்)</translation>
+    </message>
+    <message>
+        <source>Extra data of the account handler</source>
+        <translation>கணக்குக் கையாளியின் கூடுதல் தரவு</translation>
+    </message>
+    <message>
+        <source>Fields</source>
+        <translation>புலங்கள்</translation>
+    </message>
+    <message>
+        <source>Fingerprint</source>
+        <translation>கைரேகை</translation>
+    </message>
+    <message>
+        <source>Id</source>
+        <translation>அடையாளம்</translation>
+    </message>
+    <message>
+        <source>If I switch it off: yes, decrypt the stored orders of this siteaccess</source>
+        <translation>நான் இதை அணைத்தால்: ஆம், இந்தத் தள அணுகலின் சேமித்த ஆர்டர்களைக் குறிவிலக்கு</translation>
+    </message>
+    <message>
+        <source>Key</source>
+        <translation>விசை</translation>
+    </message>
+    <message>
+        <source>Key pair</source>
+        <translation>விசை இணை</translation>
+    </message>
+    <message>
+        <source>Keys</source>
+        <translation>விசைகள்</translation>
+    </message>
+    <message>
+        <source>Keys made, settings changed, values re-encrypted, and a summary of the decryptions of each request. Never a value, a key or an envelope. The same lines are in %file.</source>
+        <translation>உருவாக்கிய விசைகள், மாற்றிய அமைப்புகள், மீண்டும் குறியாக்கிய மதிப்புகள், ஒவ்வொரு கோரிக்கையின் குறிவிலக்கங்களின் சுருக்கம். ஒருபோதும் ஒரு மதிப்போ, விசையோ, உறையோ அல்ல. இதே வரிகள் %file இல் உள்ளன.</translation>
+    </message>
+    <message>
+        <source>Kind</source>
+        <translation>வகை</translation>
+    </message>
+    <message>
+        <source>Label</source>
+        <translation>குறிச்சீட்டு</translation>
+    </message>
+    <message>
+        <source>Made</source>
+        <translation>உருவாக்கியது</translation>
+    </message>
+    <message>
+        <source>Make a key</source>
+        <translation>விசையை உருவாக்கு</translation>
+    </message>
+    <message>
+        <source>Make the key</source>
+        <translation>விசையை உருவாக்கு</translation>
+    </message>
+    <message>
+        <source>My encryption keys</source>
+        <translation>எனது குறியாக்க விசைகள்</translation>
+    </message>
+    <message>
+        <source>No class attribute is encrypted yet.</source>
+        <translation>இதுவரை எந்த வகுப்புப் பண்பும் குறியாக்கம் செய்யப்படவில்லை.</translation>
+    </message>
+    <message>
+        <source>No key yet. The site key is made on the first encryption.</source>
+        <translation>இதுவரை விசை இல்லை. முதல் குறியாக்கத்தின்போது தள விசை உருவாக்கப்படும்.</translation>
+    </message>
+    <message>
+        <source>No record yet.</source>
+        <translation>இதுவரை பதிவு இல்லை.</translation>
+    </message>
+    <message>
+        <source>Not a public key of that kind.</source>
+        <translation>அந்த வகையின் பொது விசை அல்ல.</translation>
+    </message>
+    <message>
+        <source>Not kept</source>
+        <translation>சேமிக்கப்படவில்லை</translation>
+    </message>
+    <message>
+        <source>Noted: the secret store key is backed up.</source>
+        <translation>குறிக்கப்பட்டது: ரகசியக் களஞ்சிய விசை காப்புப்பிரதி எடுக்கப்பட்டது.</translation>
+    </message>
+    <message>
+        <source>Operation</source>
+        <translation>செயல்பாடு</translation>
+    </message>
+    <message>
+        <source>Option texts of basket and order items (e.g. an engraving)</source>
+        <translation>கூடை மற்றும் ஆர்டர் உருப்படிகளின் விருப்ப உரைகள் (எ.கா. ஒரு பொறிப்பு)</translation>
+    </message>
+    <message>
+        <source>Order mails</source>
+        <translation>ஆர்டர் மின்னஞ்சல்கள்</translation>
+    </message>
+    <message>
+        <source>Order mails to receivers without a key</source>
+        <translation>விசை இல்லாத பெறுநர்களுக்கான ஆர்டர் மின்னஞ்சல்கள்</translation>
+    </message>
+    <message>
+        <source>Owner</source>
+        <translation>உரிமையாளர்</translation>
+    </message>
+    <message>
+        <source>PHP</source>
+        <translation>PHP</translation>
+    </message>
+    <message>
+        <source>Pages with decrypted values</source>
+        <translation>குறிவிலக்கிய மதிப்புகள் உள்ள பக்கங்கள்</translation>
+    </message>
+    <message>
+        <source>Public key</source>
+        <translation>பொது விசை</translation>
+    </message>
+    <message>
+        <source>Remove personal data after (days, 0: keep)</source>
+        <translation>தனிப்பட்ட தரவை இதற்குப் பின் நீக்கு (நாட்கள், 0: வைத்திரு)</translation>
+    </message>
+    <message>
+        <source>Result</source>
+        <translation>முடிவு</translation>
+    </message>
+    <message>
+        <source>Retention</source>
+        <translation>தக்கவைப்பு</translation>
+    </message>
+    <message>
+        <source>Retire</source>
+        <translation>ஓய்வளி</translation>
+    </message>
+    <message>
+        <source>Revoke</source>
+        <translation>திரும்பப்பெறு</translation>
+    </message>
+    <message>
+        <source>Run the self-test</source>
+        <translation>சுய சோதனையை இயக்கு</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>சேமி</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>தேடு</translation>
+    </message>
+    <message>
+        <source>Secret</source>
+        <translation>ரகசியம்</translation>
+    </message>
+    <message>
+        <source>Secret parts are in the secret store and never shown. A retired key still decrypts what it encrypted.</source>
+        <translation>ரகசியப் பகுதிகள் ரகசியக் களஞ்சியத்தில் உள்ளன, ஒருபோதும் காட்டப்படாது. ஓய்வளிக்கப்பட்ட விசை தான் குறியாக்கியதை இன்னும் குறிவிலக்கும்.</translation>
+    </message>
+    <message>
+        <source>Secret store</source>
+        <translation>ரகசியக் களஞ்சியம்</translation>
+    </message>
+    <message>
+        <source>Secret: encrypts and decrypts (the site key). Key pair: anyone with the public part encrypts, only this site decrypts. Signing: signatures.</source>
+        <translation>ரகசியம்: குறியாக்கும், குறிவிலக்கும் (தள விசை). விசை இணை: பொதுப் பகுதி உள்ள எவரும் குறியாக்கலாம், இந்தத் தளம் மட்டுமே குறிவிலக்கும். கையொப்பமிடல்: கையொப்பங்கள்.</translation>
+    </message>
+    <message>
+        <source>Self-test</source>
+        <translation>சுய சோதனை</translation>
+    </message>
+    <message>
+        <source>Setup</source>
+        <translation>அமைவு</translation>
+    </message>
+    <message>
+        <source>Shop encryption</source>
+        <translation>கடை குறியாக்கம்</translation>
+    </message>
+    <message>
+        <source>Shop encryption of %siteaccess</source>
+        <translation>%siteaccess இன் கடை குறியாக்கம்</translation>
+    </message>
+    <message>
+        <source>Signing</source>
+        <translation>கையொப்பமிடல்</translation>
+    </message>
+    <message>
+        <source>Site key</source>
+        <translation>தள விசை</translation>
+    </message>
+    <message>
+        <source>Siteaccess</source>
+        <translation>தள அணுகல்</translation>
+    </message>
+    <message>
+        <source>Siteaccesses</source>
+        <translation>தள அணுகல்கள்</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>நிலை</translation>
+    </message>
+    <message>
+        <source>Switching off decrypts the stored orders of %siteaccess. Tick the confirmation to do it.</source>
+        <translation>அணைத்தால் %siteaccess இன் சேமித்த ஆர்டர்கள் குறிவிலக்கப்படும். அதைச் செய்ய உறுதிப்படுத்தலைத் தேர்வுசெய்.</translation>
+    </message>
+    <message>
+        <source>Switching on encrypts the existing orders too, in the background when the job queue runs. Payment gateways and order mails get the order before it is stored.</source>
+        <translation>இயக்கினால் ஏற்கனவே உள்ள ஆர்டர்களும் பின்னணியில், பணி வரிசை இயங்கும்போது, குறியாக்கப்படும். கட்டண நுழைவாயில்களும் ஆர்டர் மின்னஞ்சல்களும் ஆர்டர் சேமிக்கப்படுவதற்கு முன்பே அதைப் பெறுகின்றன.</translation>
+    </message>
+    <message>
+        <source>Tables are missing</source>
+        <translation>அட்டவணைகள் இல்லை</translation>
+    </message>
+    <message>
+        <source>That is a private key. Paste only the public key; keep the private key to yourself.</source>
+        <translation>அது ஒரு தனிப்பட்ட விசை. பொது விசையை மட்டும் ஒட்டு; தனிப்பட்ட விசையை உன்னிடமே வைத்திரு.</translation>
+    </message>
+    <message>
+        <source>The encryption system needs its tables and the secret store. ./console exp:upgrade --apply creates them, or:</source>
+        <translation>குறியாக்க அமைப்புக்கு அதன் அட்டவணைகளும் ரகசியக் களஞ்சியமும் தேவை. ./console exp:upgrade --apply அவற்றை உருவாக்கும், அல்லது:</translation>
+    </message>
+    <message>
+        <source>The existing orders are rewritten in the background (Setup &gt; Job queue).</source>
+        <translation>ஏற்கனவே உள்ள ஆர்டர்கள் பின்னணியில் மீண்டும் எழுதப்படுகின்றன (அமைவு &gt; பணி வரிசை).</translation>
+    </message>
+    <message>
+        <source>The key %id is retired: it still decrypts what it encrypted, nothing new is encrypted with it.</source>
+        <translation>%id விசை ஓய்வளிக்கப்பட்டது: அது குறியாக்கியதை இன்னும் குறிவிலக்கும், புதிதாக எதுவும் அதனால் குறியாக்கப்படாது.</translation>
+    </message>
+    <message>
+        <source>The key %id was added.</source>
+        <translation>%id விசை சேர்க்கப்பட்டது.</translation>
+    </message>
+    <message>
+        <source>The key %id was made. Its secret part is in the secret store: back up the secret store key with the database.</source>
+        <translation>%id விசை உருவாக்கப்பட்டது. அதன் ரகசியப் பகுதி ரகசியக் களஞ்சியத்தில் உள்ளது: ரகசியக் களஞ்சிய விசையைத் தரவுத்தளத்துடன் காப்புப்பிரதி எடு.</translation>
+    </message>
+    <message>
+        <source>The key %id was revoked: nothing is encrypted to it any more.</source>
+        <translation>%id விசை திரும்பப்பெறப்பட்டது: இனி அதற்கு எதுவும் குறியாக்கப்படாது.</translation>
+    </message>
+    <message>
+        <source>The key %key was made automatically. Every encrypted value depends on the secret store key (EXP_SECRET_KEY or var/secrets/exp_secret.key): keep a copy of it with every database backup, in a safe place of its own.</source>
+        <translation>%key விசை தானாக உருவாக்கப்பட்டது. ஒவ்வொரு குறியாக்க மதிப்பும் ரகசியக் களஞ்சிய விசையைச் (EXP_SECRET_KEY அல்லது var/secrets/exp_secret.key) சார்ந்துள்ளது: ஒவ்வொரு தரவுத்தளக் காப்புப்பிரதியுடனும் அதன் நகலைத் தனிப் பாதுகாப்பான இடத்தில் வைத்திரு.</translation>
+    </message>
+    <message>
+        <source>The key could not be kept.</source>
+        <translation>விசையைச் சேமிக்க முடியவில்லை.</translation>
+    </message>
+    <message>
+        <source>The key could not be made: %reason</source>
+        <translation>விசையை உருவாக்க முடியவில்லை: %reason</translation>
+    </message>
+    <message>
+        <source>The key is backed up</source>
+        <translation>விசை காப்புப்பிரதி எடுக்கப்பட்டுள்ளது</translation>
+    </message>
+    <message>
+        <source>The personal data of the orders of a shop siteaccess stored encrypted under its own key. Off by default; one switch per siteaccess.</source>
+        <translation>ஒரு கடை தள அணுகலின் ஆர்டர்களின் தனிப்பட்ட தரவு அதன் சொந்த விசையில் குறியாக்கம் செய்து சேமிக்கப்படுகிறது. இயல்பாக அணைக்கப்பட்டுள்ளது; ஒவ்வொரு தள அணுகலுக்கும் ஒரு சுவிட்ச்.</translation>
+    </message>
+    <message>
+        <source>The settings could not be written: %reason</source>
+        <translation>அமைப்புகளை எழுத முடியவில்லை: %reason</translation>
+    </message>
+    <message>
+        <source>The shop encryption of %siteaccess was saved.</source>
+        <translation>%siteaccess இன் கடை குறியாக்கம் சேமிக்கப்பட்டது.</translation>
+    </message>
+    <message>
+        <source>The siteaccess’s own key (made on first use)</source>
+        <translation>தள அணுகலின் சொந்த விசை (முதல் பயன்பாட்டில் உருவாக்கப்படும்)</translation>
+    </message>
+    <message>
+        <source>The table exp_encryption_audit is missing: ./console exp:upgrade --apply.</source>
+        <translation>exp_encryption_audit அட்டவணை இல்லை: ./console exp:upgrade --apply.</translation>
+    </message>
+    <message>
+        <source>The tables were created.</source>
+        <translation>அட்டவணைகள் உருவாக்கப்பட்டன.</translation>
+    </message>
+    <message>
+        <source>Tick the box beside the key to retire it.</source>
+        <translation>விசையை ஓய்வளிக்க அதன் அருகிலுள்ள பெட்டியைத் தேர்வுசெய்.</translation>
+    </message>
+    <message>
+        <source>Time</source>
+        <translation>நேரம்</translation>
+    </message>
+    <message>
+        <source>Turned on with the Encrypt checkbox of the class edit. ./console exp:encryption:reencrypt --class-attribute=&lt;id&gt; --apply encrypts the values stored before.</source>
+        <translation>வகுப்புத் திருத்தத்தின் குறியாக்கு தேர்வுப்பெட்டியால் இயக்கப்படுகிறது. ./console exp:encryption:reencrypt --class-attribute=&lt;id&gt; --apply முன்பு சேமித்த மதிப்புகளைக் குறியாக்கும்.</translation>
+    </message>
+    <message>
+        <source>User</source>
+        <translation>பயனர்</translation>
+    </message>
+    <message>
+        <source>Uses</source>
+        <translation>பயன்கள்</translation>
+    </message>
+    <message>
+        <source>Values</source>
+        <translation>மதிப்புகள்</translation>
+    </message>
+    <message>
+        <source>When</source>
+        <translation>எப்போது</translation>
+    </message>
+    <message>
+        <source>Yes, retire %id</source>
+        <translation>ஆம், %id ஐ ஓய்வளி</translation>
+    </message>
+    <message>
+        <source>You have no key yet.</source>
+        <translation>உங்களிடம் இன்னும் விசை இல்லை.</translation>
+    </message>
+    <message>
+        <source>Your password (verify it’s you)</source>
+        <translation>உங்கள் கடவுச்சொல் (இது நீங்கள்தான் என உறுதிப்படுத்த)</translation>
+    </message>
+    <message>
+        <source>Your public keys: mail and values for you are encrypted to them, and only you can read them with your private key.</source>
+        <translation>உங்கள் பொது விசைகள்: உங்களுக்கான மின்னஞ்சலும் மதிப்புகளும் அவற்றுக்குக் குறியாக்கப்படுகின்றன, உங்கள் தனிப்பட்ட விசையால் நீங்கள் மட்டுமே படிக்க முடியும்.</translation>
+    </message>
+    <message>
+        <source>active</source>
+        <translation>செயலில்</translation>
+    </message>
+    <message>
+        <source>and the table exp_encryption_audit</source>
+        <translation>மற்றும் exp_encryption_audit அட்டவணை</translation>
+    </message>
+    <message>
+        <source>as rendered</source>
+        <translation>காட்டியபடி</translation>
+    </message>
+    <message>
+        <source>available</source>
+        <translation>கிடைக்கிறது</translation>
+    </message>
+    <message>
+        <source>cached like any page</source>
+        <translation>எந்தப் பக்கத்தையும் போல் தற்காலிகமாகச் சேமிக்கப்படும்</translation>
+    </message>
+    <message>
+        <source>encrypted or notice</source>
+        <translation>குறியாக்கம் அல்லது அறிவிப்பு</translation>
+    </message>
+    <message>
+        <source>exact match only</source>
+        <translation>சரியான பொருத்தம் மட்டும்</translation>
+    </message>
+    <message>
+        <source>fail</source>
+        <translation>தோல்வி</translation>
+    </message>
+    <message>
+        <source>kept</source>
+        <translation>சேமிக்கப்பட்டது</translation>
+    </message>
+    <message>
+        <source>kept by no cache</source>
+        <translation>எந்தத் தற்காலிகச் சேமிப்பிலும் வைக்கப்படாது</translation>
+    </message>
+    <message>
+        <source>kept by the browser only</source>
+        <translation>உலாவியில் மட்டும் வைக்கப்படும்</translation>
+    </message>
+    <message>
+        <source>key file</source>
+        <translation>விசைக் கோப்பு</translation>
+    </message>
+    <message>
+        <source>made on the first encryption</source>
+        <translation>முதல் குறியாக்கத்தில் உருவாக்கப்படும்</translation>
+    </message>
+    <message>
+        <source>missing</source>
+        <translation>இல்லை</translation>
+    </message>
+    <message>
+        <source>not available</source>
+        <translation>கிடைக்கவில்லை</translation>
+    </message>
+    <message>
+        <source>not indexed</source>
+        <translation>அட்டவணைப்படுத்தப்படவில்லை</translation>
+    </message>
+    <message>
+        <source>off</source>
+        <translation>அணைவு</translation>
+    </message>
+    <message>
+        <source>off: nothing new is encrypted</source>
+        <translation>அணைவு: புதிதாக எதுவும் குறியாக்கப்படாது</translation>
+    </message>
+    <message>
+        <source>on</source>
+        <translation>இயக்கம்</translation>
+    </message>
+    <message>
+        <source>pass</source>
+        <translation>தேர்ச்சி</translation>
+    </message>
+    <message>
+        <source>plain text</source>
+        <translation>வெற்று உரை</translation>
+    </message>
+    <message>
+        <source>ready</source>
+        <translation>தயார்</translation>
+    </message>
+    <message>
+        <source>retired</source>
+        <translation>ஓய்வளிக்கப்பட்டது</translation>
+    </message>
+    <message>
+        <source>revoked</source>
+        <translation>திரும்பப்பெறப்பட்டது</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/encryption</name>
+    <message>
+        <source>This value is encrypted. Sign in to read it: %url</source>
+        <translation>இந்த மதிப்பு குறியாக்கம் செய்யப்பட்டுள்ளது. இதைப் படிக்க உள்நுழையவும்: %url</translation>
+    </message>
+    <message>
+        <source>Your order %number was received. Its details are kept encrypted; read them after signing in: %url</source>
+        <translation>உங்கள் ஆர்டர் %number பெறப்பட்டது. அதன் விவரங்கள் குறியாக்கம் செய்து வைக்கப்பட்டுள்ளன; உள்நுழைந்த பின் அவற்றைப் படிக்கவும்: %url</translation>
     </message>
 </context>
 </TS>

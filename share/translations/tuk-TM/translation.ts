@@ -676,6 +676,34 @@
         <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
         <translation>OK basanyňyzda bu meýdanlar klasdan aýrylýar. Mazmun API-siniň we GraphQL-iň müşderileri olary indiki wersiýa çenli null gaýtarýan könelişen meýdanlar hökmünde saklaýar, soňra olar ýok bolýar:</translation>
     </message>
+    <message>
+        <source>Encrypt</source>
+        <translation>Şifrle</translation>
+    </message>
+    <message>
+        <source>Exact match only</source>
+        <translation>Diňe takyk gabat gelme</translation>
+    </message>
+    <message>
+        <source>Not indexed</source>
+        <translation>Indekslenmedik</translation>
+    </message>
+    <message>
+        <source>Plain text (the index is not encrypted)</source>
+        <translation>Ýönekeý tekst (indeks şifrlenmedik)</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Gözleg</translation>
+    </message>
+    <message>
+        <source>Store the values of this attribute encrypted. Only users with the policy encryption/decrypt see them; search, sorting and object names do not use them.</source>
+        <translation>Bu atributyň bahalaryny şifrlenen görnüşde sakla. Olary diňe encryption/decrypt syýasaty bolan ulanyjylar görýär; gözleg, tertiplemek we obýekt atlary olary ulanmaýar.</translation>
+    </message>
+    <message>
+        <source>What the search index gets of an encrypted value.</source>
+        <translation>Gözleg indeksiniň şifrlenen bahadan näme alýandygy.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>
@@ -15536,6 +15564,14 @@ bellik: Paketler gurnamadan aýrylmaz.</translation>
     <message>
         <source>What the installation reports to install.exponential.earth, the last report, and the switch.</source>
         <translation>Gurnamanyň install.exponential.earth salgysyna näme habar berýändigi, iň soňky hasabat we açyp-ýapyjy.</translation>
+    </message>
+    <message>
+        <source>Encrypted attributes and form submissions, the keys, the drivers, the self-test and the audit.</source>
+        <translation>Şifrlenen atributlar we forma iberişleri, açarlar, draýwerler, öz barlagy we audit žurnaly.</translation>
+    </message>
+    <message>
+        <source>Encryption</source>
+        <translation>Şifrleme</translation>
     </message>
 </context>
 <context>
@@ -55186,6 +55222,14 @@ salgysyna hat iberiler. Hasabyňyzy işjeňleşdirmek üçin
         <source>The application %application_name% has requested access to this website on your behalf.</source>
         <translation>%application_name% programmasy siziň adyňyzdan bu web saýta girmegi haýyş etdi.</translation>
     </message>
+    <message>
+        <source>After you authorize it, you are sent back to %target.</source>
+        <translation>Oňa rugsat bereniňizden soň, siz %target salgysyna gaýtarylarsyňyz.</translation>
+    </message>
+    <message>
+        <source>an app on this device</source>
+        <translation>bu enjamdaky programma</translation>
+    </message>
 </context>
 <context>
     <name>extension/oauth/authorize</name>
@@ -62152,6 +62196,42 @@ Düwüniň klasyny çalyşmak funksiýasy bilen üýtgetmeli bolarsyňyz.</trans
     <message>
         <source>The endpoint URI must be an absolute address, such as https://app.example.com/callback.</source>
         <translation>Soňky nokat URI-si https://app.example.com/callback ýaly doly salgy bolmaly.</translation>
+    </message>
+    <message>
+        <source>Client type</source>
+        <translation>Müşderiniň görnüşi</translation>
+    </message>
+    <message>
+        <source>Confidential: a server application that keeps a client secret</source>
+        <translation>Gizlin: müşderi gizlin açaryny saklaýan serwer programmasy</translation>
+    </message>
+    <message>
+        <source>Public: a mobile, desktop or browser application without a secret</source>
+        <translation>Açyk: gizlin açarsyz mobil, iş stoly ýa-da brauzer programmasy</translation>
+    </message>
+    <message>
+        <source>A public client has no secret and must sign users in with PKCE (S256). Choose it for apps installed on devices and for single-page web applications. The type cannot be changed later.</source>
+        <translation>Açyk müşderiniň gizlin açary ýok we ol ulanyjylary PKCE (S256) bilen girizmeli. Ony enjamlara gurnalan programmalar we bir sahypaly web programmalary üçin saýlaň. Görnüşi soňra üýtgedip bolmaýar.</translation>
+    </message>
+    <message>
+        <source>Leave empty for a random identifier. A public application that is the same everywhere, such as the Exponential App, uses a fixed one (exponential-app): 3 to 64 letters, digits, dots, hyphens or underscores.</source>
+        <translation>Tötänleýin identifikator üçin boş goýuň. Her ýerde birmeňzeş bolan açyk programma, meselem Exponential App, hemişelik identifikatory ulanýar (exponential-app): 3-den 64-e çenli harp, san, nokat, defis ýa-da aşaky çyzyk.</translation>
+    </message>
+    <message>
+        <source>Redirect URIs</source>
+        <translation>Gönükdiriş URI-lary</translation>
+    </message>
+    <message>
+        <source>One address per line. Authorization codes and tokens are only ever sent to one of these addresses, compared exactly; an http address on 127.0.0.1 or [::1] matches with any port (desktop applications). A public client may use https, a loopback address or a scheme in reverse domain order, such as com.example.app:/oauth/callback.</source>
+        <translation>Her setirde bir salgy. Ygtyýarlandyryş kodlary we tokenler diňe şu salgylaryň birine iberilýär, takyk deňeşdirilýär; 127.0.0.1 ýa-da [::1] salgysyndaky http salgysy islendik port bilen gabat gelýär (iş stoly programmalary). Açyk müşderi https, loopback salgysyny ýa-da ters domen tertibindäki shemany ulanyp biler, meselem com.example.app:/oauth/callback.</translation>
+    </message>
+    <message>
+        <source>None: a public client (PKCE with S256)</source>
+        <translation>Ýok: açyk müşderi (S256 bilen PKCE)</translation>
+    </message>
+    <message>
+        <source>Name the application, choose its type and give the addresses it receives users back at after they authorized it. Its client identifier and, for a confidential client, its secret are made when you store it, and shown on its page.</source>
+        <translation>Programma at beriň, görnüşini saýlaň we ulanyjylar ygtyýar berenden soň olary yzyna iberýän salgylaryny görkeziň. Onuň müşderi identifikatory we gizlin müşderi üçin gizlin açary ýatda saklanyňyzda döredilýär we onuň sahypasynda görkezilýär.</translation>
     </message>
 </context>
 <context>
@@ -87949,6 +88029,580 @@ Düwüniň klasyny çalyşmak funksiýasy bilen üýtgetmeli bolarsyňyz.</trans
     <message>
         <source>The setting could not be written to %file.</source>
         <translation>Sazlamany %file faýlyna ýazyp bolmady.</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/encryption</name>
+    <message>
+        <source>%count checks failed</source>
+        <translation>%count barlag şowsuz boldy</translation>
+    </message>
+    <message>
+        <source>%count orders wait: ./console exp:encryption:shop:reencrypt --shop=%siteaccess --apply</source>
+        <translation>%count sargyt garaşýar: ./console exp:encryption:shop:reencrypt --shop=%siteaccess --apply</translation>
+    </message>
+    <message>
+        <source>%count orders were rewritten.</source>
+        <translation>%count sargyt täzeden ýazyldy.</translation>
+    </message>
+    <message>
+        <source>%count records</source>
+        <translation>%count ýazgy</translation>
+    </message>
+    <message>
+        <source>%days days</source>
+        <translation>%days gün</translation>
+    </message>
+    <message>
+        <source>A notice with a link</source>
+        <translation>Baglanyşykly bildiriş</translation>
+    </message>
+    <message>
+        <source>Account data: name, e-mail, addresses, phone, company, VAT id</source>
+        <translation>Hasap maglumatlary: ady, e-poçta, salgylar, telefon, kompaniýa, VAT belgisi</translation>
+    </message>
+    <message>
+        <source>Add a public key</source>
+        <translation>Açyk açar goş</translation>
+    </message>
+    <message>
+        <source>Add the key</source>
+        <translation>Açary goş</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Ählisi</translation>
+    </message>
+    <message>
+        <source>An OpenPGP public key block, an SSH public key line (ssh-ed25519 or ssh-rsa) or an X.509 certificate (PEM). Never a private key.</source>
+        <translation>OpenPGP açyk açar bloky, SSH açyk açar setiri (ssh-ed25519 ýa-da ssh-rsa) ýa-da X.509 şahadatnamasy (PEM). Hiç haçan şahsy açar däl.</translation>
+    </message>
+    <message>
+        <source>As rendered</source>
+        <translation>Görkezilişi ýaly</translation>
+    </message>
+    <message>
+        <source>Attribute</source>
+        <translation>Atribut</translation>
+    </message>
+    <message>
+        <source>Audit</source>
+        <translation>Audit žurnaly</translation>
+    </message>
+    <message>
+        <source>Back up the secret store key</source>
+        <translation>Gizlin ammaryň açarynyň ätiýaçlyk nusgasyny al</translation>
+    </message>
+    <message>
+        <source>Check</source>
+        <translation>Barlag</translation>
+    </message>
+    <message>
+        <source>Choose a driver and a kind of key.</source>
+        <translation>Draýwer we açar görnüşini saýlaň.</translation>
+    </message>
+    <message>
+        <source>Choose the kind of key and paste its public part.</source>
+        <translation>Açar görnüşini saýlaň we onuň açyk bölegini goýuň.</translation>
+    </message>
+    <message>
+        <source>Class</source>
+        <translation>Klas</translation>
+    </message>
+    <message>
+        <source>Class attributes, form submissions and values of extensions stored encrypted, readable only with the policy encryption/decrypt. The keys live in the secret store.</source>
+        <translation>Klas atributlary, forma iberişleri we giňeltmeleriň bahalary şifrlenen görnüşde saklanýar, diňe encryption/decrypt syýasaty bilen okalýar. Açarlar gizlin ammarda saklanýar.</translation>
+    </message>
+    <message>
+        <source>Context</source>
+        <translation>Kontekst</translation>
+    </message>
+    <message>
+        <source>Create the tables</source>
+        <translation>Tablisalary döret</translation>
+    </message>
+    <message>
+        <source>Default driver</source>
+        <translation>Deslapky draýwer</translation>
+    </message>
+    <message>
+        <source>Detail</source>
+        <translation>Jikme-jiklik</translation>
+    </message>
+    <message>
+        <source>Does</source>
+        <translation>Edip bilýär</translation>
+    </message>
+    <message>
+        <source>Driver</source>
+        <translation>Draýwer</translation>
+    </message>
+    <message>
+        <source>Drivers</source>
+        <translation>Draýwerler</translation>
+    </message>
+    <message>
+        <source>E-mail search</source>
+        <translation>E-poçta gözlegi</translation>
+    </message>
+    <message>
+        <source>Encrypt the orders of this siteaccess</source>
+        <translation>Bu saýta giriş nokadynyň sargytlaryny şifrle</translation>
+    </message>
+    <message>
+        <source>Encrypted class attributes</source>
+        <translation>Şifrlenen klas atributlary</translation>
+    </message>
+    <message>
+        <source>Encryption</source>
+        <translation>Şifrleme</translation>
+    </message>
+    <message>
+        <source>Encryption audit</source>
+        <translation>Şifrleme audit žurnaly</translation>
+    </message>
+    <message>
+        <source>Enter your password to change the shop encryption.</source>
+        <translation>Dükanyň şifrlemesini üýtgetmek üçin açar sözüňizi giriziň.</translation>
+    </message>
+    <message>
+        <source>Every check passed</source>
+        <translation>Ähli barlaglar geçdi</translation>
+    </message>
+    <message>
+        <source>Exact match only (customer list and lookups keep working)</source>
+        <translation>Diňe takyk gabat gelme (müşderi sanawy we gözlegler işlemegini dowam edýär)</translation>
+    </message>
+    <message>
+        <source>Extra data of the account handler</source>
+        <translation>Hasap işleýjisiniň goşmaça maglumatlary</translation>
+    </message>
+    <message>
+        <source>Fields</source>
+        <translation>Meýdanlar</translation>
+    </message>
+    <message>
+        <source>Fingerprint</source>
+        <translation>Barmak yzy</translation>
+    </message>
+    <message>
+        <source>Id</source>
+        <translation>ID</translation>
+    </message>
+    <message>
+        <source>If I switch it off: yes, decrypt the stored orders of this siteaccess</source>
+        <translation>Ony öçürsem: hawa, bu saýta giriş nokadynyň saklanan sargytlarynyň şifrini aç</translation>
+    </message>
+    <message>
+        <source>Key</source>
+        <translation>Açar</translation>
+    </message>
+    <message>
+        <source>Key pair</source>
+        <translation>Açar jübüti</translation>
+    </message>
+    <message>
+        <source>Keys</source>
+        <translation>Açarlar</translation>
+    </message>
+    <message>
+        <source>Keys made, settings changed, values re-encrypted, and a summary of the decryptions of each request. Never a value, a key or an envelope. The same lines are in %file.</source>
+        <translation>Döredilen açarlar, üýtgedilen sazlamalar, täzeden şifrlenen bahalar we her haýyşyň şifr açyşlarynyň jemi. Hiç haçan baha, açar ýa-da konwert däl. Şol setirler %file faýlynda hem bar.</translation>
+    </message>
+    <message>
+        <source>Kind</source>
+        <translation>Görnüş</translation>
+    </message>
+    <message>
+        <source>Label</source>
+        <translation>Bellik</translation>
+    </message>
+    <message>
+        <source>Made</source>
+        <translation>Döredildi</translation>
+    </message>
+    <message>
+        <source>Make a key</source>
+        <translation>Açar döret</translation>
+    </message>
+    <message>
+        <source>Make the key</source>
+        <translation>Açary döret</translation>
+    </message>
+    <message>
+        <source>My encryption keys</source>
+        <translation>Meniň şifrleme açarlarym</translation>
+    </message>
+    <message>
+        <source>No class attribute is encrypted yet.</source>
+        <translation>Entek hiç bir klas atributy şifrlenmedik.</translation>
+    </message>
+    <message>
+        <source>No key yet. The site key is made on the first encryption.</source>
+        <translation>Entek açar ýok. Saýt açary ilkinji şifrlemede döredilýär.</translation>
+    </message>
+    <message>
+        <source>No record yet.</source>
+        <translation>Entek ýazgy ýok.</translation>
+    </message>
+    <message>
+        <source>Not a public key of that kind.</source>
+        <translation>Ol görnüşdäki açyk açar däl.</translation>
+    </message>
+    <message>
+        <source>Not kept</source>
+        <translation>Saklanmady</translation>
+    </message>
+    <message>
+        <source>Noted: the secret store key is backed up.</source>
+        <translation>Bellendi: gizlin ammaryň açarynyň ätiýaçlyk nusgasy alyndy.</translation>
+    </message>
+    <message>
+        <source>Operation</source>
+        <translation>Amal</translation>
+    </message>
+    <message>
+        <source>Option texts of basket and order items (e.g. an engraving)</source>
+        <translation>Sebet we sargyt elementleriniň opsiýa tekstleri (meselem, oýma ýazgy)</translation>
+    </message>
+    <message>
+        <source>Order mails</source>
+        <translation>Sargyt hatlary</translation>
+    </message>
+    <message>
+        <source>Order mails to receivers without a key</source>
+        <translation>Açarsyz alyjylara sargyt hatlary</translation>
+    </message>
+    <message>
+        <source>Owner</source>
+        <translation>Eýesi</translation>
+    </message>
+    <message>
+        <source>PHP</source>
+        <translation>PHP</translation>
+    </message>
+    <message>
+        <source>Pages with decrypted values</source>
+        <translation>Şifri açylan bahaly sahypalar</translation>
+    </message>
+    <message>
+        <source>Public key</source>
+        <translation>Açyk açar</translation>
+    </message>
+    <message>
+        <source>Remove personal data after (days, 0: keep)</source>
+        <translation>Şahsy maglumatlary şundan soň aýyr (gün, 0: sakla)</translation>
+    </message>
+    <message>
+        <source>Result</source>
+        <translation>Netije</translation>
+    </message>
+    <message>
+        <source>Retention</source>
+        <translation>Saklamak möhleti</translation>
+    </message>
+    <message>
+        <source>Retire</source>
+        <translation>Ulanyşdan aýyr</translation>
+    </message>
+    <message>
+        <source>Revoke</source>
+        <translation>Yzyna al</translation>
+    </message>
+    <message>
+        <source>Run the self-test</source>
+        <translation>Öz barlagyny işlet</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Ýatda sakla</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Gözleg</translation>
+    </message>
+    <message>
+        <source>Secret</source>
+        <translation>Gizlin</translation>
+    </message>
+    <message>
+        <source>Secret parts are in the secret store and never shown. A retired key still decrypts what it encrypted.</source>
+        <translation>Gizlin bölekler gizlin ammarda saklanýar we hiç haçan görkezilmeýär. Ulanyşdan aýrylan açar şifrlän zadynyň şifrini henizem açýar.</translation>
+    </message>
+    <message>
+        <source>Secret store</source>
+        <translation>Gizlin ammar</translation>
+    </message>
+    <message>
+        <source>Secret: encrypts and decrypts (the site key). Key pair: anyone with the public part encrypts, only this site decrypts. Signing: signatures.</source>
+        <translation>Gizlin: şifrleýär we şifri açýar (saýt açary). Açar jübüti: açyk bölegi bolan islendik adam şifrleýär, diňe bu saýt şifri açýar. Gol çekmek: gollar.</translation>
+    </message>
+    <message>
+        <source>Self-test</source>
+        <translation>Öz barlagy</translation>
+    </message>
+    <message>
+        <source>Setup</source>
+        <translation>Sazlama</translation>
+    </message>
+    <message>
+        <source>Shop encryption</source>
+        <translation>Dükan şifrlemesi</translation>
+    </message>
+    <message>
+        <source>Shop encryption of %siteaccess</source>
+        <translation>%siteaccess üçin dükan şifrlemesi</translation>
+    </message>
+    <message>
+        <source>Signing</source>
+        <translation>Gol çekmek</translation>
+    </message>
+    <message>
+        <source>Site key</source>
+        <translation>Saýt açary</translation>
+    </message>
+    <message>
+        <source>Siteaccess</source>
+        <translation>Saýta giriş nokady</translation>
+    </message>
+    <message>
+        <source>Siteaccesses</source>
+        <translation>Saýta giriş nokatlary</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Ýagdaý</translation>
+    </message>
+    <message>
+        <source>Switching off decrypts the stored orders of %siteaccess. Tick the confirmation to do it.</source>
+        <translation>Öçürmek %siteaccess saklanan sargytlarynyň şifrini açýar. Muny etmek üçin tassyklamany belläň.</translation>
+    </message>
+    <message>
+        <source>Switching on encrypts the existing orders too, in the background when the job queue runs. Payment gateways and order mails get the order before it is stored.</source>
+        <translation>Açmak bar bolan sargytlary hem şifrleýär, iş nobady işlände fonda. Töleg şlýuzlary we sargyt hatlary sargydy ol saklanmazdan öň alýar.</translation>
+    </message>
+    <message>
+        <source>Tables are missing</source>
+        <translation>Tablisalar ýok</translation>
+    </message>
+    <message>
+        <source>That is a private key. Paste only the public key; keep the private key to yourself.</source>
+        <translation>Bu şahsy açar. Diňe açyk açary goýuň; şahsy açary özüňizde saklaň.</translation>
+    </message>
+    <message>
+        <source>The encryption system needs its tables and the secret store. ./console exp:upgrade --apply creates them, or:</source>
+        <translation>Şifrleme ulgamyna öz tablisalary we gizlin ammar gerek. ./console exp:upgrade --apply olary döredýär ýa-da:</translation>
+    </message>
+    <message>
+        <source>The existing orders are rewritten in the background (Setup &gt; Job queue).</source>
+        <translation>Bar bolan sargytlar fonda täzeden ýazylýar (Sazlama &gt; Iş nobady).</translation>
+    </message>
+    <message>
+        <source>The key %id is retired: it still decrypts what it encrypted, nothing new is encrypted with it.</source>
+        <translation>%id açary ulanyşdan aýryldy: ol şifrlän zadynyň şifrini henizem açýar, onuň bilen täze hiç zat şifrlenmeýär.</translation>
+    </message>
+    <message>
+        <source>The key %id was added.</source>
+        <translation>%id açary goşuldy.</translation>
+    </message>
+    <message>
+        <source>The key %id was made. Its secret part is in the secret store: back up the secret store key with the database.</source>
+        <translation>%id açary döredildi. Onuň gizlin bölegi gizlin ammarda: gizlin ammaryň açarynyň ätiýaçlyk nusgasyny maglumatlar binýady bilen bilelikde alyň.</translation>
+    </message>
+    <message>
+        <source>The key %id was revoked: nothing is encrypted to it any more.</source>
+        <translation>%id açary yzyna alyndy: indi oňa hiç zat şifrlenmeýär.</translation>
+    </message>
+    <message>
+        <source>The key %key was made automatically. Every encrypted value depends on the secret store key (EXP_SECRET_KEY or var/secrets/exp_secret.key): keep a copy of it with every database backup, in a safe place of its own.</source>
+        <translation>%key açary awtomatik döredildi. Her şifrlenen baha gizlin ammaryň açaryna bagly (EXP_SECRET_KEY ýa-da var/secrets/exp_secret.key): onuň nusgasyny her maglumatlar binýadynyň ätiýaçlyk nusgasy bilen aýratyn howpsuz ýerde saklaň.</translation>
+    </message>
+    <message>
+        <source>The key could not be kept.</source>
+        <translation>Açary saklap bolmady.</translation>
+    </message>
+    <message>
+        <source>The key could not be made: %reason</source>
+        <translation>Açary döredip bolmady: %reason</translation>
+    </message>
+    <message>
+        <source>The key is backed up</source>
+        <translation>Açaryň ätiýaçlyk nusgasy alyndy</translation>
+    </message>
+    <message>
+        <source>The personal data of the orders of a shop siteaccess stored encrypted under its own key. Off by default; one switch per siteaccess.</source>
+        <translation>Dükan saýta giriş nokadynyň sargytlarynyň şahsy maglumatlary öz açary bilen şifrlenen görnüşde saklanýar. Deslapky ýagdaýda öçük; her saýta giriş nokady üçin bir açar-öçürgiç.</translation>
+    </message>
+    <message>
+        <source>The settings could not be written: %reason</source>
+        <translation>Sazlamalary ýazyp bolmady: %reason</translation>
+    </message>
+    <message>
+        <source>The shop encryption of %siteaccess was saved.</source>
+        <translation>%siteaccess üçin dükan şifrlemesi ýatda saklandy.</translation>
+    </message>
+    <message>
+        <source>The siteaccess’s own key (made on first use)</source>
+        <translation>Saýta giriş nokadynyň öz açary (ilkinji ulanylanda döredilýär)</translation>
+    </message>
+    <message>
+        <source>The table exp_encryption_audit is missing: ./console exp:upgrade --apply.</source>
+        <translation>exp_encryption_audit tablisasy ýok: ./console exp:upgrade --apply.</translation>
+    </message>
+    <message>
+        <source>The tables were created.</source>
+        <translation>Tablisalar döredildi.</translation>
+    </message>
+    <message>
+        <source>Tick the box beside the key to retire it.</source>
+        <translation>Açary ulanyşdan aýyrmak üçin onuň ýanyndaky gutujygy belläň.</translation>
+    </message>
+    <message>
+        <source>Time</source>
+        <translation>Wagt</translation>
+    </message>
+    <message>
+        <source>Turned on with the Encrypt checkbox of the class edit. ./console exp:encryption:reencrypt --class-attribute=&lt;id&gt; --apply encrypts the values stored before.</source>
+        <translation>Klasy redaktirlemekdäki Şifrle gutujygy bilen açylýar. ./console exp:encryption:reencrypt --class-attribute=&lt;id&gt; --apply öň saklanan bahalary şifrleýär.</translation>
+    </message>
+    <message>
+        <source>User</source>
+        <translation>Ulanyjy</translation>
+    </message>
+    <message>
+        <source>Uses</source>
+        <translation>Ulanylyşy</translation>
+    </message>
+    <message>
+        <source>Values</source>
+        <translation>Bahalar</translation>
+    </message>
+    <message>
+        <source>When</source>
+        <translation>Haçan</translation>
+    </message>
+    <message>
+        <source>Yes, retire %id</source>
+        <translation>Hawa, %id ulanyşdan aýyr</translation>
+    </message>
+    <message>
+        <source>You have no key yet.</source>
+        <translation>Siziň entek açaryňyz ýok.</translation>
+    </message>
+    <message>
+        <source>Your password (verify it’s you)</source>
+        <translation>Açar sözüňiz (bu sizdigiňizi tassyklaň)</translation>
+    </message>
+    <message>
+        <source>Your public keys: mail and values for you are encrypted to them, and only you can read them with your private key.</source>
+        <translation>Siziň açyk açarlaryňyz: size niýetlenen hatlar we bahalar olar üçin şifrlenýär we olary diňe siz şahsy açaryňyz bilen okap bilersiňiz.</translation>
+    </message>
+    <message>
+        <source>active</source>
+        <translation>işjeň</translation>
+    </message>
+    <message>
+        <source>and the table exp_encryption_audit</source>
+        <translation>we exp_encryption_audit tablisasy</translation>
+    </message>
+    <message>
+        <source>as rendered</source>
+        <translation>görkezilişi ýaly</translation>
+    </message>
+    <message>
+        <source>available</source>
+        <translation>elýeterli</translation>
+    </message>
+    <message>
+        <source>cached like any page</source>
+        <translation>islendik sahypa ýaly keşlenýär</translation>
+    </message>
+    <message>
+        <source>encrypted or notice</source>
+        <translation>şifrlenen ýa-da bildiriş</translation>
+    </message>
+    <message>
+        <source>exact match only</source>
+        <translation>diňe takyk gabat gelme</translation>
+    </message>
+    <message>
+        <source>fail</source>
+        <translation>şowsuz</translation>
+    </message>
+    <message>
+        <source>kept</source>
+        <translation>saklandy</translation>
+    </message>
+    <message>
+        <source>kept by no cache</source>
+        <translation>hiç bir keş saklamaýar</translation>
+    </message>
+    <message>
+        <source>kept by the browser only</source>
+        <translation>diňe brauzer saklaýar</translation>
+    </message>
+    <message>
+        <source>key file</source>
+        <translation>açar faýly</translation>
+    </message>
+    <message>
+        <source>made on the first encryption</source>
+        <translation>ilkinji şifrlemede döredilýär</translation>
+    </message>
+    <message>
+        <source>missing</source>
+        <translation>ýok</translation>
+    </message>
+    <message>
+        <source>not available</source>
+        <translation>elýeterli däl</translation>
+    </message>
+    <message>
+        <source>not indexed</source>
+        <translation>indekslenmedik</translation>
+    </message>
+    <message>
+        <source>off</source>
+        <translation>öçük</translation>
+    </message>
+    <message>
+        <source>off: nothing new is encrypted</source>
+        <translation>öçük: täze hiç zat şifrlenmeýär</translation>
+    </message>
+    <message>
+        <source>on</source>
+        <translation>açyk</translation>
+    </message>
+    <message>
+        <source>pass</source>
+        <translation>geçdi</translation>
+    </message>
+    <message>
+        <source>plain text</source>
+        <translation>ýönekeý tekst</translation>
+    </message>
+    <message>
+        <source>ready</source>
+        <translation>taýýar</translation>
+    </message>
+    <message>
+        <source>retired</source>
+        <translation>ulanyşdan aýrylan</translation>
+    </message>
+    <message>
+        <source>revoked</source>
+        <translation>yzyna alnan</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/encryption</name>
+    <message>
+        <source>This value is encrypted. Sign in to read it: %url</source>
+        <translation>Bu baha şifrlenen. Ony okamak üçin giriň: %url</translation>
+    </message>
+    <message>
+        <source>Your order %number was received. Its details are kept encrypted; read them after signing in: %url</source>
+        <translation>%number sargydyňyz kabul edildi. Onuň jikme-jiklikleri şifrlenen görnüşde saklanýar; gireniňizden soň okaň: %url</translation>
     </message>
 </context>
 </TS>

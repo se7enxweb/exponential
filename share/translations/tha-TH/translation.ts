@@ -676,6 +676,34 @@
         <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
         <translation>เมื่อคุณกด ตกลง ฟิลด์เหล่านี้จะออกจากคลาส. ไคลเอนต์ของ API เนื้อหาและ GraphQL จะเก็บฟิลด์เหล่านี้ไว้เป็นฟิลด์ที่เลิกใช้แล้วซึ่งอ่านค่าเป็น null จนถึงรุ่นถัดไป จากนั้นจะถูกลบออก:</translation>
     </message>
+    <message>
+        <source>Encrypt</source>
+        <translation>เข้ารหัส</translation>
+    </message>
+    <message>
+        <source>Exact match only</source>
+        <translation>ตรงกันทุกตัวเท่านั้น</translation>
+    </message>
+    <message>
+        <source>Not indexed</source>
+        <translation>ไม่จัดทำดัชนี</translation>
+    </message>
+    <message>
+        <source>Plain text (the index is not encrypted)</source>
+        <translation>ข้อความธรรมดา (ดัชนีไม่ได้เข้ารหัส)</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>การค้นหา</translation>
+    </message>
+    <message>
+        <source>Store the values of this attribute encrypted. Only users with the policy encryption/decrypt see them; search, sorting and object names do not use them.</source>
+        <translation>จัดเก็บค่าของแอตทริบิวต์นี้แบบเข้ารหัส เฉพาะผู้ใช้ที่มีนโยบาย encryption/decrypt เท่านั้นที่เห็นค่าเหล่านี้ การค้นหา การเรียงลำดับ และชื่อออบเจ็กต์ไม่ใช้ค่าเหล่านี้</translation>
+    </message>
+    <message>
+        <source>What the search index gets of an encrypted value.</source>
+        <translation>สิ่งที่ดัชนีการค้นหาได้รับจากค่าที่เข้ารหัส</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>
@@ -15536,6 +15564,14 @@ Note: The packages will not be uninstalled.</source>
     <message>
         <source>What the installation reports to install.exponential.earth, the last report, and the switch.</source>
         <translation>สิ่งที่การติดตั้งนี้รายงานไปยัง install.exponential.earth รายงานล่าสุด และสวิตช์เปิด/ปิด</translation>
+    </message>
+    <message>
+        <source>Encrypted attributes and form submissions, the keys, the drivers, the self-test and the audit.</source>
+        <translation>แอตทริบิวต์และข้อมูลที่ส่งจากฟอร์มที่เข้ารหัส คีย์ ไดรเวอร์ การทดสอบตนเอง และการตรวจสอบ</translation>
+    </message>
+    <message>
+        <source>Encryption</source>
+        <translation>การเข้ารหัส</translation>
     </message>
 </context>
 <context>
@@ -55186,6 +55222,14 @@ your account.</source>
         <source>The application %application_name% has requested access to this website on your behalf.</source>
         <translation>แอปพลิเคชัน %application_name% ได้ขอสิทธิ์เข้าถึงเว็บไซต์นี้ในนามของคุณ.</translation>
     </message>
+    <message>
+        <source>After you authorize it, you are sent back to %target.</source>
+        <translation>หลังจากคุณอนุญาตแล้ว ระบบจะส่งคุณกลับไปที่ %target</translation>
+    </message>
+    <message>
+        <source>an app on this device</source>
+        <translation>แอปบนอุปกรณ์นี้</translation>
+    </message>
 </context>
 <context>
     <name>extension/oauth/authorize</name>
@@ -62152,6 +62196,42 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>The endpoint URI must be an absolute address, such as https://app.example.com/callback.</source>
         <translation>URI ปลายทางต้องเป็นที่อยู่แบบสมบูรณ์ เช่น https://app.example.com/callback.</translation>
+    </message>
+    <message>
+        <source>Client type</source>
+        <translation>ประเภทไคลเอนต์</translation>
+    </message>
+    <message>
+        <source>Confidential: a server application that keeps a client secret</source>
+        <translation>ลับ: แอปพลิเคชันเซิร์ฟเวอร์ที่เก็บรหัสลับไคลเอนต์</translation>
+    </message>
+    <message>
+        <source>Public: a mobile, desktop or browser application without a secret</source>
+        <translation>สาธารณะ: แอปพลิเคชันมือถือ เดสก์ท็อป หรือเบราว์เซอร์ที่ไม่มีรหัสลับ</translation>
+    </message>
+    <message>
+        <source>A public client has no secret and must sign users in with PKCE (S256). Choose it for apps installed on devices and for single-page web applications. The type cannot be changed later.</source>
+        <translation>ไคลเอนต์สาธารณะไม่มีรหัสลับและต้องให้ผู้ใช้ลงชื่อเข้าใช้ด้วย PKCE (S256) เลือกประเภทนี้สำหรับแอปที่ติดตั้งบนอุปกรณ์และเว็บแอปพลิเคชันหน้าเดียว ไม่สามารถเปลี่ยนประเภทในภายหลังได้</translation>
+    </message>
+    <message>
+        <source>Leave empty for a random identifier. A public application that is the same everywhere, such as the Exponential App, uses a fixed one (exponential-app): 3 to 64 letters, digits, dots, hyphens or underscores.</source>
+        <translation>เว้นว่างไว้เพื่อใช้ตัวระบุแบบสุ่ม แอปพลิเคชันสาธารณะที่เหมือนกันทุกที่ เช่น Exponential App จะใช้ตัวระบุคงที่ (exponential-app): ตัวอักษร ตัวเลข จุด ยัติภังค์ หรือขีดล่าง 3 ถึง 64 ตัว</translation>
+    </message>
+    <message>
+        <source>Redirect URIs</source>
+        <translation>URI การเปลี่ยนเส้นทาง</translation>
+    </message>
+    <message>
+        <source>One address per line. Authorization codes and tokens are only ever sent to one of these addresses, compared exactly; an http address on 127.0.0.1 or [::1] matches with any port (desktop applications). A public client may use https, a loopback address or a scheme in reverse domain order, such as com.example.app:/oauth/callback.</source>
+        <translation>หนึ่งที่อยู่ต่อบรรทัด รหัสการอนุญาตและโทเค็นจะถูกส่งไปยังที่อยู่ใดที่อยู่หนึ่งเหล่านี้เท่านั้น โดยเปรียบเทียบแบบตรงทุกตัว ที่อยู่ http บน 127.0.0.1 หรือ [::1] ตรงกับพอร์ตใดก็ได้ (แอปพลิเคชันเดสก์ท็อป) ไคลเอนต์สาธารณะใช้ https ที่อยู่ลูปแบ็ก หรือสคีมในลำดับโดเมนย้อนกลับได้ เช่น com.example.app:/oauth/callback</translation>
+    </message>
+    <message>
+        <source>None: a public client (PKCE with S256)</source>
+        <translation>ไม่มี: ไคลเอนต์สาธารณะ (PKCE กับ S256)</translation>
+    </message>
+    <message>
+        <source>Name the application, choose its type and give the addresses it receives users back at after they authorized it. Its client identifier and, for a confidential client, its secret are made when you store it, and shown on its page.</source>
+        <translation>ตั้งชื่อแอปพลิเคชัน เลือกประเภท และระบุที่อยู่ที่แอปพลิเคชันส่งผู้ใช้กลับไปหลังจากที่ผู้ใช้อนุญาตแล้ว ตัวระบุไคลเอนต์และรหัสลับ (สำหรับไคลเอนต์แบบลับ) จะถูกสร้างเมื่อคุณบันทึก และแสดงในหน้าของแอปพลิเคชัน</translation>
     </message>
 </context>
 <context>
@@ -87949,6 +88029,580 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>The setting could not be written to %file.</source>
         <translation>ไม่สามารถเขียนการตั้งค่าลงใน %file ได้</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/encryption</name>
+    <message>
+        <source>%count checks failed</source>
+        <translation>การตรวจสอบล้มเหลว %count รายการ</translation>
+    </message>
+    <message>
+        <source>%count orders wait: ./console exp:encryption:shop:reencrypt --shop=%siteaccess --apply</source>
+        <translation>คำสั่งซื้อรออยู่ %count รายการ: ./console exp:encryption:shop:reencrypt --shop=%siteaccess --apply</translation>
+    </message>
+    <message>
+        <source>%count orders were rewritten.</source>
+        <translation>เขียนคำสั่งซื้อใหม่แล้ว %count รายการ</translation>
+    </message>
+    <message>
+        <source>%count records</source>
+        <translation>%count ระเบียน</translation>
+    </message>
+    <message>
+        <source>%days days</source>
+        <translation>%days วัน</translation>
+    </message>
+    <message>
+        <source>A notice with a link</source>
+        <translation>ข้อความแจ้งพร้อมลิงก์</translation>
+    </message>
+    <message>
+        <source>Account data: name, e-mail, addresses, phone, company, VAT id</source>
+        <translation>ข้อมูลบัญชี: ชื่อ อีเมล ที่อยู่ โทรศัพท์ บริษัท เลขประจำตัวผู้เสียภาษีมูลค่าเพิ่ม</translation>
+    </message>
+    <message>
+        <source>Add a public key</source>
+        <translation>เพิ่มคีย์สาธารณะ</translation>
+    </message>
+    <message>
+        <source>Add the key</source>
+        <translation>เพิ่มคีย์</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>ทั้งหมด</translation>
+    </message>
+    <message>
+        <source>An OpenPGP public key block, an SSH public key line (ssh-ed25519 or ssh-rsa) or an X.509 certificate (PEM). Never a private key.</source>
+        <translation>บล็อกคีย์สาธารณะ OpenPGP บรรทัดคีย์สาธารณะ SSH (ssh-ed25519 หรือ ssh-rsa) หรือใบรับรอง X.509 (PEM) ห้ามใช้คีย์ส่วนตัว</translation>
+    </message>
+    <message>
+        <source>As rendered</source>
+        <translation>ตามที่แสดงผล</translation>
+    </message>
+    <message>
+        <source>Attribute</source>
+        <translation>แอตทริบิวต์</translation>
+    </message>
+    <message>
+        <source>Audit</source>
+        <translation>การตรวจสอบ</translation>
+    </message>
+    <message>
+        <source>Back up the secret store key</source>
+        <translation>สำรองคีย์ของที่เก็บความลับ</translation>
+    </message>
+    <message>
+        <source>Check</source>
+        <translation>รายการตรวจ</translation>
+    </message>
+    <message>
+        <source>Choose a driver and a kind of key.</source>
+        <translation>เลือกไดรเวอร์และชนิดของคีย์</translation>
+    </message>
+    <message>
+        <source>Choose the kind of key and paste its public part.</source>
+        <translation>เลือกชนิดของคีย์แล้ววางส่วนสาธารณะของคีย์</translation>
+    </message>
+    <message>
+        <source>Class</source>
+        <translation>คลาส</translation>
+    </message>
+    <message>
+        <source>Class attributes, form submissions and values of extensions stored encrypted, readable only with the policy encryption/decrypt. The keys live in the secret store.</source>
+        <translation>แอตทริบิวต์ของคลาส ข้อมูลที่ส่งจากฟอร์ม และค่าของส่วนขยายที่จัดเก็บแบบเข้ารหัส อ่านได้เฉพาะเมื่อมีนโยบาย encryption/decrypt คีย์อยู่ในที่เก็บความลับ</translation>
+    </message>
+    <message>
+        <source>Context</source>
+        <translation>บริบท</translation>
+    </message>
+    <message>
+        <source>Create the tables</source>
+        <translation>สร้างตาราง</translation>
+    </message>
+    <message>
+        <source>Default driver</source>
+        <translation>ไดรเวอร์เริ่มต้น</translation>
+    </message>
+    <message>
+        <source>Detail</source>
+        <translation>รายละเอียด</translation>
+    </message>
+    <message>
+        <source>Does</source>
+        <translation>ความสามารถ</translation>
+    </message>
+    <message>
+        <source>Driver</source>
+        <translation>ไดรเวอร์</translation>
+    </message>
+    <message>
+        <source>Drivers</source>
+        <translation>ไดรเวอร์ทั้งหมด</translation>
+    </message>
+    <message>
+        <source>E-mail search</source>
+        <translation>การค้นหาอีเมล</translation>
+    </message>
+    <message>
+        <source>Encrypt the orders of this siteaccess</source>
+        <translation>เข้ารหัสคำสั่งซื้อของการเข้าถึงไซต์นี้</translation>
+    </message>
+    <message>
+        <source>Encrypted class attributes</source>
+        <translation>แอตทริบิวต์ของคลาสที่เข้ารหัส</translation>
+    </message>
+    <message>
+        <source>Encryption</source>
+        <translation>การเข้ารหัส</translation>
+    </message>
+    <message>
+        <source>Encryption audit</source>
+        <translation>การตรวจสอบการเข้ารหัส</translation>
+    </message>
+    <message>
+        <source>Enter your password to change the shop encryption.</source>
+        <translation>ป้อนรหัสผ่านของคุณเพื่อเปลี่ยนการเข้ารหัสของร้านค้า</translation>
+    </message>
+    <message>
+        <source>Every check passed</source>
+        <translation>ผ่านการตรวจสอบทุกรายการ</translation>
+    </message>
+    <message>
+        <source>Exact match only (customer list and lookups keep working)</source>
+        <translation>ตรงกันทุกตัวเท่านั้น (รายชื่อลูกค้าและการค้นหายังใช้งานได้)</translation>
+    </message>
+    <message>
+        <source>Extra data of the account handler</source>
+        <translation>ข้อมูลเพิ่มเติมของตัวจัดการบัญชี</translation>
+    </message>
+    <message>
+        <source>Fields</source>
+        <translation>ฟิลด์</translation>
+    </message>
+    <message>
+        <source>Fingerprint</source>
+        <translation>ลายนิ้วมือ</translation>
+    </message>
+    <message>
+        <source>Id</source>
+        <translation>รหัส</translation>
+    </message>
+    <message>
+        <source>If I switch it off: yes, decrypt the stored orders of this siteaccess</source>
+        <translation>หากฉันปิด: ใช่ ถอดรหัสคำสั่งซื้อที่จัดเก็บไว้ของการเข้าถึงไซต์นี้</translation>
+    </message>
+    <message>
+        <source>Key</source>
+        <translation>คีย์</translation>
+    </message>
+    <message>
+        <source>Key pair</source>
+        <translation>คู่คีย์</translation>
+    </message>
+    <message>
+        <source>Keys</source>
+        <translation>คีย์ทั้งหมด</translation>
+    </message>
+    <message>
+        <source>Keys made, settings changed, values re-encrypted, and a summary of the decryptions of each request. Never a value, a key or an envelope. The same lines are in %file.</source>
+        <translation>คีย์ที่สร้าง การตั้งค่าที่เปลี่ยน ค่าที่เข้ารหัสใหม่ และสรุปการถอดรหัสของแต่ละคำขอ ไม่มีค่า คีย์ หรือซองข้อมูลใดๆ บรรทัดเดียวกันอยู่ใน %file</translation>
+    </message>
+    <message>
+        <source>Kind</source>
+        <translation>ชนิด</translation>
+    </message>
+    <message>
+        <source>Label</source>
+        <translation>ป้ายชื่อ</translation>
+    </message>
+    <message>
+        <source>Made</source>
+        <translation>สร้างเมื่อ</translation>
+    </message>
+    <message>
+        <source>Make a key</source>
+        <translation>สร้างคีย์</translation>
+    </message>
+    <message>
+        <source>Make the key</source>
+        <translation>สร้างคีย์นี้</translation>
+    </message>
+    <message>
+        <source>My encryption keys</source>
+        <translation>คีย์เข้ารหัสของฉัน</translation>
+    </message>
+    <message>
+        <source>No class attribute is encrypted yet.</source>
+        <translation>ยังไม่มีแอตทริบิวต์ของคลาสใดที่เข้ารหัส</translation>
+    </message>
+    <message>
+        <source>No key yet. The site key is made on the first encryption.</source>
+        <translation>ยังไม่มีคีย์ คีย์ของไซต์จะถูกสร้างเมื่อเข้ารหัสครั้งแรก</translation>
+    </message>
+    <message>
+        <source>No record yet.</source>
+        <translation>ยังไม่มีระเบียน</translation>
+    </message>
+    <message>
+        <source>Not a public key of that kind.</source>
+        <translation>ไม่ใช่คีย์สาธารณะชนิดนั้น</translation>
+    </message>
+    <message>
+        <source>Not kept</source>
+        <translation>ไม่เก็บไว้</translation>
+    </message>
+    <message>
+        <source>Noted: the secret store key is backed up.</source>
+        <translation>บันทึกแล้ว: สำรองคีย์ของที่เก็บความลับแล้ว</translation>
+    </message>
+    <message>
+        <source>Operation</source>
+        <translation>การดำเนินการ</translation>
+    </message>
+    <message>
+        <source>Option texts of basket and order items (e.g. an engraving)</source>
+        <translation>ข้อความตัวเลือกของรายการในตะกร้าและคำสั่งซื้อ (เช่น การสลัก)</translation>
+    </message>
+    <message>
+        <source>Order mails</source>
+        <translation>อีเมลคำสั่งซื้อ</translation>
+    </message>
+    <message>
+        <source>Order mails to receivers without a key</source>
+        <translation>อีเมลคำสั่งซื้อถึงผู้รับที่ไม่มีคีย์</translation>
+    </message>
+    <message>
+        <source>Owner</source>
+        <translation>เจ้าของ</translation>
+    </message>
+    <message>
+        <source>PHP</source>
+        <translation>PHP</translation>
+    </message>
+    <message>
+        <source>Pages with decrypted values</source>
+        <translation>หน้าที่มีค่าที่ถอดรหัสแล้ว</translation>
+    </message>
+    <message>
+        <source>Public key</source>
+        <translation>คีย์สาธารณะ</translation>
+    </message>
+    <message>
+        <source>Remove personal data after (days, 0: keep)</source>
+        <translation>ลบข้อมูลส่วนบุคคลหลังจาก (วัน, 0: เก็บไว้)</translation>
+    </message>
+    <message>
+        <source>Result</source>
+        <translation>ผลลัพธ์</translation>
+    </message>
+    <message>
+        <source>Retention</source>
+        <translation>การเก็บรักษา</translation>
+    </message>
+    <message>
+        <source>Retire</source>
+        <translation>เลิกใช้</translation>
+    </message>
+    <message>
+        <source>Revoke</source>
+        <translation>เพิกถอน</translation>
+    </message>
+    <message>
+        <source>Run the self-test</source>
+        <translation>เรียกใช้การทดสอบตนเอง</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>บันทึก</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>การค้นหา</translation>
+    </message>
+    <message>
+        <source>Secret</source>
+        <translation>ความลับ</translation>
+    </message>
+    <message>
+        <source>Secret parts are in the secret store and never shown. A retired key still decrypts what it encrypted.</source>
+        <translation>ส่วนที่เป็นความลับอยู่ในที่เก็บความลับและไม่แสดงเลย คีย์ที่เลิกใช้แล้วยังคงถอดรหัสสิ่งที่คีย์นั้นเข้ารหัสไว้ได้</translation>
+    </message>
+    <message>
+        <source>Secret store</source>
+        <translation>ที่เก็บความลับ</translation>
+    </message>
+    <message>
+        <source>Secret: encrypts and decrypts (the site key). Key pair: anyone with the public part encrypts, only this site decrypts. Signing: signatures.</source>
+        <translation>ความลับ: เข้ารหัสและถอดรหัส (คีย์ของไซต์) คู่คีย์: ทุกคนที่มีส่วนสาธารณะเข้ารหัสได้ เฉพาะไซต์นี้ถอดรหัสได้ การลงนาม: ลายเซ็น</translation>
+    </message>
+    <message>
+        <source>Self-test</source>
+        <translation>การทดสอบตนเอง</translation>
+    </message>
+    <message>
+        <source>Setup</source>
+        <translation>ตั้งค่าระบบ</translation>
+    </message>
+    <message>
+        <source>Shop encryption</source>
+        <translation>การเข้ารหัสของร้านค้า</translation>
+    </message>
+    <message>
+        <source>Shop encryption of %siteaccess</source>
+        <translation>การเข้ารหัสของร้านค้าสำหรับ %siteaccess</translation>
+    </message>
+    <message>
+        <source>Signing</source>
+        <translation>การลงนาม</translation>
+    </message>
+    <message>
+        <source>Site key</source>
+        <translation>คีย์ของไซต์</translation>
+    </message>
+    <message>
+        <source>Siteaccess</source>
+        <translation>การเข้าถึงไซต์</translation>
+    </message>
+    <message>
+        <source>Siteaccesses</source>
+        <translation>การเข้าถึงไซต์ทั้งหมด</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>สถานะ</translation>
+    </message>
+    <message>
+        <source>Switching off decrypts the stored orders of %siteaccess. Tick the confirmation to do it.</source>
+        <translation>การปิดจะถอดรหัสคำสั่งซื้อที่จัดเก็บไว้ของ %siteaccess ทำเครื่องหมายที่การยืนยันเพื่อดำเนินการ</translation>
+    </message>
+    <message>
+        <source>Switching on encrypts the existing orders too, in the background when the job queue runs. Payment gateways and order mails get the order before it is stored.</source>
+        <translation>การเปิดจะเข้ารหัสคำสั่งซื้อที่มีอยู่ด้วย ในเบื้องหลังเมื่อคิวงานทำงาน เกตเวย์การชำระเงินและอีเมลคำสั่งซื้อจะได้รับคำสั่งซื้อก่อนที่จะถูกจัดเก็บ</translation>
+    </message>
+    <message>
+        <source>Tables are missing</source>
+        <translation>ไม่มีตาราง</translation>
+    </message>
+    <message>
+        <source>That is a private key. Paste only the public key; keep the private key to yourself.</source>
+        <translation>นั่นคือคีย์ส่วนตัว วางเฉพาะคีย์สาธารณะเท่านั้น เก็บคีย์ส่วนตัวไว้กับตัวคุณเอง</translation>
+    </message>
+    <message>
+        <source>The encryption system needs its tables and the secret store. ./console exp:upgrade --apply creates them, or:</source>
+        <translation>ระบบเข้ารหัสต้องใช้ตารางของตัวเองและที่เก็บความลับ ./console exp:upgrade --apply จะสร้างให้ หรือ:</translation>
+    </message>
+    <message>
+        <source>The existing orders are rewritten in the background (Setup &gt; Job queue).</source>
+        <translation>คำสั่งซื้อที่มีอยู่จะถูกเขียนใหม่ในเบื้องหลัง (ตั้งค่าระบบ &gt; คิวงาน)</translation>
+    </message>
+    <message>
+        <source>The key %id is retired: it still decrypts what it encrypted, nothing new is encrypted with it.</source>
+        <translation>คีย์ %id ถูกเลิกใช้แล้ว: ยังคงถอดรหัสสิ่งที่เข้ารหัสไว้ได้ แต่จะไม่ใช้เข้ารหัสสิ่งใหม่</translation>
+    </message>
+    <message>
+        <source>The key %id was added.</source>
+        <translation>เพิ่มคีย์ %id แล้ว</translation>
+    </message>
+    <message>
+        <source>The key %id was made. Its secret part is in the secret store: back up the secret store key with the database.</source>
+        <translation>สร้างคีย์ %id แล้ว ส่วนที่เป็นความลับอยู่ในที่เก็บความลับ: สำรองคีย์ของที่เก็บความลับไว้พร้อมกับฐานข้อมูล</translation>
+    </message>
+    <message>
+        <source>The key %id was revoked: nothing is encrypted to it any more.</source>
+        <translation>เพิกถอนคีย์ %id แล้ว: จะไม่มีการเข้ารหัสสิ่งใดถึงคีย์นี้อีก</translation>
+    </message>
+    <message>
+        <source>The key %key was made automatically. Every encrypted value depends on the secret store key (EXP_SECRET_KEY or var/secrets/exp_secret.key): keep a copy of it with every database backup, in a safe place of its own.</source>
+        <translation>สร้างคีย์ %key โดยอัตโนมัติแล้ว ค่าที่เข้ารหัสทุกค่าขึ้นอยู่กับคีย์ของที่เก็บความลับ (EXP_SECRET_KEY หรือ var/secrets/exp_secret.key): เก็บสำเนาไว้พร้อมกับการสำรองฐานข้อมูลทุกครั้ง ในที่ปลอดภัยแยกต่างหาก</translation>
+    </message>
+    <message>
+        <source>The key could not be kept.</source>
+        <translation>ไม่สามารถเก็บคีย์ได้</translation>
+    </message>
+    <message>
+        <source>The key could not be made: %reason</source>
+        <translation>ไม่สามารถสร้างคีย์ได้: %reason</translation>
+    </message>
+    <message>
+        <source>The key is backed up</source>
+        <translation>สำรองคีย์แล้ว</translation>
+    </message>
+    <message>
+        <source>The personal data of the orders of a shop siteaccess stored encrypted under its own key. Off by default; one switch per siteaccess.</source>
+        <translation>ข้อมูลส่วนบุคคลของคำสั่งซื้อของการเข้าถึงไซต์ร้านค้าจัดเก็บแบบเข้ารหัสด้วยคีย์ของตัวเอง ปิดไว้เป็นค่าเริ่มต้น หนึ่งสวิตช์ต่อหนึ่งการเข้าถึงไซต์</translation>
+    </message>
+    <message>
+        <source>The settings could not be written: %reason</source>
+        <translation>ไม่สามารถเขียนการตั้งค่าได้: %reason</translation>
+    </message>
+    <message>
+        <source>The shop encryption of %siteaccess was saved.</source>
+        <translation>บันทึกการเข้ารหัสของร้านค้าสำหรับ %siteaccess แล้ว</translation>
+    </message>
+    <message>
+        <source>The siteaccess’s own key (made on first use)</source>
+        <translation>คีย์ของการเข้าถึงไซต์เอง (สร้างเมื่อใช้งานครั้งแรก)</translation>
+    </message>
+    <message>
+        <source>The table exp_encryption_audit is missing: ./console exp:upgrade --apply.</source>
+        <translation>ไม่มีตาราง exp_encryption_audit: ./console exp:upgrade --apply</translation>
+    </message>
+    <message>
+        <source>The tables were created.</source>
+        <translation>สร้างตารางแล้ว</translation>
+    </message>
+    <message>
+        <source>Tick the box beside the key to retire it.</source>
+        <translation>ทำเครื่องหมายที่ช่องข้างคีย์เพื่อเลิกใช้คีย์นั้น</translation>
+    </message>
+    <message>
+        <source>Time</source>
+        <translation>เวลา</translation>
+    </message>
+    <message>
+        <source>Turned on with the Encrypt checkbox of the class edit. ./console exp:encryption:reencrypt --class-attribute=&lt;id&gt; --apply encrypts the values stored before.</source>
+        <translation>เปิดใช้ด้วยช่องทำเครื่องหมาย เข้ารหัส ในการแก้ไขคลาส ./console exp:encryption:reencrypt --class-attribute=&lt;id&gt; --apply จะเข้ารหัสค่าที่จัดเก็บไว้ก่อนหน้า</translation>
+    </message>
+    <message>
+        <source>User</source>
+        <translation>ผู้ใช้</translation>
+    </message>
+    <message>
+        <source>Uses</source>
+        <translation>ใช้</translation>
+    </message>
+    <message>
+        <source>Values</source>
+        <translation>ค่า</translation>
+    </message>
+    <message>
+        <source>When</source>
+        <translation>เมื่อ</translation>
+    </message>
+    <message>
+        <source>Yes, retire %id</source>
+        <translation>ใช่ เลิกใช้ %id</translation>
+    </message>
+    <message>
+        <source>You have no key yet.</source>
+        <translation>คุณยังไม่มีคีย์</translation>
+    </message>
+    <message>
+        <source>Your password (verify it’s you)</source>
+        <translation>รหัสผ่านของคุณ (ยืนยันว่าเป็นคุณ)</translation>
+    </message>
+    <message>
+        <source>Your public keys: mail and values for you are encrypted to them, and only you can read them with your private key.</source>
+        <translation>คีย์สาธารณะของคุณ: อีเมลและค่าสำหรับคุณจะถูกเข้ารหัสถึงคีย์เหล่านี้ และมีเพียงคุณที่อ่านได้ด้วยคีย์ส่วนตัวของคุณ</translation>
+    </message>
+    <message>
+        <source>active</source>
+        <translation>ใช้งานอยู่</translation>
+    </message>
+    <message>
+        <source>and the table exp_encryption_audit</source>
+        <translation>และตาราง exp_encryption_audit</translation>
+    </message>
+    <message>
+        <source>as rendered</source>
+        <translation>ตามที่แสดงผล</translation>
+    </message>
+    <message>
+        <source>available</source>
+        <translation>พร้อมใช้งาน</translation>
+    </message>
+    <message>
+        <source>cached like any page</source>
+        <translation>แคชเหมือนหน้าอื่นๆ</translation>
+    </message>
+    <message>
+        <source>encrypted or notice</source>
+        <translation>เข้ารหัสหรือข้อความแจ้ง</translation>
+    </message>
+    <message>
+        <source>exact match only</source>
+        <translation>ตรงกันทุกตัวเท่านั้น</translation>
+    </message>
+    <message>
+        <source>fail</source>
+        <translation>ล้มเหลว</translation>
+    </message>
+    <message>
+        <source>kept</source>
+        <translation>เก็บไว้</translation>
+    </message>
+    <message>
+        <source>kept by no cache</source>
+        <translation>ไม่มีแคชใดเก็บไว้</translation>
+    </message>
+    <message>
+        <source>kept by the browser only</source>
+        <translation>เก็บไว้โดยเบราว์เซอร์เท่านั้น</translation>
+    </message>
+    <message>
+        <source>key file</source>
+        <translation>ไฟล์คีย์</translation>
+    </message>
+    <message>
+        <source>made on the first encryption</source>
+        <translation>สร้างเมื่อเข้ารหัสครั้งแรก</translation>
+    </message>
+    <message>
+        <source>missing</source>
+        <translation>ไม่มี</translation>
+    </message>
+    <message>
+        <source>not available</source>
+        <translation>ไม่พร้อมใช้งาน</translation>
+    </message>
+    <message>
+        <source>not indexed</source>
+        <translation>ไม่จัดทำดัชนี</translation>
+    </message>
+    <message>
+        <source>off</source>
+        <translation>ปิด</translation>
+    </message>
+    <message>
+        <source>off: nothing new is encrypted</source>
+        <translation>ปิด: ไม่มีการเข้ารหัสสิ่งใหม่</translation>
+    </message>
+    <message>
+        <source>on</source>
+        <translation>เปิด</translation>
+    </message>
+    <message>
+        <source>pass</source>
+        <translation>ผ่าน</translation>
+    </message>
+    <message>
+        <source>plain text</source>
+        <translation>ข้อความธรรมดา</translation>
+    </message>
+    <message>
+        <source>ready</source>
+        <translation>พร้อม</translation>
+    </message>
+    <message>
+        <source>retired</source>
+        <translation>เลิกใช้แล้ว</translation>
+    </message>
+    <message>
+        <source>revoked</source>
+        <translation>เพิกถอนแล้ว</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/encryption</name>
+    <message>
+        <source>This value is encrypted. Sign in to read it: %url</source>
+        <translation>ค่านี้ถูกเข้ารหัส เข้าสู่ระบบเพื่ออ่าน: %url</translation>
+    </message>
+    <message>
+        <source>Your order %number was received. Its details are kept encrypted; read them after signing in: %url</source>
+        <translation>ได้รับคำสั่งซื้อ %number ของคุณแล้ว รายละเอียดถูกเก็บแบบเข้ารหัส อ่านได้หลังเข้าสู่ระบบ: %url</translation>
     </message>
 </context>
 </TS>

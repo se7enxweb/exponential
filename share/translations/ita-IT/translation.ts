@@ -640,6 +640,34 @@
         <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
         <translation>Quando premi OK, questi campi escono dalla classe. I client dell&apos;API dei contenuti e di GraphQL li mantengono come campi deprecati che restituiscono null fino alla prossima versione, poi scompaiono:</translation>
     </message>
+    <message>
+        <source>Encrypt</source>
+        <translation>Crittografa</translation>
+    </message>
+    <message>
+        <source>Exact match only</source>
+        <translation>Solo corrispondenza esatta</translation>
+    </message>
+    <message>
+        <source>Not indexed</source>
+        <translation>Non indicizzato</translation>
+    </message>
+    <message>
+        <source>Plain text (the index is not encrypted)</source>
+        <translation>Testo in chiaro (l'indice non è crittografato)</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Ricerca</translation>
+    </message>
+    <message>
+        <source>Store the values of this attribute encrypted. Only users with the policy encryption/decrypt see them; search, sorting and object names do not use them.</source>
+        <translation>Memorizza i valori di questo attributo crittografati. Solo gli utenti con la politica di accesso encryption/decrypt li vedono; ricerca, ordinamento e nomi degli oggetti non li usano.</translation>
+    </message>
+    <message>
+        <source>What the search index gets of an encrypted value.</source>
+        <translation>Cosa riceve l'indice di ricerca di un valore crittografato.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>
@@ -16043,6 +16071,14 @@ Nota: I pacchetti non verranno disinstallati.</translation>
     <message>
         <source>What the installation reports to install.exponential.earth, the last report, and the switch.</source>
         <translation>Cosa l'installazione comunica a install.exponential.earth, l'ultimo rapporto e l'interruttore.</translation>
+    </message>
+    <message>
+        <source>Encrypted attributes and form submissions, the keys, the drivers, the self-test and the audit.</source>
+        <translation>Attributi e invii di moduli crittografati, le chiavi, i driver, l'autotest e l'audit.</translation>
+    </message>
+    <message>
+        <source>Encryption</source>
+        <translation>Crittografia</translation>
     </message>
 </context>
 <context>
@@ -48176,6 +48212,14 @@ per attivare il tuo account.</translation>
         <source>The application %application_name% has requested access to this website on your behalf.</source>
         <translation>L&apos;applicazione %application_name% ha richiesto accesso a questo sito web per tuo conto.</translation>
     </message>
+    <message>
+        <source>After you authorize it, you are sent back to %target.</source>
+        <translation>Dopo averla autorizzata, verrai rimandato a %target.</translation>
+    </message>
+    <message>
+        <source>an app on this device</source>
+        <translation>un&apos;app su questo dispositivo</translation>
+    </message>
 </context>
 <context>
     <name>extension/oauth/authorize</name>
@@ -63533,6 +63577,42 @@ Devi cambiare la classe del nodo usando la funzione di scambio.</translation>
     <message>
         <source>Required</source>
         <translation>Obbligatorio</translation>
+    </message>
+    <message>
+        <source>Client type</source>
+        <translation>Tipo di client</translation>
+    </message>
+    <message>
+        <source>Confidential: a server application that keeps a client secret</source>
+        <translation>Riservato: un&apos;applicazione server che conserva un segreto client</translation>
+    </message>
+    <message>
+        <source>Public: a mobile, desktop or browser application without a secret</source>
+        <translation>Pubblico: un&apos;applicazione mobile, desktop o browser senza segreto</translation>
+    </message>
+    <message>
+        <source>A public client has no secret and must sign users in with PKCE (S256). Choose it for apps installed on devices and for single-page web applications. The type cannot be changed later.</source>
+        <translation>Un client pubblico non ha segreto e deve far accedere gli utenti con PKCE (S256). Sceglilo per le app installate sui dispositivi e per le applicazioni web a pagina singola. Il tipo non può essere modificato in seguito.</translation>
+    </message>
+    <message>
+        <source>Leave empty for a random identifier. A public application that is the same everywhere, such as the Exponential App, uses a fixed one (exponential-app): 3 to 64 letters, digits, dots, hyphens or underscores.</source>
+        <translation>Lascia vuoto per un identificatore casuale. Un&apos;applicazione pubblica uguale ovunque, come la Exponential App, usa un identificatore fisso (exponential-app): da 3 a 64 lettere, cifre, punti, trattini o trattini bassi.</translation>
+    </message>
+    <message>
+        <source>Redirect URIs</source>
+        <translation>URI di reindirizzamento</translation>
+    </message>
+    <message>
+        <source>One address per line. Authorization codes and tokens are only ever sent to one of these addresses, compared exactly; an http address on 127.0.0.1 or [::1] matches with any port (desktop applications). A public client may use https, a loopback address or a scheme in reverse domain order, such as com.example.app:/oauth/callback.</source>
+        <translation>Un indirizzo per riga. Codici di autorizzazione e token vengono inviati solo a uno di questi indirizzi, confrontati esattamente; un indirizzo http su 127.0.0.1 o [::1] corrisponde con qualsiasi porta (applicazioni desktop). Un client pubblico può usare https, un indirizzo di loopback o uno schema in ordine di dominio inverso, come com.example.app:/oauth/callback.</translation>
+    </message>
+    <message>
+        <source>None: a public client (PKCE with S256)</source>
+        <translation>Nessuna: un client pubblico (PKCE con S256)</translation>
+    </message>
+    <message>
+        <source>Name the application, choose its type and give the addresses it receives users back at after they authorized it. Its client identifier and, for a confidential client, its secret are made when you store it, and shown on its page.</source>
+        <translation>Dai un nome all&apos;applicazione, scegli il suo tipo e indica gli indirizzi a cui riporta gli utenti dopo che l&apos;hanno autorizzata. Il suo identificatore del client e, per un client riservato, il suo segreto vengono creati al salvataggio e mostrati nella sua pagina.</translation>
     </message>
 </context>
 <context>
@@ -89356,6 +89436,580 @@ Devi cambiare la classe del nodo usando la funzione di scambio.</translation>
     <message>
         <source>%name holds the edit lock until %expires. Your changes stay in your draft.</source>
         <translation>%name detiene il blocco di modifica fino alle %expires. Le tue modifiche restano nella tua bozza.</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/encryption</name>
+    <message>
+        <source>%count checks failed</source>
+        <translation>%count controlli non riusciti</translation>
+    </message>
+    <message>
+        <source>%count orders wait: ./console exp:encryption:shop:reencrypt --shop=%siteaccess --apply</source>
+        <translation>%count ordini in attesa: ./console exp:encryption:shop:reencrypt --shop=%siteaccess --apply</translation>
+    </message>
+    <message>
+        <source>%count orders were rewritten.</source>
+        <translation>%count ordini sono stati riscritti.</translation>
+    </message>
+    <message>
+        <source>%count records</source>
+        <translation>%count record</translation>
+    </message>
+    <message>
+        <source>%days days</source>
+        <translation>%days giorni</translation>
+    </message>
+    <message>
+        <source>A notice with a link</source>
+        <translation>Un avviso con un link</translation>
+    </message>
+    <message>
+        <source>Account data: name, e-mail, addresses, phone, company, VAT id</source>
+        <translation>Dati dell'account: nome, e-mail, indirizzi, telefono, azienda, partita IVA</translation>
+    </message>
+    <message>
+        <source>Add a public key</source>
+        <translation>Aggiungi una chiave pubblica</translation>
+    </message>
+    <message>
+        <source>Add the key</source>
+        <translation>Aggiungi la chiave</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Tutti</translation>
+    </message>
+    <message>
+        <source>An OpenPGP public key block, an SSH public key line (ssh-ed25519 or ssh-rsa) or an X.509 certificate (PEM). Never a private key.</source>
+        <translation>Un blocco di chiave pubblica OpenPGP, una riga di chiave pubblica SSH (ssh-ed25519 o ssh-rsa) o un certificato X.509 (PEM). Mai una chiave privata.</translation>
+    </message>
+    <message>
+        <source>As rendered</source>
+        <translation>Come visualizzato</translation>
+    </message>
+    <message>
+        <source>Attribute</source>
+        <translation>Attributo</translation>
+    </message>
+    <message>
+        <source>Audit</source>
+        <translation>Audit</translation>
+    </message>
+    <message>
+        <source>Back up the secret store key</source>
+        <translation>Esegui il backup della chiave dell'archivio dei segreti</translation>
+    </message>
+    <message>
+        <source>Check</source>
+        <translation>Controllo</translation>
+    </message>
+    <message>
+        <source>Choose a driver and a kind of key.</source>
+        <translation>Scegli un driver e un tipo di chiave.</translation>
+    </message>
+    <message>
+        <source>Choose the kind of key and paste its public part.</source>
+        <translation>Scegli il tipo di chiave e incolla la sua parte pubblica.</translation>
+    </message>
+    <message>
+        <source>Class</source>
+        <translation>Classe</translation>
+    </message>
+    <message>
+        <source>Class attributes, form submissions and values of extensions stored encrypted, readable only with the policy encryption/decrypt. The keys live in the secret store.</source>
+        <translation>Attributi di classe, invii di moduli e valori delle estensioni memorizzati crittografati, leggibili solo con la politica di accesso encryption/decrypt. Le chiavi si trovano nell'archivio dei segreti.</translation>
+    </message>
+    <message>
+        <source>Context</source>
+        <translation>Contesto</translation>
+    </message>
+    <message>
+        <source>Create the tables</source>
+        <translation>Crea le tabelle</translation>
+    </message>
+    <message>
+        <source>Default driver</source>
+        <translation>Driver predefinito</translation>
+    </message>
+    <message>
+        <source>Detail</source>
+        <translation>Dettaglio</translation>
+    </message>
+    <message>
+        <source>Does</source>
+        <translation>Cosa fa</translation>
+    </message>
+    <message>
+        <source>Driver</source>
+        <translation>Driver</translation>
+    </message>
+    <message>
+        <source>Drivers</source>
+        <translation>Driver</translation>
+    </message>
+    <message>
+        <source>E-mail search</source>
+        <translation>Ricerca per e-mail</translation>
+    </message>
+    <message>
+        <source>Encrypt the orders of this siteaccess</source>
+        <translation>Crittografa gli ordini di questo siteaccess</translation>
+    </message>
+    <message>
+        <source>Encrypted class attributes</source>
+        <translation>Attributi di classe crittografati</translation>
+    </message>
+    <message>
+        <source>Encryption</source>
+        <translation>Crittografia</translation>
+    </message>
+    <message>
+        <source>Encryption audit</source>
+        <translation>Audit della crittografia</translation>
+    </message>
+    <message>
+        <source>Enter your password to change the shop encryption.</source>
+        <translation>Inserisci la tua password per modificare la crittografia del negozio.</translation>
+    </message>
+    <message>
+        <source>Every check passed</source>
+        <translation>Tutti i controlli superati</translation>
+    </message>
+    <message>
+        <source>Exact match only (customer list and lookups keep working)</source>
+        <translation>Solo corrispondenza esatta (l'elenco clienti e le ricerche continuano a funzionare)</translation>
+    </message>
+    <message>
+        <source>Extra data of the account handler</source>
+        <translation>Dati aggiuntivi del gestore dell'account</translation>
+    </message>
+    <message>
+        <source>Fields</source>
+        <translation>Campi</translation>
+    </message>
+    <message>
+        <source>Fingerprint</source>
+        <translation>Impronta</translation>
+    </message>
+    <message>
+        <source>Id</source>
+        <translation>ID</translation>
+    </message>
+    <message>
+        <source>If I switch it off: yes, decrypt the stored orders of this siteaccess</source>
+        <translation>Se la disattivo: sì, decrittografa gli ordini memorizzati di questo siteaccess</translation>
+    </message>
+    <message>
+        <source>Key</source>
+        <translation>Chiave</translation>
+    </message>
+    <message>
+        <source>Key pair</source>
+        <translation>Coppia di chiavi</translation>
+    </message>
+    <message>
+        <source>Keys</source>
+        <translation>Chiavi</translation>
+    </message>
+    <message>
+        <source>Keys made, settings changed, values re-encrypted, and a summary of the decryptions of each request. Never a value, a key or an envelope. The same lines are in %file.</source>
+        <translation>Chiavi create, impostazioni modificate, valori ricrittografati e un riepilogo delle decrittografie di ogni richiesta. Mai un valore, una chiave o una busta. Le stesse righe sono in %file.</translation>
+    </message>
+    <message>
+        <source>Kind</source>
+        <translation>Tipo</translation>
+    </message>
+    <message>
+        <source>Label</source>
+        <translation>Etichetta</translation>
+    </message>
+    <message>
+        <source>Made</source>
+        <translation>Creata</translation>
+    </message>
+    <message>
+        <source>Make a key</source>
+        <translation>Crea una chiave</translation>
+    </message>
+    <message>
+        <source>Make the key</source>
+        <translation>Crea la chiave</translation>
+    </message>
+    <message>
+        <source>My encryption keys</source>
+        <translation>Le mie chiavi di crittografia</translation>
+    </message>
+    <message>
+        <source>No class attribute is encrypted yet.</source>
+        <translation>Nessun attributo di classe è ancora crittografato.</translation>
+    </message>
+    <message>
+        <source>No key yet. The site key is made on the first encryption.</source>
+        <translation>Ancora nessuna chiave. La chiave del sito viene creata alla prima crittografia.</translation>
+    </message>
+    <message>
+        <source>No record yet.</source>
+        <translation>Ancora nessun record.</translation>
+    </message>
+    <message>
+        <source>Not a public key of that kind.</source>
+        <translation>Non è una chiave pubblica di quel tipo.</translation>
+    </message>
+    <message>
+        <source>Not kept</source>
+        <translation>Non conservato</translation>
+    </message>
+    <message>
+        <source>Noted: the secret store key is backed up.</source>
+        <translation>Annotato: il backup della chiave dell'archivio dei segreti è stato eseguito.</translation>
+    </message>
+    <message>
+        <source>Operation</source>
+        <translation>Operazione</translation>
+    </message>
+    <message>
+        <source>Option texts of basket and order items (e.g. an engraving)</source>
+        <translation>Testi delle opzioni degli articoli del carrello e dell'ordine (ad es. un'incisione)</translation>
+    </message>
+    <message>
+        <source>Order mails</source>
+        <translation>E-mail degli ordini</translation>
+    </message>
+    <message>
+        <source>Order mails to receivers without a key</source>
+        <translation>E-mail degli ordini a destinatari senza chiave</translation>
+    </message>
+    <message>
+        <source>Owner</source>
+        <translation>Proprietario</translation>
+    </message>
+    <message>
+        <source>PHP</source>
+        <translation>PHP</translation>
+    </message>
+    <message>
+        <source>Pages with decrypted values</source>
+        <translation>Pagine con valori decrittografati</translation>
+    </message>
+    <message>
+        <source>Public key</source>
+        <translation>Chiave pubblica</translation>
+    </message>
+    <message>
+        <source>Remove personal data after (days, 0: keep)</source>
+        <translation>Rimuovi i dati personali dopo (giorni, 0: conserva)</translation>
+    </message>
+    <message>
+        <source>Result</source>
+        <translation>Risultato</translation>
+    </message>
+    <message>
+        <source>Retention</source>
+        <translation>Conservazione</translation>
+    </message>
+    <message>
+        <source>Retire</source>
+        <translation>Ritira</translation>
+    </message>
+    <message>
+        <source>Revoke</source>
+        <translation>Revoca</translation>
+    </message>
+    <message>
+        <source>Run the self-test</source>
+        <translation>Esegui l'autotest</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Salva</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Cerca</translation>
+    </message>
+    <message>
+        <source>Secret</source>
+        <translation>Segreta</translation>
+    </message>
+    <message>
+        <source>Secret parts are in the secret store and never shown. A retired key still decrypts what it encrypted.</source>
+        <translation>Le parti segrete sono nell'archivio dei segreti e non vengono mai mostrate. Una chiave ritirata decrittografa ancora ciò che ha crittografato.</translation>
+    </message>
+    <message>
+        <source>Secret store</source>
+        <translation>Archivio dei segreti</translation>
+    </message>
+    <message>
+        <source>Secret: encrypts and decrypts (the site key). Key pair: anyone with the public part encrypts, only this site decrypts. Signing: signatures.</source>
+        <translation>Segreta: crittografa e decrittografa (la chiave del sito). Coppia di chiavi: chiunque abbia la parte pubblica crittografa, solo questo sito decrittografa. Firma: firme.</translation>
+    </message>
+    <message>
+        <source>Self-test</source>
+        <translation>Autotest</translation>
+    </message>
+    <message>
+        <source>Setup</source>
+        <translation>Impostazioni</translation>
+    </message>
+    <message>
+        <source>Shop encryption</source>
+        <translation>Crittografia del negozio</translation>
+    </message>
+    <message>
+        <source>Shop encryption of %siteaccess</source>
+        <translation>Crittografia del negozio di %siteaccess</translation>
+    </message>
+    <message>
+        <source>Signing</source>
+        <translation>Firma</translation>
+    </message>
+    <message>
+        <source>Site key</source>
+        <translation>Chiave del sito</translation>
+    </message>
+    <message>
+        <source>Siteaccess</source>
+        <translation>Siteaccess</translation>
+    </message>
+    <message>
+        <source>Siteaccesses</source>
+        <translation>Siteaccess</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Stato</translation>
+    </message>
+    <message>
+        <source>Switching off decrypts the stored orders of %siteaccess. Tick the confirmation to do it.</source>
+        <translation>La disattivazione decrittografa gli ordini memorizzati di %siteaccess. Spunta la conferma per procedere.</translation>
+    </message>
+    <message>
+        <source>Switching on encrypts the existing orders too, in the background when the job queue runs. Payment gateways and order mails get the order before it is stored.</source>
+        <translation>L'attivazione crittografa anche gli ordini esistenti, in background quando viene eseguita la coda dei job. I gateway di pagamento e le e-mail degli ordini ricevono l'ordine prima che venga memorizzato.</translation>
+    </message>
+    <message>
+        <source>Tables are missing</source>
+        <translation>Mancano delle tabelle</translation>
+    </message>
+    <message>
+        <source>That is a private key. Paste only the public key; keep the private key to yourself.</source>
+        <translation>Questa è una chiave privata. Incolla solo la chiave pubblica; tieni per te la chiave privata.</translation>
+    </message>
+    <message>
+        <source>The encryption system needs its tables and the secret store. ./console exp:upgrade --apply creates them, or:</source>
+        <translation>Il sistema di crittografia ha bisogno delle sue tabelle e dell'archivio dei segreti. ./console exp:upgrade --apply li crea, oppure:</translation>
+    </message>
+    <message>
+        <source>The existing orders are rewritten in the background (Setup &gt; Job queue).</source>
+        <translation>Gli ordini esistenti vengono riscritti in background (Impostazioni &gt; Coda dei job).</translation>
+    </message>
+    <message>
+        <source>The key %id is retired: it still decrypts what it encrypted, nothing new is encrypted with it.</source>
+        <translation>La chiave %id è ritirata: decrittografa ancora ciò che ha crittografato, nulla di nuovo viene crittografato con essa.</translation>
+    </message>
+    <message>
+        <source>The key %id was added.</source>
+        <translation>La chiave %id è stata aggiunta.</translation>
+    </message>
+    <message>
+        <source>The key %id was made. Its secret part is in the secret store: back up the secret store key with the database.</source>
+        <translation>La chiave %id è stata creata. La sua parte segreta è nell'archivio dei segreti: esegui il backup della chiave dell'archivio dei segreti insieme al database.</translation>
+    </message>
+    <message>
+        <source>The key %id was revoked: nothing is encrypted to it any more.</source>
+        <translation>La chiave %id è stata revocata: nulla viene più crittografato per essa.</translation>
+    </message>
+    <message>
+        <source>The key %key was made automatically. Every encrypted value depends on the secret store key (EXP_SECRET_KEY or var/secrets/exp_secret.key): keep a copy of it with every database backup, in a safe place of its own.</source>
+        <translation>La chiave %key è stata creata automaticamente. Ogni valore crittografato dipende dalla chiave dell'archivio dei segreti (EXP_SECRET_KEY o var/secrets/exp_secret.key): conservane una copia con ogni backup del database, in un luogo sicuro separato.</translation>
+    </message>
+    <message>
+        <source>The key could not be kept.</source>
+        <translation>Impossibile conservare la chiave.</translation>
+    </message>
+    <message>
+        <source>The key could not be made: %reason</source>
+        <translation>Impossibile creare la chiave: %reason</translation>
+    </message>
+    <message>
+        <source>The key is backed up</source>
+        <translation>Il backup della chiave è stato eseguito</translation>
+    </message>
+    <message>
+        <source>The personal data of the orders of a shop siteaccess stored encrypted under its own key. Off by default; one switch per siteaccess.</source>
+        <translation>I dati personali degli ordini di un siteaccess del negozio memorizzati crittografati con una chiave propria. Disattivato per impostazione predefinita; un interruttore per siteaccess.</translation>
+    </message>
+    <message>
+        <source>The settings could not be written: %reason</source>
+        <translation>Impossibile scrivere le impostazioni: %reason</translation>
+    </message>
+    <message>
+        <source>The shop encryption of %siteaccess was saved.</source>
+        <translation>La crittografia del negozio di %siteaccess è stata salvata.</translation>
+    </message>
+    <message>
+        <source>The siteaccess’s own key (made on first use)</source>
+        <translation>La chiave propria del siteaccess (creata al primo utilizzo)</translation>
+    </message>
+    <message>
+        <source>The table exp_encryption_audit is missing: ./console exp:upgrade --apply.</source>
+        <translation>Manca la tabella exp_encryption_audit: ./console exp:upgrade --apply.</translation>
+    </message>
+    <message>
+        <source>The tables were created.</source>
+        <translation>Le tabelle sono state create.</translation>
+    </message>
+    <message>
+        <source>Tick the box beside the key to retire it.</source>
+        <translation>Spunta la casella accanto alla chiave per ritirarla.</translation>
+    </message>
+    <message>
+        <source>Time</source>
+        <translation>Ora</translation>
+    </message>
+    <message>
+        <source>Turned on with the Encrypt checkbox of the class edit. ./console exp:encryption:reencrypt --class-attribute=&lt;id&gt; --apply encrypts the values stored before.</source>
+        <translation>Si attiva con la casella Crittografa nella modifica della classe. ./console exp:encryption:reencrypt --class-attribute=&lt;id&gt; --apply crittografa i valori memorizzati in precedenza.</translation>
+    </message>
+    <message>
+        <source>User</source>
+        <translation>Utente</translation>
+    </message>
+    <message>
+        <source>Uses</source>
+        <translation>Utilizzi</translation>
+    </message>
+    <message>
+        <source>Values</source>
+        <translation>Valori</translation>
+    </message>
+    <message>
+        <source>When</source>
+        <translation>Quando</translation>
+    </message>
+    <message>
+        <source>Yes, retire %id</source>
+        <translation>Sì, ritira %id</translation>
+    </message>
+    <message>
+        <source>You have no key yet.</source>
+        <translation>Non hai ancora nessuna chiave.</translation>
+    </message>
+    <message>
+        <source>Your password (verify it’s you)</source>
+        <translation>La tua password (verifica che sei tu)</translation>
+    </message>
+    <message>
+        <source>Your public keys: mail and values for you are encrypted to them, and only you can read them with your private key.</source>
+        <translation>Le tue chiavi pubbliche: la posta e i valori per te vengono crittografati con esse, e solo tu puoi leggerli con la tua chiave privata.</translation>
+    </message>
+    <message>
+        <source>active</source>
+        <translation>attiva</translation>
+    </message>
+    <message>
+        <source>and the table exp_encryption_audit</source>
+        <translation>e la tabella exp_encryption_audit</translation>
+    </message>
+    <message>
+        <source>as rendered</source>
+        <translation>come visualizzato</translation>
+    </message>
+    <message>
+        <source>available</source>
+        <translation>disponibile</translation>
+    </message>
+    <message>
+        <source>cached like any page</source>
+        <translation>in cache come qualsiasi pagina</translation>
+    </message>
+    <message>
+        <source>encrypted or notice</source>
+        <translation>crittografato o avviso</translation>
+    </message>
+    <message>
+        <source>exact match only</source>
+        <translation>solo corrispondenza esatta</translation>
+    </message>
+    <message>
+        <source>fail</source>
+        <translation>non riuscito</translation>
+    </message>
+    <message>
+        <source>kept</source>
+        <translation>conservato</translation>
+    </message>
+    <message>
+        <source>kept by no cache</source>
+        <translation>non conservato da alcuna cache</translation>
+    </message>
+    <message>
+        <source>kept by the browser only</source>
+        <translation>conservato solo dal browser</translation>
+    </message>
+    <message>
+        <source>key file</source>
+        <translation>file della chiave</translation>
+    </message>
+    <message>
+        <source>made on the first encryption</source>
+        <translation>creata alla prima crittografia</translation>
+    </message>
+    <message>
+        <source>missing</source>
+        <translation>mancante</translation>
+    </message>
+    <message>
+        <source>not available</source>
+        <translation>non disponibile</translation>
+    </message>
+    <message>
+        <source>not indexed</source>
+        <translation>non indicizzato</translation>
+    </message>
+    <message>
+        <source>off</source>
+        <translation>disattivato</translation>
+    </message>
+    <message>
+        <source>off: nothing new is encrypted</source>
+        <translation>disattivato: nulla di nuovo viene crittografato</translation>
+    </message>
+    <message>
+        <source>on</source>
+        <translation>attivato</translation>
+    </message>
+    <message>
+        <source>pass</source>
+        <translation>superato</translation>
+    </message>
+    <message>
+        <source>plain text</source>
+        <translation>testo in chiaro</translation>
+    </message>
+    <message>
+        <source>ready</source>
+        <translation>pronto</translation>
+    </message>
+    <message>
+        <source>retired</source>
+        <translation>ritirata</translation>
+    </message>
+    <message>
+        <source>revoked</source>
+        <translation>revocata</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/encryption</name>
+    <message>
+        <source>This value is encrypted. Sign in to read it: %url</source>
+        <translation>Questo valore è crittografato. Accedi per leggerlo: %url</translation>
+    </message>
+    <message>
+        <source>Your order %number was received. Its details are kept encrypted; read them after signing in: %url</source>
+        <translation>Il tuo ordine %number è stato ricevuto. I suoi dettagli sono conservati crittografati; leggili dopo aver effettuato l'accesso: %url</translation>
     </message>
 </context>
 </TS>

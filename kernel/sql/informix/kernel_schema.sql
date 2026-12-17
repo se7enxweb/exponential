@@ -1091,6 +1091,7 @@ CREATE TABLE ezprest_authcode (
   code_challenge_method VARCHAR(40) DEFAULT NULL,
   expirytime BIGINT DEFAULT 0 NOT NULL,
   id LVARCHAR(800) DEFAULT '' NOT NULL,
+  redirect_uri LVARCHAR(29006),
   scope LVARCHAR(800) DEFAULT NULL,
   user_id INTEGER DEFAULT 0 NOT NULL
 );
@@ -1110,11 +1111,12 @@ CREATE TABLE ezprest_clients (
   client_id LVARCHAR(800) DEFAULT NULL,
   client_secret LVARCHAR(800) DEFAULT NULL,
   created INTEGER DEFAULT 0 NOT NULL,
-  description LVARCHAR(29125),
+  description LVARCHAR(14561),
   endpoint_uri LVARCHAR(800) DEFAULT NULL,
   id SERIAL NOT NULL,
   name LVARCHAR(400) DEFAULT NULL,
   owner_id INTEGER DEFAULT 0 NOT NULL,
+  redirect_uris LVARCHAR(14561),
   updated INTEGER DEFAULT 0 NOT NULL,
   version INTEGER DEFAULT 0 NOT NULL
 );
@@ -1131,6 +1133,15 @@ CREATE TABLE ezprest_token (
 );
 ALTER TABLE ezprest_token ADD CONSTRAINT PRIMARY KEY (id) CONSTRAINT pk_ezprest_token;
 CREATE INDEX ezprest_token_token_client_id ON ezprest_token (client_id);
+
+CREATE TABLE ezprest_token_rotated (
+  client_id LVARCHAR(800) DEFAULT '' NOT NULL,
+  expirytime BIGINT DEFAULT 0 NOT NULL,
+  id LVARCHAR(800) DEFAULT '' NOT NULL,
+  user_id INTEGER DEFAULT 0 NOT NULL
+);
+ALTER TABLE ezprest_token_rotated ADD CONSTRAINT PRIMARY KEY (id) CONSTRAINT pk_ezprest_token_rotated;
+CREATE INDEX ezprest_token_rotated_token_rotated_expirytime ON ezprest_token_rotated (expirytime);
 
 CREATE TABLE expapikey (
   created INTEGER DEFAULT 0 NOT NULL,
@@ -2114,3 +2125,54 @@ CREATE TABLE exp_urlmap_batch_item (
 );
 ALTER TABLE exp_urlmap_batch_item ADD CONSTRAINT PRIMARY KEY (id) CONSTRAINT pk_exp_urlmap_batch_item;
 CREATE INDEX exp_urlmap_batch_item_batch ON exp_urlmap_batch_item (batch_id, seq);
+
+CREATE TABLE exp_encryption_key (
+  algorithm VARCHAR(192) DEFAULT '' NOT NULL,
+  created INTEGER DEFAULT 0 NOT NULL,
+  creator_id INTEGER DEFAULT 0 NOT NULL,
+  driver VARCHAR(128) DEFAULT '' NOT NULL,
+  fingerprint LVARCHAR(512) DEFAULT '' NOT NULL,
+  id SERIAL NOT NULL,
+  key_id LVARCHAR(256) DEFAULT '' NOT NULL,
+  kind VARCHAR(64) DEFAULT '' NOT NULL,
+  label LVARCHAR(1020) DEFAULT '' NOT NULL,
+  modified INTEGER DEFAULT 0 NOT NULL,
+  owner LVARCHAR(256) DEFAULT 'site' NOT NULL,
+  public_key LVARCHAR(28918),
+  secret_name LVARCHAR(512) DEFAULT '' NOT NULL,
+  status VARCHAR(64) DEFAULT 'active' NOT NULL
+);
+ALTER TABLE exp_encryption_key ADD CONSTRAINT PRIMARY KEY (id) CONSTRAINT pk_exp_encryption_key;
+CREATE UNIQUE INDEX exp_encryption_key_key_id ON exp_encryption_key (key_id);
+CREATE INDEX exp_encryption_key_owner ON exp_encryption_key (owner, status);
+
+CREATE TABLE exp_encryption_setting (
+  id SERIAL NOT NULL,
+  modified INTEGER DEFAULT 0 NOT NULL,
+  modifier_id INTEGER DEFAULT 0 NOT NULL,
+  ref_id INTEGER DEFAULT 0 NOT NULL,
+  scope VARCHAR(128) DEFAULT '' NOT NULL,
+  settings LVARCHAR(31806),
+  version INTEGER DEFAULT 0 NOT NULL
+);
+ALTER TABLE exp_encryption_setting ADD CONSTRAINT PRIMARY KEY (id) CONSTRAINT pk_exp_encryption_setting;
+CREATE UNIQUE INDEX exp_encryption_setting_ref ON exp_encryption_setting (scope, ref_id, version);
+
+CREATE TABLE exp_encryption_audit (
+  context LVARCHAR(256) DEFAULT '' NOT NULL,
+  created INTEGER DEFAULT 0 NOT NULL,
+  details LVARCHAR(30572),
+  driver VARCHAR(128) DEFAULT '' NOT NULL,
+  id SERIAL NOT NULL,
+  ip_hash LVARCHAR(256) DEFAULT '' NOT NULL,
+  item_count INTEGER DEFAULT 0 NOT NULL,
+  key_id LVARCHAR(256) DEFAULT '' NOT NULL,
+  object_id INTEGER DEFAULT 0 NOT NULL,
+  operation VARCHAR(128) DEFAULT '' NOT NULL,
+  result VARCHAR(64) DEFAULT '' NOT NULL,
+  siteaccess LVARCHAR(256) DEFAULT '' NOT NULL,
+  user_id INTEGER DEFAULT 0 NOT NULL
+);
+ALTER TABLE exp_encryption_audit ADD CONSTRAINT PRIMARY KEY (id) CONSTRAINT pk_exp_encryption_audit;
+CREATE INDEX exp_encryption_audit_created ON exp_encryption_audit (created);
+CREATE INDEX exp_encryption_audit_op ON exp_encryption_audit (operation, created);

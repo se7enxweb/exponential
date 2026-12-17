@@ -674,6 +674,34 @@
         <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
         <translation>Kur shtypni OK, këto fusha largohen nga klasa. Klientët e API të përmbajtjes dhe GraphQL i mbajnë si fusha të vjetruara që kthejnë null deri në versionin e ardhshëm, pastaj zhduken:</translation>
     </message>
+    <message>
+        <source>Encrypt</source>
+        <translation>Enkripto</translation>
+    </message>
+    <message>
+        <source>Exact match only</source>
+        <translation>Vetëm përputhje e saktë</translation>
+    </message>
+    <message>
+        <source>Not indexed</source>
+        <translation>Pa indeksim</translation>
+    </message>
+    <message>
+        <source>Plain text (the index is not encrypted)</source>
+        <translation>Tekst i thjeshtë (indeksi nuk enkriptohet)</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Kërkimi</translation>
+    </message>
+    <message>
+        <source>Store the values of this attribute encrypted. Only users with the policy encryption/decrypt see them; search, sorting and object names do not use them.</source>
+        <translation>Ruaj vlerat e këtij atributi të enkriptuara. Vetëm përdoruesit me politikën encryption/decrypt i shohin; kërkimi, renditja dhe emrat e objekteve nuk i përdorin.</translation>
+    </message>
+    <message>
+        <source>What the search index gets of an encrypted value.</source>
+        <translation>Çfarë merr indeksi i kërkimit nga një vlerë e enkriptuar.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>
@@ -15475,6 +15503,14 @@ Shënim: paketat nuk do të çinstalohen.</translation>
     <message>
         <source>What the installation reports to install.exponential.earth, the last report, and the switch.</source>
         <translation>Çfarë raporton instalimi te install.exponential.earth, raporti i fundit dhe çelësi.</translation>
+    </message>
+    <message>
+        <source>Encrypted attributes and form submissions, the keys, the drivers, the self-test and the audit.</source>
+        <translation>Atribute dhe dërgesa formularësh të enkriptuara, çelësat, drejtuesit, vetëtesti dhe auditimi.</translation>
+    </message>
+    <message>
+        <source>Encryption</source>
+        <translation>Enkriptimi</translation>
     </message>
 </context>
 <context>
@@ -55125,6 +55161,14 @@ llogarinë tuaj.</translation>
         <source>The application %application_name% has requested access to this website on your behalf.</source>
         <translation>Aplikacioni %application_name% ka kërkuar qasje në këtë sajt në emrin tuaj.</translation>
     </message>
+    <message>
+        <source>After you authorize it, you are sent back to %target.</source>
+        <translation>Pasi ta autorizoni, do të ktheheni te %target.</translation>
+    </message>
+    <message>
+        <source>an app on this device</source>
+        <translation>një aplikacion në këtë pajisje</translation>
+    </message>
 </context>
 <context>
     <name>extension/oauth/authorize</name>
@@ -62091,6 +62135,42 @@ Duhet ta ndryshoni klasën e nyjes duke përdorur funksionin e shkëmbimit.</tra
     <message>
         <source>The endpoint URI must be an absolute address, such as https://app.example.com/callback.</source>
         <translation>URI-ja e pikës fundore duhet të jetë adresë absolute, si https://app.example.com/callback.</translation>
+    </message>
+    <message>
+        <source>Client type</source>
+        <translation>Lloji i klientit</translation>
+    </message>
+    <message>
+        <source>Confidential: a server application that keeps a client secret</source>
+        <translation>Konfidencial: një aplikacion serveri që ruan një sekret të klientit</translation>
+    </message>
+    <message>
+        <source>Public: a mobile, desktop or browser application without a secret</source>
+        <translation>Publik: një aplikacion celulari, desktopi ose shfletuesi pa sekret</translation>
+    </message>
+    <message>
+        <source>A public client has no secret and must sign users in with PKCE (S256). Choose it for apps installed on devices and for single-page web applications. The type cannot be changed later.</source>
+        <translation>Një klient publik nuk ka sekret dhe duhet t&apos;i identifikojë përdoruesit me PKCE (S256). Zgjidheni për aplikacione të instaluara në pajisje dhe për aplikacione web me një faqe. Lloji nuk mund të ndryshohet më vonë.</translation>
+    </message>
+    <message>
+        <source>Leave empty for a random identifier. A public application that is the same everywhere, such as the Exponential App, uses a fixed one (exponential-app): 3 to 64 letters, digits, dots, hyphens or underscores.</source>
+        <translation>Lëreni bosh për një identifikues të rastësishëm. Një aplikacion publik që është i njëjtë kudo, si Exponential App, përdor një të fiksuar (exponential-app): 3 deri në 64 shkronja, shifra, pika, viza ose nënvija.</translation>
+    </message>
+    <message>
+        <source>Redirect URIs</source>
+        <translation>URI-të e ridrejtimit</translation>
+    </message>
+    <message>
+        <source>One address per line. Authorization codes and tokens are only ever sent to one of these addresses, compared exactly; an http address on 127.0.0.1 or [::1] matches with any port (desktop applications). A public client may use https, a loopback address or a scheme in reverse domain order, such as com.example.app:/oauth/callback.</source>
+        <translation>Një adresë për rresht. Kodet e autorizimit dhe token-ët dërgohen vetëm te një nga këto adresa, të krahasuara saktësisht; një adresë http në 127.0.0.1 ose [::1] përputhet me çdo portë (aplikacione desktopi). Një klient publik mund të përdorë https, një adresë loopback ose një skemë në renditje të kundërt domeni, si com.example.app:/oauth/callback.</translation>
+    </message>
+    <message>
+        <source>None: a public client (PKCE with S256)</source>
+        <translation>Asnjë: një klient publik (PKCE me S256)</translation>
+    </message>
+    <message>
+        <source>Name the application, choose its type and give the addresses it receives users back at after they authorized it. Its client identifier and, for a confidential client, its secret are made when you store it, and shown on its page.</source>
+        <translation>Emërtoni aplikacionin, zgjidhni llojin e tij dhe jepni adresat ku i kthen përdoruesit pasi e kanë autorizuar. Identifikuesi i klientit dhe, për një klient konfidencial, sekreti i tij krijohen kur e ruani dhe shfaqen në faqen e tij.</translation>
     </message>
 </context>
 <context>
@@ -87979,6 +88059,580 @@ Duhet ta ndryshoni klasën e nyjes duke përdorur funksionin e shkëmbimit.</tra
     <message>
         <source>The setting could not be written to %file.</source>
         <translation>Cilësimi nuk mund të shkruhej në %file.</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/encryption</name>
+    <message>
+        <source>%count checks failed</source>
+        <translation>%count kontrolle dështuan</translation>
+    </message>
+    <message>
+        <source>%count orders wait: ./console exp:encryption:shop:reencrypt --shop=%siteaccess --apply</source>
+        <translation>%count porosi në pritje: ./console exp:encryption:shop:reencrypt --shop=%siteaccess --apply</translation>
+    </message>
+    <message>
+        <source>%count orders were rewritten.</source>
+        <translation>%count porosi u rishkruan.</translation>
+    </message>
+    <message>
+        <source>%count records</source>
+        <translation>%count regjistrime</translation>
+    </message>
+    <message>
+        <source>%days days</source>
+        <translation>%days ditë</translation>
+    </message>
+    <message>
+        <source>A notice with a link</source>
+        <translation>Një njoftim me lidhje</translation>
+    </message>
+    <message>
+        <source>Account data: name, e-mail, addresses, phone, company, VAT id</source>
+        <translation>Të dhënat e llogarisë: emri, e-maili, adresat, telefoni, kompania, numri i TVSH-së</translation>
+    </message>
+    <message>
+        <source>Add a public key</source>
+        <translation>Shto një çelës publik</translation>
+    </message>
+    <message>
+        <source>Add the key</source>
+        <translation>Shto çelësin</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Të gjitha</translation>
+    </message>
+    <message>
+        <source>An OpenPGP public key block, an SSH public key line (ssh-ed25519 or ssh-rsa) or an X.509 certificate (PEM). Never a private key.</source>
+        <translation>Një bllok çelësi publik OpenPGP, një rresht çelësi publik SSH (ssh-ed25519 ose ssh-rsa) ose një certifikatë X.509 (PEM). Kurrë një çelës privat.</translation>
+    </message>
+    <message>
+        <source>As rendered</source>
+        <translation>Siç shfaqet</translation>
+    </message>
+    <message>
+        <source>Attribute</source>
+        <translation>Atributi</translation>
+    </message>
+    <message>
+        <source>Audit</source>
+        <translation>Auditimi</translation>
+    </message>
+    <message>
+        <source>Back up the secret store key</source>
+        <translation>Bëj kopje rezervë të çelësit të depos sekrete</translation>
+    </message>
+    <message>
+        <source>Check</source>
+        <translation>Kontrolli</translation>
+    </message>
+    <message>
+        <source>Choose a driver and a kind of key.</source>
+        <translation>Zgjidh një drejtues dhe një lloj çelësi.</translation>
+    </message>
+    <message>
+        <source>Choose the kind of key and paste its public part.</source>
+        <translation>Zgjidh llojin e çelësit dhe ngjit pjesën e tij publike.</translation>
+    </message>
+    <message>
+        <source>Class</source>
+        <translation>Klasa</translation>
+    </message>
+    <message>
+        <source>Class attributes, form submissions and values of extensions stored encrypted, readable only with the policy encryption/decrypt. The keys live in the secret store.</source>
+        <translation>Atributet e klasave, dërgesat e formularëve dhe vlerat e shtesave ruhen të enkriptuara, të lexueshme vetëm me politikën encryption/decrypt. Çelësat ndodhen në depon sekrete.</translation>
+    </message>
+    <message>
+        <source>Context</source>
+        <translation>Konteksti</translation>
+    </message>
+    <message>
+        <source>Create the tables</source>
+        <translation>Krijo tabelat</translation>
+    </message>
+    <message>
+        <source>Default driver</source>
+        <translation>Drejtuesi i parazgjedhur</translation>
+    </message>
+    <message>
+        <source>Detail</source>
+        <translation>Detaji</translation>
+    </message>
+    <message>
+        <source>Does</source>
+        <translation>Bën</translation>
+    </message>
+    <message>
+        <source>Driver</source>
+        <translation>Drejtuesi</translation>
+    </message>
+    <message>
+        <source>Drivers</source>
+        <translation>Drejtuesit</translation>
+    </message>
+    <message>
+        <source>E-mail search</source>
+        <translation>Kërkimi sipas e-mailit</translation>
+    </message>
+    <message>
+        <source>Encrypt the orders of this siteaccess</source>
+        <translation>Enkripto porositë e kësaj qasjeje në sajt</translation>
+    </message>
+    <message>
+        <source>Encrypted class attributes</source>
+        <translation>Atribute të enkriptuara të klasave</translation>
+    </message>
+    <message>
+        <source>Encryption</source>
+        <translation>Enkriptimi</translation>
+    </message>
+    <message>
+        <source>Encryption audit</source>
+        <translation>Auditimi i enkriptimit</translation>
+    </message>
+    <message>
+        <source>Enter your password to change the shop encryption.</source>
+        <translation>Fut fjalëkalimin për të ndryshuar enkriptimin e dyqanit.</translation>
+    </message>
+    <message>
+        <source>Every check passed</source>
+        <translation>Të gjitha kontrollet kaluan</translation>
+    </message>
+    <message>
+        <source>Exact match only (customer list and lookups keep working)</source>
+        <translation>Vetëm përputhje e saktë (lista e klientëve dhe kërkimet vazhdojnë të funksionojnë)</translation>
+    </message>
+    <message>
+        <source>Extra data of the account handler</source>
+        <translation>Të dhëna shtesë të trajtuesit të llogarisë</translation>
+    </message>
+    <message>
+        <source>Fields</source>
+        <translation>Fushat</translation>
+    </message>
+    <message>
+        <source>Fingerprint</source>
+        <translation>Gjurma</translation>
+    </message>
+    <message>
+        <source>Id</source>
+        <translation>ID</translation>
+    </message>
+    <message>
+        <source>If I switch it off: yes, decrypt the stored orders of this siteaccess</source>
+        <translation>Nëse e çaktivizoj: po, dekripto porositë e ruajtura të kësaj qasjeje në sajt</translation>
+    </message>
+    <message>
+        <source>Key</source>
+        <translation>Çelësi</translation>
+    </message>
+    <message>
+        <source>Key pair</source>
+        <translation>Çift çelësash</translation>
+    </message>
+    <message>
+        <source>Keys</source>
+        <translation>Çelësat</translation>
+    </message>
+    <message>
+        <source>Keys made, settings changed, values re-encrypted, and a summary of the decryptions of each request. Never a value, a key or an envelope. The same lines are in %file.</source>
+        <translation>Çelësat e krijuar, cilësimet e ndryshuara, vlerat e rienkriptuara dhe një përmbledhje e dekriptimeve të çdo kërkese. Kurrë një vlerë, një çelës apo një zarf. Të njëjtat rreshta janë në %file.</translation>
+    </message>
+    <message>
+        <source>Kind</source>
+        <translation>Lloji</translation>
+    </message>
+    <message>
+        <source>Label</source>
+        <translation>Emërtimi</translation>
+    </message>
+    <message>
+        <source>Made</source>
+        <translation>Krijuar</translation>
+    </message>
+    <message>
+        <source>Make a key</source>
+        <translation>Krijo një çelës</translation>
+    </message>
+    <message>
+        <source>Make the key</source>
+        <translation>Krijo çelësin</translation>
+    </message>
+    <message>
+        <source>My encryption keys</source>
+        <translation>Çelësat e mi të enkriptimit</translation>
+    </message>
+    <message>
+        <source>No class attribute is encrypted yet.</source>
+        <translation>Asnjë atribut klase nuk është enkriptuar ende.</translation>
+    </message>
+    <message>
+        <source>No key yet. The site key is made on the first encryption.</source>
+        <translation>Ende asnjë çelës. Çelësi i sajtit krijohet në enkriptimin e parë.</translation>
+    </message>
+    <message>
+        <source>No record yet.</source>
+        <translation>Ende asnjë regjistrim.</translation>
+    </message>
+    <message>
+        <source>Not a public key of that kind.</source>
+        <translation>Nuk është çelës publik i këtij lloji.</translation>
+    </message>
+    <message>
+        <source>Not kept</source>
+        <translation>Nuk ruhet</translation>
+    </message>
+    <message>
+        <source>Noted: the secret store key is backed up.</source>
+        <translation>U shënua: çelësi i depos sekrete ka kopje rezervë.</translation>
+    </message>
+    <message>
+        <source>Operation</source>
+        <translation>Veprimi</translation>
+    </message>
+    <message>
+        <source>Option texts of basket and order items (e.g. an engraving)</source>
+        <translation>Tekstet e opsioneve të artikujve të shportës dhe porosisë (p.sh. një gdhendje)</translation>
+    </message>
+    <message>
+        <source>Order mails</source>
+        <translation>E-mailet e porosive</translation>
+    </message>
+    <message>
+        <source>Order mails to receivers without a key</source>
+        <translation>E-mailet e porosive për marrës pa çelës</translation>
+    </message>
+    <message>
+        <source>Owner</source>
+        <translation>Pronari</translation>
+    </message>
+    <message>
+        <source>PHP</source>
+        <translation>PHP</translation>
+    </message>
+    <message>
+        <source>Pages with decrypted values</source>
+        <translation>Faqe me vlera të dekriptuara</translation>
+    </message>
+    <message>
+        <source>Public key</source>
+        <translation>Çelësi publik</translation>
+    </message>
+    <message>
+        <source>Remove personal data after (days, 0: keep)</source>
+        <translation>Fshi të dhënat personale pas (ditësh, 0: mbaji)</translation>
+    </message>
+    <message>
+        <source>Result</source>
+        <translation>Rezultati</translation>
+    </message>
+    <message>
+        <source>Retention</source>
+        <translation>Ruajtja</translation>
+    </message>
+    <message>
+        <source>Retire</source>
+        <translation>Tërhiq</translation>
+    </message>
+    <message>
+        <source>Revoke</source>
+        <translation>Revoko</translation>
+    </message>
+    <message>
+        <source>Run the self-test</source>
+        <translation>Ekzekuto vetëtestin</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Ruaj</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Kërkimi</translation>
+    </message>
+    <message>
+        <source>Secret</source>
+        <translation>Sekret</translation>
+    </message>
+    <message>
+        <source>Secret parts are in the secret store and never shown. A retired key still decrypts what it encrypted.</source>
+        <translation>Pjesët sekrete ndodhen në depon sekrete dhe nuk shfaqen kurrë. Një çelës i tërhequr vazhdon të dekriptojë atë që ka enkriptuar.</translation>
+    </message>
+    <message>
+        <source>Secret store</source>
+        <translation>Depoja sekrete</translation>
+    </message>
+    <message>
+        <source>Secret: encrypts and decrypts (the site key). Key pair: anyone with the public part encrypts, only this site decrypts. Signing: signatures.</source>
+        <translation>Sekret: enkripton dhe dekripton (çelësi i sajtit). Çift çelësash: kushdo me pjesën publike enkripton, vetëm ky sajt dekripton. Nënshkrim: nënshkrime.</translation>
+    </message>
+    <message>
+        <source>Self-test</source>
+        <translation>Vetëtesti</translation>
+    </message>
+    <message>
+        <source>Setup</source>
+        <translation>Konfigurimi</translation>
+    </message>
+    <message>
+        <source>Shop encryption</source>
+        <translation>Enkriptimi i dyqanit</translation>
+    </message>
+    <message>
+        <source>Shop encryption of %siteaccess</source>
+        <translation>Enkriptimi i dyqanit për %siteaccess</translation>
+    </message>
+    <message>
+        <source>Signing</source>
+        <translation>Nënshkrim</translation>
+    </message>
+    <message>
+        <source>Site key</source>
+        <translation>Çelësi i sajtit</translation>
+    </message>
+    <message>
+        <source>Siteaccess</source>
+        <translation>Qasja në sajt</translation>
+    </message>
+    <message>
+        <source>Siteaccesses</source>
+        <translation>Qasjet në sajt</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Gjendja</translation>
+    </message>
+    <message>
+        <source>Switching off decrypts the stored orders of %siteaccess. Tick the confirmation to do it.</source>
+        <translation>Çaktivizimi dekripton porositë e ruajtura të %siteaccess. Shëno konfirmimin për ta bërë.</translation>
+    </message>
+    <message>
+        <source>Switching on encrypts the existing orders too, in the background when the job queue runs. Payment gateways and order mails get the order before it is stored.</source>
+        <translation>Aktivizimi enkripton edhe porositë ekzistuese, në sfond kur ekzekutohet radha e punëve. Portat e pagesave dhe e-mailet e porosive e marrin porosinë para se të ruhet.</translation>
+    </message>
+    <message>
+        <source>Tables are missing</source>
+        <translation>Mungojnë tabelat</translation>
+    </message>
+    <message>
+        <source>That is a private key. Paste only the public key; keep the private key to yourself.</source>
+        <translation>Ky është një çelës privat. Ngjit vetëm çelësin publik; çelësin privat mbaje për vete.</translation>
+    </message>
+    <message>
+        <source>The encryption system needs its tables and the secret store. ./console exp:upgrade --apply creates them, or:</source>
+        <translation>Sistemi i enkriptimit ka nevojë për tabelat e veta dhe depon sekrete. ./console exp:upgrade --apply i krijon, ose:</translation>
+    </message>
+    <message>
+        <source>The existing orders are rewritten in the background (Setup &gt; Job queue).</source>
+        <translation>Porositë ekzistuese rishkruhen në sfond (Konfigurimi &gt; Radha e punëve).</translation>
+    </message>
+    <message>
+        <source>The key %id is retired: it still decrypts what it encrypted, nothing new is encrypted with it.</source>
+        <translation>Çelësi %id është tërhequr: ende dekripton atë që ka enkriptuar, asgjë e re nuk enkriptohet me të.</translation>
+    </message>
+    <message>
+        <source>The key %id was added.</source>
+        <translation>Çelësi %id u shtua.</translation>
+    </message>
+    <message>
+        <source>The key %id was made. Its secret part is in the secret store: back up the secret store key with the database.</source>
+        <translation>Çelësi %id u krijua. Pjesa e tij sekrete është në depon sekrete: bëj kopje rezervë të çelësit të depos sekrete bashkë me bazën e të dhënave.</translation>
+    </message>
+    <message>
+        <source>The key %id was revoked: nothing is encrypted to it any more.</source>
+        <translation>Çelësi %id u revokua: asgjë nuk enkriptohet më për të.</translation>
+    </message>
+    <message>
+        <source>The key %key was made automatically. Every encrypted value depends on the secret store key (EXP_SECRET_KEY or var/secrets/exp_secret.key): keep a copy of it with every database backup, in a safe place of its own.</source>
+        <translation>Çelësi %key u krijua automatikisht. Çdo vlerë e enkriptuar varet nga çelësi i depos sekrete (EXP_SECRET_KEY ose var/secrets/exp_secret.key): mbaj një kopje të tij me çdo kopje rezervë të bazës së të dhënave, në një vend të sigurt më vete.</translation>
+    </message>
+    <message>
+        <source>The key could not be kept.</source>
+        <translation>Çelësi nuk mund të ruhej.</translation>
+    </message>
+    <message>
+        <source>The key could not be made: %reason</source>
+        <translation>Çelësi nuk mund të krijohej: %reason</translation>
+    </message>
+    <message>
+        <source>The key is backed up</source>
+        <translation>Çelësi ka kopje rezervë</translation>
+    </message>
+    <message>
+        <source>The personal data of the orders of a shop siteaccess stored encrypted under its own key. Off by default; one switch per siteaccess.</source>
+        <translation>Të dhënat personale të porosive të një qasjeje në sajt dyqani ruhen të enkriptuara me çelësin e vet. Joaktive si parazgjedhje; një çelës ndezës për çdo qasje në sajt.</translation>
+    </message>
+    <message>
+        <source>The settings could not be written: %reason</source>
+        <translation>Cilësimet nuk mund të shkruheshin: %reason</translation>
+    </message>
+    <message>
+        <source>The shop encryption of %siteaccess was saved.</source>
+        <translation>Enkriptimi i dyqanit për %siteaccess u ruajt.</translation>
+    </message>
+    <message>
+        <source>The siteaccess’s own key (made on first use)</source>
+        <translation>Çelësi i vetë qasjes në sajt (krijohet në përdorimin e parë)</translation>
+    </message>
+    <message>
+        <source>The table exp_encryption_audit is missing: ./console exp:upgrade --apply.</source>
+        <translation>Mungon tabela exp_encryption_audit: ./console exp:upgrade --apply.</translation>
+    </message>
+    <message>
+        <source>The tables were created.</source>
+        <translation>Tabelat u krijuan.</translation>
+    </message>
+    <message>
+        <source>Tick the box beside the key to retire it.</source>
+        <translation>Shëno kutinë pranë çelësit për ta tërhequr.</translation>
+    </message>
+    <message>
+        <source>Time</source>
+        <translation>Ora</translation>
+    </message>
+    <message>
+        <source>Turned on with the Encrypt checkbox of the class edit. ./console exp:encryption:reencrypt --class-attribute=&lt;id&gt; --apply encrypts the values stored before.</source>
+        <translation>Aktivizohet me kutinë Enkripto në redaktimin e klasës. ./console exp:encryption:reencrypt --class-attribute=&lt;id&gt; --apply enkripton vlerat e ruajtura më parë.</translation>
+    </message>
+    <message>
+        <source>User</source>
+        <translation>Përdoruesi</translation>
+    </message>
+    <message>
+        <source>Uses</source>
+        <translation>Përdor</translation>
+    </message>
+    <message>
+        <source>Values</source>
+        <translation>Vlerat</translation>
+    </message>
+    <message>
+        <source>When</source>
+        <translation>Kur</translation>
+    </message>
+    <message>
+        <source>Yes, retire %id</source>
+        <translation>Po, tërhiq %id</translation>
+    </message>
+    <message>
+        <source>You have no key yet.</source>
+        <translation>Nuk ke ende asnjë çelës.</translation>
+    </message>
+    <message>
+        <source>Your password (verify it’s you)</source>
+        <translation>Fjalëkalimi yt (verifiko që je ti)</translation>
+    </message>
+    <message>
+        <source>Your public keys: mail and values for you are encrypted to them, and only you can read them with your private key.</source>
+        <translation>Çelësat e tu publikë: e-mailet dhe vlerat për ty enkriptohen për ta dhe vetëm ti mund t’i lexosh me çelësin tënd privat.</translation>
+    </message>
+    <message>
+        <source>active</source>
+        <translation>aktiv</translation>
+    </message>
+    <message>
+        <source>and the table exp_encryption_audit</source>
+        <translation>dhe tabela exp_encryption_audit</translation>
+    </message>
+    <message>
+        <source>as rendered</source>
+        <translation>siç shfaqet</translation>
+    </message>
+    <message>
+        <source>available</source>
+        <translation>i disponueshëm</translation>
+    </message>
+    <message>
+        <source>cached like any page</source>
+        <translation>ruhet në cache si çdo faqe</translation>
+    </message>
+    <message>
+        <source>encrypted or notice</source>
+        <translation>e enkriptuar ose njoftim</translation>
+    </message>
+    <message>
+        <source>exact match only</source>
+        <translation>vetëm përputhje e saktë</translation>
+    </message>
+    <message>
+        <source>fail</source>
+        <translation>dështoi</translation>
+    </message>
+    <message>
+        <source>kept</source>
+        <translation>ruhet</translation>
+    </message>
+    <message>
+        <source>kept by no cache</source>
+        <translation>nuk ruhet në asnjë cache</translation>
+    </message>
+    <message>
+        <source>kept by the browser only</source>
+        <translation>ruhet vetëm nga shfletuesi</translation>
+    </message>
+    <message>
+        <source>key file</source>
+        <translation>skedari i çelësit</translation>
+    </message>
+    <message>
+        <source>made on the first encryption</source>
+        <translation>krijohet në enkriptimin e parë</translation>
+    </message>
+    <message>
+        <source>missing</source>
+        <translation>mungon</translation>
+    </message>
+    <message>
+        <source>not available</source>
+        <translation>i padisponueshëm</translation>
+    </message>
+    <message>
+        <source>not indexed</source>
+        <translation>pa indeksim</translation>
+    </message>
+    <message>
+        <source>off</source>
+        <translation>joaktiv</translation>
+    </message>
+    <message>
+        <source>off: nothing new is encrypted</source>
+        <translation>joaktiv: asgjë e re nuk enkriptohet</translation>
+    </message>
+    <message>
+        <source>on</source>
+        <translation>aktiv</translation>
+    </message>
+    <message>
+        <source>pass</source>
+        <translation>kaloi</translation>
+    </message>
+    <message>
+        <source>plain text</source>
+        <translation>tekst i thjeshtë</translation>
+    </message>
+    <message>
+        <source>ready</source>
+        <translation>gati</translation>
+    </message>
+    <message>
+        <source>retired</source>
+        <translation>i tërhequr</translation>
+    </message>
+    <message>
+        <source>revoked</source>
+        <translation>i revokuar</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/encryption</name>
+    <message>
+        <source>This value is encrypted. Sign in to read it: %url</source>
+        <translation>Kjo vlerë është e enkriptuar. Hyr për ta lexuar: %url</translation>
+    </message>
+    <message>
+        <source>Your order %number was received. Its details are kept encrypted; read them after signing in: %url</source>
+        <translation>Porosia jote %number u mor. Detajet e saj ruhen të enkriptuara; lexoji pasi të hysh: %url</translation>
     </message>
 </context>
 </TS>

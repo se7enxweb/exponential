@@ -674,6 +674,34 @@
         <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
         <translation>Ao premir OK, estes campos saem da classe. Os clientes da API de conteúdo e do GraphQL mantêm-nos como campos descontinuados que devolvem null até à próxima versão; depois, desaparecem:</translation>
     </message>
+    <message>
+        <source>Encrypt</source>
+        <translation>Encriptar</translation>
+    </message>
+    <message>
+        <source>Exact match only</source>
+        <translation>Apenas correspondência exata</translation>
+    </message>
+    <message>
+        <source>Not indexed</source>
+        <translation>Não indexado</translation>
+    </message>
+    <message>
+        <source>Plain text (the index is not encrypted)</source>
+        <translation>Texto simples (o índice não é encriptado)</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Pesquisa</translation>
+    </message>
+    <message>
+        <source>Store the values of this attribute encrypted. Only users with the policy encryption/decrypt see them; search, sorting and object names do not use them.</source>
+        <translation>Guardar os valores deste atributo encriptados. Só os utilizadores com a política encryption/decrypt os veem; a pesquisa, a ordenação e os nomes dos objetos não os utilizam.</translation>
+    </message>
+    <message>
+        <source>What the search index gets of an encrypted value.</source>
+        <translation>O que o índice de pesquisa recebe de um valor encriptado.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>
@@ -15475,6 +15503,14 @@ Nota: os pacotes não serão desinstalados.</translation>
     <message>
         <source>What the installation reports to install.exponential.earth, the last report, and the switch.</source>
         <translation>O que a instalação comunica a install.exponential.earth, o último relatório e o interruptor.</translation>
+    </message>
+    <message>
+        <source>Encrypted attributes and form submissions, the keys, the drivers, the self-test and the audit.</source>
+        <translation>Atributos e submissões de formulários encriptados, as chaves, os controladores, o autoteste e a auditoria.</translation>
+    </message>
+    <message>
+        <source>Encryption</source>
+        <translation>Encriptação</translation>
     </message>
 </context>
 <context>
@@ -55125,6 +55161,14 @@ a conta.</translation>
         <source>The application %application_name% has requested access to this website on your behalf.</source>
         <translation>A aplicação %application_name% solicitou acesso a este sítio web em nome do utilizador.</translation>
     </message>
+    <message>
+        <source>After you authorize it, you are sent back to %target.</source>
+        <translation>Depois de a autorizar, é reencaminhado para %target.</translation>
+    </message>
+    <message>
+        <source>an app on this device</source>
+        <translation>uma aplicação neste dispositivo</translation>
+    </message>
 </context>
 <context>
     <name>extension/oauth/authorize</name>
@@ -62091,6 +62135,42 @@ Será necessário alterar a classe do nó utilizando a funcionalidade de troca.<
     <message>
         <source>The endpoint URI must be an absolute address, such as https://app.example.com/callback.</source>
         <translation>O URI do ponto de acesso deve ser um endereço absoluto, como https://app.example.com/callback.</translation>
+    </message>
+    <message>
+        <source>Client type</source>
+        <translation>Tipo de cliente</translation>
+    </message>
+    <message>
+        <source>Confidential: a server application that keeps a client secret</source>
+        <translation>Confidencial: uma aplicação de servidor que guarda um segredo do cliente</translation>
+    </message>
+    <message>
+        <source>Public: a mobile, desktop or browser application without a secret</source>
+        <translation>Público: uma aplicação móvel, de computador ou de navegador sem segredo</translation>
+    </message>
+    <message>
+        <source>A public client has no secret and must sign users in with PKCE (S256). Choose it for apps installed on devices and for single-page web applications. The type cannot be changed later.</source>
+        <translation>Um cliente público não tem segredo e tem de iniciar a sessão dos utilizadores com PKCE (S256). Escolha-o para aplicações instaladas em dispositivos e para aplicações web de página única. O tipo não pode ser alterado mais tarde.</translation>
+    </message>
+    <message>
+        <source>Leave empty for a random identifier. A public application that is the same everywhere, such as the Exponential App, uses a fixed one (exponential-app): 3 to 64 letters, digits, dots, hyphens or underscores.</source>
+        <translation>Deixe vazio para um identificador aleatório. Uma aplicação pública que é igual em todo o lado, como a Exponential App, usa um identificador fixo (exponential-app): 3 a 64 letras, algarismos, pontos, hífenes ou sublinhados.</translation>
+    </message>
+    <message>
+        <source>Redirect URIs</source>
+        <translation>URIs de redirecionamento</translation>
+    </message>
+    <message>
+        <source>One address per line. Authorization codes and tokens are only ever sent to one of these addresses, compared exactly; an http address on 127.0.0.1 or [::1] matches with any port (desktop applications). A public client may use https, a loopback address or a scheme in reverse domain order, such as com.example.app:/oauth/callback.</source>
+        <translation>Um endereço por linha. Os códigos de autorização e os tokens só são enviados para um destes endereços, comparados exatamente; um endereço http em 127.0.0.1 ou [::1] corresponde a qualquer porta (aplicações de computador). Um cliente público pode usar https, um endereço de loopback ou um esquema em ordem de domínio inversa, como com.example.app:/oauth/callback.</translation>
+    </message>
+    <message>
+        <source>None: a public client (PKCE with S256)</source>
+        <translation>Nenhum: um cliente público (PKCE com S256)</translation>
+    </message>
+    <message>
+        <source>Name the application, choose its type and give the addresses it receives users back at after they authorized it. Its client identifier and, for a confidential client, its secret are made when you store it, and shown on its page.</source>
+        <translation>Dê um nome à aplicação, escolha o seu tipo e indique os endereços para onde devolve os utilizadores depois de a terem autorizado. O seu identificador do cliente e, para um cliente confidencial, o seu segredo são criados ao guardá-la e apresentados na sua página.</translation>
     </message>
 </context>
 <context>
@@ -87979,6 +88059,580 @@ Será necessário alterar a classe do nó utilizando a funcionalidade de troca.<
     <message>
         <source>The setting could not be written to %file.</source>
         <translation>Não foi possível gravar a definição em %file.</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/encryption</name>
+    <message>
+        <source>%count checks failed</source>
+        <translation>%count verificações falharam</translation>
+    </message>
+    <message>
+        <source>%count orders wait: ./console exp:encryption:shop:reencrypt --shop=%siteaccess --apply</source>
+        <translation>%count encomendas em espera: ./console exp:encryption:shop:reencrypt --shop=%siteaccess --apply</translation>
+    </message>
+    <message>
+        <source>%count orders were rewritten.</source>
+        <translation>%count encomendas foram reescritas.</translation>
+    </message>
+    <message>
+        <source>%count records</source>
+        <translation>%count registos</translation>
+    </message>
+    <message>
+        <source>%days days</source>
+        <translation>%days dias</translation>
+    </message>
+    <message>
+        <source>A notice with a link</source>
+        <translation>Um aviso com uma ligação</translation>
+    </message>
+    <message>
+        <source>Account data: name, e-mail, addresses, phone, company, VAT id</source>
+        <translation>Dados da conta: nome, e-mail, moradas, telefone, empresa, NIF</translation>
+    </message>
+    <message>
+        <source>Add a public key</source>
+        <translation>Adicionar uma chave pública</translation>
+    </message>
+    <message>
+        <source>Add the key</source>
+        <translation>Adicionar a chave</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Todos</translation>
+    </message>
+    <message>
+        <source>An OpenPGP public key block, an SSH public key line (ssh-ed25519 or ssh-rsa) or an X.509 certificate (PEM). Never a private key.</source>
+        <translation>Um bloco de chave pública OpenPGP, uma linha de chave pública SSH (ssh-ed25519 ou ssh-rsa) ou um certificado X.509 (PEM). Nunca uma chave privada.</translation>
+    </message>
+    <message>
+        <source>As rendered</source>
+        <translation>Tal como apresentado</translation>
+    </message>
+    <message>
+        <source>Attribute</source>
+        <translation>Atributo</translation>
+    </message>
+    <message>
+        <source>Audit</source>
+        <translation>Auditoria</translation>
+    </message>
+    <message>
+        <source>Back up the secret store key</source>
+        <translation>Fazer cópia de segurança da chave do cofre de segredos</translation>
+    </message>
+    <message>
+        <source>Check</source>
+        <translation>Verificação</translation>
+    </message>
+    <message>
+        <source>Choose a driver and a kind of key.</source>
+        <translation>Escolha um controlador e um tipo de chave.</translation>
+    </message>
+    <message>
+        <source>Choose the kind of key and paste its public part.</source>
+        <translation>Escolha o tipo de chave e cole a sua parte pública.</translation>
+    </message>
+    <message>
+        <source>Class</source>
+        <translation>Classe</translation>
+    </message>
+    <message>
+        <source>Class attributes, form submissions and values of extensions stored encrypted, readable only with the policy encryption/decrypt. The keys live in the secret store.</source>
+        <translation>Atributos de classe, submissões de formulários e valores de extensões guardados encriptados, legíveis apenas com a política encryption/decrypt. As chaves estão no cofre de segredos.</translation>
+    </message>
+    <message>
+        <source>Context</source>
+        <translation>Contexto</translation>
+    </message>
+    <message>
+        <source>Create the tables</source>
+        <translation>Criar as tabelas</translation>
+    </message>
+    <message>
+        <source>Default driver</source>
+        <translation>Controlador predefinido</translation>
+    </message>
+    <message>
+        <source>Detail</source>
+        <translation>Detalhe</translation>
+    </message>
+    <message>
+        <source>Does</source>
+        <translation>Faz</translation>
+    </message>
+    <message>
+        <source>Driver</source>
+        <translation>Controlador</translation>
+    </message>
+    <message>
+        <source>Drivers</source>
+        <translation>Controladores</translation>
+    </message>
+    <message>
+        <source>E-mail search</source>
+        <translation>Pesquisa por e-mail</translation>
+    </message>
+    <message>
+        <source>Encrypt the orders of this siteaccess</source>
+        <translation>Encriptar as encomendas deste acesso ao site</translation>
+    </message>
+    <message>
+        <source>Encrypted class attributes</source>
+        <translation>Atributos de classe encriptados</translation>
+    </message>
+    <message>
+        <source>Encryption</source>
+        <translation>Encriptação</translation>
+    </message>
+    <message>
+        <source>Encryption audit</source>
+        <translation>Auditoria da encriptação</translation>
+    </message>
+    <message>
+        <source>Enter your password to change the shop encryption.</source>
+        <translation>Introduza a sua palavra-passe para alterar a encriptação da loja.</translation>
+    </message>
+    <message>
+        <source>Every check passed</source>
+        <translation>Todas as verificações passaram</translation>
+    </message>
+    <message>
+        <source>Exact match only (customer list and lookups keep working)</source>
+        <translation>Apenas correspondência exata (a lista de clientes e as pesquisas continuam a funcionar)</translation>
+    </message>
+    <message>
+        <source>Extra data of the account handler</source>
+        <translation>Dados extra do gestor de contas</translation>
+    </message>
+    <message>
+        <source>Fields</source>
+        <translation>Campos</translation>
+    </message>
+    <message>
+        <source>Fingerprint</source>
+        <translation>Impressão digital</translation>
+    </message>
+    <message>
+        <source>Id</source>
+        <translation>ID</translation>
+    </message>
+    <message>
+        <source>If I switch it off: yes, decrypt the stored orders of this siteaccess</source>
+        <translation>Se a desligar: sim, desencriptar as encomendas guardadas deste acesso ao site</translation>
+    </message>
+    <message>
+        <source>Key</source>
+        <translation>Chave</translation>
+    </message>
+    <message>
+        <source>Key pair</source>
+        <translation>Par de chaves</translation>
+    </message>
+    <message>
+        <source>Keys</source>
+        <translation>Chaves</translation>
+    </message>
+    <message>
+        <source>Keys made, settings changed, values re-encrypted, and a summary of the decryptions of each request. Never a value, a key or an envelope. The same lines are in %file.</source>
+        <translation>Chaves criadas, definições alteradas, valores reencriptados e um resumo das desencriptações de cada pedido. Nunca um valor, uma chave ou um envelope. As mesmas linhas estão em %file.</translation>
+    </message>
+    <message>
+        <source>Kind</source>
+        <translation>Tipo</translation>
+    </message>
+    <message>
+        <source>Label</source>
+        <translation>Etiqueta</translation>
+    </message>
+    <message>
+        <source>Made</source>
+        <translation>Criada</translation>
+    </message>
+    <message>
+        <source>Make a key</source>
+        <translation>Criar uma chave</translation>
+    </message>
+    <message>
+        <source>Make the key</source>
+        <translation>Criar a chave</translation>
+    </message>
+    <message>
+        <source>My encryption keys</source>
+        <translation>As minhas chaves de encriptação</translation>
+    </message>
+    <message>
+        <source>No class attribute is encrypted yet.</source>
+        <translation>Ainda nenhum atributo de classe está encriptado.</translation>
+    </message>
+    <message>
+        <source>No key yet. The site key is made on the first encryption.</source>
+        <translation>Ainda não há chave. A chave do site é criada na primeira encriptação.</translation>
+    </message>
+    <message>
+        <source>No record yet.</source>
+        <translation>Ainda não há registos.</translation>
+    </message>
+    <message>
+        <source>Not a public key of that kind.</source>
+        <translation>Não é uma chave pública desse tipo.</translation>
+    </message>
+    <message>
+        <source>Not kept</source>
+        <translation>Não guardado</translation>
+    </message>
+    <message>
+        <source>Noted: the secret store key is backed up.</source>
+        <translation>Registado: a chave do cofre de segredos tem cópia de segurança.</translation>
+    </message>
+    <message>
+        <source>Operation</source>
+        <translation>Operação</translation>
+    </message>
+    <message>
+        <source>Option texts of basket and order items (e.g. an engraving)</source>
+        <translation>Textos de opções dos artigos do cesto e da encomenda (p. ex. uma gravação)</translation>
+    </message>
+    <message>
+        <source>Order mails</source>
+        <translation>E-mails de encomenda</translation>
+    </message>
+    <message>
+        <source>Order mails to receivers without a key</source>
+        <translation>E-mails de encomenda para destinatários sem chave</translation>
+    </message>
+    <message>
+        <source>Owner</source>
+        <translation>Proprietário</translation>
+    </message>
+    <message>
+        <source>PHP</source>
+        <translation>PHP</translation>
+    </message>
+    <message>
+        <source>Pages with decrypted values</source>
+        <translation>Páginas com valores desencriptados</translation>
+    </message>
+    <message>
+        <source>Public key</source>
+        <translation>Chave pública</translation>
+    </message>
+    <message>
+        <source>Remove personal data after (days, 0: keep)</source>
+        <translation>Remover os dados pessoais após (dias, 0: manter)</translation>
+    </message>
+    <message>
+        <source>Result</source>
+        <translation>Resultado</translation>
+    </message>
+    <message>
+        <source>Retention</source>
+        <translation>Retenção</translation>
+    </message>
+    <message>
+        <source>Retire</source>
+        <translation>Retirar</translation>
+    </message>
+    <message>
+        <source>Revoke</source>
+        <translation>Revogar</translation>
+    </message>
+    <message>
+        <source>Run the self-test</source>
+        <translation>Executar o autoteste</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Guardar</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Pesquisa</translation>
+    </message>
+    <message>
+        <source>Secret</source>
+        <translation>Secreta</translation>
+    </message>
+    <message>
+        <source>Secret parts are in the secret store and never shown. A retired key still decrypts what it encrypted.</source>
+        <translation>As partes secretas estão no cofre de segredos e nunca são mostradas. Uma chave retirada continua a desencriptar o que encriptou.</translation>
+    </message>
+    <message>
+        <source>Secret store</source>
+        <translation>Cofre de segredos</translation>
+    </message>
+    <message>
+        <source>Secret: encrypts and decrypts (the site key). Key pair: anyone with the public part encrypts, only this site decrypts. Signing: signatures.</source>
+        <translation>Secreta: encripta e desencripta (a chave do site). Par de chaves: qualquer pessoa com a parte pública encripta, só este site desencripta. Assinatura: assinaturas.</translation>
+    </message>
+    <message>
+        <source>Self-test</source>
+        <translation>Autoteste</translation>
+    </message>
+    <message>
+        <source>Setup</source>
+        <translation>Configuração</translation>
+    </message>
+    <message>
+        <source>Shop encryption</source>
+        <translation>Encriptação da loja</translation>
+    </message>
+    <message>
+        <source>Shop encryption of %siteaccess</source>
+        <translation>Encriptação da loja de %siteaccess</translation>
+    </message>
+    <message>
+        <source>Signing</source>
+        <translation>Assinatura</translation>
+    </message>
+    <message>
+        <source>Site key</source>
+        <translation>Chave do site</translation>
+    </message>
+    <message>
+        <source>Siteaccess</source>
+        <translation>Acesso ao site</translation>
+    </message>
+    <message>
+        <source>Siteaccesses</source>
+        <translation>Acessos ao site</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Estado</translation>
+    </message>
+    <message>
+        <source>Switching off decrypts the stored orders of %siteaccess. Tick the confirmation to do it.</source>
+        <translation>Desligar desencripta as encomendas guardadas de %siteaccess. Marque a confirmação para o fazer.</translation>
+    </message>
+    <message>
+        <source>Switching on encrypts the existing orders too, in the background when the job queue runs. Payment gateways and order mails get the order before it is stored.</source>
+        <translation>Ligar encripta também as encomendas existentes, em segundo plano quando a fila de tarefas é executada. Os gateways de pagamento e os e-mails de encomenda recebem a encomenda antes de esta ser guardada.</translation>
+    </message>
+    <message>
+        <source>Tables are missing</source>
+        <translation>Faltam tabelas</translation>
+    </message>
+    <message>
+        <source>That is a private key. Paste only the public key; keep the private key to yourself.</source>
+        <translation>Isto é uma chave privada. Cole apenas a chave pública; guarde a chave privada para si.</translation>
+    </message>
+    <message>
+        <source>The encryption system needs its tables and the secret store. ./console exp:upgrade --apply creates them, or:</source>
+        <translation>O sistema de encriptação precisa das suas tabelas e do cofre de segredos. ./console exp:upgrade --apply cria-os, ou:</translation>
+    </message>
+    <message>
+        <source>The existing orders are rewritten in the background (Setup &gt; Job queue).</source>
+        <translation>As encomendas existentes são reescritas em segundo plano (Configuração &gt; Fila de tarefas).</translation>
+    </message>
+    <message>
+        <source>The key %id is retired: it still decrypts what it encrypted, nothing new is encrypted with it.</source>
+        <translation>A chave %id foi retirada: continua a desencriptar o que encriptou, nada de novo é encriptado com ela.</translation>
+    </message>
+    <message>
+        <source>The key %id was added.</source>
+        <translation>A chave %id foi adicionada.</translation>
+    </message>
+    <message>
+        <source>The key %id was made. Its secret part is in the secret store: back up the secret store key with the database.</source>
+        <translation>A chave %id foi criada. A sua parte secreta está no cofre de segredos: faça cópia de segurança da chave do cofre de segredos com a base de dados.</translation>
+    </message>
+    <message>
+        <source>The key %id was revoked: nothing is encrypted to it any more.</source>
+        <translation>A chave %id foi revogada: nada mais é encriptado para ela.</translation>
+    </message>
+    <message>
+        <source>The key %key was made automatically. Every encrypted value depends on the secret store key (EXP_SECRET_KEY or var/secrets/exp_secret.key): keep a copy of it with every database backup, in a safe place of its own.</source>
+        <translation>A chave %key foi criada automaticamente. Todos os valores encriptados dependem da chave do cofre de segredos (EXP_SECRET_KEY ou var/secrets/exp_secret.key): guarde uma cópia dela com cada cópia de segurança da base de dados, num local seguro próprio.</translation>
+    </message>
+    <message>
+        <source>The key could not be kept.</source>
+        <translation>Não foi possível guardar a chave.</translation>
+    </message>
+    <message>
+        <source>The key could not be made: %reason</source>
+        <translation>Não foi possível criar a chave: %reason</translation>
+    </message>
+    <message>
+        <source>The key is backed up</source>
+        <translation>A chave tem cópia de segurança</translation>
+    </message>
+    <message>
+        <source>The personal data of the orders of a shop siteaccess stored encrypted under its own key. Off by default; one switch per siteaccess.</source>
+        <translation>Os dados pessoais das encomendas de um acesso ao site da loja guardados encriptados com a sua própria chave. Desligado por predefinição; um interruptor por acesso ao site.</translation>
+    </message>
+    <message>
+        <source>The settings could not be written: %reason</source>
+        <translation>Não foi possível escrever as definições: %reason</translation>
+    </message>
+    <message>
+        <source>The shop encryption of %siteaccess was saved.</source>
+        <translation>A encriptação da loja de %siteaccess foi guardada.</translation>
+    </message>
+    <message>
+        <source>The siteaccess’s own key (made on first use)</source>
+        <translation>A chave própria do acesso ao site (criada na primeira utilização)</translation>
+    </message>
+    <message>
+        <source>The table exp_encryption_audit is missing: ./console exp:upgrade --apply.</source>
+        <translation>Falta a tabela exp_encryption_audit: ./console exp:upgrade --apply.</translation>
+    </message>
+    <message>
+        <source>The tables were created.</source>
+        <translation>As tabelas foram criadas.</translation>
+    </message>
+    <message>
+        <source>Tick the box beside the key to retire it.</source>
+        <translation>Marque a caixa junto à chave para a retirar.</translation>
+    </message>
+    <message>
+        <source>Time</source>
+        <translation>Hora</translation>
+    </message>
+    <message>
+        <source>Turned on with the Encrypt checkbox of the class edit. ./console exp:encryption:reencrypt --class-attribute=&lt;id&gt; --apply encrypts the values stored before.</source>
+        <translation>Ativado com a caixa de seleção Encriptar na edição da classe. ./console exp:encryption:reencrypt --class-attribute=&lt;id&gt; --apply encripta os valores guardados antes.</translation>
+    </message>
+    <message>
+        <source>User</source>
+        <translation>Utilizador</translation>
+    </message>
+    <message>
+        <source>Uses</source>
+        <translation>Utiliza</translation>
+    </message>
+    <message>
+        <source>Values</source>
+        <translation>Valores</translation>
+    </message>
+    <message>
+        <source>When</source>
+        <translation>Quando</translation>
+    </message>
+    <message>
+        <source>Yes, retire %id</source>
+        <translation>Sim, retirar %id</translation>
+    </message>
+    <message>
+        <source>You have no key yet.</source>
+        <translation>Ainda não tem nenhuma chave.</translation>
+    </message>
+    <message>
+        <source>Your password (verify it’s you)</source>
+        <translation>A sua palavra-passe (confirme que é você)</translation>
+    </message>
+    <message>
+        <source>Your public keys: mail and values for you are encrypted to them, and only you can read them with your private key.</source>
+        <translation>As suas chaves públicas: o correio e os valores destinados a si são encriptados para elas, e só você os pode ler com a sua chave privada.</translation>
+    </message>
+    <message>
+        <source>active</source>
+        <translation>ativa</translation>
+    </message>
+    <message>
+        <source>and the table exp_encryption_audit</source>
+        <translation>e a tabela exp_encryption_audit</translation>
+    </message>
+    <message>
+        <source>as rendered</source>
+        <translation>tal como apresentado</translation>
+    </message>
+    <message>
+        <source>available</source>
+        <translation>disponível</translation>
+    </message>
+    <message>
+        <source>cached like any page</source>
+        <translation>em cache como qualquer página</translation>
+    </message>
+    <message>
+        <source>encrypted or notice</source>
+        <translation>encriptado ou aviso</translation>
+    </message>
+    <message>
+        <source>exact match only</source>
+        <translation>apenas correspondência exata</translation>
+    </message>
+    <message>
+        <source>fail</source>
+        <translation>falhou</translation>
+    </message>
+    <message>
+        <source>kept</source>
+        <translation>guardado</translation>
+    </message>
+    <message>
+        <source>kept by no cache</source>
+        <translation>não guardado em nenhuma cache</translation>
+    </message>
+    <message>
+        <source>kept by the browser only</source>
+        <translation>guardado apenas pelo navegador</translation>
+    </message>
+    <message>
+        <source>key file</source>
+        <translation>ficheiro de chave</translation>
+    </message>
+    <message>
+        <source>made on the first encryption</source>
+        <translation>criada na primeira encriptação</translation>
+    </message>
+    <message>
+        <source>missing</source>
+        <translation>em falta</translation>
+    </message>
+    <message>
+        <source>not available</source>
+        <translation>não disponível</translation>
+    </message>
+    <message>
+        <source>not indexed</source>
+        <translation>não indexado</translation>
+    </message>
+    <message>
+        <source>off</source>
+        <translation>desligado</translation>
+    </message>
+    <message>
+        <source>off: nothing new is encrypted</source>
+        <translation>desligado: nada de novo é encriptado</translation>
+    </message>
+    <message>
+        <source>on</source>
+        <translation>ligado</translation>
+    </message>
+    <message>
+        <source>pass</source>
+        <translation>passou</translation>
+    </message>
+    <message>
+        <source>plain text</source>
+        <translation>texto simples</translation>
+    </message>
+    <message>
+        <source>ready</source>
+        <translation>pronto</translation>
+    </message>
+    <message>
+        <source>retired</source>
+        <translation>retirada</translation>
+    </message>
+    <message>
+        <source>revoked</source>
+        <translation>revogada</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/encryption</name>
+    <message>
+        <source>This value is encrypted. Sign in to read it: %url</source>
+        <translation>Este valor está encriptado. Inicie sessão para o ler: %url</translation>
+    </message>
+    <message>
+        <source>Your order %number was received. Its details are kept encrypted; read them after signing in: %url</source>
+        <translation>A sua encomenda %number foi recebida. Os seus detalhes são guardados encriptados; leia-os depois de iniciar sessão: %url</translation>
     </message>
 </context>
 </TS>

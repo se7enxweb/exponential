@@ -36,7 +36,7 @@ curl -s -i -X OPTIONS https://www.example.com/api/graphql -H 'Origin: https://sh
 # HTTP/1.1 204 No Content
 # Access-Control-Allow-Origin: https://shop.example.com
 # Access-Control-Allow-Methods: GET, POST, PUT, PATCH, DELETE
-# Access-Control-Allow-Headers: Authorization, Content-Type, Accept, Accept-Language, X-Siteaccess
+# Access-Control-Allow-Headers: Authorization, Content-Type, Accept, Accept-Language, X-Siteaccess, If-None-Match
 # Access-Control-Max-Age: 600
 # Vary: Origin
 ```

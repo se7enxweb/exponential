@@ -151,8 +151,10 @@ class expOAuthPkceTest extends PHPUnit\Framework\TestCase
     public function testAPlainCodeIsNotRedeemedOncePlainIsSwitchedOff()
     {
         $code = self::code( self::VERIFIER, 'plain' );
-        $this->assertNull( expOAuthPkce::checkRedemption( self::client( '' ), $code, self::VERIFIER, self::ini( array( 'AllowPlainPkce' => 'enabled' ) ) ) );
-        $this->assertSame( 'Invalid code_verifier', expOAuthPkce::checkRedemption( self::client( '' ), $code, self::VERIFIER, self::ini() ) );
+        $this->assertNull( expOAuthPkce::checkRedemption( self::client( 's3cret' ), $code, self::VERIFIER, self::ini( array( 'AllowPlainPkce' => 'enabled' ) ) ) );
+        $this->assertSame( 'Invalid code_verifier', expOAuthPkce::checkRedemption( self::client( 's3cret' ), $code, self::VERIFIER, self::ini() ) );
+        // a public client is held to S256 (6.0.15): a plain code is not redeemed even while plain is allowed
+        $this->assertSame( 'Invalid code_verifier', expOAuthPkce::checkRedemption( self::client( '' ), $code, self::VERIFIER, self::ini( array( 'AllowPlainPkce' => 'enabled' ) ) ) );
     }
 
     public function testClientAuthentication()

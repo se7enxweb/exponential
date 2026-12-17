@@ -674,6 +674,34 @@
         <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
         <translation>Када притиснете У реду, ова поља напуштају класу. Клијенти API садржаја и GraphQL задржавају их као застарела поља која враћају null до следећег издања, а затим нестају:</translation>
     </message>
+    <message>
+        <source>Encrypt</source>
+        <translation>Шифруј</translation>
+    </message>
+    <message>
+        <source>Exact match only</source>
+        <translation>Само тачно подударање</translation>
+    </message>
+    <message>
+        <source>Not indexed</source>
+        <translation>Није индексирано</translation>
+    </message>
+    <message>
+        <source>Plain text (the index is not encrypted)</source>
+        <translation>Обичан текст (индекс није шифрован)</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Претрага</translation>
+    </message>
+    <message>
+        <source>Store the values of this attribute encrypted. Only users with the policy encryption/decrypt see them; search, sorting and object names do not use them.</source>
+        <translation>Чувај вредности овог атрибута шифроване. Виде их само корисници са политиком encryption/decrypt; претрага, сортирање и називи објеката их не користе.</translation>
+    </message>
+    <message>
+        <source>What the search index gets of an encrypted value.</source>
+        <translation>Шта индекс претраге добија од шифроване вредности.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>
@@ -15475,6 +15503,14 @@ Note: The packages will not be uninstalled.</source>
     <message>
         <source>What the installation reports to install.exponential.earth, the last report, and the switch.</source>
         <translation>Шта инсталација јавља на install.exponential.earth, последњи извештај и прекидач.</translation>
+    </message>
+    <message>
+        <source>Encrypted attributes and form submissions, the keys, the drivers, the self-test and the audit.</source>
+        <translation>Шифровани атрибути и послати обрасци, кључеви, драјвери, самопровера и ревизија.</translation>
+    </message>
+    <message>
+        <source>Encryption</source>
+        <translation>Шифровање</translation>
     </message>
 </context>
 <context>
@@ -55125,6 +55161,14 @@ your account.</source>
         <source>The application %application_name% has requested access to this website on your behalf.</source>
         <translation>Апликација %application_name% је затражила приступ овом веб-сајту у ваше име.</translation>
     </message>
+    <message>
+        <source>After you authorize it, you are sent back to %target.</source>
+        <translation>Након што је ауторизујете, бићете враћени на %target.</translation>
+    </message>
+    <message>
+        <source>an app on this device</source>
+        <translation>апликација на овом уређају</translation>
+    </message>
 </context>
 <context>
     <name>extension/oauth/authorize</name>
@@ -62091,6 +62135,42 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>The endpoint URI must be an absolute address, such as https://app.example.com/callback.</source>
         <translation>URI крајње тачке мора бити апсолутна адреса, на пример https://app.example.com/callback.</translation>
+    </message>
+    <message>
+        <source>Client type</source>
+        <translation>Врста клијента</translation>
+    </message>
+    <message>
+        <source>Confidential: a server application that keeps a client secret</source>
+        <translation>Поверљиво: серверска апликација која чува тајни кључ клијента</translation>
+    </message>
+    <message>
+        <source>Public: a mobile, desktop or browser application without a secret</source>
+        <translation>Јавно: мобилна, десктоп или апликација за прегледач без тајног кључа</translation>
+    </message>
+    <message>
+        <source>A public client has no secret and must sign users in with PKCE (S256). Choose it for apps installed on devices and for single-page web applications. The type cannot be changed later.</source>
+        <translation>Јавни клијент нема тајни кључ и мора да пријављује кориснике помоћу PKCE (S256). Изаберите га за апликације инсталиране на уређајима и за веб-апликације са једном страницом. Врста се касније не може променити.</translation>
+    </message>
+    <message>
+        <source>Leave empty for a random identifier. A public application that is the same everywhere, such as the Exponential App, uses a fixed one (exponential-app): 3 to 64 letters, digits, dots, hyphens or underscores.</source>
+        <translation>Оставите празно за насумични идентификатор. Јавна апликација која је свуда иста, као Exponential App, користи фиксни (exponential-app): од 3 до 64 слова, цифре, тачке, цртице или доње црте.</translation>
+    </message>
+    <message>
+        <source>Redirect URIs</source>
+        <translation>URI-ји за преусмеравање</translation>
+    </message>
+    <message>
+        <source>One address per line. Authorization codes and tokens are only ever sent to one of these addresses, compared exactly; an http address on 127.0.0.1 or [::1] matches with any port (desktop applications). A public client may use https, a loopback address or a scheme in reverse domain order, such as com.example.app:/oauth/callback.</source>
+        <translation>Једна адреса по реду. Ауторизациони кодови и токени шаљу се само на једну од ових адреса, упоређених тачно; http адреса на 127.0.0.1 или [::1] одговара са било којим портом (десктоп апликације). Јавни клијент сме да користи https, loopback адресу или шему у обрнутом редоследу домена, као com.example.app:/oauth/callback.</translation>
+    </message>
+    <message>
+        <source>None: a public client (PKCE with S256)</source>
+        <translation>Ниједан: јавни клијент (PKCE са S256)</translation>
+    </message>
+    <message>
+        <source>Name the application, choose its type and give the addresses it receives users back at after they authorized it. Its client identifier and, for a confidential client, its secret are made when you store it, and shown on its page.</source>
+        <translation>Именујте апликацију, изаберите њену врсту и наведите адресе на које враћа кориснике након што су је ауторизовали. Њен идентификатор клијента и, за поверљивог клијента, њен тајни кључ креирају се када је сачувате и приказују се на њеној страници.</translation>
     </message>
 </context>
 <context>
@@ -87979,6 +88059,580 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>The setting could not be written to %file.</source>
         <translation>Подешавање није могло да се упише у %file.</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/encryption</name>
+    <message>
+        <source>%count checks failed</source>
+        <translation>%count провера није успело</translation>
+    </message>
+    <message>
+        <source>%count orders wait: ./console exp:encryption:shop:reencrypt --shop=%siteaccess --apply</source>
+        <translation>%count поруџбина чека: ./console exp:encryption:shop:reencrypt --shop=%siteaccess --apply</translation>
+    </message>
+    <message>
+        <source>%count orders were rewritten.</source>
+        <translation>%count поруџбина је преписано.</translation>
+    </message>
+    <message>
+        <source>%count records</source>
+        <translation>%count записа</translation>
+    </message>
+    <message>
+        <source>%days days</source>
+        <translation>%days дана</translation>
+    </message>
+    <message>
+        <source>A notice with a link</source>
+        <translation>Обавештење са везом</translation>
+    </message>
+    <message>
+        <source>Account data: name, e-mail, addresses, phone, company, VAT id</source>
+        <translation>Подаци налога: име, е-пошта, адресе, телефон, фирма, ПИБ</translation>
+    </message>
+    <message>
+        <source>Add a public key</source>
+        <translation>Додавање јавног кључа</translation>
+    </message>
+    <message>
+        <source>Add the key</source>
+        <translation>Додај кључ</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Све</translation>
+    </message>
+    <message>
+        <source>An OpenPGP public key block, an SSH public key line (ssh-ed25519 or ssh-rsa) or an X.509 certificate (PEM). Never a private key.</source>
+        <translation>Блок јавног кључа OpenPGP, ред јавног кључа SSH (ssh-ed25519 или ssh-rsa) или сертификат X.509 (PEM). Никада приватни кључ.</translation>
+    </message>
+    <message>
+        <source>As rendered</source>
+        <translation>Како је приказано</translation>
+    </message>
+    <message>
+        <source>Attribute</source>
+        <translation>Атрибут</translation>
+    </message>
+    <message>
+        <source>Audit</source>
+        <translation>Ревизија</translation>
+    </message>
+    <message>
+        <source>Back up the secret store key</source>
+        <translation>Направите резервну копију кључа складишта тајни</translation>
+    </message>
+    <message>
+        <source>Check</source>
+        <translation>Провера</translation>
+    </message>
+    <message>
+        <source>Choose a driver and a kind of key.</source>
+        <translation>Изаберите драјвер и врсту кључа.</translation>
+    </message>
+    <message>
+        <source>Choose the kind of key and paste its public part.</source>
+        <translation>Изаберите врсту кључа и налепите његов јавни део.</translation>
+    </message>
+    <message>
+        <source>Class</source>
+        <translation>Класа</translation>
+    </message>
+    <message>
+        <source>Class attributes, form submissions and values of extensions stored encrypted, readable only with the policy encryption/decrypt. The keys live in the secret store.</source>
+        <translation>Атрибути класа, послати обрасци и вредности проширења сачувани шифровано, читљиви само уз политику encryption/decrypt. Кључеви се налазе у складишту тајни.</translation>
+    </message>
+    <message>
+        <source>Context</source>
+        <translation>Контекст</translation>
+    </message>
+    <message>
+        <source>Create the tables</source>
+        <translation>Направи табеле</translation>
+    </message>
+    <message>
+        <source>Default driver</source>
+        <translation>Подразумевани драјвер</translation>
+    </message>
+    <message>
+        <source>Detail</source>
+        <translation>Детаљ</translation>
+    </message>
+    <message>
+        <source>Does</source>
+        <translation>Ради</translation>
+    </message>
+    <message>
+        <source>Driver</source>
+        <translation>Драјвер</translation>
+    </message>
+    <message>
+        <source>Drivers</source>
+        <translation>Драјвери</translation>
+    </message>
+    <message>
+        <source>E-mail search</source>
+        <translation>Претрага е-поште</translation>
+    </message>
+    <message>
+        <source>Encrypt the orders of this siteaccess</source>
+        <translation>Шифруј поруџбине овог приступа сајту</translation>
+    </message>
+    <message>
+        <source>Encrypted class attributes</source>
+        <translation>Шифровани атрибути класа</translation>
+    </message>
+    <message>
+        <source>Encryption</source>
+        <translation>Шифровање</translation>
+    </message>
+    <message>
+        <source>Encryption audit</source>
+        <translation>Ревизија шифровања</translation>
+    </message>
+    <message>
+        <source>Enter your password to change the shop encryption.</source>
+        <translation>Унесите лозинку да бисте променили шифровање продавнице.</translation>
+    </message>
+    <message>
+        <source>Every check passed</source>
+        <translation>Све провере су успешне</translation>
+    </message>
+    <message>
+        <source>Exact match only (customer list and lookups keep working)</source>
+        <translation>Само тачно подударање (списак купаца и претраге и даље раде)</translation>
+    </message>
+    <message>
+        <source>Extra data of the account handler</source>
+        <translation>Додатни подаци руковаоца налога</translation>
+    </message>
+    <message>
+        <source>Fields</source>
+        <translation>Поља</translation>
+    </message>
+    <message>
+        <source>Fingerprint</source>
+        <translation>Отисак</translation>
+    </message>
+    <message>
+        <source>Id</source>
+        <translation>ИД</translation>
+    </message>
+    <message>
+        <source>If I switch it off: yes, decrypt the stored orders of this siteaccess</source>
+        <translation>Ако га искључим: да, дешифруј сачуване поруџбине овог приступа сајту</translation>
+    </message>
+    <message>
+        <source>Key</source>
+        <translation>Кључ</translation>
+    </message>
+    <message>
+        <source>Key pair</source>
+        <translation>Пар кључева</translation>
+    </message>
+    <message>
+        <source>Keys</source>
+        <translation>Кључеви</translation>
+    </message>
+    <message>
+        <source>Keys made, settings changed, values re-encrypted, and a summary of the decryptions of each request. Never a value, a key or an envelope. The same lines are in %file.</source>
+        <translation>Направљени кључеви, промењена подешавања, поново шифроване вредности и сажетак дешифровања сваког захтева. Никада вредност, кључ или омотница. Исти редови су у %file.</translation>
+    </message>
+    <message>
+        <source>Kind</source>
+        <translation>Врста</translation>
+    </message>
+    <message>
+        <source>Label</source>
+        <translation>Ознака</translation>
+    </message>
+    <message>
+        <source>Made</source>
+        <translation>Направљен</translation>
+    </message>
+    <message>
+        <source>Make a key</source>
+        <translation>Прављење кључа</translation>
+    </message>
+    <message>
+        <source>Make the key</source>
+        <translation>Направи кључ</translation>
+    </message>
+    <message>
+        <source>My encryption keys</source>
+        <translation>Моји кључеви за шифровање</translation>
+    </message>
+    <message>
+        <source>No class attribute is encrypted yet.</source>
+        <translation>Још ниједан атрибут класе није шифрован.</translation>
+    </message>
+    <message>
+        <source>No key yet. The site key is made on the first encryption.</source>
+        <translation>Још нема кључа. Кључ сајта се прави при првом шифровању.</translation>
+    </message>
+    <message>
+        <source>No record yet.</source>
+        <translation>Још нема записа.</translation>
+    </message>
+    <message>
+        <source>Not a public key of that kind.</source>
+        <translation>Ово није јавни кључ те врсте.</translation>
+    </message>
+    <message>
+        <source>Not kept</source>
+        <translation>Није сачувано</translation>
+    </message>
+    <message>
+        <source>Noted: the secret store key is backed up.</source>
+        <translation>Забележено: направљена је резервна копија кључа складишта тајни.</translation>
+    </message>
+    <message>
+        <source>Operation</source>
+        <translation>Операција</translation>
+    </message>
+    <message>
+        <source>Option texts of basket and order items (e.g. an engraving)</source>
+        <translation>Текстови опција ставки корпе и поруџбине (нпр. гравура)</translation>
+    </message>
+    <message>
+        <source>Order mails</source>
+        <translation>Е-поруке о поруџбинама</translation>
+    </message>
+    <message>
+        <source>Order mails to receivers without a key</source>
+        <translation>Е-поруке о поруџбинама примаоцима без кључа</translation>
+    </message>
+    <message>
+        <source>Owner</source>
+        <translation>Власник</translation>
+    </message>
+    <message>
+        <source>PHP</source>
+        <translation>PHP</translation>
+    </message>
+    <message>
+        <source>Pages with decrypted values</source>
+        <translation>Странице са дешифрованим вредностима</translation>
+    </message>
+    <message>
+        <source>Public key</source>
+        <translation>Јавни кључ</translation>
+    </message>
+    <message>
+        <source>Remove personal data after (days, 0: keep)</source>
+        <translation>Уклони личне податке након (дана, 0: задржи)</translation>
+    </message>
+    <message>
+        <source>Result</source>
+        <translation>Резултат</translation>
+    </message>
+    <message>
+        <source>Retention</source>
+        <translation>Чување</translation>
+    </message>
+    <message>
+        <source>Retire</source>
+        <translation>Повуци из употребе</translation>
+    </message>
+    <message>
+        <source>Revoke</source>
+        <translation>Опозови</translation>
+    </message>
+    <message>
+        <source>Run the self-test</source>
+        <translation>Покрени самопроверу</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Сачувај</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Претражи</translation>
+    </message>
+    <message>
+        <source>Secret</source>
+        <translation>Тајни</translation>
+    </message>
+    <message>
+        <source>Secret parts are in the secret store and never shown. A retired key still decrypts what it encrypted.</source>
+        <translation>Тајни делови су у складишту тајни и никада се не приказују. Кључ повучен из употребе и даље дешифрује оно што је шифровао.</translation>
+    </message>
+    <message>
+        <source>Secret store</source>
+        <translation>Складиште тајни</translation>
+    </message>
+    <message>
+        <source>Secret: encrypts and decrypts (the site key). Key pair: anyone with the public part encrypts, only this site decrypts. Signing: signatures.</source>
+        <translation>Тајни: шифрује и дешифрује (кључ сајта). Пар кључева: свако ко има јавни део шифрује, само овај сајт дешифрује. Потписивање: потписи.</translation>
+    </message>
+    <message>
+        <source>Self-test</source>
+        <translation>Самопровера</translation>
+    </message>
+    <message>
+        <source>Setup</source>
+        <translation>Подешавање</translation>
+    </message>
+    <message>
+        <source>Shop encryption</source>
+        <translation>Шифровање продавнице</translation>
+    </message>
+    <message>
+        <source>Shop encryption of %siteaccess</source>
+        <translation>Шифровање продавнице за %siteaccess</translation>
+    </message>
+    <message>
+        <source>Signing</source>
+        <translation>Потписивање</translation>
+    </message>
+    <message>
+        <source>Site key</source>
+        <translation>Кључ сајта</translation>
+    </message>
+    <message>
+        <source>Siteaccess</source>
+        <translation>Приступ сајту</translation>
+    </message>
+    <message>
+        <source>Siteaccesses</source>
+        <translation>Приступи сајту</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Стање</translation>
+    </message>
+    <message>
+        <source>Switching off decrypts the stored orders of %siteaccess. Tick the confirmation to do it.</source>
+        <translation>Искључивање дешифрује сачуване поруџбине за %siteaccess. Означите потврду да бисте то урадили.</translation>
+    </message>
+    <message>
+        <source>Switching on encrypts the existing orders too, in the background when the job queue runs. Payment gateways and order mails get the order before it is stored.</source>
+        <translation>Укључивање шифрује и постојеће поруџбине, у позадини када се покрене ред послова. Платни пролази и е-поруке о поруџбинама добијају поруџбину пре него што се сачува.</translation>
+    </message>
+    <message>
+        <source>Tables are missing</source>
+        <translation>Недостају табеле</translation>
+    </message>
+    <message>
+        <source>That is a private key. Paste only the public key; keep the private key to yourself.</source>
+        <translation>То је приватни кључ. Налепите само јавни кључ; приватни кључ задржите за себе.</translation>
+    </message>
+    <message>
+        <source>The encryption system needs its tables and the secret store. ./console exp:upgrade --apply creates them, or:</source>
+        <translation>Систему за шифровање потребне су његове табеле и складиште тајни. ./console exp:upgrade --apply их прави, или:</translation>
+    </message>
+    <message>
+        <source>The existing orders are rewritten in the background (Setup &gt; Job queue).</source>
+        <translation>Постојеће поруџбине се преписују у позадини (Подешавање &gt; Ред послова).</translation>
+    </message>
+    <message>
+        <source>The key %id is retired: it still decrypts what it encrypted, nothing new is encrypted with it.</source>
+        <translation>Кључ %id је повучен из употребе: и даље дешифрује оно што је шифровао, ништа ново се њиме не шифрује.</translation>
+    </message>
+    <message>
+        <source>The key %id was added.</source>
+        <translation>Кључ %id је додат.</translation>
+    </message>
+    <message>
+        <source>The key %id was made. Its secret part is in the secret store: back up the secret store key with the database.</source>
+        <translation>Кључ %id је направљен. Његов тајни део је у складишту тајни: направите резервну копију кључа складишта тајни заједно са базом података.</translation>
+    </message>
+    <message>
+        <source>The key %id was revoked: nothing is encrypted to it any more.</source>
+        <translation>Кључ %id је опозван: ништа се више не шифрује за њега.</translation>
+    </message>
+    <message>
+        <source>The key %key was made automatically. Every encrypted value depends on the secret store key (EXP_SECRET_KEY or var/secrets/exp_secret.key): keep a copy of it with every database backup, in a safe place of its own.</source>
+        <translation>Кључ %key је аутоматски направљен. Свака шифрована вредност зависи од кључа складишта тајни (EXP_SECRET_KEY или var/secrets/exp_secret.key): чувајте његову копију уз сваку резервну копију базе података, на засебном безбедном месту.</translation>
+    </message>
+    <message>
+        <source>The key could not be kept.</source>
+        <translation>Кључ није могао да се сачува.</translation>
+    </message>
+    <message>
+        <source>The key could not be made: %reason</source>
+        <translation>Кључ није могао да се направи: %reason</translation>
+    </message>
+    <message>
+        <source>The key is backed up</source>
+        <translation>Направљена је резервна копија кључа</translation>
+    </message>
+    <message>
+        <source>The personal data of the orders of a shop siteaccess stored encrypted under its own key. Off by default; one switch per siteaccess.</source>
+        <translation>Лични подаци поруџбина приступа сајту продавнице, сачувани шифровано под сопственим кључем. Подразумевано искључено; један прекидач по приступу сајту.</translation>
+    </message>
+    <message>
+        <source>The settings could not be written: %reason</source>
+        <translation>Подешавања нису могла да се запишу: %reason</translation>
+    </message>
+    <message>
+        <source>The shop encryption of %siteaccess was saved.</source>
+        <translation>Шифровање продавнице за %siteaccess је сачувано.</translation>
+    </message>
+    <message>
+        <source>The siteaccess’s own key (made on first use)</source>
+        <translation>Сопствени кључ приступа сајту (прави се при првој употреби)</translation>
+    </message>
+    <message>
+        <source>The table exp_encryption_audit is missing: ./console exp:upgrade --apply.</source>
+        <translation>Недостаје табела exp_encryption_audit: ./console exp:upgrade --apply.</translation>
+    </message>
+    <message>
+        <source>The tables were created.</source>
+        <translation>Табеле су направљене.</translation>
+    </message>
+    <message>
+        <source>Tick the box beside the key to retire it.</source>
+        <translation>Означите поље поред кључа да бисте га повукли из употребе.</translation>
+    </message>
+    <message>
+        <source>Time</source>
+        <translation>Време</translation>
+    </message>
+    <message>
+        <source>Turned on with the Encrypt checkbox of the class edit. ./console exp:encryption:reencrypt --class-attribute=&lt;id&gt; --apply encrypts the values stored before.</source>
+        <translation>Укључује се пољем „Шифруј“ при уређивању класе. ./console exp:encryption:reencrypt --class-attribute=&lt;id&gt; --apply шифрује раније сачуване вредности.</translation>
+    </message>
+    <message>
+        <source>User</source>
+        <translation>Корисник</translation>
+    </message>
+    <message>
+        <source>Uses</source>
+        <translation>Користи</translation>
+    </message>
+    <message>
+        <source>Values</source>
+        <translation>Вредности</translation>
+    </message>
+    <message>
+        <source>When</source>
+        <translation>Када</translation>
+    </message>
+    <message>
+        <source>Yes, retire %id</source>
+        <translation>Да, повуци %id из употребе</translation>
+    </message>
+    <message>
+        <source>You have no key yet.</source>
+        <translation>Још немате кључ.</translation>
+    </message>
+    <message>
+        <source>Your password (verify it’s you)</source>
+        <translation>Ваша лозинка (потврдите да сте то ви)</translation>
+    </message>
+    <message>
+        <source>Your public keys: mail and values for you are encrypted to them, and only you can read them with your private key.</source>
+        <translation>Ваши јавни кључеви: пошта и вредности за вас шифрују се њима и само их ви можете прочитати својим приватним кључем.</translation>
+    </message>
+    <message>
+        <source>active</source>
+        <translation>активан</translation>
+    </message>
+    <message>
+        <source>and the table exp_encryption_audit</source>
+        <translation>и табела exp_encryption_audit</translation>
+    </message>
+    <message>
+        <source>as rendered</source>
+        <translation>како је приказано</translation>
+    </message>
+    <message>
+        <source>available</source>
+        <translation>доступно</translation>
+    </message>
+    <message>
+        <source>cached like any page</source>
+        <translation>кешира се као свака страница</translation>
+    </message>
+    <message>
+        <source>encrypted or notice</source>
+        <translation>шифровано или обавештење</translation>
+    </message>
+    <message>
+        <source>exact match only</source>
+        <translation>само тачно подударање</translation>
+    </message>
+    <message>
+        <source>fail</source>
+        <translation>неуспех</translation>
+    </message>
+    <message>
+        <source>kept</source>
+        <translation>сачувано</translation>
+    </message>
+    <message>
+        <source>kept by no cache</source>
+        <translation>не чува га ниједан кеш</translation>
+    </message>
+    <message>
+        <source>kept by the browser only</source>
+        <translation>чува га само прегледач</translation>
+    </message>
+    <message>
+        <source>key file</source>
+        <translation>датотека кључа</translation>
+    </message>
+    <message>
+        <source>made on the first encryption</source>
+        <translation>прави се при првом шифровању</translation>
+    </message>
+    <message>
+        <source>missing</source>
+        <translation>недостаје</translation>
+    </message>
+    <message>
+        <source>not available</source>
+        <translation>није доступно</translation>
+    </message>
+    <message>
+        <source>not indexed</source>
+        <translation>није индексирано</translation>
+    </message>
+    <message>
+        <source>off</source>
+        <translation>искључено</translation>
+    </message>
+    <message>
+        <source>off: nothing new is encrypted</source>
+        <translation>искључено: ништа ново се не шифрује</translation>
+    </message>
+    <message>
+        <source>on</source>
+        <translation>укључено</translation>
+    </message>
+    <message>
+        <source>pass</source>
+        <translation>успех</translation>
+    </message>
+    <message>
+        <source>plain text</source>
+        <translation>обичан текст</translation>
+    </message>
+    <message>
+        <source>ready</source>
+        <translation>спремно</translation>
+    </message>
+    <message>
+        <source>retired</source>
+        <translation>повучен из употребе</translation>
+    </message>
+    <message>
+        <source>revoked</source>
+        <translation>опозван</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/encryption</name>
+    <message>
+        <source>This value is encrypted. Sign in to read it: %url</source>
+        <translation>Ова вредност је шифрована. Пријавите се да бисте је прочитали: %url</translation>
+    </message>
+    <message>
+        <source>Your order %number was received. Its details are kept encrypted; read them after signing in: %url</source>
+        <translation>Ваша поруџбина %number је примљена. Њени детаљи се чувају шифровано; прочитајте их након пријаве: %url</translation>
     </message>
 </context>
 </TS>
