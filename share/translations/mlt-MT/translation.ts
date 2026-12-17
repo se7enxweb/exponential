@@ -674,6 +674,34 @@
         <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
         <translation>Meta tagħfas OK, dawn l-oqsma joħorġu mill-klassi. Il-klijenti tal-API tal-kontenut u ta&apos; GraphQL iżommuhom bħala oqsma deprekati li jaqraw null sar-rilaxx li jmiss, imbagħad jisparixxu:</translation>
     </message>
+    <message>
+        <source>Encrypt</source>
+        <translation>Ikkripta</translation>
+    </message>
+    <message>
+        <source>Exact match only</source>
+        <translation>Qbil eżatt biss</translation>
+    </message>
+    <message>
+        <source>Not indexed</source>
+        <translation>Mhux indiċjat</translation>
+    </message>
+    <message>
+        <source>Plain text (the index is not encrypted)</source>
+        <translation>Test sempliċi (l-indiċi mhuwiex kriptat)</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Tfittxija</translation>
+    </message>
+    <message>
+        <source>Store the values of this attribute encrypted. Only users with the policy encryption/decrypt see them; search, sorting and object names do not use them.</source>
+        <translation>Aħżen il-valuri ta' dan l-attribut kriptati. L-utenti bil-politika encryption/decrypt biss jarawhom; it-tfittxija, l-issortjar u l-ismijiet tal-oġġetti ma jużawhomx.</translation>
+    </message>
+    <message>
+        <source>What the search index gets of an encrypted value.</source>
+        <translation>X'jieħu l-indiċi tat-tfittxija minn valur kriptat.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>
@@ -15475,6 +15503,14 @@ Nota: il-pakketti mhux se jiġu ddiżinstallati.</translation>
     <message>
         <source>What the installation reports to install.exponential.earth, the last report, and the switch.</source>
         <translation>X'tirrapporta din l-installazzjoni lil install.exponential.earth, l-aħħar rapport u s-swiċċ.</translation>
+    </message>
+    <message>
+        <source>Encrypted attributes and form submissions, the keys, the drivers, the self-test and the audit.</source>
+        <translation>Attributi u sottomissjonijiet tal-formoli kriptati, iċ-ċwievet, id-drajvers, l-awtotest u l-awditu.</translation>
+    </message>
+    <message>
+        <source>Encryption</source>
+        <translation>Kriptaġġ</translation>
     </message>
 </context>
 <context>
@@ -87979,6 +88015,580 @@ Ikollok tibdel il-klassi tan-nodu bil-funzjonalità tal-iskambju.</translation>
     <message>
         <source>The setting could not be written to %file.</source>
         <translation>L-issettjar ma setax jinkiteb f'%file.</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/encryption</name>
+    <message>
+        <source>%count checks failed</source>
+        <translation>%count kontrolli fallew</translation>
+    </message>
+    <message>
+        <source>%count orders wait: ./console exp:encryption:shop:reencrypt --shop=%siteaccess --apply</source>
+        <translation>%count ordnijiet qed jistennew: ./console exp:encryption:shop:reencrypt --shop=%siteaccess --apply</translation>
+    </message>
+    <message>
+        <source>%count orders were rewritten.</source>
+        <translation>%count ordnijiet inkitbu mill-ġdid.</translation>
+    </message>
+    <message>
+        <source>%count records</source>
+        <translation>%count rekords</translation>
+    </message>
+    <message>
+        <source>%days days</source>
+        <translation>%days jiem</translation>
+    </message>
+    <message>
+        <source>A notice with a link</source>
+        <translation>Avviż b'link</translation>
+    </message>
+    <message>
+        <source>Account data: name, e-mail, addresses, phone, company, VAT id</source>
+        <translation>Data tal-kont: isem, e-mail, indirizzi, telefon, kumpanija, numru tal-VAT</translation>
+    </message>
+    <message>
+        <source>Add a public key</source>
+        <translation>Żid ċavetta pubblika</translation>
+    </message>
+    <message>
+        <source>Add the key</source>
+        <translation>Żid iċ-ċavetta</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Kollha</translation>
+    </message>
+    <message>
+        <source>An OpenPGP public key block, an SSH public key line (ssh-ed25519 or ssh-rsa) or an X.509 certificate (PEM). Never a private key.</source>
+        <translation>Blokk ta' ċavetta pubblika OpenPGP, linja ta' ċavetta pubblika SSH (ssh-ed25519 jew ssh-rsa) jew ċertifikat X.509 (PEM). Qatt ċavetta privata.</translation>
+    </message>
+    <message>
+        <source>As rendered</source>
+        <translation>Kif murija</translation>
+    </message>
+    <message>
+        <source>Attribute</source>
+        <translation>Attribut</translation>
+    </message>
+    <message>
+        <source>Audit</source>
+        <translation>Awditu</translation>
+    </message>
+    <message>
+        <source>Back up the secret store key</source>
+        <translation>Agħmel backup taċ-ċavetta tal-maħżen tas-sigrieti</translation>
+    </message>
+    <message>
+        <source>Check</source>
+        <translation>Kontroll</translation>
+    </message>
+    <message>
+        <source>Choose a driver and a kind of key.</source>
+        <translation>Agħżel drajver u tip ta' ċavetta.</translation>
+    </message>
+    <message>
+        <source>Choose the kind of key and paste its public part.</source>
+        <translation>Agħżel it-tip ta' ċavetta u waħħal il-parti pubblika tagħha.</translation>
+    </message>
+    <message>
+        <source>Class</source>
+        <translation>Klassi</translation>
+    </message>
+    <message>
+        <source>Class attributes, form submissions and values of extensions stored encrypted, readable only with the policy encryption/decrypt. The keys live in the secret store.</source>
+        <translation>Attributi tal-klassi, sottomissjonijiet tal-formoli u valuri tal-estensjonijiet maħżuna kriptati, jinqraw biss bil-politika encryption/decrypt. Iċ-ċwievet jinsabu fil-maħżen tas-sigrieti.</translation>
+    </message>
+    <message>
+        <source>Context</source>
+        <translation>Kuntest</translation>
+    </message>
+    <message>
+        <source>Create the tables</source>
+        <translation>Oħloq it-tabelli</translation>
+    </message>
+    <message>
+        <source>Default driver</source>
+        <translation>Drajver prestabbilit</translation>
+    </message>
+    <message>
+        <source>Detail</source>
+        <translation>Dettall</translation>
+    </message>
+    <message>
+        <source>Does</source>
+        <translation>Jista'</translation>
+    </message>
+    <message>
+        <source>Driver</source>
+        <translation>Drajver</translation>
+    </message>
+    <message>
+        <source>Drivers</source>
+        <translation>Drajvers</translation>
+    </message>
+    <message>
+        <source>E-mail search</source>
+        <translation>Tfittxija bl-e-mail</translation>
+    </message>
+    <message>
+        <source>Encrypt the orders of this siteaccess</source>
+        <translation>Ikkripta l-ordnijiet ta' dan l-aċċess għas-sit</translation>
+    </message>
+    <message>
+        <source>Encrypted class attributes</source>
+        <translation>Attributi tal-klassi kriptati</translation>
+    </message>
+    <message>
+        <source>Encryption</source>
+        <translation>Kriptaġġ</translation>
+    </message>
+    <message>
+        <source>Encryption audit</source>
+        <translation>Awditu tal-kriptaġġ</translation>
+    </message>
+    <message>
+        <source>Enter your password to change the shop encryption.</source>
+        <translation>Daħħal il-password tiegħek biex tibdel il-kriptaġġ tal-ħanut.</translation>
+    </message>
+    <message>
+        <source>Every check passed</source>
+        <translation>Il-kontrolli kollha għaddew</translation>
+    </message>
+    <message>
+        <source>Exact match only (customer list and lookups keep working)</source>
+        <translation>Qbil eżatt biss (il-lista tal-klijenti u t-tfittxijiet jibqgħu jaħdmu)</translation>
+    </message>
+    <message>
+        <source>Extra data of the account handler</source>
+        <translation>Data żejda tal-ġestur tal-kont</translation>
+    </message>
+    <message>
+        <source>Fields</source>
+        <translation>Oqsma</translation>
+    </message>
+    <message>
+        <source>Fingerprint</source>
+        <translation>Impronta</translation>
+    </message>
+    <message>
+        <source>Id</source>
+        <translation>ID</translation>
+    </message>
+    <message>
+        <source>If I switch it off: yes, decrypt the stored orders of this siteaccess</source>
+        <translation>Jekk nitfih: iva, iddekripta l-ordnijiet maħżuna ta' dan l-aċċess għas-sit</translation>
+    </message>
+    <message>
+        <source>Key</source>
+        <translation>Ċavetta</translation>
+    </message>
+    <message>
+        <source>Key pair</source>
+        <translation>Par ta' ċwievet</translation>
+    </message>
+    <message>
+        <source>Keys</source>
+        <translation>Ċwievet</translation>
+    </message>
+    <message>
+        <source>Keys made, settings changed, values re-encrypted, and a summary of the decryptions of each request. Never a value, a key or an envelope. The same lines are in %file.</source>
+        <translation>Ċwievet maħluqa, settings mibdula, valuri kriptati mill-ġdid u sommarju tad-dekriptaġġi ta' kull talba. Qatt valur, ċavetta jew envelop. L-istess linji jinsabu f'%file.</translation>
+    </message>
+    <message>
+        <source>Kind</source>
+        <translation>Tip</translation>
+    </message>
+    <message>
+        <source>Label</source>
+        <translation>Tikketta</translation>
+    </message>
+    <message>
+        <source>Made</source>
+        <translation>Maħluqa</translation>
+    </message>
+    <message>
+        <source>Make a key</source>
+        <translation>Oħloq ċavetta</translation>
+    </message>
+    <message>
+        <source>Make the key</source>
+        <translation>Oħloq iċ-ċavetta</translation>
+    </message>
+    <message>
+        <source>My encryption keys</source>
+        <translation>Iċ-ċwievet tal-kriptaġġ tiegħi</translation>
+    </message>
+    <message>
+        <source>No class attribute is encrypted yet.</source>
+        <translation>L-ebda attribut tal-klassi għadu mhu kriptat.</translation>
+    </message>
+    <message>
+        <source>No key yet. The site key is made on the first encryption.</source>
+        <translation>Għad m'hemm l-ebda ċavetta. Iċ-ċavetta tas-sit tinħoloq mal-ewwel kriptaġġ.</translation>
+    </message>
+    <message>
+        <source>No record yet.</source>
+        <translation>Għad m'hemm l-ebda rekord.</translation>
+    </message>
+    <message>
+        <source>Not a public key of that kind.</source>
+        <translation>Mhix ċavetta pubblika ta' dak it-tip.</translation>
+    </message>
+    <message>
+        <source>Not kept</source>
+        <translation>Mhux miżmuma</translation>
+    </message>
+    <message>
+        <source>Noted: the secret store key is backed up.</source>
+        <translation>Innutat: saret backup taċ-ċavetta tal-maħżen tas-sigrieti.</translation>
+    </message>
+    <message>
+        <source>Operation</source>
+        <translation>Operazzjoni</translation>
+    </message>
+    <message>
+        <source>Option texts of basket and order items (e.g. an engraving)</source>
+        <translation>Testi tal-għażliet tal-oġġetti tal-basket u tal-ordni (eż. inċiżjoni)</translation>
+    </message>
+    <message>
+        <source>Order mails</source>
+        <translation>Mails tal-ordnijiet</translation>
+    </message>
+    <message>
+        <source>Order mails to receivers without a key</source>
+        <translation>Mails tal-ordnijiet lil riċevituri mingħajr ċavetta</translation>
+    </message>
+    <message>
+        <source>Owner</source>
+        <translation>Sid</translation>
+    </message>
+    <message>
+        <source>PHP</source>
+        <translation>PHP</translation>
+    </message>
+    <message>
+        <source>Pages with decrypted values</source>
+        <translation>Paġni b'valuri dekriptati</translation>
+    </message>
+    <message>
+        <source>Public key</source>
+        <translation>Ċavetta pubblika</translation>
+    </message>
+    <message>
+        <source>Remove personal data after (days, 0: keep)</source>
+        <translation>Neħħi d-data personali wara (jiem, 0: żomm)</translation>
+    </message>
+    <message>
+        <source>Result</source>
+        <translation>Riżultat</translation>
+    </message>
+    <message>
+        <source>Retention</source>
+        <translation>Żamma</translation>
+    </message>
+    <message>
+        <source>Retire</source>
+        <translation>Irtira</translation>
+    </message>
+    <message>
+        <source>Revoke</source>
+        <translation>Irrevoka</translation>
+    </message>
+    <message>
+        <source>Run the self-test</source>
+        <translation>Ħaddem l-awtotest</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Salva</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Tfittxija</translation>
+    </message>
+    <message>
+        <source>Secret</source>
+        <translation>Sigrieta</translation>
+    </message>
+    <message>
+        <source>Secret parts are in the secret store and never shown. A retired key still decrypts what it encrypted.</source>
+        <translation>Il-partijiet sigrieti jinsabu fil-maħżen tas-sigrieti u qatt ma jintwerew. Ċavetta rtirata xorta tiddekripta dak li kriptat.</translation>
+    </message>
+    <message>
+        <source>Secret store</source>
+        <translation>Maħżen tas-sigrieti</translation>
+    </message>
+    <message>
+        <source>Secret: encrypts and decrypts (the site key). Key pair: anyone with the public part encrypts, only this site decrypts. Signing: signatures.</source>
+        <translation>Sigrieta: tikkripta u tiddekripta (iċ-ċavetta tas-sit). Par ta' ċwievet: kull min għandu l-parti pubblika jikkripta, dan is-sit biss jiddekripta. Iffirmar: firem.</translation>
+    </message>
+    <message>
+        <source>Self-test</source>
+        <translation>Awtotest</translation>
+    </message>
+    <message>
+        <source>Setup</source>
+        <translation>Konfigurazzjoni</translation>
+    </message>
+    <message>
+        <source>Shop encryption</source>
+        <translation>Kriptaġġ tal-ħanut</translation>
+    </message>
+    <message>
+        <source>Shop encryption of %siteaccess</source>
+        <translation>Kriptaġġ tal-ħanut ta' %siteaccess</translation>
+    </message>
+    <message>
+        <source>Signing</source>
+        <translation>Iffirmar</translation>
+    </message>
+    <message>
+        <source>Site key</source>
+        <translation>Ċavetta tas-sit</translation>
+    </message>
+    <message>
+        <source>Siteaccess</source>
+        <translation>Aċċess għas-sit</translation>
+    </message>
+    <message>
+        <source>Siteaccesses</source>
+        <translation>Aċċessi għas-sit</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Stat</translation>
+    </message>
+    <message>
+        <source>Switching off decrypts the stored orders of %siteaccess. Tick the confirmation to do it.</source>
+        <translation>It-tifi jiddekripta l-ordnijiet maħżuna ta' %siteaccess. Immarka l-konferma biex tagħmel dan.</translation>
+    </message>
+    <message>
+        <source>Switching on encrypts the existing orders too, in the background when the job queue runs. Payment gateways and order mails get the order before it is stored.</source>
+        <translation>Ix-xegħil jikkripta wkoll l-ordnijiet eżistenti, fl-isfond meta jaħdem il-kju tax-xogħlijiet. Il-gateways tal-ħlas u l-mails tal-ordnijiet jirċievu l-ordni qabel ma tinħażen.</translation>
+    </message>
+    <message>
+        <source>Tables are missing</source>
+        <translation>Hemm tabelli neqsin</translation>
+    </message>
+    <message>
+        <source>That is a private key. Paste only the public key; keep the private key to yourself.</source>
+        <translation>Dik hija ċavetta privata. Waħħal iċ-ċavetta pubblika biss; żomm iċ-ċavetta privata għalik.</translation>
+    </message>
+    <message>
+        <source>The encryption system needs its tables and the secret store. ./console exp:upgrade --apply creates them, or:</source>
+        <translation>Is-sistema tal-kriptaġġ teħtieġ it-tabelli tagħha u l-maħżen tas-sigrieti. ./console exp:upgrade --apply joħloqhom, jew:</translation>
+    </message>
+    <message>
+        <source>The existing orders are rewritten in the background (Setup &gt; Job queue).</source>
+        <translation>L-ordnijiet eżistenti jinkitbu mill-ġdid fl-isfond (Konfigurazzjoni &gt; Kju tax-xogħlijiet).</translation>
+    </message>
+    <message>
+        <source>The key %id is retired: it still decrypts what it encrypted, nothing new is encrypted with it.</source>
+        <translation>Iċ-ċavetta %id ġiet irtirata: xorta tiddekripta dak li kriptat, xejn ġdid ma jiġi kriptat biha.</translation>
+    </message>
+    <message>
+        <source>The key %id was added.</source>
+        <translation>Iċ-ċavetta %id ġiet miżjuda.</translation>
+    </message>
+    <message>
+        <source>The key %id was made. Its secret part is in the secret store: back up the secret store key with the database.</source>
+        <translation>Iċ-ċavetta %id inħolqot. Il-parti sigrieta tagħha tinsab fil-maħżen tas-sigrieti: agħmel backup taċ-ċavetta tal-maħżen tas-sigrieti flimkien mad-database.</translation>
+    </message>
+    <message>
+        <source>The key %id was revoked: nothing is encrypted to it any more.</source>
+        <translation>Iċ-ċavetta %id ġiet revokata: xejn ma jibqa' jiġi kriptat għaliha.</translation>
+    </message>
+    <message>
+        <source>The key %key was made automatically. Every encrypted value depends on the secret store key (EXP_SECRET_KEY or var/secrets/exp_secret.key): keep a copy of it with every database backup, in a safe place of its own.</source>
+        <translation>Iċ-ċavetta %key inħolqot awtomatikament. Kull valur kriptat jiddependi miċ-ċavetta tal-maħżen tas-sigrieti (EXP_SECRET_KEY jew var/secrets/exp_secret.key): żomm kopja tagħha ma' kull backup tad-database, f'post sigur għalih.</translation>
+    </message>
+    <message>
+        <source>The key could not be kept.</source>
+        <translation>Iċ-ċavetta ma setgħetx tinżamm.</translation>
+    </message>
+    <message>
+        <source>The key could not be made: %reason</source>
+        <translation>Iċ-ċavetta ma setgħetx tinħoloq: %reason</translation>
+    </message>
+    <message>
+        <source>The key is backed up</source>
+        <translation>Saret backup taċ-ċavetta</translation>
+    </message>
+    <message>
+        <source>The personal data of the orders of a shop siteaccess stored encrypted under its own key. Off by default; one switch per siteaccess.</source>
+        <translation>Id-data personali tal-ordnijiet ta' aċċess għas-sit ta' ħanut maħżuna kriptata taħt iċ-ċavetta tiegħu stess. Mitfi b'mod awtomatiku; swiċċ wieħed għal kull aċċess għas-sit.</translation>
+    </message>
+    <message>
+        <source>The settings could not be written: %reason</source>
+        <translation>Is-settings ma setgħux jinkitbu: %reason</translation>
+    </message>
+    <message>
+        <source>The shop encryption of %siteaccess was saved.</source>
+        <translation>Il-kriptaġġ tal-ħanut ta' %siteaccess ġie salvat.</translation>
+    </message>
+    <message>
+        <source>The siteaccess’s own key (made on first use)</source>
+        <translation>Iċ-ċavetta proprja tal-aċċess għas-sit (tinħoloq mal-ewwel użu)</translation>
+    </message>
+    <message>
+        <source>The table exp_encryption_audit is missing: ./console exp:upgrade --apply.</source>
+        <translation>It-tabella exp_encryption_audit nieqsa: ./console exp:upgrade --apply.</translation>
+    </message>
+    <message>
+        <source>The tables were created.</source>
+        <translation>It-tabelli nħolqu.</translation>
+    </message>
+    <message>
+        <source>Tick the box beside the key to retire it.</source>
+        <translation>Immarka l-kaxxa ħdejn iċ-ċavetta biex tirtiraha.</translation>
+    </message>
+    <message>
+        <source>Time</source>
+        <translation>Ħin</translation>
+    </message>
+    <message>
+        <source>Turned on with the Encrypt checkbox of the class edit. ./console exp:encryption:reencrypt --class-attribute=&lt;id&gt; --apply encrypts the values stored before.</source>
+        <translation>Jinxtegħel bil-kaxxa Ikkripta fl-editjar tal-klassi. ./console exp:encryption:reencrypt --class-attribute=&lt;id&gt; --apply jikkripta l-valuri maħżuna qabel.</translation>
+    </message>
+    <message>
+        <source>User</source>
+        <translation>Utent</translation>
+    </message>
+    <message>
+        <source>Uses</source>
+        <translation>Użi</translation>
+    </message>
+    <message>
+        <source>Values</source>
+        <translation>Valuri</translation>
+    </message>
+    <message>
+        <source>When</source>
+        <translation>Meta</translation>
+    </message>
+    <message>
+        <source>Yes, retire %id</source>
+        <translation>Iva, irtira %id</translation>
+    </message>
+    <message>
+        <source>You have no key yet.</source>
+        <translation>Għad m'għandek l-ebda ċavetta.</translation>
+    </message>
+    <message>
+        <source>Your password (verify it’s you)</source>
+        <translation>Il-password tiegħek (ivverifika li int)</translation>
+    </message>
+    <message>
+        <source>Your public keys: mail and values for you are encrypted to them, and only you can read them with your private key.</source>
+        <translation>Iċ-ċwievet pubbliċi tiegħek: il-mails u l-valuri għalik jiġu kriptati għalihom, u int biss tista' taqrahom biċ-ċavetta privata tiegħek.</translation>
+    </message>
+    <message>
+        <source>active</source>
+        <translation>attiva</translation>
+    </message>
+    <message>
+        <source>and the table exp_encryption_audit</source>
+        <translation>u t-tabella exp_encryption_audit</translation>
+    </message>
+    <message>
+        <source>as rendered</source>
+        <translation>kif murija</translation>
+    </message>
+    <message>
+        <source>available</source>
+        <translation>disponibbli</translation>
+    </message>
+    <message>
+        <source>cached like any page</source>
+        <translation>fil-cache bħal kull paġna</translation>
+    </message>
+    <message>
+        <source>encrypted or notice</source>
+        <translation>kriptat jew avviż</translation>
+    </message>
+    <message>
+        <source>exact match only</source>
+        <translation>qbil eżatt biss</translation>
+    </message>
+    <message>
+        <source>fail</source>
+        <translation>falla</translation>
+    </message>
+    <message>
+        <source>kept</source>
+        <translation>miżmuma</translation>
+    </message>
+    <message>
+        <source>kept by no cache</source>
+        <translation>mhux miżmum minn ebda cache</translation>
+    </message>
+    <message>
+        <source>kept by the browser only</source>
+        <translation>miżmum mill-browser biss</translation>
+    </message>
+    <message>
+        <source>key file</source>
+        <translation>fajl taċ-ċavetta</translation>
+    </message>
+    <message>
+        <source>made on the first encryption</source>
+        <translation>tinħoloq mal-ewwel kriptaġġ</translation>
+    </message>
+    <message>
+        <source>missing</source>
+        <translation>nieqes</translation>
+    </message>
+    <message>
+        <source>not available</source>
+        <translation>mhux disponibbli</translation>
+    </message>
+    <message>
+        <source>not indexed</source>
+        <translation>mhux indiċjat</translation>
+    </message>
+    <message>
+        <source>off</source>
+        <translation>mitfi</translation>
+    </message>
+    <message>
+        <source>off: nothing new is encrypted</source>
+        <translation>mitfi: xejn ġdid ma jiġi kriptat</translation>
+    </message>
+    <message>
+        <source>on</source>
+        <translation>mixgħul</translation>
+    </message>
+    <message>
+        <source>pass</source>
+        <translation>għadda</translation>
+    </message>
+    <message>
+        <source>plain text</source>
+        <translation>test sempliċi</translation>
+    </message>
+    <message>
+        <source>ready</source>
+        <translation>lest</translation>
+    </message>
+    <message>
+        <source>retired</source>
+        <translation>irtirata</translation>
+    </message>
+    <message>
+        <source>revoked</source>
+        <translation>revokata</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/encryption</name>
+    <message>
+        <source>This value is encrypted. Sign in to read it: %url</source>
+        <translation>Dan il-valur huwa kriptat. Idħol biex taqrah: %url</translation>
+    </message>
+    <message>
+        <source>Your order %number was received. Its details are kept encrypted; read them after signing in: %url</source>
+        <translation>L-ordni tiegħek %number waslet. Id-dettalji tagħha jinżammu kriptati; aqrahom wara li tidħol: %url</translation>
     </message>
 </context>
 </TS>

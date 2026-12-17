@@ -55,6 +55,10 @@ class eZDefaultConfirmOrderHandler
             $mail->setSender( $emailSender );
             $mail->setSubject( $subject );
             expMailTemplateBody::apply( $mail, $tpl, $templateResult );
+            // shop encryption of the order's siteaccess: encrypted for a receiver with a key, else the notice
+            if ( class_exists( 'expEncryptionShop' ) )
+                expEncryptionShop::protectMail( $mail, $order, (string)$templateResult,
+                                                $tpl->hasVariable( 'content_type' ) && stripos( (string)$tpl->variable( 'content_type' ), 'html' ) !== false ? 'text/html' : 'text/plain' );
             $mail->setCategory( 'orders' );
             $mailResult = eZMailTransport::send( $mail );
 
@@ -69,6 +73,10 @@ class eZDefaultConfirmOrderHandler
             $mail->setSender( $emailSender );
             $mail->setSubject( $subject );
             expMailTemplateBody::apply( $mail, $tpl, $templateResult );
+            // shop encryption of the order's siteaccess: encrypted for a receiver with a key, else the notice
+            if ( class_exists( 'expEncryptionShop' ) )
+                expEncryptionShop::protectMail( $mail, $order, (string)$templateResult,
+                                                $tpl->hasVariable( 'content_type' ) && stripos( (string)$tpl->variable( 'content_type' ), 'html' ) !== false ? 'text/html' : 'text/plain' );
             $mail->setCategory( 'orders' );
             $mailResult = eZMailTransport::send( $mail );
         }

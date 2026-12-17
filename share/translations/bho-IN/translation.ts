@@ -676,6 +676,34 @@
         <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
         <translation>जब रउआ ठीक बा दबाइब, ई फ़ील्ड वर्ग से निकल जइहें। सामग्री API आ GraphQL के क्लाइंट एह सभ के अगिला रिलीज ले null पढ़े वाला पुरान फ़ील्ड के रूप में रखेलें, ओकरा बाद ई खतम हो जालें:</translation>
     </message>
+    <message>
+        <source>Encrypt</source>
+        <translation>एन्क्रिप्ट करीं</translation>
+    </message>
+    <message>
+        <source>Exact match only</source>
+        <translation>खाली सटीक मिलान</translation>
+    </message>
+    <message>
+        <source>Not indexed</source>
+        <translation>इंडेक्स ना होला</translation>
+    </message>
+    <message>
+        <source>Plain text (the index is not encrypted)</source>
+        <translation>सादा पाठ (इंडेक्स एन्क्रिप्ट ना होला)</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>खोज</translation>
+    </message>
+    <message>
+        <source>Store the values of this attribute encrypted. Only users with the policy encryption/decrypt see them; search, sorting and object names do not use them.</source>
+        <translation>एह विशेषता के मान एन्क्रिप्ट क के सहेजीं। खाली encryption/decrypt नीति वाला उपयोगकर्ता एकरा के देख सकेलें; खोज, छँटाई आ ऑब्जेक्ट के नाँव एकर इस्तेमाल ना करेलें।</translation>
+    </message>
+    <message>
+        <source>What the search index gets of an encrypted value.</source>
+        <translation>एन्क्रिप्ट कइल मान से खोज इंडेक्स के का मिलेला।</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>
@@ -15536,6 +15564,14 @@ Note: The packages will not be uninstalled.</source>
     <message>
         <source>What the installation reports to install.exponential.earth, the last report, and the switch.</source>
         <translation>इंस्टॉलेशन install.exponential.earth के का रिपोर्ट करेला, आखिरी रिपोर्ट, आ स्विच।</translation>
+    </message>
+    <message>
+        <source>Encrypted attributes and form submissions, the keys, the drivers, the self-test and the audit.</source>
+        <translation>एन्क्रिप्ट कइल विशेषता आ भेजल फॉर्म, कुंजी, ड्राइवर, सेल्फ-टेस्ट आ ऑडिट।</translation>
+    </message>
+    <message>
+        <source>Encryption</source>
+        <translation>एन्क्रिप्शन</translation>
     </message>
 </context>
 <context>
@@ -87957,6 +87993,580 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>The setting could not be written to %file.</source>
         <translation>सेटिंग %file में ना लिखल जा सकल।</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/encryption</name>
+    <message>
+        <source>%count checks failed</source>
+        <translation>%count जाँच फेल भइल</translation>
+    </message>
+    <message>
+        <source>%count orders wait: ./console exp:encryption:shop:reencrypt --shop=%siteaccess --apply</source>
+        <translation>%count ऑर्डर इंतजार में बा: ./console exp:encryption:shop:reencrypt --shop=%siteaccess --apply</translation>
+    </message>
+    <message>
+        <source>%count orders were rewritten.</source>
+        <translation>%count ऑर्डर दोबारा लिखल गइल।</translation>
+    </message>
+    <message>
+        <source>%count records</source>
+        <translation>%count रिकॉर्ड</translation>
+    </message>
+    <message>
+        <source>%days days</source>
+        <translation>%days दिन</translation>
+    </message>
+    <message>
+        <source>A notice with a link</source>
+        <translation>लिंक वाला सूचना</translation>
+    </message>
+    <message>
+        <source>Account data: name, e-mail, addresses, phone, company, VAT id</source>
+        <translation>खाता के डेटा: नाँव, ई-मेल, पता, फोन, कंपनी, वैट आईडी</translation>
+    </message>
+    <message>
+        <source>Add a public key</source>
+        <translation>सार्वजनिक कुंजी जोड़ीं</translation>
+    </message>
+    <message>
+        <source>Add the key</source>
+        <translation>कुंजी जोड़ीं</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>सभ</translation>
+    </message>
+    <message>
+        <source>An OpenPGP public key block, an SSH public key line (ssh-ed25519 or ssh-rsa) or an X.509 certificate (PEM). Never a private key.</source>
+        <translation>एगो OpenPGP सार्वजनिक कुंजी ब्लॉक, एगो SSH सार्वजनिक कुंजी लाइन (ssh-ed25519 भा ssh-rsa) भा एगो X.509 प्रमाणपत्र (PEM)। निजी कुंजी कबो ना।</translation>
+    </message>
+    <message>
+        <source>As rendered</source>
+        <translation>जइसन देखावल गइल</translation>
+    </message>
+    <message>
+        <source>Attribute</source>
+        <translation>विशेषता</translation>
+    </message>
+    <message>
+        <source>Audit</source>
+        <translation>ऑडिट</translation>
+    </message>
+    <message>
+        <source>Back up the secret store key</source>
+        <translation>गुप्त भंडार के कुंजी के बैकअप लीं</translation>
+    </message>
+    <message>
+        <source>Check</source>
+        <translation>जाँचीं</translation>
+    </message>
+    <message>
+        <source>Choose a driver and a kind of key.</source>
+        <translation>एगो ड्राइवर आ कुंजी के प्रकार चुनीं।</translation>
+    </message>
+    <message>
+        <source>Choose the kind of key and paste its public part.</source>
+        <translation>कुंजी के प्रकार चुनीं आ ओकर सार्वजनिक हिस्सा चिपकाईं।</translation>
+    </message>
+    <message>
+        <source>Class</source>
+        <translation>वर्ग</translation>
+    </message>
+    <message>
+        <source>Class attributes, form submissions and values of extensions stored encrypted, readable only with the policy encryption/decrypt. The keys live in the secret store.</source>
+        <translation>वर्ग विशेषता, भेजल फॉर्म आ एक्सटेंशन के मान एन्क्रिप्ट क के सहेजल, खाली encryption/decrypt नीति से पढ़े लायक। कुंजी सभ गुप्त भंडार में रहेली।</translation>
+    </message>
+    <message>
+        <source>Context</source>
+        <translation>संदर्भ</translation>
+    </message>
+    <message>
+        <source>Create the tables</source>
+        <translation>तालिका बनाईं</translation>
+    </message>
+    <message>
+        <source>Default driver</source>
+        <translation>डिफ़ॉल्ट ड्राइवर</translation>
+    </message>
+    <message>
+        <source>Detail</source>
+        <translation>विवरण</translation>
+    </message>
+    <message>
+        <source>Does</source>
+        <translation>का करेला</translation>
+    </message>
+    <message>
+        <source>Driver</source>
+        <translation>ड्राइवर</translation>
+    </message>
+    <message>
+        <source>Drivers</source>
+        <translation>ड्राइवर सभ</translation>
+    </message>
+    <message>
+        <source>E-mail search</source>
+        <translation>ई-मेल खोज</translation>
+    </message>
+    <message>
+        <source>Encrypt the orders of this siteaccess</source>
+        <translation>एह साइट एक्सेस के ऑर्डर एन्क्रिप्ट करीं</translation>
+    </message>
+    <message>
+        <source>Encrypted class attributes</source>
+        <translation>एन्क्रिप्ट कइल वर्ग विशेषता</translation>
+    </message>
+    <message>
+        <source>Encryption</source>
+        <translation>एन्क्रिप्शन</translation>
+    </message>
+    <message>
+        <source>Encryption audit</source>
+        <translation>एन्क्रिप्शन ऑडिट</translation>
+    </message>
+    <message>
+        <source>Enter your password to change the shop encryption.</source>
+        <translation>दोकान के एन्क्रिप्शन बदले खातिर आपन पासवर्ड डालीं।</translation>
+    </message>
+    <message>
+        <source>Every check passed</source>
+        <translation>हर जाँच पास भइल</translation>
+    </message>
+    <message>
+        <source>Exact match only (customer list and lookups keep working)</source>
+        <translation>खाली सटीक मिलान (ग्राहक सूची आ खोज काम करत रहेला)</translation>
+    </message>
+    <message>
+        <source>Extra data of the account handler</source>
+        <translation>खाता हैंडलर के अतिरिक्त डेटा</translation>
+    </message>
+    <message>
+        <source>Fields</source>
+        <translation>फ़ील्ड</translation>
+    </message>
+    <message>
+        <source>Fingerprint</source>
+        <translation>फिंगरप्रिंट</translation>
+    </message>
+    <message>
+        <source>Id</source>
+        <translation>आईडी</translation>
+    </message>
+    <message>
+        <source>If I switch it off: yes, decrypt the stored orders of this siteaccess</source>
+        <translation>अगर हम एकरा के बंद करीं: हँ, एह साइट एक्सेस के सहेजल ऑर्डर डिक्रिप्ट करीं</translation>
+    </message>
+    <message>
+        <source>Key</source>
+        <translation>कुंजी</translation>
+    </message>
+    <message>
+        <source>Key pair</source>
+        <translation>कुंजी जोड़ा</translation>
+    </message>
+    <message>
+        <source>Keys</source>
+        <translation>कुंजी सभ</translation>
+    </message>
+    <message>
+        <source>Keys made, settings changed, values re-encrypted, and a summary of the decryptions of each request. Never a value, a key or an envelope. The same lines are in %file.</source>
+        <translation>बनावल कुंजी, बदलल सेटिंग, दोबारा एन्क्रिप्ट कइल मान, आ हर अनुरोध के डिक्रिप्शन के सारांश। कबो कवनो मान, कुंजी भा लिफाफा ना। इहे लाइन %file में बाड़ी।</translation>
+    </message>
+    <message>
+        <source>Kind</source>
+        <translation>प्रकार</translation>
+    </message>
+    <message>
+        <source>Label</source>
+        <translation>लेबल</translation>
+    </message>
+    <message>
+        <source>Made</source>
+        <translation>बनावल गइल</translation>
+    </message>
+    <message>
+        <source>Make a key</source>
+        <translation>कुंजी बनाईं</translation>
+    </message>
+    <message>
+        <source>Make the key</source>
+        <translation>ई कुंजी बनाईं</translation>
+    </message>
+    <message>
+        <source>My encryption keys</source>
+        <translation>हमार एन्क्रिप्शन कुंजी</translation>
+    </message>
+    <message>
+        <source>No class attribute is encrypted yet.</source>
+        <translation>अबहीं ले कवनो वर्ग विशेषता एन्क्रिप्ट ना भइल बा।</translation>
+    </message>
+    <message>
+        <source>No key yet. The site key is made on the first encryption.</source>
+        <translation>अबहीं ले कवनो कुंजी नइखे। साइट कुंजी पहिला एन्क्रिप्शन पर बनेला।</translation>
+    </message>
+    <message>
+        <source>No record yet.</source>
+        <translation>अबहीं ले कवनो रिकॉर्ड नइखे।</translation>
+    </message>
+    <message>
+        <source>Not a public key of that kind.</source>
+        <translation>ई ओह प्रकार के सार्वजनिक कुंजी नइखे।</translation>
+    </message>
+    <message>
+        <source>Not kept</source>
+        <translation>ना रखल जाला</translation>
+    </message>
+    <message>
+        <source>Noted: the secret store key is backed up.</source>
+        <translation>दर्ज भइल: गुप्त भंडार के कुंजी के बैकअप हो गइल बा।</translation>
+    </message>
+    <message>
+        <source>Operation</source>
+        <translation>कार्रवाई</translation>
+    </message>
+    <message>
+        <source>Option texts of basket and order items (e.g. an engraving)</source>
+        <translation>टोकरी आ ऑर्डर के सामान के विकल्प पाठ (जइसे कवनो नक्काशी)</translation>
+    </message>
+    <message>
+        <source>Order mails</source>
+        <translation>ऑर्डर मेल</translation>
+    </message>
+    <message>
+        <source>Order mails to receivers without a key</source>
+        <translation>बिना कुंजी वाला पावे वाला लोग के ऑर्डर मेल</translation>
+    </message>
+    <message>
+        <source>Owner</source>
+        <translation>मालिक</translation>
+    </message>
+    <message>
+        <source>PHP</source>
+        <translation>PHP</translation>
+    </message>
+    <message>
+        <source>Pages with decrypted values</source>
+        <translation>डिक्रिप्ट कइल मान वाला पन्ना</translation>
+    </message>
+    <message>
+        <source>Public key</source>
+        <translation>सार्वजनिक कुंजी</translation>
+    </message>
+    <message>
+        <source>Remove personal data after (days, 0: keep)</source>
+        <translation>एतना दिन बाद निजी डेटा हटाईं (दिन, 0: रखीं)</translation>
+    </message>
+    <message>
+        <source>Result</source>
+        <translation>नतीजा</translation>
+    </message>
+    <message>
+        <source>Retention</source>
+        <translation>रखे के अवधि</translation>
+    </message>
+    <message>
+        <source>Retire</source>
+        <translation>रिटायर करीं</translation>
+    </message>
+    <message>
+        <source>Revoke</source>
+        <translation>रद्द करीं</translation>
+    </message>
+    <message>
+        <source>Run the self-test</source>
+        <translation>सेल्फ-टेस्ट चलाईं</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>सहेजीं</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>खोज</translation>
+    </message>
+    <message>
+        <source>Secret</source>
+        <translation>गुप्त</translation>
+    </message>
+    <message>
+        <source>Secret parts are in the secret store and never shown. A retired key still decrypts what it encrypted.</source>
+        <translation>गुप्त हिस्सा गुप्त भंडार में रहेला आ कबो देखावल ना जाला। रिटायर कइल कुंजी अबहियो ओकरा के डिक्रिप्ट करेले जे ऊ एन्क्रिप्ट कइले रहे।</translation>
+    </message>
+    <message>
+        <source>Secret store</source>
+        <translation>गुप्त भंडार</translation>
+    </message>
+    <message>
+        <source>Secret: encrypts and decrypts (the site key). Key pair: anyone with the public part encrypts, only this site decrypts. Signing: signatures.</source>
+        <translation>गुप्त: एन्क्रिप्ट आ डिक्रिप्ट करेला (साइट कुंजी)। कुंजी जोड़ा: सार्वजनिक हिस्सा वाला केहू एन्क्रिप्ट करेला, खाली ई साइट डिक्रिप्ट करेले। हस्ताक्षर: हस्ताक्षर बनावे खातिर।</translation>
+    </message>
+    <message>
+        <source>Self-test</source>
+        <translation>सेल्फ-टेस्ट</translation>
+    </message>
+    <message>
+        <source>Setup</source>
+        <translation>सेटअप</translation>
+    </message>
+    <message>
+        <source>Shop encryption</source>
+        <translation>दोकान एन्क्रिप्शन</translation>
+    </message>
+    <message>
+        <source>Shop encryption of %siteaccess</source>
+        <translation>%siteaccess के दोकान एन्क्रिप्शन</translation>
+    </message>
+    <message>
+        <source>Signing</source>
+        <translation>हस्ताक्षर</translation>
+    </message>
+    <message>
+        <source>Site key</source>
+        <translation>साइट कुंजी</translation>
+    </message>
+    <message>
+        <source>Siteaccess</source>
+        <translation>साइट एक्सेस</translation>
+    </message>
+    <message>
+        <source>Siteaccesses</source>
+        <translation>साइट एक्सेस सभ</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>स्थिति</translation>
+    </message>
+    <message>
+        <source>Switching off decrypts the stored orders of %siteaccess. Tick the confirmation to do it.</source>
+        <translation>बंद कइला से %siteaccess के सहेजल ऑर्डर डिक्रिप्ट हो जाला। ई करे खातिर पुष्टि पर टिक लगाईं।</translation>
+    </message>
+    <message>
+        <source>Switching on encrypts the existing orders too, in the background when the job queue runs. Payment gateways and order mails get the order before it is stored.</source>
+        <translation>चालू कइला से मौजूदा ऑर्डर भी एन्क्रिप्ट होला, पृष्ठभूमि में जब काम के कतार चलेला। भुगतान गेटवे आ ऑर्डर मेल के ऑर्डर सहेजाए से पहिले मिल जाला।</translation>
+    </message>
+    <message>
+        <source>Tables are missing</source>
+        <translation>तालिका छूटल बाड़ी</translation>
+    </message>
+    <message>
+        <source>That is a private key. Paste only the public key; keep the private key to yourself.</source>
+        <translation>ई निजी कुंजी ह। खाली सार्वजनिक कुंजी चिपकाईं; निजी कुंजी अपने लगे रखीं।</translation>
+    </message>
+    <message>
+        <source>The encryption system needs its tables and the secret store. ./console exp:upgrade --apply creates them, or:</source>
+        <translation>एन्क्रिप्शन सिस्टम के आपन तालिका आ गुप्त भंडार चाहीं। ./console exp:upgrade --apply एकरा के बनावेला, भा:</translation>
+    </message>
+    <message>
+        <source>The existing orders are rewritten in the background (Setup &gt; Job queue).</source>
+        <translation>मौजूदा ऑर्डर पृष्ठभूमि में दोबारा लिखल जाला (सेटअप &gt; काम के कतार)।</translation>
+    </message>
+    <message>
+        <source>The key %id is retired: it still decrypts what it encrypted, nothing new is encrypted with it.</source>
+        <translation>कुंजी %id रिटायर हो गइल: ऊ अबहियो ओकरा के डिक्रिप्ट करेले जे ऊ एन्क्रिप्ट कइले रहे, ओकरा से कुछुओ नया एन्क्रिप्ट ना होला।</translation>
+    </message>
+    <message>
+        <source>The key %id was added.</source>
+        <translation>कुंजी %id जोड़ल गइल।</translation>
+    </message>
+    <message>
+        <source>The key %id was made. Its secret part is in the secret store: back up the secret store key with the database.</source>
+        <translation>कुंजी %id बनावल गइल। एकर गुप्त हिस्सा गुप्त भंडार में बा: गुप्त भंडार के कुंजी के बैकअप डेटाबेस के साथे लीं।</translation>
+    </message>
+    <message>
+        <source>The key %id was revoked: nothing is encrypted to it any more.</source>
+        <translation>कुंजी %id रद्द भइल: अब ओकरा खातिर कुछुओ एन्क्रिप्ट ना होला।</translation>
+    </message>
+    <message>
+        <source>The key %key was made automatically. Every encrypted value depends on the secret store key (EXP_SECRET_KEY or var/secrets/exp_secret.key): keep a copy of it with every database backup, in a safe place of its own.</source>
+        <translation>कुंजी %key अपने आप बनावल गइल। हर एन्क्रिप्ट कइल मान गुप्त भंडार के कुंजी (EXP_SECRET_KEY भा var/secrets/exp_secret.key) पर टिकल बा: हर डेटाबेस बैकअप के साथे एकर एगो कॉपी, एगो अलग सुरक्षित जगह पर रखीं।</translation>
+    </message>
+    <message>
+        <source>The key could not be kept.</source>
+        <translation>कुंजी ना रखल जा सकल।</translation>
+    </message>
+    <message>
+        <source>The key could not be made: %reason</source>
+        <translation>कुंजी ना बनावल जा सकल: %reason</translation>
+    </message>
+    <message>
+        <source>The key is backed up</source>
+        <translation>कुंजी के बैकअप हो गइल बा</translation>
+    </message>
+    <message>
+        <source>The personal data of the orders of a shop siteaccess stored encrypted under its own key. Off by default; one switch per siteaccess.</source>
+        <translation>दोकान के साइट एक्सेस के ऑर्डर के निजी डेटा ओकर अपना कुंजी से एन्क्रिप्ट क के सहेजल जाला। डिफ़ॉल्ट रूप से बंद; हर साइट एक्सेस खातिर एगो स्विच।</translation>
+    </message>
+    <message>
+        <source>The settings could not be written: %reason</source>
+        <translation>सेटिंग ना लिखल जा सकल: %reason</translation>
+    </message>
+    <message>
+        <source>The shop encryption of %siteaccess was saved.</source>
+        <translation>%siteaccess के दोकान एन्क्रिप्शन सहेजल गइल।</translation>
+    </message>
+    <message>
+        <source>The siteaccess’s own key (made on first use)</source>
+        <translation>साइट एक्सेस के आपन कुंजी (पहिला इस्तेमाल पर बनेला)</translation>
+    </message>
+    <message>
+        <source>The table exp_encryption_audit is missing: ./console exp:upgrade --apply.</source>
+        <translation>तालिका exp_encryption_audit छूटल बा: ./console exp:upgrade --apply.</translation>
+    </message>
+    <message>
+        <source>The tables were created.</source>
+        <translation>तालिका बन गइली।</translation>
+    </message>
+    <message>
+        <source>Tick the box beside the key to retire it.</source>
+        <translation>कुंजी के रिटायर करे खातिर ओकरा बगल के बक्सा पर टिक लगाईं।</translation>
+    </message>
+    <message>
+        <source>Time</source>
+        <translation>समय</translation>
+    </message>
+    <message>
+        <source>Turned on with the Encrypt checkbox of the class edit. ./console exp:encryption:reencrypt --class-attribute=&lt;id&gt; --apply encrypts the values stored before.</source>
+        <translation>वर्ग संपादन के एन्क्रिप्ट चेकबॉक्स से चालू होला। ./console exp:encryption:reencrypt --class-attribute=&lt;id&gt; --apply पहिले से सहेजल मान एन्क्रिप्ट करेला।</translation>
+    </message>
+    <message>
+        <source>User</source>
+        <translation>उपयोगकर्ता</translation>
+    </message>
+    <message>
+        <source>Uses</source>
+        <translation>इस्तेमाल</translation>
+    </message>
+    <message>
+        <source>Values</source>
+        <translation>मान</translation>
+    </message>
+    <message>
+        <source>When</source>
+        <translation>कब</translation>
+    </message>
+    <message>
+        <source>Yes, retire %id</source>
+        <translation>हँ, %id रिटायर करीं</translation>
+    </message>
+    <message>
+        <source>You have no key yet.</source>
+        <translation>रउआ लगे अबहीं ले कवनो कुंजी नइखे।</translation>
+    </message>
+    <message>
+        <source>Your password (verify it’s you)</source>
+        <translation>राउर पासवर्ड (पुष्टि करीं कि रउए बानी)</translation>
+    </message>
+    <message>
+        <source>Your public keys: mail and values for you are encrypted to them, and only you can read them with your private key.</source>
+        <translation>राउर सार्वजनिक कुंजी: रउआ खातिर मेल आ मान एकनी खातिर एन्क्रिप्ट होला, आ खाली रउए अपना निजी कुंजी से एकरा के पढ़ सकेनी।</translation>
+    </message>
+    <message>
+        <source>active</source>
+        <translation>सक्रिय</translation>
+    </message>
+    <message>
+        <source>and the table exp_encryption_audit</source>
+        <translation>आ तालिका exp_encryption_audit</translation>
+    </message>
+    <message>
+        <source>as rendered</source>
+        <translation>जइसन देखावल गइल</translation>
+    </message>
+    <message>
+        <source>available</source>
+        <translation>उपलब्ध</translation>
+    </message>
+    <message>
+        <source>cached like any page</source>
+        <translation>कवनो पन्ना निहर कैश होला</translation>
+    </message>
+    <message>
+        <source>encrypted or notice</source>
+        <translation>एन्क्रिप्ट कइल भा सूचना</translation>
+    </message>
+    <message>
+        <source>exact match only</source>
+        <translation>खाली सटीक मिलान</translation>
+    </message>
+    <message>
+        <source>fail</source>
+        <translation>फेल</translation>
+    </message>
+    <message>
+        <source>kept</source>
+        <translation>रखल जाला</translation>
+    </message>
+    <message>
+        <source>kept by no cache</source>
+        <translation>कवनो कैश में ना रखल जाला</translation>
+    </message>
+    <message>
+        <source>kept by the browser only</source>
+        <translation>खाली ब्राउज़र में रखल जाला</translation>
+    </message>
+    <message>
+        <source>key file</source>
+        <translation>कुंजी फ़ाइल</translation>
+    </message>
+    <message>
+        <source>made on the first encryption</source>
+        <translation>पहिला एन्क्रिप्शन पर बनेला</translation>
+    </message>
+    <message>
+        <source>missing</source>
+        <translation>छूटल</translation>
+    </message>
+    <message>
+        <source>not available</source>
+        <translation>उपलब्ध नइखे</translation>
+    </message>
+    <message>
+        <source>not indexed</source>
+        <translation>इंडेक्स ना होला</translation>
+    </message>
+    <message>
+        <source>off</source>
+        <translation>बंद</translation>
+    </message>
+    <message>
+        <source>off: nothing new is encrypted</source>
+        <translation>बंद: कुछुओ नया एन्क्रिप्ट ना होला</translation>
+    </message>
+    <message>
+        <source>on</source>
+        <translation>चालू</translation>
+    </message>
+    <message>
+        <source>pass</source>
+        <translation>पास</translation>
+    </message>
+    <message>
+        <source>plain text</source>
+        <translation>सादा पाठ</translation>
+    </message>
+    <message>
+        <source>ready</source>
+        <translation>तइयार</translation>
+    </message>
+    <message>
+        <source>retired</source>
+        <translation>रिटायर</translation>
+    </message>
+    <message>
+        <source>revoked</source>
+        <translation>रद्द</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/encryption</name>
+    <message>
+        <source>This value is encrypted. Sign in to read it: %url</source>
+        <translation>ई मान एन्क्रिप्ट कइल बा। एकरा के पढ़े खातिर साइन इन करीं: %url</translation>
+    </message>
+    <message>
+        <source>Your order %number was received. Its details are kept encrypted; read them after signing in: %url</source>
+        <translation>राउर ऑर्डर %number मिल गइल। एकर विवरण एन्क्रिप्ट क के रखल बा; साइन इन कइला के बाद पढ़ीं: %url</translation>
     </message>
 </context>
 </TS>

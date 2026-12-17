@@ -674,6 +674,34 @@
         <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
         <translation>እሺ ሲጫኑ እነዚህ መስኮች ከክፍሉ ይወጣሉ። የይዘት API እና የGraphQL ደንበኞች እስከሚቀጥለው ልቀት ድረስ null የሚያነቡ ጊዜ ያለፈባቸው መስኮች አድርገው ያቆዩዋቸዋል፣ ከዚያ ይጠፋሉ:</translation>
     </message>
+    <message>
+        <source>Encrypt</source>
+        <translation>መስጠር</translation>
+    </message>
+    <message>
+        <source>Exact match only</source>
+        <translation>ትክክለኛ ተዛማጅ ብቻ</translation>
+    </message>
+    <message>
+        <source>Not indexed</source>
+        <translation>አልተመዘገበም</translation>
+    </message>
+    <message>
+        <source>Plain text (the index is not encrypted)</source>
+        <translation>ግልጽ ጽሑፍ (ማውጫው አልተመሰጠረም)</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>ፍለጋ</translation>
+    </message>
+    <message>
+        <source>Store the values of this attribute encrypted. Only users with the policy encryption/decrypt see them; search, sorting and object names do not use them.</source>
+        <translation>የዚህን ባህሪ እሴቶች ተመስጥረው ያስቀምጡ። የencryption/decrypt ፖሊሲ ያላቸው ተጠቃሚዎች ብቻ ያያቸዋል፤ ፍለጋ፣ መደርደር እና የነገር ስሞች አይጠቀሙባቸውም።</translation>
+    </message>
+    <message>
+        <source>What the search index gets of an encrypted value.</source>
+        <translation>የፍለጋ ማውጫው ከተመሰጠረ እሴት የሚያገኘው።</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>
@@ -15534,6 +15562,14 @@ Note: The packages will not be uninstalled.</source>
     <message>
         <source>What the installation reports to install.exponential.earth, the last report, and the switch.</source>
         <translation>ጭነቱ ለ install.exponential.earth የሚያሳውቀው፣ የመጨረሻው ሪፖርት እና ማብሪያ ማጥፊያው።</translation>
+    </message>
+    <message>
+        <source>Encrypted attributes and form submissions, the keys, the drivers, the self-test and the audit.</source>
+        <translation>የተመሰጠሩ ባህሪያት እና የቅጽ ማስገቢያዎች፣ ቁልፎቹ፣ ሾፌሮቹ፣ የራስ ፍተሻው እና ኦዲቱ።</translation>
+    </message>
+    <message>
+        <source>Encryption</source>
+        <translation>ምስጠራ</translation>
     </message>
 </context>
 <context>
@@ -87947,6 +87983,580 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>%name holds the edit lock until %expires. Your changes stay in your draft.</source>
         <translation>%name የአርትዖት መቆለፊያውን እስከ %expires ይዟል። ለውጦችዎ በረቂቅዎ ውስጥ ይቆያሉ።</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/encryption</name>
+    <message>
+        <source>%count checks failed</source>
+        <translation>%count ፍተሻዎች አልተሳኩም</translation>
+    </message>
+    <message>
+        <source>%count orders wait: ./console exp:encryption:shop:reencrypt --shop=%siteaccess --apply</source>
+        <translation>%count ትዕዛዞች በመጠባበቅ ላይ፦ ./console exp:encryption:shop:reencrypt --shop=%siteaccess --apply</translation>
+    </message>
+    <message>
+        <source>%count orders were rewritten.</source>
+        <translation>%count ትዕዛዞች እንደገና ተጽፈዋል።</translation>
+    </message>
+    <message>
+        <source>%count records</source>
+        <translation>%count መዝገቦች</translation>
+    </message>
+    <message>
+        <source>%days days</source>
+        <translation>%days ቀናት</translation>
+    </message>
+    <message>
+        <source>A notice with a link</source>
+        <translation>ማገናኛ ያለው ማሳወቂያ</translation>
+    </message>
+    <message>
+        <source>Account data: name, e-mail, addresses, phone, company, VAT id</source>
+        <translation>የመለያ ውሂብ፦ ስም፣ ኢሜይል፣ አድራሻዎች፣ ስልክ፣ ኩባንያ፣ የተ.እ.ታ. መለያ</translation>
+    </message>
+    <message>
+        <source>Add a public key</source>
+        <translation>የሕዝብ ቁልፍ ያክሉ</translation>
+    </message>
+    <message>
+        <source>Add the key</source>
+        <translation>ቁልፉን አክል</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>ሁሉም</translation>
+    </message>
+    <message>
+        <source>An OpenPGP public key block, an SSH public key line (ssh-ed25519 or ssh-rsa) or an X.509 certificate (PEM). Never a private key.</source>
+        <translation>የOpenPGP የሕዝብ ቁልፍ ብሎክ፣ የSSH የሕዝብ ቁልፍ መስመር (ssh-ed25519 ወይም ssh-rsa) ወይም የX.509 ሰርቲፊኬት (PEM)። የግል ቁልፍ በፍጹም አይደለም።</translation>
+    </message>
+    <message>
+        <source>As rendered</source>
+        <translation>እንደታየው</translation>
+    </message>
+    <message>
+        <source>Attribute</source>
+        <translation>ባህሪ</translation>
+    </message>
+    <message>
+        <source>Audit</source>
+        <translation>ኦዲት</translation>
+    </message>
+    <message>
+        <source>Back up the secret store key</source>
+        <translation>የሚስጥር ማከማቻ ቁልፉን ምትኬ ያስቀምጡ</translation>
+    </message>
+    <message>
+        <source>Check</source>
+        <translation>ፍተሻ</translation>
+    </message>
+    <message>
+        <source>Choose a driver and a kind of key.</source>
+        <translation>ሾፌር እና የቁልፍ ዓይነት ይምረጡ።</translation>
+    </message>
+    <message>
+        <source>Choose the kind of key and paste its public part.</source>
+        <translation>የቁልፉን ዓይነት ይምረጡ እና የሕዝብ ክፍሉን ይለጥፉ።</translation>
+    </message>
+    <message>
+        <source>Class</source>
+        <translation>ክፍል</translation>
+    </message>
+    <message>
+        <source>Class attributes, form submissions and values of extensions stored encrypted, readable only with the policy encryption/decrypt. The keys live in the secret store.</source>
+        <translation>የክፍል ባህሪያት፣ የቅጽ ማስገቢያዎች እና የቅጥያዎች እሴቶች ተመስጥረው ይቀመጣሉ፤ የሚነበቡት በencryption/decrypt ፖሊሲ ብቻ ነው። ቁልፎቹ በሚስጥር ማከማቻው ውስጥ ናቸው።</translation>
+    </message>
+    <message>
+        <source>Context</source>
+        <translation>አውድ</translation>
+    </message>
+    <message>
+        <source>Create the tables</source>
+        <translation>ሰንጠረዦቹን ፍጠር</translation>
+    </message>
+    <message>
+        <source>Default driver</source>
+        <translation>ነባሪ ሾፌር</translation>
+    </message>
+    <message>
+        <source>Detail</source>
+        <translation>ዝርዝር</translation>
+    </message>
+    <message>
+        <source>Does</source>
+        <translation>የሚሠራው</translation>
+    </message>
+    <message>
+        <source>Driver</source>
+        <translation>ሾፌር</translation>
+    </message>
+    <message>
+        <source>Drivers</source>
+        <translation>ሾፌሮች</translation>
+    </message>
+    <message>
+        <source>E-mail search</source>
+        <translation>የኢሜይል ፍለጋ</translation>
+    </message>
+    <message>
+        <source>Encrypt the orders of this siteaccess</source>
+        <translation>የዚህን የጣቢያ መዳረሻ ትዕዛዞች መስጠር</translation>
+    </message>
+    <message>
+        <source>Encrypted class attributes</source>
+        <translation>የተመሰጠሩ የክፍል ባህሪያት</translation>
+    </message>
+    <message>
+        <source>Encryption</source>
+        <translation>ምስጠራ</translation>
+    </message>
+    <message>
+        <source>Encryption audit</source>
+        <translation>የምስጠራ ኦዲት</translation>
+    </message>
+    <message>
+        <source>Enter your password to change the shop encryption.</source>
+        <translation>የሱቅ ምስጠራን ለመቀየር የይለፍ ቃልዎን ያስገቡ።</translation>
+    </message>
+    <message>
+        <source>Every check passed</source>
+        <translation>ሁሉም ፍተሻዎች አልፈዋል</translation>
+    </message>
+    <message>
+        <source>Exact match only (customer list and lookups keep working)</source>
+        <translation>ትክክለኛ ተዛማጅ ብቻ (የደንበኞች ዝርዝር እና ፍለጋዎች መሥራታቸውን ይቀጥላሉ)</translation>
+    </message>
+    <message>
+        <source>Extra data of the account handler</source>
+        <translation>የመለያ ተቆጣጣሪው ተጨማሪ ውሂብ</translation>
+    </message>
+    <message>
+        <source>Fields</source>
+        <translation>መስኮች</translation>
+    </message>
+    <message>
+        <source>Fingerprint</source>
+        <translation>የጣት አሻራ</translation>
+    </message>
+    <message>
+        <source>Id</source>
+        <translation>መለያ ቁጥር</translation>
+    </message>
+    <message>
+        <source>If I switch it off: yes, decrypt the stored orders of this siteaccess</source>
+        <translation>ካጠፋሁት፦ አዎ፣ የዚህን የጣቢያ መዳረሻ የተቀመጡ ትዕዛዞች ፍታ</translation>
+    </message>
+    <message>
+        <source>Key</source>
+        <translation>ቁልፍ</translation>
+    </message>
+    <message>
+        <source>Key pair</source>
+        <translation>የቁልፍ ጥንድ</translation>
+    </message>
+    <message>
+        <source>Keys</source>
+        <translation>ቁልፎች</translation>
+    </message>
+    <message>
+        <source>Keys made, settings changed, values re-encrypted, and a summary of the decryptions of each request. Never a value, a key or an envelope. The same lines are in %file.</source>
+        <translation>የተሠሩ ቁልፎች፣ የተቀየሩ ቅንብሮች፣ እንደገና የተመሰጠሩ እሴቶች እና የእያንዳንዱ ጥያቄ የምስጠራ መፍታት ማጠቃለያ። እሴት፣ ቁልፍ ወይም ኤንቨሎፕ በፍጹም አይደለም። ተመሳሳይ መስመሮች በ%file ውስጥ አሉ።</translation>
+    </message>
+    <message>
+        <source>Kind</source>
+        <translation>ዓይነት</translation>
+    </message>
+    <message>
+        <source>Label</source>
+        <translation>መለያ ስም</translation>
+    </message>
+    <message>
+        <source>Made</source>
+        <translation>የተሠራበት</translation>
+    </message>
+    <message>
+        <source>Make a key</source>
+        <translation>ቁልፍ ይሥሩ</translation>
+    </message>
+    <message>
+        <source>Make the key</source>
+        <translation>ቁልፉን ሥራ</translation>
+    </message>
+    <message>
+        <source>My encryption keys</source>
+        <translation>የእኔ የምስጠራ ቁልፎች</translation>
+    </message>
+    <message>
+        <source>No class attribute is encrypted yet.</source>
+        <translation>እስካሁን የተመሰጠረ የክፍል ባህሪ የለም።</translation>
+    </message>
+    <message>
+        <source>No key yet. The site key is made on the first encryption.</source>
+        <translation>እስካሁን ቁልፍ የለም። የጣቢያው ቁልፍ በመጀመሪያው ምስጠራ ጊዜ ይሠራል።</translation>
+    </message>
+    <message>
+        <source>No record yet.</source>
+        <translation>እስካሁን መዝገብ የለም።</translation>
+    </message>
+    <message>
+        <source>Not a public key of that kind.</source>
+        <translation>የዚያ ዓይነት የሕዝብ ቁልፍ አይደለም።</translation>
+    </message>
+    <message>
+        <source>Not kept</source>
+        <translation>አልተቀመጠም</translation>
+    </message>
+    <message>
+        <source>Noted: the secret store key is backed up.</source>
+        <translation>ተመዝግቧል፦ የሚስጥር ማከማቻ ቁልፉ ምትኬ ተቀምጧል።</translation>
+    </message>
+    <message>
+        <source>Operation</source>
+        <translation>ክዋኔ</translation>
+    </message>
+    <message>
+        <source>Option texts of basket and order items (e.g. an engraving)</source>
+        <translation>የቅርጫት እና የትዕዛዝ ዕቃዎች የአማራጭ ጽሑፎች (ለምሳሌ ቅርጻ ጽሑፍ)</translation>
+    </message>
+    <message>
+        <source>Order mails</source>
+        <translation>የትዕዛዝ ኢሜይሎች</translation>
+    </message>
+    <message>
+        <source>Order mails to receivers without a key</source>
+        <translation>ቁልፍ ለሌላቸው ተቀባዮች የትዕዛዝ ኢሜይሎች</translation>
+    </message>
+    <message>
+        <source>Owner</source>
+        <translation>ባለቤት</translation>
+    </message>
+    <message>
+        <source>PHP</source>
+        <translation>PHP</translation>
+    </message>
+    <message>
+        <source>Pages with decrypted values</source>
+        <translation>የተፈቱ እሴቶች ያሏቸው ገጾች</translation>
+    </message>
+    <message>
+        <source>Public key</source>
+        <translation>የሕዝብ ቁልፍ</translation>
+    </message>
+    <message>
+        <source>Remove personal data after (days, 0: keep)</source>
+        <translation>የግል ውሂብን ከዚህ በኋላ አስወግድ (ቀናት፣ 0፦ አቆይ)</translation>
+    </message>
+    <message>
+        <source>Result</source>
+        <translation>ውጤት</translation>
+    </message>
+    <message>
+        <source>Retention</source>
+        <translation>ማቆያ</translation>
+    </message>
+    <message>
+        <source>Retire</source>
+        <translation>ከአገልግሎት አስወጣ</translation>
+    </message>
+    <message>
+        <source>Revoke</source>
+        <translation>ሻር</translation>
+    </message>
+    <message>
+        <source>Run the self-test</source>
+        <translation>የራስ ፍተሻውን አሂድ</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>አስቀምጥ</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>ፍለጋ</translation>
+    </message>
+    <message>
+        <source>Secret</source>
+        <translation>ሚስጥር</translation>
+    </message>
+    <message>
+        <source>Secret parts are in the secret store and never shown. A retired key still decrypts what it encrypted.</source>
+        <translation>የሚስጥር ክፍሎች በሚስጥር ማከማቻው ውስጥ ናቸው እና በፍጹም አይታዩም። ከአገልግሎት የወጣ ቁልፍ የመሰጠረውን አሁንም ይፈታል።</translation>
+    </message>
+    <message>
+        <source>Secret store</source>
+        <translation>የሚስጥር ማከማቻ</translation>
+    </message>
+    <message>
+        <source>Secret: encrypts and decrypts (the site key). Key pair: anyone with the public part encrypts, only this site decrypts. Signing: signatures.</source>
+        <translation>ሚስጥር፦ ይመሰጥራል እና ይፈታል (የጣቢያው ቁልፍ)። የቁልፍ ጥንድ፦ የሕዝብ ክፍሉ ያለው ማንኛውም ሰው ይመሰጥራል፣ ይህ ጣቢያ ብቻ ይፈታል። መፈረም፦ ፊርማዎች።</translation>
+    </message>
+    <message>
+        <source>Self-test</source>
+        <translation>የራስ ፍተሻ</translation>
+    </message>
+    <message>
+        <source>Setup</source>
+        <translation>ዝግጅት</translation>
+    </message>
+    <message>
+        <source>Shop encryption</source>
+        <translation>የሱቅ ምስጠራ</translation>
+    </message>
+    <message>
+        <source>Shop encryption of %siteaccess</source>
+        <translation>የ%siteaccess የሱቅ ምስጠራ</translation>
+    </message>
+    <message>
+        <source>Signing</source>
+        <translation>መፈረም</translation>
+    </message>
+    <message>
+        <source>Site key</source>
+        <translation>የጣቢያ ቁልፍ</translation>
+    </message>
+    <message>
+        <source>Siteaccess</source>
+        <translation>የጣቢያ መዳረሻ</translation>
+    </message>
+    <message>
+        <source>Siteaccesses</source>
+        <translation>የጣቢያ መዳረሻዎች</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>ሁኔታ</translation>
+    </message>
+    <message>
+        <source>Switching off decrypts the stored orders of %siteaccess. Tick the confirmation to do it.</source>
+        <translation>ማጥፋት የ%siteaccess የተቀመጡ ትዕዛዞችን ይፈታል። ይህን ለማድረግ ማረጋገጫውን ምልክት ያድርጉ።</translation>
+    </message>
+    <message>
+        <source>Switching on encrypts the existing orders too, in the background when the job queue runs. Payment gateways and order mails get the order before it is stored.</source>
+        <translation>ማብራት ነባር ትዕዛዞችንም ይመሰጥራል፣ የሥራ ወረፋው ሲሠራ ከበስተጀርባ። የክፍያ መግቢያዎች እና የትዕዛዝ ኢሜይሎች ትዕዛዙን ከመቀመጡ በፊት ያገኛሉ።</translation>
+    </message>
+    <message>
+        <source>Tables are missing</source>
+        <translation>ሰንጠረዦች ይጎድላሉ</translation>
+    </message>
+    <message>
+        <source>That is a private key. Paste only the public key; keep the private key to yourself.</source>
+        <translation>ይህ የግል ቁልፍ ነው። የሕዝብ ቁልፉን ብቻ ይለጥፉ፤ የግል ቁልፉን ለራስዎ ያቆዩ።</translation>
+    </message>
+    <message>
+        <source>The encryption system needs its tables and the secret store. ./console exp:upgrade --apply creates them, or:</source>
+        <translation>የምስጠራ ስርዓቱ ሰንጠረዦቹን እና የሚስጥር ማከማቻውን ይፈልጋል። ./console exp:upgrade --apply ይፈጥራቸዋል፣ ወይም፦</translation>
+    </message>
+    <message>
+        <source>The existing orders are rewritten in the background (Setup &gt; Job queue).</source>
+        <translation>ነባር ትዕዛዞች ከበስተጀርባ እንደገና ይጻፋሉ (ዝግጅት &gt; የሥራ ወረፋ)።</translation>
+    </message>
+    <message>
+        <source>The key %id is retired: it still decrypts what it encrypted, nothing new is encrypted with it.</source>
+        <translation>ቁልፍ %id ከአገልግሎት ወጥቷል፦ የመሰጠረውን አሁንም ይፈታል፣ አዲስ ነገር በእሱ አይመሰጠርም።</translation>
+    </message>
+    <message>
+        <source>The key %id was added.</source>
+        <translation>ቁልፍ %id ታክሏል።</translation>
+    </message>
+    <message>
+        <source>The key %id was made. Its secret part is in the secret store: back up the secret store key with the database.</source>
+        <translation>ቁልፍ %id ተሠርቷል። የሚስጥር ክፍሉ በሚስጥር ማከማቻው ውስጥ ነው፦ የሚስጥር ማከማቻ ቁልፉን ከውሂብ ጎታው ጋር ምትኬ ያስቀምጡ።</translation>
+    </message>
+    <message>
+        <source>The key %id was revoked: nothing is encrypted to it any more.</source>
+        <translation>ቁልፍ %id ተሽሯል፦ ከእንግዲህ ምንም ነገር ለእሱ አይመሰጠርም።</translation>
+    </message>
+    <message>
+        <source>The key %key was made automatically. Every encrypted value depends on the secret store key (EXP_SECRET_KEY or var/secrets/exp_secret.key): keep a copy of it with every database backup, in a safe place of its own.</source>
+        <translation>ቁልፍ %key በራስ-ሰር ተሠርቷል። እያንዳንዱ የተመሰጠረ እሴት በሚስጥር ማከማቻ ቁልፉ (EXP_SECRET_KEY ወይም var/secrets/exp_secret.key) ላይ የተመሠረተ ነው፦ ቅጂውን ከእያንዳንዱ የውሂብ ጎታ ምትኬ ጋር፣ በራሱ ደህንነቱ የተጠበቀ ቦታ ያቆዩ።</translation>
+    </message>
+    <message>
+        <source>The key could not be kept.</source>
+        <translation>ቁልፉ ሊቀመጥ አልቻለም።</translation>
+    </message>
+    <message>
+        <source>The key could not be made: %reason</source>
+        <translation>ቁልፉ ሊሠራ አልቻለም፦ %reason</translation>
+    </message>
+    <message>
+        <source>The key is backed up</source>
+        <translation>የቁልፉ ምትኬ ተቀምጧል</translation>
+    </message>
+    <message>
+        <source>The personal data of the orders of a shop siteaccess stored encrypted under its own key. Off by default; one switch per siteaccess.</source>
+        <translation>የሱቅ የጣቢያ መዳረሻ ትዕዛዞች የግል ውሂብ በራሱ ቁልፍ ተመስጥሮ ይቀመጣል። በነባሪ ጠፍቷል፤ ለእያንዳንዱ የጣቢያ መዳረሻ አንድ ማብሪያ።</translation>
+    </message>
+    <message>
+        <source>The settings could not be written: %reason</source>
+        <translation>ቅንብሮቹ ሊጻፉ አልቻሉም፦ %reason</translation>
+    </message>
+    <message>
+        <source>The shop encryption of %siteaccess was saved.</source>
+        <translation>የ%siteaccess የሱቅ ምስጠራ ተቀምጧል።</translation>
+    </message>
+    <message>
+        <source>The siteaccess’s own key (made on first use)</source>
+        <translation>የጣቢያ መዳረሻው የራሱ ቁልፍ (በመጀመሪያ አጠቃቀም ይሠራል)</translation>
+    </message>
+    <message>
+        <source>The table exp_encryption_audit is missing: ./console exp:upgrade --apply.</source>
+        <translation>ሰንጠረዥ exp_encryption_audit ይጎድላል፦ ./console exp:upgrade --apply።</translation>
+    </message>
+    <message>
+        <source>The tables were created.</source>
+        <translation>ሰንጠረዦቹ ተፈጥረዋል።</translation>
+    </message>
+    <message>
+        <source>Tick the box beside the key to retire it.</source>
+        <translation>ቁልፉን ከአገልግሎት ለማስወጣት ከጎኑ ያለውን ሳጥን ምልክት ያድርጉ።</translation>
+    </message>
+    <message>
+        <source>Time</source>
+        <translation>ሰዓት</translation>
+    </message>
+    <message>
+        <source>Turned on with the Encrypt checkbox of the class edit. ./console exp:encryption:reencrypt --class-attribute=&lt;id&gt; --apply encrypts the values stored before.</source>
+        <translation>በክፍል አርትዖት ውስጥ ባለው የመስጠር አመልካች ሳጥን ይበራል። ./console exp:encryption:reencrypt --class-attribute=&lt;id&gt; --apply ከዚህ በፊት የተቀመጡ እሴቶችን ይመሰጥራል።</translation>
+    </message>
+    <message>
+        <source>User</source>
+        <translation>ተጠቃሚ</translation>
+    </message>
+    <message>
+        <source>Uses</source>
+        <translation>ይጠቀማል</translation>
+    </message>
+    <message>
+        <source>Values</source>
+        <translation>እሴቶች</translation>
+    </message>
+    <message>
+        <source>When</source>
+        <translation>መቼ</translation>
+    </message>
+    <message>
+        <source>Yes, retire %id</source>
+        <translation>አዎ፣ %id ከአገልግሎት አስወጣ</translation>
+    </message>
+    <message>
+        <source>You have no key yet.</source>
+        <translation>እስካሁን ቁልፍ የለዎትም።</translation>
+    </message>
+    <message>
+        <source>Your password (verify it’s you)</source>
+        <translation>የይለፍ ቃልዎ (እርስዎ መሆንዎን ያረጋግጡ)</translation>
+    </message>
+    <message>
+        <source>Your public keys: mail and values for you are encrypted to them, and only you can read them with your private key.</source>
+        <translation>የእርስዎ የሕዝብ ቁልፎች፦ ለእርስዎ የሚላኩ ኢሜይሎች እና እሴቶች ለእነሱ ይመሰጠራሉ፣ እና በግል ቁልፍዎ ሊያነቧቸው የሚችሉት እርስዎ ብቻ ነዎት።</translation>
+    </message>
+    <message>
+        <source>active</source>
+        <translation>ንቁ</translation>
+    </message>
+    <message>
+        <source>and the table exp_encryption_audit</source>
+        <translation>እና ሰንጠረዥ exp_encryption_audit</translation>
+    </message>
+    <message>
+        <source>as rendered</source>
+        <translation>እንደታየው</translation>
+    </message>
+    <message>
+        <source>available</source>
+        <translation>ይገኛል</translation>
+    </message>
+    <message>
+        <source>cached like any page</source>
+        <translation>እንደማንኛውም ገጽ ይሸጎጣል</translation>
+    </message>
+    <message>
+        <source>encrypted or notice</source>
+        <translation>የተመሰጠረ ወይም ማሳወቂያ</translation>
+    </message>
+    <message>
+        <source>exact match only</source>
+        <translation>ትክክለኛ ተዛማጅ ብቻ</translation>
+    </message>
+    <message>
+        <source>fail</source>
+        <translation>አልተሳካም</translation>
+    </message>
+    <message>
+        <source>kept</source>
+        <translation>ተቀምጧል</translation>
+    </message>
+    <message>
+        <source>kept by no cache</source>
+        <translation>በማንኛውም መሸጎጫ አይቀመጥም</translation>
+    </message>
+    <message>
+        <source>kept by the browser only</source>
+        <translation>በአሳሹ ብቻ ይቀመጣል</translation>
+    </message>
+    <message>
+        <source>key file</source>
+        <translation>የቁልፍ ፋይል</translation>
+    </message>
+    <message>
+        <source>made on the first encryption</source>
+        <translation>በመጀመሪያው ምስጠራ ጊዜ ይሠራል</translation>
+    </message>
+    <message>
+        <source>missing</source>
+        <translation>ይጎድላል</translation>
+    </message>
+    <message>
+        <source>not available</source>
+        <translation>አይገኝም</translation>
+    </message>
+    <message>
+        <source>not indexed</source>
+        <translation>አልተመዘገበም</translation>
+    </message>
+    <message>
+        <source>off</source>
+        <translation>ጠፍቷል</translation>
+    </message>
+    <message>
+        <source>off: nothing new is encrypted</source>
+        <translation>ጠፍቷል፦ አዲስ ነገር አይመሰጠርም</translation>
+    </message>
+    <message>
+        <source>on</source>
+        <translation>በርቷል</translation>
+    </message>
+    <message>
+        <source>pass</source>
+        <translation>አልፏል</translation>
+    </message>
+    <message>
+        <source>plain text</source>
+        <translation>ግልጽ ጽሑፍ</translation>
+    </message>
+    <message>
+        <source>ready</source>
+        <translation>ዝግጁ</translation>
+    </message>
+    <message>
+        <source>retired</source>
+        <translation>ከአገልግሎት የወጣ</translation>
+    </message>
+    <message>
+        <source>revoked</source>
+        <translation>የተሻረ</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/encryption</name>
+    <message>
+        <source>This value is encrypted. Sign in to read it: %url</source>
+        <translation>ይህ እሴት ተመስጥሯል። ለማንበብ ይግቡ፦ %url</translation>
+    </message>
+    <message>
+        <source>Your order %number was received. Its details are kept encrypted; read them after signing in: %url</source>
+        <translation>ትዕዛዝዎ %number ደርሷል። ዝርዝሮቹ ተመስጥረው ይቀመጣሉ፤ ከገቡ በኋላ ያንብቧቸው፦ %url</translation>
     </message>
 </context>
 </TS>

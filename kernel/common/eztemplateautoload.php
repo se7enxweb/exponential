@@ -99,6 +99,10 @@ $eZTemplateOperatorArray[] = array( 'class' => 'expPageOutlineOperator',
 $eZTemplateOperatorArray[] = array( 'class' => 'expCacheUntilOperator',
                                     'operator_names' => array( 'cache_until', 'seconds_until' ) );
 
+// The encryption system (expEncryption): encrypt, decrypt by policy, sign and verify in templates
+$eZTemplateOperatorArray[] = array( 'class' => 'expEncryptionOperators',
+                                    'operator_names' => array( 'exp_encrypt', 'exp_decrypt', 'exp_sign', 'exp_verify', 'exp_encryption_protected', 'exp_encryption_browser_key' ) );
+
 $eZTemplateOperatorArray[] = array( 'class' => 'expPageAnchorsOperator',
                                     'operator_names' => array( 'anchors', 'anchor_id' ) );
 

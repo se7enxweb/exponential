@@ -674,6 +674,34 @@
         <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
         <translation>Când apăsați OK, aceste câmpuri părăsesc clasa. Clienții API-ului de conținut și ai GraphQL le păstrează drept câmpuri depreciate care citesc null până la următoarea versiune, apoi dispar:</translation>
     </message>
+    <message>
+        <source>Encrypt</source>
+        <translation>Criptare</translation>
+    </message>
+    <message>
+        <source>Exact match only</source>
+        <translation>Doar potrivire exactă</translation>
+    </message>
+    <message>
+        <source>Not indexed</source>
+        <translation>Neindexat</translation>
+    </message>
+    <message>
+        <source>Plain text (the index is not encrypted)</source>
+        <translation>Text simplu (indexul nu este criptat)</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Căutare</translation>
+    </message>
+    <message>
+        <source>Store the values of this attribute encrypted. Only users with the policy encryption/decrypt see them; search, sorting and object names do not use them.</source>
+        <translation>Stochează criptat valorile acestui atribut. Doar utilizatorii cu politica encryption/decrypt le văd; căutarea, sortarea și numele obiectelor nu le folosesc.</translation>
+    </message>
+    <message>
+        <source>What the search index gets of an encrypted value.</source>
+        <translation>Ce primește indexul de căutare dintr-o valoare criptată.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>
@@ -15475,6 +15503,14 @@ Notă: pachetele nu vor fi dezinstalate.</translation>
     <message>
         <source>What the installation reports to install.exponential.earth, the last report, and the switch.</source>
         <translation>Ce raportează instalarea către install.exponential.earth, ultimul raport și comutatorul.</translation>
+    </message>
+    <message>
+        <source>Encrypted attributes and form submissions, the keys, the drivers, the self-test and the audit.</source>
+        <translation>Atribute și trimiteri de formulare criptate, cheile, driverele, autotestul și auditul.</translation>
+    </message>
+    <message>
+        <source>Encryption</source>
+        <translation>Criptare</translation>
     </message>
 </context>
 <context>
@@ -87979,6 +88015,580 @@ Va trebui să schimbați clasa nodului folosind funcția de interschimbare.</tra
     <message>
         <source>The setting could not be written to %file.</source>
         <translation>Setarea nu a putut fi scrisă în %file.</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/encryption</name>
+    <message>
+        <source>%count checks failed</source>
+        <translation>%count verificări au eșuat</translation>
+    </message>
+    <message>
+        <source>%count orders wait: ./console exp:encryption:shop:reencrypt --shop=%siteaccess --apply</source>
+        <translation>%count comenzi așteaptă: ./console exp:encryption:shop:reencrypt --shop=%siteaccess --apply</translation>
+    </message>
+    <message>
+        <source>%count orders were rewritten.</source>
+        <translation>%count comenzi au fost rescrise.</translation>
+    </message>
+    <message>
+        <source>%count records</source>
+        <translation>%count înregistrări</translation>
+    </message>
+    <message>
+        <source>%days days</source>
+        <translation>%days zile</translation>
+    </message>
+    <message>
+        <source>A notice with a link</source>
+        <translation>O notificare cu un link</translation>
+    </message>
+    <message>
+        <source>Account data: name, e-mail, addresses, phone, company, VAT id</source>
+        <translation>Datele contului: nume, e-mail, adrese, telefon, companie, cod TVA</translation>
+    </message>
+    <message>
+        <source>Add a public key</source>
+        <translation>Adăugați o cheie publică</translation>
+    </message>
+    <message>
+        <source>Add the key</source>
+        <translation>Adăugare cheie</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Toate</translation>
+    </message>
+    <message>
+        <source>An OpenPGP public key block, an SSH public key line (ssh-ed25519 or ssh-rsa) or an X.509 certificate (PEM). Never a private key.</source>
+        <translation>Un bloc de cheie publică OpenPGP, o linie de cheie publică SSH (ssh-ed25519 sau ssh-rsa) sau un certificat X.509 (PEM). Niciodată o cheie privată.</translation>
+    </message>
+    <message>
+        <source>As rendered</source>
+        <translation>Așa cum este afișat</translation>
+    </message>
+    <message>
+        <source>Attribute</source>
+        <translation>Atribut</translation>
+    </message>
+    <message>
+        <source>Audit</source>
+        <translation>Audit</translation>
+    </message>
+    <message>
+        <source>Back up the secret store key</source>
+        <translation>Faceți o copie de siguranță a cheii depozitului de secrete</translation>
+    </message>
+    <message>
+        <source>Check</source>
+        <translation>Verificare</translation>
+    </message>
+    <message>
+        <source>Choose a driver and a kind of key.</source>
+        <translation>Alegeți un driver și un tip de cheie.</translation>
+    </message>
+    <message>
+        <source>Choose the kind of key and paste its public part.</source>
+        <translation>Alegeți tipul de cheie și lipiți partea ei publică.</translation>
+    </message>
+    <message>
+        <source>Class</source>
+        <translation>Clasă</translation>
+    </message>
+    <message>
+        <source>Class attributes, form submissions and values of extensions stored encrypted, readable only with the policy encryption/decrypt. The keys live in the secret store.</source>
+        <translation>Atribute de clasă, trimiteri de formulare și valori ale extensiilor stocate criptat, lizibile doar cu politica encryption/decrypt. Cheile se află în depozitul de secrete.</translation>
+    </message>
+    <message>
+        <source>Context</source>
+        <translation>Context</translation>
+    </message>
+    <message>
+        <source>Create the tables</source>
+        <translation>Creare tabele</translation>
+    </message>
+    <message>
+        <source>Default driver</source>
+        <translation>Driver implicit</translation>
+    </message>
+    <message>
+        <source>Detail</source>
+        <translation>Detaliu</translation>
+    </message>
+    <message>
+        <source>Does</source>
+        <translation>Face</translation>
+    </message>
+    <message>
+        <source>Driver</source>
+        <translation>Driver</translation>
+    </message>
+    <message>
+        <source>Drivers</source>
+        <translation>Drivere</translation>
+    </message>
+    <message>
+        <source>E-mail search</source>
+        <translation>Căutare după e-mail</translation>
+    </message>
+    <message>
+        <source>Encrypt the orders of this siteaccess</source>
+        <translation>Criptează comenzile acestui acces la site</translation>
+    </message>
+    <message>
+        <source>Encrypted class attributes</source>
+        <translation>Atribute de clasă criptate</translation>
+    </message>
+    <message>
+        <source>Encryption</source>
+        <translation>Criptare</translation>
+    </message>
+    <message>
+        <source>Encryption audit</source>
+        <translation>Auditul criptării</translation>
+    </message>
+    <message>
+        <source>Enter your password to change the shop encryption.</source>
+        <translation>Introduceți parola pentru a modifica criptarea magazinului.</translation>
+    </message>
+    <message>
+        <source>Every check passed</source>
+        <translation>Toate verificările au trecut</translation>
+    </message>
+    <message>
+        <source>Exact match only (customer list and lookups keep working)</source>
+        <translation>Doar potrivire exactă (lista clienților și căutările continuă să funcționeze)</translation>
+    </message>
+    <message>
+        <source>Extra data of the account handler</source>
+        <translation>Date suplimentare ale handlerului de cont</translation>
+    </message>
+    <message>
+        <source>Fields</source>
+        <translation>Câmpuri</translation>
+    </message>
+    <message>
+        <source>Fingerprint</source>
+        <translation>Amprentă</translation>
+    </message>
+    <message>
+        <source>Id</source>
+        <translation>ID</translation>
+    </message>
+    <message>
+        <source>If I switch it off: yes, decrypt the stored orders of this siteaccess</source>
+        <translation>Dacă o dezactivez: da, decriptează comenzile stocate ale acestui acces la site</translation>
+    </message>
+    <message>
+        <source>Key</source>
+        <translation>Cheie</translation>
+    </message>
+    <message>
+        <source>Key pair</source>
+        <translation>Pereche de chei</translation>
+    </message>
+    <message>
+        <source>Keys</source>
+        <translation>Chei</translation>
+    </message>
+    <message>
+        <source>Keys made, settings changed, values re-encrypted, and a summary of the decryptions of each request. Never a value, a key or an envelope. The same lines are in %file.</source>
+        <translation>Chei create, setări modificate, valori recriptate și un rezumat al decriptărilor fiecărei cereri. Niciodată o valoare, o cheie sau un plic. Aceleași linii se află în %file.</translation>
+    </message>
+    <message>
+        <source>Kind</source>
+        <translation>Tip</translation>
+    </message>
+    <message>
+        <source>Label</source>
+        <translation>Etichetă</translation>
+    </message>
+    <message>
+        <source>Made</source>
+        <translation>Creată</translation>
+    </message>
+    <message>
+        <source>Make a key</source>
+        <translation>Creați o cheie</translation>
+    </message>
+    <message>
+        <source>Make the key</source>
+        <translation>Creare cheie</translation>
+    </message>
+    <message>
+        <source>My encryption keys</source>
+        <translation>Cheile mele de criptare</translation>
+    </message>
+    <message>
+        <source>No class attribute is encrypted yet.</source>
+        <translation>Niciun atribut de clasă nu este criptat încă.</translation>
+    </message>
+    <message>
+        <source>No key yet. The site key is made on the first encryption.</source>
+        <translation>Nicio cheie încă. Cheia site-ului este creată la prima criptare.</translation>
+    </message>
+    <message>
+        <source>No record yet.</source>
+        <translation>Nicio înregistrare încă.</translation>
+    </message>
+    <message>
+        <source>Not a public key of that kind.</source>
+        <translation>Nu este o cheie publică de acest tip.</translation>
+    </message>
+    <message>
+        <source>Not kept</source>
+        <translation>Nepăstrată</translation>
+    </message>
+    <message>
+        <source>Noted: the secret store key is backed up.</source>
+        <translation>Notat: cheia depozitului de secrete are copie de siguranță.</translation>
+    </message>
+    <message>
+        <source>Operation</source>
+        <translation>Operație</translation>
+    </message>
+    <message>
+        <source>Option texts of basket and order items (e.g. an engraving)</source>
+        <translation>Textele opțiunilor articolelor din coș și din comandă (de ex. o gravură)</translation>
+    </message>
+    <message>
+        <source>Order mails</source>
+        <translation>E-mailuri de comandă</translation>
+    </message>
+    <message>
+        <source>Order mails to receivers without a key</source>
+        <translation>E-mailuri de comandă către destinatari fără cheie</translation>
+    </message>
+    <message>
+        <source>Owner</source>
+        <translation>Proprietar</translation>
+    </message>
+    <message>
+        <source>PHP</source>
+        <translation>PHP</translation>
+    </message>
+    <message>
+        <source>Pages with decrypted values</source>
+        <translation>Pagini cu valori decriptate</translation>
+    </message>
+    <message>
+        <source>Public key</source>
+        <translation>Cheie publică</translation>
+    </message>
+    <message>
+        <source>Remove personal data after (days, 0: keep)</source>
+        <translation>Șterge datele personale după (zile, 0: păstrează)</translation>
+    </message>
+    <message>
+        <source>Result</source>
+        <translation>Rezultat</translation>
+    </message>
+    <message>
+        <source>Retention</source>
+        <translation>Păstrare</translation>
+    </message>
+    <message>
+        <source>Retire</source>
+        <translation>Retragere</translation>
+    </message>
+    <message>
+        <source>Revoke</source>
+        <translation>Revocare</translation>
+    </message>
+    <message>
+        <source>Run the self-test</source>
+        <translation>Rulați autotestul</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Salvare</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Căutare</translation>
+    </message>
+    <message>
+        <source>Secret</source>
+        <translation>Secret</translation>
+    </message>
+    <message>
+        <source>Secret parts are in the secret store and never shown. A retired key still decrypts what it encrypted.</source>
+        <translation>Părțile secrete se află în depozitul de secrete și nu sunt afișate niciodată. O cheie retrasă decriptează în continuare ce a criptat.</translation>
+    </message>
+    <message>
+        <source>Secret store</source>
+        <translation>Depozit de secrete</translation>
+    </message>
+    <message>
+        <source>Secret: encrypts and decrypts (the site key). Key pair: anyone with the public part encrypts, only this site decrypts. Signing: signatures.</source>
+        <translation>Secret: criptează și decriptează (cheia site-ului). Pereche de chei: oricine are partea publică criptează, doar acest site decriptează. Semnare: semnături.</translation>
+    </message>
+    <message>
+        <source>Self-test</source>
+        <translation>Autotest</translation>
+    </message>
+    <message>
+        <source>Setup</source>
+        <translation>Configurare</translation>
+    </message>
+    <message>
+        <source>Shop encryption</source>
+        <translation>Criptarea magazinului</translation>
+    </message>
+    <message>
+        <source>Shop encryption of %siteaccess</source>
+        <translation>Criptarea magazinului pentru %siteaccess</translation>
+    </message>
+    <message>
+        <source>Signing</source>
+        <translation>Semnare</translation>
+    </message>
+    <message>
+        <source>Site key</source>
+        <translation>Cheia site-ului</translation>
+    </message>
+    <message>
+        <source>Siteaccess</source>
+        <translation>Acces la site</translation>
+    </message>
+    <message>
+        <source>Siteaccesses</source>
+        <translation>Accese la site</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Stare</translation>
+    </message>
+    <message>
+        <source>Switching off decrypts the stored orders of %siteaccess. Tick the confirmation to do it.</source>
+        <translation>Dezactivarea decriptează comenzile stocate ale %siteaccess. Bifați confirmarea pentru a o face.</translation>
+    </message>
+    <message>
+        <source>Switching on encrypts the existing orders too, in the background when the job queue runs. Payment gateways and order mails get the order before it is stored.</source>
+        <translation>Activarea criptează și comenzile existente, în fundal, când rulează coada de joburi. Gateway-urile de plată și e-mailurile de comandă primesc comanda înainte de a fi stocată.</translation>
+    </message>
+    <message>
+        <source>Tables are missing</source>
+        <translation>Lipsesc tabele</translation>
+    </message>
+    <message>
+        <source>That is a private key. Paste only the public key; keep the private key to yourself.</source>
+        <translation>Aceasta este o cheie privată. Lipiți doar cheia publică; păstrați cheia privată pentru dumneavoastră.</translation>
+    </message>
+    <message>
+        <source>The encryption system needs its tables and the secret store. ./console exp:upgrade --apply creates them, or:</source>
+        <translation>Sistemul de criptare are nevoie de tabelele sale și de depozitul de secrete. ./console exp:upgrade --apply le creează, sau:</translation>
+    </message>
+    <message>
+        <source>The existing orders are rewritten in the background (Setup &gt; Job queue).</source>
+        <translation>Comenzile existente sunt rescrise în fundal (Configurare &gt; Coadă de joburi).</translation>
+    </message>
+    <message>
+        <source>The key %id is retired: it still decrypts what it encrypted, nothing new is encrypted with it.</source>
+        <translation>Cheia %id este retrasă: decriptează în continuare ce a criptat, nimic nou nu mai este criptat cu ea.</translation>
+    </message>
+    <message>
+        <source>The key %id was added.</source>
+        <translation>Cheia %id a fost adăugată.</translation>
+    </message>
+    <message>
+        <source>The key %id was made. Its secret part is in the secret store: back up the secret store key with the database.</source>
+        <translation>Cheia %id a fost creată. Partea ei secretă se află în depozitul de secrete: faceți o copie de siguranță a cheii depozitului de secrete împreună cu baza de date.</translation>
+    </message>
+    <message>
+        <source>The key %id was revoked: nothing is encrypted to it any more.</source>
+        <translation>Cheia %id a fost revocată: nimic nu mai este criptat pentru ea.</translation>
+    </message>
+    <message>
+        <source>The key %key was made automatically. Every encrypted value depends on the secret store key (EXP_SECRET_KEY or var/secrets/exp_secret.key): keep a copy of it with every database backup, in a safe place of its own.</source>
+        <translation>Cheia %key a fost creată automat. Fiecare valoare criptată depinde de cheia depozitului de secrete (EXP_SECRET_KEY sau var/secrets/exp_secret.key): păstrați o copie a ei cu fiecare copie de siguranță a bazei de date, într-un loc sigur separat.</translation>
+    </message>
+    <message>
+        <source>The key could not be kept.</source>
+        <translation>Cheia nu a putut fi păstrată.</translation>
+    </message>
+    <message>
+        <source>The key could not be made: %reason</source>
+        <translation>Cheia nu a putut fi creată: %reason</translation>
+    </message>
+    <message>
+        <source>The key is backed up</source>
+        <translation>Cheia are copie de siguranță</translation>
+    </message>
+    <message>
+        <source>The personal data of the orders of a shop siteaccess stored encrypted under its own key. Off by default; one switch per siteaccess.</source>
+        <translation>Datele personale ale comenzilor unui acces la site de magazin, stocate criptat cu propria cheie. Dezactivat implicit; un comutator pentru fiecare acces la site.</translation>
+    </message>
+    <message>
+        <source>The settings could not be written: %reason</source>
+        <translation>Setările nu au putut fi scrise: %reason</translation>
+    </message>
+    <message>
+        <source>The shop encryption of %siteaccess was saved.</source>
+        <translation>Criptarea magazinului pentru %siteaccess a fost salvată.</translation>
+    </message>
+    <message>
+        <source>The siteaccess’s own key (made on first use)</source>
+        <translation>Cheia proprie a accesului la site (creată la prima utilizare)</translation>
+    </message>
+    <message>
+        <source>The table exp_encryption_audit is missing: ./console exp:upgrade --apply.</source>
+        <translation>Lipsește tabelul exp_encryption_audit: ./console exp:upgrade --apply.</translation>
+    </message>
+    <message>
+        <source>The tables were created.</source>
+        <translation>Tabelele au fost create.</translation>
+    </message>
+    <message>
+        <source>Tick the box beside the key to retire it.</source>
+        <translation>Bifați caseta de lângă cheie pentru a o retrage.</translation>
+    </message>
+    <message>
+        <source>Time</source>
+        <translation>Ora</translation>
+    </message>
+    <message>
+        <source>Turned on with the Encrypt checkbox of the class edit. ./console exp:encryption:reencrypt --class-attribute=&lt;id&gt; --apply encrypts the values stored before.</source>
+        <translation>Se activează cu caseta Criptare din editarea clasei. ./console exp:encryption:reencrypt --class-attribute=&lt;id&gt; --apply criptează valorile stocate anterior.</translation>
+    </message>
+    <message>
+        <source>User</source>
+        <translation>Utilizator</translation>
+    </message>
+    <message>
+        <source>Uses</source>
+        <translation>Folosește</translation>
+    </message>
+    <message>
+        <source>Values</source>
+        <translation>Valori</translation>
+    </message>
+    <message>
+        <source>When</source>
+        <translation>Când</translation>
+    </message>
+    <message>
+        <source>Yes, retire %id</source>
+        <translation>Da, retrage %id</translation>
+    </message>
+    <message>
+        <source>You have no key yet.</source>
+        <translation>Nu aveți încă nicio cheie.</translation>
+    </message>
+    <message>
+        <source>Your password (verify it’s you)</source>
+        <translation>Parola dumneavoastră (confirmați că sunteți dumneavoastră)</translation>
+    </message>
+    <message>
+        <source>Your public keys: mail and values for you are encrypted to them, and only you can read them with your private key.</source>
+        <translation>Cheile dumneavoastră publice: e-mailurile și valorile pentru dumneavoastră sunt criptate pentru ele și doar dumneavoastră le puteți citi cu cheia privată.</translation>
+    </message>
+    <message>
+        <source>active</source>
+        <translation>activă</translation>
+    </message>
+    <message>
+        <source>and the table exp_encryption_audit</source>
+        <translation>și tabelul exp_encryption_audit</translation>
+    </message>
+    <message>
+        <source>as rendered</source>
+        <translation>așa cum este afișat</translation>
+    </message>
+    <message>
+        <source>available</source>
+        <translation>disponibil</translation>
+    </message>
+    <message>
+        <source>cached like any page</source>
+        <translation>pus în cache ca orice pagină</translation>
+    </message>
+    <message>
+        <source>encrypted or notice</source>
+        <translation>criptat sau notificare</translation>
+    </message>
+    <message>
+        <source>exact match only</source>
+        <translation>doar potrivire exactă</translation>
+    </message>
+    <message>
+        <source>fail</source>
+        <translation>eșuat</translation>
+    </message>
+    <message>
+        <source>kept</source>
+        <translation>păstrată</translation>
+    </message>
+    <message>
+        <source>kept by no cache</source>
+        <translation>nepăstrat de niciun cache</translation>
+    </message>
+    <message>
+        <source>kept by the browser only</source>
+        <translation>păstrat doar de browser</translation>
+    </message>
+    <message>
+        <source>key file</source>
+        <translation>fișier de cheie</translation>
+    </message>
+    <message>
+        <source>made on the first encryption</source>
+        <translation>creată la prima criptare</translation>
+    </message>
+    <message>
+        <source>missing</source>
+        <translation>lipsește</translation>
+    </message>
+    <message>
+        <source>not available</source>
+        <translation>indisponibil</translation>
+    </message>
+    <message>
+        <source>not indexed</source>
+        <translation>neindexat</translation>
+    </message>
+    <message>
+        <source>off</source>
+        <translation>dezactivat</translation>
+    </message>
+    <message>
+        <source>off: nothing new is encrypted</source>
+        <translation>dezactivat: nimic nou nu este criptat</translation>
+    </message>
+    <message>
+        <source>on</source>
+        <translation>activat</translation>
+    </message>
+    <message>
+        <source>pass</source>
+        <translation>reușit</translation>
+    </message>
+    <message>
+        <source>plain text</source>
+        <translation>text simplu</translation>
+    </message>
+    <message>
+        <source>ready</source>
+        <translation>pregătit</translation>
+    </message>
+    <message>
+        <source>retired</source>
+        <translation>retrasă</translation>
+    </message>
+    <message>
+        <source>revoked</source>
+        <translation>revocată</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/encryption</name>
+    <message>
+        <source>This value is encrypted. Sign in to read it: %url</source>
+        <translation>Această valoare este criptată. Autentificați-vă pentru a o citi: %url</translation>
+    </message>
+    <message>
+        <source>Your order %number was received. Its details are kept encrypted; read them after signing in: %url</source>
+        <translation>Comanda dumneavoastră %number a fost primită. Detaliile ei sunt păstrate criptat; citiți-le după autentificare: %url</translation>
     </message>
 </context>
 </TS>

@@ -676,6 +676,34 @@
         <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
         <translation>בלחיצה על אישור השדות האלה יוצאים מהמחלקה. לקוחות של API התוכן ושל GraphQL שומרים אותם כשדות שהוצאו משימוש ומחזירים null עד הגרסה הבאה, ואז הם נעלמים:</translation>
     </message>
+    <message>
+        <source>Encrypt</source>
+        <translation>הצפנה</translation>
+    </message>
+    <message>
+        <source>Exact match only</source>
+        <translation>התאמה מדויקת בלבד</translation>
+    </message>
+    <message>
+        <source>Not indexed</source>
+        <translation>לא מאונדקס</translation>
+    </message>
+    <message>
+        <source>Plain text (the index is not encrypted)</source>
+        <translation>טקסט רגיל (האינדקס אינו מוצפן)</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>חיפוש</translation>
+    </message>
+    <message>
+        <source>Store the values of this attribute encrypted. Only users with the policy encryption/decrypt see them; search, sorting and object names do not use them.</source>
+        <translation>שמירת הערכים של מאפיין זה מוצפנים. רק משתמשים עם המדיניות encryption/decrypt רואים אותם; חיפוש, מיון ושמות אובייקטים אינם משתמשים בהם.</translation>
+    </message>
+    <message>
+        <source>What the search index gets of an encrypted value.</source>
+        <translation>מה אינדקס החיפוש מקבל מערך מוצפן.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>
@@ -15477,6 +15505,14 @@ Note: The packages will not be uninstalled.</source>
     <message>
         <source>What the installation reports to install.exponential.earth, the last report, and the switch.</source>
         <translation>מה ההתקנה מדווחת ל-install.exponential.earth, הדיווח האחרון והמתג.</translation>
+    </message>
+    <message>
+        <source>Encrypted attributes and form submissions, the keys, the drivers, the self-test and the audit.</source>
+        <translation>מאפיינים וטפסים שנשלחו מוצפנים, המפתחות, מנהלי ההתקן, הבדיקה העצמית והביקורת.</translation>
+    </message>
+    <message>
+        <source>Encryption</source>
+        <translation>הצפנה</translation>
     </message>
 </context>
 <context>
@@ -87981,6 +88017,580 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>The setting could not be written to %file.</source>
         <translation>לא ניתן היה לכתוב את ההגדרה אל %file.</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/encryption</name>
+    <message>
+        <source>%count checks failed</source>
+        <translation>בדיקות שנכשלו: %count</translation>
+    </message>
+    <message>
+        <source>%count orders wait: ./console exp:encryption:shop:reencrypt --shop=%siteaccess --apply</source>
+        <translation>הזמנות ממתינות: %count: ./console exp:encryption:shop:reencrypt --shop=%siteaccess --apply</translation>
+    </message>
+    <message>
+        <source>%count orders were rewritten.</source>
+        <translation>הזמנות שנכתבו מחדש: %count.</translation>
+    </message>
+    <message>
+        <source>%count records</source>
+        <translation>רשומות: %count</translation>
+    </message>
+    <message>
+        <source>%days days</source>
+        <translation>%days ימים</translation>
+    </message>
+    <message>
+        <source>A notice with a link</source>
+        <translation>הודעה עם קישור</translation>
+    </message>
+    <message>
+        <source>Account data: name, e-mail, addresses, phone, company, VAT id</source>
+        <translation>נתוני חשבון: שם, דואר אלקטרוני, כתובות, טלפון, חברה, מספר עוסק במע״מ</translation>
+    </message>
+    <message>
+        <source>Add a public key</source>
+        <translation>הוספת מפתח ציבורי</translation>
+    </message>
+    <message>
+        <source>Add the key</source>
+        <translation>הוספת המפתח</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>הכול</translation>
+    </message>
+    <message>
+        <source>An OpenPGP public key block, an SSH public key line (ssh-ed25519 or ssh-rsa) or an X.509 certificate (PEM). Never a private key.</source>
+        <translation>בלוק מפתח ציבורי של OpenPGP, שורת מפתח ציבורי של SSH ‏(ssh-ed25519 או ssh-rsa) או אישור X.509 ‏(PEM). לעולם לא מפתח פרטי.</translation>
+    </message>
+    <message>
+        <source>As rendered</source>
+        <translation>כפי שמוצג</translation>
+    </message>
+    <message>
+        <source>Attribute</source>
+        <translation>מאפיין</translation>
+    </message>
+    <message>
+        <source>Audit</source>
+        <translation>ביקורת</translation>
+    </message>
+    <message>
+        <source>Back up the secret store key</source>
+        <translation>גיבוי המפתח של מאגר הסודות</translation>
+    </message>
+    <message>
+        <source>Check</source>
+        <translation>בדיקה</translation>
+    </message>
+    <message>
+        <source>Choose a driver and a kind of key.</source>
+        <translation>בחרו מנהל התקן וסוג מפתח.</translation>
+    </message>
+    <message>
+        <source>Choose the kind of key and paste its public part.</source>
+        <translation>בחרו את סוג המפתח והדביקו את החלק הציבורי שלו.</translation>
+    </message>
+    <message>
+        <source>Class</source>
+        <translation>מחלקה</translation>
+    </message>
+    <message>
+        <source>Class attributes, form submissions and values of extensions stored encrypted, readable only with the policy encryption/decrypt. The keys live in the secret store.</source>
+        <translation>מאפייני מחלקה, טפסים שנשלחו וערכים של הרחבות נשמרים מוצפנים, וניתנים לקריאה רק עם המדיניות encryption/decrypt. המפתחות נמצאים במאגר הסודות.</translation>
+    </message>
+    <message>
+        <source>Context</source>
+        <translation>הקשר</translation>
+    </message>
+    <message>
+        <source>Create the tables</source>
+        <translation>יצירת הטבלאות</translation>
+    </message>
+    <message>
+        <source>Default driver</source>
+        <translation>מנהל התקן ברירת מחדל</translation>
+    </message>
+    <message>
+        <source>Detail</source>
+        <translation>פרטים</translation>
+    </message>
+    <message>
+        <source>Does</source>
+        <translation>יכולות</translation>
+    </message>
+    <message>
+        <source>Driver</source>
+        <translation>מנהל התקן</translation>
+    </message>
+    <message>
+        <source>Drivers</source>
+        <translation>מנהלי התקן</translation>
+    </message>
+    <message>
+        <source>E-mail search</source>
+        <translation>חיפוש דואר אלקטרוני</translation>
+    </message>
+    <message>
+        <source>Encrypt the orders of this siteaccess</source>
+        <translation>הצפנת ההזמנות של גישת אתר זו</translation>
+    </message>
+    <message>
+        <source>Encrypted class attributes</source>
+        <translation>מאפייני מחלקה מוצפנים</translation>
+    </message>
+    <message>
+        <source>Encryption</source>
+        <translation>הצפנה</translation>
+    </message>
+    <message>
+        <source>Encryption audit</source>
+        <translation>ביקורת הצפנה</translation>
+    </message>
+    <message>
+        <source>Enter your password to change the shop encryption.</source>
+        <translation>הזינו את הסיסמה שלכם כדי לשנות את הצפנת החנות.</translation>
+    </message>
+    <message>
+        <source>Every check passed</source>
+        <translation>כל הבדיקות עברו</translation>
+    </message>
+    <message>
+        <source>Exact match only (customer list and lookups keep working)</source>
+        <translation>התאמה מדויקת בלבד (רשימת הלקוחות והחיפושים ממשיכים לעבוד)</translation>
+    </message>
+    <message>
+        <source>Extra data of the account handler</source>
+        <translation>נתונים נוספים של מטפל החשבונות</translation>
+    </message>
+    <message>
+        <source>Fields</source>
+        <translation>שדות</translation>
+    </message>
+    <message>
+        <source>Fingerprint</source>
+        <translation>טביעת אצבע</translation>
+    </message>
+    <message>
+        <source>Id</source>
+        <translation>מזהה</translation>
+    </message>
+    <message>
+        <source>If I switch it off: yes, decrypt the stored orders of this siteaccess</source>
+        <translation>אם אכבה אותה: כן, לפענח את ההזמנות השמורות של גישת אתר זו</translation>
+    </message>
+    <message>
+        <source>Key</source>
+        <translation>מפתח</translation>
+    </message>
+    <message>
+        <source>Key pair</source>
+        <translation>זוג מפתחות</translation>
+    </message>
+    <message>
+        <source>Keys</source>
+        <translation>מפתחות</translation>
+    </message>
+    <message>
+        <source>Keys made, settings changed, values re-encrypted, and a summary of the decryptions of each request. Never a value, a key or an envelope. The same lines are in %file.</source>
+        <translation>מפתחות שנוצרו, הגדרות ששונו, ערכים שהוצפנו מחדש וסיכום הפענוחים של כל בקשה. לעולם לא ערך, מפתח או מעטפה. אותן שורות נמצאות ב-%file.</translation>
+    </message>
+    <message>
+        <source>Kind</source>
+        <translation>סוג</translation>
+    </message>
+    <message>
+        <source>Label</source>
+        <translation>תווית</translation>
+    </message>
+    <message>
+        <source>Made</source>
+        <translation>נוצר</translation>
+    </message>
+    <message>
+        <source>Make a key</source>
+        <translation>יצירת מפתח</translation>
+    </message>
+    <message>
+        <source>Make the key</source>
+        <translation>יצירת המפתח</translation>
+    </message>
+    <message>
+        <source>My encryption keys</source>
+        <translation>מפתחות ההצפנה שלי</translation>
+    </message>
+    <message>
+        <source>No class attribute is encrypted yet.</source>
+        <translation>אף מאפיין מחלקה עדיין אינו מוצפן.</translation>
+    </message>
+    <message>
+        <source>No key yet. The site key is made on the first encryption.</source>
+        <translation>אין עדיין מפתח. מפתח האתר נוצר בהצפנה הראשונה.</translation>
+    </message>
+    <message>
+        <source>No record yet.</source>
+        <translation>אין עדיין רשומה.</translation>
+    </message>
+    <message>
+        <source>Not a public key of that kind.</source>
+        <translation>זה אינו מפתח ציבורי מסוג זה.</translation>
+    </message>
+    <message>
+        <source>Not kept</source>
+        <translation>לא נשמר</translation>
+    </message>
+    <message>
+        <source>Noted: the secret store key is backed up.</source>
+        <translation>נרשם: המפתח של מאגר הסודות מגובה.</translation>
+    </message>
+    <message>
+        <source>Operation</source>
+        <translation>פעולה</translation>
+    </message>
+    <message>
+        <source>Option texts of basket and order items (e.g. an engraving)</source>
+        <translation>טקסטים של אפשרויות בפריטי סל והזמנה (למשל חריטה)</translation>
+    </message>
+    <message>
+        <source>Order mails</source>
+        <translation>הודעות דואר של הזמנות</translation>
+    </message>
+    <message>
+        <source>Order mails to receivers without a key</source>
+        <translation>הודעות דואר של הזמנות לנמענים ללא מפתח</translation>
+    </message>
+    <message>
+        <source>Owner</source>
+        <translation>בעלים</translation>
+    </message>
+    <message>
+        <source>PHP</source>
+        <translation>PHP</translation>
+    </message>
+    <message>
+        <source>Pages with decrypted values</source>
+        <translation>דפים עם ערכים מפוענחים</translation>
+    </message>
+    <message>
+        <source>Public key</source>
+        <translation>מפתח ציבורי</translation>
+    </message>
+    <message>
+        <source>Remove personal data after (days, 0: keep)</source>
+        <translation>הסרת נתונים אישיים לאחר (ימים, 0: לשמור)</translation>
+    </message>
+    <message>
+        <source>Result</source>
+        <translation>תוצאה</translation>
+    </message>
+    <message>
+        <source>Retention</source>
+        <translation>שמירת נתונים</translation>
+    </message>
+    <message>
+        <source>Retire</source>
+        <translation>הוצאה משימוש</translation>
+    </message>
+    <message>
+        <source>Revoke</source>
+        <translation>שלילה</translation>
+    </message>
+    <message>
+        <source>Run the self-test</source>
+        <translation>הרצת הבדיקה העצמית</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>שמירה</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>חיפוש</translation>
+    </message>
+    <message>
+        <source>Secret</source>
+        <translation>סודי</translation>
+    </message>
+    <message>
+        <source>Secret parts are in the secret store and never shown. A retired key still decrypts what it encrypted.</source>
+        <translation>החלקים הסודיים נמצאים במאגר הסודות ולעולם אינם מוצגים. מפתח שהוצא משימוש עדיין מפענח את מה שהצפין.</translation>
+    </message>
+    <message>
+        <source>Secret store</source>
+        <translation>מאגר סודות</translation>
+    </message>
+    <message>
+        <source>Secret: encrypts and decrypts (the site key). Key pair: anyone with the public part encrypts, only this site decrypts. Signing: signatures.</source>
+        <translation>סודי: מצפין ומפענח (מפתח האתר). זוג מפתחות: כל מי שיש לו את החלק הציבורי מצפין, רק אתר זה מפענח. חתימה: חתימות.</translation>
+    </message>
+    <message>
+        <source>Self-test</source>
+        <translation>בדיקה עצמית</translation>
+    </message>
+    <message>
+        <source>Setup</source>
+        <translation>הגדרות</translation>
+    </message>
+    <message>
+        <source>Shop encryption</source>
+        <translation>הצפנת חנות</translation>
+    </message>
+    <message>
+        <source>Shop encryption of %siteaccess</source>
+        <translation>הצפנת החנות של %siteaccess</translation>
+    </message>
+    <message>
+        <source>Signing</source>
+        <translation>חתימה</translation>
+    </message>
+    <message>
+        <source>Site key</source>
+        <translation>מפתח האתר</translation>
+    </message>
+    <message>
+        <source>Siteaccess</source>
+        <translation>גישת אתר</translation>
+    </message>
+    <message>
+        <source>Siteaccesses</source>
+        <translation>גישות אתר</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>מצב</translation>
+    </message>
+    <message>
+        <source>Switching off decrypts the stored orders of %siteaccess. Tick the confirmation to do it.</source>
+        <translation>כיבוי מפענח את ההזמנות השמורות של %siteaccess. סמנו את האישור כדי לבצע זאת.</translation>
+    </message>
+    <message>
+        <source>Switching on encrypts the existing orders too, in the background when the job queue runs. Payment gateways and order mails get the order before it is stored.</source>
+        <translation>הפעלה מצפינה גם את ההזמנות הקיימות, ברקע כאשר תור המשימות רץ. שערי תשלום והודעות דואר של הזמנות מקבלים את ההזמנה לפני שהיא נשמרת.</translation>
+    </message>
+    <message>
+        <source>Tables are missing</source>
+        <translation>חסרות טבלאות</translation>
+    </message>
+    <message>
+        <source>That is a private key. Paste only the public key; keep the private key to yourself.</source>
+        <translation>זהו מפתח פרטי. הדביקו רק את המפתח הציבורי; את המפתח הפרטי שמרו לעצמכם.</translation>
+    </message>
+    <message>
+        <source>The encryption system needs its tables and the secret store. ./console exp:upgrade --apply creates them, or:</source>
+        <translation>מערכת ההצפנה זקוקה לטבלאות שלה ולמאגר הסודות. ./console exp:upgrade --apply יוצר אותם, או:</translation>
+    </message>
+    <message>
+        <source>The existing orders are rewritten in the background (Setup &gt; Job queue).</source>
+        <translation>ההזמנות הקיימות נכתבות מחדש ברקע (הגדרות &gt; תור משימות).</translation>
+    </message>
+    <message>
+        <source>The key %id is retired: it still decrypts what it encrypted, nothing new is encrypted with it.</source>
+        <translation>המפתח %id הוצא משימוש: הוא עדיין מפענח את מה שהצפין, ושום דבר חדש אינו מוצפן בו.</translation>
+    </message>
+    <message>
+        <source>The key %id was added.</source>
+        <translation>המפתח %id נוסף.</translation>
+    </message>
+    <message>
+        <source>The key %id was made. Its secret part is in the secret store: back up the secret store key with the database.</source>
+        <translation>המפתח %id נוצר. החלק הסודי שלו נמצא במאגר הסודות: גבו את המפתח של מאגר הסודות יחד עם מסד הנתונים.</translation>
+    </message>
+    <message>
+        <source>The key %id was revoked: nothing is encrypted to it any more.</source>
+        <translation>המפתח %id נשלל: שום דבר כבר אינו מוצפן עבורו.</translation>
+    </message>
+    <message>
+        <source>The key %key was made automatically. Every encrypted value depends on the secret store key (EXP_SECRET_KEY or var/secrets/exp_secret.key): keep a copy of it with every database backup, in a safe place of its own.</source>
+        <translation>המפתח %key נוצר אוטומטית. כל ערך מוצפן תלוי במפתח של מאגר הסודות (EXP_SECRET_KEY או var/secrets/exp_secret.key): שמרו עותק שלו עם כל גיבוי של מסד הנתונים, במקום בטוח נפרד.</translation>
+    </message>
+    <message>
+        <source>The key could not be kept.</source>
+        <translation>לא ניתן היה לשמור את המפתח.</translation>
+    </message>
+    <message>
+        <source>The key could not be made: %reason</source>
+        <translation>לא ניתן היה ליצור את המפתח: %reason</translation>
+    </message>
+    <message>
+        <source>The key is backed up</source>
+        <translation>המפתח מגובה</translation>
+    </message>
+    <message>
+        <source>The personal data of the orders of a shop siteaccess stored encrypted under its own key. Off by default; one switch per siteaccess.</source>
+        <translation>הנתונים האישיים של ההזמנות של גישת אתר של חנות נשמרים מוצפנים במפתח משלה. כבוי כברירת מחדל; מתג אחד לכל גישת אתר.</translation>
+    </message>
+    <message>
+        <source>The settings could not be written: %reason</source>
+        <translation>לא ניתן היה לכתוב את ההגדרות: %reason</translation>
+    </message>
+    <message>
+        <source>The shop encryption of %siteaccess was saved.</source>
+        <translation>הצפנת החנות של %siteaccess נשמרה.</translation>
+    </message>
+    <message>
+        <source>The siteaccess’s own key (made on first use)</source>
+        <translation>המפתח של גישת האתר עצמה (נוצר בשימוש הראשון)</translation>
+    </message>
+    <message>
+        <source>The table exp_encryption_audit is missing: ./console exp:upgrade --apply.</source>
+        <translation>הטבלה exp_encryption_audit חסרה: ./console exp:upgrade --apply.</translation>
+    </message>
+    <message>
+        <source>The tables were created.</source>
+        <translation>הטבלאות נוצרו.</translation>
+    </message>
+    <message>
+        <source>Tick the box beside the key to retire it.</source>
+        <translation>סמנו את התיבה שליד המפתח כדי להוציא אותו משימוש.</translation>
+    </message>
+    <message>
+        <source>Time</source>
+        <translation>שעה</translation>
+    </message>
+    <message>
+        <source>Turned on with the Encrypt checkbox of the class edit. ./console exp:encryption:reencrypt --class-attribute=&lt;id&gt; --apply encrypts the values stored before.</source>
+        <translation>מופעל באמצעות תיבת הסימון הצפנה בעריכת המחלקה. ./console exp:encryption:reencrypt --class-attribute=&lt;id&gt; --apply מצפין את הערכים שנשמרו קודם.</translation>
+    </message>
+    <message>
+        <source>User</source>
+        <translation>משתמש</translation>
+    </message>
+    <message>
+        <source>Uses</source>
+        <translation>משתמש ב</translation>
+    </message>
+    <message>
+        <source>Values</source>
+        <translation>ערכים</translation>
+    </message>
+    <message>
+        <source>When</source>
+        <translation>מתי</translation>
+    </message>
+    <message>
+        <source>Yes, retire %id</source>
+        <translation>כן, להוציא את %id משימוש</translation>
+    </message>
+    <message>
+        <source>You have no key yet.</source>
+        <translation>אין לכם עדיין מפתח.</translation>
+    </message>
+    <message>
+        <source>Your password (verify it’s you)</source>
+        <translation>הסיסמה שלכם (אמתו שזה אתם)</translation>
+    </message>
+    <message>
+        <source>Your public keys: mail and values for you are encrypted to them, and only you can read them with your private key.</source>
+        <translation>המפתחות הציבוריים שלכם: דואר וערכים עבורכם מוצפנים אליהם, ורק אתם יכולים לקרוא אותם עם המפתח הפרטי שלכם.</translation>
+    </message>
+    <message>
+        <source>active</source>
+        <translation>פעיל</translation>
+    </message>
+    <message>
+        <source>and the table exp_encryption_audit</source>
+        <translation>והטבלה exp_encryption_audit</translation>
+    </message>
+    <message>
+        <source>as rendered</source>
+        <translation>כפי שמוצג</translation>
+    </message>
+    <message>
+        <source>available</source>
+        <translation>זמין</translation>
+    </message>
+    <message>
+        <source>cached like any page</source>
+        <translation>נשמר במטמון כמו כל דף</translation>
+    </message>
+    <message>
+        <source>encrypted or notice</source>
+        <translation>מוצפן או הודעה</translation>
+    </message>
+    <message>
+        <source>exact match only</source>
+        <translation>התאמה מדויקת בלבד</translation>
+    </message>
+    <message>
+        <source>fail</source>
+        <translation>נכשל</translation>
+    </message>
+    <message>
+        <source>kept</source>
+        <translation>נשמר</translation>
+    </message>
+    <message>
+        <source>kept by no cache</source>
+        <translation>לא נשמר בשום מטמון</translation>
+    </message>
+    <message>
+        <source>kept by the browser only</source>
+        <translation>נשמר בדפדפן בלבד</translation>
+    </message>
+    <message>
+        <source>key file</source>
+        <translation>קובץ מפתח</translation>
+    </message>
+    <message>
+        <source>made on the first encryption</source>
+        <translation>נוצר בהצפנה הראשונה</translation>
+    </message>
+    <message>
+        <source>missing</source>
+        <translation>חסר</translation>
+    </message>
+    <message>
+        <source>not available</source>
+        <translation>לא זמין</translation>
+    </message>
+    <message>
+        <source>not indexed</source>
+        <translation>לא מאונדקס</translation>
+    </message>
+    <message>
+        <source>off</source>
+        <translation>כבוי</translation>
+    </message>
+    <message>
+        <source>off: nothing new is encrypted</source>
+        <translation>כבוי: שום דבר חדש אינו מוצפן</translation>
+    </message>
+    <message>
+        <source>on</source>
+        <translation>פועל</translation>
+    </message>
+    <message>
+        <source>pass</source>
+        <translation>עבר</translation>
+    </message>
+    <message>
+        <source>plain text</source>
+        <translation>טקסט רגיל</translation>
+    </message>
+    <message>
+        <source>ready</source>
+        <translation>מוכן</translation>
+    </message>
+    <message>
+        <source>retired</source>
+        <translation>הוצא משימוש</translation>
+    </message>
+    <message>
+        <source>revoked</source>
+        <translation>נשלל</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/encryption</name>
+    <message>
+        <source>This value is encrypted. Sign in to read it: %url</source>
+        <translation>ערך זה מוצפן. התחברו כדי לקרוא אותו: %url</translation>
+    </message>
+    <message>
+        <source>Your order %number was received. Its details are kept encrypted; read them after signing in: %url</source>
+        <translation>ההזמנה שלכם %number התקבלה. פרטיה נשמרים מוצפנים; קראו אותם לאחר ההתחברות: %url</translation>
     </message>
 </context>
 </TS>

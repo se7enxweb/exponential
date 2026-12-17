@@ -9,8 +9,53 @@
  * @package kernel
  */
 
-class eZProductCollectionItemOption extends eZPersistentObject
+class eZProductCollectionItemOption extends eZPersistentObject implements expPersistentStoreHooks
 {
+    /** @var int depth of the row writes in progress (expPersistentStoreHooks) */
+    public $ExpEncryptionStoring = 0;
+
+    /**
+     * The value of a field; an option text of a shop with shop encryption of item options (expEncryptionShop) is
+     * decrypted for code that may read the order it belongs to, '' else.
+     *
+     * @param string $attr
+     * @param bool $noFunction
+     * @return mixed
+     */
+    public function attribute( $attr, $noFunction = false )
+    {
+        $value = parent::attribute( $attr, $noFunction );
+        if ( $this->ExpEncryptionStoring === 0 && ( $attr === 'name' || $attr === 'value' ) && is_string( $value )
+             && strncmp( $value, '$expenc$', 8 ) === 0 && class_exists( 'expEncryptionShop' ) )
+            return expEncryptionShop::readOption( $this, $value );
+        return $value;
+    }
+
+    /** expPersistentStoreHooks: the option texts are written encrypted when the shop encrypts item options. */
+    public function beforePersistentStore( $fieldFilters = null )
+    {
+        $this->ExpEncryptionStoring++;
+        if ( $this->ExpEncryptionStoring === 1 && class_exists( 'expEncryptionShop' ) )
+        {
+            try
+            {
+                expEncryptionShop::beforeStoreOption( $this );
+            }
+            catch ( Throwable $e )
+            {
+                $this->ExpEncryptionStoring--;
+                throw $e;
+            }
+        }
+    }
+
+    /** expPersistentStoreHooks: the row is written. */
+    public function afterPersistentStore( $fieldFilters = null )
+    {
+        if ( $this->ExpEncryptionStoring > 0 )
+            $this->ExpEncryptionStoring--;
+    }
+
     static function definition()
     {
         return array( "fields" => array( "id" => array( 'name' => 'ID',

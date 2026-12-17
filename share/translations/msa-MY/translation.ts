@@ -676,6 +676,34 @@
         <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
         <translation>Apabila anda menekan OK, medan ini keluar daripada kelas. Klien API kandungan dan GraphQL mengekalkannya sebagai medan lapuk yang membaca null sehingga keluaran seterusnya, kemudian ia hilang:</translation>
     </message>
+    <message>
+        <source>Encrypt</source>
+        <translation>Sulitkan</translation>
+    </message>
+    <message>
+        <source>Exact match only</source>
+        <translation>Padanan tepat sahaja</translation>
+    </message>
+    <message>
+        <source>Not indexed</source>
+        <translation>Tidak diindeks</translation>
+    </message>
+    <message>
+        <source>Plain text (the index is not encrypted)</source>
+        <translation>Teks biasa (indeks tidak disulitkan)</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Carian</translation>
+    </message>
+    <message>
+        <source>Store the values of this attribute encrypted. Only users with the policy encryption/decrypt see them; search, sorting and object names do not use them.</source>
+        <translation>Simpan nilai atribut ini secara tersulit. Hanya pengguna dengan dasar encryption/decrypt dapat melihatnya; carian, isihan dan nama objek tidak menggunakannya.</translation>
+    </message>
+    <message>
+        <source>What the search index gets of an encrypted value.</source>
+        <translation>Apa yang diterima oleh indeks carian daripada nilai tersulit.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>
@@ -15536,6 +15564,14 @@ Nota: Pakej tersebut tidak akan dinyahpasang.</translation>
     <message>
         <source>What the installation reports to install.exponential.earth, the last report, and the switch.</source>
         <translation>Perkara yang dilaporkan oleh pemasangan kepada install.exponential.earth, laporan terakhir dan suis.</translation>
+    </message>
+    <message>
+        <source>Encrypted attributes and form submissions, the keys, the drivers, the self-test and the audit.</source>
+        <translation>Atribut dan serahan borang tersulit, kunci, pemacu, ujian kendiri dan audit.</translation>
+    </message>
+    <message>
+        <source>Encryption</source>
+        <translation>Penyulitan</translation>
     </message>
 </context>
 <context>
@@ -87949,6 +87985,580 @@ Anda perlu menukar kelas nod tersebut dengan menggunakan fungsi tukar ganti.</tr
     <message>
         <source>The setting could not be written to %file.</source>
         <translation>Tetapan tidak dapat ditulis ke %file.</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/encryption</name>
+    <message>
+        <source>%count checks failed</source>
+        <translation>%count semakan gagal</translation>
+    </message>
+    <message>
+        <source>%count orders wait: ./console exp:encryption:shop:reencrypt --shop=%siteaccess --apply</source>
+        <translation>%count pesanan menunggu: ./console exp:encryption:shop:reencrypt --shop=%siteaccess --apply</translation>
+    </message>
+    <message>
+        <source>%count orders were rewritten.</source>
+        <translation>%count pesanan telah ditulis semula.</translation>
+    </message>
+    <message>
+        <source>%count records</source>
+        <translation>%count rekod</translation>
+    </message>
+    <message>
+        <source>%days days</source>
+        <translation>%days hari</translation>
+    </message>
+    <message>
+        <source>A notice with a link</source>
+        <translation>Notis dengan pautan</translation>
+    </message>
+    <message>
+        <source>Account data: name, e-mail, addresses, phone, company, VAT id</source>
+        <translation>Data akaun: nama, e-mel, alamat, telefon, syarikat, nombor cukai</translation>
+    </message>
+    <message>
+        <source>Add a public key</source>
+        <translation>Tambah kunci awam</translation>
+    </message>
+    <message>
+        <source>Add the key</source>
+        <translation>Tambah kunci</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Semua</translation>
+    </message>
+    <message>
+        <source>An OpenPGP public key block, an SSH public key line (ssh-ed25519 or ssh-rsa) or an X.509 certificate (PEM). Never a private key.</source>
+        <translation>Blok kunci awam OpenPGP, baris kunci awam SSH (ssh-ed25519 atau ssh-rsa) atau sijil X.509 (PEM). Jangan sekali-kali kunci peribadi.</translation>
+    </message>
+    <message>
+        <source>As rendered</source>
+        <translation>Seperti dipaparkan</translation>
+    </message>
+    <message>
+        <source>Attribute</source>
+        <translation>Atribut</translation>
+    </message>
+    <message>
+        <source>Audit</source>
+        <translation>Audit</translation>
+    </message>
+    <message>
+        <source>Back up the secret store key</source>
+        <translation>Sandarkan kunci stor rahsia</translation>
+    </message>
+    <message>
+        <source>Check</source>
+        <translation>Semakan</translation>
+    </message>
+    <message>
+        <source>Choose a driver and a kind of key.</source>
+        <translation>Pilih pemacu dan jenis kunci.</translation>
+    </message>
+    <message>
+        <source>Choose the kind of key and paste its public part.</source>
+        <translation>Pilih jenis kunci dan tampal bahagian awamnya.</translation>
+    </message>
+    <message>
+        <source>Class</source>
+        <translation>Kelas</translation>
+    </message>
+    <message>
+        <source>Class attributes, form submissions and values of extensions stored encrypted, readable only with the policy encryption/decrypt. The keys live in the secret store.</source>
+        <translation>Atribut kelas, serahan borang dan nilai sambungan yang disimpan secara tersulit, hanya boleh dibaca dengan dasar encryption/decrypt. Kunci disimpan dalam stor rahsia.</translation>
+    </message>
+    <message>
+        <source>Context</source>
+        <translation>Konteks</translation>
+    </message>
+    <message>
+        <source>Create the tables</source>
+        <translation>Cipta jadual</translation>
+    </message>
+    <message>
+        <source>Default driver</source>
+        <translation>Pemacu lalai</translation>
+    </message>
+    <message>
+        <source>Detail</source>
+        <translation>Butiran</translation>
+    </message>
+    <message>
+        <source>Does</source>
+        <translation>Boleh</translation>
+    </message>
+    <message>
+        <source>Driver</source>
+        <translation>Pemacu</translation>
+    </message>
+    <message>
+        <source>Drivers</source>
+        <translation>Pemacu</translation>
+    </message>
+    <message>
+        <source>E-mail search</source>
+        <translation>Carian e-mel</translation>
+    </message>
+    <message>
+        <source>Encrypt the orders of this siteaccess</source>
+        <translation>Sulitkan pesanan akses laman ini</translation>
+    </message>
+    <message>
+        <source>Encrypted class attributes</source>
+        <translation>Atribut kelas tersulit</translation>
+    </message>
+    <message>
+        <source>Encryption</source>
+        <translation>Penyulitan</translation>
+    </message>
+    <message>
+        <source>Encryption audit</source>
+        <translation>Audit penyulitan</translation>
+    </message>
+    <message>
+        <source>Enter your password to change the shop encryption.</source>
+        <translation>Masukkan kata laluan anda untuk menukar penyulitan kedai.</translation>
+    </message>
+    <message>
+        <source>Every check passed</source>
+        <translation>Semua semakan lulus</translation>
+    </message>
+    <message>
+        <source>Exact match only (customer list and lookups keep working)</source>
+        <translation>Padanan tepat sahaja (senarai pelanggan dan carian masih berfungsi)</translation>
+    </message>
+    <message>
+        <source>Extra data of the account handler</source>
+        <translation>Data tambahan pengendali akaun</translation>
+    </message>
+    <message>
+        <source>Fields</source>
+        <translation>Medan</translation>
+    </message>
+    <message>
+        <source>Fingerprint</source>
+        <translation>Cap jari</translation>
+    </message>
+    <message>
+        <source>Id</source>
+        <translation>ID</translation>
+    </message>
+    <message>
+        <source>If I switch it off: yes, decrypt the stored orders of this siteaccess</source>
+        <translation>Jika saya mematikannya: ya, nyahsulit pesanan tersimpan bagi akses laman ini</translation>
+    </message>
+    <message>
+        <source>Key</source>
+        <translation>Kunci</translation>
+    </message>
+    <message>
+        <source>Key pair</source>
+        <translation>Pasangan kunci</translation>
+    </message>
+    <message>
+        <source>Keys</source>
+        <translation>Kunci</translation>
+    </message>
+    <message>
+        <source>Keys made, settings changed, values re-encrypted, and a summary of the decryptions of each request. Never a value, a key or an envelope. The same lines are in %file.</source>
+        <translation>Kunci yang dibuat, tetapan yang diubah, nilai yang disulitkan semula, dan ringkasan penyahsulitan bagi setiap permintaan. Tidak sekali-kali nilai, kunci atau sampul. Baris yang sama terdapat dalam %file.</translation>
+    </message>
+    <message>
+        <source>Kind</source>
+        <translation>Jenis</translation>
+    </message>
+    <message>
+        <source>Label</source>
+        <translation>Label</translation>
+    </message>
+    <message>
+        <source>Made</source>
+        <translation>Dibuat</translation>
+    </message>
+    <message>
+        <source>Make a key</source>
+        <translation>Buat kunci</translation>
+    </message>
+    <message>
+        <source>Make the key</source>
+        <translation>Buat kunci ini</translation>
+    </message>
+    <message>
+        <source>My encryption keys</source>
+        <translation>Kunci penyulitan saya</translation>
+    </message>
+    <message>
+        <source>No class attribute is encrypted yet.</source>
+        <translation>Belum ada atribut kelas yang disulitkan.</translation>
+    </message>
+    <message>
+        <source>No key yet. The site key is made on the first encryption.</source>
+        <translation>Belum ada kunci. Kunci laman dibuat pada penyulitan pertama.</translation>
+    </message>
+    <message>
+        <source>No record yet.</source>
+        <translation>Belum ada rekod.</translation>
+    </message>
+    <message>
+        <source>Not a public key of that kind.</source>
+        <translation>Bukan kunci awam jenis itu.</translation>
+    </message>
+    <message>
+        <source>Not kept</source>
+        <translation>Tidak disimpan</translation>
+    </message>
+    <message>
+        <source>Noted: the secret store key is backed up.</source>
+        <translation>Dicatat: kunci stor rahsia telah disandarkan.</translation>
+    </message>
+    <message>
+        <source>Operation</source>
+        <translation>Operasi</translation>
+    </message>
+    <message>
+        <source>Option texts of basket and order items (e.g. an engraving)</source>
+        <translation>Teks pilihan item troli dan pesanan (cth. ukiran)</translation>
+    </message>
+    <message>
+        <source>Order mails</source>
+        <translation>Mel pesanan</translation>
+    </message>
+    <message>
+        <source>Order mails to receivers without a key</source>
+        <translation>Mel pesanan kepada penerima tanpa kunci</translation>
+    </message>
+    <message>
+        <source>Owner</source>
+        <translation>Pemilik</translation>
+    </message>
+    <message>
+        <source>PHP</source>
+        <translation>PHP</translation>
+    </message>
+    <message>
+        <source>Pages with decrypted values</source>
+        <translation>Halaman dengan nilai yang dinyahsulit</translation>
+    </message>
+    <message>
+        <source>Public key</source>
+        <translation>Kunci awam</translation>
+    </message>
+    <message>
+        <source>Remove personal data after (days, 0: keep)</source>
+        <translation>Buang data peribadi selepas (hari, 0: simpan)</translation>
+    </message>
+    <message>
+        <source>Result</source>
+        <translation>Keputusan</translation>
+    </message>
+    <message>
+        <source>Retention</source>
+        <translation>Tempoh simpanan</translation>
+    </message>
+    <message>
+        <source>Retire</source>
+        <translation>Bersarakan</translation>
+    </message>
+    <message>
+        <source>Revoke</source>
+        <translation>Batalkan</translation>
+    </message>
+    <message>
+        <source>Run the self-test</source>
+        <translation>Jalankan ujian kendiri</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Simpan</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Carian</translation>
+    </message>
+    <message>
+        <source>Secret</source>
+        <translation>Rahsia</translation>
+    </message>
+    <message>
+        <source>Secret parts are in the secret store and never shown. A retired key still decrypts what it encrypted.</source>
+        <translation>Bahagian rahsia berada dalam stor rahsia dan tidak pernah dipaparkan. Kunci yang dibersarakan masih menyahsulit apa yang telah disulitkannya.</translation>
+    </message>
+    <message>
+        <source>Secret store</source>
+        <translation>Stor rahsia</translation>
+    </message>
+    <message>
+        <source>Secret: encrypts and decrypts (the site key). Key pair: anyone with the public part encrypts, only this site decrypts. Signing: signatures.</source>
+        <translation>Rahsia: menyulit dan menyahsulit (kunci laman). Pasangan kunci: sesiapa yang ada bahagian awam boleh menyulit, hanya laman ini menyahsulit. Tandatangan: tandatangan digital.</translation>
+    </message>
+    <message>
+        <source>Self-test</source>
+        <translation>Ujian kendiri</translation>
+    </message>
+    <message>
+        <source>Setup</source>
+        <translation>Persediaan</translation>
+    </message>
+    <message>
+        <source>Shop encryption</source>
+        <translation>Penyulitan kedai</translation>
+    </message>
+    <message>
+        <source>Shop encryption of %siteaccess</source>
+        <translation>Penyulitan kedai bagi %siteaccess</translation>
+    </message>
+    <message>
+        <source>Signing</source>
+        <translation>Tandatangan</translation>
+    </message>
+    <message>
+        <source>Site key</source>
+        <translation>Kunci laman</translation>
+    </message>
+    <message>
+        <source>Siteaccess</source>
+        <translation>Akses laman</translation>
+    </message>
+    <message>
+        <source>Siteaccesses</source>
+        <translation>Akses laman</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Keadaan</translation>
+    </message>
+    <message>
+        <source>Switching off decrypts the stored orders of %siteaccess. Tick the confirmation to do it.</source>
+        <translation>Mematikannya akan menyahsulit pesanan tersimpan bagi %siteaccess. Tandakan pengesahan untuk melakukannya.</translation>
+    </message>
+    <message>
+        <source>Switching on encrypts the existing orders too, in the background when the job queue runs. Payment gateways and order mails get the order before it is stored.</source>
+        <translation>Menghidupkannya juga menyulitkan pesanan sedia ada, di latar belakang apabila baris gilir kerja berjalan. Get laluan pembayaran dan mel pesanan menerima pesanan sebelum ia disimpan.</translation>
+    </message>
+    <message>
+        <source>Tables are missing</source>
+        <translation>Jadual tiada</translation>
+    </message>
+    <message>
+        <source>That is a private key. Paste only the public key; keep the private key to yourself.</source>
+        <translation>Itu kunci peribadi. Tampal kunci awam sahaja; simpan kunci peribadi untuk diri anda.</translation>
+    </message>
+    <message>
+        <source>The encryption system needs its tables and the secret store. ./console exp:upgrade --apply creates them, or:</source>
+        <translation>Sistem penyulitan memerlukan jadualnya dan stor rahsia. ./console exp:upgrade --apply menciptanya, atau:</translation>
+    </message>
+    <message>
+        <source>The existing orders are rewritten in the background (Setup &gt; Job queue).</source>
+        <translation>Pesanan sedia ada ditulis semula di latar belakang (Persediaan &gt; Baris gilir kerja).</translation>
+    </message>
+    <message>
+        <source>The key %id is retired: it still decrypts what it encrypted, nothing new is encrypted with it.</source>
+        <translation>Kunci %id telah dibersarakan: ia masih menyahsulit apa yang telah disulitkannya, tiada yang baharu disulitkan dengannya.</translation>
+    </message>
+    <message>
+        <source>The key %id was added.</source>
+        <translation>Kunci %id telah ditambah.</translation>
+    </message>
+    <message>
+        <source>The key %id was made. Its secret part is in the secret store: back up the secret store key with the database.</source>
+        <translation>Kunci %id telah dibuat. Bahagian rahsianya berada dalam stor rahsia: sandarkan kunci stor rahsia bersama pangkalan data.</translation>
+    </message>
+    <message>
+        <source>The key %id was revoked: nothing is encrypted to it any more.</source>
+        <translation>Kunci %id telah dibatalkan: tiada lagi yang disulitkan kepadanya.</translation>
+    </message>
+    <message>
+        <source>The key %key was made automatically. Every encrypted value depends on the secret store key (EXP_SECRET_KEY or var/secrets/exp_secret.key): keep a copy of it with every database backup, in a safe place of its own.</source>
+        <translation>Kunci %key telah dibuat secara automatik. Setiap nilai tersulit bergantung pada kunci stor rahsia (EXP_SECRET_KEY atau var/secrets/exp_secret.key): simpan salinannya bersama setiap sandaran pangkalan data, di tempat selamat yang berasingan.</translation>
+    </message>
+    <message>
+        <source>The key could not be kept.</source>
+        <translation>Kunci tidak dapat disimpan.</translation>
+    </message>
+    <message>
+        <source>The key could not be made: %reason</source>
+        <translation>Kunci tidak dapat dibuat: %reason</translation>
+    </message>
+    <message>
+        <source>The key is backed up</source>
+        <translation>Kunci telah disandarkan</translation>
+    </message>
+    <message>
+        <source>The personal data of the orders of a shop siteaccess stored encrypted under its own key. Off by default; one switch per siteaccess.</source>
+        <translation>Data peribadi pesanan bagi akses laman kedai disimpan secara tersulit di bawah kuncinya sendiri. Dimatikan secara lalai; satu suis bagi setiap akses laman.</translation>
+    </message>
+    <message>
+        <source>The settings could not be written: %reason</source>
+        <translation>Tetapan tidak dapat ditulis: %reason</translation>
+    </message>
+    <message>
+        <source>The shop encryption of %siteaccess was saved.</source>
+        <translation>Penyulitan kedai bagi %siteaccess telah disimpan.</translation>
+    </message>
+    <message>
+        <source>The siteaccess’s own key (made on first use)</source>
+        <translation>Kunci akses laman sendiri (dibuat semasa penggunaan pertama)</translation>
+    </message>
+    <message>
+        <source>The table exp_encryption_audit is missing: ./console exp:upgrade --apply.</source>
+        <translation>Jadual exp_encryption_audit tiada: ./console exp:upgrade --apply.</translation>
+    </message>
+    <message>
+        <source>The tables were created.</source>
+        <translation>Jadual telah dicipta.</translation>
+    </message>
+    <message>
+        <source>Tick the box beside the key to retire it.</source>
+        <translation>Tandakan kotak di sebelah kunci untuk membersarakannya.</translation>
+    </message>
+    <message>
+        <source>Time</source>
+        <translation>Masa</translation>
+    </message>
+    <message>
+        <source>Turned on with the Encrypt checkbox of the class edit. ./console exp:encryption:reencrypt --class-attribute=&lt;id&gt; --apply encrypts the values stored before.</source>
+        <translation>Dihidupkan dengan kotak semak Sulitkan semasa mengedit kelas. ./console exp:encryption:reencrypt --class-attribute=&lt;id&gt; --apply menyulitkan nilai yang disimpan sebelum itu.</translation>
+    </message>
+    <message>
+        <source>User</source>
+        <translation>Pengguna</translation>
+    </message>
+    <message>
+        <source>Uses</source>
+        <translation>Menggunakan</translation>
+    </message>
+    <message>
+        <source>Values</source>
+        <translation>Nilai</translation>
+    </message>
+    <message>
+        <source>When</source>
+        <translation>Bila</translation>
+    </message>
+    <message>
+        <source>Yes, retire %id</source>
+        <translation>Ya, bersarakan %id</translation>
+    </message>
+    <message>
+        <source>You have no key yet.</source>
+        <translation>Anda belum mempunyai kunci.</translation>
+    </message>
+    <message>
+        <source>Your password (verify it’s you)</source>
+        <translation>Kata laluan anda (sahkan bahawa ini anda)</translation>
+    </message>
+    <message>
+        <source>Your public keys: mail and values for you are encrypted to them, and only you can read them with your private key.</source>
+        <translation>Kunci awam anda: mel dan nilai untuk anda disulitkan kepadanya, dan hanya anda boleh membacanya dengan kunci peribadi anda.</translation>
+    </message>
+    <message>
+        <source>active</source>
+        <translation>aktif</translation>
+    </message>
+    <message>
+        <source>and the table exp_encryption_audit</source>
+        <translation>dan jadual exp_encryption_audit</translation>
+    </message>
+    <message>
+        <source>as rendered</source>
+        <translation>seperti dipaparkan</translation>
+    </message>
+    <message>
+        <source>available</source>
+        <translation>tersedia</translation>
+    </message>
+    <message>
+        <source>cached like any page</source>
+        <translation>dicache seperti mana-mana halaman</translation>
+    </message>
+    <message>
+        <source>encrypted or notice</source>
+        <translation>tersulit atau notis</translation>
+    </message>
+    <message>
+        <source>exact match only</source>
+        <translation>padanan tepat sahaja</translation>
+    </message>
+    <message>
+        <source>fail</source>
+        <translation>gagal</translation>
+    </message>
+    <message>
+        <source>kept</source>
+        <translation>disimpan</translation>
+    </message>
+    <message>
+        <source>kept by no cache</source>
+        <translation>tidak disimpan oleh mana-mana cache</translation>
+    </message>
+    <message>
+        <source>kept by the browser only</source>
+        <translation>disimpan oleh pelayar sahaja</translation>
+    </message>
+    <message>
+        <source>key file</source>
+        <translation>fail kunci</translation>
+    </message>
+    <message>
+        <source>made on the first encryption</source>
+        <translation>dibuat pada penyulitan pertama</translation>
+    </message>
+    <message>
+        <source>missing</source>
+        <translation>tiada</translation>
+    </message>
+    <message>
+        <source>not available</source>
+        <translation>tidak tersedia</translation>
+    </message>
+    <message>
+        <source>not indexed</source>
+        <translation>tidak diindeks</translation>
+    </message>
+    <message>
+        <source>off</source>
+        <translation>mati</translation>
+    </message>
+    <message>
+        <source>off: nothing new is encrypted</source>
+        <translation>mati: tiada yang baharu disulitkan</translation>
+    </message>
+    <message>
+        <source>on</source>
+        <translation>hidup</translation>
+    </message>
+    <message>
+        <source>pass</source>
+        <translation>lulus</translation>
+    </message>
+    <message>
+        <source>plain text</source>
+        <translation>teks biasa</translation>
+    </message>
+    <message>
+        <source>ready</source>
+        <translation>sedia</translation>
+    </message>
+    <message>
+        <source>retired</source>
+        <translation>dibersarakan</translation>
+    </message>
+    <message>
+        <source>revoked</source>
+        <translation>dibatalkan</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/encryption</name>
+    <message>
+        <source>This value is encrypted. Sign in to read it: %url</source>
+        <translation>Nilai ini disulitkan. Log masuk untuk membacanya: %url</translation>
+    </message>
+    <message>
+        <source>Your order %number was received. Its details are kept encrypted; read them after signing in: %url</source>
+        <translation>Pesanan anda %number telah diterima. Butirannya disimpan secara tersulit; bacanya selepas log masuk: %url</translation>
     </message>
 </context>
 </TS>

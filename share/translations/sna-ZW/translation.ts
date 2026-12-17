@@ -676,6 +676,34 @@
         <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
         <translation>Paunodzvanya Zvakanaka, minda iyi inobva mukirasi. Vatengi ve API yezvirimo ne GraphQL vanoichengeta seminda yakasiiwa inoverenga null kusvikira pakuburitswa kunotevera, ipapo inobva yabviswa:</translation>
     </message>
+    <message>
+        <source>Encrypt</source>
+        <translation>Vanza</translation>
+    </message>
+    <message>
+        <source>Exact match only</source>
+        <translation>Zvinoenderana chaizvo chete</translation>
+    </message>
+    <message>
+        <source>Not indexed</source>
+        <translation>Hazvina kuiswa muindekisi</translation>
+    </message>
+    <message>
+        <source>Plain text (the index is not encrypted)</source>
+        <translation>Mavara akajeka (indekisi haina kuvanzwa)</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Tsvaga</translation>
+    </message>
+    <message>
+        <source>Store the values of this attribute encrypted. Only users with the policy encryption/decrypt see them; search, sorting and object names do not use them.</source>
+        <translation>Chengetedza kukosha kwehunhu uhu kwakavanzwa. Vashandisi vane mutemo encryption/decrypt chete ndivo vanokuona; kutsvaga, kuronga nemazita ezvinhu hazvikushandisi.</translation>
+    </message>
+    <message>
+        <source>What the search index gets of an encrypted value.</source>
+        <translation>Zvinowanikwa neindekisi yekutsvaga kubva pakukosha kwakavanzwa.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>
@@ -15536,6 +15564,14 @@ Chenjerai: Mapakeji acho haazobviswi pakuiswa.</translation>
     <message>
         <source>What the installation reports to install.exponential.earth, the last report, and the switch.</source>
         <translation>Zvinoshumwa nekuisirwa uku ku install.exponential.earth, mushumo wekupedzisira, uye switch.</translation>
+    </message>
+    <message>
+        <source>Encrypted attributes and form submissions, the keys, the drivers, the self-test and the audit.</source>
+        <translation>Hunhu hwakavanzwa nemafomu akatumirwa, makiyi, madhiraivha, kuzviongorora neongororo.</translation>
+    </message>
+    <message>
+        <source>Encryption</source>
+        <translation>Kuvanza</translation>
     </message>
 </context>
 <context>
@@ -87949,6 +87985,580 @@ Munofanira kuchinja kirasi yenodhi muchishandisa kushandurana.</translation>
     <message>
         <source>The setting could not be written to %file.</source>
         <translation>Gadziriso haina kugona kunyorwa ku %file.</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/encryption</name>
+    <message>
+        <source>%count checks failed</source>
+        <translation>Ongororo %count dzakundikana</translation>
+    </message>
+    <message>
+        <source>%count orders wait: ./console exp:encryption:shop:reencrypt --shop=%siteaccess --apply</source>
+        <translation>Maodha %count akamirira: ./console exp:encryption:shop:reencrypt --shop=%siteaccess --apply</translation>
+    </message>
+    <message>
+        <source>%count orders were rewritten.</source>
+        <translation>Maodha %count akanyorwa patsva.</translation>
+    </message>
+    <message>
+        <source>%count records</source>
+        <translation>Zvinyorwa %count</translation>
+    </message>
+    <message>
+        <source>%days days</source>
+        <translation>Mazuva %days</translation>
+    </message>
+    <message>
+        <source>A notice with a link</source>
+        <translation>Chiziviso chine link</translation>
+    </message>
+    <message>
+        <source>Account data: name, e-mail, addresses, phone, company, VAT id</source>
+        <translation>Ruzivo rweakaundi: zita, e-mail, kero, foni, kambani, nhamba yeVAT</translation>
+    </message>
+    <message>
+        <source>Add a public key</source>
+        <translation>Wedzera kiyi yeruzhinji</translation>
+    </message>
+    <message>
+        <source>Add the key</source>
+        <translation>Wedzera kiyi</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Zvese</translation>
+    </message>
+    <message>
+        <source>An OpenPGP public key block, an SSH public key line (ssh-ed25519 or ssh-rsa) or an X.509 certificate (PEM). Never a private key.</source>
+        <translation>Bhuroka rekiyi yeruzhinji yeOpenPGP, mutsara wekiyi yeruzhinji yeSSH (ssh-ed25519 kana ssh-rsa) kana chitupa cheX.509 (PEM). Kwete kiyi yepachivande.</translation>
+    </message>
+    <message>
+        <source>As rendered</source>
+        <translation>Sezvazvinoratidzwa</translation>
+    </message>
+    <message>
+        <source>Attribute</source>
+        <translation>Hunhu</translation>
+    </message>
+    <message>
+        <source>Audit</source>
+        <translation>Ongororo</translation>
+    </message>
+    <message>
+        <source>Back up the secret store key</source>
+        <translation>Chengeta kopi yekiyi yechitoro chezvakavanzika</translation>
+    </message>
+    <message>
+        <source>Check</source>
+        <translation>Ongororo</translation>
+    </message>
+    <message>
+        <source>Choose a driver and a kind of key.</source>
+        <translation>Sarudza dhiraivha nerudzi rwekiyi.</translation>
+    </message>
+    <message>
+        <source>Choose the kind of key and paste its public part.</source>
+        <translation>Sarudza rudzi rwekiyi uye isa chikamu chayo cheruzhinji.</translation>
+    </message>
+    <message>
+        <source>Class</source>
+        <translation>Kirasi</translation>
+    </message>
+    <message>
+        <source>Class attributes, form submissions and values of extensions stored encrypted, readable only with the policy encryption/decrypt. The keys live in the secret store.</source>
+        <translation>Hunhu hwemakirasi, mafomu akatumirwa nekukosha kwezvekuwedzera zvinochengetedzwa zvakavanzwa, zvinoverengeka chete nemutemo encryption/decrypt. Makiyi ari muchitoro chezvakavanzika.</translation>
+    </message>
+    <message>
+        <source>Context</source>
+        <translation>Mamiriro</translation>
+    </message>
+    <message>
+        <source>Create the tables</source>
+        <translation>Gadzira matafura</translation>
+    </message>
+    <message>
+        <source>Default driver</source>
+        <translation>Dhiraivha yemusingaiwa</translation>
+    </message>
+    <message>
+        <source>Detail</source>
+        <translation>Ruzivo rwakadzama</translation>
+    </message>
+    <message>
+        <source>Does</source>
+        <translation>Inoita</translation>
+    </message>
+    <message>
+        <source>Driver</source>
+        <translation>Dhiraivha</translation>
+    </message>
+    <message>
+        <source>Drivers</source>
+        <translation>Madhiraivha</translation>
+    </message>
+    <message>
+        <source>E-mail search</source>
+        <translation>Kutsvaga ne-e-mail</translation>
+    </message>
+    <message>
+        <source>Encrypt the orders of this siteaccess</source>
+        <translation>Vanza maodha enzira iyi yekupinda pasaiti</translation>
+    </message>
+    <message>
+        <source>Encrypted class attributes</source>
+        <translation>Hunhu hwemakirasi hwakavanzwa</translation>
+    </message>
+    <message>
+        <source>Encryption</source>
+        <translation>Kuvanza</translation>
+    </message>
+    <message>
+        <source>Encryption audit</source>
+        <translation>Ongororo yekuvanza</translation>
+    </message>
+    <message>
+        <source>Enter your password to change the shop encryption.</source>
+        <translation>Isa pasiwedhi yako kuti uchinje kuvanza kwechitoro.</translation>
+    </message>
+    <message>
+        <source>Every check passed</source>
+        <translation>Ongororo dzose dzapfuura</translation>
+    </message>
+    <message>
+        <source>Exact match only (customer list and lookups keep working)</source>
+        <translation>Zvinoenderana chaizvo chete (rondedzero yevatengi nekutsvaga zvinoramba zvichishanda)</translation>
+    </message>
+    <message>
+        <source>Extra data of the account handler</source>
+        <translation>Ruzivo rwekuwedzera rwemubati weakaundi</translation>
+    </message>
+    <message>
+        <source>Fields</source>
+        <translation>Minda</translation>
+    </message>
+    <message>
+        <source>Fingerprint</source>
+        <translation>Chigunwe chekuziva</translation>
+    </message>
+    <message>
+        <source>Id</source>
+        <translation>Nhamba yekuziva</translation>
+    </message>
+    <message>
+        <source>If I switch it off: yes, decrypt the stored orders of this siteaccess</source>
+        <translation>Kana ndikadzima: hongu, vhura maodha akachengetwa enzira iyi yekupinda pasaiti</translation>
+    </message>
+    <message>
+        <source>Key</source>
+        <translation>Kiyi</translation>
+    </message>
+    <message>
+        <source>Key pair</source>
+        <translation>Peya yemakiyi</translation>
+    </message>
+    <message>
+        <source>Keys</source>
+        <translation>Makiyi</translation>
+    </message>
+    <message>
+        <source>Keys made, settings changed, values re-encrypted, and a summary of the decryptions of each request. Never a value, a key or an envelope. The same lines are in %file.</source>
+        <translation>Makiyi akagadzirwa, marongero akachinjwa, kukosha kwakavanzwa patsva, uye pfupiso yekuvhurwa kwechikumbiro chimwe nechimwe. Kwete kukosha, kiyi kana envelopu. Mitsara imwe cheteyo iri mu%file.</translation>
+    </message>
+    <message>
+        <source>Kind</source>
+        <translation>Rudzi</translation>
+    </message>
+    <message>
+        <source>Label</source>
+        <translation>Zita</translation>
+    </message>
+    <message>
+        <source>Made</source>
+        <translation>Yakagadzirwa</translation>
+    </message>
+    <message>
+        <source>Make a key</source>
+        <translation>Gadzira kiyi</translation>
+    </message>
+    <message>
+        <source>Make the key</source>
+        <translation>Gadzira kiyi iyi</translation>
+    </message>
+    <message>
+        <source>My encryption keys</source>
+        <translation>Makiyi angu ekuvanza</translation>
+    </message>
+    <message>
+        <source>No class attribute is encrypted yet.</source>
+        <translation>Hapana hunhu hwekirasi hwakavanzwa parizvino.</translation>
+    </message>
+    <message>
+        <source>No key yet. The site key is made on the first encryption.</source>
+        <translation>Hapana kiyi parizvino. Kiyi yesaiti inogadzirwa pakuvanza kwekutanga.</translation>
+    </message>
+    <message>
+        <source>No record yet.</source>
+        <translation>Hapana chinyorwa parizvino.</translation>
+    </message>
+    <message>
+        <source>Not a public key of that kind.</source>
+        <translation>Haisi kiyi yeruzhinji yerudzi irworwo.</translation>
+    </message>
+    <message>
+        <source>Not kept</source>
+        <translation>Hazvichengetwi</translation>
+    </message>
+    <message>
+        <source>Noted: the secret store key is backed up.</source>
+        <translation>Zvanyorwa: kopi yekiyi yechitoro chezvakavanzika yakachengetwa.</translation>
+    </message>
+    <message>
+        <source>Operation</source>
+        <translation>Basa</translation>
+    </message>
+    <message>
+        <source>Option texts of basket and order items (e.g. an engraving)</source>
+        <translation>Mavara esarudzo ezvinhu zviri mubhasikiti nemuodha (semuenzaniso, kunyora kwakavezwa)</translation>
+    </message>
+    <message>
+        <source>Order mails</source>
+        <translation>Maimeri eodha</translation>
+    </message>
+    <message>
+        <source>Order mails to receivers without a key</source>
+        <translation>Maimeri eodha kuvagamuchiri vasina kiyi</translation>
+    </message>
+    <message>
+        <source>Owner</source>
+        <translation>Muridzi</translation>
+    </message>
+    <message>
+        <source>PHP</source>
+        <translation>PHP</translation>
+    </message>
+    <message>
+        <source>Pages with decrypted values</source>
+        <translation>Mapeji ane kukosha kwakavhurwa</translation>
+    </message>
+    <message>
+        <source>Public key</source>
+        <translation>Kiyi yeruzhinji</translation>
+    </message>
+    <message>
+        <source>Remove personal data after (days, 0: keep)</source>
+        <translation>Bvisa ruzivo rwemunhu mushure me (mazuva, 0: chengeta)</translation>
+    </message>
+    <message>
+        <source>Result</source>
+        <translation>Mhedzisiro</translation>
+    </message>
+    <message>
+        <source>Retention</source>
+        <translation>Kuchengeta</translation>
+    </message>
+    <message>
+        <source>Retire</source>
+        <translation>Rega kushandisa</translation>
+    </message>
+    <message>
+        <source>Revoke</source>
+        <translation>Kanzura</translation>
+    </message>
+    <message>
+        <source>Run the self-test</source>
+        <translation>Mhanya kuzviongorora</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Chengetedza</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Tsvaga</translation>
+    </message>
+    <message>
+        <source>Secret</source>
+        <translation>Chakavanzika</translation>
+    </message>
+    <message>
+        <source>Secret parts are in the secret store and never shown. A retired key still decrypts what it encrypted.</source>
+        <translation>Zvikamu zvakavanzika zviri muchitoro chezvakavanzika uye hazviratidzwi. Kiyi yakaregwa kushandiswa inoramba ichivhura zvayakavanza.</translation>
+    </message>
+    <message>
+        <source>Secret store</source>
+        <translation>Chitoro chezvakavanzika</translation>
+    </message>
+    <message>
+        <source>Secret: encrypts and decrypts (the site key). Key pair: anyone with the public part encrypts, only this site decrypts. Signing: signatures.</source>
+        <translation>Chakavanzika: inovanza uye inovhura (kiyi yesaiti). Peya yemakiyi: ani nani ane chikamu cheruzhinji anovanza, saiti iyi chete ndiyo inovhura. Kusaina: masiginecha.</translation>
+    </message>
+    <message>
+        <source>Self-test</source>
+        <translation>Kuzviongorora</translation>
+    </message>
+    <message>
+        <source>Setup</source>
+        <translation>Gadziriro</translation>
+    </message>
+    <message>
+        <source>Shop encryption</source>
+        <translation>Kuvanza kwechitoro</translation>
+    </message>
+    <message>
+        <source>Shop encryption of %siteaccess</source>
+        <translation>Kuvanza kwechitoro che%siteaccess</translation>
+    </message>
+    <message>
+        <source>Signing</source>
+        <translation>Kusaina</translation>
+    </message>
+    <message>
+        <source>Site key</source>
+        <translation>Kiyi yesaiti</translation>
+    </message>
+    <message>
+        <source>Siteaccess</source>
+        <translation>Nzira yekupinda pasaiti</translation>
+    </message>
+    <message>
+        <source>Siteaccesses</source>
+        <translation>Nzira dzekupinda pasaiti</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Mamiriro</translation>
+    </message>
+    <message>
+        <source>Switching off decrypts the stored orders of %siteaccess. Tick the confirmation to do it.</source>
+        <translation>Kudzima kunovhura maodha akachengetwa e%siteaccess. Maka simbiso kuti uzviite.</translation>
+    </message>
+    <message>
+        <source>Switching on encrypts the existing orders too, in the background when the job queue runs. Payment gateways and order mails get the order before it is stored.</source>
+        <translation>Kubatidza kunovanzawo maodha aripo, kumashure, kana mutsetse webasa uchishanda. Masuo ekubhadhara nemaimeri eodha anowana odha isati yachengetwa.</translation>
+    </message>
+    <message>
+        <source>Tables are missing</source>
+        <translation>Matafura haapo</translation>
+    </message>
+    <message>
+        <source>That is a private key. Paste only the public key; keep the private key to yourself.</source>
+        <translation>Iyi ndiyo kiyi yepachivande. Isa kiyi yeruzhinji chete; chengeta kiyi yepachivande kwauri.</translation>
+    </message>
+    <message>
+        <source>The encryption system needs its tables and the secret store. ./console exp:upgrade --apply creates them, or:</source>
+        <translation>Hurongwa hwekuvanza hunoda matafura ahwo nechitoro chezvakavanzika. ./console exp:upgrade --apply inoagadzira, kana:</translation>
+    </message>
+    <message>
+        <source>The existing orders are rewritten in the background (Setup &gt; Job queue).</source>
+        <translation>Maodha aripo anonyorwa patsva kumashure (Gadziriro &gt; Mutsetse webasa).</translation>
+    </message>
+    <message>
+        <source>The key %id is retired: it still decrypts what it encrypted, nothing new is encrypted with it.</source>
+        <translation>Kiyi %id yaregwa kushandiswa: inoramba ichivhura zvayakavanza, asi hapana chitsva chinovanzwa nayo.</translation>
+    </message>
+    <message>
+        <source>The key %id was added.</source>
+        <translation>Kiyi %id yawedzerwa.</translation>
+    </message>
+    <message>
+        <source>The key %id was made. Its secret part is in the secret store: back up the secret store key with the database.</source>
+        <translation>Kiyi %id yagadzirwa. Chikamu chayo chakavanzika chiri muchitoro chezvakavanzika: chengeta kopi yekiyi yechitoro chezvakavanzika pamwe nedhatabhesi.</translation>
+    </message>
+    <message>
+        <source>The key %id was revoked: nothing is encrypted to it any more.</source>
+        <translation>Kiyi %id yakanzurwa: hapana chinovanzirwa kwairi zvekare.</translation>
+    </message>
+    <message>
+        <source>The key %key was made automatically. Every encrypted value depends on the secret store key (EXP_SECRET_KEY or var/secrets/exp_secret.key): keep a copy of it with every database backup, in a safe place of its own.</source>
+        <translation>Kiyi %key yagadzirwa yoga. Kukosha kwese kwakavanzwa kunoenderana nekiyi yechitoro chezvakavanzika (EXP_SECRET_KEY kana var/secrets/exp_secret.key): chengeta kopi yayo pamwe nekopi yega yega yedhatabhesi, panzvimbo yayo yakachengeteka.</translation>
+    </message>
+    <message>
+        <source>The key could not be kept.</source>
+        <translation>Kiyi haina kukwanisa kuchengetwa.</translation>
+    </message>
+    <message>
+        <source>The key could not be made: %reason</source>
+        <translation>Kiyi haina kukwanisa kugadzirwa: %reason</translation>
+    </message>
+    <message>
+        <source>The key is backed up</source>
+        <translation>Kopi yekiyi yakachengetwa</translation>
+    </message>
+    <message>
+        <source>The personal data of the orders of a shop siteaccess stored encrypted under its own key. Off by default; one switch per siteaccess.</source>
+        <translation>Ruzivo rwevanhu rwemaodha enzira yekupinda pasaiti yechitoro runochengetwa rwakavanzwa nekiyi yayo. Rwakadzimwa pakutanga; switch imwe panzira yega yega.</translation>
+    </message>
+    <message>
+        <source>The settings could not be written: %reason</source>
+        <translation>Marongero haana kukwanisa kunyorwa: %reason</translation>
+    </message>
+    <message>
+        <source>The shop encryption of %siteaccess was saved.</source>
+        <translation>Kuvanza kwechitoro che%siteaccess kwachengetedzwa.</translation>
+    </message>
+    <message>
+        <source>The siteaccess’s own key (made on first use)</source>
+        <translation>Kiyi yenzira yekupinda pasaiti yayo (inogadzirwa pakushandiswa kwekutanga)</translation>
+    </message>
+    <message>
+        <source>The table exp_encryption_audit is missing: ./console exp:upgrade --apply.</source>
+        <translation>Tafura exp_encryption_audit haipo: ./console exp:upgrade --apply.</translation>
+    </message>
+    <message>
+        <source>The tables were created.</source>
+        <translation>Matafura agadzirwa.</translation>
+    </message>
+    <message>
+        <source>Tick the box beside the key to retire it.</source>
+        <translation>Maka bhokisi riri parutivi pekiyi kuti uirege kushandisa.</translation>
+    </message>
+    <message>
+        <source>Time</source>
+        <translation>Nguva</translation>
+    </message>
+    <message>
+        <source>Turned on with the Encrypt checkbox of the class edit. ./console exp:encryption:reencrypt --class-attribute=&lt;id&gt; --apply encrypts the values stored before.</source>
+        <translation>Inobatidzwa nebhokisi reVanza pakugadzirisa kirasi. ./console exp:encryption:reencrypt --class-attribute=&lt;id&gt; --apply inovanza kukosha kwakachengetwa kare.</translation>
+    </message>
+    <message>
+        <source>User</source>
+        <translation>Mushandisi</translation>
+    </message>
+    <message>
+        <source>Uses</source>
+        <translation>Inoshandisa</translation>
+    </message>
+    <message>
+        <source>Values</source>
+        <translation>Kukosha</translation>
+    </message>
+    <message>
+        <source>When</source>
+        <translation>Rini</translation>
+    </message>
+    <message>
+        <source>Yes, retire %id</source>
+        <translation>Hongu, rega kushandisa %id</translation>
+    </message>
+    <message>
+        <source>You have no key yet.</source>
+        <translation>Hauna kiyi parizvino.</translation>
+    </message>
+    <message>
+        <source>Your password (verify it’s you)</source>
+        <translation>Pasiwedhi yako (simbisa kuti ndiwe)</translation>
+    </message>
+    <message>
+        <source>Your public keys: mail and values for you are encrypted to them, and only you can read them with your private key.</source>
+        <translation>Makiyi ako eruzhinji: maimeri nekukosha kwako zvinovanzwa nawo, uye iwe chete ndiwe unogona kuzviverenga nekiyi yako yepachivande.</translation>
+    </message>
+    <message>
+        <source>active</source>
+        <translation>iri kushanda</translation>
+    </message>
+    <message>
+        <source>and the table exp_encryption_audit</source>
+        <translation>netafura exp_encryption_audit</translation>
+    </message>
+    <message>
+        <source>as rendered</source>
+        <translation>sezvazvinoratidzwa</translation>
+    </message>
+    <message>
+        <source>available</source>
+        <translation>iripo</translation>
+    </message>
+    <message>
+        <source>cached like any page</source>
+        <translation>inochengetwa mucache sepeji ipi neipi</translation>
+    </message>
+    <message>
+        <source>encrypted or notice</source>
+        <translation>yakavanzwa kana chiziviso</translation>
+    </message>
+    <message>
+        <source>exact match only</source>
+        <translation>zvinoenderana chaizvo chete</translation>
+    </message>
+    <message>
+        <source>fail</source>
+        <translation>yakundikana</translation>
+    </message>
+    <message>
+        <source>kept</source>
+        <translation>inochengetwa</translation>
+    </message>
+    <message>
+        <source>kept by no cache</source>
+        <translation>haichengetwi necache ipi neipi</translation>
+    </message>
+    <message>
+        <source>kept by the browser only</source>
+        <translation>inochengetwa nebrowser chete</translation>
+    </message>
+    <message>
+        <source>key file</source>
+        <translation>faira rekiyi</translation>
+    </message>
+    <message>
+        <source>made on the first encryption</source>
+        <translation>inogadzirwa pakuvanza kwekutanga</translation>
+    </message>
+    <message>
+        <source>missing</source>
+        <translation>haipo</translation>
+    </message>
+    <message>
+        <source>not available</source>
+        <translation>haiwanikwe</translation>
+    </message>
+    <message>
+        <source>not indexed</source>
+        <translation>haina kuiswa muindekisi</translation>
+    </message>
+    <message>
+        <source>off</source>
+        <translation>yakadzimwa</translation>
+    </message>
+    <message>
+        <source>off: nothing new is encrypted</source>
+        <translation>yakadzimwa: hapana chitsva chinovanzwa</translation>
+    </message>
+    <message>
+        <source>on</source>
+        <translation>yakabatidzwa</translation>
+    </message>
+    <message>
+        <source>pass</source>
+        <translation>yapfuura</translation>
+    </message>
+    <message>
+        <source>plain text</source>
+        <translation>mavara akajeka</translation>
+    </message>
+    <message>
+        <source>ready</source>
+        <translation>yagadzirira</translation>
+    </message>
+    <message>
+        <source>retired</source>
+        <translation>yaregwa kushandiswa</translation>
+    </message>
+    <message>
+        <source>revoked</source>
+        <translation>yakanzurwa</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/encryption</name>
+    <message>
+        <source>This value is encrypted. Sign in to read it: %url</source>
+        <translation>Kukosha uku kwakavanzwa. Pinda kuti ukuverenge: %url</translation>
+    </message>
+    <message>
+        <source>Your order %number was received. Its details are kept encrypted; read them after signing in: %url</source>
+        <translation>Odha yako %number yagamuchirwa. Ruzivo rwayo rwakachengetwa rwakavanzwa; ruverenge mushure mekupinda: %url</translation>
     </message>
 </context>
 </TS>

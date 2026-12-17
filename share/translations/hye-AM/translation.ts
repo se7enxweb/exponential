@@ -676,6 +676,34 @@
         <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
         <translation>Երբ սեղմում եք Լավ, այս դաշտերը դուրս են գալիս դասից։ Բովանդակության API-ի և GraphQL-ի հաճախորդները դրանք պահում են որպես հնացած դաշտեր, որոնք մինչև հաջորդ թողարկումը վերադարձնում են null, այնուհետև դրանք անհետանում են:</translation>
     </message>
+    <message>
+        <source>Encrypt</source>
+        <translation>Գաղտնագրել</translation>
+    </message>
+    <message>
+        <source>Exact match only</source>
+        <translation>Միայն ճշգրիտ համընկնում</translation>
+    </message>
+    <message>
+        <source>Not indexed</source>
+        <translation>Չինդեքսավորված</translation>
+    </message>
+    <message>
+        <source>Plain text (the index is not encrypted)</source>
+        <translation>Բաց տեքստ (ինդեքսը գաղտնագրված չէ)</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Որոնում</translation>
+    </message>
+    <message>
+        <source>Store the values of this attribute encrypted. Only users with the policy encryption/decrypt see them; search, sorting and object names do not use them.</source>
+        <translation>Պահել այս ատրիբուտի արժեքները գաղտնագրված։ Դրանք տեսնում են միայն encryption/decrypt քաղաքականություն ունեցող օգտատերերը. որոնումը, տեսակավորումը և օբյեկտների անունները դրանք չեն օգտագործում։</translation>
+    </message>
+    <message>
+        <source>What the search index gets of an encrypted value.</source>
+        <translation>Ինչ է ստանում որոնման ինդեքսը գաղտնագրված արժեքից։</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>
@@ -15536,6 +15564,14 @@ Note: The packages will not be uninstalled.</source>
     <message>
         <source>What the installation reports to install.exponential.earth, the last report, and the switch.</source>
         <translation>Ինչ է տեղադրումը հաղորդում install.exponential.earth կայքին, վերջին հաշվետվությունը և փոխարկիչը։</translation>
+    </message>
+    <message>
+        <source>Encrypted attributes and form submissions, the keys, the drivers, the self-test and the audit.</source>
+        <translation>Գաղտնագրված ատրիբուտներ և ձևերի ուղարկումներ, բանալիներ, դրայվերներ, ինքնաստուգում և աուդիտ։</translation>
+    </message>
+    <message>
+        <source>Encryption</source>
+        <translation>Գաղտնագրում</translation>
     </message>
 </context>
 <context>
@@ -87949,6 +87985,580 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>The setting could not be written to %file.</source>
         <translation>Չհաջողվեց կարգավորումը գրել հետևյալ ֆայլում՝ %file։</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/encryption</name>
+    <message>
+        <source>%count checks failed</source>
+        <translation>Ձախողված ստուգումներ՝ %count</translation>
+    </message>
+    <message>
+        <source>%count orders wait: ./console exp:encryption:shop:reencrypt --shop=%siteaccess --apply</source>
+        <translation>Սպասող պատվերներ՝ %count. ./console exp:encryption:shop:reencrypt --shop=%siteaccess --apply</translation>
+    </message>
+    <message>
+        <source>%count orders were rewritten.</source>
+        <translation>Վերագրված պատվերներ՝ %count։</translation>
+    </message>
+    <message>
+        <source>%count records</source>
+        <translation>Գրառումներ՝ %count</translation>
+    </message>
+    <message>
+        <source>%days days</source>
+        <translation>%days օր</translation>
+    </message>
+    <message>
+        <source>A notice with a link</source>
+        <translation>Ծանուցում հղումով</translation>
+    </message>
+    <message>
+        <source>Account data: name, e-mail, addresses, phone, company, VAT id</source>
+        <translation>Հաշվի տվյալներ՝ անուն, էլ. փոստ, հասցեներ, հեռախոս, ընկերություն, ԱԱՀ համար</translation>
+    </message>
+    <message>
+        <source>Add a public key</source>
+        <translation>Ավելացնել բաց բանալի</translation>
+    </message>
+    <message>
+        <source>Add the key</source>
+        <translation>Ավելացնել բանալին</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Բոլորը</translation>
+    </message>
+    <message>
+        <source>An OpenPGP public key block, an SSH public key line (ssh-ed25519 or ssh-rsa) or an X.509 certificate (PEM). Never a private key.</source>
+        <translation>OpenPGP բաց բանալու բլոկ, SSH բաց բանալու տող (ssh-ed25519 կամ ssh-rsa) կամ X.509 վկայական (PEM)։ Երբեք՝ փակ բանալի։</translation>
+    </message>
+    <message>
+        <source>As rendered</source>
+        <translation>Ինչպես արտապատկերվում է</translation>
+    </message>
+    <message>
+        <source>Attribute</source>
+        <translation>Ատրիբուտ</translation>
+    </message>
+    <message>
+        <source>Audit</source>
+        <translation>Աուդիտ</translation>
+    </message>
+    <message>
+        <source>Back up the secret store key</source>
+        <translation>Պահուստավորել գաղտնիքների պահոցի բանալին</translation>
+    </message>
+    <message>
+        <source>Check</source>
+        <translation>Ստուգում</translation>
+    </message>
+    <message>
+        <source>Choose a driver and a kind of key.</source>
+        <translation>Ընտրեք դրայվեր և բանալու տեսակ։</translation>
+    </message>
+    <message>
+        <source>Choose the kind of key and paste its public part.</source>
+        <translation>Ընտրեք բանալու տեսակը և տեղադրեք դրա բաց մասը։</translation>
+    </message>
+    <message>
+        <source>Class</source>
+        <translation>Դաս</translation>
+    </message>
+    <message>
+        <source>Class attributes, form submissions and values of extensions stored encrypted, readable only with the policy encryption/decrypt. The keys live in the secret store.</source>
+        <translation>Դասերի ատրիբուտները, ձևերի ուղարկումները և ընդլայնումների արժեքները պահվում են գաղտնագրված և ընթեռնելի են միայն encryption/decrypt քաղաքականությամբ։ Բանալիները գտնվում են գաղտնիքների պահոցում։</translation>
+    </message>
+    <message>
+        <source>Context</source>
+        <translation>Համատեքստ</translation>
+    </message>
+    <message>
+        <source>Create the tables</source>
+        <translation>Ստեղծել աղյուսակները</translation>
+    </message>
+    <message>
+        <source>Default driver</source>
+        <translation>Լռելյայն դրայվեր</translation>
+    </message>
+    <message>
+        <source>Detail</source>
+        <translation>Մանրամասն</translation>
+    </message>
+    <message>
+        <source>Does</source>
+        <translation>Կարող է</translation>
+    </message>
+    <message>
+        <source>Driver</source>
+        <translation>Դրայվեր</translation>
+    </message>
+    <message>
+        <source>Drivers</source>
+        <translation>Դրայվերներ</translation>
+    </message>
+    <message>
+        <source>E-mail search</source>
+        <translation>Որոնում ըստ էլ. փոստի</translation>
+    </message>
+    <message>
+        <source>Encrypt the orders of this siteaccess</source>
+        <translation>Գաղտնագրել կայքի այս մուտքի կետի պատվերները</translation>
+    </message>
+    <message>
+        <source>Encrypted class attributes</source>
+        <translation>Գաղտնագրված դասի ատրիբուտներ</translation>
+    </message>
+    <message>
+        <source>Encryption</source>
+        <translation>Գաղտնագրում</translation>
+    </message>
+    <message>
+        <source>Encryption audit</source>
+        <translation>Գաղտնագրման աուդիտ</translation>
+    </message>
+    <message>
+        <source>Enter your password to change the shop encryption.</source>
+        <translation>Մուտքագրեք ձեր գաղտնաբառը՝ խանութի գաղտնագրումը փոխելու համար։</translation>
+    </message>
+    <message>
+        <source>Every check passed</source>
+        <translation>Բոլոր ստուգումներն անցան</translation>
+    </message>
+    <message>
+        <source>Exact match only (customer list and lookups keep working)</source>
+        <translation>Միայն ճշգրիտ համընկնում (հաճախորդների ցանկը և որոնումները շարունակում են աշխատել)</translation>
+    </message>
+    <message>
+        <source>Extra data of the account handler</source>
+        <translation>Հաշվի մշակիչի լրացուցիչ տվյալներ</translation>
+    </message>
+    <message>
+        <source>Fields</source>
+        <translation>Դաշտեր</translation>
+    </message>
+    <message>
+        <source>Fingerprint</source>
+        <translation>Մատնահետք</translation>
+    </message>
+    <message>
+        <source>Id</source>
+        <translation>Նույնացուցիչ</translation>
+    </message>
+    <message>
+        <source>If I switch it off: yes, decrypt the stored orders of this siteaccess</source>
+        <translation>Եթե անջատեմ այն՝ այո, վերծանել կայքի այս մուտքի կետի պահված պատվերները</translation>
+    </message>
+    <message>
+        <source>Key</source>
+        <translation>Բանալի</translation>
+    </message>
+    <message>
+        <source>Key pair</source>
+        <translation>Բանալիների զույգ</translation>
+    </message>
+    <message>
+        <source>Keys</source>
+        <translation>Բանալիներ</translation>
+    </message>
+    <message>
+        <source>Keys made, settings changed, values re-encrypted, and a summary of the decryptions of each request. Never a value, a key or an envelope. The same lines are in %file.</source>
+        <translation>Ստեղծված բանալիներ, փոփոխված կարգավորումներ, վերագաղտնագրված արժեքներ և յուրաքանչյուր հարցման վերծանումների ամփոփում։ Երբեք՝ արժեք, բանալի կամ ծրար։ Նույն տողերը կան %file ֆայլում։</translation>
+    </message>
+    <message>
+        <source>Kind</source>
+        <translation>Տեսակ</translation>
+    </message>
+    <message>
+        <source>Label</source>
+        <translation>Պիտակ</translation>
+    </message>
+    <message>
+        <source>Made</source>
+        <translation>Ստեղծված</translation>
+    </message>
+    <message>
+        <source>Make a key</source>
+        <translation>Ստեղծել բանալի</translation>
+    </message>
+    <message>
+        <source>Make the key</source>
+        <translation>Ստեղծել բանալին</translation>
+    </message>
+    <message>
+        <source>My encryption keys</source>
+        <translation>Իմ գաղտնագրման բանալիները</translation>
+    </message>
+    <message>
+        <source>No class attribute is encrypted yet.</source>
+        <translation>Դասի ոչ մի ատրիբուտ դեռ գաղտնագրված չէ։</translation>
+    </message>
+    <message>
+        <source>No key yet. The site key is made on the first encryption.</source>
+        <translation>Բանալի դեռ չկա։ Կայքի բանալին ստեղծվում է առաջին գաղտնագրման ժամանակ։</translation>
+    </message>
+    <message>
+        <source>No record yet.</source>
+        <translation>Գրառումներ դեռ չկան։</translation>
+    </message>
+    <message>
+        <source>Not a public key of that kind.</source>
+        <translation>Այդ տեսակի բաց բանալի չէ։</translation>
+    </message>
+    <message>
+        <source>Not kept</source>
+        <translation>Չի պահվում</translation>
+    </message>
+    <message>
+        <source>Noted: the secret store key is backed up.</source>
+        <translation>Նշված է՝ գաղտնիքների պահոցի բանալին պահուստավորված է։</translation>
+    </message>
+    <message>
+        <source>Operation</source>
+        <translation>Գործողություն</translation>
+    </message>
+    <message>
+        <source>Option texts of basket and order items (e.g. an engraving)</source>
+        <translation>Զամբյուղի և պատվերի տարրերի ընտրանքների տեքստեր (օր.՝ փորագրություն)</translation>
+    </message>
+    <message>
+        <source>Order mails</source>
+        <translation>Պատվերի նամակներ</translation>
+    </message>
+    <message>
+        <source>Order mails to receivers without a key</source>
+        <translation>Պատվերի նամակներ առանց բանալու ստացողներին</translation>
+    </message>
+    <message>
+        <source>Owner</source>
+        <translation>Սեփականատեր</translation>
+    </message>
+    <message>
+        <source>PHP</source>
+        <translation>PHP</translation>
+    </message>
+    <message>
+        <source>Pages with decrypted values</source>
+        <translation>Վերծանված արժեքներով էջեր</translation>
+    </message>
+    <message>
+        <source>Public key</source>
+        <translation>Բաց բանալի</translation>
+    </message>
+    <message>
+        <source>Remove personal data after (days, 0: keep)</source>
+        <translation>Հեռացնել անձնական տվյալները (օրեր, 0՝ պահել)</translation>
+    </message>
+    <message>
+        <source>Result</source>
+        <translation>Արդյունք</translation>
+    </message>
+    <message>
+        <source>Retention</source>
+        <translation>Պահպանման ժամկետ</translation>
+    </message>
+    <message>
+        <source>Retire</source>
+        <translation>Դուրս բերել շրջանառությունից</translation>
+    </message>
+    <message>
+        <source>Revoke</source>
+        <translation>Հետկանչել</translation>
+    </message>
+    <message>
+        <source>Run the self-test</source>
+        <translation>Գործարկել ինքնաստուգումը</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Պահպանել</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Որոնում</translation>
+    </message>
+    <message>
+        <source>Secret</source>
+        <translation>Գաղտնի</translation>
+    </message>
+    <message>
+        <source>Secret parts are in the secret store and never shown. A retired key still decrypts what it encrypted.</source>
+        <translation>Գաղտնի մասերը գտնվում են գաղտնիքների պահոցում և երբեք չեն ցուցադրվում։ Շրջանառությունից դուրս բերված բանալին դեռ վերծանում է այն, ինչ գաղտնագրել է։</translation>
+    </message>
+    <message>
+        <source>Secret store</source>
+        <translation>Գաղտնիքների պահոց</translation>
+    </message>
+    <message>
+        <source>Secret: encrypts and decrypts (the site key). Key pair: anyone with the public part encrypts, only this site decrypts. Signing: signatures.</source>
+        <translation>Գաղտնի՝ գաղտնագրում և վերծանում է (կայքի բանալին)։ Բանալիների զույգ՝ բաց մասն ունեցող յուրաքանչյուրը գաղտնագրում է, միայն այս կայքն է վերծանում։ Ստորագրում՝ ստորագրություններ։</translation>
+    </message>
+    <message>
+        <source>Self-test</source>
+        <translation>Ինքնաստուգում</translation>
+    </message>
+    <message>
+        <source>Setup</source>
+        <translation>Կարգաբերում</translation>
+    </message>
+    <message>
+        <source>Shop encryption</source>
+        <translation>Խանութի գաղտնագրում</translation>
+    </message>
+    <message>
+        <source>Shop encryption of %siteaccess</source>
+        <translation>%siteaccess-ի խանութի գաղտնագրում</translation>
+    </message>
+    <message>
+        <source>Signing</source>
+        <translation>Ստորագրում</translation>
+    </message>
+    <message>
+        <source>Site key</source>
+        <translation>Կայքի բանալի</translation>
+    </message>
+    <message>
+        <source>Siteaccess</source>
+        <translation>Կայքի մուտքի կետ</translation>
+    </message>
+    <message>
+        <source>Siteaccesses</source>
+        <translation>Կայքի մուտքի կետեր</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Վիճակ</translation>
+    </message>
+    <message>
+        <source>Switching off decrypts the stored orders of %siteaccess. Tick the confirmation to do it.</source>
+        <translation>Անջատումը վերծանում է %siteaccess-ի պահված պատվերները։ Դա անելու համար նշեք հաստատումը։</translation>
+    </message>
+    <message>
+        <source>Switching on encrypts the existing orders too, in the background when the job queue runs. Payment gateways and order mails get the order before it is stored.</source>
+        <translation>Միացումը գաղտնագրում է նաև առկա պատվերները՝ հետին պլանում, երբ աշխատում է առաջադրանքների հերթը։ Վճարային դարպասները և պատվերի նամակները ստանում են պատվերը մինչև դրա պահպանումը։</translation>
+    </message>
+    <message>
+        <source>Tables are missing</source>
+        <translation>Աղյուսակները բացակայում են</translation>
+    </message>
+    <message>
+        <source>That is a private key. Paste only the public key; keep the private key to yourself.</source>
+        <translation>Սա փակ բանալի է։ Տեղադրեք միայն բաց բանալին. փակ բանալին պահեք ձեզ մոտ։</translation>
+    </message>
+    <message>
+        <source>The encryption system needs its tables and the secret store. ./console exp:upgrade --apply creates them, or:</source>
+        <translation>Գաղտնագրման համակարգին անհրաժեշտ են իր աղյուսակները և գաղտնիքների պահոցը։ Դրանք ստեղծում է ./console exp:upgrade --apply հրամանը, կամ՝</translation>
+    </message>
+    <message>
+        <source>The existing orders are rewritten in the background (Setup &gt; Job queue).</source>
+        <translation>Առկա պատվերները վերագրվում են հետին պլանում (Կարգաբերում &gt; Առաջադրանքների հերթ)։</translation>
+    </message>
+    <message>
+        <source>The key %id is retired: it still decrypts what it encrypted, nothing new is encrypted with it.</source>
+        <translation>%id բանալին դուրս է բերված շրջանառությունից. այն դեռ վերծանում է այն, ինչ գաղտնագրել է, բայց նոր ոչինչ դրանով չի գաղտնագրվում։</translation>
+    </message>
+    <message>
+        <source>The key %id was added.</source>
+        <translation>%id բանալին ավելացվեց։</translation>
+    </message>
+    <message>
+        <source>The key %id was made. Its secret part is in the secret store: back up the secret store key with the database.</source>
+        <translation>%id բանալին ստեղծվեց։ Դրա գաղտնի մասը գաղտնիքների պահոցում է. պահուստավորեք գաղտնիքների պահոցի բանալին տվյալների բազայի հետ։</translation>
+    </message>
+    <message>
+        <source>The key %id was revoked: nothing is encrypted to it any more.</source>
+        <translation>%id բանալին հետկանչվեց. դրա համար այլևս ոչինչ չի գաղտնագրվում։</translation>
+    </message>
+    <message>
+        <source>The key %key was made automatically. Every encrypted value depends on the secret store key (EXP_SECRET_KEY or var/secrets/exp_secret.key): keep a copy of it with every database backup, in a safe place of its own.</source>
+        <translation>%key բանալին ստեղծվեց ավտոմատ։ Յուրաքանչյուր գաղտնագրված արժեք կախված է գաղտնիքների պահոցի բանալուց (EXP_SECRET_KEY կամ var/secrets/exp_secret.key). պահեք դրա պատճենը տվյալների բազայի յուրաքանչյուր պահուստի հետ՝ առանձին ապահով տեղում։</translation>
+    </message>
+    <message>
+        <source>The key could not be kept.</source>
+        <translation>Բանալին չհաջողվեց պահել։</translation>
+    </message>
+    <message>
+        <source>The key could not be made: %reason</source>
+        <translation>Բանալին չհաջողվեց ստեղծել՝ %reason</translation>
+    </message>
+    <message>
+        <source>The key is backed up</source>
+        <translation>Բանալին պահուստավորված է</translation>
+    </message>
+    <message>
+        <source>The personal data of the orders of a shop siteaccess stored encrypted under its own key. Off by default; one switch per siteaccess.</source>
+        <translation>Խանութի մուտքի կետի պատվերների անձնական տվյալները պահվում են գաղտնագրված՝ դրա սեփական բանալիով։ Լռելյայն անջատված է. մեկ անջատիչ յուրաքանչյուր մուտքի կետի համար։</translation>
+    </message>
+    <message>
+        <source>The settings could not be written: %reason</source>
+        <translation>Կարգավորումները չհաջողվեց գրել՝ %reason</translation>
+    </message>
+    <message>
+        <source>The shop encryption of %siteaccess was saved.</source>
+        <translation>%siteaccess-ի խանութի գաղտնագրումը պահպանվեց։</translation>
+    </message>
+    <message>
+        <source>The siteaccess’s own key (made on first use)</source>
+        <translation>Կայքի մուտքի կետի սեփական բանալին (ստեղծվում է առաջին օգտագործման ժամանակ)</translation>
+    </message>
+    <message>
+        <source>The table exp_encryption_audit is missing: ./console exp:upgrade --apply.</source>
+        <translation>exp_encryption_audit աղյուսակը բացակայում է՝ ./console exp:upgrade --apply։</translation>
+    </message>
+    <message>
+        <source>The tables were created.</source>
+        <translation>Աղյուսակները ստեղծվեցին։</translation>
+    </message>
+    <message>
+        <source>Tick the box beside the key to retire it.</source>
+        <translation>Նշեք բանալու կողքի վանդակը՝ այն շրջանառությունից դուրս բերելու համար։</translation>
+    </message>
+    <message>
+        <source>Time</source>
+        <translation>Ժամ</translation>
+    </message>
+    <message>
+        <source>Turned on with the Encrypt checkbox of the class edit. ./console exp:encryption:reencrypt --class-attribute=&lt;id&gt; --apply encrypts the values stored before.</source>
+        <translation>Միացվում է դասի խմբագրման Գաղտնագրել նշավանդակով։ Նախկինում պահված արժեքները գաղտնագրում է ./console exp:encryption:reencrypt --class-attribute=&lt;id&gt; --apply հրամանը։</translation>
+    </message>
+    <message>
+        <source>User</source>
+        <translation>Օգտատեր</translation>
+    </message>
+    <message>
+        <source>Uses</source>
+        <translation>Օգտագործում է</translation>
+    </message>
+    <message>
+        <source>Values</source>
+        <translation>Արժեքներ</translation>
+    </message>
+    <message>
+        <source>When</source>
+        <translation>Երբ</translation>
+    </message>
+    <message>
+        <source>Yes, retire %id</source>
+        <translation>Այո, դուրս բերել %id-ն շրջանառությունից</translation>
+    </message>
+    <message>
+        <source>You have no key yet.</source>
+        <translation>Դուք դեռ բանալի չունեք։</translation>
+    </message>
+    <message>
+        <source>Your password (verify it’s you)</source>
+        <translation>Ձեր գաղտնաբառը (հաստատեք, որ դա դուք եք)</translation>
+    </message>
+    <message>
+        <source>Your public keys: mail and values for you are encrypted to them, and only you can read them with your private key.</source>
+        <translation>Ձեր բաց բանալիները. ձեզ համար նախատեսված նամակները և արժեքները գաղտնագրվում են դրանցով, և միայն դուք կարող եք կարդալ դրանք ձեր փակ բանալիով։</translation>
+    </message>
+    <message>
+        <source>active</source>
+        <translation>ակտիվ</translation>
+    </message>
+    <message>
+        <source>and the table exp_encryption_audit</source>
+        <translation>և exp_encryption_audit աղյուսակը</translation>
+    </message>
+    <message>
+        <source>as rendered</source>
+        <translation>ինչպես արտապատկերվում է</translation>
+    </message>
+    <message>
+        <source>available</source>
+        <translation>հասանելի</translation>
+    </message>
+    <message>
+        <source>cached like any page</source>
+        <translation>քեշավորվում է ինչպես ցանկացած էջ</translation>
+    </message>
+    <message>
+        <source>encrypted or notice</source>
+        <translation>գաղտնագրված կամ ծանուցում</translation>
+    </message>
+    <message>
+        <source>exact match only</source>
+        <translation>միայն ճշգրիտ համընկնում</translation>
+    </message>
+    <message>
+        <source>fail</source>
+        <translation>ձախողում</translation>
+    </message>
+    <message>
+        <source>kept</source>
+        <translation>պահվում է</translation>
+    </message>
+    <message>
+        <source>kept by no cache</source>
+        <translation>ոչ մի քեշ չի պահում</translation>
+    </message>
+    <message>
+        <source>kept by the browser only</source>
+        <translation>պահում է միայն դիտարկիչը</translation>
+    </message>
+    <message>
+        <source>key file</source>
+        <translation>բանալու ֆայլ</translation>
+    </message>
+    <message>
+        <source>made on the first encryption</source>
+        <translation>ստեղծվում է առաջին գաղտնագրման ժամանակ</translation>
+    </message>
+    <message>
+        <source>missing</source>
+        <translation>բացակայում է</translation>
+    </message>
+    <message>
+        <source>not available</source>
+        <translation>հասանելի չէ</translation>
+    </message>
+    <message>
+        <source>not indexed</source>
+        <translation>չինդեքսավորված</translation>
+    </message>
+    <message>
+        <source>off</source>
+        <translation>անջատված</translation>
+    </message>
+    <message>
+        <source>off: nothing new is encrypted</source>
+        <translation>անջատված՝ նոր ոչինչ չի գաղտնագրվում</translation>
+    </message>
+    <message>
+        <source>on</source>
+        <translation>միացված</translation>
+    </message>
+    <message>
+        <source>pass</source>
+        <translation>անցավ</translation>
+    </message>
+    <message>
+        <source>plain text</source>
+        <translation>բաց տեքստ</translation>
+    </message>
+    <message>
+        <source>ready</source>
+        <translation>պատրաստ</translation>
+    </message>
+    <message>
+        <source>retired</source>
+        <translation>շրջանառությունից դուրս</translation>
+    </message>
+    <message>
+        <source>revoked</source>
+        <translation>հետկանչված</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/encryption</name>
+    <message>
+        <source>This value is encrypted. Sign in to read it: %url</source>
+        <translation>Այս արժեքը գաղտնագրված է։ Մուտք գործեք այն կարդալու համար՝ %url</translation>
+    </message>
+    <message>
+        <source>Your order %number was received. Its details are kept encrypted; read them after signing in: %url</source>
+        <translation>Ձեր %number պատվերը ստացվել է։ Դրա մանրամասները պահվում են գաղտնագրված. կարդացեք դրանք մուտք գործելուց հետո՝ %url</translation>
     </message>
 </context>
 </TS>

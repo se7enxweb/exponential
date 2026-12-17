@@ -676,6 +676,34 @@
         <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
         <translation>Nimukanda Yego, iyi mirima izava mu bwoko. Abakiriya ba API y&apos;ibirimo na GraphQL bazayigumana nk&apos;imirima ishaje isoma null kugeza ku isohoka rikurikira, hanyuma izavaho:</translation>
     </message>
+    <message>
+        <source>Encrypt</source>
+        <translation>Gushyira mu ibanga</translation>
+    </message>
+    <message>
+        <source>Exact match only</source>
+        <translation>Bihuye neza gusa</translation>
+    </message>
+    <message>
+        <source>Not indexed</source>
+        <translation>Ntibishyirwa mu bubiko bw'ishakisha</translation>
+    </message>
+    <message>
+        <source>Plain text (the index is not encrypted)</source>
+        <translation>Inyandiko isanzwe (ububiko bw'ishakisha ntibuba mu ibanga)</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Gushakisha</translation>
+    </message>
+    <message>
+        <source>Store the values of this attribute encrypted. Only users with the policy encryption/decrypt see them; search, sorting and object names do not use them.</source>
+        <translation>Kubika agaciro k'iki kiranga mu ibanga. Abakoresha bafite politiki encryption/decrypt ni bo bonyine babibona; gushakisha, gutondeka n'amazina y'ibintu ntibibikoresha.</translation>
+    </message>
+    <message>
+        <source>What the search index gets of an encrypted value.</source>
+        <translation>Ibyo ububiko bw'ishakisha bubona ku gaciro kari mu ibanga.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>
@@ -15536,6 +15564,14 @@ Icyitonderwa: Amapaki ntazakurwa muri sisitemu.</translation>
     <message>
         <source>What the installation reports to install.exponential.earth, the last report, and the switch.</source>
         <translation>Ibyo iyinjizwa ryohereza kuri install.exponential.earth, raporo iheruka, n'akabuto ko gufungura no gufunga.</translation>
+    </message>
+    <message>
+        <source>Encrypted attributes and form submissions, the keys, the drivers, the self-test and the audit.</source>
+        <translation>Ibiranga n'amafishi yoherejwe biri mu ibanga, imfunguzo, porogaramu zikoresha, isuzuma ryikora n'igenzura.</translation>
+    </message>
+    <message>
+        <source>Encryption</source>
+        <translation>Ibanga</translation>
     </message>
 </context>
 <context>
@@ -87949,6 +87985,580 @@ Muzakenera guhindura ubwoko bw'ingingo mukoresheje imikorere yo guhinduranya.</t
     <message>
         <source>The setting could not be written to %file.</source>
         <translation>Igenamiterere ntiryashoboye kwandikwa muri %file.</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/encryption</name>
+    <message>
+        <source>%count checks failed</source>
+        <translation>Igenzura %count ryanze</translation>
+    </message>
+    <message>
+        <source>%count orders wait: ./console exp:encryption:shop:reencrypt --shop=%siteaccess --apply</source>
+        <translation>Amatumiza %count arategereje: ./console exp:encryption:shop:reencrypt --shop=%siteaccess --apply</translation>
+    </message>
+    <message>
+        <source>%count orders were rewritten.</source>
+        <translation>Amatumiza %count yongeye kwandikwa.</translation>
+    </message>
+    <message>
+        <source>%count records</source>
+        <translation>Inyandiko %count</translation>
+    </message>
+    <message>
+        <source>%days days</source>
+        <translation>Iminsi %days</translation>
+    </message>
+    <message>
+        <source>A notice with a link</source>
+        <translation>Itangazo rifite ihuza</translation>
+    </message>
+    <message>
+        <source>Account data: name, e-mail, addresses, phone, company, VAT id</source>
+        <translation>Amakuru ya konti: izina, imeyili, aderesi, telefoni, ikigo, nimero ya TVA</translation>
+    </message>
+    <message>
+        <source>Add a public key</source>
+        <translation>Kongeramo urufunguzo rusange</translation>
+    </message>
+    <message>
+        <source>Add the key</source>
+        <translation>Kongeramo urufunguzo</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Byose</translation>
+    </message>
+    <message>
+        <source>An OpenPGP public key block, an SSH public key line (ssh-ed25519 or ssh-rsa) or an X.509 certificate (PEM). Never a private key.</source>
+        <translation>Igice cy'urufunguzo rusange rwa OpenPGP, umurongo w'urufunguzo rusange rwa SSH (ssh-ed25519 cyangwa ssh-rsa) cyangwa icyemezo cya X.509 (PEM). Ntibikwiye kuba urufunguzo bwite.</translation>
+    </message>
+    <message>
+        <source>As rendered</source>
+        <translation>Uko byerekanwa</translation>
+    </message>
+    <message>
+        <source>Attribute</source>
+        <translation>Ikiranga</translation>
+    </message>
+    <message>
+        <source>Audit</source>
+        <translation>Igenzura</translation>
+    </message>
+    <message>
+        <source>Back up the secret store key</source>
+        <translation>Kubika kopi y'urufunguzo rw'ububiko bw'ibanga</translation>
+    </message>
+    <message>
+        <source>Check</source>
+        <translation>Kugenzura</translation>
+    </message>
+    <message>
+        <source>Choose a driver and a kind of key.</source>
+        <translation>Hitamo porogaramu ikoresha n'ubwoko bw'urufunguzo.</translation>
+    </message>
+    <message>
+        <source>Choose the kind of key and paste its public part.</source>
+        <translation>Hitamo ubwoko bw'urufunguzo hanyuma ushyiremo igice cyarwo rusange.</translation>
+    </message>
+    <message>
+        <source>Class</source>
+        <translation>Ubwoko</translation>
+    </message>
+    <message>
+        <source>Class attributes, form submissions and values of extensions stored encrypted, readable only with the policy encryption/decrypt. The keys live in the secret store.</source>
+        <translation>Ibiranga by'ubwoko, amafishi yoherejwe n'agaciro k'inyongera bibitswe mu ibanga, bisomwa gusa hakoreshejwe politiki encryption/decrypt. Imfunguzo ziri mu bubiko bw'ibanga.</translation>
+    </message>
+    <message>
+        <source>Context</source>
+        <translation>Imiterere</translation>
+    </message>
+    <message>
+        <source>Create the tables</source>
+        <translation>Gukora imbonerahamwe</translation>
+    </message>
+    <message>
+        <source>Default driver</source>
+        <translation>Porogaramu ikoresha isanzwe</translation>
+    </message>
+    <message>
+        <source>Detail</source>
+        <translation>Ibisobanuro</translation>
+    </message>
+    <message>
+        <source>Does</source>
+        <translation>Ikora</translation>
+    </message>
+    <message>
+        <source>Driver</source>
+        <translation>Porogaramu ikoresha</translation>
+    </message>
+    <message>
+        <source>Drivers</source>
+        <translation>Porogaramu zikoresha</translation>
+    </message>
+    <message>
+        <source>E-mail search</source>
+        <translation>Gushakisha imeyili</translation>
+    </message>
+    <message>
+        <source>Encrypt the orders of this siteaccess</source>
+        <translation>Gushyira mu ibanga amatumiza y'ubu buryo bwo kugera ku rubuga</translation>
+    </message>
+    <message>
+        <source>Encrypted class attributes</source>
+        <translation>Ibiranga by'ubwoko biri mu ibanga</translation>
+    </message>
+    <message>
+        <source>Encryption</source>
+        <translation>Ibanga</translation>
+    </message>
+    <message>
+        <source>Encryption audit</source>
+        <translation>Igenzura ry'ibanga</translation>
+    </message>
+    <message>
+        <source>Enter your password to change the shop encryption.</source>
+        <translation>Andika ijambobanga ryawe kugira ngo uhindure ibanga ry'iduka.</translation>
+    </message>
+    <message>
+        <source>Every check passed</source>
+        <translation>Igenzura ryose ryatsinze</translation>
+    </message>
+    <message>
+        <source>Exact match only (customer list and lookups keep working)</source>
+        <translation>Bihuye neza gusa (urutonde rw'abakiriya n'ishakisha bikomeza gukora)</translation>
+    </message>
+    <message>
+        <source>Extra data of the account handler</source>
+        <translation>Amakuru y'inyongera y'ucunga konti</translation>
+    </message>
+    <message>
+        <source>Fields</source>
+        <translation>Imirima</translation>
+    </message>
+    <message>
+        <source>Fingerprint</source>
+        <translation>Igikumwe</translation>
+    </message>
+    <message>
+        <source>Id</source>
+        <translation>Nimero</translation>
+    </message>
+    <message>
+        <source>If I switch it off: yes, decrypt the stored orders of this siteaccess</source>
+        <translation>Nindibifunga: yego, kura mu ibanga amatumiza abitswe y'ubu buryo bwo kugera ku rubuga</translation>
+    </message>
+    <message>
+        <source>Key</source>
+        <translation>Urufunguzo</translation>
+    </message>
+    <message>
+        <source>Key pair</source>
+        <translation>Imfunguzo ebyiri</translation>
+    </message>
+    <message>
+        <source>Keys</source>
+        <translation>Imfunguzo</translation>
+    </message>
+    <message>
+        <source>Keys made, settings changed, values re-encrypted, and a summary of the decryptions of each request. Never a value, a key or an envelope. The same lines are in %file.</source>
+        <translation>Imfunguzo zakozwe, igenamiterere ryahinduwe, agaciro kongeye gushyirwa mu ibanga, n'incamake y'ibyakuwe mu ibanga kuri buri busabe. Nta na rimwe agaciro, urufunguzo cyangwa ibahasha. Imirongo imwe iri muri %file.</translation>
+    </message>
+    <message>
+        <source>Kind</source>
+        <translation>Ubwoko</translation>
+    </message>
+    <message>
+        <source>Label</source>
+        <translation>Ikirango</translation>
+    </message>
+    <message>
+        <source>Made</source>
+        <translation>Byakozwe</translation>
+    </message>
+    <message>
+        <source>Make a key</source>
+        <translation>Gukora urufunguzo</translation>
+    </message>
+    <message>
+        <source>Make the key</source>
+        <translation>Kurema urufunguzo</translation>
+    </message>
+    <message>
+        <source>My encryption keys</source>
+        <translation>Imfunguzo zanjye z'ibanga</translation>
+    </message>
+    <message>
+        <source>No class attribute is encrypted yet.</source>
+        <translation>Nta kiranga cy'ubwoko kiri mu ibanga kugeza ubu.</translation>
+    </message>
+    <message>
+        <source>No key yet. The site key is made on the first encryption.</source>
+        <translation>Nta rufunguzo rurahari. Urufunguzo rw'urubuga rukorwa ku nshuro ya mbere yo gushyira mu ibanga.</translation>
+    </message>
+    <message>
+        <source>No record yet.</source>
+        <translation>Nta nyandiko irahari.</translation>
+    </message>
+    <message>
+        <source>Not a public key of that kind.</source>
+        <translation>Ntabwo ari urufunguzo rusange rw'ubwo bwoko.</translation>
+    </message>
+    <message>
+        <source>Not kept</source>
+        <translation>Ntibibikwa</translation>
+    </message>
+    <message>
+        <source>Noted: the secret store key is backed up.</source>
+        <translation>Byanditswe: urufunguzo rw'ububiko bw'ibanga rufite kopi.</translation>
+    </message>
+    <message>
+        <source>Operation</source>
+        <translation>Igikorwa</translation>
+    </message>
+    <message>
+        <source>Option texts of basket and order items (e.g. an engraving)</source>
+        <translation>Inyandiko z'amahitamo y'ibiri mu gatebo n'ibyatumijwe (urugero: ibyanditswe ku kintu)</translation>
+    </message>
+    <message>
+        <source>Order mails</source>
+        <translation>Imeyili z'amatumiza</translation>
+    </message>
+    <message>
+        <source>Order mails to receivers without a key</source>
+        <translation>Imeyili z'amatumiza ku bakira badafite urufunguzo</translation>
+    </message>
+    <message>
+        <source>Owner</source>
+        <translation>Nyirabyo</translation>
+    </message>
+    <message>
+        <source>PHP</source>
+        <translation>PHP</translation>
+    </message>
+    <message>
+        <source>Pages with decrypted values</source>
+        <translation>Impapuro zifite agaciro kakuwe mu ibanga</translation>
+    </message>
+    <message>
+        <source>Public key</source>
+        <translation>Urufunguzo rusange</translation>
+    </message>
+    <message>
+        <source>Remove personal data after (days, 0: keep)</source>
+        <translation>Gusiba amakuru bwite nyuma y'iminsi (0: kubika)</translation>
+    </message>
+    <message>
+        <source>Result</source>
+        <translation>Igisubizo</translation>
+    </message>
+    <message>
+        <source>Retention</source>
+        <translation>Igihe cyo kubika</translation>
+    </message>
+    <message>
+        <source>Retire</source>
+        <translation>Guhagarika</translation>
+    </message>
+    <message>
+        <source>Revoke</source>
+        <translation>Kwambura uburenganzira</translation>
+    </message>
+    <message>
+        <source>Run the self-test</source>
+        <translation>Gukora isuzuma ryikora</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Kubika</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Gushakisha</translation>
+    </message>
+    <message>
+        <source>Secret</source>
+        <translation>Ibanga</translation>
+    </message>
+    <message>
+        <source>Secret parts are in the secret store and never shown. A retired key still decrypts what it encrypted.</source>
+        <translation>Ibice by'ibanga biri mu bubiko bw'ibanga kandi ntibijya byerekanwa. Urufunguzo rwahagaritswe ruracyakura mu ibanga ibyo rwashyize mu ibanga.</translation>
+    </message>
+    <message>
+        <source>Secret store</source>
+        <translation>Ububiko bw'ibanga</translation>
+    </message>
+    <message>
+        <source>Secret: encrypts and decrypts (the site key). Key pair: anyone with the public part encrypts, only this site decrypts. Signing: signatures.</source>
+        <translation>Ibanga: rishyira mu ibanga kandi rikuramo (urufunguzo rw'urubuga). Imfunguzo ebyiri: ufite igice rusange wese ashyira mu ibanga, uru rubuga rwonyine ni rwo rukuramo. Gusinya: imikono.</translation>
+    </message>
+    <message>
+        <source>Self-test</source>
+        <translation>Isuzuma ryikora</translation>
+    </message>
+    <message>
+        <source>Setup</source>
+        <translation>Gutunganya</translation>
+    </message>
+    <message>
+        <source>Shop encryption</source>
+        <translation>Ibanga ry'iduka</translation>
+    </message>
+    <message>
+        <source>Shop encryption of %siteaccess</source>
+        <translation>Ibanga ry'iduka rya %siteaccess</translation>
+    </message>
+    <message>
+        <source>Signing</source>
+        <translation>Gusinya</translation>
+    </message>
+    <message>
+        <source>Site key</source>
+        <translation>Urufunguzo rw'urubuga</translation>
+    </message>
+    <message>
+        <source>Siteaccess</source>
+        <translation>Uburyo bwo kugera ku rubuga</translation>
+    </message>
+    <message>
+        <source>Siteaccesses</source>
+        <translation>Uburyo bwo kugera ku mbuga</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Uko bihagaze</translation>
+    </message>
+    <message>
+        <source>Switching off decrypts the stored orders of %siteaccess. Tick the confirmation to do it.</source>
+        <translation>Kubifunga bikura mu ibanga amatumiza abitswe ya %siteaccess. Emeza akazu k'iyemeza kugira ngo bikorwe.</translation>
+    </message>
+    <message>
+        <source>Switching on encrypts the existing orders too, in the background when the job queue runs. Payment gateways and order mails get the order before it is stored.</source>
+        <translation>Kubifungura bishyira mu ibanga n'amatumiza asanzwe ahari, inyuma iyo umurongo w'imirimo ukora. Inzira z'ubwishyu n'imeyili z'amatumiza zibona itumiza mbere y'uko ribikwa.</translation>
+    </message>
+    <message>
+        <source>Tables are missing</source>
+        <translation>Imbonerahamwe ntiziri</translation>
+    </message>
+    <message>
+        <source>That is a private key. Paste only the public key; keep the private key to yourself.</source>
+        <translation>Urwo ni urufunguzo bwite. Shyiramo urufunguzo rusange gusa; urufunguzo bwite urugumane.</translation>
+    </message>
+    <message>
+        <source>The encryption system needs its tables and the secret store. ./console exp:upgrade --apply creates them, or:</source>
+        <translation>Sisitemu y'ibanga ikeneye imbonerahamwe zayo n'ububiko bw'ibanga. ./console exp:upgrade --apply irabirema, cyangwa:</translation>
+    </message>
+    <message>
+        <source>The existing orders are rewritten in the background (Setup &gt; Job queue).</source>
+        <translation>Amatumiza ahari yongera kwandikwa inyuma (Gutunganya &gt; Umurongo w'imirimo).</translation>
+    </message>
+    <message>
+        <source>The key %id is retired: it still decrypts what it encrypted, nothing new is encrypted with it.</source>
+        <translation>Urufunguzo %id rwahagaritswe: ruracyakura mu ibanga ibyo rwashyize mu ibanga, nta kintu gishya gishyirwa mu ibanga na rwo.</translation>
+    </message>
+    <message>
+        <source>The key %id was added.</source>
+        <translation>Urufunguzo %id rwongeweho.</translation>
+    </message>
+    <message>
+        <source>The key %id was made. Its secret part is in the secret store: back up the secret store key with the database.</source>
+        <translation>Urufunguzo %id rwakozwe. Igice cyarwo cy'ibanga kiri mu bubiko bw'ibanga: bika kopi y'urufunguzo rw'ububiko bw'ibanga hamwe n'ububiko bw'amakuru.</translation>
+    </message>
+    <message>
+        <source>The key %id was revoked: nothing is encrypted to it any more.</source>
+        <translation>Urufunguzo %id rwambuwe uburenganzira: nta kintu kigishyirwa mu ibanga kuri rwo.</translation>
+    </message>
+    <message>
+        <source>The key %key was made automatically. Every encrypted value depends on the secret store key (EXP_SECRET_KEY or var/secrets/exp_secret.key): keep a copy of it with every database backup, in a safe place of its own.</source>
+        <translation>Urufunguzo %key rwakozwe mu buryo bwikora. Buri gaciro kari mu ibanga gashingiye ku rufunguzo rw'ububiko bw'ibanga (EXP_SECRET_KEY cyangwa var/secrets/exp_secret.key): bika kopi yarwo hamwe na buri kopi y'ububiko bw'amakuru, ahantu hatekanye harwo bwite.</translation>
+    </message>
+    <message>
+        <source>The key could not be kept.</source>
+        <translation>Urufunguzo ntirwashoboye kubikwa.</translation>
+    </message>
+    <message>
+        <source>The key could not be made: %reason</source>
+        <translation>Urufunguzo ntirwashoboye gukorwa: %reason</translation>
+    </message>
+    <message>
+        <source>The key is backed up</source>
+        <translation>Urufunguzo rufite kopi</translation>
+    </message>
+    <message>
+        <source>The personal data of the orders of a shop siteaccess stored encrypted under its own key. Off by default; one switch per siteaccess.</source>
+        <translation>Amakuru bwite y'amatumiza y'uburyo bwo kugera ku iduka abikwa mu ibanga hakoreshejwe urufunguzo rwabwo bwite. Birafunze mbere na mbere; buto imwe kuri buri buryo bwo kugera ku rubuga.</translation>
+    </message>
+    <message>
+        <source>The settings could not be written: %reason</source>
+        <translation>Igenamiterere ntiryashoboye kwandikwa: %reason</translation>
+    </message>
+    <message>
+        <source>The shop encryption of %siteaccess was saved.</source>
+        <translation>Ibanga ry'iduka rya %siteaccess ryabitswe.</translation>
+    </message>
+    <message>
+        <source>The siteaccess’s own key (made on first use)</source>
+        <translation>Urufunguzo bwite rw'uburyo bwo kugera ku rubuga (rukorwa ku ikoreshwa rya mbere)</translation>
+    </message>
+    <message>
+        <source>The table exp_encryption_audit is missing: ./console exp:upgrade --apply.</source>
+        <translation>Imbonerahamwe exp_encryption_audit ntiriho: ./console exp:upgrade --apply.</translation>
+    </message>
+    <message>
+        <source>The tables were created.</source>
+        <translation>Imbonerahamwe zaremwe.</translation>
+    </message>
+    <message>
+        <source>Tick the box beside the key to retire it.</source>
+        <translation>Emeza akazu kari iruhande rw'urufunguzo kugira ngo uruhagarike.</translation>
+    </message>
+    <message>
+        <source>Time</source>
+        <translation>Isaha</translation>
+    </message>
+    <message>
+        <source>Turned on with the Encrypt checkbox of the class edit. ./console exp:encryption:reencrypt --class-attribute=&lt;id&gt; --apply encrypts the values stored before.</source>
+        <translation>Bifungurwa n'akazu Gushyira mu ibanga mu guhindura ubwoko. ./console exp:encryption:reencrypt --class-attribute=&lt;id&gt; --apply ishyira mu ibanga agaciro kabitswe mbere.</translation>
+    </message>
+    <message>
+        <source>User</source>
+        <translation>Umukoresha</translation>
+    </message>
+    <message>
+        <source>Uses</source>
+        <translation>Ikoreshwa</translation>
+    </message>
+    <message>
+        <source>Values</source>
+        <translation>Agaciro</translation>
+    </message>
+    <message>
+        <source>When</source>
+        <translation>Ryari</translation>
+    </message>
+    <message>
+        <source>Yes, retire %id</source>
+        <translation>Yego, hagarika %id</translation>
+    </message>
+    <message>
+        <source>You have no key yet.</source>
+        <translation>Nta rufunguzo urafite.</translation>
+    </message>
+    <message>
+        <source>Your password (verify it’s you)</source>
+        <translation>Ijambobanga ryawe (emeza ko ari wowe)</translation>
+    </message>
+    <message>
+        <source>Your public keys: mail and values for you are encrypted to them, and only you can read them with your private key.</source>
+        <translation>Imfunguzo zawe rusange: imeyili n'agaciro bikugenewe bishyirwa mu ibanga kuri zo, kandi ni wowe wenyine ushobora kubisoma ukoresheje urufunguzo rwawe bwite.</translation>
+    </message>
+    <message>
+        <source>active</source>
+        <translation>birakora</translation>
+    </message>
+    <message>
+        <source>and the table exp_encryption_audit</source>
+        <translation>n'imbonerahamwe exp_encryption_audit</translation>
+    </message>
+    <message>
+        <source>as rendered</source>
+        <translation>uko byerekanwa</translation>
+    </message>
+    <message>
+        <source>available</source>
+        <translation>birahari</translation>
+    </message>
+    <message>
+        <source>cached like any page</source>
+        <translation>bibikwa mu bubiko bw'agateganyo nk'urundi rupapuro</translation>
+    </message>
+    <message>
+        <source>encrypted or notice</source>
+        <translation>biri mu ibanga cyangwa itangazo</translation>
+    </message>
+    <message>
+        <source>exact match only</source>
+        <translation>bihuye neza gusa</translation>
+    </message>
+    <message>
+        <source>fail</source>
+        <translation>byanze</translation>
+    </message>
+    <message>
+        <source>kept</source>
+        <translation>birabikwa</translation>
+    </message>
+    <message>
+        <source>kept by no cache</source>
+        <translation>nta bubiko bw'agateganyo bubibika</translation>
+    </message>
+    <message>
+        <source>kept by the browser only</source>
+        <translation>bibikwa na mushakisha gusa</translation>
+    </message>
+    <message>
+        <source>key file</source>
+        <translation>dosiye y'urufunguzo</translation>
+    </message>
+    <message>
+        <source>made on the first encryption</source>
+        <translation>rukorwa ku nshuro ya mbere yo gushyira mu ibanga</translation>
+    </message>
+    <message>
+        <source>missing</source>
+        <translation>ntibiri</translation>
+    </message>
+    <message>
+        <source>not available</source>
+        <translation>ntibihari</translation>
+    </message>
+    <message>
+        <source>not indexed</source>
+        <translation>ntibishyirwa mu bubiko bw'ishakisha</translation>
+    </message>
+    <message>
+        <source>off</source>
+        <translation>bifunze</translation>
+    </message>
+    <message>
+        <source>off: nothing new is encrypted</source>
+        <translation>bifunze: nta kintu gishya gishyirwa mu ibanga</translation>
+    </message>
+    <message>
+        <source>on</source>
+        <translation>bifunguye</translation>
+    </message>
+    <message>
+        <source>pass</source>
+        <translation>byatsinze</translation>
+    </message>
+    <message>
+        <source>plain text</source>
+        <translation>inyandiko isanzwe</translation>
+    </message>
+    <message>
+        <source>ready</source>
+        <translation>biteguye</translation>
+    </message>
+    <message>
+        <source>retired</source>
+        <translation>rwahagaritswe</translation>
+    </message>
+    <message>
+        <source>revoked</source>
+        <translation>rwambuwe uburenganzira</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/encryption</name>
+    <message>
+        <source>This value is encrypted. Sign in to read it: %url</source>
+        <translation>Aka gaciro kari mu ibanga. Injira kugira ngo ugasome: %url</translation>
+    </message>
+    <message>
+        <source>Your order %number was received. Its details are kept encrypted; read them after signing in: %url</source>
+        <translation>Itumiza ryawe %number ryakiriwe. Ibisobanuro byaryo bibitswe mu ibanga; ubisome umaze kwinjira: %url</translation>
     </message>
 </context>
 </TS>

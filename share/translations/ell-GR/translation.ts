@@ -674,6 +674,34 @@
         <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
         <translation>Όταν πατήσετε OK, αυτά τα πεδία αφαιρούνται από την κλάση. Οι πελάτες του API περιεχομένου και του GraphQL τα διατηρούν ως καταργημένα πεδία που επιστρέφουν null έως την επόμενη έκδοση και μετά εξαφανίζονται:</translation>
     </message>
+    <message>
+        <source>Encrypt</source>
+        <translation>Κρυπτογράφηση</translation>
+    </message>
+    <message>
+        <source>Exact match only</source>
+        <translation>Μόνο ακριβής αντιστοιχία</translation>
+    </message>
+    <message>
+        <source>Not indexed</source>
+        <translation>Χωρίς ευρετηρίαση</translation>
+    </message>
+    <message>
+        <source>Plain text (the index is not encrypted)</source>
+        <translation>Απλό κείμενο (το ευρετήριο δεν κρυπτογραφείται)</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Αναζήτηση</translation>
+    </message>
+    <message>
+        <source>Store the values of this attribute encrypted. Only users with the policy encryption/decrypt see them; search, sorting and object names do not use them.</source>
+        <translation>Αποθήκευση των τιμών αυτού του χαρακτηριστικού κρυπτογραφημένων. Μόνο οι χρήστες με την πολιτική encryption/decrypt τις βλέπουν· η αναζήτηση, η ταξινόμηση και τα ονόματα αντικειμένων δεν τις χρησιμοποιούν.</translation>
+    </message>
+    <message>
+        <source>What the search index gets of an encrypted value.</source>
+        <translation>Τι λαμβάνει το ευρετήριο αναζήτησης από μια κρυπτογραφημένη τιμή.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>
@@ -15475,6 +15503,14 @@ Note: The packages will not be uninstalled.</source>
     <message>
         <source>What the installation reports to install.exponential.earth, the last report, and the switch.</source>
         <translation>Τι αναφέρει η εγκατάσταση στο install.exponential.earth, η τελευταία αναφορά και ο διακόπτης.</translation>
+    </message>
+    <message>
+        <source>Encrypted attributes and form submissions, the keys, the drivers, the self-test and the audit.</source>
+        <translation>Κρυπτογραφημένα χαρακτηριστικά και υποβολές φορμών, τα κλειδιά, τα προγράμματα οδήγησης, ο αυτοέλεγχος και ο έλεγχος.</translation>
+    </message>
+    <message>
+        <source>Encryption</source>
+        <translation>Κρυπτογράφηση</translation>
     </message>
 </context>
 <context>
@@ -87979,6 +88015,580 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>The setting could not be written to %file.</source>
         <translation>Δεν ήταν δυνατή η εγγραφή της ρύθμισης στο %file.</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/encryption</name>
+    <message>
+        <source>%count checks failed</source>
+        <translation>%count έλεγχοι απέτυχαν</translation>
+    </message>
+    <message>
+        <source>%count orders wait: ./console exp:encryption:shop:reencrypt --shop=%siteaccess --apply</source>
+        <translation>%count παραγγελίες σε αναμονή: ./console exp:encryption:shop:reencrypt --shop=%siteaccess --apply</translation>
+    </message>
+    <message>
+        <source>%count orders were rewritten.</source>
+        <translation>%count παραγγελίες ξαναγράφτηκαν.</translation>
+    </message>
+    <message>
+        <source>%count records</source>
+        <translation>%count εγγραφές</translation>
+    </message>
+    <message>
+        <source>%days days</source>
+        <translation>%days ημέρες</translation>
+    </message>
+    <message>
+        <source>A notice with a link</source>
+        <translation>Μια ειδοποίηση με σύνδεσμο</translation>
+    </message>
+    <message>
+        <source>Account data: name, e-mail, addresses, phone, company, VAT id</source>
+        <translation>Στοιχεία λογαριασμού: όνομα, e-mail, διευθύνσεις, τηλέφωνο, εταιρεία, ΑΦΜ</translation>
+    </message>
+    <message>
+        <source>Add a public key</source>
+        <translation>Προσθήκη δημόσιου κλειδιού</translation>
+    </message>
+    <message>
+        <source>Add the key</source>
+        <translation>Προσθήκη του κλειδιού</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Όλα</translation>
+    </message>
+    <message>
+        <source>An OpenPGP public key block, an SSH public key line (ssh-ed25519 or ssh-rsa) or an X.509 certificate (PEM). Never a private key.</source>
+        <translation>Ένα μπλοκ δημόσιου κλειδιού OpenPGP, μια γραμμή δημόσιου κλειδιού SSH (ssh-ed25519 ή ssh-rsa) ή ένα πιστοποιητικό X.509 (PEM). Ποτέ ιδιωτικό κλειδί.</translation>
+    </message>
+    <message>
+        <source>As rendered</source>
+        <translation>Όπως αποδίδεται</translation>
+    </message>
+    <message>
+        <source>Attribute</source>
+        <translation>Χαρακτηριστικό</translation>
+    </message>
+    <message>
+        <source>Audit</source>
+        <translation>Έλεγχος</translation>
+    </message>
+    <message>
+        <source>Back up the secret store key</source>
+        <translation>Δημιουργία αντιγράφου ασφαλείας του κλειδιού του χώρου μυστικών</translation>
+    </message>
+    <message>
+        <source>Check</source>
+        <translation>Επαλήθευση</translation>
+    </message>
+    <message>
+        <source>Choose a driver and a kind of key.</source>
+        <translation>Επιλέξτε πρόγραμμα οδήγησης και είδος κλειδιού.</translation>
+    </message>
+    <message>
+        <source>Choose the kind of key and paste its public part.</source>
+        <translation>Επιλέξτε το είδος κλειδιού και επικολλήστε το δημόσιο μέρος του.</translation>
+    </message>
+    <message>
+        <source>Class</source>
+        <translation>Κλάση</translation>
+    </message>
+    <message>
+        <source>Class attributes, form submissions and values of extensions stored encrypted, readable only with the policy encryption/decrypt. The keys live in the secret store.</source>
+        <translation>Χαρακτηριστικά κλάσεων, υποβολές φορμών και τιμές επεκτάσεων αποθηκευμένα κρυπτογραφημένα, αναγνώσιμα μόνο με την πολιτική encryption/decrypt. Τα κλειδιά βρίσκονται στον χώρο μυστικών.</translation>
+    </message>
+    <message>
+        <source>Context</source>
+        <translation>Πλαίσιο</translation>
+    </message>
+    <message>
+        <source>Create the tables</source>
+        <translation>Δημιουργία των πινάκων</translation>
+    </message>
+    <message>
+        <source>Default driver</source>
+        <translation>Προεπιλεγμένο πρόγραμμα οδήγησης</translation>
+    </message>
+    <message>
+        <source>Detail</source>
+        <translation>Λεπτομέρεια</translation>
+    </message>
+    <message>
+        <source>Does</source>
+        <translation>Λειτουργία</translation>
+    </message>
+    <message>
+        <source>Driver</source>
+        <translation>Πρόγραμμα οδήγησης</translation>
+    </message>
+    <message>
+        <source>Drivers</source>
+        <translation>Προγράμματα οδήγησης</translation>
+    </message>
+    <message>
+        <source>E-mail search</source>
+        <translation>Αναζήτηση e-mail</translation>
+    </message>
+    <message>
+        <source>Encrypt the orders of this siteaccess</source>
+        <translation>Κρυπτογράφηση των παραγγελιών αυτής της πρόσβασης ιστότοπου</translation>
+    </message>
+    <message>
+        <source>Encrypted class attributes</source>
+        <translation>Κρυπτογραφημένα χαρακτηριστικά κλάσεων</translation>
+    </message>
+    <message>
+        <source>Encryption</source>
+        <translation>Κρυπτογράφηση</translation>
+    </message>
+    <message>
+        <source>Encryption audit</source>
+        <translation>Έλεγχος κρυπτογράφησης</translation>
+    </message>
+    <message>
+        <source>Enter your password to change the shop encryption.</source>
+        <translation>Εισαγάγετε τον κωδικό πρόσβασής σας για να αλλάξετε την κρυπτογράφηση του καταστήματος.</translation>
+    </message>
+    <message>
+        <source>Every check passed</source>
+        <translation>Όλες οι επαληθεύσεις πέτυχαν</translation>
+    </message>
+    <message>
+        <source>Exact match only (customer list and lookups keep working)</source>
+        <translation>Μόνο ακριβής αντιστοιχία (η λίστα πελατών και οι αναζητήσεις συνεχίζουν να λειτουργούν)</translation>
+    </message>
+    <message>
+        <source>Extra data of the account handler</source>
+        <translation>Πρόσθετα δεδομένα του χειριστή λογαριασμών</translation>
+    </message>
+    <message>
+        <source>Fields</source>
+        <translation>Πεδία</translation>
+    </message>
+    <message>
+        <source>Fingerprint</source>
+        <translation>Αποτύπωμα</translation>
+    </message>
+    <message>
+        <source>Id</source>
+        <translation>Αναγνωριστικό</translation>
+    </message>
+    <message>
+        <source>If I switch it off: yes, decrypt the stored orders of this siteaccess</source>
+        <translation>Αν την απενεργοποιήσω: ναι, αποκρυπτογράφηση των αποθηκευμένων παραγγελιών αυτής της πρόσβασης ιστότοπου</translation>
+    </message>
+    <message>
+        <source>Key</source>
+        <translation>Κλειδί</translation>
+    </message>
+    <message>
+        <source>Key pair</source>
+        <translation>Ζεύγος κλειδιών</translation>
+    </message>
+    <message>
+        <source>Keys</source>
+        <translation>Κλειδιά</translation>
+    </message>
+    <message>
+        <source>Keys made, settings changed, values re-encrypted, and a summary of the decryptions of each request. Never a value, a key or an envelope. The same lines are in %file.</source>
+        <translation>Κλειδιά που δημιουργήθηκαν, ρυθμίσεις που άλλαξαν, τιμές που κρυπτογραφήθηκαν ξανά και μια σύνοψη των αποκρυπτογραφήσεων κάθε αιτήματος. Ποτέ μια τιμή, ένα κλειδί ή ένας φάκελος. Οι ίδιες γραμμές βρίσκονται στο %file.</translation>
+    </message>
+    <message>
+        <source>Kind</source>
+        <translation>Είδος</translation>
+    </message>
+    <message>
+        <source>Label</source>
+        <translation>Ετικέτα</translation>
+    </message>
+    <message>
+        <source>Made</source>
+        <translation>Δημιουργήθηκε</translation>
+    </message>
+    <message>
+        <source>Make a key</source>
+        <translation>Δημιουργία κλειδιού</translation>
+    </message>
+    <message>
+        <source>Make the key</source>
+        <translation>Δημιουργία του κλειδιού</translation>
+    </message>
+    <message>
+        <source>My encryption keys</source>
+        <translation>Τα κλειδιά κρυπτογράφησής μου</translation>
+    </message>
+    <message>
+        <source>No class attribute is encrypted yet.</source>
+        <translation>Κανένα χαρακτηριστικό κλάσης δεν είναι ακόμη κρυπτογραφημένο.</translation>
+    </message>
+    <message>
+        <source>No key yet. The site key is made on the first encryption.</source>
+        <translation>Δεν υπάρχει ακόμη κλειδί. Το κλειδί του ιστότοπου δημιουργείται με την πρώτη κρυπτογράφηση.</translation>
+    </message>
+    <message>
+        <source>No record yet.</source>
+        <translation>Δεν υπάρχει ακόμη εγγραφή.</translation>
+    </message>
+    <message>
+        <source>Not a public key of that kind.</source>
+        <translation>Δεν είναι δημόσιο κλειδί αυτού του είδους.</translation>
+    </message>
+    <message>
+        <source>Not kept</source>
+        <translation>Δεν διατηρείται</translation>
+    </message>
+    <message>
+        <source>Noted: the secret store key is backed up.</source>
+        <translation>Σημειώθηκε: υπάρχει αντίγραφο ασφαλείας του κλειδιού του χώρου μυστικών.</translation>
+    </message>
+    <message>
+        <source>Operation</source>
+        <translation>Ενέργεια</translation>
+    </message>
+    <message>
+        <source>Option texts of basket and order items (e.g. an engraving)</source>
+        <translation>Κείμενα επιλογών των ειδών καλαθιού και παραγγελίας (π.χ. χάραξη)</translation>
+    </message>
+    <message>
+        <source>Order mails</source>
+        <translation>E-mail παραγγελιών</translation>
+    </message>
+    <message>
+        <source>Order mails to receivers without a key</source>
+        <translation>E-mail παραγγελιών προς παραλήπτες χωρίς κλειδί</translation>
+    </message>
+    <message>
+        <source>Owner</source>
+        <translation>Κάτοχος</translation>
+    </message>
+    <message>
+        <source>PHP</source>
+        <translation>PHP</translation>
+    </message>
+    <message>
+        <source>Pages with decrypted values</source>
+        <translation>Σελίδες με αποκρυπτογραφημένες τιμές</translation>
+    </message>
+    <message>
+        <source>Public key</source>
+        <translation>Δημόσιο κλειδί</translation>
+    </message>
+    <message>
+        <source>Remove personal data after (days, 0: keep)</source>
+        <translation>Διαγραφή προσωπικών δεδομένων μετά από (ημέρες, 0: διατήρηση)</translation>
+    </message>
+    <message>
+        <source>Result</source>
+        <translation>Αποτέλεσμα</translation>
+    </message>
+    <message>
+        <source>Retention</source>
+        <translation>Διατήρηση</translation>
+    </message>
+    <message>
+        <source>Retire</source>
+        <translation>Απόσυρση</translation>
+    </message>
+    <message>
+        <source>Revoke</source>
+        <translation>Ανάκληση</translation>
+    </message>
+    <message>
+        <source>Run the self-test</source>
+        <translation>Εκτέλεση του αυτοελέγχου</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Αποθήκευση</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Αναζήτηση</translation>
+    </message>
+    <message>
+        <source>Secret</source>
+        <translation>Μυστικό</translation>
+    </message>
+    <message>
+        <source>Secret parts are in the secret store and never shown. A retired key still decrypts what it encrypted.</source>
+        <translation>Τα μυστικά μέρη βρίσκονται στον χώρο μυστικών και δεν εμφανίζονται ποτέ. Ένα κλειδί που έχει αποσυρθεί εξακολουθεί να αποκρυπτογραφεί ό,τι κρυπτογράφησε.</translation>
+    </message>
+    <message>
+        <source>Secret store</source>
+        <translation>Χώρος μυστικών</translation>
+    </message>
+    <message>
+        <source>Secret: encrypts and decrypts (the site key). Key pair: anyone with the public part encrypts, only this site decrypts. Signing: signatures.</source>
+        <translation>Μυστικό: κρυπτογραφεί και αποκρυπτογραφεί (το κλειδί του ιστότοπου). Ζεύγος κλειδιών: όποιος έχει το δημόσιο μέρος κρυπτογραφεί, μόνο αυτός ο ιστότοπος αποκρυπτογραφεί. Υπογραφή: υπογραφές.</translation>
+    </message>
+    <message>
+        <source>Self-test</source>
+        <translation>Αυτοέλεγχος</translation>
+    </message>
+    <message>
+        <source>Setup</source>
+        <translation>Ρυθμίσεις συστήματος</translation>
+    </message>
+    <message>
+        <source>Shop encryption</source>
+        <translation>Κρυπτογράφηση καταστήματος</translation>
+    </message>
+    <message>
+        <source>Shop encryption of %siteaccess</source>
+        <translation>Κρυπτογράφηση καταστήματος του %siteaccess</translation>
+    </message>
+    <message>
+        <source>Signing</source>
+        <translation>Υπογραφή</translation>
+    </message>
+    <message>
+        <source>Site key</source>
+        <translation>Κλειδί ιστότοπου</translation>
+    </message>
+    <message>
+        <source>Siteaccess</source>
+        <translation>Πρόσβαση ιστότοπου</translation>
+    </message>
+    <message>
+        <source>Siteaccesses</source>
+        <translation>Προσβάσεις ιστότοπου</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Κατάσταση</translation>
+    </message>
+    <message>
+        <source>Switching off decrypts the stored orders of %siteaccess. Tick the confirmation to do it.</source>
+        <translation>Η απενεργοποίηση αποκρυπτογραφεί τις αποθηκευμένες παραγγελίες του %siteaccess. Επιλέξτε την επιβεβαίωση για να γίνει.</translation>
+    </message>
+    <message>
+        <source>Switching on encrypts the existing orders too, in the background when the job queue runs. Payment gateways and order mails get the order before it is stored.</source>
+        <translation>Η ενεργοποίηση κρυπτογραφεί και τις υπάρχουσες παραγγελίες, στο παρασκήνιο όταν εκτελείται η ουρά εργασιών. Οι πύλες πληρωμών και τα e-mail παραγγελιών λαμβάνουν την παραγγελία πριν αποθηκευτεί.</translation>
+    </message>
+    <message>
+        <source>Tables are missing</source>
+        <translation>Λείπουν πίνακες</translation>
+    </message>
+    <message>
+        <source>That is a private key. Paste only the public key; keep the private key to yourself.</source>
+        <translation>Αυτό είναι ιδιωτικό κλειδί. Επικολλήστε μόνο το δημόσιο κλειδί· κρατήστε το ιδιωτικό κλειδί για τον εαυτό σας.</translation>
+    </message>
+    <message>
+        <source>The encryption system needs its tables and the secret store. ./console exp:upgrade --apply creates them, or:</source>
+        <translation>Το σύστημα κρυπτογράφησης χρειάζεται τους πίνακές του και τον χώρο μυστικών. Η εντολή ./console exp:upgrade --apply τα δημιουργεί, ή:</translation>
+    </message>
+    <message>
+        <source>The existing orders are rewritten in the background (Setup &gt; Job queue).</source>
+        <translation>Οι υπάρχουσες παραγγελίες ξαναγράφονται στο παρασκήνιο (Ρυθμίσεις συστήματος &gt; Ουρά εργασιών).</translation>
+    </message>
+    <message>
+        <source>The key %id is retired: it still decrypts what it encrypted, nothing new is encrypted with it.</source>
+        <translation>Το κλειδί %id αποσύρθηκε: εξακολουθεί να αποκρυπτογραφεί ό,τι κρυπτογράφησε, τίποτα νέο δεν κρυπτογραφείται με αυτό.</translation>
+    </message>
+    <message>
+        <source>The key %id was added.</source>
+        <translation>Το κλειδί %id προστέθηκε.</translation>
+    </message>
+    <message>
+        <source>The key %id was made. Its secret part is in the secret store: back up the secret store key with the database.</source>
+        <translation>Το κλειδί %id δημιουργήθηκε. Το μυστικό μέρος του βρίσκεται στον χώρο μυστικών: δημιουργήστε αντίγραφο ασφαλείας του κλειδιού του χώρου μυστικών μαζί με τη βάση δεδομένων.</translation>
+    </message>
+    <message>
+        <source>The key %id was revoked: nothing is encrypted to it any more.</source>
+        <translation>Το κλειδί %id ανακλήθηκε: τίποτα δεν κρυπτογραφείται πλέον για αυτό.</translation>
+    </message>
+    <message>
+        <source>The key %key was made automatically. Every encrypted value depends on the secret store key (EXP_SECRET_KEY or var/secrets/exp_secret.key): keep a copy of it with every database backup, in a safe place of its own.</source>
+        <translation>Το κλειδί %key δημιουργήθηκε αυτόματα. Κάθε κρυπτογραφημένη τιμή εξαρτάται από το κλειδί του χώρου μυστικών (EXP_SECRET_KEY ή var/secrets/exp_secret.key): κρατήστε ένα αντίγραφό του με κάθε αντίγραφο ασφαλείας της βάσης δεδομένων, σε ξεχωριστό ασφαλές μέρος.</translation>
+    </message>
+    <message>
+        <source>The key could not be kept.</source>
+        <translation>Δεν ήταν δυνατή η διατήρηση του κλειδιού.</translation>
+    </message>
+    <message>
+        <source>The key could not be made: %reason</source>
+        <translation>Δεν ήταν δυνατή η δημιουργία του κλειδιού: %reason</translation>
+    </message>
+    <message>
+        <source>The key is backed up</source>
+        <translation>Υπάρχει αντίγραφο ασφαλείας του κλειδιού</translation>
+    </message>
+    <message>
+        <source>The personal data of the orders of a shop siteaccess stored encrypted under its own key. Off by default; one switch per siteaccess.</source>
+        <translation>Τα προσωπικά δεδομένα των παραγγελιών μιας πρόσβασης ιστότοπου καταστήματος αποθηκεύονται κρυπτογραφημένα με δικό της κλειδί. Απενεργοποιημένο από προεπιλογή· ένας διακόπτης ανά πρόσβαση ιστότοπου.</translation>
+    </message>
+    <message>
+        <source>The settings could not be written: %reason</source>
+        <translation>Δεν ήταν δυνατή η εγγραφή των ρυθμίσεων: %reason</translation>
+    </message>
+    <message>
+        <source>The shop encryption of %siteaccess was saved.</source>
+        <translation>Η κρυπτογράφηση καταστήματος του %siteaccess αποθηκεύτηκε.</translation>
+    </message>
+    <message>
+        <source>The siteaccess’s own key (made on first use)</source>
+        <translation>Το δικό κλειδί της πρόσβασης ιστότοπου (δημιουργείται στην πρώτη χρήση)</translation>
+    </message>
+    <message>
+        <source>The table exp_encryption_audit is missing: ./console exp:upgrade --apply.</source>
+        <translation>Λείπει ο πίνακας exp_encryption_audit: ./console exp:upgrade --apply.</translation>
+    </message>
+    <message>
+        <source>The tables were created.</source>
+        <translation>Οι πίνακες δημιουργήθηκαν.</translation>
+    </message>
+    <message>
+        <source>Tick the box beside the key to retire it.</source>
+        <translation>Επιλέξτε το πλαίσιο δίπλα στο κλειδί για να το αποσύρετε.</translation>
+    </message>
+    <message>
+        <source>Time</source>
+        <translation>Ώρα</translation>
+    </message>
+    <message>
+        <source>Turned on with the Encrypt checkbox of the class edit. ./console exp:encryption:reencrypt --class-attribute=&lt;id&gt; --apply encrypts the values stored before.</source>
+        <translation>Ενεργοποιείται με το πλαίσιο «Κρυπτογράφηση» στην επεξεργασία της κλάσης. Η εντολή ./console exp:encryption:reencrypt --class-attribute=&lt;id&gt; --apply κρυπτογραφεί τις τιμές που αποθηκεύτηκαν προηγουμένως.</translation>
+    </message>
+    <message>
+        <source>User</source>
+        <translation>Χρήστης</translation>
+    </message>
+    <message>
+        <source>Uses</source>
+        <translation>Χρήσεις</translation>
+    </message>
+    <message>
+        <source>Values</source>
+        <translation>Τιμές</translation>
+    </message>
+    <message>
+        <source>When</source>
+        <translation>Πότε</translation>
+    </message>
+    <message>
+        <source>Yes, retire %id</source>
+        <translation>Ναι, απόσυρση του %id</translation>
+    </message>
+    <message>
+        <source>You have no key yet.</source>
+        <translation>Δεν έχετε ακόμη κλειδί.</translation>
+    </message>
+    <message>
+        <source>Your password (verify it’s you)</source>
+        <translation>Ο κωδικός πρόσβασής σας (επιβεβαίωση ότι είστε εσείς)</translation>
+    </message>
+    <message>
+        <source>Your public keys: mail and values for you are encrypted to them, and only you can read them with your private key.</source>
+        <translation>Τα δημόσια κλειδιά σας: τα μηνύματα και οι τιμές για εσάς κρυπτογραφούνται με αυτά και μόνο εσείς μπορείτε να τα διαβάσετε με το ιδιωτικό σας κλειδί.</translation>
+    </message>
+    <message>
+        <source>active</source>
+        <translation>ενεργό</translation>
+    </message>
+    <message>
+        <source>and the table exp_encryption_audit</source>
+        <translation>και ο πίνακας exp_encryption_audit</translation>
+    </message>
+    <message>
+        <source>as rendered</source>
+        <translation>όπως αποδίδεται</translation>
+    </message>
+    <message>
+        <source>available</source>
+        <translation>διαθέσιμο</translation>
+    </message>
+    <message>
+        <source>cached like any page</source>
+        <translation>αποθηκεύεται στην προσωρινή μνήμη όπως κάθε σελίδα</translation>
+    </message>
+    <message>
+        <source>encrypted or notice</source>
+        <translation>κρυπτογραφημένο ή ειδοποίηση</translation>
+    </message>
+    <message>
+        <source>exact match only</source>
+        <translation>μόνο ακριβής αντιστοιχία</translation>
+    </message>
+    <message>
+        <source>fail</source>
+        <translation>αποτυχία</translation>
+    </message>
+    <message>
+        <source>kept</source>
+        <translation>διατηρείται</translation>
+    </message>
+    <message>
+        <source>kept by no cache</source>
+        <translation>δεν διατηρείται σε καμία προσωρινή μνήμη</translation>
+    </message>
+    <message>
+        <source>kept by the browser only</source>
+        <translation>διατηρείται μόνο από το πρόγραμμα περιήγησης</translation>
+    </message>
+    <message>
+        <source>key file</source>
+        <translation>αρχείο κλειδιού</translation>
+    </message>
+    <message>
+        <source>made on the first encryption</source>
+        <translation>δημιουργείται με την πρώτη κρυπτογράφηση</translation>
+    </message>
+    <message>
+        <source>missing</source>
+        <translation>λείπει</translation>
+    </message>
+    <message>
+        <source>not available</source>
+        <translation>μη διαθέσιμο</translation>
+    </message>
+    <message>
+        <source>not indexed</source>
+        <translation>χωρίς ευρετηρίαση</translation>
+    </message>
+    <message>
+        <source>off</source>
+        <translation>απενεργοποιημένο</translation>
+    </message>
+    <message>
+        <source>off: nothing new is encrypted</source>
+        <translation>απενεργοποιημένο: τίποτα νέο δεν κρυπτογραφείται</translation>
+    </message>
+    <message>
+        <source>on</source>
+        <translation>ενεργοποιημένο</translation>
+    </message>
+    <message>
+        <source>pass</source>
+        <translation>επιτυχία</translation>
+    </message>
+    <message>
+        <source>plain text</source>
+        <translation>απλό κείμενο</translation>
+    </message>
+    <message>
+        <source>ready</source>
+        <translation>έτοιμο</translation>
+    </message>
+    <message>
+        <source>retired</source>
+        <translation>αποσύρθηκε</translation>
+    </message>
+    <message>
+        <source>revoked</source>
+        <translation>ανακλήθηκε</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/encryption</name>
+    <message>
+        <source>This value is encrypted. Sign in to read it: %url</source>
+        <translation>Αυτή η τιμή είναι κρυπτογραφημένη. Συνδεθείτε για να τη διαβάσετε: %url</translation>
+    </message>
+    <message>
+        <source>Your order %number was received. Its details are kept encrypted; read them after signing in: %url</source>
+        <translation>Η παραγγελία σας %number παραλήφθηκε. Τα στοιχεία της διατηρούνται κρυπτογραφημένα· διαβάστε τα αφού συνδεθείτε: %url</translation>
     </message>
 </context>
 </TS>

@@ -676,6 +676,34 @@
         <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
         <translation>Ne èzi OK dzi la, nuŋɔŋlɔteƒe siawo adzo le hatsotso la me. Emenu ƒe API kple GraphQL zãlawo alé wo ɖe asi abe nuŋɔŋlɔteƒe xoxo siwo xlẽa null va se ɖe ɖeɖe si kplɔe ɖo dzi, emegbe woabu:</translation>
     </message>
+    <message>
+        <source>Encrypt</source>
+        <translation>Ɖo ɣaɣla</translation>
+    </message>
+    <message>
+        <source>Exact match only</source>
+        <translation>Esi sɔ pɛpɛpɛ ko</translation>
+    </message>
+    <message>
+        <source>Not indexed</source>
+        <translation>Womeŋlɔe ɖe indeks me o</translation>
+    </message>
+    <message>
+        <source>Plain text (the index is not encrypted)</source>
+        <translation>Nuŋlɔɖi gbɔlo (womeɖo ɣaɣla indeks la o)</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Didi</translation>
+    </message>
+    <message>
+        <source>Store the values of this attribute encrypted. Only users with the policy encryption/decrypt see them; search, sorting and object names do not use them.</source>
+        <translation>Dzra atribiut sia ƒe asixɔxɔwo ɖo kple ɣaɣla. Zãla siwo si sedede encryption/decrypt le ko kpɔa wo; didi, ɖoɖo ɖe ɖoɖo nu kple nuwo ƒe ŋkɔwo mezãa wo o.</translation>
+    </message>
+    <message>
+        <source>What the search index gets of an encrypted value.</source>
+        <translation>Nu si didi ƒe indeks xɔna tso asixɔxɔ si woɖo ɣaɣla me.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>
@@ -15536,6 +15564,14 @@ Nyabiala: Womaɖe agbawo ɖa le ɖoɖoɖi me o.</translation>
     <message>
         <source>What the installation reports to install.exponential.earth, the last report, and the switch.</source>
         <translation>Nu siwo ɖoɖoa ɖoa ɖe install.exponential.earth, nyatakaka mamlɛtɔ, kple tɔtrɔnu la.</translation>
+    </message>
+    <message>
+        <source>Encrypted attributes and form submissions, the keys, the drivers, the self-test and the audit.</source>
+        <translation>Atribiut kple fɔm siwo wodɔ ɖa siwo woɖo ɣaɣla, safuiwo, draivawo, ɖokuidodo kple dzodzro.</translation>
+    </message>
+    <message>
+        <source>Encryption</source>
+        <translation>Ɣaɣlaɖoɖo</translation>
     </message>
 </context>
 <context>
@@ -87949,6 +87985,580 @@ Ele be nàtrɔ kadodoƒe la ƒe hatsotso to trɔtrɔ dɔwɔnu zãzã me.</transl
     <message>
         <source>The setting could not be written to %file.</source>
         <translation>Womete ŋu ŋlɔ ɖoɖoa ɖe %file me o.</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/encryption</name>
+    <message>
+        <source>%count checks failed</source>
+        <translation>Dzodzro %count medze edzi o</translation>
+    </message>
+    <message>
+        <source>%count orders wait: ./console exp:encryption:shop:reencrypt --shop=%siteaccess --apply</source>
+        <translation>Nudidi %count le lalam: ./console exp:encryption:shop:reencrypt --shop=%siteaccess --apply</translation>
+    </message>
+    <message>
+        <source>%count orders were rewritten.</source>
+        <translation>Woŋlɔ nudidi %count ake.</translation>
+    </message>
+    <message>
+        <source>%count records</source>
+        <translation>Ŋkɔŋlɔ %count</translation>
+    </message>
+    <message>
+        <source>%days days</source>
+        <translation>Ŋkeke %days</translation>
+    </message>
+    <message>
+        <source>A notice with a link</source>
+        <translation>Gbeƒãɖeɖe kple kadodo</translation>
+    </message>
+    <message>
+        <source>Account data: name, e-mail, addresses, phone, company, VAT id</source>
+        <translation>Akɔnta ƒe nyatakakawo: ŋkɔ, e-meil, adresiwo, telefon, dɔwɔƒe, VAT nɔmba</translation>
+    </message>
+    <message>
+        <source>Add a public key</source>
+        <translation>Tsɔ dutoƒo safui kpe ɖe eŋu</translation>
+    </message>
+    <message>
+        <source>Add the key</source>
+        <translation>Tsɔ safui la kpe ɖe eŋu</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Wo katã</translation>
+    </message>
+    <message>
+        <source>An OpenPGP public key block, an SSH public key line (ssh-ed25519 or ssh-rsa) or an X.509 certificate (PEM). Never a private key.</source>
+        <translation>OpenPGP dutoƒo safui ƒe akpa, SSH dutoƒo safui ƒe fli (ssh-ed25519 alo ssh-rsa) alo X.509 kpeɖodzigbalẽ (PEM). Menye ame ŋutɔ ƒe safui gbeɖe o.</translation>
+    </message>
+    <message>
+        <source>As rendered</source>
+        <translation>Abe ale si wòdze ene</translation>
+    </message>
+    <message>
+        <source>Attribute</source>
+        <translation>Atribiut</translation>
+    </message>
+    <message>
+        <source>Audit</source>
+        <translation>Dzodzro</translation>
+    </message>
+    <message>
+        <source>Back up the secret store key</source>
+        <translation>Wɔ nuɣaɣladzraɖoƒe ƒe safui ƒe kpɔɖeŋu</translation>
+    </message>
+    <message>
+        <source>Check</source>
+        <translation>Kpɔ</translation>
+    </message>
+    <message>
+        <source>Choose a driver and a kind of key.</source>
+        <translation>Tia draiva aɖe kple safui ƒomevi aɖe.</translation>
+    </message>
+    <message>
+        <source>Choose the kind of key and paste its public part.</source>
+        <translation>Tia safui ƒomevi la eye nàtsɔ eƒe dutoƒo akpa la de eme.</translation>
+    </message>
+    <message>
+        <source>Class</source>
+        <translation>Hatsotso</translation>
+    </message>
+    <message>
+        <source>Class attributes, form submissions and values of extensions stored encrypted, readable only with the policy encryption/decrypt. The keys live in the secret store.</source>
+        <translation>Hatsotso ƒe atribiutwo, fɔm siwo wodɔ ɖa kple keke ɖe enu ƒe asixɔxɔwo, wodzra wo ɖo kple ɣaɣla, eye sedede encryption/decrypt ko tea ŋu xlẽa wo. Safuiwo le nuɣaɣladzraɖoƒe.</translation>
+    </message>
+    <message>
+        <source>Context</source>
+        <translation>Nya ƒe nɔnɔme</translation>
+    </message>
+    <message>
+        <source>Create the tables</source>
+        <translation>Wɔ tebluwo</translation>
+    </message>
+    <message>
+        <source>Default driver</source>
+        <translation>Draiva gbãtɔ</translation>
+    </message>
+    <message>
+        <source>Detail</source>
+        <translation>Nyatakaka vovovo</translation>
+    </message>
+    <message>
+        <source>Does</source>
+        <translation>Ate ŋu</translation>
+    </message>
+    <message>
+        <source>Driver</source>
+        <translation>Draiva</translation>
+    </message>
+    <message>
+        <source>Drivers</source>
+        <translation>Draivawo</translation>
+    </message>
+    <message>
+        <source>E-mail search</source>
+        <translation>E-meil didi</translation>
+    </message>
+    <message>
+        <source>Encrypt the orders of this siteaccess</source>
+        <translation>Ɖo ɣaɣla nyatakakaɖoƒe ƒe mɔnu sia ƒe nudidiwo</translation>
+    </message>
+    <message>
+        <source>Encrypted class attributes</source>
+        <translation>Hatsotso ƒe atribiut siwo woɖo ɣaɣla</translation>
+    </message>
+    <message>
+        <source>Encryption</source>
+        <translation>Ɣaɣlaɖoɖo</translation>
+    </message>
+    <message>
+        <source>Encryption audit</source>
+        <translation>Ɣaɣlaɖoɖo ƒe dzodzro</translation>
+    </message>
+    <message>
+        <source>Enter your password to change the shop encryption.</source>
+        <translation>Ŋlɔ wò mɔxenya be nàtrɔ fiase ƒe ɣaɣlaɖoɖo.</translation>
+    </message>
+    <message>
+        <source>Every check passed</source>
+        <translation>Dzodzro ɖesiaɖe dze edzi</translation>
+    </message>
+    <message>
+        <source>Exact match only (customer list and lookups keep working)</source>
+        <translation>Esi sɔ pɛpɛpɛ ko (asisiwo ƒe xexlẽdzesi kple didiwo gale dɔ wɔm)</translation>
+    </message>
+    <message>
+        <source>Extra data of the account handler</source>
+        <translation>Akɔnta dzikpɔla ƒe nyatakaka bubuwo</translation>
+    </message>
+    <message>
+        <source>Fields</source>
+        <translation>Nuŋɔŋlɔteƒewo</translation>
+    </message>
+    <message>
+        <source>Fingerprint</source>
+        <translation>Asibidɛ</translation>
+    </message>
+    <message>
+        <source>Id</source>
+        <translation>ID</translation>
+    </message>
+    <message>
+        <source>If I switch it off: yes, decrypt the stored orders of this siteaccess</source>
+        <translation>Ne metsi enu: ɛ̃, ɖe ɣaɣla ɖa le nyatakakaɖoƒe ƒe mɔnu sia ƒe nudidi siwo wodzra ɖo ŋu</translation>
+    </message>
+    <message>
+        <source>Key</source>
+        <translation>Safui</translation>
+    </message>
+    <message>
+        <source>Key pair</source>
+        <translation>Safui eve</translation>
+    </message>
+    <message>
+        <source>Keys</source>
+        <translation>Safuiwo</translation>
+    </message>
+    <message>
+        <source>Keys made, settings changed, values re-encrypted, and a summary of the decryptions of each request. Never a value, a key or an envelope. The same lines are in %file.</source>
+        <translation>Safui siwo wowɔ, ɖoɖo siwo wotrɔ, asixɔxɔ siwo woɖo ɣaɣla ake, kple biabia ɖesiaɖe ƒe ɣaɣlaɖeɖeɖa ƒe kpuie. Asixɔxɔ, safui alo agbalẽbaɖa gbeɖe o. Fli mawo ke le %file me.</translation>
+    </message>
+    <message>
+        <source>Kind</source>
+        <translation>Ƒomevi</translation>
+    </message>
+    <message>
+        <source>Label</source>
+        <translation>Dzesi</translation>
+    </message>
+    <message>
+        <source>Made</source>
+        <translation>Wowɔe</translation>
+    </message>
+    <message>
+        <source>Make a key</source>
+        <translation>Wɔ safui aɖe</translation>
+    </message>
+    <message>
+        <source>Make the key</source>
+        <translation>Wɔ safui la</translation>
+    </message>
+    <message>
+        <source>My encryption keys</source>
+        <translation>Nye ɣaɣlaɖoɖo safuiwo</translation>
+    </message>
+    <message>
+        <source>No class attribute is encrypted yet.</source>
+        <translation>Womeɖo ɣaɣla hatsotso ƒe atribiut aɖeke haɖe o.</translation>
+    </message>
+    <message>
+        <source>No key yet. The site key is made on the first encryption.</source>
+        <translation>Safui aɖeke meli haɖe o. Wowɔa nyatakakaɖoƒe ƒe safui le ɣaɣlaɖoɖo gbãtɔ me.</translation>
+    </message>
+    <message>
+        <source>No record yet.</source>
+        <translation>Ŋkɔŋlɔ aɖeke meli haɖe o.</translation>
+    </message>
+    <message>
+        <source>Not a public key of that kind.</source>
+        <translation>Menye dutoƒo safui ƒomevi ma tɔ o.</translation>
+    </message>
+    <message>
+        <source>Not kept</source>
+        <translation>Womedzrae ɖo o</translation>
+    </message>
+    <message>
+        <source>Noted: the secret store key is backed up.</source>
+        <translation>Woŋlɔe ɖi: wowɔ nuɣaɣladzraɖoƒe ƒe safui ƒe kpɔɖeŋu.</translation>
+    </message>
+    <message>
+        <source>Operation</source>
+        <translation>Dɔwɔwɔ</translation>
+    </message>
+    <message>
+        <source>Option texts of basket and order items (e.g. an engraving)</source>
+        <translation>Kusi kple nudidi ƒe nuwo ƒe tiatia nuŋlɔɖiwo (le kpɔɖeŋu me, nuŋɔŋlɔ si woɖe ɖe nu ŋu)</translation>
+    </message>
+    <message>
+        <source>Order mails</source>
+        <translation>Nudidi ƒe e-meilwo</translation>
+    </message>
+    <message>
+        <source>Order mails to receivers without a key</source>
+        <translation>Nudidi ƒe e-meilwo na xɔla siwo si safui mele o</translation>
+    </message>
+    <message>
+        <source>Owner</source>
+        <translation>Nutɔ</translation>
+    </message>
+    <message>
+        <source>PHP</source>
+        <translation>PHP</translation>
+    </message>
+    <message>
+        <source>Pages with decrypted values</source>
+        <translation>Axa siwo me asixɔxɔ siwo ŋu woɖe ɣaɣla ɖa le</translation>
+    </message>
+    <message>
+        <source>Public key</source>
+        <translation>Dutoƒo safui</translation>
+    </message>
+    <message>
+        <source>Remove personal data after (days, 0: keep)</source>
+        <translation>Ɖe ame ŋutɔ ƒe nyatakakawo ɖa le (ŋkekewo, 0: dzrae ɖo) megbe</translation>
+    </message>
+    <message>
+        <source>Result</source>
+        <translation>Nyaʋiʋli</translation>
+    </message>
+    <message>
+        <source>Retention</source>
+        <translation>Dzraɖoɣi</translation>
+    </message>
+    <message>
+        <source>Retire</source>
+        <translation>Na wòɖe asi le dɔ ŋu</translation>
+    </message>
+    <message>
+        <source>Revoke</source>
+        <translation>Ɖe ɖa</translation>
+    </message>
+    <message>
+        <source>Run the self-test</source>
+        <translation>Wɔ ɖokuidodo</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Dzra ɖo</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Didi</translation>
+    </message>
+    <message>
+        <source>Secret</source>
+        <translation>Nu ɣaɣla</translation>
+    </message>
+    <message>
+        <source>Secret parts are in the secret store and never shown. A retired key still decrypts what it encrypted.</source>
+        <translation>Akpa ɣaɣlawo le nuɣaɣladzraɖoƒe eye womeɖenaa wo fiana gbeɖe o. Safui si ɖe asi le dɔ ŋu gaɖea ɣaɣla ɖa le nu siwo wòɖo ɣaɣla ŋu.</translation>
+    </message>
+    <message>
+        <source>Secret store</source>
+        <translation>Nuɣaɣladzraɖoƒe</translation>
+    </message>
+    <message>
+        <source>Secret: encrypts and decrypts (the site key). Key pair: anyone with the public part encrypts, only this site decrypts. Signing: signatures.</source>
+        <translation>Nu ɣaɣla: eɖoa ɣaɣla eye wòɖea ɣaɣla ɖa (nyatakakaɖoƒe ƒe safui). Safui eve: ame sia ame si si dutoƒo akpa la le ɖoa ɣaɣla, nyatakakaɖoƒe sia ɖeɖe koe ɖea ɣaɣla ɖa. Asideɖe: asidedewo.</translation>
+    </message>
+    <message>
+        <source>Self-test</source>
+        <translation>Ɖokuidodo</translation>
+    </message>
+    <message>
+        <source>Setup</source>
+        <translation>Ɖoɖowɔwɔ</translation>
+    </message>
+    <message>
+        <source>Shop encryption</source>
+        <translation>Fiase ƒe ɣaɣlaɖoɖo</translation>
+    </message>
+    <message>
+        <source>Shop encryption of %siteaccess</source>
+        <translation>%siteaccess ƒe fiase ɣaɣlaɖoɖo</translation>
+    </message>
+    <message>
+        <source>Signing</source>
+        <translation>Asideɖe</translation>
+    </message>
+    <message>
+        <source>Site key</source>
+        <translation>Nyatakakaɖoƒe ƒe safui</translation>
+    </message>
+    <message>
+        <source>Siteaccess</source>
+        <translation>Nyatakakaɖoƒe ƒe mɔnu</translation>
+    </message>
+    <message>
+        <source>Siteaccesses</source>
+        <translation>Nyatakakaɖoƒe ƒe mɔnuwo</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Nɔnɔme</translation>
+    </message>
+    <message>
+        <source>Switching off decrypts the stored orders of %siteaccess. Tick the confirmation to do it.</source>
+        <translation>Enu tsitsi ɖea ɣaɣla ɖa le %siteaccess ƒe nudidi siwo wodzra ɖo ŋu. De dzesi kpeɖodzia be nàwɔe.</translation>
+    </message>
+    <message>
+        <source>Switching on encrypts the existing orders too, in the background when the job queue runs. Payment gateways and order mails get the order before it is stored.</source>
+        <translation>Edede dɔ me ɖoa ɣaɣla nudidi siwo li xoxo hã, le megbe ne dɔwo ƒe ɖoɖo le dɔ wɔm. Fexexe ƒe mɔnuwo kple nudidi ƒe e-meilwo xɔa nudidi la hafi wodzranɛ ɖo.</translation>
+    </message>
+    <message>
+        <source>Tables are missing</source>
+        <translation>Tebluwo mele afi o</translation>
+    </message>
+    <message>
+        <source>That is a private key. Paste only the public key; keep the private key to yourself.</source>
+        <translation>Ame ŋutɔ ƒe safui enye ema. Tsɔ dutoƒo safui la ɖeɖe ko de eme; lé ame ŋutɔ ƒe safui la ɖe asi na ɖokuiwò.</translation>
+    </message>
+    <message>
+        <source>The encryption system needs its tables and the secret store. ./console exp:upgrade --apply creates them, or:</source>
+        <translation>Ɣaɣlaɖoɖo ƒe ɖoɖo hiã eƒe tebluwo kple nuɣaɣladzraɖoƒe. ./console exp:upgrade --apply wɔa wo, alo:</translation>
+    </message>
+    <message>
+        <source>The existing orders are rewritten in the background (Setup &gt; Job queue).</source>
+        <translation>Woŋlɔa nudidi siwo li xoxo ake le megbe (Ɖoɖowɔwɔ &gt; Dɔwo ƒe ɖoɖo).</translation>
+    </message>
+    <message>
+        <source>The key %id is retired: it still decrypts what it encrypted, nothing new is encrypted with it.</source>
+        <translation>Safui %id ɖe asi le dɔ ŋu: egaɖea ɣaɣla ɖa le nu siwo wòɖo ɣaɣla ŋu, gake womegatsɔnɛ ɖoa ɣaɣla nu yeye aɖeke o.</translation>
+    </message>
+    <message>
+        <source>The key %id was added.</source>
+        <translation>Wotsɔ safui %id kpe ɖe eŋu.</translation>
+    </message>
+    <message>
+        <source>The key %id was made. Its secret part is in the secret store: back up the secret store key with the database.</source>
+        <translation>Wowɔ safui %id. Eƒe akpa ɣaɣla le nuɣaɣladzraɖoƒe: wɔ nuɣaɣladzraɖoƒe ƒe safui ƒe kpɔɖeŋu kple nyatakakadzraɖoƒe la.</translation>
+    </message>
+    <message>
+        <source>The key %id was revoked: nothing is encrypted to it any more.</source>
+        <translation>Woɖe safui %id ɖa: womegaɖoa ɣaɣla naneke nɛ o.</translation>
+    </message>
+    <message>
+        <source>The key %key was made automatically. Every encrypted value depends on the secret store key (EXP_SECRET_KEY or var/secrets/exp_secret.key): keep a copy of it with every database backup, in a safe place of its own.</source>
+        <translation>Wowɔ safui %key le eɖokui si. Asixɔxɔ ɖesiaɖe si woɖo ɣaɣla nɔ te ɖe nuɣaɣladzraɖoƒe ƒe safui dzi (EXP_SECRET_KEY alo var/secrets/exp_secret.key): dzra eƒe kpɔɖeŋu ɖo kple nyatakakadzraɖoƒe ƒe kpɔɖeŋu ɖesiaɖe, le eya ŋutɔ ƒe teƒe dedie.</translation>
+    </message>
+    <message>
+        <source>The key could not be kept.</source>
+        <translation>Womete ŋu dzra safui la ɖo o.</translation>
+    </message>
+    <message>
+        <source>The key could not be made: %reason</source>
+        <translation>Womete ŋu wɔ safui la o: %reason</translation>
+    </message>
+    <message>
+        <source>The key is backed up</source>
+        <translation>Wowɔ safui la ƒe kpɔɖeŋu</translation>
+    </message>
+    <message>
+        <source>The personal data of the orders of a shop siteaccess stored encrypted under its own key. Off by default; one switch per siteaccess.</source>
+        <translation>Fiase ƒe nyatakakaɖoƒe ƒe mɔnu ƒe nudidiwo ƒe ame ŋutɔ ƒe nyatakakawo, wodzra wo ɖo kple ɣaɣla le eya ŋutɔ ƒe safui te. Mele dɔ wɔm o le gɔmedzedzea me; ʋuʋudɔ ɖeka le nyatakakaɖoƒe ƒe mɔnu ɖesiaɖe si.</translation>
+    </message>
+    <message>
+        <source>The settings could not be written: %reason</source>
+        <translation>Womete ŋu ŋlɔ ɖoɖoawo o: %reason</translation>
+    </message>
+    <message>
+        <source>The shop encryption of %siteaccess was saved.</source>
+        <translation>Wodzra %siteaccess ƒe fiase ɣaɣlaɖoɖo ɖo.</translation>
+    </message>
+    <message>
+        <source>The siteaccess’s own key (made on first use)</source>
+        <translation>Nyatakakaɖoƒe ƒe mɔnu la ŋutɔ ƒe safui (wowɔnɛ le zazã gbãtɔ me)</translation>
+    </message>
+    <message>
+        <source>The table exp_encryption_audit is missing: ./console exp:upgrade --apply.</source>
+        <translation>Tebl exp_encryption_audit mele afi o: ./console exp:upgrade --apply.</translation>
+    </message>
+    <message>
+        <source>The tables were created.</source>
+        <translation>Wowɔ tebluawo.</translation>
+    </message>
+    <message>
+        <source>Tick the box beside the key to retire it.</source>
+        <translation>De dzesi aɖaka si le safui la xa be wòaɖe asi le dɔ ŋu.</translation>
+    </message>
+    <message>
+        <source>Time</source>
+        <translation>Ɣeyiɣi</translation>
+    </message>
+    <message>
+        <source>Turned on with the Encrypt checkbox of the class edit. ./console exp:encryption:reencrypt --class-attribute=&lt;id&gt; --apply encrypts the values stored before.</source>
+        <translation>Wodea dɔ me kple Ɖo ɣaɣla aɖaka le hatsotso ƒe tɔtrɔ me. ./console exp:encryption:reencrypt --class-attribute=&lt;id&gt; --apply ɖoa ɣaɣla asixɔxɔ siwo wodzra ɖo do ŋgɔ.</translation>
+    </message>
+    <message>
+        <source>User</source>
+        <translation>Zãla</translation>
+    </message>
+    <message>
+        <source>Uses</source>
+        <translation>Ezãa</translation>
+    </message>
+    <message>
+        <source>Values</source>
+        <translation>Asixɔxɔwo</translation>
+    </message>
+    <message>
+        <source>When</source>
+        <translation>Ɣekae</translation>
+    </message>
+    <message>
+        <source>Yes, retire %id</source>
+        <translation>ɛ̃, na %id naɖe asi le dɔ ŋu</translation>
+    </message>
+    <message>
+        <source>You have no key yet.</source>
+        <translation>Safui aɖeke mele asiwò haɖe o.</translation>
+    </message>
+    <message>
+        <source>Your password (verify it’s you)</source>
+        <translation>Wò mɔxenya (ɖo kpe edzi be wòe)</translation>
+    </message>
+    <message>
+        <source>Your public keys: mail and values for you are encrypted to them, and only you can read them with your private key.</source>
+        <translation>Wò dutoƒo safuiwo: woɖoa ɣaɣla e-meilwo kple asixɔxɔ siwo nye tawò kple wo, eye wò ɖeka koe ate ŋu axlẽ wo kple wò ŋutɔ ƒe safui.</translation>
+    </message>
+    <message>
+        <source>active</source>
+        <translation>le dɔ wɔm</translation>
+    </message>
+    <message>
+        <source>and the table exp_encryption_audit</source>
+        <translation>kple tebl exp_encryption_audit</translation>
+    </message>
+    <message>
+        <source>as rendered</source>
+        <translation>abe ale si wòdze ene</translation>
+    </message>
+    <message>
+        <source>available</source>
+        <translation>le</translation>
+    </message>
+    <message>
+        <source>cached like any page</source>
+        <translation>wodzranɛ ɖo ɖe kase me abe axa ɖesiaɖe ene</translation>
+    </message>
+    <message>
+        <source>encrypted or notice</source>
+        <translation>woɖo ɣaɣla alo gbeƒãɖeɖe</translation>
+    </message>
+    <message>
+        <source>exact match only</source>
+        <translation>esi sɔ pɛpɛpɛ ko</translation>
+    </message>
+    <message>
+        <source>fail</source>
+        <translation>medze edzi o</translation>
+    </message>
+    <message>
+        <source>kept</source>
+        <translation>wodzrae ɖo</translation>
+    </message>
+    <message>
+        <source>kept by no cache</source>
+        <translation>kase aɖeke medzrae ɖo o</translation>
+    </message>
+    <message>
+        <source>kept by the browser only</source>
+        <translation>mɔfiala ɖeɖe koe dzrae ɖo</translation>
+    </message>
+    <message>
+        <source>key file</source>
+        <translation>safui ƒe faɛl</translation>
+    </message>
+    <message>
+        <source>made on the first encryption</source>
+        <translation>wowɔnɛ le ɣaɣlaɖoɖo gbãtɔ me</translation>
+    </message>
+    <message>
+        <source>missing</source>
+        <translation>mele afi o</translation>
+    </message>
+    <message>
+        <source>not available</source>
+        <translation>mele o</translation>
+    </message>
+    <message>
+        <source>not indexed</source>
+        <translation>womeŋlɔe ɖe indeks me o</translation>
+    </message>
+    <message>
+        <source>off</source>
+        <translation>mele dɔ wɔm o</translation>
+    </message>
+    <message>
+        <source>off: nothing new is encrypted</source>
+        <translation>mele dɔ wɔm o: womeɖoa ɣaɣla nu yeye aɖeke o</translation>
+    </message>
+    <message>
+        <source>on</source>
+        <translation>le dɔ wɔm</translation>
+    </message>
+    <message>
+        <source>pass</source>
+        <translation>edze edzi</translation>
+    </message>
+    <message>
+        <source>plain text</source>
+        <translation>nuŋlɔɖi gbɔlo</translation>
+    </message>
+    <message>
+        <source>ready</source>
+        <translation>eklã</translation>
+    </message>
+    <message>
+        <source>retired</source>
+        <translation>eɖe asi le dɔ ŋu</translation>
+    </message>
+    <message>
+        <source>revoked</source>
+        <translation>woɖe ɖa</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/encryption</name>
+    <message>
+        <source>This value is encrypted. Sign in to read it: %url</source>
+        <translation>Woɖo ɣaɣla asixɔxɔ sia. Ge ɖe eme be nàxlẽe: %url</translation>
+    </message>
+    <message>
+        <source>Your order %number was received. Its details are kept encrypted; read them after signing in: %url</source>
+        <translation>Woxɔ wò nudidi %number. Wodzra eŋuti nyatakakawo ɖo kple ɣaɣla; xlẽ wo le geɖeeme megbe: %url</translation>
     </message>
 </context>
 </TS>

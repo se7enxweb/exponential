@@ -676,6 +676,34 @@
         <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
         <translation>ʻI hoʻo lomiʻi ʻa e Sai, ʻe mavahe ʻa e ngaahi funga tohi ko ʻeni mei he kalasi. ʻOku tauhi ʻe he kau kasitomā ʻo e API meʻa ʻi loto mo e GraphQL kinautolu ko e ngaahi funga tohi motuʻa ʻoku lau ko e null ʻo aʻu ki he tukuange hoko, pea mole leva:</translation>
     </message>
+    <message>
+        <source>Encrypt</source>
+        <translation>Fakafufū</translation>
+    </message>
+    <message>
+        <source>Exact match only</source>
+        <translation>Tatau tonu pē</translation>
+    </message>
+    <message>
+        <source>Not indexed</source>
+        <translation>ʻIkai fakahokohoko ʻi he ʻinitekisi</translation>
+    </message>
+    <message>
+        <source>Plain text (the index is not encrypted)</source>
+        <translation>Tohi mahino (ʻoku ʻikai fakafufū ʻa e ʻinitekisi)</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Kumi</translation>
+    </message>
+    <message>
+        <source>Store the values of this attribute encrypted. Only users with the policy encryption/decrypt see them; search, sorting and object names do not use them.</source>
+        <translation>Tauhi fakafufū ʻa e ngaahi mahuʻinga ʻo e ʻulungāanga ni. Ko e kau fakaʻaongaʻi pē ʻoku nau maʻu ʻa e tuʻutuʻuni encryption/decrypt te nau sio ai; ʻoku ʻikai fakaʻaongaʻi ia ʻe he kumi, fokotuʻutuʻu mo e ngaahi hingoa ʻo e meʻa.</translation>
+    </message>
+    <message>
+        <source>What the search index gets of an encrypted value.</source>
+        <translation>Ko e meʻa ʻoku maʻu ʻe he ʻinitekisi kumi mei ha mahuʻinga kuo fakafufū.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>
@@ -15536,6 +15564,14 @@ Fakatokanga: ʻE ʻikai toʻo ʻa e fokotuʻu ʻo e ngaahi pēkeisi.</translatio
     <message>
         <source>What the installation reports to install.exponential.earth, the last report, and the switch.</source>
         <translation>Ko e me'a 'oku līpooti 'e he fokotu'u ki he install.exponential.earth, ko e līpooti faka'osi, mo e sīuiti.</translation>
+    </message>
+    <message>
+        <source>Encrypted attributes and form submissions, the keys, the drivers, the self-test and the audit.</source>
+        <translation>Ngaahi ʻulungāanga fakafufū mo e ngaahi foomu kuo fakahū, ngaahi kī, kau ngāue, siviʻi fakaeloto mo e ʻaotita.</translation>
+    </message>
+    <message>
+        <source>Encryption</source>
+        <translation>Fakafufū</translation>
     </message>
 </context>
 <context>
@@ -87949,6 +87985,580 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>The setting could not be written to %file.</source>
         <translation>Na'e 'ikai lava ke tohi 'a e fokotu'utu'u ki he %file.</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/encryption</name>
+    <message>
+        <source>%count checks failed</source>
+        <translation>Ngaahi siviʻi ʻe %count kuo ʻikai lavaʻi</translation>
+    </message>
+    <message>
+        <source>%count orders wait: ./console exp:encryption:shop:reencrypt --shop=%siteaccess --apply</source>
+        <translation>Ngaahi ʻota ʻe %count ʻoku tatali: ./console exp:encryption:shop:reencrypt --shop=%siteaccess --apply</translation>
+    </message>
+    <message>
+        <source>%count orders were rewritten.</source>
+        <translation>Ngaahi ʻota ʻe %count kuo toe tohi.</translation>
+    </message>
+    <message>
+        <source>%count records</source>
+        <translation>Lekooti ʻe %count</translation>
+    </message>
+    <message>
+        <source>%days days</source>
+        <translation>ʻAho ʻe %days</translation>
+    </message>
+    <message>
+        <source>A notice with a link</source>
+        <translation>Ha fanongonongo mo ha fehokotaki</translation>
+    </message>
+    <message>
+        <source>Account data: name, e-mail, addresses, phone, company, VAT id</source>
+        <translation>Fakamatala ʻo e ʻakauni: hingoa, ʻīmeili, ngaahi tuasila, telefoni, kautaha, fika VAT</translation>
+    </message>
+    <message>
+        <source>Add a public key</source>
+        <translation>Tānaki ha kī fakapuleʻanga</translation>
+    </message>
+    <message>
+        <source>Add the key</source>
+        <translation>Tānaki ʻa e kī</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Kotoa</translation>
+    </message>
+    <message>
+        <source>An OpenPGP public key block, an SSH public key line (ssh-ed25519 or ssh-rsa) or an X.509 certificate (PEM). Never a private key.</source>
+        <translation>Ha poloka kī fakapuleʻanga OpenPGP, ha laine kī fakapuleʻanga SSH (ssh-ed25519 pe ssh-rsa) pe ha tohi fakamoʻoni X.509 (PEM). ʻOua ʻaupito ha kī fakafoʻituitui.</translation>
+    </message>
+    <message>
+        <source>As rendered</source>
+        <translation>Hangē ko ia ʻoku fakahāhā</translation>
+    </message>
+    <message>
+        <source>Attribute</source>
+        <translation>ʻUlungāanga</translation>
+    </message>
+    <message>
+        <source>Audit</source>
+        <translation>ʻAotita</translation>
+    </message>
+    <message>
+        <source>Back up the secret store key</source>
+        <translation>Tauhi ha kopi malu ʻo e kī ʻo e tukuʻanga meʻa fufū</translation>
+    </message>
+    <message>
+        <source>Check</source>
+        <translation>Siviʻi</translation>
+    </message>
+    <message>
+        <source>Choose a driver and a kind of key.</source>
+        <translation>Fili ha tokotaha ngāue mo ha faʻahinga kī.</translation>
+    </message>
+    <message>
+        <source>Choose the kind of key and paste its public part.</source>
+        <translation>Fili ʻa e faʻahinga kī pea pesti hono konga fakapuleʻanga.</translation>
+    </message>
+    <message>
+        <source>Class</source>
+        <translation>Kalasi</translation>
+    </message>
+    <message>
+        <source>Class attributes, form submissions and values of extensions stored encrypted, readable only with the policy encryption/decrypt. The keys live in the secret store.</source>
+        <translation>Ko e ngaahi ʻulungāanga ʻo e kalasi, ngaahi foomu kuo fakahū mo e ngaahi mahuʻinga ʻo e ngaahi fakalahi ʻoku tauhi fakafufū, ʻo lava ke lau pē ʻaki ʻa e tuʻutuʻuni encryption/decrypt. ʻOku ʻi he tukuʻanga meʻa fufū ʻa e ngaahi kī.</translation>
+    </message>
+    <message>
+        <source>Context</source>
+        <translation>Puipuituʻa</translation>
+    </message>
+    <message>
+        <source>Create the tables</source>
+        <translation>Faʻu ʻa e ngaahi tēpile</translation>
+    </message>
+    <message>
+        <source>Default driver</source>
+        <translation>Tokotaha ngāue tuʻumaʻu</translation>
+    </message>
+    <message>
+        <source>Detail</source>
+        <translation>Fakaikiiki</translation>
+    </message>
+    <message>
+        <source>Does</source>
+        <translation>ʻOku lava</translation>
+    </message>
+    <message>
+        <source>Driver</source>
+        <translation>Tokotaha ngāue</translation>
+    </message>
+    <message>
+        <source>Drivers</source>
+        <translation>Kau ngāue</translation>
+    </message>
+    <message>
+        <source>E-mail search</source>
+        <translation>Kumi ʻīmeili</translation>
+    </message>
+    <message>
+        <source>Encrypt the orders of this siteaccess</source>
+        <translation>Fakafufū ʻa e ngaahi ʻota ʻo e hūʻanga uepisaiti ni</translation>
+    </message>
+    <message>
+        <source>Encrypted class attributes</source>
+        <translation>Ngaahi ʻulungāanga kalasi kuo fakafufū</translation>
+    </message>
+    <message>
+        <source>Encryption</source>
+        <translation>Fakafufū</translation>
+    </message>
+    <message>
+        <source>Encryption audit</source>
+        <translation>ʻAotita ʻo e fakafufū</translation>
+    </message>
+    <message>
+        <source>Enter your password to change the shop encryption.</source>
+        <translation>Fakahū hoʻo lea fufū ke liliu ʻa e fakafufū ʻo e falekoloa.</translation>
+    </message>
+    <message>
+        <source>Every check passed</source>
+        <translation>Kuo lavaʻi ʻa e siviʻi kotoa</translation>
+    </message>
+    <message>
+        <source>Exact match only (customer list and lookups keep working)</source>
+        <translation>Tatau tonu pē (ʻoku kei ngāue ʻa e lisi ʻo e kau fakatau mo e kumi)</translation>
+    </message>
+    <message>
+        <source>Extra data of the account handler</source>
+        <translation>Fakamatala lahi ange ʻa e tokotaha tokangaʻi ʻakauni</translation>
+    </message>
+    <message>
+        <source>Fields</source>
+        <translation>Ngaahi feituʻu</translation>
+    </message>
+    <message>
+        <source>Fingerprint</source>
+        <translation>Fakaʻilonga louhiʻi</translation>
+    </message>
+    <message>
+        <source>Id</source>
+        <translation>Fika fakaʻilonga</translation>
+    </message>
+    <message>
+        <source>If I switch it off: yes, decrypt the stored orders of this siteaccess</source>
+        <translation>Kapau te u tāmateʻi ia: ʻio, fakaava ʻa e ngaahi ʻota kuo tauhi ʻo e hūʻanga uepisaiti ni</translation>
+    </message>
+    <message>
+        <source>Key</source>
+        <translation>Kī</translation>
+    </message>
+    <message>
+        <source>Key pair</source>
+        <translation>Kī ʻe ua</translation>
+    </message>
+    <message>
+        <source>Keys</source>
+        <translation>Ngaahi kī</translation>
+    </message>
+    <message>
+        <source>Keys made, settings changed, values re-encrypted, and a summary of the decryptions of each request. Never a value, a key or an envelope. The same lines are in %file.</source>
+        <translation>Ngaahi kī kuo faʻu, ngaahi fokotuʻutuʻu kuo liliu, ngaahi mahuʻinga kuo toe fakafufū, mo ha fakanounou ʻo e ngaahi fakaava ʻo e kole taki taha. ʻOua ʻaupito ha mahuʻinga, ha kī pe ha sila. ʻOku ʻi he %file ʻa e ngaahi laine tatau.</translation>
+    </message>
+    <message>
+        <source>Kind</source>
+        <translation>Faʻahinga</translation>
+    </message>
+    <message>
+        <source>Label</source>
+        <translation>Leipolo</translation>
+    </message>
+    <message>
+        <source>Made</source>
+        <translation>Kuo faʻu</translation>
+    </message>
+    <message>
+        <source>Make a key</source>
+        <translation>Faʻu ha kī</translation>
+    </message>
+    <message>
+        <source>Make the key</source>
+        <translation>Faʻu ʻa e kī</translation>
+    </message>
+    <message>
+        <source>My encryption keys</source>
+        <translation>Ngaahi kī fakafufū ʻaʻaku</translation>
+    </message>
+    <message>
+        <source>No class attribute is encrypted yet.</source>
+        <translation>ʻOku teʻeki ai ha ʻulungāanga kalasi kuo fakafufū.</translation>
+    </message>
+    <message>
+        <source>No key yet. The site key is made on the first encryption.</source>
+        <translation>ʻOku teʻeki ai ha kī. ʻOku faʻu ʻa e kī ʻo e uepisaiti ʻi he fakafufū ʻuluaki.</translation>
+    </message>
+    <message>
+        <source>No record yet.</source>
+        <translation>ʻOku teʻeki ai ha lekooti.</translation>
+    </message>
+    <message>
+        <source>Not a public key of that kind.</source>
+        <translation>ʻOku ʻikai ko ha kī fakapuleʻanga ʻo e faʻahinga ko ia.</translation>
+    </message>
+    <message>
+        <source>Not kept</source>
+        <translation>ʻIkai tauhi</translation>
+    </message>
+    <message>
+        <source>Noted: the secret store key is backed up.</source>
+        <translation>Kuo fakaʻilongaʻi: kuo tauhi ha kopi malu ʻo e kī ʻo e tukuʻanga meʻa fufū.</translation>
+    </message>
+    <message>
+        <source>Operation</source>
+        <translation>Ngāue</translation>
+    </message>
+    <message>
+        <source>Option texts of basket and order items (e.g. an engraving)</source>
+        <translation>Ngaahi tohi fili ʻo e ngaahi meʻa ʻi he kato mo e ʻota (hangē ko ha tohi tongi)</translation>
+    </message>
+    <message>
+        <source>Order mails</source>
+        <translation>Ngaahi ʻīmeili ʻota</translation>
+    </message>
+    <message>
+        <source>Order mails to receivers without a key</source>
+        <translation>Ngaahi ʻīmeili ʻota ki he kau maʻu ʻoku ʻikai hanau kī</translation>
+    </message>
+    <message>
+        <source>Owner</source>
+        <translation>Tokotaha ʻoku ʻaʻana</translation>
+    </message>
+    <message>
+        <source>PHP</source>
+        <translation>PHP</translation>
+    </message>
+    <message>
+        <source>Pages with decrypted values</source>
+        <translation>Ngaahi peesi mo e ngaahi mahuʻinga kuo fakaava</translation>
+    </message>
+    <message>
+        <source>Public key</source>
+        <translation>Kī fakapuleʻanga</translation>
+    </message>
+    <message>
+        <source>Remove personal data after (days, 0: keep)</source>
+        <translation>Toʻo ʻa e fakamatala fakafoʻituitui hili ʻa e (ʻaho, 0: tauhi)</translation>
+    </message>
+    <message>
+        <source>Result</source>
+        <translation>Ola</translation>
+    </message>
+    <message>
+        <source>Retention</source>
+        <translation>Taimi tauhi</translation>
+    </message>
+    <message>
+        <source>Retire</source>
+        <translation>Fakamālōlō</translation>
+    </message>
+    <message>
+        <source>Revoke</source>
+        <translation>Fakafisi</translation>
+    </message>
+    <message>
+        <source>Run the self-test</source>
+        <translation>Fakalele ʻa e siviʻi fakaeloto</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Tauhi</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Kumi</translation>
+    </message>
+    <message>
+        <source>Secret</source>
+        <translation>Fufū</translation>
+    </message>
+    <message>
+        <source>Secret parts are in the secret store and never shown. A retired key still decrypts what it encrypted.</source>
+        <translation>ʻOku ʻi he tukuʻanga meʻa fufū ʻa e ngaahi konga fufū pea ʻoku ʻikai ʻaupito fakahā. ʻOku kei fakaava ʻe ha kī kuo fakamālōlō ʻa e meʻa naʻa ne fakafufū.</translation>
+    </message>
+    <message>
+        <source>Secret store</source>
+        <translation>Tukuʻanga meʻa fufū</translation>
+    </message>
+    <message>
+        <source>Secret: encrypts and decrypts (the site key). Key pair: anyone with the public part encrypts, only this site decrypts. Signing: signatures.</source>
+        <translation>Fufū: ʻoku ne fakafufū mo fakaava (ko e kī ʻo e uepisaiti). Kī ʻe ua: ʻoku fakafufū ʻe ha taha pē ʻoku ne maʻu ʻa e konga fakapuleʻanga, ko e uepisaiti ni pē ʻoku ne fakaava. Fakamoʻoni hingoa: ngaahi fakamoʻoni hingoa.</translation>
+    </message>
+    <message>
+        <source>Self-test</source>
+        <translation>Siviʻi fakaeloto</translation>
+    </message>
+    <message>
+        <source>Setup</source>
+        <translation>Fokotuʻu</translation>
+    </message>
+    <message>
+        <source>Shop encryption</source>
+        <translation>Fakafufū ʻo e falekoloa</translation>
+    </message>
+    <message>
+        <source>Shop encryption of %siteaccess</source>
+        <translation>Fakafufū ʻo e falekoloa ʻo %siteaccess</translation>
+    </message>
+    <message>
+        <source>Signing</source>
+        <translation>Fakamoʻoni hingoa</translation>
+    </message>
+    <message>
+        <source>Site key</source>
+        <translation>Kī ʻo e uepisaiti</translation>
+    </message>
+    <message>
+        <source>Siteaccess</source>
+        <translation>Hūʻanga uepisaiti</translation>
+    </message>
+    <message>
+        <source>Siteaccesses</source>
+        <translation>Ngaahi hūʻanga uepisaiti</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Tuʻunga</translation>
+    </message>
+    <message>
+        <source>Switching off decrypts the stored orders of %siteaccess. Tick the confirmation to do it.</source>
+        <translation>Ko hono tāmateʻi ʻoku ne fakaava ʻa e ngaahi ʻota kuo tauhi ʻo %siteaccess. Fakaʻilongaʻi ʻa e fakapapau ke fai ia.</translation>
+    </message>
+    <message>
+        <source>Switching on encrypts the existing orders too, in the background when the job queue runs. Payment gateways and order mails get the order before it is stored.</source>
+        <translation>Ko hono fakaʻā ʻoku ne fakafufū foki ʻa e ngaahi ʻota ʻoku ʻi ai, ʻi he mui, ʻi he taimi ʻoku lele ai ʻa e laine tatali ngāue. ʻOku maʻu ʻe he ngaahi matapā totongi mo e ngaahi ʻīmeili ʻota ʻa e ʻota ki muʻa pea tauhi ia.</translation>
+    </message>
+    <message>
+        <source>Tables are missing</source>
+        <translation>ʻOku mole ʻa e ngaahi tēpile</translation>
+    </message>
+    <message>
+        <source>That is a private key. Paste only the public key; keep the private key to yourself.</source>
+        <translation>Ko ha kī fakafoʻituitui ia. Pesti pē ʻa e kī fakapuleʻanga; tauhi ʻa e kī fakafoʻituitui kiate koe pē.</translation>
+    </message>
+    <message>
+        <source>The encryption system needs its tables and the secret store. ./console exp:upgrade --apply creates them, or:</source>
+        <translation>ʻOku fie maʻu ʻe he founga fakafufū ʻa ʻene ngaahi tēpile mo e tukuʻanga meʻa fufū. ʻOku faʻu ia ʻe he ./console exp:upgrade --apply, pe:</translation>
+    </message>
+    <message>
+        <source>The existing orders are rewritten in the background (Setup &gt; Job queue).</source>
+        <translation>ʻOku toe tohi ʻi he mui ʻa e ngaahi ʻota ʻoku ʻi ai (Fokotuʻu &gt; Laine tatali ngāue).</translation>
+    </message>
+    <message>
+        <source>The key %id is retired: it still decrypts what it encrypted, nothing new is encrypted with it.</source>
+        <translation>Kuo fakamālōlō ʻa e kī %id: ʻoku kei fakaava ʻe ia ʻa e meʻa naʻa ne fakafufū, ka ʻoku ʻikai fakafufū ha meʻa foʻou ʻaki ia.</translation>
+    </message>
+    <message>
+        <source>The key %id was added.</source>
+        <translation>Kuo tānaki ʻa e kī %id.</translation>
+    </message>
+    <message>
+        <source>The key %id was made. Its secret part is in the secret store: back up the secret store key with the database.</source>
+        <translation>Kuo faʻu ʻa e kī %id. ʻOku ʻi he tukuʻanga meʻa fufū hono konga fufū: tauhi ha kopi malu ʻo e kī ʻo e tukuʻanga meʻa fufū fakataha mo e pangikē fakamatala.</translation>
+    </message>
+    <message>
+        <source>The key %id was revoked: nothing is encrypted to it any more.</source>
+        <translation>Kuo fakafisi ʻa e kī %id: ʻoku ʻikai toe fakafufū ha meʻa kiate ia.</translation>
+    </message>
+    <message>
+        <source>The key %key was made automatically. Every encrypted value depends on the secret store key (EXP_SECRET_KEY or var/secrets/exp_secret.key): keep a copy of it with every database backup, in a safe place of its own.</source>
+        <translation>Kuo faʻu fakaʻotomētiki ʻa e kī %key. ʻOku fakafalala ʻa e mahuʻinga fakafufū kotoa ki he kī ʻo e tukuʻanga meʻa fufū (EXP_SECRET_KEY pe var/secrets/exp_secret.key): tauhi ha kopi ʻo ia mo e kopi malu kotoa ʻo e pangikē fakamatala, ʻi ha feituʻu malu ʻoku ʻaʻana pē.</translation>
+    </message>
+    <message>
+        <source>The key could not be kept.</source>
+        <translation>Naʻe ʻikai lava ke tauhi ʻa e kī.</translation>
+    </message>
+    <message>
+        <source>The key could not be made: %reason</source>
+        <translation>Naʻe ʻikai lava ke faʻu ʻa e kī: %reason</translation>
+    </message>
+    <message>
+        <source>The key is backed up</source>
+        <translation>Kuo tauhi ha kopi malu ʻo e kī</translation>
+    </message>
+    <message>
+        <source>The personal data of the orders of a shop siteaccess stored encrypted under its own key. Off by default; one switch per siteaccess.</source>
+        <translation>Ko e fakamatala fakafoʻituitui ʻo e ngaahi ʻota ʻo ha hūʻanga uepisaiti falekoloa ʻoku tauhi fakafufū ʻaki hono kī pē ʻoʻona. Tāmateʻi ʻi he tuʻunga tuʻumaʻu; swich ʻe taha ki he hūʻanga taki taha.</translation>
+    </message>
+    <message>
+        <source>The settings could not be written: %reason</source>
+        <translation>Naʻe ʻikai lava ke tohi ʻa e ngaahi fokotuʻutuʻu: %reason</translation>
+    </message>
+    <message>
+        <source>The shop encryption of %siteaccess was saved.</source>
+        <translation>Kuo tauhi ʻa e fakafufū ʻo e falekoloa ʻo %siteaccess.</translation>
+    </message>
+    <message>
+        <source>The siteaccess’s own key (made on first use)</source>
+        <translation>Ko e kī pē ʻa e hūʻanga uepisaiti (faʻu ʻi he ngāue ʻuluaki)</translation>
+    </message>
+    <message>
+        <source>The table exp_encryption_audit is missing: ./console exp:upgrade --apply.</source>
+        <translation>ʻOku mole ʻa e tēpile exp_encryption_audit: ./console exp:upgrade --apply.</translation>
+    </message>
+    <message>
+        <source>The tables were created.</source>
+        <translation>Kuo faʻu ʻa e ngaahi tēpile.</translation>
+    </message>
+    <message>
+        <source>Tick the box beside the key to retire it.</source>
+        <translation>Fakaʻilongaʻi ʻa e puha ʻi he tafaʻaki ʻo e kī ke fakamālōlō ia.</translation>
+    </message>
+    <message>
+        <source>Time</source>
+        <translation>Taimi</translation>
+    </message>
+    <message>
+        <source>Turned on with the Encrypt checkbox of the class edit. ./console exp:encryption:reencrypt --class-attribute=&lt;id&gt; --apply encrypts the values stored before.</source>
+        <translation>Fakaʻā ʻaki ʻa e puha fili Fakafufū ʻi he fakatonutonu kalasi. ʻOku fakafufū ʻe he ./console exp:encryption:reencrypt --class-attribute=&lt;id&gt; --apply ʻa e ngaahi mahuʻinga naʻe tauhi ki muʻa.</translation>
+    </message>
+    <message>
+        <source>User</source>
+        <translation>Tokotaha fakaʻaongaʻi</translation>
+    </message>
+    <message>
+        <source>Uses</source>
+        <translation>ʻOku fakaʻaongaʻi</translation>
+    </message>
+    <message>
+        <source>Values</source>
+        <translation>Ngaahi mahuʻinga</translation>
+    </message>
+    <message>
+        <source>When</source>
+        <translation>ʻAfē</translation>
+    </message>
+    <message>
+        <source>Yes, retire %id</source>
+        <translation>ʻIo, fakamālōlō ʻa %id</translation>
+    </message>
+    <message>
+        <source>You have no key yet.</source>
+        <translation>ʻOku teʻeki ai hao kī.</translation>
+    </message>
+    <message>
+        <source>Your password (verify it’s you)</source>
+        <translation>Hoʻo lea fufū (fakapapauʻi ko koe)</translation>
+    </message>
+    <message>
+        <source>Your public keys: mail and values for you are encrypted to them, and only you can read them with your private key.</source>
+        <translation>Hoʻo ngaahi kī fakapuleʻanga: ʻoku fakafufū kiate kinautolu ʻa e ʻīmeili mo e ngaahi mahuʻinga maʻau, pea ko koe pē ʻe lava ʻo lau ia ʻaki hoʻo kī fakafoʻituitui.</translation>
+    </message>
+    <message>
+        <source>active</source>
+        <translation>ngāue</translation>
+    </message>
+    <message>
+        <source>and the table exp_encryption_audit</source>
+        <translation>mo e tēpile exp_encryption_audit</translation>
+    </message>
+    <message>
+        <source>as rendered</source>
+        <translation>hangē ko ia ʻoku fakahāhā</translation>
+    </message>
+    <message>
+        <source>available</source>
+        <translation>ʻoku ʻi ai</translation>
+    </message>
+    <message>
+        <source>cached like any page</source>
+        <translation>tauhi ʻi he kesi hangē ko ha peesi pē</translation>
+    </message>
+    <message>
+        <source>encrypted or notice</source>
+        <translation>fakafufū pe fanongonongo</translation>
+    </message>
+    <message>
+        <source>exact match only</source>
+        <translation>tatau tonu pē</translation>
+    </message>
+    <message>
+        <source>fail</source>
+        <translation>ʻikai lavaʻi</translation>
+    </message>
+    <message>
+        <source>kept</source>
+        <translation>tauhi</translation>
+    </message>
+    <message>
+        <source>kept by no cache</source>
+        <translation>ʻikai tauhi ʻe ha kesi</translation>
+    </message>
+    <message>
+        <source>kept by the browser only</source>
+        <translation>tauhi ʻe he palausa pē</translation>
+    </message>
+    <message>
+        <source>key file</source>
+        <translation>faile kī</translation>
+    </message>
+    <message>
+        <source>made on the first encryption</source>
+        <translation>faʻu ʻi he fakafufū ʻuluaki</translation>
+    </message>
+    <message>
+        <source>missing</source>
+        <translation>mole</translation>
+    </message>
+    <message>
+        <source>not available</source>
+        <translation>ʻikai ʻi ai</translation>
+    </message>
+    <message>
+        <source>not indexed</source>
+        <translation>ʻikai ʻi he ʻinitekisi</translation>
+    </message>
+    <message>
+        <source>off</source>
+        <translation>mate</translation>
+    </message>
+    <message>
+        <source>off: nothing new is encrypted</source>
+        <translation>mate: ʻoku ʻikai fakafufū ha meʻa foʻou</translation>
+    </message>
+    <message>
+        <source>on</source>
+        <translation>moʻui</translation>
+    </message>
+    <message>
+        <source>pass</source>
+        <translation>lavaʻi</translation>
+    </message>
+    <message>
+        <source>plain text</source>
+        <translation>tohi mahino</translation>
+    </message>
+    <message>
+        <source>ready</source>
+        <translation>mateuteu</translation>
+    </message>
+    <message>
+        <source>retired</source>
+        <translation>kuo fakamālōlō</translation>
+    </message>
+    <message>
+        <source>revoked</source>
+        <translation>kuo fakafisi</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/encryption</name>
+    <message>
+        <source>This value is encrypted. Sign in to read it: %url</source>
+        <translation>Kuo fakafufū ʻa e mahuʻinga ni. Hū ke lau ia: %url</translation>
+    </message>
+    <message>
+        <source>Your order %number was received. Its details are kept encrypted; read them after signing in: %url</source>
+        <translation>Kuo maʻu hoʻo ʻota %number. ʻOku tauhi fakafufū hono fakaikiiki; lau ia hili hoʻo hū: %url</translation>
     </message>
 </context>
 </TS>

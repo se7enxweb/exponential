@@ -676,6 +676,34 @@
         <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
         <translation>Go deaddilat OK, dát gieddit váldojuvvojit eret luohkás. Sisdoallo-API ja GraphQL klieanttat doalahit daid boaresmuvvan gieddin mat lohket null boahtte almmuheapmái, ja dasto dat jávket:</translation>
     </message>
+    <message>
+        <source>Encrypt</source>
+        <translation>Krypteret</translation>
+    </message>
+    <message>
+        <source>Exact match only</source>
+        <translation>Dušše eksákta vástideapmi</translation>
+    </message>
+    <message>
+        <source>Not indexed</source>
+        <translation>Ii indekserejuvvo</translation>
+    </message>
+    <message>
+        <source>Plain text (the index is not encrypted)</source>
+        <translation>Čielga teaksta (indeaksa ii leat krypterejuvvon)</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Ohcan</translation>
+    </message>
+    <message>
+        <source>Store the values of this attribute encrypted. Only users with the policy encryption/decrypt see them; search, sorting and object names do not use them.</source>
+        <translation>Vurke dán attribuhta árvvuid krypterejuvvon. Dušše geavaheaddjit geain lea njuolggadus encryption/decrypt oidnet daid; ohcan, sorteren ja objeavttaid namat eai geavat daid.</translation>
+    </message>
+    <message>
+        <source>What the search index gets of an encrypted value.</source>
+        <translation>Maid ohcanindeaksa oažžu krypterejuvvon árvvus.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>
@@ -15536,6 +15564,14 @@ Muitte: Páhkaid sajáiduhttin ii sihkkojuvvo.</translation>
     <message>
         <source>What the installation reports to install.exponential.earth, the last report, and the switch.</source>
         <translation>Maid installašuvdna dieđiha install.exponential.earth-ii, maŋimuš raporta ja molssodat.</translation>
+    </message>
+    <message>
+        <source>Encrypted attributes and form submissions, the keys, the drivers, the self-test and the audit.</source>
+        <translation>Krypterejuvvon attribuhtat ja sáddejuvvon skovit, čoavddat, stivrejeaddjit, iešdárkkisteapmi ja revišuvdna.</translation>
+    </message>
+    <message>
+        <source>Encryption</source>
+        <translation>Krypteren</translation>
     </message>
 </context>
 <context>
@@ -87949,6 +87985,580 @@ Don fertet rievdadit čuolmma luohká molsunfunkšuvnna bokte.</translation>
     <message>
         <source>The setting could not be written to %file.</source>
         <translation>Heiveheapmi ii sáhttán čállojuvvot fiilii %file.</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/encryption</name>
+    <message>
+        <source>%count checks failed</source>
+        <translation>%count dárkkistusa eai lihkostuvvan</translation>
+    </message>
+    <message>
+        <source>%count orders wait: ./console exp:encryption:shop:reencrypt --shop=%siteaccess --apply</source>
+        <translation>%count diŋgojumi vurdet: ./console exp:encryption:shop:reencrypt --shop=%siteaccess --apply</translation>
+    </message>
+    <message>
+        <source>%count orders were rewritten.</source>
+        <translation>%count diŋgojumi čállojuvvoje ođđasit.</translation>
+    </message>
+    <message>
+        <source>%count records</source>
+        <translation>%count merkoštusa</translation>
+    </message>
+    <message>
+        <source>%days days</source>
+        <translation>%days beaivvi</translation>
+    </message>
+    <message>
+        <source>A notice with a link</source>
+        <translation>Dieđáhus liŋkkain</translation>
+    </message>
+    <message>
+        <source>Account data: name, e-mail, addresses, phone, company, VAT id</source>
+        <translation>Kontodieđut: namma, e-poasta, čujuhusat, telefovdna, fitnodat, MVA-nummir</translation>
+    </message>
+    <message>
+        <source>Add a public key</source>
+        <translation>Lasit almmolaš čoavdaga</translation>
+    </message>
+    <message>
+        <source>Add the key</source>
+        <translation>Lasit čoavdaga</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Buot</translation>
+    </message>
+    <message>
+        <source>An OpenPGP public key block, an SSH public key line (ssh-ed25519 or ssh-rsa) or an X.509 certificate (PEM). Never a private key.</source>
+        <translation>OpenPGP almmolaš čoavddablokka, SSH almmolaš čoavddalinjá (ssh-ed25519 dahje ssh-rsa) dahje X.509 sertifikáhtta (PEM). Ii goassige priváhta čoavdi.</translation>
+    </message>
+    <message>
+        <source>As rendered</source>
+        <translation>Nugo čájehuvvo</translation>
+    </message>
+    <message>
+        <source>Attribute</source>
+        <translation>Attribuhtta</translation>
+    </message>
+    <message>
+        <source>Audit</source>
+        <translation>Revišuvdna</translation>
+    </message>
+    <message>
+        <source>Back up the secret store key</source>
+        <translation>Vurke čiegusvuorká čoavdaga várrekopiijan</translation>
+    </message>
+    <message>
+        <source>Check</source>
+        <translation>Dárkkis</translation>
+    </message>
+    <message>
+        <source>Choose a driver and a kind of key.</source>
+        <translation>Vállje stivrejeaddji ja čoavdda šlája.</translation>
+    </message>
+    <message>
+        <source>Choose the kind of key and paste its public part.</source>
+        <translation>Vállje čoavdda šlája ja liibme dan almmolaš oasi.</translation>
+    </message>
+    <message>
+        <source>Class</source>
+        <translation>Luohkká</translation>
+    </message>
+    <message>
+        <source>Class attributes, form submissions and values of extensions stored encrypted, readable only with the policy encryption/decrypt. The keys live in the secret store.</source>
+        <translation>Luohkká-attribuhtat, sáddejuvvon skovit ja lassemoduvllaid árvvut vurkejuvvon krypterejuvvon, lohkamis dušše njuolggadusain encryption/decrypt. Čoavddat leat čiegusvuorkkás.</translation>
+    </message>
+    <message>
+        <source>Context</source>
+        <translation>Konteaksta</translation>
+    </message>
+    <message>
+        <source>Create the tables</source>
+        <translation>Ráhkat tabeallaid</translation>
+    </message>
+    <message>
+        <source>Default driver</source>
+        <translation>Standárda stivrejeaddji</translation>
+    </message>
+    <message>
+        <source>Detail</source>
+        <translation>Bienalaš diehtu</translation>
+    </message>
+    <message>
+        <source>Does</source>
+        <translation>Dahká</translation>
+    </message>
+    <message>
+        <source>Driver</source>
+        <translation>Stivrejeaddji</translation>
+    </message>
+    <message>
+        <source>Drivers</source>
+        <translation>Stivrejeaddjit</translation>
+    </message>
+    <message>
+        <source>E-mail search</source>
+        <translation>E-poastaohcan</translation>
+    </message>
+    <message>
+        <source>Encrypt the orders of this siteaccess</source>
+        <translation>Kryptere dán neahttabáikebeassama diŋgojumiid</translation>
+    </message>
+    <message>
+        <source>Encrypted class attributes</source>
+        <translation>Krypterejuvvon luohkká-attribuhtat</translation>
+    </message>
+    <message>
+        <source>Encryption</source>
+        <translation>Krypteren</translation>
+    </message>
+    <message>
+        <source>Encryption audit</source>
+        <translation>Krypterenrevišuvdna</translation>
+    </message>
+    <message>
+        <source>Enter your password to change the shop encryption.</source>
+        <translation>Čále beassansáni vai sáhtát rievdadit gávpekrypterema.</translation>
+    </message>
+    <message>
+        <source>Every check passed</source>
+        <translation>Buot dárkkistusat lihkostuvve</translation>
+    </message>
+    <message>
+        <source>Exact match only (customer list and lookups keep working)</source>
+        <translation>Dušše eksákta vástideapmi (oastilistu ja ohcamat doibmet ain)</translation>
+    </message>
+    <message>
+        <source>Extra data of the account handler</source>
+        <translation>Kontogieđahalli lassedieđut</translation>
+    </message>
+    <message>
+        <source>Fields</source>
+        <translation>Gieddit</translation>
+    </message>
+    <message>
+        <source>Fingerprint</source>
+        <translation>Suorbmagovva</translation>
+    </message>
+    <message>
+        <source>Id</source>
+        <translation>ID</translation>
+    </message>
+    <message>
+        <source>If I switch it off: yes, decrypt the stored orders of this siteaccess</source>
+        <translation>Jus jáddadan dan: juo, dekryptere dán neahttabáikebeassama vurkejuvvon diŋgojumiid</translation>
+    </message>
+    <message>
+        <source>Key</source>
+        <translation>Čoavdi</translation>
+    </message>
+    <message>
+        <source>Key pair</source>
+        <translation>Čoavddaguoktá</translation>
+    </message>
+    <message>
+        <source>Keys</source>
+        <translation>Čoavddat</translation>
+    </message>
+    <message>
+        <source>Keys made, settings changed, values re-encrypted, and a summary of the decryptions of each request. Never a value, a key or an envelope. The same lines are in %file.</source>
+        <translation>Ráhkaduvvon čoavddat, rievdaduvvon heivehusat, ođđasit krypterejuvvon árvvut ja čoahkkáigeassu juohke jearaldaga dekrypteremiin. Ii goassige árvu, čoavdi dahje girjeseahkka. Seamma linját leat fiillas %file.</translation>
+    </message>
+    <message>
+        <source>Kind</source>
+        <translation>Šládja</translation>
+    </message>
+    <message>
+        <source>Label</source>
+        <translation>Čuoččáldat</translation>
+    </message>
+    <message>
+        <source>Made</source>
+        <translation>Ráhkaduvvon</translation>
+    </message>
+    <message>
+        <source>Make a key</source>
+        <translation>Ráhkat čoavdaga</translation>
+    </message>
+    <message>
+        <source>Make the key</source>
+        <translation>Ráhkat dán čoavdaga</translation>
+    </message>
+    <message>
+        <source>My encryption keys</source>
+        <translation>Mu krypterenčoavddat</translation>
+    </message>
+    <message>
+        <source>No class attribute is encrypted yet.</source>
+        <translation>Ii oktage luohkká-attribuhtta leat vel krypterejuvvon.</translation>
+    </message>
+    <message>
+        <source>No key yet. The site key is made on the first encryption.</source>
+        <translation>Ii vel čoavdi. Neahttabáikečoavdi ráhkaduvvo vuosttaš krypteremis.</translation>
+    </message>
+    <message>
+        <source>No record yet.</source>
+        <translation>Ii vel merkoštus.</translation>
+    </message>
+    <message>
+        <source>Not a public key of that kind.</source>
+        <translation>Ii leat dakkár šlája almmolaš čoavdi.</translation>
+    </message>
+    <message>
+        <source>Not kept</source>
+        <translation>Ii vurkejuvvo</translation>
+    </message>
+    <message>
+        <source>Noted: the secret store key is backed up.</source>
+        <translation>Merkejuvvon: čiegusvuorká čoavdi lea vurkejuvvon várrekopiijan.</translation>
+    </message>
+    <message>
+        <source>Operation</source>
+        <translation>Doaibma</translation>
+    </message>
+    <message>
+        <source>Option texts of basket and order items (e.g. an engraving)</source>
+        <translation>Válljenteavsttat oastinlihtti ja diŋgojumi gálvvuin (omd. čuohppan)</translation>
+    </message>
+    <message>
+        <source>Order mails</source>
+        <translation>Diŋgojupmeboastta</translation>
+    </message>
+    <message>
+        <source>Order mails to receivers without a key</source>
+        <translation>Diŋgojupmeboastta vuostáiváldiide geain ii leat čoavdi</translation>
+    </message>
+    <message>
+        <source>Owner</source>
+        <translation>Eaiggát</translation>
+    </message>
+    <message>
+        <source>PHP</source>
+        <translation>PHP</translation>
+    </message>
+    <message>
+        <source>Pages with decrypted values</source>
+        <translation>Siiddut main leat dekrypterejuvvon árvvut</translation>
+    </message>
+    <message>
+        <source>Public key</source>
+        <translation>Almmolaš čoavdi</translation>
+    </message>
+    <message>
+        <source>Remove personal data after (days, 0: keep)</source>
+        <translation>Sihko persovdnadieđuid maŋŋel (beaivvit, 0: doala)</translation>
+    </message>
+    <message>
+        <source>Result</source>
+        <translation>Boađus</translation>
+    </message>
+    <message>
+        <source>Retention</source>
+        <translation>Vurkenáigi</translation>
+    </message>
+    <message>
+        <source>Retire</source>
+        <translation>Bija eret atnus</translation>
+    </message>
+    <message>
+        <source>Revoke</source>
+        <translation>Geasse ruovttoluotta</translation>
+    </message>
+    <message>
+        <source>Run the self-test</source>
+        <translation>Vuoje iešdárkkisteami</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Vurket</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Ohcan</translation>
+    </message>
+    <message>
+        <source>Secret</source>
+        <translation>Čiegusvuohta</translation>
+    </message>
+    <message>
+        <source>Secret parts are in the secret store and never shown. A retired key still decrypts what it encrypted.</source>
+        <translation>Čiegus oasit leat čiegusvuorkkás ja eai goassige čájehuvvo. Atnus eretbiddjon čoavdi dekryptere ain dan maid dat lea krypteren.</translation>
+    </message>
+    <message>
+        <source>Secret store</source>
+        <translation>Čiegusvuorká</translation>
+    </message>
+    <message>
+        <source>Secret: encrypts and decrypts (the site key). Key pair: anyone with the public part encrypts, only this site decrypts. Signing: signatures.</source>
+        <translation>Čiegusvuohta: kryptere ja dekryptere (neahttabáikečoavdi). Čoavddaguoktá: juohkehaš geas lea almmolaš oassi kryptere, dušše dát neahttabáiki dekryptere. Vuolláičállin: vuolláičállosat.</translation>
+    </message>
+    <message>
+        <source>Self-test</source>
+        <translation>Iešdárkkisteapmi</translation>
+    </message>
+    <message>
+        <source>Setup</source>
+        <translation>Ásaheapmi</translation>
+    </message>
+    <message>
+        <source>Shop encryption</source>
+        <translation>Gávpekrypteren</translation>
+    </message>
+    <message>
+        <source>Shop encryption of %siteaccess</source>
+        <translation>%siteaccess gávpekrypteren</translation>
+    </message>
+    <message>
+        <source>Signing</source>
+        <translation>Vuolláičállin</translation>
+    </message>
+    <message>
+        <source>Site key</source>
+        <translation>Neahttabáikečoavdi</translation>
+    </message>
+    <message>
+        <source>Siteaccess</source>
+        <translation>Neahttabáikebeassan</translation>
+    </message>
+    <message>
+        <source>Siteaccesses</source>
+        <translation>Neahttabáikebeassamat</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Dilli</translation>
+    </message>
+    <message>
+        <source>Switching off decrypts the stored orders of %siteaccess. Tick the confirmation to do it.</source>
+        <translation>Jáddadeapmi dekryptere %siteaccess vurkejuvvon diŋgojumiid. Merke duođaštusa vai dat dahkko.</translation>
+    </message>
+    <message>
+        <source>Switching on encrypts the existing orders too, in the background when the job queue runs. Payment gateways and order mails get the order before it is stored.</source>
+        <translation>Álggaheapmi kryptere maiddái dálá diŋgojumiid, duogážis go bargovuorru jođiha. Mávssuportálat ja diŋgojupmeboastta ožžot diŋgojumi ovdal go dat vurkejuvvo.</translation>
+    </message>
+    <message>
+        <source>Tables are missing</source>
+        <translation>Tabeallat váilot</translation>
+    </message>
+    <message>
+        <source>That is a private key. Paste only the public key; keep the private key to yourself.</source>
+        <translation>Dat lea priváhta čoavdi. Liibme dušše almmolaš čoavdaga; doala priváhta čoavdaga alccesat.</translation>
+    </message>
+    <message>
+        <source>The encryption system needs its tables and the secret store. ./console exp:upgrade --apply creates them, or:</source>
+        <translation>Krypterenvuogádat dárbbaša iežas tabeallaid ja čiegusvuorká. ./console exp:upgrade --apply ráhkada daid, dahje:</translation>
+    </message>
+    <message>
+        <source>The existing orders are rewritten in the background (Setup &gt; Job queue).</source>
+        <translation>Dálá diŋgojumit čállojuvvojit ođđasit duogážis (Ásaheapmi &gt; Bargovuorru).</translation>
+    </message>
+    <message>
+        <source>The key %id is retired: it still decrypts what it encrypted, nothing new is encrypted with it.</source>
+        <translation>Čoavdi %id lea biddjon eret atnus: dat dekryptere ain dan maid lea krypteren, ii mihkkege ođđa krypterejuvvo dainna.</translation>
+    </message>
+    <message>
+        <source>The key %id was added.</source>
+        <translation>Čoavdi %id lasihuvvui.</translation>
+    </message>
+    <message>
+        <source>The key %id was made. Its secret part is in the secret store: back up the secret store key with the database.</source>
+        <translation>Čoavdi %id ráhkaduvvui. Dan čiegus oassi lea čiegusvuorkkás: vurke čiegusvuorká čoavdaga várrekopiijan ovttas diehtovuođđuin.</translation>
+    </message>
+    <message>
+        <source>The key %id was revoked: nothing is encrypted to it any more.</source>
+        <translation>Čoavdi %id gessojuvvui ruovttoluotta: ii mihkkege šat krypterejuvvo dasa.</translation>
+    </message>
+    <message>
+        <source>The key %key was made automatically. Every encrypted value depends on the secret store key (EXP_SECRET_KEY or var/secrets/exp_secret.key): keep a copy of it with every database backup, in a safe place of its own.</source>
+        <translation>Čoavdi %key ráhkaduvvui automáhtalaččat. Juohke krypterejuvvon árvu lea čadnon čiegusvuorká čoavdagii (EXP_SECRET_KEY dahje var/secrets/exp_secret.key): vurke dan kopiija juohke diehtovuođđu várrekopiijain, iežas sihkkaris sajis.</translation>
+    </message>
+    <message>
+        <source>The key could not be kept.</source>
+        <translation>Čoavdi ii sáhttán vurkejuvvot.</translation>
+    </message>
+    <message>
+        <source>The key could not be made: %reason</source>
+        <translation>Čoavdi ii sáhttán ráhkaduvvot: %reason</translation>
+    </message>
+    <message>
+        <source>The key is backed up</source>
+        <translation>Čoavdi lea vurkejuvvon várrekopiijan</translation>
+    </message>
+    <message>
+        <source>The personal data of the orders of a shop siteaccess stored encrypted under its own key. Off by default; one switch per siteaccess.</source>
+        <translation>Gávpe-neahttabáikebeassama diŋgojumiid persovdnadieđut vurkejuvvon krypterejuvvon iežas čoavdagiin. Jáddaduvvon standárdan; okta boallu juohke neahttabáikebeassamii.</translation>
+    </message>
+    <message>
+        <source>The settings could not be written: %reason</source>
+        <translation>Heivehusaid ii sáhttán čállit: %reason</translation>
+    </message>
+    <message>
+        <source>The shop encryption of %siteaccess was saved.</source>
+        <translation>%siteaccess gávpekrypteren vurkejuvvui.</translation>
+    </message>
+    <message>
+        <source>The siteaccess’s own key (made on first use)</source>
+        <translation>Neahttabáikebeassama iežas čoavdi (ráhkaduvvo vuosttaš geavaheamis)</translation>
+    </message>
+    <message>
+        <source>The table exp_encryption_audit is missing: ./console exp:upgrade --apply.</source>
+        <translation>Tabealla exp_encryption_audit váilu: ./console exp:upgrade --apply.</translation>
+    </message>
+    <message>
+        <source>The tables were created.</source>
+        <translation>Tabeallat ráhkaduvvoje.</translation>
+    </message>
+    <message>
+        <source>Tick the box beside the key to retire it.</source>
+        <translation>Merke ruvtto čoavdaga bálddas vai bijat dan eret atnus.</translation>
+    </message>
+    <message>
+        <source>Time</source>
+        <translation>Áigi</translation>
+    </message>
+    <message>
+        <source>Turned on with the Encrypt checkbox of the class edit. ./console exp:encryption:reencrypt --class-attribute=&lt;id&gt; --apply encrypts the values stored before.</source>
+        <translation>Álggahuvvo luohkkádivuma Krypteret-ruvttuin. ./console exp:encryption:reencrypt --class-attribute=&lt;id&gt; --apply kryptere árvvuid mat ledje vurkejuvvon ovdal.</translation>
+    </message>
+    <message>
+        <source>User</source>
+        <translation>Geavaheaddji</translation>
+    </message>
+    <message>
+        <source>Uses</source>
+        <translation>Geavaha</translation>
+    </message>
+    <message>
+        <source>Values</source>
+        <translation>Árvvut</translation>
+    </message>
+    <message>
+        <source>When</source>
+        <translation>Goas</translation>
+    </message>
+    <message>
+        <source>Yes, retire %id</source>
+        <translation>Juo, bija %id eret atnus</translation>
+    </message>
+    <message>
+        <source>You have no key yet.</source>
+        <translation>Dus ii leat vel čoavdi.</translation>
+    </message>
+    <message>
+        <source>Your password (verify it’s you)</source>
+        <translation>Du beassansátni (duođaštit ahte don leat)</translation>
+    </message>
+    <message>
+        <source>Your public keys: mail and values for you are encrypted to them, and only you can read them with your private key.</source>
+        <translation>Du almmolaš čoavddat: poasta ja árvvut dutnje krypterejuvvojit daidda, ja dušše don sáhtát lohkat daid iežat priváhta čoavdagiin.</translation>
+    </message>
+    <message>
+        <source>active</source>
+        <translation>aktiiva</translation>
+    </message>
+    <message>
+        <source>and the table exp_encryption_audit</source>
+        <translation>ja tabealla exp_encryption_audit</translation>
+    </message>
+    <message>
+        <source>as rendered</source>
+        <translation>nugo čájehuvvo</translation>
+    </message>
+    <message>
+        <source>available</source>
+        <translation>olámuttus</translation>
+    </message>
+    <message>
+        <source>cached like any page</source>
+        <translation>gaskaboddosit vurkejuvvon nugo juohke siidu</translation>
+    </message>
+    <message>
+        <source>encrypted or notice</source>
+        <translation>krypterejuvvon dahje dieđáhus</translation>
+    </message>
+    <message>
+        <source>exact match only</source>
+        <translation>dušše eksákta vástideapmi</translation>
+    </message>
+    <message>
+        <source>fail</source>
+        <translation>ii lihkostuvvan</translation>
+    </message>
+    <message>
+        <source>kept</source>
+        <translation>vurkejuvvon</translation>
+    </message>
+    <message>
+        <source>kept by no cache</source>
+        <translation>ii vurkejuvvo makkárge gaskavuorkkás</translation>
+    </message>
+    <message>
+        <source>kept by the browser only</source>
+        <translation>vurkejuvvo dušše neahttalohkkis</translation>
+    </message>
+    <message>
+        <source>key file</source>
+        <translation>čoavddafiila</translation>
+    </message>
+    <message>
+        <source>made on the first encryption</source>
+        <translation>ráhkaduvvo vuosttaš krypteremis</translation>
+    </message>
+    <message>
+        <source>missing</source>
+        <translation>váilu</translation>
+    </message>
+    <message>
+        <source>not available</source>
+        <translation>ii olámuttus</translation>
+    </message>
+    <message>
+        <source>not indexed</source>
+        <translation>ii indekserejuvvo</translation>
+    </message>
+    <message>
+        <source>off</source>
+        <translation>jáddaduvvon</translation>
+    </message>
+    <message>
+        <source>off: nothing new is encrypted</source>
+        <translation>jáddaduvvon: ii mihkkege ođđa krypterejuvvo</translation>
+    </message>
+    <message>
+        <source>on</source>
+        <translation>álggahuvvon</translation>
+    </message>
+    <message>
+        <source>pass</source>
+        <translation>lihkostuvai</translation>
+    </message>
+    <message>
+        <source>plain text</source>
+        <translation>čielga teaksta</translation>
+    </message>
+    <message>
+        <source>ready</source>
+        <translation>gárvvis</translation>
+    </message>
+    <message>
+        <source>retired</source>
+        <translation>biddjon eret atnus</translation>
+    </message>
+    <message>
+        <source>revoked</source>
+        <translation>gessojuvvon ruovttoluotta</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/encryption</name>
+    <message>
+        <source>This value is encrypted. Sign in to read it: %url</source>
+        <translation>Dát árvu lea krypterejuvvon. Čálit sisa vai sáhtát lohkat dan: %url</translation>
+    </message>
+    <message>
+        <source>Your order %number was received. Its details are kept encrypted; read them after signing in: %url</source>
+        <translation>Du diŋgojupmi %number lea vuostáiváldon. Dan dieđut vurkejuvvojit krypterejuvvon; loga daid go leat čálihan sisa: %url</translation>
     </message>
 </context>
 </TS>

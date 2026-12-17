@@ -676,6 +676,34 @@
         <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
         <translation>ߣߌ ߌ ߞߊ߬ OK ߘߌߜ߳ߌ߸ ߛߍߓߍ߲ߦߐߙߐ ߣߌ߲ ߠߎ߬ ߓߍ߫ ߓߐ߫ ߞߌߟߊߛߌ ߘߐ߫. ߞߐߣߐߞߏ API ߣߌ GraphQL ߛߊߣߌߞߍߟߊߟߎ ߓߍ߫ ߊ߬ ߟߎ߬ ߡߊߙߊ߫ ߞߵߊ߬ ߟߎ߬ ߞߍ߫ ߛߍߓߍ߲ߦߐߙߐ ߞߐߙߐߟߎ ߘߌ߫ ߡߍ߲ ߠߎ߬ ߦߋ null ߞߊߟߊ߲ ߠߊ߫ ߝߏ߫ ߓߐߟߌ ߣߊ߬ߕߐ߫߸ ߏ߬ ߞߐ߫ ߊ߬ ߟߎ߬ ߓߍ߫ ߕߎ߲߬ ߠߊ߫:</translation>
     </message>
+    <message>
+        <source>Encrypt</source>
+        <translation>ߜ߳ߎ߲ߘߏߦߊ</translation>
+    </message>
+    <message>
+        <source>Exact match only</source>
+        <translation>ߓߍ߲ߢߐ߲߰ߦߊ ߕߌߢߍ ߘߐߙߐ߲</translation>
+    </message>
+    <message>
+        <source>Not indexed</source>
+        <translation>ߊ ߡߊ ߘߏ߲ ߢߌߣߌߟߌ ߛߓߍߟߌ ߘߐ</translation>
+    </message>
+    <message>
+        <source>Plain text (the index is not encrypted)</source>
+        <translation>ߛߍߓߍ߲ ߞߍߣߍ (ߢߌߣߌߟߌ ߛߓߍߟߌ ߡߊ ߜ߳ߎ߲ߘߏߦߊ)</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>ߢߌߣߌ</translation>
+    </message>
+    <message>
+        <source>Store the values of this attribute encrypted. Only users with the policy encryption/decrypt see them; search, sorting and object names do not use them.</source>
+        <translation>ߣߌ߲ ߊߕߌߙߌߓߌ ߤߊߞߍߟߎ ߡߊߙߊ ߜ߳ߎ߲ߘߏߦߊߣߍ߲ ߘߌ. encryption/decrypt ߝߊߙߊ߲ߝߊߛߌ ߕߌߜ߳ߌ ߟߎ߬ ߟߋ ߘߐߙߐ߲ ߦߋ߫ ߊ߬ߟߎ߬ ߦߋ߫; ߢߌߣߌߟߌ߸ ߓߏߟߏߘߊߗߏߜ߳ߏ ߣߌ ߝߍ߲ ߕߐߜ߳ߐߟߎ ߕߍ ߊ߬ߟߎ߬ ߟߊߓߊ߯ߙߊ ߟߊ.</translation>
+    </message>
+    <message>
+        <source>What the search index gets of an encrypted value.</source>
+        <translation>ߢߌߣߌߟߌ ߛߓߍߟߌ ߦߋ߫ ߡߍ߲ ߛߐߘߐ߲߫ ߤߊߞߍ ߜ߳ߎ߲ߘߏߦߊߣߍ߲ ߘߐ.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>
@@ -15536,6 +15564,14 @@ Note: The packages will not be uninstalled.</source>
     <message>
         <source>What the installation reports to install.exponential.earth, the last report, and the switch.</source>
         <translation>ߟߊ߬ߘߏ߬ߟߌ ߦߋ߫ ߡߍ߲ ߟߊߞߏߝߐ߫ install.exponential.earth ߡߊ߬߸ ߟߊ߬ߞߏ߬ߝߐ߬ߟߌ ߟߊߓߊ߲߸ ߣߌ߫ ߡߊ߬ߣߊ߬ߟߌ ߣߌ߫ ߝߊ߰ߟߌ ߞߐ߬ߟߐ߲߬ߘߐ.</translation>
+    </message>
+    <message>
+        <source>Encrypted attributes and form submissions, the keys, the drivers, the self-test and the audit.</source>
+        <translation>ߊߕߌߙߌߓߌ ߣߌ ߝߐߙߡߎ ߗߋߣߍ߲ ߜ߳ߎ߲ߘߏߦߊߣߍ߲ߠߎ߸ ߞߌߟߍߟߎ߸ ߘߌߓߊߜ߳ߊߟߎ߸ ߖߍߘߍ ߕߍߛߌ ߊߣߌ ߛߍߜ߳ߍߛߍߜ߳ߍߟߌ.</translation>
+    </message>
+    <message>
+        <source>Encryption</source>
+        <translation>ߜ߳ߎ߲ߘߏ</translation>
     </message>
 </context>
 <context>
@@ -87949,6 +87985,580 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>The setting could not be written to %file.</source>
         <translation>ߟߊ߬ߓߍ߲߬ߢߐ߲߰ߡߊ ߡߊ߫ ߛߋ߫ ߛߓߍ߫ ߟߊ߫ %file ߘߐ߫.</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/encryption</name>
+    <message>
+        <source>%count checks failed</source>
+        <translation>ߟߊߖߍߟߌ %count ߡߊ ߢߍ</translation>
+    </message>
+    <message>
+        <source>%count orders wait: ./console exp:encryption:shop:reencrypt --shop=%siteaccess --apply</source>
+        <translation>ߞߏߡߊ߲ߘߌ %count ߓߍ ߡߐ߬ߘߏ߲߬ ߘߐ: ./console exp:encryption:shop:reencrypt --shop=%siteaccess --apply</translation>
+    </message>
+    <message>
+        <source>%count orders were rewritten.</source>
+        <translation>ߞߏߡߊ߲ߘߌ %count ߛߓߍߣߍ߲ ߦߋ߫ ߞߎߘߊ ߘߌ.</translation>
+    </message>
+    <message>
+        <source>%count records</source>
+        <translation>ߕߐߜ߳ߐߛߍߓߍ߲ %count</translation>
+    </message>
+    <message>
+        <source>%days days</source>
+        <translation>ߕߌߟߋ %days</translation>
+    </message>
+    <message>
+        <source>A notice with a link</source>
+        <translation>ߞߎ߲ߣߊߝߏߣߌߘߌ ߣߌ ߛߌߙߌߟߊ߲ ߘߌ</translation>
+    </message>
+    <message>
+        <source>Account data: name, e-mail, addresses, phone, company, VAT id</source>
+        <translation>ߞߐ߲ߕߌ ߞߎ߲ߣߊߝߏߣߌ: ߕߐߜ߳ߐ߸ ߌߡߍߟߌ߸ ߊߘߌߙߍߛߌߟߎ߸ ߕߍߟߍߝߐߣߌ߸ ߞߏߡߔߊߣߌ߸ VAT ߝߙߍߕߍ</translation>
+    </message>
+    <message>
+        <source>Add a public key</source>
+        <translation>ߞߌߟߍ ߞߍߣߍ ߝߊߙߊ ߊ ߞߊ߲</translation>
+    </message>
+    <message>
+        <source>Add the key</source>
+        <translation>ߞߌߟߍ ߝߊߙߊ ߊ ߞߊ߲</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>ߓߍ߯</translation>
+    </message>
+    <message>
+        <source>An OpenPGP public key block, an SSH public key line (ssh-ed25519 or ssh-rsa) or an X.509 certificate (PEM). Never a private key.</source>
+        <translation>OpenPGP ߞߌߟߍ ߞߍߣߍ ߓߟߏߞߎ߸ SSH ߞߌߟߍ ߞߍߣߍ ߛߍߓߍ߲ (ssh-ed25519 ߥߟߊ ssh-rsa) ߥߟߊ X.509 ߛߙߍߘߍ (PEM). ߞߌߟߍ ߜ߳ߎ߲ߘߏ ߕߍ߫ ߊߓߊߘߊ.</translation>
+    </message>
+    <message>
+        <source>As rendered</source>
+        <translation>ߊ ߦߌߘߊߣߍ߲ ߦߏߡߊ߲߫</translation>
+    </message>
+    <message>
+        <source>Attribute</source>
+        <translation>ߊߕߌߙߌߓߌ</translation>
+    </message>
+    <message>
+        <source>Audit</source>
+        <translation>ߛߍߜ߳ߍߛߍߜ߳ߍߟߌ</translation>
+    </message>
+    <message>
+        <source>Back up the secret store key</source>
+        <translation>ߜ߳ߎ߲ߘߏ ߡߊߙߊߦߐߙߐ ߞߌߟߍ ߞߏߔߌ ߡߊߙߊ</translation>
+    </message>
+    <message>
+        <source>Check</source>
+        <translation>ߟߊߖߍ</translation>
+    </message>
+    <message>
+        <source>Choose a driver and a kind of key.</source>
+        <translation>ߘߌߓߊߜ߳ߊ ߘߏ߫ ߣߌ ߞߌߟߍ ߛߎߜ߳ߎߦߊ ߘߏ߫ ߛߎߜ߳ߊ߲ߘߌ.</translation>
+    </message>
+    <message>
+        <source>Choose the kind of key and paste its public part.</source>
+        <translation>ߞߌߟߍ ߛߎߜ߳ߎߦߊ ߛߎߜ߳ߊ߲ߘߌ߸ ߞߊ߬ ߊ ߞߍߣߍ ߝߊ߲ ߘߏ߲.</translation>
+    </message>
+    <message>
+        <source>Class</source>
+        <translation>ߞߌߟߊߛߌ</translation>
+    </message>
+    <message>
+        <source>Class attributes, form submissions and values of extensions stored encrypted, readable only with the policy encryption/decrypt. The keys live in the secret store.</source>
+        <translation>ߞߌߟߊߛߌ ߊߕߌߙߌߓߌߟߎ߸ ߝߐߙߡߎ ߗߋߣߍ߲ߠߎ ߣߌ ߘߝߊߟߌ ߤߊߞߍߟߎ ߡߊߙߊߣߍ߲ ߜ߳ߎ߲ߘߏߦߊߣߍ߲ ߘߌ߸ ߡߍ߲ ߠߎ߬ ߞߊߙߊ߲ ߞߍ ߟߊ encryption/decrypt ߝߊߙߊ߲ߝߊߛߌ ߘߐߙߐ߲ ߓߟߏ. ߞߌߟߍߟߎ ߓߍ ߜ߳ߎ߲ߘߏ ߡߊߙߊߦߐߙߐ ߘߐ.</translation>
+    </message>
+    <message>
+        <source>Context</source>
+        <translation>ߘߎ߲ߘߎ߲ߦߊ</translation>
+    </message>
+    <message>
+        <source>Create the tables</source>
+        <translation>ߕߊߓߌߟߌߟߎ ߘߌߟߊ߲</translation>
+    </message>
+    <message>
+        <source>Default driver</source>
+        <translation>ߘߌߓߊߜ߳ߊ ߓߊߖߎ</translation>
+    </message>
+    <message>
+        <source>Detail</source>
+        <translation>ߝߊߙߊߟߊ߲ߓߊߟߌ</translation>
+    </message>
+    <message>
+        <source>Does</source>
+        <translation>ߊ ߦߋ߫ ߡߍ߲ ߞߍ</translation>
+    </message>
+    <message>
+        <source>Driver</source>
+        <translation>ߘߌߓߊߜ߳ߊ</translation>
+    </message>
+    <message>
+        <source>Drivers</source>
+        <translation>ߘߌߓߊߜ߳ߊߟߎ</translation>
+    </message>
+    <message>
+        <source>E-mail search</source>
+        <translation>ߌߡߍߟߌ ߢߌߣߌߟߌ</translation>
+    </message>
+    <message>
+        <source>Encrypt the orders of this siteaccess</source>
+        <translation>ߣߌ߲ ߛߌߕߌ ߘߏ߲ߘߊ ߞߏߡߊ߲ߘߌߟߎ ߜ߳ߎ߲ߘߏߦߊ</translation>
+    </message>
+    <message>
+        <source>Encrypted class attributes</source>
+        <translation>ߞߌߟߊߛߌ ߊߕߌߙߌߓߌ ߜ߳ߎ߲ߘߏߦߊߣߍ߲ߠߎ</translation>
+    </message>
+    <message>
+        <source>Encryption</source>
+        <translation>ߜ߳ߎ߲ߘߏ</translation>
+    </message>
+    <message>
+        <source>Encryption audit</source>
+        <translation>ߜ߳ߎ߲ߘߏ ߛߍߜ߳ߍߛߍߜ߳ߍߟߌ</translation>
+    </message>
+    <message>
+        <source>Enter your password to change the shop encryption.</source>
+        <translation>ߌ ߟߊ ߜ߳ߎ߲ߘߏߘߊߢߍ ߛߓߍ ߞߊ߬ ߓߎߕߌߞߌ ߜ߳ߎ߲ߘߏ ߡߊߦߟߍ߬ߡߊ߲߬.</translation>
+    </message>
+    <message>
+        <source>Every check passed</source>
+        <translation>ߟߊߖߍߟߌ ߓߍ߯ ߢߍߣߊ</translation>
+    </message>
+    <message>
+        <source>Exact match only (customer list and lookups keep working)</source>
+        <translation>ߓߍ߲ߢߐ߲߰ߦߊ ߕߌߢߍ ߘߐߙߐ߲ (ߛߊ߲ߣߌߞߍߟߊ ߛߙߍߘߍ ߣߌ ߢߌߣߌߟߌߟߎ ߓߍ ߓߊߙߊ ߟߊ ߝߟߐ)</translation>
+    </message>
+    <message>
+        <source>Extra data of the account handler</source>
+        <translation>ߞߐ߲ߕߌ ߘߊߘߐߓߐߟߊ ߞߎ߲ߣߊߝߏߣߌ ߝߊߙߊߣߍ߲ߠߎ</translation>
+    </message>
+    <message>
+        <source>Fields</source>
+        <translation>ߛߍߓߍ߲ߦߐߙߐߟߎ</translation>
+    </message>
+    <message>
+        <source>Fingerprint</source>
+        <translation>ߓߏߟߏߞߐ߲ߣߌ ߕߊߡߊߛߌߦߍ߲</translation>
+    </message>
+    <message>
+        <source>Id</source>
+        <translation>ߝߙߍߕߍ</translation>
+    </message>
+    <message>
+        <source>If I switch it off: yes, decrypt the stored orders of this siteaccess</source>
+        <translation>ߣߌ ߒ ߘߏ߲߬ ߞߊ߬ ߊ ߓߐ ߓߊߙߊ ߟߊ: ߐߥߐ߸ ߣߌ߲ ߛߌߕߌ ߘߏ߲ߘߊ ߞߏߡߊ߲ߘߌ ߡߊߙߊߣߍ߲ߠߎ ߜ߳ߎ߲ߘߏ ߟߊߞߊ</translation>
+    </message>
+    <message>
+        <source>Key</source>
+        <translation>ߞߌߟߍ</translation>
+    </message>
+    <message>
+        <source>Key pair</source>
+        <translation>ߞߌߟߍ ߝߌߟߊ</translation>
+    </message>
+    <message>
+        <source>Keys</source>
+        <translation>ߞߌߟߍߟߎ</translation>
+    </message>
+    <message>
+        <source>Keys made, settings changed, values re-encrypted, and a summary of the decryptions of each request. Never a value, a key or an envelope. The same lines are in %file.</source>
+        <translation>ߞߌߟߍ ߘߌߟߊ߲ߣߍ߲ߠߎ߸ ߟߊߓߍ߲ ߡߊߦߟߍߡߊ߲ߣߍ߲ߠߎ߸ ߤߊߞߍ ߜ߳ߎ߲ߘߏߦߊߣߍ߲ ߞߎߘߊ ߟߎ߸ ߊߣߌ ߘߍߟߌߟߌ ߓߍ߯ ߟߊ ߜ߳ߎ߲ߘߏ ߟߊߞߊߟߌ ߖߊߕߍߓߐ. ߤߊߞߍ߸ ߞߌߟߍ ߥߟߊ ߓߙߊߟߌ ߕߍ߫ ߛߓߍ߫ ߊߓߊߘߊ. ߛߍߓߍ߲ ߞߋߟߋ߲ ߠߎ߬ ߓߍ %file ߘߐ.</translation>
+    </message>
+    <message>
+        <source>Kind</source>
+        <translation>ߛߎߜ߳ߎߦߊ</translation>
+    </message>
+    <message>
+        <source>Label</source>
+        <translation>ߕߐߜ߳ߐ</translation>
+    </message>
+    <message>
+        <source>Made</source>
+        <translation>ߘߌߟߊ߲ߣߊ</translation>
+    </message>
+    <message>
+        <source>Make a key</source>
+        <translation>ߞߌߟߍ ߘߏ߫ ߘߌߟߊ߲</translation>
+    </message>
+    <message>
+        <source>Make the key</source>
+        <translation>ߞߌߟߍ ߘߌߟߊ߲</translation>
+    </message>
+    <message>
+        <source>My encryption keys</source>
+        <translation>ߒ ߠߊ ߜ߳ߎ߲ߘߏ ߞߌߟߍߟߎ</translation>
+    </message>
+    <message>
+        <source>No class attribute is encrypted yet.</source>
+        <translation>ߞߌߟߊߛߌ ߊߕߌߙߌߓߌ ߛߌ߫ ߡߊ ߜ߳ߎ߲ߘߏߦߊ ߝߟߐ.</translation>
+    </message>
+    <message>
+        <source>No key yet. The site key is made on the first encryption.</source>
+        <translation>ߞߌߟߍ ߕߍ߫ ߦߋ߲߫ ߝߟߐ. ߛߌߕߌ ߞߌߟߍ ߦߋ߫ ߘߌߟߊ߲ ߟߊ ߜ߳ߎ߲ߘߏߦߊߟߌ ߝߟߐ ߘߐ.</translation>
+    </message>
+    <message>
+        <source>No record yet.</source>
+        <translation>ߕߐߜ߳ߐߛߍߓߍ߲ ߛߌ߫ ߕߍ߫ ߦߋ߲߫ ߝߟߐ.</translation>
+    </message>
+    <message>
+        <source>Not a public key of that kind.</source>
+        <translation>ߏ ߕߍ߫ ߛߎߜ߳ߎߦߊ ߣߌ߲ ߞߌߟߍ ߞߍߣߍ ߘߌ.</translation>
+    </message>
+    <message>
+        <source>Not kept</source>
+        <translation>ߊ ߡߊ ߡߊߙߊ</translation>
+    </message>
+    <message>
+        <source>Noted: the secret store key is backed up.</source>
+        <translation>ߊ ߛߓߍߣߍ߲߫: ߜ߳ߎ߲ߘߏ ߡߊߙߊߦߐߙߐ ߞߌߟߍ ߞߏߔߌ ߡߊߙߊߣߍ߲߫.</translation>
+    </message>
+    <message>
+        <source>Operation</source>
+        <translation>ߏߔߍߙߊߛߌߦߐ߲</translation>
+    </message>
+    <message>
+        <source>Option texts of basket and order items (e.g. an engraving)</source>
+        <translation>ߛߍߜ߳ߍ ߣߌ ߞߏߡߊ߲ߘߌ ߝߍ߲ߟߎ ߛߎߜ߳ߊ߲ߘߌߟߌ ߛߍߓߍ߲ߟߎ (ߡߌ߬ߘߊ߲߬ߞߏ߬: ߛߍߓߍ߲ ߛߊߛߊߣߍ߲)</translation>
+    </message>
+    <message>
+        <source>Order mails</source>
+        <translation>ߞߏߡߊ߲ߘߌ ߌߡߍߟߌߟߎ</translation>
+    </message>
+    <message>
+        <source>Order mails to receivers without a key</source>
+        <translation>ߞߏߡߊ߲ߘߌ ߌߡߍߟߌߟߎ ߛߐߘߐ߲ߓߊߟߌ ߞߌߟߍ ߕߍ߫ ߡߍ߲ ߠߊ߫</translation>
+    </message>
+    <message>
+        <source>Owner</source>
+        <translation>ߕߌߜ߳ߌ</translation>
+    </message>
+    <message>
+        <source>PHP</source>
+        <translation>PHP</translation>
+    </message>
+    <message>
+        <source>Pages with decrypted values</source>
+        <translation>ߢߍ ߡߍ߲ ߠߎ߬ ߓߍ ߤߊߞߍ ߜ߳ߎ߲ߘߏ ߟߊߞߊߣߍ߲ߠߎ ߘߌ</translation>
+    </message>
+    <message>
+        <source>Public key</source>
+        <translation>ߞߌߟߍ ߞߍߣߍ</translation>
+    </message>
+    <message>
+        <source>Remove personal data after (days, 0: keep)</source>
+        <translation>ߡߐ߰ ߓߘߍ ߞߎ߲ߣߊߝߏߣߌ ߓߐߛߌ ߞߐ (ߕߌߟߋߟߎ߸ 0: ߊ ߡߊߙߊ)</translation>
+    </message>
+    <message>
+        <source>Result</source>
+        <translation>ߖߊߊߓߌ</translation>
+    </message>
+    <message>
+        <source>Retention</source>
+        <translation>ߡߊߙߊߟߌ ߕߎߡߊ</translation>
+    </message>
+    <message>
+        <source>Retire</source>
+        <translation>ߟߊߓߊ߲</translation>
+    </message>
+    <message>
+        <source>Revoke</source>
+        <translation>ߓߐ ߓߊߙߊ ߟߊ</translation>
+    </message>
+    <message>
+        <source>Run the self-test</source>
+        <translation>ߖߍߘߍ ߕߍߛߌ ߞߍ</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>ߡߊߙߊ</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>ߢߌߣߌ</translation>
+    </message>
+    <message>
+        <source>Secret</source>
+        <translation>ߜ߳ߎ߲ߘߏ</translation>
+    </message>
+    <message>
+        <source>Secret parts are in the secret store and never shown. A retired key still decrypts what it encrypted.</source>
+        <translation>ߜ߳ߎ߲ߘߏ ߝߊ߲ߟߎ ߓߍ ߜ߳ߎ߲ߘߏ ߡߊߙߊߦߐߙߐ ߘߐ߸ ߊ߬ߟߎ߬ ߕߍ߫ ߦߌߘߊ߫ ߊߓߊߘߊ. ߞߌߟߍ ߟߊߓߊ߲ߣߍ߲ ߦߋ߫ ߊ ߕߎߡߊ ߜ߳ߎ߲ߘߏߦߊߣߍ߲ ߟߊߞߊ ߟߊ ߝߟߐ.</translation>
+    </message>
+    <message>
+        <source>Secret store</source>
+        <translation>ߜ߳ߎ߲ߘߏ ߡߊߙߊߦߐߙߐ</translation>
+    </message>
+    <message>
+        <source>Secret: encrypts and decrypts (the site key). Key pair: anyone with the public part encrypts, only this site decrypts. Signing: signatures.</source>
+        <translation>ߜ߳ߎ߲ߘߏ: ߊ ߦߋ߫ ߜ߳ߎ߲ߘߏߦߊ ߟߊ ߊߣߌ ߟߊߞߊ ߟߊ (ߛߌߕߌ ߞߌߟߍ). ߞߌߟߍ ߝߌߟߊ: ߞߍߣߍ ߝߊ߲ ߕߌߜ߳ߌ ߓߍ߯ ߦߋ߫ ߜ߳ߎ߲ߘߏߦߊ ߟߊ߸ ߣߌ߲ ߛߌߕߌ ߘߐߙߐ߲ ߟߋ ߦߋ߫ ߟߊߞߊ ߟߊ. ߕߐߜ߳ߐߛߓߍߟߌ: ߕߐߜ߳ߐߛߓߍߟߎ.</translation>
+    </message>
+    <message>
+        <source>Self-test</source>
+        <translation>ߖߍߘߍ ߕߍߛߌ</translation>
+    </message>
+    <message>
+        <source>Setup</source>
+        <translation>ߟߊߓߍ߲ߣߌ</translation>
+    </message>
+    <message>
+        <source>Shop encryption</source>
+        <translation>ߓߎߕߌߞߌ ߜ߳ߎ߲ߘߏ</translation>
+    </message>
+    <message>
+        <source>Shop encryption of %siteaccess</source>
+        <translation>%siteaccess ߓߎߕߌߞߌ ߜ߳ߎ߲ߘߏ</translation>
+    </message>
+    <message>
+        <source>Signing</source>
+        <translation>ߕߐߜ߳ߐߛߓߍߟߌ</translation>
+    </message>
+    <message>
+        <source>Site key</source>
+        <translation>ߛߌߕߌ ߞߌߟߍ</translation>
+    </message>
+    <message>
+        <source>Siteaccess</source>
+        <translation>ߛߌߕߌ ߘߏ߲ߘߊ</translation>
+    </message>
+    <message>
+        <source>Siteaccesses</source>
+        <translation>ߛߌߕߌ ߘߏ߲ߘߊߟߎ</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>ߖߊ߯ߓߌ</translation>
+    </message>
+    <message>
+        <source>Switching off decrypts the stored orders of %siteaccess. Tick the confirmation to do it.</source>
+        <translation>ߊ ߓߐߟߌ ߓߊߙߊ ߟߊ ߦߋ߫ %siteaccess ߞߏߡߊ߲ߘߌ ߡߊߙߊߣߍ߲ߠߎ ߜ߳ߎ߲ߘߏ ߟߊߞߊ ߟߊ. ߛߐ߲ߟߌ ߓߊߕߏ ߛߎߜ߳ߊ߲ߘߌ ߞߊ߬ ߏ ߞߍ.</translation>
+    </message>
+    <message>
+        <source>Switching on encrypts the existing orders too, in the background when the job queue runs. Payment gateways and order mails get the order before it is stored.</source>
+        <translation>ߊ ߘߏ߲ߟߌ ߓߊߙߊ ߟߊ ߦߋ߫ ߞߏߡߊ߲ߘߌ ߡߍ߲ ߠߎ߬ ߓߍ ߦߋ߲߬ ߝߣߊ߫ ߜ߳ߎ߲ߘߏߦߊ ߟߊ߸ ߞߐߝߍ ߟߊ ߓߊߙߊ ߡߊߞߐߣߐߣߌ ߘߊ߫ ߓߊߙߊ ߟߊ ߕߎߡߊ ߡߍ߲. ߛߊߙߊߟߌ ߛߌߟߊߟߎ ߣߌ ߞߏߡߊ߲ߘߌ ߌߡߍߟߌߟߎ ߦߋ߫ ߞߏߡߊ߲ߘߌ ߛߐߘߐ߲ ߟߊ ߝߟߐ߫ ߊ ߡߊߙߊߟߌ ߢߍ.</translation>
+    </message>
+    <message>
+        <source>Tables are missing</source>
+        <translation>ߕߊߓߌߟߌߟߎ ߕߍ߫ ߦߋ߲</translation>
+    </message>
+    <message>
+        <source>That is a private key. Paste only the public key; keep the private key to yourself.</source>
+        <translation>ߏ ߦߋ߫ ߞߌߟߍ ߜ߳ߎ߲ߘߏ ߘߌ. ߞߌߟߍ ߞߍߣߍ ߘߐߙߐ߲ ߘߏ߲߫; ߌ ߟߊ ߞߌߟߍ ߜ߳ߎ߲ߘߏ ߡߊߙߊ ߌ ߖߍߘߍ ߓߟߏ.</translation>
+    </message>
+    <message>
+        <source>The encryption system needs its tables and the secret store. ./console exp:upgrade --apply creates them, or:</source>
+        <translation>ߜ߳ߎ߲ߘߏ ߛߎߡߊ߲ߞߊ߲ ߦߋ߫ ߊ ߟߊ ߕߊߓߌߟߌߟߎ ߣߌ ߜ߳ߎ߲ߘߏ ߡߊߙߊߦߐߙߐ ߝߍ߬. ./console exp:upgrade --apply ߦߋ߫ ߊ߬ߟߎ߬ ߘߌߟߊ߲ ߠߊ߫߸ ߥߟߊ:</translation>
+    </message>
+    <message>
+        <source>The existing orders are rewritten in the background (Setup &gt; Job queue).</source>
+        <translation>ߞߏߡߊ߲ߘߌ ߡߍ߲ ߠߎ߬ ߓߍ ߦߋ߲߬߸ ߏ߬ߟߎ߬ ߦߋ߫ ߛߓߍ߫ ߟߊ ߞߎߘߊ ߘߌ ߞߐߝߍ ߟߊ (ߟߊߓߍ߲ߣߌ &gt; ߓߊߙߊ ߡߊߞߐߣߐߣߌ).</translation>
+    </message>
+    <message>
+        <source>The key %id is retired: it still decrypts what it encrypted, nothing new is encrypted with it.</source>
+        <translation>ߞߌߟߍ %id ߟߊߓߊ߲ߣߍ߲߫: ߊ ߦߋ߫ ߊ ߕߎߡߊ ߜ߳ߎ߲ߘߏߦߊߣߍ߲ ߟߊߞߊ ߟߊ ߝߟߐ߸ ߝߍ߲ ߞߎߘߊ ߛߌ߫ ߕߍߣߊ߫ ߜ߳ߎ߲ߘߏߦߊ ߊ ߟߊ߫.</translation>
+    </message>
+    <message>
+        <source>The key %id was added.</source>
+        <translation>ߞߌߟߍ %id ߝߊߙߊߣߍ߲߫ ߊ ߞߊ߲.</translation>
+    </message>
+    <message>
+        <source>The key %id was made. Its secret part is in the secret store: back up the secret store key with the database.</source>
+        <translation>ߞߌߟߍ %id ߘߌߟߊ߲ߣߍ߲߫. ߊ ߜ߳ߎ߲ߘߏ ߝߊ߲ ߓߍ ߜ߳ߎ߲ߘߏ ߡߊߙߊߦߐߙߐ ߘߐ: ߜ߳ߎ߲ߘߏ ߡߊߙߊߦߐߙߐ ߞߌߟߍ ߞߏߔߌ ߡߊߙߊ ߞߎ߲ߣߊߝߏߣߌߛߏ ߝߍ߬.</translation>
+    </message>
+    <message>
+        <source>The key %id was revoked: nothing is encrypted to it any more.</source>
+        <translation>ߞߌߟߍ %id ߓߐߙߊ ߓߊߙߊ ߟߊ: ߝߍ߲ ߛߌ߫ ߕߍߣߊ߫ ߜ߳ߎ߲ߘߏߦߊ ߊ ߦߋ߫ ߕߎ߬ߎ߲.</translation>
+    </message>
+    <message>
+        <source>The key %key was made automatically. Every encrypted value depends on the secret store key (EXP_SECRET_KEY or var/secrets/exp_secret.key): keep a copy of it with every database backup, in a safe place of its own.</source>
+        <translation>ߞߌߟߍ %key ߘߌߟߊ߲ߣߍ߲߫ ߊ ߖߍߘߍ ߡߊ. ߤߊߞߍ ߜ߳ߎ߲ߘߏߦߊߣߍ߲ ߓߍ߯ ߓߍ ߜ߳ߎ߲ߘߏ ߡߊߙߊߦߐߙߐ ߞߌߟߍ ߟߋ ߞߊ߲߬ (EXP_SECRET_KEY ߥߟߊ var/secrets/exp_secret.key): ߊ ߞߏߔߌ ߡߊߙߊ ߞߎ߲ߣߊߝߏߣߌߛߏ ߞߏߔߌ ߓߍ߯ ߝߍ߬߸ ߦߐߙߐ ߟߊߓߊ߲ߓߊߟߌ ߘߐ ߊ ߖߍߘߍ ߘߐ.</translation>
+    </message>
+    <message>
+        <source>The key could not be kept.</source>
+        <translation>ߞߌߟߍ ߡߊ ߛߐ߬ߘߐ߲߬ ߡߊߙߊ ߟߊ.</translation>
+    </message>
+    <message>
+        <source>The key could not be made: %reason</source>
+        <translation>ߞߌߟߍ ߡߊ ߛߐ߬ߘߐ߲߬ ߘߌߟߊ߲ ߠߊ: %reason</translation>
+    </message>
+    <message>
+        <source>The key is backed up</source>
+        <translation>ߞߌߟߍ ߞߏߔߌ ߡߊߙߊߣߍ߲߫</translation>
+    </message>
+    <message>
+        <source>The personal data of the orders of a shop siteaccess stored encrypted under its own key. Off by default; one switch per siteaccess.</source>
+        <translation>ߓߎߕߌߞߌ ߛߌߕߌ ߘߏ߲ߘߊ ߞߏߡߊ߲ߘߌߟߎ ߞߎ߲ߣߊߝߏߣߌ ߡߊߙߊߣߍ߲ ߜ߳ߎ߲ߘߏߦߊߣߍ߲ ߘߌ ߊ ߖߍߘߍ ߞߌߟߍ ߓߟߏ. ߊ ߕߍ ߓߊߙߊ ߟߊ ߓߊߖߎ ߘߐ߫; ߘߏ߲ߟߌ ߞߋߟߋ߲ ߛߌߕߌ ߘߏ߲ߘߊ ߓߍ߯ ߦߋ߫.</translation>
+    </message>
+    <message>
+        <source>The settings could not be written: %reason</source>
+        <translation>ߟߊߓߍ߲ߟߎ ߡߊ ߛߐ߬ߘߐ߲߬ ߛߓߍ߫ ߟߊ: %reason</translation>
+    </message>
+    <message>
+        <source>The shop encryption of %siteaccess was saved.</source>
+        <translation>%siteaccess ߓߎߕߌߞߌ ߜ߳ߎ߲ߘߏ ߡߊߙߊߣߍ߲߫.</translation>
+    </message>
+    <message>
+        <source>The siteaccess’s own key (made on first use)</source>
+        <translation>ߛߌߕߌ ߘߏ߲ߘߊ ߖߍߘߍ ߞߌߟߍ (ߊ ߦߋ߫ ߘߌߟߊ߲ ߠߊ ߟߊߓߊ߯ߙߊߟߌ ߝߟߐ ߘߐ)</translation>
+    </message>
+    <message>
+        <source>The table exp_encryption_audit is missing: ./console exp:upgrade --apply.</source>
+        <translation>ߕߊߓߌߟߌ exp_encryption_audit ߕߍ߫ ߦߋ߲: ./console exp:upgrade --apply.</translation>
+    </message>
+    <message>
+        <source>The tables were created.</source>
+        <translation>ߕߊߓߌߟߌߟߎ ߘߌߟߊ߲ߣߍ߲߫.</translation>
+    </message>
+    <message>
+        <source>Tick the box beside the key to retire it.</source>
+        <translation>ߞߌߟߍ ߘߊߝߍ ߓߊߕߏ ߛߎߜ߳ߊ߲ߘߌ ߞߊ߬ ߊ ߟߊߓߊ߲.</translation>
+    </message>
+    <message>
+        <source>Time</source>
+        <translation>ߥߊߕߌ</translation>
+    </message>
+    <message>
+        <source>Turned on with the Encrypt checkbox of the class edit. ./console exp:encryption:reencrypt --class-attribute=&lt;id&gt; --apply encrypts the values stored before.</source>
+        <translation>ߊ ߦߋ߫ ߘߏ߲߫ ߓߊߙߊ ߟߊ ߞߌߟߊߛߌ ߡߊߦߟߍߡߊ߲ߠߌ ߜ߳ߎ߲ߘߏߦߊ ߓߊߕߏ ߟߋ ߟߊ߫. ./console exp:encryption:reencrypt --class-attribute=&lt;id&gt; --apply ߦߋ߫ ߤߊߞߍ ߡߊߙߊߣߍ߲ ߝߟߐ ߟߎ߬ ߜ߳ߎ߲ߘߏߦߊ ߟߊ.</translation>
+    </message>
+    <message>
+        <source>User</source>
+        <translation>ߓߊߙߊߞߍߟߊ</translation>
+    </message>
+    <message>
+        <source>Uses</source>
+        <translation>ߊ ߓߋ ߓߊߙߊ ߞߍ ߣߌ</translation>
+    </message>
+    <message>
+        <source>Values</source>
+        <translation>ߤߊߞߍߟߎ</translation>
+    </message>
+    <message>
+        <source>When</source>
+        <translation>ߥߊߕߌ ߖߎߡߍ߲</translation>
+    </message>
+    <message>
+        <source>Yes, retire %id</source>
+        <translation>ߐߥߐ߸ %id ߟߊߓߊ߲</translation>
+    </message>
+    <message>
+        <source>You have no key yet.</source>
+        <translation>ߞߌߟߍ ߕߍ߫ ߌ ߓߟߏ ߝߟߐ.</translation>
+    </message>
+    <message>
+        <source>Your password (verify it’s you)</source>
+        <translation>ߌ ߟߊ ߜ߳ߎ߲ߘߏߘߊߢߍ (ߊ ߛߐ߲ ߞߏ ߌߟߋ ߘߌ)</translation>
+    </message>
+    <message>
+        <source>Your public keys: mail and values for you are encrypted to them, and only you can read them with your private key.</source>
+        <translation>ߌ ߟߊ ߞߌߟߍ ߞߍߣߍߟߎ: ߌߡߍߟߌ ߣߌ ߤߊߞߍ ߡߍ߲ ߠߎ߬ ߦߋ߫ ߌ ߦߋ߫߸ ߏ߬ߟߎ߬ ߦߋ߫ ߜ߳ߎ߲ߘߏߦߊ ߟߊ ߊ߬ߟߎ߬ ߟߊ߫߸ ߌߟߋ ߘߐߙߐ߲ ߟߋ ߛߋ߫ ߘߊ߫ ߏ߬ߟߎ߬ ߞߊߙߊ߲߫ ߌ ߟߊ ߞߌߟߍ ߜ߳ߎ߲ߘߏ ߟߊ߫.</translation>
+    </message>
+    <message>
+        <source>active</source>
+        <translation>ߊ ߓߋ ߓߊߙߊ ߟߊ</translation>
+    </message>
+    <message>
+        <source>and the table exp_encryption_audit</source>
+        <translation>ߊߣߌ ߕߊߓߌߟߌ exp_encryption_audit</translation>
+    </message>
+    <message>
+        <source>as rendered</source>
+        <translation>ߊ ߦߌߘߊߣߍ߲ ߦߏߡߊ߲߫</translation>
+    </message>
+    <message>
+        <source>available</source>
+        <translation>ߊ ߓߋ ߛߐߙߐ</translation>
+    </message>
+    <message>
+        <source>cached like any page</source>
+        <translation>ߊ ߦߋ߫ ߞߊߛߌ ߘߐ ߢߍ ߓߍ߯ ߦߏߡߊ߲߫</translation>
+    </message>
+    <message>
+        <source>encrypted or notice</source>
+        <translation>ߜ߳ߎ߲ߘߏߦߊߣߍ߲ ߥߟߊ ߞߎ߲ߣߊߝߏߣߌߘߌ</translation>
+    </message>
+    <message>
+        <source>exact match only</source>
+        <translation>ߓߍ߲ߢߐ߲߰ߦߊ ߕߌߢߍ ߘߐߙߐ߲</translation>
+    </message>
+    <message>
+        <source>fail</source>
+        <translation>ߊ ߡߊ ߢߍ</translation>
+    </message>
+    <message>
+        <source>kept</source>
+        <translation>ߡߊߙߊߣߍ߲߫</translation>
+    </message>
+    <message>
+        <source>kept by no cache</source>
+        <translation>ߞߊߛߌ ߛߌ߫ ߡߊ ߊ ߡߊߙߊ</translation>
+    </message>
+    <message>
+        <source>kept by the browser only</source>
+        <translation>ߥߍߓߎ ߦߊߟߊߟߊ߲ ߘߐߙߐ߲ ߓߘߊ߫ ߊ ߡߊߙߊ</translation>
+    </message>
+    <message>
+        <source>key file</source>
+        <translation>ߞߌߟߍ ߝߌߛߌߦߋ</translation>
+    </message>
+    <message>
+        <source>made on the first encryption</source>
+        <translation>ߊ ߦߋ߫ ߘߌߟߊ߲ ߠߊ ߜ߳ߎ߲ߘߏߦߊߟߌ ߝߟߐ ߘߐ</translation>
+    </message>
+    <message>
+        <source>missing</source>
+        <translation>ߊ ߕߍ ߦߋ߲</translation>
+    </message>
+    <message>
+        <source>not available</source>
+        <translation>ߊ ߕߍ ߛߐߙߐ</translation>
+    </message>
+    <message>
+        <source>not indexed</source>
+        <translation>ߊ ߡߊ ߘߏ߲ ߢߌߣߌߟߌ ߛߓߍߟߌ ߘߐ</translation>
+    </message>
+    <message>
+        <source>off</source>
+        <translation>ߊ ߕߍ ߓߊߙߊ ߟߊ</translation>
+    </message>
+    <message>
+        <source>off: nothing new is encrypted</source>
+        <translation>ߊ ߕߍ ߓߊߙߊ ߟߊ: ߝߍ߲ ߞߎߘߊ ߛߌ߫ ߕߍ߫ ߜ߳ߎ߲ߘߏߦߊ ߟߊ</translation>
+    </message>
+    <message>
+        <source>on</source>
+        <translation>ߊ ߓߋ ߓߊߙߊ ߟߊ</translation>
+    </message>
+    <message>
+        <source>pass</source>
+        <translation>ߊ ߢߍߣߊ</translation>
+    </message>
+    <message>
+        <source>plain text</source>
+        <translation>ߛߍߓߍ߲ ߞߍߣߍ</translation>
+    </message>
+    <message>
+        <source>ready</source>
+        <translation>ߊ ߟߊߛߌߣߌߣߍ߲߫</translation>
+    </message>
+    <message>
+        <source>retired</source>
+        <translation>ߊ ߟߊߓߊ߲ߣߍ߲߫</translation>
+    </message>
+    <message>
+        <source>revoked</source>
+        <translation>ߓߐߙߊ ߓߊߙߊ ߟߊ</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/encryption</name>
+    <message>
+        <source>This value is encrypted. Sign in to read it: %url</source>
+        <translation>ߣߌ߲ ߤߊߞߍ ߜ߳ߎ߲ߘߏߦߊߣߍ߲߫. ߘߏ߲ ߞߊ߬ ߊ ߞߊߙߊ߲: %url</translation>
+    </message>
+    <message>
+        <source>Your order %number was received. Its details are kept encrypted; read them after signing in: %url</source>
+        <translation>ߌ ߟߊ ߞߏߡߊ߲ߘߌ %number ߛߐߘߐ߲ߣߍ߲߫. ߊ ߝߊߙߊߟߊ߲ߓߊߟߌ ߡߊߙߊߣߍ߲ ߜ߳ߎ߲ߘߏߦߊߣߍ߲ ߘߌ; ߊ߬ߟߎ߬ ߞߊߙߊ߲߫ ߌ ߘߏ߲ ߣߍ߲ ߞߐ: %url</translation>
     </message>
 </context>
 </TS>
