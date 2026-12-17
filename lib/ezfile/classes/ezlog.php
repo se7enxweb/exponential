@@ -31,6 +31,12 @@ class eZLog
     */
     static function write( $message, $logName = 'common.log', $dir = 'var/log' )
     {
+        // #16915: site.ini [DebugSettings] LogOutput=stderr|both sends the entry to standard error (expLogStream)
+        expLogStream::write( 'info', $logName, $message );
+        if ( !expLogStream::writesFiles() )
+        {
+            return;
+        }
         // The default directory is the one eZDebug writes to: the log directory of the site when site.ini
         // [FileSettings] UseGlobalLogDir is disabled (multi-site hosting), var/log otherwise.
         if ( $dir === 'var/log' || $dir === 'var/log/' )
@@ -62,7 +68,7 @@ class eZLog
             $logMessage .= "[ " . self::siteAccessName() . " ]";
             $logMessage .= '[ ' . self::requestContext() . ' ]';
             // One entry, one line: a line break in the message (a user name, a URL) would forge further entries
-            $logMessage .= ' ' . self::oneLine( $message ) . "\n";
+            $logMessage .= ' ' . self::oneLine( expLogStream::mask( (string)$message, expLogStream::secrets() ) ) . "\n";
             @fwrite( $logFile, $logMessage );
             @fclose( $logFile );
             if ( !$fileExisted )
@@ -168,6 +174,11 @@ class eZLog
     */
     static function writeStorageLog( $name, $dir = false )
     {
+        expLogStream::write( 'info', 'storage.log', ( $dir !== false ? rtrim( $dir, '/' ) . '/' : '' ) . $name );
+        if ( !expLogStream::writesFiles() )
+        {
+            return;
+        }
         $ini = eZINI::instance();
         // The log directory of the site; site.ini [FileSettings] LogDir may be an absolute path
         $logDirectory = eZSys::logDirectory();

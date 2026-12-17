@@ -20,7 +20,9 @@ class ezpRestAuthProvider implements ezpRestProviderInterface
         $routes = array(
             'basicAuth'    => new ezpMvcRailsRoute( '/http-basic-auth', 'ezpRestAuthController', ezpMvcRailsRoute::anyMethod( 'basicAuth' ) ),
             'oauthLogin'   => new ezpMvcRailsRoute( '/oauth/login', 'ezpRestAuthController', ezpMvcRailsRoute::anyMethod( 'oauthRequired' ) ),
-            'oauthToken'   => new ezpMvcRailsRoute( '/oauth/token', 'ezpRestOauthTokenController', array( 'http-post' => 'handleRequest' ))
+            'oauthToken'   => new ezpMvcRailsRoute( '/oauth/token', 'ezpRestOauthTokenController', array( 'http-post' => 'handleRequest' )),
+            // OAuth 2.0 Authorization Server Metadata (RFC 8414); /.well-known/oauth-authorization-server is routed here
+            'oauthMetadata' => new ezpMvcRailsRoute( '/oauth/metadata', 'expOAuthMetadataController', array( 'http-get' => 'metadata' ) )
         );
         return $routes;
     }

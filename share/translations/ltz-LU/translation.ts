@@ -668,6 +668,42 @@
         <source>OK stores the class and updates its objects; Apply stores it and keeps the form open; Cancel throws away the changes and goes back to the page you came from.</source>
         <translation>OK späichert d'Klass an aktualiséiert hir Objeten; Uwenden späichert se a léisst de Formulaire op; Ofbriechen verwerft d'Ännerungen a geet zréck op d'Säit, vun där Dir koumt.</translation>
     </message>
+    <message>
+        <source>Removing fields changes the API contract.</source>
+        <translation>D&apos;Ewechhuele vu Felder ännert den API-Kontrakt.</translation>
+    </message>
+    <message>
+        <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
+        <translation>Wann Dir op OK dréckt, verloossen dës Felder d&apos;Klass. Clientë vun der Inhalts-API a vu GraphQL behalen se als veralt Felder, déi null liesen, bis zur nächster Versioun, duerno sinn se fort:</translation>
+    </message>
+    <message>
+        <source>Encrypt</source>
+        <translation>Verschlësselen</translation>
+    </message>
+    <message>
+        <source>Exact match only</source>
+        <translation>Just exakt Iwwereneestëmmung</translation>
+    </message>
+    <message>
+        <source>Not indexed</source>
+        <translation>Net indexéiert</translation>
+    </message>
+    <message>
+        <source>Plain text (the index is not encrypted)</source>
+        <translation>Kloertext (den Index ass net verschlësselt)</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Sich</translation>
+    </message>
+    <message>
+        <source>Store the values of this attribute encrypted. Only users with the policy encryption/decrypt see them; search, sorting and object names do not use them.</source>
+        <translation>D'Wäerter vun dësem Attribut verschlësselt späicheren. Just Benotzer mat der Politik encryption/decrypt gesinn se; Sich, Sortéierung an Objetnimm benotze se net.</translation>
+    </message>
+    <message>
+        <source>What the search index gets of an encrypted value.</source>
+        <translation>Wat de Sichindex vun engem verschlësselte Wäert kritt.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>
@@ -15528,6 +15564,14 @@ Hiweis: D'Packagen ginn net desinstalléiert.</translation>
     <message>
         <source>What the installation reports to install.exponential.earth, the last report, and the switch.</source>
         <translation>Wat dës Installatioun un install.exponential.earth mellt, de leschte Bericht an de Schalter.</translation>
+    </message>
+    <message>
+        <source>Encrypted attributes and form submissions, the keys, the drivers, the self-test and the audit.</source>
+        <translation>Verschlësselt Attributer a Formulaire-Iwwermëttlungen, d'Schlësselen, d'Treiber, de Selbsttest an den Audit.</translation>
+    </message>
+    <message>
+        <source>Encryption</source>
+        <translation>Verschlësselung</translation>
     </message>
 </context>
 <context>
@@ -55178,6 +55222,14 @@ E-Mail-Adress geschéckt. Follegt den Instruktiounen an där E-Mail, fir
         <source>The application %application_name% has requested access to this website on your behalf.</source>
         <translation>D'Applikatioun %application_name% huet a Ärem Numm Zougang zu dëser Websäit ugefrot.</translation>
     </message>
+    <message>
+        <source>After you authorize it, you are sent back to %target.</source>
+        <translation>Nodeems Dir se autoriséiert hutt, gitt Dir op %target zréckgeschéckt.</translation>
+    </message>
+    <message>
+        <source>an app on this device</source>
+        <translation>eng App op dësem Apparat</translation>
+    </message>
 </context>
 <context>
     <name>extension/oauth/authorize</name>
@@ -62145,6 +62197,42 @@ Dir musst d'Klass vum Knuet mat der Tauschfunktioun änneren.</translation>
         <source>The endpoint URI must be an absolute address, such as https://app.example.com/callback.</source>
         <translation>D'Endpunkt-URI muss eng absolut Adress sinn, zum Beispill https://app.example.com/callback.</translation>
     </message>
+    <message>
+        <source>Client type</source>
+        <translation>Client-Typ</translation>
+    </message>
+    <message>
+        <source>Confidential: a server application that keeps a client secret</source>
+        <translation>Vertraulech: eng Serverapplikatioun, déi e Client-Geheimnis bewaart</translation>
+    </message>
+    <message>
+        <source>Public: a mobile, desktop or browser application without a secret</source>
+        <translation>Ëffentlech: eng Handy-, Desktop- oder Browserapplikatioun ouni Geheimnis</translation>
+    </message>
+    <message>
+        <source>A public client has no secret and must sign users in with PKCE (S256). Choose it for apps installed on devices and for single-page web applications. The type cannot be changed later.</source>
+        <translation>En ëffentleche Client huet kee Geheimnis a muss Benotzer mat PKCE (S256) umellen. Wielt en fir Appen, déi op Apparater installéiert sinn, a fir Single-Page-Webapplikatiounen. Den Typ kann herno net méi geännert ginn.</translation>
+    </message>
+    <message>
+        <source>Leave empty for a random identifier. A public application that is the same everywhere, such as the Exponential App, uses a fixed one (exponential-app): 3 to 64 letters, digits, dots, hyphens or underscores.</source>
+        <translation>Eidel loossen fir e zoufällegen Identifiant. Eng ëffentlech Applikatioun, déi iwwerall d&apos;selwecht ass, wéi d&apos;Exponential App, benotzt e fixen (exponential-app): 3 bis 64 Buschtawen, Zifferen, Punkten, Bindestrécher oder Ënnerstrécher.</translation>
+    </message>
+    <message>
+        <source>Redirect URIs</source>
+        <translation>Weiderleedungs-URIen</translation>
+    </message>
+    <message>
+        <source>One address per line. Authorization codes and tokens are only ever sent to one of these addresses, compared exactly; an http address on 127.0.0.1 or [::1] matches with any port (desktop applications). A public client may use https, a loopback address or a scheme in reverse domain order, such as com.example.app:/oauth/callback.</source>
+        <translation>Eng Adress pro Zeil. Autorisatiounscoden an Tokens ginn nëmmen un eng vun dësen Adressen geschéckt, exakt verglach; eng http-Adress op 127.0.0.1 oder [::1] passt mat all Port (Desktopapplikatiounen). En ëffentleche Client däerf https, eng Loopback-Adress oder e Schema an ëmgedréinter Domain-Reiefolleg benotzen, wéi com.example.app:/oauth/callback.</translation>
+    </message>
+    <message>
+        <source>None: a public client (PKCE with S256)</source>
+        <translation>Keng: en ëffentleche Client (PKCE mat S256)</translation>
+    </message>
+    <message>
+        <source>Name the application, choose its type and give the addresses it receives users back at after they authorized it. Its client identifier and, for a confidential client, its secret are made when you store it, and shown on its page.</source>
+        <translation>Gitt der Applikatioun en Numm, wielt hiren Typ a gitt d&apos;Adressen un, op déi si d&apos;Benotzer no hirer Autorisatioun zréckschéckt. Hire Client-Identifiant an, fir e vertraulechen Client, hiert Geheimnis ginn beim Späichere gemaach an op hirer Säit gewisen.</translation>
+    </message>
 </context>
 <context>
     <name>design/standard/apikey</name>
@@ -62419,6 +62507,22 @@ Dir musst d'Klass vum Knuet mat der Tauschfunktioun änneren.</translation>
     <message>
         <source>The key "%name" is revoked. Requests with it are refused from now on.</source>
         <translation>De Schlëssel "%name" ass widderruff. Ufroe domat ginn elo refuséiert.</translation>
+    </message>
+    <message>
+        <source>Content classes</source>
+        <translation>Inhaltsklassen</translation>
+    </message>
+    <message>
+        <source>Sections</source>
+        <translation>Sektiounen</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every class you may read. Chosen: only these, in every API and in the contract the key reads.</source>
+        <translation>Näischt ausgewielt: de Schlëssel erreecht all Klass, déi Dir liese dierft. Ausgewielt: nëmmen dës, an all API an am Kontrakt, deen de Schlëssel liest.</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every section you may read. Chosen: only content in these sections.</source>
+        <translation>Näischt ausgewielt: de Schlëssel erreecht all Sektioun, déi Dir liese dierft. Ausgewielt: nëmmen Inhalt an dëse Sektiounen.</translation>
     </message>
 </context>
 <context>
@@ -87925,6 +88029,580 @@ Dir musst d'Klass vum Knuet mat der Tauschfunktioun änneren.</translation>
     <message>
         <source>The setting could not be written to %file.</source>
         <translation>D'Astellung konnt net an %file geschriwwe ginn.</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/encryption</name>
+    <message>
+        <source>%count checks failed</source>
+        <translation>%count Kontrolle sinn net gelongen</translation>
+    </message>
+    <message>
+        <source>%count orders wait: ./console exp:encryption:shop:reencrypt --shop=%siteaccess --apply</source>
+        <translation>%count Bestellunge waarden: ./console exp:encryption:shop:reencrypt --shop=%siteaccess --apply</translation>
+    </message>
+    <message>
+        <source>%count orders were rewritten.</source>
+        <translation>%count Bestellunge goufen nei geschriwwen.</translation>
+    </message>
+    <message>
+        <source>%count records</source>
+        <translation>%count Androungen</translation>
+    </message>
+    <message>
+        <source>%days days</source>
+        <translation>%days Deeg</translation>
+    </message>
+    <message>
+        <source>A notice with a link</source>
+        <translation>Eng Notiz mat engem Link</translation>
+    </message>
+    <message>
+        <source>Account data: name, e-mail, addresses, phone, company, VAT id</source>
+        <translation>Kontodaten: Numm, E-Mail, Adressen, Telefon, Firma, TVA-Nummer</translation>
+    </message>
+    <message>
+        <source>Add a public key</source>
+        <translation>En ëffentleche Schlëssel derbäisetzen</translation>
+    </message>
+    <message>
+        <source>Add the key</source>
+        <translation>De Schlëssel derbäisetzen</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>All</translation>
+    </message>
+    <message>
+        <source>An OpenPGP public key block, an SSH public key line (ssh-ed25519 or ssh-rsa) or an X.509 certificate (PEM). Never a private key.</source>
+        <translation>En OpenPGP-Block mat engem ëffentleche Schlëssel, eng Zeil mat engem ëffentleche SSH-Schlëssel (ssh-ed25519 oder ssh-rsa) oder en X.509-Zertifikat (PEM). Ni e private Schlëssel.</translation>
+    </message>
+    <message>
+        <source>As rendered</source>
+        <translation>Wéi ugewisen</translation>
+    </message>
+    <message>
+        <source>Attribute</source>
+        <translation>Attribut</translation>
+    </message>
+    <message>
+        <source>Audit</source>
+        <translation>Audit</translation>
+    </message>
+    <message>
+        <source>Back up the secret store key</source>
+        <translation>De Schlëssel vum Geheimspäicher sécheren</translation>
+    </message>
+    <message>
+        <source>Check</source>
+        <translation>Kontroll</translation>
+    </message>
+    <message>
+        <source>Choose a driver and a kind of key.</source>
+        <translation>Wielt en Treiber an eng Aart vu Schlëssel.</translation>
+    </message>
+    <message>
+        <source>Choose the kind of key and paste its public part.</source>
+        <translation>Wielt d'Aart vu Schlëssel a fügt säin ëffentlechen Deel an.</translation>
+    </message>
+    <message>
+        <source>Class</source>
+        <translation>Klass</translation>
+    </message>
+    <message>
+        <source>Class attributes, form submissions and values of extensions stored encrypted, readable only with the policy encryption/decrypt. The keys live in the secret store.</source>
+        <translation>Klassenattributer, Formulaire-Iwwermëttlungen a Wäerter vun Extensiounen, verschlësselt gespäichert an nëmme mat der Politik encryption/decrypt liesbar. D'Schlëssele leien am Geheimspäicher.</translation>
+    </message>
+    <message>
+        <source>Context</source>
+        <translation>Kontext</translation>
+    </message>
+    <message>
+        <source>Create the tables</source>
+        <translation>D'Tabellen erstellen</translation>
+    </message>
+    <message>
+        <source>Default driver</source>
+        <translation>Standardtreiber</translation>
+    </message>
+    <message>
+        <source>Detail</source>
+        <translation>Detail</translation>
+    </message>
+    <message>
+        <source>Does</source>
+        <translation>Mécht</translation>
+    </message>
+    <message>
+        <source>Driver</source>
+        <translation>Treiber</translation>
+    </message>
+    <message>
+        <source>Drivers</source>
+        <translation>Treiber</translation>
+    </message>
+    <message>
+        <source>E-mail search</source>
+        <translation>E-Mail-Sich</translation>
+    </message>
+    <message>
+        <source>Encrypt the orders of this siteaccess</source>
+        <translation>D'Bestellunge vun dësem Site-Zougang verschlësselen</translation>
+    </message>
+    <message>
+        <source>Encrypted class attributes</source>
+        <translation>Verschlësselt Klassenattributer</translation>
+    </message>
+    <message>
+        <source>Encryption</source>
+        <translation>Verschlësselung</translation>
+    </message>
+    <message>
+        <source>Encryption audit</source>
+        <translation>Verschlësselungsaudit</translation>
+    </message>
+    <message>
+        <source>Enter your password to change the shop encryption.</source>
+        <translation>Gitt Äert Passwuert an, fir d'Butteksverschlësselung z'änneren.</translation>
+    </message>
+    <message>
+        <source>Every check passed</source>
+        <translation>All Kontrolle sinn gelongen</translation>
+    </message>
+    <message>
+        <source>Exact match only (customer list and lookups keep working)</source>
+        <translation>Just exakt Iwwereneestëmmung (Clientslëscht an Ofroe funktionéiere weider)</translation>
+    </message>
+    <message>
+        <source>Extra data of the account handler</source>
+        <translation>Zousätzlech Donnéeë vum Konto-Handler</translation>
+    </message>
+    <message>
+        <source>Fields</source>
+        <translation>Felder</translation>
+    </message>
+    <message>
+        <source>Fingerprint</source>
+        <translation>Fangerofdrock</translation>
+    </message>
+    <message>
+        <source>Id</source>
+        <translation>ID</translation>
+    </message>
+    <message>
+        <source>If I switch it off: yes, decrypt the stored orders of this siteaccess</source>
+        <translation>Wann ech et ausschalten: jo, déi gespäichert Bestellunge vun dësem Site-Zougang entschlësselen</translation>
+    </message>
+    <message>
+        <source>Key</source>
+        <translation>Schlëssel</translation>
+    </message>
+    <message>
+        <source>Key pair</source>
+        <translation>Schlësselpuer</translation>
+    </message>
+    <message>
+        <source>Keys</source>
+        <translation>Schlësselen</translation>
+    </message>
+    <message>
+        <source>Keys made, settings changed, values re-encrypted, and a summary of the decryptions of each request. Never a value, a key or an envelope. The same lines are in %file.</source>
+        <translation>Erstallt Schlësselen, geännert Astellungen, nei verschlësselt Wäerter an e Resumé vun den Entschlësselunge vun all Ufro. Ni e Wäert, e Schlëssel oder en Envelopp. Déi selwecht Zeile stinn an %file.</translation>
+    </message>
+    <message>
+        <source>Kind</source>
+        <translation>Aart</translation>
+    </message>
+    <message>
+        <source>Label</source>
+        <translation>Bezeechnung</translation>
+    </message>
+    <message>
+        <source>Made</source>
+        <translation>Erstallt</translation>
+    </message>
+    <message>
+        <source>Make a key</source>
+        <translation>E Schlëssel erstellen</translation>
+    </message>
+    <message>
+        <source>Make the key</source>
+        <translation>De Schlëssel erstellen</translation>
+    </message>
+    <message>
+        <source>My encryption keys</source>
+        <translation>Meng Verschlësselungsschlësselen</translation>
+    </message>
+    <message>
+        <source>No class attribute is encrypted yet.</source>
+        <translation>Nach keen Klassenattribut ass verschlësselt.</translation>
+    </message>
+    <message>
+        <source>No key yet. The site key is made on the first encryption.</source>
+        <translation>Nach kee Schlëssel. De Site-Schlëssel gëtt bei der éischter Verschlësselung erstallt.</translation>
+    </message>
+    <message>
+        <source>No record yet.</source>
+        <translation>Nach keng Androung.</translation>
+    </message>
+    <message>
+        <source>Not a public key of that kind.</source>
+        <translation>Keen ëffentleche Schlëssel vun där Aart.</translation>
+    </message>
+    <message>
+        <source>Not kept</source>
+        <translation>Net gehalen</translation>
+    </message>
+    <message>
+        <source>Noted: the secret store key is backed up.</source>
+        <translation>Notéiert: de Schlëssel vum Geheimspäicher ass geséchert.</translation>
+    </message>
+    <message>
+        <source>Operation</source>
+        <translation>Operatioun</translation>
+    </message>
+    <message>
+        <source>Option texts of basket and order items (e.g. an engraving)</source>
+        <translation>Optiounstexter vu Kuerf- a Bestellpositiounen (z. B. eng Gravur)</translation>
+    </message>
+    <message>
+        <source>Order mails</source>
+        <translation>Bestellmailen</translation>
+    </message>
+    <message>
+        <source>Order mails to receivers without a key</source>
+        <translation>Bestellmailen un Empfänger ouni Schlëssel</translation>
+    </message>
+    <message>
+        <source>Owner</source>
+        <translation>Besëtzer</translation>
+    </message>
+    <message>
+        <source>PHP</source>
+        <translation>PHP</translation>
+    </message>
+    <message>
+        <source>Pages with decrypted values</source>
+        <translation>Säite mat entschlësselte Wäerter</translation>
+    </message>
+    <message>
+        <source>Public key</source>
+        <translation>Ëffentleche Schlëssel</translation>
+    </message>
+    <message>
+        <source>Remove personal data after (days, 0: keep)</source>
+        <translation>Perséinlech Donnéeën ewechhuelen no (Deeg, 0: halen)</translation>
+    </message>
+    <message>
+        <source>Result</source>
+        <translation>Resultat</translation>
+    </message>
+    <message>
+        <source>Retention</source>
+        <translation>Openthalt</translation>
+    </message>
+    <message>
+        <source>Retire</source>
+        <translation>Zréckzéien</translation>
+    </message>
+    <message>
+        <source>Revoke</source>
+        <translation>Widderruffen</translation>
+    </message>
+    <message>
+        <source>Run the self-test</source>
+        <translation>De Selbsttest lafe loossen</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Späicheren</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Sich</translation>
+    </message>
+    <message>
+        <source>Secret</source>
+        <translation>Geheim</translation>
+    </message>
+    <message>
+        <source>Secret parts are in the secret store and never shown. A retired key still decrypts what it encrypted.</source>
+        <translation>Déi geheim Deeler sinn am Geheimspäicher a ginn ni ugewisen. E zréckgezunne Schlëssel entschlësselt weider dat, wat e verschlësselt huet.</translation>
+    </message>
+    <message>
+        <source>Secret store</source>
+        <translation>Geheimspäicher</translation>
+    </message>
+    <message>
+        <source>Secret: encrypts and decrypts (the site key). Key pair: anyone with the public part encrypts, only this site decrypts. Signing: signatures.</source>
+        <translation>Geheim: verschlësselt an entschlësselt (de Site-Schlëssel). Schlësselpuer: jiddereen mam ëffentlechen Deel verschlësselt, just dëse Site entschlësselt. Ënnerschreiwen: Ënnerschrëften.</translation>
+    </message>
+    <message>
+        <source>Self-test</source>
+        <translation>Selbsttest</translation>
+    </message>
+    <message>
+        <source>Setup</source>
+        <translation>Konfiguratioun</translation>
+    </message>
+    <message>
+        <source>Shop encryption</source>
+        <translation>Butteksverschlësselung</translation>
+    </message>
+    <message>
+        <source>Shop encryption of %siteaccess</source>
+        <translation>Butteksverschlësselung vu(n) %siteaccess</translation>
+    </message>
+    <message>
+        <source>Signing</source>
+        <translation>Ënnerschreiwen</translation>
+    </message>
+    <message>
+        <source>Site key</source>
+        <translation>Site-Schlëssel</translation>
+    </message>
+    <message>
+        <source>Siteaccess</source>
+        <translation>Site-Zougang</translation>
+    </message>
+    <message>
+        <source>Siteaccesses</source>
+        <translation>Site-Zougäng</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Zoustand</translation>
+    </message>
+    <message>
+        <source>Switching off decrypts the stored orders of %siteaccess. Tick the confirmation to do it.</source>
+        <translation>Ausschalten entschlësselt déi gespäichert Bestellunge vu(n) %siteaccess. Kräizt d'Confirmatioun un, fir et ze maachen.</translation>
+    </message>
+    <message>
+        <source>Switching on encrypts the existing orders too, in the background when the job queue runs. Payment gateways and order mails get the order before it is stored.</source>
+        <translation>Uschalten verschlësselt och déi bestoend Bestellungen, am Hannergrond, wann d'Job-Schlaang leeft. Bezuelsystemer a Bestellmailen kréien d'Bestellung, ier se gespäichert gëtt.</translation>
+    </message>
+    <message>
+        <source>Tables are missing</source>
+        <translation>Tabelle feelen</translation>
+    </message>
+    <message>
+        <source>That is a private key. Paste only the public key; keep the private key to yourself.</source>
+        <translation>Dat ass e private Schlëssel. Fügt just den ëffentleche Schlëssel an; behaalt de private Schlëssel fir Iech.</translation>
+    </message>
+    <message>
+        <source>The encryption system needs its tables and the secret store. ./console exp:upgrade --apply creates them, or:</source>
+        <translation>De Verschlësselungssystem brauch seng Tabellen an de Geheimspäicher. ./console exp:upgrade --apply erstellt se, oder:</translation>
+    </message>
+    <message>
+        <source>The existing orders are rewritten in the background (Setup &gt; Job queue).</source>
+        <translation>Déi bestoend Bestellunge ginn am Hannergrond nei geschriwwen (Konfiguratioun &gt; Job-Schlaang).</translation>
+    </message>
+    <message>
+        <source>The key %id is retired: it still decrypts what it encrypted, nothing new is encrypted with it.</source>
+        <translation>De Schlëssel %id ass zréckgezunn: en entschlësselt weider dat, wat e verschlësselt huet, mä näischt Neies gëtt domat verschlësselt.</translation>
+    </message>
+    <message>
+        <source>The key %id was added.</source>
+        <translation>De Schlëssel %id gouf derbäigesat.</translation>
+    </message>
+    <message>
+        <source>The key %id was made. Its secret part is in the secret store: back up the secret store key with the database.</source>
+        <translation>De Schlëssel %id gouf erstallt. Säi geheimen Deel ass am Geheimspäicher: séchert de Schlëssel vum Geheimspäicher zesumme mat der Datebank.</translation>
+    </message>
+    <message>
+        <source>The key %id was revoked: nothing is encrypted to it any more.</source>
+        <translation>De Schlëssel %id gouf widderruff: näischt gëtt méi fir hie verschlësselt.</translation>
+    </message>
+    <message>
+        <source>The key %key was made automatically. Every encrypted value depends on the secret store key (EXP_SECRET_KEY or var/secrets/exp_secret.key): keep a copy of it with every database backup, in a safe place of its own.</source>
+        <translation>De Schlëssel %key gouf automatesch erstallt. All verschlësselt Wäert hänkt vum Schlëssel vum Geheimspäicher of (EXP_SECRET_KEY oder var/secrets/exp_secret.key): haalt eng Kopie dovun mat all Datebank-Backup, op enger eegener sécherer Plaz.</translation>
+    </message>
+    <message>
+        <source>The key could not be kept.</source>
+        <translation>De Schlëssel konnt net gehale ginn.</translation>
+    </message>
+    <message>
+        <source>The key could not be made: %reason</source>
+        <translation>De Schlëssel konnt net erstallt ginn: %reason</translation>
+    </message>
+    <message>
+        <source>The key is backed up</source>
+        <translation>De Schlëssel ass geséchert</translation>
+    </message>
+    <message>
+        <source>The personal data of the orders of a shop siteaccess stored encrypted under its own key. Off by default; one switch per siteaccess.</source>
+        <translation>Déi perséinlech Donnéeë vun de Bestellunge vun engem Buttek-Site-Zougang, verschlësselt mat engem eegene Schlëssel gespäichert. Standardméisseg aus; ee Schalter pro Site-Zougang.</translation>
+    </message>
+    <message>
+        <source>The settings could not be written: %reason</source>
+        <translation>D'Astellunge konnten net geschriwwe ginn: %reason</translation>
+    </message>
+    <message>
+        <source>The shop encryption of %siteaccess was saved.</source>
+        <translation>D'Butteksverschlësselung vu(n) %siteaccess gouf gespäichert.</translation>
+    </message>
+    <message>
+        <source>The siteaccess’s own key (made on first use)</source>
+        <translation>Den eegene Schlëssel vum Site-Zougang (beim éischte Gebrauch erstallt)</translation>
+    </message>
+    <message>
+        <source>The table exp_encryption_audit is missing: ./console exp:upgrade --apply.</source>
+        <translation>D'Tabell exp_encryption_audit feelt: ./console exp:upgrade --apply.</translation>
+    </message>
+    <message>
+        <source>The tables were created.</source>
+        <translation>D'Tabelle goufen erstallt.</translation>
+    </message>
+    <message>
+        <source>Tick the box beside the key to retire it.</source>
+        <translation>Kräizt d'Këscht nieft dem Schlëssel un, fir en zréckzezéien.</translation>
+    </message>
+    <message>
+        <source>Time</source>
+        <translation>Zäit</translation>
+    </message>
+    <message>
+        <source>Turned on with the Encrypt checkbox of the class edit. ./console exp:encryption:reencrypt --class-attribute=&lt;id&gt; --apply encrypts the values stored before.</source>
+        <translation>Gëtt mat der Checkbox Verschlësselen an der Klassenännerung ageschalt. ./console exp:encryption:reencrypt --class-attribute=&lt;id&gt; --apply verschlësselt déi virdru gespäichert Wäerter.</translation>
+    </message>
+    <message>
+        <source>User</source>
+        <translation>Benotzer</translation>
+    </message>
+    <message>
+        <source>Uses</source>
+        <translation>Benotzt</translation>
+    </message>
+    <message>
+        <source>Values</source>
+        <translation>Wäerter</translation>
+    </message>
+    <message>
+        <source>When</source>
+        <translation>Wéini</translation>
+    </message>
+    <message>
+        <source>Yes, retire %id</source>
+        <translation>Jo, %id zréckzéien</translation>
+    </message>
+    <message>
+        <source>You have no key yet.</source>
+        <translation>Dir hutt nach kee Schlëssel.</translation>
+    </message>
+    <message>
+        <source>Your password (verify it’s you)</source>
+        <translation>Äert Passwuert (bestätegt, datt Dir et sidd)</translation>
+    </message>
+    <message>
+        <source>Your public keys: mail and values for you are encrypted to them, and only you can read them with your private key.</source>
+        <translation>Är ëffentlech Schlësselen: Mailen a Wäerter fir Iech gi fir si verschlësselt, an nëmmen Dir kënnt se mat Ärem private Schlëssel liesen.</translation>
+    </message>
+    <message>
+        <source>active</source>
+        <translation>aktiv</translation>
+    </message>
+    <message>
+        <source>and the table exp_encryption_audit</source>
+        <translation>an d'Tabell exp_encryption_audit</translation>
+    </message>
+    <message>
+        <source>as rendered</source>
+        <translation>wéi ugewisen</translation>
+    </message>
+    <message>
+        <source>available</source>
+        <translation>verfügbar</translation>
+    </message>
+    <message>
+        <source>cached like any page</source>
+        <translation>am Cache wéi all Säit</translation>
+    </message>
+    <message>
+        <source>encrypted or notice</source>
+        <translation>verschlësselt oder Notiz</translation>
+    </message>
+    <message>
+        <source>exact match only</source>
+        <translation>just exakt Iwwereneestëmmung</translation>
+    </message>
+    <message>
+        <source>fail</source>
+        <translation>Feeler</translation>
+    </message>
+    <message>
+        <source>kept</source>
+        <translation>gehalen</translation>
+    </message>
+    <message>
+        <source>kept by no cache</source>
+        <translation>vu kengem Cache gehalen</translation>
+    </message>
+    <message>
+        <source>kept by the browser only</source>
+        <translation>just vum Webbrowser gehalen</translation>
+    </message>
+    <message>
+        <source>key file</source>
+        <translation>Schlësselfichier</translation>
+    </message>
+    <message>
+        <source>made on the first encryption</source>
+        <translation>bei der éischter Verschlësselung erstallt</translation>
+    </message>
+    <message>
+        <source>missing</source>
+        <translation>feelt</translation>
+    </message>
+    <message>
+        <source>not available</source>
+        <translation>net verfügbar</translation>
+    </message>
+    <message>
+        <source>not indexed</source>
+        <translation>net indexéiert</translation>
+    </message>
+    <message>
+        <source>off</source>
+        <translation>aus</translation>
+    </message>
+    <message>
+        <source>off: nothing new is encrypted</source>
+        <translation>aus: näischt Neies gëtt verschlësselt</translation>
+    </message>
+    <message>
+        <source>on</source>
+        <translation>un</translation>
+    </message>
+    <message>
+        <source>pass</source>
+        <translation>OK</translation>
+    </message>
+    <message>
+        <source>plain text</source>
+        <translation>Kloertext</translation>
+    </message>
+    <message>
+        <source>ready</source>
+        <translation>prett</translation>
+    </message>
+    <message>
+        <source>retired</source>
+        <translation>zréckgezunn</translation>
+    </message>
+    <message>
+        <source>revoked</source>
+        <translation>widderruff</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/encryption</name>
+    <message>
+        <source>This value is encrypted. Sign in to read it: %url</source>
+        <translation>Dëse Wäert ass verschlësselt. Mellt Iech un, fir en ze liesen: %url</translation>
+    </message>
+    <message>
+        <source>Your order %number was received. Its details are kept encrypted; read them after signing in: %url</source>
+        <translation>Är Bestellung %number ass ukomm. Hir Detailer gi verschlësselt gehalen; liest se, nodeems Dir Iech ugemellt hutt: %url</translation>
     </message>
 </context>
 </TS>

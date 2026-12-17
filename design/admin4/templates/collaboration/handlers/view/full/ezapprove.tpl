@@ -47,7 +47,7 @@
                 <option value="{$group.id}"{if eq( $group.id, $row.group_id )} selected="selected"{/if}>{cond( $group.depth|gt( 0 ), '- ', '' )}{$group.title|wash}</option>
 {/foreach}
             </select>
-            <input class="a4-btn" type="submit" name="CollaborationMoveItem" value="{'Move'|i18n( 'design/admin/collaboration/inbox' )}" />
+            <button class="a4-btn" type="submit" name="CollaborationMoveItem" value="{'Move'|i18n( 'design/admin/collaboration/inbox' )}"><span class="a4-icon a4-bi-arrows-move" aria-hidden="true"></span>{'Move'|i18n( 'design/admin/collaboration/inbox' )}</button>
         </form>
     </div>
 
@@ -71,7 +71,7 @@
         <p>{"The content object %1 was not accepted but is still available as a draft."|i18n( 'design/admin/collaboration/handler/view/full/ezapprove',, array( $contentobject_link ) )}</p>
         <p class="a4-help">{"You may edit the draft and publish it, in which case an approval is required again."|i18n( 'design/admin/collaboration/handler/view/full/ezapprove' )}</p>
         {if $content_version|null()|not()}
-        <p><a class="a4-btn" href={concat( 'content/edit/', $content_version.contentobject_id, '/', $content_version.version )|ezurl}>{"Edit the object"|i18n( 'design/admin/collaboration/handler/view/full/ezapprove' )}</a></p>
+        <p><a class="a4-btn" href={concat( 'content/edit/', $content_version.contentobject_id, '/', $content_version.version )|ezurl}><span class="a4-icon a4-bi-pencil" aria-hidden="true"></span>{"Edit the object"|i18n( 'design/admin/collaboration/handler/view/full/ezapprove' )}</a></p>
         {/if}
     {else}
         <p>{"The content object %1 was not accepted but will be available as a draft for the author."|i18n( 'design/admin/collaboration/handler/view/full/ezapprove',, array( $contentobject_link ) )}</p>
@@ -89,12 +89,12 @@
             <input type="hidden" name="CollaborationTypeIdentifier" value="ezapprove" />
             <input type="hidden" name="CollaborationItemID" value="{$collab_item.id}" />
             <div class="a4-actions">
-                <input class="a4-btn" type="submit" name="CollaborationAction_Comment" value="{'Add Comment'|i18n( 'design/admin/collaboration/handler/view/full/ezapprove' )}" />
+                <button class="a4-btn" type="submit" name="CollaborationAction_Comment" value="{'Add Comment'|i18n( 'design/admin/collaboration/handler/view/full/ezapprove' )}"><span class="a4-icon a4-bi-plus-lg" aria-hidden="true"></span>{'Add Comment'|i18n( 'design/admin/collaboration/handler/view/full/ezapprove' )}</button>
     {if $collab_item.is_creator|not}
-                <input class="a4-btn a4-btn-primary" type="submit" name="CollaborationAction_Accept" value="{'Approve'|i18n( 'design/admin/collaboration/handler/view/full/ezapprove' )}"
-                       data-a4-confirm="{'Approve "%title"? It is published when the publishing workflow continues.'|i18n( 'design/admin/collaboration/inbox',, hash( '%title', $title ) )|wash}" />
-                <input class="a4-btn a4-btn-outline-danger" type="submit" name="CollaborationAction_Deny" value="{'Deny'|i18n( 'design/admin/collaboration/handler/view/full/ezapprove' )}"
-                       data-a4-confirm="{'Deny "%title"? It becomes a draft for the author again.'|i18n( 'design/admin/collaboration/inbox',, hash( '%title', $title ) )|wash}" />
+                <button class="a4-btn a4-btn-primary" type="submit" name="CollaborationAction_Accept" value="{'Approve'|i18n( 'design/admin/collaboration/handler/view/full/ezapprove' )}"
+                       data-a4-confirm="{'Approve "%title"? It is published when the publishing workflow continues.'|i18n( 'design/admin/collaboration/inbox',, hash( '%title', $title ) )|wash}"><span class="a4-icon a4-bi-person-check" aria-hidden="true"></span>{'Approve'|i18n( 'design/admin/collaboration/handler/view/full/ezapprove' )}</button>
+                <button class="a4-btn a4-btn-outline-danger" type="submit" name="CollaborationAction_Deny" value="{'Deny'|i18n( 'design/admin/collaboration/handler/view/full/ezapprove' )}"
+                       data-a4-confirm="{'Deny "%title"? It becomes a draft for the author again.'|i18n( 'design/admin/collaboration/inbox',, hash( '%title', $title ) )|wash}"><span class="a4-icon a4-bi-x-circle-fill" aria-hidden="true"></span>{'Deny'|i18n( 'design/admin/collaboration/handler/view/full/ezapprove' )}</button>
     {/if}
             </div>
     {if $collab_item.is_creator}

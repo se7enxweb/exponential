@@ -255,6 +255,19 @@ class ezpOauthUtility extends ezpRestModel
 
         if ( empty( $refreshInfo) )
         {
+            // A refresh token that was rotated before and is presented again: it was stolen, or the application lost
+            // track of its tokens. Either way the sign-in it belonged to is revoked (expOAuthRefreshRotation).
+            $restINI = eZINI::instance( 'rest.ini' );
+            if ( is_string( $refreshToken ) && expOAuthRefreshRotation::appliesTo( $client, $restINI ) )
+            {
+                $rotated = expOAuthRefreshRotation::find( $refreshToken );
+                if ( $rotated !== null && self::clientMatches( $rotated->client_id, $clientId ) )
+                {
+                    expOAuthRefreshRotation::markRevoked( $rotated->client_id, (int)$rotated->user_id );
+                    expOAuthRefreshRotation::revoke( $rotated->client_id, (int)$rotated->user_id );
+                    throw self::invalidGrant( 'Specified refresh-token was already used; the sign-in was revoked.' );
+                }
+            }
             throw new ezpOauthInvalidRequestException( "Specified refresh-token does not exist." );
         }
 
@@ -292,6 +305,17 @@ class ezpOauthUtility extends ezpRestModel
         }
 
 
+        // Rotation: the refresh token is remembered as used before the new one is issued. The hash is the primary
+        // key, so of two requests with the same token only the first gets new tokens; the second is reuse.
+        $rotation = expOAuthRefreshRotation::appliesTo( $client, $restINI );
+        $rotatedAt = time();
+        if ( $rotation && !expOAuthRefreshRotation::remember( $refreshToken, $refreshInfo->client_id, (int)$refreshInfo->user_id, $refreshTokenTTL ) )
+        {
+            expOAuthRefreshRotation::markRevoked( $refreshInfo->client_id, (int)$refreshInfo->user_id );
+            expOAuthRefreshRotation::revoke( $refreshInfo->client_id, (int)$refreshInfo->user_id );
+            throw self::invalidGrant( 'Specified refresh-token was already used; the sign-in was revoked.' );
+        }
+
         $newToken = new ezpRestToken();
         $newToken->id = ezpRestToken::generateToken( '' );
         $newToken->refresh_token = ezpRestToken::generateToken( '' );
@@ -299,8 +323,26 @@ class ezpOauthUtility extends ezpRestModel
         $newToken->user_id = $refreshInfo->user_id;
         $newToken->expirytime = time() + $tokenTTL;
 
-        $session->save( $newToken );
+        try
+        {
+            $session->save( $newToken );
+        }
+        catch ( Exception $e )
+        {
+            // the successor was not issued: a retry with the same refresh token is a refresh, not a reuse
+            if ( $rotation )
+                expOAuthRefreshRotation::forget( $refreshToken );
+            throw $e;
+        }
         $session->delete( $refreshInfo );
+
+        // A request that lost the race for the same refresh token revoked the sign-in meanwhile: its revocation may
+        // have run before this successor existed, so withdraw it here
+        if ( $rotation && expOAuthRefreshRotation::wasRevokedSince( $refreshInfo->client_id, (int)$refreshInfo->user_id, $rotatedAt ) )
+        {
+            $session->delete( $newToken );
+            throw self::invalidGrant( 'Specified refresh-token was already used; the sign-in was revoked.' );
+        }
 
         return $newToken;
     }
@@ -332,7 +374,7 @@ class ezpOauthUtility extends ezpRestModel
         if ( !expOAuthPkce::clientAuthenticates( $client, $clientSecret ) )
             throw new ezpOauthInvalidRequestException( ezpOauthTokenEndpointErrorType::INVALID_CLIENT );
 
-        if ( !$client->isEndPointValid( $redirectUri ) )
+        if ( !is_string( $redirectUri ) || !$client->isEndPointValid( $redirectUri ) )
             throw new ezpOauthInvalidRequestException( ezpOauthTokenEndpointErrorType::INVALID_REQUEST );
 
         $session = ezcPersistentSessionInstance::get();
@@ -350,6 +392,14 @@ class ezpOauthUtility extends ezpRestModel
         // a code is redeemed only by the client it was issued to
         if ( !self::clientMatches( $codeInfo->client_id, $clientId ) )
             throw self::invalidGrant( 'Specified authorization code does not exist.' );
+
+        // The redirect_uri must be the one of the authorization request (RFC 6749, section 4.1.3); a code issued
+        // before 6.0.15 stored none and is checked against the client's redirect URIs above
+        if ( !expOAuthClientPolicy::redemptionRedirectMatches( $client, $codeInfo, $redirectUri ) )
+        {
+            $session->delete( $codeInfo );
+            throw self::invalidGrant( 'redirect_uri does not match the authorization request' );
+        }
 
         // PKCE (RFC 7636, section 4.6): the code_verifier must match the challenge stored with the code. A failed
         // attempt uses the code up, so a verifier cannot be guessed over many requests.
@@ -382,6 +432,11 @@ class ezpOauthUtility extends ezpRestModel
             }
         }
 
+        // Single use (RFC 6749, section 4.1.2): the code is removed before the tokens are issued, and only the request
+        // that removed it goes on; of two requests with the same code the second finds nothing to remove
+        if ( !self::consumeCode( $codeInfo ) )
+            throw self::invalidGrant( 'Specified authorization code does not exist.' );
+
         // code ok, create access and refresh tokens
         $accessToken = ezpRestToken::generateToken( '' );
         $refreshToken = ezpRestToken::generateToken( '' );
@@ -396,10 +451,30 @@ class ezpOauthUtility extends ezpRestModel
         $session = ezcPersistentSessionInstance::get();
         $session->save( $token );
 
-        // After an auth code is used, we'll remove it so it is not abused
-        $session->delete( $codeInfo );
 
         return $token;
+    }
+
+    /**
+     * Removes an authorization code and tells whether this request removed it: a DELETE whose affected row count is
+     * checked, so of two concurrent redemptions only one succeeds. Where the database handler cannot count (no PDO),
+     * the code is removed through the persistent session as before.
+     *
+     * @param ezpRestAuthcode $code
+     * @return bool
+     */
+    protected static function consumeCode( $code )
+    {
+        $db = ezcDbInstance::get();
+        if ( $db instanceof PDO )
+        {
+            $statement = $db->prepare( 'DELETE FROM ezprest_authcode WHERE id = :id' );
+            $statement->bindValue( ':id', (string)$code->id );
+            $statement->execute();
+            return $statement->rowCount() === 1;
+        }
+        ezcPersistentSessionInstance::get()->delete( $code );
+        return true;
     }
 
     /**

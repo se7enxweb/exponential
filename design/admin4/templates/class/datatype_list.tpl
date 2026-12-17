@@ -30,7 +30,7 @@
 <div class="a4-toolbar">
     <div class="a4-actions">
         <a class="a4-btn" href={'class/grouplist'|ezurl}>{'Class groups'|i18n( 'design/admin/class/datatype' )}</a>
-        <a class="a4-btn" href={concat( 'class/datatype/list', $filter_suffix, $group_suffix, '/(refresh)/1' )|ezurl} title="{'Count again now instead of using the counts of the last minutes.'|i18n( 'design/admin/class/datatype' )|wash}">{'Count again'|i18n( 'design/admin/class/datatype' )}</a>
+        <a class="a4-btn" href={concat( 'class/datatype/list', $filter_suffix, $group_suffix, '/(refresh)/1' )|ezurl} title="{'Count again now instead of using the counts of the last minutes.'|i18n( 'design/admin/class/datatype' )|wash}"><span class="a4-icon a4-bi-arrow-repeat" aria-hidden="true"></span>{'Count again'|i18n( 'design/admin/class/datatype' )}</a>
     </div>
 </div>
 

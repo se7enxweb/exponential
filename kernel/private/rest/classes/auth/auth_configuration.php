@@ -109,6 +109,10 @@ class ezpRestAuthConfiguration
                 $this->req->uri = eZINI::instance( 'rest.ini' )->variable( 'System', 'ApiPrefix' ) . '/auth/oauth/login';
                 return new ezcMvcInternalRedirect( $this->req );
             }
+            // A personal API key limited to content classes or sections acts as its owner narrowed to them
+            // (expApiKeyUser): every content check of the request, and so the contract it reads, keeps to that limit
+            if ( class_exists( 'expApiKeyRest' ) && expApiKeyRest::current() !== null && expApiKeyRest::current()->isContentLimited() )
+                $user = expApiKeyUser::narrowed( $user, expApiKeyRest::current()->classList(), expApiKeyRest::current()->sectionList() );
             $userID = $user->id();
             if ( class_exists( 'expSignInSecondFactor' ) && ( expRestPasswordAuthFilter::$viaAppPassword || self::signsInForRequestOnly( $this->filter ) ) )
             {

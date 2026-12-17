@@ -18,7 +18,7 @@
 #[\PHPUnit\Framework\Attributes\Group('oauth')]
 class expOAuthPkceSchemaTest extends PHPUnit\Framework\TestCase
 {
-    private static $columns = array( 'client_id', 'code_challenge', 'code_challenge_method', 'expirytime', 'id', 'scope', 'user_id' );
+    private static $columns = array( 'client_id', 'code_challenge', 'code_challenge_method', 'expirytime', 'id', 'redirect_uri', 'scope', 'user_id' );
 
     private static function root()
     {
@@ -50,7 +50,7 @@ class expOAuthPkceSchemaTest extends PHPUnit\Framework\TestCase
         {
             $sql = (string)file_get_contents( self::root() . '/' . $file );
             $this->assertSame( 1, preg_match( '/CREATE TABLE `?ezprest_authcode`? \((.*?)\n\)/s', $sql, $m ), $engine );
-            preg_match_all( '/^[\s,]*`?([a-z_]+)`? (?:int|integer|bigint|varchar|character)/m', $m[1], $cols );
+            preg_match_all( '/^[\s,]*`?([a-z_]+)`? (?:int|integer|bigint|varchar|character|longtext|text)/m', $m[1], $cols );
             $this->assertSame( self::$columns, $cols[1], $engine );
         }
     }
@@ -81,15 +81,15 @@ class expOAuthPkceSchemaTest extends PHPUnit\Framework\TestCase
 
         $sql = (string)file_get_contents( self::root() . '/update/database/sqlite/6.0/dbupdate-6.0.0-6.0.15.sql' );
         preg_match_all( '/^ALTER TABLE ezprest_authcode [^;]+;/m', $sql, $statements );
-        $this->assertCount( 2, $statements[0] );
+        $this->assertCount( 3, $statements[0], 'code_challenge, code_challenge_method and (6.0.15, OAuth for apps) redirect_uri' );
         foreach ( $statements[0] as $statement )
             $pdo->exec( $statement );
 
         $cols = array_column( $pdo->query( 'PRAGMA table_info(ezprest_authcode)' )->fetchAll( PDO::FETCH_ASSOC ), 'name' );
         sort( $cols );
         $this->assertSame( self::$columns, $cols );
-        $row = $pdo->query( "SELECT code_challenge, code_challenge_method FROM ezprest_authcode WHERE id = 'old-code'" )->fetch( PDO::FETCH_ASSOC );
-        $this->assertSame( array( 'code_challenge' => null, 'code_challenge_method' => null ), $row, 'a code issued before the update has no challenge' );
+        $row = $pdo->query( "SELECT code_challenge, code_challenge_method, redirect_uri FROM ezprest_authcode WHERE id = 'old-code'" )->fetch( PDO::FETCH_ASSOC );
+        $this->assertSame( array( 'code_challenge' => null, 'code_challenge_method' => null, 'redirect_uri' => null ), $row, 'a code issued before the update has no challenge and no redirect_uri' );
         $pdo = null;
         @unlink( $file );
     }

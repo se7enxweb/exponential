@@ -181,8 +181,8 @@
 <span class="a4-meta">{$wizard_target|wash}</span>
 
 <div class="a4-actions">
-    <button type="button" class="a4-btn a4-btn-small" id="mwOpenAll" data-a4-wz-fold="open">{'Open all'|i18n( 'design/admin/setup/rad/module' )}</button>
-    <button type="button" class="a4-btn a4-btn-small" id="mwCloseAll" data-a4-wz-fold="close">{'Close all'|i18n( 'design/admin/setup/rad/module' )}</button>
+    <button type="button" class="a4-btn a4-btn-small" id="mwOpenAll" data-a4-wz-fold="open"><span class="a4-icon a4-bi-arrows-expand-vertical" aria-hidden="true"></span>{'Open all'|i18n( 'design/admin/setup/rad/module' )}</button>
+    <button type="button" class="a4-btn a4-btn-small" id="mwCloseAll" data-a4-wz-fold="close"><span class="a4-icon a4-bi-arrows-collapse-vertical" aria-hidden="true"></span>{'Close all'|i18n( 'design/admin/setup/rad/module' )}</button>
 </div>
 
 {foreach $wizard_files as $mw_file}

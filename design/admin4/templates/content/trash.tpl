@@ -256,7 +256,7 @@
         {/if}
         </td>
         <td>
-        <a class="a4-btn a4-btn-small" href={concat( '/content/restore/', $item.object_id, '/' )|ezurl} title="{'Restore this item: to its original place, or choose another one.'|i18n( 'design/admin/content/trash' )}">{'Restore'|i18n( 'design/admin/content/trash' )}</a>
+        <a class="a4-btn a4-btn-small" href={concat( '/content/restore/', $item.object_id, '/' )|ezurl} title="{'Restore this item: to its original place, or choose another one.'|i18n( 'design/admin/content/trash' )}"><span class="a4-icon a4-bi-arrow-counterclockwise" aria-hidden="true"></span>{'Restore'|i18n( 'design/admin/content/trash' )}</a>
         </td>
     </tr>
 

@@ -270,7 +270,7 @@ class eZDataType
     */
     function attributes()
     {
-        return array_keys( $this->Attributes );
+        return array_merge( array_keys( $this->Attributes ), array( 'is_encryptable' ) );
     }
 
     /*!
@@ -278,7 +278,7 @@ class eZDataType
     */
     function hasAttribute( $attr )
     {
-        return isset( $this->Attributes[$attr] );
+        return isset( $this->Attributes[$attr] ) || $attr === 'is_encryptable';
     }
 
     /*!
@@ -289,6 +289,11 @@ class eZDataType
         if ( isset( $this->Attributes[$attr] ) )
         {
             return $this->Attributes[$attr];
+        }
+        // whether the class edit offers the "Encrypt" checkbox (expEncryption)
+        if ( $attr === 'is_encryptable' )
+        {
+            return $this->isEncryptionSupported();
         }
 
         eZDebug::writeError( "Attribute '$attr' does not exist", __METHOD__ );
@@ -1163,6 +1168,101 @@ class eZDataType
     {
         return '';
     }
+    /**
+     * Whether values of this datatype can be stored encrypted (expEncryption, the "Encrypt" checkbox of the class
+     * edit). By default: the datatypes listed in encryption.ini [ContentSettings] StringBackedDatatypes[], which keep a
+     * plain string in data_text, need no code of their own. A datatype that keeps its value elsewhere returns true
+     * and overrides encryptedStorageFields(), encryptStoredString() and decryptStoredString().
+     *
+     * @return bool
+     * @since 6.0.15
+     */
+    function isEncryptionSupported()
+    {
+        return class_exists( 'expEncryptionContent' ) && expEncryptionContent::stringBackedDatatype( $this->DataTypeString );
+    }
+
+    /**
+     * The fields of an object attribute that are stored encrypted when its class attribute has "Encrypt" on.
+     *
+     * @param eZContentObjectAttribute $contentObjectAttribute
+     * @return string[]
+     * @since 6.0.15
+     */
+    function encryptedStorageFields( $contentObjectAttribute )
+    {
+        return array( 'data_text' );
+    }
+
+    /**
+     * The stored form of a value: called right before the row is written, with the plain value of a field. Like
+     * toString()/fromString(), a datatype overrides it only when its value needs more than one string.
+     *
+     * @param eZContentObjectAttribute $contentObjectAttribute
+     * @param string $field
+     * @param string $plain
+     * @return string the envelope (expEncryptionEnvelope)
+     * @since 6.0.15
+     */
+    function encryptStoredString( $contentObjectAttribute, $field, $plain )
+    {
+        return expEncryptionContent::encryptValue( $contentObjectAttribute, $field, $plain );
+    }
+
+    /**
+     * The value of a stored envelope for the current user: the plain value, or null when the user may not see it
+     * (encryption/decrypt) or it cannot be decrypted here.
+     *
+     * @param eZContentObjectAttribute $contentObjectAttribute
+     * @param string $field
+     * @param string $stored
+     * @return string|null
+     * @since 6.0.15
+     */
+    function decryptStoredString( $contentObjectAttribute, $field, $stored )
+    {
+        return expEncryptionContent::decryptValue( $contentObjectAttribute, $field, $stored );
+    }
+
+    /**
+     * The sort key of an encrypted value: never the value; the blind index in the search mode blind, else ''.
+     *
+     * @param eZContentObjectAttribute $contentObjectAttribute
+     * @param string $plain
+     * @return string
+     * @since 6.0.15
+     */
+    function encryptionSortKey( $contentObjectAttribute, $plain )
+    {
+        return expEncryptionContent::sortKey( $contentObjectAttribute, $plain );
+    }
+
+    /**
+     * Reads the "Encrypt" settings of a class attribute from the class edit form (kernel class/edit calls it for every
+     * attribute after fetchClassAttributeHTTPInput()). Kept for the class version being edited; storing the class
+     * moves them to the defined version (eZContentClassAttribute::storeVersioned()).
+     *
+     * @param eZHTTPTool $http
+     * @param string $base
+     * @param eZContentClassAttribute $classAttribute
+     * @return bool whether settings were posted for the attribute
+     * @since 6.0.15
+     */
+    function fetchClassAttributeEncryptionHTTPInput( $http, $base, $classAttribute )
+    {
+        $id = $classAttribute->attribute( 'id' );
+        $exists = $http->hasPostVariable( 'ContentAttribute_exp_encrypt_exists' ) ? (array)$http->postVariable( 'ContentAttribute_exp_encrypt_exists' ) : array();
+        if ( !isset( $exists[$id] ) || !$this->isEncryptionSupported() || !class_exists( 'expEncryptionAttributeSettings' ) )
+            return false;
+        $checked = $http->hasPostVariable( 'ContentAttribute_exp_encrypt_checked' ) ? (array)$http->postVariable( 'ContentAttribute_exp_encrypt_checked' ) : array();
+        $search = $http->hasPostVariable( 'ContentAttribute_exp_encrypt_search' ) ? (array)$http->postVariable( 'ContentAttribute_exp_encrypt_search' ) : array();
+        $settings = expEncryptionAttributeSettings::forClassAttribute( $id, $classAttribute->attribute( 'version' ) );
+        $settings['enabled'] = isset( $checked[$id] );
+        if ( isset( $search[$id] ) )
+            $settings['search'] = (string)$search[$id];
+        return expEncryptionAttributeSettings::store( $id, $classAttribute->attribute( 'version' ), $settings );
+    }
+
     /*!
      \return string representation of an contentobjectattribute data for simplified export
      */

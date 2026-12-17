@@ -468,8 +468,10 @@ class expGraphQLSchemaTest extends PHPUnit\Framework\TestCase
     {
         $query = '{ contentClasses(identifiers: ["article", "user"]) { identifier typeName name description container '
                . 'fields { identifier fieldName name datatype graphqlType mapped required translatable searchable options { id name } } } }';
+        $this->setting( 'Introspection', 'signed-in' );
         $this->assertSame( array( 'INTROSPECTION_DISABLED' ), self::codes( self::query( $query, expGraphQLContext::AUTH_ANONYMOUS ) ),
                            'the classes are the schema: only where introspection is allowed' );
+        $this->setting( 'Introspection', 'enabled' );
         $answer = self::query( $query, expGraphQLContext::AUTH_API_KEY );
         $this->assertArrayNotHasKey( 'errors', $answer, json_encode( $answer ) );
         $classes = $answer['data']['contentClasses'];
@@ -580,9 +582,20 @@ class expGraphQLSchemaTest extends PHPUnit\Framework\TestCase
         $this->assertSame( array(), self::codes( self::query( '{ node(id: 2) { children(limit: 5) { nodes { id name } } } }' ) ) );
     }
 
-    public function testIntrospectionIsForSignedInRequests()
+    public function testTheApiAndThePublicContractAreOnByDefault()
+    {
+        $ini = (string)file_get_contents( dirname( __DIR__, 5 ) . '/settings/graphql.ini' );
+        $this->assertMatchesRegularExpression( '/^Enabled=enabled$/m', $ini, 'the API is on by default, switched off by Enabled=disabled' );
+        $this->assertMatchesRegularExpression( '/^Introspection=enabled$/m', $ini, 'anonymous requests read the public contract' );
+        $query = '{ __schema { queryType { name } } }';
+        $this->setting( 'Introspection', 'enabled' );
+        $this->assertSame( array(), self::codes( self::query( $query, expGraphQLContext::AUTH_ANONYMOUS ) ) );
+    }
+
+    public function testIntrospectionCanBeLimitedToSignedInRequests()
     {
         $query = '{ __schema { queryType { name } } }';
+        $this->setting( 'Introspection', 'signed-in' );
         $this->assertSame( array( 'INTROSPECTION_DISABLED' ), self::codes( self::query( $query, expGraphQLContext::AUTH_ANONYMOUS ) ) );
         $this->assertSame( 'Query', self::query( $query, expGraphQLContext::AUTH_API_KEY )['data']['__schema']['queryType']['name'] );
         $this->assertSame( 'Query', self::query( $query, expGraphQLContext::AUTH_SESSION )['data']['__schema']['queryType']['name'] );

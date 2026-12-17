@@ -8,6 +8,6 @@
 
 <div class="box-bc"><div class="box-ml"><div class="box-content">
 <div class="a4-notice is-warn" role="alert">{if eq( $reason, 'method' )}{'This page only takes the forms of the storage files.'|i18n( 'kernel/contentcheck' )}{elseif eq( $reason, 'policy' )}{'You may not do this with storage files.'|i18n( 'kernel/contentcheck' )}{else}{'The form has expired. Open the list again and tick the files once more.'|i18n( 'kernel/contentcheck' )}{/if}</div>
-<p><a class="a4-btn" href={concat( '/contentcheck/storage/', $node_id )|ezurl}>{'Back to the list'|i18n( 'kernel/contentcheck' )}</a></p>
+<p><a class="a4-btn" href={concat( '/contentcheck/storage/', $node_id )|ezurl}><span class="a4-icon a4-bi-arrow-left" aria-hidden="true"></span>{'Back to the list'|i18n( 'kernel/contentcheck' )}</a></p>
 </div></div></div>
 </div>

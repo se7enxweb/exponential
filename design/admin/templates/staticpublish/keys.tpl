@@ -8,7 +8,7 @@
         <h1 class="a4-pagehead-title context-title">{'Deploy key of %name'|i18n( 'design/admin/staticpublish',, hash( '%name', $target.name ) )|wash}</h1>
         <p class="a4-pagehead-sub">{'A deploy key lets this installation push to one repository over SSH and nowhere else. Its private half stays in Setup > Secrets; only the public half is shown.'|i18n( 'design/admin/staticpublish' )}</p>
     </div>
-    <div class="a4-pagehead-actions"><a class="a4-btn" href={'exphelp/viewer/guides/static-publishing-deploy-keys.md'|ezurl}>{'Help'|i18n( 'design/admin/staticpublish' )}</a></div>
+    <div class="a4-pagehead-actions"><a class="a4-btn" href={'exphelp/viewer/guides/static-publishing-deploy-keys.md'|ezurl}><span class="a4-icon a4-bi-question-circle" aria-hidden="true"></span>{'Help'|i18n( 'design/admin/staticpublish' )}</a></div>
 </div>
 
 {include uri='design:staticpublish/parts/tabs.tpl' target=$target view=$view}
@@ -35,7 +35,7 @@
     </div>
     <form method="post" action={concat( 'staticpublish/keys/', $target.id )|ezurl} class="a4-card-foot a4-actions">
         {if $key.exists}<label class="a4-check"><input type="checkbox" name="ReplaceKey" value="1" /> <span>{'Replace the key: the old one stops working'|i18n( 'design/admin/staticpublish' )}</span></label>{/if}
-        <button type="submit" class="a4-btn{if $key.exists|not} a4-btn-primary{/if}" name="GenerateButton" value="1"{if $key.store|not} disabled="disabled"{/if}>{if $key.exists}{'Make a new key'|i18n( 'design/admin/staticpublish' )}{else}{'Make the key'|i18n( 'design/admin/staticpublish' )}{/if}</button>
+        <button type="submit" class="a4-btn{if $key.exists|not} a4-btn-primary{/if}" name="GenerateButton" value="1"{if $key.store|not} disabled="disabled"{/if}><span class="a4-icon a4-bi-play-fill" aria-hidden="true"></span>{if $key.exists}{'Make a new key'|i18n( 'design/admin/staticpublish' )}{else}{'Make the key'|i18n( 'design/admin/staticpublish' )}{/if}</button>
     </form>
 </section>
 

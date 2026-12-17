@@ -42,6 +42,9 @@ class expContentApiOpenApi
     /** @var expApiOperationCatalogue|null the operations of the feature sets (expApiOperationCatalogue::addToDocument()) */
     protected $operations = null;
 
+    /** @var bool the operations are those of every set, switched on or not (the core document) */
+    protected $optionalOperations = false;
+
     /**
      * @param expGraphQLClassCatalogue $catalogue
      * @param expGraphQLNaming $naming
@@ -95,11 +98,53 @@ class expContentApiOpenApi
     }
 
     /**
-     * @return self the core document: no classes
+     * The content API alone: no classes and no operations of feature sets (what core() was before 6.0.15). The base a
+     * catalogue of operations is added to (exp:api:operations:export, the tests of the sets).
+     *
+     * @return self
+     */
+    public static function contentApi()
+    {
+        return new self( new expGraphQLClassCatalogue( array() ), new expGraphQLNaming() );
+    }
+
+    /**
+     * The feature sets whose operations the core document carries: what the editor mode of an app needs besides the
+     * reads (drafts, publish and discard, versions and approvals; uploads; what the user may do). Every other set is in
+     * the extended document only.
+     */
+    const CORE_SETS = array( 'access', 'editorial', 'media' );
+
+    /**
+     * The core document, the one every generated client is made from (share/api/exponential-core.openapi.json): no
+     * classes, the content API, and the operations of the feature sets in CORE_SETS as optional operations. A set a
+     * site has not switched on (rest.ini [ApiOperationSettings] EnabledSetList[]) answers its operations with 404;
+     * each operation names its set (x-exponential-feature-set). Kept small, so a client on a small platform can carry
+     * it; the other sets are in extended().
+     *
+     * @return self
      */
     public static function core()
     {
-        return new self( new expGraphQLClassCatalogue( array() ), new expGraphQLNaming() );
+        $generator = new self( new expGraphQLClassCatalogue( array() ), new expGraphQLNaming() );
+        if ( class_exists( 'expApiOperationCatalogue' ) )
+            $generator->withOperations( expApiOperationCatalogue::kernelReference()->onlySets( self::CORE_SETS ), true );
+        return $generator;
+    }
+
+    /**
+     * The extended document (share/api/exponential-extended.openapi.json): the core document plus the operations of
+     * every other feature set of the kernel (notifications, users, cache, health, account, analytics ...), with the
+     * same schemas. Clients that can carry it generate from it; the others from core().
+     *
+     * @return self
+     */
+    public static function extended()
+    {
+        $generator = new self( new expGraphQLClassCatalogue( array() ), new expGraphQLNaming() );
+        if ( class_exists( 'expApiOperationCatalogue' ) )
+            $generator->withOperations( expApiOperationCatalogue::kernelReference(), true );
+        return $generator;
     }
 
     /**
@@ -109,9 +154,10 @@ class expContentApiOpenApi
      * @param expApiOperationCatalogue $operations
      * @return self
      */
-    public function withOperations( expApiOperationCatalogue $operations )
+    public function withOperations( expApiOperationCatalogue $operations, $optional = false )
     {
         $this->operations = $operations;
+        $this->optionalOperations = (bool)$optional;
         $this->document = null;
         return $this;
     }
@@ -176,6 +222,9 @@ class expContentApiOpenApi
         {
             $class = $this->catalogue->classByIdentifier( $info['identifier'] );
             $properties = array();
+            $identifiers = array();
+            foreach ( $class['attributes'] as $attribute )
+                $identifiers[] = (string)$attribute['identifier'];
             foreach ( $class['attributes'] as $attribute )
             {
                 $property = $mapper->schema( $attribute );
@@ -195,6 +244,15 @@ class expContentApiOpenApi
                     $property = array( 'description' => trim( $description . ' Read by signed-in requests only (null for an anonymous request).' ) ) + $property;
                 }
                 $properties[(string)$attribute['identifier']] = $property;
+                // a structured form beside the old one (eztags: the list of tags; the string stays, deprecated)
+                $companions = expContentApiFieldMapper::companions( $attribute, $identifiers );
+                if ( $companions )
+                {
+                    $properties[(string)$attribute['identifier']]['deprecated'] = true;
+                    $properties[(string)$attribute['identifier']]['description'] .= ' Deprecated since 6.0.15: the serialized form; read '
+                                                                                   . implode( ', ', array_keys( $companions ) ) . ' instead.';
+                    $properties += $companions;
+                }
             }
             $schemas[$name . 'Fields'] = array( 'type' => 'object',
                                                 'description' => 'The fields of ' . $class['name'] . ' (' . $info['identifier'] . '), by attribute identifier.',
@@ -227,7 +285,10 @@ class expContentApiOpenApi
         $schemas['Content'] = $union
             ? array( 'description' => 'Content of any class, told apart by classIdentifier.', 'oneOf' => $union,
                      'discriminator' => array( 'propertyName' => 'classIdentifier', 'mapping' => $mapping ) )
-            : array( 'description' => 'Content of any class.', 'allOf' => array( expContentApiFieldMapper::ref( 'ContentBase' ) ) );
+            // without classes: the properties of ContentBase themselves, not allOf. OpenAPI Generator dropped the 3.1
+            // nullable types ("type": ["string", "null"]) when it copied a property out of allOf, so the generated
+            // Content said published, location ... are never null, and real answers failed to decode
+            : array( 'description' => 'Content of any class.' ) + array_diff_key( $schemas['ContentBase'], array( 'description' => true ) );
         ksort( $schemas );
         ksort( $paths );
         $this->document = array(
@@ -251,8 +312,89 @@ class expContentApiOpenApi
             'x-exponential-api-version' => expContentApi::VERSION,
         );
         if ( $this->operations !== null )
+        {
+            $coreProblem = $this->document['components']['schemas']['Problem'];
             $this->document = $this->operations->addToDocument( $this->document );
+            if ( $this->optionalOperations )
+                $this->document = self::markOptional( $this->document, $coreProblem );
+        }
+        $this->document = self::withConditionalGets( $this->document );
         return $this->document;
+    }
+
+    /**
+     * Every GET that can answer 304 takes If-None-Match: the server compares the ETag of each 200 answer (lists too), and
+     * a generated client needs the header as a parameter to send it.
+     *
+     * @param array $document
+     * @return array
+     */
+    protected static function withConditionalGets( array $document )
+    {
+        foreach ( $document['paths'] as $path => $item )
+        {
+            if ( !isset( $item['get']['responses']['304'] ) )
+                continue;
+            $parameters = isset( $item['get']['parameters'] ) ? $item['get']['parameters'] : array();
+            $has = false;
+            foreach ( $parameters as $parameter )
+            {
+                if ( ( isset( $parameter['$ref'] ) && $parameter['$ref'] === '#/components/parameters/IfNoneMatch' )
+                     || ( isset( $parameter['name'], $parameter['in'] ) && strcasecmp( $parameter['name'], 'If-None-Match' ) === 0 && $parameter['in'] === 'header' ) )
+                    $has = true;
+            }
+            if ( !$has )
+            {
+                $parameters[] = self::parameterRef( 'IfNoneMatch' );
+                $document['paths'][$path]['get']['parameters'] = $parameters;
+            }
+        }
+        return $document;
+    }
+
+    /**
+     * Marks the feature-set operations of a document as optional: their set, and the 404 a site answers while the set
+     * is off.
+     *
+     * @param array $document
+     * @return array
+     */
+    protected static function markOptional( array $document, array $coreProblem )
+    {
+        // The core Problem stays as it was (its code enum is part of the contract of the content API); the operations
+        // answer OperationProblem, the Problem with every code the operations name. Their responses name the codes in
+        // the description instead of allOf [Problem, {code: enum}], which generators could not take apart.
+        $document['components']['schemas']['OperationProblem'] = array( 'description' => 'A problem answered by an operation of a feature set (RFC 9457); code is one of the codes the operation names.' )
+                                                                 + array_diff_key( $document['components']['schemas']['Problem'], array( 'description' => true ) );
+        $document['components']['schemas']['Problem'] = $coreProblem;
+        ksort( $document['components']['schemas'] );
+        foreach ( $document['paths'] as $path => $item )
+        {
+            foreach ( $item as $method => $operation )
+            {
+                if ( !is_array( $operation ) || !isset( $operation['x-exponential-operation'], $operation['tags'][0] ) )
+                    continue;
+                $set = (string)$operation['tags'][0];
+                $note = 'Optional: part of the feature set ' . $set . '; a site that has not switched it on (rest.ini '
+                      . '[ApiOperationSettings] EnabledSetList[]) answers 404.';
+                $operation['description'] = trim( ( isset( $operation['description'] ) ? $operation['description'] . ' ' : '' ) . $note );
+                $operation['x-exponential-feature-set'] = $set;
+                $responses = isset( $operation['responses'] ) && is_array( $operation['responses'] ) ? $operation['responses'] : array();
+                foreach ( $responses as $status => $response )
+                {
+                    if ( !isset( $response['content']['application/problem+json']['schema']['allOf'] ) )
+                        continue;
+                    $codes = array();
+                    foreach ( $response['content']['application/problem+json']['schema']['allOf'] as $part )
+                        if ( isset( $part['properties']['code']['enum'] ) )
+                            $codes = $part['properties']['code']['enum'];
+                    $operation['responses'][$status]['content']['application/problem+json']['schema']
+                        = array( '$ref' => '#/components/schemas/OperationProblem' ) + ( $codes ? array( 'description' => 'code: ' . implode( ', ', $codes ) . '.' ) : array() );
+                }
+                $document['paths'][$path][$method] = $operation;
+            }
+        }
+        return $document;
     }
 
     /**
@@ -483,8 +625,15 @@ class expContentApiOpenApi
                                                                                            'description' => 'How deep (default 1: the children).', 'schema' => array( 'type' => 'integer', 'minimum' => 1, 'maximum' => 10 ) ) ) ),
                                                                          'responses' => self::responses( 'ContentPage', true ) ) ),
             '/resolve' => array( 'get' => array( 'operationId' => 'resolvePath', 'tags' => array( 'content' ), 'summary' => 'The content at a URL alias of the site (/about/company).',
-                                                 'parameters' => array_merge( array( array( 'name' => 'path', 'in' => 'query', 'required' => true,
-                                                                                            'description' => 'The URL alias; / is the root of the siteaccess.', 'schema' => array( 'type' => 'string' ) ) ), $content ),
+                                                 // urlAlias since 6.0.15: a parameter named path collided with the local variable of the
+                                                 // request path in generated clients (the Dart client sent path=/resolve); path stays,
+                                                 // deprecated, for one release, and urlAlias wins when both are sent
+                                                 'description' => 'Send urlAlias; path is the same parameter under its old name, deprecated. One of them is required (400 without).',
+                                                 'parameters' => array_merge( array( array( 'name' => 'urlAlias', 'in' => 'query', 'required' => false,
+                                                                                            'description' => 'The URL alias; / is the root of the siteaccess.', 'schema' => array( 'type' => 'string' ) ),
+                                                                                     array( 'name' => 'path', 'in' => 'query', 'required' => false, 'deprecated' => true,
+                                                                                            'description' => 'Deprecated since 6.0.15, use urlAlias: the URL alias; urlAlias wins when both are sent.',
+                                                                                            'schema' => array( 'type' => 'string' ) ) ), $content ),
                                                  'responses' => self::responses( 'Content', true ) ) ),
             '/search' => array( 'get' => array( 'operationId' => 'search', 'tags' => array( 'content' ), 'summary' => 'Search with the search engine of the site.',
                                                 'parameters' => array_merge( array( array( 'name' => 'q', 'in' => 'query', 'required' => true, 'description' => 'The words to search for.',

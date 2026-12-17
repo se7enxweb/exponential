@@ -117,3 +117,32 @@ access with a message that names the missing Composer package.
 #### Scenario: SDK not installed
 - **WHEN** the object storage backend is configured and `aws/aws-sdk-php` is not installed
 - **THEN** the error message names the package and the Composer command to install it
+
+### Requirement: S3-compatible stores
+The backend SHALL work with any store that speaks the S3 API when an endpoint and, where the store needs it,
+path-style addressing are configured.
+
+#### Scenario: MinIO with path-style addressing
+- **WHEN** the endpoint names a MinIO server and path-style addressing is on
+- **THEN** every requirement of this capability holds as with AWS
+
+### Requirement: Direct uploads to the bucket
+When direct uploads are enabled, a browser or API client SHALL be able to upload a file straight to the bucket
+with a short-lived signed address, and the installation SHALL accept the uploaded object only after checking its
+size and type against the same rules as an upload through the server.
+
+#### Scenario: Image uploaded in the admin
+- **WHEN** an editor adds an image to an article with direct uploads enabled
+- **THEN** the image bytes go from the browser to the bucket, the article shows the image after saving, and the web server never received the bytes
+
+#### Scenario: File above the allowed size
+- **WHEN** a client asks to upload a file larger than the attribute's limit or the visitor's upload budget
+- **THEN** no signed address is issued and the reason is named
+
+#### Scenario: Signed address expired
+- **WHEN** a client uses a signed address after its lifetime
+- **THEN** the store refuses the upload and nothing is stored
+
+#### Scenario: Abandoned upload
+- **WHEN** a file was uploaded with a signed address but the form was never submitted
+- **THEN** the uploaded object is removed by the cleanup within one day

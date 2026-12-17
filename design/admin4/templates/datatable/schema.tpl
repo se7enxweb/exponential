@@ -53,8 +53,8 @@
         </div>
     </div>
     <div class="a4-card-foot a4-actions">
-        <button type="submit" class="a4-btn" name="PreviewButton" value="1">{'Show what would be done'|i18n( 'design/admin/datatable' )}</button>
-        {if $tables|count}<button type="submit" class="a4-btn a4-btn-primary" name="ApplyButton" value="1">{'Apply'|i18n( 'design/admin/datatable' )}</button>{/if}
+        <button type="submit" class="a4-btn" name="PreviewButton" value="1"><span class="a4-icon a4-bi-eye" aria-hidden="true"></span>{'Show what would be done'|i18n( 'design/admin/datatable' )}</button>
+        {if $tables|count}<button type="submit" class="a4-btn a4-btn-primary" name="ApplyButton" value="1"><span class="a4-icon a4-bi-check-lg" aria-hidden="true"></span>{'Apply'|i18n( 'design/admin/datatable' )}</button>{/if}
     </div>
 </div>
 </form>

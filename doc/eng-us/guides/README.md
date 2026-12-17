@@ -19,6 +19,8 @@ and want the shortest way to one result.
 >
 > **With Varnish in front,** start from the shipped reference configuration [`share/varnish/default.vcl`](../../../share/varnish/default.vcl) and the guide [Varnish in front of Exponential](varnish/README.md).
 >
+> **Without servers to maintain:** AWS Lambda, Google Cloud Run and other platforms with stored files in S3, caches in Valkey and read-only code: [Running serverless](serverless/README.md).
+
 > **LiteSpeed instead of Varnish:** OpenLiteSpeed or LiteSpeed Enterprise keep pages by the kernel's own headers and are purged by `exp_proxy_purge`: [LiteSpeed Cache in front of Exponential](litespeed/README.md).
 
 A guide is a tutorial. You follow it from top to bottom and need no prior knowledge. At the end you have a working
@@ -130,6 +132,7 @@ Read them in this order the first time. Each one also stands on its own.
 | [Static publishing: history and rollback](static-publishing-history-and-rollback.md) | The publishes of a target, and an earlier one back online as a new commit and tag, the history kept | 10 minutes |
 | [Static publishing: dynamic features](static-publishing-dynamic-features.md) | What a static copy cannot do and its fallbacks, the search index and page, the form endpoint, redirect pages, publishing on content publish and on a schedule | 20 minutes |
 | [Static publishing: SSH deploy keys](static-publishing-deploy-keys.md) | A key for one repository made by Exponential, its private half in the secret store, its public half on the git host | 10 minutes |
+| [Encryption: protecting stored content](encryption/README.md) | An attribute stored encrypted and readable by policy only, the site key in the secret store and backed up, search, sorting and caches without the values, the existing values encrypted, the self-test passing | 20 minutes |
 | [Static publishing: an overview for administrators](static-publishing.md) | Targets, builds, publishes, history and triggers; what an installation needs; a checklist for switching it on | 10 minutes |
 | [Static publishing: custom domains and DNS](static-publishing-custom-domains-and-dns.md) | A copy at your own domain: `CNAME`, the DNS records, the DNS check, HTTPS | 15 minutes |
 | [Static publishing: CI and GitHub Actions](static-publishing-ci-and-github-actions.md) | The commands in a CI job, the Pages workflow explained line by line, the starter template | 20 minutes |

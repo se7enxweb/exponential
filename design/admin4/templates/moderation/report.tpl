@@ -61,6 +61,6 @@
 </section>
 {/if}
 
-<p class="a4-actions"><a class="a4-btn a4-btn-primary" href={concat( '/', $return_url )|ezurl}>{'Back to the list'|i18n( 'design/admin/moderation' )}</a></p>
+<p class="a4-actions"><a class="a4-btn a4-btn-primary" href={concat( '/', $return_url )|ezurl}><span class="a4-icon a4-bi-arrow-left" aria-hidden="true"></span>{'Back to the list'|i18n( 'design/admin/moderation' )}</a></p>
 
 </div>

@@ -36,16 +36,16 @@
         </div>
         <div>
             <dt id="oauth-client-secret-label">{'Client secret'|i18n( 'extension/oauthadmin' )}</dt>
-            <dd>
+            <dd>{if $application.is_public}<span class="a4-muted">{'None: a public client (PKCE with S256)'|i18n( 'design/admin/oauthadmin' )}</span>{else}
                 <details class="a4-fold a4-setup-oauth-reveal">
                     <summary>{'Show the secret'|i18n( 'design/admin/oauthadmin' )}</summary>
                     <div class="a4-fold-body"><code class="a4-setup-oauth-value" aria-labelledby="oauth-client-secret-label">{$application.client_secret|wash}</code></div>
                 </details>
-            </dd>
+            {/if}</dd>
         </div>
         <div>
-            <dt>{'Endpoint URI'|i18n( 'extension/oauthadmin' )}</dt>
-            <dd>{if $application.endpoint_uri|ne('')}<code>{$application.endpoint_uri|wash}</code>{else}<span class="a4-muted">{'None: the authorization page cannot send anyone back to the application.'|i18n( 'design/admin/oauthadmin' )}</span>{/if}</dd>
+            <dt>{'Redirect URIs'|i18n( 'design/admin/oauthadmin' )}</dt>
+            <dd>{if $application.redirect_uri_list|count|gt(0)}{foreach $application.redirect_uri_list as $redirect_uri}<code class="a4-setup-oauth-line">{$redirect_uri|wash}</code>{/foreach}{else}<span class="a4-muted">{'None: the authorization page cannot send anyone back to the application.'|i18n( 'design/admin/oauthadmin' )}</span>{/if}</dd>
         </div>
         <div>
             <dt>{'Created'|i18n( 'design/admin/oauthadmin' )}</dt>
@@ -82,7 +82,7 @@
 
 <div class="a4-toolbar">
     <form method="get" action={$module.functions.list.uri|ezurl}>
-        <button class="a4-btn" type="submit" name="Cancel" value="{'Back'|i18n( 'extension/oauthadmin' )}">{'Back'|i18n( 'extension/oauthadmin' )}</button>
+        <button class="a4-btn" type="submit" name="Cancel" value="{'Back'|i18n( 'extension/oauthadmin' )}"><span class="a4-icon a4-bi-arrow-left" aria-hidden="true"></span>{'Back'|i18n( 'extension/oauthadmin' )}</button>
     </form>
     <div class="a4-actions">
         <form method="post" action={$module.functions.action.uri|ezurl}>

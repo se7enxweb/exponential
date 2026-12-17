@@ -79,10 +79,10 @@
     <input type="hidden" name="Show" value="{$params.show|wash}" />
     <div class="a4-actions">
     {if and( $state, $done|not )}
-        <button type="submit" class="a4-btn a4-btn-primary" name="ContinueButton" value="1">{'Continue the scan'|i18n( 'kernel/contentcheck' )}</button>
-        <button type="submit" class="a4-btn" name="RestartButton" value="1">{'Start again'|i18n( 'kernel/contentcheck' )}</button>
+        <button type="submit" class="a4-btn a4-btn-primary" name="ContinueButton" value="1"><span class="a4-icon a4-bi-chevron-right" aria-hidden="true"></span>{'Continue the scan'|i18n( 'kernel/contentcheck' )}</button>
+        <button type="submit" class="a4-btn" name="RestartButton" value="1"><span class="a4-icon a4-bi-play-fill" aria-hidden="true"></span>{'Start again'|i18n( 'kernel/contentcheck' )}</button>
     {else}
-        <button type="submit" class="a4-btn{if $state|not} a4-btn-primary{/if}" name="ScanButton" value="1">{if $state}{'Scan again'|i18n( 'kernel/contentcheck' )}{else}{'Scan the storage'|i18n( 'kernel/contentcheck' )}{/if}</button>
+        <button type="submit" class="a4-btn{if $state|not} a4-btn-primary{/if}" name="ScanButton" value="1"><span class="a4-icon a4-bi-arrow-repeat" aria-hidden="true"></span>{if $state}{'Scan again'|i18n( 'kernel/contentcheck' )}{else}{'Scan the storage'|i18n( 'kernel/contentcheck' )}{/if}</button>
     {/if}
     </div>
     <p class="a4-meta">{'The scan runs in steps of a few seconds and can be continued later; on a large storage run ./console exp:content-check --storage.'|i18n( 'kernel/contentcheck' )}</p>
@@ -112,7 +112,7 @@
         </div>
     </fieldset>
     <div class="a4-field">
-        <button type="submit" class="a4-btn a4-btn-primary">{'Show'|i18n( 'kernel/contentcheck' )}</button>
+        <button type="submit" class="a4-btn a4-btn-primary"><span class="a4-icon a4-bi-box-arrow-in-right" aria-hidden="true"></span>{'Show'|i18n( 'kernel/contentcheck' )}</button>
     </div>
     {include uri='design:contentcheck/filter_choice.tpl' group='Kind' label='Problems'|i18n( 'kernel/contentcheck' )}
 </form>
@@ -139,7 +139,7 @@
         </select>
     </div>
     <div class="a4-field">
-        <button type="submit" class="a4-btn a4-btn-primary">{'Show'|i18n( 'kernel/contentcheck' )}</button>
+        <button type="submit" class="a4-btn a4-btn-primary"><span class="a4-icon a4-bi-box-arrow-in-right" aria-hidden="true"></span>{'Show'|i18n( 'kernel/contentcheck' )}</button>
     </div>
 </form>
 <p class="a4-meta">{'Orphan files belong to no content, so the start location does not apply to them: the whole storage is listed.'|i18n( 'kernel/contentcheck' )}</p>
@@ -215,15 +215,15 @@
     {if eq( $params.show, 'problems' )}{foreach $params.kinds as $kind}<input type="hidden" name="Kind[]" value="{$kind|wash}" />{/foreach}{/if}
 {set-block variable=cc_actions}
     {if eq( $params.show, 'orphans' )}
-        <button type="submit" class="a4-btn a4-btn-outline-danger" name="Action" value="quarantine" aria-describedby="cc-action-help">{'Move ticked files to the quarantine'|i18n( 'kernel/contentcheck' )}</button>
-        {if $count|gt( $rows|count )}<button type="submit" class="a4-btn a4-btn-outline-danger" name="AllResultsAction" value="quarantine" aria-describedby="cc-action-help">{'Move all %count files to the quarantine'|i18n( 'kernel/contentcheck',, hash( '%count', $count ) )}</button>{/if}
+        <button type="submit" class="a4-btn a4-btn-outline-danger" name="Action" value="quarantine" aria-describedby="cc-action-help"><span class="a4-icon a4-bi-arrows-move" aria-hidden="true"></span>{'Move ticked files to the quarantine'|i18n( 'kernel/contentcheck' )}</button>
+        {if $count|gt( $rows|count )}<button type="submit" class="a4-btn a4-btn-outline-danger" name="AllResultsAction" value="quarantine" aria-describedby="cc-action-help"><span class="a4-icon a4-bi-arrows-move" aria-hidden="true"></span>{'Move all %count files to the quarantine'|i18n( 'kernel/contentcheck',, hash( '%count', $count ) )}</button>{/if}
     {elseif eq( $params.show, 'problems' )}
-        <button type="submit" class="a4-btn" name="Action" value="permissions" aria-describedby="cc-action-help">{'Fix owner and mode of ticked files'|i18n( 'kernel/contentcheck' )}</button>
-        {if $count|gt( $rows|count )}<button type="submit" class="a4-btn" name="AllResultsAction" value="permissions" aria-describedby="cc-action-help">{'Fix owner and mode of all %count results'|i18n( 'kernel/contentcheck',, hash( '%count', $count ) )}</button>{/if}
+        <button type="submit" class="a4-btn" name="Action" value="permissions" aria-describedby="cc-action-help"><span class="a4-icon a4-bi-tools" aria-hidden="true"></span>{'Fix owner and mode of ticked files'|i18n( 'kernel/contentcheck' )}</button>
+        {if $count|gt( $rows|count )}<button type="submit" class="a4-btn" name="AllResultsAction" value="permissions" aria-describedby="cc-action-help"><span class="a4-icon a4-bi-tools" aria-hidden="true"></span>{'Fix owner and mode of all %count results'|i18n( 'kernel/contentcheck',, hash( '%count', $count ) )}</button>{/if}
     {else}
-        <button type="submit" class="a4-btn" name="Action" value="restore" aria-describedby="cc-action-help">{'Restore ticked files'|i18n( 'kernel/contentcheck' )}</button>
-        <button type="submit" class="a4-btn a4-btn-outline-danger" name="Action" value="delete" aria-describedby="cc-action-help">{'Delete ticked files permanently'|i18n( 'kernel/contentcheck' )}</button>
-        {if $count|gt( $rows|count )}<button type="submit" class="a4-btn" name="AllResultsAction" value="restore" aria-describedby="cc-action-help">{'Restore all %count files'|i18n( 'kernel/contentcheck',, hash( '%count', $count ) )}</button>{/if}
+        <button type="submit" class="a4-btn" name="Action" value="restore" aria-describedby="cc-action-help"><span class="a4-icon a4-bi-arrow-counterclockwise" aria-hidden="true"></span>{'Restore ticked files'|i18n( 'kernel/contentcheck' )}</button>
+        <button type="submit" class="a4-btn a4-btn-outline-danger" name="Action" value="delete" aria-describedby="cc-action-help"><span class="a4-icon a4-bi-trash" aria-hidden="true"></span>{'Delete ticked files permanently'|i18n( 'kernel/contentcheck' )}</button>
+        {if $count|gt( $rows|count )}<button type="submit" class="a4-btn" name="AllResultsAction" value="restore" aria-describedby="cc-action-help"><span class="a4-icon a4-bi-arrow-counterclockwise" aria-hidden="true"></span>{'Restore all %count files'|i18n( 'kernel/contentcheck',, hash( '%count', $count ) )}</button>{/if}
     {/if}
 {/set-block}
 {include uri='design:contentcheck/bulkbar.tpl' select_all=$select_all total=$tickable_count

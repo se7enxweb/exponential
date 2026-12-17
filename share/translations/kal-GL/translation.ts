@@ -666,6 +666,42 @@
         <source>OK stores the class and updates its objects; Apply stores it and keeps the form open; Cancel throws away the changes and goes back to the page you came from.</source>
         <translation>OK klassimik toqqorivoq objektiinillu nutarterivoq; »Atuutsiguk« toqqorivoq immersugassallu ammatiinnarlugit; »Taamaatiguk« allannguutinik igitsivoq quppernermullu aggerfimmut utertitsivoq.</translation>
     </message>
+    <message>
+        <source>Removing fields changes the API contract.</source>
+        <translation>Immersugassanik peersineq API-mi isumaqatigiissut allanngortippaa.</translation>
+    </message>
+    <message>
+        <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
+        <translation>OK toorukku, immersugassat makku klassimit peerneqassapput. Imarisat API-ata GraphQL-illu atuisuisa immersugassatut pisoqaanngortutut null atuartartutut tigummiinnassavaat tullianik saqqummersitsinissap tungaanut, taava peerneqassapput:</translation>
+    </message>
+    <message>
+        <source>Encrypt</source>
+        <translation>Kodeliiguk</translation>
+    </message>
+    <message>
+        <source>Exact match only</source>
+        <translation>Assingusut eqqortut kisimik</translation>
+    </message>
+    <message>
+        <source>Not indexed</source>
+        <translation>Indeksimut ilanngunneqanngitsoq</translation>
+    </message>
+    <message>
+        <source>Plain text (the index is not encrypted)</source>
+        <translation>Allaganngorlugu (indeksi kodeliigaanngilaq)</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Ujarlerneq</translation>
+    </message>
+    <message>
+        <source>Store the values of this attribute encrypted. Only users with the policy encryption/decrypt see them; search, sorting and object names do not use them.</source>
+        <translation>Attributip matuma naleqartitai kodeliigaasumik toqqorneqassapput. Atuisut maleruagassamik encryption/decrypt-imik pigisallit kisimik takusinnaavaat; ujarlerneq, aaqqissuussineq objektillu aqqi atorneq ajorpaat.</translation>
+    </message>
+    <message>
+        <source>What the search index gets of an encrypted value.</source>
+        <translation>Ujarlerfiup indeksiata naleqartitamit kodeliigaasumit pissarsiai.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>
@@ -15467,6 +15503,14 @@ Malugiuk: Poortukkat ikkussinerat piiarneqassanngilaq.</translation>
     <message>
         <source>What the installation reports to install.exponential.earth, the last report, and the switch.</source>
         <translation>Ikkussinerup install.exponential.earth-imut nalunaarutigisartagai, nalunaarut kingulleq aamma ikitsissut.</translation>
+    </message>
+    <message>
+        <source>Encrypted attributes and form submissions, the keys, the drivers, the self-test and the audit.</source>
+        <translation>Attributit immersugassanillu nassiussat kodeliigaasut, matuersaatit, driverit, namminermut misileraaneq misissuinermullu malunnaatit.</translation>
+    </message>
+    <message>
+        <source>Encryption</source>
+        <translation>Kodeliineq</translation>
     </message>
 </context>
 <context>
@@ -55117,6 +55161,14 @@ ilitsersuutit malikkit.</translation>
         <source>The application %application_name% has requested access to this website on your behalf.</source>
         <translation>Atortussiaq %application_name% illit sinnerlutit nittartakkamut matumunnga iserfigisinnaanermik qinnuteqarpoq.</translation>
     </message>
+    <message>
+        <source>After you authorize it, you are sent back to %target.</source>
+        <translation>Akuerereerukku %target-mut uterteqqinneqassaatit.</translation>
+    </message>
+    <message>
+        <source>an app on this device</source>
+        <translation>app atortumi uani</translation>
+    </message>
 </context>
 <context>
     <name>extension/oauth/authorize</name>
@@ -62084,6 +62136,42 @@ Inissisimaffiup klassia taarseraanermik atortussaq atorlugu allanngortittariaqas
         <source>The endpoint URI must be an absolute address, such as https://app.example.com/callback.</source>
         <translation>Endpoint-ip URI-a najugaassaaq tamakkiisoq, assersuutigalugu https://app.example.com/callback.</translation>
     </message>
+    <message>
+        <source>Client type</source>
+        <translation>Klientip suussusia</translation>
+    </message>
+    <message>
+        <source>Confidential: a server application that keeps a client secret</source>
+        <translation>Isertugaq: serverimi atortussiaq klientip isertugaanik toqqortaqartoq</translation>
+    </message>
+    <message>
+        <source>Public: a mobile, desktop or browser application without a secret</source>
+        <translation>Tamanut ammasoq: oqarasuaatini, qarasaasiami imaluunniit browserimi atortussiaq isertugaqanngitsoq</translation>
+    </message>
+    <message>
+        <source>A public client has no secret and must sign users in with PKCE (S256). Choose it for apps installed on devices and for single-page web applications. The type cannot be changed later.</source>
+        <translation>Klientip tamanut ammasup isertugaqanngilaq atuisullu PKCE (S256) atorlugu iserfigitittariaqarpai. Toqqaruk atortussianut atortuni ikkussukkanut quppernermullu ataatsimut nittartakkanut atortussianut. Suussusia kingusinnerusukkut allanngortinneqarsinnaanngilaq.</translation>
+    </message>
+    <message>
+        <source>Leave empty for a random identifier. A public application that is the same everywhere, such as the Exponential App, uses a fixed one (exponential-app): 3 to 64 letters, digits, dots, hyphens or underscores.</source>
+        <translation>Imaqanngitsoq qimaguk ilisarnaammut nalaatsornerinnakkut pilersinneqartumut. Atortussiaq tamanut ammasoq sumiluunniit assigiittoq, soorlu Exponential App, ilisarnaammik aalajangersimasumik atuivoq (exponential-app): naqinnerit, kisitsisit, ilaaffiit, nikinnerit imaluunniit ataatigut titarnerit 3-niit 64-mut.</translation>
+    </message>
+    <message>
+        <source>Redirect URIs</source>
+        <translation>Ingerlateqqiinermut URI-t</translation>
+    </message>
+    <message>
+        <source>One address per line. Authorization codes and tokens are only ever sent to one of these addresses, compared exactly; an http address on 127.0.0.1 or [::1] matches with any port (desktop applications). A public client may use https, a loopback address or a scheme in reverse domain order, such as com.example.app:/oauth/callback.</source>
+        <translation>Titarnermut ataatsimut najugaq ataaseq. Akuersissummut kodit tokenillu najukkanut uku ilaannut kisiannik nassiunneqartarput, eqqorluinnartumik sanilliunneqartut; http-najugaq 127.0.0.1-imi imaluunniit [::1]-imi portimut sumulluunniit naleqquppoq (qarasaasiami atortussiat). Klientip tamanut ammasup https, loopback-najugaq imaluunniit skema domænip tulleriiaarneranik saaqqasumik atorsinnaavai, soorlu com.example.app:/oauth/callback.</translation>
+    </message>
+    <message>
+        <source>None: a public client (PKCE with S256)</source>
+        <translation>Peqanngilaq: klientip tamanut ammasoq (PKCE S256-imik)</translation>
+    </message>
+    <message>
+        <source>Name the application, choose its type and give the addresses it receives users back at after they authorized it. Its client identifier and, for a confidential client, its secret are made when you store it, and shown on its page.</source>
+        <translation>Atortussiaq aqqissiuk, suussusia toqqaruk najukkallu atuisut akuersereernerata kingorna utertinneqarfiusut allakkit. Klientip ilisarnaataa, klientimullu isertugaqartumut isertugaa toqqorakku pilersinneqartarput quppernerminilu takutinneqartarlutik.</translation>
+    </message>
 </context>
 <context>
     <name>design/standard/apikey</name>
@@ -62358,6 +62446,22 @@ Inissisimaffiup klassia taarseraanermik atortussaq atorlugu allanngortittariaqas
     <message>
         <source>The key "%name" is revoked. Requests with it are refused from now on.</source>
         <translation>Kodi »%name« atorunnaarsinneqarpoq. Qinnutit taassuminnga atuisut maanngaanniit itigartinneqartassapput.</translation>
+    </message>
+    <message>
+        <source>Content classes</source>
+        <translation>Imarisat klassii</translation>
+    </message>
+    <message>
+        <source>Sections</source>
+        <translation>Immikkoortut</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every class you may read. Chosen: only these, in every API and in the contract the key reads.</source>
+        <translation>Toqqagaqanngitsoq: ilisarnaat klassinut tamanut atuarsinnaasannut anguvoq. Toqqagaqartoq: makkua kisimik, API tamani isumaqatigiissummilu ilisarnaatip atuagaani.</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every section you may read. Chosen: only content in these sections.</source>
+        <translation>Toqqagaqanngitsoq: ilisarnaat immikkoortunut tamanut atuarsinnaasannut anguvoq. Toqqagaqartoq: immikkoortuni makkunani imarisat kisimik.</translation>
     </message>
 </context>
 <context>
@@ -87955,6 +88059,580 @@ Inissisimaffiup klassia taarseraanermik atortussaq atorlugu allanngortittariaqas
     <message>
         <source>The setting could not be written to %file.</source>
         <translation>Aaqqiineq una allanneqarsinnaanngilaq: %file.</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/encryption</name>
+    <message>
+        <source>%count checks failed</source>
+        <translation>Misissuinerit %count iluatsinngillat</translation>
+    </message>
+    <message>
+        <source>%count orders wait: ./console exp:encryption:shop:reencrypt --shop=%siteaccess --apply</source>
+        <translation>Inniminniinerit %count utaqqipput: ./console exp:encryption:shop:reencrypt --shop=%siteaccess --apply</translation>
+    </message>
+    <message>
+        <source>%count orders were rewritten.</source>
+        <translation>Inniminniinerit %count allanngortinneqarput.</translation>
+    </message>
+    <message>
+        <source>%count records</source>
+        <translation>Nalunaarsukkat %count</translation>
+    </message>
+    <message>
+        <source>%days days</source>
+        <translation>Ulluni %days</translation>
+    </message>
+    <message>
+        <source>A notice with a link</source>
+        <translation>Nalunaarut linkilik</translation>
+    </message>
+    <message>
+        <source>Account data: name, e-mail, addresses, phone, company, VAT id</source>
+        <translation>Kontomut paasissutissat: ateq, e-mail, najugaq, oqarasuaat, suliffeqarfik, akileraartarnermut normu</translation>
+    </message>
+    <message>
+        <source>Add a public key</source>
+        <translation>Matuersaammik tamanut ammasumik ilassigit</translation>
+    </message>
+    <message>
+        <source>Add the key</source>
+        <translation>Matuersaat ilassiguk</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Tamarmik</translation>
+    </message>
+    <message>
+        <source>An OpenPGP public key block, an SSH public key line (ssh-ed25519 or ssh-rsa) or an X.509 certificate (PEM). Never a private key.</source>
+        <translation>OpenPGP-imi matuersaatip tamanut ammasup blokia, SSH-imi matuersaatip tamanut ammasup titarnera (ssh-ed25519 imaluunniit ssh-rsa) imaluunniit X.509-imi uppernarsaat (PEM). Matuersaat namminermut tunniunneqassanngilaq.</translation>
+    </message>
+    <message>
+        <source>As rendered</source>
+        <translation>Takutinneqarneratut</translation>
+    </message>
+    <message>
+        <source>Attribute</source>
+        <translation>Attributi</translation>
+    </message>
+    <message>
+        <source>Audit</source>
+        <translation>Misissuinermut malunnaatit</translation>
+    </message>
+    <message>
+        <source>Back up the secret store key</source>
+        <translation>Isertugaasiviup matuersaataa illuarsiuk</translation>
+    </message>
+    <message>
+        <source>Check</source>
+        <translation>Misissuineq</translation>
+    </message>
+    <message>
+        <source>Choose a driver and a kind of key.</source>
+        <translation>Driveri matuersaatillu suussusaa toqqakkit.</translation>
+    </message>
+    <message>
+        <source>Choose the kind of key and paste its public part.</source>
+        <translation>Matuersaatip suussusaa toqqaruk ilaalu tamanut ammasoq ikkuguk.</translation>
+    </message>
+    <message>
+        <source>Class</source>
+        <translation>Klassi</translation>
+    </message>
+    <message>
+        <source>Class attributes, form submissions and values of extensions stored encrypted, readable only with the policy encryption/decrypt. The keys live in the secret store.</source>
+        <translation>Klassip attributii, immersugassanik nassiussat ilassutillu naleqartitaat kodeliigaasumik toqqorneqartut, maleruagassamik encryption/decrypt-imik atuarneqarsinnaasut kisimik. Matuersaatit isertugaasivimmiipput.</translation>
+    </message>
+    <message>
+        <source>Context</source>
+        <translation>Atassuteqarfik</translation>
+    </message>
+    <message>
+        <source>Create the tables</source>
+        <translation>Tabelit pilersikkit</translation>
+    </message>
+    <message>
+        <source>Default driver</source>
+        <translation>Driveri nalinginnaasoq</translation>
+    </message>
+    <message>
+        <source>Detail</source>
+        <translation>Itisiliineq</translation>
+    </message>
+    <message>
+        <source>Does</source>
+        <translation>Sulisinnaavoq</translation>
+    </message>
+    <message>
+        <source>Driver</source>
+        <translation>Driveri</translation>
+    </message>
+    <message>
+        <source>Drivers</source>
+        <translation>Driverit</translation>
+    </message>
+    <message>
+        <source>E-mail search</source>
+        <translation>E-mailimik ujarlerneq</translation>
+    </message>
+    <message>
+        <source>Encrypt the orders of this siteaccess</source>
+        <translation>Nittartakkamut isaariap matuma inniminniinerai kodeliikkit</translation>
+    </message>
+    <message>
+        <source>Encrypted class attributes</source>
+        <translation>Klassip attributii kodeliigaasut</translation>
+    </message>
+    <message>
+        <source>Encryption</source>
+        <translation>Kodeliineq</translation>
+    </message>
+    <message>
+        <source>Encryption audit</source>
+        <translation>Kodeliinermut misissuinermut malunnaatit</translation>
+    </message>
+    <message>
+        <source>Enter your password to change the shop encryption.</source>
+        <translation>Pisiniarfiup kodeliinera allanngortinniarukku isissutissat allaguk.</translation>
+    </message>
+    <message>
+        <source>Every check passed</source>
+        <translation>Misissuinerit tamarmik iluatsipput</translation>
+    </message>
+    <message>
+        <source>Exact match only (customer list and lookups keep working)</source>
+        <translation>Assingusut eqqortut kisimik (pisisartut allattorsimaffiat ujarlernerillu suli atuupput)</translation>
+    </message>
+    <message>
+        <source>Extra data of the account handler</source>
+        <translation>Kontomik suliarinnittup paasissutissai ilassutit</translation>
+    </message>
+    <message>
+        <source>Fields</source>
+        <translation>Immersugassat</translation>
+    </message>
+    <message>
+        <source>Fingerprint</source>
+        <translation>Fingeraftryki</translation>
+    </message>
+    <message>
+        <source>Id</source>
+        <translation>ID</translation>
+    </message>
+    <message>
+        <source>If I switch it off: yes, decrypt the stored orders of this siteaccess</source>
+        <translation>Atuutsiinnaruma: aap, nittartakkamut isaariap matuma inniminniinerai toqqorsimasut kodeliiunnaarsikkit</translation>
+    </message>
+    <message>
+        <source>Key</source>
+        <translation>Matuersaat</translation>
+    </message>
+    <message>
+        <source>Key pair</source>
+        <translation>Matuersaatit marluk</translation>
+    </message>
+    <message>
+        <source>Keys</source>
+        <translation>Matuersaatit</translation>
+    </message>
+    <message>
+        <source>Keys made, settings changed, values re-encrypted, and a summary of the decryptions of each request. Never a value, a key or an envelope. The same lines are in %file.</source>
+        <translation>Matuersaatit pilersinneqartut, aaqqissuussinerit allanngortinneqartut, naleqartitat kodeliiqqinneqartut aamma qinnutit tamarmik kodeliiunnaarsinerisa eqikkarnerat. Naleqartitaq, matuersaat imaluunniit poortorneq allanneqarneq ajorpoq. Titarnerit taakkuli %file-imiipput.</translation>
+    </message>
+    <message>
+        <source>Kind</source>
+        <translation>Suussusaa</translation>
+    </message>
+    <message>
+        <source>Label</source>
+        <translation>Allagartaq</translation>
+    </message>
+    <message>
+        <source>Made</source>
+        <translation>Pilersinneqarfia</translation>
+    </message>
+    <message>
+        <source>Make a key</source>
+        <translation>Matuersaammik pilersitsigit</translation>
+    </message>
+    <message>
+        <source>Make the key</source>
+        <translation>Matuersaat pilersiguk</translation>
+    </message>
+    <message>
+        <source>My encryption keys</source>
+        <translation>Kodeliinermut matuersaatikka</translation>
+    </message>
+    <message>
+        <source>No class attribute is encrypted yet.</source>
+        <translation>Klassip attributiinit suli kodeliigaasoqanngilaq.</translation>
+    </message>
+    <message>
+        <source>No key yet. The site key is made on the first encryption.</source>
+        <translation>Suli matuersaateqanngilaq. Nittartakkap matuersaataa siullermik kodeliinermi pilersinneqassaaq.</translation>
+    </message>
+    <message>
+        <source>No record yet.</source>
+        <translation>Suli nalunaarsugaqanngilaq.</translation>
+    </message>
+    <message>
+        <source>Not a public key of that kind.</source>
+        <translation>Matuersaat tamanut ammasoq suussusaa taanna pinngilaq.</translation>
+    </message>
+    <message>
+        <source>Not kept</source>
+        <translation>Toqqorneqanngilaq</translation>
+    </message>
+    <message>
+        <source>Noted: the secret store key is backed up.</source>
+        <translation>Nalunaarsorneqarpoq: isertugaasiviup matuersaataa illuarsiorneqarpoq.</translation>
+    </message>
+    <message>
+        <source>Operation</source>
+        <translation>Suliaq</translation>
+    </message>
+    <message>
+        <source>Option texts of basket and order items (e.g. an engraving)</source>
+        <translation>Pisiassat poortaani inniminniinermilu toqqagassat allagaat (ass. titartaaneq)</translation>
+    </message>
+    <message>
+        <source>Order mails</source>
+        <translation>Inniminniinermut e-mailit</translation>
+    </message>
+    <message>
+        <source>Order mails to receivers without a key</source>
+        <translation>Inniminniinermut e-mailit tigusisunut matuersaateqanngitsunut</translation>
+    </message>
+    <message>
+        <source>Owner</source>
+        <translation>Piginnittoq</translation>
+    </message>
+    <message>
+        <source>PHP</source>
+        <translation>PHP</translation>
+    </message>
+    <message>
+        <source>Pages with decrypted values</source>
+        <translation>Quppernerit naleqartitanik kodeliiunnaarsikkanik imallit</translation>
+    </message>
+    <message>
+        <source>Public key</source>
+        <translation>Matuersaat tamanut ammasoq</translation>
+    </message>
+    <message>
+        <source>Remove personal data after (days, 0: keep)</source>
+        <translation>Inunnut tunngasut paasissutissat peerneqassapput kingorna (ullut, 0: toqqoruk)</translation>
+    </message>
+    <message>
+        <source>Result</source>
+        <translation>Inernera</translation>
+    </message>
+    <message>
+        <source>Retention</source>
+        <translation>Toqqorneqarnerata sivisussusia</translation>
+    </message>
+    <message>
+        <source>Retire</source>
+        <translation>Soraarsiguk</translation>
+    </message>
+    <message>
+        <source>Revoke</source>
+        <translation>Atorunnaarsiguk</translation>
+    </message>
+    <message>
+        <source>Run the self-test</source>
+        <translation>Namminermut misileraaneq aallartiguk</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Toqqoruk</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Ujarlerneq</translation>
+    </message>
+    <message>
+        <source>Secret</source>
+        <translation>Isertugaq</translation>
+    </message>
+    <message>
+        <source>Secret parts are in the secret store and never shown. A retired key still decrypts what it encrypted.</source>
+        <translation>Ilai isertugaat isertugaasivimmiipput takutinneqarneq ajorlutik. Matuersaat soraarsitaq suli kodeliiunnaarsisinnaavoq kodeliisimasani.</translation>
+    </message>
+    <message>
+        <source>Secret store</source>
+        <translation>Isertugaasivik</translation>
+    </message>
+    <message>
+        <source>Secret: encrypts and decrypts (the site key). Key pair: anyone with the public part encrypts, only this site decrypts. Signing: signatures.</source>
+        <translation>Isertugaq: kodeliisarpoq kodeliiunnaarsisarlunilu (nittartakkap matuersaataa). Matuersaatit marluk: kinaluunniit ilaanik tamanut ammasumik pigisalik kodeliisinnaavoq, nittartagaq una kisimi kodeliiunnaarsisinnaavoq. Atsiorneq: atsiornerit.</translation>
+    </message>
+    <message>
+        <source>Self-test</source>
+        <translation>Namminermut misileraaneq</translation>
+    </message>
+    <message>
+        <source>Setup</source>
+        <translation>Aaqqissuussineq</translation>
+    </message>
+    <message>
+        <source>Shop encryption</source>
+        <translation>Pisiniarfiup kodeliinera</translation>
+    </message>
+    <message>
+        <source>Shop encryption of %siteaccess</source>
+        <translation>%siteaccess-ip pisiniarfiata kodeliinera</translation>
+    </message>
+    <message>
+        <source>Signing</source>
+        <translation>Atsiorneq</translation>
+    </message>
+    <message>
+        <source>Site key</source>
+        <translation>Nittartakkap matuersaataa</translation>
+    </message>
+    <message>
+        <source>Siteaccess</source>
+        <translation>Nittartakkamut isaariaq</translation>
+    </message>
+    <message>
+        <source>Siteaccesses</source>
+        <translation>Nittartakkamut isaariaatit</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Killiffik</translation>
+    </message>
+    <message>
+        <source>Switching off decrypts the stored orders of %siteaccess. Tick the confirmation to do it.</source>
+        <translation>Atuutsiinnarneqarpat %siteaccess-ip inniminniinerai toqqorsimasut kodeliiunnaarsinneqassapput. Taamaaliorniaruit akuersissut nalunaaqutsiguk.</translation>
+    </message>
+    <message>
+        <source>Switching on encrypts the existing orders too, in the background when the job queue runs. Payment gateways and order mails get the order before it is stored.</source>
+        <translation>Atuutilerpat inniminniinerit pioreersut aamma kodeliineqassapput, tunuani suliassat utaqqiffiat ingerlatillugu. Akiliinermut aqqutit inniminniinermullu e-mailit inniminniineq toqqorneqannginnerani pissarsiarisarpaat.</translation>
+    </message>
+    <message>
+        <source>Tables are missing</source>
+        <translation>Tabelit amigaatigineqarput</translation>
+    </message>
+    <message>
+        <source>That is a private key. Paste only the public key; keep the private key to yourself.</source>
+        <translation>Tamanna matuersaat namminermut. Matuersaat tamanut ammasoq kisiat ikkuguk; matuersaat namminermut nammineq pigiinnarniarpat.</translation>
+    </message>
+    <message>
+        <source>The encryption system needs its tables and the secret store. ./console exp:upgrade --apply creates them, or:</source>
+        <translation>Kodeliinermut aaqqissuussaq tabelinik isertugaasivimmillu pisariaqartitsivoq. ./console exp:upgrade --apply pilersitsisarpoq, imaluunniit:</translation>
+    </message>
+    <message>
+        <source>The existing orders are rewritten in the background (Setup &gt; Job queue).</source>
+        <translation>Inniminniinerit pioreersut tunuani allanngortinneqassapput (Aaqqissuussineq &gt; Suliassat utaqqiffiat).</translation>
+    </message>
+    <message>
+        <source>The key %id is retired: it still decrypts what it encrypted, nothing new is encrypted with it.</source>
+        <translation>Matuersaat %id soraarsitaavoq: kodeliisimasani suli kodeliiunnaarsisinnaavai, nutaamilli kodeliisoqarneq ajorpoq.</translation>
+    </message>
+    <message>
+        <source>The key %id was added.</source>
+        <translation>Matuersaat %id ilanngunneqarpoq.</translation>
+    </message>
+    <message>
+        <source>The key %id was made. Its secret part is in the secret store: back up the secret store key with the database.</source>
+        <translation>Matuersaat %id pilersinneqarpoq. Ilaa isertugaq isertugaasivimmiippoq: isertugaasiviup matuersaataa paasissutissaateqarfik peqatigalugu illuarsiuk.</translation>
+    </message>
+    <message>
+        <source>The key %id was revoked: nothing is encrypted to it any more.</source>
+        <translation>Matuersaat %id atorunnaarsinneqarpoq: taassumunnga kodeliisoqarunnaarpoq.</translation>
+    </message>
+    <message>
+        <source>The key %key was made automatically. Every encrypted value depends on the secret store key (EXP_SECRET_KEY or var/secrets/exp_secret.key): keep a copy of it with every database backup, in a safe place of its own.</source>
+        <translation>Matuersaat %key nammineerluni pilersinneqarpoq. Naleqartitat kodeliigaasut tamarmik isertugaasiviup matuersaataanut (EXP_SECRET_KEY imaluunniit var/secrets/exp_secret.key) attuumassuteqarput: paasissutissaateqarfiup illuarsiorneqarnerani tamani assilinera toqqoruk, immikkut sumiiffimmi isumannaatsumi.</translation>
+    </message>
+    <message>
+        <source>The key could not be kept.</source>
+        <translation>Matuersaat toqqorneqarsinnaanngilaq.</translation>
+    </message>
+    <message>
+        <source>The key could not be made: %reason</source>
+        <translation>Matuersaat pilersinneqarsinnaanngilaq: %reason</translation>
+    </message>
+    <message>
+        <source>The key is backed up</source>
+        <translation>Matuersaat illuarsiorneqarpoq</translation>
+    </message>
+    <message>
+        <source>The personal data of the orders of a shop siteaccess stored encrypted under its own key. Off by default; one switch per siteaccess.</source>
+        <translation>Pisiniarfimmi nittartakkamut isaariap inniminniinerisa inunnut tunngasut paasissutissai matuersaammik nammineq pigisaminik kodeliigaasumik toqqorneqartarput. Nalinginnaasumik atuutinngilaq; nittartakkamut isaariaatit tamarmik immikkut ikitsissuteqarput.</translation>
+    </message>
+    <message>
+        <source>The settings could not be written: %reason</source>
+        <translation>Aaqqissuussinerit allanneqarsinnaanngillat: %reason</translation>
+    </message>
+    <message>
+        <source>The shop encryption of %siteaccess was saved.</source>
+        <translation>%siteaccess-ip pisiniarfiata kodeliinera toqqorneqarpoq.</translation>
+    </message>
+    <message>
+        <source>The siteaccess’s own key (made on first use)</source>
+        <translation>Nittartakkamut isaariap nammineq matuersaataa (siullermik atorneqarnermi pilersinneqartoq)</translation>
+    </message>
+    <message>
+        <source>The table exp_encryption_audit is missing: ./console exp:upgrade --apply.</source>
+        <translation>Tabeli exp_encryption_audit amigaatigineqarpoq: ./console exp:upgrade --apply.</translation>
+    </message>
+    <message>
+        <source>The tables were created.</source>
+        <translation>Tabelit pilersinneqarput.</translation>
+    </message>
+    <message>
+        <source>Tick the box beside the key to retire it.</source>
+        <translation>Matuersaat soraarsinniarukku sanioqqutaani ammaloqut nalunaaqutsiguk.</translation>
+    </message>
+    <message>
+        <source>Time</source>
+        <translation>Nalunaaqutaq</translation>
+    </message>
+    <message>
+        <source>Turned on with the Encrypt checkbox of the class edit. ./console exp:encryption:reencrypt --class-attribute=&lt;id&gt; --apply encrypts the values stored before.</source>
+        <translation>Klassip aaqqissorneqarnerani ammaloqummik Kodeliiguk atuutilersinneqartarpoq. ./console exp:encryption:reencrypt --class-attribute=&lt;id&gt; --apply naleqartitat siusinnerusukkut toqqorneqarsimasut kodeliisarpai.</translation>
+    </message>
+    <message>
+        <source>User</source>
+        <translation>Atuisoq</translation>
+    </message>
+    <message>
+        <source>Uses</source>
+        <translation>Atortarpai</translation>
+    </message>
+    <message>
+        <source>Values</source>
+        <translation>Naleqartitat</translation>
+    </message>
+    <message>
+        <source>When</source>
+        <translation>Qaqugu</translation>
+    </message>
+    <message>
+        <source>Yes, retire %id</source>
+        <translation>Aap, %id soraarsiguk</translation>
+    </message>
+    <message>
+        <source>You have no key yet.</source>
+        <translation>Suli matuersaateqanngilatit.</translation>
+    </message>
+    <message>
+        <source>Your password (verify it’s you)</source>
+        <translation>Isissutissatit (illit nammineq ilinnerit uppernarsaruk)</translation>
+    </message>
+    <message>
+        <source>Your public keys: mail and values for you are encrypted to them, and only you can read them with your private key.</source>
+        <translation>Matuersaatitit tamanut ammasut: e-mailit naleqartitallu ilinnut tunngasut taakkununnga kodeliigaapput, illillu kisimi matuersaatinnik namminermut pigisannik atuarsinnaavatit.</translation>
+    </message>
+    <message>
+        <source>active</source>
+        <translation>ingerlasoq</translation>
+    </message>
+    <message>
+        <source>and the table exp_encryption_audit</source>
+        <translation>tabelilu exp_encryption_audit</translation>
+    </message>
+    <message>
+        <source>as rendered</source>
+        <translation>takutinneqarneratut</translation>
+    </message>
+    <message>
+        <source>available</source>
+        <translation>pissarsiarineqarsinnaavoq</translation>
+    </message>
+    <message>
+        <source>cached like any page</source>
+        <translation>quppernertut allatut cache-mi toqqorneqartarpoq</translation>
+    </message>
+    <message>
+        <source>encrypted or notice</source>
+        <translation>kodeliigaq imaluunniit nalunaarut</translation>
+    </message>
+    <message>
+        <source>exact match only</source>
+        <translation>assingusut eqqortut kisimik</translation>
+    </message>
+    <message>
+        <source>fail</source>
+        <translation>iluatsinngitsoq</translation>
+    </message>
+    <message>
+        <source>kept</source>
+        <translation>toqqorneqarpoq</translation>
+    </message>
+    <message>
+        <source>kept by no cache</source>
+        <translation>cache-mi toqqorneqanngilaq</translation>
+    </message>
+    <message>
+        <source>kept by the browser only</source>
+        <translation>browserimi kisimi toqqorneqarpoq</translation>
+    </message>
+    <message>
+        <source>key file</source>
+        <translation>matuersaatip fiilia</translation>
+    </message>
+    <message>
+        <source>made on the first encryption</source>
+        <translation>siullermik kodeliinermi pilersinneqassaaq</translation>
+    </message>
+    <message>
+        <source>missing</source>
+        <translation>amigaatigineqarpoq</translation>
+    </message>
+    <message>
+        <source>not available</source>
+        <translation>pissarsiarineqarsinnaanngilaq</translation>
+    </message>
+    <message>
+        <source>not indexed</source>
+        <translation>indeksimut ilanngunneqanngitsoq</translation>
+    </message>
+    <message>
+        <source>off</source>
+        <translation>atuutinngitsoq</translation>
+    </message>
+    <message>
+        <source>off: nothing new is encrypted</source>
+        <translation>atuutinngitsoq: nutaamik kodeliisoqarneq ajorpoq</translation>
+    </message>
+    <message>
+        <source>on</source>
+        <translation>atuuttoq</translation>
+    </message>
+    <message>
+        <source>pass</source>
+        <translation>iluatsippoq</translation>
+    </message>
+    <message>
+        <source>plain text</source>
+        <translation>allaganngorlugu</translation>
+    </message>
+    <message>
+        <source>ready</source>
+        <translation>piareersimavoq</translation>
+    </message>
+    <message>
+        <source>retired</source>
+        <translation>soraarsitaq</translation>
+    </message>
+    <message>
+        <source>revoked</source>
+        <translation>atorunnaarsitaq</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/encryption</name>
+    <message>
+        <source>This value is encrypted. Sign in to read it: %url</source>
+        <translation>Naleqartitaq una kodeliigaavoq. Atuarniarukku iserit: %url</translation>
+    </message>
+    <message>
+        <source>Your order %number was received. Its details are kept encrypted; read them after signing in: %url</source>
+        <translation>Inniminniinerit %number tiguneqarpoq. Paasissutissai kodeliigaasumik toqqorneqarput; isereerit atuarsinnaavatit: %url</translation>
     </message>
 </context>
 </TS>

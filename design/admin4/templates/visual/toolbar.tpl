@@ -123,10 +123,10 @@
 
 <div class="a4-toolbar is-bottom">
 <div class="a4-actions">
-<input class="a4-btn" type="submit" name="RemoveButton" value="{'Remove selected'|i18n('design/admin/visual/toolbar')}" />
+<button class="a4-btn" type="submit" name="RemoveButton" value="{'Remove selected'|i18n('design/admin/visual/toolbar')}"><span class="a4-icon a4-bi-trash" aria-hidden="true"></span>{'Remove selected'|i18n('design/admin/visual/toolbar')}</button>
 </div>
 <div class="a4-actions">
-<input class="a4-btn" type="submit" name="UpdatePlacementButton" value="{'Update priorities'|i18n('design/admin/visual/toolbar')}" />
+<button class="a4-btn" type="submit" name="UpdatePlacementButton" value="{'Update priorities'|i18n('design/admin/visual/toolbar')}"><span class="a4-icon a4-bi-arrow-clockwise" aria-hidden="true"></span>{'Update priorities'|i18n('design/admin/visual/toolbar')}</button>
 </div>
 </div>
 
@@ -136,13 +136,13 @@
     <option value="{$Tool}">{$Tool}</option>
 {/section}
 </select>
-<input class="a4-btn" type="submit" name="NewToolButton" value="{'Add Tool'|i18n('design/admin/visual/toolbar')}" />
+<button class="a4-btn" type="submit" name="NewToolButton" value="{'Add Tool'|i18n('design/admin/visual/toolbar')}"><span class="a4-icon a4-bi-plus-lg" aria-hidden="true"></span>{'Add Tool'|i18n('design/admin/visual/toolbar')}</button>
 </div>
 
 <div class="a4-toolbar is-bottom">
     <div class="a4-actions">
-       <input class="a4-btn a4-btn-primary" type="submit" name="StoreButton" value="{'Apply changes'|i18n('design/admin/visual/toolbar')}" title="{'Click this button to store changes if you have modified the parameters above.'|i18n( 'design/admin/visual/toolbar' )}" />
-       <input class="a4-btn" type="submit" name="BackToToolbarsButton" value="{'Back to toolbars'|i18n('design/admin/visual/toolbar')}" title="{'Go back to the toolbar list.'|i18n( 'design/admin/visual/toolbar' )}" />
+       <button class="a4-btn a4-btn-primary" type="submit" name="StoreButton" value="{'Apply changes'|i18n('design/admin/visual/toolbar')}" title="{'Click this button to store changes if you have modified the parameters above.'|i18n( 'design/admin/visual/toolbar' )}"><span class="a4-icon a4-bi-floppy" aria-hidden="true"></span>{'Apply changes'|i18n('design/admin/visual/toolbar')}</button>
+       <button class="a4-btn" type="submit" name="BackToToolbarsButton" value="{'Back to toolbars'|i18n('design/admin/visual/toolbar')}" title="{'Go back to the toolbar list.'|i18n( 'design/admin/visual/toolbar' )}"><span class="a4-icon a4-bi-arrow-left" aria-hidden="true"></span>{'Back to toolbars'|i18n('design/admin/visual/toolbar')}</button>
     </div>
 </div>
 

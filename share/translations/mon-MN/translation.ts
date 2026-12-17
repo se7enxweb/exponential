@@ -668,6 +668,42 @@
         <source>OK stores the class and updates its objects; Apply stores it and keeps the form open; Cancel throws away the changes and goes back to the page you came from.</source>
         <translation>«OK» нь ангийг хадгалж, түүний объектуудыг шинэчилнэ. «Хэрэгжүүлэх» нь хадгалаад маягтыг нээлттэй үлдээнэ. «Цуцлах» нь өөрчлөлтийг хаяад өмнөх хуудас руу буцаана.</translation>
     </message>
+    <message>
+        <source>Removing fields changes the API contract.</source>
+        <translation>Талбар хасах нь API гэрээг өөрчилнө.</translation>
+    </message>
+    <message>
+        <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
+        <translation>Та OK дарахад эдгээр талбар ангиас гарна. Агуулгын API болон GraphQL-ийн клиентүүд тэдгээрийг дараагийн хувилбар хүртэл null уншдаг хуучирсан талбар болгон хадгалж, дараа нь тэд алга болно:</translation>
+    </message>
+    <message>
+        <source>Encrypt</source>
+        <translation>Шифрлэх</translation>
+    </message>
+    <message>
+        <source>Exact match only</source>
+        <translation>Зөвхөн яг таарсан</translation>
+    </message>
+    <message>
+        <source>Not indexed</source>
+        <translation>Индекслэхгүй</translation>
+    </message>
+    <message>
+        <source>Plain text (the index is not encrypted)</source>
+        <translation>Энгийн текст (индекс шифрлэгдэхгүй)</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Хайлт</translation>
+    </message>
+    <message>
+        <source>Store the values of this attribute encrypted. Only users with the policy encryption/decrypt see them; search, sorting and object names do not use them.</source>
+        <translation>Энэ атрибутын утгыг шифрлэж хадгална. Зөвхөн encryption/decrypt бодлоготой хэрэглэгч харна; хайлт, эрэмбэлэлт, объектын нэр тэдгээрийг ашиглахгүй.</translation>
+    </message>
+    <message>
+        <source>What the search index gets of an encrypted value.</source>
+        <translation>Шифрлэгдсэн утгаас хайлтын индекс юу авах.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>
@@ -15528,6 +15564,14 @@ Note: The packages will not be uninstalled.</source>
     <message>
         <source>What the installation reports to install.exponential.earth, the last report, and the switch.</source>
         <translation>Суулгац install.exponential.earth руу юу мэдээлдэг, сүүлийн тайлан болон унтраалга.</translation>
+    </message>
+    <message>
+        <source>Encrypted attributes and form submissions, the keys, the drivers, the self-test and the audit.</source>
+        <translation>Шифрлэгдсэн атрибут, маягтын илгээлт, түлхүүрүүд, драйверууд, өөрийгөө шалгах тест болон аудит.</translation>
+    </message>
+    <message>
+        <source>Encryption</source>
+        <translation>Шифрлэлт</translation>
     </message>
 </context>
 <context>
@@ -55178,6 +55222,14 @@ your account.</source>
         <source>The application %application_name% has requested access to this website on your behalf.</source>
         <translation>Програм %application_name% Таны өмнөөс энэ вэб сайтад хандах хүсэлт гаргасан байна.</translation>
     </message>
+    <message>
+        <source>After you authorize it, you are sent back to %target.</source>
+        <translation>Зөвшөөрсний дараа таныг %target руу буцаана.</translation>
+    </message>
+    <message>
+        <source>an app on this device</source>
+        <translation>энэ төхөөрөмж дээрх апп</translation>
+    </message>
 </context>
 <context>
     <name>extension/oauth/authorize</name>
@@ -62145,6 +62197,42 @@ You will need to change the class of the node by using the swap functionality.</
         <source>The endpoint URI must be an absolute address, such as https://app.example.com/callback.</source>
         <translation>Төгсгөлийн цэгийн URI нь https://app.example.com/callback шиг абсолют хаяг байх ёстой.</translation>
     </message>
+    <message>
+        <source>Client type</source>
+        <translation>Клиентийн төрөл</translation>
+    </message>
+    <message>
+        <source>Confidential: a server application that keeps a client secret</source>
+        <translation>Нууц: клиентийн нууцыг хадгалдаг сервер аппликейшн</translation>
+    </message>
+    <message>
+        <source>Public: a mobile, desktop or browser application without a secret</source>
+        <translation>Нийтийн: нууцгүй гар утас, ширээний эсвэл хөтчийн аппликейшн</translation>
+    </message>
+    <message>
+        <source>A public client has no secret and must sign users in with PKCE (S256). Choose it for apps installed on devices and for single-page web applications. The type cannot be changed later.</source>
+        <translation>Нийтийн клиент нууцгүй бөгөөд хэрэглэгчдийг PKCE (S256)-ээр нэвтрүүлэх ёстой. Үүнийг төхөөрөмж дээр суулгасан апп болон нэг хуудастай вэб аппликейшнд сонгоно уу. Төрлийг дараа нь өөрчлөх боломжгүй.</translation>
+    </message>
+    <message>
+        <source>Leave empty for a random identifier. A public application that is the same everywhere, such as the Exponential App, uses a fixed one (exponential-app): 3 to 64 letters, digits, dots, hyphens or underscores.</source>
+        <translation>Санамсаргүй танигч авахын тулд хоосон үлдээнэ үү. Хаана ч ижил байдаг нийтийн аппликейшн, жишээлбэл Exponential App, тогтмол танигч ашигладаг (exponential-app): 3-аас 64 үсэг, цифр, цэг, зураас эсвэл доогуур зураас.</translation>
+    </message>
+    <message>
+        <source>Redirect URIs</source>
+        <translation>Дахин чиглүүлэх URI-ууд</translation>
+    </message>
+    <message>
+        <source>One address per line. Authorization codes and tokens are only ever sent to one of these addresses, compared exactly; an http address on 127.0.0.1 or [::1] matches with any port (desktop applications). A public client may use https, a loopback address or a scheme in reverse domain order, such as com.example.app:/oauth/callback.</source>
+        <translation>Мөр бүрт нэг хаяг. Зөвшөөрлийн код болон токеныг зөвхөн эдгээр хаягийн аль нэг рүү илгээх бөгөөд яг таг харьцуулна; 127.0.0.1 эсвэл [::1] дээрх http хаяг дурын порттой таарна (ширээний аппликейшн). Нийтийн клиент https, loopback хаяг эсвэл урвуу домэйн дарааллын схем ашиглаж болно, жишээлбэл com.example.app:/oauth/callback.</translation>
+    </message>
+    <message>
+        <source>None: a public client (PKCE with S256)</source>
+        <translation>Байхгүй: нийтийн клиент (S256-тай PKCE)</translation>
+    </message>
+    <message>
+        <source>Name the application, choose its type and give the addresses it receives users back at after they authorized it. Its client identifier and, for a confidential client, its secret are made when you store it, and shown on its page.</source>
+        <translation>Аппликейшнд нэр өгч, төрлийг нь сонгож, хэрэглэгчид зөвшөөрөл өгсний дараа тэднийг буцаан илгээх хаягуудыг оруулна уу. Түүний клиентийн танигч болон нууц клиентийн хувьд нууц нь хадгалах үед үүсч, түүний хуудсанд харагдана.</translation>
+    </message>
 </context>
 <context>
     <name>design/standard/apikey</name>
@@ -62419,6 +62507,22 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>The key "%name" is revoked. Requests with it are refused from now on.</source>
         <translation>«%name» түлхүүр цуцлагдлаа. Түүнтэй хүсэлтүүдээс одоо хойш татгалзана.</translation>
+    </message>
+    <message>
+        <source>Content classes</source>
+        <translation>Агуулгын ангиуд</translation>
+    </message>
+    <message>
+        <source>Sections</source>
+        <translation>Хэсгүүд</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every class you may read. Chosen: only these, in every API and in the contract the key reads.</source>
+        <translation>Юу ч сонгоогүй бол: түлхүүр таны унших эрхтэй бүх ангид хүрнэ. Сонгосон бол: зөвхөн эдгээрт, бүх API болон түлхүүрийн уншдаг гэрээнд.</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every section you may read. Chosen: only content in these sections.</source>
+        <translation>Юу ч сонгоогүй бол: түлхүүр таны унших эрхтэй бүх хэсэгт хүрнэ. Сонгосон бол: зөвхөн эдгээр хэсгийн агуулгад.</translation>
     </message>
 </context>
 <context>
@@ -87925,6 +88029,580 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>The setting could not be written to %file.</source>
         <translation>Тохиргоог %file руу бичиж чадсангүй.</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/encryption</name>
+    <message>
+        <source>%count checks failed</source>
+        <translation>%count шалгалт амжилтгүй</translation>
+    </message>
+    <message>
+        <source>%count orders wait: ./console exp:encryption:shop:reencrypt --shop=%siteaccess --apply</source>
+        <translation>%count захиалга хүлээгдэж байна: ./console exp:encryption:shop:reencrypt --shop=%siteaccess --apply</translation>
+    </message>
+    <message>
+        <source>%count orders were rewritten.</source>
+        <translation>%count захиалгыг дахин бичлээ.</translation>
+    </message>
+    <message>
+        <source>%count records</source>
+        <translation>%count бичлэг</translation>
+    </message>
+    <message>
+        <source>%days days</source>
+        <translation>%days хоног</translation>
+    </message>
+    <message>
+        <source>A notice with a link</source>
+        <translation>Холбоостой мэдэгдэл</translation>
+    </message>
+    <message>
+        <source>Account data: name, e-mail, addresses, phone, company, VAT id</source>
+        <translation>Бүртгэлийн өгөгдөл: нэр, и-мэйл, хаяг, утас, компани, НӨАТ-ын дугаар</translation>
+    </message>
+    <message>
+        <source>Add a public key</source>
+        <translation>Нийтийн түлхүүр нэмэх</translation>
+    </message>
+    <message>
+        <source>Add the key</source>
+        <translation>Түлхүүрийг нэмэх</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Бүгд</translation>
+    </message>
+    <message>
+        <source>An OpenPGP public key block, an SSH public key line (ssh-ed25519 or ssh-rsa) or an X.509 certificate (PEM). Never a private key.</source>
+        <translation>OpenPGP нийтийн түлхүүрийн блок, SSH нийтийн түлхүүрийн мөр (ssh-ed25519 эсвэл ssh-rsa) эсвэл X.509 гэрчилгээ (PEM). Хувийн түлхүүр хэзээ ч биш.</translation>
+    </message>
+    <message>
+        <source>As rendered</source>
+        <translation>Дүрсэлсэн хэлбэрээр</translation>
+    </message>
+    <message>
+        <source>Attribute</source>
+        <translation>Атрибут</translation>
+    </message>
+    <message>
+        <source>Audit</source>
+        <translation>Аудит</translation>
+    </message>
+    <message>
+        <source>Back up the secret store key</source>
+        <translation>Нууц сангийн түлхүүрийг нөөцлөх</translation>
+    </message>
+    <message>
+        <source>Check</source>
+        <translation>Шалгалт</translation>
+    </message>
+    <message>
+        <source>Choose a driver and a kind of key.</source>
+        <translation>Драйвер болон түлхүүрийн төрлийг сонгоно уу.</translation>
+    </message>
+    <message>
+        <source>Choose the kind of key and paste its public part.</source>
+        <translation>Түлхүүрийн төрлийг сонгоод нийтийн хэсгийг нь буулгана уу.</translation>
+    </message>
+    <message>
+        <source>Class</source>
+        <translation>Анги</translation>
+    </message>
+    <message>
+        <source>Class attributes, form submissions and values of extensions stored encrypted, readable only with the policy encryption/decrypt. The keys live in the secret store.</source>
+        <translation>Ангийн атрибут, маягтын илгээлт болон өргөтгөлүүдийн утгыг шифрлэж хадгалах ба зөвхөн encryption/decrypt бодлогоор уншина. Түлхүүрүүд нууц санд байдаг.</translation>
+    </message>
+    <message>
+        <source>Context</source>
+        <translation>Агуулга</translation>
+    </message>
+    <message>
+        <source>Create the tables</source>
+        <translation>Хүснэгтүүдийг үүсгэх</translation>
+    </message>
+    <message>
+        <source>Default driver</source>
+        <translation>Үндсэн драйвер</translation>
+    </message>
+    <message>
+        <source>Detail</source>
+        <translation>Дэлгэрэнгүй</translation>
+    </message>
+    <message>
+        <source>Does</source>
+        <translation>Үүрэг</translation>
+    </message>
+    <message>
+        <source>Driver</source>
+        <translation>Драйвер</translation>
+    </message>
+    <message>
+        <source>Drivers</source>
+        <translation>Драйверууд</translation>
+    </message>
+    <message>
+        <source>E-mail search</source>
+        <translation>И-мэйлээр хайх</translation>
+    </message>
+    <message>
+        <source>Encrypt the orders of this siteaccess</source>
+        <translation>Энэ сайтын хандалтын захиалгуудыг шифрлэх</translation>
+    </message>
+    <message>
+        <source>Encrypted class attributes</source>
+        <translation>Шифрлэгдсэн ангийн атрибутууд</translation>
+    </message>
+    <message>
+        <source>Encryption</source>
+        <translation>Шифрлэлт</translation>
+    </message>
+    <message>
+        <source>Encryption audit</source>
+        <translation>Шифрлэлтийн аудит</translation>
+    </message>
+    <message>
+        <source>Enter your password to change the shop encryption.</source>
+        <translation>Дэлгүүрийн шифрлэлтийг өөрчлөхийн тулд нууц үгээ оруулна уу.</translation>
+    </message>
+    <message>
+        <source>Every check passed</source>
+        <translation>Бүх шалгалт амжилттай</translation>
+    </message>
+    <message>
+        <source>Exact match only (customer list and lookups keep working)</source>
+        <translation>Зөвхөн яг таарсан (харилцагчийн жагсаалт, хайлт ажилласаар байна)</translation>
+    </message>
+    <message>
+        <source>Extra data of the account handler</source>
+        <translation>Бүртгэлийн боловсруулагчийн нэмэлт өгөгдөл</translation>
+    </message>
+    <message>
+        <source>Fields</source>
+        <translation>Талбарууд</translation>
+    </message>
+    <message>
+        <source>Fingerprint</source>
+        <translation>Хурууны хээ</translation>
+    </message>
+    <message>
+        <source>Id</source>
+        <translation>ID</translation>
+    </message>
+    <message>
+        <source>If I switch it off: yes, decrypt the stored orders of this siteaccess</source>
+        <translation>Унтраавал: тийм, энэ сайтын хандалтын хадгалсан захиалгуудыг тайлах</translation>
+    </message>
+    <message>
+        <source>Key</source>
+        <translation>Түлхүүр</translation>
+    </message>
+    <message>
+        <source>Key pair</source>
+        <translation>Түлхүүрийн хос</translation>
+    </message>
+    <message>
+        <source>Keys</source>
+        <translation>Түлхүүрүүд</translation>
+    </message>
+    <message>
+        <source>Keys made, settings changed, values re-encrypted, and a summary of the decryptions of each request. Never a value, a key or an envelope. The same lines are in %file.</source>
+        <translation>Үүсгэсэн түлхүүр, өөрчилсөн тохиргоо, дахин шифрлэсэн утга болон хүсэлт бүрийн тайллын хураангуй. Утга, түлхүүр, дугтуйг хэзээ ч биш. Ижил мөрүүд %file-д бас бий.</translation>
+    </message>
+    <message>
+        <source>Kind</source>
+        <translation>Төрөл</translation>
+    </message>
+    <message>
+        <source>Label</source>
+        <translation>Шошго</translation>
+    </message>
+    <message>
+        <source>Made</source>
+        <translation>Үүсгэсэн</translation>
+    </message>
+    <message>
+        <source>Make a key</source>
+        <translation>Түлхүүр үүсгэх</translation>
+    </message>
+    <message>
+        <source>Make the key</source>
+        <translation>Түлхүүрийг үүсгэх</translation>
+    </message>
+    <message>
+        <source>My encryption keys</source>
+        <translation>Миний шифрлэлтийн түлхүүрүүд</translation>
+    </message>
+    <message>
+        <source>No class attribute is encrypted yet.</source>
+        <translation>Шифрлэгдсэн ангийн атрибут одоогоор алга.</translation>
+    </message>
+    <message>
+        <source>No key yet. The site key is made on the first encryption.</source>
+        <translation>Түлхүүр одоогоор алга. Сайтын түлхүүр анхны шифрлэлтээр үүснэ.</translation>
+    </message>
+    <message>
+        <source>No record yet.</source>
+        <translation>Бичлэг одоогоор алга.</translation>
+    </message>
+    <message>
+        <source>Not a public key of that kind.</source>
+        <translation>Тухайн төрлийн нийтийн түлхүүр биш.</translation>
+    </message>
+    <message>
+        <source>Not kept</source>
+        <translation>Хадгалаагүй</translation>
+    </message>
+    <message>
+        <source>Noted: the secret store key is backed up.</source>
+        <translation>Тэмдэглэв: нууц сангийн түлхүүр нөөцлөгдсөн.</translation>
+    </message>
+    <message>
+        <source>Operation</source>
+        <translation>Үйлдэл</translation>
+    </message>
+    <message>
+        <source>Option texts of basket and order items (e.g. an engraving)</source>
+        <translation>Сагс болон захиалгын барааны сонголтын текст (жишээ нь сийлбэр)</translation>
+    </message>
+    <message>
+        <source>Order mails</source>
+        <translation>Захиалгын захидал</translation>
+    </message>
+    <message>
+        <source>Order mails to receivers without a key</source>
+        <translation>Түлхүүргүй хүлээн авагчид илгээх захиалгын захидал</translation>
+    </message>
+    <message>
+        <source>Owner</source>
+        <translation>Эзэмшигч</translation>
+    </message>
+    <message>
+        <source>PHP</source>
+        <translation>PHP</translation>
+    </message>
+    <message>
+        <source>Pages with decrypted values</source>
+        <translation>Тайлагдсан утгатай хуудсууд</translation>
+    </message>
+    <message>
+        <source>Public key</source>
+        <translation>Нийтийн түлхүүр</translation>
+    </message>
+    <message>
+        <source>Remove personal data after (days, 0: keep)</source>
+        <translation>Хувийн өгөгдлийг устгах хугацаа (хоног, 0: хадгалах)</translation>
+    </message>
+    <message>
+        <source>Result</source>
+        <translation>Үр дүн</translation>
+    </message>
+    <message>
+        <source>Retention</source>
+        <translation>Хадгалах хугацаа</translation>
+    </message>
+    <message>
+        <source>Retire</source>
+        <translation>Ашиглалтаас гаргах</translation>
+    </message>
+    <message>
+        <source>Revoke</source>
+        <translation>Хүчингүй болгох</translation>
+    </message>
+    <message>
+        <source>Run the self-test</source>
+        <translation>Өөрийгөө шалгах тест ажиллуулах</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Хадгалах</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Хайх</translation>
+    </message>
+    <message>
+        <source>Secret</source>
+        <translation>Нууц</translation>
+    </message>
+    <message>
+        <source>Secret parts are in the secret store and never shown. A retired key still decrypts what it encrypted.</source>
+        <translation>Нууц хэсгүүд нууц санд байх ба хэзээ ч харагдахгүй. Ашиглалтаас гарсан түлхүүр өөрийн шифрлэснийг тайлсаар байна.</translation>
+    </message>
+    <message>
+        <source>Secret store</source>
+        <translation>Нууц сан</translation>
+    </message>
+    <message>
+        <source>Secret: encrypts and decrypts (the site key). Key pair: anyone with the public part encrypts, only this site decrypts. Signing: signatures.</source>
+        <translation>Нууц: шифрлэж, тайлна (сайтын түлхүүр). Түлхүүрийн хос: нийтийн хэсэгтэй хэн ч шифрлэнэ, зөвхөн энэ сайт тайлна. Гарын үсэг: гарын үсгүүд.</translation>
+    </message>
+    <message>
+        <source>Self-test</source>
+        <translation>Өөрийгөө шалгах тест</translation>
+    </message>
+    <message>
+        <source>Setup</source>
+        <translation>Тохируулга</translation>
+    </message>
+    <message>
+        <source>Shop encryption</source>
+        <translation>Дэлгүүрийн шифрлэлт</translation>
+    </message>
+    <message>
+        <source>Shop encryption of %siteaccess</source>
+        <translation>%siteaccess-ийн дэлгүүрийн шифрлэлт</translation>
+    </message>
+    <message>
+        <source>Signing</source>
+        <translation>Гарын үсэг</translation>
+    </message>
+    <message>
+        <source>Site key</source>
+        <translation>Сайтын түлхүүр</translation>
+    </message>
+    <message>
+        <source>Siteaccess</source>
+        <translation>Сайтын хандалт</translation>
+    </message>
+    <message>
+        <source>Siteaccesses</source>
+        <translation>Сайтын хандалтууд</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Төлөв</translation>
+    </message>
+    <message>
+        <source>Switching off decrypts the stored orders of %siteaccess. Tick the confirmation to do it.</source>
+        <translation>Унтраах нь %siteaccess-ийн хадгалсан захиалгуудыг тайлна. Үүнийг хийхийн тулд баталгаажуулалтыг чагтална уу.</translation>
+    </message>
+    <message>
+        <source>Switching on encrypts the existing orders too, in the background when the job queue runs. Payment gateways and order mails get the order before it is stored.</source>
+        <translation>Асаах нь одоо байгаа захиалгуудыг ч ажлын дараалал ажиллах үед арын горимд шифрлэнэ. Төлбөрийн гарц болон захиалгын захидал захиалгыг хадгалагдахаас өмнө авна.</translation>
+    </message>
+    <message>
+        <source>Tables are missing</source>
+        <translation>Хүснэгтүүд дутуу байна</translation>
+    </message>
+    <message>
+        <source>That is a private key. Paste only the public key; keep the private key to yourself.</source>
+        <translation>Энэ бол хувийн түлхүүр. Зөвхөн нийтийн түлхүүрийг буулгаж, хувийн түлхүүрээ өөртөө хадгална уу.</translation>
+    </message>
+    <message>
+        <source>The encryption system needs its tables and the secret store. ./console exp:upgrade --apply creates them, or:</source>
+        <translation>Шифрлэлтийн системд хүснэгтүүд болон нууц сан хэрэгтэй. ./console exp:upgrade --apply тэдгээрийг үүсгэнэ, эсвэл:</translation>
+    </message>
+    <message>
+        <source>The existing orders are rewritten in the background (Setup &gt; Job queue).</source>
+        <translation>Одоо байгаа захиалгууд арын горимд дахин бичигдэнэ (Тохируулга &gt; Ажлын дараалал).</translation>
+    </message>
+    <message>
+        <source>The key %id is retired: it still decrypts what it encrypted, nothing new is encrypted with it.</source>
+        <translation>%id түлхүүрийг ашиглалтаас гаргалаа: өөрийн шифрлэснийг тайлсаар байх ч шинээр юу ч шифрлэхгүй.</translation>
+    </message>
+    <message>
+        <source>The key %id was added.</source>
+        <translation>%id түлхүүрийг нэмлээ.</translation>
+    </message>
+    <message>
+        <source>The key %id was made. Its secret part is in the secret store: back up the secret store key with the database.</source>
+        <translation>%id түлхүүрийг үүсгэлээ. Нууц хэсэг нь нууц санд байна: нууц сангийн түлхүүрийг өгөгдлийн сантай хамт нөөцлөөрэй.</translation>
+    </message>
+    <message>
+        <source>The key %id was revoked: nothing is encrypted to it any more.</source>
+        <translation>%id түлхүүрийг хүчингүй болголоо: цаашид үүн рүү юу ч шифрлэхгүй.</translation>
+    </message>
+    <message>
+        <source>The key %key was made automatically. Every encrypted value depends on the secret store key (EXP_SECRET_KEY or var/secrets/exp_secret.key): keep a copy of it with every database backup, in a safe place of its own.</source>
+        <translation>%key түлхүүр автоматаар үүслээ. Шифрлэгдсэн утга бүр нууц сангийн түлхүүрээс (EXP_SECRET_KEY эсвэл var/secrets/exp_secret.key) хамаарна: өгөгдлийн сангийн нөөц бүртэй хамт хуулбарыг нь тусдаа аюулгүй газар хадгална уу.</translation>
+    </message>
+    <message>
+        <source>The key could not be kept.</source>
+        <translation>Түлхүүрийг хадгалж чадсангүй.</translation>
+    </message>
+    <message>
+        <source>The key could not be made: %reason</source>
+        <translation>Түлхүүрийг үүсгэж чадсангүй: %reason</translation>
+    </message>
+    <message>
+        <source>The key is backed up</source>
+        <translation>Түлхүүр нөөцлөгдсөн</translation>
+    </message>
+    <message>
+        <source>The personal data of the orders of a shop siteaccess stored encrypted under its own key. Off by default; one switch per siteaccess.</source>
+        <translation>Дэлгүүрийн сайтын хандалтын захиалгуудын хувийн өгөгдлийг өөрийн түлхүүрээр шифрлэж хадгална. Анхдагчаар унтраалттай; сайтын хандалт бүрт нэг унтраалга.</translation>
+    </message>
+    <message>
+        <source>The settings could not be written: %reason</source>
+        <translation>Тохиргоог бичиж чадсангүй: %reason</translation>
+    </message>
+    <message>
+        <source>The shop encryption of %siteaccess was saved.</source>
+        <translation>%siteaccess-ийн дэлгүүрийн шифрлэлтийг хадгаллаа.</translation>
+    </message>
+    <message>
+        <source>The siteaccess’s own key (made on first use)</source>
+        <translation>Сайтын хандалтын өөрийн түлхүүр (анх ашиглахад үүснэ)</translation>
+    </message>
+    <message>
+        <source>The table exp_encryption_audit is missing: ./console exp:upgrade --apply.</source>
+        <translation>exp_encryption_audit хүснэгт алга: ./console exp:upgrade --apply.</translation>
+    </message>
+    <message>
+        <source>The tables were created.</source>
+        <translation>Хүснэгтүүдийг үүсгэлээ.</translation>
+    </message>
+    <message>
+        <source>Tick the box beside the key to retire it.</source>
+        <translation>Түлхүүрийг ашиглалтаас гаргахын тулд хажуугийн нүдийг чагтална уу.</translation>
+    </message>
+    <message>
+        <source>Time</source>
+        <translation>Цаг</translation>
+    </message>
+    <message>
+        <source>Turned on with the Encrypt checkbox of the class edit. ./console exp:encryption:reencrypt --class-attribute=&lt;id&gt; --apply encrypts the values stored before.</source>
+        <translation>Анги засварлах хэсгийн Шифрлэх нүдээр асаана. ./console exp:encryption:reencrypt --class-attribute=&lt;id&gt; --apply өмнө хадгалсан утгуудыг шифрлэнэ.</translation>
+    </message>
+    <message>
+        <source>User</source>
+        <translation>Хэрэглэгч</translation>
+    </message>
+    <message>
+        <source>Uses</source>
+        <translation>Хэрэглээ</translation>
+    </message>
+    <message>
+        <source>Values</source>
+        <translation>Утгууд</translation>
+    </message>
+    <message>
+        <source>When</source>
+        <translation>Хэзээ</translation>
+    </message>
+    <message>
+        <source>Yes, retire %id</source>
+        <translation>Тийм, %id-г ашиглалтаас гаргах</translation>
+    </message>
+    <message>
+        <source>You have no key yet.</source>
+        <translation>Танд түлхүүр одоогоор алга.</translation>
+    </message>
+    <message>
+        <source>Your password (verify it’s you)</source>
+        <translation>Таны нууц үг (та мөн эсэхийг баталгаажуулна)</translation>
+    </message>
+    <message>
+        <source>Your public keys: mail and values for you are encrypted to them, and only you can read them with your private key.</source>
+        <translation>Таны нийтийн түлхүүрүүд: танд зориулсан захидал, утгууд эдгээрт шифрлэгдэх ба зөвхөн та хувийн түлхүүрээрээ уншина.</translation>
+    </message>
+    <message>
+        <source>active</source>
+        <translation>идэвхтэй</translation>
+    </message>
+    <message>
+        <source>and the table exp_encryption_audit</source>
+        <translation>болон exp_encryption_audit хүснэгт</translation>
+    </message>
+    <message>
+        <source>as rendered</source>
+        <translation>дүрсэлсэн хэлбэрээр</translation>
+    </message>
+    <message>
+        <source>available</source>
+        <translation>боломжтой</translation>
+    </message>
+    <message>
+        <source>cached like any page</source>
+        <translation>бусад хуудас шиг кэшлэгдэнэ</translation>
+    </message>
+    <message>
+        <source>encrypted or notice</source>
+        <translation>шифрлэгдсэн эсвэл мэдэгдэл</translation>
+    </message>
+    <message>
+        <source>exact match only</source>
+        <translation>зөвхөн яг таарсан</translation>
+    </message>
+    <message>
+        <source>fail</source>
+        <translation>амжилтгүй</translation>
+    </message>
+    <message>
+        <source>kept</source>
+        <translation>хадгалсан</translation>
+    </message>
+    <message>
+        <source>kept by no cache</source>
+        <translation>ямар ч кэшэд хадгалагдахгүй</translation>
+    </message>
+    <message>
+        <source>kept by the browser only</source>
+        <translation>зөвхөн хөтөчид хадгалагдана</translation>
+    </message>
+    <message>
+        <source>key file</source>
+        <translation>түлхүүрийн файл</translation>
+    </message>
+    <message>
+        <source>made on the first encryption</source>
+        <translation>анхны шифрлэлтээр үүснэ</translation>
+    </message>
+    <message>
+        <source>missing</source>
+        <translation>алга</translation>
+    </message>
+    <message>
+        <source>not available</source>
+        <translation>боломжгүй</translation>
+    </message>
+    <message>
+        <source>not indexed</source>
+        <translation>индекслэхгүй</translation>
+    </message>
+    <message>
+        <source>off</source>
+        <translation>унтраалттай</translation>
+    </message>
+    <message>
+        <source>off: nothing new is encrypted</source>
+        <translation>унтраалттай: шинээр юу ч шифрлэхгүй</translation>
+    </message>
+    <message>
+        <source>on</source>
+        <translation>асаалттай</translation>
+    </message>
+    <message>
+        <source>pass</source>
+        <translation>амжилттай</translation>
+    </message>
+    <message>
+        <source>plain text</source>
+        <translation>энгийн текст</translation>
+    </message>
+    <message>
+        <source>ready</source>
+        <translation>бэлэн</translation>
+    </message>
+    <message>
+        <source>retired</source>
+        <translation>ашиглалтаас гарсан</translation>
+    </message>
+    <message>
+        <source>revoked</source>
+        <translation>хүчингүй болсон</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/encryption</name>
+    <message>
+        <source>This value is encrypted. Sign in to read it: %url</source>
+        <translation>Энэ утга шифрлэгдсэн. Уншихын тулд нэвтэрнэ үү: %url</translation>
+    </message>
+    <message>
+        <source>Your order %number was received. Its details are kept encrypted; read them after signing in: %url</source>
+        <translation>Таны %number захиалгыг хүлээн авлаа. Дэлгэрэнгүйг шифрлэж хадгалсан; нэвтэрсний дараа уншина уу: %url</translation>
     </message>
 </context>
 </TS>

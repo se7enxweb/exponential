@@ -34,6 +34,29 @@ curl -s -X POST -H "Authorization: Bearer $KEY" -H 'Content-Type: application/js
 # {"id":1,"type":"ezapprove","state":"approved","objectId":57,"version":2,"isApprover":true,"messageCount":2,...}
 ```
 
+**Changing content.** These operations change content the way the GraphQL mutations do, through the same writer and
+wrapper (`expGraphQLWriter`, `expGraphQLMutations::run()`): the same rights, the kernel's operations with their
+workflows, the audit (`content.graphql.mutation`), the expired response cache and the `mutation` event. They answer
+`status` (PUBLISHED, DRAFT, PENDING, CANCELLED, DONE, TRASHED, DELETED), `contentId`, `nodeId` and `version`; an error
+of the writer answers 403, 404, 400 (`bad_request`) or 409 as GraphQL answers FORBIDDEN, NOT_FOUND, BAD_USER_INPUT or
+CONFLICT.
+
+| Operation | REST | GraphQL | What |
+|---|---|---|---|
+| `editorial.content.create` | `POST .../editorial/content` | `editorialContentCreate` | as `createContent`: `parentNodeId`, `classIdentifier`, `fields` (`identifier`, `value`, `format` RAW, TEXT or HTML), `language`, `remoteId`; a draft unless `publish: true`; policy `content/create` |
+| `editorial.translation.add` | `POST .../objects/{objectId}/translations/{language}` | `editorialTranslationAdd` | as `translateContent`: a new version in the language copied from the main language, with `fields`; published unless `publish: false`; `content/edit` in the language |
+| `editorial.translation.remove` | `DELETE .../objects/{objectId}/translations/{language}` | `editorialTranslationRemove` | removes a translation through content/removetranslation, as the translations page does (`canRemoveTranslation()`: `content/edit` in that language); 409 `main_language` or `last_language`, 404 for a translation the object does not have |
+| `editorial.location.add` | `POST .../objects/{objectId}/locations` | `editorialLocationAdd` | as `addLocation`: one more location below `parentNodeId` |
+| `editorial.location.move` | `POST .../locations/{nodeId}/move` | `editorialLocationMove` | as `moveContent`: below `newParentNodeId` |
+| `editorial.location.hide` | `POST .../locations/{nodeId}/hide` | `editorialLocationHide` | as `hideContent` (`content/hide`) |
+| `editorial.location.reveal` | `POST .../locations/{nodeId}/reveal` | `editorialLocationReveal` | as `revealContent` |
+| `editorial.location.remove` | `DELETE .../locations/{nodeId}` | `editorialLocationRemove` | as `deleteContent` with `nodeId`: to the trash unless `moveToTrash: false` (`content/remove`) |
+| `editorial.previewToken` | `POST .../objects/{objectId}/versions/{version}/preview-token` | `editorialPreviewToken` | as `createPreviewToken`: `token`, `expires`, `contentId`, `version`, `language` for the GraphQL query `preview(token:)`; optional `language`, `ttl` |
+| `editorial.myDrafts` | `GET .../editorial/my-drafts?limit=&offset=` | `editorialMyDrafts` | the requester's drafts across all objects, newest change first, as My drafts (content/draft) reads them, only of objects the requester may read: a version with `language`, `name`, `classIdentifier` |
+| `editorial.capabilities` | `GET .../editorial/capabilities` | `editorialCapabilities` | `mutationsEnabled`, `draftEditing` (graphql.ini), `editLocks`, `maxUploadSize` (bytes, graphql.ini MaxUploadSize), `languages` of the siteaccess |
+
+API key scopes: every change needs `edit` (or `graphql:write`), the two reads `read`.
+
 **Permissions.** Versions: `content/versionread` and each version's own check (`canVersionRead()`). Difference:
 `content/diff` for the object. Drafts: `content/edit` (`canEdit()`); discarding a draft needs `canVersionRemove()`.
 Schedule: `content/edit`. Inbox, approvals and comments: a signed-in user, for their own items; a decision only by an

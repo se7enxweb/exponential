@@ -9,8 +9,8 @@
         <p class="a4-pagehead-sub">{'Changes to this installation written once as files (content, classes, roles, settings, schema) and applied to every installation of the site in the same order. A run takes a caption first, restores it when a migration fails, and records, commits and pushes what it did.'|i18n( 'design/admin/migration' )}</p>
     </div>
     <div class="a4-pagehead-actions">
-        <a class="a4-btn" href={'migration/dryrun'|ezurl}>{'Dry run'|i18n( 'design/admin/migration' )}</a>
-        {if and( $can_run, $pending|gt( 0 ) )}<a class="a4-btn a4-btn-primary" href={'migration/run'|ezurl}>{'Run %count pending'|i18n( 'design/admin/migration',, hash( '%count', $pending ) )|wash}</a>{/if}
+        <a class="a4-btn" href={'migration/dryrun'|ezurl}><span class="a4-icon a4-bi-clipboard-check" aria-hidden="true"></span>{'Dry run'|i18n( 'design/admin/migration' )}</a>
+        {if and( $can_run, $pending|gt( 0 ) )}<a class="a4-btn a4-btn-primary" href={'migration/run'|ezurl}><span class="a4-icon a4-bi-play-fill" aria-hidden="true"></span>{'Run %count pending'|i18n( 'design/admin/migration',, hash( '%count', $pending ) )|wash}</a>{/if}
     </div>
 </div>
 

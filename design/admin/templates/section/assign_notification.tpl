@@ -36,7 +36,7 @@
 <form action={"/section/list"|ezurl} method="post">
 <div class="a4-toolbar is-bottom">
     <div class="a4-actions">
-        <button class="a4-btn a4-btn-primary" type="submit">{'OK'|i18n( 'design/admin/section/assign_notification' )}</button>
+        <button class="a4-btn a4-btn-primary" type="submit"><span class="a4-icon a4-bi-check-lg" aria-hidden="true"></span>{'OK'|i18n( 'design/admin/section/assign_notification' )}</button>
     </div>
     <p class="a4-meta">{'Back to the section list.'|i18n( 'design/admin/section/assign_notification' )}</p>
 </div>

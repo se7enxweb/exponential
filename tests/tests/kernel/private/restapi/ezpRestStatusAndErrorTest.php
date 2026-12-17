@@ -282,7 +282,7 @@ class ezpRestStatusAndErrorTest extends PHPUnit\Framework\TestCase
     {
         $provider = new ezpRestAuthProvider();
         $routes = $provider->getRoutes();
-        $this->assertSame( array( 'basicAuth', 'oauthLogin', 'oauthToken' ), array_keys( $routes ) );
+        $this->assertSame( array( 'basicAuth', 'oauthLogin', 'oauthToken', 'oauthMetadata' ), array_keys( $routes ) );
         $request = new ezpRestRequest( null, 'http-post', '', '/oauth/token' );
         $info = $routes['oauthToken']->matches( $request );
         $this->assertSame( 'ezpRestOauthTokenController', $info->controllerClass );

@@ -59,6 +59,14 @@ class ezpRestAuthcode implements ezcPersistentObject
     public $code_challenge_method;
 
     /**
+     * The redirect_uri of the authorization request; the token request must name the same (RFC 6749, section 4.1.3).
+     * Null for a code issued before 6.0.15.
+     *
+     * @var string|null
+     */
+    public $redirect_uri;
+
+    /**
      * Set the PersistentObject state.
      *
      * @param array(string=>mixed) $state The state to set.
@@ -87,6 +95,7 @@ class ezpRestAuthcode implements ezcPersistentObject
              'scope' => $this->scope,
              'code_challenge' => $this->code_challenge,
              'code_challenge_method' => $this->code_challenge_method,
+             'redirect_uri' => $this->redirect_uri,
          );
      }
 }

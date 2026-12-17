@@ -1,0 +1,390 @@
+<?php
+/**
+ * File containing the expEncryptionOpenPGPDriver class.
+ *
+ * @copyright Copyright (C) 1998 - 2026 Exponential Foundation and 7x; All rights reserved.
+ * @license GNU General Public License v2.0 (or any later version)
+ * @package kernel
+ */
+
+/**
+ * The OpenPGP driver of expEncryption: GnuPG, run as gpg through pipes (expEncryptionProcess; never a file of plain
+ * text), in its own home directory below the keyring directory (encryption.ini [KeySettings] KeyringDirectory,
+ * outside the web root). Gpg4win's gpg.exe on Windows ([OpenPGPSettings] Binary[win32]).
+ *
+ *   openpgp   a value encrypted to an OpenPGP key (the site's key pair, or a user's public key); the key pair decrypts
+ *   openpgp   also the signature algorithm: detached signatures of the key pair
+ *
+ * New keys: an Ed25519 primary key (sign, certify) with a Curve25519 subkey (encrypt), no expiry
+ * ([OpenPGPSettings] KeyAlgorithm=ed25519, SubkeyAlgorithm=cv25519). A key's secret part is kept twice: in the
+ * keyring of the node, protected by a random passphrase, and as the secret store's value (JSON of the passphrase and
+ * the armored secret key, itself protected by the passphrase). A node whose keyring lacks the key imports it from the
+ * secret store on first use, so every node of a cluster decrypts.
+ *
+ * Envelopes bind their header by sealing its SHA-256 in front of the text; a payload made without a header (an
+ * empty $aad: mail, files for other people) is a plain OpenPGP message any OpenPGP program reads.
+ *
+ * @since 6.0.15
+ * @package kernel
+ */
+class expEncryptionOpenPGPDriver implements expEncryptionDriver
+{
+    const NAME = 'openpgp';
+    const ALGORITHM = 'openpgp';
+
+    /** @var string|null the home directory (tests) */
+    protected $home = null;
+
+    /** @var string|null */
+    protected $binary = null;
+
+    /** @var array fingerprint => true: keys known to be in the keyring in this process */
+    protected $present = array();
+
+    /**
+     * @param string|null $home the GnuPG home directory (default: <keyring directory>/gnupg)
+     * @param string|null $binary
+     */
+    public function __construct( $home = null, $binary = null )
+    {
+        $this->home = $home;
+        $this->binary = $binary;
+    }
+
+    public function name()
+    {
+        return self::NAME;
+    }
+
+    public function label()
+    {
+        return 'OpenPGP (GnuPG: Curve25519 keys, encryption to users\' public keys, signatures)';
+    }
+
+    public function availability()
+    {
+        $binary = $this->binary();
+        if ( $binary === '' )
+            return array( 'available' => false, 'native' => false, 'binary' => '', 'version' => '',
+                          'reason' => 'gpg was not found (encryption.ini [OpenPGPSettings] Binary[])' );
+        try
+        {
+            $result = expEncryptionProcess::run( array( $binary, '--version' ), '', array(), null, 15 );
+        }
+        catch ( Throwable $e )
+        {
+            return array( 'available' => false, 'native' => false, 'binary' => $binary, 'version' => '', 'reason' => $e->getMessage() );
+        }
+        $version = preg_match( '/^gpg \(GnuPG[^)]*\) ([0-9.]+)/m', $result['stdout'], $m ) ? $m[1] : '';
+        $ok = $result['code'] === 0 && version_compare( $version, '2.1', '>=' );
+        return array( 'available' => $ok, 'native' => false, 'binary' => $binary, 'version' => $version,
+                      'reason' => $ok ? '' : 'GnuPG 2.1 or later is needed (found ' . ( $version ?: 'none' ) . ')' );
+    }
+
+    public function capabilities()
+    {
+        return array( 'encrypt', 'decrypt', 'seal', 'sign', 'verify', 'generate', 'mime' );
+    }
+
+    public function defaultAlgorithm( $purpose )
+    {
+        return self::ALGORITHM;
+    }
+
+    public function encrypt( $plain, expEncryptionKey $key, $algorithm, $aad )
+    {
+        $fingerprint = $this->ensurePublic( $key );
+        $data = (string)$aad === '' ? (string)$plain : hash( 'sha256', (string)$aad, true ) . (string)$plain;
+        $result = $this->gpg( array( '--trust-model', 'always', '--compress-algo', 'none', '--recipient', $fingerprint, '--encrypt' ), $data );
+        if ( $result['code'] !== 0 || $result['stdout'] === '' )
+            throw new RuntimeException( 'expEncryptionOpenPGPDriver: gpg could not encrypt: ' . self::firstError( $result['stderr'] ) );
+        return $result['stdout'];
+    }
+
+    /**
+     * An armored OpenPGP message for several recipients (mail: PGP/MIME), any OpenPGP program decrypts it.
+     *
+     * @param string $plain
+     * @param expEncryptionKey[] $keys
+     * @return string -----BEGIN PGP MESSAGE-----
+     */
+    public function encryptMessage( $plain, array $keys )
+    {
+        $arguments = array( '--trust-model', 'always', '--armor' );
+        foreach ( $keys as $key )
+            array_push( $arguments, '--recipient', $this->ensurePublic( $key ) );
+        if ( count( $arguments ) === 3 )
+            throw new RuntimeException( 'expEncryptionOpenPGPDriver: no recipient' );
+        $arguments[] = '--encrypt';
+        $result = $this->gpg( $arguments, (string)$plain );
+        if ( $result['code'] !== 0 || strpos( $result['stdout'], '-----BEGIN PGP MESSAGE-----' ) === false )
+            throw new RuntimeException( 'expEncryptionOpenPGPDriver: gpg could not encrypt the message: ' . self::firstError( $result['stderr'] ) );
+        return $result['stdout'];
+    }
+
+    public function decrypt( $payload, expEncryptionKey $key, $algorithm, $aad )
+    {
+        try
+        {
+            $passphrase = $this->ensureSecret( $key );
+            if ( $passphrase === null )
+                return null;
+            $result = $this->gpgWithPassphrase( array( '--decrypt' ), (string)$payload, $passphrase );
+        }
+        catch ( Throwable $e )
+        {
+            return null;
+        }
+        if ( $result['code'] !== 0 )
+            return null;
+        if ( (string)$aad === '' )
+            return $result['stdout'];
+        if ( strlen( $result['stdout'] ) < 32 || !hash_equals( hash( 'sha256', (string)$aad, true ), substr( $result['stdout'], 0, 32 ) ) )
+            return null;
+        return (string)substr( $result['stdout'], 32 );
+    }
+
+    public function sign( $data, expEncryptionKey $key, $algorithm )
+    {
+        $passphrase = $this->ensureSecret( $key );
+        if ( $passphrase === null )
+            throw new RuntimeException( "expEncryptionOpenPGPDriver: the secret part of '{$key->id}' is not here" );
+        $result = $this->gpgWithPassphrase( array( '--local-user', $this->fingerprintOf( $key ), '--detach-sign' ), (string)$data, $passphrase );
+        if ( $result['code'] !== 0 || $result['stdout'] === '' )
+            throw new RuntimeException( 'expEncryptionOpenPGPDriver: gpg could not sign: ' . self::firstError( $result['stderr'] ) );
+        return $result['stdout'];
+    }
+
+    public function verify( $data, $signature, expEncryptionKey $key, $algorithm )
+    {
+        try
+        {
+            $fingerprint = $this->ensurePublic( $key );
+            if ( expEncryptionProcess::isWindows() )
+            {
+                // Windows has no descriptor 3: the signature (public, never the data) goes into a file of the keyring
+                $file = $this->home() . '/verify-' . bin2hex( random_bytes( 8 ) ) . '.sig';
+                file_put_contents( $file, (string)$signature );
+                try
+                {
+                    $result = $this->gpg( array( '--status-fd', '2', '--verify', '--', $file, '-' ), (string)$data );
+                }
+                finally
+                {
+                    @unlink( $file );
+                }
+            }
+            else
+            {
+                // the signature on descriptor 3, the data on stdin: nothing touches the disk
+                $result = $this->gpg( array( '--status-fd', '2', '--enable-special-filenames', '--verify', '--', '-&3', '-' ), (string)$data,
+                                      array( 3 => (string)$signature ) );
+            }
+        }
+        catch ( Throwable $e )
+        {
+            return false;
+        }
+        // VALIDSIG <signing key> ... <primary key>: the key named either way
+        return $result['code'] === 0 && preg_match( '/^\[GNUPG:\] VALIDSIG .*\b' . $fingerprint . '\b/m', $result['stderr'] ) === 1;
+    }
+
+    public function generateKey( array $options )
+    {
+        $passphrase = rtrim( strtr( base64_encode( random_bytes( 24 ) ), '+/', '-_' ), '=' );
+        $uid = isset( $options['uid'] ) && trim( (string)$options['uid'] ) !== '' ? trim( (string)$options['uid'] )
+             : 'Exponential ' . ( isset( $options['owner'] ) ? (string)$options['owner'] : 'site' ) . ' key <encryption@' . self::host() . '>';
+        $primary = (string)expEncryption::setting( 'OpenPGPSettings', 'KeyAlgorithm', 'ed25519' );
+        $sub = (string)expEncryption::setting( 'OpenPGPSettings', 'SubkeyAlgorithm', 'cv25519' );
+        $made = $this->gpgWithPassphrase( array( '--status-fd', '2', '--yes', '--quick-generate-key', $uid, $primary, 'sign,cert', 'never' ), '', $passphrase );
+        if ( $made['code'] !== 0 || !preg_match( '/^\[GNUPG:\] KEY_CREATED [BP] ([0-9A-F]{40})/m', $made['stderr'], $m ) )
+            throw new RuntimeException( 'expEncryptionOpenPGPDriver: gpg could not make the key: ' . self::firstError( $made['stderr'] ) );
+        $fingerprint = $m[1];
+        $subkey = $this->gpgWithPassphrase( array( '--quick-add-key', $fingerprint, $sub, 'encr', 'never' ), '', $passphrase );
+        if ( $subkey['code'] !== 0 )
+            throw new RuntimeException( 'expEncryptionOpenPGPDriver: gpg could not add the encryption subkey: ' . self::firstError( $subkey['stderr'] ) );
+        $public = $this->gpg( array( '--armor', '--export', $fingerprint ) );
+        $secret = $this->gpgWithPassphrase( array( '--armor', '--export-secret-keys', $fingerprint ), '', $passphrase );
+        if ( $public['stdout'] === '' || $secret['stdout'] === '' )
+            throw new RuntimeException( 'expEncryptionOpenPGPDriver: the new key could not be exported' );
+        $this->present[$fingerprint] = true;
+        $key = new expEncryptionKey( array( 'id' => 'openpgp-' . strtolower( substr( $fingerprint, -16 ) ), 'driver' => self::NAME,
+                                            'kind' => expEncryptionKey::KIND_BOX, 'algorithm' => self::ALGORITHM,
+                                            'owner' => isset( $options['owner'] ) ? (string)$options['owner'] : 'site',
+                                            'label' => isset( $options['label'] ) ? (string)$options['label'] : $uid,
+                                            'public_key' => $public['stdout'], 'fingerprint' => $fingerprint, 'created' => time() ) );
+        $key->setSecret( json_encode( array( 'passphrase' => $passphrase, 'secret_key' => $secret['stdout'] ) ) );
+        return $key;
+    }
+
+    /**
+     * A key of somebody else (a user's public key) as an expEncryptionKey, from its armored text.
+     *
+     * @param string $armored
+     * @param string $owner
+     * @return expEncryptionKey
+     */
+    public function importPublicKey( $armored, $owner = '' )
+    {
+        $result = $this->gpg( array( '--status-fd', '2', '--import' ), (string)$armored );
+        if ( !preg_match( '/^\[GNUPG:\] IMPORT_OK \d+ ([0-9A-F]{40})/m', $result['stderr'], $m ) )
+            throw new RuntimeException( 'expEncryptionOpenPGPDriver: not an OpenPGP public key: ' . self::firstError( $result['stderr'] ) );
+        $this->present[$m[1]] = true;
+        $export = $this->gpg( array( '--armor', '--export', $m[1] ) );
+        return new expEncryptionKey( array( 'id' => 'openpgp-' . strtolower( substr( $m[1], -16 ) ), 'driver' => self::NAME,
+                                            'kind' => expEncryptionKey::KIND_PUBLIC, 'algorithm' => self::ALGORITHM, 'owner' => (string)$owner,
+                                            'public_key' => $export['stdout'] !== '' ? $export['stdout'] : (string)$armored,
+                                            'fingerprint' => $m[1], 'created' => time() ) );
+    }
+
+    public function fingerprint( expEncryptionKey $key )
+    {
+        return $this->fingerprintOf( $key );
+    }
+
+    /** @return string the GnuPG home directory, made with mode 0700 when missing */
+    public function home()
+    {
+        $home = $this->home !== null ? $this->home : expEncryptionKeyStore::keyringDirectory() . '/gnupg';
+        if ( !is_dir( $home ) )
+        {
+            @mkdir( $home, eZDir::dirMode( 0700 ), true );
+            @chmod( $home, eZDir::dirMode( 0700 ) );
+            $deny = dirname( $home ) . '/.htaccess';
+            if ( !is_file( $deny ) )
+                @file_put_contents( $deny, "Require all denied\nDeny from all\n" );
+        }
+        return $home;
+    }
+
+    /** Stops the gpg-agent of the home directory (tests, a home directory that is removed). */
+    public function stopAgent()
+    {
+        $gpgconf = expEncryptionProcess::onPath( 'gpgconf' );
+        if ( $gpgconf !== '' )
+        {
+            try
+            {
+                expEncryptionProcess::run( array( $gpgconf, '--homedir', $this->home(), '--kill', 'gpg-agent' ), '', array(), null, 15 );
+            }
+            catch ( Throwable $e )
+            {
+            }
+        }
+    }
+
+    /** @return string */
+    protected function binary()
+    {
+        if ( $this->binary === null )
+            $this->binary = expEncryptionProcess::binary( 'OpenPGPSettings', 'Binary', array( 'gpg', 'gpg2' ) );
+        return $this->binary;
+    }
+
+    /**
+     * @param string[] $arguments
+     * @param string $stdin
+     * @param array $inputs
+     * @return array
+     */
+    protected function gpg( array $arguments, $stdin = '', array $inputs = array() )
+    {
+        $binary = $this->binary();
+        if ( $binary === '' )
+            throw new RuntimeException( 'expEncryptionOpenPGPDriver: gpg was not found' );
+        return expEncryptionProcess::run( array_merge( array( $binary, '--batch', '--no-tty', '--quiet', '--homedir', $this->home() ), $arguments ),
+                                          $stdin, $inputs, null, 120 );
+    }
+
+    /**
+     * gpg with the passphrase on descriptor 3 (Windows: the first line of stdin).
+     *
+     * @param string[] $arguments
+     * @param string $stdin
+     * @param string $passphrase
+     * @return array
+     */
+    protected function gpgWithPassphrase( array $arguments, $stdin, $passphrase )
+    {
+        if ( expEncryptionProcess::isWindows() )
+            return $this->gpg( array_merge( array( '--pinentry-mode', 'loopback', '--passphrase-fd', '0' ), $arguments ), $passphrase . "\n" . $stdin );
+        return $this->gpg( array_merge( array( '--pinentry-mode', 'loopback', '--passphrase-fd', '3' ), $arguments ), $stdin, array( 3 => $passphrase . "\n" ) );
+    }
+
+    /**
+     * The key's public part in the keyring (imported on first use).
+     *
+     * @param expEncryptionKey $key
+     * @return string the fingerprint
+     */
+    protected function ensurePublic( expEncryptionKey $key )
+    {
+        $fingerprint = $this->fingerprintOf( $key );
+        if ( isset( $this->present[$fingerprint] ) )
+            return $fingerprint;
+        $listed = $this->gpg( array( '--with-colons', '--list-keys', $fingerprint ) );
+        if ( $listed['code'] !== 0 )
+        {
+            if ( $key->publicKey === '' )
+                throw new RuntimeException( "expEncryptionOpenPGPDriver: the key '{$key->id}' has no public part" );
+            $this->gpg( array( '--import' ), $key->publicKey );
+        }
+        $this->present[$fingerprint] = true;
+        return $fingerprint;
+    }
+
+    /**
+     * The key's secret part in the keyring (imported from the secret store on first use on this node).
+     *
+     * @param expEncryptionKey $key
+     * @return string|null the passphrase
+     */
+    protected function ensureSecret( expEncryptionKey $key )
+    {
+        $secret = $key->secret();
+        $values = $secret === null ? null : json_decode( $secret, true );
+        if ( !is_array( $values ) || empty( $values['passphrase'] ) )
+            return null;
+        $fingerprint = $this->fingerprintOf( $key );
+        $listed = $this->gpg( array( '--with-colons', '--list-secret-keys', $fingerprint ) );
+        if ( $listed['code'] !== 0 && !empty( $values['secret_key'] ) )
+            $this->gpgWithPassphrase( array( '--import' ), (string)$values['secret_key'], (string)$values['passphrase'] );
+        $this->present[$fingerprint] = true;
+        return (string)$values['passphrase'];
+    }
+
+    /**
+     * @param expEncryptionKey $key
+     * @return string
+     */
+    protected function fingerprintOf( expEncryptionKey $key )
+    {
+        $fingerprint = strtoupper( preg_replace( '/[^0-9A-Fa-f]/', '', (string)$key->fingerprint ) );
+        if ( strlen( $fingerprint ) !== 40 && strlen( $fingerprint ) !== 64 )
+            throw new RuntimeException( "expEncryptionOpenPGPDriver: the key '{$key->id}' has no OpenPGP fingerprint" );
+        return $fingerprint;
+    }
+
+    /**
+     * @param string $stderr
+     * @return string the first line of gpg's messages (never a value)
+     */
+    protected static function firstError( $stderr )
+    {
+        foreach ( preg_split( '/\R/', (string)$stderr ) as $line )
+        {
+            if ( $line !== '' && strpos( $line, '[GNUPG:]' ) !== 0 )
+                return mb_substr( $line, 0, 200 );
+        }
+        return 'no message';
+    }
+
+    /** @return string */
+    protected static function host()
+    {
+        $host = preg_replace( '/[^A-Za-z0-9.-]/', '', (string)php_uname( 'n' ) );
+        return $host !== '' ? $host : 'localhost';
+    }
+}
+
+?>

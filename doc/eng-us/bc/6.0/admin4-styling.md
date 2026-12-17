@@ -548,6 +548,7 @@ Every action button carries its Bootstrap Icon. The table is the rule, and every
 
 | Action | Icon class |
 |---|---|
+| Grant access | `.a4-bi-shield-check` |
 | New, create, add | `.a4-bi-plus-lg` |
 | Edit | `.a4-bi-pencil` |
 | Remove, delete | `.a4-bi-trash` |
@@ -577,11 +578,47 @@ Every action button carries its Bootstrap Icon. The table is the rule, and every
 | Open elsewhere | `.a4-bi-box-arrow-up-right` |
 | Statistics | `.a4-bi-bar-chart-line` |
 | Help | `.a4-bi-question-circle` |
+| View, show, open | `.a4-bi-box-arrow-in-right` |
+| Expand | `.a4-bi-arrows-expand-vertical` |
+| Collapse | `.a4-bi-arrows-collapse-vertical` |
+| Browse, choose | `.a4-bi-folder` |
+| Clear, empty | `.a4-bi-eraser` |
+| Retry, do again | `.a4-bi-arrow-repeat` |
+| Test, check, validate | `.a4-bi-clipboard-check` |
+| Stop | `.a4-bi-stop-fill` |
+| Install | `.a4-bi-box-arrow-in-down` |
+| Uninstall | `.a4-bi-box-arrow-up` |
+| Assign | `.a4-bi-link-45deg` |
+| Switch on, activate, enable | `.a4-bi-toggle-on` |
+| Switch off, deactivate, disable | `.a4-bi-toggle-off` |
+| Select all | `.a4-bi-check2-square` |
+| Select none | `.a4-bi-square` |
+| Sign out | `.a4-bi-box-arrow-right` |
+| Compare | `.a4-bi-file-diff` |
+| Notify | `.a4-bi-bell` |
+| Stop notifications | `.a4-bi-bell-slash` |
+| Previous | `.a4-bi-chevron-left` |
+| More | `.a4-bi-three-dots` |
+| Mark as valid, known | `.a4-bi-check-circle-fill` |
+| Rename | `.a4-bi-input-cursor-text` |
+| Change password | `.a4-bi-key` |
+| Unlock | `.a4-bi-unlock` |
+| Revoke | `.a4-bi-slash-circle` |
+| Hide | `.a4-bi-eye-slash` |
+| Compress, archive | `.a4-bi-archive` |
+| Repair, fix | `.a4-bi-tools` |
+| Print | `.a4-bi-printer` |
 
 Publish takes `send`, not `upload`: `upload` already means import or upload, and one icon per action keeps the
 mapping unambiguous (an "Upload" and a "Publish" button side by side must look different). Mail keeps
 `envelope`. `floppy`, `arrow-left` and `send` are in `share/icons/bootstrap-icons/svg/`, with `.a4-bi-floppy` and the
 others in `components.css`.
+
+View, show and open take `box-arrow-in-right`, not `eye`: `eye` is Preview, and a list's "View" next to an edit
+page's "Preview" must look different. Run, build and deploy are a start (`play-fill`); clearing a filter or a cache
+deletes no item, so Clear takes `eraser`, not `trash`. Icons missing from the local set come from the Bootstrap Icons
+1.13.2 release, copied unchanged into `share/icons/bootstrap-icons/svg/`, each with its `.a4-bi-*` rule in both
+`components.css` copies and its `IconList[]` line in `settings/design.ini`.
 
 The icon is the first child of the button, then the label text (see `design/admin4/templates/oauthadmin/view.tpl`):
 
@@ -591,6 +628,12 @@ The icon is the first child of the button, then the label text (see `design/admi
 
 An icon-only control is an `.a4-icon-btn` with `aria-label` and `title`. An `<input type="submit" class="a4-btn">`
 cannot carry an icon: use a `<button>`.
+
+In admin4's own templates (`design/admin4/templates/**`, `override/templates/**`, `design/admin4l/**`) every
+`.a4-btn` names an action of the table and carries its icon, and there is no `<input class="a4-btn">`. A few buttons
+deliberately carry no table icon: a navigation link (an `<a>` that only opens a page or list, never one that changes
+data), a direction button (an arrow icon carries up or down), a button whose label is computed, and a label whose words
+only look like an action of the table.
 
 ## Checked in CI
 

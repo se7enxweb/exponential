@@ -12,7 +12,8 @@
  * ({"accessWord": ...}; without it the view stops at "login"), "siteaccess" (the current siteaccess name) and
  * "requirePolicy" (rest.ini [OAuthSettings] AuthorizeRequiresPolicy; not set when missing), "ini" (other settings of
  * [OAuthSettings], name => value) and "authorized" (true: the user has authorized the client, so the view issues the
- * code or token; the stored object is returned as "saved"). "public-client" is a known client without a secret.
+ * code or token; the stored object is returned as "saved"). "public-client" is a known client without a secret; the
+ * authorization form is reported as "consent" (a public client sees it on every sign-in).
  *
  * @copyright Copyright (C) 1998 - 2026 Exponential Foundation and 7x; All rights reserved.
  * @license GNU General Public License v2.0 (or any later version)
@@ -23,6 +24,7 @@ $request = json_decode( $argv[1], true );
 $_GET = isset( $request['get'] ) ? $request['get'] : array();
 $_POST = isset( $request['post'] ) ? $request['post'] : array();
 $GLOBALS['harnessRequest'] = $request;
+$GLOBALS['harnessSession'] = isset( $request['session'] ) ? $request['session'] : array();
 if ( isset( $request['siteaccess'] ) )
     $GLOBALS['eZCurrentAccess'] = array( 'name' => $request['siteaccess'] );
 
@@ -51,6 +53,9 @@ class eZHTTPTool
     public function postVariable( $name ) { return $_POST[$name]; }
     public function hasGetVariable( $name ) { return isset( $_GET[$name] ); }
     public function getVariable( $name ) { return $_GET[$name]; }
+    public function hasSessionVariable( $name ) { return isset( $GLOBALS['harnessSession'][$name] ); }
+    public function sessionVariable( $name ) { return $GLOBALS['harnessSession'][$name]; }
+    public function setSessionVariable( $name, $value ) { $GLOBALS['harnessSession'][$name] = $value; }
 }
 
 class eZINI
@@ -109,12 +114,13 @@ class ezpRestClient
 
 class ezpRestToken
 {
+    public $id, $refresh_token, $client_id, $user_id, $expirytime, $scope;
     public static function generateToken( $vary ) { return 'harness-code'; }
 }
 
 class ezpRestAuthcode
 {
-    public $id, $client_id, $user_id, $expirytime, $scope, $code_challenge, $code_challenge_method;
+    public $id, $client_id, $user_id, $expirytime, $scope, $code_challenge, $code_challenge_method, $redirect_uri;
 }
 
 class ezcPersistentSessionInstance
@@ -125,6 +131,22 @@ class ezcPersistentSessionInstance
         $GLOBALS['harnessSaved'] = array( 'class' => get_class( $object ) ) + get_object_vars( $object );
         unset( $GLOBALS['harnessSaved']['expirytime'] );
     }
+}
+
+class eZTemplate
+{
+    public static function factory() { return new self(); }
+    public function setVariable( $name, $value, $namespace = false ) { $GLOBALS['harnessTemplate'][$name] = $value; }
+    public function fetch( $uri )
+    {
+        harnessResult( array( 'reached' => 'consent', 'nonce' => $GLOBALS['harnessTemplate']['httpParameters']['ConsentNonce'],
+                              'target' => $GLOBALS['harnessTemplate']['redirect_target'], 'session' => $GLOBALS['harnessSession'] ) );
+    }
+}
+
+class ezpI18n
+{
+    public static function tr( $context, $text ) { return $text; }
 }
 
 class eZSiteAccess
@@ -152,6 +174,10 @@ STANDINS
 
 require_once dirname( __DIR__, 6 ) . '/kernel/private/rest/classes/oauth/authorize_policy.php';
 require_once dirname( __DIR__, 6 ) . '/kernel/private/rest/classes/oauth/pkce.php';
+require_once dirname( __DIR__, 6 ) . '/kernel/private/rest/classes/oauth/server_metadata.php';
+require_once dirname( __DIR__, 6 ) . '/kernel/private/rest/classes/oauth/refresh_rotation.php';
+require_once dirname( __DIR__, 6 ) . '/kernel/private/rest/classes/oauth/client_policy.php';
+require_once dirname( __DIR__, 6 ) . '/kernel/private/rest/classes/oauth/redirect_uri.php';
 
 $Params = array( 'Module' => null );
 require dirname( __DIR__, 6 ) . '/kernel/private/modules/oauth/authorize.php';

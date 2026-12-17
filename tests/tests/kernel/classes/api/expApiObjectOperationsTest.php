@@ -44,7 +44,7 @@ class expApiObjectOperationsTest extends PHPUnit\Framework\TestCase
                                   'objects.trash.purge' => array( 'content', 'cleantrash' ), 'objects.trash.restore' => array( 'content', 'restore' ) ), $seen );
         $this->assertSame( 'query', $kinds['objects.states'] );
         $this->assertSame( 'mutation', $kinds['objects.trash.purge'] );
-        $document = expContentApiOpenApi::core()->withOperations( $catalogue )->document();
+        $document = expContentApiOpenApi::contentApi()->withOperations( $catalogue )->document();
         $this->assertSame( 'objectsTrashPurge', $document['paths']['/objects/trash/purge']['post']['operationId'] );
         $this->assertSame( 'objectsStatesSet', $document['paths']['/objects/states/{objectId}']['put']['operationId'] );
         $this->assertSame( 'objectsStates', $document['paths']['/objects/states/{objectId}']['get']['operationId'] );

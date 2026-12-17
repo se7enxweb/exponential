@@ -3054,7 +3054,8 @@
     ],
     "kernel/classes/ezpersistentobject.php": [
       "tests/tests/kernel/classes/eZPersistentObjectMongoConditionTest.php",
-      "tests/tests/kernel/classes/eZPersistentObjectShortNameTest.php"
+      "tests/tests/kernel/classes/eZPersistentObjectShortNameTest.php",
+      "tests/tests/kernel/classes/encryption/expEncryptionContentSqliteTest.php"
     ],
     "kernel/classes/migration/expmigrationeditor.php": [
       "tests/tests/kernel/classes/migration/expMigrationEditorTest.php"
@@ -3322,7 +3323,8 @@
       "tests/tests/kernel/classes/imagealias/expImageAliasFormatsTest.php"
     ],
     "settings/expqueue.ini": [
-      "tests/tests/kernel/classes/imagealias/expImageAliasQueueTest.php"
+      "tests/tests/kernel/classes/imagealias/expImageAliasQueueTest.php",
+      "tests/tests/kernel/classes/encryption/expEncryptionContentSqliteTest.php"
     ],
     "kernel/setup/aliases.php": [
       "tests/tests/kernel/classes/imagealias/expImageAliasAdminTest.php"
@@ -3664,6 +3666,159 @@
     ],
     "kernel/private/classes/httpcache/ezplitespeedcache.php": [
       "tests/tests/kernel/classes/httpcache/ezpLiteSpeedCacheTest.php"
+    ],
+    "kernel/private/classes/clusterfilehandlers/dfsbackends/s3.php": [
+      "tests/tests/kernel/classes/clusterfilehandlers/dfsbackends/expDFSFileHandlerS3BackendTest.php"
+    ],
+    "kernel/classes/cluster/expclusters3tools.php": [
+      "tests/tests/kernel/classes/clusterfilehandlers/dfsbackends/expDFSFileHandlerS3BackendTest.php"
+    ],
+    "kernel/private/classes/commands/expclusters3check.php": [
+      "tests/tests/kernel/classes/clusterfilehandlers/dfsbackends/expDFSFileHandlerS3BackendTest.php"
+    ],
+    "kernel/private/classes/commands/expclusters3migrate.php": [
+      "tests/tests/kernel/classes/clusterfilehandlers/dfsbackends/expDFSFileHandlerS3BackendTest.php"
+    ],
+    "bin/php/expclusters3check.php": [
+      "tests/tests/kernel/classes/clusterfilehandlers/dfsbackends/expDFSFileHandlerS3BackendTest.php"
+    ],
+    "bin/php/expclusters3migrate.php": [
+      "tests/tests/kernel/classes/clusterfilehandlers/dfsbackends/expDFSFileHandlerS3BackendTest.php"
+    ],
+    "kernel/classes/directupload/expdirectupload.php": [
+      "tests/tests/kernel/classes/clusterfilehandlers/dfsbackends/expDirectUploadTest.php"
+    ],
+    "kernel/directupload/*": [
+      "tests/tests/kernel/classes/clusterfilehandlers/dfsbackends/expDirectUploadTest.php"
+    ],
+    "kernel/private/classes/cronjobs/directuploadcleanup.php": [
+      "tests/tests/kernel/classes/clusterfilehandlers/dfsbackends/expDirectUploadTest.php"
+    ],
+    "cronjobs/directuploadcleanup.php": [
+      "tests/tests/kernel/classes/clusterfilehandlers/dfsbackends/expDirectUploadTest.php"
+    ],
+    "lib/ezutils/classes/ezhttpfile.php": [
+      "tests/tests/kernel/classes/clusterfilehandlers/dfsbackends/expDirectUploadTest.php"
+    ],
+    "kernel/private/classes/clusterfilehandlers/expdispatchclusterfilehandler.php": [
+      "tests/tests/kernel/classes/clusterfilehandlers/expDispatchClusterFileHandlerTest.php"
+    ],
+    "lib/ezutils/classes/expexpirystorage.php": [
+      "tests/tests/lib/ezutils/expExpiryStorageTest.php"
+    ],
+    "lib/ezutils/classes/ezexpiryhandler.php": [
+      "tests/tests/lib/ezutils/expExpiryStorageTest.php",
+      "tests/tests/lib/ezutils/eZExpiryHandlerLockTest.php",
+      "tests/tests/lib/ezutils/eZExpiryHandlerFreshReadTest.php"
+    ],
+    "lib/ezfile/classes/explogstream.php": [
+      "tests/tests/lib/ezfile/expLogStreamTest.php"
+    ],
+    "kernel/classes/expwritabledir.php": [
+      "tests/tests/kernel/classes/expWritableDirTest.php"
+    ],
+    "kernel/private/classes/commands/expbuild.php": [
+      "tests/tests/kernel/classes/expWritableDirTest.php"
+    ],
+    "kernel/private/classes/commands/expreadonlycheck.php": [
+      "tests/tests/kernel/classes/expWritableDirTest.php"
+    ],
+    "bin/php/expbuild.php": [
+      "tests/tests/kernel/classes/expWritableDirTest.php"
+    ],
+    "bin/php/expreadonlycheck.php": [
+      "tests/tests/kernel/classes/expWritableDirTest.php"
+    ],
+    "kernel/classes/cron/*": [
+      "tests/tests/kernel/classes/expCronSingleRunTest.php"
+    ],
+    "kernel/classes/ezruncronjobs.php": [
+      "tests/tests/kernel/classes/expCronSingleRunTest.php"
+    ],
+    "lib/ezutils/classes/ezini.php": [
+      "tests/tests/lib/ezutils/eZINIEnvironmentSettingsTest.php"
+    ],
+    "kernel/classes/encryption/*": [
+      "tests/tests/kernel/classes/encryption/expEncryptionCoreTest.php",
+      "tests/tests/kernel/classes/encryption/expEncryptionContentSqliteTest.php",
+      "tests/tests/kernel/classes/encryption/expEncryptionTablesTest.php",
+      "tests/tests/kernel/classes/encryption/expEncryptionOpenPGPDriverTest.php",
+      "tests/tests/kernel/classes/encryption/expEncryptionSSHDriverTest.php",
+      "tests/tests/kernel/classes/encryption/expEncryptionX509DriverTest.php",
+      "tests/tests/kernel/classes/encryption/expEncryptionOperatorsTest.php",
+      "tests/tests/kernel/classes/encryption/expEncryptionMailerTest.php",
+      "tests/tests/kernel/classes/encryption/expEncryptionBrowserTest.php",
+      "tests/tests/kernel/classes/encryption/expEncryptionShopSqliteTest.php"
+    ],
+    "kernel/classes/exppersistentstorehooks.php": [
+      "tests/tests/kernel/classes/encryption/expEncryptionContentSqliteTest.php"
+    ],
+    "kernel/private/classes/commands/expencryption.php": [
+      "tests/tests/kernel/classes/encryption/expEncryptionTablesTest.php"
+    ],
+    "bin/php/expencryption.php": [
+      "tests/tests/kernel/classes/encryption/expEncryptionTablesTest.php"
+    ],
+    "kernel/encryption/*": [
+      "tests/tests/kernel/classes/encryption/expEncryptionTablesTest.php",
+      "tests/tests/kernel/classes/encryption/expEncryptionContentSqliteTest.php"
+    ],
+    "settings/encryption.ini": [
+      "tests/tests/kernel/classes/encryption/expEncryptionCoreTest.php",
+      "tests/tests/kernel/classes/encryption/expEncryptionContentSqliteTest.php",
+      "tests/tests/kernel/classes/encryption/expEncryptionTablesTest.php",
+      "tests/tests/kernel/classes/encryption/expEncryptionOpenPGPDriverTest.php",
+      "tests/tests/kernel/classes/encryption/expEncryptionSSHDriverTest.php",
+      "tests/tests/kernel/classes/encryption/expEncryptionX509DriverTest.php"
+    ],
+    "kernel/classes/upgrade/steps/expupgradestepencryptiontables.php": [
+      "tests/tests/kernel/classes/encryption/expEncryptionTablesTest.php"
+    ],
+    "kernel/classes/ezcontentobjectattribute.php": [
+      "tests/tests/kernel/classes/encryption/expEncryptionContentSqliteTest.php"
+    ],
+    "kernel/classes/ezdatatype.php": [
+      "tests/tests/kernel/classes/encryption/expEncryptionContentSqliteTest.php"
+    ],
+    "kernel/classes/ezcontentclassattribute.php": [
+      "tests/tests/kernel/classes/encryption/expEncryptionContentSqliteTest.php"
+    ],
+    "kernel/common/expencryptionoperators.php": [
+      "tests/tests/kernel/classes/encryption/expEncryptionOperatorsTest.php"
+    ],
+    "kernel/classes/ezinformationcollectionattribute.php": [
+      "tests/tests/kernel/classes/encryption/expEncryptionContentSqliteTest.php"
+    ],
+    "kernel/private/classes/views/content/collectinformation.php": [
+      "tests/tests/kernel/classes/encryption/expEncryptionContentSqliteTest.php"
+    ],
+    "kernel/private/classes/views/encryption/*": [
+      "tests/tests/kernel/classes/encryption/expEncryptionTablesTest.php"
+    ],
+    "design/*/templates/encryption/*": [
+      "tests/tests/kernel/classes/encryption/expEncryptionTablesTest.php",
+      "tests/tests/design/AdminStylingRulesTest.php"
+    ],
+    "lib/ezutils/classes/ezmail.php": [
+      "tests/tests/kernel/classes/encryption/expEncryptionMailerTest.php",
+      "tests/tests/lib/ezutils/eZMailTest.php",
+      "tests/tests/lib/ezutils/eZMailMultipartSmtpTest.php",
+      "tests/tests/kernel/classes/mail/expMailTemplateBodyTest.php"
+    ],
+    "lib/ezutils/classes/expmailmultipartbody.php": [
+      "tests/tests/kernel/classes/encryption/expEncryptionMailerTest.php",
+      "tests/tests/lib/ezutils/eZMailTest.php",
+      "tests/tests/lib/ezutils/eZMailMultipartSmtpTest.php",
+      "tests/tests/kernel/classes/mail/expMailTemplateBodyTest.php"
+    ],
+    "design/standard/javascript/exp_encryption.js": [
+      "tests/tests/kernel/classes/encryption/expEncryptionBrowserTest.php"
+    ],
+    "design/standard/javascript/lib/encryption/*": [
+      "tests/tests/kernel/classes/encryption/expEncryptionBrowserTest.php"
+    ],
+    "kernel/classes/ezorder.php": [
+      "tests/tests/kernel/classes/encryption/expEncryptionShopSqliteTest.php"
     ]
   },
   "generated": {

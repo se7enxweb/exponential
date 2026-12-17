@@ -668,6 +668,42 @@
         <source>OK stores the class and updates its objects; Apply stores it and keeps the form open; Cancel throws away the changes and goes back to the page you came from.</source>
         <translation>OK sinfi yadda saxlayır və onun obyektlərini yeniləyir; "Tətbiq et" onu yadda saxlayır və formu açıq saxlayır; "Ləğv et" dəyişiklikləri atır və gəldiyiniz səhifəyə qayıdır.</translation>
     </message>
+    <message>
+        <source>Removing fields changes the API contract.</source>
+        <translation>Sahələrin silinməsi API müqaviləsini dəyişir.</translation>
+    </message>
+    <message>
+        <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
+        <translation>OK düyməsini basdığınız zaman bu sahələr sinifdən çıxır. Məzmun API-si və GraphQL müştəriləri onları növbəti buraxılışa qədər null oxuyan köhnəlmiş sahələr kimi saxlayır, sonra onlar yox olur:</translation>
+    </message>
+    <message>
+        <source>Encrypt</source>
+        <translation>Şifrələ</translation>
+    </message>
+    <message>
+        <source>Exact match only</source>
+        <translation>Yalnız dəqiq uyğunluq</translation>
+    </message>
+    <message>
+        <source>Not indexed</source>
+        <translation>İndekslənmir</translation>
+    </message>
+    <message>
+        <source>Plain text (the index is not encrypted)</source>
+        <translation>Açıq mətn (indeks şifrələnmir)</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Axtarış</translation>
+    </message>
+    <message>
+        <source>Store the values of this attribute encrypted. Only users with the policy encryption/decrypt see them; search, sorting and object names do not use them.</source>
+        <translation>Bu atributun dəyərlərini şifrələnmiş saxla. Onları yalnız encryption/decrypt siyasəti olan istifadəçilər görür; axtarış, sıralama və obyekt adları onlardan istifadə etmir.</translation>
+    </message>
+    <message>
+        <source>What the search index gets of an encrypted value.</source>
+        <translation>Axtarış indeksinin şifrələnmiş dəyərdən nə aldığı.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>
@@ -15528,6 +15564,14 @@ Qeyd: Paketlərin quraşdırılması silinməyəcək.</translation>
     <message>
         <source>What the installation reports to install.exponential.earth, the last report, and the switch.</source>
         <translation>Quraşdırmanın install.exponential.earth saytına nə bildirdiyi, son hesabat və açar.</translation>
+    </message>
+    <message>
+        <source>Encrypted attributes and form submissions, the keys, the drivers, the self-test and the audit.</source>
+        <translation>Şifrələnmiş atributlar və göndərilmiş formalar, açarlar, drayverlər, özünüyoxlama və audit.</translation>
+    </message>
+    <message>
+        <source>Encryption</source>
+        <translation>Şifrələmə</translation>
     </message>
 </context>
 <context>
@@ -55178,6 +55222,14 @@ həmin məktubdakı göstərişlərə əməl edin.</translation>
         <source>The application %application_name% has requested access to this website on your behalf.</source>
         <translation>%application_name% tətbiqi sizin adınızdan bu vebsayta giriş tələb edib.</translation>
     </message>
+    <message>
+        <source>After you authorize it, you are sent back to %target.</source>
+        <translation>Ona icazə verdikdən sonra %target ünvanına qaytarılacaqsınız.</translation>
+    </message>
+    <message>
+        <source>an app on this device</source>
+        <translation>bu cihazdakı tətbiq</translation>
+    </message>
 </context>
 <context>
     <name>extension/oauth/authorize</name>
@@ -62145,6 +62197,42 @@ Düyünün sinfini dəyişdirmə funksiyasından istifadə edərək dəyişməli
         <source>The endpoint URI must be an absolute address, such as https://app.example.com/callback.</source>
         <translation>Son nöqtə URI-si https://app.example.com/callback kimi mütləq ünvan olmalıdır.</translation>
     </message>
+    <message>
+        <source>Client type</source>
+        <translation>Müştəri tipi</translation>
+    </message>
+    <message>
+        <source>Confidential: a server application that keeps a client secret</source>
+        <translation>Məxfi: müştəri sirrini saxlayan server tətbiqi</translation>
+    </message>
+    <message>
+        <source>Public: a mobile, desktop or browser application without a secret</source>
+        <translation>İctimai: sirri olmayan mobil, masaüstü və ya brauzer tətbiqi</translation>
+    </message>
+    <message>
+        <source>A public client has no secret and must sign users in with PKCE (S256). Choose it for apps installed on devices and for single-page web applications. The type cannot be changed later.</source>
+        <translation>İctimai müştərinin sirri yoxdur və istifadəçilərin girişini PKCE (S256) ilə etməlidir. Onu cihazlarda quraşdırılan tətbiqlər və tək səhifəli veb tətbiqlər üçün seçin. Tip sonradan dəyişdirilə bilməz.</translation>
+    </message>
+    <message>
+        <source>Leave empty for a random identifier. A public application that is the same everywhere, such as the Exponential App, uses a fixed one (exponential-app): 3 to 64 letters, digits, dots, hyphens or underscores.</source>
+        <translation>Təsadüfi identifikator üçün boş saxlayın. Hər yerdə eyni olan ictimai tətbiq, məsələn Exponential App, sabit identifikatordan istifadə edir (exponential-app): 3-dən 64-ədək hərf, rəqəm, nöqtə, defis və ya alt xətt.</translation>
+    </message>
+    <message>
+        <source>Redirect URIs</source>
+        <translation>Yönləndirmə URI-ləri</translation>
+    </message>
+    <message>
+        <source>One address per line. Authorization codes and tokens are only ever sent to one of these addresses, compared exactly; an http address on 127.0.0.1 or [::1] matches with any port (desktop applications). A public client may use https, a loopback address or a scheme in reverse domain order, such as com.example.app:/oauth/callback.</source>
+        <translation>Hər sətirdə bir ünvan. Avtorizasiya kodları və tokenlər yalnız bu ünvanlardan birinə göndərilir, ünvanlar dəqiq müqayisə olunur; 127.0.0.1 və ya [::1] üzərindəki http ünvanı istənilən portla uyğun gəlir (masaüstü tətbiqlər). İctimai müştəri https, loopback ünvanı və ya tərs domen sırasında sxem istifadə edə bilər, məsələn com.example.app:/oauth/callback.</translation>
+    </message>
+    <message>
+        <source>None: a public client (PKCE with S256)</source>
+        <translation>Heç biri: ictimai müştəri (S256 ilə PKCE)</translation>
+    </message>
+    <message>
+        <source>Name the application, choose its type and give the addresses it receives users back at after they authorized it. Its client identifier and, for a confidential client, its secret are made when you store it, and shown on its page.</source>
+        <translation>Tətbiqə ad verin, tipini seçin və istifadəçilər onu avtorizasiya etdikdən sonra onları geri qaytardığı ünvanları göstərin. Onun müştəri identifikatoru və məxfi müştəri üçün sirri saxladığınız zaman yaradılır və onun səhifəsində göstərilir.</translation>
+    </message>
 </context>
 <context>
     <name>design/standard/apikey</name>
@@ -62419,6 +62507,22 @@ Düyünün sinfini dəyişdirmə funksiyasından istifadə edərək dəyişməli
     <message>
         <source>The key "%name" is revoked. Requests with it are refused from now on.</source>
         <translation>"%name" açarı etibarsız edildi. Onunla edilən sorğular bundan sonra rədd edilir.</translation>
+    </message>
+    <message>
+        <source>Content classes</source>
+        <translation>Məzmun sinifləri</translation>
+    </message>
+    <message>
+        <source>Sections</source>
+        <translation>Bölmələr</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every class you may read. Chosen: only these, in every API and in the contract the key reads.</source>
+        <translation>Heç nə seçilməyib: açar oxuya biləcəyiniz hər sinfə çatır. Seçilib: yalnız bunlar, hər API-də və açarın oxuduğu müqavilədə.</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every section you may read. Chosen: only content in these sections.</source>
+        <translation>Heç nə seçilməyib: açar oxuya biləcəyiniz hər bölməyə çatır. Seçilib: yalnız bu bölmələrdəki məzmun.</translation>
     </message>
 </context>
 <context>
@@ -87925,6 +88029,580 @@ Düyünün sinfini dəyişdirmə funksiyasından istifadə edərək dəyişməli
     <message>
         <source>The setting could not be written to %file.</source>
         <translation>Parametr %file faylına yazıla bilmədi.</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/encryption</name>
+    <message>
+        <source>%count checks failed</source>
+        <translation>Uğursuz yoxlamalar: %count</translation>
+    </message>
+    <message>
+        <source>%count orders wait: ./console exp:encryption:shop:reencrypt --shop=%siteaccess --apply</source>
+        <translation>Gözləyən sifarişlər: %count: ./console exp:encryption:shop:reencrypt --shop=%siteaccess --apply</translation>
+    </message>
+    <message>
+        <source>%count orders were rewritten.</source>
+        <translation>Yenidən yazılan sifarişlər: %count.</translation>
+    </message>
+    <message>
+        <source>%count records</source>
+        <translation>Qeydlər: %count</translation>
+    </message>
+    <message>
+        <source>%days days</source>
+        <translation>%days gün</translation>
+    </message>
+    <message>
+        <source>A notice with a link</source>
+        <translation>Keçidli bildiriş</translation>
+    </message>
+    <message>
+        <source>Account data: name, e-mail, addresses, phone, company, VAT id</source>
+        <translation>Hesab məlumatları: ad, e-poçt, ünvanlar, telefon, şirkət, VÖEN</translation>
+    </message>
+    <message>
+        <source>Add a public key</source>
+        <translation>Açıq açar əlavə et</translation>
+    </message>
+    <message>
+        <source>Add the key</source>
+        <translation>Açarı əlavə et</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Hamısı</translation>
+    </message>
+    <message>
+        <source>An OpenPGP public key block, an SSH public key line (ssh-ed25519 or ssh-rsa) or an X.509 certificate (PEM). Never a private key.</source>
+        <translation>OpenPGP açıq açar bloku, SSH açıq açar sətri (ssh-ed25519 və ya ssh-rsa) və ya X.509 sertifikatı (PEM). Heç vaxt məxfi açar yox.</translation>
+    </message>
+    <message>
+        <source>As rendered</source>
+        <translation>Göstərildiyi kimi</translation>
+    </message>
+    <message>
+        <source>Attribute</source>
+        <translation>Atribut</translation>
+    </message>
+    <message>
+        <source>Audit</source>
+        <translation>Audit</translation>
+    </message>
+    <message>
+        <source>Back up the secret store key</source>
+        <translation>Məxfi anbarın açarının ehtiyat nüsxəsini çıxarın</translation>
+    </message>
+    <message>
+        <source>Check</source>
+        <translation>Yoxlama</translation>
+    </message>
+    <message>
+        <source>Choose a driver and a kind of key.</source>
+        <translation>Drayver və açar növü seçin.</translation>
+    </message>
+    <message>
+        <source>Choose the kind of key and paste its public part.</source>
+        <translation>Açar növünü seçin və onun açıq hissəsini yapışdırın.</translation>
+    </message>
+    <message>
+        <source>Class</source>
+        <translation>Sinif</translation>
+    </message>
+    <message>
+        <source>Class attributes, form submissions and values of extensions stored encrypted, readable only with the policy encryption/decrypt. The keys live in the secret store.</source>
+        <translation>Sinif atributları, göndərilmiş formalar və genişləndirmələrin dəyərləri şifrələnmiş saxlanılır, yalnız encryption/decrypt siyasəti ilə oxunur. Açarlar məxfi anbardadır.</translation>
+    </message>
+    <message>
+        <source>Context</source>
+        <translation>Kontekst</translation>
+    </message>
+    <message>
+        <source>Create the tables</source>
+        <translation>Cədvəlləri yarat</translation>
+    </message>
+    <message>
+        <source>Default driver</source>
+        <translation>Standart drayver</translation>
+    </message>
+    <message>
+        <source>Detail</source>
+        <translation>Təfərrüat</translation>
+    </message>
+    <message>
+        <source>Does</source>
+        <translation>Bacarır</translation>
+    </message>
+    <message>
+        <source>Driver</source>
+        <translation>Drayver</translation>
+    </message>
+    <message>
+        <source>Drivers</source>
+        <translation>Drayverlər</translation>
+    </message>
+    <message>
+        <source>E-mail search</source>
+        <translation>E-poçt axtarışı</translation>
+    </message>
+    <message>
+        <source>Encrypt the orders of this siteaccess</source>
+        <translation>Bu sayt girişinin sifarişlərini şifrələ</translation>
+    </message>
+    <message>
+        <source>Encrypted class attributes</source>
+        <translation>Şifrələnmiş sinif atributları</translation>
+    </message>
+    <message>
+        <source>Encryption</source>
+        <translation>Şifrələmə</translation>
+    </message>
+    <message>
+        <source>Encryption audit</source>
+        <translation>Şifrələmə auditi</translation>
+    </message>
+    <message>
+        <source>Enter your password to change the shop encryption.</source>
+        <translation>Mağaza şifrələməsini dəyişmək üçün şifrənizi daxil edin.</translation>
+    </message>
+    <message>
+        <source>Every check passed</source>
+        <translation>Bütün yoxlamalar keçdi</translation>
+    </message>
+    <message>
+        <source>Exact match only (customer list and lookups keep working)</source>
+        <translation>Yalnız dəqiq uyğunluq (müştəri siyahısı və axtarışlar işləməyə davam edir)</translation>
+    </message>
+    <message>
+        <source>Extra data of the account handler</source>
+        <translation>Hesab işləyicisinin əlavə məlumatları</translation>
+    </message>
+    <message>
+        <source>Fields</source>
+        <translation>Sahələr</translation>
+    </message>
+    <message>
+        <source>Fingerprint</source>
+        <translation>Barmaq izi</translation>
+    </message>
+    <message>
+        <source>Id</source>
+        <translation>ID</translation>
+    </message>
+    <message>
+        <source>If I switch it off: yes, decrypt the stored orders of this siteaccess</source>
+        <translation>Söndürsəm: bəli, bu sayt girişinin saxlanılmış sifarişlərinin şifrəsini aç</translation>
+    </message>
+    <message>
+        <source>Key</source>
+        <translation>Açar</translation>
+    </message>
+    <message>
+        <source>Key pair</source>
+        <translation>Açar cütü</translation>
+    </message>
+    <message>
+        <source>Keys</source>
+        <translation>Açarlar</translation>
+    </message>
+    <message>
+        <source>Keys made, settings changed, values re-encrypted, and a summary of the decryptions of each request. Never a value, a key or an envelope. The same lines are in %file.</source>
+        <translation>Yaradılan açarlar, dəyişdirilən parametrlər, yenidən şifrələnən dəyərlər və hər sorğunun şifrə açmalarının xülasəsi. Heç vaxt dəyər, açar və ya zərf yox. Eyni sətirlər %file faylındadır.</translation>
+    </message>
+    <message>
+        <source>Kind</source>
+        <translation>Növ</translation>
+    </message>
+    <message>
+        <source>Label</source>
+        <translation>Etiket</translation>
+    </message>
+    <message>
+        <source>Made</source>
+        <translation>Yaradılıb</translation>
+    </message>
+    <message>
+        <source>Make a key</source>
+        <translation>Açar yarat</translation>
+    </message>
+    <message>
+        <source>Make the key</source>
+        <translation>Açarı yarat</translation>
+    </message>
+    <message>
+        <source>My encryption keys</source>
+        <translation>Şifrələmə açarlarım</translation>
+    </message>
+    <message>
+        <source>No class attribute is encrypted yet.</source>
+        <translation>Hələ heç bir sinif atributu şifrələnməyib.</translation>
+    </message>
+    <message>
+        <source>No key yet. The site key is made on the first encryption.</source>
+        <translation>Hələ açar yoxdur. Sayt açarı ilk şifrələmədə yaradılır.</translation>
+    </message>
+    <message>
+        <source>No record yet.</source>
+        <translation>Hələ qeyd yoxdur.</translation>
+    </message>
+    <message>
+        <source>Not a public key of that kind.</source>
+        <translation>Bu növdə açıq açar deyil.</translation>
+    </message>
+    <message>
+        <source>Not kept</source>
+        <translation>Saxlanılmır</translation>
+    </message>
+    <message>
+        <source>Noted: the secret store key is backed up.</source>
+        <translation>Qeyd edildi: məxfi anbarın açarının ehtiyat nüsxəsi var.</translation>
+    </message>
+    <message>
+        <source>Operation</source>
+        <translation>Əməliyyat</translation>
+    </message>
+    <message>
+        <source>Option texts of basket and order items (e.g. an engraving)</source>
+        <translation>Səbət və sifariş elementlərinin seçim mətnləri (məs. qravüra)</translation>
+    </message>
+    <message>
+        <source>Order mails</source>
+        <translation>Sifariş məktubları</translation>
+    </message>
+    <message>
+        <source>Order mails to receivers without a key</source>
+        <translation>Açarı olmayan alıcılara sifariş məktubları</translation>
+    </message>
+    <message>
+        <source>Owner</source>
+        <translation>Sahib</translation>
+    </message>
+    <message>
+        <source>PHP</source>
+        <translation>PHP</translation>
+    </message>
+    <message>
+        <source>Pages with decrypted values</source>
+        <translation>Şifrəsi açılmış dəyərləri olan səhifələr</translation>
+    </message>
+    <message>
+        <source>Public key</source>
+        <translation>Açıq açar</translation>
+    </message>
+    <message>
+        <source>Remove personal data after (days, 0: keep)</source>
+        <translation>Şəxsi məlumatları sil (gün sonra, 0: saxla)</translation>
+    </message>
+    <message>
+        <source>Result</source>
+        <translation>Nəticə</translation>
+    </message>
+    <message>
+        <source>Retention</source>
+        <translation>Saxlama</translation>
+    </message>
+    <message>
+        <source>Retire</source>
+        <translation>İstifadədən çıxar</translation>
+    </message>
+    <message>
+        <source>Revoke</source>
+        <translation>Etibarsız et</translation>
+    </message>
+    <message>
+        <source>Run the self-test</source>
+        <translation>Özünüyoxlamanı işə sal</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Yadda saxla</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Axtarış</translation>
+    </message>
+    <message>
+        <source>Secret</source>
+        <translation>Məxfi</translation>
+    </message>
+    <message>
+        <source>Secret parts are in the secret store and never shown. A retired key still decrypts what it encrypted.</source>
+        <translation>Məxfi hissələr məxfi anbardadır və heç vaxt göstərilmir. İstifadədən çıxarılmış açar şifrələdiyinin şifrəsini açmağa davam edir.</translation>
+    </message>
+    <message>
+        <source>Secret store</source>
+        <translation>Məxfi anbar</translation>
+    </message>
+    <message>
+        <source>Secret: encrypts and decrypts (the site key). Key pair: anyone with the public part encrypts, only this site decrypts. Signing: signatures.</source>
+        <translation>Məxfi: şifrələyir və şifrəni açır (sayt açarı). Açar cütü: açıq hissəsi olan hər kəs şifrələyir, yalnız bu sayt şifrəni açır. İmzalama: imzalar.</translation>
+    </message>
+    <message>
+        <source>Self-test</source>
+        <translation>Özünüyoxlama</translation>
+    </message>
+    <message>
+        <source>Setup</source>
+        <translation>Quraşdırma</translation>
+    </message>
+    <message>
+        <source>Shop encryption</source>
+        <translation>Mağaza şifrələməsi</translation>
+    </message>
+    <message>
+        <source>Shop encryption of %siteaccess</source>
+        <translation>%siteaccess üçün mağaza şifrələməsi</translation>
+    </message>
+    <message>
+        <source>Signing</source>
+        <translation>İmzalama</translation>
+    </message>
+    <message>
+        <source>Site key</source>
+        <translation>Sayt açarı</translation>
+    </message>
+    <message>
+        <source>Siteaccess</source>
+        <translation>Sayt girişi</translation>
+    </message>
+    <message>
+        <source>Siteaccesses</source>
+        <translation>Sayt girişləri</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Vəziyyət</translation>
+    </message>
+    <message>
+        <source>Switching off decrypts the stored orders of %siteaccess. Tick the confirmation to do it.</source>
+        <translation>Söndürmək %siteaccess üçün saxlanılmış sifarişlərin şifrəsini açır. Bunu etmək üçün təsdiqi işarələyin.</translation>
+    </message>
+    <message>
+        <source>Switching on encrypts the existing orders too, in the background when the job queue runs. Payment gateways and order mails get the order before it is stored.</source>
+        <translation>Yandırmaq mövcud sifarişləri də şifrələyir, iş növbəsi işləyəndə arxa planda. Ödəniş şlüzləri və sifariş məktubları sifarişi saxlanılmadan əvvəl alır.</translation>
+    </message>
+    <message>
+        <source>Tables are missing</source>
+        <translation>Cədvəllər yoxdur</translation>
+    </message>
+    <message>
+        <source>That is a private key. Paste only the public key; keep the private key to yourself.</source>
+        <translation>Bu məxfi açardır. Yalnız açıq açarı yapışdırın; məxfi açarı özünüzdə saxlayın.</translation>
+    </message>
+    <message>
+        <source>The encryption system needs its tables and the secret store. ./console exp:upgrade --apply creates them, or:</source>
+        <translation>Şifrələmə sisteminə öz cədvəlləri və məxfi anbar lazımdır. ./console exp:upgrade --apply onları yaradır, ya da:</translation>
+    </message>
+    <message>
+        <source>The existing orders are rewritten in the background (Setup &gt; Job queue).</source>
+        <translation>Mövcud sifarişlər arxa planda yenidən yazılır (Quraşdırma &gt; İş növbəsi).</translation>
+    </message>
+    <message>
+        <source>The key %id is retired: it still decrypts what it encrypted, nothing new is encrypted with it.</source>
+        <translation>%id açarı istifadədən çıxarıldı: şifrələdiyinin şifrəsini açmağa davam edir, onunla yeni heç nə şifrələnmir.</translation>
+    </message>
+    <message>
+        <source>The key %id was added.</source>
+        <translation>%id açarı əlavə edildi.</translation>
+    </message>
+    <message>
+        <source>The key %id was made. Its secret part is in the secret store: back up the secret store key with the database.</source>
+        <translation>%id açarı yaradıldı. Onun məxfi hissəsi məxfi anbardadır: məxfi anbarın açarının ehtiyat nüsxəsini verilənlər bazası ilə birlikdə çıxarın.</translation>
+    </message>
+    <message>
+        <source>The key %id was revoked: nothing is encrypted to it any more.</source>
+        <translation>%id açarı etibarsız edildi: artıq onun üçün heç nə şifrələnmir.</translation>
+    </message>
+    <message>
+        <source>The key %key was made automatically. Every encrypted value depends on the secret store key (EXP_SECRET_KEY or var/secrets/exp_secret.key): keep a copy of it with every database backup, in a safe place of its own.</source>
+        <translation>%key açarı avtomatik yaradıldı. Hər şifrələnmiş dəyər məxfi anbarın açarından asılıdır (EXP_SECRET_KEY və ya var/secrets/exp_secret.key): onun nüsxəsini hər verilənlər bazası ehtiyat nüsxəsi ilə, ayrıca təhlükəsiz yerdə saxlayın.</translation>
+    </message>
+    <message>
+        <source>The key could not be kept.</source>
+        <translation>Açarı saxlamaq mümkün olmadı.</translation>
+    </message>
+    <message>
+        <source>The key could not be made: %reason</source>
+        <translation>Açarı yaratmaq mümkün olmadı: %reason</translation>
+    </message>
+    <message>
+        <source>The key is backed up</source>
+        <translation>Açarın ehtiyat nüsxəsi var</translation>
+    </message>
+    <message>
+        <source>The personal data of the orders of a shop siteaccess stored encrypted under its own key. Off by default; one switch per siteaccess.</source>
+        <translation>Mağaza sayt girişinin sifarişlərinin şəxsi məlumatları öz açarı ilə şifrələnmiş saxlanılır. Standart olaraq söndürülüb; hər sayt girişi üçün bir açar-söndürücü.</translation>
+    </message>
+    <message>
+        <source>The settings could not be written: %reason</source>
+        <translation>Parametrləri yazmaq mümkün olmadı: %reason</translation>
+    </message>
+    <message>
+        <source>The shop encryption of %siteaccess was saved.</source>
+        <translation>%siteaccess üçün mağaza şifrələməsi saxlanıldı.</translation>
+    </message>
+    <message>
+        <source>The siteaccess’s own key (made on first use)</source>
+        <translation>Sayt girişinin öz açarı (ilk istifadədə yaradılır)</translation>
+    </message>
+    <message>
+        <source>The table exp_encryption_audit is missing: ./console exp:upgrade --apply.</source>
+        <translation>exp_encryption_audit cədvəli yoxdur: ./console exp:upgrade --apply.</translation>
+    </message>
+    <message>
+        <source>The tables were created.</source>
+        <translation>Cədvəllər yaradıldı.</translation>
+    </message>
+    <message>
+        <source>Tick the box beside the key to retire it.</source>
+        <translation>Açarı istifadədən çıxarmaq üçün yanındakı qutunu işarələyin.</translation>
+    </message>
+    <message>
+        <source>Time</source>
+        <translation>Vaxt</translation>
+    </message>
+    <message>
+        <source>Turned on with the Encrypt checkbox of the class edit. ./console exp:encryption:reencrypt --class-attribute=&lt;id&gt; --apply encrypts the values stored before.</source>
+        <translation>Sinif redaktəsindəki Şifrələ qutusu ilə yandırılır. ./console exp:encryption:reencrypt --class-attribute=&lt;id&gt; --apply əvvəl saxlanılmış dəyərləri şifrələyir.</translation>
+    </message>
+    <message>
+        <source>User</source>
+        <translation>İstifadəçi</translation>
+    </message>
+    <message>
+        <source>Uses</source>
+        <translation>İstifadə edir</translation>
+    </message>
+    <message>
+        <source>Values</source>
+        <translation>Dəyərlər</translation>
+    </message>
+    <message>
+        <source>When</source>
+        <translation>Nə vaxt</translation>
+    </message>
+    <message>
+        <source>Yes, retire %id</source>
+        <translation>Bəli, %id açarını istifadədən çıxar</translation>
+    </message>
+    <message>
+        <source>You have no key yet.</source>
+        <translation>Hələ açarınız yoxdur.</translation>
+    </message>
+    <message>
+        <source>Your password (verify it’s you)</source>
+        <translation>Şifrəniz (siz olduğunuzu təsdiqləyin)</translation>
+    </message>
+    <message>
+        <source>Your public keys: mail and values for you are encrypted to them, and only you can read them with your private key.</source>
+        <translation>Açıq açarlarınız: sizin üçün məktublar və dəyərlər onlarla şifrələnir və yalnız siz onları məxfi açarınızla oxuya bilərsiniz.</translation>
+    </message>
+    <message>
+        <source>active</source>
+        <translation>aktiv</translation>
+    </message>
+    <message>
+        <source>and the table exp_encryption_audit</source>
+        <translation>və exp_encryption_audit cədvəli</translation>
+    </message>
+    <message>
+        <source>as rendered</source>
+        <translation>göstərildiyi kimi</translation>
+    </message>
+    <message>
+        <source>available</source>
+        <translation>mövcuddur</translation>
+    </message>
+    <message>
+        <source>cached like any page</source>
+        <translation>hər səhifə kimi keşlənir</translation>
+    </message>
+    <message>
+        <source>encrypted or notice</source>
+        <translation>şifrələnmiş və ya bildiriş</translation>
+    </message>
+    <message>
+        <source>exact match only</source>
+        <translation>yalnız dəqiq uyğunluq</translation>
+    </message>
+    <message>
+        <source>fail</source>
+        <translation>uğursuz</translation>
+    </message>
+    <message>
+        <source>kept</source>
+        <translation>saxlanılır</translation>
+    </message>
+    <message>
+        <source>kept by no cache</source>
+        <translation>heç bir keşdə saxlanılmır</translation>
+    </message>
+    <message>
+        <source>kept by the browser only</source>
+        <translation>yalnız brauzerdə saxlanılır</translation>
+    </message>
+    <message>
+        <source>key file</source>
+        <translation>açar faylı</translation>
+    </message>
+    <message>
+        <source>made on the first encryption</source>
+        <translation>ilk şifrələmədə yaradılır</translation>
+    </message>
+    <message>
+        <source>missing</source>
+        <translation>yoxdur</translation>
+    </message>
+    <message>
+        <source>not available</source>
+        <translation>mövcud deyil</translation>
+    </message>
+    <message>
+        <source>not indexed</source>
+        <translation>indekslənmir</translation>
+    </message>
+    <message>
+        <source>off</source>
+        <translation>söndürülüb</translation>
+    </message>
+    <message>
+        <source>off: nothing new is encrypted</source>
+        <translation>söndürülüb: yeni heç nə şifrələnmir</translation>
+    </message>
+    <message>
+        <source>on</source>
+        <translation>yandırılıb</translation>
+    </message>
+    <message>
+        <source>pass</source>
+        <translation>keçdi</translation>
+    </message>
+    <message>
+        <source>plain text</source>
+        <translation>açıq mətn</translation>
+    </message>
+    <message>
+        <source>ready</source>
+        <translation>hazırdır</translation>
+    </message>
+    <message>
+        <source>retired</source>
+        <translation>istifadədən çıxarılıb</translation>
+    </message>
+    <message>
+        <source>revoked</source>
+        <translation>etibarsız edilib</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/encryption</name>
+    <message>
+        <source>This value is encrypted. Sign in to read it: %url</source>
+        <translation>Bu dəyər şifrələnib. Oxumaq üçün daxil olun: %url</translation>
+    </message>
+    <message>
+        <source>Your order %number was received. Its details are kept encrypted; read them after signing in: %url</source>
+        <translation>%number nömrəli sifarişiniz qəbul edildi. Onun təfərrüatları şifrələnmiş saxlanılır; daxil olduqdan sonra oxuyun: %url</translation>
     </message>
 </context>
 </TS>

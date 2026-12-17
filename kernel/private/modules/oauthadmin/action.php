@@ -69,6 +69,8 @@ if ( $module->isCurrentAction( 'DeleteApplicationList' ) )
                     $db->query( 'DELETE FROM ezprest_authorized_clients WHERE rest_client_id = ' . (int)$application->id );
                     $db->query( "DELETE FROM ezprest_token WHERE client_id = '$clientID'" );
                     $db->query( "DELETE FROM ezprest_authcode WHERE client_id = '$clientID'" );
+                    // the remembered rotations too: a client identifier given by hand can be registered again
+                    $db->query( "DELETE FROM ezprest_token_rotated WHERE client_id = '$clientID'" );
                 }
                 catch ( Throwable $e )
                 {

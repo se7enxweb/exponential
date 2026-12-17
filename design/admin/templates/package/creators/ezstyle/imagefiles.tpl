@@ -39,7 +39,7 @@
             <span class="a4-help" id="PackageImageFile-help">{'An image file, for example PNG or JPEG.'|i18n( 'design/admin/package' )}</span>
         </div>
         <div class="a4-actions">
-            <button class="a4-btn" type="submit" name="NextStepButton" value="1"><span class="a4-icon a4-bi-upload is-small" aria-hidden="true"></span> {'Add image'|i18n( 'design/admin/package' )}</button>
+            <button class="a4-btn" type="submit" name="NextStepButton" value="1"><span class="a4-icon a4-bi-chevron-right is-small" aria-hidden="true"></span> {'Add image'|i18n( 'design/admin/package' )}</button>
         </div>
     </div>
 </section>
