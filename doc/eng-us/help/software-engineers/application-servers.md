@@ -44,6 +44,7 @@ the same command and settings file. The source of truth is [Velocity engines](..
 | State between requests | none | a persistent worker, reset after each request | none (classic mode) | none |
 | Response cache | no | yes (`[CacheSettings]`) | not yet | no |
 | TLS and HTTP/2 | your web server's | yes | yes | no |
+| HTTP/3 | your web server's | through a front ([protocols](../../bc/6.0/velocity-protocols.md)) | through a front, or a Caddyfile of your own | no |
 | Graceful reload | `systemctl reload` of the FPM service | re-exec, socket kept | configuration reload | restart |
 | A class change is live after | reloading FPM (OPcache) | `exp:velocity restart` or `deploy` | its reload | restart |
 

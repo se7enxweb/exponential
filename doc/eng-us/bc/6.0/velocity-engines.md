@@ -69,6 +69,7 @@ an engine is *for* (its role) does not change with that.
 | Requests | persistent or per-request workers | classic mode: a thread pool, clean state per request | `Workers` processes, clean state per request |
 | Response cache | yes (`[CacheSettings]`) | not yet | no |
 | TLS / HTTP/2 | yes | yes | no |
+| HTTP/3 | through a front ([protocols](velocity-protocols.md)) | through a front, or a Caddyfile of your own | no |
 | graceful | re-exec, socket kept | configuration reload, no dropped connection | restart |
 | Config tree `/etc/vc` | yes | no — a generated Caddyfile | no — a router script |
 
@@ -1046,6 +1047,7 @@ file can set `PATH`, `LD_*`, `PHPRC` and the other loader and shell variables ([
 - [Velocity engine upgrade notes](velocity-engine-upgrade-notes.md)
 - [Velocity on-disk layout](velocity-ondisk-layout.md)
 - [HTTP/2 and cache warming](http2-and-cache-warming.md)
+- [Velocity: protocols and features](velocity-protocols.md): HTTP/1.1, HTTP/2, HTTP/3, TLS, WebSockets, compression
 - [FrankenPHP](frankenphp.md)
 - [Engine archive (phar)](phar.md)
 - [Deploying guide](../../guides/deploying.md)

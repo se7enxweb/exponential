@@ -69,6 +69,7 @@ Engine. Wofür eine Engine *gedacht* ist (ihre Rolle), ändert sich dadurch nich
 | Anfragen | persistente Worker oder Worker pro Anfrage | klassischer Modus: ein Thread-Pool, sauberer Zustand pro Anfrage | `Workers` Prozesse, sauberer Zustand pro Anfrage |
 | Antwort-Cache | ja (`[CacheSettings]`) | noch nicht | nein |
 | TLS / HTTP/2 | ja | ja | nein |
+| HTTP/3 | über den vorgeschalteten Server ([Protokolle](velocity-protokolle.md)) | über den vorgeschalteten Server oder ein eigenes Caddyfile | nein |
 | graceful | erneutes exec, Socket bleibt erhalten | Neuladen der Konfiguration, keine abgebrochene Verbindung | Neustart |
 | Konfigurationsbaum `/etc/vc` | ja | nein — ein erzeugtes Caddyfile | nein — ein Router-Skript |
 
@@ -930,6 +931,7 @@ Site-envvars nicht. [Demomodus](demomodus.md#velocity-nur-eine-installation).
 - [Hinweise zum Upgrade der Velocity-Engine](velocity-engine-upgrade-hinweise.md)
 - [Die Verzeichnisstruktur von Velocity](velocity-verzeichnisstruktur.md)
 - [HTTP/2 und das Vorwärmen von Caches](http2-und-cache-vorwaermen.md)
+- [Velocity: Protokolle und Funktionen](velocity-protokolle.md): HTTP/1.1, HTTP/2, HTTP/3, TLS, WebSockets, Kompression
 - [FrankenPHP](frankenphp.md)
 - [Engine-Archiv (phar)](phar.md)
 - [Anleitung zum Bereitstellen](../../anleitungen/bereitstellung.md)
