@@ -14,7 +14,7 @@ Befehle und Optionen hinzufügen; seine README und seine Dokumentation nennen im
 | Quellcode und Releases | https://github.com/se7enxweb/fork-exponential |
 | Composer-Paket | `se7enxweb/fork-exponential` (Packagist) |
 | Einzelne Datei | `fork-exponential.phar` in jedem GitHub-Release, mit einer `.sha256`-Prüfsumme |
-| Voraussetzungen | PHP 8.0 bis 8.5 mit den Erweiterungen `curl` und `json`; git 2.31 oder neuer für die Git-Engine; keine weitere Laufzeitabhängigkeit |
+| Voraussetzungen | PHP 8.0 bis 8.6 mit den Erweiterungen `curl` und `json`; git 2.31 oder neuer für die Git-Engine; keine weitere Laufzeitabhängigkeit |
 | Befehle | `list`, `fork`, `sync`, `status`, `validate`, `doctor`, `completion`, `help`; `--dry-run` und `--json` bei jedem Befehl |
 | Forges | GitHub und GitLab in jede Richtung (gitlab.com oder selbst betrieben); Gitea und Forgejo als Ziel (seit 0.4.0) |
 | Repository-Liste | `data/official-repos.json`: 208 öffentliche Repositories in 9 Gruppen, 61 davon von einer lauffähigen Installation benötigt |

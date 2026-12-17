@@ -1,7 +1,7 @@
 # Specification: continuous integration and the test suite (July to August 2026)
 
 This page describes the test suite of the root repository and the GitHub Actions workflow that runs it on PHP 8.1
-to 8.5 on every change: what runs, how to run the same on your machine, and what each piece protects. Read it if
+to 8.6 on every change: what runs, how to run the same on your machine, and what each piece protects. Read it if
 you change the kernel or ship extensions and want proof that a change keeps the platform working. Both were
 added between 11 July and 18 August 2026.
 
