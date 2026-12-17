@@ -1897,6 +1897,7 @@ return array(
       'expOAuthPkce'                                                 => 'kernel/private/rest/classes/oauth/pkce.php',
       'expOAuthClientPolicy'                                         => 'kernel/private/rest/classes/oauth/client_policy.php',
       'expOAuthClientRegistration'                                   => 'kernel/private/oauth/classes/clientregistration.php',
+      'expPersistentSerialGenerator'                                 => 'kernel/private/oauth/classes/serialgenerator.php',
       'expOAuthMetadataController'                                   => 'kernel/private/rest/classes/controllers/oauth_metadata.php',
       'expOAuthRedirectUri'                                          => 'kernel/private/rest/classes/oauth/redirect_uri.php',
       'expOAuthRefreshRotation'                                      => 'kernel/private/rest/classes/oauth/refresh_rotation.php',

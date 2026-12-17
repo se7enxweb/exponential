@@ -21,6 +21,19 @@ class expOAuthClientRegistration
     const CLIENT_ID_PATTERN = '/^[A-Za-z0-9._\-]{3,64}\z/';
 
     /**
+     * The persistent session of the REST tables, also outside a REST request (the console, an extension's setup
+     * page): there nothing has registered the lazy initialisation of the database and the session yet, and
+     * ezcPersistentSessionInstance::get() died with "Could not find the persistent session: no name provided".
+     *
+     * @return ezcPersistentSession
+     */
+    public static function session()
+    {
+        ezpRestDbConfig::registerCallbacks();
+        return ezcPersistentSessionInstance::get();
+    }
+
+    /**
      * @return string a random client identifier (32 hexadecimal characters)
      */
     public static function randomClientId()
@@ -60,6 +73,7 @@ class expOAuthClientRegistration
         $problem = self::checkClientIdFormat( $clientId );
         if ( $problem !== null )
             return $problem;
+        self::session();
         if ( ezpRestClient::fetchByClientId( $clientId ) instanceof ezpRestClient )
             return "Another application has the client identifier $clientId.";
         return null;
@@ -107,7 +121,7 @@ class expOAuthClientRegistration
         $client->updated = time();
         $client->version = ezpRestClient::STATUS_PUBLISHED;
 
-        ezcPersistentSessionInstance::get()->save( $client );
+        self::session()->save( $client );
         return array( 'client' => $client, 'errors' => array() );
     }
 
@@ -126,7 +140,7 @@ class expOAuthClientRegistration
             return $errors;
         $client->setRedirectUris( $uris );
         $client->updated = time();
-        ezcPersistentSessionInstance::get()->update( $client );
+        self::session()->update( $client );
         return array();
     }
 }
