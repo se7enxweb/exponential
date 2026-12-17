@@ -80,8 +80,17 @@ class expEncryptionProcess
                 throw new RuntimeException( 'expEncryptionProcess: ' . basename( (string)$command[0] ) . " took longer than $timeout s" );
             }
             $except = null;
+            error_clear_last();
             if ( @stream_select( $read, $write, $except, 0, 200000 ) === false )
+            {
+                // A signal that reaches this process (SIGCHLD of the program ending, with a handler installed; an
+                // alarm) interrupts the select: wait again. Leaving the loop here dropped the rest of the program's
+                // output and its stdin, so a call that worked came back empty or failed.
+                $error = error_get_last();
+                if ( $error !== null && stripos( (string)$error['message'], 'interrupted' ) !== false )
+                    continue;
                 break;
+            }
             foreach ( $write as $stream )
             {
                 $fd = array_search( $stream, $pipes, true );

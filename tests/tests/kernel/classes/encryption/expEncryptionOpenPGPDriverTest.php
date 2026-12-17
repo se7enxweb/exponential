@@ -152,7 +152,7 @@ class expEncryptionOpenPGPDriverTest extends PHPUnit\Framework\TestCase
                                              'fingerprint' => self::$key->fingerprint, 'public_key' => self::$key->publicKey ) );
         $copy->setSecret( self::$key->secret() );
         $payload = self::$driver->encrypt( 'cluster', self::$key, 'openpgp', 'h' );
-        $this->assertSame( 'cluster', $node->decrypt( $payload, $copy, 'openpgp', 'h' ), 'imported from the secret part' );
+        $this->assertSame( 'cluster', $node->decrypt( $payload, $copy, 'openpgp', 'h' ), 'imported from the secret part: ' . $node->lastError() );
 
         $user = self::driver( 'user' );
         $userKey = $user->generateKey( array( 'uid' => 'A user <user@example.com>', 'owner' => 'user:14' ) );

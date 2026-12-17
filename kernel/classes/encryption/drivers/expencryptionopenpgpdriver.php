@@ -41,6 +41,9 @@ class expEncryptionOpenPGPDriver implements expEncryptionDriver
     /** @var array fingerprint => true: keys known to be in the keyring in this process */
     protected $present = array();
 
+    /** @var string why the last decrypt() returned null ('' after one that succeeded) */
+    protected $lastError = '';
+
     /**
      * @param string|null $home the GnuPG home directory (default: <keyring directory>/gnupg)
      * @param string|null $binary
@@ -124,23 +127,34 @@ class expEncryptionOpenPGPDriver implements expEncryptionDriver
 
     public function decrypt( $payload, expEncryptionKey $key, $algorithm, $aad )
     {
+        $this->lastError = '';
         try
         {
             $passphrase = $this->ensureSecret( $key );
             if ( $passphrase === null )
+            {
+                $this->lastError = 'the key has no secret part';
                 return null;
+            }
             $result = $this->gpgWithPassphrase( array( '--decrypt' ), (string)$payload, $passphrase );
         }
         catch ( Throwable $e )
         {
+            $this->lastError = $e->getMessage();
             return null;
         }
         if ( $result['code'] !== 0 )
+        {
+            $this->lastError = 'gpg --decrypt exited with ' . $result['code'] . ': ' . self::firstError( $result['stderr'] );
             return null;
+        }
         if ( (string)$aad === '' )
             return $result['stdout'];
         if ( strlen( $result['stdout'] ) < 32 || !hash_equals( hash( 'sha256', (string)$aad, true ), substr( $result['stdout'], 0, 32 ) ) )
+        {
+            $this->lastError = 'the header does not match';
             return null;
+        }
         return (string)substr( $result['stdout'], 32 );
     }
 
@@ -348,7 +362,13 @@ class expEncryptionOpenPGPDriver implements expEncryptionDriver
         $fingerprint = $this->fingerprintOf( $key );
         $listed = $this->gpg( array( '--with-colons', '--list-secret-keys', $fingerprint ) );
         if ( $listed['code'] !== 0 && !empty( $values['secret_key'] ) )
-            $this->gpgWithPassphrase( array( '--import' ), (string)$values['secret_key'], (string)$values['passphrase'] );
+        {
+            // An import that fails is reported with gpg's message here, instead of surfacing later as a decrypt()
+            // that returns null with no reason.
+            $imported = $this->gpgWithPassphrase( array( '--status-fd', '2', '--import' ), (string)$values['secret_key'], (string)$values['passphrase'] );
+            if ( $imported['code'] !== 0 || strpos( $imported['stderr'], '[GNUPG:] IMPORT_OK' ) === false )
+                throw new RuntimeException( 'expEncryptionOpenPGPDriver: gpg could not import the secret key (exit ' . $imported['code'] . '): ' . self::firstError( $imported['stderr'] ) );
+        }
         $this->present[$fingerprint] = true;
         return (string)$values['passphrase'];
     }
@@ -363,6 +383,12 @@ class expEncryptionOpenPGPDriver implements expEncryptionDriver
         if ( strlen( $fingerprint ) !== 40 && strlen( $fingerprint ) !== 64 )
             throw new RuntimeException( "expEncryptionOpenPGPDriver: the key '{$key->id}' has no OpenPGP fingerprint" );
         return $fingerprint;
+    }
+
+    /** @return string why the last decrypt() returned null, '' after one that succeeded */
+    public function lastError()
+    {
+        return $this->lastError;
     }
 
     /**
