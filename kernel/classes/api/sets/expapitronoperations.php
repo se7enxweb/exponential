@@ -66,9 +66,9 @@ class expApiTronOperations implements expApiOperationProvider
      *
      * @return bool
      */
-    public function requiresExtension()
+    public function inKernelContract()
     {
-        return true;
+        return false;
     }
 
     public function isAvailable()

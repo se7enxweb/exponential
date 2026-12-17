@@ -81,7 +81,7 @@ class expContentApiCoreOperationsTest extends PHPUnit\Framework\TestCase
         $kernel = expApiOperationCatalogue::kernelProviderList();
         $this->assertContains( 'expApiEditorialOperations', $kernel );
         $this->assertNotContains( 'xrowMetaDataApiOperations', $kernel, 'a provider an extension adds is not in the kernel contract' );
-        $this->assertTrue( ( new expApiTronOperations() )->requiresExtension() );
+        $this->assertFalse( ( new expApiTronOperations() )->inKernelContract() );
         $sets = array_keys( expApiOperationCatalogue::kernelReference()->sets() );
         $this->assertNotContains( 'tron', $sets, 'tron needs its extension' );
         $this->assertNotContains( 'meta', $sets );

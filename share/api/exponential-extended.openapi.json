@@ -3,12 +3,12 @@
     "info": {
         "title": "Exponential content API",
         "description": "The content REST API of an Exponential site, generated from its content classes. Version 1 of the API; the build metadata of info.version is the schema hash.",
-        "version": "1.0.0+396183ba9668",
+        "version": "1.0.0+50720e4973cc",
         "license": {
             "name": "GPL-2.0-or-later",
             "identifier": "GPL-2.0-or-later"
         },
-        "x-exponential-schema-hash": "396183ba9668"
+        "x-exponential-schema-hash": "50720e4973cc"
     },
     "security": [
         {},
@@ -28120,237 +28120,6 @@
                     }
                 }
             },
-            "ServicesCount": {
-                "type": "object",
-                "required": [
-                    "count"
-                ],
-                "properties": {
-                    "count": {
-                        "type": "integer"
-                    }
-                }
-            },
-            "ServicesMeta": {
-                "type": "object",
-                "description": "The meta of an answer: for a page, the paging.",
-                "properties": {
-                    "total": {
-                        "type": "integer"
-                    },
-                    "offset": {
-                        "type": "integer"
-                    },
-                    "limit": {
-                        "type": "integer"
-                    },
-                    "count": {
-                        "type": "integer"
-                    },
-                    "has_more": {
-                        "type": "boolean"
-                    }
-                }
-            },
-            "ServicesNode": {
-                "type": "object",
-                "description": "A node (location) with the facts of its object.",
-                "required": [
-                    "node_id",
-                    "object_id",
-                    "parent_node_id",
-                    "main_node_id",
-                    "is_main",
-                    "class",
-                    "name",
-                    "url_alias",
-                    "depth",
-                    "path_ids",
-                    "priority",
-                    "sort_field",
-                    "sort_order",
-                    "is_hidden",
-                    "is_invisible",
-                    "remote_id"
-                ],
-                "properties": {
-                    "node_id": {
-                        "type": "integer"
-                    },
-                    "object_id": {
-                        "type": "integer"
-                    },
-                    "parent_node_id": {
-                        "type": "integer"
-                    },
-                    "main_node_id": {
-                        "type": "integer"
-                    },
-                    "is_main": {
-                        "type": "boolean"
-                    },
-                    "class": {
-                        "type": "string"
-                    },
-                    "name": {
-                        "type": "string"
-                    },
-                    "url_alias": {
-                        "type": "string"
-                    },
-                    "depth": {
-                        "type": "integer"
-                    },
-                    "path_ids": {
-                        "type": "array",
-                        "items": {
-                            "type": "integer"
-                        }
-                    },
-                    "priority": {
-                        "type": "integer"
-                    },
-                    "sort_field": {
-                        "type": "string"
-                    },
-                    "sort_order": {
-                        "type": "string",
-                        "enum": [
-                            "asc",
-                            "desc"
-                        ]
-                    },
-                    "is_hidden": {
-                        "type": "boolean"
-                    },
-                    "is_invisible": {
-                        "type": "boolean"
-                    },
-                    "remote_id": {
-                        "type": "string"
-                    },
-                    "section_id": {
-                        "type": "integer"
-                    },
-                    "published": {
-                        "type": [
-                            "string",
-                            "null"
-                        ],
-                        "description": "ISO 8601 date and time; null when not set."
-                    },
-                    "modified": {
-                        "type": [
-                            "string",
-                            "null"
-                        ],
-                        "description": "ISO 8601 date and time; null when not set."
-                    },
-                    "owner_id": {
-                        "type": "integer"
-                    },
-                    "is_container": {
-                        "type": "boolean"
-                    },
-                    "children_count": {
-                        "type": "integer"
-                    },
-                    "object": {
-                        "oneOf": [
-                            {
-                                "$ref": "#/components/schemas/ServicesObject"
-                            },
-                            {
-                                "type": "null"
-                            }
-                        ]
-                    }
-                }
-            },
-            "ServicesObject": {
-                "type": "object",
-                "description": "A content object.",
-                "required": [
-                    "id",
-                    "name",
-                    "class",
-                    "class_id",
-                    "remote_id",
-                    "section_id",
-                    "owner_id",
-                    "current_version",
-                    "status",
-                    "published",
-                    "modified",
-                    "main_node_id",
-                    "initial_language",
-                    "always_available"
-                ],
-                "properties": {
-                    "id": {
-                        "type": "integer"
-                    },
-                    "name": {
-                        "type": "string"
-                    },
-                    "class": {
-                        "type": "string"
-                    },
-                    "class_id": {
-                        "type": "integer"
-                    },
-                    "remote_id": {
-                        "type": "string"
-                    },
-                    "section_id": {
-                        "type": "integer"
-                    },
-                    "owner_id": {
-                        "type": "integer"
-                    },
-                    "current_version": {
-                        "type": "integer"
-                    },
-                    "status": {
-                        "type": "integer"
-                    },
-                    "published": {
-                        "type": [
-                            "string",
-                            "null"
-                        ],
-                        "description": "ISO 8601 date and time; null when not set."
-                    },
-                    "modified": {
-                        "type": [
-                            "string",
-                            "null"
-                        ],
-                        "description": "ISO 8601 date and time; null when not set."
-                    },
-                    "main_node_id": {
-                        "type": "integer"
-                    },
-                    "initial_language": {
-                        "type": "string"
-                    },
-                    "always_available": {
-                        "type": "boolean"
-                    },
-                    "languages": {
-                        "type": "array",
-                        "items": {
-                            "type": "string"
-                        }
-                    },
-                    "node_ids": {
-                        "type": "array",
-                        "items": {
-                            "type": "integer"
-                        }
-                    }
-                }
-            },
             "SitesConfig": {
                 "type": "object",
                 "required": [
@@ -30593,5 +30362,5 @@
         }
     },
     "x-exponential-api-version": 1,
-    "x-exponential-operations-hash": "335c2e12f0f1"
+    "x-exponential-operations-hash": "48f77ac6c1d8"
 }

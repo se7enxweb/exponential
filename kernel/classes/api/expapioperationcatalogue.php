@@ -230,8 +230,11 @@ class expApiOperationCatalogue
 
     /**
      * The catalogue of the kernel's own contract (the core and extended documents of share/api): the providers the
-     * kernel's settings/rest.ini lists, without the ones extensions add, and without a provider that needs an extension
-     * to be there (requiresExtension(), tron). The same on every installation and in CI, whatever is installed.
+     * kernel's settings/rest.ini lists, without the ones extensions add, and without a provider whose inKernelContract()
+     * says no (tron needs its extension; the services bridge offers what each site allowlists). Every operation a
+     * provider offers only under a condition (a setting, a table) is in it: providers list them while
+     * buildingReference() is true. The same on every installation and in CI, whatever is installed or switched on;
+     * expApiKernelReferenceTest checks that.
      *
      * @return self
      */
@@ -243,7 +246,7 @@ class expApiOperationCatalogue
             if ( !class_exists( $class ) || !is_subclass_of( $class, 'expApiOperationProvider' ) )
                 continue;
             $provider = new $class();
-            if ( method_exists( $provider, 'requiresExtension' ) && $provider->requiresExtension() )
+            if ( method_exists( $provider, 'inKernelContract' ) && !$provider->inKernelContract() )
                 continue;
             if ( $provider->isAvailable() )
                 $providers[] = $provider;
