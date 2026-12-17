@@ -7498,7 +7498,7 @@ a235207d4187ef3e8b41219d5b0dbb6c  doc/eng-us/features/6.0/view-count-across-node
 9a239d46246c4ca0e1d8f6ddd3bf6a24  doc/eng-us/features/6.0/website-sidebar.md
 d402589ef88c8816aa7ed29ee68112a1  doc/eng-us/glossary.md
 f753db68ddb71a186a195a96bd705b9d  doc/eng-us/goals.md
-ad4e061dcfd5235a3595ae6666cd098b  doc/eng-us/guides/README.md
+c76d865395752ffb0b8e2fa0e2a6838e  doc/eng-us/guides/README.md
 c3cd4759e8cbd9569458f6ad5c01021a  doc/eng-us/guides/a-static-blog-with-exponential.md
 cb328df2d889368b2297e4864f4c9c19  doc/eng-us/guides/a-static-documentation-site.md
 f3821be18d7d1deb97ea9ddfec7b7065  doc/eng-us/guides/api-keys.md
@@ -10713,7 +10713,7 @@ cb41747708824a2dc74a4795568df76b  doc/eng-us/help/hosting/performance/README.md
 1f0166d48f1422de3ee9c3acac8e18c4  doc/eng-us/help/hosting/performance/benchmarking-a-hosted-site.md
 68bc5b2f6a3452b31ad1b3bca98bc265  doc/eng-us/help/hosting/performance/cache-clearing-and-warming.md
 cba2597ddeff5e8040828fbaa00b200c  doc/eng-us/help/hosting/performance/caching-layers.md
-8cea222f3f4703327e01e4c7708960f0  doc/eng-us/help/hosting/performance/cdn.md
+9efed1c24bb8c006117ad3bbdaeb45d7  doc/eng-us/help/hosting/performance/cdn.md
 1c717e1b6237b95671fec34f498821ab  doc/eng-us/help/hosting/performance/compiled-kernel-container.md
 4fe218fe83e0c86dfe094d31a5d95f56  doc/eng-us/help/hosting/performance/http-cache-headers.md
 bbc2e47e4c6eeda9e2a8032bcb88e3c5  doc/eng-us/help/hosting/performance/opcache.md
@@ -14178,7 +14178,7 @@ d26062d37bb4daac56d6bda8d7a3b115  doc/ger-de/.examples/descriptions/58-docs-catc
 91228801a735cee76a501524af253f71  doc/ger-de/.examples/descriptions/datatypes.json
 d3954e5ea37de996d35592e5aed03999  doc/ger-de/.examples/descriptions/workflow-events.json
 84ecf8b47bf44a9a3d53d86b719e8e1b  doc/ger-de/.examples/strings.json
-8ee007e3c9bf13f29e1389900afff9a6  doc/ger-de/.paths.json
+f824dffb39e4f60d5dc639e4324ce41c  doc/ger-de/.paths.json
 b1da09a83d9f617f5d2af8b8a5db2ac1  doc/ger-de/COMMUNITY.md
 04ae4aab99cdae2a54397c67f4f735fb  doc/ger-de/CONFIGURING.md
 17d052424e80cdbd2a4be372b6cff7c2  doc/ger-de/DISTRIBUTIONS.md
@@ -14191,7 +14191,7 @@ e6bacd0a2c54ce45353b06f97a6367aa  doc/ger-de/INSTALL.md
 2ef20e0784ad2e895a1a9e3d3d3d51fd  doc/ger-de/SUPPORT.md
 35f2e2b3176ed05cb4e6cd1a8e7adf0f  doc/ger-de/UNINSTALL.md
 1909feb3e32cc14d20faf0a302e0925d  doc/ger-de/UPDATE.md
-881db49742c11ac4813acaba21202991  doc/ger-de/anleitungen/README.md
+71cce776a1646b4eba16ef0e06433288  doc/ger-de/anleitungen/README.md
 8c2b74f8286b5fc50efee14805b92d93  doc/ger-de/anleitungen/aktualisieren-mit-der-konsole.md
 41198e6ca8edd196a14ae48310f8f3d5  doc/ger-de/anleitungen/aktualisieren-mit-xne.md
 001c98f331e4718ed8451d4a9a715414  doc/ger-de/anleitungen/aktualisieren.md
@@ -20524,7 +20524,7 @@ b438f175d145c4d6087878c059c26072  doc/ger-de/hilfe/hosting/leistung/abstimmung-v
 50872af97d688d9489393bf3df301cce  doc/ger-de/hilfe/hosting/leistung/benchmark-einer-gehosteten-website.md
 dfc0513673234476a910f87c3188708b  doc/ger-de/hilfe/hosting/leistung/cache-schichten.md
 8699752ad01fd3fa4925d271a7e18770  doc/ger-de/hilfe/hosting/leistung/caches-leeren-und-vorwaermen.md
-0b948c59f5449980f0199281158508de  doc/ger-de/hilfe/hosting/leistung/cdn.md
+7f471ae7a164b216975ab276bdc21b6c  doc/ger-de/hilfe/hosting/leistung/cdn.md
 a97de403b2876e10a6318eeaacceb7e0  doc/ger-de/hilfe/hosting/leistung/http-cache-header.md
 4d95d8bcd0935aa9a184ad973f7677ef  doc/ger-de/hilfe/hosting/leistung/kompilierter-kernel-container.md
 2c5c74dceaf7f726ebc26f160fd06f40  doc/ger-de/hilfe/hosting/leistung/opcache.md
