@@ -1418,10 +1418,10 @@ a86f11c0df117e0716eb9ee80e4af54f  design/admin4/templates/class/translations.tpl
 213235804de29317f3ce35722f12caad  design/admin4/templates/class/view.tpl
 287cedb6f59889a93ee22e4cdf92ddff  design/admin4/templates/class/window_controls.tpl
 03a840054c5ab652032b65fa93bd3e2a  design/admin4/templates/class/windows.tpl
-acf916e32244d714d104bc1c14ef81dd  design/admin4/templates/collaboration/group/view/list.tpl
+f0a0cf105e2e91fefa9da747c8802fd4  design/admin4/templates/collaboration/group/view/list.tpl
 e10a40d98b3a1b9cf968131e81b7c52c  design/admin4/templates/collaboration/group_tree.tpl
 efe05cae5f2e6da6178454f8b133d7fe  design/admin4/templates/collaboration/handlers/icon/small/ezapprove.tpl
-147b831bfa47d0eef47c162f895cd85e  design/admin4/templates/collaboration/handlers/view/full/ezapprove.tpl
+940d5b782aca37f1432cc5d2349d4bc2  design/admin4/templates/collaboration/handlers/view/full/ezapprove.tpl
 682b11adad542576b7bb37cf65a461af  design/admin4/templates/collaboration/handlers/view/line/ezapprove.tpl
 f6abd7a9c28105d54f54099bd7f8c318  design/admin4/templates/collaboration/item_list.tpl
 372c23771358bd501ea535936caf5f4d  design/admin4/templates/collaboration/message/view/element/ezapprove_comment.tpl
@@ -25009,7 +25009,7 @@ d73f4fb6e4763f99962a27365a2ca8d2  extension/expworkflow/design/admin4/javascript
 8a351cdc37c0fae8e8fdcf8fbea3771a  extension/expworkflow/design/admin4/stylesheets/expworkflow.css
 5702cca5f8d03954e8dec510ea701c31  extension/expworkflow/design/admin4/stylesheets/vendor/x6/x6.css
 1d227fafc654cb58295e0a3d1be6b53a  extension/expworkflow/design/admin4/templates/collaboration/handlers/icon/small/expworkflow.tpl
-25cb06158a4a322c4d0d77ada4f9cee8  extension/expworkflow/design/admin4/templates/collaboration/handlers/view/full/expworkflow.tpl
+0b33bbde9d799a8664d7213d908f1d73  extension/expworkflow/design/admin4/templates/collaboration/handlers/view/full/expworkflow.tpl
 bb54eef4589eee2a3b32d13bbe955528  extension/expworkflow/design/admin4/templates/collaboration/handlers/view/line/expworkflow.tpl
 2df3965dc8079a291762abb497c0ca7e  extension/expworkflow/design/admin4/templates/expworkflow/approve.tpl
 d108c7354cf5800c93e3f3337fab2715  extension/expworkflow/design/admin4/templates/expworkflow/approve_pagelayout.tpl
@@ -30821,6 +30821,7 @@ b5e66a781ad613beb26fc233f75e12fd  tests/tests/bin/phpcs/NoTypeDeclarationsSniffT
 239cd633f394d620abb9dd1122f6e171  tests/tests/design/AdminBrowseCurrentNodeTest.php
 ca93733c2d15126f7f5787586e7c9e71  tests/tests/design/AdminCardsTest.php
 e413abd5e3e8779d2df95b545eec9b2a  tests/tests/design/AdminClassEditMoveTest.php
+bf74283fc3019c44432d5c31df56db4b  tests/tests/design/AdminCollaborationCrumbTest.php
 a7cdb01a404d991a4e4811c9d30dbd51  tests/tests/design/AdminContentEditAttributeKindsTest.php
 d54353089c071ddb2921d6e9362c40aa  tests/tests/design/AdminContentEditFormsTest.php
 c623246137b588c61e92a6e41b81d058  tests/tests/design/AdminContentHistoryCompareTest.php
