@@ -38,7 +38,11 @@ class expContentApiSerializer
         $main = $content->mainLocation();
         $class = $this->context->repository->catalogue()->classByIdentifier( (string)$content->classIdentifier() );
         $fields = array();
+        $identifiers = array();
         foreach ( $class !== null ? $class['attributes'] : array() as $attribute )
+            $identifiers[] = (string)$attribute['identifier'];
+        foreach ( $class !== null ? $class['attributes'] : array() as $attribute )
+        {
             // graphql.ini AnonymousHiddenDatatypeList[] (an e-mail address by default): null for an anonymous request
             // a retired field (removed from the class, expContentApiRetiredFields) reads null, or the empty value of a type
             // without null, until it leaves the contract
@@ -46,6 +50,14 @@ class expContentApiSerializer
                 ? expContentApiRetiredFields::emptySchemaValue( $this->mapper->schema( $attribute ) )
                 : ( !$this->context->signedIn && !expGraphQLClassCatalogue::isAnonymousReadable( $attribute )
                 ? null : $this->mapper->value( $attribute, $content->attribute( $attribute['identifier'] ) ) );
+            // the structured form beside it (eztags: field_tags, the list of tags)
+            if ( empty( $attribute['retired'] ) && expContentApiFieldMapper::companions( $attribute, $identifiers ) )
+            {
+                $hidden = !$this->context->signedIn && !expGraphQLClassCatalogue::isAnonymousReadable( $attribute );
+                foreach ( $this->mapper->companionValues( $attribute, $hidden ? null : $content->attribute( $attribute['identifier'] ), $identifiers ) as $name => $value )
+                    $fields[$name] = $value;
+            }
+        }
         $owner = $content->ownerId();
         $section = $content->sectionId();
         return array( 'id' => (int)$content->id(),

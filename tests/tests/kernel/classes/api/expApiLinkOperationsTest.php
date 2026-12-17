@@ -65,7 +65,7 @@ class expApiLinkOperationsTest extends PHPUnit\Framework\TestCase
             if ( strpos( $id, 'links.' ) === 0 )
                 $this->assertNotEmpty( $operation['problems'], "$id names its problems" );
         }
-        $document = expContentApiOpenApi::core()->withOperations( $catalogue )->document();
+        $document = expContentApiOpenApi::contentApi()->withOperations( $catalogue )->document();
         $this->assertSame( 'linksSetValid', $document['paths']['/links/{id}']['patch']['operationId'] );
     }
 

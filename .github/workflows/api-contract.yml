@@ -54,6 +54,7 @@ jobs:
           console.log(`PASS valid OpenAPI ${validator.version}`);
           JS
           node validate.mjs "$GITHUB_WORKSPACE/share/api/exponential-core.openapi.json"
+          node validate.mjs "$GITHUB_WORKSPACE/share/api/exponential-extended.openapi.json"
       - name: TypeScript generated from it type-checks
         run: |
           cd "$RUNNER_TEMP/contract"
@@ -64,6 +65,9 @@ jobs:
           node codegen/dist/esm/cli.js --openapi "$GITHUB_WORKSPACE/share/api/exponential-core.openapi.json" --out generated/exponential.ts
           npx tsc --strict --noUncheckedIndexedAccess --exactOptionalPropertyTypes --noUnusedLocals --target ES2022 \
             --module NodeNext --moduleResolution NodeNext --lib ES2022,DOM --noEmit generated/exponential.ts
+          node codegen/dist/esm/cli.js --openapi "$GITHUB_WORKSPACE/share/api/exponential-extended.openapi.json" --out generated/extended.ts
+          npx tsc --strict --noUncheckedIndexedAccess --exactOptionalPropertyTypes --noUnusedLocals --target ES2022 \
+            --module NodeNext --moduleResolution NodeNext --lib ES2022,DOM --noEmit generated/extended.ts
 
   contract-check:
     if: github.event_name == 'pull_request'
@@ -80,15 +84,17 @@ jobs:
           tools: composer:v2
       - name: Install dependencies
         run: composer install --no-dev --no-scripts --prefer-dist --no-progress --no-interaction --ignore-platform-reqs
-      - name: The core contract of the pull request is compatible with its base
+      - name: The core and extended contracts of the pull request are compatible with their base
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
         run: |
-          base="$RUNNER_TEMP/base.openapi.json"
-          if ! git show "$BASE_SHA:share/api/exponential-core.openapi.json" > "$base" 2>/dev/null; then
-            echo "SKIP the base has no core document yet"; exit 0
-          fi
-          php bin/php/expapicontractcheck.php --against="$base" --current=share/api/exponential-core.openapi.json
+          for doc in core extended; do
+            base="$RUNNER_TEMP/base-$doc.openapi.json"
+            if ! git show "$BASE_SHA:share/api/exponential-$doc.openapi.json" > "$base" 2>/dev/null; then
+              echo "SKIP the base has no $doc document yet"; continue
+            fi
+            php bin/php/expapicontractcheck.php --against="$base" --current="share/api/exponential-$doc.openapi.json"
+          done
 
   no-node:
     runs-on: ubuntu-latest

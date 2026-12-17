@@ -67,7 +67,7 @@ class expApiSeoOperationsTest extends PHPUnit\Framework\TestCase
         $this->assertSame( array( 'seo.alternates', 'seo.redirects', 'seo.resolve', 'seo.sitemap' ), self::ids( $catalogue ) );
         $this->assertContains( 'expApiSeoOperations', expApiOperationCatalogue::listSetting( 'ProviderList' ) );
         $this->assertNotContains( 'seo', expApiOperationCatalogue::listSetting( 'EnabledSetList' ), 'off by default' );
-        $document = expContentApiOpenApi::core()->withOperations( $catalogue )->document();
+        $document = expContentApiOpenApi::contentApi()->withOperations( $catalogue )->document();
         $this->assertSame( 'seoResolve', $document['paths']['/seo/resolve']['get']['operationId'] );
         $this->assertArrayHasKey( '/resolve', $document['paths'], 'the content API keeps its own /resolve' );
     }
