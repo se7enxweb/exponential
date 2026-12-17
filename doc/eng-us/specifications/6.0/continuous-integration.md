@@ -37,8 +37,8 @@ The token has read access only (`permissions: contents: read`).
 
 | Item | Value |
 |---|---|
-| Matrix | PHP `8.1`, `8.2`, `8.3`, `8.4`, `8.5` (not fail-fast: one failing version does not stop the others) |
-| PHPUnit | `^10.5` on PHP 8.1, `^11.5` on 8.2 and 8.3, the version required by `composer.json` on 8.4 and 8.5 |
+| Matrix | PHP `8.1`, `8.2`, `8.3`, `8.4`, `8.5`, `8.6` (not fail-fast: one failing version does not stop the others) |
+| PHPUnit | `^10.5` on PHP 8.1, `^11.5` on 8.2 and 8.3, the version required by `composer.json` on 8.4, 8.5 and 8.6 |
 | PHP extensions | dom, libxml, mbstring, pcre, json, iconv, reflection, session, spl, simplexml, gd, mongodb, mysqli, pdo_mysql, pdo_sqlite, sqlite3, zip |
 | Coverage | Xdebug |
 | System packages | ImageMagick (image tests), the MongoDB driver libraries |

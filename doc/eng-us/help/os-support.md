@@ -86,7 +86,7 @@ If you run Exponential on a tier 3 system, please tell the project on the
 | System | What runs | Evidence |
 |---|---|---|
 | **AlmaLinux 9** (x86_64, RHEL 9 family) | The project's development server: Apache 2.4 with PHP-FPM 8.5 from the Plesk panel, and Exponential Velocity on the same installation; SQLite, MariaDB, MongoDB and Oracle (in a container) sites run there, and a PostgreSQL server is available | runs every day |
-| **Ubuntu (GitHub Actions `ubuntu-latest`)** | PHPUnit on PHP 8.1, 8.2, 8.3, 8.4 and 8.5; the database tests against MySQL 8.0 and PostgreSQL 15; PHP 8.0 syntax and boot smoke test; PHPStan; the performance benchmark on PHP 8.5 | `.github/workflows/phpunit.yml`, `quality.yml`, `performance.yml`, on every push |
+| **Ubuntu (GitHub Actions `ubuntu-latest`)** | PHPUnit on PHP 8.1, 8.2, 8.3, 8.4, 8.5 and 8.6; the database tests against MySQL 8.0 and PostgreSQL 15; PHP 8.0 syntax and boot smoke test; PHPStan; the performance benchmark on PHP 8.5 | `.github/workflows/phpunit.yml`, `quality.yml`, `performance.yml`, on every push |
 
 ## Tier 2: known to work
 
@@ -117,7 +117,7 @@ These have a maintained PHP 8 and nothing known stands in the way. None has been
 |---|---|---|
 | **Fedora** | current PHP in the distribution; the RHEL family's upstream | none known |
 | **SUSE Linux Enterprise**, **openSUSE** Leap and Tumbleweed | PHP 8 packages (`php8-*`) | package names differ from RHEL and Debian |
-| **Arch Linux**, **Manjaro** | always the newest PHP | the newest PHP may be newer than the newest tested (8.5) |
+| **Arch Linux**, **Manjaro** | always the newest PHP | the newest PHP may be newer than the newest tested (8.6) |
 | **Gentoo** | PHP 8 ebuilds with USE flags | build `intl`, `xsl` and the database extension in |
 | **Slackware** | PHP 8 in current releases | none known |
 | **NixOS** | PHP 8 in nixpkgs, extensions declared in the configuration | the installation directory must stay writable, which the Nix store is not: keep the site outside it |

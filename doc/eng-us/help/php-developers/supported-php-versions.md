@@ -3,8 +3,8 @@ title: "Supported PHP versions: 7.4 to 8.6"
 audience: php-developer, developer
 category: php-development
 order: 50
-summary: Which PHP versions Exponential 6 supports and how each is tested - PHP 7.4 as the oldest (8.0 for Velocity), 8.5 as the newest, the composer.json constraint, the CI jobs per version, the differences on 8.0, and what to declare in your own extension.
-keywords: PHP 8.0, PHP 8.1, PHP 8.2, PHP 8.3, PHP 8.4, PHP 8.5, supported PHP versions, composer.json, php constraint, RHEL 9, CI matrix, PHPUnit versions, Velocity 0.0.4.54, PHP 7.4
+summary: Which PHP versions Exponential 6 supports and how each is tested - PHP 7.4 as the oldest (8.0 for Velocity), 8.6 as the newest, the composer.json constraint, the CI jobs per version, the differences on 8.0, and what to declare in your own extension.
+keywords: PHP 8.0, PHP 8.1, PHP 8.2, PHP 8.3, PHP 8.4, PHP 8.5, PHP 8.6, supported PHP versions, composer.json, php constraint, RHEL 9, CI matrix, PHPUnit versions, Velocity 0.0.4.54, PHP 7.4
 type: help
 ---
 # Supported PHP versions: 7.4 to 8.6
@@ -32,7 +32,7 @@ deprecations you must avoid.
 "php": "^7.4 || ^8.0 || ^8.1 || ^8.2 || ^8.3 || ^8.4 || ^8.5 || ^8.6 || ^8.7 || ^8.8"
 ```
 
-The ranges for 8.6 to 8.8 look forward; those versions do not exist yet and are not tested
+The ranges for 8.7 and 8.8 look forward; those versions do not exist yet and are not tested
 ([PHP, PHP-FIG and Composer standards](../../standards/php-and-composer.md#supported-php-versions)). The required PHP
 extensions are `dom`, `libxml`, `mbstring`, `pcre`, `json`, `iconv`, `reflection`, `session`, `spl` and `simplexml`;
 database and image extensions are in `suggest`.
@@ -64,7 +64,7 @@ files you changed, `make lint74-all` every file.
 | Syntax of every PHP file, production `composer install --no-dev`, boot smoke test (`tests/bin/bootsmoke.php`) | 8.0 | `quality.yml`, job `php80` |
 | PHPCompatibility with `testVersion` `8.0-` | static | `phpcs.xml.dist` (a warning in CI) |
 | PHP syntax of changed files | 8.3 | `quality.yml` |
-| PHPUnit without a database | 8.1, 8.2, 8.3, 8.4, 8.5 | `phpunit.yml`, with PHPUnit 10.5 on 8.1, 11.5 on 8.2 and 8.3, 13 on 8.4 and 8.5 |
+| PHPUnit without a database | 8.1, 8.2, 8.3, 8.4, 8.5, 8.6 | `phpunit.yml`, with PHPUnit 10.5 on 8.1, 11.5 on 8.2 and 8.3, 13 on 8.4, 8.5 and 8.6; deprecations fail the 8.6 leg |
 | PHPUnit with MySQL 8.0 and PostgreSQL 15 | 8.3 | `phpunit.yml`, database tests |
 | PHPStan (analysis as `phpVersion: 80100`) | 8.3 | `quality.yml` |
 | Micro benchmark | 8.5 | `performance.yml` |
