@@ -103,8 +103,12 @@ anonymen Verkehr ab, und der Kernel beantwortet Fehltreffer und Mitglieder aus s
 hinzu, wenn der Ursprung mehrere Webserver hat, oder wenn Sie am Ursprung lange Lebensdauern mit Tag-Leerungen wollen,
 während Cloudflare Seiten nur kurz hält.
 
+Für Cloudflare ohne Varnish und für den Rest von Cloudflare (Sicherheitsregeln, R2, Workers, Lastverteilung) lesen Sie
+[Seiten am Edge cachen](../cloudflare/seiten-am-edge-cachen.md) und die [Cloudflare-Anleitung](../cloudflare/README.md).
+
 ## Verwandte Seiten
 
+- [Cloudflare mit Exponential](../cloudflare/README.md): die ganze Anleitung, auch Cloudflare ohne Varnish
 - [CDN (Hosting)](../../hilfe/hosting/leistung/cdn.md)
 - [Einstellungen von exp_proxy_purge](einstellungen-von-exp-proxy-purge.md)
 - [TLS-Terminierung und weitergeleitete Header](tls-terminierung-und-weitergeleitete-header.md)
