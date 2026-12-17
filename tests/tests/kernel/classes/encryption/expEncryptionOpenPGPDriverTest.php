@@ -46,6 +46,10 @@ class expEncryptionOpenPGPDriverTest extends PHPUnit\Framework\TestCase
     private static function driver( $name )
     {
         $driver = new expEncryptionOpenPGPDriver( self::$base . '/' . $name );
+        // No passphrase cache in the agent of a test node: every use of a secret key unlocks it with the stored
+        // passphrase, as a node that has never seen the key does. A key whose parts are protected differently fails
+        // on the first node too, not only now and then on the second.
+        @file_put_contents( $driver->home() . '/gpg-agent.conf', "default-cache-ttl 0\nmax-cache-ttl 0\n" );
         self::$drivers[] = $driver;
         return $driver;
     }
