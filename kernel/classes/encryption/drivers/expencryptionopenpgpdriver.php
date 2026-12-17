@@ -41,6 +41,9 @@ class expEncryptionOpenPGPDriver implements expEncryptionDriver
     /** @var array fingerprint => true: keys known to be in the keyring in this process */
     protected $present = array();
 
+    /** @var string why the last decrypt() returned null ('' after one that succeeded) */
+    protected $lastError = '';
+
     /**
      * @param string|null $home the GnuPG home directory (default: <keyring directory>/gnupg)
      * @param string|null $binary
@@ -124,23 +127,34 @@ class expEncryptionOpenPGPDriver implements expEncryptionDriver
 
     public function decrypt( $payload, expEncryptionKey $key, $algorithm, $aad )
     {
+        $this->lastError = '';
         try
         {
             $passphrase = $this->ensureSecret( $key );
             if ( $passphrase === null )
+            {
+                $this->lastError = 'the key has no secret part';
                 return null;
+            }
             $result = $this->gpgWithPassphrase( array( '--decrypt' ), (string)$payload, $passphrase );
         }
         catch ( Throwable $e )
         {
+            $this->lastError = $e->getMessage();
             return null;
         }
         if ( $result['code'] !== 0 )
+        {
+            $this->lastError = 'gpg --decrypt exited with ' . $result['code'] . ': ' . self::firstError( $result['stderr'] );
             return null;
+        }
         if ( (string)$aad === '' )
             return $result['stdout'];
         if ( strlen( $result['stdout'] ) < 32 || !hash_equals( hash( 'sha256', (string)$aad, true ), substr( $result['stdout'], 0, 32 ) ) )
+        {
+            $this->lastError = 'the header does not match';
             return null;
+        }
         return (string)substr( $result['stdout'], 32 );
     }
 
@@ -196,13 +210,27 @@ class expEncryptionOpenPGPDriver implements expEncryptionDriver
              : 'Exponential ' . ( isset( $options['owner'] ) ? (string)$options['owner'] : 'site' ) . ' key <encryption@' . self::host() . '>';
         $primary = (string)expEncryption::setting( 'OpenPGPSettings', 'KeyAlgorithm', 'ed25519' );
         $sub = (string)expEncryption::setting( 'OpenPGPSettings', 'SubkeyAlgorithm', 'cv25519' );
-        $made = $this->gpgWithPassphrase( array( '--status-fd', '2', '--yes', '--quick-generate-key', $uid, $primary, 'sign,cert', 'never' ), '', $passphrase );
-        if ( $made['code'] !== 0 || !preg_match( '/^\[GNUPG:\] KEY_CREATED [BP] ([0-9A-F]{40})/m', $made['stderr'], $m ) )
-            throw new RuntimeException( 'expEncryptionOpenPGPDriver: gpg could not make the key: ' . self::firstError( $made['stderr'] ) );
-        $fingerprint = $m[1];
-        $subkey = $this->gpgWithPassphrase( array( '--quick-add-key', $fingerprint, $sub, 'encr', 'never' ), '', $passphrase );
-        if ( $subkey['code'] !== 0 )
-            throw new RuntimeException( 'expEncryptionOpenPGPDriver: gpg could not add the encryption subkey: ' . self::firstError( $subkey['stderr'] ) );
+        $parameters = self::keyParameters( $uid, $primary, $sub, $passphrase );
+        if ( $parameters !== null )
+        {
+            // Primary key and encryption subkey in one run, both protected with the passphrase of the parameters.
+            // A subkey added in a second run (--quick-add-key) is protected by the agent with what it holds from
+            // the first run, so the stored passphrase was not guaranteed to unlock it on another node.
+            $made = $this->gpgWithPassphrase( array( '--status-fd', '2', '--generate-key' ), $parameters, $passphrase );
+            if ( $made['code'] !== 0 || !preg_match( '/^\[GNUPG:\] KEY_CREATED [BP] ([0-9A-F]{40})/m', $made['stderr'], $m ) )
+                throw new RuntimeException( 'expEncryptionOpenPGPDriver: gpg could not make the key: ' . self::firstError( $made['stderr'] ) );
+            $fingerprint = $m[1];
+        }
+        else
+        {
+            $made = $this->gpgWithPassphrase( array( '--status-fd', '2', '--yes', '--quick-generate-key', $uid, $primary, 'sign,cert', 'never' ), '', $passphrase );
+            if ( $made['code'] !== 0 || !preg_match( '/^\[GNUPG:\] KEY_CREATED [BP] ([0-9A-F]{40})/m', $made['stderr'], $m ) )
+                throw new RuntimeException( 'expEncryptionOpenPGPDriver: gpg could not make the key: ' . self::firstError( $made['stderr'] ) );
+            $fingerprint = $m[1];
+            $subkey = $this->gpgWithPassphrase( array( '--quick-add-key', $fingerprint, $sub, 'encr', 'never' ), '', $passphrase );
+            if ( $subkey['code'] !== 0 )
+                throw new RuntimeException( 'expEncryptionOpenPGPDriver: gpg could not add the encryption subkey: ' . self::firstError( $subkey['stderr'] ) );
+        }
         $public = $this->gpg( array( '--armor', '--export', $fingerprint ) );
         $secret = $this->gpgWithPassphrase( array( '--armor', '--export-secret-keys', $fingerprint ), '', $passphrase );
         if ( $public['stdout'] === '' || $secret['stdout'] === '' )
@@ -348,7 +376,13 @@ class expEncryptionOpenPGPDriver implements expEncryptionDriver
         $fingerprint = $this->fingerprintOf( $key );
         $listed = $this->gpg( array( '--with-colons', '--list-secret-keys', $fingerprint ) );
         if ( $listed['code'] !== 0 && !empty( $values['secret_key'] ) )
-            $this->gpgWithPassphrase( array( '--import' ), (string)$values['secret_key'], (string)$values['passphrase'] );
+        {
+            // An import that fails is reported with gpg's message here, instead of surfacing later as a decrypt()
+            // that returns null with no reason.
+            $imported = $this->gpgWithPassphrase( array( '--status-fd', '2', '--import' ), (string)$values['secret_key'], (string)$values['passphrase'] );
+            if ( $imported['code'] !== 0 || strpos( $imported['stderr'], '[GNUPG:] IMPORT_OK' ) === false )
+                throw new RuntimeException( 'expEncryptionOpenPGPDriver: gpg could not import the secret key (exit ' . $imported['code'] . '): ' . self::firstError( $imported['stderr'] ) );
+        }
         $this->present[$fingerprint] = true;
         return (string)$values['passphrase'];
     }
@@ -363,6 +397,56 @@ class expEncryptionOpenPGPDriver implements expEncryptionDriver
         if ( strlen( $fingerprint ) !== 40 && strlen( $fingerprint ) !== 64 )
             throw new RuntimeException( "expEncryptionOpenPGPDriver: the key '{$key->id}' has no OpenPGP fingerprint" );
         return $fingerprint;
+    }
+
+    /**
+     * The unattended key generation parameters of gpg for a primary key and an encryption subkey, or null when an
+     * algorithm has no form there (then the key is made in two steps).
+     *
+     * @param string $uid
+     * @param string $primary e.g. ed25519, rsa3072, nistp256
+     * @param string $sub e.g. cv25519, rsa3072, nistp256
+     * @param string $passphrase
+     * @return string|null
+     */
+    protected static function keyParameters( $uid, $primary, $sub, $passphrase )
+    {
+        $primaryLines = self::algorithmParameters( 'Key', $primary, true );
+        $subLines = self::algorithmParameters( 'Subkey', $sub, false );
+        if ( $primaryLines === null || $subLines === null || preg_match( '/[\r\n]/', $uid . $passphrase ) )
+            return null;
+        if ( preg_match( '/^(.*?)\s*<([^<>\s]+@[^<>\s]+)>$/', $uid, $m ) )
+            $name = 'Name-Real: ' . ( trim( $m[1] ) !== '' ? trim( $m[1] ) : $m[2] ) . "\nName-Email: " . $m[2];
+        else
+            $name = 'Name-Real: ' . $uid;
+        return implode( "\n", array_merge( $primaryLines, array( 'Key-Usage: sign,cert' ), $subLines, array( 'Subkey-Usage: encrypt',
+                        $name, 'Expire-Date: 0', 'Passphrase: ' . $passphrase, '%commit' ) ) ) . "\n";
+    }
+
+    /**
+     * @param string $prefix Key or Subkey
+     * @param string $algorithm
+     * @param bool $signing
+     * @return string[]|null
+     */
+    protected static function algorithmParameters( $prefix, $algorithm, $signing )
+    {
+        $algorithm = strtolower( trim( (string)$algorithm ) );
+        if ( preg_match( '/^rsa(\d{4})$/', $algorithm, $m ) )
+            return array( "$prefix-Type: RSA", "$prefix-Length: " . $m[1] );
+        if ( in_array( $algorithm, array( 'ed25519', 'ed448' ), true ) && $signing )
+            return array( "$prefix-Type: eddsa", "$prefix-Curve: $algorithm" );
+        if ( in_array( $algorithm, array( 'cv25519', 'cv448' ), true ) && !$signing )
+            return array( "$prefix-Type: ecdh", "$prefix-Curve: $algorithm" );
+        if ( preg_match( '/^(nistp(256|384|521)|brainpoolp(256|384|512)r1)$/', $algorithm ) )
+            return array( "$prefix-Type: " . ( $signing ? 'ecdsa' : 'ecdh' ), "$prefix-Curve: $algorithm" );
+        return null;
+    }
+
+    /** @return string why the last decrypt() returned null, '' after one that succeeded */
+    public function lastError()
+    {
+        return $this->lastError;
     }
 
     /**
