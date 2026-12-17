@@ -96,13 +96,17 @@ Put the ranges in a snippet as shown on [Velocity beside Apache or nginx](../ser
 
 ## Purging
 
-Exponential sends no purge requests to a CDN. Options:
+Every installation ships the extension `exp_proxy_purge` (switched off until configured). It listens to the kernel's
+`content/cache` events and sends purges to the caches in front at the end of the publishing request:
 
-- keep anonymous page lifetimes short, so the edge refreshes on its own;
+- **Cloudflare:** the driver `Type=cloudflare` purges the changed URLs on every plan, and by `Cache-Tag`, prefix or the
+  whole zone where the plan offers it; the API token (permission "Zone, Cache Purge") is read from a `0600` file
+  ([Purging Cloudflare on publish](../../../guides/cloudflare/purging.md)).
+- **Other CDNs and services:** the generic HTTP driver (`Type=http`) calls a purge URL per batch, tag or URL
+  ([exp_proxy_purge settings](../../../guides/varnish/exp-proxy-purge-settings.md)).
 - `httpcache.ini [HttpCacheSettings] TagHeader=Cache-Tag` (Cloudflare) or `Surrogate-Key` (Fastly) names each page's
-  purge tags for the CDN to purge by; off by default because the tags name internal ids;
-- a listener on the kernel's `content/cache` event, emitted with node and object ids on every publish, can call the
-  provider's purge API ([Varnish and reverse proxies](varnish-and-reverse-proxies.md#purging)).
+  purge tags for tag purges; off by default because the tags name internal ids.
+- Short anonymous page lifetimes let the edge refresh pages that a purge does not name (menus, lists on other pages).
 
 ## Certificates
 
