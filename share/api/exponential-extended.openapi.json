@@ -3,12 +3,12 @@
     "info": {
         "title": "Exponential content API",
         "description": "The content REST API of an Exponential site, generated from its content classes. Version 1 of the API; the build metadata of info.version is the schema hash.",
-        "version": "1.0.0+42698a490206",
+        "version": "1.0.0+396183ba9668",
         "license": {
             "name": "GPL-2.0-or-later",
             "identifier": "GPL-2.0-or-later"
         },
-        "x-exponential-schema-hash": "42698a490206"
+        "x-exponential-schema-hash": "396183ba9668"
     },
     "security": [
         {},
@@ -14184,6 +14184,484 @@
                 "x-exponential-feature-set": "search"
             }
         },
+        "/search/saved": {
+            "post": {
+                "operationId": "searchSavedCreate",
+                "tags": [
+                    "search"
+                ],
+                "summary": "Saves a search (text, section, subtree) under a name; the same search again keeps one entry and takes the new name.",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "additionalProperties": false,
+                                "required": [
+                                    "q"
+                                ],
+                                "properties": {
+                                    "q": {
+                                        "type": "string",
+                                        "minLength": 1,
+                                        "maxLength": 255
+                                    },
+                                    "name": {
+                                        "type": "string",
+                                        "maxLength": 100,
+                                        "description": "Default: the text."
+                                    },
+                                    "sectionId": {
+                                        "type": "integer",
+                                        "minimum": 1
+                                    },
+                                    "subtreeId": {
+                                        "type": "integer",
+                                        "minimum": 1
+                                    },
+                                    "folderId": {
+                                        "type": "integer",
+                                        "minimum": 0,
+                                        "description": "A bookmark folder of the requester."
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Saves a search (text, section, subtree) under a name; the same search again keeps one entry and takes the new name.",
+                        "headers": {
+                            "X-Exponential-Schema": {
+                                "$ref": "#/components/headers/X-Exponential-Schema"
+                            }
+                        },
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/SearchSaved"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "$ref": "#/components/responses/BadRequest"
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthorized"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Forbidden"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/NotFound"
+                    },
+                    "422": {
+                        "description": "A problem: invalid, refused.",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/OperationProblem",
+                                    "description": "code: invalid, refused."
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "$ref": "#/components/responses/TooManyRequests"
+                    }
+                },
+                "x-exponential-operation": "search.saved.create",
+                "x-graphql-field": "Mutation.searchSavedCreate",
+                "x-exponential-scope": "read",
+                "description": "Optional: part of the feature set search; a site that has not switched it on (rest.ini [ApiOperationSettings] EnabledSetList[]) answers 404.",
+                "x-exponential-feature-set": "search"
+            },
+            "get": {
+                "operationId": "searchSavedList",
+                "tags": [
+                    "search"
+                ],
+                "summary": "The requester's saved searches.",
+                "responses": {
+                    "200": {
+                        "description": "The requester's saved searches.",
+                        "headers": {
+                            "X-Exponential-Schema": {
+                                "$ref": "#/components/headers/X-Exponential-Schema"
+                            }
+                        },
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/SearchSavedList"
+                                }
+                            }
+                        }
+                    },
+                    "304": {
+                        "$ref": "#/components/responses/NotModified"
+                    },
+                    "400": {
+                        "$ref": "#/components/responses/BadRequest"
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthorized"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Forbidden"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/NotFound"
+                    },
+                    "429": {
+                        "$ref": "#/components/responses/TooManyRequests"
+                    }
+                },
+                "x-exponential-operation": "search.saved.list",
+                "x-graphql-field": "Query.searchSavedList",
+                "x-exponential-scope": "read",
+                "description": "Optional: part of the feature set search; a site that has not switched it on (rest.ini [ApiOperationSettings] EnabledSetList[]) answers 404.",
+                "x-exponential-feature-set": "search",
+                "parameters": [
+                    {
+                        "$ref": "#/components/parameters/IfNoneMatch"
+                    }
+                ]
+            }
+        },
+        "/search/saved/{id}": {
+            "delete": {
+                "operationId": "searchSavedDelete",
+                "tags": [
+                    "search"
+                ],
+                "summary": "Removes a saved search of the requester.",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "minimum": 1
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Removes a saved search of the requester.",
+                        "headers": {
+                            "X-Exponential-Schema": {
+                                "$ref": "#/components/headers/X-Exponential-Schema"
+                            }
+                        },
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/SearchSavedRemoved"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "$ref": "#/components/responses/BadRequest"
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthorized"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Forbidden"
+                    },
+                    "404": {
+                        "description": "A problem: not_found.",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/OperationProblem",
+                                    "description": "code: not_found."
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "$ref": "#/components/responses/TooManyRequests"
+                    }
+                },
+                "x-exponential-operation": "search.saved.delete",
+                "x-graphql-field": "Mutation.searchSavedDelete",
+                "x-exponential-scope": "read",
+                "description": "Optional: part of the feature set search; a site that has not switched it on (rest.ini [ApiOperationSettings] EnabledSetList[]) answers 404.",
+                "x-exponential-feature-set": "search"
+            }
+        },
+        "/search/saved/{id}/alert": {
+            "get": {
+                "operationId": "searchSavedAlertGet",
+                "tags": [
+                    "search"
+                ],
+                "summary": "Whether a saved search of the requester has an alert, and when it last ran and told.",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "minimum": 1
+                        }
+                    },
+                    {
+                        "$ref": "#/components/parameters/IfNoneMatch"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Whether a saved search of the requester has an alert, and when it last ran and told.",
+                        "headers": {
+                            "X-Exponential-Schema": {
+                                "$ref": "#/components/headers/X-Exponential-Schema"
+                            }
+                        },
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/SearchSavedAlert"
+                                }
+                            }
+                        }
+                    },
+                    "304": {
+                        "$ref": "#/components/responses/NotModified"
+                    },
+                    "400": {
+                        "$ref": "#/components/responses/BadRequest"
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthorized"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Forbidden"
+                    },
+                    "404": {
+                        "description": "A problem: not_found.",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/OperationProblem",
+                                    "description": "code: not_found."
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "$ref": "#/components/responses/TooManyRequests"
+                    }
+                },
+                "x-exponential-operation": "search.saved.alert.get",
+                "x-graphql-field": "Query.searchSavedAlertGet",
+                "x-exponential-scope": "read",
+                "description": "Optional: part of the feature set search; a site that has not switched it on (rest.ini [ApiOperationSettings] EnabledSetList[]) answers 404.",
+                "x-exponential-feature-set": "search"
+            },
+            "put": {
+                "operationId": "searchSavedAlertSet",
+                "tags": [
+                    "search"
+                ],
+                "summary": "Switches the alert of a saved search on or off: a user notification when new hits are published (cronjob searchalerts.php, at most AlertNotificationsPerDay a day).",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "additionalProperties": false,
+                                "required": [
+                                    "enabled"
+                                ],
+                                "properties": {
+                                    "enabled": {
+                                        "type": "boolean"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "minimum": 1
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Switches the alert of a saved search on or off: a user notification when new hits are published (cronjob searchalerts.php, at most AlertNotificationsPerDay a day).",
+                        "headers": {
+                            "X-Exponential-Schema": {
+                                "$ref": "#/components/headers/X-Exponential-Schema"
+                            }
+                        },
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/SearchSavedAlert"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "$ref": "#/components/responses/BadRequest"
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthorized"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Forbidden"
+                    },
+                    "404": {
+                        "description": "A problem: not_found.",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/OperationProblem",
+                                    "description": "code: not_found."
+                                }
+                            }
+                        }
+                    },
+                    "409": {
+                        "description": "A problem: alert_limit.",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/OperationProblem",
+                                    "description": "code: alert_limit."
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "$ref": "#/components/responses/TooManyRequests"
+                    }
+                },
+                "x-exponential-operation": "search.saved.alert.set",
+                "x-graphql-field": "Mutation.searchSavedAlertSet",
+                "x-exponential-scope": "read",
+                "description": "Optional: part of the feature set search; a site that has not switched it on (rest.ini [ApiOperationSettings] EnabledSetList[]) answers 404.",
+                "x-exponential-feature-set": "search"
+            }
+        },
+        "/search/saved/{id}/run": {
+            "get": {
+                "operationId": "searchSavedRun",
+                "tags": [
+                    "search"
+                ],
+                "summary": "Runs a saved search: the hits as search.query answers them.",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "minimum": 1
+                        }
+                    },
+                    {
+                        "name": "limit",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 100,
+                            "default": 10
+                        }
+                    },
+                    {
+                        "name": "offset",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 10000,
+                            "default": 0
+                        }
+                    },
+                    {
+                        "$ref": "#/components/parameters/IfNoneMatch"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Runs a saved search: the hits as search.query answers them.",
+                        "headers": {
+                            "X-Exponential-Schema": {
+                                "$ref": "#/components/headers/X-Exponential-Schema"
+                            }
+                        },
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/SearchResults"
+                                }
+                            }
+                        }
+                    },
+                    "304": {
+                        "$ref": "#/components/responses/NotModified"
+                    },
+                    "400": {
+                        "description": "A problem: bad_request.",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/OperationProblem",
+                                    "description": "code: bad_request."
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthorized"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Forbidden"
+                    },
+                    "404": {
+                        "description": "A problem: not_found.",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/OperationProblem",
+                                    "description": "code: not_found."
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "$ref": "#/components/responses/TooManyRequests"
+                    }
+                },
+                "x-exponential-operation": "search.saved.run",
+                "x-graphql-field": "Query.searchSavedRun",
+                "x-exponential-scope": "read",
+                "description": "Optional: part of the feature set search; a site that has not switched it on (rest.ini [ApiOperationSettings] EnabledSetList[]) answers 404.",
+                "x-exponential-feature-set": "search"
+            }
+        },
         "/search/similar": {
             "get": {
                 "operationId": "searchSimilar",
@@ -25981,6 +26459,7 @@
                     "code": {
                         "type": "string",
                         "enum": [
+                            "alert_limit",
                             "alias_taken",
                             "already_submitted",
                             "bad_request",
@@ -26025,6 +26504,7 @@
                             "parent_not_found",
                             "rate_limited",
                             "recipient_only",
+                            "refused",
                             "required_channel",
                             "secret_not_stored",
                             "sign_in_required",
@@ -30113,5 +30593,5 @@
         }
     },
     "x-exponential-api-version": 1,
-    "x-exponential-operations-hash": "6a872d44fa23"
+    "x-exponential-operations-hash": "335c2e12f0f1"
 }
