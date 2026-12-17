@@ -17,7 +17,7 @@ da95c25de5cf680a0401729bea98f9e7  .github/workflows/mongowire.yml
 e8b84d423e6abf61319f85fe9d99485e  .github/workflows/mysqlwire-engines.yml
 3e983d02fb873a1fa039c190ec895f01  .github/workflows/odbc-platforms.yml
 00e3d027217dd3690fe04a0dd0bfcaf2  .github/workflows/performance.yml
-91f6595f80e9f7d7335d684880e69513  .github/workflows/phpunit.yml
+311aa576e1a405165d3a500a8f05fda9  .github/workflows/phpunit.yml
 d06a3c8c73048472a128cae37637f992  .github/workflows/quality.yml
 b1661dde33431f1db0841cd01357015b  .github/workflows/serverless-deploy.yml
 7c2c8c2fa092d52b7b0bd1ac3f2b4651  .github/workflows/windows.yml
@@ -34,7 +34,7 @@ b7540fdcef018ec86a7185ccc734ac2f  Makefile
 46d7c5927b660b8e28c605d18208b235  README.md
 edc8679bb8f166efb213766609d84034  SECURITY.md
 8025001109447b28cbca68c761ad0c51  autoload.php
-616745da5b3cea7dca9ab9642c66d68f  autoload/ezp_kernel.php
+f159688c4ac1b6d6a00a09fc14c41207  autoload/ezp_kernel.php
 4f5aae97c4777e3d9fe309fc409be8d6  benchmarks/classes/ezbenchmark.php
 9c88f2cf9ede23d32cabee36659239f2  benchmarks/classes/ezbenchmarkcase.php
 dbc264cff80d6c4b0b5fd393d1b45297  benchmarks/classes/ezbenchmarkclirunner.php
@@ -3675,6 +3675,7 @@ a4048f8ac59e8dfa64b8412d8b751c1f  doc/changelogs/6.0/6.0.6.md
 47413b72481c822a7a6b621d984e9a62  doc/changelogs/6.0/6.0.8.md
 610b48c7a8a5bad574fbee57d4ec8ea0  doc/changelogs/6.0/6.0.9.md
 406db7d7822370489aedaea8e3e829d0  doc/changelogs/6.0/unreleased/README.md
+3fa148f1ae4c1859d019da9cb6f954c9  doc/changelogs/6.0/unreleased/oauth-client-postgresql-and-console.md
 16e70da72703957885d94fd2f97a0a25  doc/changelogs/README.md
 0c1895951409ad84bf2e63a6b5e9822c  doc/changelogs/extensions/AdminAid.md
 783edefb5d438cf48e79587a0e5de7d0  doc/changelogs/extensions/README.md
@@ -27647,7 +27648,7 @@ ffee252d09cba5ea9cd4072c553b500e  kernel/private/classes/commands/expmigrationro
 3229cc7a5ffaaaaf950f31ac0040adef  kernel/private/classes/commands/expmigrationstatus.php
 aa177500ded458547bf503e1b250615b  kernel/private/classes/commands/expneo4jimport.php
 a8aa3a0347453ae0a511f32d23b01147  kernel/private/classes/commands/expneptuneimport.php
-c09b04e1519c1f2ea2e2f1687451d381  kernel/private/classes/commands/expoauthclient.php
+6f81ff966a7402045a3a66f6c14b6b3b  kernel/private/classes/commands/expoauthclient.php
 ea9b8ffc7628a7c4d5e2fb369a6f95db  kernel/private/classes/commands/expodbcimport.php
 5d8ac7cac695c878b0a423e78b6b3608  kernel/private/classes/commands/expravendbimport.php
 5fc37bc9bdfe7ce009a4351db9b28240  kernel/private/classes/commands/expreadonlycheck.php
@@ -28283,11 +28284,12 @@ d8cd1327f923c85c0f447f1ff31ea350  kernel/private/modules/switchlanguage/ezpLangu
 3c5138fc98a76f26abf482a368d42047  kernel/private/modules/switchlanguage/function_definition.php
 88f977f2b0ae1a0ba11a138ed3aec5ad  kernel/private/modules/switchlanguage/module.php
 25d7f6a9b3435a87ad6e523e35751059  kernel/private/modules/switchlanguage/to.php
-cafa83fab6ea5cf2c041d81b4d4ed295  kernel/private/oauth/classes/clientregistration.php
-6d84db26a0ca21362d0302d3cc2e5b01  kernel/private/oauth/classes/persistentobjects/ezprestauthorizedclient.php
-05c082f91a592ef8d763326d8a910af9  kernel/private/oauth/classes/persistentobjects/ezprestclient.php
+c94a31fa539519c1ec05326b00972ac8  kernel/private/oauth/classes/clientregistration.php
+db588925ecb47627735b84b011717bff  kernel/private/oauth/classes/persistentobjects/ezprestauthorizedclient.php
+b9fd7eb45227dc0daacbd9749726d589  kernel/private/oauth/classes/persistentobjects/ezprestclient.php
 e7a41c422fcdca29692a3a293ebd4e9c  kernel/private/oauth/classes/restauthorizedclient.php
 a8f6d121f6ada23791b74fd0922263a2  kernel/private/oauth/classes/restclient.php
+52aca8db062c2a3da87a9a391e8d5254  kernel/private/oauth/classes/serialgenerator.php
 8270d46ee4e263143187e7d32c4c2093  kernel/private/oauth/classes/tokenmanager.php
 85cdcfba15de74a0091ca217791154fd  kernel/private/options/ezpautoloadgeneratoroptions.php
 ed06dbe66db298f563ed062390a71006  kernel/private/options/ezpextensionoptions.php
@@ -32456,6 +32458,7 @@ fce5b3606040a980afd2908dd425a9be  tests/tests/kernel/private/ezpmobiledevicerege
 ec6c61879ba42b1ba28775fd187a55b4  tests/tests/kernel/private/eztopologicalsort_test.php
 fc02824b8705f41cbddbe5aed611199e  tests/tests/kernel/private/oauth/expOAuthAuthorizePolicyGrantTest.php
 2bfc8848b54bb5421b4bb2b096efa482  tests/tests/kernel/private/oauth/expOAuthAuthorizePolicyTest.php
+736ab9f84ead67f1a8cbec8d9cd03f4b  tests/tests/kernel/private/oauth/expOAuthClientServerEnginesTest.php
 6f037892ca7b91a20f38c0a08eb6c3d3  tests/tests/kernel/private/oauth/expOAuthPasswordGrantTest.php
 61c7816af1f1470a8b9efc7358bd2f24  tests/tests/kernel/private/oauth/expOAuthPkceSchemaTest.php
 00bff0349911cbde167285e0ce064323  tests/tests/kernel/private/oauth/expOAuthPkceTest.php
