@@ -676,6 +676,34 @@
         <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
         <translation>확인를 누르면 이 마당들은 클라스에서 제거됩니다. 콘텐츠 API와 GraphQL의 클라이언트들에서는 다음 발행판까지 null을 읽는 사용중지된 마당으로 남아있다가 그후에 없어집니다:</translation>
     </message>
+    <message>
+        <source>Encrypt</source>
+        <translation>암호화</translation>
+    </message>
+    <message>
+        <source>Exact match only</source>
+        <translation>정확히 일치하는것만</translation>
+    </message>
+    <message>
+        <source>Not indexed</source>
+        <translation>색인하지 않음</translation>
+    </message>
+    <message>
+        <source>Plain text (the index is not encrypted)</source>
+        <translation>평문 (색인은 암호화되지 않음)</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>검색</translation>
+    </message>
+    <message>
+        <source>Store the values of this attribute encrypted. Only users with the policy encryption/decrypt see them; search, sorting and object names do not use them.</source>
+        <translation>이 속성의 값을 암호화하여 보관합니다. encryption/decrypt 정책을 가진 사용자만 볼수 있으며 검색, 정렬 및 객체 이름에는 사용되지 않습니다.</translation>
+    </message>
+    <message>
+        <source>What the search index gets of an encrypted value.</source>
+        <translation>검색 색인이 암호화된 값에서 받는 내용.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>
@@ -15536,6 +15564,14 @@ Note: The packages will not be uninstalled.</source>
     <message>
         <source>What the installation reports to install.exponential.earth, the last report, and the switch.</source>
         <translation>이 설치판이 install.exponential.earth에 보고하는 내용, 마지막 보고 및 켜기/끄기 절환.</translation>
+    </message>
+    <message>
+        <source>Encrypted attributes and form submissions, the keys, the drivers, the self-test and the audit.</source>
+        <translation>암호화된 속성과 양식 제출, 열쇠, 드라이버, 자체 검사 및 감사 내역.</translation>
+    </message>
+    <message>
+        <source>Encryption</source>
+        <translation>암호화</translation>
     </message>
 </context>
 <context>
@@ -87993,6 +88029,580 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>The setting could not be written to %file.</source>
         <translation>설정을 %file에 써넣을수 없습니다.</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/encryption</name>
+    <message>
+        <source>%count checks failed</source>
+        <translation>검사 %count개 실패</translation>
+    </message>
+    <message>
+        <source>%count orders wait: ./console exp:encryption:shop:reencrypt --shop=%siteaccess --apply</source>
+        <translation>주문 %count개 대기중: ./console exp:encryption:shop:reencrypt --shop=%siteaccess --apply</translation>
+    </message>
+    <message>
+        <source>%count orders were rewritten.</source>
+        <translation>주문 %count개를 다시 썼습니다.</translation>
+    </message>
+    <message>
+        <source>%count records</source>
+        <translation>기록 %count개</translation>
+    </message>
+    <message>
+        <source>%days days</source>
+        <translation>%days일</translation>
+    </message>
+    <message>
+        <source>A notice with a link</source>
+        <translation>련결이 있는 알림</translation>
+    </message>
+    <message>
+        <source>Account data: name, e-mail, addresses, phone, company, VAT id</source>
+        <translation>계정 자료: 이름, 전자우편, 주소, 전화, 회사, 부가가치세 번호</translation>
+    </message>
+    <message>
+        <source>Add a public key</source>
+        <translation>공개열쇠 추가</translation>
+    </message>
+    <message>
+        <source>Add the key</source>
+        <translation>열쇠 추가</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>전체</translation>
+    </message>
+    <message>
+        <source>An OpenPGP public key block, an SSH public key line (ssh-ed25519 or ssh-rsa) or an X.509 certificate (PEM). Never a private key.</source>
+        <translation>OpenPGP 공개열쇠 블로크, SSH 공개열쇠 한줄 (ssh-ed25519 또는 ssh-rsa) 또는 X.509 증명서 (PEM). 개인열쇠는 절대 안됩니다.</translation>
+    </message>
+    <message>
+        <source>As rendered</source>
+        <translation>표시되는 그대로</translation>
+    </message>
+    <message>
+        <source>Attribute</source>
+        <translation>속성</translation>
+    </message>
+    <message>
+        <source>Audit</source>
+        <translation>감사 내역</translation>
+    </message>
+    <message>
+        <source>Back up the secret store key</source>
+        <translation>비밀 보관소 열쇠의 여벌 만들기</translation>
+    </message>
+    <message>
+        <source>Check</source>
+        <translation>검사</translation>
+    </message>
+    <message>
+        <source>Choose a driver and a kind of key.</source>
+        <translation>드라이버와 열쇠 종류를 선택하십시오.</translation>
+    </message>
+    <message>
+        <source>Choose the kind of key and paste its public part.</source>
+        <translation>열쇠 종류를 선택하고 그 공개 부분을 붙여넣으십시오.</translation>
+    </message>
+    <message>
+        <source>Class</source>
+        <translation>클라스</translation>
+    </message>
+    <message>
+        <source>Class attributes, form submissions and values of extensions stored encrypted, readable only with the policy encryption/decrypt. The keys live in the secret store.</source>
+        <translation>클라스 속성, 양식 제출 및 확장의 값을 암호화하여 보관하며 encryption/decrypt 정책으로만 읽을수 있습니다. 열쇠는 비밀 보관소에 있습니다.</translation>
+    </message>
+    <message>
+        <source>Context</source>
+        <translation>문맥</translation>
+    </message>
+    <message>
+        <source>Create the tables</source>
+        <translation>표 만들기</translation>
+    </message>
+    <message>
+        <source>Default driver</source>
+        <translation>기본 드라이버</translation>
+    </message>
+    <message>
+        <source>Detail</source>
+        <translation>세부</translation>
+    </message>
+    <message>
+        <source>Does</source>
+        <translation>기능</translation>
+    </message>
+    <message>
+        <source>Driver</source>
+        <translation>드라이버</translation>
+    </message>
+    <message>
+        <source>Drivers</source>
+        <translation>드라이버들</translation>
+    </message>
+    <message>
+        <source>E-mail search</source>
+        <translation>전자우편 검색</translation>
+    </message>
+    <message>
+        <source>Encrypt the orders of this siteaccess</source>
+        <translation>이 싸이트접근의 주문을 암호화</translation>
+    </message>
+    <message>
+        <source>Encrypted class attributes</source>
+        <translation>암호화된 클라스 속성</translation>
+    </message>
+    <message>
+        <source>Encryption</source>
+        <translation>암호화</translation>
+    </message>
+    <message>
+        <source>Encryption audit</source>
+        <translation>암호화 감사 내역</translation>
+    </message>
+    <message>
+        <source>Enter your password to change the shop encryption.</source>
+        <translation>상점 암호화를 변경하려면 암호를 입력하십시오.</translation>
+    </message>
+    <message>
+        <source>Every check passed</source>
+        <translation>모든 검사 통과</translation>
+    </message>
+    <message>
+        <source>Exact match only (customer list and lookups keep working)</source>
+        <translation>정확히 일치하는것만 (고객 목록과 조회는 계속 동작합니다)</translation>
+    </message>
+    <message>
+        <source>Extra data of the account handler</source>
+        <translation>계정 처리기의 추가 자료</translation>
+    </message>
+    <message>
+        <source>Fields</source>
+        <translation>마당</translation>
+    </message>
+    <message>
+        <source>Fingerprint</source>
+        <translation>지문</translation>
+    </message>
+    <message>
+        <source>Id</source>
+        <translation>ID</translation>
+    </message>
+    <message>
+        <source>If I switch it off: yes, decrypt the stored orders of this siteaccess</source>
+        <translation>끄는 경우: 예, 이 싸이트접근의 보관된 주문을 해독</translation>
+    </message>
+    <message>
+        <source>Key</source>
+        <translation>열쇠</translation>
+    </message>
+    <message>
+        <source>Key pair</source>
+        <translation>열쇠쌍</translation>
+    </message>
+    <message>
+        <source>Keys</source>
+        <translation>열쇠들</translation>
+    </message>
+    <message>
+        <source>Keys made, settings changed, values re-encrypted, and a summary of the decryptions of each request. Never a value, a key or an envelope. The same lines are in %file.</source>
+        <translation>만든 열쇠, 변경된 설정, 다시 암호화된 값 및 매 요청의 해독 요약. 값, 열쇠 또는 봉투는 절대 기록하지 않습니다. 같은 줄이 %file에도 있습니다.</translation>
+    </message>
+    <message>
+        <source>Kind</source>
+        <translation>종류</translation>
+    </message>
+    <message>
+        <source>Label</source>
+        <translation>표식</translation>
+    </message>
+    <message>
+        <source>Made</source>
+        <translation>만든 시간</translation>
+    </message>
+    <message>
+        <source>Make a key</source>
+        <translation>열쇠 만들기</translation>
+    </message>
+    <message>
+        <source>Make the key</source>
+        <translation>열쇠를 만들기</translation>
+    </message>
+    <message>
+        <source>My encryption keys</source>
+        <translation>나의 암호화 열쇠</translation>
+    </message>
+    <message>
+        <source>No class attribute is encrypted yet.</source>
+        <translation>암호화된 클라스 속성이 아직 없습니다.</translation>
+    </message>
+    <message>
+        <source>No key yet. The site key is made on the first encryption.</source>
+        <translation>아직 열쇠가 없습니다. 싸이트 열쇠는 첫 암호화때 만들어집니다.</translation>
+    </message>
+    <message>
+        <source>No record yet.</source>
+        <translation>아직 기록이 없습니다.</translation>
+    </message>
+    <message>
+        <source>Not a public key of that kind.</source>
+        <translation>그 종류의 공개열쇠가 아닙니다.</translation>
+    </message>
+    <message>
+        <source>Not kept</source>
+        <translation>보관하지 않음</translation>
+    </message>
+    <message>
+        <source>Noted: the secret store key is backed up.</source>
+        <translation>기록됨: 비밀 보관소 열쇠의 여벌이 만들어졌습니다.</translation>
+    </message>
+    <message>
+        <source>Operation</source>
+        <translation>조작</translation>
+    </message>
+    <message>
+        <source>Option texts of basket and order items (e.g. an engraving)</source>
+        <translation>바구니 및 주문 항목의 선택 문구 (실례로 새김글)</translation>
+    </message>
+    <message>
+        <source>Order mails</source>
+        <translation>주문 우편</translation>
+    </message>
+    <message>
+        <source>Order mails to receivers without a key</source>
+        <translation>열쇠가 없는 수신자에게 보내는 주문 우편</translation>
+    </message>
+    <message>
+        <source>Owner</source>
+        <translation>소유자</translation>
+    </message>
+    <message>
+        <source>PHP</source>
+        <translation>PHP</translation>
+    </message>
+    <message>
+        <source>Pages with decrypted values</source>
+        <translation>해독된 값이 있는 페지</translation>
+    </message>
+    <message>
+        <source>Public key</source>
+        <translation>공개열쇠</translation>
+    </message>
+    <message>
+        <source>Remove personal data after (days, 0: keep)</source>
+        <translation>개인 자료 삭제 기간 (일, 0: 보관)</translation>
+    </message>
+    <message>
+        <source>Result</source>
+        <translation>결과</translation>
+    </message>
+    <message>
+        <source>Retention</source>
+        <translation>보관 기간</translation>
+    </message>
+    <message>
+        <source>Retire</source>
+        <translation>퇴역</translation>
+    </message>
+    <message>
+        <source>Revoke</source>
+        <translation>해지</translation>
+    </message>
+    <message>
+        <source>Run the self-test</source>
+        <translation>자체 검사 실행</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>저장</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>검색</translation>
+    </message>
+    <message>
+        <source>Secret</source>
+        <translation>비밀</translation>
+    </message>
+    <message>
+        <source>Secret parts are in the secret store and never shown. A retired key still decrypts what it encrypted.</source>
+        <translation>비밀 부분은 비밀 보관소에 있으며 절대 표시되지 않습니다. 퇴역한 열쇠도 자기가 암호화한것은 계속 해독합니다.</translation>
+    </message>
+    <message>
+        <source>Secret store</source>
+        <translation>비밀 보관소</translation>
+    </message>
+    <message>
+        <source>Secret: encrypts and decrypts (the site key). Key pair: anyone with the public part encrypts, only this site decrypts. Signing: signatures.</source>
+        <translation>비밀: 암호화와 해독을 합니다 (싸이트 열쇠). 열쇠쌍: 공개 부분을 가진 누구나 암호화하고 이 싸이트만 해독합니다. 서명: 서명.</translation>
+    </message>
+    <message>
+        <source>Self-test</source>
+        <translation>자체 검사</translation>
+    </message>
+    <message>
+        <source>Setup</source>
+        <translation>설정</translation>
+    </message>
+    <message>
+        <source>Shop encryption</source>
+        <translation>상점 암호화</translation>
+    </message>
+    <message>
+        <source>Shop encryption of %siteaccess</source>
+        <translation>%siteaccess의 상점 암호화</translation>
+    </message>
+    <message>
+        <source>Signing</source>
+        <translation>서명</translation>
+    </message>
+    <message>
+        <source>Site key</source>
+        <translation>싸이트 열쇠</translation>
+    </message>
+    <message>
+        <source>Siteaccess</source>
+        <translation>싸이트접근</translation>
+    </message>
+    <message>
+        <source>Siteaccesses</source>
+        <translation>싸이트접근들</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>상태</translation>
+    </message>
+    <message>
+        <source>Switching off decrypts the stored orders of %siteaccess. Tick the confirmation to do it.</source>
+        <translation>끄면 %siteaccess의 보관된 주문이 해독됩니다. 그렇게 하려면 확인칸을 선택하십시오.</translation>
+    </message>
+    <message>
+        <source>Switching on encrypts the existing orders too, in the background when the job queue runs. Payment gateways and order mails get the order before it is stored.</source>
+        <translation>켜면 기존 주문도 작업 대기렬이 실행될 때 배경에서 암호화됩니다. 지불 관문과 주문 우편은 주문이 보관되기 전에 그것을 받습니다.</translation>
+    </message>
+    <message>
+        <source>Tables are missing</source>
+        <translation>표가 없습니다</translation>
+    </message>
+    <message>
+        <source>That is a private key. Paste only the public key; keep the private key to yourself.</source>
+        <translation>그것은 개인열쇠입니다. 공개열쇠만 붙여넣고 개인열쇠는 자신만 가지고 계십시오.</translation>
+    </message>
+    <message>
+        <source>The encryption system needs its tables and the secret store. ./console exp:upgrade --apply creates them, or:</source>
+        <translation>암호화 체계에는 자체의 표와 비밀 보관소가 필요합니다. ./console exp:upgrade --apply 가 그것들을 만듭니다. 또는:</translation>
+    </message>
+    <message>
+        <source>The existing orders are rewritten in the background (Setup &gt; Job queue).</source>
+        <translation>기존 주문은 배경에서 다시 씌여집니다 (설정 &gt; 작업 대기렬).</translation>
+    </message>
+    <message>
+        <source>The key %id is retired: it still decrypts what it encrypted, nothing new is encrypted with it.</source>
+        <translation>열쇠 %id 는 퇴역되였습니다: 자기가 암호화한것은 계속 해독하지만 새로 암호화하는것은 없습니다.</translation>
+    </message>
+    <message>
+        <source>The key %id was added.</source>
+        <translation>열쇠 %id 를 추가하였습니다.</translation>
+    </message>
+    <message>
+        <source>The key %id was made. Its secret part is in the secret store: back up the secret store key with the database.</source>
+        <translation>열쇠 %id 를 만들었습니다. 그 비밀 부분은 비밀 보관소에 있습니다: 비밀 보관소 열쇠의 여벌을 자료기지와 함께 만드십시오.</translation>
+    </message>
+    <message>
+        <source>The key %id was revoked: nothing is encrypted to it any more.</source>
+        <translation>열쇠 %id 는 해지되였습니다: 더이상 이 열쇠로 암호화하는것은 없습니다.</translation>
+    </message>
+    <message>
+        <source>The key %key was made automatically. Every encrypted value depends on the secret store key (EXP_SECRET_KEY or var/secrets/exp_secret.key): keep a copy of it with every database backup, in a safe place of its own.</source>
+        <translation>열쇠 %key 가 자동으로 만들어졌습니다. 모든 암호화된 값은 비밀 보관소 열쇠(EXP_SECRET_KEY 또는 var/secrets/exp_secret.key)에 의존합니다: 자료기지 여벌을 만들 때마다 그 사본을 별도의 안전한 곳에 보관하십시오.</translation>
+    </message>
+    <message>
+        <source>The key could not be kept.</source>
+        <translation>열쇠를 보관할수 없었습니다.</translation>
+    </message>
+    <message>
+        <source>The key could not be made: %reason</source>
+        <translation>열쇠를 만들수 없었습니다: %reason</translation>
+    </message>
+    <message>
+        <source>The key is backed up</source>
+        <translation>열쇠의 여벌이 만들어졌습니다</translation>
+    </message>
+    <message>
+        <source>The personal data of the orders of a shop siteaccess stored encrypted under its own key. Off by default; one switch per siteaccess.</source>
+        <translation>상점 싸이트접근의 주문 개인 자료를 그 자체 열쇠로 암호화하여 보관합니다. 기본적으로 꺼져있으며 싸이트접근마다 스위치 하나입니다.</translation>
+    </message>
+    <message>
+        <source>The settings could not be written: %reason</source>
+        <translation>설정을 쓸수 없었습니다: %reason</translation>
+    </message>
+    <message>
+        <source>The shop encryption of %siteaccess was saved.</source>
+        <translation>%siteaccess의 상점 암호화를 저장하였습니다.</translation>
+    </message>
+    <message>
+        <source>The siteaccess’s own key (made on first use)</source>
+        <translation>싸이트접근 자체의 열쇠 (처음 사용할 때 만들어짐)</translation>
+    </message>
+    <message>
+        <source>The table exp_encryption_audit is missing: ./console exp:upgrade --apply.</source>
+        <translation>exp_encryption_audit 표가 없습니다: ./console exp:upgrade --apply.</translation>
+    </message>
+    <message>
+        <source>The tables were created.</source>
+        <translation>표를 만들었습니다.</translation>
+    </message>
+    <message>
+        <source>Tick the box beside the key to retire it.</source>
+        <translation>퇴역시키려면 열쇠 옆의 칸을 선택하십시오.</translation>
+    </message>
+    <message>
+        <source>Time</source>
+        <translation>시간</translation>
+    </message>
+    <message>
+        <source>Turned on with the Encrypt checkbox of the class edit. ./console exp:encryption:reencrypt --class-attribute=&lt;id&gt; --apply encrypts the values stored before.</source>
+        <translation>클라스 편집의 암호화 선택칸으로 켭니다. ./console exp:encryption:reencrypt --class-attribute=&lt;id&gt; --apply 는 이전에 보관된 값을 암호화합니다.</translation>
+    </message>
+    <message>
+        <source>User</source>
+        <translation>사용자</translation>
+    </message>
+    <message>
+        <source>Uses</source>
+        <translation>사용</translation>
+    </message>
+    <message>
+        <source>Values</source>
+        <translation>값</translation>
+    </message>
+    <message>
+        <source>When</source>
+        <translation>때</translation>
+    </message>
+    <message>
+        <source>Yes, retire %id</source>
+        <translation>예, %id 퇴역</translation>
+    </message>
+    <message>
+        <source>You have no key yet.</source>
+        <translation>아직 열쇠가 없습니다.</translation>
+    </message>
+    <message>
+        <source>Your password (verify it’s you)</source>
+        <translation>암호 (본인인지 확인)</translation>
+    </message>
+    <message>
+        <source>Your public keys: mail and values for you are encrypted to them, and only you can read them with your private key.</source>
+        <translation>당신의 공개열쇠: 당신에게 보내는 우편과 값은 이 열쇠로 암호화되며 당신만이 개인열쇠로 읽을수 있습니다.</translation>
+    </message>
+    <message>
+        <source>active</source>
+        <translation>활성</translation>
+    </message>
+    <message>
+        <source>and the table exp_encryption_audit</source>
+        <translation>그리고 exp_encryption_audit 표</translation>
+    </message>
+    <message>
+        <source>as rendered</source>
+        <translation>표시되는 그대로</translation>
+    </message>
+    <message>
+        <source>available</source>
+        <translation>사용 가능</translation>
+    </message>
+    <message>
+        <source>cached like any page</source>
+        <translation>여느 페지처럼 캐쉬됨</translation>
+    </message>
+    <message>
+        <source>encrypted or notice</source>
+        <translation>암호화 또는 알림</translation>
+    </message>
+    <message>
+        <source>exact match only</source>
+        <translation>정확히 일치하는것만</translation>
+    </message>
+    <message>
+        <source>fail</source>
+        <translation>실패</translation>
+    </message>
+    <message>
+        <source>kept</source>
+        <translation>보관됨</translation>
+    </message>
+    <message>
+        <source>kept by no cache</source>
+        <translation>어떤 캐쉬에도 보관되지 않음</translation>
+    </message>
+    <message>
+        <source>kept by the browser only</source>
+        <translation>열람기에만 보관됨</translation>
+    </message>
+    <message>
+        <source>key file</source>
+        <translation>열쇠 화일</translation>
+    </message>
+    <message>
+        <source>made on the first encryption</source>
+        <translation>첫 암호화때 만들어짐</translation>
+    </message>
+    <message>
+        <source>missing</source>
+        <translation>없음</translation>
+    </message>
+    <message>
+        <source>not available</source>
+        <translation>사용 불가</translation>
+    </message>
+    <message>
+        <source>not indexed</source>
+        <translation>색인하지 않음</translation>
+    </message>
+    <message>
+        <source>off</source>
+        <translation>꺼짐</translation>
+    </message>
+    <message>
+        <source>off: nothing new is encrypted</source>
+        <translation>꺼짐: 새로 암호화하는것은 없음</translation>
+    </message>
+    <message>
+        <source>on</source>
+        <translation>켜짐</translation>
+    </message>
+    <message>
+        <source>pass</source>
+        <translation>통과</translation>
+    </message>
+    <message>
+        <source>plain text</source>
+        <translation>평문</translation>
+    </message>
+    <message>
+        <source>ready</source>
+        <translation>준비됨</translation>
+    </message>
+    <message>
+        <source>retired</source>
+        <translation>퇴역됨</translation>
+    </message>
+    <message>
+        <source>revoked</source>
+        <translation>해지됨</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/encryption</name>
+    <message>
+        <source>This value is encrypted. Sign in to read it: %url</source>
+        <translation>이 값은 암호화되여있습니다. 읽으려면 로그인하십시오: %url</translation>
+    </message>
+    <message>
+        <source>Your order %number was received. Its details are kept encrypted; read them after signing in: %url</source>
+        <translation>주문 %number 를 받았습니다. 그 세부는 암호화되여 보관됩니다. 로그인한 후에 읽으십시오: %url</translation>
     </message>
 </context>
 </TS>

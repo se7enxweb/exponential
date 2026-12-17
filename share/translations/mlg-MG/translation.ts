@@ -676,6 +676,34 @@
         <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
         <translation>Rehefa manindry Eny ianao, dia miala amin&apos;ny kilasy ireo saha ireo. Ny mpanjifan&apos;ny API votoaty sy GraphQL dia mitazona azy ireo ho saha lany daty mamaky null hatramin&apos;ny famoahana manaraka, avy eo dia tsy misy intsony izy ireo:</translation>
     </message>
+    <message>
+        <source>Encrypt</source>
+        <translation>Kripitiho</translation>
+    </message>
+    <message>
+        <source>Exact match only</source>
+        <translation>Mifanaraka tanteraka ihany</translation>
+    </message>
+    <message>
+        <source>Not indexed</source>
+        <translation>Tsy voatondro</translation>
+    </message>
+    <message>
+        <source>Plain text (the index is not encrypted)</source>
+        <translation>Lahatsoratra tsotra (tsy kripitihina ny fanondroana)</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Fikarohana</translation>
+    </message>
+    <message>
+        <source>Store the values of this attribute encrypted. Only users with the policy encryption/decrypt see them; search, sorting and object names do not use them.</source>
+        <translation>Tehirizo voakripitika ny sandan'ity toetra ity. Ireo mpampiasa manana ny politika encryption/decrypt ihany no mahita azy; tsy mampiasa azy ny fikarohana, ny fandaharana ary ny anaran'ny zavatra.</translation>
+    </message>
+    <message>
+        <source>What the search index gets of an encrypted value.</source>
+        <translation>Izay azon'ny fanondroana fikarohana avy amin'ny sanda voakripitika.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>
@@ -15536,6 +15564,14 @@ Fanamarihana: Tsy hesorina ny fametrahan'ny fonosana.</translation>
     <message>
         <source>What the installation reports to install.exponential.earth, the last report, and the switch.</source>
         <translation>Izay tatitrain'ity fametrahana ity amin'ny install.exponential.earth, ny tatitra farany ary ny bokotra fampandehanana.</translation>
+    </message>
+    <message>
+        <source>Encrypted attributes and form submissions, the keys, the drivers, the self-test and the audit.</source>
+        <translation>Toetra voakripitika sy fandefasana taratasy fenoina, ny fanalahidy, ny mpamily, ny fitsapana tena ary ny fanaraha-maso.</translation>
+    </message>
+    <message>
+        <source>Encryption</source>
+        <translation>Fanafenana</translation>
     </message>
 </context>
 <context>
@@ -87993,6 +88029,580 @@ Tsy maintsy ovainao ny kilasin'ny fihaonana amin'ny alalan'ny asa fifanakalozana
     <message>
         <source>The setting could not be written to %file.</source>
         <translation>Tsy afaka nosoratana tao amin'ny %file ny fandrindrana.</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/encryption</name>
+    <message>
+        <source>%count checks failed</source>
+        <translation>Fanamarinana %count no tsy nahomby</translation>
+    </message>
+    <message>
+        <source>%count orders wait: ./console exp:encryption:shop:reencrypt --shop=%siteaccess --apply</source>
+        <translation>Kaomandy %count no miandry: ./console exp:encryption:shop:reencrypt --shop=%siteaccess --apply</translation>
+    </message>
+    <message>
+        <source>%count orders were rewritten.</source>
+        <translation>Kaomandy %count no nosoratana indray.</translation>
+    </message>
+    <message>
+        <source>%count records</source>
+        <translation>Firaketana %count</translation>
+    </message>
+    <message>
+        <source>%days days</source>
+        <translation>%days andro</translation>
+    </message>
+    <message>
+        <source>A notice with a link</source>
+        <translation>Fampandrenesana misy rohy</translation>
+    </message>
+    <message>
+        <source>Account data: name, e-mail, addresses, phone, company, VAT id</source>
+        <translation>Angon'ny kaonty: anarana, mailaka, adiresy, finday, orinasa, laharana TVA</translation>
+    </message>
+    <message>
+        <source>Add a public key</source>
+        <translation>Ampio fanalahidy ho an'ny besinimaro</translation>
+    </message>
+    <message>
+        <source>Add the key</source>
+        <translation>Ampio ny fanalahidy</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Rehetra</translation>
+    </message>
+    <message>
+        <source>An OpenPGP public key block, an SSH public key line (ssh-ed25519 or ssh-rsa) or an X.509 certificate (PEM). Never a private key.</source>
+        <translation>Sakana fanalahidy ho an'ny besinimaro OpenPGP, andalana fanalahidy ho an'ny besinimaro SSH (ssh-ed25519 na ssh-rsa) na taratasy fanamarinana X.509 (PEM). Tsy fanalahidy manokana mihitsy.</translation>
+    </message>
+    <message>
+        <source>As rendered</source>
+        <translation>Araka ny aseho</translation>
+    </message>
+    <message>
+        <source>Attribute</source>
+        <translation>Toetra</translation>
+    </message>
+    <message>
+        <source>Audit</source>
+        <translation>Fanaraha-maso</translation>
+    </message>
+    <message>
+        <source>Back up the secret store key</source>
+        <translation>Tehirizo kopia ny fanalahidin'ny fitehirizana tsiambaratelo</translation>
+    </message>
+    <message>
+        <source>Check</source>
+        <translation>Fanamarinana</translation>
+    </message>
+    <message>
+        <source>Choose a driver and a kind of key.</source>
+        <translation>Mifidiana mpamily sy karazana fanalahidy.</translation>
+    </message>
+    <message>
+        <source>Choose the kind of key and paste its public part.</source>
+        <translation>Fidio ny karazana fanalahidy ary apetaho ny ampahany ho an'ny besinimaro.</translation>
+    </message>
+    <message>
+        <source>Class</source>
+        <translation>Kilasy</translation>
+    </message>
+    <message>
+        <source>Class attributes, form submissions and values of extensions stored encrypted, readable only with the policy encryption/decrypt. The keys live in the secret store.</source>
+        <translation>Toetran'ny kilasy, fandefasana taratasy fenoina ary sandan'ny fanitarana voatahiry voakripitika, azo vakiana amin'ny politika encryption/decrypt ihany. Ao amin'ny fitehirizana tsiambaratelo ny fanalahidy.</translation>
+    </message>
+    <message>
+        <source>Context</source>
+        <translation>Toe-javatra</translation>
+    </message>
+    <message>
+        <source>Create the tables</source>
+        <translation>Foroninao ny tabilao</translation>
+    </message>
+    <message>
+        <source>Default driver</source>
+        <translation>Mpamily mahazatra</translation>
+    </message>
+    <message>
+        <source>Detail</source>
+        <translation>Antsipiriany</translation>
+    </message>
+    <message>
+        <source>Does</source>
+        <translation>Mahavita</translation>
+    </message>
+    <message>
+        <source>Driver</source>
+        <translation>Mpamily</translation>
+    </message>
+    <message>
+        <source>Drivers</source>
+        <translation>Mpamily</translation>
+    </message>
+    <message>
+        <source>E-mail search</source>
+        <translation>Fikarohana amin'ny mailaka</translation>
+    </message>
+    <message>
+        <source>Encrypt the orders of this siteaccess</source>
+        <translation>Kripitiho ny kaomandin'ity fidirana amin'ny tranonkala ity</translation>
+    </message>
+    <message>
+        <source>Encrypted class attributes</source>
+        <translation>Toetran'ny kilasy voakripitika</translation>
+    </message>
+    <message>
+        <source>Encryption</source>
+        <translation>Fanafenana</translation>
+    </message>
+    <message>
+        <source>Encryption audit</source>
+        <translation>Fanaraha-maso ny fanafenana</translation>
+    </message>
+    <message>
+        <source>Enter your password to change the shop encryption.</source>
+        <translation>Ampidiro ny teny miafinao mba hanovana ny fanafenana ny fivarotana.</translation>
+    </message>
+    <message>
+        <source>Every check passed</source>
+        <translation>Nahomby ny fanamarinana rehetra</translation>
+    </message>
+    <message>
+        <source>Exact match only (customer list and lookups keep working)</source>
+        <translation>Mifanaraka tanteraka ihany (mbola miasa ny lisitry ny mpanjifa sy ny fikarohana)</translation>
+    </message>
+    <message>
+        <source>Extra data of the account handler</source>
+        <translation>Angona fanampiny avy amin'ny mpikirakira kaonty</translation>
+    </message>
+    <message>
+        <source>Fields</source>
+        <translation>Saha</translation>
+    </message>
+    <message>
+        <source>Fingerprint</source>
+        <translation>Dian-tanana</translation>
+    </message>
+    <message>
+        <source>Id</source>
+        <translation>Famantarana</translation>
+    </message>
+    <message>
+        <source>If I switch it off: yes, decrypt the stored orders of this siteaccess</source>
+        <translation>Raha vonoiko: eny, vahao ny kaomandy voatahirin'ity fidirana amin'ny tranonkala ity</translation>
+    </message>
+    <message>
+        <source>Key</source>
+        <translation>Fanalahidy</translation>
+    </message>
+    <message>
+        <source>Key pair</source>
+        <translation>Fanalahidy roa mpiara-miasa</translation>
+    </message>
+    <message>
+        <source>Keys</source>
+        <translation>Fanalahidy</translation>
+    </message>
+    <message>
+        <source>Keys made, settings changed, values re-encrypted, and a summary of the decryptions of each request. Never a value, a key or an envelope. The same lines are in %file.</source>
+        <translation>Fanalahidy noforonina, fikirana novaina, sanda nokripitihina indray, ary famintinana ny famahana isaky ny fangatahana. Tsy sanda, fanalahidy na valopy mihitsy. Ao amin'ny %file koa ireo andalana ireo.</translation>
+    </message>
+    <message>
+        <source>Kind</source>
+        <translation>Karazana</translation>
+    </message>
+    <message>
+        <source>Label</source>
+        <translation>Marika</translation>
+    </message>
+    <message>
+        <source>Made</source>
+        <translation>Noforonina</translation>
+    </message>
+    <message>
+        <source>Make a key</source>
+        <translation>Mamorona fanalahidy</translation>
+    </message>
+    <message>
+        <source>Make the key</source>
+        <translation>Foroninao ny fanalahidy</translation>
+    </message>
+    <message>
+        <source>My encryption keys</source>
+        <translation>Ny fanalahidy fanafenako</translation>
+    </message>
+    <message>
+        <source>No class attribute is encrypted yet.</source>
+        <translation>Mbola tsy misy toetran'ny kilasy voakripitika.</translation>
+    </message>
+    <message>
+        <source>No key yet. The site key is made on the first encryption.</source>
+        <translation>Mbola tsy misy fanalahidy. Foronina amin'ny fanafenana voalohany ny fanalahidin'ny tranonkala.</translation>
+    </message>
+    <message>
+        <source>No record yet.</source>
+        <translation>Mbola tsy misy firaketana.</translation>
+    </message>
+    <message>
+        <source>Not a public key of that kind.</source>
+        <translation>Tsy fanalahidy ho an'ny besinimaro amin'izany karazany izany.</translation>
+    </message>
+    <message>
+        <source>Not kept</source>
+        <translation>Tsy tazonina</translation>
+    </message>
+    <message>
+        <source>Noted: the secret store key is backed up.</source>
+        <translation>Voamarika: voatahiry kopia ny fanalahidin'ny fitehirizana tsiambaratelo.</translation>
+    </message>
+    <message>
+        <source>Operation</source>
+        <translation>Asa</translation>
+    </message>
+    <message>
+        <source>Option texts of basket and order items (e.g. an engraving)</source>
+        <translation>Lahatsoratra safidin'ny entana ao anaty harona sy kaomandy (oh. sokitra)</translation>
+    </message>
+    <message>
+        <source>Order mails</source>
+        <translation>Mailaky ny kaomandy</translation>
+    </message>
+    <message>
+        <source>Order mails to receivers without a key</source>
+        <translation>Mailaky ny kaomandy ho an'ny mpandray tsy manana fanalahidy</translation>
+    </message>
+    <message>
+        <source>Owner</source>
+        <translation>Tompony</translation>
+    </message>
+    <message>
+        <source>PHP</source>
+        <translation>PHP</translation>
+    </message>
+    <message>
+        <source>Pages with decrypted values</source>
+        <translation>Pejy misy sanda voavaha</translation>
+    </message>
+    <message>
+        <source>Public key</source>
+        <translation>Fanalahidy ho an'ny besinimaro</translation>
+    </message>
+    <message>
+        <source>Remove personal data after (days, 0: keep)</source>
+        <translation>Fafao ny angona manokana aorian'ny (andro, 0: tazomy)</translation>
+    </message>
+    <message>
+        <source>Result</source>
+        <translation>Vokatra</translation>
+    </message>
+    <message>
+        <source>Retention</source>
+        <translation>Fitazonana</translation>
+    </message>
+    <message>
+        <source>Retire</source>
+        <translation>Ajanony ny fampiasana</translation>
+    </message>
+    <message>
+        <source>Revoke</source>
+        <translation>Foano</translation>
+    </message>
+    <message>
+        <source>Run the self-test</source>
+        <translation>Alefaso ny fitsapana tena</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Tehirizo</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Fikarohana</translation>
+    </message>
+    <message>
+        <source>Secret</source>
+        <translation>Tsiambaratelo</translation>
+    </message>
+    <message>
+        <source>Secret parts are in the secret store and never shown. A retired key still decrypts what it encrypted.</source>
+        <translation>Ao amin'ny fitehirizana tsiambaratelo ny ampahany miafina ary tsy aseho mihitsy. Mbola mamaha izay nokripitihiny ny fanalahidy najanona.</translation>
+    </message>
+    <message>
+        <source>Secret store</source>
+        <translation>Fitehirizana tsiambaratelo</translation>
+    </message>
+    <message>
+        <source>Secret: encrypts and decrypts (the site key). Key pair: anyone with the public part encrypts, only this site decrypts. Signing: signatures.</source>
+        <translation>Tsiambaratelo: mikripitika sy mamaha (ny fanalahidin'ny tranonkala). Fanalahidy roa mpiara-miasa: izay manana ny ampahany ho an'ny besinimaro dia mikripitika, ity tranonkala ity ihany no mamaha. Sonia: sonia.</translation>
+    </message>
+    <message>
+        <source>Self-test</source>
+        <translation>Fitsapana tena</translation>
+    </message>
+    <message>
+        <source>Setup</source>
+        <translation>Fametrahana</translation>
+    </message>
+    <message>
+        <source>Shop encryption</source>
+        <translation>Fanafenana ny fivarotana</translation>
+    </message>
+    <message>
+        <source>Shop encryption of %siteaccess</source>
+        <translation>Fanafenana ny fivarotana %siteaccess</translation>
+    </message>
+    <message>
+        <source>Signing</source>
+        <translation>Sonia</translation>
+    </message>
+    <message>
+        <source>Site key</source>
+        <translation>Fanalahidin'ny tranonkala</translation>
+    </message>
+    <message>
+        <source>Siteaccess</source>
+        <translation>Fidirana amin'ny tranonkala</translation>
+    </message>
+    <message>
+        <source>Siteaccesses</source>
+        <translation>Fidirana amin'ny tranonkala maromaro</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Toe-piainana</translation>
+    </message>
+    <message>
+        <source>Switching off decrypts the stored orders of %siteaccess. Tick the confirmation to do it.</source>
+        <translation>Ny famonoana dia mamaha ny kaomandy voatahirin'ny %siteaccess. Marihó ny fanamafisana mba hanaovana izany.</translation>
+    </message>
+    <message>
+        <source>Switching on encrypts the existing orders too, in the background when the job queue runs. Payment gateways and order mails get the order before it is stored.</source>
+        <translation>Ny fandrehitra dia mikripitika koa ny kaomandy efa misy, any ambadika, rehefa mandeha ny filaharan'asa. Mahazo ny kaomandy alohan'ny hitehirizana azy ny vavahadin'ny fandoavam-bola sy ny mailaky ny kaomandy.</translation>
+    </message>
+    <message>
+        <source>Tables are missing</source>
+        <translation>Tsy hita ny tabilao</translation>
+    </message>
+    <message>
+        <source>That is a private key. Paste only the public key; keep the private key to yourself.</source>
+        <translation>Fanalahidy manokana io. Apetaho ny fanalahidy ho an'ny besinimaro ihany; tazomy ho anao ny fanalahidy manokana.</translation>
+    </message>
+    <message>
+        <source>The encryption system needs its tables and the secret store. ./console exp:upgrade --apply creates them, or:</source>
+        <translation>Mila ny tabilaony sy ny fitehirizana tsiambaratelo ny rafitra fanafenana. ./console exp:upgrade --apply no mamorona azy, na:</translation>
+    </message>
+    <message>
+        <source>The existing orders are rewritten in the background (Setup &gt; Job queue).</source>
+        <translation>Soratana indray any ambadika ny kaomandy efa misy (Fametrahana &gt; Filaharan'asa).</translation>
+    </message>
+    <message>
+        <source>The key %id is retired: it still decrypts what it encrypted, nothing new is encrypted with it.</source>
+        <translation>Najanona ny fanalahidy %id: mbola mamaha izay nokripitihiny izy, fa tsy misy zavatra vaovao kripitihina aminy.</translation>
+    </message>
+    <message>
+        <source>The key %id was added.</source>
+        <translation>Nampiana ny fanalahidy %id.</translation>
+    </message>
+    <message>
+        <source>The key %id was made. Its secret part is in the secret store: back up the secret store key with the database.</source>
+        <translation>Noforonina ny fanalahidy %id. Ao amin'ny fitehirizana tsiambaratelo ny ampahany miafina: tehirizo kopia miaraka amin'ny tahiry angona ny fanalahidin'ny fitehirizana tsiambaratelo.</translation>
+    </message>
+    <message>
+        <source>The key %id was revoked: nothing is encrypted to it any more.</source>
+        <translation>Nofoanana ny fanalahidy %id: tsy misy kripitihina ho azy intsony.</translation>
+    </message>
+    <message>
+        <source>The key %key was made automatically. Every encrypted value depends on the secret store key (EXP_SECRET_KEY or var/secrets/exp_secret.key): keep a copy of it with every database backup, in a safe place of its own.</source>
+        <translation>Noforonina ho azy ny fanalahidy %key. Miankina amin'ny fanalahidin'ny fitehirizana tsiambaratelo (EXP_SECRET_KEY na var/secrets/exp_secret.key) ny sanda voakripitika rehetra: tazomy ny kopiany miaraka amin'ny kopia tahiry angona tsirairay, amin'ny toerana azo antoka manokana.</translation>
+    </message>
+    <message>
+        <source>The key could not be kept.</source>
+        <translation>Tsy voatahiry ny fanalahidy.</translation>
+    </message>
+    <message>
+        <source>The key could not be made: %reason</source>
+        <translation>Tsy voaforona ny fanalahidy: %reason</translation>
+    </message>
+    <message>
+        <source>The key is backed up</source>
+        <translation>Voatahiry kopia ny fanalahidy</translation>
+    </message>
+    <message>
+        <source>The personal data of the orders of a shop siteaccess stored encrypted under its own key. Off by default; one switch per siteaccess.</source>
+        <translation>Ny angona manokan'ny kaomandin'ny fidirana amin'ny fivarotana dia voatahiry voakripitika amin'ny fanalahidiny manokana. Maty raha tsy ovaina; jiro iray isaky ny fidirana amin'ny tranonkala.</translation>
+    </message>
+    <message>
+        <source>The settings could not be written: %reason</source>
+        <translation>Tsy voasoratra ny fikirana: %reason</translation>
+    </message>
+    <message>
+        <source>The shop encryption of %siteaccess was saved.</source>
+        <translation>Voatahiry ny fanafenana ny fivarotana %siteaccess.</translation>
+    </message>
+    <message>
+        <source>The siteaccess’s own key (made on first use)</source>
+        <translation>Ny fanalahidin'ny fidirana amin'ny tranonkala manokana (foronina amin'ny fampiasana voalohany)</translation>
+    </message>
+    <message>
+        <source>The table exp_encryption_audit is missing: ./console exp:upgrade --apply.</source>
+        <translation>Tsy hita ny tabilao exp_encryption_audit: ./console exp:upgrade --apply.</translation>
+    </message>
+    <message>
+        <source>The tables were created.</source>
+        <translation>Noforonina ny tabilao.</translation>
+    </message>
+    <message>
+        <source>Tick the box beside the key to retire it.</source>
+        <translation>Marihó ny boaty eo akaikin'ny fanalahidy mba hampiatoana azy.</translation>
+    </message>
+    <message>
+        <source>Time</source>
+        <translation>Fotoana</translation>
+    </message>
+    <message>
+        <source>Turned on with the Encrypt checkbox of the class edit. ./console exp:encryption:reencrypt --class-attribute=&lt;id&gt; --apply encrypts the values stored before.</source>
+        <translation>Alefa amin'ny boaty Kripitiho ao amin'ny fanovana kilasy. ./console exp:encryption:reencrypt --class-attribute=&lt;id&gt; --apply no mikripitika ny sanda voatahiry teo aloha.</translation>
+    </message>
+    <message>
+        <source>User</source>
+        <translation>Mpampiasa</translation>
+    </message>
+    <message>
+        <source>Uses</source>
+        <translation>Mampiasa</translation>
+    </message>
+    <message>
+        <source>Values</source>
+        <translation>Sanda</translation>
+    </message>
+    <message>
+        <source>When</source>
+        <translation>Rahoviana</translation>
+    </message>
+    <message>
+        <source>Yes, retire %id</source>
+        <translation>Eny, ajanony ny %id</translation>
+    </message>
+    <message>
+        <source>You have no key yet.</source>
+        <translation>Mbola tsy manana fanalahidy ianao.</translation>
+    </message>
+    <message>
+        <source>Your password (verify it’s you)</source>
+        <translation>Ny teny miafinao (hamarino fa ianao io)</translation>
+    </message>
+    <message>
+        <source>Your public keys: mail and values for you are encrypted to them, and only you can read them with your private key.</source>
+        <translation>Ny fanalahidinao ho an'ny besinimaro: kripitihina ho azy ireo ny mailaka sy sanda ho anao, ary ianao ihany no mahavaky azy amin'ny fanalahidinao manokana.</translation>
+    </message>
+    <message>
+        <source>active</source>
+        <translation>mavitrika</translation>
+    </message>
+    <message>
+        <source>and the table exp_encryption_audit</source>
+        <translation>sy ny tabilao exp_encryption_audit</translation>
+    </message>
+    <message>
+        <source>as rendered</source>
+        <translation>araka ny aseho</translation>
+    </message>
+    <message>
+        <source>available</source>
+        <translation>misy</translation>
+    </message>
+    <message>
+        <source>cached like any page</source>
+        <translation>voatahiry anaty cache toy ny pejy rehetra</translation>
+    </message>
+    <message>
+        <source>encrypted or notice</source>
+        <translation>voakripitika na fampandrenesana</translation>
+    </message>
+    <message>
+        <source>exact match only</source>
+        <translation>mifanaraka tanteraka ihany</translation>
+    </message>
+    <message>
+        <source>fail</source>
+        <translation>tsy nahomby</translation>
+    </message>
+    <message>
+        <source>kept</source>
+        <translation>tazonina</translation>
+    </message>
+    <message>
+        <source>kept by no cache</source>
+        <translation>tsy tazonin'ny cache rehetra</translation>
+    </message>
+    <message>
+        <source>kept by the browser only</source>
+        <translation>ny mpitety tranonkala ihany no mitazona</translation>
+    </message>
+    <message>
+        <source>key file</source>
+        <translation>rakitra fanalahidy</translation>
+    </message>
+    <message>
+        <source>made on the first encryption</source>
+        <translation>foronina amin'ny fanafenana voalohany</translation>
+    </message>
+    <message>
+        <source>missing</source>
+        <translation>tsy hita</translation>
+    </message>
+    <message>
+        <source>not available</source>
+        <translation>tsy misy</translation>
+    </message>
+    <message>
+        <source>not indexed</source>
+        <translation>tsy voatondro</translation>
+    </message>
+    <message>
+        <source>off</source>
+        <translation>maty</translation>
+    </message>
+    <message>
+        <source>off: nothing new is encrypted</source>
+        <translation>maty: tsy misy zavatra vaovao kripitihina</translation>
+    </message>
+    <message>
+        <source>on</source>
+        <translation>mandeha</translation>
+    </message>
+    <message>
+        <source>pass</source>
+        <translation>nahomby</translation>
+    </message>
+    <message>
+        <source>plain text</source>
+        <translation>lahatsoratra tsotra</translation>
+    </message>
+    <message>
+        <source>ready</source>
+        <translation>vonona</translation>
+    </message>
+    <message>
+        <source>retired</source>
+        <translation>najanona</translation>
+    </message>
+    <message>
+        <source>revoked</source>
+        <translation>nofoanana</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/encryption</name>
+    <message>
+        <source>This value is encrypted. Sign in to read it: %url</source>
+        <translation>Voakripitika ity sanda ity. Midira mba hamaky azy: %url</translation>
+    </message>
+    <message>
+        <source>Your order %number was received. Its details are kept encrypted; read them after signing in: %url</source>
+        <translation>Voaray ny kaomandinao %number. Voatahiry voakripitika ny antsipiriany; vakio rehefa tafiditra ianao: %url</translation>
     </message>
 </context>
 </TS>

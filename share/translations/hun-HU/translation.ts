@@ -674,6 +674,34 @@
         <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
         <translation>Az OK megnyomásakor ezek a mezők kikerülnek az osztályból. A tartalom-API és a GraphQL kliensei elavult mezőkként megtartják őket, amelyek a következő kiadásig null értéket adnak, utána eltűnnek:</translation>
     </message>
+    <message>
+        <source>Encrypt</source>
+        <translation>Titkosítás</translation>
+    </message>
+    <message>
+        <source>Exact match only</source>
+        <translation>Csak pontos egyezés</translation>
+    </message>
+    <message>
+        <source>Not indexed</source>
+        <translation>Nincs indexelve</translation>
+    </message>
+    <message>
+        <source>Plain text (the index is not encrypted)</source>
+        <translation>Egyszerű szöveg (az index nincs titkosítva)</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Keresés</translation>
+    </message>
+    <message>
+        <source>Store the values of this attribute encrypted. Only users with the policy encryption/decrypt see them; search, sorting and object names do not use them.</source>
+        <translation>Az attribútum értékeinek titkosított tárolása. Csak az encryption/decrypt házirenddel rendelkező felhasználók látják őket; a keresés, a rendezés és az objektumnevek nem használják őket.</translation>
+    </message>
+    <message>
+        <source>What the search index gets of an encrypted value.</source>
+        <translation>Mit kap a keresési index egy titkosított értékből.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>
@@ -15475,6 +15503,14 @@ Megjegyzés: a csomagok telepítése nem lesz visszavonva.</translation>
     <message>
         <source>What the installation reports to install.exponential.earth, the last report, and the switch.</source>
         <translation>Amit a telepítés jelent az install.exponential.earth felé, az utolsó jelentés és a kapcsoló.</translation>
+    </message>
+    <message>
+        <source>Encrypted attributes and form submissions, the keys, the drivers, the self-test and the audit.</source>
+        <translation>Titkosított attribútumok és űrlapbeküldések, a kulcsok, az illesztőprogramok, az önteszt és az auditnapló.</translation>
+    </message>
+    <message>
+        <source>Encryption</source>
+        <translation>Titkosítás</translation>
     </message>
 </context>
 <context>
@@ -88023,6 +88059,580 @@ A csomópont osztályát a csere funkcióval kell módosítania.</translation>
     <message>
         <source>The setting could not be written to %file.</source>
         <translation>A beállítást nem sikerült a(z) %file fájlba írni.</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/encryption</name>
+    <message>
+        <source>%count checks failed</source>
+        <translation>%count ellenőrzés sikertelen</translation>
+    </message>
+    <message>
+        <source>%count orders wait: ./console exp:encryption:shop:reencrypt --shop=%siteaccess --apply</source>
+        <translation>%count rendelés vár: ./console exp:encryption:shop:reencrypt --shop=%siteaccess --apply</translation>
+    </message>
+    <message>
+        <source>%count orders were rewritten.</source>
+        <translation>%count rendelés újraírva.</translation>
+    </message>
+    <message>
+        <source>%count records</source>
+        <translation>%count bejegyzés</translation>
+    </message>
+    <message>
+        <source>%days days</source>
+        <translation>%days nap</translation>
+    </message>
+    <message>
+        <source>A notice with a link</source>
+        <translation>Értesítés hivatkozással</translation>
+    </message>
+    <message>
+        <source>Account data: name, e-mail, addresses, phone, company, VAT id</source>
+        <translation>Fiókadatok: név, e-mail, címek, telefon, cég, adószám</translation>
+    </message>
+    <message>
+        <source>Add a public key</source>
+        <translation>Nyilvános kulcs hozzáadása</translation>
+    </message>
+    <message>
+        <source>Add the key</source>
+        <translation>A kulcs hozzáadása</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Összes</translation>
+    </message>
+    <message>
+        <source>An OpenPGP public key block, an SSH public key line (ssh-ed25519 or ssh-rsa) or an X.509 certificate (PEM). Never a private key.</source>
+        <translation>OpenPGP nyilvánoskulcs-blokk, SSH nyilvános kulcs sora (ssh-ed25519 vagy ssh-rsa) vagy X.509-tanúsítvány (PEM). Soha ne privát kulcs.</translation>
+    </message>
+    <message>
+        <source>As rendered</source>
+        <translation>Megjelenítve</translation>
+    </message>
+    <message>
+        <source>Attribute</source>
+        <translation>Attribútum</translation>
+    </message>
+    <message>
+        <source>Audit</source>
+        <translation>Auditnapló</translation>
+    </message>
+    <message>
+        <source>Back up the secret store key</source>
+        <translation>A titoktár kulcsának mentése</translation>
+    </message>
+    <message>
+        <source>Check</source>
+        <translation>Ellenőrzés</translation>
+    </message>
+    <message>
+        <source>Choose a driver and a kind of key.</source>
+        <translation>Válasszon illesztőprogramot és kulcstípust.</translation>
+    </message>
+    <message>
+        <source>Choose the kind of key and paste its public part.</source>
+        <translation>Válassza ki a kulcs típusát, és illessze be a nyilvános részét.</translation>
+    </message>
+    <message>
+        <source>Class</source>
+        <translation>Osztály</translation>
+    </message>
+    <message>
+        <source>Class attributes, form submissions and values of extensions stored encrypted, readable only with the policy encryption/decrypt. The keys live in the secret store.</source>
+        <translation>Titkosítva tárolt osztályattribútumok, űrlapbeküldések és bővítményértékek, amelyek csak az encryption/decrypt házirenddel olvashatók. A kulcsok a titoktárban vannak.</translation>
+    </message>
+    <message>
+        <source>Context</source>
+        <translation>Környezet</translation>
+    </message>
+    <message>
+        <source>Create the tables</source>
+        <translation>A táblák létrehozása</translation>
+    </message>
+    <message>
+        <source>Default driver</source>
+        <translation>Alapértelmezett illesztőprogram</translation>
+    </message>
+    <message>
+        <source>Detail</source>
+        <translation>Részletek</translation>
+    </message>
+    <message>
+        <source>Does</source>
+        <translation>Képesség</translation>
+    </message>
+    <message>
+        <source>Driver</source>
+        <translation>Illesztőprogram</translation>
+    </message>
+    <message>
+        <source>Drivers</source>
+        <translation>Illesztőprogramok</translation>
+    </message>
+    <message>
+        <source>E-mail search</source>
+        <translation>E-mail-keresés</translation>
+    </message>
+    <message>
+        <source>Encrypt the orders of this siteaccess</source>
+        <translation>A webhely-hozzáférés rendeléseinek titkosítása</translation>
+    </message>
+    <message>
+        <source>Encrypted class attributes</source>
+        <translation>Titkosított osztályattribútumok</translation>
+    </message>
+    <message>
+        <source>Encryption</source>
+        <translation>Titkosítás</translation>
+    </message>
+    <message>
+        <source>Encryption audit</source>
+        <translation>Titkosítási auditnapló</translation>
+    </message>
+    <message>
+        <source>Enter your password to change the shop encryption.</source>
+        <translation>Adja meg jelszavát a bolt titkosításának módosításához.</translation>
+    </message>
+    <message>
+        <source>Every check passed</source>
+        <translation>Minden ellenőrzés sikeres</translation>
+    </message>
+    <message>
+        <source>Exact match only (customer list and lookups keep working)</source>
+        <translation>Csak pontos egyezés (az ügyféllista és a keresések továbbra is működnek)</translation>
+    </message>
+    <message>
+        <source>Extra data of the account handler</source>
+        <translation>A fiókkezelő további adatai</translation>
+    </message>
+    <message>
+        <source>Fields</source>
+        <translation>Mezők</translation>
+    </message>
+    <message>
+        <source>Fingerprint</source>
+        <translation>Ujjlenyomat</translation>
+    </message>
+    <message>
+        <source>Id</source>
+        <translation>Azonosító</translation>
+    </message>
+    <message>
+        <source>If I switch it off: yes, decrypt the stored orders of this siteaccess</source>
+        <translation>Ha kikapcsolom: igen, a webhely-hozzáférés tárolt rendeléseinek visszafejtése</translation>
+    </message>
+    <message>
+        <source>Key</source>
+        <translation>Kulcs</translation>
+    </message>
+    <message>
+        <source>Key pair</source>
+        <translation>Kulcspár</translation>
+    </message>
+    <message>
+        <source>Keys</source>
+        <translation>Kulcsok</translation>
+    </message>
+    <message>
+        <source>Keys made, settings changed, values re-encrypted, and a summary of the decryptions of each request. Never a value, a key or an envelope. The same lines are in %file.</source>
+        <translation>Létrehozott kulcsok, módosított beállítások, újratitkosított értékek és minden kérés visszafejtéseinek összegzése. Soha nem érték, kulcs vagy boríték. Ugyanezek a sorok megtalálhatók itt: %file.</translation>
+    </message>
+    <message>
+        <source>Kind</source>
+        <translation>Típus</translation>
+    </message>
+    <message>
+        <source>Label</source>
+        <translation>Címke</translation>
+    </message>
+    <message>
+        <source>Made</source>
+        <translation>Létrehozva</translation>
+    </message>
+    <message>
+        <source>Make a key</source>
+        <translation>Kulcs létrehozása</translation>
+    </message>
+    <message>
+        <source>Make the key</source>
+        <translation>A kulcs létrehozása</translation>
+    </message>
+    <message>
+        <source>My encryption keys</source>
+        <translation>Saját titkosítási kulcsaim</translation>
+    </message>
+    <message>
+        <source>No class attribute is encrypted yet.</source>
+        <translation>Még nincs titkosított osztályattribútum.</translation>
+    </message>
+    <message>
+        <source>No key yet. The site key is made on the first encryption.</source>
+        <translation>Még nincs kulcs. A webhelykulcs az első titkosításkor jön létre.</translation>
+    </message>
+    <message>
+        <source>No record yet.</source>
+        <translation>Még nincs bejegyzés.</translation>
+    </message>
+    <message>
+        <source>Not a public key of that kind.</source>
+        <translation>Nem ilyen típusú nyilvános kulcs.</translation>
+    </message>
+    <message>
+        <source>Not kept</source>
+        <translation>Nincs megőrizve</translation>
+    </message>
+    <message>
+        <source>Noted: the secret store key is backed up.</source>
+        <translation>Feljegyezve: a titoktár kulcsa mentve van.</translation>
+    </message>
+    <message>
+        <source>Operation</source>
+        <translation>Művelet</translation>
+    </message>
+    <message>
+        <source>Option texts of basket and order items (e.g. an engraving)</source>
+        <translation>Kosár- és rendelési tételek opciószövegei (pl. gravírozás)</translation>
+    </message>
+    <message>
+        <source>Order mails</source>
+        <translation>Rendelési levelek</translation>
+    </message>
+    <message>
+        <source>Order mails to receivers without a key</source>
+        <translation>Rendelési levelek kulcs nélküli címzetteknek</translation>
+    </message>
+    <message>
+        <source>Owner</source>
+        <translation>Tulajdonos</translation>
+    </message>
+    <message>
+        <source>PHP</source>
+        <translation>PHP</translation>
+    </message>
+    <message>
+        <source>Pages with decrypted values</source>
+        <translation>Visszafejtett értékeket tartalmazó oldalak</translation>
+    </message>
+    <message>
+        <source>Public key</source>
+        <translation>Nyilvános kulcs</translation>
+    </message>
+    <message>
+        <source>Remove personal data after (days, 0: keep)</source>
+        <translation>Személyes adatok törlése ennyi idő után (nap, 0: megőrzés)</translation>
+    </message>
+    <message>
+        <source>Result</source>
+        <translation>Eredmény</translation>
+    </message>
+    <message>
+        <source>Retention</source>
+        <translation>Megőrzés</translation>
+    </message>
+    <message>
+        <source>Retire</source>
+        <translation>Kivonás</translation>
+    </message>
+    <message>
+        <source>Revoke</source>
+        <translation>Visszavonás</translation>
+    </message>
+    <message>
+        <source>Run the self-test</source>
+        <translation>Az önteszt futtatása</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Mentés</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Keresés</translation>
+    </message>
+    <message>
+        <source>Secret</source>
+        <translation>Titkos</translation>
+    </message>
+    <message>
+        <source>Secret parts are in the secret store and never shown. A retired key still decrypts what it encrypted.</source>
+        <translation>A titkos részek a titoktárban vannak, és soha nem jelennek meg. A kivont kulcs továbbra is visszafejti, amit titkosított.</translation>
+    </message>
+    <message>
+        <source>Secret store</source>
+        <translation>Titoktár</translation>
+    </message>
+    <message>
+        <source>Secret: encrypts and decrypts (the site key). Key pair: anyone with the public part encrypts, only this site decrypts. Signing: signatures.</source>
+        <translation>Titkos: titkosít és visszafejt (a webhelykulcs). Kulcspár: bárki titkosíthat a nyilvános résszel, csak ez a webhely fejti vissza. Aláírás: aláírások.</translation>
+    </message>
+    <message>
+        <source>Self-test</source>
+        <translation>Önteszt</translation>
+    </message>
+    <message>
+        <source>Setup</source>
+        <translation>Rendszer</translation>
+    </message>
+    <message>
+        <source>Shop encryption</source>
+        <translation>Bolttitkosítás</translation>
+    </message>
+    <message>
+        <source>Shop encryption of %siteaccess</source>
+        <translation>%siteaccess bolttitkosítása</translation>
+    </message>
+    <message>
+        <source>Signing</source>
+        <translation>Aláírás</translation>
+    </message>
+    <message>
+        <source>Site key</source>
+        <translation>Webhelykulcs</translation>
+    </message>
+    <message>
+        <source>Siteaccess</source>
+        <translation>Webhely-hozzáférés</translation>
+    </message>
+    <message>
+        <source>Siteaccesses</source>
+        <translation>Webhely-hozzáférések</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Állapot</translation>
+    </message>
+    <message>
+        <source>Switching off decrypts the stored orders of %siteaccess. Tick the confirmation to do it.</source>
+        <translation>A kikapcsolás visszafejti %siteaccess tárolt rendeléseit. Jelölje be a megerősítést a végrehajtáshoz.</translation>
+    </message>
+    <message>
+        <source>Switching on encrypts the existing orders too, in the background when the job queue runs. Payment gateways and order mails get the order before it is stored.</source>
+        <translation>A bekapcsolás a meglévő rendeléseket is titkosítja, a háttérben, amikor a feladatsor fut. A fizetési átjárók és a rendelési levelek a tárolás előtt kapják meg a rendelést.</translation>
+    </message>
+    <message>
+        <source>Tables are missing</source>
+        <translation>Hiányzó táblák</translation>
+    </message>
+    <message>
+        <source>That is a private key. Paste only the public key; keep the private key to yourself.</source>
+        <translation>Ez egy privát kulcs. Csak a nyilvános kulcsot illessze be; a privát kulcsot tartsa meg magának.</translation>
+    </message>
+    <message>
+        <source>The encryption system needs its tables and the secret store. ./console exp:upgrade --apply creates them, or:</source>
+        <translation>A titkosítási rendszernek szüksége van a tábláira és a titoktárra. A ./console exp:upgrade --apply létrehozza őket, vagy:</translation>
+    </message>
+    <message>
+        <source>The existing orders are rewritten in the background (Setup &gt; Job queue).</source>
+        <translation>A meglévő rendelések újraírása a háttérben történik (Rendszer &gt; Feladatsor).</translation>
+    </message>
+    <message>
+        <source>The key %id is retired: it still decrypts what it encrypted, nothing new is encrypted with it.</source>
+        <translation>A(z) %id kulcs kivonva: továbbra is visszafejti, amit titkosított, de semmi újat nem titkosít vele a rendszer.</translation>
+    </message>
+    <message>
+        <source>The key %id was added.</source>
+        <translation>A(z) %id kulcs hozzáadva.</translation>
+    </message>
+    <message>
+        <source>The key %id was made. Its secret part is in the secret store: back up the secret store key with the database.</source>
+        <translation>A(z) %id kulcs létrehozva. Titkos része a titoktárban van: mentse a titoktár kulcsát az adatbázissal együtt.</translation>
+    </message>
+    <message>
+        <source>The key %id was revoked: nothing is encrypted to it any more.</source>
+        <translation>A(z) %id kulcs visszavonva: többé semmit nem titkosít a rendszer számára.</translation>
+    </message>
+    <message>
+        <source>The key %key was made automatically. Every encrypted value depends on the secret store key (EXP_SECRET_KEY or var/secrets/exp_secret.key): keep a copy of it with every database backup, in a safe place of its own.</source>
+        <translation>A(z) %key kulcs automatikusan létrejött. Minden titkosított érték a titoktár kulcsától függ (EXP_SECRET_KEY vagy var/secrets/exp_secret.key): tartson róla másolatot minden adatbázismentéssel, egy külön biztonságos helyen.</translation>
+    </message>
+    <message>
+        <source>The key could not be kept.</source>
+        <translation>A kulcsot nem sikerült megőrizni.</translation>
+    </message>
+    <message>
+        <source>The key could not be made: %reason</source>
+        <translation>A kulcsot nem sikerült létrehozni: %reason</translation>
+    </message>
+    <message>
+        <source>The key is backed up</source>
+        <translation>A kulcs mentve van</translation>
+    </message>
+    <message>
+        <source>The personal data of the orders of a shop siteaccess stored encrypted under its own key. Off by default; one switch per siteaccess.</source>
+        <translation>Egy bolt webhely-hozzáférés rendeléseinek személyes adatai titkosítva, saját kulccsal tárolva. Alapértelmezés szerint ki van kapcsolva; webhely-hozzáférésenként egy kapcsoló.</translation>
+    </message>
+    <message>
+        <source>The settings could not be written: %reason</source>
+        <translation>A beállításokat nem sikerült írni: %reason</translation>
+    </message>
+    <message>
+        <source>The shop encryption of %siteaccess was saved.</source>
+        <translation>%siteaccess bolttitkosítása mentve.</translation>
+    </message>
+    <message>
+        <source>The siteaccess’s own key (made on first use)</source>
+        <translation>A webhely-hozzáférés saját kulcsa (első használatkor jön létre)</translation>
+    </message>
+    <message>
+        <source>The table exp_encryption_audit is missing: ./console exp:upgrade --apply.</source>
+        <translation>Hiányzik az exp_encryption_audit tábla: ./console exp:upgrade --apply.</translation>
+    </message>
+    <message>
+        <source>The tables were created.</source>
+        <translation>A táblák létrejöttek.</translation>
+    </message>
+    <message>
+        <source>Tick the box beside the key to retire it.</source>
+        <translation>Jelölje be a kulcs melletti négyzetet a kivonásához.</translation>
+    </message>
+    <message>
+        <source>Time</source>
+        <translation>Idő</translation>
+    </message>
+    <message>
+        <source>Turned on with the Encrypt checkbox of the class edit. ./console exp:encryption:reencrypt --class-attribute=&lt;id&gt; --apply encrypts the values stored before.</source>
+        <translation>Az osztály szerkesztésekor a Titkosítás jelölőnégyzettel kapcsolható be. A ./console exp:encryption:reencrypt --class-attribute=&lt;id&gt; --apply titkosítja a korábban tárolt értékeket.</translation>
+    </message>
+    <message>
+        <source>User</source>
+        <translation>Felhasználó</translation>
+    </message>
+    <message>
+        <source>Uses</source>
+        <translation>Használat</translation>
+    </message>
+    <message>
+        <source>Values</source>
+        <translation>Értékek</translation>
+    </message>
+    <message>
+        <source>When</source>
+        <translation>Mikor</translation>
+    </message>
+    <message>
+        <source>Yes, retire %id</source>
+        <translation>Igen, %id kivonása</translation>
+    </message>
+    <message>
+        <source>You have no key yet.</source>
+        <translation>Még nincs kulcsa.</translation>
+    </message>
+    <message>
+        <source>Your password (verify it’s you)</source>
+        <translation>Jelszava (igazolja, hogy Ön az)</translation>
+    </message>
+    <message>
+        <source>Your public keys: mail and values for you are encrypted to them, and only you can read them with your private key.</source>
+        <translation>Nyilvános kulcsai: az Önnek szóló levelek és értékek ezekkel titkosítódnak, és csak Ön olvashatja őket a privát kulcsával.</translation>
+    </message>
+    <message>
+        <source>active</source>
+        <translation>aktív</translation>
+    </message>
+    <message>
+        <source>and the table exp_encryption_audit</source>
+        <translation>és az exp_encryption_audit tábla</translation>
+    </message>
+    <message>
+        <source>as rendered</source>
+        <translation>megjelenítve</translation>
+    </message>
+    <message>
+        <source>available</source>
+        <translation>elérhető</translation>
+    </message>
+    <message>
+        <source>cached like any page</source>
+        <translation>gyorsítótárazva, mint bármely oldal</translation>
+    </message>
+    <message>
+        <source>encrypted or notice</source>
+        <translation>titkosítva vagy értesítés</translation>
+    </message>
+    <message>
+        <source>exact match only</source>
+        <translation>csak pontos egyezés</translation>
+    </message>
+    <message>
+        <source>fail</source>
+        <translation>sikertelen</translation>
+    </message>
+    <message>
+        <source>kept</source>
+        <translation>megőrizve</translation>
+    </message>
+    <message>
+        <source>kept by no cache</source>
+        <translation>egyetlen gyorsítótár sem tárolja</translation>
+    </message>
+    <message>
+        <source>kept by the browser only</source>
+        <translation>csak a böngésző tárolja</translation>
+    </message>
+    <message>
+        <source>key file</source>
+        <translation>kulcsfájl</translation>
+    </message>
+    <message>
+        <source>made on the first encryption</source>
+        <translation>az első titkosításkor jön létre</translation>
+    </message>
+    <message>
+        <source>missing</source>
+        <translation>hiányzik</translation>
+    </message>
+    <message>
+        <source>not available</source>
+        <translation>nem elérhető</translation>
+    </message>
+    <message>
+        <source>not indexed</source>
+        <translation>nincs indexelve</translation>
+    </message>
+    <message>
+        <source>off</source>
+        <translation>ki</translation>
+    </message>
+    <message>
+        <source>off: nothing new is encrypted</source>
+        <translation>ki: semmi új nem lesz titkosítva</translation>
+    </message>
+    <message>
+        <source>on</source>
+        <translation>be</translation>
+    </message>
+    <message>
+        <source>pass</source>
+        <translation>sikeres</translation>
+    </message>
+    <message>
+        <source>plain text</source>
+        <translation>egyszerű szöveg</translation>
+    </message>
+    <message>
+        <source>ready</source>
+        <translation>kész</translation>
+    </message>
+    <message>
+        <source>retired</source>
+        <translation>kivonva</translation>
+    </message>
+    <message>
+        <source>revoked</source>
+        <translation>visszavonva</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/encryption</name>
+    <message>
+        <source>This value is encrypted. Sign in to read it: %url</source>
+        <translation>Ez az érték titkosítva van. Jelentkezzen be az olvasásához: %url</translation>
+    </message>
+    <message>
+        <source>Your order %number was received. Its details are kept encrypted; read them after signing in: %url</source>
+        <translation>%number számú rendelését megkaptuk. Részleteit titkosítva őrizzük; bejelentkezés után olvashatja el őket: %url</translation>
     </message>
 </context>
 </TS>

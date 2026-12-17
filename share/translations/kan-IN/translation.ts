@@ -674,6 +674,34 @@
         <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
         <translation>ನೀವು ಸರಿ ಒತ್ತಿದಾಗ, ಈ ಕ್ಷೇತ್ರಗಳು ವರ್ಗದಿಂದ ಹೊರಹೋಗುತ್ತವೆ. ವಿಷಯ API ಮತ್ತು GraphQL ನ ಕ್ಲೈಂಟ್‌ಗಳು ಮುಂದಿನ ಬಿಡುಗಡೆಯವರೆಗೆ null ಓದುವ ಅಸಮ್ಮತಿಸಿದ ಕ್ಷೇತ್ರಗಳಾಗಿ ಇವುಗಳನ್ನು ಉಳಿಸಿಕೊಳ್ಳುತ್ತವೆ, ನಂತರ ಅವು ಇಲ್ಲವಾಗುತ್ತವೆ:</translation>
     </message>
+    <message>
+        <source>Encrypt</source>
+        <translation>ಎನ್‌ಕ್ರಿಪ್ಟ್ ಮಾಡು</translation>
+    </message>
+    <message>
+        <source>Exact match only</source>
+        <translation>ನಿಖರ ಹೊಂದಾಣಿಕೆ ಮಾತ್ರ</translation>
+    </message>
+    <message>
+        <source>Not indexed</source>
+        <translation>ಸೂಚಿಕೆ ಮಾಡಿಲ್ಲ</translation>
+    </message>
+    <message>
+        <source>Plain text (the index is not encrypted)</source>
+        <translation>ಸಾದಾ ಪಠ್ಯ (ಸೂಚಿಕೆ ಎನ್‌ಕ್ರಿಪ್ಟ್ ಆಗಿಲ್ಲ)</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>ಹುಡುಕು</translation>
+    </message>
+    <message>
+        <source>Store the values of this attribute encrypted. Only users with the policy encryption/decrypt see them; search, sorting and object names do not use them.</source>
+        <translation>ಈ ಗುಣಲಕ್ಷಣದ ಮೌಲ್ಯಗಳನ್ನು ಎನ್‌ಕ್ರಿಪ್ಟ್ ಮಾಡಿ ಉಳಿಸು. encryption/decrypt ನೀತಿ ಇರುವ ಬಳಕೆದಾರರು ಮಾತ್ರ ಅವನ್ನು ನೋಡುತ್ತಾರೆ; ಹುಡುಕಾಟ, ವಿಂಗಡಣೆ ಮತ್ತು ಆಬ್ಜೆಕ್ಟ್ ಹೆಸರುಗಳು ಅವನ್ನು ಬಳಸುವುದಿಲ್ಲ.</translation>
+    </message>
+    <message>
+        <source>What the search index gets of an encrypted value.</source>
+        <translation>ಎನ್‌ಕ್ರಿಪ್ಟ್ ಮಾಡಿದ ಮೌಲ್ಯದಿಂದ ಹುಡುಕಾಟ ಸೂಚಿಕೆಗೆ ಏನು ಸಿಗುತ್ತದೆ.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>
@@ -15534,6 +15562,14 @@ Note: The packages will not be uninstalled.</source>
     <message>
         <source>What the installation reports to install.exponential.earth, the last report, and the switch.</source>
         <translation>ಸ್ಥಾಪನೆಯು install.exponential.earth ಗೆ ಏನನ್ನು ವರದಿ ಮಾಡುತ್ತದೆ, ಕೊನೆಯ ವರದಿ ಮತ್ತು ಸ್ವಿಚ್.</translation>
+    </message>
+    <message>
+        <source>Encrypted attributes and form submissions, the keys, the drivers, the self-test and the audit.</source>
+        <translation>ಎನ್‌ಕ್ರಿಪ್ಟ್ ಮಾಡಿದ ಗುಣಲಕ್ಷಣಗಳು ಮತ್ತು ಫಾರ್ಮ್ ಸಲ್ಲಿಕೆಗಳು, ಕೀಗಳು, ಡ್ರೈವರ್‌ಗಳು, ಸ್ವಯಂ-ಪರೀಕ್ಷೆ ಮತ್ತು ಆಡಿಟ್.</translation>
+    </message>
+    <message>
+        <source>Encryption</source>
+        <translation>ಎನ್‌ಕ್ರಿಪ್ಷನ್</translation>
     </message>
 </context>
 <context>
@@ -87991,6 +88027,580 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>%name holds the edit lock until %expires. Your changes stay in your draft.</source>
         <translation>%name ಅವರು %expires ವರೆಗೆ ಸಂಪಾದನೆ ಲಾಕ್ ಹೊಂದಿದ್ದಾರೆ. ನಿಮ್ಮ ಬದಲಾವಣೆಗಳು ನಿಮ್ಮ ಕರಡಿನಲ್ಲಿ ಉಳಿಯುತ್ತವೆ.</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/encryption</name>
+    <message>
+        <source>%count checks failed</source>
+        <translation>%count ಪರಿಶೀಲನೆಗಳು ವಿಫಲವಾಗಿವೆ</translation>
+    </message>
+    <message>
+        <source>%count orders wait: ./console exp:encryption:shop:reencrypt --shop=%siteaccess --apply</source>
+        <translation>%count ಆರ್ಡರ್‌ಗಳು ಕಾಯುತ್ತಿವೆ: ./console exp:encryption:shop:reencrypt --shop=%siteaccess --apply</translation>
+    </message>
+    <message>
+        <source>%count orders were rewritten.</source>
+        <translation>%count ಆರ್ಡರ್‌ಗಳನ್ನು ಮರುಬರೆಯಲಾಗಿದೆ.</translation>
+    </message>
+    <message>
+        <source>%count records</source>
+        <translation>%count ದಾಖಲೆಗಳು</translation>
+    </message>
+    <message>
+        <source>%days days</source>
+        <translation>%days ದಿನಗಳು</translation>
+    </message>
+    <message>
+        <source>A notice with a link</source>
+        <translation>ಲಿಂಕ್ ಇರುವ ಸೂಚನೆ</translation>
+    </message>
+    <message>
+        <source>Account data: name, e-mail, addresses, phone, company, VAT id</source>
+        <translation>ಖಾತೆ ಡೇಟಾ: ಹೆಸರು, ಇ-ಮೇಲ್, ವಿಳಾಸಗಳು, ಫೋನ್, ಕಂಪನಿ, VAT ಐಡಿ</translation>
+    </message>
+    <message>
+        <source>Add a public key</source>
+        <translation>ಸಾರ್ವಜನಿಕ ಕೀ ಸೇರಿಸು</translation>
+    </message>
+    <message>
+        <source>Add the key</source>
+        <translation>ಕೀ ಸೇರಿಸು</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>ಎಲ್ಲಾ</translation>
+    </message>
+    <message>
+        <source>An OpenPGP public key block, an SSH public key line (ssh-ed25519 or ssh-rsa) or an X.509 certificate (PEM). Never a private key.</source>
+        <translation>OpenPGP ಸಾರ್ವಜನಿಕ ಕೀ ಬ್ಲಾಕ್, SSH ಸಾರ್ವಜನಿಕ ಕೀ ಸಾಲು (ssh-ed25519 ಅಥವಾ ssh-rsa) ಅಥವಾ X.509 ಪ್ರಮಾಣಪತ್ರ (PEM). ಎಂದಿಗೂ ಖಾಸಗಿ ಕೀ ಅಲ್ಲ.</translation>
+    </message>
+    <message>
+        <source>As rendered</source>
+        <translation>ಪ್ರದರ್ಶಿಸಿದಂತೆ</translation>
+    </message>
+    <message>
+        <source>Attribute</source>
+        <translation>ಗುಣಲಕ್ಷಣ</translation>
+    </message>
+    <message>
+        <source>Audit</source>
+        <translation>ಆಡಿಟ್</translation>
+    </message>
+    <message>
+        <source>Back up the secret store key</source>
+        <translation>ರಹಸ್ಯ ಸಂಗ್ರಹದ ಕೀಯ ಬ್ಯಾಕಪ್ ಮಾಡಿ</translation>
+    </message>
+    <message>
+        <source>Check</source>
+        <translation>ಪರಿಶೀಲನೆ</translation>
+    </message>
+    <message>
+        <source>Choose a driver and a kind of key.</source>
+        <translation>ಡ್ರೈವರ್ ಮತ್ತು ಕೀಯ ಪ್ರಕಾರವನ್ನು ಆಯ್ಕೆಮಾಡಿ.</translation>
+    </message>
+    <message>
+        <source>Choose the kind of key and paste its public part.</source>
+        <translation>ಕೀಯ ಪ್ರಕಾರವನ್ನು ಆಯ್ಕೆಮಾಡಿ ಮತ್ತು ಅದರ ಸಾರ್ವಜನಿಕ ಭಾಗವನ್ನು ಅಂಟಿಸಿ.</translation>
+    </message>
+    <message>
+        <source>Class</source>
+        <translation>ವರ್ಗ</translation>
+    </message>
+    <message>
+        <source>Class attributes, form submissions and values of extensions stored encrypted, readable only with the policy encryption/decrypt. The keys live in the secret store.</source>
+        <translation>ವರ್ಗ ಗುಣಲಕ್ಷಣಗಳು, ಫಾರ್ಮ್ ಸಲ್ಲಿಕೆಗಳು ಮತ್ತು ವಿಸ್ತರಣೆಗಳ ಮೌಲ್ಯಗಳನ್ನು ಎನ್‌ಕ್ರಿಪ್ಟ್ ಮಾಡಿ ಉಳಿಸಲಾಗುತ್ತದೆ, encryption/decrypt ನೀತಿಯಿಂದ ಮಾತ್ರ ಓದಬಹುದು. ಕೀಗಳು ರಹಸ್ಯ ಸಂಗ್ರಹದಲ್ಲಿವೆ.</translation>
+    </message>
+    <message>
+        <source>Context</source>
+        <translation>ಸಂದರ್ಭ</translation>
+    </message>
+    <message>
+        <source>Create the tables</source>
+        <translation>ಕೋಷ್ಟಕಗಳನ್ನು ರಚಿಸು</translation>
+    </message>
+    <message>
+        <source>Default driver</source>
+        <translation>ಡೀಫಾಲ್ಟ್ ಡ್ರೈವರ್</translation>
+    </message>
+    <message>
+        <source>Detail</source>
+        <translation>ವಿವರ</translation>
+    </message>
+    <message>
+        <source>Does</source>
+        <translation>ಏನು ಮಾಡುತ್ತದೆ</translation>
+    </message>
+    <message>
+        <source>Driver</source>
+        <translation>ಡ್ರೈವರ್</translation>
+    </message>
+    <message>
+        <source>Drivers</source>
+        <translation>ಡ್ರೈವರ್‌ಗಳು</translation>
+    </message>
+    <message>
+        <source>E-mail search</source>
+        <translation>ಇ-ಮೇಲ್ ಹುಡುಕಾಟ</translation>
+    </message>
+    <message>
+        <source>Encrypt the orders of this siteaccess</source>
+        <translation>ಈ ಸೈಟ್‌ಆಕ್ಸೆಸ್‌ನ ಆರ್ಡರ್‌ಗಳನ್ನು ಎನ್‌ಕ್ರಿಪ್ಟ್ ಮಾಡು</translation>
+    </message>
+    <message>
+        <source>Encrypted class attributes</source>
+        <translation>ಎನ್‌ಕ್ರಿಪ್ಟ್ ಮಾಡಿದ ವರ್ಗ ಗುಣಲಕ್ಷಣಗಳು</translation>
+    </message>
+    <message>
+        <source>Encryption</source>
+        <translation>ಎನ್‌ಕ್ರಿಪ್ಷನ್</translation>
+    </message>
+    <message>
+        <source>Encryption audit</source>
+        <translation>ಎನ್‌ಕ್ರಿಪ್ಷನ್ ಆಡಿಟ್</translation>
+    </message>
+    <message>
+        <source>Enter your password to change the shop encryption.</source>
+        <translation>ಅಂಗಡಿ ಎನ್‌ಕ್ರಿಪ್ಷನ್ ಬದಲಾಯಿಸಲು ನಿಮ್ಮ ಪಾಸ್‌ವರ್ಡ್ ನಮೂದಿಸಿ.</translation>
+    </message>
+    <message>
+        <source>Every check passed</source>
+        <translation>ಎಲ್ಲಾ ಪರಿಶೀಲನೆಗಳು ಯಶಸ್ವಿಯಾಗಿವೆ</translation>
+    </message>
+    <message>
+        <source>Exact match only (customer list and lookups keep working)</source>
+        <translation>ನಿಖರ ಹೊಂದಾಣಿಕೆ ಮಾತ್ರ (ಗ್ರಾಹಕರ ಪಟ್ಟಿ ಮತ್ತು ಹುಡುಕಾಟಗಳು ಕೆಲಸ ಮಾಡುತ್ತಲೇ ಇರುತ್ತವೆ)</translation>
+    </message>
+    <message>
+        <source>Extra data of the account handler</source>
+        <translation>ಖಾತೆ ಹ್ಯಾಂಡ್ಲರ್‌ನ ಹೆಚ್ಚುವರಿ ಡೇಟಾ</translation>
+    </message>
+    <message>
+        <source>Fields</source>
+        <translation>ಕ್ಷೇತ್ರಗಳು</translation>
+    </message>
+    <message>
+        <source>Fingerprint</source>
+        <translation>ಫಿಂಗರ್‌ಪ್ರಿಂಟ್</translation>
+    </message>
+    <message>
+        <source>Id</source>
+        <translation>ಐಡಿ</translation>
+    </message>
+    <message>
+        <source>If I switch it off: yes, decrypt the stored orders of this siteaccess</source>
+        <translation>ನಾನು ಇದನ್ನು ಆಫ್ ಮಾಡಿದರೆ: ಹೌದು, ಈ ಸೈಟ್‌ಆಕ್ಸೆಸ್‌ನ ಉಳಿಸಿದ ಆರ್ಡರ್‌ಗಳನ್ನು ಡೀಕ್ರಿಪ್ಟ್ ಮಾಡು</translation>
+    </message>
+    <message>
+        <source>Key</source>
+        <translation>ಕೀ</translation>
+    </message>
+    <message>
+        <source>Key pair</source>
+        <translation>ಕೀ ಜೋಡಿ</translation>
+    </message>
+    <message>
+        <source>Keys</source>
+        <translation>ಕೀಗಳು</translation>
+    </message>
+    <message>
+        <source>Keys made, settings changed, values re-encrypted, and a summary of the decryptions of each request. Never a value, a key or an envelope. The same lines are in %file.</source>
+        <translation>ರಚಿಸಿದ ಕೀಗಳು, ಬದಲಾದ ಸೆಟ್ಟಿಂಗ್‌ಗಳು, ಮರು-ಎನ್‌ಕ್ರಿಪ್ಟ್ ಮಾಡಿದ ಮೌಲ್ಯಗಳು ಮತ್ತು ಪ್ರತಿ ವಿನಂತಿಯ ಡೀಕ್ರಿಪ್ಷನ್‌ಗಳ ಸಾರಾಂಶ. ಎಂದಿಗೂ ಮೌಲ್ಯ, ಕೀ ಅಥವಾ ಎನ್ವಲಪ್ ಅಲ್ಲ. ಅದೇ ಸಾಲುಗಳು %file ನಲ್ಲಿವೆ.</translation>
+    </message>
+    <message>
+        <source>Kind</source>
+        <translation>ಪ್ರಕಾರ</translation>
+    </message>
+    <message>
+        <source>Label</source>
+        <translation>ಲೇಬಲ್</translation>
+    </message>
+    <message>
+        <source>Made</source>
+        <translation>ರಚಿಸಲಾಗಿದೆ</translation>
+    </message>
+    <message>
+        <source>Make a key</source>
+        <translation>ಕೀ ರಚಿಸು</translation>
+    </message>
+    <message>
+        <source>Make the key</source>
+        <translation>ಕೀಯನ್ನು ರಚಿಸು</translation>
+    </message>
+    <message>
+        <source>My encryption keys</source>
+        <translation>ನನ್ನ ಎನ್‌ಕ್ರಿಪ್ಷನ್ ಕೀಗಳು</translation>
+    </message>
+    <message>
+        <source>No class attribute is encrypted yet.</source>
+        <translation>ಇನ್ನೂ ಯಾವುದೇ ವರ್ಗ ಗುಣಲಕ್ಷಣ ಎನ್‌ಕ್ರಿಪ್ಟ್ ಆಗಿಲ್ಲ.</translation>
+    </message>
+    <message>
+        <source>No key yet. The site key is made on the first encryption.</source>
+        <translation>ಇನ್ನೂ ಕೀ ಇಲ್ಲ. ಮೊದಲ ಎನ್‌ಕ್ರಿಪ್ಷನ್‌ನಲ್ಲಿ ಸೈಟ್ ಕೀ ರಚನೆಯಾಗುತ್ತದೆ.</translation>
+    </message>
+    <message>
+        <source>No record yet.</source>
+        <translation>ಇನ್ನೂ ದಾಖಲೆ ಇಲ್ಲ.</translation>
+    </message>
+    <message>
+        <source>Not a public key of that kind.</source>
+        <translation>ಆ ಪ್ರಕಾರದ ಸಾರ್ವಜನಿಕ ಕೀ ಅಲ್ಲ.</translation>
+    </message>
+    <message>
+        <source>Not kept</source>
+        <translation>ಇರಿಸಿಲ್ಲ</translation>
+    </message>
+    <message>
+        <source>Noted: the secret store key is backed up.</source>
+        <translation>ಗಮನಿಸಲಾಗಿದೆ: ರಹಸ್ಯ ಸಂಗ್ರಹದ ಕೀಯ ಬ್ಯಾಕಪ್ ಮಾಡಲಾಗಿದೆ.</translation>
+    </message>
+    <message>
+        <source>Operation</source>
+        <translation>ಕಾರ್ಯಾಚರಣೆ</translation>
+    </message>
+    <message>
+        <source>Option texts of basket and order items (e.g. an engraving)</source>
+        <translation>ಬುಟ್ಟಿ ಮತ್ತು ಆರ್ಡರ್ ಐಟಂಗಳ ಆಯ್ಕೆ ಪಠ್ಯಗಳು (ಉದಾ. ಕೆತ್ತನೆ)</translation>
+    </message>
+    <message>
+        <source>Order mails</source>
+        <translation>ಆರ್ಡರ್ ಮೇಲ್‌ಗಳು</translation>
+    </message>
+    <message>
+        <source>Order mails to receivers without a key</source>
+        <translation>ಕೀ ಇಲ್ಲದ ಸ್ವೀಕರಿಸುವವರಿಗೆ ಆರ್ಡರ್ ಮೇಲ್‌ಗಳು</translation>
+    </message>
+    <message>
+        <source>Owner</source>
+        <translation>ಮಾಲೀಕ</translation>
+    </message>
+    <message>
+        <source>PHP</source>
+        <translation>PHP</translation>
+    </message>
+    <message>
+        <source>Pages with decrypted values</source>
+        <translation>ಡೀಕ್ರಿಪ್ಟ್ ಮಾಡಿದ ಮೌಲ್ಯಗಳಿರುವ ಪುಟಗಳು</translation>
+    </message>
+    <message>
+        <source>Public key</source>
+        <translation>ಸಾರ್ವಜನಿಕ ಕೀ</translation>
+    </message>
+    <message>
+        <source>Remove personal data after (days, 0: keep)</source>
+        <translation>ಇಷ್ಟು ನಂತರ ವೈಯಕ್ತಿಕ ಡೇಟಾ ತೆಗೆದುಹಾಕು (ದಿನಗಳು, 0: ಇರಿಸು)</translation>
+    </message>
+    <message>
+        <source>Result</source>
+        <translation>ಫಲಿತಾಂಶ</translation>
+    </message>
+    <message>
+        <source>Retention</source>
+        <translation>ಧಾರಣಾ ಅವಧಿ</translation>
+    </message>
+    <message>
+        <source>Retire</source>
+        <translation>ನಿವೃತ್ತಿಗೊಳಿಸು</translation>
+    </message>
+    <message>
+        <source>Revoke</source>
+        <translation>ಹಿಂಪಡೆ</translation>
+    </message>
+    <message>
+        <source>Run the self-test</source>
+        <translation>ಸ್ವಯಂ-ಪರೀಕ್ಷೆ ನಡೆಸು</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>ಉಳಿಸು</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>ಹುಡುಕು</translation>
+    </message>
+    <message>
+        <source>Secret</source>
+        <translation>ರಹಸ್ಯ</translation>
+    </message>
+    <message>
+        <source>Secret parts are in the secret store and never shown. A retired key still decrypts what it encrypted.</source>
+        <translation>ರಹಸ್ಯ ಭಾಗಗಳು ರಹಸ್ಯ ಸಂಗ್ರಹದಲ್ಲಿವೆ ಮತ್ತು ಎಂದಿಗೂ ತೋರಿಸಲಾಗುವುದಿಲ್ಲ. ನಿವೃತ್ತ ಕೀ ತಾನು ಎನ್‌ಕ್ರಿಪ್ಟ್ ಮಾಡಿದ್ದನ್ನು ಇನ್ನೂ ಡೀಕ್ರಿಪ್ಟ್ ಮಾಡುತ್ತದೆ.</translation>
+    </message>
+    <message>
+        <source>Secret store</source>
+        <translation>ರಹಸ್ಯ ಸಂಗ್ರಹ</translation>
+    </message>
+    <message>
+        <source>Secret: encrypts and decrypts (the site key). Key pair: anyone with the public part encrypts, only this site decrypts. Signing: signatures.</source>
+        <translation>ರಹಸ್ಯ: ಎನ್‌ಕ್ರಿಪ್ಟ್ ಮತ್ತು ಡೀಕ್ರಿಪ್ಟ್ ಮಾಡುತ್ತದೆ (ಸೈಟ್ ಕೀ). ಕೀ ಜೋಡಿ: ಸಾರ್ವಜನಿಕ ಭಾಗ ಇರುವ ಯಾರಾದರೂ ಎನ್‌ಕ್ರಿಪ್ಟ್ ಮಾಡುತ್ತಾರೆ, ಈ ಸೈಟ್ ಮಾತ್ರ ಡೀಕ್ರಿಪ್ಟ್ ಮಾಡುತ್ತದೆ. ಸಹಿ: ಸಹಿಗಳು.</translation>
+    </message>
+    <message>
+        <source>Self-test</source>
+        <translation>ಸ್ವಯಂ-ಪರೀಕ್ಷೆ</translation>
+    </message>
+    <message>
+        <source>Setup</source>
+        <translation>ಸೆಟಪ್</translation>
+    </message>
+    <message>
+        <source>Shop encryption</source>
+        <translation>ಅಂಗಡಿ ಎನ್‌ಕ್ರಿಪ್ಷನ್</translation>
+    </message>
+    <message>
+        <source>Shop encryption of %siteaccess</source>
+        <translation>%siteaccess ನ ಅಂಗಡಿ ಎನ್‌ಕ್ರಿಪ್ಷನ್</translation>
+    </message>
+    <message>
+        <source>Signing</source>
+        <translation>ಸಹಿ</translation>
+    </message>
+    <message>
+        <source>Site key</source>
+        <translation>ಸೈಟ್ ಕೀ</translation>
+    </message>
+    <message>
+        <source>Siteaccess</source>
+        <translation>ಸೈಟ್‌ಆಕ್ಸೆಸ್</translation>
+    </message>
+    <message>
+        <source>Siteaccesses</source>
+        <translation>ಸೈಟ್‌ಆಕ್ಸೆಸ್‌ಗಳು</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>ಸ್ಥಿತಿ</translation>
+    </message>
+    <message>
+        <source>Switching off decrypts the stored orders of %siteaccess. Tick the confirmation to do it.</source>
+        <translation>ಆಫ್ ಮಾಡುವುದರಿಂದ %siteaccess ನ ಉಳಿಸಿದ ಆರ್ಡರ್‌ಗಳು ಡೀಕ್ರಿಪ್ಟ್ ಆಗುತ್ತವೆ. ಅದನ್ನು ಮಾಡಲು ದೃಢೀಕರಣವನ್ನು ಟಿಕ್ ಮಾಡಿ.</translation>
+    </message>
+    <message>
+        <source>Switching on encrypts the existing orders too, in the background when the job queue runs. Payment gateways and order mails get the order before it is stored.</source>
+        <translation>ಆನ್ ಮಾಡುವುದರಿಂದ ಈಗಿರುವ ಆರ್ಡರ್‌ಗಳೂ ಎನ್‌ಕ್ರಿಪ್ಟ್ ಆಗುತ್ತವೆ, ಕೆಲಸದ ಸರತಿ ಚಲಿಸುವಾಗ ಹಿನ್ನೆಲೆಯಲ್ಲಿ. ಪಾವತಿ ಗೇಟ್‌ವೇಗಳು ಮತ್ತು ಆರ್ಡರ್ ಮೇಲ್‌ಗಳು ಆರ್ಡರ್ ಉಳಿಸುವ ಮೊದಲೇ ಅದನ್ನು ಪಡೆಯುತ್ತವೆ.</translation>
+    </message>
+    <message>
+        <source>Tables are missing</source>
+        <translation>ಕೋಷ್ಟಕಗಳು ಇಲ್ಲ</translation>
+    </message>
+    <message>
+        <source>That is a private key. Paste only the public key; keep the private key to yourself.</source>
+        <translation>ಅದು ಖಾಸಗಿ ಕೀ. ಸಾರ್ವಜನಿಕ ಕೀಯನ್ನು ಮಾತ್ರ ಅಂಟಿಸಿ; ಖಾಸಗಿ ಕೀಯನ್ನು ನಿಮ್ಮಲ್ಲೇ ಇಟ್ಟುಕೊಳ್ಳಿ.</translation>
+    </message>
+    <message>
+        <source>The encryption system needs its tables and the secret store. ./console exp:upgrade --apply creates them, or:</source>
+        <translation>ಎನ್‌ಕ್ರಿಪ್ಷನ್ ವ್ಯವಸ್ಥೆಗೆ ಅದರ ಕೋಷ್ಟಕಗಳು ಮತ್ತು ರಹಸ್ಯ ಸಂಗ್ರಹ ಬೇಕು. ./console exp:upgrade --apply ಅವನ್ನು ರಚಿಸುತ್ತದೆ, ಅಥವಾ:</translation>
+    </message>
+    <message>
+        <source>The existing orders are rewritten in the background (Setup &gt; Job queue).</source>
+        <translation>ಈಗಿರುವ ಆರ್ಡರ್‌ಗಳನ್ನು ಹಿನ್ನೆಲೆಯಲ್ಲಿ ಮರುಬರೆಯಲಾಗುತ್ತದೆ (ಸೆಟಪ್ &gt; ಕೆಲಸದ ಸರತಿ).</translation>
+    </message>
+    <message>
+        <source>The key %id is retired: it still decrypts what it encrypted, nothing new is encrypted with it.</source>
+        <translation>ಕೀ %id ನಿವೃತ್ತವಾಗಿದೆ: ಅದು ಎನ್‌ಕ್ರಿಪ್ಟ್ ಮಾಡಿದ್ದನ್ನು ಇನ್ನೂ ಡೀಕ್ರಿಪ್ಟ್ ಮಾಡುತ್ತದೆ, ಅದರಿಂದ ಹೊಸದೇನನ್ನೂ ಎನ್‌ಕ್ರಿಪ್ಟ್ ಮಾಡಲಾಗುವುದಿಲ್ಲ.</translation>
+    </message>
+    <message>
+        <source>The key %id was added.</source>
+        <translation>ಕೀ %id ಸೇರಿಸಲಾಗಿದೆ.</translation>
+    </message>
+    <message>
+        <source>The key %id was made. Its secret part is in the secret store: back up the secret store key with the database.</source>
+        <translation>ಕೀ %id ರಚಿಸಲಾಗಿದೆ. ಅದರ ರಹಸ್ಯ ಭಾಗ ರಹಸ್ಯ ಸಂಗ್ರಹದಲ್ಲಿದೆ: ಡೇಟಾಬೇಸ್ ಜೊತೆಗೆ ರಹಸ್ಯ ಸಂಗ್ರಹದ ಕೀಯ ಬ್ಯಾಕಪ್ ಮಾಡಿ.</translation>
+    </message>
+    <message>
+        <source>The key %id was revoked: nothing is encrypted to it any more.</source>
+        <translation>ಕೀ %id ಹಿಂಪಡೆಯಲಾಗಿದೆ: ಇನ್ನು ಅದಕ್ಕೆ ಏನನ್ನೂ ಎನ್‌ಕ್ರಿಪ್ಟ್ ಮಾಡಲಾಗುವುದಿಲ್ಲ.</translation>
+    </message>
+    <message>
+        <source>The key %key was made automatically. Every encrypted value depends on the secret store key (EXP_SECRET_KEY or var/secrets/exp_secret.key): keep a copy of it with every database backup, in a safe place of its own.</source>
+        <translation>ಕೀ %key ಸ್ವಯಂಚಾಲಿತವಾಗಿ ರಚಿಸಲಾಗಿದೆ. ಪ್ರತಿಯೊಂದು ಎನ್‌ಕ್ರಿಪ್ಟ್ ಮಾಡಿದ ಮೌಲ್ಯವೂ ರಹಸ್ಯ ಸಂಗ್ರಹದ ಕೀಯನ್ನು (EXP_SECRET_KEY ಅಥವಾ var/secrets/exp_secret.key) ಅವಲಂಬಿಸಿದೆ: ಪ್ರತಿ ಡೇಟಾಬೇಸ್ ಬ್ಯಾಕಪ್ ಜೊತೆಗೆ ಅದರ ಪ್ರತಿಯನ್ನು ಪ್ರತ್ಯೇಕ ಸುರಕ್ಷಿತ ಸ್ಥಳದಲ್ಲಿ ಇರಿಸಿ.</translation>
+    </message>
+    <message>
+        <source>The key could not be kept.</source>
+        <translation>ಕೀಯನ್ನು ಇರಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ.</translation>
+    </message>
+    <message>
+        <source>The key could not be made: %reason</source>
+        <translation>ಕೀಯನ್ನು ರಚಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ: %reason</translation>
+    </message>
+    <message>
+        <source>The key is backed up</source>
+        <translation>ಕೀಯ ಬ್ಯಾಕಪ್ ಮಾಡಲಾಗಿದೆ</translation>
+    </message>
+    <message>
+        <source>The personal data of the orders of a shop siteaccess stored encrypted under its own key. Off by default; one switch per siteaccess.</source>
+        <translation>ಅಂಗಡಿ ಸೈಟ್‌ಆಕ್ಸೆಸ್‌ನ ಆರ್ಡರ್‌ಗಳ ವೈಯಕ್ತಿಕ ಡೇಟಾ ಅದರದೇ ಕೀಯಿಂದ ಎನ್‌ಕ್ರಿಪ್ಟ್ ಮಾಡಿ ಉಳಿಸಲಾಗುತ್ತದೆ. ಡೀಫಾಲ್ಟ್ ಆಗಿ ಆಫ್; ಪ್ರತಿ ಸೈಟ್‌ಆಕ್ಸೆಸ್‌ಗೆ ಒಂದು ಸ್ವಿಚ್.</translation>
+    </message>
+    <message>
+        <source>The settings could not be written: %reason</source>
+        <translation>ಸೆಟ್ಟಿಂಗ್‌ಗಳನ್ನು ಬರೆಯಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ: %reason</translation>
+    </message>
+    <message>
+        <source>The shop encryption of %siteaccess was saved.</source>
+        <translation>%siteaccess ನ ಅಂಗಡಿ ಎನ್‌ಕ್ರಿಪ್ಷನ್ ಉಳಿಸಲಾಗಿದೆ.</translation>
+    </message>
+    <message>
+        <source>The siteaccess’s own key (made on first use)</source>
+        <translation>ಸೈಟ್‌ಆಕ್ಸೆಸ್‌ನ ಸ್ವಂತ ಕೀ (ಮೊದಲ ಬಳಕೆಯಲ್ಲಿ ರಚನೆಯಾಗುತ್ತದೆ)</translation>
+    </message>
+    <message>
+        <source>The table exp_encryption_audit is missing: ./console exp:upgrade --apply.</source>
+        <translation>exp_encryption_audit ಕೋಷ್ಟಕ ಇಲ್ಲ: ./console exp:upgrade --apply.</translation>
+    </message>
+    <message>
+        <source>The tables were created.</source>
+        <translation>ಕೋಷ್ಟಕಗಳನ್ನು ರಚಿಸಲಾಗಿದೆ.</translation>
+    </message>
+    <message>
+        <source>Tick the box beside the key to retire it.</source>
+        <translation>ಕೀಯನ್ನು ನಿವೃತ್ತಿಗೊಳಿಸಲು ಅದರ ಪಕ್ಕದ ಪೆಟ್ಟಿಗೆಯನ್ನು ಟಿಕ್ ಮಾಡಿ.</translation>
+    </message>
+    <message>
+        <source>Time</source>
+        <translation>ಸಮಯ</translation>
+    </message>
+    <message>
+        <source>Turned on with the Encrypt checkbox of the class edit. ./console exp:encryption:reencrypt --class-attribute=&lt;id&gt; --apply encrypts the values stored before.</source>
+        <translation>ವರ್ಗ ಸಂಪಾದನೆಯ ಎನ್‌ಕ್ರಿಪ್ಟ್ ಚೆಕ್‌ಬಾಕ್ಸ್‌ನಿಂದ ಆನ್ ಮಾಡಲಾಗುತ್ತದೆ. ./console exp:encryption:reencrypt --class-attribute=&lt;id&gt; --apply ಮೊದಲು ಉಳಿಸಿದ ಮೌಲ್ಯಗಳನ್ನು ಎನ್‌ಕ್ರಿಪ್ಟ್ ಮಾಡುತ್ತದೆ.</translation>
+    </message>
+    <message>
+        <source>User</source>
+        <translation>ಬಳಕೆದಾರ</translation>
+    </message>
+    <message>
+        <source>Uses</source>
+        <translation>ಬಳಸುತ್ತದೆ</translation>
+    </message>
+    <message>
+        <source>Values</source>
+        <translation>ಮೌಲ್ಯಗಳು</translation>
+    </message>
+    <message>
+        <source>When</source>
+        <translation>ಯಾವಾಗ</translation>
+    </message>
+    <message>
+        <source>Yes, retire %id</source>
+        <translation>ಹೌದು, %id ನಿವೃತ್ತಿಗೊಳಿಸು</translation>
+    </message>
+    <message>
+        <source>You have no key yet.</source>
+        <translation>ನಿಮ್ಮಲ್ಲಿ ಇನ್ನೂ ಕೀ ಇಲ್ಲ.</translation>
+    </message>
+    <message>
+        <source>Your password (verify it’s you)</source>
+        <translation>ನಿಮ್ಮ ಪಾಸ್‌ವರ್ಡ್ (ಇದು ನೀವೇ ಎಂದು ಖಚಿತಪಡಿಸಿ)</translation>
+    </message>
+    <message>
+        <source>Your public keys: mail and values for you are encrypted to them, and only you can read them with your private key.</source>
+        <translation>ನಿಮ್ಮ ಸಾರ್ವಜನಿಕ ಕೀಗಳು: ನಿಮಗಾಗಿ ಮೇಲ್ ಮತ್ತು ಮೌಲ್ಯಗಳನ್ನು ಅವುಗಳಿಗೆ ಎನ್‌ಕ್ರಿಪ್ಟ್ ಮಾಡಲಾಗುತ್ತದೆ, ಮತ್ತು ನಿಮ್ಮ ಖಾಸಗಿ ಕೀಯಿಂದ ನೀವು ಮಾತ್ರ ಅವನ್ನು ಓದಬಹುದು.</translation>
+    </message>
+    <message>
+        <source>active</source>
+        <translation>ಸಕ್ರಿಯ</translation>
+    </message>
+    <message>
+        <source>and the table exp_encryption_audit</source>
+        <translation>ಮತ್ತು exp_encryption_audit ಕೋಷ್ಟಕ</translation>
+    </message>
+    <message>
+        <source>as rendered</source>
+        <translation>ಪ್ರದರ್ಶಿಸಿದಂತೆ</translation>
+    </message>
+    <message>
+        <source>available</source>
+        <translation>ಲಭ್ಯವಿದೆ</translation>
+    </message>
+    <message>
+        <source>cached like any page</source>
+        <translation>ಯಾವುದೇ ಪುಟದಂತೆ ಕ್ಯಾಶ್ ಮಾಡಲಾಗುತ್ತದೆ</translation>
+    </message>
+    <message>
+        <source>encrypted or notice</source>
+        <translation>ಎನ್‌ಕ್ರಿಪ್ಟ್ ಅಥವಾ ಸೂಚನೆ</translation>
+    </message>
+    <message>
+        <source>exact match only</source>
+        <translation>ನಿಖರ ಹೊಂದಾಣಿಕೆ ಮಾತ್ರ</translation>
+    </message>
+    <message>
+        <source>fail</source>
+        <translation>ವಿಫಲ</translation>
+    </message>
+    <message>
+        <source>kept</source>
+        <translation>ಇರಿಸಲಾಗಿದೆ</translation>
+    </message>
+    <message>
+        <source>kept by no cache</source>
+        <translation>ಯಾವ ಕ್ಯಾಶ್ ಕೂಡ ಇರಿಸುವುದಿಲ್ಲ</translation>
+    </message>
+    <message>
+        <source>kept by the browser only</source>
+        <translation>ಬ್ರೌಸರ್ ಮಾತ್ರ ಇರಿಸುತ್ತದೆ</translation>
+    </message>
+    <message>
+        <source>key file</source>
+        <translation>ಕೀ ಫೈಲ್</translation>
+    </message>
+    <message>
+        <source>made on the first encryption</source>
+        <translation>ಮೊದಲ ಎನ್‌ಕ್ರಿಪ್ಷನ್‌ನಲ್ಲಿ ರಚನೆಯಾಗುತ್ತದೆ</translation>
+    </message>
+    <message>
+        <source>missing</source>
+        <translation>ಇಲ್ಲ</translation>
+    </message>
+    <message>
+        <source>not available</source>
+        <translation>ಲಭ್ಯವಿಲ್ಲ</translation>
+    </message>
+    <message>
+        <source>not indexed</source>
+        <translation>ಸೂಚಿಕೆ ಮಾಡಿಲ್ಲ</translation>
+    </message>
+    <message>
+        <source>off</source>
+        <translation>ಆಫ್</translation>
+    </message>
+    <message>
+        <source>off: nothing new is encrypted</source>
+        <translation>ಆಫ್: ಹೊಸದೇನನ್ನೂ ಎನ್‌ಕ್ರಿಪ್ಟ್ ಮಾಡಲಾಗುವುದಿಲ್ಲ</translation>
+    </message>
+    <message>
+        <source>on</source>
+        <translation>ಆನ್</translation>
+    </message>
+    <message>
+        <source>pass</source>
+        <translation>ಯಶಸ್ವಿ</translation>
+    </message>
+    <message>
+        <source>plain text</source>
+        <translation>ಸಾದಾ ಪಠ್ಯ</translation>
+    </message>
+    <message>
+        <source>ready</source>
+        <translation>ಸಿದ್ಧ</translation>
+    </message>
+    <message>
+        <source>retired</source>
+        <translation>ನಿವೃತ್ತ</translation>
+    </message>
+    <message>
+        <source>revoked</source>
+        <translation>ಹಿಂಪಡೆಯಲಾಗಿದೆ</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/encryption</name>
+    <message>
+        <source>This value is encrypted. Sign in to read it: %url</source>
+        <translation>ಈ ಮೌಲ್ಯ ಎನ್‌ಕ್ರಿಪ್ಟ್ ಆಗಿದೆ. ಓದಲು ಸೈನ್ ಇನ್ ಮಾಡಿ: %url</translation>
+    </message>
+    <message>
+        <source>Your order %number was received. Its details are kept encrypted; read them after signing in: %url</source>
+        <translation>ನಿಮ್ಮ ಆರ್ಡರ್ %number ಸ್ವೀಕರಿಸಲಾಗಿದೆ. ಅದರ ವಿವರಗಳನ್ನು ಎನ್‌ಕ್ರಿಪ್ಟ್ ಮಾಡಿ ಇರಿಸಲಾಗಿದೆ; ಸೈನ್ ಇನ್ ಮಾಡಿದ ನಂತರ ಓದಿ: %url</translation>
     </message>
 </context>
 </TS>

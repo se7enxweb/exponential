@@ -676,6 +676,34 @@
         <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
         <translation>Hdyž W porjadku stłóčiće, tute pola klasu wopušća. Klienća wobsahoweho API a GraphQL je jako zestarjene pola wobchowaja, kotrež hač do přichodneho wudaća null čitaja, potom su preč:</translation>
     </message>
+    <message>
+        <source>Encrypt</source>
+        <translation>Koděrować</translation>
+    </message>
+    <message>
+        <source>Exact match only</source>
+        <translation>Jenož eksaktne wotpowědniki</translation>
+    </message>
+    <message>
+        <source>Not indexed</source>
+        <translation>Njeindeksowany</translation>
+    </message>
+    <message>
+        <source>Plain text (the index is not encrypted)</source>
+        <translation>Lute teksty (indeks njeje koděrowany)</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Pytanje</translation>
+    </message>
+    <message>
+        <source>Store the values of this attribute encrypted. Only users with the policy encryption/decrypt see them; search, sorting and object names do not use them.</source>
+        <translation>Hódnoty tutoho atributa koděrowane składować. Jenož wužiwarjo ze zasadu encryption/decrypt je widźa; pytanje, sortěrowanje a mjena objektow je njewužiwaja.</translation>
+    </message>
+    <message>
+        <source>What the search index gets of an encrypted value.</source>
+        <translation>Štož pytanski indeks wot koděrowaneje hódnoty dóstanje.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>
@@ -15536,6 +15564,14 @@ Pokazka: pakety so njewotinstaluja.</translation>
     <message>
         <source>What the installation reports to install.exponential.earth, the last report, and the switch.</source>
         <translation>Štož instalacija na install.exponential.earth zdźěla, poslednja rozprawa a šaltowak.</translation>
+    </message>
+    <message>
+        <source>Encrypted attributes and form submissions, the keys, the drivers, the self-test and the audit.</source>
+        <translation>Koděrowane atributy a wotpósłane formulary, kluče, wodźerjo, samotest a protokol.</translation>
+    </message>
+    <message>
+        <source>Encryption</source>
+        <translation>Koděrowanje</translation>
     </message>
 </context>
 <context>
@@ -87993,6 +88029,580 @@ Musyće klasu suka z funkciju wuměny změnić.</translation>
     <message>
         <source>The setting could not be written to %file.</source>
         <translation>Nastajenje njeda so do %file zapisać.</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/encryption</name>
+    <message>
+        <source>%count checks failed</source>
+        <translation>Njeporadźene kontrole: %count</translation>
+    </message>
+    <message>
+        <source>%count orders wait: ./console exp:encryption:shop:reencrypt --shop=%siteaccess --apply</source>
+        <translation>Čakace skazanki: %count: ./console exp:encryption:shop:reencrypt --shop=%siteaccess --apply</translation>
+    </message>
+    <message>
+        <source>%count orders were rewritten.</source>
+        <translation>Znowa zapisane skazanki: %count.</translation>
+    </message>
+    <message>
+        <source>%count records</source>
+        <translation>Zapiski: %count</translation>
+    </message>
+    <message>
+        <source>%days days</source>
+        <translation>Dny: %days</translation>
+    </message>
+    <message>
+        <source>A notice with a link</source>
+        <translation>Pokiw z wotkazom</translation>
+    </message>
+    <message>
+        <source>Account data: name, e-mail, addresses, phone, company, VAT id</source>
+        <translation>Konto-daty: mjeno, e-mejl, adresy, telefon, firma, ID dawka za přidatnu hódnotu</translation>
+    </message>
+    <message>
+        <source>Add a public key</source>
+        <translation>Zjawny kluč přidać</translation>
+    </message>
+    <message>
+        <source>Add the key</source>
+        <translation>Kluč přidać</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Wšě</translation>
+    </message>
+    <message>
+        <source>An OpenPGP public key block, an SSH public key line (ssh-ed25519 or ssh-rsa) or an X.509 certificate (PEM). Never a private key.</source>
+        <translation>Blok zjawneho kluča OpenPGP, linka zjawneho kluča SSH (ssh-ed25519 abo ssh-rsa) abo certifikat X.509 (PEM). Ženje priwatny kluč.</translation>
+    </message>
+    <message>
+        <source>As rendered</source>
+        <translation>Kaž zwobraznjeny</translation>
+    </message>
+    <message>
+        <source>Attribute</source>
+        <translation>Atribut</translation>
+    </message>
+    <message>
+        <source>Audit</source>
+        <translation>Protokol</translation>
+    </message>
+    <message>
+        <source>Back up the secret store key</source>
+        <translation>Kluč składowanišća potajnosćow zawěsćić</translation>
+    </message>
+    <message>
+        <source>Check</source>
+        <translation>Kontrola</translation>
+    </message>
+    <message>
+        <source>Choose a driver and a kind of key.</source>
+        <translation>Wubjerće wodźer a družinu kluča.</translation>
+    </message>
+    <message>
+        <source>Choose the kind of key and paste its public part.</source>
+        <translation>Wubjerće družinu kluča a zasadźće jeho zjawny dźěl.</translation>
+    </message>
+    <message>
+        <source>Class</source>
+        <translation>Klasa</translation>
+    </message>
+    <message>
+        <source>Class attributes, form submissions and values of extensions stored encrypted, readable only with the policy encryption/decrypt. The keys live in the secret store.</source>
+        <translation>Atributy klasow, wotpósłane formulary a hódnoty rozšěrjenjow koděrowane składowane, čitajomne jenož ze zasadu encryption/decrypt. Kluče su w składowanišću potajnosćow.</translation>
+    </message>
+    <message>
+        <source>Context</source>
+        <translation>Kontekst</translation>
+    </message>
+    <message>
+        <source>Create the tables</source>
+        <translation>Tabele wutworić</translation>
+    </message>
+    <message>
+        <source>Default driver</source>
+        <translation>Standardny wodźer</translation>
+    </message>
+    <message>
+        <source>Detail</source>
+        <translation>Podrobnosće</translation>
+    </message>
+    <message>
+        <source>Does</source>
+        <translation>Móže</translation>
+    </message>
+    <message>
+        <source>Driver</source>
+        <translation>Wodźer</translation>
+    </message>
+    <message>
+        <source>Drivers</source>
+        <translation>Wodźerjo</translation>
+    </message>
+    <message>
+        <source>E-mail search</source>
+        <translation>Pytanje po e-mejlu</translation>
+    </message>
+    <message>
+        <source>Encrypt the orders of this siteaccess</source>
+        <translation>Skazanki tutoho přistupa k sydłu koděrować</translation>
+    </message>
+    <message>
+        <source>Encrypted class attributes</source>
+        <translation>Koděrowane atributy klasow</translation>
+    </message>
+    <message>
+        <source>Encryption</source>
+        <translation>Koděrowanje</translation>
+    </message>
+    <message>
+        <source>Encryption audit</source>
+        <translation>Protokol koděrowanja</translation>
+    </message>
+    <message>
+        <source>Enter your password to change the shop encryption.</source>
+        <translation>Zapodajće swoje hesło, zo byšće koděrowanje wobchoda změnił.</translation>
+    </message>
+    <message>
+        <source>Every check passed</source>
+        <translation>Wšě kontrole wuspěšne</translation>
+    </message>
+    <message>
+        <source>Exact match only (customer list and lookups keep working)</source>
+        <translation>Jenož eksaktne wotpowědniki (lisćina kupcow a pytanja dale funguja)</translation>
+    </message>
+    <message>
+        <source>Extra data of the account handler</source>
+        <translation>Přidatne daty wobdźěłaka kontow</translation>
+    </message>
+    <message>
+        <source>Fields</source>
+        <translation>Pola</translation>
+    </message>
+    <message>
+        <source>Fingerprint</source>
+        <translation>Porstowy wotćišć</translation>
+    </message>
+    <message>
+        <source>Id</source>
+        <translation>ID</translation>
+    </message>
+    <message>
+        <source>If I switch it off: yes, decrypt the stored orders of this siteaccess</source>
+        <translation>Hdyž jo wupinu: haj, składowane skazanki tutoho přistupa k sydłu dekoděrować</translation>
+    </message>
+    <message>
+        <source>Key</source>
+        <translation>Kluč</translation>
+    </message>
+    <message>
+        <source>Key pair</source>
+        <translation>Klučowy por</translation>
+    </message>
+    <message>
+        <source>Keys</source>
+        <translation>Kluče</translation>
+    </message>
+    <message>
+        <source>Keys made, settings changed, values re-encrypted, and a summary of the decryptions of each request. Never a value, a key or an envelope. The same lines are in %file.</source>
+        <translation>Wutworjene kluče, změnjene nastajenja, znowa koděrowane hódnoty a zjeće dekoděrowanjow kóždeho naprašowanja. Ženje hódnota, kluč abo wobalka. Samsne linki su w %file.</translation>
+    </message>
+    <message>
+        <source>Kind</source>
+        <translation>Družina</translation>
+    </message>
+    <message>
+        <source>Label</source>
+        <translation>Woznamjenjenje</translation>
+    </message>
+    <message>
+        <source>Made</source>
+        <translation>Wutworjeny</translation>
+    </message>
+    <message>
+        <source>Make a key</source>
+        <translation>Kluč wutworić</translation>
+    </message>
+    <message>
+        <source>Make the key</source>
+        <translation>Kluč wutworić</translation>
+    </message>
+    <message>
+        <source>My encryption keys</source>
+        <translation>Moje kluče za koděrowanje</translation>
+    </message>
+    <message>
+        <source>No class attribute is encrypted yet.</source>
+        <translation>Hišće žadyn atribut klasy njeje koděrowany.</translation>
+    </message>
+    <message>
+        <source>No key yet. The site key is made on the first encryption.</source>
+        <translation>Hišće žadyn kluč. Kluč sydła so při prěnim koděrowanju wutwori.</translation>
+    </message>
+    <message>
+        <source>No record yet.</source>
+        <translation>Hišće žadyn zapisk.</translation>
+    </message>
+    <message>
+        <source>Not a public key of that kind.</source>
+        <translation>To njeje zjawny kluč tuteje družiny.</translation>
+    </message>
+    <message>
+        <source>Not kept</source>
+        <translation>Njezachowany</translation>
+    </message>
+    <message>
+        <source>Noted: the secret store key is backed up.</source>
+        <translation>Zapisane: kluč składowanišća potajnosćow je zawěsćeny.</translation>
+    </message>
+    <message>
+        <source>Operation</source>
+        <translation>Operacija</translation>
+    </message>
+    <message>
+        <source>Option texts of basket and order items (e.g. an engraving)</source>
+        <translation>Opciske teksty pozicijow nakupowanskeho wozyčka a skazankow (na př. grawěrowanje)</translation>
+    </message>
+    <message>
+        <source>Order mails</source>
+        <translation>Mejlki skazankow</translation>
+    </message>
+    <message>
+        <source>Order mails to receivers without a key</source>
+        <translation>Mejlki skazankow přijimarjam bjez kluča</translation>
+    </message>
+    <message>
+        <source>Owner</source>
+        <translation>Wobsedźer</translation>
+    </message>
+    <message>
+        <source>PHP</source>
+        <translation>PHP</translation>
+    </message>
+    <message>
+        <source>Pages with decrypted values</source>
+        <translation>Strony z dekoděrowanymi hódnotami</translation>
+    </message>
+    <message>
+        <source>Public key</source>
+        <translation>Zjawny kluč</translation>
+    </message>
+    <message>
+        <source>Remove personal data after (days, 0: keep)</source>
+        <translation>Wosobinske daty wotstronić po (dnjach, 0: zachować)</translation>
+    </message>
+    <message>
+        <source>Result</source>
+        <translation>Wuslědk</translation>
+    </message>
+    <message>
+        <source>Retention</source>
+        <translation>Zachowanje</translation>
+    </message>
+    <message>
+        <source>Retire</source>
+        <translation>Z wužiwanja wzać</translation>
+    </message>
+    <message>
+        <source>Revoke</source>
+        <translation>Wotwołać</translation>
+    </message>
+    <message>
+        <source>Run the self-test</source>
+        <translation>Samotest startować</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Składować</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Pytanje</translation>
+    </message>
+    <message>
+        <source>Secret</source>
+        <translation>Potajny</translation>
+    </message>
+    <message>
+        <source>Secret parts are in the secret store and never shown. A retired key still decrypts what it encrypted.</source>
+        <translation>Potajne dźěle su w składowanišću potajnosćow a so ženje njepokazuja. Kluč wzaty z wužiwanja dale dekoděruje, štož je koděrował.</translation>
+    </message>
+    <message>
+        <source>Secret store</source>
+        <translation>Składowanišćo potajnosćow</translation>
+    </message>
+    <message>
+        <source>Secret: encrypts and decrypts (the site key). Key pair: anyone with the public part encrypts, only this site decrypts. Signing: signatures.</source>
+        <translation>Potajny: koděruje a dekoděruje (kluč sydła). Klučowy por: kóždy ze zjawnym dźělom koděruje, jenož tute sydło dekoděruje. Signowanje: signatury.</translation>
+    </message>
+    <message>
+        <source>Self-test</source>
+        <translation>Samotest</translation>
+    </message>
+    <message>
+        <source>Setup</source>
+        <translation>Zarjadowanje</translation>
+    </message>
+    <message>
+        <source>Shop encryption</source>
+        <translation>Koděrowanje wobchoda</translation>
+    </message>
+    <message>
+        <source>Shop encryption of %siteaccess</source>
+        <translation>Koděrowanje wobchoda za %siteaccess</translation>
+    </message>
+    <message>
+        <source>Signing</source>
+        <translation>Signowanje</translation>
+    </message>
+    <message>
+        <source>Site key</source>
+        <translation>Kluč sydła</translation>
+    </message>
+    <message>
+        <source>Siteaccess</source>
+        <translation>Přistup k sydłu</translation>
+    </message>
+    <message>
+        <source>Siteaccesses</source>
+        <translation>Přistupy k sydłu</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Staw</translation>
+    </message>
+    <message>
+        <source>Switching off decrypts the stored orders of %siteaccess. Tick the confirmation to do it.</source>
+        <translation>Wupinanje dekoděruje składowane skazanki %siteaccess. Wobkrućće to z křižikom, zo by so to stało.</translation>
+    </message>
+    <message>
+        <source>Switching on encrypts the existing orders too, in the background when the job queue runs. Payment gateways and order mails get the order before it is stored.</source>
+        <translation>Zapinanje koděruje tež eksistowace skazanki, w pozadku, hdyž čakanski rjad nadawkow běži. Płaćenske zwiski a mejlki skazankow dóstanu skazanku, prjedy hač so składuje.</translation>
+    </message>
+    <message>
+        <source>Tables are missing</source>
+        <translation>Tabele faluja</translation>
+    </message>
+    <message>
+        <source>That is a private key. Paste only the public key; keep the private key to yourself.</source>
+        <translation>To je priwatny kluč. Zasadźće jenož zjawny kluč; priwatny kluč wobchowajće za sebje.</translation>
+    </message>
+    <message>
+        <source>The encryption system needs its tables and the secret store. ./console exp:upgrade --apply creates them, or:</source>
+        <translation>Koděrowanski system trjeba swoje tabele a składowanišćo potajnosćow. ./console exp:upgrade --apply je wutwori, abo:</translation>
+    </message>
+    <message>
+        <source>The existing orders are rewritten in the background (Setup &gt; Job queue).</source>
+        <translation>Eksistowace skazanki so w pozadku znowa zapisuja (Zarjadowanje &gt; Čakanski rjad nadawkow).</translation>
+    </message>
+    <message>
+        <source>The key %id is retired: it still decrypts what it encrypted, nothing new is encrypted with it.</source>
+        <translation>Kluč %id je z wužiwanja wzaty: dale dekoděruje, štož je koděrował, ničo nowe so z nim njekoděruje.</translation>
+    </message>
+    <message>
+        <source>The key %id was added.</source>
+        <translation>Kluč %id je so přidał.</translation>
+    </message>
+    <message>
+        <source>The key %id was made. Its secret part is in the secret store: back up the secret store key with the database.</source>
+        <translation>Kluč %id je so wutworił. Jeho potajny dźěl je w składowanišću potajnosćow: zawěsćće kluč składowanišća potajnosćow hromadźe z datowej banku.</translation>
+    </message>
+    <message>
+        <source>The key %id was revoked: nothing is encrypted to it any more.</source>
+        <translation>Kluč %id je so wotwołał: ničo so hižo za njón njekoděruje.</translation>
+    </message>
+    <message>
+        <source>The key %key was made automatically. Every encrypted value depends on the secret store key (EXP_SECRET_KEY or var/secrets/exp_secret.key): keep a copy of it with every database backup, in a safe place of its own.</source>
+        <translation>Kluč %key je so awtomatisce wutworił. Kóžda koděrowana hódnota wotwisuje wot kluča składowanišća potajnosćow (EXP_SECRET_KEY abo var/secrets/exp_secret.key): wobchowajće jeho kopiju z kóždym zawěsćenjom datoweje banki, na swójskim wěstym městnje.</translation>
+    </message>
+    <message>
+        <source>The key could not be kept.</source>
+        <translation>Kluč njeda so zachować.</translation>
+    </message>
+    <message>
+        <source>The key could not be made: %reason</source>
+        <translation>Kluč njeda so wutworić: %reason</translation>
+    </message>
+    <message>
+        <source>The key is backed up</source>
+        <translation>Kluč je zawěsćeny</translation>
+    </message>
+    <message>
+        <source>The personal data of the orders of a shop siteaccess stored encrypted under its own key. Off by default; one switch per siteaccess.</source>
+        <translation>Wosobinske daty skazankow přistupa k sydłu wobchoda koděrowane z jeho swójskim klučom składowane. Po standardźe wupinjene; jedyn šaltowak na přistup k sydłu.</translation>
+    </message>
+    <message>
+        <source>The settings could not be written: %reason</source>
+        <translation>Nastajenja njedachu so pisać: %reason</translation>
+    </message>
+    <message>
+        <source>The shop encryption of %siteaccess was saved.</source>
+        <translation>Koděrowanje wobchoda za %siteaccess je so składowało.</translation>
+    </message>
+    <message>
+        <source>The siteaccess’s own key (made on first use)</source>
+        <translation>Swójski kluč přistupa k sydłu (při prěnim wužiwanju wutworjeny)</translation>
+    </message>
+    <message>
+        <source>The table exp_encryption_audit is missing: ./console exp:upgrade --apply.</source>
+        <translation>Tabela exp_encryption_audit faluje: ./console exp:upgrade --apply.</translation>
+    </message>
+    <message>
+        <source>The tables were created.</source>
+        <translation>Tabele su so wutworili.</translation>
+    </message>
+    <message>
+        <source>Tick the box beside the key to retire it.</source>
+        <translation>Markěrujće kontrolny kašćik pódla kluča, zo byšće jón z wužiwanja wzał.</translation>
+    </message>
+    <message>
+        <source>Time</source>
+        <translation>Čas</translation>
+    </message>
+    <message>
+        <source>Turned on with the Encrypt checkbox of the class edit. ./console exp:encryption:reencrypt --class-attribute=&lt;id&gt; --apply encrypts the values stored before.</source>
+        <translation>Zapina so z kontrolnym kašćikom Koděrować při wobdźěłowanju klasy. ./console exp:encryption:reencrypt --class-attribute=&lt;id&gt; --apply koděruje prjedy składowane hódnoty.</translation>
+    </message>
+    <message>
+        <source>User</source>
+        <translation>Wužiwar</translation>
+    </message>
+    <message>
+        <source>Uses</source>
+        <translation>Wužiwa</translation>
+    </message>
+    <message>
+        <source>Values</source>
+        <translation>Hódnoty</translation>
+    </message>
+    <message>
+        <source>When</source>
+        <translation>Hdy</translation>
+    </message>
+    <message>
+        <source>Yes, retire %id</source>
+        <translation>Haj, %id z wužiwanja wzać</translation>
+    </message>
+    <message>
+        <source>You have no key yet.</source>
+        <translation>Hišće nimaće žadyn kluč.</translation>
+    </message>
+    <message>
+        <source>Your password (verify it’s you)</source>
+        <translation>Waše hesło (wobkrućće, zo sće to wy)</translation>
+    </message>
+    <message>
+        <source>Your public keys: mail and values for you are encrypted to them, and only you can read them with your private key.</source>
+        <translation>Waše zjawne kluče: mejlki a hódnoty za was so za nje koděruja, a jenož wy móžeće je ze swojim priwatnym klučom čitać.</translation>
+    </message>
+    <message>
+        <source>active</source>
+        <translation>aktiwny</translation>
+    </message>
+    <message>
+        <source>and the table exp_encryption_audit</source>
+        <translation>a tabela exp_encryption_audit</translation>
+    </message>
+    <message>
+        <source>as rendered</source>
+        <translation>kaž zwobraznjeny</translation>
+    </message>
+    <message>
+        <source>available</source>
+        <translation>k dispoziciji</translation>
+    </message>
+    <message>
+        <source>cached like any page</source>
+        <translation>w pufrowaku kaž kóžda strona</translation>
+    </message>
+    <message>
+        <source>encrypted or notice</source>
+        <translation>koděrowany abo pokiw</translation>
+    </message>
+    <message>
+        <source>exact match only</source>
+        <translation>jenož eksaktne wotpowědniki</translation>
+    </message>
+    <message>
+        <source>fail</source>
+        <translation>njeporadźeny</translation>
+    </message>
+    <message>
+        <source>kept</source>
+        <translation>zachowany</translation>
+    </message>
+    <message>
+        <source>kept by no cache</source>
+        <translation>w žanym pufrowaku</translation>
+    </message>
+    <message>
+        <source>kept by the browser only</source>
+        <translation>jenož we wobhladowaku</translation>
+    </message>
+    <message>
+        <source>key file</source>
+        <translation>klučowa dataja</translation>
+    </message>
+    <message>
+        <source>made on the first encryption</source>
+        <translation>so při prěnim koděrowanju wutwori</translation>
+    </message>
+    <message>
+        <source>missing</source>
+        <translation>faluje</translation>
+    </message>
+    <message>
+        <source>not available</source>
+        <translation>njeje k dispoziciji</translation>
+    </message>
+    <message>
+        <source>not indexed</source>
+        <translation>njeindeksowany</translation>
+    </message>
+    <message>
+        <source>off</source>
+        <translation>wupinjeny</translation>
+    </message>
+    <message>
+        <source>off: nothing new is encrypted</source>
+        <translation>wupinjeny: ničo nowe so njekoděruje</translation>
+    </message>
+    <message>
+        <source>on</source>
+        <translation>zapinjeny</translation>
+    </message>
+    <message>
+        <source>pass</source>
+        <translation>wuspěšny</translation>
+    </message>
+    <message>
+        <source>plain text</source>
+        <translation>lute teksty</translation>
+    </message>
+    <message>
+        <source>ready</source>
+        <translation>hotowy</translation>
+    </message>
+    <message>
+        <source>retired</source>
+        <translation>z wužiwanja wzaty</translation>
+    </message>
+    <message>
+        <source>revoked</source>
+        <translation>wotwołany</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/encryption</name>
+    <message>
+        <source>This value is encrypted. Sign in to read it: %url</source>
+        <translation>Tuta hódnota je koděrowana. Přizjewće so, zo byšće ju čitał: %url</translation>
+    </message>
+    <message>
+        <source>Your order %number was received. Its details are kept encrypted; read them after signing in: %url</source>
+        <translation>Waša skazanka %number je so přijała. Jeje podrobnosće so koděrowane zachowuja; čitajće je po přizjewjenju: %url</translation>
     </message>
 </context>
 </TS>

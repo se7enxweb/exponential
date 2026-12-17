@@ -674,6 +674,34 @@
         <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
         <translation>Nuair a bhrúnn tú OK, fágann na réimsí seo an aicme. Coinníonn cliaint API an ábhair agus GraphQL iad mar réimsí dímholta a léann null go dtí an chéad eisiúint eile, agus ansin imíonn siad:</translation>
     </message>
+    <message>
+        <source>Encrypt</source>
+        <translation>Criptigh</translation>
+    </message>
+    <message>
+        <source>Exact match only</source>
+        <translation>Meaitseáil chruinn amháin</translation>
+    </message>
+    <message>
+        <source>Not indexed</source>
+        <translation>Gan innéacsú</translation>
+    </message>
+    <message>
+        <source>Plain text (the index is not encrypted)</source>
+        <translation>Gnáth-théacs (níl an t-innéacs criptithe)</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Cuardach</translation>
+    </message>
+    <message>
+        <source>Store the values of this attribute encrypted. Only users with the policy encryption/decrypt see them; search, sorting and object names do not use them.</source>
+        <translation>Stóráil luachanna na haitreabúide seo criptithe. Ní fheiceann ach úsáideoirí a bhfuil an polasaí encryption/decrypt acu iad; ní úsáideann an cuardach, an sórtáil ná ainmneacha réad iad.</translation>
+    </message>
+    <message>
+        <source>What the search index gets of an encrypted value.</source>
+        <translation>An méid a fhaigheann an t-innéacs cuardaigh de luach criptithe.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>
@@ -15475,6 +15503,14 @@ Nóta: Ní dhíshuiteálfar na pacáistí.</translation>
     <message>
         <source>What the installation reports to install.exponential.earth, the last report, and the switch.</source>
         <translation>An méid a thuairiscíonn an tsuiteáil do install.exponential.earth, an tuairisc is déanaí agus an lasc.</translation>
+    </message>
+    <message>
+        <source>Encrypted attributes and form submissions, the keys, the drivers, the self-test and the audit.</source>
+        <translation>Aitreabúidí agus aighneachtaí foirme criptithe, na heochracha, na tiománaithe, an fhéintástáil agus an t-iniúchadh.</translation>
+    </message>
+    <message>
+        <source>Encryption</source>
+        <translation>Criptiúchán</translation>
     </message>
 </context>
 <context>
@@ -88023,6 +88059,580 @@ Beidh ort aicme an nóid a athrú le feidhm na babhtála.</translation>
     <message>
         <source>The setting could not be written to %file.</source>
         <translation>Níorbh fhéidir an socrú a scríobh chuig %file.</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/encryption</name>
+    <message>
+        <source>%count checks failed</source>
+        <translation>Theip ar %count seiceáil</translation>
+    </message>
+    <message>
+        <source>%count orders wait: ./console exp:encryption:shop:reencrypt --shop=%siteaccess --apply</source>
+        <translation>%count ordú ag fanacht: ./console exp:encryption:shop:reencrypt --shop=%siteaccess --apply</translation>
+    </message>
+    <message>
+        <source>%count orders were rewritten.</source>
+        <translation>Athscríobhadh %count ordú.</translation>
+    </message>
+    <message>
+        <source>%count records</source>
+        <translation>%count taifead</translation>
+    </message>
+    <message>
+        <source>%days days</source>
+        <translation>%days lá</translation>
+    </message>
+    <message>
+        <source>A notice with a link</source>
+        <translation>Fógra le nasc</translation>
+    </message>
+    <message>
+        <source>Account data: name, e-mail, addresses, phone, company, VAT id</source>
+        <translation>Sonraí cuntais: ainm, ríomhphost, seoltaí, fón, comhlacht, uimhir CBL</translation>
+    </message>
+    <message>
+        <source>Add a public key</source>
+        <translation>Cuir eochair phoiblí leis</translation>
+    </message>
+    <message>
+        <source>Add the key</source>
+        <translation>Cuir an eochair leis</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Gach rud</translation>
+    </message>
+    <message>
+        <source>An OpenPGP public key block, an SSH public key line (ssh-ed25519 or ssh-rsa) or an X.509 certificate (PEM). Never a private key.</source>
+        <translation>Bloc eochrach poiblí OpenPGP, líne eochrach poiblí SSH (ssh-ed25519 nó ssh-rsa) nó teastas X.509 (PEM). Ná cuir eochair phríobháideach riamh.</translation>
+    </message>
+    <message>
+        <source>As rendered</source>
+        <translation>Mar a thaispeántar</translation>
+    </message>
+    <message>
+        <source>Attribute</source>
+        <translation>Aitreabúid</translation>
+    </message>
+    <message>
+        <source>Audit</source>
+        <translation>Iniúchadh</translation>
+    </message>
+    <message>
+        <source>Back up the secret store key</source>
+        <translation>Déan cúltaca d'eochair an stóir rúin</translation>
+    </message>
+    <message>
+        <source>Check</source>
+        <translation>Seiceáil</translation>
+    </message>
+    <message>
+        <source>Choose a driver and a kind of key.</source>
+        <translation>Roghnaigh tiománaí agus cineál eochrach.</translation>
+    </message>
+    <message>
+        <source>Choose the kind of key and paste its public part.</source>
+        <translation>Roghnaigh an cineál eochrach agus greamaigh a cuid phoiblí.</translation>
+    </message>
+    <message>
+        <source>Class</source>
+        <translation>Aicme</translation>
+    </message>
+    <message>
+        <source>Class attributes, form submissions and values of extensions stored encrypted, readable only with the policy encryption/decrypt. The keys live in the secret store.</source>
+        <translation>Aitreabúidí aicme, aighneachtaí foirme agus luachanna eisínteachtaí stóráilte criptithe, inléite leis an bpolasaí encryption/decrypt amháin. Tá na heochracha sa stór rúin.</translation>
+    </message>
+    <message>
+        <source>Context</source>
+        <translation>Comhthéacs</translation>
+    </message>
+    <message>
+        <source>Create the tables</source>
+        <translation>Cruthaigh na táblaí</translation>
+    </message>
+    <message>
+        <source>Default driver</source>
+        <translation>Tiománaí réamhshocraithe</translation>
+    </message>
+    <message>
+        <source>Detail</source>
+        <translation>Mionsonraí</translation>
+    </message>
+    <message>
+        <source>Does</source>
+        <translation>Is féidir</translation>
+    </message>
+    <message>
+        <source>Driver</source>
+        <translation>Tiománaí</translation>
+    </message>
+    <message>
+        <source>Drivers</source>
+        <translation>Tiománaithe</translation>
+    </message>
+    <message>
+        <source>E-mail search</source>
+        <translation>Cuardach ríomhphoist</translation>
+    </message>
+    <message>
+        <source>Encrypt the orders of this siteaccess</source>
+        <translation>Criptigh orduithe na rochtana suímh seo</translation>
+    </message>
+    <message>
+        <source>Encrypted class attributes</source>
+        <translation>Aitreabúidí aicme criptithe</translation>
+    </message>
+    <message>
+        <source>Encryption</source>
+        <translation>Criptiúchán</translation>
+    </message>
+    <message>
+        <source>Encryption audit</source>
+        <translation>Iniúchadh criptiúcháin</translation>
+    </message>
+    <message>
+        <source>Enter your password to change the shop encryption.</source>
+        <translation>Cuir isteach do phasfhocal chun criptiúchán an tsiopa a athrú.</translation>
+    </message>
+    <message>
+        <source>Every check passed</source>
+        <translation>D'éirigh le gach seiceáil</translation>
+    </message>
+    <message>
+        <source>Exact match only (customer list and lookups keep working)</source>
+        <translation>Meaitseáil chruinn amháin (oibríonn liosta na gcustaiméirí agus na cuardaigh fós)</translation>
+    </message>
+    <message>
+        <source>Extra data of the account handler</source>
+        <translation>Sonraí breise láimhseálaí an chuntais</translation>
+    </message>
+    <message>
+        <source>Fields</source>
+        <translation>Réimsí</translation>
+    </message>
+    <message>
+        <source>Fingerprint</source>
+        <translation>Méarlorg</translation>
+    </message>
+    <message>
+        <source>Id</source>
+        <translation>Aitheantas</translation>
+    </message>
+    <message>
+        <source>If I switch it off: yes, decrypt the stored orders of this siteaccess</source>
+        <translation>Má mhúchaim é: sea, díchriptigh orduithe stóráilte na rochtana suímh seo</translation>
+    </message>
+    <message>
+        <source>Key</source>
+        <translation>Eochair</translation>
+    </message>
+    <message>
+        <source>Key pair</source>
+        <translation>Péire eochracha</translation>
+    </message>
+    <message>
+        <source>Keys</source>
+        <translation>Eochracha</translation>
+    </message>
+    <message>
+        <source>Keys made, settings changed, values re-encrypted, and a summary of the decryptions of each request. Never a value, a key or an envelope. The same lines are in %file.</source>
+        <translation>Eochracha a cruthaíodh, socruithe a athraíodh, luachanna a athchriptíodh, agus achoimre ar dhíchriptithe gach iarratais. Ní luach, eochair ná clúdach riamh. Tá na línte céanna i %file.</translation>
+    </message>
+    <message>
+        <source>Kind</source>
+        <translation>Cineál</translation>
+    </message>
+    <message>
+        <source>Label</source>
+        <translation>Lipéad</translation>
+    </message>
+    <message>
+        <source>Made</source>
+        <translation>Cruthaithe</translation>
+    </message>
+    <message>
+        <source>Make a key</source>
+        <translation>Cruthaigh eochair</translation>
+    </message>
+    <message>
+        <source>Make the key</source>
+        <translation>Cruthaigh an eochair</translation>
+    </message>
+    <message>
+        <source>My encryption keys</source>
+        <translation>Mo chuid eochracha criptiúcháin</translation>
+    </message>
+    <message>
+        <source>No class attribute is encrypted yet.</source>
+        <translation>Níl aon aitreabúid aicme criptithe fós.</translation>
+    </message>
+    <message>
+        <source>No key yet. The site key is made on the first encryption.</source>
+        <translation>Níl eochair ann fós. Cruthaítear eochair an tsuímh ag an gcéad chriptiú.</translation>
+    </message>
+    <message>
+        <source>No record yet.</source>
+        <translation>Níl aon taifead fós.</translation>
+    </message>
+    <message>
+        <source>Not a public key of that kind.</source>
+        <translation>Ní eochair phoiblí den chineál sin í.</translation>
+    </message>
+    <message>
+        <source>Not kept</source>
+        <translation>Gan choinneáil</translation>
+    </message>
+    <message>
+        <source>Noted: the secret store key is backed up.</source>
+        <translation>Nótáilte: tá cúltaca déanta d'eochair an stóir rúin.</translation>
+    </message>
+    <message>
+        <source>Operation</source>
+        <translation>Oibríocht</translation>
+    </message>
+    <message>
+        <source>Option texts of basket and order items (e.g. an engraving)</source>
+        <translation>Téacsanna roghanna d'earraí ciseáin agus ordaithe (m.sh. greanadh)</translation>
+    </message>
+    <message>
+        <source>Order mails</source>
+        <translation>Ríomhphoist ordaithe</translation>
+    </message>
+    <message>
+        <source>Order mails to receivers without a key</source>
+        <translation>Ríomhphoist ordaithe chuig faighteoirí gan eochair</translation>
+    </message>
+    <message>
+        <source>Owner</source>
+        <translation>Úinéir</translation>
+    </message>
+    <message>
+        <source>PHP</source>
+        <translation>PHP</translation>
+    </message>
+    <message>
+        <source>Pages with decrypted values</source>
+        <translation>Leathanaigh le luachanna díchriptithe</translation>
+    </message>
+    <message>
+        <source>Public key</source>
+        <translation>Eochair phoiblí</translation>
+    </message>
+    <message>
+        <source>Remove personal data after (days, 0: keep)</source>
+        <translation>Bain sonraí pearsanta tar éis (laethanta, 0: coinnigh)</translation>
+    </message>
+    <message>
+        <source>Result</source>
+        <translation>Toradh</translation>
+    </message>
+    <message>
+        <source>Retention</source>
+        <translation>Coinneáil</translation>
+    </message>
+    <message>
+        <source>Retire</source>
+        <translation>Scoir</translation>
+    </message>
+    <message>
+        <source>Revoke</source>
+        <translation>Cúlghair</translation>
+    </message>
+    <message>
+        <source>Run the self-test</source>
+        <translation>Rith an fhéintástáil</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Sábháil</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Cuardach</translation>
+    </message>
+    <message>
+        <source>Secret</source>
+        <translation>Rún</translation>
+    </message>
+    <message>
+        <source>Secret parts are in the secret store and never shown. A retired key still decrypts what it encrypted.</source>
+        <translation>Tá na codanna rúnda sa stór rúin agus ní thaispeántar riamh iad. Díchriptíonn eochair scortha fós an méid a chriptigh sí.</translation>
+    </message>
+    <message>
+        <source>Secret store</source>
+        <translation>Stór rúin</translation>
+    </message>
+    <message>
+        <source>Secret: encrypts and decrypts (the site key). Key pair: anyone with the public part encrypts, only this site decrypts. Signing: signatures.</source>
+        <translation>Rún: criptíonn agus díchriptíonn (eochair an tsuímh). Péire eochracha: is féidir le duine ar bith a bhfuil an chuid phoiblí aige criptiú, ní dhíchriptíonn ach an suíomh seo. Síniú: sínithe.</translation>
+    </message>
+    <message>
+        <source>Self-test</source>
+        <translation>Féintástáil</translation>
+    </message>
+    <message>
+        <source>Setup</source>
+        <translation>Socrú</translation>
+    </message>
+    <message>
+        <source>Shop encryption</source>
+        <translation>Criptiúchán siopa</translation>
+    </message>
+    <message>
+        <source>Shop encryption of %siteaccess</source>
+        <translation>Criptiúchán siopa %siteaccess</translation>
+    </message>
+    <message>
+        <source>Signing</source>
+        <translation>Síniú</translation>
+    </message>
+    <message>
+        <source>Site key</source>
+        <translation>Eochair an tsuímh</translation>
+    </message>
+    <message>
+        <source>Siteaccess</source>
+        <translation>Rochtain suímh</translation>
+    </message>
+    <message>
+        <source>Siteaccesses</source>
+        <translation>Rochtainí suímh</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Staid</translation>
+    </message>
+    <message>
+        <source>Switching off decrypts the stored orders of %siteaccess. Tick the confirmation to do it.</source>
+        <translation>Má mhúchtar é díchriptítear orduithe stóráilte %siteaccess. Cuir tic sa dearbhú chun é sin a dhéanamh.</translation>
+    </message>
+    <message>
+        <source>Switching on encrypts the existing orders too, in the background when the job queue runs. Payment gateways and order mails get the order before it is stored.</source>
+        <translation>Má chastar air é criptítear na horduithe atá ann cheana freisin, sa chúlra nuair a ritheann an scuaine jabanna. Faigheann tairseacha íocaíochta agus ríomhphoist ordaithe an t-ordú sula stóráiltear é.</translation>
+    </message>
+    <message>
+        <source>Tables are missing</source>
+        <translation>Tá táblaí ar iarraidh</translation>
+    </message>
+    <message>
+        <source>That is a private key. Paste only the public key; keep the private key to yourself.</source>
+        <translation>Eochair phríobháideach í sin. Greamaigh an eochair phoiblí amháin; coinnigh an eochair phríobháideach agat féin.</translation>
+    </message>
+    <message>
+        <source>The encryption system needs its tables and the secret store. ./console exp:upgrade --apply creates them, or:</source>
+        <translation>Teastaíonn a chuid táblaí agus an stór rúin ón gcóras criptiúcháin. Cruthaíonn ./console exp:upgrade --apply iad, nó:</translation>
+    </message>
+    <message>
+        <source>The existing orders are rewritten in the background (Setup &gt; Job queue).</source>
+        <translation>Athscríobhtar na horduithe atá ann cheana sa chúlra (Socrú &gt; Scuaine jabanna).</translation>
+    </message>
+    <message>
+        <source>The key %id is retired: it still decrypts what it encrypted, nothing new is encrypted with it.</source>
+        <translation>Tá an eochair %id scortha: díchriptíonn sí fós an méid a chriptigh sí, ní chriptítear aon rud nua léi.</translation>
+    </message>
+    <message>
+        <source>The key %id was added.</source>
+        <translation>Cuireadh an eochair %id leis.</translation>
+    </message>
+    <message>
+        <source>The key %id was made. Its secret part is in the secret store: back up the secret store key with the database.</source>
+        <translation>Cruthaíodh an eochair %id. Tá a cuid rúnda sa stór rúin: déan cúltaca d'eochair an stóir rúin in éineacht leis an mbunachar sonraí.</translation>
+    </message>
+    <message>
+        <source>The key %id was revoked: nothing is encrypted to it any more.</source>
+        <translation>Cúlghaireadh an eochair %id: ní chriptítear aon rud chuici níos mó.</translation>
+    </message>
+    <message>
+        <source>The key %key was made automatically. Every encrypted value depends on the secret store key (EXP_SECRET_KEY or var/secrets/exp_secret.key): keep a copy of it with every database backup, in a safe place of its own.</source>
+        <translation>Cruthaíodh an eochair %key go huathoibríoch. Braitheann gach luach criptithe ar eochair an stóir rúin (EXP_SECRET_KEY nó var/secrets/exp_secret.key): coinnigh cóip di le gach cúltaca den bhunachar sonraí, in áit shábháilte ar leith.</translation>
+    </message>
+    <message>
+        <source>The key could not be kept.</source>
+        <translation>Níorbh fhéidir an eochair a choinneáil.</translation>
+    </message>
+    <message>
+        <source>The key could not be made: %reason</source>
+        <translation>Níorbh fhéidir an eochair a chruthú: %reason</translation>
+    </message>
+    <message>
+        <source>The key is backed up</source>
+        <translation>Tá cúltaca den eochair déanta</translation>
+    </message>
+    <message>
+        <source>The personal data of the orders of a shop siteaccess stored encrypted under its own key. Off by default; one switch per siteaccess.</source>
+        <translation>Sonraí pearsanta orduithe rochtana suímh siopa stóráilte criptithe faoina heochair féin. Múchta de réir réamhshocraithe; lasc amháin in aghaidh na rochtana suímh.</translation>
+    </message>
+    <message>
+        <source>The settings could not be written: %reason</source>
+        <translation>Níorbh fhéidir na socruithe a scríobh: %reason</translation>
+    </message>
+    <message>
+        <source>The shop encryption of %siteaccess was saved.</source>
+        <translation>Sábháladh criptiúchán siopa %siteaccess.</translation>
+    </message>
+    <message>
+        <source>The siteaccess’s own key (made on first use)</source>
+        <translation>Eochair féin na rochtana suímh (cruthaithe ag an gcéad úsáid)</translation>
+    </message>
+    <message>
+        <source>The table exp_encryption_audit is missing: ./console exp:upgrade --apply.</source>
+        <translation>Tá an tábla exp_encryption_audit ar iarraidh: ./console exp:upgrade --apply.</translation>
+    </message>
+    <message>
+        <source>The tables were created.</source>
+        <translation>Cruthaíodh na táblaí.</translation>
+    </message>
+    <message>
+        <source>Tick the box beside the key to retire it.</source>
+        <translation>Cuir tic sa bhosca in aice leis an eochair chun í a scor.</translation>
+    </message>
+    <message>
+        <source>Time</source>
+        <translation>Am</translation>
+    </message>
+    <message>
+        <source>Turned on with the Encrypt checkbox of the class edit. ./console exp:encryption:reencrypt --class-attribute=&lt;id&gt; --apply encrypts the values stored before.</source>
+        <translation>Castar air é leis an mbosca tic Criptigh in eagarthóireacht na haicme. Criptíonn ./console exp:encryption:reencrypt --class-attribute=&lt;id&gt; --apply na luachanna a stóráladh roimhe sin.</translation>
+    </message>
+    <message>
+        <source>User</source>
+        <translation>Úsáideoir</translation>
+    </message>
+    <message>
+        <source>Uses</source>
+        <translation>Úsáideann</translation>
+    </message>
+    <message>
+        <source>Values</source>
+        <translation>Luachanna</translation>
+    </message>
+    <message>
+        <source>When</source>
+        <translation>Cathain</translation>
+    </message>
+    <message>
+        <source>Yes, retire %id</source>
+        <translation>Sea, scoir %id</translation>
+    </message>
+    <message>
+        <source>You have no key yet.</source>
+        <translation>Níl eochair agat fós.</translation>
+    </message>
+    <message>
+        <source>Your password (verify it’s you)</source>
+        <translation>Do phasfhocal (deimhnigh gur tusa atá ann)</translation>
+    </message>
+    <message>
+        <source>Your public keys: mail and values for you are encrypted to them, and only you can read them with your private key.</source>
+        <translation>Do chuid eochracha poiblí: criptítear ríomhphost agus luachanna duitse chucu, agus is tusa amháin atá in ann iad a léamh le d'eochair phríobháideach.</translation>
+    </message>
+    <message>
+        <source>active</source>
+        <translation>gníomhach</translation>
+    </message>
+    <message>
+        <source>and the table exp_encryption_audit</source>
+        <translation>agus an tábla exp_encryption_audit</translation>
+    </message>
+    <message>
+        <source>as rendered</source>
+        <translation>mar a thaispeántar</translation>
+    </message>
+    <message>
+        <source>available</source>
+        <translation>ar fáil</translation>
+    </message>
+    <message>
+        <source>cached like any page</source>
+        <translation>i dtaisce mar aon leathanach eile</translation>
+    </message>
+    <message>
+        <source>encrypted or notice</source>
+        <translation>criptithe nó fógra</translation>
+    </message>
+    <message>
+        <source>exact match only</source>
+        <translation>meaitseáil chruinn amháin</translation>
+    </message>
+    <message>
+        <source>fail</source>
+        <translation>teip</translation>
+    </message>
+    <message>
+        <source>kept</source>
+        <translation>coinnithe</translation>
+    </message>
+    <message>
+        <source>kept by no cache</source>
+        <translation>ní choinníonn aon taisce é</translation>
+    </message>
+    <message>
+        <source>kept by the browser only</source>
+        <translation>ní choinníonn ach an brabhsálaí é</translation>
+    </message>
+    <message>
+        <source>key file</source>
+        <translation>comhad eochrach</translation>
+    </message>
+    <message>
+        <source>made on the first encryption</source>
+        <translation>cruthaithe ag an gcéad chriptiú</translation>
+    </message>
+    <message>
+        <source>missing</source>
+        <translation>ar iarraidh</translation>
+    </message>
+    <message>
+        <source>not available</source>
+        <translation>níl ar fáil</translation>
+    </message>
+    <message>
+        <source>not indexed</source>
+        <translation>gan innéacsú</translation>
+    </message>
+    <message>
+        <source>off</source>
+        <translation>múchta</translation>
+    </message>
+    <message>
+        <source>off: nothing new is encrypted</source>
+        <translation>múchta: ní chriptítear aon rud nua</translation>
+    </message>
+    <message>
+        <source>on</source>
+        <translation>ar siúl</translation>
+    </message>
+    <message>
+        <source>pass</source>
+        <translation>rath</translation>
+    </message>
+    <message>
+        <source>plain text</source>
+        <translation>gnáth-théacs</translation>
+    </message>
+    <message>
+        <source>ready</source>
+        <translation>réidh</translation>
+    </message>
+    <message>
+        <source>retired</source>
+        <translation>scortha</translation>
+    </message>
+    <message>
+        <source>revoked</source>
+        <translation>cúlghairthe</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/encryption</name>
+    <message>
+        <source>This value is encrypted. Sign in to read it: %url</source>
+        <translation>Tá an luach seo criptithe. Sínigh isteach chun é a léamh: %url</translation>
+    </message>
+    <message>
+        <source>Your order %number was received. Its details are kept encrypted; read them after signing in: %url</source>
+        <translation>Fuarthas d'ordú %number. Coinnítear a shonraí criptithe; léigh iad tar éis síniú isteach: %url</translation>
     </message>
 </context>
 </TS>

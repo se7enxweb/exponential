@@ -17,7 +17,7 @@
   \sa eZContentObject eZContentClass eZContentClassAttribute
 */
 
-class eZContentObjectAttribute extends eZPersistentObject
+class eZContentObjectAttribute extends eZPersistentObject implements expPersistentStoreHooks
 {
     public $AddToBasketIsValid;
     public function __construct( $row )
@@ -34,6 +34,10 @@ class eZContentObjectAttribute extends eZPersistentObject
         $this->DataTypeCustom = null;
         $this->DataTypeString = null;
         parent::__construct( $row );
+        // The stored envelope of an encrypted value (expEncryptionContent): kept as it was read, so a store by a user
+        // who cannot see the value keeps it instead of an empty field
+        if ( is_string( $this->DataText ) && strncmp( $this->DataText, '$expenc$', 8 ) === 0 )
+            $this->ExpEncryptionStored['data_text'] = $this->DataText;
     }
 
     static function definition()
@@ -234,7 +238,72 @@ class eZContentObjectAttribute extends eZPersistentObject
         {
             return '';
         }
-        return parent::attribute( $attr, $noFunction );
+        $value = parent::attribute( $attr, $noFunction );
+        // An encrypted value (expEncryptionContent): decrypted for a user who may see it, '' for the others; the
+        // stored envelope while the row is written (beforePersistentStore())
+        if ( $this->ExpEncryptionStoring === 0 && is_string( $value ) && strncmp( $value, '$expenc$', 8 ) === 0
+             && class_exists( 'expEncryptionContent' ) && isset( self::definition()['fields'][$attr] ) )
+        {
+            return expEncryptionContent::readField( $this, $attr, $value );
+        }
+        return $value;
+    }
+
+    /**
+     * The value of a field as stored, without decrypting an encrypted one (expEncryptionContent).
+     *
+     * @param string $attr
+     * @return mixed
+     */
+    public function rawAttribute( $attr )
+    {
+        return parent::attribute( $attr );
+    }
+
+    /**
+     * The envelope a field held when the row was read, or null when it was not encrypted.
+     *
+     * @param string $field
+     * @return string|null
+     */
+    public function storedEnvelope( $field )
+    {
+        return isset( $this->ExpEncryptionStored[$field] ) ? $this->ExpEncryptionStored[$field] : null;
+    }
+
+    /**
+     * expPersistentStoreHooks: the stored form of the values (encrypted ones as envelopes) is written.
+     *
+     * @param array|null $fieldFilters
+     */
+    public function beforePersistentStore( $fieldFilters = null )
+    {
+        $this->ExpEncryptionStoring++;
+        if ( $this->ExpEncryptionStoring === 1 && class_exists( 'expEncryptionContent' ) )
+        {
+            try
+            {
+                expEncryptionContent::beforeStore( $this );
+            }
+            catch ( Throwable $e )
+            {
+                $this->ExpEncryptionStoring--;
+                throw $e;
+            }
+        }
+    }
+
+    /**
+     * expPersistentStoreHooks: the row is written.
+     *
+     * @param array|null $fieldFilters
+     */
+    public function afterPersistentStore( $fieldFilters = null )
+    {
+        if ( $this->ExpEncryptionStoring > 0 )
+            $this->ExpEncryptionStoring--;
+        if ( $this->ExpEncryptionStoring === 0 && is_string( $this->DataText ) && strncmp( $this->DataText, '$expenc$', 8 ) === 0 )
+            $this->ExpEncryptionStored['data_text'] = $this->DataText;
     }
 
     /*!
@@ -583,7 +652,12 @@ class eZContentObjectAttribute extends eZPersistentObject
         {
             $this->setInputParameters( $inputParameters );
             $this->setValidationParameters( $validationParameters );
-            $this->IsValid = $dataType->validateObjectAttributeHTTPInput( $http, $base, $this );
+            // a value encrypted in the browser to the site's key (expEncryption): accepted when it decrypts here, without
+            // the datatype's checks of the plain value, which the server only sees in this check
+            if ( class_exists( 'expEncryptionContent' ) && expEncryptionContent::acceptsBrowserEnvelope( $base, $this, false ) )
+                $this->IsValid = eZInputValidator::STATE_ACCEPTED;
+            else
+                $this->IsValid = $dataType->validateObjectAttributeHTTPInput( $http, $base, $this );
             $this->unsetValidationParameters();
             $this->unsetInputParameters();
         }
@@ -712,7 +786,12 @@ class eZContentObjectAttribute extends eZPersistentObject
         {
             $this->setInputParameters( $inputParameters );
             $this->setValidationParameters( $validationParameters );
-            $this->IsValid = $dataType->validateCollectionAttributeHTTPInput( $http, $base, $this );
+            // a value encrypted in the browser to the site's key (expEncryption): accepted when it decrypts here, without
+            // the datatype's checks of the plain value, which the server only sees in this check
+            if ( class_exists( 'expEncryptionContent' ) && expEncryptionContent::acceptsBrowserEnvelope( $base, $this, true ) )
+                $this->IsValid = eZInputValidator::STATE_ACCEPTED;
+            else
+                $this->IsValid = $dataType->validateCollectionAttributeHTTPInput( $http, $base, $this );
             $this->unsetValidationParameters();
             $this->unsetInputParameters();
         }
@@ -1108,6 +1187,9 @@ class eZContentObjectAttribute extends eZPersistentObject
     function title()
     {
         $dataType = $this->dataType();
+        // an encrypted value never goes into the object's name (or its URL alias)
+        if ( $dataType && class_exists( 'expEncryptionContent' ) && ( expEncryptionContent::isEncrypted( $this ) || expEncryptionContent::isProtected( $this ) ) )
+            return '';
         if ( $dataType )
             return $dataType->title( $this );
 
@@ -1190,6 +1272,9 @@ class eZContentObjectAttribute extends eZPersistentObject
     function metaData()
     {
         $dataType = $this->dataType();
+        // an encrypted value gives the search index nothing, its blind index or itself, as its class attribute says
+        if ( $dataType && class_exists( 'expEncryptionContent' ) && ( expEncryptionContent::isEncrypted( $this ) || expEncryptionContent::isProtected( $this ) ) )
+            return expEncryptionContent::metaData( $this );
         if ( $dataType )
             return $dataType->metaData( $this );
         else
@@ -1245,7 +1330,10 @@ class eZContentObjectAttribute extends eZPersistentObject
                 continue;
             }
 
-            $attributeMetaData = $datatype->metaData($attribute);
+            if ( class_exists( 'expEncryptionContent' ) && ( expEncryptionContent::isEncrypted( $attribute ) || expEncryptionContent::isProtected( $attribute ) ) )
+                $attributeMetaData = expEncryptionContent::metaData( $attribute );
+            else
+                $attributeMetaData = $datatype->metaData($attribute);
             if ( $attributeMetaData !== false )
             {
                 if ( !is_array( $attributeMetaData ) )
@@ -1568,6 +1656,12 @@ class eZContentObjectAttribute extends eZPersistentObject
     public $SortKeyInt;
     public $SortKeyString;
     public $DataText;
+
+    /** @var array field => the envelope it held when read (expEncryptionContent) */
+    public $ExpEncryptionStored = array();
+
+    /** @var int depth of the row writes in progress (expPersistentStoreHooks): stored values are answered meanwhile */
+    public $ExpEncryptionStoring = 0;
     public $DataInt;
     public $DataFloat;
 

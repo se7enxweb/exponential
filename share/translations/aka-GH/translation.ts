@@ -676,6 +676,34 @@
         <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
         <translation>Sɛ wopia Yoo a, saa mmeaeɛ yi fi kuo no mu. Emu nsɛm API ne GraphQL adwumayɛfoɔ kora wɔn sɛ mmeaeɛ dedaw a ɛkenkan null kosi nsakraeɛ foforɔ a ɛdi hɔ no, afei wɔayera:</translation>
     </message>
+    <message>
+        <source>Encrypt</source>
+        <translation>Hintaw</translation>
+    </message>
+    <message>
+        <source>Exact match only</source>
+        <translation>Deɛ ɛhyia pɛpɛɛpɛ nkoaa</translation>
+    </message>
+    <message>
+        <source>Not indexed</source>
+        <translation>Wɔnhyɛɛ no index mu</translation>
+    </message>
+    <message>
+        <source>Plain text (the index is not encrypted)</source>
+        <translation>Nkyerɛwee hunu (wɔnhintaw index no)</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Hwehwɛ</translation>
+    </message>
+    <message>
+        <source>Store the values of this attribute encrypted. Only users with the policy encryption/decrypt see them; search, sorting and object names do not use them.</source>
+        <translation>Sie su yi mu botaeɛ a wɔahintaw. Nnipa a wɔwɔ nhyehyɛeɛ mmara encryption/decrypt nkoaa na wohu; nhwehwɛmu, nhyehyɛeɛ ne adeɛ din mfa nni dwuma.</translation>
+    </message>
+    <message>
+        <source>What the search index gets of an encrypted value.</source>
+        <translation>Deɛ nhwehwɛmu index no nya fi botaeɛ a wɔahintaw mu.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>
@@ -15536,6 +15564,14 @@ Makyerɛ: Wɔrenyi boa no afi mu a wɔde ahyɛ mu.</translation>
     <message>
         <source>What the installation reports to install.exponential.earth, the last report, and the switch.</source>
         <translation>Nea nhyehyɛe yi bɔ ho amanneɛ kɔma install.exponential.earth, amanneɛbɔ a etwa to, ne bue ne to no.</translation>
+    </message>
+    <message>
+        <source>Encrypted attributes and form submissions, the keys, the drivers, the self-test and the audit.</source>
+        <translation>Su ne fɔm a wɔde amane a wɔahintaw, nsafoa, dwumadie akwan, ankasa-nhwɛsoɔ ne nhwehwɛmu.</translation>
+    </message>
+    <message>
+        <source>Encryption</source>
+        <translation>Nkyerɛwdeɛ a ɛhintaw</translation>
     </message>
 </context>
 <context>
@@ -87993,6 +88029,580 @@ Esɛ sɛ wosesa nkɔmmɔbea no kuo de swap dwumadie no di dwuma.</translation>
     <message>
         <source>The setting could not be written to %file.</source>
         <translation>Wɔantumi ankyerɛw nhyehyɛe no angu %file mu.</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/encryption</name>
+    <message>
+        <source>%count checks failed</source>
+        <translation>Nhwehwɛmu %count anyɛ yie</translation>
+    </message>
+    <message>
+        <source>%count orders wait: ./console exp:encryption:shop:reencrypt --shop=%siteaccess --apply</source>
+        <translation>Ahyɛdeɛ %count retwɛn: ./console exp:encryption:shop:reencrypt --shop=%siteaccess --apply</translation>
+    </message>
+    <message>
+        <source>%count orders were rewritten.</source>
+        <translation>Wɔasan akyerɛw ahyɛdeɛ %count.</translation>
+    </message>
+    <message>
+        <source>%count records</source>
+        <translation>Nkrataa %count</translation>
+    </message>
+    <message>
+        <source>%days days</source>
+        <translation>Nna %days</translation>
+    </message>
+    <message>
+        <source>A notice with a link</source>
+        <translation>Nkaeɛ a link wɔ mu</translation>
+    </message>
+    <message>
+        <source>Account data: name, e-mail, addresses, phone, company, VAT id</source>
+        <translation>Akawnt nsɛm: din, e-mail, address ahodoɔ, fon, adwumakuo, VAT nɔma</translation>
+    </message>
+    <message>
+        <source>Add a public key</source>
+        <translation>Fa safoa a ɛda adi ka ho</translation>
+    </message>
+    <message>
+        <source>Add the key</source>
+        <translation>Fa safoa no ka ho</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Ne nyinaa</translation>
+    </message>
+    <message>
+        <source>An OpenPGP public key block, an SSH public key line (ssh-ed25519 or ssh-rsa) or an X.509 certificate (PEM). Never a private key.</source>
+        <translation>OpenPGP safoa a ɛda adi bloko, SSH safoa a ɛda adi nsensanee (ssh-ed25519 anaa ssh-rsa) anaa X.509 krataa (PEM). Ɛnyɛ safoa kokoam da.</translation>
+    </message>
+    <message>
+        <source>As rendered</source>
+        <translation>Sɛdeɛ ɛda adi</translation>
+    </message>
+    <message>
+        <source>Attribute</source>
+        <translation>Su</translation>
+    </message>
+    <message>
+        <source>Audit</source>
+        <translation>Nhwehwɛmu</translation>
+    </message>
+    <message>
+        <source>Back up the secret store key</source>
+        <translation>Yɛ kokoam sieɛ safoa no ho mmɔho</translation>
+    </message>
+    <message>
+        <source>Check</source>
+        <translation>Nhwɛsoɔ</translation>
+    </message>
+    <message>
+        <source>Choose a driver and a kind of key.</source>
+        <translation>Yi dwumadie kwan ne safoa ahodoɔ.</translation>
+    </message>
+    <message>
+        <source>Choose the kind of key and paste its public part.</source>
+        <translation>Yi safoa ahodoɔ no na fa ne fa a ɛda adi hyɛ mu.</translation>
+    </message>
+    <message>
+        <source>Class</source>
+        <translation>Kuo</translation>
+    </message>
+    <message>
+        <source>Class attributes, form submissions and values of extensions stored encrypted, readable only with the policy encryption/decrypt. The keys live in the secret store.</source>
+        <translation>Kuo su, fɔm a wɔde amane ne extension botaeɛ a wɔahintaw de asie, wotumi kenkan no nhyehyɛeɛ mmara encryption/decrypt nkoaa so. Safoa no wɔ kokoam sieɛ mu.</translation>
+    </message>
+    <message>
+        <source>Context</source>
+        <translation>Nsɛm a atwa ho ahyia</translation>
+    </message>
+    <message>
+        <source>Create the tables</source>
+        <translation>Yɛ tebul ahodoɔ no</translation>
+    </message>
+    <message>
+        <source>Default driver</source>
+        <translation>Dwumadie kwan a ɛdi kan</translation>
+    </message>
+    <message>
+        <source>Detail</source>
+        <translation>Nsɛm mu</translation>
+    </message>
+    <message>
+        <source>Does</source>
+        <translation>Tumi yɛ</translation>
+    </message>
+    <message>
+        <source>Driver</source>
+        <translation>Dwumadie kwan</translation>
+    </message>
+    <message>
+        <source>Drivers</source>
+        <translation>Dwumadie akwan</translation>
+    </message>
+    <message>
+        <source>E-mail search</source>
+        <translation>E-mail nhwehwɛmu</translation>
+    </message>
+    <message>
+        <source>Encrypt the orders of this siteaccess</source>
+        <translation>Hintaw wɛbsaet kwan yi ahyɛdeɛ</translation>
+    </message>
+    <message>
+        <source>Encrypted class attributes</source>
+        <translation>Kuo su a wɔahintaw</translation>
+    </message>
+    <message>
+        <source>Encryption</source>
+        <translation>Nkyerɛwdeɛ a ɛhintaw</translation>
+    </message>
+    <message>
+        <source>Encryption audit</source>
+        <translation>Nkyerɛwdeɛ a ɛhintaw nhwehwɛmu</translation>
+    </message>
+    <message>
+        <source>Enter your password to change the shop encryption.</source>
+        <translation>Hyɛ w'ahintasɛm na sesa sotɔɔ no nkyerɛwdeɛ a ɛhintaw.</translation>
+    </message>
+    <message>
+        <source>Every check passed</source>
+        <translation>Nhwehwɛmu biara yɛɛ yie</translation>
+    </message>
+    <message>
+        <source>Exact match only (customer list and lookups keep working)</source>
+        <translation>Deɛ ɛhyia pɛpɛɛpɛ nkoaa (adetɔfoɔ din krataa ne nhwehwɛmu kɔ so yɛ adwuma)</translation>
+    </message>
+    <message>
+        <source>Extra data of the account handler</source>
+        <translation>Akawnt sohwɛfoɔ nsɛm foforɔ</translation>
+    </message>
+    <message>
+        <source>Fields</source>
+        <translation>Mpɔtam</translation>
+    </message>
+    <message>
+        <source>Fingerprint</source>
+        <translation>Nsateaa nsɛnkyerɛnne</translation>
+    </message>
+    <message>
+        <source>Id</source>
+        <translation>ID</translation>
+    </message>
+    <message>
+        <source>If I switch it off: yes, decrypt the stored orders of this siteaccess</source>
+        <translation>Sɛ medum a: aane, bue wɛbsaet kwan yi ahyɛdeɛ a wɔasie no</translation>
+    </message>
+    <message>
+        <source>Key</source>
+        <translation>Safoa</translation>
+    </message>
+    <message>
+        <source>Key pair</source>
+        <translation>Safoa mmienu</translation>
+    </message>
+    <message>
+        <source>Keys</source>
+        <translation>Nsafoa</translation>
+    </message>
+    <message>
+        <source>Keys made, settings changed, values re-encrypted, and a summary of the decryptions of each request. Never a value, a key or an envelope. The same lines are in %file.</source>
+        <translation>Nsafoa a wɔayɛ, nhyehyɛeɛ a wɔasesa, botaeɛ a wɔasan ahintaw, ne abisadeɛ biara mu nkyerɛwdeɛ a wɔabue no tiawa. Ɛnyɛ botaeɛ, safoa anaa kotoku da. Nsensanee koro no ara wɔ %file mu.</translation>
+    </message>
+    <message>
+        <source>Kind</source>
+        <translation>Ahodoɔ</translation>
+    </message>
+    <message>
+        <source>Label</source>
+        <translation>Ntamadeɛ</translation>
+    </message>
+    <message>
+        <source>Made</source>
+        <translation>Wɔyɛeɛ</translation>
+    </message>
+    <message>
+        <source>Make a key</source>
+        <translation>Yɛ safoa</translation>
+    </message>
+    <message>
+        <source>Make the key</source>
+        <translation>Yɛ safoa no</translation>
+    </message>
+    <message>
+        <source>My encryption keys</source>
+        <translation>Me nkyerɛwdeɛ a ɛhintaw nsafoa</translation>
+    </message>
+    <message>
+        <source>No class attribute is encrypted yet.</source>
+        <translation>Wɔnhintawee kuo su biara da.</translation>
+    </message>
+    <message>
+        <source>No key yet. The site key is made on the first encryption.</source>
+        <translation>Safoa biara nni hɔ da. Wɔyɛ wɛbsaet safoa no wɔ ahintaw a ɛdi kan no mu.</translation>
+    </message>
+    <message>
+        <source>No record yet.</source>
+        <translation>Krataa biara nni hɔ da.</translation>
+    </message>
+    <message>
+        <source>Not a public key of that kind.</source>
+        <translation>Ɛnyɛ saa ahodoɔ no safoa a ɛda adi.</translation>
+    </message>
+    <message>
+        <source>Not kept</source>
+        <translation>Wɔansie</translation>
+    </message>
+    <message>
+        <source>Noted: the secret store key is backed up.</source>
+        <translation>Wɔakyerɛw: wɔayɛ kokoam sieɛ safoa no ho mmɔho.</translation>
+    </message>
+    <message>
+        <source>Operation</source>
+        <translation>Dwumadie</translation>
+    </message>
+    <message>
+        <source>Option texts of basket and order items (e.g. an engraving)</source>
+        <translation>Nkɛntɛnsoɔ ne ahyɛdeɛ nneɛma mu apɛdeɛ nkyerɛwee (sɛ nkyerɛwee a wɔasen)</translation>
+    </message>
+    <message>
+        <source>Order mails</source>
+        <translation>Ahyɛdeɛ mail</translation>
+    </message>
+    <message>
+        <source>Order mails to receivers without a key</source>
+        <translation>Ahyɛdeɛ mail kɔ nnipa a wonni safoa</translation>
+    </message>
+    <message>
+        <source>Owner</source>
+        <translation>Wura</translation>
+    </message>
+    <message>
+        <source>PHP</source>
+        <translation>PHP</translation>
+    </message>
+    <message>
+        <source>Pages with decrypted values</source>
+        <translation>Krataafa a botaeɛ a wɔabue wom</translation>
+    </message>
+    <message>
+        <source>Public key</source>
+        <translation>Safoa a ɛda adi</translation>
+    </message>
+    <message>
+        <source>Remove personal data after (days, 0: keep)</source>
+        <translation>Yi ankasa nsɛm firi hɔ akyi (nna, 0: sie)</translation>
+    </message>
+    <message>
+        <source>Result</source>
+        <translation>Nea efiri mu ba</translation>
+    </message>
+    <message>
+        <source>Retention</source>
+        <translation>Sieɛ berɛ</translation>
+    </message>
+    <message>
+        <source>Retire</source>
+        <translation>Gyae ne dwumadie</translation>
+    </message>
+    <message>
+        <source>Revoke</source>
+        <translation>Twe san</translation>
+    </message>
+    <message>
+        <source>Run the self-test</source>
+        <translation>Yɛ ankasa-nhwɛsoɔ</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Sie</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Hwehwɛ</translation>
+    </message>
+    <message>
+        <source>Secret</source>
+        <translation>Kokoam</translation>
+    </message>
+    <message>
+        <source>Secret parts are in the secret store and never shown. A retired key still decrypts what it encrypted.</source>
+        <translation>Kokoam afa no wɔ kokoam sieɛ mu na wɔnkyerɛ da. Safoa a wɔagyae ne dwumadie da so bue deɛ ɛhintaw.</translation>
+    </message>
+    <message>
+        <source>Secret store</source>
+        <translation>Kokoam sieɛ</translation>
+    </message>
+    <message>
+        <source>Secret: encrypts and decrypts (the site key). Key pair: anyone with the public part encrypts, only this site decrypts. Signing: signatures.</source>
+        <translation>Kokoam: ɛhintaw na ɛbue (wɛbsaet safoa). Safoa mmienu: obiara a ɔwɔ fa a ɛda adi tumi hintaw, wɛbsaet yi nkoaa na ɛbue. Nsaano: nsaano ahodoɔ.</translation>
+    </message>
+    <message>
+        <source>Self-test</source>
+        <translation>Ankasa-nhwɛsoɔ</translation>
+    </message>
+    <message>
+        <source>Setup</source>
+        <translation>Ahosiesie</translation>
+    </message>
+    <message>
+        <source>Shop encryption</source>
+        <translation>Sotɔɔ nkyerɛwdeɛ a ɛhintaw</translation>
+    </message>
+    <message>
+        <source>Shop encryption of %siteaccess</source>
+        <translation>%siteaccess sotɔɔ nkyerɛwdeɛ a ɛhintaw</translation>
+    </message>
+    <message>
+        <source>Signing</source>
+        <translation>Nsaano</translation>
+    </message>
+    <message>
+        <source>Site key</source>
+        <translation>Wɛbsaet safoa</translation>
+    </message>
+    <message>
+        <source>Siteaccess</source>
+        <translation>Wɛbsaet kwan</translation>
+    </message>
+    <message>
+        <source>Siteaccesses</source>
+        <translation>Wɛbsaet akwan</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Gyinabea</translation>
+    </message>
+    <message>
+        <source>Switching off decrypts the stored orders of %siteaccess. Tick the confirmation to do it.</source>
+        <translation>Sɛ wodum a, ɛbue %siteaccess ahyɛdeɛ a wɔasie no. Hyɛ adansedie no agyirae na yɛ.</translation>
+    </message>
+    <message>
+        <source>Switching on encrypts the existing orders too, in the background when the job queue runs. Payment gateways and order mails get the order before it is stored.</source>
+        <translation>Sɛ wosɔ a, ɛhintaw ahyɛdeɛ a ɛwɔ hɔ dada nso, wɔ akyire berɛ a adwuma ntoatoasoɔ no reyɛ adwuma. Sika tua akwan ne ahyɛdeɛ mail nya ahyɛdeɛ no ansa na wɔasie.</translation>
+    </message>
+    <message>
+        <source>Tables are missing</source>
+        <translation>Tebul ahodoɔ nni hɔ</translation>
+    </message>
+    <message>
+        <source>That is a private key. Paste only the public key; keep the private key to yourself.</source>
+        <translation>Ɛno yɛ safoa kokoam. Fa safoa a ɛda adi nkoaa hyɛ mu; kora safoa kokoam no ma wo ho.</translation>
+    </message>
+    <message>
+        <source>The encryption system needs its tables and the secret store. ./console exp:upgrade --apply creates them, or:</source>
+        <translation>Nkyerɛwdeɛ a ɛhintaw nhyehyɛeɛ no hia ne tebul ahodoɔ ne kokoam sieɛ no. ./console exp:upgrade --apply yɛ wɔn, anaa:</translation>
+    </message>
+    <message>
+        <source>The existing orders are rewritten in the background (Setup &gt; Job queue).</source>
+        <translation>Wɔsan kyerɛw ahyɛdeɛ a ɛwɔ hɔ dada wɔ akyire (Ahosiesie &gt; Adwuma ntoatoasoɔ).</translation>
+    </message>
+    <message>
+        <source>The key %id is retired: it still decrypts what it encrypted, nothing new is encrypted with it.</source>
+        <translation>Wɔagyae safoa %id dwumadie: ɛda so bue deɛ ɛhintaw, wɔmfa nhintaw hwee foforɔ.</translation>
+    </message>
+    <message>
+        <source>The key %id was added.</source>
+        <translation>Wɔde safoa %id aka ho.</translation>
+    </message>
+    <message>
+        <source>The key %id was made. Its secret part is in the secret store: back up the secret store key with the database.</source>
+        <translation>Wɔayɛ safoa %id. Ne kokoam fa wɔ kokoam sieɛ mu: yɛ kokoam sieɛ safoa no ho mmɔho ka database no ho.</translation>
+    </message>
+    <message>
+        <source>The key %id was revoked: nothing is encrypted to it any more.</source>
+        <translation>Wɔatwe safoa %id asan: wɔnhintaw hwee mma no bio.</translation>
+    </message>
+    <message>
+        <source>The key %key was made automatically. Every encrypted value depends on the secret store key (EXP_SECRET_KEY or var/secrets/exp_secret.key): keep a copy of it with every database backup, in a safe place of its own.</source>
+        <translation>Wɔyɛɛ safoa %key ankasa. Botaeɛ biara a wɔahintaw gyina kokoam sieɛ safoa no so (EXP_SECRET_KEY anaa var/secrets/exp_secret.key): kora ne mfoni ka database mmɔho biara ho, wɔ baabi a ɛho tɔ ne ho.</translation>
+    </message>
+    <message>
+        <source>The key could not be kept.</source>
+        <translation>Wɔantumi ansie safoa no.</translation>
+    </message>
+    <message>
+        <source>The key could not be made: %reason</source>
+        <translation>Wɔantumi anyɛ safoa no: %reason</translation>
+    </message>
+    <message>
+        <source>The key is backed up</source>
+        <translation>Wɔayɛ safoa no ho mmɔho</translation>
+    </message>
+    <message>
+        <source>The personal data of the orders of a shop siteaccess stored encrypted under its own key. Off by default; one switch per siteaccess.</source>
+        <translation>Sotɔɔ wɛbsaet kwan ahyɛdeɛ mu ankasa nsɛm a wɔahintaw de ne ankasa safoa asie. Ɛdum mfiaseɛ; nsɔfoɔ baako ma wɛbsaet kwan biara.</translation>
+    </message>
+    <message>
+        <source>The settings could not be written: %reason</source>
+        <translation>Wɔantumi ankyerɛw nhyehyɛeɛ no: %reason</translation>
+    </message>
+    <message>
+        <source>The shop encryption of %siteaccess was saved.</source>
+        <translation>Wɔasie %siteaccess sotɔɔ nkyerɛwdeɛ a ɛhintaw.</translation>
+    </message>
+    <message>
+        <source>The siteaccess’s own key (made on first use)</source>
+        <translation>Wɛbsaet kwan no ankasa safoa (wɔyɛ no dwumadie a ɛdi kan mu)</translation>
+    </message>
+    <message>
+        <source>The table exp_encryption_audit is missing: ./console exp:upgrade --apply.</source>
+        <translation>Tebul exp_encryption_audit nni hɔ: ./console exp:upgrade --apply.</translation>
+    </message>
+    <message>
+        <source>The tables were created.</source>
+        <translation>Wɔayɛ tebul ahodoɔ no.</translation>
+    </message>
+    <message>
+        <source>Tick the box beside the key to retire it.</source>
+        <translation>Hyɛ adaka a ɛwɔ safoa no nkyɛn agyirae na gyae ne dwumadie.</translation>
+    </message>
+    <message>
+        <source>Time</source>
+        <translation>Berɛ</translation>
+    </message>
+    <message>
+        <source>Turned on with the Encrypt checkbox of the class edit. ./console exp:encryption:reencrypt --class-attribute=&lt;id&gt; --apply encrypts the values stored before.</source>
+        <translation>Wɔde kuo nsesaeɛ mu Hintaw adaka no na ɛsɔ. ./console exp:encryption:reencrypt --class-attribute=&lt;id&gt; --apply hintaw botaeɛ a wɔasie ansa.</translation>
+    </message>
+    <message>
+        <source>User</source>
+        <translation>Ɔdefoɔ</translation>
+    </message>
+    <message>
+        <source>Uses</source>
+        <translation>Ɛde di dwuma</translation>
+    </message>
+    <message>
+        <source>Values</source>
+        <translation>Botaeɛ</translation>
+    </message>
+    <message>
+        <source>When</source>
+        <translation>Berɛ bɛn</translation>
+    </message>
+    <message>
+        <source>Yes, retire %id</source>
+        <translation>Aane, gyae %id dwumadie</translation>
+    </message>
+    <message>
+        <source>You have no key yet.</source>
+        <translation>Wonni safoa biara da.</translation>
+    </message>
+    <message>
+        <source>Your password (verify it’s you)</source>
+        <translation>W'ahintasɛm (si so dua sɛ wo ne no)</translation>
+    </message>
+    <message>
+        <source>Your public keys: mail and values for you are encrypted to them, and only you can read them with your private key.</source>
+        <translation>Wo nsafoa a ɛda adi: wɔde hintaw mail ne botaeɛ a ɛma wo, na wo nkoaa na wotumi de wo safoa kokoam kenkan.</translation>
+    </message>
+    <message>
+        <source>active</source>
+        <translation>ɛreyɛ adwuma</translation>
+    </message>
+    <message>
+        <source>and the table exp_encryption_audit</source>
+        <translation>ne tebul exp_encryption_audit</translation>
+    </message>
+    <message>
+        <source>as rendered</source>
+        <translation>sɛdeɛ ɛda adi</translation>
+    </message>
+    <message>
+        <source>available</source>
+        <translation>ɛwɔ hɔ</translation>
+    </message>
+    <message>
+        <source>cached like any page</source>
+        <translation>wɔakora sɛ krataafa biara</translation>
+    </message>
+    <message>
+        <source>encrypted or notice</source>
+        <translation>wɔahintaw anaa nkaeɛ</translation>
+    </message>
+    <message>
+        <source>exact match only</source>
+        <translation>deɛ ɛhyia pɛpɛɛpɛ nkoaa</translation>
+    </message>
+    <message>
+        <source>fail</source>
+        <translation>anyɛ yie</translation>
+    </message>
+    <message>
+        <source>kept</source>
+        <translation>wɔasie</translation>
+    </message>
+    <message>
+        <source>kept by no cache</source>
+        <translation>cache biara nnkora</translation>
+    </message>
+    <message>
+        <source>kept by the browser only</source>
+        <translation>browser no nkoaa na ɛkora</translation>
+    </message>
+    <message>
+        <source>key file</source>
+        <translation>safoa fael</translation>
+    </message>
+    <message>
+        <source>made on the first encryption</source>
+        <translation>wɔyɛ no ahintaw a ɛdi kan mu</translation>
+    </message>
+    <message>
+        <source>missing</source>
+        <translation>ɛnni hɔ</translation>
+    </message>
+    <message>
+        <source>not available</source>
+        <translation>ɛnni hɔ mma dwumadie</translation>
+    </message>
+    <message>
+        <source>not indexed</source>
+        <translation>wɔnhyɛɛ no index mu</translation>
+    </message>
+    <message>
+        <source>off</source>
+        <translation>adum</translation>
+    </message>
+    <message>
+        <source>off: nothing new is encrypted</source>
+        <translation>adum: wɔnhintaw hwee foforɔ</translation>
+    </message>
+    <message>
+        <source>on</source>
+        <translation>asɔ</translation>
+    </message>
+    <message>
+        <source>pass</source>
+        <translation>ɛyɛɛ yie</translation>
+    </message>
+    <message>
+        <source>plain text</source>
+        <translation>nkyerɛwee hunu</translation>
+    </message>
+    <message>
+        <source>ready</source>
+        <translation>ayɛ krado</translation>
+    </message>
+    <message>
+        <source>retired</source>
+        <translation>wɔagyae ne dwumadie</translation>
+    </message>
+    <message>
+        <source>revoked</source>
+        <translation>wɔatwe asan</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/encryption</name>
+    <message>
+        <source>This value is encrypted. Sign in to read it: %url</source>
+        <translation>Wɔahintaw botaeɛ yi. Kɔ mu na kenkan: %url</translation>
+    </message>
+    <message>
+        <source>Your order %number was received. Its details are kept encrypted; read them after signing in: %url</source>
+        <translation>Yɛanya w'ahyɛdeɛ %number. Wɔahintaw ne nsɛm mu de asie; kɔ mu na kenkan: %url</translation>
     </message>
 </context>
 </TS>

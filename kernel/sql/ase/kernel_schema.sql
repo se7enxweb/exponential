@@ -2570,3 +2570,65 @@ ALTER TABLE exp_urlmap_batch_item ADD CONSTRAINT PK_exp_urlmap_batch_item PRIMAR
 go
 CREATE INDEX exp_urlmap_batch_item_batch ON exp_urlmap_batch_item (batch_id, seq)
 go
+
+CREATE TABLE exp_encryption_key (
+  algorithm UNIVARCHAR(48) DEFAULT '' NOT NULL,
+  created INT DEFAULT 0 NOT NULL,
+  creator_id INT DEFAULT 0 NOT NULL,
+  driver UNIVARCHAR(32) DEFAULT '' NOT NULL,
+  fingerprint UNIVARCHAR(128) DEFAULT '' NOT NULL,
+  id INT IDENTITY NOT NULL,
+  key_id UNIVARCHAR(64) DEFAULT '' NOT NULL,
+  kind UNIVARCHAR(16) DEFAULT '' NOT NULL,
+  label UNIVARCHAR(255) DEFAULT '' NOT NULL,
+  modified INT DEFAULT 0 NOT NULL,
+  owner UNIVARCHAR(64) DEFAULT 'site' NOT NULL,
+  public_key UNITEXT NULL,
+  secret_name UNIVARCHAR(128) DEFAULT '' NOT NULL,
+  status UNIVARCHAR(16) DEFAULT 'active' NOT NULL
+)
+go
+ALTER TABLE exp_encryption_key ADD CONSTRAINT PK_exp_encryption_key PRIMARY KEY (id)
+go
+CREATE UNIQUE INDEX exp_encryption_key_key_id ON exp_encryption_key (key_id)
+go
+CREATE INDEX exp_encryption_key_owner ON exp_encryption_key (owner, status)
+go
+
+CREATE TABLE exp_encryption_setting (
+  id INT IDENTITY NOT NULL,
+  modified INT DEFAULT 0 NOT NULL,
+  modifier_id INT DEFAULT 0 NOT NULL,
+  ref_id INT DEFAULT 0 NOT NULL,
+  scope UNIVARCHAR(32) DEFAULT '' NOT NULL,
+  settings UNITEXT NULL,
+  version INT DEFAULT 0 NOT NULL
+)
+go
+ALTER TABLE exp_encryption_setting ADD CONSTRAINT PK_exp_encryption_setting PRIMARY KEY (id)
+go
+CREATE UNIQUE INDEX exp_encryption_setting_ref ON exp_encryption_setting (scope, ref_id, version)
+go
+
+CREATE TABLE exp_encryption_audit (
+  context UNIVARCHAR(64) DEFAULT '' NOT NULL,
+  created INT DEFAULT 0 NOT NULL,
+  details UNITEXT NULL,
+  driver UNIVARCHAR(32) DEFAULT '' NOT NULL,
+  id INT IDENTITY NOT NULL,
+  ip_hash UNIVARCHAR(64) DEFAULT '' NOT NULL,
+  item_count INT DEFAULT 0 NOT NULL,
+  key_id UNIVARCHAR(64) DEFAULT '' NOT NULL,
+  object_id INT DEFAULT 0 NOT NULL,
+  operation UNIVARCHAR(32) DEFAULT '' NOT NULL,
+  result UNIVARCHAR(16) DEFAULT '' NOT NULL,
+  siteaccess UNIVARCHAR(64) DEFAULT '' NOT NULL,
+  user_id INT DEFAULT 0 NOT NULL
+)
+go
+ALTER TABLE exp_encryption_audit ADD CONSTRAINT PK_exp_encryption_audit PRIMARY KEY (id)
+go
+CREATE INDEX exp_encryption_audit_created ON exp_encryption_audit (created)
+go
+CREATE INDEX exp_encryption_audit_op ON exp_encryption_audit (operation, created)
+go

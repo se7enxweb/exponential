@@ -674,6 +674,34 @@
         <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
         <translation>Kada pritisnete U redu, ova polja napuštaju klasu. Klijenti API-ja sadržaja i GraphQL-a zadržavaju ih kao zastarjela polja koja čitaju null do sljedećeg izdanja, a zatim nestaju:</translation>
     </message>
+    <message>
+        <source>Encrypt</source>
+        <translation>Šifriraj</translation>
+    </message>
+    <message>
+        <source>Exact match only</source>
+        <translation>Samo tačno podudaranje</translation>
+    </message>
+    <message>
+        <source>Not indexed</source>
+        <translation>Nije indeksirano</translation>
+    </message>
+    <message>
+        <source>Plain text (the index is not encrypted)</source>
+        <translation>Običan tekst (indeks nije šifriran)</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Pretraga</translation>
+    </message>
+    <message>
+        <source>Store the values of this attribute encrypted. Only users with the policy encryption/decrypt see them; search, sorting and object names do not use them.</source>
+        <translation>Vrijednosti ovog atributa čuvaj šifrirane. Vide ih samo korisnici s pravilom encryption/decrypt; pretraga, sortiranje i nazivi objekata ih ne koriste.</translation>
+    </message>
+    <message>
+        <source>What the search index gets of an encrypted value.</source>
+        <translation>Šta indeks pretrage dobija od šifrirane vrijednosti.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>
@@ -15475,6 +15503,14 @@ Napomena: paketi neće biti deinstalirani.</translation>
     <message>
         <source>What the installation reports to install.exponential.earth, the last report, and the switch.</source>
         <translation>Šta instalacija prijavljuje na install.exponential.earth, posljednji izvještaj i prekidač.</translation>
+    </message>
+    <message>
+        <source>Encrypted attributes and form submissions, the keys, the drivers, the self-test and the audit.</source>
+        <translation>Šifrirani atributi i poslani obrasci, ključevi, drajveri, samotest i revizija.</translation>
+    </message>
+    <message>
+        <source>Encryption</source>
+        <translation>Šifriranje</translation>
     </message>
 </context>
 <context>
@@ -88023,6 +88059,580 @@ Klasu čvora morat ćete promijeniti pomoću funkcije zamjene.</translation>
     <message>
         <source>The setting could not be written to %file.</source>
         <translation>Postavka se nije mogla upisati u %file.</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/encryption</name>
+    <message>
+        <source>%count checks failed</source>
+        <translation>%count provjera nije uspjelo</translation>
+    </message>
+    <message>
+        <source>%count orders wait: ./console exp:encryption:shop:reencrypt --shop=%siteaccess --apply</source>
+        <translation>%count narudžbi čeka: ./console exp:encryption:shop:reencrypt --shop=%siteaccess --apply</translation>
+    </message>
+    <message>
+        <source>%count orders were rewritten.</source>
+        <translation>%count narudžbi je prepisano.</translation>
+    </message>
+    <message>
+        <source>%count records</source>
+        <translation>%count zapisa</translation>
+    </message>
+    <message>
+        <source>%days days</source>
+        <translation>%days dana</translation>
+    </message>
+    <message>
+        <source>A notice with a link</source>
+        <translation>Obavještenje s linkom</translation>
+    </message>
+    <message>
+        <source>Account data: name, e-mail, addresses, phone, company, VAT id</source>
+        <translation>Podaci računa: ime, e-mail, adrese, telefon, firma, PDV broj</translation>
+    </message>
+    <message>
+        <source>Add a public key</source>
+        <translation>Dodaj javni ključ</translation>
+    </message>
+    <message>
+        <source>Add the key</source>
+        <translation>Dodaj ključ</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Sve</translation>
+    </message>
+    <message>
+        <source>An OpenPGP public key block, an SSH public key line (ssh-ed25519 or ssh-rsa) or an X.509 certificate (PEM). Never a private key.</source>
+        <translation>Blok javnog OpenPGP ključa, red javnog SSH ključa (ssh-ed25519 ili ssh-rsa) ili X.509 certifikat (PEM). Nikada privatni ključ.</translation>
+    </message>
+    <message>
+        <source>As rendered</source>
+        <translation>Kako je prikazano</translation>
+    </message>
+    <message>
+        <source>Attribute</source>
+        <translation>Atribut</translation>
+    </message>
+    <message>
+        <source>Audit</source>
+        <translation>Revizija</translation>
+    </message>
+    <message>
+        <source>Back up the secret store key</source>
+        <translation>Napravi sigurnosnu kopiju ključa spremišta tajni</translation>
+    </message>
+    <message>
+        <source>Check</source>
+        <translation>Provjera</translation>
+    </message>
+    <message>
+        <source>Choose a driver and a kind of key.</source>
+        <translation>Odaberite drajver i vrstu ključa.</translation>
+    </message>
+    <message>
+        <source>Choose the kind of key and paste its public part.</source>
+        <translation>Odaberite vrstu ključa i zalijepite njegov javni dio.</translation>
+    </message>
+    <message>
+        <source>Class</source>
+        <translation>Klasa</translation>
+    </message>
+    <message>
+        <source>Class attributes, form submissions and values of extensions stored encrypted, readable only with the policy encryption/decrypt. The keys live in the secret store.</source>
+        <translation>Atributi klasa, poslani obrasci i vrijednosti ekstenzija čuvaju se šifrirani, čitljivi samo uz pravilo encryption/decrypt. Ključevi su u spremištu tajni.</translation>
+    </message>
+    <message>
+        <source>Context</source>
+        <translation>Kontekst</translation>
+    </message>
+    <message>
+        <source>Create the tables</source>
+        <translation>Kreiraj tabele</translation>
+    </message>
+    <message>
+        <source>Default driver</source>
+        <translation>Zadani drajver</translation>
+    </message>
+    <message>
+        <source>Detail</source>
+        <translation>Detalji</translation>
+    </message>
+    <message>
+        <source>Does</source>
+        <translation>Mogućnosti</translation>
+    </message>
+    <message>
+        <source>Driver</source>
+        <translation>Drajver</translation>
+    </message>
+    <message>
+        <source>Drivers</source>
+        <translation>Drajveri</translation>
+    </message>
+    <message>
+        <source>E-mail search</source>
+        <translation>Pretraga po e-mailu</translation>
+    </message>
+    <message>
+        <source>Encrypt the orders of this siteaccess</source>
+        <translation>Šifriraj narudžbe ovog pristupa web-stranici</translation>
+    </message>
+    <message>
+        <source>Encrypted class attributes</source>
+        <translation>Šifrirani atributi klasa</translation>
+    </message>
+    <message>
+        <source>Encryption</source>
+        <translation>Šifriranje</translation>
+    </message>
+    <message>
+        <source>Encryption audit</source>
+        <translation>Revizija šifriranja</translation>
+    </message>
+    <message>
+        <source>Enter your password to change the shop encryption.</source>
+        <translation>Unesite lozinku da biste promijenili šifriranje prodavnice.</translation>
+    </message>
+    <message>
+        <source>Every check passed</source>
+        <translation>Sve provjere su prošle</translation>
+    </message>
+    <message>
+        <source>Exact match only (customer list and lookups keep working)</source>
+        <translation>Samo tačno podudaranje (lista kupaca i pretrage i dalje rade)</translation>
+    </message>
+    <message>
+        <source>Extra data of the account handler</source>
+        <translation>Dodatni podaci rukovaoca računom</translation>
+    </message>
+    <message>
+        <source>Fields</source>
+        <translation>Polja</translation>
+    </message>
+    <message>
+        <source>Fingerprint</source>
+        <translation>Otisak</translation>
+    </message>
+    <message>
+        <source>Id</source>
+        <translation>ID</translation>
+    </message>
+    <message>
+        <source>If I switch it off: yes, decrypt the stored orders of this siteaccess</source>
+        <translation>Ako ga isključim: da, dešifriraj sačuvane narudžbe ovog pristupa web-stranici</translation>
+    </message>
+    <message>
+        <source>Key</source>
+        <translation>Ključ</translation>
+    </message>
+    <message>
+        <source>Key pair</source>
+        <translation>Par ključeva</translation>
+    </message>
+    <message>
+        <source>Keys</source>
+        <translation>Ključevi</translation>
+    </message>
+    <message>
+        <source>Keys made, settings changed, values re-encrypted, and a summary of the decryptions of each request. Never a value, a key or an envelope. The same lines are in %file.</source>
+        <translation>Kreirani ključevi, promijenjene postavke, ponovo šifrirane vrijednosti i sažetak dešifriranja svakog zahtjeva. Nikada vrijednost, ključ ili omotnica. Isti redovi su u %file.</translation>
+    </message>
+    <message>
+        <source>Kind</source>
+        <translation>Vrsta</translation>
+    </message>
+    <message>
+        <source>Label</source>
+        <translation>Oznaka</translation>
+    </message>
+    <message>
+        <source>Made</source>
+        <translation>Kreiran</translation>
+    </message>
+    <message>
+        <source>Make a key</source>
+        <translation>Novi ključ</translation>
+    </message>
+    <message>
+        <source>Make the key</source>
+        <translation>Kreiraj ključ</translation>
+    </message>
+    <message>
+        <source>My encryption keys</source>
+        <translation>Moji ključevi za šifriranje</translation>
+    </message>
+    <message>
+        <source>No class attribute is encrypted yet.</source>
+        <translation>Nijedan atribut klase još nije šifriran.</translation>
+    </message>
+    <message>
+        <source>No key yet. The site key is made on the first encryption.</source>
+        <translation>Još nema ključa. Ključ stranice kreira se pri prvom šifriranju.</translation>
+    </message>
+    <message>
+        <source>No record yet.</source>
+        <translation>Još nema zapisa.</translation>
+    </message>
+    <message>
+        <source>Not a public key of that kind.</source>
+        <translation>Nije javni ključ te vrste.</translation>
+    </message>
+    <message>
+        <source>Not kept</source>
+        <translation>Nije sačuvan</translation>
+    </message>
+    <message>
+        <source>Noted: the secret store key is backed up.</source>
+        <translation>Zabilježeno: postoji sigurnosna kopija ključa spremišta tajni.</translation>
+    </message>
+    <message>
+        <source>Operation</source>
+        <translation>Operacija</translation>
+    </message>
+    <message>
+        <source>Option texts of basket and order items (e.g. an engraving)</source>
+        <translation>Tekstovi opcija stavki korpe i narudžbe (npr. gravura)</translation>
+    </message>
+    <message>
+        <source>Order mails</source>
+        <translation>E-mailovi narudžbe</translation>
+    </message>
+    <message>
+        <source>Order mails to receivers without a key</source>
+        <translation>E-mailovi narudžbe primaocima bez ključa</translation>
+    </message>
+    <message>
+        <source>Owner</source>
+        <translation>Vlasnik</translation>
+    </message>
+    <message>
+        <source>PHP</source>
+        <translation>PHP</translation>
+    </message>
+    <message>
+        <source>Pages with decrypted values</source>
+        <translation>Stranice s dešifriranim vrijednostima</translation>
+    </message>
+    <message>
+        <source>Public key</source>
+        <translation>Javni ključ</translation>
+    </message>
+    <message>
+        <source>Remove personal data after (days, 0: keep)</source>
+        <translation>Ukloni lične podatke nakon (dana, 0: zadrži)</translation>
+    </message>
+    <message>
+        <source>Result</source>
+        <translation>Rezultat</translation>
+    </message>
+    <message>
+        <source>Retention</source>
+        <translation>Čuvanje</translation>
+    </message>
+    <message>
+        <source>Retire</source>
+        <translation>Povuci iz upotrebe</translation>
+    </message>
+    <message>
+        <source>Revoke</source>
+        <translation>Opozovi</translation>
+    </message>
+    <message>
+        <source>Run the self-test</source>
+        <translation>Pokreni samotest</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Sačuvaj</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Pretraga</translation>
+    </message>
+    <message>
+        <source>Secret</source>
+        <translation>Tajni</translation>
+    </message>
+    <message>
+        <source>Secret parts are in the secret store and never shown. A retired key still decrypts what it encrypted.</source>
+        <translation>Tajni dijelovi su u spremištu tajni i nikada se ne prikazuju. Ključ povučen iz upotrebe i dalje dešifrira ono što je šifrirao.</translation>
+    </message>
+    <message>
+        <source>Secret store</source>
+        <translation>Spremište tajni</translation>
+    </message>
+    <message>
+        <source>Secret: encrypts and decrypts (the site key). Key pair: anyone with the public part encrypts, only this site decrypts. Signing: signatures.</source>
+        <translation>Tajni: šifrira i dešifrira (ključ stranice). Par ključeva: svako s javnim dijelom šifrira, samo ova stranica dešifrira. Potpisivanje: potpisi.</translation>
+    </message>
+    <message>
+        <source>Self-test</source>
+        <translation>Samotest</translation>
+    </message>
+    <message>
+        <source>Setup</source>
+        <translation>Podešavanje</translation>
+    </message>
+    <message>
+        <source>Shop encryption</source>
+        <translation>Šifriranje prodavnice</translation>
+    </message>
+    <message>
+        <source>Shop encryption of %siteaccess</source>
+        <translation>Šifriranje prodavnice za %siteaccess</translation>
+    </message>
+    <message>
+        <source>Signing</source>
+        <translation>Potpisivanje</translation>
+    </message>
+    <message>
+        <source>Site key</source>
+        <translation>Ključ stranice</translation>
+    </message>
+    <message>
+        <source>Siteaccess</source>
+        <translation>Pristup web-stranici</translation>
+    </message>
+    <message>
+        <source>Siteaccesses</source>
+        <translation>Pristupi web-stranici</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Stanje</translation>
+    </message>
+    <message>
+        <source>Switching off decrypts the stored orders of %siteaccess. Tick the confirmation to do it.</source>
+        <translation>Isključivanje dešifrira sačuvane narudžbe za %siteaccess. Označite potvrdu da biste to uradili.</translation>
+    </message>
+    <message>
+        <source>Switching on encrypts the existing orders too, in the background when the job queue runs. Payment gateways and order mails get the order before it is stored.</source>
+        <translation>Uključivanje šifrira i postojeće narudžbe, u pozadini kada se pokrene red zadataka. Platni servisi i e-mailovi narudžbe dobijaju narudžbu prije nego što se sačuva.</translation>
+    </message>
+    <message>
+        <source>Tables are missing</source>
+        <translation>Nedostaju tabele</translation>
+    </message>
+    <message>
+        <source>That is a private key. Paste only the public key; keep the private key to yourself.</source>
+        <translation>To je privatni ključ. Zalijepite samo javni ključ; privatni ključ zadržite za sebe.</translation>
+    </message>
+    <message>
+        <source>The encryption system needs its tables and the secret store. ./console exp:upgrade --apply creates them, or:</source>
+        <translation>Sistemu šifriranja trebaju njegove tabele i spremište tajni. ./console exp:upgrade --apply ih kreira, ili:</translation>
+    </message>
+    <message>
+        <source>The existing orders are rewritten in the background (Setup &gt; Job queue).</source>
+        <translation>Postojeće narudžbe se prepisuju u pozadini (Podešavanje &gt; Red zadataka).</translation>
+    </message>
+    <message>
+        <source>The key %id is retired: it still decrypts what it encrypted, nothing new is encrypted with it.</source>
+        <translation>Ključ %id je povučen iz upotrebe: i dalje dešifrira ono što je šifrirao, ništa novo se njime ne šifrira.</translation>
+    </message>
+    <message>
+        <source>The key %id was added.</source>
+        <translation>Ključ %id je dodan.</translation>
+    </message>
+    <message>
+        <source>The key %id was made. Its secret part is in the secret store: back up the secret store key with the database.</source>
+        <translation>Ključ %id je kreiran. Njegov tajni dio je u spremištu tajni: napravite sigurnosnu kopiju ključa spremišta tajni zajedno s bazom podataka.</translation>
+    </message>
+    <message>
+        <source>The key %id was revoked: nothing is encrypted to it any more.</source>
+        <translation>Ključ %id je opozvan: ništa se više ne šifrira za njega.</translation>
+    </message>
+    <message>
+        <source>The key %key was made automatically. Every encrypted value depends on the secret store key (EXP_SECRET_KEY or var/secrets/exp_secret.key): keep a copy of it with every database backup, in a safe place of its own.</source>
+        <translation>Ključ %key je kreiran automatski. Svaka šifrirana vrijednost zavisi od ključa spremišta tajni (EXP_SECRET_KEY ili var/secrets/exp_secret.key): čuvajte njegovu kopiju uz svaku sigurnosnu kopiju baze podataka, na zasebnom sigurnom mjestu.</translation>
+    </message>
+    <message>
+        <source>The key could not be kept.</source>
+        <translation>Ključ nije moguće sačuvati.</translation>
+    </message>
+    <message>
+        <source>The key could not be made: %reason</source>
+        <translation>Ključ nije moguće kreirati: %reason</translation>
+    </message>
+    <message>
+        <source>The key is backed up</source>
+        <translation>Postoji sigurnosna kopija ključa</translation>
+    </message>
+    <message>
+        <source>The personal data of the orders of a shop siteaccess stored encrypted under its own key. Off by default; one switch per siteaccess.</source>
+        <translation>Lični podaci narudžbi pristupa web-stranici prodavnice čuvaju se šifrirani pod njegovim vlastitim ključem. Podrazumijevano isključeno; jedan prekidač po pristupu web-stranici.</translation>
+    </message>
+    <message>
+        <source>The settings could not be written: %reason</source>
+        <translation>Postavke nije moguće zapisati: %reason</translation>
+    </message>
+    <message>
+        <source>The shop encryption of %siteaccess was saved.</source>
+        <translation>Šifriranje prodavnice za %siteaccess je sačuvano.</translation>
+    </message>
+    <message>
+        <source>The siteaccess’s own key (made on first use)</source>
+        <translation>Vlastiti ključ pristupa web-stranici (kreira se pri prvoj upotrebi)</translation>
+    </message>
+    <message>
+        <source>The table exp_encryption_audit is missing: ./console exp:upgrade --apply.</source>
+        <translation>Nedostaje tabela exp_encryption_audit: ./console exp:upgrade --apply.</translation>
+    </message>
+    <message>
+        <source>The tables were created.</source>
+        <translation>Tabele su kreirane.</translation>
+    </message>
+    <message>
+        <source>Tick the box beside the key to retire it.</source>
+        <translation>Označite polje pored ključa da ga povučete iz upotrebe.</translation>
+    </message>
+    <message>
+        <source>Time</source>
+        <translation>Vrijeme</translation>
+    </message>
+    <message>
+        <source>Turned on with the Encrypt checkbox of the class edit. ./console exp:encryption:reencrypt --class-attribute=&lt;id&gt; --apply encrypts the values stored before.</source>
+        <translation>Uključuje se poljem Šifriraj pri uređivanju klase. ./console exp:encryption:reencrypt --class-attribute=&lt;id&gt; --apply šifrira ranije sačuvane vrijednosti.</translation>
+    </message>
+    <message>
+        <source>User</source>
+        <translation>Korisnik</translation>
+    </message>
+    <message>
+        <source>Uses</source>
+        <translation>Upotrebe</translation>
+    </message>
+    <message>
+        <source>Values</source>
+        <translation>Vrijednosti</translation>
+    </message>
+    <message>
+        <source>When</source>
+        <translation>Kada</translation>
+    </message>
+    <message>
+        <source>Yes, retire %id</source>
+        <translation>Da, povuci %id iz upotrebe</translation>
+    </message>
+    <message>
+        <source>You have no key yet.</source>
+        <translation>Još nemate ključ.</translation>
+    </message>
+    <message>
+        <source>Your password (verify it’s you)</source>
+        <translation>Vaša lozinka (potvrdite da ste to vi)</translation>
+    </message>
+    <message>
+        <source>Your public keys: mail and values for you are encrypted to them, and only you can read them with your private key.</source>
+        <translation>Vaši javni ključevi: e-mailovi i vrijednosti za vas šifriraju se za njih, a samo ih vi možete pročitati svojim privatnim ključem.</translation>
+    </message>
+    <message>
+        <source>active</source>
+        <translation>aktivan</translation>
+    </message>
+    <message>
+        <source>and the table exp_encryption_audit</source>
+        <translation>i tabela exp_encryption_audit</translation>
+    </message>
+    <message>
+        <source>as rendered</source>
+        <translation>kako je prikazano</translation>
+    </message>
+    <message>
+        <source>available</source>
+        <translation>dostupno</translation>
+    </message>
+    <message>
+        <source>cached like any page</source>
+        <translation>kešira se kao svaka stranica</translation>
+    </message>
+    <message>
+        <source>encrypted or notice</source>
+        <translation>šifrirano ili obavještenje</translation>
+    </message>
+    <message>
+        <source>exact match only</source>
+        <translation>samo tačno podudaranje</translation>
+    </message>
+    <message>
+        <source>fail</source>
+        <translation>neuspjelo</translation>
+    </message>
+    <message>
+        <source>kept</source>
+        <translation>sačuvan</translation>
+    </message>
+    <message>
+        <source>kept by no cache</source>
+        <translation>ne čuva ga nijedan keš</translation>
+    </message>
+    <message>
+        <source>kept by the browser only</source>
+        <translation>čuva ga samo preglednik</translation>
+    </message>
+    <message>
+        <source>key file</source>
+        <translation>datoteka ključa</translation>
+    </message>
+    <message>
+        <source>made on the first encryption</source>
+        <translation>kreira se pri prvom šifriranju</translation>
+    </message>
+    <message>
+        <source>missing</source>
+        <translation>nedostaje</translation>
+    </message>
+    <message>
+        <source>not available</source>
+        <translation>nije dostupno</translation>
+    </message>
+    <message>
+        <source>not indexed</source>
+        <translation>nije indeksirano</translation>
+    </message>
+    <message>
+        <source>off</source>
+        <translation>isključeno</translation>
+    </message>
+    <message>
+        <source>off: nothing new is encrypted</source>
+        <translation>isključeno: ništa novo se ne šifrira</translation>
+    </message>
+    <message>
+        <source>on</source>
+        <translation>uključeno</translation>
+    </message>
+    <message>
+        <source>pass</source>
+        <translation>uspješno</translation>
+    </message>
+    <message>
+        <source>plain text</source>
+        <translation>običan tekst</translation>
+    </message>
+    <message>
+        <source>ready</source>
+        <translation>spremno</translation>
+    </message>
+    <message>
+        <source>retired</source>
+        <translation>povučen</translation>
+    </message>
+    <message>
+        <source>revoked</source>
+        <translation>opozvan</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/encryption</name>
+    <message>
+        <source>This value is encrypted. Sign in to read it: %url</source>
+        <translation>Ova vrijednost je šifrirana. Prijavite se da biste je pročitali: %url</translation>
+    </message>
+    <message>
+        <source>Your order %number was received. Its details are kept encrypted; read them after signing in: %url</source>
+        <translation>Vaša narudžba %number je primljena. Njeni detalji čuvaju se šifrirani; pročitajte ih nakon prijave: %url</translation>
     </message>
 </context>
 </TS>

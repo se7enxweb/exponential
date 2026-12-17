@@ -674,6 +674,34 @@
         <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
         <translation>നിങ്ങൾ ശരി അമർത്തുമ്പോൾ, ഈ ഫീൽഡുകൾ ക്ലാസിൽ നിന്ന് പുറത്താകും. ഉള്ളടക്ക API-യുടെയും GraphQL-ന്റെയും ക്ലയന്റുകൾ അടുത്ത റിലീസ് വരെ null നൽകുന്ന ഒഴിവാക്കിയ ഫീൽഡുകളായി ഇവ നിലനിർത്തുന്നു, തുടർന്ന് അവ ഇല്ലാതാകും:</translation>
     </message>
+    <message>
+        <source>Encrypt</source>
+        <translation>എൻക്രിപ്റ്റ് ചെയ്യുക</translation>
+    </message>
+    <message>
+        <source>Exact match only</source>
+        <translation>കൃത്യമായ പൊരുത്തം മാത്രം</translation>
+    </message>
+    <message>
+        <source>Not indexed</source>
+        <translation>ഇൻഡക്സ് ചെയ്യുന്നില്ല</translation>
+    </message>
+    <message>
+        <source>Plain text (the index is not encrypted)</source>
+        <translation>പ്ലെയിൻ ടെക്സ്റ്റ് (ഇൻഡക്സ് എൻക്രിപ്റ്റ് ചെയ്തിട്ടില്ല)</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>തിരയൽ</translation>
+    </message>
+    <message>
+        <source>Store the values of this attribute encrypted. Only users with the policy encryption/decrypt see them; search, sorting and object names do not use them.</source>
+        <translation>ഈ ആട്രിബ്യൂട്ടിന്റെ മൂല്യങ്ങൾ എൻക്രിപ്റ്റ് ചെയ്ത് സംഭരിക്കുക. encryption/decrypt പോളിസിയുള്ള ഉപയോക്താക്കൾ മാത്രമേ അവ കാണൂ; തിരയൽ, ക്രമീകരണം, ഒബ്ജക്റ്റ് പേരുകൾ എന്നിവ അവ ഉപയോഗിക്കുന്നില്ല.</translation>
+    </message>
+    <message>
+        <source>What the search index gets of an encrypted value.</source>
+        <translation>എൻക്രിപ്റ്റ് ചെയ്ത മൂല്യത്തിൽ നിന്ന് തിരയൽ ഇൻഡക്സിന് ലഭിക്കുന്നത്.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>
@@ -15534,6 +15562,14 @@ Note: The packages will not be uninstalled.</source>
     <message>
         <source>What the installation reports to install.exponential.earth, the last report, and the switch.</source>
         <translation>ഇൻസ്റ്റലേഷൻ install.exponential.earth-ലേക്ക് എന്ത് റിപ്പോർട്ട് ചെയ്യുന്നു, അവസാന റിപ്പോർട്ട്, സ്വിച്ച്.</translation>
+    </message>
+    <message>
+        <source>Encrypted attributes and form submissions, the keys, the drivers, the self-test and the audit.</source>
+        <translation>എൻക്രിപ്റ്റ് ചെയ്ത ആട്രിബ്യൂട്ടുകളും ഫോം സമർപ്പണങ്ങളും, കീകൾ, ഡ്രൈവറുകൾ, സ്വയം പരിശോധന, ഓഡിറ്റ്.</translation>
+    </message>
+    <message>
+        <source>Encryption</source>
+        <translation>എൻക്രിപ്ഷൻ</translation>
     </message>
 </context>
 <context>
@@ -87991,6 +88027,580 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>%name holds the edit lock until %expires. Your changes stay in your draft.</source>
         <translation>%name-ന് %expires വരെ എഡിറ്റ് ലോക്ക് ഉണ്ട്. നിങ്ങളുടെ മാറ്റങ്ങൾ നിങ്ങളുടെ ഡ്രാഫ്റ്റിൽ തുടരും.</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/encryption</name>
+    <message>
+        <source>%count checks failed</source>
+        <translation>%count പരിശോധനകൾ പരാജയപ്പെട്ടു</translation>
+    </message>
+    <message>
+        <source>%count orders wait: ./console exp:encryption:shop:reencrypt --shop=%siteaccess --apply</source>
+        <translation>%count ഓർഡറുകൾ കാത്തിരിക്കുന്നു: ./console exp:encryption:shop:reencrypt --shop=%siteaccess --apply</translation>
+    </message>
+    <message>
+        <source>%count orders were rewritten.</source>
+        <translation>%count ഓർഡറുകൾ വീണ്ടും എഴുതി.</translation>
+    </message>
+    <message>
+        <source>%count records</source>
+        <translation>%count രേഖകൾ</translation>
+    </message>
+    <message>
+        <source>%days days</source>
+        <translation>%days ദിവസം</translation>
+    </message>
+    <message>
+        <source>A notice with a link</source>
+        <translation>ലിങ്കുള്ള ഒരു അറിയിപ്പ്</translation>
+    </message>
+    <message>
+        <source>Account data: name, e-mail, addresses, phone, company, VAT id</source>
+        <translation>അക്കൗണ്ട് ഡാറ്റ: പേര്, ഇ-മെയിൽ, വിലാസങ്ങൾ, ഫോൺ, കമ്പനി, VAT ഐഡി</translation>
+    </message>
+    <message>
+        <source>Add a public key</source>
+        <translation>ഒരു പൊതു കീ ചേർക്കുക</translation>
+    </message>
+    <message>
+        <source>Add the key</source>
+        <translation>കീ ചേർക്കുക</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>എല്ലാം</translation>
+    </message>
+    <message>
+        <source>An OpenPGP public key block, an SSH public key line (ssh-ed25519 or ssh-rsa) or an X.509 certificate (PEM). Never a private key.</source>
+        <translation>ഒരു OpenPGP പൊതു കീ ബ്ലോക്ക്, ഒരു SSH പൊതു കീ വരി (ssh-ed25519 അല്ലെങ്കിൽ ssh-rsa) അല്ലെങ്കിൽ ഒരു X.509 സർട്ടിഫിക്കറ്റ് (PEM). ഒരിക്കലും സ്വകാര്യ കീ അല്ല.</translation>
+    </message>
+    <message>
+        <source>As rendered</source>
+        <translation>റെൻഡർ ചെയ്തതുപോലെ</translation>
+    </message>
+    <message>
+        <source>Attribute</source>
+        <translation>ആട്രിബ്യൂട്ട്</translation>
+    </message>
+    <message>
+        <source>Audit</source>
+        <translation>ഓഡിറ്റ്</translation>
+    </message>
+    <message>
+        <source>Back up the secret store key</source>
+        <translation>സീക്രട്ട് സ്റ്റോർ കീ ബാക്കപ്പ് ചെയ്യുക</translation>
+    </message>
+    <message>
+        <source>Check</source>
+        <translation>പരിശോധന</translation>
+    </message>
+    <message>
+        <source>Choose a driver and a kind of key.</source>
+        <translation>ഒരു ഡ്രൈവറും കീയുടെ തരവും തിരഞ്ഞെടുക്കുക.</translation>
+    </message>
+    <message>
+        <source>Choose the kind of key and paste its public part.</source>
+        <translation>കീയുടെ തരം തിരഞ്ഞെടുത്ത് അതിന്റെ പൊതു ഭാഗം ഒട്ടിക്കുക.</translation>
+    </message>
+    <message>
+        <source>Class</source>
+        <translation>ക്ലാസ്</translation>
+    </message>
+    <message>
+        <source>Class attributes, form submissions and values of extensions stored encrypted, readable only with the policy encryption/decrypt. The keys live in the secret store.</source>
+        <translation>ക്ലാസ് ആട്രിബ്യൂട്ടുകൾ, ഫോം സമർപ്പണങ്ങൾ, എക്സ്റ്റൻഷനുകളുടെ മൂല്യങ്ങൾ എന്നിവ എൻക്രിപ്റ്റ് ചെയ്ത് സംഭരിക്കുന്നു, encryption/decrypt പോളിസിയോടെ മാത്രം വായിക്കാം. കീകൾ സീക്രട്ട് സ്റ്റോറിലാണ്.</translation>
+    </message>
+    <message>
+        <source>Context</source>
+        <translation>സന്ദർഭം</translation>
+    </message>
+    <message>
+        <source>Create the tables</source>
+        <translation>ടേബിളുകൾ സൃഷ്ടിക്കുക</translation>
+    </message>
+    <message>
+        <source>Default driver</source>
+        <translation>സ്ഥിര ഡ്രൈവർ</translation>
+    </message>
+    <message>
+        <source>Detail</source>
+        <translation>വിശദാംശം</translation>
+    </message>
+    <message>
+        <source>Does</source>
+        <translation>ചെയ്യുന്നത്</translation>
+    </message>
+    <message>
+        <source>Driver</source>
+        <translation>ഡ്രൈവർ</translation>
+    </message>
+    <message>
+        <source>Drivers</source>
+        <translation>ഡ്രൈവറുകൾ</translation>
+    </message>
+    <message>
+        <source>E-mail search</source>
+        <translation>ഇ-മെയിൽ തിരയൽ</translation>
+    </message>
+    <message>
+        <source>Encrypt the orders of this siteaccess</source>
+        <translation>ഈ സൈറ്റ്ആക്സസിന്റെ ഓർഡറുകൾ എൻക്രിപ്റ്റ് ചെയ്യുക</translation>
+    </message>
+    <message>
+        <source>Encrypted class attributes</source>
+        <translation>എൻക്രിപ്റ്റ് ചെയ്ത ക്ലാസ് ആട്രിബ്യൂട്ടുകൾ</translation>
+    </message>
+    <message>
+        <source>Encryption</source>
+        <translation>എൻക്രിപ്ഷൻ</translation>
+    </message>
+    <message>
+        <source>Encryption audit</source>
+        <translation>എൻക്രിപ്ഷൻ ഓഡിറ്റ്</translation>
+    </message>
+    <message>
+        <source>Enter your password to change the shop encryption.</source>
+        <translation>ഷോപ്പ് എൻക്രിപ്ഷൻ മാറ്റാൻ നിങ്ങളുടെ പാസ്‌വേഡ് നൽകുക.</translation>
+    </message>
+    <message>
+        <source>Every check passed</source>
+        <translation>എല്ലാ പരിശോധനകളും വിജയിച്ചു</translation>
+    </message>
+    <message>
+        <source>Exact match only (customer list and lookups keep working)</source>
+        <translation>കൃത്യമായ പൊരുത്തം മാത്രം (ഉപഭോക്തൃ പട്ടികയും തിരയലുകളും പ്രവർത്തിക്കുന്നത് തുടരും)</translation>
+    </message>
+    <message>
+        <source>Extra data of the account handler</source>
+        <translation>അക്കൗണ്ട് ഹാൻഡ്ലറിന്റെ അധിക ഡാറ്റ</translation>
+    </message>
+    <message>
+        <source>Fields</source>
+        <translation>ഫീൽഡുകൾ</translation>
+    </message>
+    <message>
+        <source>Fingerprint</source>
+        <translation>ഫിംഗർപ്രിന്റ്</translation>
+    </message>
+    <message>
+        <source>Id</source>
+        <translation>ഐഡി</translation>
+    </message>
+    <message>
+        <source>If I switch it off: yes, decrypt the stored orders of this siteaccess</source>
+        <translation>ഞാൻ ഇത് ഓഫ് ചെയ്താൽ: അതെ, ഈ സൈറ്റ്ആക്സസിന്റെ സംഭരിച്ച ഓർഡറുകൾ ഡീക്രിപ്റ്റ് ചെയ്യുക</translation>
+    </message>
+    <message>
+        <source>Key</source>
+        <translation>കീ</translation>
+    </message>
+    <message>
+        <source>Key pair</source>
+        <translation>കീ ജോഡി</translation>
+    </message>
+    <message>
+        <source>Keys</source>
+        <translation>കീകൾ</translation>
+    </message>
+    <message>
+        <source>Keys made, settings changed, values re-encrypted, and a summary of the decryptions of each request. Never a value, a key or an envelope. The same lines are in %file.</source>
+        <translation>സൃഷ്ടിച്ച കീകൾ, മാറ്റിയ ക്രമീകരണങ്ങൾ, വീണ്ടും എൻക്രിപ്റ്റ് ചെയ്ത മൂല്യങ്ങൾ, ഓരോ അഭ്യർത്ഥനയുടെയും ഡീക്രിപ്ഷനുകളുടെ സംഗ്രഹം. ഒരിക്കലും ഒരു മൂല്യമോ കീയോ എൻവലപ്പോ അല്ല. ഇതേ വരികൾ %file-ൽ ഉണ്ട്.</translation>
+    </message>
+    <message>
+        <source>Kind</source>
+        <translation>തരം</translation>
+    </message>
+    <message>
+        <source>Label</source>
+        <translation>ലേബൽ</translation>
+    </message>
+    <message>
+        <source>Made</source>
+        <translation>സൃഷ്ടിച്ചത്</translation>
+    </message>
+    <message>
+        <source>Make a key</source>
+        <translation>ഒരു കീ സൃഷ്ടിക്കുക</translation>
+    </message>
+    <message>
+        <source>Make the key</source>
+        <translation>കീ സൃഷ്ടിക്കുക</translation>
+    </message>
+    <message>
+        <source>My encryption keys</source>
+        <translation>എന്റെ എൻക്രിപ്ഷൻ കീകൾ</translation>
+    </message>
+    <message>
+        <source>No class attribute is encrypted yet.</source>
+        <translation>ഇതുവരെ ഒരു ക്ലാസ് ആട്രിബ്യൂട്ടും എൻക്രിപ്റ്റ് ചെയ്തിട്ടില്ല.</translation>
+    </message>
+    <message>
+        <source>No key yet. The site key is made on the first encryption.</source>
+        <translation>ഇതുവരെ കീ ഇല്ല. ആദ്യ എൻക്രിപ്ഷനിൽ സൈറ്റ് കീ സൃഷ്ടിക്കപ്പെടും.</translation>
+    </message>
+    <message>
+        <source>No record yet.</source>
+        <translation>ഇതുവരെ രേഖയില്ല.</translation>
+    </message>
+    <message>
+        <source>Not a public key of that kind.</source>
+        <translation>ആ തരത്തിലുള്ള പൊതു കീ അല്ല.</translation>
+    </message>
+    <message>
+        <source>Not kept</source>
+        <translation>സൂക്ഷിക്കുന്നില്ല</translation>
+    </message>
+    <message>
+        <source>Noted: the secret store key is backed up.</source>
+        <translation>രേഖപ്പെടുത്തി: സീക്രട്ട് സ്റ്റോർ കീ ബാക്കപ്പ് ചെയ്തിട്ടുണ്ട്.</translation>
+    </message>
+    <message>
+        <source>Operation</source>
+        <translation>പ്രവർത്തനം</translation>
+    </message>
+    <message>
+        <source>Option texts of basket and order items (e.g. an engraving)</source>
+        <translation>ബാസ്കറ്റ്, ഓർഡർ ഇനങ്ങളുടെ ഓപ്ഷൻ ടെക്സ്റ്റുകൾ (ഉദാ. ഒരു കൊത്തുപണി)</translation>
+    </message>
+    <message>
+        <source>Order mails</source>
+        <translation>ഓർഡർ മെയിലുകൾ</translation>
+    </message>
+    <message>
+        <source>Order mails to receivers without a key</source>
+        <translation>കീ ഇല്ലാത്ത സ്വീകർത്താക്കൾക്കുള്ള ഓർഡർ മെയിലുകൾ</translation>
+    </message>
+    <message>
+        <source>Owner</source>
+        <translation>ഉടമ</translation>
+    </message>
+    <message>
+        <source>PHP</source>
+        <translation>PHP</translation>
+    </message>
+    <message>
+        <source>Pages with decrypted values</source>
+        <translation>ഡീക്രിപ്റ്റ് ചെയ്ത മൂല്യങ്ങളുള്ള പേജുകൾ</translation>
+    </message>
+    <message>
+        <source>Public key</source>
+        <translation>പൊതു കീ</translation>
+    </message>
+    <message>
+        <source>Remove personal data after (days, 0: keep)</source>
+        <translation>വ്യക്തിഗത ഡാറ്റ നീക്കം ചെയ്യുക (ദിവസങ്ങൾക്ക് ശേഷം, 0: സൂക്ഷിക്കുക)</translation>
+    </message>
+    <message>
+        <source>Result</source>
+        <translation>ഫലം</translation>
+    </message>
+    <message>
+        <source>Retention</source>
+        <translation>സൂക്ഷിക്കൽ</translation>
+    </message>
+    <message>
+        <source>Retire</source>
+        <translation>വിരമിപ്പിക്കുക</translation>
+    </message>
+    <message>
+        <source>Revoke</source>
+        <translation>അസാധുവാക്കുക</translation>
+    </message>
+    <message>
+        <source>Run the self-test</source>
+        <translation>സ്വയം പരിശോധന പ്രവർത്തിപ്പിക്കുക</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>സംരക്ഷിക്കുക</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>തിരയൽ</translation>
+    </message>
+    <message>
+        <source>Secret</source>
+        <translation>രഹസ്യം</translation>
+    </message>
+    <message>
+        <source>Secret parts are in the secret store and never shown. A retired key still decrypts what it encrypted.</source>
+        <translation>രഹസ്യ ഭാഗങ്ങൾ സീക്രട്ട് സ്റ്റോറിലാണ്, ഒരിക്കലും കാണിക്കില്ല. വിരമിച്ച കീ അത് എൻക്രിപ്റ്റ് ചെയ്തവ ഇപ്പോഴും ഡീക്രിപ്റ്റ് ചെയ്യും.</translation>
+    </message>
+    <message>
+        <source>Secret store</source>
+        <translation>സീക്രട്ട് സ്റ്റോർ</translation>
+    </message>
+    <message>
+        <source>Secret: encrypts and decrypts (the site key). Key pair: anyone with the public part encrypts, only this site decrypts. Signing: signatures.</source>
+        <translation>രഹസ്യം: എൻക്രിപ്റ്റും ഡീക്രിപ്റ്റും ചെയ്യുന്നു (സൈറ്റ് കീ). കീ ജോഡി: പൊതു ഭാഗമുള്ള ആർക്കും എൻക്രിപ്റ്റ് ചെയ്യാം, ഈ സൈറ്റ് മാത്രം ഡീക്രിപ്റ്റ് ചെയ്യുന്നു. സൈനിംഗ്: ഒപ്പുകൾ.</translation>
+    </message>
+    <message>
+        <source>Self-test</source>
+        <translation>സ്വയം പരിശോധന</translation>
+    </message>
+    <message>
+        <source>Setup</source>
+        <translation>സജ്ജീകരണം</translation>
+    </message>
+    <message>
+        <source>Shop encryption</source>
+        <translation>ഷോപ്പ് എൻക്രിപ്ഷൻ</translation>
+    </message>
+    <message>
+        <source>Shop encryption of %siteaccess</source>
+        <translation>%siteaccess-ന്റെ ഷോപ്പ് എൻക്രിപ്ഷൻ</translation>
+    </message>
+    <message>
+        <source>Signing</source>
+        <translation>സൈനിംഗ്</translation>
+    </message>
+    <message>
+        <source>Site key</source>
+        <translation>സൈറ്റ് കീ</translation>
+    </message>
+    <message>
+        <source>Siteaccess</source>
+        <translation>സൈറ്റ്ആക്സസ്</translation>
+    </message>
+    <message>
+        <source>Siteaccesses</source>
+        <translation>സൈറ്റ്ആക്സസുകൾ</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>നില</translation>
+    </message>
+    <message>
+        <source>Switching off decrypts the stored orders of %siteaccess. Tick the confirmation to do it.</source>
+        <translation>ഓഫ് ചെയ്യുന്നത് %siteaccess-ന്റെ സംഭരിച്ച ഓർഡറുകൾ ഡീക്രിപ്റ്റ് ചെയ്യുന്നു. അത് ചെയ്യാൻ സ്ഥിരീകരണം ടിക്ക് ചെയ്യുക.</translation>
+    </message>
+    <message>
+        <source>Switching on encrypts the existing orders too, in the background when the job queue runs. Payment gateways and order mails get the order before it is stored.</source>
+        <translation>ഓൺ ചെയ്യുന്നത് നിലവിലുള്ള ഓർഡറുകളും എൻക്രിപ്റ്റ് ചെയ്യുന്നു, ജോബ് ക്യൂ പ്രവർത്തിക്കുമ്പോൾ പശ്ചാത്തലത്തിൽ. പേയ്മെന്റ് ഗേറ്റ്‌വേകൾക്കും ഓർഡർ മെയിലുകൾക്കും ഓർഡർ സംഭരിക്കുന്നതിന് മുമ്പ് ലഭിക്കും.</translation>
+    </message>
+    <message>
+        <source>Tables are missing</source>
+        <translation>ടേബിളുകൾ കാണുന്നില്ല</translation>
+    </message>
+    <message>
+        <source>That is a private key. Paste only the public key; keep the private key to yourself.</source>
+        <translation>അതൊരു സ്വകാര്യ കീ ആണ്. പൊതു കീ മാത്രം ഒട്ടിക്കുക; സ്വകാര്യ കീ നിങ്ങളുടെ പക്കൽ തന്നെ സൂക്ഷിക്കുക.</translation>
+    </message>
+    <message>
+        <source>The encryption system needs its tables and the secret store. ./console exp:upgrade --apply creates them, or:</source>
+        <translation>എൻക്രിപ്ഷൻ സിസ്റ്റത്തിന് അതിന്റെ ടേബിളുകളും സീക്രട്ട് സ്റ്റോറും ആവശ്യമാണ്. ./console exp:upgrade --apply അവ സൃഷ്ടിക്കുന്നു, അല്ലെങ്കിൽ:</translation>
+    </message>
+    <message>
+        <source>The existing orders are rewritten in the background (Setup &gt; Job queue).</source>
+        <translation>നിലവിലുള്ള ഓർഡറുകൾ പശ്ചാത്തലത്തിൽ വീണ്ടും എഴുതുന്നു (സജ്ജീകരണം &gt; ജോബ് ക്യൂ).</translation>
+    </message>
+    <message>
+        <source>The key %id is retired: it still decrypts what it encrypted, nothing new is encrypted with it.</source>
+        <translation>കീ %id വിരമിച്ചു: അത് എൻക്രിപ്റ്റ് ചെയ്തവ ഇപ്പോഴും ഡീക്രിപ്റ്റ് ചെയ്യും, പുതിയതൊന്നും അതുപയോഗിച്ച് എൻക്രിപ്റ്റ് ചെയ്യില്ല.</translation>
+    </message>
+    <message>
+        <source>The key %id was added.</source>
+        <translation>കീ %id ചേർത്തു.</translation>
+    </message>
+    <message>
+        <source>The key %id was made. Its secret part is in the secret store: back up the secret store key with the database.</source>
+        <translation>കീ %id സൃഷ്ടിച്ചു. അതിന്റെ രഹസ്യ ഭാഗം സീക്രട്ട് സ്റ്റോറിലാണ്: ഡാറ്റാബേസിനൊപ്പം സീക്രട്ട് സ്റ്റോർ കീ ബാക്കപ്പ് ചെയ്യുക.</translation>
+    </message>
+    <message>
+        <source>The key %id was revoked: nothing is encrypted to it any more.</source>
+        <translation>കീ %id അസാധുവാക്കി: ഇനി ഒന്നും അതിനായി എൻക്രിപ്റ്റ് ചെയ്യില്ല.</translation>
+    </message>
+    <message>
+        <source>The key %key was made automatically. Every encrypted value depends on the secret store key (EXP_SECRET_KEY or var/secrets/exp_secret.key): keep a copy of it with every database backup, in a safe place of its own.</source>
+        <translation>കീ %key സ്വയമേവ സൃഷ്ടിച്ചു. എൻക്രിപ്റ്റ് ചെയ്ത ഓരോ മൂല്യവും സീക്രട്ട് സ്റ്റോർ കീയെ ആശ്രയിക്കുന്നു (EXP_SECRET_KEY അല്ലെങ്കിൽ var/secrets/exp_secret.key): ഓരോ ഡാറ്റാബേസ് ബാക്കപ്പിനൊപ്പവും അതിന്റെ ഒരു പകർപ്പ് പ്രത്യേക സുരക്ഷിത സ്ഥലത്ത് സൂക്ഷിക്കുക.</translation>
+    </message>
+    <message>
+        <source>The key could not be kept.</source>
+        <translation>കീ സൂക്ഷിക്കാൻ കഴിഞ്ഞില്ല.</translation>
+    </message>
+    <message>
+        <source>The key could not be made: %reason</source>
+        <translation>കീ സൃഷ്ടിക്കാൻ കഴിഞ്ഞില്ല: %reason</translation>
+    </message>
+    <message>
+        <source>The key is backed up</source>
+        <translation>കീ ബാക്കപ്പ് ചെയ്തിട്ടുണ്ട്</translation>
+    </message>
+    <message>
+        <source>The personal data of the orders of a shop siteaccess stored encrypted under its own key. Off by default; one switch per siteaccess.</source>
+        <translation>ഒരു ഷോപ്പ് സൈറ്റ്ആക്സസിന്റെ ഓർഡറുകളിലെ വ്യക്തിഗത ഡാറ്റ അതിന്റെ സ്വന്തം കീ ഉപയോഗിച്ച് എൻക്രിപ്റ്റ് ചെയ്ത് സംഭരിക്കുന്നു. സ്ഥിരമായി ഓഫ്; ഓരോ സൈറ്റ്ആക്സസിനും ഒരു സ്വിച്ച്.</translation>
+    </message>
+    <message>
+        <source>The settings could not be written: %reason</source>
+        <translation>ക്രമീകരണങ്ങൾ എഴുതാൻ കഴിഞ്ഞില്ല: %reason</translation>
+    </message>
+    <message>
+        <source>The shop encryption of %siteaccess was saved.</source>
+        <translation>%siteaccess-ന്റെ ഷോപ്പ് എൻക്രിപ്ഷൻ സംരക്ഷിച്ചു.</translation>
+    </message>
+    <message>
+        <source>The siteaccess’s own key (made on first use)</source>
+        <translation>സൈറ്റ്ആക്സസിന്റെ സ്വന്തം കീ (ആദ്യ ഉപയോഗത്തിൽ സൃഷ്ടിക്കുന്നു)</translation>
+    </message>
+    <message>
+        <source>The table exp_encryption_audit is missing: ./console exp:upgrade --apply.</source>
+        <translation>exp_encryption_audit ടേബിൾ കാണുന്നില്ല: ./console exp:upgrade --apply.</translation>
+    </message>
+    <message>
+        <source>The tables were created.</source>
+        <translation>ടേബിളുകൾ സൃഷ്ടിച്ചു.</translation>
+    </message>
+    <message>
+        <source>Tick the box beside the key to retire it.</source>
+        <translation>കീ വിരമിപ്പിക്കാൻ അതിനടുത്തുള്ള ബോക്സ് ടിക്ക് ചെയ്യുക.</translation>
+    </message>
+    <message>
+        <source>Time</source>
+        <translation>സമയം</translation>
+    </message>
+    <message>
+        <source>Turned on with the Encrypt checkbox of the class edit. ./console exp:encryption:reencrypt --class-attribute=&lt;id&gt; --apply encrypts the values stored before.</source>
+        <translation>ക്ലാസ് എഡിറ്റിലെ എൻക്രിപ്റ്റ് ചെക്ക്ബോക്സ് ഉപയോഗിച്ച് ഓൺ ചെയ്യുന്നു. ./console exp:encryption:reencrypt --class-attribute=&lt;id&gt; --apply മുമ്പ് സംഭരിച്ച മൂല്യങ്ങൾ എൻക്രിപ്റ്റ് ചെയ്യുന്നു.</translation>
+    </message>
+    <message>
+        <source>User</source>
+        <translation>ഉപയോക്താവ്</translation>
+    </message>
+    <message>
+        <source>Uses</source>
+        <translation>ഉപയോഗിക്കുന്നത്</translation>
+    </message>
+    <message>
+        <source>Values</source>
+        <translation>മൂല്യങ്ങൾ</translation>
+    </message>
+    <message>
+        <source>When</source>
+        <translation>എപ്പോൾ</translation>
+    </message>
+    <message>
+        <source>Yes, retire %id</source>
+        <translation>അതെ, %id വിരമിപ്പിക്കുക</translation>
+    </message>
+    <message>
+        <source>You have no key yet.</source>
+        <translation>നിങ്ങൾക്ക് ഇതുവരെ കീ ഇല്ല.</translation>
+    </message>
+    <message>
+        <source>Your password (verify it’s you)</source>
+        <translation>നിങ്ങളുടെ പാസ്‌വേഡ് (ഇത് നിങ്ങളാണെന്ന് സ്ഥിരീകരിക്കുക)</translation>
+    </message>
+    <message>
+        <source>Your public keys: mail and values for you are encrypted to them, and only you can read them with your private key.</source>
+        <translation>നിങ്ങളുടെ പൊതു കീകൾ: നിങ്ങൾക്കുള്ള മെയിലും മൂല്യങ്ങളും അവയിലേക്ക് എൻക്രിപ്റ്റ് ചെയ്യുന്നു, നിങ്ങളുടെ സ്വകാര്യ കീ ഉപയോഗിച്ച് നിങ്ങൾക്ക് മാത്രമേ അവ വായിക്കാനാകൂ.</translation>
+    </message>
+    <message>
+        <source>active</source>
+        <translation>സജീവം</translation>
+    </message>
+    <message>
+        <source>and the table exp_encryption_audit</source>
+        <translation>കൂടാതെ exp_encryption_audit ടേബിളും</translation>
+    </message>
+    <message>
+        <source>as rendered</source>
+        <translation>റെൻഡർ ചെയ്തതുപോലെ</translation>
+    </message>
+    <message>
+        <source>available</source>
+        <translation>ലഭ്യമാണ്</translation>
+    </message>
+    <message>
+        <source>cached like any page</source>
+        <translation>ഏത് പേജിനെയും പോലെ കാഷെ ചെയ്യുന്നു</translation>
+    </message>
+    <message>
+        <source>encrypted or notice</source>
+        <translation>എൻക്രിപ്റ്റ് ചെയ്തത് അല്ലെങ്കിൽ അറിയിപ്പ്</translation>
+    </message>
+    <message>
+        <source>exact match only</source>
+        <translation>കൃത്യമായ പൊരുത്തം മാത്രം</translation>
+    </message>
+    <message>
+        <source>fail</source>
+        <translation>പരാജയം</translation>
+    </message>
+    <message>
+        <source>kept</source>
+        <translation>സൂക്ഷിക്കുന്നു</translation>
+    </message>
+    <message>
+        <source>kept by no cache</source>
+        <translation>ഒരു കാഷെയും സൂക്ഷിക്കുന്നില്ല</translation>
+    </message>
+    <message>
+        <source>kept by the browser only</source>
+        <translation>ബ്രൗസർ മാത്രം സൂക്ഷിക്കുന്നു</translation>
+    </message>
+    <message>
+        <source>key file</source>
+        <translation>കീ ഫയൽ</translation>
+    </message>
+    <message>
+        <source>made on the first encryption</source>
+        <translation>ആദ്യ എൻക്രിപ്ഷനിൽ സൃഷ്ടിക്കുന്നു</translation>
+    </message>
+    <message>
+        <source>missing</source>
+        <translation>കാണുന്നില്ല</translation>
+    </message>
+    <message>
+        <source>not available</source>
+        <translation>ലഭ്യമല്ല</translation>
+    </message>
+    <message>
+        <source>not indexed</source>
+        <translation>ഇൻഡക്സ് ചെയ്യുന്നില്ല</translation>
+    </message>
+    <message>
+        <source>off</source>
+        <translation>ഓഫ്</translation>
+    </message>
+    <message>
+        <source>off: nothing new is encrypted</source>
+        <translation>ഓഫ്: പുതിയതൊന്നും എൻക്രിപ്റ്റ് ചെയ്യുന്നില്ല</translation>
+    </message>
+    <message>
+        <source>on</source>
+        <translation>ഓൺ</translation>
+    </message>
+    <message>
+        <source>pass</source>
+        <translation>വിജയം</translation>
+    </message>
+    <message>
+        <source>plain text</source>
+        <translation>പ്ലെയിൻ ടെക്സ്റ്റ്</translation>
+    </message>
+    <message>
+        <source>ready</source>
+        <translation>തയ്യാർ</translation>
+    </message>
+    <message>
+        <source>retired</source>
+        <translation>വിരമിച്ചു</translation>
+    </message>
+    <message>
+        <source>revoked</source>
+        <translation>അസാധുവാക്കി</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/encryption</name>
+    <message>
+        <source>This value is encrypted. Sign in to read it: %url</source>
+        <translation>ഈ മൂല്യം എൻക്രിപ്റ്റ് ചെയ്തതാണ്. ഇത് വായിക്കാൻ സൈൻ ഇൻ ചെയ്യുക: %url</translation>
+    </message>
+    <message>
+        <source>Your order %number was received. Its details are kept encrypted; read them after signing in: %url</source>
+        <translation>നിങ്ങളുടെ ഓർഡർ %number ലഭിച്ചു. അതിന്റെ വിശദാംശങ്ങൾ എൻക്രിപ്റ്റ് ചെയ്ത് സൂക്ഷിച്ചിരിക്കുന്നു; സൈൻ ഇൻ ചെയ്ത ശേഷം അവ വായിക്കുക: %url</translation>
     </message>
 </context>
 </TS>

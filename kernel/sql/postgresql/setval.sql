@@ -96,3 +96,6 @@ SELECT setval('expmail_preference_id_seq',max(id)+1) FROM expmail_preference;
 SELECT setval('expmail_suppression_id_seq',max(id)+1) FROM expmail_suppression;
 SELECT setval('expusernotif_id_seq',max(id)+1) FROM expusernotif;
 SELECT setval('expusernotif_delivery_id_seq',max(id)+1) FROM expusernotif_delivery;
+SELECT setval('exp_encryption_key_id_seq',max(id)+1) FROM exp_encryption_key;
+SELECT setval('exp_encryption_setting_id_seq',max(id)+1) FROM exp_encryption_setting;
+SELECT setval('exp_encryption_audit_id_seq',max(id)+1) FROM exp_encryption_audit;

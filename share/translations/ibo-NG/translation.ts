@@ -674,6 +674,34 @@
         <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
         <translation>Mgbe ị pịrị Ọ dị mma, ubi ndị a na-apụ na klasị ahụ. Ndị ahịa API ọdịnaya na GraphQL na-edobe ha dị ka ubi ochie na-agụ null ruo ntọhapụ ọzọ, mgbe ahụ ha na-apụ n&apos;anya:</translation>
     </message>
+    <message>
+        <source>Encrypt</source>
+        <translation>Zoo ezo</translation>
+    </message>
+    <message>
+        <source>Exact match only</source>
+        <translation>Naanị ihe kwekọrọ kpọmkwem</translation>
+    </message>
+    <message>
+        <source>Not indexed</source>
+        <translation>Edebanyeghị na ndeksi</translation>
+    </message>
+    <message>
+        <source>Plain text (the index is not encrypted)</source>
+        <translation>Ederede nkịtị (ndeksi ezoghị ezo)</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Ọchụchọ</translation>
+    </message>
+    <message>
+        <source>Store the values of this attribute encrypted. Only users with the policy encryption/decrypt see them; search, sorting and object names do not use them.</source>
+        <translation>Chekwaa ụkpụrụ njirimara a n'ezoro ezo. Naanị ndị ọrụ nwere iwu encryption/decrypt na-ahụ ha; ọchụchọ, nhazi na aha ihe adịghị eji ha.</translation>
+    </message>
+    <message>
+        <source>What the search index gets of an encrypted value.</source>
+        <translation>Ihe ndeksi ọchụchọ na-enweta site n'ụkpụrụ ezoro ezo.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>
@@ -15534,6 +15562,14 @@ Nzòpụta: Agaghị ewepụ nwụnye mpakị ndị a.</translation>
     <message>
         <source>What the installation reports to install.exponential.earth, the last report, and the switch.</source>
         <translation>Ihe ntinye a na-akọrọ install.exponential.earth, akụkọ ikpeazụ, na mgba ọkụ.</translation>
+    </message>
+    <message>
+        <source>Encrypted attributes and form submissions, the keys, the drivers, the self-test and the audit.</source>
+        <translation>Njirimara na ntinye fọm ezoro ezo, igodo, draịva, nlele onwe na nyocha akụkọ.</translation>
+    </message>
+    <message>
+        <source>Encryption</source>
+        <translation>Zoo ezo</translation>
     </message>
 </context>
 <context>
@@ -87991,6 +88027,580 @@ Ichọrọ ịgbanwe klasị nke nọdụ ahụ site n&apos;iji ọrụ mgbanwe.
     <message>
         <source>%name holds the edit lock until %expires. Your changes stay in your draft.</source>
         <translation>%name jidere mkpọchi ndezi ruo %expires. Mgbanwe gị ka nọ n'akwụkwọ nhazi gị.</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/encryption</name>
+    <message>
+        <source>%count checks failed</source>
+        <translation>Nlele %count dara</translation>
+    </message>
+    <message>
+        <source>%count orders wait: ./console exp:encryption:shop:reencrypt --shop=%siteaccess --apply</source>
+        <translation>Ọda %count na-eche: ./console exp:encryption:shop:reencrypt --shop=%siteaccess --apply</translation>
+    </message>
+    <message>
+        <source>%count orders were rewritten.</source>
+        <translation>E degharịrị ọda %count.</translation>
+    </message>
+    <message>
+        <source>%count records</source>
+        <translation>Ndekọ %count</translation>
+    </message>
+    <message>
+        <source>%days days</source>
+        <translation>Ụbọchị %days</translation>
+    </message>
+    <message>
+        <source>A notice with a link</source>
+        <translation>Ọkwa nwere njikọ</translation>
+    </message>
+    <message>
+        <source>Account data: name, e-mail, addresses, phone, company, VAT id</source>
+        <translation>Data akaụntụ: aha, e-mail, adreesị, ekwentị, ụlọ ọrụ, nọmba VAT</translation>
+    </message>
+    <message>
+        <source>Add a public key</source>
+        <translation>Tinye igodo ọha</translation>
+    </message>
+    <message>
+        <source>Add the key</source>
+        <translation>Tinye igodo ahụ</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Niile</translation>
+    </message>
+    <message>
+        <source>An OpenPGP public key block, an SSH public key line (ssh-ed25519 or ssh-rsa) or an X.509 certificate (PEM). Never a private key.</source>
+        <translation>Ngọngọ igodo ọha OpenPGP, ahịrị igodo ọha SSH (ssh-ed25519 ma ọ bụ ssh-rsa) ma ọ bụ asambodo X.509 (PEM). Ọ dịghị mgbe igodo nkeonwe.</translation>
+    </message>
+    <message>
+        <source>As rendered</source>
+        <translation>Dịka e gosiri ya</translation>
+    </message>
+    <message>
+        <source>Attribute</source>
+        <translation>Njirimara</translation>
+    </message>
+    <message>
+        <source>Audit</source>
+        <translation>Nyocha akụkọ</translation>
+    </message>
+    <message>
+        <source>Back up the secret store key</source>
+        <translation>Mee nkwado igodo ebe nchekwa nzuzo</translation>
+    </message>
+    <message>
+        <source>Check</source>
+        <translation>Nlele</translation>
+    </message>
+    <message>
+        <source>Choose a driver and a kind of key.</source>
+        <translation>Họrọ draịva na ụdị igodo.</translation>
+    </message>
+    <message>
+        <source>Choose the kind of key and paste its public part.</source>
+        <translation>Họrọ ụdị igodo ma mado akụkụ ọha ya.</translation>
+    </message>
+    <message>
+        <source>Class</source>
+        <translation>Klasị</translation>
+    </message>
+    <message>
+        <source>Class attributes, form submissions and values of extensions stored encrypted, readable only with the policy encryption/decrypt. The keys live in the secret store.</source>
+        <translation>Njirimara klasị, ntinye fọm na ụkpụrụ ndọtị echekwara n'ezoro ezo, a na-agụ naanị site n'iwu encryption/decrypt. Igodo dị n'ebe nchekwa nzuzo.</translation>
+    </message>
+    <message>
+        <source>Context</source>
+        <translation>Gburugburu</translation>
+    </message>
+    <message>
+        <source>Create the tables</source>
+        <translation>Mepụta tebụl ndị ahụ</translation>
+    </message>
+    <message>
+        <source>Default driver</source>
+        <translation>Draịva ndabara</translation>
+    </message>
+    <message>
+        <source>Detail</source>
+        <translation>Nkọwa</translation>
+    </message>
+    <message>
+        <source>Does</source>
+        <translation>Ike</translation>
+    </message>
+    <message>
+        <source>Driver</source>
+        <translation>Draịva</translation>
+    </message>
+    <message>
+        <source>Drivers</source>
+        <translation>Draịva niile</translation>
+    </message>
+    <message>
+        <source>E-mail search</source>
+        <translation>Ọchụchọ e-mail</translation>
+    </message>
+    <message>
+        <source>Encrypt the orders of this siteaccess</source>
+        <translation>Zoo ọda nke nnweta saịtị a ezo</translation>
+    </message>
+    <message>
+        <source>Encrypted class attributes</source>
+        <translation>Njirimara klasị ezoro ezo</translation>
+    </message>
+    <message>
+        <source>Encryption</source>
+        <translation>Zoo ezo</translation>
+    </message>
+    <message>
+        <source>Encryption audit</source>
+        <translation>Nyocha akụkọ nke izo ezo</translation>
+    </message>
+    <message>
+        <source>Enter your password to change the shop encryption.</source>
+        <translation>Tinye okwuntughe gị iji gbanwee izo ezo nke ụlọ ahịa.</translation>
+    </message>
+    <message>
+        <source>Every check passed</source>
+        <translation>Nlele niile gafere</translation>
+    </message>
+    <message>
+        <source>Exact match only (customer list and lookups keep working)</source>
+        <translation>Naanị ihe kwekọrọ kpọmkwem (ndepụta ndị ahịa na nchọta ka na-arụ ọrụ)</translation>
+    </message>
+    <message>
+        <source>Extra data of the account handler</source>
+        <translation>Data ọzọ nke onye njikwa akaụntụ</translation>
+    </message>
+    <message>
+        <source>Fields</source>
+        <translation>Mpaghara</translation>
+    </message>
+    <message>
+        <source>Fingerprint</source>
+        <translation>Akara mkpịsị aka</translation>
+    </message>
+    <message>
+        <source>Id</source>
+        <translation>ID</translation>
+    </message>
+    <message>
+        <source>If I switch it off: yes, decrypt the stored orders of this siteaccess</source>
+        <translation>Ọ bụrụ na m gbanyụọ ya: ee, wepụ izo ezo n'ọda echekwara nke nnweta saịtị a</translation>
+    </message>
+    <message>
+        <source>Key</source>
+        <translation>Igodo</translation>
+    </message>
+    <message>
+        <source>Key pair</source>
+        <translation>Ụzọ igodo</translation>
+    </message>
+    <message>
+        <source>Keys</source>
+        <translation>Igodo niile</translation>
+    </message>
+    <message>
+        <source>Keys made, settings changed, values re-encrypted, and a summary of the decryptions of each request. Never a value, a key or an envelope. The same lines are in %file.</source>
+        <translation>Igodo e mepụtara, ntọala a gbanwere, ụkpụrụ ezoghachiri ezo na nchịkọta nke iwepụ izo ezo nke arịrịọ ọ bụla. Ọ dịghị mgbe ụkpụrụ, igodo ma ọ bụ envelopu. Otu ahịrị ndị ahụ dị na %file.</translation>
+    </message>
+    <message>
+        <source>Kind</source>
+        <translation>Ụdị</translation>
+    </message>
+    <message>
+        <source>Label</source>
+        <translation>Akara aha</translation>
+    </message>
+    <message>
+        <source>Made</source>
+        <translation>E mepụtara</translation>
+    </message>
+    <message>
+        <source>Make a key</source>
+        <translation>Mepụta igodo</translation>
+    </message>
+    <message>
+        <source>Make the key</source>
+        <translation>Mepụta igodo ahụ</translation>
+    </message>
+    <message>
+        <source>My encryption keys</source>
+        <translation>Igodo izo ezo m</translation>
+    </message>
+    <message>
+        <source>No class attribute is encrypted yet.</source>
+        <translation>Ọ dịbeghị njirimara klasị ezoro ezo.</translation>
+    </message>
+    <message>
+        <source>No key yet. The site key is made on the first encryption.</source>
+        <translation>Ọ dịbeghị igodo. A na-emepụta igodo saịtị n'izo ezo mbụ.</translation>
+    </message>
+    <message>
+        <source>No record yet.</source>
+        <translation>Ọ dịbeghị ndekọ.</translation>
+    </message>
+    <message>
+        <source>Not a public key of that kind.</source>
+        <translation>Ọ bụghị igodo ọha nke ụdị ahụ.</translation>
+    </message>
+    <message>
+        <source>Not kept</source>
+        <translation>Edobeghị</translation>
+    </message>
+    <message>
+        <source>Noted: the secret store key is backed up.</source>
+        <translation>Edere ya: e mere nkwado igodo ebe nchekwa nzuzo.</translation>
+    </message>
+    <message>
+        <source>Operation</source>
+        <translation>Ọrụ</translation>
+    </message>
+    <message>
+        <source>Option texts of basket and order items (e.g. an engraving)</source>
+        <translation>Ederede nhọrọ nke ihe dị n'ụgbọ ahịa na ọda (dịka ọmụmaatụ ihe a pịrị apị)</translation>
+    </message>
+    <message>
+        <source>Order mails</source>
+        <translation>E-mail ọda</translation>
+    </message>
+    <message>
+        <source>Order mails to receivers without a key</source>
+        <translation>E-mail ọda nye ndị nnata na-enweghị igodo</translation>
+    </message>
+    <message>
+        <source>Owner</source>
+        <translation>Onye nwe</translation>
+    </message>
+    <message>
+        <source>PHP</source>
+        <translation>PHP</translation>
+    </message>
+    <message>
+        <source>Pages with decrypted values</source>
+        <translation>Ibe nwere ụkpụrụ ewepụrụ izo ezo</translation>
+    </message>
+    <message>
+        <source>Public key</source>
+        <translation>Igodo ọha</translation>
+    </message>
+    <message>
+        <source>Remove personal data after (days, 0: keep)</source>
+        <translation>Wepụ data nkeonwe mgbe (ụbọchị, 0: debe)</translation>
+    </message>
+    <message>
+        <source>Result</source>
+        <translation>Nsonaazụ</translation>
+    </message>
+    <message>
+        <source>Retention</source>
+        <translation>Njigide</translation>
+    </message>
+    <message>
+        <source>Retire</source>
+        <translation>Kwụsị iji</translation>
+    </message>
+    <message>
+        <source>Revoke</source>
+        <translation>Wepụ ikike</translation>
+    </message>
+    <message>
+        <source>Run the self-test</source>
+        <translation>Mee nlele onwe</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Chekwaa</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Ọchụchọ</translation>
+    </message>
+    <message>
+        <source>Secret</source>
+        <translation>Nzuzo</translation>
+    </message>
+    <message>
+        <source>Secret parts are in the secret store and never shown. A retired key still decrypts what it encrypted.</source>
+        <translation>Akụkụ nzuzo dị n'ebe nchekwa nzuzo, a naghị egosi ha. Igodo a kwụsịrị iji ka na-ewepụ izo ezo n'ihe o zoro ezo.</translation>
+    </message>
+    <message>
+        <source>Secret store</source>
+        <translation>Ebe nchekwa nzuzo</translation>
+    </message>
+    <message>
+        <source>Secret: encrypts and decrypts (the site key). Key pair: anyone with the public part encrypts, only this site decrypts. Signing: signatures.</source>
+        <translation>Nzuzo: na-ezo ezo ma na-ewepụ izo ezo (igodo saịtị). Ụzọ igodo: onye ọ bụla nwere akụkụ ọha na-ezo ezo, naanị saịtị a na-ewepụ izo ezo. Mbinye aka: mbinye aka.</translation>
+    </message>
+    <message>
+        <source>Self-test</source>
+        <translation>Nlele onwe</translation>
+    </message>
+    <message>
+        <source>Setup</source>
+        <translation>Nrụnye</translation>
+    </message>
+    <message>
+        <source>Shop encryption</source>
+        <translation>Izo ezo nke ụlọ ahịa</translation>
+    </message>
+    <message>
+        <source>Shop encryption of %siteaccess</source>
+        <translation>Izo ezo nke ụlọ ahịa %siteaccess</translation>
+    </message>
+    <message>
+        <source>Signing</source>
+        <translation>Mbinye aka</translation>
+    </message>
+    <message>
+        <source>Site key</source>
+        <translation>Igodo saịtị</translation>
+    </message>
+    <message>
+        <source>Siteaccess</source>
+        <translation>Nnweta saịtị</translation>
+    </message>
+    <message>
+        <source>Siteaccesses</source>
+        <translation>Nnweta saịtị niile</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Ọnọdụ</translation>
+    </message>
+    <message>
+        <source>Switching off decrypts the stored orders of %siteaccess. Tick the confirmation to do it.</source>
+        <translation>Ịgbanyụ ga-ewepụ izo ezo n'ọda echekwara nke %siteaccess. Kaa akara nkwenye iji mee ya.</translation>
+    </message>
+    <message>
+        <source>Switching on encrypts the existing orders too, in the background when the job queue runs. Payment gateways and order mails get the order before it is stored.</source>
+        <translation>Ịgbanye na-ezokwa ọda dị adị ezo, n'azụ mgbe ahịrị ọrụ na-agba. Ọnụ ụzọ ịkwụ ụgwọ na e-mail ọda na-enweta ọda tupu e chekwaa ya.</translation>
+    </message>
+    <message>
+        <source>Tables are missing</source>
+        <translation>Tebụl na-efu</translation>
+    </message>
+    <message>
+        <source>That is a private key. Paste only the public key; keep the private key to yourself.</source>
+        <translation>Nke ahụ bụ igodo nkeonwe. Mado naanị igodo ọha; debe igodo nkeonwe nye onwe gị.</translation>
+    </message>
+    <message>
+        <source>The encryption system needs its tables and the secret store. ./console exp:upgrade --apply creates them, or:</source>
+        <translation>Usoro izo ezo chọrọ tebụl ya na ebe nchekwa nzuzo. ./console exp:upgrade --apply na-emepụta ha, ma ọ bụ:</translation>
+    </message>
+    <message>
+        <source>The existing orders are rewritten in the background (Setup &gt; Job queue).</source>
+        <translation>A na-edegharị ọda dị adị n'azụ (Nrụnye &gt; Ahịrị ọrụ).</translation>
+    </message>
+    <message>
+        <source>The key %id is retired: it still decrypts what it encrypted, nothing new is encrypted with it.</source>
+        <translation>Akwụsịla iji igodo %id: ọ ka na-ewepụ izo ezo n'ihe o zoro ezo, ọ dịghị ihe ọhụrụ a na-eji ya ezo.</translation>
+    </message>
+    <message>
+        <source>The key %id was added.</source>
+        <translation>Etinyela igodo %id.</translation>
+    </message>
+    <message>
+        <source>The key %id was made. Its secret part is in the secret store: back up the secret store key with the database.</source>
+        <translation>Emepụtala igodo %id. Akụkụ nzuzo ya dị n'ebe nchekwa nzuzo: mee nkwado igodo ebe nchekwa nzuzo ya na nchekwa data.</translation>
+    </message>
+    <message>
+        <source>The key %id was revoked: nothing is encrypted to it any more.</source>
+        <translation>Ewepụla ikike igodo %id: ọ dịghịzi ihe a na-ezo ezo nye ya.</translation>
+    </message>
+    <message>
+        <source>The key %key was made automatically. Every encrypted value depends on the secret store key (EXP_SECRET_KEY or var/secrets/exp_secret.key): keep a copy of it with every database backup, in a safe place of its own.</source>
+        <translation>Emepụtara igodo %key na-akpaghị aka. Ụkpụrụ ezoro ezo ọ bụla dabere n'igodo ebe nchekwa nzuzo (EXP_SECRET_KEY ma ọ bụ var/secrets/exp_secret.key): debe otu oyiri ya na nkwado nchekwa data ọ bụla, n'ebe nchekwa nke ya.</translation>
+    </message>
+    <message>
+        <source>The key could not be kept.</source>
+        <translation>Enweghị ike idobe igodo ahụ.</translation>
+    </message>
+    <message>
+        <source>The key could not be made: %reason</source>
+        <translation>Enweghị ike imepụta igodo ahụ: %reason</translation>
+    </message>
+    <message>
+        <source>The key is backed up</source>
+        <translation>E mere nkwado igodo ahụ</translation>
+    </message>
+    <message>
+        <source>The personal data of the orders of a shop siteaccess stored encrypted under its own key. Off by default; one switch per siteaccess.</source>
+        <translation>Data nkeonwe nke ọda nnweta saịtị ụlọ ahịa echekwara n'ezoro ezo n'okpuru igodo nke ya. Ọ gbanyụrụ na ndabara; otu mgba ọkụ maka nnweta saịtị ọ bụla.</translation>
+    </message>
+    <message>
+        <source>The settings could not be written: %reason</source>
+        <translation>Enweghị ike ide ntọala: %reason</translation>
+    </message>
+    <message>
+        <source>The shop encryption of %siteaccess was saved.</source>
+        <translation>Echekwala izo ezo nke ụlọ ahịa %siteaccess.</translation>
+    </message>
+    <message>
+        <source>The siteaccess’s own key (made on first use)</source>
+        <translation>Igodo nke nnweta saịtị n'onwe ya (e mepụtara n'oge mbụ e jiri ya)</translation>
+    </message>
+    <message>
+        <source>The table exp_encryption_audit is missing: ./console exp:upgrade --apply.</source>
+        <translation>Tebụl exp_encryption_audit na-efu: ./console exp:upgrade --apply.</translation>
+    </message>
+    <message>
+        <source>The tables were created.</source>
+        <translation>Emepụtala tebụl ndị ahụ.</translation>
+    </message>
+    <message>
+        <source>Tick the box beside the key to retire it.</source>
+        <translation>Kaa akara n'igbe dị n'akụkụ igodo iji kwụsị iji ya.</translation>
+    </message>
+    <message>
+        <source>Time</source>
+        <translation>Oge</translation>
+    </message>
+    <message>
+        <source>Turned on with the Encrypt checkbox of the class edit. ./console exp:encryption:reencrypt --class-attribute=&lt;id&gt; --apply encrypts the values stored before.</source>
+        <translation>A na-agbanye ya site n'igbe Zoo ezo nke idezi klasị. ./console exp:encryption:reencrypt --class-attribute=&lt;id&gt; --apply na-ezo ụkpụrụ echekwara na mbụ ezo.</translation>
+    </message>
+    <message>
+        <source>User</source>
+        <translation>Onye ọrụ</translation>
+    </message>
+    <message>
+        <source>Uses</source>
+        <translation>Ojiji</translation>
+    </message>
+    <message>
+        <source>Values</source>
+        <translation>Ụkpụrụ</translation>
+    </message>
+    <message>
+        <source>When</source>
+        <translation>Mgbe</translation>
+    </message>
+    <message>
+        <source>Yes, retire %id</source>
+        <translation>Ee, kwụsị iji %id</translation>
+    </message>
+    <message>
+        <source>You have no key yet.</source>
+        <translation>Ị nwebeghị igodo.</translation>
+    </message>
+    <message>
+        <source>Your password (verify it’s you)</source>
+        <translation>Okwuntughe gị (gosi na ọ bụ gị)</translation>
+    </message>
+    <message>
+        <source>Your public keys: mail and values for you are encrypted to them, and only you can read them with your private key.</source>
+        <translation>Igodo ọha gị: a na-ezo e-mail na ụkpụrụ maka gị ezo nye ha, naanị gị nwere ike ịgụ ha site n'igodo nkeonwe gị.</translation>
+    </message>
+    <message>
+        <source>active</source>
+        <translation>na-arụ ọrụ</translation>
+    </message>
+    <message>
+        <source>and the table exp_encryption_audit</source>
+        <translation>na tebụl exp_encryption_audit</translation>
+    </message>
+    <message>
+        <source>as rendered</source>
+        <translation>dịka e gosiri ya</translation>
+    </message>
+    <message>
+        <source>available</source>
+        <translation>dị</translation>
+    </message>
+    <message>
+        <source>cached like any page</source>
+        <translation>echekwara na cache dịka ibe ọ bụla</translation>
+    </message>
+    <message>
+        <source>encrypted or notice</source>
+        <translation>ezoro ezo ma ọ bụ ọkwa</translation>
+    </message>
+    <message>
+        <source>exact match only</source>
+        <translation>naanị ihe kwekọrọ kpọmkwem</translation>
+    </message>
+    <message>
+        <source>fail</source>
+        <translation>dara</translation>
+    </message>
+    <message>
+        <source>kept</source>
+        <translation>edobere</translation>
+    </message>
+    <message>
+        <source>kept by no cache</source>
+        <translation>enweghị cache na-edobe ya</translation>
+    </message>
+    <message>
+        <source>kept by the browser only</source>
+        <translation>naanị ihe nchọgharị na-edobe ya</translation>
+    </message>
+    <message>
+        <source>key file</source>
+        <translation>faịlụ igodo</translation>
+    </message>
+    <message>
+        <source>made on the first encryption</source>
+        <translation>a na-emepụta ya n'izo ezo mbụ</translation>
+    </message>
+    <message>
+        <source>missing</source>
+        <translation>na-efu</translation>
+    </message>
+    <message>
+        <source>not available</source>
+        <translation>adịghị</translation>
+    </message>
+    <message>
+        <source>not indexed</source>
+        <translation>edebanyeghị na ndeksi</translation>
+    </message>
+    <message>
+        <source>off</source>
+        <translation>gbanyụrụ</translation>
+    </message>
+    <message>
+        <source>off: nothing new is encrypted</source>
+        <translation>gbanyụrụ: ọ dịghị ihe ọhụrụ a na-ezo ezo</translation>
+    </message>
+    <message>
+        <source>on</source>
+        <translation>gbanyere</translation>
+    </message>
+    <message>
+        <source>pass</source>
+        <translation>gafere</translation>
+    </message>
+    <message>
+        <source>plain text</source>
+        <translation>ederede nkịtị</translation>
+    </message>
+    <message>
+        <source>ready</source>
+        <translation>dị njikere</translation>
+    </message>
+    <message>
+        <source>retired</source>
+        <translation>akwụsịrị iji</translation>
+    </message>
+    <message>
+        <source>revoked</source>
+        <translation>ewepụrụ ikike</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/encryption</name>
+    <message>
+        <source>This value is encrypted. Sign in to read it: %url</source>
+        <translation>E zoro ụkpụrụ a ezo. Banye iji gụọ ya: %url</translation>
+    </message>
+    <message>
+        <source>Your order %number was received. Its details are kept encrypted; read them after signing in: %url</source>
+        <translation>Anatala ọda gị %number. A na-edobe nkọwa ya n'ezoro ezo; gụọ ha mgbe ị banyechara: %url</translation>
     </message>
 </context>
 </TS>

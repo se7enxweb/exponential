@@ -676,6 +676,34 @@
         <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
         <translation>Ados sakatzen duzunean, eremu hauek klasetik aterako dira. Eduki-APIaren eta GraphQLren bezeroek zaharkitutako eremu gisa gordetzen dituzte, null irakurtzen dutenak hurrengo bertsiora arte, eta gero desagertu egiten dira:</translation>
     </message>
+    <message>
+        <source>Encrypt</source>
+        <translation>Zifratu</translation>
+    </message>
+    <message>
+        <source>Exact match only</source>
+        <translation>Bat-etortze zehatza soilik</translation>
+    </message>
+    <message>
+        <source>Not indexed</source>
+        <translation>Indexatu gabe</translation>
+    </message>
+    <message>
+        <source>Plain text (the index is not encrypted)</source>
+        <translation>Testu arrunta (indizea ez dago zifratuta)</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Bilaketa</translation>
+    </message>
+    <message>
+        <source>Store the values of this attribute encrypted. Only users with the policy encryption/decrypt see them; search, sorting and object names do not use them.</source>
+        <translation>Gorde atributu honen balioak zifratuta. encryption/decrypt politika duten erabiltzaileek soilik ikusten dituzte; bilaketak, ordenatzeak eta objektu-izenek ez dituzte erabiltzen.</translation>
+    </message>
+    <message>
+        <source>What the search index gets of an encrypted value.</source>
+        <translation>Bilaketa-indizeak balio zifratu batetik jasotzen duena.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>
@@ -15536,6 +15564,14 @@ Oharra: paketeak ez dira desinstalatuko.</translation>
     <message>
         <source>What the installation reports to install.exponential.earth, the last report, and the switch.</source>
         <translation>Instalazioak install.exponential.earth-i zer jakinarazten dion, azken txostena eta etengailua.</translation>
+    </message>
+    <message>
+        <source>Encrypted attributes and form submissions, the keys, the drivers, the self-test and the audit.</source>
+        <translation>Atributu eta formulario-bidalketa zifratuak, gakoak, kontrolatzaileak, autoproba eta auditoretza.</translation>
+    </message>
+    <message>
+        <source>Encryption</source>
+        <translation>Zifratzea</translation>
     </message>
 </context>
 <context>
@@ -87993,6 +88029,580 @@ Nodoaren klasea aldatu beharko duzu trukatze-funtzioa erabiliz.</translation>
     <message>
         <source>The setting could not be written to %file.</source>
         <translation>Ezin izan da ezarpena %file fitxategian idatzi.</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/encryption</name>
+    <message>
+        <source>%count checks failed</source>
+        <translation>%count egiaztapenek huts egin dute</translation>
+    </message>
+    <message>
+        <source>%count orders wait: ./console exp:encryption:shop:reencrypt --shop=%siteaccess --apply</source>
+        <translation>%count eskaera zain: ./console exp:encryption:shop:reencrypt --shop=%siteaccess --apply</translation>
+    </message>
+    <message>
+        <source>%count orders were rewritten.</source>
+        <translation>%count eskaera berridatzi dira.</translation>
+    </message>
+    <message>
+        <source>%count records</source>
+        <translation>%count erregistro</translation>
+    </message>
+    <message>
+        <source>%days days</source>
+        <translation>%days egun</translation>
+    </message>
+    <message>
+        <source>A notice with a link</source>
+        <translation>Esteka bat duen ohar bat</translation>
+    </message>
+    <message>
+        <source>Account data: name, e-mail, addresses, phone, company, VAT id</source>
+        <translation>Kontuaren datuak: izena, helbide elektronikoa, helbideak, telefonoa, enpresa, IFZ</translation>
+    </message>
+    <message>
+        <source>Add a public key</source>
+        <translation>Gehitu gako publiko bat</translation>
+    </message>
+    <message>
+        <source>Add the key</source>
+        <translation>Gehitu gakoa</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Guztiak</translation>
+    </message>
+    <message>
+        <source>An OpenPGP public key block, an SSH public key line (ssh-ed25519 or ssh-rsa) or an X.509 certificate (PEM). Never a private key.</source>
+        <translation>OpenPGP gako publikoko bloke bat, SSH gako publikoko lerro bat (ssh-ed25519 edo ssh-rsa) edo X.509 ziurtagiri bat (PEM). Inoiz ez gako pribatu bat.</translation>
+    </message>
+    <message>
+        <source>As rendered</source>
+        <translation>Errendatu bezala</translation>
+    </message>
+    <message>
+        <source>Attribute</source>
+        <translation>Atributua</translation>
+    </message>
+    <message>
+        <source>Audit</source>
+        <translation>Auditoretza</translation>
+    </message>
+    <message>
+        <source>Back up the secret store key</source>
+        <translation>Egin biltegi sekretuaren gakoaren babeskopia</translation>
+    </message>
+    <message>
+        <source>Check</source>
+        <translation>Egiaztapena</translation>
+    </message>
+    <message>
+        <source>Choose a driver and a kind of key.</source>
+        <translation>Aukeratu kontrolatzaile bat eta gako mota bat.</translation>
+    </message>
+    <message>
+        <source>Choose the kind of key and paste its public part.</source>
+        <translation>Aukeratu gako mota eta itsatsi haren zati publikoa.</translation>
+    </message>
+    <message>
+        <source>Class</source>
+        <translation>Klasea</translation>
+    </message>
+    <message>
+        <source>Class attributes, form submissions and values of extensions stored encrypted, readable only with the policy encryption/decrypt. The keys live in the secret store.</source>
+        <translation>Klase-atributuak, formularioen bidalketak eta hedapenen balioak zifratuta gordeta, encryption/decrypt politikarekin soilik irakurgarriak. Gakoak biltegi sekretuan daude.</translation>
+    </message>
+    <message>
+        <source>Context</source>
+        <translation>Testuingurua</translation>
+    </message>
+    <message>
+        <source>Create the tables</source>
+        <translation>Sortu taulak</translation>
+    </message>
+    <message>
+        <source>Default driver</source>
+        <translation>Kontrolatzaile lehenetsia</translation>
+    </message>
+    <message>
+        <source>Detail</source>
+        <translation>Xehetasuna</translation>
+    </message>
+    <message>
+        <source>Does</source>
+        <translation>Egiten du</translation>
+    </message>
+    <message>
+        <source>Driver</source>
+        <translation>Kontrolatzailea</translation>
+    </message>
+    <message>
+        <source>Drivers</source>
+        <translation>Kontrolatzaileak</translation>
+    </message>
+    <message>
+        <source>E-mail search</source>
+        <translation>Helbide elektroniko bidezko bilaketa</translation>
+    </message>
+    <message>
+        <source>Encrypt the orders of this siteaccess</source>
+        <translation>Zifratu gune-sarbide honen eskaerak</translation>
+    </message>
+    <message>
+        <source>Encrypted class attributes</source>
+        <translation>Klase-atributu zifratuak</translation>
+    </message>
+    <message>
+        <source>Encryption</source>
+        <translation>Zifratzea</translation>
+    </message>
+    <message>
+        <source>Encryption audit</source>
+        <translation>Zifratzearen auditoretza</translation>
+    </message>
+    <message>
+        <source>Enter your password to change the shop encryption.</source>
+        <translation>Idatzi zure pasahitza dendaren zifratzea aldatzeko.</translation>
+    </message>
+    <message>
+        <source>Every check passed</source>
+        <translation>Egiaztapen guztiak gainditu dira</translation>
+    </message>
+    <message>
+        <source>Exact match only (customer list and lookups keep working)</source>
+        <translation>Bat-etortze zehatza soilik (bezero-zerrendak eta kontsultek funtzionatzen jarraitzen dute)</translation>
+    </message>
+    <message>
+        <source>Extra data of the account handler</source>
+        <translation>Kontu-kudeatzailearen datu gehigarriak</translation>
+    </message>
+    <message>
+        <source>Fields</source>
+        <translation>Eremuak</translation>
+    </message>
+    <message>
+        <source>Fingerprint</source>
+        <translation>Hatz-marka</translation>
+    </message>
+    <message>
+        <source>Id</source>
+        <translation>IDa</translation>
+    </message>
+    <message>
+        <source>If I switch it off: yes, decrypt the stored orders of this siteaccess</source>
+        <translation>Desaktibatzen badut: bai, deszifratu gune-sarbide honen gordetako eskaerak</translation>
+    </message>
+    <message>
+        <source>Key</source>
+        <translation>Gakoa</translation>
+    </message>
+    <message>
+        <source>Key pair</source>
+        <translation>Gako-bikotea</translation>
+    </message>
+    <message>
+        <source>Keys</source>
+        <translation>Gakoak</translation>
+    </message>
+    <message>
+        <source>Keys made, settings changed, values re-encrypted, and a summary of the decryptions of each request. Never a value, a key or an envelope. The same lines are in %file.</source>
+        <translation>Sortutako gakoak, aldatutako ezarpenak, berriro zifratutako balioak eta eskaera bakoitzeko deszifratzeen laburpen bat. Inoiz ez balio bat, gako bat edo gutun-azal bat. Lerro berak %file fitxategian daude.</translation>
+    </message>
+    <message>
+        <source>Kind</source>
+        <translation>Mota</translation>
+    </message>
+    <message>
+        <source>Label</source>
+        <translation>Etiketa</translation>
+    </message>
+    <message>
+        <source>Made</source>
+        <translation>Sortua</translation>
+    </message>
+    <message>
+        <source>Make a key</source>
+        <translation>Sortu gako bat</translation>
+    </message>
+    <message>
+        <source>Make the key</source>
+        <translation>Sortu gakoa</translation>
+    </message>
+    <message>
+        <source>My encryption keys</source>
+        <translation>Nire zifratze-gakoak</translation>
+    </message>
+    <message>
+        <source>No class attribute is encrypted yet.</source>
+        <translation>Oraindik ez dago klase-atributu zifraturik.</translation>
+    </message>
+    <message>
+        <source>No key yet. The site key is made on the first encryption.</source>
+        <translation>Oraindik ez dago gakorik. Gunearen gakoa lehen zifratzean sortzen da.</translation>
+    </message>
+    <message>
+        <source>No record yet.</source>
+        <translation>Oraindik ez dago erregistrorik.</translation>
+    </message>
+    <message>
+        <source>Not a public key of that kind.</source>
+        <translation>Ez da mota horretako gako publiko bat.</translation>
+    </message>
+    <message>
+        <source>Not kept</source>
+        <translation>Ez da gordetzen</translation>
+    </message>
+    <message>
+        <source>Noted: the secret store key is backed up.</source>
+        <translation>Erregistratuta: biltegi sekretuaren gakoaren babeskopia egin da.</translation>
+    </message>
+    <message>
+        <source>Operation</source>
+        <translation>Eragiketa</translation>
+    </message>
+    <message>
+        <source>Option texts of basket and order items (e.g. an engraving)</source>
+        <translation>Saskiko eta eskaerako elementuen aukera-testuak (adib. grabatu bat)</translation>
+    </message>
+    <message>
+        <source>Order mails</source>
+        <translation>Eskaera-mezuak</translation>
+    </message>
+    <message>
+        <source>Order mails to receivers without a key</source>
+        <translation>Gakorik gabeko hartzaileentzako eskaera-mezuak</translation>
+    </message>
+    <message>
+        <source>Owner</source>
+        <translation>Jabea</translation>
+    </message>
+    <message>
+        <source>PHP</source>
+        <translation>PHP</translation>
+    </message>
+    <message>
+        <source>Pages with decrypted values</source>
+        <translation>Balio deszifratuak dituzten orriak</translation>
+    </message>
+    <message>
+        <source>Public key</source>
+        <translation>Gako publikoa</translation>
+    </message>
+    <message>
+        <source>Remove personal data after (days, 0: keep)</source>
+        <translation>Kendu datu pertsonalak honen ondoren (egunak, 0: gorde)</translation>
+    </message>
+    <message>
+        <source>Result</source>
+        <translation>Emaitza</translation>
+    </message>
+    <message>
+        <source>Retention</source>
+        <translation>Atxikipena</translation>
+    </message>
+    <message>
+        <source>Retire</source>
+        <translation>Erretiratu</translation>
+    </message>
+    <message>
+        <source>Revoke</source>
+        <translation>Indargabetu</translation>
+    </message>
+    <message>
+        <source>Run the self-test</source>
+        <translation>Exekutatu autoproba</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Gorde</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Bilaketa</translation>
+    </message>
+    <message>
+        <source>Secret</source>
+        <translation>Sekretua</translation>
+    </message>
+    <message>
+        <source>Secret parts are in the secret store and never shown. A retired key still decrypts what it encrypted.</source>
+        <translation>Zati sekretuak biltegi sekretuan daude eta ez dira inoiz erakusten. Erretiratutako gako batek zifratu zuena deszifratzen jarraitzen du.</translation>
+    </message>
+    <message>
+        <source>Secret store</source>
+        <translation>Biltegi sekretua</translation>
+    </message>
+    <message>
+        <source>Secret: encrypts and decrypts (the site key). Key pair: anyone with the public part encrypts, only this site decrypts. Signing: signatures.</source>
+        <translation>Sekretua: zifratu eta deszifratu egiten du (gunearen gakoa). Gako-bikotea: zati publikoa duen edonork zifratzen du, gune honek soilik deszifratzen du. Sinadura: sinadurak.</translation>
+    </message>
+    <message>
+        <source>Self-test</source>
+        <translation>Autoproba</translation>
+    </message>
+    <message>
+        <source>Setup</source>
+        <translation>Konfigurazioa</translation>
+    </message>
+    <message>
+        <source>Shop encryption</source>
+        <translation>Dendaren zifratzea</translation>
+    </message>
+    <message>
+        <source>Shop encryption of %siteaccess</source>
+        <translation>%siteaccess gunearen dendaren zifratzea</translation>
+    </message>
+    <message>
+        <source>Signing</source>
+        <translation>Sinadura</translation>
+    </message>
+    <message>
+        <source>Site key</source>
+        <translation>Gunearen gakoa</translation>
+    </message>
+    <message>
+        <source>Siteaccess</source>
+        <translation>Gune-sarbidea</translation>
+    </message>
+    <message>
+        <source>Siteaccesses</source>
+        <translation>Gune-sarbideak</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Egoera</translation>
+    </message>
+    <message>
+        <source>Switching off decrypts the stored orders of %siteaccess. Tick the confirmation to do it.</source>
+        <translation>Desaktibatzeak %siteaccess gunearen gordetako eskaerak deszifratzen ditu. Markatu berrespena hori egiteko.</translation>
+    </message>
+    <message>
+        <source>Switching on encrypts the existing orders too, in the background when the job queue runs. Payment gateways and order mails get the order before it is stored.</source>
+        <translation>Aktibatzeak lehendik dauden eskaerak ere zifratzen ditu, atzeko planoan, lan-ilara exekutatzen denean. Ordainketa-pasabideek eta eskaera-mezuek eskaera gorde aurretik jasotzen dute.</translation>
+    </message>
+    <message>
+        <source>Tables are missing</source>
+        <translation>Taulak falta dira</translation>
+    </message>
+    <message>
+        <source>That is a private key. Paste only the public key; keep the private key to yourself.</source>
+        <translation>Hori gako pribatu bat da. Itsatsi gako publikoa soilik; gorde gako pribatua zuretzat.</translation>
+    </message>
+    <message>
+        <source>The encryption system needs its tables and the secret store. ./console exp:upgrade --apply creates them, or:</source>
+        <translation>Zifratze-sistemak bere taulak eta biltegi sekretua behar ditu. ./console exp:upgrade --apply komandoak sortzen ditu, edo:</translation>
+    </message>
+    <message>
+        <source>The existing orders are rewritten in the background (Setup &gt; Job queue).</source>
+        <translation>Lehendik dauden eskaerak atzeko planoan berridazten dira (Konfigurazioa &gt; Lan-ilara).</translation>
+    </message>
+    <message>
+        <source>The key %id is retired: it still decrypts what it encrypted, nothing new is encrypted with it.</source>
+        <translation>%id gakoa erretiratuta dago: zifratu zuena deszifratzen jarraitzen du, baina ez da ezer berririk zifratzen harekin.</translation>
+    </message>
+    <message>
+        <source>The key %id was added.</source>
+        <translation>%id gakoa gehitu da.</translation>
+    </message>
+    <message>
+        <source>The key %id was made. Its secret part is in the secret store: back up the secret store key with the database.</source>
+        <translation>%id gakoa sortu da. Haren zati sekretua biltegi sekretuan dago: egin biltegi sekretuaren gakoaren babeskopia datu-basearekin batera.</translation>
+    </message>
+    <message>
+        <source>The key %id was revoked: nothing is encrypted to it any more.</source>
+        <translation>%id gakoa indargabetu da: ez da ezer gehiago zifratzen harentzat.</translation>
+    </message>
+    <message>
+        <source>The key %key was made automatically. Every encrypted value depends on the secret store key (EXP_SECRET_KEY or var/secrets/exp_secret.key): keep a copy of it with every database backup, in a safe place of its own.</source>
+        <translation>%key gakoa automatikoki sortu da. Balio zifratu guztiak biltegi sekretuaren gakoaren mende daude (EXP_SECRET_KEY edo var/secrets/exp_secret.key): gorde haren kopia bat datu-basearen babeskopia bakoitzarekin, leku seguru eta bereizi batean.</translation>
+    </message>
+    <message>
+        <source>The key could not be kept.</source>
+        <translation>Ezin izan da gakoa gorde.</translation>
+    </message>
+    <message>
+        <source>The key could not be made: %reason</source>
+        <translation>Ezin izan da gakoa sortu: %reason</translation>
+    </message>
+    <message>
+        <source>The key is backed up</source>
+        <translation>Gakoaren babeskopia eginda dago</translation>
+    </message>
+    <message>
+        <source>The personal data of the orders of a shop siteaccess stored encrypted under its own key. Off by default; one switch per siteaccess.</source>
+        <translation>Denda-gune-sarbide baten eskaeren datu pertsonalak, bere gako propioarekin zifratuta gordeta. Lehenespenez desaktibatuta; etengailu bat gune-sarbide bakoitzeko.</translation>
+    </message>
+    <message>
+        <source>The settings could not be written: %reason</source>
+        <translation>Ezin izan dira ezarpenak idatzi: %reason</translation>
+    </message>
+    <message>
+        <source>The shop encryption of %siteaccess was saved.</source>
+        <translation>%siteaccess gunearen dendaren zifratzea gorde da.</translation>
+    </message>
+    <message>
+        <source>The siteaccess’s own key (made on first use)</source>
+        <translation>Gune-sarbidearen gako propioa (lehen erabileran sortua)</translation>
+    </message>
+    <message>
+        <source>The table exp_encryption_audit is missing: ./console exp:upgrade --apply.</source>
+        <translation>exp_encryption_audit taula falta da: ./console exp:upgrade --apply.</translation>
+    </message>
+    <message>
+        <source>The tables were created.</source>
+        <translation>Taulak sortu dira.</translation>
+    </message>
+    <message>
+        <source>Tick the box beside the key to retire it.</source>
+        <translation>Markatu gakoaren ondoko laukia hura erretiratzeko.</translation>
+    </message>
+    <message>
+        <source>Time</source>
+        <translation>Ordua</translation>
+    </message>
+    <message>
+        <source>Turned on with the Encrypt checkbox of the class edit. ./console exp:encryption:reencrypt --class-attribute=&lt;id&gt; --apply encrypts the values stored before.</source>
+        <translation>Klasearen edizioko Zifratu kontrol-laukiarekin aktibatzen da. ./console exp:encryption:reencrypt --class-attribute=&lt;id&gt; --apply komandoak lehenago gordetako balioak zifratzen ditu.</translation>
+    </message>
+    <message>
+        <source>User</source>
+        <translation>Erabiltzailea</translation>
+    </message>
+    <message>
+        <source>Uses</source>
+        <translation>Erabilerak</translation>
+    </message>
+    <message>
+        <source>Values</source>
+        <translation>Balioak</translation>
+    </message>
+    <message>
+        <source>When</source>
+        <translation>Noiz</translation>
+    </message>
+    <message>
+        <source>Yes, retire %id</source>
+        <translation>Bai, erretiratu %id</translation>
+    </message>
+    <message>
+        <source>You have no key yet.</source>
+        <translation>Oraindik ez duzu gakorik.</translation>
+    </message>
+    <message>
+        <source>Your password (verify it’s you)</source>
+        <translation>Zure pasahitza (egiaztatu zu zarela)</translation>
+    </message>
+    <message>
+        <source>Your public keys: mail and values for you are encrypted to them, and only you can read them with your private key.</source>
+        <translation>Zure gako publikoak: zuretzako mezuak eta balioak haiekin zifratzen dira, eta zuk bakarrik irakur ditzakezu zure gako pribatuarekin.</translation>
+    </message>
+    <message>
+        <source>active</source>
+        <translation>aktiboa</translation>
+    </message>
+    <message>
+        <source>and the table exp_encryption_audit</source>
+        <translation>eta exp_encryption_audit taula</translation>
+    </message>
+    <message>
+        <source>as rendered</source>
+        <translation>errendatu bezala</translation>
+    </message>
+    <message>
+        <source>available</source>
+        <translation>erabilgarri</translation>
+    </message>
+    <message>
+        <source>cached like any page</source>
+        <translation>cachean, beste edozein orri bezala</translation>
+    </message>
+    <message>
+        <source>encrypted or notice</source>
+        <translation>zifratuta edo oharra</translation>
+    </message>
+    <message>
+        <source>exact match only</source>
+        <translation>bat-etortze zehatza soilik</translation>
+    </message>
+    <message>
+        <source>fail</source>
+        <translation>huts</translation>
+    </message>
+    <message>
+        <source>kept</source>
+        <translation>gordeta</translation>
+    </message>
+    <message>
+        <source>kept by no cache</source>
+        <translation>ez du cachek gordetzen</translation>
+    </message>
+    <message>
+        <source>kept by the browser only</source>
+        <translation>nabigatzaileak soilik gordetzen du</translation>
+    </message>
+    <message>
+        <source>key file</source>
+        <translation>gako-fitxategia</translation>
+    </message>
+    <message>
+        <source>made on the first encryption</source>
+        <translation>lehen zifratzean sortua</translation>
+    </message>
+    <message>
+        <source>missing</source>
+        <translation>falta da</translation>
+    </message>
+    <message>
+        <source>not available</source>
+        <translation>ez dago erabilgarri</translation>
+    </message>
+    <message>
+        <source>not indexed</source>
+        <translation>indexatu gabe</translation>
+    </message>
+    <message>
+        <source>off</source>
+        <translation>desaktibatuta</translation>
+    </message>
+    <message>
+        <source>off: nothing new is encrypted</source>
+        <translation>desaktibatuta: ez da ezer berririk zifratzen</translation>
+    </message>
+    <message>
+        <source>on</source>
+        <translation>aktibatuta</translation>
+    </message>
+    <message>
+        <source>pass</source>
+        <translation>ados</translation>
+    </message>
+    <message>
+        <source>plain text</source>
+        <translation>testu arrunta</translation>
+    </message>
+    <message>
+        <source>ready</source>
+        <translation>prest</translation>
+    </message>
+    <message>
+        <source>retired</source>
+        <translation>erretiratua</translation>
+    </message>
+    <message>
+        <source>revoked</source>
+        <translation>indargabetua</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/encryption</name>
+    <message>
+        <source>This value is encrypted. Sign in to read it: %url</source>
+        <translation>Balio hau zifratuta dago. Hasi saioa irakurtzeko: %url</translation>
+    </message>
+    <message>
+        <source>Your order %number was received. Its details are kept encrypted; read them after signing in: %url</source>
+        <translation>Zure %number eskaera jaso da. Haren xehetasunak zifratuta gordetzen dira; irakurri saioa hasi ondoren: %url</translation>
     </message>
 </context>
 </TS>

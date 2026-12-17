@@ -677,6 +677,34 @@
         <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
         <translation>Cum Fiat premis, hi campi classem relinquunt. Clientes API contenti et GraphQL eos ut campos obsoletos servant, qui null legunt usque ad editionem proximam, deinde evanescunt:</translation>
     </message>
+    <message>
+        <source>Encrypt</source>
+        <translation>Cryptare</translation>
+    </message>
+    <message>
+        <source>Exact match only</source>
+        <translation>Congruentia exacta tantum</translation>
+    </message>
+    <message>
+        <source>Not indexed</source>
+        <translation>Non indicatum</translation>
+    </message>
+    <message>
+        <source>Plain text (the index is not encrypted)</source>
+        <translation>Textus simplex (index non cryptatur)</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Quaestio</translation>
+    </message>
+    <message>
+        <source>Store the values of this attribute encrypted. Only users with the policy encryption/decrypt see them; search, sorting and object names do not use them.</source>
+        <translation>Valores huius attributi cryptatos servare. Soli usores regula encryption/decrypt praediti eos vident; quaestio, ordinatio et nomina obiectorum eis non utuntur.</translation>
+    </message>
+    <message>
+        <source>What the search index gets of an encrypted value.</source>
+        <translation>Quid index quaestionis ex valore cryptato accipiat.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>
@@ -15478,6 +15506,14 @@ Nota: institutio sarcinarum non revocabitur.</translation>
     <message>
         <source>What the installation reports to install.exponential.earth, the last report, and the switch.</source>
         <translation>Quae haec institutio ad install.exponential.earth nuntiat, ultima relatio et commutator.</translation>
+    </message>
+    <message>
+        <source>Encrypted attributes and form submissions, the keys, the drivers, the self-test and the audit.</source>
+        <translation>Attributa cryptata et missiones formularum, claves, rectores, probatio sui et recognitio.</translation>
+    </message>
+    <message>
+        <source>Encryption</source>
+        <translation>Cryptographia</translation>
     </message>
 </context>
 <context>
@@ -88026,6 +88062,580 @@ Classem nodi functione permutandi mutare debebis.</translation>
     <message>
         <source>The setting could not be written to %file.</source>
         <translation>Optio in %file scribi non potuit.</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/encryption</name>
+    <message>
+        <source>%count checks failed</source>
+        <translation>%count probationes defecerunt</translation>
+    </message>
+    <message>
+        <source>%count orders wait: ./console exp:encryption:shop:reencrypt --shop=%siteaccess --apply</source>
+        <translation>%count mandata exspectant: ./console exp:encryption:shop:reencrypt --shop=%siteaccess --apply</translation>
+    </message>
+    <message>
+        <source>%count orders were rewritten.</source>
+        <translation>%count mandata rescripta sunt.</translation>
+    </message>
+    <message>
+        <source>%count records</source>
+        <translation>%count acta</translation>
+    </message>
+    <message>
+        <source>%days days</source>
+        <translation>%days dies</translation>
+    </message>
+    <message>
+        <source>A notice with a link</source>
+        <translation>Nuntius cum nexu</translation>
+    </message>
+    <message>
+        <source>Account data: name, e-mail, addresses, phone, company, VAT id</source>
+        <translation>Data rationis: nomen, inscriptio electronica, inscriptiones, telephonum, societas, numerus VAT</translation>
+    </message>
+    <message>
+        <source>Add a public key</source>
+        <translation>Clavem publicam addere</translation>
+    </message>
+    <message>
+        <source>Add the key</source>
+        <translation>Clavem addere</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Omnia</translation>
+    </message>
+    <message>
+        <source>An OpenPGP public key block, an SSH public key line (ssh-ed25519 or ssh-rsa) or an X.509 certificate (PEM). Never a private key.</source>
+        <translation>Truncus clavis publicae OpenPGP, linea clavis publicae SSH (ssh-ed25519 vel ssh-rsa) vel testimonium X.509 (PEM). Numquam clavis privata.</translation>
+    </message>
+    <message>
+        <source>As rendered</source>
+        <translation>Ut redditum</translation>
+    </message>
+    <message>
+        <source>Attribute</source>
+        <translation>Attributum</translation>
+    </message>
+    <message>
+        <source>Audit</source>
+        <translation>Recognitio</translation>
+    </message>
+    <message>
+        <source>Back up the secret store key</source>
+        <translation>Clavem thesauri secretorum in tuto exscribere</translation>
+    </message>
+    <message>
+        <source>Check</source>
+        <translation>Probatio</translation>
+    </message>
+    <message>
+        <source>Choose a driver and a kind of key.</source>
+        <translation>Rectorem et genus clavis elige.</translation>
+    </message>
+    <message>
+        <source>Choose the kind of key and paste its public part.</source>
+        <translation>Genus clavis elige et partem eius publicam insere.</translation>
+    </message>
+    <message>
+        <source>Class</source>
+        <translation>Classis</translation>
+    </message>
+    <message>
+        <source>Class attributes, form submissions and values of extensions stored encrypted, readable only with the policy encryption/decrypt. The keys live in the secret store.</source>
+        <translation>Attributa classium, missiones formularum et valores extensionum cryptati servantur, sola regula encryption/decrypt legibiles. Claves in thesauro secretorum sunt.</translation>
+    </message>
+    <message>
+        <source>Context</source>
+        <translation>Contextus</translation>
+    </message>
+    <message>
+        <source>Create the tables</source>
+        <translation>Tabulas creare</translation>
+    </message>
+    <message>
+        <source>Default driver</source>
+        <translation>Rector praedefinitus</translation>
+    </message>
+    <message>
+        <source>Detail</source>
+        <translation>Singula</translation>
+    </message>
+    <message>
+        <source>Does</source>
+        <translation>Facit</translation>
+    </message>
+    <message>
+        <source>Driver</source>
+        <translation>Rector</translation>
+    </message>
+    <message>
+        <source>Drivers</source>
+        <translation>Rectores</translation>
+    </message>
+    <message>
+        <source>E-mail search</source>
+        <translation>Quaestio inscriptionis electronicae</translation>
+    </message>
+    <message>
+        <source>Encrypt the orders of this siteaccess</source>
+        <translation>Mandata huius aditus situs cryptare</translation>
+    </message>
+    <message>
+        <source>Encrypted class attributes</source>
+        <translation>Attributa classium cryptata</translation>
+    </message>
+    <message>
+        <source>Encryption</source>
+        <translation>Cryptographia</translation>
+    </message>
+    <message>
+        <source>Encryption audit</source>
+        <translation>Recognitio cryptographiae</translation>
+    </message>
+    <message>
+        <source>Enter your password to change the shop encryption.</source>
+        <translation>Tesseram tuam insere ut cryptographiam tabernae mutes.</translation>
+    </message>
+    <message>
+        <source>Every check passed</source>
+        <translation>Omnes probationes successerunt</translation>
+    </message>
+    <message>
+        <source>Exact match only (customer list and lookups keep working)</source>
+        <translation>Congruentia exacta tantum (index clientium et inquisitiones operari pergunt)</translation>
+    </message>
+    <message>
+        <source>Extra data of the account handler</source>
+        <translation>Data addita tractatoris rationum</translation>
+    </message>
+    <message>
+        <source>Fields</source>
+        <translation>Campi</translation>
+    </message>
+    <message>
+        <source>Fingerprint</source>
+        <translation>Vestigium digitale</translation>
+    </message>
+    <message>
+        <source>Id</source>
+        <translation>ID</translation>
+    </message>
+    <message>
+        <source>If I switch it off: yes, decrypt the stored orders of this siteaccess</source>
+        <translation>Si exstinguo: ita, mandata servata huius aditus situs decryptare</translation>
+    </message>
+    <message>
+        <source>Key</source>
+        <translation>Clavis</translation>
+    </message>
+    <message>
+        <source>Key pair</source>
+        <translation>Par clavium</translation>
+    </message>
+    <message>
+        <source>Keys</source>
+        <translation>Claves</translation>
+    </message>
+    <message>
+        <source>Keys made, settings changed, values re-encrypted, and a summary of the decryptions of each request. Never a value, a key or an envelope. The same lines are in %file.</source>
+        <translation>Claves factae, configurationes mutatae, valores iterum cryptati, et summarium decryptationum cuiusque petitionis. Numquam valor, clavis aut involucrum. Eaedem lineae in %file sunt.</translation>
+    </message>
+    <message>
+        <source>Kind</source>
+        <translation>Genus</translation>
+    </message>
+    <message>
+        <source>Label</source>
+        <translation>Titulus</translation>
+    </message>
+    <message>
+        <source>Made</source>
+        <translation>Facta</translation>
+    </message>
+    <message>
+        <source>Make a key</source>
+        <translation>Clavem facere</translation>
+    </message>
+    <message>
+        <source>Make the key</source>
+        <translation>Clavem fac</translation>
+    </message>
+    <message>
+        <source>My encryption keys</source>
+        <translation>Claves meae cryptographicae</translation>
+    </message>
+    <message>
+        <source>No class attribute is encrypted yet.</source>
+        <translation>Nullum attributum classis adhuc cryptatum est.</translation>
+    </message>
+    <message>
+        <source>No key yet. The site key is made on the first encryption.</source>
+        <translation>Nulla clavis adhuc. Clavis situs prima cryptatione fit.</translation>
+    </message>
+    <message>
+        <source>No record yet.</source>
+        <translation>Nullum actum adhuc.</translation>
+    </message>
+    <message>
+        <source>Not a public key of that kind.</source>
+        <translation>Non clavis publica illius generis.</translation>
+    </message>
+    <message>
+        <source>Not kept</source>
+        <translation>Non servata</translation>
+    </message>
+    <message>
+        <source>Noted: the secret store key is backed up.</source>
+        <translation>Notatum: clavis thesauri secretorum in tuto exscripta est.</translation>
+    </message>
+    <message>
+        <source>Operation</source>
+        <translation>Operatio</translation>
+    </message>
+    <message>
+        <source>Option texts of basket and order items (e.g. an engraving)</source>
+        <translation>Textus optionum rerum in corbe et mandato (e.g. inscriptio insculpta)</translation>
+    </message>
+    <message>
+        <source>Order mails</source>
+        <translation>Epistulae mandatorum</translation>
+    </message>
+    <message>
+        <source>Order mails to receivers without a key</source>
+        <translation>Epistulae mandatorum ad recipientes sine clave</translation>
+    </message>
+    <message>
+        <source>Owner</source>
+        <translation>Possessor</translation>
+    </message>
+    <message>
+        <source>PHP</source>
+        <translation>PHP</translation>
+    </message>
+    <message>
+        <source>Pages with decrypted values</source>
+        <translation>Paginae cum valoribus decryptatis</translation>
+    </message>
+    <message>
+        <source>Public key</source>
+        <translation>Clavis publica</translation>
+    </message>
+    <message>
+        <source>Remove personal data after (days, 0: keep)</source>
+        <translation>Data personalia delere post (dies, 0: servare)</translation>
+    </message>
+    <message>
+        <source>Result</source>
+        <translation>Exitus</translation>
+    </message>
+    <message>
+        <source>Retention</source>
+        <translation>Retentio</translation>
+    </message>
+    <message>
+        <source>Retire</source>
+        <translation>Emeritum facere</translation>
+    </message>
+    <message>
+        <source>Revoke</source>
+        <translation>Revocare</translation>
+    </message>
+    <message>
+        <source>Run the self-test</source>
+        <translation>Probationem sui exsequi</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Servare</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Quaestio</translation>
+    </message>
+    <message>
+        <source>Secret</source>
+        <translation>Secretum</translation>
+    </message>
+    <message>
+        <source>Secret parts are in the secret store and never shown. A retired key still decrypts what it encrypted.</source>
+        <translation>Partes secretae in thesauro secretorum sunt et numquam ostenduntur. Clavis emerita adhuc decryptat quod cryptavit.</translation>
+    </message>
+    <message>
+        <source>Secret store</source>
+        <translation>Thesaurus secretorum</translation>
+    </message>
+    <message>
+        <source>Secret: encrypts and decrypts (the site key). Key pair: anyone with the public part encrypts, only this site decrypts. Signing: signatures.</source>
+        <translation>Secretum: cryptat et decryptat (clavis situs). Par clavium: quisquis partem publicam habet cryptat, solus hic situs decryptat. Signatio: signa.</translation>
+    </message>
+    <message>
+        <source>Self-test</source>
+        <translation>Probatio sui</translation>
+    </message>
+    <message>
+        <source>Setup</source>
+        <translation>Configuratio</translation>
+    </message>
+    <message>
+        <source>Shop encryption</source>
+        <translation>Cryptographia tabernae</translation>
+    </message>
+    <message>
+        <source>Shop encryption of %siteaccess</source>
+        <translation>Cryptographia tabernae %siteaccess</translation>
+    </message>
+    <message>
+        <source>Signing</source>
+        <translation>Signatio</translation>
+    </message>
+    <message>
+        <source>Site key</source>
+        <translation>Clavis situs</translation>
+    </message>
+    <message>
+        <source>Siteaccess</source>
+        <translation>Aditus situs</translation>
+    </message>
+    <message>
+        <source>Siteaccesses</source>
+        <translation>Aditus situum</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Status</translation>
+    </message>
+    <message>
+        <source>Switching off decrypts the stored orders of %siteaccess. Tick the confirmation to do it.</source>
+        <translation>Exstinctio mandata servata %siteaccess decryptat. Confirmationem nota ut id facias.</translation>
+    </message>
+    <message>
+        <source>Switching on encrypts the existing orders too, in the background when the job queue runs. Payment gateways and order mails get the order before it is stored.</source>
+        <translation>Accensio etiam mandata exsistentia cryptat, in recessu cum series operum currit. Portae solutionis et epistulae mandatorum mandatum accipiunt antequam servatur.</translation>
+    </message>
+    <message>
+        <source>Tables are missing</source>
+        <translation>Tabulae desunt</translation>
+    </message>
+    <message>
+        <source>That is a private key. Paste only the public key; keep the private key to yourself.</source>
+        <translation>Illa est clavis privata. Insere tantum clavem publicam; clavem privatam tibi serva.</translation>
+    </message>
+    <message>
+        <source>The encryption system needs its tables and the secret store. ./console exp:upgrade --apply creates them, or:</source>
+        <translation>Systema cryptographiae tabulas suas et thesaurum secretorum requirit. ./console exp:upgrade --apply eas creat, vel:</translation>
+    </message>
+    <message>
+        <source>The existing orders are rewritten in the background (Setup &gt; Job queue).</source>
+        <translation>Mandata exsistentia in recessu rescribuntur (Configuratio &gt; Series operum).</translation>
+    </message>
+    <message>
+        <source>The key %id is retired: it still decrypts what it encrypted, nothing new is encrypted with it.</source>
+        <translation>Clavis %id emerita est: adhuc decryptat quod cryptavit, nihil novi ea cryptatur.</translation>
+    </message>
+    <message>
+        <source>The key %id was added.</source>
+        <translation>Clavis %id addita est.</translation>
+    </message>
+    <message>
+        <source>The key %id was made. Its secret part is in the secret store: back up the secret store key with the database.</source>
+        <translation>Clavis %id facta est. Pars eius secreta in thesauro secretorum est: clavem thesauri secretorum cum base datorum in tuto exscribe.</translation>
+    </message>
+    <message>
+        <source>The key %id was revoked: nothing is encrypted to it any more.</source>
+        <translation>Clavis %id revocata est: nihil iam ad eam cryptatur.</translation>
+    </message>
+    <message>
+        <source>The key %key was made automatically. Every encrypted value depends on the secret store key (EXP_SECRET_KEY or var/secrets/exp_secret.key): keep a copy of it with every database backup, in a safe place of its own.</source>
+        <translation>Clavis %key automatice facta est. Omnis valor cryptatus a clave thesauri secretorum (EXP_SECRET_KEY vel var/secrets/exp_secret.key) pendet: exemplar eius cum omni exemplo tuto basis datorum serva, in loco tuto proprio.</translation>
+    </message>
+    <message>
+        <source>The key could not be kept.</source>
+        <translation>Clavis servari non potuit.</translation>
+    </message>
+    <message>
+        <source>The key could not be made: %reason</source>
+        <translation>Clavis fieri non potuit: %reason</translation>
+    </message>
+    <message>
+        <source>The key is backed up</source>
+        <translation>Clavis in tuto exscripta est</translation>
+    </message>
+    <message>
+        <source>The personal data of the orders of a shop siteaccess stored encrypted under its own key. Off by default; one switch per siteaccess.</source>
+        <translation>Data personalia mandatorum aditus situs tabernae cryptata sub clave propria servantur. Praedefinite exstinctum; unum commutatorium per aditum situs.</translation>
+    </message>
+    <message>
+        <source>The settings could not be written: %reason</source>
+        <translation>Configurationes scribi non potuerunt: %reason</translation>
+    </message>
+    <message>
+        <source>The shop encryption of %siteaccess was saved.</source>
+        <translation>Cryptographia tabernae %siteaccess servata est.</translation>
+    </message>
+    <message>
+        <source>The siteaccess’s own key (made on first use)</source>
+        <translation>Clavis propria aditus situs (primo usu facta)</translation>
+    </message>
+    <message>
+        <source>The table exp_encryption_audit is missing: ./console exp:upgrade --apply.</source>
+        <translation>Tabula exp_encryption_audit deest: ./console exp:upgrade --apply.</translation>
+    </message>
+    <message>
+        <source>The tables were created.</source>
+        <translation>Tabulae creatae sunt.</translation>
+    </message>
+    <message>
+        <source>Tick the box beside the key to retire it.</source>
+        <translation>Capsulam iuxta clavem nota ut eam emeritam facias.</translation>
+    </message>
+    <message>
+        <source>Time</source>
+        <translation>Tempus</translation>
+    </message>
+    <message>
+        <source>Turned on with the Encrypt checkbox of the class edit. ./console exp:encryption:reencrypt --class-attribute=&lt;id&gt; --apply encrypts the values stored before.</source>
+        <translation>Accenditur capsula Cryptare in editione classis. ./console exp:encryption:reencrypt --class-attribute=&lt;id&gt; --apply valores antea servatos cryptat.</translation>
+    </message>
+    <message>
+        <source>User</source>
+        <translation>Usor</translation>
+    </message>
+    <message>
+        <source>Uses</source>
+        <translation>Utitur</translation>
+    </message>
+    <message>
+        <source>Values</source>
+        <translation>Valores</translation>
+    </message>
+    <message>
+        <source>When</source>
+        <translation>Quando</translation>
+    </message>
+    <message>
+        <source>Yes, retire %id</source>
+        <translation>Ita, %id emeritum facere</translation>
+    </message>
+    <message>
+        <source>You have no key yet.</source>
+        <translation>Nullam clavem adhuc habes.</translation>
+    </message>
+    <message>
+        <source>Your password (verify it’s you)</source>
+        <translation>Tessera tua (confirma te esse)</translation>
+    </message>
+    <message>
+        <source>Your public keys: mail and values for you are encrypted to them, and only you can read them with your private key.</source>
+        <translation>Claves tuae publicae: epistulae et valores tibi destinati ad eas cryptantur, et solus tu eos clave tua privata legere potes.</translation>
+    </message>
+    <message>
+        <source>active</source>
+        <translation>activa</translation>
+    </message>
+    <message>
+        <source>and the table exp_encryption_audit</source>
+        <translation>et tabula exp_encryption_audit</translation>
+    </message>
+    <message>
+        <source>as rendered</source>
+        <translation>ut redditum</translation>
+    </message>
+    <message>
+        <source>available</source>
+        <translation>praesto</translation>
+    </message>
+    <message>
+        <source>cached like any page</source>
+        <translation>in memoria temporaria ut quaevis pagina</translation>
+    </message>
+    <message>
+        <source>encrypted or notice</source>
+        <translation>cryptatum vel nuntius</translation>
+    </message>
+    <message>
+        <source>exact match only</source>
+        <translation>congruentia exacta tantum</translation>
+    </message>
+    <message>
+        <source>fail</source>
+        <translation>defectus</translation>
+    </message>
+    <message>
+        <source>kept</source>
+        <translation>servata</translation>
+    </message>
+    <message>
+        <source>kept by no cache</source>
+        <translation>a nulla memoria temporaria servatum</translation>
+    </message>
+    <message>
+        <source>kept by the browser only</source>
+        <translation>a navigatro tantum servatum</translation>
+    </message>
+    <message>
+        <source>key file</source>
+        <translation>plica clavis</translation>
+    </message>
+    <message>
+        <source>made on the first encryption</source>
+        <translation>prima cryptatione facta</translation>
+    </message>
+    <message>
+        <source>missing</source>
+        <translation>deest</translation>
+    </message>
+    <message>
+        <source>not available</source>
+        <translation>non praesto</translation>
+    </message>
+    <message>
+        <source>not indexed</source>
+        <translation>non indicatum</translation>
+    </message>
+    <message>
+        <source>off</source>
+        <translation>exstinctum</translation>
+    </message>
+    <message>
+        <source>off: nothing new is encrypted</source>
+        <translation>exstinctum: nihil novi cryptatur</translation>
+    </message>
+    <message>
+        <source>on</source>
+        <translation>accensum</translation>
+    </message>
+    <message>
+        <source>pass</source>
+        <translation>successus</translation>
+    </message>
+    <message>
+        <source>plain text</source>
+        <translation>textus simplex</translation>
+    </message>
+    <message>
+        <source>ready</source>
+        <translation>paratum</translation>
+    </message>
+    <message>
+        <source>retired</source>
+        <translation>emerita</translation>
+    </message>
+    <message>
+        <source>revoked</source>
+        <translation>revocata</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/encryption</name>
+    <message>
+        <source>This value is encrypted. Sign in to read it: %url</source>
+        <translation>Hic valor cryptatus est. Inire ut eum legas: %url</translation>
+    </message>
+    <message>
+        <source>Your order %number was received. Its details are kept encrypted; read them after signing in: %url</source>
+        <translation>Mandatum tuum %number acceptum est. Singula eius cryptata servantur; ea post initum lege: %url</translation>
     </message>
 </context>
 </TS>

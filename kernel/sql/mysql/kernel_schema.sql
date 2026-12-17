@@ -2707,3 +2707,52 @@ CREATE TABLE expusernotif_delivery (
   KEY expusernotif_dlv_state (state, siteaccess, created),
   KEY expusernotif_dlv_notif (notification_id)
 ) ENGINE=InnoDB;
+-- The kernel's encryption system (expEncryption): keys, the settings of encrypted attributes, the audit.
+CREATE TABLE exp_encryption_key (
+  algorithm varchar(48) NOT NULL DEFAULT '',
+  created int(11) NOT NULL DEFAULT '0',
+  creator_id int(11) NOT NULL DEFAULT '0',
+  driver varchar(32) NOT NULL DEFAULT '',
+  fingerprint varchar(128) NOT NULL DEFAULT '',
+  id int(11) NOT NULL AUTO_INCREMENT,
+  key_id varchar(64) NOT NULL DEFAULT '',
+  kind varchar(16) NOT NULL DEFAULT '',
+  label varchar(255) NOT NULL DEFAULT '',
+  modified int(11) NOT NULL DEFAULT '0',
+  owner varchar(64) NOT NULL DEFAULT 'site',
+  public_key longtext,
+  secret_name varchar(128) NOT NULL DEFAULT '',
+  status varchar(16) NOT NULL DEFAULT 'active',
+  PRIMARY KEY ( id ),
+  UNIQUE KEY exp_encryption_key_key_id ( key_id ),
+  KEY exp_encryption_key_owner ( owner, status )
+) ENGINE=InnoDB;
+CREATE TABLE exp_encryption_setting (
+  id int(11) NOT NULL AUTO_INCREMENT,
+  modified int(11) NOT NULL DEFAULT '0',
+  modifier_id int(11) NOT NULL DEFAULT '0',
+  ref_id int(11) NOT NULL DEFAULT '0',
+  scope varchar(32) NOT NULL DEFAULT '',
+  settings longtext,
+  version int(11) NOT NULL DEFAULT '0',
+  PRIMARY KEY ( id ),
+  UNIQUE KEY exp_encryption_setting_ref ( scope, ref_id, version )
+) ENGINE=InnoDB;
+CREATE TABLE exp_encryption_audit (
+  context varchar(64) NOT NULL DEFAULT '',
+  created int(11) NOT NULL DEFAULT '0',
+  details longtext,
+  driver varchar(32) NOT NULL DEFAULT '',
+  id int(11) NOT NULL AUTO_INCREMENT,
+  ip_hash varchar(64) NOT NULL DEFAULT '',
+  item_count int(11) NOT NULL DEFAULT '0',
+  key_id varchar(64) NOT NULL DEFAULT '',
+  object_id int(11) NOT NULL DEFAULT '0',
+  operation varchar(32) NOT NULL DEFAULT '',
+  result varchar(16) NOT NULL DEFAULT '',
+  siteaccess varchar(64) NOT NULL DEFAULT '',
+  user_id int(11) NOT NULL DEFAULT '0',
+  PRIMARY KEY ( id ),
+  KEY exp_encryption_audit_created ( created ),
+  KEY exp_encryption_audit_op ( operation, created )
+) ENGINE=InnoDB;

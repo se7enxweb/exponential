@@ -676,6 +676,34 @@
         <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
         <translation>OK ñitiptiyki, kay qillqanakuna t&apos;aqamanta lluqsinqa. Ukhun API-pa GraphQL-pa clientenkunaqa paykunata ñawpa qillqanakuna hina waqaychanqaku, null ñawinchaspa hamuq lluqsichiykama, chaymanta chinkanqa:</translation>
     </message>
+    <message>
+        <source>Encrypt</source>
+        <translation>Pakay qillqay</translation>
+    </message>
+    <message>
+        <source>Exact match only</source>
+        <translation>Kikin tupaylla</translation>
+    </message>
+    <message>
+        <source>Not indexed</source>
+        <translation>Mana indexasqa</translation>
+    </message>
+    <message>
+        <source>Plain text (the index is not encrypted)</source>
+        <translation>Lluchu qillqa (indexqa mana pakasqachu)</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Maskay</translation>
+    </message>
+    <message>
+        <source>Store the values of this attribute encrypted. Only users with the policy encryption/decrypt see them; search, sorting and object names do not use them.</source>
+        <translation>Kay kaqninpa chaninninkunata pakasqata waqaychay. Ruraqkunamanta encryption/decrypt kamachikuyniyuqkunalla rikunku; maskayqa, ñiqichayqa, objetokunaq sutinkunapas mana chaykunata llamk'achinkuchu.</translation>
+    </message>
+    <message>
+        <source>What the search index gets of an encrypted value.</source>
+        <translation>Pakasqa chaninmanta maskay indexqa ima chaskin.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>
@@ -15536,6 +15564,14 @@ Yuyay: q'ipikunaqa manam churasqata hurqusqa kanqachu.</translation>
     <message>
         <source>What the installation reports to install.exponential.earth, the last report, and the switch.</source>
         <translation>Instalacionqa imatachus install.exponential.earth nisqaman willan, qhipa willakuy, hinallataq tikrachiq.</translation>
+    </message>
+    <message>
+        <source>Encrypted attributes and form submissions, the keys, the drivers, the self-test and the audit.</source>
+        <translation>Pakasqa kaqninkuna, formulario apachisqakuna, llavekuna, apaqkuna, kikin prueba, chiqaqchaypas.</translation>
+    </message>
+    <message>
+        <source>Encryption</source>
+        <translation>Pakay qillqay</translation>
     </message>
 </context>
 <context>
@@ -87993,6 +88029,580 @@ Khipup t'aqanta t'ikrachiy rurayta llamk'achispa hukchanayki.</translation>
     <message>
         <source>The setting could not be written to %file.</source>
         <translation>Churapayqa manam %file nisqaman qillqakuyta atirqanchu.</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/encryption</name>
+    <message>
+        <source>%count checks failed</source>
+        <translation>%count qhawaykuna pantarqan</translation>
+    </message>
+    <message>
+        <source>%count orders wait: ./console exp:encryption:shop:reencrypt --shop=%siteaccess --apply</source>
+        <translation>%count mañakuykuna suyachkan: ./console exp:encryption:shop:reencrypt --shop=%siteaccess --apply</translation>
+    </message>
+    <message>
+        <source>%count orders were rewritten.</source>
+        <translation>%count mañakuykuna musuqmanta qillqasqa karqan.</translation>
+    </message>
+    <message>
+        <source>%count records</source>
+        <translation>%count qillqasqakuna</translation>
+    </message>
+    <message>
+        <source>%days days</source>
+        <translation>%days p'unchaw</translation>
+    </message>
+    <message>
+        <source>A notice with a link</source>
+        <translation>Willakuy t'inkiwan</translation>
+    </message>
+    <message>
+        <source>Account data: name, e-mail, addresses, phone, company, VAT id</source>
+        <translation>Cuenta willakuykuna: suti, e-mail, tiyanakuna, telefono, empresa, VAT yupay</translation>
+    </message>
+    <message>
+        <source>Add a public key</source>
+        <translation>Riqsisqa llaveta yapay</translation>
+    </message>
+    <message>
+        <source>Add the key</source>
+        <translation>Llaveta yapay</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Llapan</translation>
+    </message>
+    <message>
+        <source>An OpenPGP public key block, an SSH public key line (ssh-ed25519 or ssh-rsa) or an X.509 certificate (PEM). Never a private key.</source>
+        <translation>OpenPGP riqsisqa llave bloque, SSH riqsisqa llave siq'i (ssh-ed25519 utaq ssh-rsa) utaq X.509 certificado (PEM). Ama hayk'appas sapanchasqa llave.</translation>
+    </message>
+    <message>
+        <source>As rendered</source>
+        <translation>Rikuchisqa hina</translation>
+    </message>
+    <message>
+        <source>Attribute</source>
+        <translation>Kaqnin</translation>
+    </message>
+    <message>
+        <source>Audit</source>
+        <translation>Chiqaqchay</translation>
+    </message>
+    <message>
+        <source>Back up the secret store key</source>
+        <translation>Pakasqa waqaychanapa llaventa copiaspa waqaychay</translation>
+    </message>
+    <message>
+        <source>Check</source>
+        <translation>Qhaway</translation>
+    </message>
+    <message>
+        <source>Choose a driver and a kind of key.</source>
+        <translation>Apaqta, llave layatapas akllay.</translation>
+    </message>
+    <message>
+        <source>Choose the kind of key and paste its public part.</source>
+        <translation>Llave layata akllay, riqsisqa kaqnintataq k'askachiy.</translation>
+    </message>
+    <message>
+        <source>Class</source>
+        <translation>T'aqa</translation>
+    </message>
+    <message>
+        <source>Class attributes, form submissions and values of extensions stored encrypted, readable only with the policy encryption/decrypt. The keys live in the secret store.</source>
+        <translation>T'aqa kaqninkuna, formulario apachisqakuna, mast'arinakunaq chaninninkunapas pakasqata waqaychasqa, encryption/decrypt kamachikuywanlla ñawinchana. Llavekunaqa pakasqa waqaychanapim kachkan.</translation>
+    </message>
+    <message>
+        <source>Context</source>
+        <translation>Imapi</translation>
+    </message>
+    <message>
+        <source>Create the tables</source>
+        <translation>Tablakunata ruray</translation>
+    </message>
+    <message>
+        <source>Default driver</source>
+        <translation>Ñawpaqmanta apaq</translation>
+    </message>
+    <message>
+        <source>Detail</source>
+        <translation>Sut'inchay</translation>
+    </message>
+    <message>
+        <source>Does</source>
+        <translation>Ruran</translation>
+    </message>
+    <message>
+        <source>Driver</source>
+        <translation>Apaq</translation>
+    </message>
+    <message>
+        <source>Drivers</source>
+        <translation>Apaqkuna</translation>
+    </message>
+    <message>
+        <source>E-mail search</source>
+        <translation>E-mail maskay</translation>
+    </message>
+    <message>
+        <source>Encrypt the orders of this siteaccess</source>
+        <translation>Kay web yaykunaq mañakuyninkunata pakay qillqay</translation>
+    </message>
+    <message>
+        <source>Encrypted class attributes</source>
+        <translation>Pakasqa t'aqa kaqninkuna</translation>
+    </message>
+    <message>
+        <source>Encryption</source>
+        <translation>Pakay qillqay</translation>
+    </message>
+    <message>
+        <source>Encryption audit</source>
+        <translation>Pakay qillqay chiqaqchay</translation>
+    </message>
+    <message>
+        <source>Enter your password to change the shop encryption.</source>
+        <translation>Qhatuq pakay qillqayninta tikranaykipaq pakasqa simiykita qillqay.</translation>
+    </message>
+    <message>
+        <source>Every check passed</source>
+        <translation>Llapan qhawaykuna allin karqan</translation>
+    </message>
+    <message>
+        <source>Exact match only (customer list and lookups keep working)</source>
+        <translation>Kikin tupaylla (rantiqkunaq sutinchan maskaykunapas llamk'achkallanmi)</translation>
+    </message>
+    <message>
+        <source>Extra data of the account handler</source>
+        <translation>Cuenta ruraqpa yapasqa willakuyninkuna</translation>
+    </message>
+    <message>
+        <source>Fields</source>
+        <translation>Hunt'anakuna</translation>
+    </message>
+    <message>
+        <source>Fingerprint</source>
+        <translation>Rikchaq sillu</translation>
+    </message>
+    <message>
+        <source>Id</source>
+        <translation>ID</translation>
+    </message>
+    <message>
+        <source>If I switch it off: yes, decrypt the stored orders of this siteaccess</source>
+        <translation>Wañuchisqa chayqa: arí, kay web yaykunaq waqaychasqa mañakuyninkunata kichay</translation>
+    </message>
+    <message>
+        <source>Key</source>
+        <translation>Llave</translation>
+    </message>
+    <message>
+        <source>Key pair</source>
+        <translation>Iskay llave</translation>
+    </message>
+    <message>
+        <source>Keys</source>
+        <translation>Llavekuna</translation>
+    </message>
+    <message>
+        <source>Keys made, settings changed, values re-encrypted, and a summary of the decryptions of each request. Never a value, a key or an envelope. The same lines are in %file.</source>
+        <translation>Ruwasqa llavekuna, tikrasqa churanakuna, musuqmanta pakasqa chaninkuna, sapa mañakuypa kichasqankunamanta pisillapi. Mana hayk'appas chanin, llave nitaq sobre. Kikin siq'ikunam %file nisqapi kachkan.</translation>
+    </message>
+    <message>
+        <source>Kind</source>
+        <translation>Laya</translation>
+    </message>
+    <message>
+        <source>Label</source>
+        <translation>Suti</translation>
+    </message>
+    <message>
+        <source>Made</source>
+        <translation>Ruwasqa</translation>
+    </message>
+    <message>
+        <source>Make a key</source>
+        <translation>Llaveta ruray</translation>
+    </message>
+    <message>
+        <source>Make the key</source>
+        <translation>Kay llaveta ruray</translation>
+    </message>
+    <message>
+        <source>My encryption keys</source>
+        <translation>Pakay qillqay llaveykuna</translation>
+    </message>
+    <message>
+        <source>No class attribute is encrypted yet.</source>
+        <translation>Manaraq ni huk t'aqa kaqnin pakasqachu.</translation>
+    </message>
+    <message>
+        <source>No key yet. The site key is made on the first encryption.</source>
+        <translation>Manaraq llave kanchu. Web llaveqa ñawpaq pakay qillqaypi ruwakun.</translation>
+    </message>
+    <message>
+        <source>No record yet.</source>
+        <translation>Manaraq qillqasqa kanchu.</translation>
+    </message>
+    <message>
+        <source>Not a public key of that kind.</source>
+        <translation>Mana chay layamanta riqsisqa llavechu.</translation>
+    </message>
+    <message>
+        <source>Not kept</source>
+        <translation>Mana waqaychasqa</translation>
+    </message>
+    <message>
+        <source>Noted: the secret store key is backed up.</source>
+        <translation>Qillqasqa: pakasqa waqaychanapa llaven copiasqañam.</translation>
+    </message>
+    <message>
+        <source>Operation</source>
+        <translation>Ruray</translation>
+    </message>
+    <message>
+        <source>Option texts of basket and order items (e.g. an engraving)</source>
+        <translation>Canasta, mañakuy imakunaq akllana qillqankuna (kayhina: huk siq'isqa)</translation>
+    </message>
+    <message>
+        <source>Order mails</source>
+        <translation>Mañakuy e-mailkuna</translation>
+    </message>
+    <message>
+        <source>Order mails to receivers without a key</source>
+        <translation>Llaveyuq mana kaq chaskiqkunaman mañakuy e-mailkuna</translation>
+    </message>
+    <message>
+        <source>Owner</source>
+        <translation>Kapuq</translation>
+    </message>
+    <message>
+        <source>PHP</source>
+        <translation>PHP</translation>
+    </message>
+    <message>
+        <source>Pages with decrypted values</source>
+        <translation>Kichasqa chaninniyuq p'anqakuna</translation>
+    </message>
+    <message>
+        <source>Public key</source>
+        <translation>Riqsisqa llave</translation>
+    </message>
+    <message>
+        <source>Remove personal data after (days, 0: keep)</source>
+        <translation>Runaq willakuyninkunata qichuy kaykuna qhepa (p'unchawkuna, 0: waqaychay)</translation>
+    </message>
+    <message>
+        <source>Result</source>
+        <translation>Lluqsiynin</translation>
+    </message>
+    <message>
+        <source>Retention</source>
+        <translation>Waqaychay pacha</translation>
+    </message>
+    <message>
+        <source>Retire</source>
+        <translation>Samachiy</translation>
+    </message>
+    <message>
+        <source>Revoke</source>
+        <translation>Qichuy</translation>
+    </message>
+    <message>
+        <source>Run the self-test</source>
+        <translation>Kikin pruebata purichiy</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Waqaychay</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Maskay</translation>
+    </message>
+    <message>
+        <source>Secret</source>
+        <translation>Pakasqa</translation>
+    </message>
+    <message>
+        <source>Secret parts are in the secret store and never shown. A retired key still decrypts what it encrypted.</source>
+        <translation>Pakasqa kaqninkunaqa pakasqa waqaychanapim kachkan, manataq hayk'appas rikuchikunchu. Samachisqa llaveqa pakasqanta kichallanmi.</translation>
+    </message>
+    <message>
+        <source>Secret store</source>
+        <translation>Pakasqa waqaychana</translation>
+    </message>
+    <message>
+        <source>Secret: encrypts and decrypts (the site key). Key pair: anyone with the public part encrypts, only this site decrypts. Signing: signatures.</source>
+        <translation>Pakasqa: pakan kichantaq (web llave). Iskay llave: riqsisqa kaqniyuq pipas pakan, kay webllam kichan. Firmay: firmakuna.</translation>
+    </message>
+    <message>
+        <source>Self-test</source>
+        <translation>Kikin prueba</translation>
+    </message>
+    <message>
+        <source>Setup</source>
+        <translation>Wakichiy</translation>
+    </message>
+    <message>
+        <source>Shop encryption</source>
+        <translation>Qhatu pakay qillqay</translation>
+    </message>
+    <message>
+        <source>Shop encryption of %siteaccess</source>
+        <translation>%siteaccess qhatuq pakay qillqaynin</translation>
+    </message>
+    <message>
+        <source>Signing</source>
+        <translation>Firmay</translation>
+    </message>
+    <message>
+        <source>Site key</source>
+        <translation>Web llave</translation>
+    </message>
+    <message>
+        <source>Siteaccess</source>
+        <translation>Web yaykuna</translation>
+    </message>
+    <message>
+        <source>Siteaccesses</source>
+        <translation>Web yaykunakuna</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Imayna kasqan</translation>
+    </message>
+    <message>
+        <source>Switching off decrypts the stored orders of %siteaccess. Tick the confirmation to do it.</source>
+        <translation>Wañuchiyqa %siteaccess nisqaq waqaychasqa mañakuyninkunata kichan. Chayta ruranaykipaq takyachiyta akllay.</translation>
+    </message>
+    <message>
+        <source>Switching on encrypts the existing orders too, in the background when the job queue runs. Payment gateways and order mails get the order before it is stored.</source>
+        <translation>Hap'ichiyqa kachkaq mañakuykunatapas pakanmi, qhepapi llamk'ay suyana sinru purichkaptin. Qullqi punkukunapas mañakuy e-mailkunapas mañakuyta chaskinku manaraq waqaychakuchkaptin.</translation>
+    </message>
+    <message>
+        <source>Tables are missing</source>
+        <translation>Tablakuna pisin</translation>
+    </message>
+    <message>
+        <source>That is a private key. Paste only the public key; keep the private key to yourself.</source>
+        <translation>Chayqa sapanchasqa llavem. Riqsisqa llavellata k'askachiy; sapanchasqa llaveta qampaq waqaychay.</translation>
+    </message>
+    <message>
+        <source>The encryption system needs its tables and the secret store. ./console exp:upgrade --apply creates them, or:</source>
+        <translation>Pakay qillqay sistemaqa tablankunata pakasqa waqaychanatapas munan. ./console exp:upgrade --apply chaykunata ruran, utaq:</translation>
+    </message>
+    <message>
+        <source>The existing orders are rewritten in the background (Setup &gt; Job queue).</source>
+        <translation>Kachkaq mañakuykunaqa qhepapi musuqmanta qillqakun (Wakichiy &gt; Llamk'ay suyana sinru).</translation>
+    </message>
+    <message>
+        <source>The key %id is retired: it still decrypts what it encrypted, nothing new is encrypted with it.</source>
+        <translation>%id llaveqa samachisqa: pakasqanta kichallanmi, manam musuq imapas paywan pakakunchu.</translation>
+    </message>
+    <message>
+        <source>The key %id was added.</source>
+        <translation>%id llaveqa yapasqa karqan.</translation>
+    </message>
+    <message>
+        <source>The key %id was made. Its secret part is in the secret store: back up the secret store key with the database.</source>
+        <translation>%id llaveqa ruwasqa karqan. Pakasqa kaqninqa pakasqa waqaychanapim: pakasqa waqaychanapa llaventa willakuy waqaychanawan kuska copiay.</translation>
+    </message>
+    <message>
+        <source>The key %id was revoked: nothing is encrypted to it any more.</source>
+        <translation>%id llaveqa qichusqa: manañam imapas paypaq pakakunchu.</translation>
+    </message>
+    <message>
+        <source>The key %key was made automatically. Every encrypted value depends on the secret store key (EXP_SECRET_KEY or var/secrets/exp_secret.key): keep a copy of it with every database backup, in a safe place of its own.</source>
+        <translation>%key llaveqa kikillanmanta ruwakurqan. Sapa pakasqa chaninmi pakasqa waqaychanapa llavenmanta (EXP_SECRET_KEY utaq var/secrets/exp_secret.key) hap'ipakun: sapa willakuy waqaychana copiawan kuska huk copiata waqaychay, sapaq allin kitipi.</translation>
+    </message>
+    <message>
+        <source>The key could not be kept.</source>
+        <translation>Llaveqa mana waqaychakuyta atikurqanchu.</translation>
+    </message>
+    <message>
+        <source>The key could not be made: %reason</source>
+        <translation>Llaveqa mana ruwakuyta atikurqanchu: %reason</translation>
+    </message>
+    <message>
+        <source>The key is backed up</source>
+        <translation>Llaveqa copiasqañam</translation>
+    </message>
+    <message>
+        <source>The personal data of the orders of a shop siteaccess stored encrypted under its own key. Off by default; one switch per siteaccess.</source>
+        <translation>Qhatu web yaykunaq mañakuyninkunapa runa willakuyninkuna, kikin llavenwan pakasqata waqaychasqa. Ñawpaqmantaqa wañusqa; sapa web yaykunapaq huk tikrana.</translation>
+    </message>
+    <message>
+        <source>The settings could not be written: %reason</source>
+        <translation>Churanakunaqa mana qillqakuyta atikurqanchu: %reason</translation>
+    </message>
+    <message>
+        <source>The shop encryption of %siteaccess was saved.</source>
+        <translation>%siteaccess qhatuq pakay qillqayninqa waqaychasqa karqan.</translation>
+    </message>
+    <message>
+        <source>The siteaccess’s own key (made on first use)</source>
+        <translation>Web yaykunaq kikin llaven (ñawpaq llamk'achiypi ruwakun)</translation>
+    </message>
+    <message>
+        <source>The table exp_encryption_audit is missing: ./console exp:upgrade --apply.</source>
+        <translation>exp_encryption_audit tablaqa pisin: ./console exp:upgrade --apply.</translation>
+    </message>
+    <message>
+        <source>The tables were created.</source>
+        <translation>Tablakunaqa ruwasqa karqan.</translation>
+    </message>
+    <message>
+        <source>Tick the box beside the key to retire it.</source>
+        <translation>Llaveta samachinaykipaq waqtanpi kaq cajata akllay.</translation>
+    </message>
+    <message>
+        <source>Time</source>
+        <translation>Pacha</translation>
+    </message>
+    <message>
+        <source>Turned on with the Encrypt checkbox of the class edit. ./console exp:encryption:reencrypt --class-attribute=&lt;id&gt; --apply encrypts the values stored before.</source>
+        <translation>T'aqa allichaypa “Pakay qillqay” cajanwan hap'ichikun. ./console exp:encryption:reencrypt --class-attribute=&lt;id&gt; --apply ñawpaqta waqaychasqa chaninkunata pakan.</translation>
+    </message>
+    <message>
+        <source>User</source>
+        <translation>Ruraq</translation>
+    </message>
+    <message>
+        <source>Uses</source>
+        <translation>Llamk'achin</translation>
+    </message>
+    <message>
+        <source>Values</source>
+        <translation>Chaninkuna</translation>
+    </message>
+    <message>
+        <source>When</source>
+        <translation>Hayk'aq</translation>
+    </message>
+    <message>
+        <source>Yes, retire %id</source>
+        <translation>Arí, %id samachiy</translation>
+    </message>
+    <message>
+        <source>You have no key yet.</source>
+        <translation>Manaraq llaveyki kanchu.</translation>
+    </message>
+    <message>
+        <source>Your password (verify it’s you)</source>
+        <translation>Pakasqa simiyki (qam kasqaykita takyachiy)</translation>
+    </message>
+    <message>
+        <source>Your public keys: mail and values for you are encrypted to them, and only you can read them with your private key.</source>
+        <translation>Riqsisqa llaveykikuna: qampaq e-mailkunapas chaninkunapas paykunawan pakakun, qamllataq sapanchasqa llaveykiwan ñawinchayta atinki.</translation>
+    </message>
+    <message>
+        <source>active</source>
+        <translation>kawsachkan</translation>
+    </message>
+    <message>
+        <source>and the table exp_encryption_audit</source>
+        <translation>exp_encryption_audit tablapas</translation>
+    </message>
+    <message>
+        <source>as rendered</source>
+        <translation>rikuchisqa hina</translation>
+    </message>
+    <message>
+        <source>available</source>
+        <translation>kachkan</translation>
+    </message>
+    <message>
+        <source>cached like any page</source>
+        <translation>mayqan p'anqa hina cachepi waqaychasqa</translation>
+    </message>
+    <message>
+        <source>encrypted or notice</source>
+        <translation>pakasqa utaq willakuy</translation>
+    </message>
+    <message>
+        <source>exact match only</source>
+        <translation>kikin tupaylla</translation>
+    </message>
+    <message>
+        <source>fail</source>
+        <translation>pantay</translation>
+    </message>
+    <message>
+        <source>kept</source>
+        <translation>waqaychasqa</translation>
+    </message>
+    <message>
+        <source>kept by no cache</source>
+        <translation>mana ni mayqan cachepi waqaychasqa</translation>
+    </message>
+    <message>
+        <source>kept by the browser only</source>
+        <translation>browserllapi waqaychasqa</translation>
+    </message>
+    <message>
+        <source>key file</source>
+        <translation>llave archivo</translation>
+    </message>
+    <message>
+        <source>made on the first encryption</source>
+        <translation>ñawpaq pakay qillqaypi ruwakun</translation>
+    </message>
+    <message>
+        <source>missing</source>
+        <translation>pisin</translation>
+    </message>
+    <message>
+        <source>not available</source>
+        <translation>mana kanchu</translation>
+    </message>
+    <message>
+        <source>not indexed</source>
+        <translation>mana indexasqa</translation>
+    </message>
+    <message>
+        <source>off</source>
+        <translation>wañusqa</translation>
+    </message>
+    <message>
+        <source>off: nothing new is encrypted</source>
+        <translation>wañusqa: manam musuq imapas pakakunchu</translation>
+    </message>
+    <message>
+        <source>on</source>
+        <translation>hap'ichisqa</translation>
+    </message>
+    <message>
+        <source>pass</source>
+        <translation>allin</translation>
+    </message>
+    <message>
+        <source>plain text</source>
+        <translation>lluchu qillqa</translation>
+    </message>
+    <message>
+        <source>ready</source>
+        <translation>wakichisqa</translation>
+    </message>
+    <message>
+        <source>retired</source>
+        <translation>samachisqa</translation>
+    </message>
+    <message>
+        <source>revoked</source>
+        <translation>qichusqa</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/encryption</name>
+    <message>
+        <source>This value is encrypted. Sign in to read it: %url</source>
+        <translation>Kay chaninqa pakasqam. Ñawinchanaykipaq yaykuy: %url</translation>
+    </message>
+    <message>
+        <source>Your order %number was received. Its details are kept encrypted; read them after signing in: %url</source>
+        <translation>%number mañakuyniykiqa chaskisqañam. Sut'inchayninkunaqa pakasqa waqaychasqa; yaykuspa ñawinchay: %url</translation>
     </message>
 </context>
 </TS>

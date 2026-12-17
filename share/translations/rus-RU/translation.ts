@@ -674,6 +674,34 @@
         <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
         <translation>Когда вы нажмёте ОК, эти поля будут удалены из класса. Клиенты API содержимого и GraphQL сохранят их как устаревшие поля, возвращающие null, до следующего выпуска, после чего они исчезнут:</translation>
     </message>
+    <message>
+        <source>Encrypt</source>
+        <translation>Шифровать</translation>
+    </message>
+    <message>
+        <source>Exact match only</source>
+        <translation>Только точное совпадение</translation>
+    </message>
+    <message>
+        <source>Not indexed</source>
+        <translation>Не индексируется</translation>
+    </message>
+    <message>
+        <source>Plain text (the index is not encrypted)</source>
+        <translation>Открытый текст (индекс не шифруется)</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Поиск</translation>
+    </message>
+    <message>
+        <source>Store the values of this attribute encrypted. Only users with the policy encryption/decrypt see them; search, sorting and object names do not use them.</source>
+        <translation>Хранить значения этого атрибута в зашифрованном виде. Их видят только пользователи с правилом доступа encryption/decrypt; поиск, сортировка и имена объектов их не используют.</translation>
+    </message>
+    <message>
+        <source>What the search index gets of an encrypted value.</source>
+        <translation>Что получает поисковый индекс от зашифрованного значения.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>
@@ -15475,6 +15503,14 @@ Note: The packages will not be uninstalled.</source>
     <message>
         <source>What the installation reports to install.exponential.earth, the last report, and the switch.</source>
         <translation>Что установка сообщает на install.exponential.earth, последний отчёт и переключатель.</translation>
+    </message>
+    <message>
+        <source>Encrypted attributes and form submissions, the keys, the drivers, the self-test and the audit.</source>
+        <translation>Зашифрованные атрибуты и отправленные формы, ключи, драйверы, самопроверка и аудит.</translation>
+    </message>
+    <message>
+        <source>Encryption</source>
+        <translation>Шифрование</translation>
     </message>
 </context>
 <context>
@@ -88023,6 +88059,580 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>The setting could not be written to %file.</source>
         <translation>Не удалось записать настройку в %file.</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/encryption</name>
+    <message>
+        <source>%count checks failed</source>
+        <translation>Не пройдено проверок: %count</translation>
+    </message>
+    <message>
+        <source>%count orders wait: ./console exp:encryption:shop:reencrypt --shop=%siteaccess --apply</source>
+        <translation>Заказов в ожидании: %count — ./console exp:encryption:shop:reencrypt --shop=%siteaccess --apply</translation>
+    </message>
+    <message>
+        <source>%count orders were rewritten.</source>
+        <translation>Перезаписано заказов: %count.</translation>
+    </message>
+    <message>
+        <source>%count records</source>
+        <translation>Записей: %count</translation>
+    </message>
+    <message>
+        <source>%days days</source>
+        <translation>Дней: %days</translation>
+    </message>
+    <message>
+        <source>A notice with a link</source>
+        <translation>Уведомление со ссылкой</translation>
+    </message>
+    <message>
+        <source>Account data: name, e-mail, addresses, phone, company, VAT id</source>
+        <translation>Данные учетной записи: имя, e-mail, адреса, телефон, компания, ИНН</translation>
+    </message>
+    <message>
+        <source>Add a public key</source>
+        <translation>Добавить открытый ключ</translation>
+    </message>
+    <message>
+        <source>Add the key</source>
+        <translation>Добавить ключ</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Все</translation>
+    </message>
+    <message>
+        <source>An OpenPGP public key block, an SSH public key line (ssh-ed25519 or ssh-rsa) or an X.509 certificate (PEM). Never a private key.</source>
+        <translation>Блок открытого ключа OpenPGP, строка открытого ключа SSH (ssh-ed25519 или ssh-rsa) или сертификат X.509 (PEM). Никогда не закрытый ключ.</translation>
+    </message>
+    <message>
+        <source>As rendered</source>
+        <translation>Как отображается</translation>
+    </message>
+    <message>
+        <source>Attribute</source>
+        <translation>Атрибут</translation>
+    </message>
+    <message>
+        <source>Audit</source>
+        <translation>Аудит</translation>
+    </message>
+    <message>
+        <source>Back up the secret store key</source>
+        <translation>Создать резервную копию ключа хранилища секретов</translation>
+    </message>
+    <message>
+        <source>Check</source>
+        <translation>Проверка</translation>
+    </message>
+    <message>
+        <source>Choose a driver and a kind of key.</source>
+        <translation>Выберите драйвер и тип ключа.</translation>
+    </message>
+    <message>
+        <source>Choose the kind of key and paste its public part.</source>
+        <translation>Выберите тип ключа и вставьте его открытую часть.</translation>
+    </message>
+    <message>
+        <source>Class</source>
+        <translation>Класс</translation>
+    </message>
+    <message>
+        <source>Class attributes, form submissions and values of extensions stored encrypted, readable only with the policy encryption/decrypt. The keys live in the secret store.</source>
+        <translation>Атрибуты классов, отправленные формы и значения расширений хранятся в зашифрованном виде и доступны только с правилом доступа encryption/decrypt. Ключи находятся в хранилище секретов.</translation>
+    </message>
+    <message>
+        <source>Context</source>
+        <translation>Контекст</translation>
+    </message>
+    <message>
+        <source>Create the tables</source>
+        <translation>Создать таблицы</translation>
+    </message>
+    <message>
+        <source>Default driver</source>
+        <translation>Драйвер по умолчанию</translation>
+    </message>
+    <message>
+        <source>Detail</source>
+        <translation>Подробности</translation>
+    </message>
+    <message>
+        <source>Does</source>
+        <translation>Умеет</translation>
+    </message>
+    <message>
+        <source>Driver</source>
+        <translation>Драйвер</translation>
+    </message>
+    <message>
+        <source>Drivers</source>
+        <translation>Драйверы</translation>
+    </message>
+    <message>
+        <source>E-mail search</source>
+        <translation>Поиск по e-mail</translation>
+    </message>
+    <message>
+        <source>Encrypt the orders of this siteaccess</source>
+        <translation>Шифровать заказы этого доступа к сайту</translation>
+    </message>
+    <message>
+        <source>Encrypted class attributes</source>
+        <translation>Зашифрованные атрибуты классов</translation>
+    </message>
+    <message>
+        <source>Encryption</source>
+        <translation>Шифрование</translation>
+    </message>
+    <message>
+        <source>Encryption audit</source>
+        <translation>Аудит шифрования</translation>
+    </message>
+    <message>
+        <source>Enter your password to change the shop encryption.</source>
+        <translation>Введите пароль, чтобы изменить шифрование магазина.</translation>
+    </message>
+    <message>
+        <source>Every check passed</source>
+        <translation>Все проверки пройдены</translation>
+    </message>
+    <message>
+        <source>Exact match only (customer list and lookups keep working)</source>
+        <translation>Только точное совпадение (список клиентов и поиск продолжают работать)</translation>
+    </message>
+    <message>
+        <source>Extra data of the account handler</source>
+        <translation>Дополнительные данные обработчика учетных записей</translation>
+    </message>
+    <message>
+        <source>Fields</source>
+        <translation>Поля</translation>
+    </message>
+    <message>
+        <source>Fingerprint</source>
+        <translation>Отпечаток</translation>
+    </message>
+    <message>
+        <source>Id</source>
+        <translation>ID</translation>
+    </message>
+    <message>
+        <source>If I switch it off: yes, decrypt the stored orders of this siteaccess</source>
+        <translation>Если я его выключу: да, расшифровать сохраненные заказы этого доступа к сайту</translation>
+    </message>
+    <message>
+        <source>Key</source>
+        <translation>Ключ</translation>
+    </message>
+    <message>
+        <source>Key pair</source>
+        <translation>Пара ключей</translation>
+    </message>
+    <message>
+        <source>Keys</source>
+        <translation>Ключи</translation>
+    </message>
+    <message>
+        <source>Keys made, settings changed, values re-encrypted, and a summary of the decryptions of each request. Never a value, a key or an envelope. The same lines are in %file.</source>
+        <translation>Созданные ключи, измененные настройки, перешифрованные значения и сводка расшифровок каждого запроса. Никогда не значение, ключ или конверт. Те же строки записаны в %file.</translation>
+    </message>
+    <message>
+        <source>Kind</source>
+        <translation>Тип</translation>
+    </message>
+    <message>
+        <source>Label</source>
+        <translation>Метка</translation>
+    </message>
+    <message>
+        <source>Made</source>
+        <translation>Создан</translation>
+    </message>
+    <message>
+        <source>Make a key</source>
+        <translation>Создать ключ</translation>
+    </message>
+    <message>
+        <source>Make the key</source>
+        <translation>Создать этот ключ</translation>
+    </message>
+    <message>
+        <source>My encryption keys</source>
+        <translation>Мои ключи шифрования</translation>
+    </message>
+    <message>
+        <source>No class attribute is encrypted yet.</source>
+        <translation>Пока ни один атрибут класса не зашифрован.</translation>
+    </message>
+    <message>
+        <source>No key yet. The site key is made on the first encryption.</source>
+        <translation>Ключа пока нет. Ключ сайта создается при первом шифровании.</translation>
+    </message>
+    <message>
+        <source>No record yet.</source>
+        <translation>Записей пока нет.</translation>
+    </message>
+    <message>
+        <source>Not a public key of that kind.</source>
+        <translation>Это не открытый ключ такого типа.</translation>
+    </message>
+    <message>
+        <source>Not kept</source>
+        <translation>Не хранится</translation>
+    </message>
+    <message>
+        <source>Noted: the secret store key is backed up.</source>
+        <translation>Отмечено: резервная копия ключа хранилища секретов создана.</translation>
+    </message>
+    <message>
+        <source>Operation</source>
+        <translation>Операция</translation>
+    </message>
+    <message>
+        <source>Option texts of basket and order items (e.g. an engraving)</source>
+        <translation>Тексты опций позиций корзины и заказа (например, гравировка)</translation>
+    </message>
+    <message>
+        <source>Order mails</source>
+        <translation>Письма о заказах</translation>
+    </message>
+    <message>
+        <source>Order mails to receivers without a key</source>
+        <translation>Письма о заказах получателям без ключа</translation>
+    </message>
+    <message>
+        <source>Owner</source>
+        <translation>Владелец</translation>
+    </message>
+    <message>
+        <source>PHP</source>
+        <translation>PHP</translation>
+    </message>
+    <message>
+        <source>Pages with decrypted values</source>
+        <translation>Страницы с расшифрованными значениями</translation>
+    </message>
+    <message>
+        <source>Public key</source>
+        <translation>Открытый ключ</translation>
+    </message>
+    <message>
+        <source>Remove personal data after (days, 0: keep)</source>
+        <translation>Удалять персональные данные через (дней, 0: хранить)</translation>
+    </message>
+    <message>
+        <source>Result</source>
+        <translation>Результат</translation>
+    </message>
+    <message>
+        <source>Retention</source>
+        <translation>Срок хранения</translation>
+    </message>
+    <message>
+        <source>Retire</source>
+        <translation>Вывести из работы</translation>
+    </message>
+    <message>
+        <source>Revoke</source>
+        <translation>Отозвать</translation>
+    </message>
+    <message>
+        <source>Run the self-test</source>
+        <translation>Запустить самопроверку</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Сохранить</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Поиск</translation>
+    </message>
+    <message>
+        <source>Secret</source>
+        <translation>Секретный</translation>
+    </message>
+    <message>
+        <source>Secret parts are in the secret store and never shown. A retired key still decrypts what it encrypted.</source>
+        <translation>Секретные части находятся в хранилище секретов и никогда не показываются. Выведенный из работы ключ по-прежнему расшифровывает то, что он зашифровал.</translation>
+    </message>
+    <message>
+        <source>Secret store</source>
+        <translation>Хранилище секретов</translation>
+    </message>
+    <message>
+        <source>Secret: encrypts and decrypts (the site key). Key pair: anyone with the public part encrypts, only this site decrypts. Signing: signatures.</source>
+        <translation>Секретный: шифрует и расшифровывает (ключ сайта). Пара ключей: любой с открытой частью шифрует, расшифровывает только этот сайт. Подпись: подписи.</translation>
+    </message>
+    <message>
+        <source>Self-test</source>
+        <translation>Самопроверка</translation>
+    </message>
+    <message>
+        <source>Setup</source>
+        <translation>Настройка</translation>
+    </message>
+    <message>
+        <source>Shop encryption</source>
+        <translation>Шифрование магазина</translation>
+    </message>
+    <message>
+        <source>Shop encryption of %siteaccess</source>
+        <translation>Шифрование магазина %siteaccess</translation>
+    </message>
+    <message>
+        <source>Signing</source>
+        <translation>Подпись</translation>
+    </message>
+    <message>
+        <source>Site key</source>
+        <translation>Ключ сайта</translation>
+    </message>
+    <message>
+        <source>Siteaccess</source>
+        <translation>Доступ к сайту</translation>
+    </message>
+    <message>
+        <source>Siteaccesses</source>
+        <translation>Доступы к сайту</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Состояние</translation>
+    </message>
+    <message>
+        <source>Switching off decrypts the stored orders of %siteaccess. Tick the confirmation to do it.</source>
+        <translation>Выключение расшифровывает сохраненные заказы %siteaccess. Отметьте подтверждение, чтобы сделать это.</translation>
+    </message>
+    <message>
+        <source>Switching on encrypts the existing orders too, in the background when the job queue runs. Payment gateways and order mails get the order before it is stored.</source>
+        <translation>Включение шифрует и существующие заказы, в фоне, когда работает очередь заданий. Платежные шлюзы и письма о заказах получают заказ до его сохранения.</translation>
+    </message>
+    <message>
+        <source>Tables are missing</source>
+        <translation>Таблицы отсутствуют</translation>
+    </message>
+    <message>
+        <source>That is a private key. Paste only the public key; keep the private key to yourself.</source>
+        <translation>Это закрытый ключ. Вставьте только открытый ключ; закрытый ключ оставьте у себя.</translation>
+    </message>
+    <message>
+        <source>The encryption system needs its tables and the secret store. ./console exp:upgrade --apply creates them, or:</source>
+        <translation>Системе шифрования нужны ее таблицы и хранилище секретов. ./console exp:upgrade --apply создает их, или:</translation>
+    </message>
+    <message>
+        <source>The existing orders are rewritten in the background (Setup &gt; Job queue).</source>
+        <translation>Существующие заказы перезаписываются в фоне (Настройка &gt; Очередь заданий).</translation>
+    </message>
+    <message>
+        <source>The key %id is retired: it still decrypts what it encrypted, nothing new is encrypted with it.</source>
+        <translation>Ключ %id выведен из работы: он по-прежнему расшифровывает то, что зашифровал, но ничего нового им не шифруется.</translation>
+    </message>
+    <message>
+        <source>The key %id was added.</source>
+        <translation>Ключ %id добавлен.</translation>
+    </message>
+    <message>
+        <source>The key %id was made. Its secret part is in the secret store: back up the secret store key with the database.</source>
+        <translation>Ключ %id создан. Его секретная часть находится в хранилище секретов: сохраняйте резервную копию ключа хранилища секретов вместе с базой данных.</translation>
+    </message>
+    <message>
+        <source>The key %id was revoked: nothing is encrypted to it any more.</source>
+        <translation>Ключ %id отозван: для него больше ничего не шифруется.</translation>
+    </message>
+    <message>
+        <source>The key %key was made automatically. Every encrypted value depends on the secret store key (EXP_SECRET_KEY or var/secrets/exp_secret.key): keep a copy of it with every database backup, in a safe place of its own.</source>
+        <translation>Ключ %key создан автоматически. Каждое зашифрованное значение зависит от ключа хранилища секретов (EXP_SECRET_KEY или var/secrets/exp_secret.key): храните его копию с каждой резервной копией базы данных, в отдельном надежном месте.</translation>
+    </message>
+    <message>
+        <source>The key could not be kept.</source>
+        <translation>Не удалось сохранить ключ.</translation>
+    </message>
+    <message>
+        <source>The key could not be made: %reason</source>
+        <translation>Не удалось создать ключ: %reason</translation>
+    </message>
+    <message>
+        <source>The key is backed up</source>
+        <translation>Резервная копия ключа создана</translation>
+    </message>
+    <message>
+        <source>The personal data of the orders of a shop siteaccess stored encrypted under its own key. Off by default; one switch per siteaccess.</source>
+        <translation>Персональные данные заказов доступа к сайту магазина хранятся зашифрованными его собственным ключом. По умолчанию выключено; один переключатель на каждый доступ к сайту.</translation>
+    </message>
+    <message>
+        <source>The settings could not be written: %reason</source>
+        <translation>Не удалось записать настройки: %reason</translation>
+    </message>
+    <message>
+        <source>The shop encryption of %siteaccess was saved.</source>
+        <translation>Шифрование магазина %siteaccess сохранено.</translation>
+    </message>
+    <message>
+        <source>The siteaccess’s own key (made on first use)</source>
+        <translation>Собственный ключ доступа к сайту (создается при первом использовании)</translation>
+    </message>
+    <message>
+        <source>The table exp_encryption_audit is missing: ./console exp:upgrade --apply.</source>
+        <translation>Таблица exp_encryption_audit отсутствует: ./console exp:upgrade --apply.</translation>
+    </message>
+    <message>
+        <source>The tables were created.</source>
+        <translation>Таблицы созданы.</translation>
+    </message>
+    <message>
+        <source>Tick the box beside the key to retire it.</source>
+        <translation>Отметьте флажок рядом с ключом, чтобы вывести его из работы.</translation>
+    </message>
+    <message>
+        <source>Time</source>
+        <translation>Время</translation>
+    </message>
+    <message>
+        <source>Turned on with the Encrypt checkbox of the class edit. ./console exp:encryption:reencrypt --class-attribute=&lt;id&gt; --apply encrypts the values stored before.</source>
+        <translation>Включается флажком «Шифровать» при редактировании класса. ./console exp:encryption:reencrypt --class-attribute=&lt;id&gt; --apply шифрует значения, сохраненные ранее.</translation>
+    </message>
+    <message>
+        <source>User</source>
+        <translation>Пользователь</translation>
+    </message>
+    <message>
+        <source>Uses</source>
+        <translation>Использует</translation>
+    </message>
+    <message>
+        <source>Values</source>
+        <translation>Значения</translation>
+    </message>
+    <message>
+        <source>When</source>
+        <translation>Когда</translation>
+    </message>
+    <message>
+        <source>Yes, retire %id</source>
+        <translation>Да, вывести %id из работы</translation>
+    </message>
+    <message>
+        <source>You have no key yet.</source>
+        <translation>У вас пока нет ключа.</translation>
+    </message>
+    <message>
+        <source>Your password (verify it’s you)</source>
+        <translation>Ваш пароль (подтвердите, что это вы)</translation>
+    </message>
+    <message>
+        <source>Your public keys: mail and values for you are encrypted to them, and only you can read them with your private key.</source>
+        <translation>Ваши открытые ключи: письма и значения для вас шифруются ими, и прочитать их можете только вы своим закрытым ключом.</translation>
+    </message>
+    <message>
+        <source>active</source>
+        <translation>активен</translation>
+    </message>
+    <message>
+        <source>and the table exp_encryption_audit</source>
+        <translation>и таблица exp_encryption_audit</translation>
+    </message>
+    <message>
+        <source>as rendered</source>
+        <translation>как отображается</translation>
+    </message>
+    <message>
+        <source>available</source>
+        <translation>доступен</translation>
+    </message>
+    <message>
+        <source>cached like any page</source>
+        <translation>кэшируется как любая страница</translation>
+    </message>
+    <message>
+        <source>encrypted or notice</source>
+        <translation>зашифровано или уведомление</translation>
+    </message>
+    <message>
+        <source>exact match only</source>
+        <translation>только точное совпадение</translation>
+    </message>
+    <message>
+        <source>fail</source>
+        <translation>ошибка</translation>
+    </message>
+    <message>
+        <source>kept</source>
+        <translation>хранится</translation>
+    </message>
+    <message>
+        <source>kept by no cache</source>
+        <translation>не кэшируется</translation>
+    </message>
+    <message>
+        <source>kept by the browser only</source>
+        <translation>кэшируется только браузером</translation>
+    </message>
+    <message>
+        <source>key file</source>
+        <translation>файл ключа</translation>
+    </message>
+    <message>
+        <source>made on the first encryption</source>
+        <translation>создается при первом шифровании</translation>
+    </message>
+    <message>
+        <source>missing</source>
+        <translation>отсутствует</translation>
+    </message>
+    <message>
+        <source>not available</source>
+        <translation>недоступен</translation>
+    </message>
+    <message>
+        <source>not indexed</source>
+        <translation>не индексируется</translation>
+    </message>
+    <message>
+        <source>off</source>
+        <translation>выкл.</translation>
+    </message>
+    <message>
+        <source>off: nothing new is encrypted</source>
+        <translation>выкл.: ничего нового не шифруется</translation>
+    </message>
+    <message>
+        <source>on</source>
+        <translation>вкл.</translation>
+    </message>
+    <message>
+        <source>pass</source>
+        <translation>пройдено</translation>
+    </message>
+    <message>
+        <source>plain text</source>
+        <translation>открытый текст</translation>
+    </message>
+    <message>
+        <source>ready</source>
+        <translation>готово</translation>
+    </message>
+    <message>
+        <source>retired</source>
+        <translation>выведен из работы</translation>
+    </message>
+    <message>
+        <source>revoked</source>
+        <translation>отозван</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/encryption</name>
+    <message>
+        <source>This value is encrypted. Sign in to read it: %url</source>
+        <translation>Это значение зашифровано. Войдите, чтобы его прочитать: %url</translation>
+    </message>
+    <message>
+        <source>Your order %number was received. Its details are kept encrypted; read them after signing in: %url</source>
+        <translation>Ваш заказ %number получен. Его данные хранятся в зашифрованном виде; прочитайте их после входа: %url</translation>
     </message>
 </context>
 </TS>

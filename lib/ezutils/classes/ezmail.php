@@ -85,7 +85,9 @@ class eZMail
                                     'charset' => $this->usedCharset(),
                                     'transfer-encoding' => '8bit',
                                     'disposition' => 'inline',
-                                    'boundary' => false );
+                                    'boundary' => false,
+                                    // more parameters of the Content-Type header (multipart/encrypted needs protocol="...")
+                                    'parameters' => array() );
         $this->UserAgent = "Exponential, Version $version";
 
         $ini = eZINI::instance();
@@ -403,6 +405,26 @@ class eZMail
     }
 
     /**
+     * Sets more parameters of the Content-Type header, e.g. array( 'protocol' => 'application/pgp-encrypted' ) for
+     * PGP/MIME (RFC 3156). Names are tokens, values are quoted; an empty array removes them.
+     *
+     * @param array $parameters name => value
+     * @since 6.0.15
+     */
+    function setContentTypeParameters( array $parameters )
+    {
+        $clean = array();
+        foreach ( $parameters as $name => $value )
+        {
+            $name = strtolower( preg_replace( '/[^A-Za-z0-9!#$&^_.+-]/', '', (string)$name ) );
+            if ( $name !== '' && $name !== 'boundary' && $name !== 'charset' )
+                $clean[$name] = str_replace( array( '"', "\r", "\n", '\\' ), '', (string)$value );
+        }
+        $this->ContentType['parameters'] = $clean;
+        $this->applyContentTypeToBody();
+    }
+
+    /**
      * Gives the text body of the ezcMail object (what the SMTP transport sends) the content type of this mail:
      * text/<sub type> for a single part, and for multipart/* with a boundary an expMailMultipartBody, which sends the
      * prepared body with "Content-Type: multipart/<sub type>; boundary=..." (an ezcMailText wrote text/<sub type>
@@ -430,6 +452,24 @@ class eZMail
             }
             $body->subType = $subType;
             $body->boundary = $boundary;
+            $body->parameters = isset( $this->ContentType['parameters'] ) ? (array)$this->ContentType['parameters'] : array();
+            return;
+        }
+        // a prepared single part of another main type (application/pkcs7-mime of S/MIME, expEncryptionMailer)
+        $mainType = strtolower( trim( $type ) );
+        if ( $mainType !== 'text' && $mainType !== 'multipart' && preg_match( '/^[a-z0-9.+-]+$/', $mainType ) )
+        {
+            $encoding = isset( $this->ContentType['transfer-encoding'] ) ? (string)$this->ContentType['transfer-encoding'] : '8bit';
+            if ( !$body instanceof expMailMultipartBody )
+            {
+                $body = new expMailMultipartBody( $body->text, $subType, '', $body->charset, $encoding );
+                $this->Mail->body = $body;
+            }
+            $body->mainType = $mainType;
+            $body->subType = $subType;
+            $body->boundary = '';
+            $body->encoding = $encoding;
+            $body->parameters = isset( $this->ContentType['parameters'] ) ? (array)$this->ContentType['parameters'] : array();
             return;
         }
         if ( $body instanceof expMailMultipartBody )
@@ -1100,13 +1140,22 @@ class eZMail
             $charset = $this->usedCharset();
             if ( $this->ContentType['boundary'] )
             {
+            $content = array( $this->ContentType['type'], 'charset='. $charset, 'boundary="'. $this->ContentType['boundary'] . '"' );
+            foreach ( isset( $this->ContentType['parameters'] ) ? (array)$this->ContentType['parameters'] : array() as $parameter => $value )
+                $content[] = $parameter . '="' . $value . '"';
             $headers[] = array( 'name' => 'Content-Type',
-                                'content' => array( $this->ContentType['type'], 'charset='. $charset, 'boundary="'. $this->ContentType['boundary'] . '"' ) );
+                                'content' => $content );
             }
             else
             {
+                $content = array( $this->ContentType['type'] );
+                // a prepared part of another main type than text (S/MIME) has no charset
+                if ( stripos( (string)$this->ContentType['type'], 'application/' ) !== 0 )
+                    $content[] = 'charset='. $charset;
+                foreach ( isset( $this->ContentType['parameters'] ) ? (array)$this->ContentType['parameters'] : array() as $parameter => $value )
+                    $content[] = $parameter . '="' . $value . '"';
                 $headers[] = array( 'name' => 'Content-Type',
-                                    'content' => array( $this->ContentType['type'], 'charset='. $charset ) );
+                                    'content' => $content );
             }
             $headerNames[] = 'content-type';
         }

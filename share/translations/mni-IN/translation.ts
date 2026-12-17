@@ -676,6 +676,34 @@
         <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
         <translation>ঠিক নম্বা মতমদা, ফিল্ড অসিশিং ক্লাস অদুদগী থোক্লগনি. কন্টেন্ট API অমসুং GraphQL গী ক্লাইয়েন্টশিংনা মখোয়বু মথংগী রিলিজ ফাওবা null পাবা শিজিন্নদ্রবা ফিল্ড ওইনা থমগনি, মতুংদা মখোয় মাংখ্রগনি:</translation>
     </message>
+    <message>
+        <source>Encrypt</source>
+        <translation>এনক্রিপ্ট তৌবা</translation>
+    </message>
+    <message>
+        <source>Exact match only</source>
+        <translation>চপ মান্নবা খক্তা</translation>
+    </message>
+    <message>
+        <source>Not indexed</source>
+        <translation>ইন্দেক্স তৌদ্রবা</translation>
+    </message>
+    <message>
+        <source>Plain text (the index is not encrypted)</source>
+        <translation>প্লেন টেক্সট (ইন্দেক্স অসি এনক্রিপ্ট তৌদ্রি)</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>সার্চ</translation>
+    </message>
+    <message>
+        <source>Store the values of this attribute encrypted. Only users with the policy encryption/decrypt see them; search, sorting and object names do not use them.</source>
+        <translation>এট্রিবিউট অসিগী মানশিং এনক্রিপ্ট তৌরগা থম্বা। পলিসি encryption/decrypt লৈবা ইউজরশিংখক্তনা মখোয় উবা ঙম্মি; সার্চ, সোর্টিং অমসুং অবজেক্টকী মমিংশিংনা মখোয় শিজিন্নদে।</translation>
+    </message>
+    <message>
+        <source>What the search index gets of an encrypted value.</source>
+        <translation>এনক্রিপ্ট তৌরবা মান অমদগী সার্চ ইন্দেক্সনা ফংবা।</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>
@@ -15536,6 +15564,14 @@ Note: The packages will not be uninstalled.</source>
     <message>
         <source>What the installation reports to install.exponential.earth, the last report, and the switch.</source>
         <translation>ইনস্তলেসন অসিনা install.exponential.earth দা রিপোর্ত তৌবা, অরোইবা রিপোর্ত অমসুং স্বিচ।</translation>
+    </message>
+    <message>
+        <source>Encrypted attributes and form submissions, the keys, the drivers, the self-test and the audit.</source>
+        <translation>এনক্রিপ্ট তৌরবা এট্রিবিউটশিং অমসুং ফোর্ম সবমিসনশিং, কীশিং, ড্রাইভরশিং, সেল্ফ-টেস্ট অমসুং অডিট ট্রেইল।</translation>
+    </message>
+    <message>
+        <source>Encryption</source>
+        <translation>এনক্রিপ্সন</translation>
     </message>
 </context>
 <context>
@@ -87993,6 +88029,580 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>The setting could not be written to %file.</source>
         <translation>সেত্তিং অদু %file দা ইবা ঙম্দ্রে।</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/encryption</name>
+    <message>
+        <source>%count checks failed</source>
+        <translation>চেক %count ফেল তৌরে</translation>
+    </message>
+    <message>
+        <source>%count orders wait: ./console exp:encryption:shop:reencrypt --shop=%siteaccess --apply</source>
+        <translation>অর্দর %count ঙাইরি: ./console exp:encryption:shop:reencrypt --shop=%siteaccess --apply</translation>
+    </message>
+    <message>
+        <source>%count orders were rewritten.</source>
+        <translation>অর্দর %count অমুক হন্না ইরে।</translation>
+    </message>
+    <message>
+        <source>%count records</source>
+        <translation>রেকর্দ %count</translation>
+    </message>
+    <message>
+        <source>%days days</source>
+        <translation>নুমিৎ %days</translation>
+    </message>
+    <message>
+        <source>A notice with a link</source>
+        <translation>লিঙ্ক লৈবা নোটিস অমা</translation>
+    </message>
+    <message>
+        <source>Account data: name, e-mail, addresses, phone, company, VAT id</source>
+        <translation>একাউন্ট ডেটা: মমিং, ই-মেল, ঠিকানাশিং, ফোন, কম্পানি, VAT id</translation>
+    </message>
+    <message>
+        <source>Add a public key</source>
+        <translation>পব্লিক কী অমা যোগ তৌবা</translation>
+    </message>
+    <message>
+        <source>Add the key</source>
+        <translation>কী অসি যোগ তৌবা</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>খুদিংমক</translation>
+    </message>
+    <message>
+        <source>An OpenPGP public key block, an SSH public key line (ssh-ed25519 or ssh-rsa) or an X.509 certificate (PEM). Never a private key.</source>
+        <translation>OpenPGP পব্লিক কী ব্লোক অমা, SSH পব্লিক কী লাইন অমা (ssh-ed25519 নত্রগা ssh-rsa) নত্রগা X.509 সর্তিফিকেট অমা (PEM)। প্রাইভেট কী করিসু নত্তে।</translation>
+    </message>
+    <message>
+        <source>As rendered</source>
+        <translation>উৎলিবা মওংদা</translation>
+    </message>
+    <message>
+        <source>Attribute</source>
+        <translation>এট্রিবিউট</translation>
+    </message>
+    <message>
+        <source>Audit</source>
+        <translation>অডিট ট্রেইল</translation>
+    </message>
+    <message>
+        <source>Back up the secret store key</source>
+        <translation>সিক্রেট স্টোরগী কী ব্যাকআপ তৌবা</translation>
+    </message>
+    <message>
+        <source>Check</source>
+        <translation>চেক</translation>
+    </message>
+    <message>
+        <source>Choose a driver and a kind of key.</source>
+        <translation>ড্রাইভর অমা অমসুং কীগী মরীক অমা খনবিয়ু।</translation>
+    </message>
+    <message>
+        <source>Choose the kind of key and paste its public part.</source>
+        <translation>কীগী মরীক খনবিয়ু অমসুং মসিগী পব্লিক শরুক পেস্ট তৌবিয়ু।</translation>
+    </message>
+    <message>
+        <source>Class</source>
+        <translation>ক্লাস</translation>
+    </message>
+    <message>
+        <source>Class attributes, form submissions and values of extensions stored encrypted, readable only with the policy encryption/decrypt. The keys live in the secret store.</source>
+        <translation>ক্লাস এট্রিবিউটশিং, ফোর্ম সবমিসনশিং অমসুং এক্সটেনসনশিংগী মানশিং এনক্রিপ্ট তৌরগা থম্লি, পলিসি encryption/decrypt লৈবা খক্তনা পাবা ঙম্মি। কীশিং অদু সিক্রেট স্টোরদা লৈ।</translation>
+    </message>
+    <message>
+        <source>Context</source>
+        <translation>কন্টেক্সট</translation>
+    </message>
+    <message>
+        <source>Create the tables</source>
+        <translation>টেবলশিং সেম্বা</translation>
+    </message>
+    <message>
+        <source>Default driver</source>
+        <translation>দিফোল্ট ড্রাইভর</translation>
+    </message>
+    <message>
+        <source>Detail</source>
+        <translation>বিবরণ</translation>
+    </message>
+    <message>
+        <source>Does</source>
+        <translation>তৌবা ঙম্বা</translation>
+    </message>
+    <message>
+        <source>Driver</source>
+        <translation>ড্রাইভর</translation>
+    </message>
+    <message>
+        <source>Drivers</source>
+        <translation>ড্রাইভরশিং</translation>
+    </message>
+    <message>
+        <source>E-mail search</source>
+        <translation>ই-মেল সার্চ</translation>
+    </message>
+    <message>
+        <source>Encrypt the orders of this siteaccess</source>
+        <translation>সাইট একসেস অসিগী অর্দরশিং এনক্রিপ্ট তৌবা</translation>
+    </message>
+    <message>
+        <source>Encrypted class attributes</source>
+        <translation>এনক্রিপ্ট তৌরবা ক্লাস এট্রিবিউটশিং</translation>
+    </message>
+    <message>
+        <source>Encryption</source>
+        <translation>এনক্রিপ্সন</translation>
+    </message>
+    <message>
+        <source>Encryption audit</source>
+        <translation>এনক্রিপ্সন অডিট ট্রেইল</translation>
+    </message>
+    <message>
+        <source>Enter your password to change the shop encryption.</source>
+        <translation>শপ এনক্রিপ্সন হোংদোকনবা নহাক্কী পাসওয়র্দ থাবিয়ু।</translation>
+    </message>
+    <message>
+        <source>Every check passed</source>
+        <translation>চেক খুদিংমক পাস তৌরে</translation>
+    </message>
+    <message>
+        <source>Exact match only (customer list and lookups keep working)</source>
+        <translation>চপ মান্নবা খক্তা (কাস্টমর লিস্ট অমসুং থিবা অদু থবক তৌরি)</translation>
+    </message>
+    <message>
+        <source>Extra data of the account handler</source>
+        <translation>একাউন্ট হেন্দলরগী হেনবা ডেটা</translation>
+    </message>
+    <message>
+        <source>Fields</source>
+        <translation>ফিল্ডশিং</translation>
+    </message>
+    <message>
+        <source>Fingerprint</source>
+        <translation>ফিংগরপ্রিন্ট</translation>
+    </message>
+    <message>
+        <source>Id</source>
+        <translation>আইডি</translation>
+    </message>
+    <message>
+        <source>If I switch it off: yes, decrypt the stored orders of this siteaccess</source>
+        <translation>ঐনা মসি বন্দ তৌরবদি: অমুক, সাইট একসেস অসিগী থম্লবা অর্দরশিং ডিক্রিপ্ট তৌবা</translation>
+    </message>
+    <message>
+        <source>Key</source>
+        <translation>কী</translation>
+    </message>
+    <message>
+        <source>Key pair</source>
+        <translation>কী পেয়র</translation>
+    </message>
+    <message>
+        <source>Keys</source>
+        <translation>কীশিং</translation>
+    </message>
+    <message>
+        <source>Keys made, settings changed, values re-encrypted, and a summary of the decryptions of each request. Never a value, a key or an envelope. The same lines are in %file.</source>
+        <translation>সেম্লবা কীশিং, হোংদোকখিবা সেটিংশিং, অমুক হন্না এনক্রিপ্ট তৌরবা মানশিং অমসুং রিকুয়েস্ট খুদিংমক্কী ডিক্রিপ্সনশিংগী সমরী অমা। মান অমা, কী অমা নত্রগা এনভেলোপ অমা করিসু নত্তে। লাইন মান্নবশিং অদু %file দসু লৈ।</translation>
+    </message>
+    <message>
+        <source>Kind</source>
+        <translation>মরীক</translation>
+    </message>
+    <message>
+        <source>Label</source>
+        <translation>লেবেল</translation>
+    </message>
+    <message>
+        <source>Made</source>
+        <translation>সেম্লবা</translation>
+    </message>
+    <message>
+        <source>Make a key</source>
+        <translation>কী অমা সেম্বা</translation>
+    </message>
+    <message>
+        <source>Make the key</source>
+        <translation>কী অসি সেম্বা</translation>
+    </message>
+    <message>
+        <source>My encryption keys</source>
+        <translation>ঐগী এনক্রিপ্সন কীশিং</translation>
+    </message>
+    <message>
+        <source>No class attribute is encrypted yet.</source>
+        <translation>এনক্রিপ্ট তৌরবা ক্লাস এট্রিবিউট অমত্তা হৌজিক ফাওবা লৈতে।</translation>
+    </message>
+    <message>
+        <source>No key yet. The site key is made on the first encryption.</source>
+        <translation>হৌজিক ফাওবা কী লৈতে। সাইট কী অসি অহানবা এনক্রিপ্সনদা সেম্মি।</translation>
+    </message>
+    <message>
+        <source>No record yet.</source>
+        <translation>হৌজিক ফাওবা রেকর্দ লৈতে।</translation>
+    </message>
+    <message>
+        <source>Not a public key of that kind.</source>
+        <translation>মরীক অদুগী পব্লিক কী নত্তে।</translation>
+    </message>
+    <message>
+        <source>Not kept</source>
+        <translation>থম্দ্রবা</translation>
+    </message>
+    <message>
+        <source>Noted: the secret store key is backed up.</source>
+        <translation>নোট তৌরে: সিক্রেট স্টোরগী কী ব্যাকআপ তৌরে।</translation>
+    </message>
+    <message>
+        <source>Operation</source>
+        <translation>অপরেসন</translation>
+    </message>
+    <message>
+        <source>Option texts of basket and order items (e.g. an engraving)</source>
+        <translation>বাস্কেত অমসুং অর্দর আইটেমশিংগী ওপসন টেক্সটশিং (খুদম অমা: এনগ্রেভিং অমা)</translation>
+    </message>
+    <message>
+        <source>Order mails</source>
+        <translation>অর্দর মেলশিং</translation>
+    </message>
+    <message>
+        <source>Order mails to receivers without a key</source>
+        <translation>কী লৈতবা রিসিভরশিংদা অর্দর মেলশিং</translation>
+    </message>
+    <message>
+        <source>Owner</source>
+        <translation>মওংবা</translation>
+    </message>
+    <message>
+        <source>PHP</source>
+        <translation>PHP</translation>
+    </message>
+    <message>
+        <source>Pages with decrypted values</source>
+        <translation>ডিক্রিপ্ট তৌরবা মানশিং লৈবা পেজশিং</translation>
+    </message>
+    <message>
+        <source>Public key</source>
+        <translation>পব্লিক কী</translation>
+    </message>
+    <message>
+        <source>Remove personal data after (days, 0: keep)</source>
+        <translation>মীওইগী ডেটা থোক্কনবা মতম (নুমিৎ, 0: থম্বা)</translation>
+    </message>
+    <message>
+        <source>Result</source>
+        <translation>রেজল্ট</translation>
+    </message>
+    <message>
+        <source>Retention</source>
+        <translation>থম্বগী মতম</translation>
+    </message>
+    <message>
+        <source>Retire</source>
+        <translation>রিটায়র তৌবা</translation>
+    </message>
+    <message>
+        <source>Revoke</source>
+        <translation>রিভোক তৌবা</translation>
+    </message>
+    <message>
+        <source>Run the self-test</source>
+        <translation>সেল্ফ-টেস্ট চলায়বা</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>থম্বা</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>সার্চ</translation>
+    </message>
+    <message>
+        <source>Secret</source>
+        <translation>সিক্রেট</translation>
+    </message>
+    <message>
+        <source>Secret parts are in the secret store and never shown. A retired key still decrypts what it encrypted.</source>
+        <translation>সিক্রেট শরুকশিং সিক্রেট স্টোরদা লৈ অমসুং করিসু উৎতে। রিটায়র তৌরবা কী অমনা মহাক্না এনক্রিপ্ট তৌখিবা অদু হৌজিকসু ডিক্রিপ্ট তৌই।</translation>
+    </message>
+    <message>
+        <source>Secret store</source>
+        <translation>সিক্রেট স্টোর</translation>
+    </message>
+    <message>
+        <source>Secret: encrypts and decrypts (the site key). Key pair: anyone with the public part encrypts, only this site decrypts. Signing: signatures.</source>
+        <translation>সিক্রেট: এনক্রিপ্ট অমসুং ডিক্রিপ্ট তৌই (সাইট কী)। কী পেয়র: পব্লিক শরুক লৈবা কনানা এনক্রিপ্ট তৌই, সাইট অসিখক্তনা ডিক্রিপ্ট তৌই। সাইনিং: সিগনেচরশিং।</translation>
+    </message>
+    <message>
+        <source>Self-test</source>
+        <translation>সেল্ফ-টেস্ট</translation>
+    </message>
+    <message>
+        <source>Setup</source>
+        <translation>সেটআপ</translation>
+    </message>
+    <message>
+        <source>Shop encryption</source>
+        <translation>শপ এনক্রিপ্সন</translation>
+    </message>
+    <message>
+        <source>Shop encryption of %siteaccess</source>
+        <translation>%siteaccess গী শপ এনক্রিপ্সন</translation>
+    </message>
+    <message>
+        <source>Signing</source>
+        <translation>সাইনিং</translation>
+    </message>
+    <message>
+        <source>Site key</source>
+        <translation>সাইট কী</translation>
+    </message>
+    <message>
+        <source>Siteaccess</source>
+        <translation>সাইট একসেস</translation>
+    </message>
+    <message>
+        <source>Siteaccesses</source>
+        <translation>সাইট একসেসশিং</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>স্থিতি</translation>
+    </message>
+    <message>
+        <source>Switching off decrypts the stored orders of %siteaccess. Tick the confirmation to do it.</source>
+        <translation>বন্দ তৌবনা %siteaccess গী থম্লবা অর্দরশিং ডিক্রিপ্ট তৌই। মসি তৌনবা কনফর্মেসন অদু টিক তৌবিয়ু।</translation>
+    </message>
+    <message>
+        <source>Switching on encrypts the existing orders too, in the background when the job queue runs. Payment gateways and order mails get the order before it is stored.</source>
+        <translation>চালু তৌবনা লৈরিবা অর্দরশিংসু এনক্রিপ্ট তৌই, জোব কিউ চলায়বা মতমদা মতুংদা। পেমেন্ট গেটওয়েশিং অমসুং অর্দর মেলশিংনা অর্দর অদু থম্লমদ্রিঙৈদা ফংই।</translation>
+    </message>
+    <message>
+        <source>Tables are missing</source>
+        <translation>টেবলশিং লৈদে</translation>
+    </message>
+    <message>
+        <source>That is a private key. Paste only the public key; keep the private key to yourself.</source>
+        <translation>মসি প্রাইভেট কী অমনি। পব্লিক কী খক্তা পেস্ট তৌবিয়ু; প্রাইভেট কী অদু নসানা থম্বিয়ু।</translation>
+    </message>
+    <message>
+        <source>The encryption system needs its tables and the secret store. ./console exp:upgrade --apply creates them, or:</source>
+        <translation>এনক্রিপ্সন সিস্টেমদা মসিগী টেবলশিং অমসুং সিক্রেট স্টোর মথৌ তাই। ./console exp:upgrade --apply না মখোয় সেম্মি, নত্রগা:</translation>
+    </message>
+    <message>
+        <source>The existing orders are rewritten in the background (Setup &gt; Job queue).</source>
+        <translation>লৈরিবা অর্দরশিং মতুংদা অমুক হন্না ইই (সেটআপ &gt; জোব কিউ)।</translation>
+    </message>
+    <message>
+        <source>The key %id is retired: it still decrypts what it encrypted, nothing new is encrypted with it.</source>
+        <translation>কী %id রিটায়র তৌরে: মসিনা এনক্রিপ্ট তৌখিবা অদু হৌজিকসু ডিক্রিপ্ট তৌই, অনৌবা করিসু মসিনা এনক্রিপ্ট তৌরোই।</translation>
+    </message>
+    <message>
+        <source>The key %id was added.</source>
+        <translation>কী %id যোগ তৌরে।</translation>
+    </message>
+    <message>
+        <source>The key %id was made. Its secret part is in the secret store: back up the secret store key with the database.</source>
+        <translation>কী %id সেম্লে। মসিগী সিক্রেট শরুক সিক্রেট স্টোরদা লৈ: সিক্রেট স্টোরগী কী অদু ডেটাবেজগা লোয়ননা ব্যাকআপ তৌবিয়ু।</translation>
+    </message>
+    <message>
+        <source>The key %id was revoked: nothing is encrypted to it any more.</source>
+        <translation>কী %id রিভোক তৌরে: মসিগীদমক্তা করিসু এনক্রিপ্ট তৌরোই।</translation>
+    </message>
+    <message>
+        <source>The key %key was made automatically. Every encrypted value depends on the secret store key (EXP_SECRET_KEY or var/secrets/exp_secret.key): keep a copy of it with every database backup, in a safe place of its own.</source>
+        <translation>কী %key মথন্তা সেম্লে। এনক্রিপ্ট তৌরবা মান খুদিংমক সিক্রেট স্টোরগী কী (EXP_SECRET_KEY নত্রগা var/secrets/exp_secret.key) দা মখা পোই: ডেটাবেজ ব্যাকআপ খুদিংমক্কা লোয়ননা মসিগী কপি অমা মতম্বা অশেংবা মফম অমদা থম্বিয়ু।</translation>
+    </message>
+    <message>
+        <source>The key could not be kept.</source>
+        <translation>কী অসি থম্বা ঙমদ্রে।</translation>
+    </message>
+    <message>
+        <source>The key could not be made: %reason</source>
+        <translation>কী অসি সেম্বা ঙমদ্রে: %reason</translation>
+    </message>
+    <message>
+        <source>The key is backed up</source>
+        <translation>কী অসি ব্যাকআপ তৌরে</translation>
+    </message>
+    <message>
+        <source>The personal data of the orders of a shop siteaccess stored encrypted under its own key. Off by default; one switch per siteaccess.</source>
+        <translation>শপ সাইট একসেস অমগী অর্দরশিংগী মীওইগী ডেটা মসাগী কীনা এনক্রিপ্ট তৌরগা থম্লি। দিফোল্টদা বন্দ তৌরি; সাইট একসেস অমদা স্বিচ অমা।</translation>
+    </message>
+    <message>
+        <source>The settings could not be written: %reason</source>
+        <translation>সেটিংশিং ইবা ঙমদ্রে: %reason</translation>
+    </message>
+    <message>
+        <source>The shop encryption of %siteaccess was saved.</source>
+        <translation>%siteaccess গী শপ এনক্রিপ্সন থম্লে।</translation>
+    </message>
+    <message>
+        <source>The siteaccess’s own key (made on first use)</source>
+        <translation>সাইট একসেস মসাগী কী (অহানবা শিজিন্নবদা সেম্মি)</translation>
+    </message>
+    <message>
+        <source>The table exp_encryption_audit is missing: ./console exp:upgrade --apply.</source>
+        <translation>টেবল exp_encryption_audit লৈদে: ./console exp:upgrade --apply.</translation>
+    </message>
+    <message>
+        <source>The tables were created.</source>
+        <translation>টেবলশিং সেম্লে।</translation>
+    </message>
+    <message>
+        <source>Tick the box beside the key to retire it.</source>
+        <translation>কী অদু রিটায়র তৌনবা মসিগী মনাক্তা লৈবা বক্স অদু টিক তৌবিয়ু।</translation>
+    </message>
+    <message>
+        <source>Time</source>
+        <translation>মসময়</translation>
+    </message>
+    <message>
+        <source>Turned on with the Encrypt checkbox of the class edit. ./console exp:encryption:reencrypt --class-attribute=&lt;id&gt; --apply encrypts the values stored before.</source>
+        <translation>ক্লাস এডিটকী এনক্রিপ্ট তৌবা চেকবক্সনা চালু তৌই। ./console exp:encryption:reencrypt --class-attribute=&lt;id&gt; --apply না মমাংদা থম্লবা মানশিং এনক্রিপ্ট তৌই।</translation>
+    </message>
+    <message>
+        <source>User</source>
+        <translation>ইউজর</translation>
+    </message>
+    <message>
+        <source>Uses</source>
+        <translation>শিজিন্নবা</translation>
+    </message>
+    <message>
+        <source>Values</source>
+        <translation>মানশিং</translation>
+    </message>
+    <message>
+        <source>When</source>
+        <translation>করিগনা</translation>
+    </message>
+    <message>
+        <source>Yes, retire %id</source>
+        <translation>অমুক, %id রিটায়র তৌবা</translation>
+    </message>
+    <message>
+        <source>You have no key yet.</source>
+        <translation>নহাক্কী হৌজিক ফাওবা কী লৈতে।</translation>
+    </message>
+    <message>
+        <source>Your password (verify it’s you)</source>
+        <translation>নহাক্কী পাসওয়র্দ (নহাক্নি হায়বা অদু য়েংশিনবা)</translation>
+    </message>
+    <message>
+        <source>Your public keys: mail and values for you are encrypted to them, and only you can read them with your private key.</source>
+        <translation>নহাক্কী পব্লিক কীশিং: নহাক্কীদমক্তা মেল অমসুং মানশিং মখোয়দা এনক্রিপ্ট তৌই, অমসুং নহাক্তনা নহাক্কী প্রাইভেট কীনা পাবা ঙম্মি।</translation>
+    </message>
+    <message>
+        <source>active</source>
+        <translation>চালু</translation>
+    </message>
+    <message>
+        <source>and the table exp_encryption_audit</source>
+        <translation>অমসুং টেবল exp_encryption_audit</translation>
+    </message>
+    <message>
+        <source>as rendered</source>
+        <translation>উৎলিবা মওংদা</translation>
+    </message>
+    <message>
+        <source>available</source>
+        <translation>ফংই</translation>
+    </message>
+    <message>
+        <source>cached like any page</source>
+        <translation>পেজ খুদিংমক্কুম কেশ তৌই</translation>
+    </message>
+    <message>
+        <source>encrypted or notice</source>
+        <translation>এনক্রিপ্ট তৌরবা নত্রগা নোটিস</translation>
+    </message>
+    <message>
+        <source>exact match only</source>
+        <translation>চপ মান্নবা খক্তা</translation>
+    </message>
+    <message>
+        <source>fail</source>
+        <translation>ফেল</translation>
+    </message>
+    <message>
+        <source>kept</source>
+        <translation>থম্লি</translation>
+    </message>
+    <message>
+        <source>kept by no cache</source>
+        <translation>কেশ অমত্তনা থম্দে</translation>
+    </message>
+    <message>
+        <source>kept by the browser only</source>
+        <translation>ব্রাউজরনা খক্তা থম্লি</translation>
+    </message>
+    <message>
+        <source>key file</source>
+        <translation>কী ফাইল</translation>
+    </message>
+    <message>
+        <source>made on the first encryption</source>
+        <translation>অহানবা এনক্রিপ্সনদা সেম্মি</translation>
+    </message>
+    <message>
+        <source>missing</source>
+        <translation>লৈদে</translation>
+    </message>
+    <message>
+        <source>not available</source>
+        <translation>ফংদে</translation>
+    </message>
+    <message>
+        <source>not indexed</source>
+        <translation>ইন্দেক্স তৌদ্রবা</translation>
+    </message>
+    <message>
+        <source>off</source>
+        <translation>বন্দ</translation>
+    </message>
+    <message>
+        <source>off: nothing new is encrypted</source>
+        <translation>বন্দ: অনৌবা করিসু এনক্রিপ্ট তৌরোই</translation>
+    </message>
+    <message>
+        <source>on</source>
+        <translation>চালু</translation>
+    </message>
+    <message>
+        <source>pass</source>
+        <translation>পাস</translation>
+    </message>
+    <message>
+        <source>plain text</source>
+        <translation>প্লেন টেক্সট</translation>
+    </message>
+    <message>
+        <source>ready</source>
+        <translation>শেম শাদুনা লৈ</translation>
+    </message>
+    <message>
+        <source>retired</source>
+        <translation>রিটায়র তৌরবা</translation>
+    </message>
+    <message>
+        <source>revoked</source>
+        <translation>রিভোক তৌরবা</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/encryption</name>
+    <message>
+        <source>This value is encrypted. Sign in to read it: %url</source>
+        <translation>মান অসি এনক্রিপ্ট তৌরি। পানবা সাইন ইন তৌবিয়ু: %url</translation>
+    </message>
+    <message>
+        <source>Your order %number was received. Its details are kept encrypted; read them after signing in: %url</source>
+        <translation>নহাক্কী অর্দর %number ফংলে। মসিগী বিবরণশিং এনক্রিপ্ট তৌরগা থম্লি; সাইন ইন তৌরবা মতুংদা পাবিয়ু: %url</translation>
     </message>
 </context>
 </TS>

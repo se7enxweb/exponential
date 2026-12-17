@@ -676,6 +676,34 @@
         <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
         <translation>Bw&apos;onyiga OK, ebifo bino eby&apos;okuwandiika biva mu kiraasi. Abakozesa API y&apos;ebirimu ne GraphQL babikuuma ng&apos;ebifo ebikadde ebisoma null okutuusa ku kufulumya okuddako, oluvannyuma ne bibulawo:</translation>
     </message>
+    <message>
+        <source>Encrypt</source>
+        <translation>Siba</translation>
+    </message>
+    <message>
+        <source>Exact match only</source>
+        <translation>Ebikwatagana ddala byokka</translation>
+    </message>
+    <message>
+        <source>Not indexed</source>
+        <translation>Tekiteekeddwa mu nkalala</translation>
+    </message>
+    <message>
+        <source>Plain text (the index is not encrypted)</source>
+        <translation>Ebigambo ebyereere (enkalala tezisibiddwa)</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Okunoonya</translation>
+    </message>
+    <message>
+        <source>Store the values of this attribute encrypted. Only users with the policy encryption/decrypt see them; search, sorting and object names do not use them.</source>
+        <translation>Tereka emiwendo gy'ekikula kino nga gisibiddwa. Abakozesa abalina enkola encryption/decrypt bokka be bagiraba; okunoonya, okusengeka n'amannya g'ebintu tebigikozesa.</translation>
+    </message>
+    <message>
+        <source>What the search index gets of an encrypted value.</source>
+        <translation>Enkalala z'okunoonya kye zifuna okuva mu muwendo ogusibiddwa.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>
@@ -15536,6 +15564,14 @@ Jjukira: Pakeeji tezijja kusimbulwa.</translation>
     <message>
         <source>What the installation reports to install.exponential.earth, the last report, and the switch.</source>
         <translation>Ebyo enteekebwa eno by'etegeeza install.exponential.earth, alipoota esembayo, n'eky'okukoleeza/okuzikiza.</translation>
+    </message>
+    <message>
+        <source>Encrypted attributes and form submissions, the keys, the drivers, the self-test and the audit.</source>
+        <translation>Ebikula ebisibiddwa ne foomu ezitumiddwa, ebisumuluzo, ddulayiva, okwekebera n'okwekenneenya.</translation>
+    </message>
+    <message>
+        <source>Encryption</source>
+        <translation>Okusiba</translation>
     </message>
 </context>
 <context>
@@ -87993,6 +88029,580 @@ Olina okukyusa kiraasi ya nodi ng'okozesa fankisoni y'okuwanyisiganya.</translat
     <message>
         <source>The setting could not be written to %file.</source>
         <translation>Entegeka teyasobodde kuwandiikibwa mu %file.</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/encryption</name>
+    <message>
+        <source>%count checks failed</source>
+        <translation>Okukebera %count kulemereddwa</translation>
+    </message>
+    <message>
+        <source>%count orders wait: ./console exp:encryption:shop:reencrypt --shop=%siteaccess --apply</source>
+        <translation>Oda %count zirindiridde: ./console exp:encryption:shop:reencrypt --shop=%siteaccess --apply</translation>
+    </message>
+    <message>
+        <source>%count orders were rewritten.</source>
+        <translation>Oda %count ziwandiikiddwa buggya.</translation>
+    </message>
+    <message>
+        <source>%count records</source>
+        <translation>Ebiwandiiko %count</translation>
+    </message>
+    <message>
+        <source>%days days</source>
+        <translation>Ennaku %days</translation>
+    </message>
+    <message>
+        <source>A notice with a link</source>
+        <translation>Ekirango nga kirimu enkolagana</translation>
+    </message>
+    <message>
+        <source>Account data: name, e-mail, addresses, phone, company, VAT id</source>
+        <translation>Ebikwata ku akawunti: erinnya, imeeyilo, endagiriro, essimu, kkampuni, ennamba ya VAT</translation>
+    </message>
+    <message>
+        <source>Add a public key</source>
+        <translation>Yongerako ekisumuluzo eky'olukale</translation>
+    </message>
+    <message>
+        <source>Add the key</source>
+        <translation>Yongerako ekisumuluzo</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Byonna</translation>
+    </message>
+    <message>
+        <source>An OpenPGP public key block, an SSH public key line (ssh-ed25519 or ssh-rsa) or an X.509 certificate (PEM). Never a private key.</source>
+        <translation>Ekitundu ky'ekisumuluzo eky'olukale ekya OpenPGP, olunyiriri lw'ekisumuluzo eky'olukale ekya SSH (ssh-ed25519 oba ssh-rsa) oba satifikeeti ya X.509 (PEM). Tekiba kisumuluzo kya kyama n'akatono.</translation>
+    </message>
+    <message>
+        <source>As rendered</source>
+        <translation>Nga bwe kirabika</translation>
+    </message>
+    <message>
+        <source>Attribute</source>
+        <translation>Ekikula</translation>
+    </message>
+    <message>
+        <source>Audit</source>
+        <translation>Okwekenneenya</translation>
+    </message>
+    <message>
+        <source>Back up the secret store key</source>
+        <translation>Kuuma kkopi y'ekisumuluzo ky'eggwanika ly'ebyama</translation>
+    </message>
+    <message>
+        <source>Check</source>
+        <translation>Okukebera</translation>
+    </message>
+    <message>
+        <source>Choose a driver and a kind of key.</source>
+        <translation>Londa ddulayiva n'ekika ky'ekisumuluzo.</translation>
+    </message>
+    <message>
+        <source>Choose the kind of key and paste its public part.</source>
+        <translation>Londa ekika ky'ekisumuluzo era oteekemu ekitundu kyakyo eky'olukale.</translation>
+    </message>
+    <message>
+        <source>Class</source>
+        <translation>Kiraasi</translation>
+    </message>
+    <message>
+        <source>Class attributes, form submissions and values of extensions stored encrypted, readable only with the policy encryption/decrypt. The keys live in the secret store.</source>
+        <translation>Ebikula bya kiraasi, foomu ezitumiddwa n'emiwendo gy'ebyongerezo biterekebwa nga bisibiddwa, nga bisomebwa n'enkola encryption/decrypt yokka. Ebisumuluzo biri mu ggwanika ly'ebyama.</translation>
+    </message>
+    <message>
+        <source>Context</source>
+        <translation>Embeera y'ekigambo</translation>
+    </message>
+    <message>
+        <source>Create the tables</source>
+        <translation>Tonda teebulo</translation>
+    </message>
+    <message>
+        <source>Default driver</source>
+        <translation>Ddulayiva eya bulijjo</translation>
+    </message>
+    <message>
+        <source>Detail</source>
+        <translation>Ebikwata ku</translation>
+    </message>
+    <message>
+        <source>Does</source>
+        <translation>Kisobola</translation>
+    </message>
+    <message>
+        <source>Driver</source>
+        <translation>Ddulayiva</translation>
+    </message>
+    <message>
+        <source>Drivers</source>
+        <translation>Ddulayiva</translation>
+    </message>
+    <message>
+        <source>E-mail search</source>
+        <translation>Okunoonya imeeyilo</translation>
+    </message>
+    <message>
+        <source>Encrypt the orders of this siteaccess</source>
+        <translation>Siba oda z'omulyango gw'omukutu guno</translation>
+    </message>
+    <message>
+        <source>Encrypted class attributes</source>
+        <translation>Ebikula bya kiraasi ebisibiddwa</translation>
+    </message>
+    <message>
+        <source>Encryption</source>
+        <translation>Okusiba</translation>
+    </message>
+    <message>
+        <source>Encryption audit</source>
+        <translation>Okwekenneenya okusiba</translation>
+    </message>
+    <message>
+        <source>Enter your password to change the shop encryption.</source>
+        <translation>Yingiza ekigambo kyo eky'ekyama okukyusa okusiba kw'edduuka.</translation>
+    </message>
+    <message>
+        <source>Every check passed</source>
+        <translation>Okukebera kwonna kuyise</translation>
+    </message>
+    <message>
+        <source>Exact match only (customer list and lookups keep working)</source>
+        <translation>Ebikwatagana ddala byokka (olukalala lwa bakasitoma n'okunoonya bikyakola)</translation>
+    </message>
+    <message>
+        <source>Extra data of the account handler</source>
+        <translation>Ebirala ebikwata ku mukwasi wa akawunti</translation>
+    </message>
+    <message>
+        <source>Fields</source>
+        <translation>Ebifo by'okuwandiika</translation>
+    </message>
+    <message>
+        <source>Fingerprint</source>
+        <translation>Ebinkumu by'engalo</translation>
+    </message>
+    <message>
+        <source>Id</source>
+        <translation>Nnamba</translation>
+    </message>
+    <message>
+        <source>If I switch it off: yes, decrypt the stored orders of this siteaccess</source>
+        <translation>Bwe nkiggyako: yee, sumulula oda ezaaterekebwa ez'omulyango gw'omukutu guno</translation>
+    </message>
+    <message>
+        <source>Key</source>
+        <translation>Ekisumuluzo</translation>
+    </message>
+    <message>
+        <source>Key pair</source>
+        <translation>Ebisumuluzo ebibiri</translation>
+    </message>
+    <message>
+        <source>Keys</source>
+        <translation>Ebisumuluzo</translation>
+    </message>
+    <message>
+        <source>Keys made, settings changed, values re-encrypted, and a summary of the decryptions of each request. Never a value, a key or an envelope. The same lines are in %file.</source>
+        <translation>Ebisumuluzo ebyatondebwa, entegeka ezaakyusibwa, emiwendo egyasibibwa buggya, n'ensonga enkulu ez'okusumulula kwa buli kusaba. Tewali muwendo, kisumuluzo oba bbaasa. Ennyiriri ze zimu ziri mu %file.</translation>
+    </message>
+    <message>
+        <source>Kind</source>
+        <translation>Ekika</translation>
+    </message>
+    <message>
+        <source>Label</source>
+        <translation>Ekilagiro</translation>
+    </message>
+    <message>
+        <source>Made</source>
+        <translation>Kyatondebwa</translation>
+    </message>
+    <message>
+        <source>Make a key</source>
+        <translation>Tonda ekisumuluzo</translation>
+    </message>
+    <message>
+        <source>Make the key</source>
+        <translation>Tonda ekisumuluzo kino</translation>
+    </message>
+    <message>
+        <source>My encryption keys</source>
+        <translation>Ebisumuluzo byange eby'okusiba</translation>
+    </message>
+    <message>
+        <source>No class attribute is encrypted yet.</source>
+        <translation>Tewannaba kikula kya kiraasi kisibiddwa.</translation>
+    </message>
+    <message>
+        <source>No key yet. The site key is made on the first encryption.</source>
+        <translation>Tewannaba kisumuluzo. Ekisumuluzo ky'omukutu kitondebwa ku kusiba okusooka.</translation>
+    </message>
+    <message>
+        <source>No record yet.</source>
+        <translation>Tewannaba kiwandiiko.</translation>
+    </message>
+    <message>
+        <source>Not a public key of that kind.</source>
+        <translation>Si kisumuluzo kya lukale eky'ekika ekyo.</translation>
+    </message>
+    <message>
+        <source>Not kept</source>
+        <translation>Tekiterekeddwa</translation>
+    </message>
+    <message>
+        <source>Noted: the secret store key is backed up.</source>
+        <translation>Kiwandiikiddwa: kkopi y'ekisumuluzo ky'eggwanika ly'ebyama ekuumiddwa.</translation>
+    </message>
+    <message>
+        <source>Operation</source>
+        <translation>Omulimu</translation>
+    </message>
+    <message>
+        <source>Option texts of basket and order items (e.g. an engraving)</source>
+        <translation>Ebigambo by'okulonda eby'ebintu mu kasero ne mu oda (okugeza, ebiwandiikiddwa nga byoleddwa)</translation>
+    </message>
+    <message>
+        <source>Order mails</source>
+        <translation>Imeeyilo za oda</translation>
+    </message>
+    <message>
+        <source>Order mails to receivers without a key</source>
+        <translation>Imeeyilo za oda eri abazifuna abatalina kisumuluzo</translation>
+    </message>
+    <message>
+        <source>Owner</source>
+        <translation>Nnannyini</translation>
+    </message>
+    <message>
+        <source>PHP</source>
+        <translation>PHP</translation>
+    </message>
+    <message>
+        <source>Pages with decrypted values</source>
+        <translation>Empapula ezirimu emiwendo egisumuluddwa</translation>
+    </message>
+    <message>
+        <source>Public key</source>
+        <translation>Ekisumuluzo eky'olukale</translation>
+    </message>
+    <message>
+        <source>Remove personal data after (days, 0: keep)</source>
+        <translation>Ggyamu ebikwata ku muntu oluvannyuma lw'(ennaku, 0: kuuma)</translation>
+    </message>
+    <message>
+        <source>Result</source>
+        <translation>Ekivuddemu</translation>
+    </message>
+    <message>
+        <source>Retention</source>
+        <translation>Okukuuma</translation>
+    </message>
+    <message>
+        <source>Retire</source>
+        <translation>Wummuza</translation>
+    </message>
+    <message>
+        <source>Revoke</source>
+        <translation>Sazaamu</translation>
+    </message>
+    <message>
+        <source>Run the self-test</source>
+        <translation>Ddusa okwekebera</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Tereka</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Okunoonya</translation>
+    </message>
+    <message>
+        <source>Secret</source>
+        <translation>Ekyama</translation>
+    </message>
+    <message>
+        <source>Secret parts are in the secret store and never shown. A retired key still decrypts what it encrypted.</source>
+        <translation>Ebitundu eby'ekyama biri mu ggwanika ly'ebyama era tebirabisibwa n'akatono. Ekisumuluzo ekiwummuziddwa kikyasumulula kye kyasiba.</translation>
+    </message>
+    <message>
+        <source>Secret store</source>
+        <translation>Eggwanika ly'ebyama</translation>
+    </message>
+    <message>
+        <source>Secret: encrypts and decrypts (the site key). Key pair: anyone with the public part encrypts, only this site decrypts. Signing: signatures.</source>
+        <translation>Ekyama: kisiba era kisumulula (ekisumuluzo ky'omukutu). Ebisumuluzo ebibiri: buli alina ekitundu eky'olukale asiba, omukutu guno gwokka gwe gusumulula. Okussaako omukono: emikono.</translation>
+    </message>
+    <message>
+        <source>Self-test</source>
+        <translation>Okwekebera</translation>
+    </message>
+    <message>
+        <source>Setup</source>
+        <translation>Okuteekateeka</translation>
+    </message>
+    <message>
+        <source>Shop encryption</source>
+        <translation>Okusiba kw'edduuka</translation>
+    </message>
+    <message>
+        <source>Shop encryption of %siteaccess</source>
+        <translation>Okusiba kw'edduuka kwa %siteaccess</translation>
+    </message>
+    <message>
+        <source>Signing</source>
+        <translation>Okussaako omukono</translation>
+    </message>
+    <message>
+        <source>Site key</source>
+        <translation>Ekisumuluzo ky'omukutu</translation>
+    </message>
+    <message>
+        <source>Siteaccess</source>
+        <translation>Omulyango gw'omukutu</translation>
+    </message>
+    <message>
+        <source>Siteaccesses</source>
+        <translation>Emiryango gy'omukutu</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Embeera</translation>
+    </message>
+    <message>
+        <source>Switching off decrypts the stored orders of %siteaccess. Tick the confirmation to do it.</source>
+        <translation>Okukiggyako kusumulula oda ezaaterekebwa eza %siteaccess. Kebera akakakasa okukikola.</translation>
+    </message>
+    <message>
+        <source>Switching on encrypts the existing orders too, in the background when the job queue runs. Payment gateways and order mails get the order before it is stored.</source>
+        <translation>Okukikoleeza kusiba n'oda eziriwo, emabega ng'olunyiriri lw'emirimu lukola. Emikutu gy'okusasula n'imeeyilo za oda bifuna oda nga tennaterekebwa.</translation>
+    </message>
+    <message>
+        <source>Tables are missing</source>
+        <translation>Teebulo tezirimu</translation>
+    </message>
+    <message>
+        <source>That is a private key. Paste only the public key; keep the private key to yourself.</source>
+        <translation>Ekyo kisumuluzo kya kyama. Teekamu ekisumuluzo eky'olukale kyokka; ekisumuluzo eky'ekyama kikuume ggwe wekka.</translation>
+    </message>
+    <message>
+        <source>The encryption system needs its tables and the secret store. ./console exp:upgrade --apply creates them, or:</source>
+        <translation>Enkola y'okusiba yeetaaga teebulo zaayo n'eggwanika ly'ebyama. ./console exp:upgrade --apply kizitonda, oba:</translation>
+    </message>
+    <message>
+        <source>The existing orders are rewritten in the background (Setup &gt; Job queue).</source>
+        <translation>Oda eziriwo ziwandiikibwa buggya emabega (Okuteekateeka &gt; Olunyiriri lw'emirimu).</translation>
+    </message>
+    <message>
+        <source>The key %id is retired: it still decrypts what it encrypted, nothing new is encrypted with it.</source>
+        <translation>Ekisumuluzo %id kiwummuziddwa: kikyasumulula kye kyasiba, tewali kipya kisibibwa nakyo.</translation>
+    </message>
+    <message>
+        <source>The key %id was added.</source>
+        <translation>Ekisumuluzo %id kyongeddwako.</translation>
+    </message>
+    <message>
+        <source>The key %id was made. Its secret part is in the secret store: back up the secret store key with the database.</source>
+        <translation>Ekisumuluzo %id kitondeddwa. Ekitundu kyakyo eky'ekyama kiri mu ggwanika ly'ebyama: kuuma kkopi y'ekisumuluzo ky'eggwanika ly'ebyama wamu ne databeesi.</translation>
+    </message>
+    <message>
+        <source>The key %id was revoked: nothing is encrypted to it any more.</source>
+        <translation>Ekisumuluzo %id kisaziddwamu: tewali kikyasibibwa ku lwakyo.</translation>
+    </message>
+    <message>
+        <source>The key %key was made automatically. Every encrypted value depends on the secret store key (EXP_SECRET_KEY or var/secrets/exp_secret.key): keep a copy of it with every database backup, in a safe place of its own.</source>
+        <translation>Ekisumuluzo %key kyatondeddwa kyokka. Buli muwendo ogusibiddwa gwesigamye ku kisumuluzo ky'eggwanika ly'ebyama (EXP_SECRET_KEY oba var/secrets/exp_secret.key): kuuma kkopi yaakyo wamu na buli kkopi ya databeesi, mu kifo ekirungi eky'enjawulo.</translation>
+    </message>
+    <message>
+        <source>The key could not be kept.</source>
+        <translation>Ekisumuluzo tekisobodde kuterekebwa.</translation>
+    </message>
+    <message>
+        <source>The key could not be made: %reason</source>
+        <translation>Ekisumuluzo tekisobodde kutondebwa: %reason</translation>
+    </message>
+    <message>
+        <source>The key is backed up</source>
+        <translation>Kkopi y'ekisumuluzo ekuumiddwa</translation>
+    </message>
+    <message>
+        <source>The personal data of the orders of a shop siteaccess stored encrypted under its own key. Off by default; one switch per siteaccess.</source>
+        <translation>Ebikwata ku bantu mu oda z'omulyango gw'omukutu ogw'edduuka biterekebwa nga bisibiddwa n'ekisumuluzo kyagwo ku bwagwo. Kiggyiddwako mu kusooka; swiici emu ku buli mulyango gw'omukutu.</translation>
+    </message>
+    <message>
+        <source>The settings could not be written: %reason</source>
+        <translation>Entegeka tezisobodde kuwandiikibwa: %reason</translation>
+    </message>
+    <message>
+        <source>The shop encryption of %siteaccess was saved.</source>
+        <translation>Okusiba kw'edduuka kwa %siteaccess kuterekeddwa.</translation>
+    </message>
+    <message>
+        <source>The siteaccess’s own key (made on first use)</source>
+        <translation>Ekisumuluzo ky'omulyango gw'omukutu ku bwagwo (kitondebwa ku kukozesebwa okusooka)</translation>
+    </message>
+    <message>
+        <source>The table exp_encryption_audit is missing: ./console exp:upgrade --apply.</source>
+        <translation>Teebulo exp_encryption_audit terimu: ./console exp:upgrade --apply.</translation>
+    </message>
+    <message>
+        <source>The tables were created.</source>
+        <translation>Teebulo zitondeddwa.</translation>
+    </message>
+    <message>
+        <source>Tick the box beside the key to retire it.</source>
+        <translation>Kebera akasanduuko okumpi n'ekisumuluzo okukiwummuza.</translation>
+    </message>
+    <message>
+        <source>Time</source>
+        <translation>Essaawa</translation>
+    </message>
+    <message>
+        <source>Turned on with the Encrypt checkbox of the class edit. ./console exp:encryption:reencrypt --class-attribute=&lt;id&gt; --apply encrypts the values stored before.</source>
+        <translation>Kikoleezebwa n'akasanduuko Siba mu kukyusa kiraasi. ./console exp:encryption:reencrypt --class-attribute=&lt;id&gt; --apply kisiba emiwendo egyaterekebwa edda.</translation>
+    </message>
+    <message>
+        <source>User</source>
+        <translation>Omukozesa</translation>
+    </message>
+    <message>
+        <source>Uses</source>
+        <translation>Kikozesa</translation>
+    </message>
+    <message>
+        <source>Values</source>
+        <translation>Emiwendo</translation>
+    </message>
+    <message>
+        <source>When</source>
+        <translation>Ddi</translation>
+    </message>
+    <message>
+        <source>Yes, retire %id</source>
+        <translation>Yee, wummuza %id</translation>
+    </message>
+    <message>
+        <source>You have no key yet.</source>
+        <translation>Tonnaba kuba na kisumuluzo.</translation>
+    </message>
+    <message>
+        <source>Your password (verify it’s you)</source>
+        <translation>Ekigambo kyo eky'ekyama (kakasa nti ye ggwe)</translation>
+    </message>
+    <message>
+        <source>Your public keys: mail and values for you are encrypted to them, and only you can read them with your private key.</source>
+        <translation>Ebisumuluzo byo eby'olukale: imeeyilo n'emiwendo egikugenderera bisibibwa nabyo, era ggwe wekka y'osobola okubisoma n'ekisumuluzo kyo eky'ekyama.</translation>
+    </message>
+    <message>
+        <source>active</source>
+        <translation>kikola</translation>
+    </message>
+    <message>
+        <source>and the table exp_encryption_audit</source>
+        <translation>ne teebulo exp_encryption_audit</translation>
+    </message>
+    <message>
+        <source>as rendered</source>
+        <translation>nga bwe kirabika</translation>
+    </message>
+    <message>
+        <source>available</source>
+        <translation>kiriwo</translation>
+    </message>
+    <message>
+        <source>cached like any page</source>
+        <translation>kiterekebwa mu kaasi nga buli lupapula</translation>
+    </message>
+    <message>
+        <source>encrypted or notice</source>
+        <translation>kisibiddwa oba kirango</translation>
+    </message>
+    <message>
+        <source>exact match only</source>
+        <translation>ebikwatagana ddala byokka</translation>
+    </message>
+    <message>
+        <source>fail</source>
+        <translation>kilemereddwa</translation>
+    </message>
+    <message>
+        <source>kept</source>
+        <translation>kiterekeddwa</translation>
+    </message>
+    <message>
+        <source>kept by no cache</source>
+        <translation>tekikuumibwa kaasi yonna</translation>
+    </message>
+    <message>
+        <source>kept by the browser only</source>
+        <translation>kikuumibwa bulawuza yokka</translation>
+    </message>
+    <message>
+        <source>key file</source>
+        <translation>fayiro y'ekisumuluzo</translation>
+    </message>
+    <message>
+        <source>made on the first encryption</source>
+        <translation>kitondebwa ku kusiba okusooka</translation>
+    </message>
+    <message>
+        <source>missing</source>
+        <translation>tekiriiwo</translation>
+    </message>
+    <message>
+        <source>not available</source>
+        <translation>tekiriiwo kukozesebwa</translation>
+    </message>
+    <message>
+        <source>not indexed</source>
+        <translation>tekiteekeddwa mu nkalala</translation>
+    </message>
+    <message>
+        <source>off</source>
+        <translation>kiggyiddwako</translation>
+    </message>
+    <message>
+        <source>off: nothing new is encrypted</source>
+        <translation>kiggyiddwako: tewali kipya kisibibwa</translation>
+    </message>
+    <message>
+        <source>on</source>
+        <translation>kikoleezeddwa</translation>
+    </message>
+    <message>
+        <source>pass</source>
+        <translation>kiyise</translation>
+    </message>
+    <message>
+        <source>plain text</source>
+        <translation>ebigambo ebyereere</translation>
+    </message>
+    <message>
+        <source>ready</source>
+        <translation>kyetegefu</translation>
+    </message>
+    <message>
+        <source>retired</source>
+        <translation>kiwummuziddwa</translation>
+    </message>
+    <message>
+        <source>revoked</source>
+        <translation>kisaziddwamu</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/encryption</name>
+    <message>
+        <source>This value is encrypted. Sign in to read it: %url</source>
+        <translation>Omuwendo guno gusibiddwa. Yingira okugusoma: %url</translation>
+    </message>
+    <message>
+        <source>Your order %number was received. Its details are kept encrypted; read them after signing in: %url</source>
+        <translation>Oda yo %number efuniddwa. Ebigikwatako biterekebwa nga bisibiddwa; bisome ng'omaze okuyingira: %url</translation>
     </message>
 </context>
 </TS>

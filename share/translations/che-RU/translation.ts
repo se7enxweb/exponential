@@ -676,6 +676,34 @@
         <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
         <translation>Шу Дика ду тӀе тӀетаӀийча, и аренаш классах дӀаоьху. Чулацаман API а, GraphQL а клиенташа уьш рогӀерчу арахецаре кхаччалц null дешаш долу тиша аренаш санна латтайо, тӀаккха уьш дӀадовлу:</translation>
     </message>
+    <message>
+        <source>Encrypt</source>
+        <translation>Шифр ян</translation>
+    </message>
+    <message>
+        <source>Exact match only</source>
+        <translation>Нийса цхьаьнакхетар бен ца лаьцна</translation>
+    </message>
+    <message>
+        <source>Not indexed</source>
+        <translation>Индексаца ца яьккхина</translation>
+    </message>
+    <message>
+        <source>Plain text (the index is not encrypted)</source>
+        <translation>Цхьалха текст (индекс шифр йина яц)</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Лехар</translation>
+    </message>
+    <message>
+        <source>Store the values of this attribute encrypted. Only users with the policy encryption/decrypt see them; search, sorting and object names do not use them.</source>
+        <translation>ХӀокху атрибутан маьӀнаш шифр йина Ӏалашде. Уьш encryption/decrypt политика йолчу декъашхошна бен ца гуш; лехаро, нисъяро а, объектийн цӀерша а уьш ца лелайо.</translation>
+    </message>
+    <message>
+        <source>What the search index gets of an encrypted value.</source>
+        <translation>Шифр йинчу маьӀнех лехаран индексана хӀун кхочу.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>
@@ -15536,6 +15564,14 @@ Note: The packages will not be uninstalled.</source>
     <message>
         <source>What the installation reports to install.exponential.earth, the last report, and the switch.</source>
         <translation>ДӀахӀоттамо install.exponential.earth-на хӀун хаамаш бо, тӀаьххьара хаам а, латорг а.</translation>
+    </message>
+    <message>
+        <source>Encrypted attributes and form submissions, the keys, the drivers, the self-test and the audit.</source>
+        <translation>Шифр йина атрибуташ а, формийн дӀадахийтарш а, догӀанаш, драйвераш, ша-шен таллам а, таллам а.</translation>
+    </message>
+    <message>
+        <source>Encryption</source>
+        <translation>Шифрон</translation>
     </message>
 </context>
 <context>
@@ -87993,6 +88029,580 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>The setting could not be written to %file.</source>
         <translation>Нисдар %file-е яздан ца делира.</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/encryption</name>
+    <message>
+        <source>%count checks failed</source>
+        <translation>%count таллам ца хилла</translation>
+    </message>
+    <message>
+        <source>%count orders wait: ./console exp:encryption:shop:reencrypt --shop=%siteaccess --apply</source>
+        <translation>%count заказ хьоьжуш ю: ./console exp:encryption:shop:reencrypt --shop=%siteaccess --apply</translation>
+    </message>
+    <message>
+        <source>%count orders were rewritten.</source>
+        <translation>%count заказ юха язйина.</translation>
+    </message>
+    <message>
+        <source>%count records</source>
+        <translation>%count дӀаяздар</translation>
+    </message>
+    <message>
+        <source>%days days</source>
+        <translation>%days де</translation>
+    </message>
+    <message>
+        <source>A notice with a link</source>
+        <translation>Хьажорг йолу хаам</translation>
+    </message>
+    <message>
+        <source>Account data: name, e-mail, addresses, phone, company, VAT id</source>
+        <translation>Аккаунтан хаамаш: цӀе, электронан пошт, адресаш, телефон, компани, НДС-ан номер</translation>
+    </message>
+    <message>
+        <source>Add a public key</source>
+        <translation>Юкъара догӀа тӀетоха</translation>
+    </message>
+    <message>
+        <source>Add the key</source>
+        <translation>ДогӀа тӀетоха</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Массо</translation>
+    </message>
+    <message>
+        <source>An OpenPGP public key block, an SSH public key line (ssh-ed25519 or ssh-rsa) or an X.509 certificate (PEM). Never a private key.</source>
+        <translation>OpenPGP юкъара догӀан блок, SSH юкъара догӀан могӀа (ssh-ed25519 я ssh-rsa) я X.509 сертификат (PEM). Цкъа а долахь догӀа дац.</translation>
+    </message>
+    <message>
+        <source>As rendered</source>
+        <translation>Гайтина ма-хиллара</translation>
+    </message>
+    <message>
+        <source>Attribute</source>
+        <translation>Атрибут</translation>
+    </message>
+    <message>
+        <source>Audit</source>
+        <translation>Таллам</translation>
+    </message>
+    <message>
+        <source>Back up the secret store key</source>
+        <translation>Къайленийн Ӏалашйойлан догӀан кеп яккха</translation>
+    </message>
+    <message>
+        <source>Check</source>
+        <translation>Таллам</translation>
+    </message>
+    <message>
+        <source>Choose a driver and a kind of key.</source>
+        <translation>Драйвер а, догӀан тайпа а харжа.</translation>
+    </message>
+    <message>
+        <source>Choose the kind of key and paste its public part.</source>
+        <translation>ДогӀан тайпа харжа, цуьнан юкъара дакъа чудилла.</translation>
+    </message>
+    <message>
+        <source>Class</source>
+        <translation>Класс</translation>
+    </message>
+    <message>
+        <source>Class attributes, form submissions and values of extensions stored encrypted, readable only with the policy encryption/decrypt. The keys live in the secret store.</source>
+        <translation>Классийн атрибуташ, формийн дӀадахийтарш а, шордаршан маьӀнаш а шифр йина Ӏалашдо, encryption/decrypt политика йолчунна бен ца йоьшуш. ДогӀанаш къайленийн Ӏалашйойлахь ду.</translation>
+    </message>
+    <message>
+        <source>Context</source>
+        <translation>Контекст</translation>
+    </message>
+    <message>
+        <source>Create the tables</source>
+        <translation>Таблицаш кхолла</translation>
+    </message>
+    <message>
+        <source>Default driver</source>
+        <translation>Ӏадатан драйвер</translation>
+    </message>
+    <message>
+        <source>Detail</source>
+        <translation>Хаамаш</translation>
+    </message>
+    <message>
+        <source>Does</source>
+        <translation>Деш дерг</translation>
+    </message>
+    <message>
+        <source>Driver</source>
+        <translation>Драйвер</translation>
+    </message>
+    <message>
+        <source>Drivers</source>
+        <translation>Драйвераш</translation>
+    </message>
+    <message>
+        <source>E-mail search</source>
+        <translation>Электронан пошт лехар</translation>
+    </message>
+    <message>
+        <source>Encrypt the orders of this siteaccess</source>
+        <translation>ХӀокху сайте тӀекхачаран заказаш шифр ян</translation>
+    </message>
+    <message>
+        <source>Encrypted class attributes</source>
+        <translation>Шифр йина классийн атрибуташ</translation>
+    </message>
+    <message>
+        <source>Encryption</source>
+        <translation>Шифрон</translation>
+    </message>
+    <message>
+        <source>Encryption audit</source>
+        <translation>Шифронан таллам</translation>
+    </message>
+    <message>
+        <source>Enter your password to change the shop encryption.</source>
+        <translation>Туькан шифрон хийца шайн пароль язъе.</translation>
+    </message>
+    <message>
+        <source>Every check passed</source>
+        <translation>Массо таллам чекхбаьлла</translation>
+    </message>
+    <message>
+        <source>Exact match only (customer list and lookups keep working)</source>
+        <translation>Нийса цхьаьнакхетар бен ца лаьцна (эцархойн списокаш а, лехар а болх беш ду)</translation>
+    </message>
+    <message>
+        <source>Extra data of the account handler</source>
+        <translation>Аккаунтан хьостуьйтуран тӀетоьхна хаамаш</translation>
+    </message>
+    <message>
+        <source>Fields</source>
+        <translation>Аренаш</translation>
+    </message>
+    <message>
+        <source>Fingerprint</source>
+        <translation>Фингерпринт</translation>
+    </message>
+    <message>
+        <source>Id</source>
+        <translation>ID</translation>
+    </message>
+    <message>
+        <source>If I switch it off: yes, decrypt the stored orders of this siteaccess</source>
+        <translation>Ас дӀасацийча: хӀаъ, хӀокху сайте тӀекхачаран Ӏалашйина заказаш шифр дӀаяккха</translation>
+    </message>
+    <message>
+        <source>Key</source>
+        <translation>ДогӀа</translation>
+    </message>
+    <message>
+        <source>Key pair</source>
+        <translation>ДогӀанийн шиъ</translation>
+    </message>
+    <message>
+        <source>Keys</source>
+        <translation>ДогӀанаш</translation>
+    </message>
+    <message>
+        <source>Keys made, settings changed, values re-encrypted, and a summary of the decryptions of each request. Never a value, a key or an envelope. The same lines are in %file.</source>
+        <translation>Кхоьллина догӀанаш, хийцина параметраш, юха шифр йина маьӀнаш, хӀора дехаран шифр дӀаяккхарийн жамӀ. Цкъа а маьӀна, догӀа я конверт дац. Уьш санна могӀанаш %file чохь ду.</translation>
+    </message>
+    <message>
+        <source>Kind</source>
+        <translation>Тайпа</translation>
+    </message>
+    <message>
+        <source>Label</source>
+        <translation>Билгало</translation>
+    </message>
+    <message>
+        <source>Made</source>
+        <translation>Кхоьллина</translation>
+    </message>
+    <message>
+        <source>Make a key</source>
+        <translation>ДогӀа кхолла</translation>
+    </message>
+    <message>
+        <source>Make the key</source>
+        <translation>И догӀа кхолла</translation>
+    </message>
+    <message>
+        <source>My encryption keys</source>
+        <translation>Сан шифронан догӀанаш</translation>
+    </message>
+    <message>
+        <source>No class attribute is encrypted yet.</source>
+        <translation>Цхьа а классан атрибут хӀинца а шифр йина яц.</translation>
+    </message>
+    <message>
+        <source>No key yet. The site key is made on the first encryption.</source>
+        <translation>ХӀинца а догӀа дац. Сайтан догӀа хьалхарчу шифр яран хенахь кхуллу.</translation>
+    </message>
+    <message>
+        <source>No record yet.</source>
+        <translation>ХӀинца а дӀаяздар дац.</translation>
+    </message>
+    <message>
+        <source>Not a public key of that kind.</source>
+        <translation>И тайпа юкъара догӀа дац.</translation>
+    </message>
+    <message>
+        <source>Not kept</source>
+        <translation>Ӏалашдина дац</translation>
+    </message>
+    <message>
+        <source>Noted: the secret store key is backed up.</source>
+        <translation>Билгалдаьккхина: къайленийн Ӏалашйойлан догӀан кеп яьккхина.</translation>
+    </message>
+    <message>
+        <source>Operation</source>
+        <translation>Операци</translation>
+    </message>
+    <message>
+        <source>Option texts of basket and order items (e.g. an engraving)</source>
+        <translation>Эцаран тускаран а, заказан а позицийн опцийн тексташ (масала, гравировка)</translation>
+    </message>
+    <message>
+        <source>Order mails</source>
+        <translation>Заказийн кехаташ</translation>
+    </message>
+    <message>
+        <source>Order mails to receivers without a key</source>
+        <translation>ДогӀа доцчу схьаоьцучаьрга заказийн кехаташ</translation>
+    </message>
+    <message>
+        <source>Owner</source>
+        <translation>Да</translation>
+    </message>
+    <message>
+        <source>PHP</source>
+        <translation>PHP</translation>
+    </message>
+    <message>
+        <source>Pages with decrypted values</source>
+        <translation>Шифр дӀаяьккхина маьӀнаш долу агӀонаш</translation>
+    </message>
+    <message>
+        <source>Public key</source>
+        <translation>Юкъара догӀа</translation>
+    </message>
+    <message>
+        <source>Remove personal data after (days, 0: keep)</source>
+        <translation>Шахьаран хаамаш дӀабаха (денош, 0: Ӏалашбан)</translation>
+    </message>
+    <message>
+        <source>Result</source>
+        <translation>ЖамӀ</translation>
+    </message>
+    <message>
+        <source>Retention</source>
+        <translation>Ӏалашдар</translation>
+    </message>
+    <message>
+        <source>Retire</source>
+        <translation>Болх сацо</translation>
+    </message>
+    <message>
+        <source>Revoke</source>
+        <translation>Юхадаккха</translation>
+    </message>
+    <message>
+        <source>Run the self-test</source>
+        <translation>Ша-шен таллам дӀаболо</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Ӏалашдан</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Лехар</translation>
+    </message>
+    <message>
+        <source>Secret</source>
+        <translation>Къайле</translation>
+    </message>
+    <message>
+        <source>Secret parts are in the secret store and never shown. A retired key still decrypts what it encrypted.</source>
+        <translation>Къайлаха дакъош къайленийн Ӏалашйойлахь ду, цкъа а ца гойту. Болх сецначу догӀано шена шифр йинарг хӀинца а шифр дӀайоккху.</translation>
+    </message>
+    <message>
+        <source>Secret store</source>
+        <translation>Къайленийн Ӏалашйойла</translation>
+    </message>
+    <message>
+        <source>Secret: encrypts and decrypts (the site key). Key pair: anyone with the public part encrypts, only this site decrypts. Signing: signatures.</source>
+        <translation>Къайле: шифр йо а, шифр дӀайоккху а (сайтан догӀа). ДогӀанийн шиъ: юкъара дакъа долчу муьлххачо шифр йо, хӀокху сайто бен шифр дӀа ца йоккху. Куьг яздар: куьгтаӀдарш.</translation>
+    </message>
+    <message>
+        <source>Self-test</source>
+        <translation>Ша-шен таллам</translation>
+    </message>
+    <message>
+        <source>Setup</source>
+        <translation>ДӀахӀоттор</translation>
+    </message>
+    <message>
+        <source>Shop encryption</source>
+        <translation>Туькан шифрон</translation>
+    </message>
+    <message>
+        <source>Shop encryption of %siteaccess</source>
+        <translation>%siteaccess туькан шифрон</translation>
+    </message>
+    <message>
+        <source>Signing</source>
+        <translation>Куьг яздар</translation>
+    </message>
+    <message>
+        <source>Site key</source>
+        <translation>Сайтан догӀа</translation>
+    </message>
+    <message>
+        <source>Siteaccess</source>
+        <translation>Сайте тӀекхачар</translation>
+    </message>
+    <message>
+        <source>Siteaccesses</source>
+        <translation>Сайте тӀекхачарш</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Хьал</translation>
+    </message>
+    <message>
+        <source>Switching off decrypts the stored orders of %siteaccess. Tick the confirmation to do it.</source>
+        <translation>ДӀасацийча %siteaccess Ӏалашйина заказаш шифр дӀаяккха. И дан бакъдар билгалде.</translation>
+    </message>
+    <message>
+        <source>Switching on encrypts the existing orders too, in the background when the job queue runs. Payment gateways and order mails get the order before it is stored.</source>
+        <translation>Латийча йолу заказаш а шифр йо, тӀедилларийн рогӀ болх беш, гӀаролла. Мах лурчу гӀирсаша а, заказийн кехаташа а заказ Ӏалашйале схьаоьцу.</translation>
+    </message>
+    <message>
+        <source>Tables are missing</source>
+        <translation>Таблицаш яц</translation>
+    </message>
+    <message>
+        <source>That is a private key. Paste only the public key; keep the private key to yourself.</source>
+        <translation>И долахь догӀа ду. Юкъара догӀа бен чу ма ло; долахь догӀа шеца латта.</translation>
+    </message>
+    <message>
+        <source>The encryption system needs its tables and the secret store. ./console exp:upgrade --apply creates them, or:</source>
+        <translation>Шифронан системина шен таблицаш а, къайленийн Ӏалашйойла а оьшу. ./console exp:upgrade --apply уьш кхуллу, я:</translation>
+    </message>
+    <message>
+        <source>The existing orders are rewritten in the background (Setup &gt; Job queue).</source>
+        <translation>Йолу заказаш гӀаролла юха язйо (ДӀахӀоттор &gt; ТӀедилларийн рогӀ).</translation>
+    </message>
+    <message>
+        <source>The key %id is retired: it still decrypts what it encrypted, nothing new is encrypted with it.</source>
+        <translation>%id догӀан болх сецна: шена шифр йинарг хӀинца а шифр дӀайоккху, цуьнца керла хӀума шифр ца йо.</translation>
+    </message>
+    <message>
+        <source>The key %id was added.</source>
+        <translation>%id догӀа тӀетоьхна.</translation>
+    </message>
+    <message>
+        <source>The key %id was made. Its secret part is in the secret store: back up the secret store key with the database.</source>
+        <translation>%id догӀа кхоьллина. Цуьнан къайлаха дакъа къайленийн Ӏалашйойлахь ду: хаамийн базица цхьаьна къайленийн Ӏалашйойлан догӀан кеп яккха.</translation>
+    </message>
+    <message>
+        <source>The key %id was revoked: nothing is encrypted to it any more.</source>
+        <translation>%id догӀа юхадаьккхина: цуьнна хӀинца хӀумма а шифр ца йо.</translation>
+    </message>
+    <message>
+        <source>The key %key was made automatically. Every encrypted value depends on the secret store key (EXP_SECRET_KEY or var/secrets/exp_secret.key): keep a copy of it with every database backup, in a safe place of its own.</source>
+        <translation>%key догӀа ша кхоьллина. ХӀора шифр йина маьӀна къайленийн Ӏалашйойлан догӀах дозуш ду (EXP_SECRET_KEY я var/secrets/exp_secret.key): цуьнан кеп хӀора хаамийн базан кепаца, шен лаьттачу кхерамзачу меттехь Ӏалашъе.</translation>
+    </message>
+    <message>
+        <source>The key could not be kept.</source>
+        <translation>ДогӀа Ӏалашдан ца делира.</translation>
+    </message>
+    <message>
+        <source>The key could not be made: %reason</source>
+        <translation>ДогӀа кхолла ца делира: %reason</translation>
+    </message>
+    <message>
+        <source>The key is backed up</source>
+        <translation>ДогӀан кеп яьккхина</translation>
+    </message>
+    <message>
+        <source>The personal data of the orders of a shop siteaccess stored encrypted under its own key. Off by default; one switch per siteaccess.</source>
+        <translation>Туькан сайте тӀекхачаран заказийн шахьаран хаамаш цуьнан шен догӀаца шифр йина Ӏалашдо. Ӏадатехь дӀасаций; хӀора сайте тӀекхачарна цхьа латорг.</translation>
+    </message>
+    <message>
+        <source>The settings could not be written: %reason</source>
+        <translation>Параметраш дӀаязъян ца делира: %reason</translation>
+    </message>
+    <message>
+        <source>The shop encryption of %siteaccess was saved.</source>
+        <translation>%siteaccess туькан шифрон Ӏалашйина.</translation>
+    </message>
+    <message>
+        <source>The siteaccess’s own key (made on first use)</source>
+        <translation>Сайте тӀекхачаран шен догӀа (хьалхара лелорехь кхуллу)</translation>
+    </message>
+    <message>
+        <source>The table exp_encryption_audit is missing: ./console exp:upgrade --apply.</source>
+        <translation>exp_encryption_audit таблица яц: ./console exp:upgrade --apply.</translation>
+    </message>
+    <message>
+        <source>The tables were created.</source>
+        <translation>Таблицаш кхоьллина.</translation>
+    </message>
+    <message>
+        <source>Tick the box beside the key to retire it.</source>
+        <translation>ДогӀан болх сацо цунна юххерчу кхоам билгалбе.</translation>
+    </message>
+    <message>
+        <source>Time</source>
+        <translation>Хан</translation>
+    </message>
+    <message>
+        <source>Turned on with the Encrypt checkbox of the class edit. ./console exp:encryption:reencrypt --class-attribute=&lt;id&gt; --apply encrypts the values stored before.</source>
+        <translation>Классан нисдарехь Шифр ян билгалонца латадо. ./console exp:encryption:reencrypt --class-attribute=&lt;id&gt; --apply хьалха Ӏалашдина маьӀнаш шифр йо.</translation>
+    </message>
+    <message>
+        <source>User</source>
+        <translation>Декъашхо</translation>
+    </message>
+    <message>
+        <source>Uses</source>
+        <translation>Лелайо</translation>
+    </message>
+    <message>
+        <source>Values</source>
+        <translation>МаьӀнаш</translation>
+    </message>
+    <message>
+        <source>When</source>
+        <translation>Маца</translation>
+    </message>
+    <message>
+        <source>Yes, retire %id</source>
+        <translation>ХӀаъ, %id болх сацо</translation>
+    </message>
+    <message>
+        <source>You have no key yet.</source>
+        <translation>Хьан хӀинца а догӀа дац.</translation>
+    </message>
+    <message>
+        <source>Your password (verify it’s you)</source>
+        <translation>Хьан пароль (иза хьо вуйла тӀечӀагӀде)</translation>
+    </message>
+    <message>
+        <source>Your public keys: mail and values for you are encrypted to them, and only you can read them with your private key.</source>
+        <translation>Хьан юкъара догӀанаш: хьуна лерина кехаташ а, маьӀнаш а цаьрца шифр йо, уьш хьайн долахь догӀаца хьуна бен еша ца ло.</translation>
+    </message>
+    <message>
+        <source>active</source>
+        <translation>жигара</translation>
+    </message>
+    <message>
+        <source>and the table exp_encryption_audit</source>
+        <translation>а, exp_encryption_audit таблица а</translation>
+    </message>
+    <message>
+        <source>as rendered</source>
+        <translation>гайтина ма-хиллара</translation>
+    </message>
+    <message>
+        <source>available</source>
+        <translation>тӀекхача йиш йолу</translation>
+    </message>
+    <message>
+        <source>cached like any page</source>
+        <translation>массо агӀо санна кэш чохь Ӏалашдо</translation>
+    </message>
+    <message>
+        <source>encrypted or notice</source>
+        <translation>шифр йина я хаам</translation>
+    </message>
+    <message>
+        <source>exact match only</source>
+        <translation>нийса цхьаьнакхетар бен</translation>
+    </message>
+    <message>
+        <source>fail</source>
+        <translation>ца хилла</translation>
+    </message>
+    <message>
+        <source>kept</source>
+        <translation>Ӏалашдо</translation>
+    </message>
+    <message>
+        <source>kept by no cache</source>
+        <translation>цхьана а кэшо Ӏалаш ца до</translation>
+    </message>
+    <message>
+        <source>kept by the browser only</source>
+        <translation>браузеро бен Ӏалаш ца до</translation>
+    </message>
+    <message>
+        <source>key file</source>
+        <translation>догӀан файл</translation>
+    </message>
+    <message>
+        <source>made on the first encryption</source>
+        <translation>хьалхарчу шифр яран хенахь кхуллу</translation>
+    </message>
+    <message>
+        <source>missing</source>
+        <translation>яц</translation>
+    </message>
+    <message>
+        <source>not available</source>
+        <translation>тӀекхача йиш яц</translation>
+    </message>
+    <message>
+        <source>not indexed</source>
+        <translation>индексаца ца яьккхина</translation>
+    </message>
+    <message>
+        <source>off</source>
+        <translation>дӀасаций</translation>
+    </message>
+    <message>
+        <source>off: nothing new is encrypted</source>
+        <translation>дӀасаций: керла хӀумма а шифр ца йо</translation>
+    </message>
+    <message>
+        <source>on</source>
+        <translation>латийна</translation>
+    </message>
+    <message>
+        <source>pass</source>
+        <translation>чекхбаьлла</translation>
+    </message>
+    <message>
+        <source>plain text</source>
+        <translation>цхьалха текст</translation>
+    </message>
+    <message>
+        <source>ready</source>
+        <translation>кийча</translation>
+    </message>
+    <message>
+        <source>retired</source>
+        <translation>болх сецна</translation>
+    </message>
+    <message>
+        <source>revoked</source>
+        <translation>юхадаьккхина</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/encryption</name>
+    <message>
+        <source>This value is encrypted. Sign in to read it: %url</source>
+        <translation>ХӀара маьӀна шифр йина ду. Иза деша чугӀо: %url</translation>
+    </message>
+    <message>
+        <source>Your order %number was received. Its details are kept encrypted; read them after signing in: %url</source>
+        <translation>Хьан %number заказ схьаэцна. Цуьнан хаамаш шифр йина Ӏалашбо; чугӀоьртина тӀаьхьа уьш еша: %url</translation>
     </message>
 </context>
 </TS>

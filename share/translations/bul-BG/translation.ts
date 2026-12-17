@@ -674,6 +674,34 @@
         <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
         <translation>Когато натиснете Добре, тези полета напускат класа. Клиентите на API за съдържание и GraphQL ги запазват като остарели полета, които връщат null до следващата версия, след което изчезват:</translation>
     </message>
+    <message>
+        <source>Encrypt</source>
+        <translation>Шифровай</translation>
+    </message>
+    <message>
+        <source>Exact match only</source>
+        <translation>Само точно съвпадение</translation>
+    </message>
+    <message>
+        <source>Not indexed</source>
+        <translation>Не се индексира</translation>
+    </message>
+    <message>
+        <source>Plain text (the index is not encrypted)</source>
+        <translation>Обикновен текст (индексът не е шифрован)</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Търсене</translation>
+    </message>
+    <message>
+        <source>Store the values of this attribute encrypted. Only users with the policy encryption/decrypt see them; search, sorting and object names do not use them.</source>
+        <translation>Стойностите на този атрибут се съхраняват шифровани. Само потребители с политиката encryption/decrypt ги виждат; търсенето, сортирането и имената на обектите не ги използват.</translation>
+    </message>
+    <message>
+        <source>What the search index gets of an encrypted value.</source>
+        <translation>Какво получава индексът за търсене от шифрована стойност.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>
@@ -15475,6 +15503,14 @@ Note: The packages will not be uninstalled.</source>
     <message>
         <source>What the installation reports to install.exponential.earth, the last report, and the switch.</source>
         <translation>Какво инсталацията докладва на install.exponential.earth, последният доклад и превключвателят.</translation>
+    </message>
+    <message>
+        <source>Encrypted attributes and form submissions, the keys, the drivers, the self-test and the audit.</source>
+        <translation>Шифровани атрибути и изпратени формуляри, ключовете, драйверите, самопроверката и одитът.</translation>
+    </message>
+    <message>
+        <source>Encryption</source>
+        <translation>Шифроване</translation>
     </message>
 </context>
 <context>
@@ -88023,6 +88059,580 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>The setting could not be written to %file.</source>
         <translation>Настройката не можа да бъде записана в %file.</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/encryption</name>
+    <message>
+        <source>%count checks failed</source>
+        <translation>%count проверки са неуспешни</translation>
+    </message>
+    <message>
+        <source>%count orders wait: ./console exp:encryption:shop:reencrypt --shop=%siteaccess --apply</source>
+        <translation>%count поръчки чакат: ./console exp:encryption:shop:reencrypt --shop=%siteaccess --apply</translation>
+    </message>
+    <message>
+        <source>%count orders were rewritten.</source>
+        <translation>%count поръчки бяха презаписани.</translation>
+    </message>
+    <message>
+        <source>%count records</source>
+        <translation>%count записа</translation>
+    </message>
+    <message>
+        <source>%days days</source>
+        <translation>%days дни</translation>
+    </message>
+    <message>
+        <source>A notice with a link</source>
+        <translation>Известие с връзка</translation>
+    </message>
+    <message>
+        <source>Account data: name, e-mail, addresses, phone, company, VAT id</source>
+        <translation>Данни на акаунта: име, имейл, адреси, телефон, фирма, ДДС номер</translation>
+    </message>
+    <message>
+        <source>Add a public key</source>
+        <translation>Добавяне на публичен ключ</translation>
+    </message>
+    <message>
+        <source>Add the key</source>
+        <translation>Добави ключа</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Всички</translation>
+    </message>
+    <message>
+        <source>An OpenPGP public key block, an SSH public key line (ssh-ed25519 or ssh-rsa) or an X.509 certificate (PEM). Never a private key.</source>
+        <translation>Блок с публичен ключ OpenPGP, ред с публичен ключ SSH (ssh-ed25519 или ssh-rsa) или сертификат X.509 (PEM). Никога частен ключ.</translation>
+    </message>
+    <message>
+        <source>As rendered</source>
+        <translation>Както се показва</translation>
+    </message>
+    <message>
+        <source>Attribute</source>
+        <translation>Атрибут</translation>
+    </message>
+    <message>
+        <source>Audit</source>
+        <translation>Одит</translation>
+    </message>
+    <message>
+        <source>Back up the secret store key</source>
+        <translation>Архивирайте ключа на хранилището за тайни</translation>
+    </message>
+    <message>
+        <source>Check</source>
+        <translation>Проверка</translation>
+    </message>
+    <message>
+        <source>Choose a driver and a kind of key.</source>
+        <translation>Изберете драйвер и вид ключ.</translation>
+    </message>
+    <message>
+        <source>Choose the kind of key and paste its public part.</source>
+        <translation>Изберете вида ключ и поставете публичната му част.</translation>
+    </message>
+    <message>
+        <source>Class</source>
+        <translation>Клас</translation>
+    </message>
+    <message>
+        <source>Class attributes, form submissions and values of extensions stored encrypted, readable only with the policy encryption/decrypt. The keys live in the secret store.</source>
+        <translation>Атрибути на класове, изпратени формуляри и стойности на разширения, съхранявани шифровани и четими само с политиката encryption/decrypt. Ключовете са в хранилището за тайни.</translation>
+    </message>
+    <message>
+        <source>Context</source>
+        <translation>Контекст</translation>
+    </message>
+    <message>
+        <source>Create the tables</source>
+        <translation>Създай таблиците</translation>
+    </message>
+    <message>
+        <source>Default driver</source>
+        <translation>Драйвер по подразбиране</translation>
+    </message>
+    <message>
+        <source>Detail</source>
+        <translation>Подробности</translation>
+    </message>
+    <message>
+        <source>Does</source>
+        <translation>Действие</translation>
+    </message>
+    <message>
+        <source>Driver</source>
+        <translation>Драйвер</translation>
+    </message>
+    <message>
+        <source>Drivers</source>
+        <translation>Драйвери</translation>
+    </message>
+    <message>
+        <source>E-mail search</source>
+        <translation>Търсене по имейл</translation>
+    </message>
+    <message>
+        <source>Encrypt the orders of this siteaccess</source>
+        <translation>Шифровай поръчките на този достъп до сайта</translation>
+    </message>
+    <message>
+        <source>Encrypted class attributes</source>
+        <translation>Шифровани атрибути на класове</translation>
+    </message>
+    <message>
+        <source>Encryption</source>
+        <translation>Шифроване</translation>
+    </message>
+    <message>
+        <source>Encryption audit</source>
+        <translation>Одит на шифроването</translation>
+    </message>
+    <message>
+        <source>Enter your password to change the shop encryption.</source>
+        <translation>Въведете паролата си, за да промените шифроването на магазина.</translation>
+    </message>
+    <message>
+        <source>Every check passed</source>
+        <translation>Всички проверки са успешни</translation>
+    </message>
+    <message>
+        <source>Exact match only (customer list and lookups keep working)</source>
+        <translation>Само точно съвпадение (списъкът с клиенти и търсенията продължават да работят)</translation>
+    </message>
+    <message>
+        <source>Extra data of the account handler</source>
+        <translation>Допълнителни данни на обработчика на акаунти</translation>
+    </message>
+    <message>
+        <source>Fields</source>
+        <translation>Полета</translation>
+    </message>
+    <message>
+        <source>Fingerprint</source>
+        <translation>Отпечатък</translation>
+    </message>
+    <message>
+        <source>Id</source>
+        <translation>ID</translation>
+    </message>
+    <message>
+        <source>If I switch it off: yes, decrypt the stored orders of this siteaccess</source>
+        <translation>Ако го изключа: да, дешифрирай съхранените поръчки на този достъп до сайта</translation>
+    </message>
+    <message>
+        <source>Key</source>
+        <translation>Ключ</translation>
+    </message>
+    <message>
+        <source>Key pair</source>
+        <translation>Двойка ключове</translation>
+    </message>
+    <message>
+        <source>Keys</source>
+        <translation>Ключове</translation>
+    </message>
+    <message>
+        <source>Keys made, settings changed, values re-encrypted, and a summary of the decryptions of each request. Never a value, a key or an envelope. The same lines are in %file.</source>
+        <translation>Създадени ключове, променени настройки, повторно шифровани стойности и обобщение на дешифриранията при всяка заявка. Никога стойност, ключ или плик. Същите редове са в %file.</translation>
+    </message>
+    <message>
+        <source>Kind</source>
+        <translation>Вид</translation>
+    </message>
+    <message>
+        <source>Label</source>
+        <translation>Етикет</translation>
+    </message>
+    <message>
+        <source>Made</source>
+        <translation>Създаден</translation>
+    </message>
+    <message>
+        <source>Make a key</source>
+        <translation>Създаване на ключ</translation>
+    </message>
+    <message>
+        <source>Make the key</source>
+        <translation>Създай ключа</translation>
+    </message>
+    <message>
+        <source>My encryption keys</source>
+        <translation>Моите ключове за шифроване</translation>
+    </message>
+    <message>
+        <source>No class attribute is encrypted yet.</source>
+        <translation>Все още няма шифрован атрибут на клас.</translation>
+    </message>
+    <message>
+        <source>No key yet. The site key is made on the first encryption.</source>
+        <translation>Все още няма ключ. Ключът на сайта се създава при първото шифроване.</translation>
+    </message>
+    <message>
+        <source>No record yet.</source>
+        <translation>Все още няма записи.</translation>
+    </message>
+    <message>
+        <source>Not a public key of that kind.</source>
+        <translation>Това не е публичен ключ от този вид.</translation>
+    </message>
+    <message>
+        <source>Not kept</source>
+        <translation>Не е запазен</translation>
+    </message>
+    <message>
+        <source>Noted: the secret store key is backed up.</source>
+        <translation>Отбелязано: ключът на хранилището за тайни е архивиран.</translation>
+    </message>
+    <message>
+        <source>Operation</source>
+        <translation>Операция</translation>
+    </message>
+    <message>
+        <source>Option texts of basket and order items (e.g. an engraving)</source>
+        <translation>Текстове на опции на артикули в кошницата и поръчката (напр. гравиране)</translation>
+    </message>
+    <message>
+        <source>Order mails</source>
+        <translation>Имейли за поръчки</translation>
+    </message>
+    <message>
+        <source>Order mails to receivers without a key</source>
+        <translation>Имейли за поръчки до получатели без ключ</translation>
+    </message>
+    <message>
+        <source>Owner</source>
+        <translation>Собственик</translation>
+    </message>
+    <message>
+        <source>PHP</source>
+        <translation>PHP</translation>
+    </message>
+    <message>
+        <source>Pages with decrypted values</source>
+        <translation>Страници с дешифрирани стойности</translation>
+    </message>
+    <message>
+        <source>Public key</source>
+        <translation>Публичен ключ</translation>
+    </message>
+    <message>
+        <source>Remove personal data after (days, 0: keep)</source>
+        <translation>Изтриване на личните данни след (дни, 0: запазване)</translation>
+    </message>
+    <message>
+        <source>Result</source>
+        <translation>Резултат</translation>
+    </message>
+    <message>
+        <source>Retention</source>
+        <translation>Съхранение</translation>
+    </message>
+    <message>
+        <source>Retire</source>
+        <translation>Изведи от употреба</translation>
+    </message>
+    <message>
+        <source>Revoke</source>
+        <translation>Отмени</translation>
+    </message>
+    <message>
+        <source>Run the self-test</source>
+        <translation>Изпълни самопроверката</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Запиши</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Търси</translation>
+    </message>
+    <message>
+        <source>Secret</source>
+        <translation>Таен</translation>
+    </message>
+    <message>
+        <source>Secret parts are in the secret store and never shown. A retired key still decrypts what it encrypted.</source>
+        <translation>Тайните части са в хранилището за тайни и никога не се показват. Изведен от употреба ключ все още дешифрира това, което е шифровал.</translation>
+    </message>
+    <message>
+        <source>Secret store</source>
+        <translation>Хранилище за тайни</translation>
+    </message>
+    <message>
+        <source>Secret: encrypts and decrypts (the site key). Key pair: anyone with the public part encrypts, only this site decrypts. Signing: signatures.</source>
+        <translation>Таен: шифрова и дешифрира (ключът на сайта). Двойка ключове: всеки с публичната част шифрова, само този сайт дешифрира. Подписване: подписи.</translation>
+    </message>
+    <message>
+        <source>Self-test</source>
+        <translation>Самопроверка</translation>
+    </message>
+    <message>
+        <source>Setup</source>
+        <translation>Инсталация</translation>
+    </message>
+    <message>
+        <source>Shop encryption</source>
+        <translation>Шифроване на магазина</translation>
+    </message>
+    <message>
+        <source>Shop encryption of %siteaccess</source>
+        <translation>Шифроване на магазина за %siteaccess</translation>
+    </message>
+    <message>
+        <source>Signing</source>
+        <translation>Подписване</translation>
+    </message>
+    <message>
+        <source>Site key</source>
+        <translation>Ключ на сайта</translation>
+    </message>
+    <message>
+        <source>Siteaccess</source>
+        <translation>Достъп до сайта</translation>
+    </message>
+    <message>
+        <source>Siteaccesses</source>
+        <translation>Достъпи до сайта</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Състояние</translation>
+    </message>
+    <message>
+        <source>Switching off decrypts the stored orders of %siteaccess. Tick the confirmation to do it.</source>
+        <translation>Изключването дешифрира съхранените поръчки на %siteaccess. Отметнете потвърждението, за да го направите.</translation>
+    </message>
+    <message>
+        <source>Switching on encrypts the existing orders too, in the background when the job queue runs. Payment gateways and order mails get the order before it is stored.</source>
+        <translation>Включването шифрова и съществуващите поръчки, във фонов режим, когато се изпълнява опашката от задачи. Платежните шлюзове и имейлите за поръчки получават поръчката, преди тя да бъде съхранена.</translation>
+    </message>
+    <message>
+        <source>Tables are missing</source>
+        <translation>Липсват таблици</translation>
+    </message>
+    <message>
+        <source>That is a private key. Paste only the public key; keep the private key to yourself.</source>
+        <translation>Това е частен ключ. Поставете само публичния ключ; запазете частния ключ за себе си.</translation>
+    </message>
+    <message>
+        <source>The encryption system needs its tables and the secret store. ./console exp:upgrade --apply creates them, or:</source>
+        <translation>Системата за шифроване се нуждае от своите таблици и от хранилището за тайни. ./console exp:upgrade --apply ги създава, или:</translation>
+    </message>
+    <message>
+        <source>The existing orders are rewritten in the background (Setup &gt; Job queue).</source>
+        <translation>Съществуващите поръчки се презаписват във фонов режим (Инсталация &gt; Опашка от задачи).</translation>
+    </message>
+    <message>
+        <source>The key %id is retired: it still decrypts what it encrypted, nothing new is encrypted with it.</source>
+        <translation>Ключът %id е изведен от употреба: все още дешифрира това, което е шифровал, но нищо ново не се шифрова с него.</translation>
+    </message>
+    <message>
+        <source>The key %id was added.</source>
+        <translation>Ключът %id беше добавен.</translation>
+    </message>
+    <message>
+        <source>The key %id was made. Its secret part is in the secret store: back up the secret store key with the database.</source>
+        <translation>Ключът %id беше създаден. Тайната му част е в хранилището за тайни: архивирайте ключа на хранилището за тайни заедно с базата данни.</translation>
+    </message>
+    <message>
+        <source>The key %id was revoked: nothing is encrypted to it any more.</source>
+        <translation>Ключът %id беше отменен: нищо вече не се шифрова за него.</translation>
+    </message>
+    <message>
+        <source>The key %key was made automatically. Every encrypted value depends on the secret store key (EXP_SECRET_KEY or var/secrets/exp_secret.key): keep a copy of it with every database backup, in a safe place of its own.</source>
+        <translation>Ключът %key беше създаден автоматично. Всяка шифрована стойност зависи от ключа на хранилището за тайни (EXP_SECRET_KEY или var/secrets/exp_secret.key): пазете копие от него с всеки архив на базата данни, на отделно сигурно място.</translation>
+    </message>
+    <message>
+        <source>The key could not be kept.</source>
+        <translation>Ключът не можа да бъде запазен.</translation>
+    </message>
+    <message>
+        <source>The key could not be made: %reason</source>
+        <translation>Ключът не можа да бъде създаден: %reason</translation>
+    </message>
+    <message>
+        <source>The key is backed up</source>
+        <translation>Ключът е архивиран</translation>
+    </message>
+    <message>
+        <source>The personal data of the orders of a shop siteaccess stored encrypted under its own key. Off by default; one switch per siteaccess.</source>
+        <translation>Личните данни на поръчките на достъп до сайта на магазин, съхранявани шифровани със собствен ключ. Изключено по подразбиране; един превключвател за всеки достъп до сайта.</translation>
+    </message>
+    <message>
+        <source>The settings could not be written: %reason</source>
+        <translation>Настройките не можаха да бъдат записани: %reason</translation>
+    </message>
+    <message>
+        <source>The shop encryption of %siteaccess was saved.</source>
+        <translation>Шифроването на магазина за %siteaccess беше запазено.</translation>
+    </message>
+    <message>
+        <source>The siteaccess’s own key (made on first use)</source>
+        <translation>Собственият ключ на достъпа до сайта (създава се при първа употреба)</translation>
+    </message>
+    <message>
+        <source>The table exp_encryption_audit is missing: ./console exp:upgrade --apply.</source>
+        <translation>Таблицата exp_encryption_audit липсва: ./console exp:upgrade --apply.</translation>
+    </message>
+    <message>
+        <source>The tables were created.</source>
+        <translation>Таблиците бяха създадени.</translation>
+    </message>
+    <message>
+        <source>Tick the box beside the key to retire it.</source>
+        <translation>Отметнете полето до ключа, за да го изведете от употреба.</translation>
+    </message>
+    <message>
+        <source>Time</source>
+        <translation>Час</translation>
+    </message>
+    <message>
+        <source>Turned on with the Encrypt checkbox of the class edit. ./console exp:encryption:reencrypt --class-attribute=&lt;id&gt; --apply encrypts the values stored before.</source>
+        <translation>Включва се с отметката „Шифровай“ при редактиране на класа. ./console exp:encryption:reencrypt --class-attribute=&lt;id&gt; --apply шифрова стойностите, съхранени преди това.</translation>
+    </message>
+    <message>
+        <source>User</source>
+        <translation>Потребител</translation>
+    </message>
+    <message>
+        <source>Uses</source>
+        <translation>Използва</translation>
+    </message>
+    <message>
+        <source>Values</source>
+        <translation>Стойности</translation>
+    </message>
+    <message>
+        <source>When</source>
+        <translation>Кога</translation>
+    </message>
+    <message>
+        <source>Yes, retire %id</source>
+        <translation>Да, изведи %id от употреба</translation>
+    </message>
+    <message>
+        <source>You have no key yet.</source>
+        <translation>Все още нямате ключ.</translation>
+    </message>
+    <message>
+        <source>Your password (verify it’s you)</source>
+        <translation>Вашата парола (потвърдете, че сте вие)</translation>
+    </message>
+    <message>
+        <source>Your public keys: mail and values for you are encrypted to them, and only you can read them with your private key.</source>
+        <translation>Вашите публични ключове: пощата и стойностите за вас се шифроват с тях и само вие можете да ги прочетете с частния си ключ.</translation>
+    </message>
+    <message>
+        <source>active</source>
+        <translation>активен</translation>
+    </message>
+    <message>
+        <source>and the table exp_encryption_audit</source>
+        <translation>и таблицата exp_encryption_audit</translation>
+    </message>
+    <message>
+        <source>as rendered</source>
+        <translation>както се показва</translation>
+    </message>
+    <message>
+        <source>available</source>
+        <translation>наличен</translation>
+    </message>
+    <message>
+        <source>cached like any page</source>
+        <translation>кешира се като всяка страница</translation>
+    </message>
+    <message>
+        <source>encrypted or notice</source>
+        <translation>шифровано или известие</translation>
+    </message>
+    <message>
+        <source>exact match only</source>
+        <translation>само точно съвпадение</translation>
+    </message>
+    <message>
+        <source>fail</source>
+        <translation>неуспех</translation>
+    </message>
+    <message>
+        <source>kept</source>
+        <translation>запазен</translation>
+    </message>
+    <message>
+        <source>kept by no cache</source>
+        <translation>не се пази в никакъв кеш</translation>
+    </message>
+    <message>
+        <source>kept by the browser only</source>
+        <translation>пази се само от браузъра</translation>
+    </message>
+    <message>
+        <source>key file</source>
+        <translation>файл на ключа</translation>
+    </message>
+    <message>
+        <source>made on the first encryption</source>
+        <translation>създава се при първото шифроване</translation>
+    </message>
+    <message>
+        <source>missing</source>
+        <translation>липсва</translation>
+    </message>
+    <message>
+        <source>not available</source>
+        <translation>не е наличен</translation>
+    </message>
+    <message>
+        <source>not indexed</source>
+        <translation>не се индексира</translation>
+    </message>
+    <message>
+        <source>off</source>
+        <translation>изключено</translation>
+    </message>
+    <message>
+        <source>off: nothing new is encrypted</source>
+        <translation>изключено: нищо ново не се шифрова</translation>
+    </message>
+    <message>
+        <source>on</source>
+        <translation>включено</translation>
+    </message>
+    <message>
+        <source>pass</source>
+        <translation>успех</translation>
+    </message>
+    <message>
+        <source>plain text</source>
+        <translation>обикновен текст</translation>
+    </message>
+    <message>
+        <source>ready</source>
+        <translation>готов</translation>
+    </message>
+    <message>
+        <source>retired</source>
+        <translation>изведен от употреба</translation>
+    </message>
+    <message>
+        <source>revoked</source>
+        <translation>отменен</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/encryption</name>
+    <message>
+        <source>This value is encrypted. Sign in to read it: %url</source>
+        <translation>Тази стойност е шифрована. Влезте, за да я прочетете: %url</translation>
+    </message>
+    <message>
+        <source>Your order %number was received. Its details are kept encrypted; read them after signing in: %url</source>
+        <translation>Вашата поръчка %number беше получена. Данните ѝ се пазят шифровани; прочетете ги, след като влезете: %url</translation>
     </message>
 </context>
 </TS>

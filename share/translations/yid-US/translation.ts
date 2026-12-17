@@ -676,6 +676,34 @@
         <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
         <translation>ווען איר דריקט גוט, פֿאַרלאָזן די דאָזיקע פֿעלדער דעם קלאַס. קליענטן פֿונעם אינהאַלט־API און GraphQL האַלטן זיי ווי פֿאַרעלטערטע פֿעלדער וואָס לייענען null ביז דער קומענדיקער אַרויסגאַבע, דערנאָך פֿאַרשווינדן זיי:</translation>
     </message>
+    <message>
+        <source>Encrypt</source>
+        <translation>פֿאַרשליסלען</translation>
+    </message>
+    <message>
+        <source>Exact match only</source>
+        <translation>בלויז גענויע צופּאַסונג</translation>
+    </message>
+    <message>
+        <source>Not indexed</source>
+        <translation>ניט אינדעקסירט</translation>
+    </message>
+    <message>
+        <source>Plain text (the index is not encrypted)</source>
+        <translation>פּשוטער טעקסט (דער אינדעקס איז ניט פֿאַרשליסלט)</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>זוכן</translation>
+    </message>
+    <message>
+        <source>Store the values of this attribute encrypted. Only users with the policy encryption/decrypt see them; search, sorting and object names do not use them.</source>
+        <translation>די ווערטן פֿון דעם אַטריבוט אויפֿהיטן פֿאַרשליסלט. נאָר באַניצער מיט דער פּאָליטיק encryption/decrypt זעען זיי; זוכן, סאָרטירן און אָביעקט־נעמען ניצן זיי ניט.</translation>
+    </message>
+    <message>
+        <source>What the search index gets of an encrypted value.</source>
+        <translation>וואָס דער זוך־אינדעקס באַקומט פֿון אַ פֿאַרשליסלטן ווערט.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>
@@ -15536,6 +15564,14 @@ Note: The packages will not be uninstalled.</source>
     <message>
         <source>What the installation reports to install.exponential.earth, the last report, and the switch.</source>
         <translation>וואָס די אינסטאַלאַציע מעלדט צו install.exponential.earth, דער לעצטער באַריכט, און דער שאַלטער.</translation>
+    </message>
+    <message>
+        <source>Encrypted attributes and form submissions, the keys, the drivers, the self-test and the audit.</source>
+        <translation>פֿאַרשליסלטע אַטריבוטן און אָנגעשיקטע פֿאָרמולאַרן, די שליסלען, די דרייווערס, די זעלבסט־פּרובע און די רעוויזיע.</translation>
+    </message>
+    <message>
+        <source>Encryption</source>
+        <translation>פֿאַרשליסלונג</translation>
     </message>
 </context>
 <context>
@@ -87993,6 +88029,580 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>The setting could not be written to %file.</source>
         <translation>מען האָט נישט געקענט שרײַבן די באַשטעלונג אין %file.</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/encryption</name>
+    <message>
+        <source>%count checks failed</source>
+        <translation>%count קאָנטראָלן דורכגעפֿאַלן</translation>
+    </message>
+    <message>
+        <source>%count orders wait: ./console exp:encryption:shop:reencrypt --shop=%siteaccess --apply</source>
+        <translation>%count באַשטעלונגען וואַרטן: ./console exp:encryption:shop:reencrypt --shop=%siteaccess --apply</translation>
+    </message>
+    <message>
+        <source>%count orders were rewritten.</source>
+        <translation>%count באַשטעלונגען זענען איבערגעשריבן געוואָרן.</translation>
+    </message>
+    <message>
+        <source>%count records</source>
+        <translation>%count רעקאָרדן</translation>
+    </message>
+    <message>
+        <source>%days days</source>
+        <translation>%days טעג</translation>
+    </message>
+    <message>
+        <source>A notice with a link</source>
+        <translation>אַ מעלדונג מיט אַ לינק</translation>
+    </message>
+    <message>
+        <source>Account data: name, e-mail, addresses, phone, company, VAT id</source>
+        <translation>קאָנטע־דאַטן: נאָמען, בליצפּאָסט, אַדרעסן, טעלעפֿאָן, פֿירמע, VAT־נומער</translation>
+    </message>
+    <message>
+        <source>Add a public key</source>
+        <translation>צולייגן אַן עפֿנטלעכן שליסל</translation>
+    </message>
+    <message>
+        <source>Add the key</source>
+        <translation>צולייגן דעם שליסל</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>אַלע</translation>
+    </message>
+    <message>
+        <source>An OpenPGP public key block, an SSH public key line (ssh-ed25519 or ssh-rsa) or an X.509 certificate (PEM). Never a private key.</source>
+        <translation>אַן OpenPGP־בלאָק מיט אַן עפֿנטלעכן שליסל, אַן SSH־שורה מיט אַן עפֿנטלעכן שליסל (ssh-ed25519 אָדער ssh-rsa) אָדער אַ X.509־צערטיפֿיקאַט (PEM). קיין מאָל ניט קיין פּריוואַטער שליסל.</translation>
+    </message>
+    <message>
+        <source>As rendered</source>
+        <translation>ווי אָנגעוויזן</translation>
+    </message>
+    <message>
+        <source>Attribute</source>
+        <translation>אַטריבוט</translation>
+    </message>
+    <message>
+        <source>Audit</source>
+        <translation>רעוויזיע</translation>
+    </message>
+    <message>
+        <source>Back up the secret store key</source>
+        <translation>מאַכן אַ רעזערוו־קאָפּיע פֿונעם סוד־שפּייַכלער־שליסל</translation>
+    </message>
+    <message>
+        <source>Check</source>
+        <translation>קאָנטראָל</translation>
+    </message>
+    <message>
+        <source>Choose a driver and a kind of key.</source>
+        <translation>קלייַבט אויס אַ דרייווער און אַ מין שליסל.</translation>
+    </message>
+    <message>
+        <source>Choose the kind of key and paste its public part.</source>
+        <translation>קלייַבט אויס דעם מין שליסל און לייגט אַרייַן זייַן עפֿנטלעכן טייל.</translation>
+    </message>
+    <message>
+        <source>Class</source>
+        <translation>קלאַס</translation>
+    </message>
+    <message>
+        <source>Class attributes, form submissions and values of extensions stored encrypted, readable only with the policy encryption/decrypt. The keys live in the secret store.</source>
+        <translation>קלאַס־אַטריבוטן, אָנגעשיקטע פֿאָרמולאַרן און ווערטן פֿון פֿאַרברייטערונגען, אויפֿגעהיט פֿאַרשליסלט, לייענבאַר נאָר מיט דער פּאָליטיק encryption/decrypt. די שליסלען געפֿינען זיך אינעם סוד־שפּייַכלער.</translation>
+    </message>
+    <message>
+        <source>Context</source>
+        <translation>קאָנטעקסט</translation>
+    </message>
+    <message>
+        <source>Create the tables</source>
+        <translation>שאַפֿן די טאַבעלעס</translation>
+    </message>
+    <message>
+        <source>Default driver</source>
+        <translation>גרונט־דרייווער</translation>
+    </message>
+    <message>
+        <source>Detail</source>
+        <translation>פּרטים</translation>
+    </message>
+    <message>
+        <source>Does</source>
+        <translation>טוט</translation>
+    </message>
+    <message>
+        <source>Driver</source>
+        <translation>דרייווער</translation>
+    </message>
+    <message>
+        <source>Drivers</source>
+        <translation>דרייווערס</translation>
+    </message>
+    <message>
+        <source>E-mail search</source>
+        <translation>זוכן לויט בליצפּאָסט</translation>
+    </message>
+    <message>
+        <source>Encrypt the orders of this siteaccess</source>
+        <translation>פֿאַרשליסלען די באַשטעלונגען פֿון דעם וועבזייַטל־צוטריט</translation>
+    </message>
+    <message>
+        <source>Encrypted class attributes</source>
+        <translation>פֿאַרשליסלטע קלאַס־אַטריבוטן</translation>
+    </message>
+    <message>
+        <source>Encryption</source>
+        <translation>פֿאַרשליסלונג</translation>
+    </message>
+    <message>
+        <source>Encryption audit</source>
+        <translation>פֿאַרשליסלונג־רעוויזיע</translation>
+    </message>
+    <message>
+        <source>Enter your password to change the shop encryption.</source>
+        <translation>גיט אַרייַן אייַער פּאַראָל כּדי צו ענדערן די קראָם־פֿאַרשליסלונג.</translation>
+    </message>
+    <message>
+        <source>Every check passed</source>
+        <translation>אַלע קאָנטראָלן דורכגעגאַנגען</translation>
+    </message>
+    <message>
+        <source>Exact match only (customer list and lookups keep working)</source>
+        <translation>בלויז גענויע צופּאַסונג (די קונים־רשימה און די אָנפֿרעגן אַרבעטן ווייַטער)</translation>
+    </message>
+    <message>
+        <source>Extra data of the account handler</source>
+        <translation>עקסטרע דאַטן פֿונעם קאָנטע־באַהאַנדלער</translation>
+    </message>
+    <message>
+        <source>Fields</source>
+        <translation>פֿעלדער</translation>
+    </message>
+    <message>
+        <source>Fingerprint</source>
+        <translation>פֿינגער־אָפּדרוק</translation>
+    </message>
+    <message>
+        <source>Id</source>
+        <translation>ID־נומער</translation>
+    </message>
+    <message>
+        <source>If I switch it off: yes, decrypt the stored orders of this siteaccess</source>
+        <translation>אויב איך שאַלט עס אויס: יאָ, אויפֿשליסלען די אויפֿגעהיטע באַשטעלונגען פֿון דעם וועבזייַטל־צוטריט</translation>
+    </message>
+    <message>
+        <source>Key</source>
+        <translation>שליסל</translation>
+    </message>
+    <message>
+        <source>Key pair</source>
+        <translation>שליסל־פּאָר</translation>
+    </message>
+    <message>
+        <source>Keys</source>
+        <translation>שליסלען</translation>
+    </message>
+    <message>
+        <source>Keys made, settings changed, values re-encrypted, and a summary of the decryptions of each request. Never a value, a key or an envelope. The same lines are in %file.</source>
+        <translation>געשאַפֿענע שליסלען, געענדערטע באַשטימונגען, ווידער פֿאַרשליסלטע ווערטן, און אַ סך־הכּל פֿון די אויפֿשליסלונגען פֿון יעדער בקשה. קיין מאָל ניט קיין ווערט, שליסל אָדער קאָנווערט. די זעלבע שורות געפֿינען זיך אין %file.</translation>
+    </message>
+    <message>
+        <source>Kind</source>
+        <translation>מין</translation>
+    </message>
+    <message>
+        <source>Label</source>
+        <translation>צעטל</translation>
+    </message>
+    <message>
+        <source>Made</source>
+        <translation>געשאַפֿן</translation>
+    </message>
+    <message>
+        <source>Make a key</source>
+        <translation>שאַפֿן אַ שליסל</translation>
+    </message>
+    <message>
+        <source>Make the key</source>
+        <translation>שאַפֿן דעם שליסל</translation>
+    </message>
+    <message>
+        <source>My encryption keys</source>
+        <translation>מייַנע פֿאַרשליסלונג־שליסלען</translation>
+    </message>
+    <message>
+        <source>No class attribute is encrypted yet.</source>
+        <translation>נאָך קיין קלאַס־אַטריבוט איז ניט פֿאַרשליסלט.</translation>
+    </message>
+    <message>
+        <source>No key yet. The site key is made on the first encryption.</source>
+        <translation>נאָך קיין שליסל. דער וועבזייַטל־שליסל ווערט געשאַפֿן בייַ דער ערשטער פֿאַרשליסלונג.</translation>
+    </message>
+    <message>
+        <source>No record yet.</source>
+        <translation>נאָך קיין רעקאָרד.</translation>
+    </message>
+    <message>
+        <source>Not a public key of that kind.</source>
+        <translation>ניט קיין עפֿנטלעכער שליסל פֿון דעם מין.</translation>
+    </message>
+    <message>
+        <source>Not kept</source>
+        <translation>ניט אויפֿגעהיט</translation>
+    </message>
+    <message>
+        <source>Noted: the secret store key is backed up.</source>
+        <translation>פֿאַרצייכנט: דער סוד־שפּייַכלער־שליסל האָט אַ רעזערוו־קאָפּיע.</translation>
+    </message>
+    <message>
+        <source>Operation</source>
+        <translation>אָפּעראַציע</translation>
+    </message>
+    <message>
+        <source>Option texts of basket and order items (e.g. an engraving)</source>
+        <translation>אָפּציע־טעקסטן פֿון קויש־ און באַשטעלונג־פּאָזיציעס (למשל, אַ גראַווירונג)</translation>
+    </message>
+    <message>
+        <source>Order mails</source>
+        <translation>באַשטעלונג־בריוו</translation>
+    </message>
+    <message>
+        <source>Order mails to receivers without a key</source>
+        <translation>באַשטעלונג־בריוו צו באַקומער אָן אַ שליסל</translation>
+    </message>
+    <message>
+        <source>Owner</source>
+        <translation>באַזיצער</translation>
+    </message>
+    <message>
+        <source>PHP</source>
+        <translation>PHP</translation>
+    </message>
+    <message>
+        <source>Pages with decrypted values</source>
+        <translation>זייַטלעך מיט אויפֿגעשליסלטע ווערטן</translation>
+    </message>
+    <message>
+        <source>Public key</source>
+        <translation>עפֿנטלעכער שליסל</translation>
+    </message>
+    <message>
+        <source>Remove personal data after (days, 0: keep)</source>
+        <translation>אַוועקנעמען פּערזענלעכע דאַטן נאָך (טעג, 0: אויפֿהיטן)</translation>
+    </message>
+    <message>
+        <source>Result</source>
+        <translation>רעזולטאַט</translation>
+    </message>
+    <message>
+        <source>Retention</source>
+        <translation>אויפֿהאַלטונג</translation>
+    </message>
+    <message>
+        <source>Retire</source>
+        <translation>צוריקציִען</translation>
+    </message>
+    <message>
+        <source>Revoke</source>
+        <translation>צוריקרופֿן</translation>
+    </message>
+    <message>
+        <source>Run the self-test</source>
+        <translation>לאָזן לויפֿן די זעלבסט־פּרובע</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>אויפֿהיטן</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>זוכן</translation>
+    </message>
+    <message>
+        <source>Secret</source>
+        <translation>סוד</translation>
+    </message>
+    <message>
+        <source>Secret parts are in the secret store and never shown. A retired key still decrypts what it encrypted.</source>
+        <translation>די סודיקע טיילן זענען אינעם סוד־שפּייַכלער און ווערן קיין מאָל ניט געוויזן. אַ צוריקגעצויגענער שליסל שליסלט ווייַטער אויף וואָס ער האָט פֿאַרשליסלט.</translation>
+    </message>
+    <message>
+        <source>Secret store</source>
+        <translation>סוד־שפּייַכלער</translation>
+    </message>
+    <message>
+        <source>Secret: encrypts and decrypts (the site key). Key pair: anyone with the public part encrypts, only this site decrypts. Signing: signatures.</source>
+        <translation>סוד: פֿאַרשליסלט און שליסלט אויף (דער וועבזייַטל־שליסל). שליסל־פּאָר: יעדער מיטן עפֿנטלעכן טייל פֿאַרשליסלט, נאָר דער דאָזיקער וועבזייַטל שליסלט אויף. אונטערשרייַבן: אונטערשריפֿטן.</translation>
+    </message>
+    <message>
+        <source>Self-test</source>
+        <translation>זעלבסט־פּרובע</translation>
+    </message>
+    <message>
+        <source>Setup</source>
+        <translation>אייַנריכטונג</translation>
+    </message>
+    <message>
+        <source>Shop encryption</source>
+        <translation>קראָם־פֿאַרשליסלונג</translation>
+    </message>
+    <message>
+        <source>Shop encryption of %siteaccess</source>
+        <translation>קראָם־פֿאַרשליסלונג פֿון %siteaccess</translation>
+    </message>
+    <message>
+        <source>Signing</source>
+        <translation>אונטערשרייַבן</translation>
+    </message>
+    <message>
+        <source>Site key</source>
+        <translation>וועבזייַטל־שליסל</translation>
+    </message>
+    <message>
+        <source>Siteaccess</source>
+        <translation>וועבזייַטל־צוטריט</translation>
+    </message>
+    <message>
+        <source>Siteaccesses</source>
+        <translation>וועבזייַטל־צוטריטן</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>מצב</translation>
+    </message>
+    <message>
+        <source>Switching off decrypts the stored orders of %siteaccess. Tick the confirmation to do it.</source>
+        <translation>אויסשאַלטן שליסלט אויף די אויפֿגעהיטע באַשטעלונגען פֿון %siteaccess. צייכנט אָן די באַשטעטיקונג כּדי עס צו טאָן.</translation>
+    </message>
+    <message>
+        <source>Switching on encrypts the existing orders too, in the background when the job queue runs. Payment gateways and order mails get the order before it is stored.</source>
+        <translation>אייַנשאַלטן פֿאַרשליסלט אויך די עקזיסטירנדיקע באַשטעלונגען, אינעם הינטערגרונט ווען די אַרבעט־ריי לויפֿט. צאָל־טויערן און באַשטעלונג־בריוו באַקומען די באַשטעלונג איידער זי ווערט אויפֿגעהיט.</translation>
+    </message>
+    <message>
+        <source>Tables are missing</source>
+        <translation>עס פֿעלן טאַבעלעס</translation>
+    </message>
+    <message>
+        <source>That is a private key. Paste only the public key; keep the private key to yourself.</source>
+        <translation>דאָס איז אַ פּריוואַטער שליסל. לייגט אַרייַן נאָר דעם עפֿנטלעכן שליסל; האַלט דעם פּריוואַטן שליסל בייַ זיך.</translation>
+    </message>
+    <message>
+        <source>The encryption system needs its tables and the secret store. ./console exp:upgrade --apply creates them, or:</source>
+        <translation>די פֿאַרשליסלונג־סיסטעם דאַרף אירע טאַבעלעס און דעם סוד־שפּייַכלער. ./console exp:upgrade --apply שאַפֿט זיי, אָדער:</translation>
+    </message>
+    <message>
+        <source>The existing orders are rewritten in the background (Setup &gt; Job queue).</source>
+        <translation>די עקזיסטירנדיקע באַשטעלונגען ווערן איבערגעשריבן אינעם הינטערגרונט (אייַנריכטונג &gt; אַרבעט־ריי).</translation>
+    </message>
+    <message>
+        <source>The key %id is retired: it still decrypts what it encrypted, nothing new is encrypted with it.</source>
+        <translation>דער שליסל %id איז צוריקגעצויגן: ער שליסלט ווייַטער אויף וואָס ער האָט פֿאַרשליסלט, גאָרנישט נייַס ווערט מיט אים פֿאַרשליסלט.</translation>
+    </message>
+    <message>
+        <source>The key %id was added.</source>
+        <translation>דער שליסל %id איז צוגעלייגט געוואָרן.</translation>
+    </message>
+    <message>
+        <source>The key %id was made. Its secret part is in the secret store: back up the secret store key with the database.</source>
+        <translation>דער שליסל %id איז געשאַפֿן געוואָרן. זייַן סודיקער טייל איז אינעם סוד־שפּייַכלער: מאַכט אַ רעזערוו־קאָפּיע פֿונעם סוד־שפּייַכלער־שליסל צוזאַמען מיט דער דאַטנבאַזע.</translation>
+    </message>
+    <message>
+        <source>The key %id was revoked: nothing is encrypted to it any more.</source>
+        <translation>דער שליסל %id איז צוריקגערופֿן געוואָרן: גאָרנישט ווערט מער ניט פֿאַרשליסלט פֿאַר אים.</translation>
+    </message>
+    <message>
+        <source>The key %key was made automatically. Every encrypted value depends on the secret store key (EXP_SECRET_KEY or var/secrets/exp_secret.key): keep a copy of it with every database backup, in a safe place of its own.</source>
+        <translation>דער שליסל %key איז אויטאָמאַטיש געשאַפֿן געוואָרן. יעדער פֿאַרשליסלטער ווערט הענגט אָפּ פֿונעם סוד־שפּייַכלער־שליסל (EXP_SECRET_KEY אָדער var/secrets/exp_secret.key): היט אויף אַ קאָפּיע דערפֿון מיט יעדער רעזערוו־קאָפּיע פֿון דער דאַטנבאַזע, אויף אַ באַזונדער זיכער אָרט.</translation>
+    </message>
+    <message>
+        <source>The key could not be kept.</source>
+        <translation>מען האָט ניט געקענט אויפֿהיטן דעם שליסל.</translation>
+    </message>
+    <message>
+        <source>The key could not be made: %reason</source>
+        <translation>מען האָט ניט געקענט שאַפֿן דעם שליסל: %reason</translation>
+    </message>
+    <message>
+        <source>The key is backed up</source>
+        <translation>דער שליסל האָט אַ רעזערוו־קאָפּיע</translation>
+    </message>
+    <message>
+        <source>The personal data of the orders of a shop siteaccess stored encrypted under its own key. Off by default; one switch per siteaccess.</source>
+        <translation>די פּערזענלעכע דאַטן פֿון די באַשטעלונגען פֿון אַ קראָם־וועבזייַטל־צוטריט, אויפֿגעהיט פֿאַרשליסלט מיט זייַן אייגענעם שליסל. אויסגעשאַלט לויט דער גרונט־באַשטימונג; איין שאַלטער פֿאַר יעדן וועבזייַטל־צוטריט.</translation>
+    </message>
+    <message>
+        <source>The settings could not be written: %reason</source>
+        <translation>מען האָט ניט געקענט שרייַבן די באַשטימונגען: %reason</translation>
+    </message>
+    <message>
+        <source>The shop encryption of %siteaccess was saved.</source>
+        <translation>די קראָם־פֿאַרשליסלונג פֿון %siteaccess איז אויפֿגעהיט געוואָרן.</translation>
+    </message>
+    <message>
+        <source>The siteaccess’s own key (made on first use)</source>
+        <translation>דעם וועבזייַטל־צוטריטס אייגענער שליסל (געשאַפֿן בייַם ערשטן ניצן)</translation>
+    </message>
+    <message>
+        <source>The table exp_encryption_audit is missing: ./console exp:upgrade --apply.</source>
+        <translation>עס פֿעלט די טאַבעלע exp_encryption_audit: ./console exp:upgrade --apply.</translation>
+    </message>
+    <message>
+        <source>The tables were created.</source>
+        <translation>די טאַבעלעס זענען געשאַפֿן געוואָרן.</translation>
+    </message>
+    <message>
+        <source>Tick the box beside the key to retire it.</source>
+        <translation>צייכנט אָן דאָס קעסטל לעבן דעם שליסל כּדי אים צוריקצוציִען.</translation>
+    </message>
+    <message>
+        <source>Time</source>
+        <translation>צייַט</translation>
+    </message>
+    <message>
+        <source>Turned on with the Encrypt checkbox of the class edit. ./console exp:encryption:reencrypt --class-attribute=&lt;id&gt; --apply encrypts the values stored before.</source>
+        <translation>ווערט אייַנגעשאַלט מיטן קעסטל „פֿאַרשליסלען“ בייַם רעדאַגירן דעם קלאַס. ./console exp:encryption:reencrypt --class-attribute=&lt;id&gt; --apply פֿאַרשליסלט די פֿריִער אויפֿגעהיטע ווערטן.</translation>
+    </message>
+    <message>
+        <source>User</source>
+        <translation>באַניצער</translation>
+    </message>
+    <message>
+        <source>Uses</source>
+        <translation>ניצט</translation>
+    </message>
+    <message>
+        <source>Values</source>
+        <translation>ווערטן</translation>
+    </message>
+    <message>
+        <source>When</source>
+        <translation>ווען</translation>
+    </message>
+    <message>
+        <source>Yes, retire %id</source>
+        <translation>יאָ, צוריקציִען %id</translation>
+    </message>
+    <message>
+        <source>You have no key yet.</source>
+        <translation>איר האָט נאָך קיין שליסל ניט.</translation>
+    </message>
+    <message>
+        <source>Your password (verify it’s you)</source>
+        <translation>אייַער פּאַראָל (באַשטעטיקט אַז דאָס זענט איר)</translation>
+    </message>
+    <message>
+        <source>Your public keys: mail and values for you are encrypted to them, and only you can read them with your private key.</source>
+        <translation>אייַערע עפֿנטלעכע שליסלען: בריוו און ווערטן פֿאַר אייַך ווערן מיט זיי פֿאַרשליסלט, און נאָר איר קענט זיי לייענען מיט אייַער פּריוואַטן שליסל.</translation>
+    </message>
+    <message>
+        <source>active</source>
+        <translation>אַקטיוו</translation>
+    </message>
+    <message>
+        <source>and the table exp_encryption_audit</source>
+        <translation>און די טאַבעלע exp_encryption_audit</translation>
+    </message>
+    <message>
+        <source>as rendered</source>
+        <translation>ווי אָנגעוויזן</translation>
+    </message>
+    <message>
+        <source>available</source>
+        <translation>פֿאַראַן</translation>
+    </message>
+    <message>
+        <source>cached like any page</source>
+        <translation>אין קאַש ווי יעדער זייַטל</translation>
+    </message>
+    <message>
+        <source>encrypted or notice</source>
+        <translation>פֿאַרשליסלט אָדער מעלדונג</translation>
+    </message>
+    <message>
+        <source>exact match only</source>
+        <translation>בלויז גענויע צופּאַסונג</translation>
+    </message>
+    <message>
+        <source>fail</source>
+        <translation>דורכגעפֿאַלן</translation>
+    </message>
+    <message>
+        <source>kept</source>
+        <translation>אויפֿגעהיט</translation>
+    </message>
+    <message>
+        <source>kept by no cache</source>
+        <translation>אין קיין קאַש ניט אויפֿגעהיט</translation>
+    </message>
+    <message>
+        <source>kept by the browser only</source>
+        <translation>נאָר אינעם בלעטערער אויפֿגעהיט</translation>
+    </message>
+    <message>
+        <source>key file</source>
+        <translation>שליסל־טעקע</translation>
+    </message>
+    <message>
+        <source>made on the first encryption</source>
+        <translation>געשאַפֿן בייַ דער ערשטער פֿאַרשליסלונג</translation>
+    </message>
+    <message>
+        <source>missing</source>
+        <translation>פֿעלט</translation>
+    </message>
+    <message>
+        <source>not available</source>
+        <translation>ניט פֿאַראַן</translation>
+    </message>
+    <message>
+        <source>not indexed</source>
+        <translation>ניט אינדעקסירט</translation>
+    </message>
+    <message>
+        <source>off</source>
+        <translation>אויסגעשאַלט</translation>
+    </message>
+    <message>
+        <source>off: nothing new is encrypted</source>
+        <translation>אויסגעשאַלט: גאָרנישט נייַס ווערט פֿאַרשליסלט</translation>
+    </message>
+    <message>
+        <source>on</source>
+        <translation>אייַנגעשאַלט</translation>
+    </message>
+    <message>
+        <source>pass</source>
+        <translation>דורכגעגאַנגען</translation>
+    </message>
+    <message>
+        <source>plain text</source>
+        <translation>פּשוטער טעקסט</translation>
+    </message>
+    <message>
+        <source>ready</source>
+        <translation>גרייט</translation>
+    </message>
+    <message>
+        <source>retired</source>
+        <translation>צוריקגעצויגן</translation>
+    </message>
+    <message>
+        <source>revoked</source>
+        <translation>צוריקגערופֿן</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/encryption</name>
+    <message>
+        <source>This value is encrypted. Sign in to read it: %url</source>
+        <translation>דער ווערט איז פֿאַרשליסלט. לאָגירט זיך אייַן כּדי אים צו לייענען: %url</translation>
+    </message>
+    <message>
+        <source>Your order %number was received. Its details are kept encrypted; read them after signing in: %url</source>
+        <translation>אייַער באַשטעלונג %number איז באַקומען געוואָרן. אירע פּרטים ווערן אויפֿגעהיט פֿאַרשליסלט; לייענט זיי נאָכן אייַנלאָגירן: %url</translation>
     </message>
 </context>
 </TS>

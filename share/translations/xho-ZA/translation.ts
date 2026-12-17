@@ -674,6 +674,34 @@
         <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
         <translation>Xa ninqakraza u-KWANDI, la mabala aphuma kwiklasi. Abathengi be-API yomxholo ne-GraphQL bawagcina njengamabala angasasetyenziswayo afunda u-null de kube kukhupho olulandelayo, emva koko ayaphela:</translation>
     </message>
+    <message>
+        <source>Encrypt</source>
+        <translation>Bethela</translation>
+    </message>
+    <message>
+        <source>Exact match only</source>
+        <translation>Ukufana ngqo kuphela</translation>
+    </message>
+    <message>
+        <source>Not indexed</source>
+        <translation>Akufakwanga kwisalathiso</translation>
+    </message>
+    <message>
+        <source>Plain text (the index is not encrypted)</source>
+        <translation>Umbhalo ongabethelwanga (isalathiso asibethelwanga)</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Khangela</translation>
+    </message>
+    <message>
+        <source>Store the values of this attribute encrypted. Only users with the policy encryption/decrypt see them; search, sorting and object names do not use them.</source>
+        <translation>Gcina amaxabiso olu phawu ebethelwe. Ngabasebenzisi abanomgaqo-nkqubo encryption/decrypt kuphela abawabonayo; ukukhangela, ukuhlela namagama ezinto awawasebenzisi.</translation>
+    </message>
+    <message>
+        <source>What the search index gets of an encrypted value.</source>
+        <translation>Into efumanwa sisalathiso sokukhangela kwixabiso elibethelweyo.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>
@@ -15534,6 +15562,14 @@ Qaphela: Amapakethe akazi kukhutshwa.</translation>
     <message>
         <source>What the installation reports to install.exponential.earth, the last report, and the switch.</source>
         <translation>Oko ufakelo lukuxelayo kwi-install.exponential.earth, ingxelo yokugqibela, kunye neswitshi.</translation>
+    </message>
+    <message>
+        <source>Encrypted attributes and form submissions, the keys, the drivers, the self-test and the audit.</source>
+        <translation>Iimpawu ezibethelweyo neefomu ezithunyelweyo, izitshixo, abaqhubi, uvavanyo lwakho kunye nophicotho.</translation>
+    </message>
+    <message>
+        <source>Encryption</source>
+        <translation>Ukubethela</translation>
     </message>
 </context>
 <context>
@@ -87991,6 +88027,580 @@ Kuya kufuneka niyitshintshe iklasi yendawo yomthi ngokusebenzisa umsebenzi wokut
     <message>
         <source>%name holds the edit lock until %expires. Your changes stay in your draft.</source>
         <translation>U-%name ubambe isitshixo sokuhlela de kube ngu-%expires. Utshintsho lwakho luhlala kwidrafti yakho.</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/encryption</name>
+    <message>
+        <source>%count checks failed</source>
+        <translation>Uhlolo olungaphumelelanga: %count</translation>
+    </message>
+    <message>
+        <source>%count orders wait: ./console exp:encryption:shop:reencrypt --shop=%siteaccess --apply</source>
+        <translation>Ii-odolo ezilindileyo: %count: ./console exp:encryption:shop:reencrypt --shop=%siteaccess --apply</translation>
+    </message>
+    <message>
+        <source>%count orders were rewritten.</source>
+        <translation>Ii-odolo ezibhalwe ngokutsha: %count.</translation>
+    </message>
+    <message>
+        <source>%count records</source>
+        <translation>Iirekhodi: %count</translation>
+    </message>
+    <message>
+        <source>%days days</source>
+        <translation>Iintsuku ezi-%days</translation>
+    </message>
+    <message>
+        <source>A notice with a link</source>
+        <translation>Isaziso esinonxibelelwano</translation>
+    </message>
+    <message>
+        <source>Account data: name, e-mail, addresses, phone, company, VAT id</source>
+        <translation>Iinkcukacha ze-akhawunti: igama, i-imeyile, iidilesi, umnxeba, inkampani, inombolo ye-VAT</translation>
+    </message>
+    <message>
+        <source>Add a public key</source>
+        <translation>Yongeza isitshixo sikawonke-wonke</translation>
+    </message>
+    <message>
+        <source>Add the key</source>
+        <translation>Yongeza isitshixo</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Zonke</translation>
+    </message>
+    <message>
+        <source>An OpenPGP public key block, an SSH public key line (ssh-ed25519 or ssh-rsa) or an X.509 certificate (PEM). Never a private key.</source>
+        <translation>Ibhloko yesitshixo sikawonke-wonke se-OpenPGP, umgca wesitshixo sikawonke-wonke se-SSH (ssh-ed25519 okanye ssh-rsa) okanye isatifikethi se-X.509 (PEM). Ungaze ube sisitshixo sabucala.</translation>
+    </message>
+    <message>
+        <source>As rendered</source>
+        <translation>Njengoko kuboniswa</translation>
+    </message>
+    <message>
+        <source>Attribute</source>
+        <translation>Uphawu</translation>
+    </message>
+    <message>
+        <source>Audit</source>
+        <translation>Uphicotho</translation>
+    </message>
+    <message>
+        <source>Back up the secret store key</source>
+        <translation>Yenza ikopi ekhuselayo yesitshixo sogcino lweemfihlo</translation>
+    </message>
+    <message>
+        <source>Check</source>
+        <translation>Hlola</translation>
+    </message>
+    <message>
+        <source>Choose a driver and a kind of key.</source>
+        <translation>Khetha umqhubi kunye nohlobo lwesitshixo.</translation>
+    </message>
+    <message>
+        <source>Choose the kind of key and paste its public part.</source>
+        <translation>Khetha uhlobo lwesitshixo uze uncamathisele inxalenye yaso kawonke-wonke.</translation>
+    </message>
+    <message>
+        <source>Class</source>
+        <translation>Iklasi</translation>
+    </message>
+    <message>
+        <source>Class attributes, form submissions and values of extensions stored encrypted, readable only with the policy encryption/decrypt. The keys live in the secret store.</source>
+        <translation>Iimpawu zeeklasi, iifomu ezithunyelweyo namaxabiso ezandiso agcinwa ebethelwe, afundeka kuphela ngomgaqo-nkqubo encryption/decrypt. Izitshixo zigcinwe kugcino lweemfihlo.</translation>
+    </message>
+    <message>
+        <source>Context</source>
+        <translation>Imeko</translation>
+    </message>
+    <message>
+        <source>Create the tables</source>
+        <translation>Yenza iitheyibhile</translation>
+    </message>
+    <message>
+        <source>Default driver</source>
+        <translation>Umqhubi okhoyo ngokungagqibekanga</translation>
+    </message>
+    <message>
+        <source>Detail</source>
+        <translation>Iinkcukacha</translation>
+    </message>
+    <message>
+        <source>Does</source>
+        <translation>Yenza</translation>
+    </message>
+    <message>
+        <source>Driver</source>
+        <translation>Umqhubi</translation>
+    </message>
+    <message>
+        <source>Drivers</source>
+        <translation>Abaqhubi</translation>
+    </message>
+    <message>
+        <source>E-mail search</source>
+        <translation>Ukukhangela nge-imeyile</translation>
+    </message>
+    <message>
+        <source>Encrypt the orders of this siteaccess</source>
+        <translation>Bethela ii-odolo zolu kufikelelo kwisayithi</translation>
+    </message>
+    <message>
+        <source>Encrypted class attributes</source>
+        <translation>Iimpawu zeeklasi ezibethelweyo</translation>
+    </message>
+    <message>
+        <source>Encryption</source>
+        <translation>Ukubethela</translation>
+    </message>
+    <message>
+        <source>Encryption audit</source>
+        <translation>Uphicotho lokubethela</translation>
+    </message>
+    <message>
+        <source>Enter your password to change the shop encryption.</source>
+        <translation>Faka inombolo yakho yokuvula ukuze utshintshe ukubethela kwevenkile.</translation>
+    </message>
+    <message>
+        <source>Every check passed</source>
+        <translation>Lonke uhlolo luphumelele</translation>
+    </message>
+    <message>
+        <source>Exact match only (customer list and lookups keep working)</source>
+        <translation>Ukufana ngqo kuphela (uluhlu lwabathengi nokukhangela kuqhubeka kusebenza)</translation>
+    </message>
+    <message>
+        <source>Extra data of the account handler</source>
+        <translation>Iinkcukacha ezongezelelweyo zomphathi we-akhawunti</translation>
+    </message>
+    <message>
+        <source>Fields</source>
+        <translation>Iindawo</translation>
+    </message>
+    <message>
+        <source>Fingerprint</source>
+        <translation>Uphawu lomnwe</translation>
+    </message>
+    <message>
+        <source>Id</source>
+        <translation>I-ID</translation>
+    </message>
+    <message>
+        <source>If I switch it off: yes, decrypt the stored orders of this siteaccess</source>
+        <translation>Ukuba ndiyacima: ewe, susa ukubethela kwii-odolo ezigciniweyo zolu kufikelelo kwisayithi</translation>
+    </message>
+    <message>
+        <source>Key</source>
+        <translation>Isitshixo</translation>
+    </message>
+    <message>
+        <source>Key pair</source>
+        <translation>Isibini sezitshixo</translation>
+    </message>
+    <message>
+        <source>Keys</source>
+        <translation>Izitshixo</translation>
+    </message>
+    <message>
+        <source>Keys made, settings changed, values re-encrypted, and a summary of the decryptions of each request. Never a value, a key or an envelope. The same lines are in %file.</source>
+        <translation>Izitshixo ezenziweyo, iisetingi ezitshintshiweyo, amaxabiso abethelwe ngokutsha, kunye nesishwankathelo sokususwa kokubethela kwisicelo ngasinye. Akukho xabiso, sitshixo okanye mvulophu. Imigca efanayo ikwi-%file.</translation>
+    </message>
+    <message>
+        <source>Kind</source>
+        <translation>Uhlobo</translation>
+    </message>
+    <message>
+        <source>Label</source>
+        <translation>Ileyibhile</translation>
+    </message>
+    <message>
+        <source>Made</source>
+        <translation>Yenziwe</translation>
+    </message>
+    <message>
+        <source>Make a key</source>
+        <translation>Yenza isitshixo</translation>
+    </message>
+    <message>
+        <source>Make the key</source>
+        <translation>Yenza isitshixo</translation>
+    </message>
+    <message>
+        <source>My encryption keys</source>
+        <translation>Izitshixo zam zokubethela</translation>
+    </message>
+    <message>
+        <source>No class attribute is encrypted yet.</source>
+        <translation>Akukho phawu lweklasi libethelweyo okwangoku.</translation>
+    </message>
+    <message>
+        <source>No key yet. The site key is made on the first encryption.</source>
+        <translation>Akukho sitshixo okwangoku. Isitshixo sesayithi senziwa ekubetheleni kokuqala.</translation>
+    </message>
+    <message>
+        <source>No record yet.</source>
+        <translation>Akukho rekhodi okwangoku.</translation>
+    </message>
+    <message>
+        <source>Not a public key of that kind.</source>
+        <translation>Esi asisositshixo sikawonke-wonke solo hlobo.</translation>
+    </message>
+    <message>
+        <source>Not kept</source>
+        <translation>Asigcinwanga</translation>
+    </message>
+    <message>
+        <source>Noted: the secret store key is backed up.</source>
+        <translation>Kuqatshelwe: isitshixo sogcino lweemfihlo sinekopi ekhuselayo.</translation>
+    </message>
+    <message>
+        <source>Operation</source>
+        <translation>Umsebenzi</translation>
+    </message>
+    <message>
+        <source>Option texts of basket and order items (e.g. an engraving)</source>
+        <translation>Imibhalo yokhetho yezinto zebhaskithi nezo-odolo (umz. umbhalo okroliweyo)</translation>
+    </message>
+    <message>
+        <source>Order mails</source>
+        <translation>Ii-imeyile zee-odolo</translation>
+    </message>
+    <message>
+        <source>Order mails to receivers without a key</source>
+        <translation>Ii-imeyile zee-odolo kubamkeli abangenasitshixo</translation>
+    </message>
+    <message>
+        <source>Owner</source>
+        <translation>Umnini</translation>
+    </message>
+    <message>
+        <source>PHP</source>
+        <translation>PHP</translation>
+    </message>
+    <message>
+        <source>Pages with decrypted values</source>
+        <translation>Amaphepha anamaxabiso asuswe ukubethela</translation>
+    </message>
+    <message>
+        <source>Public key</source>
+        <translation>Isitshixo sikawonke-wonke</translation>
+    </message>
+    <message>
+        <source>Remove personal data after (days, 0: keep)</source>
+        <translation>Susa iinkcukacha zobuqu emva (kweentsuku, 0: gcina)</translation>
+    </message>
+    <message>
+        <source>Result</source>
+        <translation>Isiphumo</translation>
+    </message>
+    <message>
+        <source>Retention</source>
+        <translation>Ukugcinwa</translation>
+    </message>
+    <message>
+        <source>Retire</source>
+        <translation>Yeka ukusebenzisa</translation>
+    </message>
+    <message>
+        <source>Revoke</source>
+        <translation>Rhoxisa</translation>
+    </message>
+    <message>
+        <source>Run the self-test</source>
+        <translation>Qhuba uvavanyo lwakho</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Gcina</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Khangela</translation>
+    </message>
+    <message>
+        <source>Secret</source>
+        <translation>Imfihlo</translation>
+    </message>
+    <message>
+        <source>Secret parts are in the secret store and never shown. A retired key still decrypts what it encrypted.</source>
+        <translation>Iinxalenye eziyimfihlo zikugcino lweemfihlo kwaye azize ziboniswe. Isitshixo esingasasetyenziswayo sisasusa ukubethela kwinto esiyibetheleyo.</translation>
+    </message>
+    <message>
+        <source>Secret store</source>
+        <translation>Ugcino lweemfihlo</translation>
+    </message>
+    <message>
+        <source>Secret: encrypts and decrypts (the site key). Key pair: anyone with the public part encrypts, only this site decrypts. Signing: signatures.</source>
+        <translation>Imfihlo: iyabethela kwaye isuse ukubethela (isitshixo sesayithi). Isibini sezitshixo: nabani na onenxalenye kawonke-wonke uyabethela, yile sayithi kuphela esusa ukubethela. Ukusayina: imisayino.</translation>
+    </message>
+    <message>
+        <source>Self-test</source>
+        <translation>Uvavanyo lwakho</translation>
+    </message>
+    <message>
+        <source>Setup</source>
+        <translation>Ukuseta</translation>
+    </message>
+    <message>
+        <source>Shop encryption</source>
+        <translation>Ukubethela kwevenkile</translation>
+    </message>
+    <message>
+        <source>Shop encryption of %siteaccess</source>
+        <translation>Ukubethela kwevenkile ye-%siteaccess</translation>
+    </message>
+    <message>
+        <source>Signing</source>
+        <translation>Ukusayina</translation>
+    </message>
+    <message>
+        <source>Site key</source>
+        <translation>Isitshixo sesayithi</translation>
+    </message>
+    <message>
+        <source>Siteaccess</source>
+        <translation>Ukufikelela kwisayithi</translation>
+    </message>
+    <message>
+        <source>Siteaccesses</source>
+        <translation>Ukufikelela kwiisayithi</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Imeko</translation>
+    </message>
+    <message>
+        <source>Switching off decrypts the stored orders of %siteaccess. Tick the confirmation to do it.</source>
+        <translation>Ukucima kususa ukubethela kwii-odolo ezigciniweyo ze-%siteaccess. Phawula isiqinisekiso ukuze ukwenze.</translation>
+    </message>
+    <message>
+        <source>Switching on encrypts the existing orders too, in the background when the job queue runs. Payment gateways and order mails get the order before it is stored.</source>
+        <translation>Ukuvula kukwabethela nee-odolo ezikhoyo, ngasemva xa umgca wemisebenzi uqhuba. Iindlela zokuhlawula nee-imeyile zee-odolo zifumana i-odolo phambi kokuba igcinwe.</translation>
+    </message>
+    <message>
+        <source>Tables are missing</source>
+        <translation>Iitheyibhile azikho</translation>
+    </message>
+    <message>
+        <source>That is a private key. Paste only the public key; keep the private key to yourself.</source>
+        <translation>Esi sisitshixo sabucala. Ncamathisela isitshixo sikawonke-wonke kuphela; isitshixo sabucala sigcine kuwe.</translation>
+    </message>
+    <message>
+        <source>The encryption system needs its tables and the secret store. ./console exp:upgrade --apply creates them, or:</source>
+        <translation>Inkqubo yokubethela idinga iitheyibhile zayo kunye nogcino lweemfihlo. ./console exp:upgrade --apply iyazenza, okanye:</translation>
+    </message>
+    <message>
+        <source>The existing orders are rewritten in the background (Setup &gt; Job queue).</source>
+        <translation>Ii-odolo ezikhoyo zibhalwa ngokutsha ngasemva (Ukuseta &gt; Umgca wemisebenzi).</translation>
+    </message>
+    <message>
+        <source>The key %id is retired: it still decrypts what it encrypted, nothing new is encrypted with it.</source>
+        <translation>Isitshixo %id asisasetyenziswa: sisasusa ukubethela kwinto esiyibetheleyo, akukho nto intsha ibethelwa ngaso.</translation>
+    </message>
+    <message>
+        <source>The key %id was added.</source>
+        <translation>Isitshixo %id songeziwe.</translation>
+    </message>
+    <message>
+        <source>The key %id was made. Its secret part is in the secret store: back up the secret store key with the database.</source>
+        <translation>Isitshixo %id senziwe. Inxalenye yaso eyimfihlo ikugcino lweemfihlo: yenza ikopi ekhuselayo yesitshixo sogcino lweemfihlo kunye nedatabheyisi.</translation>
+    </message>
+    <message>
+        <source>The key %id was revoked: nothing is encrypted to it any more.</source>
+        <translation>Isitshixo %id sirhoxisiwe: akusekho nto ibethelwa kuso.</translation>
+    </message>
+    <message>
+        <source>The key %key was made automatically. Every encrypted value depends on the secret store key (EXP_SECRET_KEY or var/secrets/exp_secret.key): keep a copy of it with every database backup, in a safe place of its own.</source>
+        <translation>Isitshixo %key senziwe ngokuzenzekelayo. Lonke ixabiso elibethelweyo lixhomekeke kwisitshixo sogcino lweemfihlo (EXP_SECRET_KEY okanye var/secrets/exp_secret.key): gcina ikopi yaso kunye nekopi nganye ekhuselayo yedatabheyisi, kwindawo ekhuselekileyo eyahlukileyo.</translation>
+    </message>
+    <message>
+        <source>The key could not be kept.</source>
+        <translation>Isitshixo asikwazanga ukugcinwa.</translation>
+    </message>
+    <message>
+        <source>The key could not be made: %reason</source>
+        <translation>Isitshixo asikwazanga ukwenziwa: %reason</translation>
+    </message>
+    <message>
+        <source>The key is backed up</source>
+        <translation>Isitshixo sinekopi ekhuselayo</translation>
+    </message>
+    <message>
+        <source>The personal data of the orders of a shop siteaccess stored encrypted under its own key. Off by default; one switch per siteaccess.</source>
+        <translation>Iinkcukacha zobuqu zee-odolo zokufikelela kwisayithi yevenkile zigcinwa zibethelwe ngesitshixo sayo. Kucinywe ngokungagqibekanga; iswitshi enye kukufikelela kwisayithi ngakunye.</translation>
+    </message>
+    <message>
+        <source>The settings could not be written: %reason</source>
+        <translation>Iisetingi azikwazanga ukubhalwa: %reason</translation>
+    </message>
+    <message>
+        <source>The shop encryption of %siteaccess was saved.</source>
+        <translation>Ukubethela kwevenkile ye-%siteaccess kugciniwe.</translation>
+    </message>
+    <message>
+        <source>The siteaccess’s own key (made on first use)</source>
+        <translation>Isitshixo sokufikelela kwisayithi (senziwa ekusetyenzisweni kokuqala)</translation>
+    </message>
+    <message>
+        <source>The table exp_encryption_audit is missing: ./console exp:upgrade --apply.</source>
+        <translation>Itheyibhile exp_encryption_audit ayikho: ./console exp:upgrade --apply.</translation>
+    </message>
+    <message>
+        <source>The tables were created.</source>
+        <translation>Iitheyibhile zenziwe.</translation>
+    </message>
+    <message>
+        <source>Tick the box beside the key to retire it.</source>
+        <translation>Phawula ibhokisi ecaleni kwesitshixo ukuze uyeke ukusisebenzisa.</translation>
+    </message>
+    <message>
+        <source>Time</source>
+        <translation>Ixesha</translation>
+    </message>
+    <message>
+        <source>Turned on with the Encrypt checkbox of the class edit. ./console exp:encryption:reencrypt --class-attribute=&lt;id&gt; --apply encrypts the values stored before.</source>
+        <translation>Kuvulwa ngebhokisi yokuphawula ethi Bethela ekuhleleni iklasi. ./console exp:encryption:reencrypt --class-attribute=&lt;id&gt; --apply ibethela amaxabiso agcinwe ngaphambili.</translation>
+    </message>
+    <message>
+        <source>User</source>
+        <translation>Umsebenzisi</translation>
+    </message>
+    <message>
+        <source>Uses</source>
+        <translation>Kusetyenziswa</translation>
+    </message>
+    <message>
+        <source>Values</source>
+        <translation>Amaxabiso</translation>
+    </message>
+    <message>
+        <source>When</source>
+        <translation>Nini</translation>
+    </message>
+    <message>
+        <source>Yes, retire %id</source>
+        <translation>Ewe, yeka ukusebenzisa %id</translation>
+    </message>
+    <message>
+        <source>You have no key yet.</source>
+        <translation>Akukabi nasitshixo.</translation>
+    </message>
+    <message>
+        <source>Your password (verify it’s you)</source>
+        <translation>Inombolo yakho yokuvula (qinisekisa ukuba nguwe)</translation>
+    </message>
+    <message>
+        <source>Your public keys: mail and values for you are encrypted to them, and only you can read them with your private key.</source>
+        <translation>Izitshixo zakho zikawonke-wonke: ii-imeyile namaxabiso akho abethelwa ngazo, kwaye nguwe kuphela onokuwafunda ngesitshixo sakho sabucala.</translation>
+    </message>
+    <message>
+        <source>active</source>
+        <translation>iyasebenza</translation>
+    </message>
+    <message>
+        <source>and the table exp_encryption_audit</source>
+        <translation>kunye netheyibhile exp_encryption_audit</translation>
+    </message>
+    <message>
+        <source>as rendered</source>
+        <translation>njengoko kuboniswa</translation>
+    </message>
+    <message>
+        <source>available</source>
+        <translation>iyafumaneka</translation>
+    </message>
+    <message>
+        <source>cached like any page</source>
+        <translation>igcinwa kwi-cache njengalo naliphi na iphepha</translation>
+    </message>
+    <message>
+        <source>encrypted or notice</source>
+        <translation>ibethelwe okanye isaziso</translation>
+    </message>
+    <message>
+        <source>exact match only</source>
+        <translation>ukufana ngqo kuphela</translation>
+    </message>
+    <message>
+        <source>fail</source>
+        <translation>ayiphumelelanga</translation>
+    </message>
+    <message>
+        <source>kept</source>
+        <translation>igciniwe</translation>
+    </message>
+    <message>
+        <source>kept by no cache</source>
+        <translation>ayigcinwa kwi-cache</translation>
+    </message>
+    <message>
+        <source>kept by the browser only</source>
+        <translation>igcinwa sisikhangeli kuphela</translation>
+    </message>
+    <message>
+        <source>key file</source>
+        <translation>ifayile yesitshixo</translation>
+    </message>
+    <message>
+        <source>made on the first encryption</source>
+        <translation>senziwa ekubetheleni kokuqala</translation>
+    </message>
+    <message>
+        <source>missing</source>
+        <translation>ayikho</translation>
+    </message>
+    <message>
+        <source>not available</source>
+        <translation>ayifumaneki</translation>
+    </message>
+    <message>
+        <source>not indexed</source>
+        <translation>ayifakwanga kwisalathiso</translation>
+    </message>
+    <message>
+        <source>off</source>
+        <translation>icinyiwe</translation>
+    </message>
+    <message>
+        <source>off: nothing new is encrypted</source>
+        <translation>icinyiwe: akukho nto intsha ibethelwayo</translation>
+    </message>
+    <message>
+        <source>on</source>
+        <translation>ivuliwe</translation>
+    </message>
+    <message>
+        <source>pass</source>
+        <translation>iphumelele</translation>
+    </message>
+    <message>
+        <source>plain text</source>
+        <translation>umbhalo ongabethelwanga</translation>
+    </message>
+    <message>
+        <source>ready</source>
+        <translation>ilungile</translation>
+    </message>
+    <message>
+        <source>retired</source>
+        <translation>ayisasetyenziswa</translation>
+    </message>
+    <message>
+        <source>revoked</source>
+        <translation>irhoxisiwe</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/encryption</name>
+    <message>
+        <source>This value is encrypted. Sign in to read it: %url</source>
+        <translation>Eli xabiso libethelwe. Ngena ukuze ulifunde: %url</translation>
+    </message>
+    <message>
+        <source>Your order %number was received. Its details are kept encrypted; read them after signing in: %url</source>
+        <translation>I-odolo yakho %number ifunyenwe. Iinkcukacha zayo zigcinwa zibethelwe; zifunde emva kokungena: %url</translation>
     </message>
 </context>
 </TS>

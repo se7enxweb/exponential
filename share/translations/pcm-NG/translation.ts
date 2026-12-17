@@ -676,6 +676,34 @@
         <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
         <translation>When you press OK, dis fields go comot from di class. Clients of di content API and GraphQL go still keep dem as old fields wey dey read null until di next release, then dem go don comot finish:</translation>
     </message>
+    <message>
+        <source>Encrypt</source>
+        <translation>Encrypt am</translation>
+    </message>
+    <message>
+        <source>Exact match only</source>
+        <translation>Na only exact match</translation>
+    </message>
+    <message>
+        <source>Not indexed</source>
+        <translation>E no dey index</translation>
+    </message>
+    <message>
+        <source>Plain text (the index is not encrypted)</source>
+        <translation>Plain text (di index no dey encrypted)</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Di search</translation>
+    </message>
+    <message>
+        <source>Store the values of this attribute encrypted. Only users with the policy encryption/decrypt see them; search, sorting and object names do not use them.</source>
+        <translation>Keep di values of dis attribute encrypted. Na only users wey get di policy encryption/decrypt fit see dem; search, sorting and object names no dey use dem.</translation>
+    </message>
+    <message>
+        <source>What the search index gets of an encrypted value.</source>
+        <translation>Wetin di search index go collect from one encrypted value.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>
@@ -15536,6 +15564,14 @@ Note: Dem no go uninstall di packages.</translation>
     <message>
         <source>What the installation reports to install.exponential.earth, the last report, and the switch.</source>
         <translation>Wetin di installation dey report give install.exponential.earth, di last report, and di switch.</translation>
+    </message>
+    <message>
+        <source>Encrypted attributes and form submissions, the keys, the drivers, the self-test and the audit.</source>
+        <translation>Encrypted attributes and form submissions, di keys, di drivers, di self-test and di audit.</translation>
+    </message>
+    <message>
+        <source>Encryption</source>
+        <translation>Di encryption</translation>
     </message>
 </context>
 <context>
@@ -88001,6 +88037,580 @@ You go need change di class of di node wit di swap functionality.</translation>
     <message>
         <source>The setting could not be written to %file.</source>
         <translation>E no fit write di setting enter %file.</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/encryption</name>
+    <message>
+        <source>%count checks failed</source>
+        <translation>%count checks no pass</translation>
+    </message>
+    <message>
+        <source>%count orders wait: ./console exp:encryption:shop:reencrypt --shop=%siteaccess --apply</source>
+        <translation>%count orders dey wait: ./console exp:encryption:shop:reencrypt --shop=%siteaccess --apply</translation>
+    </message>
+    <message>
+        <source>%count orders were rewritten.</source>
+        <translation>Dem don rewrite %count orders.</translation>
+    </message>
+    <message>
+        <source>%count records</source>
+        <translation>%count record dem</translation>
+    </message>
+    <message>
+        <source>%days days</source>
+        <translation>%days day</translation>
+    </message>
+    <message>
+        <source>A notice with a link</source>
+        <translation>One notice wey get link</translation>
+    </message>
+    <message>
+        <source>Account data: name, e-mail, addresses, phone, company, VAT id</source>
+        <translation>Account data: name, e-mail, address dem, phone, company, VAT id</translation>
+    </message>
+    <message>
+        <source>Add a public key</source>
+        <translation>Add one public key</translation>
+    </message>
+    <message>
+        <source>Add the key</source>
+        <translation>Add di key</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Everything</translation>
+    </message>
+    <message>
+        <source>An OpenPGP public key block, an SSH public key line (ssh-ed25519 or ssh-rsa) or an X.509 certificate (PEM). Never a private key.</source>
+        <translation>One OpenPGP public key block, one SSH public key line (ssh-ed25519 or ssh-rsa) or one X.509 certificate (PEM). No ever put private key.</translation>
+    </message>
+    <message>
+        <source>As rendered</source>
+        <translation>As e show for page</translation>
+    </message>
+    <message>
+        <source>Attribute</source>
+        <translation>Di attribute</translation>
+    </message>
+    <message>
+        <source>Audit</source>
+        <translation>Audit record</translation>
+    </message>
+    <message>
+        <source>Back up the secret store key</source>
+        <translation>Back up di key of di secret store</translation>
+    </message>
+    <message>
+        <source>Check</source>
+        <translation>Di check</translation>
+    </message>
+    <message>
+        <source>Choose a driver and a kind of key.</source>
+        <translation>Choose one driver and one kind of key.</translation>
+    </message>
+    <message>
+        <source>Choose the kind of key and paste its public part.</source>
+        <translation>Choose di kind of key and paste im public part.</translation>
+    </message>
+    <message>
+        <source>Class</source>
+        <translation>Di class</translation>
+    </message>
+    <message>
+        <source>Class attributes, form submissions and values of extensions stored encrypted, readable only with the policy encryption/decrypt. The keys live in the secret store.</source>
+        <translation>Class attributes, form submissions and values from extensions wey dem keep encrypted, na only wit di policy encryption/decrypt person fit read dem. Di keys dey inside di secret store.</translation>
+    </message>
+    <message>
+        <source>Context</source>
+        <translation>Wia e happen</translation>
+    </message>
+    <message>
+        <source>Create the tables</source>
+        <translation>Create di tables</translation>
+    </message>
+    <message>
+        <source>Default driver</source>
+        <translation>Di main driver</translation>
+    </message>
+    <message>
+        <source>Detail</source>
+        <translation>Di details</translation>
+    </message>
+    <message>
+        <source>Does</source>
+        <translation>E fit do</translation>
+    </message>
+    <message>
+        <source>Driver</source>
+        <translation>Di driver</translation>
+    </message>
+    <message>
+        <source>Drivers</source>
+        <translation>Di drivers</translation>
+    </message>
+    <message>
+        <source>E-mail search</source>
+        <translation>Search by e-mail</translation>
+    </message>
+    <message>
+        <source>Encrypt the orders of this siteaccess</source>
+        <translation>Encrypt di orders of dis siteaccess</translation>
+    </message>
+    <message>
+        <source>Encrypted class attributes</source>
+        <translation>Class attributes wey dey encrypted</translation>
+    </message>
+    <message>
+        <source>Encryption</source>
+        <translation>Di encryption</translation>
+    </message>
+    <message>
+        <source>Encryption audit</source>
+        <translation>Encryption audit record</translation>
+    </message>
+    <message>
+        <source>Enter your password to change the shop encryption.</source>
+        <translation>Put your password to change di shop encryption.</translation>
+    </message>
+    <message>
+        <source>Every check passed</source>
+        <translation>All di checks pass</translation>
+    </message>
+    <message>
+        <source>Exact match only (customer list and lookups keep working)</source>
+        <translation>Na only exact match (customer list and lookups still dey work)</translation>
+    </message>
+    <message>
+        <source>Extra data of the account handler</source>
+        <translation>Extra data from di account handler</translation>
+    </message>
+    <message>
+        <source>Fields</source>
+        <translation>Di fields</translation>
+    </message>
+    <message>
+        <source>Fingerprint</source>
+        <translation>Di fingerprint</translation>
+    </message>
+    <message>
+        <source>Id</source>
+        <translation>ID</translation>
+    </message>
+    <message>
+        <source>If I switch it off: yes, decrypt the stored orders of this siteaccess</source>
+        <translation>If I off am: yes, decrypt di orders wey dem don keep for dis siteaccess</translation>
+    </message>
+    <message>
+        <source>Key</source>
+        <translation>Di key</translation>
+    </message>
+    <message>
+        <source>Key pair</source>
+        <translation>Key pair (two keys)</translation>
+    </message>
+    <message>
+        <source>Keys</source>
+        <translation>Di keys</translation>
+    </message>
+    <message>
+        <source>Keys made, settings changed, values re-encrypted, and a summary of the decryptions of each request. Never a value, a key or an envelope. The same lines are in %file.</source>
+        <translation>Keys wey dem make, settings wey dem change, values wey dem encrypt again, and short summary of di decryptions for every request. E no go ever show value, key or envelope. Di same lines dey inside %file.</translation>
+    </message>
+    <message>
+        <source>Kind</source>
+        <translation>Di kind</translation>
+    </message>
+    <message>
+        <source>Label</source>
+        <translation>Di label</translation>
+    </message>
+    <message>
+        <source>Made</source>
+        <translation>Wen dem make am</translation>
+    </message>
+    <message>
+        <source>Make a key</source>
+        <translation>Make one key</translation>
+    </message>
+    <message>
+        <source>Make the key</source>
+        <translation>Make di key</translation>
+    </message>
+    <message>
+        <source>My encryption keys</source>
+        <translation>My own encryption keys</translation>
+    </message>
+    <message>
+        <source>No class attribute is encrypted yet.</source>
+        <translation>No class attribute dey encrypted yet.</translation>
+    </message>
+    <message>
+        <source>No key yet. The site key is made on the first encryption.</source>
+        <translation>No key yet. Di site key go dey made for di first encryption.</translation>
+    </message>
+    <message>
+        <source>No record yet.</source>
+        <translation>Record never dey.</translation>
+    </message>
+    <message>
+        <source>Not a public key of that kind.</source>
+        <translation>Dis one no be public key of dat kind.</translation>
+    </message>
+    <message>
+        <source>Not kept</source>
+        <translation>Dem no keep am</translation>
+    </message>
+    <message>
+        <source>Noted: the secret store key is backed up.</source>
+        <translation>Noted: di secret store key don dey backed up.</translation>
+    </message>
+    <message>
+        <source>Operation</source>
+        <translation>Wetin dem do</translation>
+    </message>
+    <message>
+        <source>Option texts of basket and order items (e.g. an engraving)</source>
+        <translation>Option texts for basket and order items (like engraving)</translation>
+    </message>
+    <message>
+        <source>Order mails</source>
+        <translation>Order mails dem</translation>
+    </message>
+    <message>
+        <source>Order mails to receivers without a key</source>
+        <translation>Order mails to people wey no get key</translation>
+    </message>
+    <message>
+        <source>Owner</source>
+        <translation>Di owner</translation>
+    </message>
+    <message>
+        <source>PHP</source>
+        <translation>PHP</translation>
+    </message>
+    <message>
+        <source>Pages with decrypted values</source>
+        <translation>Pages wey get decrypted values</translation>
+    </message>
+    <message>
+        <source>Public key</source>
+        <translation>Di public key</translation>
+    </message>
+    <message>
+        <source>Remove personal data after (days, 0: keep)</source>
+        <translation>Remove personal data after (days, 0: keep am)</translation>
+    </message>
+    <message>
+        <source>Result</source>
+        <translation>Di result</translation>
+    </message>
+    <message>
+        <source>Retention</source>
+        <translation>How long dem go keep am</translation>
+    </message>
+    <message>
+        <source>Retire</source>
+        <translation>Retire am</translation>
+    </message>
+    <message>
+        <source>Revoke</source>
+        <translation>Revoke am</translation>
+    </message>
+    <message>
+        <source>Run the self-test</source>
+        <translation>Run di self-test</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Save am</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Search am</translation>
+    </message>
+    <message>
+        <source>Secret</source>
+        <translation>Secret key</translation>
+    </message>
+    <message>
+        <source>Secret parts are in the secret store and never shown. A retired key still decrypts what it encrypted.</source>
+        <translation>Di secret parts dey inside di secret store and dem no dey ever show. Key wey don retire still fit decrypt wetin e encrypt before.</translation>
+    </message>
+    <message>
+        <source>Secret store</source>
+        <translation>Di secret store</translation>
+    </message>
+    <message>
+        <source>Secret: encrypts and decrypts (the site key). Key pair: anyone with the public part encrypts, only this site decrypts. Signing: signatures.</source>
+        <translation>Secret: e dey encrypt and decrypt (di site key). Key pair: anybody wey get di public part fit encrypt, na only dis site fit decrypt. Signing: signatures.</translation>
+    </message>
+    <message>
+        <source>Self-test</source>
+        <translation>Di self-test</translation>
+    </message>
+    <message>
+        <source>Setup</source>
+        <translation>Di setup</translation>
+    </message>
+    <message>
+        <source>Shop encryption</source>
+        <translation>Shop encryption setting</translation>
+    </message>
+    <message>
+        <source>Shop encryption of %siteaccess</source>
+        <translation>Shop encryption for %siteaccess</translation>
+    </message>
+    <message>
+        <source>Signing</source>
+        <translation>Signature</translation>
+    </message>
+    <message>
+        <source>Site key</source>
+        <translation>Di site key</translation>
+    </message>
+    <message>
+        <source>Siteaccess</source>
+        <translation>Di siteaccess</translation>
+    </message>
+    <message>
+        <source>Siteaccesses</source>
+        <translation>Di siteaccesses</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>How e dey</translation>
+    </message>
+    <message>
+        <source>Switching off decrypts the stored orders of %siteaccess. Tick the confirmation to do it.</source>
+        <translation>If you off am, e go decrypt di orders wey dem don keep for %siteaccess. Tick di confirmation make e happen.</translation>
+    </message>
+    <message>
+        <source>Switching on encrypts the existing orders too, in the background when the job queue runs. Payment gateways and order mails get the order before it is stored.</source>
+        <translation>If you on am, e go encrypt di orders wey dey already too, for background wen di job queue dey run. Payment gateways and order mails go collect di order before dem keep am.</translation>
+    </message>
+    <message>
+        <source>Tables are missing</source>
+        <translation>Some tables no dey</translation>
+    </message>
+    <message>
+        <source>That is a private key. Paste only the public key; keep the private key to yourself.</source>
+        <translation>Dat one na private key. Paste only di public key; keep di private key for yourself.</translation>
+    </message>
+    <message>
+        <source>The encryption system needs its tables and the secret store. ./console exp:upgrade --apply creates them, or:</source>
+        <translation>Di encryption system need im tables and di secret store. ./console exp:upgrade --apply go create dem, or:</translation>
+    </message>
+    <message>
+        <source>The existing orders are rewritten in the background (Setup &gt; Job queue).</source>
+        <translation>Dem dey rewrite di orders wey dey already for background (Setup &gt; Job queue).</translation>
+    </message>
+    <message>
+        <source>The key %id is retired: it still decrypts what it encrypted, nothing new is encrypted with it.</source>
+        <translation>Di key %id don retire: e still fit decrypt wetin e encrypt before, but nothing new go dey encrypted wit am.</translation>
+    </message>
+    <message>
+        <source>The key %id was added.</source>
+        <translation>Dem don add di key %id.</translation>
+    </message>
+    <message>
+        <source>The key %id was made. Its secret part is in the secret store: back up the secret store key with the database.</source>
+        <translation>Dem don make di key %id. Im secret part dey inside di secret store: back up di secret store key wit di database.</translation>
+    </message>
+    <message>
+        <source>The key %id was revoked: nothing is encrypted to it any more.</source>
+        <translation>Dem don revoke di key %id: nothing go dey encrypted to am again.</translation>
+    </message>
+    <message>
+        <source>The key %key was made automatically. Every encrypted value depends on the secret store key (EXP_SECRET_KEY or var/secrets/exp_secret.key): keep a copy of it with every database backup, in a safe place of its own.</source>
+        <translation>Di key %key make by itself. Every encrypted value depend on di secret store key (EXP_SECRET_KEY or var/secrets/exp_secret.key): keep one copy of am wit every database backup, for one safe place wey be im own.</translation>
+    </message>
+    <message>
+        <source>The key could not be kept.</source>
+        <translation>Di key no fit dey kept.</translation>
+    </message>
+    <message>
+        <source>The key could not be made: %reason</source>
+        <translation>Di key no fit dey made: %reason</translation>
+    </message>
+    <message>
+        <source>The key is backed up</source>
+        <translation>Di key don dey backed up</translation>
+    </message>
+    <message>
+        <source>The personal data of the orders of a shop siteaccess stored encrypted under its own key. Off by default; one switch per siteaccess.</source>
+        <translation>Di personal data of di orders of one shop siteaccess, wey dem keep encrypted under im own key. E dey off by default; one switch for every siteaccess.</translation>
+    </message>
+    <message>
+        <source>The settings could not be written: %reason</source>
+        <translation>Di settings no fit dey written: %reason</translation>
+    </message>
+    <message>
+        <source>The shop encryption of %siteaccess was saved.</source>
+        <translation>Dem don save di shop encryption of %siteaccess.</translation>
+    </message>
+    <message>
+        <source>The siteaccess’s own key (made on first use)</source>
+        <translation>Di siteaccess im own key (dem go make am di first time dem use am)</translation>
+    </message>
+    <message>
+        <source>The table exp_encryption_audit is missing: ./console exp:upgrade --apply.</source>
+        <translation>Di table exp_encryption_audit no dey: ./console exp:upgrade --apply.</translation>
+    </message>
+    <message>
+        <source>The tables were created.</source>
+        <translation>Dem don create di tables.</translation>
+    </message>
+    <message>
+        <source>Tick the box beside the key to retire it.</source>
+        <translation>Tick di box wey dey near di key to retire am.</translation>
+    </message>
+    <message>
+        <source>Time</source>
+        <translation>Di time</translation>
+    </message>
+    <message>
+        <source>Turned on with the Encrypt checkbox of the class edit. ./console exp:encryption:reencrypt --class-attribute=&lt;id&gt; --apply encrypts the values stored before.</source>
+        <translation>Na di Encrypt checkbox for di class edit dey on am. ./console exp:encryption:reencrypt --class-attribute=&lt;id&gt; --apply go encrypt di values wey dem keep before.</translation>
+    </message>
+    <message>
+        <source>User</source>
+        <translation>Di user</translation>
+    </message>
+    <message>
+        <source>Uses</source>
+        <translation>Wetin e dey use</translation>
+    </message>
+    <message>
+        <source>Values</source>
+        <translation>Di values</translation>
+    </message>
+    <message>
+        <source>When</source>
+        <translation>Wen</translation>
+    </message>
+    <message>
+        <source>Yes, retire %id</source>
+        <translation>Yes, make %id retire</translation>
+    </message>
+    <message>
+        <source>You have no key yet.</source>
+        <translation>You no get any key yet.</translation>
+    </message>
+    <message>
+        <source>Your password (verify it’s you)</source>
+        <translation>Your password (show say na you)</translation>
+    </message>
+    <message>
+        <source>Your public keys: mail and values for you are encrypted to them, and only you can read them with your private key.</source>
+        <translation>Your public keys: mail and values for you dey encrypted to dem, and na only you fit read dem wit your private key.</translation>
+    </message>
+    <message>
+        <source>active</source>
+        <translation>e dey work</translation>
+    </message>
+    <message>
+        <source>and the table exp_encryption_audit</source>
+        <translation>and di table exp_encryption_audit</translation>
+    </message>
+    <message>
+        <source>as rendered</source>
+        <translation>as e show for page</translation>
+    </message>
+    <message>
+        <source>available</source>
+        <translation>e dey</translation>
+    </message>
+    <message>
+        <source>cached like any page</source>
+        <translation>dem dey cache am like any page</translation>
+    </message>
+    <message>
+        <source>encrypted or notice</source>
+        <translation>encrypted or na notice</translation>
+    </message>
+    <message>
+        <source>exact match only</source>
+        <translation>na only exact match</translation>
+    </message>
+    <message>
+        <source>fail</source>
+        <translation>e no pass</translation>
+    </message>
+    <message>
+        <source>kept</source>
+        <translation>dem keep am</translation>
+    </message>
+    <message>
+        <source>kept by no cache</source>
+        <translation>no cache dey keep am</translation>
+    </message>
+    <message>
+        <source>kept by the browser only</source>
+        <translation>na only di browser dey keep am</translation>
+    </message>
+    <message>
+        <source>key file</source>
+        <translation>di key file</translation>
+    </message>
+    <message>
+        <source>made on the first encryption</source>
+        <translation>dem go make am for di first encryption</translation>
+    </message>
+    <message>
+        <source>missing</source>
+        <translation>e no dey</translation>
+    </message>
+    <message>
+        <source>not available</source>
+        <translation>e no dey available</translation>
+    </message>
+    <message>
+        <source>not indexed</source>
+        <translation>e no dey index</translation>
+    </message>
+    <message>
+        <source>off</source>
+        <translation>e don off</translation>
+    </message>
+    <message>
+        <source>off: nothing new is encrypted</source>
+        <translation>e don off: nothing new go dey encrypted</translation>
+    </message>
+    <message>
+        <source>on</source>
+        <translation>e dey on</translation>
+    </message>
+    <message>
+        <source>pass</source>
+        <translation>e pass</translation>
+    </message>
+    <message>
+        <source>plain text</source>
+        <translation>ordinary text</translation>
+    </message>
+    <message>
+        <source>ready</source>
+        <translation>e don ready</translation>
+    </message>
+    <message>
+        <source>retired</source>
+        <translation>e don retire</translation>
+    </message>
+    <message>
+        <source>revoked</source>
+        <translation>dem don revoke am</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/encryption</name>
+    <message>
+        <source>This value is encrypted. Sign in to read it: %url</source>
+        <translation>Dis value dey encrypted. Sign in make you read am: %url</translation>
+    </message>
+    <message>
+        <source>Your order %number was received. Its details are kept encrypted; read them after signing in: %url</source>
+        <translation>We don receive your order %number. Im details dey kept encrypted; read dem after you sign in: %url</translation>
     </message>
 </context>
 </TS>

@@ -676,6 +676,34 @@
         <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
         <translation>جەزملە نى باسقىنىڭىزدا، بۇ مەيدانلار تىپتىن ئايرىلىدۇ. مەزمۇن API ۋە GraphQL خېرىدارلىرى ئۇلارنى كېيىنكى ئېلانغىچە null قايتۇرىدىغان ئەمەلدىن قالغان مەيدانلار سۈپىتىدە ساقلايدۇ، ئاندىن ئۇلار يوقىلىدۇ:</translation>
     </message>
+    <message>
+        <source>Encrypt</source>
+        <translation>شىفىرلا</translation>
+    </message>
+    <message>
+        <source>Exact match only</source>
+        <translation>پەقەت تامامەن ماس كېلىشى</translation>
+    </message>
+    <message>
+        <source>Not indexed</source>
+        <translation>ئىندېكسلانمايدۇ</translation>
+    </message>
+    <message>
+        <source>Plain text (the index is not encrypted)</source>
+        <translation>ئاددىي تېكىست (ئىندېكس شىفىرلانمايدۇ)</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>ئىزدەش</translation>
+    </message>
+    <message>
+        <source>Store the values of this attribute encrypted. Only users with the policy encryption/decrypt see them; search, sorting and object names do not use them.</source>
+        <translation>بۇ خاسلىقنىڭ قىممەتلىرىنى شىفىرلاپ ساقلا. پەقەت encryption/decrypt سىياسىتى بار ئىشلەتكۈچىلەرلا ئۇلارنى كۆرەلەيدۇ؛ ئىزدەش، تەرتىپلەش ۋە ئوبيېكت ناملىرى ئۇلارنى ئىشلەتمەيدۇ.</translation>
+    </message>
+    <message>
+        <source>What the search index gets of an encrypted value.</source>
+        <translation>ئىزدەش ئىندېكسى شىفىرلانغان قىممەتتىن نېمىگە ئېرىشىدۇ.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>
@@ -15536,6 +15564,14 @@ Note: The packages will not be uninstalled.</source>
     <message>
         <source>What the installation reports to install.exponential.earth, the last report, and the switch.</source>
         <translation>قاچىلانمىنىڭ install.exponential.earth غا نېمىلەرنى مەلۇم قىلىدىغانلىقى، ئەڭ ئاخىرقى دوكلات ۋە ئېچىش-تاقاش ئالماشتۇرغۇچى.</translation>
+    </message>
+    <message>
+        <source>Encrypted attributes and form submissions, the keys, the drivers, the self-test and the audit.</source>
+        <translation>شىفىرلانغان خاسلىقلار ۋە جەدۋەل يوللانمىلىرى، ئاچقۇچلار، قوزغاتقۇچلار، ئۆزىنى سىناش ۋە تەكشۈرۈش.</translation>
+    </message>
+    <message>
+        <source>Encryption</source>
+        <translation>شىفىرلاش</translation>
     </message>
 </context>
 <context>
@@ -87993,6 +88029,580 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>The setting could not be written to %file.</source>
         <translation>تەڭشەكنى %file غا يازغىلى بولمىدى.</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/encryption</name>
+    <message>
+        <source>%count checks failed</source>
+        <translation>%count تەكشۈرۈش مەغلۇپ بولدى</translation>
+    </message>
+    <message>
+        <source>%count orders wait: ./console exp:encryption:shop:reencrypt --shop=%siteaccess --apply</source>
+        <translation>%count زاكاز ساقلاۋاتىدۇ: ./console exp:encryption:shop:reencrypt --shop=%siteaccess --apply</translation>
+    </message>
+    <message>
+        <source>%count orders were rewritten.</source>
+        <translation>%count زاكاز قايتا يېزىلدى.</translation>
+    </message>
+    <message>
+        <source>%count records</source>
+        <translation>%count خاتىرە</translation>
+    </message>
+    <message>
+        <source>%days days</source>
+        <translation>%days كۈن</translation>
+    </message>
+    <message>
+        <source>A notice with a link</source>
+        <translation>ئۇلانمىسى بار ئۇقتۇرۇش</translation>
+    </message>
+    <message>
+        <source>Account data: name, e-mail, addresses, phone, company, VAT id</source>
+        <translation>ھېسابات سانلىق مەلۇماتى: ئىسىم، ئېلخەت، ئادرېسلار، تېلېفون، شىركەت، قوشۇلما قىممەت بېجى نومۇرى</translation>
+    </message>
+    <message>
+        <source>Add a public key</source>
+        <translation>ئاشكارا ئاچقۇچ قوش</translation>
+    </message>
+    <message>
+        <source>Add the key</source>
+        <translation>ئاچقۇچنى قوش</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>ھەممىسى</translation>
+    </message>
+    <message>
+        <source>An OpenPGP public key block, an SSH public key line (ssh-ed25519 or ssh-rsa) or an X.509 certificate (PEM). Never a private key.</source>
+        <translation>OpenPGP ئاشكارا ئاچقۇچ بۆلىكى، SSH ئاشكارا ئاچقۇچ قۇرى (ssh-ed25519 ياكى ssh-rsa) ياكى X.509 گۇۋاھنامىسى (PEM). ھەرگىز شەخسىي ئاچقۇچ ئەمەس.</translation>
+    </message>
+    <message>
+        <source>As rendered</source>
+        <translation>كۆرسىتىلگەن پېتى</translation>
+    </message>
+    <message>
+        <source>Attribute</source>
+        <translation>خاسلىق</translation>
+    </message>
+    <message>
+        <source>Audit</source>
+        <translation>تەكشۈرۈش</translation>
+    </message>
+    <message>
+        <source>Back up the secret store key</source>
+        <translation>مەخپىي ئامبار ئاچقۇچىنىڭ زاپىسىنى ئال</translation>
+    </message>
+    <message>
+        <source>Check</source>
+        <translation>تەكشۈر</translation>
+    </message>
+    <message>
+        <source>Choose a driver and a kind of key.</source>
+        <translation>قوزغاتقۇچ ۋە ئاچقۇچ تۈرىنى تاللاڭ.</translation>
+    </message>
+    <message>
+        <source>Choose the kind of key and paste its public part.</source>
+        <translation>ئاچقۇچ تۈرىنى تاللاپ، ئۇنىڭ ئاشكارا قىسمىنى چاپلاڭ.</translation>
+    </message>
+    <message>
+        <source>Class</source>
+        <translation>تىپ</translation>
+    </message>
+    <message>
+        <source>Class attributes, form submissions and values of extensions stored encrypted, readable only with the policy encryption/decrypt. The keys live in the secret store.</source>
+        <translation>تىپ خاسلىقلىرى، جەدۋەل يوللانمىلىرى ۋە كېڭەيتمىلەرنىڭ قىممەتلىرى شىفىرلىنىپ ساقلىنىدۇ، پەقەت encryption/decrypt سىياسىتى بىلەنلا ئوقۇغىلى بولىدۇ. ئاچقۇچلار مەخپىي ئامباردا تۇرىدۇ.</translation>
+    </message>
+    <message>
+        <source>Context</source>
+        <translation>مۇھىت</translation>
+    </message>
+    <message>
+        <source>Create the tables</source>
+        <translation>جەدۋەللەرنى قۇر</translation>
+    </message>
+    <message>
+        <source>Default driver</source>
+        <translation>كۆڭۈلدىكى قوزغاتقۇچ</translation>
+    </message>
+    <message>
+        <source>Detail</source>
+        <translation>تەپسىلات</translation>
+    </message>
+    <message>
+        <source>Does</source>
+        <translation>قىلىدىغىنى</translation>
+    </message>
+    <message>
+        <source>Driver</source>
+        <translation>قوزغاتقۇچ</translation>
+    </message>
+    <message>
+        <source>Drivers</source>
+        <translation>قوزغاتقۇچلار</translation>
+    </message>
+    <message>
+        <source>E-mail search</source>
+        <translation>ئېلخەت ئىزدەش</translation>
+    </message>
+    <message>
+        <source>Encrypt the orders of this siteaccess</source>
+        <translation>بۇ تور بېكەت زىيارىتىنىڭ زاكازلىرىنى شىفىرلا</translation>
+    </message>
+    <message>
+        <source>Encrypted class attributes</source>
+        <translation>شىفىرلانغان تىپ خاسلىقلىرى</translation>
+    </message>
+    <message>
+        <source>Encryption</source>
+        <translation>شىفىرلاش</translation>
+    </message>
+    <message>
+        <source>Encryption audit</source>
+        <translation>شىفىرلاش تەكشۈرۈشى</translation>
+    </message>
+    <message>
+        <source>Enter your password to change the shop encryption.</source>
+        <translation>دۇكان شىفىرلاشنى ئۆزگەرتىش ئۈچۈن ئىمىڭىزنى كىرگۈزۈڭ.</translation>
+    </message>
+    <message>
+        <source>Every check passed</source>
+        <translation>بارلىق تەكشۈرۈشلەردىن ئۆتتى</translation>
+    </message>
+    <message>
+        <source>Exact match only (customer list and lookups keep working)</source>
+        <translation>پەقەت تامامەن ماس كېلىشى (خېرىدار تىزىملىكى ۋە ئىزدەشلەر داۋاملىق ئىشلەيدۇ)</translation>
+    </message>
+    <message>
+        <source>Extra data of the account handler</source>
+        <translation>ھېسابات بىر تەرەپ قىلغۇچنىڭ قوشۇمچە سانلىق مەلۇماتى</translation>
+    </message>
+    <message>
+        <source>Fields</source>
+        <translation>مەيدانلار</translation>
+    </message>
+    <message>
+        <source>Fingerprint</source>
+        <translation>بارماق ئىزى</translation>
+    </message>
+    <message>
+        <source>Id</source>
+        <translation>كىملىك</translation>
+    </message>
+    <message>
+        <source>If I switch it off: yes, decrypt the stored orders of this siteaccess</source>
+        <translation>ئەگەر تاقىسام: ھەئە، بۇ تور بېكەت زىيارىتىنىڭ ساقلانغان زاكازلىرىنى شىفىردىن يەش</translation>
+    </message>
+    <message>
+        <source>Key</source>
+        <translation>ئاچقۇچ</translation>
+    </message>
+    <message>
+        <source>Key pair</source>
+        <translation>ئاچقۇچ جۈپى</translation>
+    </message>
+    <message>
+        <source>Keys</source>
+        <translation>ئاچقۇچلار</translation>
+    </message>
+    <message>
+        <source>Keys made, settings changed, values re-encrypted, and a summary of the decryptions of each request. Never a value, a key or an envelope. The same lines are in %file.</source>
+        <translation>ياسالغان ئاچقۇچلار، ئۆزگەرتىلگەن تەڭشەكلەر، قايتا شىفىرلانغان قىممەتلەر ۋە ھەر بىر تەلەپتىكى شىفىر يېشىشلەرنىڭ قىسقىچە مەزمۇنى. ھەرگىز قىممەت، ئاچقۇچ ياكى كونۋېرت ئەمەس. ئوخشاش قۇرلار %file دىمۇ بار.</translation>
+    </message>
+    <message>
+        <source>Kind</source>
+        <translation>تۈرى</translation>
+    </message>
+    <message>
+        <source>Label</source>
+        <translation>بەلگە</translation>
+    </message>
+    <message>
+        <source>Made</source>
+        <translation>ياسالغان</translation>
+    </message>
+    <message>
+        <source>Make a key</source>
+        <translation>ئاچقۇچ ياسا</translation>
+    </message>
+    <message>
+        <source>Make the key</source>
+        <translation>ئاچقۇچنى ياسا</translation>
+    </message>
+    <message>
+        <source>My encryption keys</source>
+        <translation>شىفىرلاش ئاچقۇچلىرىم</translation>
+    </message>
+    <message>
+        <source>No class attribute is encrypted yet.</source>
+        <translation>تېخى ھېچقانداق تىپ خاسلىقى شىفىرلانمىدى.</translation>
+    </message>
+    <message>
+        <source>No key yet. The site key is made on the first encryption.</source>
+        <translation>تېخى ئاچقۇچ يوق. تور بېكەت ئاچقۇچى تۇنجى شىفىرلاشتا ياسىلىدۇ.</translation>
+    </message>
+    <message>
+        <source>No record yet.</source>
+        <translation>تېخى خاتىرە يوق.</translation>
+    </message>
+    <message>
+        <source>Not a public key of that kind.</source>
+        <translation>بۇ تۈردىكى ئاشكارا ئاچقۇچ ئەمەس.</translation>
+    </message>
+    <message>
+        <source>Not kept</source>
+        <translation>ساقلانمايدۇ</translation>
+    </message>
+    <message>
+        <source>Noted: the secret store key is backed up.</source>
+        <translation>خاتىرىلەندى: مەخپىي ئامبار ئاچقۇچىنىڭ زاپىسى ئېلىندى.</translation>
+    </message>
+    <message>
+        <source>Operation</source>
+        <translation>مەشغۇلات</translation>
+    </message>
+    <message>
+        <source>Option texts of basket and order items (e.g. an engraving)</source>
+        <translation>سېۋەت ۋە زاكاز تۈرلىرىنىڭ تاللانما تېكىستلىرى (مەسىلەن، ئويما خەت)</translation>
+    </message>
+    <message>
+        <source>Order mails</source>
+        <translation>زاكاز ئېلخەتلىرى</translation>
+    </message>
+    <message>
+        <source>Order mails to receivers without a key</source>
+        <translation>ئاچقۇچى يوق تاپشۇرۇۋالغۇچىلارغا زاكاز ئېلخەتلىرى</translation>
+    </message>
+    <message>
+        <source>Owner</source>
+        <translation>ئىگىسى</translation>
+    </message>
+    <message>
+        <source>PHP</source>
+        <translation>PHP</translation>
+    </message>
+    <message>
+        <source>Pages with decrypted values</source>
+        <translation>شىفىردىن يېشىلگەن قىممەتلەر بار بەتلەر</translation>
+    </message>
+    <message>
+        <source>Public key</source>
+        <translation>ئاشكارا ئاچقۇچ</translation>
+    </message>
+    <message>
+        <source>Remove personal data after (days, 0: keep)</source>
+        <translation>شەخسىي سانلىق مەلۇماتنى ئۆچۈرۈش ۋاقتى (كۈن، 0: ساقلاش)</translation>
+    </message>
+    <message>
+        <source>Result</source>
+        <translation>نەتىجە</translation>
+    </message>
+    <message>
+        <source>Retention</source>
+        <translation>ساقلاش مۇددىتى</translation>
+    </message>
+    <message>
+        <source>Retire</source>
+        <translation>ئىستېمالدىن قالدۇر</translation>
+    </message>
+    <message>
+        <source>Revoke</source>
+        <translation>بىكار قىل</translation>
+    </message>
+    <message>
+        <source>Run the self-test</source>
+        <translation>ئۆزىنى سىناشنى ئىجرا قىل</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>ساقلا</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>ئىزدەش</translation>
+    </message>
+    <message>
+        <source>Secret</source>
+        <translation>مەخپىي</translation>
+    </message>
+    <message>
+        <source>Secret parts are in the secret store and never shown. A retired key still decrypts what it encrypted.</source>
+        <translation>مەخپىي قىسىملار مەخپىي ئامباردا بولۇپ، ھەرگىز كۆرسىتىلمەيدۇ. ئىستېمالدىن قالدۇرۇلغان ئاچقۇچ ئۆزى شىفىرلىغاننى يەنىلا يېشەلەيدۇ.</translation>
+    </message>
+    <message>
+        <source>Secret store</source>
+        <translation>مەخپىي ئامبار</translation>
+    </message>
+    <message>
+        <source>Secret: encrypts and decrypts (the site key). Key pair: anyone with the public part encrypts, only this site decrypts. Signing: signatures.</source>
+        <translation>مەخپىي: شىفىرلايدۇ ۋە يېشىدۇ (تور بېكەت ئاچقۇچى). ئاچقۇچ جۈپى: ئاشكارا قىسمى بار ھەر كىم شىفىرلايدۇ، پەقەت بۇ تور بېكەتلا يېشىدۇ. ئىمزا: ئىمزالار.</translation>
+    </message>
+    <message>
+        <source>Self-test</source>
+        <translation>ئۆزىنى سىناش</translation>
+    </message>
+    <message>
+        <source>Setup</source>
+        <translation>ئورنىتىش</translation>
+    </message>
+    <message>
+        <source>Shop encryption</source>
+        <translation>دۇكان شىفىرلاش</translation>
+    </message>
+    <message>
+        <source>Shop encryption of %siteaccess</source>
+        <translation>%siteaccess نىڭ دۇكان شىفىرلىشى</translation>
+    </message>
+    <message>
+        <source>Signing</source>
+        <translation>ئىمزا</translation>
+    </message>
+    <message>
+        <source>Site key</source>
+        <translation>تور بېكەت ئاچقۇچى</translation>
+    </message>
+    <message>
+        <source>Siteaccess</source>
+        <translation>تور بېكەت زىيارىتى</translation>
+    </message>
+    <message>
+        <source>Siteaccesses</source>
+        <translation>تور بېكەت زىيارەتلىرى</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>ھالىتى</translation>
+    </message>
+    <message>
+        <source>Switching off decrypts the stored orders of %siteaccess. Tick the confirmation to do it.</source>
+        <translation>تاقاش %siteaccess نىڭ ساقلانغان زاكازلىرىنى شىفىردىن يېشىدۇ. بۇنى قىلىش ئۈچۈن جەزملەشنى بەلگىلەڭ.</translation>
+    </message>
+    <message>
+        <source>Switching on encrypts the existing orders too, in the background when the job queue runs. Payment gateways and order mails get the order before it is stored.</source>
+        <translation>ئېچىش مەۋجۇت زاكازلارنىمۇ ۋەزىپە سېپى ئىجرا بولغاندا ئارقا سۇپىدا شىفىرلايدۇ. پۇل تۆلەش ئېغىزلىرى ۋە زاكاز ئېلخەتلىرى زاكازنى ساقلىنىشتىن بۇرۇن تاپشۇرۇۋالىدۇ.</translation>
+    </message>
+    <message>
+        <source>Tables are missing</source>
+        <translation>جەدۋەللەر كەم</translation>
+    </message>
+    <message>
+        <source>That is a private key. Paste only the public key; keep the private key to yourself.</source>
+        <translation>بۇ شەخسىي ئاچقۇچ. پەقەت ئاشكارا ئاچقۇچنىلا چاپلاڭ؛ شەخسىي ئاچقۇچنى ئۆزىڭىزدە ساقلاڭ.</translation>
+    </message>
+    <message>
+        <source>The encryption system needs its tables and the secret store. ./console exp:upgrade --apply creates them, or:</source>
+        <translation>شىفىرلاش سىستېمىسىغا ئۆز جەدۋەللىرى ۋە مەخپىي ئامبار كېرەك. ./console exp:upgrade --apply ئۇلارنى قۇرىدۇ، ياكى:</translation>
+    </message>
+    <message>
+        <source>The existing orders are rewritten in the background (Setup &gt; Job queue).</source>
+        <translation>مەۋجۇت زاكازلار ئارقا سۇپىدا قايتا يېزىلىدۇ (ئورنىتىش &gt; ۋەزىپە ساپى).</translation>
+    </message>
+    <message>
+        <source>The key %id is retired: it still decrypts what it encrypted, nothing new is encrypted with it.</source>
+        <translation>%id ئاچقۇچى ئىستېمالدىن قالدۇرۇلدى: ئۇ ئۆزى شىفىرلىغاننى يەنىلا يېشىدۇ، ئۇنىڭ بىلەن يېڭى نەرسە شىفىرلانمايدۇ.</translation>
+    </message>
+    <message>
+        <source>The key %id was added.</source>
+        <translation>%id ئاچقۇچى قوشۇلدى.</translation>
+    </message>
+    <message>
+        <source>The key %id was made. Its secret part is in the secret store: back up the secret store key with the database.</source>
+        <translation>%id ئاچقۇچى ياسالدى. ئۇنىڭ مەخپىي قىسمى مەخپىي ئامباردا: مەخپىي ئامبار ئاچقۇچىنىڭ زاپىسىنى ساندان بىلەن بىللە ئېلىڭ.</translation>
+    </message>
+    <message>
+        <source>The key %id was revoked: nothing is encrypted to it any more.</source>
+        <translation>%id ئاچقۇچى بىكار قىلىندى: ئەمدى ئۇنىڭغا ھېچنېمە شىفىرلانمايدۇ.</translation>
+    </message>
+    <message>
+        <source>The key %key was made automatically. Every encrypted value depends on the secret store key (EXP_SECRET_KEY or var/secrets/exp_secret.key): keep a copy of it with every database backup, in a safe place of its own.</source>
+        <translation>%key ئاچقۇچى ئاپتوماتىك ياسالدى. ھەر بىر شىفىرلانغان قىممەت مەخپىي ئامبار ئاچقۇچىغا (EXP_SECRET_KEY ياكى var/secrets/exp_secret.key) باغلىق: ئۇنىڭ كۆپەيتمىسىنى ھەر بىر ساندان زاپىسى بىلەن بىللە، ئايرىم بىخەتەر جايدا ساقلاڭ.</translation>
+    </message>
+    <message>
+        <source>The key could not be kept.</source>
+        <translation>ئاچقۇچنى ساقلىغىلى بولمىدى.</translation>
+    </message>
+    <message>
+        <source>The key could not be made: %reason</source>
+        <translation>ئاچقۇچنى ياسىغىلى بولمىدى: %reason</translation>
+    </message>
+    <message>
+        <source>The key is backed up</source>
+        <translation>ئاچقۇچنىڭ زاپىسى ئېلىندى</translation>
+    </message>
+    <message>
+        <source>The personal data of the orders of a shop siteaccess stored encrypted under its own key. Off by default; one switch per siteaccess.</source>
+        <translation>دۇكان تور بېكەت زىيارىتىدىكى زاكازلارنىڭ شەخسىي سانلىق مەلۇماتى ئۆزىنىڭ ئاچقۇچى بىلەن شىفىرلىنىپ ساقلىنىدۇ. كۆڭۈلدىكىچە تاقاق؛ ھەر بىر تور بېكەت زىيارىتى ئۈچۈن بىر ئالماشتۇرغۇچ.</translation>
+    </message>
+    <message>
+        <source>The settings could not be written: %reason</source>
+        <translation>تەڭشەكلەرنى يازغىلى بولمىدى: %reason</translation>
+    </message>
+    <message>
+        <source>The shop encryption of %siteaccess was saved.</source>
+        <translation>%siteaccess نىڭ دۇكان شىفىرلىشى ساقلاندى.</translation>
+    </message>
+    <message>
+        <source>The siteaccess’s own key (made on first use)</source>
+        <translation>تور بېكەت زىيارىتىنىڭ ئۆز ئاچقۇچى (تۇنجى ئىشلىتىلگەندە ياسىلىدۇ)</translation>
+    </message>
+    <message>
+        <source>The table exp_encryption_audit is missing: ./console exp:upgrade --apply.</source>
+        <translation>exp_encryption_audit جەدۋىلى يوق: ./console exp:upgrade --apply.</translation>
+    </message>
+    <message>
+        <source>The tables were created.</source>
+        <translation>جەدۋەللەر قۇرۇلدى.</translation>
+    </message>
+    <message>
+        <source>Tick the box beside the key to retire it.</source>
+        <translation>ئاچقۇچنى ئىستېمالدىن قالدۇرۇش ئۈچۈن يېنىدىكى رامكىنى بەلگىلەڭ.</translation>
+    </message>
+    <message>
+        <source>Time</source>
+        <translation>ۋاقىت</translation>
+    </message>
+    <message>
+        <source>Turned on with the Encrypt checkbox of the class edit. ./console exp:encryption:reencrypt --class-attribute=&lt;id&gt; --apply encrypts the values stored before.</source>
+        <translation>تىپ تەھرىرلەشتىكى «شىفىرلا» رامكىسى بىلەن ئېچىلىدۇ. ./console exp:encryption:reencrypt --class-attribute=&lt;id&gt; --apply ئىلگىرى ساقلانغان قىممەتلەرنى شىفىرلايدۇ.</translation>
+    </message>
+    <message>
+        <source>User</source>
+        <translation>ئىشلەتكۈچى</translation>
+    </message>
+    <message>
+        <source>Uses</source>
+        <translation>ئىشلىتىدۇ</translation>
+    </message>
+    <message>
+        <source>Values</source>
+        <translation>قىممەتلەر</translation>
+    </message>
+    <message>
+        <source>When</source>
+        <translation>قاچان</translation>
+    </message>
+    <message>
+        <source>Yes, retire %id</source>
+        <translation>ھەئە، %id نى ئىستېمالدىن قالدۇر</translation>
+    </message>
+    <message>
+        <source>You have no key yet.</source>
+        <translation>سىزدە تېخى ئاچقۇچ يوق.</translation>
+    </message>
+    <message>
+        <source>Your password (verify it’s you)</source>
+        <translation>ئىمىڭىز (ئۆزىڭىز ئىكەنلىكىڭىزنى دەلىللەڭ)</translation>
+    </message>
+    <message>
+        <source>Your public keys: mail and values for you are encrypted to them, and only you can read them with your private key.</source>
+        <translation>ئاشكارا ئاچقۇچلىرىڭىز: سىزگە ئەۋەتىلگەن ئېلخەت ۋە قىممەتلەر ئۇلارغا شىفىرلىنىدۇ، ئۇلارنى پەقەت سىزلا شەخسىي ئاچقۇچىڭىز بىلەن ئوقۇيالايسىز.</translation>
+    </message>
+    <message>
+        <source>active</source>
+        <translation>ئاكتىپ</translation>
+    </message>
+    <message>
+        <source>and the table exp_encryption_audit</source>
+        <translation>ۋە exp_encryption_audit جەدۋىلى</translation>
+    </message>
+    <message>
+        <source>as rendered</source>
+        <translation>كۆرسىتىلگەن پېتى</translation>
+    </message>
+    <message>
+        <source>available</source>
+        <translation>بار</translation>
+    </message>
+    <message>
+        <source>cached like any page</source>
+        <translation>باشقا بەتلەردەك غەملەكتە ساقلىنىدۇ</translation>
+    </message>
+    <message>
+        <source>encrypted or notice</source>
+        <translation>شىفىرلانغان ياكى ئۇقتۇرۇش</translation>
+    </message>
+    <message>
+        <source>exact match only</source>
+        <translation>پەقەت تامامەن ماس كېلىشى</translation>
+    </message>
+    <message>
+        <source>fail</source>
+        <translation>مەغلۇپ</translation>
+    </message>
+    <message>
+        <source>kept</source>
+        <translation>ساقلىنىدۇ</translation>
+    </message>
+    <message>
+        <source>kept by no cache</source>
+        <translation>ھېچقانداق غەملەكتە ساقلانمايدۇ</translation>
+    </message>
+    <message>
+        <source>kept by the browser only</source>
+        <translation>پەقەت تور كۆرگۈدىلا ساقلىنىدۇ</translation>
+    </message>
+    <message>
+        <source>key file</source>
+        <translation>ئاچقۇچ ھۆججىتى</translation>
+    </message>
+    <message>
+        <source>made on the first encryption</source>
+        <translation>تۇنجى شىفىرلاشتا ياسىلىدۇ</translation>
+    </message>
+    <message>
+        <source>missing</source>
+        <translation>يوق</translation>
+    </message>
+    <message>
+        <source>not available</source>
+        <translation>ئىشلەتكىلى بولمايدۇ</translation>
+    </message>
+    <message>
+        <source>not indexed</source>
+        <translation>ئىندېكسلانمايدۇ</translation>
+    </message>
+    <message>
+        <source>off</source>
+        <translation>تاقاق</translation>
+    </message>
+    <message>
+        <source>off: nothing new is encrypted</source>
+        <translation>تاقاق: يېڭى نەرسە شىفىرلانمايدۇ</translation>
+    </message>
+    <message>
+        <source>on</source>
+        <translation>ئوچۇق</translation>
+    </message>
+    <message>
+        <source>pass</source>
+        <translation>ئۆتتى</translation>
+    </message>
+    <message>
+        <source>plain text</source>
+        <translation>ئاددىي تېكىست</translation>
+    </message>
+    <message>
+        <source>ready</source>
+        <translation>تەييار</translation>
+    </message>
+    <message>
+        <source>retired</source>
+        <translation>ئىستېمالدىن قالدۇرۇلغان</translation>
+    </message>
+    <message>
+        <source>revoked</source>
+        <translation>بىكار قىلىنغان</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/encryption</name>
+    <message>
+        <source>This value is encrypted. Sign in to read it: %url</source>
+        <translation>بۇ قىممەت شىفىرلانغان. ئوقۇش ئۈچۈن كىرىڭ: %url</translation>
+    </message>
+    <message>
+        <source>Your order %number was received. Its details are kept encrypted; read them after signing in: %url</source>
+        <translation>%number نومۇرلۇق زاكازىڭىز تاپشۇرۇۋېلىندى. ئۇنىڭ تەپسىلاتلىرى شىفىرلىنىپ ساقلىنىدۇ؛ كىرگەندىن كېيىن ئوقۇڭ: %url</translation>
     </message>
 </context>
 </TS>

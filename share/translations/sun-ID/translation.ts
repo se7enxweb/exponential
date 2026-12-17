@@ -676,6 +676,34 @@
         <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
         <translation>Nalika anjeun mencét OK, widang-widang ieu kaluar tina kelas. Klien API eusi sareng GraphQL nyimpen éta salaku widang lawas anu maca null dugi ka rilis salajengna, teras éta leungit:</translation>
     </message>
+    <message>
+        <source>Encrypt</source>
+        <translation>Énkripsi</translation>
+    </message>
+    <message>
+        <source>Exact match only</source>
+        <translation>Ngan nu persis sarua</translation>
+    </message>
+    <message>
+        <source>Not indexed</source>
+        <translation>Teu diindéks</translation>
+    </message>
+    <message>
+        <source>Plain text (the index is not encrypted)</source>
+        <translation>Téks biasa (indéksna henteu diénkripsi)</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Paluruh</translation>
+    </message>
+    <message>
+        <source>Store the values of this attribute encrypted. Only users with the policy encryption/decrypt see them; search, sorting and object names do not use them.</source>
+        <translation>Simpen nilai atribut ieu sacara diénkripsi. Ngan pamaké anu boga kawijakan encryption/decrypt anu tiasa ningali; pamaluruhan, runtuyan jeung ngaran objék henteu maké nilai éta.</translation>
+    </message>
+    <message>
+        <source>What the search index gets of an encrypted value.</source>
+        <translation>Naon anu ditampi ku indéks pamaluruhan tina nilai anu diénkripsi.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>
@@ -15536,6 +15564,14 @@ Catetan: Pakét moal dicabut pamasanganana.</translation>
     <message>
         <source>What the installation reports to install.exponential.earth, the last report, and the switch.</source>
         <translation>Naon anu dilaporkeun ku pamasangan ka install.exponential.earth, laporan panungtung, jeung saklar.</translation>
+    </message>
+    <message>
+        <source>Encrypted attributes and form submissions, the keys, the drivers, the self-test and the audit.</source>
+        <translation>Atribut jeung kiriman formulir anu diénkripsi, konci, supir, tés mandiri jeung audit.</translation>
+    </message>
+    <message>
+        <source>Encryption</source>
+        <translation>Énkripsi</translation>
     </message>
 </context>
 <context>
@@ -88001,6 +88037,580 @@ Anjeun kedah ngarobih kelas simpul éta nganggo fungsi tukeur.</translation>
     <message>
         <source>The setting could not be written to %file.</source>
         <translation>Setélan teu bisa ditulis ka %file.</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/encryption</name>
+    <message>
+        <source>%count checks failed</source>
+        <translation>%count pamariksaan gagal</translation>
+    </message>
+    <message>
+        <source>%count orders wait: ./console exp:encryption:shop:reencrypt --shop=%siteaccess --apply</source>
+        <translation>%count pesenan nungguan: ./console exp:encryption:shop:reencrypt --shop=%siteaccess --apply</translation>
+    </message>
+    <message>
+        <source>%count orders were rewritten.</source>
+        <translation>%count pesenan geus ditulis deui.</translation>
+    </message>
+    <message>
+        <source>%count records</source>
+        <translation>%count catetan</translation>
+    </message>
+    <message>
+        <source>%days days</source>
+        <translation>%days poé</translation>
+    </message>
+    <message>
+        <source>A notice with a link</source>
+        <translation>Béwara kalawan tumbu</translation>
+    </message>
+    <message>
+        <source>Account data: name, e-mail, addresses, phone, company, VAT id</source>
+        <translation>Data akun: ngaran, e-mail, alamat, telepon, pausahaan, NPWP</translation>
+    </message>
+    <message>
+        <source>Add a public key</source>
+        <translation>Tambahkeun konci publik</translation>
+    </message>
+    <message>
+        <source>Add the key</source>
+        <translation>Tambahkeun konci</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Sadaya</translation>
+    </message>
+    <message>
+        <source>An OpenPGP public key block, an SSH public key line (ssh-ed25519 or ssh-rsa) or an X.509 certificate (PEM). Never a private key.</source>
+        <translation>Blok konci publik OpenPGP, baris konci publik SSH (ssh-ed25519 atawa ssh-rsa) atawa sertifikat X.509 (PEM). Ulah konci pribadi.</translation>
+    </message>
+    <message>
+        <source>As rendered</source>
+        <translation>Sakumaha ditémbongkeun</translation>
+    </message>
+    <message>
+        <source>Attribute</source>
+        <translation>Atribut</translation>
+    </message>
+    <message>
+        <source>Audit</source>
+        <translation>Audit</translation>
+    </message>
+    <message>
+        <source>Back up the secret store key</source>
+        <translation>Jieun cadangan konci panyimpenan rusiah</translation>
+    </message>
+    <message>
+        <source>Check</source>
+        <translation>Pamariksaan</translation>
+    </message>
+    <message>
+        <source>Choose a driver and a kind of key.</source>
+        <translation>Pilih supir jeung jinis konci.</translation>
+    </message>
+    <message>
+        <source>Choose the kind of key and paste its public part.</source>
+        <translation>Pilih jinis konci jeung témpélkeun bagian publikna.</translation>
+    </message>
+    <message>
+        <source>Class</source>
+        <translation>Kelas</translation>
+    </message>
+    <message>
+        <source>Class attributes, form submissions and values of extensions stored encrypted, readable only with the policy encryption/decrypt. The keys live in the secret store.</source>
+        <translation>Atribut kelas, kiriman formulir jeung nilai éksténsi anu disimpen diénkripsi, ngan tiasa dibaca ku kawijakan encryption/decrypt. Konci-koncina aya dina panyimpenan rusiah.</translation>
+    </message>
+    <message>
+        <source>Context</source>
+        <translation>Kontéks</translation>
+    </message>
+    <message>
+        <source>Create the tables</source>
+        <translation>Jieun tabél</translation>
+    </message>
+    <message>
+        <source>Default driver</source>
+        <translation>Supir standar</translation>
+    </message>
+    <message>
+        <source>Detail</source>
+        <translation>Rincian</translation>
+    </message>
+    <message>
+        <source>Does</source>
+        <translation>Tiasa</translation>
+    </message>
+    <message>
+        <source>Driver</source>
+        <translation>Supir</translation>
+    </message>
+    <message>
+        <source>Drivers</source>
+        <translation>Supir</translation>
+    </message>
+    <message>
+        <source>E-mail search</source>
+        <translation>Paluruh e-mail</translation>
+    </message>
+    <message>
+        <source>Encrypt the orders of this siteaccess</source>
+        <translation>Énkripsi pesenan aksés situs ieu</translation>
+    </message>
+    <message>
+        <source>Encrypted class attributes</source>
+        <translation>Atribut kelas anu diénkripsi</translation>
+    </message>
+    <message>
+        <source>Encryption</source>
+        <translation>Énkripsi</translation>
+    </message>
+    <message>
+        <source>Encryption audit</source>
+        <translation>Audit énkripsi</translation>
+    </message>
+    <message>
+        <source>Enter your password to change the shop encryption.</source>
+        <translation>Lebetkeun sandi anjeun pikeun ngarobah énkripsi toko.</translation>
+    </message>
+    <message>
+        <source>Every check passed</source>
+        <translation>Sadaya pamariksaan lulus</translation>
+    </message>
+    <message>
+        <source>Exact match only (customer list and lookups keep working)</source>
+        <translation>Ngan nu persis sarua (daptar konsumén jeung pamaluruhan tetep jalan)</translation>
+    </message>
+    <message>
+        <source>Extra data of the account handler</source>
+        <translation>Data tambahan tina pangatur akun</translation>
+    </message>
+    <message>
+        <source>Fields</source>
+        <translation>Widang</translation>
+    </message>
+    <message>
+        <source>Fingerprint</source>
+        <translation>Sidik ramo</translation>
+    </message>
+    <message>
+        <source>Id</source>
+        <translation>ID</translation>
+    </message>
+    <message>
+        <source>If I switch it off: yes, decrypt the stored orders of this siteaccess</source>
+        <translation>Upami dipareuman: enya, dékripsi pesenan anu disimpen dina aksés situs ieu</translation>
+    </message>
+    <message>
+        <source>Key</source>
+        <translation>Konci</translation>
+    </message>
+    <message>
+        <source>Key pair</source>
+        <translation>Pasangan konci</translation>
+    </message>
+    <message>
+        <source>Keys</source>
+        <translation>Konci</translation>
+    </message>
+    <message>
+        <source>Keys made, settings changed, values re-encrypted, and a summary of the decryptions of each request. Never a value, a key or an envelope. The same lines are in %file.</source>
+        <translation>Konci anu dijieun, panyetélan anu dirobah, nilai anu diénkripsi deui, jeung ringkesan dékripsi unggal pamundut. Moal aya nilai, konci atawa amplop. Baris anu sarua aya dina %file.</translation>
+    </message>
+    <message>
+        <source>Kind</source>
+        <translation>Jinis</translation>
+    </message>
+    <message>
+        <source>Label</source>
+        <translation>Labél</translation>
+    </message>
+    <message>
+        <source>Made</source>
+        <translation>Dijieun</translation>
+    </message>
+    <message>
+        <source>Make a key</source>
+        <translation>Jieun konci</translation>
+    </message>
+    <message>
+        <source>Make the key</source>
+        <translation>Jieun koncina</translation>
+    </message>
+    <message>
+        <source>My encryption keys</source>
+        <translation>Konci énkripsi abdi</translation>
+    </message>
+    <message>
+        <source>No class attribute is encrypted yet.</source>
+        <translation>Teu acan aya atribut kelas anu diénkripsi.</translation>
+    </message>
+    <message>
+        <source>No key yet. The site key is made on the first encryption.</source>
+        <translation>Teu acan aya konci. Konci situs dijieun dina énkripsi munggaran.</translation>
+    </message>
+    <message>
+        <source>No record yet.</source>
+        <translation>Teu acan aya catetan.</translation>
+    </message>
+    <message>
+        <source>Not a public key of that kind.</source>
+        <translation>Lain konci publik jinis éta.</translation>
+    </message>
+    <message>
+        <source>Not kept</source>
+        <translation>Teu disimpen</translation>
+    </message>
+    <message>
+        <source>Noted: the secret store key is backed up.</source>
+        <translation>Dicatet: konci panyimpenan rusiah geus dicadangkeun.</translation>
+    </message>
+    <message>
+        <source>Operation</source>
+        <translation>Operasi</translation>
+    </message>
+    <message>
+        <source>Option texts of basket and order items (e.g. an engraving)</source>
+        <translation>Téks pilihan barang karanjang jeung pesenan (contona ukiran)</translation>
+    </message>
+    <message>
+        <source>Order mails</source>
+        <translation>Surat pesenan</translation>
+    </message>
+    <message>
+        <source>Order mails to receivers without a key</source>
+        <translation>Surat pesenan ka panampi tanpa konci</translation>
+    </message>
+    <message>
+        <source>Owner</source>
+        <translation>Nu gaduh</translation>
+    </message>
+    <message>
+        <source>PHP</source>
+        <translation>PHP</translation>
+    </message>
+    <message>
+        <source>Pages with decrypted values</source>
+        <translation>Kaca kalawan nilai anu didékripsi</translation>
+    </message>
+    <message>
+        <source>Public key</source>
+        <translation>Konci publik</translation>
+    </message>
+    <message>
+        <source>Remove personal data after (days, 0: keep)</source>
+        <translation>Hapus data pribadi sanggeus (poé, 0: simpen)</translation>
+    </message>
+    <message>
+        <source>Result</source>
+        <translation>Hasil</translation>
+    </message>
+    <message>
+        <source>Retention</source>
+        <translation>Waktu panyimpenan</translation>
+    </message>
+    <message>
+        <source>Retire</source>
+        <translation>Pénsiunkeun</translation>
+    </message>
+    <message>
+        <source>Revoke</source>
+        <translation>Cabut</translation>
+    </message>
+    <message>
+        <source>Run the self-test</source>
+        <translation>Jalankeun tés mandiri</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Simpen</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Paluruh</translation>
+    </message>
+    <message>
+        <source>Secret</source>
+        <translation>Rusiah</translation>
+    </message>
+    <message>
+        <source>Secret parts are in the secret store and never shown. A retired key still decrypts what it encrypted.</source>
+        <translation>Bagian rusiah aya dina panyimpenan rusiah sarta moal ditémbongkeun. Konci anu geus dipénsiunkeun masih tiasa ngadékripsi naon anu diénkripsina.</translation>
+    </message>
+    <message>
+        <source>Secret store</source>
+        <translation>Panyimpenan rusiah</translation>
+    </message>
+    <message>
+        <source>Secret: encrypts and decrypts (the site key). Key pair: anyone with the public part encrypts, only this site decrypts. Signing: signatures.</source>
+        <translation>Rusiah: ngénkripsi jeung ngadékripsi (konci situs). Pasangan konci: saha waé anu boga bagian publik tiasa ngénkripsi, ngan situs ieu anu ngadékripsi. Tandatangan: tandatangan digital.</translation>
+    </message>
+    <message>
+        <source>Self-test</source>
+        <translation>Tés mandiri</translation>
+    </message>
+    <message>
+        <source>Setup</source>
+        <translation>Panyetélan</translation>
+    </message>
+    <message>
+        <source>Shop encryption</source>
+        <translation>Énkripsi toko</translation>
+    </message>
+    <message>
+        <source>Shop encryption of %siteaccess</source>
+        <translation>Énkripsi toko %siteaccess</translation>
+    </message>
+    <message>
+        <source>Signing</source>
+        <translation>Tandatangan</translation>
+    </message>
+    <message>
+        <source>Site key</source>
+        <translation>Konci situs</translation>
+    </message>
+    <message>
+        <source>Siteaccess</source>
+        <translation>Aksés situs</translation>
+    </message>
+    <message>
+        <source>Siteaccesses</source>
+        <translation>Aksés situs</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Kaayaan</translation>
+    </message>
+    <message>
+        <source>Switching off decrypts the stored orders of %siteaccess. Tick the confirmation to do it.</source>
+        <translation>Mareuman bakal ngadékripsi pesenan anu disimpen dina %siteaccess. Centang konfirmasi pikeun ngalakukeunana.</translation>
+    </message>
+    <message>
+        <source>Switching on encrypts the existing orders too, in the background when the job queue runs. Payment gateways and order mails get the order before it is stored.</source>
+        <translation>Ngahurungkeun ogé ngénkripsi pesenan anu geus aya, di latar tukang nalika antrian pagawéan jalan. Gateway pamayaran jeung surat pesenan nampi pesenan saméméh disimpen.</translation>
+    </message>
+    <message>
+        <source>Tables are missing</source>
+        <translation>Tabél teu aya</translation>
+    </message>
+    <message>
+        <source>That is a private key. Paste only the public key; keep the private key to yourself.</source>
+        <translation>Éta konci pribadi. Témpélkeun ngan konci publik; simpen konci pribadi pikeun anjeun nyalira.</translation>
+    </message>
+    <message>
+        <source>The encryption system needs its tables and the secret store. ./console exp:upgrade --apply creates them, or:</source>
+        <translation>Sistem énkripsi butuh tabél-tabélna jeung panyimpenan rusiah. ./console exp:upgrade --apply nyieun éta, atawa:</translation>
+    </message>
+    <message>
+        <source>The existing orders are rewritten in the background (Setup &gt; Job queue).</source>
+        <translation>Pesenan anu geus aya ditulis deui di latar tukang (Panyetélan &gt; Antrian pagawéan).</translation>
+    </message>
+    <message>
+        <source>The key %id is retired: it still decrypts what it encrypted, nothing new is encrypted with it.</source>
+        <translation>Konci %id geus dipénsiunkeun: masih ngadékripsi naon anu diénkripsina, teu aya anu anyar diénkripsi ku konci ieu.</translation>
+    </message>
+    <message>
+        <source>The key %id was added.</source>
+        <translation>Konci %id geus ditambahkeun.</translation>
+    </message>
+    <message>
+        <source>The key %id was made. Its secret part is in the secret store: back up the secret store key with the database.</source>
+        <translation>Konci %id geus dijieun. Bagian rusiahna aya dina panyimpenan rusiah: cadangkeun konci panyimpenan rusiah babarengan jeung basis data.</translation>
+    </message>
+    <message>
+        <source>The key %id was revoked: nothing is encrypted to it any more.</source>
+        <translation>Konci %id geus dicabut: teu aya deui anu diénkripsi ka konci ieu.</translation>
+    </message>
+    <message>
+        <source>The key %key was made automatically. Every encrypted value depends on the secret store key (EXP_SECRET_KEY or var/secrets/exp_secret.key): keep a copy of it with every database backup, in a safe place of its own.</source>
+        <translation>Konci %key geus dijieun sacara otomatis. Unggal nilai anu diénkripsi gumantung kana konci panyimpenan rusiah (EXP_SECRET_KEY atawa var/secrets/exp_secret.key): simpen salinanana babarengan jeung unggal cadangan basis data, di tempat aman nyalira.</translation>
+    </message>
+    <message>
+        <source>The key could not be kept.</source>
+        <translation>Konci teu tiasa disimpen.</translation>
+    </message>
+    <message>
+        <source>The key could not be made: %reason</source>
+        <translation>Konci teu tiasa dijieun: %reason</translation>
+    </message>
+    <message>
+        <source>The key is backed up</source>
+        <translation>Konci geus dicadangkeun</translation>
+    </message>
+    <message>
+        <source>The personal data of the orders of a shop siteaccess stored encrypted under its own key. Off by default; one switch per siteaccess.</source>
+        <translation>Data pribadi pesenan tina aksés situs toko disimpen diénkripsi ku koncina sorangan. Pareum sacara standar; hiji saklar pikeun unggal aksés situs.</translation>
+    </message>
+    <message>
+        <source>The settings could not be written: %reason</source>
+        <translation>Panyetélan teu tiasa ditulis: %reason</translation>
+    </message>
+    <message>
+        <source>The shop encryption of %siteaccess was saved.</source>
+        <translation>Énkripsi toko %siteaccess geus disimpen.</translation>
+    </message>
+    <message>
+        <source>The siteaccess’s own key (made on first use)</source>
+        <translation>Konci aksés situs sorangan (dijieun nalika dipaké munggaran)</translation>
+    </message>
+    <message>
+        <source>The table exp_encryption_audit is missing: ./console exp:upgrade --apply.</source>
+        <translation>Tabél exp_encryption_audit teu aya: ./console exp:upgrade --apply.</translation>
+    </message>
+    <message>
+        <source>The tables were created.</source>
+        <translation>Tabél-tabél geus dijieun.</translation>
+    </message>
+    <message>
+        <source>Tick the box beside the key to retire it.</source>
+        <translation>Centang kotak di gigireun konci pikeun mensiunkeunana.</translation>
+    </message>
+    <message>
+        <source>Time</source>
+        <translation>Waktu</translation>
+    </message>
+    <message>
+        <source>Turned on with the Encrypt checkbox of the class edit. ./console exp:encryption:reencrypt --class-attribute=&lt;id&gt; --apply encrypts the values stored before.</source>
+        <translation>Dihurungkeun ku kotak centang Énkripsi dina éditan kelas. ./console exp:encryption:reencrypt --class-attribute=&lt;id&gt; --apply ngénkripsi nilai anu disimpen saméméhna.</translation>
+    </message>
+    <message>
+        <source>User</source>
+        <translation>Pamaké</translation>
+    </message>
+    <message>
+        <source>Uses</source>
+        <translation>Maké</translation>
+    </message>
+    <message>
+        <source>Values</source>
+        <translation>Nilai</translation>
+    </message>
+    <message>
+        <source>When</source>
+        <translation>Iraha</translation>
+    </message>
+    <message>
+        <source>Yes, retire %id</source>
+        <translation>Enya, pénsiunkeun %id</translation>
+    </message>
+    <message>
+        <source>You have no key yet.</source>
+        <translation>Anjeun teu acan gaduh konci.</translation>
+    </message>
+    <message>
+        <source>Your password (verify it’s you)</source>
+        <translation>Sandi anjeun (pastikeun yén ieu anjeun)</translation>
+    </message>
+    <message>
+        <source>Your public keys: mail and values for you are encrypted to them, and only you can read them with your private key.</source>
+        <translation>Konci publik anjeun: surat jeung nilai pikeun anjeun diénkripsi ka konci ieu, sarta ngan anjeun anu tiasa macana ku konci pribadi anjeun.</translation>
+    </message>
+    <message>
+        <source>active</source>
+        <translation>aktip</translation>
+    </message>
+    <message>
+        <source>and the table exp_encryption_audit</source>
+        <translation>jeung tabél exp_encryption_audit</translation>
+    </message>
+    <message>
+        <source>as rendered</source>
+        <translation>sakumaha ditémbongkeun</translation>
+    </message>
+    <message>
+        <source>available</source>
+        <translation>sayogi</translation>
+    </message>
+    <message>
+        <source>cached like any page</source>
+        <translation>dicache sapertos kaca séjén</translation>
+    </message>
+    <message>
+        <source>encrypted or notice</source>
+        <translation>diénkripsi atawa béwara</translation>
+    </message>
+    <message>
+        <source>exact match only</source>
+        <translation>ngan nu persis sarua</translation>
+    </message>
+    <message>
+        <source>fail</source>
+        <translation>gagal</translation>
+    </message>
+    <message>
+        <source>kept</source>
+        <translation>disimpen</translation>
+    </message>
+    <message>
+        <source>kept by no cache</source>
+        <translation>teu disimpen ku cache mana waé</translation>
+    </message>
+    <message>
+        <source>kept by the browser only</source>
+        <translation>ngan disimpen ku panyungsi</translation>
+    </message>
+    <message>
+        <source>key file</source>
+        <translation>berkas konci</translation>
+    </message>
+    <message>
+        <source>made on the first encryption</source>
+        <translation>dijieun dina énkripsi munggaran</translation>
+    </message>
+    <message>
+        <source>missing</source>
+        <translation>teu aya</translation>
+    </message>
+    <message>
+        <source>not available</source>
+        <translation>teu sayogi</translation>
+    </message>
+    <message>
+        <source>not indexed</source>
+        <translation>teu diindéks</translation>
+    </message>
+    <message>
+        <source>off</source>
+        <translation>pareum</translation>
+    </message>
+    <message>
+        <source>off: nothing new is encrypted</source>
+        <translation>pareum: teu aya anu anyar diénkripsi</translation>
+    </message>
+    <message>
+        <source>on</source>
+        <translation>hurung</translation>
+    </message>
+    <message>
+        <source>pass</source>
+        <translation>lulus</translation>
+    </message>
+    <message>
+        <source>plain text</source>
+        <translation>téks biasa</translation>
+    </message>
+    <message>
+        <source>ready</source>
+        <translation>siap</translation>
+    </message>
+    <message>
+        <source>retired</source>
+        <translation>dipénsiunkeun</translation>
+    </message>
+    <message>
+        <source>revoked</source>
+        <translation>dicabut</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/encryption</name>
+    <message>
+        <source>This value is encrypted. Sign in to read it: %url</source>
+        <translation>Nilai ieu diénkripsi. Asup pikeun macana: %url</translation>
+    </message>
+    <message>
+        <source>Your order %number was received. Its details are kept encrypted; read them after signing in: %url</source>
+        <translation>Pesenan anjeun %number geus ditampi. Rincianana disimpen diénkripsi; baca sanggeus asup: %url</translation>
     </message>
 </context>
 </TS>

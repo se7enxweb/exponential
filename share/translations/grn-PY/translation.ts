@@ -676,6 +676,34 @@
         <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
         <translation>Eikutúvo OK, ko&apos;ã kora osẽ klase-gui. Tetepy API ha GraphQL puruhára oñongatu chupekuéra kora ymaguaréicha omoñe&apos;ẽva null peve ñemosarambi oúvape, upéi okañy:</translation>
     </message>
+    <message>
+        <source>Encrypt</source>
+        <translation>Mbokañy</translation>
+    </message>
+    <message>
+        <source>Exact match only</source>
+        <translation>Ojojogua tee añoite</translation>
+    </message>
+    <message>
+        <source>Not indexed</source>
+        <translation>Ndaha'éi índice-pe</translation>
+    </message>
+    <message>
+        <source>Plain text (the index is not encrypted)</source>
+        <translation>Moñe'ẽrã típa (índice ndaha'éi ñembokañymbyre)</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Eheka</translation>
+    </message>
+    <message>
+        <source>Store the values of this attribute encrypted. Only users with the policy encryption/decrypt see them; search, sorting and object names do not use them.</source>
+        <translation>Eñongatu ko atrivúto repy ñembokañymbyrépe. Umi puruhára oguerekóva póliza encryption/decrypt añoite ohecha; jeheka, ñemohenda ha mba'e réra ndoiporúi chupekuéra.</translation>
+    </message>
+    <message>
+        <source>What the search index gets of an encrypted value.</source>
+        <translation>Mba'épa ohupyty índice jeheka rehegua peteĩ repy ñembokañymbyrégui.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>
@@ -15532,6 +15560,14 @@ Pakete okañýta opa árape g̃uarã.
     <message>
         <source>What the installation reports to install.exponential.earth, the last report, and the switch.</source>
         <translation>Mba'e pe instalación omombe'úva install.exponential.earth-pe, momarandu ipahaitéva ha pe ñemyendyha.</translation>
+    </message>
+    <message>
+        <source>Encrypted attributes and form submissions, the keys, the drivers, the self-test and the audit.</source>
+        <translation>Atrivúto ha formulario ñemondo ñembokañymbyre, umi clave, umi driver, jehechapy ijeheguíva ha jehechapy.</translation>
+    </message>
+    <message>
+        <source>Encryption</source>
+        <translation>Ñembokañy</translation>
     </message>
 </context>
 <context>
@@ -87965,6 +88001,580 @@ Remoambuevaerã nódo klase swap tembiapo rupive.</translation>
     <message>
         <source>The setting could not be written to %file.</source>
         <translation>Ñemboheko ndaikatúi ojehai %file-pe.</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/encryption</name>
+    <message>
+        <source>%count checks failed</source>
+        <translation>%count jehechapy ndoikói</translation>
+    </message>
+    <message>
+        <source>%count orders wait: ./console exp:encryption:shop:reencrypt --shop=%siteaccess --apply</source>
+        <translation>%count jerure oha'arõ: ./console exp:encryption:shop:reencrypt --shop=%siteaccess --apply</translation>
+    </message>
+    <message>
+        <source>%count orders were rewritten.</source>
+        <translation>%count jerure ojehai jey.</translation>
+    </message>
+    <message>
+        <source>%count records</source>
+        <translation>%count kuatia</translation>
+    </message>
+    <message>
+        <source>%days days</source>
+        <translation>%days ára</translation>
+    </message>
+    <message>
+        <source>A notice with a link</source>
+        <translation>Marandu joajuha reheve</translation>
+    </message>
+    <message>
+        <source>Account data: name, e-mail, addresses, phone, company, VAT id</source>
+        <translation>Mba'ete marandu: téra, ñanduti veve, kundaharape, pumbyry, atyguasu, VAT papapy</translation>
+    </message>
+    <message>
+        <source>Add a public key</source>
+        <translation>Embojoapy peteĩ clave opavavegua</translation>
+    </message>
+    <message>
+        <source>Add the key</source>
+        <translation>Embojoapy clave</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Opaite</translation>
+    </message>
+    <message>
+        <source>An OpenPGP public key block, an SSH public key line (ssh-ed25519 or ssh-rsa) or an X.509 certificate (PEM). Never a private key.</source>
+        <translation>Peteĩ OpenPGP clave opavavegua aty, peteĩ SSH clave opavavegua rysýi (ssh-ed25519 térã ssh-rsa) térã peteĩ X.509 kuatiapy (PEM). Araka'eve clave ñemigua.</translation>
+    </message>
+    <message>
+        <source>As rendered</source>
+        <translation>Ojehechaukaháicha</translation>
+    </message>
+    <message>
+        <source>Attribute</source>
+        <translation>Atrivúto</translation>
+    </message>
+    <message>
+        <source>Audit</source>
+        <translation>Jehechapy</translation>
+    </message>
+    <message>
+        <source>Back up the secret store key</source>
+        <translation>Emo'ã clave ñongatuha ñemi rehegua</translation>
+    </message>
+    <message>
+        <source>Check</source>
+        <translation>Jehechapy</translation>
+    </message>
+    <message>
+        <source>Choose a driver and a kind of key.</source>
+        <translation>Eiporavo peteĩ driver ha peteĩ clave mba'eichagua.</translation>
+    </message>
+    <message>
+        <source>Choose the kind of key and paste its public part.</source>
+        <translation>Eiporavo clave mba'eichagua ha emoĩ hendápe ipehẽ opavavegua.</translation>
+    </message>
+    <message>
+        <source>Class</source>
+        <translation>Klase</translation>
+    </message>
+    <message>
+        <source>Class attributes, form submissions and values of extensions stored encrypted, readable only with the policy encryption/decrypt. The keys live in the secret store.</source>
+        <translation>Klase atrivúto, formulario ñemondo ha extensión repy oñeñongatu ñembokañymbyrépe, ikatu oñemoñe'ẽ póliza encryption/decrypt reheve añoite. Umi clave oĩ ñongatuha ñemípe.</translation>
+    </message>
+    <message>
+        <source>Context</source>
+        <translation>Tenda</translation>
+    </message>
+    <message>
+        <source>Create the tables</source>
+        <translation>Emoheñói umi tavla</translation>
+    </message>
+    <message>
+        <source>Default driver</source>
+        <translation>Driver ypykue</translation>
+    </message>
+    <message>
+        <source>Detail</source>
+        <translation>Mba'emimi</translation>
+    </message>
+    <message>
+        <source>Does</source>
+        <translation>Ojapóva</translation>
+    </message>
+    <message>
+        <source>Driver</source>
+        <translation>Driver</translation>
+    </message>
+    <message>
+        <source>Drivers</source>
+        <translation>Driver-kuéra</translation>
+    </message>
+    <message>
+        <source>E-mail search</source>
+        <translation>Ñanduti veve jeheka</translation>
+    </message>
+    <message>
+        <source>Encrypt the orders of this siteaccess</source>
+        <translation>Mbokañy ko siteaccess jerure</translation>
+    </message>
+    <message>
+        <source>Encrypted class attributes</source>
+        <translation>Klase atrivúto ñembokañymbyre</translation>
+    </message>
+    <message>
+        <source>Encryption</source>
+        <translation>Ñembokañy</translation>
+    </message>
+    <message>
+        <source>Encryption audit</source>
+        <translation>Ñembokañy jehechapy</translation>
+    </message>
+    <message>
+        <source>Enter your password to change the shop encryption.</source>
+        <translation>Emoinge ne ñe'ẽñemi emoambue hag̃ua ñemuha ñembokañy.</translation>
+    </message>
+    <message>
+        <source>Every check passed</source>
+        <translation>Opaite jehechapy ohasa</translation>
+    </message>
+    <message>
+        <source>Exact match only (customer list and lookups keep working)</source>
+        <translation>Ojojogua tee añoite (ojoguáva rysýi ha jeheka oiko gueteri)</translation>
+    </message>
+    <message>
+        <source>Extra data of the account handler</source>
+        <translation>Mba'ete mboguataha marandu jo'a</translation>
+    </message>
+    <message>
+        <source>Fields</source>
+        <translation>Kora</translation>
+    </message>
+    <message>
+        <source>Fingerprint</source>
+        <translation>Kuã rapykuere</translation>
+    </message>
+    <message>
+        <source>Id</source>
+        <translation>ID</translation>
+    </message>
+    <message>
+        <source>If I switch it off: yes, decrypt the stored orders of this siteaccess</source>
+        <translation>Amboguéramo: héẽ, embojekuaa ko siteaccess jerure ñongatupyre</translation>
+    </message>
+    <message>
+        <source>Key</source>
+        <translation>Clave</translation>
+    </message>
+    <message>
+        <source>Key pair</source>
+        <translation>Clave mokõi</translation>
+    </message>
+    <message>
+        <source>Keys</source>
+        <translation>Umi clave</translation>
+    </message>
+    <message>
+        <source>Keys made, settings changed, values re-encrypted, and a summary of the decryptions of each request. Never a value, a key or an envelope. The same lines are in %file.</source>
+        <translation>Clave ojejapóva, ñemboheko oñemoambuéva, repy oñembokañy jeýva ha peteĩ mbykymi jerure tee ñembojekuaa rehegua. Araka'eve peteĩ repy, peteĩ clave térã peteĩ kuatia ryru. Umi rysýi oĩ avei %file-pe.</translation>
+    </message>
+    <message>
+        <source>Kind</source>
+        <translation>Mba'eichagua</translation>
+    </message>
+    <message>
+        <source>Label</source>
+        <translation>Techaukaha</translation>
+    </message>
+    <message>
+        <source>Made</source>
+        <translation>Ojejapo</translation>
+    </message>
+    <message>
+        <source>Make a key</source>
+        <translation>Ejapo peteĩ clave</translation>
+    </message>
+    <message>
+        <source>Make the key</source>
+        <translation>Ejapo ko clave</translation>
+    </message>
+    <message>
+        <source>My encryption keys</source>
+        <translation>Che clave ñembokañyrã</translation>
+    </message>
+    <message>
+        <source>No class attribute is encrypted yet.</source>
+        <translation>Ni peteĩ klase atrivúto noñembokañýi gueteri.</translation>
+    </message>
+    <message>
+        <source>No key yet. The site key is made on the first encryption.</source>
+        <translation>Ndaipóri clave gueteri. Tenda clave ojejapo ñembokañy peteĩháme.</translation>
+    </message>
+    <message>
+        <source>No record yet.</source>
+        <translation>Ndaipóri kuatia gueteri.</translation>
+    </message>
+    <message>
+        <source>Not a public key of that kind.</source>
+        <translation>Ndaha'éi clave opavavegua upe mba'eichagua.</translation>
+    </message>
+    <message>
+        <source>Not kept</source>
+        <translation>Noñeñongatúi</translation>
+    </message>
+    <message>
+        <source>Noted: the secret store key is backed up.</source>
+        <translation>Ojehai: clave ñongatuha ñemi rehegua oñemo'ã.</translation>
+    </message>
+    <message>
+        <source>Operation</source>
+        <translation>Tembiapo</translation>
+    </message>
+    <message>
+        <source>Option texts of basket and order items (e.g. an engraving)</source>
+        <translation>Ajaka ha jerure mba'e poravorã moñe'ẽrã (techapyrã peteĩ jehai ykua)</translation>
+    </message>
+    <message>
+        <source>Order mails</source>
+        <translation>Jerure ñanduti veve</translation>
+    </message>
+    <message>
+        <source>Order mails to receivers without a key</source>
+        <translation>Jerure ñanduti veve ohupytyvahápe ndoguerekóiva clave</translation>
+    </message>
+    <message>
+        <source>Owner</source>
+        <translation>Jára</translation>
+    </message>
+    <message>
+        <source>PHP</source>
+        <translation>PHP</translation>
+    </message>
+    <message>
+        <source>Pages with decrypted values</source>
+        <translation>Kuatiarogue repy ñembojekuaapyre reheve</translation>
+    </message>
+    <message>
+        <source>Public key</source>
+        <translation>Clave opavavegua</translation>
+    </message>
+    <message>
+        <source>Remove personal data after (days, 0: keep)</source>
+        <translation>Embogue marandu tapichagua (ára, 0: eñongatu)</translation>
+    </message>
+    <message>
+        <source>Result</source>
+        <translation>Rembiapokue</translation>
+    </message>
+    <message>
+        <source>Retention</source>
+        <translation>Ñeñongatu</translation>
+    </message>
+    <message>
+        <source>Retire</source>
+        <translation>Mbopyta</translation>
+    </message>
+    <message>
+        <source>Revoke</source>
+        <translation>Embogue</translation>
+    </message>
+    <message>
+        <source>Run the self-test</source>
+        <translation>Emongu'e jehechapy ijeheguíva</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Eñongatu</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Eheka</translation>
+    </message>
+    <message>
+        <source>Secret</source>
+        <translation>Ñemi</translation>
+    </message>
+    <message>
+        <source>Secret parts are in the secret store and never shown. A retired key still decrypts what it encrypted.</source>
+        <translation>Umi pehẽ ñemi oĩ ñongatuha ñemípe ha araka'eve ndojehechaukái. Peteĩ clave opytáva ombojekuaa gueteri upe ombokañýva.</translation>
+    </message>
+    <message>
+        <source>Secret store</source>
+        <translation>Ñongatuha ñemi</translation>
+    </message>
+    <message>
+        <source>Secret: encrypts and decrypts (the site key). Key pair: anyone with the public part encrypts, only this site decrypts. Signing: signatures.</source>
+        <translation>Ñemi: ombokañy ha ombojekuaa (tenda clave). Clave mokõi: oimeraẽ oguerekóva pehẽ opavavegua ombokañy, ko tenda añoite ombojekuaa. Teraguapy: teraguapykuéra.</translation>
+    </message>
+    <message>
+        <source>Self-test</source>
+        <translation>Jehechapy ijeheguíva</translation>
+    </message>
+    <message>
+        <source>Setup</source>
+        <translation>Ñemboheko</translation>
+    </message>
+    <message>
+        <source>Shop encryption</source>
+        <translation>Ñemuha ñembokañy</translation>
+    </message>
+    <message>
+        <source>Shop encryption of %siteaccess</source>
+        <translation>%siteaccess ñemuha ñembokañy</translation>
+    </message>
+    <message>
+        <source>Signing</source>
+        <translation>Teraguapy</translation>
+    </message>
+    <message>
+        <source>Site key</source>
+        <translation>Tenda clave</translation>
+    </message>
+    <message>
+        <source>Siteaccess</source>
+        <translation>Siteaccess</translation>
+    </message>
+    <message>
+        <source>Siteaccesses</source>
+        <translation>Siteaccess-kuéra</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Teko</translation>
+    </message>
+    <message>
+        <source>Switching off decrypts the stored orders of %siteaccess. Tick the confirmation to do it.</source>
+        <translation>Ñembogue ombojekuaa %siteaccess jerure ñongatupyre. Emongurusu jehechakuaa ejapo hag̃ua.</translation>
+    </message>
+    <message>
+        <source>Switching on encrypts the existing orders too, in the background when the job queue runs. Payment gateways and order mails get the order before it is stored.</source>
+        <translation>Ñemyendy ombokañy avei jerure oĩmava, tapykuépe tembiapo ha'arõha oikóvo. Pirapire ñemboguata ha jerure ñanduti veve ohupyty jerure oñeñongatu mboyve.</translation>
+    </message>
+    <message>
+        <source>Tables are missing</source>
+        <translation>Ndaipóri tavla</translation>
+    </message>
+    <message>
+        <source>That is a private key. Paste only the public key; keep the private key to yourself.</source>
+        <translation>Upéva ha'e clave ñemigua. Emoĩ clave opavavegua añoite; eñongatu clave ñemigua nderehegua.</translation>
+    </message>
+    <message>
+        <source>The encryption system needs its tables and the secret store. ./console exp:upgrade --apply creates them, or:</source>
+        <translation>Ñembokañy sistema oikotevẽ itavla ha ñongatuha ñemi. ./console exp:upgrade --apply omoheñói chupekuéra, térã:</translation>
+    </message>
+    <message>
+        <source>The existing orders are rewritten in the background (Setup &gt; Job queue).</source>
+        <translation>Jerure oĩmava ojehai jey tapykuépe (Ñemboheko &gt; Tembiapo ha'arõha).</translation>
+    </message>
+    <message>
+        <source>The key %id is retired: it still decrypts what it encrypted, nothing new is encrypted with it.</source>
+        <translation>Clave %id opyta: ombojekuaa gueteri upe ombokañýva, mba'eve pyahu noñembokañýi hendive.</translation>
+    </message>
+    <message>
+        <source>The key %id was added.</source>
+        <translation>Clave %id oñembojoapy.</translation>
+    </message>
+    <message>
+        <source>The key %id was made. Its secret part is in the secret store: back up the secret store key with the database.</source>
+        <translation>Clave %id ojejapo. Ipehẽ ñemi oĩ ñongatuha ñemípe: emo'ã clave ñongatuha ñemi rehegua mba'ekuaarenda ndive.</translation>
+    </message>
+    <message>
+        <source>The key %id was revoked: nothing is encrypted to it any more.</source>
+        <translation>Clave %id oñembogue: mba'eve noñembokañyvéima chupe.</translation>
+    </message>
+    <message>
+        <source>The key %key was made automatically. Every encrypted value depends on the secret store key (EXP_SECRET_KEY or var/secrets/exp_secret.key): keep a copy of it with every database backup, in a safe place of its own.</source>
+        <translation>Clave %key ojejapo ijeheguíva. Opaite repy ñembokañymbyre odepende clave ñongatuha ñemi rehegua (EXP_SECRET_KEY térã var/secrets/exp_secret.key): eñongatu peteĩ kopia mba'ekuaarenda ñemo'ã tee ndive, peteĩ tenda porã ha'eño.</translation>
+    </message>
+    <message>
+        <source>The key could not be kept.</source>
+        <translation>Clave ndaikatúi oñeñongatu.</translation>
+    </message>
+    <message>
+        <source>The key could not be made: %reason</source>
+        <translation>Clave ndaikatúi ojejapo: %reason</translation>
+    </message>
+    <message>
+        <source>The key is backed up</source>
+        <translation>Clave oñemo'ã</translation>
+    </message>
+    <message>
+        <source>The personal data of the orders of a shop siteaccess stored encrypted under its own key. Off by default; one switch per siteaccess.</source>
+        <translation>Peteĩ ñemuha siteaccess jerure marandu tapichagua oñeñongatu ñembokañymbyrépe ijeheguiete clave reheve. Ypykuépe ndoikói; peteĩ myendyha siteaccess tee.</translation>
+    </message>
+    <message>
+        <source>The settings could not be written: %reason</source>
+        <translation>Ñemboheko ndaikatúi ojehai: %reason</translation>
+    </message>
+    <message>
+        <source>The shop encryption of %siteaccess was saved.</source>
+        <translation>%siteaccess ñemuha ñembokañy oñeñongatu.</translation>
+    </message>
+    <message>
+        <source>The siteaccess’s own key (made on first use)</source>
+        <translation>Siteaccess ijeheguiete clave (ojejapo jeporu peteĩháme)</translation>
+    </message>
+    <message>
+        <source>The table exp_encryption_audit is missing: ./console exp:upgrade --apply.</source>
+        <translation>Tavla exp_encryption_audit ndaipóri: ./console exp:upgrade --apply.</translation>
+    </message>
+    <message>
+        <source>The tables were created.</source>
+        <translation>Umi tavla ojejapo.</translation>
+    </message>
+    <message>
+        <source>Tick the box beside the key to retire it.</source>
+        <translation>Emongurusu ryru oĩva clave ykére emopyta hag̃ua.</translation>
+    </message>
+    <message>
+        <source>Time</source>
+        <translation>Aravo</translation>
+    </message>
+    <message>
+        <source>Turned on with the Encrypt checkbox of the class edit. ./console exp:encryption:reencrypt --class-attribute=&lt;id&gt; --apply encrypts the values stored before.</source>
+        <translation>Oñemyendy klase ñembosako'ípe Mbokañy ryru reheve. ./console exp:encryption:reencrypt --class-attribute=&lt;id&gt; --apply ombokañy repy oñeñongatúva yma.</translation>
+    </message>
+    <message>
+        <source>User</source>
+        <translation>Puruhára</translation>
+    </message>
+    <message>
+        <source>Uses</source>
+        <translation>Oiporu</translation>
+    </message>
+    <message>
+        <source>Values</source>
+        <translation>Repy</translation>
+    </message>
+    <message>
+        <source>When</source>
+        <translation>Araka'e</translation>
+    </message>
+    <message>
+        <source>Yes, retire %id</source>
+        <translation>Héẽ, emopyta %id</translation>
+    </message>
+    <message>
+        <source>You have no key yet.</source>
+        <translation>Ndereguerekói gueteri clave.</translation>
+    </message>
+    <message>
+        <source>Your password (verify it’s you)</source>
+        <translation>Ne ñe'ẽñemi (ehechauka nde ha'eha)</translation>
+    </message>
+    <message>
+        <source>Your public keys: mail and values for you are encrypted to them, and only you can read them with your private key.</source>
+        <translation>Ne clave opavavegua: ñanduti veve ha repy nderehegua oñembokañy hesekuéra, ha nde añoite ikatu emoñe'ẽ ne clave ñemigua reheve.</translation>
+    </message>
+    <message>
+        <source>active</source>
+        <translation>oikóva</translation>
+    </message>
+    <message>
+        <source>and the table exp_encryption_audit</source>
+        <translation>ha tavla exp_encryption_audit</translation>
+    </message>
+    <message>
+        <source>as rendered</source>
+        <translation>ojehechaukaháicha</translation>
+    </message>
+    <message>
+        <source>available</source>
+        <translation>oĩ</translation>
+    </message>
+    <message>
+        <source>cached like any page</source>
+        <translation>oñeñongatu kachíme oimeraẽ kuatiarogueicha</translation>
+    </message>
+    <message>
+        <source>encrypted or notice</source>
+        <translation>ñembokañymbyre térã marandu</translation>
+    </message>
+    <message>
+        <source>exact match only</source>
+        <translation>ojojogua tee añoite</translation>
+    </message>
+    <message>
+        <source>fail</source>
+        <translation>ndoikói</translation>
+    </message>
+    <message>
+        <source>kept</source>
+        <translation>oñeñongatu</translation>
+    </message>
+    <message>
+        <source>kept by no cache</source>
+        <translation>ni peteĩ kachíme noñongatúi</translation>
+    </message>
+    <message>
+        <source>kept by the browser only</source>
+        <translation>kundahára añoite oñongatu</translation>
+    </message>
+    <message>
+        <source>key file</source>
+        <translation>clave marandurenda</translation>
+    </message>
+    <message>
+        <source>made on the first encryption</source>
+        <translation>ojejapo ñembokañy peteĩháme</translation>
+    </message>
+    <message>
+        <source>missing</source>
+        <translation>ndaipóri</translation>
+    </message>
+    <message>
+        <source>not available</source>
+        <translation>ndaipóri ojeporu hag̃ua</translation>
+    </message>
+    <message>
+        <source>not indexed</source>
+        <translation>ndaha'éi índice-pe</translation>
+    </message>
+    <message>
+        <source>off</source>
+        <translation>ndoikói</translation>
+    </message>
+    <message>
+        <source>off: nothing new is encrypted</source>
+        <translation>ndoikói: mba'eve pyahu noñembokañýi</translation>
+    </message>
+    <message>
+        <source>on</source>
+        <translation>oikóva</translation>
+    </message>
+    <message>
+        <source>pass</source>
+        <translation>ohasa</translation>
+    </message>
+    <message>
+        <source>plain text</source>
+        <translation>moñe'ẽrã típa</translation>
+    </message>
+    <message>
+        <source>ready</source>
+        <translation>oĩma</translation>
+    </message>
+    <message>
+        <source>retired</source>
+        <translation>opytáva</translation>
+    </message>
+    <message>
+        <source>revoked</source>
+        <translation>oñembogue</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/encryption</name>
+    <message>
+        <source>This value is encrypted. Sign in to read it: %url</source>
+        <translation>Ko repy oñembokañy. Eike emoñe'ẽ hag̃ua: %url</translation>
+    </message>
+    <message>
+        <source>Your order %number was received. Its details are kept encrypted; read them after signing in: %url</source>
+        <translation>Ne jerure %number oñemog̃uahẽ. Imba'emimi oñeñongatu ñembokañymbyrépe; emoñe'ẽ eike rire: %url</translation>
     </message>
 </context>
 </TS>

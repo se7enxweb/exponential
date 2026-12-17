@@ -676,6 +676,34 @@
         <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
         <translation>Boo bësee OK, tool yii dinañu génn ci klaas bi. Kiliyaan yu API li ci biir ak GraphQL dinañu leen denc niki tool yu màggat yuy jàng null ba siiwal bi ci topp, gannaaw loolu dinañu réer:</translation>
     </message>
+    <message>
+        <source>Encrypt</source>
+        <translation>Def sutura</translation>
+    </message>
+    <message>
+        <source>Exact match only</source>
+        <translation>Lu dëppoo rekk</translation>
+    </message>
+    <message>
+        <source>Not indexed</source>
+        <translation>Duñu ko indekse</translation>
+    </message>
+    <message>
+        <source>Plain text (the index is not encrypted)</source>
+        <translation>Bind bu leer (indeks bi amul sutura)</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Seet</translation>
+    </message>
+    <message>
+        <source>Store the values of this attribute encrypted. Only users with the policy encryption/decrypt see them; search, sorting and object names do not use them.</source>
+        <translation>Denc njëgi atribi bii ci sutura. Jëfandikukat yi am politig encryption/decrypt rekk ñoo koy gis; seet, toftal ak turi objè yi jëfandikoowuñu ko.</translation>
+    </message>
+    <message>
+        <source>What the search index gets of an encrypted value.</source>
+        <translation>Li indeksu seet bi di jot ci njëg bu am sutura.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>
@@ -15536,6 +15564,14 @@ Xamal ne: paket yi dootuñu ñu dindi samp.</translation>
     <message>
         <source>What the installation reports to install.exponential.earth, the last report, and the switch.</source>
         <translation>Li sampal gi di yégle ci install.exponential.earth, yégle bu mujj bi, ak buton bu koy taal walla fey.</translation>
+    </message>
+    <message>
+        <source>Encrypted attributes and form submissions, the keys, the drivers, the self-test and the audit.</source>
+        <translation>Atribi ak formileer yu ñu yónnee yu am sutura, caabi yi, draywëer yi, saytu bu boppam ak téereb saytu.</translation>
+    </message>
+    <message>
+        <source>Encryption</source>
+        <translation>Sutura</translation>
     </message>
 </context>
 <context>
@@ -87993,6 +88029,580 @@ War nga soppi klaasu noo bi ak fonksiyoŋu wuutu bi.</translation>
     <message>
         <source>The setting could not be written to %file.</source>
         <translation>Mënuñu woon a bind tànneef bi ci %file.</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/encryption</name>
+    <message>
+        <source>%count checks failed</source>
+        <translation>%count saytu yu fakkastalu</translation>
+    </message>
+    <message>
+        <source>%count orders wait: ./console exp:encryption:shop:reencrypt --shop=%siteaccess --apply</source>
+        <translation>%count komand ñu ngi xaar: ./console exp:encryption:shop:reencrypt --shop=%siteaccess --apply</translation>
+    </message>
+    <message>
+        <source>%count orders were rewritten.</source>
+        <translation>%count komand lañu bindaat.</translation>
+    </message>
+    <message>
+        <source>%count records</source>
+        <translation>%count bind</translation>
+    </message>
+    <message>
+        <source>%days days</source>
+        <translation>%days fan</translation>
+    </message>
+    <message>
+        <source>A notice with a link</source>
+        <translation>Yégle bu am lëkkalekaay</translation>
+    </message>
+    <message>
+        <source>Account data: name, e-mail, addresses, phone, company, VAT id</source>
+        <translation>Xibaari kont: tur, imeel, dëkkuwaay yi, telefon, kompaañi, nimerob TVA</translation>
+    </message>
+    <message>
+        <source>Add a public key</source>
+        <translation>Yokk benn caabi bu siiwu</translation>
+    </message>
+    <message>
+        <source>Add the key</source>
+        <translation>Yokk caabi bi</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Yépp</translation>
+    </message>
+    <message>
+        <source>An OpenPGP public key block, an SSH public key line (ssh-ed25519 or ssh-rsa) or an X.509 certificate (PEM). Never a private key.</source>
+        <translation>Blokub caabi bu siiwu OpenPGP, rëddu caabi bu siiwu SSH (ssh-ed25519 walla ssh-rsa) walla sertifikaa X.509 (PEM). Du caabi bu sutura mukk.</translation>
+    </message>
+    <message>
+        <source>As rendered</source>
+        <translation>Ni mu feeñe</translation>
+    </message>
+    <message>
+        <source>Attribute</source>
+        <translation>Atribi</translation>
+    </message>
+    <message>
+        <source>Audit</source>
+        <translation>Téereb saytu</translation>
+    </message>
+    <message>
+        <source>Back up the secret store key</source>
+        <translation>Denc ab sukkandiku bu caabiy dencukaay mbóot yi</translation>
+    </message>
+    <message>
+        <source>Check</source>
+        <translation>Saytu</translation>
+    </message>
+    <message>
+        <source>Choose a driver and a kind of key.</source>
+        <translation>Tànnal ab draywëer ak xeetu caabi.</translation>
+    </message>
+    <message>
+        <source>Choose the kind of key and paste its public part.</source>
+        <translation>Tànnal xeetu caabi bi te taf pàcc bu siiwu bi.</translation>
+    </message>
+    <message>
+        <source>Class</source>
+        <translation>Klaas</translation>
+    </message>
+    <message>
+        <source>Class attributes, form submissions and values of extensions stored encrypted, readable only with the policy encryption/decrypt. The keys live in the secret store.</source>
+        <translation>Atribi klaas yi, formileer yu ñu yónnee ak njëgi ekstansiyoŋ yi ñu denc ci sutura, ñu koy jàng rekk ak politig encryption/decrypt. Caabi yi ngi nekk ci dencukaay mbóot yi.</translation>
+    </message>
+    <message>
+        <source>Context</source>
+        <translation>Kontekst</translation>
+    </message>
+    <message>
+        <source>Create the tables</source>
+        <translation>Sos taabal yi</translation>
+    </message>
+    <message>
+        <source>Default driver</source>
+        <translation>Draywëer bu njëkk</translation>
+    </message>
+    <message>
+        <source>Detail</source>
+        <translation>Xibaar</translation>
+    </message>
+    <message>
+        <source>Does</source>
+        <translation>Mën na</translation>
+    </message>
+    <message>
+        <source>Driver</source>
+        <translation>Draywëer</translation>
+    </message>
+    <message>
+        <source>Drivers</source>
+        <translation>Draywëer yi</translation>
+    </message>
+    <message>
+        <source>E-mail search</source>
+        <translation>Seet ci imeel</translation>
+    </message>
+    <message>
+        <source>Encrypt the orders of this siteaccess</source>
+        <translation>Def sutura ci komandi buntu sit bii</translation>
+    </message>
+    <message>
+        <source>Encrypted class attributes</source>
+        <translation>Atribi klaas yu am sutura</translation>
+    </message>
+    <message>
+        <source>Encryption</source>
+        <translation>Sutura</translation>
+    </message>
+    <message>
+        <source>Encryption audit</source>
+        <translation>Téereb saytu sutura</translation>
+    </message>
+    <message>
+        <source>Enter your password to change the shop encryption.</source>
+        <translation>Duggalal sa baatu jàll ngir soppi suturay bitig bi.</translation>
+    </message>
+    <message>
+        <source>Every check passed</source>
+        <translation>Saytu yépp jàll nañu</translation>
+    </message>
+    <message>
+        <source>Exact match only (customer list and lookups keep working)</source>
+        <translation>Lu dëppoo rekk (limu kiliyaa yi ak seet yi di dox rekk)</translation>
+    </message>
+    <message>
+        <source>Extra data of the account handler</source>
+        <translation>Xibaar yu ñu yokk ci jëfekatu kont bi</translation>
+    </message>
+    <message>
+        <source>Fields</source>
+        <translation>Tool yi</translation>
+    </message>
+    <message>
+        <source>Fingerprint</source>
+        <translation>Ndaw-ndawu baaraam</translation>
+    </message>
+    <message>
+        <source>Id</source>
+        <translation>ID</translation>
+    </message>
+    <message>
+        <source>If I switch it off: yes, decrypt the stored orders of this siteaccess</source>
+        <translation>Su ma ko feyee: waaw, ubbi sutura ci komand yi ñu denc ci buntu sit bii</translation>
+    </message>
+    <message>
+        <source>Key</source>
+        <translation>Caabi</translation>
+    </message>
+    <message>
+        <source>Key pair</source>
+        <translation>Ñaari caabi</translation>
+    </message>
+    <message>
+        <source>Keys</source>
+        <translation>Caabi yi</translation>
+    </message>
+    <message>
+        <source>Keys made, settings changed, values re-encrypted, and a summary of the decryptions of each request. Never a value, a key or an envelope. The same lines are in %file.</source>
+        <translation>Caabi yu ñu sos, parameetar yu ñu soppi, njëg yu ñu defaat sutura, ak tënk bu ubbiteg sutura yu laaj bu nekk. Du benn njëg, benn caabi walla benn anwalop mukk. Rëdd yooyu ñoo nekk ci %file.</translation>
+    </message>
+    <message>
+        <source>Kind</source>
+        <translation>Xeet</translation>
+    </message>
+    <message>
+        <source>Label</source>
+        <translation>Tur bu ñu tënku</translation>
+    </message>
+    <message>
+        <source>Made</source>
+        <translation>Sos nañu ko</translation>
+    </message>
+    <message>
+        <source>Make a key</source>
+        <translation>Sos benn caabi</translation>
+    </message>
+    <message>
+        <source>Make the key</source>
+        <translation>Sos caabi bi</translation>
+    </message>
+    <message>
+        <source>My encryption keys</source>
+        <translation>Samay caabi sutura</translation>
+    </message>
+    <message>
+        <source>No class attribute is encrypted yet.</source>
+        <translation>Amagul benn atribi klaas bu am sutura.</translation>
+    </message>
+    <message>
+        <source>No key yet. The site key is made on the first encryption.</source>
+        <translation>Amagul caabi. Caabiy sit bi dees koy sos ci sutura bu njëkk bi.</translation>
+    </message>
+    <message>
+        <source>No record yet.</source>
+        <translation>Amagul bind.</translation>
+    </message>
+    <message>
+        <source>Not a public key of that kind.</source>
+        <translation>Du caabi bu siiwu bu xeet boobu.</translation>
+    </message>
+    <message>
+        <source>Not kept</source>
+        <translation>Dencuñu ko</translation>
+    </message>
+    <message>
+        <source>Noted: the secret store key is backed up.</source>
+        <translation>Bind nañu ko: caabiy dencukaay mbóot yi am na sukkandiku.</translation>
+    </message>
+    <message>
+        <source>Operation</source>
+        <translation>Doxalin</translation>
+    </message>
+    <message>
+        <source>Option texts of basket and order items (e.g. an engraving)</source>
+        <translation>Mbindi tànneef yi ci panye ak ci komand (ci misaal: ab rëdd bu ñu ràkk)</translation>
+    </message>
+    <message>
+        <source>Order mails</source>
+        <translation>Imeeli komand</translation>
+    </message>
+    <message>
+        <source>Order mails to receivers without a key</source>
+        <translation>Imeeli komand ñeneen ñu amul caabi</translation>
+    </message>
+    <message>
+        <source>Owner</source>
+        <translation>Boroom</translation>
+    </message>
+    <message>
+        <source>PHP</source>
+        <translation>PHP</translation>
+    </message>
+    <message>
+        <source>Pages with decrypted values</source>
+        <translation>Xët yu am njëg yu ñu ubbi sutura</translation>
+    </message>
+    <message>
+        <source>Public key</source>
+        <translation>Caabi bu siiwu</translation>
+    </message>
+    <message>
+        <source>Remove personal data after (days, 0: keep)</source>
+        <translation>Dindi xibaari nit ki ginnaaw (fan, 0: denc)</translation>
+    </message>
+    <message>
+        <source>Result</source>
+        <translation>Njureel</translation>
+    </message>
+    <message>
+        <source>Retention</source>
+        <translation>Diiru denc</translation>
+    </message>
+    <message>
+        <source>Retire</source>
+        <translation>Noppal</translation>
+    </message>
+    <message>
+        <source>Revoke</source>
+        <translation>Dindi sañ-sañ</translation>
+    </message>
+    <message>
+        <source>Run the self-test</source>
+        <translation>Doxal saytu bu boppam</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Denc</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Seet</translation>
+    </message>
+    <message>
+        <source>Secret</source>
+        <translation>Mbóot</translation>
+    </message>
+    <message>
+        <source>Secret parts are in the secret store and never shown. A retired key still decrypts what it encrypted.</source>
+        <translation>Pàcc yu mbóot yi ngi nekk ci dencukaay mbóot yi te duñu leen wone mukk. Caabi bu ñu noppal day ubbi rekk sutura li mu defoon sutura.</translation>
+    </message>
+    <message>
+        <source>Secret store</source>
+        <translation>Dencukaay mbóot yi</translation>
+    </message>
+    <message>
+        <source>Secret: encrypts and decrypts (the site key). Key pair: anyone with the public part encrypts, only this site decrypts. Signing: signatures.</source>
+        <translation>Mbóot: day def sutura te ubbi ko (caabiy sit bi). Ñaari caabi: ku am pàcc bu siiwu bi mën def sutura, sit bii rekk moo koy ubbi. Xaatim: xaatim yi.</translation>
+    </message>
+    <message>
+        <source>Self-test</source>
+        <translation>Saytu bu boppam</translation>
+    </message>
+    <message>
+        <source>Setup</source>
+        <translation>Defar</translation>
+    </message>
+    <message>
+        <source>Shop encryption</source>
+        <translation>Suturay bitig</translation>
+    </message>
+    <message>
+        <source>Shop encryption of %siteaccess</source>
+        <translation>Suturay bitigu %siteaccess</translation>
+    </message>
+    <message>
+        <source>Signing</source>
+        <translation>Xaatim</translation>
+    </message>
+    <message>
+        <source>Site key</source>
+        <translation>Caabiy sit</translation>
+    </message>
+    <message>
+        <source>Siteaccess</source>
+        <translation>Buntu sit</translation>
+    </message>
+    <message>
+        <source>Siteaccesses</source>
+        <translation>Buntu sit yi</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Sitiwaasiyoŋ</translation>
+    </message>
+    <message>
+        <source>Switching off decrypts the stored orders of %siteaccess. Tick the confirmation to do it.</source>
+        <translation>Fey ko dina ubbi sutura ci komand yi ñu denc ci %siteaccess. Màndargaal dëggal bi ngir def ko.</translation>
+    </message>
+    <message>
+        <source>Switching on encrypts the existing orders too, in the background when the job queue runs. Payment gateways and order mails get the order before it is stored.</source>
+        <translation>Taal ko dina def sutura itam ci komand yi fi nekkoon, ci ginnaaw, bu file liggéey yi di dox. Bunti fey yi ak imeeli komand yi dañuy jot komand bi balaa ñuy denc.</translation>
+    </message>
+    <message>
+        <source>Tables are missing</source>
+        <translation>Taabal yi ñàkk nañu</translation>
+    </message>
+    <message>
+        <source>That is a private key. Paste only the public key; keep the private key to yourself.</source>
+        <translation>Loolu caabi bu sutura la. Taf caabi bu siiwu bi rekk; denc caabi bu sutura bi ci sa bopp.</translation>
+    </message>
+    <message>
+        <source>The encryption system needs its tables and the secret store. ./console exp:upgrade --apply creates them, or:</source>
+        <translation>Sistemu sutura bi soxla na ay taabalam ak dencukaay mbóot yi. ./console exp:upgrade --apply moo leen di sos, walla:</translation>
+    </message>
+    <message>
+        <source>The existing orders are rewritten in the background (Setup &gt; Job queue).</source>
+        <translation>Komand yi fi nekkoon dees leen di bindaat ci ginnaaw (Defar &gt; File liggéey yi).</translation>
+    </message>
+    <message>
+        <source>The key %id is retired: it still decrypts what it encrypted, nothing new is encrypted with it.</source>
+        <translation>Caabi %id noppalees na ko: day ubbi rekk sutura li mu defoon sutura, waaye dootul def sutura ci dara lu bees.</translation>
+    </message>
+    <message>
+        <source>The key %id was added.</source>
+        <translation>Caabi %id yokk nañu ko.</translation>
+    </message>
+    <message>
+        <source>The key %id was made. Its secret part is in the secret store: back up the secret store key with the database.</source>
+        <translation>Caabi %id sos nañu ko. Pàccam bu mbóot mi ngi ci dencukaay mbóot yi: denc sukkandikub caabiy dencukaay mbóot yi ak dénkukaayu done bi.</translation>
+    </message>
+    <message>
+        <source>The key %id was revoked: nothing is encrypted to it any more.</source>
+        <translation>Caabi %id dindi nañu sañ-sañam: dootuñu def sutura dara ngir moom.</translation>
+    </message>
+    <message>
+        <source>The key %key was made automatically. Every encrypted value depends on the secret store key (EXP_SECRET_KEY or var/secrets/exp_secret.key): keep a copy of it with every database backup, in a safe place of its own.</source>
+        <translation>Caabi %key sosu na boppam. Njëg bu nekk bu am sutura dafa aju ci caabiy dencukaay mbóot yi (EXP_SECRET_KEY walla var/secrets/exp_secret.key): denc ab duppitu ko ak sukkandiku bu nekk bu dénkukaayu done bi, ci béreb bu wóor bu boppam.</translation>
+    </message>
+    <message>
+        <source>The key could not be kept.</source>
+        <translation>Mënuñu woon a denc caabi bi.</translation>
+    </message>
+    <message>
+        <source>The key could not be made: %reason</source>
+        <translation>Mënuñu woon a sos caabi bi: %reason</translation>
+    </message>
+    <message>
+        <source>The key is backed up</source>
+        <translation>Caabi bi am na sukkandiku</translation>
+    </message>
+    <message>
+        <source>The personal data of the orders of a shop siteaccess stored encrypted under its own key. Off by default; one switch per siteaccess.</source>
+        <translation>Xibaari nit ñi ci komandi benn buntu sit bu bitig, ñu denc ko ci sutura ak caabi bu boppam. Fey na ci tàmbali; benn butoŋ ci buntu sit bu nekk.</translation>
+    </message>
+    <message>
+        <source>The settings could not be written: %reason</source>
+        <translation>Mënuñu woon a bind parameetar yi: %reason</translation>
+    </message>
+    <message>
+        <source>The shop encryption of %siteaccess was saved.</source>
+        <translation>Suturay bitigu %siteaccess denc nañu ko.</translation>
+    </message>
+    <message>
+        <source>The siteaccess’s own key (made on first use)</source>
+        <translation>Caabi bu buntu sit bi moom ci boppam (dees koy sos ci jëfandikoo bu njëkk)</translation>
+    </message>
+    <message>
+        <source>The table exp_encryption_audit is missing: ./console exp:upgrade --apply.</source>
+        <translation>Taabal exp_encryption_audit ñàkk na: ./console exp:upgrade --apply.</translation>
+    </message>
+    <message>
+        <source>The tables were created.</source>
+        <translation>Taabal yi sos nañu leen.</translation>
+    </message>
+    <message>
+        <source>Tick the box beside the key to retire it.</source>
+        <translation>Màndargaal kees bi ci wetu caabi bi ngir noppal ko.</translation>
+    </message>
+    <message>
+        <source>Time</source>
+        <translation>Waxtu</translation>
+    </message>
+    <message>
+        <source>Turned on with the Encrypt checkbox of the class edit. ./console exp:encryption:reencrypt --class-attribute=&lt;id&gt; --apply encrypts the values stored before.</source>
+        <translation>Dees koy taal ak kees bu Def sutura ci soppiteg klaas bi. ./console exp:encryption:reencrypt --class-attribute=&lt;id&gt; --apply day def sutura ci njëg yi ñu dencoon balaa.</translation>
+    </message>
+    <message>
+        <source>User</source>
+        <translation>Jëfandikukat</translation>
+    </message>
+    <message>
+        <source>Uses</source>
+        <translation>Day jëfandikoo</translation>
+    </message>
+    <message>
+        <source>Values</source>
+        <translation>Njëg yi</translation>
+    </message>
+    <message>
+        <source>When</source>
+        <translation>Kañ</translation>
+    </message>
+    <message>
+        <source>Yes, retire %id</source>
+        <translation>Waaw, noppal %id</translation>
+    </message>
+    <message>
+        <source>You have no key yet.</source>
+        <translation>Amaguloo caabi.</translation>
+    </message>
+    <message>
+        <source>Your password (verify it’s you)</source>
+        <translation>Sa baatu jàll (wóoral ne yaw la)</translation>
+    </message>
+    <message>
+        <source>Your public keys: mail and values for you are encrypted to them, and only you can read them with your private key.</source>
+        <translation>Say caabi yu siiwu: imeel ak njëg yi la jëm dees leen di def sutura ak ñoom, te yaw rekk mën leen a jàng ak sa caabi bu sutura.</translation>
+    </message>
+    <message>
+        <source>active</source>
+        <translation>dox na</translation>
+    </message>
+    <message>
+        <source>and the table exp_encryption_audit</source>
+        <translation>ak taabal exp_encryption_audit</translation>
+    </message>
+    <message>
+        <source>as rendered</source>
+        <translation>ni mu feeñe</translation>
+    </message>
+    <message>
+        <source>available</source>
+        <translation>am na</translation>
+    </message>
+    <message>
+        <source>cached like any page</source>
+        <translation>ci kaas ni xët yépp</translation>
+    </message>
+    <message>
+        <source>encrypted or notice</source>
+        <translation>sutura walla yégle</translation>
+    </message>
+    <message>
+        <source>exact match only</source>
+        <translation>lu dëppoo rekk</translation>
+    </message>
+    <message>
+        <source>fail</source>
+        <translation>fakkastalu na</translation>
+    </message>
+    <message>
+        <source>kept</source>
+        <translation>denc nañu ko</translation>
+    </message>
+    <message>
+        <source>kept by no cache</source>
+        <translation>amul benn kaas bu koy denc</translation>
+    </message>
+    <message>
+        <source>kept by the browser only</source>
+        <translation>nawigatëer bi rekk moo koy denc</translation>
+    </message>
+    <message>
+        <source>key file</source>
+        <translation>fisieu caabi</translation>
+    </message>
+    <message>
+        <source>made on the first encryption</source>
+        <translation>dees koy sos ci sutura bu njëkk bi</translation>
+    </message>
+    <message>
+        <source>missing</source>
+        <translation>ñàkk na</translation>
+    </message>
+    <message>
+        <source>not available</source>
+        <translation>amul</translation>
+    </message>
+    <message>
+        <source>not indexed</source>
+        <translation>duñu ko indekse</translation>
+    </message>
+    <message>
+        <source>off</source>
+        <translation>fey</translation>
+    </message>
+    <message>
+        <source>off: nothing new is encrypted</source>
+        <translation>fey: dootuñu def sutura dara lu bees</translation>
+    </message>
+    <message>
+        <source>on</source>
+        <translation>taal na</translation>
+    </message>
+    <message>
+        <source>pass</source>
+        <translation>jàll na</translation>
+    </message>
+    <message>
+        <source>plain text</source>
+        <translation>bind bu leer</translation>
+    </message>
+    <message>
+        <source>ready</source>
+        <translation>pare na</translation>
+    </message>
+    <message>
+        <source>retired</source>
+        <translation>noppalees na ko</translation>
+    </message>
+    <message>
+        <source>revoked</source>
+        <translation>dindi nañu sañ-sañam</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/encryption</name>
+    <message>
+        <source>This value is encrypted. Sign in to read it: %url</source>
+        <translation>Njëg bii am na sutura. Dugg ngir jàng ko: %url</translation>
+    </message>
+    <message>
+        <source>Your order %number was received. Its details are kept encrypted; read them after signing in: %url</source>
+        <translation>Sa komand %number agsi na. Xibaaram yi dees leen denc ci sutura; jàng leen ginnaaw boo duggee: %url</translation>
     </message>
 </context>
 </TS>

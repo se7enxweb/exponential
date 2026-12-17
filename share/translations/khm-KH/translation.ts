@@ -676,6 +676,34 @@
         <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
         <translation>នៅពេលអ្នកចុច យល់ព្រម វាលទាំងនេះនឹងចាកចេញពីថ្នាក់។ ម៉ាស៊ីនភ្ញៀវនៃ API មាតិកា និង GraphQL រក្សាវាទុកជាវាលលែងប្រើ ដែលអាន null រហូតដល់ការចេញផ្សាយបន្ទាប់ បន្ទាប់មកវានឹងបាត់៖</translation>
     </message>
+    <message>
+        <source>Encrypt</source>
+        <translation>អ៊ិនគ្រីប</translation>
+    </message>
+    <message>
+        <source>Exact match only</source>
+        <translation>តែការផ្គូផ្គងពិតប្រាកដប៉ុណ្ណោះ</translation>
+    </message>
+    <message>
+        <source>Not indexed</source>
+        <translation>មិនធ្វើលិបិក្រម</translation>
+    </message>
+    <message>
+        <source>Plain text (the index is not encrypted)</source>
+        <translation>អត្ថបទធម្មតា (លិបិក្រមមិនត្រូវបានអ៊ិនគ្រីបទេ)</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>ការស្វែងរក</translation>
+    </message>
+    <message>
+        <source>Store the values of this attribute encrypted. Only users with the policy encryption/decrypt see them; search, sorting and object names do not use them.</source>
+        <translation>រក្សាទុកតម្លៃនៃលក្ខណៈនេះជាទម្រង់អ៊ិនគ្រីប។ មានតែអ្នកប្រើដែលមានគោលការណ៍ encryption/decrypt ទេដែលឃើញវា; ការស្វែងរក ការតម្រៀប និងឈ្មោះវត្ថុមិនប្រើវាទេ។</translation>
+    </message>
+    <message>
+        <source>What the search index gets of an encrypted value.</source>
+        <translation>អ្វីដែលលិបិក្រមស្វែងរកទទួលបានពីតម្លៃដែលបានអ៊ិនគ្រីប។</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>
@@ -15536,6 +15564,14 @@ Note: The packages will not be uninstalled.</source>
     <message>
         <source>What the installation reports to install.exponential.earth, the last report, and the switch.</source>
         <translation>អ្វីដែលការដំឡើងរាយការណ៍ទៅ install.exponential.earth របាយការណ៍ចុងក្រោយ និងកុងតាក់បើកបិទ។</translation>
+    </message>
+    <message>
+        <source>Encrypted attributes and form submissions, the keys, the drivers, the self-test and the audit.</source>
+        <translation>លក្ខណៈ និងការដាក់ស្នើទម្រង់ដែលបានអ៊ិនគ្រីប សោ កម្មវិធីបញ្ជា ការធ្វើតេស្តខ្លួនឯង និងសវនកម្ម។</translation>
+    </message>
+    <message>
+        <source>Encryption</source>
+        <translation>ការអ៊ិនគ្រីប</translation>
     </message>
 </context>
 <context>
@@ -87993,6 +88029,580 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>The setting could not be written to %file.</source>
         <translation>មិនអាចសរសេរការកំណត់ទៅ %file បានទេ។</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/encryption</name>
+    <message>
+        <source>%count checks failed</source>
+        <translation>ការពិនិត្យ %count បានបរាជ័យ</translation>
+    </message>
+    <message>
+        <source>%count orders wait: ./console exp:encryption:shop:reencrypt --shop=%siteaccess --apply</source>
+        <translation>ការបញ្ជាទិញ %count កំពុងរង់ចាំ: ./console exp:encryption:shop:reencrypt --shop=%siteaccess --apply</translation>
+    </message>
+    <message>
+        <source>%count orders were rewritten.</source>
+        <translation>ការបញ្ជាទិញ %count ត្រូវបានសរសេរឡើងវិញ។</translation>
+    </message>
+    <message>
+        <source>%count records</source>
+        <translation>កំណត់ត្រា %count</translation>
+    </message>
+    <message>
+        <source>%days days</source>
+        <translation>%days ថ្ងៃ</translation>
+    </message>
+    <message>
+        <source>A notice with a link</source>
+        <translation>សេចក្តីជូនដំណឹងដែលមានតំណ</translation>
+    </message>
+    <message>
+        <source>Account data: name, e-mail, addresses, phone, company, VAT id</source>
+        <translation>ទិន្នន័យគណនី: ឈ្មោះ អ៊ីមែល អាសយដ្ឋាន ទូរស័ព្ទ ក្រុមហ៊ុន លេខសម្គាល់ VAT</translation>
+    </message>
+    <message>
+        <source>Add a public key</source>
+        <translation>បន្ថែមសោសាធារណៈ</translation>
+    </message>
+    <message>
+        <source>Add the key</source>
+        <translation>បន្ថែមសោ</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>ទាំងអស់</translation>
+    </message>
+    <message>
+        <source>An OpenPGP public key block, an SSH public key line (ssh-ed25519 or ssh-rsa) or an X.509 certificate (PEM). Never a private key.</source>
+        <translation>ប្លុកសោសាធារណៈ OpenPGP បន្ទាត់សោសាធារណៈ SSH (ssh-ed25519 ឬ ssh-rsa) ឬវិញ្ញាបនបត្រ X.509 (PEM)។ មិនដែលជាសោឯកជនទេ។</translation>
+    </message>
+    <message>
+        <source>As rendered</source>
+        <translation>ដូចដែលបានបង្ហាញ</translation>
+    </message>
+    <message>
+        <source>Attribute</source>
+        <translation>លក្ខណៈ</translation>
+    </message>
+    <message>
+        <source>Audit</source>
+        <translation>សវនកម្ម</translation>
+    </message>
+    <message>
+        <source>Back up the secret store key</source>
+        <translation>បម្រុងទុកសោនៃកន្លែងរក្សាទុកសម្ងាត់</translation>
+    </message>
+    <message>
+        <source>Check</source>
+        <translation>ការពិនិត្យ</translation>
+    </message>
+    <message>
+        <source>Choose a driver and a kind of key.</source>
+        <translation>ជ្រើសរើសកម្មវិធីបញ្ជា និងប្រភេទសោ។</translation>
+    </message>
+    <message>
+        <source>Choose the kind of key and paste its public part.</source>
+        <translation>ជ្រើសរើសប្រភេទសោ ហើយបិទភ្ជាប់ផ្នែកសាធារណៈរបស់វា។</translation>
+    </message>
+    <message>
+        <source>Class</source>
+        <translation>ថ្នាក់</translation>
+    </message>
+    <message>
+        <source>Class attributes, form submissions and values of extensions stored encrypted, readable only with the policy encryption/decrypt. The keys live in the secret store.</source>
+        <translation>លក្ខណៈថ្នាក់ ការដាក់ស្នើទម្រង់ និងតម្លៃនៃផ្នែកបន្ថែម ត្រូវបានរក្សាទុកជាទម្រង់អ៊ិនគ្រីប អាចអានបានតែជាមួយគោលការណ៍ encryption/decrypt ប៉ុណ្ណោះ។ សោស្ថិតនៅក្នុងកន្លែងរក្សាទុកសម្ងាត់។</translation>
+    </message>
+    <message>
+        <source>Context</source>
+        <translation>បរិបទ</translation>
+    </message>
+    <message>
+        <source>Create the tables</source>
+        <translation>បង្កើតតារាង</translation>
+    </message>
+    <message>
+        <source>Default driver</source>
+        <translation>កម្មវិធីបញ្ជាលំនាំដើម</translation>
+    </message>
+    <message>
+        <source>Detail</source>
+        <translation>ព័ត៌មានលម្អិត</translation>
+    </message>
+    <message>
+        <source>Does</source>
+        <translation>អាចធ្វើ</translation>
+    </message>
+    <message>
+        <source>Driver</source>
+        <translation>កម្មវិធីបញ្ជា</translation>
+    </message>
+    <message>
+        <source>Drivers</source>
+        <translation>កម្មវិធីបញ្ជា</translation>
+    </message>
+    <message>
+        <source>E-mail search</source>
+        <translation>ការស្វែងរកអ៊ីមែល</translation>
+    </message>
+    <message>
+        <source>Encrypt the orders of this siteaccess</source>
+        <translation>អ៊ិនគ្រីបការបញ្ជាទិញនៃការចូលគេហទំព័រនេះ</translation>
+    </message>
+    <message>
+        <source>Encrypted class attributes</source>
+        <translation>លក្ខណៈថ្នាក់ដែលបានអ៊ិនគ្រីប</translation>
+    </message>
+    <message>
+        <source>Encryption</source>
+        <translation>ការអ៊ិនគ្រីប</translation>
+    </message>
+    <message>
+        <source>Encryption audit</source>
+        <translation>សវនកម្មការអ៊ិនគ្រីប</translation>
+    </message>
+    <message>
+        <source>Enter your password to change the shop encryption.</source>
+        <translation>បញ្ចូលពាក្យសម្ងាត់របស់អ្នក ដើម្បីផ្លាស់ប្តូរការអ៊ិនគ្រីបហាង។</translation>
+    </message>
+    <message>
+        <source>Every check passed</source>
+        <translation>ការពិនិត្យទាំងអស់បានជាប់</translation>
+    </message>
+    <message>
+        <source>Exact match only (customer list and lookups keep working)</source>
+        <translation>តែការផ្គូផ្គងពិតប្រាកដប៉ុណ្ណោះ (បញ្ជីអតិថិជន និងការស្វែងរកនៅតែដំណើរការ)</translation>
+    </message>
+    <message>
+        <source>Extra data of the account handler</source>
+        <translation>ទិន្នន័យបន្ថែមនៃកម្មវិធីគ្រប់គ្រងគណនី</translation>
+    </message>
+    <message>
+        <source>Fields</source>
+        <translation>វាល</translation>
+    </message>
+    <message>
+        <source>Fingerprint</source>
+        <translation>ស្នាមម្រាមដៃ</translation>
+    </message>
+    <message>
+        <source>Id</source>
+        <translation>លេខសម្គាល់</translation>
+    </message>
+    <message>
+        <source>If I switch it off: yes, decrypt the stored orders of this siteaccess</source>
+        <translation>ប្រសិនបើខ្ញុំបិទវា: បាទ/ចាស ឌិគ្រីបការបញ្ជាទិញដែលបានរក្សាទុកនៃការចូលគេហទំព័រនេះ</translation>
+    </message>
+    <message>
+        <source>Key</source>
+        <translation>សោ</translation>
+    </message>
+    <message>
+        <source>Key pair</source>
+        <translation>គូសោ</translation>
+    </message>
+    <message>
+        <source>Keys</source>
+        <translation>សោ</translation>
+    </message>
+    <message>
+        <source>Keys made, settings changed, values re-encrypted, and a summary of the decryptions of each request. Never a value, a key or an envelope. The same lines are in %file.</source>
+        <translation>សោដែលបានបង្កើត ការកំណត់ដែលបានផ្លាស់ប្តូរ តម្លៃដែលបានអ៊ិនគ្រីបឡើងវិញ និងសេចក្តីសង្ខេបនៃការឌិគ្រីបរបស់សំណើនីមួយៗ។ មិនដែលមានតម្លៃ សោ ឬស្រោមទេ។ បន្ទាត់ដដែលមាននៅក្នុង %file។</translation>
+    </message>
+    <message>
+        <source>Kind</source>
+        <translation>ប្រភេទ</translation>
+    </message>
+    <message>
+        <source>Label</source>
+        <translation>ស្លាក</translation>
+    </message>
+    <message>
+        <source>Made</source>
+        <translation>បានបង្កើត</translation>
+    </message>
+    <message>
+        <source>Make a key</source>
+        <translation>បង្កើតសោ</translation>
+    </message>
+    <message>
+        <source>Make the key</source>
+        <translation>បង្កើតសោនេះ</translation>
+    </message>
+    <message>
+        <source>My encryption keys</source>
+        <translation>សោអ៊ិនគ្រីបរបស់ខ្ញុំ</translation>
+    </message>
+    <message>
+        <source>No class attribute is encrypted yet.</source>
+        <translation>មិនទាន់មានលក្ខណៈថ្នាក់ណាមួយត្រូវបានអ៊ិនគ្រីបនៅឡើយទេ។</translation>
+    </message>
+    <message>
+        <source>No key yet. The site key is made on the first encryption.</source>
+        <translation>មិនទាន់មានសោនៅឡើយទេ។ សោគេហទំព័រត្រូវបានបង្កើតនៅពេលអ៊ិនគ្រីបលើកដំបូង។</translation>
+    </message>
+    <message>
+        <source>No record yet.</source>
+        <translation>មិនទាន់មានកំណត់ត្រានៅឡើយទេ។</translation>
+    </message>
+    <message>
+        <source>Not a public key of that kind.</source>
+        <translation>មិនមែនជាសោសាធារណៈនៃប្រភេទនោះទេ។</translation>
+    </message>
+    <message>
+        <source>Not kept</source>
+        <translation>មិនរក្សាទុក</translation>
+    </message>
+    <message>
+        <source>Noted: the secret store key is backed up.</source>
+        <translation>បានកត់ត្រា: សោនៃកន្លែងរក្សាទុកសម្ងាត់ត្រូវបានបម្រុងទុក។</translation>
+    </message>
+    <message>
+        <source>Operation</source>
+        <translation>ប្រតិបត្តិការ</translation>
+    </message>
+    <message>
+        <source>Option texts of basket and order items (e.g. an engraving)</source>
+        <translation>អត្ថបទជម្រើសនៃធាតុកន្ត្រក និងការបញ្ជាទិញ (ឧ. ការឆ្លាក់)</translation>
+    </message>
+    <message>
+        <source>Order mails</source>
+        <translation>អ៊ីមែលការបញ្ជាទិញ</translation>
+    </message>
+    <message>
+        <source>Order mails to receivers without a key</source>
+        <translation>អ៊ីមែលការបញ្ជាទិញទៅអ្នកទទួលដែលគ្មានសោ</translation>
+    </message>
+    <message>
+        <source>Owner</source>
+        <translation>ម្ចាស់</translation>
+    </message>
+    <message>
+        <source>PHP</source>
+        <translation>PHP</translation>
+    </message>
+    <message>
+        <source>Pages with decrypted values</source>
+        <translation>ទំព័រដែលមានតម្លៃបានឌិគ្រីប</translation>
+    </message>
+    <message>
+        <source>Public key</source>
+        <translation>សោសាធារណៈ</translation>
+    </message>
+    <message>
+        <source>Remove personal data after (days, 0: keep)</source>
+        <translation>លុបទិន្នន័យផ្ទាល់ខ្លួនបន្ទាប់ពី (ថ្ងៃ, 0: រក្សាទុក)</translation>
+    </message>
+    <message>
+        <source>Result</source>
+        <translation>លទ្ធផល</translation>
+    </message>
+    <message>
+        <source>Retention</source>
+        <translation>ការរក្សាទុក</translation>
+    </message>
+    <message>
+        <source>Retire</source>
+        <translation>ឈប់ប្រើ</translation>
+    </message>
+    <message>
+        <source>Revoke</source>
+        <translation>ដកហូត</translation>
+    </message>
+    <message>
+        <source>Run the self-test</source>
+        <translation>ដំណើរការការធ្វើតេស្តខ្លួនឯង</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>រក្សាទុក</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>ការស្វែងរក</translation>
+    </message>
+    <message>
+        <source>Secret</source>
+        <translation>សម្ងាត់</translation>
+    </message>
+    <message>
+        <source>Secret parts are in the secret store and never shown. A retired key still decrypts what it encrypted.</source>
+        <translation>ផ្នែកសម្ងាត់ស្ថិតនៅក្នុងកន្លែងរក្សាទុកសម្ងាត់ ហើយមិនដែលត្រូវបានបង្ហាញទេ។ សោដែលឈប់ប្រើនៅតែឌិគ្រីបអ្វីដែលវាបានអ៊ិនគ្រីប។</translation>
+    </message>
+    <message>
+        <source>Secret store</source>
+        <translation>កន្លែងរក្សាទុកសម្ងាត់</translation>
+    </message>
+    <message>
+        <source>Secret: encrypts and decrypts (the site key). Key pair: anyone with the public part encrypts, only this site decrypts. Signing: signatures.</source>
+        <translation>សម្ងាត់: អ៊ិនគ្រីប និងឌិគ្រីប (សោគេហទំព័រ)។ គូសោ: អ្នកណាដែលមានផ្នែកសាធារណៈអាចអ៊ិនគ្រីប មានតែគេហទំព័រនេះទេដែលឌិគ្រីប។ ការចុះហត្ថលេខា: ហត្ថលេខា។</translation>
+    </message>
+    <message>
+        <source>Self-test</source>
+        <translation>ការធ្វើតេស្តខ្លួនឯង</translation>
+    </message>
+    <message>
+        <source>Setup</source>
+        <translation>ការរៀបចំ</translation>
+    </message>
+    <message>
+        <source>Shop encryption</source>
+        <translation>ការអ៊ិនគ្រីបហាង</translation>
+    </message>
+    <message>
+        <source>Shop encryption of %siteaccess</source>
+        <translation>ការអ៊ិនគ្រីបហាងនៃ %siteaccess</translation>
+    </message>
+    <message>
+        <source>Signing</source>
+        <translation>ការចុះហត្ថលេខា</translation>
+    </message>
+    <message>
+        <source>Site key</source>
+        <translation>សោគេហទំព័រ</translation>
+    </message>
+    <message>
+        <source>Siteaccess</source>
+        <translation>ការចូលគេហទំព័រ</translation>
+    </message>
+    <message>
+        <source>Siteaccesses</source>
+        <translation>ការចូលគេហទំព័រ</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>ស្ថានភាព</translation>
+    </message>
+    <message>
+        <source>Switching off decrypts the stored orders of %siteaccess. Tick the confirmation to do it.</source>
+        <translation>ការបិទនឹងឌិគ្រីបការបញ្ជាទិញដែលបានរក្សាទុកនៃ %siteaccess។ សូមធីកការបញ្ជាក់ ដើម្បីធ្វើវា។</translation>
+    </message>
+    <message>
+        <source>Switching on encrypts the existing orders too, in the background when the job queue runs. Payment gateways and order mails get the order before it is stored.</source>
+        <translation>ការបើកនឹងអ៊ិនគ្រីបការបញ្ជាទិញដែលមានស្រាប់ផងដែរ នៅផ្ទៃខាងក្រោយ នៅពេលជួរការងារដំណើរការ។ ច្រកទូទាត់ប្រាក់ និងអ៊ីមែលការបញ្ជាទិញទទួលបានការបញ្ជាទិញ មុនពេលវាត្រូវបានរក្សាទុក។</translation>
+    </message>
+    <message>
+        <source>Tables are missing</source>
+        <translation>តារាងបាត់</translation>
+    </message>
+    <message>
+        <source>That is a private key. Paste only the public key; keep the private key to yourself.</source>
+        <translation>នោះជាសោឯកជន។ សូមបិទភ្ជាប់តែសោសាធារណៈប៉ុណ្ណោះ; រក្សាសោឯកជនសម្រាប់ខ្លួនអ្នក។</translation>
+    </message>
+    <message>
+        <source>The encryption system needs its tables and the secret store. ./console exp:upgrade --apply creates them, or:</source>
+        <translation>ប្រព័ន្ធអ៊ិនគ្រីបត្រូវការតារាងរបស់វា និងកន្លែងរក្សាទុកសម្ងាត់។ ./console exp:upgrade --apply បង្កើតវា ឬ:</translation>
+    </message>
+    <message>
+        <source>The existing orders are rewritten in the background (Setup &gt; Job queue).</source>
+        <translation>ការបញ្ជាទិញដែលមានស្រាប់ត្រូវបានសរសេរឡើងវិញនៅផ្ទៃខាងក្រោយ (ការរៀបចំ &gt; ជួរការងារ)។</translation>
+    </message>
+    <message>
+        <source>The key %id is retired: it still decrypts what it encrypted, nothing new is encrypted with it.</source>
+        <translation>សោ %id ត្រូវបានឈប់ប្រើ: វានៅតែឌិគ្រីបអ្វីដែលវាបានអ៊ិនគ្រីប គ្មានអ្វីថ្មីត្រូវបានអ៊ិនគ្រីបជាមួយវាទេ។</translation>
+    </message>
+    <message>
+        <source>The key %id was added.</source>
+        <translation>សោ %id ត្រូវបានបន្ថែម។</translation>
+    </message>
+    <message>
+        <source>The key %id was made. Its secret part is in the secret store: back up the secret store key with the database.</source>
+        <translation>សោ %id ត្រូវបានបង្កើត។ ផ្នែកសម្ងាត់របស់វាស្ថិតនៅក្នុងកន្លែងរក្សាទុកសម្ងាត់: សូមបម្រុងទុកសោនៃកន្លែងរក្សាទុកសម្ងាត់ជាមួយមូលដ្ឋានទិន្នន័យ។</translation>
+    </message>
+    <message>
+        <source>The key %id was revoked: nothing is encrypted to it any more.</source>
+        <translation>សោ %id ត្រូវបានដកហូត: គ្មានអ្វីត្រូវបានអ៊ិនគ្រីបសម្រាប់វាទៀតទេ។</translation>
+    </message>
+    <message>
+        <source>The key %key was made automatically. Every encrypted value depends on the secret store key (EXP_SECRET_KEY or var/secrets/exp_secret.key): keep a copy of it with every database backup, in a safe place of its own.</source>
+        <translation>សោ %key ត្រូវបានបង្កើតដោយស្វ័យប្រវត្តិ។ តម្លៃដែលបានអ៊ិនគ្រីបនីមួយៗពឹងផ្អែកលើសោនៃកន្លែងរក្សាទុកសម្ងាត់ (EXP_SECRET_KEY ឬ var/secrets/exp_secret.key): សូមរក្សាច្បាប់ចម្លងរបស់វាជាមួយការបម្រុងទុកមូលដ្ឋានទិន្នន័យនីមួយៗ នៅកន្លែងសុវត្ថិភាពដាច់ដោយឡែក។</translation>
+    </message>
+    <message>
+        <source>The key could not be kept.</source>
+        <translation>មិនអាចរក្សាទុកសោបានទេ។</translation>
+    </message>
+    <message>
+        <source>The key could not be made: %reason</source>
+        <translation>មិនអាចបង្កើតសោបានទេ: %reason</translation>
+    </message>
+    <message>
+        <source>The key is backed up</source>
+        <translation>សោត្រូវបានបម្រុងទុក</translation>
+    </message>
+    <message>
+        <source>The personal data of the orders of a shop siteaccess stored encrypted under its own key. Off by default; one switch per siteaccess.</source>
+        <translation>ទិន្នន័យផ្ទាល់ខ្លួននៃការបញ្ជាទិញរបស់ការចូលគេហទំព័រហាង ត្រូវបានរក្សាទុកជាទម្រង់អ៊ិនគ្រីបក្រោមសោផ្ទាល់ខ្លួនរបស់វា។ បិទតាមលំនាំដើម; កុងតាក់មួយសម្រាប់ការចូលគេហទំព័រនីមួយៗ។</translation>
+    </message>
+    <message>
+        <source>The settings could not be written: %reason</source>
+        <translation>មិនអាចសរសេរការកំណត់បានទេ: %reason</translation>
+    </message>
+    <message>
+        <source>The shop encryption of %siteaccess was saved.</source>
+        <translation>ការអ៊ិនគ្រីបហាងនៃ %siteaccess ត្រូវបានរក្សាទុក។</translation>
+    </message>
+    <message>
+        <source>The siteaccess’s own key (made on first use)</source>
+        <translation>សោផ្ទាល់ខ្លួនរបស់ការចូលគេហទំព័រ (បង្កើតនៅពេលប្រើលើកដំបូង)</translation>
+    </message>
+    <message>
+        <source>The table exp_encryption_audit is missing: ./console exp:upgrade --apply.</source>
+        <translation>តារាង exp_encryption_audit បាត់: ./console exp:upgrade --apply។</translation>
+    </message>
+    <message>
+        <source>The tables were created.</source>
+        <translation>តារាងត្រូវបានបង្កើត។</translation>
+    </message>
+    <message>
+        <source>Tick the box beside the key to retire it.</source>
+        <translation>ធីកប្រអប់នៅជាប់សោ ដើម្បីឈប់ប្រើវា។</translation>
+    </message>
+    <message>
+        <source>Time</source>
+        <translation>ពេលវេលា</translation>
+    </message>
+    <message>
+        <source>Turned on with the Encrypt checkbox of the class edit. ./console exp:encryption:reencrypt --class-attribute=&lt;id&gt; --apply encrypts the values stored before.</source>
+        <translation>បើកដោយប្រអប់ធីក អ៊ិនគ្រីប នៃការកែសម្រួលថ្នាក់។ ./console exp:encryption:reencrypt --class-attribute=&lt;id&gt; --apply អ៊ិនគ្រីបតម្លៃដែលបានរក្សាទុកពីមុន។</translation>
+    </message>
+    <message>
+        <source>User</source>
+        <translation>អ្នកប្រើ</translation>
+    </message>
+    <message>
+        <source>Uses</source>
+        <translation>ប្រើ</translation>
+    </message>
+    <message>
+        <source>Values</source>
+        <translation>តម្លៃ</translation>
+    </message>
+    <message>
+        <source>When</source>
+        <translation>ពេលណា</translation>
+    </message>
+    <message>
+        <source>Yes, retire %id</source>
+        <translation>បាទ/ចាស ឈប់ប្រើ %id</translation>
+    </message>
+    <message>
+        <source>You have no key yet.</source>
+        <translation>អ្នកមិនទាន់មានសោនៅឡើយទេ។</translation>
+    </message>
+    <message>
+        <source>Your password (verify it’s you)</source>
+        <translation>ពាក្យសម្ងាត់របស់អ្នក (បញ្ជាក់ថាជាអ្នក)</translation>
+    </message>
+    <message>
+        <source>Your public keys: mail and values for you are encrypted to them, and only you can read them with your private key.</source>
+        <translation>សោសាធារណៈរបស់អ្នក: អ៊ីមែល និងតម្លៃសម្រាប់អ្នកត្រូវបានអ៊ិនគ្រីបសម្រាប់វា ហើយមានតែអ្នកទេដែលអាចអានវាដោយសោឯកជនរបស់អ្នក។</translation>
+    </message>
+    <message>
+        <source>active</source>
+        <translation>សកម្ម</translation>
+    </message>
+    <message>
+        <source>and the table exp_encryption_audit</source>
+        <translation>និងតារាង exp_encryption_audit</translation>
+    </message>
+    <message>
+        <source>as rendered</source>
+        <translation>ដូចដែលបានបង្ហាញ</translation>
+    </message>
+    <message>
+        <source>available</source>
+        <translation>មាន</translation>
+    </message>
+    <message>
+        <source>cached like any page</source>
+        <translation>រក្សាទុកក្នុងឃ្លាំងសម្ងាត់ដូចទំព័រណាមួយ</translation>
+    </message>
+    <message>
+        <source>encrypted or notice</source>
+        <translation>បានអ៊ិនគ្រីប ឬសេចក្តីជូនដំណឹង</translation>
+    </message>
+    <message>
+        <source>exact match only</source>
+        <translation>តែការផ្គូផ្គងពិតប្រាកដប៉ុណ្ណោះ</translation>
+    </message>
+    <message>
+        <source>fail</source>
+        <translation>បរាជ័យ</translation>
+    </message>
+    <message>
+        <source>kept</source>
+        <translation>បានរក្សាទុក</translation>
+    </message>
+    <message>
+        <source>kept by no cache</source>
+        <translation>គ្មានឃ្លាំងសម្ងាត់ណារក្សាទុកទេ</translation>
+    </message>
+    <message>
+        <source>kept by the browser only</source>
+        <translation>រក្សាទុកដោយកម្មវិធីរុករកតែប៉ុណ្ណោះ</translation>
+    </message>
+    <message>
+        <source>key file</source>
+        <translation>ឯកសារសោ</translation>
+    </message>
+    <message>
+        <source>made on the first encryption</source>
+        <translation>បង្កើតនៅពេលអ៊ិនគ្រីបលើកដំបូង</translation>
+    </message>
+    <message>
+        <source>missing</source>
+        <translation>បាត់</translation>
+    </message>
+    <message>
+        <source>not available</source>
+        <translation>មិនមាន</translation>
+    </message>
+    <message>
+        <source>not indexed</source>
+        <translation>មិនធ្វើលិបិក្រម</translation>
+    </message>
+    <message>
+        <source>off</source>
+        <translation>បិទ</translation>
+    </message>
+    <message>
+        <source>off: nothing new is encrypted</source>
+        <translation>បិទ: គ្មានអ្វីថ្មីត្រូវបានអ៊ិនគ្រីបទេ</translation>
+    </message>
+    <message>
+        <source>on</source>
+        <translation>បើក</translation>
+    </message>
+    <message>
+        <source>pass</source>
+        <translation>ជាប់</translation>
+    </message>
+    <message>
+        <source>plain text</source>
+        <translation>អត្ថបទធម្មតា</translation>
+    </message>
+    <message>
+        <source>ready</source>
+        <translation>រួចរាល់</translation>
+    </message>
+    <message>
+        <source>retired</source>
+        <translation>ឈប់ប្រើ</translation>
+    </message>
+    <message>
+        <source>revoked</source>
+        <translation>បានដកហូត</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/encryption</name>
+    <message>
+        <source>This value is encrypted. Sign in to read it: %url</source>
+        <translation>តម្លៃនេះត្រូវបានអ៊ិនគ្រីប។ ចូលដើម្បីអានវា: %url</translation>
+    </message>
+    <message>
+        <source>Your order %number was received. Its details are kept encrypted; read them after signing in: %url</source>
+        <translation>ការបញ្ជាទិញ %number របស់អ្នកត្រូវបានទទួល។ ព័ត៌មានលម្អិតរបស់វាត្រូវបានរក្សាទុកជាទម្រង់អ៊ិនគ្រីប; អានវាបន្ទាប់ពីចូល: %url</translation>
     </message>
 </context>
 </TS>

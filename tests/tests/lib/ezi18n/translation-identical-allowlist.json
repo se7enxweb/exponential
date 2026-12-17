@@ -1091,7 +1091,8 @@
         "Formats": "Setup > Image aliases: code word or name kept as in English",
         "In settings/override": "Setup > Image aliases: code word or name kept as in English",
         "Chat": "Dutch word for chat is chat",
-        "Push": "push notifications are push in Dutch"
+        "Push": "push notifications are push in Dutch",
+        "Context": "Context is the Dutch word for context, spelled the same"
     },
     "esl-ES": {
         "Cookie": "Spanish uses the loanword cookie for HTTP cookies",
@@ -5193,7 +5194,9 @@
         "Original: %width x %height, %type": "Setup > Image aliases: code word, unit or product name, same in this language",
         "Status": "Status is the Romanian word for status, spelled the same",
         "Chat": "Standard loanword in Romanian",
-        "SMS": "Acronym kept unchanged in Romanian"
+        "SMS": "Acronym kept unchanged in Romanian",
+        "Context": "Context is the Romanian word for context, spelled the same",
+        "Secret": "Secret is the Romanian word for a secret, spelled the same"
     },
     "sqi-AL": {
         "#level1 - #level2": "format placeholders only",
@@ -6103,7 +6106,8 @@
         "resync": "Setup > Image aliases: code word, setting value, unit or product name kept as is",
         "Original: %width x %height, %type": "Setup > Image aliases: code word, setting value, unit or product name kept as is",
         "Formats": "Setup > Image aliases: code word, setting value, unit or product name kept as is",
-        "SMS": "Acronym kept unchanged in Catalan"
+        "SMS": "Acronym kept unchanged in Catalan",
+        "Context": "Context is the Catalan word for context, spelled the same"
     },
     "srp-RS": {
         "GitHub Actions workflow": "product name kept",
@@ -21190,7 +21194,8 @@
         "Job": "Setup > Image aliases: international term or code word, the same in the language",
         "Original: %width x %height, %type": "Setup > Image aliases: international term or code word, the same in the language",
         "Chat": "loanword in standard use",
-        "SMS": "internationally used acronym kept by the language"
+        "SMS": "internationally used acronym kept by the language",
+        "Detail": "Detail is the Luxembourgish word for detail, spelled the same"
     },
     "run-BI": {
         "GitHub Actions workflow": "product name kept",
@@ -23602,7 +23607,10 @@
         "secret %name": "Setup > Image aliases: setting value, unit or word written the same in this language",
         "Original: %width x %height, %type": "Setup > Image aliases: Original is the same word in Romansh",
         "Formats": "Setup > Image aliases: same word in Romansh",
-        "SMS": "international acronym kept as written in this language"
+        "SMS": "international acronym kept as written in this language",
+        "Context": "Context is the Romansh word for context, spelled the same",
+        "Drivers": "Drivers is the Romansh plural of driver as the catalogue uses it for software drivers",
+        "Secret": "Secret is the Romansh word for a secret, spelled the same"
     },
     "hsb-DE": {
         "GitHub Actions workflow": "the name of the GitHub product, kept in English",

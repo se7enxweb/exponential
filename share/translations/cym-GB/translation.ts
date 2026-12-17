@@ -676,6 +676,34 @@
         <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
         <translation>Pan fyddwch yn pwyso Iawn, bydd y meysydd hyn yn gadael y dosbarth. Mae cleientiaid yr API cynnwys a GraphQL yn eu cadw fel meysydd anghymeradwy sy&apos;n darllen null tan y rhyddhad nesaf, yna maen nhw&apos;n diflannu:</translation>
     </message>
+    <message>
+        <source>Encrypt</source>
+        <translation>Amgryptio</translation>
+    </message>
+    <message>
+        <source>Exact match only</source>
+        <translation>Cyfateb union yn unig</translation>
+    </message>
+    <message>
+        <source>Not indexed</source>
+        <translation>Heb ei fynegeio</translation>
+    </message>
+    <message>
+        <source>Plain text (the index is not encrypted)</source>
+        <translation>Testun plaen (nid yw'r mynegai wedi'i amgryptio)</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Chwilio</translation>
+    </message>
+    <message>
+        <source>Store the values of this attribute encrypted. Only users with the policy encryption/decrypt see them; search, sorting and object names do not use them.</source>
+        <translation>Storio gwerthoedd y briodoledd hon wedi'u hamgryptio. Dim ond defnyddwyr sydd â'r polisi encryption/decrypt sy'n eu gweld; nid yw chwilio, trefnu nac enwau gwrthrychau yn eu defnyddio.</translation>
+    </message>
+    <message>
+        <source>What the search index gets of an encrypted value.</source>
+        <translation>Beth mae'r mynegai chwilio yn ei gael o werth wedi'i amgryptio.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>
@@ -15536,6 +15564,14 @@ Sylwer: ni fydd y pecynnau'n cael eu dadosod.</translation>
     <message>
         <source>What the installation reports to install.exponential.earth, the last report, and the switch.</source>
         <translation>Yr hyn y mae'r gosodiad yn ei adrodd i install.exponential.earth, yr adroddiad diwethaf, a'r switsh.</translation>
+    </message>
+    <message>
+        <source>Encrypted attributes and form submissions, the keys, the drivers, the self-test and the audit.</source>
+        <translation>Priodoleddau a chyflwyniadau ffurflenni wedi'u hamgryptio, yr allweddi, y gyrwyr, yr hunanbrawf a'r archwiliad.</translation>
+    </message>
+    <message>
+        <source>Encryption</source>
+        <translation>Amgryptio</translation>
     </message>
 </context>
 <context>
@@ -87993,6 +88029,580 @@ Bydd angen i chi newid dosbarth y nod gan ddefnyddio'r swyddogaeth cyfnewid.</tr
     <message>
         <source>The setting could not be written to %file.</source>
         <translation>Nid oedd modd ysgrifennu'r gosodiad i %file.</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/encryption</name>
+    <message>
+        <source>%count checks failed</source>
+        <translation>Methodd %count gwiriad</translation>
+    </message>
+    <message>
+        <source>%count orders wait: ./console exp:encryption:shop:reencrypt --shop=%siteaccess --apply</source>
+        <translation>Mae %count archeb yn aros: ./console exp:encryption:shop:reencrypt --shop=%siteaccess --apply</translation>
+    </message>
+    <message>
+        <source>%count orders were rewritten.</source>
+        <translation>Ailysgrifennwyd %count archeb.</translation>
+    </message>
+    <message>
+        <source>%count records</source>
+        <translation>%count cofnod</translation>
+    </message>
+    <message>
+        <source>%days days</source>
+        <translation>%days diwrnod</translation>
+    </message>
+    <message>
+        <source>A notice with a link</source>
+        <translation>Hysbysiad gyda dolen</translation>
+    </message>
+    <message>
+        <source>Account data: name, e-mail, addresses, phone, company, VAT id</source>
+        <translation>Data cyfrif: enw, e-bost, cyfeiriadau, ffôn, cwmni, rhif TAW</translation>
+    </message>
+    <message>
+        <source>Add a public key</source>
+        <translation>Ychwanegu allwedd gyhoeddus</translation>
+    </message>
+    <message>
+        <source>Add the key</source>
+        <translation>Ychwanegu'r allwedd</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Y cyfan</translation>
+    </message>
+    <message>
+        <source>An OpenPGP public key block, an SSH public key line (ssh-ed25519 or ssh-rsa) or an X.509 certificate (PEM). Never a private key.</source>
+        <translation>Bloc allwedd gyhoeddus OpenPGP, llinell allwedd gyhoeddus SSH (ssh-ed25519 neu ssh-rsa) neu dystysgrif X.509 (PEM). Byth allwedd breifat.</translation>
+    </message>
+    <message>
+        <source>As rendered</source>
+        <translation>Fel y'i rendrwyd</translation>
+    </message>
+    <message>
+        <source>Attribute</source>
+        <translation>Priodoledd</translation>
+    </message>
+    <message>
+        <source>Audit</source>
+        <translation>Archwilio</translation>
+    </message>
+    <message>
+        <source>Back up the secret store key</source>
+        <translation>Gwneud copi wrth gefn o allwedd y storfa gyfrinachau</translation>
+    </message>
+    <message>
+        <source>Check</source>
+        <translation>Gwiriad</translation>
+    </message>
+    <message>
+        <source>Choose a driver and a kind of key.</source>
+        <translation>Dewiswch yrrwr a math o allwedd.</translation>
+    </message>
+    <message>
+        <source>Choose the kind of key and paste its public part.</source>
+        <translation>Dewiswch y math o allwedd a gludwch ei rhan gyhoeddus.</translation>
+    </message>
+    <message>
+        <source>Class</source>
+        <translation>Dosbarth</translation>
+    </message>
+    <message>
+        <source>Class attributes, form submissions and values of extensions stored encrypted, readable only with the policy encryption/decrypt. The keys live in the secret store.</source>
+        <translation>Priodoleddau dosbarth, cyflwyniadau ffurflenni a gwerthoedd estyniadau wedi'u storio wedi'u hamgryptio, yn ddarllenadwy gyda'r polisi encryption/decrypt yn unig. Mae'r allweddi yn y storfa gyfrinachau.</translation>
+    </message>
+    <message>
+        <source>Context</source>
+        <translation>Cyd-destun</translation>
+    </message>
+    <message>
+        <source>Create the tables</source>
+        <translation>Creu'r tablau</translation>
+    </message>
+    <message>
+        <source>Default driver</source>
+        <translation>Gyrrwr diofyn</translation>
+    </message>
+    <message>
+        <source>Detail</source>
+        <translation>Manylion</translation>
+    </message>
+    <message>
+        <source>Does</source>
+        <translation>Yn gwneud</translation>
+    </message>
+    <message>
+        <source>Driver</source>
+        <translation>Gyrrwr</translation>
+    </message>
+    <message>
+        <source>Drivers</source>
+        <translation>Gyrwyr</translation>
+    </message>
+    <message>
+        <source>E-mail search</source>
+        <translation>Chwilio e-bost</translation>
+    </message>
+    <message>
+        <source>Encrypt the orders of this siteaccess</source>
+        <translation>Amgryptio archebion y mynediad i'r wefan hwn</translation>
+    </message>
+    <message>
+        <source>Encrypted class attributes</source>
+        <translation>Priodoleddau dosbarth wedi'u hamgryptio</translation>
+    </message>
+    <message>
+        <source>Encryption</source>
+        <translation>Amgryptio</translation>
+    </message>
+    <message>
+        <source>Encryption audit</source>
+        <translation>Archwiliad amgryptio</translation>
+    </message>
+    <message>
+        <source>Enter your password to change the shop encryption.</source>
+        <translation>Rhowch eich cyfrinair i newid amgryptio'r siop.</translation>
+    </message>
+    <message>
+        <source>Every check passed</source>
+        <translation>Llwyddodd pob gwiriad</translation>
+    </message>
+    <message>
+        <source>Exact match only (customer list and lookups keep working)</source>
+        <translation>Cyfateb union yn unig (mae'r rhestr cwsmeriaid a'r chwiliadau'n dal i weithio)</translation>
+    </message>
+    <message>
+        <source>Extra data of the account handler</source>
+        <translation>Data ychwanegol y triniwr cyfrifon</translation>
+    </message>
+    <message>
+        <source>Fields</source>
+        <translation>Meysydd</translation>
+    </message>
+    <message>
+        <source>Fingerprint</source>
+        <translation>Ôl bys</translation>
+    </message>
+    <message>
+        <source>Id</source>
+        <translation>ID</translation>
+    </message>
+    <message>
+        <source>If I switch it off: yes, decrypt the stored orders of this siteaccess</source>
+        <translation>Os byddaf yn ei ddiffodd: ie, dadgryptio archebion storiedig y mynediad i'r wefan hwn</translation>
+    </message>
+    <message>
+        <source>Key</source>
+        <translation>Allwedd</translation>
+    </message>
+    <message>
+        <source>Key pair</source>
+        <translation>Pâr allweddi</translation>
+    </message>
+    <message>
+        <source>Keys</source>
+        <translation>Allweddi</translation>
+    </message>
+    <message>
+        <source>Keys made, settings changed, values re-encrypted, and a summary of the decryptions of each request. Never a value, a key or an envelope. The same lines are in %file.</source>
+        <translation>Allweddi a wnaed, gosodiadau a newidiwyd, gwerthoedd a ail-amgryptiwyd, a chrynodeb o ddadgryptiadau pob cais. Byth werth, allwedd nac amlen. Mae'r un llinellau yn %file.</translation>
+    </message>
+    <message>
+        <source>Kind</source>
+        <translation>Math</translation>
+    </message>
+    <message>
+        <source>Label</source>
+        <translation>Label</translation>
+    </message>
+    <message>
+        <source>Made</source>
+        <translation>Gwnaed</translation>
+    </message>
+    <message>
+        <source>Make a key</source>
+        <translation>Gwneud allwedd</translation>
+    </message>
+    <message>
+        <source>Make the key</source>
+        <translation>Gwneud yr allwedd</translation>
+    </message>
+    <message>
+        <source>My encryption keys</source>
+        <translation>Fy allweddi amgryptio</translation>
+    </message>
+    <message>
+        <source>No class attribute is encrypted yet.</source>
+        <translation>Nid oes priodoledd dosbarth wedi'i hamgryptio eto.</translation>
+    </message>
+    <message>
+        <source>No key yet. The site key is made on the first encryption.</source>
+        <translation>Dim allwedd eto. Gwneir allwedd y wefan ar yr amgryptiad cyntaf.</translation>
+    </message>
+    <message>
+        <source>No record yet.</source>
+        <translation>Dim cofnod eto.</translation>
+    </message>
+    <message>
+        <source>Not a public key of that kind.</source>
+        <translation>Nid yw'n allwedd gyhoeddus o'r math hwnnw.</translation>
+    </message>
+    <message>
+        <source>Not kept</source>
+        <translation>Heb ei chadw</translation>
+    </message>
+    <message>
+        <source>Noted: the secret store key is backed up.</source>
+        <translation>Nodwyd: mae copi wrth gefn o allwedd y storfa gyfrinachau.</translation>
+    </message>
+    <message>
+        <source>Operation</source>
+        <translation>Gweithrediad</translation>
+    </message>
+    <message>
+        <source>Option texts of basket and order items (e.g. an engraving)</source>
+        <translation>Testunau opsiynau eitemau basged ac archeb (e.e. ysgythriad)</translation>
+    </message>
+    <message>
+        <source>Order mails</source>
+        <translation>E-byst archeb</translation>
+    </message>
+    <message>
+        <source>Order mails to receivers without a key</source>
+        <translation>E-byst archeb i dderbynwyr heb allwedd</translation>
+    </message>
+    <message>
+        <source>Owner</source>
+        <translation>Perchennog</translation>
+    </message>
+    <message>
+        <source>PHP</source>
+        <translation>PHP</translation>
+    </message>
+    <message>
+        <source>Pages with decrypted values</source>
+        <translation>Tudalennau â gwerthoedd wedi'u dadgryptio</translation>
+    </message>
+    <message>
+        <source>Public key</source>
+        <translation>Allwedd gyhoeddus</translation>
+    </message>
+    <message>
+        <source>Remove personal data after (days, 0: keep)</source>
+        <translation>Dileu data personol ar ôl (dyddiau, 0: cadw)</translation>
+    </message>
+    <message>
+        <source>Result</source>
+        <translation>Canlyniad</translation>
+    </message>
+    <message>
+        <source>Retention</source>
+        <translation>Cyfnod cadw</translation>
+    </message>
+    <message>
+        <source>Retire</source>
+        <translation>Rhoi o'r neilltu</translation>
+    </message>
+    <message>
+        <source>Revoke</source>
+        <translation>Dirymu</translation>
+    </message>
+    <message>
+        <source>Run the self-test</source>
+        <translation>Rhedeg yr hunanbrawf</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Cadw</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Chwilio</translation>
+    </message>
+    <message>
+        <source>Secret</source>
+        <translation>Cyfrinach</translation>
+    </message>
+    <message>
+        <source>Secret parts are in the secret store and never shown. A retired key still decrypts what it encrypted.</source>
+        <translation>Mae'r rhannau cyfrinachol yn y storfa gyfrinachau ac ni chânt eu dangos byth. Mae allwedd a roddwyd o'r neilltu yn dal i ddadgryptio'r hyn a amgryptiodd.</translation>
+    </message>
+    <message>
+        <source>Secret store</source>
+        <translation>Storfa gyfrinachau</translation>
+    </message>
+    <message>
+        <source>Secret: encrypts and decrypts (the site key). Key pair: anyone with the public part encrypts, only this site decrypts. Signing: signatures.</source>
+        <translation>Cyfrinach: yn amgryptio ac yn dadgryptio (allwedd y wefan). Pâr allweddi: mae unrhyw un â'r rhan gyhoeddus yn amgryptio, dim ond y wefan hon sy'n dadgryptio. Llofnodi: llofnodion.</translation>
+    </message>
+    <message>
+        <source>Self-test</source>
+        <translation>Hunanbrawf</translation>
+    </message>
+    <message>
+        <source>Setup</source>
+        <translation>Gosod</translation>
+    </message>
+    <message>
+        <source>Shop encryption</source>
+        <translation>Amgryptio'r siop</translation>
+    </message>
+    <message>
+        <source>Shop encryption of %siteaccess</source>
+        <translation>Amgryptio siop %siteaccess</translation>
+    </message>
+    <message>
+        <source>Signing</source>
+        <translation>Llofnodi</translation>
+    </message>
+    <message>
+        <source>Site key</source>
+        <translation>Allwedd y wefan</translation>
+    </message>
+    <message>
+        <source>Siteaccess</source>
+        <translation>Mynediad i'r wefan</translation>
+    </message>
+    <message>
+        <source>Siteaccesses</source>
+        <translation>Mynediadau i'r wefan</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Cyflwr</translation>
+    </message>
+    <message>
+        <source>Switching off decrypts the stored orders of %siteaccess. Tick the confirmation to do it.</source>
+        <translation>Mae diffodd yn dadgryptio archebion storiedig %siteaccess. Ticiwch y cadarnhad i wneud hynny.</translation>
+    </message>
+    <message>
+        <source>Switching on encrypts the existing orders too, in the background when the job queue runs. Payment gateways and order mails get the order before it is stored.</source>
+        <translation>Mae troi ymlaen yn amgryptio'r archebion presennol hefyd, yn y cefndir pan fydd y ciw swyddi'n rhedeg. Mae pyrth talu ac e-byst archeb yn cael yr archeb cyn iddi gael ei storio.</translation>
+    </message>
+    <message>
+        <source>Tables are missing</source>
+        <translation>Mae tablau ar goll</translation>
+    </message>
+    <message>
+        <source>That is a private key. Paste only the public key; keep the private key to yourself.</source>
+        <translation>Allwedd breifat yw honno. Gludwch yr allwedd gyhoeddus yn unig; cadwch yr allwedd breifat i chi'ch hun.</translation>
+    </message>
+    <message>
+        <source>The encryption system needs its tables and the secret store. ./console exp:upgrade --apply creates them, or:</source>
+        <translation>Mae angen ei dablau a'r storfa gyfrinachau ar y system amgryptio. Mae ./console exp:upgrade --apply yn eu creu, neu:</translation>
+    </message>
+    <message>
+        <source>The existing orders are rewritten in the background (Setup &gt; Job queue).</source>
+        <translation>Ailysgrifennir yr archebion presennol yn y cefndir (Gosod &gt; Ciw swyddi).</translation>
+    </message>
+    <message>
+        <source>The key %id is retired: it still decrypts what it encrypted, nothing new is encrypted with it.</source>
+        <translation>Rhoddwyd yr allwedd %id o'r neilltu: mae'n dal i ddadgryptio'r hyn a amgryptiodd, ni chaiff dim newydd ei amgryptio â hi.</translation>
+    </message>
+    <message>
+        <source>The key %id was added.</source>
+        <translation>Ychwanegwyd yr allwedd %id.</translation>
+    </message>
+    <message>
+        <source>The key %id was made. Its secret part is in the secret store: back up the secret store key with the database.</source>
+        <translation>Gwnaed yr allwedd %id. Mae ei rhan gyfrinachol yn y storfa gyfrinachau: gwnewch gopi wrth gefn o allwedd y storfa gyfrinachau gyda'r gronfa ddata.</translation>
+    </message>
+    <message>
+        <source>The key %id was revoked: nothing is encrypted to it any more.</source>
+        <translation>Dirymwyd yr allwedd %id: nid oes dim yn cael ei amgryptio iddi mwyach.</translation>
+    </message>
+    <message>
+        <source>The key %key was made automatically. Every encrypted value depends on the secret store key (EXP_SECRET_KEY or var/secrets/exp_secret.key): keep a copy of it with every database backup, in a safe place of its own.</source>
+        <translation>Gwnaed yr allwedd %key yn awtomatig. Mae pob gwerth wedi'i amgryptio yn dibynnu ar allwedd y storfa gyfrinachau (EXP_SECRET_KEY neu var/secrets/exp_secret.key): cadwch gopi ohoni gyda phob copi wrth gefn o'r gronfa ddata, mewn lle diogel ar wahân.</translation>
+    </message>
+    <message>
+        <source>The key could not be kept.</source>
+        <translation>Nid oedd modd cadw'r allwedd.</translation>
+    </message>
+    <message>
+        <source>The key could not be made: %reason</source>
+        <translation>Nid oedd modd gwneud yr allwedd: %reason</translation>
+    </message>
+    <message>
+        <source>The key is backed up</source>
+        <translation>Mae copi wrth gefn o'r allwedd</translation>
+    </message>
+    <message>
+        <source>The personal data of the orders of a shop siteaccess stored encrypted under its own key. Off by default; one switch per siteaccess.</source>
+        <translation>Data personol archebion mynediad siop i'r wefan, wedi'i storio wedi'i amgryptio dan ei allwedd ei hun. I ffwrdd yn ddiofyn; un switsh ar gyfer pob mynediad i'r wefan.</translation>
+    </message>
+    <message>
+        <source>The settings could not be written: %reason</source>
+        <translation>Nid oedd modd ysgrifennu'r gosodiadau: %reason</translation>
+    </message>
+    <message>
+        <source>The shop encryption of %siteaccess was saved.</source>
+        <translation>Cadwyd amgryptio siop %siteaccess.</translation>
+    </message>
+    <message>
+        <source>The siteaccess’s own key (made on first use)</source>
+        <translation>Allwedd y mynediad i'r wefan ei hun (a wneir ar y defnydd cyntaf)</translation>
+    </message>
+    <message>
+        <source>The table exp_encryption_audit is missing: ./console exp:upgrade --apply.</source>
+        <translation>Mae'r tabl exp_encryption_audit ar goll: ./console exp:upgrade --apply.</translation>
+    </message>
+    <message>
+        <source>The tables were created.</source>
+        <translation>Crëwyd y tablau.</translation>
+    </message>
+    <message>
+        <source>Tick the box beside the key to retire it.</source>
+        <translation>Ticiwch y blwch wrth ymyl yr allwedd i'w rhoi o'r neilltu.</translation>
+    </message>
+    <message>
+        <source>Time</source>
+        <translation>Amser</translation>
+    </message>
+    <message>
+        <source>Turned on with the Encrypt checkbox of the class edit. ./console exp:encryption:reencrypt --class-attribute=&lt;id&gt; --apply encrypts the values stored before.</source>
+        <translation>Caiff ei droi ymlaen â'r blwch ticio Amgryptio wrth olygu'r dosbarth. Mae ./console exp:encryption:reencrypt --class-attribute=&lt;id&gt; --apply yn amgryptio'r gwerthoedd a storiwyd cyn hynny.</translation>
+    </message>
+    <message>
+        <source>User</source>
+        <translation>Defnyddiwr</translation>
+    </message>
+    <message>
+        <source>Uses</source>
+        <translation>Defnyddiau</translation>
+    </message>
+    <message>
+        <source>Values</source>
+        <translation>Gwerthoedd</translation>
+    </message>
+    <message>
+        <source>When</source>
+        <translation>Pryd</translation>
+    </message>
+    <message>
+        <source>Yes, retire %id</source>
+        <translation>Ie, rhoi %id o'r neilltu</translation>
+    </message>
+    <message>
+        <source>You have no key yet.</source>
+        <translation>Nid oes gennych allwedd eto.</translation>
+    </message>
+    <message>
+        <source>Your password (verify it’s you)</source>
+        <translation>Eich cyfrinair (i wirio mai chi sydd yno)</translation>
+    </message>
+    <message>
+        <source>Your public keys: mail and values for you are encrypted to them, and only you can read them with your private key.</source>
+        <translation>Eich allweddi cyhoeddus: mae post a gwerthoedd i chi'n cael eu hamgryptio iddynt, a dim ond chi all eu darllen â'ch allwedd breifat.</translation>
+    </message>
+    <message>
+        <source>active</source>
+        <translation>gweithredol</translation>
+    </message>
+    <message>
+        <source>and the table exp_encryption_audit</source>
+        <translation>a'r tabl exp_encryption_audit</translation>
+    </message>
+    <message>
+        <source>as rendered</source>
+        <translation>fel y'i rendrwyd</translation>
+    </message>
+    <message>
+        <source>available</source>
+        <translation>ar gael</translation>
+    </message>
+    <message>
+        <source>cached like any page</source>
+        <translation>mewn storfa fel unrhyw dudalen</translation>
+    </message>
+    <message>
+        <source>encrypted or notice</source>
+        <translation>wedi'i amgryptio neu hysbysiad</translation>
+    </message>
+    <message>
+        <source>exact match only</source>
+        <translation>cyfateb union yn unig</translation>
+    </message>
+    <message>
+        <source>fail</source>
+        <translation>methu</translation>
+    </message>
+    <message>
+        <source>kept</source>
+        <translation>wedi'i chadw</translation>
+    </message>
+    <message>
+        <source>kept by no cache</source>
+        <translation>heb ei chadw gan unrhyw storfa</translation>
+    </message>
+    <message>
+        <source>kept by the browser only</source>
+        <translation>wedi'i chadw gan y porwr yn unig</translation>
+    </message>
+    <message>
+        <source>key file</source>
+        <translation>ffeil allwedd</translation>
+    </message>
+    <message>
+        <source>made on the first encryption</source>
+        <translation>wedi'i gwneud ar yr amgryptiad cyntaf</translation>
+    </message>
+    <message>
+        <source>missing</source>
+        <translation>ar goll</translation>
+    </message>
+    <message>
+        <source>not available</source>
+        <translation>ddim ar gael</translation>
+    </message>
+    <message>
+        <source>not indexed</source>
+        <translation>heb ei fynegeio</translation>
+    </message>
+    <message>
+        <source>off</source>
+        <translation>i ffwrdd</translation>
+    </message>
+    <message>
+        <source>off: nothing new is encrypted</source>
+        <translation>i ffwrdd: ni chaiff dim newydd ei amgryptio</translation>
+    </message>
+    <message>
+        <source>on</source>
+        <translation>ymlaen</translation>
+    </message>
+    <message>
+        <source>pass</source>
+        <translation>llwyddo</translation>
+    </message>
+    <message>
+        <source>plain text</source>
+        <translation>testun plaen</translation>
+    </message>
+    <message>
+        <source>ready</source>
+        <translation>yn barod</translation>
+    </message>
+    <message>
+        <source>retired</source>
+        <translation>wedi'i rhoi o'r neilltu</translation>
+    </message>
+    <message>
+        <source>revoked</source>
+        <translation>wedi'i dirymu</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/encryption</name>
+    <message>
+        <source>This value is encrypted. Sign in to read it: %url</source>
+        <translation>Mae'r gwerth hwn wedi'i amgryptio. Mewngofnodwch i'w ddarllen: %url</translation>
+    </message>
+    <message>
+        <source>Your order %number was received. Its details are kept encrypted; read them after signing in: %url</source>
+        <translation>Derbyniwyd eich archeb %number. Cedwir ei manylion wedi'u hamgryptio; darllenwch nhw ar ôl mewngofnodi: %url</translation>
     </message>
 </context>
 </TS>
