@@ -97,7 +97,7 @@ class expEncryptionMailerTest extends PHPUnit\Framework\TestCase
         $this->assertSame( 1, preg_match( '/-----BEGIN PGP MESSAGE-----.*?-----END PGP MESSAGE-----/s', $body, $m ) );
         $secret = json_decode( $key->secret(), true );
         $out = expEncryptionProcess::run( array( expEncryptionProcess::onPath( 'gpg' ), '--batch', '--homedir', self::$pgp->home(), '--pinentry-mode', 'loopback',
-                                                 '--passphrase', $secret['passphrase'], '--decrypt' ), $m[0] );
+                                                 '--passphrase=' . $secret['passphrase'], '--decrypt' ), $m[0] );
         $this->assertSame( 0, $out['code'], $out['stderr'] );
         $this->assertStringStartsWith( "Content-Type: text/plain; charset=utf-8\r\nContent-Transfer-Encoding: base64\r\n\r\n", $out['stdout'] );
         $this->assertSame( "Name: Jörg\r\nPhone: 0151 2345\r\n", base64_decode( preg_replace( '/\s+/', '', explode( "\r\n\r\n", $out['stdout'], 2 )[1] ) ) );

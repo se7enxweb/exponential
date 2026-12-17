@@ -124,7 +124,7 @@ class expEncryptionOpenPGPDriverTest extends PHPUnit\Framework\TestCase
     {
         $message = self::$driver->encrypt( "for any OpenPGP program\n", self::$key, 'openpgp', '' );
         $secret = json_decode( self::$key->secret(), true );
-        $out = $this->gpgCli( self::$driver->home(), array( '--pinentry-mode', 'loopback', '--passphrase', $secret['passphrase'], '--decrypt' ), $message );
+        $out = $this->gpgCli( self::$driver->home(), array( '--pinentry-mode', 'loopback', '--passphrase=' . $secret['passphrase'], '--decrypt' ), $message );
         $this->assertSame( 0, $out['code'], $out['stderr'] );
         $this->assertSame( "for any OpenPGP program\n", $out['stdout'] );
         $made = $this->gpgCli( self::$driver->home(), array( '--trust-model', 'always', '--recipient', self::$key->fingerprint, '--encrypt' ), 'made by gpg' );
