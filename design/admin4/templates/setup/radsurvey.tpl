@@ -60,9 +60,9 @@
 
 <form class="a4-searchrow" method="get" action={concat( '/setup/radsurvey/(show)/', $survey_show )|ezurl}>
     <input aria-labelledby="a4f-h-find" aria-describedby="a4f-m-find" type="text" class="a4-input" name="find" value="{$survey_find|wash}" placeholder="{'Narrow the list'|i18n( 'design/admin/setup/rad/survey' )}" autocomplete="off" />
-    <input class="a4-btn" type="submit" value="{'Find'|i18n( 'design/admin/setup/rad/survey' )}" />
+    <button class="a4-btn" type="submit" value="{'Find'|i18n( 'design/admin/setup/rad/survey' )}"><span class="a4-icon a4-bi-search" aria-hidden="true"></span>{'Find'|i18n( 'design/admin/setup/rad/survey' )}</button>
 {if ne( $survey_find, '' )}
-    <a class="a4-btn" href={$survey_reset|ezurl}>{'Clear'|i18n( 'design/admin/setup/rad/survey' )}</a>
+    <a class="a4-btn" href={$survey_reset|ezurl}><span class="a4-icon a4-bi-eraser" aria-hidden="true"></span>{'Clear'|i18n( 'design/admin/setup/rad/survey' )}</a>
 {/if}
     <span class="a4-meta">{'Showing %shown of %total.'|i18n( 'design/admin/setup/rad/survey',, hash( '%shown', $survey_shown, '%total', $survey_total ) )}</span>
 </form>
@@ -167,7 +167,7 @@
 <div class="controlbar">
 {* DESIGN: Control bar START *}<div class="box-bc"><div class="box-ml">
 <div class="block">
-    <a class="a4-btn" href={'setup/rad'|ezurl}>{'Back to the RAD tools'|i18n( 'design/admin/setup/rad/survey' )}</a>
+    <a class="a4-btn" href={'setup/rad'|ezurl}><span class="a4-icon a4-bi-arrow-left" aria-hidden="true"></span>{'Back to the RAD tools'|i18n( 'design/admin/setup/rad/survey' )}</a>
 </div>
 {* DESIGN: Control bar END *}</div></div>
 </div>

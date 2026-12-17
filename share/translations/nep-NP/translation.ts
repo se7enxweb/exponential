@@ -668,6 +668,42 @@
         <source>OK stores the class and updates its objects; Apply stores it and keeps the form open; Cancel throws away the changes and goes back to the page you came from.</source>
         <translation>"ठीक छ" ले वर्ग सुरक्षित गर्छ र यसका वस्तुहरू अद्यावधिक गर्छ; "लागू गर्नुहोस्" ले यसलाई सुरक्षित गरी फारम खुला राख्छ; "रद्द गर्नुहोस्" ले परिवर्तनहरू त्याग्छ र तपाईं आउनुभएको पृष्ठमा फर्काउँछ।</translation>
     </message>
+    <message>
+        <source>Removing fields changes the API contract.</source>
+        <translation>फिल्डहरू हटाउँदा API सम्झौता परिवर्तन हुन्छ।</translation>
+    </message>
+    <message>
+        <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
+        <translation>तपाईंले ठीक छ थिच्नुभएपछि यी फिल्डहरू वर्गबाट हट्छन्। सामग्री API र GraphQL का क्लाइन्टहरूले तिनलाई अर्को रिलिजसम्म null पढ्ने अप्रचलित फिल्डका रूपमा राख्छन्, त्यसपछि ती हराउँछन्:</translation>
+    </message>
+    <message>
+        <source>Encrypt</source>
+        <translation>इन्क्रिप्ट गर्नुहोस्</translation>
+    </message>
+    <message>
+        <source>Exact match only</source>
+        <translation>ठ्याक्कै मिल्ने मात्र</translation>
+    </message>
+    <message>
+        <source>Not indexed</source>
+        <translation>अनुक्रमित छैन</translation>
+    </message>
+    <message>
+        <source>Plain text (the index is not encrypted)</source>
+        <translation>सादा पाठ (अनुक्रमणिका इन्क्रिप्ट गरिएको छैन)</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>खोज</translation>
+    </message>
+    <message>
+        <source>Store the values of this attribute encrypted. Only users with the policy encryption/decrypt see them; search, sorting and object names do not use them.</source>
+        <translation>यस विशेषताका मानहरू इन्क्रिप्ट गरेर भण्डार गर्नुहोस्। encryption/decrypt नीति भएका प्रयोगकर्ताले मात्र तिनलाई देख्छन्; खोज, क्रमबद्धता र वस्तुका नामले तिनलाई प्रयोग गर्दैनन्।</translation>
+    </message>
+    <message>
+        <source>What the search index gets of an encrypted value.</source>
+        <translation>इन्क्रिप्ट गरिएको मानबाट खोज अनुक्रमणिकाले के पाउँछ।</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>
@@ -15528,6 +15564,14 @@ Note: The packages will not be uninstalled.</source>
     <message>
         <source>What the installation reports to install.exponential.earth, the last report, and the switch.</source>
         <translation>स्थापनाले install.exponential.earth लाई के रिपोर्ट गर्छ, अन्तिम रिपोर्ट र स्विच।</translation>
+    </message>
+    <message>
+        <source>Encrypted attributes and form submissions, the keys, the drivers, the self-test and the audit.</source>
+        <translation>इन्क्रिप्ट गरिएका विशेषताहरू र फारम पेशहरू, कुञ्जीहरू, ड्राइभरहरू, स्व-परीक्षण र लेखापरीक्षण।</translation>
+    </message>
+    <message>
+        <source>Encryption</source>
+        <translation>इन्क्रिप्सन</translation>
     </message>
 </context>
 <context>
@@ -55178,6 +55222,14 @@ your account.</source>
         <source>The application %application_name% has requested access to this website on your behalf.</source>
         <translation>एप्लिकेसन %application_name% ले तपाईंको तर्फबाट यस वेबसाइटमा पहुँचको अनुरोध गरेको छ।</translation>
     </message>
+    <message>
+        <source>After you authorize it, you are sent back to %target.</source>
+        <translation>यसलाई अधिकृत गरेपछि तपाईंलाई %target मा फर्काइनेछ।</translation>
+    </message>
+    <message>
+        <source>an app on this device</source>
+        <translation>यस यन्त्रमा रहेको एउटा एप</translation>
+    </message>
 </context>
 <context>
     <name>extension/oauth/authorize</name>
@@ -62153,6 +62205,42 @@ You will need to change the class of the node by using the swap functionality.</
         <source>The endpoint URI must be an absolute address, such as https://app.example.com/callback.</source>
         <translation>एन्डपोइन्ट URI पूर्ण ठेगाना हुनुपर्छ, जस्तै https://app.example.com/callback।</translation>
     </message>
+    <message>
+        <source>Client type</source>
+        <translation>क्लाइन्ट प्रकार</translation>
+    </message>
+    <message>
+        <source>Confidential: a server application that keeps a client secret</source>
+        <translation>गोप्य: क्लाइन्ट सिक्रेट राख्ने सर्भर एप्लिकेसन</translation>
+    </message>
+    <message>
+        <source>Public: a mobile, desktop or browser application without a secret</source>
+        <translation>सार्वजनिक: सिक्रेट बिनाको मोबाइल, डेस्कटप वा ब्राउजर एप्लिकेसन</translation>
+    </message>
+    <message>
+        <source>A public client has no secret and must sign users in with PKCE (S256). Choose it for apps installed on devices and for single-page web applications. The type cannot be changed later.</source>
+        <translation>सार्वजनिक क्लाइन्टसँग सिक्रेट हुँदैन र उसले प्रयोगकर्ताहरूलाई PKCE (S256) सँग साइन इन गराउनुपर्छ। यन्त्रहरूमा स्थापना गरिएका एपहरू र एकल-पृष्ठ वेब एप्लिकेसनहरूका लागि यसलाई छान्नुहोस्। प्रकार पछि परिवर्तन गर्न सकिँदैन।</translation>
+    </message>
+    <message>
+        <source>Leave empty for a random identifier. A public application that is the same everywhere, such as the Exponential App, uses a fixed one (exponential-app): 3 to 64 letters, digits, dots, hyphens or underscores.</source>
+        <translation>अनियमित पहिचानकर्ताका लागि खाली छोड्नुहोस्। जताततै उस्तै हुने सार्वजनिक एप्लिकेसन, जस्तै Exponential App, ले निश्चित पहिचानकर्ता प्रयोग गर्छ (exponential-app): ३ देखि ६४ अक्षर, अङ्क, थोप्ला, हाइफन वा अन्डरस्कोर।</translation>
+    </message>
+    <message>
+        <source>Redirect URIs</source>
+        <translation>रिडाइरेक्ट URI हरू</translation>
+    </message>
+    <message>
+        <source>One address per line. Authorization codes and tokens are only ever sent to one of these addresses, compared exactly; an http address on 127.0.0.1 or [::1] matches with any port (desktop applications). A public client may use https, a loopback address or a scheme in reverse domain order, such as com.example.app:/oauth/callback.</source>
+        <translation>प्रति पङ्क्ति एउटा ठेगाना। प्राधिकरण कोड र टोकनहरू यीमध्ये कुनै एउटा ठेगानामा मात्र पठाइन्छन्, जसको ठ्याक्कै तुलना गरिन्छ; 127.0.0.1 वा [::1] मा रहेको http ठेगाना जुनसुकै पोर्टसँग मिल्छ (डेस्कटप एप्लिकेसनहरू)। सार्वजनिक क्लाइन्टले https, लूपब्याक ठेगाना वा उल्टो डोमेन क्रमको स्किम प्रयोग गर्न सक्छ, जस्तै com.example.app:/oauth/callback।</translation>
+    </message>
+    <message>
+        <source>None: a public client (PKCE with S256)</source>
+        <translation>कुनै पनि छैन: सार्वजनिक क्लाइन्ट (S256 सहित PKCE)</translation>
+    </message>
+    <message>
+        <source>Name the application, choose its type and give the addresses it receives users back at after they authorized it. Its client identifier and, for a confidential client, its secret are made when you store it, and shown on its page.</source>
+        <translation>एप्लिकेसनको नाम राख्नुहोस्, यसको प्रकार छान्नुहोस् र प्रयोगकर्ताहरूले अधिकार दिएपछि यसले उनीहरूलाई फर्काउने ठेगानाहरू दिनुहोस्। यसको क्लाइन्ट पहिचानकर्ता र, गोप्य क्लाइन्टका लागि, यसको सिक्रेट सुरक्षित गर्दा बनाइन्छन् र यसको पृष्ठमा देखाइन्छन्।</translation>
+    </message>
 </context>
 <context>
     <name>design/standard/apikey</name>
@@ -62427,6 +62515,22 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>The key "%name" is revoked. Requests with it are refused from now on.</source>
         <translation>कुञ्जी "%name" खारेज गरियो। यसका साथका अनुरोधहरू अबदेखि अस्वीकार गरिन्छन्।</translation>
+    </message>
+    <message>
+        <source>Content classes</source>
+        <translation>सामग्री वर्गहरू</translation>
+    </message>
+    <message>
+        <source>Sections</source>
+        <translation>खण्डहरू</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every class you may read. Chosen: only these, in every API and in the contract the key reads.</source>
+        <translation>केही नछानिएमा: कुञ्जी तपाईंले पढ्न सक्ने सबै वर्गहरूसम्म पुग्छ। छानिएमा: यिनीहरूमा मात्र, हरेक API मा र कुञ्जीले पढ्ने सम्झौतामा।</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every section you may read. Chosen: only content in these sections.</source>
+        <translation>केही नछानिएमा: कुञ्जी तपाईंले पढ्न सक्ने सबै खण्डहरूसम्म पुग्छ। छानिएमा: यी खण्डहरूको सामग्रीमा मात्र।</translation>
     </message>
 </context>
 <context>
@@ -87933,6 +88037,580 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>The setting could not be written to %file.</source>
         <translation>सेटिङ %file मा लेख्न सकिएन।</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/encryption</name>
+    <message>
+        <source>%count checks failed</source>
+        <translation>%count जाँच असफल</translation>
+    </message>
+    <message>
+        <source>%count orders wait: ./console exp:encryption:shop:reencrypt --shop=%siteaccess --apply</source>
+        <translation>%count अर्डर पर्खिरहेका छन्: ./console exp:encryption:shop:reencrypt --shop=%siteaccess --apply</translation>
+    </message>
+    <message>
+        <source>%count orders were rewritten.</source>
+        <translation>%count अर्डर पुनः लेखिए।</translation>
+    </message>
+    <message>
+        <source>%count records</source>
+        <translation>%count अभिलेख</translation>
+    </message>
+    <message>
+        <source>%days days</source>
+        <translation>%days दिन</translation>
+    </message>
+    <message>
+        <source>A notice with a link</source>
+        <translation>लिङ्कसहितको सूचना</translation>
+    </message>
+    <message>
+        <source>Account data: name, e-mail, addresses, phone, company, VAT id</source>
+        <translation>खाता विवरण: नाम, इमेल, ठेगानाहरू, फोन, कम्पनी, भ्याट नम्बर</translation>
+    </message>
+    <message>
+        <source>Add a public key</source>
+        <translation>सार्वजनिक कुञ्जी थप्नुहोस्</translation>
+    </message>
+    <message>
+        <source>Add the key</source>
+        <translation>कुञ्जी थप्नुहोस्</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>सबै</translation>
+    </message>
+    <message>
+        <source>An OpenPGP public key block, an SSH public key line (ssh-ed25519 or ssh-rsa) or an X.509 certificate (PEM). Never a private key.</source>
+        <translation>OpenPGP सार्वजनिक कुञ्जी ब्लक, SSH सार्वजनिक कुञ्जी पङ्क्ति (ssh-ed25519 वा ssh-rsa) वा X.509 प्रमाणपत्र (PEM)। कहिल्यै निजी कुञ्जी होइन।</translation>
+    </message>
+    <message>
+        <source>As rendered</source>
+        <translation>देखाइए जस्तै</translation>
+    </message>
+    <message>
+        <source>Attribute</source>
+        <translation>विशेषता</translation>
+    </message>
+    <message>
+        <source>Audit</source>
+        <translation>लेखापरीक्षण</translation>
+    </message>
+    <message>
+        <source>Back up the secret store key</source>
+        <translation>गोप्य भण्डारको कुञ्जीको ब्याकअप लिनुहोस्</translation>
+    </message>
+    <message>
+        <source>Check</source>
+        <translation>जाँच</translation>
+    </message>
+    <message>
+        <source>Choose a driver and a kind of key.</source>
+        <translation>ड्राइभर र कुञ्जीको प्रकार छान्नुहोस्।</translation>
+    </message>
+    <message>
+        <source>Choose the kind of key and paste its public part.</source>
+        <translation>कुञ्जीको प्रकार छान्नुहोस् र यसको सार्वजनिक भाग टाँस्नुहोस्।</translation>
+    </message>
+    <message>
+        <source>Class</source>
+        <translation>वर्ग</translation>
+    </message>
+    <message>
+        <source>Class attributes, form submissions and values of extensions stored encrypted, readable only with the policy encryption/decrypt. The keys live in the secret store.</source>
+        <translation>वर्ग विशेषताहरू, फारम पेशहरू र एक्सटेन्सनका मानहरू इन्क्रिप्ट गरेर भण्डार गरिन्छन्, encryption/decrypt नीतिले मात्र पढ्न सकिन्छ। कुञ्जीहरू गोप्य भण्डारमा हुन्छन्।</translation>
+    </message>
+    <message>
+        <source>Context</source>
+        <translation>सन्दर्भ</translation>
+    </message>
+    <message>
+        <source>Create the tables</source>
+        <translation>तालिकाहरू सिर्जना गर्नुहोस्</translation>
+    </message>
+    <message>
+        <source>Default driver</source>
+        <translation>पूर्वनिर्धारित ड्राइभर</translation>
+    </message>
+    <message>
+        <source>Detail</source>
+        <translation>विवरण</translation>
+    </message>
+    <message>
+        <source>Does</source>
+        <translation>काम</translation>
+    </message>
+    <message>
+        <source>Driver</source>
+        <translation>ड्राइभर</translation>
+    </message>
+    <message>
+        <source>Drivers</source>
+        <translation>ड्राइभरहरू</translation>
+    </message>
+    <message>
+        <source>E-mail search</source>
+        <translation>इमेल खोज</translation>
+    </message>
+    <message>
+        <source>Encrypt the orders of this siteaccess</source>
+        <translation>यस साइट पहुँचका अर्डरहरू इन्क्रिप्ट गर्नुहोस्</translation>
+    </message>
+    <message>
+        <source>Encrypted class attributes</source>
+        <translation>इन्क्रिप्ट गरिएका वर्ग विशेषताहरू</translation>
+    </message>
+    <message>
+        <source>Encryption</source>
+        <translation>इन्क्रिप्सन</translation>
+    </message>
+    <message>
+        <source>Encryption audit</source>
+        <translation>इन्क्रिप्सन लेखापरीक्षण</translation>
+    </message>
+    <message>
+        <source>Enter your password to change the shop encryption.</source>
+        <translation>पसलको इन्क्रिप्सन परिवर्तन गर्न आफ्नो पासवर्ड प्रविष्ट गर्नुहोस्।</translation>
+    </message>
+    <message>
+        <source>Every check passed</source>
+        <translation>सबै जाँच पास भए</translation>
+    </message>
+    <message>
+        <source>Exact match only (customer list and lookups keep working)</source>
+        <translation>ठ्याक्कै मिल्ने मात्र (ग्राहक सूची र खोजहरू चलिरहन्छन्)</translation>
+    </message>
+    <message>
+        <source>Extra data of the account handler</source>
+        <translation>खाता ह्यान्डलरको अतिरिक्त डेटा</translation>
+    </message>
+    <message>
+        <source>Fields</source>
+        <translation>क्षेत्रहरू</translation>
+    </message>
+    <message>
+        <source>Fingerprint</source>
+        <translation>फिङ्गरप्रिन्ट</translation>
+    </message>
+    <message>
+        <source>Id</source>
+        <translation>आईडी</translation>
+    </message>
+    <message>
+        <source>If I switch it off: yes, decrypt the stored orders of this siteaccess</source>
+        <translation>यदि म बन्द गर्छु भने: हो, यस साइट पहुँचका भण्डार गरिएका अर्डरहरू डिक्रिप्ट गर्नुहोस्</translation>
+    </message>
+    <message>
+        <source>Key</source>
+        <translation>कुञ्जी</translation>
+    </message>
+    <message>
+        <source>Key pair</source>
+        <translation>कुञ्जी जोडी</translation>
+    </message>
+    <message>
+        <source>Keys</source>
+        <translation>कुञ्जीहरू</translation>
+    </message>
+    <message>
+        <source>Keys made, settings changed, values re-encrypted, and a summary of the decryptions of each request. Never a value, a key or an envelope. The same lines are in %file.</source>
+        <translation>बनाइएका कुञ्जीहरू, परिवर्तन गरिएका सेटिङहरू, पुनः इन्क्रिप्ट गरिएका मानहरू र प्रत्येक अनुरोधका डिक्रिप्सनहरूको सारांश। कहिल्यै मान, कुञ्जी वा खाम होइन। यिनै पङ्क्तिहरू %file मा छन्।</translation>
+    </message>
+    <message>
+        <source>Kind</source>
+        <translation>प्रकार</translation>
+    </message>
+    <message>
+        <source>Label</source>
+        <translation>लेबल</translation>
+    </message>
+    <message>
+        <source>Made</source>
+        <translation>बनाइएको</translation>
+    </message>
+    <message>
+        <source>Make a key</source>
+        <translation>कुञ्जी बनाउनुहोस्</translation>
+    </message>
+    <message>
+        <source>Make the key</source>
+        <translation>यो कुञ्जी बनाउनुहोस्</translation>
+    </message>
+    <message>
+        <source>My encryption keys</source>
+        <translation>मेरा इन्क्रिप्सन कुञ्जीहरू</translation>
+    </message>
+    <message>
+        <source>No class attribute is encrypted yet.</source>
+        <translation>अहिलेसम्म कुनै वर्ग विशेषता इन्क्रिप्ट गरिएको छैन।</translation>
+    </message>
+    <message>
+        <source>No key yet. The site key is made on the first encryption.</source>
+        <translation>अहिलेसम्म कुञ्जी छैन। साइट कुञ्जी पहिलो इन्क्रिप्सनमा बनाइन्छ।</translation>
+    </message>
+    <message>
+        <source>No record yet.</source>
+        <translation>अहिलेसम्म कुनै अभिलेख छैन।</translation>
+    </message>
+    <message>
+        <source>Not a public key of that kind.</source>
+        <translation>त्यस प्रकारको सार्वजनिक कुञ्जी होइन।</translation>
+    </message>
+    <message>
+        <source>Not kept</source>
+        <translation>राखिँदैन</translation>
+    </message>
+    <message>
+        <source>Noted: the secret store key is backed up.</source>
+        <translation>टिपियो: गोप्य भण्डारको कुञ्जीको ब्याकअप लिइएको छ।</translation>
+    </message>
+    <message>
+        <source>Operation</source>
+        <translation>कार्य</translation>
+    </message>
+    <message>
+        <source>Option texts of basket and order items (e.g. an engraving)</source>
+        <translation>टोकरी र अर्डर वस्तुहरूका विकल्प पाठहरू (जस्तै कुँदिएको अक्षर)</translation>
+    </message>
+    <message>
+        <source>Order mails</source>
+        <translation>अर्डर इमेलहरू</translation>
+    </message>
+    <message>
+        <source>Order mails to receivers without a key</source>
+        <translation>कुञ्जी नभएका प्रापकहरूलाई अर्डर इमेलहरू</translation>
+    </message>
+    <message>
+        <source>Owner</source>
+        <translation>मालिक</translation>
+    </message>
+    <message>
+        <source>PHP</source>
+        <translation>PHP</translation>
+    </message>
+    <message>
+        <source>Pages with decrypted values</source>
+        <translation>डिक्रिप्ट गरिएका मान भएका पृष्ठहरू</translation>
+    </message>
+    <message>
+        <source>Public key</source>
+        <translation>सार्वजनिक कुञ्जी</translation>
+    </message>
+    <message>
+        <source>Remove personal data after (days, 0: keep)</source>
+        <translation>यति दिनपछि व्यक्तिगत डेटा हटाउनुहोस् (दिन, 0: राख्नुहोस्)</translation>
+    </message>
+    <message>
+        <source>Result</source>
+        <translation>परिणाम</translation>
+    </message>
+    <message>
+        <source>Retention</source>
+        <translation>अवधारण</translation>
+    </message>
+    <message>
+        <source>Retire</source>
+        <translation>सेवानिवृत्त गर्नुहोस्</translation>
+    </message>
+    <message>
+        <source>Revoke</source>
+        <translation>खारेज गर्नुहोस्</translation>
+    </message>
+    <message>
+        <source>Run the self-test</source>
+        <translation>स्व-परीक्षण चलाउनुहोस्</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>सुरक्षित गर्नुहोस्</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>खोज</translation>
+    </message>
+    <message>
+        <source>Secret</source>
+        <translation>गोप्य</translation>
+    </message>
+    <message>
+        <source>Secret parts are in the secret store and never shown. A retired key still decrypts what it encrypted.</source>
+        <translation>गोप्य भागहरू गोप्य भण्डारमा हुन्छन् र कहिल्यै देखाइँदैनन्। सेवानिवृत्त कुञ्जीले अझै पनि आफूले इन्क्रिप्ट गरेको डिक्रिप्ट गर्छ।</translation>
+    </message>
+    <message>
+        <source>Secret store</source>
+        <translation>गोप्य भण्डार</translation>
+    </message>
+    <message>
+        <source>Secret: encrypts and decrypts (the site key). Key pair: anyone with the public part encrypts, only this site decrypts. Signing: signatures.</source>
+        <translation>गोप्य: इन्क्रिप्ट र डिक्रिप्ट गर्छ (साइट कुञ्जी)। कुञ्जी जोडी: सार्वजनिक भाग भएजो कोहीले इन्क्रिप्ट गर्छ, यो साइटले मात्र डिक्रिप्ट गर्छ। हस्ताक्षर: हस्ताक्षरहरू।</translation>
+    </message>
+    <message>
+        <source>Self-test</source>
+        <translation>स्व-परीक्षण</translation>
+    </message>
+    <message>
+        <source>Setup</source>
+        <translation>सेटअप</translation>
+    </message>
+    <message>
+        <source>Shop encryption</source>
+        <translation>पसल इन्क्रिप्सन</translation>
+    </message>
+    <message>
+        <source>Shop encryption of %siteaccess</source>
+        <translation>%siteaccess को पसल इन्क्रिप्सन</translation>
+    </message>
+    <message>
+        <source>Signing</source>
+        <translation>हस्ताक्षर</translation>
+    </message>
+    <message>
+        <source>Site key</source>
+        <translation>साइट कुञ्जी</translation>
+    </message>
+    <message>
+        <source>Siteaccess</source>
+        <translation>साइट पहुँच</translation>
+    </message>
+    <message>
+        <source>Siteaccesses</source>
+        <translation>साइट पहुँचहरू</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>स्थिति</translation>
+    </message>
+    <message>
+        <source>Switching off decrypts the stored orders of %siteaccess. Tick the confirmation to do it.</source>
+        <translation>बन्द गर्दा %siteaccess का भण्डार गरिएका अर्डरहरू डिक्रिप्ट हुन्छन्। यो गर्न पुष्टि चिन्ह लगाउनुहोस्।</translation>
+    </message>
+    <message>
+        <source>Switching on encrypts the existing orders too, in the background when the job queue runs. Payment gateways and order mails get the order before it is stored.</source>
+        <translation>खोल्दा विद्यमान अर्डरहरू पनि इन्क्रिप्ट हुन्छन्, कार्य पङ्क्ति चल्दा पृष्ठभूमिमा। भुक्तानी गेटवे र अर्डर इमेलहरूले भण्डार हुनुअघि नै अर्डर पाउँछन्।</translation>
+    </message>
+    <message>
+        <source>Tables are missing</source>
+        <translation>तालिकाहरू छैनन्</translation>
+    </message>
+    <message>
+        <source>That is a private key. Paste only the public key; keep the private key to yourself.</source>
+        <translation>त्यो निजी कुञ्जी हो। सार्वजनिक कुञ्जी मात्र टाँस्नुहोस्; निजी कुञ्जी आफैंसँग राख्नुहोस्।</translation>
+    </message>
+    <message>
+        <source>The encryption system needs its tables and the secret store. ./console exp:upgrade --apply creates them, or:</source>
+        <translation>इन्क्रिप्सन प्रणालीलाई यसका तालिकाहरू र गोप्य भण्डार चाहिन्छ। ./console exp:upgrade --apply ले तिनलाई सिर्जना गर्छ, वा:</translation>
+    </message>
+    <message>
+        <source>The existing orders are rewritten in the background (Setup &gt; Job queue).</source>
+        <translation>विद्यमान अर्डरहरू पृष्ठभूमिमा पुनः लेखिन्छन् (सेटअप &gt; कार्य पङ्क्ति)।</translation>
+    </message>
+    <message>
+        <source>The key %id is retired: it still decrypts what it encrypted, nothing new is encrypted with it.</source>
+        <translation>कुञ्जी %id सेवानिवृत्त छ: यसले अझै आफूले इन्क्रिप्ट गरेको डिक्रिप्ट गर्छ, यसबाट नयाँ केही इन्क्रिप्ट हुँदैन।</translation>
+    </message>
+    <message>
+        <source>The key %id was added.</source>
+        <translation>कुञ्जी %id थपियो।</translation>
+    </message>
+    <message>
+        <source>The key %id was made. Its secret part is in the secret store: back up the secret store key with the database.</source>
+        <translation>कुञ्जी %id बनाइयो। यसको गोप्य भाग गोप्य भण्डारमा छ: डेटाबेससँगै गोप्य भण्डारको कुञ्जीको ब्याकअप लिनुहोस्।</translation>
+    </message>
+    <message>
+        <source>The key %id was revoked: nothing is encrypted to it any more.</source>
+        <translation>कुञ्जी %id खारेज गरियो: अब यसका लागि केही इन्क्रिप्ट हुँदैन।</translation>
+    </message>
+    <message>
+        <source>The key %key was made automatically. Every encrypted value depends on the secret store key (EXP_SECRET_KEY or var/secrets/exp_secret.key): keep a copy of it with every database backup, in a safe place of its own.</source>
+        <translation>कुञ्जी %key स्वतः बनाइयो। प्रत्येक इन्क्रिप्ट गरिएको मान गोप्य भण्डारको कुञ्जीमा निर्भर हुन्छ (EXP_SECRET_KEY वा var/secrets/exp_secret.key): प्रत्येक डेटाबेस ब्याकअपसँग यसको प्रतिलिपि छुट्टै सुरक्षित स्थानमा राख्नुहोस्।</translation>
+    </message>
+    <message>
+        <source>The key could not be kept.</source>
+        <translation>कुञ्जी राख्न सकिएन।</translation>
+    </message>
+    <message>
+        <source>The key could not be made: %reason</source>
+        <translation>कुञ्जी बनाउन सकिएन: %reason</translation>
+    </message>
+    <message>
+        <source>The key is backed up</source>
+        <translation>कुञ्जीको ब्याकअप लिइएको छ</translation>
+    </message>
+    <message>
+        <source>The personal data of the orders of a shop siteaccess stored encrypted under its own key. Off by default; one switch per siteaccess.</source>
+        <translation>पसल साइट पहुँचका अर्डरहरूको व्यक्तिगत डेटा यसको आफ्नै कुञ्जीले इन्क्रिप्ट गरेर भण्डार गरिन्छ। पूर्वनिर्धारित रूपमा बन्द; प्रत्येक साइट पहुँचका लागि एउटा स्विच।</translation>
+    </message>
+    <message>
+        <source>The settings could not be written: %reason</source>
+        <translation>सेटिङहरू लेख्न सकिएन: %reason</translation>
+    </message>
+    <message>
+        <source>The shop encryption of %siteaccess was saved.</source>
+        <translation>%siteaccess को पसल इन्क्रिप्सन सुरक्षित गरियो।</translation>
+    </message>
+    <message>
+        <source>The siteaccess’s own key (made on first use)</source>
+        <translation>साइट पहुँचको आफ्नै कुञ्जी (पहिलो प्रयोगमा बनाइन्छ)</translation>
+    </message>
+    <message>
+        <source>The table exp_encryption_audit is missing: ./console exp:upgrade --apply.</source>
+        <translation>तालिका exp_encryption_audit छैन: ./console exp:upgrade --apply.</translation>
+    </message>
+    <message>
+        <source>The tables were created.</source>
+        <translation>तालिकाहरू सिर्जना गरिए।</translation>
+    </message>
+    <message>
+        <source>Tick the box beside the key to retire it.</source>
+        <translation>कुञ्जीलाई सेवानिवृत्त गर्न यसको छेउको बाकसमा चिन्ह लगाउनुहोस्।</translation>
+    </message>
+    <message>
+        <source>Time</source>
+        <translation>समय</translation>
+    </message>
+    <message>
+        <source>Turned on with the Encrypt checkbox of the class edit. ./console exp:encryption:reencrypt --class-attribute=&lt;id&gt; --apply encrypts the values stored before.</source>
+        <translation>वर्ग सम्पादनको इन्क्रिप्ट गर्नुहोस् चेकबक्सबाट खोलिन्छ। ./console exp:encryption:reencrypt --class-attribute=&lt;id&gt; --apply ले पहिले भण्डार गरिएका मानहरू इन्क्रिप्ट गर्छ।</translation>
+    </message>
+    <message>
+        <source>User</source>
+        <translation>प्रयोगकर्ता</translation>
+    </message>
+    <message>
+        <source>Uses</source>
+        <translation>प्रयोग गर्छ</translation>
+    </message>
+    <message>
+        <source>Values</source>
+        <translation>मानहरू</translation>
+    </message>
+    <message>
+        <source>When</source>
+        <translation>कहिले</translation>
+    </message>
+    <message>
+        <source>Yes, retire %id</source>
+        <translation>हो, %id सेवानिवृत्त गर्नुहोस्</translation>
+    </message>
+    <message>
+        <source>You have no key yet.</source>
+        <translation>तपाईंसँग अहिलेसम्म कुञ्जी छैन।</translation>
+    </message>
+    <message>
+        <source>Your password (verify it’s you)</source>
+        <translation>तपाईंको पासवर्ड (तपाईं नै हो भनी पुष्टि गर्नुहोस्)</translation>
+    </message>
+    <message>
+        <source>Your public keys: mail and values for you are encrypted to them, and only you can read them with your private key.</source>
+        <translation>तपाईंका सार्वजनिक कुञ्जीहरू: तपाईंका लागि इमेल र मानहरू यिनमा इन्क्रिप्ट गरिन्छन्, र तपाईंले मात्र आफ्नो निजी कुञ्जीले पढ्न सक्नुहुन्छ।</translation>
+    </message>
+    <message>
+        <source>active</source>
+        <translation>सक्रिय</translation>
+    </message>
+    <message>
+        <source>and the table exp_encryption_audit</source>
+        <translation>र तालिका exp_encryption_audit</translation>
+    </message>
+    <message>
+        <source>as rendered</source>
+        <translation>देखाइए जस्तै</translation>
+    </message>
+    <message>
+        <source>available</source>
+        <translation>उपलब्ध</translation>
+    </message>
+    <message>
+        <source>cached like any page</source>
+        <translation>कुनै पनि पृष्ठ जस्तै क्यास गरिन्छ</translation>
+    </message>
+    <message>
+        <source>encrypted or notice</source>
+        <translation>इन्क्रिप्ट गरिएको वा सूचना</translation>
+    </message>
+    <message>
+        <source>exact match only</source>
+        <translation>ठ्याक्कै मिल्ने मात्र</translation>
+    </message>
+    <message>
+        <source>fail</source>
+        <translation>असफल</translation>
+    </message>
+    <message>
+        <source>kept</source>
+        <translation>राखिन्छ</translation>
+    </message>
+    <message>
+        <source>kept by no cache</source>
+        <translation>कुनै क्यासले राख्दैन</translation>
+    </message>
+    <message>
+        <source>kept by the browser only</source>
+        <translation>ब्राउजरले मात्र राख्छ</translation>
+    </message>
+    <message>
+        <source>key file</source>
+        <translation>कुञ्जी फाइल</translation>
+    </message>
+    <message>
+        <source>made on the first encryption</source>
+        <translation>पहिलो इन्क्रिप्सनमा बनाइन्छ</translation>
+    </message>
+    <message>
+        <source>missing</source>
+        <translation>छैन</translation>
+    </message>
+    <message>
+        <source>not available</source>
+        <translation>उपलब्ध छैन</translation>
+    </message>
+    <message>
+        <source>not indexed</source>
+        <translation>अनुक्रमित छैन</translation>
+    </message>
+    <message>
+        <source>off</source>
+        <translation>बन्द</translation>
+    </message>
+    <message>
+        <source>off: nothing new is encrypted</source>
+        <translation>बन्द: नयाँ केही इन्क्रिप्ट हुँदैन</translation>
+    </message>
+    <message>
+        <source>on</source>
+        <translation>खुला</translation>
+    </message>
+    <message>
+        <source>pass</source>
+        <translation>पास</translation>
+    </message>
+    <message>
+        <source>plain text</source>
+        <translation>सादा पाठ</translation>
+    </message>
+    <message>
+        <source>ready</source>
+        <translation>तयार</translation>
+    </message>
+    <message>
+        <source>retired</source>
+        <translation>सेवानिवृत्त</translation>
+    </message>
+    <message>
+        <source>revoked</source>
+        <translation>खारेज</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/encryption</name>
+    <message>
+        <source>This value is encrypted. Sign in to read it: %url</source>
+        <translation>यो मान इन्क्रिप्ट गरिएको छ। पढ्न साइन इन गर्नुहोस्: %url</translation>
+    </message>
+    <message>
+        <source>Your order %number was received. Its details are kept encrypted; read them after signing in: %url</source>
+        <translation>तपाईंको अर्डर %number प्राप्त भयो। यसको विवरण इन्क्रिप्ट गरेर राखिएको छ; साइन इन गरेपछि पढ्नुहोस्: %url</translation>
     </message>
 </context>
 </TS>

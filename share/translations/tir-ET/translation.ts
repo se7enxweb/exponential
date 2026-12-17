@@ -668,6 +668,42 @@
         <source>OK stores the class and updates its objects; Apply stores it and keeps the form open; Cancel throws away the changes and goes back to the page you came from.</source>
         <translation>"ሕራይ" ነቲ ክፍሊ የቐምጦ እሞ ኣቕሑኡ የሐድሶም፤ "ተግብር" የቐምጦ እሞ እቲ ቅጥዒ ክፉት የቐምጦ፤ "ሰርዝ" ነቶም ለውጥታት ደርብ ኢሉ ናብቲ ዝመጻእኩምሉ ገጽ ይመልሰኩም።</translation>
     </message>
+    <message>
+        <source>Removing fields changes the API contract.</source>
+        <translation>ሜዳታት ምውጻእ ንውዕል API ይቕይሮ።</translation>
+    </message>
+    <message>
+        <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
+        <translation>ሕራይ ምስ ጠወቕኩም፣ እዞም ሜዳታት ካብቲ ክፍሊ ይወጹ። ዓማዊል ናይ ትሕዝቶ API ከምኡውን GraphQL ክሳብ እቲ ዝቕጽል ልቀቕ null ዘንብቡ ዝኣረጉ ሜዳታት ገይሮም ይሕዝዎም፣ ድሕሪኡ ይጠፍኡ:</translation>
+    </message>
+    <message>
+        <source>Encrypt</source>
+        <translation>ሕብኣ</translation>
+    </message>
+    <message>
+        <source>Exact match only</source>
+        <translation>ልክዕ ምስምማዕ ጥራይ</translation>
+    </message>
+    <message>
+        <source>Not indexed</source>
+        <translation>ኣይተመዝገበን</translation>
+    </message>
+    <message>
+        <source>Plain text (the index is not encrypted)</source>
+        <translation>ቀሊል ጽሑፍ (እቲ መዝገብ ኣይተሓብአን)</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>ድለ</translation>
+    </message>
+    <message>
+        <source>Store the values of this attribute encrypted. Only users with the policy encryption/decrypt see them; search, sorting and object names do not use them.</source>
+        <translation>ዋጋታት ናይዚ ባህርይ ተሓቢኦም ይቐመጡ። እቲ ፖሊሲ encryption/decrypt ዘለዎም ተጠቀምቲ ጥራይ ይርእይዎም፤ ድለ፣ ምድርዳርን ኣስማት ኣቕሑን ኣይጥቀሙሎምን።</translation>
+    </message>
+    <message>
+        <source>What the search index gets of an encrypted value.</source>
+        <translation>መዝገብ ድለ ካብ ዝተሓብአ ዋጋ እንታይ ይረክብ።</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>
@@ -15528,6 +15564,14 @@ Note: The packages will not be uninstalled.</source>
     <message>
         <source>What the installation reports to install.exponential.earth, the last report, and the switch.</source>
         <translation>እቲ ተኸላ ናብ install.exponential.earth ዝሕብሮ፣ እቲ ናይ መወዳእታ ጸብጻብን እቲ መወልዒ/መጥፍኢን።</translation>
+    </message>
+    <message>
+        <source>Encrypted attributes and form submissions, the keys, the drivers, the self-test and the audit.</source>
+        <translation>ዝተሓብኡ ባህርያትን ዝተሰደዱ ቅጥዕታትን፣ መፍትሓት፣ ድራይቨራት፣ ርእሰ-ፈተናን ኦዲትን።</translation>
+    </message>
+    <message>
+        <source>Encryption</source>
+        <translation>ምሕባእ</translation>
     </message>
 </context>
 <context>
@@ -55178,6 +55222,14 @@ your account.</source>
         <source>The application %application_name% has requested access to this website on your behalf.</source>
         <translation>እቲ ኣፕሊከሽን %application_name% ብስምኩም ናብዚ መርበብ ምእታው ሓቲቱ።</translation>
     </message>
+    <message>
+        <source>After you authorize it, you are sent back to %target.</source>
+        <translation>ድሕሪ ምፍቃድካ ናብ %target ክትምለስ ኢኻ።</translation>
+    </message>
+    <message>
+        <source>an app on this device</source>
+        <translation>ኣብዚ መሳርሒ ዘሎ ኣፕ</translation>
+    </message>
 </context>
 <context>
     <name>extension/oauth/authorize</name>
@@ -62145,6 +62197,42 @@ You will need to change the class of the node by using the swap functionality.</
         <source>The endpoint URI must be an absolute address, such as https://app.example.com/callback.</source>
         <translation>URI መወዳእታ ነጥቢ ፍጹም ኣድራሻ ክኸውን ኣለዎ፣ ከም https://app.example.com/callback።</translation>
     </message>
+    <message>
+        <source>Client type</source>
+        <translation>ዓይነት ክላይንት</translation>
+    </message>
+    <message>
+        <source>Confidential: a server application that keeps a client secret</source>
+        <translation>ምስጢራዊ፡ ምስጢር ክላይንት ዝሕሉ መተግበሪ ሰርቨር</translation>
+    </message>
+    <message>
+        <source>Public: a mobile, desktop or browser application without a secret</source>
+        <translation>ህዝባዊ፡ ምስጢር ዘይብሉ ናይ ሞባይል፡ ዴስክቶፕ ወይ መርኣዪ መተግበሪ</translation>
+    </message>
+    <message>
+        <source>A public client has no secret and must sign users in with PKCE (S256). Choose it for apps installed on devices and for single-page web applications. The type cannot be changed later.</source>
+        <translation>ህዝባዊ ክላይንት ምስጢር የብሉን ንተጠቀምቲ ብPKCE (S256) ከእትዎም ኣለዎ። ኣብ መሳርሒታት ንዝተኣታተዉ ኣፕታትን ንናይ ሓደ ገጽ መርበብ መተግበሪታትን ምረጾ። ዓይነቱ ድሕሪ ሕጂ ክቕየር ኣይክእልን።</translation>
+    </message>
+    <message>
+        <source>Leave empty for a random identifier. A public application that is the same everywhere, such as the Exponential App, uses a fixed one (exponential-app): 3 to 64 letters, digits, dots, hyphens or underscores.</source>
+        <translation>ንዘይተሓስበ መለለዪ ባዶ ግደፎ። ኣብ ኩሉ ቦታ ሓደ ዓይነት ዝኾነ ህዝባዊ መተግበሪ፡ ከም Exponential App፡ ቀዋሚ መለለዪ ይጥቀም (exponential-app)፦ ካብ 3 ክሳብ 64 ፊደላት፡ ኣሃዛት፡ ነጥብታት፡ ሰረዛት ወይ ታሕተዋይ ሰረዛት።</translation>
+    </message>
+    <message>
+        <source>Redirect URIs</source>
+        <translation>ናይ ምቕያር ኣንፈት URIታት</translation>
+    </message>
+    <message>
+        <source>One address per line. Authorization codes and tokens are only ever sent to one of these addresses, compared exactly; an http address on 127.0.0.1 or [::1] matches with any port (desktop applications). A public client may use https, a loopback address or a scheme in reverse domain order, such as com.example.app:/oauth/callback.</source>
+        <translation>ኣብ ሓደ መስመር ሓደ ኣድራሻ። ናይ ፍቓድ ኮዳትን ቶከናትን ናብ ሓደ ካብዞም ኣድራሻታት ጥራይ ይለኣኹ፡ ብልክዕ ይነጻጸሩ፤ ኣብ 127.0.0.1 ወይ [::1] ዘሎ http ኣድራሻ ምስ ዝኾነ ፖርት ይሰማማዕ (ናይ ዴስክቶፕ መተግበሪታት)። ህዝባዊ ክላይንት https፡ loopback ኣድራሻ ወይ ብዝተገልበጠ ስርዓት ዶሜን ዘሎ ስኪም ክጥቀም ይኽእል፡ ከም com.example.app:/oauth/callback።</translation>
+    </message>
+    <message>
+        <source>None: a public client (PKCE with S256)</source>
+        <translation>ዋላ ሓደ፡ ህዝባዊ ክላይንት (PKCE ምስ S256)</translation>
+    </message>
+    <message>
+        <source>Name the application, choose its type and give the addresses it receives users back at after they authorized it. Its client identifier and, for a confidential client, its secret are made when you store it, and shown on its page.</source>
+        <translation>ነቲ መተግበሪ ስም ሃቦ፡ ዓይነቱ ምረጽ፡ ተጠቀምቲ ድሕሪ ምፍቃዶም ዝምልሶም ኣድራሻታት ኣእቱ። መለለዪ ክላይንቱን፡ ንምስጢራዊ ክላይንት ድማ ምስጢሩን ምስ ዘቐመጥካዮ ይፍጠሩ፡ ኣብ ገጹ ድማ ይርኣዩ።</translation>
+    </message>
 </context>
 <context>
     <name>design/standard/apikey</name>
@@ -62419,6 +62507,22 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>The key "%name" is revoked. Requests with it are refused from now on.</source>
         <translation>እቲ ቁልፊ "%name" ተበጥሉ። ድሕሪ ሕጂ ብእኡ ዝግበሩ ሕቶታት ይነጸጉ።</translation>
+    </message>
+    <message>
+        <source>Content classes</source>
+        <translation>ክፍልታት ትሕዝቶ</translation>
+    </message>
+    <message>
+        <source>Sections</source>
+        <translation>ክፍልታት</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every class you may read. Chosen: only these, in every API and in the contract the key reads.</source>
+        <translation>ዋላ ሓደ ኣይተመርጸን: እቲ መፍትሕ ናብ ኩሉ ከተንብብዎ እትኽእሉ ክፍሊ ይበጽሕ። ዝተመርጸ: እዚኦም ጥራይ፣ ኣብ ኩሉ API ከምኡውን ኣብቲ መፍትሕ ዘንብቦ ውዕል።</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every section you may read. Chosen: only content in these sections.</source>
+        <translation>ዋላ ሓደ ኣይተመርጸን: እቲ መፍትሕ ናብ ኩሉ ከተንብብዎ እትኽእሉ ክፋል ይበጽሕ። ዝተመርጸ: ኣብዞም ክፍልታት ዘሎ ትሕዝቶ ጥራይ።</translation>
     </message>
 </context>
 <context>
@@ -87925,6 +88029,580 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>The setting could not be written to %file.</source>
         <translation>እቲ ቅጥዒ ናብ %file ክጽሓፍ ኣይከኣለን።</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/encryption</name>
+    <message>
+        <source>%count checks failed</source>
+        <translation>%count ምርመራታት ፈሺሎም</translation>
+    </message>
+    <message>
+        <source>%count orders wait: ./console exp:encryption:shop:reencrypt --shop=%siteaccess --apply</source>
+        <translation>%count ትእዛዛት ይጽበዩ ኣለዉ: ./console exp:encryption:shop:reencrypt --shop=%siteaccess --apply</translation>
+    </message>
+    <message>
+        <source>%count orders were rewritten.</source>
+        <translation>%count ትእዛዛት ዳግማይ ተጻሒፎም።</translation>
+    </message>
+    <message>
+        <source>%count records</source>
+        <translation>%count መዛግብ</translation>
+    </message>
+    <message>
+        <source>%days days</source>
+        <translation>%days መዓልታት</translation>
+    </message>
+    <message>
+        <source>A notice with a link</source>
+        <translation>ሊንክ ዘለዎ መተሓሳሰቢ</translation>
+    </message>
+    <message>
+        <source>Account data: name, e-mail, addresses, phone, company, VAT id</source>
+        <translation>ሓበሬታ ሕሳብ: ስም፣ ኢ-መይል፣ ኣድራሻታት፣ ተሌፎን፣ ትካል፣ መለለዪ ቫት</translation>
+    </message>
+    <message>
+        <source>Add a public key</source>
+        <translation>ህዝባዊ መፍትሕ ወስኽ</translation>
+    </message>
+    <message>
+        <source>Add the key</source>
+        <translation>እቲ መፍትሕ ወስኽ</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>ኩሉ</translation>
+    </message>
+    <message>
+        <source>An OpenPGP public key block, an SSH public key line (ssh-ed25519 or ssh-rsa) or an X.509 certificate (PEM). Never a private key.</source>
+        <translation>ናይ OpenPGP ህዝባዊ መፍትሕ ብሎክ፣ ናይ SSH ህዝባዊ መፍትሕ መስመር (ssh-ed25519 ወይ ssh-rsa) ወይ ናይ X.509 ሰርቲፊኬት (PEM)። ውልቃዊ መፍትሕ ፈጺሙ ኣይኮነን።</translation>
+    </message>
+    <message>
+        <source>As rendered</source>
+        <translation>ከምቲ ዝተርኣየ</translation>
+    </message>
+    <message>
+        <source>Attribute</source>
+        <translation>ባህርይ</translation>
+    </message>
+    <message>
+        <source>Audit</source>
+        <translation>ኦዲት</translation>
+    </message>
+    <message>
+        <source>Back up the secret store key</source>
+        <translation>መፍትሕ መኽዘን ምስጢር ተሓለውቲ ቅዳሕ ግበር</translation>
+    </message>
+    <message>
+        <source>Check</source>
+        <translation>ምርመራ</translation>
+    </message>
+    <message>
+        <source>Choose a driver and a kind of key.</source>
+        <translation>ድራይቨርን ዓይነት መፍትሕን ምረጹ።</translation>
+    </message>
+    <message>
+        <source>Choose the kind of key and paste its public part.</source>
+        <translation>ዓይነት መፍትሕ ምረጹ እሞ ህዝባዊ ክፋሉ ለጥፉ።</translation>
+    </message>
+    <message>
+        <source>Class</source>
+        <translation>ክፍሊ</translation>
+    </message>
+    <message>
+        <source>Class attributes, form submissions and values of extensions stored encrypted, readable only with the policy encryption/decrypt. The keys live in the secret store.</source>
+        <translation>ባህርያት ክፍሊ፣ ዝተሰደዱ ቅጥዕታትን ዋጋታት መስፋሕቲን ተሓቢኦም ዝተቐመጡ፣ ብፖሊሲ encryption/decrypt ጥራይ ዝንበቡ። እቶም መፍትሓት ኣብ መኽዘን ምስጢር ይቕመጡ።</translation>
+    </message>
+    <message>
+        <source>Context</source>
+        <translation>ኩነታት</translation>
+    </message>
+    <message>
+        <source>Create the tables</source>
+        <translation>ነቶም ሰሌዳታት ፍጠር</translation>
+    </message>
+    <message>
+        <source>Default driver</source>
+        <translation>ነባሪ ድራይቨር</translation>
+    </message>
+    <message>
+        <source>Detail</source>
+        <translation>ዝርዝር</translation>
+    </message>
+    <message>
+        <source>Does</source>
+        <translation>ይኽእል</translation>
+    </message>
+    <message>
+        <source>Driver</source>
+        <translation>ድራይቨር</translation>
+    </message>
+    <message>
+        <source>Drivers</source>
+        <translation>ድራይቨራት</translation>
+    </message>
+    <message>
+        <source>E-mail search</source>
+        <translation>ድለ ኢ-መይል</translation>
+    </message>
+    <message>
+        <source>Encrypt the orders of this siteaccess</source>
+        <translation>ትእዛዛት ናይዚ ምእታው መርበብ ሕብኣ</translation>
+    </message>
+    <message>
+        <source>Encrypted class attributes</source>
+        <translation>ዝተሓብኡ ባህርያት ክፍሊ</translation>
+    </message>
+    <message>
+        <source>Encryption</source>
+        <translation>ምሕባእ</translation>
+    </message>
+    <message>
+        <source>Encryption audit</source>
+        <translation>ኦዲት ምሕባእ</translation>
+    </message>
+    <message>
+        <source>Enter your password to change the shop encryption.</source>
+        <translation>ምሕባእ ድኳን ንምቕያር መሕለፊ ቃልኩም ኣእትዉ።</translation>
+    </message>
+    <message>
+        <source>Every check passed</source>
+        <translation>ኩሉ ምርመራ ሓሊፉ</translation>
+    </message>
+    <message>
+        <source>Exact match only (customer list and lookups keep working)</source>
+        <translation>ልክዕ ምስምማዕ ጥራይ (ዝርዝር ዓማዊልን ድለታትን ምስራሕ ይቕጽሉ)</translation>
+    </message>
+    <message>
+        <source>Extra data of the account handler</source>
+        <translation>ተወሳኺ ሓበሬታ ናይ ኣመሓዳሪ ሕሳብ</translation>
+    </message>
+    <message>
+        <source>Fields</source>
+        <translation>ሜዳታት</translation>
+    </message>
+    <message>
+        <source>Fingerprint</source>
+        <translation>ኣሻራ ጣት</translation>
+    </message>
+    <message>
+        <source>Id</source>
+        <translation>መለለዪ</translation>
+    </message>
+    <message>
+        <source>If I switch it off: yes, decrypt the stored orders of this siteaccess</source>
+        <translation>እንተ ኣጥፊአዮ: እወ፣ ዝተቐመጡ ትእዛዛት ናይዚ ምእታው መርበብ ፍታሕ</translation>
+    </message>
+    <message>
+        <source>Key</source>
+        <translation>መፍትሕ</translation>
+    </message>
+    <message>
+        <source>Key pair</source>
+        <translation>ጽምዲ መፍትሕ</translation>
+    </message>
+    <message>
+        <source>Keys</source>
+        <translation>መፍትሓት</translation>
+    </message>
+    <message>
+        <source>Keys made, settings changed, values re-encrypted, and a summary of the decryptions of each request. Never a value, a key or an envelope. The same lines are in %file.</source>
+        <translation>ዝተፈጥሩ መፍትሓት፣ ዝተቐየሩ ቅጥዕታት፣ ዳግማይ ዝተሓብኡ ዋጋታትን ጽማቕ ፍታሕ ናይ ነፍሲ ወከፍ ሕቶን። ዋጋ፣ መፍትሕ ወይ ሸፋኒ ፈጺሙ ኣይኮነን። እዞም መስመራት ኣብ %file እውን ኣለዉ።</translation>
+    </message>
+    <message>
+        <source>Kind</source>
+        <translation>ዓይነት</translation>
+    </message>
+    <message>
+        <source>Label</source>
+        <translation>መለለዪ ስም</translation>
+    </message>
+    <message>
+        <source>Made</source>
+        <translation>ዝተፈጥረ</translation>
+    </message>
+    <message>
+        <source>Make a key</source>
+        <translation>መፍትሕ ፍጠር</translation>
+    </message>
+    <message>
+        <source>Make the key</source>
+        <translation>እቲ መፍትሕ ፍጠር</translation>
+    </message>
+    <message>
+        <source>My encryption keys</source>
+        <translation>መፍትሓት ምሕባእ ናተይ</translation>
+    </message>
+    <message>
+        <source>No class attribute is encrypted yet.</source>
+        <translation>ክሳብ ሕጂ ዝተሓብአ ባህርይ ክፍሊ የለን።</translation>
+    </message>
+    <message>
+        <source>No key yet. The site key is made on the first encryption.</source>
+        <translation>ክሳብ ሕጂ መፍትሕ የለን። መፍትሕ መርበብ ኣብ ቀዳማይ ምሕባእ ይፍጠር።</translation>
+    </message>
+    <message>
+        <source>No record yet.</source>
+        <translation>ክሳብ ሕጂ መዝገብ የለን።</translation>
+    </message>
+    <message>
+        <source>Not a public key of that kind.</source>
+        <translation>ናይቲ ዓይነት ህዝባዊ መፍትሕ ኣይኮነን።</translation>
+    </message>
+    <message>
+        <source>Not kept</source>
+        <translation>ኣይተዓቀበን</translation>
+    </message>
+    <message>
+        <source>Noted: the secret store key is backed up.</source>
+        <translation>ተመዝጊቡ: መፍትሕ መኽዘን ምስጢር ተሓለውቲ ቅዳሕ ተገይሩሉ።</translation>
+    </message>
+    <message>
+        <source>Operation</source>
+        <translation>ስርሒት</translation>
+    </message>
+    <message>
+        <source>Option texts of basket and order items (e.g. an engraving)</source>
+        <translation>ጽሑፋት ምርጫ ናይ ዘንቢልን ኣቕሑ ትእዛዝን (ንኣብነት ቅርጻ)</translation>
+    </message>
+    <message>
+        <source>Order mails</source>
+        <translation>መልእኽቲ ትእዛዝ</translation>
+    </message>
+    <message>
+        <source>Order mails to receivers without a key</source>
+        <translation>መልእኽቲ ትእዛዝ ናብ መፍትሕ ዘይብሎም ተቐበልቲ</translation>
+    </message>
+    <message>
+        <source>Owner</source>
+        <translation>ወናኒ</translation>
+    </message>
+    <message>
+        <source>PHP</source>
+        <translation>PHP</translation>
+    </message>
+    <message>
+        <source>Pages with decrypted values</source>
+        <translation>ዝተፈትሑ ዋጋታት ዘለዎም ገጻት</translation>
+    </message>
+    <message>
+        <source>Public key</source>
+        <translation>ህዝባዊ መፍትሕ</translation>
+    </message>
+    <message>
+        <source>Remove personal data after (days, 0: keep)</source>
+        <translation>ውልቃዊ ሓበሬታ ድሕሪ (መዓልታት፣ 0: ዓቅብ) ኣውጽእ</translation>
+    </message>
+    <message>
+        <source>Result</source>
+        <translation>ውጽኢት</translation>
+    </message>
+    <message>
+        <source>Retention</source>
+        <translation>ዕቃበ</translation>
+    </message>
+    <message>
+        <source>Retire</source>
+        <translation>ኣዕርፍ</translation>
+    </message>
+    <message>
+        <source>Revoke</source>
+        <translation>ኣብጥል</translation>
+    </message>
+    <message>
+        <source>Run the self-test</source>
+        <translation>ርእሰ-ፈተና ኣካይድ</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>ኣቐምጥ</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>ድለ</translation>
+    </message>
+    <message>
+        <source>Secret</source>
+        <translation>ምስጢራዊ</translation>
+    </message>
+    <message>
+        <source>Secret parts are in the secret store and never shown. A retired key still decrypts what it encrypted.</source>
+        <translation>ምስጢራዊ ክፋላት ኣብ መኽዘን ምስጢር ይቕመጡ፣ ፈጺሞም ኣይርኣዩን። ዝዓረፈ መፍትሕ ዝሓብኦ ገና ይፈትሕ።</translation>
+    </message>
+    <message>
+        <source>Secret store</source>
+        <translation>መኽዘን ምስጢር</translation>
+    </message>
+    <message>
+        <source>Secret: encrypts and decrypts (the site key). Key pair: anyone with the public part encrypts, only this site decrypts. Signing: signatures.</source>
+        <translation>ምስጢራዊ: ይሓብእን ይፈትሕን (መፍትሕ መርበብ)። ጽምዲ መፍትሕ: ህዝባዊ ክፋል ዘለዎ ዝኾነ ሰብ ይሓብእ፣ እዚ መርበብ ጥራይ ይፈትሕ። ምፍራም: ፊርማታት።</translation>
+    </message>
+    <message>
+        <source>Self-test</source>
+        <translation>ርእሰ-ፈተና</translation>
+    </message>
+    <message>
+        <source>Setup</source>
+        <translation>ምድላው</translation>
+    </message>
+    <message>
+        <source>Shop encryption</source>
+        <translation>ምሕባእ ድኳን</translation>
+    </message>
+    <message>
+        <source>Shop encryption of %siteaccess</source>
+        <translation>ምሕባእ ድኳን ናይ %siteaccess</translation>
+    </message>
+    <message>
+        <source>Signing</source>
+        <translation>ምፍራም</translation>
+    </message>
+    <message>
+        <source>Site key</source>
+        <translation>መፍትሕ መርበብ</translation>
+    </message>
+    <message>
+        <source>Siteaccess</source>
+        <translation>ምእታው መርበብ</translation>
+    </message>
+    <message>
+        <source>Siteaccesses</source>
+        <translation>ምእታዋት መርበብ</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>ኩነት</translation>
+    </message>
+    <message>
+        <source>Switching off decrypts the stored orders of %siteaccess. Tick the confirmation to do it.</source>
+        <translation>ምጥፋእ ነቶም ዝተቐመጡ ትእዛዛት ናይ %siteaccess ይፈትሖም። ንምግባሩ ነቲ ምርግጋጽ ምልክት ግበሩ።</translation>
+    </message>
+    <message>
+        <source>Switching on encrypts the existing orders too, in the background when the job queue runs. Payment gateways and order mails get the order before it is stored.</source>
+        <translation>ምውላዕ ነቶም ዘለዉ ትእዛዛት እውን ይሓብኦም፣ ሰልፊ ዕዮታት ኣብ ዝሰርሓሉ ብድሕሪት። መንገድታት ክፍሊትን መልእኽቲ ትእዛዝን ነቲ ትእዛዝ ቅድሚ ምቕማጡ ይረኽብዎ።</translation>
+    </message>
+    <message>
+        <source>Tables are missing</source>
+        <translation>ሰሌዳታት ይጎድሉ</translation>
+    </message>
+    <message>
+        <source>That is a private key. Paste only the public key; keep the private key to yourself.</source>
+        <translation>እዚ ውልቃዊ መፍትሕ እዩ። ህዝባዊ መፍትሕ ጥራይ ለጥፉ፤ ውልቃዊ መፍትሕ ንርእስኹም ሓዝዎ።</translation>
+    </message>
+    <message>
+        <source>The encryption system needs its tables and the secret store. ./console exp:upgrade --apply creates them, or:</source>
+        <translation>ስርዓት ምሕባእ ሰሌዳታቱን መኽዘን ምስጢርን የድልዮ። ./console exp:upgrade --apply ይፈጥሮም፣ ወይ:</translation>
+    </message>
+    <message>
+        <source>The existing orders are rewritten in the background (Setup &gt; Job queue).</source>
+        <translation>እቶም ዘለዉ ትእዛዛት ብድሕሪት ዳግማይ ይጽሓፉ (ምድላው &gt; ሰልፊ ዕዮታት)።</translation>
+    </message>
+    <message>
+        <source>The key %id is retired: it still decrypts what it encrypted, nothing new is encrypted with it.</source>
+        <translation>እቲ መፍትሕ %id ዓሪፉ: ዝሓብኦ ገና ይፈትሕ፣ ሓድሽ ነገር ግን ብእኡ ኣይሕባእን።</translation>
+    </message>
+    <message>
+        <source>The key %id was added.</source>
+        <translation>እቲ መፍትሕ %id ተወሲኹ።</translation>
+    </message>
+    <message>
+        <source>The key %id was made. Its secret part is in the secret store: back up the secret store key with the database.</source>
+        <translation>እቲ መፍትሕ %id ተፈጢሩ። ምስጢራዊ ክፋሉ ኣብ መኽዘን ምስጢር ኣሎ: መፍትሕ መኽዘን ምስጢር ምስ ዳታቤዝ ተሓለውቲ ቅዳሕ ግበሩ።</translation>
+    </message>
+    <message>
+        <source>The key %id was revoked: nothing is encrypted to it any more.</source>
+        <translation>እቲ መፍትሕ %id ተባጢሉ: ድሕሪ ሕጂ ዋላ ሓንቲ ናብኡ ኣይሕባእን።</translation>
+    </message>
+    <message>
+        <source>The key %key was made automatically. Every encrypted value depends on the secret store key (EXP_SECRET_KEY or var/secrets/exp_secret.key): keep a copy of it with every database backup, in a safe place of its own.</source>
+        <translation>እቲ መፍትሕ %key ብኣውቶማቲክ ተፈጢሩ። ነፍሲ ወከፍ ዝተሓብአ ዋጋ ኣብ መፍትሕ መኽዘን ምስጢር ይምርኮስ (EXP_SECRET_KEY ወይ var/secrets/exp_secret.key): ምስ ነፍሲ ወከፍ ተሓለውቲ ቅዳሕ ዳታቤዝ ቅዳሑ ኣብ ናይ ገዛእ ርእሱ ውሑስ ቦታ ዓቅቡ።</translation>
+    </message>
+    <message>
+        <source>The key could not be kept.</source>
+        <translation>እቲ መፍትሕ ክዕቀብ ኣይከኣለን።</translation>
+    </message>
+    <message>
+        <source>The key could not be made: %reason</source>
+        <translation>እቲ መፍትሕ ክፍጠር ኣይከኣለን: %reason</translation>
+    </message>
+    <message>
+        <source>The key is backed up</source>
+        <translation>እቲ መፍትሕ ተሓለውቲ ቅዳሕ ተገይሩሉ</translation>
+    </message>
+    <message>
+        <source>The personal data of the orders of a shop siteaccess stored encrypted under its own key. Off by default; one switch per siteaccess.</source>
+        <translation>ውልቃዊ ሓበሬታ ትእዛዛት ናይ ምእታው መርበብ ድኳን ብናይ ገዛእ ርእሱ መፍትሕ ተሓቢኡ ይቕመጥ። ብነባሪ ጠፊኡ፤ ንነፍሲ ወከፍ ምእታው መርበብ ሓደ መወልዒ።</translation>
+    </message>
+    <message>
+        <source>The settings could not be written: %reason</source>
+        <translation>እቶም ቅጥዕታት ክጸሓፉ ኣይከኣሉን: %reason</translation>
+    </message>
+    <message>
+        <source>The shop encryption of %siteaccess was saved.</source>
+        <translation>ምሕባእ ድኳን ናይ %siteaccess ተቐሚጡ።</translation>
+    </message>
+    <message>
+        <source>The siteaccess’s own key (made on first use)</source>
+        <translation>ናይ ገዛእ ርእሱ መፍትሕ ምእታው መርበብ (ኣብ ቀዳማይ ኣጠቓቕማ ይፍጠር)</translation>
+    </message>
+    <message>
+        <source>The table exp_encryption_audit is missing: ./console exp:upgrade --apply.</source>
+        <translation>እቲ ሰሌዳ exp_encryption_audit ይጎድል: ./console exp:upgrade --apply.</translation>
+    </message>
+    <message>
+        <source>The tables were created.</source>
+        <translation>እቶም ሰሌዳታት ተፈጢሮም።</translation>
+    </message>
+    <message>
+        <source>Tick the box beside the key to retire it.</source>
+        <translation>ነቲ መፍትሕ ንምዕራፍ ኣብ ጥቓኡ ዘሎ ሳጹን ምልክት ግበሩ።</translation>
+    </message>
+    <message>
+        <source>Time</source>
+        <translation>ግዜ</translation>
+    </message>
+    <message>
+        <source>Turned on with the Encrypt checkbox of the class edit. ./console exp:encryption:reencrypt --class-attribute=&lt;id&gt; --apply encrypts the values stored before.</source>
+        <translation>ብመምረጺ ሳጹን ሕብኣ ናይ ምርታዕ ክፍሊ ይውላዕ። ./console exp:encryption:reencrypt --class-attribute=&lt;id&gt; --apply ነቶም ቅድሚ ሕጂ ዝተቐመጡ ዋጋታት ይሓብኦም።</translation>
+    </message>
+    <message>
+        <source>User</source>
+        <translation>ተጠቃሚ</translation>
+    </message>
+    <message>
+        <source>Uses</source>
+        <translation>ኣጠቓቕማ</translation>
+    </message>
+    <message>
+        <source>Values</source>
+        <translation>ዋጋታት</translation>
+    </message>
+    <message>
+        <source>When</source>
+        <translation>መዓስ</translation>
+    </message>
+    <message>
+        <source>Yes, retire %id</source>
+        <translation>እወ፣ %id ኣዕርፍ</translation>
+    </message>
+    <message>
+        <source>You have no key yet.</source>
+        <translation>ክሳብ ሕጂ መፍትሕ የብልኩምን።</translation>
+    </message>
+    <message>
+        <source>Your password (verify it’s you)</source>
+        <translation>መሕለፊ ቃልኩም (ንስኹም ምዃንኩም ኣረጋግጹ)</translation>
+    </message>
+    <message>
+        <source>Your public keys: mail and values for you are encrypted to them, and only you can read them with your private key.</source>
+        <translation>ህዝባዊ መፍትሓትኩም: ንዓኹም ዝኾኑ መልእኽትታትን ዋጋታትን ብእኦም ይሕብኡ፣ ብውልቃዊ መፍትሕኩም ክትንብብዎም ዝኽእሉ ንስኹም ጥራይ ኢኹም።</translation>
+    </message>
+    <message>
+        <source>active</source>
+        <translation>ንጡፍ</translation>
+    </message>
+    <message>
+        <source>and the table exp_encryption_audit</source>
+        <translation>ከምኡውን እቲ ሰሌዳ exp_encryption_audit</translation>
+    </message>
+    <message>
+        <source>as rendered</source>
+        <translation>ከምቲ ዝተርኣየ</translation>
+    </message>
+    <message>
+        <source>available</source>
+        <translation>ይርከብ</translation>
+    </message>
+    <message>
+        <source>cached like any page</source>
+        <translation>ከም ዝኾነ ገጽ ኣብ ካሽ ዝተቐመጠ</translation>
+    </message>
+    <message>
+        <source>encrypted or notice</source>
+        <translation>ዝተሓብአ ወይ መተሓሳሰቢ</translation>
+    </message>
+    <message>
+        <source>exact match only</source>
+        <translation>ልክዕ ምስምማዕ ጥራይ</translation>
+    </message>
+    <message>
+        <source>fail</source>
+        <translation>ፈሺሉ</translation>
+    </message>
+    <message>
+        <source>kept</source>
+        <translation>ተዓቂቡ</translation>
+    </message>
+    <message>
+        <source>kept by no cache</source>
+        <translation>ዝኾነ ካሽ ኣይዕቅቦን</translation>
+    </message>
+    <message>
+        <source>kept by the browser only</source>
+        <translation>ብመርበብ ሓበሬታ መዳህሰሲ ጥራይ ዝዕቀብ</translation>
+    </message>
+    <message>
+        <source>key file</source>
+        <translation>ፋይል መፍትሕ</translation>
+    </message>
+    <message>
+        <source>made on the first encryption</source>
+        <translation>ኣብ ቀዳማይ ምሕባእ ይፍጠር</translation>
+    </message>
+    <message>
+        <source>missing</source>
+        <translation>ይጎድል</translation>
+    </message>
+    <message>
+        <source>not available</source>
+        <translation>ኣይርከብን</translation>
+    </message>
+    <message>
+        <source>not indexed</source>
+        <translation>ኣይተመዝገበን</translation>
+    </message>
+    <message>
+        <source>off</source>
+        <translation>ጠፊኡ</translation>
+    </message>
+    <message>
+        <source>off: nothing new is encrypted</source>
+        <translation>ጠፊኡ: ሓድሽ ነገር ኣይሕባእን</translation>
+    </message>
+    <message>
+        <source>on</source>
+        <translation>ተወሊዑ</translation>
+    </message>
+    <message>
+        <source>pass</source>
+        <translation>ሓሊፉ</translation>
+    </message>
+    <message>
+        <source>plain text</source>
+        <translation>ቀሊል ጽሑፍ</translation>
+    </message>
+    <message>
+        <source>ready</source>
+        <translation>ድሉው</translation>
+    </message>
+    <message>
+        <source>retired</source>
+        <translation>ዓሪፉ</translation>
+    </message>
+    <message>
+        <source>revoked</source>
+        <translation>ተባጢሉ</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/encryption</name>
+    <message>
+        <source>This value is encrypted. Sign in to read it: %url</source>
+        <translation>እዚ ዋጋ ተሓቢኡ እዩ። ንምንባቡ እቶ: %url</translation>
+    </message>
+    <message>
+        <source>Your order %number was received. Its details are kept encrypted; read them after signing in: %url</source>
+        <translation>ትእዛዝኩም %number ተቐቢልናዮ። ዝርዝሩ ተሓቢኡ ይዕቀብ፤ ድሕሪ ምእታው ኣንብብዎ: %url</translation>
     </message>
 </context>
 </TS>

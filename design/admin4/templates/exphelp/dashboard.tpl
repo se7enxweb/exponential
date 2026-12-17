@@ -92,7 +92,7 @@
                     <label class="a4-sr-only" for="help-dash-q">{'Search the help'|i18n( $help_ctx )}</label>
                     <input type="search" id="help-dash-q" name="q" value="" placeholder="{'Search guides, settings, commands…'|i18n( $help_ctx )|wash}" autocomplete="off" spellcheck="false" aria-controls="help-dash-results" aria-describedby="help-dash-keys" data-exphelp-search-input />
                     <kbd class="a4-kbd" aria-hidden="true">/</kbd>
-                    <button type="submit" class="a4-btn a4-btn-primary">{'Search'|i18n( $help_ctx )}</button>
+                    <button type="submit" class="a4-btn a4-btn-primary"><span class="a4-icon a4-bi-search" aria-hidden="true"></span>{'Search'|i18n( $help_ctx )}</button>
                 </div>
                 <div id="help-dash-results" data-exphelp-results aria-live="polite" hidden></div>
             </div>
@@ -276,7 +276,7 @@
             {if is_set( $help_trackers )}
             {foreach $help_trackers as $tracker}
                 {if and( is_set( $tracker.new_issue_url ), $tracker.new_issue_url|begins_with( 'https://' ) )}
-                <a class="a4-btn" href="{$tracker.new_issue_url|wash}" rel="noopener noreferrer" target="_blank"{if and( is_set( $tracker.description ), $tracker.description|ne( '' ) )} title="{$tracker.description|wash}"{/if}><span class="a4-icon a4-bi-git" aria-hidden="true"></span>{$tracker.label|wash}<span class="a4-sr-only"> {'(new issue on GitHub, opens in a new window)'|i18n( $help_ctx )}</span></a>
+                <a class="a4-btn" href="{$tracker.new_issue_url|wash}" rel="noopener noreferrer" target="_blank"{if and( is_set( $tracker.description ), $tracker.description|ne( '' ) )} title="{$tracker.description|wash}"{/if}><span class="a4-icon a4-bi-plus-lg" aria-hidden="true"></span>{$tracker.label|wash}<span class="a4-sr-only"> {'(new issue on GitHub, opens in a new window)'|i18n( $help_ctx )}</span></a>
                 {/if}
             {/foreach}
             {/if}

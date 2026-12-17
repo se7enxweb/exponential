@@ -76,7 +76,7 @@
     </fieldset>
     {if $missing_files.enabled}{include uri='design:contentcheck/missingfiles_filter.tpl' files=$missing_files part='chips'}{/if}
     <div class="a4-field">
-        <button type="submit" class="a4-btn a4-btn-primary">{'Show'|i18n( 'kernel/contentcheck' )}</button>
+        <button type="submit" class="a4-btn a4-btn-primary"><span class="a4-icon a4-bi-box-arrow-in-right" aria-hidden="true"></span>{'Show'|i18n( 'kernel/contentcheck' )}</button>
     </div>
     {include uri='design:contentcheck/filter_choice.tpl' group='Kind' label='Targets'|i18n( 'kernel/contentcheck' )}
     {include uri='design:contentcheck/filter_choice.tpl' group='Relation' label='References'|i18n( 'kernel/contentcheck' )}
@@ -115,7 +115,7 @@
         {if $finding.target_name|ne( '' )}<div class="a4-meta">{$finding.target_name|wash}</div>{/if}</td>
     <td><span class="a4-tag {$kind_classes[$finding.kind]}">{$kind_names[$finding.kind]|wash}</span>
         <div class="a4-meta">{$hint_names[$finding.hint]|wash}</div></td>
-    <td>{if $finding.can_edit}<a class="a4-btn a4-btn-small" href={concat( '/content/edit/', $finding.source_id )|ezurl} title="{'Edit'|i18n( 'kernel/contentcheck' )|wash}">{'Edit'|i18n( 'kernel/contentcheck' )}</a>{/if}</td>
+    <td>{if $finding.can_edit}<a class="a4-btn a4-btn-small" href={concat( '/content/edit/', $finding.source_id )|ezurl} title="{'Edit'|i18n( 'kernel/contentcheck' )|wash}"><span class="a4-icon a4-bi-pencil" aria-hidden="true"></span>{'Edit'|i18n( 'kernel/contentcheck' )}</a>{/if}</td>
 </tr>
 {/foreach}
 </tbody>

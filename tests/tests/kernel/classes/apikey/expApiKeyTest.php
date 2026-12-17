@@ -20,6 +20,8 @@
  *  AK-11 the scope catalogue comes from rest.ini, malformed entries left out
  *  AK-12 siteaccess limits: stored as siteaccess:<name> entries, never shown as scopes, empty means every siteaccess
  *  AK-13 public read keys: only graphql:read, at least one siteaccess, an owner who only reads; stored as the entry public
+ *  AK-14 class and section limits: stored as class:<identifier> and section:<id> entries, never shown as scopes
+ *  AK-15 a limited key narrows every content check with Class and Section limitations, never widens the owner's
  *
  * @copyright Copyright (C) 1998 - 2026 Exponential Foundation and 7x; All rights reserved.
  * @license GNU General Public License v2.0 (or any later version)
@@ -312,5 +314,58 @@ class expApiKeyTest extends ezpTestCase
                 $this->assertNotSame( '', $e->getMessage() );
             }
         }
+    }
+
+    /** AK-14 */
+    public function testClassAndSectionLimits()
+    {
+        $this->assertSame( array( 'class:article', 'class:folder' ), expApiKey::classEntries( array( 'article', ' folder ', 'article', '', 'a b', 'x:y', null ) ),
+                           'class identifiers, once each' );
+        $this->assertSame( array( 'section:1', 'section:6' ), expApiKey::sectionEntries( array( 1, '6', '6', 0, -2, 'x', null ) ), 'positive ids, once each' );
+
+        $key = new expApiKey( array( 'scopes' => 'read siteaccess:site class:article class:folder section:1 section:6' ) );
+        $this->assertSame( array( 'read' ), $key->scopeList(), 'the limits are not scopes' );
+        $this->assertSame( array( 'article', 'folder' ), $key->classList() );
+        $this->assertSame( array( 'article', 'folder' ), $key->attribute( 'class_list' ) );
+        $this->assertSame( array( 1, 6 ), $key->sectionList() );
+        $this->assertSame( array( 'site' ), $key->siteAccessList() );
+        $this->assertTrue( $key->isContentLimited() );
+        $this->assertFalse( ( new expApiKey( array( 'scopes' => 'read siteaccess:site' ) ) )->isContentLimited(), 'a key made before the limit existed' );
+    }
+
+    /** AK-15 */
+    public function testALimitedKeyNarrowsTheOwnersContentPolicies()
+    {
+        $yes = array( 'accessWord' => 'yes' );
+        $this->assertSame( $yes, expApiKey::narrowAccess( $yes, array(), array() ), 'no limit: unchanged' );
+        $this->assertSame( array( 'accessWord' => 'limited', 'policies' => array( 'apikey' => array( 'Class' => array( 2 ), 'Section' => array( 1 ) ) ) ),
+                           expApiKey::narrowAccess( $yes, array( 2 ), array( 1 ) ), 'everything becomes exactly the limit' );
+
+        $limited = array( 'accessWord' => 'limited', 'policies' => array(
+            'p1' => array( 'Class' => array( '2', '16' ), 'Section' => array( '1' ) ),
+            'p2' => array( 'Section' => array( '3' ) ),
+            'p3' => array( 'Subtree' => array( '/1/2/' ) ),
+        ) );
+        $this->assertSame( array( 'accessWord' => 'limited', 'policies' => array(
+                                    'p1' => array( 'Class' => array( 2 ), 'Section' => array( '1' ) ),
+                                    'p2' => array( 'Section' => array( '3' ), 'Class' => array( 2 ) ),
+                                    'p3' => array( 'Subtree' => array( '/1/2/' ), 'Class' => array( 2 ) ) ) ),
+                           expApiKey::narrowAccess( $limited, array( 2 ), array() ),
+                           'classes intersected, a missing Class limitation added, the other limitations kept' );
+        $narrowed = expApiKey::narrowAccess( $limited, array( 99 ), array() );
+        $this->assertSame( array( 'p2', 'p3' ), array_keys( $narrowed['policies'] ), 'a policy whose classes are all outside goes' );
+        $this->assertSame( 'no', expApiKey::narrowAccess( array( 'accessWord' => 'limited', 'policies' => array( 'p' => array( 'Section' => array( 1 ) ) ) ),
+                                                          array(), array( 4 ) )['accessWord'], 'nothing left: no access' );
+        $no = array( 'accessWord' => 'no', 'accessList' => array() );
+        $this->assertSame( $no, expApiKey::narrowAccess( $no, array( 2 ), array( 1 ) ), 'never more than the owner' );
+
+        $user = new expApiKeyUser( array( 'contentobject_id' => 14, 'login' => 'admin' ) );
+        $user->AccessArray = array( '*' => array( '*' => array( '*' => '*' ) ) );
+        $user->setKeyLimit( array( 2 ), array( 1 ) );
+        $this->assertSame( 'limited', $user->hasAccessTo( 'content', 'read' )['accessWord'] );
+        $this->assertSame( array( 'Class' => array( 2 ), 'Section' => array( 1 ) ), $user->hasAccessTo( 'content', 'read' )['policies']['apikey'] );
+        $this->assertSame( 'limited', $user->hasAccessTo( 'content', 'edit' )['accessWord'] );
+        $this->assertSame( 'yes', $user->hasAccessTo( 'content', 'bookmark' )['accessWord'], 'functions without Class and Section stay as they are' );
+        $this->assertSame( 'yes', $user->hasAccessTo( 'user', 'login' )['accessWord'], 'other modules stay as they are' );
     }
 }

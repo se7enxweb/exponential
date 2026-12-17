@@ -172,8 +172,8 @@ php bin/php/ezcache.php --clear-all</pre>
 <span class="a4-meta">{$wizard_target|wash}</span>
 
 <div class="a4-actions">
-    <button type="button" class="a4-btn a4-btn-small" id="koOpenAll" data-a4-wz-fold="open">{'Open all'|i18n( 'design/admin/setup/rad/override' )}</button>
-    <button type="button" class="a4-btn a4-btn-small" id="koCloseAll" data-a4-wz-fold="close">{'Close all'|i18n( 'design/admin/setup/rad/override' )}</button>
+    <button type="button" class="a4-btn a4-btn-small" id="koOpenAll" data-a4-wz-fold="open"><span class="a4-icon a4-bi-arrows-expand-vertical" aria-hidden="true"></span>{'Open all'|i18n( 'design/admin/setup/rad/override' )}</button>
+    <button type="button" class="a4-btn a4-btn-small" id="koCloseAll" data-a4-wz-fold="close"><span class="a4-icon a4-bi-arrows-collapse-vertical" aria-hidden="true"></span>{'Close all'|i18n( 'design/admin/setup/rad/override' )}</button>
 </div>
 
 {foreach $wizard_files as $ko_file}

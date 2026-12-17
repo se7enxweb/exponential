@@ -7,6 +7,12 @@
  * @package kernel
  */
 
+// #16915: on a read-only code directory this view writes nothing and says so
+if ( $readOnlyResult = expWritableDir::guardView( 'setup/expextensionwizard' ) )
+{
+    return $readOnlyResult;
+}
+
 /**
  * What every extension wizard needs, whatever kind of extension it builds.
  *

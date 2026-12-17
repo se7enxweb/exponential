@@ -4,7 +4,24 @@ Redmine: #16915 (https://pm.team.in-mv.com/issues/16915). Meant for **upstream**
 Exponential installation. First of three changes for running Exponential on AWS Lambda; the others are
 `add-readonly-runtime` and `add-aws-lambda-deployment`.
 
-## Why
+## Owner decisions (2026-12-15)
+
+These decisions were taken after the specs were merged and override the text below where they differ.
+
+- **Kernel, off by default.** The backend ships in the kernel next to the other DFS backends (the open question of
+  design.md is closed). Nothing changes until `DFSBackend` names it. All four changes of #16915 ship in 6.0.15, built
+  in the order S3, Valkey, read-only, Lambda, one pull request each.
+- **S3-compatible endpoints are in scope.** Designed for AWS first; `Endpoint` and `UsePathStyleEndpoint` are
+  supported and tested with MinIO in CI, and documented for STACKIT Object Storage, Open Telekom Cloud OBS and
+  Google Cloud Storage (XML API with HMAC keys). Real-account tests for AWS and STACKIT follow once accounts exist.
+- **Credentials never in an INI file.** On AWS the SDK's default provider chain. Elsewhere the INI names a secret
+  (`AccessKeyIdSecret`, `SecretAccessKeySecret`) resolved by the kernel's secret store, which reads `env:<VARIABLE>`
+  or an encrypted stored secret. The `AccessKeyId`/`SecretAccessKey` keys of D3 are dropped.
+- **Presigned direct-to-bucket uploads are in scope now** (moved from "Out of scope"): the admin's file, image and
+  media uploads, front-end upload forms (with the request shield's upload budgets) and the REST/headless API.
+- **Tests:** MinIO in CI; on the maintainers' build host MinIO runs as a podman container. A throwaway copy of a
+  real installation runs on MinIO before the change is called done.
+
 
 The DFS cluster keeps file metadata in a database and the files themselves on a mounted network file system
 (`MountPointPath`). Platforms without a mountable file system, and installations that want to drop NFS, cannot run
@@ -37,10 +54,8 @@ None.
 
 ## Out of scope
 
-- S3-compatible stores other than AWS (MinIO, STACKIT, Open Telekom Cloud OBS, Hitachi HCP). The backend is
-  written so that an endpoint and path-style addressing can be configured later; testing and documenting those
-  stores is a follow-up ticket.
-- Direct uploads from the browser to the bucket (presigned uploads in the admin interface): follow-up ticket.
+- ~~S3-compatible stores other than AWS~~: in scope (owner decision 2026-12-15); Hitachi HCP stays untested.
+- ~~Direct uploads from the browser to the bucket~~: in scope (owner decision 2026-12-15), see design D13.
 - Caches: with `add-valkey-cache-serverless` they go to Valkey, and the bucket holds only stored files (images,
   uploads, image aliases, public packed assets). Without it, caches go to the bucket like any other cluster file.
 - Read-only code directory, pre-built caches and log output: `add-readonly-runtime`.

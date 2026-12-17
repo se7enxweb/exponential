@@ -85,7 +85,7 @@ over SSE and WebSocket. What later phases add is listed under [What comes next](
    end point      /api/graphql
    library        webonyx/graphql-php 15.39.0
    limits         depth 12, complexity 1000, list 100 (default 25)
-   introspection  signed-in
+   introspection  enabled
    naming         identifier
    schema         50c68965a5da, 88 classes, 828 fields
    string only    cjwnewsletteredition cjwnewsletterlist cjwnewsletterlistvirtual ezgmaplocation ezmultioption ezoption ezsrrating ezsubtreesubscription eztags ngclasslist ngenhancedlink sckenhancedselection xrowmetadata
@@ -253,8 +253,9 @@ style of the siteaccess, for the classes and attributes the schema shows (`Class
 | `fields[].required`, `translatable`, `searchable` | as the class attribute has them |
 | `fields[].options` | the choices of an `ezselection` attribute (`id`, `name`); empty for every other datatype |
 
-The answer is the schema, so it is allowed where [introspection](#security) is: signed-in requests by default
-(`Introspection=signed-in`), and refused with `INTROSPECTION_DISABLED` otherwise. A generator signs in with a personal
+The answer is the schema, so it is allowed where [introspection](#security) is: every request by default
+(`Introspection=enabled`, each requester sees the classes it may read); with `Introspection=signed-in` anonymous requests
+are refused with `INTROSPECTION_DISABLED`. A generator signs in with a personal
 API key (`graphql:read` is enough), reads `contentClasses` and `siteaccess { schemaHash }` together, and writes its
 types again only when the hash has changed. The same summary, without signing in, is
 `./console exp:graphql:schema --format=summary --siteaccess=<siteaccess>`.
@@ -1398,9 +1399,9 @@ must not buffer the answer (`X-Accel-Buffering: no` is sent for nginx) and must 
   request signed in by a token, a personal API key or a session reads it as the user's rights allow.
   `AnonymousAllowedFieldList[]` names the addresses that are meant to be public (`contact/public_email`, or
   `*/public_email` in every class); `AnonymousHiddenDatatypeList[]` alone, an empty list, turns the rule off.
-- **Introspection** (reading the schema, as a GraphQL client or the playground does) is allowed for signed-in requests
-  only by default (`Introspection=signed-in`): anonymous visitors can run queries but cannot list the schema. `enabled`
-  allows it for everyone, `disabled` for nobody (the console commands still print it).
+- **Introspection** (reading the schema, as a GraphQL client or the playground does) is allowed for every request
+  by default (`Introspection=enabled`): anonymous visitors read the public contract, only the classes they may read.
+  `signed-in` limits it to signed-in requests, `disabled` allows it for nobody (the console commands still print it).
 - **Limits, checked before a query runs.** `MaxDepth` (12): the deepest nesting of fields. `MaxComplexity` (1000):
   every field counts 1, a list field counts its `limit` or `first` (or `DefaultListLimit`) times the fields below it,
   so a list of 100 items with a list of 100 below it is refused at once:

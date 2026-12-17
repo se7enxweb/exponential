@@ -98,8 +98,8 @@
         <label for="rssExportImage">{'Image'|i18n( 'design/admin/rss/edit_export' )}</label>
         <div class="a4-searchrow">
             <input type="text" id="rssExportImage" readonly="readonly" value="{$rss_export.image_path|wash}" placeholder="{'No image'|i18n( 'design/admin/rss/edit_export' )}" aria-describedby="rssExportImage-help" />
-            <button class="a4-btn" type="submit" name="BrowseImageButton" value="1">{'Browse'|i18n( 'design/admin/rss/edit_export' )}</button>
-            {if ne( $rss_export.image_id, 0 )}<button class="a4-btn a4-btn-outline-danger" type="submit" name="RemoveImageButton" value="1">{'Remove image'|i18n( 'design/admin/rss/edit_export' )}</button>{/if}
+            <button class="a4-btn" type="submit" name="BrowseImageButton" value="1"><span class="a4-icon a4-bi-folder" aria-hidden="true"></span>{'Browse'|i18n( 'design/admin/rss/edit_export' )}</button>
+            {if ne( $rss_export.image_id, 0 )}<button class="a4-btn a4-btn-outline-danger" type="submit" name="RemoveImageButton" value="1"><span class="a4-icon a4-bi-trash" aria-hidden="true"></span>{'Remove image'|i18n( 'design/admin/rss/edit_export' )}</button>{/if}
         </div>
         <span class="a4-help" id="rssExportImage-help">{'Click this button to select an image for the RSS export. Note that images only work with RSS version 2.0'|i18n( 'design/admin/rss/edit_export' )}</span>
     </div>
@@ -143,7 +143,7 @@
     <div class="a4-card-head">
         <div class="a4-card-title"><h3 class="a4-h3">{'Source'|i18n( 'design/admin/rss/edit_export' )} {sum( $Source:index, 1 )}</h3></div>
         <div class="a4-actions">
-            <button class="a4-btn a4-btn-small a4-btn-outline-danger" type="submit" name="{concat( 'RemoveSource_', $Source:index )}" value="1" title="{'Click to remove this source from the RSS export.'|i18n( 'design/admin/rss/edit_export' )}">{'Remove this source'|i18n( 'design/admin/rss/edit_export' )}</button>
+            <button class="a4-btn a4-btn-small a4-btn-outline-danger" type="submit" name="{concat( 'RemoveSource_', $Source:index )}" value="1" title="{'Click to remove this source from the RSS export.'|i18n( 'design/admin/rss/edit_export' )}"><span class="a4-icon a4-bi-trash" aria-hidden="true"></span>{'Remove this source'|i18n( 'design/admin/rss/edit_export' )}</button>
         </div>
     </div>
     <div class="a4-grid is-wide a4-card-body">
@@ -151,7 +151,7 @@
             <label for="rssExporSource_{$Source:index}">{'Source path'|i18n( 'design/admin/rss/edit_export' )}</label>
             <div class="a4-searchrow">
                 <input type="text" readonly="readonly" id="rssExporSource_{$Source:index}" value="{$Source:item.source_path|wash}" placeholder="{'No location chosen'|i18n( 'design/admin/rss/edit_export' )}" />
-                <button class="a4-btn" type="submit" name="{concat( 'SourceBrowse_', $Source:index )}" value="1">{'Browse'|i18n( 'design/admin/rss/edit_export' )}</button>
+                <button class="a4-btn" type="submit" name="{concat( 'SourceBrowse_', $Source:index )}" value="1"><span class="a4-icon a4-bi-folder" aria-hidden="true"></span>{'Browse'|i18n( 'design/admin/rss/edit_export' )}</button>
             </div>
             <span class="a4-help">{'Click this button to select the source node for the RSS export source. Objects of the type selected in the drop-down below published as sub items of the selected node will be included in the RSS export.'|i18n( 'design/admin/rss/edit_export' )}</span>
         </div>
@@ -167,7 +167,7 @@
                     <option value="{$:item.id}"{if eq( $:item.id, $Source:item.class_id )} selected="selected"{/if}>{$:item.name|wash}</option>
                 {/section}
                 </select>
-                <button class="a4-btn" type="submit" name="Update_Item_Class" value="1">{'Set'|i18n( 'design/admin/rss/edit_export' )}</button>
+                <button class="a4-btn" type="submit" name="Update_Item_Class" value="1"><span class="a4-icon a4-bi-check-lg" aria-hidden="true"></span>{'Set'|i18n( 'design/admin/rss/edit_export' )}</button>
             </div>
             <span class="a4-help">{'Click this button to load the correct values into the drop-down fields below. Use the drop-down menu on the left to select the class.'|i18n( 'design/admin/rss/edit_export' )}</span>
         </div>
@@ -325,8 +325,8 @@
 
 <div class="a4-toolbar is-bottom">
     <div class="a4-actions">
-        <button class="a4-btn a4-btn-primary" type="submit" name="StoreButton" value="1" title="{'Apply the changes and return to the RSS overview.'|i18n( 'design/admin/rss/edit_export' )}">{'OK'|i18n( 'design/admin/rss/edit_export' )}</button>
-        <button class="a4-btn" type="submit" name="RemoveButton" value="1" title="{'Cancel the changes and return to the RSS overview.'|i18n( 'design/admin/rss/edit_export' )}">{'Cancel'|i18n( 'design/admin/rss/edit_export' )}</button>
+        <button class="a4-btn a4-btn-primary" type="submit" name="StoreButton" value="1" title="{'Apply the changes and return to the RSS overview.'|i18n( 'design/admin/rss/edit_export' )}"><span class="a4-icon a4-bi-floppy" aria-hidden="true"></span>{'OK'|i18n( 'design/admin/rss/edit_export' )}</button>
+        <button class="a4-btn" type="submit" name="RemoveButton" value="1" title="{'Cancel the changes and return to the RSS overview.'|i18n( 'design/admin/rss/edit_export' )}"><span class="a4-icon a4-bi-trash" aria-hidden="true"></span>{'Cancel'|i18n( 'design/admin/rss/edit_export' )}</button>
     </div>
     <p class="a4-meta">{'OK saves the export and goes back to the RSS list. Cancel throws away every change made since the export was opened, including added or removed sources, and goes back to the list.'|i18n( 'design/admin/rss/edit_export' )}</p>
 </div>

@@ -29,11 +29,16 @@ class Expapicontractcheck extends \Exponential\Runnable\Command
                                                "./console exp:api:openapi:export --siteaccess=site --output=contract/openapi.json   # the baseline\n" .
                                                "./console exp:api:contract:check --siteaccess=site --against=contract/openapi.json\n" .
                                                "\n" .
+                                               "Two documents, without a site (the core document in CI, a pull request against its base):\n" .
+                                               "./console exp:api:contract:check --against=base.openapi.json --current=share/api/exponential-core.openapi.json\n" .
+                                               "\n" .
                                                "Exit code: 0 compatible; 1 breaking; 2 wrong options or an unreadable baseline.",
                               'use-session' => false,
                               'use-modules' => true,
                               'use-extensions' => true ) );
-        $options = $this->startup( '[against:][json]', '', array( 'against' => 'the last exported OpenAPI document', 'json' => 'print JSON' ) );
+        $options = $this->startup( '[against:][current:][json]', '', array( 'against' => 'the last exported OpenAPI document',
+                                                                             'current' => 'compare with this OpenAPI document instead of the contract of the siteaccess',
+                                                                             'json' => 'print JSON' ) );
         $against = isset( $options['against'] ) ? (string)$options['against'] : '';
         $old = $against !== '' && is_file( $against ) ? json_decode( (string)file_get_contents( $against ), true ) : null;
         if ( !is_array( $old ) || !isset( $old['openapi'] ) )
@@ -41,12 +46,27 @@ class Expapicontractcheck extends \Exponential\Runnable\Command
             $this->cli()->error( 'FAIL --against must name an OpenAPI document written by exp:api:openapi:export: ' . $against );
             $this->shutdown( self::EXIT_USAGE );
         }
-        $generator = \expContentApiOpenApi::fromSettings();
-        $new = json_decode( $generator->json(), true );
+        $current = isset( $options['current'] ) ? (string)$options['current'] : '';
+        if ( $current !== '' )
+        {
+            $new = is_file( $current ) ? json_decode( (string)file_get_contents( $current ), true ) : null;
+            if ( !is_array( $new ) || !isset( $new['openapi'] ) )
+            {
+                $this->cli()->error( 'FAIL --current must name an OpenAPI document: ' . $current );
+                $this->shutdown( self::EXIT_USAGE );
+            }
+            $newHash = isset( $new['info']['x-exponential-schema-hash'] ) ? (string)$new['info']['x-exponential-schema-hash'] : '?';
+        }
+        else
+        {
+            $generator = \expContentApiOpenApi::fromSettings();
+            $new = json_decode( $generator->json(), true );
+            $newHash = $generator->hash();
+        }
         $diff = \expContentApiOpenApi::compare( $old, $new );
         $oldHash = isset( $old['info']['x-exponential-schema-hash'] ) ? (string)$old['info']['x-exponential-schema-hash'] : '?';
         if ( !empty( $options['json'] ) )
-            fwrite( STDOUT, json_encode( array( 'from' => $oldHash, 'to' => $generator->hash() ) + $diff, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES ) . "\n" );
+            fwrite( STDOUT, json_encode( array( 'from' => $oldHash, 'to' => $newHash ) + $diff, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES ) . "\n" );
         else
         {
             foreach ( array( 'breaking' => 'BREAKING', 'deprecated' => 'DEPRECATED', 'additive' => 'ADDED' ) as $kind => $label )
@@ -57,11 +77,11 @@ class Expapicontractcheck extends \Exponential\Runnable\Command
         }
         if ( $diff['breaking'] )
         {
-            $this->cli()->error( 'FAIL ' . count( $diff['breaking'] ) . " breaking change(s) from schema $oldHash to " . $generator->hash()
+            $this->cli()->error( 'FAIL ' . count( $diff['breaking'] ) . " breaking change(s) from schema $oldHash to " . $newHash
                                  . ': deprecate fields first (graphql.ini DeprecatedFieldList[]) and remove them in a later release' );
             $this->shutdown( self::EXIT_BREAKING );
         }
-        $this->cli()->output( "PASS schema $oldHash to " . $generator->hash() . ' is compatible (' . count( $diff['additive'] ) . ' additive, '
+        $this->cli()->output( "PASS schema $oldHash to " . $newHash . ' is compatible (' . count( $diff['additive'] ) . ' additive, '
                               . count( $diff['deprecated'] ) . ' deprecated)' );
         $this->shutdown( self::EXIT_OK );
     }

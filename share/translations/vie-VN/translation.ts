@@ -668,6 +668,42 @@
         <source>OK stores the class and updates its objects; Apply stores it and keeps the form open; Cancel throws away the changes and goes back to the page you came from.</source>
         <translation>OK lưu lớp và cập nhật các đối tượng của lớp; Áp dụng lưu lớp và giữ biểu mẫu mở; Hủy loại bỏ các thay đổi và quay lại trang trước đó.</translation>
     </message>
+    <message>
+        <source>Removing fields changes the API contract.</source>
+        <translation>Xóa trường sẽ thay đổi hợp đồng API.</translation>
+    </message>
+    <message>
+        <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
+        <translation>Khi bạn nhấn OK, các trường này sẽ rời khỏi lớp. Các máy khách của API nội dung và GraphQL giữ chúng dưới dạng trường lỗi thời trả về null cho đến bản phát hành tiếp theo, sau đó chúng biến mất:</translation>
+    </message>
+    <message>
+        <source>Encrypt</source>
+        <translation>Mã hóa</translation>
+    </message>
+    <message>
+        <source>Exact match only</source>
+        <translation>Chỉ khớp chính xác</translation>
+    </message>
+    <message>
+        <source>Not indexed</source>
+        <translation>Không lập chỉ mục</translation>
+    </message>
+    <message>
+        <source>Plain text (the index is not encrypted)</source>
+        <translation>Văn bản thuần (chỉ mục không được mã hóa)</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Tìm kiếm</translation>
+    </message>
+    <message>
+        <source>Store the values of this attribute encrypted. Only users with the policy encryption/decrypt see them; search, sorting and object names do not use them.</source>
+        <translation>Lưu các giá trị của thuộc tính này ở dạng mã hóa. Chỉ người dùng có chính sách encryption/decrypt mới thấy chúng; tìm kiếm, sắp xếp và tên đối tượng không dùng chúng.</translation>
+    </message>
+    <message>
+        <source>What the search index gets of an encrypted value.</source>
+        <translation>Chỉ mục tìm kiếm nhận được gì từ một giá trị đã mã hóa.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>
@@ -15528,6 +15564,14 @@ Lưu ý: Các gói sẽ không bị gỡ cài đặt.</translation>
     <message>
         <source>What the installation reports to install.exponential.earth, the last report, and the switch.</source>
         <translation>Những gì bản cài đặt báo cáo về install.exponential.earth, báo cáo gần nhất và công tắc bật/tắt.</translation>
+    </message>
+    <message>
+        <source>Encrypted attributes and form submissions, the keys, the drivers, the self-test and the audit.</source>
+        <translation>Thuộc tính và dữ liệu biểu mẫu được mã hóa, các khóa, trình điều khiển, tự kiểm tra và nhật ký.</translation>
+    </message>
+    <message>
+        <source>Encryption</source>
+        <translation>Mã hóa</translation>
     </message>
 </context>
 <context>
@@ -55178,6 +55222,14 @@ tài khoản của bạn.</translation>
         <source>The application %application_name% has requested access to this website on your behalf.</source>
         <translation>Ứng dụng %application_name% đã yêu cầu quyền truy cập trang web này thay mặt bạn.</translation>
     </message>
+    <message>
+        <source>After you authorize it, you are sent back to %target.</source>
+        <translation>Sau khi bạn ủy quyền, bạn sẽ được đưa trở lại %target.</translation>
+    </message>
+    <message>
+        <source>an app on this device</source>
+        <translation>một ứng dụng trên thiết bị này</translation>
+    </message>
 </context>
 <context>
     <name>extension/oauth/authorize</name>
@@ -62145,6 +62197,42 @@ Bạn sẽ cần thay đổi lớp của nút bằng chức năng hoán đổi.<
         <source>The endpoint URI must be an absolute address, such as https://app.example.com/callback.</source>
         <translation>URI điểm cuối phải là một địa chỉ tuyệt đối, ví dụ https://app.example.com/callback.</translation>
     </message>
+    <message>
+        <source>Client type</source>
+        <translation>Loại máy khách</translation>
+    </message>
+    <message>
+        <source>Confidential: a server application that keeps a client secret</source>
+        <translation>Bảo mật: ứng dụng máy chủ giữ khóa bí mật máy khách</translation>
+    </message>
+    <message>
+        <source>Public: a mobile, desktop or browser application without a secret</source>
+        <translation>Công khai: ứng dụng di động, máy tính hoặc trình duyệt không có khóa bí mật</translation>
+    </message>
+    <message>
+        <source>A public client has no secret and must sign users in with PKCE (S256). Choose it for apps installed on devices and for single-page web applications. The type cannot be changed later.</source>
+        <translation>Máy khách công khai không có khóa bí mật và phải đăng nhập người dùng bằng PKCE (S256). Chọn loại này cho ứng dụng cài đặt trên thiết bị và ứng dụng web một trang. Không thể thay đổi loại sau này.</translation>
+    </message>
+    <message>
+        <source>Leave empty for a random identifier. A public application that is the same everywhere, such as the Exponential App, uses a fixed one (exponential-app): 3 to 64 letters, digits, dots, hyphens or underscores.</source>
+        <translation>Để trống để dùng mã định danh ngẫu nhiên. Ứng dụng công khai giống nhau ở mọi nơi, chẳng hạn Exponential App, dùng một mã cố định (exponential-app): 3 đến 64 chữ cái, chữ số, dấu chấm, dấu gạch nối hoặc dấu gạch dưới.</translation>
+    </message>
+    <message>
+        <source>Redirect URIs</source>
+        <translation>URI chuyển hướng</translation>
+    </message>
+    <message>
+        <source>One address per line. Authorization codes and tokens are only ever sent to one of these addresses, compared exactly; an http address on 127.0.0.1 or [::1] matches with any port (desktop applications). A public client may use https, a loopback address or a scheme in reverse domain order, such as com.example.app:/oauth/callback.</source>
+        <translation>Mỗi dòng một địa chỉ. Mã ủy quyền và token chỉ được gửi tới một trong các địa chỉ này, được so sánh chính xác; địa chỉ http trên 127.0.0.1 hoặc [::1] khớp với mọi cổng (ứng dụng máy tính). Máy khách công khai có thể dùng https, địa chỉ loopback hoặc lược đồ theo thứ tự tên miền đảo ngược, chẳng hạn com.example.app:/oauth/callback.</translation>
+    </message>
+    <message>
+        <source>None: a public client (PKCE with S256)</source>
+        <translation>Không có: máy khách công khai (PKCE với S256)</translation>
+    </message>
+    <message>
+        <source>Name the application, choose its type and give the addresses it receives users back at after they authorized it. Its client identifier and, for a confidential client, its secret are made when you store it, and shown on its page.</source>
+        <translation>Đặt tên cho ứng dụng, chọn loại của nó và nhập các địa chỉ mà nó đưa người dùng trở lại sau khi họ ủy quyền. Mã định danh máy khách và, với máy khách bảo mật, khóa bí mật của nó được tạo khi bạn lưu và hiển thị trên trang của nó.</translation>
+    </message>
 </context>
 <context>
     <name>design/standard/apikey</name>
@@ -62419,6 +62507,22 @@ Bạn sẽ cần thay đổi lớp của nút bằng chức năng hoán đổi.<
     <message>
         <source>The key "%name" is revoked. Requests with it are refused from now on.</source>
         <translation>Khóa "%name" đã bị thu hồi. Các yêu cầu dùng khóa này sẽ bị từ chối từ bây giờ.</translation>
+    </message>
+    <message>
+        <source>Content classes</source>
+        <translation>Lớp nội dung</translation>
+    </message>
+    <message>
+        <source>Sections</source>
+        <translation>Khu vực</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every class you may read. Chosen: only these, in every API and in the contract the key reads.</source>
+        <translation>Không chọn gì: khóa truy cập mọi lớp bạn được phép đọc. Đã chọn: chỉ các lớp này, trong mọi API và trong hợp đồng mà khóa đọc.</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every section you may read. Chosen: only content in these sections.</source>
+        <translation>Không chọn gì: khóa truy cập mọi khu vực bạn được phép đọc. Đã chọn: chỉ nội dung trong các khu vực này.</translation>
     </message>
 </context>
 <context>
@@ -87925,6 +88029,580 @@ Bạn sẽ cần thay đổi lớp của nút bằng chức năng hoán đổi.<
     <message>
         <source>The setting could not be written to %file.</source>
         <translation>Không thể ghi thiết lập vào %file.</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/encryption</name>
+    <message>
+        <source>%count checks failed</source>
+        <translation>%count kiểm tra thất bại</translation>
+    </message>
+    <message>
+        <source>%count orders wait: ./console exp:encryption:shop:reencrypt --shop=%siteaccess --apply</source>
+        <translation>%count đơn hàng đang chờ: ./console exp:encryption:shop:reencrypt --shop=%siteaccess --apply</translation>
+    </message>
+    <message>
+        <source>%count orders were rewritten.</source>
+        <translation>Đã ghi lại %count đơn hàng.</translation>
+    </message>
+    <message>
+        <source>%count records</source>
+        <translation>%count bản ghi</translation>
+    </message>
+    <message>
+        <source>%days days</source>
+        <translation>%days ngày</translation>
+    </message>
+    <message>
+        <source>A notice with a link</source>
+        <translation>Một thông báo kèm liên kết</translation>
+    </message>
+    <message>
+        <source>Account data: name, e-mail, addresses, phone, company, VAT id</source>
+        <translation>Dữ liệu tài khoản: tên, e-mail, địa chỉ, điện thoại, công ty, mã số thuế VAT</translation>
+    </message>
+    <message>
+        <source>Add a public key</source>
+        <translation>Thêm khóa công khai</translation>
+    </message>
+    <message>
+        <source>Add the key</source>
+        <translation>Thêm khóa</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Tất cả</translation>
+    </message>
+    <message>
+        <source>An OpenPGP public key block, an SSH public key line (ssh-ed25519 or ssh-rsa) or an X.509 certificate (PEM). Never a private key.</source>
+        <translation>Một khối khóa công khai OpenPGP, một dòng khóa công khai SSH (ssh-ed25519 hoặc ssh-rsa) hoặc một chứng chỉ X.509 (PEM). Không bao giờ là khóa riêng tư.</translation>
+    </message>
+    <message>
+        <source>As rendered</source>
+        <translation>Như khi hiển thị</translation>
+    </message>
+    <message>
+        <source>Attribute</source>
+        <translation>Thuộc tính</translation>
+    </message>
+    <message>
+        <source>Audit</source>
+        <translation>Kiểm tra</translation>
+    </message>
+    <message>
+        <source>Back up the secret store key</source>
+        <translation>Sao lưu khóa của kho bí mật</translation>
+    </message>
+    <message>
+        <source>Check</source>
+        <translation>Mục kiểm tra</translation>
+    </message>
+    <message>
+        <source>Choose a driver and a kind of key.</source>
+        <translation>Chọn trình điều khiển và loại khóa.</translation>
+    </message>
+    <message>
+        <source>Choose the kind of key and paste its public part.</source>
+        <translation>Chọn loại khóa và dán phần công khai của nó.</translation>
+    </message>
+    <message>
+        <source>Class</source>
+        <translation>Lớp</translation>
+    </message>
+    <message>
+        <source>Class attributes, form submissions and values of extensions stored encrypted, readable only with the policy encryption/decrypt. The keys live in the secret store.</source>
+        <translation>Thuộc tính lớp, dữ liệu gửi từ biểu mẫu và giá trị của tiện ích mở rộng được lưu ở dạng mã hóa, chỉ đọc được với chính sách encryption/decrypt. Các khóa nằm trong kho bí mật.</translation>
+    </message>
+    <message>
+        <source>Context</source>
+        <translation>Ngữ cảnh</translation>
+    </message>
+    <message>
+        <source>Create the tables</source>
+        <translation>Tạo các bảng</translation>
+    </message>
+    <message>
+        <source>Default driver</source>
+        <translation>Trình điều khiển mặc định</translation>
+    </message>
+    <message>
+        <source>Detail</source>
+        <translation>Chi tiết</translation>
+    </message>
+    <message>
+        <source>Does</source>
+        <translation>Chức năng</translation>
+    </message>
+    <message>
+        <source>Driver</source>
+        <translation>Trình điều khiển</translation>
+    </message>
+    <message>
+        <source>Drivers</source>
+        <translation>Các trình điều khiển</translation>
+    </message>
+    <message>
+        <source>E-mail search</source>
+        <translation>Tìm theo e-mail</translation>
+    </message>
+    <message>
+        <source>Encrypt the orders of this siteaccess</source>
+        <translation>Mã hóa đơn hàng của điểm truy cập trang này</translation>
+    </message>
+    <message>
+        <source>Encrypted class attributes</source>
+        <translation>Thuộc tính lớp được mã hóa</translation>
+    </message>
+    <message>
+        <source>Encryption</source>
+        <translation>Mã hóa</translation>
+    </message>
+    <message>
+        <source>Encryption audit</source>
+        <translation>Nhật ký mã hóa</translation>
+    </message>
+    <message>
+        <source>Enter your password to change the shop encryption.</source>
+        <translation>Nhập mật khẩu của bạn để thay đổi mã hóa cửa hàng.</translation>
+    </message>
+    <message>
+        <source>Every check passed</source>
+        <translation>Mọi kiểm tra đều đạt</translation>
+    </message>
+    <message>
+        <source>Exact match only (customer list and lookups keep working)</source>
+        <translation>Chỉ khớp chính xác (danh sách khách hàng và tra cứu vẫn hoạt động)</translation>
+    </message>
+    <message>
+        <source>Extra data of the account handler</source>
+        <translation>Dữ liệu bổ sung của trình xử lý tài khoản</translation>
+    </message>
+    <message>
+        <source>Fields</source>
+        <translation>Trường</translation>
+    </message>
+    <message>
+        <source>Fingerprint</source>
+        <translation>Dấu vân tay</translation>
+    </message>
+    <message>
+        <source>Id</source>
+        <translation>ID</translation>
+    </message>
+    <message>
+        <source>If I switch it off: yes, decrypt the stored orders of this siteaccess</source>
+        <translation>Nếu tôi tắt: có, giải mã các đơn hàng đã lưu của điểm truy cập trang này</translation>
+    </message>
+    <message>
+        <source>Key</source>
+        <translation>Khóa</translation>
+    </message>
+    <message>
+        <source>Key pair</source>
+        <translation>Cặp khóa</translation>
+    </message>
+    <message>
+        <source>Keys</source>
+        <translation>Khóa</translation>
+    </message>
+    <message>
+        <source>Keys made, settings changed, values re-encrypted, and a summary of the decryptions of each request. Never a value, a key or an envelope. The same lines are in %file.</source>
+        <translation>Khóa đã tạo, thiết lập đã thay đổi, giá trị đã mã hóa lại và bản tóm tắt các lần giải mã của mỗi yêu cầu. Không bao giờ ghi giá trị, khóa hay phong bì. Các dòng tương tự có trong %file.</translation>
+    </message>
+    <message>
+        <source>Kind</source>
+        <translation>Loại</translation>
+    </message>
+    <message>
+        <source>Label</source>
+        <translation>Nhãn</translation>
+    </message>
+    <message>
+        <source>Made</source>
+        <translation>Đã tạo</translation>
+    </message>
+    <message>
+        <source>Make a key</source>
+        <translation>Tạo khóa</translation>
+    </message>
+    <message>
+        <source>Make the key</source>
+        <translation>Tạo khóa này</translation>
+    </message>
+    <message>
+        <source>My encryption keys</source>
+        <translation>Khóa mã hóa của tôi</translation>
+    </message>
+    <message>
+        <source>No class attribute is encrypted yet.</source>
+        <translation>Chưa có thuộc tính lớp nào được mã hóa.</translation>
+    </message>
+    <message>
+        <source>No key yet. The site key is made on the first encryption.</source>
+        <translation>Chưa có khóa. Khóa trang được tạo ở lần mã hóa đầu tiên.</translation>
+    </message>
+    <message>
+        <source>No record yet.</source>
+        <translation>Chưa có bản ghi.</translation>
+    </message>
+    <message>
+        <source>Not a public key of that kind.</source>
+        <translation>Không phải khóa công khai thuộc loại đó.</translation>
+    </message>
+    <message>
+        <source>Not kept</source>
+        <translation>Không lưu giữ</translation>
+    </message>
+    <message>
+        <source>Noted: the secret store key is backed up.</source>
+        <translation>Đã ghi nhận: khóa của kho bí mật đã được sao lưu.</translation>
+    </message>
+    <message>
+        <source>Operation</source>
+        <translation>Thao tác</translation>
+    </message>
+    <message>
+        <source>Option texts of basket and order items (e.g. an engraving)</source>
+        <translation>Văn bản tùy chọn của mục giỏ hàng và đơn hàng (ví dụ: chữ khắc)</translation>
+    </message>
+    <message>
+        <source>Order mails</source>
+        <translation>Thư đơn hàng</translation>
+    </message>
+    <message>
+        <source>Order mails to receivers without a key</source>
+        <translation>Thư đơn hàng gửi người nhận không có khóa</translation>
+    </message>
+    <message>
+        <source>Owner</source>
+        <translation>Chủ sở hữu</translation>
+    </message>
+    <message>
+        <source>PHP</source>
+        <translation>PHP</translation>
+    </message>
+    <message>
+        <source>Pages with decrypted values</source>
+        <translation>Trang có giá trị đã giải mã</translation>
+    </message>
+    <message>
+        <source>Public key</source>
+        <translation>Khóa công khai</translation>
+    </message>
+    <message>
+        <source>Remove personal data after (days, 0: keep)</source>
+        <translation>Xóa dữ liệu cá nhân sau (ngày, 0: giữ lại)</translation>
+    </message>
+    <message>
+        <source>Result</source>
+        <translation>Kết quả</translation>
+    </message>
+    <message>
+        <source>Retention</source>
+        <translation>Lưu giữ</translation>
+    </message>
+    <message>
+        <source>Retire</source>
+        <translation>Ngừng dùng</translation>
+    </message>
+    <message>
+        <source>Revoke</source>
+        <translation>Thu hồi</translation>
+    </message>
+    <message>
+        <source>Run the self-test</source>
+        <translation>Chạy tự kiểm tra</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Lưu</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Tìm kiếm</translation>
+    </message>
+    <message>
+        <source>Secret</source>
+        <translation>Bí mật</translation>
+    </message>
+    <message>
+        <source>Secret parts are in the secret store and never shown. A retired key still decrypts what it encrypted.</source>
+        <translation>Các phần bí mật nằm trong kho bí mật và không bao giờ được hiển thị. Khóa đã ngừng dùng vẫn giải mã được những gì nó đã mã hóa.</translation>
+    </message>
+    <message>
+        <source>Secret store</source>
+        <translation>Kho bí mật</translation>
+    </message>
+    <message>
+        <source>Secret: encrypts and decrypts (the site key). Key pair: anyone with the public part encrypts, only this site decrypts. Signing: signatures.</source>
+        <translation>Bí mật: mã hóa và giải mã (khóa trang). Cặp khóa: bất kỳ ai có phần công khai đều mã hóa được, chỉ trang này giải mã. Ký: chữ ký.</translation>
+    </message>
+    <message>
+        <source>Self-test</source>
+        <translation>Tự kiểm tra</translation>
+    </message>
+    <message>
+        <source>Setup</source>
+        <translation>Thiết lập</translation>
+    </message>
+    <message>
+        <source>Shop encryption</source>
+        <translation>Mã hóa cửa hàng</translation>
+    </message>
+    <message>
+        <source>Shop encryption of %siteaccess</source>
+        <translation>Mã hóa cửa hàng của %siteaccess</translation>
+    </message>
+    <message>
+        <source>Signing</source>
+        <translation>Ký</translation>
+    </message>
+    <message>
+        <source>Site key</source>
+        <translation>Khóa trang</translation>
+    </message>
+    <message>
+        <source>Siteaccess</source>
+        <translation>Điểm truy cập trang</translation>
+    </message>
+    <message>
+        <source>Siteaccesses</source>
+        <translation>Các điểm truy cập trang</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Trạng thái</translation>
+    </message>
+    <message>
+        <source>Switching off decrypts the stored orders of %siteaccess. Tick the confirmation to do it.</source>
+        <translation>Tắt sẽ giải mã các đơn hàng đã lưu của %siteaccess. Đánh dấu ô xác nhận để thực hiện.</translation>
+    </message>
+    <message>
+        <source>Switching on encrypts the existing orders too, in the background when the job queue runs. Payment gateways and order mails get the order before it is stored.</source>
+        <translation>Bật sẽ mã hóa cả các đơn hàng hiện có, trong nền khi hàng đợi tác vụ chạy. Cổng thanh toán và thư đơn hàng nhận đơn hàng trước khi nó được lưu.</translation>
+    </message>
+    <message>
+        <source>Tables are missing</source>
+        <translation>Thiếu bảng</translation>
+    </message>
+    <message>
+        <source>That is a private key. Paste only the public key; keep the private key to yourself.</source>
+        <translation>Đó là khóa riêng tư. Chỉ dán khóa công khai; hãy tự giữ khóa riêng tư.</translation>
+    </message>
+    <message>
+        <source>The encryption system needs its tables and the secret store. ./console exp:upgrade --apply creates them, or:</source>
+        <translation>Hệ thống mã hóa cần các bảng của nó và kho bí mật. ./console exp:upgrade --apply sẽ tạo chúng, hoặc:</translation>
+    </message>
+    <message>
+        <source>The existing orders are rewritten in the background (Setup &gt; Job queue).</source>
+        <translation>Các đơn hàng hiện có được ghi lại trong nền (Thiết lập &gt; Hàng đợi tác vụ).</translation>
+    </message>
+    <message>
+        <source>The key %id is retired: it still decrypts what it encrypted, nothing new is encrypted with it.</source>
+        <translation>Khóa %id đã ngừng dùng: nó vẫn giải mã những gì nó đã mã hóa, không có gì mới được mã hóa bằng nó.</translation>
+    </message>
+    <message>
+        <source>The key %id was added.</source>
+        <translation>Đã thêm khóa %id.</translation>
+    </message>
+    <message>
+        <source>The key %id was made. Its secret part is in the secret store: back up the secret store key with the database.</source>
+        <translation>Đã tạo khóa %id. Phần bí mật của nó nằm trong kho bí mật: hãy sao lưu khóa của kho bí mật cùng với cơ sở dữ liệu.</translation>
+    </message>
+    <message>
+        <source>The key %id was revoked: nothing is encrypted to it any more.</source>
+        <translation>Khóa %id đã bị thu hồi: không còn gì được mã hóa cho nó nữa.</translation>
+    </message>
+    <message>
+        <source>The key %key was made automatically. Every encrypted value depends on the secret store key (EXP_SECRET_KEY or var/secrets/exp_secret.key): keep a copy of it with every database backup, in a safe place of its own.</source>
+        <translation>Khóa %key đã được tạo tự động. Mọi giá trị mã hóa đều phụ thuộc vào khóa của kho bí mật (EXP_SECRET_KEY hoặc var/secrets/exp_secret.key): hãy giữ một bản sao của nó với mỗi bản sao lưu cơ sở dữ liệu, ở một nơi an toàn riêng.</translation>
+    </message>
+    <message>
+        <source>The key could not be kept.</source>
+        <translation>Không thể lưu khóa.</translation>
+    </message>
+    <message>
+        <source>The key could not be made: %reason</source>
+        <translation>Không thể tạo khóa: %reason</translation>
+    </message>
+    <message>
+        <source>The key is backed up</source>
+        <translation>Khóa đã được sao lưu</translation>
+    </message>
+    <message>
+        <source>The personal data of the orders of a shop siteaccess stored encrypted under its own key. Off by default; one switch per siteaccess.</source>
+        <translation>Dữ liệu cá nhân trong đơn hàng của một điểm truy cập trang cửa hàng được lưu mã hóa bằng khóa riêng của nó. Mặc định tắt; mỗi điểm truy cập trang một công tắc.</translation>
+    </message>
+    <message>
+        <source>The settings could not be written: %reason</source>
+        <translation>Không thể ghi thiết lập: %reason</translation>
+    </message>
+    <message>
+        <source>The shop encryption of %siteaccess was saved.</source>
+        <translation>Đã lưu mã hóa cửa hàng của %siteaccess.</translation>
+    </message>
+    <message>
+        <source>The siteaccess’s own key (made on first use)</source>
+        <translation>Khóa riêng của điểm truy cập trang (tạo ở lần dùng đầu tiên)</translation>
+    </message>
+    <message>
+        <source>The table exp_encryption_audit is missing: ./console exp:upgrade --apply.</source>
+        <translation>Thiếu bảng exp_encryption_audit: ./console exp:upgrade --apply.</translation>
+    </message>
+    <message>
+        <source>The tables were created.</source>
+        <translation>Đã tạo các bảng.</translation>
+    </message>
+    <message>
+        <source>Tick the box beside the key to retire it.</source>
+        <translation>Đánh dấu ô bên cạnh khóa để ngừng dùng nó.</translation>
+    </message>
+    <message>
+        <source>Time</source>
+        <translation>Thời gian</translation>
+    </message>
+    <message>
+        <source>Turned on with the Encrypt checkbox of the class edit. ./console exp:encryption:reencrypt --class-attribute=&lt;id&gt; --apply encrypts the values stored before.</source>
+        <translation>Bật bằng ô Mã hóa khi sửa lớp. ./console exp:encryption:reencrypt --class-attribute=&lt;id&gt; --apply mã hóa các giá trị đã lưu trước đó.</translation>
+    </message>
+    <message>
+        <source>User</source>
+        <translation>Người dùng</translation>
+    </message>
+    <message>
+        <source>Uses</source>
+        <translation>Sử dụng</translation>
+    </message>
+    <message>
+        <source>Values</source>
+        <translation>Giá trị</translation>
+    </message>
+    <message>
+        <source>When</source>
+        <translation>Khi nào</translation>
+    </message>
+    <message>
+        <source>Yes, retire %id</source>
+        <translation>Có, ngừng dùng %id</translation>
+    </message>
+    <message>
+        <source>You have no key yet.</source>
+        <translation>Bạn chưa có khóa nào.</translation>
+    </message>
+    <message>
+        <source>Your password (verify it’s you)</source>
+        <translation>Mật khẩu của bạn (xác minh đó là bạn)</translation>
+    </message>
+    <message>
+        <source>Your public keys: mail and values for you are encrypted to them, and only you can read them with your private key.</source>
+        <translation>Khóa công khai của bạn: thư và giá trị dành cho bạn được mã hóa bằng chúng, và chỉ bạn đọc được bằng khóa riêng tư của mình.</translation>
+    </message>
+    <message>
+        <source>active</source>
+        <translation>đang hoạt động</translation>
+    </message>
+    <message>
+        <source>and the table exp_encryption_audit</source>
+        <translation>và bảng exp_encryption_audit</translation>
+    </message>
+    <message>
+        <source>as rendered</source>
+        <translation>như khi hiển thị</translation>
+    </message>
+    <message>
+        <source>available</source>
+        <translation>có sẵn</translation>
+    </message>
+    <message>
+        <source>cached like any page</source>
+        <translation>được lưu đệm như mọi trang</translation>
+    </message>
+    <message>
+        <source>encrypted or notice</source>
+        <translation>mã hóa hoặc thông báo</translation>
+    </message>
+    <message>
+        <source>exact match only</source>
+        <translation>chỉ khớp chính xác</translation>
+    </message>
+    <message>
+        <source>fail</source>
+        <translation>thất bại</translation>
+    </message>
+    <message>
+        <source>kept</source>
+        <translation>được lưu giữ</translation>
+    </message>
+    <message>
+        <source>kept by no cache</source>
+        <translation>không bộ đệm nào lưu giữ</translation>
+    </message>
+    <message>
+        <source>kept by the browser only</source>
+        <translation>chỉ trình duyệt lưu giữ</translation>
+    </message>
+    <message>
+        <source>key file</source>
+        <translation>tệp khóa</translation>
+    </message>
+    <message>
+        <source>made on the first encryption</source>
+        <translation>được tạo ở lần mã hóa đầu tiên</translation>
+    </message>
+    <message>
+        <source>missing</source>
+        <translation>thiếu</translation>
+    </message>
+    <message>
+        <source>not available</source>
+        <translation>không có sẵn</translation>
+    </message>
+    <message>
+        <source>not indexed</source>
+        <translation>không lập chỉ mục</translation>
+    </message>
+    <message>
+        <source>off</source>
+        <translation>tắt</translation>
+    </message>
+    <message>
+        <source>off: nothing new is encrypted</source>
+        <translation>tắt: không mã hóa gì mới</translation>
+    </message>
+    <message>
+        <source>on</source>
+        <translation>bật</translation>
+    </message>
+    <message>
+        <source>pass</source>
+        <translation>đạt</translation>
+    </message>
+    <message>
+        <source>plain text</source>
+        <translation>văn bản thuần</translation>
+    </message>
+    <message>
+        <source>ready</source>
+        <translation>sẵn sàng</translation>
+    </message>
+    <message>
+        <source>retired</source>
+        <translation>đã ngừng dùng</translation>
+    </message>
+    <message>
+        <source>revoked</source>
+        <translation>đã thu hồi</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/encryption</name>
+    <message>
+        <source>This value is encrypted. Sign in to read it: %url</source>
+        <translation>Giá trị này đã được mã hóa. Đăng nhập để đọc: %url</translation>
+    </message>
+    <message>
+        <source>Your order %number was received. Its details are kept encrypted; read them after signing in: %url</source>
+        <translation>Đơn hàng %number của bạn đã được nhận. Chi tiết được lưu ở dạng mã hóa; hãy đọc sau khi đăng nhập: %url</translation>
     </message>
 </context>
 </TS>

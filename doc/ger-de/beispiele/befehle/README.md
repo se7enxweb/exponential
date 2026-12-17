@@ -110,6 +110,7 @@ Jeder Befehl von `./console` (`bin/php/console`): Jedes `bin/php/<name>.php` ist
 | [exp:expmigrationstatus](expmigrationstatus.md) | exp:migration:status | Migrationsstatus: jede Migration mit ihrem Zustand (done, pending, not-needed, failed, unknown), die letzten Läufe und was wartet |
 | [exp:expneo4jimport](expneo4jimport.md) | exp:neo4j:import | Die Knoten-Labels und Beziehungstypen einer Neo4j-Datenbank in die Datenbank der Website oder eine Datentabellen-Verbindung importieren |
 | [exp:expneptuneimport](expneptuneimport.md) | exp:neptune:import | Die Knoten-Labels und Beziehungstypen einer Amazon-Neptune-Datenbank in die Datenbank der Website oder eine Datentabellen-Verbindung importieren |
+| [exp:expoauthclient](expoauthclient.md) | exp:oauth:client | Register and list OAuth clients: public clients for mobile, desktop and browser applications (PKCE, no secret) and confidential ones, with several redirect URIs |
 | [exp:expodbcimport](expodbcimport.md) | exp:odbc:import | Die Tabellen einer ODBC-Plattform (Snowflake, BigQuery, Databricks, Teradata, OpenEdge, FileMaker, Exasol, Ingres) in die Datenbank der Website oder eine Datentabellen-Verbindung importieren |
 | [exp:exppatterncatalogue](exppatterncatalogue.md) |  |  |
 | [exp:expravendbimport](expravendbimport.md) | exp:ravendb:import | Die Sammlungen einer RavenDB-Datenbank in die Datenbank der Website oder eine Datentabellen-Verbindung importieren |

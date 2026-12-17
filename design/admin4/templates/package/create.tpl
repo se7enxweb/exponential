@@ -42,9 +42,9 @@
 
     <div class="a4-toolbar is-bottom a4-package-wizard-actions">
         <div class="a4-actions">
-            <button class="a4-btn a4-btn-primary" type="submit" name="CreatePackageButton" value="1"{if $creator_list|count|eq( 0 )} disabled="disabled"{/if}>{'Start the wizard'|i18n( 'design/admin/package' )}</button>
+            <button class="a4-btn a4-btn-primary" type="submit" name="CreatePackageButton" value="1"{if $creator_list|count|eq( 0 )} disabled="disabled"{/if}><span class="a4-icon a4-bi-plus-lg" aria-hidden="true"></span>{'Start the wizard'|i18n( 'design/admin/package' )}</button>
         </div>
-        <a class="a4-btn a4-btn-ghost a4-package-wizard-cancel" href={'package/list'|ezurl}>{'Cancel'|i18n( 'design/admin/package' )}</a>
+        <a class="a4-btn a4-btn-ghost a4-package-wizard-cancel" href={'package/list'|ezurl}><span class="a4-icon a4-bi-x-lg" aria-hidden="true"></span>{'Cancel'|i18n( 'design/admin/package' )}</a>
     </div>
 
 </div></div></div>

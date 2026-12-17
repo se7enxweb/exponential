@@ -668,6 +668,42 @@
         <source>OK stores the class and updates its objects; Apply stores it and keeps the form open; Cancel throws away the changes and goes back to the page you came from.</source>
         <translation>"ঠিক আছে"ই শ্ৰেণীটো সঞ্চয় কৰে আৰু ইয়াৰ বস্তুবোৰ আপডেট কৰে; "প্ৰয়োগ কৰক"ে ইয়াক সঞ্চয় কৰে আৰু ফৰ্মটো খোলা ৰাখে; "বাতিল কৰক"ে পৰিৱৰ্তনবোৰ বাদ দি আপুনি আহা পৃষ্ঠালৈ উভতি যায়।</translation>
     </message>
+    <message>
+        <source>Removing fields changes the API contract.</source>
+        <translation>ক্ষেত্ৰ আঁতৰালে API চুক্তি সলনি হয়।</translation>
+    </message>
+    <message>
+        <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
+        <translation>আপুনি ঠিক আছে টিপিলে এই ক্ষেত্ৰসমূহ শ্ৰেণীটোৰ পৰা আঁতৰি যাব। সমল API আৰু GraphQLৰ ক্লায়েণ্টসমূহে পৰৱৰ্তী মুক্তিলৈকে এইবোৰক null পঢ়া অপ্ৰচলিত ক্ষেত্ৰ হিচাপে ৰাখে, তাৰ পিছত সেইবোৰ নাইকিয়া হয়:</translation>
+    </message>
+    <message>
+        <source>Encrypt</source>
+        <translation>এনক্ৰিপ্ট কৰক</translation>
+    </message>
+    <message>
+        <source>Exact match only</source>
+        <translation>কেৱল সঠিক মিল</translation>
+    </message>
+    <message>
+        <source>Not indexed</source>
+        <translation>সূচীভুক্ত নহয়</translation>
+    </message>
+    <message>
+        <source>Plain text (the index is not encrypted)</source>
+        <translation>সাধাৰণ পাঠ (সূচী এনক্ৰিপ্ট কৰা নহয়)</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>সন্ধান</translation>
+    </message>
+    <message>
+        <source>Store the values of this attribute encrypted. Only users with the policy encryption/decrypt see them; search, sorting and object names do not use them.</source>
+        <translation>এই বৈশিষ্ট্যৰ মানসমূহ এনক্ৰিপ্ট কৰি সঞ্চয় কৰক। কেৱল encryption/decrypt নীতি থকা ব্যৱহাৰকাৰীয়েহে সেইবোৰ দেখে; সন্ধান, সজোৱা আৰু বস্তুৰ নামে সেইবোৰ ব্যৱহাৰ নকৰে।</translation>
+    </message>
+    <message>
+        <source>What the search index gets of an encrypted value.</source>
+        <translation>এনক্ৰিপ্ট কৰা মান এটাৰ পৰা সন্ধান সূচীয়ে কি পায়।</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>
@@ -15528,6 +15564,14 @@ Note: The packages will not be uninstalled.</source>
     <message>
         <source>What the installation reports to install.exponential.earth, the last report, and the switch.</source>
         <translation>ইনষ্টলেচনে install.exponential.earth লৈ কি জনায়, শেষৰ প্ৰতিবেদন, আৰু চুইচ।</translation>
+    </message>
+    <message>
+        <source>Encrypted attributes and form submissions, the keys, the drivers, the self-test and the audit.</source>
+        <translation>এনক্ৰিপ্ট কৰা বৈশিষ্ট্য আৰু প্ৰপত্ৰ দাখিল, চাবিসমূহ, ড্ৰাইভাৰসমূহ, স্ব-পৰীক্ষা আৰু অডিট।</translation>
+    </message>
+    <message>
+        <source>Encryption</source>
+        <translation>এনক্ৰিপচন</translation>
     </message>
 </context>
 <context>
@@ -55178,6 +55222,14 @@ your account.</source>
         <source>The application %application_name% has requested access to this website on your behalf.</source>
         <translation>%application_name% এপ্লিকেচনে আপোনাৰ হৈ এই ৱেবছাইটত প্ৰৱেশৰ অনুৰোধ কৰিছে।</translation>
     </message>
+    <message>
+        <source>After you authorize it, you are sent back to %target.</source>
+        <translation>ইয়াক অনুমোদন কৰাৰ পিছত আপোনাক %target লৈ ঘূৰাই পঠিওৱা হ&apos;ব।</translation>
+    </message>
+    <message>
+        <source>an app on this device</source>
+        <translation>এই ডিভাইচত থকা এটা এপ</translation>
+    </message>
 </context>
 <context>
     <name>extension/oauth/authorize</name>
@@ -62145,6 +62197,42 @@ You will need to change the class of the node by using the swap functionality.</
         <source>The endpoint URI must be an absolute address, such as https://app.example.com/callback.</source>
         <translation>এণ্ডপইণ্ট URI এটা পূৰ্ণ ঠিকনা হ'ব লাগিব, যেনে https://app.example.com/callback।</translation>
     </message>
+    <message>
+        <source>Client type</source>
+        <translation>ক্লায়েণ্টৰ প্ৰকাৰ</translation>
+    </message>
+    <message>
+        <source>Confidential: a server application that keeps a client secret</source>
+        <translation>গোপনীয়: ক্লায়েণ্ট গোপন চাবি ৰখা এটা চাৰ্ভাৰ এপ্লিকেচন</translation>
+    </message>
+    <message>
+        <source>Public: a mobile, desktop or browser application without a secret</source>
+        <translation>ৰাজহুৱা: গোপন চাবি নোহোৱা এটা ম&apos;বাইল, ডেস্কটপ বা ব্ৰাউজাৰ এপ্লিকেচন</translation>
+    </message>
+    <message>
+        <source>A public client has no secret and must sign users in with PKCE (S256). Choose it for apps installed on devices and for single-page web applications. The type cannot be changed later.</source>
+        <translation>ৰাজহুৱা ক্লায়েণ্টৰ কোনো গোপন চাবি নাথাকে আৰু ই ব্যৱহাৰকাৰীসকলক PKCE (S256)ৰ সৈতে ছাইন ইন কৰাব লাগিব। ডিভাইচত ইনষ্টল কৰা এপ আৰু একক-পৃষ্ঠাৰ ৱেব এপ্লিকেচনৰ বাবে ইয়াক বাছক। প্ৰকাৰ পিছত সলনি কৰিব নোৱাৰি।</translation>
+    </message>
+    <message>
+        <source>Leave empty for a random identifier. A public application that is the same everywhere, such as the Exponential App, uses a fixed one (exponential-app): 3 to 64 letters, digits, dots, hyphens or underscores.</source>
+        <translation>যাদৃচ্ছিক চিনাক্তকাৰীৰ বাবে খালী ৰাখক। সকলোতে একে থকা ৰাজহুৱা এপ্লিকেচন, যেনে Exponential App, এটা নিৰ্দিষ্ট চিনাক্তকাৰী ব্যৱহাৰ কৰে (exponential-app): ৩ৰ পৰা ৬৪টা আখৰ, অংক, বিন্দু, হাইফেন বা আণ্ডাৰস্ক&apos;ৰ।</translation>
+    </message>
+    <message>
+        <source>Redirect URIs</source>
+        <translation>ৰিডাইৰেক্ট URI</translation>
+    </message>
+    <message>
+        <source>One address per line. Authorization codes and tokens are only ever sent to one of these addresses, compared exactly; an http address on 127.0.0.1 or [::1] matches with any port (desktop applications). A public client may use https, a loopback address or a scheme in reverse domain order, such as com.example.app:/oauth/callback.</source>
+        <translation>প্ৰতি শাৰীত এটা ঠিকনা। কৰ্তৃত্ব প্ৰদান ক&apos;ড আৰু টোকেন কেৱল এই ঠিকনাবোৰৰ এটালৈহে পঠিওৱা হয়, যাৰ হুবহু তুলনা কৰা হয়; 127.0.0.1 বা [::1]ত থকা http ঠিকনা যিকোনো পৰ্টৰ সৈতে মিলে (ডেস্কটপ এপ্লিকেচন)। ৰাজহুৱা ক্লায়েণ্টে https, লুপবেক ঠিকনা বা ওলোটা ড&apos;মেইন ক্ৰমত এটা স্কিম ব্যৱহাৰ কৰিব পাৰে, যেনে com.example.app:/oauth/callback।</translation>
+    </message>
+    <message>
+        <source>None: a public client (PKCE with S256)</source>
+        <translation>একো নাই: ৰাজহুৱা ক্লায়েণ্ট (S256ৰ সৈতে PKCE)</translation>
+    </message>
+    <message>
+        <source>Name the application, choose its type and give the addresses it receives users back at after they authorized it. Its client identifier and, for a confidential client, its secret are made when you store it, and shown on its page.</source>
+        <translation>এপ্লিকেচনটোৰ নাম দিয়ক, ইয়াৰ প্ৰকাৰ বাছক আৰু ব্যৱহাৰকাৰীসকলে কৰ্তৃত্ব দিয়াৰ পিছত ই তেওঁলোকক উভতাই পঠিওৱা ঠিকনাবোৰ দিয়ক। ইয়াৰ ক্লায়েণ্ট চিনাক্তকাৰী আৰু, গোপনীয় ক্লায়েণ্টৰ বাবে, ইয়াৰ গোপন চাবি সংৰক্ষণ কৰোঁতে সৃষ্টি হয় আৰু ইয়াৰ পৃষ্ঠাত দেখুওৱা হয়।</translation>
+    </message>
 </context>
 <context>
     <name>design/standard/apikey</name>
@@ -62419,6 +62507,22 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>The key "%name" is revoked. Requests with it are refused from now on.</source>
         <translation>"%name" চাবিটো প্ৰত্যাহাৰ কৰা হ'ল। ইয়াৰ সৈতে কৰা অনুৰোধ এতিয়াৰ পৰা অস্বীকাৰ কৰা হ'ব।</translation>
+    </message>
+    <message>
+        <source>Content classes</source>
+        <translation>সমল শ্ৰেণী</translation>
+    </message>
+    <message>
+        <source>Sections</source>
+        <translation>শাখা</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every class you may read. Chosen: only these, in every API and in the contract the key reads.</source>
+        <translation>একো বছা হোৱা নাই: চাবিটোৱে আপুনি পঢ়িব পৰা প্ৰতিটো শ্ৰেণীলৈ প্ৰৱেশ পায়। বছা হ&apos;লে: কেৱল এইবোৰ, প্ৰতিটো API আৰু চাবিটোৱে পঢ়া চুক্তিত।</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every section you may read. Chosen: only content in these sections.</source>
+        <translation>একো বছা হোৱা নাই: চাবিটোৱে আপুনি পঢ়িব পৰা প্ৰতিটো শাখালৈ প্ৰৱেশ পায়। বছা হ&apos;লে: কেৱল এই শাখাসমূহৰ সমল।</translation>
     </message>
 </context>
 <context>
@@ -87925,6 +88029,580 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>The setting could not be written to %file.</source>
         <translation>ছেটিংটো %file ত লিখিব পৰা নগ'ল।</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/encryption</name>
+    <message>
+        <source>%count checks failed</source>
+        <translation>%count টা পৰীক্ষা বিফল হ'ল</translation>
+    </message>
+    <message>
+        <source>%count orders wait: ./console exp:encryption:shop:reencrypt --shop=%siteaccess --apply</source>
+        <translation>%count টা অৰ্ডাৰ অপেক্ষাত: ./console exp:encryption:shop:reencrypt --shop=%siteaccess --apply</translation>
+    </message>
+    <message>
+        <source>%count orders were rewritten.</source>
+        <translation>%count টা অৰ্ডাৰ পুনৰ লিখা হ'ল।</translation>
+    </message>
+    <message>
+        <source>%count records</source>
+        <translation>%count টা ৰেকৰ্ড</translation>
+    </message>
+    <message>
+        <source>%days days</source>
+        <translation>%days দিন</translation>
+    </message>
+    <message>
+        <source>A notice with a link</source>
+        <translation>এটা লিংকসহ জাননী</translation>
+    </message>
+    <message>
+        <source>Account data: name, e-mail, addresses, phone, company, VAT id</source>
+        <translation>একাউণ্টৰ তথ্য: নাম, ই-মেইল, ঠিকনা, ফোন, কোম্পানী, VAT আইডি</translation>
+    </message>
+    <message>
+        <source>Add a public key</source>
+        <translation>এটা ৰাজহুৱা চাবি যোগ কৰক</translation>
+    </message>
+    <message>
+        <source>Add the key</source>
+        <translation>চাবিটো যোগ কৰক</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>সকলো</translation>
+    </message>
+    <message>
+        <source>An OpenPGP public key block, an SSH public key line (ssh-ed25519 or ssh-rsa) or an X.509 certificate (PEM). Never a private key.</source>
+        <translation>এটা OpenPGP ৰাজহুৱা চাবি ব্লক, এটা SSH ৰাজহুৱা চাবি শাৰী (ssh-ed25519 বা ssh-rsa) বা এটা X.509 প্ৰমাণপত্ৰ (PEM)। কেতিয়াও ব্যক্তিগত চাবি নহয়।</translation>
+    </message>
+    <message>
+        <source>As rendered</source>
+        <translation>প্ৰদৰ্শিত ৰূপত</translation>
+    </message>
+    <message>
+        <source>Attribute</source>
+        <translation>বৈশিষ্ট্য</translation>
+    </message>
+    <message>
+        <source>Audit</source>
+        <translation>অডিট</translation>
+    </message>
+    <message>
+        <source>Back up the secret store key</source>
+        <translation>গোপন ভঁৰালৰ চাবিৰ বেকআপ লওক</translation>
+    </message>
+    <message>
+        <source>Check</source>
+        <translation>পৰীক্ষা</translation>
+    </message>
+    <message>
+        <source>Choose a driver and a kind of key.</source>
+        <translation>এটা ড্ৰাইভাৰ আৰু চাবিৰ প্ৰকাৰ বাছনি কৰক।</translation>
+    </message>
+    <message>
+        <source>Choose the kind of key and paste its public part.</source>
+        <translation>চাবিৰ প্ৰকাৰ বাছনি কৰি ইয়াৰ ৰাজহুৱা অংশ পেষ্ট কৰক।</translation>
+    </message>
+    <message>
+        <source>Class</source>
+        <translation>শ্ৰেণী</translation>
+    </message>
+    <message>
+        <source>Class attributes, form submissions and values of extensions stored encrypted, readable only with the policy encryption/decrypt. The keys live in the secret store.</source>
+        <translation>শ্ৰেণীৰ বৈশিষ্ট্য, প্ৰপত্ৰ দাখিল আৰু এক্সটেনচনৰ মানসমূহ এনক্ৰিপ্ট কৰি সঞ্চয় কৰা হয়, কেৱল encryption/decrypt নীতিৰে পঢ়িব পাৰি। চাবিসমূহ গোপন ভঁৰালত থাকে।</translation>
+    </message>
+    <message>
+        <source>Context</source>
+        <translation>প্ৰসংগ</translation>
+    </message>
+    <message>
+        <source>Create the tables</source>
+        <translation>টেবুলসমূহ সৃষ্টি কৰক</translation>
+    </message>
+    <message>
+        <source>Default driver</source>
+        <translation>অবিকল্পিত ড্ৰাইভাৰ</translation>
+    </message>
+    <message>
+        <source>Detail</source>
+        <translation>বিৱৰণ</translation>
+    </message>
+    <message>
+        <source>Does</source>
+        <translation>কি কৰে</translation>
+    </message>
+    <message>
+        <source>Driver</source>
+        <translation>ড্ৰাইভাৰ</translation>
+    </message>
+    <message>
+        <source>Drivers</source>
+        <translation>ড্ৰাইভাৰসমূহ</translation>
+    </message>
+    <message>
+        <source>E-mail search</source>
+        <translation>ই-মেইল সন্ধান</translation>
+    </message>
+    <message>
+        <source>Encrypt the orders of this siteaccess</source>
+        <translation>এই ছাইট প্ৰৱেশৰ অৰ্ডাৰসমূহ এনক্ৰিপ্ট কৰক</translation>
+    </message>
+    <message>
+        <source>Encrypted class attributes</source>
+        <translation>এনক্ৰিপ্ট কৰা শ্ৰেণী বৈশিষ্ট্য</translation>
+    </message>
+    <message>
+        <source>Encryption</source>
+        <translation>এনক্ৰিপচন</translation>
+    </message>
+    <message>
+        <source>Encryption audit</source>
+        <translation>এনক্ৰিপচন অডিট</translation>
+    </message>
+    <message>
+        <source>Enter your password to change the shop encryption.</source>
+        <translation>দোকানৰ এনক্ৰিপচন সলনি কৰিবলৈ আপোনাৰ পাছৱৰ্ড দিয়ক।</translation>
+    </message>
+    <message>
+        <source>Every check passed</source>
+        <translation>সকলো পৰীক্ষা উত্তীৰ্ণ হ'ল</translation>
+    </message>
+    <message>
+        <source>Exact match only (customer list and lookups keep working)</source>
+        <translation>কেৱল সঠিক মিল (গ্ৰাহক তালিকা আৰু সন্ধানে কাম কৰি থাকে)</translation>
+    </message>
+    <message>
+        <source>Extra data of the account handler</source>
+        <translation>একাউণ্ট হেণ্ডলাৰৰ অতিৰিক্ত তথ্য</translation>
+    </message>
+    <message>
+        <source>Fields</source>
+        <translation>ক্ষেত্ৰসমূহ</translation>
+    </message>
+    <message>
+        <source>Fingerprint</source>
+        <translation>ফিংগাৰপ্ৰিণ্ট</translation>
+    </message>
+    <message>
+        <source>Id</source>
+        <translation>আইডি</translation>
+    </message>
+    <message>
+        <source>If I switch it off: yes, decrypt the stored orders of this siteaccess</source>
+        <translation>মই ইয়াক বন্ধ কৰিলে: হয়, এই ছাইট প্ৰৱেশৰ সঞ্চিত অৰ্ডাৰসমূহ ডিক্ৰিপ্ট কৰক</translation>
+    </message>
+    <message>
+        <source>Key</source>
+        <translation>চাবি</translation>
+    </message>
+    <message>
+        <source>Key pair</source>
+        <translation>চাবি যোৰ</translation>
+    </message>
+    <message>
+        <source>Keys</source>
+        <translation>চাবিসমূহ</translation>
+    </message>
+    <message>
+        <source>Keys made, settings changed, values re-encrypted, and a summary of the decryptions of each request. Never a value, a key or an envelope. The same lines are in %file.</source>
+        <translation>সৃষ্টি কৰা চাবি, সলনি কৰা ছেটিং, পুনৰ এনক্ৰিপ্ট কৰা মান, আৰু প্ৰতিটো অনুৰোধৰ ডিক্ৰিপচনৰ সাৰাংশ। কেতিয়াও কোনো মান, চাবি বা এনভেলপ নহয়। একেই শাৰীবোৰ %file ত আছে।</translation>
+    </message>
+    <message>
+        <source>Kind</source>
+        <translation>প্ৰকাৰ</translation>
+    </message>
+    <message>
+        <source>Label</source>
+        <translation>লেবেল</translation>
+    </message>
+    <message>
+        <source>Made</source>
+        <translation>সৃষ্টি কৰা হৈছে</translation>
+    </message>
+    <message>
+        <source>Make a key</source>
+        <translation>এটা চাবি সৃষ্টি কৰক</translation>
+    </message>
+    <message>
+        <source>Make the key</source>
+        <translation>চাবিটো সৃষ্টি কৰক</translation>
+    </message>
+    <message>
+        <source>My encryption keys</source>
+        <translation>মোৰ এনক্ৰিপচন চাবিসমূহ</translation>
+    </message>
+    <message>
+        <source>No class attribute is encrypted yet.</source>
+        <translation>এতিয়ালৈকে কোনো শ্ৰেণী বৈশিষ্ট্য এনক্ৰিপ্ট কৰা হোৱা নাই।</translation>
+    </message>
+    <message>
+        <source>No key yet. The site key is made on the first encryption.</source>
+        <translation>এতিয়ালৈকে কোনো চাবি নাই। প্ৰথম এনক্ৰিপচনতে ছাইট চাবি সৃষ্টি হয়।</translation>
+    </message>
+    <message>
+        <source>No record yet.</source>
+        <translation>এতিয়ালৈকে কোনো ৰেকৰ্ড নাই।</translation>
+    </message>
+    <message>
+        <source>Not a public key of that kind.</source>
+        <translation>সেই প্ৰকাৰৰ ৰাজহুৱা চাবি নহয়।</translation>
+    </message>
+    <message>
+        <source>Not kept</source>
+        <translation>ৰখা নহয়</translation>
+    </message>
+    <message>
+        <source>Noted: the secret store key is backed up.</source>
+        <translation>টোকা লোৱা হ'ল: গোপন ভঁৰালৰ চাবিৰ বেকআপ লোৱা হৈছে।</translation>
+    </message>
+    <message>
+        <source>Operation</source>
+        <translation>কাৰ্য</translation>
+    </message>
+    <message>
+        <source>Option texts of basket and order items (e.g. an engraving)</source>
+        <translation>বাস্কেট আৰু অৰ্ডাৰ সামগ্ৰীৰ বিকল্প পাঠ (যেনে, খোদিত লিখনি)</translation>
+    </message>
+    <message>
+        <source>Order mails</source>
+        <translation>অৰ্ডাৰ মেইল</translation>
+    </message>
+    <message>
+        <source>Order mails to receivers without a key</source>
+        <translation>চাবি নথকা প্ৰাপকলৈ অৰ্ডাৰ মেইল</translation>
+    </message>
+    <message>
+        <source>Owner</source>
+        <translation>মালিক</translation>
+    </message>
+    <message>
+        <source>PHP</source>
+        <translation>PHP</translation>
+    </message>
+    <message>
+        <source>Pages with decrypted values</source>
+        <translation>ডিক্ৰিপ্ট কৰা মান থকা পৃষ্ঠা</translation>
+    </message>
+    <message>
+        <source>Public key</source>
+        <translation>ৰাজহুৱা চাবি</translation>
+    </message>
+    <message>
+        <source>Remove personal data after (days, 0: keep)</source>
+        <translation>ব্যক্তিগত তথ্য আঁতৰাওক (দিন, 0: ৰাখক)</translation>
+    </message>
+    <message>
+        <source>Result</source>
+        <translation>ফলাফল</translation>
+    </message>
+    <message>
+        <source>Retention</source>
+        <translation>সংৰক্ষণৰ সময়সীমা</translation>
+    </message>
+    <message>
+        <source>Retire</source>
+        <translation>অৱসৰ দিয়ক</translation>
+    </message>
+    <message>
+        <source>Revoke</source>
+        <translation>প্ৰত্যাহাৰ কৰক</translation>
+    </message>
+    <message>
+        <source>Run the self-test</source>
+        <translation>স্ব-পৰীক্ষা চলাওক</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>সঞ্চয় কৰক</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>সন্ধান</translation>
+    </message>
+    <message>
+        <source>Secret</source>
+        <translation>গোপন</translation>
+    </message>
+    <message>
+        <source>Secret parts are in the secret store and never shown. A retired key still decrypts what it encrypted.</source>
+        <translation>গোপন অংশসমূহ গোপন ভঁৰালত থাকে আৰু কেতিয়াও দেখুওৱা নহয়। অৱসৰপ্ৰাপ্ত চাবিয়ে এতিয়াও ই এনক্ৰিপ্ট কৰাখিনি ডিক্ৰিপ্ট কৰে।</translation>
+    </message>
+    <message>
+        <source>Secret store</source>
+        <translation>গোপন ভঁৰাল</translation>
+    </message>
+    <message>
+        <source>Secret: encrypts and decrypts (the site key). Key pair: anyone with the public part encrypts, only this site decrypts. Signing: signatures.</source>
+        <translation>গোপন: এনক্ৰিপ্ট আৰু ডিক্ৰিপ্ট কৰে (ছাইট চাবি)। চাবি যোৰ: ৰাজহুৱা অংশ থকা যিকোনোৱে এনক্ৰিপ্ট কৰে, কেৱল এই ছাইটেহে ডিক্ৰিপ্ট কৰে। স্বাক্ষৰ: স্বাক্ষৰসমূহ।</translation>
+    </message>
+    <message>
+        <source>Self-test</source>
+        <translation>স্ব-পৰীক্ষা</translation>
+    </message>
+    <message>
+        <source>Setup</source>
+        <translation>ছেটআপ</translation>
+    </message>
+    <message>
+        <source>Shop encryption</source>
+        <translation>দোকানৰ এনক্ৰিপচন</translation>
+    </message>
+    <message>
+        <source>Shop encryption of %siteaccess</source>
+        <translation>%siteaccess ৰ দোকানৰ এনক্ৰিপচন</translation>
+    </message>
+    <message>
+        <source>Signing</source>
+        <translation>স্বাক্ষৰ</translation>
+    </message>
+    <message>
+        <source>Site key</source>
+        <translation>ছাইট চাবি</translation>
+    </message>
+    <message>
+        <source>Siteaccess</source>
+        <translation>ছাইট প্ৰৱেশ</translation>
+    </message>
+    <message>
+        <source>Siteaccesses</source>
+        <translation>ছাইট প্ৰৱেশসমূহ</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>অৱস্থা</translation>
+    </message>
+    <message>
+        <source>Switching off decrypts the stored orders of %siteaccess. Tick the confirmation to do it.</source>
+        <translation>বন্ধ কৰিলে %siteaccess ৰ সঞ্চিত অৰ্ডাৰসমূহ ডিক্ৰিপ্ট হয়। এইটো কৰিবলৈ নিশ্চিতকৰণত টিক দিয়ক।</translation>
+    </message>
+    <message>
+        <source>Switching on encrypts the existing orders too, in the background when the job queue runs. Payment gateways and order mails get the order before it is stored.</source>
+        <translation>অন কৰিলে বৰ্তমানৰ অৰ্ডাৰসমূহো এনক্ৰিপ্ট হয়, কাম শাৰী চলাৰ সময়ত পটভূমিত। পেমেণ্ট গেটৱে আৰু অৰ্ডাৰ মেইলে অৰ্ডাৰটো সঞ্চয় হোৱাৰ আগতে পায়।</translation>
+    </message>
+    <message>
+        <source>Tables are missing</source>
+        <translation>টেবুল নাই</translation>
+    </message>
+    <message>
+        <source>That is a private key. Paste only the public key; keep the private key to yourself.</source>
+        <translation>সেইটো এটা ব্যক্তিগত চাবি। কেৱল ৰাজহুৱা চাবি পেষ্ট কৰক; ব্যক্তিগত চাবি নিজৰ ওচৰতে ৰাখক।</translation>
+    </message>
+    <message>
+        <source>The encryption system needs its tables and the secret store. ./console exp:upgrade --apply creates them, or:</source>
+        <translation>এনক্ৰিপচন ব্যৱস্থাক ইয়াৰ টেবুল আৰু গোপন ভঁৰাল লাগে। ./console exp:upgrade --apply এ সেইবোৰ সৃষ্টি কৰে, বা:</translation>
+    </message>
+    <message>
+        <source>The existing orders are rewritten in the background (Setup &gt; Job queue).</source>
+        <translation>বৰ্তমানৰ অৰ্ডাৰসমূহ পটভূমিত পুনৰ লিখা হয় (ছেটআপ &gt; কাম শাৰী)।</translation>
+    </message>
+    <message>
+        <source>The key %id is retired: it still decrypts what it encrypted, nothing new is encrypted with it.</source>
+        <translation>চাবি %id অৱসৰপ্ৰাপ্ত: ই এনক্ৰিপ্ট কৰাখিনি এতিয়াও ডিক্ৰিপ্ট কৰে, ইয়াৰে একো নতুনকৈ এনক্ৰিপ্ট কৰা নহয়।</translation>
+    </message>
+    <message>
+        <source>The key %id was added.</source>
+        <translation>চাবি %id যোগ কৰা হ'ল।</translation>
+    </message>
+    <message>
+        <source>The key %id was made. Its secret part is in the secret store: back up the secret store key with the database.</source>
+        <translation>চাবি %id সৃষ্টি কৰা হ'ল। ইয়াৰ গোপন অংশ গোপন ভঁৰালত আছে: ডাটাবেছৰ সৈতে গোপন ভঁৰালৰ চাবিৰ বেকআপ লওক।</translation>
+    </message>
+    <message>
+        <source>The key %id was revoked: nothing is encrypted to it any more.</source>
+        <translation>চাবি %id প্ৰত্যাহাৰ কৰা হ'ল: ইয়ালৈ আৰু একো এনক্ৰিপ্ট কৰা নহয়।</translation>
+    </message>
+    <message>
+        <source>The key %key was made automatically. Every encrypted value depends on the secret store key (EXP_SECRET_KEY or var/secrets/exp_secret.key): keep a copy of it with every database backup, in a safe place of its own.</source>
+        <translation>চাবি %key স্বয়ংক্ৰিয়ভাৱে সৃষ্টি কৰা হ'ল। প্ৰতিটো এনক্ৰিপ্ট কৰা মান গোপন ভঁৰালৰ চাবিৰ (EXP_SECRET_KEY বা var/secrets/exp_secret.key) ওপৰত নিৰ্ভৰশীল: প্ৰতিটো ডাটাবেছ বেকআপৰ সৈতে ইয়াৰ এটা কপি নিজা সুৰক্ষিত ঠাইত ৰাখক।</translation>
+    </message>
+    <message>
+        <source>The key could not be kept.</source>
+        <translation>চাবিটো ৰাখিব পৰা নগ'ল।</translation>
+    </message>
+    <message>
+        <source>The key could not be made: %reason</source>
+        <translation>চাবিটো সৃষ্টি কৰিব পৰা নগ'ল: %reason</translation>
+    </message>
+    <message>
+        <source>The key is backed up</source>
+        <translation>চাবিটোৰ বেকআপ লোৱা হৈছে</translation>
+    </message>
+    <message>
+        <source>The personal data of the orders of a shop siteaccess stored encrypted under its own key. Off by default; one switch per siteaccess.</source>
+        <translation>দোকানৰ ছাইট প্ৰৱেশ এটাৰ অৰ্ডাৰৰ ব্যক্তিগত তথ্য ইয়াৰ নিজা চাবিৰে এনক্ৰিপ্ট কৰি সঞ্চয় কৰা হয়। অবিকল্পিতভাৱে বন্ধ; প্ৰতিটো ছাইট প্ৰৱেশৰ বাবে এটা চুইচ।</translation>
+    </message>
+    <message>
+        <source>The settings could not be written: %reason</source>
+        <translation>ছেটিংসমূহ লিখিব পৰা নগ'ল: %reason</translation>
+    </message>
+    <message>
+        <source>The shop encryption of %siteaccess was saved.</source>
+        <translation>%siteaccess ৰ দোকানৰ এনক্ৰিপচন সঞ্চয় কৰা হ'ল।</translation>
+    </message>
+    <message>
+        <source>The siteaccess’s own key (made on first use)</source>
+        <translation>ছাইট প্ৰৱেশৰ নিজা চাবি (প্ৰথম ব্যৱহাৰত সৃষ্টি হয়)</translation>
+    </message>
+    <message>
+        <source>The table exp_encryption_audit is missing: ./console exp:upgrade --apply.</source>
+        <translation>exp_encryption_audit টেবুলটো নাই: ./console exp:upgrade --apply.</translation>
+    </message>
+    <message>
+        <source>The tables were created.</source>
+        <translation>টেবুলসমূহ সৃষ্টি কৰা হ'ল।</translation>
+    </message>
+    <message>
+        <source>Tick the box beside the key to retire it.</source>
+        <translation>চাবিটোক অৱসৰ দিবলৈ ইয়াৰ কাষৰ বাকচত টিক দিয়ক।</translation>
+    </message>
+    <message>
+        <source>Time</source>
+        <translation>সময়</translation>
+    </message>
+    <message>
+        <source>Turned on with the Encrypt checkbox of the class edit. ./console exp:encryption:reencrypt --class-attribute=&lt;id&gt; --apply encrypts the values stored before.</source>
+        <translation>শ্ৰেণী সম্পাদনাৰ এনক্ৰিপ্ট চেকবক্সেৰে অন কৰা হয়। ./console exp:encryption:reencrypt --class-attribute=&lt;id&gt; --apply এ আগতে সঞ্চিত মানসমূহ এনক্ৰিপ্ট কৰে।</translation>
+    </message>
+    <message>
+        <source>User</source>
+        <translation>ব্যৱহাৰকাৰী</translation>
+    </message>
+    <message>
+        <source>Uses</source>
+        <translation>ব্যৱহাৰ কৰে</translation>
+    </message>
+    <message>
+        <source>Values</source>
+        <translation>মানসমূহ</translation>
+    </message>
+    <message>
+        <source>When</source>
+        <translation>কেতিয়া</translation>
+    </message>
+    <message>
+        <source>Yes, retire %id</source>
+        <translation>হয়, %id ক অৱসৰ দিয়ক</translation>
+    </message>
+    <message>
+        <source>You have no key yet.</source>
+        <translation>আপোনাৰ এতিয়ালৈকে কোনো চাবি নাই।</translation>
+    </message>
+    <message>
+        <source>Your password (verify it’s you)</source>
+        <translation>আপোনাৰ পাছৱৰ্ড (আপুনিয়েই বুলি নিশ্চিত কৰক)</translation>
+    </message>
+    <message>
+        <source>Your public keys: mail and values for you are encrypted to them, and only you can read them with your private key.</source>
+        <translation>আপোনাৰ ৰাজহুৱা চাবিসমূহ: আপোনাৰ বাবে মেইল আৰু মানসমূহ সেইবোৰলৈ এনক্ৰিপ্ট কৰা হয়, আৰু কেৱল আপুনিহে আপোনাৰ ব্যক্তিগত চাবিৰে সেইবোৰ পঢ়িব পাৰে।</translation>
+    </message>
+    <message>
+        <source>active</source>
+        <translation>সক্ৰিয়</translation>
+    </message>
+    <message>
+        <source>and the table exp_encryption_audit</source>
+        <translation>আৰু exp_encryption_audit টেবুল</translation>
+    </message>
+    <message>
+        <source>as rendered</source>
+        <translation>প্ৰদৰ্শিত ৰূপত</translation>
+    </message>
+    <message>
+        <source>available</source>
+        <translation>উপলব্ধ</translation>
+    </message>
+    <message>
+        <source>cached like any page</source>
+        <translation>যিকোনো পৃষ্ঠাৰ দৰে কেশ্ব কৰা</translation>
+    </message>
+    <message>
+        <source>encrypted or notice</source>
+        <translation>এনক্ৰিপ্ট কৰা বা জাননী</translation>
+    </message>
+    <message>
+        <source>exact match only</source>
+        <translation>কেৱল সঠিক মিল</translation>
+    </message>
+    <message>
+        <source>fail</source>
+        <translation>বিফল</translation>
+    </message>
+    <message>
+        <source>kept</source>
+        <translation>ৰখা হৈছে</translation>
+    </message>
+    <message>
+        <source>kept by no cache</source>
+        <translation>কোনো কেশ্বে নাৰাখে</translation>
+    </message>
+    <message>
+        <source>kept by the browser only</source>
+        <translation>কেৱল ব্ৰাউজাৰে ৰাখে</translation>
+    </message>
+    <message>
+        <source>key file</source>
+        <translation>চাবি ফাইল</translation>
+    </message>
+    <message>
+        <source>made on the first encryption</source>
+        <translation>প্ৰথম এনক্ৰিপচনত সৃষ্টি হয়</translation>
+    </message>
+    <message>
+        <source>missing</source>
+        <translation>নাই</translation>
+    </message>
+    <message>
+        <source>not available</source>
+        <translation>উপলব্ধ নহয়</translation>
+    </message>
+    <message>
+        <source>not indexed</source>
+        <translation>সূচীভুক্ত নহয়</translation>
+    </message>
+    <message>
+        <source>off</source>
+        <translation>বন্ধ</translation>
+    </message>
+    <message>
+        <source>off: nothing new is encrypted</source>
+        <translation>বন্ধ: নতুনকৈ একো এনক্ৰিপ্ট কৰা নহয়</translation>
+    </message>
+    <message>
+        <source>on</source>
+        <translation>অন</translation>
+    </message>
+    <message>
+        <source>pass</source>
+        <translation>উত্তীৰ্ণ</translation>
+    </message>
+    <message>
+        <source>plain text</source>
+        <translation>সাধাৰণ পাঠ</translation>
+    </message>
+    <message>
+        <source>ready</source>
+        <translation>সাজু</translation>
+    </message>
+    <message>
+        <source>retired</source>
+        <translation>অৱসৰপ্ৰাপ্ত</translation>
+    </message>
+    <message>
+        <source>revoked</source>
+        <translation>প্ৰত্যাহৃত</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/encryption</name>
+    <message>
+        <source>This value is encrypted. Sign in to read it: %url</source>
+        <translation>এই মানটো এনক্ৰিপ্ট কৰা। ইয়াক পঢ়িবলৈ ছাইন ইন কৰক: %url</translation>
+    </message>
+    <message>
+        <source>Your order %number was received. Its details are kept encrypted; read them after signing in: %url</source>
+        <translation>আপোনাৰ অৰ্ডাৰ %number লাভ কৰা হ'ল। ইয়াৰ বিৱৰণ এনক্ৰিপ্ট কৰি ৰখা হৈছে; ছাইন ইন কৰাৰ পিছত পঢ়ক: %url</translation>
     </message>
 </context>
 </TS>

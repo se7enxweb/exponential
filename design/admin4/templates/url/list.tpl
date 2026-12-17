@@ -65,8 +65,8 @@
         <label for="url-search">{'Find a link'|i18n( 'design/admin/url/list' )}</label>
         <div class="a4-searchrow">
             <input type="search" id="url-search" name="q" value="{$search|wash}" autocomplete="off" spellcheck="false" maxlength="200" aria-describedby="url-search-help" />
-            <button type="submit" class="a4-btn a4-btn-primary">{'Search'|i18n( 'design/admin/url/list' )}</button>
-            {if $search|ne( '' )}<a class="a4-btn" href={concat( '/url/list/', $view_mode, $sort_part )|ezurl}>{'Clear search'|i18n( 'design/admin/url/list' )}</a>{/if}
+            <button type="submit" class="a4-btn a4-btn-primary"><span class="a4-icon a4-bi-search" aria-hidden="true"></span>{'Search'|i18n( 'design/admin/url/list' )}</button>
+            {if $search|ne( '' )}<a class="a4-btn" href={concat( '/url/list/', $view_mode, $sort_part )|ezurl}><span class="a4-icon a4-bi-search" aria-hidden="true"></span>{'Clear search'|i18n( 'design/admin/url/list' )}</a>{/if}
         </div>
         <span class="a4-help" id="url-search-help">{'Any part of the address, such as a domain or a path. Upper and lower case are the same.'|i18n( 'design/admin/url/list' )}</span>
     </div>
@@ -157,11 +157,11 @@
             </ul>
         </div>
         <div class="a4-actions">
-            <a class="a4-btn a4-btn-small" href={concat( '/url/view/', $url_id )|ezurl} aria-describedby="{$card_id}-title" title="{'View'|i18n( 'design/admin/url/list' )|wash}">{'View'|i18n( 'design/admin/url/list' )}</a>
-            <a class="a4-btn a4-btn-small" href={concat( '/url/edit/', $url_id )|ezurl} aria-describedby="{$card_id}-title" title="{'Edit URL.'|i18n( 'design/admin/url/list' )}">{'Edit'|i18n( 'design/admin/url/list' )}</a>
+            <a class="a4-btn a4-btn-small" href={concat( '/url/view/', $url_id )|ezurl} aria-describedby="{$card_id}-title" title="{'View'|i18n( 'design/admin/url/list' )|wash}"><span class="a4-icon a4-bi-box-arrow-in-right" aria-hidden="true"></span>{'View'|i18n( 'design/admin/url/list' )}</a>
+            <a class="a4-btn a4-btn-small" href={concat( '/url/edit/', $url_id )|ezurl} aria-describedby="{$card_id}-title" title="{'Edit URL.'|i18n( 'design/admin/url/list' )}"><span class="a4-icon a4-bi-pencil" aria-hidden="true"></span>{'Edit'|i18n( 'design/admin/url/list' )}</a>
             {* only web, mail and site addresses are made links: never javascript: or data: *}
             {if $check.openable}
-            <a class="a4-btn a4-btn-small" href="{$url.url|wash}" target="_blank" rel="noopener noreferrer" aria-describedby="{$card_id}-title" title="{'Open URL in new window.'|i18n( 'design/admin/url/list' )}">{'Open'|i18n( 'design/admin/url/list' )}</a>
+            <a class="a4-btn a4-btn-small" href="{$url.url|wash}" target="_blank" rel="noopener noreferrer" aria-describedby="{$card_id}-title" title="{'Open URL in new window.'|i18n( 'design/admin/url/list' )}"><span class="a4-icon a4-bi-box-arrow-in-right" aria-hidden="true"></span>{'Open'|i18n( 'design/admin/url/list' )}</a>
             {/if}
         </div>
     </div>
@@ -227,8 +227,8 @@
 {if $url_list|count|gt( 0 )}
 <div class="a4-toolbar is-bottom">
     <div class="a4-actions">
-        <button type="submit" class="a4-btn" name="SetValid" value="1" aria-describedby="url-mark-help">{'Mark selected valid'|i18n( 'design/admin/url/list' )}</button>
-        <button type="submit" class="a4-btn a4-btn-outline-danger" name="SetInvalid" value="1" aria-describedby="url-mark-help">{'Mark selected invalid'|i18n( 'design/admin/url/list' )}</button>
+        <button type="submit" class="a4-btn" name="SetValid" value="1" aria-describedby="url-mark-help"><span class="a4-icon a4-bi-check-circle-fill" aria-hidden="true"></span>{'Mark selected valid'|i18n( 'design/admin/url/list' )}</button>
+        <button type="submit" class="a4-btn a4-btn-outline-danger" name="SetInvalid" value="1" aria-describedby="url-mark-help"><span class="a4-icon a4-bi-x-circle-fill" aria-hidden="true"></span>{'Mark selected invalid'|i18n( 'design/admin/url/list' )}</button>
     </div>
     <p class="a4-meta" id="url-mark-help">{'Marking changes only the state shown here and in templates that hide invalid links; nothing is removed and no content changes. The next link check tests the links again.'|i18n( 'design/admin/url/list' )} <span id="url-selected-count" aria-live="polite"></span></p>
 </div>

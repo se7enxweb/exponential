@@ -666,6 +666,42 @@
         <source>OK stores the class and updates its objects; Apply stores it and keeps the form open; Cancel throws away the changes and goes back to the page you came from.</source>
         <translation>OK зберігає клас і оновлює його об&apos;єкти; «Застосувати» зберігає його й залишає форму відкритою; «Скасувати» відкидає зміни й повертає на сторінку, з якої ви прийшли.</translation>
     </message>
+    <message>
+        <source>Removing fields changes the API contract.</source>
+        <translation>Видалення полів змінює контракт API.</translation>
+    </message>
+    <message>
+        <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
+        <translation>Коли ви натиснете Гаразд, ці поля буде вилучено з класу. Клієнти API вмісту та GraphQL зберігатимуть їх як застарілі поля, що повертають null, до наступного випуску, після чого вони зникнуть:</translation>
+    </message>
+    <message>
+        <source>Encrypt</source>
+        <translation>Шифрувати</translation>
+    </message>
+    <message>
+        <source>Exact match only</source>
+        <translation>Лише точний збіг</translation>
+    </message>
+    <message>
+        <source>Not indexed</source>
+        <translation>Не індексується</translation>
+    </message>
+    <message>
+        <source>Plain text (the index is not encrypted)</source>
+        <translation>Звичайний текст (індекс не шифрується)</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Пошук</translation>
+    </message>
+    <message>
+        <source>Store the values of this attribute encrypted. Only users with the policy encryption/decrypt see them; search, sorting and object names do not use them.</source>
+        <translation>Зберігати значення цього атрибута зашифрованими. Їх бачать лише користувачі з політикою encryption/decrypt; пошук, сортування й назви об’єктів їх не використовують.</translation>
+    </message>
+    <message>
+        <source>What the search index gets of an encrypted value.</source>
+        <translation>Що отримує пошуковий індекс від зашифрованого значення.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>
@@ -15467,6 +15503,14 @@ Note: The packages will not be uninstalled.</source>
     <message>
         <source>What the installation reports to install.exponential.earth, the last report, and the switch.</source>
         <translation>Що встановлення повідомляє на install.exponential.earth, останній звіт і перемикач.</translation>
+    </message>
+    <message>
+        <source>Encrypted attributes and form submissions, the keys, the drivers, the self-test and the audit.</source>
+        <translation>Зашифровані атрибути та надіслані форми, ключі, драйвери, самоперевірка й аудит.</translation>
+    </message>
+    <message>
+        <source>Encryption</source>
+        <translation>Шифрування</translation>
     </message>
 </context>
 <context>
@@ -55117,6 +55161,14 @@ your account.</source>
         <source>The application %application_name% has requested access to this website on your behalf.</source>
         <translation>Застосунок %application_name% запитав доступ до цього вебсайту від вашого імені.</translation>
     </message>
+    <message>
+        <source>After you authorize it, you are sent back to %target.</source>
+        <translation>Після авторизації вас буде повернуто на %target.</translation>
+    </message>
+    <message>
+        <source>an app on this device</source>
+        <translation>застосунок на цьому пристрої</translation>
+    </message>
 </context>
 <context>
     <name>extension/oauth/authorize</name>
@@ -62084,6 +62136,42 @@ You will need to change the class of the node by using the swap functionality.</
         <source>Required</source>
         <translation>Обов&apos;язковий</translation>
     </message>
+    <message>
+        <source>Client type</source>
+        <translation>Тип клієнта</translation>
+    </message>
+    <message>
+        <source>Confidential: a server application that keeps a client secret</source>
+        <translation>Конфіденційний: серверний застосунок, що зберігає секрет клієнта</translation>
+    </message>
+    <message>
+        <source>Public: a mobile, desktop or browser application without a secret</source>
+        <translation>Публічний: мобільний, настільний або браузерний застосунок без секрету</translation>
+    </message>
+    <message>
+        <source>A public client has no secret and must sign users in with PKCE (S256). Choose it for apps installed on devices and for single-page web applications. The type cannot be changed later.</source>
+        <translation>Публічний клієнт не має секрету й мусить виконувати вхід користувачів із PKCE (S256). Обирайте його для застосунків, встановлених на пристроях, і для односторінкових вебзастосунків. Тип не можна змінити пізніше.</translation>
+    </message>
+    <message>
+        <source>Leave empty for a random identifier. A public application that is the same everywhere, such as the Exponential App, uses a fixed one (exponential-app): 3 to 64 letters, digits, dots, hyphens or underscores.</source>
+        <translation>Залиште порожнім для випадкового ідентифікатора. Публічний застосунок, однаковий скрізь, як-от Exponential App, використовує фіксований (exponential-app): від 3 до 64 літер, цифр, крапок, дефісів або підкреслень.</translation>
+    </message>
+    <message>
+        <source>Redirect URIs</source>
+        <translation>URI переспрямування</translation>
+    </message>
+    <message>
+        <source>One address per line. Authorization codes and tokens are only ever sent to one of these addresses, compared exactly; an http address on 127.0.0.1 or [::1] matches with any port (desktop applications). A public client may use https, a loopback address or a scheme in reverse domain order, such as com.example.app:/oauth/callback.</source>
+        <translation>Одна адреса на рядок. Коди авторизації та токени надсилаються лише на одну з цих адрес, що порівнюються точно; http-адреса на 127.0.0.1 або [::1] збігається з будь-яким портом (настільні застосунки). Публічний клієнт може використовувати https, loopback-адресу або схему у зворотному порядку домену, наприклад com.example.app:/oauth/callback.</translation>
+    </message>
+    <message>
+        <source>None: a public client (PKCE with S256)</source>
+        <translation>Немає: публічний клієнт (PKCE з S256)</translation>
+    </message>
+    <message>
+        <source>Name the application, choose its type and give the addresses it receives users back at after they authorized it. Its client identifier and, for a confidential client, its secret are made when you store it, and shown on its page.</source>
+        <translation>Назвіть застосунок, виберіть його тип і вкажіть адреси, на які він повертає користувачів після того, як вони його авторизували. Його ідентифікатор клієнта та, для конфіденційного клієнта, секрет створюються під час збереження й показуються на його сторінці.</translation>
+    </message>
 </context>
 <context>
     <name>design/standard/apikey</name>
@@ -62358,6 +62446,22 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>The key "%name" is revoked. Requests with it are refused from now on.</source>
         <translation>Ключ «%name» відкликано. Відтепер запити з ним відхилятимуться.</translation>
+    </message>
+    <message>
+        <source>Content classes</source>
+        <translation>Класи вмісту</translation>
+    </message>
+    <message>
+        <source>Sections</source>
+        <translation>Розділи</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every class you may read. Chosen: only these, in every API and in the contract the key reads.</source>
+        <translation>Нічого не вибрано: ключ має доступ до всіх класів, які ви можете читати. Вибрано: лише ці класи — в усіх API та в контракті, який читає ключ.</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every section you may read. Chosen: only content in these sections.</source>
+        <translation>Нічого не вибрано: ключ має доступ до всіх розділів, які ви можете читати. Вибрано: лише вміст у цих розділах.</translation>
     </message>
 </context>
 <context>
@@ -87955,6 +88059,580 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>The setting could not be written to %file.</source>
         <translation>Не вдалося записати налаштування до %file.</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/encryption</name>
+    <message>
+        <source>%count checks failed</source>
+        <translation>Не пройдено перевірок: %count</translation>
+    </message>
+    <message>
+        <source>%count orders wait: ./console exp:encryption:shop:reencrypt --shop=%siteaccess --apply</source>
+        <translation>%count замовлень очікують: ./console exp:encryption:shop:reencrypt --shop=%siteaccess --apply</translation>
+    </message>
+    <message>
+        <source>%count orders were rewritten.</source>
+        <translation>Перезаписано замовлень: %count.</translation>
+    </message>
+    <message>
+        <source>%count records</source>
+        <translation>Записів: %count</translation>
+    </message>
+    <message>
+        <source>%days days</source>
+        <translation>%days днів</translation>
+    </message>
+    <message>
+        <source>A notice with a link</source>
+        <translation>Сповіщення з посиланням</translation>
+    </message>
+    <message>
+        <source>Account data: name, e-mail, addresses, phone, company, VAT id</source>
+        <translation>Дані облікового запису: ім’я, e-mail, адреси, телефон, компанія, податковий номер ПДВ</translation>
+    </message>
+    <message>
+        <source>Add a public key</source>
+        <translation>Додати публічний ключ</translation>
+    </message>
+    <message>
+        <source>Add the key</source>
+        <translation>Додати ключ</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Усі</translation>
+    </message>
+    <message>
+        <source>An OpenPGP public key block, an SSH public key line (ssh-ed25519 or ssh-rsa) or an X.509 certificate (PEM). Never a private key.</source>
+        <translation>Блок публічного ключа OpenPGP, рядок публічного ключа SSH (ssh-ed25519 або ssh-rsa) або сертифікат X.509 (PEM). Ніколи не приватний ключ.</translation>
+    </message>
+    <message>
+        <source>As rendered</source>
+        <translation>Як відображається</translation>
+    </message>
+    <message>
+        <source>Attribute</source>
+        <translation>Атрибут</translation>
+    </message>
+    <message>
+        <source>Audit</source>
+        <translation>Аудит</translation>
+    </message>
+    <message>
+        <source>Back up the secret store key</source>
+        <translation>Створіть резервну копію ключа сховища секретів</translation>
+    </message>
+    <message>
+        <source>Check</source>
+        <translation>Перевірка</translation>
+    </message>
+    <message>
+        <source>Choose a driver and a kind of key.</source>
+        <translation>Виберіть драйвер і тип ключа.</translation>
+    </message>
+    <message>
+        <source>Choose the kind of key and paste its public part.</source>
+        <translation>Виберіть тип ключа та вставте його публічну частину.</translation>
+    </message>
+    <message>
+        <source>Class</source>
+        <translation>Клас</translation>
+    </message>
+    <message>
+        <source>Class attributes, form submissions and values of extensions stored encrypted, readable only with the policy encryption/decrypt. The keys live in the secret store.</source>
+        <translation>Атрибути класів, надіслані форми та значення розширень, що зберігаються зашифрованими й доступні для читання лише з політикою encryption/decrypt. Ключі зберігаються у сховищі секретів.</translation>
+    </message>
+    <message>
+        <source>Context</source>
+        <translation>Контекст</translation>
+    </message>
+    <message>
+        <source>Create the tables</source>
+        <translation>Створити таблиці</translation>
+    </message>
+    <message>
+        <source>Default driver</source>
+        <translation>Драйвер за замовчуванням</translation>
+    </message>
+    <message>
+        <source>Detail</source>
+        <translation>Подробиці</translation>
+    </message>
+    <message>
+        <source>Does</source>
+        <translation>Що робить</translation>
+    </message>
+    <message>
+        <source>Driver</source>
+        <translation>Драйвер</translation>
+    </message>
+    <message>
+        <source>Drivers</source>
+        <translation>Драйвери</translation>
+    </message>
+    <message>
+        <source>E-mail search</source>
+        <translation>Пошук за e-mail</translation>
+    </message>
+    <message>
+        <source>Encrypt the orders of this siteaccess</source>
+        <translation>Шифрувати замовлення цього доступу до сайту</translation>
+    </message>
+    <message>
+        <source>Encrypted class attributes</source>
+        <translation>Зашифровані атрибути класів</translation>
+    </message>
+    <message>
+        <source>Encryption</source>
+        <translation>Шифрування</translation>
+    </message>
+    <message>
+        <source>Encryption audit</source>
+        <translation>Аудит шифрування</translation>
+    </message>
+    <message>
+        <source>Enter your password to change the shop encryption.</source>
+        <translation>Введіть пароль, щоб змінити шифрування магазину.</translation>
+    </message>
+    <message>
+        <source>Every check passed</source>
+        <translation>Усі перевірки пройдено</translation>
+    </message>
+    <message>
+        <source>Exact match only (customer list and lookups keep working)</source>
+        <translation>Лише точний збіг (список клієнтів і пошук продовжують працювати)</translation>
+    </message>
+    <message>
+        <source>Extra data of the account handler</source>
+        <translation>Додаткові дані обробника облікових записів</translation>
+    </message>
+    <message>
+        <source>Fields</source>
+        <translation>Поля</translation>
+    </message>
+    <message>
+        <source>Fingerprint</source>
+        <translation>Відбиток</translation>
+    </message>
+    <message>
+        <source>Id</source>
+        <translation>ID</translation>
+    </message>
+    <message>
+        <source>If I switch it off: yes, decrypt the stored orders of this siteaccess</source>
+        <translation>Якщо я вимкну: так, розшифрувати збережені замовлення цього доступу до сайту</translation>
+    </message>
+    <message>
+        <source>Key</source>
+        <translation>Ключ</translation>
+    </message>
+    <message>
+        <source>Key pair</source>
+        <translation>Пара ключів</translation>
+    </message>
+    <message>
+        <source>Keys</source>
+        <translation>Ключі</translation>
+    </message>
+    <message>
+        <source>Keys made, settings changed, values re-encrypted, and a summary of the decryptions of each request. Never a value, a key or an envelope. The same lines are in %file.</source>
+        <translation>Створені ключі, змінені налаштування, повторно зашифровані значення та підсумок розшифрувань кожного запиту. Ніколи не значення, ключ чи конверт. Ті самі рядки є у %file.</translation>
+    </message>
+    <message>
+        <source>Kind</source>
+        <translation>Тип</translation>
+    </message>
+    <message>
+        <source>Label</source>
+        <translation>Мітка</translation>
+    </message>
+    <message>
+        <source>Made</source>
+        <translation>Створено</translation>
+    </message>
+    <message>
+        <source>Make a key</source>
+        <translation>Створення ключа</translation>
+    </message>
+    <message>
+        <source>Make the key</source>
+        <translation>Створити ключ</translation>
+    </message>
+    <message>
+        <source>My encryption keys</source>
+        <translation>Мої ключі шифрування</translation>
+    </message>
+    <message>
+        <source>No class attribute is encrypted yet.</source>
+        <translation>Жоден атрибут класу ще не зашифровано.</translation>
+    </message>
+    <message>
+        <source>No key yet. The site key is made on the first encryption.</source>
+        <translation>Ключа ще немає. Ключ сайту створюється під час першого шифрування.</translation>
+    </message>
+    <message>
+        <source>No record yet.</source>
+        <translation>Записів ще немає.</translation>
+    </message>
+    <message>
+        <source>Not a public key of that kind.</source>
+        <translation>Це не публічний ключ такого типу.</translation>
+    </message>
+    <message>
+        <source>Not kept</source>
+        <translation>Не збережено</translation>
+    </message>
+    <message>
+        <source>Noted: the secret store key is backed up.</source>
+        <translation>Зазначено: резервну копію ключа сховища секретів створено.</translation>
+    </message>
+    <message>
+        <source>Operation</source>
+        <translation>Операція</translation>
+    </message>
+    <message>
+        <source>Option texts of basket and order items (e.g. an engraving)</source>
+        <translation>Тексти опцій товарів у кошику та замовленні (напр., гравіювання)</translation>
+    </message>
+    <message>
+        <source>Order mails</source>
+        <translation>Листи про замовлення</translation>
+    </message>
+    <message>
+        <source>Order mails to receivers without a key</source>
+        <translation>Листи про замовлення одержувачам без ключа</translation>
+    </message>
+    <message>
+        <source>Owner</source>
+        <translation>Власник</translation>
+    </message>
+    <message>
+        <source>PHP</source>
+        <translation>PHP</translation>
+    </message>
+    <message>
+        <source>Pages with decrypted values</source>
+        <translation>Сторінки з розшифрованими значеннями</translation>
+    </message>
+    <message>
+        <source>Public key</source>
+        <translation>Публічний ключ</translation>
+    </message>
+    <message>
+        <source>Remove personal data after (days, 0: keep)</source>
+        <translation>Видаляти персональні дані через (днів, 0: зберігати)</translation>
+    </message>
+    <message>
+        <source>Result</source>
+        <translation>Результат</translation>
+    </message>
+    <message>
+        <source>Retention</source>
+        <translation>Зберігання</translation>
+    </message>
+    <message>
+        <source>Retire</source>
+        <translation>Вивести з ужитку</translation>
+    </message>
+    <message>
+        <source>Revoke</source>
+        <translation>Відкликати</translation>
+    </message>
+    <message>
+        <source>Run the self-test</source>
+        <translation>Запустити самоперевірку</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Зберегти</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Шукати</translation>
+    </message>
+    <message>
+        <source>Secret</source>
+        <translation>Секретний</translation>
+    </message>
+    <message>
+        <source>Secret parts are in the secret store and never shown. A retired key still decrypts what it encrypted.</source>
+        <translation>Секретні частини зберігаються у сховищі секретів і ніколи не показуються. Виведений з ужитку ключ і далі розшифровує те, що зашифрував.</translation>
+    </message>
+    <message>
+        <source>Secret store</source>
+        <translation>Сховище секретів</translation>
+    </message>
+    <message>
+        <source>Secret: encrypts and decrypts (the site key). Key pair: anyone with the public part encrypts, only this site decrypts. Signing: signatures.</source>
+        <translation>Секретний: шифрує і розшифровує (ключ сайту). Пара ключів: будь-хто з публічною частиною шифрує, розшифровує лише цей сайт. Підписування: підписи.</translation>
+    </message>
+    <message>
+        <source>Self-test</source>
+        <translation>Самоперевірка</translation>
+    </message>
+    <message>
+        <source>Setup</source>
+        <translation>Налаштування</translation>
+    </message>
+    <message>
+        <source>Shop encryption</source>
+        <translation>Шифрування магазину</translation>
+    </message>
+    <message>
+        <source>Shop encryption of %siteaccess</source>
+        <translation>Шифрування магазину для %siteaccess</translation>
+    </message>
+    <message>
+        <source>Signing</source>
+        <translation>Підписування</translation>
+    </message>
+    <message>
+        <source>Site key</source>
+        <translation>Ключ сайту</translation>
+    </message>
+    <message>
+        <source>Siteaccess</source>
+        <translation>Доступ до сайту</translation>
+    </message>
+    <message>
+        <source>Siteaccesses</source>
+        <translation>Доступи до сайту</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Стан</translation>
+    </message>
+    <message>
+        <source>Switching off decrypts the stored orders of %siteaccess. Tick the confirmation to do it.</source>
+        <translation>Вимкнення розшифровує збережені замовлення %siteaccess. Позначте підтвердження, щоб зробити це.</translation>
+    </message>
+    <message>
+        <source>Switching on encrypts the existing orders too, in the background when the job queue runs. Payment gateways and order mails get the order before it is stored.</source>
+        <translation>Увімкнення шифрує й наявні замовлення — у фоновому режимі, коли виконується черга завдань. Платіжні шлюзи та листи про замовлення отримують замовлення до його збереження.</translation>
+    </message>
+    <message>
+        <source>Tables are missing</source>
+        <translation>Бракує таблиць</translation>
+    </message>
+    <message>
+        <source>That is a private key. Paste only the public key; keep the private key to yourself.</source>
+        <translation>Це приватний ключ. Вставте лише публічний ключ; приватний ключ залиште собі.</translation>
+    </message>
+    <message>
+        <source>The encryption system needs its tables and the secret store. ./console exp:upgrade --apply creates them, or:</source>
+        <translation>Системі шифрування потрібні її таблиці та сховище секретів. ./console exp:upgrade --apply створює їх, або:</translation>
+    </message>
+    <message>
+        <source>The existing orders are rewritten in the background (Setup &gt; Job queue).</source>
+        <translation>Наявні замовлення перезаписуються у фоновому режимі (Налаштування &gt; Черга завдань).</translation>
+    </message>
+    <message>
+        <source>The key %id is retired: it still decrypts what it encrypted, nothing new is encrypted with it.</source>
+        <translation>Ключ %id виведено з ужитку: він і далі розшифровує те, що зашифрував, нічого нового ним не шифрується.</translation>
+    </message>
+    <message>
+        <source>The key %id was added.</source>
+        <translation>Ключ %id додано.</translation>
+    </message>
+    <message>
+        <source>The key %id was made. Its secret part is in the secret store: back up the secret store key with the database.</source>
+        <translation>Ключ %id створено. Його секретна частина у сховищі секретів: створіть резервну копію ключа сховища секретів разом із базою даних.</translation>
+    </message>
+    <message>
+        <source>The key %id was revoked: nothing is encrypted to it any more.</source>
+        <translation>Ключ %id відкликано: для нього більше нічого не шифрується.</translation>
+    </message>
+    <message>
+        <source>The key %key was made automatically. Every encrypted value depends on the secret store key (EXP_SECRET_KEY or var/secrets/exp_secret.key): keep a copy of it with every database backup, in a safe place of its own.</source>
+        <translation>Ключ %key створено автоматично. Кожне зашифроване значення залежить від ключа сховища секретів (EXP_SECRET_KEY або var/secrets/exp_secret.key): зберігайте його копію з кожною резервною копією бази даних в окремому безпечному місці.</translation>
+    </message>
+    <message>
+        <source>The key could not be kept.</source>
+        <translation>Не вдалося зберегти ключ.</translation>
+    </message>
+    <message>
+        <source>The key could not be made: %reason</source>
+        <translation>Не вдалося створити ключ: %reason</translation>
+    </message>
+    <message>
+        <source>The key is backed up</source>
+        <translation>Резервну копію ключа створено</translation>
+    </message>
+    <message>
+        <source>The personal data of the orders of a shop siteaccess stored encrypted under its own key. Off by default; one switch per siteaccess.</source>
+        <translation>Персональні дані замовлень доступу до сайту магазину зберігаються зашифрованими під власним ключем. Типово вимкнено; один перемикач на кожен доступ до сайту.</translation>
+    </message>
+    <message>
+        <source>The settings could not be written: %reason</source>
+        <translation>Не вдалося записати налаштування: %reason</translation>
+    </message>
+    <message>
+        <source>The shop encryption of %siteaccess was saved.</source>
+        <translation>Шифрування магазину для %siteaccess збережено.</translation>
+    </message>
+    <message>
+        <source>The siteaccess’s own key (made on first use)</source>
+        <translation>Власний ключ доступу до сайту (створюється під час першого використання)</translation>
+    </message>
+    <message>
+        <source>The table exp_encryption_audit is missing: ./console exp:upgrade --apply.</source>
+        <translation>Бракує таблиці exp_encryption_audit: ./console exp:upgrade --apply.</translation>
+    </message>
+    <message>
+        <source>The tables were created.</source>
+        <translation>Таблиці створено.</translation>
+    </message>
+    <message>
+        <source>Tick the box beside the key to retire it.</source>
+        <translation>Позначте поле біля ключа, щоб вивести його з ужитку.</translation>
+    </message>
+    <message>
+        <source>Time</source>
+        <translation>Час</translation>
+    </message>
+    <message>
+        <source>Turned on with the Encrypt checkbox of the class edit. ./console exp:encryption:reencrypt --class-attribute=&lt;id&gt; --apply encrypts the values stored before.</source>
+        <translation>Вмикається прапорцем «Шифрувати» під час редагування класу. ./console exp:encryption:reencrypt --class-attribute=&lt;id&gt; --apply шифрує значення, збережені раніше.</translation>
+    </message>
+    <message>
+        <source>User</source>
+        <translation>Користувач</translation>
+    </message>
+    <message>
+        <source>Uses</source>
+        <translation>Використовує</translation>
+    </message>
+    <message>
+        <source>Values</source>
+        <translation>Значення</translation>
+    </message>
+    <message>
+        <source>When</source>
+        <translation>Коли</translation>
+    </message>
+    <message>
+        <source>Yes, retire %id</source>
+        <translation>Так, вивести %id з ужитку</translation>
+    </message>
+    <message>
+        <source>You have no key yet.</source>
+        <translation>У вас ще немає ключа.</translation>
+    </message>
+    <message>
+        <source>Your password (verify it’s you)</source>
+        <translation>Ваш пароль (підтвердьте, що це ви)</translation>
+    </message>
+    <message>
+        <source>Your public keys: mail and values for you are encrypted to them, and only you can read them with your private key.</source>
+        <translation>Ваші публічні ключі: пошта й значення для вас шифруються ними, і лише ви можете прочитати їх своїм приватним ключем.</translation>
+    </message>
+    <message>
+        <source>active</source>
+        <translation>активний</translation>
+    </message>
+    <message>
+        <source>and the table exp_encryption_audit</source>
+        <translation>і таблиця exp_encryption_audit</translation>
+    </message>
+    <message>
+        <source>as rendered</source>
+        <translation>як відображається</translation>
+    </message>
+    <message>
+        <source>available</source>
+        <translation>доступно</translation>
+    </message>
+    <message>
+        <source>cached like any page</source>
+        <translation>кешується як будь-яка сторінка</translation>
+    </message>
+    <message>
+        <source>encrypted or notice</source>
+        <translation>зашифровано або сповіщення</translation>
+    </message>
+    <message>
+        <source>exact match only</source>
+        <translation>лише точний збіг</translation>
+    </message>
+    <message>
+        <source>fail</source>
+        <translation>помилка</translation>
+    </message>
+    <message>
+        <source>kept</source>
+        <translation>збережено</translation>
+    </message>
+    <message>
+        <source>kept by no cache</source>
+        <translation>не зберігається жодним кешем</translation>
+    </message>
+    <message>
+        <source>kept by the browser only</source>
+        <translation>зберігається лише браузером</translation>
+    </message>
+    <message>
+        <source>key file</source>
+        <translation>файл ключа</translation>
+    </message>
+    <message>
+        <source>made on the first encryption</source>
+        <translation>створюється під час першого шифрування</translation>
+    </message>
+    <message>
+        <source>missing</source>
+        <translation>відсутній</translation>
+    </message>
+    <message>
+        <source>not available</source>
+        <translation>недоступно</translation>
+    </message>
+    <message>
+        <source>not indexed</source>
+        <translation>не індексується</translation>
+    </message>
+    <message>
+        <source>off</source>
+        <translation>вимкнено</translation>
+    </message>
+    <message>
+        <source>off: nothing new is encrypted</source>
+        <translation>вимкнено: нічого нового не шифрується</translation>
+    </message>
+    <message>
+        <source>on</source>
+        <translation>увімкнено</translation>
+    </message>
+    <message>
+        <source>pass</source>
+        <translation>успішно</translation>
+    </message>
+    <message>
+        <source>plain text</source>
+        <translation>звичайний текст</translation>
+    </message>
+    <message>
+        <source>ready</source>
+        <translation>готово</translation>
+    </message>
+    <message>
+        <source>retired</source>
+        <translation>виведено з ужитку</translation>
+    </message>
+    <message>
+        <source>revoked</source>
+        <translation>відкликано</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/encryption</name>
+    <message>
+        <source>This value is encrypted. Sign in to read it: %url</source>
+        <translation>Це значення зашифровано. Увійдіть, щоб прочитати його: %url</translation>
+    </message>
+    <message>
+        <source>Your order %number was received. Its details are kept encrypted; read them after signing in: %url</source>
+        <translation>Ваше замовлення %number отримано. Його дані зберігаються зашифрованими; прочитайте їх після входу: %url</translation>
     </message>
 </context>
 </TS>

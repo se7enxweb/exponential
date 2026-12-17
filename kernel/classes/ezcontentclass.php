@@ -1201,6 +1201,17 @@ You will need to change the class of the node by using the swap functionality.' 
         try
         {
 
+            // The attributes of the defined class before this store: a field it loses stays in the contract of the APIs,
+            // deprecated, until the next release (expContentApiRetiredFields)
+            $definedBefore = array();
+            if ( (int)$version === eZContentClass::VERSION_STATUS_DEFINED && class_exists( 'expContentApiRetiredFields' ) )
+            {
+                foreach ( eZContentClassAttribute::fetchFilteredList( array( 'contentclass_id' => $this->ID,
+                                                                             'version' => eZContentClass::VERSION_STATUS_DEFINED ) ) as $definedAttribute )
+                    $definedBefore[(string)$definedAttribute->attribute( 'identifier' )] = array( 'datatype' => (string)$definedAttribute->attribute( 'data_type_string' ),
+                                                                                                 'name' => (string)$definedAttribute->attribute( 'name' ) );
+            }
+
             // Before removing anything from the attributes, load attribute information
             // which might otherwise not accessible when recreating them below.
             // See issue #18164
@@ -1245,7 +1256,16 @@ You will need to change the class of the node by using the swap functionality.' 
             $handler->store();
             // a defined class changed: the contract of the APIs (OpenAPI document, GraphQL schema) changes with it
             if ( (int)$version === eZContentClass::VERSION_STATUS_DEFINED && class_exists( 'expContentApi' ) )
+            {
+                if ( $definedBefore && class_exists( 'expContentApiRetiredFields' ) )
+                {
+                    $storedIdentifiers = array();
+                    foreach ( $attributes as $attribute )
+                        $storedIdentifiers[] = (string)$attribute->attribute( 'identifier' );
+                    expContentApiRetiredFields::recordStore( (string)$this->attribute( 'identifier' ), $definedBefore, $storedIdentifiers );
+                }
                 expContentApi::classChanged( array( (int)$this->ID ) );
+            }
 
             $this->setAttribute( 'serialized_name_list', $this->NameList->serializeNames() );
             $this->setAttribute( 'serialized_description_list', $this->DescriptionList->serializeNames() );

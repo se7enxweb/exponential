@@ -14,10 +14,25 @@ Hand: Das OpenAPI-Dokument der Site beschreibt jede Inhaltsklasse, und der Gener
 
 Ersetzen Sie unten überall `https://www.example.com` durch Ihre Site.
 
-## 1. Headless einschalten (einmalig, auf der Site, etwa 1 Minute)
+## 0. Der schnellste Weg: der Starter
 
-Headless ist standardmäßig ausgeschaltet. Ein Befehl schaltet die GraphQL-API und die REST-API gemeinsam ein, erlaubt
-Ihren lokalen Frontends den Aufruf aus einem Browser (CORS) und erzeugt einen API-Schlüssel für den Codegenerator:
+`create-exponentialcms` legt ein fertiges React- oder Astro-Projekt für Ihre Site an, mit den Typen, die aus ihrem
+Vertrag generiert sind. Es geht dieselben Schritte wie diese Seite, in einem Befehl:
+
+```bash
+npm create exponentialcms@latest -- my-site --framework react --url https://www.example.com --siteaccess site --yes
+# or: --framework astro
+cd my-site && npm install && npm run dev
+```
+
+Lesen Sie weiter, um Schritt für Schritt zu sehen, was er tut. Der [Headless-Vertrag](headless-vertrag.md) erklärt,
+woraus die Typen generiert werden.
+
+## 1. Die Site vorbereiten (einmalig, auf der Site, etwa 1 Minute)
+
+Headless ist in 6.0.15 standardmäßig eingeschaltet: Die GraphQL-API, die REST-API und der Vertrag antworten in jedem
+Siteaccess, und anonyme Anfragen lesen den öffentlichen Vertrag. Ein Befehl erlaubt Ihren lokalen Frontends den Aufruf
+aus einem Browser (CORS) und erzeugt einen API-Schlüssel für den Codegenerator:
 
 ```bash
 ./console exp:graphql:enable --siteaccess=site \

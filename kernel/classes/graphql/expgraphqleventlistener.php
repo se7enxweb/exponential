@@ -376,7 +376,7 @@ class expGraphQLEventListener
         {
             try
             {
-                self::$active = class_exists( 'eZINI' ) && expGraphQL::setting( 'Enabled', 'disabled' ) === 'enabled'
+                self::$active = class_exists( 'eZINI' ) && expGraphQL::setting( 'Enabled', 'enabled' ) === 'enabled'
                                 && ( expGraphQLSubscriptions::enabled() || expGraphQLWebhooks::hasEndpoints()
                                      || ( class_exists( 'expApiEventOperations' ) && expApiEventOperations::enabled() ) );
             }

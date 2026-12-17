@@ -32,8 +32,8 @@
 
 <div class="a4-toolbar is-bottom">
     <div class="a4-actions">
-        <button class="a4-btn a4-btn-primary" type="submit" name="ConfirmCopyButton" value="1">{'Copy'|i18n( 'design/admin/class/copy' )}</button>
-        <a class="a4-btn exp-cancel" href={concat( '/class/view/', $class.id )|ezurl}>{'Cancel'|i18n( 'design/admin/class/copy' )}</a>
+        <button class="a4-btn a4-btn-primary" type="submit" name="ConfirmCopyButton" value="1"><span class="a4-icon a4-bi-check-lg" aria-hidden="true"></span>{'Copy'|i18n( 'design/admin/class/copy' )}</button>
+        <a class="a4-btn exp-cancel" href={concat( '/class/view/', $class.id )|ezurl}><span class="a4-icon a4-bi-x-lg" aria-hidden="true"></span>{'Cancel'|i18n( 'design/admin/class/copy' )}</a>
     </div>
     <p class="a4-meta">{'Nothing has been copied yet.'|i18n( 'design/admin/class/copy' )}</p>
 </div>

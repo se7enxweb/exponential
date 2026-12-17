@@ -132,7 +132,7 @@ class expAuditMaintenance
     /**
      * The daily tasks.
      *
-     * @return array rotated, verified, archived, purged, pseudonymised, checkpoint
+     * @return array rotated, verified, archived, purged, pseudonymised, indexPurged, checkpoint
      */
     public function daily()
     {
@@ -146,7 +146,7 @@ class expAuditMaintenance
             expAuditWriter::ownLikeParent( $stateFile, 0640 );
 
         $out = array( 'rotated' => $this->rotate(), 'verified' => $this->verify(), 'archived' => array(), 'purged' => array(),
-                      'pseudonymised' => null, 'checkpoint' => null );
+                      'pseudonymised' => null, 'indexPurged' => null, 'checkpoint' => null );
         $archiver = new expAuditArchiver( $this->config, null, $this->now );
         foreach ( $this->config['channels'] as $channel )
         {
@@ -164,6 +164,7 @@ class expAuditMaintenance
             }
         }
         $out['pseudonymised'] = $this->pseudonymise();
+        $out['indexPurged'] = $this->purgeIndex();
         if ( $this->config['checkpoints'] )
             $out['checkpoint'] = expAudit::checkpoint( null, null, false );
         return $out;
@@ -275,6 +276,33 @@ class expAuditMaintenance
         catch ( Throwable $e )
         {
             return array( 'ok' => false, 'error' => $e->getMessage() );
+        }
+    }
+
+    /**
+     * Removes index rows older than [AuditIndexSettings] KeepDays, also when indexing is switched off.
+     *
+     * @return array|null ok, rows, error; null without an index
+     */
+    public function purgeIndex()
+    {
+        if ( !class_exists( 'expAuditIndexer' ) || !method_exists( 'expAuditIndexer', 'purgeOld' ) || !class_exists( 'expAuditIndexSchema' )
+             || expAuditConfig::isOverridden() )
+            return null;
+        try
+        {
+            if ( !expAuditIndexSchema::isInstalled() )
+                return null;
+            $r = ( new expAuditIndexer() )->purgeOld( array( 'now' => $this->now() ) );
+            if ( !empty( $r['rows'] ) )
+                $this->say( 'Audit: index retention removed ' . $r['rows'] . ' row(s)' );
+            elseif ( empty( $r['ok'] ) )
+                $this->say( 'Audit: index retention failed: ' . $r['error'] );
+            return $r;
+        }
+        catch ( Throwable $e )
+        {
+            return array( 'ok' => false, 'rows' => 0, 'error' => $e->getMessage() );
         }
     }
 

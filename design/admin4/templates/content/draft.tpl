@@ -68,8 +68,8 @@
         <label for="draft-search">{'Find a draft'|i18n( 'design/admin/content/draft' )}</label>
         <div class="a4-searchrow">
             <input type="search" id="draft-search" name="q" value="{$filters.search|wash}" autocomplete="off" maxlength="100" aria-describedby="draft-search-help" />
-            <button type="submit" class="a4-btn a4-btn-primary">{'Search'|i18n( 'design/admin/content/draft' )}</button>
-            {if $filters.search|ne( '' )}<a class="a4-btn" href={concat( $base, $suffix )|ezurl}>{'Clear search'|i18n( 'design/admin/content/draft' )}</a>{/if}
+            <button type="submit" class="a4-btn a4-btn-primary"><span class="a4-icon a4-bi-search" aria-hidden="true"></span>{'Search'|i18n( 'design/admin/content/draft' )}</button>
+            {if $filters.search|ne( '' )}<a class="a4-btn" href={concat( $base, $suffix )|ezurl}><span class="a4-icon a4-bi-search" aria-hidden="true"></span>{'Clear search'|i18n( 'design/admin/content/draft' )}</a>{/if}
         </div>
         <span class="a4-help" id="draft-search-help">{'Any part of the name, the location or the class. Upper and lower case are the same.'|i18n( 'design/admin/content/draft' )}</span>
     </div>
@@ -155,15 +155,15 @@
             </ul>
         </div>
         <div class="a4-actions">
-            <a class="a4-btn a4-btn-small a4-btn-primary" href={concat( '/content/edit/', $row.object_id, '/', $row.version, '/', $row.language, '/' )|ezurl} aria-describedby="{$card_id}-title" title="{'Edit <%draft_name>.'|i18n( 'design/admin/content/draft',, hash( '%draft_name', $row.name ) )|wash}">{'Edit'|i18n( 'design/admin/content/draft' )}</a>
+            <a class="a4-btn a4-btn-small a4-btn-primary" href={concat( '/content/edit/', $row.object_id, '/', $row.version, '/', $row.language, '/' )|ezurl} aria-describedby="{$card_id}-title" title="{'Edit <%draft_name>.'|i18n( 'design/admin/content/draft',, hash( '%draft_name', $row.name ) )|wash}"><span class="a4-icon a4-bi-pencil" aria-hidden="true"></span>{'Edit'|i18n( 'design/admin/content/draft' )}</a>
             {if $row.can_versionread}
-            <a class="a4-btn a4-btn-small" href={concat( '/content/versionview/', $row.object_id, '/', $row.version, '/', $row.language, '/' )|ezurl} aria-describedby="{$card_id}-title">{'View'|i18n( 'design/admin/content/draft' )}</a>
+            <a class="a4-btn a4-btn-small" href={concat( '/content/versionview/', $row.object_id, '/', $row.version, '/', $row.language, '/' )|ezurl} aria-describedby="{$card_id}-title"><span class="a4-icon a4-bi-box-arrow-in-right" aria-hidden="true"></span>{'View'|i18n( 'design/admin/content/draft' )}</a>
             {/if}
             <details class="a4-confirm a4-content-history-confirm-inline">
                 <summary>{'Remove'|i18n( 'design/admin/content/draft' )}</summary>
                 <div>
                     <p>{if $row.is_new}{'This draft of a new object is removed for good, and the new object with it.'|i18n( 'design/admin/content/draft' )}{else}{'This draft is removed for good; the published version stays as it is.'|i18n( 'design/admin/content/draft' )}{/if}</p>
-                    <button type="submit" class="a4-btn a4-btn-small a4-btn-danger" name="RemoveDraftButton[{$row.id}]" value="1" aria-describedby="{$card_id}-title">{'Remove for good'|i18n( 'design/admin/content/draft' )}</button>
+                    <button type="submit" class="a4-btn a4-btn-small a4-btn-danger" name="RemoveDraftButton[{$row.id}]" value="1" aria-describedby="{$card_id}-title"><span class="a4-icon a4-bi-trash" aria-hidden="true"></span>{'Remove for good'|i18n( 'design/admin/content/draft' )}</button>
                 </div>
             </details>
         </div>
@@ -230,7 +230,7 @@
             <summary>{'Remove selected'|i18n( 'design/admin/content/draft' )}</summary>
             <div>
                 <p id="draft-remove-list">{'The ticked drafts are removed for good. A draft of a new object takes the new object with it.'|i18n( 'design/admin/content/draft' )}</p>
-                <button type="submit" class="a4-btn a4-btn-danger" name="RemoveButton" value="1" id="draft-remove-button" title="{'Remove selected drafts.'|i18n( 'design/admin/content/draft' )}">{'Remove selected for good'|i18n( 'design/admin/content/draft' )}</button>
+                <button type="submit" class="a4-btn a4-btn-danger" name="RemoveButton" value="1" id="draft-remove-button" title="{'Remove selected drafts.'|i18n( 'design/admin/content/draft' )}"><span class="a4-icon a4-bi-trash" aria-hidden="true"></span>{'Remove selected for good'|i18n( 'design/admin/content/draft' )}</button>
             </div>
         </details>
         <details class="a4-confirm" id="draft-remove-old">
@@ -243,14 +243,14 @@
                 {/foreach}
                 </select>
                 <p>{'They are removed for good, whatever the filters show.'|i18n( 'design/admin/content/draft' )}</p>
-                <button type="submit" class="a4-btn a4-btn-danger" name="RemoveOldButton" value="1">{'Remove these drafts for good'|i18n( 'design/admin/content/draft' )}</button>
+                <button type="submit" class="a4-btn a4-btn-danger" name="RemoveOldButton" value="1"><span class="a4-icon a4-bi-trash" aria-hidden="true"></span>{'Remove these drafts for good'|i18n( 'design/admin/content/draft' )}</button>
             </div>
         </details>
         <details class="a4-confirm" id="draft-remove-all">
             <summary>{'Remove all'|i18n( 'design/admin/content/draft' )}</summary>
             <div>
                 <p>{'All %count of your drafts are removed for good, whatever the filters show.'|i18n( 'design/admin/content/draft',, hash( '%count', $overview.total ) )}</p>
-                <button type="submit" class="a4-btn a4-btn-danger" name="EmptyButton" value="1" title="{'Remove all drafts that belong to you.'|i18n( 'design/admin/content/draft' )}">{'Remove all for good'|i18n( 'design/admin/content/draft' )}</button>
+                <button type="submit" class="a4-btn a4-btn-danger" name="EmptyButton" value="1" title="{'Remove all drafts that belong to you.'|i18n( 'design/admin/content/draft' )}"><span class="a4-icon a4-bi-eraser" aria-hidden="true"></span>{'Remove all for good'|i18n( 'design/admin/content/draft' )}</button>
             </div>
         </details>
     </div>

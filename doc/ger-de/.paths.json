@@ -113,6 +113,7 @@
     "anleitungen/statische-websites-auf-github-pages-hosten.md": "guides/host-static-sites-on-github-pages.md",
     "anleitungen/statisches-veroeffentlichen-ci-und-github-actions.md": "guides/static-publishing-ci-and-github-actions.md",
     "anleitungen/statisches-veroeffentlichen-deploy-keys.md": "guides/static-publishing-deploy-keys.md",
+    "anleitungen/verschluesselung/README.md": "guides/encryption/README.md",
     "anleitungen/statisches-veroeffentlichen-dynamische-funktionen.md": "guides/static-publishing-dynamic-features.md",
     "anleitungen/statisches-veroeffentlichen-eigene-domains-und-dns.md": "guides/static-publishing-custom-domains-and-dns.md",
     "anleitungen/statisches-veroeffentlichen-fehlerbehebung.md": "guides/static-publishing-troubleshooting.md",
@@ -441,6 +442,7 @@
     "beispiele/befehle/expmigrationstatus.md": "examples/commands/expmigrationstatus.md",
     "beispiele/befehle/expneo4jimport.md": "examples/commands/expneo4jimport.md",
     "beispiele/befehle/expneptuneimport.md": "examples/commands/expneptuneimport.md",
+    "beispiele/befehle/expoauthclient.md": "examples/commands/expoauthclient.md",
     "beispiele/befehle/expodbcimport.md": "examples/commands/expodbcimport.md",
     "beispiele/befehle/exppatterncatalogue.md": "examples/commands/exppatterncatalogue.md",
     "beispiele/befehle/expravendbimport.md": "examples/commands/expravendbimport.md",
@@ -4253,6 +4255,7 @@
     "headless/formulare.md": "headless/forms.md",
     "headless/funktionsbereiche.md": "headless/feature-sets.md",
     "headless/graphql-referenz.md": "headless/graphql-reference.md",
+    "headless/headless-vertrag.md": "headless/headless-contract.md",
     "headless/handel.md": "headless/commerce.md",
     "headless/inhaltsklassen.md": "headless/content-classes.md",
     "headless/kollaboration.md": "headless/collaboration.md",
@@ -4265,6 +4268,7 @@
     "headless/massenoperationen-und-jobs.md": "headless/bulk-and-jobs.md",
     "headless/medien.md": "headless/media.md",
     "headless/mehrere-sites.md": "headless/multi-site.md",
+    "headless/oauth-fuer-apps.md": "headless/oauth-for-apps.md",
     "headless/objekte.md": "headless/objects.md",
     "headless/react/README.md": "headless/react/README.md",
     "headless/react/ablehnen-und-rueckfall.md": "headless/react/decline-and-fallback.md",
@@ -4369,6 +4373,7 @@
     "headless/zustand-und-status.md": "headless/health-and-status.md",
     "hilfe/README.md": "help/README.md",
     "hilfe/administratorpasswort-aendern.md": "help/change-the-admin-password.md",
+    "hilfe/verschluesselung.md": "help/encryption.md",
     "hilfe/anmelden-im-editor.md": "help/logging-into-the-editor.md",
     "hilfe/anmelden-in-der-administration.md": "help/logging-into-the-admin.md",
     "hilfe/anwender-umsteiger/bewerten/README.md": "help/adopters/evaluating/README.md",
@@ -9614,5 +9619,6 @@
     "wettbewerb/andere-sprachen.md": "competition/other-languages.md",
     "wettbewerb/php-cms-und-frameworks.md": "competition/php-cms-and-frameworks.md",
     "wettbewerb/proprietaere-dxp-und-saas.md": "competition/proprietary-dxp-and-saas.md",
-    "ziele.md": "goals.md"
+    "ziele.md": "goals.md",
+    "anleitungen/serverless/README.md": "guides/serverless/README.md"
 }

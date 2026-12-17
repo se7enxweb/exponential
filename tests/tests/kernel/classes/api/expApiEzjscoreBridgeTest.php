@@ -343,7 +343,7 @@ class expApiEzjscoreBridgeTest extends PHPUnit\Framework\TestCase
         $this->assertSame( array( 'average' ), $rating['output']['required'] );
 
         // the document is valid enough to merge, and names the envelope meta
-        $document = expContentApiOpenApi::core()->withOperations( $catalogue )->document();
+        $document = expContentApiOpenApi::contentApi()->withOperations( $catalogue )->document();
         $this->assertArrayHasKey( '/services/exptest/get', $document['paths'] );
         $this->assertArrayHasKey( 'ServicesMeta', $document['components']['schemas'] );
     }

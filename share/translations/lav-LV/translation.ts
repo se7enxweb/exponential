@@ -666,6 +666,42 @@
         <source>OK stores the class and updates its objects; Apply stores it and keeps the form open; Cancel throws away the changes and goes back to the page you came from.</source>
         <translation>„Labi“ saglabā klasi un atjaunina tās objektus; „Lietot“ saglabā to un atstāj veidlapu atvērtu; „Atcelt“ atmet izmaiņas un atgriežas lapā, no kuras atnācāt.</translation>
     </message>
+    <message>
+        <source>Removing fields changes the API contract.</source>
+        <translation>Lauku noņemšana maina API līgumu.</translation>
+    </message>
+    <message>
+        <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
+        <translation>Kad nospiedīsiet Labi, šie lauki tiks izņemti no klases. Satura API un GraphQL klienti tos saglabās kā novecojušus laukus, kas nolasa null līdz nākamajam laidienam, pēc tam tie pazudīs:</translation>
+    </message>
+    <message>
+        <source>Encrypt</source>
+        <translation>Šifrēt</translation>
+    </message>
+    <message>
+        <source>Exact match only</source>
+        <translation>Tikai precīza atbilstība</translation>
+    </message>
+    <message>
+        <source>Not indexed</source>
+        <translation>Nav indeksēts</translation>
+    </message>
+    <message>
+        <source>Plain text (the index is not encrypted)</source>
+        <translation>Atklāts teksts (indekss nav šifrēts)</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Meklēšana</translation>
+    </message>
+    <message>
+        <source>Store the values of this attribute encrypted. Only users with the policy encryption/decrypt see them; search, sorting and object names do not use them.</source>
+        <translation>Glabāt šī atribūta vērtības šifrētas. Tās redz tikai lietotāji ar politiku encryption/decrypt; meklēšana, kārtošana un objektu nosaukumi tās neizmanto.</translation>
+    </message>
+    <message>
+        <source>What the search index gets of an encrypted value.</source>
+        <translation>Ko meklēšanas indekss saņem no šifrētas vērtības.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>
@@ -15467,6 +15503,14 @@ Piezīme: pakotnes netiks atinstalētas.</translation>
     <message>
         <source>What the installation reports to install.exponential.earth, the last report, and the switch.</source>
         <translation>Ko šī instalācija ziņo vietnei install.exponential.earth, pēdējā atskaite un slēdzis.</translation>
+    </message>
+    <message>
+        <source>Encrypted attributes and form submissions, the keys, the drivers, the self-test and the audit.</source>
+        <translation>Šifrētie atribūti un veidlapu iesniegumi, atslēgas, draiveri, pašpārbaude un audits.</translation>
+    </message>
+    <message>
+        <source>Encryption</source>
+        <translation>Šifrēšana</translation>
     </message>
 </context>
 <context>
@@ -55117,6 +55161,14 @@ tajā sniegtos norādījumus.</translation>
         <source>The application %application_name% has requested access to this website on your behalf.</source>
         <translation>Lietojumprogramma %application_name% jūsu vārdā ir pieprasījusi piekļuvi šai tīmekļa vietnei.</translation>
     </message>
+    <message>
+        <source>After you authorize it, you are sent back to %target.</source>
+        <translation>Pēc autorizēšanas jūs tiksiet novirzīts atpakaļ uz %target.</translation>
+    </message>
+    <message>
+        <source>an app on this device</source>
+        <translation>lietotne šajā ierīcē</translation>
+    </message>
 </context>
 <context>
     <name>extension/oauth/authorize</name>
@@ -62084,6 +62136,42 @@ Mezgla klase jāmaina, izmantojot apmaiņas funkciju.</translation>
         <source>The endpoint URI must be an absolute address, such as https://app.example.com/callback.</source>
         <translation>Galapunkta URI jābūt absolūtai adresei, piemēram, https://app.example.com/callback.</translation>
     </message>
+    <message>
+        <source>Client type</source>
+        <translation>Klienta tips</translation>
+    </message>
+    <message>
+        <source>Confidential: a server application that keeps a client secret</source>
+        <translation>Konfidenciāls: servera lietojumprogramma, kas glabā klienta noslēpumu</translation>
+    </message>
+    <message>
+        <source>Public: a mobile, desktop or browser application without a secret</source>
+        <translation>Publisks: mobilā, darbvirsmas vai pārlūka lietojumprogramma bez noslēpuma</translation>
+    </message>
+    <message>
+        <source>A public client has no secret and must sign users in with PKCE (S256). Choose it for apps installed on devices and for single-page web applications. The type cannot be changed later.</source>
+        <translation>Publiskam klientam nav noslēpuma, un tam lietotāji jāpieteic ar PKCE (S256). Izvēlieties to ierīcēs instalētām lietotnēm un vienas lapas tīmekļa lietojumprogrammām. Tipu vēlāk nevar mainīt.</translation>
+    </message>
+    <message>
+        <source>Leave empty for a random identifier. A public application that is the same everywhere, such as the Exponential App, uses a fixed one (exponential-app): 3 to 64 letters, digits, dots, hyphens or underscores.</source>
+        <translation>Atstājiet tukšu nejaušam identifikatoram. Publiska lietojumprogramma, kas visur ir vienāda, piemēram, Exponential App, izmanto fiksētu (exponential-app): 3 līdz 64 burti, cipari, punkti, defises vai pasvītras.</translation>
+    </message>
+    <message>
+        <source>Redirect URIs</source>
+        <translation>Pāradresācijas URI</translation>
+    </message>
+    <message>
+        <source>One address per line. Authorization codes and tokens are only ever sent to one of these addresses, compared exactly; an http address on 127.0.0.1 or [::1] matches with any port (desktop applications). A public client may use https, a loopback address or a scheme in reverse domain order, such as com.example.app:/oauth/callback.</source>
+        <translation>Viena adrese katrā rindā. Autorizācijas kodi un marķieri tiek sūtīti tikai uz kādu no šīm adresēm, salīdzinot precīzi; http adrese uz 127.0.0.1 vai [::1] atbilst ar jebkuru portu (darbvirsmas lietojumprogrammas). Publisks klients drīkst izmantot https, cilpas adresi vai shēmu apgrieztā domēna secībā, piemēram, com.example.app:/oauth/callback.</translation>
+    </message>
+    <message>
+        <source>None: a public client (PKCE with S256)</source>
+        <translation>Nav: publisks klients (PKCE ar S256)</translation>
+    </message>
+    <message>
+        <source>Name the application, choose its type and give the addresses it receives users back at after they authorized it. Its client identifier and, for a confidential client, its secret are made when you store it, and shown on its page.</source>
+        <translation>Nosauciet lietojumprogrammu, izvēlieties tās tipu un norādiet adreses, uz kurām tā atgriež lietotājus pēc tam, kad viņi to ir autorizējuši. Tās klienta identifikators un, konfidenciālam klientam, tās noslēpums tiek izveidoti, kad to saglabājat, un parādīti tās lapā.</translation>
+    </message>
 </context>
 <context>
     <name>design/standard/apikey</name>
@@ -62358,6 +62446,22 @@ Mezgla klase jāmaina, izmantojot apmaiņas funkciju.</translation>
     <message>
         <source>The key "%name" is revoked. Requests with it are refused from now on.</source>
         <translation>Atslēga „%name“ ir atsaukta. Pieprasījumi ar to turpmāk tiek noraidīti.</translation>
+    </message>
+    <message>
+        <source>Content classes</source>
+        <translation>Satura klases</translation>
+    </message>
+    <message>
+        <source>Sections</source>
+        <translation>Sadaļas</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every class you may read. Chosen: only these, in every API and in the contract the key reads.</source>
+        <translation>Nekas nav izvēlēts: atslēga piekļūst visām klasēm, kuras jūs drīkstat lasīt. Izvēlēts: tikai šīm, visās API un līgumā, ko atslēga lasa.</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every section you may read. Chosen: only content in these sections.</source>
+        <translation>Nekas nav izvēlēts: atslēga piekļūst visām sadaļām, kuras jūs drīkstat lasīt. Izvēlēts: tikai saturam šajās sadaļās.</translation>
     </message>
 </context>
 <context>
@@ -87955,6 +88059,580 @@ Mezgla klase jāmaina, izmantojot apmaiņas funkciju.</translation>
     <message>
         <source>The setting could not be written to %file.</source>
         <translation>Iestatījumu nevarēja ierakstīt failā %file.</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/encryption</name>
+    <message>
+        <source>%count checks failed</source>
+        <translation>%count pārbaudes neizdevās</translation>
+    </message>
+    <message>
+        <source>%count orders wait: ./console exp:encryption:shop:reencrypt --shop=%siteaccess --apply</source>
+        <translation>%count pasūtījumi gaida: ./console exp:encryption:shop:reencrypt --shop=%siteaccess --apply</translation>
+    </message>
+    <message>
+        <source>%count orders were rewritten.</source>
+        <translation>%count pasūtījumi tika pārrakstīti.</translation>
+    </message>
+    <message>
+        <source>%count records</source>
+        <translation>%count ieraksti</translation>
+    </message>
+    <message>
+        <source>%days days</source>
+        <translation>%days dienas</translation>
+    </message>
+    <message>
+        <source>A notice with a link</source>
+        <translation>Paziņojums ar saiti</translation>
+    </message>
+    <message>
+        <source>Account data: name, e-mail, addresses, phone, company, VAT id</source>
+        <translation>Konta dati: vārds, e-pasts, adreses, tālrunis, uzņēmums, PVN numurs</translation>
+    </message>
+    <message>
+        <source>Add a public key</source>
+        <translation>Pievienot publisko atslēgu</translation>
+    </message>
+    <message>
+        <source>Add the key</source>
+        <translation>Pievienot atslēgu</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Visi</translation>
+    </message>
+    <message>
+        <source>An OpenPGP public key block, an SSH public key line (ssh-ed25519 or ssh-rsa) or an X.509 certificate (PEM). Never a private key.</source>
+        <translation>OpenPGP publiskās atslēgas bloks, SSH publiskās atslēgas rinda (ssh-ed25519 vai ssh-rsa) vai X.509 sertifikāts (PEM). Nekad privātā atslēga.</translation>
+    </message>
+    <message>
+        <source>As rendered</source>
+        <translation>Kā attēlots</translation>
+    </message>
+    <message>
+        <source>Attribute</source>
+        <translation>Atribūts</translation>
+    </message>
+    <message>
+        <source>Audit</source>
+        <translation>Audits</translation>
+    </message>
+    <message>
+        <source>Back up the secret store key</source>
+        <translation>Dublēt slepeno datu krātuves atslēgu</translation>
+    </message>
+    <message>
+        <source>Check</source>
+        <translation>Pārbaude</translation>
+    </message>
+    <message>
+        <source>Choose a driver and a kind of key.</source>
+        <translation>Izvēlieties draiveri un atslēgas veidu.</translation>
+    </message>
+    <message>
+        <source>Choose the kind of key and paste its public part.</source>
+        <translation>Izvēlieties atslēgas veidu un ielīmējiet tās publisko daļu.</translation>
+    </message>
+    <message>
+        <source>Class</source>
+        <translation>Klase</translation>
+    </message>
+    <message>
+        <source>Class attributes, form submissions and values of extensions stored encrypted, readable only with the policy encryption/decrypt. The keys live in the secret store.</source>
+        <translation>Klašu atribūti, veidlapu iesniegumi un paplašinājumu vērtības tiek glabāti šifrēti, lasāmi tikai ar politiku encryption/decrypt. Atslēgas atrodas slepeno datu krātuvē.</translation>
+    </message>
+    <message>
+        <source>Context</source>
+        <translation>Konteksts</translation>
+    </message>
+    <message>
+        <source>Create the tables</source>
+        <translation>Izveidot tabulas</translation>
+    </message>
+    <message>
+        <source>Default driver</source>
+        <translation>Noklusējuma draiveris</translation>
+    </message>
+    <message>
+        <source>Detail</source>
+        <translation>Sīkāk</translation>
+    </message>
+    <message>
+        <source>Does</source>
+        <translation>Dara</translation>
+    </message>
+    <message>
+        <source>Driver</source>
+        <translation>Draiveris</translation>
+    </message>
+    <message>
+        <source>Drivers</source>
+        <translation>Draiveri</translation>
+    </message>
+    <message>
+        <source>E-mail search</source>
+        <translation>E-pasta meklēšana</translation>
+    </message>
+    <message>
+        <source>Encrypt the orders of this siteaccess</source>
+        <translation>Šifrēt šīs vietnes piekļuves pasūtījumus</translation>
+    </message>
+    <message>
+        <source>Encrypted class attributes</source>
+        <translation>Šifrētie klašu atribūti</translation>
+    </message>
+    <message>
+        <source>Encryption</source>
+        <translation>Šifrēšana</translation>
+    </message>
+    <message>
+        <source>Encryption audit</source>
+        <translation>Šifrēšanas audits</translation>
+    </message>
+    <message>
+        <source>Enter your password to change the shop encryption.</source>
+        <translation>Ievadiet paroli, lai mainītu veikala šifrēšanu.</translation>
+    </message>
+    <message>
+        <source>Every check passed</source>
+        <translation>Visas pārbaudes izturētas</translation>
+    </message>
+    <message>
+        <source>Exact match only (customer list and lookups keep working)</source>
+        <translation>Tikai precīza atbilstība (klientu saraksts un uzmeklēšana turpina darboties)</translation>
+    </message>
+    <message>
+        <source>Extra data of the account handler</source>
+        <translation>Konta apstrādātāja papildu dati</translation>
+    </message>
+    <message>
+        <source>Fields</source>
+        <translation>Lauki</translation>
+    </message>
+    <message>
+        <source>Fingerprint</source>
+        <translation>Nospiedums</translation>
+    </message>
+    <message>
+        <source>Id</source>
+        <translation>ID</translation>
+    </message>
+    <message>
+        <source>If I switch it off: yes, decrypt the stored orders of this siteaccess</source>
+        <translation>Ja es to izslēdzu: jā, atšifrēt šīs vietnes piekļuves saglabātos pasūtījumus</translation>
+    </message>
+    <message>
+        <source>Key</source>
+        <translation>Atslēga</translation>
+    </message>
+    <message>
+        <source>Key pair</source>
+        <translation>Atslēgu pāris</translation>
+    </message>
+    <message>
+        <source>Keys</source>
+        <translation>Atslēgas</translation>
+    </message>
+    <message>
+        <source>Keys made, settings changed, values re-encrypted, and a summary of the decryptions of each request. Never a value, a key or an envelope. The same lines are in %file.</source>
+        <translation>Izveidotās atslēgas, mainītie iestatījumi, atkārtoti šifrētās vērtības un katra pieprasījuma atšifrēšanu kopsavilkums. Nekad vērtība, atslēga vai aploksne. Tās pašas rindas ir failā %file.</translation>
+    </message>
+    <message>
+        <source>Kind</source>
+        <translation>Veids</translation>
+    </message>
+    <message>
+        <source>Label</source>
+        <translation>Etiķete</translation>
+    </message>
+    <message>
+        <source>Made</source>
+        <translation>Izveidota</translation>
+    </message>
+    <message>
+        <source>Make a key</source>
+        <translation>Izveidot atslēgu</translation>
+    </message>
+    <message>
+        <source>Make the key</source>
+        <translation>Izveidot šo atslēgu</translation>
+    </message>
+    <message>
+        <source>My encryption keys</source>
+        <translation>Manas šifrēšanas atslēgas</translation>
+    </message>
+    <message>
+        <source>No class attribute is encrypted yet.</source>
+        <translation>Neviens klases atribūts vēl nav šifrēts.</translation>
+    </message>
+    <message>
+        <source>No key yet. The site key is made on the first encryption.</source>
+        <translation>Atslēgas vēl nav. Vietnes atslēga tiek izveidota pirmās šifrēšanas laikā.</translation>
+    </message>
+    <message>
+        <source>No record yet.</source>
+        <translation>Ierakstu vēl nav.</translation>
+    </message>
+    <message>
+        <source>Not a public key of that kind.</source>
+        <translation>Tā nav šāda veida publiskā atslēga.</translation>
+    </message>
+    <message>
+        <source>Not kept</source>
+        <translation>Netiek glabāts</translation>
+    </message>
+    <message>
+        <source>Noted: the secret store key is backed up.</source>
+        <translation>Atzīmēts: slepeno datu krātuves atslēga ir dublēta.</translation>
+    </message>
+    <message>
+        <source>Operation</source>
+        <translation>Darbība</translation>
+    </message>
+    <message>
+        <source>Option texts of basket and order items (e.g. an engraving)</source>
+        <translation>Groza un pasūtījuma pozīciju opciju teksti (piem., gravējums)</translation>
+    </message>
+    <message>
+        <source>Order mails</source>
+        <translation>Pasūtījumu e-pasti</translation>
+    </message>
+    <message>
+        <source>Order mails to receivers without a key</source>
+        <translation>Pasūtījumu e-pasti saņēmējiem bez atslēgas</translation>
+    </message>
+    <message>
+        <source>Owner</source>
+        <translation>Īpašnieks</translation>
+    </message>
+    <message>
+        <source>PHP</source>
+        <translation>PHP</translation>
+    </message>
+    <message>
+        <source>Pages with decrypted values</source>
+        <translation>Lapas ar atšifrētām vērtībām</translation>
+    </message>
+    <message>
+        <source>Public key</source>
+        <translation>Publiskā atslēga</translation>
+    </message>
+    <message>
+        <source>Remove personal data after (days, 0: keep)</source>
+        <translation>Dzēst personas datus pēc (dienām, 0: glabāt)</translation>
+    </message>
+    <message>
+        <source>Result</source>
+        <translation>Rezultāts</translation>
+    </message>
+    <message>
+        <source>Retention</source>
+        <translation>Glabāšana</translation>
+    </message>
+    <message>
+        <source>Retire</source>
+        <translation>Atsaukt no lietošanas</translation>
+    </message>
+    <message>
+        <source>Revoke</source>
+        <translation>Atsaukt</translation>
+    </message>
+    <message>
+        <source>Run the self-test</source>
+        <translation>Palaist pašpārbaudi</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Saglabāt</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Meklēšana</translation>
+    </message>
+    <message>
+        <source>Secret</source>
+        <translation>Slepena</translation>
+    </message>
+    <message>
+        <source>Secret parts are in the secret store and never shown. A retired key still decrypts what it encrypted.</source>
+        <translation>Slepenās daļas atrodas slepeno datu krātuvē un nekad netiek rādītas. No lietošanas atsaukta atslēga joprojām atšifrē to, ko tā šifrēja.</translation>
+    </message>
+    <message>
+        <source>Secret store</source>
+        <translation>Slepeno datu krātuve</translation>
+    </message>
+    <message>
+        <source>Secret: encrypts and decrypts (the site key). Key pair: anyone with the public part encrypts, only this site decrypts. Signing: signatures.</source>
+        <translation>Slepena: šifrē un atšifrē (vietnes atslēga). Atslēgu pāris: ikviens ar publisko daļu šifrē, atšifrē tikai šī vietne. Parakstīšana: paraksti.</translation>
+    </message>
+    <message>
+        <source>Self-test</source>
+        <translation>Pašpārbaude</translation>
+    </message>
+    <message>
+        <source>Setup</source>
+        <translation>Iestatīšana</translation>
+    </message>
+    <message>
+        <source>Shop encryption</source>
+        <translation>Veikala šifrēšana</translation>
+    </message>
+    <message>
+        <source>Shop encryption of %siteaccess</source>
+        <translation>Vietnes piekļuves %siteaccess veikala šifrēšana</translation>
+    </message>
+    <message>
+        <source>Signing</source>
+        <translation>Parakstīšana</translation>
+    </message>
+    <message>
+        <source>Site key</source>
+        <translation>Vietnes atslēga</translation>
+    </message>
+    <message>
+        <source>Siteaccess</source>
+        <translation>Vietnes piekļuve</translation>
+    </message>
+    <message>
+        <source>Siteaccesses</source>
+        <translation>Vietnes piekļuves</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Stāvoklis</translation>
+    </message>
+    <message>
+        <source>Switching off decrypts the stored orders of %siteaccess. Tick the confirmation to do it.</source>
+        <translation>Izslēdzot tiek atšifrēti %siteaccess saglabātie pasūtījumi. Atzīmējiet apstiprinājumu, lai to izdarītu.</translation>
+    </message>
+    <message>
+        <source>Switching on encrypts the existing orders too, in the background when the job queue runs. Payment gateways and order mails get the order before it is stored.</source>
+        <translation>Ieslēdzot tiek šifrēti arī esošie pasūtījumi, fonā, kad darbojas uzdevumu rinda. Maksājumu vārtejas un pasūtījumu e-pasti saņem pasūtījumu pirms tā saglabāšanas.</translation>
+    </message>
+    <message>
+        <source>Tables are missing</source>
+        <translation>Trūkst tabulu</translation>
+    </message>
+    <message>
+        <source>That is a private key. Paste only the public key; keep the private key to yourself.</source>
+        <translation>Tā ir privātā atslēga. Ielīmējiet tikai publisko atslēgu; privāto atslēgu paturiet pie sevis.</translation>
+    </message>
+    <message>
+        <source>The encryption system needs its tables and the secret store. ./console exp:upgrade --apply creates them, or:</source>
+        <translation>Šifrēšanas sistēmai vajadzīgas tās tabulas un slepeno datu krātuve. ./console exp:upgrade --apply tās izveido, vai:</translation>
+    </message>
+    <message>
+        <source>The existing orders are rewritten in the background (Setup &gt; Job queue).</source>
+        <translation>Esošie pasūtījumi tiek pārrakstīti fonā (Iestatīšana &gt; Uzdevumu rinda).</translation>
+    </message>
+    <message>
+        <source>The key %id is retired: it still decrypts what it encrypted, nothing new is encrypted with it.</source>
+        <translation>Atslēga %id ir atsaukta no lietošanas: tā joprojām atšifrē to, ko šifrēja, nekas jauns ar to netiek šifrēts.</translation>
+    </message>
+    <message>
+        <source>The key %id was added.</source>
+        <translation>Atslēga %id tika pievienota.</translation>
+    </message>
+    <message>
+        <source>The key %id was made. Its secret part is in the secret store: back up the secret store key with the database.</source>
+        <translation>Atslēga %id tika izveidota. Tās slepenā daļa atrodas slepeno datu krātuvē: dublējiet slepeno datu krātuves atslēgu kopā ar datubāzi.</translation>
+    </message>
+    <message>
+        <source>The key %id was revoked: nothing is encrypted to it any more.</source>
+        <translation>Atslēga %id tika atsaukta: tai vairs nekas netiek šifrēts.</translation>
+    </message>
+    <message>
+        <source>The key %key was made automatically. Every encrypted value depends on the secret store key (EXP_SECRET_KEY or var/secrets/exp_secret.key): keep a copy of it with every database backup, in a safe place of its own.</source>
+        <translation>Atslēga %key tika izveidota automātiski. Katra šifrētā vērtība ir atkarīga no slepeno datu krātuves atslēgas (EXP_SECRET_KEY vai var/secrets/exp_secret.key): glabājiet tās kopiju ar katru datubāzes dublējumu, atsevišķā drošā vietā.</translation>
+    </message>
+    <message>
+        <source>The key could not be kept.</source>
+        <translation>Atslēgu nevarēja saglabāt.</translation>
+    </message>
+    <message>
+        <source>The key could not be made: %reason</source>
+        <translation>Atslēgu nevarēja izveidot: %reason</translation>
+    </message>
+    <message>
+        <source>The key is backed up</source>
+        <translation>Atslēga ir dublēta</translation>
+    </message>
+    <message>
+        <source>The personal data of the orders of a shop siteaccess stored encrypted under its own key. Off by default; one switch per siteaccess.</source>
+        <translation>Veikala vietnes piekļuves pasūtījumu personas dati tiek glabāti šifrēti ar tās pašas atslēgu. Pēc noklusējuma izslēgts; viens slēdzis katrai vietnes piekļuvei.</translation>
+    </message>
+    <message>
+        <source>The settings could not be written: %reason</source>
+        <translation>Iestatījumus nevarēja ierakstīt: %reason</translation>
+    </message>
+    <message>
+        <source>The shop encryption of %siteaccess was saved.</source>
+        <translation>Vietnes piekļuves %siteaccess veikala šifrēšana tika saglabāta.</translation>
+    </message>
+    <message>
+        <source>The siteaccess’s own key (made on first use)</source>
+        <translation>Vietnes piekļuves pašas atslēga (tiek izveidota pirmajā lietošanas reizē)</translation>
+    </message>
+    <message>
+        <source>The table exp_encryption_audit is missing: ./console exp:upgrade --apply.</source>
+        <translation>Trūkst tabulas exp_encryption_audit: ./console exp:upgrade --apply.</translation>
+    </message>
+    <message>
+        <source>The tables were created.</source>
+        <translation>Tabulas tika izveidotas.</translation>
+    </message>
+    <message>
+        <source>Tick the box beside the key to retire it.</source>
+        <translation>Atzīmējiet rūtiņu blakus atslēgai, lai to atsauktu no lietošanas.</translation>
+    </message>
+    <message>
+        <source>Time</source>
+        <translation>Laiks</translation>
+    </message>
+    <message>
+        <source>Turned on with the Encrypt checkbox of the class edit. ./console exp:encryption:reencrypt --class-attribute=&lt;id&gt; --apply encrypts the values stored before.</source>
+        <translation>Ieslēdz ar izvēles rūtiņu Šifrēt klases rediģēšanā. ./console exp:encryption:reencrypt --class-attribute=&lt;id&gt; --apply šifrē iepriekš saglabātās vērtības.</translation>
+    </message>
+    <message>
+        <source>User</source>
+        <translation>Lietotājs</translation>
+    </message>
+    <message>
+        <source>Uses</source>
+        <translation>Izmanto</translation>
+    </message>
+    <message>
+        <source>Values</source>
+        <translation>Vērtības</translation>
+    </message>
+    <message>
+        <source>When</source>
+        <translation>Kad</translation>
+    </message>
+    <message>
+        <source>Yes, retire %id</source>
+        <translation>Jā, atsaukt %id no lietošanas</translation>
+    </message>
+    <message>
+        <source>You have no key yet.</source>
+        <translation>Jums vēl nav atslēgas.</translation>
+    </message>
+    <message>
+        <source>Your password (verify it’s you)</source>
+        <translation>Jūsu parole (apstipriniet, ka tas esat jūs)</translation>
+    </message>
+    <message>
+        <source>Your public keys: mail and values for you are encrypted to them, and only you can read them with your private key.</source>
+        <translation>Jūsu publiskās atslēgas: e-pasti un vērtības jums tiek šifrēti ar tām, un tikai jūs varat tos lasīt ar savu privāto atslēgu.</translation>
+    </message>
+    <message>
+        <source>active</source>
+        <translation>aktīva</translation>
+    </message>
+    <message>
+        <source>and the table exp_encryption_audit</source>
+        <translation>un tabula exp_encryption_audit</translation>
+    </message>
+    <message>
+        <source>as rendered</source>
+        <translation>kā attēlots</translation>
+    </message>
+    <message>
+        <source>available</source>
+        <translation>pieejams</translation>
+    </message>
+    <message>
+        <source>cached like any page</source>
+        <translation>kešots kā jebkura lapa</translation>
+    </message>
+    <message>
+        <source>encrypted or notice</source>
+        <translation>šifrēts vai paziņojums</translation>
+    </message>
+    <message>
+        <source>exact match only</source>
+        <translation>tikai precīza atbilstība</translation>
+    </message>
+    <message>
+        <source>fail</source>
+        <translation>neizdevās</translation>
+    </message>
+    <message>
+        <source>kept</source>
+        <translation>tiek glabāts</translation>
+    </message>
+    <message>
+        <source>kept by no cache</source>
+        <translation>netiek glabāts nevienā kešatmiņā</translation>
+    </message>
+    <message>
+        <source>kept by the browser only</source>
+        <translation>glabā tikai pārlūks</translation>
+    </message>
+    <message>
+        <source>key file</source>
+        <translation>atslēgas fails</translation>
+    </message>
+    <message>
+        <source>made on the first encryption</source>
+        <translation>tiek izveidota pirmās šifrēšanas laikā</translation>
+    </message>
+    <message>
+        <source>missing</source>
+        <translation>trūkst</translation>
+    </message>
+    <message>
+        <source>not available</source>
+        <translation>nav pieejams</translation>
+    </message>
+    <message>
+        <source>not indexed</source>
+        <translation>nav indeksēts</translation>
+    </message>
+    <message>
+        <source>off</source>
+        <translation>izslēgts</translation>
+    </message>
+    <message>
+        <source>off: nothing new is encrypted</source>
+        <translation>izslēgts: nekas jauns netiek šifrēts</translation>
+    </message>
+    <message>
+        <source>on</source>
+        <translation>ieslēgts</translation>
+    </message>
+    <message>
+        <source>pass</source>
+        <translation>izturēts</translation>
+    </message>
+    <message>
+        <source>plain text</source>
+        <translation>atklāts teksts</translation>
+    </message>
+    <message>
+        <source>ready</source>
+        <translation>gatavs</translation>
+    </message>
+    <message>
+        <source>retired</source>
+        <translation>atsaukta no lietošanas</translation>
+    </message>
+    <message>
+        <source>revoked</source>
+        <translation>atsaukta</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/encryption</name>
+    <message>
+        <source>This value is encrypted. Sign in to read it: %url</source>
+        <translation>Šī vērtība ir šifrēta. Piesakieties, lai to izlasītu: %url</translation>
+    </message>
+    <message>
+        <source>Your order %number was received. Its details are kept encrypted; read them after signing in: %url</source>
+        <translation>Jūsu pasūtījums %number ir saņemts. Tā dati tiek glabāti šifrēti; izlasiet tos pēc pieteikšanās: %url</translation>
     </message>
 </context>
 </TS>

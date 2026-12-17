@@ -10,7 +10,7 @@
         <h1 class="a4-pagehead-title context-title">{'Run the migrations'|i18n( 'design/admin/migration' )}</h1>
         <p class="a4-pagehead-sub">{'The run goes on in the background as %user, and its page shows it as it goes. Before the first migration a caption of the installation is taken; when a migration fails the run stops and the caption is restored.'|i18n( 'design/admin/migration',, hash( '%user', $login ) )|wash}</p>
     </div>
-    <div class="a4-pagehead-actions"><a class="a4-btn" href={'migration/dryrun'|ezurl}>{'Dry run first'|i18n( 'design/admin/migration' )}</a></div>
+    <div class="a4-pagehead-actions"><a class="a4-btn" href={'migration/dryrun'|ezurl}><span class="a4-icon a4-bi-clipboard-check" aria-hidden="true"></span>{'Dry run first'|i18n( 'design/admin/migration' )}</a></div>
 </div>
 
 {include uri='design:migration/parts/tabs.tpl' view=$view can_run=$can_run can_rollback=$can_rollback}
@@ -109,7 +109,7 @@
     </div>
     <div class="a4-card-foot a4-actions">
         <label class="a4-check"><input type="checkbox" name="ConfirmRun" value="1" /> <span>{'Yes, run these migrations now'|i18n( 'design/admin/migration' )}</span></label>
-        <button type="submit" class="a4-btn a4-btn-primary" name="RunButton" value="1"{if $job} disabled="disabled"{/if}>{'Run'|i18n( 'design/admin/migration' )}</button>
+        <button type="submit" class="a4-btn a4-btn-primary" name="RunButton" value="1"{if $job} disabled="disabled"{/if}><span class="a4-icon a4-bi-play-fill" aria-hidden="true"></span>{'Run'|i18n( 'design/admin/migration' )}</button>
     </div>
 </section>
 </form>

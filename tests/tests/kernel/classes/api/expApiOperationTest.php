@@ -302,7 +302,7 @@ class expApiOperationTest extends PHPUnit\Framework\TestCase
 
     public function testTheOperationsBecomePathsTagsAndSchemasOfTheDocument()
     {
-        $core = expContentApiOpenApi::core();
+        $core = expContentApiOpenApi::contentApi();
         $plain = $core->document();
         $document = self::catalogue()->addToDocument( $plain );
 
@@ -356,7 +356,7 @@ class expApiOperationTest extends PHPUnit\Framework\TestCase
         };
         $catalogue = self::catalogue( array( new expApiOperationCoreForTest(), $provider ) );
         $this->assertSame( array(), $catalogue->errors() );
-        $document = $catalogue->addToDocument( expContentApiOpenApi::core()->document() );
+        $document = $catalogue->addToDocument( expContentApiOpenApi::contentApi()->document() );
         $responses = $document['paths']['/fixture/locks']['post']['responses'];
         $enum = function ( $status ) use ( $responses ) {
             return $responses[$status]['content']['application/problem+json']['schema']['allOf'][1]['properties']['code']['enum'];
@@ -380,7 +380,7 @@ class expApiOperationTest extends PHPUnit\Framework\TestCase
                 $this->assertContains( $code, $codes, "$status $code is a code of Problem" );
         }
         // an operation that names no problems keeps the shared responses, Forbidden among them
-        $plain = self::catalogue()->addToDocument( expContentApiOpenApi::core()->document() );
+        $plain = self::catalogue()->addToDocument( expContentApiOpenApi::contentApi()->document() );
         $this->assertSame( array( '$ref' => '#/components/responses/Forbidden' ), $plain['paths']['/fixture/items']['post']['responses']['403'] );
     }
 
@@ -419,13 +419,13 @@ class expApiOperationTest extends PHPUnit\Framework\TestCase
 
     public function testTheCoreDocumentAndItsHashStayWithoutOperations()
     {
-        $before = expContentApiOpenApi::core()->hash();
+        $before = expContentApiOpenApi::contentApi()->hash();
         $empty = new expApiOperationCatalogue( array() );
-        $this->assertSame( json_encode( expContentApiOpenApi::core()->document() ), json_encode( $empty->addToDocument( expContentApiOpenApi::core()->document() ) ) );
-        $with = expContentApiOpenApi::core()->withOperations( self::catalogue() );
+        $this->assertSame( json_encode( expContentApiOpenApi::contentApi()->document() ), json_encode( $empty->addToDocument( expContentApiOpenApi::contentApi()->document() ) ) );
+        $with = expContentApiOpenApi::contentApi()->withOperations( self::catalogue() );
         $this->assertNotSame( $before, $with->hash(), 'operations count in the schema hash' );
-        $this->assertSame( $before, expContentApiOpenApi::core()->withOperations( $empty )->hash() );
-        $this->assertSame( $with->hash(), expContentApiOpenApi::core()->withOperations( self::catalogue() )->hash(), 'stable' );
+        $this->assertSame( $before, expContentApiOpenApi::contentApi()->withOperations( $empty )->hash() );
+        $this->assertSame( $with->hash(), expContentApiOpenApi::contentApi()->withOperations( self::catalogue() )->hash(), 'stable' );
     }
 
     public function testTheHashFollowsOperationsSchemasAndVersions()
@@ -525,12 +525,12 @@ class expApiOperationTest extends PHPUnit\Framework\TestCase
 
     public function testTheContractCheckAllowsRemovingADeprecatedOperationOnly()
     {
-        $old = json_decode( json_encode( expContentApiOpenApi::core()->withOperations( self::catalogue() )->document() ), true );
+        $old = json_decode( json_encode( expContentApiOpenApi::contentApi()->withOperations( self::catalogue() )->document() ), true );
         $provider = new expApiOperationTestProvider();
         $provider->operations = array_values( array_filter( $provider->operations(), function ( $o ) {
             return !in_array( $o['id'], array( 'fixture.old', 'fixture.items.create' ), true );
         } ) );
-        $new = json_decode( json_encode( expContentApiOpenApi::core()->withOperations( self::catalogue( array( new expApiOperationCoreForTest(), $provider ) ) )->document() ), true );
+        $new = json_decode( json_encode( expContentApiOpenApi::contentApi()->withOperations( self::catalogue( array( new expApiOperationCoreForTest(), $provider ) ) )->document() ), true );
         $result = expContentApiOpenApi::compare( $old, $new );
         $this->assertContains( 'POST /fixture/items removed', $result['breaking'] );
         $this->assertContains( 'GET /fixture/old removed after it was deprecated', $result['additive'] );
@@ -557,7 +557,7 @@ class expApiOperationTest extends PHPUnit\Framework\TestCase
         $catalogue = self::catalogue();
         $builder = $this->builder( $catalogue );
         $schema = $builder->schema();
-        $document = expContentApiOpenApi::core()->withOperations( $catalogue )->document();
+        $document = expContentApiOpenApi::contentApi()->withOperations( $catalogue )->document();
         foreach ( $catalogue->operations() as $operation )
         {
             $root = $operation['kind'] === 'query' ? $schema->getQueryType() : $schema->getMutationType();

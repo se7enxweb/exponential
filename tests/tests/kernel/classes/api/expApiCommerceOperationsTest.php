@@ -119,7 +119,7 @@ class expApiCommerceOperationsTest extends PHPUnit\Framework\TestCase
     public function testTheBasketKeepsTheCataloguesOwnCodesBesideItsOwn()
     {
         $catalogue = new expApiOperationCatalogue( array( new expApiCommerceOperations() ), expApiOperationCatalogue::reservedPaths(), expApiOperationCatalogue::reservedSchemas() );
-        $document = $catalogue->addToDocument( expContentApiOpenApi::core()->document() );
+        $document = $catalogue->addToDocument( expContentApiOpenApi::contentApi()->document() );
         $responses = $document['paths']['/commerce/basket/lines']['post']['responses'];
         $enum = function ( $status ) use ( $responses ) {
             return $responses[$status]['content']['application/problem+json']['schema']['allOf'][1]['properties']['code']['enum'];

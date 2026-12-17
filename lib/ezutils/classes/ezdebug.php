@@ -1089,6 +1089,13 @@ class eZDebug
             return;
         if ( !$alwaysLog and !$this->isLogFileEnabled( $verbosityLevel ) )
             return;
+        // #16915: site.ini [DebugSettings] LogOutput=stderr|both sends the entry to standard error (expLogStream)
+        if ( class_exists( 'expLogStream' ) )
+        {
+            expLogStream::write( expLogStream::debugLevel( $verbosityLevel ), $logFileData[1], $string );
+            if ( !expLogStream::writesFiles() )
+                return;
+        }
         $oldHandleType = eZDebug::setHandleType( self::HANDLE_TO_PHP );
         $logDir = $logFileData[0];
         $logName = $logFileData[1];
@@ -1106,7 +1113,7 @@ class eZDebug
             if ( eZDebug::rotateLog( $fileName, eZDebug::maxLogSize() ) )
                 $fileExisted = file_exists( $fileName );
         }
-        $text = $string;
+        $text = class_exists( 'expLogStream' ) ? expLogStream::mask( (string)$string, expLogStream::secrets() ) : $string;
         if ( self::$LogContext !== '' )
         {
             // While a setup runs, an entry the same as the one before it in this

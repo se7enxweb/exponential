@@ -668,6 +668,42 @@
         <source>OK stores the class and updates its objects; Apply stores it and keeps the form open; Cancel throws away the changes and goes back to the page you came from.</source>
         <translation>"အိုကေ" သည် အတန်းအစားကို သိမ်းပြီး ၎င်း၏ အရာဝတ္ထုများကို ပြင်ဆင်သည်။ "အသုံးချရန်" သည် သိမ်းပြီး ဖောင်ကို ဖွင့်ထားသည်။ "ပယ်ဖျက်ရန်" သည် ပြောင်းလဲမှုများကို စွန့်ပစ်ပြီး သင်လာခဲ့သည့် စာမျက်နှာသို့ ပြန်သွားသည်။</translation>
     </message>
+    <message>
+        <source>Removing fields changes the API contract.</source>
+        <translation>ကွက်လပ်များကို ဖယ်ရှားခြင်းသည် API စာချုပ်ကို ပြောင်းလဲစေသည်။</translation>
+    </message>
+    <message>
+        <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
+        <translation>အိုကေ ကို နှိပ်သောအခါ ဤကွက်လပ်များသည် အတန်းအစားမှ ထွက်သွားမည်။ အကြောင်းအရာ API နှင့် GraphQL ၏ ကလိုင်းယင့်များသည် ၎င်းတို့ကို နောက်ထွက်မည့် ဗားရှင်းအထိ null ကို ဖတ်သော အသုံးမပြုတော့သည့် ကွက်လပ်များအဖြစ် ဆက်ထားပြီး ထို့နောက် ပျောက်သွားမည်:</translation>
+    </message>
+    <message>
+        <source>Encrypt</source>
+        <translation>စာဝှက်ရန်</translation>
+    </message>
+    <message>
+        <source>Exact match only</source>
+        <translation>အတိအကျ ကိုက်ညီမှုသာ</translation>
+    </message>
+    <message>
+        <source>Not indexed</source>
+        <translation>အညွှန်းမပြုလုပ်ထား</translation>
+    </message>
+    <message>
+        <source>Plain text (the index is not encrypted)</source>
+        <translation>ရိုးရိုးစာသား (အညွှန်းကို စာဝှက်မထားပါ)</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>ရှာဖွေမှု</translation>
+    </message>
+    <message>
+        <source>Store the values of this attribute encrypted. Only users with the policy encryption/decrypt see them; search, sorting and object names do not use them.</source>
+        <translation>ဤဂုဏ်ရည်၏ တန်ဖိုးများကို စာဝှက်၍ သိမ်းဆည်းပါ။ encryption/decrypt မူဝါဒရှိသော အသုံးပြုသူများသာ မြင်ရပြီး ရှာဖွေမှု၊ စီစဥ်မှုနှင့် အရာဝတ္ထုအမည်များက ၎င်းတို့ကို အသုံးမပြုပါ။</translation>
+    </message>
+    <message>
+        <source>What the search index gets of an encrypted value.</source>
+        <translation>စာဝှက်ထားသော တန်ဖိုးမှ ရှာဖွေမှုအညွှန်း ရရှိသည့်အရာ။</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>
@@ -15528,6 +15564,14 @@ Note: The packages will not be uninstalled.</source>
     <message>
         <source>What the installation reports to install.exponential.earth, the last report, and the switch.</source>
         <translation>ထည့်သွင်းမှုက install.exponential.earth သို့ အစီရင်ခံသည့်အရာ၊ နောက်ဆုံးအစီရင်ခံစာနှင့် ခလုတ်။</translation>
+    </message>
+    <message>
+        <source>Encrypted attributes and form submissions, the keys, the drivers, the self-test and the audit.</source>
+        <translation>စာဝှက်ထားသော ဂုဏ်ရည်များနှင့် ဖောင်တင်သွင်းမှုများ၊ ကီးများ၊ ဒရိုင်ဘာများ၊ ကိုယ်တိုင်စမ်းသပ်မှုနှင့် စာရင်းစစ်။</translation>
+    </message>
+    <message>
+        <source>Encryption</source>
+        <translation>စာဝှက်ခြင်း</translation>
     </message>
 </context>
 <context>
@@ -55178,6 +55222,14 @@ your account.</source>
         <source>The application %application_name% has requested access to this website on your behalf.</source>
         <translation>အပလီကေးရှင်း %application_name% သည် သင့်ကိုယ်စား ဤဝက်ဘ်ဆိုက်သို့ ဝင်ရောက်ခွင့် တောင်းဆိုထားသည်။</translation>
     </message>
+    <message>
+        <source>After you authorize it, you are sent back to %target.</source>
+        <translation>၎င်းကို ခွင့်ပြုပြီးနောက် သင့်ကို %target သို့ ပြန်ပို့ပါမည်။</translation>
+    </message>
+    <message>
+        <source>an app on this device</source>
+        <translation>ဤစက်ပစ္စည်းပေါ်ရှိ အက်ပ်တစ်ခု</translation>
+    </message>
 </context>
 <context>
     <name>extension/oauth/authorize</name>
@@ -62145,6 +62197,42 @@ You will need to change the class of the node by using the swap functionality.</
         <source>The endpoint URI must be an absolute address, such as https://app.example.com/callback.</source>
         <translation>endpoint URI သည် https://app.example.com/callback ကဲ့သို့ အပြည့်အစုံလိပ်စာ ဖြစ်ရမည်။</translation>
     </message>
+    <message>
+        <source>Client type</source>
+        <translation>ကလိုင်းယင့် အမျိုးအစား</translation>
+    </message>
+    <message>
+        <source>Confidential: a server application that keeps a client secret</source>
+        <translation>လျှို့ဝှက်: ကလိုင်းယင့် လျှို့ဝှက်ချက်ကို သိမ်းထားသော ဆာဗာ အက်ပလီကေးရှင်း</translation>
+    </message>
+    <message>
+        <source>Public: a mobile, desktop or browser application without a secret</source>
+        <translation>အများသုံး: လျှို့ဝှက်ချက်မရှိသော မိုဘိုင်း၊ ဒက်စ်တော့ သို့မဟုတ် ဘရောက်ဇာ အက်ပလီကေးရှင်း</translation>
+    </message>
+    <message>
+        <source>A public client has no secret and must sign users in with PKCE (S256). Choose it for apps installed on devices and for single-page web applications. The type cannot be changed later.</source>
+        <translation>အများသုံး ကလိုင်းယင့်တွင် လျှို့ဝှက်ချက်မရှိဘဲ အသုံးပြုသူများကို PKCE (S256) ဖြင့် ဝင်ရောက်စေရမည်။ စက်ပစ္စည်းများပေါ်တွင် ထည့်သွင်းထားသော အက်ပ်များနှင့် စာမျက်နှာတစ်ခုတည်း ဝဘ်အက်ပလီကေးရှင်းများအတွက် ၎င်းကို ရွေးပါ။ အမျိုးအစားကို နောက်မှ ပြောင်း၍မရပါ။</translation>
+    </message>
+    <message>
+        <source>Leave empty for a random identifier. A public application that is the same everywhere, such as the Exponential App, uses a fixed one (exponential-app): 3 to 64 letters, digits, dots, hyphens or underscores.</source>
+        <translation>ကျပန်း ခွဲခြားသတ်မှတ်စနစ်အတွက် အလွတ်ထားပါ။ နေရာတိုင်းတွင် တူညီသော အများသုံး အက်ပလီကေးရှင်း၊ ဥပမာ Exponential App သည် ပုံသေတစ်ခုကို သုံးသည် (exponential-app): စာလုံး၊ ဂဏန်း၊ အစက်၊ တုံးတို သို့မဟုတ် အောက်မျဉ်း 3 မှ 64 လုံး။</translation>
+    </message>
+    <message>
+        <source>Redirect URIs</source>
+        <translation>ပြန်လွှဲ URI များ</translation>
+    </message>
+    <message>
+        <source>One address per line. Authorization codes and tokens are only ever sent to one of these addresses, compared exactly; an http address on 127.0.0.1 or [::1] matches with any port (desktop applications). A public client may use https, a loopback address or a scheme in reverse domain order, such as com.example.app:/oauth/callback.</source>
+        <translation>တစ်ကြောင်းလျှင် လိပ်စာတစ်ခု။ ခွင့်ပြုချက်ကုဒ်များနှင့် တိုကင်များကို ဤလိပ်စာများထဲမှ တစ်ခုထံသို့သာ ပို့ပြီး တိကျစွာ နှိုင်းယှဉ်သည်။ 127.0.0.1 သို့မဟုတ် [::1] ပေါ်ရှိ http လိပ်စာသည် မည်သည့်ပို့တ်နှင့်မဆို ကိုက်ညီသည် (ဒက်စ်တော့ အက်ပလီကေးရှင်းများ)။ အများသုံး ကလိုင်းယင့်သည် https၊ loopback လိပ်စာ သို့မဟုတ် ပြောင်းပြန် ဒိုမိန်းအစီအစဉ်ရှိ စကီးမ်ကို သုံးနိုင်သည်၊ ဥပမာ com.example.app:/oauth/callback။</translation>
+    </message>
+    <message>
+        <source>None: a public client (PKCE with S256)</source>
+        <translation>မရှိ: အများသုံး ကလိုင်းယင့် (S256 ပါ PKCE)</translation>
+    </message>
+    <message>
+        <source>Name the application, choose its type and give the addresses it receives users back at after they authorized it. Its client identifier and, for a confidential client, its secret are made when you store it, and shown on its page.</source>
+        <translation>အက်ပလီကေးရှင်းကို အမည်ပေးပါ၊ ၎င်း၏ အမျိုးအစားကို ရွေးပြီး အသုံးပြုသူများ ခွင့်ပြုပြီးနောက် ၎င်းက သူတို့ကို ပြန်ပို့မည့် လိပ်စာများကို ထည့်ပါ။ ၎င်း၏ ကလိုင်းယင့် ခွဲခြားသတ်မှတ်စနစ်နှင့် လျှို့ဝှက် ကလိုင်းယင့်အတွက် ၎င်း၏ လျှို့ဝှက်ချက်ကို သိမ်းဆည်းသည့်အခါ ဖန်တီးပြီး ၎င်း၏ စာမျက်နှာတွင် ပြသသည်။</translation>
+    </message>
 </context>
 <context>
     <name>design/standard/apikey</name>
@@ -62419,6 +62507,22 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>The key "%name" is revoked. Requests with it are refused from now on.</source>
         <translation>သော့ "%name" ကို ရုပ်သိမ်းပြီးပါပြီ။ ၎င်းဖြင့် တောင်းဆိုမှုများကို ယခုမှစ၍ ငြင်းပယ်သည်။</translation>
+    </message>
+    <message>
+        <source>Content classes</source>
+        <translation>အကြောင်းအရာ အတန်းအစားများ</translation>
+    </message>
+    <message>
+        <source>Sections</source>
+        <translation>အပိုင်းများ</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every class you may read. Chosen: only these, in every API and in the contract the key reads.</source>
+        <translation>မရွေးထားလျှင်: သော့သည် သင်ဖတ်ခွင့်ရှိသော အတန်းအစားအားလုံးသို့ ရောက်ရှိသည်။ ရွေးထားလျှင်: ဤအရာများသို့သာ၊ API တိုင်းတွင်နှင့် သော့ဖတ်သော စာချုပ်တွင်။</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every section you may read. Chosen: only content in these sections.</source>
+        <translation>မရွေးထားလျှင်: သော့သည် သင်ဖတ်ခွင့်ရှိသော အပိုင်းအားလုံးသို့ ရောက်ရှိသည်။ ရွေးထားလျှင်: ဤအပိုင်းများရှိ အကြောင်းအရာသို့သာ။</translation>
     </message>
 </context>
 <context>
@@ -87925,6 +88029,580 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>The setting could not be written to %file.</source>
         <translation>ဆက်တင်ကို %file သို့ ရေး၍ မရပါ။</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/encryption</name>
+    <message>
+        <source>%count checks failed</source>
+        <translation>စစ်ဆေးမှု %count ခု မအောင်မြင်ပါ</translation>
+    </message>
+    <message>
+        <source>%count orders wait: ./console exp:encryption:shop:reencrypt --shop=%siteaccess --apply</source>
+        <translation>အော်ဒါ %count ခု စောင့်ဆိုင်းနေသည်: ./console exp:encryption:shop:reencrypt --shop=%siteaccess --apply</translation>
+    </message>
+    <message>
+        <source>%count orders were rewritten.</source>
+        <translation>အော်ဒါ %count ခုကို ပြန်လည်ရေးသားပြီးပါပြီ။</translation>
+    </message>
+    <message>
+        <source>%count records</source>
+        <translation>မှတ်တမ်း %count ခု</translation>
+    </message>
+    <message>
+        <source>%days days</source>
+        <translation>%days ရက်</translation>
+    </message>
+    <message>
+        <source>A notice with a link</source>
+        <translation>လင့်ခ်ပါသော အသိပေးချက်</translation>
+    </message>
+    <message>
+        <source>Account data: name, e-mail, addresses, phone, company, VAT id</source>
+        <translation>အကောင့်ဒေတာ: အမည်၊ အီးမေးလ်၊ လိပ်စာများ၊ ဖုန်း၊ ကုမ္ပဏီ၊ VAT နံပါတ်</translation>
+    </message>
+    <message>
+        <source>Add a public key</source>
+        <translation>အများသုံးကီး ထည့်ရန်</translation>
+    </message>
+    <message>
+        <source>Add the key</source>
+        <translation>ကီးကို ထည့်ရန်</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>အားလုံး</translation>
+    </message>
+    <message>
+        <source>An OpenPGP public key block, an SSH public key line (ssh-ed25519 or ssh-rsa) or an X.509 certificate (PEM). Never a private key.</source>
+        <translation>OpenPGP အများသုံးကီး ဘလော့၊ SSH အများသုံးကီး စာကြောင်း (ssh-ed25519 သို့မဟုတ် ssh-rsa) သို့မဟုတ် X.509 လက်မှတ် (PEM)။ ကိုယ်ပိုင်ကီး လုံးဝမဟုတ်ရ။</translation>
+    </message>
+    <message>
+        <source>As rendered</source>
+        <translation>ပြသထားသည့်အတိုင်း</translation>
+    </message>
+    <message>
+        <source>Attribute</source>
+        <translation>ဂုဏ်ရည်</translation>
+    </message>
+    <message>
+        <source>Audit</source>
+        <translation>စာရင်းစစ်</translation>
+    </message>
+    <message>
+        <source>Back up the secret store key</source>
+        <translation>လျှို့ဝှက်သိုလှောင်ရာ ကီးကို အရန်ကူးယူရန်</translation>
+    </message>
+    <message>
+        <source>Check</source>
+        <translation>စစ်ဆေးမှု</translation>
+    </message>
+    <message>
+        <source>Choose a driver and a kind of key.</source>
+        <translation>ဒရိုင်ဘာနှင့် ကီးအမျိုးအစားကို ရွေးပါ။</translation>
+    </message>
+    <message>
+        <source>Choose the kind of key and paste its public part.</source>
+        <translation>ကီးအမျိုးအစားကို ရွေးပြီး ၎င်း၏ အများသုံးအပိုင်းကို ကူးထည့်ပါ။</translation>
+    </message>
+    <message>
+        <source>Class</source>
+        <translation>အတန်းအစား</translation>
+    </message>
+    <message>
+        <source>Class attributes, form submissions and values of extensions stored encrypted, readable only with the policy encryption/decrypt. The keys live in the secret store.</source>
+        <translation>အတန်းအစား ဂုဏ်ရည်များ၊ ဖောင်တင်သွင်းမှုများနှင့် extension တန်ဖိုးများကို စာဝှက်၍ သိမ်းဆည်းထားပြီး encryption/decrypt မူဝါဒဖြင့်သာ ဖတ်နိုင်သည်။ ကီးများသည် လျှို့ဝှက်သိုလှောင်ရာတွင် ရှိသည်။</translation>
+    </message>
+    <message>
+        <source>Context</source>
+        <translation>အကြောင်းအရာ</translation>
+    </message>
+    <message>
+        <source>Create the tables</source>
+        <translation>ဇယားများ ဖန်တီးရန်</translation>
+    </message>
+    <message>
+        <source>Default driver</source>
+        <translation>မူလ ဒရိုင်ဘာ</translation>
+    </message>
+    <message>
+        <source>Detail</source>
+        <translation>အသေးစိတ်</translation>
+    </message>
+    <message>
+        <source>Does</source>
+        <translation>လုပ်ဆောင်ချက်</translation>
+    </message>
+    <message>
+        <source>Driver</source>
+        <translation>ဒရိုင်ဘာ</translation>
+    </message>
+    <message>
+        <source>Drivers</source>
+        <translation>ဒရိုင်ဘာများ</translation>
+    </message>
+    <message>
+        <source>E-mail search</source>
+        <translation>အီးမေးလ် ရှာဖွေမှု</translation>
+    </message>
+    <message>
+        <source>Encrypt the orders of this siteaccess</source>
+        <translation>ဤဆိုက်ဝင်ရောက်မှု၏ အော်ဒါများကို စာဝှက်ရန်</translation>
+    </message>
+    <message>
+        <source>Encrypted class attributes</source>
+        <translation>စာဝှက်ထားသော အတန်းအစား ဂုဏ်ရည်များ</translation>
+    </message>
+    <message>
+        <source>Encryption</source>
+        <translation>စာဝှက်ခြင်း</translation>
+    </message>
+    <message>
+        <source>Encryption audit</source>
+        <translation>စာဝှက်ခြင်း စာရင်းစစ်</translation>
+    </message>
+    <message>
+        <source>Enter your password to change the shop encryption.</source>
+        <translation>ဆိုင် စာဝှက်ခြင်းကို ပြောင်းရန် သင့်စကားဝှက်ကို ထည့်ပါ။</translation>
+    </message>
+    <message>
+        <source>Every check passed</source>
+        <translation>စစ်ဆေးမှုအားလုံး အောင်မြင်ပါသည်</translation>
+    </message>
+    <message>
+        <source>Exact match only (customer list and lookups keep working)</source>
+        <translation>အတိအကျ ကိုက်ညီမှုသာ (ဖောက်သည်စာရင်းနှင့် ရှာဖွေမှုများ ဆက်လက်အလုပ်လုပ်သည်)</translation>
+    </message>
+    <message>
+        <source>Extra data of the account handler</source>
+        <translation>အကောင့်ကိုင်တွယ်သူ၏ အပိုဒေတာ</translation>
+    </message>
+    <message>
+        <source>Fields</source>
+        <translation>အကွက်များ</translation>
+    </message>
+    <message>
+        <source>Fingerprint</source>
+        <translation>လက်ဗွေ</translation>
+    </message>
+    <message>
+        <source>Id</source>
+        <translation>ID နံပါတ်</translation>
+    </message>
+    <message>
+        <source>If I switch it off: yes, decrypt the stored orders of this siteaccess</source>
+        <translation>ပိတ်လိုက်လျှင်: ဟုတ်ကဲ့၊ ဤဆိုက်ဝင်ရောက်မှု၏ သိမ်းထားသော အော်ဒါများကို စာဝှက်ဖြည်ပါ</translation>
+    </message>
+    <message>
+        <source>Key</source>
+        <translation>ကီး</translation>
+    </message>
+    <message>
+        <source>Key pair</source>
+        <translation>ကီးအတွဲ</translation>
+    </message>
+    <message>
+        <source>Keys</source>
+        <translation>ကီးများ</translation>
+    </message>
+    <message>
+        <source>Keys made, settings changed, values re-encrypted, and a summary of the decryptions of each request. Never a value, a key or an envelope. The same lines are in %file.</source>
+        <translation>ဖန်တီးထားသော ကီးများ၊ ပြောင်းထားသော ဆက်တင်များ၊ ပြန်လည်စာဝှက်ထားသော တန်ဖိုးများနှင့် တောင်းဆိုမှုတစ်ခုစီ၏ စာဝှက်ဖြည်မှု အနှစ်ချုပ်။ တန်ဖိုး၊ ကီး သို့မဟုတ် စာအိတ် လုံးဝမပါ။ တူညီသော စာကြောင်းများ %file တွင် ရှိသည်။</translation>
+    </message>
+    <message>
+        <source>Kind</source>
+        <translation>အမျိုးအစား</translation>
+    </message>
+    <message>
+        <source>Label</source>
+        <translation>တံဆိပ်</translation>
+    </message>
+    <message>
+        <source>Made</source>
+        <translation>ဖန်တီးချိန်</translation>
+    </message>
+    <message>
+        <source>Make a key</source>
+        <translation>ကီး ဖန်တီးရန်</translation>
+    </message>
+    <message>
+        <source>Make the key</source>
+        <translation>ကီးကို ဖန်တီးရန်</translation>
+    </message>
+    <message>
+        <source>My encryption keys</source>
+        <translation>ကျွန်ုပ်၏ စာဝှက်ကီးများ</translation>
+    </message>
+    <message>
+        <source>No class attribute is encrypted yet.</source>
+        <translation>စာဝှက်ထားသော အတန်းအစား ဂုဏ်ရည် မရှိသေးပါ။</translation>
+    </message>
+    <message>
+        <source>No key yet. The site key is made on the first encryption.</source>
+        <translation>ကီး မရှိသေးပါ။ ဆိုက်ကီးကို ပထမဆုံး စာဝှက်ချိန်တွင် ဖန်တီးသည်။</translation>
+    </message>
+    <message>
+        <source>No record yet.</source>
+        <translation>မှတ်တမ်း မရှိသေးပါ။</translation>
+    </message>
+    <message>
+        <source>Not a public key of that kind.</source>
+        <translation>ထိုအမျိုးအစား၏ အများသုံးကီး မဟုတ်ပါ။</translation>
+    </message>
+    <message>
+        <source>Not kept</source>
+        <translation>မသိမ်းထားပါ</translation>
+    </message>
+    <message>
+        <source>Noted: the secret store key is backed up.</source>
+        <translation>မှတ်သားပြီး: လျှို့ဝှက်သိုလှောင်ရာ ကီးကို အရန်ကူးယူထားပြီးဖြစ်သည်။</translation>
+    </message>
+    <message>
+        <source>Operation</source>
+        <translation>လုပ်ဆောင်မှု</translation>
+    </message>
+    <message>
+        <source>Option texts of basket and order items (e.g. an engraving)</source>
+        <translation>ခြင်းတောင်းနှင့် အော်ဒါ ပစ္စည်းများ၏ ရွေးချယ်မှုစာသားများ (ဥပမာ ထွင်းစာ)</translation>
+    </message>
+    <message>
+        <source>Order mails</source>
+        <translation>အော်ဒါ မေးလ်များ</translation>
+    </message>
+    <message>
+        <source>Order mails to receivers without a key</source>
+        <translation>ကီးမရှိသော လက်ခံသူများထံ အော်ဒါ မေးလ်များ</translation>
+    </message>
+    <message>
+        <source>Owner</source>
+        <translation>ပိုင်ရှင်</translation>
+    </message>
+    <message>
+        <source>PHP</source>
+        <translation>PHP</translation>
+    </message>
+    <message>
+        <source>Pages with decrypted values</source>
+        <translation>စာဝှက်ဖြည်ထားသော တန်ဖိုးများပါသည့် စာမျက်နှာများ</translation>
+    </message>
+    <message>
+        <source>Public key</source>
+        <translation>အများသုံးကီး</translation>
+    </message>
+    <message>
+        <source>Remove personal data after (days, 0: keep)</source>
+        <translation>ကိုယ်ရေးဒေတာကို ဖယ်ရှားမည့်ကာလ (ရက်၊ 0: ထားရှိ)</translation>
+    </message>
+    <message>
+        <source>Result</source>
+        <translation>ရလဒ်</translation>
+    </message>
+    <message>
+        <source>Retention</source>
+        <translation>ထိန်းသိမ်းကာလ</translation>
+    </message>
+    <message>
+        <source>Retire</source>
+        <translation>အငြိမ်းစားပေးရန်</translation>
+    </message>
+    <message>
+        <source>Revoke</source>
+        <translation>ရုပ်သိမ်းရန်</translation>
+    </message>
+    <message>
+        <source>Run the self-test</source>
+        <translation>ကိုယ်တိုင်စမ်းသပ်မှုကို လုပ်ဆောင်ရန်</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>သိမ်းရန်</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>ရှာဖွေမှု</translation>
+    </message>
+    <message>
+        <source>Secret</source>
+        <translation>လျှို့ဝှက်ချက်</translation>
+    </message>
+    <message>
+        <source>Secret parts are in the secret store and never shown. A retired key still decrypts what it encrypted.</source>
+        <translation>လျှို့ဝှက်အပိုင်းများသည် လျှို့ဝှက်သိုလှောင်ရာတွင် ရှိပြီး ဘယ်တော့မှ မပြသပါ။ အငြိမ်းစားပေးထားသော ကီးသည် ၎င်းစာဝှက်ခဲ့သည်ကို ဆက်လက် စာဝှက်ဖြည်နိုင်သည်။</translation>
+    </message>
+    <message>
+        <source>Secret store</source>
+        <translation>လျှို့ဝှက်သိုလှောင်ရာ</translation>
+    </message>
+    <message>
+        <source>Secret: encrypts and decrypts (the site key). Key pair: anyone with the public part encrypts, only this site decrypts. Signing: signatures.</source>
+        <translation>လျှို့ဝှက်ချက်: စာဝှက်ပြီး စာဝှက်ဖြည်သည် (ဆိုက်ကီး)။ ကီးအတွဲ: အများသုံးအပိုင်းရှိသူ မည်သူမဆို စာဝှက်နိုင်ပြီး ဤဆိုက်သာ စာဝှက်ဖြည်နိုင်သည်။ လက်မှတ်ထိုးခြင်း: လက်မှတ်များ။</translation>
+    </message>
+    <message>
+        <source>Self-test</source>
+        <translation>ကိုယ်တိုင်စမ်းသပ်မှု</translation>
+    </message>
+    <message>
+        <source>Setup</source>
+        <translation>စနစ်ထည့်သွင်းမှု</translation>
+    </message>
+    <message>
+        <source>Shop encryption</source>
+        <translation>ဆိုင် စာဝှက်ခြင်း</translation>
+    </message>
+    <message>
+        <source>Shop encryption of %siteaccess</source>
+        <translation>%siteaccess ၏ ဆိုင် စာဝှက်ခြင်း</translation>
+    </message>
+    <message>
+        <source>Signing</source>
+        <translation>လက်မှတ်ထိုးခြင်း</translation>
+    </message>
+    <message>
+        <source>Site key</source>
+        <translation>ဆိုက်ကီး</translation>
+    </message>
+    <message>
+        <source>Siteaccess</source>
+        <translation>ဆိုက်ဝင်ရောက်မှု</translation>
+    </message>
+    <message>
+        <source>Siteaccesses</source>
+        <translation>ဆိုက်ဝင်ရောက်မှုများ</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>အခြေအနေ</translation>
+    </message>
+    <message>
+        <source>Switching off decrypts the stored orders of %siteaccess. Tick the confirmation to do it.</source>
+        <translation>ပိတ်လိုက်ခြင်းသည် %siteaccess ၏ သိမ်းထားသော အော်ဒါများကို စာဝှက်ဖြည်သည်။ ပြုလုပ်ရန် အတည်ပြုချက်ကို အမှန်ခြစ်ပါ။</translation>
+    </message>
+    <message>
+        <source>Switching on encrypts the existing orders too, in the background when the job queue runs. Payment gateways and order mails get the order before it is stored.</source>
+        <translation>ဖွင့်လိုက်ခြင်းသည် ရှိပြီးသား အော်ဒါများကိုလည်း အလုပ်တန်းစီ လည်ပတ်ချိန်တွင် နောက်ခံ၌ စာဝှက်သည်။ ငွေပေးချေမှု gateway များနှင့် အော်ဒါ မေးလ်များသည် အော်ဒါကို မသိမ်းမီ ရရှိသည်။</translation>
+    </message>
+    <message>
+        <source>Tables are missing</source>
+        <translation>ဇယားများ ပျောက်နေသည်</translation>
+    </message>
+    <message>
+        <source>That is a private key. Paste only the public key; keep the private key to yourself.</source>
+        <translation>၎င်းသည် ကိုယ်ပိုင်ကီး ဖြစ်သည်။ အများသုံးကီးကိုသာ ကူးထည့်ပါ၊ ကိုယ်ပိုင်ကီးကို ကိုယ်တိုင် ထိန်းသိမ်းပါ။</translation>
+    </message>
+    <message>
+        <source>The encryption system needs its tables and the secret store. ./console exp:upgrade --apply creates them, or:</source>
+        <translation>စာဝှက်စနစ်သည် ၎င်း၏ ဇယားများနှင့် လျှို့ဝှက်သိုလှောင်ရာကို လိုအပ်သည်။ ./console exp:upgrade --apply က ၎င်းတို့ကို ဖန်တီးသည်၊ သို့မဟုတ်:</translation>
+    </message>
+    <message>
+        <source>The existing orders are rewritten in the background (Setup &gt; Job queue).</source>
+        <translation>ရှိပြီးသား အော်ဒါများကို နောက်ခံတွင် ပြန်လည်ရေးသားသည် (စနစ်ထည့်သွင်းမှု &gt; အလုပ်တန်းစီ)။</translation>
+    </message>
+    <message>
+        <source>The key %id is retired: it still decrypts what it encrypted, nothing new is encrypted with it.</source>
+        <translation>ကီး %id ကို အငြိမ်းစားပေးပြီး: ၎င်းစာဝှက်ခဲ့သည်ကို ဆက်လက် စာဝှက်ဖြည်နိုင်ပြီး အသစ်ဘာမျှ ၎င်းဖြင့် မစာဝှက်တော့ပါ။</translation>
+    </message>
+    <message>
+        <source>The key %id was added.</source>
+        <translation>ကီး %id ကို ထည့်ပြီးပါပြီ။</translation>
+    </message>
+    <message>
+        <source>The key %id was made. Its secret part is in the secret store: back up the secret store key with the database.</source>
+        <translation>ကီး %id ကို ဖန်တီးပြီးပါပြီ။ ၎င်း၏ လျှို့ဝှက်အပိုင်းသည် လျှို့ဝှက်သိုလှောင်ရာတွင် ရှိသည်: လျှို့ဝှက်သိုလှောင်ရာ ကီးကို ဒေတာဘေ့စ်နှင့်အတူ အရန်ကူးယူပါ။</translation>
+    </message>
+    <message>
+        <source>The key %id was revoked: nothing is encrypted to it any more.</source>
+        <translation>ကီး %id ကို ရုပ်သိမ်းပြီး: ၎င်းထံသို့ မည်သည့်အရာမျှ မစာဝှက်တော့ပါ။</translation>
+    </message>
+    <message>
+        <source>The key %key was made automatically. Every encrypted value depends on the secret store key (EXP_SECRET_KEY or var/secrets/exp_secret.key): keep a copy of it with every database backup, in a safe place of its own.</source>
+        <translation>ကီး %key ကို အလိုအလျောက် ဖန်တီးခဲ့သည်။ စာဝှက်ထားသော တန်ဖိုးတိုင်းသည် လျှို့ဝှက်သိုလှောင်ရာ ကီး (EXP_SECRET_KEY သို့မဟုတ် var/secrets/exp_secret.key) ပေါ်တွင် မူတည်သည်: ဒေတာဘေ့စ် အရန်ကူးယူမှုတိုင်းနှင့်အတူ ၎င်း၏မိတ္တူကို သီးခြား လုံခြုံသောနေရာတွင် ထားပါ။</translation>
+    </message>
+    <message>
+        <source>The key could not be kept.</source>
+        <translation>ကီးကို သိမ်းဆည်း၍ မရပါ။</translation>
+    </message>
+    <message>
+        <source>The key could not be made: %reason</source>
+        <translation>ကီးကို ဖန်တီး၍ မရပါ: %reason</translation>
+    </message>
+    <message>
+        <source>The key is backed up</source>
+        <translation>ကီးကို အရန်ကူးယူထားပြီး</translation>
+    </message>
+    <message>
+        <source>The personal data of the orders of a shop siteaccess stored encrypted under its own key. Off by default; one switch per siteaccess.</source>
+        <translation>ဆိုင် ဆိုက်ဝင်ရောက်မှု၏ အော်ဒါများရှိ ကိုယ်ရေးဒေတာကို ၎င်း၏ကိုယ်ပိုင်ကီးဖြင့် စာဝှက်၍ သိမ်းဆည်းသည်။ မူလအားဖြင့် ပိတ်ထား၊ ဆိုက်ဝင်ရောက်မှု တစ်ခုလျှင် ခလုတ်တစ်ခု။</translation>
+    </message>
+    <message>
+        <source>The settings could not be written: %reason</source>
+        <translation>ဆက်တင်များကို ရေး၍ မရပါ: %reason</translation>
+    </message>
+    <message>
+        <source>The shop encryption of %siteaccess was saved.</source>
+        <translation>%siteaccess ၏ ဆိုင် စာဝှက်ခြင်းကို သိမ်းပြီးပါပြီ။</translation>
+    </message>
+    <message>
+        <source>The siteaccess’s own key (made on first use)</source>
+        <translation>ဆိုက်ဝင်ရောက်မှု၏ ကိုယ်ပိုင်ကီး (ပထမဆုံး အသုံးပြုချိန်တွင် ဖန်တီး)</translation>
+    </message>
+    <message>
+        <source>The table exp_encryption_audit is missing: ./console exp:upgrade --apply.</source>
+        <translation>exp_encryption_audit ဇယား ပျောက်နေသည်: ./console exp:upgrade --apply။</translation>
+    </message>
+    <message>
+        <source>The tables were created.</source>
+        <translation>ဇယားများကို ဖန်တီးပြီးပါပြီ။</translation>
+    </message>
+    <message>
+        <source>Tick the box beside the key to retire it.</source>
+        <translation>ကီးကို အငြိမ်းစားပေးရန် ၎င်းဘေးရှိ အကွက်ကို အမှန်ခြစ်ပါ။</translation>
+    </message>
+    <message>
+        <source>Time</source>
+        <translation>အချိန်</translation>
+    </message>
+    <message>
+        <source>Turned on with the Encrypt checkbox of the class edit. ./console exp:encryption:reencrypt --class-attribute=&lt;id&gt; --apply encrypts the values stored before.</source>
+        <translation>အတန်းအစား တည်းဖြတ်ရာရှိ စာဝှက်ရန် အမှန်ခြစ်ကွက်ဖြင့် ဖွင့်သည်။ ./console exp:encryption:reencrypt --class-attribute=&lt;id&gt; --apply က ယခင်က သိမ်းထားသော တန်ဖိုးများကို စာဝှက်သည်။</translation>
+    </message>
+    <message>
+        <source>User</source>
+        <translation>အသုံးပြုသူ</translation>
+    </message>
+    <message>
+        <source>Uses</source>
+        <translation>အသုံးပြုမှု</translation>
+    </message>
+    <message>
+        <source>Values</source>
+        <translation>တန်ဖိုးများ</translation>
+    </message>
+    <message>
+        <source>When</source>
+        <translation>အချိန်</translation>
+    </message>
+    <message>
+        <source>Yes, retire %id</source>
+        <translation>ဟုတ်ကဲ့၊ %id ကို အငြိမ်းစားပေးပါ</translation>
+    </message>
+    <message>
+        <source>You have no key yet.</source>
+        <translation>သင့်တွင် ကီး မရှိသေးပါ။</translation>
+    </message>
+    <message>
+        <source>Your password (verify it’s you)</source>
+        <translation>သင့်စကားဝှက် (သင်ဖြစ်ကြောင်း အတည်ပြုပါ)</translation>
+    </message>
+    <message>
+        <source>Your public keys: mail and values for you are encrypted to them, and only you can read them with your private key.</source>
+        <translation>သင့် အများသုံးကီးများ: သင့်အတွက် မေးလ်နှင့် တန်ဖိုးများကို ၎င်းတို့ဖြင့် စာဝှက်ပြီး သင့်ကိုယ်ပိုင်ကီးဖြင့် သင်သာ ဖတ်နိုင်သည်။</translation>
+    </message>
+    <message>
+        <source>active</source>
+        <translation>အသက်ဝင်</translation>
+    </message>
+    <message>
+        <source>and the table exp_encryption_audit</source>
+        <translation>နှင့် exp_encryption_audit ဇယား</translation>
+    </message>
+    <message>
+        <source>as rendered</source>
+        <translation>ပြသထားသည့်အတိုင်း</translation>
+    </message>
+    <message>
+        <source>available</source>
+        <translation>ရရှိနိုင်</translation>
+    </message>
+    <message>
+        <source>cached like any page</source>
+        <translation>မည်သည့်စာမျက်နှာကဲ့သို့ cache လုပ်ထား</translation>
+    </message>
+    <message>
+        <source>encrypted or notice</source>
+        <translation>စာဝှက်ထား သို့မဟုတ် အသိပေးချက်</translation>
+    </message>
+    <message>
+        <source>exact match only</source>
+        <translation>အတိအကျ ကိုက်ညီမှုသာ</translation>
+    </message>
+    <message>
+        <source>fail</source>
+        <translation>မအောင်မြင်</translation>
+    </message>
+    <message>
+        <source>kept</source>
+        <translation>သိမ်းထား</translation>
+    </message>
+    <message>
+        <source>kept by no cache</source>
+        <translation>မည်သည့် cache မျှ မသိမ်း</translation>
+    </message>
+    <message>
+        <source>kept by the browser only</source>
+        <translation>ဘရောက်ဆာကသာ သိမ်း</translation>
+    </message>
+    <message>
+        <source>key file</source>
+        <translation>ကီးဖိုင်</translation>
+    </message>
+    <message>
+        <source>made on the first encryption</source>
+        <translation>ပထမဆုံး စာဝှက်ချိန်တွင် ဖန်တီး</translation>
+    </message>
+    <message>
+        <source>missing</source>
+        <translation>ပျောက်နေ</translation>
+    </message>
+    <message>
+        <source>not available</source>
+        <translation>မရရှိနိုင်</translation>
+    </message>
+    <message>
+        <source>not indexed</source>
+        <translation>အညွှန်းမပြုလုပ်ထား</translation>
+    </message>
+    <message>
+        <source>off</source>
+        <translation>ပိတ်</translation>
+    </message>
+    <message>
+        <source>off: nothing new is encrypted</source>
+        <translation>ပိတ်: အသစ်ဘာမျှ မစာဝှက်ပါ</translation>
+    </message>
+    <message>
+        <source>on</source>
+        <translation>ဖွင့်</translation>
+    </message>
+    <message>
+        <source>pass</source>
+        <translation>အောင်မြင်</translation>
+    </message>
+    <message>
+        <source>plain text</source>
+        <translation>ရိုးရိုးစာသား</translation>
+    </message>
+    <message>
+        <source>ready</source>
+        <translation>အသင့်</translation>
+    </message>
+    <message>
+        <source>retired</source>
+        <translation>အငြိမ်းစား</translation>
+    </message>
+    <message>
+        <source>revoked</source>
+        <translation>ရုပ်သိမ်းပြီး</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/encryption</name>
+    <message>
+        <source>This value is encrypted. Sign in to read it: %url</source>
+        <translation>ဤတန်ဖိုးကို စာဝှက်ထားသည်။ ဖတ်ရန် ဝင်ရောက်ပါ: %url</translation>
+    </message>
+    <message>
+        <source>Your order %number was received. Its details are kept encrypted; read them after signing in: %url</source>
+        <translation>သင့်အော်ဒါ %number ကို လက်ခံရရှိပါပြီ။ ၎င်း၏ အသေးစိတ်များကို စာဝှက်၍ သိမ်းထားသည်၊ ဝင်ရောက်ပြီးနောက် ဖတ်ပါ: %url</translation>
     </message>
 </context>
 </TS>

@@ -8,6 +8,6 @@
 
 <div class="box-bc"><div class="box-ml"><div class="box-content">
 <div class="a4-notice is-warn" role="alert">{if eq( $reason, 'method' )}{'This page only takes the form of the missing files of the broken relations.'|i18n( 'kernel/contentcheck' )}{else}{'The form has expired. Open the list again and choose the rows once more.'|i18n( 'kernel/contentcheck' )}{/if}</div>
-<p><a class="a4-btn" href={$back_uri|ezurl}>{'Back to the list'|i18n( 'kernel/contentcheck' )}</a></p>
+<p><a class="a4-btn" href={$back_uri|ezurl}><span class="a4-icon a4-bi-arrow-left" aria-hidden="true"></span>{'Back to the list'|i18n( 'kernel/contentcheck' )}</a></p>
 </div></div></div>
 </div>

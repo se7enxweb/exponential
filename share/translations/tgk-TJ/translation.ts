@@ -668,6 +668,42 @@
         <source>OK stores the class and updates its objects; Apply stores it and keeps the form open; Cancel throws away the changes and goes back to the page you came from.</source>
         <translation>"ХУБ" синфро захира карда, объектҳои онро навсозӣ мекунад; "Татбиқ кардан" онро захира карда, шаклро кушода мегузорад; "Бекор кардан" тағйиротро рад карда, ба саҳифае, ки аз он омадед, бармегардад.</translation>
     </message>
+    <message>
+        <source>Removing fields changes the API contract.</source>
+        <translation>Хориҷ кардани майдонҳо шартномаи API-ро тағйир медиҳад.</translation>
+    </message>
+    <message>
+        <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
+        <translation>Вақте ки шумо ХУБ-ро пахш мекунед, ин майдонҳо аз синф хориҷ мешаванд. Мизоҷони API-и мундариҷа ва GraphQL онҳоро то нашри навбатӣ ҳамчун майдонҳои кӯҳнашуда, ки null бармегардонанд, нигоҳ медоранд, баъд онҳо нест мешаванд:</translation>
+    </message>
+    <message>
+        <source>Encrypt</source>
+        <translation>Рамзгузорӣ</translation>
+    </message>
+    <message>
+        <source>Exact match only</source>
+        <translation>Танҳо мувофиқати дақиқ</translation>
+    </message>
+    <message>
+        <source>Not indexed</source>
+        <translation>Индексатсия нашудааст</translation>
+    </message>
+    <message>
+        <source>Plain text (the index is not encrypted)</source>
+        <translation>Матни оддӣ (индекс рамзгузорӣ нашудааст)</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Ҷустуҷӯ</translation>
+    </message>
+    <message>
+        <source>Store the values of this attribute encrypted. Only users with the policy encryption/decrypt see them; search, sorting and object names do not use them.</source>
+        <translation>Қиматҳои ин хосиятро рамзгузоришуда нигоҳ доред. Онҳоро танҳо корбарони дорои сиёсати encryption/decrypt мебинанд; ҷустуҷӯ, мураттабсозӣ ва номҳои объектҳо онҳоро истифода намебаранд.</translation>
+    </message>
+    <message>
+        <source>What the search index gets of an encrypted value.</source>
+        <translation>Индекси ҷустуҷӯ аз қимати рамзгузоришуда чӣ мегирад.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>
@@ -15528,6 +15564,14 @@ Note: The packages will not be uninstalled.</source>
     <message>
         <source>What the installation reports to install.exponential.earth, the last report, and the switch.</source>
         <translation>Он чи насб ба install.exponential.earth гузориш медиҳад, гузориши охирин ва калиди фаъолсозӣ.</translation>
+    </message>
+    <message>
+        <source>Encrypted attributes and form submissions, the keys, the drivers, the self-test and the audit.</source>
+        <translation>Хосиятҳо ва фиристодани шаклҳои рамзгузоришуда, калидҳо, драйверҳо, худсанҷӣ ва аудит.</translation>
+    </message>
+    <message>
+        <source>Encryption</source>
+        <translation>Рамзгузорӣ</translation>
     </message>
 </context>
 <context>
@@ -55178,6 +55222,14 @@ your account.</source>
         <source>The application %application_name% has requested access to this website on your behalf.</source>
         <translation>Барномаи %application_name% аз номи шумо ба ин сомона дастрасӣ дархост кард.</translation>
     </message>
+    <message>
+        <source>After you authorize it, you are sent back to %target.</source>
+        <translation>Пас аз иҷозат додан ба он, шумо ба %target баргардонида мешавед.</translation>
+    </message>
+    <message>
+        <source>an app on this device</source>
+        <translation>барномае дар ҳамин дастгоҳ</translation>
+    </message>
 </context>
 <context>
     <name>extension/oauth/authorize</name>
@@ -62145,6 +62197,42 @@ You will need to change the class of the node by using the swap functionality.</
         <source>The endpoint URI must be an absolute address, such as https://app.example.com/callback.</source>
         <translation>URI-и нуқтаи интиҳо бояд суроғаи мутлақ бошад, масалан https://app.example.com/callback.</translation>
     </message>
+    <message>
+        <source>Client type</source>
+        <translation>Навъи муштарӣ</translation>
+    </message>
+    <message>
+        <source>Confidential: a server application that keeps a client secret</source>
+        <translation>Махфӣ: барномаи сервер, ки рамзи махфии муштариро нигоҳ медорад</translation>
+    </message>
+    <message>
+        <source>Public: a mobile, desktop or browser application without a secret</source>
+        <translation>Оммавӣ: барномаи мобилӣ, мизи корӣ ё браузер бе рамзи махфӣ</translation>
+    </message>
+    <message>
+        <source>A public client has no secret and must sign users in with PKCE (S256). Choose it for apps installed on devices and for single-page web applications. The type cannot be changed later.</source>
+        <translation>Муштарии оммавӣ рамзи махфӣ надорад ва бояд корбаронро бо PKCE (S256) ворид кунад. Онро барои барномаҳое, ки дар дастгоҳҳо насб мешаванд, ва барномаҳои веби яксаҳифагӣ интихоб кунед. Навъро баъдтар тағйир додан мумкин нест.</translation>
+    </message>
+    <message>
+        <source>Leave empty for a random identifier. A public application that is the same everywhere, such as the Exponential App, uses a fixed one (exponential-app): 3 to 64 letters, digits, dots, hyphens or underscores.</source>
+        <translation>Барои муайянкунандаи тасодуфӣ холӣ гузоред. Барномаи оммавӣ, ки дар ҳама ҷо якхела аст, масалан Exponential App, муайянкунандаи собитро истифода мебарад (exponential-app): аз 3 то 64 ҳарф, рақам, нуқта, дефис ё зерхат.</translation>
+    </message>
+    <message>
+        <source>Redirect URIs</source>
+        <translation>URI-ҳои равонакунӣ</translation>
+    </message>
+    <message>
+        <source>One address per line. Authorization codes and tokens are only ever sent to one of these addresses, compared exactly; an http address on 127.0.0.1 or [::1] matches with any port (desktop applications). A public client may use https, a loopback address or a scheme in reverse domain order, such as com.example.app:/oauth/callback.</source>
+        <translation>Дар ҳар сатр як суроға. Рамзҳои иҷозат ва токенҳо танҳо ба яке аз ин суроғаҳо фиристода мешаванд, ки дақиқ муқоиса мешаванд; суроғаи http дар 127.0.0.1 ё [::1] бо ҳар порт мувофиқ аст (барномаҳои мизи корӣ). Муштарии оммавӣ метавонад https, суроғаи loopback ё нақшаро бо тартиби баръакси домен истифода барад, масалан com.example.app:/oauth/callback.</translation>
+    </message>
+    <message>
+        <source>None: a public client (PKCE with S256)</source>
+        <translation>Ҳеҷ: муштарии оммавӣ (PKCE бо S256)</translation>
+    </message>
+    <message>
+        <source>Name the application, choose its type and give the addresses it receives users back at after they authorized it. Its client identifier and, for a confidential client, its secret are made when you store it, and shown on its page.</source>
+        <translation>Ба барнома ном диҳед, навъи онро интихоб кунед ва суроғаҳоеро нишон диҳед, ки он корбаронро пас аз иҷозат доданашон ба он ҷо бармегардонад. Муайянкунандаи муштарии он ва, барои муштарии махфӣ, рамзи махфии он ҳангоми захира сохта мешаванд ва дар саҳифаи он нишон дода мешаванд.</translation>
+    </message>
 </context>
 <context>
     <name>design/standard/apikey</name>
@@ -62419,6 +62507,22 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>The key "%name" is revoked. Requests with it are refused from now on.</source>
         <translation>Калиди «%name» ботил шудааст. Дархостҳо бо он аз ин лаҳза рад карда мешаванд.</translation>
+    </message>
+    <message>
+        <source>Content classes</source>
+        <translation>Синфҳои мундариҷа</translation>
+    </message>
+    <message>
+        <source>Sections</source>
+        <translation>Бахшҳо</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every class you may read. Chosen: only these, in every API and in the contract the key reads.</source>
+        <translation>Ҳеҷ чиз интихоб нашудааст: калид ба ҳамаи синфҳое, ки шумо хонда метавонед, дастрасӣ дорад. Интихоб шудааст: танҳо инҳо, дар ҳамаи API ва дар шартномае, ки калид мехонад.</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every section you may read. Chosen: only content in these sections.</source>
+        <translation>Ҳеҷ чиз интихоб нашудааст: калид ба ҳамаи бахшҳое, ки шумо хонда метавонед, дастрасӣ дорад. Интихоб шудааст: танҳо мундариҷа дар ин бахшҳо.</translation>
     </message>
 </context>
 <context>
@@ -87925,6 +88029,580 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>The setting could not be written to %file.</source>
         <translation>Танзимро ба %file навиштан ғайриимкон шуд.</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/encryption</name>
+    <message>
+        <source>%count checks failed</source>
+        <translation>%count санҷиш ноком шуд</translation>
+    </message>
+    <message>
+        <source>%count orders wait: ./console exp:encryption:shop:reencrypt --shop=%siteaccess --apply</source>
+        <translation>%count фармоиш дар интизор аст: ./console exp:encryption:shop:reencrypt --shop=%siteaccess --apply</translation>
+    </message>
+    <message>
+        <source>%count orders were rewritten.</source>
+        <translation>%count фармоиш аз нав навишта шуд.</translation>
+    </message>
+    <message>
+        <source>%count records</source>
+        <translation>%count сабт</translation>
+    </message>
+    <message>
+        <source>%days days</source>
+        <translation>%days рӯз</translation>
+    </message>
+    <message>
+        <source>A notice with a link</source>
+        <translation>Огоҳинома бо пайванд</translation>
+    </message>
+    <message>
+        <source>Account data: name, e-mail, addresses, phone, company, VAT id</source>
+        <translation>Маълумоти ҳисоб: ном, почтаи электронӣ, суроғаҳо, телефон, ширкат, рақами ААИ</translation>
+    </message>
+    <message>
+        <source>Add a public key</source>
+        <translation>Илова кардани калиди оммавӣ</translation>
+    </message>
+    <message>
+        <source>Add the key</source>
+        <translation>Илова кардани калид</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Ҳама</translation>
+    </message>
+    <message>
+        <source>An OpenPGP public key block, an SSH public key line (ssh-ed25519 or ssh-rsa) or an X.509 certificate (PEM). Never a private key.</source>
+        <translation>Блоки калиди оммавии OpenPGP, сатри калиди оммавии SSH (ssh-ed25519 ё ssh-rsa) ё сертификати X.509 (PEM). Ҳеҷ гоҳ калиди хусусӣ не.</translation>
+    </message>
+    <message>
+        <source>As rendered</source>
+        <translation>Тавре ки намоиш дода шуд</translation>
+    </message>
+    <message>
+        <source>Attribute</source>
+        <translation>Хосият</translation>
+    </message>
+    <message>
+        <source>Audit</source>
+        <translation>Аудит</translation>
+    </message>
+    <message>
+        <source>Back up the secret store key</source>
+        <translation>Нусхаи эҳтиётии калиди анбори махфӣ гиред</translation>
+    </message>
+    <message>
+        <source>Check</source>
+        <translation>Санҷиш</translation>
+    </message>
+    <message>
+        <source>Choose a driver and a kind of key.</source>
+        <translation>Драйвер ва навъи калидро интихоб кунед.</translation>
+    </message>
+    <message>
+        <source>Choose the kind of key and paste its public part.</source>
+        <translation>Навъи калидро интихоб кунед ва қисми оммавии онро гузоред.</translation>
+    </message>
+    <message>
+        <source>Class</source>
+        <translation>Синф</translation>
+    </message>
+    <message>
+        <source>Class attributes, form submissions and values of extensions stored encrypted, readable only with the policy encryption/decrypt. The keys live in the secret store.</source>
+        <translation>Хосиятҳои синф, фиристодани шаклҳо ва қиматҳои васеъкуниҳо рамзгузоришуда нигоҳ дошта мешаванд ва танҳо бо сиёсати encryption/decrypt хонда мешаванд. Калидҳо дар анбори махфӣ ҷой доранд.</translation>
+    </message>
+    <message>
+        <source>Context</source>
+        <translation>Матн</translation>
+    </message>
+    <message>
+        <source>Create the tables</source>
+        <translation>Сохтани ҷадвалҳо</translation>
+    </message>
+    <message>
+        <source>Default driver</source>
+        <translation>Драйвери пешфарз</translation>
+    </message>
+    <message>
+        <source>Detail</source>
+        <translation>Тафсилот</translation>
+    </message>
+    <message>
+        <source>Does</source>
+        <translation>Чӣ кор мекунад</translation>
+    </message>
+    <message>
+        <source>Driver</source>
+        <translation>Драйвер</translation>
+    </message>
+    <message>
+        <source>Drivers</source>
+        <translation>Драйверҳо</translation>
+    </message>
+    <message>
+        <source>E-mail search</source>
+        <translation>Ҷустуҷӯи почтаи электронӣ</translation>
+    </message>
+    <message>
+        <source>Encrypt the orders of this siteaccess</source>
+        <translation>Рамзгузории фармоишҳои ин дастрасии сомона</translation>
+    </message>
+    <message>
+        <source>Encrypted class attributes</source>
+        <translation>Хосиятҳои рамзгузоришудаи синф</translation>
+    </message>
+    <message>
+        <source>Encryption</source>
+        <translation>Рамзгузорӣ</translation>
+    </message>
+    <message>
+        <source>Encryption audit</source>
+        <translation>Аудити рамзгузорӣ</translation>
+    </message>
+    <message>
+        <source>Enter your password to change the shop encryption.</source>
+        <translation>Барои тағйир додани рамзгузории мағоза паролатонро ворид кунед.</translation>
+    </message>
+    <message>
+        <source>Every check passed</source>
+        <translation>Ҳамаи санҷишҳо гузаштанд</translation>
+    </message>
+    <message>
+        <source>Exact match only (customer list and lookups keep working)</source>
+        <translation>Танҳо мувофиқати дақиқ (рӯйхати муштариён ва ҷустуҷӯҳо кор карданро идома медиҳанд)</translation>
+    </message>
+    <message>
+        <source>Extra data of the account handler</source>
+        <translation>Маълумоти иловагии коркарди ҳисоб</translation>
+    </message>
+    <message>
+        <source>Fields</source>
+        <translation>Майдонҳо</translation>
+    </message>
+    <message>
+        <source>Fingerprint</source>
+        <translation>Изи ангушт</translation>
+    </message>
+    <message>
+        <source>Id</source>
+        <translation>ID</translation>
+    </message>
+    <message>
+        <source>If I switch it off: yes, decrypt the stored orders of this siteaccess</source>
+        <translation>Агар ман онро хомӯш кунам: ҳа, фармоишҳои нигоҳдоштаи ин дастрасии сомона рамзкушоӣ шаванд</translation>
+    </message>
+    <message>
+        <source>Key</source>
+        <translation>Калид</translation>
+    </message>
+    <message>
+        <source>Key pair</source>
+        <translation>Ҷуфти калидҳо</translation>
+    </message>
+    <message>
+        <source>Keys</source>
+        <translation>Калидҳо</translation>
+    </message>
+    <message>
+        <source>Keys made, settings changed, values re-encrypted, and a summary of the decryptions of each request. Never a value, a key or an envelope. The same lines are in %file.</source>
+        <translation>Калидҳои сохташуда, танзимоти тағйирёфта, қиматҳои аз нав рамзгузоришуда ва хулосаи рамзкушоиҳои ҳар дархост. Ҳеҷ гоҳ қимат, калид ё лифофа не. Ҳамин сатрҳо дар %file ҳастанд.</translation>
+    </message>
+    <message>
+        <source>Kind</source>
+        <translation>Навъ</translation>
+    </message>
+    <message>
+        <source>Label</source>
+        <translation>Нишона</translation>
+    </message>
+    <message>
+        <source>Made</source>
+        <translation>Сохта шуд</translation>
+    </message>
+    <message>
+        <source>Make a key</source>
+        <translation>Сохтани калид</translation>
+    </message>
+    <message>
+        <source>Make the key</source>
+        <translation>Сохтани ин калид</translation>
+    </message>
+    <message>
+        <source>My encryption keys</source>
+        <translation>Калидҳои рамзгузории ман</translation>
+    </message>
+    <message>
+        <source>No class attribute is encrypted yet.</source>
+        <translation>Ҳоло ягон хосияти синф рамзгузорӣ нашудааст.</translation>
+    </message>
+    <message>
+        <source>No key yet. The site key is made on the first encryption.</source>
+        <translation>Ҳоло калид нест. Калиди сомона ҳангоми рамзгузории аввал сохта мешавад.</translation>
+    </message>
+    <message>
+        <source>No record yet.</source>
+        <translation>Ҳоло сабт нест.</translation>
+    </message>
+    <message>
+        <source>Not a public key of that kind.</source>
+        <translation>Ин калиди оммавии он навъ нест.</translation>
+    </message>
+    <message>
+        <source>Not kept</source>
+        <translation>Нигоҳ дошта намешавад</translation>
+    </message>
+    <message>
+        <source>Noted: the secret store key is backed up.</source>
+        <translation>Қайд шуд: нусхаи эҳтиётии калиди анбори махфӣ гирифта шудааст.</translation>
+    </message>
+    <message>
+        <source>Operation</source>
+        <translation>Амалиёт</translation>
+    </message>
+    <message>
+        <source>Option texts of basket and order items (e.g. an engraving)</source>
+        <translation>Матнҳои интихоби ашёи сабад ва фармоиш (масалан, кандакорӣ)</translation>
+    </message>
+    <message>
+        <source>Order mails</source>
+        <translation>Мактубҳои фармоиш</translation>
+    </message>
+    <message>
+        <source>Order mails to receivers without a key</source>
+        <translation>Мактубҳои фармоиш ба гирандагони бе калид</translation>
+    </message>
+    <message>
+        <source>Owner</source>
+        <translation>Соҳиб</translation>
+    </message>
+    <message>
+        <source>PHP</source>
+        <translation>PHP</translation>
+    </message>
+    <message>
+        <source>Pages with decrypted values</source>
+        <translation>Саҳифаҳо бо қиматҳои рамзкушоишуда</translation>
+    </message>
+    <message>
+        <source>Public key</source>
+        <translation>Калиди оммавӣ</translation>
+    </message>
+    <message>
+        <source>Remove personal data after (days, 0: keep)</source>
+        <translation>Нест кардани маълумоти шахсӣ пас аз (рӯз, 0: нигоҳ доштан)</translation>
+    </message>
+    <message>
+        <source>Result</source>
+        <translation>Натиҷа</translation>
+    </message>
+    <message>
+        <source>Retention</source>
+        <translation>Нигоҳдорӣ</translation>
+    </message>
+    <message>
+        <source>Retire</source>
+        <translation>Аз кор гирифтан</translation>
+    </message>
+    <message>
+        <source>Revoke</source>
+        <translation>Ботил кардан</translation>
+    </message>
+    <message>
+        <source>Run the self-test</source>
+        <translation>Иҷро кардани худсанҷӣ</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Захира кардан</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Ҷустуҷӯ</translation>
+    </message>
+    <message>
+        <source>Secret</source>
+        <translation>Махфӣ</translation>
+    </message>
+    <message>
+        <source>Secret parts are in the secret store and never shown. A retired key still decrypts what it encrypted.</source>
+        <translation>Қисмҳои махфӣ дар анбори махфӣ ҳастанд ва ҳеҷ гоҳ нишон дода намешаванд. Калиди аз корбаромада он чиро, ки рамзгузорӣ кардааст, ҳанӯз рамзкушоӣ мекунад.</translation>
+    </message>
+    <message>
+        <source>Secret store</source>
+        <translation>Анбори махфӣ</translation>
+    </message>
+    <message>
+        <source>Secret: encrypts and decrypts (the site key). Key pair: anyone with the public part encrypts, only this site decrypts. Signing: signatures.</source>
+        <translation>Махфӣ: рамзгузорӣ ва рамзкушоӣ мекунад (калиди сомона). Ҷуфти калидҳо: ҳар касе, ки қисми оммавӣ дорад, рамзгузорӣ мекунад, танҳо ин сомона рамзкушоӣ мекунад. Имзо: имзоҳо.</translation>
+    </message>
+    <message>
+        <source>Self-test</source>
+        <translation>Худсанҷӣ</translation>
+    </message>
+    <message>
+        <source>Setup</source>
+        <translation>Насб</translation>
+    </message>
+    <message>
+        <source>Shop encryption</source>
+        <translation>Рамзгузории мағоза</translation>
+    </message>
+    <message>
+        <source>Shop encryption of %siteaccess</source>
+        <translation>Рамзгузории мағозаи %siteaccess</translation>
+    </message>
+    <message>
+        <source>Signing</source>
+        <translation>Имзо</translation>
+    </message>
+    <message>
+        <source>Site key</source>
+        <translation>Калиди сомона</translation>
+    </message>
+    <message>
+        <source>Siteaccess</source>
+        <translation>Дастрасии сомона</translation>
+    </message>
+    <message>
+        <source>Siteaccesses</source>
+        <translation>Дастрасиҳои сомона</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Ҳолат</translation>
+    </message>
+    <message>
+        <source>Switching off decrypts the stored orders of %siteaccess. Tick the confirmation to do it.</source>
+        <translation>Хомӯш кардан фармоишҳои нигоҳдоштаи %siteaccess-ро рамзкушоӣ мекунад. Барои ин тасдиқро қайд кунед.</translation>
+    </message>
+    <message>
+        <source>Switching on encrypts the existing orders too, in the background when the job queue runs. Payment gateways and order mails get the order before it is stored.</source>
+        <translation>Фаъол кардан фармоишҳои мавҷударо низ рамзгузорӣ мекунад, дар замина ҳангоми кор кардани навбати вазифаҳо. Дарвозаҳои пардохт ва мактубҳои фармоиш фармоишро пеш аз нигоҳ дошта шуданаш мегиранд.</translation>
+    </message>
+    <message>
+        <source>Tables are missing</source>
+        <translation>Ҷадвалҳо вуҷуд надоранд</translation>
+    </message>
+    <message>
+        <source>That is a private key. Paste only the public key; keep the private key to yourself.</source>
+        <translation>Ин калиди хусусӣ аст. Танҳо калиди оммавиро гузоред; калиди хусусиро барои худ нигоҳ доред.</translation>
+    </message>
+    <message>
+        <source>The encryption system needs its tables and the secret store. ./console exp:upgrade --apply creates them, or:</source>
+        <translation>Низоми рамзгузорӣ ба ҷадвалҳои худ ва анбори махфӣ ниёз дорад. ./console exp:upgrade --apply онҳоро месозад, ё:</translation>
+    </message>
+    <message>
+        <source>The existing orders are rewritten in the background (Setup &gt; Job queue).</source>
+        <translation>Фармоишҳои мавҷуда дар замина аз нав навишта мешаванд (Насб &gt; Навбати вазифаҳо).</translation>
+    </message>
+    <message>
+        <source>The key %id is retired: it still decrypts what it encrypted, nothing new is encrypted with it.</source>
+        <translation>Калиди %id аз кор гирифта шуд: он чиро, ки рамзгузорӣ кардааст, ҳанӯз рамзкушоӣ мекунад, бо он ҳеҷ чизи нав рамзгузорӣ намешавад.</translation>
+    </message>
+    <message>
+        <source>The key %id was added.</source>
+        <translation>Калиди %id илова шуд.</translation>
+    </message>
+    <message>
+        <source>The key %id was made. Its secret part is in the secret store: back up the secret store key with the database.</source>
+        <translation>Калиди %id сохта шуд. Қисми махфии он дар анбори махфӣ аст: нусхаи эҳтиётии калиди анбори махфиро якҷоя бо пойгоҳи додаҳо гиред.</translation>
+    </message>
+    <message>
+        <source>The key %id was revoked: nothing is encrypted to it any more.</source>
+        <translation>Калиди %id ботил карда шуд: дигар ба он ҳеҷ чиз рамзгузорӣ намешавад.</translation>
+    </message>
+    <message>
+        <source>The key %key was made automatically. Every encrypted value depends on the secret store key (EXP_SECRET_KEY or var/secrets/exp_secret.key): keep a copy of it with every database backup, in a safe place of its own.</source>
+        <translation>Калиди %key ба таври худкор сохта шуд. Ҳар қимати рамзгузоришуда аз калиди анбори махфӣ (EXP_SECRET_KEY ё var/secrets/exp_secret.key) вобаста аст: нусхаи онро бо ҳар нусхаи эҳтиётии пойгоҳи додаҳо дар ҷои бехатари алоҳида нигоҳ доред.</translation>
+    </message>
+    <message>
+        <source>The key could not be kept.</source>
+        <translation>Калидро нигоҳ доштан муяссар нашуд.</translation>
+    </message>
+    <message>
+        <source>The key could not be made: %reason</source>
+        <translation>Калидро сохтан муяссар нашуд: %reason</translation>
+    </message>
+    <message>
+        <source>The key is backed up</source>
+        <translation>Нусхаи эҳтиётии калид гирифта шудааст</translation>
+    </message>
+    <message>
+        <source>The personal data of the orders of a shop siteaccess stored encrypted under its own key. Off by default; one switch per siteaccess.</source>
+        <translation>Маълумоти шахсии фармоишҳои дастрасии сомонаи мағоза бо калиди худаш рамзгузоришуда нигоҳ дошта мешавад. Пешфарз хомӯш; барои ҳар дастрасии сомона як калидак.</translation>
+    </message>
+    <message>
+        <source>The settings could not be written: %reason</source>
+        <translation>Танзимотро навиштан муяссар нашуд: %reason</translation>
+    </message>
+    <message>
+        <source>The shop encryption of %siteaccess was saved.</source>
+        <translation>Рамзгузории мағозаи %siteaccess захира шуд.</translation>
+    </message>
+    <message>
+        <source>The siteaccess’s own key (made on first use)</source>
+        <translation>Калиди хоси дастрасии сомона (ҳангоми истифодаи аввал сохта мешавад)</translation>
+    </message>
+    <message>
+        <source>The table exp_encryption_audit is missing: ./console exp:upgrade --apply.</source>
+        <translation>Ҷадвали exp_encryption_audit вуҷуд надорад: ./console exp:upgrade --apply.</translation>
+    </message>
+    <message>
+        <source>The tables were created.</source>
+        <translation>Ҷадвалҳо сохта шуданд.</translation>
+    </message>
+    <message>
+        <source>Tick the box beside the key to retire it.</source>
+        <translation>Барои аз кор гирифтани калид қуттии назди онро қайд кунед.</translation>
+    </message>
+    <message>
+        <source>Time</source>
+        <translation>Вақт</translation>
+    </message>
+    <message>
+        <source>Turned on with the Encrypt checkbox of the class edit. ./console exp:encryption:reencrypt --class-attribute=&lt;id&gt; --apply encrypts the values stored before.</source>
+        <translation>Бо байрақчаи Рамзгузорӣ дар таҳрири синф фаъол мешавад. ./console exp:encryption:reencrypt --class-attribute=&lt;id&gt; --apply қиматҳои пештар нигоҳдоштаро рамзгузорӣ мекунад.</translation>
+    </message>
+    <message>
+        <source>User</source>
+        <translation>Корбар</translation>
+    </message>
+    <message>
+        <source>Uses</source>
+        <translation>Истифода</translation>
+    </message>
+    <message>
+        <source>Values</source>
+        <translation>Қиматҳо</translation>
+    </message>
+    <message>
+        <source>When</source>
+        <translation>Кай</translation>
+    </message>
+    <message>
+        <source>Yes, retire %id</source>
+        <translation>Ҳа, %id аз кор гирифта шавад</translation>
+    </message>
+    <message>
+        <source>You have no key yet.</source>
+        <translation>Шумо ҳоло калид надоред.</translation>
+    </message>
+    <message>
+        <source>Your password (verify it’s you)</source>
+        <translation>Пароли шумо (тасдиқ кунед, ки ин шумо ҳастед)</translation>
+    </message>
+    <message>
+        <source>Your public keys: mail and values for you are encrypted to them, and only you can read them with your private key.</source>
+        <translation>Калидҳои оммавии шумо: почта ва қиматҳо барои шумо ба онҳо рамзгузорӣ мешаванд ва танҳо шумо онҳоро бо калиди хусусии худ хонда метавонед.</translation>
+    </message>
+    <message>
+        <source>active</source>
+        <translation>фаъол</translation>
+    </message>
+    <message>
+        <source>and the table exp_encryption_audit</source>
+        <translation>ва ҷадвали exp_encryption_audit</translation>
+    </message>
+    <message>
+        <source>as rendered</source>
+        <translation>тавре ки намоиш дода шуд</translation>
+    </message>
+    <message>
+        <source>available</source>
+        <translation>дастрас</translation>
+    </message>
+    <message>
+        <source>cached like any page</source>
+        <translation>мисли ҳар саҳифа кэш мешавад</translation>
+    </message>
+    <message>
+        <source>encrypted or notice</source>
+        <translation>рамзгузоришуда ё огоҳинома</translation>
+    </message>
+    <message>
+        <source>exact match only</source>
+        <translation>танҳо мувофиқати дақиқ</translation>
+    </message>
+    <message>
+        <source>fail</source>
+        <translation>ноком</translation>
+    </message>
+    <message>
+        <source>kept</source>
+        <translation>нигоҳ дошта мешавад</translation>
+    </message>
+    <message>
+        <source>kept by no cache</source>
+        <translation>ҳеҷ кэш нигоҳ намедорад</translation>
+    </message>
+    <message>
+        <source>kept by the browser only</source>
+        <translation>танҳо браузер нигоҳ медорад</translation>
+    </message>
+    <message>
+        <source>key file</source>
+        <translation>файли калид</translation>
+    </message>
+    <message>
+        <source>made on the first encryption</source>
+        <translation>ҳангоми рамзгузории аввал сохта мешавад</translation>
+    </message>
+    <message>
+        <source>missing</source>
+        <translation>мавҷуд нест</translation>
+    </message>
+    <message>
+        <source>not available</source>
+        <translation>дастрас нест</translation>
+    </message>
+    <message>
+        <source>not indexed</source>
+        <translation>индексатсия нашудааст</translation>
+    </message>
+    <message>
+        <source>off</source>
+        <translation>ғайрифаъол</translation>
+    </message>
+    <message>
+        <source>off: nothing new is encrypted</source>
+        <translation>ғайрифаъол: ҳеҷ чизи нав рамзгузорӣ намешавад</translation>
+    </message>
+    <message>
+        <source>on</source>
+        <translation>фаъол</translation>
+    </message>
+    <message>
+        <source>pass</source>
+        <translation>гузашт</translation>
+    </message>
+    <message>
+        <source>plain text</source>
+        <translation>матни оддӣ</translation>
+    </message>
+    <message>
+        <source>ready</source>
+        <translation>омода</translation>
+    </message>
+    <message>
+        <source>retired</source>
+        <translation>аз кор гирифта шуд</translation>
+    </message>
+    <message>
+        <source>revoked</source>
+        <translation>ботил шуд</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/encryption</name>
+    <message>
+        <source>This value is encrypted. Sign in to read it: %url</source>
+        <translation>Ин қимат рамзгузорӣ шудааст. Барои хондани он ворид шавед: %url</translation>
+    </message>
+    <message>
+        <source>Your order %number was received. Its details are kept encrypted; read them after signing in: %url</source>
+        <translation>Фармоиши шумо %number қабул шуд. Тафсилоти он рамзгузоришуда нигоҳ дошта мешавад; пас аз ворид шудан хонед: %url</translation>
     </message>
 </context>
 </TS>

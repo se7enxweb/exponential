@@ -184,7 +184,8 @@ class eZContentClassAttribute extends eZPersistentObject
                                                       'description' => 'description',
                                                       'descriptionList' => 'descriptionList',
                                                       'data_text_i18n' => 'dataTextI18n',
-                                                      'data_text_i18n_list' => 'dataTextI18nList' ),
+                                                      'data_text_i18n_list' => 'dataTextI18nList',
+                                                      'encryption' => 'encryptionSettings' ),
                       'set_functions' => array( 'name' => 'setName',
                                                 'description' => 'setDescription',
                                                 'data_text_i18n' => 'setDataTextI18n' ),
@@ -349,6 +350,21 @@ class eZContentClassAttribute extends eZPersistentObject
 
             // store the content data for this attribute
             $dataType->storeVersionedClassAttribute( $this, $version );
+
+            // the "Encrypt" settings of the class being edited move with it (expEncryption)
+            if ( class_exists( 'expEncryptionAttributeSettings' ) )
+            {
+                $encryptionChange = expEncryptionAttributeSettings::storeVersioned( $this->ID, $version );
+                if ( $encryptionChange !== null )
+                {
+                    expEncryptionAudit::record( 'attribute.settings', array( 'context' => expEncryptionContent::context( $this->ID ),
+                                                                             'details' => array( 'before' => json_encode( $encryptionChange['before'] ),
+                                                                                                 'after' => json_encode( $encryptionChange['after'] ) ) ) );
+                    // Encrypt turned on or off: the stored values follow, in the background with expqueue
+                    if ( (int)$version === eZContentClass::VERSION_STATUS_DEFINED )
+                        expEncryptionReencrypt::settingsChanged( $this->ID, $encryptionChange );
+                }
+            }
         }
         catch ( Throwable $e )
         {
@@ -358,6 +374,20 @@ class eZContentClassAttribute extends eZPersistentObject
             throw $e;
         }
         $db->commit();
+    }
+
+    /**
+     * The encryption settings of this class attribute in its class version (expEncryptionAttributeSettings): enabled,
+     * search, cache. The class edit's "Encrypt" checkbox.
+     *
+     * @return array
+     * @since 6.0.15
+     */
+    function encryptionSettings()
+    {
+        if ( !class_exists( 'expEncryptionAttributeSettings' ) )
+            return array( 'enabled' => false, 'search' => 'none', 'cache' => '' );
+        return expEncryptionAttributeSettings::forClassAttribute( (int)$this->ID, (int)$this->Version );
     }
 
     /*!
@@ -376,6 +406,8 @@ class eZContentClassAttribute extends eZPersistentObject
             try
             {
                 $dataType->deleteStoredClassAttribute( $this, $this->Version );
+                if ( class_exists( 'expEncryptionAttributeSettings' ) )
+                    expEncryptionAttributeSettings::remove( $this->ID, $this->Version );
                 $this->remove();
             }
             catch ( Throwable $e )

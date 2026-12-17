@@ -98,7 +98,7 @@ class expContentApi
     {
         $mode = (string)self::setting( 'SchemaAccess', 'graphql' );
         if ( $mode === 'graphql' )
-            $mode = (string)expGraphQL::setting( 'Introspection', 'signed-in' );
+            $mode = (string)expGraphQL::setting( 'Introspection', 'enabled' );
         if ( $mode === 'enabled' )
             return true;
         if ( $mode === 'signed-in' )

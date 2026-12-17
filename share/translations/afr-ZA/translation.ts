@@ -666,6 +666,42 @@
         <source>OK stores the class and updates its objects; Apply stores it and keeps the form open; Cancel throws away the changes and goes back to the page you came from.</source>
         <translation>OK stoor die klas en werk sy objekte op; Pas toe stoor dit en hou die vorm oop; Kanselleer gooi die veranderinge weg en gaan terug na die bladsy waarvandaan u gekom het.</translation>
     </message>
+    <message>
+        <source>Removing fields changes the API contract.</source>
+        <translation>Die verwydering van velde verander die API-kontrak.</translation>
+    </message>
+    <message>
+        <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
+        <translation>Wanneer u OK druk, verlaat hierdie velde die klas. Kliënte van die inhoud-API en GraphQL behou hulle as verouderde velde wat null lees tot die volgende vrystelling, daarna is hulle weg:</translation>
+    </message>
+    <message>
+        <source>Encrypt</source>
+        <translation>Enkripteer</translation>
+    </message>
+    <message>
+        <source>Exact match only</source>
+        <translation>Slegs presiese passing</translation>
+    </message>
+    <message>
+        <source>Not indexed</source>
+        <translation>Nie geïndekseer nie</translation>
+    </message>
+    <message>
+        <source>Plain text (the index is not encrypted)</source>
+        <translation>Gewone teks (die indeks is nie geënkripteer nie)</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Soek</translation>
+    </message>
+    <message>
+        <source>Store the values of this attribute encrypted. Only users with the policy encryption/decrypt see them; search, sorting and object names do not use them.</source>
+        <translation>Stoor die waardes van hierdie attribuut geënkripteer. Slegs gebruikers met die beleid encryption/decrypt sien hulle; soek, sortering en objekname gebruik hulle nie.</translation>
+    </message>
+    <message>
+        <source>What the search index gets of an encrypted value.</source>
+        <translation>Wat die soekindeks van 'n geënkripteerde waarde kry.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>
@@ -15467,6 +15503,14 @@ Let wel: Die pakkette sal nie gedeïnstalleer word nie.</translation>
     <message>
         <source>What the installation reports to install.exponential.earth, the last report, and the switch.</source>
         <translation>Wat die installasie aan install.exponential.earth rapporteer, die laaste verslag, en die skakelaar.</translation>
+    </message>
+    <message>
+        <source>Encrypted attributes and form submissions, the keys, the drivers, the self-test and the audit.</source>
+        <translation>Geënkripteerde attribute en vorminsendings, die sleutels, die drywers, die selftoets en die ouditering.</translation>
+    </message>
+    <message>
+        <source>Encryption</source>
+        <translation>Enkripsie</translation>
     </message>
 </context>
 <context>
@@ -55117,6 +55161,14 @@ u rekening te aktiveer.</translation>
         <source>The application %application_name% has requested access to this website on your behalf.</source>
         <translation>Die toepassing %application_name% het namens u toegang tot hierdie webwerf aangevra.</translation>
     </message>
+    <message>
+        <source>After you authorize it, you are sent back to %target.</source>
+        <translation>Nadat jy dit gemagtig het, word jy teruggestuur na %target.</translation>
+    </message>
+    <message>
+        <source>an app on this device</source>
+        <translation>&apos;n toep op hierdie toestel</translation>
+    </message>
 </context>
 <context>
     <name>extension/oauth/authorize</name>
@@ -62084,6 +62136,42 @@ Die klas van die nodus moet met die ruil-funksie verander word.</translation>
         <source>The endpoint URI must be an absolute address, such as https://app.example.com/callback.</source>
         <translation>Die eindpunt-URI moet &apos;n absolute adres wees, soos https://app.example.com/callback.</translation>
     </message>
+    <message>
+        <source>Client type</source>
+        <translation>Kliënttipe</translation>
+    </message>
+    <message>
+        <source>Confidential: a server application that keeps a client secret</source>
+        <translation>Vertroulik: &apos;n bedienertoepassing wat &apos;n kliëntgeheim bewaar</translation>
+    </message>
+    <message>
+        <source>Public: a mobile, desktop or browser application without a secret</source>
+        <translation>Publiek: &apos;n mobiele, rekenaar- of blaaiertoepassing sonder &apos;n geheim</translation>
+    </message>
+    <message>
+        <source>A public client has no secret and must sign users in with PKCE (S256). Choose it for apps installed on devices and for single-page web applications. The type cannot be changed later.</source>
+        <translation>&apos;n Publieke kliënt het geen geheim nie en moet gebruikers met PKCE (S256) aanmeld. Kies dit vir toeps wat op toestelle geïnstalleer is en vir enkelbladsy-webtoepassings. Die tipe kan nie later verander word nie.</translation>
+    </message>
+    <message>
+        <source>Leave empty for a random identifier. A public application that is the same everywhere, such as the Exponential App, uses a fixed one (exponential-app): 3 to 64 letters, digits, dots, hyphens or underscores.</source>
+        <translation>Laat leeg vir &apos;n ewekansige identifiseerder. &apos;n Publieke toepassing wat oral dieselfde is, soos die Exponential App, gebruik &apos;n vaste een (exponential-app): 3 tot 64 letters, syfers, punte, koppeltekens of onderstrepe.</translation>
+    </message>
+    <message>
+        <source>Redirect URIs</source>
+        <translation>Herlei-URI&apos;s</translation>
+    </message>
+    <message>
+        <source>One address per line. Authorization codes and tokens are only ever sent to one of these addresses, compared exactly; an http address on 127.0.0.1 or [::1] matches with any port (desktop applications). A public client may use https, a loopback address or a scheme in reverse domain order, such as com.example.app:/oauth/callback.</source>
+        <translation>Een adres per reël. Magtigingskodes en tokens word slegs na een van hierdie adresse gestuur, presies vergelyk; &apos;n http-adres op 127.0.0.1 of [::1] pas by enige poort (rekenaartoepassings). &apos;n Publieke kliënt mag https, &apos;n teruglus-adres of &apos;n skema in omgekeerde domeinvolgorde gebruik, soos com.example.app:/oauth/callback.</translation>
+    </message>
+    <message>
+        <source>None: a public client (PKCE with S256)</source>
+        <translation>Geen: &apos;n publieke kliënt (PKCE met S256)</translation>
+    </message>
+    <message>
+        <source>Name the application, choose its type and give the addresses it receives users back at after they authorized it. Its client identifier and, for a confidential client, its secret are made when you store it, and shown on its page.</source>
+        <translation>Gee die toepassing &apos;n naam, kies sy tipe en gee die adresse waarheen dit gebruikers terugstuur nadat hulle dit gemagtig het. Sy kliëntidentifiseerder en, vir &apos;n vertroulike kliënt, sy geheim word geskep wanneer jy dit stoor, en op sy bladsy gewys.</translation>
+    </message>
 </context>
 <context>
     <name>design/standard/apikey</name>
@@ -62358,6 +62446,22 @@ Die klas van die nodus moet met die ruil-funksie verander word.</translation>
     <message>
         <source>The key "%name" is revoked. Requests with it are refused from now on.</source>
         <translation>Die sleutel “%name” is herroep. Versoeke daarmee word van nou af geweier.</translation>
+    </message>
+    <message>
+        <source>Content classes</source>
+        <translation>Inhoudklasse</translation>
+    </message>
+    <message>
+        <source>Sections</source>
+        <translation>Afdelings</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every class you may read. Chosen: only these, in every API and in the contract the key reads.</source>
+        <translation>Niks gekies nie: die sleutel bereik elke klas wat u mag lees. Gekies: slegs hierdie, in elke API en in die kontrak wat die sleutel lees.</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every section you may read. Chosen: only content in these sections.</source>
+        <translation>Niks gekies nie: die sleutel bereik elke afdeling wat u mag lees. Gekies: slegs inhoud in hierdie afdelings.</translation>
     </message>
 </context>
 <context>
@@ -87955,6 +88059,580 @@ Die klas van die nodus moet met die ruil-funksie verander word.</translation>
     <message>
         <source>The setting could not be written to %file.</source>
         <translation>Die instelling kon nie na %file geskryf word nie.</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/encryption</name>
+    <message>
+        <source>%count checks failed</source>
+        <translation>%count kontroles het misluk</translation>
+    </message>
+    <message>
+        <source>%count orders wait: ./console exp:encryption:shop:reencrypt --shop=%siteaccess --apply</source>
+        <translation>%count bestellings wag: ./console exp:encryption:shop:reencrypt --shop=%siteaccess --apply</translation>
+    </message>
+    <message>
+        <source>%count orders were rewritten.</source>
+        <translation>%count bestellings is herskryf.</translation>
+    </message>
+    <message>
+        <source>%count records</source>
+        <translation>%count rekords</translation>
+    </message>
+    <message>
+        <source>%days days</source>
+        <translation>%days dae</translation>
+    </message>
+    <message>
+        <source>A notice with a link</source>
+        <translation>'n Kennisgewing met 'n skakel</translation>
+    </message>
+    <message>
+        <source>Account data: name, e-mail, addresses, phone, company, VAT id</source>
+        <translation>Rekeningdata: naam, e-pos, adresse, telefoon, maatskappy, BTW-nommer</translation>
+    </message>
+    <message>
+        <source>Add a public key</source>
+        <translation>Voeg 'n publieke sleutel by</translation>
+    </message>
+    <message>
+        <source>Add the key</source>
+        <translation>Voeg die sleutel by</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Alle</translation>
+    </message>
+    <message>
+        <source>An OpenPGP public key block, an SSH public key line (ssh-ed25519 or ssh-rsa) or an X.509 certificate (PEM). Never a private key.</source>
+        <translation>'n OpenPGP-publiekesleutelblok, 'n SSH-publiekesleutelreël (ssh-ed25519 of ssh-rsa) of 'n X.509-sertifikaat (PEM). Nooit 'n private sleutel nie.</translation>
+    </message>
+    <message>
+        <source>As rendered</source>
+        <translation>Soos weergegee</translation>
+    </message>
+    <message>
+        <source>Attribute</source>
+        <translation>Attribuut</translation>
+    </message>
+    <message>
+        <source>Audit</source>
+        <translation>Ouditering</translation>
+    </message>
+    <message>
+        <source>Back up the secret store key</source>
+        <translation>Rugsteun die geheimbewaarplek-sleutel</translation>
+    </message>
+    <message>
+        <source>Check</source>
+        <translation>Kontrole</translation>
+    </message>
+    <message>
+        <source>Choose a driver and a kind of key.</source>
+        <translation>Kies 'n drywer en 'n soort sleutel.</translation>
+    </message>
+    <message>
+        <source>Choose the kind of key and paste its public part.</source>
+        <translation>Kies die soort sleutel en plak sy publieke deel.</translation>
+    </message>
+    <message>
+        <source>Class</source>
+        <translation>Klas</translation>
+    </message>
+    <message>
+        <source>Class attributes, form submissions and values of extensions stored encrypted, readable only with the policy encryption/decrypt. The keys live in the secret store.</source>
+        <translation>Klasattribute, vorminsendings en waardes van uitbreidings word geënkripteer gestoor en is slegs met die beleid encryption/decrypt leesbaar. Die sleutels is in die geheimbewaarplek.</translation>
+    </message>
+    <message>
+        <source>Context</source>
+        <translation>Konteks</translation>
+    </message>
+    <message>
+        <source>Create the tables</source>
+        <translation>Skep die tabelle</translation>
+    </message>
+    <message>
+        <source>Default driver</source>
+        <translation>Verstekdrywer</translation>
+    </message>
+    <message>
+        <source>Detail</source>
+        <translation>Besonderhede</translation>
+    </message>
+    <message>
+        <source>Does</source>
+        <translation>Doen</translation>
+    </message>
+    <message>
+        <source>Driver</source>
+        <translation>Drywer</translation>
+    </message>
+    <message>
+        <source>Drivers</source>
+        <translation>Drywers</translation>
+    </message>
+    <message>
+        <source>E-mail search</source>
+        <translation>E-pos-soektog</translation>
+    </message>
+    <message>
+        <source>Encrypt the orders of this siteaccess</source>
+        <translation>Enkripteer die bestellings van hierdie werftoegang</translation>
+    </message>
+    <message>
+        <source>Encrypted class attributes</source>
+        <translation>Geënkripteerde klasattribute</translation>
+    </message>
+    <message>
+        <source>Encryption</source>
+        <translation>Enkripsie</translation>
+    </message>
+    <message>
+        <source>Encryption audit</source>
+        <translation>Enkripsie-ouditering</translation>
+    </message>
+    <message>
+        <source>Enter your password to change the shop encryption.</source>
+        <translation>Voer jou wagwoord in om die winkel-enkripsie te verander.</translation>
+    </message>
+    <message>
+        <source>Every check passed</source>
+        <translation>Elke kontrole het geslaag</translation>
+    </message>
+    <message>
+        <source>Exact match only (customer list and lookups keep working)</source>
+        <translation>Slegs presiese passing (kliëntelys en opsoeke werk steeds)</translation>
+    </message>
+    <message>
+        <source>Extra data of the account handler</source>
+        <translation>Ekstra data van die rekeninghanteerder</translation>
+    </message>
+    <message>
+        <source>Fields</source>
+        <translation>Velde</translation>
+    </message>
+    <message>
+        <source>Fingerprint</source>
+        <translation>Vingerafdruk</translation>
+    </message>
+    <message>
+        <source>Id</source>
+        <translation>ID</translation>
+    </message>
+    <message>
+        <source>If I switch it off: yes, decrypt the stored orders of this siteaccess</source>
+        <translation>As ek dit afskakel: ja, dekripteer die gestoorde bestellings van hierdie werftoegang</translation>
+    </message>
+    <message>
+        <source>Key</source>
+        <translation>Sleutel</translation>
+    </message>
+    <message>
+        <source>Key pair</source>
+        <translation>Sleutelpaar</translation>
+    </message>
+    <message>
+        <source>Keys</source>
+        <translation>Sleutels</translation>
+    </message>
+    <message>
+        <source>Keys made, settings changed, values re-encrypted, and a summary of the decryptions of each request. Never a value, a key or an envelope. The same lines are in %file.</source>
+        <translation>Sleutels gemaak, instellings verander, waardes herenkripteer, en 'n opsomming van die dekripsies van elke versoek. Nooit 'n waarde, 'n sleutel of 'n koevert nie. Dieselfde reëls is in %file.</translation>
+    </message>
+    <message>
+        <source>Kind</source>
+        <translation>Soort</translation>
+    </message>
+    <message>
+        <source>Label</source>
+        <translation>Etiket</translation>
+    </message>
+    <message>
+        <source>Made</source>
+        <translation>Gemaak</translation>
+    </message>
+    <message>
+        <source>Make a key</source>
+        <translation>Maak 'n sleutel</translation>
+    </message>
+    <message>
+        <source>Make the key</source>
+        <translation>Maak die sleutel</translation>
+    </message>
+    <message>
+        <source>My encryption keys</source>
+        <translation>My enkripsiesleutels</translation>
+    </message>
+    <message>
+        <source>No class attribute is encrypted yet.</source>
+        <translation>Nog geen klasattribuut is geënkripteer nie.</translation>
+    </message>
+    <message>
+        <source>No key yet. The site key is made on the first encryption.</source>
+        <translation>Nog geen sleutel nie. Die werfsleutel word by die eerste enkripsie gemaak.</translation>
+    </message>
+    <message>
+        <source>No record yet.</source>
+        <translation>Nog geen rekord nie.</translation>
+    </message>
+    <message>
+        <source>Not a public key of that kind.</source>
+        <translation>Nie 'n publieke sleutel van daardie soort nie.</translation>
+    </message>
+    <message>
+        <source>Not kept</source>
+        <translation>Nie bewaar nie</translation>
+    </message>
+    <message>
+        <source>Noted: the secret store key is backed up.</source>
+        <translation>Genoteer: die geheimbewaarplek-sleutel is gerugsteun.</translation>
+    </message>
+    <message>
+        <source>Operation</source>
+        <translation>Bewerking</translation>
+    </message>
+    <message>
+        <source>Option texts of basket and order items (e.g. an engraving)</source>
+        <translation>Opsietekste van mandjie- en bestellingsitems (bv. 'n gravering)</translation>
+    </message>
+    <message>
+        <source>Order mails</source>
+        <translation>Bestellings-e-posse</translation>
+    </message>
+    <message>
+        <source>Order mails to receivers without a key</source>
+        <translation>Bestellings-e-posse aan ontvangers sonder 'n sleutel</translation>
+    </message>
+    <message>
+        <source>Owner</source>
+        <translation>Eienaar</translation>
+    </message>
+    <message>
+        <source>PHP</source>
+        <translation>PHP</translation>
+    </message>
+    <message>
+        <source>Pages with decrypted values</source>
+        <translation>Bladsye met gedekripteerde waardes</translation>
+    </message>
+    <message>
+        <source>Public key</source>
+        <translation>Publieke sleutel</translation>
+    </message>
+    <message>
+        <source>Remove personal data after (days, 0: keep)</source>
+        <translation>Verwyder persoonlike data na (dae, 0: behou)</translation>
+    </message>
+    <message>
+        <source>Result</source>
+        <translation>Resultaat</translation>
+    </message>
+    <message>
+        <source>Retention</source>
+        <translation>Bewaring</translation>
+    </message>
+    <message>
+        <source>Retire</source>
+        <translation>Stel buite gebruik</translation>
+    </message>
+    <message>
+        <source>Revoke</source>
+        <translation>Trek terug</translation>
+    </message>
+    <message>
+        <source>Run the self-test</source>
+        <translation>Voer die selftoets uit</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Stoor</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Soek</translation>
+    </message>
+    <message>
+        <source>Secret</source>
+        <translation>Geheim</translation>
+    </message>
+    <message>
+        <source>Secret parts are in the secret store and never shown. A retired key still decrypts what it encrypted.</source>
+        <translation>Geheime dele is in die geheimbewaarplek en word nooit gewys nie. 'n Sleutel buite gebruik dekripteer steeds wat dit geënkripteer het.</translation>
+    </message>
+    <message>
+        <source>Secret store</source>
+        <translation>Geheimbewaarplek</translation>
+    </message>
+    <message>
+        <source>Secret: encrypts and decrypts (the site key). Key pair: anyone with the public part encrypts, only this site decrypts. Signing: signatures.</source>
+        <translation>Geheim: enkripteer en dekripteer (die werfsleutel). Sleutelpaar: enigeen met die publieke deel enkripteer, slegs hierdie werf dekripteer. Ondertekening: handtekeninge.</translation>
+    </message>
+    <message>
+        <source>Self-test</source>
+        <translation>Selftoets</translation>
+    </message>
+    <message>
+        <source>Setup</source>
+        <translation>Opstelling</translation>
+    </message>
+    <message>
+        <source>Shop encryption</source>
+        <translation>Winkel-enkripsie</translation>
+    </message>
+    <message>
+        <source>Shop encryption of %siteaccess</source>
+        <translation>Winkel-enkripsie van %siteaccess</translation>
+    </message>
+    <message>
+        <source>Signing</source>
+        <translation>Ondertekening</translation>
+    </message>
+    <message>
+        <source>Site key</source>
+        <translation>Werfsleutel</translation>
+    </message>
+    <message>
+        <source>Siteaccess</source>
+        <translation>Werftoegang</translation>
+    </message>
+    <message>
+        <source>Siteaccesses</source>
+        <translation>Werftoegange</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Toestand</translation>
+    </message>
+    <message>
+        <source>Switching off decrypts the stored orders of %siteaccess. Tick the confirmation to do it.</source>
+        <translation>Afskakel dekripteer die gestoorde bestellings van %siteaccess. Merk die bevestiging om dit te doen.</translation>
+    </message>
+    <message>
+        <source>Switching on encrypts the existing orders too, in the background when the job queue runs. Payment gateways and order mails get the order before it is stored.</source>
+        <translation>Aanskakel enkripteer ook die bestaande bestellings, in die agtergrond wanneer die taakry loop. Betaalpoorte en bestellings-e-posse kry die bestelling voordat dit gestoor word.</translation>
+    </message>
+    <message>
+        <source>Tables are missing</source>
+        <translation>Tabelle ontbreek</translation>
+    </message>
+    <message>
+        <source>That is a private key. Paste only the public key; keep the private key to yourself.</source>
+        <translation>Dit is 'n private sleutel. Plak slegs die publieke sleutel; hou die private sleutel vir jouself.</translation>
+    </message>
+    <message>
+        <source>The encryption system needs its tables and the secret store. ./console exp:upgrade --apply creates them, or:</source>
+        <translation>Die enkripsiestelsel het sy tabelle en die geheimbewaarplek nodig. ./console exp:upgrade --apply skep hulle, of:</translation>
+    </message>
+    <message>
+        <source>The existing orders are rewritten in the background (Setup &gt; Job queue).</source>
+        <translation>Die bestaande bestellings word in die agtergrond herskryf (Opstelling &gt; Taakry).</translation>
+    </message>
+    <message>
+        <source>The key %id is retired: it still decrypts what it encrypted, nothing new is encrypted with it.</source>
+        <translation>Die sleutel %id is buite gebruik gestel: dit dekripteer steeds wat dit geënkripteer het, niks nuuts word daarmee geënkripteer nie.</translation>
+    </message>
+    <message>
+        <source>The key %id was added.</source>
+        <translation>Die sleutel %id is bygevoeg.</translation>
+    </message>
+    <message>
+        <source>The key %id was made. Its secret part is in the secret store: back up the secret store key with the database.</source>
+        <translation>Die sleutel %id is gemaak. Sy geheime deel is in die geheimbewaarplek: rugsteun die geheimbewaarplek-sleutel saam met die databasis.</translation>
+    </message>
+    <message>
+        <source>The key %id was revoked: nothing is encrypted to it any more.</source>
+        <translation>Die sleutel %id is teruggetrek: niks word meer daarvoor geënkripteer nie.</translation>
+    </message>
+    <message>
+        <source>The key %key was made automatically. Every encrypted value depends on the secret store key (EXP_SECRET_KEY or var/secrets/exp_secret.key): keep a copy of it with every database backup, in a safe place of its own.</source>
+        <translation>Die sleutel %key is outomaties gemaak. Elke geënkripteerde waarde hang af van die geheimbewaarplek-sleutel (EXP_SECRET_KEY of var/secrets/exp_secret.key): hou 'n kopie daarvan saam met elke databasisrugsteun, op 'n eie veilige plek.</translation>
+    </message>
+    <message>
+        <source>The key could not be kept.</source>
+        <translation>Die sleutel kon nie bewaar word nie.</translation>
+    </message>
+    <message>
+        <source>The key could not be made: %reason</source>
+        <translation>Die sleutel kon nie gemaak word nie: %reason</translation>
+    </message>
+    <message>
+        <source>The key is backed up</source>
+        <translation>Die sleutel is gerugsteun</translation>
+    </message>
+    <message>
+        <source>The personal data of the orders of a shop siteaccess stored encrypted under its own key. Off by default; one switch per siteaccess.</source>
+        <translation>Die persoonlike data van die bestellings van 'n winkelwerftoegang, geënkripteer gestoor onder sy eie sleutel. By verstek af; een skakelaar per werftoegang.</translation>
+    </message>
+    <message>
+        <source>The settings could not be written: %reason</source>
+        <translation>Die instellings kon nie geskryf word nie: %reason</translation>
+    </message>
+    <message>
+        <source>The shop encryption of %siteaccess was saved.</source>
+        <translation>Die winkel-enkripsie van %siteaccess is gestoor.</translation>
+    </message>
+    <message>
+        <source>The siteaccess’s own key (made on first use)</source>
+        <translation>Die werftoegang se eie sleutel (gemaak by eerste gebruik)</translation>
+    </message>
+    <message>
+        <source>The table exp_encryption_audit is missing: ./console exp:upgrade --apply.</source>
+        <translation>Die tabel exp_encryption_audit ontbreek: ./console exp:upgrade --apply.</translation>
+    </message>
+    <message>
+        <source>The tables were created.</source>
+        <translation>Die tabelle is geskep.</translation>
+    </message>
+    <message>
+        <source>Tick the box beside the key to retire it.</source>
+        <translation>Merk die blokkie langs die sleutel om dit buite gebruik te stel.</translation>
+    </message>
+    <message>
+        <source>Time</source>
+        <translation>Tyd</translation>
+    </message>
+    <message>
+        <source>Turned on with the Encrypt checkbox of the class edit. ./console exp:encryption:reencrypt --class-attribute=&lt;id&gt; --apply encrypts the values stored before.</source>
+        <translation>Aangeskakel met die Enkripteer-merkblokkie in die klasredigering. ./console exp:encryption:reencrypt --class-attribute=&lt;id&gt; --apply enkripteer die waardes wat voorheen gestoor is.</translation>
+    </message>
+    <message>
+        <source>User</source>
+        <translation>Gebruiker</translation>
+    </message>
+    <message>
+        <source>Uses</source>
+        <translation>Gebruik</translation>
+    </message>
+    <message>
+        <source>Values</source>
+        <translation>Waardes</translation>
+    </message>
+    <message>
+        <source>When</source>
+        <translation>Wanneer</translation>
+    </message>
+    <message>
+        <source>Yes, retire %id</source>
+        <translation>Ja, stel %id buite gebruik</translation>
+    </message>
+    <message>
+        <source>You have no key yet.</source>
+        <translation>Jy het nog geen sleutel nie.</translation>
+    </message>
+    <message>
+        <source>Your password (verify it’s you)</source>
+        <translation>Jou wagwoord (bevestig dat dit jy is)</translation>
+    </message>
+    <message>
+        <source>Your public keys: mail and values for you are encrypted to them, and only you can read them with your private key.</source>
+        <translation>Jou publieke sleutels: pos en waardes vir jou word daarvoor geënkripteer, en slegs jy kan dit met jou private sleutel lees.</translation>
+    </message>
+    <message>
+        <source>active</source>
+        <translation>aktief</translation>
+    </message>
+    <message>
+        <source>and the table exp_encryption_audit</source>
+        <translation>en die tabel exp_encryption_audit</translation>
+    </message>
+    <message>
+        <source>as rendered</source>
+        <translation>soos weergegee</translation>
+    </message>
+    <message>
+        <source>available</source>
+        <translation>beskikbaar</translation>
+    </message>
+    <message>
+        <source>cached like any page</source>
+        <translation>gekas soos enige bladsy</translation>
+    </message>
+    <message>
+        <source>encrypted or notice</source>
+        <translation>geënkripteer of kennisgewing</translation>
+    </message>
+    <message>
+        <source>exact match only</source>
+        <translation>slegs presiese passing</translation>
+    </message>
+    <message>
+        <source>fail</source>
+        <translation>misluk</translation>
+    </message>
+    <message>
+        <source>kept</source>
+        <translation>bewaar</translation>
+    </message>
+    <message>
+        <source>kept by no cache</source>
+        <translation>deur geen kas bewaar nie</translation>
+    </message>
+    <message>
+        <source>kept by the browser only</source>
+        <translation>slegs deur die blaaier bewaar</translation>
+    </message>
+    <message>
+        <source>key file</source>
+        <translation>sleutellêer</translation>
+    </message>
+    <message>
+        <source>made on the first encryption</source>
+        <translation>gemaak by die eerste enkripsie</translation>
+    </message>
+    <message>
+        <source>missing</source>
+        <translation>ontbreek</translation>
+    </message>
+    <message>
+        <source>not available</source>
+        <translation>nie beskikbaar nie</translation>
+    </message>
+    <message>
+        <source>not indexed</source>
+        <translation>nie geïndekseer nie</translation>
+    </message>
+    <message>
+        <source>off</source>
+        <translation>af</translation>
+    </message>
+    <message>
+        <source>off: nothing new is encrypted</source>
+        <translation>af: niks nuuts word geënkripteer nie</translation>
+    </message>
+    <message>
+        <source>on</source>
+        <translation>aan</translation>
+    </message>
+    <message>
+        <source>pass</source>
+        <translation>geslaag</translation>
+    </message>
+    <message>
+        <source>plain text</source>
+        <translation>gewone teks</translation>
+    </message>
+    <message>
+        <source>ready</source>
+        <translation>gereed</translation>
+    </message>
+    <message>
+        <source>retired</source>
+        <translation>buite gebruik</translation>
+    </message>
+    <message>
+        <source>revoked</source>
+        <translation>teruggetrek</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/encryption</name>
+    <message>
+        <source>This value is encrypted. Sign in to read it: %url</source>
+        <translation>Hierdie waarde is geënkripteer. Meld aan om dit te lees: %url</translation>
+    </message>
+    <message>
+        <source>Your order %number was received. Its details are kept encrypted; read them after signing in: %url</source>
+        <translation>Jou bestelling %number is ontvang. Die besonderhede daarvan word geënkripteer bewaar; lees dit nadat jy aangemeld het: %url</translation>
     </message>
 </context>
 </TS>

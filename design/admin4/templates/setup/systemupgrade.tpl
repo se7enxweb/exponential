@@ -158,9 +158,9 @@
         <p>{'The file consistency tool checks if you have altered any of the files that came with the current installation. Altered files may be replaced by new versions that contain bugfixes, new features, etc. Make sure that you backup and then merge your changes into the new versions of the files.'|i18n( 'design/admin/setup' )}</p>
         <p class="a4-meta">{'Compares every file listed in share/filelist.md5, and in the share/filelist.md5 of each active extension that has one, with its checksum. The same check from a shell: %command'|i18n( 'design/admin/setup/systemupgrade',, hash( '%command', '<code>php bin/php/checkmanifest.php --all --extensions</code>' ) )}</p>
         <div class="a4-actions">
-            <button type="submit" class="a4-btn a4-btn-primary a4-setup-run" name="MD5CheckButton" value="{'Check file consistency'|i18n( 'design/admin/setup' )}">{'Check file consistency'|i18n( 'design/admin/setup' )}</button>
-            <button type="submit" class="a4-btn a4-btn-small" name="DownloadFileReportButton" value="csv">{'Download CSV'|i18n( 'design/admin/setup/systemupgrade' )}</button>
-            <button type="submit" class="a4-btn a4-btn-small" name="DownloadFileReportButton" value="txt">{'Download text'|i18n( 'design/admin/setup/systemupgrade' )}</button>
+            <button type="submit" class="a4-btn a4-btn-primary a4-setup-run" name="MD5CheckButton" value="{'Check file consistency'|i18n( 'design/admin/setup' )}"><span class="a4-icon a4-bi-clipboard-check" aria-hidden="true"></span>{'Check file consistency'|i18n( 'design/admin/setup' )}</button>
+            <button type="submit" class="a4-btn a4-btn-small" name="DownloadFileReportButton" value="csv"><span class="a4-icon a4-bi-download" aria-hidden="true"></span>{'Download CSV'|i18n( 'design/admin/setup/systemupgrade' )}</button>
+            <button type="submit" class="a4-btn a4-btn-small" name="DownloadFileReportButton" value="txt"><span class="a4-icon a4-bi-download" aria-hidden="true"></span>{'Download text'|i18n( 'design/admin/setup/systemupgrade' )}</button>
         </div>
     </div>
     <div class="a4-card a4-setup-upgrade-check{if eq( $current, 'database' )} is-selected{/if}">
@@ -177,8 +177,8 @@
         <p>{'Compares the tables, fields and indexes of the database with the schema that ships with Exponential and the active extensions, and shows the SQL that would bring the database in line. Nothing is run: read the SQL, make a backup, then run what you agree with yourself.'|i18n( 'design/admin/setup/systemupgrade' )}</p>
         <p class="a4-meta">{'The upgrade checking tools require a lot of system resources. They may take some time to run.'|i18n( 'design/admin/setup' )}</p>
         <div class="a4-actions">
-            <button type="submit" class="a4-btn a4-btn-primary a4-setup-run" name="DBCheckButton" value="{'Check database consistency'|i18n( 'design/admin/setup' )}">{'Check database consistency'|i18n( 'design/admin/setup' )}</button>
-            <button type="submit" class="a4-btn a4-btn-small" name="DownloadSchemaReportButton" value="sql">{'Download SQL'|i18n( 'design/admin/setup/systemupgrade' )}</button>
+            <button type="submit" class="a4-btn a4-btn-primary a4-setup-run" name="DBCheckButton" value="{'Check database consistency'|i18n( 'design/admin/setup' )}"><span class="a4-icon a4-bi-clipboard-check" aria-hidden="true"></span>{'Check database consistency'|i18n( 'design/admin/setup' )}</button>
+            <button type="submit" class="a4-btn a4-btn-small" name="DownloadSchemaReportButton" value="sql"><span class="a4-icon a4-bi-download" aria-hidden="true"></span>{'Download SQL'|i18n( 'design/admin/setup/systemupgrade' )}</button>
         </div>
     </div>
 </div>

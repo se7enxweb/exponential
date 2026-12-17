@@ -668,6 +668,42 @@
         <source>OK stores the class and updates its objects; Apply stores it and keeps the form open; Cancel throws away the changes and goes back to the page you came from.</source>
         <translation>"ठीक" आ क्लासखौ रैखा आरो बेनि बस्तुफोरखौ सोलोंथाय खालाम; "लागाव" आ बेखौ रैखा आरो फर्मखौ खोलनानै थाफाय; "बन्द" आ सोलोंथायनायखौ नायजा खालाम आरो नों सिगांनि फोथाआव खेबसे.</translation>
     </message>
+    <message>
+        <source>Removing fields changes the API contract.</source>
+        <translation>फिल्डफोरखौ बोखारनायआ API गन्थिखौ सोलायो.</translation>
+    </message>
+    <message>
+        <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
+        <translation>नों ठीक नारसोब्ला, बे फिल्डफोरा क्लासनिफ्राय ओंखारनाय जायो. बिषयबस्तु API आरो GraphQL नि क्लाइन्टफोरा बेफोरखौ उननि रिलिज सिम null फरायनाय गोजाम फिल्ड महरै दोनथुमो, बेनि उननाव बेफोरा गोमायो:</translation>
+    </message>
+    <message>
+        <source>Encrypt</source>
+        <translation>इन्क्रिप्ट खालाम</translation>
+    </message>
+    <message>
+        <source>Exact match only</source>
+        <translation>थिक सामो मोनसेल</translation>
+    </message>
+    <message>
+        <source>Not indexed</source>
+        <translation>इन्डेक्स खालामजाया</translation>
+    </message>
+    <message>
+        <source>Plain text (the index is not encrypted)</source>
+        <translation>सादा लिरनाय (इन्डेक्सआ इन्क्रिप्ट खालामजाया)</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>नायनाय</translation>
+    </message>
+    <message>
+        <source>Store the values of this attribute encrypted. Only users with the policy encryption/decrypt see them; search, sorting and object names do not use them.</source>
+        <translation>बे गुननि बेसेनफोरखौ इन्क्रिप्ट खालामनानै रैखा। निति encryption/decrypt थानाय बेबहार खालामग्राफोरानो बेखौ नुनो हायो; नायनाय, सर्ट खालामनाय आरो मुवा मुंफोरा बेखौ बाहायाखै।</translation>
+    </message>
+    <message>
+        <source>What the search index gets of an encrypted value.</source>
+        <translation>इन्क्रिप्ट खालामनाय बेसेननिफ्राय नायनाय इन्डेक्सआ मा मोनो।</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>
@@ -15528,6 +15564,14 @@ Note: The packages will not be uninstalled.</source>
     <message>
         <source>What the installation reports to install.exponential.earth, the last report, and the switch.</source>
         <translation>इनस्टलेसनआ install.exponential.earth आव मा रिपर्ट खालामो, जोबथा रिपर्ट, आरो सुइच।</translation>
+    </message>
+    <message>
+        <source>Encrypted attributes and form submissions, the keys, the drivers, the self-test and the audit.</source>
+        <translation>इन्क्रिप्ट खालामनाय गुनफोर आरो फर्म दाखिलफोर, चाबिफोर, ड्राइभारफोर, सायखितिनि नायथि आरो अडिट।</translation>
+    </message>
+    <message>
+        <source>Encryption</source>
+        <translation>इन्क्रिप्सन</translation>
     </message>
 </context>
 <context>
@@ -55178,6 +55222,14 @@ your account.</source>
         <source>The application %application_name% has requested access to this website on your behalf.</source>
         <translation>अनुप्रयोग %application_name% आ नोंनि मुंआव बे ओयेबसाइटआव प्रबेश सोदोदों.</translation>
     </message>
+    <message>
+        <source>After you authorize it, you are sent back to %target.</source>
+        <translation>नोंथाङा बेखौ अनुमति होनायनि उनाव, नोंथांखौ %target आव फिन दैथाय होनाय जागोन।</translation>
+    </message>
+    <message>
+        <source>an app on this device</source>
+        <translation>बे डिभाइसआव मोनसे एप</translation>
+    </message>
 </context>
 <context>
     <name>extension/oauth/authorize</name>
@@ -62145,6 +62197,42 @@ You will need to change the class of the node by using the swap functionality.</
         <source>The endpoint URI must be an absolute address, such as https://app.example.com/callback.</source>
         <translation>एन्डपोइन्ट URI आ गोसोनै ठिकाना जानो गोनां, थंगोनो https://app.example.com/callback.</translation>
     </message>
+    <message>
+        <source>Client type</source>
+        <translation>क्लाएन्ट रोखोम</translation>
+    </message>
+    <message>
+        <source>Confidential: a server application that keeps a client secret</source>
+        <translation>गुप्त: क्लाएन्ट गुबुन दोनथा सार्भार एप्लिकेसन</translation>
+    </message>
+    <message>
+        <source>Public: a mobile, desktop or browser application without a secret</source>
+        <translation>पाब्लिक: गुबुन गैयि मबाइल, डेस्कटप एबा ब्राउजार एप्लिकेसन</translation>
+    </message>
+    <message>
+        <source>A public client has no secret and must sign users in with PKCE (S256). Choose it for apps installed on devices and for single-page web applications. The type cannot be changed later.</source>
+        <translation>पाब्लिक क्लाएन्टआ गुबुन गैया आरो बेयो बाहायगिरिफोरखौ PKCE (S256) जों साइन इन खालामहोनांगोन। डिभाइसफोराव इनस्टल खालामनाय एपफोर आरो मोनसे बिलाइनि वेब एप्लिकेसनफोरनि थाखाय बेखौ सायख। रोखोमखौ उननाव सोलायनो हाया।</translation>
+    </message>
+    <message>
+        <source>Leave empty for a random identifier. A public application that is the same everywhere, such as the Exponential App, uses a fixed one (exponential-app): 3 to 64 letters, digits, dots, hyphens or underscores.</source>
+        <translation>गावआरि चिन्हानि थाखाय लांदां दोन। जायगा गासैयाव मोनफारि पाब्लिक एप्लिकेसन, बिदि Exponential App, मोनसे थिर चिन्हा बाहायो (exponential-app): 3 निफ्राय 64 हांखो, अनजिमा, बिन्दु, हाइफेन एबा आन्डारस्कर।</translation>
+    </message>
+    <message>
+        <source>Redirect URIs</source>
+        <translation>फिनसोनाय URI</translation>
+    </message>
+    <message>
+        <source>One address per line. Authorization codes and tokens are only ever sent to one of these addresses, compared exactly; an http address on 127.0.0.1 or [::1] matches with any port (desktop applications). A public client may use https, a loopback address or a scheme in reverse domain order, such as com.example.app:/oauth/callback.</source>
+        <translation>सारि मोनसेआव मोनसे थाखो। बिहुंनाय कड आरो टकेनफोरखौ बे थाखोफोर निफ्राय मोनसेआवनो दैथाय दैथाय रुजुनानै दाखिल होनाय जायो; 127.0.0.1 एबा [::1] आव http थाखोआ जायखिजाया पर्ट जों गोरोबो (डेस्कटप एप्लिकेसनफोर)। पाब्लिक क्लाएन्टआ https, लुपबेक थाखो एबा उल्था डमेन फारियाव स्किम बाहायनो हायो, बिदि com.example.app:/oauth/callback।</translation>
+    </message>
+    <message>
+        <source>None: a public client (PKCE with S256)</source>
+        <translation>मुं: पाब्लिक क्लाएन्ट (S256 जों PKCE)</translation>
+    </message>
+    <message>
+        <source>Name the application, choose its type and give the addresses it receives users back at after they authorized it. Its client identifier and, for a confidential client, its secret are made when you store it, and shown on its page.</source>
+        <translation>एप्लिकेसनखौ मुं हो, बेनि रोखोमखौ सायख आरो बाहायगिरिफोरा बिहुंनायनि उनाव बेयो बिसोरखौ फिन दैथाय होनाय थाखोफोरखौ हो। बेनि क्लाएन्ट चिन्हा आरो, गुप्त क्लाएन्टनि थाखाय, बेनि गुबुनखौ थिना दोननायाव सोरजियो आरो बेनि बिलाइआव दिन्थियो।</translation>
+    </message>
 </context>
 <context>
     <name>design/standard/apikey</name>
@@ -62419,6 +62507,22 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>The key "%name" is revoked. Requests with it are refused from now on.</source>
         <translation>साबि "%name" नाजा जादों. बेजों सुनायफोर उननिफ्राय नाजादों जायो.</translation>
+    </message>
+    <message>
+        <source>Content classes</source>
+        <translation>बिषयबस्तु क्लासफोर</translation>
+    </message>
+    <message>
+        <source>Sections</source>
+        <translation>सेक्सनफोर</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every class you may read. Chosen: only these, in every API and in the contract the key reads.</source>
+        <translation>जेबो सायखखाया: साबियाव नों फरायनो हानाय गासैबो क्लासाव सौहैयो. सायखनाय: बेफोरखौल&apos;, गासै API आरो साबियाव फरायनाय गन्थियाव.</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every section you may read. Chosen: only content in these sections.</source>
+        <translation>जेबो सायखखाया: साबियाव नों फरायनो हानाय गासैबो सेक्सनाव सौहैयो. सायखनाय: बे सेक्सनफोराव थानाय बिषयबस्तुखौल&apos;.</translation>
     </message>
 </context>
 <context>
@@ -87925,6 +88029,580 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>The setting could not be written to %file.</source>
         <translation>सेटिंखौ %file आव लिरनो हायाखै।</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/encryption</name>
+    <message>
+        <source>%count checks failed</source>
+        <translation>%count नायथि गोरोन्थि जायाखै</translation>
+    </message>
+    <message>
+        <source>%count orders wait: ./console exp:encryption:shop:reencrypt --shop=%siteaccess --apply</source>
+        <translation>%count अर्डारफोरा नेथ'गासिनो दं: ./console exp:encryption:shop:reencrypt --shop=%siteaccess --apply</translation>
+    </message>
+    <message>
+        <source>%count orders were rewritten.</source>
+        <translation>%count अर्डारफोरखौ गोदान महरै लिरजाबाय।</translation>
+    </message>
+    <message>
+        <source>%count records</source>
+        <translation>%count रेकर्ड</translation>
+    </message>
+    <message>
+        <source>%days days</source>
+        <translation>%days सान</translation>
+    </message>
+    <message>
+        <source>A notice with a link</source>
+        <translation>लिंक थानाय मोनसे सोदोब</translation>
+    </message>
+    <message>
+        <source>Account data: name, e-mail, addresses, phone, company, VAT id</source>
+        <translation>एकाउन्टनि डाटा: मुं, इ-मेल, थाखोफोर, फोन, कम्पानी, VAT आइडि</translation>
+    </message>
+    <message>
+        <source>Add a public key</source>
+        <translation>मोनसे पाब्लिक की दाजाब</translation>
+    </message>
+    <message>
+        <source>Add the key</source>
+        <translation>चाबिखौ दाजाब</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>गासैबो</translation>
+    </message>
+    <message>
+        <source>An OpenPGP public key block, an SSH public key line (ssh-ed25519 or ssh-rsa) or an X.509 certificate (PEM). Never a private key.</source>
+        <translation>मोनसे OpenPGP पाब्लिक की ब्लक, मोनसे SSH पाब्लिक की सारि (ssh-ed25519 एबा ssh-rsa) एबा मोनसे X.509 सार्टिफिकेट (PEM)। जेबियाबो प्राइभेट चाबि नङा।</translation>
+    </message>
+    <message>
+        <source>As rendered</source>
+        <translation>दिन्थिनाय बादि</translation>
+    </message>
+    <message>
+        <source>Attribute</source>
+        <translation>गुन</translation>
+    </message>
+    <message>
+        <source>Audit</source>
+        <translation>अडिट</translation>
+    </message>
+    <message>
+        <source>Back up the secret store key</source>
+        <translation>गुप्त जमा थाननि चाबिनि ब्याकआप ला</translation>
+    </message>
+    <message>
+        <source>Check</source>
+        <translation>नायथि</translation>
+    </message>
+    <message>
+        <source>Choose a driver and a kind of key.</source>
+        <translation>मोनसे ड्राइभार आरो चाबिनि रोखोम सायख'।</translation>
+    </message>
+    <message>
+        <source>Choose the kind of key and paste its public part.</source>
+        <translation>चाबिनि रोखोम सायख' आरो बेनि पाब्लिक बाहागोखौ पेस्ट खालाम।</translation>
+    </message>
+    <message>
+        <source>Class</source>
+        <translation>क्लास</translation>
+    </message>
+    <message>
+        <source>Class attributes, form submissions and values of extensions stored encrypted, readable only with the policy encryption/decrypt. The keys live in the secret store.</source>
+        <translation>क्लास गुनफोर, फर्म दाखिलफोर आरो एक्सटेन्सननि बेसेनफोरखौ इन्क्रिप्ट खालामनानै रैखाजायो, निति encryption/decrypt थाब्लानो फरायनो हायो। चाबिफोरा गुप्त जमा थानआव थायो।</translation>
+    </message>
+    <message>
+        <source>Context</source>
+        <translation>कन्टेक्स्ट</translation>
+    </message>
+    <message>
+        <source>Create the tables</source>
+        <translation>टेबुलफोरखौ सोरजि</translation>
+    </message>
+    <message>
+        <source>Default driver</source>
+        <translation>डिफल्ट ड्राइभार</translation>
+    </message>
+    <message>
+        <source>Detail</source>
+        <translation>बिस्था</translation>
+    </message>
+    <message>
+        <source>Does</source>
+        <translation>मा खालामो</translation>
+    </message>
+    <message>
+        <source>Driver</source>
+        <translation>ड्राइभार</translation>
+    </message>
+    <message>
+        <source>Drivers</source>
+        <translation>ड्राइभारफोर</translation>
+    </message>
+    <message>
+        <source>E-mail search</source>
+        <translation>इ-मेल नायनाय</translation>
+    </message>
+    <message>
+        <source>Encrypt the orders of this siteaccess</source>
+        <translation>बे साइट-प्रबेशनि अर्डारफोरखौ इन्क्रिप्ट खालाम</translation>
+    </message>
+    <message>
+        <source>Encrypted class attributes</source>
+        <translation>इन्क्रिप्ट खालामनाय क्लास गुनफोर</translation>
+    </message>
+    <message>
+        <source>Encryption</source>
+        <translation>इन्क्रिप्सन</translation>
+    </message>
+    <message>
+        <source>Encryption audit</source>
+        <translation>इन्क्रिप्सन अडिट</translation>
+    </message>
+    <message>
+        <source>Enter your password to change the shop encryption.</source>
+        <translation>दोकान इन्क्रिप्सनखौ सोलायनो नोंथांनि पासओयार्डखौ हाबहो।</translation>
+    </message>
+    <message>
+        <source>Every check passed</source>
+        <translation>गासै नायथिफोरा गोरोन्थि जायो</translation>
+    </message>
+    <message>
+        <source>Exact match only (customer list and lookups keep working)</source>
+        <translation>थिक सामो मोनसेल (बायग्रा लिस्ट आरो नायनायफोरा खामानि मावनो थायो)</translation>
+    </message>
+    <message>
+        <source>Extra data of the account handler</source>
+        <translation>एकाउन्ट हेन्डलारनि गोबां डाटा</translation>
+    </message>
+    <message>
+        <source>Fields</source>
+        <translation>फिल्डफोर</translation>
+    </message>
+    <message>
+        <source>Fingerprint</source>
+        <translation>फिंगारप्रिन्ट</translation>
+    </message>
+    <message>
+        <source>Id</source>
+        <translation>आइडि</translation>
+    </message>
+    <message>
+        <source>If I switch it off: yes, decrypt the stored orders of this siteaccess</source>
+        <translation>जुदि आं बेखौ बन्द खालामो: नंगौ, बे साइट-प्रबेशनि रैखाजानाय अर्डारफोरखौ डिक्रिप्ट खालाम</translation>
+    </message>
+    <message>
+        <source>Key</source>
+        <translation>चाबि</translation>
+    </message>
+    <message>
+        <source>Key pair</source>
+        <translation>चाबि जरा</translation>
+    </message>
+    <message>
+        <source>Keys</source>
+        <translation>चाबिफोर</translation>
+    </message>
+    <message>
+        <source>Keys made, settings changed, values re-encrypted, and a summary of the decryptions of each request. Never a value, a key or an envelope. The same lines are in %file.</source>
+        <translation>सोरजिनाय चाबिफोर, सोलायनाय सेटिंफोर, गोदानै इन्क्रिप्ट खालामनाय बेसेनफोर, आरो फोरोमबो रिकुएस्टनि डिक्रिप्सननि सारांस। जेबियाबो मोनसे बेसेन, मोनसे चाबि एबा मोनसे खाम नङा। रोखोमसे सारिफोरा %file आव दं।</translation>
+    </message>
+    <message>
+        <source>Kind</source>
+        <translation>रोखोम</translation>
+    </message>
+    <message>
+        <source>Label</source>
+        <translation>लेबेल</translation>
+    </message>
+    <message>
+        <source>Made</source>
+        <translation>सोरजिनाय</translation>
+    </message>
+    <message>
+        <source>Make a key</source>
+        <translation>मोनसे चाबि सोरजि</translation>
+    </message>
+    <message>
+        <source>Make the key</source>
+        <translation>चाबिखौ सोरजि</translation>
+    </message>
+    <message>
+        <source>My encryption keys</source>
+        <translation>आंनि इन्क्रिप्सन चाबिफोर</translation>
+    </message>
+    <message>
+        <source>No class attribute is encrypted yet.</source>
+        <translation>दासिम जेबो क्लास गुनखौ इन्क्रिप्ट खालामाखै।</translation>
+    </message>
+    <message>
+        <source>No key yet. The site key is made on the first encryption.</source>
+        <translation>दासिम चाबि गैया। साइट चाबिखौ गिबि इन्क्रिप्सनआव सोरजिनो।</translation>
+    </message>
+    <message>
+        <source>No record yet.</source>
+        <translation>दासिम रेकर्ड गैया।</translation>
+    </message>
+    <message>
+        <source>Not a public key of that kind.</source>
+        <translation>बे रोखोमनि पाब्लिक की नङा।</translation>
+    </message>
+    <message>
+        <source>Not kept</source>
+        <translation>रैखाजायाखै</translation>
+    </message>
+    <message>
+        <source>Noted: the secret store key is backed up.</source>
+        <translation>लिरथाबाय: गुप्त जमा थाननि चाबिनि ब्याकआप लानाय जाबाय।</translation>
+    </message>
+    <message>
+        <source>Operation</source>
+        <translation>खामानि</translation>
+    </message>
+    <message>
+        <source>Option texts of basket and order items (e.g. an engraving)</source>
+        <translation>बास्केट आरो अर्डार मुवाफोरनि अपसन लिरनायफोर (जेरै मोनसे बारखान्थि)</translation>
+    </message>
+    <message>
+        <source>Order mails</source>
+        <translation>अर्डार मेलफोर</translation>
+    </message>
+    <message>
+        <source>Order mails to receivers without a key</source>
+        <translation>चाबि गैयै मोनग्राफोरनि अर्डार मेलफोर</translation>
+    </message>
+    <message>
+        <source>Owner</source>
+        <translation>मालिक</translation>
+    </message>
+    <message>
+        <source>PHP</source>
+        <translation>PHP</translation>
+    </message>
+    <message>
+        <source>Pages with decrypted values</source>
+        <translation>डिक्रिप्ट खालामनाय बेसेन थानाय बिखंफोर</translation>
+    </message>
+    <message>
+        <source>Public key</source>
+        <translation>पाब्लिक की</translation>
+    </message>
+    <message>
+        <source>Remove personal data after (days, 0: keep)</source>
+        <translation>सानफोर उनाव सायखितिनि डाटाखौ आगाय (सान, 0: रैखा)</translation>
+    </message>
+    <message>
+        <source>Result</source>
+        <translation>फलाफल</translation>
+    </message>
+    <message>
+        <source>Retention</source>
+        <translation>रैखानाय</translation>
+    </message>
+    <message>
+        <source>Retire</source>
+        <translation>जिरायहो</translation>
+    </message>
+    <message>
+        <source>Revoke</source>
+        <translation>नाहाय लाफिन</translation>
+    </message>
+    <message>
+        <source>Run the self-test</source>
+        <translation>सायखितिनि नायथि खालाम</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>रैखा</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>नायनाय</translation>
+    </message>
+    <message>
+        <source>Secret</source>
+        <translation>गुप्त</translation>
+    </message>
+    <message>
+        <source>Secret parts are in the secret store and never shown. A retired key still decrypts what it encrypted.</source>
+        <translation>गुप्त बाहागोफोरा गुप्त जमा थानआव थायो आरो जेबियाबो दिन्थियाखै। जिरायहोनाय चाबिया बियो इन्क्रिप्ट खालामनायखौ थाबोबो डिक्रिप्ट खालामो।</translation>
+    </message>
+    <message>
+        <source>Secret store</source>
+        <translation>गुप्त जमा थान</translation>
+    </message>
+    <message>
+        <source>Secret: encrypts and decrypts (the site key). Key pair: anyone with the public part encrypts, only this site decrypts. Signing: signatures.</source>
+        <translation>गुप्त: इन्क्रिप्ट आरो डिक्रिप्ट खालामो (साइट चाबि)। चाबि जरा: पाब्लिक बाहागो थानाय जेबोबो इन्क्रिप्ट खालामनो हायो, बे साइटानो डिक्रिप्ट खालामो। साइन: साइनफोर।</translation>
+    </message>
+    <message>
+        <source>Self-test</source>
+        <translation>सायखितिनि नायथि</translation>
+    </message>
+    <message>
+        <source>Setup</source>
+        <translation>सेटआप</translation>
+    </message>
+    <message>
+        <source>Shop encryption</source>
+        <translation>दोकान इन्क्रिप्सन</translation>
+    </message>
+    <message>
+        <source>Shop encryption of %siteaccess</source>
+        <translation>%siteaccess नि दोकान इन्क्रिप्सन</translation>
+    </message>
+    <message>
+        <source>Signing</source>
+        <translation>साइन</translation>
+    </message>
+    <message>
+        <source>Site key</source>
+        <translation>साइट चाबि</translation>
+    </message>
+    <message>
+        <source>Siteaccess</source>
+        <translation>साइट-प्रबेश</translation>
+    </message>
+    <message>
+        <source>Siteaccesses</source>
+        <translation>साइट-प्रबेशफोर</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>थासारि</translation>
+    </message>
+    <message>
+        <source>Switching off decrypts the stored orders of %siteaccess. Tick the confirmation to do it.</source>
+        <translation>बन्द खालामब्ला %siteaccess नि रैखाजानाय अर्डारफोरा डिक्रिप्ट जायो। बेखौ खालामनो थारथि खालामनायखौ टिक खालाम।</translation>
+    </message>
+    <message>
+        <source>Switching on encrypts the existing orders too, in the background when the job queue runs. Payment gateways and order mails get the order before it is stored.</source>
+        <translation>खेवब्ला दङा अर्डारफोरबो इन्क्रिप्ट जायो, जब लाइना खावब्ला उनथिं। पेमेन्ट गेटवे आरो अर्डार मेलफोरा अर्डारखौ रैखाजानायनि सिगाङाव मोनो।</translation>
+    </message>
+    <message>
+        <source>Tables are missing</source>
+        <translation>टेबुलफोर गोमाबाय</translation>
+    </message>
+    <message>
+        <source>That is a private key. Paste only the public key; keep the private key to yourself.</source>
+        <translation>बेयो मोनसे प्राइभेट चाबि। पाब्लिक की खौल' पेस्ट खालाम; प्राइभेट चाबिखौ नोंथांनि आव रैखा।</translation>
+    </message>
+    <message>
+        <source>The encryption system needs its tables and the secret store. ./console exp:upgrade --apply creates them, or:</source>
+        <translation>इन्क्रिप्सन सिस्टेमआ बेनि टेबुलफोर आरो गुप्त जमा थाननि गोनांथि मोनो। ./console exp:upgrade --apply बेफोरखौ सोरजियो, एबा:</translation>
+    </message>
+    <message>
+        <source>The existing orders are rewritten in the background (Setup &gt; Job queue).</source>
+        <translation>दङा अर्डारफोरखौ उनथिं गोदानै लिरजायो (सेटआप &gt; जब लाइन)।</translation>
+    </message>
+    <message>
+        <source>The key %id is retired: it still decrypts what it encrypted, nothing new is encrypted with it.</source>
+        <translation>चाबि %id खौ जिरायहोबाय: बियो इन्क्रिप्ट खालामनायखौ थाबोबो डिक्रिप्ट खालामो, बेजों जेबो गोदान इन्क्रिप्ट खालामाखै।</translation>
+    </message>
+    <message>
+        <source>The key %id was added.</source>
+        <translation>चाबि %id खौ दाजाबबाय।</translation>
+    </message>
+    <message>
+        <source>The key %id was made. Its secret part is in the secret store: back up the secret store key with the database.</source>
+        <translation>चाबि %id खौ सोरजिबाय। बेनि गुप्त बाहागोआ गुप्त जमा थानआव दं: डाटाबेसजों लोगोसे गुप्त जमा थाननि चाबिनि ब्याकआप ला।</translation>
+    </message>
+    <message>
+        <source>The key %id was revoked: nothing is encrypted to it any more.</source>
+        <translation>चाबि %id खौ नाहाय लाफिनबाय: बेनि थाखाय जेबो इन्क्रिप्ट खालामा।</translation>
+    </message>
+    <message>
+        <source>The key %key was made automatically. Every encrypted value depends on the secret store key (EXP_SECRET_KEY or var/secrets/exp_secret.key): keep a copy of it with every database backup, in a safe place of its own.</source>
+        <translation>चाबि %key खौ गावआरि सोरजिबाय। फोरोमबो इन्क्रिप्ट खालामनाय बेसेना गुप्त जमा थाननि चाबि (EXP_SECRET_KEY एबा var/secrets/exp_secret.key) आव सोनारथि। फोरोमबो डाटाबेस ब्याकआपजों लोगोसे बेनि मोनसे कपि गावनि रैखाथि थानआव रैखा।</translation>
+    </message>
+    <message>
+        <source>The key could not be kept.</source>
+        <translation>चाबिखौ रैखानो हायाखै।</translation>
+    </message>
+    <message>
+        <source>The key could not be made: %reason</source>
+        <translation>चाबिखौ सोरजिनो हायाखै: %reason</translation>
+    </message>
+    <message>
+        <source>The key is backed up</source>
+        <translation>चाबिनि ब्याकआप लानाय जाबाय</translation>
+    </message>
+    <message>
+        <source>The personal data of the orders of a shop siteaccess stored encrypted under its own key. Off by default; one switch per siteaccess.</source>
+        <translation>मोनसे दोकान साइट-प्रबेशनि अर्डारफोरनि सायखितिनि डाटाखौ बेनि गावनि चाबिजों इन्क्रिप्ट खालामनानै रैखाजायो। डिफल्टआव बन्द; फोरोमबो साइट-प्रबेशनि थाखाय मोनसे सुइच।</translation>
+    </message>
+    <message>
+        <source>The settings could not be written: %reason</source>
+        <translation>सेटिंफोरखौ लिरनो हायाखै: %reason</translation>
+    </message>
+    <message>
+        <source>The shop encryption of %siteaccess was saved.</source>
+        <translation>%siteaccess नि दोकान इन्क्रिप्सनखौ रैखाबाय।</translation>
+    </message>
+    <message>
+        <source>The siteaccess’s own key (made on first use)</source>
+        <translation>साइट-प्रबेशनि गावनि चाबि (गिबि बाहायनायाव सोरजिनाय)</translation>
+    </message>
+    <message>
+        <source>The table exp_encryption_audit is missing: ./console exp:upgrade --apply.</source>
+        <translation>टेबुल exp_encryption_audit गोमाबाय: ./console exp:upgrade --apply।</translation>
+    </message>
+    <message>
+        <source>The tables were created.</source>
+        <translation>टेबुलफोरखौ सोरजिबाय।</translation>
+    </message>
+    <message>
+        <source>Tick the box beside the key to retire it.</source>
+        <translation>चाबिखौ जिरायहोनो बेनि आगसिनाव थानाय बक्सखौ टिक खालाम।</translation>
+    </message>
+    <message>
+        <source>Time</source>
+        <translation>सोमोय</translation>
+    </message>
+    <message>
+        <source>Turned on with the Encrypt checkbox of the class edit. ./console exp:encryption:reencrypt --class-attribute=&lt;id&gt; --apply encrypts the values stored before.</source>
+        <translation>क्लास सुजुनायाव इन्क्रिप्ट खालाम चेकबक्सजों खेवनाय। ./console exp:encryption:reencrypt --class-attribute=&lt;id&gt; --apply सिगाङाव रैखाजानाय बेसेनफोरखौ इन्क्रिप्ट खालामो।</translation>
+    </message>
+    <message>
+        <source>User</source>
+        <translation>बेबहार खालामग्रा</translation>
+    </message>
+    <message>
+        <source>Uses</source>
+        <translation>बाहायो</translation>
+    </message>
+    <message>
+        <source>Values</source>
+        <translation>बेसेनफोर</translation>
+    </message>
+    <message>
+        <source>When</source>
+        <translation>माब्लाबा</translation>
+    </message>
+    <message>
+        <source>Yes, retire %id</source>
+        <translation>नंगौ, %id खौ जिरायहो</translation>
+    </message>
+    <message>
+        <source>You have no key yet.</source>
+        <translation>नोंथांनि दासिम चाबि गैया।</translation>
+    </message>
+    <message>
+        <source>Your password (verify it’s you)</source>
+        <translation>नोंथांनि पासओयार्ड (नोंथांनो नंगौ नामा थारथि खालाम)</translation>
+    </message>
+    <message>
+        <source>Your public keys: mail and values for you are encrypted to them, and only you can read them with your private key.</source>
+        <translation>नोंथांनि पाब्लिक कीफोर: नोंथांनि थाखाय मेल आरो बेसेनफोरखौ बेफोरनि थाखाय इन्क्रिप्ट खालामो, आरो नोंथांनि प्राइभेट चाबिजों नोंथांनोसो बेखौ फरायनो हायो।</translation>
+    </message>
+    <message>
+        <source>active</source>
+        <translation>सक्रिय</translation>
+    </message>
+    <message>
+        <source>and the table exp_encryption_audit</source>
+        <translation>आरो टेबुल exp_encryption_audit</translation>
+    </message>
+    <message>
+        <source>as rendered</source>
+        <translation>दिन्थिनाय बादि</translation>
+    </message>
+    <message>
+        <source>available</source>
+        <translation>मोनो हायो</translation>
+    </message>
+    <message>
+        <source>cached like any page</source>
+        <translation>जेकोनो बिखंनि बादि कैस खालामजायो</translation>
+    </message>
+    <message>
+        <source>encrypted or notice</source>
+        <translation>इन्क्रिप्ट खालामनाय एबा सोदोब</translation>
+    </message>
+    <message>
+        <source>exact match only</source>
+        <translation>थिक सामो मोनसेल</translation>
+    </message>
+    <message>
+        <source>fail</source>
+        <translation>गोरोन्थि जायाखै</translation>
+    </message>
+    <message>
+        <source>kept</source>
+        <translation>रैखाजानाय</translation>
+    </message>
+    <message>
+        <source>kept by no cache</source>
+        <translation>जेबो कैसआ रैखाया</translation>
+    </message>
+    <message>
+        <source>kept by the browser only</source>
+        <translation>ब्राउजारानो रैखायो</translation>
+    </message>
+    <message>
+        <source>key file</source>
+        <translation>चाबि फाइल</translation>
+    </message>
+    <message>
+        <source>made on the first encryption</source>
+        <translation>गिबि इन्क्रिप्सनआव सोरजिनाय</translation>
+    </message>
+    <message>
+        <source>missing</source>
+        <translation>गोमाबाय</translation>
+    </message>
+    <message>
+        <source>not available</source>
+        <translation>मोनो हायाखै</translation>
+    </message>
+    <message>
+        <source>not indexed</source>
+        <translation>इन्डेक्स खालामजाया</translation>
+    </message>
+    <message>
+        <source>off</source>
+        <translation>बन्द</translation>
+    </message>
+    <message>
+        <source>off: nothing new is encrypted</source>
+        <translation>बन्द: जेबो गोदान इन्क्रिप्ट खालामा</translation>
+    </message>
+    <message>
+        <source>on</source>
+        <translation>खेवनाय</translation>
+    </message>
+    <message>
+        <source>pass</source>
+        <translation>गोरोन्थि</translation>
+    </message>
+    <message>
+        <source>plain text</source>
+        <translation>सादा लिरनाय</translation>
+    </message>
+    <message>
+        <source>ready</source>
+        <translation>थियारि</translation>
+    </message>
+    <message>
+        <source>retired</source>
+        <translation>जिरायहोनाय</translation>
+    </message>
+    <message>
+        <source>revoked</source>
+        <translation>नाहाय लाफिननाय</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/encryption</name>
+    <message>
+        <source>This value is encrypted. Sign in to read it: %url</source>
+        <translation>बे बेसेनखौ इन्क्रिप्ट खालामजाबाय। बेखौ फरायनो साइन इन खालाम: %url</translation>
+    </message>
+    <message>
+        <source>Your order %number was received. Its details are kept encrypted; read them after signing in: %url</source>
+        <translation>नोंथांनि अर्डार %number मोनबाय। बेनि बिस्थाफोरखौ इन्क्रिप्ट खालामनानै रैखाजायो; साइन इन खालामनाय उनाव बेफोरखौ फराय: %url</translation>
     </message>
 </context>
 </TS>

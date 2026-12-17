@@ -150,6 +150,15 @@ class expGraphQLFieldMapper
                 $config[0] = $config[0]->getWrappedType();
             $description .= ' Read by signed-in requests only (null for an anonymous request).';
         }
+        if ( !empty( $attribute['retired'] ) )
+        {
+            // removed from the class (expContentApiRetiredFields): the same type, so the contract does not break; it reads
+            // null, or the empty value of a type without null, until it leaves the contract with the next release
+            $empty = expContentApiRetiredFields::emptyGraphQLValue( $config[0] );
+            $field = array( 'type' => $config[0], 'description' => $description, 'resolve' => function () use ( $empty ) { return $empty; } );
+            $field['deprecationReason'] = (string)$attribute['deprecated'];
+            return $field;
+        }
         $field = array( 'type' => $config[0], 'description' => $description, 'resolve' => $read( $config[1] ) );
         // graphql.ini DeprecatedFieldList[]: @deprecated here, deprecated: true in the OpenAPI document
         if ( isset( $attribute['deprecated'] ) && $attribute['deprecated'] !== '' )

@@ -6,6 +6,10 @@
 <p>{"The application %application_name% has requested access to this website on your behalf."|i18n(
     'extension/oauth', null, hash( '%application_name%', $application.name|wash ) )}</p>
 
+{* where the user is sent after authorizing: a web host, or an app on this device (a loopback address or a private-use
+   scheme); every public client is confirmed here on each sign-in *}
+<p>{"After you authorize it, you are sent back to %target."|i18n( 'extension/oauth',, hash( '%target', cond( $redirect_target|ne( '' ), $redirect_target, "an app on this device"|i18n( 'extension/oauth' ) ) ) )|wash}</p>
+
 <form method="post" action={$module.functions.authorize.uri|ezurl}>
     {foreach $httpParameters as $name => $value}
         <input type="hidden" name="{$name}" value="{$value|wash}" />

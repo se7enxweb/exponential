@@ -668,6 +668,42 @@
         <source>OK stores the class and updates its objects; Apply stores it and keeps the form open; Cancel throws away the changes and goes back to the page you came from.</source>
         <translation>"OK" sinfni saqlaydi va uning obyektlarini yangilaydi; "Qoʻllash" uni saqlaydi va shaklni ochiq qoldiradi; "Bekor qilish" oʻzgarishlarni tashlab yuboradi va siz kelgan sahifaga qaytaradi.</translation>
     </message>
+    <message>
+        <source>Removing fields changes the API contract.</source>
+        <translation>Maydonlarni olib tashlash API shartnomasini oʻzgartiradi.</translation>
+    </message>
+    <message>
+        <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
+        <translation>OK tugmasini bosganingizda bu maydonlar sinfdan chiqariladi. Kontent API va GraphQL mijozlari ularni keyingi relizgacha null qaytaradigan eskirgan maydonlar sifatida saqlaydi, keyin ular yoʻqoladi:</translation>
+    </message>
+    <message>
+        <source>Encrypt</source>
+        <translation>Shifrlash</translation>
+    </message>
+    <message>
+        <source>Exact match only</source>
+        <translation>Faqat aniq moslik</translation>
+    </message>
+    <message>
+        <source>Not indexed</source>
+        <translation>Indekslanmagan</translation>
+    </message>
+    <message>
+        <source>Plain text (the index is not encrypted)</source>
+        <translation>Oddiy matn (indeks shifrlanmagan)</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Qidiruv</translation>
+    </message>
+    <message>
+        <source>Store the values of this attribute encrypted. Only users with the policy encryption/decrypt see them; search, sorting and object names do not use them.</source>
+        <translation>Ushbu atribut qiymatlarini shifrlangan holda saqlash. Ularni faqat encryption/decrypt siyosatiga ega foydalanuvchilar koʻradi; qidiruv, saralash va obyekt nomlari ulardan foydalanmaydi.</translation>
+    </message>
+    <message>
+        <source>What the search index gets of an encrypted value.</source>
+        <translation>Qidiruv indeksi shifrlangan qiymatdan nimani oladi.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>
@@ -15528,6 +15564,14 @@ Eslatma: paketlar oʻchirib tashlanmaydi.</translation>
     <message>
         <source>What the installation reports to install.exponential.earth, the last report, and the switch.</source>
         <translation>O‘rnatma install.exponential.earth manziliga nimalarni xabar qilishi, oxirgi hisobot va yoqish/o‘chirish tugmasi.</translation>
+    </message>
+    <message>
+        <source>Encrypted attributes and form submissions, the keys, the drivers, the self-test and the audit.</source>
+        <translation>Shifrlangan atributlar va forma yuborishlari, kalitlar, drayverlar, oʻz-oʻzini sinash va audit.</translation>
+    </message>
+    <message>
+        <source>Encryption</source>
+        <translation>Shifrlash</translation>
     </message>
 </context>
 <context>
@@ -55178,6 +55222,14 @@ shu xatdagi yoʻriqnomaga amal qiling.</translation>
         <source>The application %application_name% has requested access to this website on your behalf.</source>
         <translation>%application_name% ilovasi Sizning nomingizdan ushbu veb-saytga kirishni soʻradi.</translation>
     </message>
+    <message>
+        <source>After you authorize it, you are sent back to %target.</source>
+        <translation>Unga ruxsat berganingizdan soʻng, siz %target manziliga qaytarilasiz.</translation>
+    </message>
+    <message>
+        <source>an app on this device</source>
+        <translation>ushbu qurilmadagi ilova</translation>
+    </message>
 </context>
 <context>
     <name>extension/oauth/authorize</name>
@@ -62145,6 +62197,42 @@ Tugunning sinfini almashtirish funksiyasi yordamida oʻzgartirishingiz kerak bo�
         <source>The endpoint URI must be an absolute address, such as https://app.example.com/callback.</source>
         <translation>Oxirgi nuqta URI mutlaq manzil boʻlishi kerak, masalan https://app.example.com/callback.</translation>
     </message>
+    <message>
+        <source>Client type</source>
+        <translation>Mijoz turi</translation>
+    </message>
+    <message>
+        <source>Confidential: a server application that keeps a client secret</source>
+        <translation>Maxfiy: mijoz sirini saqlaydigan server ilovasi</translation>
+    </message>
+    <message>
+        <source>Public: a mobile, desktop or browser application without a secret</source>
+        <translation>Ochiq: siri boʻlmagan mobil, ish stoli yoki brauzer ilovasi</translation>
+    </message>
+    <message>
+        <source>A public client has no secret and must sign users in with PKCE (S256). Choose it for apps installed on devices and for single-page web applications. The type cannot be changed later.</source>
+        <translation>Ochiq mijozning siri yoʻq va u foydalanuvchilarni PKCE (S256) bilan kiritishi kerak. Uni qurilmalarga oʻrnatiladigan ilovalar va bir sahifali veb-ilovalar uchun tanlang. Turini keyinroq oʻzgartirib boʻlmaydi.</translation>
+    </message>
+    <message>
+        <source>Leave empty for a random identifier. A public application that is the same everywhere, such as the Exponential App, uses a fixed one (exponential-app): 3 to 64 letters, digits, dots, hyphens or underscores.</source>
+        <translation>Tasodifiy identifikator uchun boʻsh qoldiring. Hamma joyda bir xil boʻlgan ochiq ilova, masalan Exponential App, doimiy identifikatordan foydalanadi (exponential-app): 3 dan 64 tagacha harf, raqam, nuqta, defis yoki pastki chiziq.</translation>
+    </message>
+    <message>
+        <source>Redirect URIs</source>
+        <translation>Qayta yoʻnaltirish URI manzillari</translation>
+    </message>
+    <message>
+        <source>One address per line. Authorization codes and tokens are only ever sent to one of these addresses, compared exactly; an http address on 127.0.0.1 or [::1] matches with any port (desktop applications). A public client may use https, a loopback address or a scheme in reverse domain order, such as com.example.app:/oauth/callback.</source>
+        <translation>Har bir qatorda bitta manzil. Avtorizatsiya kodlari va tokenlar faqat shu manzillardan biriga yuboriladi, aniq solishtiriladi; 127.0.0.1 yoki [::1] dagi http manzil istalgan port bilan mos keladi (ish stoli ilovalari). Ochiq mijoz https, loopback manzil yoki teskari domen tartibidagi sxemadan foydalanishi mumkin, masalan com.example.app:/oauth/callback.</translation>
+    </message>
+    <message>
+        <source>None: a public client (PKCE with S256)</source>
+        <translation>Yoʻq: ochiq mijoz (S256 bilan PKCE)</translation>
+    </message>
+    <message>
+        <source>Name the application, choose its type and give the addresses it receives users back at after they authorized it. Its client identifier and, for a confidential client, its secret are made when you store it, and shown on its page.</source>
+        <translation>Ilovaga nom bering, turini tanlang va foydalanuvchilar ruxsat berganidan keyin ularni qaytaradigan manzillarni kiriting. Uning mijoz identifikatori va maxfiy mijoz uchun siri saqlaganingizda yaratiladi va uning sahifasida koʻrsatiladi.</translation>
+    </message>
 </context>
 <context>
     <name>design/standard/apikey</name>
@@ -62419,6 +62507,22 @@ Tugunning sinfini almashtirish funksiyasi yordamida oʻzgartirishingiz kerak bo�
     <message>
         <source>The key "%name" is revoked. Requests with it are refused from now on.</source>
         <translation>"%name" kaliti qaytarib olindi. U bilan soʻrovlar bundan buyon rad etiladi.</translation>
+    </message>
+    <message>
+        <source>Content classes</source>
+        <translation>Kontent sinflari</translation>
+    </message>
+    <message>
+        <source>Sections</source>
+        <translation>Boʻlimlar</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every class you may read. Chosen: only these, in every API and in the contract the key reads.</source>
+        <translation>Hech narsa tanlanmagan: kalit siz oʻqiy oladigan barcha sinflarga kira oladi. Tanlangan: faqat shular, barcha API larda va kalit oʻqiydigan shartnomada.</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every section you may read. Chosen: only content in these sections.</source>
+        <translation>Hech narsa tanlanmagan: kalit siz oʻqiy oladigan barcha boʻlimlarga kira oladi. Tanlangan: faqat shu boʻlimlardagi kontent.</translation>
     </message>
 </context>
 <context>
@@ -87925,6 +88029,580 @@ Tugunning sinfini almashtirish funksiyasi yordamida oʻzgartirishingiz kerak bo�
     <message>
         <source>The setting could not be written to %file.</source>
         <translation>Sozlamani %file fayliga yozib bo‘lmadi.</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/encryption</name>
+    <message>
+        <source>%count checks failed</source>
+        <translation>%count ta tekshiruv muvaffaqiyatsiz</translation>
+    </message>
+    <message>
+        <source>%count orders wait: ./console exp:encryption:shop:reencrypt --shop=%siteaccess --apply</source>
+        <translation>%count ta buyurtma kutmoqda: ./console exp:encryption:shop:reencrypt --shop=%siteaccess --apply</translation>
+    </message>
+    <message>
+        <source>%count orders were rewritten.</source>
+        <translation>%count ta buyurtma qayta yozildi.</translation>
+    </message>
+    <message>
+        <source>%count records</source>
+        <translation>%count ta yozuv</translation>
+    </message>
+    <message>
+        <source>%days days</source>
+        <translation>%days kun</translation>
+    </message>
+    <message>
+        <source>A notice with a link</source>
+        <translation>Havolali bildirishnoma</translation>
+    </message>
+    <message>
+        <source>Account data: name, e-mail, addresses, phone, company, VAT id</source>
+        <translation>Hisob maʼlumotlari: ism, e-pochta, manzillar, telefon, kompaniya, QQS raqami</translation>
+    </message>
+    <message>
+        <source>Add a public key</source>
+        <translation>Ochiq kalit qoʻshish</translation>
+    </message>
+    <message>
+        <source>Add the key</source>
+        <translation>Kalitni qoʻshish</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Hammasi</translation>
+    </message>
+    <message>
+        <source>An OpenPGP public key block, an SSH public key line (ssh-ed25519 or ssh-rsa) or an X.509 certificate (PEM). Never a private key.</source>
+        <translation>OpenPGP ochiq kalit bloki, SSH ochiq kalit qatori (ssh-ed25519 yoki ssh-rsa) yoki X.509 sertifikati (PEM). Hech qachon yopiq kalit emas.</translation>
+    </message>
+    <message>
+        <source>As rendered</source>
+        <translation>Koʻrsatilganidek</translation>
+    </message>
+    <message>
+        <source>Attribute</source>
+        <translation>Atribut</translation>
+    </message>
+    <message>
+        <source>Audit</source>
+        <translation>Audit</translation>
+    </message>
+    <message>
+        <source>Back up the secret store key</source>
+        <translation>Maxfiy ombor kalitining zaxira nusxasini oling</translation>
+    </message>
+    <message>
+        <source>Check</source>
+        <translation>Tekshiruv</translation>
+    </message>
+    <message>
+        <source>Choose a driver and a kind of key.</source>
+        <translation>Drayver va kalit turini tanlang.</translation>
+    </message>
+    <message>
+        <source>Choose the kind of key and paste its public part.</source>
+        <translation>Kalit turini tanlang va uning ochiq qismini joylashtiring.</translation>
+    </message>
+    <message>
+        <source>Class</source>
+        <translation>Sinf</translation>
+    </message>
+    <message>
+        <source>Class attributes, form submissions and values of extensions stored encrypted, readable only with the policy encryption/decrypt. The keys live in the secret store.</source>
+        <translation>Sinf atributlari, forma yuborishlari va kengaytmalar qiymatlari shifrlangan holda saqlanadi va faqat encryption/decrypt siyosati bilan oʻqiladi. Kalitlar maxfiy omborda turadi.</translation>
+    </message>
+    <message>
+        <source>Context</source>
+        <translation>Kontekst</translation>
+    </message>
+    <message>
+        <source>Create the tables</source>
+        <translation>Jadvallarni yaratish</translation>
+    </message>
+    <message>
+        <source>Default driver</source>
+        <translation>Standart drayver</translation>
+    </message>
+    <message>
+        <source>Detail</source>
+        <translation>Tafsilot</translation>
+    </message>
+    <message>
+        <source>Does</source>
+        <translation>Nima qiladi</translation>
+    </message>
+    <message>
+        <source>Driver</source>
+        <translation>Drayver</translation>
+    </message>
+    <message>
+        <source>Drivers</source>
+        <translation>Drayverlar</translation>
+    </message>
+    <message>
+        <source>E-mail search</source>
+        <translation>E-pochta boʻyicha qidiruv</translation>
+    </message>
+    <message>
+        <source>Encrypt the orders of this siteaccess</source>
+        <translation>Ushbu sayt kirish nuqtasining buyurtmalarini shifrlash</translation>
+    </message>
+    <message>
+        <source>Encrypted class attributes</source>
+        <translation>Shifrlangan sinf atributlari</translation>
+    </message>
+    <message>
+        <source>Encryption</source>
+        <translation>Shifrlash</translation>
+    </message>
+    <message>
+        <source>Encryption audit</source>
+        <translation>Shifrlash auditi</translation>
+    </message>
+    <message>
+        <source>Enter your password to change the shop encryption.</source>
+        <translation>Doʻkon shifrlashini oʻzgartirish uchun parolingizni kiriting.</translation>
+    </message>
+    <message>
+        <source>Every check passed</source>
+        <translation>Barcha tekshiruvlar oʻtdi</translation>
+    </message>
+    <message>
+        <source>Exact match only (customer list and lookups keep working)</source>
+        <translation>Faqat aniq moslik (mijozlar roʻyxati va qidiruvlar ishlashda davom etadi)</translation>
+    </message>
+    <message>
+        <source>Extra data of the account handler</source>
+        <translation>Hisob ishlovchisining qoʻshimcha maʼlumotlari</translation>
+    </message>
+    <message>
+        <source>Fields</source>
+        <translation>Maydonlar</translation>
+    </message>
+    <message>
+        <source>Fingerprint</source>
+        <translation>Barmoq izi</translation>
+    </message>
+    <message>
+        <source>Id</source>
+        <translation>ID</translation>
+    </message>
+    <message>
+        <source>If I switch it off: yes, decrypt the stored orders of this siteaccess</source>
+        <translation>Agar oʻchirsam: ha, ushbu sayt kirish nuqtasining saqlangan buyurtmalarini deshifrlash</translation>
+    </message>
+    <message>
+        <source>Key</source>
+        <translation>Kalit</translation>
+    </message>
+    <message>
+        <source>Key pair</source>
+        <translation>Kalit juftligi</translation>
+    </message>
+    <message>
+        <source>Keys</source>
+        <translation>Kalitlar</translation>
+    </message>
+    <message>
+        <source>Keys made, settings changed, values re-encrypted, and a summary of the decryptions of each request. Never a value, a key or an envelope. The same lines are in %file.</source>
+        <translation>Yaratilgan kalitlar, oʻzgartirilgan sozlamalar, qayta shifrlangan qiymatlar va har bir soʻrovdagi deshifrlashlar xulosasi. Hech qachon qiymat, kalit yoki konvert emas. Xuddi shu qatorlar %file faylida ham bor.</translation>
+    </message>
+    <message>
+        <source>Kind</source>
+        <translation>Tur</translation>
+    </message>
+    <message>
+        <source>Label</source>
+        <translation>Yorliq</translation>
+    </message>
+    <message>
+        <source>Made</source>
+        <translation>Yaratilgan</translation>
+    </message>
+    <message>
+        <source>Make a key</source>
+        <translation>Kalit yaratish</translation>
+    </message>
+    <message>
+        <source>Make the key</source>
+        <translation>Kalitni yaratish</translation>
+    </message>
+    <message>
+        <source>My encryption keys</source>
+        <translation>Mening shifrlash kalitlarim</translation>
+    </message>
+    <message>
+        <source>No class attribute is encrypted yet.</source>
+        <translation>Hali hech bir sinf atributi shifrlanmagan.</translation>
+    </message>
+    <message>
+        <source>No key yet. The site key is made on the first encryption.</source>
+        <translation>Hali kalit yoʻq. Sayt kaliti birinchi shifrlashda yaratiladi.</translation>
+    </message>
+    <message>
+        <source>No record yet.</source>
+        <translation>Hali yozuv yoʻq.</translation>
+    </message>
+    <message>
+        <source>Not a public key of that kind.</source>
+        <translation>Bu shu turdagi ochiq kalit emas.</translation>
+    </message>
+    <message>
+        <source>Not kept</source>
+        <translation>Saqlanmadi</translation>
+    </message>
+    <message>
+        <source>Noted: the secret store key is backed up.</source>
+        <translation>Qayd etildi: maxfiy ombor kalitining zaxira nusxasi olingan.</translation>
+    </message>
+    <message>
+        <source>Operation</source>
+        <translation>Amal</translation>
+    </message>
+    <message>
+        <source>Option texts of basket and order items (e.g. an engraving)</source>
+        <translation>Savat va buyurtma elementlarining variant matnlari (masalan, gravyura)</translation>
+    </message>
+    <message>
+        <source>Order mails</source>
+        <translation>Buyurtma xatlari</translation>
+    </message>
+    <message>
+        <source>Order mails to receivers without a key</source>
+        <translation>Kaliti yoʻq qabul qiluvchilarga buyurtma xatlari</translation>
+    </message>
+    <message>
+        <source>Owner</source>
+        <translation>Egasi</translation>
+    </message>
+    <message>
+        <source>PHP</source>
+        <translation>PHP</translation>
+    </message>
+    <message>
+        <source>Pages with decrypted values</source>
+        <translation>Deshifrlangan qiymatli sahifalar</translation>
+    </message>
+    <message>
+        <source>Public key</source>
+        <translation>Ochiq kalit</translation>
+    </message>
+    <message>
+        <source>Remove personal data after (days, 0: keep)</source>
+        <translation>Shaxsiy maʼlumotlarni oʻchirish muddati (kun, 0: saqlash)</translation>
+    </message>
+    <message>
+        <source>Result</source>
+        <translation>Natija</translation>
+    </message>
+    <message>
+        <source>Retention</source>
+        <translation>Saqlash muddati</translation>
+    </message>
+    <message>
+        <source>Retire</source>
+        <translation>Isteʼfoga chiqarish</translation>
+    </message>
+    <message>
+        <source>Revoke</source>
+        <translation>Bekor qilish</translation>
+    </message>
+    <message>
+        <source>Run the self-test</source>
+        <translation>Oʻz-oʻzini sinashni ishga tushirish</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Saqlash</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Qidiruv</translation>
+    </message>
+    <message>
+        <source>Secret</source>
+        <translation>Maxfiy</translation>
+    </message>
+    <message>
+        <source>Secret parts are in the secret store and never shown. A retired key still decrypts what it encrypted.</source>
+        <translation>Maxfiy qismlar maxfiy omborda turadi va hech qachon koʻrsatilmaydi. Isteʼfoga chiqarilgan kalit oʻzi shifrlagan narsani hali ham deshifrlaydi.</translation>
+    </message>
+    <message>
+        <source>Secret store</source>
+        <translation>Maxfiy ombor</translation>
+    </message>
+    <message>
+        <source>Secret: encrypts and decrypts (the site key). Key pair: anyone with the public part encrypts, only this site decrypts. Signing: signatures.</source>
+        <translation>Maxfiy: shifrlaydi va deshifrlaydi (sayt kaliti). Kalit juftligi: ochiq qismga ega har kim shifrlaydi, faqat shu sayt deshifrlaydi. Imzolash: imzolar.</translation>
+    </message>
+    <message>
+        <source>Self-test</source>
+        <translation>Oʻz-oʻzini sinash</translation>
+    </message>
+    <message>
+        <source>Setup</source>
+        <translation>Sozlash</translation>
+    </message>
+    <message>
+        <source>Shop encryption</source>
+        <translation>Doʻkon shifrlashi</translation>
+    </message>
+    <message>
+        <source>Shop encryption of %siteaccess</source>
+        <translation>%siteaccess doʻkon shifrlashi</translation>
+    </message>
+    <message>
+        <source>Signing</source>
+        <translation>Imzolash</translation>
+    </message>
+    <message>
+        <source>Site key</source>
+        <translation>Sayt kaliti</translation>
+    </message>
+    <message>
+        <source>Siteaccess</source>
+        <translation>Sayt kirish nuqtasi</translation>
+    </message>
+    <message>
+        <source>Siteaccesses</source>
+        <translation>Sayt kirish nuqtalari</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Holat</translation>
+    </message>
+    <message>
+        <source>Switching off decrypts the stored orders of %siteaccess. Tick the confirmation to do it.</source>
+        <translation>Oʻchirish %siteaccess saqlangan buyurtmalarini deshifrlaydi. Buni bajarish uchun tasdiqni belgilang.</translation>
+    </message>
+    <message>
+        <source>Switching on encrypts the existing orders too, in the background when the job queue runs. Payment gateways and order mails get the order before it is stored.</source>
+        <translation>Yoqish mavjud buyurtmalarni ham shifrlaydi, vazifalar navbati ishlaganda fonda. Toʻlov shlyuzlari va buyurtma xatlari buyurtmani saqlanishidan oldin oladi.</translation>
+    </message>
+    <message>
+        <source>Tables are missing</source>
+        <translation>Jadvallar yoʻq</translation>
+    </message>
+    <message>
+        <source>That is a private key. Paste only the public key; keep the private key to yourself.</source>
+        <translation>Bu yopiq kalit. Faqat ochiq kalitni joylashtiring; yopiq kalitni oʻzingizda saqlang.</translation>
+    </message>
+    <message>
+        <source>The encryption system needs its tables and the secret store. ./console exp:upgrade --apply creates them, or:</source>
+        <translation>Shifrlash tizimiga oʻz jadvallari va maxfiy ombor kerak. ./console exp:upgrade --apply ularni yaratadi, yoki:</translation>
+    </message>
+    <message>
+        <source>The existing orders are rewritten in the background (Setup &gt; Job queue).</source>
+        <translation>Mavjud buyurtmalar fonda qayta yoziladi (Sozlash &gt; Vazifalar navbati).</translation>
+    </message>
+    <message>
+        <source>The key %id is retired: it still decrypts what it encrypted, nothing new is encrypted with it.</source>
+        <translation>%id kaliti isteʼfoga chiqarildi: u shifrlagan narsani hali ham deshifrlaydi, u bilan yangi hech narsa shifrlanmaydi.</translation>
+    </message>
+    <message>
+        <source>The key %id was added.</source>
+        <translation>%id kaliti qoʻshildi.</translation>
+    </message>
+    <message>
+        <source>The key %id was made. Its secret part is in the secret store: back up the secret store key with the database.</source>
+        <translation>%id kaliti yaratildi. Uning maxfiy qismi maxfiy omborda: maxfiy ombor kalitining zaxira nusxasini maʼlumotlar bazasi bilan birga oling.</translation>
+    </message>
+    <message>
+        <source>The key %id was revoked: nothing is encrypted to it any more.</source>
+        <translation>%id kaliti bekor qilindi: endi unga hech narsa shifrlanmaydi.</translation>
+    </message>
+    <message>
+        <source>The key %key was made automatically. Every encrypted value depends on the secret store key (EXP_SECRET_KEY or var/secrets/exp_secret.key): keep a copy of it with every database backup, in a safe place of its own.</source>
+        <translation>%key kaliti avtomatik yaratildi. Har bir shifrlangan qiymat maxfiy ombor kalitiga (EXP_SECRET_KEY yoki var/secrets/exp_secret.key) bogʻliq: uning nusxasini har bir maʼlumotlar bazasi zaxira nusxasi bilan alohida xavfsiz joyda saqlang.</translation>
+    </message>
+    <message>
+        <source>The key could not be kept.</source>
+        <translation>Kalitni saqlab boʻlmadi.</translation>
+    </message>
+    <message>
+        <source>The key could not be made: %reason</source>
+        <translation>Kalitni yaratib boʻlmadi: %reason</translation>
+    </message>
+    <message>
+        <source>The key is backed up</source>
+        <translation>Kalitning zaxira nusxasi olingan</translation>
+    </message>
+    <message>
+        <source>The personal data of the orders of a shop siteaccess stored encrypted under its own key. Off by default; one switch per siteaccess.</source>
+        <translation>Doʻkon sayt kirish nuqtasi buyurtmalarining shaxsiy maʼlumotlari oʻz kaliti bilan shifrlangan holda saqlanadi. Standart boʻyicha oʻchiq; har bir sayt kirish nuqtasi uchun bitta kalit tugma.</translation>
+    </message>
+    <message>
+        <source>The settings could not be written: %reason</source>
+        <translation>Sozlamalarni yozib boʻlmadi: %reason</translation>
+    </message>
+    <message>
+        <source>The shop encryption of %siteaccess was saved.</source>
+        <translation>%siteaccess doʻkon shifrlashi saqlandi.</translation>
+    </message>
+    <message>
+        <source>The siteaccess’s own key (made on first use)</source>
+        <translation>Sayt kirish nuqtasining oʻz kaliti (birinchi foydalanishda yaratiladi)</translation>
+    </message>
+    <message>
+        <source>The table exp_encryption_audit is missing: ./console exp:upgrade --apply.</source>
+        <translation>exp_encryption_audit jadvali yoʻq: ./console exp:upgrade --apply.</translation>
+    </message>
+    <message>
+        <source>The tables were created.</source>
+        <translation>Jadvallar yaratildi.</translation>
+    </message>
+    <message>
+        <source>Tick the box beside the key to retire it.</source>
+        <translation>Kalitni isteʼfoga chiqarish uchun uning yonidagi katakchani belgilang.</translation>
+    </message>
+    <message>
+        <source>Time</source>
+        <translation>Vaqt</translation>
+    </message>
+    <message>
+        <source>Turned on with the Encrypt checkbox of the class edit. ./console exp:encryption:reencrypt --class-attribute=&lt;id&gt; --apply encrypts the values stored before.</source>
+        <translation>Sinfni tahrirlashdagi Shifrlash belgilash katakchasi bilan yoqiladi. ./console exp:encryption:reencrypt --class-attribute=&lt;id&gt; --apply avval saqlangan qiymatlarni shifrlaydi.</translation>
+    </message>
+    <message>
+        <source>User</source>
+        <translation>Foydalanuvchi</translation>
+    </message>
+    <message>
+        <source>Uses</source>
+        <translation>Foydalanadi</translation>
+    </message>
+    <message>
+        <source>Values</source>
+        <translation>Qiymatlar</translation>
+    </message>
+    <message>
+        <source>When</source>
+        <translation>Qachon</translation>
+    </message>
+    <message>
+        <source>Yes, retire %id</source>
+        <translation>Ha, %id ni isteʼfoga chiqarish</translation>
+    </message>
+    <message>
+        <source>You have no key yet.</source>
+        <translation>Sizda hali kalit yoʻq.</translation>
+    </message>
+    <message>
+        <source>Your password (verify it’s you)</source>
+        <translation>Parolingiz (bu siz ekaningizni tasdiqlang)</translation>
+    </message>
+    <message>
+        <source>Your public keys: mail and values for you are encrypted to them, and only you can read them with your private key.</source>
+        <translation>Ochiq kalitlaringiz: siz uchun xatlar va qiymatlar ular bilan shifrlanadi va ularni faqat siz yopiq kalitingiz bilan oʻqiy olasiz.</translation>
+    </message>
+    <message>
+        <source>active</source>
+        <translation>faol</translation>
+    </message>
+    <message>
+        <source>and the table exp_encryption_audit</source>
+        <translation>va exp_encryption_audit jadvali</translation>
+    </message>
+    <message>
+        <source>as rendered</source>
+        <translation>koʻrsatilganidek</translation>
+    </message>
+    <message>
+        <source>available</source>
+        <translation>mavjud</translation>
+    </message>
+    <message>
+        <source>cached like any page</source>
+        <translation>har qanday sahifa kabi keshlanadi</translation>
+    </message>
+    <message>
+        <source>encrypted or notice</source>
+        <translation>shifrlangan yoki bildirishnoma</translation>
+    </message>
+    <message>
+        <source>exact match only</source>
+        <translation>faqat aniq moslik</translation>
+    </message>
+    <message>
+        <source>fail</source>
+        <translation>muvaffaqiyatsiz</translation>
+    </message>
+    <message>
+        <source>kept</source>
+        <translation>saqlangan</translation>
+    </message>
+    <message>
+        <source>kept by no cache</source>
+        <translation>hech qanday kesh saqlamaydi</translation>
+    </message>
+    <message>
+        <source>kept by the browser only</source>
+        <translation>faqat brauzer saqlaydi</translation>
+    </message>
+    <message>
+        <source>key file</source>
+        <translation>kalit fayli</translation>
+    </message>
+    <message>
+        <source>made on the first encryption</source>
+        <translation>birinchi shifrlashda yaratiladi</translation>
+    </message>
+    <message>
+        <source>missing</source>
+        <translation>yoʻq</translation>
+    </message>
+    <message>
+        <source>not available</source>
+        <translation>mavjud emas</translation>
+    </message>
+    <message>
+        <source>not indexed</source>
+        <translation>indekslanmagan</translation>
+    </message>
+    <message>
+        <source>off</source>
+        <translation>oʻchiq</translation>
+    </message>
+    <message>
+        <source>off: nothing new is encrypted</source>
+        <translation>oʻchiq: yangi hech narsa shifrlanmaydi</translation>
+    </message>
+    <message>
+        <source>on</source>
+        <translation>yoqilgan</translation>
+    </message>
+    <message>
+        <source>pass</source>
+        <translation>oʻtdi</translation>
+    </message>
+    <message>
+        <source>plain text</source>
+        <translation>oddiy matn</translation>
+    </message>
+    <message>
+        <source>ready</source>
+        <translation>tayyor</translation>
+    </message>
+    <message>
+        <source>retired</source>
+        <translation>isteʼfoga chiqarilgan</translation>
+    </message>
+    <message>
+        <source>revoked</source>
+        <translation>bekor qilingan</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/encryption</name>
+    <message>
+        <source>This value is encrypted. Sign in to read it: %url</source>
+        <translation>Bu qiymat shifrlangan. Uni oʻqish uchun tizimga kiring: %url</translation>
+    </message>
+    <message>
+        <source>Your order %number was received. Its details are kept encrypted; read them after signing in: %url</source>
+        <translation>%number raqamli buyurtmangiz qabul qilindi. Uning tafsilotlari shifrlangan holda saqlanadi; tizimga kirgach oʻqing: %url</translation>
     </message>
 </context>
 </TS>

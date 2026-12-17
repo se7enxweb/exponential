@@ -64,7 +64,7 @@
         </select>
     {/if}
     {undef $languages $availableLanguages}
-        <button class="a4-btn a4-btn-primary" type="submit" name="_DefaultButton" value="1" title="{'Edit this class.'|i18n( 'design/admin/class/view' )}">{'Edit'|i18n( 'design/admin/class/view' )}</button>
+        <button class="a4-btn a4-btn-primary" type="submit" name="_DefaultButton" value="1" title="{'Edit this class.'|i18n( 'design/admin/class/view' )}"><span class="a4-icon a4-bi-pencil" aria-hidden="true"></span>{'Edit'|i18n( 'design/admin/class/view' )}</button>
     </div>
 </form>
 

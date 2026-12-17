@@ -27,6 +27,6 @@
 {if $shown|eq( 0 )}
     <p class="a4-help">{'No kind of collaboration item sends notifications on this site.'|i18n( 'design/admin/notification/settings' )}</p>
 {else}
-    <div class="a4-actions"><input class="a4-btn a4-btn-primary" type="submit" name="SaveCollaboration" value="{'Save collaboration settings'|i18n( 'design/admin/notification/settings' )}" /></div>
+    <div class="a4-actions"><button class="a4-btn a4-btn-primary" type="submit" name="SaveCollaboration" value="{'Save collaboration settings'|i18n( 'design/admin/notification/settings' )}"><span class="a4-icon a4-bi-floppy" aria-hidden="true"></span>{'Save collaboration settings'|i18n( 'design/admin/notification/settings' )}</button></div>
 {/if}
 </form>
