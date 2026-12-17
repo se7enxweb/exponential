@@ -22,7 +22,7 @@ Never edit `settings/syscard.ini` itself: an update replaces it. Put the setting
 > The end of security support of each PHP branch (https://www.php.net/supported-versions.php). A branch past its  
 > date is an error on the card, one within WarnDays a warning.  
 
-Default: a hash of 7: `7.4=2022-11-28`, `8.0=2023-11-26`, `8.1=2025-12-31`, `8.2=2026-12-31`, `8.3=2027-12-31`, `8.4=2028-12-31`, `8.5=2029-12-31`.
+Default: a hash of 8: `7.4=2022-11-28`, `8.0=2023-11-26`, `8.1=2025-12-31`, `8.2=2026-12-31`, `8.3=2027-12-31`, `8.4=2028-12-31`, `8.5=2029-12-31`, `8.6=2030-12-31`.
 
 ```ini
 <?php /* #?ini charset="utf-8"?
@@ -37,6 +37,7 @@ SecuritySupportEnds[8.2]=2026-12-31
 SecuritySupportEnds[8.3]=2027-12-31
 SecuritySupportEnds[8.4]=2028-12-31
 SecuritySupportEnds[8.5]=2029-12-31
+SecuritySupportEnds[8.6]=2030-12-31
 */ ?>
 ```
 

@@ -2,14 +2,14 @@
 title: exp:expvalkeyimport
 audience: developer, admin
 category: examples
-summary: Import the keys of a Valkey database (hashes, JSON strings and documents) into the site's database or a data table connection.
+summary: Die Schlüssel einer Valkey-Datenbank (Hashes, JSON-Strings und Dokumente) in die Datenbank der Website oder eine Datentabellen-Verbindung importieren.
 keywords: Konsole, Befehl, exp:expvalkeyimport, expvalkeyimport, console, command, CLI, expvalkeyimport.php, exp:valkey:import
 type: generated
 generated: exp:help:examples
 ---
 # exp:expvalkeyimport
 
-Import the keys of a Valkey database (hashes, JSON strings and documents) into the site's database or a data table connection.
+Die Schlüssel einer Valkey-Datenbank (Hashes, JSON-Strings und Dokumente) in die Datenbank der Website oder eine Datentabellen-Verbindung importieren.
 
 Skript `bin/php/expvalkeyimport.php`, Code in `kernel/private/classes/commands/expvalkeyimport.php`. Führen Sie es im Wurzelverzeichnis der Installation aus, als der Benutzer, unter dem der Webserver läuft:
 

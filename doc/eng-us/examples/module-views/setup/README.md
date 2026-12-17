@@ -10,7 +10,7 @@ generated: exp:help:examples
 ---
 # The setup module
 
-Name `eZSetup`, defined in `kernel/setup/module.php`. 47 views.
+Name `eZSetup`, defined in `kernel/setup/module.php`. 48 views.
 
 | View | Address | Policy functions |
 |---|---|---|
@@ -53,6 +53,7 @@ Name `eZSetup`, defined in `kernel/setup/module.php`. 47 views.
 | [sitedata](sitedata.md) | `/setup/sitedata` | system_info |
 | [staticcachestream](staticcachestream.md) | `/setup/staticcachestream` | managecache |
 | [systemupgrade](systemupgrade.md) | `/setup/systemupgrade` | setup |
+| [telemetry](telemetry.md) | `/setup/telemetry` | administrate |
 | [templatecreate](templatecreate.md) | `/setup/templatecreate` | setup |
 | [templateedit](templateedit.md) | `/setup/templateedit` | setup |
 | [templatelist](templatelist.md) | `/setup/templatelist` | setup |

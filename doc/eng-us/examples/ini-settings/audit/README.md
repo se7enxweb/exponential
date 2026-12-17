@@ -10,7 +10,7 @@ generated: exp:help:examples
 ---
 # audit.ini
 
-The shipped settings of `settings/audit.ini`: 34 blocks, 166 settings.
+The shipped settings of `settings/audit.ini`: 34 blocks, 167 settings.
 
 > Audit: what happens in Exponential, recorded as JSON lines per channel, hash chained,  
 > rotated, archived and signed. Guide: doc/eng-us/bc/6.0/audit.md  
@@ -50,7 +50,7 @@ The shipped settings of `settings/audit.ini`: 34 blocks, 166 settings.
 | [AlertRule_chain_broken](AlertRule_chain_broken.md) | 4 |
 | [AuditRotationSettings](AuditRotationSettings.md) | 7 |
 | [AuditArchiveSettings](AuditArchiveSettings.md) | 5 |
-| [AuditIndexSettings](AuditIndexSettings.md) | 5 |
+| [AuditIndexSettings](AuditIndexSettings.md) | 6 |
 | [AuditConsoleSettings](AuditConsoleSettings.md) | 5 |
 | [UserAuditSettings](UserAuditSettings.md) | 5 |
 | [AuditCompatSettings](AuditCompatSettings.md) | 3 |

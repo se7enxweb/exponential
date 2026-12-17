@@ -2,7 +2,7 @@
 title: Extension points in ezjscore.ini
 audience: developer, admin
 category: examples
-summary: Settings of ezjscore.ini that list handlers, classes or directories an extension can add to (7, found by name).
+summary: Settings of ezjscore.ini that list handlers, classes or directories an extension can add to (8, found by name).
 keywords: ezjscore.ini, extension point, handler, extension, hook
 type: generated
 generated: exp:help:examples
@@ -58,6 +58,18 @@ Shipped: `expDebugBarServerFunctions`. [The setting](../ini-settings/ezjscore-ez
 # extension/expexample/settings/ezjscore.ini.append.php
 [ezjscServer_expdebugbar]
 Class=expDebugBarServerFunctions    # replace with your class or value
+*/ ?>
+```
+
+## ezjscServer_usernotification Class
+
+Shipped: `expUserNotificationServerFunctions`. [The setting](../ini-settings/ezjscore-ezjscore/ezjscServer_usernotification.md#class).
+
+```ini
+<?php /* #?ini charset="utf-8"?
+# extension/expexample/settings/ezjscore.ini.append.php
+[ezjscServer_usernotification]
+Class=expUserNotificationServerFunctions    # replace with your class or value
 */ ?>
 ```
 

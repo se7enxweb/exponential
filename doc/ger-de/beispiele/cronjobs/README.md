@@ -17,8 +17,8 @@ Jedes Cronjob-Skript des Kernels und der mitgelieferten Erweiterungen und die Te
 | Teil | Skripte | Ausführen |
 |---|---|---|
 | (Standard) | [unpublish.php](unpublish.md), [rssimport.php](rssimport.md), [indexcontent.php](indexcontent.md), [hide.php](hide.md), [internal_drafts_cleanup.php](internal_drafts_cleanup.md) | `php runcronjobs.php` |
-| `infrequent` | [basket_cleanup.php](basket_cleanup.md), [linkcheck.php](linkcheck.md), [mailpreferences.php](mailpreferences.md), [usersessions.php](usersessions.md), [useraudit.php](useraudit.md), [exphelp.php](exphelp.md) | `php runcronjobs.php infrequent` |
-| `frequent` | [notification.php](notification.md), [workflow.php](workflow.md), [contentjobs.php](contentjobs.md), [datatablesync.php](datatablesync.md), [audit.php](audit.md), [mailbounces.php](mailbounces.md), [graphqlwebhooks.php](graphqlwebhooks.md), [imagealiasbacklog.php](imagealiasbacklog.md) | `php runcronjobs.php frequent` |
+| `infrequent` | [basket_cleanup.php](basket_cleanup.md), [linkcheck.php](linkcheck.md), [mailpreferences.php](mailpreferences.md), [usersessions.php](usersessions.md), [accountdeletions.php](accountdeletions.md), [searchalerts.php](searchalerts.md), [useraudit.php](useraudit.md), [exphelp.php](exphelp.md) | `php runcronjobs.php infrequent` |
+| `frequent` | [notification.php](notification.md), [workflow.php](workflow.md), [contentjobs.php](contentjobs.md), [datatablesync.php](datatablesync.md), [audit.php](audit.md), [mailbounces.php](mailbounces.md), [usernotification.php](usernotification.md), [graphqlwebhooks.php](graphqlwebhooks.md), [imagealiasbacklog.php](imagealiasbacklog.md) | `php runcronjobs.php frequent` |
 | `contentcheck` | [contentcheck.php](contentcheck.md) | `php runcronjobs.php contentcheck` |
 | `contentjobs` | [contentjobs.php](contentjobs.md) | `php runcronjobs.php contentjobs` |
 | `datatable` | [datatablesync.php](datatablesync.md) | `php runcronjobs.php datatable` |
@@ -34,6 +34,8 @@ Jedes Cronjob-Skript des Kernels und der mitgelieferten Erweiterungen und die Te
 | `staticpublish` | [staticpublish.php](staticpublish.md) | `php runcronjobs.php staticpublish` |
 | `mailbounces` | [mailbounces.php](mailbounces.md) | `php runcronjobs.php mailbounces` |
 | `usersessions` | [usersessions.php](usersessions.md) | `php runcronjobs.php usersessions` |
+| `accountdeletions` | [accountdeletions.php](accountdeletions.md) | `php runcronjobs.php accountdeletions` |
+| `searchalerts` | [searchalerts.php](searchalerts.md) | `php runcronjobs.php searchalerts` |
 | `useraudit` | [useraudit.php](useraudit.md) | `php runcronjobs.php useraudit` |
 | `exphelp` | [exphelp.php](exphelp.md) | `php runcronjobs.php exphelp` |
 | `unlock` | [unlock.php](unlock.md) | `php runcronjobs.php unlock` |
@@ -45,6 +47,7 @@ Jedes Cronjob-Skript des Kernels und der mitgelieferten Erweiterungen und die Te
 
 | Skript | Was es tut | Teile |
 |---|---|---|
+| [accountdeletions.php](accountdeletions.md) | Anträge auf Kontolöschung (die Gruppe account der API): führt die aus, deren Bedenkzeit abgelaufen ist, über „Deaktivieren und verschieben“ oder das Entfernen durch die Administration | infrequent, accountdeletions |
 | [audit.php](audit.md) | Audit: Spools der Ziele, Alarmregeln, Rotation nach Tagen, Archive, Aufbewahrung und Prüfpunkte | frequent, audit |
 | [basket_cleanup.php](basket_cleanup.md) | Entfernt verlassene Warenkörbe, die älter als die konfigurierte Grenze sind | infrequent |
 | [cachecleanup.php](cachecleanup.md) | Entfernt abgelaufene und alte View-Cache- und Cache-Block-Dateien von der Festplatte | cache_cleanup |
@@ -69,6 +72,7 @@ Jedes Cronjob-Skript des Kernels und der mitgelieferten Erweiterungen und die Te
 | [old_drafts_cleanup.php](old_drafts_cleanup.md) | Entfernt Entwürfe von Benutzern, die die konfigurierte Altersgrenze überschreiten |  |
 | [querycache_cleanup.php](querycache_cleanup.md) | Entfernt die Ergebnisdateien des SQL-Abfrage-Caches, die älter als MaxAge sind oder von vor dem letzten Leeren stammen | cache_cleanup |
 | [rssimport.php](rssimport.md) | Holt die konfigurierten RSS-Feeds und importiert sie in den Inhaltsbaum | (Standard) |
+| [searchalerts.php](searchalerts.md) | Benachrichtigungen für gespeicherte Suchen (die Gruppe search der API): führt jede fällige Benachrichtigung als ihr Benutzer aus und benachrichtigt den Benutzer über neue Treffer, höchstens AlertNotificationsPerDay pro Tag | infrequent, searchalerts |
 | [session_gc.php](session_gc.md) | Räumt abgelaufene Benutzersitzungen aus dem Sitzungsspeicher |  |
 | [staticcache_cleanup.php](staticcache_cleanup.md) | Entfernt abgelaufene und veraltete Einträge aus dem statischen Seiten-Cache |  |
 | [staticpublish.php](staticpublish.md) | Statisches Veröffentlichen: erneut pushen, was nicht gepusht werden konnte, die durch eine Veröffentlichung von Inhalten geänderten Seiten veröffentlichen (gebündelt) und die Ziele, deren Zeitplan fällig ist | staticpublish |
@@ -81,6 +85,7 @@ Jedes Cronjob-Skript des Kernels und der mitgelieferten Erweiterungen und die Te
 | [usersessions.php](usersessions.md) | Angemeldete Sitzungen ("Ihre Geräte"): beendet die Sitzungen, die für [Session] SessionTimeout nicht benutzt wurden, und entfernt beendete nach [UserSessionSettings] RetentionDays | infrequent, usersessions |
 | [viewcountcollect.php](viewcountcollect.md) | Bringt die Zugriffsprotokolle aller Knoten, die die Installation ausliefern, zu dem Knoten, der die Seitenaufrufe zählt | view_count_nodes, view_count_collect |
 | [workflow.php](workflow.md) | Verarbeitet anstehende Workflow-Ereignisse und bringt hängende Workflows weiter | frequent |
+| [expworkflow.php](expworkflow.md) |  |  |
 
 - [Alle Beispiele](../README.md)
 

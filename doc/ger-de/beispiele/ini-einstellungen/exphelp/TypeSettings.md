@@ -22,7 +22,7 @@ Bearbeiten Sie `settings/exphelp.ini` nie selbst: Ein Update ersetzt die Datei. 
 > Welche Art von Seite eine Datei ist: ihr Front Matter (type: guide), sonst die erste passende Regel.  
 > <pattern>;<type>, der erste Treffer gewinnt  
 
-Standard: eine Liste mit 24: `doc/eng-us/help/*;help`, `doc/eng-us/guides/*;guide`, `doc/eng-us/features/*;feature`, `doc/eng-us/bc/*;bc`, `doc/changelogs/*;changelog`, `doc/eng-us/install/*;install`, `doc/eng-us/INSTALL.md;install`, `doc/eng-us/CONFIGURING.md;install`, `doc/eng-us/UPDATE.md;install`, `doc/eng-us/INTEGRATING.md;install`, `doc/eng-us/DISTRIBUTIONS.md;install`, `doc/eng-us/HISTORY.md;guide` ....
+Standard: eine Liste mit 27: `doc/eng-us/help/*;help`, `doc/eng-us/guides/*;guide`, `doc/eng-us/features/*;feature`, `doc/eng-us/bc/*;bc`, `doc/changelogs/*;changelog`, `doc/eng-us/install/*;install`, `doc/eng-us/INTRODUCING.md;guide`, `doc/eng-us/GETTING_STARTED.md;guide`, `doc/eng-us/DATABASES.md;guide`, `doc/eng-us/INSTALL.md;install`, `doc/eng-us/CONFIGURING.md;install`, `doc/eng-us/UPDATE.md;install` ....
 
 ```ini
 <?php /* #?ini charset="utf-8"?
@@ -36,6 +36,9 @@ PathRules[]=doc/eng-us/features/*;feature
 PathRules[]=doc/eng-us/bc/*;bc
 PathRules[]=doc/changelogs/*;changelog
 PathRules[]=doc/eng-us/install/*;install
+PathRules[]=doc/eng-us/INTRODUCING.md;guide
+PathRules[]=doc/eng-us/GETTING_STARTED.md;guide
+PathRules[]=doc/eng-us/DATABASES.md;guide
 PathRules[]=doc/eng-us/INSTALL.md;install
 PathRules[]=doc/eng-us/CONFIGURING.md;install
 PathRules[]=doc/eng-us/UPDATE.md;install
@@ -47,10 +50,7 @@ PathRules[]=doc/eng-us/COMMUNITY.md;guide
 PathRules[]=doc/eng-us/competition/*;guide
 PathRules[]=doc/eng-us/UNINSTALL.md;install
 PathRules[]=doc/eng-us/EXTENDING.md;guide
-PathRules[]=doc/eng-us/specifications/*;specification
-PathRules[]=doc/eng-us/history/*;history
-PathRules[]=doc/eng-us/release-overview;history
-# ... 4 weitere in der ausgelieferten Datei
+# ... 7 weitere in der ausgelieferten Datei
 */ ?>
 ```
 

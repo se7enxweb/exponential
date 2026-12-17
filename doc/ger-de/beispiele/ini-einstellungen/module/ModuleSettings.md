@@ -65,8 +65,10 @@ ExtensionRepositories[]
 > (doc/eng-us/features/6.0/moderation.md)  
 > Der Secret-Store des Kernels (doc/eng-us/features/6.0/secret-store.md)  
 > Statisches Veröffentlichen: Setup > Statisches Veröffentlichen, Ziele, Builds, Vorschau, Veröffentlichung, Verlauf (doc/eng-us/help/static-publishing/README.md)  
+> Die gespeicherten Benachrichtigungen des angemeldeten Benutzers: auflisten, öffnen, Aktion (kernel/classes/usernotification)  
+> Die Richtlinienfunktionen der Webhooks: webhook/read, webhook/manage (keine Ansichten; doc/eng-us/headless/webhooks-api.md)  
 
-Standard: eine Liste mit 40: `apikey`, `audit`, `class`, `collaboration`, `contentcheck`, `csp`, `contentfinder`, `content`, `datatable`, `error`, `exphelp`, `graphql` ....
+Standard: eine Liste mit 43: `analytics`, `apikey`, `audit`, `class`, `collaboration`, `contentcheck`, `csp`, `contentfinder`, `content`, `datatable`, `error`, `exphelp` ....
 
 ```ini
 <?php /* #?ini charset="utf-8"?
@@ -74,6 +76,7 @@ Standard: eine Liste mit 40: `apikey`, `audit`, `class`, `collaboration`, `conte
 [ModuleSettings]
 # ein leeres "ModuleList[]" zuerst ersetzt die ausgelieferte Liste; ohne es werden die Einträge hinzugefügt
 ModuleList[]
+ModuleList[]=analytics
 ModuleList[]=apikey
 ModuleList[]=audit
 ModuleList[]=class
@@ -93,8 +96,7 @@ ModuleList[]=mailpreferences
 ModuleList[]=migration
 ModuleList[]=moderation
 ModuleList[]=notification
-ModuleList[]=oauth
-# ... 20 weitere in der ausgelieferten Datei
+# ... 23 weitere in der ausgelieferten Datei
 */ ?>
 ```
 

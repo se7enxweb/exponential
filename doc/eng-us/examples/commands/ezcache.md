@@ -40,6 +40,7 @@ Allows for easy clearing of Cache files
 | `--list-tags` |  | Lists all available tags |
 | `--list-ids` |  | Lists all available ids |
 | `--purge` |  | Enforces purging of cache items which ensures that specified entries are physically removed (Useful for saving diskspace). Used together with the clear-* options. |
+| `--no-following` |  | With --clear-id: clear only the ids given, not the caches that follow them (--clear-id=ezjscore-packer --no-following keeps the content, exphttpcache and template-block caches; exp:velocity deploy --assets-only uses it) |
 
 Read from the option definitions in the code (`startup()`, `getOptions()`, `options()` or `ezcConsoleOption`). Every script also takes the standard options of the script framework (`--help`, `--siteaccess`, `--debug`, `--quiet`, `--allow-root-user` ...).
 

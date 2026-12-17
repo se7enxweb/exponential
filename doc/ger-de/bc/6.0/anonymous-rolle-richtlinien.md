@@ -21,7 +21,7 @@ ohne Richtlinie.
 ## Was sich ändert
 
 - **Der Setup-Assistent und der Kickstarter** prüfen nach den Rollen des Website-Pakets, dass die Rolle Anonymous
-  `user/register` hat, und fügen es hinzu, wenn es fehlt (`expAnonymousPublicPolicies::ensure()` in
+  `user/register` und `graphql/query` hat, und fügen hinzu, was fehlt (`expAnonymousPublicPolicies::ensure()` in
   `kernel/setup/steps/ezstep_create_sites.php`). Das gilt für jedes Website-Paket und alle Grunddaten, auf jedem
   Datenbanksystem.
 - **Die Website-Pakete** `sevenx_multisite`, `sevenx_multisite_clean`, `sevenx_site`, `sevenx_site_clean` und
@@ -30,7 +30,24 @@ ohne Richtlinie.
   Anmeldeformular, die beiden Links jeder Newsletter-Mail und die Webversion eines versandten Newsletters werden von
   Besuchern geöffnet, die nicht angemeldet sind. Eine Richtlinie, die die Rolle schon hat, wird nie ein zweites Mal
   hinzugefügt.
-- **`bin/php/addanonymouspublicpolicies.php`** vervollständigt die Rolle bei einer bestehenden Installation (unten).
+- **`bin/php/addanonymouspublicpolicies.php`** vervollständigt die Rolle bei einer bestehenden Installation (unten); der
+  Aktualisierungsschritt `6.0.15-anonymous-public-policies` (`xne upgrade`) tut dasselbe mit den Standardoptionen des
+  Skripts.
+- **Eine Richtlinie, die eine andere Rolle gibt, wird nicht hinzugefügt** (9. Dezember 2026): Der Setup-Schritt, das
+  Skript und der Aktualisierungsschritt lassen eine Richtlinie weg, die schon eine andere Rolle gibt, die denselben
+  Benutzern oder Gruppen zugewiesen ist wie die Rolle Anonymous (`expAnonymousPublicPolicies::heldAlongside()`); der
+  Besucher hat sie.
+
+## GraphQL mit der Sitzung des Besuchers: graphql/query (9. Dezember 2026)
+
+Eine Website, die ein GraphQL-Client zeichnet (`react_media` von `sevenx_themes_react`), fragt den Sitzungs-Endpunkt
+`<siteaccess>/graphql/query` nach den Anmelde- und Registrierungsformularen der eigenen Sitzung des Besuchers
+(`accountForms`). Ohne `graphql/query` wird die Rolle Anonymous dort abgewiesen, und die Anmeldeseite fällt auf PHP
+zurück. Der Setup-Schritt, das Skript und der Aktualisierungsschritt fügen `graphql/query` jetzt der Rolle Anonymous
+hinzu, wenn weder sie noch eine andere Rolle derselben Benutzer oder Gruppen es hat. Es ist ein Kernel-Modul, es wird
+also auf jeder Installation hinzugefügt. Was eine Abfrage zurückgibt, folgt weiterhin den Leserechten des Besuchers,
+und GraphQL selbst bleibt auf einem Siteaccess abgeschaltet, bis `graphql.ini [GraphQLSettings] Enabled=enabled` es
+einschaltet. `--skip=graphql/query` lässt es weg.
 
 ## Die Richtlinien, die eine öffentliche Website der Rolle Anonymous gibt
 
@@ -41,6 +58,7 @@ ohne Richtlinie.
 | user / login, SiteAccess = die öffentlichen Siteaccesses | Anmelden auf der Website (nicht in der Administration); auch user/activate, das *login* angibt | Website-Paket |
 | user / register | Registrieren (`user/register`) und die Bestätigungsseite (`user/success`, das *register* angibt) bei einer neuen Installation, die `user/register` aus `PolicyOmitList[]` herausnimmt | Grunddaten ab 6.0.15, Setup-Schritt, Website-Pakete, Aktualisierungsskript |
 | rss / feed | die RSS-Feeds `rss/feed/<name>` | Website-Pakete, Aktualisierungsskript |
+| graphql / query | der Sitzungs-Endpunkt `<siteaccess>/graphql/query`: die Anmelde- und Registrierungsformulare einer Website, die ein GraphQL-Client zeichnet | Setup-Schritt, `sevenx_multisite_react`, Aktualisierungsskript und -schritt |
 | tags / view (eztags) | die Tag-Seiten, auf die Artikel- und Rezeptseiten verlinken | Website-Pakete, Aktualisierungsskript |
 | info-collection / read | das Lead-Formular der Website Bold | Pakete `sevenx_*` und `cjw_multisite` |
 | content / read, Sektion Media | Bilder und Dateien, die in öffentliche Seiten eingebettet sind | Website-Pakete (Klassenliste oder Sektion, je nach Paket) |
@@ -100,7 +118,7 @@ Teilbaum der obersten Ebene außer dem, aus dem Besucher herausgehalten werden s
 
 Führen Sie das Skript zuerst ohne Optionen aus: Das ist ein Probelauf. Es listet jede Richtlinie, die es hinzufügen
 würde, und den Grund, warum eine wegfällt (die Rolle hat sie schon, in irgendeiner Form, auch begrenzt oder als
-`module/*`; oder das Modul ist nicht installiert), und endet mit `PASS: ... (dry run, nothing changed; --apply writes)`.
+`module/*`; eine andere Rolle derselben Benutzer oder Gruppen hat sie; oder das Modul ist nicht installiert), und endet mit `PASS: ... (dry run, nothing changed; --apply writes)`.
 Führen Sie es dann mit `--apply` aus:
 
 ```bash

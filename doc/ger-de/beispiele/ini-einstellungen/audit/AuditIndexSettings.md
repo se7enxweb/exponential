@@ -2,14 +2,14 @@
 title: audit.ini [AuditIndexSettings]
 audience: developer, admin
 category: examples
-summary: "Die Einstellungen von [AuditIndexSettings] in audit.ini: Index, BatchSize, IndexReads, FullText, KeepDays"
-keywords: Einstellung, audit.ini, AuditIndexSettings, INI, setting, Index, BatchSize, IndexReads, FullText, KeepDays
+summary: "Die Einstellungen von [AuditIndexSettings] in audit.ini: Index, BatchSize, IndexReads, FullText, KeepDays, NodeName"
+keywords: Einstellung, audit.ini, AuditIndexSettings, INI, setting, Index, BatchSize, IndexReads, FullText, KeepDays, NodeName
 type: generated
 generated: exp:help:examples
 ---
 # audit.ini [AuditIndexSettings]
 
-Der Block `[AuditIndexSettings]` von `settings/audit.ini`, mit 5 Einstellung(en).
+Der Block `[AuditIndexSettings]` von `settings/audit.ini`, mit 6 Einstellung(en).
 
 Bearbeiten Sie `settings/audit.ini` nie selbst: Ein Update ersetzt die Datei. Schreiben Sie die Einstellungen, die Sie ändern, in ein Override, das Vorrang vor der ausgelieferten Datei hat:
 
@@ -87,6 +87,27 @@ Standard: `730`.
 # settings/override/audit.ini.append.php
 [AuditIndexSettings]
 KeepDays=730
+*/ ?>
+```
+
+## NodeName
+
+> Der Name dieses Knotens in den Dateischlüsseln des Index. Jeder Knoten schreibt seine eigenen Kanaldateien, mit denselben  
+> Namen auf jedem Knoten (access-<date>.jsonl), jede mit eigener Kette und eigenen Zeilennummern; der  
+> Index führt die Zeilen, den Cursor und den Zustand einer laufenden Datei unter <node>/<file>, sodass die Knoten eines Clusters,  
+> die sich eine Datenbank teilen, nie dasselbe (Kanal, Datei, Zeile) beanspruchen. Leer: der kurze Hostname. Setzen Sie ihn  
+> dort, wo sich der Hostname bei jedem Start ändert (ein Container) und die Dateien bleiben. Buchstaben, Ziffern,  
+> "-" und "\_", höchstens 24 Zeichen. Ein Cursor eines älteren Release (nur der Dateiname) wird übernommen,  
+> wenn er der Datei dieses Knotens folgt; sonst wird die Datei von ihrem Anfang an indiziert, und die  
+> Datensätze, die schon im Index sind, werden anhand ihrer ID übersprungen.  
+
+Standard: leer.
+
+```ini
+<?php /* #?ini charset="utf-8"?
+# settings/override/audit.ini.append.php
+[AuditIndexSettings]
+NodeName=
 */ ?>
 ```
 

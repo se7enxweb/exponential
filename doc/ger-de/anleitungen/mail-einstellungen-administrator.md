@@ -302,6 +302,15 @@ MessageListeners[]` erhalten jede Nachricht, nachdem der Leser seine eigene Arbe
 beantworten, die an die Adressen seiner Listen gesendet wurden. `./console exp:mail:bounces --dry-run` zeigt, was
 geschehen würde, und eine Nachricht, die ein Listener übernommen hat, gilt für `AfterRead=delete` als verstanden.
 
+**Arten von Bounces.** Der Leser ordnet jede Benachrichtigung `hard`, `soft`, `delay`, `complaint` oder keiner Art zu.
+Nur `hard` und `complaint` sperren eine Adresse. `delay` ist neu: Eine Zustellstatusmeldung, die `delayed` sagt (der
+empfangende Server versucht es noch, zum Beispiel Status 4.2.2), zählt nicht mehr als soft. Die Zähler des Laufs und die
+Ausgabe von `exp:mail:bounces` und `exp:mail:status` zeigen sie als "delayed", und Listener erhalten die Art `delay`.
+
+> **BREAKING:** Code, der die Art von einem Listener oder aus den Zählern des Laufs liest und nur `hard`, `soft` und
+> `complaint` kennt, muss `delay` behandeln (ein älterer Newsletter behandelt es wie bisher wie `soft`). Das Array der
+> Zähler hat einen neuen Schlüssel `delayed`.
+
 ## 8. Das Einwilligungsprotokoll
 
 Setup > E-Mail-Einstellungen > **Einwilligungsprotokoll**: jede Änderung, die neueste zuerst, mit der Person, der

@@ -19,13 +19,14 @@ Bearbeiten Sie `settings/design.ini` nie selbst: Ein Update ersetzt die Datei. S
 
 ## HeaderItems
 
-> admin4: die Header-Elemente der Erweiterungen, gezeichnet unter den Werkzeugen des Headers nach Hilfe und vor dem Benutzermenü  
-> (page\_topmenu.tpl). Jedes ist ein Template, z. B. HeaderItems\[\]=sqliimport/header\_bell.tpl in der design.ini.append.php  
-> einer Erweiterung; parts/a4\_header\_item.tpl beschreibt sein Markup: ein runder 36-px-Button mit einer Zahl, ein Panel  
-> und, für Live-Daten, ein JSON-Feed (data-a4-header-feed), den admin4.js lädt, da der Header pro Benutzer gecacht wird.  
-> doc/eng-us/features/6.0/admin4-design.md, "Header items".  
+> admin4: die Kopfbereich-Elemente der Erweiterungen, zwischen den Werkzeugen des Kopfbereichs nach Help und vor dem Benutzermenü gezeichnet  
+> (page\_topmenu.tpl). Jedes ist ein Template, z. B. HeaderItems\[\]=sqliimport/header\_bell.tpl in der  
+> design.ini.append.php einer Erweiterung; parts/a4\_header\_item.tpl beschreibt sein Markup: eine runde 36px-Schaltfläche mit einer Anzahl, ein Panel  
+> und für Live-Daten ein JSON-Feed (data-a4-header-feed), den admin4.js lädt, da der Kopfbereich je Benutzer gecacht wird.  
+> doc/eng-us/features/6.0/admin4-design.md, "Header items". Das eigene Element des Kernels, die Glocke der Benutzerbenachrichtigungen,  
+> kommt direkt nach der Reset-Zeile; ein Siteaccess, der HeaderItems\[\] in seiner eigenen design.ini.append.php zurücksetzt, lässt es weg.  
 
-Standard: eine leere Liste.
+Standard: eine Liste mit 1: `usernotification/header_bell.tpl`.
 
 ```ini
 <?php /* #?ini charset="utf-8"?
@@ -33,6 +34,7 @@ Standard: eine leere Liste.
 [AdminHeaderSettings]
 # ein leeres "HeaderItems[]" zuerst ersetzt die ausgelieferte Liste; ohne es werden die Einträge hinzugefügt
 HeaderItems[]
+HeaderItems[]=usernotification/header_bell.tpl
 */ ?>
 ```
 

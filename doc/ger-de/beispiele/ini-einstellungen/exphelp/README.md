@@ -10,7 +10,7 @@ generated: exp:help:examples
 ---
 # exphelp.ini
 
-Die ausgelieferten Einstellungen von `settings/exphelp.ini`: 69 Blöcke, 297 Einstellungen.
+Die ausgelieferten Einstellungen von `settings/exphelp.ini`: 70 Blöcke, 299 Einstellungen.
 
 > Das Hilfesystem der Administration: exphelp/dashboard, exphelp/viewer, exphelp/search, exphelp/asset und  
 > exphelp/report (doc/eng-us/features/6.0/help-system.md). Es zeigt die von git versionierten Text- und Markdown-Dateien unter doc/,  
@@ -22,6 +22,7 @@ Die ausgelieferten Einstellungen von `settings/exphelp.ini`: 69 Blöcke, 297 Ein
 | Block | Einstellungen |
 |---|---|
 | [HelpSettings](HelpSettings.md) | 4 |
+| [ViewerSettings](ViewerSettings.md) | 2 |
 | [IndexSettings](IndexSettings.md) | 13 |
 | [ProjectFiles](ProjectFiles.md) | 9 |
 | [DocLanguages](DocLanguages.md) | 5 |

@@ -4,7 +4,7 @@ audience: developer, designer, app-creator
 category: extension-development
 order: 50
 summary: Registrieren Sie eine Erweiterung auf Packagist, damit Websites sie mit composer require installieren können - die composer.json, die sie braucht, das Einreichen des Repositorys, wie Versionen aus Tags entstehen und wie Benutzer sie installieren und aktualisieren.
-keywords: Composer, Packagist, Paket einreichen, Tags, Versionen, Installer, aktualisieren, composer require, submit package, composer.json, versions, ezpublish-legacy-extension, installer, update
+keywords: Composer, Packagist, Paket einreichen, Tags, Versionen, Installer, aktualisieren, composer require, submit package, composer.json, versions, exponential-extension, ezpublish-legacy-extension, installer, update
 type: help
 ---
 # Composer und Packagist
@@ -18,8 +18,8 @@ Kapitel registriert eine Erweiterung und zeigt, was Benutzer danach tun.
 - Das Repository ist öffentlich auf GitHub (oder einem anderen Host, den Packagist lesen kann).
 - `composer.json` ist gültig und vollständig
   ([composer.json für eine Erweiterung](../teil-3-erweiterungsentwickler/composer-json-fuer-erweiterungen.md)):
-  `name`, `description`, `type` `ezpublish-legacy-extension`, `license`, `require` mit `php` und einem Installer
-  sowie `extra.ezpublish-legacy-extension-name`.
+  `name`, `description`, `type` `exponential-extension`, `license`, `require` mit `php` und einem Installer
+  sowie `extra.exponential-extension-name`.
 - `composer validate` läuft ohne Fehler durch.
 - Es gibt mindestens einen Tag ([Die nächste Versionsnummer wählen](die-naechste-version-waehlen.md)).
 
@@ -55,7 +55,7 @@ composer require your-account/myext:^1.2
 
 Composer findet das Paket, prüft, ob seine Anforderungen zur Website passen (PHP-Version, andere Pakete), lädt es
 herunter, und das Installer-Plugin für Legacy-Erweiterungen legt es nach `extension/myext/` (der Name aus
-`extra.ezpublish-legacy-extension-name`). Dann aktiviert der Benutzer es und leert die Caches, wie es in Ihrer README
+`extra.exponential-extension-name`). Dann aktiviert der Benutzer es und leert die Caches, wie es in Ihrer README
 steht.
 
 Später:

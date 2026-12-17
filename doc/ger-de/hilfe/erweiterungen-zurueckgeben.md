@@ -150,11 +150,11 @@ Composer installiert die Erweiterung über den Installer, den der Kernel bereits
 {
     "name": "yourvendor/myextension",
     "description": "What it does, in one sentence.",
-    "type": "ezpublish-legacy-extension",
+    "type": "exponential-extension",
     "license": "GPL-2.0-or-later",
     "authors": [ { "name": "Your Name" } ],
-    "require": { "se7enxweb/ezpublish-legacy-installer": "*" },
-    "extra": { "ezpublish-legacy-extension-name": "myextension" }
+    "require": { "se7enxweb/exponential-legacy-installer": "^2.2.6" },
+    "extra": { "exponential-extension-name": "myextension" }
 }
 ```
 
@@ -215,7 +215,20 @@ Jetzt kann jeder sie mit `composer require yourvendor/myextension` installieren.
   und unter welcher Lizenz sie steht. Ein Repository kann an die Organisation übertragen oder in sie geforkt werden,
   wobei Ihre History und Ihr Copyright erhalten bleiben. Code, der in die eigenen Repositories des Projekts eingeht,
   muss unter derselben Lizenz stehen wie Exponential, GPL Version 2 oder später (nicht „nur GPL 2“ oder „nur GPL 3“),
-  wie die [Lizenz-FAQ](https://exponential.earth/faq/licensing) erklärt; Mitwirkende behalten ihr Copyright.
+  wie die [Lizenz-FAQ](https://exponential.earth/faq/licensing) erklärt. Für den Kernel geben Mitwirkende außerdem nach
+  dem CLA (unten) die Kontrolle über ihren Code ab.
+- **Übertragung des Urheberrechts (CLA).** Die Exponential Foundation und 7x übernehmen einen Code-Beitrag zum
+  **Kernel**, `se7enxweb/exponential`, in welcher Form er auch eingereicht wird, erst, nachdem Sie das Contributor
+  Licensing Agreement unterzeichnet haben. **Mit der Unterzeichnung und Einreichung übertragen Sie das Urheberrecht an
+  Ihrem Beitrag auf die Exponential Foundation und 7x, die zu seinen Inhabern werden, und geben die Kontrolle darüber
+  ab:** Die Exponential Foundation und 7x dürfen ihn auf jede Weise verwenden, ändern, neu lizenzieren und verbreiten,
+  auch unter anderen Lizenzen und in kommerziellen Produkten, ohne Sie zu fragen oder zu bezahlen, und Sie können ihn
+  nicht zurückziehen oder an Bedingungen knüpfen. Eine eigene Erweiterung in Ihrem eigenen Repository zu
+  veröffentlichen, ist davon nicht betroffen: Die CLA-Seite sagt "if you have written a contribution and want to make
+  it available on GitHub [...] you do not need to sign the CLA". Die Seite nennt allerdings "complete/incomplete
+  extensions" unter dem Code, der ein unterzeichnetes CLA braucht, "which you want 7x to include"; eine Erweiterung,
+  die 7x zur Aufnahme übergeben wird, fällt also darunter. Einzelne Repositories nennt die Seite nicht. Siehe
+  [Copyright assignment (CLA)](../../../CONTRIBUTING.md#copyright-assignment-cla).
 - **Exponential Projects**, [projects.exponential.earth](https://projects.exponential.earth/): die Projektplattform,
   die Erweiterungen mit ihren Neuigkeiten, Downloads und Links zum Quellcode auflistet
   ([Exponential Projects](erweiterungsentwicklung/teil-1-vom-benutzer-zum-entwickler/projects-exponential-earth.md)).

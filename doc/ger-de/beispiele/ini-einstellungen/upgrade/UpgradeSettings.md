@@ -33,7 +33,7 @@ Bearbeiten Sie `settings/upgrade.ini` nie selbst: Ein Update ersetzt die Datei. 
 > Stufe scripts: die PHP-Upgrade-Schritte, über die Klassen der Skripte und Setup-Befehle  
 > Stufe finish: die Änderungen wirksam machen und die Site prüfen (nur wenn der Lauf etwas geändert hat)  
 
-Standard: eine Liste mit 49: `expUpgradeStepCodeUpdate`, `expUpgradeStepLibrariesUpdate`, `expUpgradeStepLibrariesInstall`, `expUpgradeStepMigrationTables`, `expUpgradeStepRecordTable`, `expUpgradeStepMigrationRecordingTables`, `expUpgradeStepSqliteCompositeKeys`, `expUpgradeStepPasswordHashWidth`, `expUpgradeStepTrashColumns`, `expUpgradeStepPdfExportFooter`, `expUpgradeStepRssOpmlPodcast`, `expUpgradeStepOrderStatuses` ....
+Standard: eine Liste mit 52: `expUpgradeStepCodeUpdate`, `expUpgradeStepLibrariesUpdate`, `expUpgradeStepLibrariesInstall`, `expUpgradeStepMigrationTables`, `expUpgradeStepRecordTable`, `expUpgradeStepMigrationRecordingTables`, `expUpgradeStepSqliteCompositeKeys`, `expUpgradeStepPasswordHashWidth`, `expUpgradeStepTrashColumns`, `expUpgradeStepPdfExportFooter`, `expUpgradeStepRssOpmlPodcast`, `expUpgradeStepOrderStatuses` ....
 
 ```ini
 <?php /* #?ini charset="utf-8"?
@@ -61,7 +61,7 @@ StepList[]=expUpgradeStepMailPreferenceTables
 StepList[]=expUpgradeStepApiKeyTable
 StepList[]=expUpgradeStepTransferRunTable
 StepList[]=expUpgradeStepDataTableTables
-# ... 29 weitere in der ausgelieferten Datei
+# ... 32 weitere in der ausgelieferten Datei
 */ ?>
 ```
 
@@ -127,10 +127,10 @@ SmokeURL[]
 
 ## PostgreSQLClientDir
 
-> PostgreSQL: the bin directory of the client programs (pg\_dump, psql) the backup, the caption check and the  
-> rollback use, e.g. /usr/pgsql-18/bin. pg\_dump refuses a server of a newer major version, so the client has to be  
-> at least as new as the server. Empty: the first one new enough on PATH, else in /usr/pgsql-<major>/bin,  
-> /usr/lib/postgresql/<major>/bin, /opt/exp-pg<major>/current/bin or /usr/local/pgsql/bin.  
+> PostgreSQL: das bin-Verzeichnis der Client-Programme (pg\_dump, psql), die das Backup, die Caption-Prüfung und das  
+> Rollback verwenden, z. B. /usr/pgsql-18/bin. pg\_dump verweigert einen Server einer neueren Hauptversion, daher muss der Client  
+> mindestens so neu sein wie der Server. Leer: der erste ausreichend neue im PATH, sonst in /usr/pgsql-<major>/bin,  
+> /usr/lib/postgresql/<major>/bin, /opt/exp-pg<major>/current/bin oder /usr/local/pgsql/bin.  
 
 Standard: leer.
 

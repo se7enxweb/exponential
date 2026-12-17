@@ -2,14 +2,14 @@
 title: ezjscore.ini [Packer]
 audience: developer, admin
 category: examples
-summary: "The settings of [Packer] in ezjscore.ini (ezjscore): AppendLastModifiedTime, CustomHosts"
-keywords: ezjscore.ini, Packer, INI, setting, AppendLastModifiedTime, CustomHosts
+summary: "The settings of [Packer] in ezjscore.ini (ezjscore): AppendLastModifiedTime, ClearGracePeriod, CustomHosts"
+keywords: ezjscore.ini, Packer, INI, setting, AppendLastModifiedTime, ClearGracePeriod, CustomHosts
 type: generated
 generated: exp:help:examples
 ---
 # ezjscore.ini [Packer]
 
-The block `[Packer]` of `extension/ezjscore/settings/ezjscore.ini` (extension ezjscore), with 2 setting(s).
+The block `[Packer]` of `extension/ezjscore/settings/ezjscore.ini` (extension ezjscore), with 3 setting(s).
 
 Never edit `extension/ezjscore/settings/ezjscore.ini` itself: an update replaces it. Put the settings you change in an override, which wins over the shipped file:
 
@@ -32,6 +32,25 @@ Default: `enabled`.
 # settings/override/ezjscore.ini.append.php
 [Packer]
 AppendLastModifiedTime=enabled
+*/ ?>
+```
+
+## ClearGracePeriod
+
+> Clearing the packer cache (ezcache.php --clear-id=ezjscore-packer, --clear-all, Setup > Cache,  
+> exp:velocity deploy --packer) deletes only packed files older than this many seconds, on the local  
+> file system and on a cluster (DFS) alike. A page cached shortly before the clear, on this node or on  
+> another one sharing the storage, still finds the files it names; a changed script or style sheet is  
+> packed again under a new name (AppendLastModifiedTime), so a kept file is never served for it.  
+> 0 deletes every packed file, as before. Default: 86400 (one day).  
+
+Default: `86400`.
+
+```ini
+<?php /* #?ini charset="utf-8"?
+# settings/override/ezjscore.ini.append.php
+[Packer]
+ClearGracePeriod=86400
 */ ?>
 ```
 

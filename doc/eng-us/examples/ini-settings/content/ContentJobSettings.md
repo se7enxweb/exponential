@@ -199,8 +199,11 @@ PhpBinary=
 > A background run of an import or export tool (Export, CIE ...) when there is no job queue,  
 > doc/eng-us/features/6.0/transfer-runs.md (transfer.ini)  
 > A mass action of Dashboard > Recent content on more than \[ModerationSettings\] JobThreshold objects, doc/eng-us/features/6.0/moderation.md  
+> A subtree as JSON lines or CSV (the API set bulk, doc/eng-us/headless/bulk-and-jobs.md)  
+> Objects of a class created or updated from JSON lines or CSV (the API set bulk, doc/eng-us/headless/bulk-and-jobs.md)  
+> A node (and its children) as PDF through the PDF export templates (the API set export, doc/eng-us/headless/pdf-export.md)  
 
-Default: a hash of 14: `remove=expContentJobRemoveSubtree`, `copy=expContentJobCopySubtree`, `move=expContentJobMoveSubtree`, `hide=expContentJobHideSubtree`, `reveal=expContentJobRevealSubtree`, `section=expContentJobSectionSubtree`, `state=expContentJobStateSubtree`, `addlocation=expContentJobAddLocation`, `removelocation=expContentJobRemoveLocation`, `packageinstall=expContentJobPackageInstall`, `auditexport=expContentJobAuditExport`, `helpmanuals=expContentJobHelpManuals` ....
+Default: a hash of 17: `remove=expContentJobRemoveSubtree`, `copy=expContentJobCopySubtree`, `move=expContentJobMoveSubtree`, `hide=expContentJobHideSubtree`, `reveal=expContentJobRevealSubtree`, `section=expContentJobSectionSubtree`, `state=expContentJobStateSubtree`, `addlocation=expContentJobAddLocation`, `removelocation=expContentJobRemoveLocation`, `packageinstall=expContentJobPackageInstall`, `auditexport=expContentJobAuditExport`, `helpmanuals=expContentJobHelpManuals` ....
 
 ```ini
 <?php /* #?ini charset="utf-8"?
@@ -222,6 +225,9 @@ JobTypes[auditexport]=expContentJobAuditExport
 JobTypes[helpmanuals]=expContentJobHelpManuals
 JobTypes[transfer]=expContentJobTransfer
 JobTypes[moderation]=expContentJobModeration
+JobTypes[contentexport]=expContentJobContentExport
+JobTypes[contentimport]=expContentJobContentImport
+JobTypes[pdfexport]=expContentJobPdfExport
 */ ?>
 ```
 

@@ -2,14 +2,14 @@
 title: exp:expclustercache
 audience: developer, admin
 category: examples
-summary: "Clear the caches of this installation on every host of settings/cluster.ini: every cache (with the Valkey keys of the cache clear listeners) and Velocity's response cache."
+summary: "Die Caches dieser Installation auf jedem Host aus settings/cluster.ini leeren: jeden Cache (mit den Valkey-Schlüsseln der Cache-Clear-Listener) und den Antwort-Cache von Velocity."
 keywords: Konsole, Befehl, exp:expclustercache, expclustercache, console, command, CLI, expclustercache.php, exp:cluster:cache
 type: generated
 generated: exp:help:examples
 ---
 # exp:expclustercache
 
-Clear the caches of this installation on every host of settings/cluster.ini: every cache (with the Valkey keys of the cache clear listeners) and Velocity's response cache.
+Die Caches dieser Installation auf jedem Host aus settings/cluster.ini leeren: jeden Cache (mit den Valkey-Schlüsseln der Cache-Clear-Listener) und den Antwort-Cache von Velocity.
 
 Skript `bin/php/expclustercache.php`, Code in `kernel/private/classes/commands/expclustercache.php`. Führen Sie es im Wurzelverzeichnis der Installation aus, als der Benutzer, unter dem der Webserver läuft:
 

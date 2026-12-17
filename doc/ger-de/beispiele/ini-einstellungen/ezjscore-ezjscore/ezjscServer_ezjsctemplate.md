@@ -11,7 +11,7 @@ generated: exp:help:examples
 
 Der Block `[ezjscServer_ezjsctemplate]` von `extension/ezjscore/settings/ezjscore.ini` (Erweiterung ezjscore), mit 2 Einstellung(en).
 
-> File=kernel/classes/debugbar/expdebugbarserverfunctions.php  
+> File=kernel/classes/usernotification/expusernotificationserverfunctions.php  
 
 Bearbeiten Sie `extension/ezjscore/settings/ezjscore.ini` nie selbst: Ein Update ersetzt die Datei. Schreiben Sie die Einstellungen, die Sie ändern, in ein Override, das Vorrang vor der ausgelieferten Datei hat:
 

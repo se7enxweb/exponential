@@ -2,14 +2,14 @@
 title: exp:expredisimport
 audience: developer, admin
 category: examples
-summary: Import the keys of a Redis database (hashes, JSON strings and documents) into the site's database or a data table connection.
+summary: Die Schlüssel einer Redis-Datenbank (Hashes, JSON-Strings und Dokumente) in die Datenbank der Website oder eine Datentabellen-Verbindung importieren.
 keywords: Konsole, Befehl, exp:expredisimport, expredisimport, console, command, CLI, expredisimport.php, exp:redis:import
 type: generated
 generated: exp:help:examples
 ---
 # exp:expredisimport
 
-Import the keys of a Redis database (hashes, JSON strings and documents) into the site's database or a data table connection.
+Die Schlüssel einer Redis-Datenbank (Hashes, JSON-Strings und Dokumente) in die Datenbank der Website oder eine Datentabellen-Verbindung importieren.
 
 Skript `bin/php/expredisimport.php`, Code in `kernel/private/classes/commands/expredisimport.php`. Führen Sie es im Wurzelverzeichnis der Installation aus, als der Benutzer, unter dem der Webserver läuft:
 

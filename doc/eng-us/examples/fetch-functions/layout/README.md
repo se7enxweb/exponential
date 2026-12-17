@@ -14,6 +14,7 @@ Defined in `kernel/layout/function_definition.php`. A parameter marked * is requ
 
 | Function | Parameters |
 |---|---|
+| [page_layout](page_layout.md) | `node_id`*, `view_mode`, `layout_set`, `values` |
 | [sitedesign_list](sitedesign_list.md) |  |
 
 - [All examples](../../README.md)

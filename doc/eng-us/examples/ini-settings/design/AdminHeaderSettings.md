@@ -23,9 +23,10 @@ Never edit `settings/design.ini` itself: an update replaces it. Put the settings
 > (page\_topmenu.tpl). Each is a template, e.g. HeaderItems\[\]=sqliimport/header\_bell.tpl in an extension's  
 > design.ini.append.php; parts/a4\_header\_item.tpl describes its markup: a round 36px button with a count, a panel  
 > and, for live data, a JSON feed (data-a4-header-feed) that admin4.js loads, since the header is cached per user.  
-> doc/eng-us/features/6.0/admin4-design.md, "Header items".  
+> doc/eng-us/features/6.0/admin4-design.md, "Header items". The kernel's own item, the bell of the user notifications,  
+> comes right after the reset line; a siteaccess that resets HeaderItems\[\] in its own design.ini.append.php drops it.  
 
-Default: an empty list.
+Default: a list of 1: `usernotification/header_bell.tpl`.
 
 ```ini
 <?php /* #?ini charset="utf-8"?
@@ -33,6 +34,7 @@ Default: an empty list.
 [AdminHeaderSettings]
 # an empty "HeaderItems[]" first replaces the shipped list; without it the items are added
 HeaderItems[]
+HeaderItems[]=usernotification/header_bell.tpl
 */ ?>
 ```
 

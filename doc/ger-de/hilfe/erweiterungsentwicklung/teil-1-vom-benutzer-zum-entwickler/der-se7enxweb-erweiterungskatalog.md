@@ -150,7 +150,7 @@ aufgeteilt wird.
 
 | Paket | Was es tut |
 |---|---|
-| [exponential-legacy-installer](https://github.com/se7enxweb/exponential-legacy-installer) | Der Composer-Installer für Pakete vom Typ `ezpublish-legacy-extension`: Er legt jedes in `extension/<name>` ab |
+| [exponential-legacy-installer](https://github.com/se7enxweb/exponential-legacy-installer) | Der Composer-Installer für Pakete vom Typ `exponential-extension`: Er legt jedes in `extension/<name>` ab |
 
 ## Vorgeschlagen, nicht verlangt
 

@@ -2,14 +2,14 @@
 title: exp:expapiezjscoreinventory
 audience: developer, admin
 category: examples
-summary: "The ezjscore server functions of a siteaccess, classified for the services bridge: headless-useful, ui-only, unsafe or dead; counts per class, every function with its reason, the allowlist lines of the useful ones."
+summary: "Die ezjscore-Serverfunktionen eines Siteaccess, für die Dienstbrücke eingeordnet: headless-useful, ui-only, unsafe oder dead; Anzahlen je Klasse, jede Funktion mit ihrem Grund, die Allowlist-Zeilen der nützlichen."
 keywords: Konsole, Befehl, exp:expapiezjscoreinventory, expapiezjscoreinventory, console, command, CLI, expapiezjscoreinventory.php, exp:api:ezjscore:inventory
 type: generated
 generated: exp:help:examples
 ---
 # exp:expapiezjscoreinventory
 
-The ezjscore server functions of a siteaccess, classified for the services bridge: headless-useful, ui-only, unsafe or dead; counts per class, every function with its reason, the allowlist lines of the useful ones.
+Die ezjscore-Serverfunktionen eines Siteaccess, für die Dienstbrücke eingeordnet: headless-useful, ui-only, unsafe oder dead; Anzahlen je Klasse, jede Funktion mit ihrem Grund, die Allowlist-Zeilen der nützlichen.
 
 Skript `bin/php/expapiezjscoreinventory.php`, Code in `kernel/private/classes/commands/expapiezjscoreinventory.php`. Führen Sie es im Wurzelverzeichnis der Installation aus, als der Benutzer, unter dem der Webserver läuft:
 
@@ -42,13 +42,13 @@ Exit code: 0 done; 1 --fail-on found a function of that category; 2 wrong option
 
 | Option | Wert | Hilfe |
 |---|---|---|
-| `--format` | erforderlich | table, md or json |
+| `--format` | erforderlich | table, md oder json |
 | `--output` | erforderlich | in diese Datei schreiben statt auf den Bildschirm |
-| `--class` | erforderlich | only the functions of this section or class |
-| `--category` | erforderlich | only this category |
-| `--allowlist` |  | print the rest.ini lines of the headless-useful functions |
-| `--reads` |  | with --allowlist: reads only |
-| `--fail-on` | erforderlich | exit 1 when a function of this category is found |
+| `--class` | erforderlich | nur die Funktionen dieses Abschnitts oder dieser Klasse |
+| `--category` | erforderlich | nur diese Kategorie |
+| `--allowlist` |  | die rest.ini-Zeilen der headless-useful-Funktionen ausgeben |
+| `--reads` |  | mit --allowlist: nur Lesezugriffe |
+| `--fail-on` | erforderlich | mit 1 beenden, wenn eine Funktion dieser Kategorie gefunden wird |
 
 Aus den Optionsdefinitionen im Code gelesen (`startup()`, `getOptions()`, `options()` oder `ezcConsoleOption`). Jedes Skript nimmt außerdem die Standardoptionen des Skript-Frameworks (`--help`, `--siteaccess`, `--debug`, `--quiet`, `--allow-root-user` ...).
 

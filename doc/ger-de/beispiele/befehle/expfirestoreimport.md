@@ -2,14 +2,14 @@
 title: exp:expfirestoreimport
 audience: developer, admin
 category: examples
-summary: Import the collections of a Google Cloud Firestore database into the site's database or a data table connection.
+summary: Die Sammlungen einer Google-Cloud-Firestore-Datenbank in die Datenbank der Website oder eine Datentabellen-Verbindung importieren.
 keywords: Konsole, Befehl, exp:expfirestoreimport, expfirestoreimport, console, command, CLI, expfirestoreimport.php, exp:firestore:import
 type: generated
 generated: exp:help:examples
 ---
 # exp:expfirestoreimport
 
-Import the collections of a Google Cloud Firestore database into the site's database or a data table connection.
+Die Sammlungen einer Google-Cloud-Firestore-Datenbank in die Datenbank der Website oder eine Datentabellen-Verbindung importieren.
 
 Skript `bin/php/expfirestoreimport.php`, Code in `kernel/private/classes/commands/expfirestoreimport.php`. Führen Sie es im Wurzelverzeichnis der Installation aus, als der Benutzer, unter dem der Webserver läuft:
 

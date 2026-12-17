@@ -3,13 +3,13 @@ title: menu.ini [Leftmenu_my]
 audience: developer, admin
 category: examples
 summary: "The settings of [Leftmenu_my] in menu.ini: Name, Links, LinkNames, PolicyList_dashboard, PolicyList_recent_content, PolicyList_collaboration, PolicyList_my_pending, PolicyList_my_drafts ..."
-keywords: menu.ini, Leftmenu_my, INI, setting, Name, Links, LinkNames, PolicyList_dashboard, PolicyList_recent_content, PolicyList_collaboration, PolicyList_my_pending, PolicyList_my_drafts, PolicyList_my_bookmarks, PolicyList_my_notifications, PolicyList_help_center, PolicyList_audit, PolicyList_change_password, LinkIcons, LinkDescriptions, TrailLinks, CollapseAfter
+keywords: menu.ini, Leftmenu_my, INI, setting, Name, Links, LinkNames, PolicyList_dashboard, PolicyList_recent_content, PolicyList_collaboration, PolicyList_my_pending, PolicyList_my_drafts, PolicyList_my_bookmarks, PolicyList_my_notifications, PolicyList_my_notification_channels, PolicyList_help_center, PolicyList_audit, PolicyList_change_password, LinkIcons, LinkDescriptions, TrailLinks, CollapseAfter
 type: generated
 generated: exp:help:examples
 ---
 # menu.ini [Leftmenu_my]
 
-The block `[Leftmenu_my]` of `settings/menu.ini`, with 17 setting(s).
+The block `[Leftmenu_my]` of `settings/menu.ini`, with 18 setting(s).
 
 > Name=Media Menu  
 > Links\[\]  
@@ -39,11 +39,13 @@ Name=dashboard
 > the second link, right after the dashboard. LinkNames is translated in design/admin/parts/my/menu  
 > The user's own work, right after Collaboration  
 > The e-mail preferences: which optional e-mail the user gets, consent history, data download  
+> The channels the user gets each kind of notification on (usernotification/preferences): the optional ones can be  
+> switched off for the own account; the list itself stays on  
 > The Help center (exphelp/dashboard), the start page of the help: guides, search, how to report an error  
 > The audit console, only with audit/read (doc/eng-us/bc/6.0/audit.md, "Placement"); drawn third to last, after the  
 > links extensions append and before Change password (TrailLinks\[\] below)  
 
-Default: a hash of 12: `dashboard=content/dashboard`, `recent_content=moderation/recent`, `collaboration=collaboration/view/summary`, `my_pending=content/pendinglist`, `my_drafts=content/draft`, `my_bookmarks=content/bookmark`, `my_mail=mailpreferences/settings`, `my_notifications=notification/settings`, `help_center=exphelp/dashboard`, `audit=audit/console`, `change_password=user/password`, `edit_profile=user/edit/(action)/edit`.
+Default: a hash of 13: `dashboard=content/dashboard`, `recent_content=moderation/recent`, `collaboration=collaboration/view/summary`, `my_pending=content/pendinglist`, `my_drafts=content/draft`, `my_bookmarks=content/bookmark`, `my_mail=mailpreferences/settings`, `my_notifications=notification/settings`, `my_notification_channels=usernotification/preferences`, `help_center=exphelp/dashboard`, `audit=audit/console`, `change_password=user/password` ....
 
 ```ini
 <?php /* #?ini charset="utf-8"?
@@ -59,6 +61,7 @@ Links[my_drafts]=content/draft
 Links[my_bookmarks]=content/bookmark
 Links[my_mail]=mailpreferences/settings
 Links[my_notifications]=notification/settings
+Links[my_notification_channels]=usernotification/preferences
 Links[help_center]=exphelp/dashboard
 Links[audit]=audit/console
 Links[change_password]=user/password
@@ -179,6 +182,20 @@ PolicyList_my_notifications[]=notification/use
 */ ?>
 ```
 
+## PolicyList_my_notification_channels
+
+Default: a list of 1: `usernotification/use`.
+
+```ini
+<?php /* #?ini charset="utf-8"?
+# settings/override/menu.ini.append.php
+[Leftmenu_my]
+# an empty "PolicyList_my_notification_channels[]" first replaces the shipped list; without it the items are added
+PolicyList_my_notification_channels[]
+PolicyList_my_notification_channels[]=usernotification/use
+*/ ?>
+```
+
 ## PolicyList_help_center
 
 Default: a list of 1: `exphelp/read`.
@@ -231,7 +248,7 @@ PolicyList_change_password[]=user/password
 > this menu to its groups), including the links the extension expai appends here; translated in  
 > design/admin/parts/my/menu  
 
-Default: a hash of 16: `my_notifications=bell`, `my_mail=envelope`, `change_password=key`, `edit_profile=person-circle`, `help_center=question-circle`, `dashboard=speedometer2`, `recent_content=check2-square`, `collaboration=inbox`, `my_pending=hourglass-split`, `my_drafts=pencil-square`, `my_bookmarks=bookmark`, `expai=stars` ....
+Default: a hash of 17: `my_notifications=bell`, `my_notification_channels=toggles`, `my_mail=envelope`, `change_password=key`, `edit_profile=person-circle`, `help_center=question-circle`, `dashboard=speedometer2`, `recent_content=check2-square`, `collaboration=inbox`, `my_pending=hourglass-split`, `my_drafts=pencil-square`, `my_bookmarks=bookmark` ....
 
 ```ini
 <?php /* #?ini charset="utf-8"?
@@ -240,6 +257,7 @@ Default: a hash of 16: `my_notifications=bell`, `my_mail=envelope`, `change_pass
 # an empty "LinkIcons[]" first replaces the shipped list; without it the items are added
 LinkIcons[]
 LinkIcons[my_notifications]=bell
+LinkIcons[my_notification_channels]=toggles
 LinkIcons[my_mail]=envelope
 LinkIcons[change_password]=key
 LinkIcons[edit_profile]=person-circle
@@ -260,7 +278,7 @@ LinkIcons[expai_help]=info-circle
 
 ## LinkDescriptions
 
-Default: a hash of 16: `my_notifications=The content you follow and how you are told.`, `my_mail=Which optional e-mail you get; your consents.`, `change_password=Set a new password for your account.`, `edit_profile=Your name, e-mail address and other details.`, `help_center=Guides, search and how to report an error.`, `dashboard=Your start page: your work, your tasks and what changed.`, `recent_content=The newest content, what is held for review, and actions on a selection.`, `collaboration=Items that wait for your approval, and yours that wait for others.`, `my_pending=Your items that wait to be published.`, `my_drafts=The drafts you started and have not published yet.`, `my_bookmarks=The content you marked to find it again.`, `expai=The start page of Exponential Intelligence: its tools and their use.` ....
+Default: a hash of 17: `my_notifications=The content you follow and how you are told.`, `my_notification_channels=Where you get each kind of notification: e-mail and more.`, `my_mail=Which optional e-mail you get; your consents.`, `change_password=Set a new password for your account.`, `edit_profile=Your name, e-mail address and other details.`, `help_center=Guides, search and how to report an error.`, `dashboard=Your start page: your work, your tasks and what changed.`, `recent_content=The newest content, what is held for review, and actions on a selection.`, `collaboration=Items that wait for your approval, and yours that wait for others.`, `my_pending=Your items that wait to be published.`, `my_drafts=The drafts you started and have not published yet.`, `my_bookmarks=The content you marked to find it again.` ....
 
 ```ini
 <?php /* #?ini charset="utf-8"?
@@ -269,6 +287,7 @@ Default: a hash of 16: `my_notifications=The content you follow and how you are 
 # an empty "LinkDescriptions[]" first replaces the shipped list; without it the items are added
 LinkDescriptions[]
 LinkDescriptions[my_notifications]=The content you follow and how you are told.
+LinkDescriptions[my_notification_channels]=Where you get each kind of notification: e-mail and more.
 LinkDescriptions[my_mail]=Which optional e-mail you get; your consents.
 LinkDescriptions[change_password]=Set a new password for your account.
 LinkDescriptions[edit_profile]=Your name, e-mail address and other details.

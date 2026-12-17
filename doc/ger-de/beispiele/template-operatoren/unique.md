@@ -28,7 +28,7 @@ Aus der Parameterliste oben gebildet; die Werte sind Platzhalter (die Template-H
 
 ## In einem ausgelieferten Template
 
-Die erste Verwendung in den Templates dieser Installation, `design/admin/templates/content/history.tpl` Zeile 228:
+Die erste Verwendung in den Templates dieser Installation, `design/admin/templates/content/history.tpl` Zeile 232:
 
 ```tpl
 {set $why = $why|unique}

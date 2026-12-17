@@ -19,8 +19,8 @@ Bearbeiten Sie `settings/cluster.ini` nie selbst: Ein Update ersetzt die Datei. 
 
 ## HostList
 
-> The hosts, in the order the commands visit them. Each one has a block  
-> \[Host\_<name>\] below. A name is letters, digits, dot, dash and underscore.  
+> Die Hosts, in der Reihenfolge, in der die Befehle sie aufsuchen. Jeder hat unten einen Block  
+> \[Host\_<name>\]. Ein Name besteht aus Buchstaben, Ziffern, Punkt, Bindestrich und Unterstrich.  
 >
 > HostList\[\]  
 > HostList\[\]=web  
@@ -39,7 +39,7 @@ HostList[]
 
 ## DefaultPhp
 
-> The PHP binary on a host whose block names none (Php=).  
+> Das PHP-Binary auf einem Host, dessen Block keines nennt (Php=).  
 
 Standard: `php`.
 
@@ -53,7 +53,7 @@ DefaultPhp=php
 
 ## ConnectTimeout
 
-> Seconds ssh waits for a host to answer (ssh -o ConnectTimeout).  
+> Sekunden, die ssh auf die Antwort eines Hosts wartet (ssh -o ConnectTimeout).  
 
 Standard: `20`.
 
@@ -67,8 +67,8 @@ ConnectTimeout=20
 
 ## Timeout
 
-> Seconds one host may take for everything it is asked to do; a host that takes  
-> longer is stopped and counts as failed.  
+> Sekunden, die ein Host für alles brauchen darf, worum er gebeten wird; ein Host, der  
+> länger braucht, wird gestoppt und zählt als fehlgeschlagen.  
 
 Standard: `1800`.
 
@@ -82,8 +82,8 @@ Timeout=1800
 
 ## Mode
 
-> Run on the hosts one after the other (sequential, the default) or all at once  
-> (parallel). --parallel and --sequential on the command line win.  
+> Auf den Hosts nacheinander ausführen (sequential, der Standard) oder alle gleichzeitig  
+> (parallel). --parallel und --sequential auf der Befehlszeile haben Vorrang.  
 
 Standard: `sequential`.
 
@@ -97,9 +97,9 @@ Mode=sequential
 
 ## AllowRootUser
 
-> Add --allow-root-user to every console command, so that a host where the ssh  
-> login (or User=) is root runs it. A non-root user ignores the option.  
-> A host block can set its own AllowRootUser=enabled|disabled.  
+> --allow-root-user an jeden Konsolenbefehl anhängen, damit ein Host, auf dem die ssh-  
+> Anmeldung (oder User=) root ist, ihn ausführt. Ein Benutzer, der nicht root ist, ignoriert die Option.  
+> Ein Host-Block kann sein eigenes AllowRootUser=enabled|disabled setzen.  
 
 Standard: `enabled`.
 
@@ -113,7 +113,7 @@ AllowRootUser=enabled
 
 ## SshOptions
 
-> More ssh options for every host, each as ssh -o takes it.  
+> Weitere ssh-Optionen für jeden Host, jede so, wie ssh -o sie annimmt.  
 > SshOptions\[\]=StrictHostKeyChecking=accept-new  
 
 Standard: eine leere Liste.
@@ -129,8 +129,8 @@ SshOptions[]
 
 ## LogFile
 
-> The log in var/log where every run is written, one line per host  
-> (in addition to the audit event system.cluster.run).  
+> Das Protokoll in var/log, in das jeder Lauf geschrieben wird, eine Zeile je Host  
+> (zusätzlich zum Audit-Ereignis system.cluster.run).  
 
 Standard: `cluster.log`.
 

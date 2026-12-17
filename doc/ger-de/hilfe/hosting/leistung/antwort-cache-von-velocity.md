@@ -47,7 +47,11 @@ Aus [Kapitel 8](../../../installation/08-die-website-ausliefern.md#838-der-antwo
 
 - angemeldete Besucher werden nie daraus bedient; eine Seite mit einem Formular-Token wird `private` gesendet;
 - eine Anfrage mit einem Cookie, das in `SkipCookies` genannt ist (leer bedeutet das Sitzungscookie und `is_logged_in`, das der Kernel
-  genau für diesen Zweck für angemeldete Besucher setzt), oder mit einem Header `Authorization`;
+  genau für diesen Zweck für angemeldete Besucher setzt), oder mit einem Header `Authorization`. Das Sitzungscookie
+  allein ist die Ausnahme (`SessionCookiesServed=enabled`, ausgeliefert): Ein Besucher, der nicht angemeldet ist, aber
+  das anonyme Sitzungscookie behalten hat, nach einer Abmeldung oder einem Blick auf das Anmeldeformular, bekommt die
+  gecachten anonymen Seiten, außer auf den Pfaden von `SessionPaths[]` (der Warenkorb, die Seiten des Benutzers, die
+  Bearbeitung von Inhalten); nichts, was für eine solche Anfrage gerendert wird, wird gespeichert;
 - eine Antwort, die ein Cookie setzt oder `no-store` oder `private` sagt;
 - alles außer `GET`, und die eigenen Pfade des Servers `/Q/` und `/.well-known/`;
 - ein anderer Status als 200 (ein 404 nur, wenn `NotFoundSeconds` über 0 liegt).
@@ -68,6 +72,8 @@ Aus [Kapitel 8](../../../installation/08-die-website-ausliefern.md#838-der-antwo
 | `Dir` | `var/cache/qbix-reverse` | Festplattenstufe für Einträge, die zu groß für den gemeinsamen Speicher sind |
 | `APCu`, `APCuMaxSize` | `enabled`, `0` | kleine Einträge in APCu; `0` belässt die 65536 Byte des Servers |
 | `SkipCookies` | leer | Cookies, die „persönlich, nicht zwischenspeichern“ bedeuten; eine Liste ersetzt den Standard |
+| `SessionCookiesServed` | `enabled` | eine Anfrage nur mit dem Sitzungscookie (ohne `is_logged_in`) wird aus dem Cache bedient, nie gespeichert; `disabled` geht wie bisher vorbei (braucht Velocity nach v0.0.4.93) |
+| `SessionPaths[]` | leer | Pfadteile, auf denen das Sitzungscookie allein den Cache weiterhin umgeht; leer ist die eingebaute Liste |
 | `StaleWhileRevalidate` | `60` | Sekunden, die eine abgelaufene Seite noch ausgeliefert wird, während eine Anfrage ihren Ersatz rendert |
 | `NotFoundSeconds` | `0` | Sekunden, die ein 404 gemerkt wird; `0` schickt jedes 404 an PHP |
 | `HonorRequestNoCache` | `enabled` | eine Anfrage mit `Cache-Control: no-cache` erreicht PHP, und ihre Antwort wird erneut gespeichert |

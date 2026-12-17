@@ -134,7 +134,7 @@ Sie jeden solchen Fall finden und korrigieren.
 `ezinfo.php` nennt die Erweiterung, die Version `1.0.0`, das Copyright von 7x und des ursprünglichen Autors (2005) und
 die Lizenz. Ihre Methode `info()` ist nicht als `static` deklariert, was zwar noch funktioniert, aber von der Konvention
 abweicht, die der Kernel am besten liest; siehe [ezinfo.php](../teil-3-erweiterungsentwickler/ezinfo-php.md).
-`composer.json` deklariert das Paket `se7enxweb/str_replace` vom Typ `ezpublish-legacy-extension`, `GPL-2.0-or-later`,
+`composer.json` deklariert das Paket `se7enxweb/str_replace` vom Typ `exponential-extension`, `GPL-2.0-or-later`,
 und verlangt `"php": ">=5.0.0"`, ein weiteres Zeichen ihres Alters: Ein modernisiertes Paket nennt die PHP-Versionen,
 mit denen es getestet wurde.
 

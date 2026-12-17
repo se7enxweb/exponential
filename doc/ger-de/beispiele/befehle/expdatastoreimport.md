@@ -2,14 +2,14 @@
 title: exp:expdatastoreimport
 audience: developer, admin
 category: examples
-summary: Import the kinds of Google Cloud Datastore (or Firestore in Datastore mode) into the site's database or a data table connection.
+summary: Die Kinds von Google Cloud Datastore (oder Firestore im Datastore-Modus) in die Datenbank der Website oder eine Datentabellen-Verbindung importieren.
 keywords: Konsole, Befehl, exp:expdatastoreimport, expdatastoreimport, console, command, CLI, expdatastoreimport.php, exp:datastore:import
 type: generated
 generated: exp:help:examples
 ---
 # exp:expdatastoreimport
 
-Import the kinds of Google Cloud Datastore (or Firestore in Datastore mode) into the site's database or a data table connection.
+Die Kinds von Google Cloud Datastore (oder Firestore im Datastore-Modus) in die Datenbank der Website oder eine Datentabellen-Verbindung importieren.
 
 Skript `bin/php/expdatastoreimport.php`, Code in `kernel/private/classes/commands/expdatastoreimport.php`. Führen Sie es im Wurzelverzeichnis der Installation aus, als der Benutzer, unter dem der Webserver läuft:
 

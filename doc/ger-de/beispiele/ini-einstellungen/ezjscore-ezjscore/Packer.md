@@ -2,14 +2,14 @@
 title: ezjscore.ini [Packer]
 audience: developer, admin
 category: examples
-summary: "Die Einstellungen von [Packer] in ezjscore.ini (ezjscore): AppendLastModifiedTime, CustomHosts"
-keywords: Einstellung, ezjscore.ini, Packer, INI, setting, AppendLastModifiedTime, CustomHosts
+summary: "Die Einstellungen von [Packer] in ezjscore.ini (ezjscore): AppendLastModifiedTime, ClearGracePeriod, CustomHosts"
+keywords: Einstellung, ezjscore.ini, Packer, INI, setting, AppendLastModifiedTime, ClearGracePeriod, CustomHosts
 type: generated
 generated: exp:help:examples
 ---
 # ezjscore.ini [Packer]
 
-Der Block `[Packer]` von `extension/ezjscore/settings/ezjscore.ini` (Erweiterung ezjscore), mit 2 Einstellung(en).
+Der Block `[Packer]` von `extension/ezjscore/settings/ezjscore.ini` (Erweiterung ezjscore), mit 3 Einstellung(en).
 
 Bearbeiten Sie `extension/ezjscore/settings/ezjscore.ini` nie selbst: Ein Update ersetzt die Datei. Schreiben Sie die Einstellungen, die Sie ändern, in ein Override, das Vorrang vor der ausgelieferten Datei hat:
 
@@ -32,6 +32,25 @@ Standard: `enabled`.
 # settings/override/ezjscore.ini.append.php
 [Packer]
 AppendLastModifiedTime=enabled
+*/ ?>
+```
+
+## ClearGracePeriod
+
+> Das Leeren des Packer-Caches (ezcache.php --clear-id=ezjscore-packer, --clear-all, Setup > Cache,  
+> exp:velocity deploy --packer) löscht nur gepackte Dateien, die älter als so viele Sekunden sind, auf dem lokalen  
+> Dateisystem wie auf einem Cluster (DFS). Eine kurz vor dem Leeren gecachte Seite, auf diesem Knoten oder auf  
+> einem anderen mit demselben Speicher, findet die Dateien, die sie nennt, weiterhin; ein geändertes Skript oder Stylesheet  
+> wird unter einem neuen Namen neu gepackt (AppendLastModifiedTime), sodass nie eine behaltene Datei dafür ausgeliefert wird.  
+> 0 löscht wie bisher jede gepackte Datei. Standard: 86400 (ein Tag).  
+
+Standard: `86400`.
+
+```ini
+<?php /* #?ini charset="utf-8"?
+# settings/override/ezjscore.ini.append.php
+[Packer]
+ClearGracePeriod=86400
 */ ?>
 ```
 

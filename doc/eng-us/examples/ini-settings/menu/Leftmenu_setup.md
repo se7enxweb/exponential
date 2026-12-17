@@ -9,7 +9,7 @@ generated: exp:help:examples
 ---
 # menu.ini [Leftmenu_setup]
 
-The block `[Leftmenu_setup]` of `settings/menu.ini`, with 69 setting(s).
+The block `[Leftmenu_setup]` of `settings/menu.ini`, with 70 setting(s).
 
 Never edit `settings/menu.ini` itself: an update replaces it. Put the settings you change in an override, which wins over the shipped file:
 
@@ -257,7 +257,7 @@ GroupLinks_data[]=data_syncs
 
 > extensions: expqueue (the job queue, also shipped with expai), sevenx\_dse (the database editor)  
 
-Default: a list of 16: `cache`, `image_aliases`, `static_publishing`, `system_information`, `help_center`, `upgrade_check`, `migrations`, `maintenance`, `cronjobs`, `logs`, `request_shield`, `extensions` ....
+Default: a list of 17: `cache`, `image_aliases`, `static_publishing`, `system_information`, `help_center`, `upgrade_check`, `migrations`, `maintenance`, `telemetry`, `cronjobs`, `logs`, `request_shield` ....
 
 ```ini
 <?php /* #?ini charset="utf-8"?
@@ -273,6 +273,7 @@ GroupLinks_system[]=help_center
 GroupLinks_system[]=upgrade_check
 GroupLinks_system[]=migrations
 GroupLinks_system[]=maintenance
+GroupLinks_system[]=telemetry
 GroupLinks_system[]=cronjobs
 GroupLinks_system[]=logs
 GroupLinks_system[]=request_shield
@@ -390,7 +391,7 @@ MegaMenuLinks[]=git_manager
 >                                   figure\_key=<key> for a shown tile only; empty or not design: draws none  
 > An extension sets them for its own link in its menu.ini.append.php (doc/eng-us/features/6.0/admin4-design.md).  
 
-Default: a hash of 63: `audit=journal-check`, `broken_relations=exclamation-diamond`, `storage_files=files`, `cache=arrow-clockwise`, `image_aliases=images`, `classes=diagram-3`, `datatypes=ui-radios`, `collected=inbox`, `contentfinder=search`, `cronjobs=clock`, `design_node=brush`, `dse=database` ....
+Default: a hash of 64: `audit=journal-check`, `broken_relations=exclamation-diamond`, `storage_files=files`, `cache=arrow-clockwise`, `image_aliases=images`, `classes=diagram-3`, `datatypes=ui-radios`, `collected=inbox`, `contentfinder=search`, `cronjobs=clock`, `design_node=brush`, `dse=database` ....
 
 ```ini
 <?php /* #?ini charset="utf-8"?
@@ -418,13 +419,13 @@ LinkIcons[extensions]=puzzle
 LinkIcons[ezupdate]=cloud-arrow-down
 LinkIcons[git_manager]=git
 LinkIcons[git_manager_backup]=archive
-# ... 43 more in the shipped file
+# ... 44 more in the shipped file
 */ ?>
 ```
 
 ## LinkDescriptions
 
-Default: a hash of 63: `audit=Who changed what: the audit settings and archives.`, `broken_relations=Visible content that links to deleted, hidden or trashed content.`, `storage_files=Files in the storage that nothing uses, and files with the wrong owner or mode.`, `cache=Clear or regenerate the caches.`, `image_aliases=See how image aliases are made, run bulk jobs, test images and sources, and change their settings.`, `classes=The content classes and their attributes.`, `datatypes=Every datatype of the kernel and the extensions, and how the classes and content use it.`, `collected=What visitors sent through forms.`, `contentfinder=Find content by its id, remote id or path.`, `cronjobs=The cronjob parts, their scripts and last runs.`, `design_node=The design's top node and the objects below it.`, `dse=Browse and query the database directly.` ....
+Default: a hash of 64: `audit=Who changed what: the audit settings and archives.`, `broken_relations=Visible content that links to deleted, hidden or trashed content.`, `storage_files=Files in the storage that nothing uses, and files with the wrong owner or mode.`, `cache=Clear or regenerate the caches.`, `image_aliases=See how image aliases are made, run bulk jobs, test images and sources, and change their settings.`, `classes=The content classes and their attributes.`, `datatypes=Every datatype of the kernel and the extensions, and how the classes and content use it.`, `collected=What visitors sent through forms.`, `contentfinder=Find content by its id, remote id or path.`, `cronjobs=The cronjob parts, their scripts and last runs.`, `design_node=The design's top node and the objects below it.`, `dse=Browse and query the database directly.` ....
 
 ```ini
 <?php /* #?ini charset="utf-8"?
@@ -452,7 +453,7 @@ LinkDescriptions[extensions]=Activate and deactivate extensions.
 LinkDescriptions[ezupdate]=Packages with a newer release, and their updates.
 LinkDescriptions[git_manager]=The Git checkout of the installation and its updates.
 LinkDescriptions[git_manager_backup]=Make, download and remove backups.
-# ... 43 more in the shipped file
+# ... 44 more in the shipped file
 */ ?>
 ```
 
@@ -529,7 +530,7 @@ LinkFigureTemplates[cronjobs]=design:setup/setupmenu_figure.tpl
 > PolicyList\_toolbar\_management\[\]=visual/\*  
 > RAD closes the group "Site and URLs"  
 
-Default: a hash of 50: `overview=setup/menu`, `cache=setup/cache`, `image_aliases=setup/aliases`, `static_publishing=staticpublish/dashboard`, `audit=audit/settings`, `classes=class/grouplist`, `datatypes=class/datatype/list`, `collected=infocollector/overview`, `contentfinder=contentfinder/search`, `unreferenced_objects=contentcheck/unreferenced`, `broken_relations=contentcheck/brokenrelations`, `storage_files=contentcheck/storage` ....
+Default: a hash of 51: `overview=setup/menu`, `cache=setup/cache`, `image_aliases=setup/aliases`, `static_publishing=staticpublish/dashboard`, `audit=audit/settings`, `classes=class/grouplist`, `datatypes=class/datatype/list`, `collected=infocollector/overview`, `contentfinder=contentfinder/search`, `unreferenced_objects=contentcheck/unreferenced`, `broken_relations=contentcheck/brokenrelations`, `storage_files=contentcheck/storage` ....
 
 ```ini
 <?php /* #?ini charset="utf-8"?
@@ -550,20 +551,20 @@ Links[unreferenced_objects]=contentcheck/unreferenced
 Links[broken_relations]=contentcheck/brokenrelations
 Links[storage_files]=contentcheck/storage
 Links[maintenance]=setup/maintenance
+Links[telemetry]=setup/telemetry
 Links[migrations]=migration/status
 Links[cronjobs]=setup/cronjobs
 Links[logs]=setup/logs
 Links[request_shield]=requestshield/dashboard
 Links[extensions]=setup/extensions
 Links[design_node]=content/view/full/58
-Links[ini]=settings/view
-# ... 30 more in the shipped file
+# ... 31 more in the shipped file
 */ ?>
 ```
 
 ## LinkNames
 
-Default: a hash of 24: `image_aliases=Image aliases`, `static_publishing=Static publishing`, `audit=Audit`, `datatypes=Datatypes`, `contentfinder=Content finder`, `unreferenced_objects=Unreferenced objects`, `broken_relations=Broken relations`, `storage_files=Storage files`, `maintenance=Maintenance`, `migrations=Migrations`, `cronjobs=Cronjobs`, `logs=Log files` ....
+Default: a hash of 25: `image_aliases=Image aliases`, `static_publishing=Static publishing`, `audit=Audit`, `datatypes=Datatypes`, `contentfinder=Content finder`, `unreferenced_objects=Unreferenced objects`, `broken_relations=Broken relations`, `storage_files=Storage files`, `maintenance=Maintenance`, `telemetry=Telemetry`, `migrations=Migrations`, `cronjobs=Cronjobs` ....
 
 ```ini
 <?php /* #?ini charset="utf-8"?
@@ -580,6 +581,7 @@ LinkNames[unreferenced_objects]=Unreferenced objects
 LinkNames[broken_relations]=Broken relations
 LinkNames[storage_files]=Storage files
 LinkNames[maintenance]=Maintenance
+LinkNames[telemetry]=Telemetry
 LinkNames[migrations]=Migrations
 LinkNames[cronjobs]=Cronjobs
 LinkNames[logs]=Log files
@@ -590,8 +592,7 @@ LinkNames[preload]=Preload Sites
 LinkNames[user_hygiene]=Check user accounts
 LinkNames[datatables]=Data tables
 LinkNames[data_connections]=Connections
-LinkNames[secrets]=Secrets
-# ... 4 more in the shipped file
+# ... 5 more in the shipped file
 */ ?>
 ```
 
@@ -760,6 +761,20 @@ Default: a list of 1: `setup/administrate`.
 # an empty "PolicyList_maintenance[]" first replaces the shipped list; without it the items are added
 PolicyList_maintenance[]
 PolicyList_maintenance[]=setup/administrate
+*/ ?>
+```
+
+## PolicyList_telemetry
+
+Default: a list of 1: `setup/administrate`.
+
+```ini
+<?php /* #?ini charset="utf-8"?
+# settings/override/menu.ini.append.php
+[Leftmenu_setup]
+# an empty "PolicyList_telemetry[]" first replaces the shipped list; without it the items are added
+PolicyList_telemetry[]
+PolicyList_telemetry[]=setup/administrate
 */ ?>
 ```
 

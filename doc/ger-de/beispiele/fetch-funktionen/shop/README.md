@@ -15,6 +15,7 @@ Definiert in `kernel/shop/function_definition.php`. Ein mit * markierter Paramet
 | Funktion | Parameter |
 |---|---|
 | [basket](basket.md) |  |
+| [basket_view_name](basket_view_name.md) |  |
 | [best_sell_list](best_sell_list.md) | `top_parent_node_id`*, `limit`, `offset`, `start_time`, `end_time`, `duration`, `ascending`, `extended` |
 | [currency](currency.md) | `code`* |
 | [currency_list](currency_list.md) | `status` |

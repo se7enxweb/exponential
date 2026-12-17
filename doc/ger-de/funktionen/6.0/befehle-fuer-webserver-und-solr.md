@@ -89,8 +89,19 @@ aber nicht aufgelöst; verwenden Sie `exp:solr`.)
 | Verb | Was es tut |
 |---|---|
 | `status` | Ob Solr konfiguriert ist und, wenn ja, ob es antwortet. |
-| `start`, `stop`, `restart` | Das eigene Starten und Anhalten von Solr für eine lokale Instanz ausführen (`BinaryPath`); mit einer entfernten `Url` melden sie, dass es anderswo verwaltet wird. |
+| `start`, `stop`, `restart` | Ein lokales Solr starten und anhalten: sein eigenes `bin/solr` (Modus local) oder `java -jar start.jar` (Modus bundled); mit einer entfernten `Url` enden sie mit 4 und sagen, dass es anderswo verwaltet wird. |
 | `ping` | Solr fragen, ob es lebt. |
+
+`exp:solr status` nennt einen von drei Modi, gewählt aus `[SolrSettings]`:
+
+| Modus | Gewählt, wenn | Was `exp:solr` tut |
+|---|---|---|
+| `remote` | `Url` gesetzt ist (sie gewinnt gegen `BinaryPath`) | `status` und `ping` fragen `<Url>/solr/admin/info/system`; `start`, `stop` und `restart` enden mit 4, weil ein Solr, das anderswo läuft (ein anderer Rechner, ein Dienst, ein Container), nicht von diesem Befehl gestartet oder angehalten wird. |
+| `local` | `BinaryPath` das `bin/solr` eines modernen Solr nennt oder das Solr-Verzeichnis, das es enthält | Führt `bin/solr start -p <Port> [-s <DataDir>]` und `bin/solr stop -p <Port>` aus. |
+| `bundled` | `BinaryPath` eine `start.jar` oder ein Verzeichnis mit einer solchen nennt, oder `Url` und `BinaryPath` beide leer sind und `extension/ezfind/java/start.jar` existiert | Das Jetty-Layout des mit ezfind ausgelieferten Solr 4.10.1, das kein `bin/solr` hat. `start` führt `java -Djetty.port=<Port> -DSTOP.PORT=<StopPort> -DSTOP.KEY=<StopKey> -Dsolr.solr.home=<java dir>/solr -jar start.jar` aus dem Verzeichnis `java` im Hintergrund aus, mit der PID in `RunDir/solr.pid` und der Ausgabe in `LogDir/solr.log`; `stop` sendet den Stoppschlüssel (`java -jar start.jar --stop`), dann SIGTERM an die PID, wenn der Port noch offen ist. |
+
+ezfind selbst erreicht Solr über `[SolrBase] SearchServerURI` in seiner eigenen `solr.ini` (für das mitgelieferte
+Solr: `http://127.0.0.1:8983/solr/ezp-default`); lassen Sie es auf dasselbe Solr zeigen wie `[SolrSettings]`.
 
 `settings/solr.ini` (Überschreibung in `settings/override/solr.ini.append.php`), Block `[SolrSettings]`,
 Geltungsbereich: die Installation:
@@ -98,16 +109,24 @@ Geltungsbereich: die Installation:
 | Schlüssel | Standard | Bedeutung |
 |---|---|---|
 | `Enabled` | `false` | Solr übernimmt nur bei `true`. |
-| `Url` | leer | Ein laufendes Solr, mit dem gesprochen wird; ist sie gesetzt, gilt Solr als entfernt, und `start`/`stop` tun nichts. |
-| `BinaryPath` | leer | Das Steuerprogramm von Solr, für eine lokale Instanz (verwendet, wenn `Url` leer ist). |
+| `Url` | leer | Modus remote: ein laufendes Solr, mit dem gesprochen wird, Basis-URL mit Schema und Port (`http://127.0.0.1:8983`); `start`/`stop` lehnen ab. |
+| `BinaryPath` | leer | Modus local: `bin/solr` oder sein Solr-Verzeichnis. Modus bundled: eine `start.jar` oder ihr Verzeichnis. Leer: das mitgelieferte Solr von ezfind, wenn diese Erweiterung installiert ist. Nur verwendet, wenn `Url` leer ist. |
 | `Host`, `Port` | `127.0.0.1`, `8983` | Wo Solr lauscht. |
 | `DataDir` | leer | Das Datenverzeichnis von Solr. |
 | `RunDir`, `LogDir` | `var/vc/solr/run`, `var/vc/solr/log` | PID- und Protokolldateien, im Layout von Velocity gehalten. |
 | `StartTimeout` | `60` | Sekunden, die `start` wartet, bis Solr antwortet. |
+| `StopPort`, `StopKey` | `8079`, leer | Modus bundled: Stopp-Port und Stoppschlüssel von Jetty; ein leerer Schlüssel wird aus dem Pfad der Installation abgeleitet. |
+| `JavaPath` | leer | Modus bundled: das Java-Programm; leer bedeutet `$JAVA_HOME/bin/java`, sonst `java` im `PATH`. |
 
 ```bash
 ./console exp:solr status --allow-root-user   # says how to enable it until [SolrSettings] Enabled=true
+./console exp:solr status --json --allow-root-user   # mode, launcher, pid, log for a script
+./console exp:solr start --allow-root-user    # bundled: java -jar start.jar in the background
 ```
+
+Die About-Seite und die Suchergebnisse nennen die Solr-Version über den Engine-Text von ezfind („powered by Apache Solr
+<version>“): ezfind 3.0.20 und neuer lesen sie aus dem laufenden Solr und greifen sonst auf die mitgelieferte Version
+(4.10.1) zurück.
 
 ## Verwandte Seiten
 

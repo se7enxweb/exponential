@@ -628,6 +628,12 @@ Was Seiten auf die Festplatte schreibt, damit der Webserver sie ohne PHP auslief
 | Mechanismus | handler |
 | Kernel | `kernel/setup/expstaticcacherunner.php` |
 
+Ein Handler, der keine Seite nach URL ablegt (ein Cache mit dem Knoten als Schlüssel, etwa der Valkey-Cache-Handler),
+kann eine öffentliche Methode `needsCacheURLs()` haben, die `false` zurückgibt. Beim Veröffentlichen überspringt
+`eZContentCacheManager::generateObjectViewCache()` dann die Suche nach dem URL-Alias jedes Knotens, den es leert, und
+die Aufrufe von `cacheURL()`, und ruft nur `generateAlwaysUpdatedCache()` auf. Ein Handler ohne die Methode wird wie
+bisher behandelt.
+
 ### Bild-Handler und Aliase  
 *Werkzeug:* `/setup/settingsextension`
 

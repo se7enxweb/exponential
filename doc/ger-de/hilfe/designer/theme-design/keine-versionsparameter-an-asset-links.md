@@ -26,8 +26,8 @@ Sie es in Reviews nicht vor. Das ist eine Regel des Projekts für jedes Design.
 
 ## Wie neue Dateien die Browser erreichen
 
-Stylesheets und Skripte laufen über den Packer, der jede gepackte Datei nach der Liste ihrer Quellen und der **jüngsten Änderungszeit**
-dieser Quellen benennt (`ezjscore.ini [Packer] AppendLastModifiedTime=enabled`). Bearbeiten Sie eine Datei, und die nächste Seite verlinkt
+Stylesheets und Skripte laufen über den Packer, der jede gepackte Datei nach der Liste ihrer Quellen und einem **Hash ihres Inhalts**
+benennt (`ezjscore.ini [Packer] AppendLastModifiedTime=enabled`). Bearbeiten Sie eine Datei, und die nächste Seite verlinkt
 eine Datei mit anderem Namen. Browser haben sie nie gesehen und holen sie daher. Siehe [Der Packer](der-packer.md).
 
 Bilder und Schriften, auf die CSS verweist, werden ebenfalls über ihre URL geholt; geben Sie einem ersetzten Bild einen neuen Dateinamen,

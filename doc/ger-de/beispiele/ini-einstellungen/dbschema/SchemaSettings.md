@@ -19,7 +19,7 @@ Bearbeiten Sie `settings/dbschema.ini` nie selbst: Ein Update ersetzt die Datei.
 
 ## SchemaPaths
 
-Standard: ein Hash mit 20: `mysql=lib/ezdbschema/classes/ezmysqlschema.php`, `mysqli=lib/ezdbschema/classes/ezmysqlschema.php`, `postgresql=lib/ezdbschema/classes/ezpgsqlschema.php`, `sqlite=lib/ezdbschema/classes/ezsqliteschema.php`, `sqlite3=lib/ezdbschema/classes/ezsqliteschema.php`, `mongo=lib/ezdbschema/classes/expmongoschema.php`, `SQLServer=lib/ezdbschema/classes/expsqlserverschema.php`, `sqlserver=lib/ezdbschema/classes/expsqlserverschema.php`, `firebird=lib/ezdbschema/classes/expfirebirdschema.php`, `db2=lib/ezdbschema/classes/expdb2schema.php`, `informix=lib/ezdbschema/classes/expinformixschema.php`, `hana=lib/ezdbschema/classes/exphanaschema.php` ....
+Standard: ein Hash mit 24: `mysql=lib/ezdbschema/classes/ezmysqlschema.php`, `mysqli=lib/ezdbschema/classes/ezmysqlschema.php`, `postgresql=lib/ezdbschema/classes/ezpgsqlschema.php`, `sqlite=lib/ezdbschema/classes/ezsqliteschema.php`, `sqlite3=lib/ezdbschema/classes/ezsqliteschema.php`, `mongo=lib/ezdbschema/classes/expmongoschema.php`, `SQLServer=lib/ezdbschema/classes/expsqlserverschema.php`, `sqlserver=lib/ezdbschema/classes/expsqlserverschema.php`, `firebird=lib/ezdbschema/classes/expfirebirdschema.php`, `db2=lib/ezdbschema/classes/expdb2schema.php`, `informix=lib/ezdbschema/classes/expinformixschema.php`, `hana=lib/ezdbschema/classes/exphanaschema.php` ....
 
 ```ini
 <?php /* #?ini charset="utf-8"?
@@ -45,14 +45,17 @@ SchemaPaths[cassandra]=lib/ezdbschema/classes/expcassandraschema.php
 SchemaPaths[scylladb]=lib/ezdbschema/classes/expcassandraschema.php
 SchemaPaths[couchbase]=lib/ezdbschema/classes/expcouchbaseschema.php
 SchemaPaths[couchdb]=lib/ezdbschema/classes/expcouchdbschema.php
-SchemaPaths[monetdb]=lib/ezdbschema/classes/expmonetdbschema.php
-SchemaPaths[clickhouse]=lib/ezdbschema/classes/expclickhouseschema.php
+SchemaPaths[neo4j]=lib/ezdbschema/classes/expcouchdbschema.php
+SchemaPaths[neptune]=lib/ezdbschema/classes/expcouchdbschema.php
+# ... 4 weitere in der ausgelieferten Datei
 */ ?>
 ```
 
 ## SchemaHandlerClasses
 
-Standard: ein Hash mit 20: `mysql=eZMysqlSchema`, `mysqli=eZMysqlSchema`, `postgresql=eZPgsqlSchema`, `sqlite=eZSQLiteSchema`, `sqlite3=eZSQLiteSchema`, `mongo=expMongoSchema`, `SQLServer=expSQLServerSchema`, `sqlserver=expSQLServerSchema`, `firebird=expFirebirdSchema`, `db2=expDb2Schema`, `informix=expInformixSchema`, `hana=expHANASchema` ....
+> die Graphdatenbanken führen ihre Tabellen wie der CouchDB-Treiber (expGraphDB)  
+
+Standard: ein Hash mit 24: `mysql=eZMysqlSchema`, `mysqli=eZMysqlSchema`, `postgresql=eZPgsqlSchema`, `sqlite=eZSQLiteSchema`, `sqlite3=eZSQLiteSchema`, `mongo=expMongoSchema`, `SQLServer=expSQLServerSchema`, `sqlserver=expSQLServerSchema`, `firebird=expFirebirdSchema`, `db2=expDb2Schema`, `informix=expInformixSchema`, `hana=expHANASchema` ....
 
 ```ini
 <?php /* #?ini charset="utf-8"?
@@ -78,8 +81,9 @@ SchemaHandlerClasses[cassandra]=expCassandraSchema
 SchemaHandlerClasses[scylladb]=expCassandraSchema
 SchemaHandlerClasses[couchbase]=expCouchbaseSchema
 SchemaHandlerClasses[couchdb]=expCouchDBSchema
-SchemaHandlerClasses[monetdb]=expMonetDBSchema
-SchemaHandlerClasses[clickhouse]=expClickHouseSchema
+SchemaHandlerClasses[neo4j]=expCouchDBSchema
+SchemaHandlerClasses[neptune]=expCouchDBSchema
+# ... 4 weitere in der ausgelieferten Datei
 */ ?>
 ```
 

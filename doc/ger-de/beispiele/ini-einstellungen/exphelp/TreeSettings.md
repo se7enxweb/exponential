@@ -32,7 +32,7 @@ Bearbeiten Sie `settings/exphelp.ini` nie selbst: Ein Update ersetzt die Datei. 
 > (expHelpAudience::PAGE\_ORDER).  
 > PageOrder\[<page id>\]=<integer>  
 
-Standard: ein Hash mit 22: `project/README.md=0`, `INSTALL.md=10`, `CONFIGURING.md=11`, `UPDATE.md=12`, `EXTENDING.md=13`, `INTEGRATING.md=14`, `DISTRIBUTIONS.md=15`, `SUPPORT.md=16`, `UNINSTALL.md=18`, `languages.md=20`, `HISTORY.md=25`, `branch-overview.md=30` ....
+Standard: ein Hash mit 25: `project/README.md=0`, `INTRODUCING.md=2`, `GETTING_STARTED.md=4`, `DATABASES.md=6`, `INSTALL.md=10`, `CONFIGURING.md=11`, `UPDATE.md=12`, `EXTENDING.md=13`, `INTEGRATING.md=14`, `DISTRIBUTIONS.md=15`, `SUPPORT.md=16`, `UNINSTALL.md=18` ....
 
 ```ini
 <?php /* #?ini charset="utf-8"?
@@ -41,6 +41,9 @@ Standard: ein Hash mit 22: `project/README.md=0`, `INSTALL.md=10`, `CONFIGURING.
 # ein leeres "PageOrder[]" zuerst ersetzt die ausgelieferte Liste; ohne es werden die Einträge hinzugefügt
 PageOrder[]
 PageOrder[project/README.md]=0
+PageOrder[INTRODUCING.md]=2
+PageOrder[GETTING_STARTED.md]=4
+PageOrder[DATABASES.md]=6
 PageOrder[INSTALL.md]=10
 PageOrder[CONFIGURING.md]=11
 PageOrder[UPDATE.md]=12
@@ -57,10 +60,7 @@ PageOrder[project/SECURITY.md]=50
 PageOrder[COMMUNITY.md]=60
 PageOrder[project/CONTRIBUTING.md]=100
 PageOrder[project/CODE_OF_CONDUCT.md]=105
-PageOrder[project/COPYRIGHT.md]=110
-PageOrder[README-LICENSE.md]=120
-PageOrder[LICENSE-GFDL-1.3.txt]=130
-# ... 2 weitere in der ausgelieferten Datei
+# ... 5 weitere in der ausgelieferten Datei
 */ ?>
 ```
 

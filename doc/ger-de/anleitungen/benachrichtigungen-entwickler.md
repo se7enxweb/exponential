@@ -223,6 +223,7 @@ die Variablen `$object` (das Inhaltsobjekt) und `$sender` und setzt mit `{set-bl
 | `from` | dem Absendertext (dem Anzeigenamen; die Adresse ist `EmailSender`) |
 | `message_id`, `reply_to`, `references` | `Message-ID`, `In-Reply-To`, `References` |
 | `content_type` | dem Inhaltstyp (für eine HTML-Mail) |
+| `body_text` | dem Textteil einer HTML-Mail (nur `ezsubtree`): Ist `content_type` auf `text/html` gesetzt, geht die Mail als `multipart/alternative` mit diesem Text und dem HTML-Teil hinaus, in beiden Modi von `[MailSettings] RecipientHeader`; ohne sie, oder bei einem anderen Typ, hat die Mail wie bisher einen Teil |
 
 Der Text des Templates ist der Mailtext. Die Zusammenfassung verwendet `notification/handler/ezgeneraldigest/view/plain.tpl`, das
 `fetch( notification, digest_handlers, hash( date, ..., address, ... ) )` nach den Handlern fragt, die Einträge für die Adresse haben, und

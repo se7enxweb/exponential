@@ -19,35 +19,33 @@ Bearbeiten Sie `settings/graphql.ini` nie selbst: Ein Update ersetzt die Datei. 
 
 ## EndpointList
 
-> Die Webhooks: Jedes Ereignis des Journals, das ein Endpunkt haben will, wird ihm als JSON per POST gesendet, signiert  
-> mit HMAC-SHA-256 (X-Exponential-Signature: sha256=<Hex von HMAC(Geheimnis, X-Exponential-Timestamp + "." + Body)>),  
-> vom Cronjob-Teil graphqlwebhooks (auch in der Gruppe frequent) oder von ./console exp:graphql:webhooks --deliver; nie  
-> von der Anfrage, die den Inhalt geändert hat. Fügen Sie sie mit ./console exp:graphql:webhooks --add=<name>  
-> --url=<https://...> --apply oder in Setup > GraphQL hinzu: Beides schreibt settings/override/graphql.ini.append.php  
-> und legt das Signiergeheimnis im Geheimnisspeicher ab.  
+> Die Webhooks: Jedes Ereignis des Journals, das ein Endpunkt anfordert, wird ihm als JSON per POST gesendet, signiert mit HMAC-SHA-256  
+> (X-Exponential-Signature: sha256=<hex of HMAC(secret, X-Exponential-Timestamp + "." + body)>), vom Cronjob-Teil  
+> graphqlwebhooks (auch in der Gruppe frequent) oder ./console exp:graphql:webhooks --deliver; nie von der Anfrage, die  
+> den Inhalt geändert hat. Hinzufügen mit ./console exp:graphql:webhooks --add=<name> --url=<https://...> --apply oder in  
+> Setup > GraphQL: Beide schreiben settings/override/graphql.ini.append.php und legen das Signiergeheimnis im Geheimnisspeicher ab.  
 >
 > Die Endpunkte, jeder mit seinem Block \[GraphQLWebhook\_<name>\]:  
 >
 >   \[GraphQLWebhook\_shop\]  
 >   URL=https://shop.example.com/hooks/exponential  
->   # die Ereignisse, die er haben will: publish, update, trash, delete, move, hide, reveal, mutation; keine: jedes davon.  
->   # Die Ereignisse von Paketen nur, wenn sie genannt sind: eine Art (newsletter.subscription.confirmed) oder ein  
->   # Namensraum (newsletter.\*); eine Art, die keine Schema-Erweiterung des Siteaccess registriert, ist eine Warnung, und  
->   # ihre Ereignisse werden trotzdem gesendet  
+>   # die gewünschten Ereignisse: publish, update, trash, delete, move, hide, reveal, mutation; keine: jedes davon.  
+>   # Die Ereignisse von Paketen nur, wenn genannt: eine Art (newsletter.subscription.confirmed) oder ein Namensraum (newsletter.\*);  
+>   # eine Art, die keine Schema-Erweiterung des Siteaccess registriert, ist eine Warnung, und ihre Ereignisse werden trotzdem gesendet  
 >   Events\[\]=publish  
 >   Events\[\]=update  
 >   # nur Inhalte unter dem Wurzelknoten dieser Siteaccesses, in ihren Sprachen; keine: jeder Siteaccess  
 >   SiteAccessList\[\]=eng  
->   # nur diese Klassen; keine: jede Klasse  
+>   # nur diese Klassen; keine: jede Klasse außer denen aus \[GraphQLSettings\] ExcludedClassList\[\] (die Benutzerkonten und  
+>   # -gruppen, deren Ereignisse Namen von Personen tragen, und die Einstellungsklassen); ein Endpunkt, der sie will, nennt sie hier  
 >   ClassList\[\]=article  
 >   # nur Inhalte an oder unter diesen Knoten; keine: der ganze Baum  
 >   SubtreeList\[\]=2  
->   # der NAME des Signiergeheimnisses im Geheimnisspeicher (Setup > Secrets) oder env:VARIABLE; der Wert steht nie  
->   # in einer Einstellungsdatei. Standard: graphql.webhook.<name>  
+>   # der NAME des Signiergeheimnisses im Geheimnisspeicher (Setup > Secrets) oder env:VARIABLE; der Wert wird nie  
+>   # in eine Einstellungsdatei geschrieben. Standard: graphql.webhook.<name>  
 >   Secret=graphql.webhook.shop  
->   # event (der Standard): das Ereignis und seine IDs; query: die Antwort einer gespeicherten Abfrage (Query, ihr Name  
->   # oder SHA-256) mit den Variablen objectId, nodeId, version, language und event, ausgeführt als QueryUser (ein  
->   # Login; standardmäßig anonym)  
+>   # event (der Standard): das Ereignis und seine IDs; query: die Antwort einer persistierten Abfrage (Query, ihr Name oder SHA-256)  
+>   # mit den Variablen objectId, nodeId, version, language und event, ausgeführt als QueryUser (ein Anmeldename; Standard anonym)  
 >   Payload=event  
 >   Query=  
 >   QueryUser=  

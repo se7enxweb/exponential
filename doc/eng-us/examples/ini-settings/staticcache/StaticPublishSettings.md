@@ -3,13 +3,13 @@ title: staticcache.ini [StaticPublishSettings]
 audience: developer, admin
 category: examples
 summary: "The settings of [StaticPublishSettings] in staticcache.ini: Enabled, TargetList, WorkDir, MaxSiteBytes, MaxFileBytes, Push, CommitName, CommitEmail ..."
-keywords: staticcache.ini, StaticPublishSettings, INI, setting, Enabled, TargetList, WorkDir, MaxSiteBytes, MaxFileBytes, Push, CommitName, CommitEmail, JobHistory, GitHubAPI, GitHubAPIURL, GitHubAppId, GitHubAppKey, GitHubOAuthClientId, FormEndpoint, FormTokenDays, FormRateLimit, FormRateWindow, FormFallbackText, FormFallbackLink, SearchMaxBytes, PublishDebounce, NotifyEmail, WebhookSecret
+keywords: staticcache.ini, StaticPublishSettings, INI, setting, Enabled, TargetList, WorkDir, MaxSiteBytes, MaxFileBytes, Push, CommitName, CommitEmail, JobHistory, DashboardSummaryTTL, GitHubAPI, GitHubAPIURL, GitHubAppId, GitHubAppKey, GitHubOAuthClientId, FormEndpoint, FormTokenDays, FormRateLimit, FormRateWindow, FormFallbackText, FormFallbackLink, SearchMaxBytes, PublishDebounce, NotifyEmail, WebhookSecret
 type: generated
 generated: exp:help:examples
 ---
 # staticcache.ini [StaticPublishSettings]
 
-The block `[StaticPublishSettings]` of `settings/staticcache.ini`, with 24 setting(s).
+The block `[StaticPublishSettings]` of `settings/staticcache.ini`, with 25 setting(s).
 
 Never edit `settings/staticcache.ini` itself: an update replaces it. Put the settings you change in an override, which wins over the shipped file:
 
@@ -155,6 +155,23 @@ Default: `50`.
 # settings/override/staticcache.ini.append.php
 [StaticPublishSettings]
 JobHistory=50
+*/ ?>
+```
+
+## DashboardSummaryTTL
+
+> How long the dashboard block "Static publishing" keeps, per target, whether a build waits to be  
+> published, in seconds. Telling it runs git in the target's folder, so the dashboard reads it from the  
+> cache (var/<site>/cache/admin-summary/) while the latest run, the job going on and the folder's git  
+> index and HEAD are unchanged. Setup > Static publishing always asks git itself. 0: no cache.  
+
+Default: `600`.
+
+```ini
+<?php /* #?ini charset="utf-8"?
+# settings/override/staticcache.ini.append.php
+[StaticPublishSettings]
+DashboardSummaryTTL=600
 */ ?>
 ```
 

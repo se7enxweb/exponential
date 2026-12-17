@@ -12,24 +12,24 @@ generated: exp:help:examples
 
 Die ausgelieferten Einstellungen von `settings/cluster.ini`: 1 Blöcke, 8 Einstellungen.
 
-> Exponential configuration file.  
+> Exponential-Konfigurationsdatei.  
 >
-> NOTE: It is not recommended to edit this file directly, instead  
->       a file in override should be created for setting the  
->       values that is required for your site. Either create  
->       a file called settings/override/cluster.ini.append or  
->       settings/override/cluster.ini.append.php for more security  
->       in non-virtualhost modes (the .php file may already be present  
->       and can be used for this purpose).  
+> HINWEIS: Es wird nicht empfohlen, diese Datei direkt zu bearbeiten; legen Sie stattdessen  
+>       eine Datei in override an, um die Werte zu setzen,  
+>       die Ihre Website braucht. Legen Sie entweder  
+>       eine Datei settings/override/cluster.ini.append oder  
+>       settings/override/cluster.ini.append.php an, für mehr Sicherheit  
+>       im Modus ohne virtuellen Host (die .php-Datei ist eventuell schon vorhanden  
+>       und kann dafür verwendet werden).  
 >
-> The hosts that serve this installation, for the console commands that run  
-> on them over ssh: exp:host:run, exp:cluster:run, exp:cluster:cache,  
-> exp:cluster:deploy, exp:cluster:status and exp:cluster:hosts  
+> Die Hosts, die diese Installation bedienen, für die Konsolenbefehle, die  
+> auf ihnen über ssh laufen: exp:host:run, exp:cluster:run, exp:cluster:cache,  
+> exp:cluster:deploy, exp:cluster:status und exp:cluster:hosts  
 > (doc/eng-us/features/6.0/cluster-host-commands.md).  
 >
-> No secret belongs here. The commands call the system's ssh with  
-> BatchMode=yes: the keys come from the ssh agent or ~/.ssh/config of the user  
-> who runs the command, and a host that would ask for a password fails instead.  
+> Kein Geheimnis gehört hierher. Die Befehle rufen das ssh des Systems mit  
+> BatchMode=yes auf: Die Schlüssel kommen aus dem ssh-Agenten oder ~/.ssh/config des Benutzers,  
+> der den Befehl ausführt, und ein Host, der nach einem Passwort fragen würde, schlägt stattdessen fehl.  
 
 | Block | Einstellungen |
 |---|---|

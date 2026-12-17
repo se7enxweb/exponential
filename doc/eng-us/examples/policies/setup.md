@@ -13,7 +13,7 @@ The policy functions of `setup` and their limitations, from `$FunctionList` in `
 
 ## administrate
 
-Checked by the views: [maintenance](../module-views/setup/maintenance.md), [menu](../module-views/setup/menu.md), [session](../module-views/setup/session.md).
+Checked by the views: [maintenance](../module-views/setup/maintenance.md), [menu](../module-views/setup/menu.md), [session](../module-views/setup/session.md), [telemetry](../module-views/setup/telemetry.md).
 
 No limitations: the policy is all or nothing.
 

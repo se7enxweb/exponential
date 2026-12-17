@@ -24,7 +24,7 @@ Diese Seite ist für Designer, die entscheiden, was die `composer.json` ihres Th
 - `sevenx_themes_media` verlangt nur PHP (`^8.0 || ^8.1 || ^8.2 || ^8.3 || ^8.4`) und **schlägt vor**
   `se7enxweb/explayouts` (stellt die Layoutstruktur dar, für die seine Templates geschrieben sind),
   `se7enxweb/expsite-data-media` (das Inhaltsmodell und die Daten, die es darstellt) und `se7enxweb/expsite-api`.
-- `ezwebin` **verlangt** `se7enxweb/ezpublish-legacy-installer` und `se7enxweb/expui` und schlägt drei kleinere
+- `ezwebin` **verlangt** `se7enxweb/exponential-legacy-installer` (`^2.2.6`) und `se7enxweb/expui` und schlägt drei kleinere
   Erweiterungen mit der Bedingung `~5.3` vor.
 
 Beides ist vernünftig: Das Media-Theme überlässt die Wahl der Daten der Website; ezwebin kann ohne expui nicht zeichnen.

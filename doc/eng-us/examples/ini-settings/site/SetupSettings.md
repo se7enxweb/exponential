@@ -2,14 +2,14 @@
 title: site.ini [SetupSettings]
 audience: developer, admin
 category: examples
-summary: "The settings of [SetupSettings] in site.ini: PageLayout, CriticalTests, OptionalTests, OverrideSiteDesign, AllowWizardOnInstalledSite, SharedStateDir"
-keywords: site.ini, SetupSettings, INI, setting, PageLayout, CriticalTests, OptionalTests, OverrideSiteDesign, AllowWizardOnInstalledSite, SharedStateDir
+summary: "The settings of [SetupSettings] in site.ini: PageLayout, CriticalTests, OptionalTests, OverrideSiteDesign, AllowWizardOnInstalledSite, SharedStateDir, Telemetry, TelemetryURL"
+keywords: site.ini, SetupSettings, INI, setting, PageLayout, CriticalTests, OptionalTests, OverrideSiteDesign, AllowWizardOnInstalledSite, SharedStateDir, Telemetry, TelemetryURL
 type: generated
 generated: exp:help:examples
 ---
 # site.ini [SetupSettings]
 
-The block `[SetupSettings]` of `settings/site.ini`, with 6 setting(s).
+The block `[SetupSettings]` of `settings/site.ini`, with 8 setting(s).
 
 Never edit `settings/site.ini` itself: an update replaces it. Put the settings you change in an override, which wins over the shipped file:
 
@@ -113,6 +113,45 @@ Default: empty.
 # settings/override/site.ini.append.php
 [SetupSettings]
 SharedStateDir=
+*/ ?>
+```
+
+## Telemetry
+
+> The setup wizard reports its use to exponential.earth, anonymously: a random  
+> id made for the run, the Exponential version, the step shown or completed,  
+> the outcome, PHP major.minor, the database type and whether the run  
+> re-installs a site. No address, host name, path, site name, user name or  
+> e-mail is sent, and the receiver keeps no address. Each page is reported  
+> from the server (a short timeout, never failing the wizard) and by a beacon  
+> of the browser; the figures are public on  
+> https://exponential.earth/download/statistics (installations, wizard runs,  
+> requirements checks only, per version). enabled (default) or disabled. The  
+> environment variable EXP\_SETUP\_TELEMETRY=0 or DO\_NOT\_TRACK=1 also turns it  
+> off. Doc: doc/eng-us/bc/6.0/setup-wizard-telemetry.md  
+
+Default: `enabled`.
+
+```ini
+<?php /* #?ini charset="utf-8"?
+# settings/override/site.ini.append.php
+[SetupSettings]
+Telemetry=enabled
+*/ ?>
+```
+
+## TelemetryURL
+
+> Where the reports go: an https:// address only (anything else turns the  
+> reports off). Empty: https://exponential.earth/download/statistics/setup-wizard  
+
+Default: empty.
+
+```ini
+<?php /* #?ini charset="utf-8"?
+# settings/override/site.ini.append.php
+[SetupSettings]
+TelemetryURL=
 */ ?>
 ```
 

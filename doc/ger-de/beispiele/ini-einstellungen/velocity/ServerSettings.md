@@ -207,10 +207,10 @@ AllowRootWorkers=disabled
 
 ## DropMaster
 
-> Root only for the start (needs User): the server binds its ports and reads  
-> the certificate as root, then becomes User/Group for good, before the  
-> warm-up and the workers. A renewed certificate is read at the next restart.  
-> Engine v0.0.4.65 or later (--drop-master).  
+> Root nur für den Start (braucht User): Der Server bindet seine Ports und liest  
+> das Zertifikat als root und wird dann endgültig User/Group, vor dem  
+> Warm-up und den Workern. Ein erneuertes Zertifikat wird beim nächsten Neustart gelesen.  
+> Engine v0.0.4.65 oder neuer (--drop-master).  
 
 Standard: `disabled`.
 
@@ -224,8 +224,8 @@ DropMaster=disabled
 
 ## MimeTypes
 
-> Apache's content types (its TypesConfig) before the server's own list, and  
-> Apache's AddDefaultCharset. Empty: the server's own.  
+> Die Inhaltstypen von Apache (seine TypesConfig) vor der eigenen Liste des Servers und  
+> AddDefaultCharset von Apache. Leer: die eigenen des Servers.  
 
 Standard: leer.
 
@@ -251,8 +251,8 @@ DefaultCharset=
 
 ## TrustedProxies
 
-> Addresses or CIDR ranges whose X-Forwarded-For / X-Forwarded-Proto are  
-> believed (the web server in front). Empty: loopback only.  
+> Adressen oder CIDR-Bereiche, deren X-Forwarded-For / X-Forwarded-Proto  
+> geglaubt werden (der Webserver davor). Leer: nur Loopback.  
 
 Standard: eine leere Liste.
 
@@ -267,10 +267,10 @@ TrustedProxies[]
 
 ## StaticRoots
 
-> Directories laid out like the document root where a static path is looked  
-> for when the document root does not have it: "dir" or "dir;regex". With  
-> file.ini eZDFSFileHandler the DFS MountPointPath is added by itself for the  
-> public cache (packed scripts and stylesheets, text images).  
+> Verzeichnisse, die wie das Document Root aufgebaut sind, in denen ein statischer Pfad gesucht  
+> wird, wenn das Document Root ihn nicht hat: "dir" oder "dir;regex". Mit  
+> file.ini eZDFSFileHandler wird der DFS-MountPointPath für den öffentlichen  
+> Cache (gepackte Skripte und Stylesheets, Textbilder) von selbst hinzugefügt.  
 
 Standard: eine leere Liste.
 

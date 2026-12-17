@@ -31,7 +31,8 @@ grep -rn "ezjsc::yui2\|ezjsc::yui3\|ezjsc::yui3io\|\[YUI3\]" design extension --
    [Entfernung von YUI](../../../bc/6.0/yui-entfernung.md)).
 2. Wenn Sie jQuery-3-Dateien selbst aus `ezjscore.ini` laden, behalten Sie sie: Sie werden weiter mitgeliefert.
 3. Leeren Sie die Ausgabe des Packers, damit gepackte Dateien neu erstellt werden:
-   `php bin/php/ezcache.php --clear-tag=template,content --allow-root-user` und den Cache `ezjscore-packer`.
+   `php bin/php/ezcache.php --clear-id=ezjscore-packer --allow-root-user` (es leert gleich danach auch die Caches
+   content, exphttpcache und template-block; ein Leeren nach Tag erreicht den Packer nie).
 
 ## Was sich in den Releases von Exponential 6 geändert hat
 

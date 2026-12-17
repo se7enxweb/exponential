@@ -2,14 +2,14 @@
 title: httpcache.ini [HttpCacheSettings]
 audience: developer, admin
 category: examples
-summary: "The settings of [HttpCacheSettings] in httpcache.ini: Enabled, CachedSiteAccesses, MaxAge, StaleWhileRevalidate, TagHeader, APCu, MaxBodySize, SharedStateDir ..."
-keywords: httpcache.ini, HttpCacheSettings, INI, setting, Enabled, CachedSiteAccesses, MaxAge, StaleWhileRevalidate, TagHeader, APCu, MaxBodySize, SharedStateDir, SharedStateCacheTime, QueryStringParameters, ContentChangePurges
+summary: "The settings of [HttpCacheSettings] in httpcache.ini: Enabled, CachedSiteAccesses, Scope, MaxAge, StaleWhileRevalidate, ClientStaleWhileRevalidate, ClientStaleIfError, TagHeader ..."
+keywords: httpcache.ini, HttpCacheSettings, INI, setting, Enabled, CachedSiteAccesses, Scope, MaxAge, StaleWhileRevalidate, ClientStaleWhileRevalidate, ClientStaleIfError, TagHeader, APCu, MaxBodySize, SharedStateDir, SharedStateCacheTime, QueryStringParameters, ContentChangePurges
 type: generated
 generated: exp:help:examples
 ---
 # httpcache.ini [HttpCacheSettings]
 
-The block `[HttpCacheSettings]` of `settings/httpcache.ini`, with 11 setting(s).
+The block `[HttpCacheSettings]` of `settings/httpcache.ini`, with 14 setting(s).
 
 Never edit `settings/httpcache.ini` itself: an update replaces it. Put the settings you change in an override, which wins over the shipped file:
 
@@ -51,6 +51,33 @@ CachedSiteAccesses[]=site
 */ ?>
 ```
 
+## Scope
+
+> Who is stored and answered from the cache.  
+>   all       - every visitor, each in their permission context: anonymous  
+>               visitors share one copy of a page, signed-in users with the  
+>               same roles share another (the default, the behavior before  
+>               this setting)  
+>   anonymous - visitors who are not signed in only. A signed-in visitor (the  
+>               is\_logged\_in cookie, or a session of a signed-in user) is  
+>               never answered from the cache and nothing rendered for one is  
+>               stored, whatever the page's cache\_ttl; such pages go out with  
+>               Cache-Control: private, no-store. For sites whose pages show  
+>               the member's own data (a header with their name, vote buttons),  
+>               which members of one role would otherwise see of each other.  
+> Purges, expiry and the Vary: Accept-Encoding, Cookie of an answer are the  
+> same in both.  
+
+Default: `all`.
+
+```ini
+<?php /* #?ini charset="utf-8"?
+# settings/override/httpcache.ini.append.php
+[HttpCacheSettings]
+Scope=all
+*/ ?>
+```
+
 ## MaxAge
 
 > Seconds a cached page may be served at most, even if nothing purged it.  
@@ -80,12 +107,46 @@ StaleWhileRevalidate=60
 */ ?>
 ```
 
+## ClientStaleWhileRevalidate
+
+> For the browser and any cache in front of the server (a CDN, a proxy that  
+> honours them): seconds added to the public Cache-Control of an answer to an  
+> anonymous visitor as stale-while-revalidate=<n> and stale-if-error=<n>. Such a  
+> cache may answer with its expired copy at once while it fetches the new one in  
+> the background, or while this server fails. Never sent with a private answer  
+> (signed-in visitors, sessions) and never past a page's own expiry  
+> ({cache\_until()}). A purge here does not reach a copy a browser or CDN already  
+> holds, as with max-age. 0 sends nothing (the default).  
+
+Default: `0`.
+
+```ini
+<?php /* #?ini charset="utf-8"?
+# settings/override/httpcache.ini.append.php
+[HttpCacheSettings]
+ClientStaleWhileRevalidate=0
+*/ ?>
+```
+
+## ClientStaleIfError
+
+Default: `0`.
+
+```ini
+<?php /* #?ini charset="utf-8"?
+# settings/override/httpcache.ini.append.php
+[HttpCacheSettings]
+ClientStaleIfError=0
+*/ ?>
+```
+
 ## TagHeader
 
 > The purge tags of each page (its nodes, objects and layouts) in one response  
 > header, for a purging proxy in front that reads them, or to see them while  
 > debugging: xkey (Varnish xkey vmod), Surrogate-Key (Fastly), Cache-Tag  
-> (Cloudflare), or another header name. disabled (the default) sends none:  
+> (Cloudflare, comma-separated as it requires; spaces elsewhere), or another  
+> header name. disabled (the default) sends none:  
 > the tags name internal ids, so no visitor should see them otherwise.  
 > ProxyHeaders=enabled, the setting before this one, still means xkey.  
 

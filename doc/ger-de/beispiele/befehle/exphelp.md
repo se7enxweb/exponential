@@ -60,14 +60,14 @@ Exit code: 0 fine, 1 check found errors (with --strict also warnings) or nothing
 | `--list` |  | index: jede Seite auflisten |
 | `--no-images` |  | index: die externen Bilder der Seiten nicht abrufen (sie bleiben Links) |
 | `--keep-search` |  | index: einen aktuellen Suchindex behalten, statt ihn neu zu bauen (den Bau im Hintergrund, den eine Hilfeseite startet) |
-| `--verify` |  | index: exit 1 when a page shows a date or text its file no longer has (a stale index) |
+| `--verify` |  | index: mit 1 beenden, wenn eine Seite ein Datum oder einen Text zeigt, den ihre Datei nicht mehr hat (ein veralteter Index) |
 | `--json` |  | Ein JSON-Dokument statt des Textes ausgeben |
 | `--audience` | erforderlich | search, index --list: nur Seiten für diese Zielgruppe (editor, admin, developer, user) |
 | `--category` | erforderlich | search, index --list: nur Seiten dieser Kategorie |
 | `--type` | erforderlich | search, index --list: nur Seiten dieses Typs (guide, feature, bc, changelog ...) |
 | `--limit` | erforderlich | search: die Anzahl der Ergebnisse (Standard 10) |
 | `--below` | erforderlich | check, index --list: nur die Seiten, deren ID damit beginnt (z. B. guides/) |
-| `--all` |  | check: also list the notices (links to files that are not help pages); pdf: every page |
+| `--all` |  | check: auch die Hinweise auflisten (Links auf Dateien, die keine Hilfeseiten sind); pdf: jede Seite |
 | `--strict` |  | check: auch bei Warnungen Exit-Code 1 |
 | `--out` | erforderlich | pdf: die zu schreibende Datei (Standard: der Seitentitel als Dateiname, im aktuellen Verzeichnis) |
 | `--base-url` | erforderlich | pdf: Schema und Host für die Links und die Adresse der Seite (https://www.example.com) |

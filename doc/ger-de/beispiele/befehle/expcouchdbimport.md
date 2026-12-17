@@ -2,14 +2,14 @@
 title: exp:expcouchdbimport
 audience: developer, admin
 category: examples
-summary: Import the documents of an Apache CouchDB database into the site's database or a data table connection.
+summary: Die Dokumente einer Apache-CouchDB-Datenbank in die Datenbank der Website oder eine Datentabellen-Verbindung importieren.
 keywords: Konsole, Befehl, exp:expcouchdbimport, expcouchdbimport, console, command, CLI, expcouchdbimport.php, exp:couchdb:import
 type: generated
 generated: exp:help:examples
 ---
 # exp:expcouchdbimport
 
-Import the documents of an Apache CouchDB database into the site's database or a data table connection.
+Die Dokumente einer Apache-CouchDB-Datenbank in die Datenbank der Website oder eine Datentabellen-Verbindung importieren.
 
 Skript `bin/php/expcouchdbimport.php`, Code in `kernel/private/classes/commands/expcouchdbimport.php`. Führen Sie es im Wurzelverzeichnis der Installation aus, als der Benutzer, unter dem der Webserver läuft:
 

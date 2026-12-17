@@ -2,14 +2,14 @@
 title: exp:expapicontractcheck
 audience: developer, admin
 category: examples
-summary: "Check the contract of the content API against the last exported OpenAPI document: a class change that breaks generated clients (a removed class or field that was not deprecated first, a changed type or nullability) fails."
+summary: "Den Vertrag der Content-API gegen das zuletzt exportierte OpenAPI-Dokument prüfen: eine Klassenänderung, die generierte Clients bricht (eine entfernte Klasse oder ein entferntes Feld, das nicht zuerst als veraltet markiert war, ein geänderter Typ oder eine geänderte ..."
 keywords: Konsole, Befehl, exp:expapicontractcheck, expapicontractcheck, console, command, CLI, expapicontractcheck.php, exp:api:contract:check
 type: generated
 generated: exp:help:examples
 ---
 # exp:expapicontractcheck
 
-Check the contract of the content API against the last exported OpenAPI document: a class change that breaks generated clients (a removed class or field that was not deprecated first, a changed type or nullability) fails.
+Den Vertrag der Content-API gegen das zuletzt exportierte OpenAPI-Dokument prüfen: eine Klassenänderung, die generierte Clients bricht (eine entfernte Klasse oder ein entferntes Feld, das nicht zuerst als veraltet markiert war, ein geänderter Typ oder eine geänderte Nullbarkeit), schlägt fehl.
 
 Skript `bin/php/expapicontractcheck.php`, Code in `kernel/private/classes/commands/expapicontractcheck.php`. Führen Sie es im Wurzelverzeichnis der Installation aus, als der Benutzer, unter dem der Webserver läuft:
 
@@ -39,8 +39,8 @@ Exit code: 0 compatible; 1 breaking; 2 wrong options or an unreadable baseline.
 
 | Option | Wert | Hilfe |
 |---|---|---|
-| `--against` | erforderlich | the last exported OpenAPI document |
-| `--json` |  | print JSON |
+| `--against` | erforderlich | das zuletzt exportierte OpenAPI-Dokument |
+| `--json` |  | JSON ausgeben |
 
 Aus den Optionsdefinitionen im Code gelesen (`startup()`, `getOptions()`, `options()` oder `ezcConsoleOption`). Jedes Skript nimmt außerdem die Standardoptionen des Skript-Frameworks (`--help`, `--siteaccess`, `--debug`, `--quiet`, `--allow-root-user` ...).
 

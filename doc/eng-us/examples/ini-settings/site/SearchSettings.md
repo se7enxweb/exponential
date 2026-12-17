@@ -192,6 +192,7 @@ StopWordThresholdPercent=60
 > suggestions), whoever searches. An object is left out when its main node lies in such a subtree. Use it for a  
 > test or staging folder that has to stay readable but should not be found. The index itself is not changed: an  
 > id removed from the list is found again at once. Empty: nothing is left out.  
+> ExcludedSubtreeNodeIDs\[\]=1234  
 
 Default: an empty list.
 

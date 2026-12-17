@@ -3,13 +3,13 @@ title: setup.ini [DatabaseSettings]
 audience: developer, admin
 category: examples
 summary: "Die Einstellungen von [DatabaseSettings] in setup.ini: DefaultType, DefaultServer, DefaultPort, DefaultName, DefaultUser, DefaultPassword, DefaultPort_pgsql, DefaultUser_pgsql ..."
-keywords: Einstellung, setup.ini, DatabaseSettings, INI, setting, DefaultType, DefaultServer, DefaultPort, DefaultName, DefaultUser, DefaultPassword, DefaultPort_pgsql, DefaultUser_pgsql, DefaultPort_sqlserver, DefaultUser_sqlserver, DefaultPort_tidb, DefaultPort_cockroachdb, DefaultPort_yugabytedb, DefaultUser_yugabytedb, DefaultName_duckdb, DefaultServer_duckdb, DefaultUser_duckdb, DefaultServer_libsql, DefaultPort_libsql, DefaultUser_libsql, DefaultName_libsql, DefaultMode_libsql, DefaultFile_libsql, DefaultServer_turso, DefaultPort_turso, DefaultUser_turso, DefaultName_turso, DefaultPort_hana, DefaultUser_hana, DefaultPort_monetdb
+keywords: Einstellung, setup.ini, DatabaseSettings, INI, setting, DefaultType, DefaultServer, DefaultPort, DefaultName, DefaultUser, DefaultPassword, DefaultPort_pgsql, DefaultUser_pgsql, DefaultPort_sqlserver, DefaultUser_sqlserver, DefaultPort_tidb, DefaultPort_cockroachdb, DefaultPort_yugabytedb, DefaultUser_yugabytedb, DefaultName_duckdb, DefaultServer_duckdb, DefaultUser_duckdb, DefaultServer_libsql, DefaultPort_libsql, DefaultUser_libsql, DefaultName_libsql, DefaultMode_libsql, DefaultFile_libsql, DefaultServer_turso, DefaultPort_turso, DefaultUser_turso, DefaultName_turso, DefaultServer_rqlite, DefaultPort_rqlite, DefaultUser_rqlite
 type: generated
 generated: exp:help:examples
 ---
 # setup.ini [DatabaseSettings]
 
-Der Block `[DatabaseSettings]` von `settings/setup.ini`, mit 34 Einstellung(en).
+Der Block `[DatabaseSettings]` von `settings/setup.ini`, mit 42 Einstellung(en).
 
 Bearbeiten Sie `settings/setup.ini` nie selbst: Ein Update ersetzt die Datei. Schreiben Sie die Einstellungen, die Sie ändern, in ein Override, das Vorrang vor der ausgelieferten Datei hat:
 
@@ -195,7 +195,7 @@ DefaultUser_yugabytedb=yugabyte
 
 ## DefaultName_duckdb
 
-> DuckDB is one file in var/storage/duckdb: no server, user or password  
+> DuckDB ist eine Datei in var/storage/duckdb: kein Server, Benutzer oder Passwort  
 
 Standard: `exponential.duckdb`.
 
@@ -233,9 +233,9 @@ DefaultUser_duckdb=
 
 ## DefaultServer_libsql
 
-> libSQL: a server (sqld) on port 8080 with no user (the password is its auth token),  
-> or in the embedded file mode a file in var/storage/sqlite3 (DefaultFile\_libsql);  
-> DefaultMode\_libsql is the mode the page preselects (remote or file)  
+> libSQL: ein Server (sqld) auf Port 8080 ohne Benutzer (das Passwort ist sein Auth-Token)  
+> oder im eingebetteten Dateimodus eine Datei in var/storage/sqlite3 (DefaultFile\_libsql);  
+> DefaultMode\_libsql ist der Modus, den die Seite vorauswählt (remote oder file)  
 
 Standard: `127.0.0.1`.
 
@@ -309,7 +309,7 @@ DefaultFile_libsql=exponential-libsql.db
 
 ## DefaultServer_turso
 
-> Turso: always remote, HTTPS on 443, a database token  
+> Turso: immer entfernt, HTTPS auf 443, ein Datenbank-Token  
 
 Standard: leer.
 
@@ -357,10 +357,110 @@ DefaultName_turso=exponential
 */ ?>
 ```
 
+## DefaultServer_rqlite
+
+> rqlite: ein beliebiger Knoten des Clusters, HTTP auf 4001; User und Password sind seine Basic-Auth  
+
+Standard: `127.0.0.1`.
+
+```ini
+<?php /* #?ini charset="utf-8"?
+# settings/override/setup.ini.append.php
+[DatabaseSettings]
+DefaultServer_rqlite=127.0.0.1
+*/ ?>
+```
+
+## DefaultPort_rqlite
+
+Standard: `4001`.
+
+```ini
+<?php /* #?ini charset="utf-8"?
+# settings/override/setup.ini.append.php
+[DatabaseSettings]
+DefaultPort_rqlite=4001
+*/ ?>
+```
+
+## DefaultUser_rqlite
+
+Standard: leer.
+
+```ini
+<?php /* #?ini charset="utf-8"?
+# settings/override/setup.ini.append.php
+[DatabaseSettings]
+DefaultUser_rqlite=
+*/ ?>
+```
+
+## DefaultName_rqlite
+
+Standard: `exponential`.
+
+```ini
+<?php /* #?ini charset="utf-8"?
+# settings/override/setup.ini.append.php
+[DatabaseSettings]
+DefaultName_rqlite=exponential
+*/ ?>
+```
+
+## DefaultServer_d1
+
+> Cloudflare D1: Server ist die Konto-ID, der Datenbankname ihre ID, das Passwort ein API-Token  
+
+Standard: leer.
+
+```ini
+<?php /* #?ini charset="utf-8"?
+# settings/override/setup.ini.append.php
+[DatabaseSettings]
+DefaultServer_d1=
+*/ ?>
+```
+
+## DefaultPort_d1
+
+Standard: `443`.
+
+```ini
+<?php /* #?ini charset="utf-8"?
+# settings/override/setup.ini.append.php
+[DatabaseSettings]
+DefaultPort_d1=443
+*/ ?>
+```
+
+## DefaultUser_d1
+
+Standard: leer.
+
+```ini
+<?php /* #?ini charset="utf-8"?
+# settings/override/setup.ini.append.php
+[DatabaseSettings]
+DefaultUser_d1=
+*/ ?>
+```
+
+## DefaultName_d1
+
+Standard: leer.
+
+```ini
+<?php /* #?ini charset="utf-8"?
+# settings/override/setup.ini.append.php
+[DatabaseSettings]
+DefaultName_d1=
+*/ ?>
+```
+
 ## DefaultPort_hana
 
-> SAP HANA: the SQL port of the tenant database (3<instance>41: 39041 for HANA  
-> express, 443 for HANA Cloud); the database is the schema the site's tables go in  
+> SAP HANA: der SQL-Port der Tenant-Datenbank (3<instance>41: 39041 für HANA  
+> express, 443 für HANA Cloud); die Datenbank ist das Schema, in das die Tabellen der Website kommen  
 
 Standard: `39041`.
 
@@ -386,7 +486,7 @@ DefaultUser_hana=
 
 ## DefaultPort_monetdb
 
-> MonetDB: monetdbd on port 50000, its default user monetdb  
+> MonetDB: monetdbd auf Port 50000, sein Standardbenutzer monetdb  
 
 Standard: `50000`.
 

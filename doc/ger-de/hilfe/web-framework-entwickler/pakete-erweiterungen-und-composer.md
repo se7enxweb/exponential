@@ -4,7 +4,7 @@ audience: web-framework-developer, developer
 category: web-frameworks
 order: 390
 summary: Die Erweiterung ist die Code-Einheit von Exponential, vergleichbar mit einem Symfony-Bundle, einem Laravel-Paket, einer Django-App oder einer Rails-Engine - ihre Verzeichnisstruktur, Metadaten, die Aktivierung global oder pro Siteaccess, die Ladereihenfolge, die Installation mit Composer aus Packagist und die Verwendung gewöhnlicher Composer-Bibliotheken darin.
-keywords: Erweiterung, Bundle, Paket, Django-App, Rails-Engine, Composer, Packagist, ezpublish-legacy-extension, extension.xml, ezinfo.php, ActiveExtensions, ActiveAccessExtensions, Autoloads, Ladereihenfolge, Web-Framework-Entwickler, extension, package, loading order, web framework developer
+keywords: Erweiterung, Bundle, Paket, Django-App, Rails-Engine, Composer, Packagist, exponential-extension, ezpublish-legacy-extension, extension.xml, ezinfo.php, ActiveExtensions, ActiveAccessExtensions, Autoloads, Ladereihenfolge, Web-Framework-Entwickler, extension, package, loading order, web framework developer
 type: help
 ---
 # Pakete: Erweiterungen, Composer und Bundles
@@ -45,7 +45,7 @@ Tests enthalten kann. Erweiterungen werden als Composer-Pakete verteilt
 |---|---|
 | `extension.xml` | `<metadata>` mit Name, Version, Copyright, Lizenz, Info-URL; `<dependencies>` auf andere Erweiterungen |
 | `ezinfo.php` | Klasse `<extension>Info` mit einer statischen Methode `info()` (Name, Version, Copyright, License, Info_url) |
-| `composer.json` | das Composer-Paket, Typ `ezpublish-legacy-extension`, mit `extra.ezpublish-legacy-extension-name` |
+| `composer.json` | das Composer-Paket, Typ `exponential-extension`, mit `extra.exponential-extension-name` |
 
 Die Info-Seite (`/ezinfo/about`) liest zuerst `extension.xml`, daher müssen beide Versionsfelder übereinstimmen
 ([Versionen und Releases](../ersteller/anwendungsentwickler/versionen-und-releases.md)).
@@ -68,7 +68,7 @@ composer require yourvendor/expdemo:~1.0.0
 php bin/php/ezpgenerateautoloads.php -e
 ```
 
-Das Paket landet in `extension/<name>`, dem Namen aus `extra.ezpublish-legacy-extension-name`. Versionen stammen aus
+Das Paket landet in `extension/<name>`, dem Namen aus `extra.exponential-extension-name`. Versionen stammen aus
 Git-Tags; ein veröffentlichter Tag ist dauerhaft
 ([Composer-Pakete und Packagist](../ersteller/anwendungsentwickler/composer-und-packagist.md)). `autoload.php` lädt den
 Autoloader von Composer, sodass gewöhnliche Bibliotheken, die in der `composer.json` Ihrer Erweiterung verlangt

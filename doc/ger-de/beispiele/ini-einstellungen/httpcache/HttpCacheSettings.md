@@ -2,14 +2,14 @@
 title: httpcache.ini [HttpCacheSettings]
 audience: developer, admin
 category: examples
-summary: "Die Einstellungen von [HttpCacheSettings] in httpcache.ini: Enabled, CachedSiteAccesses, MaxAge, StaleWhileRevalidate, TagHeader, APCu, MaxBodySize, SharedStateDir ..."
-keywords: Einstellung, httpcache.ini, HttpCacheSettings, INI, setting, Enabled, CachedSiteAccesses, MaxAge, StaleWhileRevalidate, TagHeader, APCu, MaxBodySize, SharedStateDir, SharedStateCacheTime, QueryStringParameters, ContentChangePurges
+summary: "Die Einstellungen von [HttpCacheSettings] in httpcache.ini: Enabled, CachedSiteAccesses, Scope, MaxAge, StaleWhileRevalidate, ClientStaleWhileRevalidate, ClientStaleIfError, TagHeader ..."
+keywords: Einstellung, httpcache.ini, HttpCacheSettings, INI, setting, Enabled, CachedSiteAccesses, Scope, MaxAge, StaleWhileRevalidate, ClientStaleWhileRevalidate, ClientStaleIfError, TagHeader, APCu, MaxBodySize, SharedStateDir, SharedStateCacheTime, QueryStringParameters, ContentChangePurges
 type: generated
 generated: exp:help:examples
 ---
 # httpcache.ini [HttpCacheSettings]
 
-Der Block `[HttpCacheSettings]` von `settings/httpcache.ini`, mit 11 Einstellung(en).
+Der Block `[HttpCacheSettings]` von `settings/httpcache.ini`, mit 14 Einstellung(en).
 
 Bearbeiten Sie `settings/httpcache.ini` nie selbst: Ein Update ersetzt die Datei. Schreiben Sie die Einstellungen, die Sie ändern, in ein Override, das Vorrang vor der ausgelieferten Datei hat:
 
@@ -51,6 +51,33 @@ CachedSiteAccesses[]=site
 */ ?>
 ```
 
+## Scope
+
+> Wer im Cache gespeichert und aus ihm beantwortet wird.  
+>   all       - jeder Besucher, jeder in seinem Berechtigungskontext: anonyme  
+>               Besucher teilen eine Kopie einer Seite, angemeldete Benutzer mit  
+>               denselben Rollen teilen eine andere (der Standard, das Verhalten vor  
+>               dieser Einstellung)  
+>   anonymous - nur Besucher, die nicht angemeldet sind. Ein angemeldeter Besucher (das  
+>               Cookie is\_logged\_in oder eine Sitzung eines angemeldeten Benutzers) wird  
+>               nie aus dem Cache beantwortet, und nichts, was für ihn gerendert wurde, wird  
+>               gespeichert, unabhängig von cache\_ttl der Seite; solche Seiten gehen mit  
+>               Cache-Control: private, no-store hinaus. Für Websites, deren Seiten  
+>               die eigenen Daten des Mitglieds zeigen (ein Kopfbereich mit seinem Namen, Abstimmungsknöpfe),  
+>               die Mitglieder einer Rolle sonst voneinander sehen würden.  
+> Purges, Ablauf und das Vary: Accept-Encoding, Cookie einer Antwort sind in  
+> beiden gleich.  
+
+Standard: `all`.
+
+```ini
+<?php /* #?ini charset="utf-8"?
+# settings/override/httpcache.ini.append.php
+[HttpCacheSettings]
+Scope=all
+*/ ?>
+```
+
 ## MaxAge
 
 > Sekunden, die eine gecachte Seite höchstens ausgeliefert werden darf, auch wenn nichts sie gelöscht hat.  
@@ -80,13 +107,47 @@ StaleWhileRevalidate=60
 */ ?>
 ```
 
+## ClientStaleWhileRevalidate
+
+> Für den Browser und jeden Cache vor dem Server (ein CDN, ein Proxy, der  
+> sie beachtet): Sekunden, die dem öffentlichen Cache-Control einer Antwort an einen  
+> anonymen Besucher als stale-while-revalidate=<n> und stale-if-error=<n> hinzugefügt werden. Ein solcher  
+> Cache darf sofort mit seiner abgelaufenen Kopie antworten, während er die neue im  
+> Hintergrund holt oder während dieser Server ausfällt. Nie mit einer privaten Antwort gesendet  
+> (angemeldete Besucher, Sitzungen) und nie über den eigenen Ablauf einer Seite hinaus  
+> ({cache\_until()}). Ein Purge hier erreicht keine Kopie, die ein Browser oder CDN schon  
+> hält, wie bei max-age. 0 sendet nichts (der Standard).  
+
+Standard: `0`.
+
+```ini
+<?php /* #?ini charset="utf-8"?
+# settings/override/httpcache.ini.append.php
+[HttpCacheSettings]
+ClientStaleWhileRevalidate=0
+*/ ?>
+```
+
+## ClientStaleIfError
+
+Standard: `0`.
+
+```ini
+<?php /* #?ini charset="utf-8"?
+# settings/override/httpcache.ini.append.php
+[HttpCacheSettings]
+ClientStaleIfError=0
+*/ ?>
+```
+
 ## TagHeader
 
-> Die Lösch-Tags jeder Seite (ihre Knoten, Objekte und Layouts) in einem Antwort-  
-> Header, für einen vorgelagerten löschenden Proxy, der sie liest, oder um sie beim  
+> Die Purge-Tags jeder Seite (ihre Knoten, Objekte und Layouts) in einem Antwort-  
+> Header, für einen purgenden Proxy davor, der sie liest, oder um sie beim  
 > Debuggen zu sehen: xkey (Varnish-xkey-vmod), Surrogate-Key (Fastly), Cache-Tag  
-> (Cloudflare) oder ein anderer Header-Name. disabled (der Standard) sendet keinen:  
-> Die Tags nennen interne IDs, also sollte sie sonst kein Besucher sehen.  
+> (Cloudflare, kommagetrennt, wie es verlangt; sonst Leerzeichen) oder ein anderer  
+> Header-Name. disabled (der Standard) sendet keinen:  
+> Die Tags nennen interne IDs, daher soll sie sonst kein Besucher sehen.  
 > ProxyHeaders=enabled, die Einstellung vor dieser, bedeutet weiterhin xkey.  
 
 Standard: `disabled`.
@@ -129,16 +190,16 @@ MaxBodySize=2097152
 
 ## SharedStateDir
 
-> Several web servers (a cluster): every server keeps its own cached pages, and  
-> a purge must reach all of them. Every purge is then also written to a state  
-> file all servers see, and every lookup reads it too.  
->   (empty) - with the DFS cluster file handler (file.ini \[ClusteringSettings\]  
->             FileHandler=eZDFSFileHandler), the folder exphttpcache on its  
->             shared disk (\[eZDFSClusteringSettings\] MountPointPath); on one  
->             server nothing changes (the default)  
->   <path>  - this folder (absolute, or relative to the installation), on a  
->             disk every server mounts  
->   disabled - never: each server's purges stay its own  
+> Mehrere Webserver (ein Cluster): Jeder Server behält seine eigenen gecachten Seiten, und  
+> ein Purge muss alle erreichen. Jeder Purge wird dann auch in eine Zustands-  
+> datei geschrieben, die alle Server sehen, und jeder Lookup liest sie ebenfalls.  
+>   (empty) - mit dem DFS-Cluster-Dateihandler (file.ini \[ClusteringSettings\]  
+>             FileHandler=eZDFSFileHandler) der Ordner exphttpcache auf seinem  
+>             gemeinsamen Datenträger (\[eZDFSClusteringSettings\] MountPointPath); auf einem  
+>             Server ändert sich nichts (der Standard)  
+>   <path>  - dieser Ordner (absolut oder relativ zur Installation), auf einem  
+>             Datenträger, den jeder Server einbindet  
+>   disabled - nie: die Purges jedes Servers bleiben seine eigenen  
 
 Standard: leer.
 
@@ -152,13 +213,13 @@ SharedStateDir=
 
 ## SharedStateCacheTime
 
-> Seconds each server keeps the shared state (SharedStateDir) in APCu before  
-> it reads the file again. A shared disk over the network costs every lookup  
-> a round trip, and a slow or stalled disk holds up every page; with a cache  
-> time, one request per server reads the file when it is due while the others  
-> answer with the state read last. A purge made on another server reaches this  
-> one within that time; a purge made on this server applies here at once.  
-> 0 reads the file on every lookup. Needs APCu=enabled and APCu in PHP.  
+> Sekunden, die jeder Server den gemeinsamen Zustand (SharedStateDir) in APCu behält, bevor  
+> er die Datei erneut liest. Ein gemeinsamer Datenträger über das Netzwerk kostet jeden Lookup  
+> einen Roundtrip, und ein langsamer oder hängender Datenträger hält jede Seite auf; mit einer Cache-  
+> Zeit liest eine Anfrage je Server die Datei, wenn sie fällig ist, während die anderen  
+> mit dem zuletzt gelesenen Zustand antworten. Ein auf einem anderen Server ausgeführter Purge erreicht diesen  
+> innerhalb dieser Zeit; ein auf diesem Server ausgeführter Purge gilt hier sofort.  
+> 0 liest die Datei bei jedem Lookup. Braucht APCu=enabled und APCu in PHP.  
 
 Standard: `2`.
 

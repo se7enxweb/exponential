@@ -10,7 +10,7 @@ generated: exp:help:examples
 ---
 # audit.ini
 
-Die ausgelieferten Einstellungen von `settings/audit.ini`: 34 Blöcke, 166 Einstellungen.
+Die ausgelieferten Einstellungen von `settings/audit.ini`: 34 Blöcke, 167 Einstellungen.
 
 > Audit: was in Exponential geschieht, als JSON-Zeilen pro Kanal festgehalten, per Hash verkettet,  
 > rotiert, archiviert und signiert. Anleitung: doc/eng-us/bc/6.0/audit.md  
@@ -50,7 +50,7 @@ Die ausgelieferten Einstellungen von `settings/audit.ini`: 34 Blöcke, 166 Einst
 | [AlertRule_chain_broken](AlertRule_chain_broken.md) | 4 |
 | [AuditRotationSettings](AuditRotationSettings.md) | 7 |
 | [AuditArchiveSettings](AuditArchiveSettings.md) | 5 |
-| [AuditIndexSettings](AuditIndexSettings.md) | 5 |
+| [AuditIndexSettings](AuditIndexSettings.md) | 6 |
 | [AuditConsoleSettings](AuditConsoleSettings.md) | 5 |
 | [UserAuditSettings](UserAuditSettings.md) | 5 |
 | [AuditCompatSettings](AuditCompatSettings.md) | 3 |

@@ -168,8 +168,10 @@ AssetSuffixes[]=webp
 > Never served, even when tracked (shell patterns on the path relative to the installation root; a pattern without  
 > "/" also matches the file name): generated documentation, HTML, SVG (it can carry scripts) and PHP, and  
 > doc/README.md (the list of the language directories for readers of the repository; the help chooses the language)  
+> and the changelog fragments of pull requests (doc/changelogs/<series>/unreleased/, folded into the release's  
+> changelog on main after the merge: ./console exp:changelog fold)  
 
-Default: a list of 6: `doc/eng-us/doxygen/*`, `doc/README.md`, `*.html`, `*.htm`, `*.svg`, `*.php`.
+Default: a list of 7: `doc/eng-us/doxygen/*`, `doc/README.md`, `doc/changelogs/*/unreleased/*`, `*.html`, `*.htm`, `*.svg`, `*.php`.
 
 ```ini
 <?php /* #?ini charset="utf-8"?
@@ -179,6 +181,7 @@ Default: a list of 6: `doc/eng-us/doxygen/*`, `doc/README.md`, `*.html`, `*.htm`
 ExcludePatterns[]
 ExcludePatterns[]=doc/eng-us/doxygen/*
 ExcludePatterns[]=doc/README.md
+ExcludePatterns[]=doc/changelogs/*/unreleased/*
 ExcludePatterns[]=*.html
 ExcludePatterns[]=*.htm
 ExcludePatterns[]=*.svg

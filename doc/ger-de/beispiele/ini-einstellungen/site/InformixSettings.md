@@ -11,10 +11,10 @@ generated: exp:help:examples
 
 Der Block `[InformixSettings]` von `settings/site.ini`, mit 10 Einstellung(en).
 
-> IBM Informix 14.10 and 15 (DatabaseImplementation=informix, expInformixDB) over ibm\_db2 through the server's DRDA  
-> listener (drsoctcp, port 9089 in IBM's container); pdo\_ibm cannot read Informix's CLOBs. Server, Port, User,  
-> Password and Database come from \[DatabaseSettings\]. The database must exist, with logging and a UTF-8 locale, in a  
-> dbspace of 16 KB pages, and the server needs a default sbspace (SBSPACENAME) for the CLOBs of the long texts  
+> IBM Informix 14.10 und 15 (DatabaseImplementation=informix, expInformixDB) über ibm\_db2 durch den DRDA-Listener  
+> des Servers (drsoctcp, Port 9089 im Container von IBM); pdo\_ibm kann die CLOBs von Informix nicht lesen. Server, Port, User,  
+> Password und Database kommen aus \[DatabaseSettings\]. Die Datenbank muss existieren, mit Logging und einer UTF-8-Locale, in einem  
+> Dbspace mit Seiten von 16 KB, und der Server braucht einen Standard-Sbspace (SBSPACENAME) für die CLOBs der langen Texte  
 > (DB\_LOCALE=en\_us.utf8 dbaccess: CREATE DATABASE exp IN <dbspace of 16 KB pages> WITH LOG).  
 
 Bearbeiten Sie `settings/site.ini` nie selbst: Ein Update ersetzt die Datei. Schreiben Sie die Einstellungen, die Sie ändern, in ein Override, das Vorrang vor der ausgelieferten Datei hat:
@@ -25,7 +25,7 @@ Bearbeiten Sie `settings/site.ini` nie selbst: Ein Update ersetzt die Datei. Sch
 
 ## Layer
 
-> auto (ibm\_db2, else pdo\_ibm), ibm\_db2, pdo\_ibm or pdo\_odbc  
+> auto (ibm\_db2, sonst pdo\_ibm), ibm\_db2, pdo\_ibm oder pdo\_odbc  
 
 Standard: `auto`.
 
@@ -39,7 +39,7 @@ Layer=auto
 
 ## Driver
 
-> The ODBC driver's name for Layer=pdo\_odbc  
+> Der Name des ODBC-Treibers für Layer=pdo\_odbc  
 
 Standard: leer.
 
@@ -53,7 +53,7 @@ Driver=
 
 ## Security
 
-> SSL for an encrypted connection; empty: none  
+> SSL für eine verschlüsselte Verbindung; leer: keine  
 
 Standard: leer.
 
@@ -67,7 +67,7 @@ Security=
 
 ## ConnectionOptions
 
-> More keywords of the connection string (KEY=value;KEY=value)  
+> Weitere Schlüsselwörter des Verbindungsstrings (KEY=value;KEY=value)  
 
 Standard: leer.
 
@@ -81,7 +81,7 @@ ConnectionOptions=
 
 ## StatementConcentrator
 
-> enabled: ask for the statement concentrator (StmtConcentrator=WITHLITERALS); Informix gains little from it  
+> enabled: nach dem Statement Concentrator fragen (StmtConcentrator=WITHLITERALS); Informix gewinnt wenig dadurch  
 
 Standard: `disabled`.
 
@@ -95,7 +95,7 @@ StatementConcentrator=disabled
 
 ## LockWait
 
-> Seconds a statement waits for a lock (SET LOCK MODE TO WAIT; Informix does not wait at all by default)  
+> Sekunden, die eine Anweisung auf eine Sperre wartet (SET LOCK MODE TO WAIT; Informix wartet standardmäßig gar nicht)  
 
 Standard: `30`.
 
@@ -109,7 +109,7 @@ LockWait=30
 
 ## DeadlockRetries
 
-> How often a single statement outside a transaction is sent again after a deadlock  
+> Wie oft eine einzelne Anweisung außerhalb einer Transaktion nach einem Deadlock erneut gesendet wird  
 
 Standard: `3`.
 
@@ -123,7 +123,7 @@ DeadlockRetries=3
 
 ## DeadlockRetryWait
 
-> Milliseconds before the first retry (doubled, tripled ... for the next)  
+> Millisekunden vor der ersten Wiederholung (verdoppelt, verdreifacht ... für die nächsten)  
 
 Standard: `50`.
 
@@ -137,7 +137,7 @@ DeadlockRetryWait=50
 
 ## ReconnectOnLoss
 
-> enabled: a lost connection outside a transaction is opened again (persistent Velocity workers)  
+> enabled: eine verlorene Verbindung außerhalb einer Transaktion wird erneut geöffnet (persistente Velocity-Worker)  
 
 Standard: `enabled`.
 
@@ -151,7 +151,7 @@ ReconnectOnLoss=enabled
 
 ## InListChunkSize
 
-> Values per IN list of generateSQLINStatement()  
+> Werte pro IN-Liste von generateSQLINStatement()  
 
 Standard: `1000`.
 

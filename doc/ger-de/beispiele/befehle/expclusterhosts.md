@@ -2,14 +2,14 @@
 title: exp:expclusterhosts
 audience: developer, admin
 category: examples
-summary: List the hosts of settings/cluster.ini and check their settings; --check also logs in on each.
+summary: Die Hosts aus settings/cluster.ini auflisten und ihre Einstellungen prüfen; --check meldet sich zusätzlich auf jedem an.
 keywords: Konsole, Befehl, exp:expclusterhosts, expclusterhosts, console, command, CLI, expclusterhosts.php, exp:cluster:hosts
 type: generated
 generated: exp:help:examples
 ---
 # exp:expclusterhosts
 
-List the hosts of settings/cluster.ini and check their settings; --check also logs in on each.
+Die Hosts aus settings/cluster.ini auflisten und ihre Einstellungen prüfen; --check meldet sich zusätzlich auf jedem an.
 
 Skript `bin/php/expclusterhosts.php`, Code in `kernel/private/classes/commands/expclusterhosts.php`. Führen Sie es im Wurzelverzeichnis der Installation aus, als der Benutzer, unter dem der Webserver läuft:
 

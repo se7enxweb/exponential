@@ -14,11 +14,12 @@ Every module's policy functions and the limitations each can carry, from `$Funct
 
 | Module | Policy functions |
 |---|---|
+| [analytics](analytics.md) | `read` |
 | [apikey](apikey.md) | `create` |
 | [audit](audit.md) | `manage`, `read` |
 | [class](class.md) | (none: `class/*`) |
 | [collaboration](collaboration.md) | (none: `collaboration/*`) |
-| [content](content.md) | `bookmark`, `cleantrash`, `create`, `dashboard`, `diff`, `edit`, `hide`, `jobs`, `manage_locations`, `move`, `pdf`, `pendinglist`, `publish`, `publish_without_notification`, `read`, `remove`, `restore`, `reverserelatedlist`, `tipafriend`, `translate`, `translations`, `urltranslator`, `urltranslator_import`, `versionread`, `versionremove`, `view_embed`, `view_system_url` |
+| [content](content.md) | `bookmark`, `cleantrash`, `create`, `dashboard`, `diff`, `edit`, `hide`, `jobs`, `manage_locations`, `move`, `pdf`, `pendinglist`, `publish`, `publish_without_notification`, `read`, `remove`, `restore`, `reverserelatedlist`, `tipafriend`, `translate`, `translations`, `unlock`, `urltranslator`, `urltranslator_import`, `versionread`, `versionremove`, `view_embed`, `view_system_url` |
 | [contentcheck](contentcheck.md) | `brokenrelations`, `fixfiles`, `permissions`, `quarantine`, `storage`, `trash`, `unreferenced` |
 | [contentfinder](contentfinder.md) | `delete`, `search` |
 | [csp](csp.md) | (none: `csp/*`) |
@@ -26,6 +27,7 @@ Every module's policy functions and the limitations each can carry, from `$Funct
 | [error](error.md) | (none: `error/*`) |
 | [exphelp](exphelp.md) | `context`, `feedback`, `read` |
 | [expimageeditor](expimageeditor.md) | `edit` |
+| [expworkflow](expworkflow.md) | `cancel`, `dashboard`, `design`, `hooks`, `start`, `transition` |
 | [ezinfo](ezinfo.md) | `read` |
 | [ezjscore](ezjscore.md) | `call`, `run` |
 | [ezoe](ezoe.md) | `browse`, `disable_editor`, `editor`, `relations`, `search` |
@@ -42,7 +44,7 @@ Every module's policy functions and the limitations each can carry, from `$Funct
 | [pdf](pdf.md) | `create`, `edit` |
 | [role](role.md) | (none: `role/*`) |
 | [rss](rss.md) | `edit`, `feed` |
-| [search](search.md) | (none: `search/*`) |
+| [search](search.md) | `stats` |
 | [secrets](secrets.md) | `manage` |
 | [section](section.md) | `assign`, `edit`, `view` |
 | [settings](settings.md) | (none: `settings/*`) |
@@ -55,6 +57,7 @@ Every module's policy functions and the limitations each can carry, from `$Funct
 | [uiswitch](uiswitch.md) | `design`, `language` |
 | [url](url.md) | (none: `url/*`) |
 | [user](user.md) | `activation`, `audit`, `deactivate`, `hygiene`, `login`, `passkeys_manage`, `password`, `preferences`, `register`, `selfedit`, `sessions`, `sessions_manage` |
+| [usernotification](usernotification.md) | `use` |
 | [visual](visual.md) | (none: `visual/*`) |
 | [webhook](webhook.md) | `manage`, `read` |
 | [workflow](workflow.md) | (none: `workflow/*`) |

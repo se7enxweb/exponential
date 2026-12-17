@@ -10,17 +10,18 @@ generated: exp:help:examples
 ---
 # ezjscore.ini
 
-The shipped settings of `extension/ezjscore/settings/ezjscore.ini` (extension ezjscore): 11 blocks, 23 settings.
+The shipped settings of `extension/ezjscore/settings/ezjscore.ini` (extension ezjscore): 12 blocks, 25 settings.
 
 | Block | Settings |
 |---|---|
 | [eZJSCore](eZJSCore.md) | 6 |
-| [Packer](Packer.md) | 2 |
+| [Packer](Packer.md) | 3 |
 | [ezjscServer](ezjscServer.md) | 1 |
 | [ezjscServer_ezjsc](ezjscServer_ezjsc.md) | 1 |
 | [ezjscServer_ezjscnode](ezjscServer_ezjscnode.md) | 4 |
 | [ezjscServer_expsubitems](ezjscServer_expsubitems.md) | 1 |
 | [ezjscServer_expdebugbar](ezjscServer_expdebugbar.md) | 1 |
+| [ezjscServer_usernotification](ezjscServer_usernotification.md) | 1 |
 | [ezjscServer_ezjsctemplate](ezjscServer_ezjsctemplate.md) | 2 |
 | [ezjscServer_ezpublishingqueue](ezjscServer_ezpublishingqueue.md) | 1 |
 | [ezjscServer_ezajaxuploader](ezjscServer_ezajaxuploader.md) | 3 |

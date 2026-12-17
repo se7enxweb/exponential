@@ -864,8 +864,8 @@
         "de": "Beispiel: JavaScript-Dateien von einer statischen Subdomäne ausliefern (ohne Schrägstrich am Ende!)\nCustomHosts[.js]=http://static.example.com"
     },
     "ini:extension/ezjscore/settings/ezjscore.ini [ezjscServer] FunctionList": {
-        "en": "List of permission functions as used by the Exponential permission system\nezjscnode::load, ::subtree and ::updatepriority, when [ezjscServer_ezjscnode] RequirePolicy=enabled\nezajaxuploader (the AJAX uploader of relation attributes), when [ezjscServer_ezajaxuploader] RequirePolicy=enabled",
-        "de": "Liste der Berechtigungsfunktionen, wie sie das Berechtigungssystem von Exponential verwendet\nezjscnode::load, ::subtree und ::updatepriority, wenn [ezjscServer_ezjscnode] RequirePolicy=enabled\nezajaxuploader (der AJAX-Uploader von Verknüpfungsattributen), wenn [ezjscServer_ezajaxuploader] RequirePolicy=enabled"
+        "en": "List of permission functions as used by the Exponential permission system\nezjscnode::load, ::subtree and ::updatepriority, when [ezjscServer_ezjscnode] RequirePolicy=enabled\nezajaxuploader (the AJAX uploader of relation attributes), when [ezjscServer_ezajaxuploader] RequirePolicy=enabled\nusernotification::notices (the feed of the notification bell), for policies limited to a function list",
+        "de": "Liste der Berechtigungsfunktionen, wie sie das Berechtigungssystem von Exponential verwendet\nezjscnode::load, ::subtree und ::updatepriority, wenn [ezjscServer_ezjscnode] RequirePolicy=enabled\nezajaxuploader (der AJAX-Uploader der Beziehungsattribute), wenn [ezjscServer_ezajaxuploader] RequirePolicy=enabled\nusernotification::notices (der Feed der Benachrichtigungsglocke), für Richtlinien, die auf eine Funktionsliste beschränkt sind"
     },
     "ini:extension/ezjscore/settings/ezjscore.ini [ezjscServer_expdebugbar]": {
         "en": "File=kernel/classes/subitems/expsubitemsserverfunctions.php",
@@ -908,8 +908,8 @@
         "de": "Die meisten Einträge, die eine Anfrage an subtree (und an die Zeilen von expsubitems) liefert, welches Limit\nsie auch verlangt: eine Anfrage nach einer Million Kindern eines großen Ordners lüde sie alle. Ein größeres\nLimit wird durch dieses ersetzt, ein kleineres bleibt: mit 500 bleibt ein Limit von 30 bei 30, und\n1000 wird zu 500. 500 ist die größte Seitengröße, die die Unterelemente-Liste der Administration anbietet.\nfalse (oder 0) schaltet die Grenze ab, wie vor 6.0.15."
     },
     "ini:extension/ezjscore/settings/ezjscore.ini [ezjscServer_ezjsctemplate]": {
-        "en": "File=kernel/classes/debugbar/expdebugbarserverfunctions.php",
-        "de": "File=kernel/classes/debugbar/expdebugbarserverfunctions.php"
+        "en": "File=kernel/classes/usernotification/expusernotificationserverfunctions.php",
+        "de": "File=kernel/classes/usernotification/expusernotificationserverfunctions.php"
     },
     "ini:extension/ezjscore/settings/ezjscore.ini [ezjscServer_ezjsctemplate] TemplateFunction": {
         "en": "Url to test this server function(return alert message):\n<root>/ezjscore/call/ezjsctemplate::alert\nwill execute templates/ezjsctemplate/alert.tpl",

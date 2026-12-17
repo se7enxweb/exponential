@@ -3,13 +3,13 @@ title: setup.ini [DatabaseSettings]
 audience: developer, admin
 category: examples
 summary: "The settings of [DatabaseSettings] in setup.ini: DefaultType, DefaultServer, DefaultPort, DefaultName, DefaultUser, DefaultPassword, DefaultPort_pgsql, DefaultUser_pgsql ..."
-keywords: setup.ini, DatabaseSettings, INI, setting, DefaultType, DefaultServer, DefaultPort, DefaultName, DefaultUser, DefaultPassword, DefaultPort_pgsql, DefaultUser_pgsql, DefaultPort_sqlserver, DefaultUser_sqlserver, DefaultPort_tidb, DefaultPort_cockroachdb, DefaultPort_yugabytedb, DefaultUser_yugabytedb, DefaultName_duckdb, DefaultServer_duckdb, DefaultUser_duckdb, DefaultServer_libsql, DefaultPort_libsql, DefaultUser_libsql, DefaultName_libsql, DefaultMode_libsql, DefaultFile_libsql, DefaultServer_turso, DefaultPort_turso, DefaultUser_turso, DefaultName_turso, DefaultPort_hana, DefaultUser_hana, DefaultPort_monetdb
+keywords: setup.ini, DatabaseSettings, INI, setting, DefaultType, DefaultServer, DefaultPort, DefaultName, DefaultUser, DefaultPassword, DefaultPort_pgsql, DefaultUser_pgsql, DefaultPort_sqlserver, DefaultUser_sqlserver, DefaultPort_tidb, DefaultPort_cockroachdb, DefaultPort_yugabytedb, DefaultUser_yugabytedb, DefaultName_duckdb, DefaultServer_duckdb, DefaultUser_duckdb, DefaultServer_libsql, DefaultPort_libsql, DefaultUser_libsql, DefaultName_libsql, DefaultMode_libsql, DefaultFile_libsql, DefaultServer_turso, DefaultPort_turso, DefaultUser_turso, DefaultName_turso, DefaultServer_rqlite, DefaultPort_rqlite, DefaultUser_rqlite
 type: generated
 generated: exp:help:examples
 ---
 # setup.ini [DatabaseSettings]
 
-The block `[DatabaseSettings]` of `settings/setup.ini`, with 34 setting(s).
+The block `[DatabaseSettings]` of `settings/setup.ini`, with 42 setting(s).
 
 Never edit `settings/setup.ini` itself: an update replaces it. Put the settings you change in an override, which wins over the shipped file:
 
@@ -354,6 +354,106 @@ Default: `exponential`.
 # settings/override/setup.ini.append.php
 [DatabaseSettings]
 DefaultName_turso=exponential
+*/ ?>
+```
+
+## DefaultServer_rqlite
+
+> rqlite: any node of the cluster, HTTP on 4001; User and Password are its basic auth  
+
+Default: `127.0.0.1`.
+
+```ini
+<?php /* #?ini charset="utf-8"?
+# settings/override/setup.ini.append.php
+[DatabaseSettings]
+DefaultServer_rqlite=127.0.0.1
+*/ ?>
+```
+
+## DefaultPort_rqlite
+
+Default: `4001`.
+
+```ini
+<?php /* #?ini charset="utf-8"?
+# settings/override/setup.ini.append.php
+[DatabaseSettings]
+DefaultPort_rqlite=4001
+*/ ?>
+```
+
+## DefaultUser_rqlite
+
+Default: empty.
+
+```ini
+<?php /* #?ini charset="utf-8"?
+# settings/override/setup.ini.append.php
+[DatabaseSettings]
+DefaultUser_rqlite=
+*/ ?>
+```
+
+## DefaultName_rqlite
+
+Default: `exponential`.
+
+```ini
+<?php /* #?ini charset="utf-8"?
+# settings/override/setup.ini.append.php
+[DatabaseSettings]
+DefaultName_rqlite=exponential
+*/ ?>
+```
+
+## DefaultServer_d1
+
+> Cloudflare D1: Server is the account id, the database name its id, the password an API token  
+
+Default: empty.
+
+```ini
+<?php /* #?ini charset="utf-8"?
+# settings/override/setup.ini.append.php
+[DatabaseSettings]
+DefaultServer_d1=
+*/ ?>
+```
+
+## DefaultPort_d1
+
+Default: `443`.
+
+```ini
+<?php /* #?ini charset="utf-8"?
+# settings/override/setup.ini.append.php
+[DatabaseSettings]
+DefaultPort_d1=443
+*/ ?>
+```
+
+## DefaultUser_d1
+
+Default: empty.
+
+```ini
+<?php /* #?ini charset="utf-8"?
+# settings/override/setup.ini.append.php
+[DatabaseSettings]
+DefaultUser_d1=
+*/ ?>
+```
+
+## DefaultName_d1
+
+Default: empty.
+
+```ini
+<?php /* #?ini charset="utf-8"?
+# settings/override/setup.ini.append.php
+[DatabaseSettings]
+DefaultName_d1=
 */ ?>
 ```
 

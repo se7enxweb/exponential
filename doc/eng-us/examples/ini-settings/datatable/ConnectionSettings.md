@@ -22,7 +22,7 @@ Never edit `settings/datatable.ini` itself: an update replaces it. Put the setti
 > The engines that may be used for a connection (sqlite, mysql, postgresql, oracle, sqlserver, mongodb, odbc, msaccess,  
 > firebird, duckdb, cockroachdb, yugabytedb, spanner, neon, supabase, aurorapostgresql, alloydb, timescaledb, citus,  
 > questdb, materialize, risingwave, cratedb, db2, informix, cassandra,  
-> scylladb, libsql, turso, couchbase, couchdb, hana, ase). firebird: Firebird 4 and 5 over pdo\_firebird of PHP 8.4 or later. duckdb: a DuckDB file in  
+> scylladb, libsql, turso, couchbase, couchdb, neo4j, neptune, arangodb, surrealdb, hana, ase). firebird: Firebird 4 and 5 over pdo\_firebird of PHP 8.4 or later. duckdb: a DuckDB file in  
 > one of the SQLiteDirectories (.duckdb, .ddb or .db), through PHP's FFI extension. db2: IBM Db2 11.5 and 12.1,  
 > informix: IBM Informix 14.10 and 15 through its DRDA listener, both over pdo\_ibm or ibm\_db2. libsql: a libSQL server  
 > (sqld), turso: Turso's cloud, SQLite over HTTP with PHP's curl extension (options url and tls; the password is  
@@ -41,11 +41,27 @@ Never edit `settings/datatable.ini` itself: an update replaces it. Put the setti
 > couchbase: a scope of a Couchbase bucket through the Query service's SQL++ (Database bucket.scope; options ssl, ssl\_ca,  
 > scan\_consistency); couchdb: a CouchDB database through its HTTP API, the SQL answered on an in-memory SQLite copy  
 > (options ssl, ssl\_ca). Both need PHP's curl extension; see the Couchbase and CouchDB driver pages.  
+> neo4j, neptune, arangodb, surrealdb: the graph databases Neo4j (Cypher), Amazon Neptune (openCypher; not tested, AWS  
+> only), ArangoDB (AQL) and SurrealDB (SurrealQL) over HTTP, the SQL answered as for couchdb (options ssl, ssl\_ca;  
+> surrealdb: namespace); see the graph databases page.  
 > monetdb: a MonetDB server over its own protocol (no PHP extension; option schema). clickhouse: a ClickHouse server over  
 > HTTP (curl or PHP's HTTP stream; options secure and verify\_tls): no transactions and no enforced keys, for analytics  
 > tables written in chunks.  
+> snowflake, bigquery, databricks, teradata, openedge, filemaker, exasol, ingres: those platforms through their vendors'  
+> ODBC drivers (expODBCDB with the platform as its dialect; options odbc\_driver, odbc\_dsn, connection\_string, layer):  
+> data tables and exp:odbc:import, not site databases. See the ODBC platforms page.  
+> redis, valkey, riak, rethinkdb, ravendb: import sources, never opened as a database of data tables. A connection of  
+> these engines names the store for its import command (exp:redis:import --source=<identifier>, exp:valkey:import,  
+> exp:riak:import, exp:rethinkdb:import, exp:ravendb:import). Database is the logical database number (redis, valkey),  
+> the bucket type (riak) or the database (rethinkdb, ravendb); options TLS, SSLCA, VerifyTLS, and for RavenDB the  
+> client certificate SSLCert and SSLKey (PEM files). See the page "Key-value imports".  
+> dynamodb, firestore, datastore and cosmosdb: Amazon DynamoDB (Database the region, User the access key id), Google  
+> Firestore (Database project or project/database), Google Cloud Datastore (Database project or project/namespace) and  
+> Azure Cosmos DB for NoSQL (Server the account, Database the database id) over their HTTP APIs (curl); import sources  
+> only, read by exp:dynamodb:import, exp:firestore:import, exp:datastore:import and exp:cosmosdb:import (options tls,  
+> ssl\_ca, verify\_tls); see the cloud document database import page.  
 
-Default: a list of 35: `sqlite`, `mysql`, `postgresql`, `oracle`, `sqlserver`, `mongodb`, `odbc`, `msaccess`, `firebird`, `duckdb`, `cockroachdb`, `yugabytedb` ....
+Default: a list of 56: `sqlite`, `mysql`, `postgresql`, `oracle`, `sqlserver`, `mongodb`, `odbc`, `msaccess`, `firebird`, `duckdb`, `cockroachdb`, `yugabytedb` ....
 
 ```ini
 <?php /* #?ini charset="utf-8"?
@@ -73,7 +89,7 @@ Engines[]=alloydb
 Engines[]=timescaledb
 Engines[]=citus
 Engines[]=questdb
-# ... 15 more in the shipped file
+# ... 36 more in the shipped file
 */ ?>
 ```
 

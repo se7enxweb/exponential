@@ -2,14 +2,14 @@
 title: exp:expgraphqlwebhooks
 audience: developer, admin
 category: examples
-summary: "The webhooks of the GraphQL API: list them, add or change one (with a new signing secret), remove one, move those of settings/override into the database, give one a new signing secret (with a grace period), send a test, send deliveries again, deliver now, read the delivery log ..."
+summary: "Die Webhooks der GraphQL-API: sie auflisten, einen hinzufügen oder ändern (mit einem neuen Signiergeheimnis), einen entfernen, die aus settings/override in die Datenbank verschieben, einem ein neues Signiergeheimnis geben (mit einer Übergangsfrist), einen Test senden ..."
 keywords: Konsole, Befehl, exp:expgraphqlwebhooks, expgraphqlwebhooks, console, command, CLI, expgraphqlwebhooks.php, exp:graphql:webhooks
 type: generated
 generated: exp:help:examples
 ---
 # exp:expgraphqlwebhooks
 
-The webhooks of the GraphQL API: list them, add or change one (with a new signing secret), remove one, move those of settings/override into the database, give one a new signing secret (with a grace period), send a test, send deliveries again, deliver now, read the delivery log; a dry run unless --apply.
+Die Webhooks der GraphQL-API: sie auflisten, einen hinzufügen oder ändern (mit einem neuen Signiergeheimnis), einen entfernen, die aus settings/override in die Datenbank verschieben, einem ein neues Signiergeheimnis geben (mit einer Übergangsfrist), einen Test senden, Zustellungen erneut senden, jetzt zustellen, das Zustellungsprotokoll lesen; ein Probelauf ohne --apply.
 
 Skript `bin/php/expgraphqlwebhooks.php`, Code in `kernel/private/classes/commands/expgraphqlwebhooks.php`. Führen Sie es im Wurzelverzeichnis der Installation aus, als der Benutzer, unter dem der Webserver läuft:
 
@@ -65,7 +65,7 @@ event that is not one, a delivery that is not there, a time range over 7 days).
 | `--list` |  | die Webhooks auflisten (der Standard) |
 | `--add` | erforderlich | den Webhook dieses Namens hinzufügen oder ändern (Kleinbuchstaben, Ziffern und _) |
 | `--remove` | erforderlich | den Webhook dieses Namens entfernen (und sein Signiergeheimnis) |
-| `--import` | optional | move the end points of graphql.ini (settings/override) into the table exp_webhook_endpoint; a name: only that one |
+| `--import` | optional | die Endpunkte aus graphql.ini (settings/override) in die Tabelle exp_webhook_endpoint verschieben; ein Name: nur diesen |
 | `--test` | erforderlich | ein Testereignis (ping) an den Webhook dieses Namens senden |
 | `--rotate` | erforderlich | dem Webhook dieses Namens ein neues Signiergeheimnis geben, das nur dieses eine Mal gezeigt wird |
 | `--grace` | erforderlich | Sekunden, die das alte Signiergeheimnis neben dem neuen weiter signiert (--rotate; 0 bis 604800; Standard 0) |

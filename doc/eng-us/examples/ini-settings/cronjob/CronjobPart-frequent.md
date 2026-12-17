@@ -25,12 +25,13 @@ Never edit `settings/cronjob.ini` itself: an update replaces it. Put the setting
 > checkpoint (audit.ini \[AuditRotationSettings\] RotateAfter). Here so that an installation  
 > running only the frequent group needs no extra crontab line.  
 > The bounce mailbox (mailpreferences.ini \[BounceSettings\]; does nothing until it is set up)  
+> Pending user notification deliveries of this siteaccess (mail retries, chat, SMS, push) and the daily cleanup (usernotification.ini)  
 > The GraphQL webhooks: the events of the journal to their end points, with retries (graphql.ini \[GraphQLWebhooks\];  
 > does nothing until one is configured)  
 > The image aliases left in the backlog that no request has made (image.ini \[AliasSettings\] Backlog;  
 > does nothing in render mode or with an empty backlog)  
 
-Default: a list of 8: `notification.php`, `workflow.php`, `contentjobs.php`, `datatablesync.php`, `audit.php`, `mailbounces.php`, `graphqlwebhooks.php`, `imagealiasbacklog.php`.
+Default: a list of 9: `notification.php`, `workflow.php`, `contentjobs.php`, `datatablesync.php`, `audit.php`, `mailbounces.php`, `usernotification.php`, `graphqlwebhooks.php`, `imagealiasbacklog.php`.
 
 ```ini
 <?php /* #?ini charset="utf-8"?
@@ -44,6 +45,7 @@ Scripts[]=contentjobs.php
 Scripts[]=datatablesync.php
 Scripts[]=audit.php
 Scripts[]=mailbounces.php
+Scripts[]=usernotification.php
 Scripts[]=graphqlwebhooks.php
 Scripts[]=imagealiasbacklog.php
 */ ?>

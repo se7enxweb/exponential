@@ -3,13 +3,13 @@ title: site.ini [PasskeySettings]
 audience: developer, admin
 category: examples
 summary: "The settings of [PasskeySettings] in site.ini: Passkeys, SignInForm, RelyingPartyID, RelyingPartyName, AllowedOrigins, UserVerification, Algorithms, ChallengeSeconds ..."
-keywords: site.ini, PasskeySettings, INI, setting, Passkeys, SignInForm, RelyingPartyID, RelyingPartyName, AllowedOrigins, UserVerification, Algorithms, ChallengeSeconds, MaxPerUser, Attestation, RelyingPartyIDMap, AuthenticatorNames, Policy, PasswordSignIn, GroupPolicy, GroupPasswordSignIn, UserPolicy, UserPasswordSignIn, PolicyHandlers, ExemptViews, ConsoleSlots
+keywords: site.ini, PasskeySettings, INI, setting, Passkeys, SignInForm, RelyingPartyID, RelyingPartyName, AllowedOrigins, UserVerification, Algorithms, ChallengeSeconds, MaxPerUser, Attestation, RelyingPartyIDMap, AuthenticatorNames, Policy, PasswordSignIn, GroupPolicy, GroupPasswordSignIn, UserPolicy, UserPasswordSignIn, PolicyHandlers, ExemptViews, PromptExcludeUserIDs, PromptExcludeGroupIDs, ConsoleSlots
 type: generated
 generated: exp:help:examples
 ---
 # site.ini [PasskeySettings]
 
-The block `[PasskeySettings]` of `settings/site.ini`, with 21 setting(s).
+The block `[PasskeySettings]` of `settings/site.ini`, with 23 setting(s).
 
 Never edit `settings/site.ini` itself: an update replaces it. Put the settings you change in an override, which wins over the shipped file:
 
@@ -334,6 +334,44 @@ ExemptViews[]=user/password
 ExemptViews[]=user2fa
 ExemptViews[]=ezjscore
 ExemptViews[]=user/preferences
+*/ ?>
+```
+
+## PromptExcludeUserIDs
+
+> Accounts that are never prompted to use a passkey (guide: "Accounts without passkey  
+> prompts"). Only these settings decide it; the user cannot change it. A listed account:  
+> "Verify it's you" asks without a passkey first (the password, or the password and the  
+> authenticator app's code) and offers its passkeys only as "Or:"; it is never sent to add  
+> a passkey by Policy=preferred (required stays required); and the browser it signs in  
+> with starts no passkey autofill on the sign-in form (cookie ExpPasskeyQuiet, set while  
+> the account is signed in, cleared when an account that is not listed signs in there).  
+> Its stored passkeys stay and still sign in when chosen on purpose.  
+> A user object id or a login per line: PromptExcludeUserIDs\[\]=14  
+
+Default: an empty list.
+
+```ini
+<?php /* #?ini charset="utf-8"?
+# settings/override/site.ini.append.php
+[PasskeySettings]
+# an empty "PromptExcludeUserIDs[]" first replaces the shipped list; without it the items are added
+PromptExcludeUserIDs[]
+*/ ?>
+```
+
+## PromptExcludeGroupIDs
+
+> A user group object id per line: PromptExcludeGroupIDs\[\]=12  
+
+Default: an empty list.
+
+```ini
+<?php /* #?ini charset="utf-8"?
+# settings/override/site.ini.append.php
+[PasskeySettings]
+# an empty "PromptExcludeGroupIDs[]" first replaces the shipped list; without it the items are added
+PromptExcludeGroupIDs[]
 */ ?>
 ```
 

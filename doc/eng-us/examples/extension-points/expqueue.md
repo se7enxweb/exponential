@@ -2,7 +2,7 @@
 title: Extension points in expqueue.ini
 audience: developer, admin
 category: examples
-summary: Settings of expqueue.ini that list handlers, classes or directories an extension can add to (6, found by name).
+summary: Settings of expqueue.ini that list handlers, classes or directories an extension can add to (8, found by name).
 keywords: expqueue.ini, extension point, handler, extension, hook
 type: generated
 generated: exp:help:examples
@@ -82,6 +82,30 @@ Shipped: `bulk`. [The setting](../ini-settings/expqueue/JobType_image.alias.resy
 # extension/expexample/settings/expqueue.ini.append.php
 [JobType_image.alias.resync]
 Class=bulk    # replace with your class or value
+*/ ?>
+```
+
+## JobType_graphql.webhook Handler
+
+Shipped: `expGraphQLWebhookQueueHandler`. [The setting](../ini-settings/expqueue/JobType_graphql.webhook.md#handler).
+
+```ini
+<?php /* #?ini charset="utf-8"?
+# extension/expexample/settings/expqueue.ini.append.php
+[JobType_graphql.webhook]
+Handler=expGraphQLWebhookQueueHandler    # replace with your class or value
+*/ ?>
+```
+
+## JobType_graphql.webhook Class
+
+Shipped: `editorial`. [The setting](../ini-settings/expqueue/JobType_graphql.webhook.md#class).
+
+```ini
+<?php /* #?ini charset="utf-8"?
+# extension/expexample/settings/expqueue.ini.append.php
+[JobType_graphql.webhook]
+Class=editorial    # replace with your class or value
 */ ?>
 ```
 

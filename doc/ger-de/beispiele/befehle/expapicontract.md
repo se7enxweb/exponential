@@ -2,14 +2,14 @@
 title: exp:expapicontract
 audience: developer, admin
 category: examples
-summary: "The contract of the headless APIs of a siteaccess: API version, kernel version, the hash of the OpenAPI document and of the GraphQL schema; --check fails when a hash differs (drift in CI)."
+summary: "Der Vertrag der Headless-APIs eines Siteaccess: API-Version, Kernel-Version, der Hash des OpenAPI-Dokuments und des GraphQL-Schemas; --check schlägt fehl, wenn ein Hash abweicht (Drift in der CI)."
 keywords: Konsole, Befehl, exp:expapicontract, expapicontract, console, command, CLI, expapicontract.php, exp:api:contract
 type: generated
 generated: exp:help:examples
 ---
 # exp:expapicontract
 
-The contract of the headless APIs of a siteaccess: API version, kernel version, the hash of the OpenAPI document and of the GraphQL schema; --check fails when a hash differs (drift in CI).
+Der Vertrag der Headless-APIs eines Siteaccess: API-Version, Kernel-Version, der Hash des OpenAPI-Dokuments und des GraphQL-Schemas; --check schlägt fehl, wenn ein Hash abweicht (Drift in der CI).
 
 Skript `bin/php/expapicontract.php`, Code in `kernel/private/classes/commands/expapicontract.php`. Führen Sie es im Wurzelverzeichnis der Installation aus, als der Benutzer, unter dem der Webserver läuft:
 
@@ -38,8 +38,8 @@ Exit code: 0 printed (or the hash is current); 1 drift; 2 wrong options.
 
 | Option | Wert | Hilfe |
 |---|---|---|
-| `--check` | erforderlich | a schema hash a client was generated from |
-| `--json` |  | print JSON |
+| `--check` | erforderlich | ein Schema-Hash, aus dem ein Client generiert wurde |
+| `--json` |  | JSON ausgeben |
 
 Aus den Optionsdefinitionen im Code gelesen (`startup()`, `getOptions()`, `options()` oder `ezcConsoleOption`). Jedes Skript nimmt außerdem die Standardoptionen des Skript-Frameworks (`--help`, `--siteaccess`, `--debug`, `--quiet`, `--allow-root-user` ...).
 

@@ -313,6 +313,9 @@ Das ist keine Rechtsberatung; fragen Sie zu Ihrer eigenen Verbreitung einen Rech
   wird verschoben.
 - **Code:** ein Pull-Request an den Fork, mit einem Test. Wie man klont, die Tests auf mehreren PHP-Versionen ausführt
   und die Commit-Nachricht schreibt: [Zu Exponential Components beitragen](../../anleitungen/zu-expcomponents-beitragen.md).
+- **PHP 8.6:** Jedes Paket wird seit seiner Veröffentlichung vom 15.12.2026 unter PHP 8.6 getestet. Was geprüft wurde,
+  was sich geändert hat und wo noch Probleme auftreten könnten: [Exponential Components unter PHP
+  8.6](expcomponents-php86.md).
 
 ## Modernisierung: die Absicht
 
@@ -361,6 +364,7 @@ verwechselt. Das Präfix `exp` ist das, das Exponential für eigenen Code verwen
 - [Upgrade-Hinweise: der Wechsel zu Exponential Components](../../bc/6.0/expcomponents.md)
 - [Spezifikation: die expcomponents-Pakete und wofür der Kernel sie verwendet](../../spezifikationen/6.0/expcomponents-pakete.md)
 - [Zu Exponential Components beitragen](../../anleitungen/zu-expcomponents-beitragen.md)
+- [Exponential Components unter PHP 8.6](expcomponents-php86.md)
 - [Upstream-Projekte und Forks](../../hilfe/oekosystem/php-stack/upstream-projekte-und-forks.md)
 - [Komponenten Dritter und ihre Lizenzen](../../hilfe/buendler/komponenten-dritter-und-ihre-lizenzen.md)
 - [Urheberrecht und Copyleft](../../hilfe/urheberrecht-und-copyleft.md)

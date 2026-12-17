@@ -17,7 +17,7 @@ Checked by the views: [call](../module-views/ezjscore/call.md).
 
 | Limitation | Values come from |
 |---|---|
-| FunctionList | fixed: ezjsctemplate (ezjsctemplate), ezjscnode (ezjscnode), ezajaxuploader (ezajaxuploader) |
+| FunctionList | fixed: expworkflow (expworkflow), ezjsctemplate (ezjsctemplate), ezjscnode (ezjscnode), ezajaxuploader (ezajaxuploader), usernotification (usernotification) |
 
 ```php
 // Give a role the policy (eZRole::appendPolicy( $module, $function, $limitations ))

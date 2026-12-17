@@ -10,7 +10,7 @@ generated: exp:help:examples
 ---
 # setup.ini
 
-Die ausgelieferten Einstellungen von `settings/setup.ini`: 24 Blöcke, 78 Einstellungen.
+Die ausgelieferten Einstellungen von `settings/setup.ini`: 66 Blöcke, 390 Einstellungen.
 
 > Exponential-Konfigurationsdatei für eZ Setup  
 >
@@ -49,7 +49,49 @@ Die ausgelieferten Einstellungen von `settings/setup.ini`: 24 Blöcke, 78 Einste
 | [xsl_extension](xsl_extension.md) | 2 |
 | [intl_extension](intl_extension.md) | 2 |
 | [imagemagick_program](imagemagick_program.md) | 6 |
-| [DatabaseSettings](DatabaseSettings.md) | 34 |
+| [DatabaseSettings](DatabaseSettings.md) | 42 |
+| [DatabaseChoiceSettings](DatabaseChoiceSettings.md) | 3 |
+| [DatabaseChoice_sqlite3](DatabaseChoice_sqlite3.md) | 7 |
+| [DatabaseChoice_pgsql](DatabaseChoice_pgsql.md) | 8 |
+| [DatabaseChoice_libsql](DatabaseChoice_libsql.md) | 7 |
+| [DatabaseChoice_turso](DatabaseChoice_turso.md) | 7 |
+| [DatabaseChoice_odbc_pgsql](DatabaseChoice_odbc_pgsql.md) | 7 |
+| [DatabaseChoice_cockroachdb](DatabaseChoice_cockroachdb.md) | 8 |
+| [DatabaseChoice_yugabytedb](DatabaseChoice_yugabytedb.md) | 8 |
+| [DatabaseChoice_neon](DatabaseChoice_neon.md) | 7 |
+| [DatabaseChoice_supabase](DatabaseChoice_supabase.md) | 7 |
+| [DatabaseChoice_aurorapostgresql](DatabaseChoice_aurorapostgresql.md) | 7 |
+| [DatabaseChoice_mongodb](DatabaseChoice_mongodb.md) | 8 |
+| [DatabaseChoice_ferretdb](DatabaseChoice_ferretdb.md) | 7 |
+| [DatabaseChoice_documentdb](DatabaseChoice_documentdb.md) | 7 |
+| [DatabaseChoice_cosmosdb](DatabaseChoice_cosmosdb.md) | 7 |
+| [DatabaseChoice_cosmosdbvcore](DatabaseChoice_cosmosdbvcore.md) | 7 |
+| [DatabaseChoice_mysqli](DatabaseChoice_mysqli.md) | 8 |
+| [DatabaseChoice_odbc_mysql](DatabaseChoice_odbc_mysql.md) | 7 |
+| [DatabaseChoice_tidb](DatabaseChoice_tidb.md) | 8 |
+| [DatabaseChoice_vitess](DatabaseChoice_vitess.md) | 7 |
+| [DatabaseChoice_singlestore](DatabaseChoice_singlestore.md) | 8 |
+| [DatabaseChoice_xpand](DatabaseChoice_xpand.md) | 7 |
+| [DatabaseChoice_aurora](DatabaseChoice_aurora.md) | 7 |
+| [DatabaseChoice_percona](DatabaseChoice_percona.md) | 7 |
+| [DatabaseChoice_pxc](DatabaseChoice_pxc.md) | 7 |
+| [DatabaseChoice_dolt](DatabaseChoice_dolt.md) | 8 |
+| [DatabaseChoice_oceanbase](DatabaseChoice_oceanbase.md) | 7 |
+| [DatabaseChoice_oci8](DatabaseChoice_oci8.md) | 8 |
+| [DatabaseChoice_sqlserver](DatabaseChoice_sqlserver.md) | 7 |
+| [DatabaseChoice_odbc_sqlserver](DatabaseChoice_odbc_sqlserver.md) | 7 |
+| [DatabaseChoice_firebird](DatabaseChoice_firebird.md) | 7 |
+| [DatabaseChoice_duckdb](DatabaseChoice_duckdb.md) | 7 |
+| [DatabaseChoice_db2](DatabaseChoice_db2.md) | 7 |
+| [DatabaseChoice_odbc_db2](DatabaseChoice_odbc_db2.md) | 7 |
+| [DatabaseChoice_informix](DatabaseChoice_informix.md) | 7 |
+| [DatabaseChoice_hana](DatabaseChoice_hana.md) | 8 |
+| [DatabaseChoice_monetdb](DatabaseChoice_monetdb.md) | 7 |
+| [DatabaseChoice_rqlite](DatabaseChoice_rqlite.md) | 8 |
+| [DatabaseChoice_alloydb](DatabaseChoice_alloydb.md) | 8 |
+| [DatabaseChoice_timescaledb](DatabaseChoice_timescaledb.md) | 8 |
+| [DatabaseChoice_citus](DatabaseChoice_citus.md) | 8 |
+| [DatabaseChoice_ase](DatabaseChoice_ase.md) | 7 |
 | [DemoSettings](DemoSettings.md) | 1 |
 | [SiteTemplates](SiteTemplates.md) | 3 |
 

@@ -15,7 +15,7 @@ Every command of `./console` (`bin/php/console`): each `bin/php/<name>.php` is `
 | Command | Aliases | What it does |
 |---|---|---|
 | [exp:accesscheck](accesscheck.md) | exp:access:check | Check what a user may do with a node or object (content/read, edit, ...) and which limitation refuses it |
-| [exp:addanonymouspublicpolicies](addanonymouspublicpolicies.md) |  | Give the Anonymous role the public policies it lacks: user/register, rss/feed, tags/view, the newsletter's public views (dry run unless --apply) |
+| [exp:addanonymouspublicpolicies](addanonymouspublicpolicies.md) |  | Give the Anonymous role the public policies it lacks: user/register, rss/feed, graphql/query, tags/view, the newsletter's public views (dry run unless --apply) |
 | [exp:adddefaultstates](adddefaultstates.md) |  | Give every content object the default state of each state group it has no state of (dry run unless --apply) |
 | [exp:addeditorpolicies](addeditorpolicies.md) |  | Give the Editor role the everyday policies it lacks: content/hide, content/restore, content/reverserelatedlist, ezmultiupload, the image editor, the own account, the UI switch, the class sets of editorpolicies.ini, no duplicates (dry run unless --apply) |
 | [exp:addexphelpreadpolicy](addexphelpreadpolicy.md) | exp:help-grant | Grant exphelp/read (the help system) to the Editor role or the roles named (dry run unless --apply) |
@@ -25,6 +25,7 @@ Every command of `./console` (`bin/php/console`): each `bin/php/<name>.php` is `
 | [exp:audit](audit.md) |  | Audit log: tail, show one event, verify the hash chains, list the channels |
 | [exp:benchmark](benchmark.md) | exp:bench | Measure this installation: page timings over HTTP, A/B between servers, kernel probes, regression check |
 | [exp:cache](cache.md) |  | Clear and inspect caches by tag, id or all: content, static, HTTP, Velocity, OPcache, APCu |
+| [exp:changelog](changelog.md) |  | The changelog fragments of pull requests (doc/changelogs/<series>/unreleased/*.md): list them, or fold them into the release's changelog |
 | [exp:changelog2xmltext](changelog2xmltext.md) |  | Convert a Changelog file to XML text format and print it to standard output |
 | [exp:checkclasses](checkclasses.md) |  | Load every declared class and report the ones PHP refuses to load |
 | [exp:checkcodestyle](checkcodestyle.md) |  |  |
@@ -294,6 +295,7 @@ Every command of `./console` (`bin/php/console`): each `bin/php/<name>.php` is `
 | `shell:packext` | `bin/shell/packext.sh` | Package an extension directory into a distributable archive |
 | `shell:phpcheck` | `bin/shell/phpcheck.sh` | Find PHP source files with syntax errors and print their paths |
 | `shell:redumpall` | `bin/shell/redumpall.sh` | Re-dump all SQL database schemas and seed data to SQL files |
+| `shell:refreshmanifest` | `bin/shell/refreshmanifest.sh` | Refresh share/filelist.md5 for the files changed since the manifest last changed, check it, and optionally commit and push it |
 | `shell:setdistribution` | `bin/shell/setdistribution.sh` | Set the distribution name and version properties for a release build |
 | `shell:setupdist` | `bin/shell/setupdist.sh` | Set up a distribution build environment and staging directory structure |
 | `shell:sqlcommon` | `bin/shell/sqlcommon.sh` | Shared database connection variables sourced by SQL scripts (not executable) |

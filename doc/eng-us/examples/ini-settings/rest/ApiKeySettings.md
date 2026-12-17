@@ -118,6 +118,7 @@ LastUsedInterval=60
 
 > Requests per minute one key may send; 0 = no limit. Counted in APCu (per PHP-FPM pool or per  
 > application server); without APCu the limit is not enforced and oauthadmin/keys says so.  
+> A public read key is not counted here: graphql.ini \[GraphQLSettings\] RateLimitPublicKey limits it.  
 
 Default: `120`.
 
@@ -132,13 +133,16 @@ RateLimitPerMinute=120
 ## Scopes
 
 > The scopes a key can be given: <scope>=<module>/<function> of the policy the owner needs for it,  
-> checked when the key is made and again on every request.  
+> checked when the key is made and again on every request; alternatives comma separated, one is enough.  
 > Queries of the GraphQL API (/api/graphql), within the owner's rights to read content  
 > Mutations of the GraphQL API (graphql.ini MutationsEnabled), with graphql:read: each mutation still checks the  
 > owner's policies on the content it changes  
 > The state and the runs of the migrations (/api/migration/v1/\*), read only  
+> Purging Exponential's HTTP caches by cache tag (the API set cache, cache.purge)  
+> Managing the webhooks (the API set webhooks: create, update, delete, a new signing secret, replay):  
+> webhook/manage, or graphql/administrate as before that function (the upgrade path)  
 
-Default: a hash of 8: `read=content/read`, `publish=content/create`, `edit=content/edit`, `remove=content/remove`, `help=exphelp/context`, `graphql:read=content/read`, `graphql:write=content/edit`, `migration:read=migration/read`.
+Default: a hash of 10: `read=content/read`, `publish=content/create`, `edit=content/edit`, `remove=content/remove`, `help=exphelp/context`, `graphql:read=content/read`, `graphql:write=content/edit`, `migration:read=migration/read`, `cache=setup/managecache`, `webhooks=webhook/manage,graphql/administrate`.
 
 ```ini
 <?php /* #?ini charset="utf-8"?
@@ -154,12 +158,14 @@ Scopes[help]=exphelp/context
 Scopes[graphql:read]=content/read
 Scopes[graphql:write]=content/edit
 Scopes[migration:read]=migration/read
+Scopes[cache]=setup/managecache
+Scopes[webhooks]=webhook/manage,graphql/administrate
 */ ?>
 ```
 
 ## ScopeNames
 
-Default: a hash of 8: `read=Read content`, `publish=Create and publish content`, `edit=Edit content`, `remove=Remove content`, `help=Read context help`, `graphql:read=Read content through GraphQL`, `graphql:write=Change content through GraphQL`, `migration:read=Read the state of the migrations`.
+Default: a hash of 10: `read=Read content`, `publish=Create and publish content`, `edit=Edit content`, `remove=Remove content`, `help=Read context help`, `graphql:read=Read content through GraphQL`, `graphql:write=Change content through GraphQL`, `migration:read=Read the state of the migrations`, `cache=Purge the HTTP caches`, `webhooks=Manage the webhooks`.
 
 ```ini
 <?php /* #?ini charset="utf-8"?
@@ -175,6 +181,8 @@ ScopeNames[help]=Read context help
 ScopeNames[graphql:read]=Read content through GraphQL
 ScopeNames[graphql:write]=Change content through GraphQL
 ScopeNames[migration:read]=Read the state of the migrations
+ScopeNames[cache]=Purge the HTTP caches
+ScopeNames[webhooks]=Manage the webhooks
 */ ?>
 ```
 
@@ -195,7 +203,12 @@ DefaultReadScope=read
 
 ## RouteScopes
 
-Default: a hash of 11: `ezp7xRestContentController_CreateContentNode=publish`, `ezp7xRestContentController_UpdateContentNode=edit`, `ezp7xRestContentController_DeleteContentNode=remove`, `expHelpRestController_topic=help`, `expHelpRestController_manual=help`, `expGraphQLRestController_query=graphql:read`, `expGraphQLRestController_subscribe=graphql:read`, `expMigrationRestController_status=migration:read`, `expMigrationRestController_runs=migration:read`, `expMigrationRestController_run=migration:read`, `expMigrationRestController_snapshot=migration:read`.
+> The content API (/api/content/v1, /api/openapi.json, /api/graphql/schema.graphql) reads with either scope: a  
+> value may name several scopes separated by |, the key needs one of them  
+> The operations of the feature sets (\[ApiOperationSettings\]): the key needs one of these to reach them; each operation  
+> then needs its own scope (search.suggest: read, a mutation: edit unless it names another).  
+
+Default: a hash of 26: `ezp7xRestContentController_CreateContentNode=publish`, `ezp7xRestContentController_UpdateContentNode=edit`, `ezp7xRestContentController_DeleteContentNode=remove`, `expHelpRestController_topic=help`, `expHelpRestController_manual=help`, `expGraphQLRestController_query=graphql:read`, `expGraphQLRestController_subscribe=graphql:read`, `expContentApiRestController_version=read|graphql:read`, `expContentApiRestController_openapi=read|graphql:read`, `expContentApiRestController_classes=read|graphql:read`, `expContentApiRestController_class=read|graphql:read`, `expContentApiRestController_classItems=read|graphql:read` ....
 
 ```ini
 <?php /* #?ini charset="utf-8"?
@@ -210,10 +223,20 @@ RouteScopes[expHelpRestController_topic]=help
 RouteScopes[expHelpRestController_manual]=help
 RouteScopes[expGraphQLRestController_query]=graphql:read
 RouteScopes[expGraphQLRestController_subscribe]=graphql:read
-RouteScopes[expMigrationRestController_status]=migration:read
-RouteScopes[expMigrationRestController_runs]=migration:read
-RouteScopes[expMigrationRestController_run]=migration:read
-RouteScopes[expMigrationRestController_snapshot]=migration:read
+RouteScopes[expContentApiRestController_version]=read|graphql:read
+RouteScopes[expContentApiRestController_openapi]=read|graphql:read
+RouteScopes[expContentApiRestController_classes]=read|graphql:read
+RouteScopes[expContentApiRestController_class]=read|graphql:read
+RouteScopes[expContentApiRestController_classItems]=read|graphql:read
+RouteScopes[expContentApiRestController_content]=read|graphql:read
+RouteScopes[expContentApiRestController_contentByRemoteId]=read|graphql:read
+RouteScopes[expContentApiRestController_location]=read|graphql:read
+RouteScopes[expContentApiRestController_children]=read|graphql:read
+RouteScopes[expContentApiRestController_resolve]=read|graphql:read
+RouteScopes[expContentApiRestController_search]=read|graphql:read
+RouteScopes[expContentApiRestController_sdl]=read|graphql:read
+RouteScopes[expApiOperationRestController_operation]=read|graphql:read|edit|graphql:write|publish|remove
+# ... 6 more in the shipped file
 */ ?>
 ```
 

@@ -107,7 +107,7 @@ mutation {
 mutation { publishLayout(id: 29) { status published { id } } }
 ```
 
-Eine Installation, die explayouts auf 1.4.58 aktualisiert, führt die Datenbankaktualisierung dieses Release und
+Eine Installation, die explayouts auf 1.5.1 aktualisiert, führt die Datenbankaktualisierung dieses Release und
 einmal `php bin/php/ezexec.php extension/explayouts/bin/php/backfill_block_uuids.php` aus, damit die Blöcke bestehender
 Entwürfe die uuids der Blöcke bekommen, von denen sie kopiert wurden.
 

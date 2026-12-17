@@ -60,6 +60,12 @@ The comparison form posts these fields to `content/history`:
 | `FromLanguage`, `ToLanguage` | The language each side is read in. Each is strict: the side is read in exactly that language |
 | `Language` | One language for both sides. It keeps the earlier behaviour: a side whose version lacks the language falls back to the initial language of that version |
 
+**A comparison by address.** `/content/history/<object ID>/(compare)/<from>-<to>`, for example
+`/content/history/57/(compare)/3-5`, opens the comparison of versions 3 and 5 directly, as the form does: a link in a
+notification mail or a bookmark. The same checks apply (the object's `can_diff`, and only versions whose content you
+may see); each side is read in the initial language of its version. Anything other than two version numbers joined by
+`-` is ignored and the page opens without a comparison.
+
 When only one of `FromLanguage` and `ToLanguage` is sent, `Language` fills in the other side, and that side is then strict too.
 When a side gets no language at all, it is read in the initial language of its version. The **Compare** button on a card
 names no language, so each side is read in its own initial language. Only `admin4` has a language picker per side;

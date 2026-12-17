@@ -34,7 +34,7 @@ der Installation vorhanden sein muss.
 | Copyright | 2007 - 2026 CJW Network, JAC Systeme GmbH und 7x | `ezinfo.php` |
 | Lizenz | GNU General Public License v2.0 (oder eine spätere Version) | `ezinfo.php`, `composer.json` (`GPL-2.0-or-later`) |
 | Repository | [se7enxweb/cjw_themes_jumper](https://github.com/se7enxweb/cjw_themes_jumper) | `Info_url` |
-| Composer-Typ | `ezpublish-legacy-extension` | `composer.json` |
+| Composer-Typ | `exponential-extension` | `composer.json` |
 
 Ihr README nennt sie das Design `starter` für Exponential 6: das Aussehen der Startseite von CJW aus Nexus v2, portiert in einfachen
 Template-Code von Exponential. Das erste Release, 0.1.0, beschreibt ihr `CHANGELOG.md` als eine Portierung des Aussehens der Startseite von

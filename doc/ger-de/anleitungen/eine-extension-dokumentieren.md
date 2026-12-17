@@ -26,6 +26,7 @@ unter **Extensions** erscheinen, in der richtigen Reihenfolge, mit funktionieren
 7. [Was nie gezeigt wird](#7-was-nie-gezeigt-wird)
 8. [Prüfen](#8-prüfen)
 9. [Fehlerbehebung](#9-fehlerbehebung)
+10. [Verwandte Seiten](#verwandte-seiten)
 
 ## 1. Die Konvention in Kürze
 
