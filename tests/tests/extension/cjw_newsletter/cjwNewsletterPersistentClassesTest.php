@@ -47,7 +47,7 @@ class cjwNewsletterPersistentClassesTest extends TestCase
         'CjwNewsletterSegment' => 'segments',
         'CjwNewsletterSeries' => 'series', 'CjwNewsletterSeriesStep' => 'series', 'CjwNewsletterSeriesMember' => 'series',
         // classes of later releases of the package: checked once the installed package has them
-        'CjwNewsletterEditionLayout' => 'layout',
+        'CjwNewsletterEditionLayout' => 'layout', 'CjwNewsletterSendBrake' => 'deliverability',
     );
 
     private static $dba;
