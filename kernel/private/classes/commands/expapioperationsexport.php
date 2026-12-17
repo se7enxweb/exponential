@@ -54,7 +54,7 @@ class Expapioperationsexport extends \Exponential\Runnable\Command
             }
             $catalogue = $catalogue->onlySets( $sets );
         }
-        $generator = \expContentApiOpenApi::core()->withOperations( $catalogue );
+        $generator = \expContentApiOpenApi::contentApi()->withOperations( $catalogue );
         $text = $generator->json( isset( $options['server-url'] ) ? (string)$options['server-url'] : '' );
         $output = isset( $options['output'] ) ? (string)$options['output'] : '';
         if ( $output === '' )

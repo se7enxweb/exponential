@@ -476,15 +476,18 @@ class expContentApiRestController extends ezpRestMvcController
     }
 
     /**
-     * GET /resolve?path=/about/company: the content at a URL alias.
+     * GET /resolve?urlAlias=/about/company: the content at a URL alias. path is the old name of urlAlias, deprecated
+     * since 6.0.15 (a parameter named path collided with the request path in generated clients); urlAlias wins.
      */
     public function doResolve()
     {
         if ( ( $refusal = $this->begin() ) !== null )
             return $refusal;
-        $path = $this->query( 'path' );
+        $path = $this->query( 'urlAlias' );
         if ( $path === '' )
-            return $this->problem( 400, 'bad_request', 'path is required (/ for the root).' );
+            $path = $this->query( 'path' );
+        if ( $path === '' )
+            return $this->problem( 400, 'bad_request', 'urlAlias is required (/ for the root).' );
         return $this->contentAnswer( $this->context->repository->contentByUrlAlias( $path, $this->language() ) );
     }
 

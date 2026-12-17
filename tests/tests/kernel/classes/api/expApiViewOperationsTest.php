@@ -53,7 +53,7 @@ class expApiViewOperationsTest extends PHPUnit\Framework\TestCase
         $operation = $catalogue->operation( 'view.resolve' );
         $this->assertSame( 'public', $operation['policy'] );
         $this->assertEmpty( $operation['internal'] ?? false, 'shown to public requests' );
-        $document = expContentApiOpenApi::core()->withOperations( $catalogue )->document();
+        $document = expContentApiOpenApi::contentApi()->withOperations( $catalogue )->document();
         $this->assertSame( 'viewResolve', $document['paths']['/view/resolve']['get']['operationId'] );
     }
 

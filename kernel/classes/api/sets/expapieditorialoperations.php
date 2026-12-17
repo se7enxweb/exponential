@@ -21,6 +21,22 @@
  *   POST /api/content/v1/editorial/approvals/{itemId}/approve                      editorialApprovalApprove
  *   POST /api/content/v1/editorial/approvals/{itemId}/reject                       editorialApprovalReject
  *   POST /api/content/v1/editorial/approvals/{itemId}/comments                     editorialApprovalComment
+ *   POST   /api/content/v1/editorial/content                                       editorialContentCreate
+ *   POST   /api/content/v1/editorial/objects/{objectId}/translations/{language}    editorialTranslationAdd
+ *   DELETE /api/content/v1/editorial/objects/{objectId}/translations/{language}    editorialTranslationRemove
+ *   POST   /api/content/v1/editorial/objects/{objectId}/locations                  editorialLocationAdd
+ *   POST   /api/content/v1/editorial/locations/{nodeId}/move                       editorialLocationMove
+ *   POST   /api/content/v1/editorial/locations/{nodeId}/hide                       editorialLocationHide
+ *   POST   /api/content/v1/editorial/locations/{nodeId}/reveal                     editorialLocationReveal
+ *   DELETE /api/content/v1/editorial/locations/{nodeId}                            editorialLocationRemove
+ *   GET    /api/content/v1/editorial/my-drafts                                     editorialMyDrafts
+ *   POST   /api/content/v1/editorial/objects/{objectId}/versions/{version}/preview-token  editorialPreviewToken
+ *   GET    /api/content/v1/editorial/capabilities                                  editorialCapabilities
+ *
+ * The changes of content (contentOperations()) run through the GraphQL API's own writer and wrapper
+ * (expGraphQLWriter, expGraphQLMutations::run()) with the rules of the mutation each one mirrors, so they are audited,
+ * expire the response cache and note the mutation event as the mutation does; a writer error answers the problem of
+ * its status (FORBIDDEN 403, NOT_FOUND 404, BAD_USER_INPUT 400, CONFLICT 409).
  *
  * The rules are the kernel's: content/versionread and each version's canVersionRead(), content/diff, content/edit and
  * canVersionRemove() (a draft only), the inbox of the requester (expCollaborationInbox, approvers by role or group as
@@ -51,6 +67,15 @@ class expApiEditorialOperations implements expApiOperationEventProvider
     /** Datatypes never answered in a difference */
     const SECRET_DATATYPES = array( 'ezuser', 'ezpassword' );
 
+    /** What a change of content did (EditorialContentResult; the GraphQL enum MutationStatus) */
+    const RESULT_STATUSES = array( 'PUBLISHED', 'DRAFT', 'PENDING', 'CANCELLED', 'DONE', 'TRASHED', 'DELETED' );
+
+    /** The HTTP status and problem code of each error code of the GraphQL writer (problemOf()) */
+    const GRAPHQL_PROBLEMS = array( 'FORBIDDEN' => array( 403, 'forbidden' ), 'NOT_FOUND' => array( 404, 'not_found' ),
+                                    'BAD_USER_INPUT' => array( 400, 'bad_request' ), 'CONFLICT' => array( 409, 'conflict' ),
+                                    'VALIDATION' => array( 422, 'invalid' ), 'RATE_LIMITED' => array( 429, 'rate_limited' ),
+                                    'DISABLED' => array( 503, 'unavailable' ) );
+
     public function set()
     {
         return 'editorial';
@@ -58,12 +83,12 @@ class expApiEditorialOperations implements expApiOperationEventProvider
 
     public function description()
     {
-        return 'Versions, drafts, differences, the schedule, the collaboration inbox and approvals.';
+        return 'Versions, drafts, differences, the schedule, the collaboration inbox and approvals; content, translations and locations changed as the GraphQL mutations change them.';
     }
 
     public function version()
     {
-        return '5';
+        return '6';
     }
 
     public function eventKinds()
@@ -199,6 +224,51 @@ class expApiEditorialOperations implements expApiOperationEventProvider
                 'properties' => array( 'items' => array( 'type' => 'array', 'items' => $ref( 'EditorialInboxItem' ) ), 'total' => $int, 'offset' => $int, 'limit' => $int,
                                        'waiting' => $int, 'waitingForMe' => $int, 'unreadItems' => $int ),
             ),
+            'EditorialField' => array(
+                'type' => 'object', 'additionalProperties' => false, 'required' => array( 'identifier' ),
+                'description' => 'A field to write (the GraphQL FieldInput without upload).',
+                'properties' => array( 'identifier' => array( 'type' => 'string', 'minLength' => 1, 'description' => 'The attribute identifier.' ),
+                                       'value' => array( 'type' => array( 'string', 'null' ), 'description' => 'The value in the string format of the datatype.' ),
+                                       'format' => array( 'type' => 'string', 'enum' => array( expGraphQLFieldInput::FORMAT_RAW, expGraphQLFieldInput::FORMAT_TEXT, expGraphQLFieldInput::FORMAT_HTML ),
+                                                          'default' => expGraphQLFieldInput::FORMAT_RAW,
+                                                          'description' => 'Rich text only: TEXT or HTML.' ) ),
+            ),
+            'EditorialContentResult' => array(
+                'type' => 'object', 'required' => array( 'status', 'contentId', 'nodeId', 'version' ),
+                'description' => 'What a change did (the GraphQL ContentPayload without content).',
+                'properties' => array( 'status' => array( 'type' => 'string', 'enum' => self::RESULT_STATUSES,
+                                                          'description' => 'PENDING: a workflow holds it; CANCELLED: nothing changed.' ),
+                                       'contentId' => array( 'type' => array( 'integer', 'null' ) ),
+                                       'nodeId' => array( 'type' => array( 'integer', 'null' ), 'description' => 'The location changed or made.' ),
+                                       'version' => array( 'type' => array( 'integer', 'null' ) ) ),
+            ),
+            'EditorialMyDraft' => array(
+                'type' => 'object',
+                'required' => array( 'objectId', 'version', 'status', 'creatorId', 'mine', 'created', 'modified', 'initialLanguage', 'languages',
+                                     'language', 'name', 'classIdentifier' ),
+                'properties' => array( 'objectId' => $int, 'version' => $int,
+                                       'status' => array( 'type' => 'string', 'enum' => array_keys( self::STATUSES ) ),
+                                       'creatorId' => $int, 'mine' => $bool,
+                                       'created' => array( 'type' => 'string', 'description' => 'ISO 8601.' ), 'modified' => array( 'type' => 'string', 'description' => 'ISO 8601.' ),
+                                       'initialLanguage' => $string, 'languages' => array( 'type' => 'array', 'items' => $string ),
+                                       'language' => $string, 'name' => $string,
+                                       'classIdentifier' => $string ),
+            ),
+            'EditorialMyDraftPage' => array( 'type' => 'object', 'required' => array( 'items', 'total', 'offset', 'limit' ),
+                                             'properties' => array( 'items' => array( 'type' => 'array', 'items' => $ref( 'EditorialMyDraft' ) ), 'total' => $int, 'offset' => $int, 'limit' => $int ) ),
+            'EditorialPreviewToken' => array(
+                'type' => 'object', 'required' => array( 'token', 'expires', 'contentId', 'version', 'language' ),
+                'properties' => array( 'token' => $string, 'expires' => array( 'type' => 'string', 'description' => 'ISO 8601.' ),
+                                       'contentId' => $int, 'version' => $int, 'language' => $string ),
+            ),
+            'EditorialCapabilities' => array(
+                'type' => 'object', 'required' => array( 'mutationsEnabled', 'draftEditing', 'editLocks', 'maxUploadSize', 'languages' ),
+                'properties' => array( 'mutationsEnabled' => array( 'type' => 'boolean', 'description' => 'graphql.ini MutationsEnabled.' ),
+                                       'draftEditing' => array( 'type' => 'boolean', 'description' => 'graphql.ini DraftEditing.' ),
+                                       'editLocks' => array( 'type' => 'boolean', 'description' => 'content.ini [EditLockSettings] Enabled.' ),
+                                       'maxUploadSize' => array( 'type' => 'integer', 'description' => 'Bytes (graphql.ini MaxUploadSize).' ),
+                                       'languages' => array( 'type' => 'array', 'items' => $string, 'description' => 'SiteLanguageList, by priority.' ) ),
+            ),
         );
     }
 
@@ -291,7 +361,90 @@ class expApiEditorialOperations implements expApiOperationEventProvider
                    'output' => $ref( 'EditorialInboxItem' ), 'policy' => 'user',
                    'problems' => array( 404 => array( 'not_found' ), 409 => array( 'closed', 'no_messages' ), 422 => array( 'invalid', 'too_long' ) ),
                    'handler' => array( __CLASS__, 'comment' ) ) + $internal,
-        ), expContentLock::isEnabled() ? self::lockOperations() : array() );
+        ), self::contentOperations(), expApiOperationCatalogue::buildingReference() || expContentLock::isEnabled() ? self::lockOperations() : array() );
+    }
+
+    /**
+     * The operations that change content the way the GraphQL mutations do (createContent, translateContent,
+     * addLocation, moveContent, hideContent, revealContent, deleteContent, createPreviewToken), through the same
+     * writer and wrapper (expGraphQLWriter, expGraphQLMutations::run(): audit, cache expiry, event journal), the
+     * removal of a translation, the drafts of the requester and what a client needs to know.
+     *
+     * @return array[]
+     */
+    public static function contentOperations()
+    {
+        $id = array( 'type' => 'integer', 'minimum' => 1 );
+        $language = array( 'type' => 'string', 'pattern' => '^[a-z]{3}-[A-Z]{2}$' );
+        $ref = function ( $name ) { return array( '$ref' => '#/components/schemas/' . $name ); };
+        $object = function ( array $properties, array $required ) {
+            return array( 'type' => 'object', 'additionalProperties' => false, 'required' => $required, 'properties' => $properties );
+        };
+        $fields = array( 'type' => 'array', 'maxItems' => 200, 'items' => $ref( 'EditorialField' ) );
+        $result = $ref( 'EditorialContentResult' );
+        $common = array( 'kind' => 'mutation', 'internal' => true );
+        return array(
+            array( 'id' => 'editorial.content.create', 'http' => array( 'POST', '/content' ),
+                   'summary' => 'Creates content below a location (GraphQL createContent), a draft unless publish is true.',
+                   'input' => $object( array( 'parentNodeId' => $id,
+                                              'classIdentifier' => array( 'type' => 'string', 'pattern' => '^[a-z0-9_]{1,64}$' ),
+                                              'fields' => $fields,
+                                              'language' => $language,
+                                              'remoteId' => array( 'type' => 'string', 'minLength' => 1, 'maxLength' => 100 ),
+                                              'publish' => array( 'type' => 'boolean', 'default' => false, 'description' => 'true: publish through content/publish.' ) ),
+                                       array( 'parentNodeId', 'classIdentifier', 'fields' ) ),
+                   'output' => $result, 'policy' => array( 'content', 'create' ), 'handler' => array( __CLASS__, 'createContent' ) ) + $common,
+            array( 'id' => 'editorial.translation.add', 'http' => array( 'POST', '/objects/{objectId}/translations/{language}' ),
+                   'summary' => 'Adds a translation copied from the main language, with these fields (GraphQL translateContent).',
+                   'input' => $object( array( 'objectId' => $id, 'language' => $language, 'fields' => $fields,
+                                              'publish' => array( 'type' => 'boolean', 'default' => true ) ),
+                                       array( 'objectId', 'language' ) ),
+                   'output' => $result, 'policy' => array( 'content', 'edit' ), 'handler' => array( __CLASS__, 'addTranslation' ) ) + $common,
+            array( 'id' => 'editorial.translation.remove', 'http' => array( 'DELETE', '/objects/{objectId}/translations/{language}' ),
+                   'summary' => 'Removes a translation (content/removetranslation); never the main or the last language.',
+                   'input' => $object( array( 'objectId' => $id, 'language' => $language ), array( 'objectId', 'language' ) ),
+                   'output' => $result, 'policy' => array( 'content', 'edit' ),
+                   'problems' => array( 409 => array( 'main_language', 'last_language' ) ),
+                   'handler' => array( __CLASS__, 'removeTranslation' ) ) + $common,
+            array( 'id' => 'editorial.location.add', 'http' => array( 'POST', '/objects/{objectId}/locations' ),
+                   'summary' => 'Places content at one more location (GraphQL addLocation).',
+                   'input' => $object( array( 'objectId' => $id, 'parentNodeId' => $id ), array( 'objectId', 'parentNodeId' ) ),
+                   'output' => $result, 'policy' => array( 'content', 'edit' ), 'handler' => array( __CLASS__, 'addLocation' ) ) + $common,
+            array( 'id' => 'editorial.location.move', 'http' => array( 'POST', '/locations/{nodeId}/move' ),
+                   'summary' => 'Moves a location below another (GraphQL moveContent).',
+                   'input' => $object( array( 'nodeId' => $id, 'newParentNodeId' => $id ), array( 'nodeId', 'newParentNodeId' ) ),
+                   'output' => $result, 'policy' => array( 'content', 'edit' ), 'handler' => array( __CLASS__, 'moveLocation' ) ) + $common,
+            array( 'id' => 'editorial.location.hide', 'http' => array( 'POST', '/locations/{nodeId}/hide' ),
+                   'summary' => 'Hides a location and what is below it (GraphQL hideContent).',
+                   'input' => $object( array( 'nodeId' => $id ), array( 'nodeId' ) ),
+                   'output' => $result, 'policy' => array( 'content', 'hide' ), 'handler' => array( __CLASS__, 'hideLocation' ) ) + $common,
+            array( 'id' => 'editorial.location.reveal', 'http' => array( 'POST', '/locations/{nodeId}/reveal' ),
+                   'summary' => 'Reveals a hidden location (GraphQL revealContent).',
+                   'input' => $object( array( 'nodeId' => $id ), array( 'nodeId' ) ),
+                   'output' => $result, 'policy' => array( 'content', 'hide' ), 'handler' => array( __CLASS__, 'revealLocation' ) ) + $common,
+            array( 'id' => 'editorial.location.remove', 'http' => array( 'DELETE', '/locations/{nodeId}' ),
+                   'summary' => 'Removes a location, to the trash by default (GraphQL deleteContent).',
+                   'input' => $object( array( 'nodeId' => $id, 'moveToTrash' => array( 'type' => 'boolean', 'default' => true ) ),
+                                       array( 'nodeId' ) ),
+                   'output' => $result, 'policy' => array( 'content', 'remove' ), 'handler' => array( __CLASS__, 'removeLocation' ) ) + $common,
+            array( 'id' => 'editorial.myDrafts', 'http' => array( 'GET', '/my-drafts' ),
+                   'summary' => 'The drafts of the requester, newest first (content/draft).',
+                   'input' => $object( array( 'limit' => array( 'type' => 'integer', 'minimum' => 1, 'maximum' => 100, 'default' => 20 ),
+                                              'offset' => array( 'type' => 'integer', 'minimum' => 0, 'default' => 0 ) ), array() ),
+                   'output' => $ref( 'EditorialMyDraftPage' ), 'policy' => 'user', 'internal' => true,
+                   'handler' => array( __CLASS__, 'myDrafts' ) ),
+            array( 'id' => 'editorial.previewToken', 'http' => array( 'POST', '/objects/{objectId}/versions/{version}/preview-token' ),
+                   'summary' => 'A short-lived token to read a version with preview(token:) (GraphQL createPreviewToken).',
+                   'input' => $object( array( 'objectId' => $id, 'version' => $id, 'language' => $language,
+                                              'ttl' => array( 'type' => 'integer', 'minimum' => 1, 'description' => 'Seconds (at most MaxPreviewTokenTtl).' ) ),
+                                       array( 'objectId', 'version' ) ),
+                   'output' => $ref( 'EditorialPreviewToken' ), 'policy' => 'user',
+                   'handler' => array( __CLASS__, 'previewToken' ) ) + $common,
+            array( 'id' => 'editorial.capabilities', 'http' => array( 'GET', '/capabilities' ),
+                   'summary' => 'What a client needs to know before it edits: settings, upload limit, languages.',
+                   'output' => $ref( 'EditorialCapabilities' ), 'policy' => 'user', 'internal' => true,
+                   'handler' => array( __CLASS__, 'capabilities' ) ),
+        );
     }
 
     /**
@@ -1017,6 +1170,275 @@ class expApiEditorialOperations implements expApiOperationEventProvider
         $userId = (int)$call->user->attribute( 'contentobject_id' );
         expContentLock::forceRelease( $id, $language, $userId );
         return self::lockShape( $id, $language, expContentLock::holderOf( $id, $language ), $userId );
+    }
+
+    // ------------------------------------------------------------------ content changes (the GraphQL writer)
+
+    /**
+     * An error of the GraphQL writer as the problem of an operation (pure): FORBIDDEN 403, NOT_FOUND 404,
+     * BAD_USER_INPUT 400, CONFLICT 409 ...; over GraphQL it keeps its code (the code the mutation answers).
+     *
+     * @param expGraphQLError $error
+     * @return expApiProblem
+     */
+    public static function problemOf( expGraphQLError $error )
+    {
+        $code = (string)$error->errorCode();
+        list( $status, $problemCode ) = isset( self::GRAPHQL_PROBLEMS[$code] ) ? self::GRAPHQL_PROBLEMS[$code] : array( 500, 'internal' );
+        return new expApiProblem( $status, $error->getMessage(), $problemCode, array(), $code );
+    }
+
+    /**
+     * The answer of the writer as EditorialContentResult (pure): the status and the ids, without the content object.
+     *
+     * @param array $answer status, contentId, nodeId, version, content
+     * @return array
+     */
+    public static function mutationResult( array $answer )
+    {
+        $int = function ( $key ) use ( $answer ) { return isset( $answer[$key] ) && $answer[$key] !== null ? (int)$answer[$key] : null; };
+        return array( 'status' => isset( $answer['status'] ) ? (string)$answer['status'] : expGraphQLWriter::DONE,
+                      'contentId' => $int( 'contentId' ), 'nodeId' => $int( 'nodeId' ), 'version' => $int( 'version' ) );
+    }
+
+    /**
+     * Why a translation may not be removed, apart from the rights (pure).
+     *
+     * @param string $language the translation to remove
+     * @param string[] $languages the translations of the object
+     * @param string $mainLanguage the object's main language
+     * @return string|null not_found (no such translation), last_language, main_language, or null
+     */
+    public static function translationRemovalRefusal( $language, array $languages, $mainLanguage )
+    {
+        if ( !in_array( (string)$language, $languages, true ) )
+            return 'not_found';
+        if ( count( $languages ) <= 1 )
+            return 'last_language';
+        if ( (string)$language === (string)$mainLanguage )
+            return 'main_language';
+        return null;
+    }
+
+    /**
+     * A page of the drafts of the requester (pure): newest change first.
+     *
+     * @param array[] $items EditorialMyDraft
+     * @param int $offset
+     * @param int $limit
+     * @return array EditorialMyDraftPage
+     */
+    public static function draftPage( array $items, $offset, $limit )
+    {
+        usort( $items, function ( $a, $b ) {
+            return strcmp( $b['modified'], $a['modified'] ) ?: ( $b['objectId'] - $a['objectId'] ?: $b['version'] - $a['version'] );
+        } );
+        return array( 'items' => array_slice( $items, (int)$offset, (int)$limit ), 'total' => count( $items ), 'offset' => (int)$offset, 'limit' => (int)$limit );
+    }
+
+    /**
+     * The GraphQL context the change runs in: the one of the GraphQL request, or one made for the user of a REST call
+     * (signed in by an API key or a token, never by a session cookie).
+     *
+     * @param expApiOperationCall $call
+     * @return expGraphQLContext
+     */
+    protected static function graphQLContext( expApiOperationCall $call )
+    {
+        if ( $call->context instanceof expGraphQLContext )
+            return $call->context;
+        if ( $call->transport === expApiOperationCall::TRANSPORT_CONSOLE )
+            $mode = expGraphQLContext::AUTH_CONSOLE;
+        else
+            $mode = $call->key !== null ? expGraphQLContext::AUTH_API_KEY : expGraphQLContext::AUTH_TOKEN;
+        $ctx = new expGraphQLContext( $call->user, $mode, new expGraphQLRepository( expGraphQLClassCatalogue::cached() ), $call->baseUrl );
+        if ( $call->key !== null )
+        {
+            $ctx->apiKeyId = (int)$call->key->attribute( 'id' );
+            $ctx->apiKeyScopes = $call->key->scopeList();
+            $ctx->apiKeySiteAccesses = $call->key->siteAccessList();
+            $ctx->apiKeyPublic = $call->key->isPublic();
+        }
+        $ctx->httpMethod = isset( $call->operation['method'] ) ? (string)$call->operation['method'] : 'POST';
+        return $ctx;
+    }
+
+    /**
+     * Runs a change as the GraphQL mutation of the name does (expGraphQLMutations::run(): the audit around it, the
+     * response cache expired and the event journal after it); a writer error becomes the problem of its status.
+     *
+     * @param string $name the mutation (createContent ...)
+     * @param expApiOperationCall $call
+     * @param array $args the mutation's arguments
+     * @param array $object what it changes, for the audit (type, id)
+     * @param callable $change function( expGraphQLWriter, expGraphQLContext ): array
+     * @param bool $changes it changes content
+     * @return array the answer of the change
+     */
+    protected static function mutate( $name, expApiOperationCall $call, array $args, array $object, callable $change, $changes = true )
+    {
+        // the REST side has no module repositories yet: the kernel's operations (and their triggers) need them
+        if ( !eZModule::globalPathList() )
+            eZModule::setGlobalPathList( eZModule::activeModuleRepositories() );
+        $ctx = self::graphQLContext( $call );
+        try
+        {
+            return expGraphQLMutations::run( $name, $ctx, $args, $object,
+                function ( expGraphQLWriter $writer ) use ( $change, $ctx ) { return $change( $writer, $ctx ); }, $changes );
+        }
+        catch ( expGraphQLError $e )
+        {
+            throw self::problemOf( $e );
+        }
+    }
+
+    public static function createContent( array $input, expApiOperationCall $call )
+    {
+        $args = array( 'parentId' => (int)$input['parentNodeId'], 'classIdentifier' => (string)$input['classIdentifier'], 'fields' => (array)$input['fields'],
+                       'language' => isset( $input['language'] ) ? (string)$input['language'] : null,
+                       'remoteId' => isset( $input['remoteId'] ) ? (string)$input['remoteId'] : null,
+                       'publish' => !empty( $input['publish'] ) );
+        return self::mutationResult( self::mutate( 'createContent', $call, $args, array( 'type' => 'node', 'id' => $args['parentId'] ),
+            function ( expGraphQLWriter $writer ) use ( $args ) { return $writer->create( $args ); } ) );
+    }
+
+    public static function addTranslation( array $input, expApiOperationCall $call )
+    {
+        $args = array( 'id' => (int)$input['objectId'], 'language' => (string)$input['language'],
+                       'fields' => isset( $input['fields'] ) ? (array)$input['fields'] : array(),
+                       'publish' => !isset( $input['publish'] ) || $input['publish'] );
+        return self::mutationResult( self::mutate( 'translateContent', $call, $args, array( 'type' => 'object', 'id' => $args['id'] ),
+            function ( expGraphQLWriter $writer ) use ( $args ) { return $writer->update( $args, true ); } ) );
+    }
+
+    /**
+     * Removes a translation as the translations page of the administration does (content/translation,
+     * RemoveTranslation): canEdit() and canRemoveTranslation() (content/edit in that language, never the main
+     * language), then the operation content/removetranslation (its triggers run), in the audit and the event journal
+     * of the mutations as removeTranslation. A class the GraphQL schema does not show is never changed, as the writer.
+     */
+    public static function removeTranslation( array $input, expApiOperationCall $call )
+    {
+        $object = self::object( $input['objectId'] );
+        $id = (int)$object->attribute( 'id' );
+        $locale = (string)$input['language'];
+        $language = eZContentLanguage::fetchByLocale( $locale );
+        if ( !$language instanceof eZContentLanguage )
+            throw new expApiProblem( 422, 'There is no language ' . $locale . '.', 'invalid' );
+        $languages = array();
+        foreach ( (array)$object->allLanguages() as $objectLanguage )
+        {
+            if ( $objectLanguage instanceof eZContentLanguage )
+                $languages[] = (string)$objectLanguage->attribute( 'locale' );
+        }
+        $refusal = self::translationRemovalRefusal( $locale, $languages, (string)$object->attribute( 'initial_language_code' ) );
+        if ( $refusal === 'not_found' )
+            throw new expApiProblem( 404, 'Object ' . $id . ' has no translation in ' . $locale . '.' );
+        if ( $refusal === 'last_language' )
+            throw new expApiProblem( 409, 'The last translation of an object is never removed: remove the object.', 'last_language' );
+        if ( $refusal === 'main_language' )
+            throw new expApiProblem( 409, $locale . ' is the main language of object ' . $id . ': make another language the main one first.', 'main_language' );
+        $languageId = (int)$language->attribute( 'id' );
+        $nodeId = (int)$object->attribute( 'main_node_id' );
+        return self::mutationResult( self::mutate( 'removeTranslation', $call, array( 'id' => $id, 'language' => $locale ), array( 'type' => 'object', 'id' => $id ),
+            function ( expGraphQLWriter $writer, expGraphQLContext $ctx ) use ( $object, $id, $languageId, $nodeId ) {
+                if ( !$ctx->repository->catalogue()->classByIdentifier( (string)$object->attribute( 'class_identifier' ) ) )
+                    throw expGraphQLWriter::notFound();
+                if ( !$object->canEdit() || !$object->canRemoveTranslation( $languageId ) )
+                    throw expGraphQLWriter::forbidden();
+                $status = expGraphQLWriter::DONE;
+                if ( eZOperationHandler::operationIsAvailable( 'content_removetranslation' ) )
+                {
+                    $result = eZOperationHandler::execute( 'content', 'removetranslation', array( 'object_id' => $id, 'language_id_list' => array( $languageId ),
+                                                                                                  'node_id' => $nodeId ) );
+                    $status = expGraphQLWriter::workflowStatus( $result, expGraphQLWriter::DONE );
+                }
+                else
+                    eZContentOperationCollection::removeTranslation( $id, array( $languageId ) );
+                eZContentObject::clearCache( array( $id ) );
+                $fresh = eZContentObject::fetch( $id );
+                if ( $status === expGraphQLWriter::DONE && $fresh instanceof eZContentObject && ( (int)$fresh->attribute( 'language_mask' ) & $languageId ) )
+                    throw new expGraphQLError( expGraphQLMessage::tr( 'Internal server error' ), expGraphQLError::INTERNAL );
+                return array( 'status' => $status, 'contentId' => $id, 'nodeId' => $nodeId > 0 ? $nodeId : null, 'version' => null );
+            } ) );
+    }
+
+    public static function addLocation( array $input, expApiOperationCall $call )
+    {
+        $id = (int)$input['objectId'];
+        $parentId = (int)$input['parentNodeId'];
+        return self::mutationResult( self::mutate( 'addLocation', $call, array( 'id' => $id, 'parentId' => $parentId ), array( 'type' => 'object', 'id' => $id ),
+            function ( expGraphQLWriter $writer ) use ( $id, $parentId ) { return $writer->addLocation( $id, $parentId ); } ) );
+    }
+
+    public static function moveLocation( array $input, expApiOperationCall $call )
+    {
+        $nodeId = (int)$input['nodeId'];
+        $parentId = (int)$input['newParentNodeId'];
+        return self::mutationResult( self::mutate( 'moveContent', $call, array( 'nodeId' => $nodeId, 'newParentId' => $parentId ), array( 'type' => 'node', 'id' => $nodeId ),
+            function ( expGraphQLWriter $writer ) use ( $nodeId, $parentId ) { return $writer->move( $nodeId, $parentId ); } ) );
+    }
+
+    public static function hideLocation( array $input, expApiOperationCall $call )
+    {
+        $nodeId = (int)$input['nodeId'];
+        return self::mutationResult( self::mutate( 'hideContent', $call, array( 'nodeId' => $nodeId ), array( 'type' => 'node', 'id' => $nodeId ),
+            function ( expGraphQLWriter $writer ) use ( $nodeId ) { return $writer->visibility( $nodeId, true ); } ) );
+    }
+
+    public static function revealLocation( array $input, expApiOperationCall $call )
+    {
+        $nodeId = (int)$input['nodeId'];
+        return self::mutationResult( self::mutate( 'revealContent', $call, array( 'nodeId' => $nodeId ), array( 'type' => 'node', 'id' => $nodeId ),
+            function ( expGraphQLWriter $writer ) use ( $nodeId ) { return $writer->visibility( $nodeId, false ); } ) );
+    }
+
+    public static function removeLocation( array $input, expApiOperationCall $call )
+    {
+        $args = array( 'nodeId' => (int)$input['nodeId'], 'trash' => !isset( $input['moveToTrash'] ) || $input['moveToTrash'] );
+        return self::mutationResult( self::mutate( 'deleteContent', $call, $args, array( 'type' => 'node', 'id' => $args['nodeId'] ),
+            function ( expGraphQLWriter $writer ) use ( $args ) { return $writer->remove( $args ); } ) );
+    }
+
+    /**
+     * The drafts of the requester, read as the page My drafts reads them (eZContentObjectVersion::fetchForUser():
+     * creator the requester, status draft), of objects the requester may read.
+     */
+    public static function myDrafts( array $input, expApiOperationCall $call )
+    {
+        $items = array();
+        foreach ( (array)eZContentObjectVersion::fetchForUser( (int)$call->user->attribute( 'contentobject_id' ) ) as $v )
+        {
+            $object = $v->contentObject();
+            if ( !$object instanceof eZContentObject || !$object->canRead() )
+                continue;
+            $language = (string)$v->initialLanguageCode();
+            $name = (string)$v->versionName( $language );
+            $items[] = self::versionShape( $v, $call->user ) + array( 'language' => $language, 'name' => $name !== '' ? $name : (string)$object->attribute( 'name' ),
+                                                                     'classIdentifier' => (string)$object->attribute( 'class_identifier' ) );
+        }
+        return self::draftPage( $items, isset( $input['offset'] ) ? (int)$input['offset'] : 0, isset( $input['limit'] ) ? (int)$input['limit'] : 20 );
+    }
+
+    public static function previewToken( array $input, expApiOperationCall $call )
+    {
+        $args = array( 'id' => (int)$input['objectId'], 'version' => (int)$input['version'] );
+        foreach ( array( 'language', 'ttl' ) as $key )
+        {
+            if ( isset( $input[$key] ) )
+                $args[$key] = $input[$key];
+        }
+        $answer = self::mutate( 'createPreviewToken', $call, $args, array( 'type' => 'object', 'id' => $args['id'] ),
+            function ( expGraphQLWriter $writer, expGraphQLContext $ctx ) use ( $args ) { return expGraphQLMutations::previewToken( $writer, $ctx, $args ); }, false );
+        return array( 'token' => (string)$answer['token'], 'expires' => (string)$answer['expires'], 'contentId' => (int)$answer['contentId'],
+                      'version' => (int)$answer['version'], 'language' => (string)$answer['language'] );
+    }
+
+    public static function capabilities( array $input, expApiOperationCall $call )
+    {
+        return array( 'mutationsEnabled' => expGraphQLMutations::enabled(), 'draftEditing' => expGraphQLMutations::draftEditingEnabled(),
+                      'editLocks' => expContentLock::isEnabled(), 'maxUploadSize' => expGraphQLUpload::maxBytes(),
+                      'languages' => array_values( array_map( 'strval', (array)eZContentLanguage::prioritizedLanguageCodes() ) ) );
     }
 }
 

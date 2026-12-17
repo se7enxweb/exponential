@@ -69,7 +69,7 @@ class expApiRoleOperationsTest extends PHPUnit\Framework\TestCase
                 $this->assertSame( 'query', $operation['kind'], "$id only reads" );
             }
         }
-        $document = expContentApiOpenApi::core()->withOperations( $catalogue )->document();
+        $document = expContentApiOpenApi::contentApi()->withOperations( $catalogue )->document();
         $this->assertSame( 'rolesAssignments', $document['paths']['/roles/{id}/assignments']['get']['operationId'] );
     }
 

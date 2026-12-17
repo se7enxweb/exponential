@@ -37,7 +37,7 @@ class expApiSearchMoreTest extends PHPUnit\Framework\TestCase
         $this->assertSame( array(), $catalogue->errors() );
         $this->assertSame( array( 400 => array( 'bad_request' ), 404 => array( 'not_found' ) ), $catalogue->operation( 'search.similar' )['problems'] );
         $this->assertSame( array( 400 => array( 'bad_request' ) ), $catalogue->operation( 'search.spell' )['problems'] );
-        $document = expContentApiOpenApi::core()->withOperations( $catalogue )->document();
+        $document = expContentApiOpenApi::contentApi()->withOperations( $catalogue )->document();
         $this->assertSame( 'searchSpell', $document['paths']['/search/spell']['get']['operationId'] );
         $this->assertSame( 'searchSimilar', $document['paths']['/search/similar']['get']['operationId'] );
     }

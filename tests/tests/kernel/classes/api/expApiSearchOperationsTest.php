@@ -67,7 +67,7 @@ class expApiSearchOperationsTest extends PHPUnit\Framework\TestCase
         $this->assertSame( array( 'search.page', 'search.query', 'search.similar', 'search.spell', 'search.suggest', 'search.top' ), self::ids( $catalogue ) );
         $this->assertContains( 'expApiSearchOperations', expApiOperationCatalogue::listSetting( 'ProviderList' ) );
         $this->assertNotContains( 'search', expApiOperationCatalogue::listSetting( 'EnabledSetList' ), 'off by default' );
-        $document = expContentApiOpenApi::core()->withOperations( $catalogue )->document();
+        $document = expContentApiOpenApi::contentApi()->withOperations( $catalogue )->document();
         $this->assertSame( 'searchQuery', $document['paths']['/search/query']['get']['operationId'] );
         $this->assertArrayHasKey( '/search', $document['paths'], 'the content API keeps its own /search' );
     }
