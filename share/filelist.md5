@@ -25887,7 +25887,7 @@ e99ee17c6d365f90f205f17d2fbc8e0f  kernel/classes/api/sets/expapinavigationoperat
 0194c24b85219f4b282227d62681a2ca  kernel/classes/api/sets/expapinotificationoperations.php
 ea497558b5e34fe84fd5454c01619a6d  kernel/classes/api/sets/expapiobjectoperations.php
 d8f42703151241bedc177fbbd0d0ab95  kernel/classes/api/sets/expapiroleoperations.php
-01a570914c4826936ed4c46b856cfcad  kernel/classes/api/sets/expapisearchoperations.php
+a6455fbfdcfd0cb4fb1873370641ee20  kernel/classes/api/sets/expapisearchoperations.php
 d7697901ddd78a8b7332ebcdabbf77fe  kernel/classes/api/sets/expapiseooperations.php
 6a91fd8666b706437e1224a123ab6ccf  kernel/classes/api/sets/expapisiteoperations.php
 4ab2d205a97c5d46a3740f60f510935a  kernel/classes/api/sets/expapitronoperations.php
@@ -29205,7 +29205,7 @@ afcfaf8a2c01707a9cd2d9376fbd85d0  settings/velocity.ini
 38b904d75d6c87157a8e9d252efccab2  settings/wordmatch.ini
 6f773749b4c713e99a244a801d9d1b66  settings/wordtoimage.ini
 717c76a1de0b9c38257fb218a17f3eb4  settings/workflow.ini
-b22554851590af63cce799034bd774f0  share/api/exponential-extended.openapi.json
+603a31c46e87810cb050ea45bf9c5500  share/api/exponential-extended.openapi.json
 a8ea23c49aee2749387be12ad67db586  share/codepages/adobe-standard-encoding
 80cbad17c72af932e18354c2aa4d44a5  share/codepages/cp437
 4dbad63960f25fbf87dcf6f87ac521e5  share/codepages/cp737
