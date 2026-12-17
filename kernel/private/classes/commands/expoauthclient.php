@@ -55,11 +55,13 @@ class Expoauthclient extends \Exponential\Runnable\Command
         $json = !empty( $options['json'] );
         $uris = isset( $options['redirect-uri'] ) && $options['redirect-uri'] ? (array)$options['redirect-uri'] : array();
 
+        // the REST tables' database and persistent session, also for show and redirect-uris (ezpRestClient::fetchByClientId())
+        \expOAuthClientRegistration::session();
         switch ( $action )
         {
             case 'list':
                 $rows = array();
-                $session = \ezcPersistentSessionInstance::get();
+                $session = \expOAuthClientRegistration::session();
                 $q = $session->createFindQuery( 'ezpRestClient' );
                 $q->where( $q->expr->eq( 'version', $q->bindValue( \ezpRestClient::STATUS_PUBLISHED ) ) );
                 foreach ( $session->find( $q, 'ezpRestClient' ) as $client )

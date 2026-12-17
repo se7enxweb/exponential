@@ -526,6 +526,9 @@ jobs:
         run: |
           php vendor/bin/phpunit --colors=always --fail-on-skipped \
             tests/tests/kernel/classes/clusterfilehandlers/dfsbackends/expDFSPostgresqlBackendIntegrationTest.php
+          # OAuth clients on PostgreSQL (new installation and a site upgraded from 4.x) and MySQL, tables from kernel/sql
+          php vendor/bin/phpunit --colors=always --fail-on-skipped \
+            tests/tests/kernel/private/oauth/expOAuthClientServerEnginesTest.php
           # two checks are skipped on MySQL by design (32 bit mtime, the server's own lock wait timeout)
           php vendor/bin/phpunit --colors=always \
             tests/tests/kernel/classes/clusterfilehandlers/dfsbackends/expDFSMySQLiBackendParityTest.php

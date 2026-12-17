@@ -51,6 +51,19 @@ if ( defined( 'EXP_REQUEST_PREPEND_FILE' ) && is_file( EXP_REQUEST_PREPEND_FILE 
     require EXP_REQUEST_PREPEND_FILE;
 }
 
+// A well-known URI the REST kernel answers (rest.ini [WellKnownSettings] Map[]: the OAuth discovery document of
+// RFC 8414 and what extensions add) is rewritten to index_rest.php by .htaccess_root. A site whose web server rules
+// were copied before that rule existed (an .htaccess from an older .htaccess_root, an nginx or Velocity configuration
+// written from it) sends it here instead, where the site answered 404: it is handed to the REST kernel. Any other
+// /.well-known/ address stays with the site.
+if ( isset( $_SERVER['REQUEST_URI'] ) && is_string( $_SERVER['REQUEST_URI'] ) && strncmp( $_SERVER['REQUEST_URI'], '/.well-known/', 13 ) === 0
+     && expRestWellKnown::route( $_SERVER['REQUEST_URI'], expRestWellKnown::map( eZINI::instance( 'rest.ini' ) ) ) !== null )
+{
+    $kernel = new ezpKernel( new ezpKernelRest() );
+    $kernel->run();
+    return;
+}
+
 // In a persistent worker (Exponential Velocity) config.php, and with it the early exit of the HTTP cache, ran once:
 // a visitor the debug bar is shown to is answered from the page cache here, with the bar of the render that stored
 // the page (the server process in front of the workers does not know the visitor's address).
