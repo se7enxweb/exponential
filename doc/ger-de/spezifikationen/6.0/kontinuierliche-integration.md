@@ -1,7 +1,7 @@
 # Spezifikation: Continuous Integration und die Testsuite (Juli bis August 2026)
 
 Diese Seite beschreibt die Testsuite des Root-Repositorys und den GitHub-Actions-Workflow, der sie bei jeder Änderung auf PHP 8.1
-bis 8.5 ausführt: was läuft, wie Sie dasselbe auf Ihrem Rechner ausführen und was jeder Teil absichert. Lesen Sie sie, wenn
+bis 8.6 ausführt: was läuft, wie Sie dasselbe auf Ihrem Rechner ausführen und was jeder Teil absichert. Lesen Sie sie, wenn
 Sie den Kernel ändern oder Extensions ausliefern und einen Nachweis wollen, dass eine Änderung die Plattform funktionsfähig hält. Beides wurde
 zwischen dem 11. Juli und dem 18. August 2026 hinzugefügt.
 
@@ -37,8 +37,8 @@ Das Token hat nur Lesezugriff (`permissions: contents: read`).
 
 | Punkt | Wert |
 |---|---|
-| Matrix | PHP `8.1`, `8.2`, `8.3`, `8.4`, `8.5` (nicht fail-fast: eine fehlschlagende Version hält die anderen nicht an) |
-| PHPUnit | `^10.5` auf PHP 8.1, `^11.5` auf 8.2 und 8.3, die von `composer.json` verlangte Version auf 8.4 und 8.5 |
+| Matrix | PHP `8.1`, `8.2`, `8.3`, `8.4`, `8.5`, `8.6` (nicht fail-fast: eine fehlschlagende Version hält die anderen nicht an) |
+| PHPUnit | `^10.5` auf PHP 8.1, `^11.5` auf 8.2 und 8.3, die von `composer.json` verlangte Version auf 8.4, 8.5 und 8.6 |
 | PHP-Erweiterungen | dom, libxml, mbstring, pcre, json, iconv, reflection, session, spl, simplexml, gd, mongodb, mysqli, pdo_mysql, pdo_sqlite, sqlite3, zip |
 | Codeabdeckung | Xdebug |
 | Systempakete | ImageMagick (Bildtests), die Bibliotheken des MongoDB-Treibers |

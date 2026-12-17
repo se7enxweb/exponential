@@ -31,7 +31,7 @@ man sie mitten in einer Installation, kostet sie einen Neustart der Installation
 
 | Bedarf | Minimum | Empfohlen | Geprüft durch |
 |---|---|---|---|
-| PHP | 8.0 unterstützt; 7.4 ohne Support nutzbar | das neueste 8.x, das Ihr System anbietet (8.5 wird unterstützt) | Composer (`composer.json`, `require.php`, und das Metapaket `se7enxweb/exponential-php-floor`); den Setup-Assistenten (`settings/setup.ini`, `[phpversion] MinimumVersion=7.4.0`) |
+| PHP | 8.0 unterstützt; 7.4 ohne Support nutzbar | das neueste 8.x, das Ihr System anbietet (8.6 wird unterstützt) | Composer (`composer.json`, `require.php`, und das Metapaket `se7enxweb/exponential-php-floor`); den Setup-Assistenten (`settings/setup.ini`, `[phpversion] MinimumVersion=7.4.0`) |
 | PHP für Exponential Layouts und die Mediensite | 8.0 | wie oben | Composer (die Pakete `explayouts`, `expsite` und `sevenx-themes-media`; das Metapaket installiert sie ab PHP 8.0, mit exponential-php-floor 1.1.4 und neuer) |
 | PHP für Exponential Velocity | 8.0, mit `sockets` (ab dem Release 0.0.4.54; bis dahin 8.1) | wie oben, mit `pcntl` und `openssl` | Composer (`se7enxweb/exponential-velocity`: `"php": ">=8.0"`, `"ext-sockets": "*"`) |
 | PHP-Extensions | siehe [2.3](#23-php-extensions) | zusätzlich die empfohlenen | Composer (`ext-*`), den Systemtest des Setup-Assistenten |
@@ -59,8 +59,8 @@ Kommandozeile).
 |---|---|
 | 7.4 | Ab 6.0.15 ohne Support nutzbar, für Websites, die noch nicht auf PHP 8 umziehen können (keine Zusage für Fehler- oder Sicherheitskorrekturen). Der Kernel und die mitgelieferten Extensions laufen darauf; Velocity, Exponential Layouts und einige Erweiterungen, die PHP 8 brauchen, werden nicht installiert (die vollständige Tabelle steht in [Warum Exponential PHP 7.4 unterstützt](../hilfe/warum-exponential-php-7-4-unterstuetzt.md)). |
 | 8.0 | Unterstützt. Der Kernel und die mitgelieferten Extensions laufen darauf unter Apache mit mod_php oder PHP-FPM. Sie ist das Standard-PHP von Red Hat Enterprise Linux 9, AlmaLinux 9 und Rocky Linux 9. Velocity läuft darauf ab seinem Release 0.0.4.54 (was sich unterscheidet, steht in [2.9](#php-80-und-red-hat-enterprise-linux)); Exponential Layouts braucht 8.1. |
-| 8.1 bis 8.4 | Unterstützt, einschließlich Velocity und Layouts (wie auf 8.0). |
-| 8.5 | Unterstützt; die neueste getestete Version. |
+| 8.1 bis 8.5 | Unterstützt, einschließlich Velocity und Layouts (wie auf 8.0). |
+| 8.6 | Unterstützt; die neueste getestete Version. |
 | 7.3 und älter | Nicht unterstützt. Eine Site, die bei PHP 7.3 oder älter bleiben muss, bleibt bei 6.0.7 oder früher. |
 
 `composer.json` deklariert:
@@ -69,7 +69,7 @@ Kommandozeile).
 "php": "^7.4 || ^8.0 || ^8.1 || ^8.2 || ^8.3 || ^8.4 || ^8.5 || ^8.6 || ^8.7 || ^8.8"
 ```
 
-Composer verweigert daher die Installation auf allem, was älter als 7.4 ist. Die Versionen nach 8.5 werden von der
+Composer verweigert daher die Installation auf allem, was älter als 7.4 ist. Die Versionen nach 8.6 werden von der
 Bedingung akzeptiert, sind aber weder erschienen noch getestet. Verwenden Sie das neueste PHP, das Ihr System anbietet:
 Jede Version bringt mehr Geschwindigkeit, und die älteren verlieren zuerst die Sicherheitsunterstützung (siehe die
 [unterstützten Versionen](https://www.php.net/supported-versions.php) von PHP). PHP 7.4 selbst erhält seit November

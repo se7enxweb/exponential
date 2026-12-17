@@ -1,7 +1,7 @@
 # Specification: continuous integration and the test suite (July to August 2026)
 
 This page describes the test suite of the root repository and the GitHub Actions workflow that runs it on PHP 8.1
-to 8.5 on every change: what runs, how to run the same on your machine, and what each piece protects. Read it if
+to 8.6 on every change: what runs, how to run the same on your machine, and what each piece protects. Read it if
 you change the kernel or ship extensions and want proof that a change keeps the platform working. Both were
 added between 11 July and 18 August 2026.
 
@@ -37,8 +37,8 @@ The token has read access only (`permissions: contents: read`).
 
 | Item | Value |
 |---|---|
-| Matrix | PHP `8.1`, `8.2`, `8.3`, `8.4`, `8.5` (not fail-fast: one failing version does not stop the others) |
-| PHPUnit | `^10.5` on PHP 8.1, `^11.5` on 8.2 and 8.3, the version required by `composer.json` on 8.4 and 8.5 |
+| Matrix | PHP `8.1`, `8.2`, `8.3`, `8.4`, `8.5`, `8.6` (not fail-fast: one failing version does not stop the others) |
+| PHPUnit | `^10.5` on PHP 8.1, `^11.5` on 8.2 and 8.3, the version required by `composer.json` on 8.4, 8.5 and 8.6 |
 | PHP extensions | dom, libxml, mbstring, pcre, json, iconv, reflection, session, spl, simplexml, gd, mongodb, mysqli, pdo_mysql, pdo_sqlite, sqlite3, zip |
 | Coverage | Xdebug |
 | System packages | ImageMagick (image tests), the MongoDB driver libraries |
