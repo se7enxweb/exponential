@@ -20,7 +20,9 @@ class AdminCollaborationCrumbTest extends PHPUnit\Framework\TestCase
         $files = array();
         foreach ( $dirs as $dir )
         {
-            if ( !is_dir( $dir ) )
+            // An extension Composer installs (its own composer.json, e.g. cjw_newsletter) ships its templates from its
+            // own repository and is changed there; only the kernel and the extensions it carries are checked here.
+            if ( !is_dir( $dir ) || ( $dir !== $dirs[0] && is_file( dirname( $dir, 4 ) . '/composer.json' ) ) )
                 continue;
             $it = new RecursiveIteratorIterator( new RecursiveDirectoryIterator( $dir, FilesystemIterator::SKIP_DOTS ) );
             foreach ( $it as $file )
