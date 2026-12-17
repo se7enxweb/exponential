@@ -2,7 +2,8 @@
 /**
  * The set editorial (expApiEditorialOperations, doc/eng-us/headless/versions-and-editorial.md) without a database: the
  * set is valid, internal and off by default, with the policy of each operation; the difference of two versions hides
- * user and password fields; an inbox row is answered without the item object.
+ * user and password fields; an inbox row is answered without the item object; the operations that change content as
+ * the GraphQL mutations do (names, paths, scopes, policies, the errors of the writer as problems, the pure helpers).
  *
  * @copyright Copyright (C) 1998 - 2026 Exponential Foundation and 7x; All rights reserved.
  * @license GNU General Public License v2.0 (or any later version)
@@ -37,7 +38,7 @@ class expApiEditorialOperationsTest extends PHPUnit\Framework\TestCase
         $this->assertSame( array( 'content', 'edit' ), $policies['editorial.drafts.publish'] );
         $this->assertSame( array( 'content', 'versionread' ), $policies['editorial.editing'] );
         $this->assertSame( array( 'content', 'edit' ), $policies['editorial.drafts.form'] );
-        $this->assertCount( 14, $policies );
+        $this->assertCount( 25, $policies );
         $this->assertSame( 'editorialScheduleSet', $catalogue->operation( 'editorial.schedule.set' )['name'] );
         $this->assertSame( 'editorialApprovalApprove', $catalogue->operation( 'editorial.approval.approve' )['name'] );
         $form = $catalogue->operation( 'editorial.drafts.form' );
@@ -138,11 +139,136 @@ class expApiEditorialOperationsTest extends PHPUnit\Framework\TestCase
         foreach ( array( 'stylesheetFiles', 'scriptFiles', 'stylesheets', 'scripts' ) as $key )
             $this->assertSame( array( 'type' => 'string' ), $page['properties'][$key]['items'], $key );
         $this->assertTrue( method_exists( 'expApiEditorialOperations', 'formPage' ) );
-        $this->assertSame( '5', ( new expApiEditorialOperations() )->version() );
+        $this->assertSame( '6', ( new expApiEditorialOperations() )->version() );
         $this->assertContains( 'categories', $schemas['EditorialForm']['required'] );
         $categories = expApiEditorialOperations::formCategories();
         $this->assertSame( (string)eZINI::instance( 'content.ini' )->variable( 'ClassAttributeSettings', 'DefaultCategory' ), $categories['default'] );
         $this->assertContains( $categories['default'], array_column( $categories['names'], 'identifier' ) );
+    }
+
+    public function testTheContentOperations()
+    {
+        $catalogue = new expApiOperationCatalogue( array( new expApiEditorialOperations() ), expApiOperationCatalogue::reservedPaths(), expApiOperationCatalogue::reservedSchemas() );
+        $this->assertSame( array(), $catalogue->errors() );
+        $expected = array(
+            'editorial.content.create' => array( 'editorialContentCreate', 'POST', '/editorial/content', 'edit', array( 'content', 'create' ) ),
+            'editorial.translation.add' => array( 'editorialTranslationAdd', 'POST', '/editorial/objects/{objectId}/translations/{language}', 'edit', array( 'content', 'edit' ) ),
+            'editorial.translation.remove' => array( 'editorialTranslationRemove', 'DELETE', '/editorial/objects/{objectId}/translations/{language}', 'edit', array( 'content', 'edit' ) ),
+            'editorial.location.add' => array( 'editorialLocationAdd', 'POST', '/editorial/objects/{objectId}/locations', 'edit', array( 'content', 'edit' ) ),
+            'editorial.location.move' => array( 'editorialLocationMove', 'POST', '/editorial/locations/{nodeId}/move', 'edit', array( 'content', 'edit' ) ),
+            'editorial.location.hide' => array( 'editorialLocationHide', 'POST', '/editorial/locations/{nodeId}/hide', 'edit', array( 'content', 'hide' ) ),
+            'editorial.location.reveal' => array( 'editorialLocationReveal', 'POST', '/editorial/locations/{nodeId}/reveal', 'edit', array( 'content', 'hide' ) ),
+            'editorial.location.remove' => array( 'editorialLocationRemove', 'DELETE', '/editorial/locations/{nodeId}', 'edit', array( 'content', 'remove' ) ),
+            'editorial.myDrafts' => array( 'editorialMyDrafts', 'GET', '/editorial/my-drafts', 'read', 'user' ),
+            'editorial.previewToken' => array( 'editorialPreviewToken', 'POST', '/editorial/objects/{objectId}/versions/{version}/preview-token', 'edit', 'user' ),
+            'editorial.capabilities' => array( 'editorialCapabilities', 'GET', '/editorial/capabilities', 'read', 'user' ),
+        );
+        foreach ( $expected as $id => $want )
+        {
+            $operation = $catalogue->operation( $id );
+            $this->assertNotNull( $operation, $id );
+            $this->assertSame( $want, array( $operation['name'], $operation['method'], $operation['path'], $operation['scope'], $operation['policy'] ), $id );
+            $this->assertSame( $want[1] === 'GET' ? 'query' : 'mutation', $operation['kind'], $id );
+            $this->assertTrue( $operation['internal'], $id );
+        }
+        $create = $catalogue->operation( 'editorial.content.create' );
+        $this->assertSame( array( 'parentNodeId', 'classIdentifier', 'fields' ), $create['input']['required'] );
+        $this->assertFalse( $create['input']['properties']['publish']['default'], 'a draft unless asked' );
+        $this->assertSame( expApiOperationCatalogue::REF . 'EditorialField', $create['input']['properties']['fields']['items']['$ref'] );
+        $this->assertTrue( $catalogue->operation( 'editorial.translation.add' )['input']['properties']['publish']['default'], 'as translateContent' );
+        $this->assertTrue( $catalogue->operation( 'editorial.location.remove' )['input']['properties']['moveToTrash']['default'], 'to the trash by default' );
+        $this->assertSame( array( 'last_language', 'main_language' ), $catalogue->operation( 'editorial.translation.remove' )['problems'][409] );
+        // 400, 403 and 404 of the writer are the shared answers of every operation
+        $this->assertSame( array(), $catalogue->operation( 'editorial.content.create' )['problems'] );
+    }
+
+    public function testTheSchemasFollowTheGraphqlTypes()
+    {
+        $schemas = ( new expApiEditorialOperations() )->schemas();
+        $this->assertSame( array( expGraphQLWriter::PUBLISHED, expGraphQLWriter::DRAFT, expGraphQLWriter::PENDING, expGraphQLWriter::CANCELLED, expGraphQLWriter::DONE,
+                                  expGraphQLWriter::TRASHED, expGraphQLWriter::DELETED ), $schemas['EditorialContentResult']['properties']['status']['enum'] );
+        $this->assertSame( array( 'status', 'contentId', 'nodeId', 'version' ), $schemas['EditorialContentResult']['required'] );
+        $this->assertSame( array( 'RAW', 'TEXT', 'HTML' ), $schemas['EditorialField']['properties']['format']['enum'] );
+        $this->assertSame( array( 'identifier' ), $schemas['EditorialField']['required'] );
+        // a draft of my-drafts is a version with its language, name and class
+        $this->assertSame( array_merge( $schemas['EditorialVersion']['required'], array( 'language', 'name', 'classIdentifier' ) ), $schemas['EditorialMyDraft']['required'] );
+        foreach ( $schemas['EditorialVersion']['properties'] as $name => $schema )
+            $this->assertSame( $schema, $schemas['EditorialMyDraft']['properties'][$name], $name );
+        $this->assertSame( array( 'token', 'expires', 'contentId', 'version', 'language' ), $schemas['EditorialPreviewToken']['required'] );
+        $this->assertSame( array( 'mutationsEnabled', 'draftEditing', 'editLocks', 'maxUploadSize', 'languages' ), $schemas['EditorialCapabilities']['required'] );
+    }
+
+    public function testWriterErrorsBecomeProblems()
+    {
+        $cases = array( expGraphQLError::FORBIDDEN => array( 403, 'forbidden' ), expGraphQLError::NOT_FOUND => array( 404, 'not_found' ),
+                        expGraphQLError::BAD_USER_INPUT => array( 400, 'bad_request' ), expGraphQLError::CONFLICT => array( 409, 'conflict' ),
+                        expGraphQLError::VALIDATION => array( 422, 'invalid' ), expGraphQLError::INTERNAL => array( 500, 'internal' ) );
+        foreach ( $cases as $code => $want )
+        {
+            $problem = expApiEditorialOperations::problemOf( new expGraphQLError( 'Message ' . $code, $code ) );
+            $this->assertSame( $want, array( $problem->status, $problem->problemCode ), $code );
+            $this->assertSame( 'Message ' . $code, $problem->getMessage() );
+            $this->assertSame( $code, $problem->graphqlCode(), 'GraphQL callers keep the code of the mutation' );
+        }
+    }
+
+    public function testTheResultOfAChange()
+    {
+        $this->assertSame( array( 'status' => 'PUBLISHED', 'contentId' => 57, 'nodeId' => 59, 'version' => 1 ),
+                           expApiEditorialOperations::mutationResult( array( 'status' => 'PUBLISHED', 'contentId' => '57', 'nodeId' => 59, 'version' => 1, 'content' => new stdClass() ) ) );
+        $this->assertSame( array( 'status' => 'DRAFT', 'contentId' => 57, 'nodeId' => null, 'version' => 2 ),
+                           expApiEditorialOperations::mutationResult( array( 'status' => 'DRAFT', 'contentId' => 57, 'nodeId' => null, 'version' => 2 ) ) );
+        $this->assertSame( array( 'status' => 'DONE', 'contentId' => null, 'nodeId' => null, 'version' => null ), expApiEditorialOperations::mutationResult( array() ) );
+    }
+
+    public function testWhichTranslationMayBeRemoved()
+    {
+        $languages = array( 'eng-GB', 'ger-DE', 'fre-FR' );
+        $this->assertNull( expApiEditorialOperations::translationRemovalRefusal( 'ger-DE', $languages, 'eng-GB' ) );
+        $this->assertSame( 'main_language', expApiEditorialOperations::translationRemovalRefusal( 'eng-GB', $languages, 'eng-GB' ) );
+        $this->assertSame( 'not_found', expApiEditorialOperations::translationRemovalRefusal( 'nor-NO', $languages, 'eng-GB' ) );
+        $this->assertSame( 'last_language', expApiEditorialOperations::translationRemovalRefusal( 'eng-GB', array( 'eng-GB' ), 'eng-GB' ) );
+    }
+
+    public function testThePageOfMyDrafts()
+    {
+        $draft = function ( $objectId, $version, $modified ) {
+            return array( 'objectId' => $objectId, 'version' => $version, 'modified' => gmdate( 'Y-m-d\TH:i:s\Z', $modified ) );
+        };
+        $page = expApiEditorialOperations::draftPage( array( $draft( 10, 2, 1796000000 ), $draft( 11, 3, 1796000600 ), $draft( 12, 1, 1796000600 ), $draft( 13, 4, 1795000000 ) ), 1, 2 );
+        $this->assertSame( 4, $page['total'] );
+        $this->assertSame( 1, $page['offset'] );
+        $this->assertSame( 2, $page['limit'] );
+        $this->assertSame( array( 11, 10 ), array_column( $page['items'], 'objectId' ), 'newest change first, then the higher object id' );
+        $this->assertSame( array(), expApiEditorialOperations::draftPage( array(), 0, 20 )['items'] );
+    }
+
+    public function testTheGraphqlFieldsOfTheContentOperations()
+    {
+        if ( !expGraphQL::loadLibrary() )
+        {
+            if ( getenv( 'CI' ) )
+                $this->fail( 'webonyx/graphql-php is not installed (composer.json requires it)' );
+            $this->markTestSkipped( 'webonyx/graphql-php is not installed; set GRAPHQL_LIBRARY_PATH' );
+        }
+        $catalogue = new expApiOperationCatalogue( array( new expApiEditorialOperations() ), expApiOperationCatalogue::reservedPaths(), expApiOperationCatalogue::reservedSchemas() );
+        $extension = new expApiOperationGraphQLExtension( $catalogue, array( null, false ) );
+        $schema = ( new expGraphQLSchemaBuilder( new expGraphQLClassCatalogue( array() ), new expGraphQLNaming(), array( $extension ) ) )->schema();
+        $schema->assertValid();
+        $mutation = $schema->getMutationType();
+        if ( $mutation === null )
+            $this->markTestSkipped( 'mutations are switched off in this siteaccess' );
+        $create = $mutation->getField( 'editorialContentCreate' );
+        $args = array();
+        foreach ( $create->args as $arg )
+            $args[$arg->name] = (string)$arg->getType();
+        $this->assertSame( 'Int!', $args['parentNodeId'] );
+        $this->assertSame( '[EditorialFieldInput!]!', $args['fields'] );
+        $this->assertSame( 'EditorialContentResult!', (string)$create->getType() );
+        foreach ( array( 'editorialTranslationAdd', 'editorialTranslationRemove', 'editorialLocationAdd', 'editorialLocationMove', 'editorialLocationHide',
+                         'editorialLocationReveal', 'editorialLocationRemove', 'editorialPreviewToken' ) as $name )
+            $this->assertNotNull( $mutation->getField( $name ), $name );
+        $this->assertSame( 'EditorialCapabilities!', (string)$schema->getQueryType()->getField( 'editorialCapabilities' )->getType() );
     }
 }
 

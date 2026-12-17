@@ -232,7 +232,7 @@ class expApiAccountOperations implements expApiOperationEventProvider
                    'summary' => 'The account as exp:user:export writes it (login, e-mail, names, state, groups, last visit; never a password).',
                    'input' => $empty, 'output' => array( '$ref' => '#/components/schemas/AccountExport' ), 'policy' => 'user', 'internal' => true,
                    'handler' => array( __CLASS__, 'gdprExport' ) ),
-        ), expAccountDeletion::mode() !== 'disabled' ? array(
+        ), expApiOperationCatalogue::buildingReference() || expAccountDeletion::mode() !== 'disabled' ? array(
             array( 'id' => 'account.gdpr.deletion.status', 'http' => array( 'GET', '/gdpr/deletion' ), 'summary' => 'Whether the user asked to delete the account, and when it is due.',
                    'input' => $empty, 'output' => array( '$ref' => '#/components/schemas/AccountDeletion' ), 'policy' => 'user', 'internal' => true,
                    'handler' => array( __CLASS__, 'deletionStatus' ) ),
@@ -246,7 +246,7 @@ class expApiAccountOperations implements expApiOperationEventProvider
             array( 'id' => 'account.gdpr.deletion.cancel', 'kind' => 'mutation', 'http' => array( 'DELETE', '/gdpr/deletion' ), 'summary' => 'Cancel the deletion request before it is due.',
                    'input' => $empty, 'output' => array( '$ref' => '#/components/schemas/AccountDeletion' ), 'policy' => 'user', 'internal' => true,
                    'handler' => array( __CLASS__, 'deletionCancel' ) ),
-        ) : array(), self::sessionsAvailable() ? array(
+        ) : array(), expApiOperationCatalogue::buildingReference() || self::sessionsAvailable() ? array(
             array( 'id' => 'account.sessions.list', 'http' => array( 'GET', '/sessions' ), 'summary' => 'The user\'s signed-in sessions now, the current one first.',
                    'input' => $empty, 'output' => array( '$ref' => '#/components/schemas/AccountSessions' ), 'policy' => 'user', 'internal' => true,
                    'handler' => array( __CLASS__, 'sessionsList' ) ),
