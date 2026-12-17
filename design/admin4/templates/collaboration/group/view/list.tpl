@@ -15,7 +15,6 @@
 
     <div class="a4-collaboration-head">
         <div>
-            <p class="a4-collaboration-crumb"><a href={'collaboration/view/summary'|ezurl}>{'Collaboration'|i18n( 'design/admin/collaboration/inbox' )}</a> / {'Group'|i18n( 'design/admin/collaboration/inbox' )}</p>
             <h1>{$collab_group.title|wash}</h1>
             <p>{'%n items in this group.'|i18n( 'design/admin/collaboration/inbox',, hash( '%n', $inbox.total ) )}</p>
         </div>
