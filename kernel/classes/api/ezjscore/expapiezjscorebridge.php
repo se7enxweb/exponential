@@ -89,6 +89,17 @@ class expApiEzjscoreBridge implements expApiOperationProvider
         return '1';
     }
 
+    /**
+     * The operations are the ezjscore functions each site allowlists ([EzjscoreBridgeSettings] ExposedFunctionList[]):
+     * they are in a site's own document, not in the kernel's contract documents (share/api).
+     *
+     * @return bool
+     */
+    public function inKernelContract()
+    {
+        return false;
+    }
+
     public function isAvailable()
     {
         return class_exists( 'ezjscServerRouter' ) && (bool)$this->allowlist();

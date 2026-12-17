@@ -319,7 +319,7 @@ class expApiSearchOperations implements expApiOperationEventProvider
                    ) ),
                    'output' => array( '$ref' => '#/components/schemas/SearchTopPhrases' ), 'policy' => array( 'search', 'stats' ),
                    'internal' => true, 'handler' => array( __CLASS__, 'top' ) ),
-        ), self::savedAvailable() ? $this->savedOperations() : array() );
+        ), expApiOperationCatalogue::buildingReference() || self::savedAvailable() ? $this->savedOperations() : array() );
     }
 
     /**
@@ -362,7 +362,7 @@ class expApiSearchOperations implements expApiOperationEventProvider
                        'offset' => array( 'type' => 'integer', 'minimum' => 0, 'maximum' => 10000, 'default' => 0 ) ) ),
                    'output' => array( '$ref' => '#/components/schemas/SearchResults' ),
                    'problems' => array( 400 => array( 'bad_request' ), 404 => array( 'not_found' ) ), 'handler' => array( __CLASS__, 'savedRun' ) ) + $common,
-        ), expSearchAlert::isEnabled() ? $this->alertOperations() : array() );
+        ), expApiOperationCatalogue::buildingReference() || expSearchAlert::isEnabled() ? $this->alertOperations() : array() );
     }
 
     /**

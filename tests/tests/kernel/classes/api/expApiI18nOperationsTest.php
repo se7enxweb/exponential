@@ -66,7 +66,7 @@ class expApiI18nOperationsTest extends PHPUnit\Framework\TestCase
         $this->assertSame( array( 'i18n.coverage', 'i18n.languages', 'i18n.status' ), self::ids( $catalogue ) );
         $this->assertContains( 'expApiI18nOperations', expApiOperationCatalogue::listSetting( 'ProviderList' ) );
         $this->assertNotContains( 'i18n', expApiOperationCatalogue::listSetting( 'EnabledSetList' ), 'off by default' );
-        $document = expContentApiOpenApi::core()->withOperations( $catalogue )->document();
+        $document = expContentApiOpenApi::contentApi()->withOperations( $catalogue )->document();
         $this->assertSame( 'i18nStatus', $document['paths']['/i18n/status/{contentId}']['get']['operationId'] );
     }
 

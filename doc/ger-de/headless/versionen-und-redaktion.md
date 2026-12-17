@@ -25,6 +25,29 @@ Veröffentlichungsplan, den Kollaborations-Eingang und die Entscheidungen von Fr
 | `editorial.lock.release` | `POST .../objects/{objectId}/lock/release` | `editorialLockRelease` | gibt die eigene Sperre zurück |
 | `editorial.lock.forceRelease` | `POST .../objects/{objectId}/lock/force-release` | `editorialLockForceRelease` | bricht die Sperre eines anderen Benutzers: braucht `content/unlock` (sonst 403), wird protokolliert (`content.object.lock.break`), und der Halter erfährt es beim nächsten Speichern |
 
+**Inhalte ändern.** Diese Operationen ändern Inhalte wie die GraphQL-Mutationen, über denselben Writer und
+denselben Rahmen (`expGraphQLWriter`, `expGraphQLMutations::run()`): dieselben Rechte, die Operationen des Kernels mit
+ihren Workflows, das Audit (`content.graphql.mutation`), der geleerte Antwort-Cache und das Ereignis `mutation`. Sie
+antworten mit `status` (PUBLISHED, DRAFT, PENDING, CANCELLED, DONE, TRASHED, DELETED), `contentId`, `nodeId` und
+`version`; ein Fehler des Writers ergibt 403, 404, 400 (`bad_request`) oder 409, wie GraphQL FORBIDDEN, NOT_FOUND,
+BAD_USER_INPUT oder CONFLICT meldet.
+
+| Operation | REST | GraphQL | Was |
+|---|---|---|---|
+| `editorial.content.create` | `POST .../editorial/content` | `editorialContentCreate` | wie `createContent`: `parentNodeId`, `classIdentifier`, `fields` (`identifier`, `value`, `format` RAW, TEXT oder HTML), `language`, `remoteId`; ein Entwurf, außer mit `publish: true`; Recht `content/create` |
+| `editorial.translation.add` | `POST .../objects/{objectId}/translations/{language}` | `editorialTranslationAdd` | wie `translateContent`: eine neue Version in der Sprache, aus der Hauptsprache kopiert, mit `fields`; veröffentlicht, außer mit `publish: false`; `content/edit` in der Sprache |
+| `editorial.translation.remove` | `DELETE .../objects/{objectId}/translations/{language}` | `editorialTranslationRemove` | entfernt eine Übersetzung über content/removetranslation wie die Übersetzungsseite (`canRemoveTranslation()`: `content/edit` in dieser Sprache); 409 `main_language` oder `last_language`, 404 für eine Übersetzung, die das Objekt nicht hat |
+| `editorial.location.add` | `POST .../objects/{objectId}/locations` | `editorialLocationAdd` | wie `addLocation`: ein weiterer Platz unter `parentNodeId` |
+| `editorial.location.move` | `POST .../locations/{nodeId}/move` | `editorialLocationMove` | wie `moveContent`: unter `newParentNodeId` |
+| `editorial.location.hide` | `POST .../locations/{nodeId}/hide` | `editorialLocationHide` | wie `hideContent` (`content/hide`) |
+| `editorial.location.reveal` | `POST .../locations/{nodeId}/reveal` | `editorialLocationReveal` | wie `revealContent` |
+| `editorial.location.remove` | `DELETE .../locations/{nodeId}` | `editorialLocationRemove` | wie `deleteContent` mit `nodeId`: in den Papierkorb, außer mit `moveToTrash: false` (`content/remove`) |
+| `editorial.previewToken` | `POST .../objects/{objectId}/versions/{version}/preview-token` | `editorialPreviewToken` | wie `createPreviewToken`: `token`, `expires`, `contentId`, `version`, `language` für die GraphQL-Abfrage `preview(token:)`; optional `language`, `ttl` |
+| `editorial.myDrafts` | `GET .../editorial/my-drafts?limit=&offset=` | `editorialMyDrafts` | die Entwürfe des Anfragenden über alle Objekte, zuletzt geänderte zuerst, wie „Meine Entwürfe“ (content/draft) sie liest, nur von lesbaren Objekten: eine Version mit `language`, `name`, `classIdentifier` |
+| `editorial.capabilities` | `GET .../editorial/capabilities` | `editorialCapabilities` | `mutationsEnabled`, `draftEditing` (graphql.ini), `editLocks`, `maxUploadSize` (Bytes, graphql.ini MaxUploadSize), `languages` des Siteaccess |
+
+Bereiche von API-Schlüsseln: jede Änderung braucht `edit` (oder `graphql:write`), die beiden Lesezugriffe `read`.
+
 **Rechte.** Versionen: `content/versionread` und die Prüfung jeder Version (`canVersionRead()`). Unterschied:
 `content/diff`. Entwürfe: `content/edit`; Verwerfen braucht `canVersionRemove()`. Plan: `content/edit`. Eingang,
 Freigaben und Kommentare: angemeldete Benutzer für ihre eigenen Einträge; entscheiden darf nur ein Freigeber einer

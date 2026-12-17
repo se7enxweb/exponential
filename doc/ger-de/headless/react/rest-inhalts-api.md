@@ -22,7 +22,7 @@ des SDL. Die Antworten sind auf beiden Wegen gleich ([Funktionsbereiche](../funk
 | Routing wie die Site (Weiterleitungen, Aliase, Wildcards) | `seoResolve(path:)` | `GET /api/content/v1/seo/resolve?path=&query=` |
 | Die Suchseite | `searchPage(path:)` | `GET /api/content/v1/search/page?path=/(text)/easter` |
 | Vorschläge beim Tippen | `searchSuggest(q:)` | `GET /api/content/v1/search/suggest?q=fitn&limit=6` |
-| Der Inhalt an einem Alias | `node(urlAlias:)` | `GET /api/content/v1/resolve?path=/recipes` |
+| Der Inhalt an einem Alias | `node(urlAlias:)` | `GET /api/content/v1/resolve?urlAlias=/recipes` |
 | Ein Inhalt | `content(id:)` / `content(remoteId:)` | `GET /api/content/v1/content/{contentId}`, `.../content/remote/{remoteId}` |
 | Ein Knoten und seine Kinder | `node(id:) { children }` | `GET /api/content/v1/locations/{locationId}`, `.../locations/{locationId}/children` |
 | Die eingeschalteten Operationen | `operationsList` | `GET /api/content/v1/operations` |

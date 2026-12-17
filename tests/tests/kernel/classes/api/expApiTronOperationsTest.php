@@ -109,7 +109,7 @@ class expApiTronOperationsTest extends PHPUnit\Framework\TestCase
         $this->assertSame( array( 'tron.catalogueHash', 'tron.tool', 'tron.tools' ), self::ids( $catalogue ) );
         $this->assertContains( 'expApiTronOperations', expApiOperationCatalogue::listSetting( 'ProviderList' ) );
         $this->assertNotContains( 'tron', expApiOperationCatalogue::listSetting( 'EnabledSetList' ), 'off by default' );
-        $document = expContentApiOpenApi::core()->withOperations( $catalogue )->document();
+        $document = expContentApiOpenApi::contentApi()->withOperations( $catalogue )->document();
         $this->assertSame( 'tronTools', $document['paths']['/tron/tools']['get']['operationId'] );
         $this->assertSame( 'tronTool', $document['paths']['/tron/tools/{name}']['get']['operationId'] );
         $this->assertSame( 'tronCatalogueHash', $document['paths']['/tron/hash']['get']['operationId'] );
