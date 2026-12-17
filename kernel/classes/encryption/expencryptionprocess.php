@@ -50,6 +50,7 @@ class expEncryptionProcess
         foreach ( $pipes as $pipe )
             stream_set_blocking( $pipe, false );
         $deadline = microtime( true ) + $timeout;
+        $interrupted = 0;
         while ( true )
         {
             $read = array();
@@ -80,17 +81,22 @@ class expEncryptionProcess
                 throw new RuntimeException( 'expEncryptionProcess: ' . basename( (string)$command[0] ) . " took longer than $timeout s" );
             }
             $except = null;
-            error_clear_last();
             if ( @stream_select( $read, $write, $except, 0, 200000 ) === false )
             {
-                // A signal that reaches this process (SIGCHLD of the program ending, with a handler installed; an
-                // alarm) interrupts the select: wait again. Leaving the loop here dropped the rest of the program's
-                // output and its stdin, so a call that worked came back empty or failed.
-                $error = error_get_last();
-                if ( $error !== null && stripos( (string)$error['message'], 'interrupted' ) !== false )
+                // A signal that reaches this process while it waits (any signal with a handler, for example with
+                // pcntl_async_signals() on) interrupts the select: wait again. Leaving the loop here closed the
+                // program's pipes early: its output was lost, and a passphrase not yet written on its descriptor
+                // reached gpg empty ("Bad passphrase"). The reason cannot be told apart reliably (an error handler
+                // may keep the warning from error_get_last()), so a failed select is retried a bounded number of
+                // times in a row.
+                if ( ++$interrupted <= 100 )
+                {
+                    usleep( 10000 );
                     continue;
+                }
                 break;
             }
+            $interrupted = 0;
             foreach ( $write as $stream )
             {
                 $fd = array_search( $stream, $pipes, true );
