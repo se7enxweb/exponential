@@ -44,6 +44,9 @@ class expHelpContentRepository
     /** @var array|null lookups() */
     protected $lookups = null;
 
+    /** @var array stamp() of a help root in this web process: key => array( expires, stamp ) (stampCacheSeconds()) */
+    protected static $stampMemo = array();
+
     /** @var array|null object id => the text fields of a topic */
     protected $fields = null;
 
@@ -77,6 +80,7 @@ class expHelpContentRepository
     public static function resetInstance()
     {
         self::$instance = null;
+        self::$stampMemo = array();
     }
 
     /**
@@ -876,10 +880,70 @@ class expHelpContentRepository
      * publish, a translation (added or removed), a move, a new or removed location, a removal, a state or section
      * change. '' when it cannot be read (the cache is then not used).
      *
+     * A web process keeps the stamp for [ContentSettings] StampCacheSeconds (stampCacheSeconds()): every help page
+     * read it with two queries over the whole help subtree (about 9 ms), and robots walking the help asked for it some
+     * 30 000 times a day on one site. A persistent worker (Exponential Velocity) then reads it at most once in that
+     * time; a change to the help shows after it at the latest. Commands always read it.
+     *
      * @param eZContentObjectTreeNode $root
      * @return string
      */
     public static function stamp( eZContentObjectTreeNode $root )
+    {
+        $seconds = static::stampCacheSeconds();
+        if ( $seconds <= 0 )
+            return static::readStamp( $root );
+        $key = self::stampMemoKey( $root );
+        $now = time();
+        if ( isset( self::$stampMemo[$key] ) && self::$stampMemo[$key][0] > $now )
+            return self::$stampMemo[$key][1];
+        $stamp = static::readStamp( $root );
+        // '' (not readable) is never kept: the next request tries again
+        if ( $stamp === '' )
+            unset( self::$stampMemo[$key] );
+        else
+            self::$stampMemo[$key] = array( $now + $seconds, $stamp );
+        return $stamp;
+    }
+
+    /**
+     * Seconds a web process keeps stamp(): [ContentSettings] StampCacheSeconds (default 30, 0 = read it every time);
+     * 0 for a command, which must see a change at once
+     *
+     * @return int
+     */
+    protected static function stampCacheSeconds()
+    {
+        if ( !self::isWebRequest() )
+            return 0;
+        return max( 0, (int)expHelpContentSchema::setting( 'StampCacheSeconds', 30 ) );
+    }
+
+    /**
+     * The key stamp() keeps a help root under: its node and path, and the database (one process may be pointed at
+     * another database by a test or a command)
+     *
+     * @param eZContentObjectTreeNode $root
+     * @return string
+     */
+    protected static function stampMemoKey( eZContentObjectTreeNode $root )
+    {
+        $database = '';
+        if ( class_exists( 'eZINI' ) )
+        {
+            $ini = eZINI::instance();
+            $database = $ini->variable( 'DatabaseSettings', 'Server' ) . '|' . $ini->variable( 'DatabaseSettings', 'Database' );
+        }
+        return md5( json_encode( array( (int)$root->attribute( 'node_id' ), (string)$root->attribute( 'path_string' ), $database ) ) );
+    }
+
+    /**
+     * stamp() read from the database
+     *
+     * @param eZContentObjectTreeNode $root
+     * @return string
+     */
+    protected static function readStamp( eZContentObjectTreeNode $root )
     {
         $db = eZDB::instance();
         $path = $db->escapeString( (string)$root->attribute( 'path_string' ) );
