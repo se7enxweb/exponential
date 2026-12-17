@@ -674,6 +674,34 @@
         <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
         <translation>کله چې تاسو سمه ده کېکاږئ، دا ساحې له کلاس څخه وځي. د منځپانګې API او GraphQL کلاینټونه یې تر راتلونکې خپرونې پورې د زړو ساحو په توګه ساتي چې null لولي، بیا ورکېږي:</translation>
     </message>
+    <message>
+        <source>Encrypt</source>
+        <translation>کوډ کول</translation>
+    </message>
+    <message>
+        <source>Exact match only</source>
+        <translation>یوازې دقیق سمون</translation>
+    </message>
+    <message>
+        <source>Not indexed</source>
+        <translation>نه لیکل کېږي</translation>
+    </message>
+    <message>
+        <source>Plain text (the index is not encrypted)</source>
+        <translation>ساده متن (لړلیک کوډ شوی نه دی)</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>لټون</translation>
+    </message>
+    <message>
+        <source>Store the values of this attribute encrypted. Only users with the policy encryption/decrypt see them; search, sorting and object names do not use them.</source>
+        <translation>د دې ځانګړنې ارزښتونه کوډ شوي خوندي کړئ. یوازې هغه کارنان یې ویني چې د encryption/decrypt تګلاره لري؛ لټون، ترتیب او د شیانو نومونه یې نه کاروي.</translation>
+    </message>
+    <message>
+        <source>What the search index gets of an encrypted value.</source>
+        <translation>د لټون لړلیک د یو کوډ شوي ارزښت څخه څه ترلاسه کوي.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>
@@ -15534,6 +15562,14 @@ Note: The packages will not be uninstalled.</source>
     <message>
         <source>What the installation reports to install.exponential.earth, the last report, and the switch.</source>
         <translation>هغه څه چې نصب یې install.exponential.earth ته راپور کوي، وروستی راپور او سویچ.</translation>
+    </message>
+    <message>
+        <source>Encrypted attributes and form submissions, the keys, the drivers, the self-test and the audit.</source>
+        <translation>کوډ شوې ځانګړنې او د فورمو سپارنې، کیلي، چلوونکي، ځان ازموینه او پلټنه.</translation>
+    </message>
+    <message>
+        <source>Encryption</source>
+        <translation>کوډ کول</translation>
     </message>
 </context>
 <context>
@@ -55165,6 +55201,14 @@ your account.</source>
         <source>The application %application_name% has requested access to this website on your behalf.</source>
         <translation>اپلیکېشن %application_name% ستاسو په استازیتوب د دغه وېبسایټ د لاسرسي غوښتنه کړې ده.</translation>
     </message>
+    <message>
+        <source>After you authorize it, you are sent back to %target.</source>
+        <translation>وروسته له دې چې اجازه ورکړئ، تاسو بېرته %target ته لېږل کېږئ.</translation>
+    </message>
+    <message>
+        <source>an app on this device</source>
+        <translation>په دې وسیله کې یو اپلیکېشن</translation>
+    </message>
 </context>
 <context>
     <name>extension/oauth/authorize</name>
@@ -62131,6 +62175,42 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>The endpoint URI must be an absolute address, such as https://app.example.com/callback.</source>
         <translation>د پای ټکي URI باید بشپړه پته وي، لکه https://app.example.com/callback.</translation>
+    </message>
+    <message>
+        <source>Client type</source>
+        <translation>د کلاینټ ډول</translation>
+    </message>
+    <message>
+        <source>Confidential: a server application that keeps a client secret</source>
+        <translation>محرم: د سرور اپلیکېشن چې د کلاینټ راز ساتي</translation>
+    </message>
+    <message>
+        <source>Public: a mobile, desktop or browser application without a secret</source>
+        <translation>عامه: د موبایل، ډیسکټاپ یا براوزر اپلیکېشن پرته له راز</translation>
+    </message>
+    <message>
+        <source>A public client has no secret and must sign users in with PKCE (S256). Choose it for apps installed on devices and for single-page web applications. The type cannot be changed later.</source>
+        <translation>عامه کلاینټ راز نه لري او باید کارنان د PKCE (S256) په مرسته ننباسي. دا په وسیلو کې نصب شویو اپلیکېشنونو او یو مخیزو وېب اپلیکېشنونو لپاره وټاکئ. ډول وروسته نشي بدلېدای.</translation>
+    </message>
+    <message>
+        <source>Leave empty for a random identifier. A public application that is the same everywhere, such as the Exponential App, uses a fixed one (exponential-app): 3 to 64 letters, digits, dots, hyphens or underscores.</source>
+        <translation>د تصادفي پېژندونکي لپاره تش یې پرېږدئ. یو عامه اپلیکېشن چې هر ځای یو شان وي، لکه Exponential App، ثابت پېژندونکی کاروي (exponential-app): له 3 تر 64 پورې توري، عددونه، ټکي، ليکې یا لاندې کرښې.</translation>
+    </message>
+    <message>
+        <source>Redirect URIs</source>
+        <translation>د بیا لارښوونې URIګانې</translation>
+    </message>
+    <message>
+        <source>One address per line. Authorization codes and tokens are only ever sent to one of these addresses, compared exactly; an http address on 127.0.0.1 or [::1] matches with any port (desktop applications). A public client may use https, a loopback address or a scheme in reverse domain order, such as com.example.app:/oauth/callback.</source>
+        <translation>په هره کرښه کې یو پته. د اجازې کوډونه او ټوکنونه یوازې دې پتو کې یوې ته لېږل کېږي، چې په دقیق ډول پرتله کېږي؛ په 127.0.0.1 یا [::1] د http پته له هر پورټ سره سمون لري (ډیسکټاپ اپلیکېشنونه). عامه کلاینټ کولای شي https، loopback پته یا د معکوس ډومېن په ترتیب سکیم وکاروي، لکه com.example.app:/oauth/callback.</translation>
+    </message>
+    <message>
+        <source>None: a public client (PKCE with S256)</source>
+        <translation>هېڅ: عامه کلاینټ (PKCE له S256 سره)</translation>
+    </message>
+    <message>
+        <source>Name the application, choose its type and give the addresses it receives users back at after they authorized it. Its client identifier and, for a confidential client, its secret are made when you store it, and shown on its page.</source>
+        <translation>اپلیکېشن ته نوم ورکړئ، ډول یې وټاکئ او هغه پتې ورکړئ چې کارنان له اجازې ورکولو وروسته ورته بېرته لېږي. د هغه د کلاینټ پېژندونکی او، د محرم کلاینټ لپاره، راز یې د ساتلو پر مهال جوړېږي او د هغه په پاڼه کې ښودل کېږي.</translation>
     </message>
 </context>
 <context>
@@ -87947,6 +88027,580 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>%name holds the edit lock until %expires. Your changes stay in your draft.</source>
         <translation>%name تر %expires پورې د سمون قلف لري. ستاسو بدلونونه ستاسو په مسوده کې پاتې کېږي.</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/encryption</name>
+    <message>
+        <source>%count checks failed</source>
+        <translation>%count ازموینې ناکامې شوې</translation>
+    </message>
+    <message>
+        <source>%count orders wait: ./console exp:encryption:shop:reencrypt --shop=%siteaccess --apply</source>
+        <translation>%count امرونه په تمه دي: ./console exp:encryption:shop:reencrypt --shop=%siteaccess --apply</translation>
+    </message>
+    <message>
+        <source>%count orders were rewritten.</source>
+        <translation>%count امرونه بیا ولیکل شول.</translation>
+    </message>
+    <message>
+        <source>%count records</source>
+        <translation>%count ریکارډونه</translation>
+    </message>
+    <message>
+        <source>%days days</source>
+        <translation>%days ورځې</translation>
+    </message>
+    <message>
+        <source>A notice with a link</source>
+        <translation>یو خبرتیا له لینک سره</translation>
+    </message>
+    <message>
+        <source>Account data: name, e-mail, addresses, phone, company, VAT id</source>
+        <translation>د حساب معلومات: نوم، برېښلیک، پتې، تلیفون، شرکت، د VAT شمېره</translation>
+    </message>
+    <message>
+        <source>Add a public key</source>
+        <translation>عامه کیلي ورزیاته کړئ</translation>
+    </message>
+    <message>
+        <source>Add the key</source>
+        <translation>کیلي ورزیاته کړئ</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>ټول</translation>
+    </message>
+    <message>
+        <source>An OpenPGP public key block, an SSH public key line (ssh-ed25519 or ssh-rsa) or an X.509 certificate (PEM). Never a private key.</source>
+        <translation>د OpenPGP عامه کیلي بلاک، د SSH عامه کیلي کرښه (ssh-ed25519 یا ssh-rsa) یا د X.509 سند (PEM). هېڅکله شخصي کیلي نه.</translation>
+    </message>
+    <message>
+        <source>As rendered</source>
+        <translation>لکه څنګه چې ښودل کېږي</translation>
+    </message>
+    <message>
+        <source>Attribute</source>
+        <translation>ځانګړنه</translation>
+    </message>
+    <message>
+        <source>Audit</source>
+        <translation>پلټنه</translation>
+    </message>
+    <message>
+        <source>Back up the secret store key</source>
+        <translation>د پټ زېرمتون کیلي بیک اپ کړئ</translation>
+    </message>
+    <message>
+        <source>Check</source>
+        <translation>کتل</translation>
+    </message>
+    <message>
+        <source>Choose a driver and a kind of key.</source>
+        <translation>یو چلوونکی او د کیلي ډول وټاکئ.</translation>
+    </message>
+    <message>
+        <source>Choose the kind of key and paste its public part.</source>
+        <translation>د کیلي ډول وټاکئ او عامه برخه یې ولګوئ.</translation>
+    </message>
+    <message>
+        <source>Class</source>
+        <translation>کلاس</translation>
+    </message>
+    <message>
+        <source>Class attributes, form submissions and values of extensions stored encrypted, readable only with the policy encryption/decrypt. The keys live in the secret store.</source>
+        <translation>د کلاس ځانګړنې، د فورمو سپارنې او د غځونو ارزښتونه کوډ شوي خوندي کېږي، یوازې د encryption/decrypt تګلارې سره د لوستلو وړ دي. کیلي په پټ زېرمتون کې دي.</translation>
+    </message>
+    <message>
+        <source>Context</source>
+        <translation>شرایط</translation>
+    </message>
+    <message>
+        <source>Create the tables</source>
+        <translation>جدولونه جوړ کړئ</translation>
+    </message>
+    <message>
+        <source>Default driver</source>
+        <translation>تلواله چلوونکی</translation>
+    </message>
+    <message>
+        <source>Detail</source>
+        <translation>تفصیل</translation>
+    </message>
+    <message>
+        <source>Does</source>
+        <translation>څه کوي</translation>
+    </message>
+    <message>
+        <source>Driver</source>
+        <translation>چلوونکی</translation>
+    </message>
+    <message>
+        <source>Drivers</source>
+        <translation>چلوونکي</translation>
+    </message>
+    <message>
+        <source>E-mail search</source>
+        <translation>د برېښلیک لټون</translation>
+    </message>
+    <message>
+        <source>Encrypt the orders of this siteaccess</source>
+        <translation>د دې سایټ لاسرسي امرونه کوډ کړئ</translation>
+    </message>
+    <message>
+        <source>Encrypted class attributes</source>
+        <translation>کوډ شوې د کلاس ځانګړنې</translation>
+    </message>
+    <message>
+        <source>Encryption</source>
+        <translation>کوډ کول</translation>
+    </message>
+    <message>
+        <source>Encryption audit</source>
+        <translation>د کوډ کولو پلټنه</translation>
+    </message>
+    <message>
+        <source>Enter your password to change the shop encryption.</source>
+        <translation>د هټۍ د کوډ کولو بدلولو لپاره خپل پټنوم ولیکئ.</translation>
+    </message>
+    <message>
+        <source>Every check passed</source>
+        <translation>ټولې ازموینې بریالۍ شوې</translation>
+    </message>
+    <message>
+        <source>Exact match only (customer list and lookups keep working)</source>
+        <translation>یوازې دقیق سمون (د پېرودونکو لېست او لټونونه کار کوي)</translation>
+    </message>
+    <message>
+        <source>Extra data of the account handler</source>
+        <translation>د حساب سمبالوونکي اضافي معلومات</translation>
+    </message>
+    <message>
+        <source>Fields</source>
+        <translation>ساحې</translation>
+    </message>
+    <message>
+        <source>Fingerprint</source>
+        <translation>ګوتنښه</translation>
+    </message>
+    <message>
+        <source>Id</source>
+        <translation>پېژند</translation>
+    </message>
+    <message>
+        <source>If I switch it off: yes, decrypt the stored orders of this siteaccess</source>
+        <translation>که یې بند کړم: هو، د دې سایټ لاسرسي خوندي شوي امرونه ډیکوډ کړئ</translation>
+    </message>
+    <message>
+        <source>Key</source>
+        <translation>کیلي</translation>
+    </message>
+    <message>
+        <source>Key pair</source>
+        <translation>د کیلي جوړه</translation>
+    </message>
+    <message>
+        <source>Keys</source>
+        <translation>کیلي ګانې</translation>
+    </message>
+    <message>
+        <source>Keys made, settings changed, values re-encrypted, and a summary of the decryptions of each request. Never a value, a key or an envelope. The same lines are in %file.</source>
+        <translation>جوړې شوې کیلي، بدل شوي تنظیمات، بیا کوډ شوي ارزښتونه، او د هرې غوښتنې د ډیکوډونو لنډیز. هېڅکله ارزښت، کیلي یا لفافه نه. همدا کرښې په %file کې هم دي.</translation>
+    </message>
+    <message>
+        <source>Kind</source>
+        <translation>ډول</translation>
+    </message>
+    <message>
+        <source>Label</source>
+        <translation>لېبل</translation>
+    </message>
+    <message>
+        <source>Made</source>
+        <translation>جوړ شوی</translation>
+    </message>
+    <message>
+        <source>Make a key</source>
+        <translation>یوه کیلي جوړه کړئ</translation>
+    </message>
+    <message>
+        <source>Make the key</source>
+        <translation>کیلي جوړه کړئ</translation>
+    </message>
+    <message>
+        <source>My encryption keys</source>
+        <translation>زما د کوډ کولو کیلي</translation>
+    </message>
+    <message>
+        <source>No class attribute is encrypted yet.</source>
+        <translation>تر اوسه د کلاس هېڅ ځانګړنه کوډ شوې نه ده.</translation>
+    </message>
+    <message>
+        <source>No key yet. The site key is made on the first encryption.</source>
+        <translation>تر اوسه کیلي نشته. د سایټ کیلي په لومړي کوډ کولو جوړېږي.</translation>
+    </message>
+    <message>
+        <source>No record yet.</source>
+        <translation>تر اوسه ریکارډ نشته.</translation>
+    </message>
+    <message>
+        <source>Not a public key of that kind.</source>
+        <translation>د هغه ډول عامه کیلي نه ده.</translation>
+    </message>
+    <message>
+        <source>Not kept</source>
+        <translation>نه ساتل کېږي</translation>
+    </message>
+    <message>
+        <source>Noted: the secret store key is backed up.</source>
+        <translation>ثبت شو: د پټ زېرمتون کیلي بیک اپ شوې ده.</translation>
+    </message>
+    <message>
+        <source>Operation</source>
+        <translation>عملیه</translation>
+    </message>
+    <message>
+        <source>Option texts of basket and order items (e.g. an engraving)</source>
+        <translation>د ټوکرۍ او امر توکو د انتخاب متنونه (لکه کنده کاري)</translation>
+    </message>
+    <message>
+        <source>Order mails</source>
+        <translation>د امر برېښلیکونه</translation>
+    </message>
+    <message>
+        <source>Order mails to receivers without a key</source>
+        <translation>پرته له کیلي ترلاسه کوونکو ته د امر برېښلیکونه</translation>
+    </message>
+    <message>
+        <source>Owner</source>
+        <translation>خاوند</translation>
+    </message>
+    <message>
+        <source>PHP</source>
+        <translation>PHP</translation>
+    </message>
+    <message>
+        <source>Pages with decrypted values</source>
+        <translation>هغه پاڼې چې ډیکوډ شوي ارزښتونه لري</translation>
+    </message>
+    <message>
+        <source>Public key</source>
+        <translation>عامه کیلي</translation>
+    </message>
+    <message>
+        <source>Remove personal data after (days, 0: keep)</source>
+        <translation>شخصي معلومات لرې کړئ وروسته له (ورځې، 0: وساتئ)</translation>
+    </message>
+    <message>
+        <source>Result</source>
+        <translation>پایله</translation>
+    </message>
+    <message>
+        <source>Retention</source>
+        <translation>ساتنه</translation>
+    </message>
+    <message>
+        <source>Retire</source>
+        <translation>تقاعد</translation>
+    </message>
+    <message>
+        <source>Revoke</source>
+        <translation>لغوه کول</translation>
+    </message>
+    <message>
+        <source>Run the self-test</source>
+        <translation>ځان ازموینه وچلوئ</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>خوندي کول</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>لټون</translation>
+    </message>
+    <message>
+        <source>Secret</source>
+        <translation>پټ</translation>
+    </message>
+    <message>
+        <source>Secret parts are in the secret store and never shown. A retired key still decrypts what it encrypted.</source>
+        <translation>پټې برخې په پټ زېرمتون کې دي او هېڅکله نه ښودل کېږي. تقاعد شوې کیلي لا هم هغه څه ډیکوډ کوي چې کوډ کړي یې دي.</translation>
+    </message>
+    <message>
+        <source>Secret store</source>
+        <translation>پټ زېرمتون</translation>
+    </message>
+    <message>
+        <source>Secret: encrypts and decrypts (the site key). Key pair: anyone with the public part encrypts, only this site decrypts. Signing: signatures.</source>
+        <translation>پټ: کوډ او ډیکوډ کوي (د سایټ کیلي). د کیلي جوړه: هر څوک چې عامه برخه لري کوډ کوي، یوازې دا سایټ ډیکوډ کوي. لاسلیک: لاسلیکونه.</translation>
+    </message>
+    <message>
+        <source>Self-test</source>
+        <translation>ځان ازموینه</translation>
+    </message>
+    <message>
+        <source>Setup</source>
+        <translation>جوړونه</translation>
+    </message>
+    <message>
+        <source>Shop encryption</source>
+        <translation>د هټۍ کوډ کول</translation>
+    </message>
+    <message>
+        <source>Shop encryption of %siteaccess</source>
+        <translation>د %siteaccess د هټۍ کوډ کول</translation>
+    </message>
+    <message>
+        <source>Signing</source>
+        <translation>لاسلیک</translation>
+    </message>
+    <message>
+        <source>Site key</source>
+        <translation>د سایټ کیلي</translation>
+    </message>
+    <message>
+        <source>Siteaccess</source>
+        <translation>د سایټ لاسرسی</translation>
+    </message>
+    <message>
+        <source>Siteaccesses</source>
+        <translation>د سایټ لاسرسي</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>حالت</translation>
+    </message>
+    <message>
+        <source>Switching off decrypts the stored orders of %siteaccess. Tick the confirmation to do it.</source>
+        <translation>بندول د %siteaccess خوندي شوي امرونه ډیکوډ کوي. د دې کولو لپاره تایید په نښه کړئ.</translation>
+    </message>
+    <message>
+        <source>Switching on encrypts the existing orders too, in the background when the job queue runs. Payment gateways and order mails get the order before it is stored.</source>
+        <translation>فعالول موجود امرونه هم کوډ کوي، په شالید کې کله چې د کار کتار چلېږي. د تادیې دروازې او د امر برېښلیکونه امر د خوندي کېدو مخکې ترلاسه کوي.</translation>
+    </message>
+    <message>
+        <source>Tables are missing</source>
+        <translation>جدولونه نشته</translation>
+    </message>
+    <message>
+        <source>That is a private key. Paste only the public key; keep the private key to yourself.</source>
+        <translation>دا شخصي کیلي ده. یوازې عامه کیلي ولګوئ؛ شخصي کیلي له ځانه سره وساتئ.</translation>
+    </message>
+    <message>
+        <source>The encryption system needs its tables and the secret store. ./console exp:upgrade --apply creates them, or:</source>
+        <translation>د کوډ کولو سیسټم خپلو جدولونو او پټ زېرمتون ته اړتیا لري. ./console exp:upgrade --apply یې جوړوي، یا:</translation>
+    </message>
+    <message>
+        <source>The existing orders are rewritten in the background (Setup &gt; Job queue).</source>
+        <translation>موجود امرونه په شالید کې بیا لیکل کېږي (جوړونه &gt; د کار کتار).</translation>
+    </message>
+    <message>
+        <source>The key %id is retired: it still decrypts what it encrypted, nothing new is encrypted with it.</source>
+        <translation>کیلي %id تقاعد شوه: لا هم هغه څه ډیکوډ کوي چې کوډ کړي یې دي، هېڅ نوی شی پرې نه کوډ کېږي.</translation>
+    </message>
+    <message>
+        <source>The key %id was added.</source>
+        <translation>کیلي %id ورزیاته شوه.</translation>
+    </message>
+    <message>
+        <source>The key %id was made. Its secret part is in the secret store: back up the secret store key with the database.</source>
+        <translation>کیلي %id جوړه شوه. پټه برخه یې په پټ زېرمتون کې ده: د پټ زېرمتون کیلي د ډیټابېس سره بیک اپ کړئ.</translation>
+    </message>
+    <message>
+        <source>The key %id was revoked: nothing is encrypted to it any more.</source>
+        <translation>کیلي %id لغوه شوه: نور هېڅ شی ورته نه کوډ کېږي.</translation>
+    </message>
+    <message>
+        <source>The key %key was made automatically. Every encrypted value depends on the secret store key (EXP_SECRET_KEY or var/secrets/exp_secret.key): keep a copy of it with every database backup, in a safe place of its own.</source>
+        <translation>کیلي %key په اتومات ډول جوړه شوه. هر کوډ شوی ارزښت د پټ زېرمتون په کیلي (EXP_SECRET_KEY یا var/secrets/exp_secret.key) پورې تړلی دی: د هر ډیټابېس بیک اپ سره یې یوه کاپي په یو جلا خوندي ځای کې وساتئ.</translation>
+    </message>
+    <message>
+        <source>The key could not be kept.</source>
+        <translation>کیلي ونه ساتل شوه.</translation>
+    </message>
+    <message>
+        <source>The key could not be made: %reason</source>
+        <translation>کیلي جوړه نه شوه: %reason</translation>
+    </message>
+    <message>
+        <source>The key is backed up</source>
+        <translation>کیلي بیک اپ شوې ده</translation>
+    </message>
+    <message>
+        <source>The personal data of the orders of a shop siteaccess stored encrypted under its own key. Off by default; one switch per siteaccess.</source>
+        <translation>د هټۍ د سایټ لاسرسي د امرونو شخصي معلومات د هغې په خپله کیلي کوډ شوي خوندي کېږي. په تلواله ډول بند؛ د هر سایټ لاسرسي لپاره یو سویچ.</translation>
+    </message>
+    <message>
+        <source>The settings could not be written: %reason</source>
+        <translation>تنظیمات ونه لیکل شول: %reason</translation>
+    </message>
+    <message>
+        <source>The shop encryption of %siteaccess was saved.</source>
+        <translation>د %siteaccess د هټۍ کوډ کول خوندي شو.</translation>
+    </message>
+    <message>
+        <source>The siteaccess’s own key (made on first use)</source>
+        <translation>د سایټ لاسرسي خپله کیلي (په لومړي کارونې جوړېږي)</translation>
+    </message>
+    <message>
+        <source>The table exp_encryption_audit is missing: ./console exp:upgrade --apply.</source>
+        <translation>جدول exp_encryption_audit نشته: ./console exp:upgrade --apply.</translation>
+    </message>
+    <message>
+        <source>The tables were created.</source>
+        <translation>جدولونه جوړ شول.</translation>
+    </message>
+    <message>
+        <source>Tick the box beside the key to retire it.</source>
+        <translation>د کیلي تر څنګ بکس په نښه کړئ ترڅو تقاعد شي.</translation>
+    </message>
+    <message>
+        <source>Time</source>
+        <translation>وخت</translation>
+    </message>
+    <message>
+        <source>Turned on with the Encrypt checkbox of the class edit. ./console exp:encryption:reencrypt --class-attribute=&lt;id&gt; --apply encrypts the values stored before.</source>
+        <translation>د کلاس سمون کې د کوډ کولو چک بکس سره فعالېږي. ./console exp:encryption:reencrypt --class-attribute=&lt;id&gt; --apply مخکې خوندي شوي ارزښتونه کوډ کوي.</translation>
+    </message>
+    <message>
+        <source>User</source>
+        <translation>کارن</translation>
+    </message>
+    <message>
+        <source>Uses</source>
+        <translation>کاروي</translation>
+    </message>
+    <message>
+        <source>Values</source>
+        <translation>ارزښتونه</translation>
+    </message>
+    <message>
+        <source>When</source>
+        <translation>کله</translation>
+    </message>
+    <message>
+        <source>Yes, retire %id</source>
+        <translation>هو، %id تقاعد کړئ</translation>
+    </message>
+    <message>
+        <source>You have no key yet.</source>
+        <translation>تاسو تر اوسه کیلي نه لرئ.</translation>
+    </message>
+    <message>
+        <source>Your password (verify it’s you)</source>
+        <translation>ستاسو پټنوم (تایید کړئ چې تاسو یاست)</translation>
+    </message>
+    <message>
+        <source>Your public keys: mail and values for you are encrypted to them, and only you can read them with your private key.</source>
+        <translation>ستاسو عامه کیلي: تاسو ته برېښلیکونه او ارزښتونه دوی ته کوډ کېږي، او یوازې تاسو یې د خپلې شخصي کیلي سره لوستلی شئ.</translation>
+    </message>
+    <message>
+        <source>active</source>
+        <translation>فعال</translation>
+    </message>
+    <message>
+        <source>and the table exp_encryption_audit</source>
+        <translation>او جدول exp_encryption_audit</translation>
+    </message>
+    <message>
+        <source>as rendered</source>
+        <translation>لکه څنګه چې ښودل کېږي</translation>
+    </message>
+    <message>
+        <source>available</source>
+        <translation>شته</translation>
+    </message>
+    <message>
+        <source>cached like any page</source>
+        <translation>د هرې پاڼې په څېر کش کېږي</translation>
+    </message>
+    <message>
+        <source>encrypted or notice</source>
+        <translation>کوډ شوی یا خبرتیا</translation>
+    </message>
+    <message>
+        <source>exact match only</source>
+        <translation>یوازې دقیق سمون</translation>
+    </message>
+    <message>
+        <source>fail</source>
+        <translation>ناکام</translation>
+    </message>
+    <message>
+        <source>kept</source>
+        <translation>ساتل کېږي</translation>
+    </message>
+    <message>
+        <source>kept by no cache</source>
+        <translation>هېڅ کش یې نه ساتي</translation>
+    </message>
+    <message>
+        <source>kept by the browser only</source>
+        <translation>یوازې براوزر یې ساتي</translation>
+    </message>
+    <message>
+        <source>key file</source>
+        <translation>د کیلي فایل</translation>
+    </message>
+    <message>
+        <source>made on the first encryption</source>
+        <translation>په لومړي کوډ کولو جوړېږي</translation>
+    </message>
+    <message>
+        <source>missing</source>
+        <translation>نشته</translation>
+    </message>
+    <message>
+        <source>not available</source>
+        <translation>شتون نه لري</translation>
+    </message>
+    <message>
+        <source>not indexed</source>
+        <translation>نه لیکل کېږي</translation>
+    </message>
+    <message>
+        <source>off</source>
+        <translation>بند</translation>
+    </message>
+    <message>
+        <source>off: nothing new is encrypted</source>
+        <translation>بند: هېڅ نوی شی نه کوډ کېږي</translation>
+    </message>
+    <message>
+        <source>on</source>
+        <translation>فعال</translation>
+    </message>
+    <message>
+        <source>pass</source>
+        <translation>بریالی</translation>
+    </message>
+    <message>
+        <source>plain text</source>
+        <translation>ساده متن</translation>
+    </message>
+    <message>
+        <source>ready</source>
+        <translation>چمتو</translation>
+    </message>
+    <message>
+        <source>retired</source>
+        <translation>تقاعد شوی</translation>
+    </message>
+    <message>
+        <source>revoked</source>
+        <translation>لغوه شوی</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/encryption</name>
+    <message>
+        <source>This value is encrypted. Sign in to read it: %url</source>
+        <translation>دا ارزښت کوډ شوی دی. د لوستلو لپاره ننوځئ: %url</translation>
+    </message>
+    <message>
+        <source>Your order %number was received. Its details are kept encrypted; read them after signing in: %url</source>
+        <translation>ستاسو امر %number ترلاسه شو. تفصیلات یې کوډ شوي ساتل کېږي؛ له ننوتلو وروسته یې ولولئ: %url</translation>
     </message>
 </context>
 </TS>

@@ -92,6 +92,9 @@ class Edit extends \Exponential\Runnable\ModuleView
         if ( $http->hasPostVariable( 'DiscardButton' ) )
         {
             $http->removeSessionVariable( 'ClassCanStoreTicket' );
+            // the "Encrypt" settings of the discarded draft go with it (expEncryption)
+            if ( class_exists( 'expEncryptionAttributeSettings' ) )
+                \expEncryptionAttributeSettings::discardDraft( $ClassID );
             $class->setVersion( \eZContentClass::VERSION_STATUS_TEMPORARY );
             $class->remove( true, \eZContentClass::VERSION_STATUS_TEMPORARY );
             \eZContentClassClassGroup::removeClassMembers( $ClassID, \eZContentClass::VERSION_STATUS_TEMPORARY );
@@ -1062,6 +1065,8 @@ class Edit extends \Exponential\Runnable\ModuleView
                 if ( $dataType = $attribute->dataType() )
                 {
                     $dataType->fetchClassAttributeHTTPInput( $http, 'ContentClass', $attribute );
+                    // the "Encrypt" checkbox of the attribute (expEncryption), for every datatype that supports it
+                    $dataType->fetchClassAttributeEncryptionHTTPInput( $http, 'ContentClass', $attribute );
                 }
                 else
                 {

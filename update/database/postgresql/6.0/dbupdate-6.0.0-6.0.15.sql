@@ -964,6 +964,24 @@ $$;
 ALTER TABLE ezprest_authcode ADD COLUMN IF NOT EXISTS code_challenge character varying(128);
 ALTER TABLE ezprest_authcode ADD COLUMN IF NOT EXISTS code_challenge_method character varying(10);
 
+--
+-- OAuth for public and native applications (6.0.15, doc/eng-us/headless/oauth-for-apps.md):
+-- ezprest_clients.redirect_uris, the redirect URIs of a client, one per line (endpoint_uri keeps the first);
+-- ezprest_authcode.redirect_uri, the redirect_uri a code was issued for, which the token request must repeat;
+-- ezprest_token_rotated, the SHA-256 hashes of refresh tokens that were rotated, so their reuse is detected.
+-- Without them the OAuth server issues no code and the oauthadmin pages cannot store a client.
+--
+ALTER TABLE ezprest_clients ADD COLUMN IF NOT EXISTS redirect_uris text;
+ALTER TABLE ezprest_authcode ADD COLUMN IF NOT EXISTS redirect_uri text;
+CREATE TABLE IF NOT EXISTS ezprest_token_rotated (
+    client_id character varying(200) DEFAULT ''::character varying NOT NULL,
+    expirytime bigint DEFAULT '0' NOT NULL,
+    id character varying(200) DEFAULT ''::character varying NOT NULL,
+    user_id integer DEFAULT 0 NOT NULL,
+    CONSTRAINT ezprest_token_rotated_pkey PRIMARY KEY (id)
+);
+CREATE INDEX IF NOT EXISTS token_rotated_expirytime ON ezprest_token_rotated USING btree (expirytime);
+
 -- Passkeys (doc/eng-us/guides/passkeys.md).
 --
 -- One row per passkey (WebAuthn credential) a user registered on user/passkeys. credential_id
@@ -1427,6 +1445,83 @@ BEGIN
         ALTER TABLE ONLY expusernotif_delivery ADD CONSTRAINT expusernotif_delivery_pkey PRIMARY KEY ( id );
         CREATE INDEX expusernotif_dlv_state ON expusernotif_delivery USING btree ( state, siteaccess, created );
         CREATE INDEX expusernotif_dlv_notif ON expusernotif_delivery USING btree ( notification_id );
+    END IF;
+END
+$$;
+
+-- The kernel's encryption system (expEncryption): keys, the settings of encrypted attributes, the audit.
+DO $$
+BEGIN
+    IF NOT EXISTS ( SELECT 1 FROM information_schema.tables WHERE table_schema = current_schema() AND table_name = 'exp_encryption_key' ) THEN
+        IF NOT EXISTS ( SELECT 1 FROM information_schema.sequences WHERE sequence_schema = current_schema() AND sequence_name = 'exp_encryption_key_id_seq' ) THEN
+            CREATE SEQUENCE exp_encryption_key_id_seq START 1 INCREMENT 1 MAXVALUE 9223372036854775807 MINVALUE 1 CACHE 1;
+        END IF;
+        CREATE TABLE exp_encryption_key (
+          algorithm character varying(48) DEFAULT ''::character varying NOT NULL,
+          created integer DEFAULT 0 NOT NULL,
+          creator_id integer DEFAULT 0 NOT NULL,
+          driver character varying(32) DEFAULT ''::character varying NOT NULL,
+          fingerprint character varying(128) DEFAULT ''::character varying NOT NULL,
+          id integer DEFAULT nextval('exp_encryption_key_id_seq'::text) NOT NULL,
+          key_id character varying(64) DEFAULT ''::character varying NOT NULL,
+          kind character varying(16) DEFAULT ''::character varying NOT NULL,
+          label character varying(255) DEFAULT ''::character varying NOT NULL,
+          modified integer DEFAULT 0 NOT NULL,
+          "owner" character varying(64) DEFAULT 'site'::character varying NOT NULL,
+          public_key text,
+          secret_name character varying(128) DEFAULT ''::character varying NOT NULL,
+          status character varying(16) DEFAULT 'active'::character varying NOT NULL
+        );
+        ALTER TABLE ONLY exp_encryption_key ADD CONSTRAINT exp_encryption_key_pkey PRIMARY KEY ( id );
+        CREATE UNIQUE INDEX exp_encryption_key_key_id ON exp_encryption_key USING btree ( key_id );
+        CREATE INDEX exp_encryption_key_owner ON exp_encryption_key USING btree ( "owner", status );
+    END IF;
+END
+$$;
+DO $$
+BEGIN
+    IF NOT EXISTS ( SELECT 1 FROM information_schema.tables WHERE table_schema = current_schema() AND table_name = 'exp_encryption_setting' ) THEN
+        IF NOT EXISTS ( SELECT 1 FROM information_schema.sequences WHERE sequence_schema = current_schema() AND sequence_name = 'exp_encryption_setting_id_seq' ) THEN
+            CREATE SEQUENCE exp_encryption_setting_id_seq START 1 INCREMENT 1 MAXVALUE 9223372036854775807 MINVALUE 1 CACHE 1;
+        END IF;
+        CREATE TABLE exp_encryption_setting (
+          id integer DEFAULT nextval('exp_encryption_setting_id_seq'::text) NOT NULL,
+          modified integer DEFAULT 0 NOT NULL,
+          modifier_id integer DEFAULT 0 NOT NULL,
+          ref_id integer DEFAULT 0 NOT NULL,
+          scope character varying(32) DEFAULT ''::character varying NOT NULL,
+          settings text,
+          version integer DEFAULT 0 NOT NULL
+        );
+        ALTER TABLE ONLY exp_encryption_setting ADD CONSTRAINT exp_encryption_setting_pkey PRIMARY KEY ( id );
+        CREATE UNIQUE INDEX exp_encryption_setting_ref ON exp_encryption_setting USING btree ( scope, ref_id, version );
+    END IF;
+END
+$$;
+DO $$
+BEGIN
+    IF NOT EXISTS ( SELECT 1 FROM information_schema.tables WHERE table_schema = current_schema() AND table_name = 'exp_encryption_audit' ) THEN
+        IF NOT EXISTS ( SELECT 1 FROM information_schema.sequences WHERE sequence_schema = current_schema() AND sequence_name = 'exp_encryption_audit_id_seq' ) THEN
+            CREATE SEQUENCE exp_encryption_audit_id_seq START 1 INCREMENT 1 MAXVALUE 9223372036854775807 MINVALUE 1 CACHE 1;
+        END IF;
+        CREATE TABLE exp_encryption_audit (
+          context character varying(64) DEFAULT ''::character varying NOT NULL,
+          created integer DEFAULT 0 NOT NULL,
+          details text,
+          driver character varying(32) DEFAULT ''::character varying NOT NULL,
+          id integer DEFAULT nextval('exp_encryption_audit_id_seq'::text) NOT NULL,
+          ip_hash character varying(64) DEFAULT ''::character varying NOT NULL,
+          item_count integer DEFAULT 0 NOT NULL,
+          key_id character varying(64) DEFAULT ''::character varying NOT NULL,
+          object_id integer DEFAULT 0 NOT NULL,
+          operation character varying(32) DEFAULT ''::character varying NOT NULL,
+          result character varying(16) DEFAULT ''::character varying NOT NULL,
+          siteaccess character varying(64) DEFAULT ''::character varying NOT NULL,
+          user_id integer DEFAULT 0 NOT NULL
+        );
+        ALTER TABLE ONLY exp_encryption_audit ADD CONSTRAINT exp_encryption_audit_pkey PRIMARY KEY ( id );
+        CREATE INDEX exp_encryption_audit_created ON exp_encryption_audit USING btree ( created );
+        CREATE INDEX exp_encryption_audit_op ON exp_encryption_audit USING btree ( operation, created );
     END IF;
 END
 $$;

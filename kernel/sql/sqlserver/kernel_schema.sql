@@ -1049,6 +1049,7 @@ CREATE TABLE ezprest_authcode (
   code_challenge_method NVARCHAR(10) CONSTRAINT [DF_ezprest_authcode_code_challenge_method] DEFAULT NULL NULL,
   expirytime BIGINT CONSTRAINT [DF_ezprest_authcode_expirytime] DEFAULT 0 NOT NULL,
   id NVARCHAR(200) CONSTRAINT [DF_ezprest_authcode_id] DEFAULT N'' NOT NULL,
+  redirect_uri NVARCHAR(MAX) NULL,
   scope NVARCHAR(200) CONSTRAINT [DF_ezprest_authcode_scope] DEFAULT NULL NULL,
   user_id INT CONSTRAINT [DF_ezprest_authcode_user_id] DEFAULT 0 NOT NULL
 );
@@ -1073,6 +1074,7 @@ CREATE TABLE ezprest_clients (
   id INT IDENTITY(1,1) NOT NULL,
   name NVARCHAR(100) CONSTRAINT [DF_ezprest_clients_name] DEFAULT NULL NULL,
   owner_id INT CONSTRAINT [DF_ezprest_clients_owner_id] DEFAULT 0 NOT NULL,
+  redirect_uris NVARCHAR(MAX) NULL,
   updated INT CONSTRAINT [DF_ezprest_clients_updated] DEFAULT 0 NOT NULL,
   version INT CONSTRAINT [DF_ezprest_clients_version] DEFAULT 0 NOT NULL
 );
@@ -1089,6 +1091,15 @@ CREATE TABLE ezprest_token (
 );
 ALTER TABLE ezprest_token ADD CONSTRAINT [PK_ezprest_token] PRIMARY KEY (id);
 CREATE INDEX [token_client_id] ON ezprest_token (client_id);
+
+CREATE TABLE ezprest_token_rotated (
+  client_id NVARCHAR(200) CONSTRAINT [DF_ezprest_token_rotated_client_id] DEFAULT N'' NOT NULL,
+  expirytime BIGINT CONSTRAINT [DF_ezprest_token_rotated_expirytime] DEFAULT 0 NOT NULL,
+  id NVARCHAR(200) CONSTRAINT [DF_ezprest_token_rotated_id] DEFAULT N'' NOT NULL,
+  user_id INT CONSTRAINT [DF_ezprest_token_rotated_user_id] DEFAULT 0 NOT NULL
+);
+ALTER TABLE ezprest_token_rotated ADD CONSTRAINT [PK_ezprest_token_rotated] PRIMARY KEY (id);
+CREATE INDEX [token_rotated_expirytime] ON ezprest_token_rotated (expirytime);
 
 CREATE TABLE expapikey (
   created INT CONSTRAINT [DF_expapikey_created] DEFAULT 0 NOT NULL,
@@ -2045,3 +2056,54 @@ CREATE TABLE exp_urlmap_batch_item (
 );
 ALTER TABLE exp_urlmap_batch_item ADD CONSTRAINT [PK_exp_urlmap_batch_item] PRIMARY KEY (id);
 CREATE INDEX [exp_urlmap_batch_item_batch] ON exp_urlmap_batch_item (batch_id, seq);
+
+CREATE TABLE exp_encryption_key (
+  algorithm NVARCHAR(48) CONSTRAINT [DF_exp_encryption_key_algorithm] DEFAULT N'' NOT NULL,
+  created INT CONSTRAINT [DF_exp_encryption_key_created] DEFAULT 0 NOT NULL,
+  creator_id INT CONSTRAINT [DF_exp_encryption_key_creator_id] DEFAULT 0 NOT NULL,
+  driver NVARCHAR(32) CONSTRAINT [DF_exp_encryption_key_driver] DEFAULT N'' NOT NULL,
+  fingerprint NVARCHAR(128) CONSTRAINT [DF_exp_encryption_key_fingerprint] DEFAULT N'' NOT NULL,
+  id INT IDENTITY(1,1) NOT NULL,
+  key_id NVARCHAR(64) CONSTRAINT [DF_exp_encryption_key_key_id] DEFAULT N'' NOT NULL,
+  kind NVARCHAR(16) CONSTRAINT [DF_exp_encryption_key_kind] DEFAULT N'' NOT NULL,
+  label NVARCHAR(255) CONSTRAINT [DF_exp_encryption_key_label] DEFAULT N'' NOT NULL,
+  modified INT CONSTRAINT [DF_exp_encryption_key_modified] DEFAULT 0 NOT NULL,
+  owner NVARCHAR(64) CONSTRAINT [DF_exp_encryption_key_owner] DEFAULT N'site' NOT NULL,
+  public_key NVARCHAR(MAX) NULL,
+  secret_name NVARCHAR(128) CONSTRAINT [DF_exp_encryption_key_secret_name] DEFAULT N'' NOT NULL,
+  status NVARCHAR(16) CONSTRAINT [DF_exp_encryption_key_status] DEFAULT N'active' NOT NULL
+);
+ALTER TABLE exp_encryption_key ADD CONSTRAINT [PK_exp_encryption_key] PRIMARY KEY (id);
+CREATE UNIQUE INDEX [exp_encryption_key_key_id] ON exp_encryption_key (key_id);
+CREATE INDEX [exp_encryption_key_owner] ON exp_encryption_key (owner, status);
+
+CREATE TABLE exp_encryption_setting (
+  id INT IDENTITY(1,1) NOT NULL,
+  modified INT CONSTRAINT [DF_exp_encryption_setting_modified] DEFAULT 0 NOT NULL,
+  modifier_id INT CONSTRAINT [DF_exp_encryption_setting_modifier_id] DEFAULT 0 NOT NULL,
+  ref_id INT CONSTRAINT [DF_exp_encryption_setting_ref_id] DEFAULT 0 NOT NULL,
+  scope NVARCHAR(32) CONSTRAINT [DF_exp_encryption_setting_scope] DEFAULT N'' NOT NULL,
+  settings NVARCHAR(MAX) NULL,
+  version INT CONSTRAINT [DF_exp_encryption_setting_version] DEFAULT 0 NOT NULL
+);
+ALTER TABLE exp_encryption_setting ADD CONSTRAINT [PK_exp_encryption_setting] PRIMARY KEY (id);
+CREATE UNIQUE INDEX [exp_encryption_setting_ref] ON exp_encryption_setting (scope, ref_id, version);
+
+CREATE TABLE exp_encryption_audit (
+  context NVARCHAR(64) CONSTRAINT [DF_exp_encryption_audit_context] DEFAULT N'' NOT NULL,
+  created INT CONSTRAINT [DF_exp_encryption_audit_created] DEFAULT 0 NOT NULL,
+  details NVARCHAR(MAX) NULL,
+  driver NVARCHAR(32) CONSTRAINT [DF_exp_encryption_audit_driver] DEFAULT N'' NOT NULL,
+  id INT IDENTITY(1,1) NOT NULL,
+  ip_hash NVARCHAR(64) CONSTRAINT [DF_exp_encryption_audit_ip_hash] DEFAULT N'' NOT NULL,
+  item_count INT CONSTRAINT [DF_exp_encryption_audit_item_count] DEFAULT 0 NOT NULL,
+  key_id NVARCHAR(64) CONSTRAINT [DF_exp_encryption_audit_key_id] DEFAULT N'' NOT NULL,
+  object_id INT CONSTRAINT [DF_exp_encryption_audit_object_id] DEFAULT 0 NOT NULL,
+  operation NVARCHAR(32) CONSTRAINT [DF_exp_encryption_audit_operation] DEFAULT N'' NOT NULL,
+  result NVARCHAR(16) CONSTRAINT [DF_exp_encryption_audit_result] DEFAULT N'' NOT NULL,
+  siteaccess NVARCHAR(64) CONSTRAINT [DF_exp_encryption_audit_siteaccess] DEFAULT N'' NOT NULL,
+  user_id INT CONSTRAINT [DF_exp_encryption_audit_user_id] DEFAULT 0 NOT NULL
+);
+ALTER TABLE exp_encryption_audit ADD CONSTRAINT [PK_exp_encryption_audit] PRIMARY KEY (id);
+CREATE INDEX [exp_encryption_audit_created] ON exp_encryption_audit (created);
+CREATE INDEX [exp_encryption_audit_op] ON exp_encryption_audit (operation, created);

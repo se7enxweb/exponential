@@ -676,6 +676,34 @@
         <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
         <translation>འགྲིག ཨེབ་པ་ཅིན་ ས་སྒོ་འདི་ཚུ་རིགས་ནང་ལས་ཐོན་འགྱོཝ་ཨིན། ནང་དོན་ API དང་ GraphQL གི་མཁོ་མངགས་པ་ཚུ་གིས་ འདི་ཚུ་ འཐོན་རིམ་ཤུལ་མམ་ཚུན་ null ལྷག་མི་ རྙིངམ་ཐལ་བའི་ས་སྒོ་སྦེ་བཞག་འོང་། དེ་ལས་ མེདཔ་ཐལ་འོང་:</translation>
     </message>
+    <message>
+        <source>Encrypt</source>
+        <translation>གསང་སྒྲིག་འབད།</translation>
+    </message>
+    <message>
+        <source>Exact match only</source>
+        <translation>ཏག་ཏག་མཐུན་པ་རྐྱངམ་ཅིག</translation>
+    </message>
+    <message>
+        <source>Not indexed</source>
+        <translation>ཟུར་ཐོ་མ་བཀོད།</translation>
+    </message>
+    <message>
+        <source>Plain text (the index is not encrypted)</source>
+        <translation>ཚིག་ཡིག་རྐྱང་པ། (ཟུར་ཐོ་གསང་སྒྲིག་མ་འབད།)</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>འཚོལ།</translation>
+    </message>
+    <message>
+        <source>Store the values of this attribute encrypted. Only users with the policy encryption/decrypt see them; search, sorting and object names do not use them.</source>
+        <translation>ངོ་བོའི་ཁྱད་ཆོས་འདི་གི་གནས་གོང་ཚུ་གསང་སྒྲིག་འབད་དེ་སྲུང་བཞག་འབད། སྲིད་བྱུས་ encryption/decrypt ཡོད་མི་ལག་ལེན་པ་ཚུ་གིས་རྐྱངམ་ཅིག་མཐོང་ཚུགས། འཚོལ་ཞིབ་དང་ གོ་རིམ་ དངོས་པོའི་མིང་ཚུ་གིས་ལག་ལེན་མི་འཐབ།</translation>
+    </message>
+    <message>
+        <source>What the search index gets of an encrypted value.</source>
+        <translation>གསང་སྒྲིག་འབད་ཡོད་པའི་གནས་གོང་ལས་ འཚོལ་ཞིབ་ཟུར་ཐོ་ལུ་ག་ཅི་ཐོབ་ག</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>
@@ -15536,6 +15564,14 @@ Note: The packages will not be uninstalled.</source>
     <message>
         <source>What the installation reports to install.exponential.earth, the last report, and the switch.</source>
         <translation>གཞི་བཙུགས་ཀྱིས་ install.exponential.earth ལུ་སྙན་ཞུ་འབད་མི་ མཇུག་གི་སྙན་ཞུ་ དེ་ལས་ གློག་སྒོ།</translation>
+    </message>
+    <message>
+        <source>Encrypted attributes and form submissions, the keys, the drivers, the self-test and the audit.</source>
+        <translation>གསང་སྒྲིག་འབད་ཡོད་པའི་ངོ་བོའི་ཁྱད་ཆོས་དང་འབྲི་ཤོག་བཙུགས་མི་ ལྡེ་མིག་ ཌྲ་ཝར་ རང་ལྟ་བརྟག་ དེ་ལས་ རྩིས་ཞིབ།</translation>
+    </message>
+    <message>
+        <source>Encryption</source>
+        <translation>གསང་སྒྲིག</translation>
     </message>
 </context>
 <context>
@@ -55186,6 +55222,14 @@ your account.</source>
         <source>The application %application_name% has requested access to this website on your behalf.</source>
         <translation>ཉེར་སྤྱོད་ %application_name% གིས་ ཁྱོད་རང་གི་ཚབ་ལུ་དྲྭ་ཚིགས་འདི་ལུ་འཛུལ་ཞུགས་ཀྱི་ཞུ་བ་འབད་ཡི།</translation>
     </message>
+    <message>
+        <source>After you authorize it, you are sent back to %target.</source>
+        <translation>ཁྱོད་ཀྱིས་དེ་ལུ་དབང་བསྒྱུར་འབད་ཞིནམ་ལས་ ཁྱོད་ %target ལུ་ལོག་གཏང་འོང་།</translation>
+    </message>
+    <message>
+        <source>an app on this device</source>
+        <translation>ཐབས་འཕྲུལ་འདི་གུ་གི་གློག་རིམ་ཅིག</translation>
+    </message>
 </context>
 <context>
     <name>extension/oauth/authorize</name>
@@ -62152,6 +62196,42 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>The endpoint URI must be an absolute address, such as https://app.example.com/callback.</source>
         <translation>མཇུག་ཚེག URI འདི་ https://app.example.com/callback བཟུམ་མའི་ཁ་བྱང་ཧྲིལ་བུ་ཨིན་དགོ།</translation>
+    </message>
+    <message>
+        <source>Client type</source>
+        <translation>མཁོ་ཞུ་པའི་དབྱེ་བ།</translation>
+    </message>
+    <message>
+        <source>Confidential: a server application that keeps a client secret</source>
+        <translation>གསང་བ། མཁོ་ཞུ་པའི་གསང་བ་བཞག་མི་ སར་བར་གློག་རིམ།</translation>
+    </message>
+    <message>
+        <source>Public: a mobile, desktop or browser application without a secret</source>
+        <translation>མང་ཚོགས། གསང་བ་མེད་པའི་ ལག་ཐོགས་ ཅོག་སྟེང་ ཡང་ན་ བརྡ་འཚོལ་ཆས་ཀྱི་གློག་རིམ།</translation>
+    </message>
+    <message>
+        <source>A public client has no secret and must sign users in with PKCE (S256). Choose it for apps installed on devices and for single-page web applications. The type cannot be changed later.</source>
+        <translation>མང་ཚོགས་ཀྱི་མཁོ་ཞུ་པ་ལུ་ གསང་བ་མེད་ ལག་ལེན་པ་ཚུ་ PKCE (S256) གིས་ ནང་བསྐྱོད་འབད་དགོ། ཐབས་འཕྲུལ་གུ་ གཞི་བཙུགས་འབད་མི་ གློག་རིམ་དང་ ཤོག་ལེབ་གཅིག་གི་ ཝེབ་གློག་རིམ་ཚུ་གི་དོན་ལུ་ འདི་གདམ་ཁ་རྐྱབ། དབྱེ་བ་ ཤུལ་ལས་ སོར་མི་ཚུགས།</translation>
+    </message>
+    <message>
+        <source>Leave empty for a random identifier. A public application that is the same everywhere, such as the Exponential App, uses a fixed one (exponential-app): 3 to 64 letters, digits, dots, hyphens or underscores.</source>
+        <translation>ངོས་འཛིན་རྟགས་ གང་བྱུང་གི་དོན་ལུ་ སྟོངམ་བཞག ག་ཏེ་ཡང་ འདྲ་མཉམ་ཨིན་པའི་ མང་ཚོགས་གློག་རིམ་ དཔེར་ན་ Exponential App གིས་ གཏན་འཇགས་ཅིག་ལག་ལེན་འཐབ (exponential-app)། ཡིག་འབྲུ་ ཨང་ ཚེག་ ཐིག་ཕྲན་ ཡང་ན་ འོག་ཐིག་ 3 ལས་ 64 ཚུན།</translation>
+    </message>
+    <message>
+        <source>Redirect URIs</source>
+        <translation>ལོག་སྟེ་གཏང་ནིའི་ URI ཚུ།</translation>
+    </message>
+    <message>
+        <source>One address per line. Authorization codes and tokens are only ever sent to one of these addresses, compared exactly; an http address on 127.0.0.1 or [::1] matches with any port (desktop applications). A public client may use https, a loopback address or a scheme in reverse domain order, such as com.example.app:/oauth/callback.</source>
+        <translation>གྲལ་ཐིག་རེ་ལུ་ ཁ་བྱང་གཅིག ཆོག་ཐམ་ཨང་རྟགས་དང་ token ཚུ་ ཁ་བྱང་འདི་ཚུ་གི་ནང་ལས་ གཅིག་ལུ་རྐྱངམ་ཅིག་གཏངམ་ཨིན་ ཏག་ཏག་ག་བསྡུར་འབདཝ་ཨིན། 127.0.0.1 ཡང་ན་ [::1] གུ་གི་ http ཁ་བྱང་ port ག་ཅི་ལུ་ཡང་མཐུནམ་ཨིན (ཅོག་སྟེང་གློག་རིམ)། མང་ཚོགས་ཀྱི་མཁོ་ཞུ་པ་གིས་ https དང་ loopback ཁ་བྱང་ ཡང་ན་ ཌོ་མེན་གོ་རིམ་ལོག་མི་ scheme ཅིག་ལག་ལེན་འཐབ་ཆོག དཔེར་ན་ com.example.app:/oauth/callback།</translation>
+    </message>
+    <message>
+        <source>None: a public client (PKCE with S256)</source>
+        <translation>མེདཔ། མང་ཚོགས་ཀྱི་མཁོ་ཞུ་པ (S256 དང་གཅིག་ཁར་ PKCE)</translation>
+    </message>
+    <message>
+        <source>Name the application, choose its type and give the addresses it receives users back at after they authorized it. Its client identifier and, for a confidential client, its secret are made when you store it, and shown on its page.</source>
+        <translation>གློག་རིམ་ལུ་མིང་བཏགས་ དེའི་དབྱེ་བ་གདམ་ཁ་རྐྱབ་ཞིནམ་ལས་ ལག་ལེན་པ་ཚུ་གིས་ ཆོག་ཐམ་བྱིན་ཞིནམ་ལས་ དེ་གིས་ ཁོང་ཚུ་ལོག་གཏང་སའི་ ཁ་བྱང་ཚུ་བྱིན། དེའི་མཁོ་ཞུ་པའི་ངོས་འཛིན་རྟགས་དང་ གསང་བའི་མཁོ་ཞུ་པ་ཨིན་པ་ཅིན་ དེའི་གསང་བ་ སྲུང་བཞག་འབད་བའི་སྐབས་ བཟོཝ་ཨིན་ དེའི་ཤོག་ལེབ་གུ་སྟོནམ་ཨིན།</translation>
     </message>
 </context>
 <context>
@@ -87949,6 +88029,580 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>The setting could not be written to %file.</source>
         <translation>སྒྲིག་སྟངས་འདི་ %file ནང་ འབྲི་མ་ཚུགས།</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/encryption</name>
+    <message>
+        <source>%count checks failed</source>
+        <translation>ལྟ་བརྟག་ %count མ་འགྲུབ།</translation>
+    </message>
+    <message>
+        <source>%count orders wait: ./console exp:encryption:shop:reencrypt --shop=%siteaccess --apply</source>
+        <translation>ཉོ་བཀོད་ %count སྒུག་དོ: ./console exp:encryption:shop:reencrypt --shop=%siteaccess --apply</translation>
+    </message>
+    <message>
+        <source>%count orders were rewritten.</source>
+        <translation>ཉོ་བཀོད་ %count ལོག་འབྲི་ཡི།</translation>
+    </message>
+    <message>
+        <source>%count records</source>
+        <translation>ཐོ་བཀོད་ %count</translation>
+    </message>
+    <message>
+        <source>%days days</source>
+        <translation>ཉིན་གྲངས་ %days</translation>
+    </message>
+    <message>
+        <source>A notice with a link</source>
+        <translation>འབྲེལ་མཐུད་ཅན་གྱི་བརྡ་བསྐུལ།</translation>
+    </message>
+    <message>
+        <source>Account data: name, e-mail, addresses, phone, company, VAT id</source>
+        <translation>རྩིས་ཐོའི་གནས་སྡུད: མིང་ ཡིག་འཕྲིན་ ཁ་བྱང་ བརྒྱུད་འཕྲིན་ ཚོང་སྡེ་ VAT ངོ་རྟགས།</translation>
+    </message>
+    <message>
+        <source>Add a public key</source>
+        <translation>སྤྱི་གི་ལྡེ་མིག་ཅིག་ཁ་སྐོང་འབད།</translation>
+    </message>
+    <message>
+        <source>Add the key</source>
+        <translation>ལྡེ་མིག་ཁ་སྐོང་འབད།</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>ཆ་མཉམ།</translation>
+    </message>
+    <message>
+        <source>An OpenPGP public key block, an SSH public key line (ssh-ed25519 or ssh-rsa) or an X.509 certificate (PEM). Never a private key.</source>
+        <translation>OpenPGP སྤྱི་གི་ལྡེ་མིག་སྡེབ་ཚན་ཅིག་ SSH སྤྱི་གི་ལྡེ་མིག་གྲལ་ཐིག་ཅིག (ssh-ed25519 ཡང་ན་ ssh-rsa) ཡང་ན་ X.509 ལག་ཁྱེར་ (PEM)། སྒེར་གྱི་ལྡེ་མིག་ནམ་ཡང་མེན།</translation>
+    </message>
+    <message>
+        <source>As rendered</source>
+        <translation>སྟོན་ཡོདཔ་བཞིན།</translation>
+    </message>
+    <message>
+        <source>Attribute</source>
+        <translation>ངོ་བོའི་ཁྱད་ཆོས།</translation>
+    </message>
+    <message>
+        <source>Audit</source>
+        <translation>རྩིས་ཞིབ།</translation>
+    </message>
+    <message>
+        <source>Back up the secret store key</source>
+        <translation>གསང་བའི་མཛོད་ཀྱི་ལྡེ་མིག་ཉེན་སྲུང་འདྲ་བཤུས་འབད།</translation>
+    </message>
+    <message>
+        <source>Check</source>
+        <translation>ལྟ་བརྟག</translation>
+    </message>
+    <message>
+        <source>Choose a driver and a kind of key.</source>
+        <translation>ཌྲ་ཝར་དང་ ལྡེ་མིག་གི་དབྱེ་བ་གདམ་ཁ་རྐྱབ།</translation>
+    </message>
+    <message>
+        <source>Choose the kind of key and paste its public part.</source>
+        <translation>ལྡེ་མིག་གི་དབྱེ་བ་གདམ་ཁ་རྐྱབ་སྟེ་ དེའི་སྤྱི་གི་ཆ་ཤས་སྦྱར།</translation>
+    </message>
+    <message>
+        <source>Class</source>
+        <translation>རིགས།</translation>
+    </message>
+    <message>
+        <source>Class attributes, form submissions and values of extensions stored encrypted, readable only with the policy encryption/decrypt. The keys live in the secret store.</source>
+        <translation>རིགས་ཀྱི་ངོ་བོའི་ཁྱད་ཆོས་ འབྲི་ཤོག་བཙུགས་མི་ རྒྱ་བསྐྱེད་ཀྱི་གནས་གོང་ཚུ་ གསང་སྒྲིག་འབད་དེ་སྲུང་བཞག་འབདཝ་ཨིན་ སྲིད་བྱུས་ encryption/decrypt གིས་རྐྱངམ་ཅིག་ལྷག་ཚུགས། ལྡེ་མིག་ཚུ་ གསང་བའི་མཛོད་ནང་ཡོད།</translation>
+    </message>
+    <message>
+        <source>Context</source>
+        <translation>སྐབས་དོན།</translation>
+    </message>
+    <message>
+        <source>Create the tables</source>
+        <translation>ཐིག་ཁྲམ་ཚུ་གསར་བསྐྲུན་འབད།</translation>
+    </message>
+    <message>
+        <source>Default driver</source>
+        <translation>སྔོན་སྒྲིག་ཌྲ་ཝར།</translation>
+    </message>
+    <message>
+        <source>Detail</source>
+        <translation>རྒྱས་བཤད།</translation>
+    </message>
+    <message>
+        <source>Does</source>
+        <translation>འབད་དོན།</translation>
+    </message>
+    <message>
+        <source>Driver</source>
+        <translation>ཌྲ་ཝར།</translation>
+    </message>
+    <message>
+        <source>Drivers</source>
+        <translation>ཌྲ་ཝར་ཚུ།</translation>
+    </message>
+    <message>
+        <source>E-mail search</source>
+        <translation>ཡིག་འཕྲིན་འཚོལ་ཞིབ།</translation>
+    </message>
+    <message>
+        <source>Encrypt the orders of this siteaccess</source>
+        <translation>དྲྭ་ཚིགས་འཛུལ་སྒོ་འདི་གི་ཉོ་བཀོད་ཚུ་གསང་སྒྲིག་འབད།</translation>
+    </message>
+    <message>
+        <source>Encrypted class attributes</source>
+        <translation>གསང་སྒྲིག་འབད་ཡོད་པའི་རིགས་ཀྱི་ངོ་བོའི་ཁྱད་ཆོས།</translation>
+    </message>
+    <message>
+        <source>Encryption</source>
+        <translation>གསང་སྒྲིག</translation>
+    </message>
+    <message>
+        <source>Encryption audit</source>
+        <translation>གསང་སྒྲིག་རྩིས་ཞིབ།</translation>
+    </message>
+    <message>
+        <source>Enter your password to change the shop encryption.</source>
+        <translation>ཚོང་ཁང་གསང་སྒྲིག་བསྒྱུར་བཅོས་འབད་ནིའི་དོན་ལུ་ ཁྱོད་ཀྱི་ཆོག་ཚིག་བཙུགས།</translation>
+    </message>
+    <message>
+        <source>Every check passed</source>
+        <translation>ལྟ་བརྟག་ཆ་མཉམ་འགྲུབ་ཅི།</translation>
+    </message>
+    <message>
+        <source>Exact match only (customer list and lookups keep working)</source>
+        <translation>ཏག་ཏག་མཐུན་པ་རྐྱངམ་ཅིག (ཉོ་མཁན་གྱི་ཐོ་ཡིག་དང་ འཚོལ་ཞིབ་ཚུ་ ལཱ་འབད་བཞིན་ཡོད།)</translation>
+    </message>
+    <message>
+        <source>Extra data of the account handler</source>
+        <translation>རྩིས་ཐོ་འཛིན་མཁན་གྱི་གནས་སྡུད་ཁ་སྐོང་།</translation>
+    </message>
+    <message>
+        <source>Fields</source>
+        <translation>ས་སྒོ་ཚུ།</translation>
+    </message>
+    <message>
+        <source>Fingerprint</source>
+        <translation>མཛུབ་རྗེས།</translation>
+    </message>
+    <message>
+        <source>Id</source>
+        <translation>ངོ་རྟགས།</translation>
+    </message>
+    <message>
+        <source>If I switch it off: yes, decrypt the stored orders of this siteaccess</source>
+        <translation>ང་གིས་ཁ་བསྡམས་པ་ཅིན: ཨིན་ དྲྭ་ཚིགས་འཛུལ་སྒོ་འདི་གི་སྲུང་བཞག་འབད་ཡོད་པའི་ཉོ་བཀོད་ཚུ་གསང་འགྲོལ་འབད།</translation>
+    </message>
+    <message>
+        <source>Key</source>
+        <translation>ལྡེ་མིག</translation>
+    </message>
+    <message>
+        <source>Key pair</source>
+        <translation>ལྡེ་མིག་ཆ།</translation>
+    </message>
+    <message>
+        <source>Keys</source>
+        <translation>ལྡེ་མིག་ཚུ།</translation>
+    </message>
+    <message>
+        <source>Keys made, settings changed, values re-encrypted, and a summary of the decryptions of each request. Never a value, a key or an envelope. The same lines are in %file.</source>
+        <translation>བཟོ་ཡོད་པའི་ལྡེ་མིག་ སྒྲིག་སྟངས་བསྒྱུར་བཅོས་ ལོག་གསང་སྒྲིག་འབད་ཡོད་པའི་གནས་གོང་ དེ་ལས་ ཞུ་བ་རེ་རེའི་གསང་འགྲོལ་གྱི་བཅུད་བསྡུས། གནས་གོང་དང་ ལྡེ་མིག་ ཡིག་ཤུབས་ཚུ་ ནམ་ཡང་མེད། གྲལ་ཐིག་དེ་ཚུ་ %file ནང་ཡང་ཡོད།</translation>
+    </message>
+    <message>
+        <source>Kind</source>
+        <translation>དབྱེ་བ།</translation>
+    </message>
+    <message>
+        <source>Label</source>
+        <translation>ཁ་ཡིག</translation>
+    </message>
+    <message>
+        <source>Made</source>
+        <translation>བཟོ་ཡོདཔ།</translation>
+    </message>
+    <message>
+        <source>Make a key</source>
+        <translation>ལྡེ་མིག་ཅིག་བཟོ།</translation>
+    </message>
+    <message>
+        <source>Make the key</source>
+        <translation>ལྡེ་མིག་བཟོ།</translation>
+    </message>
+    <message>
+        <source>My encryption keys</source>
+        <translation>ངའི་གསང་སྒྲིག་ལྡེ་མིག་ཚུ།</translation>
+    </message>
+    <message>
+        <source>No class attribute is encrypted yet.</source>
+        <translation>ད་ཚུན་ རིགས་ཀྱི་ངོ་བོའི་ཁྱད་ཆོས་ག་ཅི་ཡང་གསང་སྒྲིག་མ་འབད་བས།</translation>
+    </message>
+    <message>
+        <source>No key yet. The site key is made on the first encryption.</source>
+        <translation>ད་ཚུན་ལྡེ་མིག་མེད། དྲྭ་ཚིགས་ཀྱི་ལྡེ་མིག་འདི་ གསང་སྒྲིག་དང་པ་འབད་བའི་སྐབས་བཟོཝ་ཨིན།</translation>
+    </message>
+    <message>
+        <source>No record yet.</source>
+        <translation>ད་ཚུན་ཐོ་བཀོད་མེད།</translation>
+    </message>
+    <message>
+        <source>Not a public key of that kind.</source>
+        <translation>དབྱེ་བ་དེ་གི་སྤྱི་གི་ལྡེ་མིག་མེན།</translation>
+    </message>
+    <message>
+        <source>Not kept</source>
+        <translation>མ་བཞག</translation>
+    </message>
+    <message>
+        <source>Noted: the secret store key is backed up.</source>
+        <translation>ཐོ་བཀོད་འབད་ཡི: གསང་བའི་མཛོད་ཀྱི་ལྡེ་མིག་ཉེན་སྲུང་འདྲ་བཤུས་འབད་ཡོད།</translation>
+    </message>
+    <message>
+        <source>Operation</source>
+        <translation>བཀོལ་སྤྱོད།</translation>
+    </message>
+    <message>
+        <source>Option texts of basket and order items (e.g. an engraving)</source>
+        <translation>ཐུམ་སྒྲིལ་དང་ཉོ་བཀོད་ཅ་དངོས་ཀྱི་གདམ་ཁའི་ཚིག་ཡིག (དཔེར་ན་ བརྐོ་ཡིག)</translation>
+    </message>
+    <message>
+        <source>Order mails</source>
+        <translation>ཉོ་བཀོད་ཡིག་འཕྲིན།</translation>
+    </message>
+    <message>
+        <source>Order mails to receivers without a key</source>
+        <translation>ལྡེ་མིག་མེད་པའི་ལེན་མཁན་ལུ་ ཉོ་བཀོད་ཡིག་འཕྲིན།</translation>
+    </message>
+    <message>
+        <source>Owner</source>
+        <translation>བདག་པོ།</translation>
+    </message>
+    <message>
+        <source>PHP</source>
+        <translation>PHP</translation>
+    </message>
+    <message>
+        <source>Pages with decrypted values</source>
+        <translation>གསང་འགྲོལ་འབད་ཡོད་པའི་གནས་གོང་ཅན་གྱི་ཤོག་ལེབ།</translation>
+    </message>
+    <message>
+        <source>Public key</source>
+        <translation>སྤྱི་གི་ལྡེ་མིག</translation>
+    </message>
+    <message>
+        <source>Remove personal data after (days, 0: keep)</source>
+        <translation>ཉིན་གྲངས་ཤུལ་ལས་ སྒེར་གྱི་གནས་སྡུད་བཏོན་གཏང་། (ཉིན་གྲངས་ 0: བཞག)</translation>
+    </message>
+    <message>
+        <source>Result</source>
+        <translation>གྲུབ་འབྲས།</translation>
+    </message>
+    <message>
+        <source>Retention</source>
+        <translation>བཞག་ཐུན།</translation>
+    </message>
+    <message>
+        <source>Retire</source>
+        <translation>ལཱ་ལས་བཀག</translation>
+    </message>
+    <message>
+        <source>Revoke</source>
+        <translation>ཆ་མེད་བཏང་།</translation>
+    </message>
+    <message>
+        <source>Run the self-test</source>
+        <translation>རང་ལྟ་བརྟག་འགོ་བཙུགས།</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>སྲུང་བཞག</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>འཚོལ།</translation>
+    </message>
+    <message>
+        <source>Secret</source>
+        <translation>གསང་བ།</translation>
+    </message>
+    <message>
+        <source>Secret parts are in the secret store and never shown. A retired key still decrypts what it encrypted.</source>
+        <translation>གསང་བའི་ཆ་ཤས་ཚུ་ གསང་བའི་མཛོད་ནང་ཡོདཔ་དང་ ནམ་ཡང་མི་སྟོན། ལཱ་ལས་བཀག་ཡོད་པའི་ལྡེ་མིག་གིས་ ཁོང་གིས་གསང་སྒྲིག་འབད་མི་ད་ལྟོ་ཡང་གསང་འགྲོལ་འབདཝ་ཨིན།</translation>
+    </message>
+    <message>
+        <source>Secret store</source>
+        <translation>གསང་བའི་མཛོད།</translation>
+    </message>
+    <message>
+        <source>Secret: encrypts and decrypts (the site key). Key pair: anyone with the public part encrypts, only this site decrypts. Signing: signatures.</source>
+        <translation>གསང་བ: གསང་སྒྲིག་དང་གསང་འགྲོལ་འབདཝ་ཨིན (དྲྭ་ཚིགས་ཀྱི་ལྡེ་མིག)། ལྡེ་མིག་ཆ: སྤྱི་གི་ཆ་ཤས་ཡོད་མི་ག་གིས་ཡང་གསང་སྒྲིག་འབད་ཚུགས་ དྲྭ་ཚིགས་འདི་གིས་རྐྱངམ་ཅིག་གསང་འགྲོལ་འབདཝ་ཨིན། མིང་རྟགས: མིང་རྟགས་ཚུ།</translation>
+    </message>
+    <message>
+        <source>Self-test</source>
+        <translation>རང་ལྟ་བརྟག</translation>
+    </message>
+    <message>
+        <source>Setup</source>
+        <translation>སྒྲིག་བཙུགས།</translation>
+    </message>
+    <message>
+        <source>Shop encryption</source>
+        <translation>ཚོང་ཁང་གསང་སྒྲིག</translation>
+    </message>
+    <message>
+        <source>Shop encryption of %siteaccess</source>
+        <translation>%siteaccess གི་ཚོང་ཁང་གསང་སྒྲིག</translation>
+    </message>
+    <message>
+        <source>Signing</source>
+        <translation>མིང་རྟགས།</translation>
+    </message>
+    <message>
+        <source>Site key</source>
+        <translation>དྲྭ་ཚིགས་ཀྱི་ལྡེ་མིག</translation>
+    </message>
+    <message>
+        <source>Siteaccess</source>
+        <translation>དྲྭ་ཚིགས་འཛུལ་སྒོ།</translation>
+    </message>
+    <message>
+        <source>Siteaccesses</source>
+        <translation>དྲྭ་ཚིགས་འཛུལ་སྒོ་ཚུ།</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>གནས་སྟངས།</translation>
+    </message>
+    <message>
+        <source>Switching off decrypts the stored orders of %siteaccess. Tick the confirmation to do it.</source>
+        <translation>ཁ་བསྡམས་པ་ཅིན་ %siteaccess གི་སྲུང་བཞག་འབད་ཡོད་པའི་ཉོ་བཀོད་ཚུ་གསང་འགྲོལ་འབདཝ་ཨིན། དེ་འབད་ནིའི་དོན་ལུ་ ངེས་གཏན་འདི་ལུ་རྟགས་བཀལ།</translation>
+    </message>
+    <message>
+        <source>Switching on encrypts the existing orders too, in the background when the job queue runs. Payment gateways and order mails get the order before it is stored.</source>
+        <translation>ཁ་ཕྱེ་བ་ཅིན་ ད་ལྟོ་ཡོད་པའི་ཉོ་བཀོད་ཚུ་ཡང་ ལཱ་གི་གྱལ་རིམ་གཡོག་བཀོལ་བའི་སྐབས་ རྒྱབ་ཁར་གསང་སྒྲིག་འབདཝ་ཨིན། དངུལ་སྤྲོད་འཛུལ་སྒོ་དང་ ཉོ་བཀོད་ཡིག་འཕྲིན་ཚུ་གིས་ ཉོ་བཀོད་འདི་ སྲུང་བཞག་མ་འབད་བའི་ཧེ་མ་ལེནམ་ཨིན།</translation>
+    </message>
+    <message>
+        <source>Tables are missing</source>
+        <translation>ཐིག་ཁྲམ་ཚུ་མེད།</translation>
+    </message>
+    <message>
+        <source>That is a private key. Paste only the public key; keep the private key to yourself.</source>
+        <translation>འདི་ སྒེར་གྱི་ལྡེ་མིག་ཨིན། སྤྱི་གི་ལྡེ་མིག་རྐྱངམ་ཅིག་སྦྱར། སྒེར་གྱི་ལྡེ་མིག་འདི་ ཁྱོད་རའི་ལག་ཁར་བཞག</translation>
+    </message>
+    <message>
+        <source>The encryption system needs its tables and the secret store. ./console exp:upgrade --apply creates them, or:</source>
+        <translation>གསང་སྒྲིག་རིམ་ལུགས་ལུ་ དེའི་ཐིག་ཁྲམ་ཚུ་དང་ གསང་བའི་མཛོད་དགོ། ./console exp:upgrade --apply གིས་ དེ་ཚུ་གསར་བསྐྲུན་འབདཝ་ཨིན་ ཡང་ན:</translation>
+    </message>
+    <message>
+        <source>The existing orders are rewritten in the background (Setup &gt; Job queue).</source>
+        <translation>ད་ལྟོ་ཡོད་པའི་ཉོ་བཀོད་ཚུ་ རྒྱབ་ཁར་ལོག་འབྲི་འབདཝ་ཨིན (སྒྲིག་བཙུགས། &gt; ལཱ་གི་གྱལ་རིམ།)།</translation>
+    </message>
+    <message>
+        <source>The key %id is retired: it still decrypts what it encrypted, nothing new is encrypted with it.</source>
+        <translation>ལྡེ་མིག་ %id ལཱ་ལས་བཀག་ཡི: ཁོང་གིས་གསང་སྒྲིག་འབད་མི་ད་ལྟོ་ཡང་གསང་འགྲོལ་འབདཝ་ཨིན་ དེ་ལུ་གསར་པ་ག་ཅི་ཡང་གསང་སྒྲིག་མི་འབད།</translation>
+    </message>
+    <message>
+        <source>The key %id was added.</source>
+        <translation>ལྡེ་མིག་ %id ཁ་སྐོང་འབད་ཡི།</translation>
+    </message>
+    <message>
+        <source>The key %id was made. Its secret part is in the secret store: back up the secret store key with the database.</source>
+        <translation>ལྡེ་མིག་ %id བཟོ་ཡི། དེའི་གསང་བའི་ཆ་ཤས་ གསང་བའི་མཛོད་ནང་ཡོད: གསང་བའི་མཛོད་ཀྱི་ལྡེ་མིག་འདི་ གནད་སྡུད་གཞི་རྟེན་དང་གཅིག་ཁར་ ཉེན་སྲུང་འདྲ་བཤུས་འབད།</translation>
+    </message>
+    <message>
+        <source>The key %id was revoked: nothing is encrypted to it any more.</source>
+        <translation>ལྡེ་མིག་ %id ཆ་མེད་བཏང་ཡི: ད་ལས་ཕར་ དེ་ལུ་ག་ཅི་ཡང་གསང་སྒྲིག་མི་འབད།</translation>
+    </message>
+    <message>
+        <source>The key %key was made automatically. Every encrypted value depends on the secret store key (EXP_SECRET_KEY or var/secrets/exp_secret.key): keep a copy of it with every database backup, in a safe place of its own.</source>
+        <translation>ལྡེ་མིག་ %key རང་བཞིན་གྱིས་བཟོ་ཡི། གསང་སྒྲིག་འབད་ཡོད་པའི་གནས་གོང་ག་ར་ གསང་བའི་མཛོད་ཀྱི་ལྡེ་མིག (EXP_SECRET_KEY ཡང་ན་ var/secrets/exp_secret.key) ལུ་རག་ལསཔ་ཨིན: གནད་སྡུད་གཞི་རྟེན་ཉེན་སྲུང་འདྲ་བཤུས་རེ་རེ་དང་གཅིག་ཁར་ དེའི་འདྲ་བཤུས་ཅིག་ སོ་སོའི་ས་གནས་ཉེན་མེད་ནང་བཞག</translation>
+    </message>
+    <message>
+        <source>The key could not be kept.</source>
+        <translation>ལྡེ་མིག་བཞག་མ་ཚུགས།</translation>
+    </message>
+    <message>
+        <source>The key could not be made: %reason</source>
+        <translation>ལྡེ་མིག་བཟོ་མ་ཚུགས: %reason</translation>
+    </message>
+    <message>
+        <source>The key is backed up</source>
+        <translation>ལྡེ་མིག་ཉེན་སྲུང་འདྲ་བཤུས་འབད་ཡོད།</translation>
+    </message>
+    <message>
+        <source>The personal data of the orders of a shop siteaccess stored encrypted under its own key. Off by default; one switch per siteaccess.</source>
+        <translation>ཚོང་ཁང་དྲྭ་ཚིགས་འཛུལ་སྒོ་ཅིག་གི་ཉོ་བཀོད་ཀྱི་སྒེར་གྱི་གནས་སྡུད་ཚུ་ དེ་རའི་ལྡེ་མིག་གིས་གསང་སྒྲིག་འབད་དེ་སྲུང་བཞག་འབདཝ་ཨིན། སྔོན་སྒྲིག་ནང་ཁ་བསྡམས། དྲྭ་ཚིགས་འཛུལ་སྒོ་རེ་རེ་ལུ་ གློག་སྒོ་གཅིག</translation>
+    </message>
+    <message>
+        <source>The settings could not be written: %reason</source>
+        <translation>སྒྲིག་སྟངས་ཚུ་འབྲི་མ་ཚུགས: %reason</translation>
+    </message>
+    <message>
+        <source>The shop encryption of %siteaccess was saved.</source>
+        <translation>%siteaccess གི་ཚོང་ཁང་གསང་སྒྲིག་སྲུང་བཞག་འབད་ཡི།</translation>
+    </message>
+    <message>
+        <source>The siteaccess’s own key (made on first use)</source>
+        <translation>དྲྭ་ཚིགས་འཛུལ་སྒོ་རའི་ལྡེ་མིག (ལག་ལེན་དང་པའི་སྐབས་བཟོཝ་ཨིན)</translation>
+    </message>
+    <message>
+        <source>The table exp_encryption_audit is missing: ./console exp:upgrade --apply.</source>
+        <translation>ཐིག་ཁྲམ་ exp_encryption_audit མེད: ./console exp:upgrade --apply།</translation>
+    </message>
+    <message>
+        <source>The tables were created.</source>
+        <translation>ཐིག་ཁྲམ་ཚུ་གསར་བསྐྲུན་འབད་ཡི།</translation>
+    </message>
+    <message>
+        <source>Tick the box beside the key to retire it.</source>
+        <translation>ལྡེ་མིག་ལཱ་ལས་བཀག་ནིའི་དོན་ལུ་ དེའི་བར་ན་ཡོད་པའི་སྒྲོམ་ལུ་རྟགས་བཀལ།</translation>
+    </message>
+    <message>
+        <source>Time</source>
+        <translation>ཆུ་ཚོད།</translation>
+    </message>
+    <message>
+        <source>Turned on with the Encrypt checkbox of the class edit. ./console exp:encryption:reencrypt --class-attribute=&lt;id&gt; --apply encrypts the values stored before.</source>
+        <translation>རིགས་ཞུན་དག་ནང་ གསང་སྒྲིག་འབད་ཞེས་པའི་ཞིབ་སྒྲོམ་གྱིས་ཁ་ཕྱེཝ་ཨིན། ./console exp:encryption:reencrypt --class-attribute=&lt;id&gt; --apply གིས་ ཧེ་མ་སྲུང་བཞག་འབད་ཡོད་པའི་གནས་གོང་ཚུ་གསང་སྒྲིག་འབདཝ་ཨིན།</translation>
+    </message>
+    <message>
+        <source>User</source>
+        <translation>ལག་ལེན་པ།</translation>
+    </message>
+    <message>
+        <source>Uses</source>
+        <translation>ལག་ལེན།</translation>
+    </message>
+    <message>
+        <source>Values</source>
+        <translation>གནས་གོང་ཚུ།</translation>
+    </message>
+    <message>
+        <source>When</source>
+        <translation>ནམ།</translation>
+    </message>
+    <message>
+        <source>Yes, retire %id</source>
+        <translation>ཨིན་ %id ལཱ་ལས་བཀག</translation>
+    </message>
+    <message>
+        <source>You have no key yet.</source>
+        <translation>ཁྱོད་ལུ་ད་ཚུན་ལྡེ་མིག་མེད།</translation>
+    </message>
+    <message>
+        <source>Your password (verify it’s you)</source>
+        <translation>ཁྱོད་ཀྱི་ཆོག་ཚིག (ཁྱོད་ཨིན་ཟེར་ བདེན་དཔྱད་འབད།)</translation>
+    </message>
+    <message>
+        <source>Your public keys: mail and values for you are encrypted to them, and only you can read them with your private key.</source>
+        <translation>ཁྱོད་ཀྱི་སྤྱི་གི་ལྡེ་མིག་ཚུ: ཁྱོད་ལུ་འོང་མི་ཡིག་འཕྲིན་དང་གནས་གོང་ཚུ་ དེ་ཚུ་ལུ་གསང་སྒྲིག་འབདཝ་ཨིན་ དེ་ལས་ ཁྱོད་ཀྱི་སྒེར་གྱི་ལྡེ་མིག་གིས་ ཁྱོད་རྐྱངམ་ཅིག་གིས་ལྷག་ཚུགས།</translation>
+    </message>
+    <message>
+        <source>active</source>
+        <translation>ལཱ་འབད་བཞིན།</translation>
+    </message>
+    <message>
+        <source>and the table exp_encryption_audit</source>
+        <translation>དང་ ཐིག་ཁྲམ་ exp_encryption_audit</translation>
+    </message>
+    <message>
+        <source>as rendered</source>
+        <translation>སྟོན་ཡོདཔ་བཞིན།</translation>
+    </message>
+    <message>
+        <source>available</source>
+        <translation>ཐོབ་ཚུགས།</translation>
+    </message>
+    <message>
+        <source>cached like any page</source>
+        <translation>ཤོག་ལེབ་གཞན་བཞིན་ འཕྲལ་མཛོད་འབདཝ་ཨིན།</translation>
+    </message>
+    <message>
+        <source>encrypted or notice</source>
+        <translation>གསང་སྒྲིག་འབད་ཡོདཔ་ ཡང་ན་ བརྡ་བསྐུལ།</translation>
+    </message>
+    <message>
+        <source>exact match only</source>
+        <translation>ཏག་ཏག་མཐུན་པ་རྐྱངམ་ཅིག</translation>
+    </message>
+    <message>
+        <source>fail</source>
+        <translation>མ་འགྲུབ།</translation>
+    </message>
+    <message>
+        <source>kept</source>
+        <translation>བཞག་ཡོད།</translation>
+    </message>
+    <message>
+        <source>kept by no cache</source>
+        <translation>འཕྲལ་མཛོད་ག་གིས་ཡང་མི་བཞག</translation>
+    </message>
+    <message>
+        <source>kept by the browser only</source>
+        <translation>བརྡ་འཚོལ་ཆས་ཀྱིས་རྐྱངམ་ཅིག་བཞགཔ་ཨིན།</translation>
+    </message>
+    <message>
+        <source>key file</source>
+        <translation>ལྡེ་མིག་ཡིག་སྣོད།</translation>
+    </message>
+    <message>
+        <source>made on the first encryption</source>
+        <translation>གསང་སྒྲིག་དང་པའི་སྐབས་བཟོཝ་ཨིན།</translation>
+    </message>
+    <message>
+        <source>missing</source>
+        <translation>མེད།</translation>
+    </message>
+    <message>
+        <source>not available</source>
+        <translation>ཐོབ་མི་ཚུགས།</translation>
+    </message>
+    <message>
+        <source>not indexed</source>
+        <translation>ཟུར་ཐོ་མ་བཀོད།</translation>
+    </message>
+    <message>
+        <source>off</source>
+        <translation>ཁ་བསྡམས།</translation>
+    </message>
+    <message>
+        <source>off: nothing new is encrypted</source>
+        <translation>ཁ་བསྡམས: གསར་པ་ག་ཅི་ཡང་གསང་སྒྲིག་མི་འབད།</translation>
+    </message>
+    <message>
+        <source>on</source>
+        <translation>ཁ་ཕྱེ།</translation>
+    </message>
+    <message>
+        <source>pass</source>
+        <translation>འགྲུབ།</translation>
+    </message>
+    <message>
+        <source>plain text</source>
+        <translation>ཚིག་ཡིག་རྐྱང་པ།</translation>
+    </message>
+    <message>
+        <source>ready</source>
+        <translation>གྲ་སྒྲིག་ཡོད།</translation>
+    </message>
+    <message>
+        <source>retired</source>
+        <translation>ལཱ་ལས་བཀག་ཡོད།</translation>
+    </message>
+    <message>
+        <source>revoked</source>
+        <translation>ཆ་མེད་བཏང་ཡོད།</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/encryption</name>
+    <message>
+        <source>This value is encrypted. Sign in to read it: %url</source>
+        <translation>གནས་གོང་འདི་གསང་སྒྲིག་འབད་ཡོད། ལྷག་ནིའི་དོན་ལུ་ ནང་བསྐྱོད་འབད: %url</translation>
+    </message>
+    <message>
+        <source>Your order %number was received. Its details are kept encrypted; read them after signing in: %url</source>
+        <translation>ཁྱོད་ཀྱི་ཉོ་བཀོད་ %number ལེན་ཡི། དེའི་རྒྱས་བཤད་ཚུ་ གསང་སྒྲིག་འབད་དེ་བཞགཔ་ཨིན། ནང་བསྐྱོད་འབད་ཞིནམ་ལས་ལྷག: %url</translation>
     </message>
 </context>
 </TS>

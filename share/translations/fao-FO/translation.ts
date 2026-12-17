@@ -676,6 +676,34 @@
         <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
         <translation>Tá ið tú trýstir á Í lagi, fara hesir teigar úr flokkinum. Brúkarar av innihalds-API og GraphQL varðveita teir sum úreltar teigar, ið lesa null til næstu útgávu, síðani eru teir horvnir:</translation>
     </message>
+    <message>
+        <source>Encrypt</source>
+        <translation>Krypterað</translation>
+    </message>
+    <message>
+        <source>Exact match only</source>
+        <translation>Bert neyv samsvaran</translation>
+    </message>
+    <message>
+        <source>Not indexed</source>
+        <translation>Ikki indeksérað</translation>
+    </message>
+    <message>
+        <source>Plain text (the index is not encrypted)</source>
+        <translation>Vanligur tekstur (indeksið er ikki krypterað)</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Leiting</translation>
+    </message>
+    <message>
+        <source>Store the values of this attribute encrypted. Only users with the policy encryption/decrypt see them; search, sorting and object names do not use them.</source>
+        <translation>Goym virðini hjá hesum eginleika krypterað. Bert brúkarar við politikkinum encryption/decrypt síggja tey; leiting, sortering og navn á lutum brúka tey ikki.</translation>
+    </message>
+    <message>
+        <source>What the search index gets of an encrypted value.</source>
+        <translation>Hvat leitiindeksið fær av einum krypteraðum virði.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>
@@ -15536,6 +15564,14 @@ Ivasamt: Pakkarnir verða ikki avinnlagdir.</translation>
     <message>
         <source>What the installation reports to install.exponential.earth, the last report, and the switch.</source>
         <translation>Hvat innleggingin boðar til install.exponential.earth, seinasta frágreiðingin og skiftið.</translation>
+    </message>
+    <message>
+        <source>Encrypted attributes and form submissions, the keys, the drivers, the self-test and the audit.</source>
+        <translation>Krypteraðir eginleikar og innsendingar av formum, lyklarnir, koyrararnir, sjálvroyndin og eftirlitið.</translation>
+    </message>
+    <message>
+        <source>Encryption</source>
+        <translation>Krypting</translation>
     </message>
 </context>
 <context>
@@ -55186,6 +55222,14 @@ kontu tína.</translation>
         <source>The application %application_name% has requested access to this website on your behalf.</source>
         <translation>Forritið %application_name% hevur biðið um atgongd til henda vevstaðin vegna teg.</translation>
     </message>
+    <message>
+        <source>After you authorize it, you are sent back to %target.</source>
+        <translation>Tá ið tú hevur loyvt tí, verður tú sendur aftur til %target.</translation>
+    </message>
+    <message>
+        <source>an app on this device</source>
+        <translation>ein app á hesi eindini</translation>
+    </message>
 </context>
 <context>
     <name>extension/oauth/authorize</name>
@@ -62152,6 +62196,42 @@ Tú mást broyta flokkin hjá knútanum við býtisfunktiónini.</translation>
     <message>
         <source>The endpoint URI must be an absolute address, such as https://app.example.com/callback.</source>
         <translation>Endapunkts-URI skal vera ein absolut adressa, til dømis https://app.example.com/callback.</translation>
+    </message>
+    <message>
+        <source>Client type</source>
+        <translation>Slag av kundaforriti</translation>
+    </message>
+    <message>
+        <source>Confidential: a server application that keeps a client secret</source>
+        <translation>Trúnaðarligt: ein ambætaraskipan, sum goymir eitt loyndarmál hjá kundaforriti</translation>
+    </message>
+    <message>
+        <source>Public: a mobile, desktop or browser application without a secret</source>
+        <translation>Alment: ein fartelefon-, telduskermur- ella kagaraskipan uttan loyndarmál</translation>
+    </message>
+    <message>
+        <source>A public client has no secret and must sign users in with PKCE (S256). Choose it for apps installed on devices and for single-page web applications. The type cannot be changed later.</source>
+        <translation>Eitt alment kundaforrit hevur einki loyndarmál og má rita brúkarar inn við PKCE (S256). Vel tað til appir, sum eru innlagdar á eindir, og til vevskipanir við einari síðu. Slagið kann ikki broytast seinni.</translation>
+    </message>
+    <message>
+        <source>Leave empty for a random identifier. A public application that is the same everywhere, such as the Exponential App, uses a fixed one (exponential-app): 3 to 64 letters, digits, dots, hyphens or underscores.</source>
+        <translation>Lat vera tómt fyri eitt tilvildarligt eyðmerki. Ein alment skipan, sum er eins allastaðni, sum Exponential App, brúkar eitt fast eyðmerki (exponential-app): 3 til 64 bókstavir, tøl, punktum, bindistrikur ella undirstrikur.</translation>
+    </message>
+    <message>
+        <source>Redirect URIs</source>
+        <translation>Víðarisendingar-URI</translation>
+    </message>
+    <message>
+        <source>One address per line. Authorization codes and tokens are only ever sent to one of these addresses, compared exactly; an http address on 127.0.0.1 or [::1] matches with any port (desktop applications). A public client may use https, a loopback address or a scheme in reverse domain order, such as com.example.app:/oauth/callback.</source>
+        <translation>Ein adressa í hvørji linju. Heimildarkotur og tokens verða bert send til eina av hesum adressunum, samanbornar neyvt; ein http-adressa á 127.0.0.1 ella [::1] samsvarar við hvønn portur sum helst (telduskipanir). Eitt alment kundaforrit kann brúka https, eina loopback-adressu ella eitt skema í umvendari økisraðfylgju, til dømis com.example.app:/oauth/callback.</translation>
+    </message>
+    <message>
+        <source>None: a public client (PKCE with S256)</source>
+        <translation>Eingin: eitt alment kundaforrit (PKCE við S256)</translation>
+    </message>
+    <message>
+        <source>Name the application, choose its type and give the addresses it receives users back at after they authorized it. Its client identifier and, for a confidential client, its secret are made when you store it, and shown on its page.</source>
+        <translation>Gev skipanini eitt navn, vel slag hennara og upplýs adressurnar, sum hon sendir brúkararnar aftur til, eftir at teir hava góðkent hana. Eyðmerkið hjá kundaforritinum og, fyri eitt trúnaðarligt kundaforrit, loyndarmálið verða gjørd, tá ið tú goymir hana, og víst á síðu hennara.</translation>
     </message>
 </context>
 <context>
@@ -87949,6 +88029,580 @@ Tú mást broyta flokkin hjá knútanum við býtisfunktiónini.</translation>
     <message>
         <source>The setting could not be written to %file.</source>
         <translation>Stillingin kundi ikki skrivast í %file.</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/encryption</name>
+    <message>
+        <source>%count checks failed</source>
+        <translation>%count kanningar miseydnaðust</translation>
+    </message>
+    <message>
+        <source>%count orders wait: ./console exp:encryption:shop:reencrypt --shop=%siteaccess --apply</source>
+        <translation>%count bíleggingar bíða: ./console exp:encryption:shop:reencrypt --shop=%siteaccess --apply</translation>
+    </message>
+    <message>
+        <source>%count orders were rewritten.</source>
+        <translation>%count bíleggingar vórðu umskrivaðar.</translation>
+    </message>
+    <message>
+        <source>%count records</source>
+        <translation>%count skrásetingar</translation>
+    </message>
+    <message>
+        <source>%days days</source>
+        <translation>%days dagar</translation>
+    </message>
+    <message>
+        <source>A notice with a link</source>
+        <translation>Ein fráboðan við leinki</translation>
+    </message>
+    <message>
+        <source>Account data: name, e-mail, addresses, phone, company, VAT id</source>
+        <translation>Kontudáta: navn, teldupostur, adressur, telefon, fyritøka, MVG-nummar</translation>
+    </message>
+    <message>
+        <source>Add a public key</source>
+        <translation>Legg ein almennan lykil afturat</translation>
+    </message>
+    <message>
+        <source>Add the key</source>
+        <translation>Legg lykilin afturat</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Øll</translation>
+    </message>
+    <message>
+        <source>An OpenPGP public key block, an SSH public key line (ssh-ed25519 or ssh-rsa) or an X.509 certificate (PEM). Never a private key.</source>
+        <translation>Ein OpenPGP almennur lykilblokkur, ein SSH linja við almennum lykli (ssh-ed25519 ella ssh-rsa) ella eitt X.509 prógv (PEM). Ongantíð ein privatur lykil.</translation>
+    </message>
+    <message>
+        <source>As rendered</source>
+        <translation>Sum víst</translation>
+    </message>
+    <message>
+        <source>Attribute</source>
+        <translation>Eginleiki</translation>
+    </message>
+    <message>
+        <source>Audit</source>
+        <translation>Eftirlit</translation>
+    </message>
+    <message>
+        <source>Back up the secret store key</source>
+        <translation>Tak trygdaravrit av lyklinum til loyndarmálsgoymsluna</translation>
+    </message>
+    <message>
+        <source>Check</source>
+        <translation>Kanning</translation>
+    </message>
+    <message>
+        <source>Choose a driver and a kind of key.</source>
+        <translation>Vel ein koyrara og eitt slag av lykli.</translation>
+    </message>
+    <message>
+        <source>Choose the kind of key and paste its public part.</source>
+        <translation>Vel slagið av lykli og set almenna partin inn.</translation>
+    </message>
+    <message>
+        <source>Class</source>
+        <translation>Flokkur</translation>
+    </message>
+    <message>
+        <source>Class attributes, form submissions and values of extensions stored encrypted, readable only with the policy encryption/decrypt. The keys live in the secret store.</source>
+        <translation>Eginleikar í flokkum, innsendingar av formum og virði hjá viðbótum goymd krypterað, bert lesilig við politikkinum encryption/decrypt. Lyklarnir eru í loyndarmálsgoymsluni.</translation>
+    </message>
+    <message>
+        <source>Context</source>
+        <translation>Samanhangur</translation>
+    </message>
+    <message>
+        <source>Create the tables</source>
+        <translation>Stovna talvurnar</translation>
+    </message>
+    <message>
+        <source>Default driver</source>
+        <translation>Forvaldur koyrari</translation>
+    </message>
+    <message>
+        <source>Detail</source>
+        <translation>Smálutir</translation>
+    </message>
+    <message>
+        <source>Does</source>
+        <translation>Ger</translation>
+    </message>
+    <message>
+        <source>Driver</source>
+        <translation>Koyrari</translation>
+    </message>
+    <message>
+        <source>Drivers</source>
+        <translation>Koyrarar</translation>
+    </message>
+    <message>
+        <source>E-mail search</source>
+        <translation>Teldupostleiting</translation>
+    </message>
+    <message>
+        <source>Encrypt the orders of this siteaccess</source>
+        <translation>Kryptera bíleggingarnar hjá hesi atgongd til vevstað</translation>
+    </message>
+    <message>
+        <source>Encrypted class attributes</source>
+        <translation>Krypteraðir eginleikar í flokkum</translation>
+    </message>
+    <message>
+        <source>Encryption</source>
+        <translation>Krypting</translation>
+    </message>
+    <message>
+        <source>Encryption audit</source>
+        <translation>Eftirlit við krypting</translation>
+    </message>
+    <message>
+        <source>Enter your password to change the shop encryption.</source>
+        <translation>Skriva títt loyniorð fyri at broyta kryptingina av handlinum.</translation>
+    </message>
+    <message>
+        <source>Every check passed</source>
+        <translation>Allar kanningar eydnaðust</translation>
+    </message>
+    <message>
+        <source>Exact match only (customer list and lookups keep working)</source>
+        <translation>Bert neyv samsvaran (kundalistin og uppsláanir virka framvegis)</translation>
+    </message>
+    <message>
+        <source>Extra data of the account handler</source>
+        <translation>Eyka dáta hjá kontuviðgeranum</translation>
+    </message>
+    <message>
+        <source>Fields</source>
+        <translation>Teigar</translation>
+    </message>
+    <message>
+        <source>Fingerprint</source>
+        <translation>Fingramerki</translation>
+    </message>
+    <message>
+        <source>Id</source>
+        <translation>ID</translation>
+    </message>
+    <message>
+        <source>If I switch it off: yes, decrypt the stored orders of this siteaccess</source>
+        <translation>Um eg slái tað av: ja, afkryptera goymdu bíleggingarnar hjá hesi atgongd til vevstað</translation>
+    </message>
+    <message>
+        <source>Key</source>
+        <translation>Lykil</translation>
+    </message>
+    <message>
+        <source>Key pair</source>
+        <translation>Lyklapar</translation>
+    </message>
+    <message>
+        <source>Keys</source>
+        <translation>Lyklar</translation>
+    </message>
+    <message>
+        <source>Keys made, settings changed, values re-encrypted, and a summary of the decryptions of each request. Never a value, a key or an envelope. The same lines are in %file.</source>
+        <translation>Lyklar gjørdir, stillingar broyttar, virði krypterað av nýggjum og ein samandráttur av afkrypteringunum í hvørji fyrispurning. Ongantíð eitt virði, ein lykil ella ein bjálvi. Somu linjurnar eru í %file.</translation>
+    </message>
+    <message>
+        <source>Kind</source>
+        <translation>Slag</translation>
+    </message>
+    <message>
+        <source>Label</source>
+        <translation>Merki</translation>
+    </message>
+    <message>
+        <source>Made</source>
+        <translation>Gjørdur</translation>
+    </message>
+    <message>
+        <source>Make a key</source>
+        <translation>Ger ein lykil</translation>
+    </message>
+    <message>
+        <source>Make the key</source>
+        <translation>Ger lykilin</translation>
+    </message>
+    <message>
+        <source>My encryption keys</source>
+        <translation>Mínir kryptingarlyklar</translation>
+    </message>
+    <message>
+        <source>No class attribute is encrypted yet.</source>
+        <translation>Eingin eginleiki í flokki er krypteraður enn.</translation>
+    </message>
+    <message>
+        <source>No key yet. The site key is made on the first encryption.</source>
+        <translation>Eingin lykil enn. Lykilin hjá vevstaðnum verður gjørdur við fyrstu krypteringini.</translation>
+    </message>
+    <message>
+        <source>No record yet.</source>
+        <translation>Eingin skráseting enn.</translation>
+    </message>
+    <message>
+        <source>Not a public key of that kind.</source>
+        <translation>Ikki ein almennur lykil av tí slagnum.</translation>
+    </message>
+    <message>
+        <source>Not kept</source>
+        <translation>Ikki goymt</translation>
+    </message>
+    <message>
+        <source>Noted: the secret store key is backed up.</source>
+        <translation>Skrásett: trygdaravrit er tikið av lyklinum til loyndarmálsgoymsluna.</translation>
+    </message>
+    <message>
+        <source>Operation</source>
+        <translation>Aðgerð</translation>
+    </message>
+    <message>
+        <source>Option texts of basket and order items (e.g. an engraving)</source>
+        <translation>Valmøguleikatekstir í keypikurvi og bíleggingarlutum (t.d. ein inngravering)</translation>
+    </message>
+    <message>
+        <source>Order mails</source>
+        <translation>Bíleggingarteldupostar</translation>
+    </message>
+    <message>
+        <source>Order mails to receivers without a key</source>
+        <translation>Bíleggingarteldupostar til móttakarar uttan lykil</translation>
+    </message>
+    <message>
+        <source>Owner</source>
+        <translation>Eigari</translation>
+    </message>
+    <message>
+        <source>PHP</source>
+        <translation>PHP</translation>
+    </message>
+    <message>
+        <source>Pages with decrypted values</source>
+        <translation>Síður við afkrypteraðum virðum</translation>
+    </message>
+    <message>
+        <source>Public key</source>
+        <translation>Almennur lykil</translation>
+    </message>
+    <message>
+        <source>Remove personal data after (days, 0: keep)</source>
+        <translation>Strika persónsupplýsingar eftir (dagar, 0: varðveit)</translation>
+    </message>
+    <message>
+        <source>Result</source>
+        <translation>Úrslit</translation>
+    </message>
+    <message>
+        <source>Retention</source>
+        <translation>Varðveiting</translation>
+    </message>
+    <message>
+        <source>Retire</source>
+        <translation>Legg til viks</translation>
+    </message>
+    <message>
+        <source>Revoke</source>
+        <translation>Afturkalla</translation>
+    </message>
+    <message>
+        <source>Run the self-test</source>
+        <translation>Koyr sjálvroyndina</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Goym</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Leita</translation>
+    </message>
+    <message>
+        <source>Secret</source>
+        <translation>Loyndarmál</translation>
+    </message>
+    <message>
+        <source>Secret parts are in the secret store and never shown. A retired key still decrypts what it encrypted.</source>
+        <translation>Loyndu partarnir eru í loyndarmálsgoymsluni og verða ongantíð vístir. Ein lykil, sum er lagdur til viks, afkrypterar framvegis tað, hann hevur krypterað.</translation>
+    </message>
+    <message>
+        <source>Secret store</source>
+        <translation>Loyndarmálsgoymsla</translation>
+    </message>
+    <message>
+        <source>Secret: encrypts and decrypts (the site key). Key pair: anyone with the public part encrypts, only this site decrypts. Signing: signatures.</source>
+        <translation>Loyndarmál: krypterar og afkrypterar (lykilin hjá vevstaðnum). Lyklapar: hvør sum helst við almenna partinum krypterar, bert hesin vevstaður afkrypterar. Undirskriving: undirskriftir.</translation>
+    </message>
+    <message>
+        <source>Self-test</source>
+        <translation>Sjálvroynd</translation>
+    </message>
+    <message>
+        <source>Setup</source>
+        <translation>Uppseting</translation>
+    </message>
+    <message>
+        <source>Shop encryption</source>
+        <translation>Krypting av handli</translation>
+    </message>
+    <message>
+        <source>Shop encryption of %siteaccess</source>
+        <translation>Krypting av handli hjá %siteaccess</translation>
+    </message>
+    <message>
+        <source>Signing</source>
+        <translation>Undirskriving</translation>
+    </message>
+    <message>
+        <source>Site key</source>
+        <translation>Lykil hjá vevstaðnum</translation>
+    </message>
+    <message>
+        <source>Siteaccess</source>
+        <translation>Atgongd til vevstað</translation>
+    </message>
+    <message>
+        <source>Siteaccesses</source>
+        <translation>Atgongdir til vevstað</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Støða</translation>
+    </message>
+    <message>
+        <source>Switching off decrypts the stored orders of %siteaccess. Tick the confirmation to do it.</source>
+        <translation>At sláa av afkrypterar goymdu bíleggingarnar hjá %siteaccess. Set kross við váttanina fyri at gera tað.</translation>
+    </message>
+    <message>
+        <source>Switching on encrypts the existing orders too, in the background when the job queue runs. Payment gateways and order mails get the order before it is stored.</source>
+        <translation>At sláa á krypterar eisini verandi bíleggingarnar, í bakgrundini tá ið uppgávubíðirøðin koyrir. Gjaldsportar og bíleggingarteldupostar fáa bíleggingina, áðrenn hon verður goymd.</translation>
+    </message>
+    <message>
+        <source>Tables are missing</source>
+        <translation>Talvur vanta</translation>
+    </message>
+    <message>
+        <source>That is a private key. Paste only the public key; keep the private key to yourself.</source>
+        <translation>Tað er ein privatur lykil. Set bert almenna lykilin inn; varðveit privata lykilin hjá tær sjálvum.</translation>
+    </message>
+    <message>
+        <source>The encryption system needs its tables and the secret store. ./console exp:upgrade --apply creates them, or:</source>
+        <translation>Kryptingarskipanin hevur brúk fyri sínum talvum og loyndarmálsgoymsluni. ./console exp:upgrade --apply stovnar tær, ella:</translation>
+    </message>
+    <message>
+        <source>The existing orders are rewritten in the background (Setup &gt; Job queue).</source>
+        <translation>Verandi bíleggingarnar verða umskrivaðar í bakgrundini (Uppseting &gt; Uppgávubíðirøð).</translation>
+    </message>
+    <message>
+        <source>The key %id is retired: it still decrypts what it encrypted, nothing new is encrypted with it.</source>
+        <translation>Lykilin %id er lagdur til viks: hann afkrypterar framvegis tað, hann hevur krypterað, einki nýtt verður krypterað við honum.</translation>
+    </message>
+    <message>
+        <source>The key %id was added.</source>
+        <translation>Lykilin %id varð lagdur afturat.</translation>
+    </message>
+    <message>
+        <source>The key %id was made. Its secret part is in the secret store: back up the secret store key with the database.</source>
+        <translation>Lykilin %id varð gjørdur. Loyndi parturin er í loyndarmálsgoymsluni: tak trygdaravrit av lyklinum til loyndarmálsgoymsluna saman við dátugrunninum.</translation>
+    </message>
+    <message>
+        <source>The key %id was revoked: nothing is encrypted to it any more.</source>
+        <translation>Lykilin %id varð afturkallaður: einki verður longur krypterað til hansara.</translation>
+    </message>
+    <message>
+        <source>The key %key was made automatically. Every encrypted value depends on the secret store key (EXP_SECRET_KEY or var/secrets/exp_secret.key): keep a copy of it with every database backup, in a safe place of its own.</source>
+        <translation>Lykilin %key varð gjørdur sjálvvirkandi. Hvørt krypterað virði er treytað av lyklinum til loyndarmálsgoymsluna (EXP_SECRET_KEY ella var/secrets/exp_secret.key): goym eitt avrit av honum við hvørjum trygdaravriti av dátugrunninum, á einum tryggum staði fyri seg.</translation>
+    </message>
+    <message>
+        <source>The key could not be kept.</source>
+        <translation>Lykilin kundi ikki goymast.</translation>
+    </message>
+    <message>
+        <source>The key could not be made: %reason</source>
+        <translation>Lykilin kundi ikki gerast: %reason</translation>
+    </message>
+    <message>
+        <source>The key is backed up</source>
+        <translation>Trygdaravrit er tikið av lyklinum</translation>
+    </message>
+    <message>
+        <source>The personal data of the orders of a shop siteaccess stored encrypted under its own key. Off by default; one switch per siteaccess.</source>
+        <translation>Persónsupplýsingarnar í bíleggingunum hjá einari handilsatgongd til vevstað goymdar krypterað undir egnum lykli. Slegið av sum forval; ein skiftari fyri hvørja atgongd til vevstað.</translation>
+    </message>
+    <message>
+        <source>The settings could not be written: %reason</source>
+        <translation>Stillingarnar kundu ikki skrivast: %reason</translation>
+    </message>
+    <message>
+        <source>The shop encryption of %siteaccess was saved.</source>
+        <translation>Krypting av handli hjá %siteaccess varð goymd.</translation>
+    </message>
+    <message>
+        <source>The siteaccess’s own key (made on first use)</source>
+        <translation>Egni lykilin hjá atgongdini til vevstað (gjørdur við fyrstu nýtslu)</translation>
+    </message>
+    <message>
+        <source>The table exp_encryption_audit is missing: ./console exp:upgrade --apply.</source>
+        <translation>Talvan exp_encryption_audit vantar: ./console exp:upgrade --apply.</translation>
+    </message>
+    <message>
+        <source>The tables were created.</source>
+        <translation>Talvurnar vórðu stovnaðar.</translation>
+    </message>
+    <message>
+        <source>Tick the box beside the key to retire it.</source>
+        <translation>Set kross í kassan við lykilin fyri at leggja hann til viks.</translation>
+    </message>
+    <message>
+        <source>Time</source>
+        <translation>Tíð</translation>
+    </message>
+    <message>
+        <source>Turned on with the Encrypt checkbox of the class edit. ./console exp:encryption:reencrypt --class-attribute=&lt;id&gt; --apply encrypts the values stored before.</source>
+        <translation>Slegið á við avkrossingarkassanum Kryptera í flokksrætting. ./console exp:encryption:reencrypt --class-attribute=&lt;id&gt; --apply krypterar virðini, sum vórðu goymd áður.</translation>
+    </message>
+    <message>
+        <source>User</source>
+        <translation>Brúkari</translation>
+    </message>
+    <message>
+        <source>Uses</source>
+        <translation>Nýtslur</translation>
+    </message>
+    <message>
+        <source>Values</source>
+        <translation>Virði</translation>
+    </message>
+    <message>
+        <source>When</source>
+        <translation>Nær</translation>
+    </message>
+    <message>
+        <source>Yes, retire %id</source>
+        <translation>Ja, legg %id til viks</translation>
+    </message>
+    <message>
+        <source>You have no key yet.</source>
+        <translation>Tú hevur ongan lykil enn.</translation>
+    </message>
+    <message>
+        <source>Your password (verify it’s you)</source>
+        <translation>Títt loyniorð (vátta, at tað ert tú)</translation>
+    </message>
+    <message>
+        <source>Your public keys: mail and values for you are encrypted to them, and only you can read them with your private key.</source>
+        <translation>Tínir almennu lyklar: teldupostur og virði til tín verða krypterað til teirra, og bert tú kanst lesa tey við tínum privata lykli.</translation>
+    </message>
+    <message>
+        <source>active</source>
+        <translation>virkin</translation>
+    </message>
+    <message>
+        <source>and the table exp_encryption_audit</source>
+        <translation>og talvan exp_encryption_audit</translation>
+    </message>
+    <message>
+        <source>as rendered</source>
+        <translation>sum víst</translation>
+    </message>
+    <message>
+        <source>available</source>
+        <translation>tøkt</translation>
+    </message>
+    <message>
+        <source>cached like any page</source>
+        <translation>goymt í fyribils minni sum hvør onnur síða</translation>
+    </message>
+    <message>
+        <source>encrypted or notice</source>
+        <translation>krypterað ella fráboðan</translation>
+    </message>
+    <message>
+        <source>exact match only</source>
+        <translation>bert neyv samsvaran</translation>
+    </message>
+    <message>
+        <source>fail</source>
+        <translation>miseydnað</translation>
+    </message>
+    <message>
+        <source>kept</source>
+        <translation>goymt</translation>
+    </message>
+    <message>
+        <source>kept by no cache</source>
+        <translation>einki fyribils minni goymir</translation>
+    </message>
+    <message>
+        <source>kept by the browser only</source>
+        <translation>bert goymt av kagaranum</translation>
+    </message>
+    <message>
+        <source>key file</source>
+        <translation>lykilfíla</translation>
+    </message>
+    <message>
+        <source>made on the first encryption</source>
+        <translation>gjørdur við fyrstu krypteringini</translation>
+    </message>
+    <message>
+        <source>missing</source>
+        <translation>vantar</translation>
+    </message>
+    <message>
+        <source>not available</source>
+        <translation>ikki tøkt</translation>
+    </message>
+    <message>
+        <source>not indexed</source>
+        <translation>ikki indeksérað</translation>
+    </message>
+    <message>
+        <source>off</source>
+        <translation>av</translation>
+    </message>
+    <message>
+        <source>off: nothing new is encrypted</source>
+        <translation>av: einki nýtt verður krypterað</translation>
+    </message>
+    <message>
+        <source>on</source>
+        <translation>á</translation>
+    </message>
+    <message>
+        <source>pass</source>
+        <translation>eydnaðist</translation>
+    </message>
+    <message>
+        <source>plain text</source>
+        <translation>vanligur tekstur</translation>
+    </message>
+    <message>
+        <source>ready</source>
+        <translation>klárt</translation>
+    </message>
+    <message>
+        <source>retired</source>
+        <translation>lagdur til viks</translation>
+    </message>
+    <message>
+        <source>revoked</source>
+        <translation>afturkallaður</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/encryption</name>
+    <message>
+        <source>This value is encrypted. Sign in to read it: %url</source>
+        <translation>Hetta virðið er krypterað. Rita inn fyri at lesa tað: %url</translation>
+    </message>
+    <message>
+        <source>Your order %number was received. Its details are kept encrypted; read them after signing in: %url</source>
+        <translation>Bílegging tín %number er móttikin. Smálutirnir verða goymdir krypterað; les teir, tá ið tú hevur ritað inn: %url</translation>
     </message>
 </context>
 </TS>

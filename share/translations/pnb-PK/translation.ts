@@ -676,6 +676,34 @@
         <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
         <translation>جدوں تسیں ٹھیک اے دباؤ گے، ایہہ خانے کلاس توں نکل جان گے۔ مواد API تے GraphQL دے کلائنٹ ایہناں نوں اگلی ریلیز تک null پڑھن والے فرسودہ خانیاں وانگوں رکھدے نیں، فیر ایہہ مک جاندے نیں:</translation>
     </message>
+    <message>
+        <source>Encrypt</source>
+        <translation>انکرپٹ کرو</translation>
+    </message>
+    <message>
+        <source>Exact match only</source>
+        <translation>صرف پورا میل</translation>
+    </message>
+    <message>
+        <source>Not indexed</source>
+        <translation>انڈیکس نہیں ہندا</translation>
+    </message>
+    <message>
+        <source>Plain text (the index is not encrypted)</source>
+        <translation>سادہ لکھت (انڈیکس انکرپٹ نہیں ہندا)</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>لبھت</translation>
+    </message>
+    <message>
+        <source>Store the values of this attribute encrypted. Only users with the policy encryption/decrypt see them; search, sorting and object names do not use them.</source>
+        <translation>ایس خاصیت دے مُل انکرپٹ کر کے محفوظ کرو۔ صرف encryption/decrypt پالیسی والے ورتݨ والے ایہناں نوں ویکھ سکدے نیں؛ لبھت، ترتیب تے آبجیکٹاں دے ناں ایہناں نوں نہیں ورتدے۔</translation>
+    </message>
+    <message>
+        <source>What the search index gets of an encrypted value.</source>
+        <translation>انکرپٹ کیتے مُل وچوں لبھت دے انڈیکس نوں کیہ ملدا اے۔</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>
@@ -15536,6 +15564,14 @@ Note: The packages will not be uninstalled.</source>
     <message>
         <source>What the installation reports to install.exponential.earth, the last report, and the switch.</source>
         <translation>انسٹالیشن install.exponential.earth نوں کیہ رپورٹ کردی اے، آخری رپورٹ، تے سوئچ۔</translation>
+    </message>
+    <message>
+        <source>Encrypted attributes and form submissions, the keys, the drivers, the self-test and the audit.</source>
+        <translation>انکرپٹ کیتیاں خاصیتاں تے گھلے گئے فارم، کنجیاں، ڈرائیور، سیلف ٹیسٹ تے آڈٹ۔</translation>
+    </message>
+    <message>
+        <source>Encryption</source>
+        <translation>خفیہ کاری</translation>
     </message>
 </context>
 <context>
@@ -55186,6 +55222,14 @@ your account.</source>
         <source>The application %application_name% has requested access to this website on your behalf.</source>
         <translation>ایپلیکیشن %application_name% نے تہاڈے ولوں ایس ویب سائٹ تیکر رسائی دی درخواست کیتی اے۔</translation>
     </message>
+    <message>
+        <source>After you authorize it, you are sent back to %target.</source>
+        <translation>ایہنوں اجازت دین مگروں تہانوں %target تے واپس گھلیا جاوے گا۔</translation>
+    </message>
+    <message>
+        <source>an app on this device</source>
+        <translation>ایس ڈیوائس تے اک ایپ</translation>
+    </message>
 </context>
 <context>
     <name>extension/oauth/authorize</name>
@@ -62152,6 +62196,42 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>The endpoint URI must be an absolute address, such as https://app.example.com/callback.</source>
         <translation>اینڈ پوائنٹ URI اک پورا پتہ ہونا چاہیدا اے، جیویں https://app.example.com/callback۔</translation>
+    </message>
+    <message>
+        <source>Client type</source>
+        <translation>کلائنٹ دی قسم</translation>
+    </message>
+    <message>
+        <source>Confidential: a server application that keeps a client secret</source>
+        <translation>خفیہ: اک سرور ایپلیکیشن جیہڑی کلائنٹ خفیہ کنجی رکھدی اے</translation>
+    </message>
+    <message>
+        <source>Public: a mobile, desktop or browser application without a secret</source>
+        <translation>عوامی: خفیہ کنجی توں بغیر موبائل، ڈیسک ٹاپ یا براؤزر ایپلیکیشن</translation>
+    </message>
+    <message>
+        <source>A public client has no secret and must sign users in with PKCE (S256). Choose it for apps installed on devices and for single-page web applications. The type cannot be changed later.</source>
+        <translation>عوامی کلائنٹ کول خفیہ کنجی نئیں ہوندی تے اونہوں ورتن والیاں نوں PKCE (S256) نال سائن ان کرنا پیندا اے۔ اینوں ڈیوائساں تے انسٹال ایپس تے اک صفحے والیاں ویب ایپلیکیشناں لئی چنو۔ قسم بعد وچ بدلی نئیں جا سکدی۔</translation>
+    </message>
+    <message>
+        <source>Leave empty for a random identifier. A public application that is the same everywhere, such as the Exponential App, uses a fixed one (exponential-app): 3 to 64 letters, digits, dots, hyphens or underscores.</source>
+        <translation>بے ترتیب شناخت لئی خالی چھڈو۔ اک عوامی ایپلیکیشن جیہڑی ہر تھاں اکو جیہی ہووے، جیویں Exponential App، اک پکی شناخت ورتدی اے (exponential-app): 3 توں 64 اکھر، ہندسے، نقطے، ہائفن یا انڈر سکور۔</translation>
+    </message>
+    <message>
+        <source>Redirect URIs</source>
+        <translation>ری ڈائریکٹ URIs</translation>
+    </message>
+    <message>
+        <source>One address per line. Authorization codes and tokens are only ever sent to one of these addresses, compared exactly; an http address on 127.0.0.1 or [::1] matches with any port (desktop applications). A public client may use https, a loopback address or a scheme in reverse domain order, such as com.example.app:/oauth/callback.</source>
+        <translation>ہر سطر وچ اک پتہ۔ اجازت دے کوڈ تے ٹوکن صرف انہاں پتیاں وچوں کسے اک تے بھیجے جاندے نیں، جنہاں دا ٹھیک ٹھیک موازنہ ہوندا اے؛ 127.0.0.1 یا [::1] تے http پتہ کسے وی پورٹ نال ملدا اے (ڈیسک ٹاپ ایپلیکیشناں)۔ عوامی کلائنٹ https، لوپ بیک پتہ یا الٹی ڈومین ترتیب وچ سکیم ورت سکدا اے، جیویں com.example.app:/oauth/callback۔</translation>
+    </message>
+    <message>
+        <source>None: a public client (PKCE with S256)</source>
+        <translation>کوئی نہیں: عوامی کلائنٹ (S256 نال PKCE)</translation>
+    </message>
+    <message>
+        <source>Name the application, choose its type and give the addresses it receives users back at after they authorized it. Its client identifier and, for a confidential client, its secret are made when you store it, and shown on its page.</source>
+        <translation>ایپلیکیشن دا ناں رکھو، اوہدی قسم چنو تے اوہ پتے دیو جتھے ایہہ ورتن والیاں نوں اجازت دین مگروں واپس گھلدی اے۔ اوہدا کلائنٹ شناخت کار تے، خفیہ کلائنٹ لئی، اوہدی خفیہ کنجی سانبھن ویلے بندیاں نیں تے اوہدے صفحے تے وکھائیاں جاندیاں نیں۔</translation>
     </message>
 </context>
 <context>
@@ -87949,6 +88029,580 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>The setting could not be written to %file.</source>
         <translation>سیٹنگ %file وچ نئیں لکھی جا سکی۔</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/encryption</name>
+    <message>
+        <source>%count checks failed</source>
+        <translation>%count جانچاں فیل ہوئیاں</translation>
+    </message>
+    <message>
+        <source>%count orders wait: ./console exp:encryption:shop:reencrypt --shop=%siteaccess --apply</source>
+        <translation>%count آرڈر اڈیک وچ نیں: ./console exp:encryption:shop:reencrypt --shop=%siteaccess --apply</translation>
+    </message>
+    <message>
+        <source>%count orders were rewritten.</source>
+        <translation>%count آرڈر دوبارہ لکھے گئے۔</translation>
+    </message>
+    <message>
+        <source>%count records</source>
+        <translation>%count ریکارڈ</translation>
+    </message>
+    <message>
+        <source>%days days</source>
+        <translation>%days دن</translation>
+    </message>
+    <message>
+        <source>A notice with a link</source>
+        <translation>لنک والا نوٹس</translation>
+    </message>
+    <message>
+        <source>Account data: name, e-mail, addresses, phone, company, VAT id</source>
+        <translation>کھاتے دا ڈیٹا: ناں، ای میل، پتے، فون، کمپنی، VAT نمبر</translation>
+    </message>
+    <message>
+        <source>Add a public key</source>
+        <translation>عوامی کنجی جوڑو</translation>
+    </message>
+    <message>
+        <source>Add the key</source>
+        <translation>کنجی جوڑو</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>سارے</translation>
+    </message>
+    <message>
+        <source>An OpenPGP public key block, an SSH public key line (ssh-ed25519 or ssh-rsa) or an X.509 certificate (PEM). Never a private key.</source>
+        <translation>اک OpenPGP عوامی کنجی بلاک، اک SSH عوامی کنجی لائن (ssh-ed25519 یا ssh-rsa) یا اک X.509 سرٹیفکیٹ (PEM)۔ نجی کنجی کدی نہیں۔</translation>
+    </message>
+    <message>
+        <source>As rendered</source>
+        <translation>جیویں وکھایا گیا</translation>
+    </message>
+    <message>
+        <source>Attribute</source>
+        <translation>خاصیت</translation>
+    </message>
+    <message>
+        <source>Audit</source>
+        <translation>آڈٹ</translation>
+    </message>
+    <message>
+        <source>Back up the secret store key</source>
+        <translation>خفیہ گودام دی کنجی دا بیک اپ لوو</translation>
+    </message>
+    <message>
+        <source>Check</source>
+        <translation>جانچو</translation>
+    </message>
+    <message>
+        <source>Choose a driver and a kind of key.</source>
+        <translation>اک ڈرائیور تے کنجی دی قسم چݨو۔</translation>
+    </message>
+    <message>
+        <source>Choose the kind of key and paste its public part.</source>
+        <translation>کنجی دی قسم چݨو تے اوہدا عوامی حصہ پیسٹ کرو۔</translation>
+    </message>
+    <message>
+        <source>Class</source>
+        <translation>کلاس</translation>
+    </message>
+    <message>
+        <source>Class attributes, form submissions and values of extensions stored encrypted, readable only with the policy encryption/decrypt. The keys live in the secret store.</source>
+        <translation>کلاس خاصیتاں، گھلے گئے فارم تے ایکسٹینشناں دے مُل انکرپٹ کر کے محفوظ، صرف encryption/decrypt پالیسی نال پڑھے جا سکدے نیں۔ کنجیاں خفیہ گودام وچ رہندیاں نیں۔</translation>
+    </message>
+    <message>
+        <source>Context</source>
+        <translation>پس منظر</translation>
+    </message>
+    <message>
+        <source>Create the tables</source>
+        <translation>ٹیبلاں بݨاؤ</translation>
+    </message>
+    <message>
+        <source>Default driver</source>
+        <translation>ڈیفالٹ ڈرائیور</translation>
+    </message>
+    <message>
+        <source>Detail</source>
+        <translation>ویروا</translation>
+    </message>
+    <message>
+        <source>Does</source>
+        <translation>کیہ کردا اے</translation>
+    </message>
+    <message>
+        <source>Driver</source>
+        <translation>ڈرائیور</translation>
+    </message>
+    <message>
+        <source>Drivers</source>
+        <translation>ڈرائیورز</translation>
+    </message>
+    <message>
+        <source>E-mail search</source>
+        <translation>ای میل لبھت</translation>
+    </message>
+    <message>
+        <source>Encrypt the orders of this siteaccess</source>
+        <translation>ایس سائٹ رسائی دے آرڈر انکرپٹ کرو</translation>
+    </message>
+    <message>
+        <source>Encrypted class attributes</source>
+        <translation>انکرپٹ کیتیاں کلاس خاصیتاں</translation>
+    </message>
+    <message>
+        <source>Encryption</source>
+        <translation>خفیہ کاری</translation>
+    </message>
+    <message>
+        <source>Encryption audit</source>
+        <translation>خفیہ کاری آڈٹ</translation>
+    </message>
+    <message>
+        <source>Enter your password to change the shop encryption.</source>
+        <translation>ہٹی دی خفیہ کاری بدلݨ لئی اپنا پاس ورڈ لکھو۔</translation>
+    </message>
+    <message>
+        <source>Every check passed</source>
+        <translation>ہر جانچ پاس ہو گئی</translation>
+    </message>
+    <message>
+        <source>Exact match only (customer list and lookups keep working)</source>
+        <translation>صرف پورا میل (گاہکاں دی لسٹ تے لبھتاں کم کردیاں رہندیاں نیں)</translation>
+    </message>
+    <message>
+        <source>Extra data of the account handler</source>
+        <translation>کھاتہ ہینڈلر دا وادھو ڈیٹا</translation>
+    </message>
+    <message>
+        <source>Fields</source>
+        <translation>خانے</translation>
+    </message>
+    <message>
+        <source>Fingerprint</source>
+        <translation>فنگر پرنٹ</translation>
+    </message>
+    <message>
+        <source>Id</source>
+        <translation>آئی ڈی</translation>
+    </message>
+    <message>
+        <source>If I switch it off: yes, decrypt the stored orders of this siteaccess</source>
+        <translation>جے میں ایہنوں بند کراں: ہاں، ایس سائٹ رسائی دے محفوظ آرڈر ڈی کرپٹ کرو</translation>
+    </message>
+    <message>
+        <source>Key</source>
+        <translation>کنجی</translation>
+    </message>
+    <message>
+        <source>Key pair</source>
+        <translation>کنجی جوڑا</translation>
+    </message>
+    <message>
+        <source>Keys</source>
+        <translation>کنجیاں</translation>
+    </message>
+    <message>
+        <source>Keys made, settings changed, values re-encrypted, and a summary of the decryptions of each request. Never a value, a key or an envelope. The same lines are in %file.</source>
+        <translation>بݨائیاں کنجیاں، بدلیاں سیٹنگاں، دوبارہ انکرپٹ کیتے مُل، تے ہر ریکویسٹ دے ڈی کرپشناں دا خلاصہ۔ کدی کوئی مُل، کنجی یا لفافہ نہیں۔ ایہو لائناں %file وچ نیں۔</translation>
+    </message>
+    <message>
+        <source>Kind</source>
+        <translation>قسم</translation>
+    </message>
+    <message>
+        <source>Label</source>
+        <translation>لیبل</translation>
+    </message>
+    <message>
+        <source>Made</source>
+        <translation>بݨی</translation>
+    </message>
+    <message>
+        <source>Make a key</source>
+        <translation>کنجی بݨاؤ</translation>
+    </message>
+    <message>
+        <source>Make the key</source>
+        <translation>ایہہ کنجی بݨاؤ</translation>
+    </message>
+    <message>
+        <source>My encryption keys</source>
+        <translation>میریاں خفیہ کاری کنجیاں</translation>
+    </message>
+    <message>
+        <source>No class attribute is encrypted yet.</source>
+        <translation>ہجے کوئی کلاس خاصیت انکرپٹ نہیں۔</translation>
+    </message>
+    <message>
+        <source>No key yet. The site key is made on the first encryption.</source>
+        <translation>ہجے کوئی کنجی نہیں۔ سائٹ کنجی پہلی خفیہ کاری تے بݨدی اے۔</translation>
+    </message>
+    <message>
+        <source>No record yet.</source>
+        <translation>ہجے کوئی ریکارڈ نہیں۔</translation>
+    </message>
+    <message>
+        <source>Not a public key of that kind.</source>
+        <translation>ایہہ اوس قسم دی عوامی کنجی نہیں۔</translation>
+    </message>
+    <message>
+        <source>Not kept</source>
+        <translation>نہیں رکھیا جاندا</translation>
+    </message>
+    <message>
+        <source>Noted: the secret store key is backed up.</source>
+        <translation>نوٹ کیتا: خفیہ گودام دی کنجی دا بیک اپ ہو گیا اے۔</translation>
+    </message>
+    <message>
+        <source>Operation</source>
+        <translation>عمل</translation>
+    </message>
+    <message>
+        <source>Option texts of basket and order items (e.g. an engraving)</source>
+        <translation>ٹوکری تے آرڈر دیاں چیزاں دے چوݨ والے لکھت (جیویں کوئی کھدائی)</translation>
+    </message>
+    <message>
+        <source>Order mails</source>
+        <translation>آرڈر میلاں</translation>
+    </message>
+    <message>
+        <source>Order mails to receivers without a key</source>
+        <translation>بنا کنجی والے وصول کرن والیاں نوں آرڈر میلاں</translation>
+    </message>
+    <message>
+        <source>Owner</source>
+        <translation>مالک</translation>
+    </message>
+    <message>
+        <source>PHP</source>
+        <translation>PHP</translation>
+    </message>
+    <message>
+        <source>Pages with decrypted values</source>
+        <translation>ڈی کرپٹ کیتے مُلاں والے صفحے</translation>
+    </message>
+    <message>
+        <source>Public key</source>
+        <translation>عوامی کنجی</translation>
+    </message>
+    <message>
+        <source>Remove personal data after (days, 0: keep)</source>
+        <translation>ذاتی ڈیٹا ایہنے دناں مگروں ہٹاؤ (دن، 0: رکھو)</translation>
+    </message>
+    <message>
+        <source>Result</source>
+        <translation>نتیجہ</translation>
+    </message>
+    <message>
+        <source>Retention</source>
+        <translation>رکھݨ دی مدت</translation>
+    </message>
+    <message>
+        <source>Retire</source>
+        <translation>ریٹائر کرو</translation>
+    </message>
+    <message>
+        <source>Revoke</source>
+        <translation>منسوخ کرو</translation>
+    </message>
+    <message>
+        <source>Run the self-test</source>
+        <translation>سیلف ٹیسٹ چلاؤ</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>محفوظ کرو</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>لبھت</translation>
+    </message>
+    <message>
+        <source>Secret</source>
+        <translation>خفیہ</translation>
+    </message>
+    <message>
+        <source>Secret parts are in the secret store and never shown. A retired key still decrypts what it encrypted.</source>
+        <translation>خفیہ حصے خفیہ گودام وچ نیں تے کدی نہیں وکھائے جاندے۔ ریٹائر کیتی کنجی ہجے وی اوہ ڈی کرپٹ کردی اے جو اوہنے انکرپٹ کیتا سی۔</translation>
+    </message>
+    <message>
+        <source>Secret store</source>
+        <translation>خفیہ گودام</translation>
+    </message>
+    <message>
+        <source>Secret: encrypts and decrypts (the site key). Key pair: anyone with the public part encrypts, only this site decrypts. Signing: signatures.</source>
+        <translation>خفیہ: انکرپٹ تے ڈی کرپٹ کردی اے (سائٹ کنجی)۔ کنجی جوڑا: عوامی حصے والا کوئی وی انکرپٹ کردا اے، صرف ایہہ سائٹ ڈی کرپٹ کردی اے۔ دستخط: دستخطاں لئی۔</translation>
+    </message>
+    <message>
+        <source>Self-test</source>
+        <translation>سیلف ٹیسٹ</translation>
+    </message>
+    <message>
+        <source>Setup</source>
+        <translation>سیٹ اپ</translation>
+    </message>
+    <message>
+        <source>Shop encryption</source>
+        <translation>ہٹی دی خفیہ کاری</translation>
+    </message>
+    <message>
+        <source>Shop encryption of %siteaccess</source>
+        <translation>%siteaccess دی ہٹی خفیہ کاری</translation>
+    </message>
+    <message>
+        <source>Signing</source>
+        <translation>دستخط</translation>
+    </message>
+    <message>
+        <source>Site key</source>
+        <translation>سائٹ کنجی</translation>
+    </message>
+    <message>
+        <source>Siteaccess</source>
+        <translation>سائٹ رسائی</translation>
+    </message>
+    <message>
+        <source>Siteaccesses</source>
+        <translation>سائٹ رسائیاں</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>حالت</translation>
+    </message>
+    <message>
+        <source>Switching off decrypts the stored orders of %siteaccess. Tick the confirmation to do it.</source>
+        <translation>بند کرن نال %siteaccess دے محفوظ آرڈر ڈی کرپٹ ہو جاندے نیں۔ ایہہ کرن لئی تصدیق تے ٹک لاؤ۔</translation>
+    </message>
+    <message>
+        <source>Switching on encrypts the existing orders too, in the background when the job queue runs. Payment gateways and order mails get the order before it is stored.</source>
+        <translation>چالو کرن نال پہلاں توں موجود آرڈر وی انکرپٹ ہوندے نیں، پچھوکڑ وچ جدوں کم دی قطار چلدی اے۔ ادائیگی گیٹ وے تے آرڈر میلاں نوں آرڈر محفوظ ہوݨ توں پہلاں مل جاندا اے۔</translation>
+    </message>
+    <message>
+        <source>Tables are missing</source>
+        <translation>ٹیبلاں گواچیاں نیں</translation>
+    </message>
+    <message>
+        <source>That is a private key. Paste only the public key; keep the private key to yourself.</source>
+        <translation>ایہہ نجی کنجی اے۔ صرف عوامی کنجی پیسٹ کرو؛ نجی کنجی اپنے کول رکھو۔</translation>
+    </message>
+    <message>
+        <source>The encryption system needs its tables and the secret store. ./console exp:upgrade --apply creates them, or:</source>
+        <translation>خفیہ کاری سسٹم نوں اپنیاں ٹیبلاں تے خفیہ گودام چاہیدا اے۔ ./console exp:upgrade --apply ایہناں نوں بݨاندا اے، یا:</translation>
+    </message>
+    <message>
+        <source>The existing orders are rewritten in the background (Setup &gt; Job queue).</source>
+        <translation>موجود آرڈر پچھوکڑ وچ دوبارہ لکھے جاندے نیں (سیٹ اپ &gt; کم دی قطار)۔</translation>
+    </message>
+    <message>
+        <source>The key %id is retired: it still decrypts what it encrypted, nothing new is encrypted with it.</source>
+        <translation>کنجی %id ریٹائر ہو گئی: ایہہ ہجے وی اوہ ڈی کرپٹ کردی اے جو ایہنے انکرپٹ کیتا، ایہدے نال کجھ نواں انکرپٹ نہیں ہندا۔</translation>
+    </message>
+    <message>
+        <source>The key %id was added.</source>
+        <translation>کنجی %id جوڑ دتی گئی۔</translation>
+    </message>
+    <message>
+        <source>The key %id was made. Its secret part is in the secret store: back up the secret store key with the database.</source>
+        <translation>کنجی %id بݨ گئی۔ ایہدا خفیہ حصہ خفیہ گودام وچ اے: خفیہ گودام دی کنجی دا بیک اپ ڈیٹابیس دے نال لوو۔</translation>
+    </message>
+    <message>
+        <source>The key %id was revoked: nothing is encrypted to it any more.</source>
+        <translation>کنجی %id منسوخ ہو گئی: ہݨ ایہدے لئی کجھ وی انکرپٹ نہیں ہندا۔</translation>
+    </message>
+    <message>
+        <source>The key %key was made automatically. Every encrypted value depends on the secret store key (EXP_SECRET_KEY or var/secrets/exp_secret.key): keep a copy of it with every database backup, in a safe place of its own.</source>
+        <translation>کنجی %key آپے بݨ گئی۔ ہر انکرپٹ کیتا مُل خفیہ گودام دی کنجی (EXP_SECRET_KEY یا var/secrets/exp_secret.key) اتے ٹکیا اے: ہر ڈیٹابیس بیک اپ نال ایہدی اک کاپی، اک وکھری محفوظ تھاں تے رکھو۔</translation>
+    </message>
+    <message>
+        <source>The key could not be kept.</source>
+        <translation>کنجی رکھی نہیں جا سکی۔</translation>
+    </message>
+    <message>
+        <source>The key could not be made: %reason</source>
+        <translation>کنجی بݨ نہیں سکی: %reason</translation>
+    </message>
+    <message>
+        <source>The key is backed up</source>
+        <translation>کنجی دا بیک اپ ہو گیا اے</translation>
+    </message>
+    <message>
+        <source>The personal data of the orders of a shop siteaccess stored encrypted under its own key. Off by default; one switch per siteaccess.</source>
+        <translation>ہٹی دی سائٹ رسائی دے آرڈراں دا ذاتی ڈیٹا اوہدی اپنی کنجی نال انکرپٹ کر کے محفوظ۔ ڈیفالٹ بند؛ ہر سائٹ رسائی لئی اک سوئچ۔</translation>
+    </message>
+    <message>
+        <source>The settings could not be written: %reason</source>
+        <translation>سیٹنگاں لکھیاں نہیں جا سکیاں: %reason</translation>
+    </message>
+    <message>
+        <source>The shop encryption of %siteaccess was saved.</source>
+        <translation>%siteaccess دی ہٹی خفیہ کاری محفوظ ہو گئی۔</translation>
+    </message>
+    <message>
+        <source>The siteaccess’s own key (made on first use)</source>
+        <translation>سائٹ رسائی دی اپنی کنجی (پہلی ورتوں تے بݨدی اے)</translation>
+    </message>
+    <message>
+        <source>The table exp_encryption_audit is missing: ./console exp:upgrade --apply.</source>
+        <translation>ٹیبل exp_encryption_audit گواچی اے: ./console exp:upgrade --apply.</translation>
+    </message>
+    <message>
+        <source>The tables were created.</source>
+        <translation>ٹیبلاں بݨ گئیاں۔</translation>
+    </message>
+    <message>
+        <source>Tick the box beside the key to retire it.</source>
+        <translation>کنجی ریٹائر کرن لئی اوہدے نال والے ڈبے تے ٹک لاؤ۔</translation>
+    </message>
+    <message>
+        <source>Time</source>
+        <translation>ویلا</translation>
+    </message>
+    <message>
+        <source>Turned on with the Encrypt checkbox of the class edit. ./console exp:encryption:reencrypt --class-attribute=&lt;id&gt; --apply encrypts the values stored before.</source>
+        <translation>کلاس ایڈٹ دے انکرپٹ چیک باکس نال چالو ہندا اے۔ ./console exp:encryption:reencrypt --class-attribute=&lt;id&gt; --apply پہلاں محفوظ کیتے مُل انکرپٹ کردا اے۔</translation>
+    </message>
+    <message>
+        <source>User</source>
+        <translation>ورتݨ والا</translation>
+    </message>
+    <message>
+        <source>Uses</source>
+        <translation>ورتوں</translation>
+    </message>
+    <message>
+        <source>Values</source>
+        <translation>مُل</translation>
+    </message>
+    <message>
+        <source>When</source>
+        <translation>کدوں</translation>
+    </message>
+    <message>
+        <source>Yes, retire %id</source>
+        <translation>ہاں، %id ریٹائر کرو</translation>
+    </message>
+    <message>
+        <source>You have no key yet.</source>
+        <translation>تہاڈے کول ہجے کوئی کنجی نہیں۔</translation>
+    </message>
+    <message>
+        <source>Your password (verify it’s you)</source>
+        <translation>تہاڈا پاس ورڈ (تصدیق کرو کہ تسیں او)</translation>
+    </message>
+    <message>
+        <source>Your public keys: mail and values for you are encrypted to them, and only you can read them with your private key.</source>
+        <translation>تہاڈیاں عوامی کنجیاں: تہاڈے لئی میل تے مُل ایہناں لئی انکرپٹ ہوندے نیں، تے صرف تسیں اپنی نجی کنجی نال ایہناں نوں پڑھ سکدے او۔</translation>
+    </message>
+    <message>
+        <source>active</source>
+        <translation>سرگرم</translation>
+    </message>
+    <message>
+        <source>and the table exp_encryption_audit</source>
+        <translation>تے ٹیبل exp_encryption_audit</translation>
+    </message>
+    <message>
+        <source>as rendered</source>
+        <translation>جیویں وکھایا گیا</translation>
+    </message>
+    <message>
+        <source>available</source>
+        <translation>دستیاب</translation>
+    </message>
+    <message>
+        <source>cached like any page</source>
+        <translation>ہر صفحے وانگ کیش ہندا اے</translation>
+    </message>
+    <message>
+        <source>encrypted or notice</source>
+        <translation>انکرپٹ یا نوٹس</translation>
+    </message>
+    <message>
+        <source>exact match only</source>
+        <translation>صرف پورا میل</translation>
+    </message>
+    <message>
+        <source>fail</source>
+        <translation>فیل</translation>
+    </message>
+    <message>
+        <source>kept</source>
+        <translation>رکھیا جاندا</translation>
+    </message>
+    <message>
+        <source>kept by no cache</source>
+        <translation>کسے کیش وچ نہیں رکھیا جاندا</translation>
+    </message>
+    <message>
+        <source>kept by the browser only</source>
+        <translation>صرف براؤزر وچ رکھیا جاندا</translation>
+    </message>
+    <message>
+        <source>key file</source>
+        <translation>کنجی فائل</translation>
+    </message>
+    <message>
+        <source>made on the first encryption</source>
+        <translation>پہلی خفیہ کاری تے بݨدی اے</translation>
+    </message>
+    <message>
+        <source>missing</source>
+        <translation>گواچیا</translation>
+    </message>
+    <message>
+        <source>not available</source>
+        <translation>دستیاب نہیں</translation>
+    </message>
+    <message>
+        <source>not indexed</source>
+        <translation>انڈیکس نہیں ہندا</translation>
+    </message>
+    <message>
+        <source>off</source>
+        <translation>بند</translation>
+    </message>
+    <message>
+        <source>off: nothing new is encrypted</source>
+        <translation>بند: کجھ نواں انکرپٹ نہیں ہندا</translation>
+    </message>
+    <message>
+        <source>on</source>
+        <translation>چالو</translation>
+    </message>
+    <message>
+        <source>pass</source>
+        <translation>پاس</translation>
+    </message>
+    <message>
+        <source>plain text</source>
+        <translation>سادہ لکھت</translation>
+    </message>
+    <message>
+        <source>ready</source>
+        <translation>تیار</translation>
+    </message>
+    <message>
+        <source>retired</source>
+        <translation>ریٹائر</translation>
+    </message>
+    <message>
+        <source>revoked</source>
+        <translation>منسوخ</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/encryption</name>
+    <message>
+        <source>This value is encrypted. Sign in to read it: %url</source>
+        <translation>ایہہ مُل انکرپٹ اے۔ ایہنوں پڑھن لئی سائن ان کرو: %url</translation>
+    </message>
+    <message>
+        <source>Your order %number was received. Its details are kept encrypted; read them after signing in: %url</source>
+        <translation>تہاڈا آرڈر %number مل گیا۔ ایہدے ویروے انکرپٹ کر کے رکھے گئے نیں؛ سائن ان کرن مگروں پڑھو: %url</translation>
     </message>
 </context>
 </TS>

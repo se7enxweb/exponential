@@ -47,6 +47,14 @@ class ezpRestClient
     public $endpoint_uri = null;
 
     /**
+     * The redirect URIs of the application, one per line (6.0.15). endpoint_uri keeps the first one for code that
+     * reads it. Empty for an application stored before the list existed: its endpoint_uri is its only redirect URI.
+     * @see expOAuthRedirectUri
+     * @var string
+     */
+    public $redirect_uris = null;
+
+    /**
      * ID of the eZ Publish user who owns the application
      * @var int
      */
@@ -91,6 +99,7 @@ class ezpRestClient
         $result['client_id'] = $this->client_id;
         $result['client_secret'] = $this->client_secret;
         $result['endpoint_uri'] = $this->endpoint_uri;
+        $result['redirect_uris'] = $this->redirect_uris;
         $result['owner_id'] = $this->owner_id;
         $result['created'] = $this->created;
         $result['updated'] = $this->updated;
@@ -146,6 +155,12 @@ class ezpRestClient
                 return $this->_owner();
             } break;
 
+            case 'redirect_uri_list':
+                return $this->redirectUris();
+
+            case 'is_public':
+                return $this->isPublic();
+
             default:
                 throw new ezcBasePropertyNotFoundException( $propertyName );
         }
@@ -172,7 +187,7 @@ class ezpRestClient
 
     public function __isset( $propertyName )
     {
-        return in_array( $propertyName, array( 'owner' ) );
+        return in_array( $propertyName, array( 'owner', 'redirect_uri_list', 'is_public' ) );
     }
 
     /**
@@ -196,7 +211,10 @@ class ezpRestClient
         if ( $clientSecret !== null && !$client->validateSecret( $clientSecret ) )
             return false;
 
-        if ( ( $client->endpoint_uri !== '' ) && ( $endPointUri !== $client->endpoint_uri ) )
+        // a client stored with an empty end point and no list accepts any address, as before 6.0.15; otherwise the
+        // address must be one of its redirect URIs
+        $open = $client->endpoint_uri === '' && ( $client->redirect_uris === null || $client->redirect_uris === '' );
+        if ( !$open && !$client->isEndPointValid( $endPointUri ) )
             return false;
 
         return true;
@@ -273,15 +291,53 @@ class ezpRestClient
     }
 
     /**
-     * Validates an attempt (endpoint) redirect URI against the one configured for the client
+     * Validates the redirect URI of a request against the ones registered for the client: the same string, or for a
+     * public client an http address on a loopback IP (127.0.0.1, [::1]) with any port (RFC 8252, section 7.3).
      *
      * @param string $endPointUri
      *
      * @return bool true if the URI is valid, false otherwise
+     * @see expOAuthRedirectUri::matches()
      */
     public function isEndPointValid( $endPointUri )
     {
-        return ( $endPointUri === $this->endpoint_uri );
+        return expOAuthRedirectUri::matches( $endPointUri, $this->redirectUris(), $this->isPublic() );
+    }
+
+    /**
+     * The redirect URIs registered for the client: its list, or the single end point of a client stored before
+     * 6.0.15.
+     *
+     * @return string[]
+     */
+    public function redirectUris()
+    {
+        return expOAuthRedirectUri::registered( $this->redirect_uris, $this->endpoint_uri );
+    }
+
+    /**
+     * Stores a list of redirect URIs: the list, and its first entry as endpoint_uri for code written before 6.0.15.
+     *
+     * @param string[] $uris
+     */
+    public function setRedirectUris( array $uris )
+    {
+        $uris = expOAuthRedirectUri::parseList( $uris );
+        $this->redirect_uris = expOAuthRedirectUri::formatList( $uris );
+        // endpoint_uri is 200 characters wide: a longer first entry is matched through the list only
+        $first = $uris ? $uris[0] : '';
+        $this->endpoint_uri = strlen( $first ) <= 200 ? $first : '';
+    }
+
+    /**
+     * A public client has no client secret (a native, mobile or browser application, RFC 6749 section 2.1). It must
+     * use PKCE with S256; see expOAuthClientPolicy.
+     *
+     * @return bool
+     */
+    public function isPublic()
+    {
+        return expOAuthPkce::isPublicClient( $this );
     }
 
     const STATUS_DRAFT = 1;

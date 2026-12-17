@@ -676,6 +676,34 @@
         <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
         <translation>Ke kaomi ʻoe i ka ʻAe, haʻalele kēia mau pahu i ka papa. Mālama nā polokalamu e hoʻohana ana i ka API ʻike a me GraphQL iā lākou ma ke ʻano he mau pahu kahiko e heluhelu ana i ka null a hiki i ka hoʻopuka aʻe, a laila nalowale lākou:</translation>
     </message>
+    <message>
+        <source>Encrypt</source>
+        <translation>Hoʻopili</translation>
+    </message>
+    <message>
+        <source>Exact match only</source>
+        <translation>Ke kūlike pololei wale nō</translation>
+    </message>
+    <message>
+        <source>Not indexed</source>
+        <translation>ʻAʻole i hoʻokomo ʻia i ka papa kuhikuhi</translation>
+    </message>
+    <message>
+        <source>Plain text (the index is not encrypted)</source>
+        <translation>Kikokikona maʻamau (ʻaʻole i hoʻopili ʻia ka papa kuhikuhi)</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>ʻImi</translation>
+    </message>
+    <message>
+        <source>Store the values of this attribute encrypted. Only users with the policy encryption/decrypt see them; search, sorting and object names do not use them.</source>
+        <translation>Mālama i nā waiwai o kēia hiʻohiʻona me ka hoʻopili ʻana. ʻO nā mea hoʻohana me ke kulekele encryption/decrypt wale nō ke ʻike iā lākou; ʻaʻole hoʻohana ka ʻimi, ka hoʻonohonoho papa a me nā inoa mea iā lākou.</translation>
+    </message>
+    <message>
+        <source>What the search index gets of an encrypted value.</source>
+        <translation>Ka mea e loaʻa i ka papa kuhikuhi ʻimi mai kekahi waiwai i hoʻopili ʻia.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>
@@ -15536,6 +15564,14 @@ Hoʻomaopopo: ʻAʻole wehe ʻia ka hoʻokomo ʻana o nā pūʻolo.</translation
     <message>
         <source>What the installation reports to install.exponential.earth, the last report, and the switch.</source>
         <translation>Ka mea a ka hoʻokomo e hōʻike ai iā install.exponential.earth, ka hōʻike hope loa, a me ke pihi hoʻā.</translation>
+    </message>
+    <message>
+        <source>Encrypted attributes and form submissions, the keys, the drivers, the self-test and the audit.</source>
+        <translation>Nā hiʻohiʻona a me nā palapala noi i hoʻopili ʻia, nā kī, nā mea hoʻokele, ka hōʻoia ponoʻī a me ka nānā.</translation>
+    </message>
+    <message>
+        <source>Encryption</source>
+        <translation>Hoʻopaʻa ʻaha</translation>
     </message>
 </context>
 <context>
@@ -55186,6 +55222,14 @@ i kāu moʻokāki.</translation>
         <source>The application %application_name% has requested access to this website on your behalf.</source>
         <translation>Ua noi ka noi %application_name% i komo i kēia kahua pūnaewele ma kou inoa.</translation>
     </message>
+    <message>
+        <source>After you authorize it, you are sent back to %target.</source>
+        <translation>Ma hope o kou hoʻāpono ʻana iā ia, hoʻihoʻi ʻia ʻoe i %target.</translation>
+    </message>
+    <message>
+        <source>an app on this device</source>
+        <translation>kekahi polokalamu ma kēia hāmeʻa</translation>
+    </message>
 </context>
 <context>
     <name>extension/oauth/authorize</name>
@@ -62152,6 +62196,42 @@ Pono ʻoe e hoʻololi i ka papa o ka hīpuʻu ma o ka hana hoʻololi.</translati
     <message>
         <source>The endpoint URI must be an absolute address, such as https://app.example.com/callback.</source>
         <translation>Pono ka URI wahi hoʻopau i helu wahi piha, e like me https://app.example.com/callback.</translation>
+    </message>
+    <message>
+        <source>Client type</source>
+        <translation>Ke ʻano o ka mea kūʻai</translation>
+    </message>
+    <message>
+        <source>Confidential: a server application that keeps a client secret</source>
+        <translation>Huna: he polokalamu pūnaewele e mālama ana i ka huna o ka mea kūʻai</translation>
+    </message>
+    <message>
+        <source>Public: a mobile, desktop or browser application without a secret</source>
+        <translation>Ākea: he polokalamu kelepona, kamepiula a mea kele paha me ka huna ʻole</translation>
+    </message>
+    <message>
+        <source>A public client has no secret and must sign users in with PKCE (S256). Choose it for apps installed on devices and for single-page web applications. The type cannot be changed later.</source>
+        <translation>ʻAʻohe huna o ka mea kūʻai ākea a pono ʻo ia e hoʻokomo i nā mea hoʻohana me PKCE (S256). E koho iā ia no nā polokalamu i hoʻokomo ʻia ma nā hāmeʻa a no nā polokalamu pūnaewele hoʻokahi ʻaoʻao. ʻAʻole hiki ke hoʻololi ʻia ke ʻano ma hope.</translation>
+    </message>
+    <message>
+        <source>Leave empty for a random identifier. A public application that is the same everywhere, such as the Exponential App, uses a fixed one (exponential-app): 3 to 64 letters, digits, dots, hyphens or underscores.</source>
+        <translation>E waiho hakahaka no kahi hōʻailona kaulele. Hoʻohana kekahi polokalamu ākea i like ma nā wahi a pau, e like me ka Exponential App, i hōʻailona paʻa (exponential-app): 3 a hiki i 64 hua palapala, helu, kiko, kaha hoʻohui a kaha lalo paha.</translation>
+    </message>
+    <message>
+        <source>Redirect URIs</source>
+        <translation>Nā URI hoʻihoʻi</translation>
+    </message>
+    <message>
+        <source>One address per line. Authorization codes and tokens are only ever sent to one of these addresses, compared exactly; an http address on 127.0.0.1 or [::1] matches with any port (desktop applications). A public client may use https, a loopback address or a scheme in reverse domain order, such as com.example.app:/oauth/callback.</source>
+        <translation>Hoʻokahi wahinoho i kēlā me kēia laina. Hoʻouna ʻia nā code ʻae a me nā token i kekahi o kēia mau wahinoho wale nō, i hoʻohālikelike pololei ʻia; kūlike kahi wahinoho http ma 127.0.0.1 a i ʻole [::1] me nā awa a pau (nā polokalamu kamepiula). Hiki i ka mea kūʻai ākea ke hoʻohana i https, kahi wahinoho loopback a i ʻole kahi papahana ma ke kaʻina kāʻei kapu i hoʻohuli ʻia, e like me com.example.app:/oauth/callback.</translation>
+    </message>
+    <message>
+        <source>None: a public client (PKCE with S256)</source>
+        <translation>ʻAʻohe: he mea kūʻai ākea (PKCE me S256)</translation>
+    </message>
+    <message>
+        <source>Name the application, choose its type and give the addresses it receives users back at after they authorized it. Its client identifier and, for a confidential client, its secret are made when you store it, and shown on its page.</source>
+        <translation>E kapa i ka polokalamu, e koho i kona ʻano a e hāʻawi i nā wahinoho āna e hoʻihoʻi ai i nā mea hoʻohana ma hope o ko lākou ʻae ʻana iā ia. Hana ʻia kona hōʻailona mea kūʻai a, no ka mea kūʻai huna, kona huna i kou mālama ʻana iā ia, a hōʻike ʻia ma kona ʻaoʻao.</translation>
     </message>
 </context>
 <context>
@@ -87949,6 +88029,580 @@ Pono ʻoe e hoʻololi i ka papa o ka hīpuʻu ma o ka hana hoʻololi.</translati
     <message>
         <source>The setting could not be written to %file.</source>
         <translation>ʻAʻole hiki ke kākau i ka hoʻonohonoho i %file.</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/encryption</name>
+    <message>
+        <source>%count checks failed</source>
+        <translation>Ua hāʻule nā hōʻoia %count</translation>
+    </message>
+    <message>
+        <source>%count orders wait: ./console exp:encryption:shop:reencrypt --shop=%siteaccess --apply</source>
+        <translation>Ke kali nei nā kauoha %count: ./console exp:encryption:shop:reencrypt --shop=%siteaccess --apply</translation>
+    </message>
+    <message>
+        <source>%count orders were rewritten.</source>
+        <translation>Ua kākau hou ʻia nā kauoha %count.</translation>
+    </message>
+    <message>
+        <source>%count records</source>
+        <translation>%count moʻolelo</translation>
+    </message>
+    <message>
+        <source>%days days</source>
+        <translation>%days lā</translation>
+    </message>
+    <message>
+        <source>A notice with a link</source>
+        <translation>He hoʻolaha me kahi loulou</translation>
+    </message>
+    <message>
+        <source>Account data: name, e-mail, addresses, phone, company, VAT id</source>
+        <translation>ʻIkepili moʻokāki: inoa, leka uila, nā helu wahi, kelepona, ʻoihana, helu ʻauhau VAT</translation>
+    </message>
+    <message>
+        <source>Add a public key</source>
+        <translation>Hoʻohui i kahi kī ākea</translation>
+    </message>
+    <message>
+        <source>Add the key</source>
+        <translation>Hoʻohui i ke kī</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Nā mea a pau</translation>
+    </message>
+    <message>
+        <source>An OpenPGP public key block, an SSH public key line (ssh-ed25519 or ssh-rsa) or an X.509 certificate (PEM). Never a private key.</source>
+        <translation>He poloka kī ākea OpenPGP, he laina kī ākea SSH (ssh-ed25519 a i ʻole ssh-rsa) a i ʻole he palapala hōʻoia X.509 (PEM). ʻAʻole loa he kī pilikino.</translation>
+    </message>
+    <message>
+        <source>As rendered</source>
+        <translation>E like me ka hōʻike ʻia</translation>
+    </message>
+    <message>
+        <source>Attribute</source>
+        <translation>Hiʻohiʻona</translation>
+    </message>
+    <message>
+        <source>Audit</source>
+        <translation>Nānā</translation>
+    </message>
+    <message>
+        <source>Back up the secret store key</source>
+        <translation>Mālama i kope o ke kī o ka waihona huna</translation>
+    </message>
+    <message>
+        <source>Check</source>
+        <translation>Hōʻoia</translation>
+    </message>
+    <message>
+        <source>Choose a driver and a kind of key.</source>
+        <translation>E koho i kahi mea hoʻokele a me kekahi ʻano kī.</translation>
+    </message>
+    <message>
+        <source>Choose the kind of key and paste its public part.</source>
+        <translation>E koho i ke ʻano kī a e kāpili i kona ʻāpana ākea.</translation>
+    </message>
+    <message>
+        <source>Class</source>
+        <translation>Papa</translation>
+    </message>
+    <message>
+        <source>Class attributes, form submissions and values of extensions stored encrypted, readable only with the policy encryption/decrypt. The keys live in the secret store.</source>
+        <translation>Nā hiʻohiʻona papa, nā palapala noi i hoʻouna ʻia a me nā waiwai o nā pākuʻi i mālama ʻia me ka hoʻopili ʻana, hiki ke heluhelu ʻia me ke kulekele encryption/decrypt wale nō. Aia nā kī ma ka waihona huna.</translation>
+    </message>
+    <message>
+        <source>Context</source>
+        <translation>Pōʻaiapili</translation>
+    </message>
+    <message>
+        <source>Create the tables</source>
+        <translation>Hana i nā papa ʻikepili</translation>
+    </message>
+    <message>
+        <source>Default driver</source>
+        <translation>Mea hoʻokele paʻamau</translation>
+    </message>
+    <message>
+        <source>Detail</source>
+        <translation>Kikoʻī</translation>
+    </message>
+    <message>
+        <source>Does</source>
+        <translation>Ka hana</translation>
+    </message>
+    <message>
+        <source>Driver</source>
+        <translation>Mea hoʻokele</translation>
+    </message>
+    <message>
+        <source>Drivers</source>
+        <translation>Nā mea hoʻokele</translation>
+    </message>
+    <message>
+        <source>E-mail search</source>
+        <translation>ʻImi leka uila</translation>
+    </message>
+    <message>
+        <source>Encrypt the orders of this siteaccess</source>
+        <translation>Hoʻopili i nā kauoha o kēia siteaccess</translation>
+    </message>
+    <message>
+        <source>Encrypted class attributes</source>
+        <translation>Nā hiʻohiʻona papa i hoʻopili ʻia</translation>
+    </message>
+    <message>
+        <source>Encryption</source>
+        <translation>Hoʻopaʻa ʻaha</translation>
+    </message>
+    <message>
+        <source>Encryption audit</source>
+        <translation>Nānā hoʻopaʻa ʻaha</translation>
+    </message>
+    <message>
+        <source>Enter your password to change the shop encryption.</source>
+        <translation>E kikokiko i kou ʻōlelo huna no ka hoʻololi ʻana i ka hoʻopaʻa ʻaha o ka hale kūʻai.</translation>
+    </message>
+    <message>
+        <source>Every check passed</source>
+        <translation>Ua kō nā hōʻoia a pau</translation>
+    </message>
+    <message>
+        <source>Exact match only (customer list and lookups keep working)</source>
+        <translation>Ke kūlike pololei wale nō (hana mau ka papa inoa mea kūʻai a me nā huli ʻana)</translation>
+    </message>
+    <message>
+        <source>Extra data of the account handler</source>
+        <translation>ʻIkepili hou o ka mea lawelawe moʻokāki</translation>
+    </message>
+    <message>
+        <source>Fields</source>
+        <translation>Nā kahua</translation>
+    </message>
+    <message>
+        <source>Fingerprint</source>
+        <translation>Kaha manamana</translation>
+    </message>
+    <message>
+        <source>Id</source>
+        <translation>Helu ID</translation>
+    </message>
+    <message>
+        <source>If I switch it off: yes, decrypt the stored orders of this siteaccess</source>
+        <translation>Inā hoʻopio au: ʻae, wehe i ka hoʻopili ʻana o nā kauoha i mālama ʻia o kēia siteaccess</translation>
+    </message>
+    <message>
+        <source>Key</source>
+        <translation>Kī</translation>
+    </message>
+    <message>
+        <source>Key pair</source>
+        <translation>Pālua kī</translation>
+    </message>
+    <message>
+        <source>Keys</source>
+        <translation>Nā kī</translation>
+    </message>
+    <message>
+        <source>Keys made, settings changed, values re-encrypted, and a summary of the decryptions of each request. Never a value, a key or an envelope. The same lines are in %file.</source>
+        <translation>Nā kī i hana ʻia, nā hoʻonohonoho i hoʻololi ʻia, nā waiwai i hoʻopili hou ʻia, a me ka hōʻuluʻulu o nā wehe ʻana o kēlā me kēia noi. ʻAʻole loa he waiwai, he kī a i ʻole he wahī. Aia nā laina like ma %file.</translation>
+    </message>
+    <message>
+        <source>Kind</source>
+        <translation>ʻAno</translation>
+    </message>
+    <message>
+        <source>Label</source>
+        <translation>Lepili</translation>
+    </message>
+    <message>
+        <source>Made</source>
+        <translation>Hana ʻia</translation>
+    </message>
+    <message>
+        <source>Make a key</source>
+        <translation>Hana i kahi kī</translation>
+    </message>
+    <message>
+        <source>Make the key</source>
+        <translation>Hana i ke kī</translation>
+    </message>
+    <message>
+        <source>My encryption keys</source>
+        <translation>Koʻu mau kī hoʻopaʻa ʻaha</translation>
+    </message>
+    <message>
+        <source>No class attribute is encrypted yet.</source>
+        <translation>ʻAʻohe hiʻohiʻona papa i hoʻopili ʻia i kēia manawa.</translation>
+    </message>
+    <message>
+        <source>No key yet. The site key is made on the first encryption.</source>
+        <translation>ʻAʻohe kī i kēia manawa. Hana ʻia ke kī pūnaewele i ka hoʻopili mua ʻana.</translation>
+    </message>
+    <message>
+        <source>No record yet.</source>
+        <translation>ʻAʻohe moʻolelo i kēia manawa.</translation>
+    </message>
+    <message>
+        <source>Not a public key of that kind.</source>
+        <translation>ʻAʻole ia he kī ākea o ia ʻano.</translation>
+    </message>
+    <message>
+        <source>Not kept</source>
+        <translation>ʻAʻole i mālama ʻia</translation>
+    </message>
+    <message>
+        <source>Noted: the secret store key is backed up.</source>
+        <translation>Ua kākau ʻia: ua mālama ʻia kahi kope o ke kī o ka waihona huna.</translation>
+    </message>
+    <message>
+        <source>Operation</source>
+        <translation>Kaʻina hana</translation>
+    </message>
+    <message>
+        <source>Option texts of basket and order items (e.g. an engraving)</source>
+        <translation>Nā kikokikona koho o nā mea o ka hīnaʻi a me ke kauoha (e laʻa, he kālai ʻana)</translation>
+    </message>
+    <message>
+        <source>Order mails</source>
+        <translation>Nā leka kauoha</translation>
+    </message>
+    <message>
+        <source>Order mails to receivers without a key</source>
+        <translation>Nā leka kauoha i nā mea loaʻa me ke kī ʻole</translation>
+    </message>
+    <message>
+        <source>Owner</source>
+        <translation>Kahu</translation>
+    </message>
+    <message>
+        <source>PHP</source>
+        <translation>PHP</translation>
+    </message>
+    <message>
+        <source>Pages with decrypted values</source>
+        <translation>Nā ʻaoʻao me nā waiwai i wehe ʻia</translation>
+    </message>
+    <message>
+        <source>Public key</source>
+        <translation>Kī ākea</translation>
+    </message>
+    <message>
+        <source>Remove personal data after (days, 0: keep)</source>
+        <translation>Holoi i ka ʻikepili pilikino ma hope o (nā lā, 0: mālama)</translation>
+    </message>
+    <message>
+        <source>Result</source>
+        <translation>Hopena</translation>
+    </message>
+    <message>
+        <source>Retention</source>
+        <translation>Ka mālama ʻana</translation>
+    </message>
+    <message>
+        <source>Retire</source>
+        <translation>Hoʻomaha</translation>
+    </message>
+    <message>
+        <source>Revoke</source>
+        <translation>Hoʻopau</translation>
+    </message>
+    <message>
+        <source>Run the self-test</source>
+        <translation>Holo i ka hōʻoia ponoʻī</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Mālama</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>ʻImi</translation>
+    </message>
+    <message>
+        <source>Secret</source>
+        <translation>Huna</translation>
+    </message>
+    <message>
+        <source>Secret parts are in the secret store and never shown. A retired key still decrypts what it encrypted.</source>
+        <translation>Aia nā ʻāpana huna ma ka waihona huna a ʻaʻole loa e hōʻike ʻia. Hiki nō i ke kī i hoʻomaha ʻia ke wehe i ka mea āna i hoʻopili ai.</translation>
+    </message>
+    <message>
+        <source>Secret store</source>
+        <translation>Waihona huna</translation>
+    </message>
+    <message>
+        <source>Secret: encrypts and decrypts (the site key). Key pair: anyone with the public part encrypts, only this site decrypts. Signing: signatures.</source>
+        <translation>Huna: hoʻopili a wehe (ke kī pūnaewele). Pālua kī: hoʻopili ka mea nona ka ʻāpana ākea, wehe kēia pūnaewele wale nō. Kau inoa: nā kau inoa.</translation>
+    </message>
+    <message>
+        <source>Self-test</source>
+        <translation>Hōʻoia ponoʻī</translation>
+    </message>
+    <message>
+        <source>Setup</source>
+        <translation>Hoʻonohonoho</translation>
+    </message>
+    <message>
+        <source>Shop encryption</source>
+        <translation>Hoʻopaʻa ʻaha o ka hale kūʻai</translation>
+    </message>
+    <message>
+        <source>Shop encryption of %siteaccess</source>
+        <translation>Hoʻopaʻa ʻaha o ka hale kūʻai o %siteaccess</translation>
+    </message>
+    <message>
+        <source>Signing</source>
+        <translation>Kau inoa</translation>
+    </message>
+    <message>
+        <source>Site key</source>
+        <translation>Kī pūnaewele</translation>
+    </message>
+    <message>
+        <source>Siteaccess</source>
+        <translation>Siteaccess</translation>
+    </message>
+    <message>
+        <source>Siteaccesses</source>
+        <translation>Nā siteaccess</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Kūlana</translation>
+    </message>
+    <message>
+        <source>Switching off decrypts the stored orders of %siteaccess. Tick the confirmation to do it.</source>
+        <translation>ʻO ka hoʻopio ʻana e wehe i ka hoʻopili ʻana o nā kauoha i mālama ʻia o %siteaccess. E kaha i ka hōʻoia no ka hana ʻana pēlā.</translation>
+    </message>
+    <message>
+        <source>Switching on encrypts the existing orders too, in the background when the job queue runs. Payment gateways and order mails get the order before it is stored.</source>
+        <translation>ʻO ka hoʻā ʻana e hoʻopili pū i nā kauoha e kū nei, ma hope, i ka wā e holo ai ka laina kali hana. Loaʻa i nā ʻīpuka uku a me nā leka kauoha ke kauoha ma mua o kona mālama ʻia ʻana.</translation>
+    </message>
+    <message>
+        <source>Tables are missing</source>
+        <translation>Nalo nā papa ʻikepili</translation>
+    </message>
+    <message>
+        <source>That is a private key. Paste only the public key; keep the private key to yourself.</source>
+        <translation>He kī pilikino kēlā. E kāpili i ke kī ākea wale nō; e mālama i ke kī pilikino nou iho.</translation>
+    </message>
+    <message>
+        <source>The encryption system needs its tables and the secret store. ./console exp:upgrade --apply creates them, or:</source>
+        <translation>Pono ka ʻōnaehana hoʻopaʻa ʻaha i kona mau papa ʻikepili a me ka waihona huna. Hana ʻo ./console exp:upgrade --apply iā lākou, a i ʻole:</translation>
+    </message>
+    <message>
+        <source>The existing orders are rewritten in the background (Setup &gt; Job queue).</source>
+        <translation>Kākau hou ʻia nā kauoha e kū nei ma hope (Hoʻonohonoho &gt; Laina kali hana).</translation>
+    </message>
+    <message>
+        <source>The key %id is retired: it still decrypts what it encrypted, nothing new is encrypted with it.</source>
+        <translation>Ua hoʻomaha ʻia ke kī %id: wehe mau nō ia i ka mea āna i hoʻopili ai, ʻaʻohe mea hou e hoʻopili ʻia me ia.</translation>
+    </message>
+    <message>
+        <source>The key %id was added.</source>
+        <translation>Ua hoʻohui ʻia ke kī %id.</translation>
+    </message>
+    <message>
+        <source>The key %id was made. Its secret part is in the secret store: back up the secret store key with the database.</source>
+        <translation>Ua hana ʻia ke kī %id. Aia kona ʻāpana huna ma ka waihona huna: e mālama i kope o ke kī o ka waihona huna me ka waihona ʻikepili.</translation>
+    </message>
+    <message>
+        <source>The key %id was revoked: nothing is encrypted to it any more.</source>
+        <translation>Ua hoʻopau ʻia ke kī %id: ʻaʻohe mea e hoʻopili hou ʻia nona.</translation>
+    </message>
+    <message>
+        <source>The key %key was made automatically. Every encrypted value depends on the secret store key (EXP_SECRET_KEY or var/secrets/exp_secret.key): keep a copy of it with every database backup, in a safe place of its own.</source>
+        <translation>Ua hana ʻakomi ʻia ke kī %key. Pili kēlā me kēia waiwai i hoʻopili ʻia i ke kī o ka waihona huna (EXP_SECRET_KEY a i ʻole var/secrets/exp_secret.key): e mālama i kope ona me kēlā me kēia kope hoʻōla o ka waihona ʻikepili, ma kahi palekana kaʻawale.</translation>
+    </message>
+    <message>
+        <source>The key could not be kept.</source>
+        <translation>ʻAʻole i hiki ke mālama i ke kī.</translation>
+    </message>
+    <message>
+        <source>The key could not be made: %reason</source>
+        <translation>ʻAʻole i hiki ke hana i ke kī: %reason</translation>
+    </message>
+    <message>
+        <source>The key is backed up</source>
+        <translation>Ua mālama ʻia kahi kope o ke kī</translation>
+    </message>
+    <message>
+        <source>The personal data of the orders of a shop siteaccess stored encrypted under its own key. Off by default; one switch per siteaccess.</source>
+        <translation>ʻO ka ʻikepili pilikino o nā kauoha o kahi siteaccess hale kūʻai, i mālama ʻia me ka hoʻopili ʻana ma lalo o kona kī ponoʻī. Pio ma ka paʻamau; hoʻokahi kuana no kēlā me kēia siteaccess.</translation>
+    </message>
+    <message>
+        <source>The settings could not be written: %reason</source>
+        <translation>ʻAʻole i hiki ke kākau i nā hoʻonohonoho: %reason</translation>
+    </message>
+    <message>
+        <source>The shop encryption of %siteaccess was saved.</source>
+        <translation>Ua mālama ʻia ka hoʻopaʻa ʻaha o ka hale kūʻai o %siteaccess.</translation>
+    </message>
+    <message>
+        <source>The siteaccess’s own key (made on first use)</source>
+        <translation>Ke kī ponoʻī o ka siteaccess (hana ʻia i ka hoʻohana mua ʻana)</translation>
+    </message>
+    <message>
+        <source>The table exp_encryption_audit is missing: ./console exp:upgrade --apply.</source>
+        <translation>Nalo ka papa ʻikepili exp_encryption_audit: ./console exp:upgrade --apply.</translation>
+    </message>
+    <message>
+        <source>The tables were created.</source>
+        <translation>Ua hana ʻia nā papa ʻikepili.</translation>
+    </message>
+    <message>
+        <source>Tick the box beside the key to retire it.</source>
+        <translation>E kaha i ka pahu ma ka ʻaoʻao o ke kī no ka hoʻomaha ʻana iā ia.</translation>
+    </message>
+    <message>
+        <source>Time</source>
+        <translation>Manawa</translation>
+    </message>
+    <message>
+        <source>Turned on with the Encrypt checkbox of the class edit. ./console exp:encryption:reencrypt --class-attribute=&lt;id&gt; --apply encrypts the values stored before.</source>
+        <translation>Hoʻā ʻia me ka pahu kaha Hoʻopili o ka hoʻoponopono papa. Hoʻopili ʻo ./console exp:encryption:reencrypt --class-attribute=&lt;id&gt; --apply i nā waiwai i mālama ʻia ma mua.</translation>
+    </message>
+    <message>
+        <source>User</source>
+        <translation>Mea hoʻohana</translation>
+    </message>
+    <message>
+        <source>Uses</source>
+        <translation>Hoʻohana</translation>
+    </message>
+    <message>
+        <source>Values</source>
+        <translation>Nā waiwai</translation>
+    </message>
+    <message>
+        <source>When</source>
+        <translation>Ka manawa</translation>
+    </message>
+    <message>
+        <source>Yes, retire %id</source>
+        <translation>ʻAe, hoʻomaha iā %id</translation>
+    </message>
+    <message>
+        <source>You have no key yet.</source>
+        <translation>ʻAʻohe ou kī i kēia manawa.</translation>
+    </message>
+    <message>
+        <source>Your password (verify it’s you)</source>
+        <translation>Kou ʻōlelo huna (e hōʻoia ʻo ʻoe nō)</translation>
+    </message>
+    <message>
+        <source>Your public keys: mail and values for you are encrypted to them, and only you can read them with your private key.</source>
+        <translation>Kou mau kī ākea: hoʻopili ʻia nā leka a me nā waiwai nou me lākou, a ʻo ʻoe wale nō ke hiki ke heluhelu iā lākou me kou kī pilikino.</translation>
+    </message>
+    <message>
+        <source>active</source>
+        <translation>ʻeleu</translation>
+    </message>
+    <message>
+        <source>and the table exp_encryption_audit</source>
+        <translation>a me ka papa ʻikepili exp_encryption_audit</translation>
+    </message>
+    <message>
+        <source>as rendered</source>
+        <translation>e like me ka hōʻike ʻia</translation>
+    </message>
+    <message>
+        <source>available</source>
+        <translation>loaʻa</translation>
+    </message>
+    <message>
+        <source>cached like any page</source>
+        <translation>hoʻāhu ʻia e like me nā ʻaoʻao a pau</translation>
+    </message>
+    <message>
+        <source>encrypted or notice</source>
+        <translation>hoʻopili ʻia a i ʻole hoʻolaha</translation>
+    </message>
+    <message>
+        <source>exact match only</source>
+        <translation>ke kūlike pololei wale nō</translation>
+    </message>
+    <message>
+        <source>fail</source>
+        <translation>hāʻule</translation>
+    </message>
+    <message>
+        <source>kept</source>
+        <translation>mālama ʻia</translation>
+    </message>
+    <message>
+        <source>kept by no cache</source>
+        <translation>ʻaʻole mālama ʻia e kekahi hoʻāhu</translation>
+    </message>
+    <message>
+        <source>kept by the browser only</source>
+        <translation>mālama ʻia e ka mea kele wale nō</translation>
+    </message>
+    <message>
+        <source>key file</source>
+        <translation>waihona kī</translation>
+    </message>
+    <message>
+        <source>made on the first encryption</source>
+        <translation>hana ʻia i ka hoʻopili mua ʻana</translation>
+    </message>
+    <message>
+        <source>missing</source>
+        <translation>nalo</translation>
+    </message>
+    <message>
+        <source>not available</source>
+        <translation>ʻaʻole loaʻa</translation>
+    </message>
+    <message>
+        <source>not indexed</source>
+        <translation>ʻaʻole i hoʻokomo ʻia i ka papa kuhikuhi</translation>
+    </message>
+    <message>
+        <source>off</source>
+        <translation>pio</translation>
+    </message>
+    <message>
+        <source>off: nothing new is encrypted</source>
+        <translation>pio: ʻaʻohe mea hou e hoʻopili ʻia</translation>
+    </message>
+    <message>
+        <source>on</source>
+        <translation>ā</translation>
+    </message>
+    <message>
+        <source>pass</source>
+        <translation>kō</translation>
+    </message>
+    <message>
+        <source>plain text</source>
+        <translation>kikokikona maʻamau</translation>
+    </message>
+    <message>
+        <source>ready</source>
+        <translation>mākaukau</translation>
+    </message>
+    <message>
+        <source>retired</source>
+        <translation>hoʻomaha ʻia</translation>
+    </message>
+    <message>
+        <source>revoked</source>
+        <translation>hoʻopau ʻia</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/encryption</name>
+    <message>
+        <source>This value is encrypted. Sign in to read it: %url</source>
+        <translation>Ua hoʻopili ʻia kēia waiwai. E komo no ka heluhelu ʻana: %url</translation>
+    </message>
+    <message>
+        <source>Your order %number was received. Its details are kept encrypted; read them after signing in: %url</source>
+        <translation>Ua loaʻa kāu kauoha %number. Mālama ʻia kona mau kikoʻī me ka hoʻopili ʻana; e heluhelu iā lākou ma hope o ke komo ʻana: %url</translation>
     </message>
 </context>
 </TS>

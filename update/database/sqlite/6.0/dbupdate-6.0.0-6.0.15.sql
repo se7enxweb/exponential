@@ -43,6 +43,25 @@ ALTER TABLE ezprest_authcode ADD COLUMN code_challenge varchar(128) DEFAULT NULL
 ALTER TABLE ezprest_authcode ADD COLUMN code_challenge_method varchar(10) DEFAULT NULL;
 
 --
+-- OAuth for public and native applications (6.0.15, doc/eng-us/headless/oauth-for-apps.md):
+-- ezprest_clients.redirect_uris, the redirect URIs of a client, one per line (endpoint_uri keeps the first);
+-- ezprest_authcode.redirect_uri, the redirect_uri a code was issued for, which the token request must repeat;
+-- ezprest_token_rotated, the SHA-256 hashes of refresh tokens that were rotated, so their reuse is detected.
+-- Without them the OAuth server issues no code and the oauthadmin pages cannot store a client.
+-- Run once; a second run stops at "duplicate column name", which means the columns are there.
+--
+ALTER TABLE ezprest_clients ADD COLUMN redirect_uris longtext;
+ALTER TABLE ezprest_authcode ADD COLUMN redirect_uri longtext;
+CREATE TABLE IF NOT EXISTS ezprest_token_rotated (
+  client_id varchar(200) NOT NULL DEFAULT '',
+  expirytime integer NOT NULL DEFAULT '0',
+  id varchar(200) NOT NULL DEFAULT '',
+  user_id integer NOT NULL DEFAULT '0',
+  PRIMARY KEY (id)
+);
+CREATE INDEX IF NOT EXISTS idx_ezprest_token_rotated_token_rotated_expirytime ON ezprest_token_rotated ( expirytime );
+
+--
 -- An index on ezcontentobject_trash.trashed_by: the trash view counts the
 -- items per user and filters by user. On a trash of 100,000 rows the list of
 -- users took 100 ms without it and 16 ms with it. Created only when missing.
@@ -1014,3 +1033,50 @@ CREATE TABLE IF NOT EXISTS expusernotif_delivery (
 );
 CREATE INDEX IF NOT EXISTS expusernotif_dlv_state ON expusernotif_delivery ( state, siteaccess, created );
 CREATE INDEX IF NOT EXISTS expusernotif_dlv_notif ON expusernotif_delivery ( notification_id );
+
+-- The kernel's encryption system (expEncryption): keys, the settings of encrypted attributes, the audit.
+CREATE TABLE IF NOT EXISTS exp_encryption_key (
+  algorithm varchar(48) NOT NULL DEFAULT '',
+  created integer NOT NULL DEFAULT 0,
+  creator_id integer NOT NULL DEFAULT 0,
+  driver varchar(32) NOT NULL DEFAULT '',
+  fingerprint varchar(128) NOT NULL DEFAULT '',
+  id integer NOT NULL PRIMARY KEY AUTOINCREMENT,
+  key_id varchar(64) NOT NULL DEFAULT '',
+  kind varchar(16) NOT NULL DEFAULT '',
+  label varchar(255) NOT NULL DEFAULT '',
+  modified integer NOT NULL DEFAULT 0,
+  owner varchar(64) NOT NULL DEFAULT 'site',
+  public_key text,
+  secret_name varchar(128) NOT NULL DEFAULT '',
+  status varchar(16) NOT NULL DEFAULT 'active'
+);
+CREATE UNIQUE INDEX IF NOT EXISTS exp_encryption_key_key_id ON exp_encryption_key ( key_id );
+CREATE INDEX IF NOT EXISTS exp_encryption_key_owner ON exp_encryption_key ( owner, status );
+CREATE TABLE IF NOT EXISTS exp_encryption_setting (
+  id integer NOT NULL PRIMARY KEY AUTOINCREMENT,
+  modified integer NOT NULL DEFAULT 0,
+  modifier_id integer NOT NULL DEFAULT 0,
+  ref_id integer NOT NULL DEFAULT 0,
+  scope varchar(32) NOT NULL DEFAULT '',
+  settings text,
+  version integer NOT NULL DEFAULT 0
+);
+CREATE UNIQUE INDEX IF NOT EXISTS exp_encryption_setting_ref ON exp_encryption_setting ( scope, ref_id, version );
+CREATE TABLE IF NOT EXISTS exp_encryption_audit (
+  context varchar(64) NOT NULL DEFAULT '',
+  created integer NOT NULL DEFAULT 0,
+  details text,
+  driver varchar(32) NOT NULL DEFAULT '',
+  id integer NOT NULL PRIMARY KEY AUTOINCREMENT,
+  ip_hash varchar(64) NOT NULL DEFAULT '',
+  item_count integer NOT NULL DEFAULT 0,
+  key_id varchar(64) NOT NULL DEFAULT '',
+  object_id integer NOT NULL DEFAULT 0,
+  operation varchar(32) NOT NULL DEFAULT '',
+  result varchar(16) NOT NULL DEFAULT '',
+  siteaccess varchar(64) NOT NULL DEFAULT '',
+  user_id integer NOT NULL DEFAULT 0
+);
+CREATE INDEX IF NOT EXISTS exp_encryption_audit_created ON exp_encryption_audit ( created );
+CREATE INDEX IF NOT EXISTS exp_encryption_audit_op ON exp_encryption_audit ( operation, created );

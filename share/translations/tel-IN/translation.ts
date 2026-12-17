@@ -674,6 +674,34 @@
         <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
         <translation>మీరు సరే నొక్కినప్పుడు, ఈ ఫీల్డ్‌లు క్లాస్ నుండి తొలగిపోతాయి. కంటెంట్ API మరియు GraphQL క్లయింట్‌లు వీటిని తదుపరి విడుదల వరకు null చదివే నిరుపయోగ ఫీల్డ్‌లుగా ఉంచుతాయి, ఆ తర్వాత అవి తొలగిపోతాయి:</translation>
     </message>
+    <message>
+        <source>Encrypt</source>
+        <translation>ఎన్‌క్రిప్ట్ చేయండి</translation>
+    </message>
+    <message>
+        <source>Exact match only</source>
+        <translation>ఖచ్చితమైన సరిపోలిక మాత్రమే</translation>
+    </message>
+    <message>
+        <source>Not indexed</source>
+        <translation>ఇండెక్స్ చేయబడలేదు</translation>
+    </message>
+    <message>
+        <source>Plain text (the index is not encrypted)</source>
+        <translation>సాదా టెక్స్ట్ (ఇండెక్స్ ఎన్‌క్రిప్ట్ చేయబడదు)</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>శోధన</translation>
+    </message>
+    <message>
+        <source>Store the values of this attribute encrypted. Only users with the policy encryption/decrypt see them; search, sorting and object names do not use them.</source>
+        <translation>ఈ లక్షణం విలువలను ఎన్‌క్రిప్ట్ చేసి నిల్వ చేయండి. encryption/decrypt విధానం ఉన్న వినియోగదారులు మాత్రమే వాటిని చూస్తారు; శోధన, క్రమబద్ధీకరణ మరియు ఆబ్జెక్ట్ పేర్లు వాటిని ఉపయోగించవు.</translation>
+    </message>
+    <message>
+        <source>What the search index gets of an encrypted value.</source>
+        <translation>ఎన్‌క్రిప్ట్ చేసిన విలువ నుండి శోధన ఇండెక్స్ ఏమి పొందుతుంది.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>
@@ -15534,6 +15562,14 @@ Note: The packages will not be uninstalled.</source>
     <message>
         <source>What the installation reports to install.exponential.earth, the last report, and the switch.</source>
         <translation>ఇన్‌స్టాలేషన్ install.exponential.earth కు ఏమి నివేదిస్తుంది, చివరి నివేదిక మరియు స్విచ్.</translation>
+    </message>
+    <message>
+        <source>Encrypted attributes and form submissions, the keys, the drivers, the self-test and the audit.</source>
+        <translation>ఎన్‌క్రిప్ట్ చేసిన లక్షణాలు మరియు ఫారమ్ సమర్పణలు, కీలు, డ్రైవర్‌లు, స్వీయ పరీక్ష మరియు ఆడిట్.</translation>
+    </message>
+    <message>
+        <source>Encryption</source>
+        <translation>ఎన్‌క్రిప్షన్</translation>
     </message>
 </context>
 <context>
@@ -55165,6 +55201,14 @@ your account.</source>
         <source>The application %application_name% has requested access to this website on your behalf.</source>
         <translation>%application_name% అప్లికేషన్ మీ తరపున ఈ వెబ్‌సైట్‌కు యాక్సెస్ అభ్యర్థించింది.</translation>
     </message>
+    <message>
+        <source>After you authorize it, you are sent back to %target.</source>
+        <translation>దీనికి అధికారం ఇచ్చిన తర్వాత, మీరు %target కు తిరిగి పంపబడతారు.</translation>
+    </message>
+    <message>
+        <source>an app on this device</source>
+        <translation>ఈ పరికరంలోని ఒక యాప్</translation>
+    </message>
 </context>
 <context>
     <name>extension/oauth/authorize</name>
@@ -62131,6 +62175,42 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>The endpoint URI must be an absolute address, such as https://app.example.com/callback.</source>
         <translation>ఎండ్‌పాయింట్ URI తప్పనిసరిగా https://app.example.com/callback వంటి సంపూర్ణ చిరునామా అయి ఉండాలి.</translation>
+    </message>
+    <message>
+        <source>Client type</source>
+        <translation>క్లయింట్ రకం</translation>
+    </message>
+    <message>
+        <source>Confidential: a server application that keeps a client secret</source>
+        <translation>గోప్యమైనది: క్లయింట్ సీక్రెట్‌ను ఉంచుకునే సర్వర్ అప్లికేషన్</translation>
+    </message>
+    <message>
+        <source>Public: a mobile, desktop or browser application without a secret</source>
+        <translation>పబ్లిక్: సీక్రెట్ లేని మొబైల్, డెస్క్‌టాప్ లేదా బ్రౌజర్ అప్లికేషన్</translation>
+    </message>
+    <message>
+        <source>A public client has no secret and must sign users in with PKCE (S256). Choose it for apps installed on devices and for single-page web applications. The type cannot be changed later.</source>
+        <translation>పబ్లిక్ క్లయింట్‌కు సీక్రెట్ ఉండదు మరియు అది వినియోగదారులను PKCE (S256)తో సైన్ ఇన్ చేయించాలి. పరికరాలలో ఇన్‌స్టాల్ చేసిన యాప్‌ల కోసం మరియు సింగిల్-పేజీ వెబ్ అప్లికేషన్‌ల కోసం దీన్ని ఎంచుకోండి. రకాన్ని తర్వాత మార్చలేరు.</translation>
+    </message>
+    <message>
+        <source>Leave empty for a random identifier. A public application that is the same everywhere, such as the Exponential App, uses a fixed one (exponential-app): 3 to 64 letters, digits, dots, hyphens or underscores.</source>
+        <translation>యాదృచ్ఛిక ఐడెంటిఫైయర్ కోసం ఖాళీగా వదిలేయండి. ప్రతిచోటా ఒకేలా ఉండే పబ్లిక్ అప్లికేషన్, ఉదాహరణకు Exponential App, స్థిర ఐడెంటిఫైయర్‌ను ఉపయోగిస్తుంది (exponential-app): 3 నుండి 64 అక్షరాలు, అంకెలు, చుక్కలు, హైఫన్‌లు లేదా అండర్‌స్కోర్‌లు.</translation>
+    </message>
+    <message>
+        <source>Redirect URIs</source>
+        <translation>రీడైరెక్ట్ URIలు</translation>
+    </message>
+    <message>
+        <source>One address per line. Authorization codes and tokens are only ever sent to one of these addresses, compared exactly; an http address on 127.0.0.1 or [::1] matches with any port (desktop applications). A public client may use https, a loopback address or a scheme in reverse domain order, such as com.example.app:/oauth/callback.</source>
+        <translation>ప్రతి పంక్తికి ఒక చిరునామా. అధికార కోడ్‌లు మరియు టోకెన్‌లు ఈ చిరునామాలలో ఒకదానికి మాత్రమే పంపబడతాయి, ఖచ్చితంగా పోల్చబడతాయి; 127.0.0.1 లేదా [::1]లోని http చిరునామా ఏ పోర్ట్‌తోనైనా సరిపోలుతుంది (డెస్క్‌టాప్ అప్లికేషన్‌లు). పబ్లిక్ క్లయింట్ https, లూప్‌బ్యాక్ చిరునామా లేదా రివర్స్ డొమైన్ క్రమంలోని స్కీమ్‌ను ఉపయోగించవచ్చు, ఉదాహరణకు com.example.app:/oauth/callback.</translation>
+    </message>
+    <message>
+        <source>None: a public client (PKCE with S256)</source>
+        <translation>ఏదీ లేదు: పబ్లిక్ క్లయింట్ (S256తో PKCE)</translation>
+    </message>
+    <message>
+        <source>Name the application, choose its type and give the addresses it receives users back at after they authorized it. Its client identifier and, for a confidential client, its secret are made when you store it, and shown on its page.</source>
+        <translation>అప్లికేషన్‌కు పేరు పెట్టండి, దాని రకాన్ని ఎంచుకోండి మరియు వినియోగదారులు అధికారం ఇచ్చిన తర్వాత అది వారిని తిరిగి పంపే చిరునామాలను ఇవ్వండి. దాని క్లయింట్ ఐడెంటిఫైయర్ మరియు, గోప్య క్లయింట్ కోసం, దాని సీక్రెట్ మీరు దాన్ని సేవ్ చేసినప్పుడు సృష్టించబడి దాని పేజీలో చూపబడతాయి.</translation>
     </message>
 </context>
 <context>
@@ -87947,6 +88027,580 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>%name holds the edit lock until %expires. Your changes stay in your draft.</source>
         <translation>%name వద్ద %expires వరకు సవరణ లాక్ ఉంది. మీ మార్పులు మీ డ్రాఫ్ట్‌లోనే ఉంటాయి.</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/encryption</name>
+    <message>
+        <source>%count checks failed</source>
+        <translation>%count తనిఖీలు విఫలమయ్యాయి</translation>
+    </message>
+    <message>
+        <source>%count orders wait: ./console exp:encryption:shop:reencrypt --shop=%siteaccess --apply</source>
+        <translation>%count ఆర్డర్‌లు వేచి ఉన్నాయి: ./console exp:encryption:shop:reencrypt --shop=%siteaccess --apply</translation>
+    </message>
+    <message>
+        <source>%count orders were rewritten.</source>
+        <translation>%count ఆర్డర్‌లు మళ్లీ వ్రాయబడ్డాయి.</translation>
+    </message>
+    <message>
+        <source>%count records</source>
+        <translation>%count రికార్డులు</translation>
+    </message>
+    <message>
+        <source>%days days</source>
+        <translation>%days రోజులు</translation>
+    </message>
+    <message>
+        <source>A notice with a link</source>
+        <translation>లింక్‌తో ఒక నోటీసు</translation>
+    </message>
+    <message>
+        <source>Account data: name, e-mail, addresses, phone, company, VAT id</source>
+        <translation>ఖాతా డేటా: పేరు, ఇ-మెయిల్, చిరునామాలు, ఫోన్, కంపెనీ, GST/VAT ఐడి</translation>
+    </message>
+    <message>
+        <source>Add a public key</source>
+        <translation>పబ్లిక్ కీని జోడించండి</translation>
+    </message>
+    <message>
+        <source>Add the key</source>
+        <translation>కీని జోడించండి</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>అన్నీ</translation>
+    </message>
+    <message>
+        <source>An OpenPGP public key block, an SSH public key line (ssh-ed25519 or ssh-rsa) or an X.509 certificate (PEM). Never a private key.</source>
+        <translation>OpenPGP పబ్లిక్ కీ బ్లాక్, SSH పబ్లిక్ కీ లైన్ (ssh-ed25519 లేదా ssh-rsa) లేదా X.509 సర్టిఫికెట్ (PEM). ఎప్పుడూ ప్రైవేట్ కీ కాదు.</translation>
+    </message>
+    <message>
+        <source>As rendered</source>
+        <translation>ప్రదర్శించిన విధంగా</translation>
+    </message>
+    <message>
+        <source>Attribute</source>
+        <translation>లక్షణం</translation>
+    </message>
+    <message>
+        <source>Audit</source>
+        <translation>ఆడిట్</translation>
+    </message>
+    <message>
+        <source>Back up the secret store key</source>
+        <translation>రహస్య నిల్వ కీని బ్యాకప్ చేయండి</translation>
+    </message>
+    <message>
+        <source>Check</source>
+        <translation>తనిఖీ</translation>
+    </message>
+    <message>
+        <source>Choose a driver and a kind of key.</source>
+        <translation>ఒక డ్రైవర్ మరియు కీ రకాన్ని ఎంచుకోండి.</translation>
+    </message>
+    <message>
+        <source>Choose the kind of key and paste its public part.</source>
+        <translation>కీ రకాన్ని ఎంచుకుని దాని పబ్లిక్ భాగాన్ని అతికించండి.</translation>
+    </message>
+    <message>
+        <source>Class</source>
+        <translation>క్లాస్</translation>
+    </message>
+    <message>
+        <source>Class attributes, form submissions and values of extensions stored encrypted, readable only with the policy encryption/decrypt. The keys live in the secret store.</source>
+        <translation>క్లాస్ లక్షణాలు, ఫారమ్ సమర్పణలు మరియు ఎక్స్‌టెన్షన్‌ల విలువలు ఎన్‌క్రిప్ట్ చేసి నిల్వ చేయబడతాయి, encryption/decrypt విధానంతో మాత్రమే చదవగలరు. కీలు రహస్య నిల్వలో ఉంటాయి.</translation>
+    </message>
+    <message>
+        <source>Context</source>
+        <translation>సందర్భం</translation>
+    </message>
+    <message>
+        <source>Create the tables</source>
+        <translation>టేబుళ్లను సృష్టించండి</translation>
+    </message>
+    <message>
+        <source>Default driver</source>
+        <translation>డిఫాల్ట్ డ్రైవర్</translation>
+    </message>
+    <message>
+        <source>Detail</source>
+        <translation>వివరాలు</translation>
+    </message>
+    <message>
+        <source>Does</source>
+        <translation>చేయగలదు</translation>
+    </message>
+    <message>
+        <source>Driver</source>
+        <translation>డ్రైవర్</translation>
+    </message>
+    <message>
+        <source>Drivers</source>
+        <translation>డ్రైవర్‌లు</translation>
+    </message>
+    <message>
+        <source>E-mail search</source>
+        <translation>ఇ-మెయిల్ శోధన</translation>
+    </message>
+    <message>
+        <source>Encrypt the orders of this siteaccess</source>
+        <translation>ఈ సైట్‌యాక్సెస్ ఆర్డర్‌లను ఎన్‌క్రిప్ట్ చేయండి</translation>
+    </message>
+    <message>
+        <source>Encrypted class attributes</source>
+        <translation>ఎన్‌క్రిప్ట్ చేసిన క్లాస్ లక్షణాలు</translation>
+    </message>
+    <message>
+        <source>Encryption</source>
+        <translation>ఎన్‌క్రిప్షన్</translation>
+    </message>
+    <message>
+        <source>Encryption audit</source>
+        <translation>ఎన్‌క్రిప్షన్ ఆడిట్</translation>
+    </message>
+    <message>
+        <source>Enter your password to change the shop encryption.</source>
+        <translation>షాప్ ఎన్‌క్రిప్షన్‌ను మార్చడానికి మీ పాస్‌వర్డ్‌ను నమోదు చేయండి.</translation>
+    </message>
+    <message>
+        <source>Every check passed</source>
+        <translation>అన్ని తనిఖీలు ఉత్తీర్ణమయ్యాయి</translation>
+    </message>
+    <message>
+        <source>Exact match only (customer list and lookups keep working)</source>
+        <translation>ఖచ్చితమైన సరిపోలిక మాత్రమే (కస్టమర్ జాబితా మరియు శోధనలు పని చేస్తూనే ఉంటాయి)</translation>
+    </message>
+    <message>
+        <source>Extra data of the account handler</source>
+        <translation>ఖాతా హ్యాండ్లర్ అదనపు డేటా</translation>
+    </message>
+    <message>
+        <source>Fields</source>
+        <translation>ఫీల్డ్‌లు</translation>
+    </message>
+    <message>
+        <source>Fingerprint</source>
+        <translation>ఫింగర్‌ప్రింట్</translation>
+    </message>
+    <message>
+        <source>Id</source>
+        <translation>ఐడి</translation>
+    </message>
+    <message>
+        <source>If I switch it off: yes, decrypt the stored orders of this siteaccess</source>
+        <translation>నేను దీన్ని ఆపివేస్తే: అవును, ఈ సైట్‌యాక్సెస్ నిల్వ చేసిన ఆర్డర్‌లను డీక్రిప్ట్ చేయండి</translation>
+    </message>
+    <message>
+        <source>Key</source>
+        <translation>కీ</translation>
+    </message>
+    <message>
+        <source>Key pair</source>
+        <translation>కీ జత</translation>
+    </message>
+    <message>
+        <source>Keys</source>
+        <translation>కీలు</translation>
+    </message>
+    <message>
+        <source>Keys made, settings changed, values re-encrypted, and a summary of the decryptions of each request. Never a value, a key or an envelope. The same lines are in %file.</source>
+        <translation>సృష్టించిన కీలు, మార్చిన సెట్టింగ్‌లు, మళ్లీ ఎన్‌క్రిప్ట్ చేసిన విలువలు మరియు ప్రతి అభ్యర్థన డీక్రిప్షన్‌ల సారాంశం. ఎప్పుడూ విలువ, కీ లేదా ఎన్వలప్ కాదు. అవే పంక్తులు %file లో ఉన్నాయి.</translation>
+    </message>
+    <message>
+        <source>Kind</source>
+        <translation>రకం</translation>
+    </message>
+    <message>
+        <source>Label</source>
+        <translation>లేబుల్</translation>
+    </message>
+    <message>
+        <source>Made</source>
+        <translation>సృష్టించబడింది</translation>
+    </message>
+    <message>
+        <source>Make a key</source>
+        <translation>ఒక కీని సృష్టించండి</translation>
+    </message>
+    <message>
+        <source>Make the key</source>
+        <translation>కీని సృష్టించండి</translation>
+    </message>
+    <message>
+        <source>My encryption keys</source>
+        <translation>నా ఎన్‌క్రిప్షన్ కీలు</translation>
+    </message>
+    <message>
+        <source>No class attribute is encrypted yet.</source>
+        <translation>ఇంకా ఏ క్లాస్ లక్షణమూ ఎన్‌క్రిప్ట్ చేయబడలేదు.</translation>
+    </message>
+    <message>
+        <source>No key yet. The site key is made on the first encryption.</source>
+        <translation>ఇంకా కీ లేదు. మొదటి ఎన్‌క్రిప్షన్‌లో సైట్ కీ సృష్టించబడుతుంది.</translation>
+    </message>
+    <message>
+        <source>No record yet.</source>
+        <translation>ఇంకా రికార్డు లేదు.</translation>
+    </message>
+    <message>
+        <source>Not a public key of that kind.</source>
+        <translation>ఆ రకమైన పబ్లిక్ కీ కాదు.</translation>
+    </message>
+    <message>
+        <source>Not kept</source>
+        <translation>ఉంచబడదు</translation>
+    </message>
+    <message>
+        <source>Noted: the secret store key is backed up.</source>
+        <translation>నమోదు చేయబడింది: రహస్య నిల్వ కీ బ్యాకప్ చేయబడింది.</translation>
+    </message>
+    <message>
+        <source>Operation</source>
+        <translation>ఆపరేషన్</translation>
+    </message>
+    <message>
+        <source>Option texts of basket and order items (e.g. an engraving)</source>
+        <translation>బాస్కెట్ మరియు ఆర్డర్ అంశాల ఎంపిక టెక్స్ట్‌లు (ఉదా. చెక్కడం)</translation>
+    </message>
+    <message>
+        <source>Order mails</source>
+        <translation>ఆర్డర్ మెయిల్‌లు</translation>
+    </message>
+    <message>
+        <source>Order mails to receivers without a key</source>
+        <translation>కీ లేని గ్రహీతలకు ఆర్డర్ మెయిల్‌లు</translation>
+    </message>
+    <message>
+        <source>Owner</source>
+        <translation>యజమాని</translation>
+    </message>
+    <message>
+        <source>PHP</source>
+        <translation>PHP</translation>
+    </message>
+    <message>
+        <source>Pages with decrypted values</source>
+        <translation>డీక్రిప్ట్ చేసిన విలువలు ఉన్న పేజీలు</translation>
+    </message>
+    <message>
+        <source>Public key</source>
+        <translation>పబ్లిక్ కీ</translation>
+    </message>
+    <message>
+        <source>Remove personal data after (days, 0: keep)</source>
+        <translation>వ్యక్తిగత డేటాను తొలగించండి (రోజుల తర్వాత, 0: ఉంచండి)</translation>
+    </message>
+    <message>
+        <source>Result</source>
+        <translation>ఫలితం</translation>
+    </message>
+    <message>
+        <source>Retention</source>
+        <translation>నిలుపుదల</translation>
+    </message>
+    <message>
+        <source>Retire</source>
+        <translation>విరమింపజేయండి</translation>
+    </message>
+    <message>
+        <source>Revoke</source>
+        <translation>రద్దు చేయండి</translation>
+    </message>
+    <message>
+        <source>Run the self-test</source>
+        <translation>స్వీయ పరీక్షను అమలు చేయండి</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>సేవ్ చేయండి</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>శోధన</translation>
+    </message>
+    <message>
+        <source>Secret</source>
+        <translation>రహస్యం</translation>
+    </message>
+    <message>
+        <source>Secret parts are in the secret store and never shown. A retired key still decrypts what it encrypted.</source>
+        <translation>రహస్య భాగాలు రహస్య నిల్వలో ఉంటాయి మరియు ఎప్పుడూ చూపబడవు. విరమించిన కీ తాను ఎన్‌క్రిప్ట్ చేసిన దాన్ని ఇప్పటికీ డీక్రిప్ట్ చేస్తుంది.</translation>
+    </message>
+    <message>
+        <source>Secret store</source>
+        <translation>రహస్య నిల్వ</translation>
+    </message>
+    <message>
+        <source>Secret: encrypts and decrypts (the site key). Key pair: anyone with the public part encrypts, only this site decrypts. Signing: signatures.</source>
+        <translation>రహస్యం: ఎన్‌క్రిప్ట్ మరియు డీక్రిప్ట్ చేస్తుంది (సైట్ కీ). కీ జత: పబ్లిక్ భాగం ఉన్న ఎవరైనా ఎన్‌క్రిప్ట్ చేస్తారు, ఈ సైట్ మాత్రమే డీక్రిప్ట్ చేస్తుంది. సంతకం: సంతకాలు.</translation>
+    </message>
+    <message>
+        <source>Self-test</source>
+        <translation>స్వీయ పరీక్ష</translation>
+    </message>
+    <message>
+        <source>Setup</source>
+        <translation>సెటప్</translation>
+    </message>
+    <message>
+        <source>Shop encryption</source>
+        <translation>షాప్ ఎన్‌క్రిప్షన్</translation>
+    </message>
+    <message>
+        <source>Shop encryption of %siteaccess</source>
+        <translation>%siteaccess షాప్ ఎన్‌క్రిప్షన్</translation>
+    </message>
+    <message>
+        <source>Signing</source>
+        <translation>సంతకం</translation>
+    </message>
+    <message>
+        <source>Site key</source>
+        <translation>సైట్ కీ</translation>
+    </message>
+    <message>
+        <source>Siteaccess</source>
+        <translation>సైట్‌యాక్సెస్</translation>
+    </message>
+    <message>
+        <source>Siteaccesses</source>
+        <translation>సైట్‌యాక్సెస్‌లు</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>స్థితి</translation>
+    </message>
+    <message>
+        <source>Switching off decrypts the stored orders of %siteaccess. Tick the confirmation to do it.</source>
+        <translation>ఆపివేయడం %siteaccess నిల్వ చేసిన ఆర్డర్‌లను డీక్రిప్ట్ చేస్తుంది. అలా చేయడానికి నిర్ధారణను టిక్ చేయండి.</translation>
+    </message>
+    <message>
+        <source>Switching on encrypts the existing orders too, in the background when the job queue runs. Payment gateways and order mails get the order before it is stored.</source>
+        <translation>ఆన్ చేయడం ఇప్పటికే ఉన్న ఆర్డర్‌లను కూడా ఎన్‌క్రిప్ట్ చేస్తుంది, జాబ్ క్యూ నడిచినప్పుడు నేపథ్యంలో. చెల్లింపు గేట్‌వేలు మరియు ఆర్డర్ మెయిల్‌లు ఆర్డర్ నిల్వ చేయబడటానికి ముందే దాన్ని పొందుతాయి.</translation>
+    </message>
+    <message>
+        <source>Tables are missing</source>
+        <translation>టేబుళ్లు లేవు</translation>
+    </message>
+    <message>
+        <source>That is a private key. Paste only the public key; keep the private key to yourself.</source>
+        <translation>అది ప్రైవేట్ కీ. పబ్లిక్ కీని మాత్రమే అతికించండి; ప్రైవేట్ కీని మీ వద్దే ఉంచుకోండి.</translation>
+    </message>
+    <message>
+        <source>The encryption system needs its tables and the secret store. ./console exp:upgrade --apply creates them, or:</source>
+        <translation>ఎన్‌క్రిప్షన్ సిస్టమ్‌కు దాని టేబుళ్లు మరియు రహస్య నిల్వ అవసరం. ./console exp:upgrade --apply వాటిని సృష్టిస్తుంది, లేదా:</translation>
+    </message>
+    <message>
+        <source>The existing orders are rewritten in the background (Setup &gt; Job queue).</source>
+        <translation>ఇప్పటికే ఉన్న ఆర్డర్‌లు నేపథ్యంలో మళ్లీ వ్రాయబడతాయి (సెటప్ &gt; జాబ్ క్యూ).</translation>
+    </message>
+    <message>
+        <source>The key %id is retired: it still decrypts what it encrypted, nothing new is encrypted with it.</source>
+        <translation>కీ %id విరమించబడింది: అది ఎన్‌క్రిప్ట్ చేసిన దాన్ని ఇప్పటికీ డీక్రిప్ట్ చేస్తుంది, దానితో కొత్తగా ఏదీ ఎన్‌క్రిప్ట్ చేయబడదు.</translation>
+    </message>
+    <message>
+        <source>The key %id was added.</source>
+        <translation>కీ %id జోడించబడింది.</translation>
+    </message>
+    <message>
+        <source>The key %id was made. Its secret part is in the secret store: back up the secret store key with the database.</source>
+        <translation>కీ %id సృష్టించబడింది. దాని రహస్య భాగం రహస్య నిల్వలో ఉంది: డేటాబేస్‌తో పాటు రహస్య నిల్వ కీని బ్యాకప్ చేయండి.</translation>
+    </message>
+    <message>
+        <source>The key %id was revoked: nothing is encrypted to it any more.</source>
+        <translation>కీ %id రద్దు చేయబడింది: ఇకపై దానికి ఏదీ ఎన్‌క్రిప్ట్ చేయబడదు.</translation>
+    </message>
+    <message>
+        <source>The key %key was made automatically. Every encrypted value depends on the secret store key (EXP_SECRET_KEY or var/secrets/exp_secret.key): keep a copy of it with every database backup, in a safe place of its own.</source>
+        <translation>కీ %key స్వయంచాలకంగా సృష్టించబడింది. ప్రతి ఎన్‌క్రిప్ట్ చేసిన విలువ రహస్య నిల్వ కీపై ఆధారపడుతుంది (EXP_SECRET_KEY లేదా var/secrets/exp_secret.key): ప్రతి డేటాబేస్ బ్యాకప్‌తో పాటు దాని కాపీని ప్రత్యేకమైన సురక్షిత స్థలంలో ఉంచండి.</translation>
+    </message>
+    <message>
+        <source>The key could not be kept.</source>
+        <translation>కీని ఉంచడం సాధ్యం కాలేదు.</translation>
+    </message>
+    <message>
+        <source>The key could not be made: %reason</source>
+        <translation>కీని సృష్టించడం సాధ్యం కాలేదు: %reason</translation>
+    </message>
+    <message>
+        <source>The key is backed up</source>
+        <translation>కీ బ్యాకప్ చేయబడింది</translation>
+    </message>
+    <message>
+        <source>The personal data of the orders of a shop siteaccess stored encrypted under its own key. Off by default; one switch per siteaccess.</source>
+        <translation>షాప్ సైట్‌యాక్సెస్ ఆర్డర్‌ల వ్యక్తిగత డేటా దాని స్వంత కీతో ఎన్‌క్రిప్ట్ చేసి నిల్వ చేయబడుతుంది. డిఫాల్ట్‌గా ఆఫ్; ప్రతి సైట్‌యాక్సెస్‌కు ఒక స్విచ్.</translation>
+    </message>
+    <message>
+        <source>The settings could not be written: %reason</source>
+        <translation>సెట్టింగ్‌లను వ్రాయడం సాధ్యం కాలేదు: %reason</translation>
+    </message>
+    <message>
+        <source>The shop encryption of %siteaccess was saved.</source>
+        <translation>%siteaccess షాప్ ఎన్‌క్రిప్షన్ సేవ్ చేయబడింది.</translation>
+    </message>
+    <message>
+        <source>The siteaccess’s own key (made on first use)</source>
+        <translation>సైట్‌యాక్సెస్ స్వంత కీ (మొదటి ఉపయోగంలో సృష్టించబడుతుంది)</translation>
+    </message>
+    <message>
+        <source>The table exp_encryption_audit is missing: ./console exp:upgrade --apply.</source>
+        <translation>exp_encryption_audit టేబుల్ లేదు: ./console exp:upgrade --apply.</translation>
+    </message>
+    <message>
+        <source>The tables were created.</source>
+        <translation>టేబుళ్లు సృష్టించబడ్డాయి.</translation>
+    </message>
+    <message>
+        <source>Tick the box beside the key to retire it.</source>
+        <translation>కీని విరమించడానికి దాని పక్కన ఉన్న పెట్టెను టిక్ చేయండి.</translation>
+    </message>
+    <message>
+        <source>Time</source>
+        <translation>సమయం</translation>
+    </message>
+    <message>
+        <source>Turned on with the Encrypt checkbox of the class edit. ./console exp:encryption:reencrypt --class-attribute=&lt;id&gt; --apply encrypts the values stored before.</source>
+        <translation>క్లాస్ సవరణలోని ఎన్‌క్రిప్ట్ చెక్‌బాక్స్‌తో ఆన్ చేయబడుతుంది. ./console exp:encryption:reencrypt --class-attribute=&lt;id&gt; --apply ముందుగా నిల్వ చేసిన విలువలను ఎన్‌క్రిప్ట్ చేస్తుంది.</translation>
+    </message>
+    <message>
+        <source>User</source>
+        <translation>వినియోగదారు</translation>
+    </message>
+    <message>
+        <source>Uses</source>
+        <translation>ఉపయోగిస్తుంది</translation>
+    </message>
+    <message>
+        <source>Values</source>
+        <translation>విలువలు</translation>
+    </message>
+    <message>
+        <source>When</source>
+        <translation>ఎప్పుడు</translation>
+    </message>
+    <message>
+        <source>Yes, retire %id</source>
+        <translation>అవును, %id ను విరమించండి</translation>
+    </message>
+    <message>
+        <source>You have no key yet.</source>
+        <translation>మీకు ఇంకా కీ లేదు.</translation>
+    </message>
+    <message>
+        <source>Your password (verify it’s you)</source>
+        <translation>మీ పాస్‌వర్డ్ (మీరేనని నిర్ధారించండి)</translation>
+    </message>
+    <message>
+        <source>Your public keys: mail and values for you are encrypted to them, and only you can read them with your private key.</source>
+        <translation>మీ పబ్లిక్ కీలు: మీ కోసం మెయిల్ మరియు విలువలు వాటికి ఎన్‌క్రిప్ట్ చేయబడతాయి, మీ ప్రైవేట్ కీతో మీరు మాత్రమే వాటిని చదవగలరు.</translation>
+    </message>
+    <message>
+        <source>active</source>
+        <translation>సక్రియం</translation>
+    </message>
+    <message>
+        <source>and the table exp_encryption_audit</source>
+        <translation>మరియు exp_encryption_audit టేబుల్</translation>
+    </message>
+    <message>
+        <source>as rendered</source>
+        <translation>ప్రదర్శించిన విధంగా</translation>
+    </message>
+    <message>
+        <source>available</source>
+        <translation>అందుబాటులో ఉంది</translation>
+    </message>
+    <message>
+        <source>cached like any page</source>
+        <translation>ఏ పేజీలాగానైనా కాష్ చేయబడుతుంది</translation>
+    </message>
+    <message>
+        <source>encrypted or notice</source>
+        <translation>ఎన్‌క్రిప్ట్ చేయబడింది లేదా నోటీసు</translation>
+    </message>
+    <message>
+        <source>exact match only</source>
+        <translation>ఖచ్చితమైన సరిపోలిక మాత్రమే</translation>
+    </message>
+    <message>
+        <source>fail</source>
+        <translation>విఫలం</translation>
+    </message>
+    <message>
+        <source>kept</source>
+        <translation>ఉంచబడింది</translation>
+    </message>
+    <message>
+        <source>kept by no cache</source>
+        <translation>ఏ కాష్ కూడా ఉంచదు</translation>
+    </message>
+    <message>
+        <source>kept by the browser only</source>
+        <translation>బ్రౌజర్ మాత్రమే ఉంచుతుంది</translation>
+    </message>
+    <message>
+        <source>key file</source>
+        <translation>కీ ఫైల్</translation>
+    </message>
+    <message>
+        <source>made on the first encryption</source>
+        <translation>మొదటి ఎన్‌క్రిప్షన్‌లో సృష్టించబడుతుంది</translation>
+    </message>
+    <message>
+        <source>missing</source>
+        <translation>లేదు</translation>
+    </message>
+    <message>
+        <source>not available</source>
+        <translation>అందుబాటులో లేదు</translation>
+    </message>
+    <message>
+        <source>not indexed</source>
+        <translation>ఇండెక్స్ చేయబడలేదు</translation>
+    </message>
+    <message>
+        <source>off</source>
+        <translation>ఆఫ్</translation>
+    </message>
+    <message>
+        <source>off: nothing new is encrypted</source>
+        <translation>ఆఫ్: కొత్తగా ఏదీ ఎన్‌క్రిప్ట్ చేయబడదు</translation>
+    </message>
+    <message>
+        <source>on</source>
+        <translation>ఆన్</translation>
+    </message>
+    <message>
+        <source>pass</source>
+        <translation>ఉత్తీర్ణం</translation>
+    </message>
+    <message>
+        <source>plain text</source>
+        <translation>సాదా టెక్స్ట్</translation>
+    </message>
+    <message>
+        <source>ready</source>
+        <translation>సిద్ధం</translation>
+    </message>
+    <message>
+        <source>retired</source>
+        <translation>విరమించబడింది</translation>
+    </message>
+    <message>
+        <source>revoked</source>
+        <translation>రద్దు చేయబడింది</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/encryption</name>
+    <message>
+        <source>This value is encrypted. Sign in to read it: %url</source>
+        <translation>ఈ విలువ ఎన్‌క్రిప్ట్ చేయబడింది. దీన్ని చదవడానికి సైన్ ఇన్ చేయండి: %url</translation>
+    </message>
+    <message>
+        <source>Your order %number was received. Its details are kept encrypted; read them after signing in: %url</source>
+        <translation>మీ ఆర్డర్ %number అందింది. దాని వివరాలు ఎన్‌క్రిప్ట్ చేసి ఉంచబడతాయి; సైన్ ఇన్ చేసిన తర్వాత వాటిని చదవండి: %url</translation>
     </message>
 </context>
 </TS>

@@ -674,6 +674,34 @@
         <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
         <translation>Kun painat OK, nämä kentät poistuvat luokasta. Sisältö-API:n ja GraphQL:n asiakkaat säilyttävät ne vanhentuneina kenttinä, jotka palauttavat arvon null seuraavaan julkaisuun asti, minkä jälkeen ne poistuvat:</translation>
     </message>
+    <message>
+        <source>Encrypt</source>
+        <translation>Salaa</translation>
+    </message>
+    <message>
+        <source>Exact match only</source>
+        <translation>Vain tarkka vastaavuus</translation>
+    </message>
+    <message>
+        <source>Not indexed</source>
+        <translation>Ei indeksoitu</translation>
+    </message>
+    <message>
+        <source>Plain text (the index is not encrypted)</source>
+        <translation>Selväkieli (indeksiä ei salata)</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Haku</translation>
+    </message>
+    <message>
+        <source>Store the values of this attribute encrypted. Only users with the policy encryption/decrypt see them; search, sorting and object names do not use them.</source>
+        <translation>Tallenna tämän määritteen arvot salattuina. Vain käyttäjät, joilla on käytäntö encryption/decrypt, näkevät ne; haku, lajittelu ja objektien nimet eivät käytä niitä.</translation>
+    </message>
+    <message>
+        <source>What the search index gets of an encrypted value.</source>
+        <translation>Mitä hakuindeksi saa salatusta arvosta.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>
@@ -15475,6 +15503,14 @@ Huomautus: pakettien asennusta ei poisteta.</translation>
     <message>
         <source>What the installation reports to install.exponential.earth, the last report, and the switch.</source>
         <translation>Mitä asennus raportoi palveluun install.exponential.earth, viimeisin raportti ja kytkin.</translation>
+    </message>
+    <message>
+        <source>Encrypted attributes and form submissions, the keys, the drivers, the self-test and the audit.</source>
+        <translation>Salatut määritteet ja lomakkeiden lähetykset, avaimet, ajurit, itsetesti ja valvonta.</translation>
+    </message>
+    <message>
+        <source>Encryption</source>
+        <translation>Salaus</translation>
     </message>
 </context>
 <context>
@@ -55125,6 +55161,14 @@ ohjeita.</translation>
         <source>The application %application_name% has requested access to this website on your behalf.</source>
         <translation>Sovellus %application_name% on pyytänyt puolestasi pääsyä tähän verkkosivustoon.</translation>
     </message>
+    <message>
+        <source>After you authorize it, you are sent back to %target.</source>
+        <translation>Kun olet valtuuttanut sen, sinut palautetaan kohteeseen %target.</translation>
+    </message>
+    <message>
+        <source>an app on this device</source>
+        <translation>tämän laitteen sovellus</translation>
+    </message>
 </context>
 <context>
     <name>extension/oauth/authorize</name>
@@ -62091,6 +62135,42 @@ Solmun luokka on vaihdettava vaihtotoiminnolla.</translation>
     <message>
         <source>The endpoint URI must be an absolute address, such as https://app.example.com/callback.</source>
         <translation>Päätepisteen URI-osoitteen on oltava absoluuttinen osoite, kuten https://app.example.com/callback.</translation>
+    </message>
+    <message>
+        <source>Client type</source>
+        <translation>Asiakasohjelman tyyppi</translation>
+    </message>
+    <message>
+        <source>Confidential: a server application that keeps a client secret</source>
+        <translation>Luottamuksellinen: palvelinsovellus, joka säilyttää asiakasohjelman salaisuuden</translation>
+    </message>
+    <message>
+        <source>Public: a mobile, desktop or browser application without a secret</source>
+        <translation>Julkinen: mobiili-, työpöytä- tai selainsovellus ilman salaisuutta</translation>
+    </message>
+    <message>
+        <source>A public client has no secret and must sign users in with PKCE (S256). Choose it for apps installed on devices and for single-page web applications. The type cannot be changed later.</source>
+        <translation>Julkisella asiakasohjelmalla ei ole salaisuutta, ja sen on kirjattava käyttäjät sisään PKCE:llä (S256). Valitse se laitteisiin asennettaville sovelluksille ja yhden sivun verkkosovelluksille. Tyyppiä ei voi muuttaa myöhemmin.</translation>
+    </message>
+    <message>
+        <source>Leave empty for a random identifier. A public application that is the same everywhere, such as the Exponential App, uses a fixed one (exponential-app): 3 to 64 letters, digits, dots, hyphens or underscores.</source>
+        <translation>Jätä tyhjäksi satunnaista tunnistetta varten. Julkinen sovellus, joka on kaikkialla sama, kuten Exponential App, käyttää kiinteää tunnistetta (exponential-app): 3–64 kirjainta, numeroa, pistettä, yhdysmerkkiä tai alaviivaa.</translation>
+    </message>
+    <message>
+        <source>Redirect URIs</source>
+        <translation>Uudelleenohjauksen URI-osoitteet</translation>
+    </message>
+    <message>
+        <source>One address per line. Authorization codes and tokens are only ever sent to one of these addresses, compared exactly; an http address on 127.0.0.1 or [::1] matches with any port (desktop applications). A public client may use https, a loopback address or a scheme in reverse domain order, such as com.example.app:/oauth/callback.</source>
+        <translation>Yksi osoite riville. Valtuutuskoodit ja tunnukset lähetetään vain johonkin näistä osoitteista, ja niitä verrataan tarkasti; http-osoite osoitteessa 127.0.0.1 tai [::1] täsmää millä tahansa portilla (työpöytäsovellukset). Julkinen asiakasohjelma voi käyttää https:ää, loopback-osoitetta tai skeemaa käänteisessä verkkotunnusjärjestyksessä, kuten com.example.app:/oauth/callback.</translation>
+    </message>
+    <message>
+        <source>None: a public client (PKCE with S256)</source>
+        <translation>Ei mitään: julkinen asiakasohjelma (PKCE ja S256)</translation>
+    </message>
+    <message>
+        <source>Name the application, choose its type and give the addresses it receives users back at after they authorized it. Its client identifier and, for a confidential client, its secret are made when you store it, and shown on its page.</source>
+        <translation>Nimeä sovellus, valitse sen tyyppi ja anna osoitteet, joihin se palauttaa käyttäjät, kun he ovat valtuuttaneet sen. Sen asiakasohjelman tunniste ja luottamuksellisella asiakasohjelmalla myös sen salaisuus luodaan, kun tallennat sen, ja ne näytetään sen sivulla.</translation>
     </message>
 </context>
 <context>
@@ -87979,6 +88059,580 @@ Solmun luokka on vaihdettava vaihtotoiminnolla.</translation>
     <message>
         <source>The setting could not be written to %file.</source>
         <translation>Asetusta ei voitu kirjoittaa tiedostoon %file.</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/encryption</name>
+    <message>
+        <source>%count checks failed</source>
+        <translation>%count tarkistusta epäonnistui</translation>
+    </message>
+    <message>
+        <source>%count orders wait: ./console exp:encryption:shop:reencrypt --shop=%siteaccess --apply</source>
+        <translation>%count tilausta odottaa: ./console exp:encryption:shop:reencrypt --shop=%siteaccess --apply</translation>
+    </message>
+    <message>
+        <source>%count orders were rewritten.</source>
+        <translation>%count tilausta kirjoitettiin uudelleen.</translation>
+    </message>
+    <message>
+        <source>%count records</source>
+        <translation>%count tietuetta</translation>
+    </message>
+    <message>
+        <source>%days days</source>
+        <translation>%days päivää</translation>
+    </message>
+    <message>
+        <source>A notice with a link</source>
+        <translation>Ilmoitus ja linkki</translation>
+    </message>
+    <message>
+        <source>Account data: name, e-mail, addresses, phone, company, VAT id</source>
+        <translation>Tilin tiedot: nimi, sähköposti, osoitteet, puhelin, yritys, ALV-tunnus</translation>
+    </message>
+    <message>
+        <source>Add a public key</source>
+        <translation>Lisää julkinen avain</translation>
+    </message>
+    <message>
+        <source>Add the key</source>
+        <translation>Lisää avain</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Kaikki</translation>
+    </message>
+    <message>
+        <source>An OpenPGP public key block, an SSH public key line (ssh-ed25519 or ssh-rsa) or an X.509 certificate (PEM). Never a private key.</source>
+        <translation>OpenPGP-julkisen avaimen lohko, SSH-julkisen avaimen rivi (ssh-ed25519 tai ssh-rsa) tai X.509-varmenne (PEM). Ei koskaan yksityistä avainta.</translation>
+    </message>
+    <message>
+        <source>As rendered</source>
+        <translation>Kuten näytetään</translation>
+    </message>
+    <message>
+        <source>Attribute</source>
+        <translation>Määrite</translation>
+    </message>
+    <message>
+        <source>Audit</source>
+        <translation>Valvonta</translation>
+    </message>
+    <message>
+        <source>Back up the secret store key</source>
+        <translation>Varmuuskopioi salaisuusvaraston avain</translation>
+    </message>
+    <message>
+        <source>Check</source>
+        <translation>Tarkistus</translation>
+    </message>
+    <message>
+        <source>Choose a driver and a kind of key.</source>
+        <translation>Valitse ajuri ja avaimen laji.</translation>
+    </message>
+    <message>
+        <source>Choose the kind of key and paste its public part.</source>
+        <translation>Valitse avaimen laji ja liitä sen julkinen osa.</translation>
+    </message>
+    <message>
+        <source>Class</source>
+        <translation>Luokka</translation>
+    </message>
+    <message>
+        <source>Class attributes, form submissions and values of extensions stored encrypted, readable only with the policy encryption/decrypt. The keys live in the secret store.</source>
+        <translation>Luokkien määritteet, lomakkeiden lähetykset ja laajennusten arvot tallennetaan salattuina, ja ne voi lukea vain käytännöllä encryption/decrypt. Avaimet ovat salaisuusvarastossa.</translation>
+    </message>
+    <message>
+        <source>Context</source>
+        <translation>Konteksti</translation>
+    </message>
+    <message>
+        <source>Create the tables</source>
+        <translation>Luo taulut</translation>
+    </message>
+    <message>
+        <source>Default driver</source>
+        <translation>Oletusajuri</translation>
+    </message>
+    <message>
+        <source>Detail</source>
+        <translation>Tiedot</translation>
+    </message>
+    <message>
+        <source>Does</source>
+        <translation>Osaa</translation>
+    </message>
+    <message>
+        <source>Driver</source>
+        <translation>Ajuri</translation>
+    </message>
+    <message>
+        <source>Drivers</source>
+        <translation>Ajurit</translation>
+    </message>
+    <message>
+        <source>E-mail search</source>
+        <translation>Sähköpostihaku</translation>
+    </message>
+    <message>
+        <source>Encrypt the orders of this siteaccess</source>
+        <translation>Salaa tämän sivustoyhteyden tilaukset</translation>
+    </message>
+    <message>
+        <source>Encrypted class attributes</source>
+        <translation>Salatut luokan määritteet</translation>
+    </message>
+    <message>
+        <source>Encryption</source>
+        <translation>Salaus</translation>
+    </message>
+    <message>
+        <source>Encryption audit</source>
+        <translation>Salauksen valvonta</translation>
+    </message>
+    <message>
+        <source>Enter your password to change the shop encryption.</source>
+        <translation>Anna salasanasi muuttaaksesi kaupan salausta.</translation>
+    </message>
+    <message>
+        <source>Every check passed</source>
+        <translation>Kaikki tarkistukset onnistuivat</translation>
+    </message>
+    <message>
+        <source>Exact match only (customer list and lookups keep working)</source>
+        <translation>Vain tarkka vastaavuus (asiakasluettelo ja haut toimivat edelleen)</translation>
+    </message>
+    <message>
+        <source>Extra data of the account handler</source>
+        <translation>Tilinkäsittelijän lisätiedot</translation>
+    </message>
+    <message>
+        <source>Fields</source>
+        <translation>Kentät</translation>
+    </message>
+    <message>
+        <source>Fingerprint</source>
+        <translation>Sormenjälki</translation>
+    </message>
+    <message>
+        <source>Id</source>
+        <translation>Tunniste</translation>
+    </message>
+    <message>
+        <source>If I switch it off: yes, decrypt the stored orders of this siteaccess</source>
+        <translation>Jos kytken sen pois: kyllä, pura tämän sivustoyhteyden tallennettujen tilausten salaus</translation>
+    </message>
+    <message>
+        <source>Key</source>
+        <translation>Avain</translation>
+    </message>
+    <message>
+        <source>Key pair</source>
+        <translation>Avainpari</translation>
+    </message>
+    <message>
+        <source>Keys</source>
+        <translation>Avaimet</translation>
+    </message>
+    <message>
+        <source>Keys made, settings changed, values re-encrypted, and a summary of the decryptions of each request. Never a value, a key or an envelope. The same lines are in %file.</source>
+        <translation>Luodut avaimet, muutetut asetukset, uudelleen salatut arvot ja yhteenveto kunkin pyynnön salauksen purkamisista. Ei koskaan arvoa, avainta tai kirjekuorta. Samat rivit ovat tiedostossa %file.</translation>
+    </message>
+    <message>
+        <source>Kind</source>
+        <translation>Laji</translation>
+    </message>
+    <message>
+        <source>Label</source>
+        <translation>Nimike</translation>
+    </message>
+    <message>
+        <source>Made</source>
+        <translation>Luotu</translation>
+    </message>
+    <message>
+        <source>Make a key</source>
+        <translation>Luo avain</translation>
+    </message>
+    <message>
+        <source>Make the key</source>
+        <translation>Luo avain nyt</translation>
+    </message>
+    <message>
+        <source>My encryption keys</source>
+        <translation>Omat salausavaimeni</translation>
+    </message>
+    <message>
+        <source>No class attribute is encrypted yet.</source>
+        <translation>Yhtään luokan määritettä ei ole vielä salattu.</translation>
+    </message>
+    <message>
+        <source>No key yet. The site key is made on the first encryption.</source>
+        <translation>Ei vielä avainta. Sivuston avain luodaan ensimmäisessä salauksessa.</translation>
+    </message>
+    <message>
+        <source>No record yet.</source>
+        <translation>Ei vielä tietueita.</translation>
+    </message>
+    <message>
+        <source>Not a public key of that kind.</source>
+        <translation>Ei sen lajin julkinen avain.</translation>
+    </message>
+    <message>
+        <source>Not kept</source>
+        <translation>Ei säilytetä</translation>
+    </message>
+    <message>
+        <source>Noted: the secret store key is backed up.</source>
+        <translation>Merkitty: salaisuusvaraston avain on varmuuskopioitu.</translation>
+    </message>
+    <message>
+        <source>Operation</source>
+        <translation>Toiminto</translation>
+    </message>
+    <message>
+        <source>Option texts of basket and order items (e.g. an engraving)</source>
+        <translation>Ostoskorin ja tilausrivien valintatekstit (esim. kaiverrus)</translation>
+    </message>
+    <message>
+        <source>Order mails</source>
+        <translation>Tilausviestit</translation>
+    </message>
+    <message>
+        <source>Order mails to receivers without a key</source>
+        <translation>Tilausviestit vastaanottajille, joilla ei ole avainta</translation>
+    </message>
+    <message>
+        <source>Owner</source>
+        <translation>Omistaja</translation>
+    </message>
+    <message>
+        <source>PHP</source>
+        <translation>PHP</translation>
+    </message>
+    <message>
+        <source>Pages with decrypted values</source>
+        <translation>Sivut, joilla on purettuja arvoja</translation>
+    </message>
+    <message>
+        <source>Public key</source>
+        <translation>Julkinen avain</translation>
+    </message>
+    <message>
+        <source>Remove personal data after (days, 0: keep)</source>
+        <translation>Poista henkilötiedot (päivää, 0: säilytä)</translation>
+    </message>
+    <message>
+        <source>Result</source>
+        <translation>Tulos</translation>
+    </message>
+    <message>
+        <source>Retention</source>
+        <translation>Säilytys</translation>
+    </message>
+    <message>
+        <source>Retire</source>
+        <translation>Poista käytöstä</translation>
+    </message>
+    <message>
+        <source>Revoke</source>
+        <translation>Mitätöi</translation>
+    </message>
+    <message>
+        <source>Run the self-test</source>
+        <translation>Suorita itsetesti</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Tallenna</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Haku</translation>
+    </message>
+    <message>
+        <source>Secret</source>
+        <translation>Salainen</translation>
+    </message>
+    <message>
+        <source>Secret parts are in the secret store and never shown. A retired key still decrypts what it encrypted.</source>
+        <translation>Salaiset osat ovat salaisuusvarastossa, eikä niitä koskaan näytetä. Käytöstä poistettu avain purkaa yhä sen, minkä se on salannut.</translation>
+    </message>
+    <message>
+        <source>Secret store</source>
+        <translation>Salaisuusvarasto</translation>
+    </message>
+    <message>
+        <source>Secret: encrypts and decrypts (the site key). Key pair: anyone with the public part encrypts, only this site decrypts. Signing: signatures.</source>
+        <translation>Salainen: salaa ja purkaa (sivuston avain). Avainpari: kuka tahansa julkisen osan haltija salaa, vain tämä sivusto purkaa. Allekirjoitus: allekirjoitukset.</translation>
+    </message>
+    <message>
+        <source>Self-test</source>
+        <translation>Itsetesti</translation>
+    </message>
+    <message>
+        <source>Setup</source>
+        <translation>Asetukset</translation>
+    </message>
+    <message>
+        <source>Shop encryption</source>
+        <translation>Kaupan salaus</translation>
+    </message>
+    <message>
+        <source>Shop encryption of %siteaccess</source>
+        <translation>Sivustoyhteyden %siteaccess kaupan salaus</translation>
+    </message>
+    <message>
+        <source>Signing</source>
+        <translation>Allekirjoitus</translation>
+    </message>
+    <message>
+        <source>Site key</source>
+        <translation>Sivuston avain</translation>
+    </message>
+    <message>
+        <source>Siteaccess</source>
+        <translation>Sivustoyhteys</translation>
+    </message>
+    <message>
+        <source>Siteaccesses</source>
+        <translation>Sivustoyhteydet</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Tila</translation>
+    </message>
+    <message>
+        <source>Switching off decrypts the stored orders of %siteaccess. Tick the confirmation to do it.</source>
+        <translation>Poiskytkentä purkaa sivustoyhteyden %siteaccess tallennettujen tilausten salauksen. Tee se rastittamalla vahvistus.</translation>
+    </message>
+    <message>
+        <source>Switching on encrypts the existing orders too, in the background when the job queue runs. Payment gateways and order mails get the order before it is stored.</source>
+        <translation>Päällekytkentä salaa myös olemassa olevat tilaukset taustalla, kun työjono on käynnissä. Maksupalvelut ja tilausviestit saavat tilauksen ennen sen tallentamista.</translation>
+    </message>
+    <message>
+        <source>Tables are missing</source>
+        <translation>Taulut puuttuvat</translation>
+    </message>
+    <message>
+        <source>That is a private key. Paste only the public key; keep the private key to yourself.</source>
+        <translation>Tämä on yksityinen avain. Liitä vain julkinen avain; pidä yksityinen avain itselläsi.</translation>
+    </message>
+    <message>
+        <source>The encryption system needs its tables and the secret store. ./console exp:upgrade --apply creates them, or:</source>
+        <translation>Salausjärjestelmä tarvitsee taulunsa ja salaisuusvaraston. ./console exp:upgrade --apply luo ne, tai:</translation>
+    </message>
+    <message>
+        <source>The existing orders are rewritten in the background (Setup &gt; Job queue).</source>
+        <translation>Olemassa olevat tilaukset kirjoitetaan uudelleen taustalla (Asetukset &gt; Työjono).</translation>
+    </message>
+    <message>
+        <source>The key %id is retired: it still decrypts what it encrypted, nothing new is encrypted with it.</source>
+        <translation>Avain %id on poistettu käytöstä: se purkaa yhä sen, minkä se on salannut, mutta sillä ei salata mitään uutta.</translation>
+    </message>
+    <message>
+        <source>The key %id was added.</source>
+        <translation>Avain %id lisättiin.</translation>
+    </message>
+    <message>
+        <source>The key %id was made. Its secret part is in the secret store: back up the secret store key with the database.</source>
+        <translation>Avain %id luotiin. Sen salainen osa on salaisuusvarastossa: varmuuskopioi salaisuusvaraston avain tietokannan kanssa.</translation>
+    </message>
+    <message>
+        <source>The key %id was revoked: nothing is encrypted to it any more.</source>
+        <translation>Avain %id mitätöitiin: sille ei enää salata mitään.</translation>
+    </message>
+    <message>
+        <source>The key %key was made automatically. Every encrypted value depends on the secret store key (EXP_SECRET_KEY or var/secrets/exp_secret.key): keep a copy of it with every database backup, in a safe place of its own.</source>
+        <translation>Avain %key luotiin automaattisesti. Jokainen salattu arvo riippuu salaisuusvaraston avaimesta (EXP_SECRET_KEY tai var/secrets/exp_secret.key): säilytä siitä kopio jokaisen tietokannan varmuuskopion kanssa, omassa turvallisessa paikassaan.</translation>
+    </message>
+    <message>
+        <source>The key could not be kept.</source>
+        <translation>Avainta ei voitu tallentaa.</translation>
+    </message>
+    <message>
+        <source>The key could not be made: %reason</source>
+        <translation>Avainta ei voitu luoda: %reason</translation>
+    </message>
+    <message>
+        <source>The key is backed up</source>
+        <translation>Avain on varmuuskopioitu</translation>
+    </message>
+    <message>
+        <source>The personal data of the orders of a shop siteaccess stored encrypted under its own key. Off by default; one switch per siteaccess.</source>
+        <translation>Kaupan sivustoyhteyden tilausten henkilötiedot tallennetaan salattuina sen omalla avaimella. Oletuksena pois päältä; yksi kytkin sivustoyhteyttä kohden.</translation>
+    </message>
+    <message>
+        <source>The settings could not be written: %reason</source>
+        <translation>Asetuksia ei voitu kirjoittaa: %reason</translation>
+    </message>
+    <message>
+        <source>The shop encryption of %siteaccess was saved.</source>
+        <translation>Sivustoyhteyden %siteaccess kaupan salaus tallennettiin.</translation>
+    </message>
+    <message>
+        <source>The siteaccess’s own key (made on first use)</source>
+        <translation>Sivustoyhteyden oma avain (luodaan ensimmäisellä käyttökerralla)</translation>
+    </message>
+    <message>
+        <source>The table exp_encryption_audit is missing: ./console exp:upgrade --apply.</source>
+        <translation>Taulu exp_encryption_audit puuttuu: ./console exp:upgrade --apply.</translation>
+    </message>
+    <message>
+        <source>The tables were created.</source>
+        <translation>Taulut luotiin.</translation>
+    </message>
+    <message>
+        <source>Tick the box beside the key to retire it.</source>
+        <translation>Poista avain käytöstä rastittamalla sen vieressä oleva ruutu.</translation>
+    </message>
+    <message>
+        <source>Time</source>
+        <translation>Aika</translation>
+    </message>
+    <message>
+        <source>Turned on with the Encrypt checkbox of the class edit. ./console exp:encryption:reencrypt --class-attribute=&lt;id&gt; --apply encrypts the values stored before.</source>
+        <translation>Kytketään päälle luokan muokkauksen Salaa-valintaruudulla. ./console exp:encryption:reencrypt --class-attribute=&lt;id&gt; --apply salaa aiemmin tallennetut arvot.</translation>
+    </message>
+    <message>
+        <source>User</source>
+        <translation>Käyttäjä</translation>
+    </message>
+    <message>
+        <source>Uses</source>
+        <translation>Käyttää</translation>
+    </message>
+    <message>
+        <source>Values</source>
+        <translation>Arvot</translation>
+    </message>
+    <message>
+        <source>When</source>
+        <translation>Milloin</translation>
+    </message>
+    <message>
+        <source>Yes, retire %id</source>
+        <translation>Kyllä, poista %id käytöstä</translation>
+    </message>
+    <message>
+        <source>You have no key yet.</source>
+        <translation>Sinulla ei ole vielä avainta.</translation>
+    </message>
+    <message>
+        <source>Your password (verify it’s you)</source>
+        <translation>Salasanasi (vahvista henkilöllisyytesi)</translation>
+    </message>
+    <message>
+        <source>Your public keys: mail and values for you are encrypted to them, and only you can read them with your private key.</source>
+        <translation>Julkiset avaimesi: sinulle tarkoitetut viestit ja arvot salataan niille, ja vain sinä voit lukea ne yksityisellä avaimellasi.</translation>
+    </message>
+    <message>
+        <source>active</source>
+        <translation>aktiivinen</translation>
+    </message>
+    <message>
+        <source>and the table exp_encryption_audit</source>
+        <translation>ja taulu exp_encryption_audit</translation>
+    </message>
+    <message>
+        <source>as rendered</source>
+        <translation>kuten näytetään</translation>
+    </message>
+    <message>
+        <source>available</source>
+        <translation>käytettävissä</translation>
+    </message>
+    <message>
+        <source>cached like any page</source>
+        <translation>välimuistissa kuten mikä tahansa sivu</translation>
+    </message>
+    <message>
+        <source>encrypted or notice</source>
+        <translation>salattu tai ilmoitus</translation>
+    </message>
+    <message>
+        <source>exact match only</source>
+        <translation>vain tarkka vastaavuus</translation>
+    </message>
+    <message>
+        <source>fail</source>
+        <translation>epäonnistui</translation>
+    </message>
+    <message>
+        <source>kept</source>
+        <translation>säilytetään</translation>
+    </message>
+    <message>
+        <source>kept by no cache</source>
+        <translation>ei missään välimuistissa</translation>
+    </message>
+    <message>
+        <source>kept by the browser only</source>
+        <translation>vain selaimen välimuistissa</translation>
+    </message>
+    <message>
+        <source>key file</source>
+        <translation>avaintiedosto</translation>
+    </message>
+    <message>
+        <source>made on the first encryption</source>
+        <translation>luodaan ensimmäisessä salauksessa</translation>
+    </message>
+    <message>
+        <source>missing</source>
+        <translation>puuttuu</translation>
+    </message>
+    <message>
+        <source>not available</source>
+        <translation>ei käytettävissä</translation>
+    </message>
+    <message>
+        <source>not indexed</source>
+        <translation>ei indeksoitu</translation>
+    </message>
+    <message>
+        <source>off</source>
+        <translation>pois</translation>
+    </message>
+    <message>
+        <source>off: nothing new is encrypted</source>
+        <translation>pois: mitään uutta ei salata</translation>
+    </message>
+    <message>
+        <source>on</source>
+        <translation>päällä</translation>
+    </message>
+    <message>
+        <source>pass</source>
+        <translation>onnistui</translation>
+    </message>
+    <message>
+        <source>plain text</source>
+        <translation>selväkieli</translation>
+    </message>
+    <message>
+        <source>ready</source>
+        <translation>valmis</translation>
+    </message>
+    <message>
+        <source>retired</source>
+        <translation>poistettu käytöstä</translation>
+    </message>
+    <message>
+        <source>revoked</source>
+        <translation>mitätöity</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/encryption</name>
+    <message>
+        <source>This value is encrypted. Sign in to read it: %url</source>
+        <translation>Tämä arvo on salattu. Kirjaudu sisään lukeaksesi sen: %url</translation>
+    </message>
+    <message>
+        <source>Your order %number was received. Its details are kept encrypted; read them after signing in: %url</source>
+        <translation>Tilauksesi %number on vastaanotettu. Sen tiedot säilytetään salattuina; lue ne kirjauduttuasi sisään: %url</translation>
     </message>
 </context>
 </TS>

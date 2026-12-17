@@ -676,6 +676,34 @@
         <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
         <translation>N&apos;i ye OK digi, sɛbɛnyɔrɔ ninnu bɛ bɔ kilasi la. Kɔnɔkow API ni GraphQL baarakɛlaw bɛ u mara i ko sɛbɛnyɔrɔ kɔrɔw minnu bɛ null kalan fo bɔli nata, o kɔ u bɛ tunun:</translation>
     </message>
+    <message>
+        <source>Encrypt</source>
+        <translation>Gundoya</translation>
+    </message>
+    <message>
+        <source>Exact match only</source>
+        <translation>Bɛnni tigitigi dɔrɔn</translation>
+    </message>
+    <message>
+        <source>Not indexed</source>
+        <translation>A ma don indɛki la</translation>
+    </message>
+    <message>
+        <source>Plain text (the index is not encrypted)</source>
+        <translation>Sɛbɛn gansan (indɛki ma gundoya)</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Ɲinini</translation>
+    </message>
+    <message>
+        <source>Store the values of this attribute encrypted. Only users with the policy encryption/decrypt see them; search, sorting and object names do not use them.</source>
+        <translation>Nin atiribi hakɛw mara u gundoyalen. Baarakɛla minnu bolo sariya encryption/decrypt bɛ, olu dɔrɔn bɛ u ye; ɲinini, bolodali ani objɛ tɔgɔw tɛ u kɛ baara la.</translation>
+    </message>
+    <message>
+        <source>What the search index gets of an encrypted value.</source>
+        <translation>Ɲinini indɛki bɛ min sɔrɔ hakɛ gundoyalen dɔ la.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>
@@ -15536,6 +15564,14 @@ Ko: pakew tɛna sigili bɔ.</translation>
     <message>
         <source>What the installation reports to install.exponential.earth, the last report, and the switch.</source>
         <translation>Sigili in bɛ min lakali install.exponential.earth ma, laseli laban, ani a dayɛlɛli ni a datuguli.</translation>
+    </message>
+    <message>
+        <source>Encrypted attributes and form submissions, the keys, the drivers, the self-test and the audit.</source>
+        <translation>Atiribi gundoyalenw ni fɔrimu cilenw, kilew, dibagaw, yɛrɛ-lajɛli ani sɛgɛsɛgɛli.</translation>
+    </message>
+    <message>
+        <source>Encryption</source>
+        <translation>Gundoyali</translation>
     </message>
 </context>
 <context>
@@ -55186,6 +55222,14 @@ konti da bila baara la.</translation>
         <source>The application %application_name% has requested access to this website on your behalf.</source>
         <translation>Porogaramu %application_name% ye nin wɛbu siti sɔrɔli delili kɛ i tɔgɔ la.</translation>
     </message>
+    <message>
+        <source>After you authorize it, you are sent back to %target.</source>
+        <translation>I k&apos;a sɔn tuma min na, i bɛ segin %target ma.</translation>
+    </message>
+    <message>
+        <source>an app on this device</source>
+        <translation>aplikasiyɔn dɔ min bɛ nin minɛn kan</translation>
+    </message>
 </context>
 <context>
     <name>extension/oauth/authorize</name>
@@ -62152,6 +62196,42 @@ I ka kan ka nɔdi kilasi yɛlɛma ni falen baarakɛcogo ye.</translation>
     <message>
         <source>The endpoint URI must be an absolute address, such as https://app.example.com/callback.</source>
         <translation>Daminɛyɔrɔ URI ka kan ka kɛ adiresi dafalen ye, i n'a fɔ https://app.example.com/callback.</translation>
+    </message>
+    <message>
+        <source>Client type</source>
+        <translation>Sannikɛla suguya</translation>
+    </message>
+    <message>
+        <source>Confidential: a server application that keeps a client secret</source>
+        <translation>Gundo: sɛriwɛri aplikasiyɔn min bɛ sannikɛla gundo mara</translation>
+    </message>
+    <message>
+        <source>Public: a mobile, desktop or browser application without a secret</source>
+        <translation>Kɛnɛ kan: telefɔni, ɔridinatɛri walima navigatɛri aplikasiyɔn min tɛ ni gundo ye</translation>
+    </message>
+    <message>
+        <source>A public client has no secret and must sign users in with PKCE (S256). Choose it for apps installed on devices and for single-page web applications. The type cannot be changed later.</source>
+        <translation>Sannikɛla kɛnɛ kan tɛ ni gundo ye, a ka kan ka baarakɛlaw donna ni PKCE (S256) ye. A sugandi aplikasiyɔn minnu donna minɛnw kan ani ɛntɛrinɛti aplikasiyɔn minnu bɛ ni ɲɛ kelen ye. Suguya tɛ se ka yɛlɛma kɔfɛ.</translation>
+    </message>
+    <message>
+        <source>Leave empty for a random identifier. A public application that is the same everywhere, such as the Exponential App, uses a fixed one (exponential-app): 3 to 64 letters, digits, dots, hyphens or underscores.</source>
+        <translation>A to lankolon taamaserew bɛnnen kama. Aplikasiyɔn kɛnɛ kan min bɛ kelen ye yɔrɔ bɛɛ, i n&apos;a fɔ Exponential App, o bɛ taamaserew sabatilen dɔ baara (exponential-app): sɛbɛnni, nimɔrɔ, tomi, tirɛ walima duguma tirɛ 3 ka se 64 ma.</translation>
+    </message>
+    <message>
+        <source>Redirect URIs</source>
+        <translation>Ka segin URI-w</translation>
+    </message>
+    <message>
+        <source>One address per line. Authorization codes and tokens are only ever sent to one of these addresses, compared exactly; an http address on 127.0.0.1 or [::1] matches with any port (desktop applications). A public client may use https, a loopback address or a scheme in reverse domain order, such as com.example.app:/oauth/callback.</source>
+        <translation>Adɛrɛsi kelen sira kelen kelen na. Daɲɛ kodiw ni tokenw bɛ ci adɛrɛsi ninnu kelen dɔrɔn de ma, u bɛ suma ka ɲɛ; http adɛrɛsi min bɛ 127.0.0.1 walima [::1] kan, o bɛ bɛn pɔrɔ bɛɛ ma (ɔridinatɛri aplikasiyɔnw). Sannikɛla kɛnɛ kan bɛ se ka https, loopback adɛrɛsi walima domɛni cogo kɔfɛlen sɛbɛnni baara, i n&apos;a fɔ com.example.app:/oauth/callback.</translation>
+    </message>
+    <message>
+        <source>None: a public client (PKCE with S256)</source>
+        <translation>Foyi: sannikɛla kɛnɛ kan (PKCE ni S256)</translation>
+    </message>
+    <message>
+        <source>Name the application, choose its type and give the addresses it receives users back at after they authorized it. Its client identifier and, for a confidential client, its secret are made when you store it, and shown on its page.</source>
+        <translation>Tɔgɔ di aplikasiyɔn ma, a suguya sugandi ani adɛrɛsi minnu fɛ a bɛ baarakɛlaw segin u ka daɲɛ di a ma kɔfɛ, olu di. A ka sannikɛla taamaserew ani, sannikɛla gundo ta la, a gundo bɛ dilan i ka a mara tuma min na, u bɛ jira a ka ɲɛ kan.</translation>
     </message>
 </context>
 <context>
@@ -87949,6 +88029,580 @@ I ka kan ka nɔdi kilasi yɛlɛma ni falen baarakɛcogo ye.</translation>
     <message>
         <source>The setting could not be written to %file.</source>
         <translation>Labɛn ma se ka sɛbɛn %file kɔnɔ.</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/encryption</name>
+    <message>
+        <source>%count checks failed</source>
+        <translation>Lajɛli %count ma ɲɛ</translation>
+    </message>
+    <message>
+        <source>%count orders wait: ./console exp:encryption:shop:reencrypt --shop=%siteaccess --apply</source>
+        <translation>Komandi %count bɛ makɔnɔni na: ./console exp:encryption:shop:reencrypt --shop=%siteaccess --apply</translation>
+    </message>
+    <message>
+        <source>%count orders were rewritten.</source>
+        <translation>Komandi %count sɛbɛnna kokura.</translation>
+    </message>
+    <message>
+        <source>%count records</source>
+        <translation>Sɛbɛnni %count</translation>
+    </message>
+    <message>
+        <source>%days days</source>
+        <translation>Tile %days</translation>
+    </message>
+    <message>
+        <source>A notice with a link</source>
+        <translation>Kunnafoni dɔ ni jɛnsɛnyɔrɔ ye</translation>
+    </message>
+    <message>
+        <source>Account data: name, e-mail, addresses, phone, company, VAT id</source>
+        <translation>Konti kunnafoniw: tɔgɔ, imɛli, sigiyɔrɔw, telefɔni, sosiyete, VAT nimɔrɔ</translation>
+    </message>
+    <message>
+        <source>Add a public key</source>
+        <translation>Kile kɛnɛ kan dɔ fara a kan</translation>
+    </message>
+    <message>
+        <source>Add the key</source>
+        <translation>Kile fara a kan</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>A bɛɛ</translation>
+    </message>
+    <message>
+        <source>An OpenPGP public key block, an SSH public key line (ssh-ed25519 or ssh-rsa) or an X.509 certificate (PEM). Never a private key.</source>
+        <translation>OpenPGP kile kɛnɛ kan bulɔki, SSH kile kɛnɛ kan sira (ssh-ed25519 walima ssh-rsa) walima X.509 sɛbɛn (PEM). Kile dogolen abada.</translation>
+    </message>
+    <message>
+        <source>As rendered</source>
+        <translation>I n'a jiralen don cogo min na</translation>
+    </message>
+    <message>
+        <source>Attribute</source>
+        <translation>Atiribi</translation>
+    </message>
+    <message>
+        <source>Audit</source>
+        <translation>Sɛgɛsɛgɛli</translation>
+    </message>
+    <message>
+        <source>Back up the secret store key</source>
+        <translation>Gundo marayɔrɔ kile kopi mara</translation>
+    </message>
+    <message>
+        <source>Check</source>
+        <translation>Lajɛ</translation>
+    </message>
+    <message>
+        <source>Choose a driver and a kind of key.</source>
+        <translation>Dibaga dɔ ni kile suguya dɔ sugandi.</translation>
+    </message>
+    <message>
+        <source>Choose the kind of key and paste its public part.</source>
+        <translation>Kile suguya sugandi ka a kɛnɛ kan yɔrɔ bila.</translation>
+    </message>
+    <message>
+        <source>Class</source>
+        <translation>Kilasi</translation>
+    </message>
+    <message>
+        <source>Class attributes, form submissions and values of extensions stored encrypted, readable only with the policy encryption/decrypt. The keys live in the secret store.</source>
+        <translation>Kilasi atiribiw, fɔrimu cilenw ani ɲɛfɛtaw hakɛw maralen bɛ gundoyalen, sariya encryption/decrypt dɔrɔn de b'a to u bɛ se ka kalan. Kilew bɛ gundo marayɔrɔ la.</translation>
+    </message>
+    <message>
+        <source>Context</source>
+        <translation>Kuma kɔnɔ</translation>
+    </message>
+    <message>
+        <source>Create the tables</source>
+        <translation>Tabliw dilan</translation>
+    </message>
+    <message>
+        <source>Default driver</source>
+        <translation>Dibaga sugandilen</translation>
+    </message>
+    <message>
+        <source>Detail</source>
+        <translation>Kunnafoniw</translation>
+    </message>
+    <message>
+        <source>Does</source>
+        <translation>A bɛ min kɛ</translation>
+    </message>
+    <message>
+        <source>Driver</source>
+        <translation>Dibaga</translation>
+    </message>
+    <message>
+        <source>Drivers</source>
+        <translation>Dibagaw</translation>
+    </message>
+    <message>
+        <source>E-mail search</source>
+        <translation>Imɛli ɲinini</translation>
+    </message>
+    <message>
+        <source>Encrypt the orders of this siteaccess</source>
+        <translation>Nin siti donda komandiw gundoya</translation>
+    </message>
+    <message>
+        <source>Encrypted class attributes</source>
+        <translation>Kilasi atiribi gundoyalenw</translation>
+    </message>
+    <message>
+        <source>Encryption</source>
+        <translation>Gundoyali</translation>
+    </message>
+    <message>
+        <source>Encryption audit</source>
+        <translation>Gundoyali sɛgɛsɛgɛli</translation>
+    </message>
+    <message>
+        <source>Enter your password to change the shop encryption.</source>
+        <translation>I ka gundodaɲɛ sɛbɛn walasa ka butiki gundoyali yɛlɛma.</translation>
+    </message>
+    <message>
+        <source>Every check passed</source>
+        <translation>Lajɛli bɛɛ ɲɛna</translation>
+    </message>
+    <message>
+        <source>Exact match only (customer list and lookups keep working)</source>
+        <translation>Bɛnni tigitigi dɔrɔn (sannikɛlaw lisi ani ɲininiw bɛ baara la hali bi)</translation>
+    </message>
+    <message>
+        <source>Extra data of the account handler</source>
+        <translation>Konti ɲɛnabɔbaga ka kunnafoni farankanw</translation>
+    </message>
+    <message>
+        <source>Fields</source>
+        <translation>Sɛbɛnyɔrɔw</translation>
+    </message>
+    <message>
+        <source>Fingerprint</source>
+        <translation>Bolokɔni taamasiyɛn</translation>
+    </message>
+    <message>
+        <source>Id</source>
+        <translation>Nimɔrɔ</translation>
+    </message>
+    <message>
+        <source>If I switch it off: yes, decrypt the stored orders of this siteaccess</source>
+        <translation>Ni n y'a dabila: ɔwɔ, nin siti donda komandi maralenw gundo bɔ</translation>
+    </message>
+    <message>
+        <source>Key</source>
+        <translation>Kile</translation>
+    </message>
+    <message>
+        <source>Key pair</source>
+        <translation>Kile fila</translation>
+    </message>
+    <message>
+        <source>Keys</source>
+        <translation>Kilew</translation>
+    </message>
+    <message>
+        <source>Keys made, settings changed, values re-encrypted, and a summary of the decryptions of each request. Never a value, a key or an envelope. The same lines are in %file.</source>
+        <translation>Kile dilanenw, labɛnni yɛlɛmanenw, hakɛ gundoyalenw kokura, ani ɲinini kelen kelen bɛɛ ka gundobɔliw kunnafoni kuntaa. Hakɛ, kile walima fununan abada. O sira kelenw bɛ %file kɔnɔ.</translation>
+    </message>
+    <message>
+        <source>Kind</source>
+        <translation>Suguya</translation>
+    </message>
+    <message>
+        <source>Label</source>
+        <translation>Tɔgɔ</translation>
+    </message>
+    <message>
+        <source>Made</source>
+        <translation>Dilanna</translation>
+    </message>
+    <message>
+        <source>Make a key</source>
+        <translation>Kile dɔ dilan</translation>
+    </message>
+    <message>
+        <source>Make the key</source>
+        <translation>Kile dilan</translation>
+    </message>
+    <message>
+        <source>My encryption keys</source>
+        <translation>N ka gundoyali kilew</translation>
+    </message>
+    <message>
+        <source>No class attribute is encrypted yet.</source>
+        <translation>Kilasi atiribi si ma gundoya fɔlɔ.</translation>
+    </message>
+    <message>
+        <source>No key yet. The site key is made on the first encryption.</source>
+        <translation>Kile si tɛ yen fɔlɔ. Siti kile bɛ dilan gundoyali fɔlɔ la.</translation>
+    </message>
+    <message>
+        <source>No record yet.</source>
+        <translation>Sɛbɛnni si tɛ yen fɔlɔ.</translation>
+    </message>
+    <message>
+        <source>Not a public key of that kind.</source>
+        <translation>O suguya kile kɛnɛ kan tɛ.</translation>
+    </message>
+    <message>
+        <source>Not kept</source>
+        <translation>A ma mara</translation>
+    </message>
+    <message>
+        <source>Noted: the secret store key is backed up.</source>
+        <translation>A sɛbɛnna: gundo marayɔrɔ kile kopi maralen don.</translation>
+    </message>
+    <message>
+        <source>Operation</source>
+        <translation>Operasiyɔn</translation>
+    </message>
+    <message>
+        <source>Option texts of basket and order items (e.g. an engraving)</source>
+        <translation>Sɛgɛ ni komandi fɛnw sugandili sɛbɛnw (misali la, sɛbɛn sɛgɛnnen)</translation>
+    </message>
+    <message>
+        <source>Order mails</source>
+        <translation>Komandi imɛliw</translation>
+    </message>
+    <message>
+        <source>Order mails to receivers without a key</source>
+        <translation>Komandi imɛliw sɔrɔbagaw ma, kile tɛ minnu bolo</translation>
+    </message>
+    <message>
+        <source>Owner</source>
+        <translation>Tigi</translation>
+    </message>
+    <message>
+        <source>PHP</source>
+        <translation>PHP</translation>
+    </message>
+    <message>
+        <source>Pages with decrypted values</source>
+        <translation>Ɲɛw minnu na hakɛ gundobɔlenw bɛ</translation>
+    </message>
+    <message>
+        <source>Public key</source>
+        <translation>Kile kɛnɛ kan</translation>
+    </message>
+    <message>
+        <source>Remove personal data after (days, 0: keep)</source>
+        <translation>Mɔgɔ yɛrɛ kunnafoniw bɔ o kɔ (tile, 0: u mara)</translation>
+    </message>
+    <message>
+        <source>Result</source>
+        <translation>Jaabi</translation>
+    </message>
+    <message>
+        <source>Retention</source>
+        <translation>Marali</translation>
+    </message>
+    <message>
+        <source>Retire</source>
+        <translation>Bɔ baara la</translation>
+    </message>
+    <message>
+        <source>Revoke</source>
+        <translation>A ban</translation>
+    </message>
+    <message>
+        <source>Run the self-test</source>
+        <translation>Yɛrɛ-lajɛli kɛ</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Mara</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Ɲini</translation>
+    </message>
+    <message>
+        <source>Secret</source>
+        <translation>Gundo</translation>
+    </message>
+    <message>
+        <source>Secret parts are in the secret store and never shown. A retired key still decrypts what it encrypted.</source>
+        <translation>Gundo yɔrɔw bɛ gundo marayɔrɔ la, u tɛ jira abada. Kile min bɔra baara la, o bɛ a ye min gundoya, a bɛ o gundo bɔ hali bi.</translation>
+    </message>
+    <message>
+        <source>Secret store</source>
+        <translation>Gundo marayɔrɔ</translation>
+    </message>
+    <message>
+        <source>Secret: encrypts and decrypts (the site key). Key pair: anyone with the public part encrypts, only this site decrypts. Signing: signatures.</source>
+        <translation>Gundo: a bɛ gundoya ani ka gundo bɔ (siti kile). Kile fila: mɔgɔ o mɔgɔ bolo kɛnɛ kan yɔrɔ bɛ, o bɛ se ka gundoya, nin siti dɔrɔn de bɛ gundo bɔ. Bolonɔbila: bolonɔw.</translation>
+    </message>
+    <message>
+        <source>Self-test</source>
+        <translation>Yɛrɛ-lajɛli</translation>
+    </message>
+    <message>
+        <source>Setup</source>
+        <translation>Labɛnni</translation>
+    </message>
+    <message>
+        <source>Shop encryption</source>
+        <translation>Butiki gundoyali</translation>
+    </message>
+    <message>
+        <source>Shop encryption of %siteaccess</source>
+        <translation>%siteaccess butiki gundoyali</translation>
+    </message>
+    <message>
+        <source>Signing</source>
+        <translation>Bolonɔbila</translation>
+    </message>
+    <message>
+        <source>Site key</source>
+        <translation>Siti kile</translation>
+    </message>
+    <message>
+        <source>Siteaccess</source>
+        <translation>Siti donda</translation>
+    </message>
+    <message>
+        <source>Siteaccesses</source>
+        <translation>Siti dondaw</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Cogoya</translation>
+    </message>
+    <message>
+        <source>Switching off decrypts the stored orders of %siteaccess. Tick the confirmation to do it.</source>
+        <translation>A dabilali bɛ %siteaccess komandi maralenw gundo bɔ. A sɔnni taamasiyɛn walasa k'o kɛ.</translation>
+    </message>
+    <message>
+        <source>Switching on encrypts the existing orders too, in the background when the job queue runs. Payment gateways and order mails get the order before it is stored.</source>
+        <translation>A daminɛni bɛ komandi minnu bɛ yen fana gundoya, kɔfɛ, ni baara ɲɔgɔnkɔ bɛ taa. Sarali da ani komandi imɛliw bɛ komandi sɔrɔ sani a ka mara.</translation>
+    </message>
+    <message>
+        <source>Tables are missing</source>
+        <translation>Tabliw tɛ yen</translation>
+    </message>
+    <message>
+        <source>That is a private key. Paste only the public key; keep the private key to yourself.</source>
+        <translation>O ye kile dogolen ye. Kile kɛnɛ kan dɔrɔn bila; kile dogolen mara i yɛrɛ bolo.</translation>
+    </message>
+    <message>
+        <source>The encryption system needs its tables and the secret store. ./console exp:upgrade --apply creates them, or:</source>
+        <translation>Gundoyali sisitɛmu mago bɛ a ka tabliw ni gundo marayɔrɔ la. ./console exp:upgrade --apply b'u dilan, walima:</translation>
+    </message>
+    <message>
+        <source>The existing orders are rewritten in the background (Setup &gt; Job queue).</source>
+        <translation>Komandi minnu bɛ yen, olu bɛ sɛbɛn kokura kɔfɛ (Labɛnni &gt; Baara ɲɔgɔnkɔ).</translation>
+    </message>
+    <message>
+        <source>The key %id is retired: it still decrypts what it encrypted, nothing new is encrypted with it.</source>
+        <translation>Kile %id bɔra baara la: a ye min gundoya, a bɛ o gundo bɔ hali bi, foyi kura tɛ gundoya n'a ye.</translation>
+    </message>
+    <message>
+        <source>The key %id was added.</source>
+        <translation>Kile %id farala a kan.</translation>
+    </message>
+    <message>
+        <source>The key %id was made. Its secret part is in the secret store: back up the secret store key with the database.</source>
+        <translation>Kile %id dilanna. A gundo yɔrɔ bɛ gundo marayɔrɔ la: gundo marayɔrɔ kile kopi mara ni kunnafoniso ye.</translation>
+    </message>
+    <message>
+        <source>The key %id was revoked: nothing is encrypted to it any more.</source>
+        <translation>Kile %id banna: foyi tɛ gundoya a ye tugun.</translation>
+    </message>
+    <message>
+        <source>The key %key was made automatically. Every encrypted value depends on the secret store key (EXP_SECRET_KEY or var/secrets/exp_secret.key): keep a copy of it with every database backup, in a safe place of its own.</source>
+        <translation>Kile %key dilanna a yɛrɛ ma. Hakɛ gundoyalen bɛɛ sinsinnen bɛ gundo marayɔrɔ kile kan (EXP_SECRET_KEY walima var/secrets/exp_secret.key): a kopi dɔ mara ni kunnafoniso kopi bɛɛ ye, yɔrɔ lakananen dɔ la min ye a dama ye.</translation>
+    </message>
+    <message>
+        <source>The key could not be kept.</source>
+        <translation>Kile ma se ka mara.</translation>
+    </message>
+    <message>
+        <source>The key could not be made: %reason</source>
+        <translation>Kile ma se ka dilan: %reason</translation>
+    </message>
+    <message>
+        <source>The key is backed up</source>
+        <translation>Kile kopi maralen don</translation>
+    </message>
+    <message>
+        <source>The personal data of the orders of a shop siteaccess stored encrypted under its own key. Off by default; one switch per siteaccess.</source>
+        <translation>Butiki siti donda dɔ komandiw ka mɔgɔ yɛrɛ kunnafoniw maralen bɛ gundoyalen a yɛrɛ ka kile la. A tɛ baara la ka da a kan; siti donda kelen kelen bɛɛ ka sɔgɔlan kelen.</translation>
+    </message>
+    <message>
+        <source>The settings could not be written: %reason</source>
+        <translation>Labɛnniw ma se ka sɛbɛn: %reason</translation>
+    </message>
+    <message>
+        <source>The shop encryption of %siteaccess was saved.</source>
+        <translation>%siteaccess butiki gundoyali marala.</translation>
+    </message>
+    <message>
+        <source>The siteaccess’s own key (made on first use)</source>
+        <translation>Siti donda yɛrɛ ka kile (a bɛ dilan baara fɔlɔ la)</translation>
+    </message>
+    <message>
+        <source>The table exp_encryption_audit is missing: ./console exp:upgrade --apply.</source>
+        <translation>Tabulo exp_encryption_audit tɛ yen: ./console exp:upgrade --apply.</translation>
+    </message>
+    <message>
+        <source>The tables were created.</source>
+        <translation>Tabliw dilanna.</translation>
+    </message>
+    <message>
+        <source>Tick the box beside the key to retire it.</source>
+        <translation>Kɛsu min bɛ kile kɛrɛ fɛ, o taamasiyɛn walasa k'a bɔ baara la.</translation>
+    </message>
+    <message>
+        <source>Time</source>
+        <translation>Waati</translation>
+    </message>
+    <message>
+        <source>Turned on with the Encrypt checkbox of the class edit. ./console exp:encryption:reencrypt --class-attribute=&lt;id&gt; --apply encrypts the values stored before.</source>
+        <translation>A bɛ daminɛ ni Gundoya kɛsu ye kilasi yɛlɛmali la. ./console exp:encryption:reencrypt --class-attribute=&lt;id&gt; --apply bɛ hakɛ minnu marala ka kɔn, olu gundoya.</translation>
+    </message>
+    <message>
+        <source>User</source>
+        <translation>Baarakɛla</translation>
+    </message>
+    <message>
+        <source>Uses</source>
+        <translation>Baaraw</translation>
+    </message>
+    <message>
+        <source>Values</source>
+        <translation>Hakɛw</translation>
+    </message>
+    <message>
+        <source>When</source>
+        <translation>Waati jumɛn</translation>
+    </message>
+    <message>
+        <source>Yes, retire %id</source>
+        <translation>Ɔwɔ, %id bɔ baara la</translation>
+    </message>
+    <message>
+        <source>You have no key yet.</source>
+        <translation>Kile si t'i bolo fɔlɔ.</translation>
+    </message>
+    <message>
+        <source>Your password (verify it’s you)</source>
+        <translation>I ka gundodaɲɛ (a jira ko e don)</translation>
+    </message>
+    <message>
+        <source>Your public keys: mail and values for you are encrypted to them, and only you can read them with your private key.</source>
+        <translation>I ka kile kɛnɛ kanw: imɛliw ni hakɛ minnu bɛ i ye, olu bɛ gundoya u ye, e dɔrɔn de bɛ se k'u kalan n'i ka kile dogolen ye.</translation>
+    </message>
+    <message>
+        <source>active</source>
+        <translation>a bɛ baara la</translation>
+    </message>
+    <message>
+        <source>and the table exp_encryption_audit</source>
+        <translation>ani tabulo exp_encryption_audit</translation>
+    </message>
+    <message>
+        <source>as rendered</source>
+        <translation>i n'a jiralen don cogo min na</translation>
+    </message>
+    <message>
+        <source>available</source>
+        <translation>a bɛ sɔrɔ</translation>
+    </message>
+    <message>
+        <source>cached like any page</source>
+        <translation>a bɛ mara kasi la i ko ɲɛ wɛrɛw</translation>
+    </message>
+    <message>
+        <source>encrypted or notice</source>
+        <translation>gundoyalen walima kunnafoni</translation>
+    </message>
+    <message>
+        <source>exact match only</source>
+        <translation>bɛnni tigitigi dɔrɔn</translation>
+    </message>
+    <message>
+        <source>fail</source>
+        <translation>a ma ɲɛ</translation>
+    </message>
+    <message>
+        <source>kept</source>
+        <translation>a maralen don</translation>
+    </message>
+    <message>
+        <source>kept by no cache</source>
+        <translation>kasi si t'a mara</translation>
+    </message>
+    <message>
+        <source>kept by the browser only</source>
+        <translation>navigatɛri dɔrɔn de b'a mara</translation>
+    </message>
+    <message>
+        <source>key file</source>
+        <translation>kile fisiye</translation>
+    </message>
+    <message>
+        <source>made on the first encryption</source>
+        <translation>a bɛ dilan gundoyali fɔlɔ la</translation>
+    </message>
+    <message>
+        <source>missing</source>
+        <translation>a tɛ yen</translation>
+    </message>
+    <message>
+        <source>not available</source>
+        <translation>a tɛ sɔrɔ</translation>
+    </message>
+    <message>
+        <source>not indexed</source>
+        <translation>a ma don indɛki la</translation>
+    </message>
+    <message>
+        <source>off</source>
+        <translation>a tɛ baara la</translation>
+    </message>
+    <message>
+        <source>off: nothing new is encrypted</source>
+        <translation>a tɛ baara la: foyi kura tɛ gundoya</translation>
+    </message>
+    <message>
+        <source>on</source>
+        <translation>a bɛ baara la</translation>
+    </message>
+    <message>
+        <source>pass</source>
+        <translation>a ɲɛna</translation>
+    </message>
+    <message>
+        <source>plain text</source>
+        <translation>sɛbɛn gansan</translation>
+    </message>
+    <message>
+        <source>ready</source>
+        <translation>a labɛnnen don</translation>
+    </message>
+    <message>
+        <source>retired</source>
+        <translation>a bɔra baara la</translation>
+    </message>
+    <message>
+        <source>revoked</source>
+        <translation>a banna</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/encryption</name>
+    <message>
+        <source>This value is encrypted. Sign in to read it: %url</source>
+        <translation>Nin hakɛ gundoyalen don. Don i ka konti la walasa k'a kalan: %url</translation>
+    </message>
+    <message>
+        <source>Your order %number was received. Its details are kept encrypted; read them after signing in: %url</source>
+        <translation>I ka komandi %number sɔrɔla. A kunnafoniw maralen bɛ gundoyalen; u kalan i donnen kɔ i ka konti la: %url</translation>
     </message>
 </context>
 </TS>

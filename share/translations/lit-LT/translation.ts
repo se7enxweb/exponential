@@ -674,6 +674,34 @@
         <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
         <translation>Paspaudus Gerai, šie laukai pašalinami iš klasės. Turinio API ir GraphQL klientai juos išlaiko kaip nebenaudojamus laukus, grąžinančius null iki kitos laidos, tada jie išnyksta:</translation>
     </message>
+    <message>
+        <source>Encrypt</source>
+        <translation>Šifruoti</translation>
+    </message>
+    <message>
+        <source>Exact match only</source>
+        <translation>Tik tikslus atitikmuo</translation>
+    </message>
+    <message>
+        <source>Not indexed</source>
+        <translation>Neindeksuojama</translation>
+    </message>
+    <message>
+        <source>Plain text (the index is not encrypted)</source>
+        <translation>Paprastas tekstas (indeksas nešifruojamas)</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Paieška</translation>
+    </message>
+    <message>
+        <source>Store the values of this attribute encrypted. Only users with the policy encryption/decrypt see them; search, sorting and object names do not use them.</source>
+        <translation>Saugoti šio atributo reikšmes užšifruotas. Jas mato tik naudotojai, turintys politiką encryption/decrypt; paieška, rūšiavimas ir objektų pavadinimai jų nenaudoja.</translation>
+    </message>
+    <message>
+        <source>What the search index gets of an encrypted value.</source>
+        <translation>Ką paieškos indeksas gauna iš užšifruotos reikšmės.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>
@@ -15475,6 +15503,14 @@ Pastaba: paketai nebus pašalinti iš įdiegtų (neįdiegiami).</translation>
     <message>
         <source>What the installation reports to install.exponential.earth, the last report, and the switch.</source>
         <translation>Ką ši diegimo kopija praneša install.exponential.earth, paskutinė ataskaita ir jungiklis.</translation>
+    </message>
+    <message>
+        <source>Encrypted attributes and form submissions, the keys, the drivers, the self-test and the audit.</source>
+        <translation>Šifruojami atributai ir formų pateikimai, raktai, tvarkyklės, savitikra ir auditas.</translation>
+    </message>
+    <message>
+        <source>Encryption</source>
+        <translation>Šifravimas</translation>
     </message>
 </context>
 <context>
@@ -55125,6 +55161,14 @@ savo paskyrą.</translation>
         <source>The application %application_name% has requested access to this website on your behalf.</source>
         <translation>Programa %application_name% paprašė prieigos prie šios interneto svetainės jūsų vardu.</translation>
     </message>
+    <message>
+        <source>After you authorize it, you are sent back to %target.</source>
+        <translation>Kai ją įgaliosite, būsite grąžinti į %target.</translation>
+    </message>
+    <message>
+        <source>an app on this device</source>
+        <translation>programėlė šiame įrenginyje</translation>
+    </message>
 </context>
 <context>
     <name>extension/oauth/authorize</name>
@@ -62091,6 +62135,42 @@ Turesite pakeisti mazgo klasę naudodami sukeitimo funkciją.</translation>
     <message>
         <source>The endpoint URI must be an absolute address, such as https://app.example.com/callback.</source>
         <translation>Galinio taško URI turi būti absoliutusis adresas, pavyzdžiui, https://app.example.com/callback.</translation>
+    </message>
+    <message>
+        <source>Client type</source>
+        <translation>Kliento tipas</translation>
+    </message>
+    <message>
+        <source>Confidential: a server application that keeps a client secret</source>
+        <translation>Konfidencialus: serverio programa, kuri saugo kliento paslaptį</translation>
+    </message>
+    <message>
+        <source>Public: a mobile, desktop or browser application without a secret</source>
+        <translation>Vieša: mobilioji, darbalaukio ar naršyklės programa be paslapties</translation>
+    </message>
+    <message>
+        <source>A public client has no secret and must sign users in with PKCE (S256). Choose it for apps installed on devices and for single-page web applications. The type cannot be changed later.</source>
+        <translation>Viešas klientas neturi paslapties ir turi prijungti naudotojus naudodamas PKCE (S256). Pasirinkite jį įrenginiuose įdiegtoms programėlėms ir vieno puslapio žiniatinklio programoms. Tipo vėliau pakeisti negalima.</translation>
+    </message>
+    <message>
+        <source>Leave empty for a random identifier. A public application that is the same everywhere, such as the Exponential App, uses a fixed one (exponential-app): 3 to 64 letters, digits, dots, hyphens or underscores.</source>
+        <translation>Palikite tuščią atsitiktiniam identifikatoriui. Vieša programa, kuri visur ta pati, pavyzdžiui, Exponential App, naudoja fiksuotą (exponential-app): nuo 3 iki 64 raidžių, skaitmenų, taškų, brūkšnelių ar pabraukimų.</translation>
+    </message>
+    <message>
+        <source>Redirect URIs</source>
+        <translation>Peradresavimo URI</translation>
+    </message>
+    <message>
+        <source>One address per line. Authorization codes and tokens are only ever sent to one of these addresses, compared exactly; an http address on 127.0.0.1 or [::1] matches with any port (desktop applications). A public client may use https, a loopback address or a scheme in reverse domain order, such as com.example.app:/oauth/callback.</source>
+        <translation>Vienas adresas eilutėje. Autorizacijos kodai ir prieigos raktai siunčiami tik į vieną iš šių adresų, lyginant tiksliai; http adresas 127.0.0.1 arba [::1] atitinka su bet kuriuo prievadu (darbalaukio programos). Viešas klientas gali naudoti https, grįžtamojo ryšio adresą arba schemą atvirkštine domeno tvarka, pavyzdžiui, com.example.app:/oauth/callback.</translation>
+    </message>
+    <message>
+        <source>None: a public client (PKCE with S256)</source>
+        <translation>Nėra: viešas klientas (PKCE su S256)</translation>
+    </message>
+    <message>
+        <source>Name the application, choose its type and give the addresses it receives users back at after they authorized it. Its client identifier and, for a confidential client, its secret are made when you store it, and shown on its page.</source>
+        <translation>Pavadinkite programą, pasirinkite jos tipą ir nurodykite adresus, į kuriuos ji grąžina naudotojus, kai šie ją autorizuoja. Jos kliento identifikatorius ir, konfidencialiam klientui, jos paslaptis sukuriami, kai ją išsaugote, ir rodomi jos puslapyje.</translation>
     </message>
 </context>
 <context>
@@ -87979,6 +88059,580 @@ Turesite pakeisti mazgo klasę naudodami sukeitimo funkciją.</translation>
     <message>
         <source>The setting could not be written to %file.</source>
         <translation>Nepavyko įrašyti nustatymo į %file.</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/encryption</name>
+    <message>
+        <source>%count checks failed</source>
+        <translation>Nepavykusių patikrų: %count</translation>
+    </message>
+    <message>
+        <source>%count orders wait: ./console exp:encryption:shop:reencrypt --shop=%siteaccess --apply</source>
+        <translation>Laukia užsakymų: %count: ./console exp:encryption:shop:reencrypt --shop=%siteaccess --apply</translation>
+    </message>
+    <message>
+        <source>%count orders were rewritten.</source>
+        <translation>Perrašyta užsakymų: %count.</translation>
+    </message>
+    <message>
+        <source>%count records</source>
+        <translation>Įrašų: %count</translation>
+    </message>
+    <message>
+        <source>%days days</source>
+        <translation>%days d.</translation>
+    </message>
+    <message>
+        <source>A notice with a link</source>
+        <translation>Pranešimas su nuoroda</translation>
+    </message>
+    <message>
+        <source>Account data: name, e-mail, addresses, phone, company, VAT id</source>
+        <translation>Paskyros duomenys: vardas, el. paštas, adresai, telefonas, įmonė, PVM kodas</translation>
+    </message>
+    <message>
+        <source>Add a public key</source>
+        <translation>Pridėti viešąjį raktą</translation>
+    </message>
+    <message>
+        <source>Add the key</source>
+        <translation>Pridėti raktą</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Visi</translation>
+    </message>
+    <message>
+        <source>An OpenPGP public key block, an SSH public key line (ssh-ed25519 or ssh-rsa) or an X.509 certificate (PEM). Never a private key.</source>
+        <translation>OpenPGP viešojo rakto blokas, SSH viešojo rakto eilutė (ssh-ed25519 arba ssh-rsa) arba X.509 sertifikatas (PEM). Niekada ne privatusis raktas.</translation>
+    </message>
+    <message>
+        <source>As rendered</source>
+        <translation>Kaip atvaizduojama</translation>
+    </message>
+    <message>
+        <source>Attribute</source>
+        <translation>Atributas</translation>
+    </message>
+    <message>
+        <source>Audit</source>
+        <translation>Auditas</translation>
+    </message>
+    <message>
+        <source>Back up the secret store key</source>
+        <translation>Padarykite slaptųjų duomenų saugyklos rakto atsarginę kopiją</translation>
+    </message>
+    <message>
+        <source>Check</source>
+        <translation>Patikra</translation>
+    </message>
+    <message>
+        <source>Choose a driver and a kind of key.</source>
+        <translation>Pasirinkite tvarkyklę ir rakto rūšį.</translation>
+    </message>
+    <message>
+        <source>Choose the kind of key and paste its public part.</source>
+        <translation>Pasirinkite rakto rūšį ir įklijuokite jo viešąją dalį.</translation>
+    </message>
+    <message>
+        <source>Class</source>
+        <translation>Klasė</translation>
+    </message>
+    <message>
+        <source>Class attributes, form submissions and values of extensions stored encrypted, readable only with the policy encryption/decrypt. The keys live in the secret store.</source>
+        <translation>Klasių atributai, formų pateikimai ir plėtinių reikšmės saugomi užšifruoti, juos galima perskaityti tik turint politiką encryption/decrypt. Raktai laikomi slaptųjų duomenų saugykloje.</translation>
+    </message>
+    <message>
+        <source>Context</source>
+        <translation>Kontekstas</translation>
+    </message>
+    <message>
+        <source>Create the tables</source>
+        <translation>Sukurti lenteles</translation>
+    </message>
+    <message>
+        <source>Default driver</source>
+        <translation>Numatytoji tvarkyklė</translation>
+    </message>
+    <message>
+        <source>Detail</source>
+        <translation>Išsami informacija</translation>
+    </message>
+    <message>
+        <source>Does</source>
+        <translation>Atlieka</translation>
+    </message>
+    <message>
+        <source>Driver</source>
+        <translation>Tvarkyklė</translation>
+    </message>
+    <message>
+        <source>Drivers</source>
+        <translation>Tvarkyklės</translation>
+    </message>
+    <message>
+        <source>E-mail search</source>
+        <translation>Paieška pagal el. paštą</translation>
+    </message>
+    <message>
+        <source>Encrypt the orders of this siteaccess</source>
+        <translation>Šifruoti šios svetainės prieigos užsakymus</translation>
+    </message>
+    <message>
+        <source>Encrypted class attributes</source>
+        <translation>Šifruojami klasių atributai</translation>
+    </message>
+    <message>
+        <source>Encryption</source>
+        <translation>Šifravimas</translation>
+    </message>
+    <message>
+        <source>Encryption audit</source>
+        <translation>Šifravimo auditas</translation>
+    </message>
+    <message>
+        <source>Enter your password to change the shop encryption.</source>
+        <translation>Įveskite slaptažodį, kad pakeistumėte parduotuvės šifravimą.</translation>
+    </message>
+    <message>
+        <source>Every check passed</source>
+        <translation>Visos patikros sėkmingos</translation>
+    </message>
+    <message>
+        <source>Exact match only (customer list and lookups keep working)</source>
+        <translation>Tik tikslus atitikmuo (klientų sąrašas ir paieška toliau veikia)</translation>
+    </message>
+    <message>
+        <source>Extra data of the account handler</source>
+        <translation>Paskyros tvarkyklės papildomi duomenys</translation>
+    </message>
+    <message>
+        <source>Fields</source>
+        <translation>Laukai</translation>
+    </message>
+    <message>
+        <source>Fingerprint</source>
+        <translation>Kontrolinis kodas</translation>
+    </message>
+    <message>
+        <source>Id</source>
+        <translation>ID</translation>
+    </message>
+    <message>
+        <source>If I switch it off: yes, decrypt the stored orders of this siteaccess</source>
+        <translation>Jei išjungsiu: taip, iššifruoti saugomus šios svetainės prieigos užsakymus</translation>
+    </message>
+    <message>
+        <source>Key</source>
+        <translation>Raktas</translation>
+    </message>
+    <message>
+        <source>Key pair</source>
+        <translation>Raktų pora</translation>
+    </message>
+    <message>
+        <source>Keys</source>
+        <translation>Raktai</translation>
+    </message>
+    <message>
+        <source>Keys made, settings changed, values re-encrypted, and a summary of the decryptions of each request. Never a value, a key or an envelope. The same lines are in %file.</source>
+        <translation>Sukurti raktai, pakeisti nustatymai, iš naujo užšifruotos reikšmės ir kiekvienos užklausos iššifravimų suvestinė. Niekada nei reikšmė, nei raktas, nei vokas. Tos pačios eilutės yra faile %file.</translation>
+    </message>
+    <message>
+        <source>Kind</source>
+        <translation>Rūšis</translation>
+    </message>
+    <message>
+        <source>Label</source>
+        <translation>Žymė</translation>
+    </message>
+    <message>
+        <source>Made</source>
+        <translation>Sukurta</translation>
+    </message>
+    <message>
+        <source>Make a key</source>
+        <translation>Sukurti raktą</translation>
+    </message>
+    <message>
+        <source>Make the key</source>
+        <translation>Sukurti raktą</translation>
+    </message>
+    <message>
+        <source>My encryption keys</source>
+        <translation>Mano šifravimo raktai</translation>
+    </message>
+    <message>
+        <source>No class attribute is encrypted yet.</source>
+        <translation>Dar nėra šifruojamų klasių atributų.</translation>
+    </message>
+    <message>
+        <source>No key yet. The site key is made on the first encryption.</source>
+        <translation>Rakto dar nėra. Svetainės raktas sukuriamas per pirmąjį šifravimą.</translation>
+    </message>
+    <message>
+        <source>No record yet.</source>
+        <translation>Įrašų dar nėra.</translation>
+    </message>
+    <message>
+        <source>Not a public key of that kind.</source>
+        <translation>Tai ne tokios rūšies viešasis raktas.</translation>
+    </message>
+    <message>
+        <source>Not kept</source>
+        <translation>Nesaugoma</translation>
+    </message>
+    <message>
+        <source>Noted: the secret store key is backed up.</source>
+        <translation>Pažymėta: slaptųjų duomenų saugyklos rakto atsarginė kopija padaryta.</translation>
+    </message>
+    <message>
+        <source>Operation</source>
+        <translation>Operacija</translation>
+    </message>
+    <message>
+        <source>Option texts of basket and order items (e.g. an engraving)</source>
+        <translation>Krepšelio ir užsakymo prekių parinkčių tekstai (pvz., graviravimas)</translation>
+    </message>
+    <message>
+        <source>Order mails</source>
+        <translation>Užsakymų laiškai</translation>
+    </message>
+    <message>
+        <source>Order mails to receivers without a key</source>
+        <translation>Užsakymų laiškai gavėjams be rakto</translation>
+    </message>
+    <message>
+        <source>Owner</source>
+        <translation>Savininkas</translation>
+    </message>
+    <message>
+        <source>PHP</source>
+        <translation>PHP</translation>
+    </message>
+    <message>
+        <source>Pages with decrypted values</source>
+        <translation>Puslapiai su iššifruotomis reikšmėmis</translation>
+    </message>
+    <message>
+        <source>Public key</source>
+        <translation>Viešasis raktas</translation>
+    </message>
+    <message>
+        <source>Remove personal data after (days, 0: keep)</source>
+        <translation>Šalinti asmens duomenis po (dienų, 0: saugoti)</translation>
+    </message>
+    <message>
+        <source>Result</source>
+        <translation>Rezultatas</translation>
+    </message>
+    <message>
+        <source>Retention</source>
+        <translation>Saugojimas</translation>
+    </message>
+    <message>
+        <source>Retire</source>
+        <translation>Nebenaudoti</translation>
+    </message>
+    <message>
+        <source>Revoke</source>
+        <translation>Atšaukti</translation>
+    </message>
+    <message>
+        <source>Run the self-test</source>
+        <translation>Vykdyti savitikrą</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Įrašyti</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Paieška</translation>
+    </message>
+    <message>
+        <source>Secret</source>
+        <translation>Slaptasis</translation>
+    </message>
+    <message>
+        <source>Secret parts are in the secret store and never shown. A retired key still decrypts what it encrypted.</source>
+        <translation>Slaptosios dalys laikomos slaptųjų duomenų saugykloje ir niekada nerodomos. Nebenaudojamas raktas vis dar iššifruoja tai, ką užšifravo.</translation>
+    </message>
+    <message>
+        <source>Secret store</source>
+        <translation>Slaptųjų duomenų saugykla</translation>
+    </message>
+    <message>
+        <source>Secret: encrypts and decrypts (the site key). Key pair: anyone with the public part encrypts, only this site decrypts. Signing: signatures.</source>
+        <translation>Slaptasis: šifruoja ir iššifruoja (svetainės raktas). Raktų pora: šifruoti gali bet kas, turintis viešąją dalį, iššifruoti gali tik ši svetainė. Pasirašymas: parašai.</translation>
+    </message>
+    <message>
+        <source>Self-test</source>
+        <translation>Savitikra</translation>
+    </message>
+    <message>
+        <source>Setup</source>
+        <translation>Sąranka</translation>
+    </message>
+    <message>
+        <source>Shop encryption</source>
+        <translation>Parduotuvės šifravimas</translation>
+    </message>
+    <message>
+        <source>Shop encryption of %siteaccess</source>
+        <translation>%siteaccess parduotuvės šifravimas</translation>
+    </message>
+    <message>
+        <source>Signing</source>
+        <translation>Pasirašymas</translation>
+    </message>
+    <message>
+        <source>Site key</source>
+        <translation>Svetainės raktas</translation>
+    </message>
+    <message>
+        <source>Siteaccess</source>
+        <translation>Svetainės prieiga</translation>
+    </message>
+    <message>
+        <source>Siteaccesses</source>
+        <translation>Svetainės prieigos</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Būsena</translation>
+    </message>
+    <message>
+        <source>Switching off decrypts the stored orders of %siteaccess. Tick the confirmation to do it.</source>
+        <translation>Išjungus iššifruojami saugomi %siteaccess užsakymai. Pažymėkite patvirtinimą, kad tai atliktumėte.</translation>
+    </message>
+    <message>
+        <source>Switching on encrypts the existing orders too, in the background when the job queue runs. Payment gateways and order mails get the order before it is stored.</source>
+        <translation>Įjungus užšifruojami ir esami užsakymai – fone, kai vykdoma užduočių eilė. Mokėjimo šliuzai ir užsakymų laiškai užsakymą gauna prieš jį įrašant.</translation>
+    </message>
+    <message>
+        <source>Tables are missing</source>
+        <translation>Trūksta lentelių</translation>
+    </message>
+    <message>
+        <source>That is a private key. Paste only the public key; keep the private key to yourself.</source>
+        <translation>Tai privatusis raktas. Įklijuokite tik viešąjį raktą; privatųjį raktą pasilikite sau.</translation>
+    </message>
+    <message>
+        <source>The encryption system needs its tables and the secret store. ./console exp:upgrade --apply creates them, or:</source>
+        <translation>Šifravimo sistemai reikia jos lentelių ir slaptųjų duomenų saugyklos. Jas sukuria ./console exp:upgrade --apply, arba:</translation>
+    </message>
+    <message>
+        <source>The existing orders are rewritten in the background (Setup &gt; Job queue).</source>
+        <translation>Esami užsakymai perrašomi fone (Sąranka &gt; Užduočių eilė).</translation>
+    </message>
+    <message>
+        <source>The key %id is retired: it still decrypts what it encrypted, nothing new is encrypted with it.</source>
+        <translation>Raktas %id nebenaudojamas: jis vis dar iššifruoja tai, ką užšifravo, bet juo nieko naujo nešifruojama.</translation>
+    </message>
+    <message>
+        <source>The key %id was added.</source>
+        <translation>Raktas %id pridėtas.</translation>
+    </message>
+    <message>
+        <source>The key %id was made. Its secret part is in the secret store: back up the secret store key with the database.</source>
+        <translation>Raktas %id sukurtas. Jo slaptoji dalis yra slaptųjų duomenų saugykloje: kurkite slaptųjų duomenų saugyklos rakto atsarginę kopiją kartu su duomenų baze.</translation>
+    </message>
+    <message>
+        <source>The key %id was revoked: nothing is encrypted to it any more.</source>
+        <translation>Raktas %id atšauktas: juo nieko nebešifruojama.</translation>
+    </message>
+    <message>
+        <source>The key %key was made automatically. Every encrypted value depends on the secret store key (EXP_SECRET_KEY or var/secrets/exp_secret.key): keep a copy of it with every database backup, in a safe place of its own.</source>
+        <translation>Raktas %key sukurtas automatiškai. Kiekviena užšifruota reikšmė priklauso nuo slaptųjų duomenų saugyklos rakto (EXP_SECRET_KEY arba var/secrets/exp_secret.key): laikykite jo kopiją su kiekviena duomenų bazės atsargine kopija, atskiroje saugioje vietoje.</translation>
+    </message>
+    <message>
+        <source>The key could not be kept.</source>
+        <translation>Rakto nepavyko išsaugoti.</translation>
+    </message>
+    <message>
+        <source>The key could not be made: %reason</source>
+        <translation>Rakto nepavyko sukurti: %reason</translation>
+    </message>
+    <message>
+        <source>The key is backed up</source>
+        <translation>Rakto atsarginė kopija padaryta</translation>
+    </message>
+    <message>
+        <source>The personal data of the orders of a shop siteaccess stored encrypted under its own key. Off by default; one switch per siteaccess.</source>
+        <translation>Parduotuvės svetainės prieigos užsakymų asmens duomenys saugomi užšifruoti atskiru jos raktu. Pagal numatytuosius nustatymus išjungta; vienas jungiklis kiekvienai svetainės prieigai.</translation>
+    </message>
+    <message>
+        <source>The settings could not be written: %reason</source>
+        <translation>Nustatymų nepavyko įrašyti: %reason</translation>
+    </message>
+    <message>
+        <source>The shop encryption of %siteaccess was saved.</source>
+        <translation>%siteaccess parduotuvės šifravimas įrašytas.</translation>
+    </message>
+    <message>
+        <source>The siteaccess’s own key (made on first use)</source>
+        <translation>Svetainės prieigos nuosavas raktas (sukuriamas pirmą kartą naudojant)</translation>
+    </message>
+    <message>
+        <source>The table exp_encryption_audit is missing: ./console exp:upgrade --apply.</source>
+        <translation>Trūksta lentelės exp_encryption_audit: ./console exp:upgrade --apply.</translation>
+    </message>
+    <message>
+        <source>The tables were created.</source>
+        <translation>Lentelės sukurtos.</translation>
+    </message>
+    <message>
+        <source>Tick the box beside the key to retire it.</source>
+        <translation>Pažymėkite langelį šalia rakto, kad jo nebenaudotumėte.</translation>
+    </message>
+    <message>
+        <source>Time</source>
+        <translation>Laikas</translation>
+    </message>
+    <message>
+        <source>Turned on with the Encrypt checkbox of the class edit. ./console exp:encryption:reencrypt --class-attribute=&lt;id&gt; --apply encrypts the values stored before.</source>
+        <translation>Įjungiama klasės redagavimo žymimuoju langeliu „Šifruoti“. ./console exp:encryption:reencrypt --class-attribute=&lt;id&gt; --apply užšifruoja anksčiau įrašytas reikšmes.</translation>
+    </message>
+    <message>
+        <source>User</source>
+        <translation>Naudotojas</translation>
+    </message>
+    <message>
+        <source>Uses</source>
+        <translation>Naudoja</translation>
+    </message>
+    <message>
+        <source>Values</source>
+        <translation>Reikšmės</translation>
+    </message>
+    <message>
+        <source>When</source>
+        <translation>Kada</translation>
+    </message>
+    <message>
+        <source>Yes, retire %id</source>
+        <translation>Taip, nebenaudoti %id</translation>
+    </message>
+    <message>
+        <source>You have no key yet.</source>
+        <translation>Jūs dar neturite rakto.</translation>
+    </message>
+    <message>
+        <source>Your password (verify it’s you)</source>
+        <translation>Jūsų slaptažodis (patvirtinkite, kad tai jūs)</translation>
+    </message>
+    <message>
+        <source>Your public keys: mail and values for you are encrypted to them, and only you can read them with your private key.</source>
+        <translation>Jūsų viešieji raktai: jums skirti laiškai ir reikšmės šifruojami jais, ir tik jūs galite juos perskaityti savo privačiuoju raktu.</translation>
+    </message>
+    <message>
+        <source>active</source>
+        <translation>aktyvus</translation>
+    </message>
+    <message>
+        <source>and the table exp_encryption_audit</source>
+        <translation>ir lentelė exp_encryption_audit</translation>
+    </message>
+    <message>
+        <source>as rendered</source>
+        <translation>kaip atvaizduojama</translation>
+    </message>
+    <message>
+        <source>available</source>
+        <translation>prieinama</translation>
+    </message>
+    <message>
+        <source>cached like any page</source>
+        <translation>talpinama podėlyje kaip bet kuris puslapis</translation>
+    </message>
+    <message>
+        <source>encrypted or notice</source>
+        <translation>užšifruota arba pranešimas</translation>
+    </message>
+    <message>
+        <source>exact match only</source>
+        <translation>tik tikslus atitikmuo</translation>
+    </message>
+    <message>
+        <source>fail</source>
+        <translation>nepavyko</translation>
+    </message>
+    <message>
+        <source>kept</source>
+        <translation>saugoma</translation>
+    </message>
+    <message>
+        <source>kept by no cache</source>
+        <translation>nesaugoma jokiame podėlyje</translation>
+    </message>
+    <message>
+        <source>kept by the browser only</source>
+        <translation>saugoma tik naršyklėje</translation>
+    </message>
+    <message>
+        <source>key file</source>
+        <translation>rakto failas</translation>
+    </message>
+    <message>
+        <source>made on the first encryption</source>
+        <translation>sukuriamas per pirmąjį šifravimą</translation>
+    </message>
+    <message>
+        <source>missing</source>
+        <translation>trūksta</translation>
+    </message>
+    <message>
+        <source>not available</source>
+        <translation>neprieinama</translation>
+    </message>
+    <message>
+        <source>not indexed</source>
+        <translation>neindeksuojama</translation>
+    </message>
+    <message>
+        <source>off</source>
+        <translation>išjungta</translation>
+    </message>
+    <message>
+        <source>off: nothing new is encrypted</source>
+        <translation>išjungta: nieko naujo nešifruojama</translation>
+    </message>
+    <message>
+        <source>on</source>
+        <translation>įjungta</translation>
+    </message>
+    <message>
+        <source>pass</source>
+        <translation>sėkminga</translation>
+    </message>
+    <message>
+        <source>plain text</source>
+        <translation>paprastas tekstas</translation>
+    </message>
+    <message>
+        <source>ready</source>
+        <translation>paruošta</translation>
+    </message>
+    <message>
+        <source>retired</source>
+        <translation>nebenaudojamas</translation>
+    </message>
+    <message>
+        <source>revoked</source>
+        <translation>atšauktas</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/encryption</name>
+    <message>
+        <source>This value is encrypted. Sign in to read it: %url</source>
+        <translation>Ši reikšmė užšifruota. Prisijunkite, kad ją perskaitytumėte: %url</translation>
+    </message>
+    <message>
+        <source>Your order %number was received. Its details are kept encrypted; read them after signing in: %url</source>
+        <translation>Jūsų užsakymas %number gautas. Jo duomenys saugomi užšifruoti; perskaitykite juos prisijungę: %url</translation>
     </message>
 </context>
 </TS>

@@ -674,6 +674,34 @@
         <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
         <translation>Nígbà tí ẹ bá tẹ O DÁA, àwọn pápá wọ̀nyí yóò kúrò nínú kíláàsì náà. Àwọn oníbàárà API àkóónú àti GraphQL yóò pa wọ́n mọ́ gẹ́gẹ́ bí pápá tí a ti fẹ̀yìntì tí ń ka null títí di ìtúsílẹ̀ tó kàn, lẹ́yìn náà wọn yóò lọ:</translation>
     </message>
+    <message>
+        <source>Encrypt</source>
+        <translation>Fọ̀rọ̀pamọ́</translation>
+    </message>
+    <message>
+        <source>Exact match only</source>
+        <translation>Ìbámu pàtó nìkan</translation>
+    </message>
+    <message>
+        <source>Not indexed</source>
+        <translation>A kò ṣe atọ́ka rẹ̀</translation>
+    </message>
+    <message>
+        <source>Plain text (the index is not encrypted)</source>
+        <translation>Ọ̀rọ̀ lásán (a kò fọ̀rọ̀pamọ́ atọ́ka náà)</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Ìwádìí</translation>
+    </message>
+    <message>
+        <source>Store the values of this attribute encrypted. Only users with the policy encryption/decrypt see them; search, sorting and object names do not use them.</source>
+        <translation>Tọ́jú àwọn iye ìhùwà yìí ní ìfọ̀rọ̀pamọ́. Àwọn olùlò tí wọ́n ní ìlànà encryption/decrypt nìkan ló ń rí wọn; ìwádìí, ìtò àti orúkọ ohun kò lò wọ́n.</translation>
+    </message>
+    <message>
+        <source>What the search index gets of an encrypted value.</source>
+        <translation>Ohun tí atọ́ka ìwádìí ń gbà láti inú iye tí a ti fọ̀rọ̀pamọ́.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>
@@ -15534,6 +15562,14 @@ Note: The packages will not be uninstalled.</source>
     <message>
         <source>What the installation reports to install.exponential.earth, the last report, and the switch.</source>
         <translation>Ohun tí ìfisílẹ̀ náà ń jábọ̀ sí install.exponential.earth, ìjábọ̀ tó kẹ́yìn, àti ìyípadà títàn/pípa.</translation>
+    </message>
+    <message>
+        <source>Encrypted attributes and form submissions, the keys, the drivers, the self-test and the audit.</source>
+        <translation>Àwọn ìhùwà àti fọ́ọ̀mù tí a fi ránṣẹ́ tí a ti fọ̀rọ̀pamọ́, àwọn kọ́kọ́rọ́, àwọn awakọ̀, àyẹ̀wò ara-ẹni àti àyẹ̀wò ìwé ìṣirò.</translation>
+    </message>
+    <message>
+        <source>Encryption</source>
+        <translation>Ìfọ̀rọ̀pamọ́</translation>
     </message>
 </context>
 <context>
@@ -55165,6 +55201,14 @@ your account.</source>
         <source>The application %application_name% has requested access to this website on your behalf.</source>
         <translation>Ohun èlò %application_name% ti béèrè ìwọlé sí sáìtì yìí ní orúkọ yín.</translation>
     </message>
+    <message>
+        <source>After you authorize it, you are sent back to %target.</source>
+        <translation>Lẹ́yìn tí o bá fún un ní àṣẹ, a ó dá ọ padà sí %target.</translation>
+    </message>
+    <message>
+        <source>an app on this device</source>
+        <translation>áàpù kan lórí ẹ̀rọ yìí</translation>
+    </message>
 </context>
 <context>
     <name>extension/oauth/authorize</name>
@@ -62131,6 +62175,42 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>The endpoint URI must be an absolute address, such as https://app.example.com/callback.</source>
         <translation>URI ibùdó ìpẹ̀kun gbọ́dọ̀ jẹ́ àdírẹ́sì pípé, bíi https://app.example.com/callback.</translation>
+    </message>
+    <message>
+        <source>Client type</source>
+        <translation>Irú oníbàárà</translation>
+    </message>
+    <message>
+        <source>Confidential: a server application that keeps a client secret</source>
+        <translation>Àṣírí: ohun èlò olupin tí ó ń tọ́jú àṣírí oníbàárà</translation>
+    </message>
+    <message>
+        <source>Public: a mobile, desktop or browser application without a secret</source>
+        <translation>Gbangba: ohun èlò fóònù, kọ̀mpútà tàbí aṣàwákiri tí kò ní àṣírí</translation>
+    </message>
+    <message>
+        <source>A public client has no secret and must sign users in with PKCE (S256). Choose it for apps installed on devices and for single-page web applications. The type cannot be changed later.</source>
+        <translation>Oníbàárà gbangba kò ní àṣírí, ó sì gbọ́dọ̀ mú àwọn olùmúlò wọlé pẹ̀lú PKCE (S256). Yàn án fún àwọn áàpù tí a fi sórí ẹ̀rọ àti fún àwọn ohun èlò wẹ́ẹ̀bù olójú-ìwé kan. A kò lè yí irú náà padà lẹ́yìn náà.</translation>
+    </message>
+    <message>
+        <source>Leave empty for a random identifier. A public application that is the same everywhere, such as the Exponential App, uses a fixed one (exponential-app): 3 to 64 letters, digits, dots, hyphens or underscores.</source>
+        <translation>Fi sílẹ̀ lófo fún atọ́ka ìdánimọ̀ àìròtẹ́lẹ̀. Ohun èlò gbangba tí ó jẹ́ bákan náà níbi gbogbo, bí Exponential App, máa ń lo èyí tí ó dúró (exponential-app): lẹ́tà, nọ́mbà, àmì àyọkà, àmì ìsopọ̀ tàbí àmì ìlà ìsàlẹ̀ 3 sí 64.</translation>
+    </message>
+    <message>
+        <source>Redirect URIs</source>
+        <translation>Àwọn URI ìdarí</translation>
+    </message>
+    <message>
+        <source>One address per line. Authorization codes and tokens are only ever sent to one of these addresses, compared exactly; an http address on 127.0.0.1 or [::1] matches with any port (desktop applications). A public client may use https, a loopback address or a scheme in reverse domain order, such as com.example.app:/oauth/callback.</source>
+        <translation>Àdírẹ́sì kan ní ìlà kọ̀ọ̀kan. Kóòdù àṣẹ àti tókìnì ni a máa ń fi ránṣẹ́ sí ọ̀kan nínú àwọn àdírẹ́sì wọ̀nyí nìkan, tí a fi wéra ní pàtó; àdírẹ́sì http lórí 127.0.0.1 tàbí [::1] bá èbúté èyíkéyìí mu (àwọn ohun èlò kọ̀mpútà). Oníbàárà gbangba lè lo https, àdírẹ́sì loopback tàbí ètò ní ìtòlẹ́sẹẹsẹ ààyè-orúkọ yíyípadà, bí com.example.app:/oauth/callback.</translation>
+    </message>
+    <message>
+        <source>None: a public client (PKCE with S256)</source>
+        <translation>Kò sí: oníbàárà gbangba (PKCE pẹ̀lú S256)</translation>
+    </message>
+    <message>
+        <source>Name the application, choose its type and give the addresses it receives users back at after they authorized it. Its client identifier and, for a confidential client, its secret are made when you store it, and shown on its page.</source>
+        <translation>Sọ ohun èlò náà ní orúkọ, yan irú rẹ̀ kí o sì fún un ní àwọn àdírẹ́sì tí ó ń dá àwọn olùmúlò padà sí lẹ́yìn tí wọ́n fún un láṣẹ. Atọ́ka ìdánimọ̀ oníbàárà rẹ̀ àti, fún oníbàárà àṣírí, àṣírí rẹ̀ ni a ń ṣẹ̀dá nígbà tí o bá fi pamọ́, a sì ń fi hàn lójú-ìwé rẹ̀.</translation>
     </message>
 </context>
 <context>
@@ -87947,6 +88027,580 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>%name holds the edit lock until %expires. Your changes stay in your draft.</source>
         <translation>%name ló di títì àtúnṣe mú títí di %expires. Àwọn àyípadà rẹ wà nínú àkọpamọ́ rẹ.</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/encryption</name>
+    <message>
+        <source>%count checks failed</source>
+        <translation>Àyẹ̀wò %count kùnà</translation>
+    </message>
+    <message>
+        <source>%count orders wait: ./console exp:encryption:shop:reencrypt --shop=%siteaccess --apply</source>
+        <translation>Àṣẹ ríra %count ń dúró: ./console exp:encryption:shop:reencrypt --shop=%siteaccess --apply</translation>
+    </message>
+    <message>
+        <source>%count orders were rewritten.</source>
+        <translation>A tún kọ àṣẹ ríra %count.</translation>
+    </message>
+    <message>
+        <source>%count records</source>
+        <translation>Àkọsílẹ̀ %count</translation>
+    </message>
+    <message>
+        <source>%days days</source>
+        <translation>Ọjọ́ %days</translation>
+    </message>
+    <message>
+        <source>A notice with a link</source>
+        <translation>Ìkéde pẹ̀lú ìjápọ̀</translation>
+    </message>
+    <message>
+        <source>Account data: name, e-mail, addresses, phone, company, VAT id</source>
+        <translation>Dátà àkáǹtì: orúkọ, ímeèlì, àdírẹ́sì, fóònù, ilé-iṣẹ́, nọ́mbà VAT</translation>
+    </message>
+    <message>
+        <source>Add a public key</source>
+        <translation>Fikún kọ́kọ́rọ́ gbangba</translation>
+    </message>
+    <message>
+        <source>Add the key</source>
+        <translation>Fikún kọ́kọ́rọ́ náà</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Gbogbo</translation>
+    </message>
+    <message>
+        <source>An OpenPGP public key block, an SSH public key line (ssh-ed25519 or ssh-rsa) or an X.509 certificate (PEM). Never a private key.</source>
+        <translation>Búlọ́ọ̀kù kọ́kọ́rọ́ gbangba OpenPGP, ìlà kọ́kọ́rọ́ gbangba SSH (ssh-ed25519 tàbí ssh-rsa) tàbí ìwé-ẹ̀rí X.509 (PEM). Kì í ṣe kọ́kọ́rọ́ àdáni láé.</translation>
+    </message>
+    <message>
+        <source>As rendered</source>
+        <translation>Bí a ṣe fihàn án</translation>
+    </message>
+    <message>
+        <source>Attribute</source>
+        <translation>Ìhùwà</translation>
+    </message>
+    <message>
+        <source>Audit</source>
+        <translation>Àyẹ̀wò ìwé ìṣirò</translation>
+    </message>
+    <message>
+        <source>Back up the secret store key</source>
+        <translation>Ṣe ẹ̀dà ìpamọ́ kọ́kọ́rọ́ ibi ìpamọ́ àṣírí</translation>
+    </message>
+    <message>
+        <source>Check</source>
+        <translation>Àyẹ̀wò</translation>
+    </message>
+    <message>
+        <source>Choose a driver and a kind of key.</source>
+        <translation>Yan awakọ̀ kan àti irú kọ́kọ́rọ́ kan.</translation>
+    </message>
+    <message>
+        <source>Choose the kind of key and paste its public part.</source>
+        <translation>Yan irú kọ́kọ́rọ́ náà kí o sì lẹ apá gbangba rẹ̀.</translation>
+    </message>
+    <message>
+        <source>Class</source>
+        <translation>Kíláàsì</translation>
+    </message>
+    <message>
+        <source>Class attributes, form submissions and values of extensions stored encrypted, readable only with the policy encryption/decrypt. The keys live in the secret store.</source>
+        <translation>Àwọn ìhùwà kíláàsì, fọ́ọ̀mù tí a fi ránṣẹ́ àti iye àwọn àfikún ni a tọ́jú ní ìfọ̀rọ̀pamọ́, tí a lè kà pẹ̀lú ìlànà encryption/decrypt nìkan. Àwọn kọ́kọ́rọ́ wà nínú ibi ìpamọ́ àṣírí.</translation>
+    </message>
+    <message>
+        <source>Context</source>
+        <translation>Àyíká ọ̀rọ̀</translation>
+    </message>
+    <message>
+        <source>Create the tables</source>
+        <translation>Ṣẹ̀dá àwọn tábìlì</translation>
+    </message>
+    <message>
+        <source>Default driver</source>
+        <translation>Awakọ̀ àkọ́kọ́</translation>
+    </message>
+    <message>
+        <source>Detail</source>
+        <translation>Àlàyé kíkún</translation>
+    </message>
+    <message>
+        <source>Does</source>
+        <translation>Ó lè</translation>
+    </message>
+    <message>
+        <source>Driver</source>
+        <translation>Awakọ̀</translation>
+    </message>
+    <message>
+        <source>Drivers</source>
+        <translation>Àwọn awakọ̀</translation>
+    </message>
+    <message>
+        <source>E-mail search</source>
+        <translation>Ìwádìí ímeèlì</translation>
+    </message>
+    <message>
+        <source>Encrypt the orders of this siteaccess</source>
+        <translation>Fọ̀rọ̀pamọ́ àwọn àṣẹ ríra ìwọlé sáìtì yìí</translation>
+    </message>
+    <message>
+        <source>Encrypted class attributes</source>
+        <translation>Àwọn ìhùwà kíláàsì tí a ti fọ̀rọ̀pamọ́</translation>
+    </message>
+    <message>
+        <source>Encryption</source>
+        <translation>Ìfọ̀rọ̀pamọ́</translation>
+    </message>
+    <message>
+        <source>Encryption audit</source>
+        <translation>Àyẹ̀wò ìfọ̀rọ̀pamọ́</translation>
+    </message>
+    <message>
+        <source>Enter your password to change the shop encryption.</source>
+        <translation>Tẹ ọ̀rọ̀ aṣínà rẹ láti yí ìfọ̀rọ̀pamọ́ ṣọ́ọ̀bù padà.</translation>
+    </message>
+    <message>
+        <source>Every check passed</source>
+        <translation>Gbogbo àyẹ̀wò yege</translation>
+    </message>
+    <message>
+        <source>Exact match only (customer list and lookups keep working)</source>
+        <translation>Ìbámu pàtó nìkan (àkójọ oníbàárà àti ìwádìí ṣì ń ṣiṣẹ́)</translation>
+    </message>
+    <message>
+        <source>Extra data of the account handler</source>
+        <translation>Dátà àfikún ti olùṣàkóso àkáǹtì</translation>
+    </message>
+    <message>
+        <source>Fields</source>
+        <translation>Àwọn pápá</translation>
+    </message>
+    <message>
+        <source>Fingerprint</source>
+        <translation>Ìtẹ̀ka</translation>
+    </message>
+    <message>
+        <source>Id</source>
+        <translation>Nọ́mbà ìdánimọ̀</translation>
+    </message>
+    <message>
+        <source>If I switch it off: yes, decrypt the stored orders of this siteaccess</source>
+        <translation>Bí mo bá pa á: bẹ́ẹ̀ ni, ṣí ìfọ̀rọ̀pamọ́ àwọn àṣẹ ríra tí a tọ́jú ti ìwọlé sáìtì yìí</translation>
+    </message>
+    <message>
+        <source>Key</source>
+        <translation>Kọ́kọ́rọ́</translation>
+    </message>
+    <message>
+        <source>Key pair</source>
+        <translation>Kọ́kọ́rọ́ méjì</translation>
+    </message>
+    <message>
+        <source>Keys</source>
+        <translation>Àwọn kọ́kọ́rọ́</translation>
+    </message>
+    <message>
+        <source>Keys made, settings changed, values re-encrypted, and a summary of the decryptions of each request. Never a value, a key or an envelope. The same lines are in %file.</source>
+        <translation>Àwọn kọ́kọ́rọ́ tí a ṣẹ̀dá, ètò tí a yí padà, iye tí a tún fọ̀rọ̀pamọ́, àti àkópọ̀ ìṣíkúrò ìfọ̀rọ̀pamọ́ ti ìbéèrè kọ̀ọ̀kan. Kì í ṣe iye, kọ́kọ́rọ́ tàbí àpò láé. Àwọn ìlà kan náà wà nínú %file.</translation>
+    </message>
+    <message>
+        <source>Kind</source>
+        <translation>Irú</translation>
+    </message>
+    <message>
+        <source>Label</source>
+        <translation>Àmì orúkọ</translation>
+    </message>
+    <message>
+        <source>Made</source>
+        <translation>Ìgbà ìṣẹ̀dá</translation>
+    </message>
+    <message>
+        <source>Make a key</source>
+        <translation>Ṣẹ̀dá kọ́kọ́rọ́ kan</translation>
+    </message>
+    <message>
+        <source>Make the key</source>
+        <translation>Ṣẹ̀dá kọ́kọ́rọ́ náà</translation>
+    </message>
+    <message>
+        <source>My encryption keys</source>
+        <translation>Àwọn kọ́kọ́rọ́ ìfọ̀rọ̀pamọ́ mi</translation>
+    </message>
+    <message>
+        <source>No class attribute is encrypted yet.</source>
+        <translation>A kò tíì fọ̀rọ̀pamọ́ ìhùwà kíláàsì kankan.</translation>
+    </message>
+    <message>
+        <source>No key yet. The site key is made on the first encryption.</source>
+        <translation>Kò sí kọ́kọ́rọ́ síbẹ̀. A ń ṣẹ̀dá kọ́kọ́rọ́ sáìtì ní ìfọ̀rọ̀pamọ́ àkọ́kọ́.</translation>
+    </message>
+    <message>
+        <source>No record yet.</source>
+        <translation>Kò sí àkọsílẹ̀ síbẹ̀.</translation>
+    </message>
+    <message>
+        <source>Not a public key of that kind.</source>
+        <translation>Kì í ṣe kọ́kọ́rọ́ gbangba ti irú yẹn.</translation>
+    </message>
+    <message>
+        <source>Not kept</source>
+        <translation>A kò tọ́jú</translation>
+    </message>
+    <message>
+        <source>Noted: the secret store key is backed up.</source>
+        <translation>A ti kọ ọ́ sílẹ̀: a ti ṣe ẹ̀dà ìpamọ́ kọ́kọ́rọ́ ibi ìpamọ́ àṣírí.</translation>
+    </message>
+    <message>
+        <source>Operation</source>
+        <translation>Iṣẹ́</translation>
+    </message>
+    <message>
+        <source>Option texts of basket and order items (e.g. an engraving)</source>
+        <translation>Ọ̀rọ̀ àṣàyàn ti àwọn ohun inú apẹ̀rẹ̀ àti àṣẹ ríra (fún àpẹẹrẹ, ìfínṣọ̀nà)</translation>
+    </message>
+    <message>
+        <source>Order mails</source>
+        <translation>Ímeèlì àṣẹ ríra</translation>
+    </message>
+    <message>
+        <source>Order mails to receivers without a key</source>
+        <translation>Ímeèlì àṣẹ ríra sí àwọn olùgbà tí kò ní kọ́kọ́rọ́</translation>
+    </message>
+    <message>
+        <source>Owner</source>
+        <translation>Olùní</translation>
+    </message>
+    <message>
+        <source>PHP</source>
+        <translation>PHP</translation>
+    </message>
+    <message>
+        <source>Pages with decrypted values</source>
+        <translation>Àwọn ojú-ìwé tí ó ní iye tí a ti ṣí ìfọ̀rọ̀pamọ́ wọn</translation>
+    </message>
+    <message>
+        <source>Public key</source>
+        <translation>Kọ́kọ́rọ́ gbangba</translation>
+    </message>
+    <message>
+        <source>Remove personal data after (days, 0: keep)</source>
+        <translation>Yọ dátà ti ara ẹni kúrò lẹ́yìn (ọjọ́, 0: tọ́jú)</translation>
+    </message>
+    <message>
+        <source>Result</source>
+        <translation>Èsì</translation>
+    </message>
+    <message>
+        <source>Retention</source>
+        <translation>Àkókò ìtọ́jú</translation>
+    </message>
+    <message>
+        <source>Retire</source>
+        <translation>Fẹ̀yìntì</translation>
+    </message>
+    <message>
+        <source>Revoke</source>
+        <translation>Fagilé</translation>
+    </message>
+    <message>
+        <source>Run the self-test</source>
+        <translation>Ṣiṣẹ́ àyẹ̀wò ara-ẹni</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Fi pamọ́</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Ìwádìí</translation>
+    </message>
+    <message>
+        <source>Secret</source>
+        <translation>Àṣírí</translation>
+    </message>
+    <message>
+        <source>Secret parts are in the secret store and never shown. A retired key still decrypts what it encrypted.</source>
+        <translation>Àwọn apá àṣírí wà nínú ibi ìpamọ́ àṣírí, a kì í sì fihàn wọ́n láé. Kọ́kọ́rọ́ tí a ti fẹ̀yìntì ṣì ń ṣí ìfọ̀rọ̀pamọ́ ohun tí ó fọ̀rọ̀pamọ́.</translation>
+    </message>
+    <message>
+        <source>Secret store</source>
+        <translation>Ibi ìpamọ́ àṣírí</translation>
+    </message>
+    <message>
+        <source>Secret: encrypts and decrypts (the site key). Key pair: anyone with the public part encrypts, only this site decrypts. Signing: signatures.</source>
+        <translation>Àṣírí: ó ń fọ̀rọ̀pamọ́ ó sì ń ṣí i (kọ́kọ́rọ́ sáìtì). Kọ́kọ́rọ́ méjì: ẹnikẹ́ni tí ó ní apá gbangba lè fọ̀rọ̀pamọ́, sáìtì yìí nìkan ló lè ṣí i. Ìbuwọ́lù: àwọn ìbuwọ́lù.</translation>
+    </message>
+    <message>
+        <source>Self-test</source>
+        <translation>Àyẹ̀wò ara-ẹni</translation>
+    </message>
+    <message>
+        <source>Setup</source>
+        <translation>Ìgbékalẹ̀</translation>
+    </message>
+    <message>
+        <source>Shop encryption</source>
+        <translation>Ìfọ̀rọ̀pamọ́ ṣọ́ọ̀bù</translation>
+    </message>
+    <message>
+        <source>Shop encryption of %siteaccess</source>
+        <translation>Ìfọ̀rọ̀pamọ́ ṣọ́ọ̀bù ti %siteaccess</translation>
+    </message>
+    <message>
+        <source>Signing</source>
+        <translation>Ìbuwọ́lù</translation>
+    </message>
+    <message>
+        <source>Site key</source>
+        <translation>Kọ́kọ́rọ́ sáìtì</translation>
+    </message>
+    <message>
+        <source>Siteaccess</source>
+        <translation>Ìwọlé sáìtì</translation>
+    </message>
+    <message>
+        <source>Siteaccesses</source>
+        <translation>Àwọn ìwọlé sáìtì</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Ipò</translation>
+    </message>
+    <message>
+        <source>Switching off decrypts the stored orders of %siteaccess. Tick the confirmation to do it.</source>
+        <translation>Pípa á yóò ṣí ìfọ̀rọ̀pamọ́ àwọn àṣẹ ríra tí a tọ́jú ti %siteaccess. Fi àmì sí ìjẹ́rìísí náà láti ṣe é.</translation>
+    </message>
+    <message>
+        <source>Switching on encrypts the existing orders too, in the background when the job queue runs. Payment gateways and order mails get the order before it is stored.</source>
+        <translation>Títàn án yóò fọ̀rọ̀pamọ́ àwọn àṣẹ ríra tó wà tẹ́lẹ̀ pẹ̀lú, lẹ́yìn ìran nígbà tí ìlà iṣẹ́ bá ń ṣiṣẹ́. Àwọn ẹnu-ọ̀nà ìsanwó àti ímeèlì àṣẹ ríra ń gba àṣẹ náà kí a tó tọ́jú rẹ̀.</translation>
+    </message>
+    <message>
+        <source>Tables are missing</source>
+        <translation>Àwọn tábìlì kò sí</translation>
+    </message>
+    <message>
+        <source>That is a private key. Paste only the public key; keep the private key to yourself.</source>
+        <translation>Kọ́kọ́rọ́ àdáni nìyẹn. Lẹ kọ́kọ́rọ́ gbangba nìkan; pa kọ́kọ́rọ́ àdáni mọ́ fún ara rẹ.</translation>
+    </message>
+    <message>
+        <source>The encryption system needs its tables and the secret store. ./console exp:upgrade --apply creates them, or:</source>
+        <translation>Ètò ìfọ̀rọ̀pamọ́ nílò àwọn tábìlì rẹ̀ àti ibi ìpamọ́ àṣírí. ./console exp:upgrade --apply ń ṣẹ̀dá wọn, tàbí:</translation>
+    </message>
+    <message>
+        <source>The existing orders are rewritten in the background (Setup &gt; Job queue).</source>
+        <translation>A ń tún àwọn àṣẹ ríra tó wà tẹ́lẹ̀ kọ lẹ́yìn ìran (Ìgbékalẹ̀ &gt; Ìlà iṣẹ́).</translation>
+    </message>
+    <message>
+        <source>The key %id is retired: it still decrypts what it encrypted, nothing new is encrypted with it.</source>
+        <translation>Kọ́kọ́rọ́ %id ti fẹ̀yìntì: ó ṣì ń ṣí ìfọ̀rọ̀pamọ́ ohun tí ó fọ̀rọ̀pamọ́, a kò sì fi fọ̀rọ̀pamọ́ ohun tuntun kankan mọ́.</translation>
+    </message>
+    <message>
+        <source>The key %id was added.</source>
+        <translation>A ti fikún kọ́kọ́rọ́ %id.</translation>
+    </message>
+    <message>
+        <source>The key %id was made. Its secret part is in the secret store: back up the secret store key with the database.</source>
+        <translation>A ti ṣẹ̀dá kọ́kọ́rọ́ %id. Apá àṣírí rẹ̀ wà nínú ibi ìpamọ́ àṣírí: ṣe ẹ̀dà ìpamọ́ kọ́kọ́rọ́ ibi ìpamọ́ àṣírí pẹ̀lú ibùdó dátà.</translation>
+    </message>
+    <message>
+        <source>The key %id was revoked: nothing is encrypted to it any more.</source>
+        <translation>A ti fagilé kọ́kọ́rọ́ %id: a kò fọ̀rọ̀pamọ́ ohunkóhun fún un mọ́.</translation>
+    </message>
+    <message>
+        <source>The key %key was made automatically. Every encrypted value depends on the secret store key (EXP_SECRET_KEY or var/secrets/exp_secret.key): keep a copy of it with every database backup, in a safe place of its own.</source>
+        <translation>A ṣẹ̀dá kọ́kọ́rọ́ %key láìfọwọ́yí. Gbogbo iye tí a ti fọ̀rọ̀pamọ́ gbára lé kọ́kọ́rọ́ ibi ìpamọ́ àṣírí (EXP_SECRET_KEY tàbí var/secrets/exp_secret.key): tọ́jú ẹ̀dà rẹ̀ pẹ̀lú gbogbo ẹ̀dà ìpamọ́ ibùdó dátà, ní ibi ààbò tirẹ̀ lọ́tọ̀.</translation>
+    </message>
+    <message>
+        <source>The key could not be kept.</source>
+        <translation>A kò lè tọ́jú kọ́kọ́rọ́ náà.</translation>
+    </message>
+    <message>
+        <source>The key could not be made: %reason</source>
+        <translation>A kò lè ṣẹ̀dá kọ́kọ́rọ́ náà: %reason</translation>
+    </message>
+    <message>
+        <source>The key is backed up</source>
+        <translation>A ti ṣe ẹ̀dà ìpamọ́ kọ́kọ́rọ́ náà</translation>
+    </message>
+    <message>
+        <source>The personal data of the orders of a shop siteaccess stored encrypted under its own key. Off by default; one switch per siteaccess.</source>
+        <translation>A ń tọ́jú dátà ti ara ẹni ti àwọn àṣẹ ríra ìwọlé sáìtì ṣọ́ọ̀bù kan ní ìfọ̀rọ̀pamọ́ pẹ̀lú kọ́kọ́rọ́ tirẹ̀. Ó wà ní pípa ní àkọ́kọ́; ìyípadà kan fún ìwọlé sáìtì kọ̀ọ̀kan.</translation>
+    </message>
+    <message>
+        <source>The settings could not be written: %reason</source>
+        <translation>A kò lè kọ ètò náà: %reason</translation>
+    </message>
+    <message>
+        <source>The shop encryption of %siteaccess was saved.</source>
+        <translation>A ti fi ìfọ̀rọ̀pamọ́ ṣọ́ọ̀bù ti %siteaccess pamọ́.</translation>
+    </message>
+    <message>
+        <source>The siteaccess’s own key (made on first use)</source>
+        <translation>Kọ́kọ́rọ́ tí ìwọlé sáìtì fúnra rẹ̀ ní (a ṣẹ̀dá rẹ̀ ní ìlò àkọ́kọ́)</translation>
+    </message>
+    <message>
+        <source>The table exp_encryption_audit is missing: ./console exp:upgrade --apply.</source>
+        <translation>Tábìlì exp_encryption_audit kò sí: ./console exp:upgrade --apply.</translation>
+    </message>
+    <message>
+        <source>The tables were created.</source>
+        <translation>A ti ṣẹ̀dá àwọn tábìlì náà.</translation>
+    </message>
+    <message>
+        <source>Tick the box beside the key to retire it.</source>
+        <translation>Fi àmì sí àpótí lẹ́gbẹ̀ẹ́ kọ́kọ́rọ́ náà láti fẹ̀yìntì rẹ̀.</translation>
+    </message>
+    <message>
+        <source>Time</source>
+        <translation>Àkókò</translation>
+    </message>
+    <message>
+        <source>Turned on with the Encrypt checkbox of the class edit. ./console exp:encryption:reencrypt --class-attribute=&lt;id&gt; --apply encrypts the values stored before.</source>
+        <translation>A ń tàn án pẹ̀lú àpótí àmì Fọ̀rọ̀pamọ́ nínú àtúnṣe kíláàsì. ./console exp:encryption:reencrypt --class-attribute=&lt;id&gt; --apply ń fọ̀rọ̀pamọ́ àwọn iye tí a tọ́jú tẹ́lẹ̀.</translation>
+    </message>
+    <message>
+        <source>User</source>
+        <translation>Olùlò</translation>
+    </message>
+    <message>
+        <source>Uses</source>
+        <translation>Ó ń lò</translation>
+    </message>
+    <message>
+        <source>Values</source>
+        <translation>Àwọn iye</translation>
+    </message>
+    <message>
+        <source>When</source>
+        <translation>Ìgbà wo</translation>
+    </message>
+    <message>
+        <source>Yes, retire %id</source>
+        <translation>Bẹ́ẹ̀ ni, fẹ̀yìntì %id</translation>
+    </message>
+    <message>
+        <source>You have no key yet.</source>
+        <translation>O kò tíì ní kọ́kọ́rọ́.</translation>
+    </message>
+    <message>
+        <source>Your password (verify it’s you)</source>
+        <translation>Ọ̀rọ̀ aṣínà rẹ (fìdí rẹ̀ múlẹ̀ pé ìwọ ni)</translation>
+    </message>
+    <message>
+        <source>Your public keys: mail and values for you are encrypted to them, and only you can read them with your private key.</source>
+        <translation>Àwọn kọ́kọ́rọ́ gbangba rẹ: a ń fi wọ́n fọ̀rọ̀pamọ́ ímeèlì àti iye fún ọ, ìwọ nìkan ló sì lè kà wọ́n pẹ̀lú kọ́kọ́rọ́ àdáni rẹ.</translation>
+    </message>
+    <message>
+        <source>active</source>
+        <translation>ń ṣiṣẹ́</translation>
+    </message>
+    <message>
+        <source>and the table exp_encryption_audit</source>
+        <translation>àti tábìlì exp_encryption_audit</translation>
+    </message>
+    <message>
+        <source>as rendered</source>
+        <translation>bí a ṣe fihàn án</translation>
+    </message>
+    <message>
+        <source>available</source>
+        <translation>wà</translation>
+    </message>
+    <message>
+        <source>cached like any page</source>
+        <translation>a ń fi pamọ́ sí kásẹ̀ bí ojú-ìwé èyíkéyìí</translation>
+    </message>
+    <message>
+        <source>encrypted or notice</source>
+        <translation>tí a ti fọ̀rọ̀pamọ́ tàbí ìkéde</translation>
+    </message>
+    <message>
+        <source>exact match only</source>
+        <translation>ìbámu pàtó nìkan</translation>
+    </message>
+    <message>
+        <source>fail</source>
+        <translation>kùnà</translation>
+    </message>
+    <message>
+        <source>kept</source>
+        <translation>a tọ́jú</translation>
+    </message>
+    <message>
+        <source>kept by no cache</source>
+        <translation>kò sí kásẹ̀ tí ó tọ́jú</translation>
+    </message>
+    <message>
+        <source>kept by the browser only</source>
+        <translation>aṣàwákiri nìkan ló tọ́jú</translation>
+    </message>
+    <message>
+        <source>key file</source>
+        <translation>fáìlì kọ́kọ́rọ́</translation>
+    </message>
+    <message>
+        <source>made on the first encryption</source>
+        <translation>a ń ṣẹ̀dá rẹ̀ ní ìfọ̀rọ̀pamọ́ àkọ́kọ́</translation>
+    </message>
+    <message>
+        <source>missing</source>
+        <translation>kò sí</translation>
+    </message>
+    <message>
+        <source>not available</source>
+        <translation>kò sí lárọ̀ọ́wọ́tó</translation>
+    </message>
+    <message>
+        <source>not indexed</source>
+        <translation>a kò ṣe atọ́ka rẹ̀</translation>
+    </message>
+    <message>
+        <source>off</source>
+        <translation>pa</translation>
+    </message>
+    <message>
+        <source>off: nothing new is encrypted</source>
+        <translation>pa: a kò fọ̀rọ̀pamọ́ ohun tuntun kankan</translation>
+    </message>
+    <message>
+        <source>on</source>
+        <translation>tàn</translation>
+    </message>
+    <message>
+        <source>pass</source>
+        <translation>yege</translation>
+    </message>
+    <message>
+        <source>plain text</source>
+        <translation>ọ̀rọ̀ lásán</translation>
+    </message>
+    <message>
+        <source>ready</source>
+        <translation>ṣetán</translation>
+    </message>
+    <message>
+        <source>retired</source>
+        <translation>ti fẹ̀yìntì</translation>
+    </message>
+    <message>
+        <source>revoked</source>
+        <translation>tí a ti fagilé</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/encryption</name>
+    <message>
+        <source>This value is encrypted. Sign in to read it: %url</source>
+        <translation>A ti fọ̀rọ̀pamọ́ iye yìí. Wọlé láti kà á: %url</translation>
+    </message>
+    <message>
+        <source>Your order %number was received. Its details are kept encrypted; read them after signing in: %url</source>
+        <translation>A ti gba àṣẹ ríra rẹ %number. A ń tọ́jú àlàyé rẹ̀ ní ìfọ̀rọ̀pamọ́; kà á lẹ́yìn tí o bá wọlé: %url</translation>
     </message>
 </context>
 </TS>

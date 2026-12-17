@@ -500,11 +500,35 @@ class eZPersistentObject
 
     public static function storeObject( $obj, $fieldFilters = null )
     {
+        // An object whose stored values differ from its working ones (expPersistentStoreHooks: encrypted content
+        // attributes) prepares them around the write
+        if ( !$obj instanceof expPersistentStoreHooks )
+            return self::storeObjectRow( $obj, $fieldFilters );
+        $obj->beforePersistentStore( $fieldFilters );
+        try
+        {
+            return self::storeObjectRow( $obj, $fieldFilters );
+        }
+        finally
+        {
+            $obj->afterPersistentStore( $fieldFilters );
+        }
+    }
+
+    /**
+     * Writes the row of an object (storeObject() without the hooks of expPersistentStoreHooks).
+     *
+     * @param eZPersistentObject $obj
+     * @param array|null $fieldFilters
+     * @return mixed
+     */
+    protected static function storeObjectRow( $obj, $fieldFilters = null )
+    {
         $def = $obj->definition();
         $db = self::dbFor( $def );
         if ( self::needsConnectionSwitch( $db ) )
             return self::onConnection( $db, function () use ( $obj, $fieldFilters ) {
-                return self::storeObject( $obj, $fieldFilters );
+                return self::storeObjectRow( $obj, $fieldFilters );
             } );
         $useFieldFilters = ( isset( $fieldFilters ) && is_array( $fieldFilters ) && $fieldFilters );
 

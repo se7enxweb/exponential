@@ -674,6 +674,34 @@
         <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
         <translation>OK を押すと、これらのフィールドはクラスから外れます。コンテンツ API と GraphQL のクライアントでは、次のリリースまで null を返す非推奨フィールドとして残り、その後削除されます：</translation>
     </message>
+    <message>
+        <source>Encrypt</source>
+        <translation>暗号化</translation>
+    </message>
+    <message>
+        <source>Exact match only</source>
+        <translation>完全一致のみ</translation>
+    </message>
+    <message>
+        <source>Not indexed</source>
+        <translation>インデックスなし</translation>
+    </message>
+    <message>
+        <source>Plain text (the index is not encrypted)</source>
+        <translation>プレーンテキスト（インデックスは暗号化されません）</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>検索</translation>
+    </message>
+    <message>
+        <source>Store the values of this attribute encrypted. Only users with the policy encryption/decrypt see them; search, sorting and object names do not use them.</source>
+        <translation>この属性の値を暗号化して保存します。encryption/decrypt ポリシーを持つユーザーだけが閲覧でき、検索、並べ替え、オブジェクト名には使われません。</translation>
+    </message>
+    <message>
+        <source>What the search index gets of an encrypted value.</source>
+        <translation>暗号化された値から検索インデックスに渡す内容。</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>
@@ -15475,6 +15503,14 @@ Note: The packages will not be uninstalled.</source>
     <message>
         <source>What the installation reports to install.exponential.earth, the last report, and the switch.</source>
         <translation>インストールが install.exponential.earth に報告する内容、最後のレポート、およびオン/オフの切り替え。</translation>
+    </message>
+    <message>
+        <source>Encrypted attributes and form submissions, the keys, the drivers, the self-test and the audit.</source>
+        <translation>暗号化された属性とフォーム送信、キー、ドライバー、セルフテスト、監査。</translation>
+    </message>
+    <message>
+        <source>Encryption</source>
+        <translation>暗号化</translation>
     </message>
 </context>
 <context>
@@ -55125,6 +55161,14 @@ your account.</source>
         <source>The application %application_name% has requested access to this website on your behalf.</source>
         <translation>アプリケーション %application_name% が、ユーザーに代わってこの Webサイトへのアクセスを要求しています。</translation>
     </message>
+    <message>
+        <source>After you authorize it, you are sent back to %target.</source>
+        <translation>承認すると、%target に戻ります。</translation>
+    </message>
+    <message>
+        <source>an app on this device</source>
+        <translation>このデバイス上のアプリ</translation>
+    </message>
 </context>
 <context>
     <name>extension/oauth/authorize</name>
@@ -62091,6 +62135,42 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>The endpoint URI must be an absolute address, such as https://app.example.com/callback.</source>
         <translation>エンドポイントの URI は、https://app.example.com/callback のような絶対アドレスである必要があります。</translation>
+    </message>
+    <message>
+        <source>Client type</source>
+        <translation>クライアントの種類</translation>
+    </message>
+    <message>
+        <source>Confidential: a server application that keeps a client secret</source>
+        <translation>機密：クライアントシークレットを保持するサーバーアプリケーション</translation>
+    </message>
+    <message>
+        <source>Public: a mobile, desktop or browser application without a secret</source>
+        <translation>公開：シークレットを持たないモバイル、デスクトップ、またはブラウザーアプリケーション</translation>
+    </message>
+    <message>
+        <source>A public client has no secret and must sign users in with PKCE (S256). Choose it for apps installed on devices and for single-page web applications. The type cannot be changed later.</source>
+        <translation>公開クライアントにはシークレットがなく、PKCE（S256）でユーザーをサインインさせる必要があります。デバイスにインストールされるアプリやシングルページ Web アプリケーションに選択してください。種類は後から変更できません。</translation>
+    </message>
+    <message>
+        <source>Leave empty for a random identifier. A public application that is the same everywhere, such as the Exponential App, uses a fixed one (exponential-app): 3 to 64 letters, digits, dots, hyphens or underscores.</source>
+        <translation>空欄にするとランダムな識別子になります。Exponential App のようにどこでも同じ公開アプリケーションは、固定の識別子（exponential-app）を使用します：3～64 文字の英字、数字、ドット、ハイフン、またはアンダースコア。</translation>
+    </message>
+    <message>
+        <source>Redirect URIs</source>
+        <translation>リダイレクト URI</translation>
+    </message>
+    <message>
+        <source>One address per line. Authorization codes and tokens are only ever sent to one of these addresses, compared exactly; an http address on 127.0.0.1 or [::1] matches with any port (desktop applications). A public client may use https, a loopback address or a scheme in reverse domain order, such as com.example.app:/oauth/callback.</source>
+        <translation>1 行に 1 つのアドレス。認可コードとトークンは、完全一致で比較されたこれらのアドレスのいずれかにのみ送信されます。127.0.0.1 または [::1] 上の http アドレスは任意のポートで一致します（デスクトップアプリケーション）。公開クライアントは https、ループバックアドレス、または逆ドメイン順のスキーム（例：com.example.app:/oauth/callback）を使用できます。</translation>
+    </message>
+    <message>
+        <source>None: a public client (PKCE with S256)</source>
+        <translation>なし：公開クライアント（PKCE と S256）</translation>
+    </message>
+    <message>
+        <source>Name the application, choose its type and give the addresses it receives users back at after they authorized it. Its client identifier and, for a confidential client, its secret are made when you store it, and shown on its page.</source>
+        <translation>アプリケーションに名前を付け、種類を選び、ユーザーが承認した後に戻す先のアドレスを指定します。クライアント識別子と、機密クライアントの場合はシークレットが保存時に作成され、そのページに表示されます。</translation>
     </message>
 </context>
 <context>
@@ -87979,6 +88059,580 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>The setting could not be written to %file.</source>
         <translation>設定を %file に書き込めませんでした。</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/encryption</name>
+    <message>
+        <source>%count checks failed</source>
+        <translation>%count 件のチェックが失敗しました</translation>
+    </message>
+    <message>
+        <source>%count orders wait: ./console exp:encryption:shop:reencrypt --shop=%siteaccess --apply</source>
+        <translation>%count 件の注文が待機中: ./console exp:encryption:shop:reencrypt --shop=%siteaccess --apply</translation>
+    </message>
+    <message>
+        <source>%count orders were rewritten.</source>
+        <translation>%count 件の注文を書き換えました。</translation>
+    </message>
+    <message>
+        <source>%count records</source>
+        <translation>%count 件の記録</translation>
+    </message>
+    <message>
+        <source>%days days</source>
+        <translation>%days 日</translation>
+    </message>
+    <message>
+        <source>A notice with a link</source>
+        <translation>リンク付きの通知</translation>
+    </message>
+    <message>
+        <source>Account data: name, e-mail, addresses, phone, company, VAT id</source>
+        <translation>アカウントデータ: 氏名、メールアドレス、住所、電話番号、会社、VAT ID</translation>
+    </message>
+    <message>
+        <source>Add a public key</source>
+        <translation>公開鍵を追加</translation>
+    </message>
+    <message>
+        <source>Add the key</source>
+        <translation>キーを追加</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>すべて</translation>
+    </message>
+    <message>
+        <source>An OpenPGP public key block, an SSH public key line (ssh-ed25519 or ssh-rsa) or an X.509 certificate (PEM). Never a private key.</source>
+        <translation>OpenPGP 公開鍵ブロック、SSH 公開鍵の行（ssh-ed25519 または ssh-rsa）、または X.509 証明書（PEM）。秘密鍵は絶対に不可。</translation>
+    </message>
+    <message>
+        <source>As rendered</source>
+        <translation>表示どおり</translation>
+    </message>
+    <message>
+        <source>Attribute</source>
+        <translation>属性</translation>
+    </message>
+    <message>
+        <source>Audit</source>
+        <translation>監査</translation>
+    </message>
+    <message>
+        <source>Back up the secret store key</source>
+        <translation>シークレットストアのキーをバックアップ</translation>
+    </message>
+    <message>
+        <source>Check</source>
+        <translation>チェック</translation>
+    </message>
+    <message>
+        <source>Choose a driver and a kind of key.</source>
+        <translation>ドライバーとキーの種類を選択してください。</translation>
+    </message>
+    <message>
+        <source>Choose the kind of key and paste its public part.</source>
+        <translation>キーの種類を選択し、その公開部分を貼り付けてください。</translation>
+    </message>
+    <message>
+        <source>Class</source>
+        <translation>クラス</translation>
+    </message>
+    <message>
+        <source>Class attributes, form submissions and values of extensions stored encrypted, readable only with the policy encryption/decrypt. The keys live in the secret store.</source>
+        <translation>クラス属性、フォーム送信、エクステンションの値を暗号化して保存し、encryption/decrypt ポリシーでのみ読み取れます。キーはシークレットストアにあります。</translation>
+    </message>
+    <message>
+        <source>Context</source>
+        <translation>コンテキスト</translation>
+    </message>
+    <message>
+        <source>Create the tables</source>
+        <translation>テーブルを作成</translation>
+    </message>
+    <message>
+        <source>Default driver</source>
+        <translation>既定のドライバー</translation>
+    </message>
+    <message>
+        <source>Detail</source>
+        <translation>詳細</translation>
+    </message>
+    <message>
+        <source>Does</source>
+        <translation>動作</translation>
+    </message>
+    <message>
+        <source>Driver</source>
+        <translation>ドライバー</translation>
+    </message>
+    <message>
+        <source>Drivers</source>
+        <translation>ドライバー一覧</translation>
+    </message>
+    <message>
+        <source>E-mail search</source>
+        <translation>メール検索</translation>
+    </message>
+    <message>
+        <source>Encrypt the orders of this siteaccess</source>
+        <translation>このサイトアクセスの注文を暗号化</translation>
+    </message>
+    <message>
+        <source>Encrypted class attributes</source>
+        <translation>暗号化されたクラス属性</translation>
+    </message>
+    <message>
+        <source>Encryption</source>
+        <translation>暗号化</translation>
+    </message>
+    <message>
+        <source>Encryption audit</source>
+        <translation>暗号化の監査</translation>
+    </message>
+    <message>
+        <source>Enter your password to change the shop encryption.</source>
+        <translation>ショップの暗号化を変更するにはパスワードを入力してください。</translation>
+    </message>
+    <message>
+        <source>Every check passed</source>
+        <translation>すべてのチェックに合格しました</translation>
+    </message>
+    <message>
+        <source>Exact match only (customer list and lookups keep working)</source>
+        <translation>完全一致のみ（顧客一覧と検索は引き続き動作します）</translation>
+    </message>
+    <message>
+        <source>Extra data of the account handler</source>
+        <translation>アカウントハンドラーの追加データ</translation>
+    </message>
+    <message>
+        <source>Fields</source>
+        <translation>フィールド</translation>
+    </message>
+    <message>
+        <source>Fingerprint</source>
+        <translation>フィンガープリント</translation>
+    </message>
+    <message>
+        <source>Id</source>
+        <translation>ID</translation>
+    </message>
+    <message>
+        <source>If I switch it off: yes, decrypt the stored orders of this siteaccess</source>
+        <translation>オフにする場合: はい、このサイトアクセスの保存済み注文を復号します</translation>
+    </message>
+    <message>
+        <source>Key</source>
+        <translation>キー</translation>
+    </message>
+    <message>
+        <source>Key pair</source>
+        <translation>キーペア</translation>
+    </message>
+    <message>
+        <source>Keys</source>
+        <translation>キー</translation>
+    </message>
+    <message>
+        <source>Keys made, settings changed, values re-encrypted, and a summary of the decryptions of each request. Never a value, a key or an envelope. The same lines are in %file.</source>
+        <translation>作成されたキー、変更された設定、再暗号化された値、各リクエストの復号の概要。値、キー、エンベロープは決して記録されません。同じ行が %file にもあります。</translation>
+    </message>
+    <message>
+        <source>Kind</source>
+        <translation>種類</translation>
+    </message>
+    <message>
+        <source>Label</source>
+        <translation>ラベル</translation>
+    </message>
+    <message>
+        <source>Made</source>
+        <translation>作成日時</translation>
+    </message>
+    <message>
+        <source>Make a key</source>
+        <translation>キーを作成</translation>
+    </message>
+    <message>
+        <source>Make the key</source>
+        <translation>キーを作成する</translation>
+    </message>
+    <message>
+        <source>My encryption keys</source>
+        <translation>自分の暗号化キー</translation>
+    </message>
+    <message>
+        <source>No class attribute is encrypted yet.</source>
+        <translation>暗号化されたクラス属性はまだありません。</translation>
+    </message>
+    <message>
+        <source>No key yet. The site key is made on the first encryption.</source>
+        <translation>キーはまだありません。サイトキーは最初の暗号化時に作成されます。</translation>
+    </message>
+    <message>
+        <source>No record yet.</source>
+        <translation>記録はまだありません。</translation>
+    </message>
+    <message>
+        <source>Not a public key of that kind.</source>
+        <translation>その種類の公開鍵ではありません。</translation>
+    </message>
+    <message>
+        <source>Not kept</source>
+        <translation>保持されません</translation>
+    </message>
+    <message>
+        <source>Noted: the secret store key is backed up.</source>
+        <translation>記録しました: シークレットストアのキーはバックアップ済みです。</translation>
+    </message>
+    <message>
+        <source>Operation</source>
+        <translation>操作</translation>
+    </message>
+    <message>
+        <source>Option texts of basket and order items (e.g. an engraving)</source>
+        <translation>バスケットと注文品目のオプションテキスト（例: 刻印）</translation>
+    </message>
+    <message>
+        <source>Order mails</source>
+        <translation>注文メール</translation>
+    </message>
+    <message>
+        <source>Order mails to receivers without a key</source>
+        <translation>キーを持たない受信者への注文メール</translation>
+    </message>
+    <message>
+        <source>Owner</source>
+        <translation>所有者</translation>
+    </message>
+    <message>
+        <source>PHP</source>
+        <translation>PHP</translation>
+    </message>
+    <message>
+        <source>Pages with decrypted values</source>
+        <translation>復号された値を含むページ</translation>
+    </message>
+    <message>
+        <source>Public key</source>
+        <translation>公開鍵</translation>
+    </message>
+    <message>
+        <source>Remove personal data after (days, 0: keep)</source>
+        <translation>個人データを削除するまでの日数（0: 保持）</translation>
+    </message>
+    <message>
+        <source>Result</source>
+        <translation>結果</translation>
+    </message>
+    <message>
+        <source>Retention</source>
+        <translation>保持期間</translation>
+    </message>
+    <message>
+        <source>Retire</source>
+        <translation>退役</translation>
+    </message>
+    <message>
+        <source>Revoke</source>
+        <translation>失効</translation>
+    </message>
+    <message>
+        <source>Run the self-test</source>
+        <translation>セルフテストを実行</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>保存</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>検索</translation>
+    </message>
+    <message>
+        <source>Secret</source>
+        <translation>シークレット</translation>
+    </message>
+    <message>
+        <source>Secret parts are in the secret store and never shown. A retired key still decrypts what it encrypted.</source>
+        <translation>秘密部分はシークレットストアにあり、表示されることはありません。退役したキーは、自身が暗号化したものを引き続き復号できます。</translation>
+    </message>
+    <message>
+        <source>Secret store</source>
+        <translation>シークレットストア</translation>
+    </message>
+    <message>
+        <source>Secret: encrypts and decrypts (the site key). Key pair: anyone with the public part encrypts, only this site decrypts. Signing: signatures.</source>
+        <translation>シークレット: 暗号化と復号を行います（サイトキー）。キーペア: 公開部分を持つ誰もが暗号化でき、このサイトだけが復号できます。署名: 署名用。</translation>
+    </message>
+    <message>
+        <source>Self-test</source>
+        <translation>セルフテスト</translation>
+    </message>
+    <message>
+        <source>Setup</source>
+        <translation>システム設定</translation>
+    </message>
+    <message>
+        <source>Shop encryption</source>
+        <translation>ショップの暗号化</translation>
+    </message>
+    <message>
+        <source>Shop encryption of %siteaccess</source>
+        <translation>%siteaccess のショップの暗号化</translation>
+    </message>
+    <message>
+        <source>Signing</source>
+        <translation>署名</translation>
+    </message>
+    <message>
+        <source>Site key</source>
+        <translation>サイトキー</translation>
+    </message>
+    <message>
+        <source>Siteaccess</source>
+        <translation>サイトアクセス</translation>
+    </message>
+    <message>
+        <source>Siteaccesses</source>
+        <translation>サイトアクセス一覧</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>状態</translation>
+    </message>
+    <message>
+        <source>Switching off decrypts the stored orders of %siteaccess. Tick the confirmation to do it.</source>
+        <translation>オフにすると %siteaccess の保存済み注文が復号されます。実行するには確認にチェックを入れてください。</translation>
+    </message>
+    <message>
+        <source>Switching on encrypts the existing orders too, in the background when the job queue runs. Payment gateways and order mails get the order before it is stored.</source>
+        <translation>オンにすると既存の注文も、ジョブキューの実行時にバックグラウンドで暗号化されます。決済ゲートウェイと注文メールは、保存前の注文を受け取ります。</translation>
+    </message>
+    <message>
+        <source>Tables are missing</source>
+        <translation>テーブルがありません</translation>
+    </message>
+    <message>
+        <source>That is a private key. Paste only the public key; keep the private key to yourself.</source>
+        <translation>これは秘密鍵です。公開鍵だけを貼り付け、秘密鍵はご自身で保管してください。</translation>
+    </message>
+    <message>
+        <source>The encryption system needs its tables and the secret store. ./console exp:upgrade --apply creates them, or:</source>
+        <translation>暗号化システムには専用のテーブルとシークレットストアが必要です。./console exp:upgrade --apply で作成するか、次を実行してください:</translation>
+    </message>
+    <message>
+        <source>The existing orders are rewritten in the background (Setup &gt; Job queue).</source>
+        <translation>既存の注文はバックグラウンドで書き換えられます（システム設定 &gt; ジョブキュー）。</translation>
+    </message>
+    <message>
+        <source>The key %id is retired: it still decrypts what it encrypted, nothing new is encrypted with it.</source>
+        <translation>キー %id は退役しました: 暗号化したものは引き続き復号できますが、新たに暗号化には使われません。</translation>
+    </message>
+    <message>
+        <source>The key %id was added.</source>
+        <translation>キー %id を追加しました。</translation>
+    </message>
+    <message>
+        <source>The key %id was made. Its secret part is in the secret store: back up the secret store key with the database.</source>
+        <translation>キー %id を作成しました。秘密部分はシークレットストアにあります: シークレットストアのキーをデータベースと一緒にバックアップしてください。</translation>
+    </message>
+    <message>
+        <source>The key %id was revoked: nothing is encrypted to it any more.</source>
+        <translation>キー %id を失効させました: 今後このキー宛てには何も暗号化されません。</translation>
+    </message>
+    <message>
+        <source>The key %key was made automatically. Every encrypted value depends on the secret store key (EXP_SECRET_KEY or var/secrets/exp_secret.key): keep a copy of it with every database backup, in a safe place of its own.</source>
+        <translation>キー %key が自動的に作成されました。すべての暗号化された値はシークレットストアのキー（EXP_SECRET_KEY または var/secrets/exp_secret.key）に依存します: データベースのバックアップごとにそのコピーを、専用の安全な場所に保管してください。</translation>
+    </message>
+    <message>
+        <source>The key could not be kept.</source>
+        <translation>キーを保持できませんでした。</translation>
+    </message>
+    <message>
+        <source>The key could not be made: %reason</source>
+        <translation>キーを作成できませんでした: %reason</translation>
+    </message>
+    <message>
+        <source>The key is backed up</source>
+        <translation>キーはバックアップ済みです</translation>
+    </message>
+    <message>
+        <source>The personal data of the orders of a shop siteaccess stored encrypted under its own key. Off by default; one switch per siteaccess.</source>
+        <translation>ショップのサイトアクセスの注文に含まれる個人データを、そのサイトアクセス専用のキーで暗号化して保存します。既定ではオフ。サイトアクセスごとに 1 つのスイッチ。</translation>
+    </message>
+    <message>
+        <source>The settings could not be written: %reason</source>
+        <translation>設定を書き込めませんでした: %reason</translation>
+    </message>
+    <message>
+        <source>The shop encryption of %siteaccess was saved.</source>
+        <translation>%siteaccess のショップの暗号化を保存しました。</translation>
+    </message>
+    <message>
+        <source>The siteaccess’s own key (made on first use)</source>
+        <translation>サイトアクセス専用のキー（初回使用時に作成）</translation>
+    </message>
+    <message>
+        <source>The table exp_encryption_audit is missing: ./console exp:upgrade --apply.</source>
+        <translation>テーブル exp_encryption_audit がありません: ./console exp:upgrade --apply。</translation>
+    </message>
+    <message>
+        <source>The tables were created.</source>
+        <translation>テーブルを作成しました。</translation>
+    </message>
+    <message>
+        <source>Tick the box beside the key to retire it.</source>
+        <translation>キーを退役させるには、その横のボックスにチェックを入れてください。</translation>
+    </message>
+    <message>
+        <source>Time</source>
+        <translation>時刻</translation>
+    </message>
+    <message>
+        <source>Turned on with the Encrypt checkbox of the class edit. ./console exp:encryption:reencrypt --class-attribute=&lt;id&gt; --apply encrypts the values stored before.</source>
+        <translation>クラス編集の「暗号化」チェックボックスでオンにします。./console exp:encryption:reencrypt --class-attribute=&lt;id&gt; --apply で以前に保存された値を暗号化します。</translation>
+    </message>
+    <message>
+        <source>User</source>
+        <translation>ユーザー</translation>
+    </message>
+    <message>
+        <source>Uses</source>
+        <translation>使用</translation>
+    </message>
+    <message>
+        <source>Values</source>
+        <translation>値</translation>
+    </message>
+    <message>
+        <source>When</source>
+        <translation>日時</translation>
+    </message>
+    <message>
+        <source>Yes, retire %id</source>
+        <translation>はい、%id を退役させます</translation>
+    </message>
+    <message>
+        <source>You have no key yet.</source>
+        <translation>まだキーがありません。</translation>
+    </message>
+    <message>
+        <source>Your password (verify it’s you)</source>
+        <translation>パスワード（本人確認）</translation>
+    </message>
+    <message>
+        <source>Your public keys: mail and values for you are encrypted to them, and only you can read them with your private key.</source>
+        <translation>あなたの公開鍵: あなた宛てのメールと値はこれらの鍵で暗号化され、あなたの秘密鍵でのみ読むことができます。</translation>
+    </message>
+    <message>
+        <source>active</source>
+        <translation>有効</translation>
+    </message>
+    <message>
+        <source>and the table exp_encryption_audit</source>
+        <translation>およびテーブル exp_encryption_audit</translation>
+    </message>
+    <message>
+        <source>as rendered</source>
+        <translation>表示どおり</translation>
+    </message>
+    <message>
+        <source>available</source>
+        <translation>利用可能</translation>
+    </message>
+    <message>
+        <source>cached like any page</source>
+        <translation>通常のページと同様にキャッシュ</translation>
+    </message>
+    <message>
+        <source>encrypted or notice</source>
+        <translation>暗号化または通知</translation>
+    </message>
+    <message>
+        <source>exact match only</source>
+        <translation>完全一致のみ</translation>
+    </message>
+    <message>
+        <source>fail</source>
+        <translation>失敗</translation>
+    </message>
+    <message>
+        <source>kept</source>
+        <translation>保持</translation>
+    </message>
+    <message>
+        <source>kept by no cache</source>
+        <translation>どのキャッシュにも保持されない</translation>
+    </message>
+    <message>
+        <source>kept by the browser only</source>
+        <translation>ブラウザーのみが保持</translation>
+    </message>
+    <message>
+        <source>key file</source>
+        <translation>キーファイル</translation>
+    </message>
+    <message>
+        <source>made on the first encryption</source>
+        <translation>最初の暗号化時に作成</translation>
+    </message>
+    <message>
+        <source>missing</source>
+        <translation>なし</translation>
+    </message>
+    <message>
+        <source>not available</source>
+        <translation>利用不可</translation>
+    </message>
+    <message>
+        <source>not indexed</source>
+        <translation>インデックスなし</translation>
+    </message>
+    <message>
+        <source>off</source>
+        <translation>オフ</translation>
+    </message>
+    <message>
+        <source>off: nothing new is encrypted</source>
+        <translation>オフ: 新たには何も暗号化されません</translation>
+    </message>
+    <message>
+        <source>on</source>
+        <translation>オン</translation>
+    </message>
+    <message>
+        <source>pass</source>
+        <translation>合格</translation>
+    </message>
+    <message>
+        <source>plain text</source>
+        <translation>プレーンテキスト</translation>
+    </message>
+    <message>
+        <source>ready</source>
+        <translation>準備完了</translation>
+    </message>
+    <message>
+        <source>retired</source>
+        <translation>退役済み</translation>
+    </message>
+    <message>
+        <source>revoked</source>
+        <translation>失効済み</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/encryption</name>
+    <message>
+        <source>This value is encrypted. Sign in to read it: %url</source>
+        <translation>この値は暗号化されています。読むにはサインインしてください: %url</translation>
+    </message>
+    <message>
+        <source>Your order %number was received. Its details are kept encrypted; read them after signing in: %url</source>
+        <translation>ご注文 %number を受け付けました。詳細は暗号化して保管されています。サインイン後にご確認ください: %url</translation>
     </message>
 </context>
 </TS>

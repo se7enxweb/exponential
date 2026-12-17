@@ -93,3 +93,6 @@ SELECT setval('expmail_suppression_id_seq', max(id)) , 'expmail_suppression' as 
 SELECT setval('expusernotif_id_seq', max(id)) , 'expusernotif' as tablename FROM expusernotif;
 SELECT setval('expusernotif_delivery_id_seq', max(id)) , 'expusernotif_delivery' as tablename FROM expusernotif_delivery;
 SELECT setval('exp_webhook_endpoint_id_seq', max(id)) , 'exp_webhook_endpoint' as tablename FROM exp_webhook_endpoint;
+SELECT setval('exp_encryption_key_id_seq', max(id)) , 'exp_encryption_key' as tablename FROM exp_encryption_key;
+SELECT setval('exp_encryption_setting_id_seq', max(id)) , 'exp_encryption_setting' as tablename FROM exp_encryption_setting;
+SELECT setval('exp_encryption_audit_id_seq', max(id)) , 'exp_encryption_audit' as tablename FROM exp_encryption_audit;

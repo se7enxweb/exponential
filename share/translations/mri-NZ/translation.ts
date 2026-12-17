@@ -676,6 +676,34 @@
         <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
         <translation>Ina pēhi koe i Āe, ka wehe ēnei āpure i te karaehe. Ka puritia e ngā kiritaki o te API ihirangi me GraphQL hei āpure kua whakakorehia, e pānui ana i te null tae noa ki te tukunga e whai ake nei, kātahi ka ngaro:</translation>
     </message>
+    <message>
+        <source>Encrypt</source>
+        <translation>Whakamuna</translation>
+    </message>
+    <message>
+        <source>Exact match only</source>
+        <translation>He ōrite tika anake</translation>
+    </message>
+    <message>
+        <source>Not indexed</source>
+        <translation>Kāore i te taupūtia</translation>
+    </message>
+    <message>
+        <source>Plain text (the index is not encrypted)</source>
+        <translation>Kuputuhi mārama (kāore te taupū i te whakamunatia)</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Rapu</translation>
+    </message>
+    <message>
+        <source>Store the values of this attribute encrypted. Only users with the policy encryption/decrypt see them; search, sorting and object names do not use them.</source>
+        <translation>Penapena whakamuna ai ngā uara o tēnei āhuatanga. Ko ngā kaiwhakamahi anake kei a rātou te kaupapahere encryption/decrypt ka kite; kāore te rapu, te kōmaka me ngā ingoa ahanoa e whakamahi i aua uara.</translation>
+    </message>
+    <message>
+        <source>What the search index gets of an encrypted value.</source>
+        <translation>Te mea ka riro i te taupū rapu o tētahi uara whakamuna.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>
@@ -15536,6 +15564,14 @@ Kia mōhio: kāore e tangohia te tāutanga o ngā mōkihi.</translation>
     <message>
         <source>What the installation reports to install.exponential.earth, the last report, and the switch.</source>
         <translation>Ngā mea e pūrongotia ana e te tāutanga ki install.exponential.earth, te pūrongo whakamutunga, me te pana.</translation>
+    </message>
+    <message>
+        <source>Encrypted attributes and form submissions, the keys, the drivers, the self-test and the audit.</source>
+        <translation>Ngā āhuatanga me ngā tukunga puka whakamuna, ngā kī, ngā kaiwhakahaere, te whakamātautau-ā-whaiaro me te arotake.</translation>
+    </message>
+    <message>
+        <source>Encryption</source>
+        <translation>Whakamuna</translation>
     </message>
 </context>
 <context>
@@ -55186,6 +55222,14 @@ i tō pūkete.</translation>
         <source>The application %application_name% has requested access to this website on your behalf.</source>
         <translation>Kua tono te tono %application_name% i te urunga ki tēnei paetukutuku mō koe.</translation>
     </message>
+    <message>
+        <source>After you authorize it, you are sent back to %target.</source>
+        <translation>Ka mutu tō whakamana, ka whakahokia koe ki %target.</translation>
+    </message>
+    <message>
+        <source>an app on this device</source>
+        <translation>he taupānga i tēnei pūrere</translation>
+    </message>
 </context>
 <context>
     <name>extension/oauth/authorize</name>
@@ -62152,6 +62196,42 @@ Me whakarerekē koe i te karaehe o te pona mā te whakamahi i te āhei whakawhit
     <message>
         <source>The endpoint URI must be an absolute address, such as https://app.example.com/callback.</source>
         <translation>Me wāhitau tino te URI pūwāhi, pēnei i https://app.example.com/callback.</translation>
+    </message>
+    <message>
+        <source>Client type</source>
+        <translation>Momo kiritaki</translation>
+    </message>
+    <message>
+        <source>Confidential: a server application that keeps a client secret</source>
+        <translation>Matatapu: he taupānga tūmau e pupuri ana i te mea ngaro kiritaki</translation>
+    </message>
+    <message>
+        <source>Public: a mobile, desktop or browser application without a secret</source>
+        <translation>Tūmatanui: he taupānga waea pūkoro, papamahi, pūtirotiro rānei kāore he mea ngaro</translation>
+    </message>
+    <message>
+        <source>A public client has no secret and must sign users in with PKCE (S256). Choose it for apps installed on devices and for single-page web applications. The type cannot be changed later.</source>
+        <translation>Kāore he mea ngaro o tētahi kiritaki tūmatanui, ā, me whakauru e ia ngā kaiwhakamahi mā te PKCE (S256). Kōwhiria mō ngā taupānga kua tāutahia ki ngā pūrere, mō ngā taupānga tukutuku whārangi kotahi hoki. Kāore e taea te huri i te momo ā muri ake.</translation>
+    </message>
+    <message>
+        <source>Leave empty for a random identifier. A public application that is the same everywhere, such as the Exponential App, uses a fixed one (exponential-app): 3 to 64 letters, digits, dots, hyphens or underscores.</source>
+        <translation>Waiho kia piako mō tētahi pūtohu matapōkere. Ka whakamahi tētahi taupānga tūmatanui e ōrite ana ki ngā wāhi katoa, pērā i te Exponential App, i tētahi pūtohu pūmau (exponential-app): 3 ki te 64 pū, mati, ira, tohuhono, raina-ā-raro rānei.</translation>
+    </message>
+    <message>
+        <source>Redirect URIs</source>
+        <translation>Ngā URI tukuatu anō</translation>
+    </message>
+    <message>
+        <source>One address per line. Authorization codes and tokens are only ever sent to one of these addresses, compared exactly; an http address on 127.0.0.1 or [::1] matches with any port (desktop applications). A public client may use https, a loopback address or a scheme in reverse domain order, such as com.example.app:/oauth/callback.</source>
+        <translation>Kotahi wāhitau i ia rārangi. Ka tukuna ngā waehere whakamana me ngā tohu ki tētahi anake o ēnei wāhitau, ka whakatairitea tōtika; ka ōrite tētahi wāhitau http i 127.0.0.1, i [::1] rānei ki tētahi tauranga (ngā taupānga papamahi). Ka taea e tētahi kiritaki tūmatanui te whakamahi i te https, i tētahi wāhitau loopback, i tētahi kaupapa i te raupapa rohe kōaro rānei, pērā i te com.example.app:/oauth/callback.</translation>
+    </message>
+    <message>
+        <source>None: a public client (PKCE with S256)</source>
+        <translation>Kore: he kiritaki tūmatanui (PKCE me S256)</translation>
+    </message>
+    <message>
+        <source>Name the application, choose its type and give the addresses it receives users back at after they authorized it. Its client identifier and, for a confidential client, its secret are made when you store it, and shown on its page.</source>
+        <translation>Tapaina te taupānga, kōwhiria tōna momo, ā, tukuna ngā wāhitau ka whakahokia atu ai e ia ngā kaiwhakamahi i muri i tā rātou whakamana. Ka hangaia tōna pūtohu kiritaki, ā, mō tētahi kiritaki matatapu, tōna mea ngaro hoki ina penapena koe, ā, ka whakaaturia ki tōna whārangi.</translation>
     </message>
 </context>
 <context>
@@ -87949,6 +88029,580 @@ Me whakarerekē koe i te karaehe o te pona mā te whakamahi i te āhei whakawhit
     <message>
         <source>The setting could not be written to %file.</source>
         <translation>Kāore i taea te tuhi i te tautuhinga ki %file.</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/encryption</name>
+    <message>
+        <source>%count checks failed</source>
+        <translation>%count arowhai i rahua</translation>
+    </message>
+    <message>
+        <source>%count orders wait: ./console exp:encryption:shop:reencrypt --shop=%siteaccess --apply</source>
+        <translation>%count ota e tatari ana: ./console exp:encryption:shop:reencrypt --shop=%siteaccess --apply</translation>
+    </message>
+    <message>
+        <source>%count orders were rewritten.</source>
+        <translation>I tuhia anōtia ngā ota %count.</translation>
+    </message>
+    <message>
+        <source>%count records</source>
+        <translation>%count pūkete</translation>
+    </message>
+    <message>
+        <source>%days days</source>
+        <translation>%days rā</translation>
+    </message>
+    <message>
+        <source>A notice with a link</source>
+        <translation>He pānui me tētahi hono</translation>
+    </message>
+    <message>
+        <source>Account data: name, e-mail, addresses, phone, company, VAT id</source>
+        <translation>Raraunga pūkete: ingoa, īmēra, ngā wāhitau, waea, kamupene, tau tāke</translation>
+    </message>
+    <message>
+        <source>Add a public key</source>
+        <translation>Tāpiri kī tūmatanui</translation>
+    </message>
+    <message>
+        <source>Add the key</source>
+        <translation>Tāpiri te kī</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Katoa</translation>
+    </message>
+    <message>
+        <source>An OpenPGP public key block, an SSH public key line (ssh-ed25519 or ssh-rsa) or an X.509 certificate (PEM). Never a private key.</source>
+        <translation>He paraka kī tūmatanui OpenPGP, he rārangi kī tūmatanui SSH (ssh-ed25519, ssh-rsa rānei) he tiwhikete X.509 (PEM) rānei. Kaua rawa he kī tūmataiti.</translation>
+    </message>
+    <message>
+        <source>As rendered</source>
+        <translation>Pērā i te whakaatu</translation>
+    </message>
+    <message>
+        <source>Attribute</source>
+        <translation>Āhuatanga</translation>
+    </message>
+    <message>
+        <source>Audit</source>
+        <translation>Arotake</translation>
+    </message>
+    <message>
+        <source>Back up the secret store key</source>
+        <translation>Tāruatia te kī o te pātaka muna</translation>
+    </message>
+    <message>
+        <source>Check</source>
+        <translation>Arowhai</translation>
+    </message>
+    <message>
+        <source>Choose a driver and a kind of key.</source>
+        <translation>Kōwhiria he kaiwhakahaere me tētahi momo kī.</translation>
+    </message>
+    <message>
+        <source>Choose the kind of key and paste its public part.</source>
+        <translation>Kōwhiria te momo kī ka whakapiri i tōna wāhanga tūmatanui.</translation>
+    </message>
+    <message>
+        <source>Class</source>
+        <translation>Karaehe</translation>
+    </message>
+    <message>
+        <source>Class attributes, form submissions and values of extensions stored encrypted, readable only with the policy encryption/decrypt. The keys live in the secret store.</source>
+        <translation>Ko ngā āhuatanga karaehe, ngā tukunga puka me ngā uara o ngā toronga ka penapenatia whakamuna, ka taea anake te pānui mā te kaupapahere encryption/decrypt. Kei te pātaka muna ngā kī.</translation>
+    </message>
+    <message>
+        <source>Context</source>
+        <translation>Horopaki</translation>
+    </message>
+    <message>
+        <source>Create the tables</source>
+        <translation>Waihanga i ngā ripanga</translation>
+    </message>
+    <message>
+        <source>Default driver</source>
+        <translation>Kaiwhakahaere taunoa</translation>
+    </message>
+    <message>
+        <source>Detail</source>
+        <translation>Taipitopito</translation>
+    </message>
+    <message>
+        <source>Does</source>
+        <translation>Ka mahi</translation>
+    </message>
+    <message>
+        <source>Driver</source>
+        <translation>Kaiwhakahaere</translation>
+    </message>
+    <message>
+        <source>Drivers</source>
+        <translation>Ngā kaiwhakahaere</translation>
+    </message>
+    <message>
+        <source>E-mail search</source>
+        <translation>Rapu īmēra</translation>
+    </message>
+    <message>
+        <source>Encrypt the orders of this siteaccess</source>
+        <translation>Whakamuna i ngā ota o tēnei urunga pae</translation>
+    </message>
+    <message>
+        <source>Encrypted class attributes</source>
+        <translation>Ngā āhuatanga karaehe whakamuna</translation>
+    </message>
+    <message>
+        <source>Encryption</source>
+        <translation>Whakamuna</translation>
+    </message>
+    <message>
+        <source>Encryption audit</source>
+        <translation>Arotake whakamuna</translation>
+    </message>
+    <message>
+        <source>Enter your password to change the shop encryption.</source>
+        <translation>Tāurua tō kupuhipa hei huri i te whakamuna o te toa.</translation>
+    </message>
+    <message>
+        <source>Every check passed</source>
+        <translation>I paahitia ngā arowhai katoa</translation>
+    </message>
+    <message>
+        <source>Exact match only (customer list and lookups keep working)</source>
+        <translation>He ōrite tika anake (ka mahi tonu te rārangi kiritaki me ngā rapunga)</translation>
+    </message>
+    <message>
+        <source>Extra data of the account handler</source>
+        <translation>Raraunga tāpiri o te kaiwhakahaere pūkete</translation>
+    </message>
+    <message>
+        <source>Fields</source>
+        <translation>Ngā āpure</translation>
+    </message>
+    <message>
+        <source>Fingerprint</source>
+        <translation>Matimati</translation>
+    </message>
+    <message>
+        <source>Id</source>
+        <translation>ID</translation>
+    </message>
+    <message>
+        <source>If I switch it off: yes, decrypt the stored orders of this siteaccess</source>
+        <translation>Ki te whakawetoa e au: āe, wetewetea ngā ota kua penapenatia o tēnei urunga pae</translation>
+    </message>
+    <message>
+        <source>Key</source>
+        <translation>Kī</translation>
+    </message>
+    <message>
+        <source>Key pair</source>
+        <translation>Takirua kī</translation>
+    </message>
+    <message>
+        <source>Keys</source>
+        <translation>Ngā kī</translation>
+    </message>
+    <message>
+        <source>Keys made, settings changed, values re-encrypted, and a summary of the decryptions of each request. Never a value, a key or an envelope. The same lines are in %file.</source>
+        <translation>Ngā kī i hangaia, ngā tautuhinga i hurihia, ngā uara i whakamunatia anō, me tētahi whakarāpopototanga o ngā wetewete o ia tono. Kāore rawa he uara, he kī, he kōpaki rānei. Kei %file anō ngā rārangi ōrite.</translation>
+    </message>
+    <message>
+        <source>Kind</source>
+        <translation>Momo</translation>
+    </message>
+    <message>
+        <source>Label</source>
+        <translation>Tapanga</translation>
+    </message>
+    <message>
+        <source>Made</source>
+        <translation>I hangaia</translation>
+    </message>
+    <message>
+        <source>Make a key</source>
+        <translation>Hanga kī</translation>
+    </message>
+    <message>
+        <source>Make the key</source>
+        <translation>Hanga te kī</translation>
+    </message>
+    <message>
+        <source>My encryption keys</source>
+        <translation>Aku kī whakamuna</translation>
+    </message>
+    <message>
+        <source>No class attribute is encrypted yet.</source>
+        <translation>Kāore anō he āhuatanga karaehe kia whakamunatia.</translation>
+    </message>
+    <message>
+        <source>No key yet. The site key is made on the first encryption.</source>
+        <translation>Kāore anō he kī. Ka hangaia te kī pae i te whakamuna tuatahi.</translation>
+    </message>
+    <message>
+        <source>No record yet.</source>
+        <translation>Kāore anō he pūkete.</translation>
+    </message>
+    <message>
+        <source>Not a public key of that kind.</source>
+        <translation>Ehara i te kī tūmatanui o taua momo.</translation>
+    </message>
+    <message>
+        <source>Not kept</source>
+        <translation>Kāore i puritia</translation>
+    </message>
+    <message>
+        <source>Noted: the secret store key is backed up.</source>
+        <translation>Kua tuhia: kua tāruatia te kī o te pātaka muna.</translation>
+    </message>
+    <message>
+        <source>Operation</source>
+        <translation>Mahinga</translation>
+    </message>
+    <message>
+        <source>Option texts of basket and order items (e.g. an engraving)</source>
+        <translation>Ngā kuputuhi kōwhiringa o ngā tūemi kete me ngā tūemi ota (hei tauira, he whakairo)</translation>
+    </message>
+    <message>
+        <source>Order mails</source>
+        <translation>Ngā īmēra ota</translation>
+    </message>
+    <message>
+        <source>Order mails to receivers without a key</source>
+        <translation>Ngā īmēra ota ki ngā kaiwhiwhi kāore he kī</translation>
+    </message>
+    <message>
+        <source>Owner</source>
+        <translation>Kaipupuri</translation>
+    </message>
+    <message>
+        <source>PHP</source>
+        <translation>PHP</translation>
+    </message>
+    <message>
+        <source>Pages with decrypted values</source>
+        <translation>Ngā whārangi me ngā uara kua wetewetea</translation>
+    </message>
+    <message>
+        <source>Public key</source>
+        <translation>Kī tūmatanui</translation>
+    </message>
+    <message>
+        <source>Remove personal data after (days, 0: keep)</source>
+        <translation>Mukua ngā raraunga whaiaro i muri i (ngā rā, 0: puritia)</translation>
+    </message>
+    <message>
+        <source>Result</source>
+        <translation>Hua</translation>
+    </message>
+    <message>
+        <source>Retention</source>
+        <translation>Puritanga</translation>
+    </message>
+    <message>
+        <source>Retire</source>
+        <translation>Whakamutu</translation>
+    </message>
+    <message>
+        <source>Revoke</source>
+        <translation>Whakakore</translation>
+    </message>
+    <message>
+        <source>Run the self-test</source>
+        <translation>Whakahaere i te whakamātautau-ā-whaiaro</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Tiaki</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Rapu</translation>
+    </message>
+    <message>
+        <source>Secret</source>
+        <translation>Muna</translation>
+    </message>
+    <message>
+        <source>Secret parts are in the secret store and never shown. A retired key still decrypts what it encrypted.</source>
+        <translation>Kei te pātaka muna ngā wāhanga muna, ā, kāore rawa e whakaaturia. Ka wetewete tonu tētahi kī kua whakamutua i ngā mea i whakamunatia e ia.</translation>
+    </message>
+    <message>
+        <source>Secret store</source>
+        <translation>Pātaka muna</translation>
+    </message>
+    <message>
+        <source>Secret: encrypts and decrypts (the site key). Key pair: anyone with the public part encrypts, only this site decrypts. Signing: signatures.</source>
+        <translation>Muna: ka whakamuna, ka wetewete (te kī pae). Takirua kī: ka whakamuna te tangata kei a ia te wāhanga tūmatanui, ko tēnei pae anake ka wetewete. Hainatanga: ngā waitohu.</translation>
+    </message>
+    <message>
+        <source>Self-test</source>
+        <translation>Whakamātautau-ā-whaiaro</translation>
+    </message>
+    <message>
+        <source>Setup</source>
+        <translation>Whakaritenga</translation>
+    </message>
+    <message>
+        <source>Shop encryption</source>
+        <translation>Whakamuna toa</translation>
+    </message>
+    <message>
+        <source>Shop encryption of %siteaccess</source>
+        <translation>Whakamuna toa o %siteaccess</translation>
+    </message>
+    <message>
+        <source>Signing</source>
+        <translation>Hainatanga</translation>
+    </message>
+    <message>
+        <source>Site key</source>
+        <translation>Kī pae</translation>
+    </message>
+    <message>
+        <source>Siteaccess</source>
+        <translation>Urunga pae</translation>
+    </message>
+    <message>
+        <source>Siteaccesses</source>
+        <translation>Ngā urunga pae</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Tūnga</translation>
+    </message>
+    <message>
+        <source>Switching off decrypts the stored orders of %siteaccess. Tick the confirmation to do it.</source>
+        <translation>Mā te whakaweto ka wetewetea ngā ota kua penapenatia o %siteaccess. Tohua te whakaūnga hei mahi i tēnei.</translation>
+    </message>
+    <message>
+        <source>Switching on encrypts the existing orders too, in the background when the job queue runs. Payment gateways and order mails get the order before it is stored.</source>
+        <translation>Mā te whakakā ka whakamunatia anō ngā ota o nāianei, i muri i te tirohanga ina whakahaerehia te rārangi mahi. Ka whiwhi ngā kuaha utu me ngā īmēra ota i te ota i mua i tōna penapenatanga.</translation>
+    </message>
+    <message>
+        <source>Tables are missing</source>
+        <translation>Kei te ngaro ētahi ripanga</translation>
+    </message>
+    <message>
+        <source>That is a private key. Paste only the public key; keep the private key to yourself.</source>
+        <translation>He kī tūmataiti tēnā. Whakapiria te kī tūmatanui anake; puritia te kī tūmataiti ki a koe anō.</translation>
+    </message>
+    <message>
+        <source>The encryption system needs its tables and the secret store. ./console exp:upgrade --apply creates them, or:</source>
+        <translation>Me whai te pūnaha whakamuna i ōna ripanga me te pātaka muna. Mā ./console exp:upgrade --apply e waihanga, mā tēnei rānei:</translation>
+    </message>
+    <message>
+        <source>The existing orders are rewritten in the background (Setup &gt; Job queue).</source>
+        <translation>Ka tuhia anōtia ngā ota o nāianei i muri i te tirohanga (Whakaritenga &gt; Rārangi mahi).</translation>
+    </message>
+    <message>
+        <source>The key %id is retired: it still decrypts what it encrypted, nothing new is encrypted with it.</source>
+        <translation>Kua whakamutua te kī %id: ka wetewete tonu i ngā mea i whakamunatia e ia, kāore he mea hou e whakamunatia ki a ia.</translation>
+    </message>
+    <message>
+        <source>The key %id was added.</source>
+        <translation>Kua tāpirihia te kī %id.</translation>
+    </message>
+    <message>
+        <source>The key %id was made. Its secret part is in the secret store: back up the secret store key with the database.</source>
+        <translation>Kua hangaia te kī %id. Kei te pātaka muna tōna wāhanga muna: tāruatia te kī o te pātaka muna me te pātengi raraunga.</translation>
+    </message>
+    <message>
+        <source>The key %id was revoked: nothing is encrypted to it any more.</source>
+        <translation>Kua whakakorea te kī %id: kāore he mea e whakamunatia ki a ia ā muri ake nei.</translation>
+    </message>
+    <message>
+        <source>The key %key was made automatically. Every encrypted value depends on the secret store key (EXP_SECRET_KEY or var/secrets/exp_secret.key): keep a copy of it with every database backup, in a safe place of its own.</source>
+        <translation>I hangaia aunoatia te kī %key. Ka whakawhirinaki ia uara whakamuna ki te kī o te pātaka muna (EXP_SECRET_KEY, var/secrets/exp_secret.key rānei): puritia he tārua ki ia tāruarua pātengi raraunga, ki tētahi wāhi haumaru motuhake.</translation>
+    </message>
+    <message>
+        <source>The key could not be kept.</source>
+        <translation>Kāore i taea te pupuri i te kī.</translation>
+    </message>
+    <message>
+        <source>The key could not be made: %reason</source>
+        <translation>Kāore i taea te hanga i te kī: %reason</translation>
+    </message>
+    <message>
+        <source>The key is backed up</source>
+        <translation>Kua tāruatia te kī</translation>
+    </message>
+    <message>
+        <source>The personal data of the orders of a shop siteaccess stored encrypted under its own key. Off by default; one switch per siteaccess.</source>
+        <translation>Ko ngā raraunga whaiaro o ngā ota o tētahi urunga pae toa ka penapenatia whakamuna ki raro i tōna ake kī. Kua weto hei taunoa; kotahi te pana mō ia urunga pae.</translation>
+    </message>
+    <message>
+        <source>The settings could not be written: %reason</source>
+        <translation>Kāore i taea te tuhi i ngā tautuhinga: %reason</translation>
+    </message>
+    <message>
+        <source>The shop encryption of %siteaccess was saved.</source>
+        <translation>Kua tiakina te whakamuna toa o %siteaccess.</translation>
+    </message>
+    <message>
+        <source>The siteaccess’s own key (made on first use)</source>
+        <translation>Te kī ake o te urunga pae (ka hangaia i te whakamahinga tuatahi)</translation>
+    </message>
+    <message>
+        <source>The table exp_encryption_audit is missing: ./console exp:upgrade --apply.</source>
+        <translation>Kei te ngaro te ripanga exp_encryption_audit: ./console exp:upgrade --apply.</translation>
+    </message>
+    <message>
+        <source>The tables were created.</source>
+        <translation>Kua waihangatia ngā ripanga.</translation>
+    </message>
+    <message>
+        <source>Tick the box beside the key to retire it.</source>
+        <translation>Tohua te pouaka i te taha o te kī hei whakamutu i a ia.</translation>
+    </message>
+    <message>
+        <source>Time</source>
+        <translation>Wā</translation>
+    </message>
+    <message>
+        <source>Turned on with the Encrypt checkbox of the class edit. ./console exp:encryption:reencrypt --class-attribute=&lt;id&gt; --apply encrypts the values stored before.</source>
+        <translation>Ka whakakāngia mā te pouaka tohu “Whakamuna” o te whakatika karaehe. Ka whakamuna a ./console exp:encryption:reencrypt --class-attribute=&lt;id&gt; --apply i ngā uara i penapenatia i mua.</translation>
+    </message>
+    <message>
+        <source>User</source>
+        <translation>Kaiwhakamahi</translation>
+    </message>
+    <message>
+        <source>Uses</source>
+        <translation>Ka whakamahi</translation>
+    </message>
+    <message>
+        <source>Values</source>
+        <translation>Ngā uara</translation>
+    </message>
+    <message>
+        <source>When</source>
+        <translation>Āhea</translation>
+    </message>
+    <message>
+        <source>Yes, retire %id</source>
+        <translation>Āe, whakamutua %id</translation>
+    </message>
+    <message>
+        <source>You have no key yet.</source>
+        <translation>Kāore anō ō kī.</translation>
+    </message>
+    <message>
+        <source>Your password (verify it’s you)</source>
+        <translation>Tō kupuhipa (whakaū ko koe tēnei)</translation>
+    </message>
+    <message>
+        <source>Your public keys: mail and values for you are encrypted to them, and only you can read them with your private key.</source>
+        <translation>Ō kī tūmatanui: ka whakamunatia ki ēnei ngā īmēra me ngā uara mōu, ā, ko koe anake ka taea te pānui mā tō kī tūmataiti.</translation>
+    </message>
+    <message>
+        <source>active</source>
+        <translation>hohe</translation>
+    </message>
+    <message>
+        <source>and the table exp_encryption_audit</source>
+        <translation>me te ripanga exp_encryption_audit</translation>
+    </message>
+    <message>
+        <source>as rendered</source>
+        <translation>pērā i te whakaatu</translation>
+    </message>
+    <message>
+        <source>available</source>
+        <translation>e wātea ana</translation>
+    </message>
+    <message>
+        <source>cached like any page</source>
+        <translation>ka keteroki pērā i ētahi atu whārangi</translation>
+    </message>
+    <message>
+        <source>encrypted or notice</source>
+        <translation>kua whakamunatia, he pānui rānei</translation>
+    </message>
+    <message>
+        <source>exact match only</source>
+        <translation>he ōrite tika anake</translation>
+    </message>
+    <message>
+        <source>fail</source>
+        <translation>rahua</translation>
+    </message>
+    <message>
+        <source>kept</source>
+        <translation>kua puritia</translation>
+    </message>
+    <message>
+        <source>kept by no cache</source>
+        <translation>kāore e puritia e tētahi keteroki</translation>
+    </message>
+    <message>
+        <source>kept by the browser only</source>
+        <translation>ka puritia e te pūtirotiro anake</translation>
+    </message>
+    <message>
+        <source>key file</source>
+        <translation>kōnae kī</translation>
+    </message>
+    <message>
+        <source>made on the first encryption</source>
+        <translation>ka hangaia i te whakamuna tuatahi</translation>
+    </message>
+    <message>
+        <source>missing</source>
+        <translation>kei te ngaro</translation>
+    </message>
+    <message>
+        <source>not available</source>
+        <translation>kāore e wātea ana</translation>
+    </message>
+    <message>
+        <source>not indexed</source>
+        <translation>kāore i te taupūtia</translation>
+    </message>
+    <message>
+        <source>off</source>
+        <translation>weto</translation>
+    </message>
+    <message>
+        <source>off: nothing new is encrypted</source>
+        <translation>weto: kāore he mea hou e whakamunatia</translation>
+    </message>
+    <message>
+        <source>on</source>
+        <translation>kā</translation>
+    </message>
+    <message>
+        <source>pass</source>
+        <translation>paahi</translation>
+    </message>
+    <message>
+        <source>plain text</source>
+        <translation>kuputuhi mārama</translation>
+    </message>
+    <message>
+        <source>ready</source>
+        <translation>kua rite</translation>
+    </message>
+    <message>
+        <source>retired</source>
+        <translation>kua whakamutua</translation>
+    </message>
+    <message>
+        <source>revoked</source>
+        <translation>kua whakakorea</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/encryption</name>
+    <message>
+        <source>This value is encrypted. Sign in to read it: %url</source>
+        <translation>Kua whakamunatia tēnei uara. Takiuru kia pānuitia: %url</translation>
+    </message>
+    <message>
+        <source>Your order %number was received. Its details are kept encrypted; read them after signing in: %url</source>
+        <translation>Kua tae mai tō ota %number. Kei te puritia whakamunatia ōna taipitopito; pānuitia i muri i te takiuru: %url</translation>
     </message>
 </context>
 </TS>

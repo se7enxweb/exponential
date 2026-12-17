@@ -55,6 +55,11 @@ $def->properties['code_challenge_method']->columnName   = 'code_challenge_method
 $def->properties['code_challenge_method']->propertyName = 'code_challenge_method';
 $def->properties['code_challenge_method']->propertyType = ezcPersistentObjectProperty::PHP_TYPE_STRING;
 
+$def->properties['redirect_uri']               = new ezcPersistentObjectProperty();
+$def->properties['redirect_uri']->columnName   = 'redirect_uri';
+$def->properties['redirect_uri']->propertyName = 'redirect_uri';
+$def->properties['redirect_uri']->propertyType = ezcPersistentObjectProperty::PHP_TYPE_STRING;
+
 return $def;
 
 ?>

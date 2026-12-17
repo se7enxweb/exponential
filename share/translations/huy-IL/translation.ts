@@ -677,6 +677,34 @@
         <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
         <translation>כד מחיתון על טבא, הלין חקלא נפקין מן זנא. לקוחי ד API דמליותא וד GraphQL נטרין להון כחקלא עתיקא דקרן null עד הפקתא דבתרה, ובתר כן אזלין:</translation>
     </message>
+    <message>
+        <source>Encrypt</source>
+        <translation>סטמא</translation>
+    </message>
+    <message>
+        <source>Exact match only</source>
+        <translation>שויותא גמירתא בלחוד</translation>
+    </message>
+    <message>
+        <source>Not indexed</source>
+        <translation>לא כתיב בפנקסא</translation>
+    </message>
+    <message>
+        <source>Plain text (the index is not encrypted)</source>
+        <translation>כתבא פשיטא (פנקסא לא סטים)</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>בציא</translation>
+    </message>
+    <message>
+        <source>Store the values of this attribute encrypted. Only users with the policy encryption/decrypt see them; search, sorting and object names do not use them.</source>
+        <translation>נטרא דטימא דהדא דיליותא סטימא. מפלחנא דאית להון פוקדנא encryption/decrypt בלחוד חזין להון; בציא, סדורא ושמהא דצביאתא לא משתמשין בהון.</translation>
+    </message>
+    <message>
+        <source>What the search index gets of an encrypted value.</source>
+        <translation>מנא נסב פנקסא דבציא מן טימא סטימא.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>
@@ -15537,6 +15565,14 @@ Note: The packages will not be uninstalled.</source>
     <message>
         <source>What the installation reports to install.exponential.earth, the last report, and the switch.</source>
         <translation>מא דהתקנתא מדווחא ל install.exponential.earth, דיווחא בתראה ומתגא.</translation>
+    </message>
+    <message>
+        <source>Encrypted attributes and form submissions, the keys, the drivers, the self-test and the audit.</source>
+        <translation>דיליותא וטופסא משדרא סטימא, קלידא, מנהגנא, בוחרנא דנפשה ובוקיא.</translation>
+    </message>
+    <message>
+        <source>Encryption</source>
+        <translation>סטמא</translation>
     </message>
 </context>
 <context>
@@ -55187,6 +55223,14 @@ your account.</source>
         <source>The application %application_name% has requested access to this website on your behalf.</source>
         <translation>תטביקא %application_name% בעא מעלנא לאתרא הנא בתרינותכון.</translation>
     </message>
+    <message>
+        <source>After you authorize it, you are sent back to %target.</source>
+        <translation>בתר דשוררת לה, מהפכין לך ל%target.</translation>
+    </message>
+    <message>
+        <source>an app on this device</source>
+        <translation>תטביקא על הנא מאנא</translation>
+    </message>
 </context>
 <context>
     <name>extension/oauth/authorize</name>
@@ -62161,6 +62205,42 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>The endpoint URI must be an absolute address, such as https://app.example.com/callback.</source>
         <translation>מונעא דנוקזא דסופא צביא דנהוא מונעא גמירא, איך https://app.example.com/callback.</translation>
+    </message>
+    <message>
+        <source>Client type</source>
+        <translation>גנסא דלוקילא</translation>
+    </message>
+    <message>
+        <source>Confidential: a server application that keeps a client secret</source>
+        <translation>כסיא: תטביקא דשמשא דנטר רזא דלוקילא</translation>
+    </message>
+    <message>
+        <source>Public: a mobile, desktop or browser application without a secret</source>
+        <translation>גליא: תטביקא דמובייל, דמכתבא או דמבצינא דלית לה רזא</translation>
+    </message>
+    <message>
+        <source>A public client has no secret and must sign users in with PKCE (S256). Choose it for apps installed on devices and for single-page web applications. The type cannot be changed later.</source>
+        <translation>לוקילא גליא לית לה רזא ואית לה למעלו מפלחנא בPKCE ‏(S256). גביה לתטביקא דמתתקנין על מאני ולתטביקא דוב דחד דפא. גנסא לא משתחלף בתר הכין.</translation>
+    </message>
+    <message>
+        <source>Leave empty for a random identifier. A public application that is the same everywhere, such as the Exponential App, uses a fixed one (exponential-app): 3 to 64 letters, digits, dots, hyphens or underscores.</source>
+        <translation>שבוק סריקא למשודענא דגדשא. תטביקא גליא דשויא בכל דוך, איך Exponential App, משמשא במשודענא קביעא (exponential-app): מן 3 עד 64 אתוותא, מנינא, נקזא, סרטא או סרטא תחתיא.</translation>
+    </message>
+    <message>
+        <source>Redirect URIs</source>
+        <translation>URI דהפכא</translation>
+    </message>
+    <message>
+        <source>One address per line. Authorization codes and tokens are only ever sent to one of these addresses, compared exactly; an http address on 127.0.0.1 or [::1] matches with any port (desktop applications). A public client may use https, a loopback address or a scheme in reverse domain order, such as com.example.app:/oauth/callback.</source>
+        <translation>חד מונעא בכל שורא. רמזא דשולטנא וטוקנא משתדרין לחד מן הלין מונעא בלחוד, מתפחמין בחתיתותא; מונעא http על 127.0.0.1 או [::1] שוא עם כל פורט (תטביקא דמכתבא). לוקילא גליא מצי לשמשא בhttps, במונעא loopback או בסכמא בסדרא הפיכא דדומין, איך com.example.app:/oauth/callback.</translation>
+    </message>
+    <message>
+        <source>None: a public client (PKCE with S256)</source>
+        <translation>לא חד: לוקילא גליא (PKCE עם S256)</translation>
+    </message>
+    <message>
+        <source>Name the application, choose its type and give the addresses it receives users back at after they authorized it. Its client identifier and, for a confidential client, its secret are made when you store it, and shown on its page.</source>
+        <translation>שמא הב לתטביקא, גביה גנסה והב מונעא דלותהון מהפכא למפלחנא בתר דשליטו לה. משודענא דלוקילא דילה, ולוקילא כסיא רזא דילה, מתעבדין כד נטרת לה, ומתחזין בדפא דילה.</translation>
     </message>
 </context>
 <context>
@@ -87958,6 +88038,580 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>The setting could not be written to %file.</source>
         <translation>לא אפשר למכתב הגדרתא ל %file.</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/encryption</name>
+    <message>
+        <source>%count checks failed</source>
+        <translation>%count בוחרנא נפלו</translation>
+    </message>
+    <message>
+        <source>%count orders wait: ./console exp:encryption:shop:reencrypt --shop=%siteaccess --apply</source>
+        <translation>%count טלבתא מסכין: ./console exp:encryption:shop:reencrypt --shop=%siteaccess --apply</translation>
+    </message>
+    <message>
+        <source>%count orders were rewritten.</source>
+        <translation>%count טלבתא אתכתבו מן דרישא.</translation>
+    </message>
+    <message>
+        <source>%count records</source>
+        <translation>%count רשמא</translation>
+    </message>
+    <message>
+        <source>%days days</source>
+        <translation>%days יומין</translation>
+    </message>
+    <message>
+        <source>A notice with a link</source>
+        <translation>מודעתא עם אסורא</translation>
+    </message>
+    <message>
+        <source>Account data: name, e-mail, addresses, phone, company, VAT id</source>
+        <translation>ידעתא דחושבנא: שמא, ברידא, דוכתא, טלפון, חברותא, מנינא דמכסא</translation>
+    </message>
+    <message>
+        <source>Add a public key</source>
+        <translation>תוספתא דקלידא גליא</translation>
+    </message>
+    <message>
+        <source>Add the key</source>
+        <translation>תוספתא דקלידא</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>כלהון</translation>
+    </message>
+    <message>
+        <source>An OpenPGP public key block, an SSH public key line (ssh-ed25519 or ssh-rsa) or an X.509 certificate (PEM). Never a private key.</source>
+        <translation>פלגא דקלידא גליא דOpenPGP, שורתא דקלידא גליא דSSH (ssh-ed25519 או ssh-rsa) או שטרא דX.509 (PEM). לעלם לא קלידא יחידיא.</translation>
+    </message>
+    <message>
+        <source>As rendered</source>
+        <translation>איך דמתחזא</translation>
+    </message>
+    <message>
+        <source>Attribute</source>
+        <translation>דיליותא</translation>
+    </message>
+    <message>
+        <source>Audit</source>
+        <translation>בוקיא</translation>
+    </message>
+    <message>
+        <source>Back up the secret store key</source>
+        <translation>נטרתא דקלידא דבית גנזא דרזא</translation>
+    </message>
+    <message>
+        <source>Check</source>
+        <translation>בחרא</translation>
+    </message>
+    <message>
+        <source>Choose a driver and a kind of key.</source>
+        <translation>גבון מנהגנא וגנסא דקלידא.</translation>
+    </message>
+    <message>
+        <source>Choose the kind of key and paste its public part.</source>
+        <translation>גבון גנסא דקלידא ודבקון פלגא גליא דילה.</translation>
+    </message>
+    <message>
+        <source>Class</source>
+        <translation>זנא</translation>
+    </message>
+    <message>
+        <source>Class attributes, form submissions and values of extensions stored encrypted, readable only with the policy encryption/decrypt. The keys live in the secret store.</source>
+        <translation>דיליותא דזנא, טופסא משדרא וטימא דתוספתא נטירא סטימא, מתקריין בפוקדנא encryption/decrypt בלחוד. קלידא שרין בבית גנזא דרזא.</translation>
+    </message>
+    <message>
+        <source>Context</source>
+        <translation>סיקא</translation>
+    </message>
+    <message>
+        <source>Create the tables</source>
+        <translation>בניינא דלוחא</translation>
+    </message>
+    <message>
+        <source>Default driver</source>
+        <translation>מנהגנא דמן שוריא</translation>
+    </message>
+    <message>
+        <source>Detail</source>
+        <translation>פרישותא</translation>
+    </message>
+    <message>
+        <source>Does</source>
+        <translation>עבד</translation>
+    </message>
+    <message>
+        <source>Driver</source>
+        <translation>מנהגנא</translation>
+    </message>
+    <message>
+        <source>Drivers</source>
+        <translation>מנהגנא</translation>
+    </message>
+    <message>
+        <source>E-mail search</source>
+        <translation>בציא דברידא</translation>
+    </message>
+    <message>
+        <source>Encrypt the orders of this siteaccess</source>
+        <translation>סטמא דטלבתא דהנא מעלנא דאתרא</translation>
+    </message>
+    <message>
+        <source>Encrypted class attributes</source>
+        <translation>דיליותא דזנא סטימא</translation>
+    </message>
+    <message>
+        <source>Encryption</source>
+        <translation>סטמא</translation>
+    </message>
+    <message>
+        <source>Encryption audit</source>
+        <translation>בוקיא דסטמא</translation>
+    </message>
+    <message>
+        <source>Enter your password to change the shop encryption.</source>
+        <translation>עלון מלתא דעברא דילוכון למשחלפו סטמא דחנותא.</translation>
+    </message>
+    <message>
+        <source>Every check passed</source>
+        <translation>כל בוחרנא עבר</translation>
+    </message>
+    <message>
+        <source>Exact match only (customer list and lookups keep working)</source>
+        <translation>שויותא גמירתא בלחוד (רשימתא דזבונא ובציא פלחין)</translation>
+    </message>
+    <message>
+        <source>Extra data of the account handler</source>
+        <translation>ידעתא יתירתא דמדברנא דחושבנא</translation>
+    </message>
+    <message>
+        <source>Fields</source>
+        <translation>חקלא</translation>
+    </message>
+    <message>
+        <source>Fingerprint</source>
+        <translation>רושמא דצבעא</translation>
+    </message>
+    <message>
+        <source>Id</source>
+        <translation>מנינא</translation>
+    </message>
+    <message>
+        <source>If I switch it off: yes, decrypt the stored orders of this siteaccess</source>
+        <translation>אן בטלית לה: אין, שריא דסטמא דטלבתא נטירא דהנא מעלנא דאתרא</translation>
+    </message>
+    <message>
+        <source>Key</source>
+        <translation>קלידא</translation>
+    </message>
+    <message>
+        <source>Key pair</source>
+        <translation>זוגא דקלידא</translation>
+    </message>
+    <message>
+        <source>Keys</source>
+        <translation>קלידא</translation>
+    </message>
+    <message>
+        <source>Keys made, settings changed, values re-encrypted, and a summary of the decryptions of each request. Never a value, a key or an envelope. The same lines are in %file.</source>
+        <translation>קלידא דאתעבדו, טויבא דאשתחלפו, טימא דאסתטמו מן דרישא, ופסקא דשריא דסטמא דכל שאלתא. לעלם לא טימא, קלידא או כרכא. הלין שורתא איתיהין בגו %file.</translation>
+    </message>
+    <message>
+        <source>Kind</source>
+        <translation>גנסא</translation>
+    </message>
+    <message>
+        <source>Label</source>
+        <translation>אתא</translation>
+    </message>
+    <message>
+        <source>Made</source>
+        <translation>אתעבד</translation>
+    </message>
+    <message>
+        <source>Make a key</source>
+        <translation>עבדא דקלידא</translation>
+    </message>
+    <message>
+        <source>Make the key</source>
+        <translation>עבדא דהנא קלידא</translation>
+    </message>
+    <message>
+        <source>My encryption keys</source>
+        <translation>קלידא דסטמא דילי</translation>
+    </message>
+    <message>
+        <source>No class attribute is encrypted yet.</source>
+        <translation>עדכיל לא סטימא אפלא דיליותא דזנא.</translation>
+    </message>
+    <message>
+        <source>No key yet. The site key is made on the first encryption.</source>
+        <translation>עדכיל לית קלידא. קלידא דאתרא מתעבד בסטמא קדמיא.</translation>
+    </message>
+    <message>
+        <source>No record yet.</source>
+        <translation>עדכיל לית רשמא.</translation>
+    </message>
+    <message>
+        <source>Not a public key of that kind.</source>
+        <translation>לאו קלידא גליא מן הנא גנסא.</translation>
+    </message>
+    <message>
+        <source>Not kept</source>
+        <translation>לא נטיר</translation>
+    </message>
+    <message>
+        <source>Noted: the secret store key is backed up.</source>
+        <translation>אתרשם: קלידא דבית גנזא דרזא נטיר.</translation>
+    </message>
+    <message>
+        <source>Operation</source>
+        <translation>עבדא</translation>
+    </message>
+    <message>
+        <source>Option texts of basket and order items (e.g. an engraving)</source>
+        <translation>כתבא דגביתא דמדם דסלא ודטלבתא (למתל גלופא)</translation>
+    </message>
+    <message>
+        <source>Order mails</source>
+        <translation>אגרתא דטלבתא</translation>
+    </message>
+    <message>
+        <source>Order mails to receivers without a key</source>
+        <translation>אגרתא דטלבתא למקבלנא דלית להון קלידא</translation>
+    </message>
+    <message>
+        <source>Owner</source>
+        <translation>מרא</translation>
+    </message>
+    <message>
+        <source>PHP</source>
+        <translation>PHP</translation>
+    </message>
+    <message>
+        <source>Pages with decrypted values</source>
+        <translation>פאתא עם טימא שריא</translation>
+    </message>
+    <message>
+        <source>Public key</source>
+        <translation>קלידא גליא</translation>
+    </message>
+    <message>
+        <source>Remove personal data after (days, 0: keep)</source>
+        <translation>שקלא דידעתא דנפשא בתר (יומין, 0: נטרא)</translation>
+    </message>
+    <message>
+        <source>Result</source>
+        <translation>פלטא</translation>
+    </message>
+    <message>
+        <source>Retention</source>
+        <translation>נטרותא</translation>
+    </message>
+    <message>
+        <source>Retire</source>
+        <translation>שבקא</translation>
+    </message>
+    <message>
+        <source>Revoke</source>
+        <translation>בוטלא</translation>
+    </message>
+    <message>
+        <source>Run the self-test</source>
+        <translation>רהטא דבוחרנא דנפשה</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>נטרא</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>בציא</translation>
+    </message>
+    <message>
+        <source>Secret</source>
+        <translation>רזא</translation>
+    </message>
+    <message>
+        <source>Secret parts are in the secret store and never shown. A retired key still decrypts what it encrypted.</source>
+        <translation>פלגא דרזא איתיהון בבית גנזא דרזא ולעלם לא מתחוין. קלידא שביקא עדכיל שרא מא דסטם.</translation>
+    </message>
+    <message>
+        <source>Secret store</source>
+        <translation>בית גנזא דרזא</translation>
+    </message>
+    <message>
+        <source>Secret: encrypts and decrypts (the site key). Key pair: anyone with the public part encrypts, only this site decrypts. Signing: signatures.</source>
+        <translation>רזא: סטם ושרא (קלידא דאתרא). זוגא דקלידא: כל מן דאית לה פלגא גליא סטם, הנא אתרא בלחוד שרא. חתמא: חתמתא.</translation>
+    </message>
+    <message>
+        <source>Self-test</source>
+        <translation>בוחרנא דנפשה</translation>
+    </message>
+    <message>
+        <source>Setup</source>
+        <translation>טויבא</translation>
+    </message>
+    <message>
+        <source>Shop encryption</source>
+        <translation>סטמא דחנותא</translation>
+    </message>
+    <message>
+        <source>Shop encryption of %siteaccess</source>
+        <translation>סטמא דחנותא ד %siteaccess</translation>
+    </message>
+    <message>
+        <source>Signing</source>
+        <translation>חתמא</translation>
+    </message>
+    <message>
+        <source>Site key</source>
+        <translation>קלידא דאתרא</translation>
+    </message>
+    <message>
+        <source>Siteaccess</source>
+        <translation>מעלנא דאתרא</translation>
+    </message>
+    <message>
+        <source>Siteaccesses</source>
+        <translation>מעלני דאתרא</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>מקמא</translation>
+    </message>
+    <message>
+        <source>Switching off decrypts the stored orders of %siteaccess. Tick the confirmation to do it.</source>
+        <translation>בוטלא שרא סטמא דטלבתא נטירא ד %siteaccess. רושמון שרירותא למעבדה.</translation>
+    </message>
+    <message>
+        <source>Switching on encrypts the existing orders too, in the background when the job queue runs. Payment gateways and order mails get the order before it is stored.</source>
+        <translation>פותחא סטם אף טלבתא דאיתיהין, מן לבר כד סדרא דעבדא רהט. תרעא דפורענא ואגרתא דטלבתא נסבין לטלבתא קדם דתתנטר.</translation>
+    </message>
+    <message>
+        <source>Tables are missing</source>
+        <translation>לוחא חסירא</translation>
+    </message>
+    <message>
+        <source>That is a private key. Paste only the public key; keep the private key to yourself.</source>
+        <translation>הדא קלידא יחידיא הי. דבקון קלידא גליא בלחוד; קלידא יחידיא נטרון לנפשכון.</translation>
+    </message>
+    <message>
+        <source>The encryption system needs its tables and the secret store. ./console exp:upgrade --apply creates them, or:</source>
+        <translation>סיסטמא דסטמא סניק ללוחא דילה ולבית גנזא דרזא. ./console exp:upgrade --apply בנא להון, או:</translation>
+    </message>
+    <message>
+        <source>The existing orders are rewritten in the background (Setup &gt; Job queue).</source>
+        <translation>טלבתא דאיתיהין מתכתבין מן דרישא מן לבר (טויבא &gt; סדרא דעבדא).</translation>
+    </message>
+    <message>
+        <source>The key %id is retired: it still decrypts what it encrypted, nothing new is encrypted with it.</source>
+        <translation>קלידא %id שביקא: עדכיל שרא מא דסטם, מדם חדתא לא מסתטם בה.</translation>
+    </message>
+    <message>
+        <source>The key %id was added.</source>
+        <translation>קלידא %id אתוסף.</translation>
+    </message>
+    <message>
+        <source>The key %id was made. Its secret part is in the secret store: back up the secret store key with the database.</source>
+        <translation>קלידא %id אתעבד. פלגא דרזא דילה בבית גנזא דרזא: נטרון קלידא דבית גנזא דרזא עם בית ידעתא.</translation>
+    </message>
+    <message>
+        <source>The key %id was revoked: nothing is encrypted to it any more.</source>
+        <translation>קלידא %id בטיל: מדם לא מסתטם לה תוב.</translation>
+    </message>
+    <message>
+        <source>The key %key was made automatically. Every encrypted value depends on the secret store key (EXP_SECRET_KEY or var/secrets/exp_secret.key): keep a copy of it with every database backup, in a safe place of its own.</source>
+        <translation>קלידא %key אתעבד מן נפשה. כל טימא סטימא תלא בקלידא דבית גנזא דרזא (EXP_SECRET_KEY או var/secrets/exp_secret.key): נטרון פרצופא דילה עם כל נטרתא דבית ידעתא, בדוכתא שליתא דילה.</translation>
+    </message>
+    <message>
+        <source>The key could not be kept.</source>
+        <translation>קלידא לא אתנטר.</translation>
+    </message>
+    <message>
+        <source>The key could not be made: %reason</source>
+        <translation>קלידא לא אתעבד: %reason</translation>
+    </message>
+    <message>
+        <source>The key is backed up</source>
+        <translation>קלידא נטיר</translation>
+    </message>
+    <message>
+        <source>The personal data of the orders of a shop siteaccess stored encrypted under its own key. Off by default; one switch per siteaccess.</source>
+        <translation>ידעתא דנפשא דטלבתא דמעלנא דחנותא נטירא סטימא בקלידא דילה. בטילא מן שוריא; פותחא חד לכל מעלנא דאתרא.</translation>
+    </message>
+    <message>
+        <source>The settings could not be written: %reason</source>
+        <translation>טויבא לא אתכתב: %reason</translation>
+    </message>
+    <message>
+        <source>The shop encryption of %siteaccess was saved.</source>
+        <translation>סטמא דחנותא ד %siteaccess אתנטר.</translation>
+    </message>
+    <message>
+        <source>The siteaccess’s own key (made on first use)</source>
+        <translation>קלידא דמעלנא דאתרא דילה (מתעבד בתשמשתא קדמיתא)</translation>
+    </message>
+    <message>
+        <source>The table exp_encryption_audit is missing: ./console exp:upgrade --apply.</source>
+        <translation>לוחא exp_encryption_audit חסירא: ./console exp:upgrade --apply.</translation>
+    </message>
+    <message>
+        <source>The tables were created.</source>
+        <translation>לוחא אתבניו.</translation>
+    </message>
+    <message>
+        <source>Tick the box beside the key to retire it.</source>
+        <translation>רושמון תיבותא דעל גנב קלידא למשבקה.</translation>
+    </message>
+    <message>
+        <source>Time</source>
+        <translation>זבנא</translation>
+    </message>
+    <message>
+        <source>Turned on with the Encrypt checkbox of the class edit. ./console exp:encryption:reencrypt --class-attribute=&lt;id&gt; --apply encrypts the values stored before.</source>
+        <translation>מתפתח בתיבותא „סטמא” דתקונא דזנא. ./console exp:encryption:reencrypt --class-attribute=&lt;id&gt; --apply סטם טימא דאתנטר מן קדם.</translation>
+    </message>
+    <message>
+        <source>User</source>
+        <translation>מפלחנא</translation>
+    </message>
+    <message>
+        <source>Uses</source>
+        <translation>תשמשתא</translation>
+    </message>
+    <message>
+        <source>Values</source>
+        <translation>טימא</translation>
+    </message>
+    <message>
+        <source>When</source>
+        <translation>אמתי</translation>
+    </message>
+    <message>
+        <source>Yes, retire %id</source>
+        <translation>אין, שבקא ד %id</translation>
+    </message>
+    <message>
+        <source>You have no key yet.</source>
+        <translation>עדכיל לית לכון קלידא.</translation>
+    </message>
+    <message>
+        <source>Your password (verify it’s you)</source>
+        <translation>מלתא דעברא דילוכון (שררון דאנתון אנתון)</translation>
+    </message>
+    <message>
+        <source>Your public keys: mail and values for you are encrypted to them, and only you can read them with your private key.</source>
+        <translation>קלידא גליא דילוכון: ברידא וטימא דילוכון מסתטמין להון, ואנתון בלחוד מצין למקרא להון בקלידא יחידיא דילוכון.</translation>
+    </message>
+    <message>
+        <source>active</source>
+        <translation>פעילא</translation>
+    </message>
+    <message>
+        <source>and the table exp_encryption_audit</source>
+        <translation>ולוחא exp_encryption_audit</translation>
+    </message>
+    <message>
+        <source>as rendered</source>
+        <translation>איך דמתחזא</translation>
+    </message>
+    <message>
+        <source>available</source>
+        <translation>איתיה</translation>
+    </message>
+    <message>
+        <source>cached like any page</source>
+        <translation>נטיר בטמירא איך כל פאתא</translation>
+    </message>
+    <message>
+        <source>encrypted or notice</source>
+        <translation>סטימא או מודעתא</translation>
+    </message>
+    <message>
+        <source>exact match only</source>
+        <translation>שויותא גמירתא בלחוד</translation>
+    </message>
+    <message>
+        <source>fail</source>
+        <translation>נפל</translation>
+    </message>
+    <message>
+        <source>kept</source>
+        <translation>נטיר</translation>
+    </message>
+    <message>
+        <source>kept by no cache</source>
+        <translation>לא נטיר בטמירא</translation>
+    </message>
+    <message>
+        <source>kept by the browser only</source>
+        <translation>נטיר בדפדפנא בלחוד</translation>
+    </message>
+    <message>
+        <source>key file</source>
+        <translation>קרטסא דקלידא</translation>
+    </message>
+    <message>
+        <source>made on the first encryption</source>
+        <translation>מתעבד בסטמא קדמיא</translation>
+    </message>
+    <message>
+        <source>missing</source>
+        <translation>חסירא</translation>
+    </message>
+    <message>
+        <source>not available</source>
+        <translation>ליתיה</translation>
+    </message>
+    <message>
+        <source>not indexed</source>
+        <translation>לא כתיב בפנקסא</translation>
+    </message>
+    <message>
+        <source>off</source>
+        <translation>בטילא</translation>
+    </message>
+    <message>
+        <source>off: nothing new is encrypted</source>
+        <translation>בטילא: מדם חדתא לא מסתטם</translation>
+    </message>
+    <message>
+        <source>on</source>
+        <translation>פעילא</translation>
+    </message>
+    <message>
+        <source>pass</source>
+        <translation>עבר</translation>
+    </message>
+    <message>
+        <source>plain text</source>
+        <translation>כתבא פשיטא</translation>
+    </message>
+    <message>
+        <source>ready</source>
+        <translation>מטיבא</translation>
+    </message>
+    <message>
+        <source>retired</source>
+        <translation>שביקא</translation>
+    </message>
+    <message>
+        <source>revoked</source>
+        <translation>בטיל</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/encryption</name>
+    <message>
+        <source>This value is encrypted. Sign in to read it: %url</source>
+        <translation>הנא טימא סטים. עולון למקריה: %url</translation>
+    </message>
+    <message>
+        <source>Your order %number was received. Its details are kept encrypted; read them after signing in: %url</source>
+        <translation>טלבתא דילוכון %number אתקבלת. פרישותא דילה נטירא סטימא; קרון להון בתר דעליתון: %url</translation>
     </message>
 </context>
 </TS>

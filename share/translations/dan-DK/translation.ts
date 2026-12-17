@@ -686,6 +686,34 @@
         <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
         <translation>Når du trykker på OK, forlader disse felter klassen. Klienter af indholds-API&apos;et og GraphQL beholder dem som forældede felter, der læser null indtil næste udgivelse, og derefter er de væk:</translation>
     </message>
+    <message>
+        <source>Encrypt</source>
+        <translation>Kryptér</translation>
+    </message>
+    <message>
+        <source>Exact match only</source>
+        <translation>Kun præcist match</translation>
+    </message>
+    <message>
+        <source>Not indexed</source>
+        <translation>Ikke indekseret</translation>
+    </message>
+    <message>
+        <source>Plain text (the index is not encrypted)</source>
+        <translation>Klartekst (indekset er ikke krypteret)</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Søgning</translation>
+    </message>
+    <message>
+        <source>Store the values of this attribute encrypted. Only users with the policy encryption/decrypt see them; search, sorting and object names do not use them.</source>
+        <translation>Gem værdierne af denne attribut krypteret. Kun brugere med politikken encryption/decrypt ser dem; søgning, sortering og objektnavne bruger dem ikke.</translation>
+    </message>
+    <message>
+        <source>What the search index gets of an encrypted value.</source>
+        <translation>Hvad søgeindekset får af en krypteret værdi.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>
@@ -15744,6 +15772,14 @@ Navigeringsdel</translation>
     <message>
         <source>What the installation reports to install.exponential.earth, the last report, and the switch.</source>
         <translation>Hvad installationen rapporterer til install.exponential.earth, den seneste rapport og kontakten.</translation>
+    </message>
+    <message>
+        <source>Encrypted attributes and form submissions, the keys, the drivers, the self-test and the audit.</source>
+        <translation>Krypterede attributter og formularindsendelser, nøglerne, driverne, selvtesten og revisionen.</translation>
+    </message>
+    <message>
+        <source>Encryption</source>
+        <translation>Kryptering</translation>
     </message>
 </context>
 <context>
@@ -55534,6 +55570,14 @@ din konto.</translation>
         <source>The application %application_name% has requested access to this website on your behalf.</source>
         <translation>Applikationen %application_name% har anmodet om adgang til dette websted på dine vegne.</translation>
     </message>
+    <message>
+        <source>After you authorize it, you are sent back to %target.</source>
+        <translation>Når du har godkendt den, sendes du tilbage til %target.</translation>
+    </message>
+    <message>
+        <source>an app on this device</source>
+        <translation>en app på denne enhed</translation>
+    </message>
 </context>
 <context>
     <name>extension/oauth/authorize</name>
@@ -62528,6 +62572,42 @@ Du skal ændre knudens klasse med ombytningsfunktionen.</translation>
     <message>
         <source>Required</source>
         <translation>Påkrævet</translation>
+    </message>
+    <message>
+        <source>Client type</source>
+        <translation>Klienttype</translation>
+    </message>
+    <message>
+        <source>Confidential: a server application that keeps a client secret</source>
+        <translation>Fortrolig: en serverapplikation, der opbevarer en klienthemmelighed</translation>
+    </message>
+    <message>
+        <source>Public: a mobile, desktop or browser application without a secret</source>
+        <translation>Offentlig: en mobil-, desktop- eller browserapplikation uden hemmelighed</translation>
+    </message>
+    <message>
+        <source>A public client has no secret and must sign users in with PKCE (S256). Choose it for apps installed on devices and for single-page web applications. The type cannot be changed later.</source>
+        <translation>En offentlig klient har ingen hemmelighed og skal logge brugere ind med PKCE (S256). Vælg den til apps, der er installeret på enheder, og til webapplikationer med én side. Typen kan ikke ændres senere.</translation>
+    </message>
+    <message>
+        <source>Leave empty for a random identifier. A public application that is the same everywhere, such as the Exponential App, uses a fixed one (exponential-app): 3 to 64 letters, digits, dots, hyphens or underscores.</source>
+        <translation>Lad feltet være tomt for et tilfældigt id. En offentlig applikation, der er ens overalt, som Exponential App, bruger et fast id (exponential-app): 3 til 64 bogstaver, cifre, punktummer, bindestreger eller understregninger.</translation>
+    </message>
+    <message>
+        <source>Redirect URIs</source>
+        <translation>Omdirigerings-URI&apos;er</translation>
+    </message>
+    <message>
+        <source>One address per line. Authorization codes and tokens are only ever sent to one of these addresses, compared exactly; an http address on 127.0.0.1 or [::1] matches with any port (desktop applications). A public client may use https, a loopback address or a scheme in reverse domain order, such as com.example.app:/oauth/callback.</source>
+        <translation>Én adresse pr. linje. Autorisationskoder og tokens sendes kun til en af disse adresser, sammenlignet nøjagtigt; en http-adresse på 127.0.0.1 eller [::1] matcher med enhver port (desktopapplikationer). En offentlig klient må bruge https, en loopback-adresse eller et skema i omvendt domænerækkefølge, f.eks. com.example.app:/oauth/callback.</translation>
+    </message>
+    <message>
+        <source>None: a public client (PKCE with S256)</source>
+        <translation>Ingen: en offentlig klient (PKCE med S256)</translation>
+    </message>
+    <message>
+        <source>Name the application, choose its type and give the addresses it receives users back at after they authorized it. Its client identifier and, for a confidential client, its secret are made when you store it, and shown on its page.</source>
+        <translation>Navngiv applikationen, vælg dens type, og angiv de adresser, den sender brugerne tilbage til, efter at de har godkendt den. Dens klient-id og, for en fortrolig klient, dens hemmelighed oprettes, når du gemmer den, og vises på dens side.</translation>
     </message>
 </context>
 <context>
@@ -88629,6 +88709,580 @@ Du skal ændre knudens klasse med ombytningsfunktionen.</translation>
     <message>
         <source>%name holds the edit lock until %expires. Your changes stay in your draft.</source>
         <translation>%name har redigeringslåsen indtil %expires. Dine ændringer forbliver i din kladde.</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/encryption</name>
+    <message>
+        <source>%count checks failed</source>
+        <translation>%count kontroller mislykkedes</translation>
+    </message>
+    <message>
+        <source>%count orders wait: ./console exp:encryption:shop:reencrypt --shop=%siteaccess --apply</source>
+        <translation>%count ordrer venter: ./console exp:encryption:shop:reencrypt --shop=%siteaccess --apply</translation>
+    </message>
+    <message>
+        <source>%count orders were rewritten.</source>
+        <translation>%count ordrer blev skrevet om.</translation>
+    </message>
+    <message>
+        <source>%count records</source>
+        <translation>%count poster</translation>
+    </message>
+    <message>
+        <source>%days days</source>
+        <translation>%days dage</translation>
+    </message>
+    <message>
+        <source>A notice with a link</source>
+        <translation>En meddelelse med et link</translation>
+    </message>
+    <message>
+        <source>Account data: name, e-mail, addresses, phone, company, VAT id</source>
+        <translation>Kontodata: navn, e-mail, adresser, telefon, firma, momsnummer</translation>
+    </message>
+    <message>
+        <source>Add a public key</source>
+        <translation>Tilføj en offentlig nøgle</translation>
+    </message>
+    <message>
+        <source>Add the key</source>
+        <translation>Tilføj nøglen</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Alle</translation>
+    </message>
+    <message>
+        <source>An OpenPGP public key block, an SSH public key line (ssh-ed25519 or ssh-rsa) or an X.509 certificate (PEM). Never a private key.</source>
+        <translation>En offentlig OpenPGP-nøgleblok, en offentlig SSH-nøglelinje (ssh-ed25519 eller ssh-rsa) eller et X.509-certifikat (PEM). Aldrig en privat nøgle.</translation>
+    </message>
+    <message>
+        <source>As rendered</source>
+        <translation>Som gengivet</translation>
+    </message>
+    <message>
+        <source>Attribute</source>
+        <translation>Attribut</translation>
+    </message>
+    <message>
+        <source>Audit</source>
+        <translation>Revision</translation>
+    </message>
+    <message>
+        <source>Back up the secret store key</source>
+        <translation>Sikkerhedskopiér nøglen til hemmelighedslageret</translation>
+    </message>
+    <message>
+        <source>Check</source>
+        <translation>Kontrol</translation>
+    </message>
+    <message>
+        <source>Choose a driver and a kind of key.</source>
+        <translation>Vælg en driver og en nøgleart.</translation>
+    </message>
+    <message>
+        <source>Choose the kind of key and paste its public part.</source>
+        <translation>Vælg nøglearten, og indsæt dens offentlige del.</translation>
+    </message>
+    <message>
+        <source>Class</source>
+        <translation>Klasse</translation>
+    </message>
+    <message>
+        <source>Class attributes, form submissions and values of extensions stored encrypted, readable only with the policy encryption/decrypt. The keys live in the secret store.</source>
+        <translation>Klasseattributter, formularindsendelser og værdier fra udvidelser gemt krypteret, kun læsbare med politikken encryption/decrypt. Nøglerne ligger i hemmelighedslageret.</translation>
+    </message>
+    <message>
+        <source>Context</source>
+        <translation>Kontekst</translation>
+    </message>
+    <message>
+        <source>Create the tables</source>
+        <translation>Opret tabellerne</translation>
+    </message>
+    <message>
+        <source>Default driver</source>
+        <translation>Standarddriver</translation>
+    </message>
+    <message>
+        <source>Detail</source>
+        <translation>Detaljer</translation>
+    </message>
+    <message>
+        <source>Does</source>
+        <translation>Kan</translation>
+    </message>
+    <message>
+        <source>Driver</source>
+        <translation>Driver</translation>
+    </message>
+    <message>
+        <source>Drivers</source>
+        <translation>Drivere</translation>
+    </message>
+    <message>
+        <source>E-mail search</source>
+        <translation>E-mailsøgning</translation>
+    </message>
+    <message>
+        <source>Encrypt the orders of this siteaccess</source>
+        <translation>Kryptér ordrerne for denne siteaccess</translation>
+    </message>
+    <message>
+        <source>Encrypted class attributes</source>
+        <translation>Krypterede klasseattributter</translation>
+    </message>
+    <message>
+        <source>Encryption</source>
+        <translation>Kryptering</translation>
+    </message>
+    <message>
+        <source>Encryption audit</source>
+        <translation>Krypteringsrevision</translation>
+    </message>
+    <message>
+        <source>Enter your password to change the shop encryption.</source>
+        <translation>Indtast din adgangskode for at ændre shopkrypteringen.</translation>
+    </message>
+    <message>
+        <source>Every check passed</source>
+        <translation>Alle kontroller bestået</translation>
+    </message>
+    <message>
+        <source>Exact match only (customer list and lookups keep working)</source>
+        <translation>Kun præcist match (kundeliste og opslag virker fortsat)</translation>
+    </message>
+    <message>
+        <source>Extra data of the account handler</source>
+        <translation>Ekstra data fra kontohandleren</translation>
+    </message>
+    <message>
+        <source>Fields</source>
+        <translation>Felter</translation>
+    </message>
+    <message>
+        <source>Fingerprint</source>
+        <translation>Fingeraftryk</translation>
+    </message>
+    <message>
+        <source>Id</source>
+        <translation>ID</translation>
+    </message>
+    <message>
+        <source>If I switch it off: yes, decrypt the stored orders of this siteaccess</source>
+        <translation>Hvis jeg slår den fra: ja, dekryptér de gemte ordrer for denne siteaccess</translation>
+    </message>
+    <message>
+        <source>Key</source>
+        <translation>Nøgle</translation>
+    </message>
+    <message>
+        <source>Key pair</source>
+        <translation>Nøglepar</translation>
+    </message>
+    <message>
+        <source>Keys</source>
+        <translation>Nøgler</translation>
+    </message>
+    <message>
+        <source>Keys made, settings changed, values re-encrypted, and a summary of the decryptions of each request. Never a value, a key or an envelope. The same lines are in %file.</source>
+        <translation>Oprettede nøgler, ændrede indstillinger, genkrypterede værdier og et resumé af dekrypteringerne i hver forespørgsel. Aldrig en værdi, en nøgle eller en konvolut. De samme linjer står i %file.</translation>
+    </message>
+    <message>
+        <source>Kind</source>
+        <translation>Art</translation>
+    </message>
+    <message>
+        <source>Label</source>
+        <translation>Etiket</translation>
+    </message>
+    <message>
+        <source>Made</source>
+        <translation>Oprettet</translation>
+    </message>
+    <message>
+        <source>Make a key</source>
+        <translation>Opret en nøgle</translation>
+    </message>
+    <message>
+        <source>Make the key</source>
+        <translation>Opret nøglen</translation>
+    </message>
+    <message>
+        <source>My encryption keys</source>
+        <translation>Mine krypteringsnøgler</translation>
+    </message>
+    <message>
+        <source>No class attribute is encrypted yet.</source>
+        <translation>Ingen klasseattribut er krypteret endnu.</translation>
+    </message>
+    <message>
+        <source>No key yet. The site key is made on the first encryption.</source>
+        <translation>Ingen nøgle endnu. Sitenøglen oprettes ved den første kryptering.</translation>
+    </message>
+    <message>
+        <source>No record yet.</source>
+        <translation>Ingen poster endnu.</translation>
+    </message>
+    <message>
+        <source>Not a public key of that kind.</source>
+        <translation>Ikke en offentlig nøgle af den art.</translation>
+    </message>
+    <message>
+        <source>Not kept</source>
+        <translation>Ikke gemt</translation>
+    </message>
+    <message>
+        <source>Noted: the secret store key is backed up.</source>
+        <translation>Noteret: nøglen til hemmelighedslageret er sikkerhedskopieret.</translation>
+    </message>
+    <message>
+        <source>Operation</source>
+        <translation>Operation</translation>
+    </message>
+    <message>
+        <source>Option texts of basket and order items (e.g. an engraving)</source>
+        <translation>Valgtekster for kurv- og ordrelinjer (f.eks. en gravering)</translation>
+    </message>
+    <message>
+        <source>Order mails</source>
+        <translation>Ordremails</translation>
+    </message>
+    <message>
+        <source>Order mails to receivers without a key</source>
+        <translation>Ordremails til modtagere uden nøgle</translation>
+    </message>
+    <message>
+        <source>Owner</source>
+        <translation>Ejer</translation>
+    </message>
+    <message>
+        <source>PHP</source>
+        <translation>PHP</translation>
+    </message>
+    <message>
+        <source>Pages with decrypted values</source>
+        <translation>Sider med dekrypterede værdier</translation>
+    </message>
+    <message>
+        <source>Public key</source>
+        <translation>Offentlig nøgle</translation>
+    </message>
+    <message>
+        <source>Remove personal data after (days, 0: keep)</source>
+        <translation>Fjern personoplysninger efter (dage, 0: behold)</translation>
+    </message>
+    <message>
+        <source>Result</source>
+        <translation>Resultat</translation>
+    </message>
+    <message>
+        <source>Retention</source>
+        <translation>Opbevaring</translation>
+    </message>
+    <message>
+        <source>Retire</source>
+        <translation>Udfas</translation>
+    </message>
+    <message>
+        <source>Revoke</source>
+        <translation>Tilbagekald</translation>
+    </message>
+    <message>
+        <source>Run the self-test</source>
+        <translation>Kør selvtesten</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Gem</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Søg</translation>
+    </message>
+    <message>
+        <source>Secret</source>
+        <translation>Hemmelig</translation>
+    </message>
+    <message>
+        <source>Secret parts are in the secret store and never shown. A retired key still decrypts what it encrypted.</source>
+        <translation>Hemmelige dele ligger i hemmelighedslageret og vises aldrig. En udfaset nøgle dekrypterer stadig det, den har krypteret.</translation>
+    </message>
+    <message>
+        <source>Secret store</source>
+        <translation>Hemmelighedslager</translation>
+    </message>
+    <message>
+        <source>Secret: encrypts and decrypts (the site key). Key pair: anyone with the public part encrypts, only this site decrypts. Signing: signatures.</source>
+        <translation>Hemmelig: krypterer og dekrypterer (sitenøglen). Nøglepar: alle med den offentlige del krypterer, kun dette site dekrypterer. Signering: signaturer.</translation>
+    </message>
+    <message>
+        <source>Self-test</source>
+        <translation>Selvtest</translation>
+    </message>
+    <message>
+        <source>Setup</source>
+        <translation>Opsætning</translation>
+    </message>
+    <message>
+        <source>Shop encryption</source>
+        <translation>Shopkryptering</translation>
+    </message>
+    <message>
+        <source>Shop encryption of %siteaccess</source>
+        <translation>Shopkryptering for %siteaccess</translation>
+    </message>
+    <message>
+        <source>Signing</source>
+        <translation>Signering</translation>
+    </message>
+    <message>
+        <source>Site key</source>
+        <translation>Sitenøgle</translation>
+    </message>
+    <message>
+        <source>Siteaccess</source>
+        <translation>Siteaccess</translation>
+    </message>
+    <message>
+        <source>Siteaccesses</source>
+        <translation>Siteaccesses</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Tilstand</translation>
+    </message>
+    <message>
+        <source>Switching off decrypts the stored orders of %siteaccess. Tick the confirmation to do it.</source>
+        <translation>Slås den fra, dekrypteres de gemte ordrer for %siteaccess. Sæt kryds i bekræftelsen for at gøre det.</translation>
+    </message>
+    <message>
+        <source>Switching on encrypts the existing orders too, in the background when the job queue runs. Payment gateways and order mails get the order before it is stored.</source>
+        <translation>Slås den til, krypteres også de eksisterende ordrer, i baggrunden når jobkøen kører. Betalingsgateways og ordremails får ordren, før den gemmes.</translation>
+    </message>
+    <message>
+        <source>Tables are missing</source>
+        <translation>Tabeller mangler</translation>
+    </message>
+    <message>
+        <source>That is a private key. Paste only the public key; keep the private key to yourself.</source>
+        <translation>Det er en privat nøgle. Indsæt kun den offentlige nøgle; behold den private nøgle for dig selv.</translation>
+    </message>
+    <message>
+        <source>The encryption system needs its tables and the secret store. ./console exp:upgrade --apply creates them, or:</source>
+        <translation>Krypteringssystemet har brug for sine tabeller og hemmelighedslageret. ./console exp:upgrade --apply opretter dem, eller:</translation>
+    </message>
+    <message>
+        <source>The existing orders are rewritten in the background (Setup &gt; Job queue).</source>
+        <translation>De eksisterende ordrer skrives om i baggrunden (Opsætning &gt; Jobkø).</translation>
+    </message>
+    <message>
+        <source>The key %id is retired: it still decrypts what it encrypted, nothing new is encrypted with it.</source>
+        <translation>Nøglen %id er udfaset: den dekrypterer stadig det, den har krypteret, men intet nyt krypteres med den.</translation>
+    </message>
+    <message>
+        <source>The key %id was added.</source>
+        <translation>Nøglen %id blev tilføjet.</translation>
+    </message>
+    <message>
+        <source>The key %id was made. Its secret part is in the secret store: back up the secret store key with the database.</source>
+        <translation>Nøglen %id blev oprettet. Dens hemmelige del ligger i hemmelighedslageret: sikkerhedskopiér nøglen til hemmelighedslageret sammen med databasen.</translation>
+    </message>
+    <message>
+        <source>The key %id was revoked: nothing is encrypted to it any more.</source>
+        <translation>Nøglen %id blev tilbagekaldt: intet krypteres længere til den.</translation>
+    </message>
+    <message>
+        <source>The key %key was made automatically. Every encrypted value depends on the secret store key (EXP_SECRET_KEY or var/secrets/exp_secret.key): keep a copy of it with every database backup, in a safe place of its own.</source>
+        <translation>Nøglen %key blev oprettet automatisk. Hver krypteret værdi afhænger af nøglen til hemmelighedslageret (EXP_SECRET_KEY eller var/secrets/exp_secret.key): gem en kopi af den med hver databasesikkerhedskopi, på et sikkert sted for sig selv.</translation>
+    </message>
+    <message>
+        <source>The key could not be kept.</source>
+        <translation>Nøglen kunne ikke gemmes.</translation>
+    </message>
+    <message>
+        <source>The key could not be made: %reason</source>
+        <translation>Nøglen kunne ikke oprettes: %reason</translation>
+    </message>
+    <message>
+        <source>The key is backed up</source>
+        <translation>Nøglen er sikkerhedskopieret</translation>
+    </message>
+    <message>
+        <source>The personal data of the orders of a shop siteaccess stored encrypted under its own key. Off by default; one switch per siteaccess.</source>
+        <translation>Personoplysningerne i ordrerne for en shop-siteaccess gemt krypteret under dens egen nøgle. Slået fra som standard; én kontakt pr. siteaccess.</translation>
+    </message>
+    <message>
+        <source>The settings could not be written: %reason</source>
+        <translation>Indstillingerne kunne ikke skrives: %reason</translation>
+    </message>
+    <message>
+        <source>The shop encryption of %siteaccess was saved.</source>
+        <translation>Shopkrypteringen for %siteaccess blev gemt.</translation>
+    </message>
+    <message>
+        <source>The siteaccess’s own key (made on first use)</source>
+        <translation>Siteaccessens egen nøgle (oprettes ved første brug)</translation>
+    </message>
+    <message>
+        <source>The table exp_encryption_audit is missing: ./console exp:upgrade --apply.</source>
+        <translation>Tabellen exp_encryption_audit mangler: ./console exp:upgrade --apply.</translation>
+    </message>
+    <message>
+        <source>The tables were created.</source>
+        <translation>Tabellerne blev oprettet.</translation>
+    </message>
+    <message>
+        <source>Tick the box beside the key to retire it.</source>
+        <translation>Sæt kryds i feltet ved siden af nøglen for at udfase den.</translation>
+    </message>
+    <message>
+        <source>Time</source>
+        <translation>Tid</translation>
+    </message>
+    <message>
+        <source>Turned on with the Encrypt checkbox of the class edit. ./console exp:encryption:reencrypt --class-attribute=&lt;id&gt; --apply encrypts the values stored before.</source>
+        <translation>Slås til med afkrydsningsfeltet Kryptér, når klassen redigeres. ./console exp:encryption:reencrypt --class-attribute=&lt;id&gt; --apply krypterer de værdier, der blev gemt før.</translation>
+    </message>
+    <message>
+        <source>User</source>
+        <translation>Bruger</translation>
+    </message>
+    <message>
+        <source>Uses</source>
+        <translation>Anvender</translation>
+    </message>
+    <message>
+        <source>Values</source>
+        <translation>Værdier</translation>
+    </message>
+    <message>
+        <source>When</source>
+        <translation>Hvornår</translation>
+    </message>
+    <message>
+        <source>Yes, retire %id</source>
+        <translation>Ja, udfas %id</translation>
+    </message>
+    <message>
+        <source>You have no key yet.</source>
+        <translation>Du har ingen nøgle endnu.</translation>
+    </message>
+    <message>
+        <source>Your password (verify it’s you)</source>
+        <translation>Din adgangskode (bekræft, at det er dig)</translation>
+    </message>
+    <message>
+        <source>Your public keys: mail and values for you are encrypted to them, and only you can read them with your private key.</source>
+        <translation>Dine offentlige nøgler: mails og værdier til dig krypteres til dem, og kun du kan læse dem med din private nøgle.</translation>
+    </message>
+    <message>
+        <source>active</source>
+        <translation>aktiv</translation>
+    </message>
+    <message>
+        <source>and the table exp_encryption_audit</source>
+        <translation>og tabellen exp_encryption_audit</translation>
+    </message>
+    <message>
+        <source>as rendered</source>
+        <translation>som gengivet</translation>
+    </message>
+    <message>
+        <source>available</source>
+        <translation>tilgængelig</translation>
+    </message>
+    <message>
+        <source>cached like any page</source>
+        <translation>cachet som enhver side</translation>
+    </message>
+    <message>
+        <source>encrypted or notice</source>
+        <translation>krypteret eller meddelelse</translation>
+    </message>
+    <message>
+        <source>exact match only</source>
+        <translation>kun præcist match</translation>
+    </message>
+    <message>
+        <source>fail</source>
+        <translation>mislykket</translation>
+    </message>
+    <message>
+        <source>kept</source>
+        <translation>gemt</translation>
+    </message>
+    <message>
+        <source>kept by no cache</source>
+        <translation>gemmes ikke i nogen cache</translation>
+    </message>
+    <message>
+        <source>kept by the browser only</source>
+        <translation>gemmes kun af browseren</translation>
+    </message>
+    <message>
+        <source>key file</source>
+        <translation>nøglefil</translation>
+    </message>
+    <message>
+        <source>made on the first encryption</source>
+        <translation>oprettes ved den første kryptering</translation>
+    </message>
+    <message>
+        <source>missing</source>
+        <translation>mangler</translation>
+    </message>
+    <message>
+        <source>not available</source>
+        <translation>ikke tilgængelig</translation>
+    </message>
+    <message>
+        <source>not indexed</source>
+        <translation>ikke indekseret</translation>
+    </message>
+    <message>
+        <source>off</source>
+        <translation>fra</translation>
+    </message>
+    <message>
+        <source>off: nothing new is encrypted</source>
+        <translation>fra: intet nyt krypteres</translation>
+    </message>
+    <message>
+        <source>on</source>
+        <translation>til</translation>
+    </message>
+    <message>
+        <source>pass</source>
+        <translation>bestået</translation>
+    </message>
+    <message>
+        <source>plain text</source>
+        <translation>klartekst</translation>
+    </message>
+    <message>
+        <source>ready</source>
+        <translation>klar</translation>
+    </message>
+    <message>
+        <source>retired</source>
+        <translation>udfaset</translation>
+    </message>
+    <message>
+        <source>revoked</source>
+        <translation>tilbagekaldt</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/encryption</name>
+    <message>
+        <source>This value is encrypted. Sign in to read it: %url</source>
+        <translation>Denne værdi er krypteret. Log ind for at læse den: %url</translation>
+    </message>
+    <message>
+        <source>Your order %number was received. Its details are kept encrypted; read them after signing in: %url</source>
+        <translation>Din ordre %number er modtaget. Dens detaljer opbevares krypteret; læs dem, når du har logget ind: %url</translation>
     </message>
 </context>
 </TS>

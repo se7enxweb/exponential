@@ -676,6 +676,34 @@
         <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
         <translation>ඔබ හරි එබූ විට, මෙම ක්ෂේත්‍ර පන්තියෙන් ඉවත් වේ. අන්තර්ගත API සහ GraphQL හි සේවාලාභීන් ඒවා ඊළඟ නිකුතුව දක්වා null කියවන අත්හළ ක්ෂේත්‍ර ලෙස තබා ගනී, ඉන්පසු ඒවා ඉවත් වේ:</translation>
     </message>
+    <message>
+        <source>Encrypt</source>
+        <translation>සංකේතනය කරන්න</translation>
+    </message>
+    <message>
+        <source>Exact match only</source>
+        <translation>නිශ්චිත ගැළපීම පමණි</translation>
+    </message>
+    <message>
+        <source>Not indexed</source>
+        <translation>සුචිගත කර නැත</translation>
+    </message>
+    <message>
+        <source>Plain text (the index is not encrypted)</source>
+        <translation>සරල පෙළ (සුචිය සංකේතනය කර නැත)</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>සෙවීම</translation>
+    </message>
+    <message>
+        <source>Store the values of this attribute encrypted. Only users with the policy encryption/decrypt see them; search, sorting and object names do not use them.</source>
+        <translation>මෙම ගුණාංගයේ අගයන් සංකේතනය කර ගබඩා කරන්න. ඒවා දකින්නේ encryption/decrypt ප්‍රතිපත්තිය ඇති පරිශීලකයින් පමණි; සෙවීම, වර්ග කිරීම සහ වස්තු නම් ඒවා භාවිත නොකරයි.</translation>
+    </message>
+    <message>
+        <source>What the search index gets of an encrypted value.</source>
+        <translation>සංකේතනය කළ අගයකින් සෙවුම් සුචියට ලැබෙන දේ.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>
@@ -15536,6 +15564,14 @@ Note: The packages will not be uninstalled.</source>
     <message>
         <source>What the installation reports to install.exponential.earth, the last report, and the switch.</source>
         <translation>ස්ථාපනය install.exponential.earth වෙත වාර්තා කරන දේ, අවසන් වාර්තාව සහ ස්විචය.</translation>
+    </message>
+    <message>
+        <source>Encrypted attributes and form submissions, the keys, the drivers, the self-test and the audit.</source>
+        <translation>සංකේතනය කළ ගුණාංග සහ පෝරම ඉදිරිපත් කිරීම්, යතුරු, ධාවක, ස්වයං පරීක්ෂණය සහ විගණනය.</translation>
+    </message>
+    <message>
+        <source>Encryption</source>
+        <translation>සංකේතනය</translation>
     </message>
 </context>
 <context>
@@ -55186,6 +55222,14 @@ your account.</source>
         <source>The application %application_name% has requested access to this website on your behalf.</source>
         <translation>%application_name% යෙදුම ඔබ වෙනුවෙන් මෙම වෙබ් අඩවියට ප්‍රවේශය ඉල්ලා ඇත.</translation>
     </message>
+    <message>
+        <source>After you authorize it, you are sent back to %target.</source>
+        <translation>ඔබ එයට අවසර දුන් පසු, ඔබව %target වෙත ආපසු යවනු ලැබේ.</translation>
+    </message>
+    <message>
+        <source>an app on this device</source>
+        <translation>මෙම උපාංගයේ යෙදුමක්</translation>
+    </message>
 </context>
 <context>
     <name>extension/oauth/authorize</name>
@@ -62152,6 +62196,42 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>The endpoint URI must be an absolute address, such as https://app.example.com/callback.</source>
         <translation>අන්ත ලක්ෂ්‍ය URI එක https://app.example.com/callback වැනි නිරපේක්ෂ ලිපිනයක් විය යුතුය.</translation>
+    </message>
+    <message>
+        <source>Client type</source>
+        <translation>සේවාලාභී වර්ගය</translation>
+    </message>
+    <message>
+        <source>Confidential: a server application that keeps a client secret</source>
+        <translation>රහසිගත: සේවාලාභී රහස තබා ගන්නා සේවාදායක යෙදුමක්</translation>
+    </message>
+    <message>
+        <source>Public: a mobile, desktop or browser application without a secret</source>
+        <translation>පොදු: රහසක් නොමැති ජංගම, ඩෙස්ක්ටොප් හෝ බ්‍රවුසර යෙදුමක්</translation>
+    </message>
+    <message>
+        <source>A public client has no secret and must sign users in with PKCE (S256). Choose it for apps installed on devices and for single-page web applications. The type cannot be changed later.</source>
+        <translation>පොදු සේවාලාභියෙකුට රහසක් නැති අතර එය පරිශීලකයින් PKCE (S256) සමඟ පුරනය කළ යුතුය. උපාංගවල ස්ථාපනය කළ යෙදුම් සහ තනි පිටු වෙබ් යෙදුම් සඳහා එය තෝරන්න. වර්ගය පසුව වෙනස් කළ නොහැක.</translation>
+    </message>
+    <message>
+        <source>Leave empty for a random identifier. A public application that is the same everywhere, such as the Exponential App, uses a fixed one (exponential-app): 3 to 64 letters, digits, dots, hyphens or underscores.</source>
+        <translation>අහඹු හඳුන්වනයක් සඳහා හිස්ව තබන්න. සෑම තැනකම එක හා සමාන පොදු යෙදුමක්, Exponential App වැනි, ස්ථාවර හඳුන්වනයක් භාවිත කරයි (exponential-app): අකුරු, ඉලක්කම්, තිත්, යා ඉරි හෝ යටි ඉරි 3 සිට 64 දක්වා.</translation>
+    </message>
+    <message>
+        <source>Redirect URIs</source>
+        <translation>යළි යොමු URI</translation>
+    </message>
+    <message>
+        <source>One address per line. Authorization codes and tokens are only ever sent to one of these addresses, compared exactly; an http address on 127.0.0.1 or [::1] matches with any port (desktop applications). A public client may use https, a loopback address or a scheme in reverse domain order, such as com.example.app:/oauth/callback.</source>
+        <translation>පේළියකට එක් ලිපිනයක්. අවසර කේත සහ ටෝකන යවනු ලබන්නේ මෙම ලිපිනවලින් එකකට පමණි, ඒවා නිවැරදිව සසඳනු ලැබේ; 127.0.0.1 හෝ [::1] මත http ලිපිනයක් ඕනෑම තොටක් සමඟ ගැළපේ (ඩෙස්ක්ටොප් යෙදුම්). පොදු සේවාලාභියෙකුට https, loopback ලිපිනයක් හෝ ප්‍රතිලෝම වසම් අනුපිළිවෙලින් යෝජනා ක්‍රමයක් භාවිත කළ හැක, උදා. com.example.app:/oauth/callback.</translation>
+    </message>
+    <message>
+        <source>None: a public client (PKCE with S256)</source>
+        <translation>කිසිවක් නැත: පොදු සේවාලාභියෙක් (S256 සමඟ PKCE)</translation>
+    </message>
+    <message>
+        <source>Name the application, choose its type and give the addresses it receives users back at after they authorized it. Its client identifier and, for a confidential client, its secret are made when you store it, and shown on its page.</source>
+        <translation>යෙදුම නම් කරන්න, එහි වර්ගය තෝරන්න සහ පරිශීලකයින් අවසර දුන් පසු එය ඔවුන් ආපසු යවන ලිපින ලබා දෙන්න. එහි සේවාලාභී හඳුන්වනය සහ, රහසිගත සේවාලාභියෙකු සඳහා, එහි රහස ඔබ එය සුරකින විට සාදනු ලබන අතර එහි පිටුවේ පෙන්වනු ලැබේ.</translation>
     </message>
 </context>
 <context>
@@ -87949,6 +88029,580 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>The setting could not be written to %file.</source>
         <translation>සැකසුම %file වෙත ලිවිය නොහැකි විය.</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/encryption</name>
+    <message>
+        <source>%count checks failed</source>
+        <translation>පරීක්ෂා %count ක් අසාර්ථක විය</translation>
+    </message>
+    <message>
+        <source>%count orders wait: ./console exp:encryption:shop:reencrypt --shop=%siteaccess --apply</source>
+        <translation>ඇණවුම් %count ක් රැඳී සිටී: ./console exp:encryption:shop:reencrypt --shop=%siteaccess --apply</translation>
+    </message>
+    <message>
+        <source>%count orders were rewritten.</source>
+        <translation>ඇණවුම් %count ක් නැවත ලියන ලදී.</translation>
+    </message>
+    <message>
+        <source>%count records</source>
+        <translation>වාර්තා %count</translation>
+    </message>
+    <message>
+        <source>%days days</source>
+        <translation>දින %days</translation>
+    </message>
+    <message>
+        <source>A notice with a link</source>
+        <translation>සබැඳියක් සහිත දැනුම්දීමක්</translation>
+    </message>
+    <message>
+        <source>Account data: name, e-mail, addresses, phone, company, VAT id</source>
+        <translation>ගිණුම් දත්ත: නම, ඊ-තැපෑල, ලිපින, දුරකථනය, සමාගම, VAT අංකය</translation>
+    </message>
+    <message>
+        <source>Add a public key</source>
+        <translation>පොදු යතුරක් එක් කරන්න</translation>
+    </message>
+    <message>
+        <source>Add the key</source>
+        <translation>යතුර එක් කරන්න</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>සියල්ල</translation>
+    </message>
+    <message>
+        <source>An OpenPGP public key block, an SSH public key line (ssh-ed25519 or ssh-rsa) or an X.509 certificate (PEM). Never a private key.</source>
+        <translation>OpenPGP පොදු යතුරු කොටසක්, SSH පොදු යතුරු පේළියක් (ssh-ed25519 හෝ ssh-rsa) හෝ X.509 සහතිකයක් (PEM). කිසිවිටෙක පෞද්ගලික යතුරක් නොවේ.</translation>
+    </message>
+    <message>
+        <source>As rendered</source>
+        <translation>පෙන්වූ පරිදි</translation>
+    </message>
+    <message>
+        <source>Attribute</source>
+        <translation>ගුණාංගය</translation>
+    </message>
+    <message>
+        <source>Audit</source>
+        <translation>විගණනය</translation>
+    </message>
+    <message>
+        <source>Back up the secret store key</source>
+        <translation>රහස් ගබඩා යතුරේ උපස්ථයක් ගන්න</translation>
+    </message>
+    <message>
+        <source>Check</source>
+        <translation>පරීක්ෂාව</translation>
+    </message>
+    <message>
+        <source>Choose a driver and a kind of key.</source>
+        <translation>ධාවකයක් සහ යතුරු වර්ගයක් තෝරන්න.</translation>
+    </message>
+    <message>
+        <source>Choose the kind of key and paste its public part.</source>
+        <translation>යතුරු වර්ගය තෝරා එහි පොදු කොටස අලවන්න.</translation>
+    </message>
+    <message>
+        <source>Class</source>
+        <translation>පන්තිය</translation>
+    </message>
+    <message>
+        <source>Class attributes, form submissions and values of extensions stored encrypted, readable only with the policy encryption/decrypt. The keys live in the secret store.</source>
+        <translation>පන්ති ගුණාංග, පෝරම ඉදිරිපත් කිරීම් සහ දිගු වල අගයන් සංකේතනය කර ගබඩා කර ඇති අතර, ඒවා කියවිය හැක්කේ encryption/decrypt ප්‍රතිපත්තිය සමඟ පමණි. යතුරු රහස් ගබඩාවේ ඇත.</translation>
+    </message>
+    <message>
+        <source>Context</source>
+        <translation>සන්දර්භය</translation>
+    </message>
+    <message>
+        <source>Create the tables</source>
+        <translation>වගු සාදන්න</translation>
+    </message>
+    <message>
+        <source>Default driver</source>
+        <translation>පෙරනිමි ධාවකය</translation>
+    </message>
+    <message>
+        <source>Detail</source>
+        <translation>විස්තර</translation>
+    </message>
+    <message>
+        <source>Does</source>
+        <translation>කරන දේ</translation>
+    </message>
+    <message>
+        <source>Driver</source>
+        <translation>ධාවකය</translation>
+    </message>
+    <message>
+        <source>Drivers</source>
+        <translation>ධාවක</translation>
+    </message>
+    <message>
+        <source>E-mail search</source>
+        <translation>ඊ-තැපැල් සෙවීම</translation>
+    </message>
+    <message>
+        <source>Encrypt the orders of this siteaccess</source>
+        <translation>මෙම අඩවි ප්‍රවේශයේ ඇණවුම් සංකේතනය කරන්න</translation>
+    </message>
+    <message>
+        <source>Encrypted class attributes</source>
+        <translation>සංකේතනය කළ පන්ති ගුණාංග</translation>
+    </message>
+    <message>
+        <source>Encryption</source>
+        <translation>සංකේතනය</translation>
+    </message>
+    <message>
+        <source>Encryption audit</source>
+        <translation>සංකේතන විගණනය</translation>
+    </message>
+    <message>
+        <source>Enter your password to change the shop encryption.</source>
+        <translation>වෙළඳසැල් සංකේතනය වෙනස් කිරීමට ඔබේ මුරපදය ඇතුළත් කරන්න.</translation>
+    </message>
+    <message>
+        <source>Every check passed</source>
+        <translation>සියලු පරීක්ෂා සාර්ථක විය</translation>
+    </message>
+    <message>
+        <source>Exact match only (customer list and lookups keep working)</source>
+        <translation>නිශ්චිත ගැළපීම පමණි (පාරිභෝගික ලැයිස්තුව සහ සෙවීම් දිගටම ක්‍රියා කරයි)</translation>
+    </message>
+    <message>
+        <source>Extra data of the account handler</source>
+        <translation>ගිණුම් හසුරුවනයේ අමතර දත්ත</translation>
+    </message>
+    <message>
+        <source>Fields</source>
+        <translation>ක්ෂේත්‍ර</translation>
+    </message>
+    <message>
+        <source>Fingerprint</source>
+        <translation>ඇඟිලි සටහන</translation>
+    </message>
+    <message>
+        <source>Id</source>
+        <translation>හැඳුනුම</translation>
+    </message>
+    <message>
+        <source>If I switch it off: yes, decrypt the stored orders of this siteaccess</source>
+        <translation>මම එය අක්‍රිය කළහොත්: ඔව්, මෙම අඩවි ප්‍රවේශයේ ගබඩා කළ ඇණවුම් විකේතනය කරන්න</translation>
+    </message>
+    <message>
+        <source>Key</source>
+        <translation>යතුර</translation>
+    </message>
+    <message>
+        <source>Key pair</source>
+        <translation>යතුරු යුගලය</translation>
+    </message>
+    <message>
+        <source>Keys</source>
+        <translation>යතුරු</translation>
+    </message>
+    <message>
+        <source>Keys made, settings changed, values re-encrypted, and a summary of the decryptions of each request. Never a value, a key or an envelope. The same lines are in %file.</source>
+        <translation>සාදන ලද යතුරු, වෙනස් කළ සැකසුම්, නැවත සංකේතනය කළ අගයන් සහ එක් එක් ඉල්ලීමේ විකේතනවල සාරාංශයක්. කිසිවිටෙක අගයක්, යතුරක් හෝ ලියුම් කවරයක් නොවේ. එම පේළි %file හි ද ඇත.</translation>
+    </message>
+    <message>
+        <source>Kind</source>
+        <translation>වර්ගය</translation>
+    </message>
+    <message>
+        <source>Label</source>
+        <translation>ලේබලය</translation>
+    </message>
+    <message>
+        <source>Made</source>
+        <translation>සාදන ලදී</translation>
+    </message>
+    <message>
+        <source>Make a key</source>
+        <translation>යතුරක් සාදන්න</translation>
+    </message>
+    <message>
+        <source>Make the key</source>
+        <translation>යතුර සාදන්න</translation>
+    </message>
+    <message>
+        <source>My encryption keys</source>
+        <translation>මගේ සංකේතන යතුරු</translation>
+    </message>
+    <message>
+        <source>No class attribute is encrypted yet.</source>
+        <translation>තවම කිසිදු පන්ති ගුණාංගයක් සංකේතනය කර නැත.</translation>
+    </message>
+    <message>
+        <source>No key yet. The site key is made on the first encryption.</source>
+        <translation>තවම යතුරක් නැත. අඩවි යතුර පළමු සංකේතනයේදී සාදනු ලැබේ.</translation>
+    </message>
+    <message>
+        <source>No record yet.</source>
+        <translation>තවම වාර්තාවක් නැත.</translation>
+    </message>
+    <message>
+        <source>Not a public key of that kind.</source>
+        <translation>එය එම වර්ගයේ පොදු යතුරක් නොවේ.</translation>
+    </message>
+    <message>
+        <source>Not kept</source>
+        <translation>ගබඩා නොකෙරේ</translation>
+    </message>
+    <message>
+        <source>Noted: the secret store key is backed up.</source>
+        <translation>සටහන් කළා: රහස් ගබඩා යතුරේ උපස්ථයක් ගෙන ඇත.</translation>
+    </message>
+    <message>
+        <source>Operation</source>
+        <translation>මෙහෙයුම</translation>
+    </message>
+    <message>
+        <source>Option texts of basket and order items (e.g. an engraving)</source>
+        <translation>කූඩයේ සහ ඇණවුම් අයිතමවල විකල්ප පෙළ (උදා. කැටයමක්)</translation>
+    </message>
+    <message>
+        <source>Order mails</source>
+        <translation>ඇණවුම් තැපැල්</translation>
+    </message>
+    <message>
+        <source>Order mails to receivers without a key</source>
+        <translation>යතුරක් නැති ලබන්නන්ට ඇණවුම් තැපැල්</translation>
+    </message>
+    <message>
+        <source>Owner</source>
+        <translation>හිමිකරු</translation>
+    </message>
+    <message>
+        <source>PHP</source>
+        <translation>PHP</translation>
+    </message>
+    <message>
+        <source>Pages with decrypted values</source>
+        <translation>විකේතනය කළ අගයන් සහිත පිටු</translation>
+    </message>
+    <message>
+        <source>Public key</source>
+        <translation>පොදු යතුර</translation>
+    </message>
+    <message>
+        <source>Remove personal data after (days, 0: keep)</source>
+        <translation>පුද්ගලික දත්ත ඉවත් කිරීම (දින කීයකට පසු, 0: තබා ගන්න)</translation>
+    </message>
+    <message>
+        <source>Result</source>
+        <translation>ප්‍රතිඵලය</translation>
+    </message>
+    <message>
+        <source>Retention</source>
+        <translation>රඳවා තබා ගැනීම</translation>
+    </message>
+    <message>
+        <source>Retire</source>
+        <translation>විශ්‍රාම ගන්වන්න</translation>
+    </message>
+    <message>
+        <source>Revoke</source>
+        <translation>අහෝසි කරන්න</translation>
+    </message>
+    <message>
+        <source>Run the self-test</source>
+        <translation>ස්වයං පරීක්ෂණය ධාවනය කරන්න</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>සුරකින්න</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>සොයන්න</translation>
+    </message>
+    <message>
+        <source>Secret</source>
+        <translation>රහස</translation>
+    </message>
+    <message>
+        <source>Secret parts are in the secret store and never shown. A retired key still decrypts what it encrypted.</source>
+        <translation>රහස් කොටස් රහස් ගබඩාවේ ඇති අතර කිසිවිටෙක පෙන්වනු නොලැබේ. විශ්‍රාම ගැන්වූ යතුරක් තමන් සංකේතනය කළ දේ තවමත් විකේතනය කරයි.</translation>
+    </message>
+    <message>
+        <source>Secret store</source>
+        <translation>රහස් ගබඩාව</translation>
+    </message>
+    <message>
+        <source>Secret: encrypts and decrypts (the site key). Key pair: anyone with the public part encrypts, only this site decrypts. Signing: signatures.</source>
+        <translation>රහස: සංකේතනය සහ විකේතනය කරයි (අඩවි යතුර). යතුරු යුගලය: පොදු කොටස ඇති ඕනෑම අයෙකු සංකේතනය කරයි, විකේතනය කරන්නේ මෙම අඩවිය පමණි. අත්සන් කිරීම: අත්සන්.</translation>
+    </message>
+    <message>
+        <source>Self-test</source>
+        <translation>ස්වයං පරීක්ෂණය</translation>
+    </message>
+    <message>
+        <source>Setup</source>
+        <translation>පිහිටුවීම</translation>
+    </message>
+    <message>
+        <source>Shop encryption</source>
+        <translation>වෙළඳසැල් සංකේතනය</translation>
+    </message>
+    <message>
+        <source>Shop encryption of %siteaccess</source>
+        <translation>%siteaccess හි වෙළඳසැල් සංකේතනය</translation>
+    </message>
+    <message>
+        <source>Signing</source>
+        <translation>අත්සන් කිරීම</translation>
+    </message>
+    <message>
+        <source>Site key</source>
+        <translation>අඩවි යතුර</translation>
+    </message>
+    <message>
+        <source>Siteaccess</source>
+        <translation>අඩවි ප්‍රවේශය</translation>
+    </message>
+    <message>
+        <source>Siteaccesses</source>
+        <translation>අඩවි ප්‍රවේශ</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>තත්ත්වය</translation>
+    </message>
+    <message>
+        <source>Switching off decrypts the stored orders of %siteaccess. Tick the confirmation to do it.</source>
+        <translation>අක්‍රිය කිරීමෙන් %siteaccess හි ගබඩා කළ ඇණවුම් විකේතනය වේ. එය කිරීමට තහවුරු කිරීම සලකුණු කරන්න.</translation>
+    </message>
+    <message>
+        <source>Switching on encrypts the existing orders too, in the background when the job queue runs. Payment gateways and order mails get the order before it is stored.</source>
+        <translation>සක්‍රිය කිරීමෙන් පවතින ඇණවුම් ද සංකේතනය වේ, කාර්ය පෝලිම ධාවනය වන විට පසුබිමෙන්. ගෙවීම් ද්වාර සහ ඇණවුම් තැපැල් ඇණවුම ගබඩා කිරීමට පෙර එය ලබා ගනී.</translation>
+    </message>
+    <message>
+        <source>Tables are missing</source>
+        <translation>වගු නොමැත</translation>
+    </message>
+    <message>
+        <source>That is a private key. Paste only the public key; keep the private key to yourself.</source>
+        <translation>එය පෞද්ගලික යතුරකි. පොදු යතුර පමණක් අලවන්න; පෞද්ගලික යතුර ඔබ ළඟම තබා ගන්න.</translation>
+    </message>
+    <message>
+        <source>The encryption system needs its tables and the secret store. ./console exp:upgrade --apply creates them, or:</source>
+        <translation>සංකේතන පද්ධතියට එහි වගු සහ රහස් ගබඩාව අවශ්‍ය වේ. ./console exp:upgrade --apply ඒවා සාදයි, නැතහොත්:</translation>
+    </message>
+    <message>
+        <source>The existing orders are rewritten in the background (Setup &gt; Job queue).</source>
+        <translation>පවතින ඇණවුම් පසුබිමෙන් නැවත ලියනු ලැබේ (පිහිටුවීම &gt; කාර්ය පෝලිම).</translation>
+    </message>
+    <message>
+        <source>The key %id is retired: it still decrypts what it encrypted, nothing new is encrypted with it.</source>
+        <translation>යතුර %id විශ්‍රාම ගන්වා ඇත: එය සංකේතනය කළ දේ තවමත් විකේතනය කරයි, එමගින් අලුත් කිසිවක් සංකේතනය නොවේ.</translation>
+    </message>
+    <message>
+        <source>The key %id was added.</source>
+        <translation>යතුර %id එක් කරන ලදී.</translation>
+    </message>
+    <message>
+        <source>The key %id was made. Its secret part is in the secret store: back up the secret store key with the database.</source>
+        <translation>යතුර %id සාදන ලදී. එහි රහස් කොටස රහස් ගබඩාවේ ඇත: දත්ත සමුදාය සමඟ රහස් ගබඩා යතුරේ උපස්ථයක් ගන්න.</translation>
+    </message>
+    <message>
+        <source>The key %id was revoked: nothing is encrypted to it any more.</source>
+        <translation>යතුර %id අහෝසි කරන ලදී: තවදුරටත් කිසිවක් එයට සංකේතනය නොවේ.</translation>
+    </message>
+    <message>
+        <source>The key %key was made automatically. Every encrypted value depends on the secret store key (EXP_SECRET_KEY or var/secrets/exp_secret.key): keep a copy of it with every database backup, in a safe place of its own.</source>
+        <translation>යතුර %key ස්වයංක්‍රීයව සාදන ලදී. සෑම සංකේතිත අගයක්ම රහස් ගබඩා යතුර (EXP_SECRET_KEY හෝ var/secrets/exp_secret.key) මත රඳා පවතී: සෑම දත්ත සමුදා උපස්ථයක් සමඟම එහි පිටපතක්, වෙනම ආරක්ෂිත ස්ථානයක තබා ගන්න.</translation>
+    </message>
+    <message>
+        <source>The key could not be kept.</source>
+        <translation>යතුර ගබඩා කළ නොහැකි විය.</translation>
+    </message>
+    <message>
+        <source>The key could not be made: %reason</source>
+        <translation>යතුර සෑදිය නොහැකි විය: %reason</translation>
+    </message>
+    <message>
+        <source>The key is backed up</source>
+        <translation>යතුරේ උපස්ථයක් ගෙන ඇත</translation>
+    </message>
+    <message>
+        <source>The personal data of the orders of a shop siteaccess stored encrypted under its own key. Off by default; one switch per siteaccess.</source>
+        <translation>වෙළඳසැල් අඩවි ප්‍රවේශයක ඇණවුම්වල පුද්ගලික දත්ත එහිම යතුරෙන් සංකේතනය කර ගබඩා කෙරේ. පෙරනිමියෙන් අක්‍රිය; එක් අඩවි ප්‍රවේශයකට එක් ස්විචයක්.</translation>
+    </message>
+    <message>
+        <source>The settings could not be written: %reason</source>
+        <translation>සැකසුම් ලිවිය නොහැකි විය: %reason</translation>
+    </message>
+    <message>
+        <source>The shop encryption of %siteaccess was saved.</source>
+        <translation>%siteaccess හි වෙළඳසැල් සංකේතනය සුරකින ලදී.</translation>
+    </message>
+    <message>
+        <source>The siteaccess’s own key (made on first use)</source>
+        <translation>අඩවි ප්‍රවේශයේම යතුර (පළමු භාවිතයේදී සාදනු ලැබේ)</translation>
+    </message>
+    <message>
+        <source>The table exp_encryption_audit is missing: ./console exp:upgrade --apply.</source>
+        <translation>exp_encryption_audit වගුව නොමැත: ./console exp:upgrade --apply.</translation>
+    </message>
+    <message>
+        <source>The tables were created.</source>
+        <translation>වගු සාදන ලදී.</translation>
+    </message>
+    <message>
+        <source>Tick the box beside the key to retire it.</source>
+        <translation>යතුර විශ්‍රාම ගැන්වීමට එය අසල ඇති කොටුව සලකුණු කරන්න.</translation>
+    </message>
+    <message>
+        <source>Time</source>
+        <translation>වේලාව</translation>
+    </message>
+    <message>
+        <source>Turned on with the Encrypt checkbox of the class edit. ./console exp:encryption:reencrypt --class-attribute=&lt;id&gt; --apply encrypts the values stored before.</source>
+        <translation>පන්ති සංස්කරණයේ සංකේතනය කරන්න සලකුණු කොටුවෙන් සක්‍රිය කෙරේ. ./console exp:encryption:reencrypt --class-attribute=&lt;id&gt; --apply පෙර ගබඩා කළ අගයන් සංකේතනය කරයි.</translation>
+    </message>
+    <message>
+        <source>User</source>
+        <translation>පරිශීලකයා</translation>
+    </message>
+    <message>
+        <source>Uses</source>
+        <translation>භාවිත</translation>
+    </message>
+    <message>
+        <source>Values</source>
+        <translation>අගයන්</translation>
+    </message>
+    <message>
+        <source>When</source>
+        <translation>කවදා</translation>
+    </message>
+    <message>
+        <source>Yes, retire %id</source>
+        <translation>ඔව්, %id විශ්‍රාම ගන්වන්න</translation>
+    </message>
+    <message>
+        <source>You have no key yet.</source>
+        <translation>ඔබට තවම යතුරක් නැත.</translation>
+    </message>
+    <message>
+        <source>Your password (verify it’s you)</source>
+        <translation>ඔබේ මුරපදය (මෙය ඔබ බව තහවුරු කරන්න)</translation>
+    </message>
+    <message>
+        <source>Your public keys: mail and values for you are encrypted to them, and only you can read them with your private key.</source>
+        <translation>ඔබේ පොදු යතුරු: ඔබ සඳහා වන තැපැල් සහ අගයන් ඒවාට සංකේතනය කෙරෙන අතර, ඔබේ පෞද්ගලික යතුරෙන් ඒවා කියවිය හැක්කේ ඔබට පමණි.</translation>
+    </message>
+    <message>
+        <source>active</source>
+        <translation>සක්‍රිය</translation>
+    </message>
+    <message>
+        <source>and the table exp_encryption_audit</source>
+        <translation>සහ exp_encryption_audit වගුව</translation>
+    </message>
+    <message>
+        <source>as rendered</source>
+        <translation>පෙන්වූ පරිදි</translation>
+    </message>
+    <message>
+        <source>available</source>
+        <translation>ලබා ගත හැක</translation>
+    </message>
+    <message>
+        <source>cached like any page</source>
+        <translation>ඕනෑම පිටුවක් මෙන් හැඹිලිගත වේ</translation>
+    </message>
+    <message>
+        <source>encrypted or notice</source>
+        <translation>සංකේතිත හෝ දැනුම්දීම</translation>
+    </message>
+    <message>
+        <source>exact match only</source>
+        <translation>නිශ්චිත ගැළපීම පමණි</translation>
+    </message>
+    <message>
+        <source>fail</source>
+        <translation>අසාර්ථක</translation>
+    </message>
+    <message>
+        <source>kept</source>
+        <translation>ගබඩා කෙරේ</translation>
+    </message>
+    <message>
+        <source>kept by no cache</source>
+        <translation>කිසිදු හැඹිලියක් ගබඩා නොකරයි</translation>
+    </message>
+    <message>
+        <source>kept by the browser only</source>
+        <translation>බ්‍රව්සරය පමණක් ගබඩා කරයි</translation>
+    </message>
+    <message>
+        <source>key file</source>
+        <translation>යතුරු ගොනුව</translation>
+    </message>
+    <message>
+        <source>made on the first encryption</source>
+        <translation>පළමු සංකේතනයේදී සාදනු ලැබේ</translation>
+    </message>
+    <message>
+        <source>missing</source>
+        <translation>නොමැත</translation>
+    </message>
+    <message>
+        <source>not available</source>
+        <translation>ලබා ගත නොහැක</translation>
+    </message>
+    <message>
+        <source>not indexed</source>
+        <translation>සුචිගත කර නැත</translation>
+    </message>
+    <message>
+        <source>off</source>
+        <translation>අක්‍රිය</translation>
+    </message>
+    <message>
+        <source>off: nothing new is encrypted</source>
+        <translation>අක්‍රිය: අලුත් කිසිවක් සංකේතනය නොවේ</translation>
+    </message>
+    <message>
+        <source>on</source>
+        <translation>සක්‍රිය</translation>
+    </message>
+    <message>
+        <source>pass</source>
+        <translation>සාර්ථක</translation>
+    </message>
+    <message>
+        <source>plain text</source>
+        <translation>සරල පෙළ</translation>
+    </message>
+    <message>
+        <source>ready</source>
+        <translation>සූදානම්</translation>
+    </message>
+    <message>
+        <source>retired</source>
+        <translation>විශ්‍රාම ගන්වා ඇත</translation>
+    </message>
+    <message>
+        <source>revoked</source>
+        <translation>අහෝසි කර ඇත</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/encryption</name>
+    <message>
+        <source>This value is encrypted. Sign in to read it: %url</source>
+        <translation>මෙම අගය සංකේතනය කර ඇත. එය කියවීමට පුරනය වන්න: %url</translation>
+    </message>
+    <message>
+        <source>Your order %number was received. Its details are kept encrypted; read them after signing in: %url</source>
+        <translation>ඔබේ ඇණවුම %number ලැබුණි. එහි විස්තර සංකේතනය කර තබා ඇත; පුරනය වූ පසු ඒවා කියවන්න: %url</translation>
     </message>
 </context>
 </TS>

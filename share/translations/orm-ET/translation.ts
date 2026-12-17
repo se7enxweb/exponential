@@ -676,6 +676,34 @@
         <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
         <translation>Yeroo Tole tuqxan, dirreewwan kunniin gitaa keessaa ba&apos;u. Maamiltoonni API qabiyyee fi GraphQL hanga gadi-lakkisa itti aanutti akka dirreewwan dulloomaa null dubbisanitti isaan qabatu, achii booda ni badu:</translation>
     </message>
+    <message>
+        <source>Encrypt</source>
+        <translation>Icciitiin dhoksi</translation>
+    </message>
+    <message>
+        <source>Exact match only</source>
+        <translation>Walsimsiisa sirrii qofa</translation>
+    </message>
+    <message>
+        <source>Not indexed</source>
+        <translation>Hin indeksiifamne</translation>
+    </message>
+    <message>
+        <source>Plain text (the index is not encrypted)</source>
+        <translation>Barreeffama salphaa (indeksiin icciitiin hin dhokfamne)</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Barbaacha</translation>
+    </message>
+    <message>
+        <source>Store the values of this attribute encrypted. Only users with the policy encryption/decrypt see them; search, sorting and object names do not use them.</source>
+        <translation>Gatiiwwan amala kanaa icciitiin dhoksii kuusi. Fayyadamtoota imaammata encryption/decrypt qaban qofatu isaan arga; barbaachi, tartiibessuun fi maqaaleen wantootaa isaan hin fayyadaman.</translation>
+    </message>
+    <message>
+        <source>What the search index gets of an encrypted value.</source>
+        <translation>Indeksiin barbaachaa gatii icciitiin dhokfame irraa maal akka argatu.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>
@@ -15536,6 +15564,14 @@ Yaadannoo: Paakeejiiwwan diriirsi isaanii hin haqamu.</translation>
     <message>
         <source>What the installation reports to install.exponential.earth, the last report, and the switch.</source>
         <translation>Wanta dhaabbiin kun install.exponential.earth tti gabaasu, gabaasa dhumaa fi furtuu banuu fi cufuu.</translation>
+    </message>
+    <message>
+        <source>Encrypted attributes and form submissions, the keys, the drivers, the self-test and the audit.</source>
+        <translation>Amaloota fi unkaalee ergaman icciitiin dhokfaman, furtuuwwan, draayvaroota, of-qorannoo fi odiitii.</translation>
+    </message>
+    <message>
+        <source>Encryption</source>
+        <translation>Icciitiin dhoksuu</translation>
     </message>
 </context>
 <context>
@@ -55186,6 +55222,14 @@ herrega keessan hojii irra oolchaa.</translation>
         <source>The application %application_name% has requested access to this website on your behalf.</source>
         <translation>Appiin %application_name% bakka keessanitti marsariitii kanatti seenuuf gaafateera.</translation>
     </message>
+    <message>
+        <source>After you authorize it, you are sent back to %target.</source>
+        <translation>Erga hayyamtee booda, gara %target tti deebifamta.</translation>
+    </message>
+    <message>
+        <source>an app on this device</source>
+        <translation>appii meeshaa kana irra jiru</translation>
+    </message>
 </context>
 <context>
     <name>extension/oauth/authorize</name>
@@ -62152,6 +62196,42 @@ Gita noodii hojii jijjiiruu fayyadamuun jijjiiruu qabdu.</translation>
     <message>
         <source>The endpoint URI must be an absolute address, such as https://app.example.com/callback.</source>
         <translation>URI xumuraa teessoo guutuu ta'uu qaba, fakkeenyaaf https://app.example.com/callback.</translation>
+    </message>
+    <message>
+        <source>Client type</source>
+        <translation>Gosa kiliyeentii</translation>
+    </message>
+    <message>
+        <source>Confidential: a server application that keeps a client secret</source>
+        <translation>Iccitii: appii sarvarii iccitii kiliyeentii qabatu</translation>
+    </message>
+    <message>
+        <source>Public: a mobile, desktop or browser application without a secret</source>
+        <translation>Ummataa: appii moobaayilaa, desktoppii ykn barbaadduu iccitii hin qabne</translation>
+    </message>
+    <message>
+        <source>A public client has no secret and must sign users in with PKCE (S256). Choose it for apps installed on devices and for single-page web applications. The type cannot be changed later.</source>
+        <translation>Kiliyeentiin ummataa iccitii hin qabu, fayyadamtoota PKCE (S256)n seensisuu qaba. Appiiwwan meeshaalee irratti fe&apos;amaniif fi appiiwwan weebii fuula tokkoof kana filadhu. Gosni booda jijjiiramuu hin danda&apos;u.</translation>
+    </message>
+    <message>
+        <source>Leave empty for a random identifier. A public application that is the same everywhere, such as the Exponential App, uses a fixed one (exponential-app): 3 to 64 letters, digits, dots, hyphens or underscores.</source>
+        <translation>Eenyummeessaa carraa argachuuf duwwaa dhiisi. Appiin ummataa bakka hundatti tokko ta&apos;e, fakkeenyaaf Exponential App, eenyummeessaa dhaabbataa fayyadama (exponential-app): qubee, lakkoofsa, tuqaa, sarara walqabsiisaa ykn sarara jalaa 3 hanga 64.</translation>
+    </message>
+    <message>
+        <source>Redirect URIs</source>
+        <translation>URIwwan qajeelchaa</translation>
+    </message>
+    <message>
+        <source>One address per line. Authorization codes and tokens are only ever sent to one of these addresses, compared exactly; an http address on 127.0.0.1 or [::1] matches with any port (desktop applications). A public client may use https, a loopback address or a scheme in reverse domain order, such as com.example.app:/oauth/callback.</source>
+        <translation>Sarara tokkotti teessoo tokko. Koodiiwwan hayyamaa fi tookanoonni teessoowwan kana keessaa tokkotti qofa ergamu, sirriitti wal bira qabamu; teessoon http 127.0.0.1 ykn [::1] irratti poortii kamiyyuu waliin wal sima (appiiwwan desktoppii). Kiliyeentiin ummataa https, teessoo loopback ykn iskiimii tartiiba domeenii garagalfameen fayyadamuu danda&apos;a, fakkeenyaaf com.example.app:/oauth/callback.</translation>
+    </message>
+    <message>
+        <source>None: a public client (PKCE with S256)</source>
+        <translation>Homaa: kiliyeentii ummataa (PKCE S256 waliin)</translation>
+    </message>
+    <message>
+        <source>Name the application, choose its type and give the addresses it receives users back at after they authorized it. Its client identifier and, for a confidential client, its secret are made when you store it, and shown on its page.</source>
+        <translation>Appiif maqaa kenni, gosa isaa filadhu, teessoowwan fayyadamtoota erga hayyamanii booda itti deebisu galchi. Eenyummeessaan kiliyeentii isaa fi, kiliyeentii iccitiif, iccitiin isaa yeroo olkaawwattu uumamu, fuula isaa irrattis mul&apos;atu.</translation>
     </message>
 </context>
 <context>
@@ -87949,6 +88029,580 @@ Gita noodii hojii jijjiiruu fayyadamuun jijjiiruu qabdu.</translation>
     <message>
         <source>The setting could not be written to %file.</source>
         <translation>Qindaa'inni %file keessatti barreeffamuu hin dandeenye.</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/encryption</name>
+    <message>
+        <source>%count checks failed</source>
+        <translation>Mirkaneessa %count hin milkoofne</translation>
+    </message>
+    <message>
+        <source>%count orders wait: ./console exp:encryption:shop:reencrypt --shop=%siteaccess --apply</source>
+        <translation>Ajajni %count eegaa jira: ./console exp:encryption:shop:reencrypt --shop=%siteaccess --apply</translation>
+    </message>
+    <message>
+        <source>%count orders were rewritten.</source>
+        <translation>Ajajni %count irra deebiin barreeffame.</translation>
+    </message>
+    <message>
+        <source>%count records</source>
+        <translation>Galmee %count</translation>
+    </message>
+    <message>
+        <source>%days days</source>
+        <translation>Guyyaa %days</translation>
+    </message>
+    <message>
+        <source>A notice with a link</source>
+        <translation>Beeksisa geessituu qabu</translation>
+    </message>
+    <message>
+        <source>Account data: name, e-mail, addresses, phone, company, VAT id</source>
+        <translation>Daataa herregaa: maqaa, imeelii, teessoo, bilbila, dhaabbata, lakkoofsa VAT</translation>
+    </message>
+    <message>
+        <source>Add a public key</source>
+        <translation>Furtuu ummataa dabali</translation>
+    </message>
+    <message>
+        <source>Add the key</source>
+        <translation>Furtuu dabali</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Hunda</translation>
+    </message>
+    <message>
+        <source>An OpenPGP public key block, an SSH public key line (ssh-ed25519 or ssh-rsa) or an X.509 certificate (PEM). Never a private key.</source>
+        <translation>Cuqaasa furtuu ummataa OpenPGP, sarara furtuu ummataa SSH (ssh-ed25519 ykn ssh-rsa) ykn ragaa X.509 (PEM). Gonkumaa furtuu dhuunfaa miti.</translation>
+    </message>
+    <message>
+        <source>As rendered</source>
+        <translation>Akkuma agarsiifametti</translation>
+    </message>
+    <message>
+        <source>Attribute</source>
+        <translation>Amala</translation>
+    </message>
+    <message>
+        <source>Audit</source>
+        <translation>Odiitii</translation>
+    </message>
+    <message>
+        <source>Back up the secret store key</source>
+        <translation>Furtuu kuusaa icciitii kuusaa duubaa godhi</translation>
+    </message>
+    <message>
+        <source>Check</source>
+        <translation>Mirkaneessa</translation>
+    </message>
+    <message>
+        <source>Choose a driver and a kind of key.</source>
+        <translation>Draayvaraa fi gosa furtuu filadhu.</translation>
+    </message>
+    <message>
+        <source>Choose the kind of key and paste its public part.</source>
+        <translation>Gosa furtuu filadhuutii kutaa ummataa isaa maxxansi.</translation>
+    </message>
+    <message>
+        <source>Class</source>
+        <translation>Gita</translation>
+    </message>
+    <message>
+        <source>Class attributes, form submissions and values of extensions stored encrypted, readable only with the policy encryption/decrypt. The keys live in the secret store.</source>
+        <translation>Amaloonni gitaa, unkaaleen ergaman fi gatiiwwan dabalataa icciitiin dhokfamanii kuufaman, imaammata encryption/decrypt qofaan dubbifamu. Furtuuwwan kuusaa icciitii keessa jiru.</translation>
+    </message>
+    <message>
+        <source>Context</source>
+        <translation>Haala</translation>
+    </message>
+    <message>
+        <source>Create the tables</source>
+        <translation>Gabatee uumi</translation>
+    </message>
+    <message>
+        <source>Default driver</source>
+        <translation>Draayvara durtii</translation>
+    </message>
+    <message>
+        <source>Detail</source>
+        <translation>Bal'ina</translation>
+    </message>
+    <message>
+        <source>Does</source>
+        <translation>Maal hojjeta</translation>
+    </message>
+    <message>
+        <source>Driver</source>
+        <translation>Draayvara</translation>
+    </message>
+    <message>
+        <source>Drivers</source>
+        <translation>Draayvaroota</translation>
+    </message>
+    <message>
+        <source>E-mail search</source>
+        <translation>Barbaacha imeelii</translation>
+    </message>
+    <message>
+        <source>Encrypt the orders of this siteaccess</source>
+        <translation>Ajajoota seensa marsariitii kanaa icciitiin dhoksi</translation>
+    </message>
+    <message>
+        <source>Encrypted class attributes</source>
+        <translation>Amaloota gitaa icciitiin dhokfaman</translation>
+    </message>
+    <message>
+        <source>Encryption</source>
+        <translation>Icciitiin dhoksuu</translation>
+    </message>
+    <message>
+        <source>Encryption audit</source>
+        <translation>Odiitii icciitiin dhoksuu</translation>
+    </message>
+    <message>
+        <source>Enter your password to change the shop encryption.</source>
+        <translation>Icciitiin dhoksuu suuqii jijjiiruuf jecha icciitii kee galchi.</translation>
+    </message>
+    <message>
+        <source>Every check passed</source>
+        <translation>Mirkaneessi hundi milkaa'eera</translation>
+    </message>
+    <message>
+        <source>Exact match only (customer list and lookups keep working)</source>
+        <translation>Walsimsiisa sirrii qofa (tarreen maamiltootaa fi barbaachi hojjechuu itti fufu)</translation>
+    </message>
+    <message>
+        <source>Extra data of the account handler</source>
+        <translation>Daataa dabalataa to'ataa herregaa</translation>
+    </message>
+    <message>
+        <source>Fields</source>
+        <translation>Dirreewwan</translation>
+    </message>
+    <message>
+        <source>Fingerprint</source>
+        <translation>Mallattoo quba</translation>
+    </message>
+    <message>
+        <source>Id</source>
+        <translation>Eenyummaa</translation>
+    </message>
+    <message>
+        <source>If I switch it off: yes, decrypt the stored orders of this siteaccess</source>
+        <translation>Yoo dhaabe: eeyyee, ajajoota kuufaman seensa marsariitii kanaa icciitii isaanii bani</translation>
+    </message>
+    <message>
+        <source>Key</source>
+        <translation>Furtuu</translation>
+    </message>
+    <message>
+        <source>Key pair</source>
+        <translation>Furtuu cimdii</translation>
+    </message>
+    <message>
+        <source>Keys</source>
+        <translation>Furtuuwwan</translation>
+    </message>
+    <message>
+        <source>Keys made, settings changed, values re-encrypted, and a summary of the decryptions of each request. Never a value, a key or an envelope. The same lines are in %file.</source>
+        <translation>Furtuuwwan uumaman, qindaa'inni jijjiirame, gatiiwwan irra deebiin icciitiin dhokfaman, fi cuunfaa icciitii banuu gaaffii tokkoon tokkoo. Gonkumaa gatii, furtuu ykn poostaa miti. Sararoonni wal fakkaatan %file keessa jiru.</translation>
+    </message>
+    <message>
+        <source>Kind</source>
+        <translation>Gosa</translation>
+    </message>
+    <message>
+        <source>Label</source>
+        <translation>Mallattoo</translation>
+    </message>
+    <message>
+        <source>Made</source>
+        <translation>Uumame</translation>
+    </message>
+    <message>
+        <source>Make a key</source>
+        <translation>Furtuu uumi</translation>
+    </message>
+    <message>
+        <source>Make the key</source>
+        <translation>Furtuu kana uumi</translation>
+    </message>
+    <message>
+        <source>My encryption keys</source>
+        <translation>Furtuuwwan icciitiin dhoksuu koo</translation>
+    </message>
+    <message>
+        <source>No class attribute is encrypted yet.</source>
+        <translation>Hanga ammaatti amalli gitaa icciitiin dhokfame hin jiru.</translation>
+    </message>
+    <message>
+        <source>No key yet. The site key is made on the first encryption.</source>
+        <translation>Hanga ammaatti furtuun hin jiru. Furtuun marsariitii icciitiin dhoksuu jalqabaa irratti uumama.</translation>
+    </message>
+    <message>
+        <source>No record yet.</source>
+        <translation>Hanga ammaatti galmeen hin jiru.</translation>
+    </message>
+    <message>
+        <source>Not a public key of that kind.</source>
+        <translation>Furtuu ummataa gosa sanaa miti.</translation>
+    </message>
+    <message>
+        <source>Not kept</source>
+        <translation>Hin kuufamne</translation>
+    </message>
+    <message>
+        <source>Noted: the secret store key is backed up.</source>
+        <translation>Galmeeffameera: furtuun kuusaa icciitii kuusaa duubaa godhameera.</translation>
+    </message>
+    <message>
+        <source>Operation</source>
+        <translation>Hojii</translation>
+    </message>
+    <message>
+        <source>Option texts of basket and order items (e.g. an engraving)</source>
+        <translation>Barreeffamoota filannoo meeshaalee qodaa fi ajajaa (fkn. barreeffama soofame)</translation>
+    </message>
+    <message>
+        <source>Order mails</source>
+        <translation>Imeelii ajajaa</translation>
+    </message>
+    <message>
+        <source>Order mails to receivers without a key</source>
+        <translation>Imeelii ajajaa gara fudhattoota furtuu hin qabneetti</translation>
+    </message>
+    <message>
+        <source>Owner</source>
+        <translation>Abbaa</translation>
+    </message>
+    <message>
+        <source>PHP</source>
+        <translation>PHP</translation>
+    </message>
+    <message>
+        <source>Pages with decrypted values</source>
+        <translation>Fuulota gatiiwwan icciitiin isaanii banaman qaban</translation>
+    </message>
+    <message>
+        <source>Public key</source>
+        <translation>Furtuu ummataa</translation>
+    </message>
+    <message>
+        <source>Remove personal data after (days, 0: keep)</source>
+        <translation>Daataa dhuunfaa booda haqi (guyyaa, 0: tursi)</translation>
+    </message>
+    <message>
+        <source>Result</source>
+        <translation>Bu'aa</translation>
+    </message>
+    <message>
+        <source>Retention</source>
+        <translation>Turtii</translation>
+    </message>
+    <message>
+        <source>Retire</source>
+        <translation>Hojiirraa baasi</translation>
+    </message>
+    <message>
+        <source>Revoke</source>
+        <translation>Haqi</translation>
+    </message>
+    <message>
+        <source>Run the self-test</source>
+        <translation>Of-qorannoo hojjechiisi</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Olkaa'i</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Barbaadi</translation>
+    </message>
+    <message>
+        <source>Secret</source>
+        <translation>Icciitii</translation>
+    </message>
+    <message>
+        <source>Secret parts are in the secret store and never shown. A retired key still decrypts what it encrypted.</source>
+        <translation>Kutaaleen icciitii kuusaa icciitii keessa jiru, gonkumaa hin agarsiifaman. Furtuun hojiirraa bahe waan icciitiin dhokse ammas icciitii isaa bana.</translation>
+    </message>
+    <message>
+        <source>Secret store</source>
+        <translation>Kuusaa icciitii</translation>
+    </message>
+    <message>
+        <source>Secret: encrypts and decrypts (the site key). Key pair: anyone with the public part encrypts, only this site decrypts. Signing: signatures.</source>
+        <translation>Icciitii: icciitiin dhoksa, icciitii bana (furtuu marsariitii). Furtuu cimdii: namni kutaa ummataa qabu kamiyyuu icciitiin dhoksa, marsariitii kana qofatu icciitii bana. Mallatteessuu: mallattoowwan.</translation>
+    </message>
+    <message>
+        <source>Self-test</source>
+        <translation>Of-qorannoo</translation>
+    </message>
+    <message>
+        <source>Setup</source>
+        <translation>Qopheessa</translation>
+    </message>
+    <message>
+        <source>Shop encryption</source>
+        <translation>Icciitiin dhoksuu suuqii</translation>
+    </message>
+    <message>
+        <source>Shop encryption of %siteaccess</source>
+        <translation>Icciitiin dhoksuu suuqii %siteaccess</translation>
+    </message>
+    <message>
+        <source>Signing</source>
+        <translation>Mallatteessuu</translation>
+    </message>
+    <message>
+        <source>Site key</source>
+        <translation>Furtuu marsariitii</translation>
+    </message>
+    <message>
+        <source>Siteaccess</source>
+        <translation>Seensa marsariitii</translation>
+    </message>
+    <message>
+        <source>Siteaccesses</source>
+        <translation>Seensota marsariitii</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Haala</translation>
+    </message>
+    <message>
+        <source>Switching off decrypts the stored orders of %siteaccess. Tick the confirmation to do it.</source>
+        <translation>Dhaabuun ajajoota kuufaman %siteaccess icciitii isaanii bana. Kana gochuuf mirkaneessa mallatteessi.</translation>
+    </message>
+    <message>
+        <source>Switching on encrypts the existing orders too, in the background when the job queue runs. Payment gateways and order mails get the order before it is stored.</source>
+        <translation>Kaasuun ajajoota jiran illee icciitiin dhoksa, yeroo tarreen hojii hojjetu duubaan. Karri kaffaltii fi imeeliin ajajaa ajaja osoo inni hin kuufamin argatu.</translation>
+    </message>
+    <message>
+        <source>Tables are missing</source>
+        <translation>Gabateewwan hin jiran</translation>
+    </message>
+    <message>
+        <source>That is a private key. Paste only the public key; keep the private key to yourself.</source>
+        <translation>Sun furtuu dhuunfaa dha. Furtuu ummataa qofa maxxansi; furtuu dhuunfaa ofii keetiif qabadhu.</translation>
+    </message>
+    <message>
+        <source>The encryption system needs its tables and the secret store. ./console exp:upgrade --apply creates them, or:</source>
+        <translation>Sirni icciitiin dhoksuu gabateewwan isaa fi kuusaa icciitii barbaada. ./console exp:upgrade --apply isaan uuma, ykn:</translation>
+    </message>
+    <message>
+        <source>The existing orders are rewritten in the background (Setup &gt; Job queue).</source>
+        <translation>Ajajoonni jiran duubaan irra deebiin barreeffamu (Qopheessa &gt; Tarree hojii).</translation>
+    </message>
+    <message>
+        <source>The key %id is retired: it still decrypts what it encrypted, nothing new is encrypted with it.</source>
+        <translation>Furtuun %id hojiirraa baheera: waan icciitiin dhokse ammas icciitii isaa bana, wanti haaraan isaan icciitiin hin dhokfamu.</translation>
+    </message>
+    <message>
+        <source>The key %id was added.</source>
+        <translation>Furtuun %id dabalameera.</translation>
+    </message>
+    <message>
+        <source>The key %id was made. Its secret part is in the secret store: back up the secret store key with the database.</source>
+        <translation>Furtuun %id uumameera. Kutaan icciitii isaa kuusaa icciitii keessa jira: furtuu kuusaa icciitii kuusaa daataa wajjin kuusaa duubaa godhi.</translation>
+    </message>
+    <message>
+        <source>The key %id was revoked: nothing is encrypted to it any more.</source>
+        <translation>Furtuun %id haqameera: kana booda wanti tokkollee isaaf icciitiin hin dhokfamu.</translation>
+    </message>
+    <message>
+        <source>The key %key was made automatically. Every encrypted value depends on the secret store key (EXP_SECRET_KEY or var/secrets/exp_secret.key): keep a copy of it with every database backup, in a safe place of its own.</source>
+        <translation>Furtuun %key ofumaan uumameera. Gatiin icciitiin dhokfame hundi furtuu kuusaa icciitii (EXP_SECRET_KEY ykn var/secrets/exp_secret.key) irratti hundaa'a: kuusaa duubaa kuusaa daataa hunda wajjin garagalcha isaa bakka nageenya qabu adda ta'e keessa kaa'i.</translation>
+    </message>
+    <message>
+        <source>The key could not be kept.</source>
+        <translation>Furtuun kuufamuu hin dandeenye.</translation>
+    </message>
+    <message>
+        <source>The key could not be made: %reason</source>
+        <translation>Furtuun uumamuu hin dandeenye: %reason</translation>
+    </message>
+    <message>
+        <source>The key is backed up</source>
+        <translation>Furtuun kuusaa duubaa godhameera</translation>
+    </message>
+    <message>
+        <source>The personal data of the orders of a shop siteaccess stored encrypted under its own key. Off by default; one switch per siteaccess.</source>
+        <translation>Daataan dhuunfaa ajajoota seensa marsariitii suuqii furtuu ofii isaatiin icciitiin dhokfamee kuufama. Durtiin dhaabbateera; seensa marsariitii tokkoof qabduu tokko.</translation>
+    </message>
+    <message>
+        <source>The settings could not be written: %reason</source>
+        <translation>Qindaa'inni barreeffamuu hin dandeenye: %reason</translation>
+    </message>
+    <message>
+        <source>The shop encryption of %siteaccess was saved.</source>
+        <translation>Icciitiin dhoksuu suuqii %siteaccess olkaa'ameera.</translation>
+    </message>
+    <message>
+        <source>The siteaccess’s own key (made on first use)</source>
+        <translation>Furtuu seensa marsariitii ofii isaa (itti fayyadama jalqabaa irratti uumama)</translation>
+    </message>
+    <message>
+        <source>The table exp_encryption_audit is missing: ./console exp:upgrade --apply.</source>
+        <translation>Gabateen exp_encryption_audit hin jiru: ./console exp:upgrade --apply.</translation>
+    </message>
+    <message>
+        <source>The tables were created.</source>
+        <translation>Gabateewwan uumamaniiru.</translation>
+    </message>
+    <message>
+        <source>Tick the box beside the key to retire it.</source>
+        <translation>Furtuu hojiirraa baasuuf saanduqa cinaa isaa jiru mallatteessi.</translation>
+    </message>
+    <message>
+        <source>Time</source>
+        <translation>Yeroo</translation>
+    </message>
+    <message>
+        <source>Turned on with the Encrypt checkbox of the class edit. ./console exp:encryption:reencrypt --class-attribute=&lt;id&gt; --apply encrypts the values stored before.</source>
+        <translation>Saanduqa mirkaneessaa Icciitiin dhoksi kan gulaallii gitaatiin kaafama. ./console exp:encryption:reencrypt --class-attribute=&lt;id&gt; --apply gatiiwwan dura kuufaman icciitiin dhoksa.</translation>
+    </message>
+    <message>
+        <source>User</source>
+        <translation>Fayyadamaa</translation>
+    </message>
+    <message>
+        <source>Uses</source>
+        <translation>Itti fayyadama</translation>
+    </message>
+    <message>
+        <source>Values</source>
+        <translation>Gatiiwwan</translation>
+    </message>
+    <message>
+        <source>When</source>
+        <translation>Yoom</translation>
+    </message>
+    <message>
+        <source>Yes, retire %id</source>
+        <translation>Eeyyee, %id hojiirraa baasi</translation>
+    </message>
+    <message>
+        <source>You have no key yet.</source>
+        <translation>Hanga ammaatti furtuu hin qabdu.</translation>
+    </message>
+    <message>
+        <source>Your password (verify it’s you)</source>
+        <translation>Jecha icciitii kee (akka ati taate mirkaneessi)</translation>
+    </message>
+    <message>
+        <source>Your public keys: mail and values for you are encrypted to them, and only you can read them with your private key.</source>
+        <translation>Furtuuwwan ummataa kee: poostaa fi gatiiwwan siif ergaman isaaniif icciitiin dhokfamu, ati qofti furtuu dhuunfaa keetiin dubbisuu dandeessa.</translation>
+    </message>
+    <message>
+        <source>active</source>
+        <translation>hojii irra</translation>
+    </message>
+    <message>
+        <source>and the table exp_encryption_audit</source>
+        <translation>fi gabatee exp_encryption_audit</translation>
+    </message>
+    <message>
+        <source>as rendered</source>
+        <translation>akkuma agarsiifametti</translation>
+    </message>
+    <message>
+        <source>available</source>
+        <translation>ni argama</translation>
+    </message>
+    <message>
+        <source>cached like any page</source>
+        <translation>akka fuula kamiiyyuu kaashii keessatti kuufama</translation>
+    </message>
+    <message>
+        <source>encrypted or notice</source>
+        <translation>icciitiin dhokfame ykn beeksisa</translation>
+    </message>
+    <message>
+        <source>exact match only</source>
+        <translation>walsimsiisa sirrii qofa</translation>
+    </message>
+    <message>
+        <source>fail</source>
+        <translation>hin milkoofne</translation>
+    </message>
+    <message>
+        <source>kept</source>
+        <translation>kuufameera</translation>
+    </message>
+    <message>
+        <source>kept by no cache</source>
+        <translation>kaashiin tokkollee hin kuusu</translation>
+    </message>
+    <message>
+        <source>kept by the browser only</source>
+        <translation>barbaadduu qofaan kuufama</translation>
+    </message>
+    <message>
+        <source>key file</source>
+        <translation>faayilii furtuu</translation>
+    </message>
+    <message>
+        <source>made on the first encryption</source>
+        <translation>icciitiin dhoksuu jalqabaa irratti uumama</translation>
+    </message>
+    <message>
+        <source>missing</source>
+        <translation>hin jiru</translation>
+    </message>
+    <message>
+        <source>not available</source>
+        <translation>hin argamu</translation>
+    </message>
+    <message>
+        <source>not indexed</source>
+        <translation>hin indeksiifamne</translation>
+    </message>
+    <message>
+        <source>off</source>
+        <translation>dhaabbateera</translation>
+    </message>
+    <message>
+        <source>off: nothing new is encrypted</source>
+        <translation>dhaabbateera: wanti haaraan icciitiin hin dhokfamu</translation>
+    </message>
+    <message>
+        <source>on</source>
+        <translation>hojii irra</translation>
+    </message>
+    <message>
+        <source>pass</source>
+        <translation>milkaa'e</translation>
+    </message>
+    <message>
+        <source>plain text</source>
+        <translation>barreeffama salphaa</translation>
+    </message>
+    <message>
+        <source>ready</source>
+        <translation>qophaa'aa</translation>
+    </message>
+    <message>
+        <source>retired</source>
+        <translation>hojiirraa bahe</translation>
+    </message>
+    <message>
+        <source>revoked</source>
+        <translation>haqame</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/encryption</name>
+    <message>
+        <source>This value is encrypted. Sign in to read it: %url</source>
+        <translation>Gatiin kun icciitiin dhokfameera. Dubbisuuf seeni: %url</translation>
+    </message>
+    <message>
+        <source>Your order %number was received. Its details are kept encrypted; read them after signing in: %url</source>
+        <translation>Ajajni kee %number fudhatameera. Bal'inni isaa icciitiin dhokfamee kuufama; erga seentee booda dubbisi: %url</translation>
     </message>
 </context>
 </TS>
