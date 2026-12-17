@@ -11,9 +11,9 @@ generated: exp:help:examples
 
 Der Block `[SQLServerSettings]` von `settings/site.ini`, mit 18 Einstellung(en).
 
-> Microsoft SQL Server (DatabaseImplementation=sqlserver, expSQLServerDB): SQL Server 2017, 2019, 2022, 2025 and  
-> Azure SQL. Server, Port, User, Password and Database come from \[DatabaseSettings\]; read replicas from its  
-> UseSlaveServer settings (an Always On listener with ApplicationIntent=ReadOnly).  
+> Microsoft SQL Server (DatabaseImplementation=sqlserver, expSQLServerDB): SQL Server 2017, 2019, 2022, 2025 und  
+> Azure SQL. Server, Port, User, Password und Database kommen aus \[DatabaseSettings\]; Lesereplikate aus seinen  
+> UseSlaveServer-Einstellungen (ein Always-On-Listener mit ApplicationIntent=ReadOnly).  
 
 Bearbeiten Sie `settings/site.ini` nie selbst: Ein Update ersetzt die Datei. Schreiben Sie die Einstellungen, die Sie ändern, in ein Override, das Vorrang vor der ausgelieferten Datei hat:
 
@@ -23,7 +23,7 @@ Bearbeiten Sie `settings/site.ini` nie selbst: Ein Update ersetzt die Datei. Sch
 
 ## Layer
 
-> The PHP layer: auto (the first of sqlsrv, pdo\_sqlsrv, pdo\_odbc, pdo\_dblib PHP has), or one of them  
+> Die PHP-Schicht: auto (die erste von sqlsrv, pdo\_sqlsrv, pdo\_odbc, pdo\_dblib, die PHP hat) oder eine davon  
 
 Standard: `auto`.
 
@@ -37,7 +37,7 @@ Layer=auto
 
 ## ODBCDriver
 
-> The ODBC driver PDO\_ODBC uses  
+> Der ODBC-Treiber, den PDO\_ODBC verwendet  
 
 Standard: `ODBC Driver 18 for SQL Server`.
 
@@ -51,7 +51,7 @@ ODBCDriver=ODBC Driver 18 for SQL Server
 
 ## Encrypt
 
-> yes, no, or strict (TDS 8.0, SQL Server 2022 and later). ODBC Driver 18 encrypts by default.  
+> yes, no oder strict (TDS 8.0, SQL Server 2022 und neuer). ODBC Driver 18 verschlüsselt standardmäßig.  
 
 Standard: `yes`.
 
@@ -65,7 +65,7 @@ Encrypt=yes
 
 ## TrustServerCertificate
 
-> enabled only for a server with a self-signed certificate on a network you trust  
+> enabled nur für einen Server mit selbstsigniertem Zertifikat in einem Netzwerk, dem Sie vertrauen  
 
 Standard: `disabled`.
 
@@ -79,7 +79,7 @@ TrustServerCertificate=disabled
 
 ## MultiSubnetFailover
 
-> enabled for an Always On listener spanning several subnets (faster failover)  
+> enabled für einen Always-On-Listener über mehrere Subnetze (schnellerer Failover)  
 
 Standard: `disabled`.
 
@@ -117,7 +117,7 @@ ReplicaApplicationIntent=ReadOnly
 
 ## LoginTimeout
 
-> Seconds to wait for a login  
+> Sekunden, die auf eine Anmeldung gewartet wird  
 
 Standard: `15`.
 
@@ -131,7 +131,7 @@ LoginTimeout=15
 
 ## ConnectRetryCount
 
-> ODBC's idle connection resiliency; 0: off, the driver opens a lost connection again itself  
+> Die Idle Connection Resiliency von ODBC; 0: aus, der Treiber öffnet eine verlorene Verbindung selbst erneut  
 
 Standard: `0`.
 
@@ -145,8 +145,8 @@ ConnectRetryCount=0
 
 ## ConnectionPooling
 
-> enabled: sqlsrv and pdo\_sqlsrv keep a closed connection for the next open in the same process. Off by default: a  
-> process that forks after closing one (Velocity, cluster scripts) would share one socket between its children.  
+> enabled: sqlsrv und pdo\_sqlsrv behalten eine geschlossene Verbindung für das nächste Öffnen im selben Prozess. Standardmäßig aus: Ein  
+> Prozess, der nach dem Schließen einer Verbindung forkt (Velocity, Cluster-Skripte), würde einen Socket zwischen seinen Kindern teilen.  
 
 Standard: `disabled`.
 
@@ -160,7 +160,7 @@ ConnectionPooling=disabled
 
 ## LockTimeout
 
-> Milliseconds a statement waits for a lock before error 1222; -1 waits without end  
+> Millisekunden, die eine Anweisung vor dem Fehler 1222 auf eine Sperre wartet; -1 wartet ohne Ende  
 
 Standard: `-1`.
 
@@ -174,7 +174,7 @@ LockTimeout=-1
 
 ## LiteralMode
 
-> bind: string literals of queries and data changes go as NVARCHAR parameters; prefix: as N'' literals  
+> bind: String-Literale von Abfragen und Datenänderungen gehen als NVARCHAR-Parameter; prefix: als N''-Literale  
 
 Standard: `bind`.
 
@@ -188,7 +188,7 @@ LiteralMode=bind
 
 ## DeadlockRetries
 
-> How often a single statement outside a transaction is sent again after a deadlock (1205) or a transient error  
+> Wie oft eine einzelne Anweisung außerhalb einer Transaktion nach einem Deadlock (1205) oder einem vorübergehenden Fehler erneut gesendet wird  
 
 Standard: `3`.
 
@@ -202,7 +202,7 @@ DeadlockRetries=3
 
 ## DeadlockRetryWait
 
-> Milliseconds before the first retry (doubled, tripled ... for the next)  
+> Millisekunden vor der ersten Wiederholung (verdoppelt, verdreifacht ... für die nächsten)  
 
 Standard: `50`.
 
@@ -216,7 +216,7 @@ DeadlockRetryWait=50
 
 ## ReconnectOnLoss
 
-> enabled: a lost connection outside a transaction is opened again (persistent Velocity workers)  
+> enabled: eine verlorene Verbindung außerhalb einer Transaktion wird erneut geöffnet (persistente Velocity-Worker)  
 
 Standard: `enabled`.
 
@@ -230,7 +230,7 @@ ReconnectOnLoss=enabled
 
 ## ApplicationName
 
-> The program name the server shows (sys.dm\_exec\_sessions)  
+> Der Programmname, den der Server zeigt (sys.dm\_exec\_sessions)  
 
 Standard: `Exponential`.
 
@@ -244,7 +244,7 @@ ApplicationName=Exponential
 
 ## InListChunkSize
 
-> Values per IN list of generateSQLINStatement()  
+> Werte pro IN-Liste von generateSQLINStatement()  
 
 Standard: `1000`.
 
@@ -258,7 +258,7 @@ InListChunkSize=1000
 
 ## DatabaseCollation
 
-> The collation of a database createDatabase() makes, e.g. Latin1\_General\_100\_CI\_AS\_SC\_UTF8; empty: the server's  
+> Die Kollation einer von createDatabase() angelegten Datenbank, z. B. Latin1\_General\_100\_CI\_AS\_SC\_UTF8; leer: die des Servers  
 
 Standard: leer.
 

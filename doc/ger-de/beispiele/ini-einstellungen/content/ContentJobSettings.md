@@ -192,15 +192,18 @@ PhpBinary=
 
 ## JobTypes
 
-> Die Job-Typen: JobTypes\[<name>\]=<Klasse, die expContentJobType implementiert>.  
-> Eine Paketinstallation im Hintergrund (Setup > Pakete > Installieren, „Im Hintergrund installieren“), doc/eng-us/bc/6.0/package-json-format.md  
-> Ein Export der Audit-Konsole im Hintergrund (Audit > Export, „Im Hintergrund exportieren“), doc/eng-us/bc/6.0/audit.md  
-> Die Handbücher der Hilfe, im Hintergrund aus der Markdown-Hilfe gebaut (eine neue Installation reiht es ein), doc/eng-us/features/6.0/help-content.md  
-> Ein Hintergrundlauf eines Import- oder Export-Werkzeugs (Export, CIE ...), wenn es keine Job-Warteschlange gibt,  
+> Die Jobtypen: JobTypes\[<name>\]=<Klasse, die expContentJobType implementiert>.  
+> Eine Paketinstallation im Hintergrund (Setup > Packages > Install, "Install in the background"), doc/eng-us/bc/6.0/package-json-format.md  
+> Ein Export der Audit-Konsole im Hintergrund (Audit > Export, "Export in the background"), doc/eng-us/bc/6.0/audit.md  
+> Die Handbücher der Hilfe, im Hintergrund aus der Markdown-Hilfe gebaut (eine neue Installation stellt das in die Warteschlange), doc/eng-us/features/6.0/help-content.md  
+> Ein Hintergrundlauf eines Import- oder Exportwerkzeugs (Export, CIE ...), wenn es keine Job-Warteschlange gibt,  
 > doc/eng-us/features/6.0/transfer-runs.md (transfer.ini)  
-> Eine Massenaktion von Dashboard > Neue Inhalte auf mehr als \[ModerationSettings\] JobThreshold Objekte, doc/eng-us/features/6.0/moderation.md  
+> Eine Massenaktion von Dashboard > Recent content auf mehr als \[ModerationSettings\] JobThreshold Objekte, doc/eng-us/features/6.0/moderation.md  
+> Ein Teilbaum als JSON-Zeilen oder CSV (die API-Gruppe bulk, doc/eng-us/headless/bulk-and-jobs.md)  
+> Objekte einer Klasse, aus JSON-Zeilen oder CSV angelegt oder aktualisiert (die API-Gruppe bulk, doc/eng-us/headless/bulk-and-jobs.md)  
+> Ein Knoten (und seine Kinder) als PDF über die PDF-Export-Templates (die API-Gruppe export, doc/eng-us/headless/pdf-export.md)  
 
-Standard: ein Hash mit 14: `remove=expContentJobRemoveSubtree`, `copy=expContentJobCopySubtree`, `move=expContentJobMoveSubtree`, `hide=expContentJobHideSubtree`, `reveal=expContentJobRevealSubtree`, `section=expContentJobSectionSubtree`, `state=expContentJobStateSubtree`, `addlocation=expContentJobAddLocation`, `removelocation=expContentJobRemoveLocation`, `packageinstall=expContentJobPackageInstall`, `auditexport=expContentJobAuditExport`, `helpmanuals=expContentJobHelpManuals` ....
+Standard: ein Hash mit 17: `remove=expContentJobRemoveSubtree`, `copy=expContentJobCopySubtree`, `move=expContentJobMoveSubtree`, `hide=expContentJobHideSubtree`, `reveal=expContentJobRevealSubtree`, `section=expContentJobSectionSubtree`, `state=expContentJobStateSubtree`, `addlocation=expContentJobAddLocation`, `removelocation=expContentJobRemoveLocation`, `packageinstall=expContentJobPackageInstall`, `auditexport=expContentJobAuditExport`, `helpmanuals=expContentJobHelpManuals` ....
 
 ```ini
 <?php /* #?ini charset="utf-8"?
@@ -222,6 +225,9 @@ JobTypes[auditexport]=expContentJobAuditExport
 JobTypes[helpmanuals]=expContentJobHelpManuals
 JobTypes[transfer]=expContentJobTransfer
 JobTypes[moderation]=expContentJobModeration
+JobTypes[contentexport]=expContentJobContentExport
+JobTypes[contentimport]=expContentJobContentImport
+JobTypes[pdfexport]=expContentJobPdfExport
 */ ?>
 ```
 

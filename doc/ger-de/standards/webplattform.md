@@ -28,11 +28,11 @@ Velocity, den Webserver, der mit Exponential ausgeliefert wird.
 | CSS | W3C CSS Snapshot 2024 (Custom Properties, Media Queries Level 5) | **Erfüllt** (admin4) | Tokens als Custom Properties, `prefers-color-scheme`, `forced-colors`, `prefers-reduced-motion`; kein Inline-CSS |
 | ECMAScript | ECMA-262 (im Stil von ES5.1, läuft auf aktuellen Engines) | **Erfüllt** | Admin-Skripte in einfachem JavaScript im ES5-Stil mit jQuery 4.0.0; Syntax in der CI von Node.js geprüft |
 | URI / URL | RFC 3986, WHATWG URL Standard | **Teilweise erfüllt** | URL-Aliase in sichere Zeichen umgewandelt; IRI-Modus optional |
-| Medientypen | RFC 6838, IANA-Registry | **Teilweise erfüllt** | `settings/mime.ini`, Content Sniffing für Bilder, `nosniff`; Atom als `application/xml` ausgeliefert |
+| Medientypen | RFC 6838, IANA-Registry | **Teilweise erfüllt** | `settings/mime.ini`, Content Sniffing für Bilder, `nosniff` |
 | HTTP-Cookies | RFC 6265 (+ `SameSite` aus dem Entwurf RFC 6265bis) | **Erfüllt** | `HttpOnly`, `Secure`, `SameSite=Lax` für das Sitzungs-Cookie |
 | Robots Exclusion | RFC 9309 (2022) | **Erfüllt** | mitgelieferte `robots.txt` im Web-Wurzelverzeichnis |
 | Sitemaps | Protokoll sitemaps.org 0.9 | **Erfüllt** (mit `bcgooglesitemaps`) | `xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"` |
-| RSS / Atom | RSS 2.0, RSS 1.0 (RDF), Atom 1.0 (RFC 4287) | **Teilweise erfüllt** | `kernel/classes/ezrssexport.php` schreibt alle drei; Medientyp für Atom nicht `application/atom+xml` |
+| RSS / Atom | RSS 2.0, RSS 1.0 (RDF), Atom 1.0 (RFC 4287) | **Erfüllt** | `kernel/classes/ezrssexport.php` schreibt alle drei; Atom wird als `application/atom+xml` gesendet |
 | Open Graph | Das Open Graph Protocol (ogp.me) | **Teilweise erfüllt** | `xrowmetadata` gibt `og:image` und seine Eigenschaften aus; `og:title`, `og:type`, `og:url` bleiben dem Design überlassen |
 
 ## HTTP-Semantik (RFC 9110) und Nachrichtensyntax (RFC 9112)
@@ -208,12 +208,11 @@ dokumentiert; kein Test prüft erzeugte URLs als solche gegen RFC 3986: darüber
 - Hochgeladene Bilder werden nach ihrem Inhalt mit fileinfo von PHP typisiert und gegen `settings/image.ini
   [ImageUploadSettings] AllowedMIMETypes[]` geprüft (JPEG, PNG, GIF, WebP, AVIF, TIFF, BMP, SVG).
 - `X-Content-Type-Options: nosniff` auf jeder Seite.
-- Feeds: RSS als `application/rss+xml`, OPML als `text/x-opml`.
+- Feeds: RSS als `application/rss+xml`, Atom als `application/atom+xml`, OPML als `text/x-opml`.
 
 **Status.** **Teilweise erfüllt.**
 
-**Bekannte Lücken.** Atom-Feeds werden als `application/xml` statt als `application/atom+xml` gesendet (RFC 4287
-Abschnitt 7); `settings/mime.ini` hat keine Einträge für `avif`, `json` oder `woff2`.
+**Bekannte Lücken.** `settings/mime.ini` hat keine Einträge für `avif`, `json` oder `woff2`.
 
 ## HTTP-Cookies (RFC 6265)
 

@@ -10,7 +10,7 @@ generated: exp:help:examples
 ---
 # migration.ini
 
-Die ausgelieferten Einstellungen von `settings/migration.ini`: 12 Blöcke, 66 Einstellungen.
+Die ausgelieferten Einstellungen von `settings/migration.ini`: 12 Blöcke, 67 Einstellungen.
 
 > Migrationen: Änderungen an einer Installation (Inhalte, Klassen, Rollen, Einstellungen, Schema), einmal in  
 > Dateien unter Versionskontrolle geschrieben und auf jede Installation der Site in derselben Reihenfolge angewendet.  
@@ -26,7 +26,7 @@ Die ausgelieferten Einstellungen von `settings/migration.ini`: 12 Blöcke, 66 Ei
 | [RunSettings](RunSettings.md) | 8 |
 | [CaptionSettings](CaptionSettings.md) | 8 |
 | [RepositorySettings](RepositorySettings.md) | 8 |
-| [AdminSettings](AdminSettings.md) | 5 |
+| [AdminSettings](AdminSettings.md) | 6 |
 | [InstallSettings](InstallSettings.md) | 4 |
 | [RecordingSettings](RecordingSettings.md) | 4 |
 | [RemoteSettings](RemoteSettings.md) | 13 |

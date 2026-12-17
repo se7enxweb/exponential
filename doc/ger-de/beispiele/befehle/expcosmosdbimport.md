@@ -2,14 +2,14 @@
 title: exp:expcosmosdbimport
 audience: developer, admin
 category: examples
-summary: Import the containers of an Azure Cosmos DB for NoSQL database into the site's database or a data table connection.
+summary: Die Container einer Azure-Cosmos-DB-for-NoSQL-Datenbank in die Datenbank der Website oder eine Datentabellen-Verbindung importieren.
 keywords: Konsole, Befehl, exp:expcosmosdbimport, expcosmosdbimport, console, command, CLI, expcosmosdbimport.php, exp:cosmosdb:import
 type: generated
 generated: exp:help:examples
 ---
 # exp:expcosmosdbimport
 
-Import the containers of an Azure Cosmos DB for NoSQL database into the site's database or a data table connection.
+Die Container einer Azure-Cosmos-DB-for-NoSQL-Datenbank in die Datenbank der Website oder eine Datentabellen-Verbindung importieren.
 
 Skript `bin/php/expcosmosdbimport.php`, Code in `kernel/private/classes/commands/expcosmosdbimport.php`. Führen Sie es im Wurzelverzeichnis der Installation aus, als der Benutzer, unter dem der Webserver läuft:
 

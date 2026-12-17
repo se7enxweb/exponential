@@ -437,7 +437,7 @@ class expUpgrade
                             {
                                 if ( !expUpgradeLock::acquire( isset( $options['lock-file'] ) ? $options['lock-file'] : null ) )
                                 {
-                                    $report['errors'][] = 'another upgrade is running (lock ' . expUpgradeLock::file() . ')';
+                                    $report['errors'][] = expUpgradeLock::refusal();
                                     $report['exit'] = self::EXIT_FAILED;
                                     return $report;
                                 }

@@ -4,7 +4,7 @@ audience: app-creator, developer
 category: app-creation
 order: 440
 summary: Eine Anwendung in eine installierbare Erweiterung verwandeln - Aufbau des Repositorys, composer.json mit dem Erweiterungstyp, extension.xml und ezinfo.php, Lizenz und Copyright, Installationsschritte, Standardeinstellungen, Dokumentation und die Checkliste, bevor andere sie verwenden.
-keywords: paketieren, Erweiterung, Lizenz, Installation, Verteilung, Anwendungsentwickler, packaging, extension, composer.json, ezpublish-legacy-extension, extension.xml, ezinfo.php, license, GPL, install, README, distribution, app creator
+keywords: paketieren, Erweiterung, Lizenz, Installation, Verteilung, Anwendungsentwickler, packaging, extension, composer.json, exponential-extension, ezpublish-legacy-extension, extension.xml, ezinfo.php, license, GPL, install, README, distribution, app creator
 type: help
 ---
 # Als Erweiterung paketieren
@@ -43,17 +43,17 @@ expdemo/
 
 ## composer.json
 
-Erweiterungen sind Composer-Pakete vom Typ `ezpublish-legacy-extension`; das Installer-Plugin legt sie unter
+Erweiterungen sind Composer-Pakete vom Typ `exponential-extension`; das Installer-Plugin legt sie unter
 `extension/<name>` ab ([3.5 Erweiterungen sind Composer-Pakete](../../../installation/03-den-code-beschaffen.md#35-extensions-sind-composer-pakete)):
 
 ```json
 {
     "name": "yourvendor/expdemo",
     "description": "Demo application for Exponential",
-    "type": "ezpublish-legacy-extension",
+    "type": "exponential-extension",
     "license": "GPL-2.0-or-later",
     "require": { "php": ">=8.0" },
-    "extra": { "ezpublish-legacy-extension-name": "expdemo" }
+    "extra": { "exponential-extension-name": "expdemo" }
 }
 ```
 

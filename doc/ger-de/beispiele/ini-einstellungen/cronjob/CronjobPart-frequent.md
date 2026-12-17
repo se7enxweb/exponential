@@ -19,18 +19,19 @@ Bearbeiten Sie `settings/cronjob.ini` nie selbst: Ein Update ersetzt die Datei. 
 
 ## Scripts
 
-> Inhalts-Jobs, deren Worker gestorben ist oder die niemand gestartet hat (kernel/classes/contentjob/)  
-> Die fälligen Synchronisationen der Datentabellen (doc/eng-us/features/6.0/data-tables.md; ohne sie nichts)  
-> Das Audit: Sink-Spools, Alarmregeln; einmal am Tag Rotation, Archive, Aufbewahrung und der  
+> Inhaltsjobs, deren Worker abgestürzt ist oder die niemand gestartet hat (kernel/classes/contentjob/)  
+> Die fälligen Synchronisierungen von Datentabellen (doc/eng-us/features/6.0/data-tables.md; ohne sie nichts)  
+> Das Audit: Sink-Spools, Alarmregeln; einmal täglich Rotation, Archive, Aufbewahrung und der  
 > Checkpoint (audit.ini \[AuditRotationSettings\] RotateAfter). Hier, damit eine Installation,  
 > die nur die Gruppe frequent ausführt, keine zusätzliche Crontab-Zeile braucht.  
 > Das Bounce-Postfach (mailpreferences.ini \[BounceSettings\]; tut nichts, bis es eingerichtet ist)  
+> Ausstehende Zustellungen von Benutzerbenachrichtigungen dieses Siteaccess (Mail-Wiederholungen, Chat, SMS, Push) und die tägliche Bereinigung (usernotification.ini)  
 > Die GraphQL-Webhooks: die Ereignisse des Journals an ihre Endpunkte, mit Wiederholungen (graphql.ini \[GraphQLWebhooks\];  
-> tut nichts, bis einer eingerichtet ist)  
-> Die Bild-Aliase im Rückstau, die keine Anfrage erzeugt hat (image.ini \[AliasSettings\] Backlog;  
+> tut nichts, bis einer konfiguriert ist)  
+> Die im Rückstau verbliebenen Bild-Aliase, die keine Anfrage erzeugt hat (image.ini \[AliasSettings\] Backlog;  
 > tut nichts im Modus render oder bei leerem Rückstau)  
 
-Standard: eine Liste mit 8: `notification.php`, `workflow.php`, `contentjobs.php`, `datatablesync.php`, `audit.php`, `mailbounces.php`, `graphqlwebhooks.php`, `imagealiasbacklog.php`.
+Standard: eine Liste mit 9: `notification.php`, `workflow.php`, `contentjobs.php`, `datatablesync.php`, `audit.php`, `mailbounces.php`, `usernotification.php`, `graphqlwebhooks.php`, `imagealiasbacklog.php`.
 
 ```ini
 <?php /* #?ini charset="utf-8"?
@@ -44,6 +45,7 @@ Scripts[]=contentjobs.php
 Scripts[]=datatablesync.php
 Scripts[]=audit.php
 Scripts[]=mailbounces.php
+Scripts[]=usernotification.php
 Scripts[]=graphqlwebhooks.php
 Scripts[]=imagealiasbacklog.php
 */ ?>

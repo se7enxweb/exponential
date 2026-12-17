@@ -41,6 +41,8 @@ php bin/php/velocity.php --help
 | `--no-velocity` |  | deploy: Velocity nicht neu starten |
 | `--no-autoload` |  | deploy: die Autoload-Arrays nicht neu erzeugen |
 | `--packer` |  | deploy: auch die gepackten Skripte und Styles leeren (ezjscore-packer, zuerst, vor den Caches, die sie nennen) |
+| `--assets-only` |  | deploy: nur Stylesheets, Skripte, Bilder oder Schriften: die gepackten Dateien (älter als die Karenzzeit) und die Caches template-block, dazu ein Edge-Purge der geänderten Design-Dateien; kein Neustart und kein Leeren der Caches content, exphttpcache oder des Antwort-Caches |
+| `--purge-host` | erforderlich | deploy --assets-only: der Host, dessen geänderte Design-Dateien am Edge gepurgt werden (Standard: der Host aus SiteURL) |
 | `--clear-content` |  | deploy: die Caches content, exphttpcache, template-block und den Antwort-Cache auch leeren, wenn sich kein Template, keine Design-Datei, keine Einstellung und keine Übersetzung geändert hat |
 | `--all-caches` |  | deploy: jeden Cache leeren, gleich was sich seit dem letzten Deployment geändert hat |
 | `--caches` | erforderlich | deploy: diese Caches auch leeren, was immer sich geändert hat (IDs oder Tags von ezcache, durch Kommas getrennt: die Liste, die ein Migrationslauf meldet) |

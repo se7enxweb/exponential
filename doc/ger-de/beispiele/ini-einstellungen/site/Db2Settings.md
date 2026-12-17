@@ -11,11 +11,11 @@ generated: exp:help:examples
 
 Der Block `[Db2Settings]` von `settings/site.ini`, mit 10 Einstellung(en).
 
-> IBM Db2 for Linux, UNIX and Windows 11.5 and 12.1 (DatabaseImplementation=db2, expDb2DB) over pdo\_ibm or ibm\_db2,  
-> or PDO\_ODBC with an ODBC driver of 64-bit lengths. Server, Port (50000), User, Password and Database come from  
-> \[DatabaseSettings\]; without Server, Database is an alias catalogued in the client. The database must exist with  
-> pages of 32 KB and a user temporary tablespace (db2: CREATE DATABASE EXP USING CODESET UTF-8 TERRITORY US  
-> PAGESIZE 32 K; CREATE USER TEMPORARY TABLESPACE USERTEMP PAGESIZE 32 K): Db2 creates databases outside a connection.  
+> IBM Db2 für Linux, UNIX und Windows 11.5 und 12.1 (DatabaseImplementation=db2, expDb2DB) über pdo\_ibm oder ibm\_db2  
+> oder PDO\_ODBC mit einem ODBC-Treiber mit 64-Bit-Längen. Server, Port (50000), User, Password und Database kommen aus  
+> \[DatabaseSettings\]; ohne Server ist Database ein im Client katalogisierter Alias. Die Datenbank muss existieren, mit  
+> Seiten von 32 KB und einem temporären Benutzer-Tablespace (db2: CREATE DATABASE EXP USING CODESET UTF-8 TERRITORY US  
+> PAGESIZE 32 K; CREATE USER TEMPORARY TABLESPACE USERTEMP PAGESIZE 32 K): Db2 legt Datenbanken außerhalb einer Verbindung an.  
 
 Bearbeiten Sie `settings/site.ini` nie selbst: Ein Update ersetzt die Datei. Schreiben Sie die Einstellungen, die Sie ändern, in ein Override, das Vorrang vor der ausgelieferten Datei hat:
 
@@ -25,7 +25,7 @@ Bearbeiten Sie `settings/site.ini` nie selbst: Ein Update ersetzt die Datei. Sch
 
 ## Layer
 
-> auto (pdo\_ibm, else ibm\_db2), pdo\_ibm, ibm\_db2 or pdo\_odbc  
+> auto (pdo\_ibm, sonst ibm\_db2), pdo\_ibm, ibm\_db2 oder pdo\_odbc  
 
 Standard: `auto`.
 
@@ -39,7 +39,7 @@ Layer=auto
 
 ## Driver
 
-> The ODBC driver's name for Layer=pdo\_odbc (e.g. IBM DB2 ODBC DRIVER, or the path of libdb2o.so)  
+> Der Name des ODBC-Treibers für Layer=pdo\_odbc (z. B. IBM DB2 ODBC DRIVER oder der Pfad von libdb2o.so)  
 
 Standard: leer.
 
@@ -53,7 +53,7 @@ Driver=
 
 ## Schema
 
-> The schema of the site's tables (SET SCHEMA on every connection); empty: the user's own  
+> Das Schema der Tabellen der Website (SET SCHEMA bei jeder Verbindung); leer: das eigene des Benutzers  
 
 Standard: leer.
 
@@ -67,7 +67,7 @@ Schema=
 
 ## Security
 
-> SSL for an encrypted connection; empty: none  
+> SSL für eine verschlüsselte Verbindung; leer: keine  
 
 Standard: leer.
 
@@ -81,7 +81,7 @@ Security=
 
 ## ConnectionOptions
 
-> More keywords of the connection string (KEY=value;KEY=value)  
+> Weitere Schlüsselwörter des Verbindungsstrings (KEY=value;KEY=value)  
 
 Standard: leer.
 
@@ -95,8 +95,8 @@ ConnectionOptions=
 
 ## StatementConcentrator
 
-> enabled: Db2's statement concentrator (StmtConcentrator=WITHLITERALS) compiles statements that differ only in their  
-> literals once; the kernel writes its values as literals, and without it every statement is compiled anew  
+> enabled: Der Statement Concentrator von Db2 (StmtConcentrator=WITHLITERALS) kompiliert Anweisungen, die sich nur in ihren  
+> Literalen unterscheiden, einmal; der Kernel schreibt seine Werte als Literale, und ohne ihn wird jede Anweisung neu kompiliert  
 
 Standard: `enabled`.
 
@@ -110,7 +110,7 @@ StatementConcentrator=enabled
 
 ## DeadlockRetries
 
-> How often a single statement outside a transaction is sent again after a deadlock  
+> Wie oft eine einzelne Anweisung außerhalb einer Transaktion nach einem Deadlock erneut gesendet wird  
 
 Standard: `3`.
 
@@ -124,7 +124,7 @@ DeadlockRetries=3
 
 ## DeadlockRetryWait
 
-> Milliseconds before the first retry (doubled, tripled ... for the next)  
+> Millisekunden vor der ersten Wiederholung (verdoppelt, verdreifacht ... für die nächsten)  
 
 Standard: `50`.
 
@@ -138,7 +138,7 @@ DeadlockRetryWait=50
 
 ## ReconnectOnLoss
 
-> enabled: a lost connection outside a transaction is opened again (persistent Velocity workers)  
+> enabled: eine verlorene Verbindung außerhalb einer Transaktion wird erneut geöffnet (persistente Velocity-Worker)  
 
 Standard: `enabled`.
 
@@ -152,7 +152,7 @@ ReconnectOnLoss=enabled
 
 ## InListChunkSize
 
-> Values per IN list of generateSQLINStatement()  
+> Werte pro IN-Liste von generateSQLINStatement()  
 
 Standard: `1000`.
 

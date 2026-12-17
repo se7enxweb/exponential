@@ -2,7 +2,7 @@
 title: Richtlinien des Moduls search
 audience: developer, admin
 category: examples
-summary: Die Richtlinienfunktionen des Moduls search (0) und ihre Einschränkungen.
+summary: Die Richtlinienfunktionen des Moduls search (1) und ihre Einschränkungen.
 keywords: Richtlinie, Richtlinien, Rolle, Einschränkung, Berechtigung, search, policy, policies, role, limitation, permission
 type: generated
 generated: exp:help:examples
@@ -11,7 +11,23 @@ generated: exp:help:examples
 
 Die Richtlinienfunktionen von `search` und ihre Einschränkungen, aus `$FunctionList` in `kernel/search/module.php`. In der Administration werden sie unter Rollen und Richtlinien gewählt; eine Richtlinie auf `search/*` erlaubt jede Funktion.
 
-Das Modul definiert keine Richtlinienfunktionen: Eine Rolle braucht `search/*` für seine Ansichten (außer sie stehen in `PolicyOmitList[]`).
+## stats
+
+Keine Ansicht des Moduls nennt sie; Code prüft sie (`eZUser::hasAccessTo( 'search', 'stats' )` oder der Fetch `user/has_access_to`).
+
+Keine Einschränkungen: Die Richtlinie gilt ganz oder gar nicht.
+
+```php
+// Einer Rolle die Richtlinie geben (eZRole::appendPolicy( $module, $function, $limitations ))
+$role = eZRole::fetchByName( 'Editor' );
+$role->appendPolicy( 'search', 'stats' );
+```
+
+```tpl
+{if fetch( 'user', 'has_access_to', hash( 'module', 'search', 'function', 'stats' ) )}
+    ...
+{/if}
+```
 
 ## Siehe auch
 

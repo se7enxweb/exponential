@@ -2,14 +2,14 @@
 title: exp:expgraphqlschemaexport
 audience: developer, admin
 category: examples
-summary: Write the GraphQL schema of a siteaccess in the schema language (SDL) with its hash beside it (<file>.sha), for code generators and CI.
+summary: Das GraphQL-Schema eines Siteaccess in der Schemasprache (SDL) schreiben, mit seinem Hash daneben (<file>.sha), für Codegeneratoren und die CI.
 keywords: Konsole, Befehl, exp:expgraphqlschemaexport, expgraphqlschemaexport, console, command, CLI, expgraphqlschemaexport.php, exp:graphql:schema:export
 type: generated
 generated: exp:help:examples
 ---
 # exp:expgraphqlschemaexport
 
-Write the GraphQL schema of a siteaccess in the schema language (SDL) with its hash beside it (<file>.sha), for code generators and CI.
+Das GraphQL-Schema eines Siteaccess in der Schemasprache (SDL) schreiben, mit seinem Hash daneben (<file>.sha), für Codegeneratoren und die CI.
 
 Skript `bin/php/expgraphqlschemaexport.php`, Code in `kernel/private/classes/commands/expgraphqlschemaexport.php`. Führen Sie es im Wurzelverzeichnis der Installation aus, als der Benutzer, unter dem der Webserver läuft:
 
@@ -37,7 +37,7 @@ Exit code: 0 written; 1 the file could not be written; 2 wrong options; 3 the li
 
 | Option | Wert | Hilfe |
 |---|---|---|
-| `--output` | erforderlich | the file to write (default schema.graphql) |
+| `--output` | erforderlich | die zu schreibende Datei (Standard schema.graphql) |
 
 Aus den Optionsdefinitionen im Code gelesen (`startup()`, `getOptions()`, `options()` oder `ezcConsoleOption`). Jedes Skript nimmt außerdem die Standardoptionen des Skript-Frameworks (`--help`, `--siteaccess`, `--debug`, `--quiet`, `--allow-root-user` ...).
 

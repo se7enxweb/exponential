@@ -2,14 +2,14 @@
 title: site.ini [DatabaseSettings]
 audience: developer, admin
 category: examples
-summary: "The settings of [DatabaseSettings] in site.ini: SQLitePragmas, SQLiteTransactionWait, SQLiteCLITransactionWait, SQLiteBusyTimeout, SQLiteCLIBusyTimeout, DatabaseImplementation, Server, Port ..."
-keywords: site.ini, DatabaseSettings, INI, setting, SQLitePragmas, SQLiteTransactionWait, SQLiteCLITransactionWait, SQLiteBusyTimeout, SQLiteCLIBusyTimeout, DatabaseImplementation, Server, Port, User, Password, Database, UseSlaveServer, SlaveServerStatusCheck, SlaveServerMaxLag, SlaveServerCatchUp, SlaveServerCatchUpWait, ConnectRetries, Charset, UseBuiltinEncoding, Socket, QueryAnalysisOutput, SQLOutput, SlowQueriesOutput, DebugTransactions, InListChunkSize, InListChunkSizes, ImplementationAlias, MongoSQLFallback, MongoSQLFallbackMaxRows, MongoSQLFallbackLifetime
+summary: "The settings of [DatabaseSettings] in site.ini: SQLitePragmas, SQLiteTransactionWait, SQLiteCLITransactionWait, SQLiteBusyTimeout, SQLiteCLIBusyTimeout, SQLiteEncryptionKey, SQLiteLockDirectory, DatabaseImplementation ..."
+keywords: site.ini, DatabaseSettings, INI, setting, SQLitePragmas, SQLiteTransactionWait, SQLiteCLITransactionWait, SQLiteBusyTimeout, SQLiteCLIBusyTimeout, SQLiteEncryptionKey, SQLiteLockDirectory, DatabaseImplementation, Server, Port, User, Password, Database, UseSlaveServer, SlaveServerStatusCheck, SlaveServerConnectionName, SlaveServerMaxLag, SignedInReadsReplica, SignedInPrimaryStickySeconds, SlaveServerCatchUp, SlaveServerCatchUpWait, ConnectRetries, Charset, UseBuiltinEncoding, Socket, QueryAnalysisOutput, SQLOutput, SlowQueriesOutput, DebugTransactions, InListChunkSize
 type: generated
 generated: exp:help:examples
 ---
 # site.ini [DatabaseSettings]
 
-The block `[DatabaseSettings]` of `settings/site.ini`, with 32 setting(s).
+The block `[DatabaseSettings]` of `settings/site.ini`, with 37 setting(s).
 
 Never edit `settings/site.ini` itself: an update replaces it. Put the settings you change in an override, which wins over the shipped file:
 
@@ -111,6 +111,40 @@ SQLiteCLIBusyTimeout=30000
 */ ?>
 ```
 
+## SQLiteEncryptionKey
+
+> SQLCipher (an encrypted SQLite file): where the key is, never the key itself.  
+> env:NAME (an environment variable of PHP), file:/path (its first line),  
+> secret:NAME (secrets.ini \[SecretSettings\] Secrets\[NAME\]), or x'<64 hex>'.  
+> Needs PHP's sqlite3 linked against SQLCipher (PRAGMA cipher\_version answers);  
+> with a plain SQLite the site does not open the file. Empty: not encrypted.  
+
+Default: empty.
+
+```ini
+<?php /* #?ini charset="utf-8"?
+# settings/override/site.ini.append.php
+[DatabaseSettings]
+SQLiteEncryptionKey=
+*/ ?>
+```
+
+## SQLiteLockDirectory
+
+> The directory of the writer gate's lock files (<database>.writer-lock and  
+> .writer-queue). Empty: next to the database. Set it for a database in a LiteFS  
+> mount (the mount holds databases only), e.g. var/sqlite-locks.  
+
+Default: empty.
+
+```ini
+<?php /* #?ini charset="utf-8"?
+# settings/override/site.ini.append.php
+[DatabaseSettings]
+SQLiteLockDirectory=
+*/ ?>
+```
+
 ## DatabaseImplementation
 
 Default: `ezmysqli`.
@@ -208,10 +242,15 @@ UseSlaveServer=disabled
 > SlaverServerDatabase\[\]=nextgen  
 > Since 6.0.15 a statement runs on the replica only when it is a plain SELECT, no transaction is open,  
 > nothing was written earlier in the request (the first write pins the rest of it to the primary), the  
-> request is an anonymous GET or HEAD web request (cronjobs, scripts, POST and signed-in users always use  
-> the primary) and the replica is current; any error there runs the statement on the primary.  
+> request is an anonymous GET or HEAD web request (cronjobs, scripts, POST and signed-in users use the  
+> primary, see SignedInReadsReplica) and the replica is current; any error there runs the statement on  
+> the primary.  
 > PostgreSQL, MySQL/MariaDB and Oracle (ezoracle); SQLite ignores the setting (one file, no replica).  
 > MySQL/MariaDB and Oracle: whether the replica's status is checked (enabled), or trusted (disabled)  
+> MariaDB with named replication connections (multi-source, CHANGE MASTER 'name' TO ...): when SHOW  
+> REPLICA STATUS has no row, SHOW ALL REPLICAS STATUS is read. Without the REPLICA MONITOR (MariaDB) or  
+> REPLICATION CLIENT privilege the status cannot be read: the request reads the primary and the debug  
+> output says why.  
 
 Default: `enabled`.
 
@@ -220,6 +259,21 @@ Default: `enabled`.
 # settings/override/site.ini.append.php
 [DatabaseSettings]
 SlaveServerStatusCheck=enabled
+*/ ?>
+```
+
+## SlaveServerConnectionName
+
+> MySQL/MariaDB: the replication connection (MariaDB Connection\_name, MySQL Channel\_Name) whose status  
+> decides. Empty: the default connection, or else every named connection must be readable.  
+
+Default: empty.
+
+```ini
+<?php /* #?ini charset="utf-8"?
+# settings/override/site.ini.append.php
+[DatabaseSettings]
+SlaveServerConnectionName=
 */ ?>
 ```
 
@@ -237,10 +291,46 @@ SlaveServerMaxLag=0
 */ ?>
 ```
 
+## SignedInReadsReplica
+
+> MySQL/MariaDB and PostgreSQL: whether signed-in users' GET and HEAD requests read the replica too.  
+> Only together with SlaveServerCatchUp (each request waits until the replica has applied what the  
+> primary had committed when it started, else it reads the primary) and a GTID/WAL position to wait  
+> for. Never POST, transactions, writes or code that asks for the primary. A session that wrote reads  
+> the primary for SignedInPrimaryStickySeconds (kept in the session, no cookie); its statements before  
+> the session is loaded run on the primary.  
+
+Default: `disabled`.
+
+```ini
+<?php /* #?ini charset="utf-8"?
+# settings/override/site.ini.append.php
+[DatabaseSettings]
+SignedInReadsReplica=disabled
+*/ ?>
+```
+
+## SignedInPrimaryStickySeconds
+
+> Seconds a signed-in session reads the primary after it wrote (session and visit bookkeeping does not  
+> count); 0: only the catch-up keeps it consistent  
+
+Default: `10`.
+
+```ini
+<?php /* #?ini charset="utf-8"?
+# settings/override/site.ini.append.php
+[DatabaseSettings]
+SignedInPrimaryStickySeconds=10
+*/ ?>
+```
+
 ## SlaveServerCatchUp
 
 > MySQL/MariaDB: the replica must have applied the primary's GTID position of the start of the  
-> request (an edit is seen at once, on every node); Oracle: STANDBY\_MAX\_DATA\_DELAY on the standby  
+> request (an edit is seen at once, on every node); PostgreSQL: the standby must have replayed the  
+> primary's WAL position (pg\_current\_wal\_lsn()) of the start of the request; Oracle:  
+> STANDBY\_MAX\_DATA\_DELAY on the standby  
 
 Default: `enabled`.
 
@@ -254,7 +344,7 @@ SlaveServerCatchUp=enabled
 
 ## SlaveServerCatchUpWait
 
-> MariaDB: how long (ms) the first statement waits for the replica to reach that position  
+> MariaDB and PostgreSQL: how long (ms) the first statement waits for the replica to reach that position  
 
 Default: `100`.
 
@@ -425,6 +515,8 @@ InListChunkSizes[]
 ## ImplementationAlias
 
 > Alias for implementations  
+> Databases of the MongoDB wire protocol (expMongoDB with the profile of the database, expMongoWireProfile; settings  
+> in \[MongoWireSettings\]): FerretDB, Amazon DocumentDB, Azure Cosmos DB for MongoDB (request units and vCore)  
 > Columnar databases: MonetDB (a whole site; \[MonetDBSettings\]) and ClickHouse (data tables and imports only;  
 > \[ClickHouseSettings\])  
 > Databases of the PostgreSQL wire protocol (expPostgreSQLWireDB; settings in \[PostgreSQLWireSettings\])  
@@ -434,10 +526,15 @@ InListChunkSizes[]
 > Apache Cassandra and ScyllaDB (expCassandraDB, expScyllaDB; settings in \[CassandraSettings\]): a data table connection and  
 > an import source, not a site database  
 > libSQL and Turso over HTTP (expLibSQLDB, the SQLite driver with a remote transport; settings in \[LibSQLSettings\])  
+> rqlite (distributed SQLite over Raft, its HTTP API) and Cloudflare D1 (its REST API): the SQLite driver with their  
+> own transports; neither has interactive transactions (settings in \[RqliteSettings\] and \[LibSQLSettings\])  
 > Document databases: Couchbase through SQL++ (expCouchbaseDB, \[CouchbaseSettings\]), Apache CouchDB through its HTTP  
 > API (expCouchDBDB, \[CouchDBSettings\]): data table connections and import sources, see their driver pages  
+> Graph and multi-model databases over HTTP (expGraphDB: the SQL answered as the CouchDB driver answers it): Neo4j  
+> (\[Neo4jSettings\]), Amazon Neptune (\[NeptuneSettings\]), ArangoDB (\[ArangoDBSettings\]), SurrealDB (\[SurrealDBSettings\]);  
+> data table connections and import sources, see doc/eng-us/features/6.0/graph-databases.md  
 
-Default: a hash of 74: `mysql=eZMySQLiDB`, `mysqli=eZMySQLiDB`, `postgresql=eZPostgreSQLDB`, `ezmysql=eZMySQLiDB`, `ezmysqli=eZMySQLiDB`, `ezpostgresql=eZPostgreSQLDB`, `pgsql=eZPostgreSQLDB`, `sqlite3=eZSQLite3DB`, `mongodb=expMongoDB`, `sqlserver=expSQLServerDB`, `mssql=expSQLServerDB`, `sqlsrv=expSQLServerDB` ....
+Default: a hash of 96: `mysql=eZMySQLiDB`, `mysqli=eZMySQLiDB`, `postgresql=eZPostgreSQLDB`, `ezmysql=eZMySQLiDB`, `ezmysqli=eZMySQLiDB`, `ezpostgresql=eZPostgreSQLDB`, `pgsql=eZPostgreSQLDB`, `sqlite3=eZSQLite3DB`, `mongodb=expMongoDB`, `ferretdb=expFerretDB`, `ferret=expFerretDB`, `documentdb=expDocumentDB` ....
 
 ```ini
 <?php /* #?ini charset="utf-8"?
@@ -454,18 +551,18 @@ ImplementationAlias[ezpostgresql]=eZPostgreSQLDB
 ImplementationAlias[pgsql]=eZPostgreSQLDB
 ImplementationAlias[sqlite3]=eZSQLite3DB
 ImplementationAlias[mongodb]=expMongoDB
+ImplementationAlias[ferretdb]=expFerretDB
+ImplementationAlias[ferret]=expFerretDB
+ImplementationAlias[documentdb]=expDocumentDB
+ImplementationAlias[docdb]=expDocumentDB
+ImplementationAlias[cosmosdb]=expCosmosMongoDB
+ImplementationAlias[cosmos]=expCosmosMongoDB
+ImplementationAlias[cosmosdbvcore]=expCosmosVCoreDB
+ImplementationAlias[cosmosvcore]=expCosmosVCoreDB
 ImplementationAlias[sqlserver]=expSQLServerDB
 ImplementationAlias[mssql]=expSQLServerDB
 ImplementationAlias[sqlsrv]=expSQLServerDB
-ImplementationAlias[firebird]=expFirebirdDB
-ImplementationAlias[fb]=expFirebirdDB
-ImplementationAlias[db2]=expDb2DB
-ImplementationAlias[ibm_db2]=expDb2DB
-ImplementationAlias[informix]=expInformixDB
-ImplementationAlias[ifx]=expInformixDB
-ImplementationAlias[hana]=expHANADB
-ImplementationAlias[saphana]=expHANADB
-# ... 54 more in the shipped file
+# ... 76 more in the shipped file
 */ ?>
 ```
 

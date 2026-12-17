@@ -2,14 +2,14 @@
 title: exp:expapioperationsexport
 audience: developer, admin
 category: examples
-summary: "Write the reference OpenAPI document of the feature sets: the core document of the content API with the operations of every available provider, switched on or not (what @exponentialcms/api is generated from)."
+summary: "Das Referenz-OpenAPI-Dokument der Funktionsgruppen schreiben: das Kerndokument der Content-API mit den Operationen jedes verfügbaren Providers, eingeschaltet oder nicht (woraus @exponentialcms/api generiert wird)."
 keywords: Konsole, Befehl, exp:expapioperationsexport, expapioperationsexport, console, command, CLI, expapioperationsexport.php, exp:api:operations:export
 type: generated
 generated: exp:help:examples
 ---
 # exp:expapioperationsexport
 
-Write the reference OpenAPI document of the feature sets: the core document of the content API with the operations of every available provider, switched on or not (what @exponentialcms/api is generated from).
+Das Referenz-OpenAPI-Dokument der Funktionsgruppen schreiben: das Kerndokument der Content-API mit den Operationen jedes verfügbaren Providers, eingeschaltet oder nicht (woraus @exponentialcms/api generiert wird).
 
 Skript `bin/php/expapioperationsexport.php`, Code in `kernel/private/classes/commands/expapioperationsexport.php`. Führen Sie es im Wurzelverzeichnis der Installation aus, als der Benutzer, unter dem der Webserver läuft:
 
@@ -41,8 +41,8 @@ Exit code: 0 written; 1 a provider has faults or the file could not be written; 
 | Option | Wert | Hilfe |
 |---|---|---|
 | `--output` | erforderlich | in diese Datei schreiben statt auf den Bildschirm |
-| `--server-url` | erforderlich | the address of the API in the document (servers) |
-| `--set` | erforderlich | only these sets (repeat the option) |
+| `--server-url` | erforderlich | die Adresse der API im Dokument (servers) |
+| `--set` | erforderlich | nur diese Gruppen (die Option wiederholen) |
 
 Aus den Optionsdefinitionen im Code gelesen (`startup()`, `getOptions()`, `options()` oder `ezcConsoleOption`). Jedes Skript nimmt außerdem die Standardoptionen des Skript-Frameworks (`--help`, `--siteaccess`, `--debug`, `--quiet`, `--allow-root-user` ...).
 

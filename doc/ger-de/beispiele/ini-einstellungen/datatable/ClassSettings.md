@@ -11,26 +11,35 @@ generated: exp:help:examples
 
 Der Block `[ClassSettings]` von `settings/datatable.ini`, mit 1 Einstellung(en).
 
-> Declared connections: one block per connection, \[Connection\_<identifier>\], read-only in the administration.  
+> Deklarierte Verbindungen: ein Block je Verbindung, \[Connection\_<identifier>\], in der Administration schreibgeschützt.  
 >
 > \[Connection\_archive\]  
 > Name=Archive database  
 > Engine=mysql                 sqlite, mysql, postgresql, oracle, sqlserver, mongodb, odbc, msaccess, firebird, duckdb,  
->                              db2, informix, hana or ase  
+>                              db2, informix, hana oder ase  
 > Server=db2.example.com  
 > Port=3306  
-> Database=archive             for sqlite the file, relative to the installation (in SQLiteDirectories)  
+> Database=archive             für sqlite die Datei, relativ zur Installation (in SQLiteDirectories)  
 > User=archive  
 > Secret=env:ARCHIVE\_DB\_PASSWORD  
 > Charset=utf8mb4  
 > ReadOnly=false  
 >
-> Through ODBC (Engine=odbc): the SQL dialect and the ODBC driver  
-> Dialect=postgresql           sqlserver, postgresql, mysql, sqlite, oracle or generic  
+> Über ODBC (Engine=odbc): der SQL-Dialekt und der ODBC-Treiber  
+> Dialect=postgresql           sqlserver, postgresql, mysql, sqlite, oracle oder generic  
 > ODBCDriver=PostgreSQL Unicode  
-> ODBCDataSourceName=          a DSN of odbc.ini instead of the driver and the server  
+> ODBCDataSourceName=          ein DSN aus odbc.ini statt des Treibers und des Servers  
 > ConnectionString=SSLmode=require  
-> Layer=auto                   auto, pdo\_odbc or odbc  
+> Layer=auto                   auto, pdo\_odbc oder odbc  
+>
+> Eine Importquelle (Engine=redis, valkey, riak, rethinkdb oder ravendb), gelesen mit exp:<engine>:import --source=sessions  
+> \[Connection\_sessions\]  
+> Engine=valkey  
+> Server=10.0.0.7  
+> Port=6379  
+> Database=0                   die Nummer der logischen Datenbank  
+> Secret=env:VALKEY\_PASSWORD  
+> TLS=enabled                  rediss; SSLCA=/etc/ssl/valkey-ca.pem  
 
 Bearbeiten Sie `settings/datatable.ini` nie selbst: Ein Update ersetzt die Datei. Schreiben Sie die Einstellungen, die Sie ändern, in ein Override, das Vorrang vor der ausgelieferten Datei hat:
 

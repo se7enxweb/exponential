@@ -55,8 +55,11 @@ SkipFilter[]=ezpRestOauthTokenController_handleRequest
 > Routes authenticated only when the request presents credentials (an Authorization header, or a token or key  
 > parameter); without any they run as the anonymous user (or \[Authentication\] DefaultUserID). controller\_action.  
 > A request with a wrong or expired token is refused as on every other route, never run as anonymous.  
+> the operations of the feature sets: each operation's policy decides (public, user or a module/function)  
+> the file of an export of the API set bulk: its signed address is the permission (bulkContentJobsDownload)  
+> the file of a signed upload of the API set media: its signed address is the permission (mediaUploadSign)  
 
-Default: a list of 2: `expGraphQLRestController_query`, `expGraphQLRestController_subscribe`.
+Default: a list of 17: `expGraphQLRestController_query`, `expGraphQLRestController_subscribe`, `expContentApiRestController_version`, `expContentApiRestController_openapi`, `expContentApiRestController_classes`, `expContentApiRestController_class`, `expContentApiRestController_classItems`, `expContentApiRestController_content`, `expContentApiRestController_contentByRemoteId`, `expContentApiRestController_location`, `expContentApiRestController_children`, `expContentApiRestController_resolve` ....
 
 ```ini
 <?php /* #?ini charset="utf-8"?
@@ -66,6 +69,21 @@ Default: a list of 2: `expGraphQLRestController_query`, `expGraphQLRestControlle
 OptionalAuthentication[]
 OptionalAuthentication[]=expGraphQLRestController_query
 OptionalAuthentication[]=expGraphQLRestController_subscribe
+OptionalAuthentication[]=expContentApiRestController_version
+OptionalAuthentication[]=expContentApiRestController_openapi
+OptionalAuthentication[]=expContentApiRestController_classes
+OptionalAuthentication[]=expContentApiRestController_class
+OptionalAuthentication[]=expContentApiRestController_classItems
+OptionalAuthentication[]=expContentApiRestController_content
+OptionalAuthentication[]=expContentApiRestController_contentByRemoteId
+OptionalAuthentication[]=expContentApiRestController_location
+OptionalAuthentication[]=expContentApiRestController_children
+OptionalAuthentication[]=expContentApiRestController_resolve
+OptionalAuthentication[]=expContentApiRestController_search
+OptionalAuthentication[]=expContentApiRestController_sdl
+OptionalAuthentication[]=expApiOperationRestController_operation
+OptionalAuthentication[]=expApiOperationRestController_exportFile
+OptionalAuthentication[]=expApiOperationRestController_uploadFile
 */ ?>
 ```
 

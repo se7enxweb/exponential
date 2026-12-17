@@ -19,18 +19,18 @@ Bearbeiten Sie `settings/site.ini` nie selbst: Ein Update ersetzt die Datei. Sch
 
 ## TimeZone
 
-> Override this value to set timezone to other than OS default.  
-> See /usr/share/zoneinfo/zone.tab for possible values ( 3rd column ).  
-> Example: TimeZone=America/Antigua  
+> Überschreiben Sie diesen Wert, um eine andere Zeitzone als die des Betriebssystems zu setzen.  
+> Mögliche Werte siehe /usr/share/zoneinfo/zone.tab ( 3. Spalte ).  
+> Beispiel: TimeZone=America/Antigua  
 >
-> The site's time zone: dates in templates, timed publishing, and the times cache\_until() reads  
-> ('tomorrow' is midnight here). Empty: PHP's date.timezone (often UTC, or the zone of a container image).  
-> A new installation writes it to settings/override/site.ini.append.php (exp:install --timezone=, kickstart.ini  
-> \[language\_options\] TimeZone, else derived from the primary language); Setup > System information notes  
-> it while it is empty (a warning when PHP has no zone either).  
+> Die Zeitzone der Website: Daten in Templates, zeitgesteuertes Veröffentlichen und die Zeiten, die cache\_until() liest  
+> ('tomorrow' ist hier Mitternacht). Leer: date.timezone von PHP (oft UTC oder die Zone eines Container-Images).  
+> Eine neue Installation schreibt sie in settings/override/site.ini.append.php (exp:install --timezone=, kickstart.ini  
+> \[language\_options\] TimeZone, sonst aus der Hauptsprache abgeleitet); Setup > System information vermerkt  
+> es, solange sie leer ist (eine Warnung, wenn auch PHP keine Zone hat).  
 >
-> Notice: This will not work on threaded web servers or on Windows.  
->         Use only with Apache 1.3 or 2.0 prefork on \*nix.  
+> Hinweis: Funktioniert nicht auf Webservern mit Threads oder unter Windows.  
+>         Nur mit Apache 1.3 oder 2.0 prefork unter \*nix verwenden.  
 
 Standard: leer.
 

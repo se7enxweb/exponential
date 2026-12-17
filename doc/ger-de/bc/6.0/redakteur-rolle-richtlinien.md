@@ -95,6 +95,19 @@ ContainersAreParents=true
 WebsiteToolbar=true
 ```
 
+## GraphQL und die Formulare der Media-Site (9. Dezember 2026)
+
+- **`graphql/query`**: der Sitzungs-Endpunkt `<siteaccess>/graphql/query`, den eine Website, die ein GraphQL-Client
+  zeichnet (`react_media` von `sevenx_themes_react`), für die Bearbeitung an Ort und Stelle durch einen Redakteur,
+  dessen eigene Entwürfe und deren Bearbeitungsformulare liest. Was eine Abfrage zurückgibt, folgt weiterhin den
+  eigenen Richtlinien des Redakteurs. Es ist ein Kernel-Modul, die Richtlinie wird also überall hinzugefügt, wo sie der
+  Rolle Editor und den Rollen derselben Gruppen fehlt.
+- **`info-collection/read`**: die Formulare, die die Media-Site über eine Schaltfläche öffnet
+  (`info-collection/view-modal`, zurückgesendet an `info-collection/submit`), ein Modul von `sevenx_themes_media`. Nur
+  hinzugefügt, wo dieses Modul existiert; der Setup-Schritt findet es im Erweiterungsverzeichnis, wenn die neue
+  Installation `sevenx_themes_media` aktiviert. Die Rolle Member der Website-Pakete hat sie schon, bei deren Gruppe
+  Editors wird also nichts hinzugefügt.
+
 ## Was bleibt, und warum
 
 - **Den Papierkorb leeren** (`content/cleantrash`) entfernt die gelöschten Objekte aller endgültig; Redakteure stellen

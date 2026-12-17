@@ -11,11 +11,11 @@ generated: exp:help:examples
 
 Der Block `[LibSQLSettings]` von `settings/site.ini`, mit 9 Einstellung(en).
 
-> libSQL (DatabaseImplementation=libsql, expLibSQLDB) and Turso (turso, expTursoDB): the site's database on a libSQL  
-> server (sqld, the libsql-server container) or in Turso's cloud, reached over the server's HTTP API (Hrana) with PHP's  
-> curl extension (or allow\_url\_fopen). The SQL is SQLite's: the kernel's SQLite schema and the SQLite driver are used,  
-> databaseName() is "sqlite". \[DatabaseSettings\] Server and Port name the server (default port 8080 for libsql, 443  
-> with HTTPS for turso), Password is the auth token. See the libSQL driver documentation.  
+> libSQL (DatabaseImplementation=libsql, expLibSQLDB) und Turso (turso, expTursoDB): die Datenbank der Website auf einem libSQL-  
+> Server (sqld, der Container libsql-server) oder in der Cloud von Turso, erreicht über die HTTP-API des Servers (Hrana) mit der  
+> curl-Erweiterung von PHP (oder allow\_url\_fopen). Das SQL ist das von SQLite: Das SQLite-Schema des Kernels und der SQLite-Treiber werden verwendet,  
+> databaseName() ist "sqlite". \[DatabaseSettings\] Server und Port nennen den Server (Standardport 8080 für libsql, 443  
+> mit HTTPS für turso), Password ist das Auth-Token. Siehe die Dokumentation des libSQL-Treibers.  
 
 Bearbeiten Sie `settings/site.ini` nie selbst: Ein Update ersetzt die Datei. Schreiben Sie die Einstellungen, die Sie ändern, in ein Override, das Vorrang vor der ausgelieferten Datei hat:
 
@@ -25,8 +25,8 @@ Bearbeiten Sie `settings/site.ini` nie selbst: Ein Update ersetzt die Datei. Sch
 
 ## Mode
 
-> remote: a libSQL server over HTTP (Server/Port or URL); file: the embedded file mode, the database a local file in  
-> var/storage/sqlite3 (Database is its name), opened by PHP's sqlite3 as an SQLite site's, no server. Turso: remote  
+> remote: ein libSQL-Server über HTTP (Server/Port oder URL); file: der eingebettete Dateimodus, die Datenbank eine lokale Datei in  
+> var/storage/sqlite3 (Database ist ihr Name), vom sqlite3 von PHP geöffnet wie die einer SQLite-Website, kein Server. Turso: remote  
 
 Standard: `remote`.
 
@@ -40,7 +40,7 @@ Mode=remote
 
 ## CAFile
 
-> The CA file that checks the server's certificate over https; empty: the system's CAs  
+> Die CA-Datei, die das Zertifikat des Servers über https prüft; leer: die CAs des Systems  
 
 Standard: leer.
 
@@ -54,7 +54,7 @@ CAFile=
 
 ## URL
 
-> The server's URL, replacing Server and Port: http://host:8080, https://host or libsql://<db>-<org>.turso.io  
+> Die URL des Servers, ersetzt Server und Port: http://host:8080, https://host oder libsql://<db>-<org>.turso.io  
 
 Standard: leer.
 
@@ -68,7 +68,7 @@ URL=
 
 ## TLS
 
-> https: enabled, disabled, or auto (Turso, or port 443)  
+> https: enabled, disabled oder auto (Turso oder Port 443)  
 
 Standard: `auto`.
 
@@ -82,8 +82,8 @@ TLS=auto
 
 ## AuthToken
 
-> The auth token (a JWT); empty: \[DatabaseSettings\] Password, then the environment's LIBSQL\_AUTH\_TOKEN  
-> (TURSO\_AUTH\_TOKEN for turso)  
+> Das Auth-Token (ein JWT); leer: \[DatabaseSettings\] Password, dann LIBSQL\_AUTH\_TOKEN der Umgebung  
+> (TURSO\_AUTH\_TOKEN für turso)  
 
 Standard: leer.
 
@@ -97,7 +97,7 @@ AuthToken=
 
 ## Timeout
 
-> Seconds one request may take (at least the statements' lock wait + 5)  
+> Sekunden, die eine Anfrage dauern darf (mindestens die Sperrwartezeit der Anweisungen + 5)  
 
 Standard: `30`.
 
@@ -111,7 +111,7 @@ Timeout=30
 
 ## ConnectAttempts
 
-> Tries of the first connection, and the wait before the second in ms (doubled after each failure)  
+> Versuche der ersten Verbindung und die Wartezeit vor dem zweiten in ms (nach jedem Fehlschlag verdoppelt)  
 
 Standard: `3`.
 
@@ -137,8 +137,8 @@ ConnectWait=200
 
 ## KeepStream
 
-> enabled: a connection keeps its server stream open between statements (a new stream costs the server a new  
-> connection to the database, most of a statement's time); disabled: one stream per statement outside a transaction  
+> enabled: Eine Verbindung hält ihren Server-Stream zwischen Anweisungen offen (ein neuer Stream kostet den Server eine neue  
+> Verbindung zur Datenbank, den größten Teil der Zeit einer Anweisung); disabled: ein Stream je Anweisung außerhalb einer Transaktion  
 
 Standard: `enabled`.
 

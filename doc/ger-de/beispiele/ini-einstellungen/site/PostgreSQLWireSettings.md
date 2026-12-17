@@ -11,10 +11,10 @@ generated: exp:help:examples
 
 Der Block `[PostgreSQLWireSettings]` von `settings/site.ini`, mit 14 Einstellung(en).
 
-> Databases of the PostgreSQL wire protocol (expPostgreSQLWireDB): DatabaseImplementation=cockroachdb, yugabytedb,  
-> spanner, neon, supabase or aurorapostgresql. Server, Port, User, Password and Database come from \[DatabaseSettings\]. Each  
-> database has a profile of defaults (expPostgreSQLWireProfile); a setting left empty keeps the profile's value.  
-> Guide: doc/eng-us/features/6.0/postgresql-wire-databases.md  
+> Datenbanken des PostgreSQL-Wire-Protokolls (expPostgreSQLWireDB): DatabaseImplementation=cockroachdb, yugabytedb,  
+> spanner, neon, supabase oder aurorapostgresql. Server, Port, User, Password und Database kommen aus \[DatabaseSettings\]. Jede  
+> Datenbank hat ein Profil mit Standardwerten (expPostgreSQLWireProfile); eine leer gelassene Einstellung behält den Wert des Profils.  
+> Anleitung: doc/eng-us/features/6.0/postgresql-wire-databases.md  
 
 Bearbeiten Sie `settings/site.ini` nie selbst: Ein Update ersetzt die Datei. Schreiben Sie die Einstellungen, die Sie ändern, in ein Override, das Vorrang vor der ausgelieferten Datei hat:
 
@@ -24,7 +24,7 @@ Bearbeiten Sie `settings/site.ini` nie selbst: Ein Update ersetzt die Datei. Sch
 
 ## SSLMode
 
-> disable, allow, prefer, require, verify-ca or verify-full; empty: the profile's (require for Neon, Supabase, Aurora)  
+> disable, allow, prefer, require, verify-ca oder verify-full; leer: das des Profils (require für Neon, Supabase, Aurora)  
 
 Standard: leer.
 
@@ -38,7 +38,7 @@ SSLMode=
 
 ## SSLRootCert
 
-> The CA file for verify-ca and verify-full (Aurora: the RDS global bundle)  
+> Die CA-Datei für verify-ca und verify-full (Aurora: das globale RDS-Bundle)  
 
 Standard: leer.
 
@@ -52,7 +52,7 @@ SSLRootCert=
 
 ## ConnectTimeout
 
-> Seconds libpq waits for one connection attempt  
+> Sekunden, die libpq auf einen Verbindungsversuch wartet  
 
 Standard: leer.
 
@@ -66,7 +66,7 @@ ConnectTimeout=
 
 ## ConnectAttempts
 
-> Attempts to connect (a Neon compute waking up, an Aurora failover) and the wait before the second (ms, doubled)  
+> Verbindungsversuche (eine aufwachende Neon-Compute, ein Aurora-Failover) und die Wartezeit vor dem zweiten (ms, verdoppelt)  
 
 Standard: leer.
 
@@ -92,8 +92,8 @@ ConnectWait=
 
 ## SerializationRetries
 
-> How often a single statement outside a transaction is sent again after a serialization failure (40001) or a  
-> deadlock (40P01), and the wait before the first retry (ms, longer each time)  
+> Wie oft eine einzelne Anweisung außerhalb einer Transaktion nach einem Serialisierungsfehler (40001) oder einem  
+> Deadlock (40P01) erneut gesendet wird, und die Wartezeit vor der ersten Wiederholung (ms, jedes Mal länger)  
 
 Standard: leer.
 
@@ -119,7 +119,7 @@ RetryWait=20
 
 ## ReconnectOnLoss
 
-> enabled: a statement outside a transaction whose connection was lost runs again on a new connection  
+> enabled: Eine Anweisung außerhalb einer Transaktion, deren Verbindung verloren ging, läuft erneut auf einer neuen Verbindung  
 
 Standard: `enabled`.
 
@@ -133,8 +133,8 @@ ReconnectOnLoss=enabled
 
 ## Pooler
 
-> auto (from the host and port: Neon's -pooler host, Supabase's port 6543), none, session or transaction.  
-> Behind a pooler in transaction mode no session statement is sent and INSERTs name their new id (RETURNING).  
+> auto (aus Host und Port: der -pooler-Host von Neon, der Port 6543 von Supabase), none, session oder transaction.  
+> Hinter einem Pooler im Transaktionsmodus wird keine Sitzungsanweisung gesendet, und INSERTs nennen ihre neue ID (RETURNING).  
 
 Standard: `auto`.
 
@@ -148,7 +148,7 @@ Pooler=auto
 
 ## Isolation
 
-> default (the profile's: READ COMMITTED on CockroachDB), read committed, repeatable read or serializable  
+> default (die des Profils: READ COMMITTED bei CockroachDB), read committed, repeatable read oder serializable  
 
 Standard: `default`.
 
@@ -162,7 +162,7 @@ Isolation=default
 
 ## ApplicationName
 
-> The program name the server shows (pg\_stat\_activity)  
+> Der Programmname, den der Server zeigt (pg\_stat\_activity)  
 
 Standard: `Exponential`.
 
@@ -176,7 +176,7 @@ ApplicationName=Exponential
 
 ## Endpoint
 
-> Neon: the endpoint id, for a client whose libpq sends no SNI (options=endpoint=<id>)  
+> Neon: die Endpunkt-ID, für einen Client, dessen libpq kein SNI sendet (options=endpoint=<id>)  
 
 Standard: leer.
 
@@ -190,7 +190,7 @@ Endpoint=
 
 ## Options
 
-> More libpq startup options (-c name=value ...); not sent behind a transaction pooler  
+> Weitere Startoptionen von libpq (-c name=value ...); hinter einem Transaktions-Pooler nicht gesendet  
 
 Standard: leer.
 
@@ -204,7 +204,7 @@ Options=
 
 ## SessionStatements
 
-> More statements sent after every connect  
+> Weitere Anweisungen, die nach jedem Verbindungsaufbau gesendet werden  
 
 Standard: eine leere Liste.
 

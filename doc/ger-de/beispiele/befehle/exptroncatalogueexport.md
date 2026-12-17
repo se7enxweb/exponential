@@ -2,14 +2,14 @@
 title: exp:exptroncatalogueexport
 audience: developer, admin
 category: examples
-summary: Write tron's tool catalogue (every tool, with input and output JSON Schemas and hashes) as tron-catalogue.json and its .sha file, the reference @exponentialcms/ai-tools is generated from.
+summary: Den Werkzeugkatalog von tron (jedes Werkzeug, mit JSON-Schemas für Ein- und Ausgabe und Hashes) als tron-catalogue.json und seine .sha-Datei schreiben, die Referenz, aus der @exponentialcms/ai-tools generiert wird.
 keywords: Konsole, Befehl, exp:exptroncatalogueexport, exptroncatalogueexport, console, command, CLI, exptroncatalogueexport.php, exp:tron:catalogue:export
 type: generated
 generated: exp:help:examples
 ---
 # exp:exptroncatalogueexport
 
-Write tron's tool catalogue (every tool, with input and output JSON Schemas and hashes) as tron-catalogue.json and its .sha file, the reference @exponentialcms/ai-tools is generated from.
+Den Werkzeugkatalog von tron (jedes Werkzeug, mit JSON-Schemas für Ein- und Ausgabe und Hashes) als tron-catalogue.json und seine .sha-Datei schreiben, die Referenz, aus der @exponentialcms/ai-tools generiert wird.
 
 Skript `bin/php/exptroncatalogueexport.php`, Code in `kernel/private/classes/commands/exptroncatalogueexport.php`. Führen Sie es im Wurzelverzeichnis der Installation aus, als der Benutzer, unter dem der Webserver läuft:
 
@@ -42,8 +42,8 @@ be written, or the hash differs; 2 wrong options.
 
 | Option | Wert | Hilfe |
 |---|---|---|
-| `--output` | erforderlich | write to this file (and <file>.sha) instead of the screen |
-| `--check` | erforderlich | only compare the catalogue hash with this one |
+| `--output` | erforderlich | in diese Datei (und <file>.sha) statt auf den Bildschirm schreiben |
+| `--check` | erforderlich | nur den Hash des Katalogs mit diesem vergleichen |
 
 Aus den Optionsdefinitionen im Code gelesen (`startup()`, `getOptions()`, `options()` oder `ezcConsoleOption`). Jedes Skript nimmt außerdem die Standardoptionen des Skript-Frameworks (`--help`, `--siteaccess`, `--debug`, `--quiet`, `--allow-root-user` ...).
 

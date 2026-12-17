@@ -11,10 +11,10 @@ generated: exp:help:examples
 
 Der Block `[DuckDBSettings]` von `settings/site.ini`, mit 10 Einstellung(en).
 
-> DuckDB (DatabaseImplementation=duckdb, expDuckDBDB): the whole site in one DuckDB file. Database is the file: a  
-> name is var/storage/duckdb/<name> (".duckdb" added without an extension), an absolute path is used as it is.  
-> PHP reaches DuckDB's C library through the FFI extension (ffi.enable=true for PHP-FPM; the command line also works  
-> with the default ffi.enable=preload). One process writes at a time: see the DuckDB driver documentation.  
+> DuckDB (DatabaseImplementation=duckdb, expDuckDBDB): die ganze Website in einer DuckDB-Datei. Database ist die Datei: ein  
+> Name ist var/storage/duckdb/<name> (".duckdb" ohne Endung angehängt), ein absoluter Pfad wird so verwendet, wie er ist.  
+> PHP erreicht die C-Bibliothek von DuckDB über die FFI-Erweiterung (ffi.enable=true für PHP-FPM; die Befehlszeile funktioniert auch  
+> mit dem Standard ffi.enable=preload). Ein Prozess schreibt jeweils: siehe die Dokumentation des DuckDB-Treibers.  
 
 Bearbeiten Sie `settings/site.ini` nie selbst: Ein Update ersetzt die Datei. Schreiben Sie die Einstellungen, die Sie ändern, in ein Override, das Vorrang vor der ausgelieferten Datei hat:
 
@@ -24,8 +24,8 @@ Bearbeiten Sie `settings/site.ini` nie selbst: Ein Update ersetzt die Datei. Sch
 
 ## Library
 
-> The C library (libduckdb.so, libduckdb.dylib, duckdb.dll), an absolute path or a name the system's loader finds;  
-> empty: the environment's DUCKDB\_LIBRARY, else libduckdb.so (libduckdb.dylib, duckdb.dll)  
+> Die C-Bibliothek (libduckdb.so, libduckdb.dylib, duckdb.dll), ein absoluter Pfad oder ein Name, den der Lader des Systems findet;  
+> leer: DUCKDB\_LIBRARY der Umgebung, sonst libduckdb.so (libduckdb.dylib, duckdb.dll)  
 
 Standard: leer.
 
@@ -39,8 +39,8 @@ Library=
 
 ## AccessMode
 
-> auto: open the file read-only (any number of processes may) and to write only for the first write or transaction  
-> read\_write: always to write (one process at a time); read\_only: never write (a published copy of a site)  
+> auto: die Datei schreibgeschützt öffnen (beliebig viele Prozesse dürfen das) und zum Schreiben nur für den ersten Schreibvorgang oder die erste Transaktion  
+> read\_write: immer zum Schreiben (jeweils ein Prozess); read\_only: nie schreiben (eine veröffentlichte Kopie einer Website)  
 
 Standard: `auto`.
 
@@ -54,7 +54,7 @@ AccessMode=auto
 
 ## LockWait
 
-> Seconds to wait while another process holds the file; empty: LockWaitWeb in a web request, LockWaitCommandLine else  
+> Sekunden, die gewartet wird, während ein anderer Prozess die Datei hält; leer: LockWaitWeb in einer Webanfrage, sonst LockWaitCommandLine  
 
 Standard: leer.
 
@@ -92,7 +92,7 @@ LockWaitCommandLine=120
 
 ## Threads
 
-> DuckDB's threads per connection; 0: DuckDB's own choice (the CPUs)  
+> Die Threads von DuckDB je Verbindung; 0: die eigene Wahl von DuckDB (die CPUs)  
 
 Standard: `0`.
 
@@ -106,7 +106,7 @@ Threads=0
 
 ## MemoryLimit
 
-> e.g. 512MB; empty: DuckDB's default (80% of the memory)  
+> z. B. 512MB; leer: der Standard von DuckDB (80% des Speichers)  
 
 Standard: leer.
 
@@ -120,7 +120,7 @@ MemoryLimit=
 
 ## TempDirectory
 
-> Where DuckDB spills a large sort or join; empty: <database file>.tmp  
+> Wohin DuckDB eine große Sortierung oder einen großen Join auslagert; leer: <database file>.tmp  
 
 Standard: leer.
 
@@ -134,7 +134,7 @@ TempDirectory=
 
 ## IntegerDivision
 
-> enabled: 7/2 is 3, as in PostgreSQL and MySQL's DIV (DuckDB's own / divides to a DOUBLE)  
+> enabled: 7/2 ist 3, wie in PostgreSQL und bei DIV von MySQL (das eigene / von DuckDB dividiert zu einem DOUBLE)  
 
 Standard: `enabled`.
 
@@ -148,7 +148,7 @@ IntegerDivision=enabled
 
 ## Config
 
-> More DuckDB settings for the open, Config\[<name>\]=<value>  
+> Weitere DuckDB-Einstellungen für das Öffnen, Config\[<name>\]=<value>  
 
 Standard: eine leere Liste.
 

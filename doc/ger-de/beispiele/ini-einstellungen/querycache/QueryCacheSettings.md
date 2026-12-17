@@ -79,19 +79,19 @@ ApcuReserve=25
 
 ## SharedStateDir
 
-> Several web servers (a cluster), in shared mode: the state (the time of the  
-> last write of every table) must be the same file for all of them, so a write  
-> on one server makes the results of every server stale at once. The results  
-> stay each server's own (APCu, or entries/ in its own cache directory).  
->   (empty) - with the DFS cluster file handler (file.ini \[ClusteringSettings\]  
->             FileHandler=eZDFSFileHandler), the folder querycache on its  
->             shared disk (\[eZDFSClusteringSettings\] MountPointPath); on one  
->             server nothing changes (the default)  
->   <path>  - this folder (absolute, or relative to the installation), on a  
->             disk every server mounts; state.lock there must be lockable by  
->             every user the site runs as (NFSv4 or lockd)  
->   disabled - never: each server keeps its own state (then use request mode  
->             in a cluster, or another server's writes stay unseen until MaxAge)  
+> Mehrere Webserver (ein Cluster), im Modus shared: Der Zustand (der Zeitpunkt des  
+> letzten Schreibvorgangs jeder Tabelle) muss für alle dieselbe Datei sein, sodass ein Schreibvorgang  
+> auf einem Server die Ergebnisse jedes Servers sofort veralten lässt. Die Ergebnisse  
+> bleiben die eigenen jedes Servers (APCu oder entries/ in seinem eigenen Cache-Verzeichnis).  
+>   (empty) - mit dem DFS-Cluster-Dateihandler (file.ini \[ClusteringSettings\]  
+>             FileHandler=eZDFSFileHandler) der Ordner querycache auf seinem  
+>             gemeinsamen Datenträger (\[eZDFSClusteringSettings\] MountPointPath); auf einem  
+>             Server ändert sich nichts (der Standard)  
+>   <path>  - dieser Ordner (absolut oder relativ zur Installation), auf einem  
+>             Datenträger, den jeder Server einbindet; state.lock dort muss von  
+>             jedem Benutzer sperrbar sein, unter dem die Website läuft (NFSv4 oder lockd)  
+>   disabled - nie: Jeder Server führt seinen eigenen Zustand (dann im Cluster den Modus request  
+>             verwenden, sonst bleiben die Schreibvorgänge eines anderen Servers bis MaxAge unbemerkt)  
 
 Standard: leer.
 

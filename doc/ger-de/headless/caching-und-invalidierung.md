@@ -352,7 +352,7 @@ export function purge(tags: string[]) {
   die Tags sind dieselben.
 - **Layouts.** Antworten von `layout` tragen die Tags ihrer Elemente und, seit 6.0.15, `lay<id>` des Layouts und der
   Layouts, die seine verknüpften Zonen zeigen (ein geteilter Kopf- oder Fußbereich). Das Veröffentlichen eines Layouts
-  (der Layout-Editor ab explayouts_core 1.0.16, oder `publishLayout`) vermerkt das Ereignis `layout.publish` mit den
+  (der Layout-Editor ab explayouts_core 1.0.20, oder `publishLayout`) vermerkt das Ereignis `layout.publish` mit den
   `purgeTags` `lay<id>`: Leeren Sie diese. Mit einem älteren explayouts_core vermerkt ein Veröffentlichen im Editor
   nichts; geben Sie Seiten mit Layouts dort eine TTL.
 - **Bildaliase.** Ein bei Bedarf erzeugter Alias ist eine neue Datei, keine Inhaltsänderung; seine URL ist stabil,

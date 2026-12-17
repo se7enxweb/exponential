@@ -35,6 +35,10 @@ Der Block `[Topmenu_content]` von `settings/menu.ini`, mit 6 Einstellung(en).
 > PolicyList\[\] - Liste von Richtlinien, in der Form "<node\_id>" oder "<module>/<function>"; ein Modul ohne  
 >                Richtlinienfunktionen (visual, class, role, workflow ...) ist "<module>/\*"  
 >                Bei einer Knoten-ID wird content/read geprüft!  
+> After - (optional) der Reiter, direkt nach dem dieser Reiter gezeigt wird, z. B. After=setup. Der Reiter einer Erweiterung wird am  
+>         Ende von Tabs\[\] angehängt (Einstellungen von Erweiterungen werden nach denen des Siteaccess gelesen); After platziert ihn aus der  
+>         eigenen menu.ini der Erweiterung. Ein Reiter, der nicht in der Liste ist, lässt ihn, wo er ist.  
+> Before - (optional) dasselbe, vor dem genannten Reiter; After hat Vorrang, wenn beide gesetzt sind.  
 
 Bearbeiten Sie `settings/menu.ini` nie selbst: Ein Update ersetzt die Datei. Schreiben Sie die Einstellungen, die Sie ändern, in ein Override, das Vorrang vor der ausgelieferten Datei hat:
 

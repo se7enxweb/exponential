@@ -63,6 +63,12 @@ Das Vergleichsformular sendet diese Felder an `content/history`:
 | `FromLanguage`, `ToLanguage` | Die Sprache, in der jede Seite gelesen wird. Beide sind streng: Die Seite wird genau in dieser Sprache gelesen |
 | `Language` | Eine Sprache für beide Seiten. Sie behält das frühere Verhalten: Fehlt einer Version die Sprache, wird diese Seite in der Ausgangssprache ihrer Version gelesen |
 
+**Ein Vergleich über die Adresse.** `/content/history/<Objekt-ID>/(compare)/<von>-<bis>`, zum Beispiel
+`/content/history/57/(compare)/3-5`, öffnet den Vergleich der Versionen 3 und 5 direkt, wie es das Formular tut: ein
+Link in einer Benachrichtigungs-Mail oder ein Lesezeichen. Es gelten dieselben Prüfungen (`can_diff` des Objekts, und
+nur Versionen, deren Inhalt Sie sehen dürfen); jede Seite wird in der Ausgangssprache ihrer Version gelesen. Alles
+andere als zwei mit `-` verbundene Versionsnummern wird ignoriert, und die Seite öffnet sich ohne Vergleich.
+
 Wird nur eines von `FromLanguage` und `ToLanguage` gesendet, füllt `Language` die andere Seite, und diese Seite ist dann
 ebenfalls streng. Bekommt eine Seite gar keine Sprache, wird sie in der Ausgangssprache ihrer Version gelesen. Die
 Schaltfläche **Vergleichen** einer Karte nennt keine Sprache, also wird jede Seite in ihrer eigenen Ausgangssprache

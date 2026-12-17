@@ -3,13 +3,13 @@ title: velocity.ini [CacheSettings]
 audience: developer, admin
 category: examples
 summary: "Die Einstellungen von [CacheSettings] in velocity.ini: Enabled, DefaultTtl, Dir, APCu, APCuMaxSize, SweepEvery, SweepMaxAge, FileMode ..."
-keywords: Einstellung, velocity.ini, CacheSettings, INI, setting, Enabled, DefaultTtl, Dir, APCu, APCuMaxSize, SweepEvery, SweepMaxAge, FileMode, DirMode, SkipCookies, StaleWhileRevalidate, NotFoundSeconds, HonorRequestNoCache, MinifyHtml, MiddleOutCompression
+keywords: Einstellung, velocity.ini, CacheSettings, INI, setting, Enabled, DefaultTtl, Dir, APCu, APCuMaxSize, SweepEvery, SweepMaxAge, FileMode, DirMode, SkipCookies, SessionCookiesServed, SessionPaths, StaleWhileRevalidate, NotFoundSeconds, HonorRequestNoCache, MinifyHtml, MiddleOutCompression
 type: generated
 generated: exp:help:examples
 ---
 # velocity.ini [CacheSettings]
 
-Der Block `[CacheSettings]` von `settings/velocity.ini`, mit 15 Einstellung(en).
+Der Block `[CacheSettings]` von `settings/velocity.ini`, mit 17 Einstellung(en).
 
 Bearbeiten Sie `settings/velocity.ini` nie selbst: Ein Update ersetzt die Datei. Schreiben Sie die Einstellungen, die Sie ändern, in ein Override, das Vorrang vor der ausgelieferten Datei hat:
 
@@ -183,6 +183,46 @@ Standard: leer.
 # settings/override/velocity.ini.append.php
 [CacheSettings]
 SkipCookies=
+*/ ?>
+```
+
+## SessionCookiesServed
+
+> Eine Anfrage, die nur das Sitzungs-Cookie trägt (kein is\_logged\_in), wird  
+> aus dem Antwort-Cache beantwortet: Ein Browser behält das anonyme Sitzungs-Cookie nach einer  
+> Abmeldung oder nach einem Blick auf das Anmeldeformular, und seine Seiten sind die  
+> anonymen. Nichts, was für eine solche Anfrage gerendert wird, wird gespeichert. Angemeldete  
+> Besucher (is\_logged\_in), Zugangsdaten und Nicht-GET-Anfragen umgehen ihn weiterhin.  
+> disabled: Das Sitzungs-Cookie umgeht den Cache, wie vor 6.0.15.  
+
+Standard: `enabled`.
+
+```ini
+<?php /* #?ini charset="utf-8"?
+# settings/override/velocity.ini.append.php
+[CacheSettings]
+SessionCookiesServed=enabled
+*/ ?>
+```
+
+## SessionPaths
+
+> Pfadteile (irgendwo im Pfad gefunden), auf denen das Sitzungs-Cookie allein  
+> weiterhin den Antwort-Cache umgeht. Leer bedeutet die eingebaute Liste: /user/,  
+> /shop/, /basket, /content/edit, /content/action, /content/collectedinfo,  
+> /notification/, /collaboration/, /layout/set, /ezjscore/, /xmlexport.  
+> Eine Liste ersetzt sie:  
+>   SessionPaths\[\]  
+>   SessionPaths\[\]=/user/  
+
+Standard: eine leere Liste.
+
+```ini
+<?php /* #?ini charset="utf-8"?
+# settings/override/velocity.ini.append.php
+[CacheSettings]
+# ein leeres "SessionPaths[]" zuerst ersetzt die ausgelieferte Liste; ohne es werden die Einträge hinzugefügt
+SessionPaths[]
 */ ?>
 ```
 

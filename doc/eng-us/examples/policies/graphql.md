@@ -49,7 +49,7 @@ $role->appendPolicy( 'graphql', 'playground' );
 
 ## query
 
-Checked by the views: [query](../module-views/graphql/query.md).
+Checked by the views: [query](../module-views/graphql/query.md), [token](../module-views/graphql/token.md).
 
 No limitations: the policy is all or nothing.
 

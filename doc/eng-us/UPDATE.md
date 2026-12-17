@@ -231,6 +231,21 @@ php update/common/scripts/6.0/movetrashrecords.php --remove-file
 ./console exp:user-login-check --fix-index --allow-root-user     # adds the unique index once there are none
 ```
 
+An installation with Exponential Layouts that moves to explayouts 1.5.1 (released 16 December 2026, with
+explayouts_core 1.0.20, explayouts_ui 1.3.39 and explayouts_ui_api 1.3.47) runs its upgrade once per database before
+the new code serves requests; until then layouts are not drawn and the dashboard and setup views say the upgrade is
+pending. Then clear the caches:
+
+```bash
+php extension/explayouts/bin/php/upgrade.php -s <siteaccess> --dry-run
+php extension/explayouts/bin/php/upgrade.php -s <siteaccess>
+```
+
+The block uuids of the GraphQL layout editor need the database update
+`extension/explayouts/update/database/<engine>/1.4/dbupdate-1.4.57-1.4.58.sql` and then
+`php bin/php/ezexec.php extension/explayouts/bin/php/backfill_block_uuids.php` (optional: the code works without the
+column).
+
 `./console exp:checkdbfiles --allow-root-user` checks that the update files of your line are all present. The version
 row afterwards (the row names keep their historic spelling on purpose):
 

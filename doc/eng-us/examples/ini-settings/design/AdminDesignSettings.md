@@ -56,7 +56,7 @@ TopMenuIcons=enabled
 > .a4-bi-<name> in a stylesheet of BackendCSSFileList\[\] and IconList\[\]=<name> in its design.ini.append.php  
 > (doc/eng-us/features/6.0/admin4-design.md, "Setup overview").  
 
-Default: a list of 141: `123`, `archive`, `arrow-90deg-up`, `arrow-bar-down`, `arrow-bar-up`, `arrow-clockwise`, `arrow-counterclockwise`, `arrow-down`, `arrow-down-up`, `arrow-down-right`, `arrow-up`, `arrow-up-circle` ....
+Default: a list of 145: `123`, `archive`, `arrow-90deg-up`, `arrow-bar-down`, `arrow-bar-up`, `arrow-clockwise`, `arrow-counterclockwise`, `arrow-down`, `arrow-down-up`, `arrow-down-right`, `arrow-left`, `arrow-up` ....
 
 ```ini
 <?php /* #?ini charset="utf-8"?
@@ -74,6 +74,7 @@ IconList[]=arrow-counterclockwise
 IconList[]=arrow-down
 IconList[]=arrow-down-up
 IconList[]=arrow-down-right
+IconList[]=arrow-left
 IconList[]=arrow-up
 IconList[]=arrow-up-circle
 IconList[]=arrow-up-right
@@ -83,8 +84,7 @@ IconList[]=arrows-move
 IconList[]=asterisk
 IconList[]=bank
 IconList[]=bar-chart-line
-IconList[]=bell
-# ... 121 more in the shipped file
+# ... 125 more in the shipped file
 */ ?>
 ```
 

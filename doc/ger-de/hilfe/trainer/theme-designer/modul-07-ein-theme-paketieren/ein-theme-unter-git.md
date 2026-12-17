@@ -4,7 +4,7 @@ audience: trainer, designer, developer
 category: training
 order: 74
 summary: Die Teilnehmenden legen ihr Theme mit einer .gitignore in ein eigenes Repository, machen einen ersten Commit mit einem Changelog-Präfix und ergänzen eine composer.json, die das Theme in den richtigen Erweiterungsordner installiert. 45 Minuten.
-keywords: theme-design, git, git init, ein repository pro theme, gitignore, commit-nachricht, Added, Updated, Removed, Renamed, Fixed, composer.json, ezpublish-legacy-extension, ezpublish-legacy-extension-name, composer validate, SPDX-lizenz, theme design, repository per theme, commit message, SPDX license
+keywords: theme-design, git, git init, ein repository pro theme, gitignore, commit-nachricht, Added, Updated, Removed, Renamed, Fixed, composer.json, exponential-extension, ezpublish-legacy-extension, exponential-extension-name, ezpublish-legacy-extension-name, composer validate, SPDX-lizenz, theme design, repository per theme, commit message, SPDX license
 type: help
 ---
 # Lektion 7.4: Ein Theme unter Git, mit einer composer.json
@@ -50,9 +50,9 @@ Quellen: [Ein Theme unter Git stellen](../../../designer/erweiterungen/ein-theme
 3. **Commit-Nachrichten** (3 Minuten). Was sich für die Benutzer geändert hat und warum, mit einem Präfix, damit sich
    das Changelog aus der Historie erstellen lässt. Beispiel: `Fixed: The map popup escapes the address and the title`.
 4. **composer.json** (6 Minuten). Die wichtigen Felder: `name` (`vendor/package`, in Kleinbuchstaben),
-   `description`, `type: ezpublish-legacy-extension`, `license` als SPDX-Bezeichner, gleich wie in `LICENSE`,
+   `description`, `type: exponential-extension`, `license` als SPDX-Bezeichner, gleich wie in `LICENSE`,
    `authors`, `homepage`, `support`, `require` (PHP und das Installer-Plugin) und
-   `extra.ezpublish-legacy-extension-name` (der Ordnername unterhalb von `extension/`). `version` wird meist
+   `extra.exponential-extension-name` (der Ordnername unterhalb von `extension/`). `version` wird meist
    weggelassen: Packagist liest die Version aus dem Tag.
 
 ### Häufige Fragen
@@ -95,14 +95,14 @@ Auf Ihrer eigenen Schulungsinstallation. Nichts wird irgendwohin übertragen.
    {
        "name": "training/training_theme",
        "description": "Training theme built in the Theme design course",
-       "type": "ezpublish-legacy-extension",
+       "type": "exponential-extension",
        "license": "GPL-2.0-or-later",
        "require": {
            "php": ">=8.0",
-           "se7enxweb/ezpublish-legacy-installer": "*"
+           "se7enxweb/exponential-legacy-installer": "^2.2.6"
        },
        "extra": {
-           "ezpublish-legacy-extension-name": "training_theme"
+           "exponential-extension-name": "training_theme"
        }
    }
    ```
@@ -124,7 +124,7 @@ Auf Ihrer eigenen Schulungsinstallation. Nichts wird irgendwohin übertragen.
 
 1. Nennen Sie zwei Gründe für ein Repository pro Theme.
 2. Welches Feld der `composer.json` lässt das Installationsprogramm das Paket unterhalb von `extension/` ablegen?
-   A. `name` B. `type: ezpublish-legacy-extension` C. `homepage` D. `version`
+   A. `name` B. `type: exponential-extension` C. `homepage` D. `version`
 3. Welches Feld legt den Ordnernamen unterhalb von `extension/` fest?
 4. Warum wird `version` in der `composer.json` eines Themes meist weggelassen?
 5. Schreiben Sie eine Commit-Nachricht für eine Änderung, mit der die Brotkrumennavigation auf Smartphones umbricht.
@@ -136,7 +136,7 @@ Auf Ihrer eigenen Schulungsinstallation. Nichts wird irgendwohin übertragen.
    nur das Theme, es kann öffentlich sein, während die Website privat bleibt
    ([Ein Theme unter Git stellen](../../../designer/erweiterungen/ein-theme-unter-git-stellen.md)).
 2. **B.**
-3. `extra.ezpublish-legacy-extension-name`.
+3. `extra.exponential-extension-name`.
 4. Packagist liest die Version aus dem Git-Tag; ein Feld in der Datei müsste von Hand synchron gehalten werden.
 5. Zum Beispiel `Updated: The breadcrumb wraps on narrow screens instead of overflowing`.
 

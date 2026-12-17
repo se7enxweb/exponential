@@ -47,6 +47,21 @@ Below them:
 - A line says how long a feed is cached: `site.ini [RSSSettings] CacheTime` seconds, or "written anew for every
   request" when it is 0.
 
+A feed is the same for every visitor, so `rss/feed` lets a shared cache in front of the site (Exponential Velocity's
+response cache, a proxy, a CDN) keep it: it answers `Cache-Control: public, max-age=<n>` with an `Expires` header, where
+`<n>` is `site.ini [RSSSettings] HTTPCacheMaxAge` (seconds), or `CacheTime` when that setting is not set, less the age
+of the cached copy it sends, so no copy outlives that lifetime. `HTTPCacheMaxAge=0` keeps the earlier `no-cache`
+headers. The shipped `site.ini` leaves it empty (CacheTime applies); set it in an override:
+
+```ini
+# settings/override/site.ini.append.php
+[RSSSettings]
+HTTPCacheMaxAge=600
+```
+
+A node of the feed's list that no item of the export maps any more (its class or its place changed since the export
+was made) is left out with a warning in the log; the rest of the feed is served.
+
 The search and the filter need javascript; without it every card is shown and every button still works.
 
 ## 3. An export card

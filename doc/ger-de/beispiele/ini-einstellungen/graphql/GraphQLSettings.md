@@ -3,13 +3,13 @@ title: graphql.ini [GraphQLSettings]
 audience: developer, admin
 category: examples
 summary: "Die Einstellungen von [GraphQLSettings] in graphql.ini: Enabled, SiteAccessList, LibraryPath, NamingStyle, ClassList, ExcludedClassList, HiddenFieldList, HiddenDatatypeList ..."
-keywords: Einstellung, graphql.ini, GraphQLSettings, INI, setting, Enabled, SiteAccessList, LibraryPath, NamingStyle, ClassList, ExcludedClassList, HiddenFieldList, HiddenDatatypeList, Introspection, MaxDepth, MaxComplexity, MaxListLimit, DefaultListLimit, PersistedQueries, AutomaticPersistedQueries, MaxPersistedQueries, PersistedQueriesOnly, PersistedQueryDirectoryList, MaxQueryLength, ResponseCache, ResponseCacheTtl, ResponseCacheSharedDirectory, ResponseCacheLayoutRuleTtl, CredentialCacheTtl, CacheTags, RateLimit, RateLimitAnonymous, RateLimitWindow, RateLimitPublicKey, SchemaExtensionList, ImageAliasList, MutationsEnabled
+keywords: Einstellung, graphql.ini, GraphQLSettings, INI, setting, Enabled, SiteAccessList, LibraryPath, NamingStyle, ClassList, ExcludedClassList, HiddenFieldList, HiddenDatatypeList, DeprecatedFieldList, AnonymousHiddenDatatypeList, AnonymousAllowedFieldList, Introspection, MaxDepth, MaxComplexity, MaxListLimit, DefaultListLimit, PersistedQueries, AutomaticPersistedQueries, MaxPersistedQueries, PersistedQueriesOnly, PersistedQueryDirectoryList, MaxQueryLength, ResponseCache, ResponseCacheTtl, ResponseCacheSharedDirectory, ResponseCacheLayoutRuleTtl, CredentialCacheTtl, CacheTags, RateLimit, RateLimitAnonymous
 type: generated
 generated: exp:help:examples
 ---
 # graphql.ini [GraphQLSettings]
 
-Der Block `[GraphQLSettings]` von `settings/graphql.ini`, mit 49 Einstellung(en).
+Der Block `[GraphQLSettings]` von `settings/graphql.ini`, mit 54 Einstellung(en).
 
 Bearbeiten Sie `settings/graphql.ini` nie selbst: Ein Update ersetzt die Datei. Schreiben Sie die Einstellungen, die Sie ändern, in ein Override, das Vorrang vor der ausgelieferten Datei hat:
 
@@ -125,9 +125,10 @@ ExcludedClassList[]=template_look
 
 ## HiddenFieldList
 
-> Attribute, die nie im Schema stehen, <klasse>/<attribut> oder \*/<attribut> für jede Klasse.  
+> Attribute, die nie im Schema sind, <class>/<attribute> oder \*/<attribute> für jede Klasse. Standardmäßig die Adressen, an die die  
+> Formulare der Standardklassen ihre Mail senden (recipient), und die Absenderadresse, die sie erfassen.  
 
-Standard: eine leere Liste.
+Standard: eine Liste mit 12: `feedback_form/recipient`, `feedback_form/email`, `ng_feedback_form/recipient`, `ng_contact_form/recipient`, `ng_contact_form/sender_email`, `ng_job_application_form/recipient`, `ng_job_application_form/sender_email`, `ng_lead_form/recipient`, `ng_lead_form/sender_email`, `cjw_feedback_form/recipient`, `cjw_feedback_form/recipients_cc`, `cjw_feedback_form/recipients_bcc`.
 
 ```ini
 <?php /* #?ini charset="utf-8"?
@@ -135,14 +136,27 @@ Standard: eine leere Liste.
 [GraphQLSettings]
 # ein leeres "HiddenFieldList[]" zuerst ersetzt die ausgelieferte Liste; ohne es werden die Einträge hinzugefügt
 HiddenFieldList[]
+HiddenFieldList[]=feedback_form/recipient
+HiddenFieldList[]=feedback_form/email
+HiddenFieldList[]=ng_feedback_form/recipient
+HiddenFieldList[]=ng_contact_form/recipient
+HiddenFieldList[]=ng_contact_form/sender_email
+HiddenFieldList[]=ng_job_application_form/recipient
+HiddenFieldList[]=ng_job_application_form/sender_email
+HiddenFieldList[]=ng_lead_form/recipient
+HiddenFieldList[]=ng_lead_form/sender_email
+HiddenFieldList[]=cjw_feedback_form/recipient
+HiddenFieldList[]=cjw_feedback_form/recipients_cc
+HiddenFieldList[]=cjw_feedback_form/recipients_bcc
 */ ?>
 ```
 
 ## HiddenDatatypeList
 
-> Datentypen, die nie im Schema stehen: das Benutzerkonto (Login, E-Mail, Passwort-Hash) und das Passwortfeld.  
+> Datentypen, die nie im Schema sind: das Benutzerkonto (Anmeldename, E-Mail, Passwort-Hash), das Passwortfeld und der  
+> zweite Anmeldeschritt von sevenx\_authentication\_2fa (ob er eingeschaltet ist, und sein gespeichertes Geheimnis und seine Wiederherstellungsdaten).  
 
-Standard: eine Liste mit 2: `ezuser`, `ezpassword`.
+Standard: eine Liste mit 3: `ezuser`, `ezpassword`, `sevenxauthentication2fa`.
 
 ```ini
 <?php /* #?ini charset="utf-8"?
@@ -152,6 +166,59 @@ Standard: eine Liste mit 2: `ezuser`, `ezpassword`.
 HiddenDatatypeList[]
 HiddenDatatypeList[]=ezuser
 HiddenDatatypeList[]=ezpassword
+HiddenDatatypeList[]=sevenxauthentication2fa
+*/ ?>
+```
+
+## DeprecatedFieldList
+
+> Auslaufende Felder, <class>/<attribute>=<reason> oder \*/<attribute>=<reason>: weiterhin ausgeliefert, als @deprecated markiert im  
+> GraphQL-Schema und mit deprecated: true im OpenAPI-Dokument der Content-API, damit Clients davon wegziehen, bevor das  
+> Attribut in einem späteren Release entfernt wird (./console exp:api:contract:check verweigert eine Entfernung, die nicht als veraltet markiert war).  
+
+Standard: eine leere Liste.
+
+```ini
+<?php /* #?ini charset="utf-8"?
+# settings/override/graphql.ini.append.php
+[GraphQLSettings]
+# ein leeres "DeprecatedFieldList[]" zuerst ersetzt die ausgelieferte Liste; ohne es werden die Einträge hinzugefügt
+DeprecatedFieldList[]
+*/ ?>
+```
+
+## AnonymousHiddenDatatypeList
+
+> Datentypen, die anonyme Anfragen nie lesen: Das Feld ist im Schema, liest sich aber als null (eine leere Liste bei einem  
+> Listenfeld), außer die Anfrage ist angemeldet (ein Token, ein persönlicher API-Schlüssel, eine Sitzung oder die Konsole). Standardmäßig  
+> jede E-Mail-Adresse (ezemail). AnonymousHiddenDatatypeList\[\] allein (eine leere Liste) lässt anonyme Anfragen  
+> wieder alle lesen.  
+
+Standard: eine Liste mit 1: `ezemail`.
+
+```ini
+<?php /* #?ini charset="utf-8"?
+# settings/override/graphql.ini.append.php
+[GraphQLSettings]
+# ein leeres "AnonymousHiddenDatatypeList[]" zuerst ersetzt die ausgelieferte Liste; ohne es werden die Einträge hinzugefügt
+AnonymousHiddenDatatypeList[]
+AnonymousHiddenDatatypeList[]=ezemail
+*/ ?>
+```
+
+## AnonymousAllowedFieldList
+
+> Die Attribute dieser Datentypen, die anonyme Anfragen trotzdem lesen dürfen: eine Adresse, die öffentlich sein  
+> soll (eine Kontaktadresse auf einer Seite). <class>/<attribute> oder \*/<attribute> für jede Klasse.  
+
+Standard: eine leere Liste.
+
+```ini
+<?php /* #?ini charset="utf-8"?
+# settings/override/graphql.ini.append.php
+[GraphQLSettings]
+# ein leeres "AnonymousAllowedFieldList[]" zuerst ersetzt die ausgelieferte Liste; ohne es werden die Einträge hinzugefügt
+AnonymousAllowedFieldList[]
 */ ?>
 ```
 
@@ -364,11 +431,10 @@ ResponseCacheTtl=86400
 
 ## ResponseCacheSharedDirectory
 
-> Ein Verzeichnis, das alle Knoten eines Clusters teilen (ein gemeinsamer Datenträger, z. B. der DFS-Mount), für die  
-> Zeit des letzten Ablaufs: Die Antworten bleiben auf jedem Knoten, aber eine Veröffentlichung, eine Klassenänderung oder  
-> ein Leeren des Caches auf einem Knoten lässt sie auf allen ablaufen. Leer (Standard): Jeder Knoten lässt nur seine  
-> eigenen Antworten ablaufen, richtig für einen Knoten. Absolut oder relativ zum Wurzelverzeichnis der Installation.  
-> Ist das Verzeichnis nicht erreichbar, wird keine gehaltene Antwort verwendet, bis es wieder erreichbar ist.  
+> Ein Verzeichnis, das jeder Knoten eines Clusters teilt (ein gemeinsamer Datenträger, z. B. der DFS-Mount), für den Zeitpunkt des letzten Ablaufs:  
+> Die Antworten bleiben auf jedem Knoten, aber ein Veröffentlichen, eine Klassenänderung oder ein Cache-Leeren auf einem Knoten lässt sie auf allen ablaufen. Leer  
+> (der Standard): Jeder Knoten lässt nur seine eigenen Antworten ablaufen, was für einen Knoten richtig ist. Absolut oder relativ zum  
+> Wurzelverzeichnis der Installation. Ist das Verzeichnis nicht erreichbar, wird keine behaltene Antwort verwendet, bis es wieder erreichbar ist.  
 
 Standard: leer.
 
@@ -376,15 +442,14 @@ Standard: leer.
 <?php /* #?ini charset="utf-8"?
 # settings/override/graphql.ini.append.php
 [GraphQLSettings]
-ResponseCacheSharedDirectory=/mnt/dfs/example/graphql
+ResponseCacheSharedDirectory=
 */ ?>
 ```
 
 ## ResponseCacheLayoutRuleTtl
 
-> Die Sekunden, die eine Antwort höchstens gehalten wird, die das Layout nennt, das die Regeln einer Seite geben  
-> (layout(urlAlias:), Location.layout): Eine Regeländerung lässt den Cache nicht in jeder Version von explayouts  
-> ablaufen. 0: so lange wie jede andere Antwort.  
+> Sekunden, die eine Antwort, die das von den Regeln einer Seite gegebene Layout nennt (layout(urlAlias:), Location.layout), höchstens behalten wird:  
+> Eine Regeländerung lässt den Cache nicht in jeder Version von explayouts ablaufen. 0: so lange wie jede andere Antwort.  
 
 Standard: `600`.
 
@@ -492,15 +557,17 @@ RateLimitPublicKey=3000
 
 ## SchemaExtensionList
 
-> Schema-Erweiterungen: Klassen, die expGraphQLSchemaExtension implementieren und Abfragen der Wurzel, Felder von  
-> Location und die Typen ihrer Datentypen hinzufügen; jede antwortet nur dort, wo sie verfügbar ist (ihre Erweiterung  
-> aktiv). Der Kernel liefert die von eztags (die Abfragen tag und tags, die eztags-Felder als \[Tag\]), die von  
-> explayouts (die Abfrage layout, Location.layout) und die der Migrationen (die nur lesenden Abfragen migrationStatus,  
-> migrations, migrationRuns und migrationRun, für Benutzer mit migration/read) mit. Eine Erweiterung fügt ihre eigene in  
-> ihrer settings/graphql.ini.append.php hinzu. Eine Schema-Erweiterung, die auch expGraphQLEventExtension implementiert,  
-> registriert Ereignisarten ihres Pakets für das Ereignisjournal (\[GraphQLEvents\]); exp:graphql:status listet sie auf.  
+> Schema-Erweiterungen: Klassen, die expGraphQLSchemaExtension implementieren und Root-Abfragen, Felder von Location und die  
+> Typen ihrer Datentypen hinzufügen; jede antwortet nur dort, wo sie verfügbar ist (ihre Erweiterung aktiv). Der Kernel liefert die  
+> von eztags (die Root-Abfragen tag und tags, die eztags-Felder als \[Tag\]), die von explayouts (die Root-Abfrage  
+> layout, Location.layout) und die der Migrationen (die schreibgeschützten Root-Abfragen migrationStatus, migrations,  
+> migrationRuns und migrationRun, für Benutzer mit migration/read). Eine Erweiterung fügt ihre eigene in ihrer  
+> settings/graphql.ini.append.php hinzu. Eine Schema-Erweiterung, die auch expGraphQLEventExtension implementiert, registriert Ereignis-  
+> arten ihres Pakets für das Ereignisjournal (\[GraphQLEvents\]); exp:graphql:status listet sie.  
+> Was die Benutzerseiten eines aus der API gezeichneten Designs brauchen (Anmeldung, Profil), nur am Sitzungs-Endpunkt.  
+> Die Operationen der Funktionsgruppen (rest.ini \[ApiOperationSettings\]); nur verfügbar, wenn eine Gruppe eingeschaltet ist.  
 
-Standard: eine Liste mit 3: `expGraphQLTagsExtension`, `expGraphQLLayoutsExtension`, `expMigrationGraphQLExtension`.
+Standard: eine Liste mit 5: `expGraphQLTagsExtension`, `expGraphQLLayoutsExtension`, `expGraphQLAccountFormsExtension`, `expApiOperationGraphQLExtension`, `expMigrationGraphQLExtension`.
 
 ```ini
 <?php /* #?ini charset="utf-8"?
@@ -510,6 +577,8 @@ Standard: eine Liste mit 3: `expGraphQLTagsExtension`, `expGraphQLLayoutsExtensi
 SchemaExtensionList[]
 SchemaExtensionList[]=expGraphQLTagsExtension
 SchemaExtensionList[]=expGraphQLLayoutsExtension
+SchemaExtensionList[]=expGraphQLAccountFormsExtension
+SchemaExtensionList[]=expApiOperationGraphQLExtension
 SchemaExtensionList[]=expMigrationGraphQLExtension
 */ ?>
 ```

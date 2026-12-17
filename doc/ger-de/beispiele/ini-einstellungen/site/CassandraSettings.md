@@ -11,11 +11,11 @@ generated: exp:help:examples
 
 Der Block `[CassandraSettings]` von `settings/site.ini`, mit 21 Einstellung(en).
 
-> Apache Cassandra and ScyllaDB (DatabaseImplementation=cassandra or scylladb, expCassandraDB): a data table connection  
-> (datatable.ini, engine cassandra or scylladb) and an import source (exp:cassandra:import), not a site database. Server  
-> is one host or a comma-separated list (host, host:port); Database is the keyspace. The driver needs PHP 8.1 or later  
-> and the library mroosz/php-cassandra (composer require mroosz/php-cassandra). See the Cassandra and ScyllaDB driver  
-> documentation for what it answers and what it refuses.  
+> Apache Cassandra und ScyllaDB (DatabaseImplementation=cassandra oder scylladb, expCassandraDB): eine Datentabellen-Verbindung  
+> (datatable.ini, Engine cassandra oder scylladb) und eine Importquelle (exp:cassandra:import), keine Website-Datenbank. Server  
+> ist ein Host oder eine kommagetrennte Liste (host, host:port); Database ist der Keyspace. Der Treiber braucht PHP 8.1 oder neuer  
+> und die Bibliothek mroosz/php-cassandra (composer require mroosz/php-cassandra). Siehe die Dokumentation des Cassandra- und ScyllaDB-Treibers  
+> für das, was er beantwortet und was er ablehnt.  
 
 Bearbeiten Sie `settings/site.ini` nie selbst: Ein Update ersetzt die Datei. Schreiben Sie die Einstellungen, die Sie ändern, in ein Override, das Vorrang vor der ausgelieferten Datei hat:
 
@@ -25,8 +25,8 @@ Bearbeiten Sie `settings/site.ini` nie selbst: Ein Update ersetzt die Datei. Sch
 
 ## Consistency
 
-> The consistency of reads and writes (ONE, LOCAL\_ONE, QUORUM, LOCAL\_QUORUM, ALL ...); of the counters of new ids  
-> (lightweight transactions): LOCAL\_SERIAL or SERIAL  
+> Die Konsistenz von Lese- und Schreibvorgängen (ONE, LOCAL\_ONE, QUORUM, LOCAL\_QUORUM, ALL ...); die der Zähler neuer IDs  
+> (Lightweight Transactions): LOCAL\_SERIAL oder SERIAL  
 
 Standard: `LOCAL_QUORUM`.
 
@@ -52,8 +52,8 @@ SerialConsistency=LOCAL_SERIAL
 
 ## ReplicationStrategy
 
-> A keyspace made by the driver (createDatabase(), AutoCreateKeyspace): SimpleStrategy with ReplicationFactor, or  
-> NetworkTopologyStrategy with DataCenters=dc1:3,dc2:3  
+> Ein vom Treiber angelegter Keyspace (createDatabase(), AutoCreateKeyspace): SimpleStrategy mit ReplicationFactor oder  
+> NetworkTopologyStrategy mit DataCenters=dc1:3,dc2:3  
 
 Standard: `SimpleStrategy`.
 
@@ -91,8 +91,8 @@ DataCenters=
 
 ## Tablets
 
-> ScyllaDB: enabled makes keyspaces with tablets (ScyllaDB 2025.1 does no lightweight transactions on them, which the  
-> new ids need)  
+> ScyllaDB: enabled legt Keyspaces mit Tablets an (ScyllaDB 2025.1 führt darauf keine Lightweight Transactions aus, die die  
+> neuen IDs brauchen)  
 
 Standard: `disabled`.
 
@@ -106,7 +106,7 @@ Tablets=disabled
 
 ## AutoCreateKeyspace
 
-> enabled: a keyspace that does not exist is made when the connection opens  
+> enabled: ein Keyspace, der nicht existiert, wird beim Öffnen der Verbindung angelegt  
 
 Standard: `disabled`.
 
@@ -120,7 +120,7 @@ AutoCreateKeyspace=disabled
 
 ## TLS
 
-> TLS to the nodes; TLSCAFile: the CA of the nodes' certificates; TLSVerifyPeer=disabled accepts any certificate  
+> TLS zu den Knoten; TLSCAFile: die CA der Zertifikate der Knoten; TLSVerifyPeer=disabled akzeptiert jedes Zertifikat  
 
 Standard: `disabled`.
 
@@ -158,7 +158,7 @@ TLSVerifyPeer=enabled
 
 ## ConnectTimeout
 
-> Seconds to connect, and per request  
+> Sekunden für den Verbindungsaufbau und je Anfrage  
 
 Standard: `5`.
 
@@ -184,7 +184,7 @@ RequestTimeout=30
 
 ## Compression
 
-> enabled: LZ4 compression of the protocol (needs PHP's lz4 extension)  
+> enabled: LZ4-Kompression des Protokolls (braucht die lz4-Erweiterung von PHP)  
 
 Standard: `disabled`.
 
@@ -198,8 +198,8 @@ Compression=disabled
 
 ## ProtocolVersion
 
-> The version of the native protocol: 4 (Cassandra 3 to 5, ScyllaDB), or 5 (Cassandra 4 and 5; the library cannot send a  
-> statement of more than 128 KiB on it)  
+> Die Version des nativen Protokolls: 4 (Cassandra 3 bis 5, ScyllaDB) oder 5 (Cassandra 4 und 5; die Bibliothek kann darüber keine  
+> Anweisung von mehr als 128 KiB senden)  
 
 Standard: `4`.
 
@@ -213,7 +213,7 @@ ProtocolVersion=4
 
 ## PageSize
 
-> Rows per page the server sends  
+> Zeilen pro Seite, die der Server sendet  
 
 Standard: `5000`.
 
@@ -227,8 +227,8 @@ PageSize=5000
 
 ## ScanLimit
 
-> The most rows a statement may read to do in PHP what CQL cannot (OR, LIKE, ORDER BY, OFFSET, a filter on a column  
-> without an index ...); a statement that would read more is refused, never answered from a part of the table  
+> Die meisten Zeilen, die eine Anweisung lesen darf, um in PHP zu tun, was CQL nicht kann (OR, LIKE, ORDER BY, OFFSET, ein Filter auf einer Spalte  
+> ohne Index ...); eine Anweisung, die mehr lesen würde, wird abgelehnt, nie aus einem Teil der Tabelle beantwortet  
 
 Standard: `100000`.
 
@@ -242,8 +242,8 @@ ScanLimit=100000
 
 ## AllowFiltering
 
-> enabled: comparisons of columns that are no key go to the server with ALLOW FILTERING (it reads the table there  
-> instead of sending every row); disabled: they are done in PHP  
+> enabled: Vergleiche von Spalten, die kein Schlüssel sind, gehen mit ALLOW FILTERING an den Server (er liest die Tabelle dort,  
+> statt jede Zeile zu senden); disabled: Sie werden in PHP ausgeführt  
 
 Standard: `enabled`.
 
@@ -257,8 +257,8 @@ AllowFiltering=enabled
 
 ## InsertCheck
 
-> An INSERT whose key exists already: read (a lookup before the write, the duplicate refused as SQL does), lwt (INSERT  
-> ... IF NOT EXISTS, exact when several write the same key), none (Cassandra's own: the row is written over)  
+> Ein INSERT, dessen Schlüssel schon existiert: read (ein Nachschlagen vor dem Schreiben, das Duplikat wird wie in SQL abgelehnt), lwt (INSERT  
+> ... IF NOT EXISTS, exakt, wenn mehrere denselben Schlüssel schreiben), none (das Verhalten von Cassandra selbst: Die Zeile wird überschrieben)  
 
 Standard: `read`.
 
@@ -272,7 +272,7 @@ InsertCheck=read
 
 ## InListChunkSize
 
-> Values per IN list sent to the server  
+> Werte pro IN-Liste, die an den Server gesendet wird  
 
 Standard: `100`.
 
@@ -286,7 +286,7 @@ InListChunkSize=100
 
 ## JournalLimit
 
-> The writes of a transaction that rollback() can undo (compensating writes)  
+> Die Schreibvorgänge einer Transaktion, die rollback() rückgängig machen kann (ausgleichende Schreibvorgänge)  
 
 Standard: `10000`.
 
@@ -300,7 +300,7 @@ JournalLimit=10000
 
 ## ReconnectOnLoss
 
-> enabled: a lost connection outside a transaction is opened again  
+> enabled: eine verlorene Verbindung außerhalb einer Transaktion wird erneut geöffnet  
 
 Standard: `enabled`.
 

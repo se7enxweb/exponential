@@ -31,7 +31,7 @@ Release-Issue und haken Sie sie ab.
 
 ## Paketierung
 
-- [ ] `composer validate` läuft fehlerfrei durch; `extra.ezpublish-legacy-extension-name` nennt den Ordner.
+- [ ] `composer validate` läuft fehlerfrei durch; `extra.exponential-extension-name` nennt den Ordner.
 - [ ] Eine Testinstallation mit Composer landet im richtigen Ordner und wird dargestellt.
 - [ ] Mitgelieferte `.ezpkg`-Dateien bestehen die Prüfung und installieren sich auf einer Testseite.
 

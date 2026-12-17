@@ -245,11 +245,6 @@ URIMatchRegexpItem=1
 */ ?>
 ```
 
-## URIMatchSubtextPre und URIMatchSubtextPost
-
-Wird mit `URIMatchType=text` verwendet. Beide dürfen ungesetzt bleiben: eine ungesetzte Markierung gilt als leere
-Zeichenkette und schreibt nichts ins Log. Dasselbe gilt für `HostMatchSubtextPre`/`Post` und `IndexMatchSubtextPre`/`Post`.
-
 ## URIMatchMapItems
 
 > URIMatchSubtextPre=  
@@ -384,6 +379,8 @@ HostMatchMethod=strict
 >       Regeln eine strikte Konvention zwischen Host/URI und Treffer brauchen (Grundlage für den Ordnernamen).  
 >       Der URI-Teil ist ebenfalls optional, so lässt sich damit auch reiner Host-Abgleich machen.  
 >       Leere Hostnamen-Teile sind nicht möglich.  
+>       Der URI-Teil ist wörtlicher Text, kein Muster, und er passt auf ganze führende Segmente des  
+>       Pfads: "eng" passt auf /eng und /eng/news, aber nicht auf /eng-us.  
 >
 > Reihenfolge: Exponential durchsucht HostUriMatchMapItems\[\] von oben nach unten; setzen Sie also  
 >           spezifischere Einträge nach oben und Einträge mit leerem URI-Teil nach unten.  
@@ -400,9 +397,6 @@ HostUriMatchMethodDefault=strict
 ```
 
 ## HostUriMatchMapItems
-
-Der URI-Teil eines Eintrags ist wörtlicher Text und trifft ganze führende Pfadsegmente: `eng` trifft `/eng` und
-`/eng/news`, nicht `/eng-us`. Zeichen wie `.` oder `*` darin bedeuten sich selbst.
 
 Standard: eine leere Liste.
 
@@ -708,7 +702,9 @@ MobileUserAgentCodes=1207|3gso|4thp|501i|502i|503i|504i|505i|506i|6310|6590|770s
 
 > Aktiviert die nicht automatische Umwandlung von Siteaccess-Namen  
 > NormalizeSANames=enabled - für Rückwärtskompatibilität (alle nicht alphabetischen Zeichen werden in Unterstriche umgewandelt)  
-> RedirectOnNormalize=enabled - wenn eine Umwandlung erfolgt, hat die Seite den Status 301; umgeleitet wird nur ein Treffer über die URI, auf den bereinigten Namen gefolgt vom Rest des Pfads  
+> RedirectOnNormalize=enabled - wenn eine Umwandlung erfolgt, hat die Seite den Status 301;  
+>   nur ein Treffer über die URI wird weitergeleitet, auf den bereinigten Namen gefolgt vom Rest des Pfads  
+>   (ein Treffer über Host, Port oder Indexdatei hat keinen Namen in der Adresse, der zu verschieben wäre)  
 
 Standard: `enabled`.
 
@@ -721,10 +717,6 @@ NormalizeSANames=enabled
 ```
 
 ## RedirectOnNormalize
-
-Umgeleitet wird nur ein Siteaccess, der über die URI erkannt wurde: die Anfrage geht an den bereinigten Namen, gefolgt
-vom Rest des Pfads. Ein Treffer über Host, Port oder Indexdatei hat keinen Namen in der Adresse, der zu verschieben
-wäre, und wird nie umgeleitet.
 
 Standard: `disabled`.
 

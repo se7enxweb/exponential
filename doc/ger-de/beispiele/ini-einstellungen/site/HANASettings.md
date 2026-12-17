@@ -11,11 +11,11 @@ generated: exp:help:examples
 
 Der Block `[HANASettings]` von `settings/site.ini`, mit 13 Einstellung(en).
 
-> SAP HANA (DatabaseImplementation=hana, expHANADB): SAP HANA 2.0 SPS 05 or later (the express edition included) and  
-> SAP HANA Cloud, over SAP's HANA ODBC driver (HDBODBC of the SAP HANA client) through PHP's odbc extension or  
-> PDO\_ODBC. Server and Port are the tenant database's SQL port (3<instance>41: 39041 for HANA express, 30041 for  
-> instance 00; 443 for HANA Cloud); Database is the schema the site's tables are in; User and Password a user that  
-> may create tables there (and the schema, with CreateSchema).  
+> SAP HANA (DatabaseImplementation=hana, expHANADB): SAP HANA 2.0 SPS 05 oder neuer (einschließlich der Express Edition) und  
+> SAP HANA Cloud, über den HANA-ODBC-Treiber von SAP (HDBODBC des SAP-HANA-Clients) über die odbc-Erweiterung von PHP oder  
+> PDO\_ODBC. Server und Port sind der SQL-Port der Tenant-Datenbank (3<instance>41: 39041 für HANA express, 30041 für  
+> Instanz 00; 443 für HANA Cloud); Database ist das Schema, in dem die Tabellen der Website liegen; User und Password ein Benutzer, der  
+> dort Tabellen anlegen darf (und das Schema, mit CreateSchema).  
 
 Bearbeiten Sie `settings/site.ini` nie selbst: Ein Update ersetzt die Datei. Schreiben Sie die Einstellungen, die Sie ändern, in ein Override, das Vorrang vor der ausgelieferten Datei hat:
 
@@ -25,7 +25,7 @@ Bearbeiten Sie `settings/site.ini` nie selbst: Ein Update ersetzt die Datei. Sch
 
 ## Driver
 
-> The ODBC driver: its name in odbcinst.ini (HDBODBC, as SAP's client installer registers it) or the path of  
+> Der ODBC-Treiber: sein Name in odbcinst.ini (HDBODBC, wie der Client-Installer von SAP ihn registriert) oder der Pfad von  
 > libodbcHDB.so (libodbcHDB.dylib, libodbcHDB.dll)  
 
 Standard: `HDBODBC`.
@@ -40,8 +40,8 @@ Driver=HDBODBC
 
 ## Layer
 
-> auto (the odbc extension first: PDO\_ODBC sends no statement with ":", which the triggers of auto\_increment  
-> columns have), odbc or pdo\_odbc  
+> auto (zuerst die odbc-Erweiterung: PDO\_ODBC sendet keine Anweisung mit ":", das die Trigger von auto\_increment-  
+> Spalten enthalten), odbc oder pdo\_odbc  
 
 Standard: `auto`.
 
@@ -55,7 +55,7 @@ Layer=auto
 
 ## TenantDatabase
 
-> The tenant database to connect to through the system database's port (DATABASENAME); empty: the port's own  
+> Die Tenant-Datenbank, mit der über den Port der Systemdatenbank verbunden wird (DATABASENAME); leer: die eigene des Ports  
 
 Standard: leer.
 
@@ -69,7 +69,7 @@ TenantDatabase=
 
 ## Encrypt
 
-> enabled: an encrypted connection (ENCRYPT=TRUE; always on for HANA Cloud)  
+> enabled: eine verschlüsselte Verbindung (ENCRYPT=TRUE; bei HANA Cloud immer eingeschaltet)  
 
 Standard: `disabled`.
 
@@ -83,7 +83,7 @@ Encrypt=disabled
 
 ## ValidateCertificate
 
-> enabled: the server's certificate is checked (sslValidateCertificate)  
+> enabled: das Zertifikat des Servers wird geprüft (sslValidateCertificate)  
 
 Standard: `enabled`.
 
@@ -97,7 +97,7 @@ ValidateCertificate=enabled
 
 ## ConnectionString
 
-> More keyword=value pairs of the HANA ODBC driver, ; separated  
+> Weitere keyword=value-Paare des HANA-ODBC-Treibers, durch ; getrennt  
 
 Standard: leer.
 
@@ -111,7 +111,7 @@ ConnectionString=
 
 ## CreateSchema
 
-> enabled: a schema named by Database that does not exist is made at the first connection  
+> enabled: ein von Database genanntes Schema, das nicht existiert, wird bei der ersten Verbindung angelegt  
 
 Standard: `enabled`.
 
@@ -125,7 +125,7 @@ CreateSchema=enabled
 
 ## DeadlockRetries
 
-> How often a single statement outside a transaction is sent again after a deadlock  
+> Wie oft eine einzelne Anweisung außerhalb einer Transaktion nach einem Deadlock erneut gesendet wird  
 
 Standard: `3`.
 
@@ -139,7 +139,7 @@ DeadlockRetries=3
 
 ## DeadlockRetryWait
 
-> Milliseconds before the first retry (doubled, tripled ... for the next)  
+> Millisekunden vor der ersten Wiederholung (verdoppelt, verdreifacht ... für die nächsten)  
 
 Standard: `50`.
 
@@ -153,7 +153,7 @@ DeadlockRetryWait=50
 
 ## ReconnectOnLoss
 
-> enabled: a lost connection outside a transaction is opened again (persistent Velocity workers)  
+> enabled: eine verlorene Verbindung außerhalb einer Transaktion wird erneut geöffnet (persistente Velocity-Worker)  
 
 Standard: `enabled`.
 
@@ -167,7 +167,7 @@ ReconnectOnLoss=enabled
 
 ## InListChunkSize
 
-> Values per IN list of generateSQLINStatement()  
+> Werte pro IN-Liste von generateSQLINStatement()  
 
 Standard: `5000`.
 
@@ -181,8 +181,8 @@ InListChunkSize=5000
 
 ## BindLiterals
 
-> enabled: the literal values of a statement are sent as parameters, so HANA compiles each statement once for all  
-> its values (a new statement text costs HANA about 20 ms to compile)  
+> enabled: Die Literalwerte einer Anweisung werden als Parameter gesendet, sodass HANA jede Anweisung einmal für alle  
+> ihre Werte kompiliert (ein neuer Anweisungstext kostet HANA etwa 20 ms zum Kompilieren)  
 
 Standard: `enabled`.
 
@@ -196,8 +196,8 @@ BindLiterals=enabled
 
 ## TableType
 
-> The store of the tables the schema handler makes: column (HANA's default) or row (faster single-row writes, such as  
-> the search index's, and kept in memory whole)  
+> Der Speicher der Tabellen, die der Schema-Handler anlegt: column (der Standard von HANA) oder row (schnellere Schreibvorgänge einzelner Zeilen, etwa  
+> die des Suchindex, und ganz im Speicher gehalten)  
 
 Standard: `column`.
 

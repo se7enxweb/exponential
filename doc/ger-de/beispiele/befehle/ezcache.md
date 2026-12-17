@@ -33,8 +33,8 @@ Allows for easy clearing of Cache files
 
 | Option | Wert | Hilfe |
 |---|---|---|
-| `--clear-tag` | erforderlich | Clears all caches related to a given tag, separate multiple tags with a comma. The packed scripts and style sheets (ezjscore-packer) are never cleared by a tag |
-| `--clear-id` | erforderlich | Clears all caches related to a given id, separate multiple ids with a comma. --clear-id=ezjscore-packer also clears content, exphttpcache and template-block right after it |
+| `--clear-tag` | erforderlich | Leert alle Caches zu einem gegebenen Tag, mehrere Tags durch Komma trennen. Die gepackten Skripte und Stylesheets (ezjscore-packer) werden nie über ein Tag geleert |
+| `--clear-id` | erforderlich | Leert alle Caches zu einer gegebenen ID, mehrere IDs durch Komma trennen. --clear-id=ezjscore-packer leert direkt danach auch content, exphttpcache und template-block |
 | `--clear-all` |  | Leert alle Caches |
 | `--iteration-sleep` | erforderlich | Sekunden Pause zwischen den Iterationen beim Löschen, auch als Dezimalzahl. |
 | `--iteration-max` | erforderlich | Anzahl der Einträge, die beim Löschen in jeder Iteration entfernt werden. |
@@ -42,6 +42,7 @@ Allows for easy clearing of Cache files
 | `--list-tags` |  | Listet alle verfügbaren Tags auf |
 | `--list-ids` |  | Listet alle verfügbaren IDs auf |
 | `--purge` |  | Erzwingt das Löschen der Cache-Einträge, sodass die angegebenen Einträge physisch entfernt werden (nützlich, um Speicherplatz zu sparen). Zusammen mit den Optionen clear-* verwendet. |
+| `--no-following` |  | Mit --clear-id: nur die angegebenen IDs leeren, nicht die Caches, die ihnen folgen (--clear-id=ezjscore-packer --no-following behält die Caches content, exphttpcache und template-block; exp:velocity deploy --assets-only verwendet es) |
 
 Aus den Optionsdefinitionen im Code gelesen (`startup()`, `getOptions()`, `options()` oder `ezcConsoleOption`). Jedes Skript nimmt außerdem die Standardoptionen des Skript-Frameworks (`--help`, `--siteaccess`, `--debug`, `--quiet`, `--allow-root-user` ...).
 

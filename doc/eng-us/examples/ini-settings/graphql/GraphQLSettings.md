@@ -3,13 +3,13 @@ title: graphql.ini [GraphQLSettings]
 audience: developer, admin
 category: examples
 summary: "The settings of [GraphQLSettings] in graphql.ini: Enabled, SiteAccessList, LibraryPath, NamingStyle, ClassList, ExcludedClassList, HiddenFieldList, HiddenDatatypeList ..."
-keywords: graphql.ini, GraphQLSettings, INI, setting, Enabled, SiteAccessList, LibraryPath, NamingStyle, ClassList, ExcludedClassList, HiddenFieldList, HiddenDatatypeList, Introspection, MaxDepth, MaxComplexity, MaxListLimit, DefaultListLimit, PersistedQueries, AutomaticPersistedQueries, MaxPersistedQueries, PersistedQueriesOnly, PersistedQueryDirectoryList, MaxQueryLength, ResponseCache, ResponseCacheTtl, ResponseCacheSharedDirectory, ResponseCacheLayoutRuleTtl, CredentialCacheTtl, CacheTags, RateLimit, RateLimitAnonymous, RateLimitWindow, RateLimitPublicKey, SchemaExtensionList, ImageAliasList, MutationsEnabled
+keywords: graphql.ini, GraphQLSettings, INI, setting, Enabled, SiteAccessList, LibraryPath, NamingStyle, ClassList, ExcludedClassList, HiddenFieldList, HiddenDatatypeList, DeprecatedFieldList, AnonymousHiddenDatatypeList, AnonymousAllowedFieldList, Introspection, MaxDepth, MaxComplexity, MaxListLimit, DefaultListLimit, PersistedQueries, AutomaticPersistedQueries, MaxPersistedQueries, PersistedQueriesOnly, PersistedQueryDirectoryList, MaxQueryLength, ResponseCache, ResponseCacheTtl, ResponseCacheSharedDirectory, ResponseCacheLayoutRuleTtl, CredentialCacheTtl, CacheTags, RateLimit, RateLimitAnonymous
 type: generated
 generated: exp:help:examples
 ---
 # graphql.ini [GraphQLSettings]
 
-The block `[GraphQLSettings]` of `settings/graphql.ini`, with 49 setting(s).
+The block `[GraphQLSettings]` of `settings/graphql.ini`, with 54 setting(s).
 
 Never edit `settings/graphql.ini` itself: an update replaces it. Put the settings you change in an override, which wins over the shipped file:
 
@@ -125,9 +125,10 @@ ExcludedClassList[]=template_look
 
 ## HiddenFieldList
 
-> Attributes never in the schema, <class>/<attribute> or \*/<attribute> for every class.  
+> Attributes never in the schema, <class>/<attribute> or \*/<attribute> for every class. By default the addresses the  
+> forms of the standard classes send their mail to (recipient) and the sender's address they collect.  
 
-Default: an empty list.
+Default: a list of 12: `feedback_form/recipient`, `feedback_form/email`, `ng_feedback_form/recipient`, `ng_contact_form/recipient`, `ng_contact_form/sender_email`, `ng_job_application_form/recipient`, `ng_job_application_form/sender_email`, `ng_lead_form/recipient`, `ng_lead_form/sender_email`, `cjw_feedback_form/recipient`, `cjw_feedback_form/recipients_cc`, `cjw_feedback_form/recipients_bcc`.
 
 ```ini
 <?php /* #?ini charset="utf-8"?
@@ -135,14 +136,27 @@ Default: an empty list.
 [GraphQLSettings]
 # an empty "HiddenFieldList[]" first replaces the shipped list; without it the items are added
 HiddenFieldList[]
+HiddenFieldList[]=feedback_form/recipient
+HiddenFieldList[]=feedback_form/email
+HiddenFieldList[]=ng_feedback_form/recipient
+HiddenFieldList[]=ng_contact_form/recipient
+HiddenFieldList[]=ng_contact_form/sender_email
+HiddenFieldList[]=ng_job_application_form/recipient
+HiddenFieldList[]=ng_job_application_form/sender_email
+HiddenFieldList[]=ng_lead_form/recipient
+HiddenFieldList[]=ng_lead_form/sender_email
+HiddenFieldList[]=cjw_feedback_form/recipient
+HiddenFieldList[]=cjw_feedback_form/recipients_cc
+HiddenFieldList[]=cjw_feedback_form/recipients_bcc
 */ ?>
 ```
 
 ## HiddenDatatypeList
 
-> Datatypes never in the schema: the user account (login, e-mail, password hash) and the password field.  
+> Datatypes never in the schema: the user account (login, e-mail, password hash), the password field and the  
+> second sign-in step of sevenx\_authentication\_2fa (whether it is on, and its stored secret and recovery data).  
 
-Default: a list of 2: `ezuser`, `ezpassword`.
+Default: a list of 3: `ezuser`, `ezpassword`, `sevenxauthentication2fa`.
 
 ```ini
 <?php /* #?ini charset="utf-8"?
@@ -152,6 +166,59 @@ Default: a list of 2: `ezuser`, `ezpassword`.
 HiddenDatatypeList[]
 HiddenDatatypeList[]=ezuser
 HiddenDatatypeList[]=ezpassword
+HiddenDatatypeList[]=sevenxauthentication2fa
+*/ ?>
+```
+
+## DeprecatedFieldList
+
+> Fields on their way out, <class>/<attribute>=<reason> or \*/<attribute>=<reason>: still served, marked @deprecated in  
+> the GraphQL schema and deprecated: true in the OpenAPI document of the content API, so clients move off them before the  
+> attribute is removed in a later release (./console exp:api:contract:check refuses a removal that was not deprecated).  
+
+Default: an empty list.
+
+```ini
+<?php /* #?ini charset="utf-8"?
+# settings/override/graphql.ini.append.php
+[GraphQLSettings]
+# an empty "DeprecatedFieldList[]" first replaces the shipped list; without it the items are added
+DeprecatedFieldList[]
+*/ ?>
+```
+
+## AnonymousHiddenDatatypeList
+
+> Datatypes that anonymous requests never read: the field is in the schema, but reads as null (an empty list for a  
+> list field) unless the request is signed in (a token, a personal API key, a session or the console). By default  
+> every e-mail address (ezemail). AnonymousHiddenDatatypeList\[\] alone (an empty list) lets anonymous requests read  
+> them all again.  
+
+Default: a list of 1: `ezemail`.
+
+```ini
+<?php /* #?ini charset="utf-8"?
+# settings/override/graphql.ini.append.php
+[GraphQLSettings]
+# an empty "AnonymousHiddenDatatypeList[]" first replaces the shipped list; without it the items are added
+AnonymousHiddenDatatypeList[]
+AnonymousHiddenDatatypeList[]=ezemail
+*/ ?>
+```
+
+## AnonymousAllowedFieldList
+
+> The attributes of those datatypes that anonymous requests may read all the same: an address that is meant to be  
+> public (a contact address on a page). <class>/<attribute> or \*/<attribute> for every class.  
+
+Default: an empty list.
+
+```ini
+<?php /* #?ini charset="utf-8"?
+# settings/override/graphql.ini.append.php
+[GraphQLSettings]
+# an empty "AnonymousAllowedFieldList[]" first replaces the shipped list; without it the items are added
+AnonymousAllowedFieldList[]
 */ ?>
 ```
 
@@ -374,7 +441,7 @@ Default: empty.
 <?php /* #?ini charset="utf-8"?
 # settings/override/graphql.ini.append.php
 [GraphQLSettings]
-ResponseCacheSharedDirectory=/mnt/dfs/example/graphql
+ResponseCacheSharedDirectory=
 */ ?>
 ```
 
@@ -495,8 +562,10 @@ RateLimitPublicKey=3000
 > migrationRuns and migrationRun, for users with migration/read). An extension adds its own in its  
 > settings/graphql.ini.append.php. A schema extension that also implements expGraphQLEventExtension registers event  
 > kinds of its package for the event journal (\[GraphQLEvents\]); exp:graphql:status lists them.  
+> What the user pages of a design drawn from the API need (sign-in, profile), on the session end point only.  
+> The operations of the feature sets (rest.ini \[ApiOperationSettings\]); available only when a set is switched on.  
 
-Default: a list of 3: `expGraphQLTagsExtension`, `expGraphQLLayoutsExtension`, `expMigrationGraphQLExtension`.
+Default: a list of 5: `expGraphQLTagsExtension`, `expGraphQLLayoutsExtension`, `expGraphQLAccountFormsExtension`, `expApiOperationGraphQLExtension`, `expMigrationGraphQLExtension`.
 
 ```ini
 <?php /* #?ini charset="utf-8"?
@@ -506,6 +575,8 @@ Default: a list of 3: `expGraphQLTagsExtension`, `expGraphQLLayoutsExtension`, `
 SchemaExtensionList[]
 SchemaExtensionList[]=expGraphQLTagsExtension
 SchemaExtensionList[]=expGraphQLLayoutsExtension
+SchemaExtensionList[]=expGraphQLAccountFormsExtension
+SchemaExtensionList[]=expApiOperationGraphQLExtension
 SchemaExtensionList[]=expMigrationGraphQLExtension
 */ ?>
 ```

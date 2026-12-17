@@ -11,10 +11,10 @@ generated: exp:help:examples
 
 Der Block `[ASESettings]` von `settings/site.ini`, mit 10 Einstellung(en).
 
-> SAP Adaptive Server Enterprise (DatabaseImplementation=ase, expASEDB): ASE 15.7 and 16.0 through FreeTDS (pdo\_dblib at  
-> TDS 5.0) or PDO\_ODBC (FreeTDS's or SAP's ASE ODBC driver). Server, Port (5000), Database, User and Password come from  
-> \[DatabaseSettings\]. The server's default character set should be utf8 and its logical page 16 KB (index keys of  
-> text). NOT TESTED against an ASE server: see the driver's documentation.  
+> SAP Adaptive Server Enterprise (DatabaseImplementation=ase, expASEDB): ASE 15.7 und 16.0 über FreeTDS (pdo\_dblib mit  
+> TDS 5.0) oder PDO\_ODBC (der ASE-ODBC-Treiber von FreeTDS oder SAP). Server, Port (5000), Database, User und Password kommen aus  
+> \[DatabaseSettings\]. Der Standardzeichensatz des Servers sollte utf8 sein und seine logische Seite 16 KB (Indexschlüssel aus  
+> Text). NICHT GETESTET gegen einen ASE-Server: siehe die Dokumentation des Treibers.  
 
 Bearbeiten Sie `settings/site.ini` nie selbst: Ein Update ersetzt die Datei. Schreiben Sie die Einstellungen, die Sie ändern, in ein Override, das Vorrang vor der ausgelieferten Datei hat:
 
@@ -24,7 +24,7 @@ Bearbeiten Sie `settings/site.ini` nie selbst: Ein Update ersetzt die Datei. Sch
 
 ## Layer
 
-> auto (pdo\_dblib, then pdo\_odbc), pdo\_dblib or pdo\_odbc  
+> auto (pdo\_dblib, dann pdo\_odbc), pdo\_dblib oder pdo\_odbc  
 
 Standard: `auto`.
 
@@ -38,7 +38,7 @@ Layer=auto
 
 ## ODBCDriver
 
-> The ODBC driver of PDO\_ODBC: FreeTDS (TDS\_Version=5.0) or SAP's "Adaptive Server Enterprise"  
+> Der ODBC-Treiber von PDO\_ODBC: FreeTDS (TDS\_Version=5.0) oder "Adaptive Server Enterprise" von SAP  
 
 Standard: `FreeTDS`.
 
@@ -52,7 +52,7 @@ ODBCDriver=FreeTDS
 
 ## ApplicationName
 
-> The program name the server shows (sp\_who)  
+> Der Programmname, den der Server zeigt (sp\_who)  
 
 Standard: `Exponential`.
 
@@ -66,7 +66,7 @@ ApplicationName=Exponential
 
 ## LoginTimeout
 
-> Seconds to wait for the login  
+> Sekunden, die auf die Anmeldung gewartet wird  
 
 Standard: `15`.
 
@@ -80,7 +80,7 @@ LoginTimeout=15
 
 ## LockTimeout
 
-> Milliseconds to wait for a lock (set lock wait, in whole seconds); -1: the server's setting  
+> Millisekunden, die auf eine Sperre gewartet wird (set lock wait, in ganzen Sekunden); -1: die Einstellung des Servers  
 
 Standard: `-1`.
 
@@ -94,7 +94,7 @@ LockTimeout=-1
 
 ## DeadlockRetries
 
-> How often a single statement outside a transaction is sent again after a deadlock (1205)  
+> Wie oft eine einzelne Anweisung außerhalb einer Transaktion nach einem Deadlock (1205) erneut gesendet wird  
 
 Standard: `3`.
 
@@ -108,7 +108,7 @@ DeadlockRetries=3
 
 ## DeadlockRetryWait
 
-> Milliseconds before the first retry  
+> Millisekunden vor der ersten Wiederholung  
 
 Standard: `50`.
 
@@ -122,7 +122,7 @@ DeadlockRetryWait=50
 
 ## ReconnectOnLoss
 
-> enabled: a lost connection outside a transaction is opened again  
+> enabled: eine verlorene Verbindung außerhalb einer Transaktion wird erneut geöffnet  
 
 Standard: `enabled`.
 
@@ -136,7 +136,7 @@ ReconnectOnLoss=enabled
 
 ## InListChunkSize
 
-> Values per IN list of generateSQLINStatement()  
+> Werte pro IN-Liste von generateSQLINStatement()  
 
 Standard: `1000`.
 
@@ -150,7 +150,7 @@ InListChunkSize=1000
 
 ## EmptyStringSpace
 
-> enabled: a value of exactly one space is read as '' (ASE stores an empty string as one space)  
+> enabled: ein Wert aus genau einem Leerzeichen wird als '' gelesen (ASE speichert eine leere Zeichenkette als ein Leerzeichen)  
 
 Standard: `enabled`.
 

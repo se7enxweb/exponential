@@ -4,7 +4,7 @@ audience: developer, app-creator
 category: extension-development
 order: 120
 summary: Geben Sie einer alten Erweiterung eine composer.json, die sie in Exponential 6 installiert, oder bringen Sie eine alte auf den aktuellen Stand - PHP-Bedingung, Installer, Lizenz, Autoren und Support - mit der Änderung, die expchangeclass für PHP 8.0 vorgenommen hat.
-keywords: PHP-Bedingung, Installer, Lizenz, Autoren, Upgrade, composer.json, Composer, Packagist, PHP constraint, ezpublish-legacy-extension, legacy installer, license, SPDX, authors, upgrade
+keywords: PHP-Bedingung, Installer, Lizenz, Autoren, Upgrade, composer.json, Composer, Packagist, PHP constraint, exponential-extension, ezpublish-legacy-extension, legacy installer, license, SPDX, authors, upgrade
 type: help
 ---
 # composer.json modernisieren
@@ -24,14 +24,14 @@ Legen Sie eine im Wurzelverzeichnis der Erweiterung an. Die kleinste nützliche 
 {
     "name": "your-account/myoldext",
     "description": "My Old Extension: what it does, in one sentence.",
-    "type": "ezpublish-legacy-extension",
+    "type": "exponential-extension",
     "license": "GPL-2.0-or-later",
     "require": {
         "php": "^8.0",
-        "se7enxweb/ezpublish-legacy-installer": "*"
+        "se7enxweb/exponential-legacy-installer": "^2.2.6"
     },
     "extra": {
-        "ezpublish-legacy-extension-name": "myoldext"
+        "exponential-extension-name": "myoldext"
     }
 }
 ```
@@ -39,7 +39,7 @@ Legen Sie eine im Wurzelverzeichnis der Erweiterung an. Die kleinste nützliche 
 - `name`: Ihr GitHub-Konto oder Ihre Organisation und der Repository-Name, kleingeschrieben. Wenn Sie die Erweiterung
   eines anderen in einem Fork aktualisieren, verwenden Sie Ihr eigenes Konto: Ein Packagist-Name gehört dem, der ihn
   registriert hat.
-- `ezpublish-legacy-extension-name`: der Ordnername, den die Erweiterung hatte. Behalten Sie ihn genau bei, denn
+- `exponential-extension-name`: der Ordnername, den die Erweiterung hatte. Behalten Sie ihn genau bei, denn
   Einstellungen, Templates und andere Erweiterungen verweisen darauf.
 - `license`: der SPDX-Bezeichner der Lizenz, die die Dateien bereits tragen. Wenn Sie die Arbeit eines anderen
   aktualisieren, steht Ihnen die Wahl der Lizenz nicht zu.
@@ -58,7 +58,9 @@ Das sind die Felder, die meist veraltet sind, und was Sie ändern sollten.
 | Alt | Neu | Warum |
 |---|---|---|
 | `"php": ">=5.3.3"` | `"php": "^8.0"` (oder das älteste PHP, das Sie getestet haben) | der alte Wert behauptet eine Unterstützung, die Sie nie getestet haben |
-| `"ezsystems/ezpublish-legacy-installer": "*"` | `"se7enxweb/ezpublish-legacy-installer": "*"` oder `"se7enxweb/exponential-legacy-installer": "*"` | die Installer, die die eigene `composer.json` des Exponential-Kernels verlangt |
+| `"type": "ezpublish-legacy-extension"` | `"type": "exponential-extension"` | der aktuelle Name des Typs; der alte installiert sich weiterhin, diese Änderung ist also freiwillig |
+| `"ezsystems/ezpublish-legacy-installer": "*"` oder `"se7enxweb/ezpublish-legacy-installer": "*"` | `"se7enxweb/exponential-legacy-installer": "^2.2.6"` | der Installer, den der Exponential-Kernel verlangt; 2.2.6 ersetzt beide alten Namen und ist der erste, der `exponential-extension` kennt |
+| `"extra": { "ezpublish-legacy-extension-name": "..." }` | `"extra": { "exponential-extension-name": "..." }`, derselbe Wert | der aktuelle Schlüssel; der alte wird weiterhin gelesen, und Sie können beide behalten |
 | `"ezsystems/ezpublish-legacy": "..."` | `"se7enxweb/exponential": "^6.0"` oder nichts | das Kernel-Paket von Exponential 6; verlangen Sie es nur, wenn Ihr Code ein bestimmtes Release braucht |
 | `"license": "GPL-2.0"` | `"license": "GPL-2.0-or-later"` oder `"GPL-2.0-only"` | der einfache Bezeichner `GPL-2.0` ist bei SPDX veraltet; verwenden Sie, was in den Dateiköpfen steht („or any later version“ bedeutet `-or-later`) |
 | `"minimum-stability": "dev"` | entfernen | es gilt nur für das Root-Paket und führt Leser in die Irre |

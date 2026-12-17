@@ -64,12 +64,12 @@
         "de": "Nie im Schema (außer ClassList[] nennt sie): die Benutzerkonten, die Benutzergruppen und die Klassen der\nEinstellungen."
     },
     "ini:settings/graphql.ini [GraphQLSettings] HiddenDatatypeList": {
-        "en": "Datatypes never in the schema: the user account (login, e-mail, password hash) and the password field.",
-        "de": "Datentypen, die nie im Schema stehen: das Benutzerkonto (Login, E-Mail, Passwort-Hash) und das Passwortfeld."
+        "en": "Datatypes never in the schema: the user account (login, e-mail, password hash), the password field and the\nsecond sign-in step of sevenx_authentication_2fa (whether it is on, and its stored secret and recovery data).",
+        "de": "Datentypen, die nie im Schema sind: das Benutzerkonto (Anmeldename, E-Mail, Passwort-Hash), das Passwortfeld und der\nzweite Anmeldeschritt von sevenx_authentication_2fa (ob er eingeschaltet ist, und sein gespeichertes Geheimnis und seine Wiederherstellungsdaten)."
     },
     "ini:settings/graphql.ini [GraphQLSettings] HiddenFieldList": {
-        "en": "Attributes never in the schema, <class>/<attribute> or */<attribute> for every class.",
-        "de": "Attribute, die nie im Schema stehen, <klasse>/<attribut> oder */<attribut> für jede Klasse."
+        "en": "Attributes never in the schema, <class>/<attribute> or */<attribute> for every class. By default the addresses the\nforms of the standard classes send their mail to (recipient) and the sender's address they collect.",
+        "de": "Attribute, die nie im Schema sind, <class>/<attribute> oder */<attribute> für jede Klasse. Standardmäßig die Adressen, an die die\nFormulare der Standardklassen ihre Mail senden (recipient), und die Absenderadresse, die sie erfassen."
     },
     "ini:settings/graphql.ini [GraphQLSettings] ImageAliasList": {
         "en": "Image aliases (settings/image.ini) the field variations lists when the query names none; url(alias:) takes any\nalias of image.ini.",
@@ -100,8 +100,8 @@
         "de": "Die Siteaccesses, die bei Enabled=enabled antworten; leer: jeder Siteaccess. Eine Anfrage beantwortet der\nSiteaccess, zu dem sie passt (Host, Pfad oder der Header X-Siteaccess, wie bei jeder REST-Anfrage)."
     },
     "ini:settings/rest.ini [RouteSettings] OptionalAuthentication": {
-        "en": "Routes authenticated only when the request presents credentials (an Authorization header, or a token or key\nparameter); without any they run as the anonymous user (or [Authentication] DefaultUserID). controller_action.\nA request with a wrong or expired token is refused as on every other route, never run as anonymous.",
-        "de": "Routen, die nur authentifiziert werden, wenn die Anfrage Zugangsdaten vorlegt (einen Authorization-Header oder\neinen Token- oder Schlüssel-Parameter); ohne solche laufen sie als anonymer Benutzer (oder [Authentication]\nDefaultUserID). controller_action. Eine Anfrage mit einem falschen oder abgelaufenen Token wird wie auf jeder anderen\nRoute abgelehnt, nie als anonym ausgeführt."
+        "en": "Routes authenticated only when the request presents credentials (an Authorization header, or a token or key\nparameter); without any they run as the anonymous user (or [Authentication] DefaultUserID). controller_action.\nA request with a wrong or expired token is refused as on every other route, never run as anonymous.\nthe operations of the feature sets: each operation's policy decides (public, user or a module/function)\nthe file of an export of the API set bulk: its signed address is the permission (bulkContentJobsDownload)\nthe file of a signed upload of the API set media: its signed address is the permission (mediaUploadSign)",
+        "de": "Routen, die nur authentifiziert werden, wenn die Anfrage Zugangsdaten vorlegt (einen Authorization-Header oder\neinen Token- oder Schlüssel-Parameter); ohne solche laufen sie als anonymer Benutzer (oder [Authentication]\nDefaultUserID). controller_action. Eine Anfrage mit einem falschen oder abgelaufenen Token wird wie auf jeder anderen\nRoute abgelehnt, nie als anonym ausgeführt.\ndie Operationen der Funktionsgruppen: Die Richtlinie jeder Operation entscheidet (public, user oder ein module/function)\ndie Datei eines Exports der API-Gruppe bulk: ihre signierte Adresse ist die Berechtigung (bulkContentJobsDownload)\ndie Datei eines signierten Uploads der API-Gruppe media: ihre signierte Adresse ist die Berechtigung (mediaUploadSign)"
     },
     "ini:settings/rest.ini [expGraphQLRestController_CacheSettings]": {
         "en": "Nor a GraphQL answer: it depends on the user and on the query",

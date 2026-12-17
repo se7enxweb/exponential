@@ -602,6 +602,11 @@ What writes pages to disk so the web server can serve them without php.
 | Mechanism | handler |
 | Kernel | `kernel/setup/expstaticcacherunner.php` |
 
+A handler that keeps no page by URL (a cache keyed by node, such as the Valkey cache handler) may add a public method
+`needsCacheURLs()` that returns `false`. When content is published, `eZContentCacheManager::generateObjectViewCache()`
+then skips the URL alias lookup of every node it clears and the `cacheURL()` calls, and only calls
+`generateAlwaysUpdatedCache()`. A handler without the method is treated as before.
+
 ### Image handler and aliases  
 *Tool:* `/setup/settingsextension`
 

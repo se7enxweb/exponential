@@ -20,12 +20,16 @@ Bearbeiten Sie `settings/cronjob.ini` nie selbst: Ein Update ersetzt die Datei. 
 ## Scripts
 
 > Aufbewahrung der E-Mail-Einstellungen (mailpreferences.ini \[ConsentSettings\], \[SuppressionSettings\])  
-> Angemeldete Sitzungen: abgelaufene enden, beendete verschwinden nach site.ini \[UserSessionSettings\] RetentionDays  
-> Benutzer-Audit-Log: Zeilen verschwinden nach audit.ini \[UserAuditSettings\] RetentionDays (doc/eng-us/features/6.0/user-audit.md)  
-> Als Inhalt gepflegte Hilfe: alte Antworten auf "War das hilfreich?" verschwinden nach exphelp.ini \[ContentSettings\] FeedbackKeepDays,  
-> und ist DitaHistoryDirectory gesetzt, wird der DITA-Export der Hilfe in Git festgehalten (doc/eng-us/features/6.0/help-content.md)  
+> Angemeldete Sitzungen: abgelaufene enden, beendete werden nach site.ini \[UserSessionSettings\] RetentionDays entfernt  
+> Anträge auf Kontolöschung der API-Gruppe account, deren Bedenkzeit abgelaufen ist (rest.ini \[AccountApiSettings\]  
+> SelfDeletion; nichts, solange es ausgeschaltet ist, der Standard; doc/eng-us/headless/accounts.md)  
+> Benachrichtigungen für gespeicherte Suchen der API-Gruppe search: neue Treffer werden zu einer Benutzerbenachrichtigung (rest.ini \[SearchApiSettings\]  
+> SavedSearchAlerts; nichts, solange es ausgeschaltet ist, der Standard; doc/eng-us/headless/search.md)  
+> Benutzer-Auditprotokoll: Zeilen werden nach audit.ini \[UserAuditSettings\] RetentionDays entfernt (doc/eng-us/features/6.0/user-audit.md)  
+> Als Inhalt gepflegte Hilfe: alte Antworten auf "Was this helpful?" werden nach exphelp.ini \[ContentSettings\] FeedbackKeepDays entfernt,  
+> und mit gesetztem DitaHistoryDirectory wird der DITA-Export der Hilfe in git festgehalten (doc/eng-us/features/6.0/help-content.md)  
 
-Standard: eine Liste mit 6: `basket_cleanup.php`, `linkcheck.php`, `mailpreferences.php`, `usersessions.php`, `useraudit.php`, `exphelp.php`.
+Standard: eine Liste mit 8: `basket_cleanup.php`, `linkcheck.php`, `mailpreferences.php`, `usersessions.php`, `accountdeletions.php`, `searchalerts.php`, `useraudit.php`, `exphelp.php`.
 
 ```ini
 <?php /* #?ini charset="utf-8"?
@@ -37,6 +41,8 @@ Scripts[]=basket_cleanup.php
 Scripts[]=linkcheck.php
 Scripts[]=mailpreferences.php
 Scripts[]=usersessions.php
+Scripts[]=accountdeletions.php
+Scripts[]=searchalerts.php
 Scripts[]=useraudit.php
 Scripts[]=exphelp.php
 */ ?>

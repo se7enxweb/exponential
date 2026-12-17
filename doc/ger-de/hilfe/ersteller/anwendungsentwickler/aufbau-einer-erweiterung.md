@@ -51,7 +51,7 @@ Der tatsächliche Katalog jedes Erweiterungspunkts, mit der INI-Zeile, die ihn r
 |---|---|
 | `extension.xml` | `<metadata>` mit `name`, `version`, `copyright`, `license`, `info_url`; `<dependencies>` mit `<requires><extension name="..."/></requires>` |
 | `ezinfo.php` | Klasse `<extension>Info` mit einer statischen Methode `info()`, die `Name`, `Version`, `Copyright`, `License`, `Info_url` zurückgibt |
-| `composer.json` | das Composer-Paket, Typ `ezpublish-legacy-extension`, Lizenz, Anforderungen |
+| `composer.json` | das Composer-Paket, Typ `exponential-extension`, Lizenz, Anforderungen |
 
 Die Seite "Über" (`/ezinfo/about`) liest zuerst `extension.xml`, daher müssen beide Dateien dieselbe Version angeben
 ([Seiten "Über" und Pakete](../../../funktionen/6.0/info-und-paketseiten.md),

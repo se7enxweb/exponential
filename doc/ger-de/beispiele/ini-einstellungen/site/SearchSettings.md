@@ -3,13 +3,13 @@ title: site.ini [SearchSettings]
 audience: developer, admin
 category: examples
 summary: "Die Einstellungen von [SearchSettings] in site.ini: SearchEngine, SearchViewHandling, LogSearchStats, MaximumSearchLimit, MaximumSearchTextWords, MaximumSearchTextLength, AllowEmptySearch, EnableWildcard ..."
-keywords: Einstellung, site.ini, SearchSettings, INI, setting, SearchEngine, SearchViewHandling, LogSearchStats, MaximumSearchLimit, MaximumSearchTextWords, MaximumSearchTextLength, AllowEmptySearch, EnableWildcard, MinCharacterWildcard, StopWordThresholdValue, StopWordThresholdPercent, DelayedIndexing, DelayedIndexingClassList, ExtensionDirectories
+keywords: Einstellung, site.ini, SearchSettings, INI, setting, SearchEngine, SearchViewHandling, LogSearchStats, MaximumSearchLimit, MaximumSearchTextWords, MaximumSearchTextLength, AllowEmptySearch, EnableWildcard, MinCharacterWildcard, StopWordThresholdValue, StopWordThresholdPercent, ExcludedSubtreeNodeIDs, DelayedIndexing, DelayedIndexingClassList, ExtensionDirectories
 type: generated
 generated: exp:help:examples
 ---
 # site.ini [SearchSettings]
 
-Der Block `[SearchSettings]` von `settings/site.ini`, mit 14 Einstellung(en).
+Der Block `[SearchSettings]` von `settings/site.ini`, mit 15 Einstellung(en).
 
 > Einstellungen für das Suchmaschinen-Framework von Exponential  
 
@@ -182,6 +182,26 @@ Standard: `60`.
 # settings/override/site.ini.append.php
 [SearchSettings]
 StopWordThresholdPercent=60
+*/ ?>
+```
+
+## ExcludedSubtreeNodeIDs
+
+> Von der Suche ausgenommene Teilbäume, eine Knoten-ID pro Zeile: Der Knoten und alles darunter werden von der  
+> eingebauten Suchmaschine nie gefunden (content/search, content/advancedsearch, fetch( 'content', 'search' ) und die Such-  
+> vorschläge), egal wer sucht. Ein Objekt wird ausgelassen, wenn sein Hauptknoten in einem solchen Teilbaum liegt. Verwenden Sie es für einen  
+> Test- oder Staging-Ordner, der lesbar bleiben, aber nicht gefunden werden soll. Der Index selbst wird nicht geändert: Eine  
+> aus der Liste entfernte ID wird sofort wieder gefunden. Leer: Nichts wird ausgelassen.  
+> ExcludedSubtreeNodeIDs\[\]=1234  
+
+Standard: eine leere Liste.
+
+```ini
+<?php /* #?ini charset="utf-8"?
+# settings/override/site.ini.append.php
+[SearchSettings]
+# ein leeres "ExcludedSubtreeNodeIDs[]" zuerst ersetzt die ausgelieferte Liste; ohne es werden die Einträge hinzugefügt
+ExcludedSubtreeNodeIDs[]
 */ ?>
 ```
 

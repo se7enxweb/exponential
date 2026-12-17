@@ -2,14 +2,18 @@
 title: layout.ini [print]
 audience: developer, admin
 category: examples
-summary: "Die Einstellungen von [print] in layout.ini: PageLayout"
-keywords: Einstellung, layout.ini, print, INI, setting, PageLayout
+summary: "Die Einstellungen von [print] in layout.ini: PageLayout, UseAccessPass, UseFullUrl, StripElements, StripClasses"
+keywords: Einstellung, layout.ini, print, INI, setting, PageLayout, UseAccessPass, UseFullUrl, StripElements, StripClasses
 type: generated
 generated: exp:help:examples
 ---
 # layout.ini [print]
 
-Der Block `[print]` von `settings/layout.ini`, mit 1 Einstellung(en).
+Der Block `[print]` von `settings/layout.ini`, mit 5 Einstellung(en).
+
+> /layout/set/print/<path>: die Seite als sauberes Blatt Papier (design/standard/templates/print\_pagelayout.tpl):  
+> ein kleiner Kopfbereich, der Inhalt ohne Menüs, Formulare und Player, jeder Link gefolgt von seiner Nummer, die nummerierten  
+> Adressen am Ende, ein Fußbereich mit der Adresse der Seite.  
 
 Bearbeiten Sie `settings/layout.ini` nie selbst: Ein Update ersetzt die Datei. Schreiben Sie die Einstellungen, die Sie ändern, in ein Override, das Vorrang vor der ausgelieferten Datei hat:
 
@@ -26,6 +30,80 @@ Standard: `print_pagelayout.tpl`.
 # settings/override/layout.ini.append.php
 [print]
 PageLayout=print_pagelayout.tpl
+*/ ?>
+```
+
+## UseAccessPass
+
+> Links auf der gedruckten Seite führen zur Seite selbst, nicht zu ihrer Druckversion, und sind volle Adressen (ein Ausdruck  
+> nennt, wo jede Seite zu finden ist). Eine Weiterleitung innerhalb des Layouts behält das Layout (expLayoutSet::keepInRedirect()).  
+
+Standard: `false`.
+
+```ini
+<?php /* #?ini charset="utf-8"?
+# settings/override/layout.ini.append.php
+[print]
+UseAccessPass=false
+*/ ?>
+```
+
+## UseFullUrl
+
+Standard: `true`.
+
+```ini
+<?php /* #?ini charset="utf-8"?
+# settings/override/layout.ini.append.php
+[print]
+UseFullUrl=true
+*/ ?>
+```
+
+## StripElements
+
+Standard: eine Liste mit 18: `script`, `style`, `noscript`, `template`, `iframe`, `object`, `embed`, `video`, `audio`, `canvas`, `form`, `button` ....
+
+```ini
+<?php /* #?ini charset="utf-8"?
+# settings/override/layout.ini.append.php
+[print]
+# ein leeres "StripElements[]" zuerst ersetzt die ausgelieferte Liste; ohne es werden die Einträge hinzugefügt
+StripElements[]
+StripElements[]=script
+StripElements[]=style
+StripElements[]=noscript
+StripElements[]=template
+StripElements[]=iframe
+StripElements[]=object
+StripElements[]=embed
+StripElements[]=video
+StripElements[]=audio
+StripElements[]=canvas
+StripElements[]=form
+StripElements[]=button
+StripElements[]=input
+StripElements[]=select
+StripElements[]=textarea
+StripElements[]=dialog
+StripElements[]=nav
+StripElements[]=svg
+*/ ?>
+```
+
+## StripClasses
+
+> Ein Template markiert, was nie aufs Papier gehört, mit der Klasse exp-no-print  
+
+Standard: eine Liste mit 1: `exp-no-print`.
+
+```ini
+<?php /* #?ini charset="utf-8"?
+# settings/override/layout.ini.append.php
+[print]
+# ein leeres "StripClasses[]" zuerst ersetzt die ausgelieferte Liste; ohne es werden die Einträge hinzugefügt
+StripClasses[]
+StripClasses[]=exp-no-print
 */ ?>
 ```
 

@@ -4,7 +4,7 @@ audience: trainer, designer, developer
 category: training
 order: 73
 summary: Die Teilnehmenden wählen, wie ein Theme ausgeliefert wird (Composer, Composer mit .ezpkg darin oder nur .ezpkg), exportieren ihr Theme mit ezpm als .ezpkg, nachdem sie den Export von Erweiterungen dafür eingeschaltet haben, untersuchen das Archiv und schalten den Export wieder ab. 45 Minuten.
-keywords: theme-design, paket, ezpkg, Composer, composer.json, ezpublish-legacy-extension, ezpm.php, create, add, export, ezextension, ExtensionExportSettings, AllowedExtensions, package/export_extension, prüfung auf geheimnisse, seitenstil, Setup Pakete, theme design, package, secret check, site style, Setup Packages
+keywords: theme-design, paket, ezpkg, Composer, composer.json, exponential-extension, ezpublish-legacy-extension, ezpm.php, create, add, export, ezextension, ExtensionExportSettings, AllowedExtensions, package/export_extension, prüfung auf geheimnisse, seitenstil, Setup Pakete, theme design, package, secret check, site style, Setup Packages
 type: help
 ---
 # Lektion 7.3: Ein Composer-Paket oder ein .ezpkg
@@ -69,7 +69,7 @@ Erweiterungen, und die Freigabeliste macht den Export zu einer bewussten Entsche
 **Kann ich die Inhaltsklassen des Themes mit Composer ausliefern?** Ja, als `.ezpkg`-Klassenpakete im Ordner
 `packages/` des Themes, die das Installationsprogramm importiert ([Pakete mit Inhaltsklassen beilegen](../../../designer/erweiterungen/inhaltsklassen-pakete-beilegen.md)).
 
-**Was braucht die `composer.json`?** `type: ezpublish-legacy-extension` und `extra.ezpublish-legacy-extension-name`
+**Was braucht die `composer.json`?** `type: exponential-extension` und `extra.exponential-extension-name`
 mit dem Ordnernamen ([composer.json für ein Theme](../../../designer/erweiterungen/composer-json-fuer-ein-theme.md)).
 
 ### Stolperfallen

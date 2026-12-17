@@ -14,6 +14,7 @@ ihn einschalten.
 | Wer betroffen ist | Niemand, bis `Enabled=enabled` gilt. Dann: Websites mit einer anderen Sitzungsspeicherung als Dateien und Templates, die persönliche Daten ausgeben. |
 | Wie Sie es prüfen | `curl -sI https://your-host/ \| grep -i x-exp-cache` zeigt `HIT`, `STALE`, `MISS (reason)` oder `BYPASS (reason)`, sobald er eingeschaltet ist. |
 | Wie Sie ihn einschalten | Folgen Sie den drei Schritten unter „Einschalten“. |
+| Seiten, die die eigenen Daten des Mitglieds zeigen | `Scope=anonymous` cacht nur anonyme Besucher; siehe „Nur anonyme Besucher“. |
 
 ## Was er tut
 
@@ -86,9 +87,12 @@ Datei `settings/httpcache.ini`, Block `[HttpCacheSettings]`, Geltungsbereich: In
 | Einstellung | Standard | |
 |---|---|---|
 | `Enabled` | `disabled` | Solange ausgeschaltet, wird nichts gespeichert oder ausgeliefert. Das Ausschalten wirkt bei der nächsten Anfrage, die den Kernel erreicht. |
+| `Scope` | `all` | `all`: jeder Besucher, in seinem Berechtigungskontext. `anonymous`: nur Besucher, die nicht angemeldet sind; siehe „Nur anonyme Besucher“ unten. |
 | `CachedSiteAccesses[]` | `site` | Siteaccesses, zugeordnet nach Host (map), nach URI (`element`, `map`) oder nach `host_uri`; siehe „Welcher Siteaccess“ unten. |
 | `MaxAge` | `3600` | Längste Lebensdauer einer Seite, auch wenn nichts sie leert. Ein `cache_ttl` eines Templates verkürzt sie; `cache_ttl=0` hält die Seite heraus, wie beim View-Cache. |
 | `StaleWhileRevalidate` | `60` | Eine abgelaufene (nicht geleerte) Seite wird als `STALE` ausgeliefert, während eine Anfrage sie neu rendert. |
+| `ClientStaleWhileRevalidate` | `0` | Sekunden, die als `stale-while-revalidate=<n>` im öffentlichen `Cache-Control` einer Antwort an einen anonymen Besucher gesendet werden: Ein Browser oder ein vorgeschalteter Cache (ein CDN) darf sofort mit seiner abgelaufenen Kopie antworten, während er die neue holt. Nie bei einer privaten Antwort gesendet, nie über das eigene Ablaufdatum einer Seite hinaus (`{cache_until()}`). `0` sendet nichts. |
+| `ClientStaleIfError` | `0` | Dasselbe als `stale-if-error=<n>`: Die abgelaufene Kopie darf verwendet werden, solange dieser Server ausfällt. |
 | `ContentChangePurges` | `all` | `all`: Jede Inhaltsänderung leert jede Seite. `tags`: nur Seiten, die die geänderten Objekte, Knoten, Elternknoten zeigen, und Seiten mit Abfrageblöcken. |
 | `QueryStringParameters[]` | keine | Seiten, die mit einem anderen Query-Parameter angefragt werden, werden nicht gecacht. |
 | `TagHeader` | `disabled` | Die Leerungs-Tags jeder Seite in einem Header, für einen vorgeschalteten Proxy, der leert, oder beim Debuggen: `xkey` (xkey-vmod von Varnish), `Surrogate-Key` (Fastly), `Cache-Tag` (Cloudflare). Standardmäßig aus: Die Tags nennen interne IDs. `ProxyHeaders=enabled`, die Einstellung davor, bedeutet weiterhin `xkey`. |
@@ -96,6 +100,46 @@ Datei `settings/httpcache.ini`, Block `[HttpCacheSettings]`, Geltungsbereich: In
 | `MaxBodySize` | 2 MB | Größere Seiten werden nicht gespeichert. |
 | `SharedStateDir` | leer | Mehrere Webserver: wo jedes Leeren geteilt wird, damit es die Seiten aller Server erreicht; leer = die gemeinsame Platte des DFS-Cluster-Handlers, auf einem einzelnen Server nichts; `disabled` = nie. Siehe „Mehrere Webserver“ unten. |
 | `SharedStateCacheTime` | `2` | Sekunden, die jeder Server den gemeinsamen Zustand in APCu hält, bevor er die Datei erneut liest; `0` liest sie bei jedem Lookup. Braucht `APCu=enabled` und APCu in PHP. |
+
+## Nur anonyme Besucher (`Scope=anonymous`)
+
+Ein Rollenkontext wird von jedem Mitglied mit denselben Rollen geteilt. Das ist richtig für Seiten, die allen dasselbe
+zeigen, und falsch für Seiten, die die eigenen Daten des Mitglieds zeigen: ein Kopfbereich mit seinem Namen und seinen
+Benachrichtigungen, die Abstimmungsschaltflächen einer Nachrichtenseite, die auf `diggClone` aufbaut. Mit dem
+Standardumfang würde Mitgliedern einer Rolle die Seite geantwortet, die das Rendern für ein anderes Mitglied gespeichert
+hat. Eine solche Website kann ihre anonymen Besucher trotzdem aus dem Cache bedienen (ab 6.0.15, 12.12.2026):
+
+```ini
+# settings/override/httpcache.ini.append.php
+[HttpCacheSettings]
+Enabled=enabled
+Scope=anonymous
+```
+
+- **Wer beantwortet wird.** Nur eine Anfrage ohne angemeldete Sitzung: kein Cookie `is_logged_in` (das Cookie, das der
+  Kernel für jeden angemeldeten Besucher für HTTP-Caches setzt, dasselbe, bei dem Velocitys Antwort-Cache und das
+  Lese-Replikat aussetzen), und entweder kein Sitzungscookie oder eine Sitzung, in der niemand angemeldet ist (ein
+  Warenkorb, eine Einstellung). Eine Sitzung, die der frühe Ausstieg nicht lesen kann (ein anderer Sitzungs-Handler als
+  Dateien oder der Redis-Handler von PHP), ist wie bisher ein Fehltreffer.
+- **Angemeldete Besucher gehen immer vorbei.** Der frühe Ausstieg und Velocity beantworten sie nie (`MISS (signed in,
+  Scope=anonymous)` in der Statistik), und der Kernel speichert nie eine Seite, die er für sie gerendert hat, oder für
+  eine Anfrage mit `is_logged_in`, was auch immer das `cache_ttl` der Seite sagt: `X-Exp-Cache: BYPASS (signed in,
+  Scope=anonymous)` mit `Cache-Control: private, no-store`, sodass auch kein vorgeschalteter Proxy- oder Browser-Cache
+  sie behält. Es werden keine Benutzereinträge geschrieben, und Modul-Views, die Seiten für eine Sitzung behalten
+  (`noteModuleView()`), speichern nichts.
+- **Unverändert.** Schlüssel, Leerungen, Ablauf (`MaxAge`, `cache_ttl`, `{cache_until()}`), `StaleWhileRevalidate`, das
+  `public, max-age` und `ETag` einer Antwort an einen anonymen Besucher und ihr `Vary: Accept-Encoding, Cookie`, sodass
+  vorgeschaltetes nginx und Velocity wie bisher auseinanderhalten, was sie nach Cookie behalten.
+- **Das Umschalten** zwischen `all` und `anonymous` schreibt `contract.php` bei der nächsten Anfrage eines gecachten
+  Siteaccess neu; die für Rollenkontexte behaltenen Seiten werden nicht mehr ausgeliefert und verschwinden mit der
+  nächsten Leerung oder Garbage Collection.
+- **Mehrere Server mit anderer Sitzungsspeicherung** (ein FPM-Pool mit Redis-Sitzungen neben einem mit Dateien): Der
+  Server, der den Vertrag behält, den ein anderer geschrieben hat, schreibt trotzdem den Umfang hinein, und nichts
+  sonst, sodass der frühe Ausstieg und Velocity jedes Servers dem Umfang der Einstellungen folgen.
+- **Setup > Systeminformationen** zeigt den Umfang in den Einstellungen des Kastens HTTP-Cache.
+
+Zum Prüfen: Ein anonymes Neuladen sagt `X-Exp-Cache: HIT`; angemeldet sagt jede Seite `BYPASS (signed in,
+Scope=anonymous)` und nie `HIT`.
 
 ## Welcher Siteaccess, welches Schema und welcher Host
 
@@ -212,7 +256,8 @@ SharedStateCacheTime=5
 
 ## Was nie gecacht wird
 
-POST und andere Schreibvorgänge; Antworten außer 200; Antworten, die ein eigenes Cookie setzen; Seiten mit einem nicht
+POST und andere Schreibvorgänge; unter `Scope=anonymous` alles für einen angemeldeten Besucher; Antworten außer 200;
+Antworten, die ein eigenes Cookie setzen; Seiten mit einem nicht
 erlaubten Query-String; Seiten, deren Template `cache_ttl=0` setzt; Siteaccesses, die nicht in `CachedSiteAccesses`
 stehen oder über eine Regel gefunden werden, die sich vor dem Kernel nicht ermitteln lässt; alles, was keine
 Inhaltsansicht ist; eine Anfrage, die ein vorgeschaltetes [request-shield](https://github.com/cjw-network/request-shield)

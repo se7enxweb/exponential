@@ -35,8 +35,9 @@ Jede Seite nennt ihre Quellen.
 Datenbank, die über die Kernel-Klasse `eZDB` und einen von fünf Treibern erreicht wird. Sechs Datenbanken werden
 unterstützt, in dieser Reihenfolge der Präferenz: **1. SQLite 3** (der Standard, eine Datei, für eine Website auf einer
 Maschine) · **2. PostgreSQL** (der empfohlene Server) · **3. MongoDB** (über einen Adapter, mit dokumentierten Grenzen) ·
-**4. MariaDB** · **5. Oracle** (19c und später, über die Erweiterung `ezoracle`) · **6. MySQL**. Microsoft SQL Server ist
-derzeit bekanntermaßen mit zusätzlicher Arbeit möglich. Das Schema wird in einem engine-neutralen Format `.dba` geführt
+**4. MariaDB** · **5. Oracle** (19c und später, über die Erweiterung `ezoracle`) · **6. MySQL** · **7. Microsoft SQL
+Server und Azure SQL** (ab 6.0.15). 6.0.15 erreicht außerdem Firebird, DuckDB und die Protokollfamilien von MySQL und
+PostgreSQL ([Eine Datenbank wählen](../datenbank-waehlen.md)). Das Schema wird in einem engine-neutralen Format `.dba` geführt
 und durch Update-Dateien je Engine geändert. Hochgeladene Dateien, Einstellungen und Caches liegen nicht in der Datenbank.
 
 ## Ihre ersten fünfzehn Minuten

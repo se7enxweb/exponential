@@ -26,6 +26,14 @@ Aus der Parameterliste oben gebildet; die Werte sind Platzhalter (die Template-H
 {$value|md5}
 ```
 
+## In einem ausgelieferten Template
+
+Die erste Verwendung in den Templates dieser Installation, `design/standard/templates/layout_set/page_body.tpl` Zeile 15:
+
+```tpl
+*}{cache-block keys=array( 'layout-set-page', $lsb_set, $lsb_layout.id, $lsb_node_id, $module_result.content|md5, $lsb_user.role_id_list|implode( ',' ), $lsb_user.limited_assignment_value_list|implode( ',' ), $lsb_user.is_logged_in )}{*
+```
+
 ## Siehe auch
 
 - [Alle Template-Operatoren](README.md)

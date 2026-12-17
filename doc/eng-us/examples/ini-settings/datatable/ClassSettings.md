@@ -31,6 +31,15 @@ The block `[ClassSettings]` of `settings/datatable.ini`, with 1 setting(s).
 > ODBCDataSourceName=          a DSN of odbc.ini instead of the driver and the server  
 > ConnectionString=SSLmode=require  
 > Layer=auto                   auto, pdo\_odbc or odbc  
+>
+> An import source (Engine=redis, valkey, riak, rethinkdb or ravendb), read with exp:<engine>:import --source=sessions  
+> \[Connection\_sessions\]  
+> Engine=valkey  
+> Server=10.0.0.7  
+> Port=6379  
+> Database=0                   the logical database number  
+> Secret=env:VALKEY\_PASSWORD  
+> TLS=enabled                  rediss; SSLCA=/etc/ssl/valkey-ca.pem  
 
 Never edit `settings/datatable.ini` itself: an update replaces it. Put the settings you change in an override, which wins over the shipped file:
 

@@ -61,14 +61,17 @@ Im öffentlichen Cache der Website: `var/<site>/cache/public/stylesheets/` und `
 Mit `ezjscore.ini [Packer] AppendLastModifiedTime=enabled` (der Standard in dieser Version) heißt eine gepackte Datei
 
 ```text
-<md5 of the source file list and pack level>_<newest modification time of the sources>_<media>.css
+<md5 of the source file list and pack level>_<16 hex digits of a hash of the sources' content>_<media>.css
 ```
 
-zum Beispiel `82b3f6472765825fde39b69dc69ebd0a_1792109816_all.css`. Folgen:
+zum Beispiel `82b3f6472765825fde39b69dc69ebd0a_5d41402abc4b2a76_all.css`. Folgen:
 
-- **Ändern Sie eine Quelldatei, ändert sich ihre Zeit**, sodass die gepackte Datei einen neuen Namen bekommt und Browser sie holen; keine
+- **Ändern Sie eine Quelldatei, ändert sich der Hash ihres Inhalts**, sodass die gepackte Datei einen neuen Namen bekommt und Browser sie holen; keine
   manuelle Versionsabfrage ist nötig ([Keine Versionsabfragen an Asset-Links](keine-versionsparameter-an-asset-links.md)).
 - Gepackte Dateien können von Browsern lange zwischengespeichert werden.
+- Server, die dieselben Dateien haben, geben ihnen denselben Namen, unabhängig von den Änderungszeiten der Dateien,
+  sodass eine auf einem Knoten eines Clusters gecachte Seite nie eine gepackte Datei nennt, die nur ein anderer Knoten
+  hat.
 - Alte gepackte Dateien bleiben auf der Festplatte, bis der Cache `ezjscore-packer` geleert wird.
 
 ## Einstellungen

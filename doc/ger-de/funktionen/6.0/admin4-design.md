@@ -1417,6 +1417,17 @@ eine JSON-Quelle, und `admin4.js` lädt sie, wenn die Seite gezeichnet wird und 
    "meta": "..." } ] }`, oder dasselbe in `content`, wie ein ezjscore-Aufruf antwortet. Sie prüft die Rechte des
    Benutzers selbst.
 
+   Eine Quelle kann `"notices": [ { "text": "...", "url": "..." } ]` für einmalige Hinweise hinzufügen, die der Server
+   der Quelle einmal zeigt (sie als gelesen zu markieren, ist Sache der Quelle). Ein nicht leeres Array wird in einem
+   einzigen Bereich mit `aria-live="polite"` gezeigt, `#a4-header-notices`, der einmal nach dem Kopf angelegt und, wenn
+   er existiert, (leer) behalten wird; jeder Hinweis ist ein Link (mit einer relativen oder http(s)-`url`; jedes andere
+   Schema wie `javascript:` bleibt reiner Text) oder reiner Text, erzeugt mit `textContent`, mit einer Schließen-
+   Schaltfläche, die ihn entfernt und den Fokus auf die nächste Schließen-Schaltfläche setzt, sonst auf den Knopf im
+   Kopf. Gleicher Text und gleiche url sind ein Hinweis pro Seite: einmal gezeigt und nach dem Schließen nicht wieder.
+   Ein leeres oder fehlendes `notices` lässt den Bereich unberührt. Die Schließen-Schaltfläche wird nach der optionalen
+   Eingabe `item_dismiss` des Teils benannt (`data-a4-header-dismiss` am Aufklappknopf), zum Beispiel
+   `item_dismiss='Dismiss'|i18n( 'extension/myext' )`.
+
 Ohne Skript ist das Werkzeug ein Link auf `item_url`. Mit Skript tritt ein Aufklappknopf an seine Stelle:
 `aria-expanded` und `aria-controls`, Pfeiltasten, Pos1, Ende und Esc wie im Site- und im Hilfemenü. Die Zahl ist Teil
 des Namens des Knopfs („Benachrichtigungen: 3 neu“), das Abzeichen selbst ist `aria-hidden`. Die Einträge entstehen mit

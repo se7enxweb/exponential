@@ -145,6 +145,7 @@ Diese E-Mails wurden auf einer Testinstallation erstellt und in Dateien geschrie
 
 ## Verwandte Seiten
 
+- [Benutzerbenachrichtigungen: die Anleitung für Benutzer](benutzerbenachrichtigungen.md): die Glocke und die Listenseite in der Administration für Nachrichten, die an Sie gerichtet sind (wartende Aufgaben und dergleichen); diese Seite handelt von E-Mails zu Inhalten, denen Sie folgen
 - [Die Anleitung für Administratoren](../../anleitungen/benachrichtigungen-administrator.md), [die Anleitung für Entwickler](../../anleitungen/benachrichtigungen-entwickler.md)
 - [Die Spezifikation](../../spezifikationen/6.0/benachrichtigungen.md), [die Befehle](../../spezifikationen/6.0/benachrichtigungen-cli.md)
 - [Hinweise zur Aktualisierung](../../bc/6.0/benachrichtigungen-oberflaeche-und-befehle.md)

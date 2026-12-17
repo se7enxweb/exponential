@@ -21,11 +21,12 @@ Timeout aussieht und wie Sie seine Ursache finden. Quellen:
 1. [Das Problem](#das-problem)
 2. [Was der Treiber tut](#was-der-treiber-tut)
 3. [Wie lange eine Transaktion wartet](#wie-lange-eine-transaktion-wartet)
-4. [Wie ein Timeout aussieht](#wie-ein-timeout-aussieht)
-5. [Wenn sich Timeouts wiederholen](#wenn-sich-timeouts-wiederholen)
-6. [Geforkte Prozesse und andere Benutzer](#geforkte-prozesse-und-andere-benutzer)
-7. [Gemessenes Verhalten](#gemessenes-verhalten)
-8. [Checkliste](#checkliste)
+4. [Einzelne Anweisungen](#einzelne-anweisungen)
+5. [Wie ein Timeout aussieht](#wie-ein-timeout-aussieht)
+6. [Wenn sich Timeouts wiederholen](#wenn-sich-timeouts-wiederholen)
+7. [Geforkte Prozesse und andere Benutzer](#geforkte-prozesse-und-andere-benutzer)
+8. [Gemessenes Verhalten](#gemessenes-verhalten)
+9. [Checkliste](#checkliste)
 
 ## Das Problem
 
@@ -79,12 +80,24 @@ Timeout.
 php bin/php/console exp:ini get site.ini/DatabaseSettings/SQLiteTransactionWait --allow-root-user
 ```
 
+Auf der Kommandozeile (Cronjobs, Importe, Skripte) gilt stattdessen `SQLiteCLITransactionWait`, Standard `300`
+Sekunden: Dort wartet niemand auf eine Seite, und ein Cronjob wartet lieber auf einen langen Import, als mit "A database
+transaction in Exponential failed" abzubrechen.
+
+## Einzelne Anweisungen
+
+Ein Schreibvorgang außerhalb einer Transaktion (ein `INSERT` eines Links, ein `UPDATE` eines Cronjobs) reiht sich an
+derselben `.writer-lock` ein und wartet in einer Webanfrage bis zu `SQLiteBusyTimeout` Millisekunden (Standard `5000`)
+oder auf der Kommandozeile `SQLiteCLIBusyTimeout` (Standard `30000`). Eine Sperre, die SQLite sofort meldet, wird
+innerhalb dieser Zeit erneut versucht. Lesevorgänge reihen sich nie ein.
+
 ## Wie ein Timeout aussieht
 
 In `var/log/error.log` und auf der Fehlerseite:
 
 ```text
-database is busy: the transaction could not start within 25 s, another write held the lock all that time; nothing was written
+database is busy: the transaction could not start within 25 s (waited 25.0 s, [DatabaseSettings] SQLiteTransactionWait), another write held the lock all that time; nothing was written
+database is busy: the statement waited 5.0 s for another write to end (limit 5 s, [DatabaseSettings] SQLiteBusyTimeout) and was not run; nothing was written
 ```
 
 Jeder andere Fehler beim Start lautet `the transaction could not start: <SQLite's message>; nothing was written`. In

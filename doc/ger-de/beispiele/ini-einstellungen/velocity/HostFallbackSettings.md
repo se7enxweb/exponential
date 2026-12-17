@@ -19,12 +19,12 @@ Bearbeiten Sie `settings/velocity.ini` nie selbst: Ein Update ersetzt die Datei.
 
 ## Enabled
 
-> A host whose answers turn into a storm of 5xx (Errors within Window  
-> seconds), or that a tool flagged in StateDir, goes back to the previous web  
-> server for Hold seconds: Upstream (plain HTTP host:port or unix:/path), or,  
-> with no Upstream, a 503 that says why (X-Vc-Fallback: unavailable) for the  
-> web server in front to hand to the previous server. Report runs once per  
-> episode. Engine v0.0.4.65 or later.  
+> Ein Host, dessen Antworten sich in einen Sturm von 5xx verwandeln (Errors innerhalb von Window  
+> Sekunden) oder den ein Werkzeug in StateDir markiert hat, geht für Hold Sekunden an den vorherigen Web-  
+> server zurück: Upstream (reines HTTP host:port oder unix:/path) oder,  
+> ohne Upstream, ein 503, das den Grund nennt (X-Vc-Fallback: unavailable), damit der  
+> Webserver davor an den vorherigen Server übergibt. Report läuft einmal je  
+> Episode. Engine v0.0.4.65 oder neuer.  
 
 Standard: `disabled`.
 

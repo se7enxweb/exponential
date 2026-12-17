@@ -19,7 +19,7 @@ Bearbeiten Sie `settings/shop.ini` nie selbst: Ein Update ersetzt die Datei. Sch
 
 ## Limit
 
-> shop/myorders: the signed-in customer's own orders (policy shop/myorders). Orders per page, 1 to 100.  
+> shop/myorders: die eigenen Bestellungen des angemeldeten Kunden (Richtlinie shop/myorders). Bestellungen pro Seite, 1 bis 100.  
 
 Standard: `20`.
 

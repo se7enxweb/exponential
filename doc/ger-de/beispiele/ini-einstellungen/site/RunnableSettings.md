@@ -12,8 +12,11 @@ generated: exp:help:examples
 Der Block `[RunnableSettings]` von `settings/site.ini`, mit 2 Einstellung(en).
 
 > Der Kernel meldet content/publish ( Objekt-ID, Version ), content/move ( Knoten-ID, Objekt-ID, alter Elternknoten, neuer  
-> Elternknoten ) und content/remove ( Objekt-IDs, Knoten-IDs ). Der Live-Mirror der Datentabellen wird vom Kernel  
-> selbst aufgerufen, in jedem Prozess (doc/eng-us/features/6.0/data-tables.md, "Live mirror").  
+> Elternknoten ), content/remove ( Objekt-IDs, Knoten-IDs ) und content/hide ( Knoten-ID, hidden: der neue Zustand, nachdem die Operation hide  
+> oder ein Inhaltsjob den Knoten verborgen oder gezeigt hat ), und er filtert content/show ( true, node ), bevor das Bearbeitungsformular  
+> oder der Inhaltsjob reveal einen verborgenen Knoten ohne die Operation hide zeigt (false hält ihn verborgen), sowie content/relocate  
+> ( true, node, new parent ), bevor ein Knoten verschoben wird oder einen weiteren Ort erhält (false lehnt ab). Der Live-Mirror der Datentabellen wird vom Kernel selbst aufgerufen, in jedem  
+> Prozess (doc/eng-us/features/6.0/data-tables.md, "Live mirror").  
 
 Bearbeiten Sie `settings/site.ini` nie selbst: Ein Update ersetzt die Datei. Schreiben Sie die Einstellungen, die Sie ändern, in ein Override, das Vorrang vor der ausgelieferten Datei hat:
 

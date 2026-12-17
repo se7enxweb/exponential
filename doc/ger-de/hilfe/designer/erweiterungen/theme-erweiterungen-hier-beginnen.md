@@ -70,7 +70,7 @@ Fahren Sie dann mit [Ein Theme veröffentlichen](../veroeffentlichung/ein-theme-
 | [Ein Theme unter Git stellen](ein-theme-unter-git-stellen.md) | Ein Repository pro Theme |
 | [Eine .gitignore für Themes](gitignore-fuer-themes.md) | Was nie hineingehört |
 | [composer.json für ein Theme](composer-json-fuer-ein-theme.md) | Die Paketbeschreibung |
-| [Der Composer-Installer und der Ordnername](composer-installer-und-erweiterungsname.md) | `ezpublish-legacy-extension-name` |
+| [Der Composer-Installer und der Ordnername](composer-installer-und-erweiterungsname.md) | `exponential-extension-name` |
 | [require und suggest](composer-require-und-suggest.md) | Abhängigkeiten eines Themes |
 | [Eine Composer-Installation testen](composer-installation-lokal-testen.md) | Vor der Veröffentlichung |
 | [Was ein Exponential-Paket ist](was-ein-exponential-paket-ist.md) | `.ezpkg` erklärt |

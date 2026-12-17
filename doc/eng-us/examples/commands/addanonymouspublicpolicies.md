@@ -2,14 +2,14 @@
 title: exp:addanonymouspublicpolicies
 audience: developer, admin
 category: examples
-summary: "Give the Anonymous role the public policies it lacks: user/register, rss/feed, tags/view, the newsletter's public views (dry run unless --apply)."
+summary: "Give the Anonymous role the public policies it lacks: user/register, rss/feed, graphql/query, tags/view, the newsletter's public views (dry run unless --apply)."
 keywords: exp:addanonymouspublicpolicies, addanonymouspublicpolicies, console, command, CLI, addanonymouspublicpolicies.php
 type: generated
 generated: exp:help:examples
 ---
 # exp:addanonymouspublicpolicies
 
-Give the Anonymous role the public policies it lacks: user/register, rss/feed, tags/view, the newsletter's public views (dry run unless --apply).
+Give the Anonymous role the public policies it lacks: user/register, rss/feed, graphql/query, tags/view, the newsletter's public views (dry run unless --apply).
 
 Script `bin/php/addanonymouspublicpolicies.php`, code in `kernel/private/classes/commands/addanonymouspublicpolicies.php`. Run it from the installation root, as the user the web server runs as:
 
@@ -22,10 +22,12 @@ php bin/php/addanonymouspublicpolicies.php --help
 
 ```text
 Give the Anonymous role the policies a visitor who is not signed in needs on a public site and
-it lacks: user/register (a new installation takes it out of PolicyOmitList[]), rss/feed, and where
+it lacks: user/register (a new installation takes it out of PolicyOmitList[]), rss/feed,
+graphql/query (the session end point a GraphQL-drawn site asks for the sign-in form), and where
 the module exists tags/view (eztags) and newsletter subscribe, configure, unsubscribe and archive
-(cjw_newsletter). A policy the role has in any form (also limited, or module/*) is left alone, so
-the script can run again. Prints PASS or FAIL at the end.
+(cjw_newsletter). A policy the role has in any form (also limited, or module/*), or another role
+of the same users and groups has, is left alone, so the script can run again. Prints PASS or FAIL
+at the end.
 Without --apply nothing is written: the script lists what it would add. --dry-run is still accepted
 and means the same as no flag; --apply together with --dry-run is a usage error (exit 2).
 

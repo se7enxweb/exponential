@@ -10,7 +10,7 @@ generated: exp:help:examples
 ---
 # kernelservices.ini
 
-Die ausgelieferten Einstellungen von `settings/kernelservices.ini`: 15 Blöcke, 148 Einstellungen.
+Die ausgelieferten Einstellungen von `settings/kernelservices.ini`: 15 Blöcke, 149 Einstellungen.
 
 > Der Service-Container des Kernels: gemeinsame Objekte des Kernels nach Namen, beim  
 > ersten Gebrauch erzeugt, in einem Scope, und der kompilierte Boot des Web-Kernels.  
@@ -24,7 +24,7 @@ Die ausgelieferten Einstellungen von `settings/kernelservices.ini`: 15 Blöcke, 
 
 | Block | Einstellungen |
 |---|---|
-| [ContainerSettings](ContainerSettings.md) | 4 |
+| [ContainerSettings](ContainerSettings.md) | 5 |
 | [Service_db](Service_db.md) | 5 |
 | [Service_http](Service_http.md) | 5 |
 | [Service_ini.site](Service_ini.site.md) | 6 |

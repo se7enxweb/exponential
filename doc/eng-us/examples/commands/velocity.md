@@ -41,6 +41,8 @@ php bin/php/velocity.php --help
 | `--no-velocity` |  | deploy: do not restart Velocity |
 | `--no-autoload` |  | deploy: do not regenerate autoload arrays |
 | `--packer` |  | deploy: clear the packed scripts and styles too (ezjscore-packer, first, before the caches that name them) |
+| `--assets-only` |  | deploy: style sheets, scripts, images or fonts only: the packed files (older than the grace period) and template-block caches, and an edge purge of the changed design files; no restart and no clear of the content, exphttpcache or response caches |
+| `--purge-host` | required | deploy --assets-only: the host whose changed design files are purged at the edge (default: the host of SiteURL) |
 | `--clear-content` |  | deploy: clear the content, exphttpcache, template-block and response caches even when no template, design file, setting or translation changed |
 | `--all-caches` |  | deploy: clear every cache, whatever changed since the last deploy |
 | `--caches` | required | deploy: clear these caches too, whatever changed (ids or tags of ezcache, comma-separated: the list a migration run reports) |

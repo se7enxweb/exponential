@@ -11,9 +11,9 @@ generated: exp:help:examples
 
 Der Block `[CouchDBSettings]` von `settings/site.ini`, mit 9 Einstellung(en).
 
-> Apache CouchDB (expCouchDBDB): a data table connection, or an import source, in one CouchDB database through its HTTP  
-> API (PHP's curl extension). Server is the node, Port 5984 (6984 with TLS), Database the CouchDB database.  
-> Guide: doc/eng-us/features/6.0/couchdb-driver.md  
+> Apache CouchDB (expCouchDBDB): eine Datentabellen-Verbindung oder eine Importquelle in einer CouchDB-Datenbank über ihre HTTP-  
+> API (die curl-Erweiterung von PHP). Server ist der Knoten, Port 5984 (6984 mit TLS), Database die CouchDB-Datenbank.  
+> Anleitung: doc/eng-us/features/6.0/couchdb-driver.md  
 
 Bearbeiten Sie `settings/site.ini` nie selbst: Ein Update ersetzt die Datei. Schreiben Sie die Einstellungen, die Sie ändern, in ein Override, das Vorrang vor der ausgelieferten Datei hat:
 
@@ -23,7 +23,7 @@ Bearbeiten Sie `settings/site.ini` nie selbst: Ein Update ersetzt die Datei. Sch
 
 ## TLS
 
-> TLS to the node (https; a node written as https://host:6984 turns it on)  
+> TLS zum Knoten (https; ein als https://host:6984 geschriebener Knoten schaltet es ein)  
 
 Standard: `disabled`.
 
@@ -61,7 +61,7 @@ TLSVerifyPeer=enabled
 
 ## ConnectTimeout
 
-> Seconds  
+> Sekunden  
 
 Standard: `5`.
 
@@ -87,7 +87,7 @@ RequestTimeout=60
 
 ## AutoCreateDatabase
 
-> Make the database of Database when it is missing  
+> Die Datenbank aus Database anlegen, wenn sie fehlt  
 
 Standard: `disabled`.
 
@@ -101,7 +101,7 @@ AutoCreateDatabase=disabled
 
 ## ScanLimit
 
-> The most documents a statement may read for what Mango cannot answer; more is refused, never answered from a part  
+> Die meisten Dokumente, die eine Anweisung für das lesen darf, was Mango nicht beantworten kann; mehr wird abgelehnt, nie aus einem Teil beantwortet  
 
 Standard: `100000`.
 
@@ -115,7 +115,7 @@ ScanLimit=100000
 
 ## BatchSize
 
-> Documents read or written per request  
+> Pro Anfrage gelesene oder geschriebene Dokumente  
 
 Standard: `1000`.
 
@@ -129,7 +129,7 @@ BatchSize=1000
 
 ## JournalLimit
 
-> Writes of a transaction a rollback can undo (CouchDB has no transactions: the driver keeps what it changed)  
+> Schreibvorgänge einer Transaktion, die ein Rollback rückgängig machen kann (CouchDB hat keine Transaktionen: Der Treiber merkt sich, was er geändert hat)  
 
 Standard: `10000`.
 

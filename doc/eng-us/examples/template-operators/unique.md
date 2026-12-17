@@ -28,7 +28,7 @@ Built from the parameter list above; the values are placeholders (the operator's
 
 ## In a shipped template
 
-The first use in the templates of this installation, `design/admin/templates/content/history.tpl` line 228:
+The first use in the templates of this installation, `design/admin/templates/content/history.tpl` line 232:
 
 ```tpl
 {set $why = $why|unique}

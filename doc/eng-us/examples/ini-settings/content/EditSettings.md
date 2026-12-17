@@ -41,8 +41,9 @@ ExtensionDirectories[]
 > For instance  
 > AdditionalTemplates\[\]=content/edit/autosave.tpl  
 > will trigger the inclusion of design:content/edit/autosave.tpl  
+> The notice of content edit locks (\[EditLockSettings\]): says nothing while locks are off  
 
-Default: an empty list.
+Default: a list of 1: `content/edit/lock_notice.tpl`.
 
 ```ini
 <?php /* #?ini charset="utf-8"?
@@ -50,6 +51,7 @@ Default: an empty list.
 [EditSettings]
 # an empty "AdditionalTemplates[]" first replaces the shipped list; without it the items are added
 AdditionalTemplates[]
+AdditionalTemplates[]=content/edit/lock_notice.tpl
 */ ?>
 ```
 

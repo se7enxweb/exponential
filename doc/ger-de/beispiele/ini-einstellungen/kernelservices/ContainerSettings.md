@@ -2,14 +2,14 @@
 title: kernelservices.ini [ContainerSettings]
 audience: developer, admin
 category: examples
-summary: "Die Einstellungen von [ContainerSettings] in kernelservices.ini: Mode, CacheDir, AutoRebuild, WorkerScope"
-keywords: Einstellung, kernelservices.ini, ContainerSettings, INI, setting, Mode, CacheDir, AutoRebuild, WorkerScope
+summary: "Die Einstellungen von [ContainerSettings] in kernelservices.ini: Mode, CacheDir, AutoRebuild, WorkerScope, WorkerScopeCheckInterval"
+keywords: Einstellung, kernelservices.ini, ContainerSettings, INI, setting, Mode, CacheDir, AutoRebuild, WorkerScope, WorkerScopeCheckInterval
 type: generated
 generated: exp:help:examples
 ---
 # kernelservices.ini [ContainerSettings]
 
-Der Block `[ContainerSettings]` von `settings/kernelservices.ini`, mit 4 Einstellung(en).
+Der Block `[ContainerSettings]` von `settings/kernelservices.ini`, mit 5 Einstellung(en).
 
 Bearbeiten Sie `settings/kernelservices.ini` nie selbst: Ein Update ersetzt die Datei. Schreiben Sie die Einstellungen, die Sie ändern, in ein Override, das Vorrang vor der ausgelieferten Datei hat:
 
@@ -79,16 +79,21 @@ AutoRebuild=enabled
 
 ## WorkerScope
 
-> Der Worker-Scope der Einstellungsdateien: jede Einstellungsdatei eines Siteaccess  
-> wird einmal pro Worker gebaut und danach als Kopie ausgegeben. Bei Exponential  
-> Velocity bedient ein Worker tausende Anfragen, das spart also das Laden jeder  
-> Einstellungsdatei bei jeder Anfrage; bei PHP-FPM lebt ein Worker nur eine Anfrage lang.  
-> auto      nur an, wenn der INI-Cache auch keine Dateizeiten prüft  
->           (EZP\_INI\_FILEMTIME\_CHECK false in config.php), sodass eine behaltene Einstellungsdatei  
->           genau das ist, was ihr erneutes Laden ergäbe (der Standard)  
-> enabled   immer (eine bearbeitete Einstellungsdatei erreicht dann einen Velocity-Worker  
->           mit dem nächsten Kompilieren, INI-Cache-Leeren oder Neustart)  
+> Der Worker-Bereich der Einstellungsdateien: Jede Einstellungsdatei eines Siteaccess  
+> wird einmal je Worker gebaut und danach als Kopie ausgegeben. Unter Exponential  
+> Velocity bedient ein Worker Tausende Anfragen, das spart also das Laden jeder  
+> Einstellungsdatei bei jeder Anfrage; unter PHP-FPM dauert ein Worker eine Anfrage.  
+> auto      eingeschaltet, wenn auch der INI-Cache keine Dateizeiten prüft  
+>           (EZP\_INI\_FILEMTIME\_CHECK false in config.php), sodass eine behaltene Einstellungs-  
+>           datei genau das ist, was ein erneutes Laden ergäbe; sonst checked in einem  
+>           Worker von Exponential Velocity; aus unter PHP-FPM (der Standard)  
+> enabled   immer (eine bearbeitete Einstellungsdatei erreicht einen Velocity-Worker dann  
+>           mit dem nächsten Kompilieren, Leeren des INI-Caches oder Neustart)  
+> checked   behalten, und die Dateien, aus denen sie gelesen wurden, werden höchstens  
+>           alle WorkerScopeCheckInterval Sekunden erneut angesehen: Eine bearbeitete oder  
+>           entfernte Einstellungsdatei leert den Speicher des Workers  
 > disabled  nie  
+> Siehe doc/eng-us/bc/6.0/velocity-worker-settings-and-translations.md  
 
 Standard: `auto`.
 
@@ -97,6 +102,21 @@ Standard: `auto`.
 # settings/override/kernelservices.ini.append.php
 [ContainerSettings]
 WorkerScope=auto
+*/ ?>
+```
+
+## WorkerScopeCheckInterval
+
+> WorkerScope=checked: Sekunden zwischen zwei Blicken auf die Einstellungsdateien eines  
+> Workers (0: bei jeder Anfrage)  
+
+Standard: `2`.
+
+```ini
+<?php /* #?ini charset="utf-8"?
+# settings/override/kernelservices.ini.append.php
+[ContainerSettings]
+WorkerScopeCheckInterval=2
 */ ?>
 ```
 

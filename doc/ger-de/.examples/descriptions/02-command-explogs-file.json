@@ -156,12 +156,12 @@
         "de": "Leert alle Caches"
     },
     "command:ezcache --clear-id": {
-        "en": "Clears all caches related to a given id, separate multiple ids with a comma",
-        "de": "Leert alle Caches zu einer ID; mehrere IDs durch Kommas trennen"
+        "en": "Clears all caches related to a given id, separate multiple ids with a comma. --clear-id=ezjscore-packer also clears content, exphttpcache and template-block right after it",
+        "de": "Leert alle Caches zu einer gegebenen ID, mehrere IDs durch Komma trennen. --clear-id=ezjscore-packer leert direkt danach auch content, exphttpcache und template-block"
     },
     "command:ezcache --clear-tag": {
-        "en": "Clears all caches related to a given tag, separate multiple tags with a comma",
-        "de": "Leert alle Caches zu einem Tag; mehrere Tags durch Kommas trennen"
+        "en": "Clears all caches related to a given tag, separate multiple tags with a comma. The packed scripts and style sheets (ezjscore-packer) are never cleared by a tag",
+        "de": "Leert alle Caches zu einem gegebenen Tag, mehrere Tags durch Komma trennen. Die gepackten Skripte und Stylesheets (ezjscore-packer) werden nie über ein Tag geleert"
     },
     "command:ezcache --expiry": {
         "en": "Date or relative time which specifies when cache items are to be considered expired, e.g 'now', '-2 days' or 'last monday'. Can only be used together with --purge.",

@@ -2,14 +2,14 @@
 title: exp:expravendbimport
 audience: developer, admin
 category: examples
-summary: Import the collections of a RavenDB database into the site's database or a data table connection.
+summary: Die Sammlungen einer RavenDB-Datenbank in die Datenbank der Website oder eine Datentabellen-Verbindung importieren.
 keywords: Konsole, Befehl, exp:expravendbimport, expravendbimport, console, command, CLI, expravendbimport.php, exp:ravendb:import
 type: generated
 generated: exp:help:examples
 ---
 # exp:expravendbimport
 
-Import the collections of a RavenDB database into the site's database or a data table connection.
+Die Sammlungen einer RavenDB-Datenbank in die Datenbank der Website oder eine Datentabellen-Verbindung importieren.
 
 Skript `bin/php/expravendbimport.php`, Code in `kernel/private/classes/commands/expravendbimport.php`. Führen Sie es im Wurzelverzeichnis der Installation aus, als der Benutzer, unter dem der Webserver läuft:
 

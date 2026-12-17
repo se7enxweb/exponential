@@ -34,6 +34,7 @@ womöglich dieselbe Behandlung brauchen.
 | 6.0.15 (Okt. 2026) | 8.0 | PHP 8.0 ist die älteste unterstützte Version (RHEL 9): `array_is_list()` wird definiert, wenn es fehlt (`lib/phpcompat.php`), `fputcsv()` unter 8.0 ohne `$eol`, die Funktionen zum HTML-Escaping erhalten die Standard-Flags von PHP 8.1 ausdrücklich, sodass `wash` auch unter 8.0 einfache Anführungszeichen escapt, eine Syntaxprüfung und ein Boot-Test für PHP 8.0 in der CI. Siehe [Unterstützung für PHP 8.0](php-8.0-unterstuetzung.md). |
 | 6.0.15 (Okt. 2026) | 7.4 | PHP 7.4 ist wieder nutzbar, ohne Support, als Brücke: Der Kernel wird darauf geparst und läuft, Composer wählt die Pakete pro PHP-Version über `se7enxweb/exponential-php-floor`, CI-Job `php74` ([Warum Exponential PHP 7.4 unterstützt](../../hilfe/warum-exponential-php-7-4-unterstuetzt.md)) |
 | 6.0.13 (Apr. 2026) | 8.x | Der Session-Handler: `read()` gibt für eine unbekannte Sitzung eine leere Zeichenkette zurück, `gc()` verwendet `time()` und eine Startzeit, und die globale Variable des aktuellen Siteaccess wird vor der Verwendung geprüft. |
+| unveröffentlicht (Dez. 2026) | 8.6 | Die Funktionen, die PHP 8.6 als veraltet markiert, werden nicht mehr aufgerufen (`strcoll()`, `metaphone()`, `is_integer()`, `spl_object_hash()`; die ersten beiden über `expPhpCompat`), der Adapter des Session-Handlers hat `create_sid()` und `validateId()`, PHP 8.6 in der CI (darf fehlschlagen, bis es grün ist). Siehe [Unterstützung für PHP 8.6](php-8.6-unterstuetzung.md). |
 
 ## So prüfen Sie Ihre Installation
 

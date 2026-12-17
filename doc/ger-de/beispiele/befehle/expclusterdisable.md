@@ -2,14 +2,14 @@
 title: exp:expclusterdisable
 audience: developer, admin
 category: examples
-summary: "Take a one-node DFS cluster made by exp:cluster:enable back to a single file system: the files moved back, the settings out; a dry run unless --apply."
+summary: "Einen von exp:cluster:enable angelegten DFS-Cluster mit einem Knoten auf ein einzelnes Dateisystem zurückführen: die Dateien zurückverschoben, die Einstellungen entfernt; ein Probelauf ohne --apply."
 keywords: Konsole, Befehl, exp:expclusterdisable, expclusterdisable, console, command, CLI, expclusterdisable.php, exp:cluster:disable
 type: generated
 generated: exp:help:examples
 ---
 # exp:expclusterdisable
 
-Take a one-node DFS cluster made by exp:cluster:enable back to a single file system: the files moved back, the settings out; a dry run unless --apply.
+Einen von exp:cluster:enable angelegten DFS-Cluster mit einem Knoten auf ein einzelnes Dateisystem zurückführen: die Dateien zurückverschoben, die Einstellungen entfernt; ein Probelauf ohne --apply.
 
 Skript `bin/php/expclusterdisable.php`, Code in `kernel/private/classes/commands/expclusterdisable.php`. Führen Sie es im Wurzelverzeichnis der Installation aus, als der Benutzer, unter dem der Webserver läuft:
 
@@ -41,7 +41,7 @@ Exit code: 0 done, shown, or off already; 1 a step failed; 2 the cluster setting
 
 | Option | Wert | Hilfe |
 |---|---|---|
-| `--no-move` |  | do not move the stored files back now (run bin/php/clusterize.php -u yourself first) |
+| `--no-move` |  | die gespeicherten Dateien jetzt nicht zurückverschieben (zuerst selbst bin/php/clusterize.php -u ausführen) |
 | `--apply` |  | schreiben; ohne diese Option wird nichts geändert |
 
 Aus den Optionsdefinitionen im Code gelesen (`startup()`, `getOptions()`, `options()` oder `ezcConsoleOption`). Jedes Skript nimmt außerdem die Standardoptionen des Skript-Frameworks (`--help`, `--siteaccess`, `--debug`, `--quiet`, `--allow-root-user` ...).

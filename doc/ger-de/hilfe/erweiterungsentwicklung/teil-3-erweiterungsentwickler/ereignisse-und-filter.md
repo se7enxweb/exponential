@@ -89,6 +89,10 @@ Im Code des Kernels gefunden mit `grep -rn "getInstance()->notify\|getInstance()
 | `content/cache`, `content/cache/version`, `content/cache/all` | notify | Caches von Knoten und Objekten wurden geleert: `( $nodeList, $contentObjectList )` |
 | `content/class/cache`, `content/section/cache`, `content/state/cache`, `content/translations/cache`, `user/cache/all` | notify | andere Caches geleert |
 | `content/state/assign` | notify | `( $objectID, $selectedStateIDList )` |
+| `content/publish` | notify | eine Version eines Objekts wurde veröffentlicht: `( $objectID, $versionNumber )` |
+| `content/move` | notify | ein Knoten wurde verschoben: `( $nodeID, $objectID, $oldParentNodeID, $newParentNodeID )` |
+| `content/location/remove` | notify | eine Platzierung wird gleich entfernt (beim Entfernen, beim Entfernen eines Teilbaums oder beim Verschieben in den Papierkorb), gesendet, solange der Knoten und seine URL-Aliase noch bestehen: `( $nodeID, $objectID )`; ein Listener, der einen Cache vor der Website nach URL leert, sammelt hier die eigenen Adressen der Seite |
+| `content/remove` | notify | Knoten wurden entfernt: `( $objectIDs, $nodeIDs )`; ein Objekt, das eine weitere Platzierung behält, besteht weiter |
 | `content/download/access`, `content/edit/access`, `collaboration/item/access` | filter | ein Mitspracherecht bei Zugriffsentscheidungen |
 | `content/notification/create` | filter | ob eine Benachrichtigung erzeugt wird |
 | `module/functionlist` | filter | die Richtlinienfunktionen eines Moduls (Inhaltseinschränkungen von Erweiterungen verwenden es) |

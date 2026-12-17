@@ -28,8 +28,8 @@
         "de": "Der Benutzer: seine Inhaltsobjekt-ID oder sein Login; \"anonymous\" für den anonymen Benutzer"
     },
     "command:addanonymouspublicpolicies": {
-        "en": "Give the Anonymous role the public policies it lacks: user/register, rss/feed, tags/view, the newsletter's public views (dry run unless --apply)",
-        "de": "Gibt der Rolle Anonymous die öffentlichen Richtlinien, die ihr fehlen: user/register, rss/feed, tags/view, die öffentlichen Views des Newsletters (Probelauf, außer mit --apply)"
+        "en": "Give the Anonymous role the public policies it lacks: user/register, rss/feed, graphql/query, tags/view, the newsletter's public views (dry run unless --apply)",
+        "de": "Der Rolle Anonymous die öffentlichen Richtlinien geben, die ihr fehlen: user/register, rss/feed, graphql/query, tags/view, die öffentlichen Ansichten des Newsletters (ein Probelauf ohne --apply)"
     },
     "command:addanonymouspublicpolicies --dry-run": {
         "en": "The default, kept for scripts that pass it: list what would be added, change nothing",
@@ -472,8 +472,8 @@
         "de": "Als ein JSON-Objekt berichten"
     },
     "command:cache --keep": {
-        "en": "static regenerate: add to what is stored instead of replacing it",
-        "de": "static regenerate: zum Gespeicherten hinzufügen, statt es zu ersetzen"
+        "en": "static regenerate: add to what is stored instead of replacing it; httpcache renew-contract: keep the stored pages",
+        "de": "static regenerate: zum Gespeicherten hinzufügen, statt es zu ersetzen; httpcache renew-contract: die gespeicherten Seiten behalten"
     },
     "command:cache --max-depth": {
         "en": "static regenerate: follow links this many steps (default 12)",
@@ -840,8 +840,8 @@
         "de": "Das Hilfesystem auf der Kommandozeile: den Index von doc/ aufbauen und beschreiben, darin suchen, die Metadaten einer Seite zeigen, ihre Links und Bilder prüfen"
     },
     "command:exphelp --all": {
-        "en": "check: also list the notices (links to files that are not help pages)",
-        "de": "check: auch die Hinweise auflisten (Links auf Dateien, die keine Hilfeseiten sind)"
+        "en": "check: also list the notices (links to files that are not help pages); pdf: every page",
+        "de": "check: auch die Hinweise auflisten (Links auf Dateien, die keine Hilfeseiten sind); pdf: jede Seite"
     },
     "command:exphelp --audience": {
         "en": "search, index --list: only pages for this audience (editor, admin, developer, user)",

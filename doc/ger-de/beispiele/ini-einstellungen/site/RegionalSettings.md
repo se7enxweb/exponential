@@ -3,13 +3,13 @@ title: site.ini [RegionalSettings]
 audience: developer, admin
 category: examples
 summary: "Die Einstellungen von [RegionalSettings] in site.ini: Locale, HTTPLocale, SystemLocale, ContentObjectLocale, ContentObjectFallbackLocale, ShowUntranslatedObjects, SiteLanguageList, ContentXMLCharset ..."
-keywords: Einstellung, site.ini, RegionalSettings, INI, setting, Locale, HTTPLocale, SystemLocale, ContentObjectLocale, ContentObjectFallbackLocale, ShowUntranslatedObjects, SiteLanguageList, ContentXMLCharset, TextTranslation, TranslationCache, SharedTranslationCacheDir, TranslationCheckMTime, Debug, DevelopmentMode, TranslationRepository, TranslationExtensions, LanguageSwitcherClass
+keywords: Einstellung, site.ini, RegionalSettings, INI, setting, Locale, HTTPLocale, SystemLocale, ContentObjectLocale, ContentObjectFallbackLocale, ShowUntranslatedObjects, SiteLanguageList, ContentXMLCharset, TextTranslation, TranslationCache, SharedTranslationCacheDir, TranslationCheckMTime, TranslationWorkerCache, Debug, DevelopmentMode, TranslationRepository, TranslationExtensions, LanguageSwitcherClass
 type: generated
 generated: exp:help:examples
 ---
 # site.ini [RegionalSettings]
 
-Der Block `[RegionalSettings]` von `settings/site.ini`, mit 17 Einstellung(en).
+Der Block `[RegionalSettings]` von `settings/site.ini`, mit 18 Einstellung(en).
 
 Bearbeiten Sie `settings/site.ini` nie selbst: Ein Update ersetzt die Datei. Schreiben Sie die Einstellungen, die Sie ändern, in ein Override, das Vorrang vor der ausgelieferten Datei hat:
 
@@ -204,6 +204,26 @@ Standard: `enabled`.
 # settings/override/site.ini.append.php
 [RegionalSettings]
 TranslationCheckMTime=enabled
+*/ ?>
+```
+
+## TranslationWorkerCache
+
+> Die aus den Cache-Dateien der Übersetzungen gelesenen Übersetzungen im Speicher des  
+> Prozesses für spätere Anfragen behalten: Ein Worker von Exponential Velocity liest jede  
+> Kontextdatei einmal statt bei jeder Anfrage. Ein Eintrag wird nur verwendet, solange seine  
+> Cache-Datei dieselbe Änderungszeit, Größe und denselben Inode hat, sodass ein neu gebauter oder  
+> geleerter Cache (ezcache.php --clear-tag=translation, ein Deployment) sofort zählt.  
+> Nicht mit dem Cluster-Dateihandler. enabled (der Standard) oder disabled.  
+> Siehe doc/eng-us/bc/6.0/velocity-worker-settings-and-translations.md  
+
+Standard: `enabled`.
+
+```ini
+<?php /* #?ini charset="utf-8"?
+# settings/override/site.ini.append.php
+[RegionalSettings]
+TranslationWorkerCache=enabled
 */ ?>
 ```
 

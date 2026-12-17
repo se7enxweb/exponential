@@ -76,6 +76,8 @@ nginx mit PHP-FPM funktionieren weiter wie bisher.
 - [Qualitätsprüfungen: Git-Hooks, Dateimanifest, Codestil und PHPStan](qualitaetspruefungen.md)
 - [Exponential Components: die Bibliotheken des Kernels, geforkt aus den Zeta Components](expcomponents.md):
   `se7enxweb/expcomponents-*` unter Apache 2.0, dieselben `ezc`-Klassen, die Paketzuordnung und die Geschichte
+- [Exponential Components unter PHP 8.6](expcomponents-php86.md): was getestet wurde, was sich in jedem Paket geändert
+  hat, wo noch Probleme auftreten könnten und wie man sie findet und meldet
 - [Cache leeren, indem Verzeichnisse beiseitegeschoben werden](cache-leeren-durch-umbenennen.md)
 - [Inhalts- und INI-Cache in Redis oder Valkey halten](valkey-cache-hooks.md)
 - [cache_until: Seiten, die pünktlich ablaufen](cache-until.md): ein Template sagt, bis wann seine Ausgabe gilt
@@ -309,6 +311,8 @@ nginx mit PHP-FPM funktionieren weiter wie bisher.
 - [Berechtigungsprüfungen für Benutzer mit vielen Rollenzuweisungen](berechtigungspruefung-bei-vielen-zuweisungen.md)
 - [Schnellere Zugriffsarrays für Benutzer mit vielen Rollenzuweisungen](vorabladen-des-zugriffsarrays.md)
 - [Benachrichtigungen: die Anleitung für Benutzer](benachrichtigungen.md)
+- [Benutzerbenachrichtigungen: die Anleitung für Benutzer](benutzerbenachrichtigungen.md)
+- [Benutzerbenachrichtigungen: die Anleitung für Administratoren](benutzerbenachrichtigungen-administrator.md)
 - [E-Mail-Einstellungen: die Anleitung für Benutzer](e-mail-einstellungen.md)
 - [Postfächer lesen: die gemeinsamen Regeln](postfaecher-lesen.md): automatische Antworten, Verzögerungsmeldungen,
   ein fehlschlagendes Konto oder eine Nachricht, Löschen nach dem Speichern, nachgebildete IMAP- und POP3-Server für Tests

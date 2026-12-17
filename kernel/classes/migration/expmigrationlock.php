@@ -47,6 +47,9 @@ class expMigrationLock
     /** @var string */
     protected $file;
 
+    /** @var string why the last acquire() could not open the lock file */
+    protected $openProblem = '';
+
     /**
      * @param string $name letters, digits, ".", "_", "-"
      * @param string|null $file the lock file (var/<site>/<name>.lock when null)
@@ -93,6 +96,36 @@ class expMigrationLock
         return $this->file;
     }
 
+    /**
+     * Why the last acquire() could not even open the lock file ('' when it could: then another process holds the
+     * lock). A lock file left by a run as another user (root, 0644) is not writable for the site's user, and that
+     * used to read as "another upgrade is running" although nothing held it.
+     *
+     * @return string
+     */
+    public function openProblem()
+    {
+        return $this->openProblem;
+    }
+
+    /**
+     * @param string $file
+     * @return string
+     */
+    protected static function describeOpenProblem( $file )
+    {
+        $owner = '';
+        if ( file_exists( $file ) )
+        {
+            $uid = @fileowner( $file );
+            $name = ( $uid !== false && function_exists( 'posix_getpwuid' ) ) ? posix_getpwuid( $uid ) : false;
+            $owner = ', owned by ' . ( is_array( $name ) ? $name['name'] : (string)$uid ) . ' with mode ' . substr( sprintf( '%o', (int)@fileperms( $file ) ), -4 );
+        }
+        $me = function_exists( 'posix_geteuid' ) && function_exists( 'posix_getpwuid' ) ? posix_getpwuid( posix_geteuid() ) : false;
+        return 'cannot open the lock file ' . $file . ' for writing' . $owner
+            . ( is_array( $me ) ? ' (this run is ' . $me['name'] . ')' : '' );
+    }
+
     /** @return string */
     public function holderFile()
     {
@@ -103,10 +136,11 @@ class expMigrationLock
      * Takes the lock without waiting and writes the holder file.
      *
      * @param array $holder what the holder file says besides name, pid, host and started: purpose, user ...
-     * @return bool false when another process holds it (or the file cannot be opened)
+     * @return bool false when another process holds it, or the file cannot be opened (openProblem() says which)
      */
     public function acquire( array $holder = array() )
     {
+        $this->openProblem = '';
         if ( $this->isHeld() )
             return true;
         $dir = dirname( $this->file );
@@ -114,7 +148,10 @@ class expMigrationLock
             @mkdir( $dir, eZDir::dirMode( 0775 ), true );
         $handle = @fopen( $this->file, 'c' );
         if ( !$handle )
+        {
+            $this->openProblem = self::describeOpenProblem( $this->file );
             return false;
+        }
         if ( !flock( $handle, LOCK_EX | LOCK_NB ) )
         {
             fclose( $handle );

@@ -77,7 +77,7 @@ switches the setting.
 | new installation | reached its end, on a fresh site |
 | re-installation | reached its end, on a site that was installed before or with existing data removed |
 | requirements check only | never went past the system check (Welcome, SystemCheck, SystemFinetune) |
-| failed | reported a failure and did not succeed afterwards |
+| failed | reported a failure and did not succeed afterwards; a kickstarter run that ends with a fatal error or an exit before its result was sent reports `result.failure` from a shutdown call |
 | left after the checks | stopped somewhere after the checks |
 
 The receiver is the extension expinstaller on install.exponential.earth (repository exponential-installer,

@@ -340,15 +340,27 @@ Ein Lesevorgang, der mit einem Schreibvorgang um die Wette lief, ist daher immer
   `eznode_count_3`). Eine temporäre Tabelle gehört zu einer Verbindung, und ihr Name wird wiederverwendet, daher dürfen
   die Zeilen einer anderen Anfrage nie für sie antworten. Schreibvorgänge in temporäre Tabellen machen nichts ungültig
   und bleiben aus der Zustandsdatei heraus;
+- Lesevorgänge des eigenen Katalogs der Datenbank (QC-14, QC-52): `sqlite_master`, `sqlite_stat1`, jede Tabelle
+  `pg_*`, `USER_*`, `ALL_*`, `DBA_*` und `V$*` von Oracle, und jede Tabelle, die mit einem Katalogschema benannt ist,
+  auf jedem Datenbanksystem: `information_schema` (MySQL/MariaDB, PostgreSQL, SQL Server), `pg_catalog`, `pg_toast`,
+  `pg_temp*`, `mysql`, `performance_schema`, `sys`, `SYSTEM`, `SYSCAT`/`SYSIBM` von Db2 und `temp` von SQLite, auch
+  als `db.schema.table`. Der Katalog ändert sich ohne einen Schreibvorgang, den dieser Cache benennen könnte, daher liest
+  eine Schemaprüfung (`information_schema.columns` nach einem `ALTER TABLE`) immer die Datenbank. Das Schema jeder
+  anderen Tabelle fällt weiterhin weg (`public.ezuser` ist `ezuser`);
 - Ergebnisse mit mehr als `MaxRows` Zeilen;
 - Lesevorgänge der `ExcludeTables`.
 
 ### Schreibvorgänge
 
-`INSERT`, `REPLACE`, `UPDATE` (auch über mehrere Tabellen), `DELETE` (mit `JOIN`s), `TRUNCATE`,
-`CREATE`/`ALTER`/`DROP TABLE`, `CREATE`/`DROP INDEX` und `RENAME TABLE` kennzeichnen die Tabellen, die sie nennen,
-als jetzt beschrieben. Ein Schreibvorgang, dessen Tabellen sich nicht aus dem Text lesen lassen, lässt **alles**
-veralten (eine Erhöhung der Generation), was immer sicher ist. Innerhalb einer Transaktion werden die Tabellen
+`INSERT`, `REPLACE`, `UPDATE` (auch über mehrere Tabellen), `DELETE` (mit `JOIN`s) und `TRUNCATE` kennzeichnen die
+Tabellen, die sie nennen, als jetzt beschrieben. Ein Schreibvorgang, dessen Tabellen sich nicht aus dem Text lesen
+lassen, lässt **alles** veralten (eine Erhöhung der Generation), was immer sicher ist. Ebenso jede Änderung am Schema
+(QC-53, `eZDBQueryCache::isSchemaChange()`): `CREATE`, `ALTER`, `DROP`, `RENAME`, `COMMENT ON`, `GRANT` und
+`REVOKE`, was immer sie nennen, weil sich Views, Fremdschlüssel und Trigger über den Tabellen mit ihnen ändern und der
+Text nicht sagt, welche. Schemaänderungen sind selten (Installationen, Aktualisierungen, Migrationen), daher kostet
+das den Cache im normalen Betrieb nichts. `CREATE`/`DROP TEMPORARY TABLE` und das `ALTER SESSION SET` von Oracle für
+eine [Sitzungseinstellung](#sitzungseinstellungen-oracle-alter-session) sind keine Schemaänderungen und machen
+weiterhin nichts ungültig. Innerhalb einer Transaktion werden die Tabellen
 gesammelt und beim äußersten `COMMIT` gekennzeichnet; bei `ROLLBACK` werden sie verworfen.
 
 Die Formen von PostgreSQL und SQLite (QC-44): `INSERT OR REPLACE`/`OR IGNORE`, `INSERT ... ON CONFLICT`,

@@ -11,9 +11,9 @@ generated: exp:help:examples
 
 Der Block `[CouchbaseSettings]` von `settings/site.ini`, mit 13 Einstellung(en).
 
-> Couchbase (expCouchbaseDB): a data table connection, or an import source, in a scope of a Couchbase bucket through the  
-> Query service's SQL++ (REST, PHP's curl extension). Server is the Query service's node or nodes, Port 8093 (18093  
-> with TLS), Database bucket.scope (a bucket alone: its \_default scope). Guide: doc/eng-us/features/6.0/couchbase-driver.md  
+> Couchbase (expCouchbaseDB): eine Datentabellen-Verbindung oder eine Importquelle in einem Scope eines Couchbase-Buckets über  
+> SQL++ des Query-Dienstes (REST, die curl-Erweiterung von PHP). Server ist der Knoten oder sind die Knoten des Query-Dienstes, Port 8093 (18093  
+> mit TLS), Database bucket.scope (ein Bucket allein: sein Scope \_default). Anleitung: doc/eng-us/features/6.0/couchbase-driver.md  
 
 Bearbeiten Sie `settings/site.ini` nie selbst: Ein Update ersetzt die Datei. Schreiben Sie die Einstellungen, die Sie ändern, in ein Override, das Vorrang vor der ausgelieferten Datei hat:
 
@@ -23,7 +23,7 @@ Bearbeiten Sie `settings/site.ini` nie selbst: Ein Update ersetzt die Datei. Sch
 
 ## Scope
 
-> The scope when Database names the bucket alone; empty: \_default  
+> Der Scope, wenn Database nur den Bucket nennt; leer: \_default  
 
 Standard: leer.
 
@@ -37,8 +37,8 @@ Scope=
 
 ## ScanConsistency
 
-> request\_plus: a read through an index waits until the index has every write before it (exact; slower after writes)  
-> not\_bounded: the index as it is (fast; may miss the last writes); auto: request\_plus after this connection wrote  
+> request\_plus: Ein Lesen über einen Index wartet, bis der Index jeden Schreibvorgang davor enthält (exakt; langsamer nach Schreibvorgängen)  
+> not\_bounded: der Index, wie er ist (schnell; kann die letzten Schreibvorgänge verpassen); auto: request\_plus, nachdem diese Verbindung geschrieben hat  
 
 Standard: `request_plus`.
 
@@ -52,7 +52,7 @@ ScanConsistency=request_plus
 
 ## TransactionTimeout
 
-> The longest a transaction may stay open (a Go duration: 120s, 2m)  
+> Die längste Zeit, die eine Transaktion offen bleiben darf (eine Go-Dauer: 120s, 2m)  
 
 Standard: `120s`.
 
@@ -66,8 +66,8 @@ TransactionTimeout=120s
 
 ## DurabilityLevel
 
-> Of a transaction's writes: empty (the server's default, majority), none, majority, majorityAndPersistActive,  
-> persistToMajority. On a bucket with replicas and one node, none  
+> Der Schreibvorgänge einer Transaktion: leer (der Standard des Servers, majority), none, majority, majorityAndPersistActive,  
+> persistToMajority. Auf einem Bucket mit Replikaten und einem Knoten: none  
 
 Standard: leer.
 
@@ -81,7 +81,7 @@ DurabilityLevel=
 
 ## TLS
 
-> TLS to the Query service (https; a node written as https://host:18093 turns it on for that node)  
+> TLS zum Query-Dienst (https; ein als https://host:18093 geschriebener Knoten schaltet es für diesen Knoten ein)  
 
 Standard: `disabled`.
 
@@ -119,7 +119,7 @@ TLSVerifyPeer=enabled
 
 ## ConnectTimeout
 
-> Seconds  
+> Sekunden  
 
 Standard: `5`.
 
@@ -145,7 +145,7 @@ RequestTimeout=75
 
 ## AutoCreateScope
 
-> Make the scope of Database when it is missing  
+> Den Scope aus Database anlegen, wenn er fehlt  
 
 Standard: `disabled`.
 
@@ -159,7 +159,7 @@ AutoCreateScope=disabled
 
 ## PrimaryIndex
 
-> A primary index on every collection the driver makes (needed for statements no other index serves)  
+> Ein Primärindex auf jeder Sammlung, die der Treiber anlegt (nötig für Anweisungen, die kein anderer Index bedient)  
 
 Standard: `enabled`.
 
@@ -173,7 +173,7 @@ PrimaryIndex=enabled
 
 ## IndexWait
 
-> Seconds to wait for the indexes of a new collection to come online  
+> Sekunden, die gewartet wird, bis die Indizes einer neuen Sammlung online sind  
 
 Standard: `120`.
 
@@ -187,7 +187,7 @@ IndexWait=120
 
 ## TranslationCache
 
-> SELECTs whose SQL++ is kept per connection  
+> SELECTs, deren SQL++ je Verbindung behalten wird  
 
 Standard: `500`.
 

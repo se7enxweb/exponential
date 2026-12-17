@@ -2,14 +2,14 @@
 title: site.ini [SetupSettings]
 audience: developer, admin
 category: examples
-summary: "Die Einstellungen von [SetupSettings] in site.ini: PageLayout, CriticalTests, OptionalTests, OverrideSiteDesign, AllowWizardOnInstalledSite, SharedStateDir"
-keywords: Einstellung, site.ini, SetupSettings, INI, setting, PageLayout, CriticalTests, OptionalTests, OverrideSiteDesign, AllowWizardOnInstalledSite, SharedStateDir
+summary: "Die Einstellungen von [SetupSettings] in site.ini: PageLayout, CriticalTests, OptionalTests, OverrideSiteDesign, AllowWizardOnInstalledSite, SharedStateDir, Telemetry, TelemetryURL"
+keywords: Einstellung, site.ini, SetupSettings, INI, setting, PageLayout, CriticalTests, OptionalTests, OverrideSiteDesign, AllowWizardOnInstalledSite, SharedStateDir, Telemetry, TelemetryURL
 type: generated
 generated: exp:help:examples
 ---
 # site.ini [SetupSettings]
 
-Der Block `[SetupSettings]` von `settings/site.ini`, mit 6 Einstellung(en).
+Der Block `[SetupSettings]` von `settings/site.ini`, mit 8 Einstellung(en).
 
 Bearbeiten Sie `settings/site.ini` nie selbst: Ein Update ersetzt die Datei. Schreiben Sie die Einstellungen, die Sie ändern, in ein Override, das Vorrang vor der ausgelieferten Datei hat:
 
@@ -71,13 +71,13 @@ OverrideSiteDesign=standard
 
 ## AllowWizardOnInstalledSite
 
-> The setup wizard on a site that is already installed. It first shows a page  
-> that says so and changes nothing. auto (the default): when the admin set  
-> \[SiteAccessSettings\] CheckValidity=true, that page offers "Run the setup  
-> wizard anyway", which leads to a confirm page; enabled: always offered;  
-> disabled: never. Only the confirm page's POST starts the wizard and puts the  
-> site into maintenance mode. Reinstalling is also done with the kickstarter  
-> or a fresh installation.  
+> Der Setup-Assistent auf einer bereits installierten Website. Er zeigt zuerst eine Seite,  
+> die das sagt, und ändert nichts. auto (der Standard): Wenn der Administrator  
+> \[SiteAccessSettings\] CheckValidity=true gesetzt hat, bietet diese Seite "Run the setup  
+> wizard anyway" an, was zu einer Bestätigungsseite führt; enabled: immer angeboten;  
+> disabled: nie. Erst der POST der Bestätigungsseite startet den Assistenten und versetzt die  
+> Website in den Wartungsmodus. Neu installiert wird auch mit dem Kickstarter  
+> oder einer frischen Installation.  
 
 Standard: `auto`.
 
@@ -91,20 +91,21 @@ AllowWizardOnInstalledSite=auto
 
 ## SharedStateDir
 
-> Where the setup wizard keeps what every node of a site served by several  
-> nodes must see: its lease (maintenance mode while it runs), its run and  
-> setup.log, the installed marker, and copies of the files it writes (the new  
-> site's settings, imported packages) for the node that serves the next step.  
-> A directory on storage every node shares, absolute or relative to the  
-> installation; the environment variable EXP\_SETUP\_SHARED\_STATE\_DIR takes  
-> precedence. Empty: <MountPointPath>/var/exp-setup when file.ini uses  
-> eZDFSFileHandler, else none, and a single node keeps all of it in var/.  
-> The copies of the settings carry the database password: the directory must  
-> be writable by the web server's user on every node but never readable by  
-> others. Create it owned by that user with the web group as its group, mode  
-> 0750 (or 2750 so new files keep the group); the wizard creates what it adds  
-> there with 0750 directories and 0640 files, narrowed further by  
-> EZP\_DIR\_MODE\_MAX and EZP\_FILE\_MODE\_MAX in config.php.  
+> Wo der Setup-Assistent ablegt, was jeder Knoten einer von mehreren Knoten  
+> bedienten Website sehen muss: seine Frist (der Wartungsmodus, solange er läuft),  
+> seinen Durchlauf und setup.log, die Installiert-Markierung und Kopien der Dateien,  
+> die er schreibt (die Einstellungen der neuen Website, importierte Pakete), für den  
+> Knoten, der den nächsten Schritt bedient. Ein Verzeichnis auf einem Speicher, den  
+> alle Knoten teilen, absolut oder relativ zur Installation; die Umgebungsvariable  
+> EXP\_SETUP\_SHARED\_STATE\_DIR hat Vorrang. Leer: <MountPointPath>/var/exp-setup, wenn  
+> file.ini eZDFSFileHandler verwendet, sonst keines, und ein einzelner Knoten behält  
+> alles in var/.  
+> Die Kopien der Einstellungen enthalten das Datenbankpasswort: Das Verzeichnis muss  
+> auf jedem Knoten für den Benutzer des Webservers beschreibbar, aber nie für andere  
+> lesbar sein. Legen Sie es mit diesem Benutzer als Eigentümer und der Web-Gruppe als Gruppe an, Modus  
+> 0750 (oder 2750, damit neue Dateien die Gruppe behalten); der Assistent legt, was er dort  
+> hinzufügt, mit Verzeichnissen 0750 und Dateien 0640 an, weiter eingeschränkt durch  
+> EZP\_DIR\_MODE\_MAX und EZP\_FILE\_MODE\_MAX in config.php.  
 
 Standard: leer.
 
@@ -113,6 +114,45 @@ Standard: leer.
 # settings/override/site.ini.append.php
 [SetupSettings]
 SharedStateDir=
+*/ ?>
+```
+
+## Telemetry
+
+> Der Setup-Assistent meldet seine Nutzung anonym an exponential.earth: eine zufällige,  
+> für den Lauf erzeugte ID, die Version von Exponential, den gezeigten oder abgeschlossenen Schritt,  
+> das Ergebnis, PHP major.minor, den Datenbanktyp und ob der Lauf  
+> eine Website neu installiert. Keine Adresse, kein Hostname, Pfad, Website-Name, Benutzername oder  
+> E-Mail wird gesendet, und der Empfänger speichert keine Adresse. Jede Seite wird  
+> vom Server gemeldet (ein kurzes Timeout, lässt den Assistenten nie scheitern) und von einem Beacon  
+> des Browsers; die Zahlen sind öffentlich auf  
+> https://exponential.earth/download/statistics (Installationen, Läufe des Assistenten,  
+> nur Anforderungsprüfungen, je Version). enabled (Standard) oder disabled. Die  
+> Umgebungsvariable EXP\_SETUP\_TELEMETRY=0 oder DO\_NOT\_TRACK=1 schaltet es ebenfalls  
+> aus. Dokumentation: doc/eng-us/bc/6.0/setup-wizard-telemetry.md  
+
+Standard: `enabled`.
+
+```ini
+<?php /* #?ini charset="utf-8"?
+# settings/override/site.ini.append.php
+[SetupSettings]
+Telemetry=enabled
+*/ ?>
+```
+
+## TelemetryURL
+
+> Wohin die Meldungen gehen: nur eine https://-Adresse (alles andere schaltet die  
+> Meldungen aus). Leer: https://exponential.earth/download/statistics/setup-wizard  
+
+Standard: leer.
+
+```ini
+<?php /* #?ini charset="utf-8"?
+# settings/override/site.ini.append.php
+[SetupSettings]
+TelemetryURL=
 */ ?>
 ```
 

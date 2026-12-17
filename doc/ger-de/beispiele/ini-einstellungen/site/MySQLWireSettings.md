@@ -11,10 +11,12 @@ generated: exp:help:examples
 
 Der Block `[MySQLWireSettings]` von `settings/site.ini`, mit 13 Einstellung(en).
 
-> Databases that speak the MySQL protocol (expMySQLWireDB, doc/eng-us/features/6.0/mysql-wire-databases.md):  
-> DatabaseImplementation=tidb (expTiDBDB), vitess or planetscale (expVitessDB), singlestore (expSingleStoreDB),  
-> xpand (expXpandDB), aurora (expAuroraMySQLDB). Server, Port, User, Password and Database come from  
-> \[DatabaseSettings\]; each driver is the MySQL driver with the profile of its database.  
+> Datenbanken, die das MySQL-Protokoll sprechen (expMySQLWireDB, doc/eng-us/features/6.0/mysql-wire-databases.md):  
+> DatabaseImplementation=tidb (expTiDBDB), vitess oder planetscale (expVitessDB), singlestore (expSingleStoreDB),  
+> xpand (expXpandDB), aurora (expAuroraMySQLDB), percona (expPerconaDB), pxc (expPerconaXtraDBClusterDB),  
+> dolt (expDoltDB), oceanbase (expOceanBaseDB); für Datentabellen starrocks (expStarRocksDB), doris (expDorisDB),  
+> manticore (expManticoreDB). Server, Port, User, Password und Database kommen aus  
+> \[DatabaseSettings\]; jeder Treiber ist der MySQL-Treiber mit dem Profil seiner Datenbank.  
 
 Bearbeiten Sie `settings/site.ini` nie selbst: Ein Update ersetzt die Datei. Schreiben Sie die Einstellungen, die Sie ändern, in ein Override, das Vorrang vor der ausgelieferten Datei hat:
 
@@ -24,7 +26,8 @@ Bearbeiten Sie `settings/site.ini` nie selbst: Ein Update ersetzt die Datei. Sch
 
 ## Profile
 
-> empty: the driver's own profile; tidb, vitess, singlestore, xpand, aurora, mysql or mariadb  
+> leer: das eigene Profil des Treibers; tidb, vitess, singlestore, xpand, aurora, percona, pxc, dolt, oceanbase, starrocks,  
+> doris, manticore, mysql oder mariadb  
 
 Standard: leer.
 
@@ -38,7 +41,7 @@ Profile=
 
 ## VerifyServer
 
-> warning: each connection asks the server what it is and warns when it is not the profile's database  
+> warning: Jede Verbindung fragt den Server, was er ist, und warnt, wenn er nicht die Datenbank des Profils ist  
 
 Standard: `disabled`.
 
@@ -52,8 +55,8 @@ VerifyServer=disabled
 
 ## IsolationLevel
 
-> READ COMMITTED, REPEATABLE READ ... as the database keeps it (TiDB: those two; SingleStore: READ COMMITTED only);  
-> empty: the server's default  
+> READ COMMITTED, REPEATABLE READ ..., wie die Datenbank es führt (TiDB: diese beiden; SingleStore: nur READ COMMITTED);  
+> leer: der Standard des Servers  
 
 Standard: leer.
 
@@ -67,7 +70,7 @@ IsolationLevel=
 
 ## TableLocks
 
-> auto (the profile's), native (LOCK TABLES), named (GET\_LOCK, where LOCK TABLES does nothing: TiDB, Xpand), none  
+> auto (die des Profils), native (LOCK TABLES), named (GET\_LOCK, wo LOCK TABLES nichts tut: TiDB, Xpand), none  
 
 Standard: `auto`.
 
@@ -81,7 +84,7 @@ TableLocks=auto
 
 ## NamedLockTimeout
 
-> Seconds a named table lock is waited for  
+> Sekunden, die auf eine benannte Tabellensperre gewartet wird  
 
 Standard: `30`.
 
@@ -95,7 +98,7 @@ NamedLockTimeout=30
 
 ## TiDBAutoIdCache
 
-> TiDB: AUTO\_ID\_CACHE of the tables the installer creates; 1 hands out ids in MySQL's order, 0 leaves TiDB's cache  
+> TiDB: AUTO\_ID\_CACHE der Tabellen, die der Installer anlegt; 1 vergibt IDs in der Reihenfolge von MySQL, 0 belässt den Cache von TiDB  
 
 Standard: `1`.
 
@@ -109,8 +112,8 @@ TiDBAutoIdCache=1
 
 ## SSL
 
-> disabled, enabled (TLS, the certificate is not checked) or verify (checked against SSLCA, else the system's CAs).  
-> PlanetScale, TiDB Cloud, SingleStore Helios and Aurora with require\_secure\_transport need TLS.  
+> disabled, enabled (TLS, das Zertifikat wird nicht geprüft) oder verify (gegen SSLCA geprüft, sonst gegen die CAs des Systems).  
+> PlanetScale, TiDB Cloud, SingleStore Helios und Aurora mit require\_secure\_transport brauchen TLS.  
 
 Standard: `disabled`.
 
@@ -160,8 +163,8 @@ SSLKey=
 
 ## FailoverCheck
 
-> Aurora: a primary that turns out read-only after connecting (a failover the cluster address does not show yet) is  
-> connected to again; auto: on for the profiles with failover (aurora)  
+> Aurora: Mit einem Primärserver, der sich nach dem Verbinden als schreibgeschützt herausstellt (ein Failover, den die Cluster-Adresse noch nicht zeigt), wird  
+> erneut verbunden; auto: eingeschaltet für die Profile mit Failover (aurora)  
 
 Standard: `auto`.
 

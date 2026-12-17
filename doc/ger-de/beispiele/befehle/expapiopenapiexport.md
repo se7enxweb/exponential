@@ -2,14 +2,14 @@
 title: exp:expapiopenapiexport
 audience: developer, admin
 category: examples
-summary: Write the OpenAPI 3.1 document of the content API of a siteaccess, generated from its content classes (or the core document without classes), for code generators and CI.
+summary: Das OpenAPI-3.1-Dokument der Content-API eines Siteaccess schreiben, aus seinen Inhaltsklassen generiert (oder das Kerndokument ohne Klassen), für Codegeneratoren und die CI.
 keywords: Konsole, Befehl, exp:expapiopenapiexport, expapiopenapiexport, console, command, CLI, expapiopenapiexport.php, exp:api:openapi:export
 type: generated
 generated: exp:help:examples
 ---
 # exp:expapiopenapiexport
 
-Write the OpenAPI 3.1 document of the content API of a siteaccess, generated from its content classes (or the core document without classes), for code generators and CI.
+Das OpenAPI-3.1-Dokument der Content-API eines Siteaccess schreiben, aus seinen Inhaltsklassen generiert (oder das Kerndokument ohne Klassen), für Codegeneratoren und die CI.
 
 Skript `bin/php/expapiopenapiexport.php`, Code in `kernel/private/classes/commands/expapiopenapiexport.php`. Führen Sie es im Wurzelverzeichnis der Installation aus, als der Benutzer, unter dem der Webserver läuft:
 
@@ -41,8 +41,8 @@ Exit code: 0 written; 1 the file could not be written; 2 wrong options.
 | Option | Wert | Hilfe |
 |---|---|---|
 | `--output` | erforderlich | in diese Datei schreiben statt auf den Bildschirm |
-| `--server-url` | erforderlich | the address of the API in the document (servers) |
-| `--core` |  | the core document, without classes |
+| `--server-url` | erforderlich | die Adresse der API im Dokument (servers) |
+| `--core` |  | das Kerndokument, ohne Klassen |
 
 Aus den Optionsdefinitionen im Code gelesen (`startup()`, `getOptions()`, `options()` oder `ezcConsoleOption`). Jedes Skript nimmt außerdem die Standardoptionen des Skript-Frameworks (`--help`, `--siteaccess`, `--debug`, `--quiet`, `--allow-root-user` ...).
 

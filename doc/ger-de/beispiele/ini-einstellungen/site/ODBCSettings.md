@@ -11,9 +11,9 @@ generated: exp:help:examples
 
 Der Block `[ODBCSettings]` von `settings/site.ini`, mit 5 Einstellung(en).
 
-> Any database through ODBC (DatabaseImplementation=odbc, expODBCDB): Server, Port, User, Password and Database come  
-> from \[DatabaseSettings\]; the SQL the driver writes itself follows the dialect. Meant for data table connections  
-> and engines without a driver of their own; a site runs on the native drivers.  
+> Jede Datenbank über ODBC (DatabaseImplementation=odbc, expODBCDB): Server, Port, User, Password und Database kommen  
+> aus \[DatabaseSettings\]; das SQL, das der Treiber selbst schreibt, folgt dem Dialekt. Gedacht für Datentabellen-Verbindungen  
+> und Engines ohne eigenen Treiber; eine Website läuft auf den nativen Treibern.  
 
 Bearbeiten Sie `settings/site.ini` nie selbst: Ein Update ersetzt die Datei. Schreiben Sie die Einstellungen, die Sie ändern, in ein Override, das Vorrang vor der ausgelieferten Datei hat:
 
@@ -23,7 +23,7 @@ Bearbeiten Sie `settings/site.ini` nie selbst: Ein Update ersetzt die Datei. Sch
 
 ## Dialect
 
-> sqlserver, postgresql, mysql (MySQL and MariaDB), sqlite, oracle, msaccess or generic  
+> sqlserver, postgresql, mysql (MySQL und MariaDB), sqlite, oracle, msaccess oder generic  
 
 Standard: `generic`.
 
@@ -37,7 +37,7 @@ Dialect=generic
 
 ## Driver
 
-> The ODBC driver's name (odbcinst.ini on Linux, the ODBC administrator on Windows); empty: the dialect's usual one  
+> Der Name des ODBC-Treibers (odbcinst.ini unter Linux, der ODBC-Administrator unter Windows); leer: der übliche des Dialekts  
 > (ODBC Driver 18 for SQL Server, PostgreSQL Unicode, MariaDB Unicode, SQLite3 ...)  
 
 Standard: leer.
@@ -52,7 +52,7 @@ Driver=
 
 ## DataSourceName
 
-> A data source name of odbc.ini instead of Driver and the server settings  
+> Ein Datenquellenname aus odbc.ini statt Driver und der Servereinstellungen  
 
 Standard: leer.
 
@@ -66,7 +66,7 @@ DataSourceName=
 
 ## ConnectionString
 
-> More keyword=value pairs, ; separated, e.g. Encrypt=yes;TrustServerCertificate=yes  
+> Weitere keyword=value-Paare, durch ; getrennt, z. B. Encrypt=yes;TrustServerCertificate=yes  
 
 Standard: leer.
 
@@ -80,7 +80,7 @@ ConnectionString=
 
 ## Layer
 
-> auto (PDO\_ODBC first), pdo\_odbc, or odbc (PHP's odbc extension)  
+> auto (zuerst PDO\_ODBC), pdo\_odbc oder odbc (die odbc-Erweiterung von PHP)  
 
 Standard: `auto`.
 

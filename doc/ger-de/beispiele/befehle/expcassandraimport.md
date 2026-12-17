@@ -2,14 +2,14 @@
 title: exp:expcassandraimport
 audience: developer, admin
 category: examples
-summary: Import the tables of an Apache Cassandra or ScyllaDB keyspace into the site's database or a data table connection.
+summary: Die Tabellen eines Keyspace von Apache Cassandra oder ScyllaDB in die Datenbank der Website oder eine Datentabellen-Verbindung importieren.
 keywords: Konsole, Befehl, exp:expcassandraimport, expcassandraimport, console, command, CLI, expcassandraimport.php, exp:cassandra:import
 type: generated
 generated: exp:help:examples
 ---
 # exp:expcassandraimport
 
-Import the tables of an Apache Cassandra or ScyllaDB keyspace into the site's database or a data table connection.
+Die Tabellen eines Keyspace von Apache Cassandra oder ScyllaDB in die Datenbank der Website oder eine Datentabellen-Verbindung importieren.
 
 Skript `bin/php/expcassandraimport.php`, Code in `kernel/private/classes/commands/expcassandraimport.php`. Führen Sie es im Wurzelverzeichnis der Installation aus, als der Benutzer, unter dem der Webserver läuft:
 
@@ -42,20 +42,20 @@ Exit code: 0 done (or planned); 1 a table or row failed; 2 wrong options or no c
 
 | Option | Wert | Hilfe |
 |---|---|---|
-| `--list` |  | List the tables of the keyspace with their columns, and stop |
-| `--apply` |  | Make the tables and copy the rows (without it: show the plan only) |
-| `--dry-run` |  | Show the plan only (the default) |
-| `--source` | erforderlich | The data table connection to read (engine cassandra or scylladb) |
-| `--engine` | erforderlich | Without --source: cassandra (the default) or scylladb |
-| `--server` | erforderlich | Without --source: the node or nodes (host, host:port, a comma list) |
-| `--port` | erforderlich | Without --source: the port (9042) |
-| `--keyspace` | erforderlich | Without --source: the keyspace |
-| `--user` | erforderlich | Without --source: the user |
-| `--secret` | erforderlich | Without --source: the password, as the name of a secret (Setup > Secrets) or env:VARIABLE |
-| `--connection` | erforderlich | The database to import into: site (the default) or the identifier of a data table connection |
-| `--tables` | erforderlich | Only these tables (a comma list) |
-| `--prefix` | erforderlich | Put this in front of every table name (lower case letters, digits, _), e.g. ev_ |
-| `--mode` | erforderlich | create (the default: new tables only), append (add rows), replace (delete the rows first) |
+| `--list` |  | Die Tabellen des Keyspace mit ihren Spalten auflisten und anhalten |
+| `--apply` |  | Die Tabellen anlegen und die Zeilen kopieren (ohne die Option: nur den Plan zeigen) |
+| `--dry-run` |  | Nur den Plan zeigen (der Standard) |
+| `--source` | erforderlich | Die zu lesende Datentabellen-Verbindung (Engine cassandra oder scylladb) |
+| `--engine` | erforderlich | Ohne --source: cassandra (der Standard) oder scylladb |
+| `--server` | erforderlich | Ohne --source: der Knoten oder die Knoten (host, host:port, eine Kommaliste) |
+| `--port` | erforderlich | Ohne --source: der Port (9042) |
+| `--keyspace` | erforderlich | Ohne --source: der Keyspace |
+| `--user` | erforderlich | Ohne --source: der Benutzer |
+| `--secret` | erforderlich | Ohne --source: das Passwort, als Name eines Geheimnisses (Setup > Secrets) oder env:VARIABLE |
+| `--connection` | erforderlich | Die Datenbank, in die importiert wird: site (der Standard) oder der Bezeichner einer Datentabellen-Verbindung |
+| `--tables` | erforderlich | Nur diese Tabellen (eine Kommaliste) |
+| `--prefix` | erforderlich | Dies vor jeden Tabellennamen setzen (Kleinbuchstaben, Ziffern, _), z. B. ev_ |
+| `--mode` | erforderlich | create (der Standard: nur neue Tabellen), append (Zeilen hinzufügen), replace (zuerst die Zeilen löschen) |
 | `--format` | erforderlich | text (Standard) oder json |
 
 Aus den Optionsdefinitionen im Code gelesen (`startup()`, `getOptions()`, `options()` oder `ezcConsoleOption`). Jedes Skript nimmt außerdem die Standardoptionen des Skript-Frameworks (`--help`, `--siteaccess`, `--debug`, `--quiet`, `--allow-root-user` ...).

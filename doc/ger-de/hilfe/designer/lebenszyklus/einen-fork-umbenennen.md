@@ -18,7 +18,7 @@ die Menschen auszulöschen, die das Original gemacht haben, nicht, und es ist un
 |---|---|
 | Die Namen von Erweiterung und Design | Ordner, `DesignExtensions[]`, Dokumentation zu `SiteDesign` ([Ihre Theme-Erweiterung benennen](../erweiterungen/ihre-theme-erweiterung-benennen.md)) |
 | Der lesbare Name | `Name` in `ezinfo.php`, `<name>` in `extension.xml`, README |
-| Der Paketname | `name` in `composer.json`, `extra.ezpublish-legacy-extension-name` |
+| Der Paketname | `name` in `composer.json`, `extra.exponential-extension-name` |
 | Ihre Website und Ihr Support | `Info_url`, `homepage`, `support` |
 | Ihre eigene neue Arbeit | Fügen Sie dafür Ihre Copyright-Zeile hinzu |
 

@@ -14,6 +14,7 @@ Definiert in `kernel/layout/function_definition.php`. Ein mit * markierter Param
 
 | Funktion | Parameter |
 |---|---|
+| [page_layout](page_layout.md) | `node_id`*, `view_mode`, `layout_set`, `values` |
 | [sitedesign_list](sitedesign_list.md) |  |
 
 - [Alle Beispiele](../../README.md)
