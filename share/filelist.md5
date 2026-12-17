@@ -3665,7 +3665,7 @@ b2661906876c559f0a805cd1378d55b7  doc/changelogs/4.4/unstable/CHANGELOG-4.4.0bet
 3c780980b22c0994450e0b01f0ca9918  doc/changelogs/6.0/6.0.12.md
 20b7c5140c27148705a8bd11861002ef  doc/changelogs/6.0/6.0.13.md
 ba21ca58f6986ff6840de87589ad6858  doc/changelogs/6.0/6.0.14.md
-a35aacc5a2c269ae06807803dd0d34e9  doc/changelogs/6.0/6.0.15.md
+6f9fb2b000e45b3c0d1ab062450051eb  doc/changelogs/6.0/6.0.15.md
 62a27cc345f6ef69f2f8bc85123ba051  doc/changelogs/6.0/6.0.2.md
 e170c3ef800c56fbe5d1af34b1041349  doc/changelogs/6.0/6.0.3.md
 377335ec93c70a1ae3abf53e956c2bee  doc/changelogs/6.0/6.0.4.md
@@ -25981,7 +25981,7 @@ dca63696f6279b3c4056f72e6ef5ec24  kernel/classes/cloudnosql/expdynamodbreader.ph
 921123380760cdabf435b849eea631a4  kernel/classes/clusterfilehandlers/ezfsfilehandler.php
 0deba96dbc910731e6709e1f00b3336d  kernel/classes/collaborationhandlers/ezapprove/ezapprovecollaborationhandler.php
 85f35bd1c80c995f0e9f7f615a3199c5  kernel/classes/confirmorderhandlers/ezdefaultconfirmorderhandler.php
-97ee22611d16acf639a4ff6681d5a106  kernel/classes/contentapi/expcontentapiretiredfields.php
+83d722d3968a33c1861dc46cfb5cc634  kernel/classes/contentapi/expcontentapiretiredfields.php
 5b069f24e66ee2b7e62d4477ea4a209c  kernel/classes/contentcheck/expcontentcheck.php
 76abd3900a3df3edd06339a91903a620  kernel/classes/contentcheck/expcontentcheckbrokenrelations.php
 44cd81b858b1c67c1a4dfd157397ee47  kernel/classes/contentcheck/expcontentcheckfilefix.php
@@ -31063,7 +31063,7 @@ d3b9ec71b788d13e6b73176ace6eb914  tests/tests/kernel/classes/commands/expVelocit
 870ed0d750dc6981ecd2e28f5aa5a0ba  tests/tests/kernel/classes/contentapi/expContentApiCoreOperationsTest.php
 6108b6a534903824d034cc02ae20fb76  tests/tests/kernel/classes/contentapi/expContentApiGeneratorFriendlyTest.php
 2ed3ac00e1ef501e790f91a52769f9af  tests/tests/kernel/classes/contentapi/expContentApiResolveParameterTest.php
-6df69a890cdf8bcfeb7e16cef58898dd  tests/tests/kernel/classes/contentapi/expContentApiRetiredFieldsTest.php
+d34d23d1bbca369ea05ba75a5c235684  tests/tests/kernel/classes/contentapi/expContentApiRetiredFieldsTest.php
 b89017f9483aeb94e20a709a4abf5591  tests/tests/kernel/classes/contentapi/expContentApiTagsFieldTest.php
 dc0bd5f65013ca13b25c4da76eab8aec  tests/tests/kernel/classes/contentjob/ContentJobEngineTest.php
 6f68168a795727e8667c41c7265c0a9b  tests/tests/kernel/classes/contentjob/expContentJobWorkerBatchSizeTest.php
