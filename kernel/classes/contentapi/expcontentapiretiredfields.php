@@ -306,7 +306,22 @@ class expContentApiRetiredFields
     {
         if ( !class_exists( 'expGraphQL' ) || !class_exists( 'expGraphQLClassCatalogue' ) )
             return false;
-        $enabled = expGraphQL::isEnabled() || ( class_exists( 'expContentApi' ) && expContentApi::isEnabled() );
-        return $enabled && expGraphQLClassCatalogue::isExposedIdentifier( (string)$classIdentifier, expGraphQLClassCatalogue::settings() );
+        // the class is edited in the administration, which is usually not among the siteaccesses that serve the APIs
+        // (SiteAccessList[]): what counts is whether the contract is served at all, not in the siteaccess of the edit
+        $apiMode = class_exists( 'expContentApi' ) ? (string)expContentApi::setting( 'Enabled', 'graphql' ) : 'disabled';
+        return self::servedAnywhere( (string)expGraphQL::setting( 'Enabled', 'enabled' ), $apiMode )
+            && expGraphQLClassCatalogue::isExposedIdentifier( (string)$classIdentifier, expGraphQLClassCatalogue::settings() );
+    }
+
+    /**
+     * @param string $graphqlEnabled graphql.ini [GraphQLSettings] Enabled
+     * @param string $apiMode rest.ini Enabled of the content API (enabled, disabled, or graphql: follows GraphQL)
+     * @return bool GraphQL or the content API is on in at least one siteaccess (SiteAccessList[] only narrows where)
+     */
+    public static function servedAnywhere( $graphqlEnabled, $apiMode )
+    {
+        if ( $graphqlEnabled === 'enabled' )
+            return true;
+        return $apiMode === 'enabled';
     }
 }
