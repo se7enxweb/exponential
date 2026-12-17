@@ -46,6 +46,10 @@ class expEncryptionOpenPGPDriverTest extends PHPUnit\Framework\TestCase
     private static function driver( $name )
     {
         $driver = new expEncryptionOpenPGPDriver( self::$base . '/' . $name );
+        // No passphrase cache in the agent of a test node: every use of a secret key unlocks it with the stored
+        // passphrase, as a node that has never seen the key does. A key whose parts are protected differently fails
+        // on the first node too, not only now and then on the second.
+        @file_put_contents( $driver->home() . '/gpg-agent.conf', "default-cache-ttl 0\nmax-cache-ttl 0\n" );
         self::$drivers[] = $driver;
         return $driver;
     }
@@ -124,7 +128,7 @@ class expEncryptionOpenPGPDriverTest extends PHPUnit\Framework\TestCase
     {
         $message = self::$driver->encrypt( "for any OpenPGP program\n", self::$key, 'openpgp', '' );
         $secret = json_decode( self::$key->secret(), true );
-        $out = $this->gpgCli( self::$driver->home(), array( '--pinentry-mode', 'loopback', '--passphrase', $secret['passphrase'], '--decrypt' ), $message );
+        $out = $this->gpgCli( self::$driver->home(), array( '--pinentry-mode', 'loopback', '--passphrase=' . $secret['passphrase'], '--decrypt' ), $message );
         $this->assertSame( 0, $out['code'], $out['stderr'] );
         $this->assertSame( "for any OpenPGP program\n", $out['stdout'] );
         $made = $this->gpgCli( self::$driver->home(), array( '--trust-model', 'always', '--recipient', self::$key->fingerprint, '--encrypt' ), 'made by gpg' );
@@ -152,7 +156,7 @@ class expEncryptionOpenPGPDriverTest extends PHPUnit\Framework\TestCase
                                              'fingerprint' => self::$key->fingerprint, 'public_key' => self::$key->publicKey ) );
         $copy->setSecret( self::$key->secret() );
         $payload = self::$driver->encrypt( 'cluster', self::$key, 'openpgp', 'h' );
-        $this->assertSame( 'cluster', $node->decrypt( $payload, $copy, 'openpgp', 'h' ), 'imported from the secret part' );
+        $this->assertSame( 'cluster', $node->decrypt( $payload, $copy, 'openpgp', 'h' ), 'imported from the secret part: ' . $node->lastError() );
 
         $user = self::driver( 'user' );
         $userKey = $user->generateKey( array( 'uid' => 'A user <user@example.com>', 'owner' => 'user:14' ) );
