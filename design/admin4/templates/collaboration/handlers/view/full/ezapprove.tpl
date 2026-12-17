@@ -16,7 +16,6 @@
 
     <div class="a4-collaboration-head">
         <div>
-            <p class="a4-collaboration-crumb"><a href={'collaboration/view/summary'|ezurl}>{'Collaboration'|i18n( 'design/admin/collaboration/inbox' )}</a> / {$row.type_name|wash}</p>
             <h1>{$title|wash}</h1>
         </div>
         <span class="a4-badge {$row.state|wash}">
