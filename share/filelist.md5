@@ -3665,7 +3665,7 @@ b2661906876c559f0a805cd1378d55b7  doc/changelogs/4.4/unstable/CHANGELOG-4.4.0bet
 3c780980b22c0994450e0b01f0ca9918  doc/changelogs/6.0/6.0.12.md
 20b7c5140c27148705a8bd11861002ef  doc/changelogs/6.0/6.0.13.md
 ba21ca58f6986ff6840de87589ad6858  doc/changelogs/6.0/6.0.14.md
-80fcfb9258ad6417fbae18439001ebb2  doc/changelogs/6.0/6.0.15.md
+bb7f1ce6e490aef3ed63d49fcb97dc4e  doc/changelogs/6.0/6.0.15.md
 62a27cc345f6ef69f2f8bc85123ba051  doc/changelogs/6.0/6.0.2.md
 e170c3ef800c56fbe5d1af34b1041349  doc/changelogs/6.0/6.0.3.md
 377335ec93c70a1ae3abf53e956c2bee  doc/changelogs/6.0/6.0.4.md
@@ -31510,6 +31510,7 @@ ede25c3745423822ad73ef03b3a81f5e  tests/tests/kernel/classes/eZWorkflowProcessGr
 1d25b4c4a9fb075dea7ad90aa703bff5  tests/tests/kernel/classes/eZWorkflowProcessListLiveTest.php
 7f312cd0892a7b59989603e7277b335d  tests/tests/kernel/classes/eZWorkflowProcessListPageTest.php
 668c6e1ee5f9d61fed88c7efc2aa4160  tests/tests/kernel/classes/eZWorkflowProcessListTest.php
+55da0d222e5815728158cc9d72dba517  tests/tests/kernel/classes/encryption/expEncryptionProcessTest.php
 a401fa5d9dd552f9fe64d228262e3f3a  tests/tests/kernel/classes/engineindex/expPharCheckTest.php
 3379ca36b09e4ceae64a3c5016131202  tests/tests/kernel/classes/expAdminListsRedesignTest.php
 40c3e74f294bd6730eba4d1db72c50cd  tests/tests/kernel/classes/expAdminPaginationTest.php
@@ -33964,9 +33965,9 @@ e8f083d927010630946e57347aeeeda1  kernel/encryption/module.php
 59b24ecc34183a1e684593ef75362f8c  tests/tests/kernel/classes/encryption/expEncryptionContentSqliteTest.php
 ad218b30c68529856dc32586eee75e17  tests/tests/kernel/classes/encryption/expEncryptionCoreTest.php
 8d24cc20aed7e3f5648f51cf6198717f  tests/tests/kernel/classes/encryption/expEncryptionTablesTest.php
-2fbb99a60580da0b54c9c7caa66f76b8  kernel/classes/encryption/drivers/expencryptionopenpgpdriver.php
-33dfb321be5f8a530adadb8045887ab4  kernel/classes/encryption/expencryptionprocess.php
-c8829a967888ccb73a586f2aba9b1350  tests/tests/kernel/classes/encryption/expEncryptionOpenPGPDriverTest.php
+02e30b49771db07103bc2b693f8e1e3c  kernel/classes/encryption/drivers/expencryptionopenpgpdriver.php
+425b39618a8dd040361fa163decbf396  kernel/classes/encryption/expencryptionprocess.php
+e43b6579a9b466e9324ca7378837f4b6  tests/tests/kernel/classes/encryption/expEncryptionOpenPGPDriverTest.php
 4c0cde9022629f4ab1e1de186f2f8756  kernel/classes/encryption/drivers/expencryptionsshdriver.php
 552bfc1037c13cfbc631050649dfc893  tests/tests/kernel/classes/encryption/expEncryptionSSHDriverTest.php
 e2f1d953cb4e2ad0b52fa9bbfed01a67  kernel/classes/encryption/drivers/expencryptionx509driver.php
@@ -33983,7 +33984,7 @@ c0fbe157a6f5293f4b43b44d5935b0c7  kernel/encryption/audit.php
 d7e72337300bdcf8fa1b7c5ac4bb02ac  kernel/private/classes/views/encryption/setup.php
 cbdcc69c71db3f374c1b54300154407a  kernel/classes/encryption/expencryptionreencryptqueuehandler.php
 a4b0ef434dce9224ce78df815b50aae4  kernel/classes/encryption/expencryptionmailer.php
-383b790417203a9b8318f7d5987c3f3f  tests/tests/kernel/classes/encryption/expEncryptionMailerTest.php
+5416ba845cbf0756462f416a3bd2fa73  tests/tests/kernel/classes/encryption/expEncryptionMailerTest.php
 80375428c9c5bc0690d74e22c75a3689  design/admin/templates/encryption/userkeys.tpl
 80375428c9c5bc0690d74e22c75a3689  design/admin4/templates/encryption/userkeys.tpl
 acefaec6839718a856900b249b183c62  kernel/encryption/userkeys.php
