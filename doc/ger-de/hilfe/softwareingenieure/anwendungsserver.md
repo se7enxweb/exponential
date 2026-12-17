@@ -45,6 +45,7 @@ Velocity, und steuert drei Engines mit demselben Befehl und derselben Einstellun
 | Zustand zwischen Anfragen | keiner | ein persistenter Worker, nach jeder Anfrage zurückgesetzt | keiner (klassischer Modus) | keiner |
 | Antwort-Cache | nein | ja (`[CacheSettings]`) | noch nicht | nein |
 | TLS und HTTP/2 | die Ihres Webservers | ja | ja | nein |
+| HTTP/3 | die Ihres Webservers | über den vorgeschalteten Server ([Protokolle](../../bc/6.0/velocity-protokolle.md)) | über den vorgeschalteten Server oder ein eigenes Caddyfile | nein |
 | Sanftes Neuladen | `systemctl reload` des FPM-Dienstes | erneutes exec, Socket bleibt | Neuladen der Konfiguration | Neustart |
 | Eine Klassenänderung ist live nach | Neuladen von FPM (OPcache) | `exp:velocity restart` oder `deploy` | seinem Neuladen | Neustart |
 

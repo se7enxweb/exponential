@@ -339,6 +339,7 @@
     "bc/6.0/url-zuordnungen-importieren.md": "bc/6.0/url-map-import.md",
     "bc/6.0/velocity-engine-upgrade-hinweise.md": "bc/6.0/velocity-engine-upgrade-notes.md",
     "bc/6.0/velocity-engines.md": "bc/6.0/velocity-engines.md",
+    "bc/6.0/velocity-protokolle.md": "bc/6.0/velocity-protocols.md",
     "bc/6.0/velocity-verzeichnisstruktur.md": "bc/6.0/velocity-ondisk-layout.md",
     "bc/6.0/velocity-worker-einstellungen-und-uebersetzungen.md": "bc/6.0/velocity-worker-settings-and-translations.md",
     "bc/6.0/verhaltensaenderungen-2026-07-08.md": "bc/6.0/behaviour-changes-2026-07-08.md",
