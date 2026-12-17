@@ -25852,12 +25852,12 @@ ca22b117445181dbbc99bab874c01079  kernel/classes/api/expapicoreoperations.php
 22228e1ce56ff488e1efaddf3f9db844  kernel/classes/api/expapimediauploads.php
 48a0d547cdc4616074c4fa94a93396c8  kernel/classes/api/expapioperation.php
 3cc150bdb127e4dec02bb625cc090707  kernel/classes/api/expapioperationcall.php
-94b46a6eb2126865a5d7437fcc226680  kernel/classes/api/expapioperationcatalogue.php
+23965519bf0f733d950d022ecf21ce19  kernel/classes/api/expapioperationcatalogue.php
 b377db5b5ab19edd60b1559cec33b61b  kernel/classes/api/expapioperationeventprovider.php
 92576e73e0b7ae2df0a2b282914b437c  kernel/classes/api/expapioperationgraphqlextension.php
 41700b8aa041a0fd691ee711ed82c2fd  kernel/classes/api/expapioperationprovider.php
 52165fc106eec98c0b0bd5aaa120e8b2  kernel/classes/api/expapiproblem.php
-98f15125ebea666aba1207da30796e17  kernel/classes/api/ezjscore/expapiezjscorebridge.php
+dc9b8b5fcb15eea42b27934e259a672d  kernel/classes/api/ezjscore/expapiezjscorebridge.php
 7e2aa7406e3b47e5550fae25ea00af9a  kernel/classes/api/ezjscore/expapiezjscoreinventory.php
 2ccb6de477fe027ea04ac3de2f6d4e55  kernel/classes/api/ezjscore/expapiezjscoreschemas.php
 4bfaea2e407e437ee6c7787c2ecc50dc  kernel/classes/api/ezjscore/expapifunction.php
@@ -25890,7 +25890,7 @@ d8f42703151241bedc177fbbd0d0ab95  kernel/classes/api/sets/expapiroleoperations.p
 a6455fbfdcfd0cb4fb1873370641ee20  kernel/classes/api/sets/expapisearchoperations.php
 d7697901ddd78a8b7332ebcdabbf77fe  kernel/classes/api/sets/expapiseooperations.php
 6a91fd8666b706437e1224a123ab6ccf  kernel/classes/api/sets/expapisiteoperations.php
-4ab2d205a97c5d46a3740f60f510935a  kernel/classes/api/sets/expapitronoperations.php
+59ddedec2c8eec387ed4ace205d08fc4  kernel/classes/api/sets/expapitronoperations.php
 818290a60b5bc4eb6f5fea8c852afab7  kernel/classes/api/sets/expapiurlaliasoperations.php
 fabf1c67e52d259ffdee84213dcad7b2  kernel/classes/api/sets/expapiuseroperations.php
 cd0f0376a1647d49dfe8fe8726b5d343  kernel/classes/api/sets/expapiwebhookoperations.php
@@ -29205,7 +29205,7 @@ afcfaf8a2c01707a9cd2d9376fbd85d0  settings/velocity.ini
 38b904d75d6c87157a8e9d252efccab2  settings/wordmatch.ini
 6f773749b4c713e99a244a801d9d1b66  settings/wordtoimage.ini
 717c76a1de0b9c38257fb218a17f3eb4  settings/workflow.ini
-603a31c46e87810cb050ea45bf9c5500  share/api/exponential-extended.openapi.json
+741ebe51822aaa62158c13f5b8fcd0bb  share/api/exponential-extended.openapi.json
 a8ea23c49aee2749387be12ad67db586  share/codepages/adobe-standard-encoding
 80cbad17c72af932e18354c2aa4d44a5  share/codepages/cp437
 4dbad63960f25fbf87dcf6f87ac521e5  share/codepages/cp737
@@ -30931,6 +30931,7 @@ b609e7f26f394c6287f3bd62eac7a1d8  tests/tests/kernel/classes/api/expApiFieldPriv
 09e8c73c85069e7a0bd7097f7da7c585  tests/tests/kernel/classes/api/expApiFormOperationsTest.php
 6c71e9b2e29f2d20691ec43cab59f535  tests/tests/kernel/classes/api/expApiHealthOperationsTest.php
 5a5f347e1cb075938e7e6fc78aa66842  tests/tests/kernel/classes/api/expApiI18nOperationsTest.php
+51031fdc1fc07df29000c932de4754cf  tests/tests/kernel/classes/api/expApiKernelReferenceTest.php
 d798b07018c035fd02f5558b46982f75  tests/tests/kernel/classes/api/expApiLinkOperationsTest.php
 0e7272844cabb17562a3858a26b72c41  tests/tests/kernel/classes/api/expApiMailPreferenceOperationsTest.php
 eab3fcc74982655715c44b0dd1016f35  tests/tests/kernel/classes/api/expApiMediaOperationsTest.php
@@ -31040,7 +31041,7 @@ a05b6c84cfde767e0c4a1f081b3d5ebc  tests/tests/kernel/classes/codetemplate/eZCode
 29315ce2e4e62ac798735f24eccebc02  tests/tests/kernel/classes/collaboration/CollaborationSampleDataTest.php
 590e19ef82e8c8fafa78cf045782eec6  tests/tests/kernel/classes/collaboration/expCollaborationInboxApproverTest.php
 d3b9ec71b788d13e6b73176ace6eb914  tests/tests/kernel/classes/commands/expVelocityHelpTextTest.php
-fb29cf5e0df9a04389b81654ad2860b5  tests/tests/kernel/classes/contentapi/expContentApiCoreOperationsTest.php
+870ed0d750dc6981ecd2e28f5aa5a0ba  tests/tests/kernel/classes/contentapi/expContentApiCoreOperationsTest.php
 6108b6a534903824d034cc02ae20fb76  tests/tests/kernel/classes/contentapi/expContentApiGeneratorFriendlyTest.php
 2ed3ac00e1ef501e790f91a52769f9af  tests/tests/kernel/classes/contentapi/expContentApiResolveParameterTest.php
 6df69a890cdf8bcfeb7e16cef58898dd  tests/tests/kernel/classes/contentapi/expContentApiRetiredFieldsTest.php
