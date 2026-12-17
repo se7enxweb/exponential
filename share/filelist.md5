@@ -3665,7 +3665,7 @@ b2661906876c559f0a805cd1378d55b7  doc/changelogs/4.4/unstable/CHANGELOG-4.4.0bet
 3c780980b22c0994450e0b01f0ca9918  doc/changelogs/6.0/6.0.12.md
 20b7c5140c27148705a8bd11861002ef  doc/changelogs/6.0/6.0.13.md
 ba21ca58f6986ff6840de87589ad6858  doc/changelogs/6.0/6.0.14.md
-2719c0986f34b279c4bf902e70ecd810  doc/changelogs/6.0/6.0.15.md
+80fcfb9258ad6417fbae18439001ebb2  doc/changelogs/6.0/6.0.15.md
 62a27cc345f6ef69f2f8bc85123ba051  doc/changelogs/6.0/6.0.2.md
 e170c3ef800c56fbe5d1af34b1041349  doc/changelogs/6.0/6.0.3.md
 377335ec93c70a1ae3abf53e956c2bee  doc/changelogs/6.0/6.0.4.md
@@ -3675,7 +3675,6 @@ a4048f8ac59e8dfa64b8412d8b751c1f  doc/changelogs/6.0/6.0.6.md
 47413b72481c822a7a6b621d984e9a62  doc/changelogs/6.0/6.0.8.md
 610b48c7a8a5bad574fbee57d4ec8ea0  doc/changelogs/6.0/6.0.9.md
 406db7d7822370489aedaea8e3e829d0  doc/changelogs/6.0/unreleased/README.md
-2d64cc1b00ec72aafa5eff99112aeb4c  doc/changelogs/6.0/unreleased/headless-docs-every-connector.md
 16e70da72703957885d94fd2f97a0a25  doc/changelogs/README.md
 0c1895951409ad84bf2e63a6b5e9822c  doc/changelogs/extensions/AdminAid.md
 783edefb5d438cf48e79587a0e5de7d0  doc/changelogs/extensions/README.md
@@ -7498,7 +7497,7 @@ a235207d4187ef3e8b41219d5b0dbb6c  doc/eng-us/features/6.0/view-count-across-node
 9a239d46246c4ca0e1d8f6ddd3bf6a24  doc/eng-us/features/6.0/website-sidebar.md
 d402589ef88c8816aa7ed29ee68112a1  doc/eng-us/glossary.md
 f753db68ddb71a186a195a96bd705b9d  doc/eng-us/goals.md
-ad4e061dcfd5235a3595ae6666cd098b  doc/eng-us/guides/README.md
+c76d865395752ffb0b8e2fa0e2a6838e  doc/eng-us/guides/README.md
 c3cd4759e8cbd9569458f6ad5c01021a  doc/eng-us/guides/a-static-blog-with-exponential.md
 cb328df2d889368b2297e4864f4c9c19  doc/eng-us/guides/a-static-documentation-site.md
 f3821be18d7d1deb97ea9ddfec7b7065  doc/eng-us/guides/api-keys.md
@@ -7510,6 +7509,15 @@ f4893a1dfcd3a50b955ac9253ba48722  doc/eng-us/guides/benchmarking.md
 b448ed8a155b834a33e48205b69cbf82  doc/eng-us/guides/changing-owners.md
 3a8ab864a2b8f976a88b4a4db5df7851  doc/eng-us/guides/class-groups.md
 b73a9d2acee4cfc8c68b3afca0bab7a5  doc/eng-us/guides/classic-menu-settings.md
+4be562a5a3986d37342ed3cf3345c2d0  doc/eng-us/guides/cloudflare/README.md
+5ee532ce2d0977966fe8f577c48e9e9b  doc/eng-us/guides/cloudflare/clusters-and-reliability.md
+59ccc32d8caa8f91edabc6bf7d30d075  doc/eng-us/guides/cloudflare/dns-proxying-and-tls.md
+e7a8041a102f3897e069ed5e7a90e921  doc/eng-us/guides/cloudflare/edge-caching-without-varnish.md
+42c94a61eb3629a6fa0e915dd621d8cc  doc/eng-us/guides/cloudflare/headless-and-edge.md
+888501f57f1a0fb71483c1bd73d46101  doc/eng-us/guides/cloudflare/operations-and-checklist.md
+d06b3948b2fe014b11ec2a20f98cae1a  doc/eng-us/guides/cloudflare/purging.md
+d6e990cd38a2f63ea5ccb97e2d1cf564  doc/eng-us/guides/cloudflare/security.md
+fc6e2dffd1873aeecd103931a403f380  doc/eng-us/guides/cloudflare/storage-and-media.md
 3152cc284088510408225ad1cd3e2c20  doc/eng-us/guides/collected-information.md
 a94049905edd33b0e2e840ef24521023  doc/eng-us/guides/content-history.md
 275be0ec3bb501f33fb183cbd9accad9  doc/eng-us/guides/content-languages.md
@@ -7686,7 +7694,7 @@ d333d13ae8621b5210de2e1ea86c1aaa  doc/eng-us/headless/content-classes.md
 587aebd0268826d83529f35bb19f36e0  doc/eng-us/headless/events-feed.md
 98d9551b6b5ec816199bb188a1a09174  doc/eng-us/headless/feature-sets.md
 57d05326715db8f1fc3859cdb0a2bde2  doc/eng-us/headless/feeds.md
-69807cd4fbbf3c63f8f5e8a7f8ad5648  doc/eng-us/headless/headless-contract.md
+91cc26c5a4d41b973ae3efc616f36042  doc/eng-us/headless/headless-contract.md
 7547292d23359433013bdd264cd1e885  doc/eng-us/headless/health-and-status.md
 b9c93cccd92d128397e271f2bbcf76bd  doc/eng-us/headless/i18n.md
 3e3784b053ec4395b1d9a6ad929e115d  doc/eng-us/headless/links.md
@@ -10713,7 +10721,7 @@ cb41747708824a2dc74a4795568df76b  doc/eng-us/help/hosting/performance/README.md
 1f0166d48f1422de3ee9c3acac8e18c4  doc/eng-us/help/hosting/performance/benchmarking-a-hosted-site.md
 68bc5b2f6a3452b31ad1b3bca98bc265  doc/eng-us/help/hosting/performance/cache-clearing-and-warming.md
 cba2597ddeff5e8040828fbaa00b200c  doc/eng-us/help/hosting/performance/caching-layers.md
-8cea222f3f4703327e01e4c7708960f0  doc/eng-us/help/hosting/performance/cdn.md
+9efed1c24bb8c006117ad3bbdaeb45d7  doc/eng-us/help/hosting/performance/cdn.md
 1c717e1b6237b95671fec34f498821ab  doc/eng-us/help/hosting/performance/compiled-kernel-container.md
 4fe218fe83e0c86dfe094d31a5d95f56  doc/eng-us/help/hosting/performance/http-cache-headers.md
 bbc2e47e4c6eeda9e2a8032bcb88e3c5  doc/eng-us/help/hosting/performance/opcache.md
@@ -14105,7 +14113,7 @@ fa9c3a0063330326492d2e26107df05b  doc/eng-us/standards/security.md
 965ab8e3c5a29dc3c29e89f7f5a9c31c  doc/eng-us/standards/source-control-and-releases.md
 3c450149b7d5540ce380bf9bd94ea6d2  doc/eng-us/standards/testing-and-ci.md
 da415c78bc129f763956051975d39df0  doc/eng-us/standards/web-platform.md
-a11f698303ecfbeef5e50e1c40ede231  doc/eng-us/translation-waves.md
+2cbd736145ae4cf0c0449604a278ee72  doc/eng-us/translation-waves.md
 1bfe80927d309dbfdef43522262579d6  doc/ger-de/.dirnames.json
 c7ae3e71cdde7c033d2304017ac19e05  doc/ger-de/.examples/descriptions/01-command-accesscheck.json
 f77e4834fb4986fb36525405afcd34c1  doc/ger-de/.examples/descriptions/02-command-explogs-file.json
@@ -14178,7 +14186,7 @@ d26062d37bb4daac56d6bda8d7a3b115  doc/ger-de/.examples/descriptions/58-docs-catc
 91228801a735cee76a501524af253f71  doc/ger-de/.examples/descriptions/datatypes.json
 d3954e5ea37de996d35592e5aed03999  doc/ger-de/.examples/descriptions/workflow-events.json
 84ecf8b47bf44a9a3d53d86b719e8e1b  doc/ger-de/.examples/strings.json
-8ee007e3c9bf13f29e1389900afff9a6  doc/ger-de/.paths.json
+f824dffb39e4f60d5dc639e4324ce41c  doc/ger-de/.paths.json
 b1da09a83d9f617f5d2af8b8a5db2ac1  doc/ger-de/COMMUNITY.md
 04ae4aab99cdae2a54397c67f4f735fb  doc/ger-de/CONFIGURING.md
 17d052424e80cdbd2a4be372b6cff7c2  doc/ger-de/DISTRIBUTIONS.md
@@ -14191,7 +14199,7 @@ e6bacd0a2c54ce45353b06f97a6367aa  doc/ger-de/INSTALL.md
 2ef20e0784ad2e895a1a9e3d3d3d51fd  doc/ger-de/SUPPORT.md
 35f2e2b3176ed05cb4e6cd1a8e7adf0f  doc/ger-de/UNINSTALL.md
 1909feb3e32cc14d20faf0a302e0925d  doc/ger-de/UPDATE.md
-881db49742c11ac4813acaba21202991  doc/ger-de/anleitungen/README.md
+71cce776a1646b4eba16ef0e06433288  doc/ger-de/anleitungen/README.md
 8c2b74f8286b5fc50efee14805b92d93  doc/ger-de/anleitungen/aktualisieren-mit-der-konsole.md
 41198e6ca8edd196a14ae48310f8f3d5  doc/ger-de/anleitungen/aktualisieren-mit-xne.md
 001c98f331e4718ed8451d4a9a715414  doc/ger-de/anleitungen/aktualisieren.md
@@ -14245,6 +14253,15 @@ d8812c18820e2cd52bb9fdd4bc3da57c  doc/ger-de/anleitungen/bilder/object-states/gr
 e61ac02a2c33d3cf125d4ffdde64ac2b  doc/ger-de/anleitungen/bilder/workflows/status-and-overview.png
 d9f88b7cb92763306aaf6698466b5796  doc/ger-de/anleitungen/caches-vorwaermen.md
 021efc231578fd646542bbdd6ead29b6  doc/ger-de/anleitungen/caches.md
+9ab6d4026160d133cb108969e37a529b  doc/ger-de/anleitungen/cloudflare/README.md
+b39dbe70b2e2431d7b0e71e2a0cfadb4  doc/ger-de/anleitungen/cloudflare/betrieb-und-checkliste.md
+38de1879d946a118655c17362e342069  doc/ger-de/anleitungen/cloudflare/cluster-und-ausfallsicherheit.md
+828299f7c12900f542d2f231c4eded6f  doc/ger-de/anleitungen/cloudflare/dns-proxy-und-tls.md
+a980bcabb906852622ce8ef52be66ac2  doc/ger-de/anleitungen/cloudflare/headless-und-edge.md
+a339bf3059fc54f11cae4b3a586fdddc  doc/ger-de/anleitungen/cloudflare/leeren.md
+c2f0694251c27c93eb1d7d37c35d59c4  doc/ger-de/anleitungen/cloudflare/seiten-am-edge-cachen.md
+0316779f415f5ec71e9d312176f18e27  doc/ger-de/anleitungen/cloudflare/sicherheit.md
+f34b48a731ad9a59088701e3eb0f86fd  doc/ger-de/anleitungen/cloudflare/speicher-und-medien.md
 2b30c7ed08d5ad75b37466714fdf7559  doc/ger-de/anleitungen/cronjobs.md
 be84d6ea2accb0fb7881b73e5cc9e0cb  doc/ger-de/anleitungen/datentypen.md
 e9159f73e1f92f04a0571a6696814f4c  doc/ger-de/anleitungen/eigentuemer-aendern.md
@@ -18407,7 +18424,7 @@ ea4074bdb3a490c3083c4fa6a67c28a6  doc/ger-de/headless/dienste-bruecke.md
 750fe1f4647878b394758b12e70bd204  doc/ger-de/headless/ereignis-feed.md
 a6999a917602510d16c9156bcaf6ab0e  doc/ger-de/headless/feeds.md
 98f1f5b4c0714ca1b8d1da813e9f19b2  doc/ger-de/headless/funktionsbereiche.md
-007940fc2063403ae5774598e65ce6f6  doc/ger-de/headless/headless-vertrag.md
+6946e9a1f4e64818e63a35b5fac998e5  doc/ger-de/headless/headless-vertrag.md
 c8fee310eeabb7d9642e8e66163a0667  doc/ger-de/headless/inhaltsklassen.md
 f09277a6026e3652ef09147d999ba1f3  doc/ger-de/headless/kollaboration.md
 550f36db3f1492eae3873819a2f8206b  doc/ger-de/headless/lesezeichen.md
@@ -20524,7 +20541,7 @@ b438f175d145c4d6087878c059c26072  doc/ger-de/hilfe/hosting/leistung/abstimmung-v
 50872af97d688d9489393bf3df301cce  doc/ger-de/hilfe/hosting/leistung/benchmark-einer-gehosteten-website.md
 dfc0513673234476a910f87c3188708b  doc/ger-de/hilfe/hosting/leistung/cache-schichten.md
 8699752ad01fd3fa4925d271a7e18770  doc/ger-de/hilfe/hosting/leistung/caches-leeren-und-vorwaermen.md
-0b948c59f5449980f0199281158508de  doc/ger-de/hilfe/hosting/leistung/cdn.md
+7f471ae7a164b216975ab276bdc21b6c  doc/ger-de/hilfe/hosting/leistung/cdn.md
 a97de403b2876e10a6318eeaacceb7e0  doc/ger-de/hilfe/hosting/leistung/http-cache-header.md
 4d95d8bcd0935aa9a184ad973f7677ef  doc/ger-de/hilfe/hosting/leistung/kompilierter-kernel-container.md
 2c5c74dceaf7f726ebc26f160fd06f40  doc/ger-de/hilfe/hosting/leistung/opcache.md
@@ -24433,7 +24450,7 @@ c14434c498b33fd33143ddec39a92283  doc/ger-de/standards/sicherheit.md
 99d5dbfb2ca3f9100b186de9633679dd  doc/ger-de/standards/tests-und-ci.md
 f1b4a7cf645fcdcd0e1f0c602ecdd3b5  doc/ger-de/standards/versionsverwaltung-und-releases.md
 e7ccb3978c61a327f7b4476323ef77ac  doc/ger-de/standards/webplattform.md
-678a06bc92a7fa4f09365f2704b5c49a  doc/ger-de/uebersetzungswellen.md
+cb1ca0ff06e30b5dd3b97c8f711bf6ee  doc/ger-de/uebersetzungswellen.md
 76f008d3210ea04134eb2cdd97114e19  doc/ger-de/wettbewerb/README.md
 8d3cd5e943f1c380226f1da2ccc1808f  doc/ger-de/wettbewerb/andere-sprachen.md
 2305f3b9ca92652ba7583ceae2a4ec7d  doc/ger-de/wettbewerb/php-cms-und-frameworks.md
@@ -33653,7 +33670,7 @@ dd9f94fa956861a416027ecc3facbb60  openspec/specs/newsletter/queue-delivery/spec.
 75064b22ffe1126067b8f7725acf556b  doc/eng-us/headless/README.md
 6b72f5d550b3883fb6d6ddf8eaf36324  doc/eng-us/headless/accounts.md
 3afdbd91b4320ffc08e4feedded2305b  doc/eng-us/headless/analytics-and-audit.md
-d8cb00d260312210eca9d4c2ccb46cd3  doc/eng-us/headless/overview.md
+8efd0ca216e57be3173ebb8dd778fde5  doc/eng-us/headless/overview.md
 fe5aa812eb5fbc93629b2942658af674  doc/eng-us/headless/graphql-reference.md
 4c9d92b6368089f7e8bf6afdd3b7fd0e  doc/eng-us/headless/datatypes.md
 e86385ad0c8fb50435d34a77a31cfeb5  doc/eng-us/headless/authentication.md
@@ -33685,7 +33702,7 @@ aa948bd9c810de631efa9e1e35c6a247  doc/ger-de/headless/analyse-und-audit.md
 7667c45dc184549427c2ac7d12cecd3d  doc/ger-de/headless/sprachen-i18n.md
 b4b4c7a12de8f1382cf8b0e8f183353c  doc/ger-de/headless/suche.md
 f81bb9f1cf07b0e236b204500bfb2e2e  doc/ger-de/headless/tron-werkzeuge.md
-9948451d675d9c877bb783e5b268193b  doc/ger-de/headless/ueberblick.md
+54d28332d2bc4aea95d64e8d102548f1  doc/ger-de/headless/ueberblick.md
 01ba09d714a77ca3bb5469da3fcc2d4b  doc/ger-de/headless/webhooks-api.md
 a89def77a36cdfe445b58bc2270edf1a  .github/workflows/api-contract.yml
 5edc726a64fb386dca3c3c63a7091ee6  bin/php/expapicontract.php

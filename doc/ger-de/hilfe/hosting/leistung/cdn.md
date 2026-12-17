@@ -99,14 +99,18 @@ gezeigt.
 
 ## Leeren
 
-Exponential sendet keine Anfragen zum Leeren an ein CDN. Möglichkeiten:
+Jede Installation liefert die Erweiterung `exp_proxy_purge` mit (ausgeschaltet, bis sie konfiguriert ist). Sie hört auf die
+`content/cache`-Ereignisse des Kernels und sendet am Ende der veröffentlichenden Anfrage Leerungen an die Caches davor:
 
-- halten Sie die Lebensdauer anonymer Seiten kurz, sodass sich der Edge von selbst auffrischt;
-- `httpcache.ini [HttpCacheSettings] TagHeader=Cache-Tag` (Cloudflare) oder `Surrogate-Key` (Fastly) nennt die Purge-Tags jeder Seite,
-  nach denen das CDN leeren kann; standardmäßig aus, weil die Tags interne IDs nennen;
-- ein Listener auf das Ereignis `content/cache` des Kernels, das bei jeder Veröffentlichung mit IDs von Knoten und Objekten ausgelöst
-  wird, kann die Purge-API des Anbieters aufrufen
-  ([Varnish und Reverse Proxys](varnish-und-reverse-proxys.md#leeren)).
+- **Cloudflare:** Der Treiber `Type=cloudflare` leert die geänderten URLs mit jedem Tarif und nach `Cache-Tag`, Präfix
+  oder die ganze Zone, wo der Tarif es anbietet; das API-Token (Berechtigung "Zone, Cache Purge") wird aus einer
+  `0600`-Datei gelesen ([Cloudflare beim Veröffentlichen leeren](../../../anleitungen/cloudflare/leeren.md)).
+- **Andere CDNs und Dienste:** Der allgemeine HTTP-Treiber (`Type=http`) ruft eine Purge-URL pro Stapel, Tag oder URL
+  auf ([Einstellungen von exp_proxy_purge](../../../anleitungen/varnish/einstellungen-von-exp-proxy-purge.md)).
+- `httpcache.ini [HttpCacheSettings] TagHeader=Cache-Tag` (Cloudflare) oder `Surrogate-Key` (Fastly) nennt die
+  Purge-Tags jeder Seite für das Leeren nach Tag; standardmäßig aus, weil die Tags interne IDs nennen.
+- Kurze Lebensdauern anonymer Seiten lassen den Edge Seiten auffrischen, die ein Leeren nicht nennt (Menüs, Listen auf
+  anderen Seiten).
 
 ## Zertifikate
 

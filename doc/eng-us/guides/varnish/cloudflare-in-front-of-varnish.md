@@ -99,8 +99,12 @@ Cloudflare alone, with the kernel's HTTP cache at the origin, covers most sites:
 and the kernel answers misses and members from its store. Add Varnish when the origin has several web servers, or when
 you want long lifetimes with tag purges at the origin while Cloudflare keeps pages only briefly.
 
+For Cloudflare without Varnish, and for the rest of Cloudflare (security rules, R2, Workers, load balancing), see
+[Caching pages at the edge](../cloudflare/edge-caching-without-varnish.md) and the [Cloudflare guide](../cloudflare/README.md).
+
 ## Related pages
 
+- [Cloudflare with Exponential](../cloudflare/README.md): the whole guide, Cloudflare without Varnish too
 - [CDN (hosting)](../../help/hosting/performance/cdn.md)
 - [exp_proxy_purge settings](exp-proxy-purge-settings.md)
 - [TLS termination and forwarded headers](tls-termination-and-forwarded-headers.md)
