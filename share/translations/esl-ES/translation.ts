@@ -89537,11 +89537,11 @@ Gracias por tu feedback</translation>
     </message>
     <message>
         <source>Choose a driver and a kind of key.</source>
-        <translation>Elija un controlador y un tipo de clave.</translation>
+        <translation>Elige un controlador y un tipo de clave.</translation>
     </message>
     <message>
         <source>Choose the kind of key and paste its public part.</source>
-        <translation>Elija el tipo de clave y pegue su parte pública.</translation>
+        <translation>Elige el tipo de clave y pega su parte pública.</translation>
     </message>
     <message>
         <source>Class</source>
@@ -89601,7 +89601,7 @@ Gracias por tu feedback</translation>
     </message>
     <message>
         <source>Enter your password to change the shop encryption.</source>
-        <translation>Introduzca su contraseña para cambiar el cifrado de la tienda.</translation>
+        <translation>Introduce tu contraseña para cambiar el cifrado de la tienda.</translation>
     </message>
     <message>
         <source>Every check passed</source>
@@ -89825,7 +89825,7 @@ Gracias por tu feedback</translation>
     </message>
     <message>
         <source>That is a private key. Paste only the public key; keep the private key to yourself.</source>
-        <translation>Esa es una clave privada. Pegue solo la clave pública; guarde la clave privada para usted.</translation>
+        <translation>Esa es una clave privada. Pega solo la clave pública; guarda la clave privada para ti.</translation>
     </message>
     <message>
         <source>The encryption system needs its tables and the secret store. ./console exp:upgrade --apply creates them, or:</source>
@@ -89929,11 +89929,11 @@ Gracias por tu feedback</translation>
     </message>
     <message>
         <source>Your password (verify it’s you)</source>
-        <translation>Su contraseña (confirme que es usted)</translation>
+        <translation>Tu contraseña (confirma que eres tú)</translation>
     </message>
     <message>
         <source>Your public keys: mail and values for you are encrypted to them, and only you can read them with your private key.</source>
-        <translation>Sus claves públicas: el correo y los valores para usted se cifran para ellas, y solo usted puede leerlos con su clave privada.</translation>
+        <translation>Tus claves públicas: el correo y los valores para ti se cifran para ellas, y solo tú puedes leerlos con tu clave privada.</translation>
     </message>
     <message>
         <source>active</source>
@@ -90036,7 +90036,7 @@ Gracias por tu feedback</translation>
     <name>kernel/encryption</name>
     <message>
         <source>This value is encrypted. Sign in to read it: %url</source>
-        <translation>Este valor está cifrado. Inicie sesión para leerlo: %url</translation>
+        <translation>Este valor está cifrado. Inicia sesión para leerlo: %url</translation>
     </message>
     <message>
         <source>Your order %number was received. Its details are kept encrypted; read them after signing in: %url</source>
