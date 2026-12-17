@@ -21,7 +21,7 @@ answers are identical on both transports ([Feature sets](../feature-sets.md)).
 | Routing as the site does (redirects, aliases, wildcards) | `seoResolve(path:)` | `GET /api/content/v1/seo/resolve?path=&query=` |
 | The search page | `searchPage(path:)` | `GET /api/content/v1/search/page?path=/(text)/easter` |
 | Type-ahead | `searchSuggest(q:)` | `GET /api/content/v1/search/suggest?q=fitn&limit=6` |
-| The content at an alias | `node(urlAlias:)` | `GET /api/content/v1/resolve?path=/recipes` |
+| The content at an alias | `node(urlAlias:)` | `GET /api/content/v1/resolve?urlAlias=/recipes` |
 | One content | `content(id:)` / `content(remoteId:)` | `GET /api/content/v1/content/{contentId}`, `.../content/remote/{remoteId}` |
 | A location and its children | `node(id:) { children }` | `GET /api/content/v1/locations/{locationId}`, `.../locations/{locationId}/children` |
 | The list of operations switched on | `operationsList` | `GET /api/content/v1/operations` |

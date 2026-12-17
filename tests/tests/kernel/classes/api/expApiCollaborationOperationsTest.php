@@ -80,7 +80,7 @@ class expApiCollaborationOperationsTest extends PHPUnit\Framework\TestCase
             $this->assertTrue( $operation['internal'], $id );
             $this->assertSame( array( 'collaboration', '*' ), $operation['policy'], $id );
         }
-        $document = expContentApiOpenApi::core()->withOperations( $catalogue )->document();
+        $document = expContentApiOpenApi::contentApi()->withOperations( $catalogue )->document();
         $this->assertSame( 'collaborationMessagesAdd', $document['paths']['/collaboration/items/{id}/messages']['post']['operationId'] );
         $this->assertSame( 'collaborationGroupsDelete', $document['paths']['/collaboration/groups/{id}']['delete']['operationId'] );
     }

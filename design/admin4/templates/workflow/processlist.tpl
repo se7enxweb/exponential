@@ -57,8 +57,8 @@
         <li>{'No content is deleted. The cancel cannot be undone.'|i18n( $wfp_ctx )}</li>
     </ul>
     <div class="a4-actions">
-        <button type="submit" class="a4-btn a4-btn-danger" name="CancelProcessesButton" value="1">{if eq( $wfp_confirm_list|count, 1 )}{'Yes, cancel the process'|i18n( $wfp_ctx )}{else}{'Yes, cancel %count processes'|i18n( $wfp_ctx,, hash( '%count', $wfp_confirm_list|count ) )}{/if}</button>
-        <button type="submit" class="a4-btn" name="KeepProcessesButton" value="1">{'No, keep them'|i18n( $wfp_ctx )}</button>
+        <button type="submit" class="a4-btn a4-btn-danger" name="CancelProcessesButton" value="1"><span class="a4-icon a4-bi-x-lg" aria-hidden="true"></span>{if eq( $wfp_confirm_list|count, 1 )}{'Yes, cancel the process'|i18n( $wfp_ctx )}{else}{'Yes, cancel %count processes'|i18n( $wfp_ctx,, hash( '%count', $wfp_confirm_list|count ) )}{/if}</button>
+        <button type="submit" class="a4-btn" name="KeepProcessesButton" value="1"><span class="a4-icon a4-bi-x-lg" aria-hidden="true"></span>{'No, keep them'|i18n( $wfp_ctx )}</button>
     </div>
 </section>
 </form>
@@ -90,7 +90,7 @@
     </div>
     {if $wfp_cronjob.found}
     <div class="a4-actions">
-        <a class="a4-btn" href="{'setup/cronjobs'|ezurl( 'no' )}#{$wfp_cronjob.anchor|wash}">{'Open the cronjob'|i18n( $wfp_ctx )}</a>
+        <a class="a4-btn" href="{'setup/cronjobs'|ezurl( 'no' )}#{$wfp_cronjob.anchor|wash}"><span class="a4-icon a4-bi-box-arrow-in-right" aria-hidden="true"></span>{'Open the cronjob'|i18n( $wfp_ctx )}</a>
     </div>
     {/if}
 </section>
@@ -156,7 +156,7 @@
     {if $wfp_listed|gt(0)}
     <div class="a4-workflow-selectbar">
         <label class="a4-check a4-workflow-js-only" hidden><input type="checkbox" id="wfp-select-all" aria-controls="wfp-list" /> {'Select all on this page'|i18n( $wfp_ctx )}</label>
-        <button type="submit" class="a4-btn a4-btn-outline-danger" id="wfp-cancel-selected" name="ConfirmCancelSelectedButton" value="1">{'Cancel selected processes...'|i18n( $wfp_ctx )}</button>
+        <button type="submit" class="a4-btn a4-btn-outline-danger" id="wfp-cancel-selected" name="ConfirmCancelSelectedButton" value="1"><span class="a4-icon a4-bi-check-lg" aria-hidden="true"></span>{'Cancel selected processes...'|i18n( $wfp_ctx )}</button>
         <span class="a4-muted">{'You confirm on the next page before anything happens.'|i18n( $wfp_ctx )}</span>
     </div>
     {/if}
@@ -193,7 +193,7 @@
             </div>
             <div class="a4-actions">
                 <button type="submit" class="a4-btn a4-btn-small a4-btn-outline-danger" name="ConfirmCancelProcessButton" value="{$wfp_p.id}"
-                        aria-label="{'Cancel process %id (%name)...'|i18n( $wfp_ctx,, hash( '%id', $wfp_p.id, '%name', $wfp_title|wash ) )}">{'Cancel...'|i18n( $wfp_ctx )}</button>
+                        aria-label="{'Cancel process %id (%name)...'|i18n( $wfp_ctx,, hash( '%id', $wfp_p.id, '%name', $wfp_title|wash ) )}"><span class="a4-icon a4-bi-check-lg" aria-hidden="true"></span>{'Cancel...'|i18n( $wfp_ctx )}</button>
             </div>
         </div>
 

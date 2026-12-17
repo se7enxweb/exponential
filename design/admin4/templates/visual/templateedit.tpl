@@ -15,11 +15,11 @@
 <div class="a4-toolbar is-bottom">
     <div class="a4-actions">
     {if $is_writable}
-        <input class="a4-btn a4-btn-primary" type="submit" name="SaveButton" value="{'Apply changes'|i18n( 'design/admin/visual/templateedit' )|wash}" title="{'Click this button to save the contents of the text field above to the template file.'|i18n( 'design/admin/visual/templateedit' )|wash}" />
+        <button class="a4-btn a4-btn-primary" type="submit" name="SaveButton" value="{'Apply changes'|i18n( 'design/admin/visual/templateedit' )|wash}" title="{'Click this button to save the contents of the text field above to the template file.'|i18n( 'design/admin/visual/templateedit' )|wash}"><span class="a4-icon a4-bi-floppy" aria-hidden="true"></span>{'Apply changes'|i18n( 'design/admin/visual/templateedit' )|wash}</button>
     {else}
-        <input class="a4-btn a4-btn-primary" disabled="disabled" type="submit" name="SaveButton" value="{'Apply changes'|i18n( 'design/admin/visual/templateedit' )|wash}" title="{'You do not have permission to save the contents of the text field above to the template file.'|i18n( 'design/admin/visual/templateedit' )|wash}" />
+        <button class="a4-btn a4-btn-primary" disabled="disabled" type="submit" name="SaveButton" value="{'Apply changes'|i18n( 'design/admin/visual/templateedit' )|wash}" title="{'You do not have permission to save the contents of the text field above to the template file.'|i18n( 'design/admin/visual/templateedit' )|wash}"><span class="a4-icon a4-bi-floppy" aria-hidden="true"></span>{'Apply changes'|i18n( 'design/admin/visual/templateedit' )|wash}</button>
     {/if}
-        <input class="a4-btn" type="submit" name="DiscardButton" value="{'Back to overrides'|i18n( 'design/admin/visual/templateedit' )|wash}" title="{'Back to override overview.'|i18n( 'design/admin/visual/templateedit' )|wash}" />
+        <button class="a4-btn" type="submit" name="DiscardButton" value="{'Back to overrides'|i18n( 'design/admin/visual/templateedit' )|wash}" title="{'Back to override overview.'|i18n( 'design/admin/visual/templateedit' )|wash}"><span class="a4-icon a4-bi-x-lg" aria-hidden="true"></span>{'Back to overrides'|i18n( 'design/admin/visual/templateedit' )|wash}</button>
     </div>
 </div>
 

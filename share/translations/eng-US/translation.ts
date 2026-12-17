@@ -379,6 +379,14 @@
 <context>
     <name>design/admin/class/edit</name>
     <message>
+        <source>Removing fields changes the API contract.</source>
+        <translation>Removing fields changes the API contract.</translation>
+    </message>
+    <message>
+        <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
+        <translation>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</translation>
+    </message>
+    <message>
         <source>The class definition could not be stored.</source>
         <translation>The class definition could not be stored.</translation>
     </message>
@@ -665,6 +673,34 @@
     <message>
         <source>OK stores the class and updates its objects; Apply stores it and keeps the form open; Cancel throws away the changes and goes back to the page you came from.</source>
         <translation>OK stores the class and updates its objects; Apply stores it and keeps the form open; Cancel throws away the changes and goes back to the page you came from.</translation>
+    </message>
+    <message>
+        <source>Store the values of this attribute encrypted. Only users with the policy encryption/decrypt see them; search, sorting and object names do not use them.</source>
+        <translation>Store the values of this attribute encrypted. Only users with the policy encryption/decrypt see them; search, sorting and object names do not use them.</translation>
+    </message>
+    <message>
+        <source>Encrypt</source>
+        <translation>Encrypt</translation>
+    </message>
+    <message>
+        <source>What the search index gets of an encrypted value.</source>
+        <translation>What the search index gets of an encrypted value.</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Search</translation>
+    </message>
+    <message>
+        <source>Not indexed</source>
+        <translation>Not indexed</translation>
+    </message>
+    <message>
+        <source>Exact match only</source>
+        <translation>Exact match only</translation>
+    </message>
+    <message>
+        <source>Plain text (the index is not encrypted)</source>
+        <translation>Plain text (the index is not encrypted)</translation>
     </message>
 </context>
 <context>
@@ -15863,6 +15899,14 @@ Note: The packages will not be uninstalled.</translation>
     <message>
         <source>What the installation reports to install.exponential.earth, the last report, and the switch.</source>
         <translation>What the installation reports to install.exponential.earth, the last report, and the switch.</translation>
+    </message>
+    <message>
+        <source>Encryption</source>
+        <translation>Encryption</translation>
+    </message>
+    <message>
+        <source>Encrypted attributes and form submissions, the keys, the drivers, the self-test and the audit.</source>
+        <translation>Encrypted attributes and form submissions, the keys, the drivers, the self-test and the audit.</translation>
     </message>
 </context>
 <context>
@@ -56186,6 +56230,14 @@ your account.</translation>
         <source>The application %application_name% has requested access to this website on your behalf.</source>
         <translation>The application %application_name% has requested access to this website on your behalf.</translation>
     </message>
+    <message>
+        <source>After you authorize it, you are sent back to %target.</source>
+        <translation>After you authorize it, you are sent back to %target.</translation>
+    </message>
+    <message>
+        <source>an app on this device</source>
+        <translation>an app on this device</translation>
+    </message>
 </context>
 <context>
     <name>extension/oauth/authorize</name>
@@ -70682,9 +70734,61 @@ You will need to change the class of the node by using the swap functionality.</
         <source>The endpoint URI must be an absolute address, such as https://app.example.com/callback.</source>
         <translation>The endpoint URI must be an absolute address, such as https://app.example.com/callback.</translation>
     </message>
+    <message>
+        <source>Client type</source>
+        <translation>Client type</translation>
+    </message>
+    <message>
+        <source>Confidential: a server application that keeps a client secret</source>
+        <translation>Confidential: a server application that keeps a client secret</translation>
+    </message>
+    <message>
+        <source>Public: a mobile, desktop or browser application without a secret</source>
+        <translation>Public: a mobile, desktop or browser application without a secret</translation>
+    </message>
+    <message>
+        <source>A public client has no secret and must sign users in with PKCE (S256). Choose it for apps installed on devices and for single-page web applications. The type cannot be changed later.</source>
+        <translation>A public client has no secret and must sign users in with PKCE (S256). Choose it for apps installed on devices and for single-page web applications. The type cannot be changed later.</translation>
+    </message>
+    <message>
+        <source>Leave empty for a random identifier. A public application that is the same everywhere, such as the Exponential App, uses a fixed one (exponential-app): 3 to 64 letters, digits, dots, hyphens or underscores.</source>
+        <translation>Leave empty for a random identifier. A public application that is the same everywhere, such as the Exponential App, uses a fixed one (exponential-app): 3 to 64 letters, digits, dots, hyphens or underscores.</translation>
+    </message>
+    <message>
+        <source>Redirect URIs</source>
+        <translation>Redirect URIs</translation>
+    </message>
+    <message>
+        <source>One address per line. Authorization codes and tokens are only ever sent to one of these addresses, compared exactly; an http address on 127.0.0.1 or [::1] matches with any port (desktop applications). A public client may use https, a loopback address or a scheme in reverse domain order, such as com.example.app:/oauth/callback.</source>
+        <translation>One address per line. Authorization codes and tokens are only ever sent to one of these addresses, compared exactly; an http address on 127.0.0.1 or [::1] matches with any port (desktop applications). A public client may use https, a loopback address or a scheme in reverse domain order, such as com.example.app:/oauth/callback.</translation>
+    </message>
+    <message>
+        <source>None: a public client (PKCE with S256)</source>
+        <translation>None: a public client (PKCE with S256)</translation>
+    </message>
+    <message>
+        <source>Name the application, choose its type and give the addresses it receives users back at after they authorized it. Its client identifier and, for a confidential client, its secret are made when you store it, and shown on its page.</source>
+        <translation>Name the application, choose its type and give the addresses it receives users back at after they authorized it. Its client identifier and, for a confidential client, its secret are made when you store it, and shown on its page.</translation>
+    </message>
 </context>
 <context>
     <name>design/standard/apikey</name>
+    <message>
+        <source>Content classes</source>
+        <translation>Content classes</translation>
+    </message>
+    <message>
+        <source>Sections</source>
+        <translation>Sections</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every class you may read. Chosen: only these, in every API and in the contract the key reads.</source>
+        <translation>None chosen: the key reaches every class you may read. Chosen: only these, in every API and in the contract the key reads.</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every section you may read. Chosen: only content in these sections.</source>
+        <translation>None chosen: the key reaches every section you may read. Chosen: only content in these sections.</translation>
+    </message>
     <message>
         <source>API access</source>
         <translation>API access</translation>
@@ -88047,6 +88151,580 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>Channels</source>
         <translation>Channels</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/encryption</name>
+    <message>
+        <source>This value is encrypted. Sign in to read it: %url</source>
+        <translation>This value is encrypted. Sign in to read it: %url</translation>
+    </message>
+    <message>
+        <source>Your order %number was received. Its details are kept encrypted; read them after signing in: %url</source>
+        <translation>Your order %number was received. Its details are kept encrypted; read them after signing in: %url</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/encryption</name>
+    <message>
+        <source>Encryption</source>
+        <translation>Encryption</translation>
+    </message>
+    <message>
+        <source>Class attributes, form submissions and values of extensions stored encrypted, readable only with the policy encryption/decrypt. The keys live in the secret store.</source>
+        <translation>Class attributes, form submissions and values of extensions stored encrypted, readable only with the policy encryption/decrypt. The keys live in the secret store.</translation>
+    </message>
+    <message>
+        <source>Audit</source>
+        <translation>Audit</translation>
+    </message>
+    <message>
+        <source>Back up the secret store key</source>
+        <translation>Back up the secret store key</translation>
+    </message>
+    <message>
+        <source>The key %key was made automatically. Every encrypted value depends on the secret store key (EXP_SECRET_KEY or var/secrets/exp_secret.key): keep a copy of it with every database backup, in a safe place of its own.</source>
+        <translation>The key %key was made automatically. Every encrypted value depends on the secret store key (EXP_SECRET_KEY or var/secrets/exp_secret.key): keep a copy of it with every database backup, in a safe place of its own.</translation>
+    </message>
+    <message>
+        <source>The key is backed up</source>
+        <translation>The key is backed up</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>State</translation>
+    </message>
+    <message>
+        <source>on</source>
+        <translation>on</translation>
+    </message>
+    <message>
+        <source>off: nothing new is encrypted</source>
+        <translation>off: nothing new is encrypted</translation>
+    </message>
+    <message>
+        <source>Default driver</source>
+        <translation>Default driver</translation>
+    </message>
+    <message>
+        <source>Site key</source>
+        <translation>Site key</translation>
+    </message>
+    <message>
+        <source>made on the first encryption</source>
+        <translation>made on the first encryption</translation>
+    </message>
+    <message>
+        <source>Secret store</source>
+        <translation>Secret store</translation>
+    </message>
+    <message>
+        <source>ready</source>
+        <translation>ready</translation>
+    </message>
+    <message>
+        <source>key file</source>
+        <translation>key file</translation>
+    </message>
+    <message>
+        <source>missing</source>
+        <translation>missing</translation>
+    </message>
+    <message>
+        <source>Pages with decrypted values</source>
+        <translation>Pages with decrypted values</translation>
+    </message>
+    <message>
+        <source>kept by no cache</source>
+        <translation>kept by no cache</translation>
+    </message>
+    <message>
+        <source>kept by the browser only</source>
+        <translation>kept by the browser only</translation>
+    </message>
+    <message>
+        <source>cached like any page</source>
+        <translation>cached like any page</translation>
+    </message>
+    <message>
+        <source>and the table exp_encryption_audit</source>
+        <translation>and the table exp_encryption_audit</translation>
+    </message>
+    <message>
+        <source>Tables are missing</source>
+        <translation>Tables are missing</translation>
+    </message>
+    <message>
+        <source>The encryption system needs its tables and the secret store. ./console exp:upgrade --apply creates them, or:</source>
+        <translation>The encryption system needs its tables and the secret store. ./console exp:upgrade --apply creates them, or:</translation>
+    </message>
+    <message>
+        <source>Create the tables</source>
+        <translation>Create the tables</translation>
+    </message>
+    <message>
+        <source>Run the self-test</source>
+        <translation>Run the self-test</translation>
+    </message>
+    <message>
+        <source>Self-test</source>
+        <translation>Self-test</translation>
+    </message>
+    <message>
+        <source>%count checks failed</source>
+        <translation>%count checks failed</translation>
+    </message>
+    <message>
+        <source>Every check passed</source>
+        <translation>Every check passed</translation>
+    </message>
+    <message>
+        <source>Check</source>
+        <translation>Check</translation>
+    </message>
+    <message>
+        <source>Result</source>
+        <translation>Result</translation>
+    </message>
+    <message>
+        <source>Time</source>
+        <translation>Time</translation>
+    </message>
+    <message>
+        <source>Detail</source>
+        <translation>Detail</translation>
+    </message>
+    <message>
+        <source>pass</source>
+        <translation>pass</translation>
+    </message>
+    <message>
+        <source>fail</source>
+        <translation>fail</translation>
+    </message>
+    <message>
+        <source>Drivers</source>
+        <translation>Drivers</translation>
+    </message>
+    <message>
+        <source>Driver</source>
+        <translation>Driver</translation>
+    </message>
+    <message>
+        <source>Uses</source>
+        <translation>Uses</translation>
+    </message>
+    <message>
+        <source>Does</source>
+        <translation>Does</translation>
+    </message>
+    <message>
+        <source>available</source>
+        <translation>available</translation>
+    </message>
+    <message>
+        <source>not available</source>
+        <translation>not available</translation>
+    </message>
+    <message>
+        <source>PHP</source>
+        <translation>PHP</translation>
+    </message>
+    <message>
+        <source>Keys</source>
+        <translation>Keys</translation>
+    </message>
+    <message>
+        <source>Secret parts are in the secret store and never shown. A retired key still decrypts what it encrypted.</source>
+        <translation>Secret parts are in the secret store and never shown. A retired key still decrypts what it encrypted.</translation>
+    </message>
+    <message>
+        <source>Key</source>
+        <translation>Key</translation>
+    </message>
+    <message>
+        <source>Kind</source>
+        <translation>Kind</translation>
+    </message>
+    <message>
+        <source>Owner</source>
+        <translation>Owner</translation>
+    </message>
+    <message>
+        <source>Made</source>
+        <translation>Made</translation>
+    </message>
+    <message>
+        <source>Retire</source>
+        <translation>Retire</translation>
+    </message>
+    <message>
+        <source>active</source>
+        <translation>active</translation>
+    </message>
+    <message>
+        <source>retired</source>
+        <translation>retired</translation>
+    </message>
+    <message>
+        <source>revoked</source>
+        <translation>revoked</translation>
+    </message>
+    <message>
+        <source>Yes, retire %id</source>
+        <translation>Yes, retire %id</translation>
+    </message>
+    <message>
+        <source>No key yet. The site key is made on the first encryption.</source>
+        <translation>No key yet. The site key is made on the first encryption.</translation>
+    </message>
+    <message>
+        <source>Make a key</source>
+        <translation>Make a key</translation>
+    </message>
+    <message>
+        <source>Secret: encrypts and decrypts (the site key). Key pair: anyone with the public part encrypts, only this site decrypts. Signing: signatures.</source>
+        <translation>Secret: encrypts and decrypts (the site key). Key pair: anyone with the public part encrypts, only this site decrypts. Signing: signatures.</translation>
+    </message>
+    <message>
+        <source>Secret</source>
+        <translation>Secret</translation>
+    </message>
+    <message>
+        <source>Key pair</source>
+        <translation>Key pair</translation>
+    </message>
+    <message>
+        <source>Signing</source>
+        <translation>Signing</translation>
+    </message>
+    <message>
+        <source>Label</source>
+        <translation>Label</translation>
+    </message>
+    <message>
+        <source>Make the key</source>
+        <translation>Make the key</translation>
+    </message>
+    <message>
+        <source>Encrypted class attributes</source>
+        <translation>Encrypted class attributes</translation>
+    </message>
+    <message>
+        <source>Turned on with the Encrypt checkbox of the class edit. ./console exp:encryption:reencrypt --class-attribute=&lt;id&gt; --apply encrypts the values stored before.</source>
+        <translation>Turned on with the Encrypt checkbox of the class edit. ./console exp:encryption:reencrypt --class-attribute=&lt;id&gt; --apply encrypts the values stored before.</translation>
+    </message>
+    <message>
+        <source>Class</source>
+        <translation>Class</translation>
+    </message>
+    <message>
+        <source>Attribute</source>
+        <translation>Attribute</translation>
+    </message>
+    <message>
+        <source>Id</source>
+        <translation>Id</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Search</translation>
+    </message>
+    <message>
+        <source>not indexed</source>
+        <translation>not indexed</translation>
+    </message>
+    <message>
+        <source>exact match only</source>
+        <translation>exact match only</translation>
+    </message>
+    <message>
+        <source>plain text</source>
+        <translation>plain text</translation>
+    </message>
+    <message>
+        <source>No class attribute is encrypted yet.</source>
+        <translation>No class attribute is encrypted yet.</translation>
+    </message>
+    <message>
+        <source>Encryption audit</source>
+        <translation>Encryption audit</translation>
+    </message>
+    <message>
+        <source>Keys made, settings changed, values re-encrypted, and a summary of the decryptions of each request. Never a value, a key or an envelope. The same lines are in %file.</source>
+        <translation>Keys made, settings changed, values re-encrypted, and a summary of the decryptions of each request. Never a value, a key or an envelope. The same lines are in %file.</translation>
+    </message>
+    <message>
+        <source>Operation</source>
+        <translation>Operation</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>All</translation>
+    </message>
+    <message>
+        <source>%count records</source>
+        <translation>%count records</translation>
+    </message>
+    <message>
+        <source>The table exp_encryption_audit is missing: ./console exp:upgrade --apply.</source>
+        <translation>The table exp_encryption_audit is missing: ./console exp:upgrade --apply.</translation>
+    </message>
+    <message>
+        <source>When</source>
+        <translation>When</translation>
+    </message>
+    <message>
+        <source>User</source>
+        <translation>User</translation>
+    </message>
+    <message>
+        <source>Context</source>
+        <translation>Context</translation>
+    </message>
+    <message>
+        <source>Values</source>
+        <translation>Values</translation>
+    </message>
+    <message>
+        <source>No record yet.</source>
+        <translation>No record yet.</translation>
+    </message>
+    <message>
+        <source>The tables were created.</source>
+        <translation>The tables were created.</translation>
+    </message>
+    <message>
+        <source>Choose a driver and a kind of key.</source>
+        <translation>Choose a driver and a kind of key.</translation>
+    </message>
+    <message>
+        <source>The key %id was made. Its secret part is in the secret store: back up the secret store key with the database.</source>
+        <translation>The key %id was made. Its secret part is in the secret store: back up the secret store key with the database.</translation>
+    </message>
+    <message>
+        <source>The key could not be made: %reason</source>
+        <translation>The key could not be made: %reason</translation>
+    </message>
+    <message>
+        <source>The key %id is retired: it still decrypts what it encrypted, nothing new is encrypted with it.</source>
+        <translation>The key %id is retired: it still decrypts what it encrypted, nothing new is encrypted with it.</translation>
+    </message>
+    <message>
+        <source>Tick the box beside the key to retire it.</source>
+        <translation>Tick the box beside the key to retire it.</translation>
+    </message>
+    <message>
+        <source>Noted: the secret store key is backed up.</source>
+        <translation>Noted: the secret store key is backed up.</translation>
+    </message>
+    <message>
+        <source>Setup</source>
+        <translation>Setup</translation>
+    </message>
+    <message>
+        <source>My encryption keys</source>
+        <translation>My encryption keys</translation>
+    </message>
+    <message>
+        <source>Your public keys: mail and values for you are encrypted to them, and only you can read them with your private key.</source>
+        <translation>Your public keys: mail and values for you are encrypted to them, and only you can read them with your private key.</translation>
+    </message>
+    <message>
+        <source>Fingerprint</source>
+        <translation>Fingerprint</translation>
+    </message>
+    <message>
+        <source>Revoke</source>
+        <translation>Revoke</translation>
+    </message>
+    <message>
+        <source>You have no key yet.</source>
+        <translation>You have no key yet.</translation>
+    </message>
+    <message>
+        <source>Add a public key</source>
+        <translation>Add a public key</translation>
+    </message>
+    <message>
+        <source>An OpenPGP public key block, an SSH public key line (ssh-ed25519 or ssh-rsa) or an X.509 certificate (PEM). Never a private key.</source>
+        <translation>An OpenPGP public key block, an SSH public key line (ssh-ed25519 or ssh-rsa) or an X.509 certificate (PEM). Never a private key.</translation>
+    </message>
+    <message>
+        <source>Public key</source>
+        <translation>Public key</translation>
+    </message>
+    <message>
+        <source>Add the key</source>
+        <translation>Add the key</translation>
+    </message>
+    <message>
+        <source>That is a private key. Paste only the public key; keep the private key to yourself.</source>
+        <translation>That is a private key. Paste only the public key; keep the private key to yourself.</translation>
+    </message>
+    <message>
+        <source>Choose the kind of key and paste its public part.</source>
+        <translation>Choose the kind of key and paste its public part.</translation>
+    </message>
+    <message>
+        <source>The key %id was added.</source>
+        <translation>The key %id was added.</translation>
+    </message>
+    <message>
+        <source>The key could not be kept.</source>
+        <translation>The key could not be kept.</translation>
+    </message>
+    <message>
+        <source>Not a public key of that kind.</source>
+        <translation>Not a public key of that kind.</translation>
+    </message>
+    <message>
+        <source>The key %id was revoked: nothing is encrypted to it any more.</source>
+        <translation>The key %id was revoked: nothing is encrypted to it any more.</translation>
+    </message>
+    <message>
+        <source>Shop encryption</source>
+        <translation>Shop encryption</translation>
+    </message>
+    <message>
+        <source>The personal data of the orders of a shop siteaccess stored encrypted under its own key. Off by default; one switch per siteaccess.</source>
+        <translation>The personal data of the orders of a shop siteaccess stored encrypted under its own key. Off by default; one switch per siteaccess.</translation>
+    </message>
+    <message>
+        <source>Siteaccesses</source>
+        <translation>Siteaccesses</translation>
+    </message>
+    <message>
+        <source>Siteaccess</source>
+        <translation>Siteaccess</translation>
+    </message>
+    <message>
+        <source>Order mails</source>
+        <translation>Order mails</translation>
+    </message>
+    <message>
+        <source>Retention</source>
+        <translation>Retention</translation>
+    </message>
+    <message>
+        <source>off</source>
+        <translation>off</translation>
+    </message>
+    <message>
+        <source>as rendered</source>
+        <translation>as rendered</translation>
+    </message>
+    <message>
+        <source>encrypted or notice</source>
+        <translation>encrypted or notice</translation>
+    </message>
+    <message>
+        <source>%days days</source>
+        <translation>%days days</translation>
+    </message>
+    <message>
+        <source>kept</source>
+        <translation>kept</translation>
+    </message>
+    <message>
+        <source>Shop encryption of %siteaccess</source>
+        <translation>Shop encryption of %siteaccess</translation>
+    </message>
+    <message>
+        <source>Switching on encrypts the existing orders too, in the background when the job queue runs. Payment gateways and order mails get the order before it is stored.</source>
+        <translation>Switching on encrypts the existing orders too, in the background when the job queue runs. Payment gateways and order mails get the order before it is stored.</translation>
+    </message>
+    <message>
+        <source>Encrypt the orders of this siteaccess</source>
+        <translation>Encrypt the orders of this siteaccess</translation>
+    </message>
+    <message>
+        <source>Fields</source>
+        <translation>Fields</translation>
+    </message>
+    <message>
+        <source>Account data: name, e-mail, addresses, phone, company, VAT id</source>
+        <translation>Account data: name, e-mail, addresses, phone, company, VAT id</translation>
+    </message>
+    <message>
+        <source>Extra data of the account handler</source>
+        <translation>Extra data of the account handler</translation>
+    </message>
+    <message>
+        <source>E-mail search</source>
+        <translation>E-mail search</translation>
+    </message>
+    <message>
+        <source>Exact match only (customer list and lookups keep working)</source>
+        <translation>Exact match only (customer list and lookups keep working)</translation>
+    </message>
+    <message>
+        <source>Not kept</source>
+        <translation>Not kept</translation>
+    </message>
+    <message>
+        <source>Order mails to receivers without a key</source>
+        <translation>Order mails to receivers without a key</translation>
+    </message>
+    <message>
+        <source>A notice with a link</source>
+        <translation>A notice with a link</translation>
+    </message>
+    <message>
+        <source>As rendered</source>
+        <translation>As rendered</translation>
+    </message>
+    <message>
+        <source>Remove personal data after (days, 0: keep)</source>
+        <translation>Remove personal data after (days, 0: keep)</translation>
+    </message>
+    <message>
+        <source>The siteaccess’s own key (made on first use)</source>
+        <translation>The siteaccess’s own key (made on first use)</translation>
+    </message>
+    <message>
+        <source>If I switch it off: yes, decrypt the stored orders of this siteaccess</source>
+        <translation>If I switch it off: yes, decrypt the stored orders of this siteaccess</translation>
+    </message>
+    <message>
+        <source>Your password (verify it’s you)</source>
+        <translation>Your password (verify it’s you)</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Save</translation>
+    </message>
+    <message>
+        <source>Enter your password to change the shop encryption.</source>
+        <translation>Enter your password to change the shop encryption.</translation>
+    </message>
+    <message>
+        <source>Switching off decrypts the stored orders of %siteaccess. Tick the confirmation to do it.</source>
+        <translation>Switching off decrypts the stored orders of %siteaccess. Tick the confirmation to do it.</translation>
+    </message>
+    <message>
+        <source>The shop encryption of %siteaccess was saved.</source>
+        <translation>The shop encryption of %siteaccess was saved.</translation>
+    </message>
+    <message>
+        <source>The existing orders are rewritten in the background (Setup &gt; Job queue).</source>
+        <translation>The existing orders are rewritten in the background (Setup &gt; Job queue).</translation>
+    </message>
+    <message>
+        <source>%count orders wait: ./console exp:encryption:shop:reencrypt --shop=%siteaccess --apply</source>
+        <translation>%count orders wait: ./console exp:encryption:shop:reencrypt --shop=%siteaccess --apply</translation>
+    </message>
+    <message>
+        <source>%count orders were rewritten.</source>
+        <translation>%count orders were rewritten.</translation>
+    </message>
+    <message>
+        <source>The settings could not be written: %reason</source>
+        <translation>The settings could not be written: %reason</translation>
+    </message>
+    <message>
+        <source>Option texts of basket and order items (e.g. an engraving)</source>
+        <translation>Option texts of basket and order items (e.g. an engraving)</translation>
     </message>
 </context>
 </TS>

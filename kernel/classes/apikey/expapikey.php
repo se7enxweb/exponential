@@ -79,6 +79,8 @@ class expApiKey extends eZPersistentObject
                     'status' => 'status',
                     'scope_list' => 'scopeList',
                     'siteaccess_list' => 'siteAccessList',
+                    'class_list' => 'classList',
+                    'section_list' => 'sectionList',
                     'is_public' => 'isPublic',
                     'owner' => 'owner',
                     'owner_name' => 'ownerName',
@@ -736,10 +738,13 @@ class expApiKey extends eZPersistentObject
      * @param int $createdBy the user who made it (the owner, or an administrator)
      * @param string[] $siteAccesses the only siteaccesses it works in (empty: every one), stored as siteaccess:<name>
      * @param bool $public a public read key (publicProblem() of its scopes and siteaccesses must be ''), stored as public
+     * @param string[] $classes the only content classes it reaches (identifiers; empty: every class), stored as class:<identifier>
+     * @param int[] $sections the only sections it reaches (ids; empty: every section), stored as section:<id>
      * @return array key (expApiKey), token (string, the only copy of the secret)
      * @throws InvalidArgumentException a public key with other scopes or without a siteaccess
      */
-    public static function create( $userID, $name, array $scopes, $expires, $createdBy, array $siteAccesses = array(), $public = false )
+    public static function create( $userID, $name, array $scopes, $expires, $createdBy, array $siteAccesses = array(), $public = false,
+                                   array $classes = array(), array $sections = array() )
     {
         if ( $public )
         {
@@ -754,7 +759,8 @@ class expApiKey extends eZPersistentObject
             'key_prefix' => $new['prefix'],
             'secret_hash' => $new['secret_hash'],
             'salt' => $new['salt'],
-            'scopes' => implode( ' ', array_merge( $scopes, self::siteAccessEntries( $siteAccesses ), $public ? array( self::PUBLIC_ENTRY ) : array() ) ),
+            'scopes' => implode( ' ', array_merge( $scopes, self::siteAccessEntries( $siteAccesses ), self::classEntries( $classes ),
+                                                   self::sectionEntries( $sections ), $public ? array( self::PUBLIC_ENTRY ) : array() ) ),
             'created' => time(),
             'created_by' => (int)$createdBy,
             'expires' => (int)$expires,
@@ -809,7 +815,8 @@ class expApiKey extends eZPersistentObject
     public function scopeList()
     {
         return array_values( array_filter( preg_split( '/[\s,]+/', (string)$this->attribute( 'scopes' ), -1, PREG_SPLIT_NO_EMPTY ),
-                                           function ( $scope ) { return strpos( $scope, self::SITEACCESS_PREFIX ) !== 0 && $scope !== self::PUBLIC_ENTRY; } ) );
+                                           function ( $scope ) { return strpos( $scope, self::SITEACCESS_PREFIX ) !== 0 && strpos( $scope, self::CLASS_PREFIX ) !== 0
+                                                                        && strpos( $scope, self::SECTION_PREFIX ) !== 0 && $scope !== self::PUBLIC_ENTRY; } ) );
     }
 
     /** The entry of the scope string that marks a public read key. */
@@ -910,6 +917,153 @@ class expApiKey extends eZPersistentObject
                 $out[self::SITEACCESS_PREFIX . $name] = true;
         }
         return array_keys( $out );
+    }
+
+    /** The prefix of the entries that limit a key to content classes (class:article). */
+    const CLASS_PREFIX = 'class:';
+
+    /** The prefix of the entries that limit a key to sections (section:1). */
+    const SECTION_PREFIX = 'section:';
+
+    /**
+     * The functions of the module content whose policies have the limitations Class and Section: a key limited to
+     * classes or sections reaches content through them only within that limit.
+     */
+    const LIMITED_CONTENT_FUNCTIONS = array( 'read', 'diff', 'view_embed', 'create', 'edit', 'publish', 'manage_locations', 'hide',
+                                             'translate', 'remove', 'versionread', 'versionremove', 'pdf' );
+
+    /**
+     * @param string $scopes a stored scope string
+     * @param string $prefix
+     * @return string[] the values of its <prefix><value> entries
+     */
+    protected static function prefixedEntriesOf( $scopes, $prefix )
+    {
+        $out = array();
+        foreach ( preg_split( '/[\s,]+/', (string)$scopes, -1, PREG_SPLIT_NO_EMPTY ) as $entry )
+        {
+            if ( strpos( $entry, $prefix ) === 0 && strlen( $entry ) > strlen( $prefix ) )
+                $out[] = substr( $entry, strlen( $prefix ) );
+        }
+        return array_values( array_unique( $out ) );
+    }
+
+    /**
+     * The content classes the key is limited to (identifiers). Empty: every class its owner may reach.
+     *
+     * @return string[]
+     */
+    public function classList()
+    {
+        return self::prefixedEntriesOf( (string)$this->attribute( 'scopes' ), self::CLASS_PREFIX );
+    }
+
+    /**
+     * The sections the key is limited to (ids). Empty: every section its owner may reach.
+     *
+     * @return int[]
+     */
+    public function sectionList()
+    {
+        return array_map( 'intval', self::prefixedEntriesOf( (string)$this->attribute( 'scopes' ), self::SECTION_PREFIX ) );
+    }
+
+    /**
+     * @return bool the key is limited to classes or sections
+     */
+    public function isContentLimited()
+    {
+        return (bool)$this->classList() || (bool)$this->sectionList();
+    }
+
+    /**
+     * The scope entries of classes for create(): only class identifiers, once each.
+     *
+     * @param string[] $identifiers
+     * @return string[] class:<identifier>
+     */
+    public static function classEntries( array $identifiers )
+    {
+        $out = array();
+        foreach ( $identifiers as $identifier )
+        {
+            $identifier = trim( (string)$identifier );
+            if ( preg_match( '/^[A-Za-z0-9_]+$/', $identifier ) )
+                $out[self::CLASS_PREFIX . $identifier] = true;
+        }
+        return array_keys( $out );
+    }
+
+    /**
+     * The scope entries of sections for create(): only positive ids, once each.
+     *
+     * @param array $ids
+     * @return string[] section:<id>
+     */
+    public static function sectionEntries( array $ids )
+    {
+        $out = array();
+        foreach ( $ids as $id )
+        {
+            if ( is_numeric( $id ) && (int)$id > 0 )
+                $out[self::SECTION_PREFIX . (int)$id] = true;
+        }
+        return array_keys( $out );
+    }
+
+    /**
+     * Narrows an answer of eZUser::hasAccessTo() for a function of LIMITED_CONTENT_FUNCTIONS to the classes and
+     * sections of a key: every policy keeps only what lies inside the key's limit, a policy left with nothing goes, and
+     * an unlimited answer becomes one policy of exactly the key's limit. The owner's own limitations (Node, Subtree,
+     * Owner, states ...) stay as they are, so a key never reaches more than its owner.
+     *
+     * @param array $access accessWord yes, no or limited (with policies)
+     * @param int[] $classIds empty: no class limit
+     * @param int[] $sectionIds empty: no section limit
+     * @return array the same shape
+     */
+    public static function narrowAccess( array $access, array $classIds, array $sectionIds )
+    {
+        if ( !$classIds && !$sectionIds )
+            return $access;
+        $limit = array();
+        if ( $classIds )
+            $limit['Class'] = array_values( array_unique( array_map( 'intval', $classIds ) ) );
+        if ( $sectionIds )
+            $limit['Section'] = array_values( array_unique( array_map( 'intval', $sectionIds ) ) );
+        $word = isset( $access['accessWord'] ) ? $access['accessWord'] : 'no';
+        if ( $word === 'yes' )
+            return array( 'accessWord' => 'limited', 'policies' => array( 'apikey' => $limit ) );
+        if ( $word !== 'limited' || !isset( $access['policies'] ) || !is_array( $access['policies'] ) )
+            return $access;
+        $policies = array();
+        foreach ( $access['policies'] as $policyKey => $limitations )
+        {
+            if ( !is_array( $limitations ) )
+                continue;
+            if ( isset( $limitations['*'] ) )
+            {
+                $policies[$policyKey] = $limit;
+                continue;
+            }
+            foreach ( $limit as $name => $allowed )
+            {
+                if ( isset( $limitations[$name] ) )
+                {
+                    $kept = array_values( array_intersect( array_map( 'intval', (array)$limitations[$name] ), $allowed ) );
+                    if ( !$kept )
+                        continue 2;
+                    $limitations[$name] = $kept;
+                }
+                else
+                    $limitations[$name] = $allowed;
+            }
+            $policies[$policyKey] = $limitations;
+        }
+        if ( !$policies )
+            return array( 'accessWord' => 'no',
+                          'accessList' => isset( $access['accessList'] ) ? $access['accessList'] : array( 'FunctionRequired' => array(), 'PolicyList' => array() ) );
+        return array( 'accessWord' => 'limited', 'policies' => $policies );
     }
 
     /**

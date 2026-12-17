@@ -34,6 +34,7 @@ with HTTP 404, switch it on first: [Operations, "Switching the API on"](operatio
 | 1 | [Headless overview](overview.md) | the architecture, how data flows, and which approach (plain fetch, the SDK, persisted queries, webhooks, subscriptions) fits which project |
 | 2 | [GraphQL API reference](graphql-reference.md) | every query, mutation, subscription, type, argument and error, with curl, fetch and SDK examples |
 | 0 | [Headless with Astro and React in 10 minutes](astro-react-in-10-minutes.md) | the fastest start: switch headless on, generate types from the site, a typed React app and an Astro site |
+| 2a | [The headless contract](headless-contract.md) | the map of the contract: one class catalogue in two formats, versions and hashes, class changes as contract changes (deprecation, the check, CI), permissions, generated clients, no Node.js on the server |
 | 2b | [The content REST API and the contract](rest-and-openapi.md) | `/api/content/v1`, the OpenAPI 3.1 document and the GraphQL SDL generated from the classes, hashes, deprecation, the contract check, generated clients |
 | 2c | [Feature sets: operations on the contract](feature-sets.md) | the operations the kernel and extensions add beside the classes (search, media, editorial ...): switching a set on, what a request sees, calling, errors, writing a set, the OpenAPI and GraphQL mapping, deprecation |
 | 2d | [The services bridge](services-bridge.md) | the ezjscore server functions (1,160 expservices services and more) a site opts in to, as typed operations: the inventory (useful, ui-only, unsafe, dead), the allowlist, permissions, writes, typed answers, declaring other functions |
@@ -73,6 +74,7 @@ with HTTP 404, switch it on first: [Operations, "Switching the API on"](operatio
 | 2z | [Layouts](layouts.md) | pages of Exponential Layouts: the published layout with zones and blocks, shared layouts, cache tags, the opt-in layout editor (drafts, blocks, publish, previews), the SDK package |
 | 2a | [Datatypes in GraphQL](datatypes.md) | the GraphQL shape of every datatype when read, and the string format of every datatype when written |
 | 3 | [Authentication](authentication.md) | anonymous access, personal API keys, public read keys, keys limited to siteaccesses, OAuth tokens, sessions; rotation; the roles and policies needed |
+| 3a | [OAuth for apps](oauth-for-apps.md) | public clients for mobile, desktop and browser apps: PKCE with S256, several redirect URIs (loopback with any port, private-use schemes), discovery at `/.well-known/oauth-authorization-server`, refresh token rotation with reuse detection, CORS for browser apps |
 | 4 | [Cache tags and invalidation](caching.md) | the response cache, ETags, HTTP caching, CDN purging and the SDK's cache |
 | 5 | [Events, webhooks and subscriptions](events-and-webhooks.md) | the event journal, every event's payload, webhook signing and verification (Node, PHP), retries, ordering, idempotency, replay, the job queue |
 | 6 | [CORS, rate limits and the request shield](cors-rate-limits-and-shield.md) | calling the API from browsers and programs without being refused |

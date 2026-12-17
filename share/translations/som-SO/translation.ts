@@ -666,6 +666,42 @@
         <source>OK stores the class and updates its objects; Apply stores it and keeps the form open; Cancel throws away the changes and goes back to the page you came from.</source>
         <translation>Haye waxay kaydisaa fasalka oo cusboonaysiisaa shayadkiisa; Dabaq waxay kaydisaa oo foomka furan ka dhigtaa; Jooji waxay tirtirtaa isbeddellada oo kuu celisaa bogga aad ka timid.</translation>
     </message>
+    <message>
+        <source>Removing fields changes the API contract.</source>
+        <translation>Ka saarista goobaha waxay beddeshaa heshiiska API.</translation>
+    </message>
+    <message>
+        <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
+        <translation>Markaad riixdo Haye, goobahan waxay ka baxayaan fasalka. Macaamiisha API-ga nuxurka iyo GraphQL waxay u haynayaan sidii goobo duugoobay oo akhriya null ilaa sii daynta xigta, kadibna way baaba&apos;aan:</translation>
+    </message>
+    <message>
+        <source>Encrypt</source>
+        <translation>Sir-geli</translation>
+    </message>
+    <message>
+        <source>Exact match only</source>
+        <translation>Kaliya isku-mid sax ah</translation>
+    </message>
+    <message>
+        <source>Not indexed</source>
+        <translation>Lama tusmeeyo</translation>
+    </message>
+    <message>
+        <source>Plain text (the index is not encrypted)</source>
+        <translation>Qoraal cad (tusmada lama sir-geliyo)</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Raadin</translation>
+    </message>
+    <message>
+        <source>Store the values of this attribute encrypted. Only users with the policy encryption/decrypt see them; search, sorting and object names do not use them.</source>
+        <translation>Ku kaydi qiimayaasha sifadan iyagoo sir-galsan. Kaliya isticmaalayaasha leh siyaasadda encryption/decrypt ayaa arka; raadinta, kala-soocidda iyo magacyada shayada ma isticmaalaan.</translation>
+    </message>
+    <message>
+        <source>What the search index gets of an encrypted value.</source>
+        <translation>Waxa tusmada raadintu ka hesho qiime sir-galsan.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>
@@ -15526,6 +15562,14 @@ Fiiro gaar ah: Xirmooyinka lama saari doono rakibaaddooda.</translation>
     <message>
         <source>What the installation reports to install.exponential.earth, the last report, and the switch.</source>
         <translation>Waxa rakibiddu u soo sheegto install.exponential.earth, warbixintii ugu dambeysay, iyo furaha.</translation>
+    </message>
+    <message>
+        <source>Encrypted attributes and form submissions, the keys, the drivers, the self-test and the audit.</source>
+        <translation>Sifooyinka iyo foomamka la soo gudbiyay ee sir-galsan, furayaasha, darayverrada, is-tijaabinta iyo raadraaca hubinta.</translation>
+    </message>
+    <message>
+        <source>Encryption</source>
+        <translation>Sir-gelin</translation>
     </message>
 </context>
 <context>
@@ -55157,6 +55201,14 @@ hawlgeliso akoonkaaga.</translation>
         <source>The application %application_name% has requested access to this website on your behalf.</source>
         <translation>Codsiga %application_name% wuxuu magacaaga ku weydiistay gelitaan mareegtan.</translation>
     </message>
+    <message>
+        <source>After you authorize it, you are sent back to %target.</source>
+        <translation>Kadib markaad oggolaato, waxaa lagu celin doonaa %target.</translation>
+    </message>
+    <message>
+        <source>an app on this device</source>
+        <translation>app ku jira qalabkan</translation>
+    </message>
 </context>
 <context>
     <name>extension/oauth/authorize</name>
@@ -62124,6 +62176,42 @@ Waxaad u baahan doontaa inaad beddesho fasalka Node-ka adigoo isticmaalaya shaqa
         <source>The endpoint URI must be an absolute address, such as https://app.example.com/callback.</source>
         <translation>URI-ga endpoint-ku waa inuu noqdaa cinwaan buuxa, tusaale ahaan https://app.example.com/callback.</translation>
     </message>
+    <message>
+        <source>Client type</source>
+        <translation>Nooca macmiilka</translation>
+    </message>
+    <message>
+        <source>Confidential: a server application that keeps a client secret</source>
+        <translation>Qarsoodi: codsi server ah oo haya sirta macmiilka</translation>
+    </message>
+    <message>
+        <source>Public: a mobile, desktop or browser application without a secret</source>
+        <translation>Dadweyne: codsi mobile, desktop ama browser ah oo aan sir lahayn</translation>
+    </message>
+    <message>
+        <source>A public client has no secret and must sign users in with PKCE (S256). Choose it for apps installed on devices and for single-page web applications. The type cannot be changed later.</source>
+        <translation>Macmiilka dadweynuhu ma laha sir waana inuu isticmaalayaasha ku galiyaa PKCE (S256). Dooro kan codsiyada lagu rakibay qalabka iyo codsiyada webka ee hal bog ah. Nooca lama beddeli karo hadhow.</translation>
+    </message>
+    <message>
+        <source>Leave empty for a random identifier. A public application that is the same everywhere, such as the Exponential App, uses a fixed one (exponential-app): 3 to 64 letters, digits, dots, hyphens or underscores.</source>
+        <translation>Banaan u daa aqoonsi random ah. Codsi dadweyne oo meel kasta isku mid ah, sida Exponential App, wuxuu isticmaalaa aqoonsi go&apos;an (exponential-app): 3 ilaa 64 xaraf, tiro, dhibco, xariiqyo ama hoos-xariiqyo.</translation>
+    </message>
+    <message>
+        <source>Redirect URIs</source>
+        <translation>URI-yada dib-u-jiheynta</translation>
+    </message>
+    <message>
+        <source>One address per line. Authorization codes and tokens are only ever sent to one of these addresses, compared exactly; an http address on 127.0.0.1 or [::1] matches with any port (desktop applications). A public client may use https, a loopback address or a scheme in reverse domain order, such as com.example.app:/oauth/callback.</source>
+        <translation>Hal cinwaan sadarkiiba. Koodhadhka oggolaanshaha iyo tokens-ka waxaa loo diraa oo keliya mid ka mid ah cinwaannadan, si sax ah ayaa la isu barbardhigaa; cinwaan http ah oo ku yaal 127.0.0.1 ama [::1] wuxuu la mid yahay port kasta (codsiyada desktop). Macmiil dadweyne wuxuu isticmaali karaa https, cinwaan loopback ah ama qorshe ku jira habka domain-ka ee rogan, sida com.example.app:/oauth/callback.</translation>
+    </message>
+    <message>
+        <source>None: a public client (PKCE with S256)</source>
+        <translation>Midna: macmiil dadweyne (PKCE oo leh S256)</translation>
+    </message>
+    <message>
+        <source>Name the application, choose its type and give the addresses it receives users back at after they authorized it. Its client identifier and, for a confidential client, its secret are made when you store it, and shown on its page.</source>
+        <translation>Magac u bixi codsiga, dooro noociisa oo geli cinwaannada uu isticmaalayaasha dib ugu celiyo kadib markay oggolaadaan. Aqoonsiga macmiilkiisa iyo, macmiil qarsoodi ah, sirtiisa waxaa la abuuraa markaad kaydiso, waxaana lagu muujiyaa boggiisa.</translation>
+    </message>
 </context>
 <context>
     <name>design/standard/apikey</name>
@@ -62398,6 +62486,22 @@ Waxaad u baahan doontaa inaad beddesho fasalka Node-ka adigoo isticmaalaya shaqa
     <message>
         <source>The key "%name" is revoked. Requests with it are refused from now on.</source>
         <translation>Furaha “%name” waa laga noqday. Codsiyada isaga ah hadda ka dib waa la diidi doonaa.</translation>
+    </message>
+    <message>
+        <source>Content classes</source>
+        <translation>Fasalada nuxurka</translation>
+    </message>
+    <message>
+        <source>Sections</source>
+        <translation>Qaybaha</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every class you may read. Chosen: only these, in every API and in the contract the key reads.</source>
+        <translation>Midna lama dooran: furuhu wuxuu gaaraa fasal kasta oo aad akhrin karto. La doortay: kuwan oo keliya, API kasta iyo heshiiska furuhu akhriyo.</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every section you may read. Chosen: only content in these sections.</source>
+        <translation>Midna lama dooran: furuhu wuxuu gaaraa qayb kasta oo aad akhrin karto. La doortay: nuxurka qaybahan oo keliya.</translation>
     </message>
 </context>
 <context>
@@ -87923,6 +88027,580 @@ Waxaad u baahan doontaa inaad beddesho fasalka Node-ka adigoo isticmaalaya shaqa
     <message>
         <source>%name holds the edit lock until %expires. Your changes stay in your draft.</source>
         <translation>%name ayaa haya qufulka tafatirka ilaa %expires. Isbeddelladaadu waxay ku jiraan qabyo-qoraalkaaga.</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/encryption</name>
+    <message>
+        <source>%count checks failed</source>
+        <translation>%count hubin ayaa fashilmay</translation>
+    </message>
+    <message>
+        <source>%count orders wait: ./console exp:encryption:shop:reencrypt --shop=%siteaccess --apply</source>
+        <translation>%count dalab ayaa sugaya: ./console exp:encryption:shop:reencrypt --shop=%siteaccess --apply</translation>
+    </message>
+    <message>
+        <source>%count orders were rewritten.</source>
+        <translation>%count dalab ayaa dib loo qoray.</translation>
+    </message>
+    <message>
+        <source>%count records</source>
+        <translation>%count diiwaan</translation>
+    </message>
+    <message>
+        <source>%days days</source>
+        <translation>%days maalmood</translation>
+    </message>
+    <message>
+        <source>A notice with a link</source>
+        <translation>Ogeysiis leh xiriiriye</translation>
+    </message>
+    <message>
+        <source>Account data: name, e-mail, addresses, phone, company, VAT id</source>
+        <translation>Xogta akoonka: magac, iimayl, cinwaanno, taleefan, shirkad, lambarka canshuurta</translation>
+    </message>
+    <message>
+        <source>Add a public key</source>
+        <translation>Ku dar furaha guud</translation>
+    </message>
+    <message>
+        <source>Add the key</source>
+        <translation>Ku dar furaha</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Dhammaan</translation>
+    </message>
+    <message>
+        <source>An OpenPGP public key block, an SSH public key line (ssh-ed25519 or ssh-rsa) or an X.509 certificate (PEM). Never a private key.</source>
+        <translation>Baloog furaha guud ee OpenPGP, sadar furaha guud ee SSH (ssh-ed25519 ama ssh-rsa) ama shahaado X.509 (PEM). Weligaa ha noqon furaha gaarka ah.</translation>
+    </message>
+    <message>
+        <source>As rendered</source>
+        <translation>Sida loo soo bandhigay</translation>
+    </message>
+    <message>
+        <source>Attribute</source>
+        <translation>Sifo</translation>
+    </message>
+    <message>
+        <source>Audit</source>
+        <translation>Raadraaca hubinta</translation>
+    </message>
+    <message>
+        <source>Back up the secret store key</source>
+        <translation>Kaydi nuqul ka mid ah furaha kaydka sirta</translation>
+    </message>
+    <message>
+        <source>Check</source>
+        <translation>Hubin</translation>
+    </message>
+    <message>
+        <source>Choose a driver and a kind of key.</source>
+        <translation>Dooro darayver iyo nooc fure.</translation>
+    </message>
+    <message>
+        <source>Choose the kind of key and paste its public part.</source>
+        <translation>Dooro nooca furaha oo dhaji qaybtiisa guud.</translation>
+    </message>
+    <message>
+        <source>Class</source>
+        <translation>Fasal</translation>
+    </message>
+    <message>
+        <source>Class attributes, form submissions and values of extensions stored encrypted, readable only with the policy encryption/decrypt. The keys live in the secret store.</source>
+        <translation>Sifooyinka fasalka, foomamka la soo gudbiyay iyo qiimayaasha kordhinnada ayaa loo kaydiyaa sir-galsan, waxaana lagu akhriyi karaa oo keliya siyaasadda encryption/decrypt. Furayaashu waxay ku jiraan kaydka sirta.</translation>
+    </message>
+    <message>
+        <source>Context</source>
+        <translation>Duruuf</translation>
+    </message>
+    <message>
+        <source>Create the tables</source>
+        <translation>Samee jadwallada</translation>
+    </message>
+    <message>
+        <source>Default driver</source>
+        <translation>Darayverka caadiga ah</translation>
+    </message>
+    <message>
+        <source>Detail</source>
+        <translation>Faahfaahin</translation>
+    </message>
+    <message>
+        <source>Does</source>
+        <translation>Wuxuu sameeyaa</translation>
+    </message>
+    <message>
+        <source>Driver</source>
+        <translation>Darayver</translation>
+    </message>
+    <message>
+        <source>Drivers</source>
+        <translation>Darayverro</translation>
+    </message>
+    <message>
+        <source>E-mail search</source>
+        <translation>Raadinta iimaylka</translation>
+    </message>
+    <message>
+        <source>Encrypt the orders of this siteaccess</source>
+        <translation>Sir-geli dalabyada gelitaankan goobta</translation>
+    </message>
+    <message>
+        <source>Encrypted class attributes</source>
+        <translation>Sifooyinka fasalka ee sir-galsan</translation>
+    </message>
+    <message>
+        <source>Encryption</source>
+        <translation>Sir-gelin</translation>
+    </message>
+    <message>
+        <source>Encryption audit</source>
+        <translation>Raadraaca hubinta sir-gelinta</translation>
+    </message>
+    <message>
+        <source>Enter your password to change the shop encryption.</source>
+        <translation>Geli erayga sirta ah si aad u beddesho sir-gelinta dukaanka.</translation>
+    </message>
+    <message>
+        <source>Every check passed</source>
+        <translation>Hubin kasta way gudubtay</translation>
+    </message>
+    <message>
+        <source>Exact match only (customer list and lookups keep working)</source>
+        <translation>Kaliya isku-mid sax ah (liiska macaamiisha iyo raadintu way sii shaqeynayaan)</translation>
+    </message>
+    <message>
+        <source>Extra data of the account handler</source>
+        <translation>Xogta dheeraadka ah ee maareeyaha akoonka</translation>
+    </message>
+    <message>
+        <source>Fields</source>
+        <translation>Meelaha</translation>
+    </message>
+    <message>
+        <source>Fingerprint</source>
+        <translation>Faraqa</translation>
+    </message>
+    <message>
+        <source>Id</source>
+        <translation>Aqoonsi</translation>
+    </message>
+    <message>
+        <source>If I switch it off: yes, decrypt the stored orders of this siteaccess</source>
+        <translation>Haddii aan damiyo: haa, ka fur sirta dalabyada kaydsan ee gelitaankan goobta</translation>
+    </message>
+    <message>
+        <source>Key</source>
+        <translation>Furaha</translation>
+    </message>
+    <message>
+        <source>Key pair</source>
+        <translation>Lammaanaha furayaasha</translation>
+    </message>
+    <message>
+        <source>Keys</source>
+        <translation>Furayaasha</translation>
+    </message>
+    <message>
+        <source>Keys made, settings changed, values re-encrypted, and a summary of the decryptions of each request. Never a value, a key or an envelope. The same lines are in %file.</source>
+        <translation>Furayaal la sameeyay, dejinno la beddelay, qiimayaal dib loo sir-geliyay iyo soo koobid sir-furidda codsi kasta. Weligeed qiime, fure ama baqshad ma aha. Sadarrada isku midka ah waxay ku jiraan %file.</translation>
+    </message>
+    <message>
+        <source>Kind</source>
+        <translation>Nooc</translation>
+    </message>
+    <message>
+        <source>Label</source>
+        <translation>Calaamad</translation>
+    </message>
+    <message>
+        <source>Made</source>
+        <translation>La sameeyay</translation>
+    </message>
+    <message>
+        <source>Make a key</source>
+        <translation>Samee fure</translation>
+    </message>
+    <message>
+        <source>Make the key</source>
+        <translation>Samee furaha</translation>
+    </message>
+    <message>
+        <source>My encryption keys</source>
+        <translation>Furayaashayda sir-gelinta</translation>
+    </message>
+    <message>
+        <source>No class attribute is encrypted yet.</source>
+        <translation>Weli ma jiro sifo fasal oo sir-galsan.</translation>
+    </message>
+    <message>
+        <source>No key yet. The site key is made on the first encryption.</source>
+        <translation>Weli fure ma jiro. Furaha goobta waxaa la sameeyaa sir-gelinta ugu horreysa.</translation>
+    </message>
+    <message>
+        <source>No record yet.</source>
+        <translation>Weli diiwaan ma jiro.</translation>
+    </message>
+    <message>
+        <source>Not a public key of that kind.</source>
+        <translation>Ma aha furaha guud ee noocaas ah.</translation>
+    </message>
+    <message>
+        <source>Not kept</source>
+        <translation>Lama hayo</translation>
+    </message>
+    <message>
+        <source>Noted: the secret store key is backed up.</source>
+        <translation>Waa la xusay: furaha kaydka sirta waa la kaydiyay nuqul.</translation>
+    </message>
+    <message>
+        <source>Operation</source>
+        <translation>Hawlgal</translation>
+    </message>
+    <message>
+        <source>Option texts of basket and order items (e.g. an engraving)</source>
+        <translation>Qoraallada doorashada ee alaabta dambiisha iyo dalabka (tusaale ahaan qoris)</translation>
+    </message>
+    <message>
+        <source>Order mails</source>
+        <translation>Iimaylada dalabka</translation>
+    </message>
+    <message>
+        <source>Order mails to receivers without a key</source>
+        <translation>Iimaylada dalabka ee loo diro qaatayaal aan fure lahayn</translation>
+    </message>
+    <message>
+        <source>Owner</source>
+        <translation>Mulkiile</translation>
+    </message>
+    <message>
+        <source>PHP</source>
+        <translation>PHP</translation>
+    </message>
+    <message>
+        <source>Pages with decrypted values</source>
+        <translation>Bogag leh qiimayaal laga furay sirta</translation>
+    </message>
+    <message>
+        <source>Public key</source>
+        <translation>Furaha guud</translation>
+    </message>
+    <message>
+        <source>Remove personal data after (days, 0: keep)</source>
+        <translation>Tirtir xogta shakhsiga ah kadib (maalmo, 0: hay)</translation>
+    </message>
+    <message>
+        <source>Result</source>
+        <translation>Natiijo</translation>
+    </message>
+    <message>
+        <source>Retention</source>
+        <translation>Haynta</translation>
+    </message>
+    <message>
+        <source>Retire</source>
+        <translation>Hawlgab ka dhig</translation>
+    </message>
+    <message>
+        <source>Revoke</source>
+        <translation>Baabi'i</translation>
+    </message>
+    <message>
+        <source>Run the self-test</source>
+        <translation>Socodsii is-tijaabinta</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Kaydi</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Raadin</translation>
+    </message>
+    <message>
+        <source>Secret</source>
+        <translation>Sir</translation>
+    </message>
+    <message>
+        <source>Secret parts are in the secret store and never shown. A retired key still decrypts what it encrypted.</source>
+        <translation>Qaybaha sirta ah waxay ku jiraan kaydka sirta weligoodna lama muujiyo. Fure hawlgab ah wali wuu furaa sirta wixii uu sir-geliyay.</translation>
+    </message>
+    <message>
+        <source>Secret store</source>
+        <translation>Kaydka sirta</translation>
+    </message>
+    <message>
+        <source>Secret: encrypts and decrypts (the site key). Key pair: anyone with the public part encrypts, only this site decrypts. Signing: signatures.</source>
+        <translation>Sir: wuu sir-geliyaa wuuna furaa (furaha goobta). Lammaanaha furayaasha: qof kasta oo haya qaybta guud wuu sir-gelin karaa, kaliya goobtan ayaa furta. Saxiixid: saxiixyo.</translation>
+    </message>
+    <message>
+        <source>Self-test</source>
+        <translation>Is-tijaabin</translation>
+    </message>
+    <message>
+        <source>Setup</source>
+        <translation>Habeyn</translation>
+    </message>
+    <message>
+        <source>Shop encryption</source>
+        <translation>Sir-gelinta dukaanka</translation>
+    </message>
+    <message>
+        <source>Shop encryption of %siteaccess</source>
+        <translation>Sir-gelinta dukaanka ee %siteaccess</translation>
+    </message>
+    <message>
+        <source>Signing</source>
+        <translation>Saxiixid</translation>
+    </message>
+    <message>
+        <source>Site key</source>
+        <translation>Furaha goobta</translation>
+    </message>
+    <message>
+        <source>Siteaccess</source>
+        <translation>Gelitaanka goobta</translation>
+    </message>
+    <message>
+        <source>Siteaccesses</source>
+        <translation>Gelitaannada goobta</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Xaalad</translation>
+    </message>
+    <message>
+        <source>Switching off decrypts the stored orders of %siteaccess. Tick the confirmation to do it.</source>
+        <translation>Damintu waxay furtaa sirta dalabyada kaydsan ee %siteaccess. Calaamadee xaqiijinta si aad sidaas u sameyso.</translation>
+    </message>
+    <message>
+        <source>Switching on encrypts the existing orders too, in the background when the job queue runs. Payment gateways and order mails get the order before it is stored.</source>
+        <translation>Shididdu waxay sidoo kale sir-gelisaa dalabyada jira, gadaal markay safka shaqadu socoto. Albaabada lacag-bixinta iyo iimaylada dalabka waxay helaan dalabka ka hor inta aan la kaydin.</translation>
+    </message>
+    <message>
+        <source>Tables are missing</source>
+        <translation>Jadwallo ayaa maqan</translation>
+    </message>
+    <message>
+        <source>That is a private key. Paste only the public key; keep the private key to yourself.</source>
+        <translation>Kani waa fure gaar ah. Dhaji kaliya furaha guud; furaha gaarka ah naftaada u hay.</translation>
+    </message>
+    <message>
+        <source>The encryption system needs its tables and the secret store. ./console exp:upgrade --apply creates them, or:</source>
+        <translation>Nidaamka sir-gelintu wuxuu u baahan yahay jadwalladiisa iyo kaydka sirta. ./console exp:upgrade --apply ayaa sameeya, ama:</translation>
+    </message>
+    <message>
+        <source>The existing orders are rewritten in the background (Setup &gt; Job queue).</source>
+        <translation>Dalabyada jira waxaa dib loogu qoraa gadaal (Habeyn &gt; Safka shaqada).</translation>
+    </message>
+    <message>
+        <source>The key %id is retired: it still decrypts what it encrypted, nothing new is encrypted with it.</source>
+        <translation>Furaha %id waa hawlgab: wali wuu furaa wixii uu sir-geliyay, wax cusub lagama sir-geliyo.</translation>
+    </message>
+    <message>
+        <source>The key %id was added.</source>
+        <translation>Furaha %id waa lagu daray.</translation>
+    </message>
+    <message>
+        <source>The key %id was made. Its secret part is in the secret store: back up the secret store key with the database.</source>
+        <translation>Furaha %id waa la sameeyay. Qaybtiisa sirta ah waxay ku jirtaa kaydka sirta: kaydi nuqul furaha kaydka sirta oo la jira kaydka xogta.</translation>
+    </message>
+    <message>
+        <source>The key %id was revoked: nothing is encrypted to it any more.</source>
+        <translation>Furaha %id waa la baabi'iyay: wax dambe looma sir-geliyo.</translation>
+    </message>
+    <message>
+        <source>The key %key was made automatically. Every encrypted value depends on the secret store key (EXP_SECRET_KEY or var/secrets/exp_secret.key): keep a copy of it with every database backup, in a safe place of its own.</source>
+        <translation>Furaha %key si toos ah ayaa loo sameeyay. Qiime kasta oo sir-galsan wuxuu ku xiran yahay furaha kaydka sirta (EXP_SECRET_KEY ama var/secrets/exp_secret.key): hay nuqul ka mid ah kayd kasta oo xogta ah, meel ammaan ah oo gooni ah.</translation>
+    </message>
+    <message>
+        <source>The key could not be kept.</source>
+        <translation>Furaha lama hayn karin.</translation>
+    </message>
+    <message>
+        <source>The key could not be made: %reason</source>
+        <translation>Furaha lama samayn karin: %reason</translation>
+    </message>
+    <message>
+        <source>The key is backed up</source>
+        <translation>Furaha waa la kaydiyay nuqul</translation>
+    </message>
+    <message>
+        <source>The personal data of the orders of a shop siteaccess stored encrypted under its own key. Off by default; one switch per siteaccess.</source>
+        <translation>Xogta shakhsiga ah ee dalabyada gelitaanka goobta dukaanka ayaa loo kaydiyaa sir-galsan iyadoo la adeegsanayo furahiisa gaarka ah. Caadi ahaan waa dansan yahay; hal beddele gelitaan kasta oo goobta ah.</translation>
+    </message>
+    <message>
+        <source>The settings could not be written: %reason</source>
+        <translation>Dejinnada lama qori karin: %reason</translation>
+    </message>
+    <message>
+        <source>The shop encryption of %siteaccess was saved.</source>
+        <translation>Sir-gelinta dukaanka ee %siteaccess waa la kaydiyay.</translation>
+    </message>
+    <message>
+        <source>The siteaccess’s own key (made on first use)</source>
+        <translation>Furaha gaarka ah ee gelitaanka goobta (la sameeyo isticmaalka ugu horreeya)</translation>
+    </message>
+    <message>
+        <source>The table exp_encryption_audit is missing: ./console exp:upgrade --apply.</source>
+        <translation>Jadwalka exp_encryption_audit waa maqan yahay: ./console exp:upgrade --apply.</translation>
+    </message>
+    <message>
+        <source>The tables were created.</source>
+        <translation>Jadwallada waa la sameeyay.</translation>
+    </message>
+    <message>
+        <source>Tick the box beside the key to retire it.</source>
+        <translation>Calaamadee sanduuqa ku ag yaal furaha si aad hawlgab uga dhigto.</translation>
+    </message>
+    <message>
+        <source>Time</source>
+        <translation>Waqti</translation>
+    </message>
+    <message>
+        <source>Turned on with the Encrypt checkbox of the class edit. ./console exp:encryption:reencrypt --class-attribute=&lt;id&gt; --apply encrypts the values stored before.</source>
+        <translation>Waxaa lagu shidaa sanduuqa Sir-geli ee wax-ka-beddelka fasalka. ./console exp:encryption:reencrypt --class-attribute=&lt;id&gt; --apply ayaa sir-geliya qiimayaasha hore loo kaydiyay.</translation>
+    </message>
+    <message>
+        <source>User</source>
+        <translation>Isticmaale</translation>
+    </message>
+    <message>
+        <source>Uses</source>
+        <translation>Isticmaala</translation>
+    </message>
+    <message>
+        <source>Values</source>
+        <translation>Qiimayaal</translation>
+    </message>
+    <message>
+        <source>When</source>
+        <translation>Goorma</translation>
+    </message>
+    <message>
+        <source>Yes, retire %id</source>
+        <translation>Haa, hawlgab ka dhig %id</translation>
+    </message>
+    <message>
+        <source>You have no key yet.</source>
+        <translation>Weli fure ma lihid.</translation>
+    </message>
+    <message>
+        <source>Your password (verify it’s you)</source>
+        <translation>Erayga sirta ah (xaqiiji inaad adigu tahay)</translation>
+    </message>
+    <message>
+        <source>Your public keys: mail and values for you are encrypted to them, and only you can read them with your private key.</source>
+        <translation>Furayaashaada guud: iimaylka iyo qiimayaasha adiga laguu diro ayaa loogu sir-geliyaa, adiga oo keliya ayaana ku akhriyi kara furahaaga gaarka ah.</translation>
+    </message>
+    <message>
+        <source>active</source>
+        <translation>firfircoon</translation>
+    </message>
+    <message>
+        <source>and the table exp_encryption_audit</source>
+        <translation>iyo jadwalka exp_encryption_audit</translation>
+    </message>
+    <message>
+        <source>as rendered</source>
+        <translation>sida loo soo bandhigay</translation>
+    </message>
+    <message>
+        <source>available</source>
+        <translation>la heli karo</translation>
+    </message>
+    <message>
+        <source>cached like any page</source>
+        <translation>la kaydiyay sida bog kasta</translation>
+    </message>
+    <message>
+        <source>encrypted or notice</source>
+        <translation>sir-galsan ama ogeysiis</translation>
+    </message>
+    <message>
+        <source>exact match only</source>
+        <translation>kaliya isku-mid sax ah</translation>
+    </message>
+    <message>
+        <source>fail</source>
+        <translation>fashil</translation>
+    </message>
+    <message>
+        <source>kept</source>
+        <translation>la hayo</translation>
+    </message>
+    <message>
+        <source>kept by no cache</source>
+        <translation>kayd kasta ma hayo</translation>
+    </message>
+    <message>
+        <source>kept by the browser only</source>
+        <translation>biraawsarka oo keliya ayaa haya</translation>
+    </message>
+    <message>
+        <source>key file</source>
+        <translation>faylka furaha</translation>
+    </message>
+    <message>
+        <source>made on the first encryption</source>
+        <translation>la sameeyo sir-gelinta ugu horreysa</translation>
+    </message>
+    <message>
+        <source>missing</source>
+        <translation>maqan</translation>
+    </message>
+    <message>
+        <source>not available</source>
+        <translation>lama heli karo</translation>
+    </message>
+    <message>
+        <source>not indexed</source>
+        <translation>lama tusmeeyo</translation>
+    </message>
+    <message>
+        <source>off</source>
+        <translation>dansan</translation>
+    </message>
+    <message>
+        <source>off: nothing new is encrypted</source>
+        <translation>dansan: wax cusub lama sir-geliyo</translation>
+    </message>
+    <message>
+        <source>on</source>
+        <translation>shidan</translation>
+    </message>
+    <message>
+        <source>pass</source>
+        <translation>guul</translation>
+    </message>
+    <message>
+        <source>plain text</source>
+        <translation>qoraal cad</translation>
+    </message>
+    <message>
+        <source>ready</source>
+        <translation>diyaar</translation>
+    </message>
+    <message>
+        <source>retired</source>
+        <translation>hawlgab</translation>
+    </message>
+    <message>
+        <source>revoked</source>
+        <translation>la baabi'iyay</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/encryption</name>
+    <message>
+        <source>This value is encrypted. Sign in to read it: %url</source>
+        <translation>Qiimahan waa sir-galsan yahay. Gal si aad u akhrido: %url</translation>
+    </message>
+    <message>
+        <source>Your order %number was received. Its details are kept encrypted; read them after signing in: %url</source>
+        <translation>Dalabkaaga %number waa la helay. Faahfaahintiisa waxaa loo hayaa sir-galsan; akhri kadib markaad gasho: %url</translation>
     </message>
 </context>
 </TS>

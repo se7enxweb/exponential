@@ -65,6 +65,10 @@ RewriteRule (^|/)\.(?!well-known(/|$)) - [R=404,L]
 RewriteCond %{REQUEST_FILENAME} -f
 RewriteRule ^.+/[^/]+\.(php[0-9]?|phtml|phar)$ - [R=404,L]
 RewriteRule ^api/ index_rest.php [L]
+# Well-known-URIs (RFC 8615), die keine Datei sind, gehen an den REST-Kernel; er beantwortet die Namen von
+# rest.ini [WellKnownSettings] Map[] (die OAuth-Metadaten, RFC 8414, und die von Erweiterungen), sonst 404
+RewriteCond %{SCRIPT_FILENAME} !-f
+RewriteRule ^\.well-known/[^/]+$ index_rest.php [L]
 RewriteRule ^index_rest\.php - [L]
 # Der SOAP-Server (settings/soap.ini EnableSOAP=true) ist seit Exponential
 # 6.0.15 index_soap.php; soap.php, sein alter Name, leitet nur noch weiter.

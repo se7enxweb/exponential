@@ -92,6 +92,9 @@ class Edit extends \Exponential\Runnable\ModuleView
         if ( $http->hasPostVariable( 'DiscardButton' ) )
         {
             $http->removeSessionVariable( 'ClassCanStoreTicket' );
+            // the "Encrypt" settings of the discarded draft go with it (expEncryption)
+            if ( class_exists( 'expEncryptionAttributeSettings' ) )
+                \expEncryptionAttributeSettings::discardDraft( $ClassID );
             $class->setVersion( \eZContentClass::VERSION_STATUS_TEMPORARY );
             $class->remove( true, \eZContentClass::VERSION_STATUS_TEMPORARY );
             \eZContentClassClassGroup::removeClassMembers( $ClassID, \eZContentClass::VERSION_STATUS_TEMPORARY );
@@ -266,6 +269,7 @@ class Edit extends \Exponential\Runnable\ModuleView
         $res->setKeys( array( array( 'class', $class->attribute( 'id' ) ) ) ); // Class ID
         $tpl->setVariable( 'http', $http );
         $tpl->setVariable( 'validation', $validation );
+        $tpl->setVariable( 'contract_removals', self::contractRemovals( $class, $attributes ) );
         $tpl->setVariable( 'can_store', $canStore );
         $tpl->setVariable( 'require_fixup', $requireFixup );
         $tpl->setVariable( 'module', $Module );
@@ -987,6 +991,38 @@ class Edit extends \Exponential\Runnable\ModuleView
     }
 
     /**
+     * The attributes of the defined class that the draft no longer has, when the class is part of the contract of the
+     * APIs: storing the draft takes them out of the class, and they stay in the contract only as deprecated fields that
+     * read null until the next release (expContentApiRetiredFields). The edit page warns before OK is pressed.
+     *
+     * @param \eZContentClass $class the draft
+     * @param \eZContentClassAttribute[] $attributes the attributes of the draft
+     * @return string[] attribute identifiers
+     */
+    protected static function contractRemovals( $class, $attributes )
+    {
+        if ( !class_exists( '\expContentApiRetiredFields' ) || !$class instanceof \eZContentClass )
+            return array();
+        try
+        {
+            if ( !\expContentApiRetiredFields::classInContract( (string)$class->attribute( 'identifier' ) ) )
+                return array();
+            $defined = array();
+            foreach ( (array)\eZContentClassAttribute::fetchFilteredList( array( 'contentclass_id' => (int)$class->attribute( 'id' ),
+                                                                                 'version' => \eZContentClass::VERSION_STATUS_DEFINED ) ) as $definedAttribute )
+                $defined[(string)$definedAttribute->attribute( 'identifier' )] = (string)$definedAttribute->attribute( 'name' );
+            $draft = array();
+            foreach ( (array)$attributes as $attribute )
+                $draft[] = (string)$attribute->attribute( 'identifier' );
+            return \expContentApiRetiredFields::pendingRemovals( (string)$class->attribute( 'identifier' ), $defined, $draft, true );
+        }
+        catch ( \Throwable $e )
+        {
+            return array();
+        }
+    }
+
+    /**
      * Part of run(), moved here unchanged (#207 stage 6); run()'s variables are passed by reference.
      */
     protected function removeSelectedAttributes( &$http, &$validation, &$attributes, &$dataType )
@@ -1029,6 +1065,8 @@ class Edit extends \Exponential\Runnable\ModuleView
                 if ( $dataType = $attribute->dataType() )
                 {
                     $dataType->fetchClassAttributeHTTPInput( $http, 'ContentClass', $attribute );
+                    // the "Encrypt" checkbox of the attribute (expEncryption), for every datatype that supports it
+                    $dataType->fetchClassAttributeEncryptionHTTPInput( $http, 'ContentClass', $attribute );
                 }
                 else
                 {

@@ -13,10 +13,25 @@ describes every content class, and the generator turns it into TypeScript.
 
 Replace `https://www.example.com` with your site everywhere below.
 
-## 1. Switch headless on (once, on the site, about 1 minute)
+## 0. The fastest way: the starter
 
-Headless is off by default. One command switches on the GraphQL API and the REST API together, allows your local
-front ends to call it from a browser (CORS), and makes an API key for the code generator:
+`create-exponentialcms` makes a ready React or Astro project for your site, with the types generated from its
+contract. It walks through the same steps as this page, in one command:
+
+```bash
+npm create exponentialcms@latest -- my-site --framework react --url https://www.example.com --siteaccess site --yes
+# or: --framework astro
+cd my-site && npm install && npm run dev
+```
+
+Read on to see what it does, step by step. The [headless contract](headless-contract.md) explains what the types are
+generated from.
+
+## 1. Prepare the site (once, on the site, about 1 minute)
+
+Headless is on by default in 6.0.15: the GraphQL API, the REST API and the contract answer in every siteaccess, and
+anonymous requests read the public contract. One command allows your local front ends to call it from a browser
+(CORS) and makes an API key for the code generator:
 
 ```bash
 ./console exp:graphql:enable --siteaccess=site \

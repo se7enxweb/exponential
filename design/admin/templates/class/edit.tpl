@@ -69,6 +69,13 @@
 </div>
 {/if}
 
+{if $contract_removals|count}
+<div class="a4-notice is-warn" role="status">
+    <p><strong>{'Removing fields changes the API contract.'|i18n( 'design/admin/class/edit' )}</strong> {'When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:'|i18n( 'design/admin/class/edit' )}</p>
+    <ul>{foreach $contract_removals as $removed_identifier}<li>{$removed_identifier|wash}</li>{/foreach}</ul>
+</div>
+{/if}
+
 <div class="a4-toolbar">
     {def $locale = fetch( 'content', 'locale', hash( 'locale_code', $language_code ) )}
     <p class="a4-meta">{'Last modified'|i18n( 'design/admin/class/edit' )}: {$class.modified|l10n( shortdatetime )}{if $class.modifier.contentobject}, {$class.modifier.contentobject.name|wash}{/if}
@@ -207,6 +214,19 @@
     <label class="a4-check is-off" title="{'The <%datatype_name> datatype cannot be used as an information collector.'|i18n( 'design/admin/class/edit',, hash( '%datatype_name', $Attributes.item.data_type.information.name ) )|wash}"><input type="checkbox" id="ContentAttribute_is_information_collector_{$Attributes.item.id}" name="ContentAttribute_is_information_collector_checked[{$Attributes.item.id}]" value="" disabled="disabled" /> {'Information collector'|i18n( 'design/admin/class/edit' )}</label>
     {/if}
     <label class="a4-check{if $Attributes.item.data_type.properties.translation_allowed|not} is-off{/if}" title="{'Use this checkbox for attributes that contain non-translatable content.'|i18n( 'design/admin/class/edit' )|wash}"><input type="checkbox" id="ContentAttribute_can_translate_{$Attributes.item.id}" name="ContentAttribute_can_translate_checked[{$Attributes.item.id}]" value="{$Attributes.item.id}"{if or( $Attributes.item.can_translate|eq( 0 ), $Attributes.item.data_type.properties.translation_allowed|not )} checked="checked"{/if}{if $Attributes.item.data_type.properties.translation_allowed|not} disabled="disabled"{/if} /> {'Disable translation'|i18n( 'design/admin/class/edit' )}</label>
+    {if $Attributes.item.data_type.is_encryptable}
+    {def $exp_encryption=$Attributes.item.encryption}
+    <input type="hidden" name="ContentAttribute_exp_encrypt_exists[{$Attributes.item.id}]" value="1" />
+    <label class="a4-check" title="{'Store the values of this attribute encrypted. Only users with the policy encryption/decrypt see them; search, sorting and object names do not use them.'|i18n( 'design/admin/class/edit' )|wash}"><input type="checkbox" id="ContentAttribute_exp_encrypt_{$Attributes.item.id}" name="ContentAttribute_exp_encrypt_checked[{$Attributes.item.id}]" value="{$Attributes.item.id}"{if $exp_encryption.enabled} checked="checked"{/if} /> {'Encrypt'|i18n( 'design/admin/class/edit' )}</label>
+    <label class="a4-check" for="ContentAttribute_exp_encrypt_search_{$Attributes.item.id}" title="{'What the search index gets of an encrypted value.'|i18n( 'design/admin/class/edit' )|wash}">{'Search'|i18n( 'design/admin/class/edit' )}
+        <select id="ContentAttribute_exp_encrypt_search_{$Attributes.item.id}" name="ContentAttribute_exp_encrypt_search[{$Attributes.item.id}]">
+            <option value="none"{if $exp_encryption.search|eq( 'none' )} selected="selected"{/if}>{'Not indexed'|i18n( 'design/admin/class/edit' )}</option>
+            <option value="blind"{if $exp_encryption.search|eq( 'blind' )} selected="selected"{/if}>{'Exact match only'|i18n( 'design/admin/class/edit' )}</option>
+            <option value="plain"{if $exp_encryption.search|eq( 'plain' )} selected="selected"{/if}>{'Plain text (the index is not encrypted)'|i18n( 'design/admin/class/edit' )}</option>
+        </select>
+    </label>
+    {undef $exp_encryption}
+    {/if}
 </div>
 
 <div class="a4-class-datatype">{class_attribute_edit_gui class_attribute=$Attributes.item}</div>

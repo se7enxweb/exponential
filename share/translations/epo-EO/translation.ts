@@ -668,6 +668,42 @@
         <source>OK stores the class and updates its objects; Apply stores it and keeps the form open; Cancel throws away the changes and goes back to the page you came from.</source>
         <translation>Bone konservas la klason kaj ĝisdatigas ĝiajn objektojn; Apliki konservas ĝin kaj lasas la formularon malfermita; Nuligi forĵetas la ŝanĝojn kaj revenas al la paĝo, de kie vi venis.</translation>
     </message>
+    <message>
+        <source>Removing fields changes the API contract.</source>
+        <translation>Forigo de kampoj ŝanĝas la API-kontrakton.</translation>
+    </message>
+    <message>
+        <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
+        <translation>Kiam vi premas Bone, ĉi tiuj kampoj forlasas la klason. Klientoj de la enhava API kaj de GraphQL konservas ilin kiel malrekomenditajn kampojn, kiuj legas null ĝis la venonta eldono, poste ili malaperas:</translation>
+    </message>
+    <message>
+        <source>Encrypt</source>
+        <translation>Ĉifri</translation>
+    </message>
+    <message>
+        <source>Exact match only</source>
+        <translation>Nur preciza kongruo</translation>
+    </message>
+    <message>
+        <source>Not indexed</source>
+        <translation>Ne indeksita</translation>
+    </message>
+    <message>
+        <source>Plain text (the index is not encrypted)</source>
+        <translation>Plata teksto (la indekso ne estas ĉifrita)</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Serĉo</translation>
+    </message>
+    <message>
+        <source>Store the values of this attribute encrypted. Only users with the policy encryption/decrypt see them; search, sorting and object names do not use them.</source>
+        <translation>Konservi la valorojn de ĉi tiu atributo ĉifritaj. Nur uzantoj kun la politiko encryption/decrypt vidas ilin; serĉo, ordigo kaj objektonomoj ne uzas ilin.</translation>
+    </message>
+    <message>
+        <source>What the search index gets of an encrypted value.</source>
+        <translation>Kion la serĉindekso ricevas el ĉifrita valoro.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>
@@ -15528,6 +15564,14 @@ Noto: La pakoj ne estos malinstalitaj.</translation>
     <message>
         <source>What the installation reports to install.exponential.earth, the last report, and the switch.</source>
         <translation>Kion la instalaĵo raportas al install.exponential.earth, la lasta raporto kaj la ŝaltilo.</translation>
+    </message>
+    <message>
+        <source>Encrypted attributes and form submissions, the keys, the drivers, the self-test and the audit.</source>
+        <translation>Ĉifritaj atributoj kaj formularaj sendaĵoj, la ŝlosiloj, la peliloj, la memtesto kaj la kontrolprotokolo.</translation>
+    </message>
+    <message>
+        <source>Encryption</source>
+        <translation>Ĉifrado</translation>
     </message>
 </context>
 <context>
@@ -55178,6 +55222,14 @@ vian konton.</translation>
         <source>The application %application_name% has requested access to this website on your behalf.</source>
         <translation>La aplikaĵo %application_name% petis aliron al ĉi tiu retejo en via nomo.</translation>
     </message>
+    <message>
+        <source>After you authorize it, you are sent back to %target.</source>
+        <translation>Post kiam vi rajtigis ĝin, vi estos resendita al %target.</translation>
+    </message>
+    <message>
+        <source>an app on this device</source>
+        <translation>aplikaĵo en ĉi tiu aparato</translation>
+    </message>
 </context>
 <context>
     <name>extension/oauth/authorize</name>
@@ -62145,6 +62197,42 @@ Vi devos ŝanĝi la klason de la nodo per la interŝanĝa funkcio.</translation>
         <source>The endpoint URI must be an absolute address, such as https://app.example.com/callback.</source>
         <translation>La URI de la finpunkto devas esti absoluta adreso, ekzemple https://app.example.com/callback.</translation>
     </message>
+    <message>
+        <source>Client type</source>
+        <translation>Tipo de kliento</translation>
+    </message>
+    <message>
+        <source>Confidential: a server application that keeps a client secret</source>
+        <translation>Konfidenca: servila aplikaĵo, kiu konservas sekreton de kliento</translation>
+    </message>
+    <message>
+        <source>Public: a mobile, desktop or browser application without a secret</source>
+        <translation>Publika: poŝaparata, labortabla aŭ retumila aplikaĵo sen sekreto</translation>
+    </message>
+    <message>
+        <source>A public client has no secret and must sign users in with PKCE (S256). Choose it for apps installed on devices and for single-page web applications. The type cannot be changed later.</source>
+        <translation>Publika kliento ne havas sekreton kaj devas ensalutigi uzantojn per PKCE (S256). Elektu ĝin por aplikaĵoj instalitaj en aparatoj kaj por unupaĝaj retaplikaĵoj. La tipo ne povas esti ŝanĝita poste.</translation>
+    </message>
+    <message>
+        <source>Leave empty for a random identifier. A public application that is the same everywhere, such as the Exponential App, uses a fixed one (exponential-app): 3 to 64 letters, digits, dots, hyphens or underscores.</source>
+        <translation>Lasu malplena por hazarda identigilo. Publika aplikaĵo, kiu estas sama ĉie, kiel la Exponential App, uzas fiksan (exponential-app): 3 ĝis 64 literoj, ciferoj, punktoj, streketoj aŭ substrekoj.</translation>
+    </message>
+    <message>
+        <source>Redirect URIs</source>
+        <translation>Alidirektaj URI-oj</translation>
+    </message>
+    <message>
+        <source>One address per line. Authorization codes and tokens are only ever sent to one of these addresses, compared exactly; an http address on 127.0.0.1 or [::1] matches with any port (desktop applications). A public client may use https, a loopback address or a scheme in reverse domain order, such as com.example.app:/oauth/callback.</source>
+        <translation>Unu adreso po linio. Rajtigaj kodoj kaj ĵetonoj estas senditaj nur al unu el ĉi tiuj adresoj, komparataj ekzakte; http-adreso ĉe 127.0.0.1 aŭ [::1] kongruas kun ajna pordo (labortablaj aplikaĵoj). Publika kliento rajtas uzi https, cirkuitan adreson aŭ skemon en inversa domajna ordo, ekzemple com.example.app:/oauth/callback.</translation>
+    </message>
+    <message>
+        <source>None: a public client (PKCE with S256)</source>
+        <translation>Neniu: publika kliento (PKCE kun S256)</translation>
+    </message>
+    <message>
+        <source>Name the application, choose its type and give the addresses it receives users back at after they authorized it. Its client identifier and, for a confidential client, its secret are made when you store it, and shown on its page.</source>
+        <translation>Nomu la aplikaĵon, elektu ĝian tipon kaj donu la adresojn, al kiuj ĝi resendas uzantojn post kiam ili rajtigis ĝin. Ĝia identigilo de kliento kaj, por konfidenca kliento, ĝia sekreto estas kreitaj kiam vi konservas ĝin, kaj montrataj en ĝia paĝo.</translation>
+    </message>
 </context>
 <context>
     <name>design/standard/apikey</name>
@@ -62419,6 +62507,22 @@ Vi devos ŝanĝi la klason de la nodo per la interŝanĝa funkcio.</translation>
     <message>
         <source>The key "%name" is revoked. Requests with it are refused from now on.</source>
         <translation>La ŝlosilo "%name" estas revokita. Petoj kun ĝi estas rifuzataj ekde nun.</translation>
+    </message>
+    <message>
+        <source>Content classes</source>
+        <translation>Enhavoklasoj</translation>
+    </message>
+    <message>
+        <source>Sections</source>
+        <translation>Sekcioj</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every class you may read. Chosen: only these, in every API and in the contract the key reads.</source>
+        <translation>Nenio elektita: la ŝlosilo atingas ĉiun klason, kiun vi rajtas legi. Elektitaj: nur ĉi tiuj, en ĉiu API kaj en la kontrakto, kiun la ŝlosilo legas.</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every section you may read. Chosen: only content in these sections.</source>
+        <translation>Nenio elektita: la ŝlosilo atingas ĉiun sekcion, kiun vi rajtas legi. Elektitaj: nur enhavo en ĉi tiuj sekcioj.</translation>
     </message>
 </context>
 <context>
@@ -87925,6 +88029,580 @@ Vi devos ŝanĝi la klason de la nodo per la interŝanĝa funkcio.</translation>
     <message>
         <source>The setting could not be written to %file.</source>
         <translation>La agordo ne povis esti skribita al %file.</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/encryption</name>
+    <message>
+        <source>%count checks failed</source>
+        <translation>%count kontroloj malsukcesis</translation>
+    </message>
+    <message>
+        <source>%count orders wait: ./console exp:encryption:shop:reencrypt --shop=%siteaccess --apply</source>
+        <translation>%count mendoj atendas: ./console exp:encryption:shop:reencrypt --shop=%siteaccess --apply</translation>
+    </message>
+    <message>
+        <source>%count orders were rewritten.</source>
+        <translation>%count mendoj estis reskribitaj.</translation>
+    </message>
+    <message>
+        <source>%count records</source>
+        <translation>%count registroj</translation>
+    </message>
+    <message>
+        <source>%days days</source>
+        <translation>%days tagoj</translation>
+    </message>
+    <message>
+        <source>A notice with a link</source>
+        <translation>Avizo kun ligilo</translation>
+    </message>
+    <message>
+        <source>Account data: name, e-mail, addresses, phone, company, VAT id</source>
+        <translation>Kontodatumoj: nomo, retpoŝto, adresoj, telefono, firmao, AVI-numero</translation>
+    </message>
+    <message>
+        <source>Add a public key</source>
+        <translation>Aldoni publikan ŝlosilon</translation>
+    </message>
+    <message>
+        <source>Add the key</source>
+        <translation>Aldoni la ŝlosilon</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Ĉiuj</translation>
+    </message>
+    <message>
+        <source>An OpenPGP public key block, an SSH public key line (ssh-ed25519 or ssh-rsa) or an X.509 certificate (PEM). Never a private key.</source>
+        <translation>OpenPGP-publikŝlosila bloko, SSH-publikŝlosila linio (ssh-ed25519 aŭ ssh-rsa) aŭ X.509-atestilo (PEM). Neniam privata ŝlosilo.</translation>
+    </message>
+    <message>
+        <source>As rendered</source>
+        <translation>Kiel prezentite</translation>
+    </message>
+    <message>
+        <source>Attribute</source>
+        <translation>Atributo</translation>
+    </message>
+    <message>
+        <source>Audit</source>
+        <translation>Kontrolprotokolo</translation>
+    </message>
+    <message>
+        <source>Back up the secret store key</source>
+        <translation>Savkopiu la ŝlosilon de la sekreta deponejo</translation>
+    </message>
+    <message>
+        <source>Check</source>
+        <translation>Kontrolo</translation>
+    </message>
+    <message>
+        <source>Choose a driver and a kind of key.</source>
+        <translation>Elektu pelilon kaj specon de ŝlosilo.</translation>
+    </message>
+    <message>
+        <source>Choose the kind of key and paste its public part.</source>
+        <translation>Elektu la specon de ŝlosilo kaj algluu ĝian publikan parton.</translation>
+    </message>
+    <message>
+        <source>Class</source>
+        <translation>Klaso</translation>
+    </message>
+    <message>
+        <source>Class attributes, form submissions and values of extensions stored encrypted, readable only with the policy encryption/decrypt. The keys live in the secret store.</source>
+        <translation>Klasatributoj, formularaj sendaĵoj kaj valoroj de kromprogramoj konservataj ĉifritaj, legeblaj nur kun la politiko encryption/decrypt. La ŝlosiloj loĝas en la sekreta deponejo.</translation>
+    </message>
+    <message>
+        <source>Context</source>
+        <translation>Kunteksto</translation>
+    </message>
+    <message>
+        <source>Create the tables</source>
+        <translation>Krei la tabelojn</translation>
+    </message>
+    <message>
+        <source>Default driver</source>
+        <translation>Defaŭlta pelilo</translation>
+    </message>
+    <message>
+        <source>Detail</source>
+        <translation>Detalo</translation>
+    </message>
+    <message>
+        <source>Does</source>
+        <translation>Faras</translation>
+    </message>
+    <message>
+        <source>Driver</source>
+        <translation>Pelilo</translation>
+    </message>
+    <message>
+        <source>Drivers</source>
+        <translation>Peliloj</translation>
+    </message>
+    <message>
+        <source>E-mail search</source>
+        <translation>Retpoŝta serĉo</translation>
+    </message>
+    <message>
+        <source>Encrypt the orders of this siteaccess</source>
+        <translation>Ĉifri la mendojn de ĉi tiu retejaliro</translation>
+    </message>
+    <message>
+        <source>Encrypted class attributes</source>
+        <translation>Ĉifritaj klasatributoj</translation>
+    </message>
+    <message>
+        <source>Encryption</source>
+        <translation>Ĉifrado</translation>
+    </message>
+    <message>
+        <source>Encryption audit</source>
+        <translation>Ĉifrada kontrolprotokolo</translation>
+    </message>
+    <message>
+        <source>Enter your password to change the shop encryption.</source>
+        <translation>Entajpu vian pasvorton por ŝanĝi la butikan ĉifradon.</translation>
+    </message>
+    <message>
+        <source>Every check passed</source>
+        <translation>Ĉiu kontrolo sukcesis</translation>
+    </message>
+    <message>
+        <source>Exact match only (customer list and lookups keep working)</source>
+        <translation>Nur preciza kongruo (la klientlisto kaj serĉoj plu funkcias)</translation>
+    </message>
+    <message>
+        <source>Extra data of the account handler</source>
+        <translation>Kromaj datumoj de la kontotraktilo</translation>
+    </message>
+    <message>
+        <source>Fields</source>
+        <translation>Kampoj</translation>
+    </message>
+    <message>
+        <source>Fingerprint</source>
+        <translation>Fingrospuro</translation>
+    </message>
+    <message>
+        <source>Id</source>
+        <translation>ID</translation>
+    </message>
+    <message>
+        <source>If I switch it off: yes, decrypt the stored orders of this siteaccess</source>
+        <translation>Se mi malŝaltas ĝin: jes, malĉifri la konservitajn mendojn de ĉi tiu retejaliro</translation>
+    </message>
+    <message>
+        <source>Key</source>
+        <translation>Ŝlosilo</translation>
+    </message>
+    <message>
+        <source>Key pair</source>
+        <translation>Ŝlosilparo</translation>
+    </message>
+    <message>
+        <source>Keys</source>
+        <translation>Ŝlosiloj</translation>
+    </message>
+    <message>
+        <source>Keys made, settings changed, values re-encrypted, and a summary of the decryptions of each request. Never a value, a key or an envelope. The same lines are in %file.</source>
+        <translation>Ŝlosiloj faritaj, agordoj ŝanĝitaj, valoroj reĉifritaj, kaj resumo de la malĉifradoj de ĉiu peto. Neniam valoro, ŝlosilo aŭ koverto. La samaj linioj estas en %file.</translation>
+    </message>
+    <message>
+        <source>Kind</source>
+        <translation>Speco</translation>
+    </message>
+    <message>
+        <source>Label</source>
+        <translation>Etikedo</translation>
+    </message>
+    <message>
+        <source>Made</source>
+        <translation>Farita</translation>
+    </message>
+    <message>
+        <source>Make a key</source>
+        <translation>Fari ŝlosilon</translation>
+    </message>
+    <message>
+        <source>Make the key</source>
+        <translation>Fari la ŝlosilon</translation>
+    </message>
+    <message>
+        <source>My encryption keys</source>
+        <translation>Miaj ĉifraj ŝlosiloj</translation>
+    </message>
+    <message>
+        <source>No class attribute is encrypted yet.</source>
+        <translation>Ankoraŭ neniu klasatributo estas ĉifrita.</translation>
+    </message>
+    <message>
+        <source>No key yet. The site key is made on the first encryption.</source>
+        <translation>Ankoraŭ neniu ŝlosilo. La reteja ŝlosilo estas farata ĉe la unua ĉifrado.</translation>
+    </message>
+    <message>
+        <source>No record yet.</source>
+        <translation>Ankoraŭ neniu registro.</translation>
+    </message>
+    <message>
+        <source>Not a public key of that kind.</source>
+        <translation>Ne publika ŝlosilo de tiu speco.</translation>
+    </message>
+    <message>
+        <source>Not kept</source>
+        <translation>Ne konservita</translation>
+    </message>
+    <message>
+        <source>Noted: the secret store key is backed up.</source>
+        <translation>Notite: la ŝlosilo de la sekreta deponejo estas savkopiita.</translation>
+    </message>
+    <message>
+        <source>Operation</source>
+        <translation>Operacio</translation>
+    </message>
+    <message>
+        <source>Option texts of basket and order items (e.g. an engraving)</source>
+        <translation>Opciaj tekstoj de korbaj kaj mendaj eroj (ekz. gravuraĵo)</translation>
+    </message>
+    <message>
+        <source>Order mails</source>
+        <translation>Mendaj retleteroj</translation>
+    </message>
+    <message>
+        <source>Order mails to receivers without a key</source>
+        <translation>Mendaj retleteroj al ricevantoj sen ŝlosilo</translation>
+    </message>
+    <message>
+        <source>Owner</source>
+        <translation>Posedanto</translation>
+    </message>
+    <message>
+        <source>PHP</source>
+        <translation>PHP</translation>
+    </message>
+    <message>
+        <source>Pages with decrypted values</source>
+        <translation>Paĝoj kun malĉifritaj valoroj</translation>
+    </message>
+    <message>
+        <source>Public key</source>
+        <translation>Publika ŝlosilo</translation>
+    </message>
+    <message>
+        <source>Remove personal data after (days, 0: keep)</source>
+        <translation>Forigi personajn datumojn post (tagoj, 0: konservi)</translation>
+    </message>
+    <message>
+        <source>Result</source>
+        <translation>Rezulto</translation>
+    </message>
+    <message>
+        <source>Retention</source>
+        <translation>Retenado</translation>
+    </message>
+    <message>
+        <source>Retire</source>
+        <translation>Emeritigi</translation>
+    </message>
+    <message>
+        <source>Revoke</source>
+        <translation>Revoki</translation>
+    </message>
+    <message>
+        <source>Run the self-test</source>
+        <translation>Ruli la memteston</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Konservi</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Serĉo</translation>
+    </message>
+    <message>
+        <source>Secret</source>
+        <translation>Sekreto</translation>
+    </message>
+    <message>
+        <source>Secret parts are in the secret store and never shown. A retired key still decrypts what it encrypted.</source>
+        <translation>Sekretaj partoj estas en la sekreta deponejo kaj neniam montrataj. Emeritigita ŝlosilo plu malĉifras tion, kion ĝi ĉifris.</translation>
+    </message>
+    <message>
+        <source>Secret store</source>
+        <translation>Sekreta deponejo</translation>
+    </message>
+    <message>
+        <source>Secret: encrypts and decrypts (the site key). Key pair: anyone with the public part encrypts, only this site decrypts. Signing: signatures.</source>
+        <translation>Sekreto: ĉifras kaj malĉifras (la reteja ŝlosilo). Ŝlosilparo: ĉiu kun la publika parto ĉifras, nur ĉi tiu retejo malĉifras. Subskribado: subskriboj.</translation>
+    </message>
+    <message>
+        <source>Self-test</source>
+        <translation>Memtesto</translation>
+    </message>
+    <message>
+        <source>Setup</source>
+        <translation>Agordado</translation>
+    </message>
+    <message>
+        <source>Shop encryption</source>
+        <translation>Butika ĉifrado</translation>
+    </message>
+    <message>
+        <source>Shop encryption of %siteaccess</source>
+        <translation>Butika ĉifrado de %siteaccess</translation>
+    </message>
+    <message>
+        <source>Signing</source>
+        <translation>Subskribado</translation>
+    </message>
+    <message>
+        <source>Site key</source>
+        <translation>Reteja ŝlosilo</translation>
+    </message>
+    <message>
+        <source>Siteaccess</source>
+        <translation>Retejaliro</translation>
+    </message>
+    <message>
+        <source>Siteaccesses</source>
+        <translation>Retejaliroj</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Stato</translation>
+    </message>
+    <message>
+        <source>Switching off decrypts the stored orders of %siteaccess. Tick the confirmation to do it.</source>
+        <translation>Malŝalto malĉifras la konservitajn mendojn de %siteaccess. Marku la konfirmon por fari ĝin.</translation>
+    </message>
+    <message>
+        <source>Switching on encrypts the existing orders too, in the background when the job queue runs. Payment gateways and order mails get the order before it is stored.</source>
+        <translation>Ŝalto ankaŭ ĉifras la ekzistantajn mendojn, fone kiam la laborvico ruliĝas. Pagkanaloj kaj mendaj retleteroj ricevas la mendon antaŭ ol ĝi estas konservita.</translation>
+    </message>
+    <message>
+        <source>Tables are missing</source>
+        <translation>Mankas tabeloj</translation>
+    </message>
+    <message>
+        <source>That is a private key. Paste only the public key; keep the private key to yourself.</source>
+        <translation>Tio estas privata ŝlosilo. Algluu nur la publikan ŝlosilon; tenu la privatan ŝlosilon por vi mem.</translation>
+    </message>
+    <message>
+        <source>The encryption system needs its tables and the secret store. ./console exp:upgrade --apply creates them, or:</source>
+        <translation>La ĉifra sistemo bezonas siajn tabelojn kaj la sekretan deponejon. ./console exp:upgrade --apply kreas ilin, aŭ:</translation>
+    </message>
+    <message>
+        <source>The existing orders are rewritten in the background (Setup &gt; Job queue).</source>
+        <translation>La ekzistantaj mendoj estas reskribataj fone (Agordado &gt; Laborvico).</translation>
+    </message>
+    <message>
+        <source>The key %id is retired: it still decrypts what it encrypted, nothing new is encrypted with it.</source>
+        <translation>La ŝlosilo %id estas emeritigita: ĝi plu malĉifras tion, kion ĝi ĉifris, nenio nova estas ĉifrata per ĝi.</translation>
+    </message>
+    <message>
+        <source>The key %id was added.</source>
+        <translation>La ŝlosilo %id estis aldonita.</translation>
+    </message>
+    <message>
+        <source>The key %id was made. Its secret part is in the secret store: back up the secret store key with the database.</source>
+        <translation>La ŝlosilo %id estis farita. Ĝia sekreta parto estas en la sekreta deponejo: savkopiu la ŝlosilon de la sekreta deponejo kun la datumbazo.</translation>
+    </message>
+    <message>
+        <source>The key %id was revoked: nothing is encrypted to it any more.</source>
+        <translation>La ŝlosilo %id estis revokita: nenio plu estas ĉifrata por ĝi.</translation>
+    </message>
+    <message>
+        <source>The key %key was made automatically. Every encrypted value depends on the secret store key (EXP_SECRET_KEY or var/secrets/exp_secret.key): keep a copy of it with every database backup, in a safe place of its own.</source>
+        <translation>La ŝlosilo %key estis farita aŭtomate. Ĉiu ĉifrita valoro dependas de la ŝlosilo de la sekreta deponejo (EXP_SECRET_KEY aŭ var/secrets/exp_secret.key): tenu kopion de ĝi kun ĉiu datumbaza savkopio, en propra sekura loko.</translation>
+    </message>
+    <message>
+        <source>The key could not be kept.</source>
+        <translation>La ŝlosilo ne povis esti konservita.</translation>
+    </message>
+    <message>
+        <source>The key could not be made: %reason</source>
+        <translation>La ŝlosilo ne povis esti farita: %reason</translation>
+    </message>
+    <message>
+        <source>The key is backed up</source>
+        <translation>La ŝlosilo estas savkopiita</translation>
+    </message>
+    <message>
+        <source>The personal data of the orders of a shop siteaccess stored encrypted under its own key. Off by default; one switch per siteaccess.</source>
+        <translation>La personaj datumoj de la mendoj de butika retejaliro konservataj ĉifritaj per ĝia propra ŝlosilo. Defaŭlte malŝaltita; unu ŝaltilo por ĉiu retejaliro.</translation>
+    </message>
+    <message>
+        <source>The settings could not be written: %reason</source>
+        <translation>La agordoj ne povis esti skribitaj: %reason</translation>
+    </message>
+    <message>
+        <source>The shop encryption of %siteaccess was saved.</source>
+        <translation>La butika ĉifrado de %siteaccess estis konservita.</translation>
+    </message>
+    <message>
+        <source>The siteaccess’s own key (made on first use)</source>
+        <translation>La propra ŝlosilo de la retejaliro (farata ĉe unua uzo)</translation>
+    </message>
+    <message>
+        <source>The table exp_encryption_audit is missing: ./console exp:upgrade --apply.</source>
+        <translation>Mankas la tabelo exp_encryption_audit: ./console exp:upgrade --apply.</translation>
+    </message>
+    <message>
+        <source>The tables were created.</source>
+        <translation>La tabeloj estis kreitaj.</translation>
+    </message>
+    <message>
+        <source>Tick the box beside the key to retire it.</source>
+        <translation>Marku la skatolon apud la ŝlosilo por emeritigi ĝin.</translation>
+    </message>
+    <message>
+        <source>Time</source>
+        <translation>Tempo</translation>
+    </message>
+    <message>
+        <source>Turned on with the Encrypt checkbox of the class edit. ./console exp:encryption:reencrypt --class-attribute=&lt;id&gt; --apply encrypts the values stored before.</source>
+        <translation>Ŝaltata per la markobutono Ĉifri en la klasredaktado. ./console exp:encryption:reencrypt --class-attribute=&lt;id&gt; --apply ĉifras la antaŭe konservitajn valorojn.</translation>
+    </message>
+    <message>
+        <source>User</source>
+        <translation>Uzanto</translation>
+    </message>
+    <message>
+        <source>Uses</source>
+        <translation>Uzas</translation>
+    </message>
+    <message>
+        <source>Values</source>
+        <translation>Valoroj</translation>
+    </message>
+    <message>
+        <source>When</source>
+        <translation>Kiam</translation>
+    </message>
+    <message>
+        <source>Yes, retire %id</source>
+        <translation>Jes, emeritigi %id</translation>
+    </message>
+    <message>
+        <source>You have no key yet.</source>
+        <translation>Vi ankoraŭ ne havas ŝlosilon.</translation>
+    </message>
+    <message>
+        <source>Your password (verify it’s you)</source>
+        <translation>Via pasvorto (konfirmu, ke estas vi)</translation>
+    </message>
+    <message>
+        <source>Your public keys: mail and values for you are encrypted to them, and only you can read them with your private key.</source>
+        <translation>Viaj publikaj ŝlosiloj: retpoŝto kaj valoroj por vi estas ĉifrataj por ili, kaj nur vi povas legi ilin per via privata ŝlosilo.</translation>
+    </message>
+    <message>
+        <source>active</source>
+        <translation>aktiva</translation>
+    </message>
+    <message>
+        <source>and the table exp_encryption_audit</source>
+        <translation>kaj la tabelo exp_encryption_audit</translation>
+    </message>
+    <message>
+        <source>as rendered</source>
+        <translation>kiel prezentite</translation>
+    </message>
+    <message>
+        <source>available</source>
+        <translation>disponebla</translation>
+    </message>
+    <message>
+        <source>cached like any page</source>
+        <translation>kaŝmemorigita kiel ĉiu paĝo</translation>
+    </message>
+    <message>
+        <source>encrypted or notice</source>
+        <translation>ĉifrita aŭ avizo</translation>
+    </message>
+    <message>
+        <source>exact match only</source>
+        <translation>nur preciza kongruo</translation>
+    </message>
+    <message>
+        <source>fail</source>
+        <translation>malsukceso</translation>
+    </message>
+    <message>
+        <source>kept</source>
+        <translation>konservita</translation>
+    </message>
+    <message>
+        <source>kept by no cache</source>
+        <translation>konservita de neniu kaŝmemoro</translation>
+    </message>
+    <message>
+        <source>kept by the browser only</source>
+        <translation>konservita nur de la retumilo</translation>
+    </message>
+    <message>
+        <source>key file</source>
+        <translation>ŝlosildosiero</translation>
+    </message>
+    <message>
+        <source>made on the first encryption</source>
+        <translation>farata ĉe la unua ĉifrado</translation>
+    </message>
+    <message>
+        <source>missing</source>
+        <translation>mankas</translation>
+    </message>
+    <message>
+        <source>not available</source>
+        <translation>ne disponebla</translation>
+    </message>
+    <message>
+        <source>not indexed</source>
+        <translation>ne indeksita</translation>
+    </message>
+    <message>
+        <source>off</source>
+        <translation>malŝaltita</translation>
+    </message>
+    <message>
+        <source>off: nothing new is encrypted</source>
+        <translation>malŝaltita: nenio nova estas ĉifrata</translation>
+    </message>
+    <message>
+        <source>on</source>
+        <translation>ŝaltita</translation>
+    </message>
+    <message>
+        <source>pass</source>
+        <translation>sukceso</translation>
+    </message>
+    <message>
+        <source>plain text</source>
+        <translation>plata teksto</translation>
+    </message>
+    <message>
+        <source>ready</source>
+        <translation>preta</translation>
+    </message>
+    <message>
+        <source>retired</source>
+        <translation>emeritigita</translation>
+    </message>
+    <message>
+        <source>revoked</source>
+        <translation>revokita</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/encryption</name>
+    <message>
+        <source>This value is encrypted. Sign in to read it: %url</source>
+        <translation>Ĉi tiu valoro estas ĉifrita. Ensalutu por legi ĝin: %url</translation>
+    </message>
+    <message>
+        <source>Your order %number was received. Its details are kept encrypted; read them after signing in: %url</source>
+        <translation>Via mendo %number estis ricevita. Ĝiaj detaloj estas konservataj ĉifritaj; legu ilin post ensaluto: %url</translation>
     </message>
 </context>
 </TS>

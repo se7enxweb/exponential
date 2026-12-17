@@ -91,7 +91,7 @@
                 </ul>
                 <form class="a4-searchrow" method="post" action={$base|ezurl}>
                     <input type="text" name="CollaborationGroupTitle" maxlength="255" placeholder="{'New group'|i18n( 'design/admin/collaboration/inbox' )|wash}" aria-label="{'New group'|i18n( 'design/admin/collaboration/inbox' )|wash}" />
-                    <input class="a4-btn" type="submit" name="CollaborationGroupCreate" value="{'Add'|i18n( 'design/admin/collaboration/inbox' )}" />
+                    <button class="a4-btn" type="submit" name="CollaborationGroupCreate" value="{'Add'|i18n( 'design/admin/collaboration/inbox' )}"><span class="a4-icon a4-bi-plus-lg" aria-hidden="true"></span>{'Add'|i18n( 'design/admin/collaboration/inbox' )}</button>
                 </form>
             </div>
         </div>

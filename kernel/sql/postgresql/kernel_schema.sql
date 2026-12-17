@@ -2465,6 +2465,7 @@ CREATE TABLE ezprest_authcode (
     code_challenge_method character varying(10),
     expirytime bigint DEFAULT '0' NOT NULL,
     id character varying(200) DEFAULT ''::character varying NOT NULL,
+    redirect_uri text,
     scope character varying(200),
     user_id integer DEFAULT 0 NOT NULL
 );
@@ -2497,6 +2498,7 @@ CREATE TABLE ezprest_clients (
     id integer DEFAULT nextval('ezprest_clients_id_seq'::text) NOT NULL,
     name character varying(100),
     owner_id integer DEFAULT 0 NOT NULL,
+    redirect_uris text,
     updated integer DEFAULT 0 NOT NULL,
     "version" integer DEFAULT 0 NOT NULL
 );
@@ -2513,6 +2515,13 @@ CREATE TABLE ezprest_token (
     id character varying(200) DEFAULT ''::character varying NOT NULL,
     refresh_token character varying(200) DEFAULT ''::character varying NOT NULL,
     scope character varying(200),
+    user_id integer DEFAULT 0 NOT NULL
+);
+
+CREATE TABLE ezprest_token_rotated (
+    client_id character varying(200) DEFAULT ''::character varying NOT NULL,
+    expirytime bigint DEFAULT '0' NOT NULL,
+    id character varying(200) DEFAULT ''::character varying NOT NULL,
     user_id integer DEFAULT 0 NOT NULL
 );
 
@@ -4449,6 +4458,7 @@ CREATE UNIQUE INDEX client_id_unique ON ezprest_clients USING btree (client_id, 
 
 
 CREATE INDEX token_client_id ON ezprest_token USING btree (client_id);
+CREATE INDEX token_rotated_expirytime ON ezprest_token_rotated USING btree (expirytime);
 
 
 
@@ -5667,6 +5677,11 @@ ALTER TABLE ONLY ezprest_token
 
 
 
+ALTER TABLE ONLY ezprest_token_rotated
+    ADD CONSTRAINT ezprest_token_rotated_pkey PRIMARY KEY (id);
+
+
+
 ALTER TABLE ONLY expapikey
     ADD CONSTRAINT expapikey_pkey PRIMARY KEY (id);
 
@@ -6385,3 +6400,56 @@ CREATE TABLE expusernotif_delivery (
 ALTER TABLE ONLY expusernotif_delivery ADD CONSTRAINT expusernotif_delivery_pkey PRIMARY KEY ( id );
 CREATE INDEX expusernotif_dlv_state ON expusernotif_delivery USING btree ( state, siteaccess, created );
 CREATE INDEX expusernotif_dlv_notif ON expusernotif_delivery USING btree ( notification_id );
+
+-- The kernel's encryption system (expEncryption): keys, the settings of encrypted attributes, the audit.
+CREATE SEQUENCE exp_encryption_key_id_seq START 1 INCREMENT 1 MAXVALUE 9223372036854775807 MINVALUE 1 CACHE 1;
+CREATE TABLE exp_encryption_key (
+  algorithm character varying(48) DEFAULT ''::character varying NOT NULL,
+  created integer DEFAULT 0 NOT NULL,
+  creator_id integer DEFAULT 0 NOT NULL,
+  driver character varying(32) DEFAULT ''::character varying NOT NULL,
+  fingerprint character varying(128) DEFAULT ''::character varying NOT NULL,
+  id integer DEFAULT nextval('exp_encryption_key_id_seq'::text) NOT NULL,
+  key_id character varying(64) DEFAULT ''::character varying NOT NULL,
+  kind character varying(16) DEFAULT ''::character varying NOT NULL,
+  label character varying(255) DEFAULT ''::character varying NOT NULL,
+  modified integer DEFAULT 0 NOT NULL,
+  "owner" character varying(64) DEFAULT 'site'::character varying NOT NULL,
+  public_key text,
+  secret_name character varying(128) DEFAULT ''::character varying NOT NULL,
+  status character varying(16) DEFAULT 'active'::character varying NOT NULL
+);
+ALTER TABLE ONLY exp_encryption_key ADD CONSTRAINT exp_encryption_key_pkey PRIMARY KEY ( id );
+CREATE UNIQUE INDEX exp_encryption_key_key_id ON exp_encryption_key USING btree ( key_id );
+CREATE INDEX exp_encryption_key_owner ON exp_encryption_key USING btree ( "owner", status );
+CREATE SEQUENCE exp_encryption_setting_id_seq START 1 INCREMENT 1 MAXVALUE 9223372036854775807 MINVALUE 1 CACHE 1;
+CREATE TABLE exp_encryption_setting (
+  id integer DEFAULT nextval('exp_encryption_setting_id_seq'::text) NOT NULL,
+  modified integer DEFAULT 0 NOT NULL,
+  modifier_id integer DEFAULT 0 NOT NULL,
+  ref_id integer DEFAULT 0 NOT NULL,
+  scope character varying(32) DEFAULT ''::character varying NOT NULL,
+  settings text,
+  version integer DEFAULT 0 NOT NULL
+);
+ALTER TABLE ONLY exp_encryption_setting ADD CONSTRAINT exp_encryption_setting_pkey PRIMARY KEY ( id );
+CREATE UNIQUE INDEX exp_encryption_setting_ref ON exp_encryption_setting USING btree ( scope, ref_id, version );
+CREATE SEQUENCE exp_encryption_audit_id_seq START 1 INCREMENT 1 MAXVALUE 9223372036854775807 MINVALUE 1 CACHE 1;
+CREATE TABLE exp_encryption_audit (
+  context character varying(64) DEFAULT ''::character varying NOT NULL,
+  created integer DEFAULT 0 NOT NULL,
+  details text,
+  driver character varying(32) DEFAULT ''::character varying NOT NULL,
+  id integer DEFAULT nextval('exp_encryption_audit_id_seq'::text) NOT NULL,
+  ip_hash character varying(64) DEFAULT ''::character varying NOT NULL,
+  item_count integer DEFAULT 0 NOT NULL,
+  key_id character varying(64) DEFAULT ''::character varying NOT NULL,
+  object_id integer DEFAULT 0 NOT NULL,
+  operation character varying(32) DEFAULT ''::character varying NOT NULL,
+  result character varying(16) DEFAULT ''::character varying NOT NULL,
+  siteaccess character varying(64) DEFAULT ''::character varying NOT NULL,
+  user_id integer DEFAULT 0 NOT NULL
+);
+ALTER TABLE ONLY exp_encryption_audit ADD CONSTRAINT exp_encryption_audit_pkey PRIMARY KEY ( id );
+CREATE INDEX exp_encryption_audit_created ON exp_encryption_audit USING btree ( created );
+CREATE INDEX exp_encryption_audit_op ON exp_encryption_audit USING btree ( operation, created );

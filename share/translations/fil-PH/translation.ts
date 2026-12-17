@@ -668,6 +668,42 @@
         <source>OK stores the class and updates its objects; Apply stores it and keeps the form open; Cancel throws away the changes and goes back to the page you came from.</source>
         <translation>Sine-save ng OK ang class at ina-update ang mga object nito; sine-save ito ng Ilapat at pinananatiling bukas ang form; itinatapon ng Kanselahin ang mga pagbabago at bumabalik sa pahinang pinanggalingan mo.</translation>
     </message>
+    <message>
+        <source>Removing fields changes the API contract.</source>
+        <translation>Binabago ng pag-alis ng mga field ang kontrata ng API.</translation>
+    </message>
+    <message>
+        <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
+        <translation>Kapag pinindot mo ang OK, aalis ang mga field na ito sa class. Pananatilihin ng mga kliyente ng API ng nilalaman at ng GraphQL ang mga ito bilang mga lipas na field na nagbabasa ng null hanggang sa susunod na bersyon, pagkatapos ay mawawala na ang mga ito:</translation>
+    </message>
+    <message>
+        <source>Encrypt</source>
+        <translation>I-encrypt</translation>
+    </message>
+    <message>
+        <source>Exact match only</source>
+        <translation>Eksaktong tugma lang</translation>
+    </message>
+    <message>
+        <source>Not indexed</source>
+        <translation>Hindi naka-index</translation>
+    </message>
+    <message>
+        <source>Plain text (the index is not encrypted)</source>
+        <translation>Payak na teksto (hindi naka-encrypt ang index)</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Paghahanap</translation>
+    </message>
+    <message>
+        <source>Store the values of this attribute encrypted. Only users with the policy encryption/decrypt see them; search, sorting and object names do not use them.</source>
+        <translation>Itago nang naka-encrypt ang mga value ng attribute na ito. Ang mga user lang na may policy na encryption/decrypt ang nakakakita sa mga ito; hindi ginagamit ng paghahanap, pag-uuri at mga pangalan ng object ang mga ito.</translation>
+    </message>
+    <message>
+        <source>What the search index gets of an encrypted value.</source>
+        <translation>Ang nakukuha ng search index mula sa naka-encrypt na value.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>
@@ -15528,6 +15564,14 @@ Paalala: Hindi ia-uninstall ang mga package.</translation>
     <message>
         <source>What the installation reports to install.exponential.earth, the last report, and the switch.</source>
         <translation>Ang iniuulat ng instalasyon sa install.exponential.earth, ang huling ulat, at ang switch.</translation>
+    </message>
+    <message>
+        <source>Encrypted attributes and form submissions, the keys, the drivers, the self-test and the audit.</source>
+        <translation>Mga naka-encrypt na attribute at isinumiteng form, ang mga key, ang mga driver, ang sariling pagsusuri at ang audit.</translation>
+    </message>
+    <message>
+        <source>Encryption</source>
+        <translation>Encryption</translation>
     </message>
 </context>
 <context>
@@ -55178,6 +55222,14 @@ ang iyong account.</translation>
         <source>The application %application_name% has requested access to this website on your behalf.</source>
         <translation>Humiling ang application na %application_name% ng access sa website na ito sa ngalan mo.</translation>
     </message>
+    <message>
+        <source>After you authorize it, you are sent back to %target.</source>
+        <translation>Pagkatapos mo itong pahintulutan, ibabalik ka sa %target.</translation>
+    </message>
+    <message>
+        <source>an app on this device</source>
+        <translation>isang app sa device na ito</translation>
+    </message>
 </context>
 <context>
     <name>extension/oauth/authorize</name>
@@ -62145,6 +62197,42 @@ Kailangan mong palitan ang class ng node gamit ang swap functionality.</translat
         <source>The endpoint URI must be an absolute address, such as https://app.example.com/callback.</source>
         <translation>Ang endpoint URI ay dapat na ganap na address, tulad ng https://app.example.com/callback.</translation>
     </message>
+    <message>
+        <source>Client type</source>
+        <translation>Uri ng client</translation>
+    </message>
+    <message>
+        <source>Confidential: a server application that keeps a client secret</source>
+        <translation>Kumpidensyal: isang server application na nag-iingat ng secret ng client</translation>
+    </message>
+    <message>
+        <source>Public: a mobile, desktop or browser application without a secret</source>
+        <translation>Pampubliko: isang mobile, desktop o browser application na walang secret</translation>
+    </message>
+    <message>
+        <source>A public client has no secret and must sign users in with PKCE (S256). Choose it for apps installed on devices and for single-page web applications. The type cannot be changed later.</source>
+        <translation>Walang secret ang pampublikong client at kailangan nitong i-sign in ang mga user gamit ang PKCE (S256). Piliin ito para sa mga app na naka-install sa mga device at para sa mga single-page web application. Hindi na mababago ang uri sa ibang pagkakataon.</translation>
+    </message>
+    <message>
+        <source>Leave empty for a random identifier. A public application that is the same everywhere, such as the Exponential App, uses a fixed one (exponential-app): 3 to 64 letters, digits, dots, hyphens or underscores.</source>
+        <translation>Iwanang blangko para sa random na identifier. Ang pampublikong application na pareho saanman, gaya ng Exponential App, ay gumagamit ng nakapirming identifier (exponential-app): 3 hanggang 64 na titik, numero, tuldok, gitling o underscore.</translation>
+    </message>
+    <message>
+        <source>Redirect URIs</source>
+        <translation>Mga redirect URI</translation>
+    </message>
+    <message>
+        <source>One address per line. Authorization codes and tokens are only ever sent to one of these addresses, compared exactly; an http address on 127.0.0.1 or [::1] matches with any port (desktop applications). A public client may use https, a loopback address or a scheme in reverse domain order, such as com.example.app:/oauth/callback.</source>
+        <translation>Isang address bawat linya. Ang mga authorization code at token ay ipinapadala lamang sa isa sa mga address na ito, na eksaktong ikinukumpara; ang http address sa 127.0.0.1 o [::1] ay tumutugma sa anumang port (mga desktop application). Ang pampublikong client ay maaaring gumamit ng https, isang loopback address o isang scheme sa baligtad na pagkakasunod ng domain, gaya ng com.example.app:/oauth/callback.</translation>
+    </message>
+    <message>
+        <source>None: a public client (PKCE with S256)</source>
+        <translation>Wala: isang pampublikong client (PKCE na may S256)</translation>
+    </message>
+    <message>
+        <source>Name the application, choose its type and give the addresses it receives users back at after they authorized it. Its client identifier and, for a confidential client, its secret are made when you store it, and shown on its page.</source>
+        <translation>Pangalanan ang application, piliin ang uri nito at ibigay ang mga address kung saan nito ibinabalik ang mga user pagkatapos nilang i-authorize ito. Ang identifier ng client nito at, para sa kumpidensyal na client, ang secret nito ay ginagawa kapag sine-save mo ito, at ipinapakita sa pahina nito.</translation>
+    </message>
 </context>
 <context>
     <name>design/standard/apikey</name>
@@ -62419,6 +62507,22 @@ Kailangan mong palitan ang class ng node gamit ang swap functionality.</translat
     <message>
         <source>The key "%name" is revoked. Requests with it are refused from now on.</source>
         <translation>Binawi ang key na "%name". Tinatanggihan na mula ngayon ang mga request na gumagamit nito.</translation>
+    </message>
+    <message>
+        <source>Content classes</source>
+        <translation>Mga class ng nilalaman</translation>
+    </message>
+    <message>
+        <source>Sections</source>
+        <translation>Mga seksyon</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every class you may read. Chosen: only these, in every API and in the contract the key reads.</source>
+        <translation>Walang napili: maaabot ng key ang bawat class na maaari mong basahin. May napili: ang mga ito lamang, sa bawat API at sa kontratang binabasa ng key.</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every section you may read. Chosen: only content in these sections.</source>
+        <translation>Walang napili: maaabot ng key ang bawat seksyon na maaari mong basahin. May napili: ang nilalaman lamang sa mga seksyong ito.</translation>
     </message>
 </context>
 <context>
@@ -87925,6 +88029,580 @@ Kailangan mong palitan ang class ng node gamit ang swap functionality.</translat
     <message>
         <source>The setting could not be written to %file.</source>
         <translation>Hindi maisulat ang setting sa %file.</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/encryption</name>
+    <message>
+        <source>%count checks failed</source>
+        <translation>%count check ang pumalya</translation>
+    </message>
+    <message>
+        <source>%count orders wait: ./console exp:encryption:shop:reencrypt --shop=%siteaccess --apply</source>
+        <translation>%count order ang naghihintay: ./console exp:encryption:shop:reencrypt --shop=%siteaccess --apply</translation>
+    </message>
+    <message>
+        <source>%count orders were rewritten.</source>
+        <translation>%count order ang muling naisulat.</translation>
+    </message>
+    <message>
+        <source>%count records</source>
+        <translation>%count record</translation>
+    </message>
+    <message>
+        <source>%days days</source>
+        <translation>%days araw</translation>
+    </message>
+    <message>
+        <source>A notice with a link</source>
+        <translation>Abiso na may link</translation>
+    </message>
+    <message>
+        <source>Account data: name, e-mail, addresses, phone, company, VAT id</source>
+        <translation>Data ng account: pangalan, e-mail, mga address, telepono, kumpanya, VAT id</translation>
+    </message>
+    <message>
+        <source>Add a public key</source>
+        <translation>Magdagdag ng pampublikong key</translation>
+    </message>
+    <message>
+        <source>Add the key</source>
+        <translation>Idagdag ang key</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Lahat</translation>
+    </message>
+    <message>
+        <source>An OpenPGP public key block, an SSH public key line (ssh-ed25519 or ssh-rsa) or an X.509 certificate (PEM). Never a private key.</source>
+        <translation>Isang OpenPGP pampublikong key block, isang linya ng SSH pampublikong key (ssh-ed25519 o ssh-rsa) o isang X.509 certificate (PEM). Hindi kailanman pribadong key.</translation>
+    </message>
+    <message>
+        <source>As rendered</source>
+        <translation>Gaya ng pagkaka-render</translation>
+    </message>
+    <message>
+        <source>Attribute</source>
+        <translation>Attribute</translation>
+    </message>
+    <message>
+        <source>Audit</source>
+        <translation>Audit</translation>
+    </message>
+    <message>
+        <source>Back up the secret store key</source>
+        <translation>I-back up ang key ng lihim na imbakan</translation>
+    </message>
+    <message>
+        <source>Check</source>
+        <translation>Suriin</translation>
+    </message>
+    <message>
+        <source>Choose a driver and a kind of key.</source>
+        <translation>Pumili ng driver at uri ng key.</translation>
+    </message>
+    <message>
+        <source>Choose the kind of key and paste its public part.</source>
+        <translation>Piliin ang uri ng key at i-paste ang public na bahagi nito.</translation>
+    </message>
+    <message>
+        <source>Class</source>
+        <translation>Class</translation>
+    </message>
+    <message>
+        <source>Class attributes, form submissions and values of extensions stored encrypted, readable only with the policy encryption/decrypt. The keys live in the secret store.</source>
+        <translation>Mga class attribute, mga isinumiteng form at mga value ng extension na nakaimbak nang naka-encrypt, nababasa lang gamit ang policy na encryption/decrypt. Nasa lihim na imbakan ang mga key.</translation>
+    </message>
+    <message>
+        <source>Context</source>
+        <translation>Konteksto</translation>
+    </message>
+    <message>
+        <source>Create the tables</source>
+        <translation>Gawin ang mga table</translation>
+    </message>
+    <message>
+        <source>Default driver</source>
+        <translation>Default na driver</translation>
+    </message>
+    <message>
+        <source>Detail</source>
+        <translation>Detalye</translation>
+    </message>
+    <message>
+        <source>Does</source>
+        <translation>Ginagawa</translation>
+    </message>
+    <message>
+        <source>Driver</source>
+        <translation>Driver</translation>
+    </message>
+    <message>
+        <source>Drivers</source>
+        <translation>Mga driver</translation>
+    </message>
+    <message>
+        <source>E-mail search</source>
+        <translation>Paghahanap ng e-mail</translation>
+    </message>
+    <message>
+        <source>Encrypt the orders of this siteaccess</source>
+        <translation>I-encrypt ang mga order ng siteaccess na ito</translation>
+    </message>
+    <message>
+        <source>Encrypted class attributes</source>
+        <translation>Mga naka-encrypt na class attribute</translation>
+    </message>
+    <message>
+        <source>Encryption</source>
+        <translation>Encryption</translation>
+    </message>
+    <message>
+        <source>Encryption audit</source>
+        <translation>Audit ng encryption</translation>
+    </message>
+    <message>
+        <source>Enter your password to change the shop encryption.</source>
+        <translation>Ilagay ang iyong password para baguhin ang encryption ng tindahan.</translation>
+    </message>
+    <message>
+        <source>Every check passed</source>
+        <translation>Pumasa ang lahat ng check</translation>
+    </message>
+    <message>
+        <source>Exact match only (customer list and lookups keep working)</source>
+        <translation>Eksaktong tugma lang (patuloy na gumagana ang listahan ng customer at mga paghahanap)</translation>
+    </message>
+    <message>
+        <source>Extra data of the account handler</source>
+        <translation>Dagdag na data ng account handler</translation>
+    </message>
+    <message>
+        <source>Fields</source>
+        <translation>Mga field</translation>
+    </message>
+    <message>
+        <source>Fingerprint</source>
+        <translation>Fingerprint</translation>
+    </message>
+    <message>
+        <source>Id</source>
+        <translation>ID</translation>
+    </message>
+    <message>
+        <source>If I switch it off: yes, decrypt the stored orders of this siteaccess</source>
+        <translation>Kung i-off ko ito: oo, i-decrypt ang mga nakaimbak na order ng siteaccess na ito</translation>
+    </message>
+    <message>
+        <source>Key</source>
+        <translation>Key</translation>
+    </message>
+    <message>
+        <source>Key pair</source>
+        <translation>Pares ng key</translation>
+    </message>
+    <message>
+        <source>Keys</source>
+        <translation>Mga key</translation>
+    </message>
+    <message>
+        <source>Keys made, settings changed, values re-encrypted, and a summary of the decryptions of each request. Never a value, a key or an envelope. The same lines are in %file.</source>
+        <translation>Mga key na ginawa, setting na binago, value na muling na-encrypt, at buod ng mga decryption ng bawat request. Hindi kailanman isang value, key o envelope. Ang parehong mga linya ay nasa %file.</translation>
+    </message>
+    <message>
+        <source>Kind</source>
+        <translation>Uri</translation>
+    </message>
+    <message>
+        <source>Label</source>
+        <translation>Etiketa</translation>
+    </message>
+    <message>
+        <source>Made</source>
+        <translation>Ginawa</translation>
+    </message>
+    <message>
+        <source>Make a key</source>
+        <translation>Gumawa ng key</translation>
+    </message>
+    <message>
+        <source>Make the key</source>
+        <translation>Gawin ang key</translation>
+    </message>
+    <message>
+        <source>My encryption keys</source>
+        <translation>Aking mga encryption key</translation>
+    </message>
+    <message>
+        <source>No class attribute is encrypted yet.</source>
+        <translation>Wala pang naka-encrypt na class attribute.</translation>
+    </message>
+    <message>
+        <source>No key yet. The site key is made on the first encryption.</source>
+        <translation>Wala pang key. Ginagawa ang key ng site sa unang encryption.</translation>
+    </message>
+    <message>
+        <source>No record yet.</source>
+        <translation>Wala pang record.</translation>
+    </message>
+    <message>
+        <source>Not a public key of that kind.</source>
+        <translation>Hindi ito pampublikong key ng ganoong uri.</translation>
+    </message>
+    <message>
+        <source>Not kept</source>
+        <translation>Hindi itinatago</translation>
+    </message>
+    <message>
+        <source>Noted: the secret store key is backed up.</source>
+        <translation>Naitala: naka-back up ang key ng lihim na imbakan.</translation>
+    </message>
+    <message>
+        <source>Operation</source>
+        <translation>Operasyon</translation>
+    </message>
+    <message>
+        <source>Option texts of basket and order items (e.g. an engraving)</source>
+        <translation>Mga teksto ng opsyon ng mga item sa basket at order (hal. isang ukit)</translation>
+    </message>
+    <message>
+        <source>Order mails</source>
+        <translation>Mga mail ng order</translation>
+    </message>
+    <message>
+        <source>Order mails to receivers without a key</source>
+        <translation>Mga mail ng order sa mga tatanggap na walang key</translation>
+    </message>
+    <message>
+        <source>Owner</source>
+        <translation>May-ari</translation>
+    </message>
+    <message>
+        <source>PHP</source>
+        <translation>PHP</translation>
+    </message>
+    <message>
+        <source>Pages with decrypted values</source>
+        <translation>Mga pahinang may na-decrypt na value</translation>
+    </message>
+    <message>
+        <source>Public key</source>
+        <translation>Pampublikong key</translation>
+    </message>
+    <message>
+        <source>Remove personal data after (days, 0: keep)</source>
+        <translation>Alisin ang personal na data pagkalipas ng (araw, 0: itago)</translation>
+    </message>
+    <message>
+        <source>Result</source>
+        <translation>Resulta</translation>
+    </message>
+    <message>
+        <source>Retention</source>
+        <translation>Pagtatago</translation>
+    </message>
+    <message>
+        <source>Retire</source>
+        <translation>Iretiro</translation>
+    </message>
+    <message>
+        <source>Revoke</source>
+        <translation>Bawiin</translation>
+    </message>
+    <message>
+        <source>Run the self-test</source>
+        <translation>Patakbuhin ang sariling pagsusuri</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>I-save</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Paghahanap</translation>
+    </message>
+    <message>
+        <source>Secret</source>
+        <translation>Lihim</translation>
+    </message>
+    <message>
+        <source>Secret parts are in the secret store and never shown. A retired key still decrypts what it encrypted.</source>
+        <translation>Nasa lihim na imbakan ang mga lihim na bahagi at hindi kailanman ipinapakita. Nade-decrypt pa rin ng iniretirong key ang na-encrypt nito.</translation>
+    </message>
+    <message>
+        <source>Secret store</source>
+        <translation>Lihim na imbakan</translation>
+    </message>
+    <message>
+        <source>Secret: encrypts and decrypts (the site key). Key pair: anyone with the public part encrypts, only this site decrypts. Signing: signatures.</source>
+        <translation>Lihim: nag-e-encrypt at nagde-decrypt (ang key ng site). Pares ng key: sinumang may public na bahagi ay nag-e-encrypt, ang site na ito lang ang nagde-decrypt. Paglagda: mga lagda.</translation>
+    </message>
+    <message>
+        <source>Self-test</source>
+        <translation>Sariling pagsusuri</translation>
+    </message>
+    <message>
+        <source>Setup</source>
+        <translation>Setup</translation>
+    </message>
+    <message>
+        <source>Shop encryption</source>
+        <translation>Encryption ng tindahan</translation>
+    </message>
+    <message>
+        <source>Shop encryption of %siteaccess</source>
+        <translation>Encryption ng tindahan ng %siteaccess</translation>
+    </message>
+    <message>
+        <source>Signing</source>
+        <translation>Paglagda</translation>
+    </message>
+    <message>
+        <source>Site key</source>
+        <translation>Key ng site</translation>
+    </message>
+    <message>
+        <source>Siteaccess</source>
+        <translation>Siteaccess</translation>
+    </message>
+    <message>
+        <source>Siteaccesses</source>
+        <translation>Mga siteaccess</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Kalagayan</translation>
+    </message>
+    <message>
+        <source>Switching off decrypts the stored orders of %siteaccess. Tick the confirmation to do it.</source>
+        <translation>Ang pag-off ay nagde-decrypt sa mga nakaimbak na order ng %siteaccess. Lagyan ng tsek ang kumpirmasyon para gawin ito.</translation>
+    </message>
+    <message>
+        <source>Switching on encrypts the existing orders too, in the background when the job queue runs. Payment gateways and order mails get the order before it is stored.</source>
+        <translation>Ang pag-on ay nag-e-encrypt din sa mga kasalukuyang order, sa background kapag tumatakbo ang job queue. Natatanggap ng mga payment gateway at mail ng order ang order bago ito maimbak.</translation>
+    </message>
+    <message>
+        <source>Tables are missing</source>
+        <translation>Nawawala ang mga table</translation>
+    </message>
+    <message>
+        <source>That is a private key. Paste only the public key; keep the private key to yourself.</source>
+        <translation>Private key iyan. I-paste lang ang pampublikong key; itago mo sa sarili mo ang pribadong key.</translation>
+    </message>
+    <message>
+        <source>The encryption system needs its tables and the secret store. ./console exp:upgrade --apply creates them, or:</source>
+        <translation>Kailangan ng encryption system ang mga table nito at ang lihim na imbakan. Ginagawa ang mga ito ng ./console exp:upgrade --apply, o:</translation>
+    </message>
+    <message>
+        <source>The existing orders are rewritten in the background (Setup &gt; Job queue).</source>
+        <translation>Muling isinusulat sa background ang mga kasalukuyang order (Setup &gt; Job queue).</translation>
+    </message>
+    <message>
+        <source>The key %id is retired: it still decrypts what it encrypted, nothing new is encrypted with it.</source>
+        <translation>Iniretiro ang key na %id: nade-decrypt pa rin nito ang na-encrypt nito, walang bagong ine-encrypt gamit ito.</translation>
+    </message>
+    <message>
+        <source>The key %id was added.</source>
+        <translation>Naidagdag ang key na %id.</translation>
+    </message>
+    <message>
+        <source>The key %id was made. Its secret part is in the secret store: back up the secret store key with the database.</source>
+        <translation>Nagawa ang key na %id. Nasa lihim na imbakan ang lihim na bahagi nito: i-back up ang key ng lihim na imbakan kasama ng database.</translation>
+    </message>
+    <message>
+        <source>The key %id was revoked: nothing is encrypted to it any more.</source>
+        <translation>Binawi ang key na %id: wala nang ine-encrypt para dito.</translation>
+    </message>
+    <message>
+        <source>The key %key was made automatically. Every encrypted value depends on the secret store key (EXP_SECRET_KEY or var/secrets/exp_secret.key): keep a copy of it with every database backup, in a safe place of its own.</source>
+        <translation>Awtomatikong nagawa ang key na %key. Nakadepende ang bawat naka-encrypt na value sa key ng lihim na imbakan (EXP_SECRET_KEY o var/secrets/exp_secret.key): magtago ng kopya nito sa bawat backup ng database, sa sarili nitong ligtas na lugar.</translation>
+    </message>
+    <message>
+        <source>The key could not be kept.</source>
+        <translation>Hindi maitago ang key.</translation>
+    </message>
+    <message>
+        <source>The key could not be made: %reason</source>
+        <translation>Hindi magawa ang key: %reason</translation>
+    </message>
+    <message>
+        <source>The key is backed up</source>
+        <translation>Naka-back up ang key</translation>
+    </message>
+    <message>
+        <source>The personal data of the orders of a shop siteaccess stored encrypted under its own key. Off by default; one switch per siteaccess.</source>
+        <translation>Ang personal na data ng mga order ng isang shop siteaccess ay nakaimbak nang naka-encrypt sa ilalim ng sarili nitong key. Naka-off bilang default; isang switch bawat siteaccess.</translation>
+    </message>
+    <message>
+        <source>The settings could not be written: %reason</source>
+        <translation>Hindi maisulat ang mga setting: %reason</translation>
+    </message>
+    <message>
+        <source>The shop encryption of %siteaccess was saved.</source>
+        <translation>Na-save ang encryption ng tindahan ng %siteaccess.</translation>
+    </message>
+    <message>
+        <source>The siteaccess’s own key (made on first use)</source>
+        <translation>Ang sariling key ng siteaccess (ginagawa sa unang paggamit)</translation>
+    </message>
+    <message>
+        <source>The table exp_encryption_audit is missing: ./console exp:upgrade --apply.</source>
+        <translation>Nawawala ang table na exp_encryption_audit: ./console exp:upgrade --apply.</translation>
+    </message>
+    <message>
+        <source>The tables were created.</source>
+        <translation>Nagawa ang mga table.</translation>
+    </message>
+    <message>
+        <source>Tick the box beside the key to retire it.</source>
+        <translation>Lagyan ng tsek ang kahon sa tabi ng key para iretiro ito.</translation>
+    </message>
+    <message>
+        <source>Time</source>
+        <translation>Oras</translation>
+    </message>
+    <message>
+        <source>Turned on with the Encrypt checkbox of the class edit. ./console exp:encryption:reencrypt --class-attribute=&lt;id&gt; --apply encrypts the values stored before.</source>
+        <translation>Binubuksan gamit ang checkbox na I-encrypt sa pag-edit ng class. Ine-encrypt ng ./console exp:encryption:reencrypt --class-attribute=&lt;id&gt; --apply ang mga value na naimbak noon.</translation>
+    </message>
+    <message>
+        <source>User</source>
+        <translation>User</translation>
+    </message>
+    <message>
+        <source>Uses</source>
+        <translation>Mga gamit</translation>
+    </message>
+    <message>
+        <source>Values</source>
+        <translation>Mga value</translation>
+    </message>
+    <message>
+        <source>When</source>
+        <translation>Kailan</translation>
+    </message>
+    <message>
+        <source>Yes, retire %id</source>
+        <translation>Oo, iretiro ang %id</translation>
+    </message>
+    <message>
+        <source>You have no key yet.</source>
+        <translation>Wala ka pang key.</translation>
+    </message>
+    <message>
+        <source>Your password (verify it’s you)</source>
+        <translation>Ang iyong password (patunayang ikaw ito)</translation>
+    </message>
+    <message>
+        <source>Your public keys: mail and values for you are encrypted to them, and only you can read them with your private key.</source>
+        <translation>Ang iyong mga pampublikong key: ine-encrypt para sa mga ito ang mail at mga value para sa iyo, at ikaw lang ang makakabasa sa mga ito gamit ang iyong pribadong key.</translation>
+    </message>
+    <message>
+        <source>active</source>
+        <translation>aktibo</translation>
+    </message>
+    <message>
+        <source>and the table exp_encryption_audit</source>
+        <translation>at ang table na exp_encryption_audit</translation>
+    </message>
+    <message>
+        <source>as rendered</source>
+        <translation>gaya ng pagkaka-render</translation>
+    </message>
+    <message>
+        <source>available</source>
+        <translation>magagamit</translation>
+    </message>
+    <message>
+        <source>cached like any page</source>
+        <translation>naka-cache gaya ng anumang pahina</translation>
+    </message>
+    <message>
+        <source>encrypted or notice</source>
+        <translation>naka-encrypt o abiso</translation>
+    </message>
+    <message>
+        <source>exact match only</source>
+        <translation>eksaktong tugma lang</translation>
+    </message>
+    <message>
+        <source>fail</source>
+        <translation>pumalya</translation>
+    </message>
+    <message>
+        <source>kept</source>
+        <translation>itinatago</translation>
+    </message>
+    <message>
+        <source>kept by no cache</source>
+        <translation>walang cache na nagtatago</translation>
+    </message>
+    <message>
+        <source>kept by the browser only</source>
+        <translation>browser lang ang nagtatago</translation>
+    </message>
+    <message>
+        <source>key file</source>
+        <translation>file ng key</translation>
+    </message>
+    <message>
+        <source>made on the first encryption</source>
+        <translation>ginagawa sa unang encryption</translation>
+    </message>
+    <message>
+        <source>missing</source>
+        <translation>nawawala</translation>
+    </message>
+    <message>
+        <source>not available</source>
+        <translation>hindi magagamit</translation>
+    </message>
+    <message>
+        <source>not indexed</source>
+        <translation>hindi naka-index</translation>
+    </message>
+    <message>
+        <source>off</source>
+        <translation>naka-off</translation>
+    </message>
+    <message>
+        <source>off: nothing new is encrypted</source>
+        <translation>naka-off: walang bagong ine-encrypt</translation>
+    </message>
+    <message>
+        <source>on</source>
+        <translation>naka-on</translation>
+    </message>
+    <message>
+        <source>pass</source>
+        <translation>pumasa</translation>
+    </message>
+    <message>
+        <source>plain text</source>
+        <translation>payak na teksto</translation>
+    </message>
+    <message>
+        <source>ready</source>
+        <translation>handa</translation>
+    </message>
+    <message>
+        <source>retired</source>
+        <translation>iniretiro</translation>
+    </message>
+    <message>
+        <source>revoked</source>
+        <translation>binawi</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/encryption</name>
+    <message>
+        <source>This value is encrypted. Sign in to read it: %url</source>
+        <translation>Naka-encrypt ang value na ito. Mag-sign in para mabasa ito: %url</translation>
+    </message>
+    <message>
+        <source>Your order %number was received. Its details are kept encrypted; read them after signing in: %url</source>
+        <translation>Natanggap ang iyong order na %number. Nakaimbak nang naka-encrypt ang mga detalye nito; basahin ang mga ito pagkatapos mag-sign in: %url</translation>
     </message>
 </context>
 </TS>

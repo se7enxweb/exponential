@@ -103,8 +103,8 @@
     <input type="hidden" name="order" value="{$filters.order|wash}" />
     <div class="a4-field">
         <div class="a4-actions">
-            <button type="submit" class="a4-btn a4-btn-primary" name="FilterButton" value="1">{'Filter'|i18n( 'design/admin/moderation' )}</button>
-            {if ne( $filter_suffix, '' )}<a class="a4-btn" href={$base|ezurl}>{'Clear filters'|i18n( 'design/admin/moderation' )}</a>{/if}
+            <button type="submit" class="a4-btn a4-btn-primary" name="FilterButton" value="1"><span class="a4-icon a4-bi-search" aria-hidden="true"></span>{'Filter'|i18n( 'design/admin/moderation' )}</button>
+            {if ne( $filter_suffix, '' )}<a class="a4-btn" href={$base|ezurl}><span class="a4-icon a4-bi-eraser" aria-hidden="true"></span>{'Clear filters'|i18n( 'design/admin/moderation' )}</a>{/if}
         </div>
     </div>
 </form>
@@ -160,7 +160,7 @@
         </div>
         {/if}
         <div class="a4-field">
-            <button type="submit" class="a4-btn a4-btn-primary" name="ApplyButton" value="1">{'Apply to the selected'|i18n( 'design/admin/moderation' )}</button>
+            <button type="submit" class="a4-btn a4-btn-primary" name="ApplyButton" value="1"><span class="a4-icon a4-bi-check-lg" aria-hidden="true"></span>{'Apply to the selected'|i18n( 'design/admin/moderation' )}</button>
         </div>
         <p class="a4-help">{'Each item is checked against your own permissions. Moving to the trash and deleting ask you to confirm. More than %count items run in the background.'|i18n( 'design/admin/moderation',, hash( '%count', $job_threshold ) )}</p>
     </div>

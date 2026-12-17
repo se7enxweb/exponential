@@ -82,7 +82,7 @@ class expApiUserOperationsTest extends PHPUnit\Framework\TestCase
             $this->assertNotEmpty( $operation['problems'], "$id names its problems" );
             $this->assertSame( 'query', $operation['kind'], "$id only reads" );
         }
-        $document = expContentApiOpenApi::core()->withOperations( $catalogue )->document();
+        $document = expContentApiOpenApi::contentApi()->withOperations( $catalogue )->document();
         $this->assertSame( 'usersGet', $document['paths']['/users/{id}']['get']['operationId'] );
         $this->assertSame( 'usersGroups', $document['paths']['/users/groups']['get']['operationId'] );
         $this->assertSame( 'usersList', $document['paths']['/users']['get']['operationId'] );

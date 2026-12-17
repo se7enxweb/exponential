@@ -31,8 +31,8 @@
 
 <div class="a4-toolbar is-bottom">
     <div class="a4-actions">
-        <button class="a4-btn a4-btn-primary" type="submit" name="StoreButton" value="1">{'OK'|i18n( 'design/admin/class/groupedit' )}</button>
-        <button class="a4-btn" type="submit" name="DiscardButton" value="1">{'Cancel'|i18n( 'design/admin/class/groupedit' )}</button>
+        <button class="a4-btn a4-btn-primary" type="submit" name="StoreButton" value="1"><span class="a4-icon a4-bi-floppy" aria-hidden="true"></span>{'OK'|i18n( 'design/admin/class/groupedit' )}</button>
+        <button class="a4-btn" type="submit" name="DiscardButton" value="1"><span class="a4-icon a4-bi-x-lg" aria-hidden="true"></span>{'Cancel'|i18n( 'design/admin/class/groupedit' )}</button>
     </div>
     <p class="a4-meta">{'Cancel goes back without saving.'|i18n( 'design/admin/class/groupedit' )}</p>
 </div>

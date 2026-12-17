@@ -32,5 +32,5 @@
     </div>
     <p class="a4-help">{'If day number is larger than the number of days within the current month, the last day of the current month will be used.'|i18n( 'design/admin/notification/settings' )}
         {'The hour is the server time of the day the digest is made; the weekly and monthly choices use the time chosen above.'|i18n( 'design/admin/notification/settings' )}</p>
-    <div class="a4-actions"><input class="a4-btn a4-btn-primary" type="submit" name="Store" value="{'Save digest settings'|i18n( 'design/admin/notification/settings' )}" /></div>
+    <div class="a4-actions"><button class="a4-btn a4-btn-primary" type="submit" name="Store" value="{'Save digest settings'|i18n( 'design/admin/notification/settings' )}"><span class="a4-icon a4-bi-gear" aria-hidden="true"></span>{'Save digest settings'|i18n( 'design/admin/notification/settings' )}</button></div>
 </form>

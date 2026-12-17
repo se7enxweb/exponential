@@ -61,7 +61,7 @@ All addresses are per siteaccess, like every REST route (host, path, or the `X-S
 | `GET /api/content/v1/content/remote/{remoteId}` | `getContentByRemoteId` | one content by remote id |
 | `GET /api/content/v1/locations/{locationId}` | `getLocation` | the content at a location |
 | `GET /api/content/v1/locations/{locationId}/children` | `listChildren` | a page of the content below it |
-| `GET /api/content/v1/resolve?path=/about/company` | `resolvePath` | the content at a URL alias (`/` is the root) |
+| `GET /api/content/v1/resolve?urlAlias=/about/company` | `resolvePath` | the content at a URL alias (`/` is the root); `path` is the old name of `urlAlias`, deprecated since 6.0.15 |
 | `GET /api/content/v1/search?q=...` | `search` | a page of search results (the site's search engine) |
 
 ### Parameters
@@ -92,6 +92,11 @@ All addresses are per siteaccess, like every REST route (host, path, or the `X-S
 ```
 
 A relation field gives `ContentReference` values (only content the user may read); follow `href` for all of it.
+
+**Tags (eztags).** An eztags field keeps its own property, the serialized string of eztags, for one release as a
+deprecated field (since 6.0.15). Beside it, `<identifier>_tags` lists its tags as `Tag` objects (`id`, `keyword` in the
+translation of the field, `remoteId`, `parentId`, `mainTagId` for a synonym, `depth`, `pathString`, `languages`), an
+empty list without tags. Read the list; the string leaves the contract in the next release.
 
 ### A page
 
@@ -161,6 +166,13 @@ console (`exp:api:openapi:export`) exports the whole API.
 
   The field is then `deprecated: true` in the OpenAPI document and `@deprecated(reason: "Use title.")` in the SDL;
   generated TypeScript marks it in its doc comment. Remove the attribute in a later release.
+- **A removed field stays for one version.** When an administrator removes an attribute from a class of the contract,
+  the class edit warns before OK is pressed ("Removing fields changes the API contract"). After the store the field is
+  still in both formats, with its type, marked deprecated ("Removed from the class in 6.0.15; reads null and leaves
+  the contract with the next release."); it reads `null`, or the empty value of a type without null (an empty list,
+  `false`, `""`). With the installation's next release it leaves the contract, and the contract check accepts that,
+  because the field was deprecated in the baseline. The record is one row of `ezsite_data`
+  (`exp_api_retired_fields`).
 - **Check before a class change goes live**, against the last exported document:
 
   ```bash
@@ -171,6 +183,8 @@ console (`exp:api:openapi:export`) exports the whole API.
 
   Breaking (exit 1): a class, path or field removed (a field may go once it was deprecated in the baseline), a field
   whose type or nullability changed. New classes, fields and paths are additive (exit 0); new deprecations are listed.
+  Two documents without a site: `--against=<baseline> --current=<document>`; the kernel's CI checks its core document
+  this way against the base branch of every pull request.
 
 ## Authentication
 
@@ -187,13 +201,15 @@ The same credentials as the GraphQL API ([Authentication](authentication.md)), a
 |---|---|---|
 | `Enabled` | `graphql` | `graphql`: on wherever the GraphQL API is on (one switch for headless); `enabled` (with `SiteAccessList[]`) or `disabled` |
 | `SiteAccessList[]` | empty | with `Enabled=enabled`: the siteaccesses; empty: all |
-| `SchemaAccess` | `graphql` | who reads the OpenAPI document, the classes and the SDL: `graphql` follows graphql.ini `Introspection` (signed-in by default); `signed-in`, `enabled` or `disabled`. `/version` is always open |
+| `SchemaAccess` | `graphql` | who reads the OpenAPI document, the classes and the SDL: `graphql` follows graphql.ini `Introspection` (everybody by default: anonymous requests read the public contract); `signed-in`, `enabled` or `disabled`. `/version` is always open |
 | `DefaultLimit`, `MaxLimit` | 25, 100 | page sizes |
 | `AnonymousMaxAge` | 60 | seconds a shared cache may keep an anonymous answer |
 | `ImageAliases[]` | `original` | the aliases an image field lists by default |
 
-Switch headless on in one command: `./console exp:graphql:enable --siteaccess=site --apply` (see
-[Operations](operations.md#switching-the-api-on)); the REST API follows.
+Headless is on by default in every siteaccess (graphql.ini `Enabled=enabled`); the REST API follows. Switch it off with
+`./console exp:graphql:disable --siteaccess=site --apply`, or set up CORS and a key in one command with
+`./console exp:graphql:enable --siteaccess=site --origin=... --key-for=... --apply` (see
+[Operations](operations.md#switching-the-api-on)).
 
 ## When a class changes
 

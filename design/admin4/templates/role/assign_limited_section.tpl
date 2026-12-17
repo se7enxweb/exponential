@@ -34,8 +34,8 @@
 
 <div class="a4-toolbar is-bottom">
     <div class="a4-actions">
-        <button class="a4-btn a4-btn-primary" type="submit" name="AssignSectionID" value="1"{if not( $section_array )} disabled="disabled"{/if}>{'OK'|i18n( 'design/admin/role/assign_limited_section' )}</button>
-        <button class="a4-btn" type="submit" name="AssignSectionCancelButton" value="1">{'Cancel'|i18n( 'design/admin/role/assign_limited_section' )}</button>
+        <button class="a4-btn a4-btn-primary" type="submit" name="AssignSectionID" value="1"{if not( $section_array )} disabled="disabled"{/if}><span class="a4-icon a4-bi-link-45deg" aria-hidden="true"></span>{'OK'|i18n( 'design/admin/role/assign_limited_section' )}</button>
+        <button class="a4-btn" type="submit" name="AssignSectionCancelButton" value="1"><span class="a4-icon a4-bi-link-45deg" aria-hidden="true"></span>{'Cancel'|i18n( 'design/admin/role/assign_limited_section' )}</button>
     </div>
 </div>
 

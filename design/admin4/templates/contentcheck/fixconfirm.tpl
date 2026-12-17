@@ -29,7 +29,7 @@
 
 {if $nothing_selected}
 <div class="a4-notice is-warn" role="alert">{'No row was ticked or no action chosen. Tick the rows first.'|i18n( 'kernel/contentcheck' )}</div>
-<p><a class="a4-btn" href={$back_uri|ezurl}>{'Back to the list'|i18n( 'kernel/contentcheck' )}</a></p>
+<p><a class="a4-btn" href={$back_uri|ezurl}><span class="a4-icon a4-bi-arrow-left" aria-hidden="true"></span>{'Back to the list'|i18n( 'kernel/contentcheck' )}</a></p>
 {else}
 
 {if $plan.too_many}
@@ -99,8 +99,8 @@
     </div>
     {/if}
     <div class="a4-actions">
-        {if $plan.allowed|count|gt( 0 )}<button type="submit" class="a4-btn {if eq( $action, 'remove' )}a4-btn-danger{else}a4-btn-primary{/if}" name="ConfirmButton" value="1">{'Confirm for %count field versions'|i18n( 'kernel/contentcheck',, hash( '%count', $plan.allowed|count ) )}</button>{/if}
-        <button type="submit" class="a4-btn" name="CancelButton" value="1">{'Cancel'|i18n( 'kernel/contentcheck' )}</button>
+        {if $plan.allowed|count|gt( 0 )}<button type="submit" class="a4-btn {if eq( $action, 'remove' )}a4-btn-danger{else}a4-btn-primary{/if}" name="ConfirmButton" value="1"><span class="a4-icon a4-bi-check-lg" aria-hidden="true"></span>{'Confirm for %count field versions'|i18n( 'kernel/contentcheck',, hash( '%count', $plan.allowed|count ) )}</button>{/if}
+        <button type="submit" class="a4-btn" name="CancelButton" value="1"><span class="a4-icon a4-bi-x-lg" aria-hidden="true"></span>{'Cancel'|i18n( 'kernel/contentcheck' )}</button>
     </div>
 </div>
 </form>

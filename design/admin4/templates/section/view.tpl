@@ -46,12 +46,12 @@
     <div class="a4-actions">
         {if $can_edit}
         <form method="post" action={concat( '/section/edit/', $section.id )|ezurl}>
-            <button type="submit" class="a4-btn a4-btn-primary" name="_DefaultButton" value="1" title="{'Edit this section.'|i18n( 'design/admin/section/view' )}">{'Edit'|i18n( 'design/admin/section/view' )}</button>
+            <button type="submit" class="a4-btn a4-btn-primary" name="_DefaultButton" value="1" title="{'Edit this section.'|i18n( 'design/admin/section/view' )}"><span class="a4-icon a4-bi-pencil" aria-hidden="true"></span>{'Edit'|i18n( 'design/admin/section/view' )}</button>
         </form>
         {/if}
         {if $can_assign}
         <form method="post" action={concat( '/section/assign/', $section.id )|ezurl}>
-            <button type="submit" class="a4-btn" name="_DefaultButton" value="1" title="{'Assign subtree of objects to this section'|i18n( 'design/admin/section/view' )}">{'Assign content'|i18n( 'design/admin/section/view' )}</button>
+            <button type="submit" class="a4-btn" name="_DefaultButton" value="1" title="{'Assign subtree of objects to this section'|i18n( 'design/admin/section/view' )}"><span class="a4-icon a4-bi-link-45deg" aria-hidden="true"></span>{'Assign content'|i18n( 'design/admin/section/view' )}</button>
         </form>
         {/if}
         <a class="a4-btn" href={'/section/list'|ezurl}>{'All sections'|i18n( 'design/admin/section/view' )}</a>

@@ -42,8 +42,8 @@
 {/foreach}
 <div class="a4-toolbar is-bottom">
     <div class="a4-actions">
-        {if $keys|count|gt( 0 )}<button type="submit" class="a4-btn a4-btn-primary" name="ContinueButton" value="1">{'Go on with the next batch'|i18n( 'kernel/contentcheck' )}</button>{/if}
-        <button type="submit" class="a4-btn" name="CancelButton" value="1">{'Stop here'|i18n( 'kernel/contentcheck' )}</button>
+        {if $keys|count|gt( 0 )}<button type="submit" class="a4-btn a4-btn-primary" name="ContinueButton" value="1"><span class="a4-icon a4-bi-chevron-right" aria-hidden="true"></span>{'Go on with the next batch'|i18n( 'kernel/contentcheck' )}</button>{/if}
+        <button type="submit" class="a4-btn" name="CancelButton" value="1"><span class="a4-icon a4-bi-x-lg" aria-hidden="true"></span>{'Stop here'|i18n( 'kernel/contentcheck' )}</button>
     </div>
 </div>
 </form>

@@ -1267,6 +1267,7 @@ CREATE TABLE IF NOT EXISTS ezprest_authcode (
   code_challenge_method character varying(10) DEFAULT NULL,
   expirytime bigint DEFAULT 0 NOT NULL,
   id character varying(200) DEFAULT '' NOT NULL,
+  redirect_uri text,
   scope character varying(200) DEFAULT NULL,
   user_id integer DEFAULT 0 NOT NULL,
   PRIMARY KEY ( id )
@@ -1295,6 +1296,7 @@ CREATE TABLE IF NOT EXISTS ezprest_clients (
   id integer DEFAULT NEXT VALUE FOR ezprest_clients_id_seq NOT NULL,
   name character varying(100) DEFAULT NULL,
   owner_id integer DEFAULT 0 NOT NULL,
+  redirect_uris text,
   updated integer DEFAULT 0 NOT NULL,
   "version" integer DEFAULT 0 NOT NULL,
   PRIMARY KEY ( id ),
@@ -1311,6 +1313,16 @@ CREATE TABLE IF NOT EXISTS ezprest_token (
   PRIMARY KEY ( id )
 );
 CREATE INDEX token_client_id ON ezprest_token ( client_id );
+
+
+CREATE TABLE IF NOT EXISTS ezprest_token_rotated (
+  client_id character varying(200) DEFAULT '' NOT NULL,
+  expirytime bigint DEFAULT 0 NOT NULL,
+  id character varying(200) DEFAULT '' NOT NULL,
+  user_id integer DEFAULT 0 NOT NULL,
+  PRIMARY KEY ( id )
+);
+CREATE INDEX token_rotated_expirytime ON ezprest_token_rotated ( expirytime );
 
 
 CREATE SEQUENCE expapikey_id_seq AS INTEGER START WITH 1;
@@ -2418,4 +2430,61 @@ CREATE TABLE IF NOT EXISTS exp_urlmap_batch_item (
   PRIMARY KEY ( id )
 );
 CREATE INDEX exp_urlmap_batch_item_batch ON exp_urlmap_batch_item ( batch_id, seq );
+
+
+CREATE SEQUENCE exp_encryption_key_id_seq AS INTEGER START WITH 1;
+CREATE TABLE IF NOT EXISTS exp_encryption_key (
+  algorithm character varying(48) DEFAULT '' NOT NULL,
+  created integer DEFAULT 0 NOT NULL,
+  creator_id integer DEFAULT 0 NOT NULL,
+  driver character varying(32) DEFAULT '' NOT NULL,
+  fingerprint character varying(128) DEFAULT '' NOT NULL,
+  id integer DEFAULT NEXT VALUE FOR exp_encryption_key_id_seq NOT NULL,
+  key_id character varying(64) DEFAULT '' NOT NULL,
+  kind character varying(16) DEFAULT '' NOT NULL,
+  label character varying(255) DEFAULT '' NOT NULL,
+  modified integer DEFAULT 0 NOT NULL,
+  "owner" character varying(64) DEFAULT 'site' NOT NULL,
+  public_key text,
+  secret_name character varying(128) DEFAULT '' NOT NULL,
+  status character varying(16) DEFAULT 'active' NOT NULL,
+  PRIMARY KEY ( id ),
+  CONSTRAINT exp_encryption_key_key_id UNIQUE ( key_id )
+);
+CREATE INDEX exp_encryption_key_owner ON exp_encryption_key ( "owner", status );
+
+
+CREATE SEQUENCE exp_encryption_setting_id_seq AS INTEGER START WITH 1;
+CREATE TABLE IF NOT EXISTS exp_encryption_setting (
+  id integer DEFAULT NEXT VALUE FOR exp_encryption_setting_id_seq NOT NULL,
+  modified integer DEFAULT 0 NOT NULL,
+  modifier_id integer DEFAULT 0 NOT NULL,
+  ref_id integer DEFAULT 0 NOT NULL,
+  scope character varying(32) DEFAULT '' NOT NULL,
+  settings text,
+  "version" integer DEFAULT 0 NOT NULL,
+  PRIMARY KEY ( id ),
+  CONSTRAINT exp_encryption_setting_ref UNIQUE ( scope, ref_id, "version" )
+);
+
+CREATE SEQUENCE exp_encryption_audit_id_seq AS INTEGER START WITH 1;
+CREATE TABLE IF NOT EXISTS exp_encryption_audit (
+  context character varying(64) DEFAULT '' NOT NULL,
+  created integer DEFAULT 0 NOT NULL,
+  "details" text,
+  driver character varying(32) DEFAULT '' NOT NULL,
+  id integer DEFAULT NEXT VALUE FOR exp_encryption_audit_id_seq NOT NULL,
+  ip_hash character varying(64) DEFAULT '' NOT NULL,
+  item_count integer DEFAULT 0 NOT NULL,
+  key_id character varying(64) DEFAULT '' NOT NULL,
+  object_id integer DEFAULT 0 NOT NULL,
+  operation character varying(32) DEFAULT '' NOT NULL,
+  result character varying(16) DEFAULT '' NOT NULL,
+  siteaccess character varying(64) DEFAULT '' NOT NULL,
+  user_id integer DEFAULT 0 NOT NULL,
+  PRIMARY KEY ( id )
+);
+CREATE INDEX exp_encryption_audit_created ON exp_encryption_audit ( created );
+
+CREATE INDEX exp_encryption_audit_op ON exp_encryption_audit ( operation, created );
 

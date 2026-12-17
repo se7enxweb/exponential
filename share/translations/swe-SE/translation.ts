@@ -632,6 +632,42 @@
         <source>OK stores the class and updates its objects; Apply stores it and keeps the form open; Cancel throws away the changes and goes back to the page you came from.</source>
         <translation>OK sparar klassen och uppdaterar dess objekt; Tillämpa sparar den och håller formuläret öppet; Avbryt kastar ändringarna och går tillbaka till sidan du kom från.</translation>
     </message>
+    <message>
+        <source>Removing fields changes the API contract.</source>
+        <translation>Att ta bort fält ändrar API-kontraktet.</translation>
+    </message>
+    <message>
+        <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
+        <translation>När du trycker på OK lämnar dessa fält klassen. Klienter till innehålls-API:et och GraphQL behåller dem som föråldrade fält som returnerar null fram till nästa version, sedan försvinner de:</translation>
+    </message>
+    <message>
+        <source>Encrypt</source>
+        <translation>Kryptera</translation>
+    </message>
+    <message>
+        <source>Exact match only</source>
+        <translation>Endast exakt matchning</translation>
+    </message>
+    <message>
+        <source>Not indexed</source>
+        <translation>Inte indexerad</translation>
+    </message>
+    <message>
+        <source>Plain text (the index is not encrypted)</source>
+        <translation>Klartext (indexet är inte krypterat)</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Sök</translation>
+    </message>
+    <message>
+        <source>Store the values of this attribute encrypted. Only users with the policy encryption/decrypt see them; search, sorting and object names do not use them.</source>
+        <translation>Lagra värdena för detta attribut krypterade. Endast användare med policyn encryption/decrypt ser dem; sökning, sortering och objektnamn använder dem inte.</translation>
+    </message>
+    <message>
+        <source>What the search index gets of an encrypted value.</source>
+        <translation>Vad sökindexet får av ett krypterat värde.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>
@@ -15974,6 +16010,14 @@ Obs: Paketen avinstalleras inte.</translation>
     <message>
         <source>What the installation reports to install.exponential.earth, the last report, and the switch.</source>
         <translation>Vad installationen rapporterar till install.exponential.earth, den senaste rapporten och reglaget.</translation>
+    </message>
+    <message>
+        <source>Encrypted attributes and form submissions, the keys, the drivers, the self-test and the audit.</source>
+        <translation>Krypterade attribut och formulärinskick, nycklarna, drivrutinerna, självtestet och granskningen.</translation>
+    </message>
+    <message>
+        <source>Encryption</source>
+        <translation>Kryptering</translation>
     </message>
 </context>
 <context>
@@ -48076,6 +48120,14 @@ ditt konto.</translation>
         <source>The application %application_name% has requested access to this website on your behalf.</source>
         <translation>Applikationen %application_name% har begärt åtkomst till webbplatsen åt dig.</translation>
     </message>
+    <message>
+        <source>After you authorize it, you are sent back to %target.</source>
+        <translation>När du har auktoriserat den skickas du tillbaka till %target.</translation>
+    </message>
+    <message>
+        <source>an app on this device</source>
+        <translation>en app på den här enheten</translation>
+    </message>
 </context>
 <context>
     <name>extension/oauth/authorize</name>
@@ -63422,6 +63474,42 @@ Du måste ändra nodens klass med hjälp av bytesfunktionen.</translation>
         <source>Required</source>
         <translation>Obligatorisk</translation>
     </message>
+    <message>
+        <source>Client type</source>
+        <translation>Klienttyp</translation>
+    </message>
+    <message>
+        <source>Confidential: a server application that keeps a client secret</source>
+        <translation>Konfidentiell: ett serverprogram som förvarar en klienthemlighet</translation>
+    </message>
+    <message>
+        <source>Public: a mobile, desktop or browser application without a secret</source>
+        <translation>Publik: ett mobil-, skrivbords- eller webbläsarprogram utan hemlighet</translation>
+    </message>
+    <message>
+        <source>A public client has no secret and must sign users in with PKCE (S256). Choose it for apps installed on devices and for single-page web applications. The type cannot be changed later.</source>
+        <translation>En publik klient har ingen hemlighet och måste logga in användare med PKCE (S256). Välj den för appar som installeras på enheter och för webbapplikationer med en enda sida. Typen kan inte ändras senare.</translation>
+    </message>
+    <message>
+        <source>Leave empty for a random identifier. A public application that is the same everywhere, such as the Exponential App, uses a fixed one (exponential-app): 3 to 64 letters, digits, dots, hyphens or underscores.</source>
+        <translation>Lämna tomt för en slumpmässig identifierare. En publik applikation som är densamma överallt, till exempel Exponential App, använder en fast (exponential-app): 3 till 64 bokstäver, siffror, punkter, bindestreck eller understreck.</translation>
+    </message>
+    <message>
+        <source>Redirect URIs</source>
+        <translation>Omdirigerings-URI:er</translation>
+    </message>
+    <message>
+        <source>One address per line. Authorization codes and tokens are only ever sent to one of these addresses, compared exactly; an http address on 127.0.0.1 or [::1] matches with any port (desktop applications). A public client may use https, a loopback address or a scheme in reverse domain order, such as com.example.app:/oauth/callback.</source>
+        <translation>En adress per rad. Auktoriseringskoder och token skickas bara till en av dessa adresser, som jämförs exakt; en http-adress på 127.0.0.1 eller [::1] matchar med vilken port som helst (skrivbordsapplikationer). En publik klient får använda https, en loopback-adress eller ett schema i omvänd domänordning, till exempel com.example.app:/oauth/callback.</translation>
+    </message>
+    <message>
+        <source>None: a public client (PKCE with S256)</source>
+        <translation>Inga: en publik klient (PKCE med S256)</translation>
+    </message>
+    <message>
+        <source>Name the application, choose its type and give the addresses it receives users back at after they authorized it. Its client identifier and, for a confidential client, its secret are made when you store it, and shown on its page.</source>
+        <translation>Namnge applikationen, välj dess typ och ange de adresser den skickar tillbaka användarna till efter att de har auktoriserat den. Dess klientidentifierare och, för en konfidentiell klient, dess hemlighet skapas när du sparar den och visas på dess sida.</translation>
+    </message>
 </context>
 <context>
     <name>design/standard/apikey</name>
@@ -63696,6 +63784,22 @@ Du måste ändra nodens klass med hjälp av bytesfunktionen.</translation>
     <message>
         <source>The key "%name" is revoked. Requests with it are refused from now on.</source>
         <translation>Nyckeln &quot;%name&quot; är återkallad. Förfrågningar med den vägras från och med nu.</translation>
+    </message>
+    <message>
+        <source>Content classes</source>
+        <translation>Innehållsklasser</translation>
+    </message>
+    <message>
+        <source>Sections</source>
+        <translation>Sektioner</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every class you may read. Chosen: only these, in every API and in the contract the key reads.</source>
+        <translation>Inget valt: nyckeln når alla klasser du får läsa. Valt: endast dessa, i alla API:er och i kontraktet som nyckeln läser.</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every section you may read. Chosen: only content in these sections.</source>
+        <translation>Inget valt: nyckeln når alla sektioner du får läsa. Valt: endast innehåll i dessa sektioner.</translation>
     </message>
 </context>
 <context>
@@ -89228,6 +89332,580 @@ Du måste ändra nodens klass med hjälp av bytesfunktionen.</translation>
     <message>
         <source>%name holds the edit lock until %expires. Your changes stay in your draft.</source>
         <translation>%name har redigeringslåset till %expires. Dina ändringar finns kvar i ditt utkast.</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/encryption</name>
+    <message>
+        <source>%count checks failed</source>
+        <translation>%count kontroller misslyckades</translation>
+    </message>
+    <message>
+        <source>%count orders wait: ./console exp:encryption:shop:reencrypt --shop=%siteaccess --apply</source>
+        <translation>%count beställningar väntar: ./console exp:encryption:shop:reencrypt --shop=%siteaccess --apply</translation>
+    </message>
+    <message>
+        <source>%count orders were rewritten.</source>
+        <translation>%count beställningar skrevs om.</translation>
+    </message>
+    <message>
+        <source>%count records</source>
+        <translation>%count poster</translation>
+    </message>
+    <message>
+        <source>%days days</source>
+        <translation>%days dagar</translation>
+    </message>
+    <message>
+        <source>A notice with a link</source>
+        <translation>Ett meddelande med en länk</translation>
+    </message>
+    <message>
+        <source>Account data: name, e-mail, addresses, phone, company, VAT id</source>
+        <translation>Kontouppgifter: namn, e-post, adresser, telefon, företag, momsregistreringsnummer</translation>
+    </message>
+    <message>
+        <source>Add a public key</source>
+        <translation>Lägg till en publik nyckel</translation>
+    </message>
+    <message>
+        <source>Add the key</source>
+        <translation>Lägg till nyckeln</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Alla</translation>
+    </message>
+    <message>
+        <source>An OpenPGP public key block, an SSH public key line (ssh-ed25519 or ssh-rsa) or an X.509 certificate (PEM). Never a private key.</source>
+        <translation>Ett publikt OpenPGP-nyckelblock, en publik SSH-nyckelrad (ssh-ed25519 eller ssh-rsa) eller ett X.509-certifikat (PEM). Aldrig en privat nyckel.</translation>
+    </message>
+    <message>
+        <source>As rendered</source>
+        <translation>Som renderad</translation>
+    </message>
+    <message>
+        <source>Attribute</source>
+        <translation>Attribut</translation>
+    </message>
+    <message>
+        <source>Audit</source>
+        <translation>Granskning</translation>
+    </message>
+    <message>
+        <source>Back up the secret store key</source>
+        <translation>Säkerhetskopiera hemlighetslagrets nyckel</translation>
+    </message>
+    <message>
+        <source>Check</source>
+        <translation>Kontroll</translation>
+    </message>
+    <message>
+        <source>Choose a driver and a kind of key.</source>
+        <translation>Välj en drivrutin och en nyckeltyp.</translation>
+    </message>
+    <message>
+        <source>Choose the kind of key and paste its public part.</source>
+        <translation>Välj nyckeltyp och klistra in dess publika del.</translation>
+    </message>
+    <message>
+        <source>Class</source>
+        <translation>Klass</translation>
+    </message>
+    <message>
+        <source>Class attributes, form submissions and values of extensions stored encrypted, readable only with the policy encryption/decrypt. The keys live in the secret store.</source>
+        <translation>Klassattribut, formulärinskick och värden från tillägg lagras krypterade och kan bara läsas med policyn encryption/decrypt. Nycklarna finns i hemlighetslagret.</translation>
+    </message>
+    <message>
+        <source>Context</source>
+        <translation>Kontext</translation>
+    </message>
+    <message>
+        <source>Create the tables</source>
+        <translation>Skapa tabellerna</translation>
+    </message>
+    <message>
+        <source>Default driver</source>
+        <translation>Standarddrivrutin</translation>
+    </message>
+    <message>
+        <source>Detail</source>
+        <translation>Detaljer</translation>
+    </message>
+    <message>
+        <source>Does</source>
+        <translation>Gör</translation>
+    </message>
+    <message>
+        <source>Driver</source>
+        <translation>Drivrutin</translation>
+    </message>
+    <message>
+        <source>Drivers</source>
+        <translation>Drivrutiner</translation>
+    </message>
+    <message>
+        <source>E-mail search</source>
+        <translation>E-postsökning</translation>
+    </message>
+    <message>
+        <source>Encrypt the orders of this siteaccess</source>
+        <translation>Kryptera beställningarna för denna webbplatsingång</translation>
+    </message>
+    <message>
+        <source>Encrypted class attributes</source>
+        <translation>Krypterade klassattribut</translation>
+    </message>
+    <message>
+        <source>Encryption</source>
+        <translation>Kryptering</translation>
+    </message>
+    <message>
+        <source>Encryption audit</source>
+        <translation>Krypteringsgranskning</translation>
+    </message>
+    <message>
+        <source>Enter your password to change the shop encryption.</source>
+        <translation>Ange ditt lösenord för att ändra butikskrypteringen.</translation>
+    </message>
+    <message>
+        <source>Every check passed</source>
+        <translation>Alla kontroller godkändes</translation>
+    </message>
+    <message>
+        <source>Exact match only (customer list and lookups keep working)</source>
+        <translation>Endast exakt matchning (kundlista och uppslag fungerar fortfarande)</translation>
+    </message>
+    <message>
+        <source>Extra data of the account handler</source>
+        <translation>Extra data från kontohanteraren</translation>
+    </message>
+    <message>
+        <source>Fields</source>
+        <translation>Fält</translation>
+    </message>
+    <message>
+        <source>Fingerprint</source>
+        <translation>Fingeravtryck</translation>
+    </message>
+    <message>
+        <source>Id</source>
+        <translation>ID</translation>
+    </message>
+    <message>
+        <source>If I switch it off: yes, decrypt the stored orders of this siteaccess</source>
+        <translation>Om jag stänger av den: ja, dekryptera de lagrade beställningarna för denna webbplatsingång</translation>
+    </message>
+    <message>
+        <source>Key</source>
+        <translation>Nyckel</translation>
+    </message>
+    <message>
+        <source>Key pair</source>
+        <translation>Nyckelpar</translation>
+    </message>
+    <message>
+        <source>Keys</source>
+        <translation>Nycklar</translation>
+    </message>
+    <message>
+        <source>Keys made, settings changed, values re-encrypted, and a summary of the decryptions of each request. Never a value, a key or an envelope. The same lines are in %file.</source>
+        <translation>Skapade nycklar, ändrade inställningar, omkrypterade värden och en sammanfattning av dekrypteringarna för varje begäran. Aldrig ett värde, en nyckel eller ett kuvert. Samma rader finns i %file.</translation>
+    </message>
+    <message>
+        <source>Kind</source>
+        <translation>Typ</translation>
+    </message>
+    <message>
+        <source>Label</source>
+        <translation>Etikett</translation>
+    </message>
+    <message>
+        <source>Made</source>
+        <translation>Skapad</translation>
+    </message>
+    <message>
+        <source>Make a key</source>
+        <translation>Skapa en nyckel</translation>
+    </message>
+    <message>
+        <source>Make the key</source>
+        <translation>Skapa nyckeln</translation>
+    </message>
+    <message>
+        <source>My encryption keys</source>
+        <translation>Mina krypteringsnycklar</translation>
+    </message>
+    <message>
+        <source>No class attribute is encrypted yet.</source>
+        <translation>Inget klassattribut är krypterat ännu.</translation>
+    </message>
+    <message>
+        <source>No key yet. The site key is made on the first encryption.</source>
+        <translation>Ingen nyckel ännu. Webbplatsnyckeln skapas vid första krypteringen.</translation>
+    </message>
+    <message>
+        <source>No record yet.</source>
+        <translation>Ingen post ännu.</translation>
+    </message>
+    <message>
+        <source>Not a public key of that kind.</source>
+        <translation>Inte en publik nyckel av den typen.</translation>
+    </message>
+    <message>
+        <source>Not kept</source>
+        <translation>Sparas inte</translation>
+    </message>
+    <message>
+        <source>Noted: the secret store key is backed up.</source>
+        <translation>Noterat: hemlighetslagrets nyckel är säkerhetskopierad.</translation>
+    </message>
+    <message>
+        <source>Operation</source>
+        <translation>Åtgärd</translation>
+    </message>
+    <message>
+        <source>Option texts of basket and order items (e.g. an engraving)</source>
+        <translation>Alternativtexter för varukorgs- och orderrader (t.ex. en gravyr)</translation>
+    </message>
+    <message>
+        <source>Order mails</source>
+        <translation>Ordermejl</translation>
+    </message>
+    <message>
+        <source>Order mails to receivers without a key</source>
+        <translation>Ordermejl till mottagare utan nyckel</translation>
+    </message>
+    <message>
+        <source>Owner</source>
+        <translation>Ägare</translation>
+    </message>
+    <message>
+        <source>PHP</source>
+        <translation>PHP</translation>
+    </message>
+    <message>
+        <source>Pages with decrypted values</source>
+        <translation>Sidor med dekrypterade värden</translation>
+    </message>
+    <message>
+        <source>Public key</source>
+        <translation>Publik nyckel</translation>
+    </message>
+    <message>
+        <source>Remove personal data after (days, 0: keep)</source>
+        <translation>Ta bort personuppgifter efter (dagar, 0: behåll)</translation>
+    </message>
+    <message>
+        <source>Result</source>
+        <translation>Resultat</translation>
+    </message>
+    <message>
+        <source>Retention</source>
+        <translation>Lagringstid</translation>
+    </message>
+    <message>
+        <source>Retire</source>
+        <translation>Avveckla</translation>
+    </message>
+    <message>
+        <source>Revoke</source>
+        <translation>Återkalla</translation>
+    </message>
+    <message>
+        <source>Run the self-test</source>
+        <translation>Kör självtestet</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Spara</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Sök</translation>
+    </message>
+    <message>
+        <source>Secret</source>
+        <translation>Hemlig</translation>
+    </message>
+    <message>
+        <source>Secret parts are in the secret store and never shown. A retired key still decrypts what it encrypted.</source>
+        <translation>Hemliga delar finns i hemlighetslagret och visas aldrig. En avvecklad nyckel dekrypterar fortfarande det den har krypterat.</translation>
+    </message>
+    <message>
+        <source>Secret store</source>
+        <translation>Hemlighetslager</translation>
+    </message>
+    <message>
+        <source>Secret: encrypts and decrypts (the site key). Key pair: anyone with the public part encrypts, only this site decrypts. Signing: signatures.</source>
+        <translation>Hemlig: krypterar och dekrypterar (webbplatsnyckeln). Nyckelpar: alla med den publika delen kan kryptera, endast denna webbplats dekrypterar. Signering: signaturer.</translation>
+    </message>
+    <message>
+        <source>Self-test</source>
+        <translation>Självtest</translation>
+    </message>
+    <message>
+        <source>Setup</source>
+        <translation>Konfiguration</translation>
+    </message>
+    <message>
+        <source>Shop encryption</source>
+        <translation>Butikskryptering</translation>
+    </message>
+    <message>
+        <source>Shop encryption of %siteaccess</source>
+        <translation>Butikskryptering för %siteaccess</translation>
+    </message>
+    <message>
+        <source>Signing</source>
+        <translation>Signering</translation>
+    </message>
+    <message>
+        <source>Site key</source>
+        <translation>Webbplatsnyckel</translation>
+    </message>
+    <message>
+        <source>Siteaccess</source>
+        <translation>Webbplatsingång</translation>
+    </message>
+    <message>
+        <source>Siteaccesses</source>
+        <translation>Webbplatsingångar</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Tillstånd</translation>
+    </message>
+    <message>
+        <source>Switching off decrypts the stored orders of %siteaccess. Tick the confirmation to do it.</source>
+        <translation>Att stänga av dekrypterar de lagrade beställningarna för %siteaccess. Kryssa i bekräftelsen för att göra det.</translation>
+    </message>
+    <message>
+        <source>Switching on encrypts the existing orders too, in the background when the job queue runs. Payment gateways and order mails get the order before it is stored.</source>
+        <translation>Att slå på krypterar även befintliga beställningar, i bakgrunden när jobbkön körs. Betalningslösningar och ordermejl får beställningen innan den lagras.</translation>
+    </message>
+    <message>
+        <source>Tables are missing</source>
+        <translation>Tabeller saknas</translation>
+    </message>
+    <message>
+        <source>That is a private key. Paste only the public key; keep the private key to yourself.</source>
+        <translation>Det är en privat nyckel. Klistra bara in den publika nyckeln; behåll den privata nyckeln för dig själv.</translation>
+    </message>
+    <message>
+        <source>The encryption system needs its tables and the secret store. ./console exp:upgrade --apply creates them, or:</source>
+        <translation>Krypteringssystemet behöver sina tabeller och hemlighetslagret. ./console exp:upgrade --apply skapar dem, eller:</translation>
+    </message>
+    <message>
+        <source>The existing orders are rewritten in the background (Setup &gt; Job queue).</source>
+        <translation>De befintliga beställningarna skrivs om i bakgrunden (Konfiguration &gt; Jobbkö).</translation>
+    </message>
+    <message>
+        <source>The key %id is retired: it still decrypts what it encrypted, nothing new is encrypted with it.</source>
+        <translation>Nyckeln %id är avvecklad: den dekrypterar fortfarande det den har krypterat, inget nytt krypteras med den.</translation>
+    </message>
+    <message>
+        <source>The key %id was added.</source>
+        <translation>Nyckeln %id lades till.</translation>
+    </message>
+    <message>
+        <source>The key %id was made. Its secret part is in the secret store: back up the secret store key with the database.</source>
+        <translation>Nyckeln %id skapades. Dess hemliga del finns i hemlighetslagret: säkerhetskopiera hemlighetslagrets nyckel tillsammans med databasen.</translation>
+    </message>
+    <message>
+        <source>The key %id was revoked: nothing is encrypted to it any more.</source>
+        <translation>Nyckeln %id återkallades: inget krypteras längre till den.</translation>
+    </message>
+    <message>
+        <source>The key %key was made automatically. Every encrypted value depends on the secret store key (EXP_SECRET_KEY or var/secrets/exp_secret.key): keep a copy of it with every database backup, in a safe place of its own.</source>
+        <translation>Nyckeln %key skapades automatiskt. Varje krypterat värde är beroende av hemlighetslagrets nyckel (EXP_SECRET_KEY eller var/secrets/exp_secret.key): förvara en kopia av den med varje databassäkerhetskopia, på en egen säker plats.</translation>
+    </message>
+    <message>
+        <source>The key could not be kept.</source>
+        <translation>Nyckeln kunde inte sparas.</translation>
+    </message>
+    <message>
+        <source>The key could not be made: %reason</source>
+        <translation>Nyckeln kunde inte skapas: %reason</translation>
+    </message>
+    <message>
+        <source>The key is backed up</source>
+        <translation>Nyckeln är säkerhetskopierad</translation>
+    </message>
+    <message>
+        <source>The personal data of the orders of a shop siteaccess stored encrypted under its own key. Off by default; one switch per siteaccess.</source>
+        <translation>Personuppgifterna i beställningarna för en butiks webbplatsingång lagras krypterade med dess egen nyckel. Av som standard; en brytare per webbplatsingång.</translation>
+    </message>
+    <message>
+        <source>The settings could not be written: %reason</source>
+        <translation>Inställningarna kunde inte skrivas: %reason</translation>
+    </message>
+    <message>
+        <source>The shop encryption of %siteaccess was saved.</source>
+        <translation>Butikskrypteringen för %siteaccess sparades.</translation>
+    </message>
+    <message>
+        <source>The siteaccess’s own key (made on first use)</source>
+        <translation>Webbplatsingångens egen nyckel (skapas vid första användningen)</translation>
+    </message>
+    <message>
+        <source>The table exp_encryption_audit is missing: ./console exp:upgrade --apply.</source>
+        <translation>Tabellen exp_encryption_audit saknas: ./console exp:upgrade --apply.</translation>
+    </message>
+    <message>
+        <source>The tables were created.</source>
+        <translation>Tabellerna skapades.</translation>
+    </message>
+    <message>
+        <source>Tick the box beside the key to retire it.</source>
+        <translation>Kryssa i rutan bredvid nyckeln för att avveckla den.</translation>
+    </message>
+    <message>
+        <source>Time</source>
+        <translation>Tid</translation>
+    </message>
+    <message>
+        <source>Turned on with the Encrypt checkbox of the class edit. ./console exp:encryption:reencrypt --class-attribute=&lt;id&gt; --apply encrypts the values stored before.</source>
+        <translation>Slås på med kryssrutan Kryptera i klassredigeringen. ./console exp:encryption:reencrypt --class-attribute=&lt;id&gt; --apply krypterar de värden som lagrats tidigare.</translation>
+    </message>
+    <message>
+        <source>User</source>
+        <translation>Användare</translation>
+    </message>
+    <message>
+        <source>Uses</source>
+        <translation>Använder</translation>
+    </message>
+    <message>
+        <source>Values</source>
+        <translation>Värden</translation>
+    </message>
+    <message>
+        <source>When</source>
+        <translation>När</translation>
+    </message>
+    <message>
+        <source>Yes, retire %id</source>
+        <translation>Ja, avveckla %id</translation>
+    </message>
+    <message>
+        <source>You have no key yet.</source>
+        <translation>Du har ingen nyckel ännu.</translation>
+    </message>
+    <message>
+        <source>Your password (verify it’s you)</source>
+        <translation>Ditt lösenord (bekräfta att det är du)</translation>
+    </message>
+    <message>
+        <source>Your public keys: mail and values for you are encrypted to them, and only you can read them with your private key.</source>
+        <translation>Dina publika nycklar: e-post och värden till dig krypteras till dem, och endast du kan läsa dem med din privata nyckel.</translation>
+    </message>
+    <message>
+        <source>active</source>
+        <translation>aktiv</translation>
+    </message>
+    <message>
+        <source>and the table exp_encryption_audit</source>
+        <translation>och tabellen exp_encryption_audit</translation>
+    </message>
+    <message>
+        <source>as rendered</source>
+        <translation>som renderad</translation>
+    </message>
+    <message>
+        <source>available</source>
+        <translation>tillgänglig</translation>
+    </message>
+    <message>
+        <source>cached like any page</source>
+        <translation>cachas som vilken sida som helst</translation>
+    </message>
+    <message>
+        <source>encrypted or notice</source>
+        <translation>krypterat eller meddelande</translation>
+    </message>
+    <message>
+        <source>exact match only</source>
+        <translation>endast exakt matchning</translation>
+    </message>
+    <message>
+        <source>fail</source>
+        <translation>misslyckades</translation>
+    </message>
+    <message>
+        <source>kept</source>
+        <translation>sparas</translation>
+    </message>
+    <message>
+        <source>kept by no cache</source>
+        <translation>sparas inte i någon cache</translation>
+    </message>
+    <message>
+        <source>kept by the browser only</source>
+        <translation>sparas endast av webbläsaren</translation>
+    </message>
+    <message>
+        <source>key file</source>
+        <translation>nyckelfil</translation>
+    </message>
+    <message>
+        <source>made on the first encryption</source>
+        <translation>skapas vid första krypteringen</translation>
+    </message>
+    <message>
+        <source>missing</source>
+        <translation>saknas</translation>
+    </message>
+    <message>
+        <source>not available</source>
+        <translation>inte tillgänglig</translation>
+    </message>
+    <message>
+        <source>not indexed</source>
+        <translation>inte indexerad</translation>
+    </message>
+    <message>
+        <source>off</source>
+        <translation>av</translation>
+    </message>
+    <message>
+        <source>off: nothing new is encrypted</source>
+        <translation>av: inget nytt krypteras</translation>
+    </message>
+    <message>
+        <source>on</source>
+        <translation>på</translation>
+    </message>
+    <message>
+        <source>pass</source>
+        <translation>godkänd</translation>
+    </message>
+    <message>
+        <source>plain text</source>
+        <translation>klartext</translation>
+    </message>
+    <message>
+        <source>ready</source>
+        <translation>redo</translation>
+    </message>
+    <message>
+        <source>retired</source>
+        <translation>avvecklad</translation>
+    </message>
+    <message>
+        <source>revoked</source>
+        <translation>återkallad</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/encryption</name>
+    <message>
+        <source>This value is encrypted. Sign in to read it: %url</source>
+        <translation>Detta värde är krypterat. Logga in för att läsa det: %url</translation>
+    </message>
+    <message>
+        <source>Your order %number was received. Its details are kept encrypted; read them after signing in: %url</source>
+        <translation>Din beställning %number har tagits emot. Dess uppgifter förvaras krypterade; läs dem efter inloggning: %url</translation>
     </message>
 </context>
 </TS>

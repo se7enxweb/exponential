@@ -668,6 +668,42 @@
         <source>OK stores the class and updates its objects; Apply stores it and keeps the form open; Cancel throws away the changes and goes back to the page you came from.</source>
         <translation>D'acòrdi enregistra la classa e met a jorn sos objèctes ; Aplicar l'enregistra e daissa lo formulari dubert ; Anullar abandona los cambiaments e torna a la pagina d'origina.</translation>
     </message>
+    <message>
+        <source>Removing fields changes the API contract.</source>
+        <translation>Levar de camps modifica lo contracte de l&apos;API.</translation>
+    </message>
+    <message>
+        <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
+        <translation>Quand quichatz D&apos;acòrdi, aquestes camps quitan la classa. Los clients de l&apos;API de contengut e de GraphQL los gardan coma camps obsolets que legisson null fins a la version seguenta, puèi desapareisson:</translation>
+    </message>
+    <message>
+        <source>Encrypt</source>
+        <translation>Chifrar</translation>
+    </message>
+    <message>
+        <source>Exact match only</source>
+        <translation>Solament correspondéncia exacta</translation>
+    </message>
+    <message>
+        <source>Not indexed</source>
+        <translation>Pas indexat</translation>
+    </message>
+    <message>
+        <source>Plain text (the index is not encrypted)</source>
+        <translation>Tèxte brut (l'indèx es pas chifrat)</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Recèrca</translation>
+    </message>
+    <message>
+        <source>Store the values of this attribute encrypted. Only users with the policy encryption/decrypt see them; search, sorting and object names do not use them.</source>
+        <translation>Enregistrar chifradas las valors d'aqueste atribut. Sonque los utilizaires amb la politica encryption/decrypt las vesen; la recèrca, l'ordenament e los noms d'objècte las utilizan pas.</translation>
+    </message>
+    <message>
+        <source>What the search index gets of an encrypted value.</source>
+        <translation>Çò que l'indèx de recèrca recep d'una valor chifrada.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>
@@ -15528,6 +15564,14 @@ Nòta: los paquets seràn pas desinstallats.</translation>
     <message>
         <source>What the installation reports to install.exponential.earth, the last report, and the switch.</source>
         <translation>Çò que l'installacion comunica a install.exponential.earth, lo darrièr rapòrt e l'interruptor.</translation>
+    </message>
+    <message>
+        <source>Encrypted attributes and form submissions, the keys, the drivers, the self-test and the audit.</source>
+        <translation>Atributs e formularis mandats chifrats, las claus, los pilòts, l'autotèst e l'auditoria.</translation>
+    </message>
+    <message>
+        <source>Encryption</source>
+        <translation>Chiframent</translation>
     </message>
 </context>
 <context>
@@ -55178,6 +55222,14 @@ vòstre compte.</translation>
         <source>The application %application_name% has requested access to this website on your behalf.</source>
         <translation>L'aplicacion %application_name% a demandat l'accès a aqueste site web en vòstre nom.</translation>
     </message>
+    <message>
+        <source>After you authorize it, you are sent back to %target.</source>
+        <translation>Aprèp l&apos;aver autorizada, sètz tornat mandat cap a %target.</translation>
+    </message>
+    <message>
+        <source>an app on this device</source>
+        <translation>una aplicacion sus aqueste aparelh</translation>
+    </message>
 </context>
 <context>
     <name>extension/oauth/authorize</name>
@@ -62145,6 +62197,42 @@ Vos caldrà cambiar la classa del nos amb la foncion d'escambi.</translation>
         <source>The endpoint URI must be an absolute address, such as https://app.example.com/callback.</source>
         <translation>L'URI del punt terminal deu èsser una adreça absoluta, per exemple https://app.example.com/callback.</translation>
     </message>
+    <message>
+        <source>Client type</source>
+        <translation>Tipe de client</translation>
+    </message>
+    <message>
+        <source>Confidential: a server application that keeps a client secret</source>
+        <translation>Confidencial : una aplicacion de servidor que garda un secret del client</translation>
+    </message>
+    <message>
+        <source>Public: a mobile, desktop or browser application without a secret</source>
+        <translation>Public : una aplicacion mobila, de burèu o de navegador sens secret</translation>
+    </message>
+    <message>
+        <source>A public client has no secret and must sign users in with PKCE (S256). Choose it for apps installed on devices and for single-page web applications. The type cannot be changed later.</source>
+        <translation>Un client public a pas de secret e deu connectar los utilizaires amb PKCE (S256). Causissètz-lo per las aplicacions installadas suls aparelhs e per las aplicacions web d&apos;una sola pagina. Lo tipe se pòt pas modificar mai tard.</translation>
+    </message>
+    <message>
+        <source>Leave empty for a random identifier. A public application that is the same everywhere, such as the Exponential App, uses a fixed one (exponential-app): 3 to 64 letters, digits, dots, hyphens or underscores.</source>
+        <translation>Daissatz void per un identificant aleatòri. Una aplicacion publica qu&apos;es parièra pertot, coma l&apos;Exponential App, utiliza un identificant fix (exponential-app) : de 3 a 64 letras, chifras, punts, jonhents o jonhents bas.</translation>
+    </message>
+    <message>
+        <source>Redirect URIs</source>
+        <translation>URI de redireccion</translation>
+    </message>
+    <message>
+        <source>One address per line. Authorization codes and tokens are only ever sent to one of these addresses, compared exactly; an http address on 127.0.0.1 or [::1] matches with any port (desktop applications). A public client may use https, a loopback address or a scheme in reverse domain order, such as com.example.app:/oauth/callback.</source>
+        <translation>Una adreça per linha. Los còdis d&apos;autorizacion e los getons son pas mandats qu&apos;a una d&apos;aquestas adreças, comparadas exactament ; una adreça http sus 127.0.0.1 o [::1] correspond amb quin pòrt que siá (aplicacions de burèu). Un client public pòt utilizar https, una adreça de bocla locala o un esquèma en òrdre de domeni invèrs, coma com.example.app:/oauth/callback.</translation>
+    </message>
+    <message>
+        <source>None: a public client (PKCE with S256)</source>
+        <translation>Cap : un client public (PKCE amb S256)</translation>
+    </message>
+    <message>
+        <source>Name the application, choose its type and give the addresses it receives users back at after they authorized it. Its client identifier and, for a confidential client, its secret are made when you store it, and shown on its page.</source>
+        <translation>Nomenatz l&apos;aplicacion, causissètz son tipe e indicatz las adreças ont tòrna mandar los utilizaires aprèp que l&apos;an autorizada. Son identificant del client e, per un client confidencial, son secret son creats a l&apos;enregistrament e afichats sus sa pagina.</translation>
+    </message>
 </context>
 <context>
     <name>design/standard/apikey</name>
@@ -62419,6 +62507,22 @@ Vos caldrà cambiar la classa del nos amb la foncion d'escambi.</translation>
     <message>
         <source>The key "%name" is revoked. Requests with it are refused from now on.</source>
         <translation>La clau "%name" es revocada. Las requèstas que l'utilizan son refusadas d'ara endavant.</translation>
+    </message>
+    <message>
+        <source>Content classes</source>
+        <translation>Classas de contengut</translation>
+    </message>
+    <message>
+        <source>Sections</source>
+        <translation>Seccions</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every class you may read. Chosen: only these, in every API and in the contract the key reads.</source>
+        <translation>Pas cap de causida: la clau aténh totas las classas que podètz legir. Causidas: solament aquestas, dins cada API e dins lo contracte que la clau legís.</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every section you may read. Chosen: only content in these sections.</source>
+        <translation>Pas cap de causida: la clau aténh totas las seccions que podètz legir. Causidas: solament lo contengut d&apos;aquestas seccions.</translation>
     </message>
 </context>
 <context>
@@ -87925,6 +88029,580 @@ Vos caldrà cambiar la classa del nos amb la foncion d'escambi.</translation>
     <message>
         <source>The setting could not be written to %file.</source>
         <translation>Lo paramètre a pas pogut èsser escrich dins %file.</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/encryption</name>
+    <message>
+        <source>%count checks failed</source>
+        <translation>%count verificacions an fracassat</translation>
+    </message>
+    <message>
+        <source>%count orders wait: ./console exp:encryption:shop:reencrypt --shop=%siteaccess --apply</source>
+        <translation>%count comandas en espèra: ./console exp:encryption:shop:reencrypt --shop=%siteaccess --apply</translation>
+    </message>
+    <message>
+        <source>%count orders were rewritten.</source>
+        <translation>%count comandas son estadas reescrichas.</translation>
+    </message>
+    <message>
+        <source>%count records</source>
+        <translation>%count enregistraments</translation>
+    </message>
+    <message>
+        <source>%days days</source>
+        <translation>%days jorns</translation>
+    </message>
+    <message>
+        <source>A notice with a link</source>
+        <translation>Un avís amb un ligam</translation>
+    </message>
+    <message>
+        <source>Account data: name, e-mail, addresses, phone, company, VAT id</source>
+        <translation>Donadas del compte: nom, corrièl, adreças, telefòn, entrepresa, numèro de TVA</translation>
+    </message>
+    <message>
+        <source>Add a public key</source>
+        <translation>Apondre una clau publica</translation>
+    </message>
+    <message>
+        <source>Add the key</source>
+        <translation>Apondre la clau</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Totes</translation>
+    </message>
+    <message>
+        <source>An OpenPGP public key block, an SSH public key line (ssh-ed25519 or ssh-rsa) or an X.509 certificate (PEM). Never a private key.</source>
+        <translation>Un blòc de clau publica OpenPGP, una linha de clau publica SSH (ssh-ed25519 o ssh-rsa) o un certificat X.509 (PEM). Jamai una clau privada.</translation>
+    </message>
+    <message>
+        <source>As rendered</source>
+        <translation>Coma afichat</translation>
+    </message>
+    <message>
+        <source>Attribute</source>
+        <translation>Atribut</translation>
+    </message>
+    <message>
+        <source>Audit</source>
+        <translation>Auditoria</translation>
+    </message>
+    <message>
+        <source>Back up the secret store key</source>
+        <translation>Salvagardar la clau de l'emmagazinatge secret</translation>
+    </message>
+    <message>
+        <source>Check</source>
+        <translation>Verificacion</translation>
+    </message>
+    <message>
+        <source>Choose a driver and a kind of key.</source>
+        <translation>Causissètz un pilòt e un tipe de clau.</translation>
+    </message>
+    <message>
+        <source>Choose the kind of key and paste its public part.</source>
+        <translation>Causissètz lo tipe de clau e pegatz sa part publica.</translation>
+    </message>
+    <message>
+        <source>Class</source>
+        <translation>Classa</translation>
+    </message>
+    <message>
+        <source>Class attributes, form submissions and values of extensions stored encrypted, readable only with the policy encryption/decrypt. The keys live in the secret store.</source>
+        <translation>Atributs de classa, formularis mandats e valors d'extensions enregistrats chifrats, legibles sonque amb la politica encryption/decrypt. Las claus son dins l'emmagazinatge secret.</translation>
+    </message>
+    <message>
+        <source>Context</source>
+        <translation>Contèxte</translation>
+    </message>
+    <message>
+        <source>Create the tables</source>
+        <translation>Crear las taulas</translation>
+    </message>
+    <message>
+        <source>Default driver</source>
+        <translation>Pilòt per defaut</translation>
+    </message>
+    <message>
+        <source>Detail</source>
+        <translation>Detalh</translation>
+    </message>
+    <message>
+        <source>Does</source>
+        <translation>Fa</translation>
+    </message>
+    <message>
+        <source>Driver</source>
+        <translation>Pilòt</translation>
+    </message>
+    <message>
+        <source>Drivers</source>
+        <translation>Pilòts</translation>
+    </message>
+    <message>
+        <source>E-mail search</source>
+        <translation>Recèrca per corrièl</translation>
+    </message>
+    <message>
+        <source>Encrypt the orders of this siteaccess</source>
+        <translation>Chifrar las comandas d'aqueste accès al site</translation>
+    </message>
+    <message>
+        <source>Encrypted class attributes</source>
+        <translation>Atributs de classa chifrats</translation>
+    </message>
+    <message>
+        <source>Encryption</source>
+        <translation>Chiframent</translation>
+    </message>
+    <message>
+        <source>Encryption audit</source>
+        <translation>Auditoria del chiframent</translation>
+    </message>
+    <message>
+        <source>Enter your password to change the shop encryption.</source>
+        <translation>Picatz vòstre senhal per cambiar lo chiframent de la botiga.</translation>
+    </message>
+    <message>
+        <source>Every check passed</source>
+        <translation>Totas las verificacions son capitadas</translation>
+    </message>
+    <message>
+        <source>Exact match only (customer list and lookups keep working)</source>
+        <translation>Solament correspondéncia exacta (la lista dels clients e las recèrcas contunhan de foncionar)</translation>
+    </message>
+    <message>
+        <source>Extra data of the account handler</source>
+        <translation>Donadas suplementàrias del gestionari de compte</translation>
+    </message>
+    <message>
+        <source>Fields</source>
+        <translation>Camps</translation>
+    </message>
+    <message>
+        <source>Fingerprint</source>
+        <translation>Emprencha</translation>
+    </message>
+    <message>
+        <source>Id</source>
+        <translation>ID</translation>
+    </message>
+    <message>
+        <source>If I switch it off: yes, decrypt the stored orders of this siteaccess</source>
+        <translation>Se lo desactivi: òc, deschifrar las comandas enregistradas d'aqueste accès al site</translation>
+    </message>
+    <message>
+        <source>Key</source>
+        <translation>Clau</translation>
+    </message>
+    <message>
+        <source>Key pair</source>
+        <translation>Parelh de claus</translation>
+    </message>
+    <message>
+        <source>Keys</source>
+        <translation>Claus</translation>
+    </message>
+    <message>
+        <source>Keys made, settings changed, values re-encrypted, and a summary of the decryptions of each request. Never a value, a key or an envelope. The same lines are in %file.</source>
+        <translation>Claus creadas, paramètres modificats, valors rechifradas e un resumit dels deschiframents de cada requèsta. Jamai una valor, una clau o una envolopa. Las meteissas linhas son dins %file.</translation>
+    </message>
+    <message>
+        <source>Kind</source>
+        <translation>Tipe</translation>
+    </message>
+    <message>
+        <source>Label</source>
+        <translation>Etiqueta</translation>
+    </message>
+    <message>
+        <source>Made</source>
+        <translation>Creada</translation>
+    </message>
+    <message>
+        <source>Make a key</source>
+        <translation>Crear una clau</translation>
+    </message>
+    <message>
+        <source>Make the key</source>
+        <translation>Crear la clau</translation>
+    </message>
+    <message>
+        <source>My encryption keys</source>
+        <translation>Mas claus de chiframent</translation>
+    </message>
+    <message>
+        <source>No class attribute is encrypted yet.</source>
+        <translation>Cap d'atribut de classa es pas encara chifrat.</translation>
+    </message>
+    <message>
+        <source>No key yet. The site key is made on the first encryption.</source>
+        <translation>Pas encara de clau. La clau del site es creada al primièr chiframent.</translation>
+    </message>
+    <message>
+        <source>No record yet.</source>
+        <translation>Pas encara d'enregistrament.</translation>
+    </message>
+    <message>
+        <source>Not a public key of that kind.</source>
+        <translation>Es pas una clau publica d'aqueste tipe.</translation>
+    </message>
+    <message>
+        <source>Not kept</source>
+        <translation>Pas gardat</translation>
+    </message>
+    <message>
+        <source>Noted: the secret store key is backed up.</source>
+        <translation>Notat: la clau de l'emmagazinatge secret es salvagardada.</translation>
+    </message>
+    <message>
+        <source>Operation</source>
+        <translation>Operacion</translation>
+    </message>
+    <message>
+        <source>Option texts of basket and order items (e.g. an engraving)</source>
+        <translation>Tèxtes d'opcion dels articles del panièr e de la comanda (per ex. un gravat)</translation>
+    </message>
+    <message>
+        <source>Order mails</source>
+        <translation>Corrièls de comanda</translation>
+    </message>
+    <message>
+        <source>Order mails to receivers without a key</source>
+        <translation>Corrièls de comanda als destinataris sens clau</translation>
+    </message>
+    <message>
+        <source>Owner</source>
+        <translation>Proprietari</translation>
+    </message>
+    <message>
+        <source>PHP</source>
+        <translation>PHP</translation>
+    </message>
+    <message>
+        <source>Pages with decrypted values</source>
+        <translation>Paginas amb de valors deschifradas</translation>
+    </message>
+    <message>
+        <source>Public key</source>
+        <translation>Clau publica</translation>
+    </message>
+    <message>
+        <source>Remove personal data after (days, 0: keep)</source>
+        <translation>Suprimir las donadas personalas aprèp (jorns, 0: gardar)</translation>
+    </message>
+    <message>
+        <source>Result</source>
+        <translation>Resultat</translation>
+    </message>
+    <message>
+        <source>Retention</source>
+        <translation>Conservacion</translation>
+    </message>
+    <message>
+        <source>Retire</source>
+        <translation>Retirar</translation>
+    </message>
+    <message>
+        <source>Revoke</source>
+        <translation>Revocar</translation>
+    </message>
+    <message>
+        <source>Run the self-test</source>
+        <translation>Aviar l'autotèst</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Enregistrar</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Recèrca</translation>
+    </message>
+    <message>
+        <source>Secret</source>
+        <translation>Secreta</translation>
+    </message>
+    <message>
+        <source>Secret parts are in the secret store and never shown. A retired key still decrypts what it encrypted.</source>
+        <translation>Las parts secretas son dins l'emmagazinatge secret e son jamai afichadas. Una clau retirada contunha de deschifrar çò qu'a chifrat.</translation>
+    </message>
+    <message>
+        <source>Secret store</source>
+        <translation>Emmagazinatge secret</translation>
+    </message>
+    <message>
+        <source>Secret: encrypts and decrypts (the site key). Key pair: anyone with the public part encrypts, only this site decrypts. Signing: signatures.</source>
+        <translation>Secreta: chifra e deschifra (la clau del site). Parelh de claus: qual que siá qu'a la part publica chifra, sonque aqueste site deschifra. Signatura: signaturas.</translation>
+    </message>
+    <message>
+        <source>Self-test</source>
+        <translation>Autotèst</translation>
+    </message>
+    <message>
+        <source>Setup</source>
+        <translation>Configuracion</translation>
+    </message>
+    <message>
+        <source>Shop encryption</source>
+        <translation>Chiframent de la botiga</translation>
+    </message>
+    <message>
+        <source>Shop encryption of %siteaccess</source>
+        <translation>Chiframent de la botiga de %siteaccess</translation>
+    </message>
+    <message>
+        <source>Signing</source>
+        <translation>Signatura</translation>
+    </message>
+    <message>
+        <source>Site key</source>
+        <translation>Clau del site</translation>
+    </message>
+    <message>
+        <source>Siteaccess</source>
+        <translation>Accès al site</translation>
+    </message>
+    <message>
+        <source>Siteaccesses</source>
+        <translation>Accèsses al site</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Estat</translation>
+    </message>
+    <message>
+        <source>Switching off decrypts the stored orders of %siteaccess. Tick the confirmation to do it.</source>
+        <translation>Desactivar deschifra las comandas enregistradas de %siteaccess. Marcatz la confirmacion per o far.</translation>
+    </message>
+    <message>
+        <source>Switching on encrypts the existing orders too, in the background when the job queue runs. Payment gateways and order mails get the order before it is stored.</source>
+        <translation>Activar chifra tanben las comandas existentas, en rèire-plan quand la fila d'espèra dels prètzfaches s'executa. Las pasarèlas de pagament e los corrièls de comanda recebon la comanda abans son enregistrament.</translation>
+    </message>
+    <message>
+        <source>Tables are missing</source>
+        <translation>Mancan de taulas</translation>
+    </message>
+    <message>
+        <source>That is a private key. Paste only the public key; keep the private key to yourself.</source>
+        <translation>Aquò es una clau privada. Pegatz sonque la clau publica; gardatz la clau privada per vos.</translation>
+    </message>
+    <message>
+        <source>The encryption system needs its tables and the secret store. ./console exp:upgrade --apply creates them, or:</source>
+        <translation>Lo sistèma de chiframent a besonh de sas taulas e de l'emmagazinatge secret. ./console exp:upgrade --apply los crèa, o:</translation>
+    </message>
+    <message>
+        <source>The existing orders are rewritten in the background (Setup &gt; Job queue).</source>
+        <translation>Las comandas existentas son reescrichas en rèire-plan (Configuracion &gt; Fila d'espèra dels prètzfaches).</translation>
+    </message>
+    <message>
+        <source>The key %id is retired: it still decrypts what it encrypted, nothing new is encrypted with it.</source>
+        <translation>La clau %id es retirada: contunha de deschifrar çò qu'a chifrat, mas pus res de nòu es pas chifrat amb ela.</translation>
+    </message>
+    <message>
+        <source>The key %id was added.</source>
+        <translation>La clau %id es estada aponduda.</translation>
+    </message>
+    <message>
+        <source>The key %id was made. Its secret part is in the secret store: back up the secret store key with the database.</source>
+        <translation>La clau %id es estada creada. Sa part secreta es dins l'emmagazinatge secret: salvagardatz la clau de l'emmagazinatge secret amb la basa de donadas.</translation>
+    </message>
+    <message>
+        <source>The key %id was revoked: nothing is encrypted to it any more.</source>
+        <translation>La clau %id es estada revocada: pus res es pas chifrat per ela.</translation>
+    </message>
+    <message>
+        <source>The key %key was made automatically. Every encrypted value depends on the secret store key (EXP_SECRET_KEY or var/secrets/exp_secret.key): keep a copy of it with every database backup, in a safe place of its own.</source>
+        <translation>La clau %key es estada creada automaticament. Totas las valors chifradas dependon de la clau de l'emmagazinatge secret (EXP_SECRET_KEY o var/secrets/exp_secret.key): gardatz-ne una còpia amb cada salvagarda de la basa de donadas, dins un luòc segur a despart.</translation>
+    </message>
+    <message>
+        <source>The key could not be kept.</source>
+        <translation>La clau a pas pogut èsser gardada.</translation>
+    </message>
+    <message>
+        <source>The key could not be made: %reason</source>
+        <translation>La clau a pas pogut èsser creada: %reason</translation>
+    </message>
+    <message>
+        <source>The key is backed up</source>
+        <translation>La clau es salvagardada</translation>
+    </message>
+    <message>
+        <source>The personal data of the orders of a shop siteaccess stored encrypted under its own key. Off by default; one switch per siteaccess.</source>
+        <translation>Las donadas personalas de las comandas d'un accès al site de botiga, enregistradas chifradas amb sa pròpria clau. Desactivat per defaut; un interruptor per accès al site.</translation>
+    </message>
+    <message>
+        <source>The settings could not be written: %reason</source>
+        <translation>Los paramètres an pas pogut èsser escrits: %reason</translation>
+    </message>
+    <message>
+        <source>The shop encryption of %siteaccess was saved.</source>
+        <translation>Lo chiframent de la botiga de %siteaccess es estat enregistrat.</translation>
+    </message>
+    <message>
+        <source>The siteaccess’s own key (made on first use)</source>
+        <translation>La clau pròpria de l'accès al site (creada a la primièra utilizacion)</translation>
+    </message>
+    <message>
+        <source>The table exp_encryption_audit is missing: ./console exp:upgrade --apply.</source>
+        <translation>La taula exp_encryption_audit manca: ./console exp:upgrade --apply.</translation>
+    </message>
+    <message>
+        <source>The tables were created.</source>
+        <translation>Las taulas son estadas creadas.</translation>
+    </message>
+    <message>
+        <source>Tick the box beside the key to retire it.</source>
+        <translation>Marcatz la casa al costat de la clau per la retirar.</translation>
+    </message>
+    <message>
+        <source>Time</source>
+        <translation>Ora</translation>
+    </message>
+    <message>
+        <source>Turned on with the Encrypt checkbox of the class edit. ./console exp:encryption:reencrypt --class-attribute=&lt;id&gt; --apply encrypts the values stored before.</source>
+        <translation>S'activa amb la casa de marcar Chifrar de la modificacion de la classa. ./console exp:encryption:reencrypt --class-attribute=&lt;id&gt; --apply chifra las valors enregistradas abans.</translation>
+    </message>
+    <message>
+        <source>User</source>
+        <translation>Utilizaire</translation>
+    </message>
+    <message>
+        <source>Uses</source>
+        <translation>Utilizacions</translation>
+    </message>
+    <message>
+        <source>Values</source>
+        <translation>Valors</translation>
+    </message>
+    <message>
+        <source>When</source>
+        <translation>Quand</translation>
+    </message>
+    <message>
+        <source>Yes, retire %id</source>
+        <translation>Òc, retirar %id</translation>
+    </message>
+    <message>
+        <source>You have no key yet.</source>
+        <translation>Avètz pas encara de clau.</translation>
+    </message>
+    <message>
+        <source>Your password (verify it’s you)</source>
+        <translation>Vòstre senhal (verificatz qu'es ben vos)</translation>
+    </message>
+    <message>
+        <source>Your public keys: mail and values for you are encrypted to them, and only you can read them with your private key.</source>
+        <translation>Vòstras claus publicas: los corrièls e las valors per vos son chifrats amb elas, e sonque vos los podètz legir amb vòstra clau privada.</translation>
+    </message>
+    <message>
+        <source>active</source>
+        <translation>activa</translation>
+    </message>
+    <message>
+        <source>and the table exp_encryption_audit</source>
+        <translation>e la taula exp_encryption_audit</translation>
+    </message>
+    <message>
+        <source>as rendered</source>
+        <translation>coma afichat</translation>
+    </message>
+    <message>
+        <source>available</source>
+        <translation>disponible</translation>
+    </message>
+    <message>
+        <source>cached like any page</source>
+        <translation>en cache coma quina pagina que siá</translation>
+    </message>
+    <message>
+        <source>encrypted or notice</source>
+        <translation>chifrat o avís</translation>
+    </message>
+    <message>
+        <source>exact match only</source>
+        <translation>solament correspondéncia exacta</translation>
+    </message>
+    <message>
+        <source>fail</source>
+        <translation>fracàs</translation>
+    </message>
+    <message>
+        <source>kept</source>
+        <translation>gardat</translation>
+    </message>
+    <message>
+        <source>kept by no cache</source>
+        <translation>gardat per cap de cache</translation>
+    </message>
+    <message>
+        <source>kept by the browser only</source>
+        <translation>gardat sonque pel navegador</translation>
+    </message>
+    <message>
+        <source>key file</source>
+        <translation>fichièr de clau</translation>
+    </message>
+    <message>
+        <source>made on the first encryption</source>
+        <translation>creada al primièr chiframent</translation>
+    </message>
+    <message>
+        <source>missing</source>
+        <translation>manca</translation>
+    </message>
+    <message>
+        <source>not available</source>
+        <translation>pas disponible</translation>
+    </message>
+    <message>
+        <source>not indexed</source>
+        <translation>pas indexat</translation>
+    </message>
+    <message>
+        <source>off</source>
+        <translation>desactivat</translation>
+    </message>
+    <message>
+        <source>off: nothing new is encrypted</source>
+        <translation>desactivat: pus res de nòu es pas chifrat</translation>
+    </message>
+    <message>
+        <source>on</source>
+        <translation>activat</translation>
+    </message>
+    <message>
+        <source>pass</source>
+        <translation>capitat</translation>
+    </message>
+    <message>
+        <source>plain text</source>
+        <translation>tèxte brut</translation>
+    </message>
+    <message>
+        <source>ready</source>
+        <translation>prèst</translation>
+    </message>
+    <message>
+        <source>retired</source>
+        <translation>retirada</translation>
+    </message>
+    <message>
+        <source>revoked</source>
+        <translation>revocada</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/encryption</name>
+    <message>
+        <source>This value is encrypted. Sign in to read it: %url</source>
+        <translation>Aquesta valor es chifrada. Connectatz-vos per la legir: %url</translation>
+    </message>
+    <message>
+        <source>Your order %number was received. Its details are kept encrypted; read them after signing in: %url</source>
+        <translation>Vòstra comanda %number es estada recebuda. Sos detalhs son gardats chifrats; legissètz-los aprèp vos èsser connectat: %url</translation>
     </message>
 </context>
 </TS>

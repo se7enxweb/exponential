@@ -628,6 +628,42 @@
         <source>OK stores the class and updates its objects; Apply stores it and keeps the form open; Cancel throws away the changes and goes back to the page you came from.</source>
         <translation>OK uloží třídu a aktualizuje její objekty; Použít ji uloží a ponechá formulář otevřený; Zrušit zahodí změny a vrátí se na stránku, ze které jste přišli.</translation>
     </message>
+    <message>
+        <source>Removing fields changes the API contract.</source>
+        <translation>Odebrání polí mění smlouvu API.</translation>
+    </message>
+    <message>
+        <source>When you press OK, these fields leave the class. Clients of the content API and GraphQL keep them as deprecated fields that read null until the next release, then they are gone:</source>
+        <translation>Když stisknete OK, tato pole opustí třídu. Klienti obsahového API a GraphQL je ponechají jako zastaralá pole, která vracejí null až do příštího vydání, pak zmizí:</translation>
+    </message>
+    <message>
+        <source>Encrypt</source>
+        <translation>Šifrovat</translation>
+    </message>
+    <message>
+        <source>Exact match only</source>
+        <translation>Pouze přesná shoda</translation>
+    </message>
+    <message>
+        <source>Not indexed</source>
+        <translation>Neindexováno</translation>
+    </message>
+    <message>
+        <source>Plain text (the index is not encrypted)</source>
+        <translation>Prostý text (index není šifrovaný)</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Vyhledávání</translation>
+    </message>
+    <message>
+        <source>Store the values of this attribute encrypted. Only users with the policy encryption/decrypt see them; search, sorting and object names do not use them.</source>
+        <translation>Ukládat hodnoty tohoto atributu šifrovaně. Vidí je jen uživatelé se zásadou encryption/decrypt; vyhledávání, řazení a názvy objektů je nepoužívají.</translation>
+    </message>
+    <message>
+        <source>What the search index gets of an encrypted value.</source>
+        <translation>Co ze šifrované hodnoty dostane vyhledávací index.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/class/edit_denied</name>
@@ -15953,6 +15989,14 @@ Poznámka: Balíčky nebudou odinstalovány.</translation>
     <message>
         <source>What the installation reports to install.exponential.earth, the last report, and the switch.</source>
         <translation>Co instalace hlásí na install.exponential.earth, poslední hlášení a přepínač.</translation>
+    </message>
+    <message>
+        <source>Encrypted attributes and form submissions, the keys, the drivers, the self-test and the audit.</source>
+        <translation>Šifrované atributy a odeslané formuláře, klíče, ovladače, autotest a audit.</translation>
+    </message>
+    <message>
+        <source>Encryption</source>
+        <translation>Šifrování</translation>
     </message>
 </context>
 <context>
@@ -48055,6 +48099,14 @@ a aktivujte svůj účet.</translation>
         <source>The application %application_name% has requested access to this website on your behalf.</source>
         <translation>Aplikace %application_name% požádala vaším jménem o přístup k tomuto webu.</translation>
     </message>
+    <message>
+        <source>After you authorize it, you are sent back to %target.</source>
+        <translation>Po autorizaci budete přesměrováni zpět na %target.</translation>
+    </message>
+    <message>
+        <source>an app on this device</source>
+        <translation>aplikace v tomto zařízení</translation>
+    </message>
 </context>
 <context>
     <name>extension/oauth/authorize</name>
@@ -63401,6 +63453,42 @@ Třídu uzlu musíte změnit pomocí funkce záměny.</translation>
         <source>Required</source>
         <translation>Povinné</translation>
     </message>
+    <message>
+        <source>Client type</source>
+        <translation>Typ klienta</translation>
+    </message>
+    <message>
+        <source>Confidential: a server application that keeps a client secret</source>
+        <translation>Důvěrný: serverová aplikace, která uchovává tajný klíč klienta</translation>
+    </message>
+    <message>
+        <source>Public: a mobile, desktop or browser application without a secret</source>
+        <translation>Veřejný: mobilní, desktopová nebo prohlížečová aplikace bez tajného klíče</translation>
+    </message>
+    <message>
+        <source>A public client has no secret and must sign users in with PKCE (S256). Choose it for apps installed on devices and for single-page web applications. The type cannot be changed later.</source>
+        <translation>Veřejný klient nemá tajný klíč a musí přihlašovat uživatele pomocí PKCE (S256). Zvolte ho pro aplikace instalované v zařízeních a pro jednostránkové webové aplikace. Typ nelze později změnit.</translation>
+    </message>
+    <message>
+        <source>Leave empty for a random identifier. A public application that is the same everywhere, such as the Exponential App, uses a fixed one (exponential-app): 3 to 64 letters, digits, dots, hyphens or underscores.</source>
+        <translation>Ponechte prázdné pro náhodný identifikátor. Veřejná aplikace, která je všude stejná, například Exponential App, používá pevný (exponential-app): 3 až 64 písmen, číslic, teček, spojovníků nebo podtržítek.</translation>
+    </message>
+    <message>
+        <source>Redirect URIs</source>
+        <translation>URI pro přesměrování</translation>
+    </message>
+    <message>
+        <source>One address per line. Authorization codes and tokens are only ever sent to one of these addresses, compared exactly; an http address on 127.0.0.1 or [::1] matches with any port (desktop applications). A public client may use https, a loopback address or a scheme in reverse domain order, such as com.example.app:/oauth/callback.</source>
+        <translation>Jedna adresa na řádek. Autorizační kódy a tokeny se posílají pouze na jednu z těchto adres, porovnávaných přesně; adresa http na 127.0.0.1 nebo [::1] odpovídá s libovolným portem (desktopové aplikace). Veřejný klient smí použít https, adresu zpětné smyčky nebo schéma v obráceném pořadí domény, například com.example.app:/oauth/callback.</translation>
+    </message>
+    <message>
+        <source>None: a public client (PKCE with S256)</source>
+        <translation>Žádný: veřejný klient (PKCE s S256)</translation>
+    </message>
+    <message>
+        <source>Name the application, choose its type and give the addresses it receives users back at after they authorized it. Its client identifier and, for a confidential client, its secret are made when you store it, and shown on its page.</source>
+        <translation>Pojmenujte aplikaci, zvolte její typ a zadejte adresy, na které vrací uživatele poté, co ji autorizovali. Její identifikátor klienta a u důvěrného klienta i tajný klíč se vytvoří při uložení a zobrazí se na její stránce.</translation>
+    </message>
 </context>
 <context>
     <name>design/standard/apikey</name>
@@ -63675,6 +63763,22 @@ Třídu uzlu musíte změnit pomocí funkce záměny.</translation>
     <message>
         <source>The key &quot;%name&quot; is revoked. Requests with it are refused from now on.</source>
         <translation>Klíč „%name“ byl odvolán. Požadavky s ním jsou od nynějška odmítány.</translation>
+    </message>
+    <message>
+        <source>Content classes</source>
+        <translation>Třídy obsahu</translation>
+    </message>
+    <message>
+        <source>Sections</source>
+        <translation>Sekce</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every class you may read. Chosen: only these, in every API and in the contract the key reads.</source>
+        <translation>Nic nevybráno: klíč dosáhne na každou třídu, kterou smíte číst. Vybráno: jen tyto, v každém API i ve smlouvě, kterou klíč čte.</translation>
+    </message>
+    <message>
+        <source>None chosen: the key reaches every section you may read. Chosen: only content in these sections.</source>
+        <translation>Nic nevybráno: klíč dosáhne na každou sekci, kterou smíte číst. Vybráno: jen obsah v těchto sekcích.</translation>
     </message>
 </context>
 <context>
@@ -89211,6 +89315,580 @@ Třídu uzlu musíte změnit pomocí funkce záměny.</translation>
     <message>
         <source>%name holds the edit lock until %expires. Your changes stay in your draft.</source>
         <translation>%name drží zámek úprav do %expires. Vaše změny zůstávají ve vašem konceptu.</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/encryption</name>
+    <message>
+        <source>%count checks failed</source>
+        <translation>%count kontrol selhalo</translation>
+    </message>
+    <message>
+        <source>%count orders wait: ./console exp:encryption:shop:reencrypt --shop=%siteaccess --apply</source>
+        <translation>%count objednávek čeká: ./console exp:encryption:shop:reencrypt --shop=%siteaccess --apply</translation>
+    </message>
+    <message>
+        <source>%count orders were rewritten.</source>
+        <translation>%count objednávek bylo přepsáno.</translation>
+    </message>
+    <message>
+        <source>%count records</source>
+        <translation>%count záznamů</translation>
+    </message>
+    <message>
+        <source>%days days</source>
+        <translation>%days dní</translation>
+    </message>
+    <message>
+        <source>A notice with a link</source>
+        <translation>Upozornění s odkazem</translation>
+    </message>
+    <message>
+        <source>Account data: name, e-mail, addresses, phone, company, VAT id</source>
+        <translation>Údaje účtu: jméno, e-mail, adresy, telefon, firma, DIČ</translation>
+    </message>
+    <message>
+        <source>Add a public key</source>
+        <translation>Přidat veřejný klíč</translation>
+    </message>
+    <message>
+        <source>Add the key</source>
+        <translation>Přidat klíč</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Vše</translation>
+    </message>
+    <message>
+        <source>An OpenPGP public key block, an SSH public key line (ssh-ed25519 or ssh-rsa) or an X.509 certificate (PEM). Never a private key.</source>
+        <translation>Blok veřejného klíče OpenPGP, řádek veřejného klíče SSH (ssh-ed25519 nebo ssh-rsa) nebo certifikát X.509 (PEM). Nikdy soukromý klíč.</translation>
+    </message>
+    <message>
+        <source>As rendered</source>
+        <translation>Jak je vykresleno</translation>
+    </message>
+    <message>
+        <source>Attribute</source>
+        <translation>Atribut</translation>
+    </message>
+    <message>
+        <source>Audit</source>
+        <translation>Audit</translation>
+    </message>
+    <message>
+        <source>Back up the secret store key</source>
+        <translation>Zálohovat klíč úložiště tajemství</translation>
+    </message>
+    <message>
+        <source>Check</source>
+        <translation>Kontrola</translation>
+    </message>
+    <message>
+        <source>Choose a driver and a kind of key.</source>
+        <translation>Vyberte ovladač a druh klíče.</translation>
+    </message>
+    <message>
+        <source>Choose the kind of key and paste its public part.</source>
+        <translation>Vyberte druh klíče a vložte jeho veřejnou část.</translation>
+    </message>
+    <message>
+        <source>Class</source>
+        <translation>Třída</translation>
+    </message>
+    <message>
+        <source>Class attributes, form submissions and values of extensions stored encrypted, readable only with the policy encryption/decrypt. The keys live in the secret store.</source>
+        <translation>Atributy tříd, odeslané formuláře a hodnoty rozšíření uložené šifrovaně, čitelné jen se zásadou encryption/decrypt. Klíče jsou v úložišti tajemství.</translation>
+    </message>
+    <message>
+        <source>Context</source>
+        <translation>Kontext</translation>
+    </message>
+    <message>
+        <source>Create the tables</source>
+        <translation>Vytvořit tabulky</translation>
+    </message>
+    <message>
+        <source>Default driver</source>
+        <translation>Výchozí ovladač</translation>
+    </message>
+    <message>
+        <source>Detail</source>
+        <translation>Podrobnosti</translation>
+    </message>
+    <message>
+        <source>Does</source>
+        <translation>Umí</translation>
+    </message>
+    <message>
+        <source>Driver</source>
+        <translation>Ovladač</translation>
+    </message>
+    <message>
+        <source>Drivers</source>
+        <translation>Ovladače</translation>
+    </message>
+    <message>
+        <source>E-mail search</source>
+        <translation>Hledání podle e-mailu</translation>
+    </message>
+    <message>
+        <source>Encrypt the orders of this siteaccess</source>
+        <translation>Šifrovat objednávky tohoto přístupu k webu</translation>
+    </message>
+    <message>
+        <source>Encrypted class attributes</source>
+        <translation>Šifrované atributy tříd</translation>
+    </message>
+    <message>
+        <source>Encryption</source>
+        <translation>Šifrování</translation>
+    </message>
+    <message>
+        <source>Encryption audit</source>
+        <translation>Audit šifrování</translation>
+    </message>
+    <message>
+        <source>Enter your password to change the shop encryption.</source>
+        <translation>Zadejte své heslo pro změnu šifrování obchodu.</translation>
+    </message>
+    <message>
+        <source>Every check passed</source>
+        <translation>Všechny kontroly prošly</translation>
+    </message>
+    <message>
+        <source>Exact match only (customer list and lookups keep working)</source>
+        <translation>Pouze přesná shoda (seznam zákazníků a vyhledávání dál fungují)</translation>
+    </message>
+    <message>
+        <source>Extra data of the account handler</source>
+        <translation>Doplňková data obsluhy účtu</translation>
+    </message>
+    <message>
+        <source>Fields</source>
+        <translation>Pole</translation>
+    </message>
+    <message>
+        <source>Fingerprint</source>
+        <translation>Otisk</translation>
+    </message>
+    <message>
+        <source>Id</source>
+        <translation>ID</translation>
+    </message>
+    <message>
+        <source>If I switch it off: yes, decrypt the stored orders of this siteaccess</source>
+        <translation>Pokud ho vypnu: ano, dešifrovat uložené objednávky tohoto přístupu k webu</translation>
+    </message>
+    <message>
+        <source>Key</source>
+        <translation>Klíč</translation>
+    </message>
+    <message>
+        <source>Key pair</source>
+        <translation>Pár klíčů</translation>
+    </message>
+    <message>
+        <source>Keys</source>
+        <translation>Klíče</translation>
+    </message>
+    <message>
+        <source>Keys made, settings changed, values re-encrypted, and a summary of the decryptions of each request. Never a value, a key or an envelope. The same lines are in %file.</source>
+        <translation>Vytvořené klíče, změněná nastavení, znovu zašifrované hodnoty a souhrn dešifrování každého požadavku. Nikdy hodnota, klíč ani obálka. Stejné řádky jsou v %file.</translation>
+    </message>
+    <message>
+        <source>Kind</source>
+        <translation>Druh</translation>
+    </message>
+    <message>
+        <source>Label</source>
+        <translation>Popisek</translation>
+    </message>
+    <message>
+        <source>Made</source>
+        <translation>Vytvořeno</translation>
+    </message>
+    <message>
+        <source>Make a key</source>
+        <translation>Vytvořit klíč</translation>
+    </message>
+    <message>
+        <source>Make the key</source>
+        <translation>Vytvořit klíč</translation>
+    </message>
+    <message>
+        <source>My encryption keys</source>
+        <translation>Moje šifrovací klíče</translation>
+    </message>
+    <message>
+        <source>No class attribute is encrypted yet.</source>
+        <translation>Zatím není šifrován žádný atribut třídy.</translation>
+    </message>
+    <message>
+        <source>No key yet. The site key is made on the first encryption.</source>
+        <translation>Zatím žádný klíč. Klíč webu se vytvoří při prvním šifrování.</translation>
+    </message>
+    <message>
+        <source>No record yet.</source>
+        <translation>Zatím žádný záznam.</translation>
+    </message>
+    <message>
+        <source>Not a public key of that kind.</source>
+        <translation>Není to veřejný klíč tohoto druhu.</translation>
+    </message>
+    <message>
+        <source>Not kept</source>
+        <translation>Neuchovává se</translation>
+    </message>
+    <message>
+        <source>Noted: the secret store key is backed up.</source>
+        <translation>Zaznamenáno: klíč úložiště tajemství je zálohován.</translation>
+    </message>
+    <message>
+        <source>Operation</source>
+        <translation>Operace</translation>
+    </message>
+    <message>
+        <source>Option texts of basket and order items (e.g. an engraving)</source>
+        <translation>Texty voleb položek košíku a objednávek (např. gravírování)</translation>
+    </message>
+    <message>
+        <source>Order mails</source>
+        <translation>E-maily objednávek</translation>
+    </message>
+    <message>
+        <source>Order mails to receivers without a key</source>
+        <translation>E-maily objednávek příjemcům bez klíče</translation>
+    </message>
+    <message>
+        <source>Owner</source>
+        <translation>Vlastník</translation>
+    </message>
+    <message>
+        <source>PHP</source>
+        <translation>PHP</translation>
+    </message>
+    <message>
+        <source>Pages with decrypted values</source>
+        <translation>Stránky s dešifrovanými hodnotami</translation>
+    </message>
+    <message>
+        <source>Public key</source>
+        <translation>Veřejný klíč</translation>
+    </message>
+    <message>
+        <source>Remove personal data after (days, 0: keep)</source>
+        <translation>Odstranit osobní údaje po (dnech, 0: ponechat)</translation>
+    </message>
+    <message>
+        <source>Result</source>
+        <translation>Výsledek</translation>
+    </message>
+    <message>
+        <source>Retention</source>
+        <translation>Uchovávání</translation>
+    </message>
+    <message>
+        <source>Retire</source>
+        <translation>Vyřadit</translation>
+    </message>
+    <message>
+        <source>Revoke</source>
+        <translation>Odvolat</translation>
+    </message>
+    <message>
+        <source>Run the self-test</source>
+        <translation>Spustit autotest</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Uložit</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Vyhledávání</translation>
+    </message>
+    <message>
+        <source>Secret</source>
+        <translation>Tajný</translation>
+    </message>
+    <message>
+        <source>Secret parts are in the secret store and never shown. A retired key still decrypts what it encrypted.</source>
+        <translation>Tajné části jsou v úložišti tajemství a nikdy se nezobrazují. Vyřazený klíč dál dešifruje, co zašifroval.</translation>
+    </message>
+    <message>
+        <source>Secret store</source>
+        <translation>Úložiště tajemství</translation>
+    </message>
+    <message>
+        <source>Secret: encrypts and decrypts (the site key). Key pair: anyone with the public part encrypts, only this site decrypts. Signing: signatures.</source>
+        <translation>Tajný: šifruje i dešifruje (klíč webu). Pár klíčů: kdokoli s veřejnou částí šifruje, dešifruje jen tento web. Podepisování: podpisy.</translation>
+    </message>
+    <message>
+        <source>Self-test</source>
+        <translation>Autotest</translation>
+    </message>
+    <message>
+        <source>Setup</source>
+        <translation>Nastavení</translation>
+    </message>
+    <message>
+        <source>Shop encryption</source>
+        <translation>Šifrování obchodu</translation>
+    </message>
+    <message>
+        <source>Shop encryption of %siteaccess</source>
+        <translation>Šifrování obchodu pro %siteaccess</translation>
+    </message>
+    <message>
+        <source>Signing</source>
+        <translation>Podepisování</translation>
+    </message>
+    <message>
+        <source>Site key</source>
+        <translation>Klíč webu</translation>
+    </message>
+    <message>
+        <source>Siteaccess</source>
+        <translation>Přístup k webu</translation>
+    </message>
+    <message>
+        <source>Siteaccesses</source>
+        <translation>Přístupy k webu</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Stav</translation>
+    </message>
+    <message>
+        <source>Switching off decrypts the stored orders of %siteaccess. Tick the confirmation to do it.</source>
+        <translation>Vypnutí dešifruje uložené objednávky %siteaccess. Pro provedení zaškrtněte potvrzení.</translation>
+    </message>
+    <message>
+        <source>Switching on encrypts the existing orders too, in the background when the job queue runs. Payment gateways and order mails get the order before it is stored.</source>
+        <translation>Zapnutí zašifruje i stávající objednávky, na pozadí při běhu fronty úloh. Platební brány a e-maily objednávek dostanou objednávku před jejím uložením.</translation>
+    </message>
+    <message>
+        <source>Tables are missing</source>
+        <translation>Chybí tabulky</translation>
+    </message>
+    <message>
+        <source>That is a private key. Paste only the public key; keep the private key to yourself.</source>
+        <translation>To je soukromý klíč. Vložte pouze veřejný klíč; soukromý si nechte pro sebe.</translation>
+    </message>
+    <message>
+        <source>The encryption system needs its tables and the secret store. ./console exp:upgrade --apply creates them, or:</source>
+        <translation>Šifrovací systém potřebuje své tabulky a úložiště tajemství. ./console exp:upgrade --apply je vytvoří, nebo:</translation>
+    </message>
+    <message>
+        <source>The existing orders are rewritten in the background (Setup &gt; Job queue).</source>
+        <translation>Stávající objednávky se přepisují na pozadí (Nastavení &gt; Fronta úloh).</translation>
+    </message>
+    <message>
+        <source>The key %id is retired: it still decrypts what it encrypted, nothing new is encrypted with it.</source>
+        <translation>Klíč %id je vyřazen: dál dešifruje, co zašifroval, nic nového se jím nešifruje.</translation>
+    </message>
+    <message>
+        <source>The key %id was added.</source>
+        <translation>Klíč %id byl přidán.</translation>
+    </message>
+    <message>
+        <source>The key %id was made. Its secret part is in the secret store: back up the secret store key with the database.</source>
+        <translation>Klíč %id byl vytvořen. Jeho tajná část je v úložišti tajemství: zálohujte klíč úložiště tajemství spolu s databází.</translation>
+    </message>
+    <message>
+        <source>The key %id was revoked: nothing is encrypted to it any more.</source>
+        <translation>Klíč %id byl odvolán: nic se pro něj už nešifruje.</translation>
+    </message>
+    <message>
+        <source>The key %key was made automatically. Every encrypted value depends on the secret store key (EXP_SECRET_KEY or var/secrets/exp_secret.key): keep a copy of it with every database backup, in a safe place of its own.</source>
+        <translation>Klíč %key byl vytvořen automaticky. Každá šifrovaná hodnota závisí na klíči úložiště tajemství (EXP_SECRET_KEY nebo var/secrets/exp_secret.key): uchovávejte jeho kopii s každou zálohou databáze, na vlastním bezpečném místě.</translation>
+    </message>
+    <message>
+        <source>The key could not be kept.</source>
+        <translation>Klíč nebylo možné uložit.</translation>
+    </message>
+    <message>
+        <source>The key could not be made: %reason</source>
+        <translation>Klíč nebylo možné vytvořit: %reason</translation>
+    </message>
+    <message>
+        <source>The key is backed up</source>
+        <translation>Klíč je zálohován</translation>
+    </message>
+    <message>
+        <source>The personal data of the orders of a shop siteaccess stored encrypted under its own key. Off by default; one switch per siteaccess.</source>
+        <translation>Osobní údaje objednávek obchodního přístupu k webu uložené šifrovaně pod jeho vlastním klíčem. Ve výchozím stavu vypnuto; jeden přepínač pro každý přístup k webu.</translation>
+    </message>
+    <message>
+        <source>The settings could not be written: %reason</source>
+        <translation>Nastavení nebylo možné zapsat: %reason</translation>
+    </message>
+    <message>
+        <source>The shop encryption of %siteaccess was saved.</source>
+        <translation>Šifrování obchodu pro %siteaccess bylo uloženo.</translation>
+    </message>
+    <message>
+        <source>The siteaccess’s own key (made on first use)</source>
+        <translation>Vlastní klíč přístupu k webu (vytvoří se při prvním použití)</translation>
+    </message>
+    <message>
+        <source>The table exp_encryption_audit is missing: ./console exp:upgrade --apply.</source>
+        <translation>Chybí tabulka exp_encryption_audit: ./console exp:upgrade --apply.</translation>
+    </message>
+    <message>
+        <source>The tables were created.</source>
+        <translation>Tabulky byly vytvořeny.</translation>
+    </message>
+    <message>
+        <source>Tick the box beside the key to retire it.</source>
+        <translation>Zaškrtněte políčko u klíče, chcete-li jej vyřadit.</translation>
+    </message>
+    <message>
+        <source>Time</source>
+        <translation>Čas</translation>
+    </message>
+    <message>
+        <source>Turned on with the Encrypt checkbox of the class edit. ./console exp:encryption:reencrypt --class-attribute=&lt;id&gt; --apply encrypts the values stored before.</source>
+        <translation>Zapíná se zaškrtávacím políčkem Šifrovat při úpravě třídy. ./console exp:encryption:reencrypt --class-attribute=&lt;id&gt; --apply zašifruje dříve uložené hodnoty.</translation>
+    </message>
+    <message>
+        <source>User</source>
+        <translation>Uživatel</translation>
+    </message>
+    <message>
+        <source>Uses</source>
+        <translation>Používá</translation>
+    </message>
+    <message>
+        <source>Values</source>
+        <translation>Hodnoty</translation>
+    </message>
+    <message>
+        <source>When</source>
+        <translation>Kdy</translation>
+    </message>
+    <message>
+        <source>Yes, retire %id</source>
+        <translation>Ano, vyřadit %id</translation>
+    </message>
+    <message>
+        <source>You have no key yet.</source>
+        <translation>Zatím nemáte žádný klíč.</translation>
+    </message>
+    <message>
+        <source>Your password (verify it’s you)</source>
+        <translation>Vaše heslo (ověření, že jste to vy)</translation>
+    </message>
+    <message>
+        <source>Your public keys: mail and values for you are encrypted to them, and only you can read them with your private key.</source>
+        <translation>Vaše veřejné klíče: e-maily a hodnoty pro vás se šifrují pro ně a jen vy je můžete číst svým soukromým klíčem.</translation>
+    </message>
+    <message>
+        <source>active</source>
+        <translation>aktivní</translation>
+    </message>
+    <message>
+        <source>and the table exp_encryption_audit</source>
+        <translation>a tabulka exp_encryption_audit</translation>
+    </message>
+    <message>
+        <source>as rendered</source>
+        <translation>jak je vykresleno</translation>
+    </message>
+    <message>
+        <source>available</source>
+        <translation>dostupné</translation>
+    </message>
+    <message>
+        <source>cached like any page</source>
+        <translation>v mezipaměti jako každá stránka</translation>
+    </message>
+    <message>
+        <source>encrypted or notice</source>
+        <translation>šifrováno nebo upozornění</translation>
+    </message>
+    <message>
+        <source>exact match only</source>
+        <translation>pouze přesná shoda</translation>
+    </message>
+    <message>
+        <source>fail</source>
+        <translation>selhalo</translation>
+    </message>
+    <message>
+        <source>kept</source>
+        <translation>uchováno</translation>
+    </message>
+    <message>
+        <source>kept by no cache</source>
+        <translation>neuchovává žádná mezipaměť</translation>
+    </message>
+    <message>
+        <source>kept by the browser only</source>
+        <translation>uchovává pouze prohlížeč</translation>
+    </message>
+    <message>
+        <source>key file</source>
+        <translation>soubor klíče</translation>
+    </message>
+    <message>
+        <source>made on the first encryption</source>
+        <translation>vytvoří se při prvním šifrování</translation>
+    </message>
+    <message>
+        <source>missing</source>
+        <translation>chybí</translation>
+    </message>
+    <message>
+        <source>not available</source>
+        <translation>nedostupné</translation>
+    </message>
+    <message>
+        <source>not indexed</source>
+        <translation>neindexováno</translation>
+    </message>
+    <message>
+        <source>off</source>
+        <translation>vypnuto</translation>
+    </message>
+    <message>
+        <source>off: nothing new is encrypted</source>
+        <translation>vypnuto: nic nového se nešifruje</translation>
+    </message>
+    <message>
+        <source>on</source>
+        <translation>zapnuto</translation>
+    </message>
+    <message>
+        <source>pass</source>
+        <translation>prošlo</translation>
+    </message>
+    <message>
+        <source>plain text</source>
+        <translation>prostý text</translation>
+    </message>
+    <message>
+        <source>ready</source>
+        <translation>připraveno</translation>
+    </message>
+    <message>
+        <source>retired</source>
+        <translation>vyřazen</translation>
+    </message>
+    <message>
+        <source>revoked</source>
+        <translation>odvolán</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/encryption</name>
+    <message>
+        <source>This value is encrypted. Sign in to read it: %url</source>
+        <translation>Tato hodnota je šifrovaná. Pro její přečtení se přihlaste: %url</translation>
+    </message>
+    <message>
+        <source>Your order %number was received. Its details are kept encrypted; read them after signing in: %url</source>
+        <translation>Vaše objednávka %number byla přijata. Její podrobnosti jsou uloženy šifrovaně; přečtěte si je po přihlášení: %url</translation>
     </message>
 </context>
 </TS>

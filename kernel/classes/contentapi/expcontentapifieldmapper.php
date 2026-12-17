@@ -76,6 +76,12 @@ class expContentApiFieldMapper
                           'properties' => $properties );
         };
         return array(
+            'Tag' => $object( 'A tag of eztags: a keyword in a tree of keywords (the keyword in the translation of the field).', array(
+                'id' => array( 'type' => 'integer' ), 'keyword' => $string, 'remoteId' => $nString,
+                'parentId' => array( 'type' => 'integer', 'description' => '0 for a top tag.' ),
+                'mainTagId' => array( 'type' => 'integer', 'description' => 'The tag this one is a synonym of (0: none).' ),
+                'depth' => $nInt, 'pathString' => $nString,
+                'languages' => array( 'type' => 'array', 'items' => $string ) ) ),
             'ImageVariation' => $object( 'An image in one alias of image.ini.', array(
                 'alias' => $string, 'url' => $nString, 'width' => $nInt, 'height' => $nInt, 'mimeType' => $nString ) ),
             'Image' => $object( 'An image field: the original and the aliases asked for (imageAliases).', array(
@@ -156,6 +162,66 @@ class expContentApiFieldMapper
         if ( $attribute['datatype'] === 'ezselection' && !empty( $attribute['options'] ) )
             $schema['x-exponential-options'] = array_map( 'strval', array_values( (array)$attribute['options'] ) );
         return $schema;
+    }
+
+    /**
+     * Properties a field adds beside its own, for a structured form of a value whose own property keeps the old
+     * string form for compatibility: an eztags field "tags" (the serialized string of eztags, deprecated since 6.0.15)
+     * gets "tags_tags", the list of its tags. Name => schema; none for other datatypes or where the name is taken.
+     *
+     * @param array $attribute an attribute of expGraphQLClassCatalogue
+     * @param string[] $taken the identifiers of the class's attributes
+     * @return array
+     */
+    public static function companions( array $attribute, array $taken = array() )
+    {
+        if ( $attribute['datatype'] !== 'eztags' )
+            return array();
+        $name = (string)$attribute['identifier'] . '_tags';
+        if ( in_array( $name, $taken, true ) )
+            return array();
+        return array( $name => array( 'description' => 'The tags of ' . (string)$attribute['identifier'] . ' (eztags), each with id, keyword and place in the tree.',
+                                      'type' => 'array', 'items' => self::ref( 'Tag' ) ) );
+    }
+
+    /**
+     * The values of companions(): the tags of an eztags field, an empty list without tags or without eztags.
+     *
+     * @param array $attribute
+     * @param eZContentObjectAttribute|null $field
+     * @param string[] $taken
+     * @return array name => value
+     */
+    public function companionValues( array $attribute, $field, array $taken = array() )
+    {
+        $values = array();
+        foreach ( self::companions( $attribute, $taken ) as $name => $schema )
+        {
+            $tags = array();
+            if ( $field instanceof eZContentObjectAttribute && class_exists( 'expGraphQLTagsSource' ) )
+            {
+                $source = new expGraphQLTagsSource();
+                if ( $source->isAvailable() )
+                    foreach ( $source->tagsOfField( $field ) as $tag )
+                        $tags[] = self::tagShape( $tag );
+            }
+            $values[$name] = $tags;
+        }
+        return $values;
+    }
+
+    /**
+     * @param array $tag a tag of expGraphQLTagsSource::value()
+     * @return array the Tag of the contract
+     */
+    public static function tagShape( array $tag )
+    {
+        return array( 'id' => (int)$tag['id'], 'keyword' => (string)$tag['keyword'],
+                      'remoteId' => isset( $tag['remoteId'] ) && $tag['remoteId'] !== '' ? (string)$tag['remoteId'] : null,
+                      'parentId' => (int)$tag['parentId'], 'mainTagId' => (int)$tag['mainTagId'],
+                      'depth' => isset( $tag['depth'] ) ? (int)$tag['depth'] : null,
+                      'pathString' => isset( $tag['pathString'] ) && $tag['pathString'] !== '' ? (string)$tag['pathString'] : null,
+                      'languages' => array_values( array_map( 'strval', isset( $tag['languages'] ) ? (array)$tag['languages'] : array() ) ) );
     }
 
     /**

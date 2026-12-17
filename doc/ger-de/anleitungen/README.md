@@ -20,6 +20,8 @@ kennen und den kürzesten Weg zu einem bestimmten Ergebnis suchen.
 >
 > **Mit Varnish davor** beginnen Sie mit der mitgelieferten Referenzkonfiguration [`share/varnish/default.vcl`](../../../share/varnish/default.vcl) und der Anleitung [Varnish vor Exponential](varnish/README.md).
 >
+> **Ohne eigene Server:** AWS Lambda, Google Cloud Run und andere Plattformen mit Dateien in S3, Caches in Valkey und schreibgeschütztem Code: [Serverless betreiben](serverless/README.md).
+
 > **LiteSpeed statt Varnish:** OpenLiteSpeed oder LiteSpeed Enterprise bewahren Seiten nach den eigenen Headern des Kernels auf und werden von `exp_proxy_purge` geleert: [LiteSpeed Cache vor Exponential](litespeed/README.md).
 
 Eine Anleitung ist ein Tutorial. Sie arbeiten sie von oben nach unten durch und brauchen kein Vorwissen. Am Ende haben Sie ein funktionierendes
@@ -108,6 +110,7 @@ Lesen Sie sie beim ersten Mal in dieser Reihenfolge. Jede steht aber auch für s
 | [Statisches Veröffentlichen: Verlauf und Zurücknehmen](statisches-veroeffentlichen-verlauf-und-zuruecknehmen.md) | Die Veröffentlichungen eines Ziels, und eine frühere wieder online als neuer Commit und Tag, der Verlauf bleibt | 10 Minuten |
 | [Statisches Veröffentlichen: dynamische Funktionen](statisches-veroeffentlichen-dynamische-funktionen.md) | Was eine statische Kopie nicht kann und ihr Ersatz, Suchindex und Suchseite, der Formular-Endpunkt, Weiterleitungsseiten, Veröffentlichen beim Veröffentlichen von Inhalten und nach Zeitplan | 20 Minuten |
 | [Statisches Veröffentlichen: SSH-Deploy-Keys](statisches-veroeffentlichen-deploy-keys.md) | Ein Schlüssel für ein Repository, von Exponential erzeugt, die private Hälfte im Geheimnisspeicher, die öffentliche beim Git-Host | 10 Minuten |
+| [Verschlüsselung: gespeicherte Inhalte schützen](verschluesselung/README.md) | Ein Attribut verschlüsselt gespeichert und nur per Richtlinie lesbar, der Site-Schlüssel im Geheimnisspeicher und gesichert, Suche, Sortierung und Caches ohne die Werte, die vorhandenen Werte verschlüsselt, der Selbsttest bestanden | 20 Minuten |
 | [Statisches Veröffentlichen: ein Überblick für Administratoren](statisches-veroeffentlichen.md) | Ziele, Builds, Veröffentlichungen, Verlauf und Trigger; was eine Installation braucht; eine Checkliste zum Einschalten | 10 Minuten |
 | [Statisches Veröffentlichen: eigene Domains und DNS](statisches-veroeffentlichen-eigene-domains-und-dns.md) | Eine Kopie unter Ihrer eigenen Domain: `CNAME`, die DNS-Einträge, die DNS-Prüfung, HTTPS | 15 Minuten |
 | [Statisches Veröffentlichen: CI und GitHub Actions](statisches-veroeffentlichen-ci-und-github-actions.md) | Die Befehle in einem CI-Job, der Pages-Workflow Zeile für Zeile erklärt, die Startvorlage | 20 Minuten |

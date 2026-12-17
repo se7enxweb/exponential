@@ -446,6 +446,12 @@ class ezpThrowawayDatabase
         unset( $GLOBALS['eZContentObjectDefaultLanguage'] );
         eZContentObject::clearCache();
         eZContentClass::expireCache();
+        // the signed-in user of the previous database: its id belongs to nobody (or somebody else) here, and code that
+        // acts as the current user fails with a person that does not exist; a database starts like a kernel without a
+        // login, as the anonymous user (a class that needs another user signs it in after setUp())
+        unset( $GLOBALS['eZUserGlobalInstance_'] );
+        // the cronjob mode of the content languages (every language visible) belongs to the class that switched it on
+        unset( $GLOBALS['eZContentLanguageCronjobMode'] );
     }
 
     /**

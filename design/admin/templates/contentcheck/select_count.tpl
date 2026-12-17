@@ -10,7 +10,7 @@
    The same file is in design/admin and design/admin4. *}
     <p class="a4-meta" data-a4-select-count="1" data-a4-count-text="{'%selected of %total selected'|i18n( 'kernel/contentcheck' )|wash}" aria-live="polite">{'%selected of %total selected'|i18n( 'kernel/contentcheck',, hash( '%selected', cond( $select_all, $total, 0 ), '%total', $total ) )}</p>
     <p class="a4-row">
-        <a class="a4-btn a4-btn-small a4-btn-ghost" href={concat( $page_url, '/(selectall)/1' )|ezurl}>{'Select all on this page'|i18n( 'kernel/contentcheck' )}</a>
-        <a class="a4-btn a4-btn-small a4-btn-ghost" href={$page_url|ezurl}>{'Select none'|i18n( 'kernel/contentcheck' )}</a>
+        <a class="a4-btn a4-btn-small a4-btn-ghost" href={concat( $page_url, '/(selectall)/1' )|ezurl}><span class="a4-icon a4-bi-check2-square" aria-hidden="true"></span>{'Select all on this page'|i18n( 'kernel/contentcheck' )}</a>
+        <a class="a4-btn a4-btn-small a4-btn-ghost" href={$page_url|ezurl}><span class="a4-icon a4-bi-square" aria-hidden="true"></span>{'Select none'|i18n( 'kernel/contentcheck' )}</a>
     </p>
 {ezscript_require( 'contentcheck_select.js' )}

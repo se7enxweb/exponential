@@ -116,7 +116,12 @@ class Collectinformation extends \Exponential\Runnable\ModuleView
 
         $tpl->setVariable( 'collection', $collection );
         $tpl->setVariable( 'object', $object );
-        $templateResult = $tpl->fetch( 'design:content/collectedinfomail/' . $informationCollectionTemplate . '.tpl' );
+        // the mail leaves the site: encrypted values go out as a notice to read them after signing in (expEncryption)
+        $templateResult = class_exists( 'expEncryptionContent' )
+            ? \expEncryptionContent::outgoing( function () use ( $tpl, $informationCollectionTemplate ) {
+                return $tpl->fetch( 'design:content/collectedinfomail/' . $informationCollectionTemplate . '.tpl' );
+            } )
+            : $tpl->fetch( 'design:content/collectedinfomail/' . $informationCollectionTemplate . '.tpl' );
 
         $subject = $tpl->variable( 'subject' );
         $receiver = $tpl->variable( 'email_receiver' );
@@ -185,6 +190,14 @@ class Collectinformation extends \Exponential\Runnable\ModuleView
 
         $mail->setSubject( $subject );
         \expMailTemplateBody::apply( $mail, $tpl, $templateResult );
+        // encrypted values: the mail is encrypted (PGP/MIME or S/MIME) for its receivers when every one has a key, with
+        // the values themselves; otherwise it keeps the notice it was rendered with (expEncryption)
+        if ( class_exists( 'expEncryptionMailer' ) && \expEncryptionContent::collectionHasProtected( $collection ) )
+        {
+            \expEncryptionMailer::protectIfPossible( $mail, function () use ( $tpl, $informationCollectionTemplate ) {
+                return $tpl->fetch( 'design:content/collectedinfomail/' . $informationCollectionTemplate . '.tpl' );
+            }, $tpl->hasVariable( 'content_type' ) && stripos( (string)$tpl->variable( 'content_type' ), 'html' ) !== false ? 'text/html' : 'text/plain' );
+        }
         $mailResult = \eZMailTransport::send( $mail );
         return array( 'sent' => (bool)$mailResult, 'redirect' => $redirectToNodeID );
     }

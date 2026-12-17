@@ -13,7 +13,7 @@
 <form class="a4-toolbar" action={"/visual/templatelist"|ezurl} method="post">
     <div class="a4-actions">
         <input class="a4-input is-auto" type="text" size="30" name="filterString" id="Filter" aria-label="{'Filter'|i18n( 'design/standard/layout' )|wash}" value="{$filterString|wash}" />
-        <input class="a4-btn" name="FilterButton" type="submit" value="{'Filter'|i18n( 'design/standard/layout' )|wash}" />
+        <button class="a4-btn" name="FilterButton" type="submit" value="{'Filter'|i18n( 'design/standard/layout' )|wash}"><span class="a4-icon a4-bi-search" aria-hidden="true"></span>{'Filter'|i18n( 'design/standard/layout' )|wash}</button>
     </div>
 </form>
 
