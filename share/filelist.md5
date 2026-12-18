@@ -3665,7 +3665,7 @@ b2661906876c559f0a805cd1378d55b7  doc/changelogs/4.4/unstable/CHANGELOG-4.4.0bet
 3c780980b22c0994450e0b01f0ca9918  doc/changelogs/6.0/6.0.12.md
 20b7c5140c27148705a8bd11861002ef  doc/changelogs/6.0/6.0.13.md
 ba21ca58f6986ff6840de87589ad6858  doc/changelogs/6.0/6.0.14.md
-f173331190c97178331143888e5aa245  doc/changelogs/6.0/6.0.15.md
+d19b8fa7255e71c4f09d97bdd420d07c  doc/changelogs/6.0/6.0.15.md
 62a27cc345f6ef69f2f8bc85123ba051  doc/changelogs/6.0/6.0.2.md
 e170c3ef800c56fbe5d1af34b1041349  doc/changelogs/6.0/6.0.3.md
 377335ec93c70a1ae3abf53e956c2bee  doc/changelogs/6.0/6.0.4.md
@@ -3764,9 +3764,10 @@ f3810ed1fe8ce28f454c0747ce38f8cb  doc/changelogs/extensions/symfony.md
 ded49d230901ad3762b2ceae14619701  doc/changelogs/extensions/twig.md
 af285ac8d63f408a2ebaf23e88716894  doc/changelogs/extensions/xrowextract.md
 bbcfbb1065eefc4a3f53987a1bad5fb1  doc/changelogs/extensions/xrowmetadata.md
-49a0e7d744726d9e1d69625ac0f45ca9  doc/eng-us/COMMUNITY.md
+5c49f2dcf0d1c03e8ea8273cf61af19b  doc/eng-us/COMMUNITY.md
 1f09330b97883305397c8737e2b3498f  doc/eng-us/CONFIGURING.md
 418bd53102b5e3a77086d396e3e5edc4  doc/eng-us/DISTRIBUTIONS.md
+194ccdb8124602f41e166134633141d7  doc/eng-us/EXPONENTIAL_WORLD.md
 1324bd03908c742fd21a0406c3594b08  doc/eng-us/EXTENDING.md
 ba34fdb46710aeaf4d07089fce9a4354  doc/eng-us/HISTORY.md
 9fd727bfb4ffb911f728b6c1f4fdb19a  doc/eng-us/INSTALL.md
@@ -14125,7 +14126,7 @@ fa9c3a0063330326492d2e26107df05b  doc/eng-us/standards/security.md
 965ab8e3c5a29dc3c29e89f7f5a9c31c  doc/eng-us/standards/source-control-and-releases.md
 3c450149b7d5540ce380bf9bd94ea6d2  doc/eng-us/standards/testing-and-ci.md
 da415c78bc129f763956051975d39df0  doc/eng-us/standards/web-platform.md
-ebf752da971d440dcf84fc86af4ecf26  doc/eng-us/translation-waves.md
+266c12f19182d8130699b91320973938  doc/eng-us/translation-waves.md
 1bfe80927d309dbfdef43522262579d6  doc/ger-de/.dirnames.json
 c7ae3e71cdde7c033d2304017ac19e05  doc/ger-de/.examples/descriptions/01-command-accesscheck.json
 f77e4834fb4986fb36525405afcd34c1  doc/ger-de/.examples/descriptions/02-command-explogs-file.json
@@ -14198,10 +14199,11 @@ d26062d37bb4daac56d6bda8d7a3b115  doc/ger-de/.examples/descriptions/58-docs-catc
 91228801a735cee76a501524af253f71  doc/ger-de/.examples/descriptions/datatypes.json
 d3954e5ea37de996d35592e5aed03999  doc/ger-de/.examples/descriptions/workflow-events.json
 84ecf8b47bf44a9a3d53d86b719e8e1b  doc/ger-de/.examples/strings.json
-4beb0b2d60e47ec92d3b4e9515257c16  doc/ger-de/.paths.json
-b1da09a83d9f617f5d2af8b8a5db2ac1  doc/ger-de/COMMUNITY.md
+7285fe63bed639ce5d63cc0e526d9e9d  doc/ger-de/.paths.json
+876fd679378683e2adb1e3705b50ee7a  doc/ger-de/COMMUNITY.md
 04ae4aab99cdae2a54397c67f4f735fb  doc/ger-de/CONFIGURING.md
 17d052424e80cdbd2a4be372b6cff7c2  doc/ger-de/DISTRIBUTIONS.md
+f36934c6952f8c82fa5d13a0572bbf5e  doc/ger-de/EXPONENTIAL_WORLD.md
 ca62ffb4a2bc1eee057c7dc3e362c907  doc/ger-de/EXTENDING.md
 72a6daa6760de22190206de884484e7d  doc/ger-de/HISTORY.md
 e6bacd0a2c54ce45353b06f97a6367aa  doc/ger-de/INSTALL.md
@@ -24474,7 +24476,7 @@ c14434c498b33fd33143ddec39a92283  doc/ger-de/standards/sicherheit.md
 99d5dbfb2ca3f9100b186de9633679dd  doc/ger-de/standards/tests-und-ci.md
 f1b4a7cf645fcdcd0e1f0c602ecdd3b5  doc/ger-de/standards/versionsverwaltung-und-releases.md
 e7ccb3978c61a327f7b4476323ef77ac  doc/ger-de/standards/webplattform.md
-33eaa04188d4dbc024d841cfd6769e7d  doc/ger-de/uebersetzungswellen.md
+930c801b102c181cb73842541acbafd3  doc/ger-de/uebersetzungswellen.md
 76f008d3210ea04134eb2cdd97114e19  doc/ger-de/wettbewerb/README.md
 8d3cd5e943f1c380226f1da2ccc1808f  doc/ger-de/wettbewerb/andere-sprachen.md
 2305f3b9ca92652ba7583ceae2a4ec7d  doc/ger-de/wettbewerb/php-cms-und-frameworks.md
@@ -26757,7 +26759,7 @@ c9e4946b51eeebf9c9683760a9183ab9  kernel/classes/help/content/rest/exphelprestpr
 f78fea01e5cb2f13479cac877038c138  kernel/classes/help/content/rest/exphelprestviewcontroller.php
 00318a1e33e4edcf860f95fb6b1b56e5  kernel/classes/help/exphelp.php
 26da35eb19181e966514509da682c0f4  kernel/classes/help/exphelpallowlist.php
-e49cb8cbd6b8c7cd3147f6f2b79f9920  kernel/classes/help/exphelpaudience.php
+dee3c93b8f9b4c59bca67ad1f0f1ce38  kernel/classes/help/exphelpaudience.php
 29d461262ef888b2c71401369f06cd22  kernel/classes/help/exphelpcommitfeed.php
 91fcfe85c64940a2decf064737fc7a5a  kernel/classes/help/exphelpcontextpageinterface.php
 762456d2c9c3e5d963d7bbfb17ce3109  kernel/classes/help/exphelpcontextproviderinterface.php
@@ -29444,7 +29446,7 @@ db2bae948264a3a4af9be5be6760321b  settings/debugbar.ini
 f9d765207323a6251af411c9721fc7fd  settings/design.ini
 b244336d7be89b1697f8232f4f0fe201  settings/editorpolicies.ini
 ab00f79238eebe7e595134867213df63  settings/error.ini
-6b8583ab0bc1588703d66682f66ca235  settings/exphelp.ini
+ec135870cf4ee70cac27805d460bb3fc  settings/exphelp.ini
 890f9e682249b385ae7c879a60f51a79  settings/expqueue.ini
 4209ce0fc8d74237bef6f2415d450959  settings/extendedattributefilter.ini
 e87b6557bf97b4e7a43f052afcca7015  settings/ezxml.ini
@@ -33571,11 +33573,11 @@ dbe9015b30b1a2f27fc9d66631e04d12  tests/tests/kernel/classes/httpcache/ezpHttpCa
 f6c98ab779332003d6a80c94bac42c2f  kernel/classes/passkey/exppasskeyprompts.php
 a52b9bebf4f6b8c24d90ba294c78192a  tests/tests/kernel/classes/passkey/expPasskeyPromptsTest.php
 6d1050d02ec0a4f02423fa5dc87d1cbb  tests/tests/kernel/classes/help/expHelpLinkCheckTest.php
-5b59973b12203f8bd58c6823946a93d3  doc/eng-us/GETTING_STARTED.md
+bf7e4d20a6fd3dc07db45af70c600a51  doc/eng-us/GETTING_STARTED.md
 2c30a4f7350f49ffda8d442efe0bdab7  doc/eng-us/INTRODUCING.md
 d0540d96ba6f0c40ce0622cc08bff6d3  doc/eng-us/images/readme/admin-content-tree.webp
 884e90d3cc66db03ffb528ec7031a347  doc/eng-us/images/readme/admin-folder-edit.webp
-00bad89994b49f747cd6aeb01fb50f51  doc/ger-de/GETTING_STARTED.md
+f7dc8ba13152fd88027da641491ed331  doc/ger-de/GETTING_STARTED.md
 6dd0b509ef0da8760ebf198becd08cd7  doc/ger-de/INTRODUCING.md
 0c2526d5fe10a7b99ab47b556cd4ad10  tests/toolkit/exptestreleaseclassstatics.php
 3996417b583a22bae24d4dbc73adb16a  doc/eng-us/DATABASES.md
@@ -33994,9 +33996,9 @@ e8f083d927010630946e57347aeeeda1  kernel/encryption/module.php
 59b24ecc34183a1e684593ef75362f8c  tests/tests/kernel/classes/encryption/expEncryptionContentSqliteTest.php
 ad218b30c68529856dc32586eee75e17  tests/tests/kernel/classes/encryption/expEncryptionCoreTest.php
 8d24cc20aed7e3f5648f51cf6198717f  tests/tests/kernel/classes/encryption/expEncryptionTablesTest.php
-02e30b49771db07103bc2b693f8e1e3c  kernel/classes/encryption/drivers/expencryptionopenpgpdriver.php
+a4a55fb99e1c3ddfc1dafab82c78fdcf  kernel/classes/encryption/drivers/expencryptionopenpgpdriver.php
 425b39618a8dd040361fa163decbf396  kernel/classes/encryption/expencryptionprocess.php
-e43b6579a9b466e9324ca7378837f4b6  tests/tests/kernel/classes/encryption/expEncryptionOpenPGPDriverTest.php
+8201ceba0e3206c153d87c03554df2f3  tests/tests/kernel/classes/encryption/expEncryptionOpenPGPDriverTest.php
 4c0cde9022629f4ab1e1de186f2f8756  kernel/classes/encryption/drivers/expencryptionsshdriver.php
 552bfc1037c13cfbc631050649dfc893  tests/tests/kernel/classes/encryption/expEncryptionSSHDriverTest.php
 e2f1d953cb4e2ad0b52fa9bbfed01a67  kernel/classes/encryption/drivers/expencryptionx509driver.php
