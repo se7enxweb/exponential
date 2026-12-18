@@ -58,6 +58,7 @@ As of the releases of 18 December 2026 ([release notes](../../dxp-developers/nex
 |---|---|
 | Exponential Platform Nexus 1.3.0.x (1.3.0.12, dual kernel) | 8.4 to 8.6 |
 | Nexus v5 starter | 8.4 or newer |
+| Exponential Platform DXP v3.0 (skeleton `6.x`, metapackage `6.0`, Platform 6 on Symfony 8; [DXP v3.0](../../dxp-developers/dxp-v3/README.md)) | {{PHP_RANGE}} |
 | Exponential Platform DXP v5 (metapackage v0.0.0.5, skeleton v2.0.0.6, the DXP starter) | 8.3 or newer |
 | Platform core 5.1 (`se7enxweb/exponential-platform-dxp-core` v5.1.2) | 8.3 to 8.6 |
 | Exponential Platform DXP 4.6 lines | tested on 8.0 to 8.6 (the 4.6 skeleton accepts 7.4 to 8.6) |

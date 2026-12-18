@@ -48,6 +48,7 @@ Paketen einer Installation von Platform v5 geprüft. Stammt eine Angabe aus eine
 | Aufgabe | Seite |
 |---|---|
 | Entscheiden, ob die DXP das richtige Produkt ist | [DXP, Legacy, Nexus oder Exponential 6 wählen](dxp-legacy-nexus-oder-exponential-6-waehlen.md) |
+| Auf Platform 6 und Symfony 8 beginnen (DXP v3.0) oder ein Projekt auf DXP 2.x dorthin bringen | [DXP v3.0: hier beginnen](dxp-v3/README.md), [Voraussetzungen](dxp-v3/voraussetzungen-fuer-dxp-v3.md), [DXP v3.0 installieren](dxp-v3/dxp-v3-installieren.md), [DXP 2.x auf 3.0 aktualisieren](dxp-v3/dxp-2-x-auf-3-0-aktualisieren.md) |
 | Platform 5 und den Kernel von Exponential 6 in einer Installation betreiben (Nexus 1.3.0.12) | [Nexus mit zwei Kerneln: hier beginnen](nexus-zwei-kernel/README.md), [Versionshinweise vom 18. Dezember 2026](nexus-zwei-kernel/versionshinweise-2026-12-18.md), [Nexus 1.3.0.11 auf 1.3.0.12 aktualisieren](nexus-zwei-kernel/nexus-1-3-0-11-auf-1-3-0-12-aktualisieren.md) |
 | Genau wissen, was installiert ist | [Das Metapaket lesen](das-metapaket-lesen.md), [Die se7enxweb-Forks und `replace`](die-se7enxweb-forks-und-replace.md) |
 | Ein Projekt installieren | [Versionen, die Sie brauchen](versionen-von-php-symfony-und-node.md), [Installation mit dem Skeleton](installation-mit-dem-skeleton.md), [Umgebungsvariablen](umgebungsvariablen.md), [Datenbanken](datenbanken-mysql-postgresql-sqlite.md), [Dateiberechtigungen](dateiberechtigungen.md), [Webserver einrichten](webserver-einrichten.md) |

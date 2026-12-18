@@ -34,7 +34,7 @@ entscheiden.
 
 | | Exponential Platform DXP | Exponential Platform Legacy | Exponential Platform Nexus | Exponential 6 |
 |---|---|---|---|---|
-| Kernel | Platform v5 | Platform plus der Kernel von Exponential 6 | Platform plus der Kernel von Exponential 6 auf jeder Linie; die aktuelle Linie 1.3.0.x (seit 1.3.0.12) ist DXP 5 mit Exponential Layouts 2, Legacy Bridge 5 und dem v5-Datenbank-Übersetzer ([Nexus mit zwei Kerneln](nexus-zwei-kernel/README.md)); der v5-Starter ist nur Platform | Exponential 6 |
+| Kernel | Platform v5; Platform 6 auf Symfony 8 mit DXP v3.0 ([DXP v3.0](dxp-v3/README.md)) | Platform plus der Kernel von Exponential 6 | Platform plus der Kernel von Exponential 6 auf jeder Linie; die aktuelle Linie 1.3.0.x (seit 1.3.0.12) ist DXP 5 mit Exponential Layouts 2, Legacy Bridge 5 und dem v5-Datenbank-Übersetzer ([Nexus mit zwei Kerneln](nexus-zwei-kernel/README.md)); der v5-Starter ist nur Platform | Exponential 6 |
 | Framework | Symfony 7.4 | Symfony (je Linie) | Symfony (je Linie; 7.4 für 1.3 und den v5-Starter) | keines |
 | PHP | 8.3 oder neuer | je Linie | 8.4 bis 8.6 für 1.3; 8.4 oder neuer für den v5-Starter | siehe [Erste Schritte](../erste-schritte.md) |
 | Templates | Twig | Twig und `.tpl` | Twig (und `.tpl` auf den Linien mit zwei Kerneln) | `.tpl` |
