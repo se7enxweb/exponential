@@ -9414,7 +9414,7 @@ fdaa9601171111de6e101a2c03464306  doc/eng-us/help/dxp-developers/nexus-dual-kern
 16f3c61221b611e6ed902de454a7caf7  doc/eng-us/help/dxp-developers/nexus-dual-kernel/upgrading-nexus-1-3-0-11-to-1-3-0-12.md
 39f29550b615ea72736cd5978b87b250  doc/eng-us/help/dxp-developers/php-symfony-and-node-versions.md
 35743b51e50c92b4ae340c3b9bc2d49c  doc/eng-us/help/dxp-developers/reading-paths-for-dxp-developers.md
-000538bc748f5c24d8a9b0f19c77c99b  doc/eng-us/help/dxp-developers/reading-the-metapackage.md
+339c0ac6dc6521d3f71b44f10c295802  doc/eng-us/help/dxp-developers/reading-the-metapackage.md
 b82aa1fdde67fd2487c30043d75a186b  doc/eng-us/help/dxp-developers/reindexing.md
 ffa1c3ab750d81aec986fc887df0245b  doc/eng-us/help/dxp-developers/search-legacy-and-solr.md
 b3bc59bcf28cb91c1d7e751707596f64  doc/eng-us/help/dxp-developers/siteaccesses-site-and-admin.md
@@ -13820,7 +13820,7 @@ ff8e1868ed72c5405321c5270c9c878f  doc/eng-us/install/15-migrating-from-5x-legacy
 8d9ac7f5593ec4a765ada5b9b23988eb  doc/eng-us/install/16-migrating-from-ez-platform-and-ibexa.md
 7afcde086263ea94c39076da70f874e4  doc/eng-us/install/17-migration-reference.md
 4c05189f68dd3ebf631f6c4717930920  doc/eng-us/install/README.md
-6da6ca171bc1946d60832f96a3219404  doc/eng-us/install/migration/README.md
+d6dd81cdb69590d1ef177e8fd82a8959  doc/eng-us/install/migration/README.md
 03d6bc80a686bcf304b966e92a13eb73  doc/eng-us/install/migration/adobe-aem.md
 ea7890fc80862b2d326622eefcf6d8c6  doc/eng-us/install/migration/checklist.md
 08d551014b3d2f4cf6ec2ea94211a90f  doc/eng-us/install/migration/coldfusion-apps.md
@@ -13828,9 +13828,9 @@ ea7890fc80862b2d326622eefcf6d8c6  doc/eng-us/install/migration/checklist.md
 55ebb79049cd7774c27f0bdd3492f2cc  doc/eng-us/install/migration/contentful.md
 5eee0cce908c43209a48490c4c97d50a  doc/eng-us/install/migration/drupal.md
 3e7b852c0ab395ae612648a92b7a316e  doc/eng-us/install/migration/exponential-basic.md
-92e584893502336a8c238b63092ba2d1  doc/eng-us/install/migration/exponential-platform-dxp.md
+cf09a2396a3403a0ca05bac9b064bda4  doc/eng-us/install/migration/exponential-platform-dxp.md
 5b3cd001bcfe33c48d3ab289d40a71c8  doc/eng-us/install/migration/exponential-platform-legacy.md
-0431e68f38040c82ae8a6959e99a5c63  doc/eng-us/install/migration/exponential-platform-nexus.md
+f34b37eae11cc8ec896612d2a4c0e416  doc/eng-us/install/migration/exponential-platform-nexus.md
 18ab62014b3a3139064172bbb423311e  doc/eng-us/install/migration/exponential-platform.md
 5af0c1e052a0fba1f53a0437067f364e  doc/eng-us/install/migration/exponential-tools.md
 5379adb9d56749c8087941dfc3eda5b8  doc/eng-us/install/migration/javascript-apps.md
@@ -14133,7 +14133,7 @@ fa9c3a0063330326492d2e26107df05b  doc/eng-us/standards/security.md
 965ab8e3c5a29dc3c29e89f7f5a9c31c  doc/eng-us/standards/source-control-and-releases.md
 3c450149b7d5540ce380bf9bd94ea6d2  doc/eng-us/standards/testing-and-ci.md
 da415c78bc129f763956051975d39df0  doc/eng-us/standards/web-platform.md
-740ea7e9e7b5ee81c92b705ed191c6b8  doc/eng-us/translation-waves.md
+685eb0134cff0595dd162cb2177d259d  doc/eng-us/translation-waves.md
 6d65b566c23d214bbc9d680591e0e7b3  doc/ger-de/.dirnames.json
 c7ae3e71cdde7c033d2304017ac19e05  doc/ger-de/.examples/descriptions/01-command-accesscheck.json
 f77e4834fb4986fb36525405afcd34c1  doc/ger-de/.examples/descriptions/02-command-explogs-file.json
@@ -19737,7 +19737,7 @@ c98551baef046a638370b19f14f440ef  doc/ger-de/hilfe/dxp-entwickler/befehle-fuer-d
 720f71b38f612e3a0c611df46c2db331  doc/ger-de/hilfe/dxp-entwickler/bildvariationen.md
 4fa3920de9ac77de405eff116afccac9  doc/ger-de/hilfe/dxp-entwickler/checkliste-fuer-dxp-projekte.md
 bf4b63ac9f4dacef5d804f81e670d85d  doc/ger-de/hilfe/dxp-entwickler/cron.md
-0083a212c887e734f62f8de37b4f1097  doc/ger-de/hilfe/dxp-entwickler/das-metapaket-lesen.md
+8e608b77695207449041d09becdd0f98  doc/ger-de/hilfe/dxp-entwickler/das-metapaket-lesen.md
 a7b0c2a30d1952992e4ddd2d9674c69e  doc/ger-de/hilfe/dxp-entwickler/das-skeleton-v4x.md
 88a6db9b8a344b0e10673afdcd973d2d  doc/ger-de/hilfe/dxp-entwickler/das-standarddesign-und-ihr-theme.md
 2c23c065958e4913a0a5d222c64bff16  doc/ger-de/hilfe/dxp-entwickler/dateiberechtigungen.md
@@ -24199,7 +24199,7 @@ c2b8a93409881141a8a9b79156cf80c7  doc/ger-de/installation/15-migration-von-5x-le
 805b7139652d93bd2703c51d9455d278  doc/ger-de/installation/16-migration-von-ez-platform-und-ibexa.md
 382da75b9b634e734051b6eaea468cc6  doc/ger-de/installation/17-migrationsreferenz.md
 07d66eb81707428a977037e430958d96  doc/ger-de/installation/README.md
-1874cc0c9c9bf899809837f70fc87761  doc/ger-de/installation/migration/README.md
+b5b0c9139469ad6e5a63ea6607a0156e  doc/ger-de/installation/migration/README.md
 6eb05ceb29e5bc7a065373ed6dffdc5b  doc/ger-de/installation/migration/adobe-aem.md
 addc49ce28f9028936edeb8522fc3f99  doc/ger-de/installation/migration/aeltere-versionen.md
 8fdd7b46a501e791cf40f46a9ddfafe4  doc/ger-de/installation/migration/andere-anwendungen.md
@@ -24208,9 +24208,9 @@ addc49ce28f9028936edeb8522fc3f99  doc/ger-de/installation/migration/aeltere-vers
 8532102515de82d8c3357bf99de0198f  doc/ger-de/installation/migration/contentful.md
 819ea18c0625d7644b5777d59997d243  doc/ger-de/installation/migration/drupal.md
 b64bd024620a1984554340fc875bc14e  doc/ger-de/installation/migration/exponential-basic.md
-ecc558e76900ec0377bce66899ebd190  doc/ger-de/installation/migration/exponential-platform-dxp.md
+a84f6f45f154237d3af15299d698a29e  doc/ger-de/installation/migration/exponential-platform-dxp.md
 9b60b2a7e07e2c9544cd2e2ba5720981  doc/ger-de/installation/migration/exponential-platform-legacy.md
-4b219ed137ce9de38929ced73389c995  doc/ger-de/installation/migration/exponential-platform-nexus.md
+c1cb3fc82acbbd2f21d5e587a71c4a80  doc/ger-de/installation/migration/exponential-platform-nexus.md
 3103914a09ee6b76bfd17cd2bc9bc937  doc/ger-de/installation/migration/exponential-platform.md
 0a707532d9780ffcb58e479917a3658d  doc/ger-de/installation/migration/exponential-tools.md
 3f0d466ccc3d6c5868f940377bdd0f6a  doc/ger-de/installation/migration/exponential-verlassen.md
@@ -24490,7 +24490,7 @@ c14434c498b33fd33143ddec39a92283  doc/ger-de/standards/sicherheit.md
 99d5dbfb2ca3f9100b186de9633679dd  doc/ger-de/standards/tests-und-ci.md
 f1b4a7cf645fcdcd0e1f0c602ecdd3b5  doc/ger-de/standards/versionsverwaltung-und-releases.md
 e7ccb3978c61a327f7b4476323ef77ac  doc/ger-de/standards/webplattform.md
-1c4a41a0af383dd0d80f10948893c7c2  doc/ger-de/uebersetzungswellen.md
+edda86f23f72b38716817a518178754f  doc/ger-de/uebersetzungswellen.md
 76f008d3210ea04134eb2cdd97114e19  doc/ger-de/wettbewerb/README.md
 8d3cd5e943f1c380226f1da2ccc1808f  doc/ger-de/wettbewerb/andere-sprachen.md
 2305f3b9ca92652ba7583ceae2a4ec7d  doc/ger-de/wettbewerb/php-cms-und-frameworks.md
