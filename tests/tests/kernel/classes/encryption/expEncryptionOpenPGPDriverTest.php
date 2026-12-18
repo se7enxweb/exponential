@@ -4,14 +4,16 @@
  * own below var/tmp/ of this checkout, removed afterwards (its gpg-agent stopped). No database.
  *
  *  PG-01 - A key made: Ed25519 primary with a Curve25519 subkey, id openpgp-<last 16 of the fingerprint>, the public
- *          part armored, the secret part JSON of the passphrase and the armored secret key (protected)
+ *          part armored, the secret part JSON of the passphrase, the armored secret key and gpg-agent's two key files
+ *          (all protected)
  *  PG-02 - An envelope through expEncryption: a round trip; another context, a changed header or a missing secret do
  *          not decrypt
  *  PG-03 - Interop: a payload without a header is a plain OpenPGP message that gpg itself decrypts; a message gpg made
  *          for the key decrypts through the driver
  *  PG-04 - Signatures: the driver's signature verifies with the driver and with gpg; a changed text does not
- *  PG-05 - A node without the key in its keyring (a second home directory) imports it from the secret part and
- *          decrypts; a user's public key imported from its armored text encrypts to that user
+ *  PG-05 - A node without the key in its keyring (a second home directory) takes it from the secret part (the
+ *          agent's key files, no OpenPGP import) and decrypts; a user's public key imported from its armored text
+ *          encrypts to that user
  *  PG-06 - Nothing is written to disk but the keyring: the home directory holds no plain text after the operations
  *
  * @copyright Copyright (C) 1998 - 2026 Exponential Foundation and 7x; All rights reserved.
@@ -99,8 +101,14 @@ class expEncryptionOpenPGPDriverTest extends PHPUnit\Framework\TestCase
         $this->assertSame( strtolower( substr( $key->fingerprint, -16 ) ), substr( $key->id, 8 ) );
         $this->assertStringStartsWith( '-----BEGIN PGP PUBLIC KEY BLOCK-----', $key->publicKey );
         $secret = json_decode( $key->secret(), true );
-        $this->assertSame( array( 'passphrase', 'secret_key' ), array_keys( $secret ) );
+        $this->assertSame( array( 'passphrase', 'secret_key', 'agent_keys' ), array_keys( $secret ) );
         $this->assertStringStartsWith( '-----BEGIN PGP PRIVATE KEY BLOCK-----', $secret['secret_key'] );
+        $this->assertCount( 2, $secret['agent_keys'], 'the primary key and the subkey' );
+        foreach ( $secret['agent_keys'] as $grip => $file )
+        {
+            $this->assertMatchesRegularExpression( '/^[0-9A-F]{40}$/', $grip );
+            $this->assertStringContainsString( '(protected-private-key', (string)base64_decode( $file, true ), 'never a key file in the clear' );
+        }
         $listed = $this->gpgCli( self::$driver->home(), array( '--with-colons', '--list-keys', $key->fingerprint ) );
         $this->assertMatchesRegularExpression( '/^pub:[^:]*:255:22:/m', $listed['stdout'], 'Ed25519 primary' );
         $this->assertMatchesRegularExpression( '/^sub:[^:]*:255:18:.*:e:/m', $listed['stdout'], 'Curve25519 encryption subkey' );
@@ -156,7 +164,13 @@ class expEncryptionOpenPGPDriverTest extends PHPUnit\Framework\TestCase
                                              'fingerprint' => self::$key->fingerprint, 'public_key' => self::$key->publicKey ) );
         $copy->setSecret( self::$key->secret() );
         $payload = self::$driver->encrypt( 'cluster', self::$key, 'openpgp', 'h' );
-        $this->assertSame( 'cluster', $node->decrypt( $payload, $copy, 'openpgp', 'h' ), 'imported from the secret part: ' . $node->lastError() );
+        $this->assertSame( 'cluster', $node->decrypt( $payload, $copy, 'openpgp', 'h' ), 'taken from the secret part: ' . $node->lastError() );
+        $this->assertSame( 'cluster', $node->decrypt( $payload, $copy, 'openpgp', 'h' ), 'again, with the key in its keyring' );
+        $expected = array_keys( json_decode( self::$key->secret(), true )['agent_keys'] );
+        $written = array_map( function ( $file ) { return basename( $file, '.key' ); }, glob( $node->home() . '/private-keys-v1.d/*.key' ) );
+        sort( $expected );
+        sort( $written );
+        $this->assertSame( $expected, $written, 'the agent\'s files of the secret part, nothing converted' );
 
         $user = self::driver( 'user' );
         $userKey = $user->generateKey( array( 'uid' => 'A user <user@example.com>', 'owner' => 'user:14' ) );

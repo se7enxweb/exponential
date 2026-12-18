@@ -17,9 +17,13 @@
  *
  * New keys: an Ed25519 primary key (sign, certify) with a Curve25519 subkey (encrypt), no expiry
  * ([OpenPGPSettings] KeyAlgorithm=ed25519, SubkeyAlgorithm=cv25519). A key's secret part is kept twice: in the
- * keyring of the node, protected by a random passphrase, and as the secret store's value (JSON of the passphrase and
- * the armored secret key, itself protected by the passphrase). A node whose keyring lacks the key imports it from the
- * secret store on first use, so every node of a cluster decrypts.
+ * keyring of the node, protected by a random passphrase, and as the secret store's value (JSON of the passphrase, the
+ * armored secret key and gpg-agent's own key files, all protected by the passphrase). A node whose keyring lacks the
+ * key takes it from the secret store on first use, so every node of a cluster decrypts: it writes the agent's key
+ * files and imports the public part. The armored secret key (any OpenPGP program, keys stored before 6.0.15) is
+ * imported only when the agent's files are missing: an imported OpenPGP secret key is converted by gpg-agent on its
+ * first use, and with libgcrypt 1.12.0 (Ubuntu 26.04) that conversion refused about one key in seventeen with "Bad
+ * passphrase"; the agent's own files need no conversion.
  *
  * Envelopes bind their header by sealing its SHA-256 in front of the text; a payload made without a header (an
  * empty $aad: mail, files for other people) is a plain OpenPGP message any OpenPGP program reads.
@@ -235,13 +239,20 @@ class expEncryptionOpenPGPDriver implements expEncryptionDriver
         $secret = $this->gpgWithPassphrase( array( '--armor', '--export-secret-keys', $fingerprint ), '', $passphrase );
         if ( $public['stdout'] === '' || $secret['stdout'] === '' )
             throw new RuntimeException( 'expEncryptionOpenPGPDriver: the new key could not be exported' );
+        $agentKeys = $this->agentKeyFiles( $fingerprint );
         $this->present[$fingerprint] = true;
         $key = new expEncryptionKey( array( 'id' => 'openpgp-' . strtolower( substr( $fingerprint, -16 ) ), 'driver' => self::NAME,
                                             'kind' => expEncryptionKey::KIND_BOX, 'algorithm' => self::ALGORITHM,
                                             'owner' => isset( $options['owner'] ) ? (string)$options['owner'] : 'site',
                                             'label' => isset( $options['label'] ) ? (string)$options['label'] : $uid,
                                             'public_key' => $public['stdout'], 'fingerprint' => $fingerprint, 'created' => time() ) );
-        $key->setSecret( json_encode( array( 'passphrase' => $passphrase, 'secret_key' => $secret['stdout'] ) ) );
+        $values = array( 'passphrase' => $passphrase, 'secret_key' => $secret['stdout'] );
+        if ( $agentKeys )
+            $values['agent_keys'] = $agentKeys;
+        $json = json_encode( $values );
+        if ( !is_string( $json ) )
+            throw new RuntimeException( 'expEncryptionOpenPGPDriver: the secret part of the new key could not be stored: ' . json_last_error_msg() );
+        $key->setSecret( $json );
         return $key;
     }
 
@@ -375,6 +386,13 @@ class expEncryptionOpenPGPDriver implements expEncryptionDriver
             return null;
         $fingerprint = $this->fingerprintOf( $key );
         $listed = $this->gpg( array( '--with-colons', '--list-secret-keys', $fingerprint ) );
+        if ( $listed['code'] !== 0 && !empty( $values['agent_keys'] ) && is_array( $values['agent_keys'] ) )
+        {
+            // gpg-agent's own key files (protected with the passphrase) next to the public part: no conversion
+            $this->ensurePublic( $key );
+            $this->writeAgentKeyFiles( $values['agent_keys'] );
+            $listed = $this->gpg( array( '--with-colons', '--list-secret-keys', $fingerprint ) );
+        }
         if ( $listed['code'] !== 0 && !empty( $values['secret_key'] ) )
         {
             // An import that fails is reported with gpg's message here, instead of surfacing later as a decrypt()
@@ -385,6 +403,59 @@ class expEncryptionOpenPGPDriver implements expEncryptionDriver
         }
         $this->present[$fingerprint] = true;
         return (string)$values['passphrase'];
+    }
+
+    /**
+     * gpg-agent's key files of a key and its subkeys (private-keys-v1.d/<keygrip>.key), as the agent stored them:
+     * protected with the key's passphrase.
+     *
+     * @param string $fingerprint
+     * @return array keygrip => the file, base64 (the agent writes binary bytes into some files); empty when a file
+     *               cannot be read
+     */
+    protected function agentKeyFiles( $fingerprint )
+    {
+        $listed = $this->gpg( array( '--with-colons', '--with-keygrip', '--list-secret-keys', $fingerprint ) );
+        preg_match_all( '/^grp:+([0-9A-F]{40}):/m', $listed['stdout'], $m );
+        $files = array();
+        foreach ( array_unique( $m[1] ) as $grip )
+        {
+            $text = @file_get_contents( $this->home() . '/private-keys-v1.d/' . $grip . '.key' );
+            if ( !is_string( $text ) || $text === '' || strpos( $text, 'protected' ) === false )
+                return array();
+            $files[$grip] = base64_encode( $text );
+        }
+        return $files;
+    }
+
+    /**
+     * Writes gpg-agent's key files into the home directory (mode 0600 in a directory of mode 0700); a file that is
+     * already there is kept.
+     *
+     * @param array $files keygrip => the file, base64
+     */
+    protected function writeAgentKeyFiles( array $files )
+    {
+        $dir = $this->home() . '/private-keys-v1.d';
+        if ( !is_dir( $dir ) )
+            @mkdir( $dir, eZDir::dirMode( 0700 ), true );
+        foreach ( $files as $grip => $encoded )
+        {
+            $text = is_string( $encoded ) ? base64_decode( $encoded, true ) : false;
+            if ( !preg_match( '/^[0-9A-F]{40}$/', (string)$grip ) || !is_string( $text ) || strpos( $text, 'protected' ) === false )
+                continue;
+            $file = $dir . '/' . $grip . '.key';
+            if ( is_file( $file ) )
+                continue;
+            $temporary = $file . '.' . bin2hex( random_bytes( 4 ) ) . '.tmp';
+            if ( @file_put_contents( $temporary, $text ) === strlen( $text ) )
+            {
+                @chmod( $temporary, eZFile::fileMode( 0600 ) );
+                @rename( $temporary, $file );
+            }
+            else
+                @unlink( $temporary );
+        }
     }
 
     /**
