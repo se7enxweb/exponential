@@ -19,7 +19,7 @@ There is one line per platform generation, and you pick by the platform you want
 | Nexus 1.0.0.x | `exponential-platform-nexus` branch `1.0.0.x`, tags `v1.0.0.0.1` to `1.0.0.11` | eZ Platform 2.5 (`se7enxweb/ezpublish-kernel ~7.5.40`), Symfony 3.4 (`se7enxweb/symfony`), PHP 7.1.3 to 8.5 | yes: `se7enxweb/exponential ^6.0.12`, `se7enxweb/legacy-bridge ^2.1` | You keep a legacy site and its legacy admin on the 2.5 stack. |
 | Nexus 1.1.0.x | branch `1.1.0.x`, tags `v1.1.0.0` to `v1.1.0.14` | eZ Platform 3.3 (`se7enxweb/oss ~3.3.0`), Symfony 5.4, PHP `^8.0` | yes: `se7enxweb/legacy-bridge ^3.0`, `se7enxweb/site-legacy-bundle ^2.0` | 3.3 generation. |
 | Nexus 1.2.0.x | branch `1.2.0.x`, tags `v1.2.0.0` to `v1.2.0.5` | Ibexa OSS 4.6 (`se7enxweb/oss ~4.6.0`), Symfony 5.4, PHP 8.2 or newer | yes: `se7enxweb/site-legacy-bundle v2.0.0` pulls in `se7enxweb/ibexa-legacy-bridge` 4.x and `se7enxweb/exponential` (dev-main in the lock) | 4.6 generation. |
-| Nexus 1.3.0.x (current) | branch `1.3.0.x`, tags `1.3.0.0.0`, `1.3.0.1` to `1.3.0.11` | Platform v5, Exponential Platform DXP 5 OSS (`se7enxweb/exponential-platform-dxp-core v5.1.0` in the lock of `1.3.0.11`), Exponential Layouts 2.0, Symfony 7.4 LTS, PHP 8.4 or newer (8.5 tested); SQLite as the zero-configuration default, also MySQL 8.0+, MariaDB 10.3+, PostgreSQL 14+ | no | You start a new project. This is the line to start with. |
+| Nexus 1.3.0.x (current) | branch `1.3.0.x`, tags `1.3.0.0.0`, `1.3.0.1` to `1.3.0.12` | Platform v5, Exponential Platform DXP 5 OSS (Platform core 5.1), Exponential Layouts 2.0, Symfony 7.4 LTS, PHP 8.4 to 8.6 (all three tested in CI with `1.3.0.12`); SQLite as the zero-configuration default, also MySQL 8.0+, MariaDB 10.3+, PostgreSQL 14+ | yes, since `1.3.0.12`: `se7enxweb/legacy-bridge ^5.0.15`, the v5 database translator 1.0.2 and the Exponential 6 kernel in `ezpublish_legacy/`, siteaccesses `legacy_site` and `legacy_admin` ([Nexus dual kernel](../../help/dxp-developers/nexus-dual-kernel/README.md)) | You start a new project, with or without an Exponential 6 site to keep. This is the line to start with. |
 | Nexus v5 starter | `exponential-platform-nexus-starter` | as 1.3.0.x: Symfony 7.4 LTS, PHP 8.4+ (8.5 recommended), Node.js 22; SQLite (development default), MySQL 8.0+, MariaDB 10.3+, PostgreSQL 14+ | no | The same v5 site as a separate repository. |
 | CJW Nexus | `cjw-exponential-platform-nexus` tag `1.0.0.6` | as Nexus 1.0.0.x | yes | You want the CJW starter content. |
 
@@ -27,7 +27,7 @@ Two things about versions to know before you install:
 
 - **Five-part tags are not on Packagist.** `v1.0.0.0.1` to `v1.0.0.0.3` and `1.3.0.0.0` exist only as git tags; Composer
   finds `1.0.0.4` to `1.0.0.11`, `v1.1.0.0` to `v1.1.0.14`, `v1.2.0.0` to `v1.2.0.5` and `1.3.0.1` to
-  `1.3.0.11`, for example `composer create-project se7enxweb/exponential-platform-nexus:1.3.0.11 nexus`.
+  `1.3.0.12`, for example `composer create-project se7enxweb/exponential-platform-nexus:1.3.0.12 nexus`.
 - **Always name a version.** The repository is a fork of the Netgen media site and carries its tags too; Packagist
   lists them under the Nexus name. `composer create-project se7enxweb/exponential-platform-nexus` without a version
   picks the highest of them, `3.1.6`, which is the upstream `netgen/media-site`, not a Nexus release.

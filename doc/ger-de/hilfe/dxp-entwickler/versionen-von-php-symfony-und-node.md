@@ -93,7 +93,9 @@ composer why-not php 8.2
 |---|---|---|---|
 | DXP v5 (dieser Bereich) | 8.3 oder neuer | 7.4 | 20 |
 | [Skeleton 4.6.x](das-skeleton-v4x.md) | 7.4 bis 8.6 | 5.4 | 20 |
-| Nexus 1.3 und der v5-Starter | 8.4 oder neuer | 7.4 | 22 |
+| [Nexus 1.3](nexus-zwei-kernel/README.md) (1.3.0.12, Platform v5 und der Kernel von Exponential 6) | 8.4 bis 8.6 | 7.4 | 22 |
+| Nexus-v5-Starter | 8.4 oder neuer | 7.4 | 22 |
+| Platform-Core 5.1 (v5.1.2) | 8.3 bis 8.6 | 7.4 | - |
 
 Quelle: [Forks der Plattformpakete, Schritt 3](../../bc/6.0/plattform-paket-forks-und-umbenannte-befehle.md#schritt-3-versionen-von-php-und-node-prüfen).
 

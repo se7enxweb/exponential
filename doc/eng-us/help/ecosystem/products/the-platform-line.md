@@ -18,8 +18,9 @@ nine different distributions" (`README.md`, "What is Exponential Platform?"). Th
 1. [The distributions](#the-distributions)
 2. [Dual kernel: Legacy and Nexus](#dual-kernel-legacy-and-nexus)
 3. [Starters and skeletons](#starters-and-skeletons)
-4. [The forks underneath](#the-forks-underneath)
-5. [Where to talk about it](#where-to-talk-about-it)
+4. [PHP ranges per line](#php-ranges-per-line)
+5. [The forks underneath](#the-forks-underneath)
+6. [Where to talk about it](#where-to-talk-about-it)
 
 ## The distributions
 
@@ -27,7 +28,7 @@ nine different distributions" (`README.md`, "What is Exponential Platform?"). Th
 |---|---|
 | Exponential Platform Legacy 5.0.x, 4.6.x, 3.3.x, 2.5.x | "Dual Kernel Symfony CMS which also includes a full copy of Exponential 6" |
 | Exponential Platform 3.2.9 | "Symfony only CMS" |
-| Exponential Platform Nexus 1.3.0.x | The current Nexus line: Platform v5 (DXP 5 OSS) on Symfony 7.4 with Exponential Layouts 2 and SQLite as the zero-configuration default; it does not include the Exponential 6 kernel |
+| Exponential Platform Nexus 1.3.0.x | The current Nexus line: Platform v5 (DXP 5 OSS) on Symfony 7.4 with Exponential Layouts 2 and SQLite as the zero-configuration default; since 1.3.0.12 (18 December 2026) a dual kernel line with the Exponential 6 kernel through Legacy Bridge 5 and the v5 database translator ([Nexus dual kernel](../../dxp-developers/nexus-dual-kernel/README.md)) |
 | Exponential Platform Nexus 1.2.0.x, 1.1.0.x, 1.0.0.x | Platform v4.x, v3.x and v2.5.x dual kernel lines, each with a full copy of Exponential 6 |
 
 ## Dual kernel: Legacy and Nexus
@@ -48,6 +49,24 @@ nine different distributions" (`README.md`, "What is Exponential Platform?"). Th
 | A platform database without a server | SQLite install | [SQLite for the platform](../../../features/6.0/platform-sqlite-install.md) |
 
 Source: [The Exponential platform ecosystem](../../../history/ecosystem.md), "How to choose".
+
+## PHP ranges per line
+
+As of the releases of 18 December 2026 ([release notes](../../dxp-developers/nexus-dual-kernel/release-notes-2026-12-18.md)):
+
+| Line | PHP |
+|---|---|
+| Exponential Platform Nexus 1.3.0.x (1.3.0.12, dual kernel) | 8.4 to 8.6 |
+| Nexus v5 starter | 8.4 or newer |
+| Exponential Platform DXP v5 (metapackage v0.0.0.5, skeleton v2.0.0.6, the DXP starter) | 8.3 or newer |
+| Platform core 5.1 (`se7enxweb/exponential-platform-dxp-core` v5.1.2) | 8.3 to 8.6 |
+| Exponential Platform DXP 4.6 lines | tested on 8.0 to 8.6 (the 4.6 skeleton accepts 7.4 to 8.6) |
+| `se7enxweb/site-bundle` 5.1.x (Nexus 1.3) | 8.4 or newer |
+| `se7enxweb/site-bundle` 5.0.x (Platform Legacy 5) | 8.3 |
+| `se7enxweb/legacy-bridge` 5.x (v5.0.15) | `^8.4` |
+| `se7enxweb/legacy-bridge` 4.x (v4.0.0.8, DXP 4.6 with the Legacy Bridge) | `^8.0`, with a session handler for PHP 8.6 |
+
+The older Nexus lines are on [Distributions](../../../DISTRIBUTIONS.md#5-exponential-platform-nexus).
 
 ## The forks underneath
 

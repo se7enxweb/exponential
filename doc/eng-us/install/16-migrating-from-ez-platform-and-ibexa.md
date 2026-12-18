@@ -64,10 +64,10 @@ series; read from the `composer.json` of each release tag:
 | `1.0.0.x` (`v1.0.0.0.1` to `1.0.0.11`) | eZ Platform 2.5 (`se7enxweb/ezpublish-kernel ~7.5.40`) | 3.4 (`se7enxweb/symfony v3.4.55`) | `^7.1.3 \|\| ... \|\| ^8.6` | yes: `se7enxweb/exponential ^6.0.12`, `se7enxweb/legacy-bridge ^2.1` |
 | `1.1.0.x` (`v1.1.0.0` to `v1.1.0.14`) | eZ Platform 3.3 (`se7enxweb/oss ~3.3.0`) | 5.4 | `^8.0` | yes: `se7enxweb/legacy-bridge ^3.0`, `se7enxweb/site-legacy-bundle ^2.0` |
 | `1.2.0.x` (`v1.2.0.0` to `v1.2.0.5`) | Ibexa OSS 4.6 (`se7enxweb/oss ~4.6.0`) | 5.4 | `>=8.2` | yes: `se7enxweb/site-legacy-bundle v2.0.0` pulls in `se7enxweb/ibexa-legacy-bridge` 4.x and `se7enxweb/exponential` (`dev-main` in the lock) |
-| `1.3.0.x`, the current line (`1.3.0.0.0`, `1.3.0.1` to `1.3.0.11`) | Platform v5, DXP 5 OSS (`se7enxweb/exponential-platform-dxp`, core `v5.1.0` in the lock of `1.3.0.11`), Exponential Layouts 2.0, SQLite as the zero-configuration default | 7.4 | `>=8.4` | no |
+| `1.3.0.x`, the current line (`1.3.0.0.0`, `1.3.0.1` to `1.3.0.12`) | Platform v5, DXP 5 OSS (`se7enxweb/exponential-platform-dxp`, Platform core 5.1), Exponential Layouts 2.0, SQLite as the zero-configuration default | 7.4 | `>=8.4` (8.4 to 8.6 tested) | yes, since `1.3.0.12`: `se7enxweb/legacy-bridge ^5.0.15` and the v5 database translator ([Nexus dual kernel](../help/dxp-developers/nexus-dual-kernel/README.md)) |
 
 Two traps when you install a Nexus line with Composer. **Five-part tags are not on Packagist**: `v1.0.0.0.1` to
-`v1.0.0.0.3` and `1.3.0.0.0` exist only in git, so ask for `1.0.0.11`, `v1.1.0.14`, `v1.2.0.5` or `1.3.0.11`. And
+`v1.0.0.0.3` and `1.3.0.0.0` exist only in git, so ask for `1.0.0.11`, `v1.1.0.14`, `v1.2.0.5` or `1.3.0.12`. And
 **always name a version**: the repository is a fork of the Netgen media site and keeps its tags, which Packagist lists
 under the Nexus name, so `composer create-project se7enxweb/exponential-platform-nexus` without one installs `3.1.6`,
 the upstream `netgen/media-site`. The default branch `master` is not a Nexus line: it carries upstream-style

@@ -65,11 +65,11 @@ Branch mit einer eigenen Tag-Serie; abgelesen aus der `composer.json` jedes Rele
 | `1.0.0.x` (`v1.0.0.0.1` bis `1.0.0.11`) | eZ Platform 2.5 (`se7enxweb/ezpublish-kernel ~7.5.40`) | 3.4 (`se7enxweb/symfony v3.4.55`) | `^7.1.3 \|\| ... \|\| ^8.6` | ja: `se7enxweb/exponential ^6.0.12`, `se7enxweb/legacy-bridge ^2.1` |
 | `1.1.0.x` (`v1.1.0.0` bis `v1.1.0.14`) | eZ Platform 3.3 (`se7enxweb/oss ~3.3.0`) | 5.4 | `^8.0` | ja: `se7enxweb/legacy-bridge ^3.0`, `se7enxweb/site-legacy-bundle ^2.0` |
 | `1.2.0.x` (`v1.2.0.0` bis `v1.2.0.5`) | Ibexa OSS 4.6 (`se7enxweb/oss ~4.6.0`) | 5.4 | `>=8.2` | ja: `se7enxweb/site-legacy-bundle v2.0.0` zieht `se7enxweb/ibexa-legacy-bridge` 4.x und `se7enxweb/exponential` nach (`dev-main` im Lock) |
-| `1.3.0.x`, die aktuelle Linie (`1.3.0.0.0`, `1.3.0.1` bis `1.3.0.11`) | Platform v5, DXP 5 OSS (`se7enxweb/exponential-platform-dxp`, Core `v5.1.0` im Lock von `1.3.0.11`), Exponential Layouts 2.0, SQLite als Standard ohne Konfiguration | 7.4 | `>=8.4` | nein |
+| `1.3.0.x`, die aktuelle Linie (`1.3.0.0.0`, `1.3.0.1` bis `1.3.0.12`) | Platform v5, DXP 5 OSS (`se7enxweb/exponential-platform-dxp`, Platform-Core 5.1), Exponential Layouts 2.0, SQLite als Standard ohne Konfiguration | 7.4 | `>=8.4` (8.4 bis 8.6 getestet) | ja, seit `1.3.0.12`: `se7enxweb/legacy-bridge ^5.0.15` und der v5-Datenbank-Übersetzer ([Nexus mit zwei Kerneln](../hilfe/dxp-entwickler/nexus-zwei-kernel/README.md)) |
 
 Zwei Fallen, wenn Sie eine Nexus-Linie mit Composer installieren. **Fünfteilige Tags sind nicht auf Packagist**:
 `v1.0.0.0.1` bis `v1.0.0.0.3` und `1.3.0.0.0` gibt es nur in git; verlangen Sie also `1.0.0.11`, `v1.1.0.14`, `v1.2.0.5`
-oder `1.3.0.11`. Und **nennen Sie immer eine Version**: Das Repository ist ein Fork der Netgen Media Site und behält
+oder `1.3.0.12`. Und **nennen Sie immer eine Version**: Das Repository ist ein Fork der Netgen Media Site und behält
 deren Tags, die Packagist unter dem Nexus-Namen aufführt; `composer create-project se7enxweb/exponential-platform-nexus`
 ohne Version installiert daher `3.1.6`, die Upstream-`netgen/media-site`. Der Standard-Branch `master` ist keine
 Nexus-Linie: Er trägt Tags `v2.5.0.x` im Upstream-Stil und ist nicht der Branch `1.0.0.x`. Klonen Sie mit

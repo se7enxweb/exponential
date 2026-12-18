@@ -29,8 +29,8 @@ The package has one line per platform generation: the Platform 2.5 line is tagge
 |---|---|---|---|---|
 | `master` (`v2.1.10` to `v2.1.12`, 2025-08 to 2026-04) | eZ Platform 2.5 LTS | 3.4 | 8.x with fixes | the Exponential legacy kernel |
 | `3.x` (`3.0.0.1` to `v3.0.0.37`, 2026-03-25 to 04-11) | eZ Platform 3.3 | 5.4 | `^8.0` | `se7enxweb/exponential ^6.0.12`, `ezsystems/ezplatform-kernel ~1.3` |
-| `4.x` (`v4.0.0.0` to `v4.0.0.3`, 2026-04-06 to 04-17) | Ibexa 4.6 compatible installs | 5.4 | `^8.0` | `se7enxweb/exponential dev-main` |
-| `5.x` (`v5.0.0.0`, `v5.0.1` to `v5.0.10`) | Platform v5 | 7.4 | `^8.4` | adds `se7enxweb/site-bundle`, `se7enxweb/site-legacy-bundle`, `se7enxweb/ngsymfonytools` |
+| `4.x` (`v4.0.0.0` to `v4.0.0.8`, 2026-04-06 to 2026-12-18; `v4.0.0.8` adds the PHP 8.6 session handler and image variations) | Ibexa 4.6 compatible installs, DXP 4.6 with the Legacy Bridge | 5.4 | `^8.0` | `se7enxweb/exponential dev-main` |
+| `5.x` (`v5.0.0.0`, `v5.0.1` to `v5.0.15`) | Platform v5; Exponential Platform Nexus 1.3.0.12 requires `^5.0.15` ([Nexus dual kernel](../../help/dxp-developers/nexus-dual-kernel/README.md)) | 7.4 | `^8.4` | adds `se7enxweb/site-bundle`, `se7enxweb/site-legacy-bundle`, `se7enxweb/ngsymfonytools` |
 
 ## Install (Platform 2.5 style projects)
 

@@ -54,8 +54,8 @@ PHP line (Exponential 6)                    Symfony line (Exponential Platform)
 
 „Legacy“ und „Nexus“ betreiben Exponential 6 neben Symfony; „Platform 3.2.9“ und „DXP“ nicht
 ([Die Plattform-Linie](../wer-ist-7x.md#die-platform-linie-exponential-platform-legacy-nexus-und-dxp)). Eine Ausnahme:
-Die Nexus-Linie 1.3.0.x für Platform v5 und der v5-Starter haben keinen Legacy-Kernel
-([Nexus-Starter](../../funktionen/6.0/plattform-nexus-starter.md)).
+Der Nexus-v5-Starter betreibt Platform v5 allein; Nexus selbst enthält Exponential 6 auf jeder Linie, 1.3.0.x seit 1.3.0.12
+([Nexus-Starter](../../funktionen/6.0/plattform-nexus-starter.md), [Nexus mit zwei Kerneln](../dxp-entwickler/nexus-zwei-kernel/README.md)).
 
 ## Stand am 18. Oktober 2026
 

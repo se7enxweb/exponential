@@ -28,13 +28,13 @@ shapes every later page of your bundle.
 |---|---|---|
 | **Exponential 6** | The CMS kernel, its required extensions and designs; installed with the setup wizard, the kickstarter or `exp:install` | `composer.json` of `se7enxweb/exponential`; [Exponential 6 as a base](exponential-6-as-a-base.md) |
 | **Exponential Platform Legacy** | "Dual Kernel Symfony CMS which also includes a full copy of Exponential 6" (README); lines 2.5.x to 5.0.x | [Who is the Exponential Foundation?](../who-is-the-exponential-foundation.md#exponential-platform-legacy) |
-| **Exponential Platform Nexus** | A ready-made website project: Platform, Exponential Layouts, demo content; the 1.0.0.x to 1.2.0.x lines and the 2.5 tags carry the legacy kernel, the 1.3.0.x line (Platform v5) does not | [Exponential Platform Nexus](../../features/6.0/platform-nexus-starter.md) |
+| **Exponential Platform Nexus** | A ready-made website project: Platform, Exponential Layouts, demo content; every line carries the legacy kernel: 1.0.0.x to 1.2.0.x and the 2.5 tags, and the 1.3.0.x line (Platform v5) since 1.3.0.12 | [Exponential Platform Nexus](../../features/6.0/platform-nexus-starter.md) |
 
 ## The facts that decide it
 
 | Fact | Exponential 6 | Legacy | Nexus |
 |---|---|---|---|
-| Exponential 6 kernel inside | yes | yes (`se7enxweb/exponential` and `se7enxweb/legacy-bridge`) | 1.0.0.x to 1.2.0.x and 2.5: yes; 1.3.0.x and the v5 starter: no |
+| Exponential 6 kernel inside | yes | yes (`se7enxweb/exponential` and `se7enxweb/legacy-bridge`) | 1.0.0.x to 1.2.0.x and 2.5: yes; 1.3.0.x: yes since 1.3.0.12 (`se7enxweb/legacy-bridge ^5.0.15` and the v5 database translator); the v5 starter: no |
 | Symfony stack | no | yes | yes |
 | Installer | setup wizard, kickstarter, `exp:install` | the distribution's own; see its README | `exponential:install` (types such as `exponential-media`) |
 | PHP | 8.0 to 8.6 for 6.0.15 (`composer.json`) | per line, see its README | per line: 1.3.0.x needs PHP 8.4 or newer |

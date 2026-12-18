@@ -11,8 +11,8 @@ type: install
 
 **Exponential Platform Nexus** (`se7enxweb/exponential-platform-nexus`) ist eine vollständige Site-Distribution: Exponential
 Layouts mit seinem visuellen Editor, die Netgen Media-Site, Tags, die Site API und eine Administration, auf je einer
-Generation von Exponential Platform pro Release-Linie. Die Legacy-fähigen Linien betreiben über die Legacy-Bridge
-außerdem den Kernel von Exponential 6.
+Generation von Exponential Platform pro Release-Linie. Jede Linie betreibt über die Legacy-Bridge außerdem den Kernel
+von Exponential 6; auf `1.3.0.x` seit `1.3.0.12` über Legacy Bridge 5 und den v5-Datenbank-Übersetzer.
 
 [Übersicht Migration](README.md) · [Checkliste](checkliste.md) · Das eigene Handbuch des Produkts:
 [Nexus, Kapitel 12: Migration nach Nexus](https://github.com/se7enxweb/exponential-platform-nexus/blob/1.3.0.x/doc/book/12-migrating-into.md) und
@@ -34,14 +34,14 @@ außerdem den Kernel von Exponential 6.
 Nexus hat vier 7x-Linien, `1.0.0.x` bis `1.3.0.x`; `1.3.0.x` ist die aktuelle. Die Plattform-Generationen, auf denen
 sie laufen (2.5, 3.3, 4.6, v5), sind keine Versionsnummern von Nexus. Der Standard-Branch `master` trägt Tags
 `v2.5.0.x` im Upstream-Stil; er ist keine Nexus-Linie und nicht der Branch `1.0.0.x`. Ausgelesen aus der
-`composer.json` der Release-Tags am 2026-10-18, neueste Releases geprüft am 2026-11-12:
+`composer.json` der Release-Tags am 2026-10-18, neueste Releases geprüft am 2026-11-12, `1.3.0.12` veröffentlicht am 18. Dezember 2026:
 
 | Nexus-Linie | Neuestes Release | Generation | Symfony | PHP | Legacy-Kernel |
 |---|---|---|---|---|---|
 | `1.0.0.x` | `1.0.0.11` | Fork des Kernels von eZ Platform 2.5 (`~7.5.40`) | 3.4 | `^7.1.3` bis `^8.6` | ja: `se7enxweb/exponential ^6.0.12`, `legacy-bridge ^2.1` |
 | `1.1.0.x` | `v1.1.0.14` | 3.3 (`se7enxweb/oss ~3.3.0`) | 5.4 | `^8.0` | ja: `legacy-bridge ^3.0`, `site-legacy-bundle ^2.0` |
 | `1.2.0.x` | `v1.2.0.5` | 4.6 (`se7enxweb/oss ~4.6.0`) | 5.4 | `>=8.2` | ja: `site-legacy-bundle v2.0.0` mit dem Legacy-Installer |
-| `1.3.0.x` (aktuell) | `1.3.0.11` | v5 (`exponential-platform-dxp dev-master`), DXP 5 OSS mit Exponential Layouts 2 und SQLite als Standard | 7.4 | `>=8.4` | **nein** |
+| `1.3.0.x` (aktuell) | `1.3.0.12` | v5 (`exponential-platform-dxp dev-master`), DXP 5 OSS mit Exponential Layouts 2 und SQLite als Standard | 7.4 | 8.4 bis 8.6 | ja, seit `1.3.0.12`: `se7enxweb/legacy-bridge ^5.0.15` und der v5-Datenbank-Übersetzer 1.0.2 ([Nexus mit zwei Kerneln](../../hilfe/dxp-entwickler/nexus-zwei-kernel/README.md)) |
 
 Verwandte Produkte: **CJW Exponential Platform Nexus** (`se7enxweb/cjw-exponential-platform-nexus`, `1.0.0.12`, die
 Generation 2.5 mit Exponential 6 und mitgelieferten Vendor-Dateien), dessen Starter (`1.0.0.3`) und der **Nexus Starter**
@@ -61,11 +61,11 @@ also:
 |---|---|---|
 | Exponential 6 | `1.0.0.x` (2.5): Es betreibt Ihren Exponential-6-Kernel neben dem Symfony-Stack auf derselben Datenbank | Linie für Linie aufsteigen, mit Kapitel 11 des Produkts |
 | Exponential Platform Legacy `v2.5.0.x`, `v3.3.44.x`, `v4.6.23.x` | `1.0.0.x`, `1.1.0.x`, `1.2.0.x` | die Netgen-Pakete, die Layouts-Tabellen und die Konfiguration des Site-Bundles ergänzen |
-| Exponential Platform Legacy `v5.0.x` | `1.3.0.x` hat keinen Legacy-Kernel | zuerst portieren, was die Legacy-Hälfte erledigt hat, oder bei Platform Legacy bleiben und Exponential Layouts selbst ergänzen |
+| Exponential Platform Legacy `v5.0.x` | `1.3.0.12` oder neuer: dieselbe Generation Platform v5, mit dem Kernel von Exponential 6 | die Netgen-Pakete, die Layouts-Tabellen und die Konfiguration des Site-Bundles ergänzen; die Legacy-Einstellungen und Extensions dorthin verschieben, wo Nexus sie hält ([Siteaccesses und Legacy-Einstellungen](../../hilfe/dxp-entwickler/nexus-zwei-kernel/siteaccesses-und-legacy-einstellungen.md)) |
 
-Die Linien `1.0.0.x` bis `1.2.0.x` halten die Legacy-Administration und Ihre Legacy-Extensions lauffähig, während Sie
-portieren. `1.3.0.x` ist eine reine Symfony-Anwendung: Das Handbuch des Produkts führt auf, was wegfällt (die
-Legacy-Bundles, `ezpublish_legacy/`, der Legacy-Cron, die Siteaccesses `legacy_admin` und `ngadminui`).
+Jede Linie hält die Legacy-Administration und Ihre Legacy-Extensions lauffähig, während Sie portieren: `1.0.0.x` bis
+`1.2.0.x` über ihre Legacy-Bridges, `1.3.0.x` ab `1.3.0.12` über Legacy Bridge 5 und den v5-Datenbank-Übersetzer, mit
+den Siteaccesses `legacy_site` und `legacy_admin` ([Nexus mit zwei Kerneln: hier beginnen](../../hilfe/dxp-entwickler/nexus-zwei-kernel/README.md)).
 
 ## 3. Von Exponential 6 zu Nexus
 
@@ -126,9 +126,12 @@ Der Wechsel von einer Nexus-Linie zurück zu Exponential 6 allein ist „Pfad B�
   Sie die Legacy-Einstellungen, Extensions und den Speicher, wenden Sie die Update-Dateien von Exponential 6 an und
   liefern Sie die Site mit Velocity oder PHP-FPM aus. Die Seite zu Platform Legacy enthält dieselben Schritte
   ([Abschnitt 5](exponential-platform-legacy.md#5-von-platform-legacy-zurück-zu-exponential-6-allein)).
-- **Von `1.3.0.x`**: Die Datenbank hat die v5-Tabellennamen `ibexa_*` und keine reinen Legacy-Tabellen. Folgen Sie
-  Kapitel 16.6.4 (die Umbenennungen oder die Übersetzer-Extension) und 16.6.9 (Zeile „5.0“), legen Sie die reinen
-  Legacy-Tabellen neu an und wandeln Sie RichText um oder stellen Sie es dar ([16.6.3](../16-migration-von-ez-platform-und-ibexa.md#1663-feldtypen)).
+- **Von `1.3.0.x`**: Die Datenbank hat die v5-Tabellennamen `ibexa_*`. Ab `1.3.0.12` läuft der Kernel von
+  Exponential 6 bereits über den [v5-Datenbank-Übersetzer](../../hilfe/dxp-entwickler/nexus-zwei-kernel/der-datenbank-uebersetzer.md)
+  auf ihnen: Verschieben Sie die Legacy-Einstellungen, Extensions und den Speicher in eine Installation von
+  Exponential 6 und lassen Sie den Übersetzer an erster Stelle in `ActiveExtensions[]`. Um die Tabellen stattdessen
+  auf die Legacy-Namen zu bringen, folgen Sie Kapitel 16.6.4 (die Umbenennungen) und 16.6.9 (Zeile „5.0“). In beiden
+  Fällen wandeln Sie RichText um oder stellen es dar ([16.6.3](../16-migration-von-ez-platform-und-ibexa.md#1663-feldtypen)).
 - **Layouts**: Bauen Sie die Nexus-Layouts im Legacy-Kernel neu auf, oder kopieren Sie die Zeilen und führen
   Sie die beiden Umwandlungsbefehle aus [Abschnitt 4](#4-seitenaufbau-exponential-layouts-auf-nexus-und-im-legacy-kernel) aus.
   Das Media-Design gibt es für den Legacy-Kernel als `se7enxweb/sevenx_themes_media`.
@@ -148,7 +151,7 @@ unangetastet, bis sich die Umstellung bewährt hat; alle Arbeiten erfolgen an Ko
 | Der Demo-Installer wird auf Ihren Daten ausgeführt | niemals auf einer migrierten Datenbank ausführen |
 | Ort-IDs der Demo in der Konfiguration | vor dem Go-live die Konfiguration mit grep nach jeder Ort-ID durchsuchen |
 | Eine Installation ohne Version greift ein Upstream-Tag der Media-Site | immer die Version angeben |
-| Zu früher Wechsel auf `1.3.0.x` | dort fehlen der Legacy-Kernel und seine Administration; zuerst portieren |
+| Wechsel auf ein Release von `1.3.0.x` vor `1.3.0.12` | `1.3.0.12` oder neuer nehmen: Es enthält den Kernel von Exponential 6 und seine Administration |
 | Layouts, die auf fehlende Inhalte zeigen | Remote-IDs beibehalten; den Import zuerst mit `--mode=skip` ausführen |
 | Alte Passwort-Hash-Typen | Zurücksetzen vor 3.0 und späteren Linien |
 

@@ -37,8 +37,8 @@ aufgeführt.
 |---|---|---|---|---|
 | `master` (`v2.1.10` bis `v2.1.12`, 2025-08 bis 2026-04) | eZ Platform 2.5 LTS | 3.4 | 8.x mit Korrekturen | den Legacy-Kernel von Exponential |
 | `3.x` (`3.0.0.1` bis `v3.0.0.37`, 25.03. bis 11.04.2026) | eZ Platform 3.3 | 5.4 | `^8.0` | `se7enxweb/exponential ^6.0.12`, `ezsystems/ezplatform-kernel ~1.3` |
-| `4.x` (`v4.0.0.0` bis `v4.0.0.3`, 06.04. bis 17.04.2026) | mit Ibexa 4.6 kompatible Installationen | 5.4 | `^8.0` | `se7enxweb/exponential dev-main` |
-| `5.x` (`v5.0.0.0`, `v5.0.1` bis `v5.0.10`) | Platform v5 | 7.4 | `^8.4` | zusätzlich `se7enxweb/site-bundle`, `se7enxweb/site-legacy-bundle`, `se7enxweb/ngsymfonytools` |
+| `4.x` (`v4.0.0.0` bis `v4.0.0.8`, 06.04. bis 18.12.2026; `v4.0.0.8` bringt den Session-Handler für PHP 8.6 und Bildvariationen) | mit Ibexa 4.6 kompatible Installationen, DXP 4.6 mit der Legacy Bridge | 5.4 | `^8.0` | `se7enxweb/exponential dev-main` |
+| `5.x` (`v5.0.0.0`, `v5.0.1` bis `v5.0.15`) | Platform v5; Exponential Platform Nexus 1.3.0.12 verlangt `^5.0.15` ([Nexus mit zwei Kerneln](../../hilfe/dxp-entwickler/nexus-zwei-kernel/README.md)) | 7.4 | `^8.4` | zusätzlich `se7enxweb/site-bundle`, `se7enxweb/site-legacy-bundle`, `se7enxweb/ngsymfonytools` |
 
 ## Installation (Projekte im Stil von Platform 2.5)
 

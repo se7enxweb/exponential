@@ -11,7 +11,8 @@ type: install
 
 **Exponential Platform Nexus** (`se7enxweb/exponential-platform-nexus`) is a complete site distribution: Exponential
 Layouts with its visual editor, the Netgen media site, Tags, the Site API and an admin, on one Exponential Platform
-generation per release line. Its legacy-capable lines also run the Exponential 6 kernel through the legacy bridge.
+generation per release line. Every line also runs the Exponential 6 kernel through the legacy bridge; on `1.3.0.x` since
+`1.3.0.12`, through Legacy Bridge 5 and the v5 database translator.
 
 [Migration hub](README.md) · [Checklist](checklist.md) · The product's own book:
 [Nexus, chapter 12: Migrating into Nexus](https://github.com/se7enxweb/exponential-platform-nexus/blob/1.3.0.x/doc/book/12-migrating-into.md) and
@@ -33,14 +34,14 @@ generation per release line. Its legacy-capable lines also run the Exponential 6
 Nexus has four 7x lines, `1.0.0.x` to `1.3.0.x`; `1.3.0.x` is the current one. The platform generations they run on
 (2.5, 3.3, 4.6, v5) are not Nexus version numbers. The default branch `master` carries upstream-style `v2.5.0.x` tags;
 it is not a Nexus line and not the `1.0.0.x` branch. Read from the release tags' `composer.json` on 2026-10-18, newest
-releases checked on 2026-11-12:
+releases checked on 2026-11-12, `1.3.0.12` released on 18 December 2026:
 
 | Nexus line | Latest release | Generation | Symfony | PHP | Legacy kernel |
 |---|---|---|---|---|---|
 | `1.0.0.x` | `1.0.0.11` | eZ Platform 2.5 kernel fork (`~7.5.40`) | 3.4 | `^7.1.3` to `^8.6` | yes: `se7enxweb/exponential ^6.0.12`, `legacy-bridge ^2.1` |
 | `1.1.0.x` | `v1.1.0.14` | 3.3 (`se7enxweb/oss ~3.3.0`) | 5.4 | `^8.0` | yes: `legacy-bridge ^3.0`, `site-legacy-bundle ^2.0` |
 | `1.2.0.x` | `v1.2.0.5` | 4.6 (`se7enxweb/oss ~4.6.0`) | 5.4 | `>=8.2` | yes: `site-legacy-bundle v2.0.0` with the legacy installer |
-| `1.3.0.x` (current) | `1.3.0.11` | v5 (`exponential-platform-dxp dev-master`), DXP 5 OSS with Exponential Layouts 2 and SQLite as the default | 7.4 | `>=8.4` | **no** |
+| `1.3.0.x` (current) | `1.3.0.12` | v5 (`exponential-platform-dxp dev-master`), DXP 5 OSS with Exponential Layouts 2 and SQLite as the default | 7.4 | 8.4 to 8.6 | yes, since `1.3.0.12`: `se7enxweb/legacy-bridge ^5.0.15` and the v5 database translator 1.0.2 ([Nexus dual kernel](../../help/dxp-developers/nexus-dual-kernel/README.md)) |
 
 Related products: **CJW Exponential Platform Nexus** (`se7enxweb/cjw-exponential-platform-nexus`, `1.0.0.12`, the 2.5
 generation with Exponential 6 and vendor files included), its starter (`1.0.0.3`), and the **Nexus Starter**
@@ -59,11 +60,11 @@ The product's rule is **same generation first**. An Exponential 6 database is a 
 |---|---|---|
 | Exponential 6 | `1.0.0.x` (2.5): it runs your Exponential 6 kernel next to the Symfony stack on the same database | move up line by line with the product's chapter 11 |
 | Exponential Platform Legacy `v2.5.0.x`, `v3.3.44.x`, `v4.6.23.x` | `1.0.0.x`, `1.1.0.x`, `1.2.0.x` | add the Netgen packages, the Layouts tables and the site bundle's configuration |
-| Exponential Platform Legacy `v5.0.x` | `1.3.0.x` has no legacy kernel | port what the legacy half did first, or stay on Platform Legacy and add Exponential Layouts yourself |
+| Exponential Platform Legacy `v5.0.x` | `1.3.0.12` or later: the same Platform v5 generation, with the Exponential 6 kernel | add the Netgen packages, the Layouts tables and the site bundle's configuration; move the legacy settings and extensions to where Nexus keeps them ([Siteaccesses and legacy settings](../../help/dxp-developers/nexus-dual-kernel/siteaccesses-and-legacy-settings.md)) |
 
-Lines `1.0.0.x` to `1.2.0.x` keep the legacy admin and your legacy extensions working while you port. `1.3.0.x` is a
-Symfony-only application: the product's book lists what disappears (the legacy bundles, `ezpublish_legacy/`, the
-legacy cron, the `legacy_admin` and `ngadminui` siteaccesses).
+Every line keeps the legacy admin and your legacy extensions working while you port: `1.0.0.x` to `1.2.0.x` through
+their legacy bridges, `1.3.0.x` from `1.3.0.12` on through Legacy Bridge 5 and the v5 database translator, with the
+siteaccesses `legacy_site` and `legacy_admin` ([Nexus dual kernel: start here](../../help/dxp-developers/nexus-dual-kernel/README.md)).
 
 ## 3. From Exponential 6 to Nexus
 
@@ -122,9 +123,12 @@ Moving from a Nexus line back to Exponential 6 alone is "path B" of
 - **From `1.0.0.x` to `1.2.0.x`**: the legacy kernel is already there. Install Exponential 6, move the legacy settings,
   extensions and storage over, apply the Exponential 6 update files, and serve it with Velocity or PHP-FPM. The
   Platform Legacy page has the same steps ([section 5](exponential-platform-legacy.md#5-from-platform-legacy-back-to-exponential-6-alone)).
-- **From `1.3.0.x`**: the database has the v5 `ibexa_*` table names and no legacy-only tables. Follow chapter 16.6.4
-  (the renames, or the translator extension) and 16.6.9 ("5.0" row), recreate the legacy-only tables, and convert or
-  render RichText ([16.6.3](../16-migrating-from-ez-platform-and-ibexa.md#1663-field-types)).
+- **From `1.3.0.x`**: the database has the v5 `ibexa_*` table names. From `1.3.0.12` on, the Exponential 6 kernel
+  already runs on them through the [v5 database translator](../../help/dxp-developers/nexus-dual-kernel/the-database-translator.md):
+  move the legacy settings, extensions and storage to an Exponential 6 installation and keep the translator first in
+  `ActiveExtensions[]`. To bring the tables to the legacy names instead, follow chapter 16.6.4 (the renames) and
+  16.6.9 ("5.0" row). In both cases convert or render RichText
+  ([16.6.3](../16-migrating-from-ez-platform-and-ibexa.md#1663-field-types)).
 - **Layouts**: rebuild the Nexus layouts in the legacy kernel, or copy the rows and run the two conversion commands
   of [section 4](#4-page-building-exponential-layouts-on-nexus-and-in-the-legacy-kernel). The media design exists for the legacy
   kernel as `se7enxweb/sevenx_themes_media`.
@@ -144,7 +148,7 @@ copies.
 | The demo installer run on your data | never run it on a migrated database |
 | Demo location ids in configuration | grep the configuration for every location id before go-live |
 | An unversioned install picks an upstream media-site tag | always name the version |
-| Moving to `1.3.0.x` too early | the legacy kernel and its admin are gone there; port first |
+| Moving to a `1.3.0.x` release before `1.3.0.12` | use `1.3.0.12` or later: it carries the Exponential 6 kernel and its admin |
 | Layouts pointing at missing content | keep remote ids; run the import with `--mode=skip` first |
 | Old password hash types | resets before 3.0 and later lines |
 
