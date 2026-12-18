@@ -20,18 +20,31 @@ div#floater
     width:1px;
 }
 
+/* The box grows with its content: the consent page of OAuth (oauth/authorize) is longer than the login form, and a
+   fixed height with a picture of the box left its Authorize and Deny buttons below the box, over the footer. */
 div#page
 {
-    background-image: url(../images/login-form-bg.png);
-    height: 265px;
+    min-height: 230px;
     width: 405px;
-    padding-left: 50px;
-    padding-right: 50px;
-    padding-top: 35px;
+    max-width: calc(100% - 140px);
+    padding: 35px 50px 30px 50px;
     margin: 0 auto;
     text-align: left;
     position: relative;
     clear: left;
+    border-radius: 18px;
+    background: linear-gradient(#d7d7d7, #f4f4f4);
+    box-shadow: 0 0 0 4px #fff, 0 0 8px 4px rgba(0, 0, 0, 0.22);
+}
+
+div#page p
+{
+    line-height: 1.4;
+}
+
+div.buttonblock
+{
+    margin-top: 1em;
 }
 
 div#footer
@@ -120,4 +133,30 @@ div.user-login div.block label
 div.buttonblock
 {
     text-align: right;
+}
+
+/* Dark mode, as the visitor's system asks for it */
+@media (prefers-color-scheme: dark)
+{
+    body
+    {
+        background-color: #16181c;
+        color: #e6e6e6;
+    }
+
+    div#page
+    {
+        background: linear-gradient(#2b2e34, #202328);
+        box-shadow: 0 0 0 4px #3a3e45, 0 0 8px 4px rgba(0, 0, 0, 0.5);
+    }
+
+    div.user-login div.block label
+    {
+        color: #c8c8c8;
+    }
+
+    div#footer a
+    {
+        color: #ff8f80;
+    }
 }
