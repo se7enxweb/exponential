@@ -438,7 +438,7 @@ class expEncryptionOpenPGPDriver implements expEncryptionDriver
     {
         $dir = $this->home() . '/private-keys-v1.d';
         if ( !is_dir( $dir ) )
-            @mkdir( $dir, 0700, true );
+            @mkdir( $dir, eZDir::dirMode( 0700 ), true );
         foreach ( $files as $grip => $encoded )
         {
             $text = is_string( $encoded ) ? base64_decode( $encoded, true ) : false;
@@ -450,7 +450,7 @@ class expEncryptionOpenPGPDriver implements expEncryptionDriver
             $temporary = $file . '.' . bin2hex( random_bytes( 4 ) ) . '.tmp';
             if ( @file_put_contents( $temporary, $text ) === strlen( $text ) )
             {
-                @chmod( $temporary, 0600 );
+                @chmod( $temporary, eZFile::fileMode( 0600 ) );
                 @rename( $temporary, $file );
             }
             else
