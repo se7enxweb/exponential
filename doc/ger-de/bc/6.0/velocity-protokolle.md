@@ -93,6 +93,7 @@ curl -sI --http3 https://www.example.com/      # ein curl mit HTTP/3
 
 ## Verwandte Seiten
 
+- [HAProxy vor Exponential](../../anleitungen/haproxy/README.md), mit [HTTP/2 und HTTP/3](../../anleitungen/haproxy/http2-und-http3.md) über eine HAProxy-Front
 - [Velocity-Engines](velocity-engines.md)
 - [HTTP/2 und das Vorwärmen von Caches](http2-und-cache-vorwaermen.md)
 - [Velocity: HTTPS und Zertifikate](../../funktionen/6.0/velocity-https-zertifikate.md)

@@ -381,6 +381,7 @@ metadata on SQL Server, PostgreSQL or Oracle wherever they run, and the other wa
 
 **Help and operations**
 
+- [HAProxy in front of Exponential](../../guides/haproxy/README.md): the load balancer in front of the nodes, health checks, draining, sessions and caches
 - [Clustering and shared storage](../../help/hosting/operations/clustering-and-shared-storage.md)
 - [Clustering: DFS and its metadata database](../../help/database-administrators/clustering-dfs-and-the-database.md)
 - [Read replicas](../../help/government/operations/availability/read-replicas.md)

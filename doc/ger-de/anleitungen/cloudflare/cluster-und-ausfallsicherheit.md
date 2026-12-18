@@ -147,6 +147,7 @@ nur die Einträge, die sie vertrauenswürdig machen:
 
 ## Verwandte Seiten
 
+- [HAProxy vor Exponential](../haproxy/README.md): derselbe Cluster hinter einem eigenen Load Balancer
 - [Clustering-Überblick](../../funktionen/6.0/clustering-ueberblick.md)
 - [Clustering und gemeinsamer Speicher (Hosting)](../../hilfe/hosting/betrieb/clustering-und-gemeinsamer-speicher.md)
 - [Zustandsprüfungen und Verfügbarkeit (Hosting)](../../hilfe/hosting/betrieb/zustandspruefungen-und-verfuegbarkeit.md)

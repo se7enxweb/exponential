@@ -82,6 +82,7 @@ jedem Tarif gleich.
 
 ## Verwandte Seiten
 
+- [HAProxy vor Exponential](../haproxy/README.md)
 - [Varnish vor Exponential](../varnish/README.md)
 - [LiteSpeed Cache vor Exponential](../litespeed/README.md)
 - [Serverless betreiben](../serverless/README.md)

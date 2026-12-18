@@ -125,6 +125,9 @@ Bucket.
 | Open Telekom Cloud | OBS (`https://obs.eu-de.otc.t-systems.com`, Region `eu-de`) | DCS for Redis | FunctionGraph (Container-Images) oder CCE | Eigener HTTP-Trigger und Zeitgrenzen; Cronjobs über den Timer-Trigger |
 | Azure | Blob Storage hat keine S3-API: S3-Gateway oder NFS auf Azure Files | Azure Cache for Redis | Container Apps | Container-Apps-Jobs für Cronjobs |
 
+Dieselben Bausteine (Dateien in einem Bucket, Caches und Sitzungen in Valkey, eine Datenbank) lassen auch dauerhaft
+laufende Knoten eine Website hinter einem eigenen Load Balancer teilen: [HAProxy vor Exponential](../haproxy/README.md).
+
 ## Grenzen und Kosten
 
 - Anfrage und Antwort: 6 MB auf Lambda. Zeitgrenze der Web-Funktion: standardmäßig 60 s (bis 900 s einstellbar).

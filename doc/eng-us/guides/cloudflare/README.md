@@ -80,6 +80,7 @@ Every setting on the Exponential side works the same on every plan.
 
 ## Related pages
 
+- [HAProxy in front of Exponential](../haproxy/README.md)
 - [Varnish in front of Exponential](../varnish/README.md)
 - [LiteSpeed Cache in front of Exponential](../litespeed/README.md)
 - [Running serverless](../serverless/README.md)

@@ -9631,5 +9631,16 @@
     "wettbewerb/php-cms-und-frameworks.md": "competition/php-cms-and-frameworks.md",
     "wettbewerb/proprietaere-dxp-und-saas.md": "competition/proprietary-dxp-and-saas.md",
     "ziele.md": "goals.md",
-    "anleitungen/serverless/README.md": "guides/serverless/README.md"
+    "anleitungen/serverless/README.md": "guides/serverless/README.md",
+    "anleitungen/haproxy/README.md": "guides/haproxy/README.md",
+    "anleitungen/haproxy/topologien.md": "guides/haproxy/topologies.md",
+    "anleitungen/haproxy/tls-durchreichen-oder-beenden.md": "guides/haproxy/tls-passthrough-or-termination.md",
+    "anleitungen/haproxy/proxy-protokoll-und-besucheradressen.md": "guides/haproxy/proxy-protocol-and-client-addresses.md",
+    "anleitungen/haproxy/zustandspruefungen.md": "guides/haproxy/health-checks.md",
+    "anleitungen/haproxy/gewichte-drain-und-deployments.md": "guides/haproxy/weights-draining-and-deploys.md",
+    "anleitungen/haproxy/sitzungen-dateien-und-caches.md": "guides/haproxy/sessions-files-and-caches.md",
+    "anleitungen/haproxy/http2-und-http3.md": "guides/haproxy/http2-and-http3.md",
+    "anleitungen/haproxy/sicherheit-logs-und-ueberwachung.md": "guides/haproxy/security-logging-and-monitoring.md",
+    "anleitungen/haproxy/beispielkonfigurationen.md": "guides/haproxy/example-configurations.md",
+    "anleitungen/haproxy/fehlersuche-und-checkliste.md": "guides/haproxy/troubleshooting-and-checklist.md"
 }

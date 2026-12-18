@@ -187,6 +187,13 @@ solcher Eintrag ist keine Adresse und wird ignoriert.
 - Stellen Sie sicher, dass der Ursprungsserver nicht am Load Balancer vorbei erreichbar ist (Firewall,
   Sicherheitsgruppe), sonst spricht ein Besucher direkt mit PHP, und der Kernel ignoriert die Header, zu Recht.
 
+### HAProxy
+
+Beim Durchreichen von TLS übergibt HAProxy den Besucher im PROXY-Protokoll, und der Webserver stellt ihn wieder her; beim
+Beenden von TLS setzt HAProxy `X-Forwarded-Proto`, hängt an `X-Forwarded-For` an, und seine Adresse gehört in die
+Liste. Die Anleitung [HAProxy vor Exponential](../../anleitungen/haproxy/proxy-protokoll-und-besucheradressen.md) zeigt
+beides, mit Velocity, Cloudflare und Exponential Platform.
+
 ## So prüfen Sie es
 
 Ist die Website direkt erreichbar (kein Proxy), dürfen die Header eines Besuchers nichts ändern:

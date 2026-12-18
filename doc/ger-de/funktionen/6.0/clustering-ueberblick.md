@@ -397,6 +397,7 @@ Metadaten auf SQL Server, PostgreSQL oder Oracle, wo immer diese laufen, und umg
 
 **Hilfe und Betrieb**
 
+- [HAProxy vor Exponential](../../anleitungen/haproxy/README.md): der Load Balancer vor den Knoten, Zustandsprüfungen, Drain, Sitzungen und Caches
 - [Clustering und gemeinsamer Speicher](../../hilfe/hosting/betrieb/clustering-und-gemeinsamer-speicher.md)
 - [Clustering: DFS und seine Metadaten-Datenbank](../../hilfe/datenbankadministratoren/clustering-dfs-und-die-datenbank.md)
 - [Lesereplikate](../../hilfe/verwaltung/betrieb/verfuegbarkeit/lese-replikate.md)
