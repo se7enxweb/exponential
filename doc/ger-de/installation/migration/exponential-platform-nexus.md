@@ -41,7 +41,7 @@ sie laufen (2.5, 3.3, 4.6, v5), sind keine Versionsnummern von Nexus. Der Standa
 | `1.0.0.x` | `1.0.0.11` | Fork des Kernels von eZ Platform 2.5 (`~7.5.40`) | 3.4 | `^7.1.3` bis `^8.6` | ja: `se7enxweb/exponential ^6.0.12`, `legacy-bridge ^2.1` |
 | `1.1.0.x` | `v1.1.0.14` | 3.3 (`se7enxweb/oss ~3.3.0`) | 5.4 | `^8.0` | ja: `legacy-bridge ^3.0`, `site-legacy-bundle ^2.0` |
 | `1.2.0.x` | `v1.2.0.5` | 4.6 (`se7enxweb/oss ~4.6.0`) | 5.4 | `>=8.2` | ja: `site-legacy-bundle v2.0.0` mit dem Legacy-Installer |
-| `1.3.0.x` (aktuell) | `1.3.0.12` | v5 (`exponential-platform-dxp dev-master`), DXP 5 OSS mit Exponential Layouts 2 und SQLite als Standard | 7.4 | 8.4 bis 8.6 | ja, seit `1.3.0.12`: `se7enxweb/legacy-bridge ^5.0.15` und der v5-Datenbank-Übersetzer 1.0.2 ([Nexus mit zwei Kerneln](../../hilfe/dxp-entwickler/nexus-zwei-kernel/README.md)) |
+| `1.3.0.x` (aktuell) | `1.3.0.12` | v5 (`exponential-platform-dxp dev-master` (jetzt `5.x-dev`)), DXP 5 OSS mit Exponential Layouts 2 und SQLite als Standard | 7.4 | 8.4 bis 8.6 | ja, seit `1.3.0.12`: `se7enxweb/legacy-bridge ^5.0.15` und der v5-Datenbank-Übersetzer 1.0.2 ([Nexus mit zwei Kerneln](../../hilfe/dxp-entwickler/nexus-zwei-kernel/README.md)) |
 
 Verwandte Produkte: **CJW Exponential Platform Nexus** (`se7enxweb/cjw-exponential-platform-nexus`, `1.0.0.12`, die
 Generation 2.5 mit Exponential 6 und mitgelieferten Vendor-Dateien), dessen Starter (`1.0.0.3`) und der **Nexus Starter**

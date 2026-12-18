@@ -15,7 +15,7 @@ beiden Projekt-Skeletons:
 | Name | Repository | Neuestes Release | Generation | Symfony | PHP |
 |---|---|---|---|---|---|
 | DXP 1.x | `se7enxweb/exponential-platform-v4x-dxp-skeleton` | `v1.0.0.2` | 4.6 (`exponential-platform-dxp 4.6.x-dev`) | 5.4 | `^7.4` bis `^8.5` |
-| DXP 2.x | `se7enxweb/exponential-platform-dxp-skeleton` | `v2.0.0.2` | v5 (`exponential-platform-dxp dev-master`) | 7.4 | `>=8.3` |
+| DXP 2.x | `se7enxweb/exponential-platform-dxp-skeleton` | `v2.0.0.2` | v5 (`exponential-platform-dxp dev-master` (jetzt `5.x-dev`)) | 7.4 | `>=8.3` |
 
 Beide setzen das Metapaket `se7enxweb/exponential-platform-dxp` voraus (Releases `0.0.0.1`, `v0.0.0.2`), dessen Kernel
 `se7enxweb/exponential-platform-dxp-core` ist (`v5.0.9` als neuestes Release; `v4.6.x`-Tags für die Linie 4.6). Eine

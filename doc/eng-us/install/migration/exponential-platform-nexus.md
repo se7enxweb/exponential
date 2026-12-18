@@ -41,7 +41,7 @@ releases checked on 2026-11-12, `1.3.0.12` released on 18 December 2026:
 | `1.0.0.x` | `1.0.0.11` | eZ Platform 2.5 kernel fork (`~7.5.40`) | 3.4 | `^7.1.3` to `^8.6` | yes: `se7enxweb/exponential ^6.0.12`, `legacy-bridge ^2.1` |
 | `1.1.0.x` | `v1.1.0.14` | 3.3 (`se7enxweb/oss ~3.3.0`) | 5.4 | `^8.0` | yes: `legacy-bridge ^3.0`, `site-legacy-bundle ^2.0` |
 | `1.2.0.x` | `v1.2.0.5` | 4.6 (`se7enxweb/oss ~4.6.0`) | 5.4 | `>=8.2` | yes: `site-legacy-bundle v2.0.0` with the legacy installer |
-| `1.3.0.x` (current) | `1.3.0.12` | v5 (`exponential-platform-dxp dev-master`), DXP 5 OSS with Exponential Layouts 2 and SQLite as the default | 7.4 | 8.4 to 8.6 | yes, since `1.3.0.12`: `se7enxweb/legacy-bridge ^5.0.15` and the v5 database translator 1.0.2 ([Nexus dual kernel](../../help/dxp-developers/nexus-dual-kernel/README.md)) |
+| `1.3.0.x` (current) | `1.3.0.12` | v5 (`exponential-platform-dxp dev-master` (now `5.x-dev`)), DXP 5 OSS with Exponential Layouts 2 and SQLite as the default | 7.4 | 8.4 to 8.6 | yes, since `1.3.0.12`: `se7enxweb/legacy-bridge ^5.0.15` and the v5 database translator 1.0.2 ([Nexus dual kernel](../../help/dxp-developers/nexus-dual-kernel/README.md)) |
 
 Related products: **CJW Exponential Platform Nexus** (`se7enxweb/cjw-exponential-platform-nexus`, `1.0.0.12`, the 2.5
 generation with Exponential 6 and vendor files included), its starter (`1.0.0.3`), and the **Nexus Starter**
