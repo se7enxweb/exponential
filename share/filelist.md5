@@ -34,7 +34,7 @@ b7540fdcef018ec86a7185ccc734ac2f  Makefile
 46d7c5927b660b8e28c605d18208b235  README.md
 edc8679bb8f166efb213766609d84034  SECURITY.md
 8025001109447b28cbca68c761ad0c51  autoload.php
-d45e6953b401fdcbb7bc38e441b957d2  autoload/ezp_kernel.php
+f159688c4ac1b6d6a00a09fc14c41207  autoload/ezp_kernel.php
 4f5aae97c4777e3d9fe309fc409be8d6  benchmarks/classes/ezbenchmark.php
 9c88f2cf9ede23d32cabee36659239f2  benchmarks/classes/ezbenchmarkcase.php
 dbc264cff80d6c4b0b5fd393d1b45297  benchmarks/classes/ezbenchmarkclirunner.php
@@ -2512,7 +2512,7 @@ e893b624988aeccab0abef6a46d6e0fa  design/standard/stylesheets/exp_password_page.
 52a6560896aff7f2fb8a4e734e4818d5  design/standard/stylesheets/expdebugbar.css
 6be40b2658f59872433cc8104f2deebd  design/standard/stylesheets/ezmedia_silverlight.css
 b3739a8f0e656b80ae4095bb208fbdfd  design/standard/stylesheets/front_search.css
-c815977883ff0447b636e3b2206828a4  design/standard/stylesheets/loginpagelayout.css
+070abca06fd012aa908277b69187c7ac  design/standard/stylesheets/loginpagelayout.css
 3d104d2130898dcab66b2586407bb602  design/standard/stylesheets/mailpreferences.css
 d30d96f7fbd57acdf214228a9caeeee2  design/standard/stylesheets/mailpreferences_account_link.css
 0dc888c586595537ff00fa327e3ef019  design/standard/stylesheets/mailpreferences_signup.css
@@ -3665,7 +3665,7 @@ b2661906876c559f0a805cd1378d55b7  doc/changelogs/4.4/unstable/CHANGELOG-4.4.0bet
 3c780980b22c0994450e0b01f0ca9918  doc/changelogs/6.0/6.0.12.md
 20b7c5140c27148705a8bd11861002ef  doc/changelogs/6.0/6.0.13.md
 ba21ca58f6986ff6840de87589ad6858  doc/changelogs/6.0/6.0.14.md
-faf45fd18d5749f91a1c30fa5e0300c6  doc/changelogs/6.0/6.0.15.md
+c3cb95d24110268275994db6f9d9ef38  doc/changelogs/6.0/6.0.15.md
 62a27cc345f6ef69f2f8bc85123ba051  doc/changelogs/6.0/6.0.2.md
 e170c3ef800c56fbe5d1af34b1041349  doc/changelogs/6.0/6.0.3.md
 377335ec93c70a1ae3abf53e956c2bee  doc/changelogs/6.0/6.0.4.md
@@ -3675,7 +3675,7 @@ a4048f8ac59e8dfa64b8412d8b751c1f  doc/changelogs/6.0/6.0.6.md
 47413b72481c822a7a6b621d984e9a62  doc/changelogs/6.0/6.0.8.md
 610b48c7a8a5bad574fbee57d4ec8ea0  doc/changelogs/6.0/6.0.9.md
 406db7d7822370489aedaea8e3e829d0  doc/changelogs/6.0/unreleased/README.md
-774371214b9b67000e74f1874fe335d2  doc/changelogs/6.0/unreleased/oauth-consent-without-scope.md
+a5d5ec29e91b0a917c3f5d46e577e28d  doc/changelogs/6.0/unreleased/wellknown-extension-names.md
 16e70da72703957885d94fd2f97a0a25  doc/changelogs/README.md
 0c1895951409ad84bf2e63a6b5e9822c  doc/changelogs/extensions/AdminAid.md
 783edefb5d438cf48e79587a0e5de7d0  doc/changelogs/extensions/README.md
@@ -26078,7 +26078,7 @@ cbe9a08c29ffd2a90e2f051e3f6cb388  ezpm.php
 855e225a60e154204dde78feafe5d1b5  ezpublish.cron
 91b1aa0e8f21ce629c9cf29eef5a4569  favicon.ico
 abafa2d6977dcbcb1f05a13dbf40a6f8  index.js
-b4227db583e37fdd622ed6cca1821396  index.php
+97ea82aa642fedb492f1ebbbb5b661a5  index.php
 c152df423c6b74ee65b5bb3bb295551f  index_cluster.php
 6569b144dc9e9b6eedf926abe8c397c1  index_image.php
 c77419e5d2bef3925fd14205557cedb8  index_rest.php
@@ -28291,7 +28291,7 @@ df324bca9955e2e008fd664cb9dc5ff3  kernel/private/interfaces/ezplanguageswitcherc
 c66cfc6cda4156e1bd059a4002f48553  kernel/private/interfaces/ezpsearchengine.php
 5619838118b4d8f9d142c6a84f8db527  kernel/private/interfaces/ezpstaticcache.php
 21a1948a7bc1a102a3497b106b965734  kernel/private/interfaces/ezpwebbasedkernelhandler.php
-70febeae49d11ee92091e437ddb3c48d  kernel/private/modules/oauth/authorize.php
+9fa2a69033f0b48443c6a2eab310693a  kernel/private/modules/oauth/authorize.php
 05d7fffb3b6f498ca9021900cfa277a9  kernel/private/modules/oauth/module.php
 b9246c4c566c03b0e4e6622654f7d0db  kernel/private/modules/oauthadmin/action.php
 a5411f1a39f3789f536509644a74fa88  kernel/private/modules/oauthadmin/edit.php
@@ -28382,7 +28382,6 @@ a44f0ecdba210c9e6bea17dd7994b01b  kernel/private/rest/classes/models/expoauthrot
 956048c7f8e6ab7d1a74c2c6bea072c9  kernel/private/rest/classes/oauth/authorize_policy.php
 73a19df06d7d5ad6c68d4ff98fb9994b  kernel/private/rest/classes/oauth/authorize_policy_grant.php
 92e0e187e317c7f4b9860dad2f8dace6  kernel/private/rest/classes/oauth/client_policy.php
-4f4cb78e69e1511f20b767c25b2de606  kernel/private/rest/classes/oauth/consent.php
 d6ca03ef298742e134ec83225654eabe  kernel/private/rest/classes/oauth/oauth_filter.php
 16c7973e373d4adba77f5eee15a4482f  kernel/private/rest/classes/oauth/password_grant.php
 4915b88291c729ae97aebb7fca6e95be  kernel/private/rest/classes/oauth/pkce.php
@@ -28417,7 +28416,7 @@ fc3da3e2285024514d3b29c15009cc97  kernel/private/rest/classes/status/second_fact
 ea3055fee2c603400369418dc9fce176  kernel/private/rest/classes/sync/updates.php
 f6c79d795f7074bfb4c187def32a88b3  kernel/private/rest/classes/views/feed_decorator.php
 921cd5336bf71c61b5e7b67687d92287  kernel/private/rest/classes/views/json.php
-a0cb4dd5174918e9db62de26f9017322  kernel/private/rest/classes/wellknown.php
+b491789af6e3c1d76a3ed9abf7ecbdd4  kernel/private/rest/classes/wellknown.php
 00c097211f1d2bdbac600999397453e2  kernel/private/structs/ezpautoloadfilefindcontext.php
 37a259578e0ba9c8cff90091819f5a04  kernel/role/assign.php
 d4a34ce7f73fb12cfd3bcac981fc34d2  kernel/role/copy.php
@@ -32482,20 +32481,19 @@ ec6c61879ba42b1ba28775fd187a55b4  tests/tests/kernel/private/eztopologicalsort_t
 fc02824b8705f41cbddbe5aed611199e  tests/tests/kernel/private/oauth/expOAuthAuthorizePolicyGrantTest.php
 2bfc8848b54bb5421b4bb2b096efa482  tests/tests/kernel/private/oauth/expOAuthAuthorizePolicyTest.php
 736ab9f84ead67f1a8cbec8d9cd03f4b  tests/tests/kernel/private/oauth/expOAuthClientServerEnginesTest.php
-f93cdb1d80c951dcffc04077283b7084  tests/tests/kernel/private/oauth/expOAuthConsentKeyTest.php
 6f037892ca7b91a20f38c0a08eb6c3d3  tests/tests/kernel/private/oauth/expOAuthPasswordGrantTest.php
 61c7816af1f1470a8b9efc7358bd2f24  tests/tests/kernel/private/oauth/expOAuthPkceSchemaTest.php
 00bff0349911cbde167285e0ce064323  tests/tests/kernel/private/oauth/expOAuthPkceTest.php
 694183d08373ac8d5811581e0c5b1495  tests/tests/kernel/private/oauth/expOAuthPublicClientRulesTest.php
 d23d66b42dce409d8e68bf7a8bb3b8e7  tests/tests/kernel/private/oauth/expOAuthPublicClientStorageTest.php
 5dd3996a23feeb3e9f84a4a02468c973  tests/tests/kernel/private/oauth/expOAuthRotatedTokenMongoIndexTest.php
-fd50503e59aa3f97a1ded26fa305ab88  tests/tests/kernel/private/oauth/ezpOauthAuthorizeRedirectTest.php
+5c6b05a56cb2ce19304e64fcf7030a95  tests/tests/kernel/private/oauth/ezpOauthAuthorizeRedirectTest.php
 1badec472c6768dea91bc06e79d2b59a  tests/tests/kernel/private/oauth/ezpOauthGrantChecksTest.php
-771c164a03a9f0eaa28ff60f4befb2c6  tests/tests/kernel/private/oauth/fixtures/authorize_harness.php
+79d506d4a215f61ae905217e0f50e023  tests/tests/kernel/private/oauth/fixtures/authorize_harness.php
 a90367187d6a8404d955ad84b2875146  tests/tests/kernel/private/rest/abstract_test.php
 40a09bfb865ccfaf0b604672e24d5780  tests/tests/kernel/private/rest/application_cache_test.php
 66f52a631c5b315ed67ef8ae99df545b  tests/tests/kernel/private/rest/controller_test.php
-0770d070df04a9d2c5fc80ea05c9c9f4  tests/tests/kernel/private/rest/expRestWellKnownIndexFallbackTest.php
+b9e0d28708592acf02160a285e959593  tests/tests/kernel/private/rest/expRestWellKnownIndexFallbackTest.php
 2e96ad70e4c1619decb93fe6ea5c279a  tests/tests/kernel/private/rest/ezpMvcConfigurationUriPrefixTest.php
 109c93d627e45405273d19c89651a674  tests/tests/kernel/private/rest/ezpRestHttpRequestParserRecordedRequestsTest.php
 6d08d242f62519b86c2aa230aa438bed  tests/tests/kernel/private/rest/ezpRestHttpResponseWriterStatusLineTest.php
