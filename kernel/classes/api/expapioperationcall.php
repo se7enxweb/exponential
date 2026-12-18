@@ -42,6 +42,16 @@ class expApiOperationCall
      */
     public $context = null;
 
+    /**
+     * @var string|null the If-Match header of a REST request ('' or null: none); an operation that keeps versions of
+     *      what it changes (a draft) refuses with 412 conflict when it names none of them. GraphQL and the
+     *      console send none.
+     */
+    public $ifMatch = null;
+
+    /** @var string|null the ETag of what the operation answered about (a draft after the change), set by the handler */
+    public $etag = null;
+
     /** @var string[] */
     protected $tags = array();
 

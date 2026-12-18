@@ -3,12 +3,12 @@
     "info": {
         "title": "Exponential content API",
         "description": "The content REST API of an Exponential site, generated from its content classes. Version 1 of the API; the build metadata of info.version is the schema hash.",
-        "version": "1.0.0+50720e4973cc",
+        "version": "1.0.0+31fe00d0c923",
         "license": {
             "name": "GPL-2.0-or-later",
             "identifier": "GPL-2.0-or-later"
         },
-        "x-exponential-schema-hash": "50720e4973cc"
+        "x-exponential-schema-hash": "31fe00d0c923"
     },
     "security": [
         {},
@@ -7373,12 +7373,18 @@
                             "type": "integer",
                             "minimum": 1
                         }
+                    },
+                    {
+                        "$ref": "#/components/parameters/IfMatch"
                     }
                 ],
                 "responses": {
                     "200": {
                         "description": "Creates a draft of an object, from the current or a given version, in a language.",
                         "headers": {
+                            "ETag": {
+                                "$ref": "#/components/headers/ETag"
+                            },
                             "X-Exponential-Schema": {
                                 "$ref": "#/components/headers/X-Exponential-Schema"
                             }
@@ -8236,6 +8242,162 @@
             }
         },
         "/editorial/objects/{objectId}/versions/{version}": {
+            "patch": {
+                "operationId": "editorialDraftsUpdate",
+                "tags": [
+                    "editorial"
+                ],
+                "summary": "Writes field values into a draft of the requester, the same version (no new one); the fields not given keep their value (GraphQL updateDraft).",
+                "description": "The fields take the encoding of editorial.content.create (EditorialField). The rules are content/edit: the author of the draft who may edit the object in the language. With If-Match (the ETag of editorial.version, editorial.drafts.create or an earlier update): 412 conflict when the draft changed since; nothing is written. The answer carries the new ETag. Optional: part of the feature set editorial; a site that has not switched it on (rest.ini [ApiOperationSettings] EnabledSetList[]) answers 404.",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "additionalProperties": false,
+                                "required": [
+                                    "fields"
+                                ],
+                                "properties": {
+                                    "fields": {
+                                        "type": "array",
+                                        "minItems": 1,
+                                        "maxItems": 200,
+                                        "items": {
+                                            "$ref": "#/components/schemas/EditorialField"
+                                        }
+                                    },
+                                    "language": {
+                                        "type": "string",
+                                        "pattern": "^[a-z]{3}-[A-Z]{2}$",
+                                        "description": "A translation of the draft (default: the language the draft was made in)."
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "objectId",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "minimum": 1
+                        }
+                    },
+                    {
+                        "name": "version",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "minimum": 1
+                        }
+                    },
+                    {
+                        "$ref": "#/components/parameters/IfMatch"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Writes field values into a draft of the requester, the same version (no new one); the fields not given keep their value (GraphQL updateDraft).",
+                        "headers": {
+                            "ETag": {
+                                "$ref": "#/components/headers/ETag"
+                            },
+                            "X-Exponential-Schema": {
+                                "$ref": "#/components/headers/X-Exponential-Schema"
+                            }
+                        },
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/EditorialVersion"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "A problem: bad_request.",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/OperationProblem",
+                                    "description": "code: bad_request."
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthorized"
+                    },
+                    "403": {
+                        "description": "A problem: forbidden, insufficient_scope.",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/OperationProblem",
+                                    "description": "code: forbidden, insufficient_scope."
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "A problem: not_found.",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/OperationProblem",
+                                    "description": "code: not_found."
+                                }
+                            }
+                        }
+                    },
+                    "409": {
+                        "description": "A problem: not_a_draft.",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/OperationProblem",
+                                    "description": "code: not_a_draft."
+                                }
+                            }
+                        }
+                    },
+                    "412": {
+                        "description": "A problem: conflict.",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/OperationProblem",
+                                    "description": "code: conflict."
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "A problem: invalid.",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/OperationProblem",
+                                    "description": "code: invalid."
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "$ref": "#/components/responses/TooManyRequests"
+                    }
+                },
+                "x-exponential-operation": "editorial.drafts.update",
+                "x-graphql-field": "Mutation.editorialDraftsUpdate",
+                "x-exponential-scope": "edit",
+                "x-exponential-feature-set": "editorial"
+            },
             "get": {
                 "operationId": "editorialVersion",
                 "tags": [
@@ -8269,6 +8431,9 @@
                     "200": {
                         "description": "One version of an object.",
                         "headers": {
+                            "ETag": {
+                                "$ref": "#/components/headers/ETag"
+                            },
                             "X-Exponential-Schema": {
                                 "$ref": "#/components/headers/X-Exponential-Schema"
                             }
@@ -8589,6 +8754,25 @@
                     "editorial"
                 ],
                 "summary": "Publishes a draft of the requester through content/publish (its workflows, an approval or a wait-until-date event, apply).",
+                "description": "Optimistic concurrency: with expectedVersion, 409 conflict when another version than that one is published now; with If-Match (the ETag of the draft), 412 conflict when the draft changed since it was read. Nothing is published then. Optional: part of the feature set editorial; a site that has not switched it on (rest.ini [ApiOperationSettings] EnabledSetList[]) answers 404.",
+                "requestBody": {
+                    "required": false,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "additionalProperties": false,
+                                "properties": {
+                                    "expectedVersion": {
+                                        "type": "integer",
+                                        "minimum": 1,
+                                        "description": "The version that was published when the draft was read (the content's currentVersion)."
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
                 "parameters": [
                     {
                         "name": "objectId",
@@ -8607,12 +8791,18 @@
                             "type": "integer",
                             "minimum": 1
                         }
+                    },
+                    {
+                        "$ref": "#/components/parameters/IfMatch"
                     }
                 ],
                 "responses": {
                     "200": {
                         "description": "Publishes a draft of the requester through content/publish (its workflows, an approval or a wait-until-date event, apply).",
                         "headers": {
+                            "ETag": {
+                                "$ref": "#/components/headers/ETag"
+                            },
                             "X-Exponential-Schema": {
                                 "$ref": "#/components/headers/X-Exponential-Schema"
                             }
@@ -8632,10 +8822,48 @@
                         "$ref": "#/components/responses/Unauthorized"
                     },
                     "403": {
-                        "$ref": "#/components/responses/Forbidden"
+                        "description": "A problem: forbidden, insufficient_scope.",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/OperationProblem",
+                                    "description": "code: forbidden, insufficient_scope."
+                                }
+                            }
+                        }
                     },
                     "404": {
-                        "$ref": "#/components/responses/NotFound"
+                        "description": "A problem: not_found.",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/OperationProblem",
+                                    "description": "code: not_found."
+                                }
+                            }
+                        }
+                    },
+                    "409": {
+                        "description": "A problem: conflict, not_a_draft.",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/OperationProblem",
+                                    "description": "code: conflict, not_a_draft."
+                                }
+                            }
+                        }
+                    },
+                    "412": {
+                        "description": "A problem: conflict.",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/OperationProblem",
+                                    "description": "code: conflict."
+                                }
+                            }
+                        }
                     },
                     "429": {
                         "$ref": "#/components/responses/TooManyRequests"
@@ -8644,7 +8872,6 @@
                 "x-exponential-operation": "editorial.drafts.publish",
                 "x-graphql-field": "Mutation.editorialDraftsPublish",
                 "x-exponential-scope": "edit",
-                "description": "Optional: part of the feature set editorial; a site that has not switched it on (rest.ini [ApiOperationSettings] EnabledSetList[]) answers 404.",
                 "x-exponential-feature-set": "editorial"
             }
         },
@@ -18063,16 +18290,20 @@
         "schemas": {
             "AccessCapabilities": {
                 "type": "object",
+                "additionalProperties": false,
+                "description": "The answer of access.capabilities: one item per node asked for, in the order asked, each node once.",
                 "required": [
                     "signedIn",
                     "nodes"
                 ],
                 "properties": {
                     "signedIn": {
-                        "type": "boolean"
+                        "type": "boolean",
+                        "description": "The request runs as a signed-in user (false: the anonymous user)."
                     },
                     "nodes": {
                         "type": "array",
+                        "description": "One per distinct node id asked for, in the order of nodeIds.",
                         "items": {
                             "$ref": "#/components/schemas/AccessNode"
                         }
@@ -18081,12 +18312,15 @@
             },
             "AccessChecks": {
                 "type": "object",
+                "additionalProperties": false,
+                "description": "The answer of access.check: one item per module/function pair asked for, in the order asked, each pair once.",
                 "required": [
                     "items"
                 ],
                 "properties": {
                     "items": {
                         "type": "array",
+                        "description": "One per distinct pair of functions, in its order.",
                         "items": {
                             "$ref": "#/components/schemas/AccessResult"
                         }
@@ -18095,6 +18329,8 @@
             },
             "AccessNode": {
                 "type": "object",
+                "additionalProperties": false,
+                "description": "What the requester may do with one node. A node the requester may not read, or that does not exist, answers read: false and every other member false or empty, so the two cannot be told apart.",
                 "required": [
                     "nodeId",
                     "read",
@@ -18112,63 +18348,72 @@
                 ],
                 "properties": {
                     "nodeId": {
-                        "type": "integer"
+                        "type": "integer",
+                        "description": "The node asked for."
                     },
                     "read": {
-                        "type": "boolean"
+                        "type": "boolean",
+                        "description": "Read it (content/read with its limitations)."
                     },
                     "edit": {
-                        "type": "boolean"
+                        "type": "boolean",
+                        "description": "Edit its content (content/edit)."
                     },
                     "remove": {
-                        "type": "boolean"
+                        "type": "boolean",
+                        "description": "Remove it (content/remove)."
                     },
                     "hide": {
-                        "type": "boolean"
+                        "type": "boolean",
+                        "description": "Hide and reveal it (content/hide)."
                     },
                     "move": {
                         "type": "boolean",
-                        "description": "Move it away (where to is checked per target)."
+                        "description": "Move it away (content/move; where to is checked per target)."
                     },
                     "addLocation": {
-                        "type": "boolean"
+                        "type": "boolean",
+                        "description": "Place its content at one more location."
                     },
                     "removeLocation": {
-                        "type": "boolean"
+                        "type": "boolean",
+                        "description": "Remove this location of its content."
                     },
                     "create": {
                         "type": "boolean",
-                        "description": "Create something below it."
+                        "description": "Create something below it: true exactly when createClasses is not empty."
                     },
                     "createClasses": {
                         "type": "array",
-                        "description": "The classes the requester may create below it (identifiers).",
+                        "description": "The identifiers of the classes the requester may create below it (content/create with its class and parent class limitations); empty when none.",
                         "items": {
                             "type": "string"
                         }
                     },
                     "editLanguages": {
                         "type": "array",
-                        "description": "The languages of the content the requester may edit (locales).",
+                        "description": "The locales of the translations of its content the requester may edit (eng-GB ...).",
                         "items": {
                             "type": "string"
                         }
                     },
                     "createLanguages": {
                         "type": "array",
-                        "description": "The languages the requester may add a translation in.",
+                        "description": "The locales the requester may add a translation of its content in.",
                         "items": {
                             "type": "string"
                         }
                     },
                     "diff": {
                         "type": "boolean",
-                        "description": "Compare its versions."
+                        "description": "Compare the versions of its content (content/diff)."
                     }
                 }
             },
             "AccessResult": {
                 "type": "object",
+                "additionalProperties": false,
+                "description": "Whether the requester holds one module function.",
                 "required": [
                     "module",
                     "function",
@@ -18176,10 +18421,12 @@
                 ],
                 "properties": {
                     "module": {
-                        "type": "string"
+                        "type": "string",
+                        "description": "The module asked for (content)."
                     },
                     "function": {
-                        "type": "string"
+                        "type": "string",
+                        "description": "The function asked for (create)."
                     },
                     "access": {
                         "type": "string",
@@ -18188,7 +18435,7 @@
                             "limited",
                             "no"
                         ],
-                        "description": "limited: by sections, subtrees, classes or the like, which are not answered."
+                        "description": "yes: without limitations; limited: by sections, subtrees, classes or the like, which are not answered; no: not at all, also for a module or function that does not exist."
                     }
                 }
             },
@@ -26550,6 +26797,10 @@
                                 }
                             ]
                         }
+                    },
+                    "currentVersion": {
+                        "type": "integer",
+                        "description": "With code conflict of a publish with expectedVersion: the version published now."
                     }
                 }
             },
@@ -30276,6 +30527,15 @@
                 "schema": {
                     "type": "string"
                 }
+            },
+            "IfMatch": {
+                "name": "If-Match",
+                "in": "header",
+                "required": false,
+                "description": "The ETag of what the change is about, as the client read it: 412 conflict when it changed since. Without it the change is not checked.",
+                "schema": {
+                    "type": "string"
+                }
             }
         },
         "responses": {
@@ -30335,7 +30595,7 @@
         },
         "headers": {
             "ETag": {
-                "description": "The version of this answer, for If-None-Match.",
+                "description": "The version of this answer, for If-None-Match (and, where an operation takes it, If-Match).",
                 "schema": {
                     "type": "string"
                 }
@@ -30362,5 +30622,5 @@
         }
     },
     "x-exponential-api-version": 1,
-    "x-exponential-operations-hash": "48f77ac6c1d8"
+    "x-exponential-operations-hash": "16e56be3fa03"
 }

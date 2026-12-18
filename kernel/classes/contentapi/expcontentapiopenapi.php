@@ -528,6 +528,9 @@ class expContentApiOpenApi
             'Parent' => $query( 'parentLocationId', 'Only items below this location (default: the root of the siteaccess).', array( 'type' => 'integer' ) ),
             'IfNoneMatch' => array( 'name' => 'If-None-Match', 'in' => 'header', 'required' => false,
                                     'description' => 'The ETag of an answer the client has: 304 when it is still current.', 'schema' => array( 'type' => 'string' ) ),
+            'IfMatch' => array( 'name' => 'If-Match', 'in' => 'header', 'required' => false,
+                                'description' => 'The ETag of what the change is about, as the client read it: 412 conflict when it changed since. Without it the change is not checked.',
+                                'schema' => array( 'type' => 'string' ) ),
         );
     }
 
@@ -537,7 +540,7 @@ class expContentApiOpenApi
     protected static function headers()
     {
         $string = array( 'schema' => array( 'type' => 'string' ) );
-        return array( 'ETag' => array( 'description' => 'The version of this answer, for If-None-Match.' ) + $string,
+        return array( 'ETag' => array( 'description' => 'The version of this answer, for If-None-Match (and, where an operation takes it, If-Match).' ) + $string,
                       'X-Exponential-Schema' => array( 'description' => 'The schema hash of the OpenAPI document the answer follows.' ) + $string,
                       'X-Exponential-Cache-Tags' => array( 'description' => 'The cache tags of the answer, for purging.' ) + $string );
     }

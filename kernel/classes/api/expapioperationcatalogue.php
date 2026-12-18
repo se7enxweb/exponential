@@ -513,6 +513,8 @@ class expApiOperationCatalogue
                 'items' => array( 'oneOf' => array( array( 'type' => 'string' ),
                                                     array( 'type' => 'object', 'required' => array( 'field', 'message' ),
                                                            'properties' => array( 'field' => array( 'type' => 'string' ), 'message' => array( 'type' => 'string' ) ) ) ) ) );
+            $document['components']['schemas']['Problem']['properties']['currentVersion'] = array(
+                'type' => 'integer', 'description' => 'With code conflict of a publish with expectedVersion: the version published now.' );
         }
         foreach ( $this->sets() as $set => $info )
             $document['tags'][] = array( 'name' => $set, 'description' => $info['description'] );
@@ -562,10 +564,16 @@ class expApiOperationCatalogue
             $object['requestBody'] = array( 'required' => (bool)$bodyRequired,
                                             'content' => array( 'application/json' => array( 'schema' => $bodySchema ) ) );
         }
+        // a change of something with an ETag takes it as If-Match
+        if ( !empty( $operation['conditional'] ) && $operation['method'] !== 'GET' )
+            $parameters[] = array( '$ref' => '#/components/parameters/IfMatch' );
         if ( $parameters )
             $object['parameters'] = $parameters;
+        $headers = array( 'X-Exponential-Schema' => array( '$ref' => '#/components/headers/X-Exponential-Schema' ) );
+        if ( !empty( $operation['conditional'] ) )
+            $headers = array( 'ETag' => array( '$ref' => '#/components/headers/ETag' ) ) + $headers;
         $responses = array( '200' => array( 'description' => $operation['summary'],
-                                            'headers' => array( 'X-Exponential-Schema' => array( '$ref' => '#/components/headers/X-Exponential-Schema' ) ),
+                                            'headers' => $headers,
                                             'content' => array( 'application/json' => array( 'schema' => $operation['output'] ) ) ) );
         if ( $operation['method'] === 'GET' )
             $responses['304'] = array( '$ref' => '#/components/responses/NotModified' );

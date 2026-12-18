@@ -178,6 +178,7 @@ REST antwortet mit `application/problem+json` (RFC 9457); GraphQL liefert den Fe
 | 404 | `not_found` | `NOT_FOUND` | keine solche Operation hier (oder der Bereich ist aus), oder das Erfragte gibt es nicht |
 | 422 | `invalid` | `VALIDATION` | die Eingabe passt nicht zum Eingabe-Schema; `errors[]` nennt jede fehlgeschlagene Prüfung (`/limit: greater than 50`) |
 | 409 | `conflict` (oder ein eigener Code des Bereichs) | `BAD_USER_INPUT` | der Zustand erlaubt es gerade nicht (ein Job, der schon beendet ist, ein Download, der noch nicht bereit ist) |
+| 412 | `conflict` | `CONFLICT` | das `If-Match` einer REST-Anfrage nennt keines der aktuellen ETags (ein Entwurf hat sich seit dem Lesen geändert); GraphQL sendet kein `If-Match` |
 | 429 | `rate_limited` | `RATE_LIMITED` | über dem Ratenlimit |
 | 500 | `internal`, `contract_violation` | `INTERNAL` | die Operation ist fehlgeschlagen (der Grund steht im Fehlerprotokoll der Website), oder sie hat bei `ValidateAnswers=enabled` außerhalb ihres Ausgabe-Schemas geantwortet |
 | 503 | `unavailable` | `INTERNAL` | ein Dienst, den die Operation braucht, ist nicht da (der Geheimnisspeicher, das Gateway des Shops) |

@@ -74,6 +74,35 @@ class expApiKernelReferenceTest extends PHPUnit\Framework\TestCase
         $this->assertSame( $off, $on, 'the kernel contract must not change with what an installation switched on' );
     }
 
+    public function testTheReferenceCarriesTheDraftWritesAndTheAccessAnswers()
+    {
+        $reference = expApiOperationCatalogue::kernelReference();
+        $update = $reference->operation( 'editorial.drafts.update' );
+        $this->assertNotNull( $update, 'a REST operation writes field values into a draft' );
+        $this->assertSame( array( 'PATCH', '/editorial/objects/{objectId}/versions/{version}', array( 'content', 'edit' ) ),
+                           array( $update['method'], $update['path'], $update['policy'] ) );
+        $this->assertTrue( $update['conditional'], 'If-Match and ETag' );
+        $publish = $reference->operation( 'editorial.drafts.publish' );
+        $this->assertArrayHasKey( 'expectedVersion', $publish['input']['properties'] );
+        $this->assertTrue( $publish['conditional'] );
+        $this->assertSame( array( 'conflict', 'not_a_draft' ), $publish['problems'][409] );
+        $this->assertSame( array( 'conflict' ), $publish['problems'][412] );
+        $this->assertTrue( $reference->operation( 'editorial.version' )['conditional'], 'the ETag If-Match compares is the one a read answers' );
+        $schemas = $reference->schemas();
+        foreach ( array( 'access.capabilities' => 'AccessCapabilities', 'access.check' => 'AccessChecks' ) as $id => $schema )
+        {
+            $this->assertSame( expApiOperationCatalogue::REF . $schema, $reference->operation( $id )['output']['$ref'], $id );
+            $this->assertArrayHasKey( $schema, $schemas, $id );
+        }
+        foreach ( array( 'AccessCapabilities', 'AccessNode', 'AccessChecks', 'AccessResult' ) as $name )
+        {
+            $this->assertFalse( $schemas[$name]['additionalProperties'], $name . ' is closed: it is exactly what is answered' );
+            $this->assertNotEmpty( $schemas[$name]['description'], $name );
+            foreach ( $schemas[$name]['properties'] as $property => $schema )
+                $this->assertNotEmpty( $schema['description'], "$name.$property" );
+        }
+    }
+
     public function testNoProviderChoosesItsOperationsWithoutGivingWayToTheReference()
     {
         $problems = array();

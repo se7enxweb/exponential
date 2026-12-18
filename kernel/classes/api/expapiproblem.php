@@ -18,6 +18,7 @@ class expApiProblem extends Exception
         403 => array( 'forbidden', 'FORBIDDEN' ),
         404 => array( 'not_found', 'NOT_FOUND' ),
         409 => array( 'conflict', 'BAD_USER_INPUT' ),
+        412 => array( 'conflict', 'CONFLICT' ),
         422 => array( 'invalid', 'VALIDATION' ),
         429 => array( 'rate_limited', 'RATE_LIMITED' ),
         500 => array( 'internal', 'INTERNAL' ),

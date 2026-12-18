@@ -38,7 +38,8 @@ class expApiEditorialOperationsTest extends PHPUnit\Framework\TestCase
         $this->assertSame( array( 'content', 'edit' ), $policies['editorial.drafts.publish'] );
         $this->assertSame( array( 'content', 'versionread' ), $policies['editorial.editing'] );
         $this->assertSame( array( 'content', 'edit' ), $policies['editorial.drafts.form'] );
-        $this->assertCount( 25, $policies );
+        $this->assertSame( array( 'content', 'edit' ), $policies['editorial.drafts.update'] );
+        $this->assertCount( 26, $policies );
         $this->assertSame( 'editorialScheduleSet', $catalogue->operation( 'editorial.schedule.set' )['name'] );
         $this->assertSame( 'editorialApprovalApprove', $catalogue->operation( 'editorial.approval.approve' )['name'] );
         $form = $catalogue->operation( 'editorial.drafts.form' );
@@ -182,6 +183,47 @@ class expApiEditorialOperationsTest extends PHPUnit\Framework\TestCase
         $this->assertSame( array(), $catalogue->operation( 'editorial.content.create' )['problems'] );
     }
 
+    public function testTheDraftWritesAndThePublishPreconditions()
+    {
+        $catalogue = new expApiOperationCatalogue( array( new expApiEditorialOperations() ), expApiOperationCatalogue::reservedPaths(), expApiOperationCatalogue::reservedSchemas() );
+        $update = $catalogue->operation( 'editorial.drafts.update' );
+        $this->assertSame( array( 'editorialDraftsUpdate', 'PATCH', '/editorial/objects/{objectId}/versions/{version}', 'edit', 'mutation' ),
+                           array( $update['name'], $update['method'], $update['path'], $update['scope'], $update['kind'] ) );
+        $this->assertSame( array( 'objectId', 'version', 'fields' ), $update['input']['required'] );
+        $this->assertSame( 1, $update['input']['properties']['fields']['minItems'] );
+        $this->assertSame( expApiOperationCatalogue::REF . 'EditorialField', $update['input']['properties']['fields']['items']['$ref'] );
+        $this->assertSame( expApiOperationCatalogue::REF . 'EditorialVersion', $update['output']['$ref'] );
+        $this->assertSame( array( 400 => array( 'bad_request' ), 403 => array( 'forbidden' ), 404 => array( 'not_found' ), 409 => array( 'not_a_draft' ),
+                                  412 => array( 'conflict' ), 422 => array( 'invalid' ) ), $update['problems'] );
+        $this->assertTrue( $update['conditional'] );
+        $publish = $catalogue->operation( 'editorial.drafts.publish' );
+        $this->assertSame( array( 'type' => 'integer', 'minimum' => 1 ), array_intersect_key( $publish['input']['properties']['expectedVersion'], array( 'type' => 1, 'minimum' => 1 ) ) );
+        $this->assertSame( array( 'objectId', 'version' ), $publish['input']['required'], 'expectedVersion stays optional' );
+        $this->assertFalse( $catalogue->operation( 'editorial.drafts.discard' )['conditional'] );
+        $this->assertSame( array( 412, 'conflict' ), array( ( new expApiProblem( 412, 'x' ) )->status, ( new expApiProblem( 412, 'x' ) )->problemCode ) );
+    }
+
+    public function testTheETagOfAVersionAndIfMatch()
+    {
+        $values = array( array( '1', 'eng-GB', '0', '0', 'Name', '0', 'name' ) );
+        $tag = expApiEditorialOperations::tagOf( 57, 2, 0, 1796000000, $values );
+        $this->assertMatchesRegularExpression( '/^"[0-9a-f]{32}"$/', $tag );
+        $this->assertSame( $tag, expApiEditorialOperations::tagOf( '57', '2', '0', '1796000000', $values ), 'the same version, the same ETag' );
+        $this->assertNotSame( $tag, expApiEditorialOperations::tagOf( 57, 2, 0, 1796000001, $values ), 'a later change' );
+        $this->assertNotSame( $tag, expApiEditorialOperations::tagOf( 57, 2, 1, 1796000000, $values ), 'published since' );
+        $this->assertNotSame( $tag, expApiEditorialOperations::tagOf( 57, 2, 0, 1796000000, array( array( '1', 'eng-GB', '0', '0', 'Other', '0', 'other' ) ) ),
+                              'another value in the same second' );
+        $this->assertTrue( expApiEditorialOperations::ifMatchHolds( null, $tag ), 'no If-Match: not checked' );
+        $this->assertTrue( expApiEditorialOperations::ifMatchHolds( '', $tag ) );
+        $this->assertTrue( expApiEditorialOperations::ifMatchHolds( '*', $tag ) );
+        $this->assertTrue( expApiEditorialOperations::ifMatchHolds( $tag, $tag ) );
+        $this->assertTrue( expApiEditorialOperations::ifMatchHolds( '"aaaa", ' . $tag, $tag ), 'one of a list' );
+        $this->assertFalse( expApiEditorialOperations::ifMatchHolds( '"aaaa"', $tag ) );
+        $this->assertFalse( expApiEditorialOperations::ifMatchHolds( 'W/' . $tag, $tag ), 'If-Match compares strong' );
+        $this->assertNull( expApiEditorialOperations::publishConflict( 3, 3 ) );
+        $this->assertStringContainsString( 'Version 4 is published now, not 3', (string)expApiEditorialOperations::publishConflict( 4, 3 ) );
+    }
+
     public function testTheSchemasFollowTheGraphqlTypes()
     {
         $schemas = ( new expApiEditorialOperations() )->schemas();
@@ -266,7 +308,7 @@ class expApiEditorialOperationsTest extends PHPUnit\Framework\TestCase
         $this->assertSame( '[EditorialFieldInput!]!', $args['fields'] );
         $this->assertSame( 'EditorialContentResult!', (string)$create->getType() );
         foreach ( array( 'editorialTranslationAdd', 'editorialTranslationRemove', 'editorialLocationAdd', 'editorialLocationMove', 'editorialLocationHide',
-                         'editorialLocationReveal', 'editorialLocationRemove', 'editorialPreviewToken' ) as $name )
+                         'editorialLocationReveal', 'editorialLocationRemove', 'editorialPreviewToken', 'editorialDraftsUpdate' ) as $name )
             $this->assertNotNull( $mutation->getField( $name ), $name );
         $this->assertSame( 'EditorialCapabilities!', (string)$schema->getQueryType()->getField( 'editorialCapabilities' )->getType() );
     }

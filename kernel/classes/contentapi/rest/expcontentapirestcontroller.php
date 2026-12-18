@@ -150,7 +150,9 @@ class expContentApiRestController extends ezpRestMvcController
      */
     protected function answer( $body, $contentType = 'application/json; charset=UTF-8', array $tags = array(), array $headers = array() )
     {
-        $etag = '"' . substr( sha1( $body ), 0, 32 ) . '"';
+        // an ETag in $headers (the version of what the answer is about) is the one If-None-Match compares
+        $etag = isset( $headers['ETag'] ) ? (string)$headers['ETag'] : '"' . substr( sha1( $body ), 0, 32 ) . '"';
+        unset( $headers['ETag'] );
         $common = array( 'ETag' => $etag,
                          'Cache-Control' => $this->signedIn ? 'private, no-cache'
                                                             : 'public, max-age=' . expContentApi::intSetting( 'AnonymousMaxAge', 60 ),

@@ -175,6 +175,7 @@ REST answers `application/problem+json` (RFC 9457); GraphQL gives the error with
 | 404 | `not_found` | `NOT_FOUND` | no such operation here (or the set is off), or the thing asked for is not there |
 | 422 | `invalid` | `VALIDATION` | the input does not fit the input schema; `errors[]` lists each failed check (`/limit: greater than 50`) |
 | 409 | `conflict` (or a set's own code) | `BAD_USER_INPUT` | the state does not allow it now (a job that already finished, a download that is not ready) |
+| 412 | `conflict` | `CONFLICT` | the `If-Match` of a REST request names none of the current ETags (a draft changed since it was read); GraphQL sends no `If-Match` |
 | 429 | `rate_limited` | `RATE_LIMITED` | over the rate limit |
 | 500 | `internal`, `contract_violation` | `INTERNAL` | the operation failed (the site's error log has the reason), or answered outside its output schema while `ValidateAnswers=enabled` |
 | 503 | `unavailable` | `INTERNAL` | a service the operation needs is not there (the secret store, the shop's gateway) |

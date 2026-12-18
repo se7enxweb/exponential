@@ -32,6 +32,13 @@
  *   GET    /api/content/v1/editorial/my-drafts                                     editorialMyDrafts
  *   POST   /api/content/v1/editorial/objects/{objectId}/versions/{version}/preview-token  editorialPreviewToken
  *   GET    /api/content/v1/editorial/capabilities                                  editorialCapabilities
+ *   PATCH  /api/content/v1/editorial/objects/{objectId}/versions/{version}         editorialDraftsUpdate
+ *
+ * Versions carry an ETag (draftTag(): the version, its status, its last change and every field value it holds):
+ * editorial.version, editorial.drafts.create and editorial.drafts.update answer it, and editorial.drafts.update and
+ * editorial.drafts.publish take it as If-Match (412 conflict when the draft changed since it was read).
+ * editorial.drafts.publish also takes expectedVersion, the published version the draft was read against: 409
+ * conflict when another one is published now (GraphQL publishDraft's expectedVersion).
  *
  * The changes of content (contentOperations()) run through the GraphQL API's own writer and wrapper
  * (expGraphQLWriter, expGraphQLMutations::run()) with the rules of the mutation each one mirrors, so they are audited,
@@ -292,7 +299,8 @@ class expApiEditorialOperations implements expApiOperationEventProvider
                    'output' => $ref( 'EditorialVersionPage' ), 'policy' => array( 'content', 'versionread' ), 'handler' => array( __CLASS__, 'versions' ) ) + $internal,
             array( 'id' => 'editorial.version', 'http' => array( 'GET', '/objects/{objectId}/versions/{version}' ), 'summary' => 'One version of an object.',
                    'input' => $object( array( 'objectId' => $objectId, 'version' => $version ), array( 'objectId', 'version' ) ),
-                   'output' => $ref( 'EditorialVersion' ), 'policy' => array( 'content', 'versionread' ), 'handler' => array( __CLASS__, 'getVersion' ) ) + $internal,
+                   'output' => $ref( 'EditorialVersion' ), 'policy' => array( 'content', 'versionread' ), 'conditional' => true,
+                   'handler' => array( __CLASS__, 'getVersion' ) ) + $internal,
             array( 'id' => 'editorial.diff', 'http' => array( 'GET', '/objects/{objectId}/diff' ), 'summary' => 'The field-wise difference of two versions of an object.',
                    'input' => $object( array( 'objectId' => $objectId, 'from' => $version,
                                               'to' => array( 'type' => 'integer', 'minimum' => 1, 'description' => 'Default: the current version.' ),
@@ -303,7 +311,22 @@ class expApiEditorialOperations implements expApiOperationEventProvider
                    'summary' => 'Creates a draft of an object, from the current or a given version, in a language.',
                    'input' => $object( array( 'objectId' => $objectId, 'fromVersion' => $version,
                                               'language' => array( 'type' => 'string', 'pattern' => '^[a-z]{3}-[A-Z]{2}$' ) ), array( 'objectId' ) ),
-                   'output' => $ref( 'EditorialVersion' ), 'policy' => array( 'content', 'edit' ), 'handler' => array( __CLASS__, 'createDraft' ) ) + $internal,
+                   'output' => $ref( 'EditorialVersion' ), 'policy' => array( 'content', 'edit' ), 'conditional' => true,
+                   'handler' => array( __CLASS__, 'createDraft' ) ) + $internal,
+            array( 'id' => 'editorial.drafts.update', 'kind' => 'mutation', 'http' => array( 'PATCH', '/objects/{objectId}/versions/{version}' ),
+                   'summary' => 'Writes field values into a draft of the requester, the same version (no new one); the fields not given keep their value (GraphQL updateDraft).',
+                   'description' => 'The fields take the encoding of editorial.content.create (EditorialField). The rules are content/edit: the author of the draft who may edit the object in the language. '
+                                    . 'With If-Match (the ETag of editorial.version, editorial.drafts.create or an earlier update): 412 conflict when the draft changed since; nothing is written. '
+                                    . 'The answer carries the new ETag.',
+                   'input' => $object( array( 'objectId' => $objectId, 'version' => $version,
+                                              'fields' => array( 'type' => 'array', 'minItems' => 1, 'maxItems' => 200, 'items' => $ref( 'EditorialField' ) ),
+                                              'language' => array( 'type' => 'string', 'pattern' => '^[a-z]{3}-[A-Z]{2}$',
+                                                                   'description' => 'A translation of the draft (default: the language the draft was made in).' ) ),
+                                       array( 'objectId', 'version', 'fields' ) ),
+                   'output' => $ref( 'EditorialVersion' ), 'policy' => array( 'content', 'edit' ), 'conditional' => true,
+                   'problems' => array( 400 => array( 'bad_request' ), 403 => array( 'forbidden' ), 404 => array( 'not_found' ), 409 => array( 'not_a_draft' ),
+                                        412 => array( 'conflict' ), 422 => array( 'invalid' ) ),
+                   'handler' => array( __CLASS__, 'updateDraft' ) ) + $internal,
             array( 'id' => 'editorial.drafts.discard', 'kind' => 'mutation', 'http' => array( 'POST', '/objects/{objectId}/versions/{version}/discard' ),
                    'summary' => 'Discards a draft the requester may remove.',
                    'input' => $object( array( 'objectId' => $objectId, 'version' => $version ), array( 'objectId', 'version' ) ),
@@ -334,8 +357,16 @@ class expApiEditorialOperations implements expApiOperationEventProvider
                    'handler' => array( __CLASS__, 'setSchedule' ) ) + $internal,
             array( 'id' => 'editorial.drafts.publish', 'kind' => 'mutation', 'http' => array( 'POST', '/objects/{objectId}/versions/{version}/publish' ),
                    'summary' => 'Publishes a draft of the requester through content/publish (its workflows, an approval or a wait-until-date event, apply).',
-                   'input' => $object( array( 'objectId' => $objectId, 'version' => $version ), array( 'objectId', 'version' ) ),
-                   'output' => $ref( 'EditorialScheduleResult' ), 'policy' => array( 'content', 'edit' ), 'handler' => array( __CLASS__, 'publishDraft' ) ) + $internal,
+                   'description' => 'Optimistic concurrency: with expectedVersion, 409 conflict when another version than that one is published now; with If-Match '
+                                    . '(the ETag of the draft), 412 conflict when the draft changed since it was read. Nothing is published then.',
+                   'input' => $object( array( 'objectId' => $objectId, 'version' => $version,
+                                              'expectedVersion' => array( 'type' => 'integer', 'minimum' => 1,
+                                                                          'description' => 'The version that was published when the draft was read (the content\'s currentVersion).' ) ),
+                                       array( 'objectId', 'version' ) ),
+                   'output' => $ref( 'EditorialScheduleResult' ), 'policy' => array( 'content', 'edit' ), 'conditional' => true,
+                   'problems' => array( 403 => array( 'forbidden' ), 404 => array( 'not_found' ), 409 => array( 'conflict', 'not_a_draft' ),
+                                        412 => array( 'conflict' ) ),
+                   'handler' => array( __CLASS__, 'publishDraft' ) ) + $internal,
             array( 'id' => 'editorial.editing', 'http' => array( 'GET', '/objects/{objectId}/editing' ),
                    'summary' => 'Who is editing an object: its drafts changed in the last hour, by version, language and author id.',
                    'input' => $object( array( 'objectId' => $objectId ), array( 'objectId' ) ),
@@ -624,7 +655,91 @@ class expApiEditorialOperations implements expApiOperationEventProvider
     public static function getVersion( array $input, expApiOperationCall $call )
     {
         $object = self::object( $input['objectId'] );
-        return self::versionShape( self::readableVersion( $object, $input['version'] ), $call->user );
+        $v = self::readableVersion( $object, $input['version'] );
+        $call->etag = self::draftTag( $v );
+        return self::versionShape( $v, $call->user );
+    }
+
+    /**
+     * The ETag of a version: its number, status and last change, and every field value it holds in every language
+     * (two saves in one second differ). Strong; the same on every request while the version is unchanged.
+     *
+     * @param eZContentObjectVersion $v
+     * @return string
+     */
+    public static function draftTag( eZContentObjectVersion $v )
+    {
+        $objectId = (int)$v->attribute( 'contentobject_id' );
+        $version = (int)$v->attribute( 'version' );
+        $rows = eZDB::instance()->arrayQuery( 'SELECT id, language_code, data_int, data_float, data_text, sort_key_int, sort_key_string'
+                                              . ' FROM ezcontentobject_attribute WHERE contentobject_id = ' . $objectId . ' AND version = ' . $version
+                                              . ' ORDER BY id, language_code' );
+        $values = array();
+        foreach ( is_array( $rows ) ? $rows : array() as $row )
+            $values[] = array_map( 'strval', array_values( (array)$row ) );
+        return self::tagOf( $objectId, $version, (int)$v->attribute( 'status' ), (int)$v->attribute( 'modified' ), $values );
+    }
+
+    /**
+     * @param int $objectId
+     * @param int $version
+     * @param int $status
+     * @param int $modified
+     * @param array[] $values the field rows, in a fixed order
+     * @return string the ETag (pure)
+     */
+    public static function tagOf( $objectId, $version, $status, $modified, array $values )
+    {
+        return '"' . substr( sha1( json_encode( array( (int)$objectId, (int)$version, (int)$status, (int)$modified, $values ) ) ), 0, 32 ) . '"';
+    }
+
+    /**
+     * Whether an If-Match header names the ETag (pure): strong comparison (RFC 9110 13.1.1); * names any; an empty
+     * header asks nothing.
+     *
+     * @param string|null $header
+     * @param string $etag
+     * @return bool
+     */
+    public static function ifMatchHolds( $header, $etag )
+    {
+        $header = trim( (string)$header );
+        if ( $header === '' || $header === '*' )
+            return true;
+        foreach ( explode( ',', $header ) as $one )
+        {
+            if ( trim( $one ) === (string)$etag )
+                return true;
+        }
+        return false;
+    }
+
+    /**
+     * 412 conflict when the If-Match of the request names another state of the version.
+     */
+    protected static function requireMatch( expApiOperationCall $call, eZContentObjectVersion $v )
+    {
+        if ( !self::ifMatchHolds( $call->ifMatch, self::draftTag( $v ) ) )
+            throw new expApiProblem( 412, 'The draft changed since it was read (If-Match): read it again and repeat the change.', 'conflict' );
+    }
+
+    public static function updateDraft( array $input, expApiOperationCall $call )
+    {
+        list( $object, $v ) = self::ownDraft( $input, $call );
+        self::requireMatch( $call, $v );
+        $id = (int)$object->attribute( 'id' );
+        $args = array( 'id' => $id, 'version' => (int)$v->attribute( 'version' ), 'fields' => (array)$input['fields'] );
+        if ( isset( $input['language'] ) )
+            $args['language'] = (string)$input['language'];
+        self::mutate( 'updateDraft', $call, $args, array( 'type' => 'object', 'id' => $id ),
+            function ( expGraphQLWriter $writer ) use ( $args ) { return $writer->saveDraft( $args ); } );
+        eZContentObject::clearCache( array( $id ) );
+        $fresh = eZContentObject::fetch( $id );
+        $saved = $fresh instanceof eZContentObject ? $fresh->version( (int)$args['version'] ) : null;
+        if ( !$saved instanceof eZContentObjectVersion )
+            throw new expApiProblem( 404, 'The draft is gone.' );
+        $call->etag = self::draftTag( $saved );
+        return self::versionShape( $saved, $call->user );
     }
 
     public static function diff( array $input, expApiOperationCall $call )
@@ -662,6 +777,7 @@ class expApiEditorialOperations implements expApiOperationEventProvider
         $db->commit();
         if ( !$v instanceof eZContentObjectVersion )
             throw new expApiProblem( 422, 'The draft could not be created.', 'refused' );
+        $call->etag = self::draftTag( $v );
         return self::versionShape( $v, $call->user );
     }
 
@@ -1076,10 +1192,35 @@ class expApiEditorialOperations implements expApiOperationEventProvider
     public static function publishDraft( array $input, expApiOperationCall $call )
     {
         list( $object, $v ) = self::ownDraft( $input, $call );
+        self::requireMatch( $call, $v );
+        if ( isset( $input['expectedVersion'] ) )
+        {
+            // read from the database, not the cache of this request: another editor may have published a moment ago
+            eZContentObject::clearCache( array( (int)$object->attribute( 'id' ) ) );
+            $fresh = eZContentObject::fetch( (int)$object->attribute( 'id' ) );
+            $current = $fresh instanceof eZContentObject ? (int)$fresh->attribute( 'current_version' ) : 0;
+            $refusal = self::publishConflict( $current, (int)$input['expectedVersion'] );
+            if ( $refusal !== null )
+                throw new expApiProblem( 409, $refusal, 'conflict', array( 'currentVersion' => $current ) );
+        }
         $plan = expContentSchedule::forObject( $object );
         $publishAt = $plan['publish'] !== null ? expContentSchedule::dateOf( $v, $plan['publish']['identifier'] ) : 0;
         $status = self::publishVersion( $object, (int)$v->attribute( 'version' ) );
         return self::scheduleResult( $object, (int)$v->attribute( 'version' ), $plan, $publishAt > time(), $status );
+    }
+
+    /**
+     * Why a draft may not be published over the version published now (pure).
+     *
+     * @param int $current the version published now
+     * @param int $expected the version the caller saw published
+     * @return string|null the detail of the 409 conflict, or null
+     */
+    public static function publishConflict( $current, $expected )
+    {
+        if ( (int)$current === (int)$expected )
+            return null;
+        return 'Version ' . (int)$current . ' is published now, not ' . (int)$expected . ': someone published after the draft was read. Nothing was published.';
     }
 
     public static function editing( array $input, expApiOperationCall $call )

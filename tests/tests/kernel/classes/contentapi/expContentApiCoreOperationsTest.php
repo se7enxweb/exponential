@@ -32,7 +32,7 @@ class expContentApiCoreOperationsTest extends PHPUnit\Framework\TestCase
     {
         $core = self::operations( expContentApiOpenApi::core()->document() );
         $extended = self::operations( expContentApiOpenApi::extended()->document() );
-        $coreIds = array( 'accessCapabilities', 'accessCheck', 'editorialDraftsCreate', 'editorialDraftsPublish', 'editorialDraftsDiscard',
+        $coreIds = array( 'accessCapabilities', 'accessCheck', 'editorialDraftsCreate', 'editorialDraftsUpdate', 'editorialDraftsPublish', 'editorialDraftsDiscard',
                           'editorialVersions', 'editorialDiff', 'editorialInbox', 'editorialApprovalApprove', 'editorialApprovalReject',
                           'mediaUploadSign', 'mediaUploadCommit' );
         $extendedIds = array( 'accountMe', 'notificationsList', 'notificationsUnreadCount', 'notificationsMarkRead', 'usersList', 'usersGet',
@@ -74,6 +74,51 @@ class expContentApiCoreOperationsTest extends PHPUnit\Framework\TestCase
         foreach ( $publish['responses'] as $status => $response )
             if ( isset( $response['content']['application/problem+json'] ) )
                 $this->assertSame( '#/components/schemas/OperationProblem', $response['content']['application/problem+json']['schema']['$ref'], (string)$status );
+    }
+
+    public function testTheDraftWritesTakeIfMatchAndThePublishAnExpectedVersion()
+    {
+        foreach ( array( expContentApiOpenApi::core()->document(), expContentApiOpenApi::extended()->document() ) as $document )
+        {
+            $operations = self::operations( $document );
+            $this->assertSame( 'If-Match', $document['components']['parameters']['IfMatch']['name'] );
+            $update = $operations['editorialDraftsUpdate'];
+            $this->assertSame( array( 'patch', '/editorial/objects/{objectId}/versions/{version}' ), array( $update['method'], $update['path'] ) );
+            $this->assertContains( array( '$ref' => '#/components/parameters/IfMatch' ), $update['parameters'] );
+            $this->assertSame( '#/components/schemas/EditorialField', $update['requestBody']['content']['application/json']['schema']['properties']['fields']['items']['$ref'],
+                               'the field encoding of editorialContentCreate' );
+            $this->assertSame( array( 'fields' ), $update['requestBody']['content']['application/json']['schema']['required'] );
+            foreach ( array( '400', '403', '404', '409', '412', '422' ) as $status )
+                $this->assertArrayHasKey( $status, $update['responses'], $status );
+            $this->assertArrayHasKey( 'ETag', $update['responses']['200']['headers'] );
+            $publish = $operations['editorialDraftsPublish'];
+            $this->assertContains( array( '$ref' => '#/components/parameters/IfMatch' ), $publish['parameters'] );
+            $this->assertSame( 'integer', $publish['requestBody']['content']['application/json']['schema']['properties']['expectedVersion']['type'] );
+            $this->assertStringContainsString( 'conflict', $publish['responses']['409']['content']['application/problem+json']['schema']['description'] );
+            $this->assertArrayHasKey( '412', $publish['responses'] );
+            $this->assertArrayHasKey( 'ETag', $operations['editorialVersion']['responses']['200']['headers'] );
+            $this->assertArrayHasKey( 'currentVersion', $document['components']['schemas']['OperationProblem']['properties'] );
+            $this->assertContains( 'conflict', $document['components']['schemas']['OperationProblem']['properties']['code']['enum'] );
+        }
+    }
+
+    public function testTheAnswersOfTheAccessSetAreInBothContracts()
+    {
+        foreach ( array( 'core' => expContentApiOpenApi::core()->document(), 'extended' => expContentApiOpenApi::extended()->document() ) as $name => $document )
+        {
+            $operations = self::operations( $document );
+            $schemas = $document['components']['schemas'];
+            $this->assertSame( '#/components/schemas/AccessCapabilities', $operations['accessCapabilities']['responses']['200']['content']['application/json']['schema']['$ref'], $name );
+            $this->assertSame( '#/components/schemas/AccessChecks', $operations['accessCheck']['responses']['200']['content']['application/json']['schema']['$ref'], $name );
+            $this->assertSame( array( 'signedIn', 'nodes' ), $schemas['AccessCapabilities']['required'], $name );
+            $this->assertSame( '#/components/schemas/AccessNode', $schemas['AccessCapabilities']['properties']['nodes']['items']['$ref'], $name );
+            $this->assertSame( array( 'nodeId', 'read', 'edit', 'remove', 'hide', 'move', 'addLocation', 'removeLocation', 'create', 'createClasses',
+                                      'editLanguages', 'createLanguages', 'diff' ), $schemas['AccessNode']['required'], $name );
+            $this->assertSame( '#/components/schemas/AccessResult', $schemas['AccessChecks']['properties']['items']['items']['$ref'], $name );
+            $this->assertSame( array( 'yes', 'limited', 'no' ), $schemas['AccessResult']['properties']['access']['enum'], $name );
+            foreach ( array( 'AccessCapabilities', 'AccessNode', 'AccessChecks', 'AccessResult' ) as $schema )
+                $this->assertFalse( $schemas[$schema]['additionalProperties'], "$name: $schema" );
+        }
     }
 
     public function testTheContractsDoNotDependOnWhatIsInstalled()

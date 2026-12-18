@@ -20,7 +20,7 @@ class expApiOperation
 
     /** The keys a descriptor may have. */
     const KEYS = array( 'id', 'kind', 'http', 'summary', 'description', 'input', 'output', 'policy', 'scope', 'handler', 'deprecated',
-                        'internal', 'events', 'access', 'name', 'problems' );
+                        'internal', 'events', 'access', 'name', 'problems', 'conditional' );
 
     /**
      * @param string $set
@@ -188,6 +188,8 @@ class expApiOperation
             'events' => isset( $descriptor['events'] ) ? array_values( array_map( 'strval', (array)$descriptor['events'] ) ) : array(),
             'access' => isset( $descriptor['access'] ) ? $descriptor['access'] : null,
             'problems' => $problems,
+            // the answer carries an ETag of what it is about; a change takes it as If-Match (412 conflict)
+            'conditional' => !empty( $descriptor['conditional'] ),
         ), array() );
     }
 
