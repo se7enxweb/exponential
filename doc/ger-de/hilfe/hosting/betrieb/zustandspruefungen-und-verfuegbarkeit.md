@@ -153,6 +153,7 @@ Siehe [SLA-Optionen](../geschaeft/sla-optionen-fuer-exponential-hosting.md), wie
 
 ## Verwandte Seiten
 
+- [Zustandsprüfungen mit HAProxy](../../../anleitungen/haproxy/zustandspruefungen.md): Prüfungen über TLS und das PROXY-Protokoll, tolerante Zeiten, Last-Resort-Server, Agent-Checks
 - [Überblick über die Überwachung](ueberblick-ueber-die-ueberwachung.md)
 - [Wartungsmodus](wartungsmodus.md)
 - [Velocity für Hoster](../server/velocity-fuer-hoster.md)

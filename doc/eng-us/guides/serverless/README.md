@@ -156,6 +156,9 @@ gcloud run deploy exponential --image <image> --region europe-west3 \
 
 S3-compatible stores are tested with MinIO; check any of them with `exp:cluster:s3:check` before switching.
 
+The same building blocks (files in a bucket, caches and sessions in Valkey, one database) also let long-running nodes
+share one site behind a load balancer of your own: [HAProxy in front of Exponential](../haproxy/README.md).
+
 ## Limits and costs
 
 - Request and response: 6 MB on Lambda. Web function time limit: 60 s by default (configurable up to 900 s).

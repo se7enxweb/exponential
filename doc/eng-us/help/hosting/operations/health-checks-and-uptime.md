@@ -149,6 +149,7 @@ See [SLA options](../business/sla-options.md) for how to frame them.
 
 ## Related pages
 
+- [HAProxy health checks](../../../guides/haproxy/health-checks.md): checks through TLS and the PROXY protocol, tolerant timing, last-resort servers, agent checks
 - [Monitoring overview](monitoring-overview.md)
 - [Maintenance mode](maintenance-mode.md)
 - [Velocity for hosts](../servers/velocity-for-hosts.md)

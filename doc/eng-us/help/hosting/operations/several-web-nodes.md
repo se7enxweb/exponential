@@ -160,6 +160,7 @@ The address `192.0.2.10` above is a documentation address; use your balancer's.
 
 ## Related pages
 
+- [HAProxy in front of Exponential](../../../guides/haproxy/README.md): the load balancer for several nodes, step by step
 - [Clustering and shared storage](clustering-and-shared-storage.md)
 - [Choosing a hosting model](../models/choosing-a-hosting-model.md), [Kubernetes](../models/kubernetes.md)
 - [Velocity beside Apache or nginx](../servers/velocity-beside-apache-or-nginx.md)
