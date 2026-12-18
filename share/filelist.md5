@@ -340,7 +340,7 @@ bbaf8a3648252c445900da0976d68858  bin/startup/rhel/ezasynchronouspublisher
 48b0a8f89e5095abc1f6a0e056fd3108  bin/startup/rhel/ezasynchronouspublisher.defaults
 b974dde24700fd18ba9d30714509893a  composer.dev.json
 7e531407fc8efd6cf497d4260dd8897c  composer.dev.lock
-12c0d70f38e540ea181f08e8f213fcd2  composer.json
+e897dfd81de71d34abfea6ba5ec34351  composer.json
 c6a8ab130bde48b99099f2ddac0c1720  composer.json.dist
 493b236b88d569268b7381a695b9b22a  config.env.php.example
 41291f5ed06ef9f1031d746a24f7c112  config.php-RECOMMENDED
@@ -3665,7 +3665,7 @@ b2661906876c559f0a805cd1378d55b7  doc/changelogs/4.4/unstable/CHANGELOG-4.4.0bet
 3c780980b22c0994450e0b01f0ca9918  doc/changelogs/6.0/6.0.12.md
 20b7c5140c27148705a8bd11861002ef  doc/changelogs/6.0/6.0.13.md
 ba21ca58f6986ff6840de87589ad6858  doc/changelogs/6.0/6.0.14.md
-9196990cd107d2d40d517d67e52b969e  doc/changelogs/6.0/6.0.15.md
+6a8142859fa2607cc548a8dfe790307c  doc/changelogs/6.0/6.0.15.md
 62a27cc345f6ef69f2f8bc85123ba051  doc/changelogs/6.0/6.0.2.md
 e170c3ef800c56fbe5d1af34b1041349  doc/changelogs/6.0/6.0.3.md
 377335ec93c70a1ae3abf53e956c2bee  doc/changelogs/6.0/6.0.4.md
@@ -32296,6 +32296,7 @@ a02fada6c0f8d4cd8e624cf6702adf72  tests/tests/kernel/classes/user/expUserSession
 71db98717717a8bafbfbe5a249411024  tests/tests/kernel/classes/user/expWeakPasswordListTest.php
 33240f1b49774968aad5e60e8bb6d47c  tests/tests/kernel/classes/user/expWeakPasswordTestINI.php
 d2d16a360253bb82ea0e3f050ede9aba  tests/tests/kernel/classes/usernotification/expUserNotificationPreferencesTest.php
+fc4e30446c5219bdec9999bc244d7f4f  tests/tests/kernel/classes/usernotification/expUserNotificationWithoutNotifierTest.php
 62e818480e3244786150d607db044d26  tests/tests/kernel/classes/velocitylayout/expVelocityConfigLayoutTest.php
 913030b781036f691bd7e4bd55dc0f4c  tests/tests/kernel/classes/velocitylayout/expVelocityConfigTest.php
 470138ac630651ba070ef61ba419e792  tests/tests/kernel/classes/viewcount/expViewCountCollectorTest.php
@@ -33793,7 +33794,7 @@ b952cd480ff2c5fdd516ced165f06e32  doc/eng-us/guides/user-notifications-developer
 737e17fa891f62aeaffd9ad89c9fc038  kernel/classes/usernotification/expusernotification.php
 c5a334db90963e15686cf80aae0890b5  kernel/classes/usernotification/expusernotificationbasetype.php
 f56047121c2504e6c338706d7c0f10a9  kernel/classes/usernotification/expusernotificationbrowserchannel.php
-8ea47f52a51e727f542596a02aa8ff1c  kernel/classes/usernotification/expusernotificationchannelregistry.php
+8cc103f7f8dedd33c38239a723f61654  kernel/classes/usernotification/expusernotificationchannelregistry.php
 d216631540b7e4598f26bfe6077b7ec6  kernel/classes/usernotification/expusernotificationdelivery.php
 96a45a74f9809d17e4ebd783f12dd2a5  kernel/classes/usernotification/expusernotificationemailchannel.php
 b0bb88eeaa799f65b8622902f155c4bd  kernel/classes/usernotification/expusernotificationfeed.php
@@ -33805,7 +33806,7 @@ f8f456321d1f101a14f55de8ec2caf66  kernel/classes/usernotification/expusernotific
 2c9d34b912cabbed053e1af1fa05b344  kernel/classes/usernotification/expusernotificationoutwardchannel.php
 7fe06b3b08f78a10c076838e42ab8ea7  kernel/classes/usernotification/expusernotificationresult.php
 199c7ec13e2996f4ce2466257f97af22  kernel/classes/usernotification/expusernotificationserverfunctions.php
-93b17e149dc39c23cb3a0a0979a47d8e  kernel/classes/usernotification/expusernotificationservice.php
+0ee2dc494e1b24a90ca21c92faaa71a9  kernel/classes/usernotification/expusernotificationservice.php
 e976181ae9fee27285ddad7764735c3b  kernel/classes/usernotification/expusernotificationsubscriptions.php
 5cdfedd23c6d0c93056e1997b9d98288  kernel/classes/usernotification/expusernotificationsystemchannel.php
 ed950ab2dd6edbd0fab0c1cfaee72b2e  kernel/classes/usernotification/expusernotificationtype.php
@@ -33813,7 +33814,7 @@ a8be241f15e54d3757371a4239ce1b03  kernel/classes/usernotification/expusernotific
 5dbc786c2319590b08523766c4ea205f  kernel/classes/usernotification/expusernotificationunknowntype.php
 74f90a1e79e93411c958fe50da3bfb9c  kernel/classes/usernotification/expusernotificationview.php
 823751fc535fd25001815bc08c6a90b4  kernel/private/classes/commands/usernotificationsubscriptions.php
-23a4ca014663816de1b1bb87c142f11d  kernel/private/classes/cronjobs/usernotification.php
+29a49ded53646185ae6ce24916012a35  kernel/private/classes/cronjobs/usernotification.php
 52c470cb7827e45b82b7d314404d8fe8  kernel/usernotification/action.php
 8be66c4d8934f94ab6e3d96232d30279  kernel/usernotification/function_definition.php
 b57bb1927425e251db012c82a97d4046  kernel/usernotification/list.php
@@ -33833,7 +33834,7 @@ ef98cadd31463d0951fdc152725be153  tests/tests/kernel/classes/usernotification/ex
 8e758cd416353b837a318593a0be0f57  tests/tests/kernel/classes/usernotification/expUserNotificationCronTest.php
 eec35c28e2a66e9837f61a7e5a2dc87d  tests/tests/kernel/classes/usernotification/expUserNotificationEmailChannelTest.php
 4467de0ec83895d6cd4d14d5375adc6b  tests/tests/kernel/classes/usernotification/expUserNotificationFeedTest.php
-23e7ab661f54d25d5c47adf23ed7b86d  tests/tests/kernel/classes/usernotification/expUserNotificationNotifierApiTest.php
+f8031d7c2b0b37b0a314d70b1631b289  tests/tests/kernel/classes/usernotification/expUserNotificationNotifierApiTest.php
 f776017abb17ca3d76c368ff511c74c0  tests/tests/kernel/classes/usernotification/expUserNotificationOutwardTest.php
 7a83c1679970dbc05a42d85f77bf6539  tests/tests/kernel/classes/usernotification/expUserNotificationReferenceTest.php
 00712ee9103b433dfb58f302c3442b1f  tests/tests/kernel/classes/usernotification/expUserNotificationServiceTest.php
