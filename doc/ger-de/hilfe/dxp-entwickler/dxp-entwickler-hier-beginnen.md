@@ -48,6 +48,7 @@ Paketen einer Installation von Platform v5 geprüft. Stammt eine Angabe aus eine
 | Aufgabe | Seite |
 |---|---|
 | Entscheiden, ob die DXP das richtige Produkt ist | [DXP, Legacy, Nexus oder Exponential 6 wählen](dxp-legacy-nexus-oder-exponential-6-waehlen.md) |
+| Platform 5 und den Kernel von Exponential 6 in einer Installation betreiben (Nexus 1.3.0.12) | [Nexus mit zwei Kerneln: hier beginnen](nexus-zwei-kernel/README.md), [Versionshinweise vom 18. Dezember 2026](nexus-zwei-kernel/versionshinweise-2026-12-18.md), [Nexus 1.3.0.11 auf 1.3.0.12 aktualisieren](nexus-zwei-kernel/nexus-1-3-0-11-auf-1-3-0-12-aktualisieren.md) |
 | Genau wissen, was installiert ist | [Das Metapaket lesen](das-metapaket-lesen.md), [Die se7enxweb-Forks und `replace`](die-se7enxweb-forks-und-replace.md) |
 | Ein Projekt installieren | [Versionen, die Sie brauchen](versionen-von-php-symfony-und-node.md), [Installation mit dem Skeleton](installation-mit-dem-skeleton.md), [Umgebungsvariablen](umgebungsvariablen.md), [Datenbanken](datenbanken-mysql-postgresql-sqlite.md), [Dateiberechtigungen](dateiberechtigungen.md), [Webserver einrichten](webserver-einrichten.md) |
 | Sich im Projekt zurechtfinden | [Der Verzeichnisaufbau des Projekts](der-verzeichnisaufbau-des-projekts.md), [Siteaccesses](siteaccesses-site-und-admin.md), [Die Admin-Oberfläche](die-admin-oberflaeche.md) |

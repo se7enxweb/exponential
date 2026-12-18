@@ -47,6 +47,7 @@ Platform v5 installation. Where a fact comes from an upstream package, the page 
 | Task | Page |
 |---|---|
 | Decide whether the DXP is the right product | [Choosing DXP, Legacy, Nexus or Exponential 6](choosing-dxp-legacy-nexus-or-exponential-6.md) |
+| Run Platform 5 and the Exponential 6 kernel in one installation (Nexus 1.3.0.12) | [Nexus dual kernel: start here](nexus-dual-kernel/README.md), [Release notes of 18 December 2026](nexus-dual-kernel/release-notes-2026-12-18.md), [Upgrading Nexus 1.3.0.11 to 1.3.0.12](nexus-dual-kernel/upgrading-nexus-1-3-0-11-to-1-3-0-12.md) |
 | Know exactly what is installed | [Reading the metapackage](reading-the-metapackage.md), [The se7enxweb forks and `replace`](the-se7enxweb-forks-and-replace.md) |
 | Install a project | [Versions you need](php-symfony-and-node-versions.md), [Installing with the skeleton](installing-with-the-skeleton.md), [Environment variables](environment-variables.md), [Databases](databases-mysql-postgresql-sqlite.md), [File permissions](file-permissions.md), [Web server setup](web-server-setup.md) |
 | Find your way in the project | [The project directory layout](the-project-directory-layout.md), [Siteaccesses](siteaccesses-site-and-admin.md), [The admin UI](the-admin-ui.md) |
