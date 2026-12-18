@@ -125,6 +125,9 @@ Some of these sites answer at further addresses as well (for example the older `
 same sites); the addresses above are the ones to use. Short links such as <https://issues.exponential.earth> and
 <https://github.exponential.earth> lead to GitHub.
 
+The project home, the documentation, Share Exponential, eZpedia and the four regional portals for the Americas,
+Africa, Europe and Asia form the network described in [Exponential World](EXPONENTIAL_WORLD.md).
+
 ## 4. Where to talk and get help
 
 All of these are free. [Community channels](help/project/community-channels.md) describes each one in detail, and
@@ -325,6 +328,7 @@ in public.
 
 ## Related pages
 
+- [Exponential World](EXPONENTIAL_WORLD.md): the project sites and the regional portals, and how to take part
 - [History of Exponential (1999 - 2026)](HISTORY.md)
 - [Distributions of Exponential](DISTRIBUTIONS.md)
 - [Exponential Competition](competition/README.md): how Exponential compares with the other ways to run a website
