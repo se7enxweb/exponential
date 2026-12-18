@@ -51,13 +51,14 @@ if ( defined( 'EXP_REQUEST_PREPEND_FILE' ) && is_file( EXP_REQUEST_PREPEND_FILE 
     require EXP_REQUEST_PREPEND_FILE;
 }
 
-// A well-known URI the REST kernel answers (rest.ini [WellKnownSettings] Map[]: the OAuth discovery document of
-// RFC 8414 and what extensions add) is rewritten to index_rest.php by .htaccess_root. A site whose web server rules
-// were copied before that rule existed (an .htaccess from an older .htaccess_root, an nginx or Velocity configuration
-// written from it) sends it here instead, where the site answered 404: it is handed to the REST kernel. Any other
-// /.well-known/ address stays with the site.
+// A well-known URI (/.well-known/<name>: the OAuth discovery document of RFC 8414, the app-link files an extension
+// maps in its rest.ini [WellKnownSettings] Map[] ...) is rewritten to index_rest.php by .htaccess_root. A site whose
+// web server rules were copied before that rule existed (an .htaccess from an older .htaccess_root, an nginx or
+// Velocity configuration written from it) sends it here instead, where the site answered 404: it is handed to the
+// REST kernel, which routes the mapped names and answers 404 for the others, as with .htaccess_root. The map is not
+// read here: the extensions' settings are only active once a kernel has started.
 if ( isset( $_SERVER['REQUEST_URI'] ) && is_string( $_SERVER['REQUEST_URI'] ) && strncmp( $_SERVER['REQUEST_URI'], '/.well-known/', 13 ) === 0
-     && expRestWellKnown::route( $_SERVER['REQUEST_URI'], expRestWellKnown::map( eZINI::instance( 'rest.ini' ) ) ) !== null )
+     && expRestWellKnown::isWellKnownAddress( $_SERVER['REQUEST_URI'] ) )
 {
     $kernel = new ezpKernel( new ezpKernelRest() );
     $kernel->run();
