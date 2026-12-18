@@ -27,6 +27,7 @@ class expApiEditorialDraftRestDatabaseTest extends ezpDatabaseTestCase
     protected function setUp(): void
     {
         parent::setUp();
+        $this->noteSession();
         $this->previousUser = eZUser::currentUser();
         // content/publish is read from the kernel's modules
         $this->savedModules = eZModule::globalPathList();
@@ -40,6 +41,7 @@ class expApiEditorialDraftRestDatabaseTest extends ezpDatabaseTestCase
         if ( $this->previousUser instanceof eZUser )
             eZUser::setCurrentlyLoggedInUser( $this->previousUser, $this->previousUser->attribute( 'contentobject_id' ), eZUser::NO_SESSION_REGENERATE );
         eZModule::setGlobalPathList( $this->savedModules );
+        $this->leaveSession();
         expApiOperationCatalogue::reset();
         eZContentObject::clearCache();
         parent::tearDown();

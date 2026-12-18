@@ -37,6 +37,7 @@ class expApiEditorialDraftRestSqliteTest extends PHPUnit\Framework\TestCase
     {
         if ( !class_exists( 'SQLite3' ) )
             $this->markTestSkipped( 'The SQLite3 extension is not loaded' );
+        $this->noteSession();
         $root = dirname( __DIR__, 5 );
         $this->dir = $root . '/var/tmp/editorial-rest-' . getmypid() . '-' . bin2hex( random_bytes( 3 ) );
         mkdir( $this->dir, 0775, true );
@@ -84,6 +85,7 @@ class expApiEditorialDraftRestSqliteTest extends PHPUnit\Framework\TestCase
                 restore_exception_handler();
             }
         }
+        $this->leaveSession();
         expApiOperationCatalogue::reset();
         eZContentObject::clearCache();
         eZContentLanguage::expireCache( false );

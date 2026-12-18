@@ -20,6 +20,30 @@ trait expApiEditorialDraftRestCases
     /** @var expApiOperationCall|null the call of the last operation */
     protected $lastCall;
 
+    /** @var array|null the PHP session before the test: active, and eZSession's started flag */
+    protected $sessionBefore;
+
+    /** Notes the PHP session before the test (setUp()), so leaveSession() can end the one the test started. */
+    protected function noteSession()
+    {
+        $started = new ReflectionProperty( 'eZSession', 'hasStarted' );
+        $this->sessionBefore = array( session_status() === PHP_SESSION_ACTIVE, $started->getValue() );
+    }
+
+    /**
+     * Ends a PHP session the operations started (a sign-in of the test user starts one), without writing it: a later
+     * test of the same process may not be able to name its own session otherwise (tearDown()).
+     */
+    protected function leaveSession()
+    {
+        if ( $this->sessionBefore === null )
+            return;
+        if ( !$this->sessionBefore[0] && session_status() === PHP_SESSION_ACTIVE )
+            session_abort();
+        ( new ReflectionProperty( 'eZSession', 'hasStarted' ) )->setValue( null, $this->sessionBefore[1] );
+        $this->sessionBefore = null;
+    }
+
     /**
      * Runs an operation of the set editorial as the REST layer does, as a user.
      *
