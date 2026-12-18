@@ -167,12 +167,20 @@ class expMigrationYamlTest extends PHPUnit\Framework\TestCase
         // without the library: every YAML migration is refused with the hint, nothing else breaks
         expMigrationYamlParser::useLibraryClass( 'NoSuchYamlLibrary\\Yaml' );
         $this->assertFalse( expMigrationYamlParser::available() );
-        $this->assertStringContainsString( 'composer require "symfony/yaml:^5.4 || ^6.4 || ^7.0"', (string)expMigrationYamlParser::problem() );
+        $this->assertStringContainsString( 'composer require "symfony/yaml:^3.4 || ^5.4 || ^6.4 || ^7.0 || ^8.0"', (string)expMigrationYamlParser::problem() );
         $errors = array();
         $this->assertNull( expMigrationYamlParser::parse( "a: 1\n", $errors ) );
         $this->assertStringContainsString( '[YamlSettings] LibraryPath', $errors[0] );
         expMigrationYamlParser::useLibraryClass();
         $this->assertTrue( expMigrationYamlParser::available() );
+    }
+
+    /** MY-01: the duplicate key notice of symfony/yaml 3.4 becomes the same error as the exception of 4.0 and later */
+    public function testDuplicateKeyNoticeOfYaml34()
+    {
+        $this->assertSame( 'YAML, line 2: Duplicate key "a" detected', expMigrationYamlParser::duplicateMessage(
+            'Duplicate key "a" detected whilst parsing YAML. Silent handling of duplicate mapping keys in YAML is deprecated since version 3.2 and will throw \\Symfony\\Component\\Yaml\\Exception\\ParseException in 4.0 on line 2.' ) );
+        $this->assertSame( 'YAML: Duplicate key "" detected', expMigrationYamlParser::duplicateMessage( 'Duplicate key' ) );
     }
 
     /** MY-02 */
