@@ -4,7 +4,7 @@ Diese Seite ist für Teams, die ein Projekt mit Exponential Platform 1.x / 2.5 o
 am Leben halten. Für den Kernel von Exponential 6 selbst siehe
 [Unterstützung für PHP 8 im Kernel von Exponential 6](../../bc/6.0/php8.md).
 
-**Repositorys:** `se7enxweb/symfony`, `se7enxweb/twig`, `se7enxweb/doctrine-bundle` (Repository `DoctrineBundle`),
+**Repositorys:** `se7enxweb/synergy` (7x Synergy, früher `se7enxweb/symfony`), `se7enxweb/twig`, `se7enxweb/doctrine-bundle` (Repository `DoctrineBundle`),
 `se7enxweb/doctrine-dbal-schema`, `se7enxweb/php-parser` (Repository `PHP-Parser`) sowie die Plattformpakete
 `ezpublish-kernel`, `ezplatform-kernel`, `ezplatform-http-cache`, `ezplatform-user`, `ezplatform-richtext`, die
 PHP-Bedingungen erhielten.
@@ -21,7 +21,16 @@ Exponential Platform 1.x / 2.5 und Nexus 1.0.0.x laufen auf der Generation Symfo
 
 ## Was jeder Fork behebt
 
-### `se7enxweb/symfony` (Monolith Symfony 3.4)
+### 7x Synergy, `se7enxweb/synergy` (Monolith Symfony 3.4, früher `se7enxweb/symfony`)
+
+7x Synergy ist das PHP-Framework, das 7x pflegt, um die Tradition der Exzellenz fortzuführen. Es erschien bis
+v3.4.60 als `se7enxweb/symfony`; ab v3.4.61 heißt das Paket `se7enxweb/synergy` (Repository
+[se7enxweb/synergy](https://github.com/se7enxweb/synergy), die alte Adresse `se7enxweb/symfony` leitet weiter). Synergy
+ersetzt `se7enxweb/symfony`, `symfony/symfony` und jede `symfony/*`-Komponente 3.4 und behält die Namensräume
+`Symfony\` bei, der Wechsel ist also ein direkter Ersatz: Verlangen Sie `se7enxweb/synergy ~3.4.61` und ändern Sie
+jeden Pfad unter `vendor/se7enxweb/symfony/` (etwa den Autoload-Eintrag `files` für `dump.php`) in
+`vendor/se7enxweb/synergy/`. Packagist liefert jede Version unter beiden Namen aus, Projekte, die noch
+`se7enxweb/symfony` verlangen, lassen sich also weiter installieren.
 
 | Datum | Änderung | Wirkung |
 |---|---|---|

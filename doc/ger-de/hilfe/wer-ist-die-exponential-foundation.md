@@ -107,7 +107,7 @@ supports direct change within the Exponential Project, Sub Projects, New Feature
 7x“ (<https://foundation.exponential.earth/>).
 
 Das Profil-README erklärt die beiden Wege des Sponsorings: Wer 7x sponsert, finanziert „the company that keeps the
-lights on“ (monatliche Releases, Patches für Zeta Components, die LegacyBridge, den Symfony-Fork, den
+lights on“ (monatliche Releases, Patches für Zeta Components, die LegacyBridge, den Symfony-Fork 7x Synergy, den
 Datenbank-Übersetzer, den Spiegel der Schulungsbücher); wer die Foundation sponsert, finanziert „the open-source
 project itself“.
 

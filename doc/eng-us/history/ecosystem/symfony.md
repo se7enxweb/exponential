@@ -4,7 +4,11 @@ The history of `symfony`, one of the platform repositories around Exponential (g
 
 ## What it is
 
-Fork of the Symfony 3.4 framework split into se7enxweb/symfony.
+7x Synergy, the PHP framework maintained by 7x to continue the tradition of excellence: the fork of the Symfony 3.4
+framework, published as se7enxweb/synergy (formerly se7enxweb/symfony; the repository is now
+[se7enxweb/synergy](https://github.com/se7enxweb/synergy) and the old address redirects). From v3.4.61 it replaces
+se7enxweb/symfony, symfony/symfony and every symfony/* 3.4 component and keeps the Symfony\ namespaces, so it is a
+drop-in replacement.
 
 ## How it relates to Exponential
 
@@ -17,7 +21,7 @@ PHP 8 return types, nullable types, closure and reflection fixes.
 Install it with Composer (a project that already requires the platform pulls it in by itself):
 
 ```bash
-composer require se7enxweb/symfony
+composer require se7enxweb/synergy
 ```
 
 ## Counts by kind

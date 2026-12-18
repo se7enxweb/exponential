@@ -48,7 +48,7 @@ Aus dem GitHub-Profil von se7enxweb, wie zitiert unter [Was die Foundation finan
   Kerndokumentation, Schichten für GraphQL, REST und Solr, Community-Infrastruktur, Sicherheitshärtung der Zeta
   Components;
 - wer **7x** sponsert, finanziert „the company that keeps the lights on“: Releases, Patches für Zeta Components, die
-  LegacyBridge, den Symfony-Fork, den Datenbankübersetzer, den Spiegel des Schulungsbuchs.
+  LegacyBridge, den Symfony-Fork 7x Synergy, den Datenbankübersetzer, den Spiegel des Schulungsbuchs.
 
 Der Bereich für Sponsoren in dieser Hilfe erklärt es für Sponsoren: [Was Sponsoring finanziert](../sponsoren/was-sponsoring-finanziert.md).
 

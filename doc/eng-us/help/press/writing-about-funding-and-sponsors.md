@@ -46,7 +46,7 @@ From the se7enxweb GitHub profile, as quoted on [What the Foundation funds](../w
 - sponsoring the **Foundation** funds "the open-source project itself": core library maintenance, API and core
   documentation, GraphQL, REST and Solr layers, community infrastructure, Zeta Components security hardening;
 - sponsoring **7x** funds "the company that keeps the lights on": releases, Zeta Components patches, the LegacyBridge,
-  the Symfony fork, the database translator, the training book mirror.
+  the Symfony fork 7x Synergy, the database translator, the training book mirror.
 
 The sponsors section of this help explains it for sponsors: [What sponsorship funds](../sponsors/what-sponsorship-funds.md).
 
