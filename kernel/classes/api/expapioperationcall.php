@@ -44,7 +44,7 @@ class expApiOperationCall
 
     /**
      * @var string|null the If-Match header of a REST request ('' or null: none); an operation that keeps versions of
-     *      what it changes (a draft) refuses with 412 precondition_failed when it names none of them. GraphQL and the
+     *      what it changes (a draft) refuses with 412 conflict when it names none of them. GraphQL and the
      *      console send none.
      */
     public $ifMatch = null;

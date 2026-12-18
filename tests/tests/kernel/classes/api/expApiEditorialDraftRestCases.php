@@ -133,10 +133,10 @@ trait expApiEditorialDraftRestCases
         $draft = $this->operation( 'editorial.drafts.create', array( 'objectId' => $objectId ) );
         $stale = $this->lastCall->etag;
         $this->operation( 'editorial.drafts.update', array( 'objectId' => $objectId, 'version' => $draft['version'], 'fields' => self::nameField( 'Theirs' ) ) );
-        $this->assertSame( array( 412, 'precondition_failed' ),
+        $this->assertSame( array( 412, 'conflict' ),
                            $this->problemOf( 'editorial.drafts.update', array( 'objectId' => $objectId, 'version' => $draft['version'], 'fields' => self::nameField( 'Mine' ) ), 14, $stale ) );
         $this->assertSame( 'Theirs', $this->nameOf( $objectId, $draft['version'] ), 'the other save stays' );
-        $this->assertSame( array( 412, 'precondition_failed' ),
+        $this->assertSame( array( 412, 'conflict' ),
                            $this->problemOf( 'editorial.drafts.publish', array( 'objectId' => $objectId, 'version' => $draft['version'] ), 14, $stale ) );
         $this->assertSame( eZContentObjectVersion::STATUS_DRAFT, $this->versionsOf( $objectId )[$draft['version']], 'nothing was published' );
     }

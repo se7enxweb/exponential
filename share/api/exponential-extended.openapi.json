@@ -3,12 +3,12 @@
     "info": {
         "title": "Exponential content API",
         "description": "The content REST API of an Exponential site, generated from its content classes. Version 1 of the API; the build metadata of info.version is the schema hash.",
-        "version": "1.0.0+05e517475691",
+        "version": "1.0.0+31fe00d0c923",
         "license": {
             "name": "GPL-2.0-or-later",
             "identifier": "GPL-2.0-or-later"
         },
-        "x-exponential-schema-hash": "05e517475691"
+        "x-exponential-schema-hash": "31fe00d0c923"
     },
     "security": [
         {},
@@ -8248,7 +8248,7 @@
                     "editorial"
                 ],
                 "summary": "Writes field values into a draft of the requester, the same version (no new one); the fields not given keep their value (GraphQL updateDraft).",
-                "description": "The fields take the encoding of editorial.content.create (EditorialField). The rules are content/edit: the author of the draft who may edit the object in the language. With If-Match (the ETag of editorial.version, editorial.drafts.create or an earlier update): 412 precondition_failed when the draft changed since; nothing is written. The answer carries the new ETag. Optional: part of the feature set editorial; a site that has not switched it on (rest.ini [ApiOperationSettings] EnabledSetList[]) answers 404.",
+                "description": "The fields take the encoding of editorial.content.create (EditorialField). The rules are content/edit: the author of the draft who may edit the object in the language. With If-Match (the ETag of editorial.version, editorial.drafts.create or an earlier update): 412 conflict when the draft changed since; nothing is written. The answer carries the new ETag. Optional: part of the feature set editorial; a site that has not switched it on (rest.ini [ApiOperationSettings] EnabledSetList[]) answers 404.",
                 "requestBody": {
                     "required": true,
                     "content": {
@@ -8368,12 +8368,12 @@
                         }
                     },
                     "412": {
-                        "description": "A problem: precondition_failed.",
+                        "description": "A problem: conflict.",
                         "content": {
                             "application/problem+json": {
                                 "schema": {
                                     "$ref": "#/components/schemas/OperationProblem",
-                                    "description": "code: precondition_failed."
+                                    "description": "code: conflict."
                                 }
                             }
                         }
@@ -8754,7 +8754,7 @@
                     "editorial"
                 ],
                 "summary": "Publishes a draft of the requester through content/publish (its workflows, an approval or a wait-until-date event, apply).",
-                "description": "Optimistic concurrency: with expectedVersion, 409 conflict when another version than that one is published now; with If-Match (the ETag of the draft), 412 precondition_failed when the draft changed since it was read. Nothing is published then. Optional: part of the feature set editorial; a site that has not switched it on (rest.ini [ApiOperationSettings] EnabledSetList[]) answers 404.",
+                "description": "Optimistic concurrency: with expectedVersion, 409 conflict when another version than that one is published now; with If-Match (the ETag of the draft), 412 conflict when the draft changed since it was read. Nothing is published then. Optional: part of the feature set editorial; a site that has not switched it on (rest.ini [ApiOperationSettings] EnabledSetList[]) answers 404.",
                 "requestBody": {
                     "required": false,
                     "content": {
@@ -8855,12 +8855,12 @@
                         }
                     },
                     "412": {
-                        "description": "A problem: precondition_failed.",
+                        "description": "A problem: conflict.",
                         "content": {
                             "application/problem+json": {
                                 "schema": {
                                     "$ref": "#/components/schemas/OperationProblem",
-                                    "description": "code: precondition_failed."
+                                    "description": "code: conflict."
                                 }
                             }
                         }
@@ -26749,7 +26749,6 @@
                             "not_written",
                             "original_location_gone",
                             "parent_not_found",
-                            "precondition_failed",
                             "rate_limited",
                             "recipient_only",
                             "refused",
@@ -30533,7 +30532,7 @@
                 "name": "If-Match",
                 "in": "header",
                 "required": false,
-                "description": "The ETag of what the change is about, as the client read it: 412 precondition_failed when it changed since. Without it the change is not checked.",
+                "description": "The ETag of what the change is about, as the client read it: 412 conflict when it changed since. Without it the change is not checked.",
                 "schema": {
                     "type": "string"
                 }
@@ -30623,5 +30622,5 @@
         }
     },
     "x-exponential-api-version": 1,
-    "x-exponential-operations-hash": "eacf2bf236dc"
+    "x-exponential-operations-hash": "16e56be3fa03"
 }

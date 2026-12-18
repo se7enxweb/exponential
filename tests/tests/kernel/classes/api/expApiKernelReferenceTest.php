@@ -86,7 +86,7 @@ class expApiKernelReferenceTest extends PHPUnit\Framework\TestCase
         $this->assertArrayHasKey( 'expectedVersion', $publish['input']['properties'] );
         $this->assertTrue( $publish['conditional'] );
         $this->assertSame( array( 'conflict', 'not_a_draft' ), $publish['problems'][409] );
-        $this->assertSame( array( 'precondition_failed' ), $publish['problems'][412] );
+        $this->assertSame( array( 'conflict' ), $publish['problems'][412] );
         $this->assertTrue( $reference->operation( 'editorial.version' )['conditional'], 'the ETag If-Match compares is the one a read answers' );
         $schemas = $reference->schemas();
         foreach ( array( 'access.capabilities' => 'AccessCapabilities', 'access.check' => 'AccessChecks' ) as $id => $schema )

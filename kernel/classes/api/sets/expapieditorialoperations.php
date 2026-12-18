@@ -36,7 +36,7 @@
  *
  * Versions carry an ETag (draftTag(): the version, its status, its last change and every field value it holds):
  * editorial.version, editorial.drafts.create and editorial.drafts.update answer it, and editorial.drafts.update and
- * editorial.drafts.publish take it as If-Match (412 precondition_failed when the draft changed since it was read).
+ * editorial.drafts.publish take it as If-Match (412 conflict when the draft changed since it was read).
  * editorial.drafts.publish also takes expectedVersion, the published version the draft was read against: 409
  * conflict when another one is published now (GraphQL publishDraft's expectedVersion).
  *
@@ -316,7 +316,7 @@ class expApiEditorialOperations implements expApiOperationEventProvider
             array( 'id' => 'editorial.drafts.update', 'kind' => 'mutation', 'http' => array( 'PATCH', '/objects/{objectId}/versions/{version}' ),
                    'summary' => 'Writes field values into a draft of the requester, the same version (no new one); the fields not given keep their value (GraphQL updateDraft).',
                    'description' => 'The fields take the encoding of editorial.content.create (EditorialField). The rules are content/edit: the author of the draft who may edit the object in the language. '
-                                    . 'With If-Match (the ETag of editorial.version, editorial.drafts.create or an earlier update): 412 precondition_failed when the draft changed since; nothing is written. '
+                                    . 'With If-Match (the ETag of editorial.version, editorial.drafts.create or an earlier update): 412 conflict when the draft changed since; nothing is written. '
                                     . 'The answer carries the new ETag.',
                    'input' => $object( array( 'objectId' => $objectId, 'version' => $version,
                                               'fields' => array( 'type' => 'array', 'minItems' => 1, 'maxItems' => 200, 'items' => $ref( 'EditorialField' ) ),
@@ -325,7 +325,7 @@ class expApiEditorialOperations implements expApiOperationEventProvider
                                        array( 'objectId', 'version', 'fields' ) ),
                    'output' => $ref( 'EditorialVersion' ), 'policy' => array( 'content', 'edit' ), 'conditional' => true,
                    'problems' => array( 400 => array( 'bad_request' ), 403 => array( 'forbidden' ), 404 => array( 'not_found' ), 409 => array( 'not_a_draft' ),
-                                        412 => array( 'precondition_failed' ), 422 => array( 'invalid' ) ),
+                                        412 => array( 'conflict' ), 422 => array( 'invalid' ) ),
                    'handler' => array( __CLASS__, 'updateDraft' ) ) + $internal,
             array( 'id' => 'editorial.drafts.discard', 'kind' => 'mutation', 'http' => array( 'POST', '/objects/{objectId}/versions/{version}/discard' ),
                    'summary' => 'Discards a draft the requester may remove.',
@@ -358,14 +358,14 @@ class expApiEditorialOperations implements expApiOperationEventProvider
             array( 'id' => 'editorial.drafts.publish', 'kind' => 'mutation', 'http' => array( 'POST', '/objects/{objectId}/versions/{version}/publish' ),
                    'summary' => 'Publishes a draft of the requester through content/publish (its workflows, an approval or a wait-until-date event, apply).',
                    'description' => 'Optimistic concurrency: with expectedVersion, 409 conflict when another version than that one is published now; with If-Match '
-                                    . '(the ETag of the draft), 412 precondition_failed when the draft changed since it was read. Nothing is published then.',
+                                    . '(the ETag of the draft), 412 conflict when the draft changed since it was read. Nothing is published then.',
                    'input' => $object( array( 'objectId' => $objectId, 'version' => $version,
                                               'expectedVersion' => array( 'type' => 'integer', 'minimum' => 1,
                                                                           'description' => 'The version that was published when the draft was read (the content\'s currentVersion).' ) ),
                                        array( 'objectId', 'version' ) ),
                    'output' => $ref( 'EditorialScheduleResult' ), 'policy' => array( 'content', 'edit' ), 'conditional' => true,
                    'problems' => array( 403 => array( 'forbidden' ), 404 => array( 'not_found' ), 409 => array( 'conflict', 'not_a_draft' ),
-                                        412 => array( 'precondition_failed' ) ),
+                                        412 => array( 'conflict' ) ),
                    'handler' => array( __CLASS__, 'publishDraft' ) ) + $internal,
             array( 'id' => 'editorial.editing', 'http' => array( 'GET', '/objects/{objectId}/editing' ),
                    'summary' => 'Who is editing an object: its drafts changed in the last hour, by version, language and author id.',
@@ -715,12 +715,12 @@ class expApiEditorialOperations implements expApiOperationEventProvider
     }
 
     /**
-     * 412 precondition_failed when the If-Match of the request names another state of the version.
+     * 412 conflict when the If-Match of the request names another state of the version.
      */
     protected static function requireMatch( expApiOperationCall $call, eZContentObjectVersion $v )
     {
         if ( !self::ifMatchHolds( $call->ifMatch, self::draftTag( $v ) ) )
-            throw new expApiProblem( 412, 'The draft changed since it was read (If-Match): read it again and repeat the change.', 'precondition_failed' );
+            throw new expApiProblem( 412, 'The draft changed since it was read (If-Match): read it again and repeat the change.', 'conflict' );
     }
 
     public static function updateDraft( array $input, expApiOperationCall $call )

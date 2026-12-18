@@ -10,7 +10,7 @@
   `updateDraft` (audit, cache expiry, the mutation event), without the `DraftEditing` switch that GraphQL needs.
 - Added: Versions carry an ETag (the version, its status, its last change and every field value it holds).
   `editorial.version`, `editorial.drafts.create` and `editorial.drafts.update` answer it; `editorial.drafts.update`
-  and `editorial.drafts.publish` take it as `If-Match` and answer 412 `precondition_failed` when the draft changed
+  and `editorial.drafts.publish` take it as `If-Match` and answer 412 `conflict` when the draft changed
   since it was read. The contracts have the shared parameter `IfMatch` and the problem status 412.
 - Added: `editorial.drafts.publish` takes `expectedVersion`, the version published when the draft was read (as GraphQL
   `publishDraft`): 409 `conflict` with `currentVersion` when someone published another version first; nothing is

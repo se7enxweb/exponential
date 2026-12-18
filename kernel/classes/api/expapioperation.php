@@ -188,7 +188,7 @@ class expApiOperation
             'events' => isset( $descriptor['events'] ) ? array_values( array_map( 'strval', (array)$descriptor['events'] ) ) : array(),
             'access' => isset( $descriptor['access'] ) ? $descriptor['access'] : null,
             'problems' => $problems,
-            // the answer carries an ETag of what it is about; a change takes it as If-Match (412 precondition_failed)
+            // the answer carries an ETag of what it is about; a change takes it as If-Match (412 conflict)
             'conditional' => !empty( $descriptor['conditional'] ),
         ), array() );
     }

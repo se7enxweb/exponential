@@ -98,7 +98,7 @@ class expContentApiCoreOperationsTest extends PHPUnit\Framework\TestCase
             $this->assertArrayHasKey( '412', $publish['responses'] );
             $this->assertArrayHasKey( 'ETag', $operations['editorialVersion']['responses']['200']['headers'] );
             $this->assertArrayHasKey( 'currentVersion', $document['components']['schemas']['OperationProblem']['properties'] );
-            $this->assertContains( 'precondition_failed', $document['components']['schemas']['OperationProblem']['properties']['code']['enum'] );
+            $this->assertContains( 'conflict', $document['components']['schemas']['OperationProblem']['properties']['code']['enum'] );
         }
     }
 

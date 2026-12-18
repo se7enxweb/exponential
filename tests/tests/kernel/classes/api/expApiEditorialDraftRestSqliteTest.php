@@ -43,8 +43,7 @@ class expApiEditorialDraftRestSqliteTest extends PHPUnit\Framework\TestCase
         $handler = set_exception_handler( null );
         restore_exception_handler();
         // nothing here may ask the installation's database: a run without one (the DB-less suite) has none
-        $this->saved = array( 'db' => array_key_exists( 'eZDBGlobalInstance', $GLOBALS ) ? array( $GLOBALS['eZDBGlobalInstance'] ) : null, 'handler' => $handler,
-                              'user' => eZUser::currentUser() );
+        $this->saved = array( 'db' => array_key_exists( 'eZDBGlobalInstance', $GLOBALS ) ? array( $GLOBALS['eZDBGlobalInstance'] ) : null, 'handler' => $handler );
         $this->db = new eZSQLite3DB( array( 'server' => '', 'port' => false, 'user' => '', 'password' => '', 'database' => $this->dir . '/kernel.sqlite',
                                             'use_slave_server' => false, 'slave_server' => '', 'slave_port' => false, 'slave_user' => '',
                                             'slave_password' => '', 'slave_database' => '', 'socket' => false, 'charset' => 'utf-8',
@@ -76,8 +75,6 @@ class expApiEditorialDraftRestSqliteTest extends PHPUnit\Framework\TestCase
                 unset( $GLOBALS['eZDBGlobalInstance'] );
             else
                 $GLOBALS['eZDBGlobalInstance'] = $this->saved['db'][0];
-            if ( $this->saved['user'] instanceof eZUser )
-                eZUser::setCurrentlyLoggedInUser( $this->saved['user'], $this->saved['user']->attribute( 'contentobject_id' ), eZUser::NO_SESSION_REGENERATE );
             for ( $i = 0; $i < 5; $i++ )
             {
                 $now = set_exception_handler( null );

@@ -194,13 +194,13 @@ class expApiEditorialOperationsTest extends PHPUnit\Framework\TestCase
         $this->assertSame( expApiOperationCatalogue::REF . 'EditorialField', $update['input']['properties']['fields']['items']['$ref'] );
         $this->assertSame( expApiOperationCatalogue::REF . 'EditorialVersion', $update['output']['$ref'] );
         $this->assertSame( array( 400 => array( 'bad_request' ), 403 => array( 'forbidden' ), 404 => array( 'not_found' ), 409 => array( 'not_a_draft' ),
-                                  412 => array( 'precondition_failed' ), 422 => array( 'invalid' ) ), $update['problems'] );
+                                  412 => array( 'conflict' ), 422 => array( 'invalid' ) ), $update['problems'] );
         $this->assertTrue( $update['conditional'] );
         $publish = $catalogue->operation( 'editorial.drafts.publish' );
         $this->assertSame( array( 'type' => 'integer', 'minimum' => 1 ), array_intersect_key( $publish['input']['properties']['expectedVersion'], array( 'type' => 1, 'minimum' => 1 ) ) );
         $this->assertSame( array( 'objectId', 'version' ), $publish['input']['required'], 'expectedVersion stays optional' );
         $this->assertFalse( $catalogue->operation( 'editorial.drafts.discard' )['conditional'] );
-        $this->assertSame( array( 412, 'precondition_failed' ), array( ( new expApiProblem( 412, 'x' ) )->status, ( new expApiProblem( 412, 'x' ) )->problemCode ) );
+        $this->assertSame( array( 412, 'conflict' ), array( ( new expApiProblem( 412, 'x' ) )->status, ( new expApiProblem( 412, 'x' ) )->problemCode ) );
     }
 
     public function testTheETagOfAVersionAndIfMatch()
