@@ -9650,5 +9650,7 @@
     "anleitungen/haproxy/http2-und-http3.md": "guides/haproxy/http2-and-http3.md",
     "anleitungen/haproxy/sicherheit-logs-und-ueberwachung.md": "guides/haproxy/security-logging-and-monitoring.md",
     "anleitungen/haproxy/beispielkonfigurationen.md": "guides/haproxy/example-configurations.md",
-    "anleitungen/haproxy/fehlersuche-und-checkliste.md": "guides/haproxy/troubleshooting-and-checklist.md"
+    "anleitungen/haproxy/fehlersuche-und-checkliste.md": "guides/haproxy/troubleshooting-and-checklist.md",
+    "hilfe/dxp-entwickler/7x-synergy.md": "help/dxp-developers/7x-synergy.md",
+    "hilfe/dxp-entwickler/skeleton-v2-0-0-7-und-der-branch-5x.md": "help/dxp-developers/skeleton-v2-0-0-7-and-the-5x-branch.md"
 }
