@@ -258,7 +258,9 @@ Never run an installer over an existing site.
 2. **When something goes wrong**: [When something goes wrong](help/when-something-goes-wrong.md) and the table in
    [12. Troubleshooting](INSTALL.md#12-troubleshooting). Errors are written to `var/log/error.log`.
 3. **The community**: the [forums](https://share.exponential.earth/forums) and the
-   [Telegram chat](https://t.me/exponentialcms); every channel is in [Exponential Community](COMMUNITY.md).
+   [Telegram chat](https://t.me/exponentialcms); every channel is in [Exponential Community](COMMUNITY.md). The
+   project sites and the regional portals for the Americas, Africa, Europe and Asia are introduced in
+   [Exponential World](EXPONENTIAL_WORLD.md).
 4. **Support**: volunteer and commercial support, and how to ask a question that gets answered, in
    [Getting Support](SUPPORT.md).
 5. **Bugs and security**: the [issue tracker](https://issues.exponential.earth); security problems privately to
@@ -271,3 +273,4 @@ Never run an installer over an existing site.
 - [Help for editors and users](help/README.md)
 - [The learning path of the guides](guides/README.md)
 - [Glossary](glossary.md)
+- [Exponential World](EXPONENTIAL_WORLD.md): the websites of the Exponential network

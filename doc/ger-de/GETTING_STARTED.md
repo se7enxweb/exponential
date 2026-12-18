@@ -272,7 +272,9 @@ Führen Sie nie ein Installationsprogramm über eine bestehende Website aus.
 2. **Wenn etwas schiefgeht**: [Wenn etwas schiefgeht](hilfe/wenn-etwas-schiefgeht.md) und die Tabelle in
    [12. Fehlerbehebung](INSTALL.md#12-troubleshooting). Fehler stehen in `var/log/error.log`.
 3. **Die Community**: die [Foren](https://share.exponential.earth/forums) und der
-   [Telegram-Chat](https://t.me/exponentialcms); jeder Kanal steht in [Exponential Community](COMMUNITY.md).
+   [Telegram-Chat](https://t.me/exponentialcms); jeder Kanal steht in [Exponential Community](COMMUNITY.md). Die
+   Websites des Projekts und die regionalen Portale für Amerika, Afrika, Europa und Asien stellt
+   [Exponential World](EXPONENTIAL_WORLD.md) vor.
 4. **Unterstützung**: ehrenamtliche und kommerzielle Unterstützung und wie man eine Frage stellt, die beantwortet
    wird, in [Unterstützung erhalten](SUPPORT.md).
 5. **Fehler und Sicherheit**: der [Issue-Tracker](https://issues.exponential.earth); Sicherheitsprobleme vertraulich
@@ -285,3 +287,4 @@ Führen Sie nie ein Installationsprogramm über eine bestehende Website aus.
 - [Hilfe für Redakteure und Benutzer](hilfe/README.md)
 - [Der Lernpfad der Anleitungen](anleitungen/README.md)
 - [Glossar](glossar.md)
+- [Exponential World](EXPONENTIAL_WORLD.md): die Websites des Exponential-Netzwerks
