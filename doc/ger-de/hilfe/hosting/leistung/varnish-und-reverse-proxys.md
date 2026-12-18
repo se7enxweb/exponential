@@ -149,6 +149,7 @@ curl -s -o /dev/null -w '%{redirect_url}\n' -H 'X-Forwarded-Proto: https' http:/
 
 ## Verwandte Seiten
 
+- [HAProxy vor Exponential](../../../anleitungen/haproxy/README.md)
 - [Velocity neben Apache oder nginx](../server/velocity-neben-apache-oder-nginx.md)
 - [HTTP-Cache-Header](http-cache-header.md)
 - [CDN](cdn.md)

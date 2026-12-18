@@ -166,6 +166,7 @@ Die Adresse `192.0.2.10` oben ist eine Adresse für Dokumentation; verwenden Sie
 
 ## Verwandte Seiten
 
+- [HAProxy vor Exponential](../../../anleitungen/haproxy/README.md): der Load Balancer für mehrere Knoten, Schritt für Schritt
 - [Clustering und gemeinsamer Speicher](clustering-und-gemeinsamer-speicher.md)
 - [Ein Hosting-Modell wählen](../modelle/ein-hosting-modell-waehlen.md), [Kubernetes](../modelle/kubernetes.md)
 - [Velocity neben Apache oder nginx](../server/velocity-neben-apache-oder-nginx.md)

@@ -140,6 +140,7 @@ holds the records that make it trusted:
 
 ## Related pages
 
+- [HAProxy in front of Exponential](../haproxy/README.md): the same cluster behind your own load balancer
 - [Clustering overview](../../features/6.0/clustering-overview.md)
 - [Clustering and shared storage (hosting)](../../help/hosting/operations/clustering-and-shared-storage.md)
 - [Health checks and uptime (hosting)](../../help/hosting/operations/health-checks-and-uptime.md)

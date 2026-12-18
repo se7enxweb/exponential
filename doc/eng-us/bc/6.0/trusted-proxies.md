@@ -176,6 +176,13 @@ an address and is ignored.
 - Make sure the origin cannot be reached around the load balancer (firewall, security group), or a visitor talks to
   PHP directly and the kernel, correctly, ignores the headers.
 
+### HAProxy
+
+With TLS passthrough HAProxy passes the visitor in the PROXY protocol and the web server restores it; with TLS
+termination HAProxy sets `X-Forwarded-Proto` and appends to `X-Forwarded-For`, and its address goes into the list. The
+guide [HAProxy in front of Exponential](../../guides/haproxy/proxy-protocol-and-client-addresses.md) has both, with
+Velocity, Cloudflare and Exponential Platform.
+
 ## Checking it
 
 With the site reachable directly (no proxy), a visitor's headers must change nothing:
