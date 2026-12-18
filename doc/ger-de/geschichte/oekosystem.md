@@ -101,7 +101,7 @@ Die Geschichte umfasst 6556 Änderungen des Änderungsverzeichnisses in 53 Repos
 
 | Repository | Was es ist | Was Anwender davon haben | Änderungen (eigene / gesamt) |
 |---|---|---|---|
-| [symfony](oekosystem/symfony.md) | Fork des Frameworks Symfony 3.4, aufgeteilt in se7enxweb/symfony. | Rückgabetypen für PHP 8, Nullable-Typen, Korrekturen für Closures und Reflection. | 18 / 18 |
+| [symfony](oekosystem/symfony.md) | 7x Synergy: der Fork des Frameworks Symfony 3.4, se7enxweb/synergy (früher se7enxweb/symfony). | Rückgabetypen für PHP 8, Nullable-Typen, Korrekturen für Closures und Reflection. | 18 / 18 |
 | [twig](oekosystem/twig.md) | Fork von Twig 2.x (ersetzt twig/twig). | Templates werden unter PHP 8.4 und 8.5 ohne Deprecation-Meldungen dargestellt. | 9 / 15 |
 | [DoctrineBundle](oekosystem/DoctrineBundle.md) | Fork des Symfony DoctrineBundle 1.5. | Der alte Stack lässt sich auf aktuellem PHP installieren. | 2 / 2 |
 | [PHP-Parser](oekosystem/PHP-Parser.md) | Fork der Linie 0.9 von PHP-Parser (ersetzt nikic/php-parser 0.9.5). | Alte Werkzeuge können PHP-8-Code parsen. | 2 / 2 |

@@ -101,7 +101,7 @@ The history covers 6556 ledger changes in 53 repositories since December 2023. 1
 
 | Repository | What it is | What a user gets | Changes (own / total) |
 |---|---|---|---|
-| [symfony](ecosystem/symfony.md) | Fork of the Symfony 3.4 framework split into se7enxweb/symfony. | PHP 8 return types, nullable types, closure and reflection fixes. | 18 / 18 |
+| [symfony](ecosystem/symfony.md) | 7x Synergy: the fork of the Symfony 3.4 framework, se7enxweb/synergy (formerly se7enxweb/symfony). | PHP 8 return types, nullable types, closure and reflection fixes. | 18 / 18 |
 | [twig](ecosystem/twig.md) | Fork of Twig 2.x (replaces twig/twig). | Templates render without deprecations on PHP 8.4 and 8.5. | 9 / 15 |
 | [DoctrineBundle](ecosystem/DoctrineBundle.md) | Fork of Symfony DoctrineBundle 1.5. | Old stack installs on current PHP. | 2 / 2 |
 | [PHP-Parser](ecosystem/PHP-Parser.md) | Fork of the PHP-Parser 0.9 line (replaces nikic/php-parser 0.9.5). | Old tooling parses PHP 8 code. | 2 / 2 |
