@@ -54,9 +54,9 @@ on SQLite and it runs on every database Exponential supports.
 |---|---|---|---|---|---|---|---|
 | Exponential 6 | `se7enxweb/exponential` (`ezpublish-legacy`) | Exponential 6 | none | 8.0 to 8.6; 7.4 usable without support | yes | through the site packages | `v6.0.14` (7 June 2026); 6.0.15 in development |
 | Exponential Platform Legacy | `se7enxweb/exponential-platform-legacy` (`project`) | Symfony platform + Exponential 6 | 3.4, 5.4 or 7.4 by line | by line, 7.4 to 8.6 | on the 4.6 and 5.0 lines | platform installer | `v2.5.0.10`, `v3.3.44.14`, `v4.6.23.9`, `v5.0.3.7` |
-| Exponential Platform Nexus | `se7enxweb/exponential-platform-nexus` (`project`) | Symfony platform, + Exponential 6 on the older lines | 3.4, 5.4 or 7.4 by line | by line, 8.0 to 8.6 | yes | yes (media site) | `1.0.0.11`, `v1.1.0.14`, `v1.2.0.5`, `1.3.0.11` |
+| Exponential Platform Nexus | `se7enxweb/exponential-platform-nexus` (`project`) | Symfony platform + Exponential 6 (on 1.3.0.x from 1.3.0.12, through Legacy Bridge 5) | 3.4, 5.4 or 7.4 by line | by line, 8.0 to 8.6 (1.3.0.x: 8.4 to 8.6) | yes | yes (media site) | `1.0.0.11`, `v1.1.0.14`, `v1.2.0.5`, `1.3.0.12` (18 December 2026) |
 | CJW Exponential Platform Nexus | `se7enxweb/cjw-exponential-platform-nexus` (`project`) | as Nexus 1.0.0.x | 3.4 | as Nexus 1.0.0.x | yes | yes (CJW) | `1.0.0.16` |
-| Exponential Platform DXP | `se7enxweb/exponential-platform-dxp-skeleton` (`project`) on the metapackage `se7enxweb/exponential-platform-dxp` | Symfony platform v5 | 7.4 | 8.3 or later | no editor | platform installer | skeleton `v2.0.0.4`, metapackage `v0.0.0.4` |
+| Exponential Platform DXP | `se7enxweb/exponential-platform-dxp-skeleton` (`project`) on the metapackage `se7enxweb/exponential-platform-dxp` | Symfony platform v5 | 7.4 | 8.3 or later | no editor | platform installer | skeleton `v2.0.0.6`, metapackage `v0.0.0.5` (18 December 2026) |
 | Exponential Platform 3.2.9 | `se7enxweb/exponential-platform` (`project`) | eZ Platform 3.2 kernel | 5.x | 7.3, 8.1 to 8.4 | no | platform installer | `v3.2.9` (28 September 2025) |
 | Exponential Basic | `se7enxweb/exponentialbasic` (`project`) | Exponential Basic (2.x line) | none | 8.2 or later | no | its own | `v2.4.0.4` |
 
@@ -129,7 +129,8 @@ There is one line per Symfony platform generation. You choose the line; each has
 ## 5. Exponential Platform Nexus
 
 **What it is.** A finished website project: the Symfony platform with the Netgen media site (its site bundle, designs
-and demo content), Exponential Layouts, Tags and the Netgen site API, and on the older lines Exponential 6 next to it.
+and demo content), Exponential Layouts, Tags and the Netgen site API, with Exponential 6 next to it on every line
+(on 1.3.0.x since 1.3.0.12).
 Repository: [se7enxweb/exponential-platform-nexus](https://github.com/se7enxweb/exponential-platform-nexus); its own book
 (`doc/book/`) covers every line in detail, and [Exponential Platform Nexus: a finished site in minutes](features/6.0/platform-nexus-starter.md)
 is the overview here.
@@ -142,7 +143,7 @@ administration in minutes, and then change it into their own.
 | 1.0.0.x | eZ Platform 2.5 | 3.4 | 8.1 or later in practice (the kernel's minimum); Composer with `--ignore-platform-req=php+` | yes | `1.0.0.11` |
 | 1.1.0.x | eZ Platform 3.3 | 5.4 | 8.0 or later, 8.5 recommended | yes | `v1.1.0.14` |
 | 1.2.0.x | Ibexa Open Source 4.6 | 5.4 | 8.2 or later, 8.5 recommended | yes | `v1.2.0.5` |
-| 1.3.0.x (current) | Platform v5 (DXP 5 OSS) with Exponential Layouts 2, SQLite as the zero-configuration default | 7.4 | 8.4 or later | no | `1.3.0.11` |
+| 1.3.0.x (current) | Platform v5 (DXP 5 OSS) with Exponential Layouts 2, SQLite as the zero-configuration default | 7.4 | 8.4 to 8.6 | yes, since `1.3.0.12`: Legacy Bridge 5 (`^5.0.15`) and the v5 database translator 1.0.2 ([Nexus dual kernel](help/dxp-developers/nexus-dual-kernel/README.md)) | `1.3.0.12` |
 
 The default branch `master` carries upstream-style `v2.5.0.x` tags (up to `v2.5.0.9`); it is not a Nexus line and not
 the `1.0.0.x` branch, so never install from it. Start new projects on 1.3.0.x.
@@ -150,7 +151,7 @@ the `1.0.0.x` branch, so never install from it. Start new projects on 1.3.0.x.
 - **Databases** (the book, chapter 2): MySQL 8.0+, MariaDB 10.3+, PostgreSQL 14+ or SQLite 3.35+ on 1.1.0.x to 1.3.0.x;
   MySQL 5.7+ or MariaDB 10.2+, PostgreSQL and SQLite on 1.0.0.x (the eZ Platform 2.5 generation).
 - **Install.** Clone the branch and check out the newest tag of the line, or use `composer create-project` and **always
-  give a version** (for example `se7enxweb/exponential-platform-nexus:1.3.0.11`): without one, Composer installs the
+  give a version** (for example `se7enxweb/exponential-platform-nexus:1.3.0.12`): without one, Composer installs the
   upstream Netgen media site, which Packagist lists under the same name.
 - **Flavors.**
   - **CJW Exponential Platform Nexus** ([se7enxweb/cjw-exponential-platform-nexus](https://github.com/se7enxweb/cjw-exponential-platform-nexus),
@@ -158,7 +159,8 @@ the `1.0.0.x` branch, so never install from it. Start new projects on 1.3.0.x.
   - **CJW Exponential Platform Nexus Starter** ([se7enxweb/cjw-exponential-platform-nexus-starter](https://github.com/se7enxweb/cjw-exponential-platform-nexus-starter),
     newest tag `1.0.0.7`): a ready-to-run copy tuned for SQLite. Install it with `git clone`.
   - **Exponential Platform Nexus Starter** ([se7enxweb/exponential-platform-nexus-starter](https://github.com/se7enxweb/exponential-platform-nexus-starter),
-    tag `1.0.0.0`): the Platform v5 site as a repository of its own, PHP 8.4 or later, "Currently In Public Beta" in its
+    tag `1.0.0.0`): the Platform v5 site as a repository of its own, without the Exponential 6 kernel, PHP 8.4 or
+    later, "Currently In Public Beta" in its
     description. Install it with `git clone`.
 
 ## 6. Exponential Platform DXP
@@ -246,7 +248,8 @@ changed.
 | An older eZ Publish or Exponential site | Exponential 6 | [Upgrading from an older version](INSTALL.md#11-upgrading-from-an-older-version) and [Updating](UPDATE.md) |
 | Exponential 6 | Exponential Platform Legacy | the same database and `ezpublish_legacy/`, connected through the [legacy bridge](features/6.0/legacy-bridge.md) |
 | Legacy or Nexus, one line | the next line | one generation at a time, following the README of the target branch; for Nexus, chapter 11 of its book ("upgrading between lines") |
-| Exponential Platform Legacy 5.0 or Nexus 1.3.0.x | Exponential Platform DXP v5 | the same Platform v5 kernel, without the Exponential 6 kernel |
+| Exponential Platform Legacy 5.0 or Nexus 1.3.0.x | Exponential Platform DXP v5 | the same Platform v5 kernel; the DXP runs it without the Exponential 6 kernel |
+| Nexus 1.3.0.11 | Nexus 1.3.0.12 | the same database; add the Exponential 6 kernel ([Upgrading Nexus 1.3.0.11 to 1.3.0.12](help/dxp-developers/nexus-dual-kernel/upgrading-nexus-1-3-0-11-to-1-3-0-12.md)) |
 
 A move never happens by itself: back up the database and `var/` first, and test on a copy.
 
@@ -266,11 +269,11 @@ A move never happens by itself: back up the database and `var/` first, and test 
 | Question or symptom | Answer |
 |---|---|
 | Does Exponential Platform DXP have a layouts editor? | No. It ships no layouts editor, approval workflow, scheduler or Exponential 6 kernel. Choose Nexus, or Legacy 4.6 or 5.0, for Exponential Layouts. |
-| `composer create-project se7enxweb/exponential-platform-nexus` installed a project named `netgen/media-site` | It ran without a version and installed the upstream media site. Start again with a version, for example `:1.3.0.11`. |
+| `composer create-project se7enxweb/exponential-platform-nexus` installed a project named `netgen/media-site` | It ran without a version and installed the upstream media site. Start again with a version, for example `:1.3.0.12`. |
 | Composer refuses the 2.5 generation on a current PHP | Use `--ignore-platform-req=php+` as the README says; never switch off Composer's security blocking. |
 | A Nexus or Legacy tag is missing on Packagist | Five-part tags (`v1.0.0.0.3`, `1.3.0.0.0`) exist only in Git. Install them from a clone. |
 | Exponential Layouts is missing on Legacy 5.0 | It is added only on PHP 8.4 and later, and not when `EXP_WITHOUT_NETGEN_LAYOUTS=1` is set. |
-| Nexus 1.3.0.x has no `/legacy_admin/` | That line runs Platform v5 without the Exponential 6 kernel. Use 1.2.0.x or earlier for both. |
+| Nexus 1.3.0.11 or earlier 1.3.0.x releases have no `/legacy_admin/` | The Exponential 6 kernel is part of 1.3.0.x from 1.3.0.12 on. Upgrade ([Upgrading Nexus 1.3.0.11 to 1.3.0.12](help/dxp-developers/nexus-dual-kernel/upgrading-nexus-1-3-0-11-to-1-3-0-12.md)) and open `/legacy_admin/`. |
 | Which PHP for Exponential 6? | The newest you can run, 8.5 included; 8.0 is the oldest supported. Composer chooses the matching floor line by itself. |
 | Can I use my site package on a Symfony distribution? | No. Site packages are for the Exponential 6 installers; the platforms install their content with their own commands. |
 | Is "Legacy" old software? | No. It is the Exponential 6 kernel running next to a Symfony platform, and both are maintained. |

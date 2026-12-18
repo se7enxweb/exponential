@@ -42,9 +42,11 @@ Aus der `composer.json` und der `composer.lock` jedes Branches und Tags
 | 1.0.0.x | Stack von eZ Platform 2.5, Symfony 3.4, PHP 7.1.3 bis 8.5 | ja |
 | 1.1.0.x | Generation 3.3, Symfony 5.4, PHP `^8.0` | ja |
 | 1.2.0.x | Generation 4.6, Symfony 5.4, PHP 8.2 oder neuer | ja |
-| 1.3.0.x (aktuell) und der v5-Starter | Platform v5 (DXP 5 OSS), Exponential Layouts 2, SQLite als Standard, Symfony 7.4, PHP 8.4 oder neuer | **nein** |
+| 1.3.0.x (aktuell) | Platform v5 (DXP 5 OSS), Exponential Layouts 2, SQLite als Standard, Symfony 7.4, PHP 8.4 bis 8.6 | ja, seit 1.3.0.12: Legacy Bridge 5 und der v5-Datenbank-Übersetzer |
+| der v5-Starter | Platform v5 (DXP 5 OSS), Exponential Layouts 2, SQLite als Standard, Symfony 7.4, PHP 8.4 oder neuer | **nein** |
 
-Ein Bundle, das "Exponential 6 inklusive" verspricht, darf nicht auf 1.3.0.x oder dem v5-Starter gebaut werden.
+Ein Bundle, das "Exponential 6 inklusive" verspricht, baut auf jeder Nexus-Linie auf (auf 1.3.0.x ab 1.3.0.12), nicht
+auf dem v5-Starter ([Nexus mit zwei Kerneln](../dxp-entwickler/nexus-zwei-kernel/README.md)).
 
 ## Versionsfallen
 

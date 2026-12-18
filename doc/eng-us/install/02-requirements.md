@@ -116,6 +116,19 @@ installation on all involved prod/dev machines is required". The reason is that 
 as bits of one integer. The PHP packages of the current Linux distributions are 64-bit builds; on PHP 8.5,
 `php -i | grep "Integer Size"` prints `PHP Integer Size => 64 bits` on such a build.
 
+### Exponential 6 inside a platform distribution
+
+When the Exponential 6 kernel runs inside a Symfony platform distribution, the distribution's own PHP range applies,
+because both kernels share one PHP. As of the releases of 18 December 2026:
+
+| Distribution and line | PHP | Exponential 6 kernel through |
+|---|---|---|
+| Exponential Platform Nexus 1.3.0.x (1.3.0.12) | 8.4 to 8.6 | Legacy Bridge 5 and the v5 database translator ([Nexus dual kernel](../help/dxp-developers/nexus-dual-kernel/README.md)) |
+| Exponential Platform Nexus 1.0.0.x to 1.2.0.x, Exponential Platform Legacy | by line | the legacy bridge of the line ([Distributions](../DISTRIBUTIONS.md)) |
+| Exponential Platform DXP 4.6 with the Legacy Bridge | 8.0 to 8.6 | Legacy Bridge 4.x (v4.0.0.8, with a session handler for PHP 8.6) |
+
+The full table per line is in [The Exponential Platform line](../help/ecosystem/products/the-platform-line.md#php-ranges-per-line).
+
 ### Command line and web PHP
 
 Exponential uses PHP twice: the web server's PHP (PHP-FPM, mod_php or Velocity's workers) serves pages, and the
