@@ -50,6 +50,24 @@ class expRestWellKnown
     }
 
     /**
+     * Whether a request address is a well-known URI the REST kernel decides on: /.well-known/<name>, one path segment
+     * of the name form. index.php hands such an address to the REST kernel, as .htaccess_root does, without reading
+     * the map: an extension's Map[] lines (settings/rest.ini.append.php of the extension) are only read once the
+     * kernel has activated the extensions, so a check of the map there saw the kernel's own names only.
+     *
+     * @param mixed $uri the request address (path with an optional query)
+     * @return bool
+     */
+    public static function isWellKnownAddress( $uri )
+    {
+        if ( !is_string( $uri ) )
+            return false;
+        $path = (string)parse_url( $uri, PHP_URL_PATH );
+        if ( strncmp( $path, self::PREFIX, strlen( self::PREFIX ) ) !== 0 )
+            return false;
+        return (bool)preg_match( self::NAME_PATTERN, substr( $path, strlen( self::PREFIX ) ) );
+    }
+    /**
      * rest.ini [WellKnownSettings] Map[].
      *
      * @param eZINI|object|null $restINI
