@@ -19,7 +19,7 @@ type: help
   `6.0.x-dev`, the Platform 6 kernel synced with upstream Ibexa Open Source 6.0 into the se7enxweb forks.
 - **Symfony 8.** The framework packages require `^8.1`; with them `symfony/monolog-bundle` `^4.0` and
   `doctrine/doctrine-bundle` `^3.1`.
-- **PHP {{PHP_RANGE}}.**
+- **PHP 8.3 to 8.7.**
 - **Recipes.** The `6.0` slot of `se7enxweb/sevenx-recipes` ([The recipes 6.0 slot](the-recipes-6-0-slot.md)).
 - **Tested in CI**: {{CI_MATRIX}}.
 

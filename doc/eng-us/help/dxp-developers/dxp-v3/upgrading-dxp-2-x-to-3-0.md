@@ -27,7 +27,7 @@ Platform 6 on Symfony 8. The upgrade is a major one, for the framework and for t
 ## Before you start
 
 - **Update within 2.x first**, to `v2.0.0.6` ([Updating the DXP](../updating-dxp.md)).
-- **PHP {{PHP_RANGE}}** on the web server and on the command line.
+- **PHP 8.3 to 8.7** on the web server and on the command line.
 - **A backup** of the database, `var/`, `public/var/` and the project files.
 - **Your own code**: bundles, event subscribers and Twig extensions of your project must support Symfony 8. Run
   `composer why-not symfony/framework-bundle 8.1` to list the packages that hold the update back.
