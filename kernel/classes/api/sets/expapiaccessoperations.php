@@ -41,31 +41,46 @@ class expApiAccessOperations implements expApiOperationProvider
 
     public function schemas()
     {
-        $bool = array( 'type' => 'boolean' );
-        $strings = array( 'type' => 'array', 'items' => array( 'type' => 'string' ) );
+        $bool = function ( $description ) { return array( 'type' => 'boolean', 'description' => $description ); };
+        $strings = function ( $description ) { return array( 'type' => 'array', 'description' => $description, 'items' => array( 'type' => 'string' ) ); };
         return array(
-            'AccessNode' => array( 'type' => 'object',
+            'AccessNode' => array( 'type' => 'object', 'additionalProperties' => false,
+                                   'description' => 'What the requester may do with one node. A node the requester may not read, or that does not exist, '
+                                                    . 'answers read: false and every other member false or empty, so the two cannot be told apart.',
                                    'required' => array( 'nodeId', 'read', 'edit', 'remove', 'hide', 'move', 'addLocation', 'removeLocation', 'create', 'createClasses',
                                                         'editLanguages', 'createLanguages', 'diff' ),
                                    'properties' => array(
-                                       'nodeId' => array( 'type' => 'integer' ),
-                                       'read' => $bool, 'edit' => $bool, 'remove' => $bool, 'hide' => $bool,
-                                       'move' => array( 'type' => 'boolean', 'description' => 'Move it away (where to is checked per target).' ),
-                                       'addLocation' => $bool, 'removeLocation' => $bool,
-                                       'create' => array( 'type' => 'boolean', 'description' => 'Create something below it.' ),
-                                       'createClasses' => array( 'type' => 'array', 'description' => 'The classes the requester may create below it (identifiers).', 'items' => array( 'type' => 'string' ) ),
-                                       'editLanguages' => array( 'type' => 'array', 'description' => 'The languages of the content the requester may edit (locales).', 'items' => array( 'type' => 'string' ) ),
-                                       'createLanguages' => array( 'type' => 'array', 'description' => 'The languages the requester may add a translation in.', 'items' => array( 'type' => 'string' ) ),
-                                       'diff' => array( 'type' => 'boolean', 'description' => 'Compare its versions.' ) ) ),
-            'AccessCapabilities' => array( 'type' => 'object', 'required' => array( 'signedIn', 'nodes' ),
-                                           'properties' => array( 'signedIn' => $bool,
-                                                                  'nodes' => array( 'type' => 'array', 'items' => array( '$ref' => '#/components/schemas/AccessNode' ) ) ) ),
-            'AccessResult' => array( 'type' => 'object', 'required' => array( 'module', 'function', 'access' ),
-                                     'properties' => array( 'module' => array( 'type' => 'string' ), 'function' => array( 'type' => 'string' ),
+                                       'nodeId' => array( 'type' => 'integer', 'description' => 'The node asked for.' ),
+                                       'read' => $bool( 'Read it (content/read with its limitations).' ),
+                                       'edit' => $bool( 'Edit its content (content/edit).' ),
+                                       'remove' => $bool( 'Remove it (content/remove).' ),
+                                       'hide' => $bool( 'Hide and reveal it (content/hide).' ),
+                                       'move' => $bool( 'Move it away (content/move; where to is checked per target).' ),
+                                       'addLocation' => $bool( 'Place its content at one more location.' ),
+                                       'removeLocation' => $bool( 'Remove this location of its content.' ),
+                                       'create' => $bool( 'Create something below it: true exactly when createClasses is not empty.' ),
+                                       'createClasses' => $strings( 'The identifiers of the classes the requester may create below it (content/create with its class and parent class limitations); empty when none.' ),
+                                       'editLanguages' => $strings( 'The locales of the translations of its content the requester may edit (eng-GB ...).' ),
+                                       'createLanguages' => $strings( 'The locales the requester may add a translation of its content in.' ),
+                                       'diff' => $bool( 'Compare the versions of its content (content/diff).' ) ) ),
+            'AccessCapabilities' => array( 'type' => 'object', 'additionalProperties' => false,
+                                           'description' => 'The answer of access.capabilities: one item per node asked for, in the order asked, each node once.',
+                                           'required' => array( 'signedIn', 'nodes' ),
+                                           'properties' => array( 'signedIn' => $bool( 'The request runs as a signed-in user (false: the anonymous user).' ),
+                                                                  'nodes' => array( 'type' => 'array', 'description' => 'One per distinct node id asked for, in the order of nodeIds.',
+                                                                                    'items' => array( '$ref' => '#/components/schemas/AccessNode' ) ) ) ),
+            'AccessResult' => array( 'type' => 'object', 'additionalProperties' => false,
+                                     'description' => 'Whether the requester holds one module function.',
+                                     'required' => array( 'module', 'function', 'access' ),
+                                     'properties' => array( 'module' => array( 'type' => 'string', 'description' => 'The module asked for (content).' ),
+                                                            'function' => array( 'type' => 'string', 'description' => 'The function asked for (create).' ),
                                                             'access' => array( 'type' => 'string', 'enum' => array( 'yes', 'limited', 'no' ),
-                                                                               'description' => 'limited: by sections, subtrees, classes or the like, which are not answered.' ) ) ),
-            'AccessChecks' => array( 'type' => 'object', 'required' => array( 'items' ),
-                                     'properties' => array( 'items' => array( 'type' => 'array', 'items' => array( '$ref' => '#/components/schemas/AccessResult' ) ) ) ),
+                                                                               'description' => 'yes: without limitations; limited: by sections, subtrees, classes or the like, which are not answered; no: not at all, also for a module or function that does not exist.' ) ) ),
+            'AccessChecks' => array( 'type' => 'object', 'additionalProperties' => false,
+                                     'description' => 'The answer of access.check: one item per module/function pair asked for, in the order asked, each pair once.',
+                                     'required' => array( 'items' ),
+                                     'properties' => array( 'items' => array( 'type' => 'array', 'description' => 'One per distinct pair of functions, in its order.',
+                                                                              'items' => array( '$ref' => '#/components/schemas/AccessResult' ) ) ) ),
         );
     }
 

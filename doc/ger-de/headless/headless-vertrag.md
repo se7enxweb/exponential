@@ -77,10 +77,15 @@ Der Vertrag, den eine Anfrage liest, ist der Vertrag dessen, was sie lesen darf:
 
 Die Verträge haben keine Inhaltsklassen und gibt es in zwei Größen, beide von `exp:api:openapi:export` erzeugt:
 
-- **core** (`share/api/exponential-core.openapi.json`, etwa 210 KB): die Inhalts-API und, seit 6.0.15, die
+- **core** (`share/api/exponential-core.openapi.json`, etwa 300 KB): die Inhalts-API und, seit 6.0.15, die
   Operationen der [Funktionsbereiche](funktionsbereiche.md), mit denen eine App bearbeitet (`editorial`: Entwürfe,
   Versionen, Veröffentlichen, Freigaben; `media`: Uploads; `access`). Jeder Client wird daraus generiert, auch die für
   kleine Plattformen.
+  Eine App bearbeitet einen Entwurf an Ort und Stelle (`PATCH .../editorial/objects/{objectId}/versions/{version}`,
+  die Feldkodierung von `editorial.content.create`), prüft ihn mit `If-Match` gegen das gelesene `ETag` (412, wenn er
+  sich geändert hat) und veröffentlicht mit `expectedVersion` (409, wenn zuerst eine andere Version veröffentlicht
+  wurde): [Versionen und redaktionelle Arbeit](versionen-und-redaktion.md). Die Antworten von `access.capabilities`
+  und `access.check` sind Element für Element beschrieben ([Zugriff](zugriff.md)).
 - **extended** (`share/api/exponential-extended.openapi.json`, etwa 1,1 MB): der Kern und jeder weitere
   Funktionsbereich des Kernels (Benachrichtigungen, Benutzer, Cache, Health, Konto, Analysen ...), mit denselben
   Schemas.

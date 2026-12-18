@@ -184,6 +184,8 @@ class expApiOperationRestController extends expContentApiRestController
         $call = new expApiOperationCall( $operation, $user, $key, $this->public, expApiOperationCall::TRANSPORT_REST, $this->context->baseUrl );
         // the REST layer signs in by a header only (a key or an OAuth token), never by a session cookie
         $call->bearer = $this->signedIn;
+        // a change of something with an ETag (a draft) is checked against If-Match by its handler
+        $call->ifMatch = isset( $_SERVER['HTTP_IF_MATCH'] ) ? (string)$_SERVER['HTTP_IF_MATCH'] : null;
         try
         {
             $answer = $catalogue->run( $operation['id'], $input, $call );
@@ -193,12 +195,14 @@ class expApiOperationRestController extends expContentApiRestController
             return $this->problemOf( $problem );
         }
         $body = self::encode( $answer );
+        // the ETag of what the answer is about, when the handler gave one (a draft); else the one of the body
+        $etag = $call->etag !== null ? array( 'ETag' => (string)$call->etag ) : array();
         if ( $operation['kind'] === 'query' )
-            return $this->answer( $body, 'application/json; charset=UTF-8', $call->cacheTags() );
+            return $this->answer( $body, 'application/json; charset=UTF-8', $call->cacheTags(), $etag );
         $result = new ezpRestMvcResult();
         $result->status = new expContentApiRestResponse( 200, $body, array( 'Content-Type' => 'application/json; charset=UTF-8',
                                                                             'Cache-Control' => 'private, no-store',
-                                                                            'X-Exponential-Schema' => $this->schemaHash() ) + $this->rateHeaders );
+                                                                            'X-Exponential-Schema' => $this->schemaHash() ) + $etag + $this->rateHeaders );
         return $result;
     }
 
