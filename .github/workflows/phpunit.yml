@@ -146,7 +146,9 @@ jobs:
               export PHPUNIT_VERSION="^11.5"
             fi
           fi
-          php -r '$file = getenv("CI_COMPOSER_FILE"); $data = json_decode(file_get_contents($file), true, 512, JSON_THROW_ON_ERROR); if (($phpunit = getenv("PHPUNIT_VERSION")) !== false && $phpunit !== "") { $data["require-dev"]["phpunit/phpunit"] = $phpunit; } $data["require-dev"]["mongodb/mongodb"] = "^1.21 || ^2.0"; file_put_contents($file, json_encode($data, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES) . PHP_EOL);'
+          # Composer runs with --ignore-platform-req=php, so on PHP below 8.4 it would take symfony/yaml 8,
+          # which needs PHP 8.4; the overlay keeps those legs on the 5.4 to 7 lines the kernel also allows.
+          php -r '$file = getenv("CI_COMPOSER_FILE"); $data = json_decode(file_get_contents($file), true, 512, JSON_THROW_ON_ERROR); if (($phpunit = getenv("PHPUNIT_VERSION")) !== false && $phpunit !== "") { $data["require-dev"]["phpunit/phpunit"] = $phpunit; } $data["require-dev"]["mongodb/mongodb"] = "^1.21 || ^2.0"; if (PHP_VERSION_ID < 80400) { $data["require"]["symfony/yaml"] = "^5.4 || ^6.4 || ^7.0"; } file_put_contents($file, json_encode($data, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES) . PHP_EOL);'
           # The overlay's require-dev differs per PHP version, so no committed
           # lock can fit every leg: resolve it fresh from composer.json each run.
           # A committed overlay lock froze every package at the versions of the
@@ -345,7 +347,9 @@ jobs:
         run: |
           cp composer.json "${CI_COMPOSER_FILE}"
           export PHPUNIT_VERSION="^11.5"
-          php -r '$file = getenv("CI_COMPOSER_FILE"); $data = json_decode(file_get_contents($file), true, 512, JSON_THROW_ON_ERROR); if (($phpunit = getenv("PHPUNIT_VERSION")) !== false && $phpunit !== "") { $data["require-dev"]["phpunit/phpunit"] = $phpunit; } $data["require-dev"]["mongodb/mongodb"] = "^1.21 || ^2.0"; file_put_contents($file, json_encode($data, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES) . PHP_EOL);'
+          # Composer runs with --ignore-platform-req=php, so on PHP below 8.4 it would take symfony/yaml 8,
+          # which needs PHP 8.4; the overlay keeps those legs on the 5.4 to 7 lines the kernel also allows.
+          php -r '$file = getenv("CI_COMPOSER_FILE"); $data = json_decode(file_get_contents($file), true, 512, JSON_THROW_ON_ERROR); if (($phpunit = getenv("PHPUNIT_VERSION")) !== false && $phpunit !== "") { $data["require-dev"]["phpunit/phpunit"] = $phpunit; } $data["require-dev"]["mongodb/mongodb"] = "^1.21 || ^2.0"; if (PHP_VERSION_ID < 80400) { $data["require"]["symfony/yaml"] = "^5.4 || ^6.4 || ^7.0"; } file_put_contents($file, json_encode($data, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES) . PHP_EOL);'
           # Resolved fresh each run; see the phpunit job.
           # Retried: a Packagist or GitHub hiccup is not a test failure
           for attempt in 1 2 3; do
