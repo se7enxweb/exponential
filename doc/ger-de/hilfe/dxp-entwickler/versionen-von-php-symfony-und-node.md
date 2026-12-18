@@ -92,7 +92,7 @@ composer why-not php 8.2
 | Linie | PHP | Symfony | Node.js |
 |---|---|---|---|
 | DXP v5 (dieser Bereich) | 8.3 oder neuer | 7.4 | 20 |
-| [DXP v3.0](dxp-v3/README.md) (Skeleton `6.x`, Platform 6) | {{PHP_RANGE}} | 8 | {{NODE_VERSION}} |
+| [DXP v3.0](dxp-v3/README.md) (Skeleton `6.x`, Platform 6) | 8.3 bis 8.7 | 8 | {{NODE_VERSION}} |
 | [Skeleton 4.6.x](das-skeleton-v4x.md) | 7.4 bis 8.6 | 5.4 | 20 |
 | [Nexus 1.3](nexus-zwei-kernel/README.md) (1.3.0.12, Platform v5 und der Kernel von Exponential 6) | 8.4 bis 8.6 | 7.4 | 22 |
 | Nexus-v5-Starter | 8.4 oder neuer | 7.4 | 22 |

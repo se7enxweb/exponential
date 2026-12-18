@@ -44,7 +44,7 @@ to 8.6". Die Linien 5.x und 4.6 werden neben 6.x weiter gepflegt.
 | Framework | Symfony `^8.1` (Framework, Console, Security, Formulare, Mailer, Serializer, Übersetzung, Twig) |
 | Bundles | `symfony/monolog-bundle` `^4.0`, `doctrine/doctrine-bundle` `^3.1`, `lexik/jwt-authentication-bundle` `^3.2`, `knplabs/knp-menu-bundle` `^3.1`, `friendsofsymfony/jsrouting-bundle` `^3.6` |
 | Rezepte | der Slot `6.0` von `se7enxweb/sevenx-recipes` ([Der Rezept-Slot 6.0](der-rezept-slot-6-0.md)) |
-| PHP | {{PHP_RANGE}} ([Voraussetzungen](voraussetzungen-fuer-dxp-v3.md)) |
+| PHP | 8.3 bis 8.7 ([Voraussetzungen](voraussetzungen-fuer-dxp-v3.md)) |
 | Lizenz | GPL-2.0-or-later oder proprietär |
 
 ## Für wen es ist
