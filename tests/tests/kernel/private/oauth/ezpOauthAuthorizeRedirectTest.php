@@ -256,6 +256,31 @@ class ezpOauthAuthorizeRedirectTest extends PHPUnit\Framework\TestCase
         $this->assertSame( '302 Found', $remembered['status'] );
     }
 
+    public function testAnAppWithoutScopeGetsItsCodeFromTheFormsOwnFields()
+    {
+        // the Exponential App sends no scope: the consent form posts what its hidden fields carry, an empty scope and
+        // the normalized method, and that must still be the same request (a public client needs S256, so a request
+        // without a method is refused before the form; expOAuthConsentKeyTest covers that key too)
+        foreach ( array( 'no scope' => 'S256' ) as $label => $method )
+        {
+            $request = array( 'redirect_uri' => self::ENDPOINT, 'client_id' => 'public-client', 'response_type' => 'code',
+                              'code_challenge' => self::CHALLENGE, 'state' => 'st-1' );
+            if ( $method !== null )
+                $request['code_challenge_method'] = $method;
+            $form = $this->authorize( $request, array(), self::signedIn() );
+            $this->assertSame( 'consent', $form['reached'], $label );
+
+            // the fields of design:oauth/authorize.tpl: client_id, response_type, scope, redirect_uri, state,
+            // code_challenge, code_challenge_method (normalized), ConsentNonce
+            $fields = array( 'client_id' => 'public-client', 'response_type' => 'code', 'scope' => '',
+                             'redirect_uri' => self::ENDPOINT, 'state' => 'st-1', 'code_challenge' => self::CHALLENGE,
+                             'code_challenge_method' => expOAuthPkce::normalizeMethod( $method === null ? false : $method ),
+                             'ConsentNonce' => $form['nonce'], 'AuthorizeButton' => '1' );
+            $posted = $this->authorize( array(), $fields, self::signedIn( array( 'session' => $form['session'] ) ) );
+            $this->assertSame( '302 Found', $posted['status'], $label . ': Authorize gives the code, not the form again' );
+        }
+    }
+
     public function testAnAuthorizePostThatDidNotComeFromTheFormGrantsNothing()
     {
         $request = array( 'redirect_uri' => self::ENDPOINT, 'client_id' => 'public-client', 'response_type' => 'code',
