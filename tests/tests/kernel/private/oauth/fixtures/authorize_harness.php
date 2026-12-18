@@ -174,6 +174,7 @@ STANDINS
 
 require_once dirname( __DIR__, 6 ) . '/kernel/private/rest/classes/oauth/authorize_policy.php';
 require_once dirname( __DIR__, 6 ) . '/kernel/private/rest/classes/oauth/pkce.php';
+require_once dirname( __DIR__, 6 ) . '/kernel/private/rest/classes/oauth/consent.php';
 require_once dirname( __DIR__, 6 ) . '/kernel/private/rest/classes/oauth/server_metadata.php';
 require_once dirname( __DIR__, 6 ) . '/kernel/private/rest/classes/oauth/refresh_rotation.php';
 require_once dirname( __DIR__, 6 ) . '/kernel/private/rest/classes/oauth/client_policy.php';

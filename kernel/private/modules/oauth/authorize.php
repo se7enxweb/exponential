@@ -284,8 +284,9 @@ if ( $consentEveryTime || !$alreadyAuthorized )
     $granted = false;
     // the consent form is bound to this request by a one-time value kept in the session: an Authorize POST that did not
     // come from the form shown to this user for these parameters (a page of another site posting it) grants nothing
-    $consentKey = expModuleViewOauthAuthorizeConsentKey( array( $pClientId, $pRedirectUri, $pResponseType, $pScope, $pState,
-                                                                $pCodeChallenge, $pCodeChallengeMethod ) );
+    // the same key for the shown form (this GET) and its Authorize POST, whatever the app left out (expOAuthConsent)
+    $consentKey = expOAuthConsent::key( $pClientId, $pRedirectUri, $pResponseType, $pScope, $pState,
+                                        $pCodeChallenge, $pCodeChallengeMethod );
 
     // authorization denied: redirect
     if ( $http->hasPostVariable( 'DenyButton' ) )
