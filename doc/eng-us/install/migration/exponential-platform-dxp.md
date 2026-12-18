@@ -15,7 +15,7 @@ skeletons:
 | Name | Repository | Latest release | Generation | Symfony | PHP |
 |---|---|---|---|---|---|
 | DXP 1.x | `se7enxweb/exponential-platform-v4x-dxp-skeleton` | `v1.0.0.2` | 4.6 (`exponential-platform-dxp 4.6.x-dev`) | 5.4 | `^7.4` to `^8.5` |
-| DXP 2.x | `se7enxweb/exponential-platform-dxp-skeleton` | `v2.0.0.2` | v5 (`exponential-platform-dxp dev-master`) | 7.4 | `>=8.3` |
+| DXP 2.x | `se7enxweb/exponential-platform-dxp-skeleton` | `v2.0.0.7` | v5 (`exponential-platform-dxp 5.x-dev`) | 7.4 | `>=8.3` |
 
 Both require the metapackage `se7enxweb/exponential-platform-dxp` (releases `0.0.0.1`, `v0.0.0.2`), whose kernel is
 `se7enxweb/exponential-platform-dxp-core` (`v5.0.9` the newest release; `v4.6.x` tags for the 4.6 line). A
@@ -36,7 +36,7 @@ ready-to-run variant is `se7enxweb/exponential-platform-dxp-starter` (`1.0.0.0`)
 
 ## 1. What DXP contains, and what it does not
 
-From the `composer.json` of `se7enxweb/exponential-platform-dxp` (`master`, read 2026-10-18):
+From the `composer.json` of `se7enxweb/exponential-platform-dxp` (branch `master`, now `5.x`, read 2026-10-18):
 
 | Contains | Does not contain |
 |---|---|

@@ -4,7 +4,8 @@ Die Geschichte von `symfony`, einem der Plattform-Repositorys rund um Exponentia
 
 ## Was es ist
 
-Fork des Frameworks Symfony 3.4, aufgeteilt in se7enxweb/symfony.
+Fork des Frameworks Symfony 3.4, veröffentlicht als se7enxweb/symfony und seit 3.4.61 (18. Dezember 2026) als
+[7x Synergy](../../hilfe/dxp-entwickler/7x-synergy.md) (`se7enxweb/synergy`), das PHP-Framework, das 7x pflegt.
 
 ## Wie es mit Exponential zusammenhängt
 
@@ -17,8 +18,10 @@ Rückgabetypen für PHP 8, Nullable-Typen, Korrekturen für Closures und Reflect
 Installieren Sie es mit Composer (ein Projekt, das die Plattform bereits verlangt, holt es von selbst):
 
 ```bash
-composer require se7enxweb/symfony
+composer require se7enxweb/synergy:"~3.4.61"
 ```
+
+Jede als `se7enxweb/symfony` veröffentlichte Version bleibt installierbar; `se7enxweb/synergy` ersetzt sie.
 
 ## Anzahl nach Art
 

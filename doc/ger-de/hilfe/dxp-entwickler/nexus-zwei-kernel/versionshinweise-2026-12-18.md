@@ -3,8 +3,8 @@ title: "Versionshinweise: die Platform-Releases vom 18. Dezember 2026"
 audience: dxp-developer, developer, admin
 category: dxp-development
 order: 5
-summary: Die Releases vom 18. Dezember 2026 - Exponential Platform Nexus 1.3.0.12 mit dem Kernel von Platform 5 und dem Kernel von Exponential 6, Platform-Core v5.1.2, site-bundle v5.1.0, Legacy Bridge v4.0.0.8 und v5.0.15, der Datenbank-Übersetzer 1.0.2, Exponential Platform DXP v0.0.0.5, das DXP-Skeleton v2.0.0.6, Twig v3.11.6 und v3.19.3, die beiden Starter, die folgen - mit dem PHP-Bereich jeder Linie.
-keywords: Versionshinweise, Release Notes, 2026-12-18, Nexus 1.3.0.12, zwei Kernel, exponential-platform-dxp-core 5.1.2, site-bundle 5.1.0, legacy-bridge 4.0.0.8, legacy-bridge 5.0.15, Datenbank-Übersetzer 1.0.2, exponential-platform-dxp 0.0.0.5, dxp-skeleton 2.0.0.6, nexus-starter 1.0.0.2, dxp-starter 1.0.0.1, PHP 8.6, release notes, dual kernel, database translator
+summary: Die Releases vom 18. Dezember 2026 - Exponential Platform Nexus 1.3.0.12 mit dem Kernel von Platform 5 und dem Kernel von Exponential 6, Platform-Core v5.1.2, site-bundle v5.1.0, Legacy Bridge v4.0.0.8 und v5.0.15, der Datenbank-Übersetzer 1.0.2, Exponential Platform DXP v0.0.0.5, das DXP-Skeleton v2.0.0.6, Twig v3.11.6 und v3.19.3, die beiden Starter, die folgen - mit dem PHP-Bereich jeder Linie. Außerdem das DXP-Skeleton v2.0.0.7 auf dem umbenannten Branch 5.x, 7x Synergy v3.4.61 und v3.4.60, graphql-php v0.13.13, psr-http-message-bridge v2.3.2, jwt 4.3.1 und reCAPTCHA v1.4.19.
+keywords: Versionshinweise, Release Notes, 2026-12-18, Nexus 1.3.0.12, zwei Kernel, exponential-platform-dxp-core 5.1.2, site-bundle 5.1.0, legacy-bridge 4.0.0.8, legacy-bridge 5.0.15, Datenbank-Übersetzer 1.0.2, exponential-platform-dxp 0.0.0.5, dxp-skeleton 2.0.0.6, nexus-starter 1.0.0.2, dxp-starter 1.0.0.1, PHP 8.6, release notes, dual kernel, database translator, dxp-skeleton 2.0.0.7, Branch 5.x, 7x Synergy, se7enxweb/synergy 3.4.61, se7enxweb/symfony 3.4.60, graphql-php 0.13.13, psr-http-message-bridge 2.3.2, jwt 4.3.1, recaptcha 1.4.19
 type: help
 ---
 # Versionshinweise: die Platform-Releases vom 18. Dezember 2026
@@ -36,9 +36,16 @@ Pakete, auf denen sie aufbaut, sind mit ihr erschienen.
 | `se7enxweb/sevenx_exponential_platform_v5_database_translator` | `v1.0.2` | 1.0 | PostgreSQL: IDs aus den Sequenzen der Plattform, `md5()` ohne pgcrypto |
 | `se7enxweb/exponential-platform-dxp` | `v0.0.0.5` | v5 | neu abgeglichen mit `ibexa/oss` 5.0 |
 | `se7enxweb/exponential-platform-dxp-skeleton` | `v2.0.0.6` | v5 | das Projekt-Skeleton der DXP |
+| `se7enxweb/exponential-platform-dxp-skeleton` | `v2.0.0.7` | v5 | installiert aus dem umbenannten Branch `5.x` des Metapakets ([Skeleton v2.0.0.7 und der Branch 5.x](../skeleton-v2-0-0-7-und-der-branch-5x.md)) |
 | `se7enxweb/exponential-platform-nexus-starter` | `1.0.0.2` (folgt) | v5 | der Nexus-v5-Starter, nur Platform 5; folgt, sobald sein Build fertig ist |
 | `se7enxweb/exponential-platform-dxp-starter` | `1.0.0.1` (folgt) | v5 | der DXP-Starter; folgt, sobald sein Build fertig ist |
 | `se7enxweb/twig` | `v3.11.6`, `v3.19.3` | 3.x | Korrekturen für PHP 8.5 und 8.6 |
+| `se7enxweb/synergy` (7x Synergy) | `v3.4.61` | 3.4 | das erste Release als `se7enxweb/synergy`, vorher `se7enxweb/symfony` ([7x Synergy](../7x-synergy.md)) |
+| `se7enxweb/symfony` | `v3.4.60` | 3.4 | 35 CVE-Korrekturen aus dem aktuellen Symfony zurückportiert, getestet mit PHP 8.0 bis 8.4 |
+| `se7enxweb/graphql-php` | `v0.13.13` | 0.13 | Korrekturen gegen Denial of Service für die 16 Advisories von `webonyx/graphql-php` vom 2. bis 17. Dezember 2026 |
+| `se7enxweb/psr-http-message-bridge` | `v2.3.2` | 2.3 | behebt CVE-2026-149647 und CVE-2026-149648, für Projekte auf Symfony 5.4 |
+| `se7enxweb/jwt` | `4.3.1` | 4.x | die Sicherheitskorrekturen von `lcobucci/jwt` 5.6.1 und 5.6.2, für PHP 7.4 bis 8.5 |
+| `se7enxweb/recaptcha` | `v1.4.19` | 1.4 | das reCAPTCHA-Skript lädt immer über https |
 
 ## Exponential Platform Nexus 1.3.0.12
 
@@ -79,6 +86,21 @@ kommende Releases: Sie folgen, sobald ihre Builds fertig sind.
 
 **Twig v3.11.6 und v3.19.3** (`se7enxweb/twig`): Korrekturen für PHP 8.5 und 8.6.
 
+**DXP-Skeleton v2.0.0.7** installiert aus dem umbenannten Branch `5.x`: Der Entwicklungs-Branch des Metapakets und
+des Skeletons heißt `5.x` (vorher `master`; die alten Adressen leiten weiter), und das Metapaket hat außerdem die
+Upstream-Branches `5.0` und `6.0`. Legen Sie neue Projekte mit v2.0.0.7 an; ein bestehendes Projekt ändert
+`dev-master` in `5.x-dev` ([Skeleton v2.0.0.7 und der Branch 5.x](../skeleton-v2-0-0-7-und-der-branch-5x.md)). Die
+Linie 6.x (DXP v3.0 auf Symfony 8, PHP 8.4 bis 8.6) ist in Arbeit.
+
+**7x Synergy v3.4.61** (`se7enxweb/synergy`): 7x Synergy ist das PHP-Framework, das 7x pflegt, um die Tradition der
+Exzellenz fortzuführen. Es ist der als `se7enxweb/symfony` veröffentlichte Fork, jetzt unter eigenem Namen; ein
+direkter Ersatz mit denselben `Symfony\`-Namensräumen, der `symfony/symfony` und `se7enxweb/symfony` ersetzt.
+**v3.4.60** vom selben Tag portiert 35 CVE-Korrekturen in die Linie 3.4 zurück; v3.4.61 enthält sie unter dem neuen
+Namen ([7x Synergy](../7x-synergy.md)).
+
+**Sicherheitsreleases der Komponenten-Forks**: `se7enxweb/graphql-php` v0.13.13,
+`se7enxweb/psr-http-message-bridge` v2.3.2, `se7enxweb/jwt` 4.3.1 und die reCAPTCHA-Erweiterung v1.4.19.
+
 ## PHP-Bereiche je Linie
 
 | Linie | PHP |
@@ -86,7 +108,7 @@ kommende Releases: Sie folgen, sobald ihre Builds fertig sind.
 | Nexus `1.3.0.x` (1.3.0.12, zwei Kernel) | 8.4 bis 8.6 |
 | Nexus-v5-Starter | 8.4 oder neuer |
 | Platform-Core 5.1 (v5.1.2) | 8.3 bis 8.6 |
-| Exponential Platform DXP v5 (v0.0.0.5), DXP-Skeleton (v2.0.0.6), der DXP-Starter | 8.3 oder neuer |
+| Exponential Platform DXP v5 (v0.0.0.5), DXP-Skeleton (v2.0.0.7), der DXP-Starter | 8.3 oder neuer |
 | 4.6-Linien von Exponential Platform DXP | getestet auf 8.0 bis 8.6 |
 | site-bundle 5.1.x | 8.4 oder neuer (`^8.4`) |
 | site-bundle 5.0.x (Platform Legacy 5) | 8.3 |

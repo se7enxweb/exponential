@@ -40,6 +40,9 @@ a prepared machine ([Versions you need](php-symfony-and-node-versions.md)).
    cd my-project
    ```
 
+   This installs skeleton v2.0.0.7 or newer, which requires the metapackage from its `5.x` branch
+   ([Skeleton v2.0.0.7 and the 5.x branch](skeleton-v2-0-0-7-and-the-5x-branch.md)).
+
 2. **Configure the environment** in `.env.local`, never in `.env`, and never commit it
    ([Environment variables](environment-variables.md)).
 

@@ -4,7 +4,7 @@ Diese Seite ist für Teams, die ein Projekt mit Exponential Platform 1.x / 2.5 o
 am Leben halten. Für den Kernel von Exponential 6 selbst siehe
 [Unterstützung für PHP 8 im Kernel von Exponential 6](../../bc/6.0/php8.md).
 
-**Repositorys:** `se7enxweb/symfony`, `se7enxweb/twig`, `se7enxweb/doctrine-bundle` (Repository `DoctrineBundle`),
+**Repositorys:** `se7enxweb/synergy` ([7x Synergy](../../hilfe/dxp-entwickler/7x-synergy.md), vorher `se7enxweb/symfony`), `se7enxweb/twig`, `se7enxweb/doctrine-bundle` (Repository `DoctrineBundle`),
 `se7enxweb/doctrine-dbal-schema`, `se7enxweb/php-parser` (Repository `PHP-Parser`) sowie die Plattformpakete
 `ezpublish-kernel`, `ezplatform-kernel`, `ezplatform-http-cache`, `ezplatform-user`, `ezplatform-richtext`, die
 PHP-Bedingungen erhielten.
@@ -21,7 +21,11 @@ Exponential Platform 1.x / 2.5 und Nexus 1.0.0.x laufen auf der Generation Symfo
 
 ## Was jeder Fork behebt
 
-### `se7enxweb/symfony` (Monolith Symfony 3.4)
+### `se7enxweb/synergy` (Monolith Symfony 3.4, vorher `se7enxweb/symfony`)
+
+Der Fork heißt seit Release 3.4.61 (18. Dezember 2026) [7x Synergy](../../hilfe/dxp-entwickler/7x-synergy.md): derselbe
+Code und dieselben `Symfony\`-Namensräume unter dem Paketnamen `se7enxweb/synergy`, der `se7enxweb/symfony` ersetzt.
+Release 3.4.60 vom selben Tag portiert 35 CVE-Korrekturen aus dem aktuellen Symfony in die Linie 3.4 zurück.
 
 | Datum | Änderung | Wirkung |
 |---|---|---|
