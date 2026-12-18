@@ -43,8 +43,9 @@ Problem 1
   - twig/twig[v3.27.0, ..., v3.30.0] require php >=8.1.0 -> your php version (8.0.30) does not satisfy that requirement.
 ```
 
-Der Fork des Projekts, `se7enxweb/twig`, führt die Linie 3.19 für PHP 8.0 (3.19.1 vom 25. Oktober 2026) und die Linie
-3.11 für PHP 7.4 (3.11.4 vom 29. Oktober 2026), mit denselben `Twig\`-Klassen. Er erklärt, dass er `twig/twig` ersetzt;
+Der Fork des Projekts, `se7enxweb/twig`, führt die Linie 3.19 für PHP 8.0 (3.19.1 vom 25. Oktober 2026, neuestes Release
+3.19.3 vom 18. Dezember 2026) und die Linie 3.11 für PHP 7.4 (3.11.4 vom 29. Oktober 2026, neuestes Release 3.11.6
+vom 18. Dezember 2026), mit denselben `Twig\`-Klassen. Er erklärt, dass er `twig/twig` ersetzt;
 der Floor verlangt ihn deshalb nur auf diesen PHP-Linien.
 
 **Fügen Sie einer Installation, die auf PHP 7.4 oder 8.0 läuft, kein `twig/twig` hinzu.** Neben dem Fork verlangt,

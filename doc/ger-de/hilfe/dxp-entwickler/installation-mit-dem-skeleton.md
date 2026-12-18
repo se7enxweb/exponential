@@ -41,6 +41,9 @@ Schritt erklären. Rechnen Sie auf einem vorbereiteten Rechner mit etwa 30 Minut
    cd my-project
    ```
 
+   Das installiert Skeleton v2.0.0.7 oder neuer, das das Metapaket aus seinem Branch `5.x` verlangt
+   ([Skeleton v2.0.0.7 und der Branch 5.x](skeleton-v2-0-0-7-und-der-branch-5x.md)).
+
 2. **Konfigurieren Sie die Umgebung** in `.env.local`, nie in `.env`, und committen Sie sie nie
    ([Umgebungsvariablen](umgebungsvariablen.md)).
 

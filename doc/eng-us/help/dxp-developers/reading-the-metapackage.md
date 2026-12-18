@@ -50,12 +50,14 @@ in your project.
 
 **`license`.** `(GPL-2.0-or-later or proprietary)` ([Licensing](licensing.md)).
 
-**`extra.branch-alias`.** `dev-master` is aliased to `1.3.x-dev`.
+**Branch.** The development branch is `5.x` (named `master` until 18 December 2026); it installs as `5.x-dev`, with
+no branch alias.
 
 ## The skeleton, section by section
 
 **`require`.** PHP `>=8.3`, the extensions `ctype`, `iconv`, `gd`, `curl`, `json`, `xsl`, `xml`, `intl`, `mbstring`,
-then `se7enxweb/exponential-platform-dxp` at `dev-master`, `symfony/flex`, `symfony/runtime` and `nyholm/psr7`.
+then `se7enxweb/exponential-platform-dxp` at `5.x-dev` (since skeleton v2.0.0.7,
+[Skeleton v2.0.0.7 and the 5.x branch](skeleton-v2-0-0-7-and-the-5x-branch.md)), `symfony/flex`, `symfony/runtime` and `nyholm/psr7`.
 **`require-dev`** adds the Symfony debug bundle, stopwatch and web profiler.
 
 **`config.allow-plugins`.** Only `ibexa/post-install`, `symfony/flex` and `symfony/runtime` may run as Composer
