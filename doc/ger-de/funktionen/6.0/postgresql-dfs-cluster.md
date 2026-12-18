@@ -81,6 +81,17 @@ PHP-Erweiterung `pdo_pgsql`.
   Sekunden, Standard 10). Bereinigungen nehmen ihre Zeilen mit `FOR UPDATE SKIP LOCKED`.
 - Die Spalten `name` haben einen Index mit `text_pattern_ops`, sodass Präfixsuchen (`name LIKE 'var/site/cache/%'`)
   unabhängig von der Sortierung der Datenbank einen Index nutzen.
+- **Cache-Schreibvorgänge warten nicht auf einen synchronen Standby:** Eine Transaktion, die nur die Cache-Tabelle
+  (`ezdfsfile_cache`) schreibt, setzt `SET LOCAL synchronous_commit = local`. Ihr Commit ist auf dem Primärserver
+  dauerhaft und wartet nicht auf den Standby aus `synchronous_standby_names`. Eine bei einem Failover verlorene
+  Cache-Zeile wird neu erzeugt. Schreibt eine Transaktion auch die Speichertabelle (`ezdfsfile`: Bilder, Dateien,
+  Inhaltsdaten), stellt sie vorher die Einstellung des Servers wieder her und committet so, wie der Server es
+  vorgibt. `SET LOCAL` endet mit der Transaktion und ist daher auch hinter einem Verbindungspooler im
+  Transaktionsmodus sicher. `file.ini [eZDFSClusteringSettings] DBCacheSynchronousCommit`: `local` (Standard), `off`,
+  `remote_write`, `on` oder `inherit`, um auch für Cache-Schreibvorgänge die Einstellung des Servers zu behalten.
+  Ein Server, der das PostgreSQL-Protokoll spricht, die Einstellung aber ablehnt (CockroachDB, PGAdapter von
+  Spanner), wird beim ersten Cache-Schreibvorgang einer Verbindung erkannt; dieser und alle weiteren laufen dann wie
+  bisher.
 
 **Erweitert**
 
@@ -129,6 +140,8 @@ DBName=exp_cluster
 DBUser=exp_cluster
 DBPassword=<das Passwort>
 DBLockTimeout=10
+# optional: synchronous_commit reiner Cache-Schreibvorgänge (Standard local; inherit behält die des Servers)
+# DBCacheSynchronousCommit=local
 # optional: eine Verbindung je PHP-Worker zwischen Anfragen behalten (siehe unten)
 # DBPersistentConnection=enabled
 ```

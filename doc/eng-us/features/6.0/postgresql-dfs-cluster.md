@@ -83,6 +83,15 @@ Compared with the extension (its 2013 code and the fork's state in November 2026
   `FOR UPDATE SKIP LOCKED`, so two purges never wait on each other, and delete exactly the rows they took.
 - The `name` columns have a `text_pattern_ops` index, so the prefix searches of deletes and purges
   (`name LIKE 'var/site/cache/%'`) use an index whatever the database's collation.
+- **Cache writes do not wait for a synchronous standby:** a transaction that writes only the cache table
+  (`ezdfsfile_cache`) runs `SET LOCAL synchronous_commit = local`, so its commit is durable on the primary and does
+  not wait for the standby named in `synchronous_standby_names`. A cache row lost in a failover is generated again.
+  A transaction that also writes the storage table (`ezdfsfile`: images, files, content data) puts the server's
+  setting back before that write and commits as the server says. `SET LOCAL` ends with the transaction, so it is safe
+  behind a connection pooler in transaction mode. `file.ini [eZDFSClusteringSettings] DBCacheSynchronousCommit`:
+  `local` (default), `off`, `remote_write`, `on`, or `inherit` to keep the server's setting for cache writes too.
+  A server that speaks PostgreSQL's protocol but refuses the setting (CockroachDB, Spanner's PGAdapter) is detected
+  on the first cache write of a connection; that write and every later one then run as before.
 
 **Extended**
 
@@ -146,6 +155,8 @@ DBUser=exp_cluster
 DBPassword=<the password>
 # optional: seconds a statement waits for a row lock before its transaction is tried again
 DBLockTimeout=10
+# optional: synchronous_commit of cache-only writes (local by default; inherit keeps the server's setting)
+# DBCacheSynchronousCommit=local
 # optional: keep one connection per PHP worker between requests (see below)
 # DBPersistentConnection=enabled
 ```

@@ -27,14 +27,18 @@
  *  - a statement that fails inside a transaction aborts it in PostgreSQL: the transaction is rolled back and the
  *    operation reported as failed instead of a COMMIT that silently becomes a ROLLBACK;
  *  - it implements eZClusterEventNotifier (cluster events) and expDFSFileHandlerDBBackendInterface;
- *  - bigint sizes and times (kernel/sql/postgresql/cluster_dfs_schema.sql), no 2038 limit.
+ *  - bigint sizes and times (kernel/sql/postgresql/cluster_dfs_schema.sql), no 2038 limit;
+ *  - writes to the cache table (ezdfsfile_cache) commit with SET LOCAL synchronous_commit = local
+ *    ([eZDFSClusteringSettings] DBCacheSynchronousCommit): with a synchronous standby they no longer wait for it,
+ *    while every transaction that writes the storage table (ezdfsfile) keeps the server's setting.
  *
  * Usable on PHP 7.4, clean on PHP 8.0 to 8.6.
  *
  * Settings: file.ini [eZDFSClusteringSettings] DBBackend=expDFSFileHandlerPostgresqlBackend (the earlier name
  * eZDFSFileHandlerPostgresqlBackend names this class too, unless the old extension is still installed), DBHost,
  * DBPort (5432 when empty), DBSocket (a directory: the Unix socket), DBName, DBUser, DBPassword, DBConnectRetries,
- * DBExecuteRetries, optional DBLockTimeout. Optional DBODBCDriver: the PostgreSQL ODBC driver's name (psqlODBC,
+ * DBExecuteRetries, optional DBLockTimeout, optional DBCacheSynchronousCommit (local when not set; off, remote_write
+ * or on, or inherit to keep the server's setting for cache writes too). Optional DBODBCDriver: the PostgreSQL ODBC driver's name (psqlODBC,
  * "PostgreSQL Unicode"): the backend then connects through PDO_ODBC instead of pdo_pgsql, for a site whose database
  * is reached over ODBC (DatabaseImplementation=odbc, Dialect=postgresql) on a PHP without pdo_pgsql.
  *
@@ -52,6 +56,13 @@ class expDFSFileHandlerPostgresqlBackend implements eZClusterEventNotifier, expD
 
     /** Seconds a statement waits for a row lock when DBLockTimeout is not set */
     const DEFAULT_LOCK_TIMEOUT = 10;
+
+    /**
+     * synchronous_commit of a transaction that writes only the cache table, when DBCacheSynchronousCommit is not
+     * set: committed on this server without waiting for a synchronous standby. A cache row lost in a failover is
+     * generated again; the storage table keeps the server's setting.
+     */
+    const DEFAULT_CACHE_SYNCHRONOUS_COMMIT = 'local';
 
     /** Longest pause between two tries of a transaction, in microseconds */
     const MAX_RETRY_PAUSE = 200000;
@@ -224,6 +235,21 @@ class expDFSFileHandlerPostgresqlBackend implements eZClusterEventNotifier, expD
     }
 
     /**
+     * The synchronous_commit level of a [eZDFSClusteringSettings] DBCacheSynchronousCommit value: local when it is
+     * not set or not one of the known levels, '' for inherit (cache writes keep the server's setting).
+     *
+     * @param string|null $value
+     * @return string local, off, remote_write, on or ''
+     */
+    public static function cacheSynchronousCommit( $value )
+    {
+        $value = strtolower( trim( (string)$value ) );
+        if ( $value === 'inherit' )
+            return '';
+        return in_array( $value, array( 'local', 'off', 'remote_write', 'on' ), true ) ? $value : self::DEFAULT_CACHE_SYNCHRONOUS_COMMIT;
+    }
+
+    /**
      * A LIKE pattern the callers built (with % wildcards): an underscore is a literal, as in the MySQLi backend.
      *
      * @param string $like
@@ -341,6 +367,10 @@ class expDFSFileHandlerPostgresqlBackend implements eZClusterEventNotifier, expD
                 : '';
             self::$dbparams['persistent_connection'] = $fileINI->hasVariable( 'eZDFSClusteringSettings', 'DBPersistentConnection' )
                 && $fileINI->variable( 'eZDFSClusteringSettings', 'DBPersistentConnection' ) == 'enabled';
+            self::$dbparams['cache_synchronous_commit'] = self::cacheSynchronousCommit(
+                $fileINI->hasVariable( 'eZDFSClusteringSettings', 'DBCacheSynchronousCommit' )
+                    ? $fileINI->variable( 'eZDFSClusteringSettings', 'DBCacheSynchronousCommit' )
+                    : null );
 
             self::$dbparams['sql_output'] = $siteINI->variable( "DatabaseSettings", "SQLOutput" ) == "enabled";
 
@@ -359,6 +389,7 @@ class expDFSFileHandlerPostgresqlBackend implements eZClusterEventNotifier, expD
             {
                 $this->db = new PDO( $dsn, (string)self::$dbparams['user'], (string)self::$dbparams['pass'],
                                      self::connectionOptions( !empty( self::$dbparams['persistent_connection'] ), strpos( $dsn, 'odbc:' ) === 0 ) );
+                $this->localCommitSupported = null;
                 break;
             }
             catch ( PDOException $e )
@@ -502,7 +533,7 @@ class expDFSFileHandlerPostgresqlBackend implements eZClusterEventNotifier, expD
         {
             $sql .= " AND expired = 1";
         }
-        $stmt = $this->_query( $sql, $fname, true, $params );
+        $stmt = $this->_write( $this->dbTable( $filePath ), $sql, $fname, true, $params );
         if ( !$stmt )
         {
             return $this->_fail( "Purging file metadata for $filePath failed" );
@@ -584,7 +615,7 @@ class expDFSFileHandlerPostgresqlBackend implements eZClusterEventNotifier, expD
                 $placeholders[] = ":h$i";
                 $deleteParams[":h$i"] = $hash;
             }
-            $stmt = $this->_query( "DELETE FROM $table WHERE name_hash IN (" . implode( ', ', $placeholders ) . ")", $fname, true, $deleteParams );
+            $stmt = $this->_write( $table, "DELETE FROM $table WHERE name_hash IN (" . implode( ', ', $placeholders ) . ")", $fname, true, $deleteParams );
             if ( !$stmt )
             {
                 $this->_rollback( $fname );
@@ -646,7 +677,7 @@ class expDFSFileHandlerPostgresqlBackend implements eZClusterEventNotifier, expD
      */
     protected function _deleteInner( $filePath, $fname )
     {
-        if ( !$this->_query( "UPDATE " . $this->dbTable( $filePath ) . " SET mtime = -ABS(mtime), expired = 1 WHERE name_hash = :hash",
+        if ( !$this->_write( $this->dbTable( $filePath ), "UPDATE " . $this->dbTable( $filePath ) . " SET mtime = -ABS(mtime), expired = 1 WHERE name_hash = :hash",
                              $fname, true, array( ':hash' => md5( $filePath ) ) ) )
             return $this->_fail( "Deleting file $filePath failed" );
         return true;
@@ -684,7 +715,7 @@ class expDFSFileHandlerPostgresqlBackend implements eZClusterEventNotifier, expD
     private function _deleteByLikeInner( $like, $fname )
     {
         $sql = "UPDATE " . $this->dbTable( $like ) . " SET mtime = -ABS(mtime), expired = 1 WHERE name LIKE :like";
-        if ( !$this->_query( $sql, $fname, true, array( ':like' => self::likePattern( $like ) ) ) )
+        if ( !$this->_write( $this->dbTable( $like ), $sql, $fname, true, array( ':like' => self::likePattern( $like ) ) ) )
         {
             return $this->_fail( "Failed to delete files by like: '$like'" );
         }
@@ -720,7 +751,7 @@ class expDFSFileHandlerPostgresqlBackend implements eZClusterEventNotifier, expD
     protected function _deleteByWildcardInner( $wildcard, $fname )
     {
         $sql = "UPDATE " . $this->dbTable( $wildcard ) . " SET mtime = -ABS(mtime), expired = 1 WHERE name ~ :regex";
-        if ( !$this->_query( $sql, $fname, true, array( ':regex' => self::wildcardToRegex( $wildcard ) ) ) )
+        if ( !$this->_write( $this->dbTable( $wildcard ), $sql, $fname, true, array( ':regex' => self::wildcardToRegex( $wildcard ) ) ) )
         {
             return $this->_fail( "Failed to delete files by wildcard: '$wildcard'" );
         }
@@ -772,7 +803,7 @@ class expDFSFileHandlerPostgresqlBackend implements eZClusterEventNotifier, expD
                 $value = self::likePattern( "$commonPath/$dirItem/$commonSuffix%" );
             }
             $sql = "UPDATE $table SET mtime = -ABS(mtime), expired = 1 $where";
-            if ( !$this->_query( $sql, $fname, true, array( ':value' => $value ) ) )
+            if ( !$this->_write( $table, $sql, $fname, true, array( ':value' => $value ) ) )
             {
                 eZDebug::writeError( "Failed to delete files in dir: '$commonPath/$dirItem/$commonSuffix%'", __METHOD__ );
                 $event = false;
@@ -1072,10 +1103,10 @@ class expDFSFileHandlerPostgresqlBackend implements eZClusterEventNotifier, expD
                "SELECT :name, :trunk, :dsthash, datatype, scope, size, mtime, expired FROM $srcTable WHERE name_hash = :srchash " .
                "ON CONFLICT (name_hash) DO UPDATE SET name = EXCLUDED.name, name_trunk = EXCLUDED.name_trunk, datatype = EXCLUDED.datatype, " .
                "scope = EXCLUDED.scope, size = EXCLUDED.size, mtime = EXCLUDED.mtime, expired = EXCLUDED.expired";
-        if ( !$this->_query( $sql, $fname, true, array( ':name' => $dstFilePath,
-                                                        ':trunk' => self::nameTrunk( $dstFilePath, $metaData['scope'] ),
-                                                        ':dsthash' => md5( $dstFilePath ),
-                                                        ':srchash' => $srcHash ) ) )
+        if ( !$this->_write( $dstTable, $sql, $fname, true, array( ':name' => $dstFilePath,
+                                                                   ':trunk' => self::nameTrunk( $dstFilePath, $metaData['scope'] ),
+                                                                   ':dsthash' => md5( $dstFilePath ),
+                                                                   ':srchash' => $srcHash ) ) )
         {
             eZDebug::writeError( "Failed making new file entry '$dstFilePath'", __METHOD__ );
             $this->_rollback( __METHOD__ );
@@ -1089,7 +1120,7 @@ class expDFSFileHandlerPostgresqlBackend implements eZClusterEventNotifier, expD
             return false;
         }
 
-        if ( !$this->_query( "DELETE FROM $srcTable WHERE name_hash = :hash", $fname, true, array( ':hash' => $srcHash ) ) )
+        if ( !$this->_write( $srcTable, "DELETE FROM $srcTable WHERE name_hash = :hash", $fname, true, array( ':hash' => $srcHash ) ) )
         {
             eZDebug::writeError( "Failed removing old file '$srcFilePath'", __METHOD__ );
             $this->_rollback( __METHOD__ );
@@ -1332,7 +1363,7 @@ class expDFSFileHandlerPostgresqlBackend implements eZClusterEventNotifier, expD
         foreach ( $array as $column => $value )
             $params[':' . $column] = $value;
         $query = "INSERT INTO $table (" . join( ", ", array_keys( $array ) ) . ") VALUES (" . join( ", ", array_keys( $params ) ) . ")";
-        return $this->_query( $query, $fname, true, $params ) !== false;
+        return $this->_write( $table, $query, $fname, true, $params ) !== false;
     }
 
     /**
@@ -1356,7 +1387,7 @@ class expDFSFileHandlerPostgresqlBackend implements eZClusterEventNotifier, expD
             $set[] = "$column = EXCLUDED.$column";
         $query = "INSERT INTO $table (" . join( ", ", array_keys( $array ) ) . ") VALUES (" . join( ", ", array_keys( $params ) ) . ")" .
                  " ON CONFLICT (name_hash) DO UPDATE SET " . join( ", ", $set );
-        return $this->_query( $query, $fname, $reportError, $params ) !== false;
+        return $this->_write( $table, $query, $fname, $reportError, $params ) !== false;
     }
 
     /**
@@ -1439,6 +1470,8 @@ class expDFSFileHandlerPostgresqlBackend implements eZClusterEventNotifier, expD
         if ( $this->transactionCount == 1 )
         {
             $this->transactionFailed = false;
+            $this->commitRelaxed = false;
+            $this->storageWritten = false;
             try
             {
                 $this->db->beginTransaction();
@@ -1449,6 +1482,107 @@ class expDFSFileHandlerPostgresqlBackend implements eZClusterEventNotifier, expD
                 $this->_error( 'BEGIN', $fname ? "$fname::_begin" : "_begin" );
             }
         }
+    }
+
+    /**
+     * Whether $table is the cache table, kept apart from the storage table.
+     *
+     * @param string $table
+     * @return bool
+     */
+    protected function isCacheTable( $table )
+    {
+        return $this->metaDataTableCache != $this->metaDataTable && $table === $this->metaDataTableCache;
+    }
+
+    /**
+     * Called before a statement that writes $table inside a transaction: the first write to the cache table sets
+     * synchronous_commit to DBCacheSynchronousCommit for this transaction (SET LOCAL, so it ends with it and is
+     * safe behind a pooler in transaction mode), and a write to the storage table puts the server's setting back,
+     * so a transaction that also writes the storage table always commits as the server says.
+     *
+     * @param string $table
+     * @param string|bool $fname
+     */
+    protected function prepareWrite( $table, $fname = false )
+    {
+        if ( $this->transactionCount < 1 )
+            return;
+        if ( !$this->isCacheTable( $table ) )
+        {
+            $this->storageWritten = true;
+            if ( $this->commitRelaxed )
+            {
+                $this->_query( "SET LOCAL synchronous_commit TO DEFAULT", $fname );
+                $this->commitRelaxed = false;
+            }
+            return;
+        }
+        // inside a transaction of the caller only where the server is known to take the SET: a refused statement
+        // would abort that transaction
+        if ( $this->commitRelaxed || $this->storageWritten || $this->localCommitSupported !== true )
+            return;
+        $level = $this->cacheCommitLevel();
+        if ( $level !== '' && $this->_query( "SET LOCAL synchronous_commit = $level", $fname ) )
+            $this->commitRelaxed = true;
+    }
+
+    /**
+     * Runs a statement that writes $table. Outside a transaction a write to the cache table gets one of its own,
+     * so that prepareWrite() can relax its commit; anything else runs as _query() would run it.
+     *
+     * The first such write of a connection finds out whether the server takes SET LOCAL synchronous_commit
+     * (servers that speak PostgreSQL's protocol without being PostgreSQL may refuse it): when it does not, the
+     * transaction is rolled back, the statement runs on its own, and the connection never tries again.
+     *
+     * @param string $table
+     * @param string $query
+     * @param string|bool $fname
+     * @param bool $reportError
+     * @param array $params
+     * @return PDOStatement|false
+     */
+    protected function _write( $table, $query, $fname = false, $reportError = true, array $params = array() )
+    {
+        $level = $this->cacheCommitLevel();
+        if ( $this->transactionCount > 0 || !$this->isCacheTable( $table ) || $level === '' || $this->localCommitSupported === false )
+        {
+            $this->prepareWrite( $table, $fname );
+            return $this->_query( $query, $fname, $reportError, $params );
+        }
+
+        $this->_begin( $fname );
+        if ( $this->localCommitSupported === null )
+        {
+            if ( !$this->_query( "SET LOCAL synchronous_commit = $level", $fname, false ) )
+            {
+                eZDebug::writeNotice( "The server refused SET LOCAL synchronous_commit (" . $this->lastErrorText() . "): cache writes commit with its setting",
+                                      $fname ? "$fname::_write" : "_write" );
+                $this->_rollback( $fname );
+                $this->localCommitSupported = false;
+                return $this->_query( $query, $fname, $reportError, $params );
+            }
+            $this->localCommitSupported = true;
+            $this->commitRelaxed = true;
+        }
+        $this->prepareWrite( $table, $fname );
+        $stmt = $this->_query( $query, $fname, $reportError, $params );
+        if ( !$stmt )
+        {
+            $lastError = $this->lastError;
+            $this->_rollback( $fname );
+            $this->lastError = $lastError;
+            return false;
+        }
+        return $this->_commit( $fname ) === false ? false : $stmt;
+    }
+
+    /** @return string the synchronous_commit level of cache writes, '' to keep the server's */
+    protected function cacheCommitLevel()
+    {
+        return self::$dbparams === null || !isset( self::$dbparams['cache_synchronous_commit'] )
+            ? self::DEFAULT_CACHE_SYNCHRONOUS_COMMIT
+            : self::$dbparams['cache_synchronous_commit'];
     }
 
     /**
@@ -1804,7 +1938,7 @@ class expDFSFileHandlerPostgresqlBackend implements eZClusterEventNotifier, expD
 
         for ( $attempt = 0; $attempt < 3; ++$attempt )
         {
-            $stmt = $this->_query(
+            $stmt = $this->_write( $table,
                 "INSERT INTO $table (name, name_trunk, name_hash, scope, datatype, mtime, expired) " .
                 "VALUES (:name, :trunk, :hash, '', '', :mtime, 0) ON CONFLICT (name_hash) DO NOTHING",
                 $fname, false,
@@ -1835,7 +1969,7 @@ class expDFSFileHandlerPostgresqlBackend implements eZClusterEventNotifier, expD
                 return array( 'result' => 'ko', 'remaining' => $remainingGenerationTime );
 
             eZDebugSetting::writeDebug( 'kernel-clustering', "$filePath generation has timedout, taking over", __METHOD__ );
-            $stmt = $this->_query( "UPDATE $table SET mtime = :mtime WHERE name_hash = :hash AND mtime = :previous", $fname, true,
+            $stmt = $this->_write( $table, "UPDATE $table SET mtime = :mtime WHERE name_hash = :hash AND mtime = :previous", $fname, true,
                                    array( ':mtime' => $mtime, ':hash' => $nameHash, ':previous' => (int)$row[0] ) );
             if ( $stmt && $stmt->rowCount() == 1 )
                 return array( 'result' => 'ok', 'mtime' => $mtime );
@@ -1868,7 +2002,7 @@ class expDFSFileHandlerPostgresqlBackend implements eZClusterEventNotifier, expD
 
         if ( $rename === false )
         {
-            $this->_query( "DELETE FROM $table WHERE name_hash = :hash", $fname, true, array( ':hash' => $generatingHash ) );
+            $this->_write( $table, "DELETE FROM $table WHERE name_hash = :hash", $fname, true, array( ':hash' => $generatingHash ) );
             $this->dfsbackend->delete( $generatingFilePath );
             return true;
         }
@@ -1909,7 +2043,7 @@ class expDFSFileHandlerPostgresqlBackend implements eZClusterEventNotifier, expD
         }
         else
         {
-            if ( !$this->_query( "UPDATE $table SET mtime = :mtime, expired = 0, size = :size WHERE name_hash = :hash", $fname, true,
+            if ( !$this->_write( $table, "UPDATE $table SET mtime = :mtime, expired = 0, size = :size WHERE name_hash = :hash", $fname, true,
                                  array( ':mtime' => (int)$generatingMetaData['mtime'], ':size' => (int)$generatingMetaData['size'], ':hash' => md5( $filePath ) ) ) )
             {
                 $this->_rollback( $fname );
@@ -1924,7 +2058,7 @@ class expDFSFileHandlerPostgresqlBackend implements eZClusterEventNotifier, expD
             return false;
         }
 
-        $this->_query( "DELETE FROM $table WHERE name_hash = :hash", $fname, true, array( ':hash' => $generatingHash ) );
+        $this->_write( $table, "DELETE FROM $table WHERE name_hash = :hash", $fname, true, array( ':hash' => $generatingHash ) );
 
         return $this->_commit( $fname ) !== false;
     }
@@ -1945,7 +2079,7 @@ class expDFSFileHandlerPostgresqlBackend implements eZClusterEventNotifier, expD
 
         // the update only succeeds if the mtime wasn't changed in between (PostgreSQL counts a row updated with
         // the same values, so 1 row is the answer even within one second)
-        $stmt = $this->_query( "UPDATE $table SET mtime = :mtime WHERE name_hash = :hash AND mtime = :previous", $fname, true,
+        $stmt = $this->_write( $table, "UPDATE $table SET mtime = :mtime WHERE name_hash = :hash AND mtime = :previous", $fname, true,
                                array( ':mtime' => time(), ':hash' => $nameHash, ':previous' => (int)$generatingFileMtime ) );
         if ( !$stmt )
             return false;
@@ -1968,7 +2102,7 @@ class expDFSFileHandlerPostgresqlBackend implements eZClusterEventNotifier, expD
         $fname = "_abortCacheGeneration( $generatingFilePath )";
 
         $this->_begin( $fname );
-        $this->_query( "DELETE FROM " . $this->dbTable( $generatingFilePath ) . " WHERE name_hash = :hash", $fname, true,
+        $this->_write( $this->dbTable( $generatingFilePath ), "DELETE FROM " . $this->dbTable( $generatingFilePath ) . " WHERE name_hash = :hash", $fname, true,
                        array( ':hash' => md5( $generatingFilePath ) ) );
         $this->dfsbackend->delete( $generatingFilePath );
         $this->_commit( $fname );
@@ -2121,7 +2255,7 @@ class expDFSFileHandlerPostgresqlBackend implements eZClusterEventNotifier, expD
         $like = addcslashes( eZSys::cacheDirectory(), '_' ) . DIRECTORY_SEPARATOR . '%';
         $table = $this->metaDataTable;
         $query = "DELETE FROM $table WHERE name_hash IN (SELECT name_hash FROM $table WHERE name LIKE :like LIMIT " . (int)$limit . " FOR UPDATE SKIP LOCKED)";
-        $stmt = $this->_query( $query, __METHOD__, true, array( ':like' => $like ) );
+        $stmt = $this->_write( $table, $query, __METHOD__, true, array( ':like' => $like ) );
         if ( !$stmt )
         {
             throw new RuntimeException( "PostgreSQL error in $query\n" . $this->lastErrorText() );
@@ -2176,6 +2310,25 @@ class expDFSFileHandlerPostgresqlBackend implements eZClusterEventNotifier, expD
      * @var bool
      */
     protected $retryableErrorSeen = false;
+
+    /**
+     * Whether the running transaction set synchronous_commit for its cache writes (prepareWrite())
+     * @var bool
+     */
+    protected $commitRelaxed = false;
+
+    /**
+     * Whether the running transaction wrote the storage table: it then commits with the server's setting
+     * @var bool
+     */
+    protected $storageWritten = false;
+
+    /**
+     * Whether the server of this connection takes SET LOCAL synchronous_commit: null until the first cache write
+     * outside a transaction found out (_write())
+     * @var bool|null
+     */
+    protected $localCommitSupported = null;
 
     /**
      * array( SQLSTATE, message ) of the last failed statement, null after a successful one

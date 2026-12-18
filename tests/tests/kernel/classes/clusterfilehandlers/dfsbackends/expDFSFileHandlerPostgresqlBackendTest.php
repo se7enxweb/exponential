@@ -143,6 +143,164 @@ class expDFSFileHandlerPostgresqlBackendTest extends ezpTestCase
         $this->assertSame( 0, $probe->commits );
     }
 
+    public function testCacheSynchronousCommitSetting()
+    {
+        $this->assertSame( 'local', expDFSFileHandlerPostgresqlBackend::cacheSynchronousCommit( null ) );
+        $this->assertSame( 'local', expDFSFileHandlerPostgresqlBackend::cacheSynchronousCommit( '' ) );
+        $this->assertSame( 'off', expDFSFileHandlerPostgresqlBackend::cacheSynchronousCommit( ' OFF ' ) );
+        $this->assertSame( 'remote_write', expDFSFileHandlerPostgresqlBackend::cacheSynchronousCommit( 'remote_write' ) );
+        $this->assertSame( 'on', expDFSFileHandlerPostgresqlBackend::cacheSynchronousCommit( 'on' ) );
+        $this->assertSame( '', expDFSFileHandlerPostgresqlBackend::cacheSynchronousCommit( 'inherit' ) );
+        // anything else is the default: nothing but a known level reaches the SET statement
+        $this->assertSame( 'local', expDFSFileHandlerPostgresqlBackend::cacheSynchronousCommit( "off; DROP TABLE ezdfsfile" ) );
+    }
+
+    /**
+     * A cache write outside a transaction gets a transaction of its own that commits with synchronous_commit =
+     * local; a storage write runs on its own as before.
+     */
+    public function testCacheWriteOutsideATransactionCommitsLocally()
+    {
+        $probe = $this->commitProbe();
+        $this->assertNotFalse( $probe->write( 'ezdfsfile_cache', "INSERT INTO ezdfsfile_cache VALUES (1)" ) );
+        $this->assertSame( array( 'SET LOCAL synchronous_commit = local', 'INSERT INTO ezdfsfile_cache VALUES (1)' ), $probe->statements );
+        $this->assertSame( array( 'begin', 'commit' ), $probe->connection );
+
+        $probe = $this->commitProbe();
+        $this->assertNotFalse( $probe->write( 'ezdfsfile', "INSERT INTO ezdfsfile VALUES (1)" ) );
+        $this->assertSame( array( 'INSERT INTO ezdfsfile VALUES (1)' ), $probe->statements );
+        $this->assertSame( array(), $probe->connection );
+    }
+
+    /**
+     * A transaction that writes the storage table commits with the server's setting, whichever table it wrote
+     * first; the SET is made once per transaction.
+     */
+    public function testATransactionThatWritesStorageStaysSynchronous()
+    {
+        $probe = $this->commitProbe();
+        $probe->setLocalCommitSupported( true );
+        $probe->inTransaction( function ( $probe ) {
+            $probe->write( 'ezdfsfile_cache', 'C1' );
+            $probe->write( 'ezdfsfile_cache', 'C2' );
+            $probe->write( 'ezdfsfile', 'S1' );
+            $probe->write( 'ezdfsfile_cache', 'C3' );
+        } );
+        $this->assertSame( array( 'SET LOCAL synchronous_commit = local', 'C1', 'C2', 'SET LOCAL synchronous_commit TO DEFAULT', 'S1', 'C3' ),
+                           $probe->statements );
+        $this->assertSame( array( 'begin', 'commit' ), $probe->connection );
+
+        $probe = $this->commitProbe();
+        $probe->setLocalCommitSupported( true );
+        $probe->inTransaction( function ( $probe ) {
+            $probe->write( 'ezdfsfile', 'S1' );
+            $probe->write( 'ezdfsfile_cache', 'C1' );
+        } );
+        $this->assertSame( array( 'S1', 'C1' ), $probe->statements );
+
+        // the next transaction starts afresh
+        $probe->statements = array();
+        $probe->inTransaction( function ( $probe ) {
+            $probe->write( 'ezdfsfile_cache', 'C2' );
+        } );
+        $this->assertSame( array( 'SET LOCAL synchronous_commit = local', 'C2' ), $probe->statements );
+    }
+
+    /**
+     * inherit, and a cache table that is the storage table, leave the commit alone.
+     */
+    public function testInheritAndOneTableLeaveTheCommitAlone()
+    {
+        $probe = $this->commitProbe( '' );
+        $probe->setLocalCommitSupported( true );
+        $probe->write( 'ezdfsfile_cache', 'C1' );
+        $probe->inTransaction( function ( $probe ) {
+            $probe->write( 'ezdfsfile_cache', 'C2' );
+        } );
+        $this->assertSame( array( 'C1', 'C2' ), $probe->statements );
+        $this->assertSame( array( 'begin', 'commit' ), $probe->connection );
+
+        $probe = $this->commitProbe( 'local', 'ezdfsfile' );
+        $probe->write( 'ezdfsfile', 'S1' );
+        $this->assertSame( array( 'S1' ), $probe->statements );
+        $this->assertSame( array(), $probe->connection );
+    }
+
+    /**
+     * Inside a transaction of the caller nothing is relaxed until a cache write of the connection found that the
+     * server takes the SET (a refused statement would abort the caller's transaction).
+     */
+    public function testNoSetInsideATransactionUntilTheServerIsKnown()
+    {
+        $probe = $this->commitProbe();
+        $probe->inTransaction( function ( $probe ) {
+            $probe->write( 'ezdfsfile_cache', 'C1' );
+        } );
+        $probe->write( 'ezdfsfile_cache', 'C2' );
+        $probe->inTransaction( function ( $probe ) {
+            $probe->write( 'ezdfsfile_cache', 'C3' );
+        } );
+        $this->assertSame( array( 'C1', 'SET LOCAL synchronous_commit = local', 'C2', 'SET LOCAL synchronous_commit = local', 'C3' ),
+                           $probe->statements );
+    }
+
+    /**
+     * A server that refuses SET LOCAL synchronous_commit (CockroachDB, Spanner's PGAdapter): the write runs on its
+     * own, and the connection does not ask again.
+     */
+    public function testAServerThatRefusesTheSetGetsPlainWrites()
+    {
+        $probe = $this->commitProbe();
+        $probe->failOn = 'SET LOCAL synchronous_commit = local';
+        $this->assertNotFalse( $probe->write( 'ezdfsfile_cache', 'C1' ) );
+        $this->assertNotFalse( $probe->write( 'ezdfsfile_cache', 'C2' ) );
+        $probe->inTransaction( function ( $probe ) {
+            $probe->write( 'ezdfsfile_cache', 'C3' );
+        } );
+        $this->assertSame( array( 'SET LOCAL synchronous_commit = local', 'C1', 'C2', 'C3' ), $probe->statements );
+        $this->assertSame( array( 'begin', 'rollback', 'begin', 'commit' ), $probe->connection );
+    }
+
+    /**
+     * A failed cache write rolls its own transaction back and keeps the SQLSTATE for the caller (the cache
+     * generation answers 'ko' on a lock timeout).
+     */
+    public function testAFailedCacheWriteRollsBackAndKeepsItsSqlState()
+    {
+        $probe = $this->commitProbe();
+        $probe->failOn = 'C1';
+        $this->assertFalse( $probe->write( 'ezdfsfile_cache', 'C1' ) );
+        $this->assertSame( array( 'begin', 'rollback' ), $probe->connection );
+        $this->assertSame( '55P03', $probe->lastSqlState() );
+    }
+
+    /**
+     * @param string $level DBCacheSynchronousCommit as read by cacheSynchronousCommit()
+     * @param string $cacheTable
+     * @return expDFSPostgresqlCacheCommitProbe
+     */
+    private function commitProbe( $level = 'local', $cacheTable = 'ezdfsfile_cache' )
+    {
+        $probe = new expDFSPostgresqlCacheCommitProbe( $level, $cacheTable );
+        $db = $this->createStub( PDO::class );
+        $db->method( 'beginTransaction' )->willReturnCallback( function () use ( $probe ) {
+            $probe->connection[] = 'begin';
+            return true;
+        } );
+        $db->method( 'commit' )->willReturnCallback( function () use ( $probe ) {
+            $probe->connection[] = 'commit';
+            return true;
+        } );
+        $db->method( 'rollBack' )->willReturnCallback( function () use ( $probe ) {
+            $probe->connection[] = 'rollback';
+            return true;
+        } );
+        $db->method( 'inTransaction' )->willReturn( true );
+        $probe->db = $db;
+        $probe->statement = $this->createStub( PDOStatement::class );
+        return $probe;
+    }
+
     public function testSchemaFiles()
     {
         $schema = file_get_contents( self::root() . '/kernel/sql/postgresql/cluster_dfs_schema.sql' );
@@ -262,5 +420,55 @@ class expDFSPostgresqlProtectProbe extends expDFSFileHandlerPostgresqlBackend
 
     protected function retryPause( $try )
     {
+    }
+}
+
+/**
+ * The commit level of cache writes without a connection: _query() records the statements, the connection mock
+ * records BEGIN, COMMIT and ROLLBACK.
+ */
+class expDFSPostgresqlCacheCommitProbe extends expDFSFileHandlerPostgresqlBackend
+{
+    public $statements = array();
+    public $connection = array();
+    public $statement;
+    public $failOn = null;
+
+    public function __construct( $level, $cacheTable )
+    {
+        self::$dbparams = array( 'max_execute_tries' => 1, 'sql_output' => false, 'cache_generation_timeout' => 60,
+                                 'cache_synchronous_commit' => $level );
+        $this->metaDataTable = 'ezdfsfile';
+        $this->metaDataTableCache = $cacheTable;
+    }
+
+    public function write( $table, $query )
+    {
+        return $this->_write( $table, $query, 'probe' );
+    }
+
+    public function setLocalCommitSupported( $supported )
+    {
+        $this->localCommitSupported = $supported;
+    }
+
+    public function inTransaction( callable $work )
+    {
+        $this->_begin( 'probe' );
+        $work( $this );
+        return $this->_commit( 'probe' );
+    }
+
+    protected function _query( $query, $fname = false, $reportError = true, array $params = array() )
+    {
+        $this->statements[] = $query;
+        if ( $query === $this->failOn )
+        {
+            $e = new PDOException( 'lock timeout' );
+            $e->errorInfo = array( '55P03', 7, 'canceling statement due to lock timeout' );
+            $this->recordError( $e );
+            return false;
+        }
+        return $this->statement;
     }
 }
