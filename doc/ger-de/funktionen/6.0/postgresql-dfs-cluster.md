@@ -89,6 +89,9 @@ PHP-Erweiterung `pdo_pgsql`.
   vorgibt. `SET LOCAL` endet mit der Transaktion und ist daher auch hinter einem Verbindungspooler im
   Transaktionsmodus sicher. `file.ini [eZDFSClusteringSettings] DBCacheSynchronousCommit`: `local` (Standard), `off`,
   `remote_write`, `on` oder `inherit`, um auch für Cache-Schreibvorgänge die Einstellung des Servers zu behalten.
+  Ein Server, der das PostgreSQL-Protokoll spricht, die Einstellung aber ablehnt (CockroachDB, PGAdapter von
+  Spanner), wird beim ersten Cache-Schreibvorgang einer Verbindung erkannt; dieser und alle weiteren laufen dann wie
+  bisher.
 
 **Erweitert**
 

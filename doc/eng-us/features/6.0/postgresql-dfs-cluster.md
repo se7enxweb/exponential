@@ -90,6 +90,8 @@ Compared with the extension (its 2013 code and the fork's state in November 2026
   setting back before that write and commits as the server says. `SET LOCAL` ends with the transaction, so it is safe
   behind a connection pooler in transaction mode. `file.ini [eZDFSClusteringSettings] DBCacheSynchronousCommit`:
   `local` (default), `off`, `remote_write`, `on`, or `inherit` to keep the server's setting for cache writes too.
+  A server that speaks PostgreSQL's protocol but refuses the setting (CockroachDB, Spanner's PGAdapter) is detected
+  on the first cache write of a connection; that write and every later one then run as before.
 
 **Extended**
 

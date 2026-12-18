@@ -389,6 +389,7 @@ class expDFSFileHandlerPostgresqlBackend implements eZClusterEventNotifier, expD
             {
                 $this->db = new PDO( $dsn, (string)self::$dbparams['user'], (string)self::$dbparams['pass'],
                                      self::connectionOptions( !empty( self::$dbparams['persistent_connection'] ), strpos( $dsn, 'odbc:' ) === 0 ) );
+                $this->localCommitSupported = null;
                 break;
             }
             catch ( PDOException $e )
@@ -1517,16 +1518,22 @@ class expDFSFileHandlerPostgresqlBackend implements eZClusterEventNotifier, expD
             }
             return;
         }
-        $level = $this->cacheCommitLevel();
-        if ( $this->commitRelaxed || $this->storageWritten || $level === '' )
+        // inside a transaction of the caller only where the server is known to take the SET: a refused statement
+        // would abort that transaction
+        if ( $this->commitRelaxed || $this->storageWritten || $this->localCommitSupported !== true )
             return;
-        if ( $this->_query( "SET LOCAL synchronous_commit = $level", $fname ) )
+        $level = $this->cacheCommitLevel();
+        if ( $level !== '' && $this->_query( "SET LOCAL synchronous_commit = $level", $fname ) )
             $this->commitRelaxed = true;
     }
 
     /**
      * Runs a statement that writes $table. Outside a transaction a write to the cache table gets one of its own,
      * so that prepareWrite() can relax its commit; anything else runs as _query() would run it.
+     *
+     * The first such write of a connection finds out whether the server takes SET LOCAL synchronous_commit
+     * (servers that speak PostgreSQL's protocol without being PostgreSQL may refuse it): when it does not, the
+     * transaction is rolled back, the statement runs on its own, and the connection never tries again.
      *
      * @param string $table
      * @param string $query
@@ -1537,13 +1544,27 @@ class expDFSFileHandlerPostgresqlBackend implements eZClusterEventNotifier, expD
      */
     protected function _write( $table, $query, $fname = false, $reportError = true, array $params = array() )
     {
-        if ( $this->transactionCount > 0 || !$this->isCacheTable( $table ) || $this->cacheCommitLevel() === '' )
+        $level = $this->cacheCommitLevel();
+        if ( $this->transactionCount > 0 || !$this->isCacheTable( $table ) || $level === '' || $this->localCommitSupported === false )
         {
             $this->prepareWrite( $table, $fname );
             return $this->_query( $query, $fname, $reportError, $params );
         }
 
         $this->_begin( $fname );
+        if ( $this->localCommitSupported === null )
+        {
+            if ( !$this->_query( "SET LOCAL synchronous_commit = $level", $fname, false ) )
+            {
+                eZDebug::writeNotice( "The server refused SET LOCAL synchronous_commit (" . $this->lastErrorText() . "): cache writes commit with its setting",
+                                      $fname ? "$fname::_write" : "_write" );
+                $this->_rollback( $fname );
+                $this->localCommitSupported = false;
+                return $this->_query( $query, $fname, $reportError, $params );
+            }
+            $this->localCommitSupported = true;
+            $this->commitRelaxed = true;
+        }
         $this->prepareWrite( $table, $fname );
         $stmt = $this->_query( $query, $fname, $reportError, $params );
         if ( !$stmt )
@@ -2301,6 +2322,13 @@ class expDFSFileHandlerPostgresqlBackend implements eZClusterEventNotifier, expD
      * @var bool
      */
     protected $storageWritten = false;
+
+    /**
+     * Whether the server of this connection takes SET LOCAL synchronous_commit: null until the first cache write
+     * outside a transaction found out (_write())
+     * @var bool|null
+     */
+    protected $localCommitSupported = null;
 
     /**
      * array( SQLSTATE, message ) of the last failed statement, null after a successful one
