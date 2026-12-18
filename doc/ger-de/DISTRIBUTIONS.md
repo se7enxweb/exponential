@@ -57,7 +57,7 @@ mit zwei Befehlen auf SQLite und läuft auf jeder Datenbank, die Exponential unt
 | Exponential Platform Legacy | `se7enxweb/exponential-platform-legacy` (`project`) | Symfony-Plattform + Exponential 6 | 3.4, 5.4 oder 7.4 je nach Linie | je nach Linie, 7.4 bis 8.6 | auf den Linien 4.6 und 5.0 | Installer der Plattform | `v2.5.0.10`, `v3.3.44.14`, `v4.6.23.9`, `v5.0.3.7` |
 | Exponential Platform Nexus | `se7enxweb/exponential-platform-nexus` (`project`) | Symfony-Plattform + Exponential 6 (auf 1.3.0.x ab 1.3.0.12, über Legacy Bridge 5) | 3.4, 5.4 oder 7.4 je nach Linie | je nach Linie, 8.0 bis 8.6 (1.3.0.x: 8.4 bis 8.6) | ja | ja (Media-Site) | `1.0.0.11`, `v1.1.0.14`, `v1.2.0.5`, `1.3.0.12` (18. Dezember 2026) |
 | CJW Exponential Platform Nexus | `se7enxweb/cjw-exponential-platform-nexus` (`project`) | wie Nexus 1.0.0.x | 3.4 | wie Nexus 1.0.0.x | ja | ja (CJW) | `1.0.0.16` |
-| Exponential Platform DXP | `se7enxweb/exponential-platform-dxp-skeleton` (`project`) auf dem Metapaket `se7enxweb/exponential-platform-dxp` | Symfony-Plattform v5; Platform 6 bei DXP v3.0 | 7.4; 8 bei DXP v3.0 | 8.3 oder neuer; 8.3 bis 8.7 bei DXP v3.0 | kein Editor | Installer der Plattform | Skeleton `v2.0.0.6`, Metapaket `v0.0.0.5` (18. Dezember 2026); DXP v3.0 `{{VERSION}}` ({{RELEASE_DATE}}) |
+| Exponential Platform DXP | `se7enxweb/exponential-platform-dxp-skeleton` (`project`) auf dem Metapaket `se7enxweb/exponential-platform-dxp` | Symfony-Plattform v5; Platform 6 bei DXP v3.0 | 7.4; 8 bei DXP v3.0 | 8.3 oder neuer; 8.4 bis 8.7 bei DXP v3.0 | kein Editor | Installer der Plattform | Skeleton `v2.0.0.6`, Metapaket `v0.0.0.5` (18. Dezember 2026); DXP v3.0 `{{VERSION}}` ({{RELEASE_DATE}}) |
 | Exponential Platform 3.2.9 | `se7enxweb/exponential-platform` (`project`) | Kernel von eZ Platform 3.2 | 5.x | 7.3, 8.1 bis 8.4 | nein | Installer der Plattform | `v3.2.9` (28. September 2025) |
 | Exponential Basic | `se7enxweb/exponentialbasic` (`project`) | Exponential Basic (Linie 2.x) | keins | 8.2 oder neuer | nein | eigene | `v2.4.0.4` |
 
@@ -180,7 +180,7 @@ Projekt, das Sie anlegen; es verlangt das Metapaket
 **Für wen.** Neue Symfony-Projekte und Teams, die eZ Platform oder Ibexa Open Source verlassen und aktuelles PHP wollen.
 
 - **DXP v3.0 (Branch `6.x`).** Der Kernel von Platform 6, abgeglichen mit dem Upstream Ibexa Open Source 6.0, auf
-  Symfony 8 und PHP 8.3 bis 8.7: Der Branch `6.x` des Skeletons installiert das Metapaket in `6.0.x-dev`, und Flex
+  Symfony 8 und PHP 8.4 bis 8.7: Der Branch `6.x` des Skeletons installiert das Metapaket in `6.0.x-dev`, und Flex
   wendet die Rezepte des Slots `6.0` an. Erstes Release `{{VERSION}}`
   ([DXP v3.0: hier beginnen](hilfe/dxp-entwickler/dxp-v3/README.md)).
 - **Plattform v5 (DXP 2.x, der Standard-Branch `5.x`, am 18. Dezember 2026 aus `master` umbenannt).** Symfony 7.4 LTS, PHP 8.3 oder neuer (8.3 oder 8.5 empfohlen), die

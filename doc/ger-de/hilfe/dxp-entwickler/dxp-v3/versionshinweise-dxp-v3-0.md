@@ -19,7 +19,7 @@ type: help
   in `6.0.x-dev`, den Kernel von Platform 6, abgeglichen mit dem Upstream Ibexa Open Source 6.0 in die se7enxweb-Forks.
 - **Symfony 8.** Die Framework-Pakete verlangen `^8.1`; mit ihnen `symfony/monolog-bundle` `^4.0` und
   `doctrine/doctrine-bundle` `^3.1`.
-- **PHP 8.3 bis 8.7.**
+- **PHP 8.4 bis 8.7.**
 - **Rezepte.** Der Slot `6.0` von `se7enxweb/sevenx-recipes` ([Der Rezept-Slot 6.0](der-rezept-slot-6-0.md)).
 - **In der CI geprüft**: {{CI_MATRIX}}.
 

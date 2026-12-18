@@ -28,7 +28,7 @@ Führen Sie sie zuerst an einer Kopie durch.
 ## Bevor Sie beginnen
 
 - **Zuerst innerhalb von 2.x aktualisieren**, auf `v2.0.0.6` ([DXP aktualisieren](../dxp-aktualisieren.md)).
-- **PHP 8.3 bis 8.7** auf dem Webserver und auf der Kommandozeile.
+- **PHP 8.4 bis 8.7** auf dem Webserver und auf der Kommandozeile.
 - **Eine Sicherung** der Datenbank, von `var/`, `public/var/` und der Projektdateien.
 - **Ihr eigener Code**: Bundles, Event Subscriber und Twig-Erweiterungen Ihres Projekts müssen Symfony 8
   unterstützen. `composer why-not symfony/framework-bundle 8.1` listet die Pakete, die die Aktualisierung aufhalten.
