@@ -22,7 +22,7 @@ type: help
 
 | What | DXP v3.0 | Where it is stated |
 |---|---|---|
-| PHP | 8.3 to 8.7 | the `php` requirement of the skeleton and the metapackage at `{{VERSION}}` |
+| PHP | 8.4 to 8.7 | the `php` requirement of the skeleton and the metapackage at `{{VERSION}}` |
 | Symfony | 8 (`^8.1`) | the metapackage `se7enxweb/exponential-platform-dxp`, branch `6.0` |
 | Composer | 2, with Symfony Flex 2 (`symfony/flex ^2`) | the skeleton's `composer.json` |
 | Node.js and Yarn | {{NODE_VERSION}} | the skeleton's README at `{{VERSION}}` |
@@ -45,7 +45,7 @@ composer why-not php 8.4         # what in the project would refuse a PHP versio
 
 | Line | Skeleton branch | PHP | Symfony |
 |---|---|---|---|
-| DXP v3.0 | `6.x` | 8.3 to 8.7 | 8 |
+| DXP v3.0 | `6.x` | 8.4 to 8.7 | 8 |
 | DXP 2.x (Platform 5, `v2.0.0.6`) | `5.x` | 8.3 to 8.6 | 7.4 |
 | 4.6 | `4.6` | 7.4 to 8.6 | 5.4 |
 
