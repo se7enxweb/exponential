@@ -58,7 +58,10 @@ class expUserNotificationNotifierApiTest extends PHPUnit\Framework\TestCase
     public function testComposerConstraint()
     {
         $composer = json_decode( file_get_contents( self::$root . '/composer.json' ), true );
-        $this->assertSame( '^5.4 || ^6.4 || ^7.4 || ^8.0', $composer['require']['symfony/notifier'] );
+        // optional: suggested for installations, required for the kernel's own tests only
+        $this->assertArrayNotHasKey( 'symfony/notifier', $composer['require'] );
+        $this->assertSame( '^5.4 || ^6.4 || ^7.4 || ^8.0', $composer['require-dev']['symfony/notifier'] );
+        $this->assertArrayHasKey( 'symfony/notifier', $composer['suggest'] );
     }
 
     public function testNotifierIsInstalled()

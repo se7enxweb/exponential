@@ -29,7 +29,7 @@ Both listings were read through the GitHub API on 18 October 2026.
 The se7enxweb profile README explains the two streams (cited in
 [Who is the Exponential Foundation?](../who-is-the-exponential-foundation.md#the-foundation-and-7x)): sponsoring 7x
 funds "the company that keeps the lights on" (monthly releases, Zeta Components patches, the LegacyBridge, the
-Symfony fork, the database translator, the training book mirror); sponsoring the Foundation funds "the open-source
+Symfony fork 7x Synergy, the database translator, the training book mirror); sponsoring the Foundation funds "the open-source
 project itself".
 
 | You want to fund | Choose |

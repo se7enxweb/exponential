@@ -340,7 +340,7 @@ bbaf8a3648252c445900da0976d68858  bin/startup/rhel/ezasynchronouspublisher
 48b0a8f89e5095abc1f6a0e056fd3108  bin/startup/rhel/ezasynchronouspublisher.defaults
 b974dde24700fd18ba9d30714509893a  composer.dev.json
 7e531407fc8efd6cf497d4260dd8897c  composer.dev.lock
-12c0d70f38e540ea181f08e8f213fcd2  composer.json
+e897dfd81de71d34abfea6ba5ec34351  composer.json
 c6a8ab130bde48b99099f2ddac0c1720  composer.json.dist
 493b236b88d569268b7381a695b9b22a  config.env.php.example
 41291f5ed06ef9f1031d746a24f7c112  config.php-RECOMMENDED
@@ -3665,7 +3665,7 @@ b2661906876c559f0a805cd1378d55b7  doc/changelogs/4.4/unstable/CHANGELOG-4.4.0bet
 3c780980b22c0994450e0b01f0ca9918  doc/changelogs/6.0/6.0.12.md
 20b7c5140c27148705a8bd11861002ef  doc/changelogs/6.0/6.0.13.md
 ba21ca58f6986ff6840de87589ad6858  doc/changelogs/6.0/6.0.14.md
-9196990cd107d2d40d517d67e52b969e  doc/changelogs/6.0/6.0.15.md
+6a8142859fa2607cc548a8dfe790307c  doc/changelogs/6.0/6.0.15.md
 62a27cc345f6ef69f2f8bc85123ba051  doc/changelogs/6.0/6.0.2.md
 e170c3ef800c56fbe5d1af34b1041349  doc/changelogs/6.0/6.0.3.md
 377335ec93c70a1ae3abf53e956c2bee  doc/changelogs/6.0/6.0.4.md
@@ -7414,7 +7414,7 @@ e14272d00b63fa9eb5ae016d2fe21511  doc/eng-us/features/6.0/password-change-at-nex
 e526ceefccfa455b7334571910522b2a  doc/eng-us/features/6.0/platform-dxp-skeleton.md
 e72286bc83884f1eb24b2ee9034f6481  doc/eng-us/features/6.0/platform-layouts-core-fork.md
 a9b8b2c90cf43fa4f79361f4052b0ebd  doc/eng-us/features/6.0/platform-nexus-starter.md
-9883032b2ce992bfc3a26c0f0a92cc74  doc/eng-us/features/6.0/platform-php85-framework-forks.md
+1afb27504956dbf69ccd7427f9fbd72d  doc/eng-us/features/6.0/platform-php85-framework-forks.md
 cb0153220c0728b0df4f98f3577ff7cf  doc/eng-us/features/6.0/platform-site-bundles.md
 2e6216a45844e2f3da0b09fbbea87102  doc/eng-us/features/6.0/platform-sqlite-install.md
 72b8c2e2dae9db20380f70e5fd79d93b  doc/eng-us/features/6.0/postgresql-database.md
@@ -7877,7 +7877,7 @@ fcd6771b79c62841d665ccff6d4ed734  doc/eng-us/help/advocates/advocate-reading-pat
 1a8afd924b046e3a477717effebf10dc  doc/eng-us/help/advocates/advocating-for-free-documentation.md
 b428f3bf08ef02426f02b492fc7f949c  doc/eng-us/help/advocates/advocating-for-open-source.md
 417f924a1e358ae3083edd78afcdc12e  doc/eng-us/help/advocates/advocating-for-security.md
-3ade5336669be103be5ae30355f5adb5  doc/eng-us/help/advocates/advocating-for-sustainable-funding.md
+1cd231eebf0b1010af086cfa01fdef9a  doc/eng-us/help/advocates/advocating-for-sustainable-funding.md
 f85872d8498f204be8ffff91bab61998  doc/eng-us/help/advocates/answering-objections-as-an-advocate.md
 42c900956b8763bbb6e077f86208645b  doc/eng-us/help/advocates/answering-questions-well.md
 208ba887b7aca629a9699fedfac619d1  doc/eng-us/help/advocates/citing-sources-and-licensing-your-writing.md
@@ -12285,7 +12285,7 @@ a44f68aa105880176146975a0a056499  doc/eng-us/help/press/version-numbers-in-print
 afe556717ba8fba3ee009f085447f9ca  doc/eng-us/help/press/where-the-facts-live-for-press.md
 c1f7a212ea842e5d20ea84e5fb9f577a  doc/eng-us/help/press/why-it-is-called-exponential.md
 22f048701fa3cd630c842b5670aa4df8  doc/eng-us/help/press/writing-a-fair-review.md
-0f29e522057b0fac13c4aa217a6291c0  doc/eng-us/help/press/writing-about-funding-and-sponsors.md
+522249e1e481e9b76372db8eab93f05f  doc/eng-us/help/press/writing-about-funding-and-sponsors.md
 4596960dd1928e5ff75ece6bb3f1ac1f  doc/eng-us/help/press/writing-about-the-community.md
 3d1e47b6b2c52a73bbb582ae17937106  doc/eng-us/help/press/writing-about-the-ez-publish-years.md
 ce6a728df8b922292c055e338683434d  doc/eng-us/help/printing-and-outlines.md
@@ -12583,8 +12583,8 @@ c8039cc5c1b49bddded1428e8d7ddab9  doc/eng-us/help/sponsors/sponsoring-7x.md
 28a9ce346a67a80bdd4c722c94394b9f  doc/eng-us/help/sponsors/sponsoring-as-a-company.md
 62db8959f557e647cbce5da15c213003  doc/eng-us/help/sponsors/sponsoring-the-foundation.md
 d2efb2d8bc08edc8fd0835d289e88cd3  doc/eng-us/help/sponsors/sponsors-start-here.md
-cafbf765cda721cba4146bd59c0bbc23  doc/eng-us/help/sponsors/two-organizations-two-sponsor-pages.md
-974ea7c86f7bfa06fd31a49b4c612a76  doc/eng-us/help/sponsors/what-sponsorship-funds.md
+f445f6c86f0838e0447bdc39fdce5674  doc/eng-us/help/sponsors/two-organizations-two-sponsor-pages.md
+6b77b4be7a2e4834d55a018d106a896a  doc/eng-us/help/sponsors/what-sponsorship-funds.md
 fc23d60d728e81d272031605c23d84a3  doc/eng-us/help/sqli-import/README.md
 3245c2f9800e83c9ec022a517f695609  doc/eng-us/help/sqli-import/getting-started.md
 83654823b452ef5055e869545c0d53d0  doc/eng-us/help/sqli-import/imports-and-runs.md
@@ -13462,7 +13462,7 @@ b2d5d75778dd42e9008b5bbb1d929515  doc/eng-us/help/web-framework-developers/url-a
 753d0979e795281daeb0c20b404c6c94  doc/eng-us/help/whats-new-in-6-0-15-static-publishing.md
 722b56501b2cc591a3c1fff704a73e44  doc/eng-us/help/when-something-goes-wrong.md
 0c66aff6d7265a3115a32e46a3ed0599  doc/eng-us/help/who-is-7x.md
-b2f5f39bb49f3368bc6a14b489713fac  doc/eng-us/help/who-is-the-exponential-foundation.md
+e1e0c8fbfbae6cc8f851edd4c086bb30  doc/eng-us/help/who-is-the-exponential-foundation.md
 ca6965e3ca945793aedcdad865112297  doc/eng-us/help/why-exponential-supports-php-7-4.md
 bd70793577c80633bb67f709e2477c2a  doc/eng-us/history/2023/2023-12.md
 0f932eab80fbad58781a85f0fb860254  doc/eng-us/history/2024/2024-01a.md
@@ -13504,7 +13504,7 @@ baf0a1abb1a74ef6750c9fabd489f337  doc/eng-us/history/2026/2026-09a.md
 cb6bd94501ab228bc30231d0dcdac14c  doc/eng-us/history/2026/2026-10.md
 9e19d5586f13d7ff0c6d800b384a0d4a  doc/eng-us/history/README.md
 ce37311e8dbae6d00d565cabfb7eb117  doc/eng-us/history/coverage.md
-3d3da2c9608f58cec6e8c77f0edcf081  doc/eng-us/history/ecosystem.md
+b11241d2c75ee2203576836ac3276ad0  doc/eng-us/history/ecosystem.md
 4282c626398cba0e3b13294c6497c776  doc/eng-us/history/ecosystem/DoctrineBundle.md
 cf069c1266230526f50defa9fefc9448  doc/eng-us/history/ecosystem/PHP-Parser.md
 1f2fc12b2c048ac7f63d8d533e781f52  doc/eng-us/history/ecosystem/admin-ui-7x.md
@@ -13610,7 +13610,7 @@ be16058a31c5e87fb8551e10f2ea2bf6  doc/eng-us/history/ecosystem/oss-skeleton.md
 39a5fdc54bb2335bce1d8edfcbbbe5fd  doc/eng-us/history/ecosystem/oss.md
 23361db0f092f3e9cb7e6faacc7c1be1  doc/eng-us/history/ecosystem/site-bundle.md
 e672011d96b7f9f09c1b81e2c05b621c  doc/eng-us/history/ecosystem/site-legacy-bundle.md
-9e6c01a036a2b24865859e3ea39b171c  doc/eng-us/history/ecosystem/symfony.md
+eb398418bd3c57602513834aec7e5aa7  doc/eng-us/history/ecosystem/symfony.md
 144388a61cdf1349500c1cc69cf9d675  doc/eng-us/history/ecosystem/twig.md
 42e604ac2bd9ff655007ed7d86502d75  doc/eng-us/history/extensions/AdminAid.md
 babfc33b9ef174de03c20ff65728b802  doc/eng-us/history/extensions/README.md
@@ -13909,7 +13909,7 @@ e7a1404e85e6c543bfec4582f5839893  doc/eng-us/specifications/6.0/notifications-cl
 e7befd5e293bc2d00f3136d0e99c245b  doc/eng-us/specifications/6.0/notifications-ini.md
 9402c8e658bd026b0a6af832bd3ac1a2  doc/eng-us/specifications/6.0/notifications.md
 f05e686d93651677d7909d9a043f684b  doc/eng-us/specifications/6.0/platform-console-commands.md
-6585391b218ec51e82f12bdb4840be69  doc/eng-us/specifications/6.0/platform-package-map.md
+eabd6c353d180acc03b87a65e194d457  doc/eng-us/specifications/6.0/platform-package-map.md
 9fe14a3b13d6da50b9dffc8c3858c342  doc/eng-us/specifications/6.0/platform-sqlite-installer.md
 db2ee59fdbb63dc358b087795f410187  doc/eng-us/specifications/6.0/runnable-commands-cronjobs-views.md
 68c7ab1fd35cdcc4ced2bf0ce5acf477  doc/eng-us/specifications/6.0/security-defaults-2026-09.md
@@ -14133,7 +14133,7 @@ fa9c3a0063330326492d2e26107df05b  doc/eng-us/standards/security.md
 965ab8e3c5a29dc3c29e89f7f5a9c31c  doc/eng-us/standards/source-control-and-releases.md
 3c450149b7d5540ce380bf9bd94ea6d2  doc/eng-us/standards/testing-and-ci.md
 da415c78bc129f763956051975d39df0  doc/eng-us/standards/web-platform.md
-685eb0134cff0595dd162cb2177d259d  doc/eng-us/translation-waves.md
+f8234f97ffa992f1491d05ca8b3fa460  doc/eng-us/translation-waves.md
 6d65b566c23d214bbc9d680591e0e7b3  doc/ger-de/.dirnames.json
 c7ae3e71cdde7c033d2304017ac19e05  doc/ger-de/.examples/descriptions/01-command-accesscheck.json
 f77e4834fb4986fb36525405afcd34c1  doc/ger-de/.examples/descriptions/02-command-explogs-file.json
@@ -18033,7 +18033,7 @@ bafcae9114374a449576328c71f01bfc  doc/ger-de/funktionen/6.0/papierkorb-wer-und-w
 9485678ce1873c12537e0363d3ac0eae  doc/ger-de/funktionen/6.0/plattform-dxp-skeleton.md
 a71dc4c71454c10363dce98466959717  doc/ger-de/funktionen/6.0/plattform-layouts-core-fork.md
 acd9627a1133486c589fe3823f69b69b  doc/ger-de/funktionen/6.0/plattform-nexus-starter.md
-6ded0e62de5d948d8a4f97fac3b2e8e8  doc/ger-de/funktionen/6.0/plattform-php85-framework-forks.md
+fd444fe49c0bd24be4d1aea6f2289874  doc/ger-de/funktionen/6.0/plattform-php85-framework-forks.md
 393ffffcd603e012a44013ce86323f2b  doc/ger-de/funktionen/6.0/plattform-site-bundles.md
 04a57e6e4790f4c646e57c18412a6b61  doc/ger-de/funktionen/6.0/plattform-sqlite-installation.md
 2624cae468b076c31b77ae21176969b5  doc/ger-de/funktionen/6.0/postfaecher-lesen.md
@@ -18331,7 +18331,7 @@ d211504e4092e06713d4d6717415bcb6  doc/ger-de/geschichte/erweiterungen/sevenx_dse
 ac7cb21267db86753e98d742cea125e0  doc/ger-de/geschichte/erweiterungen/syndication.md
 fa37fa67e4898aad91df32e0f4e3b8a4  doc/ger-de/geschichte/erweiterungen/xrowextract.md
 0974191e21392bab9f93e2a61ed56b76  doc/ger-de/geschichte/erweiterungen/xrowmetadata.md
-ee95dd279dd9d33df552e33853be4170  doc/ger-de/geschichte/oekosystem.md
+b95ff067c9795ce867c7cc7a4221313a  doc/ger-de/geschichte/oekosystem.md
 525edc8879e98dcdf778d9b702a72526  doc/ger-de/geschichte/oekosystem/DoctrineBundle.md
 453d58f1d09a6632741f870818d957b0  doc/ger-de/geschichte/oekosystem/PHP-Parser.md
 bce40a78c9aaff94460ae6a974eddf02  doc/ger-de/geschichte/oekosystem/admin-ui-7x.md
@@ -18437,7 +18437,7 @@ f3879c0421558d4a463e86f28e4e6851  doc/ger-de/geschichte/oekosystem/oss-skeleton.
 477327dae4d21e2634d83556d5ab2986  doc/ger-de/geschichte/oekosystem/oss.md
 fa86eaaa980fc454e59025a46be4e832  doc/ger-de/geschichte/oekosystem/site-bundle.md
 620f47f2396ab8eb26205b9a4ba6dbd8  doc/ger-de/geschichte/oekosystem/site-legacy-bundle.md
-600211dc780d77ca52629a42d4365108  doc/ger-de/geschichte/oekosystem/symfony.md
+da38acab04b65f2d6b83d858db367505  doc/ger-de/geschichte/oekosystem/symfony.md
 705ff032ecfd2c4c35e9cf5f497cbc6b  doc/ger-de/geschichte/oekosystem/twig.md
 f90bfc2737baffd3c67b2bde58ef1ae6  doc/ger-de/geschichte/velocity/2026-07.md
 2313c12afab207e71bf6a7e007549304  doc/ger-de/geschichte/velocity/2026-08.md
@@ -20268,7 +20268,7 @@ ccadeaca3a83f81b105673914add2afe  doc/ger-de/hilfe/fuersprecher/feindselige-disk
 e470e82898b1efa117076fc4e642eba4  doc/ger-de/hilfe/fuersprecher/fragen-gut-beantworten.md
 69f04f123f1d4942ae858c0399ffcba3  doc/ger-de/hilfe/fuersprecher/fuer-barrierefreiheit-eintreten.md
 403cb064818a5dd9ef04cec662846ca8  doc/ger-de/hilfe/fuersprecher/fuer-freie-dokumentation-eintreten.md
-2ef006d6b26770d067f8eb28bf7fdb83  doc/ger-de/hilfe/fuersprecher/fuer-nachhaltige-finanzierung-eintreten.md
+288b8d4472cd5521f64f04f54b78f136  doc/ger-de/hilfe/fuersprecher/fuer-nachhaltige-finanzierung-eintreten.md
 7eb5f11a95501d9203d954646198cc51  doc/ger-de/hilfe/fuersprecher/fuer-open-source-eintreten.md
 5e5c53f400b33a24544344a359e40f25  doc/ger-de/hilfe/fuersprecher/fuer-sicherheit-eintreten.md
 9bae3c44ab2d4b4c6996ba6aa4a933f8  doc/ger-de/hilfe/fuersprecher/fuersprache-ehrlich-messen.md
@@ -21632,7 +21632,7 @@ c9656e14ead65959378a147988beca1d  doc/ger-de/hilfe/presse/ueber-die-community-sc
 58eb7ffcf58d25da45285299d8d76929  doc/ger-de/hilfe/presse/ueber-die-ez-publish-jahre-schreiben.md
 48941bdce990d3e5b3c3d15c12d4ad79  doc/ger-de/hilfe/presse/ueber-ein-erweiterungs-release-berichten.md
 032ba9015ab740a123596003dbbf0947  doc/ger-de/hilfe/presse/ueber-ein-release-berichten.md
-326074303d10058fcd2084cf147c706e  doc/ger-de/hilfe/presse/ueber-finanzierung-und-sponsoren-schreiben.md
+1aac0fe3c271a8817aed906a1d87671b  doc/ger-de/hilfe/presse/ueber-finanzierung-und-sponsoren-schreiben.md
 ec184360e3743f19484fa4340fc506f1  doc/ger-de/hilfe/presse/ueber-kostenlose-statische-websites-mit-exponential-sprechen.md
 e2bb1f4886a32206f6df703f3f6fbc0f  doc/ger-de/hilfe/presse/ueber-platform-releases-berichten.md
 a86ff81ec545687850602abdd7126b36  doc/ger-de/hilfe/presse/ueber-sicherheitskorrekturen-berichten.md
@@ -21945,9 +21945,9 @@ b876c2a7a871720bc4e700af0b9a1657  doc/ger-de/hilfe/sponsoren/die-foundation-spon
 b911fcd0fc1691d2abbd23fecb95bb92  doc/ger-de/hilfe/sponsoren/rechnungen-belege-und-steuern.md
 b445eccde72711f51f8b6200c4b91492  doc/ger-de/hilfe/sponsoren/sponsoren-faq.md
 edf0ec62b32141ff06dbe69c494045d1  doc/ger-de/hilfe/sponsoren/sponsoren-hier-beginnen.md
-4ae829ea8a34ea9a29e59d7b34abbc13  doc/ger-de/hilfe/sponsoren/was-sponsoring-finanziert.md
+7075901973dec442dfe99836e845bbac  doc/ger-de/hilfe/sponsoren/was-sponsoring-finanziert.md
 7344b0019cd6864596fe8d752f622754  doc/ger-de/hilfe/sponsoren/weitere-wege-zu-geben.md
-3f3cf84f947e2ed4c1abff8ff74a9d8f  doc/ger-de/hilfe/sponsoren/zwei-organisationen-zwei-sponsorenseiten.md
+aad890727b8f28dbf808814d227308b6  doc/ger-de/hilfe/sponsoren/zwei-organisationen-zwei-sponsorenseiten.md
 f3ed133bffa77a002c0278ab7dff59fa  doc/ger-de/hilfe/sprachen.md
 9dbb4f934eedea6da541fe73dfa0452b  doc/ger-de/hilfe/sqli-import/README.md
 d5b3cedb5adc84c82b4ea67b02ec1cfd  doc/ger-de/hilfe/sqli-import/aktualisierung-von-1x.md
@@ -23841,7 +23841,7 @@ d92aa1a4f092003d7c2edce44b709677  doc/ger-de/hilfe/web-framework-entwickler/web-
 337ea4b003208e95f35d63923de64b8c  doc/ger-de/hilfe/weg-von-einer-alten-datenbank.md
 4d4694aa37fa95c9637b738561e6764a  doc/ger-de/hilfe/wenn-etwas-schiefgeht.md
 a414dbaafa6681101cccc667c8e640b7  doc/ger-de/hilfe/wer-ist-7x.md
-5ada80f2cddceda7e3a862ed4e5566d4  doc/ger-de/hilfe/wer-ist-die-exponential-foundation.md
+c91f1373e3b960e189a13b14efcafd80  doc/ger-de/hilfe/wer-ist-die-exponential-foundation.md
 107424e9a7b681077bc99901c9588900  doc/ger-de/hilfe/wiederverkaeufer/angebote/angebote-in-stufen-paketieren.md
 52b7e1b0852af82212dd56d36ec057ec  doc/ger-de/hilfe/wiederverkaeufer/angebote/arbeitsblatt-zu-marge-und-kosten.md
 a85711f6e21881ed1d2e13f7981ff1e2  doc/ger-de/hilfe/wiederverkaeufer/angebote/arbeitsblatt-zur-preisgestaltung.md
@@ -24266,7 +24266,7 @@ da71ae2edb8e08a7c2003f78957321a1  doc/ger-de/spezifikationen/6.0/mail-einstellun
 7f5e2479c3ac6ace6b1fe48698af7bb9  doc/ger-de/spezifikationen/6.0/mail-einstellungen.md
 93fbe6c3cc5427926145c1129ebb5cc0  doc/ger-de/spezifikationen/6.0/migrationsdateiformat.md
 48bdb3cbf182b10c664586e25c053831  doc/ger-de/spezifikationen/6.0/platform-konsolenbefehle.md
-981ea66ae19aa56978e4a5c10bba8a3c  doc/ger-de/spezifikationen/6.0/platform-paketzuordnung.md
+cedcffdd11ec8e75d623a90e258f7588  doc/ger-de/spezifikationen/6.0/platform-paketzuordnung.md
 094d02d390f2d960c5c9af9214a29dd7  doc/ger-de/spezifikationen/6.0/platform-sqlite-installer.md
 4ec8f48910c797a51ab989445815067c  doc/ger-de/spezifikationen/6.0/sicherheitshaertung-2026-08.md
 c83d971494616e6050d2ac9fad29ff2f  doc/ger-de/spezifikationen/6.0/sicherheitshaertung-6.0.13.md
@@ -24490,7 +24490,7 @@ c14434c498b33fd33143ddec39a92283  doc/ger-de/standards/sicherheit.md
 99d5dbfb2ca3f9100b186de9633679dd  doc/ger-de/standards/tests-und-ci.md
 f1b4a7cf645fcdcd0e1f0c602ecdd3b5  doc/ger-de/standards/versionsverwaltung-und-releases.md
 e7ccb3978c61a327f7b4476323ef77ac  doc/ger-de/standards/webplattform.md
-edda86f23f72b38716817a518178754f  doc/ger-de/uebersetzungswellen.md
+dc473b2fd69470a42bb7017495481ff4  doc/ger-de/uebersetzungswellen.md
 76f008d3210ea04134eb2cdd97114e19  doc/ger-de/wettbewerb/README.md
 8d3cd5e943f1c380226f1da2ccc1808f  doc/ger-de/wettbewerb/andere-sprachen.md
 2305f3b9ca92652ba7583ceae2a4ec7d  doc/ger-de/wettbewerb/php-cms-und-frameworks.md
@@ -32296,6 +32296,7 @@ a02fada6c0f8d4cd8e624cf6702adf72  tests/tests/kernel/classes/user/expUserSession
 71db98717717a8bafbfbe5a249411024  tests/tests/kernel/classes/user/expWeakPasswordListTest.php
 33240f1b49774968aad5e60e8bb6d47c  tests/tests/kernel/classes/user/expWeakPasswordTestINI.php
 d2d16a360253bb82ea0e3f050ede9aba  tests/tests/kernel/classes/usernotification/expUserNotificationPreferencesTest.php
+fc4e30446c5219bdec9999bc244d7f4f  tests/tests/kernel/classes/usernotification/expUserNotificationWithoutNotifierTest.php
 62e818480e3244786150d607db044d26  tests/tests/kernel/classes/velocitylayout/expVelocityConfigLayoutTest.php
 913030b781036f691bd7e4bd55dc0f4c  tests/tests/kernel/classes/velocitylayout/expVelocityConfigTest.php
 470138ac630651ba070ef61ba419e792  tests/tests/kernel/classes/viewcount/expViewCountCollectorTest.php
@@ -33793,7 +33794,7 @@ b952cd480ff2c5fdd516ced165f06e32  doc/eng-us/guides/user-notifications-developer
 737e17fa891f62aeaffd9ad89c9fc038  kernel/classes/usernotification/expusernotification.php
 c5a334db90963e15686cf80aae0890b5  kernel/classes/usernotification/expusernotificationbasetype.php
 f56047121c2504e6c338706d7c0f10a9  kernel/classes/usernotification/expusernotificationbrowserchannel.php
-8ea47f52a51e727f542596a02aa8ff1c  kernel/classes/usernotification/expusernotificationchannelregistry.php
+8cc103f7f8dedd33c38239a723f61654  kernel/classes/usernotification/expusernotificationchannelregistry.php
 d216631540b7e4598f26bfe6077b7ec6  kernel/classes/usernotification/expusernotificationdelivery.php
 96a45a74f9809d17e4ebd783f12dd2a5  kernel/classes/usernotification/expusernotificationemailchannel.php
 b0bb88eeaa799f65b8622902f155c4bd  kernel/classes/usernotification/expusernotificationfeed.php
@@ -33805,7 +33806,7 @@ f8f456321d1f101a14f55de8ec2caf66  kernel/classes/usernotification/expusernotific
 2c9d34b912cabbed053e1af1fa05b344  kernel/classes/usernotification/expusernotificationoutwardchannel.php
 7fe06b3b08f78a10c076838e42ab8ea7  kernel/classes/usernotification/expusernotificationresult.php
 199c7ec13e2996f4ce2466257f97af22  kernel/classes/usernotification/expusernotificationserverfunctions.php
-93b17e149dc39c23cb3a0a0979a47d8e  kernel/classes/usernotification/expusernotificationservice.php
+0ee2dc494e1b24a90ca21c92faaa71a9  kernel/classes/usernotification/expusernotificationservice.php
 e976181ae9fee27285ddad7764735c3b  kernel/classes/usernotification/expusernotificationsubscriptions.php
 5cdfedd23c6d0c93056e1997b9d98288  kernel/classes/usernotification/expusernotificationsystemchannel.php
 ed950ab2dd6edbd0fab0c1cfaee72b2e  kernel/classes/usernotification/expusernotificationtype.php
@@ -33813,7 +33814,7 @@ a8be241f15e54d3757371a4239ce1b03  kernel/classes/usernotification/expusernotific
 5dbc786c2319590b08523766c4ea205f  kernel/classes/usernotification/expusernotificationunknowntype.php
 74f90a1e79e93411c958fe50da3bfb9c  kernel/classes/usernotification/expusernotificationview.php
 823751fc535fd25001815bc08c6a90b4  kernel/private/classes/commands/usernotificationsubscriptions.php
-23a4ca014663816de1b1bb87c142f11d  kernel/private/classes/cronjobs/usernotification.php
+29a49ded53646185ae6ce24916012a35  kernel/private/classes/cronjobs/usernotification.php
 52c470cb7827e45b82b7d314404d8fe8  kernel/usernotification/action.php
 8be66c4d8934f94ab6e3d96232d30279  kernel/usernotification/function_definition.php
 b57bb1927425e251db012c82a97d4046  kernel/usernotification/list.php
@@ -33833,7 +33834,7 @@ ef98cadd31463d0951fdc152725be153  tests/tests/kernel/classes/usernotification/ex
 8e758cd416353b837a318593a0be0f57  tests/tests/kernel/classes/usernotification/expUserNotificationCronTest.php
 eec35c28e2a66e9837f61a7e5a2dc87d  tests/tests/kernel/classes/usernotification/expUserNotificationEmailChannelTest.php
 4467de0ec83895d6cd4d14d5375adc6b  tests/tests/kernel/classes/usernotification/expUserNotificationFeedTest.php
-23e7ab661f54d25d5c47adf23ed7b86d  tests/tests/kernel/classes/usernotification/expUserNotificationNotifierApiTest.php
+f8031d7c2b0b37b0a314d70b1631b289  tests/tests/kernel/classes/usernotification/expUserNotificationNotifierApiTest.php
 f776017abb17ca3d76c368ff511c74c0  tests/tests/kernel/classes/usernotification/expUserNotificationOutwardTest.php
 7a83c1679970dbc05a42d85f77bf6539  tests/tests/kernel/classes/usernotification/expUserNotificationReferenceTest.php
 00712ee9103b433dfb58f302c3442b1f  tests/tests/kernel/classes/usernotification/expUserNotificationServiceTest.php

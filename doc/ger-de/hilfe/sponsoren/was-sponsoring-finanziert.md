@@ -27,7 +27,7 @@ keine Budgets, die die Quellen nicht veröffentlichen.
 | „Indem Sie Exponential sponsern, tragen Sie direkt zur fortlaufenden Entwicklung und Verbesserung einer Softwarelösung bei, die Kreative, Unternehmen und Innovatoren weltweit stärken soll.“ | <https://exponential.earth/about/project/sponsor> |
 | „Entwicklung sichern“, „Innovation unterstützen“, „Kreative stärken“, „Die Community stärken“ | ebenda, „Why Sponsor Us?“ |
 | „Jeder noch so kleine Beitrag ist sehr wertvoll und hilft uns, mehr Funktionen zu entwickeln, die wir der Community kostenlos unter einer Open-Source-Lizenz zurückgeben.“ | <https://sponsor.se7enx.com/> |
-| Ein Sponsoring von 7x finanziert „das Unternehmen, das den Betrieb am Laufen hält“: monatliche Releases, Patches für die Zeta Components, die LegacyBridge, den Symfony-Fork, den Datenbank-Übersetzer, den Spiegel des Schulungsbuchs | Profil-README von se7enxweb, zitiert in [Wer ist die Exponential Foundation?](../wer-ist-die-exponential-foundation.md#die-foundation-und-7x) |
+| Ein Sponsoring von 7x finanziert „das Unternehmen, das den Betrieb am Laufen hält“: monatliche Releases, Patches für die Zeta Components, die LegacyBridge, den Symfony-Fork 7x Synergy, den Datenbank-Übersetzer, den Spiegel des Schulungsbuchs | Profil-README von se7enxweb, zitiert in [Wer ist die Exponential Foundation?](../wer-ist-die-exponential-foundation.md#die-foundation-und-7x) |
 
 ## Arbeit, die Sie sehen können
 
