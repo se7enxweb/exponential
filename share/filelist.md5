@@ -3766,7 +3766,7 @@ af285ac8d63f408a2ebaf23e88716894  doc/changelogs/extensions/xrowextract.md
 bbcfbb1065eefc4a3f53987a1bad5fb1  doc/changelogs/extensions/xrowmetadata.md
 5c49f2dcf0d1c03e8ea8273cf61af19b  doc/eng-us/COMMUNITY.md
 1f09330b97883305397c8737e2b3498f  doc/eng-us/CONFIGURING.md
-304262f754f8d171850555b70d2db238  doc/eng-us/DISTRIBUTIONS.md
+b82dc98a17eb9123e64c3c92c486ffaf  doc/eng-us/DISTRIBUTIONS.md
 194ccdb8124602f41e166134633141d7  doc/eng-us/EXPONENTIAL_WORLD.md
 1324bd03908c742fd21a0406c3594b08  doc/eng-us/EXTENDING.md
 ba34fdb46710aeaf4d07089fce9a4354  doc/eng-us/HISTORY.md
@@ -3934,7 +3934,7 @@ c99118cb6b0537f2ca6d975c9ef3918f  doc/eng-us/bc/6.0/webdav-entry-script-index-we
 7a27848c08a4bff2304304c406496eda  doc/eng-us/bc/6.0/webhook-policies.md
 77e0a70a0e738ca321c0717663fba920  doc/eng-us/bc/6.0/wish-list-remove-item.md
 67f18c68d2630fcc6c26ac4ee6fe0ab5  doc/eng-us/bc/6.0/yui-removal.md
-b880e2e1d0025ded84cdd2cef6367db1  doc/eng-us/branch-overview.md
+39785322324543ffa480b62f500a47da  doc/eng-us/branch-overview.md
 11d82369ec023aead1a7cc33fa05edce  doc/eng-us/competition/README.md
 e8eabb04173096fdabc82c34134295fd  doc/eng-us/competition/other-languages.md
 bc2baff6ed6b03f9633190433e622560  doc/eng-us/competition/php-cms-and-frameworks.md
@@ -9377,7 +9377,7 @@ b2a39a02ab74adc16ef0d4cbd602c3fc  doc/eng-us/help/designers/theme-design/what-a-
 6412100644dcf0f7042bb40f65fd2cd7  doc/eng-us/help/develop-with-git.md
 7d0735ca1168bb24f36f9b162e59d291  doc/eng-us/help/dxp-developers/application-cache-and-redis.md
 3c4da8b43248e99c08e44477f5c67e02  doc/eng-us/help/dxp-developers/building-assets-with-yarn-and-encore.md
-bbe2e30c3ac8c319a0509e5a5332ee18  doc/eng-us/help/dxp-developers/choosing-dxp-legacy-nexus-or-exponential-6.md
+9f775d924081a0df016b418ea62e8a6a  doc/eng-us/help/dxp-developers/choosing-dxp-legacy-nexus-or-exponential-6.md
 55f7674c6b24ca59fe30b827f1e64d58  doc/eng-us/help/dxp-developers/claims-to-avoid.md
 4acef91511eec315c2cb9ebf68e9456d  doc/eng-us/help/dxp-developers/coming-from-exponential-6.md
 1309d39bbb133f098d146db5508453aa  doc/eng-us/help/dxp-developers/coming-from-ibexa-oss-or-ez-platform.md
@@ -9390,8 +9390,14 @@ b0adc872a03dc4f591990b903be37a59  doc/eng-us/help/dxp-developers/databases-mysql
 beaba05198c5a1d9cbfe9c29208d5759  doc/eng-us/help/dxp-developers/deploying-dxp.md
 7e7f2fdc2983a94fe5c02934a52fa289  doc/eng-us/help/dxp-developers/doctrine-migrations.md
 73c342e3208947b1a17bdec1e190b7a4  doc/eng-us/help/dxp-developers/dxp-developer-faq.md
-d7a70225db9367e53ef191a1bcad01c5  doc/eng-us/help/dxp-developers/dxp-developers-start-here.md
+0eeb548c48b43955524228f533b55e94  doc/eng-us/help/dxp-developers/dxp-developers-start-here.md
 4b968ce9ee625b0eef832fca0d8c24f9  doc/eng-us/help/dxp-developers/dxp-project-checklist.md
+9c1b0d0d2f2b4335bff96812902d15eb  doc/eng-us/help/dxp-developers/dxp-v3/README.md
+26ea26a7d568c1e5861fb93f55cfbe94  doc/eng-us/help/dxp-developers/dxp-v3/installing-dxp-v3.md
+717e90a48a767dbfdc0a40897c6f50e5  doc/eng-us/help/dxp-developers/dxp-v3/release-notes-dxp-v3-0.md
+c11b9f628919148d99da63562210e745  doc/eng-us/help/dxp-developers/dxp-v3/requirements-for-dxp-v3.md
+e3038e85930b970c6d9e565a9ee5d083  doc/eng-us/help/dxp-developers/dxp-v3/the-recipes-6-0-slot.md
+9927d91aaffac103878b4e33f6801ecb  doc/eng-us/help/dxp-developers/dxp-v3/upgrading-dxp-2-x-to-3-0.md
 8e6b1f3d4fc77293d5cbaf28b6b18465  doc/eng-us/help/dxp-developers/environment-variables.md
 73f4faf2e65d154112f77dd32387e6ee  doc/eng-us/help/dxp-developers/exponential-migrations-for-doctrine-users.md
 495992a5ea73569ffd99274d5689c30c  doc/eng-us/help/dxp-developers/file-permissions.md
@@ -9412,7 +9418,7 @@ fdaa9601171111de6e101a2c03464306  doc/eng-us/help/dxp-developers/nexus-dual-kern
 870eecc16ed359a1381644d9c2f5e639  doc/eng-us/help/dxp-developers/nexus-dual-kernel/siteaccesses-and-legacy-settings.md
 4bf698a6bd00b165b63238a0e3efbe30  doc/eng-us/help/dxp-developers/nexus-dual-kernel/the-database-translator.md
 16f3c61221b611e6ed902de454a7caf7  doc/eng-us/help/dxp-developers/nexus-dual-kernel/upgrading-nexus-1-3-0-11-to-1-3-0-12.md
-39f29550b615ea72736cd5978b87b250  doc/eng-us/help/dxp-developers/php-symfony-and-node-versions.md
+dddc111a365874e5bc0f1376805bed0b  doc/eng-us/help/dxp-developers/php-symfony-and-node-versions.md
 35743b51e50c92b4ae340c3b9bc2d49c  doc/eng-us/help/dxp-developers/reading-paths-for-dxp-developers.md
 339c0ac6dc6521d3f71b44f10c295802  doc/eng-us/help/dxp-developers/reading-the-metapackage.md
 b82aa1fdde67fd2487c30043d75a186b  doc/eng-us/help/dxp-developers/reindexing.md
@@ -9530,7 +9536,7 @@ aa152cca871f948bab89b5dec0f2e8b6  doc/eng-us/help/ecosystem/products/adminui-and
 a782657583c2eefbeb994aad271866de  doc/eng-us/help/ecosystem/products/exponential-layouts.md
 ded36e07c2a5f292b535e32d022009d8  doc/eng-us/help/ecosystem/products/exponential-velocity.md
 49a15b43223b696ada7b448d6204cc44  doc/eng-us/help/ecosystem/products/platform-dxp.md
-de540de61343b057796e0ac1bdd94ab0  doc/eng-us/help/ecosystem/products/the-platform-line.md
+a4b9bc7ce5d173784333fc82af4a902d  doc/eng-us/help/ecosystem/products/the-platform-line.md
 e41a9c6ac4bb25de08a9d04767bbec15  doc/eng-us/help/ecosystem/what-the-ecosystem-is.md
 df5716c4c652a9bae4b149c996357e7c  doc/eng-us/help/editing-content.md
 ca2fd333b32582d1abb2711cecf87fc9  doc/eng-us/help/exponential-on-windows.md
@@ -13909,7 +13915,7 @@ e7a1404e85e6c543bfec4582f5839893  doc/eng-us/specifications/6.0/notifications-cl
 e7befd5e293bc2d00f3136d0e99c245b  doc/eng-us/specifications/6.0/notifications-ini.md
 9402c8e658bd026b0a6af832bd3ac1a2  doc/eng-us/specifications/6.0/notifications.md
 f05e686d93651677d7909d9a043f684b  doc/eng-us/specifications/6.0/platform-console-commands.md
-eabd6c353d180acc03b87a65e194d457  doc/eng-us/specifications/6.0/platform-package-map.md
+9c5106b8592a6425d941d9aaf99dae57  doc/eng-us/specifications/6.0/platform-package-map.md
 9fe14a3b13d6da50b9dffc8c3858c342  doc/eng-us/specifications/6.0/platform-sqlite-installer.md
 db2ee59fdbb63dc358b087795f410187  doc/eng-us/specifications/6.0/runnable-commands-cronjobs-views.md
 68c7ab1fd35cdcc4ced2bf0ce5acf477  doc/eng-us/specifications/6.0/security-defaults-2026-09.md
@@ -14133,8 +14139,8 @@ fa9c3a0063330326492d2e26107df05b  doc/eng-us/standards/security.md
 965ab8e3c5a29dc3c29e89f7f5a9c31c  doc/eng-us/standards/source-control-and-releases.md
 3c450149b7d5540ce380bf9bd94ea6d2  doc/eng-us/standards/testing-and-ci.md
 da415c78bc129f763956051975d39df0  doc/eng-us/standards/web-platform.md
-f8234f97ffa992f1491d05ca8b3fa460  doc/eng-us/translation-waves.md
-6d65b566c23d214bbc9d680591e0e7b3  doc/ger-de/.dirnames.json
+790e95b098846f26ce258da457b95d58  doc/eng-us/translation-waves.md
+b5d6163edf1cbc5156a229c0c81b18a6  doc/ger-de/.dirnames.json
 c7ae3e71cdde7c033d2304017ac19e05  doc/ger-de/.examples/descriptions/01-command-accesscheck.json
 f77e4834fb4986fb36525405afcd34c1  doc/ger-de/.examples/descriptions/02-command-explogs-file.json
 beea2f70d3c26a8de00db397bec85e38  doc/ger-de/.examples/descriptions/03-command-mailconsent-email.json
@@ -14206,10 +14212,10 @@ d26062d37bb4daac56d6bda8d7a3b115  doc/ger-de/.examples/descriptions/58-docs-catc
 91228801a735cee76a501524af253f71  doc/ger-de/.examples/descriptions/datatypes.json
 d3954e5ea37de996d35592e5aed03999  doc/ger-de/.examples/descriptions/workflow-events.json
 84ecf8b47bf44a9a3d53d86b719e8e1b  doc/ger-de/.examples/strings.json
-35deafdfc352a1727987dcb908c7ae76  doc/ger-de/.paths.json
+8d7a693be5367ca58e746d9246a1160c  doc/ger-de/.paths.json
 876fd679378683e2adb1e3705b50ee7a  doc/ger-de/COMMUNITY.md
 04ae4aab99cdae2a54397c67f4f735fb  doc/ger-de/CONFIGURING.md
-d9e6cfa240a697c2f991dabcc4bf088d  doc/ger-de/DISTRIBUTIONS.md
+749e5383245f61477b5a03975403007b  doc/ger-de/DISTRIBUTIONS.md
 f36934c6952f8c82fa5d13a0572bbf5e  doc/ger-de/EXPONENTIAL_WORLD.md
 ca62ffb4a2bc1eee057c7dc3e362c907  doc/ger-de/EXTENDING.md
 72a6daa6760de22190206de884484e7d  doc/ger-de/HISTORY.md
@@ -17645,7 +17651,7 @@ a437b6de2cfeb8157ec0bd620cfe6f82  doc/ger-de/beispiele/workflow-ereignisse/ezfin
 65dddf148faeeed5b008171d5ecc92c8  doc/ger-de/beispiele/workflow-ereignisse/ezwaituntildate.md
 7bb1b4550c0b752f61d29753d8b8061f  doc/ger-de/bilder/sprachen/abdeckungskarte.svg
 800b87bb88f68ebbb35579602e7f762c  doc/ger-de/bilder/sprachen/abdeckungskarte.webp
-75dfe2adaf9a796e45cd1c1a02bba723  doc/ger-de/branch-uebersicht.md
+4a1d6683c6968328904a125dffdecbaa  doc/ger-de/branch-uebersicht.md
 5c1300ec13825a45839a835e74c558e0  doc/ger-de/funktionen/3.10/berechtigung-sektion-zuweisen.txt
 b514de4f1454d62ac50e3695adbffcb4  doc/ger-de/funktionen/3.10/mehrsprachige-url-aliase.txt
 e0dffdec5d5d7e60e1651602bc20176e  doc/ger-de/funktionen/3.10/override-bedingungen-fuer-weiterempfehlen.txt
@@ -19750,8 +19756,14 @@ c91d49ef4f11d7f2180299e85c97397b  doc/ger-de/hilfe/dxp-entwickler/die-se7enxweb-
 4476918a946290853b598132d6d003c2  doc/ger-de/hilfe/dxp-entwickler/doctrine-migrationen.md
 f821d9da0a1d752917306ffdc09458e5  doc/ger-de/hilfe/dxp-entwickler/dxp-aktualisieren.md
 93e2ad5b29a8d03332b6ae319de7f2cb  doc/ger-de/hilfe/dxp-entwickler/dxp-bereitstellen.md
-b462dd5420877fb0abbb3f2292b9f444  doc/ger-de/hilfe/dxp-entwickler/dxp-entwickler-hier-beginnen.md
-42e1996421282223d4e67428b2c9e5ef  doc/ger-de/hilfe/dxp-entwickler/dxp-legacy-nexus-oder-exponential-6-waehlen.md
+3462357816eef534906d93c18fa1abd8  doc/ger-de/hilfe/dxp-entwickler/dxp-entwickler-hier-beginnen.md
+d720adb39745443c8ce48d658fb343f1  doc/ger-de/hilfe/dxp-entwickler/dxp-legacy-nexus-oder-exponential-6-waehlen.md
+9a6b4a3a9b61679137fe9c342dd83775  doc/ger-de/hilfe/dxp-entwickler/dxp-v3/README.md
+bf622292b14e5cd24b741eb2a47045b7  doc/ger-de/hilfe/dxp-entwickler/dxp-v3/der-rezept-slot-6-0.md
+4b5a055e85bef76c0a6e02a3be8cb527  doc/ger-de/hilfe/dxp-entwickler/dxp-v3/dxp-2-x-auf-3-0-aktualisieren.md
+60f2c76e5e900cea613a8ff3a2672b4f  doc/ger-de/hilfe/dxp-entwickler/dxp-v3/dxp-v3-installieren.md
+37e4b61b41ad71224243add861514537  doc/ger-de/hilfe/dxp-entwickler/dxp-v3/versionshinweise-dxp-v3-0.md
+6c4f602c06496ecb2e48b00543728b97  doc/ger-de/hilfe/dxp-entwickler/dxp-v3/voraussetzungen-fuer-dxp-v3.md
 9547c2ba090af2ee75815c62cfb1f6bb  doc/ger-de/hilfe/dxp-entwickler/exponential-migrationen-fuer-doctrine-nutzer.md
 d19815effd90d2a6ae45a1549f2796f5  doc/ger-de/hilfe/dxp-entwickler/faq-fuer-dxp-entwickler.md
 2c0b564dad8e5250452c77a242c305e9  doc/ger-de/hilfe/dxp-entwickler/fehlersuche-in-der-dxp.md
@@ -19784,7 +19796,7 @@ cc3e7137c28afcc6e9afdf15e9808366  doc/ger-de/hilfe/dxp-entwickler/twig-templates
 69df38560c73097c81ab523761c43dd4  doc/ger-de/hilfe/dxp-entwickler/umgebungsvariablen.md
 929c305822511a7f3e86e056daa21e36  doc/ger-de/hilfe/dxp-entwickler/umstieg-von-exponential-6.md
 e3345387a0803421787d6a49705cde70  doc/ger-de/hilfe/dxp-entwickler/umstieg-von-ibexa-oss-oder-ez-platform.md
-152b430f0545bc66fc9f5b6e818cb640  doc/ger-de/hilfe/dxp-entwickler/versionen-von-php-symfony-und-node.md
+4001612583a2b4e71857fb407d3e8fad  doc/ger-de/hilfe/dxp-entwickler/versionen-von-php-symfony-und-node.md
 a163ddf14c6c89c4a63a2c41eaee0a95  doc/ger-de/hilfe/dxp-entwickler/was-die-dxp-mitliefert-und-was-nicht.md
 242a99927e8459c5a775acc7ecbd7383  doc/ger-de/hilfe/dxp-entwickler/was-exponential-platform-dxp-ist.md
 bb7d7d6862f46d129d281f1da3171bea  doc/ger-de/hilfe/dxp-entwickler/webserver-einrichten.md
@@ -21312,7 +21324,7 @@ a81d3140ce53bce8abaf07dfd329ba58  doc/ger-de/hilfe/oekosystem/php-stack/standard
 a4f6f193326f8883408271f35d1178cb  doc/ger-de/hilfe/oekosystem/php-stack/webserver-und-engines.md
 396d98b476646bd1243ba35195d90ee9  doc/ger-de/hilfe/oekosystem/produkte/README.md
 bf70ac28ece94e91801af516dddafedb  doc/ger-de/hilfe/oekosystem/produkte/adminui-und-admin-designs.md
-56080b072018e261123df584c0fa76ac  doc/ger-de/hilfe/oekosystem/produkte/die-platform-linie.md
+082faab727f7946b1ddf7b2f9694fe1b  doc/ger-de/hilfe/oekosystem/produkte/die-platform-linie.md
 deb255c79ec409b887ea15cdd8d450c9  doc/ger-de/hilfe/oekosystem/produkte/ein-produkt-auswaehlen.md
 d1510b3acbfd92dd917f9bef8b59edd9  doc/ger-de/hilfe/oekosystem/produkte/exponential-6-kernel.md
 41f4b38b0a942fec3e9448ebce586ae7  doc/ger-de/hilfe/oekosystem/produkte/exponential-basic.md
@@ -24266,7 +24278,7 @@ da71ae2edb8e08a7c2003f78957321a1  doc/ger-de/spezifikationen/6.0/mail-einstellun
 7f5e2479c3ac6ace6b1fe48698af7bb9  doc/ger-de/spezifikationen/6.0/mail-einstellungen.md
 93fbe6c3cc5427926145c1129ebb5cc0  doc/ger-de/spezifikationen/6.0/migrationsdateiformat.md
 48bdb3cbf182b10c664586e25c053831  doc/ger-de/spezifikationen/6.0/platform-konsolenbefehle.md
-cedcffdd11ec8e75d623a90e258f7588  doc/ger-de/spezifikationen/6.0/platform-paketzuordnung.md
+6b48d5f1d9ef6677374d8bc640db9e96  doc/ger-de/spezifikationen/6.0/platform-paketzuordnung.md
 094d02d390f2d960c5c9af9214a29dd7  doc/ger-de/spezifikationen/6.0/platform-sqlite-installer.md
 4ec8f48910c797a51ab989445815067c  doc/ger-de/spezifikationen/6.0/sicherheitshaertung-2026-08.md
 c83d971494616e6050d2ac9fad29ff2f  doc/ger-de/spezifikationen/6.0/sicherheitshaertung-6.0.13.md
@@ -24490,7 +24502,7 @@ c14434c498b33fd33143ddec39a92283  doc/ger-de/standards/sicherheit.md
 99d5dbfb2ca3f9100b186de9633679dd  doc/ger-de/standards/tests-und-ci.md
 f1b4a7cf645fcdcd0e1f0c602ecdd3b5  doc/ger-de/standards/versionsverwaltung-und-releases.md
 e7ccb3978c61a327f7b4476323ef77ac  doc/ger-de/standards/webplattform.md
-dc473b2fd69470a42bb7017495481ff4  doc/ger-de/uebersetzungswellen.md
+342c784924e105551772ffb3f94728cb  doc/ger-de/uebersetzungswellen.md
 76f008d3210ea04134eb2cdd97114e19  doc/ger-de/wettbewerb/README.md
 8d3cd5e943f1c380226f1da2ccc1808f  doc/ger-de/wettbewerb/andere-sprachen.md
 2305f3b9ca92652ba7583ceae2a4ec7d  doc/ger-de/wettbewerb/php-cms-und-frameworks.md
