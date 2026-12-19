@@ -27,7 +27,7 @@ Nennen Sie immer die Version: Ohne sie wählt Composer das neueste stabile Relea
 neueste ist, und das ist nicht unbedingt die geplante.
 
 ```bash
-composer create-project se7enxweb/exponential-platform-dxp-skeleton:{{VERSION}} my-project
+composer create-project se7enxweb/exponential-platform-dxp-skeleton:^3.0 my-project
 cd my-project
 ```
 
@@ -46,7 +46,7 @@ Flex wendet die Rezepte des Slots `6.0` an ([Der Rezept-Slot 6.0](der-rezept-slo
 3. **Schema und Grunddaten installieren** mit dem Installationsbefehl des Releases:
 
    ```bash
-   php bin/console {{INSTALL_COMMAND}}
+   php bin/console ibexa:install
    ```
 
 4. **Die Rechte setzen** auf `var/` und `public/var/` ([Dateiberechtigungen](../dateiberechtigungen.md)).

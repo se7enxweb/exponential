@@ -15,7 +15,7 @@ type: help
 Platform 6**, abgeglichen mit dem Upstream Ibexa Open Source 6.0 in die se7enxweb-Forks, auf **Symfony 8**. Wie die
 Linie DXP v5 ist es eine reine Symfony-Plattform: ohne den Kernel von Exponential 6 und ohne Layout-Editor.
 
-Das erste Release der Linie ist `{{VERSION}}`, erschienen am {{RELEASE_DATE}}.
+Das erste Release der Linie ist `v3.0.0.0`, erschienen am 19. Dezember 2026.
 
 ## Inhalt
 
@@ -29,12 +29,12 @@ Das erste Release der Linie ist `{{VERSION}}`, erschienen am {{RELEASE_DATE}}.
 
 | Branch des Skeletons | Releases | Metapaket | Kernel der Plattform | Symfony |
 |---|---|---|---|---|
-| `6.x` | DXP v3.0: `{{VERSION}}` und folgende | `se7enxweb/exponential-platform-dxp` `6.0.x-dev` (Branch `6.0`) | Platform 6 (Ibexa Open Source 6.0) | 8 |
-| `5.x` (der Standard-Branch, am 18. Dezember 2026 aus `master` umbenannt) | `v2.0.0.0` bis `v2.0.0.6` | `5.x-dev` (Branch `5.x`) | Platform 5 (Ibexa Open Source 5.0) | 7.4 |
+| `6.x` (der Standard-Branch seit 19. Dezember 2026) | DXP v3.0: `v3.0.0.0` und folgende | `se7enxweb/exponential-platform-dxp` `6.0.x-dev` (Branch `6.0`) | Platform 6 (Ibexa Open Source 6.0) | 8 |
+| `5.x` (am 18. Dezember 2026 aus `master` umbenannt) | `v2.0.0.0` bis `v2.0.0.8` | `5.x-dev` (Branch `5.x`) | Platform 5 (Ibexa Open Source 5.0) | 7.4 |
 | `4.6` | die Linie 4.6 | `4.6.x-dev` (Branch `4.6`) | Ibexa Open Source 4.6 | 5.4 |
 
-`v2.0.0.6` (18. Dezember 2026) ist das neueste Release der Linie 5.x: "resynced with ibexa/oss-skeleton 5.0, PHP 8.3
-to 8.6". Die Linien 5.x und 4.6 werden neben 6.x weiter gepflegt.
+`v2.0.0.8` (19. Dezember 2026) ist das neueste Release der Linie 5.x; `v2.0.0.6` und ältere lassen sich nicht mehr
+installieren, aktualisieren Sie daher darauf. Die Linien 5.x und 4.6 werden neben 6.x weiter gepflegt.
 
 ## Was Sie bekommen
 
@@ -64,7 +64,7 @@ oder Legacy ([DXP, Legacy, Nexus oder Exponential 6 wählen](../dxp-legacy-nexus
 | [DXP v3.0 installieren](dxp-v3-installieren.md) | `composer create-project` auf der Linie 6.x, die Installation, die ersten Prüfungen |
 | [DXP 2.x auf 3.0 aktualisieren](dxp-2-x-auf-3-0-aktualisieren.md) | von der Linie 5.x (Platform 5, Symfony 7.4) zur Linie 6.x (Platform 6, Symfony 8) |
 | [Der Rezept-Slot 6.0](der-rezept-slot-6-0.md) | welche Flex-Rezepte ein 6.x-Projekt bekommt und warum |
-| [Versionshinweise: DXP v3.0](versionshinweise-dxp-v3-0.md) | was `{{VERSION}}` enthält |
+| [Versionshinweise: DXP v3.0](versionshinweise-dxp-v3-0.md) | was `v3.0.0.0` enthält |
 
 ## Verwandte Seiten
 
