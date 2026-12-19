@@ -41,7 +41,7 @@ a framework to build on, or a finished site with demo content to change?
 | A CMS in plain PHP, on any database, from PHP 8.0 to 8.6 | [Exponential 6](#3-exponential-6) | `composer create-project se7enxweb/exponential exponential` |
 | An existing Exponential 6 site, with Symfony next to it | [Exponential Platform Legacy](#4-exponential-platform-legacy) | the line of the Symfony generation you want |
 | A finished Symfony site with Exponential Layouts and demo content | [Exponential Platform Nexus](#5-exponential-platform-nexus) | the line of the platform generation you want, always with a version |
-| A new project on Symfony only, without the Exponential 6 kernel | [Exponential Platform DXP](#6-exponential-platform-dxp) | `composer create-project se7enxweb/exponential-platform-dxp-skeleton`, for Symfony 8 with the version `:{{VERSION}}` (DXP v3.0) |
+| A new project on Symfony only, without the Exponential 6 kernel | [Exponential Platform DXP](#6-exponential-platform-dxp) | `composer create-project se7enxweb/exponential-platform-dxp-skeleton`, for Symfony 8 with the constraint `:^3.0` (DXP v3.0) |
 | To stay on eZ Platform 3.2 with current PHP | [Exponential Platform 3.2.9](#exponential-platform-329) | the `3.2` branch |
 | A very small CMS for learning or a personal site | [Exponential Basic](#exponential-basic) | [basic.exponential.earth](https://basic.exponential.earth) |
 
@@ -56,7 +56,7 @@ on SQLite and it runs on every database Exponential supports.
 | Exponential Platform Legacy | `se7enxweb/exponential-platform-legacy` (`project`) | Symfony platform + Exponential 6 | 3.4, 5.4 or 7.4 by line | by line, 7.4 to 8.6 | on the 4.6 and 5.0 lines | platform installer | `v2.5.0.10`, `v3.3.44.14`, `v4.6.23.9`, `v5.0.3.7` |
 | Exponential Platform Nexus | `se7enxweb/exponential-platform-nexus` (`project`) | Symfony platform + Exponential 6 (on 1.3.0.x from 1.3.0.12, through Legacy Bridge 5) | 3.4, 5.4 or 7.4 by line | by line, 8.0 to 8.6 (1.3.0.x: 8.4 to 8.6) | yes | yes (media site) | `1.0.0.11`, `v1.1.0.14`, `v1.2.0.5`, `1.3.0.12` (18 December 2026) |
 | CJW Exponential Platform Nexus | `se7enxweb/cjw-exponential-platform-nexus` (`project`) | as Nexus 1.0.0.x | 3.4 | as Nexus 1.0.0.x | yes | yes (CJW) | `1.0.0.16` |
-| Exponential Platform DXP | `se7enxweb/exponential-platform-dxp-skeleton` (`project`) on the metapackage `se7enxweb/exponential-platform-dxp` | Symfony platform v5; Platform 6 on DXP v3.0 | 7.4; 8 on DXP v3.0 | 8.3 or later; 8.4 to 8.7 on DXP v3.0 | no editor | platform installer | skeleton `v2.0.0.6`, metapackage `v0.0.0.5` (18 December 2026); DXP v3.0 `{{VERSION}}` ({{RELEASE_DATE}}) |
+| Exponential Platform DXP | `se7enxweb/exponential-platform-dxp-skeleton` (`project`) on the metapackage `se7enxweb/exponential-platform-dxp` | Symfony platform v5; Platform 6 on DXP v3.0 | 7.4; 8 on DXP v3.0 | 8.3 or later; 8.4 to 8.7 on DXP v3.0 | no editor | platform installer | skeleton `v2.0.0.8`, metapackage `v0.0.0.6` (19 December 2026); DXP v3.0: skeleton `v3.0.0.0`, metapackage `v6.0.0.1` (19 December 2026) |
 | Exponential Platform 3.2.9 | `se7enxweb/exponential-platform` (`project`) | eZ Platform 3.2 kernel | 5.x | 7.3, 8.1 to 8.4 | no | platform installer | `v3.2.9` (28 September 2025) |
 | Exponential Basic | `se7enxweb/exponentialbasic` (`project`) | Exponential Basic (2.x line) | none | 8.2 or later | no | its own | `v2.4.0.4` |
 
@@ -176,8 +176,8 @@ project you create; it requires the metapackage
 
 - **DXP v3.0 (branch `6.x`).** The Platform 6 kernel, synced with upstream Ibexa Open Source 6.0, on Symfony 8 and
   PHP 8.4 to 8.7: the skeleton's branch `6.x` installs the metapackage at `6.0.x-dev`, and Flex applies the recipes
-  of the `6.0` slot. First release `{{VERSION}}` ([DXP v3.0: start here](help/dxp-developers/dxp-v3/README.md)).
-- **Platform v5 (DXP 2.x, the default branch `5.x`, renamed from `master` on 18 December 2026).** Symfony 7.4 LTS, PHP 8.3 or later (8.3 or 8.5 recommended), the admin UI at
+  of the `6.0` slot. First release: skeleton `v3.0.0.0`, metapackage `v6.0.0.1` ([DXP v3.0: start here](help/dxp-developers/dxp-v3/README.md)).
+- **Platform v5 (DXP 2.x, branch `5.x`, renamed from `master` on 18 December 2026).** Symfony 7.4 LTS, PHP 8.3 or later (8.3 or 8.5 recommended), the admin UI at
   `/adminui/`, REST, GraphQL, the HTTP cache, Solr and core search. The skeleton's description says it provides Ibexa
   DXP OSS 5.0.6. Databases (README): MySQL 8.0+, MariaDB 10.3+, PostgreSQL 14+ and SQLite 3.35+ for development and
   testing.
@@ -186,7 +186,7 @@ project you create; it requires the metapackage
 - **What it does not ship.** No layouts editor, no approval workflow or scheduler, and no Exponential 6 kernel. For
   Exponential 6 next to Symfony choose [Legacy](#4-exponential-platform-legacy) or [Nexus](#5-exponential-platform-nexus).
 - **Install.** `composer create-project se7enxweb/exponential-platform-dxp-skeleton exponential_website`, then the
-  steps of its README. For DXP v3.0 name the version: `se7enxweb/exponential-platform-dxp-skeleton:{{VERSION}}`
+  steps of its README. For DXP v3.0 name the version: `se7enxweb/exponential-platform-dxp-skeleton:^3.0`
   ([Installing DXP v3.0](help/dxp-developers/dxp-v3/installing-dxp-v3.md)).
 
 ## 7. Exponential Platform 3.2.9 and Exponential Basic

@@ -27,7 +27,7 @@ Always name the version: without it Composer picks the newest stable release of 
 Packagist, which may not be the one you planned for.
 
 ```bash
-composer create-project se7enxweb/exponential-platform-dxp-skeleton:{{VERSION}} my-project
+composer create-project se7enxweb/exponential-platform-dxp-skeleton:^3.0 my-project
 cd my-project
 ```
 
@@ -46,7 +46,7 @@ Flex applies the recipes of the `6.0` slot ([The recipes 6.0 slot](the-recipes-6
 3. **Install the schema and the seed data** with the install command of the release:
 
    ```bash
-   php bin/console {{INSTALL_COMMAND}}
+   php bin/console ibexa:install
    ```
 
 4. **Set the permissions** on `var/` and `public/var/` ([File permissions](../file-permissions.md)).

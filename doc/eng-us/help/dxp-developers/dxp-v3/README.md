@@ -15,7 +15,7 @@ type: help
 with upstream Ibexa Open Source 6.0 into the se7enxweb forks, on **Symfony 8**. Like the DXP v5 line, it is a
 Symfony-only platform: it ships no Exponential 6 kernel and no layouts editor.
 
-The first release of the line is `{{VERSION}}`, released on {{RELEASE_DATE}}.
+The first release of the line is `v3.0.0.0`, released on 19 December 2026.
 
 ## Contents
 
@@ -29,12 +29,12 @@ The first release of the line is `{{VERSION}}`, released on {{RELEASE_DATE}}.
 
 | Skeleton branch | Releases | Metapackage | Platform kernel | Symfony |
 |---|---|---|---|---|
-| `6.x` | DXP v3.0: `{{VERSION}}` and on | `se7enxweb/exponential-platform-dxp` `6.0.x-dev` (branch `6.0`) | Platform 6 (Ibexa Open Source 6.0) | 8 |
-| `5.x` (the default branch, renamed from `master` on 18 December 2026) | `v2.0.0.0` to `v2.0.0.6` | `5.x-dev` (branch `5.x`) | Platform 5 (Ibexa Open Source 5.0) | 7.4 |
+| `6.x` (the default branch since 19 December 2026) | DXP v3.0: `v3.0.0.0` and on | `se7enxweb/exponential-platform-dxp` `6.0.x-dev` (branch `6.0`) | Platform 6 (Ibexa Open Source 6.0) | 8 |
+| `5.x` (renamed from `master` on 18 December 2026) | `v2.0.0.0` to `v2.0.0.8` | `5.x-dev` (branch `5.x`) | Platform 5 (Ibexa Open Source 5.0) | 7.4 |
 | `4.6` | the 4.6 line | `4.6.x-dev` (branch `4.6`) | Ibexa Open Source 4.6 | 5.4 |
 
-`v2.0.0.6` (18 December 2026) is the newest release of the 5.x line: "resynced with ibexa/oss-skeleton 5.0, PHP 8.3
-to 8.6". The 5.x and 4.6 lines stay maintained next to 6.x.
+`v2.0.0.8` (19 December 2026) is the newest release of the 5.x line; `v2.0.0.6` and earlier no longer
+install, so update to it. The 5.x and 4.6 lines stay maintained next to 6.x.
 
 ## What you get
 
@@ -64,7 +64,7 @@ For Exponential Layouts, demo content or the Exponential 6 kernel next to Symfon
 | [Installing DXP v3.0](installing-dxp-v3.md) | `composer create-project` on the 6.x line, the install, the first checks |
 | [Upgrading DXP 2.x to 3.0](upgrading-dxp-2-x-to-3-0.md) | from the 5.x line (Platform 5, Symfony 7.4) to the 6.x line (Platform 6, Symfony 8) |
 | [The recipes 6.0 slot](the-recipes-6-0-slot.md) | which Flex recipes a 6.x project gets and why |
-| [Release notes: DXP v3.0](release-notes-dxp-v3-0.md) | what `{{VERSION}}` contains |
+| [Release notes: DXP v3.0](release-notes-dxp-v3-0.md) | what `v3.0.0.0` contains |
 
 ## Related pages
 

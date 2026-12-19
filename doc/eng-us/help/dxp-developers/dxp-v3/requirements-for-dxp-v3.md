@@ -22,11 +22,11 @@ type: help
 
 | What | DXP v3.0 | Where it is stated |
 |---|---|---|
-| PHP | 8.4 to 8.7 | the `php` requirement of the skeleton and the metapackage at `{{VERSION}}` |
+| PHP | 8.4 to 8.7 | the `php` requirement of the skeleton at `v3.0.0.0` and the metapackage at `v6.0.0.1` |
 | Symfony | 8 (`^8.1`) | the metapackage `se7enxweb/exponential-platform-dxp`, branch `6.0` |
 | Composer | 2, with Symfony Flex 2 (`symfony/flex ^2`) | the skeleton's `composer.json` |
-| Node.js and Yarn | {{NODE_VERSION}} | the skeleton's README at `{{VERSION}}` |
-| Databases | {{DATABASES}} | the skeleton's README at `{{VERSION}}` |
+| Node.js and Yarn | Node.js 24.11 or later | the skeleton's README at `v3.0.0.0` |
+| Databases | MySQL 8.0+, MariaDB 10.3+, PostgreSQL 14+, SQLite 3.35+ for development and testing; the CI installs on SQLite and MariaDB | the skeleton's README at `v3.0.0.0` |
 | PHP extensions | `ctype` and `iconv` in the metapackage, plus the extensions of the skeleton's `composer.json` | both `composer.json` files |
 
 The generations differ here: DXP v3.0 needs Symfony 8, so a server that runs a DXP 2.x project
@@ -46,7 +46,7 @@ composer why-not php 8.4         # what in the project would refuse a PHP versio
 | Line | Skeleton branch | PHP | Symfony |
 |---|---|---|---|
 | DXP v3.0 | `6.x` | 8.4 to 8.7 | 8 |
-| DXP 2.x (Platform 5, `v2.0.0.6`) | `5.x` | 8.3 to 8.6 | 7.4 |
+| DXP 2.x (Platform 5, `v2.0.0.8`) | `5.x` | 8.3 to 8.6 | 7.4 |
 | 4.6 | `4.6` | 7.4 to 8.6 | 5.4 |
 
 ## Related pages
