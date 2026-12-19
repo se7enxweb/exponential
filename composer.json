@@ -18,7 +18,7 @@
     ],
     "type": "ezpublish-legacy",
     "suggest": {
-        "symfony/notifier": "User notifications are delivered through Symfony Notifier ^5.4 || ^6.4 || ^7.4 || ^8.0 (system notices, the admin bell, email, browser, log and the outward chat, SMS and push channels). It is optional: without it nothing is delivered, every recipient is reported as skipped (notifier_missing), the cron part skips, and every other part of Exponential works as before; projects on Symfony 3.4 (Exponential Platform Legacy 2.5) cannot install it. Install it with: composer require symfony/notifier (doc/eng-us/guides/user-notifications-developer.md)",
+        "symfony/notifier": "User notifications are delivered through Symfony Notifier ^5.4 || ^6.4 || ^7.4 || ^8.0 (system notices, the admin bell, email, browser, log and the outward chat, SMS and push channels). It is optional: without it nothing is delivered, every recipient is reported as skipped (notifier_missing), the cron part skips, and every other part of Exponential works as before; projects on Symfony 3.4 (Exponential Platform Legacy 2.5) cannot install it. A project created from the kernel (composer create-project, the Exponential installer) requires it on creation; elsewhere install it with: composer require symfony/notifier (doc/eng-us/guides/user-notifications-developer.md)",
         "php-64bit": "For support of more than 30 languages, a 64bit php installation on all involved prod/dev machines is required",
         "ext-curl": "Curl provides better support for interacting with other servers, like downloading packages over SSL; the Couchbase and CouchDB drivers (data table connections, exp:couchbase:import, exp:couchdb:import) reach their servers through it",
         "ext-gd": "Unless you have ImageMagic installed GD is required for Exponential to be able to manipulate images",
@@ -139,6 +139,9 @@
         ],
         "post-update-cmd": [
             "@legacy-scripts"
+        ],
+        "post-create-project-cmd": [
+            "@composer require --no-interaction symfony/notifier:\"^5.4 || ^6.4 || ^7.4 || ^8.0\""
         ]
     },
     "extra": {
