@@ -52,7 +52,7 @@ Upstream-Namen verlangt, den Fork erhält.
 
 | Möglichkeit | Was Sie erhalten |
 |---|---|
-| Exponential Platform Nexus (1.3 oder der v5-Starter) | Exponential Layouts 2.0 mit seinem Editor, Standardblöcken und einer Demo-Website ([Nexus-Starter](../../funktionen/6.0/plattform-nexus-starter.md)) |
+| Exponential Platform Nexus (1.3 oder der v5-Starter) | Exponential Platform Layouts 2.0 mit seinem Editor, Standardblöcken und einer Demo-Website ([Nexus-Starter](../../funktionen/6.0/plattform-nexus-starter.md)) |
 | Exponential 6 | Exponential Layouts, die Portierung auf den Kernel von Exponential 6 ([Der Layout-Editor](../layout-editor.md)) |
 | Ihr eigenes DXP-Projekt plus die fehlenden Layouts-Pakete | grundsätzlich möglich; testen Sie es an einer Kopie, mit PHP 8.4 oder neuer, und prüfen Sie jedes Paket gegen die Tabelle der Forks |
 

@@ -9,7 +9,7 @@ type: install
 ---
 # Exponential 6 and Exponential Platform Nexus
 
-**Exponential Platform Nexus** (`se7enxweb/exponential-platform-nexus`) is a complete site distribution: Exponential
+**Exponential Platform Nexus** (`se7enxweb/exponential-platform-nexus`) is a complete site distribution: Exponential Platform
 Layouts with its visual editor, the Netgen media site, Tags, the Site API and an admin, on one Exponential Platform
 generation per release line. Every line also runs the Exponential 6 kernel through the legacy bridge; on `1.3.0.x` since
 `1.3.0.12`, through Legacy Bridge 5 and the v5 database translator.
@@ -41,7 +41,7 @@ releases checked on 2026-11-12, `1.3.0.12` released on 18 December 2026:
 | `1.0.0.x` | `1.0.0.11` | eZ Platform 2.5 kernel fork (`~7.5.40`) | 3.4 | `^7.1.3` to `^8.6` | yes: `se7enxweb/exponential ^6.0.12`, `legacy-bridge ^2.1` |
 | `1.1.0.x` | `v1.1.0.14` | 3.3 (`se7enxweb/oss ~3.3.0`) | 5.4 | `^8.0` | yes: `legacy-bridge ^3.0`, `site-legacy-bundle ^2.0` |
 | `1.2.0.x` | `v1.2.0.5` | 4.6 (`se7enxweb/oss ~4.6.0`) | 5.4 | `>=8.2` | yes: `site-legacy-bundle v2.0.0` with the legacy installer |
-| `1.3.0.x` (current) | `1.3.0.12` | v5 (`exponential-platform-dxp dev-master` (now `5.x-dev`)), DXP 5 OSS with Exponential Layouts 2 and SQLite as the default | 7.4 | 8.4 to 8.6 | yes, since `1.3.0.12`: `se7enxweb/legacy-bridge ^5.0.15` and the v5 database translator 1.0.2 ([Nexus dual kernel](../../help/dxp-developers/nexus-dual-kernel/README.md)) |
+| `1.3.0.x` (current) | `1.3.0.12` | v5 (`exponential-platform-dxp dev-master` (now `5.x-dev`)), DXP 5 OSS with Exponential Platform Layouts 2 and SQLite as the default | 7.4 | 8.4 to 8.6 | yes, since `1.3.0.12`: `se7enxweb/legacy-bridge ^5.0.15` and the v5 database translator 1.0.2 ([Nexus dual kernel](../../help/dxp-developers/nexus-dual-kernel/README.md)) |
 
 Related products: **CJW Exponential Platform Nexus** (`se7enxweb/cjw-exponential-platform-nexus`, `1.0.0.12`, the 2.5
 generation with Exponential 6 and vendor files included), its starter (`1.0.0.3`), and the **Nexus Starter**
@@ -83,12 +83,12 @@ The product's chapter 12.4 ("From eZ Publish 4.x and Exponential 6") is the proc
    (`src/AppBundle/ezpublish_legacy/`, linked into `ezpublish_legacy/` by the project's scripts), copy the storage to
    `ezpublish_legacy/var/<site>/storage`, and point `app/config/parameters.yml` at the database.
 6. **Replace the demo host map** in the siteaccess configuration with your own host names.
-7. **Create the Exponential Layouts tables** (the Layouts migrations on MySQL, or the schema file the Layouts package ships)
+7. **Create the Exponential Platform Layouts tables** (the Layouts migrations on MySQL, or the schema file the Layouts package ships)
    and set the **site bundle's location parameters** (`ngsite.default.locations.site_info.id`,
    `ngsite.default.locations.tree_root.id` and the others the product's chapter 12.9 lists) to locations in *your*
    tree. A wrong id gives a 404 or an empty block, not an error at deploy time.
 8. **Keep the legacy siteaccesses running** (`legacy_mode: true`) while the public siteaccess moves to Twig templates
-   and Exponential Layouts one content type at a time.
+   and Exponential Platform Layouts one content type at a time.
 9. **XmlText stays XmlText on `1.0.0.x`** (`se7enxweb/ezplatform-xmltext-fieldtype v1.8.11` is part of the project).
    Convert to RichText with `ezxmltext:convert-to-richtext` (in that package) only when you need it in the Symfony
    admin, at the latest before moving to `1.1.0.x`.

@@ -28,17 +28,17 @@ entscheiden.
 2. **Gibt es eine Exponential-6-Website, die bleiben soll?** Dann halten die Distributionen mit zwei Kerneln (Legacy,
    und Nexus auf jeder Linie, 1.3.0.x seit 1.3.0.12) sie neben Symfony am Laufen.
 3. **Müssen Redakteure Seiten mit Blöcken anordnen?** Die DXP liefert nur den Layouts Core mit, keinen Editor. Nexus
-   liefert den Editor von Exponential Layouts für Symfony mit; Exponential 6 hat Exponential Layouts im Legacy-Kernel.
+   liefert den Editor von Exponential Platform Layouts für Symfony mit; Exponential 6 hat Exponential Layouts im Legacy-Kernel.
 
 ## Der Vergleich
 
 | | Exponential Platform DXP | Exponential Platform Legacy | Exponential Platform Nexus | Exponential 6 |
 |---|---|---|---|---|
-| Kernel | Platform v5; Platform 6 auf Symfony 8 mit DXP v3.0 ([DXP v3.0](dxp-v3/README.md)) | Platform plus der Kernel von Exponential 6 | Platform plus der Kernel von Exponential 6 auf jeder Linie; die aktuelle Linie 1.3.0.x (seit 1.3.0.12) ist DXP 5 mit Exponential Layouts 2, Legacy Bridge 5 und dem v5-Datenbank-Übersetzer ([Nexus mit zwei Kerneln](nexus-zwei-kernel/README.md)); der v5-Starter ist nur Platform | Exponential 6 |
+| Kernel | Platform v5; Platform 6 auf Symfony 8 mit DXP v3.0 ([DXP v3.0](dxp-v3/README.md)) | Platform plus der Kernel von Exponential 6 | Platform plus der Kernel von Exponential 6 auf jeder Linie; die aktuelle Linie 1.3.0.x (seit 1.3.0.12) ist DXP 5 mit Exponential Platform Layouts 2, Legacy Bridge 5 und dem v5-Datenbank-Übersetzer ([Nexus mit zwei Kerneln](nexus-zwei-kernel/README.md)); der v5-Starter ist nur Platform | Exponential 6 |
 | Framework | Symfony 7.4 | Symfony (je Linie) | Symfony (je Linie; 7.4 für 1.3 und den v5-Starter) | keines |
 | PHP | 8.3 oder neuer | je Linie | 8.4 bis 8.6 für 1.3; 8.4 oder neuer für den v5-Starter | siehe [Erste Schritte](../erste-schritte.md) |
 | Templates | Twig | Twig und `.tpl` | Twig (und `.tpl` auf den Linien mit zwei Kerneln) | `.tpl` |
-| Seitenbaukasten | nur Layouts Core, kein Editor | je Linie | Exponential Layouts mit seinem Editor | Exponential Layouts |
+| Seitenbaukasten | nur Layouts Core, kein Editor | je Linie | Exponential Platform Layouts mit seinem Editor | Exponential Layouts |
 | Demo-Inhalte | keine | je Linie | ja | Seitenpakete |
 | Beginnen mit | [DXP-Skeleton](../../funktionen/6.0/plattform-dxp-skeleton.md) | [Legacy Bridge](../../funktionen/6.0/legacy-bridge.md) | [Nexus-Starter](../../funktionen/6.0/plattform-nexus-starter.md) | [Erste Schritte](../erste-schritte.md) |
 
@@ -52,9 +52,9 @@ Quellen: die Anforderungen des Metapakets,
 | Situation | Wählen Sie | Warum |
 |---|---|---|
 | Neues Projekt, Symfony-Team, Inhalte über APIs und Twig | DXP | sauberer einzelner Kernel, REST und GraphQL enthalten |
-| Neues Projekt, Redakteure müssen Seiten aus Blöcken bauen, Symfony-Team | Nexus (1.3 oder der v5-Starter) | liefert den Editor von Exponential Layouts und eine Demo-Website mit |
+| Neues Projekt, Redakteure müssen Seiten aus Blöcken bauen, Symfony-Team | Nexus (1.3 oder der v5-Starter) | liefert den Editor von Exponential Platform Layouts und eine Demo-Website mit |
 | Eine Exponential-6-Website, die weiterlaufen muss, während ein Symfony-Frontend wächst | Legacy | die Legacy Bridge bedient beide Kernel aus einer Datenbank |
-| Beide Kernel, mit dem Editor von Exponential Layouts und einer Demo-Website, auf Platform v5 | Nexus 1.3.0.12 | Legacy Bridge 5 und der v5-Datenbank-Übersetzer betreiben den Kernel von Exponential 6 auf der Datenbank der Platform ([Nexus mit zwei Kerneln](nexus-zwei-kernel/README.md)) |
+| Beide Kernel, mit dem Editor von Exponential Platform Layouts und einer Demo-Website, auf Platform v5 | Nexus 1.3.0.12 | Legacy Bridge 5 und der v5-Datenbank-Übersetzer betreiben den Kernel von Exponential 6 auf der Datenbank der Platform ([Nexus mit zwei Kerneln](nexus-zwei-kernel/README.md)) |
 | Eine Website auf eZ Platform 3.3 oder Ibexa OSS 4.6, die modernisiert werden soll | DXP (v5) oder das [Skeleton 4.6.x](das-skeleton-v4x.md) | dieselbe Abstammung des Inhaltsmodells ([Umstieg von Ibexa OSS oder eZ Platform](umstieg-von-ibexa-oss-oder-ez-platform.md)) |
 | Ein CMS mit Shop, Workflows und Multisite nur auf PHP | Exponential 6 | diese Funktionen sind in seinem Kernel |
 | Lernen, eine winzige Website | Exponential Basic | [Welches Produkt zu Ihnen passt](../wer-ist-die-exponential-foundation.md#welches-produkt-zu-ihnen-passt) |

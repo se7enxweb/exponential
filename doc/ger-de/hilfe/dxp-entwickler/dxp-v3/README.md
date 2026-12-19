@@ -53,7 +53,7 @@ installieren, aktualisieren Sie daher darauf. Die Linien 5.x und 4.6 werden nebe
 - **Projekte auf DXP 2.x** (Skeleton `v2.0.0.x`, Platform 5), die auf Symfony 8 wechseln
   ([DXP 2.x auf 3.0 aktualisieren](dxp-2-x-auf-3-0-aktualisieren.md)).
 
-Für Exponential Layouts, Demo-Inhalte oder den Kernel von Exponential 6 neben Symfony wählen Sie stattdessen Nexus
+Für Exponential Platform Layouts, Demo-Inhalte oder den Kernel von Exponential 6 neben Symfony wählen Sie stattdessen Nexus
 oder Legacy ([DXP, Legacy, Nexus oder Exponential 6 wählen](../dxp-legacy-nexus-oder-exponential-6-waehlen.md)).
 
 ## Die Seiten dieses Abschnitts

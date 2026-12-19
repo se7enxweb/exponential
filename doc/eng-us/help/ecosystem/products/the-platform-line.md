@@ -28,7 +28,7 @@ nine different distributions" (`README.md`, "What is Exponential Platform?"). Th
 |---|---|
 | Exponential Platform Legacy 5.0.x, 4.6.x, 3.3.x, 2.5.x | "Dual Kernel Symfony CMS which also includes a full copy of Exponential 6" |
 | Exponential Platform 3.2.9 | "Symfony only CMS" |
-| Exponential Platform Nexus 1.3.0.x | The current Nexus line: Platform v5 (DXP 5 OSS) on Symfony 7.4 with Exponential Layouts 2 and SQLite as the zero-configuration default; since 1.3.0.12 (18 December 2026) a dual kernel line with the Exponential 6 kernel through Legacy Bridge 5 and the v5 database translator ([Nexus dual kernel](../../dxp-developers/nexus-dual-kernel/README.md)) |
+| Exponential Platform Nexus 1.3.0.x | The current Nexus line: Platform v5 (DXP 5 OSS) on Symfony 7.4 with Exponential Platform Layouts 2 and SQLite as the zero-configuration default; since 1.3.0.12 (18 December 2026) a dual kernel line with the Exponential 6 kernel through Legacy Bridge 5 and the v5 database translator ([Nexus dual kernel](../../dxp-developers/nexus-dual-kernel/README.md)) |
 | Exponential Platform Nexus 1.2.0.x, 1.1.0.x, 1.0.0.x | Platform v4.x, v3.x and v2.5.x dual kernel lines, each with a full copy of Exponential 6 |
 
 ## Dual kernel: Legacy and Nexus

@@ -367,7 +367,7 @@ feature lists.
 | **Exponential Platform Legacy** (`exponential-platform-legacy`) | "eZ Platform (+Legacy) distribution": the Symfony platform plus the legacy bridge and `se7enxweb/exponential` | Yes |
 | **Exponential Platform Nexus** (`exponential-platform-nexus`) | "Platform v2/v3/v4/v5 + Exponential v6.x (Legacy) + Netgen Media Site + NG Layouts", with a demo site; requires `netgen/layouts-ui` and `se7enxweb/exponential` | Yes |
 | **Exponential Platform DXP** (`exponential-platform-dxp`) | "A meta package for installing 7x Exponential Platform DXP": Symfony only, with the admin UI, content forms, REST, GraphQL and GraphiQL, HTTP cache, Solr and core search, rich text, matrix and query field types, notifications, messenger, cron and JWT; of the layouts packages it requires only `se7enxweb/layouts-core` | No |
-| **Nexus starter** (`exponential-platform-nexus-starter`) | A ready-to-run Nexus installation built on the DXP package, with Exponential Layouts and the media site data | No |
+| **Nexus starter** (`exponential-platform-nexus-starter`) | A ready-to-run Nexus installation built on the DXP package, with Exponential Platform Layouts and the media site data | No |
 
 The DXP does not ship a layouts editor, an approval workflow, a scheduler or the legacy kernel: its requirements
 contain none of them. When an existing Exponential site has to move forward step by step, the dual-kernel

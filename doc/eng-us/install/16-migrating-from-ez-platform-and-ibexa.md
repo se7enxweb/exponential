@@ -53,7 +53,7 @@ schema, 4.0 kept the `ez*` table names and added `ibexa_*` tables, and 5.0 renam
 ### Target A: Exponential Platform Nexus and the Exponential Platform distributions
 
 **Exponential Platform Nexus** (repository and package `se7enxweb/exponential-platform-nexus`) is a ready site
-distribution maintained by 7x: Exponential Layouts, the Netgen media site design, Netgen Tags, the Netgen Site API and an
+distribution maintained by 7x: Exponential Platform Layouts, the Netgen media site design, Netgen Tags, the Netgen Site API and an
 administration interface on top of an Ibexa-compatible Symfony platform whose packages are se7enxweb forks. Its GitHub
 description calls it "Platform v2/v3/v4/v5 + Exponential v6.x (Legacy) + Netgen Media Site + NG Layouts + Symfony
 7.4/5.4/3.4 PHP 8.0-8.6". It is not one stack but one line per platform generation, each on its own branch and tag
@@ -64,7 +64,7 @@ series; read from the `composer.json` of each release tag:
 | `1.0.0.x` (`v1.0.0.0.1` to `1.0.0.11`) | eZ Platform 2.5 (`se7enxweb/ezpublish-kernel ~7.5.40`) | 3.4 (`se7enxweb/symfony v3.4.55`) | `^7.1.3 \|\| ... \|\| ^8.6` | yes: `se7enxweb/exponential ^6.0.12`, `se7enxweb/legacy-bridge ^2.1` |
 | `1.1.0.x` (`v1.1.0.0` to `v1.1.0.14`) | eZ Platform 3.3 (`se7enxweb/oss ~3.3.0`) | 5.4 | `^8.0` | yes: `se7enxweb/legacy-bridge ^3.0`, `se7enxweb/site-legacy-bundle ^2.0` |
 | `1.2.0.x` (`v1.2.0.0` to `v1.2.0.5`) | Ibexa OSS 4.6 (`se7enxweb/oss ~4.6.0`) | 5.4 | `>=8.2` | yes: `se7enxweb/site-legacy-bundle v2.0.0` pulls in `se7enxweb/ibexa-legacy-bridge` 4.x and `se7enxweb/exponential` (`dev-main` in the lock) |
-| `1.3.0.x`, the current line (`1.3.0.0.0`, `1.3.0.1` to `1.3.0.12`) | Platform v5, DXP 5 OSS (`se7enxweb/exponential-platform-dxp`, Platform core 5.1), Exponential Layouts 2.0, SQLite as the zero-configuration default | 7.4 | `>=8.4` (8.4 to 8.6 tested) | yes, since `1.3.0.12`: `se7enxweb/legacy-bridge ^5.0.15` and the v5 database translator ([Nexus dual kernel](../help/dxp-developers/nexus-dual-kernel/README.md)) |
+| `1.3.0.x`, the current line (`1.3.0.0.0`, `1.3.0.1` to `1.3.0.12`) | Platform v5, DXP 5 OSS (`se7enxweb/exponential-platform-dxp`, Platform core 5.1), Exponential Platform Layouts 2.0, SQLite as the zero-configuration default | 7.4 | `>=8.4` (8.4 to 8.6 tested) | yes, since `1.3.0.12`: `se7enxweb/legacy-bridge ^5.0.15` and the v5 database translator ([Nexus dual kernel](../help/dxp-developers/nexus-dual-kernel/README.md)) |
 
 Two traps when you install a Nexus line with Composer. **Five-part tags are not on Packagist**: `v1.0.0.0.1` to
 `v1.0.0.0.3` and `1.3.0.0.0` exist only in git, so ask for `1.0.0.11`, `v1.1.0.14`, `v1.2.0.5` or `1.3.0.12`. And
@@ -98,9 +98,9 @@ Three facts decide how a migration to these targets works:
    ([Package forks and command renames](../bc/6.0/platform-package-forks-and-command-renames.md)).
 3. **Nexus is built on the open source edition.** Its `config/bundles.php` (Nexus 5) registers the Ibexa core,
    legacy search engine, Solr, HTTP cache, REST, GraphQL, admin UI, RichText, Matrix, Query field type, cron,
-   messenger and design engine bundles, Exponential Layouts and about 25 Netgen bundles; there is no Page Builder,
+   messenger and design engine bundles, Exponential Platform Layouts and about 25 Netgen bundles; there is no Page Builder,
    Form Builder, editorial workflow, Elasticsearch, personalisation or commerce bundle. Content of the commercial
-   field types needs a decision before it can move ([16.5.9](#1659-page-building-page-builder-against-exponential-layouts)).
+   field types needs a decision before it can move ([16.5.9](#1659-page-building-page-builder-against-exponential-platform-layouts)).
 
 ### Target B: Exponential 6.0, alone or as Exponential Platform Legacy
 
@@ -136,7 +136,7 @@ Symfony stack keeps running next to it is a second decision ([16.6.8](#1668-keep
 |---|---|---|
 | Custom Symfony bundles, Twig templates, REST or GraphQL clients | Keep them; same generation means same APIs | Rewrite as legacy extensions, TPL templates and modules; REST through the legacy REST layer |
 | RichText (`ezrichtext`) content | Stays as is | Convert or adapt ([16.6.3](#1663-field-types)) |
-| Page Builder landing pages (`ezlandingpage`, commercial) | No Page Builder; rebuild with Exponential Layouts | No equivalent; rebuild with Exponential Layouts |
+| Page Builder landing pages (`ezlandingpage`, commercial) | No Page Builder; rebuild with Exponential Platform Layouts | No equivalent; rebuild with Exponential Layouts |
 | Editors who know the Symfony admin | Same admin UI generation | The legacy admin (`admin3` design), a different tool |
 | A team that knows INI, TPL and legacy extensions | Has to learn the Symfony stack | Works with what it knows |
 | PHP 8.0 or 8.1 servers | Nexus 1.0.0.x / 1.1.0.x (or Platform 3.x forks) | All of 6.0 |
@@ -631,14 +631,14 @@ vendor's 5.x migration page describes. Rebuild aliases only if the check in [16.
 php bin/console exponential:urls:regenerate-aliases
 ```
 
-### 16.5.9 Page building: Page Builder against Exponential Layouts
+### 16.5.9 Page building: Page Builder against Exponential Platform Layouts
 
-Nexus builds pages with Exponential Layouts (`netgen/layouts-*` 1.4 on 2.5 to 4.6, 2.0 on v5, the
+Nexus builds pages with Exponential Platform Layouts (`netgen/layouts-*` 1.4 on 2.5 to 4.6, 2.0 on v5, the
 `se7enxweb/layouts-core` fork on PHP 8.4). The commercial Page Builder (`ezlandingpage`, tables `ezpage_*`) has no
 counterpart in Nexus, and no tool converts landing pages into layouts. Plan it as a content task:
 
 1. List the landing pages: `SELECT COUNT(*) FROM ezcontentobject_attribute WHERE data_type_string = 'ezlandingpage';`
-2. For each landing page layout, build an Exponential Layouts layout with the same zones and a rule that maps it to the
+2. For each landing page layout, build an Exponential Platform Layouts layout with the same zones and a rule that maps it to the
    location, and recreate the blocks (lists, content, HTML) as layout blocks with collections.
 3. Remove the `ezlandingpage` field from the content types once the layouts are live, or keep the field and have the
    template ignore it until then.
@@ -821,7 +821,7 @@ links with `INSERT INTO ezkeyword_attribute_link ( keyword_id, objectattribute_i
 | RichText as stored DocBook, until converted | XmlText with custom tags, the legacy content datatypes (Matrix, Option, Price, Star Rating with its extension, ezflow Page) |
 | REST v2 and GraphQL of the Symfony stack | The legacy REST layer (`rest.ini`), the legacy JSON calls of `ezjscore` |
 | Page Builder, Form Builder, workflow (commercial) | The legacy workflow events, information collection, shop, RSS import and export, newsletters (`cjw_newsletter`) |
-| Exponential Layouts on Symfony (Nexus) | Exponential Layouts in the legacy kernel ([16.6.7](#1667-a-worked-port-exponential-layouts-and-the-media-site)) |
+| Exponential Platform Layouts on Symfony (Nexus) | Exponential Layouts in the legacy kernel ([16.6.7](#1667-a-worked-port-exponential-layouts-and-the-media-site)) |
 | Messenger, Symfony cron | `runcronjobs.php` and the cronjob parts |
 | | Velocity as the web server, SQLite as a production engine, MongoDB and Oracle drivers, the audit log and the mail preference subsystem of 6.0.15 |
 
@@ -1267,7 +1267,7 @@ margin.
 - [ ] Path A: forks installed, no upstream duplicates, Flex recipes from `se7enxweb/sevenx-recipes`.
 - [ ] Path A: cron and deployment scripts use the `exponential:` commands (mandatory on v5).
 - [ ] Path A: REST clients on the generation's prefix, GraphQL schema regenerated.
-- [ ] Path A: landing pages rebuilt with Exponential Layouts, or kept out of scope.
+- [ ] Path A: landing pages rebuilt with Exponential Platform Layouts, or kept out of scope.
 - [ ] Path B: every `data_type_string` has a legacy datatype; RichText converted or rendered.
 - [ ] Path B: 5.0 names reversed or translator active; `ezsqldiff.php` output reviewed and run; keyword link default; version rows.
 - [ ] Path B: INI settings for siteaccesses, languages, designs, image aliases and overrides; storage copied with the same `VarDir`.
