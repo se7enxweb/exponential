@@ -33,7 +33,7 @@ four candidates on facts read from their packages and documentation, and gives t
 
 | | Exponential Platform DXP | Exponential Platform Legacy | Exponential Platform Nexus | Exponential 6 |
 |---|---|---|---|---|
-| Kernel | Platform v5 | Platform plus the Exponential 6 kernel | Platform plus the Exponential 6 kernel on every line; the current 1.3.0.x line (since 1.3.0.12) is DXP 5 with Exponential Layouts 2, Legacy Bridge 5 and the v5 database translator ([Nexus dual kernel](nexus-dual-kernel/README.md)); the v5 starter is Platform only | Exponential 6 |
+| Kernel | Platform v5; Platform 6 on Symfony 8 with DXP v3.0 ([DXP v3.0](dxp-v3/README.md)) | Platform plus the Exponential 6 kernel | Platform plus the Exponential 6 kernel on every line; the current 1.3.0.x line (since 1.3.0.12) is DXP 5 with Exponential Layouts 2, Legacy Bridge 5 and the v5 database translator ([Nexus dual kernel](nexus-dual-kernel/README.md)); the v5 starter is Platform only | Exponential 6 |
 | Framework | Symfony 7.4 | Symfony (per line) | Symfony (per line; 7.4 for 1.3 and the v5 starter) | none |
 | PHP | 8.3 or newer | per line | 8.4 to 8.6 for 1.3; 8.4 or newer for the v5 starter | see [Getting started](../getting-started.md) |
 | Templates | Twig | Twig and `.tpl` | Twig (and `.tpl` on the dual-kernel lines) | `.tpl` |
