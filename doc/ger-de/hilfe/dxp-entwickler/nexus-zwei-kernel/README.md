@@ -11,7 +11,7 @@ type: help
 
 **Exponential Platform Nexus 1.3.0.12** (`se7enxweb/exponential-platform-nexus`, Branch `1.3.0.x`) ist eine
 Distribution mit zwei Kerneln. Eine Installation betreibt den **Kernel von Platform 5** (Symfony 7.4, die Admin UI,
-Exponential Layouts 2, die Site-Bundles, Tags und die Site API) und den **Kernel von Exponential 6**
+Exponential Platform Layouts 2, die Site-Bundles, Tags und die Site API) und den **Kernel von Exponential 6**
 (`ezpublish_legacy`, das Legacy-Frontend und die Legacy-Administration) nebeneinander. Beide Kernel lesen und
 schreiben **eine Datenbank**.
 
@@ -37,7 +37,7 @@ Zwei Pakete verbinden sie:
 |---|---|
 | Kernel der Plattform | Platform 5 (`se7enxweb/exponential-platform-dxp`), Symfony 7.4 |
 | Kernel von Exponential 6 | `ezpublish_legacy/`, bedient über Legacy Bridge 5 |
-| Website | die Mediensite, abgeglichen mit `netgen/media-site` 1.3, mit Exponential Layouts 2 |
+| Website | die Mediensite, abgeglichen mit `netgen/media-site` 1.3, mit Exponential Platform Layouts 2 |
 | Siteaccesses der Plattform | die Demo-Frontends und `adminui` (die Admin UI unter `/adminui/`) |
 | Siteaccesses von Exponential 6 | `legacy_site` (Frontend, `/legacy_site/`) und `legacy_admin` (Administration, `/legacy_admin/`), in der Gruppe `legacy_group`, Sprachen `eng-GB` und `ger-DE` |
 | Datenbank | eine Datenbank für beide Kernel: MySQL oder MariaDB, PostgreSQL oder SQLite |
@@ -48,7 +48,7 @@ Plattform, und ein in der Admin UI angelegtes Objekt öffnet sich in der Legacy-
 
 ## Für wen es ist
 
-- **Teams mit einer Exponential-6-Site**, die die Symfony-Plattform, Exponential Layouts und die Admin UI daneben
+- **Teams mit einer Exponential-6-Site**, die die Symfony-Plattform, Exponential Platform Layouts und die Admin UI daneben
   haben möchten, auf aktuellem PHP, ohne den Legacy-Kernel zurückzulassen.
 - **Neue Projekte**, die die Nexus-Demo-Site und zugleich die Module, Templates und Extensions des Kernels von
   Exponential 6 möchten.
@@ -62,7 +62,7 @@ Wenn Sie eine Site auf Platform 5 ohne den Kernel von Exponential 6 möchten, is
 Der Workflow `dual-kernel` des Projekts installiert die Demo von Grund auf in jeder Kombination aus **PHP 8.4, 8.5
 und 8.6** mit **MariaDB 10.11, PostgreSQL 16 und SQLite**, baut die Assets und prüft:
 
-- die Startseite der Plattform mit Exponential Layouts;
+- die Startseite der Plattform mit Exponential Platform Layouts;
 - die Anmeldung der Admin UI unter `/adminui/login`;
 - das Frontend von Exponential 6 unter `/legacy_site/` und die Anmeldung von `/legacy_admin/`;
 - Inhalte, die jeder Kernel schreibt und der andere liest.

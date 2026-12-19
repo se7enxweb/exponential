@@ -73,7 +73,7 @@ Lesen Sie bei PostgreSQL vor der ersten Installation die [Hinweise zu PostgreSQL
 php bin/console exponential:install exponential-media
 ```
 
-Der Befehl legt das Schema der Plattform an (`ibexa_*`-Tabellen), die Demo-Inhalte der Mediensite, Exponential
+Der Befehl legt das Schema der Plattform an (`ibexa_*`-Tabellen), die Demo-Inhalte der Mediensite, Exponential Platform
 Layouts und die Benutzer. Der Kernel von Exponential 6 braucht keinen eigenen Installer: Über den
 [Datenbank-Übersetzer](der-datenbank-uebersetzer.md) arbeitet er mit den Tabellen, die der Befehl gerade angelegt hat.
 

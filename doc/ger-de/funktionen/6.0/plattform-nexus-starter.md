@@ -10,7 +10,7 @@ möchten. Sie ist nicht Teil des Legacy-Kernels.
 
 ## Was es ist
 
-Nexus ist ein fertiges Website-Projekt. Sie führen einmal Composer aus, führen einen Installationsbefehl aus, und Sie haben eine Website mit Demo-Inhalten, dem Seiten-Baukasten Exponential Layouts, einem Twig-Frontend, einer Administrationsoberfläche, einer REST-API und einer GraphQL-API. Sie ändern das Inhaltsmodell und das Design anschließend, statt zuerst Bundles zusammenzustellen.
+Nexus ist ein fertiges Website-Projekt. Sie führen einmal Composer aus, führen einen Installationsbefehl aus, und Sie haben eine Website mit Demo-Inhalten, dem Seiten-Baukasten Exponential Platform Layouts, einem Twig-Frontend, einer Administrationsoberfläche, einer REST-API und einer GraphQL-API. Sie ändern das Inhaltsmodell und das Design anschließend, statt zuerst Bundles zusammenzustellen.
 
 Es gibt eine Linie pro Plattformgeneration, und Sie wählen nach der Plattform, die Sie betreiben wollen. Gelesen aus
 `composer.json` und `composer.lock` jedes Branches und Tags:
@@ -20,7 +20,7 @@ Es gibt eine Linie pro Plattformgeneration, und Sie wählen nach der Plattform, 
 | Nexus 1.0.0.x | `exponential-platform-nexus` Branch `1.0.0.x`, Tags `v1.0.0.0.1` bis `1.0.0.11` | eZ Platform 2.5 (`se7enxweb/ezpublish-kernel ~7.5.40`), Symfony 3.4 (`se7enxweb/symfony`), PHP 7.1.3 bis 8.5 | ja: `se7enxweb/exponential ^6.0.12`, `se7enxweb/legacy-bridge ^2.1` | Sie eine Legacy-Website und ihren Legacy-Admin auf dem 2.5-Stack behalten. |
 | Nexus 1.1.0.x | Branch `1.1.0.x`, Tags `v1.1.0.0` bis `v1.1.0.14` | eZ Platform 3.3 (`se7enxweb/oss ~3.3.0`), Symfony 5.4, PHP `^8.0` | ja: `se7enxweb/legacy-bridge ^3.0`, `se7enxweb/site-legacy-bundle ^2.0` | Generation 3.3. |
 | Nexus 1.2.0.x | Branch `1.2.0.x`, Tags `v1.2.0.0` bis `v1.2.0.5` | Ibexa OSS 4.6 (`se7enxweb/oss ~4.6.0`), Symfony 5.4, PHP 8.2 oder neuer | ja: `se7enxweb/site-legacy-bundle v2.0.0` zieht `se7enxweb/ibexa-legacy-bridge` 4.x und `se7enxweb/exponential` (dev-main im Lock) nach | Generation 4.6. |
-| Nexus 1.3.0.x (aktuell) | Branch `1.3.0.x`, Tags `1.3.0.0.0`, `1.3.0.1` bis `1.3.0.12` | Platform v5, Exponential Platform DXP 5 OSS (Platform-Core 5.1), Exponential Layouts 2.0, Symfony 7.4 LTS, PHP 8.4 bis 8.6 (alle drei mit `1.3.0.12` in der CI getestet); SQLite als Standard ohne Konfiguration, außerdem MySQL 8.0+, MariaDB 10.3+, PostgreSQL 14+ | ja, seit `1.3.0.12`: `se7enxweb/legacy-bridge ^5.0.15`, der v5-Datenbank-Übersetzer 1.0.2 und der Kernel von Exponential 6 in `ezpublish_legacy/`, Siteaccesses `legacy_site` und `legacy_admin` ([Nexus mit zwei Kerneln](../../hilfe/dxp-entwickler/nexus-zwei-kernel/README.md)) | Sie ein neues Projekt beginnen, mit oder ohne eine Exponential-6-Website, die bleiben soll. Mit dieser Linie fangen Sie an. |
+| Nexus 1.3.0.x (aktuell) | Branch `1.3.0.x`, Tags `1.3.0.0.0`, `1.3.0.1` bis `1.3.0.12` | Platform v5, Exponential Platform DXP 5 OSS (Platform-Core 5.1), Exponential Platform Layouts 2.0, Symfony 7.4 LTS, PHP 8.4 bis 8.6 (alle drei mit `1.3.0.12` in der CI getestet); SQLite als Standard ohne Konfiguration, außerdem MySQL 8.0+, MariaDB 10.3+, PostgreSQL 14+ | ja, seit `1.3.0.12`: `se7enxweb/legacy-bridge ^5.0.15`, der v5-Datenbank-Übersetzer 1.0.2 und der Kernel von Exponential 6 in `ezpublish_legacy/`, Siteaccesses `legacy_site` und `legacy_admin` ([Nexus mit zwei Kerneln](../../hilfe/dxp-entwickler/nexus-zwei-kernel/README.md)) | Sie ein neues Projekt beginnen, mit oder ohne eine Exponential-6-Website, die bleiben soll. Mit dieser Linie fangen Sie an. |
 | Nexus v5 starter | `exponential-platform-nexus-starter` | wie 1.3.0.x: Symfony 7.4 LTS, PHP 8.4+ (8.5 empfohlen), Node.js 22; SQLite (Standard in der Entwicklung), MySQL 8.0+, MariaDB 10.3+, PostgreSQL 14+ | nein | Dieselbe v5-Website als separates Repository. |
 | CJW Nexus | `cjw-exponential-platform-nexus` Tag `1.0.0.6` | wie Nexus 1.0.0.x | ja | Sie die CJW-Startinhalte wollen. |
 
@@ -42,9 +42,9 @@ Zwei Dinge über Versionen, die Sie vor der Installation wissen sollten:
 Aus der README des Repositorys:
 
 - das Open-Source-Content-Repository von Ibexa DXP v5 (Inhaltsklassen, Versionen, Übersetzungen, Platzierungen);
-- Exponential Layouts 2.0.x als Seiten-Baukasten, mit Netgen Content Browser und der Ibexa Site API;
+- Exponential Platform Layouts 2.0.x als Seiten-Baukasten, mit Netgen Content Browser und der Ibexa Site API;
 - Netgen Information Collection für Kontaktformulare, Netgen Tags für die Taxonomie;
-- die Administrationsoberfläche von Platform v5 unter `/adminui/`, den Admin von Exponential Layouts unter `/nglayouts/admin`;
+- die Administrationsoberfläche von Platform v5 unter `/adminui/`, den Admin von Exponential Platform Layouts unter `/nglayouts/admin`;
 - REST API v2 mit JWT-Anmeldung, einen GraphQL-Endpunkt unter `/graphql`;
 - einen Build mit Webpack Encore 5 für die Assets der Website, Unterstützung mehrerer Siteaccesses, optional Solr, Varnish und Redis;
 - SQLite ohne Konfiguration, sodass ein Laptop oder ein Demo-Server keinen Datenbankserver braucht.
@@ -77,7 +77,7 @@ symfony server:start
 
 Hinweise zu den Befehlen:
 
-- Es gibt zwei Installationstypen. `exponential-media` installiert die Nexus-Demo (Layouts, Inhalte, Tags und die Konfiguration von Exponential Layouts); er wird von `ExponentialMediaInstaller` im Paket `se7enxweb/exponential-platform-dxp-core` bereitgestellt und ist eine datenbankübergreifende Alternative zum nur für MySQL verfügbaren Typ `netgen-media`: Er lädt `media_schema.sql` und `media_data.sql` für MySQL / MariaDB, PostgreSQL oder SQLite, je nachdem, was Ihre `DATABASE_URL` verwendet. `exponential-oss` installiert nur die saubere Plattform ohne Demo-Inhalte (der Starter registriert dafür seinen eigenen `App\Installer\ExponentialOssInstaller`). `php bin/console help exponential:install` zeigt die Typen Ihres Checkouts.
+- Es gibt zwei Installationstypen. `exponential-media` installiert die Nexus-Demo (Layouts, Inhalte, Tags und die Konfiguration von Exponential Platform Layouts); er wird von `ExponentialMediaInstaller` im Paket `se7enxweb/exponential-platform-dxp-core` bereitgestellt und ist eine datenbankübergreifende Alternative zum nur für MySQL verfügbaren Typ `netgen-media`: Er lädt `media_schema.sql` und `media_data.sql` für MySQL / MariaDB, PostgreSQL oder SQLite, je nachdem, was Ihre `DATABASE_URL` verwendet. `exponential-oss` installiert nur die saubere Plattform ohne Demo-Inhalte (der Starter registriert dafür seinen eigenen `App\Installer\ExponentialOssInstaller`). `php bin/console help exponential:install` zeigt die Typen Ihres Checkouts.
 - Die README des Starter-Repositorys klont ebenfalls `exponential-platform-nexus`; welches Sie auch klonen, prüfen Sie,
   dass `composer.json` `se7enxweb/exponential-platform-dxp` und PHP `>=8.4` verlangt, bevor Sie `composer install` ausführen.
 - Die Branches 1.1.0.x und 1.2.0.x installieren auf dieselbe Weise (`exponential:install exponential-media`) auf ihrer
@@ -96,7 +96,7 @@ Nach der Installation antworten diese Adressen:
 | `https://127.0.0.1:8000/adminui/` | Administrationsoberfläche von Platform v5 |
 | `https://127.0.0.1:8000/api/ibexa/v2/` | REST API v2, per JWT authentifiziert (`ibexa.rest.path_prefix`; `/api/ezp/v2` war das Präfix vor 4.0) |
 | `https://127.0.0.1:8000/graphql` | GraphQL-Endpunkt |
-| `https://127.0.0.1:8000/nglayouts/admin` | Admin von Exponential Layouts |
+| `https://127.0.0.1:8000/nglayouts/admin` | Admin von Exponential Platform Layouts |
 
 Die vollständige Schritt-für-Schritt-Anleitung (Webserver-Konfiguration, Berechtigungen, Checkliste für die Produktion, Cron, Solr, Varnish, Fehlerbehebung, Datenbankkonvertierung) ist `doc/sevenx/INSTALL.md` im Starter-Repository.
 

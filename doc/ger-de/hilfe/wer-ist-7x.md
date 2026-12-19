@@ -373,7 +373,7 @@ discontinued by Ibexa“ (README, „What is Exponential Platform?“). Die folg
 | **Exponential Platform Legacy** (`exponential-platform-legacy`) | „eZ Platform (+Legacy) distribution“: die Symfony-Platform plus die Legacy-Bridge und `se7enxweb/exponential` | Ja |
 | **Exponential Platform Nexus** (`exponential-platform-nexus`) | „Platform v2/v3/v4/v5 + Exponential v6.x (Legacy) + Netgen Media Site + NG Layouts“, mit einer Demo-Site; setzt `netgen/layouts-ui` und `se7enxweb/exponential` voraus | Ja |
 | **Exponential Platform DXP** (`exponential-platform-dxp`) | „A meta package for installing 7x Exponential Platform DXP“: nur Symfony, mit Admin-UI, Content-Formularen, REST, GraphQL und GraphiQL, HTTP-Cache, Solr- und Core-Suche, Rich Text, den Feldtypen Matrix und Query, Benachrichtigungen, Messenger, Cron und JWT; von den Layouts-Paketen setzt sie nur `se7enxweb/layouts-core` voraus | Nein |
-| **Nexus-Starter** (`exponential-platform-nexus-starter`) | Eine sofort lauffähige Nexus-Installation auf Basis des DXP-Pakets, mit Exponential Layouts und den Daten der Media-Site | Nein |
+| **Nexus-Starter** (`exponential-platform-nexus-starter`) | Eine sofort lauffähige Nexus-Installation auf Basis des DXP-Pakets, mit Exponential Platform Layouts und den Daten der Media-Site | Nein |
 
 Die DXP liefert keinen Layout-Editor, keinen Freigabe-Workflow, keinen Scheduler und keinen Legacy-Kernel mit: Ihre
 Anforderungen enthalten nichts davon. Wenn eine bestehende Exponential-Site Schritt für Schritt weiterentwickelt werden

@@ -10,7 +10,7 @@ type: help
 # Nexus dual kernel: start here
 
 **Exponential Platform Nexus 1.3.0.12** (`se7enxweb/exponential-platform-nexus`, branch `1.3.0.x`) is a dual kernel
-distribution. One installation runs the **Platform 5 kernel** (Symfony 7.4, the Admin UI, Exponential Layouts 2,
+distribution. One installation runs the **Platform 5 kernel** (Symfony 7.4, the Admin UI, Exponential Platform Layouts 2,
 the site bundles, Tags and the Site API) and the **Exponential 6 kernel** (`ezpublish_legacy`, the legacy front end
 and the legacy administration) side by side. Both kernels read and write **one database**.
 
@@ -36,7 +36,7 @@ Two packages join them:
 |---|---|
 | Platform kernel | Platform 5 (`se7enxweb/exponential-platform-dxp`), Symfony 7.4 |
 | Exponential 6 kernel | `ezpublish_legacy/`, served through Legacy Bridge 5 |
-| Site | the media site, synced with `netgen/media-site` 1.3, with Exponential Layouts 2 |
+| Site | the media site, synced with `netgen/media-site` 1.3, with Exponential Platform Layouts 2 |
 | Platform siteaccesses | the demo front ends and `adminui` (the Admin UI at `/adminui/`) |
 | Exponential 6 siteaccesses | `legacy_site` (front end, `/legacy_site/`) and `legacy_admin` (administration, `/legacy_admin/`), in the group `legacy_group`, languages `eng-GB` and `ger-DE` |
 | Database | one database for both kernels: MySQL or MariaDB, PostgreSQL, or SQLite |
@@ -47,7 +47,7 @@ front end, and an object created in the Admin UI opens in the legacy administrat
 
 ## Who it is for
 
-- **Teams with an Exponential 6 site** who want the Symfony platform, Exponential Layouts and the Admin UI next to
+- **Teams with an Exponential 6 site** who want the Symfony platform, Exponential Platform Layouts and the Admin UI next to
   it, on current PHP, without leaving the legacy kernel behind.
 - **New projects** that want the Nexus demo site and also the Exponential 6 kernel's modules, templates and
   extensions.
@@ -61,7 +61,7 @@ If you want a Platform 5 site without the Exponential 6 kernel, the Nexus v5 sta
 The project's `dual-kernel` workflow installs the demo from scratch on every combination of **PHP 8.4, 8.5 and 8.6**
 with **MariaDB 10.11, PostgreSQL 16 and SQLite**, builds the assets, and checks:
 
-- the Platform front page with Exponential Layouts;
+- the Platform front page with Exponential Platform Layouts;
 - the Admin UI login at `/adminui/login`;
 - the Exponential 6 front end at `/legacy_site/` and the login of `/legacy_admin/`;
 - content written by each kernel and read by the other.

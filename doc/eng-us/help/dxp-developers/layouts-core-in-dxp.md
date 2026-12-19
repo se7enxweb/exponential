@@ -51,7 +51,7 @@ netgen/layouts-core`, so every layouts package that requires the upstream name g
 
 | Option | What you get |
 |---|---|
-| Exponential Platform Nexus (1.3 or the v5 starter) | Exponential Layouts 2.0 with its editor, standard blocks and a demo site ([Nexus starter](../../features/6.0/platform-nexus-starter.md)) |
+| Exponential Platform Nexus (1.3 or the v5 starter) | Exponential Platform Layouts 2.0 with its editor, standard blocks and a demo site ([Nexus starter](../../features/6.0/platform-nexus-starter.md)) |
 | Exponential 6 | Exponential Layouts, the port to the Exponential 6 kernel ([The layouts editor](../layouts-editor.md)) |
 | Your own DXP project plus the missing layouts packages | Possible in principle; test it on a copy, with PHP 8.4 or newer, and check every package against the fork table |
 
