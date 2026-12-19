@@ -340,7 +340,7 @@ bbaf8a3648252c445900da0976d68858  bin/startup/rhel/ezasynchronouspublisher
 48b0a8f89e5095abc1f6a0e056fd3108  bin/startup/rhel/ezasynchronouspublisher.defaults
 b974dde24700fd18ba9d30714509893a  composer.dev.json
 7e531407fc8efd6cf497d4260dd8897c  composer.dev.lock
-3d48399511a6bc269a4718d0f7aa6da3  composer.json
+8c28cde8cd6b76d1fc7a585edb047327  composer.json
 c6a8ab130bde48b99099f2ddac0c1720  composer.json.dist
 493b236b88d569268b7381a695b9b22a  config.env.php.example
 41291f5ed06ef9f1031d746a24f7c112  config.php-RECOMMENDED
@@ -3665,7 +3665,7 @@ b2661906876c559f0a805cd1378d55b7  doc/changelogs/4.4/unstable/CHANGELOG-4.4.0bet
 3c780980b22c0994450e0b01f0ca9918  doc/changelogs/6.0/6.0.12.md
 20b7c5140c27148705a8bd11861002ef  doc/changelogs/6.0/6.0.13.md
 ba21ca58f6986ff6840de87589ad6858  doc/changelogs/6.0/6.0.14.md
-18b847e2b7e0c28339300fda82e6b1fd  doc/changelogs/6.0/6.0.15.md
+73f6f07e23978f3f8363b6bbcda94c14  doc/changelogs/6.0/6.0.15.md
 62a27cc345f6ef69f2f8bc85123ba051  doc/changelogs/6.0/6.0.2.md
 e170c3ef800c56fbe5d1af34b1041349  doc/changelogs/6.0/6.0.3.md
 377335ec93c70a1ae3abf53e956c2bee  doc/changelogs/6.0/6.0.4.md
@@ -33834,7 +33834,7 @@ ef98cadd31463d0951fdc152725be153  tests/tests/kernel/classes/usernotification/ex
 8e758cd416353b837a318593a0be0f57  tests/tests/kernel/classes/usernotification/expUserNotificationCronTest.php
 eec35c28e2a66e9837f61a7e5a2dc87d  tests/tests/kernel/classes/usernotification/expUserNotificationEmailChannelTest.php
 4467de0ec83895d6cd4d14d5375adc6b  tests/tests/kernel/classes/usernotification/expUserNotificationFeedTest.php
-f8031d7c2b0b37b0a314d70b1631b289  tests/tests/kernel/classes/usernotification/expUserNotificationNotifierApiTest.php
+4db63320866b405a8442f870e697fa89  tests/tests/kernel/classes/usernotification/expUserNotificationNotifierApiTest.php
 f776017abb17ca3d76c368ff511c74c0  tests/tests/kernel/classes/usernotification/expUserNotificationOutwardTest.php
 7a83c1679970dbc05a42d85f77bf6539  tests/tests/kernel/classes/usernotification/expUserNotificationReferenceTest.php
 00712ee9103b433dfb58f302c3442b1f  tests/tests/kernel/classes/usernotification/expUserNotificationServiceTest.php
