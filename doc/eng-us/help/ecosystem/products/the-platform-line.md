@@ -59,15 +59,19 @@ As of the releases of 18 December 2026 ([release notes](../../dxp-developers/nex
 | Exponential Platform Nexus 1.3.0.x (1.3.0.12, dual kernel) | 8.4 to 8.6 |
 | Nexus v5 starter | 8.4 or newer |
 | Exponential Platform DXP v3.0 (skeleton `6.x`, metapackage `6.0`, Platform 6 on Symfony 8; [DXP v3.0](../../dxp-developers/dxp-v3/README.md)) | 8.4 to 8.7 |
-| Exponential Platform DXP v5 (metapackage v0.0.0.6, skeleton v2.0.0.8, the DXP starter 1.x); DXP v3.0: metapackage v6.0.0.1, skeleton v3.0.0.0, starter 2.0.0.0 | 8.3 or newer |
-| Platform core 5.1 (`se7enxweb/exponential-platform-dxp-core` v5.1.2) | 8.3 to 8.6 |
-| Exponential Platform DXP 4.6 lines | tested on 8.0 to 8.6 (the 4.6 skeleton accepts 7.4 to 8.6) |
+| Exponential Platform DXP v3.0: metapackage v6.0.0.2 (7x Synergy 8.2), skeleton v3.0.0.1, starter 2.0.0.0 | 8.4 to 8.7 |
+| Exponential Platform DXP v5 (metapackage v0.0.0.8, 7x packages only on 7x Synergy 7.4; skeleton v2.0.0.9; the DXP starter 1.x) | 8.3 to 8.7 |
+| Platform core (`se7enxweb/exponential-platform-dxp-core`) 6.0.0.4, 5.1.4, 4.6.33.1 | 8.4 to 8.7, 8.3 to 8.6, as DXP 4.6 |
+| Exponential Platform DXP 4.6 (metapackage v4.6.33.1 on 7x Synergy 5.4, v4 skeleton v1.0.0.6; with Legacy Bridge: v1.2.0.0) | 7.4 to 8.7 (tested 7.4 to 8.6) |
+| Exponential Platform DXP 3.3 (v3.3.44.1) and 2.5 (v2.5.32.1) on 7x packages | as their packages; 2.5: 7.4 and 8.x |
+| Exponential Platform DXP v3.0 with Legacy Bridge (v1.5.0.0) | 8.4 to 8.7 |
 | `se7enxweb/site-bundle` 5.1.x (Nexus 1.3) | 8.4 or newer |
 | `se7enxweb/site-bundle` 5.0.x (Platform Legacy 5) | 8.3 |
 | `se7enxweb/legacy-bridge` 5.x (v5.0.15) | `^8.4` |
 | `se7enxweb/legacy-bridge` 4.x (v4.0.0.8, DXP 4.6 with the Legacy Bridge) | `^8.0`, with a session handler for PHP 8.6 |
 
-The older Nexus lines are on [Distributions](../../../DISTRIBUTIONS.md#5-exponential-platform-nexus).
+The older Nexus lines are on [Distributions](../../../DISTRIBUTIONS.md#5-exponential-platform-nexus); every DXP line
+with the version to require is on [The DXP lines on 7x packages](../../dxp-developers/dxp-lines-on-7x-packages.md).
 
 ## The forks underneath
 

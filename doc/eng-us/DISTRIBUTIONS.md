@@ -176,14 +176,25 @@ project you create; it requires the metapackage
 
 - **DXP v3.0 (branch `6.x`).** The Platform 6 kernel, synced with upstream Ibexa Open Source 6.0, on Symfony 8 and
   PHP 8.4 to 8.7: the skeleton's branch `6.x` installs the metapackage at `6.0.x-dev`, and Flex applies the recipes
-  of the `6.0` slot. First release: skeleton `v3.0.0.0`, metapackage `v6.0.0.1` ([DXP v3.0: start here](help/dxp-developers/dxp-v3/README.md)).
+  of the `6.0` slot. First release: skeleton `v3.0.0.0`, metapackage `v6.0.0.1`; current: metapackage `v6.0.0.2` on
+  7x Synergy `~8.2.4`, skeleton `v3.0.0.1`, platform core `6.0.0.4` ([DXP v3.0: start here](help/dxp-developers/dxp-v3/README.md)).
 - **Platform v5 (DXP 2.x, branch `5.x`, renamed from `master` on 18 December 2026).** Symfony 7.4 LTS, PHP 8.3 or later (8.3 or 8.5 recommended), the admin UI at
   `/adminui/`, REST, GraphQL, the HTTP cache, Solr and core search. The skeleton's description says it provides Ibexa
   DXP OSS 5.0.6. Databases (README): MySQL 8.0+, MariaDB 10.3+, PostgreSQL 14+ and SQLite 3.35+ for development and
   testing.
-- **4.6.** The branch `4.6` of the skeleton and of the metapackage: PHP 7.4 to 8.6 in `composer.json`, Symfony 5. It
-  stays on Flysystem 2 (`se7enxweb/flysystem ^2.5`), a limit of that generation.
-- **What it does not ship.** No layouts editor, no approval workflow or scheduler, and no Exponential 6 kernel. For
+  Since metapackage `v0.0.0.8` (20 December 2026) the 5.x line installs 7x packages only, on 7x Synergy 7.4 and PHP
+  8.3 to 8.7; new projects come from skeleton `v2.0.0.9`.
+- **4.6.** The branch `4.6` of the metapackage, released as `v4.6.33.1`: Platform v4 OSS on 7x forks of every platform
+  package and 7x Synergy 5.4, PHP 7.4 to 8.7 (tested 7.4 to 8.6); projects come from
+  `se7enxweb/exponential-platform-v4x-dxp-skeleton` `v1.0.0.6`. It stays on Flysystem 2 (`se7enxweb/flysystem ^2.5`),
+  a limit of that generation.
+- **3.3 and 2.5.** The metapackage lines `v3.3.44.1` (the 3.3 packages, 7x Synergy 5.4) and `v2.5.32.1` (the eZ
+  Platform 2.5 packages, 7x Synergy 3.4, PHP 7.4 and 8.x) install 7x packages only.
+- **With Legacy Bridge.** `v1.2.0.0` (branch `4.6.x-LB`) and `v1.5.0.0` (branch `6.x-LB`) add the Exponential 6
+  kernel to DXP 4.6 and DXP v3.0; they are the base of [Exponential Platform Legacy](#4-exponential-platform-legacy)
+  4.6 and 6. Every line, with the version to require: [The DXP lines on 7x packages](help/dxp-developers/dxp-lines-on-7x-packages.md).
+- **What it does not ship.** No layouts editor, no approval workflow or scheduler, and no Exponential 6 kernel outside
+  the Legacy Bridge lines. For
   Exponential 6 next to Symfony choose [Legacy](#4-exponential-platform-legacy) or [Nexus](#5-exponential-platform-nexus).
 - **Install.** `composer create-project se7enxweb/exponential-platform-dxp-skeleton exponential_website`, then the
   steps of its README. For DXP v3.0 name the version: `se7enxweb/exponential-platform-dxp-skeleton:^3.0`

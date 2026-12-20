@@ -32,17 +32,21 @@ This page is for developers who want to know exactly what a DXP project installs
 
 **`require`.** PHP `>=8.3`, `ext-ctype` and `ext-iconv`, then four groups:
 
-- the content packages (se7enxweb forks and upstream `ibexa/*` packages), grouped on
+- the content packages (se7enxweb forks; since v0.0.0.8 no upstream `ibexa/*` package), grouped on
   [What the DXP ships](what-the-dxp-ships-and-what-it-does-not.md#what-it-ships);
-- Symfony 7.4 components and bundles (`symfony/framework-bundle`, `symfony/security-bundle`, `symfony/form`,
-  `symfony/mailer`, `symfony/twig-bundle`, `symfony/webpack-encore-bundle` and others);
+- Symfony 7.4 through [7x Synergy](7x-synergy.md) (`se7enxweb/synergy`, since v0.0.0.7), which replaces the Symfony
+  components and bundles (`symfony/framework-bundle`, `symfony/security-bundle`, `symfony/form`, `symfony/mailer`,
+  `symfony/twig-bundle` and others); `symfony/webpack-encore-bundle` and the other packages that are not part of
+  Synergy stay;
 - Doctrine (`doctrine/doctrine-bundle`, `doctrine/doctrine-migrations-bundle`);
 - tooling bundles (`lexik/jwt-authentication-bundle`, `overblog/graphiql-bundle`, `knplabs/knp-menu-bundle`,
   `friendsofsymfony/jsrouting-bundle`, `monolog/monolog`, `twig/extra-bundle`).
 
 Several content packages are required at a development branch (for example `~5.0.x-dev`); the se7enxweb forks are
 required at tagged versions where one exists (`se7enxweb/admin-ui` `^5.0.5.0`, `se7enxweb/exponential-platform-dxp-core`
-`^5.0.1.0`).
+`^5.0.1.0`). Since v0.0.0.8 (20 December 2026) no `ibexa/*` package, and no Netgen package that has a 7x fork, is
+installed with the metapackage. The other lines of the metapackage (v3.0, 4.6, 3.3, 2.5 and the Legacy Bridge
+lines) are on [The DXP lines on 7x packages](dxp-lines-on-7x-packages.md).
 
 **`conflict`.** Known bad versions that Composer must never install, for example `doctrine/doctrine-bundle` `2.6.3`,
 `lexik/jwt-authentication-bundle` `2.12.0 || 2.18.0` and `symfony/webpack-encore-bundle` `1.14.0`. Do not remove them

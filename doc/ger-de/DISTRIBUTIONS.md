@@ -181,16 +181,27 @@ Projekt, das Sie anlegen; es verlangt das Metapaket
 
 - **DXP v3.0 (Branch `6.x`).** Der Kernel von Platform 6, abgeglichen mit dem Upstream Ibexa Open Source 6.0, auf
   Symfony 8 und PHP 8.4 bis 8.7: Der Branch `6.x` des Skeletons installiert das Metapaket in `6.0.x-dev`, und Flex
-  wendet die Rezepte des Slots `6.0` an. Erstes Release: Skeleton `v3.0.0.0`, Metapaket `v6.0.0.1`
+  wendet die Rezepte des Slots `6.0` an. Erstes Release: Skeleton `v3.0.0.0`, Metapaket `v6.0.0.1`; aktuell:
+  Metapaket `v6.0.0.2` auf 7x Synergy `~8.2.4`, Skeleton `v3.0.0.1`, Plattformkern `6.0.0.4`
   ([DXP v3.0: hier beginnen](hilfe/dxp-entwickler/dxp-v3/README.md)).
 - **Plattform v5 (DXP 2.x, Branch `5.x`, am 18. Dezember 2026 aus `master` umbenannt).** Symfony 7.4 LTS, PHP 8.3 oder neuer (8.3 oder 8.5 empfohlen), die
   Admin-Oberfläche unter `/adminui/`, REST, GraphQL, der HTTP-Cache, Solr und die Kernsuche. Laut Beschreibung des
   Skeletons stellt es Ibexa DXP OSS 5.0.6 bereit. Datenbanken (README): MySQL 8.0+, MariaDB 10.3+, PostgreSQL 14+ und
   SQLite 3.35+ für Entwicklung und Tests.
-- **4.6.** Der Branch `4.6` des Skeletons und des Metapakets: PHP 7.4 bis 8.6 in der `composer.json`, Symfony 5. Er
-  bleibt bei Flysystem 2 (`se7enxweb/flysystem ^2.5`), eine Grenze dieser Generation.
+  Seit Metapaket `v0.0.0.8` (20. Dezember 2026) installiert die Linie 5.x nur 7x-Pakete, auf 7x Synergy 7.4 und PHP
+  8.3 bis 8.7; neue Projekte entstehen aus Skeleton `v2.0.0.9`.
+- **4.6.** Der Branch `4.6` des Metapakets, erschienen als `v4.6.33.1`: Platform v4 OSS auf 7x-Forks jedes
+  Plattformpakets und 7x Synergy 5.4, PHP 7.4 bis 8.7 (getestet 7.4 bis 8.6); Projekte entstehen aus
+  `se7enxweb/exponential-platform-v4x-dxp-skeleton` `v1.0.0.6`. Er bleibt bei Flysystem 2
+  (`se7enxweb/flysystem ^2.5`), eine Grenze dieser Generation.
+- **3.3 und 2.5.** Die Linien `v3.3.44.1` (die 3.3-Pakete, 7x Synergy 5.4) und `v2.5.32.1` (die Pakete von eZ
+  Platform 2.5, 7x Synergy 3.4, PHP 7.4 und 8.x) des Metapakets installieren nur 7x-Pakete.
+- **Mit Legacy Bridge.** `v1.2.0.0` (Branch `4.6.x-LB`) und `v1.5.0.0` (Branch `6.x-LB`) ergänzen DXP 4.6 und DXP
+  v3.0 um den Kernel von Exponential 6; sie sind die Grundlage von
+  [Exponential Platform Legacy](#4-exponential-platform-legacy) 4.6 und 6. Jede Linie mit der zu verlangenden
+  Version: [Die DXP-Linien auf 7x-Paketen](hilfe/dxp-entwickler/dxp-linien-auf-7x-paketen.md).
 - **Was es nicht mitbringt.** Keinen Layout-Editor, keinen Freigabe-Workflow oder Zeitplaner und keinen Kernel von
-  Exponential 6. Für Exponential 6 neben Symfony wählen Sie [Legacy](#4-exponential-platform-legacy) oder
+  Exponential 6 außerhalb der Legacy-Bridge-Linien. Für Exponential 6 neben Symfony wählen Sie [Legacy](#4-exponential-platform-legacy) oder
   [Nexus](#5-exponential-platform-nexus).
 - **Installieren.** `composer create-project se7enxweb/exponential-platform-dxp-skeleton exponential_website`, danach
   die Schritte seiner README. Für DXP v3.0 nennen Sie die Version: `se7enxweb/exponential-platform-dxp-skeleton:^3.0`
