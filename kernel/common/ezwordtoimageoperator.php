@@ -28,6 +28,24 @@ class eZWordToImageOperator
     }
 
     /**
+     * The icon size an icon operator uses: the size the template asked for, else the Size of the icon type's group
+     * (MimeIcons, ClassIcons, ...), else [IconSettings] Size.
+     *
+     * @param eZINI $ini icon.ini
+     * @param string $configGroup the icon type's group
+     * @param string|null $requestedSize the operator's first parameter, null when the template gave none
+     * @return string
+     */
+    static function sizeName( $ini, $configGroup, $requestedSize = null )
+    {
+        if ( $requestedSize !== null )
+            return $requestedSize;
+        if ( $ini->hasVariable( $configGroup, 'Size' ) )
+            return $ini->variable( $configGroup, 'Size' );
+        return $ini->variable( 'IconSettings', 'Size' );
+    }
+
+    /**
      * The icon themes to search for an icon of a type, in order: the current theme, then every
      * AdditionalThemeList[] theme, then StandardTheme (icon.ini [IconSettings]).
      *
@@ -481,13 +499,8 @@ class eZWordToImageOperator
                 $matches = eZExtension::expandedPathList( $extensions, 'icons' );
                 $matches[] = $defaultRepository;
 
-                $sizeName = isset( $operatorParameters[0] )
-                    ? $tpl->elementValue( $operatorParameters[0], $rootNamespace, $currentNamespace )
-                    : $ini->variable( 'IconSettings', 'Size' );
-                if ( !isset( $operatorParameters[0] ) && $ini->hasVariable( $configGroup, 'Size' ) )
-                {
-                    $theme = $ini->variable( $configGroup, 'Size' );
-                }
+                $sizeName = self::sizeName( $ini, $configGroup,
+                    isset( $operatorParameters[0] ) ? $tpl->elementValue( $operatorParameters[0], $rootNamespace, $currentNamespace ) : null );
 
                 if ( isset( $operatorParameters[1] ) )
                 {
