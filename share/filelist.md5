@@ -8368,7 +8368,7 @@ addd0849bec762ce098b267ee2516716  doc/eng-us/help/bundlers/composer-based-bundle
 3524964e1deaf3e1e652a6a285235245  doc/eng-us/help/bundlers/demo-mode-in-bundles.md
 10971cc31ca743b884c0e5ce94d02874  doc/eng-us/help/bundlers/documentation-to-ship.md
 a663c067f73adad99eeea15d0f9c9c44  doc/eng-us/help/bundlers/education-and-demo-bundles.md
-dd602eddce0b4aeb6c229d98bc8631df  doc/eng-us/help/bundlers/exponential-6-as-a-base.md
+338c23bcbdb0721bb5c53bef14dd6c5c  doc/eng-us/help/bundlers/exponential-6-as-a-base.md
 f4f4708463160909f70fd7639567debd  doc/eng-us/help/bundlers/extension-bundles.md
 7b2d0221fcb265ba9f434d23af000f37  doc/eng-us/help/bundlers/file-permissions-and-var-ownership.md
 6c6258c2b0fc4cd17eab358a63c26e7b  doc/eng-us/help/bundlers/first-boot-and-install-once.md
@@ -8467,9 +8467,9 @@ eceb9df49202d401bdeefa0e2a814b34  doc/eng-us/help/businesses/intranets/intranet-
 35bf7617e2f2ed7fb34037c157ad7a27  doc/eng-us/help/businesses/intranets/news-and-announcements.md
 8af67f84eb1f9c1884e51c3978993c40  doc/eng-us/help/businesses/intranets/notifications-for-staff.md
 ceda741462defcb2f60218813e3d514d  doc/eng-us/help/businesses/intranets/two-factor-and-sign-in.md
-acb47dfc5dfdd42b99d04d1003a0858a  doc/eng-us/help/businesses/libraries/README.md
+a7298f8755606d0a1e32a10db52b00e1  doc/eng-us/help/businesses/libraries/README.md
 1e2015bcdf5e1e2ba328a11dc22aca8e  doc/eng-us/help/businesses/libraries/catalog-planning.md
-c280350a518855a4de22d5a261f044f8  doc/eng-us/help/businesses/libraries/catalog-search.md
+bd656a2157c448f2749154b0902e9ecb  doc/eng-us/help/businesses/libraries/catalog-search.md
 5b0b7d30ccb9d6586daf97b862b01bce  doc/eng-us/help/businesses/libraries/feeds-for-new-acquisitions.md
 ae1a2d24bcdba5e03e575bc33b14ef6f  doc/eng-us/help/businesses/libraries/files-and-digital-collections.md
 8ff3d142576f4af4c212c391a1b38e0c  doc/eng-us/help/businesses/libraries/library-site-checklist.md
@@ -8584,10 +8584,10 @@ b367f2095cb96e0eb9d02731c30ab189  doc/eng-us/help/businesses/stores/store-faq.md
 dae7c2d54c70d7b6b89a678b40dbb371  doc/eng-us/help/businesses/stores/store-launch-checklist.md
 2c221082d0c16a0713e83eefa5705e60  doc/eng-us/help/businesses/stores/store-performance-at-peak-times.md
 002b91921480caa09b9a9dfd65a3c51e  doc/eng-us/help/businesses/stores/store-planning-for-small-businesses.md
-19bc63f13207a10c500bb5fff76f3ab4  doc/eng-us/help/businesses/stores/store-search-and-navigation.md
+b4adb452097a46edee4d7e0d19736347  doc/eng-us/help/businesses/stores/store-search-and-navigation.md
 83a6d6e6fcec3804c284e27a1157b661  doc/eng-us/help/businesses/stores/store-security-checklist.md
 3f4606f8305bc1d86bbc1dbc99112321  doc/eng-us/help/businesses/stores/vat-rules-and-vat-types.md
-3eee763b1422c60a1a783bdc635f6890  doc/eng-us/help/businesses/stores/what-the-built-in-shop-does.md
+23833c4bf601a1daae3ab396f715b40f  doc/eng-us/help/businesses/stores/what-the-built-in-shop-does.md
 f51f79c1fe88f090b86e7af5227e1ccc  doc/eng-us/help/businesses/templates/README.md
 0e46f3b6997dd5daf20d41b4b0d4e132  doc/eng-us/help/businesses/templates/annual-review-checklist.md
 ac94ba896e6fbfda432b5738042ce910  doc/eng-us/help/businesses/templates/case-study-interview-guide.md
@@ -8636,7 +8636,7 @@ eabe95109b02d529c5ccd22b1b9c824f  doc/eng-us/help/cms-developers/performance.md
 f77a2a8ec01579994c984b0aeb9910ac  doc/eng-us/help/cms-developers/reading-paths.md
 eefa32b68894a80dca4bda451d072d94  doc/eng-us/help/cms-developers/relations-and-embeds.md
 008ea3ba8bcc550396999293fca1eafb  doc/eng-us/help/cms-developers/rich-text.md
-40c6d54498a37551922a19fc59bd9daf  doc/eng-us/help/cms-developers/search.md
+02c7667d7476653e5e7c7fe7b5a79084  doc/eng-us/help/cms-developers/search.md
 bed147861c9b9c9bb11564c44d7ac9d5  doc/eng-us/help/cms-developers/sections-roles-and-policies.md
 271756419b647607ca390895d5a32f57  doc/eng-us/help/cms-developers/security-checklist.md
 82adf12cc2969afc77a8a6a8b7d625ec  doc/eng-us/help/cms-developers/seo-basics.md
@@ -10662,7 +10662,7 @@ afe132bdcc977b0f29be127c73977886  doc/eng-us/help/government/transparency-and-fo
 d7f8d5387f9d62e78d052c0c8827073e  doc/eng-us/help/government/transparency-and-foi/version-history-as-accountability.md
 4d0ca45a4e9b4c16391e0eca057ff851  doc/eng-us/help/government/transparency-and-foi/withdrawing-and-correcting-published-information.md
 5705de654a39565ea4b663561d4f71b3  doc/eng-us/help/hosting/basics/README.md
-88496165cdbbb2184d4d306f6cb75128  doc/eng-us/help/hosting/basics/composer-and-git-on-servers.md
+b045b5c7cb1bda01da8e002e65b05d23  doc/eng-us/help/hosting/basics/composer-and-git-on-servers.md
 30a34db5a05a4ebd5a825c087c84cf2d  doc/eng-us/help/hosting/basics/databases-in-the-official-order.md
 224a0e441c464e5c301ab1f5690efb83  doc/eng-us/help/hosting/basics/image-processing-and-media.md
 b9f815adc37767b57e430d63989308b8  doc/eng-us/help/hosting/basics/mariadb-for-hosts.md
@@ -10675,7 +10675,7 @@ abc44c7179bc8d1d12bb91bb3a5d14ea  doc/eng-us/help/hosting/basics/php-settings-fo
 6c9175b78712334e05b753216d3f8ead  doc/eng-us/help/hosting/basics/php-versions-and-extensions.md
 2bfc5adc6599e831b3ec6e9c59279caa  doc/eng-us/help/hosting/basics/postgresql-for-hosts.md
 4dbc36638cae816e8cde416d5b1c80d4  doc/eng-us/help/hosting/basics/requirements-at-a-glance.md
-da61ae9375332086e56fdc5f086bd961  doc/eng-us/help/hosting/basics/search-backends.md
+9c0e6e93bb15cd00ba8f8b972f80b3a3  doc/eng-us/help/hosting/basics/search-backends.md
 7d78a1a9212e5545d93127e7d8c177c3  doc/eng-us/help/hosting/basics/sizing-memory-cpu-and-disk.md
 7b41d0cd246043419d2f10392b60dd29  doc/eng-us/help/hosting/basics/sqlite-for-hosts.md
 1d1bfeb158b6f8bcd4e7efc944369bdc  doc/eng-us/help/hosting/basics/what-hosting-exponential-involves.md
@@ -11502,7 +11502,7 @@ dd68249ba65441fbc20334cea119e8f5  doc/eng-us/help/individuals/setup/choosing-an-
 689957e1cba63099746d3380d52f0ad3  doc/eng-us/help/individuals/setup/domain-names-and-https.md
 bddededec4a71f9421c599b53f415fc4  doc/eng-us/help/individuals/setup/running-on-a-small-budget.md
 be58b903d57573e6a824d2f2be923686  doc/eng-us/help/individuals/setup/shared-hosting-or-a-small-server.md
-5e40536e0cd0ab30a3b5b47b289f7d4f  doc/eng-us/help/individuals/what-exists-and-what-does-not.md
+8f5be31425bdbc262934b86470ca6c68  doc/eng-us/help/individuals/what-exists-and-what-does-not.md
 f8861c025f98ad7f95a3637a50ea1b00  doc/eng-us/help/individuals/your-personal-site-for-free.md
 8ab9c4f8b4216cba2c022a5eba67e378  doc/eng-us/help/integrators/ai-job-queue-and-mcp.md
 536abcdacc4f4282637972fce70b9543  doc/eng-us/help/integrators/building-an-integration-as-an-extension.md
@@ -12546,7 +12546,7 @@ c0183184e734d7a19723ce9e4be1d9b6  doc/eng-us/help/software-engineers/console-cro
 6a035008a432f167f8d4d9cd3a51dfdd  doc/eng-us/help/software-engineers/contributing-upstream.md
 fddcebc1a764733787a063ec90d5c2a2  doc/eng-us/help/software-engineers/databases-and-choosing-one.md
 0a9d521a244a9b34b586ae73d19f4f1c  doc/eng-us/help/software-engineers/db-less-tests-and-test-suites.md
-dc916d101aeeb97158abe0e0a74e5caf  doc/eng-us/help/software-engineers/dependency-management-with-composer.md
+855dc128d42e54dc79130bc31253810d  doc/eng-us/help/software-engineers/dependency-management-with-composer.md
 1773511673a35c6a7a9bf20c76c7cf0d  doc/eng-us/help/software-engineers/deploying-a-change.md
 1d10d28043f7bddd7a73c2103c3afde7  doc/eng-us/help/software-engineers/design-review-checklist.md
 50f019491e59cca0b67e2f34934220e5  doc/eng-us/help/software-engineers/documentation-as-code.md
@@ -13117,7 +13117,7 @@ c35d48c48f6454f171b4b0f32a807cdc  doc/eng-us/help/trainers/migration/module-04-f
 f19defffeea60a65da40c7a0cbd57c2d  doc/eng-us/help/trainers/migration/module-04-from-the-4x-line/the-database-runbook.md
 06aaeae7c88b759dd2a58672883b9f79  doc/eng-us/help/trainers/migration/module-04-from-the-4x-line/verifying-the-migrated-site.md
 086c8827c0c54183533330b8b860252a  doc/eng-us/help/trainers/migration/module-05-from-the-5x-legacy-stack/README.md
-b4a31ff6f306876b09862074cad75ac9  doc/eng-us/help/trainers/migration/module-05-from-the-5x-legacy-stack/extracting-legacy-and-writing-ini.md
+59c9468f99d1bae9bd436a30b9266895  doc/eng-us/help/trainers/migration/module-05-from-the-5x-legacy-stack/extracting-legacy-and-writing-ini.md
 027b7f71807039ab031d9ddc609784fa  doc/eng-us/help/trainers/migration/module-05-from-the-5x-legacy-stack/field-types-images-and-templates.md
 aceb11d7289f29636d850665e84cddf4  doc/eng-us/help/trainers/migration/module-05-from-the-5x-legacy-stack/which-variant-and-what-carries-over.md
 55f9f5b1c0c3ffe3267f12f99ac4acf2  doc/eng-us/help/trainers/migration/module-06-from-the-symfony-platforms/README.md
@@ -13194,7 +13194,7 @@ d084f678a2604ff9c3f2d02c6477dc99  doc/eng-us/help/trainers/newsletter/module-06-
 be780bbbe90e3dd95de239a675bd3fd4  doc/eng-us/help/trainers/search/README.md
 b5fe27510203970506413edaef85a443  doc/eng-us/help/trainers/search/module-01-how-search-works/README.md
 df033d29c4bd716b21f72a9b57eb283c  doc/eng-us/help/trainers/search/module-01-how-search-works/choosing-a-search-backend.md
-44048fed4942d90ec851b1fd8b8116ce  doc/eng-us/help/trainers/search/module-01-how-search-works/solr-and-ezfind-at-a-glance.md
+742d99c771e45e24af6ed1cc0ad061e4  doc/eng-us/help/trainers/search/module-01-how-search-works/solr-and-ezfind-at-a-glance.md
 d8dbea8f268d468c5ee613656e5dc7c9  doc/eng-us/help/trainers/search/module-01-how-search-works/the-built-in-search-engine.md
 66ed9b6c9f0567efb21d51c6e0edceb5  doc/eng-us/help/trainers/search/module-01-how-search-works/where-people-search.md
 f552484886f0feae5a5912e8a428cebb  doc/eng-us/help/trainers/search/module-02-indexing/README.md
@@ -13207,10 +13207,10 @@ fa233456e6b95a3369752751aed81b9d  doc/eng-us/help/trainers/search/module-03-sear
 53256ab1f5fb8f13d5353d3b8c8a2eb9  doc/eng-us/help/trainers/search/module-03-searching-in-practice/site-search-for-visitors.md
 42491c90a089d4ba7304af78be56f1ee  doc/eng-us/help/trainers/search/module-03-searching-in-practice/the-admin-search-and-advanced-search.md
 03a88d075faac8c06252934b58209e00  doc/eng-us/help/trainers/search/module-03-searching-in-practice/the-content-finder.md
-b1c59ffd7b28b861504a1bb6f8d9cd9d  doc/eng-us/help/trainers/search/module-04-solr-and-ezfind/README.md
+f090042de6e3ba383e7de6d414b12019  doc/eng-us/help/trainers/search/module-04-solr-and-ezfind/README.md
 eca245af70bbc754f6c53ccf52465f2a  doc/eng-us/help/trainers/search/module-04-solr-and-ezfind/exp-solr-and-the-solr-settings.md
 2ca843fce00ce49ea6a5d3a5095e6ec4  doc/eng-us/help/trainers/search/module-04-solr-and-ezfind/indexing-with-solr.md
-ac1cd9b42640137fb1f32319847427ad  doc/eng-us/help/trainers/search/module-04-solr-and-ezfind/installing-ezfind-and-solr.md
+dc4f15aed614475cb7b26543ddab0158  doc/eng-us/help/trainers/search/module-04-solr-and-ezfind/installing-ezfind-and-solr.md
 ffac0e64adb45e6865a2c6eb8263fb7b  doc/eng-us/help/trainers/search/module-04-solr-and-ezfind/relevance-elevation-and-facets.md
 9533a73701690210f3beca810c234d32  doc/eng-us/help/trainers/search/module-05-tuning-and-troubleshooting/README.md
 efb114210a1cf3235260031cd037a942  doc/eng-us/help/trainers/search/module-05-tuning-and-troubleshooting/search-and-languages.md
@@ -13812,7 +13812,7 @@ cff5e250d6fd7deb062328fd2fac4734  doc/eng-us/images/languages/coverage-map.webp
 fa3733d7d5fa00676ab2bc74eafca985  doc/eng-us/images/languages/world-outline.svg
 99e2aa0bc7bdecddb90225f17609de13  doc/eng-us/install/01-introduction.md
 ebe7a361d0f72d1e5f2ed58a805dcded  doc/eng-us/install/02-requirements.md
-32816e929eacf2e16146f0c9dbd6c19e  doc/eng-us/install/03-getting-the-code.md
+54a0ed15d22c1a2293c6f2d4a3e7177e  doc/eng-us/install/03-getting-the-code.md
 d3248ba618a795e355b992750019bb49  doc/eng-us/install/04-choosing-an-install-method.md
 0700cc19f14da1d34a3890ec2b5f2ae0  doc/eng-us/install/05-setup-wizard.md
 83261f15db4694059d061715d1d33f37  doc/eng-us/install/06-kickstarter.md
@@ -13823,8 +13823,8 @@ ef08584b9c815c40dcb7b26b0eef6587  doc/eng-us/install/10-after-installing.md
 be57624190d106ea4be1dbb86e493d1d  doc/eng-us/install/11-upgrading.md
 8fe11528057910b77c701f39e3a3e492  doc/eng-us/install/12-troubleshooting.md
 311dc1363a91c90c78f4d57a63ee0ed2  doc/eng-us/install/13-security-hardening.md
-a8e9db73f02a661434497a196f268f1f  doc/eng-us/install/14-migrating-from-4x.md
-ff8e1868ed72c5405321c5270c9c878f  doc/eng-us/install/15-migrating-from-5x-legacy.md
+14abca4548c8fd0c0c0152389fa7fd93  doc/eng-us/install/14-migrating-from-4x.md
+1b0c7dc3ec5b106d9de75f4dd62e5298  doc/eng-us/install/15-migrating-from-5x-legacy.md
 170a8c6d9c1f05680613406809a6a75d  doc/eng-us/install/16-migrating-from-ez-platform-and-ibexa.md
 7afcde086263ea94c39076da70f874e4  doc/eng-us/install/17-migration-reference.md
 4c05189f68dd3ebf631f6c4717930920  doc/eng-us/install/README.md
@@ -19280,7 +19280,7 @@ c5fdf4dbf8b97a0e02c024035541424f  doc/ger-de/hilfe/buendler/erster-start-und-ein
 990de966f7b5b9b640bc3661c6469d8e  doc/ger-de/hilfe/buendler/erweiterungen-aus-einem-bundle-veroeffentlichen.md
 2d7abe3d6cfc7539f475a63feec72cb0  doc/ger-de/hilfe/buendler/erweiterungen-hinzufuegen-und-entfernen.md
 bfc2d9b455d4400756f34f74959b27f9  doc/ger-de/hilfe/buendler/erweiterungs-bundles.md
-faefa871253f29f39c40635960294625  doc/ger-de/hilfe/buendler/exponential-6-als-basis.md
+efc32fc08f51aab4af00c4c991b178f4  doc/ger-de/hilfe/buendler/exponential-6-als-basis.md
 8c7a457f18ee6c1d549dabdaa69a9edb  doc/ger-de/hilfe/buendler/faq-fuer-buendler.md
 188202ad75766a22139525dab4006bcb  doc/ger-de/hilfe/buendler/glossar-fuer-buendler.md
 17bb1bf943f66cde4391c93cf90371b2  doc/ger-de/hilfe/buendler/gpl-pflichten-beim-weitergeben.md
@@ -19352,7 +19352,7 @@ c8d7ad46eb140cf1fd26363972c9903a  doc/ger-de/hilfe/cms-entwickler/sektionen-roll
 af135948f2c61a5d1963610f9134ab5b  doc/ger-de/hilfe/cms-entwickler/seo-grundlagen.md
 e7259e24757175663f8b9a882eb12ce8  doc/ger-de/hilfe/cms-entwickler/sicherheits-checkliste.md
 d8b3e93357e289274f96efcc22da0dd9  doc/ger-de/hilfe/cms-entwickler/siteaccesses-und-multisite.md
-3ddcdb67f289fe135d2e970dcb0d91ec  doc/ger-de/hilfe/cms-entwickler/suche.md
+5f8f897d33e10f209fa23c6650087b7f  doc/ger-de/hilfe/cms-entwickler/suche.md
 72bbe23837420856689877733bc53e77  doc/ger-de/hilfe/cms-entwickler/templates-und-overrides-fuer-cms-entwickler.md
 0d2c098c993a0a9c32b16042ff42fdeb  doc/ger-de/hilfe/cms-entwickler/uebersetzungen-und-sprachen.md
 a39cec7e8cfd9fd520edb78f8fbe4663  doc/ger-de/hilfe/cms-entwickler/umstieg-von-drupal.md
@@ -20576,7 +20576,7 @@ a9520590a232a3ae5fcaf7af22326b98  doc/ger-de/hilfe/hosting/grundlagen/anforderun
 abc97d12076180f435c1b9b29f904bde  doc/ger-de/hilfe/hosting/grundlagen/beschreibbare-verzeichnisse-und-berechtigungen.md
 16434838679b1673801a94baf7bb6430  doc/ger-de/hilfe/hosting/grundlagen/betriebssysteme-fuer-hoster.md
 6ed833d5e3b960b768ae54d749b71680  doc/ger-de/hilfe/hosting/grundlagen/bildverarbeitung-und-medien.md
-a301c691f7a9ae39c7f35bb826b5604e  doc/ger-de/hilfe/hosting/grundlagen/composer-und-git-auf-servern.md
+106702749e506b2fe071c398227c7271  doc/ger-de/hilfe/hosting/grundlagen/composer-und-git-auf-servern.md
 a3c57d26ba745ac4828e4245aada1103  doc/ger-de/hilfe/hosting/grundlagen/datenbanken-in-der-offiziellen-reihenfolge.md
 624679aa30288fd9409b2891917cd930  doc/ger-de/hilfe/hosting/grundlagen/mariadb-fuer-hoster.md
 f1cd61598cee1076aa5bcd1881a3fb93  doc/ger-de/hilfe/hosting/grundlagen/mongodb-fuer-hoster.md
@@ -20588,7 +20588,7 @@ a2256b514bcd0df35d605000eb7defdf  doc/ger-de/hilfe/hosting/grundlagen/mysql-fuer
 06fc6de40da3affab558a5e1edbd08aa  doc/ger-de/hilfe/hosting/grundlagen/speicher-cpu-und-festplatte-dimensionieren.md
 8984c045fdd38abd6a9a2e8c4aeac96f  doc/ger-de/hilfe/hosting/grundlagen/sqlite-fuer-hoster.md
 c20dab6854afb84f840d79328e85120f  doc/ger-de/hilfe/hosting/grundlagen/stand-von-microsoft-sql-server.md
-bb1c3056e17f1125dc9111572b56aa88  doc/ger-de/hilfe/hosting/grundlagen/such-backends.md
+0937eb59cc0b85c1c436b3443133fc41  doc/ger-de/hilfe/hosting/grundlagen/such-backends.md
 8829ae8b82fe8c4a52a9f5d45cbba7c7  doc/ger-de/hilfe/hosting/grundlagen/was-das-hosting-von-exponential-umfasst.md
 53d8fd7c06353f37a859a2e0def8aeec  doc/ger-de/hilfe/hosting/hosting-anbieter-hier-beginnen.md
 df2e3bcfe8124cae35b280e62f6a80fb  doc/ger-de/hilfe/hosting/leistung/README.md
@@ -21723,7 +21723,7 @@ a897a8601d4b8e3834e0b01ceb093ab7  doc/ger-de/hilfe/privatpersonen/vereinsseiten/
 47d3e8f9f387bb2333925de95950c0d8  doc/ger-de/hilfe/privatpersonen/vereinsseiten/mitglieder-und-registrierung.md
 a77a3eb970907ffb52d048db9af3b2b1  doc/ger-de/hilfe/privatpersonen/vereinsseiten/veranstaltungen-und-kalender-fuer-vereine.md
 28145d52d3b11d05bda8b2a2623fbd64  doc/ger-de/hilfe/privatpersonen/vereinsseiten/vereinsnewsletter.md
-3cb7e9d1f193d7e1320c9631b942cb06  doc/ger-de/hilfe/privatpersonen/was-es-gibt-und-was-nicht.md
+ed51a30ded3d5710eba48e88bf9032de  doc/ger-de/hilfe/privatpersonen/was-es-gibt-und-was-nicht.md
 5312c8a5155e25df1b0bd32b40afab85  doc/ger-de/hilfe/projekt/README.md
 c1af3789b444f2861664636402e10599  doc/ger-de/hilfe/projekt/community-kanaele.md
 be96d204d244bb91122cf9f67481e7ca  doc/ger-de/hilfe/projekt/faq.md
@@ -21901,7 +21901,7 @@ b0200212398d100a07f395dcecc75e21  doc/ger-de/hilfe/seitenpakete/sevenx-multisite
 c3a61289ca948e9b152733bd800f252a  doc/ger-de/hilfe/seitenpakete/sevenx-multisite/was-sie-nach-der-installation-von-sevenx-multisite-haben.md
 27f30d5a9f89ed9593b599f2582c1bdc  doc/ger-de/hilfe/seitenpakete/sevenx-multisite/woraus-sevenx-multisite-besteht.md
 8cbc3874e8747fe374017a878c1e3fca  doc/ger-de/hilfe/sicherheitshaertung.md
-c702aca91ab21f76627d538e4011e007  doc/ger-de/hilfe/softwareingenieure/abhaengigkeitsverwaltung-mit-composer.md
+b4c1283d0577e0edce9352f1ccc280cc  doc/ger-de/hilfe/softwareingenieure/abhaengigkeitsverwaltung-mit-composer.md
 7371224404613a0b3820187286ed456b  doc/ger-de/hilfe/softwareingenieure/anwendungsserver.md
 16ca1b6ae817219cafef0719d6fb6ea3  doc/ger-de/hilfe/softwareingenieure/api-design-rest-ezjscore-headless.md
 1c9e9ee95780e5c1e7d54f555e851ac6  doc/ger-de/hilfe/softwareingenieure/architekturueberblick.md
@@ -22314,7 +22314,7 @@ ba9bad5dd088959e3d68fed1b3eba086  doc/ger-de/hilfe/trainer/migration/modul-02-in
 6e0a42ec53f78a3843d4e86e39319d17  doc/ger-de/hilfe/trainer/migration/modul-04-von-der-4x-linie/die-migrierte-website-pruefen.md
 8e5f7e53f1269d3ec93b35a9f871f89b  doc/ger-de/hilfe/trainer/migration/modul-05-vom-5x-legacy-stack/README.md
 57b1010bdec572fae14e19e7d10403da  doc/ger-de/hilfe/trainer/migration/modul-05-vom-5x-legacy-stack/feldtypen-bilder-und-templates.md
-aa0271bdd2de8c0325442a00fed9bf89  doc/ger-de/hilfe/trainer/migration/modul-05-vom-5x-legacy-stack/legacy-herausloesen-und-ini-schreiben.md
+1817d7025e637a5b4fa0927bc733c944  doc/ger-de/hilfe/trainer/migration/modul-05-vom-5x-legacy-stack/legacy-herausloesen-und-ini-schreiben.md
 af5c695c184dda4b417107adc90a5dcb  doc/ger-de/hilfe/trainer/migration/modul-05-vom-5x-legacy-stack/welche-variante-und-was-uebernommen-wird.md
 577df454ced333f1fc47e4e045e7921b  doc/ger-de/hilfe/trainer/migration/modul-06-von-den-symfony-plattformen/README.md
 f1cf8e8a379419c40cef698250b81231  doc/ger-de/hilfe/trainer/migration/modul-06-von-den-symfony-plattformen/weg-a-zu-nexus.md
@@ -22503,7 +22503,7 @@ f6f7c728302beeed3e9dcdde334da89c  doc/ger-de/hilfe/trainer/redakteure-201/modul-
 f47bb9ab92f06548122de7837eb32b8f  doc/ger-de/hilfe/trainer/suche/modul-01-wie-die-suche-funktioniert/README.md
 71a4d91f70bf0bcd22a3111c5265b262  doc/ger-de/hilfe/trainer/suche/modul-01-wie-die-suche-funktioniert/die-eingebaute-suchmaschine.md
 15d04276a8280d68eb1059b71a612c7b  doc/ger-de/hilfe/trainer/suche/modul-01-wie-die-suche-funktioniert/ein-such-backend-waehlen.md
-80acc2c5182f9ba716a6da54d1668634  doc/ger-de/hilfe/trainer/suche/modul-01-wie-die-suche-funktioniert/solr-und-ezfind-auf-einen-blick.md
+482b374ba4c66af9a7fa091bf9c2865a  doc/ger-de/hilfe/trainer/suche/modul-01-wie-die-suche-funktioniert/solr-und-ezfind-auf-einen-blick.md
 a7665e58d80bd07686c13c6d73a4dd0a  doc/ger-de/hilfe/trainer/suche/modul-01-wie-die-suche-funktioniert/wo-gesucht-wird.md
 53597e769fcba8ba6dea7d896d5d70fa  doc/ger-de/hilfe/trainer/suche/modul-02-indizierung/README.md
 53de5a2da2205efded40d62e9311f524  doc/ger-de/hilfe/trainer/suche/modul-02-indizierung/den-suchindex-neu-aufbauen.md
@@ -22515,9 +22515,9 @@ d630f893b2c8b195e4551c7d14c67246  doc/ger-de/hilfe/trainer/suche/modul-03-suchen
 2c969aeb0884f1f6cf6d2206e6c29064  doc/ger-de/hilfe/trainer/suche/modul-03-suchen-in-der-praxis/die-admin-suche-und-erweiterte-suche.md
 776ed4f0276a53cd3fcf3040fdf102cb  doc/ger-de/hilfe/trainer/suche/modul-03-suchen-in-der-praxis/suchstatistiken.md
 49c061aae76cb9e727dcf93e38245274  doc/ger-de/hilfe/trainer/suche/modul-03-suchen-in-der-praxis/website-suche-fuer-besucher.md
-076c464c722b6222ec14192cb8df3804  doc/ger-de/hilfe/trainer/suche/modul-04-solr-und-ezfind/README.md
+a8b7362ccaf7dc259b1a3778c749a987  doc/ger-de/hilfe/trainer/suche/modul-04-solr-und-ezfind/README.md
 1a839f034711cbe63c9fc7eb741e55ac  doc/ger-de/hilfe/trainer/suche/modul-04-solr-und-ezfind/exp-solr-und-die-solr-einstellungen.md
-8ad411c8c2a8467350caa4224c123183  doc/ger-de/hilfe/trainer/suche/modul-04-solr-und-ezfind/ezfind-und-solr-installieren.md
+cccc762b061c83eaae3e0bf066bbb08e  doc/ger-de/hilfe/trainer/suche/modul-04-solr-und-ezfind/ezfind-und-solr-installieren.md
 70da0cb8d29217c2f7a6905afa375133  doc/ger-de/hilfe/trainer/suche/modul-04-solr-und-ezfind/indizierung-mit-solr.md
 6d0aa6fdbfc5a099600200aa99bd81bb  doc/ger-de/hilfe/trainer/suche/modul-04-solr-und-ezfind/relevanz-elevation-und-facetten.md
 03e6406077e5beb3a574654dcf4c1e52  doc/ger-de/hilfe/trainer/suche/modul-05-feinabstimmung-und-fehlersuche/README.md
@@ -22702,13 +22702,13 @@ eaf92ab0fbe982f7a3bc29d3a33ce37b  doc/ger-de/hilfe/unternehmen/auswahl/hosting-a
 356424283d9f701da8875434423d3c6e  doc/ger-de/hilfe/unternehmen/auswahl/hosting-modelle-im-vergleich.md
 a1a52e96911ee04c6804bd679c7f84e6  doc/ger-de/hilfe/unternehmen/auswahl/zu-exponential-wechseln.md
 a78fd733089a6866f9276301887caa3a  doc/ger-de/hilfe/unternehmen/auswahl/zusammenarbeit-mit-7x-und-dem-projekt.md
-8fb7005a28772d6ab519197d6fb83db9  doc/ger-de/hilfe/unternehmen/bibliotheken/README.md
+bd6945b1f7479eb45ab47dbe18c14a56  doc/ger-de/hilfe/unternehmen/bibliotheken/README.md
 77f2452cbe0f76f9c1a60d220b719701  doc/ger-de/hilfe/unternehmen/bibliotheken/checkliste-fuer-bibliothekswebsites.md
 08fac6b917a5814a9c4e79c3a1d5ba7b  doc/ger-de/hilfe/unternehmen/bibliotheken/dateien-und-digitale-sammlungen.md
 12a1b4eecd92c3b4f82ca30ef69276b9  doc/ger-de/hilfe/unternehmen/bibliotheken/feeds-fuer-neuerwerbungen.md
 07002622a100a0431c2b42d7e78dc00d  doc/ger-de/hilfe/unternehmen/bibliotheken/katalog-planen.md
 ac2aa6112e4b44507a66978e25ade445  doc/ger-de/hilfe/unternehmen/bibliotheken/katalogeintraege-modellieren.md
-9817688f72d76c6e9d53afab3404256a  doc/ger-de/hilfe/unternehmen/bibliotheken/katalogsuche.md
+37a5decb0816042b7d741203e0431338  doc/ger-de/hilfe/unternehmen/bibliotheken/katalogsuche.md
 ddef8feae9d49d50564fc0f88c030e44  doc/ger-de/hilfe/unternehmen/bibliotheken/pdf-und-druckexporte.md
 7a910431deb8e676179cfdb16573ca39  doc/ger-de/hilfe/unternehmen/bibliotheken/tags-und-schlagwoerter.md
 fa216f72cdb8964207f1a0e8533d2cab  doc/ger-de/hilfe/unternehmen/extranets/README.md
@@ -22817,11 +22817,11 @@ fe28220f11fcfc05ce2e8e2ce972ca61  doc/ger-de/hilfe/unternehmen/shops/preise-und-
 63e7798eab51a35f73be7e0c49660c93  doc/ger-de/hilfe/unternehmen/shops/shop-planung-fuer-kleine-unternehmen.md
 82392d07a8f979a9b1ece6908e7014fc  doc/ger-de/hilfe/unternehmen/shops/shop-uebersicht-und-berichte.md
 83ec23299dbddb4ae23f3f68ac810a6b  doc/ger-de/hilfe/unternehmen/shops/sicherheitscheckliste-fuer-shops.md
-586bff99e582d820119bbe00461486a2  doc/ger-de/hilfe/unternehmen/shops/suche-und-navigation-im-shop.md
+191077cd29ac2654ea3a02e8255bf7ab  doc/ger-de/hilfe/unternehmen/shops/suche-und-navigation-im-shop.md
 42fedb3a54cf288ec0dc5a3bc435abc7  doc/ger-de/hilfe/unternehmen/shops/ust-regeln-und-ust-typen.md
 9ad529824bfb7d657b4a45b192a81b5c  doc/ger-de/hilfe/unternehmen/shops/versand-und-bearbeitung.md
 a4125a4a89ce63dac34616400b1f5581  doc/ger-de/hilfe/unternehmen/shops/warenkorb-und-bestellablauf.md
-726938e1a83c45041b891714d7db1ba6  doc/ger-de/hilfe/unternehmen/shops/was-der-eingebaute-shop-kann.md
+b95b9d8bd27e6ec870dfb9893cae57fc  doc/ger-de/hilfe/unternehmen/shops/was-der-eingebaute-shop-kann.md
 63ccfc15b3296fab3e1551a5c666bf03  doc/ger-de/hilfe/unternehmen/shops/zahlungen-mit-paypal.md
 9b5e15d357ffc4f4b2d1ca270dea1810  doc/ger-de/hilfe/unternehmen/shops/zahlungsanbieter-fuer-unternehmen.md
 f4191a40b52863ad747d396b1b9e1d8c  doc/ger-de/hilfe/unternehmen/sicherheit/README.md
@@ -24199,7 +24199,7 @@ e8f9765cd175a6159a4fd7691ad31898  doc/ger-de/hilfe/zwei-wege-zum-bauen/warum-ers
 7b4de1d134e1317c82fbce40572f8ae4  doc/ger-de/hilfe/zwei-wege-zum-bauen/zwei-wege-zum-bauen.md
 e96bb45c01e486c089200060ac9e7d3d  doc/ger-de/installation/01-einfuehrung.md
 3d3ef4d2ac2fb0b72653a38b2875029e  doc/ger-de/installation/02-voraussetzungen.md
-c5e3d3f1a5a5029a2c37c82f44f94cd8  doc/ger-de/installation/03-den-code-beschaffen.md
+bf931710d487cc959d1d5c707b879fe8  doc/ger-de/installation/03-den-code-beschaffen.md
 431f04f389a37c1bf84bfb1e948c4a97  doc/ger-de/installation/04-installationsweg-waehlen.md
 05b99dec9a4c01ff3a581ceeb8c3398b  doc/ger-de/installation/05-setup-assistent.md
 00ff5b63c49005d825b5c7d213ba05ea  doc/ger-de/installation/06-kickstarter.md
@@ -24210,8 +24210,8 @@ baac6b31cbe9a7dd7f80c44020a6ea5e  doc/ger-de/installation/10-nach-der-installati
 fbb65e8b890d82b3511b772a6147bf5b  doc/ger-de/installation/11-aktualisieren.md
 3bac487f982fec1bf16e6badd36c897e  doc/ger-de/installation/12-fehlerbehebung.md
 7fc531a89a26d702403324480023f8a1  doc/ger-de/installation/13-sicherheitshaertung.md
-608dd728462702e0130b65901a4011c5  doc/ger-de/installation/14-migration-von-4x.md
-c2b8a93409881141a8a9b79156cf80c7  doc/ger-de/installation/15-migration-von-5x-legacy.md
+5f81befe6d7976664ea5678e4fa0178e  doc/ger-de/installation/14-migration-von-4x.md
+55f808840a012eba8d3aa4c3326791a3  doc/ger-de/installation/15-migration-von-5x-legacy.md
 4268c31f7006bfc0923d7dcf1e6888df  doc/ger-de/installation/16-migration-von-ez-platform-und-ibexa.md
 382da75b9b634e734051b6eaea468cc6  doc/ger-de/installation/17-migrationsreferenz.md
 07d66eb81707428a977037e430958d96  doc/ger-de/installation/README.md
