@@ -72,7 +72,7 @@ class expRequestObjectCache
     protected static $dbReports = null;
 
     /**
-     * @var WeakMap|null what was read for an object, kept beside it rather than in it (nothing changes when the
+     * @var WeakMap|SplObjectStorage|null what was read for an object, kept beside it rather than in it (nothing changes when the
      * object is serialized or cloned, and the entry goes when the object goes): object => name => array( check, value )
      */
     protected static $objectMemo = null;
@@ -254,7 +254,9 @@ class expRequestObjectCache
         if ( !self::enabled() )
             return;
         if ( self::$objectMemo === null )
-            self::$objectMemo = new WeakMap();
+            // WeakMap from PHP 8.0 on; on PHP 7.4 SplObjectStorage (the same array access, but it keeps the object
+            // alive until the cache is cleared, at the latest at the end of the request)
+            self::$objectMemo = class_exists( 'WeakMap' ) ? new WeakMap() : new SplObjectStorage();
         $names = isset( self::$objectMemo[$object] ) ? self::$objectMemo[$object] : array();
         $names[$name] = array( $check, $value, microtime( true ) );
         self::$objectMemo[$object] = $names;
