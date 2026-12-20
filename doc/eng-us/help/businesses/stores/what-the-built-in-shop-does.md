@@ -83,7 +83,7 @@ The audit trail records commerce events: orders, payments (never card data), VAT
 | `ezpaypal` | PayPal payments | required by the root `composer.json` (`se7enxweb/ezpaypal`) |
 | `ezauthorize` | Card payments through Authorize.Net | suggested in `composer.json` |
 | `ezstarrating` | Star ratings, usable on products | [ezstarrating](../../../features/6.0/extensions/ezstarrating.md) |
-| `ezfind` | Solr search with facets | suggested in `composer.json` |
+| `ezfind` | Solr search with facets | installed (`se7enxweb/exp_find`), inactive until enabled |
 | `cjw_newsletter` | Newsletters to customers | [cjw_newsletter](../../../features/6.0/extensions/cjw_newsletter.md) |
 | `xrowmetadata` | Page metadata and sitemaps | [xrowmetadata](../../../features/6.0/extensions/xrowmetadata.md) |
 

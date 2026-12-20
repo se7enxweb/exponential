@@ -35,7 +35,7 @@ extension involves. Sources: [chapter 10.8](../../../install/10-after-installing
 | Engine | `eZSearchEngine` (`site.ini [SearchSettings] SearchEngine`) | the `ezfind` extension with a Solr server |
 | Index lives in | the site's database | the Solr server |
 | Extra service to run | none | a Solr server, local or remote |
-| Installed by default | yes | no: `composer.json` suggests `se7enxweb/ezfind` |
+| Installed by default | yes | yes, inactive: `se7enxweb/exp_find` in `extension/ezfind`, enabled per site |
 | On MongoDB | run the cronjobs once after the install to build the index | not stated in this repository |
 
 ## The built-in search
@@ -78,11 +78,13 @@ with the extension's own tools ([chapter 14](../../../install/14-migrating-from-
 
 ## Solr through eZ Find
 
-eZ Find is "a Solr based advanced search engine for Exponential with a lot more features than the built in search"
-(`composer.json` suggest). Adding it to a site:
+eZ Find, now exp_find, is the Solr search engine for Exponential, with many more features than the built-in search.
+Every installation has it: `composer.json` requires `se7enxweb/exp_find`, which installs `extension/ezfind`
+([exp_find](https://github.com/se7enxweb/exp_find)). It stays inactive until a site enables it. An older project that
+does not have it yet adds it with:
 
 ```bash
-composer require se7enxweb/ezfind:~3.0.7
+composer require se7enxweb/exp_find
 php bin/php/ezpgenerateautoloads.php -e
 ```
 

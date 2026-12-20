@@ -44,8 +44,8 @@ Quelle: [Suche mit ezfind und Solr](../../../ersteller/website-ersteller/suche-m
 [Befehle zur Serversteuerung](../../../../funktionen/6.0/befehle-fuer-webserver-und-solr.md#expsolr-ein-optionaler-suchserver).
 
 1. **Die Teile** (5 Minuten). Zeichnen Sie drei Kästen:
-   - `extension/ezfind`: die Erweiterung, ein Composer-Paket (`se7enxweb/ezfind`, von der `composer.json` der
-     Installation vorgeschlagen). Ihre `settings/site.ini.append.php` setzt `SearchEngine=ezsolr`,
+   - `extension/ezfind`: die Erweiterung, ein Composer-Paket (`se7enxweb/exp_find`, von der `composer.json` der
+     Installation verlangt und inaktiv, bis es eingeschaltet wird). Ihre `settings/site.ini.append.php` setzt `SearchEngine=ezsolr`,
      `SearchViewHandling=template`, `AllowEmptySearch=enabled` und `EnableWildcard=true`. Ihre `ezfind.ini` stimmt
      Relevanz und Funktionen ab; ihr eigener `solr.ini`-Block `[SolrBase]` enthält `SearchServerURI`, die Adresse, an
      die ezfind Anfragen schickt.

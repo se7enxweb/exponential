@@ -351,7 +351,7 @@ Die Tilde-Bedingung lässt die letzte angegebene Stelle frei: `~2.4.11` bedeutet
 hinzuzufügen, verlangen Sie ihr Paket, aktivieren Sie sie dann und erzeugen Sie die Class Maps neu:
 
 ```bash
-composer require se7enxweb/ezfind
+composer require se7enxweb/ezscriptmonitor
 php bin/php/ezpgenerateautoloads.php -e
 ```
 
@@ -368,7 +368,10 @@ ActiveExtensions[]=ezfind
 Leeren Sie danach den INI-Cache (`php bin/php/ezcache.php --clear-tag=ini`) und starten Sie Velocity neu, wenn er die
 Website ausliefert.
 
-Zwei Pakete aus `composer.json` kommen absichtlich inaktiv an und werden eingeschaltet, wenn Sie sie brauchen: die
+Auch die Solr-Suche `se7enxweb/exp_find` (`extension/ezfind`) ist verlangt und kommt inaktiv an: Eine Website schaltet
+sie mit `ActiveExtensions[]=ezfind` ein, sobald ein Solr-Server läuft ([exp_find](https://github.com/se7enxweb/exp_find)).
+
+Zwei weitere Pakete aus `composer.json` kommen absichtlich inaktiv an und werden eingeschaltet, wenn Sie sie brauchen: die
 Job-Warteschlange `se7enxweb/expqueue` (`extension/expqueue`, [expqueue](../funktionen/6.0/erweiterungen/expqueue.md)) und
 Exponential Intelligence, der Schreibassistent der Administration, `se7enxweb/expai` (`extension/expai`,
 [expai](../funktionen/6.0/erweiterungen/expai.md)). Beide brauchen eigene Tabellen und eine Cron-Zeile; der Assistent
@@ -376,7 +379,7 @@ außerdem einen Anbieterschlüssel in `settings/override/expai.ini.append.php`.
 [Abschnitt 10.13](10-nach-der-installation.md#1013-verwaltung-von-extensions) beschreibt die Schritte.
 
 Der Block `suggest` der `composer.json` führt weitere Extensions mit je einem Satz auf, darunter `ezsi`,
-`ezscriptmonitor`, `ezfind`, `ezauthorize`, `bcurlaliaswithdash`, `sevenx_valkey`, `sevenx_valkey_cache`,
+`ezscriptmonitor`, `ezauthorize`, `bcurlaliaswithdash`, `sevenx_valkey`, `sevenx_valkey_cache`,
 `ezownerchange`, `adminaid`, `ezpm` und `hcaptcha`. Jede Extension hat ihr eigenes Repository unter
 [github.com/se7enxweb](https://github.com/se7enxweb) und trägt ihre Version in `ezinfo.php` und `extension.xml`; die
 Extension-Liste der Administration zeigt sie an.

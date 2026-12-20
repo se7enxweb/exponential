@@ -54,8 +54,9 @@ Nach `composer install` listet `composer show` auf, was tatsächlich installiert
   `composer.json` zu ändern; halten Sie den Grund fest
   ([Erweiterungen hinzufügen und entfernen](erweiterungen-hinzufuegen-und-entfernen.md)).
 - `suggest` "ist nur ein Hinweis, den Composer ausgibt; ein vorgeschlagenes Paket installieren Sie selbst mit
-  `composer require se7enxweb/<name>`". Beispiele aus der `composer.json`: `se7enxweb/ezfind` (Solr-Suche),
-  `se7enxweb/sevenx_valkey_cache` (Redis/Valkey-Caches), `se7enxweb/ezauthorize`.
+  `composer require se7enxweb/<name>`". Beispiele aus der `composer.json`:
+  `se7enxweb/sevenx_valkey_cache` (Redis/Valkey-Caches), `se7enxweb/ezauthorize`. Die Solr-Suche `se7enxweb/exp_find`
+  steht in `require`: Jede Installation hat sie, inaktiv, bis eine Website sie einschaltet.
 - Die PHP-Erweiterungen unter `suggest` (zum Beispiel `ext-sqlite3`, `ext-pgsql`, `ext-mysqli`, `ext-gd`) sind die,
   die die Datenbanken und die Bildverarbeitung brauchen. Ihre Laufzeitumgebung entscheidet, welche davon Sie
   ausliefern ([Kapitel 2.3 PHP-Erweiterungen](../../installation/02-voraussetzungen.md#23-php-extensions)).

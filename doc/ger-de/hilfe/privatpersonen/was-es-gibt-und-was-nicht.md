@@ -69,7 +69,7 @@ Diese sind auf der Demonstrationsinstallation vorhanden, stehen aber **nicht** i
 |---|---|---|
 | `autorss` | Ein Workflow-Ereignis, das beim Veröffentlichen automatisch einen RSS-Export anlegt | Composer-Paket `se7enxweb/autorss`; die eingebauten RSS-Exporte funktionieren auch ohne |
 | `ezpm` | Private Nachrichten zwischen Mitgliedern | in `composer.json` vorgeschlagen, nicht erforderlich |
-| `ezfind` | Suche auf Basis von Solr | vorgeschlagen; braucht einen Solr-Server; für eine kleine Website genügt die eingebaute Suche |
+| `ezfind` | Suche auf Basis von Solr | installiert (`se7enxweb/exp_find`), inaktiv, bis Sie es einschalten; braucht einen Solr-Server; für eine kleine Website genügt die eingebaute Suche |
 
 `syndication`, das installiert ist, ist **kein** RSS-Werkzeug: Es synchronisiert Inhalte zwischen getrennten
 Exponential-Installationen über SOAP ([syndication](../../funktionen/6.0/erweiterungen/syndication.md)).

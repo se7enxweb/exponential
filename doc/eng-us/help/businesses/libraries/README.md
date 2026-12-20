@@ -33,9 +33,9 @@ where a dedicated library system is still needed.
 | A printed or PDF catalog | PDF exports of a node or a tree | [PDF and print exports](pdf-and-print-exports.md) |
 | "New in the library" for readers and other sites | RSS 2.0, Atom and other feed exports | [Feeds for new acquisitions](feeds-for-new-acquisitions.md) |
 
-All of these are part of a standard installation except Solr: `eztags`, `enhancedezbinaryfile` and `xrowmetadata` are
-in the `require` block of `composer.json`, and `se7enxweb/ezfind` is in its `suggest` block, with the note "Install it
-with: composer require se7enxweb/ezfind:~3.0.7".
+All of these are part of a standard installation: `eztags`, `enhancedezbinaryfile`, `xrowmetadata` and the Solr search
+`se7enxweb/exp_find` (`extension/ezfind`) are in the `require` block of `composer.json`. exp_find stays inactive until
+the site enables it, and it needs a Solr server.
 
 ## What Exponential is not
 
