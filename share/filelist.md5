@@ -9376,7 +9376,7 @@ dbbc8d56c5d3bcdbc44d5b2eb2fa80ea  doc/eng-us/help/designers/theme-design/tutoria
 b2a39a02ab74adc16ef0d4cbd602c3fc  doc/eng-us/help/designers/theme-design/what-a-design-is.md
 6412100644dcf0f7042bb40f65fd2cd7  doc/eng-us/help/develop-with-git.md
 2e8f601c61e0ed560ebbaa86cf8d2783  doc/eng-us/help/dxp-developers/7x-synergy-in-your-project.md
-d13d6506e21f79e63c1b3fc4321945fd  doc/eng-us/help/dxp-developers/7x-synergy.md
+6a5130b2255a05ab9f966a3997082fd8  doc/eng-us/help/dxp-developers/7x-synergy.md
 7d0735ca1168bb24f36f9b162e59d291  doc/eng-us/help/dxp-developers/application-cache-and-redis.md
 3c4da8b43248e99c08e44477f5c67e02  doc/eng-us/help/dxp-developers/building-assets-with-yarn-and-encore.md
 31f685523454f6ed2077a5c87bf58067  doc/eng-us/help/dxp-developers/choosing-dxp-legacy-nexus-or-exponential-6.md
@@ -19740,7 +19740,7 @@ c3c578a466434404ce23d6ec16fc6040  doc/ger-de/hilfe/designer/vorlagen/zeichenkett
 0153881d22db634ff6fc2ea2324ed4e8  doc/ger-de/hilfe/designer/vorlagen/zeilenansicht.md
 441a6781be9dc156e329d86684bdd9fd  doc/ger-de/hilfe/drucken-und-gliederungen.md
 287a4056f94bbbb952f56d670f5cbcea  doc/ger-de/hilfe/dxp-entwickler/7x-synergy-in-ihrem-projekt.md
-756745318b1c55a8d257a87b3c128249  doc/ger-de/hilfe/dxp-entwickler/7x-synergy.md
+91bc74ff3cf00fee5fa116343ac8a785  doc/ger-de/hilfe/dxp-entwickler/7x-synergy.md
 098a86704f30fb1479b9cd16bbee8812  doc/ger-de/hilfe/dxp-entwickler/anwendungs-cache-und-redis.md
 ab2e361793af10c43f84aa43c7250665  doc/ger-de/hilfe/dxp-entwickler/assets-mit-yarn-und-encore-bauen.md
 2c25494ec7d6f2885660f9f2c1dc75fa  doc/ger-de/hilfe/dxp-entwickler/aussagen-die-sie-vermeiden-sollten.md
