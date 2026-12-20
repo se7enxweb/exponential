@@ -90,6 +90,13 @@ The complete steps, with streaming behind Apache or nginx and the checks: the
 [the documentation index](https://github.com/se7enxweb/expai/blob/main/doc/index.md), also shown in the administration
 at `expai/help`.
 
+## Releases of 15 to 20 December 2026
+
+- [v0.0.1.29](https://github.com/se7enxweb/expai/releases/tag/v0.0.1.29) (2026-12-16): Landing pages from a prompt, and the review of machine translations
+- [v0.0.1.30](https://github.com/se7enxweb/expai/releases/tag/v0.0.1.30) (2026-12-16): translation review fixes, review badge, landing page hand-over
+
+Every extension release of that week: [Extension releases of 15 to 20 December 2026](../extension-releases-2026-12.md).
+
 ## Related pages
 
 - [expqueue](expqueue.md), the job queue

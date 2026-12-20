@@ -110,6 +110,7 @@ Installation](../erweiterungen-einer-neuen-installation.md).
 
 ## Verwandte Seiten
 
+- [Releases der Erweiterungen vom 15. bis 20. Dezember 2026](../erweiterungs-releases-2026-12.md)
 - [Was eine neue Installation mitbringt: die Standard-Auslieferung der Extensions](../standard-extension-auslieferung.md)
 - [Extension-Liste: jede Extension sortieren, untersuchen und herunterladen](../extension-liste-und-downloads.md)
 - [Setup > Extensions: Ladereihenfolge und sicheres Speichern](../ladereihenfolge-der-extensions.md)

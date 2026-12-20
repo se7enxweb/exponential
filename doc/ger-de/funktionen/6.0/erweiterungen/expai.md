@@ -95,6 +95,13 @@ Die vollständigen Schritte, mit Streaming hinter Apache oder nginx und den Prü
 [das Dokumentationsverzeichnis](https://github.com/se7enxweb/expai/blob/main/doc/index.md), auch in der
 Administrationsoberfläche unter `expai/help` gezeigt.
 
+## Releases vom 15. bis 20. Dezember 2026
+
+- [v0.0.1.29](https://github.com/se7enxweb/expai/releases/tag/v0.0.1.29) (2026-12-16): Landing pages from a prompt, and the review of machine translations
+- [v0.0.1.30](https://github.com/se7enxweb/expai/releases/tag/v0.0.1.30) (2026-12-16): translation review fixes, review badge, landing page hand-over
+
+Jedes Release einer Erweiterung in dieser Woche: [Releases der Erweiterungen vom 15. bis 20. Dezember 2026](../erweiterungs-releases-2026-12.md).
+
 ## Verwandte Seiten
 
 - [expqueue](expqueue.md), die Auftragswarteschlange

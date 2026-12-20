@@ -158,6 +158,12 @@ The full endpoint list, request and response shapes and error contract are in th
 * **1.3.0**: module views can be served by a persistent PHP worker (Velocity); see
   [Velocity engines](../../../bc/6.0/velocity-engines.md).
 
+## Releases of 15 to 20 December 2026
+
+- [v1.3.47](https://github.com/se7enxweb/explayouts_ui_api/releases/tag/v1.3.47) (2026-12-16): translation endpoints and translation mode in the editor
+
+Every extension release of that week: [Extension releases of 15 to 20 December 2026](../extension-releases-2026-12.md).
+
 ## Related pages
 
 - [explayouts_ui](explayouts_ui.md): the Layouts admin screens that link into the editor

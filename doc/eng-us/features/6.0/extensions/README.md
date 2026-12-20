@@ -108,6 +108,7 @@ their tables come from: [Extensions of a new installation](../extensions-of-a-ne
 
 ## Related pages
 
+- [Extension releases of 15 to 20 December 2026](../extension-releases-2026-12.md)
 - [What a new installation comes with: the default extension distribution](../default-extension-distribution.md)
 - [Extension list: sort, inspect and download any extension](../extension-list-and-downloads.md)
 - [Setup > Extensions: loading order and safe saving](../extension-loading-order.md)
