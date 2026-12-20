@@ -463,12 +463,6 @@ parameters:
 			path: kernel/classes/ezcontentupload.php
 
 		-
-			message: '#^Variable \$includeFile might not be defined\.$#'
-			identifier: variable.undefined
-			count: 1
-			path: kernel/classes/ezdatatype.php
-
-		-
 			message: '#^Undefined variable\: \$sql$#'
 			identifier: variable.undefined
 			count: 1
