@@ -32,17 +32,22 @@ und das Skeleton `se7enxweb/exponential-platform-dxp-skeleton`.
 
 **`require`.** PHP `>=8.3`, `ext-ctype` und `ext-iconv`, dann vier Gruppen:
 
-- die Inhaltspakete (se7enxweb-Forks und Upstream-Pakete `ibexa/*`), gruppiert unter
+- die Inhaltspakete (se7enxweb-Forks; seit v0.0.0.8 kein Upstream-Paket `ibexa/*`), gruppiert unter
   [Was die DXP mitliefert](was-die-dxp-mitliefert-und-was-nicht.md#was-sie-mitliefert);
-- Komponenten und Bundles von Symfony 7.4 (`symfony/framework-bundle`, `symfony/security-bundle`, `symfony/form`,
-  `symfony/mailer`, `symfony/twig-bundle`, `symfony/webpack-encore-bundle` und andere);
+- Symfony 7.4 über [7x Synergy](7x-synergy.md) (`se7enxweb/synergy`, seit v0.0.0.7), das die Komponenten und Bundles
+  von Symfony ersetzt (`symfony/framework-bundle`, `symfony/security-bundle`, `symfony/form`, `symfony/mailer`,
+  `symfony/twig-bundle` und andere); `symfony/webpack-encore-bundle` und die übrigen Pakete, die nicht zu Synergy
+  gehören, bleiben;
 - Doctrine (`doctrine/doctrine-bundle`, `doctrine/doctrine-migrations-bundle`);
 - Werkzeug-Bundles (`lexik/jwt-authentication-bundle`, `overblog/graphiql-bundle`, `knplabs/knp-menu-bundle`,
   `friendsofsymfony/jsrouting-bundle`, `monolog/monolog`, `twig/extra-bundle`).
 
 Mehrere Inhaltspakete werden in einem Entwicklungszweig verlangt (zum Beispiel `~5.0.x-dev`); die se7enxweb-Forks
 werden in getaggten Versionen verlangt, wo es eine gibt (`se7enxweb/admin-ui` `^5.0.5.0`,
-`se7enxweb/exponential-platform-dxp-core` `^5.0.1.0`).
+`se7enxweb/exponential-platform-dxp-core` `^5.0.1.0`). Seit v0.0.0.8 (20. Dezember 2026) wird mit dem Metapaket kein
+Paket `ibexa/*` und kein Netgen-Paket, für das es einen 7x-Fork gibt, installiert. Die anderen Linien des Metapakets
+(v3.0, 4.6, 3.3, 2.5 und die Legacy-Bridge-Linien) stehen unter
+[Die DXP-Linien auf 7x-Paketen](dxp-linien-auf-7x-paketen.md).
 
 **`conflict`.** Bekannte fehlerhafte Versionen, die Composer nie installieren darf, zum Beispiel
 `doctrine/doctrine-bundle` `2.6.3`, `lexik/jwt-authentication-bundle` `2.12.0 || 2.18.0` und

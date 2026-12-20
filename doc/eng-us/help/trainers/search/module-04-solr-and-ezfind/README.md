@@ -38,7 +38,7 @@ and the levers that decide what comes first in the results.
   [Installing from the command line](../../../../install/07-console-install.md)): the extension ships no SQLite
   schema file for its table.
 - An installation made with Composer, which has `se7enxweb/exp_find` in `extension/ezfind` already (older projects:
-  network access to Packagist and GitHub for `composer require se7enxweb/exp_find`).
+  network access to Packagist and GitHub for `composer require se7enxweb/exp_find:^3.0.22`).
 - A Java runtime that starts the Solr bundled in `extension/ezfind/java`. The extension's installation notes name the
   Java version they were written for; rehearse the start on one lab machine with your Java before the class, and
   have a shared Solr ready as a fallback (then learners set `SearchServerURI` and `Url` to it).

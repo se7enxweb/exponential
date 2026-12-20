@@ -54,7 +54,7 @@ each kind of content needs.
 | Deadlines that drive lists | date attributes and fetches | [Choosing datatypes](../../../creators/website-creators/choosing-datatypes.md) |
 | Events with a calendar | the Event and Event calendar classes | [Content model](content-model.md) |
 | Staff profiles in one place, reused | a Person class (`ng_person` ships with the default package) and relations | [Relations and reuse](../../../creators/website-creators/relations-and-reuse.md) |
-| Search across many departments | built-in search or eZ Find with Solr | [Search with eZ Find and Solr](../../../creators/website-creators/search-with-ezfind-and-solr.md) |
+| Search across many departments | built-in search or exp_find with Solr | [Search with exp_find and Solr](../../../creators/website-creators/search-with-ezfind-and-solr.md) |
 | Handbooks in several levels | the Documentation page class (`documentation_page`) | [sevenx_classes](../../../site-packages/sevenx-multisite/sevenx-classes.md) |
 
 ## What belongs in other systems

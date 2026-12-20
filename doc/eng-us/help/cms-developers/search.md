@@ -3,8 +3,8 @@ title: Search
 audience: cms-developer
 category: cms-development
 order: 28
-summary: For CMS developers, how search works on an Exponential site. It covers the built-in engine and Solr through eZ Find, what gets indexed, delayed indexing and cron, the search page and its template, searching from templates and PHP, rebuilding the index and the choices to make per project.
-keywords: search, site search, eZSearchEngine, built-in search, Solr, eZ Find, ezfind, solr.ini, exp:solr, searchable attribute, DelayedIndexing, indexcontent, updatesearchindex, search template, content/search, search fetch, search statistics
+summary: For CMS developers, how search works on an Exponential site. It covers the built-in engine and Solr through exp_find, what gets indexed, delayed indexing and cron, the search page and its template, searching from templates and PHP, rebuilding the index and the choices to make per project.
+keywords: search, site search, eZSearchEngine, built-in search, Solr, exp_find, eZ Find, ezfind, solr.ini, exp:solr, searchable attribute, DelayedIndexing, indexcontent, updatesearchindex, search template, content/search, search fetch, search statistics
 type: help
 ---
 # Search
@@ -26,7 +26,7 @@ relevance tuning, facets or large volumes. The content model decides what is sea
 
 ## Two engines
 
-| | Built-in | Solr through eZ Find |
+| | Built-in | Solr through exp_find |
 |---|---|---|
 | Setting | `site.ini [SearchSettings] SearchEngine=eZSearchEngine` (shipped) | the `ezfind` extension active, with a Solr server |
 | Index lives in | the database | the Solr server |
@@ -34,8 +34,9 @@ relevance tuning, facets or large volumes. The content model decides what is sea
 | In a new installation | yes | installed (`se7enxweb/exp_find`), inactive until enabled |
 
 `settings/solr.ini [SolrSettings] Enabled=false` is shipped; `./console exp:solr status` says whether a Solr is
-configured and answers ([Search backends](../hosting/basics/search-backends.md)). This repository does not state which
-Solr versions eZ Find needs; take that from the extension's own repository.
+configured and answers ([Search backends](../hosting/basics/search-backends.md)). exp_find is new in
+Exponential 6.0.15, included in every installation and not activated by default; release 3.0.21 ships Apache
+Solr 4.10.1 (Java 8) and runs on PHP 7.4 and 8.0 to 8.6 ([exp_find](../../features/6.0/extensions/exp_find.md)).
 
 ## What is indexed
 
@@ -89,7 +90,7 @@ text, a `list` or `tree` fetch is cheaper ([Fetching content in templates](fetch
 ## Searching from PHP
 
 `eZSearch::search( $text, $params )` runs the configured engine, so the same code works with the built-in engine and
-with eZ Find. Check the parameters your engine accepts in its class before relying on them (`kernel/classes/ezsearch.php`,
+with exp_find. Check the parameters your engine accepts in its class before relying on them (`kernel/classes/ezsearch.php`,
 the engine class named by `SearchEngine`).
 
 ## Rebuilding the index
@@ -100,7 +101,7 @@ After an import, a database move, or when results are wrong:
 php bin/php/updatesearchindex.php --clean --allow-root-user
 ```
 
-`--clean` empties the index first. Run it as the site's user, on a large site in a quiet hour. With eZ Find, reindex
+`--clean` empties the index first. Run it as the site's user, on a large site in a quiet hour. With exp_find, reindex
 with the extension's own tools.
 
 ## Choosing for a project
@@ -108,9 +109,9 @@ with the extension's own tools.
 | Need | Choice |
 |---|---|
 | A search box on a small or medium site | the built-in engine |
-| Relevance tuning, facets, spelling suggestions, many languages, large volumes | Solr through eZ Find, after checking the versions it needs |
+| Relevance tuning, facets, spelling suggestions, many languages, large volumes | Solr through exp_find, after checking the versions it needs |
 | Lists filtered by fields, without a search text | fetches, not search |
-| Results sorted best match first in the editor's dialogs | with eZ Find, `ezfind.ini [SearchSettings] SortBy[]` ([The order of search results](../../guides/content-model-and-editing.md#the-order-of-search-results-in-the-editors-dialogs)) |
+| Results sorted best match first in the editor's dialogs | with exp_find, `ezfind.ini [SearchSettings] SortBy[]` ([The order of search results](../../guides/content-model-and-editing.md#the-order-of-search-results-in-the-editors-dialogs)) |
 
 ## Related pages
 

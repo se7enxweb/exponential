@@ -65,8 +65,8 @@ Publikation, die unter zwei Typen aufgeführt wird, erhält einen zweiten Ort.
 ## Eine Liste der Publikationen
 
 Ein Template-Fetch listet die Publication-Objekte unter dem Ordner Publications, die neuesten zuerst, und ein Filter
-über eine Auswahl oder Schlagworte grenzt sie ein (nach Typ, Thema oder Jahr). Mit eZ Find erledigen das Facetten für
-Suchergebnisse ([Suche mit eZ Find und Solr](../../../ersteller/website-ersteller/suche-mit-ezfind-und-solr.md)). Die
+über eine Auswahl oder Schlagworte grenzt sie ein (nach Typ, Thema oder Jahr). Mit exp_find erledigen das Facetten für
+Suchergebnisse ([Suche mit exp_find und Solr](../../../ersteller/website-ersteller/suche-mit-ezfind-und-solr.md)). Die
 Tabelle der Unterelemente in der Administration exportiert dieselbe Liste als CSV für ein Verzeichnis
 ([Inhaltsmodell und Bearbeitung, 5](../../../../anleitungen/inhaltsmodell-und-bearbeitung.md#5-die-tabelle-der-unterelemente)).
 

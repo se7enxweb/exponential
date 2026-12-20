@@ -3730,6 +3730,7 @@
     "funktionen/6.0/erweiterungen/ezprestapi.md": "features/6.0/extensions/ezprestapi.md",
     "funktionen/6.0/erweiterungen/ezprestapiprovider.md": "features/6.0/extensions/ezprestapiprovider.md",
     "funktionen/6.0/erweiterungen/ezstarrating.md": "features/6.0/extensions/ezstarrating.md",
+    "funktionen/6.0/erweiterungen/exp_find.md": "features/6.0/extensions/exp_find.md",
     "funktionen/6.0/erweiterungen/eztags.md": "features/6.0/extensions/eztags.md",
     "funktionen/6.0/erweiterungen/ezupdate.md": "features/6.0/extensions/ezupdate.md",
     "funktionen/6.0/erweiterungen/ezwebin-ezpackage.md": "features/6.0/extensions/ezwebin-ezpackage.md",
@@ -9659,5 +9660,11 @@
     "anleitungen/haproxy/fehlersuche-und-checkliste.md": "guides/haproxy/troubleshooting-and-checklist.md",
     "hilfe/dxp-entwickler/7x-synergy.md": "help/dxp-developers/7x-synergy.md",
     "hilfe/dxp-entwickler/skeleton-v2-0-0-7-und-der-branch-5x.md": "help/dxp-developers/skeleton-v2-0-0-7-and-the-5x-branch.md",
-    "hilfe/dxp-entwickler/7x-synergy-in-ihrem-projekt.md": "help/dxp-developers/7x-synergy-in-your-project.md"
+    "hilfe/dxp-entwickler/7x-synergy-in-ihrem-projekt.md": "help/dxp-developers/7x-synergy-in-your-project.md",
+    "hilfe/dxp-entwickler/dxp-linien-auf-7x-paketen.md": "help/dxp-developers/dxp-lines-on-7x-packages.md",
+    "hilfe/dxp-entwickler/dxp-linien-auf-7x-paketen.md": "help/dxp-developers/dxp-lines-on-7x-packages.md",
+    "hilfe/dxp-entwickler/nexus-6.md": "help/dxp-developers/nexus-6.md",
+    "hilfe/dxp-entwickler/platform-legacy-6.md": "help/dxp-developers/platform-legacy-6.md",
+    "hilfe/dxp-entwickler/plattform-fork-releases-2026-12.md": "help/dxp-developers/platform-fork-releases-2026-12.md",
+    "funktionen/6.0/erweiterungs-releases-2026-12.md": "features/6.0/extension-releases-2026-12.md"
 }

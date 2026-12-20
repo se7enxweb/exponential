@@ -3,15 +3,15 @@ title: Search backends
 audience: hosting, admin
 category: hosting
 order: 190
-summary: The search options a host can offer for Exponential sites: the built-in database search with its limits and delayed indexing, rebuilding the index, the optional Solr search through the eZ Find extension, the exp:solr command and settings/solr.ini, and what each costs to run.
-keywords: search, search backend, eZSearchEngine, built-in search, DelayedIndexing, indexcontent, ezpending_actions, updatesearchindex, Solr, eZ Find, ezfind, solr.ini, exp:solr, SolrSettings, Enabled, Url, BinaryPath, LogSearchStats, personal data, hosting, add-on
+summary: The search options a host can offer for Exponential sites: the built-in database search with its limits and delayed indexing, rebuilding the index, the optional Solr search through the exp_find extension, the exp:solr command and settings/solr.ini, and what each costs to run.
+keywords: search, search backend, eZSearchEngine, built-in search, DelayedIndexing, indexcontent, ezpending_actions, updatesearchindex, Solr, exp_find, eZ Find, ezfind, solr.ini, exp:solr, SolrSettings, Enabled, Url, BinaryPath, LogSearchStats, personal data, hosting, add-on
 type: help
 ---
 # Search backends
 
 This page is for product managers and system administrators at a hosting company who decide whether Exponential sites
 get the built-in search only or an optional Solr search server, and who run either. It answers: how the built-in
-search works and what it needs, when indexing happens, how to rebuild the index, and what Solr through the eZ Find
+search works and what it needs, when indexing happens, how to rebuild the index, and what Solr through the exp_find
 extension involves. Sources: [chapter 10.8](../../../install/10-after-installing.md#108-search-indexing-and-image-handling),
 `settings/site.ini [SearchSettings]`, `settings/solr.ini` and
 [Server control commands](../../../features/6.0/web-server-and-solr-commands.md).
@@ -22,7 +22,7 @@ extension involves. Sources: [chapter 10.8](../../../install/10-after-installing
 2. [The built-in search](#the-built-in-search)
 3. [Delayed indexing and cron](#delayed-indexing-and-cron)
 4. [Rebuilding the index](#rebuilding-the-index)
-5. [Solr through eZ Find](#solr-through-ez-find)
+5. [Solr through exp_find](#solr-through-exp_find)
 6. [The exp:solr command](#the-expsolr-command)
 7. [Offering search in a plan](#offering-search-in-a-plan)
 8. [Checklist](#checklist)
@@ -30,7 +30,7 @@ extension involves. Sources: [chapter 10.8](../../../install/10-after-installing
 
 ## The two options
 
-| | Built-in search | Solr through eZ Find |
+| | Built-in search | Solr through exp_find |
 |---|---|---|
 | Engine | `eZSearchEngine` (`site.ini [SearchSettings] SearchEngine`) | the `ezfind` extension with a Solr server |
 | Index lives in | the site's database | the Solr server |
@@ -73,25 +73,30 @@ After an import, a database move, or when search results are wrong:
 php bin/php/updatesearchindex.php --clean --allow-root-user      # --clean removes the old index first
 ```
 
-Run it as the site's user, and on a large site in a quiet hour. With eZ Find, reindex
+Run it as the site's user, and on a large site in a quiet hour. With exp_find, reindex
 with the extension's own tools ([chapter 14](../../../install/14-migrating-from-4x.md)).
 
-## Solr through eZ Find
+## Solr through exp_find
 
-eZ Find, now exp_find, is the Solr search engine for Exponential, with many more features than the built-in search.
-Every installation has it: `composer.json` requires `se7enxweb/exp_find`, which installs `extension/ezfind`
-([exp_find](https://github.com/se7enxweb/exp_find)). It stays inactive until a site enables it. An older project that
+exp_find (called eZ Find up to release 3.0.20) is the Solr search engine for Exponential, with many more features than
+the built-in search. It is new in Exponential 6.0.15: every default installation has it, and it is not activated by
+default. `composer.json` requires `se7enxweb/exp_find`, which installs `extension/ezfind`
+([exp_find](https://github.com/se7enxweb/exp_find)). An older project that
 does not have it yet adds it with:
 
 ```bash
-composer require se7enxweb/exp_find
+composer require se7enxweb/exp_find:^3.0.22
 php bin/php/ezpgenerateautoloads.php -e
 ```
 
 then `ActiveExtensions[]=ezfind` in `settings/override/site.ini.append.php`, clear the INI cache and restart Velocity
 if it serves the site ([chapter 3.5](../../../install/03-getting-the-code.md#35-extensions-are-composer-packages)).
-This repository does not state which Solr versions eZ Find needs; take that from the extension's own repository
-before offering Solr, rather than assuming it.
+exp_find 3.0.21 runs on PHP 7.4 and 8.0 to 8.6 and ships Apache Solr 4.10.1, which runs on Java 8; a Solr 4.x server
+of your own works with the configuration in `extension/ezfind/java/solr/ezp-default/conf`. Release 3.0.21 adds the
+eztags fields `ezf_df_tags` and `ezf_df_tag_ids` to the schema: copy `schema.xml` to your Solr core, restart Solr
+and reindex. A project that still names `se7enxweb/ezfind` switches with
+`composer remove se7enxweb/ezfind && composer require se7enxweb/exp_find:^3.0.22`
+([exp_find](../../../features/6.0/extensions/exp_find.md)).
 
 `settings/solr.ini` tells the installation where Solr is. Solr is off until switched on:
 
@@ -152,7 +157,7 @@ Options a host can choose from:
 
 ## Checklist
 
-- [ ] Every site knows its engine: `SearchEngine` and, for eZ Find, `[SolrSettings] Enabled`.
+- [ ] Every site knows its engine: `SearchEngine` and, for exp_find, `[SolrSettings] Enabled`.
 - [ ] Cron runs the default part where `DelayedIndexing` is on.
 - [ ] `LogSearchStats` off unless a customer asked for it.
 - [ ] Solr's memory, disk and backups planned when offered.

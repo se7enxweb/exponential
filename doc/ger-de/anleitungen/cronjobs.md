@@ -89,7 +89,7 @@ Extensions an ihn anhängen.
 Eines davon, `hide.php`, verbirgt Inhalte, deren Datum verstrichen ist: für jede Klasse in `content.ini [HideSettings]
 HideDateAttributeList[]` (Klassenbezeichner und Datumsattribut) unterhalb der Knoten von `RootNodeList[]`. Es verbirgt jeden
 Knoten so, wie es **Verbergen** in der Administration tut, und benachrichtigt auch die Suchmaschine, sodass verborgene Inhalte in
-Suchmaschinen, die die Sichtbarkeit in ihrem Index führen (eZ Find, Solr), nicht mehr gefunden werden; die eingebaute Suchmaschine prüft die
+Suchmaschinen, die die Sichtbarkeit in ihrem Index führen (exp_find, Solr), nicht mehr gefunden werden; die eingebaute Suchmaschine prüft die
 Sichtbarkeit bei der Suche. Das Cache-Ereignis, das es sendet (`content/cache`), übergibt den Listenern die Knoten-IDs und die
 Objekt-IDs, sodass ein Listener, der einen HTTP-Cache nach Objekt bereinigt, sie findet. Mit Dank an Mugo Web (LoveStack,
 Commits `3298b53584`, `89a5a73877`).

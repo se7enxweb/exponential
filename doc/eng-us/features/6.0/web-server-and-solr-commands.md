@@ -106,7 +106,8 @@ search server is running. (A docblock alias `exp:search` exists but is not resol
 | `local` | `BinaryPath` names a modern Solr's `bin/solr`, or the Solr directory holding it | Runs `bin/solr start -p <Port> [-s <DataDir>]`, `bin/solr stop -p <Port>`. |
 | `bundled` | `BinaryPath` names a `start.jar` or a directory holding one, or `Url` and `BinaryPath` are both empty and `extension/ezfind/java/start.jar` exists | The Jetty layout of the Solr 4.10.1 shipped with ezfind, which has no `bin/solr`. `start` runs `java -Djetty.port=<Port> -DSTOP.PORT=<StopPort> -DSTOP.KEY=<StopKey> -Dsolr.solr.home=<java dir>/solr -jar start.jar` from the `java` directory in the background, with the pid in `RunDir/solr.pid` and the output in `LogDir/solr.log`; `stop` sends the stop key (`java -jar start.jar --stop`), then SIGTERM to the pid if the port is still open. |
 
-ezfind itself reaches Solr through `[SolrBase] SearchServerURI` in its own
+ezfind (exp_find, `se7enxweb/exp_find`, included in every 6.0.15 installation and not activated by default;
+[exp_find](extensions/exp_find.md)) reaches Solr through `[SolrBase] SearchServerURI` in its own
 `solr.ini` (for the bundled Solr: `http://127.0.0.1:8983/solr/ezp-default`);
 point it at the same Solr as `[SolrSettings]`.
 

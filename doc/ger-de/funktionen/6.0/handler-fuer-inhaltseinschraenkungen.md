@@ -251,7 +251,7 @@ ohnehin die Datenbank lesen, und es wird keine Sitzung des anderen Benutzers erz
 
 ## Suchen
 
-Eine Suchmaschine, die selbst nach den Richtlinien des Benutzers filtert, etwa eZ Find mit Solr, führt das SQL der
+Eine Suchmaschine, die selbst nach den Richtlinien des Benutzers filtert, etwa exp_find mit Solr, führt das SQL der
 Fetches nicht aus. Ein Handler, der zusätzlich `ezpContentLimitationSolrHandler` implementiert, liefert dafür den
 Filter:
 
@@ -285,7 +285,7 @@ der auf kein Dokument passt: ohne Handler, für einen Handler, der die Schnittst
   Feld ist ein Name aus Buchstaben, Ziffern und `_`, die Werte sind Skalare in UTF-8 und nicht leer, `not` ist ein
   Boolean, falls angegeben. Keine Werte passen auf nichts (mit `'not' => true`: auf alles).
 
-Die Such-Extension darf die Richtlinie nicht weglassen, statt `DENY_SOLR` zu verknüpfen: eZ Find filtert überhaupt
+Die Such-Extension darf die Richtlinie nicht weglassen, statt `DENY_SOLR` zu verknüpfen: exp_find filtert überhaupt
 nicht, wenn keine Richtlinie übrig bleibt, sodass ein Benutzer, dessen einzige Richtlinie eine solche Einschränkung hat,
 alles finden würde.
 
@@ -300,7 +300,7 @@ alles finden würde.
   View-Cache-Schlüssel oder einen für die geschützten Klassen abgeschalteten View-Cache.
 - Eine Suchmaschine, die ihren eigenen Berechtigungsfilter baut, fragt den Handler nur, wenn der Handler
   `ezpContentLimitationSolrHandler` implementiert und die Such-Extension `ezpContentLimitation::solrFilter()` aufruft
-  (siehe [Suchen](#suchen)). eZ Find in der veröffentlichten Fassung lässt eine Einschränkung, die es nicht kennt,
+  (siehe [Suchen](#suchen)). exp_find in der veröffentlichten Fassung lässt eine Einschränkung, die es nicht kennt,
   aus der Richtlinie weg: Solange es `solrFilter()` nicht aufruft, zeigt eine Suche einem Benutzer mit einer solchen
   Richtlinie mehr, als die Richtlinie erlaubt. Deaktivieren Sie für solche Benutzer die Suche, oder halten Sie die
   durch die Einschränkung geschützten Inhalte aus dem Index heraus, bis die Such-Extension angepasst ist.

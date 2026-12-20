@@ -50,7 +50,7 @@ Sie sehen nur, was Sie öffnen dürfen. Die eingegebenen Wörter sind hervorgeho
 
 Für Administratoren: Die Gruppen, ihre Reihenfolge, wie viele Einträge jede zeigt und die Zahl der Zeichen, bevor sich
 die Liste öffnet, stehen in `admininterface.ini` `[SearchSuggestSettings]`; `Enabled=false` schaltet die Vorschläge
-ab. Die Liste füllt die Ansicht `content/suggest`, die die Suchmaschine der Site verwendet (eZ Find, wenn es
+ab. Die Liste füllt die Ansicht `content/suggest`, die die Suchmaschine der Site verwendet (exp_find, wenn es
 installiert und aktiv ist, sonst die eingebaute Suche). Sie braucht die Richtlinie `content/read`: Eine Rolle ohne sie
 erhält keine Vorschläge, auch nicht die Seiten der Administration. Ein Wort wird schon gefunden, während es noch
 getippt wird („Oste“ findet „Ostern“), nur mit `site.ini` `[SearchSettings] EnableWildcard=true` (oder
@@ -103,7 +103,7 @@ Markieren Sie Treffer und klicken Sie auf **Ausgewählte bearbeiten**, um mehrer
 bearbeiten. Eine PDF-Datei listet die Seiten auf, die die Wörter enthalten, wenn die Tiefensuche für Dokumente
 installiert ist.
 
-Was die Filter können, hängt von der Suchmaschine ab. Mit eZ Find sind alle da, mit Zahlen neben den Inhaltstypen,
+Was die Filter können, hängt von der Suchmaschine ab. Mit exp_find sind alle da, mit Zahlen neben den Inhaltstypen,
 Sektionen und Sprachen. Mit der eingebauten Suche gibt es kein **Eines der Wörter**, kein **Geändert**, keinen
 **Eigentümer**, keine **Sprache**, keine Zahlen und keine Sortierung nach Relevanz, und eine Suche braucht Wörter.
 
@@ -152,7 +152,7 @@ Auf einer Site mit einem eigenen Teil des Baums (etwa /bold) werden nur die Seit
 Die Suchseite der Site arbeitet wie die der Administration: Suchwörter und Filter stehen in der Adresse
 (`/content/search/(text)/ostern/(class)/16`), eine Suche lässt sich also als Lesezeichen speichern und weitergeben.
 Eine Filterleiste neben den Ergebnissen grenzt die Suche nach Inhaltstyp ein und ändert die Sortierung. Jeder aktive
-Filter steht als Chip über den Ergebnissen; ein Klick darauf entfernt ihn. Ist eZ Find die Suchmaschine, bietet
+Filter steht als Chip über den Ergebnissen; ein Klick darauf entfernt ihn. Ist exp_find die Suchmaschine, bietet
 „Meinten Sie“ dieselbe Suche mit korrigierten Wörtern an. Ein alter Link der Form `/content/search?SearchText=...`
 öffnet die leere Suchseite.
 

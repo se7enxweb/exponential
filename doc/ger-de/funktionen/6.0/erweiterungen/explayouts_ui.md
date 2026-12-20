@@ -153,6 +153,12 @@ Die Übersichten der Komponentennutzung und der gemeinsamen Layouts lesen auch a
 Aggregat, die der Treiber nicht übersetzen kann, wurden durch Lesezugriffe ersetzt, die in PHP zugeordnet werden, sodass
 Bildschirme, die früher nichts zeigten, jetzt die 49 Komponenten und die echten Anzahlen der Verweise zeigen.
 
+## Releases vom 15. bis 20. Dezember 2026
+
+- [v1.3.39](https://github.com/se7enxweb/explayouts_ui/releases/tag/v1.3.39) (2026-12-16): Language limitation on the edit policy
+
+Jedes Release einer Erweiterung in dieser Woche: [Releases der Erweiterungen vom 15. bis 20. Dezember 2026](../erweiterungs-releases-2026-12.md).
+
 ## Verwandte Seiten
 
 - [explayouts_ui_api: der Editor](explayouts_ui_api.md)

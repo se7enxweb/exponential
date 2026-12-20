@@ -4,7 +4,7 @@ audience: press
 category: press-media
 order: 66
 summary: Ein Themenbeitrag über die Suche in Exponential - die eingebaute Suchmaschine, Solr als Option, der Inhaltsfinder für IDs und Pfade, die gehärtete Suche der Administration und die Sofortsuche der Hilfe - mit druckbaren Fakten, Quellen und den Aussagen, die Sie vermeiden sollten.
-keywords: Thema, Suche, eingebaute Suchmaschine, Solr, eZ Find, Inhaltsfinder, Suche der Administration, Suche der Hilfe, Presse, story, search, built-in search engine, content finder, administration search, help search, press
+keywords: Thema, Suche, eingebaute Suchmaschine, Solr, exp_find, eZ Find, Inhaltsfinder, Suche der Administration, Suche der Hilfe, Presse, story, search, built-in search engine, content finder, administration search, help search, press
 type: help
 ---
 # Thema: Suche

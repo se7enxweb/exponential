@@ -594,12 +594,12 @@ mit einem Zeilenumbruch wird mit einer Warnung weggelassen.
 #### L30 — Die Reihenfolge der Suchergebnisse in den Dialogen der Redakteure
 
 Für **Administratoren**. Die Suche von ezjscore (verwendet von den Dialogen zum Einbetten und Verlinken des Editors und
-von der Relationssuche) sortiert Ergebnisse von eZ Find nach den Sucheinstellungen, statt immer das Neueste zuerst.
+von der Relationssuche) sortiert Ergebnisse von exp_find nach den Sucheinstellungen, statt immer das Neueste zuerst.
 
 | | |
 |---|---|
 | Einstellungen | `ezfind.ini [SearchSettings] SortBy[]`; ezjscore liefert `SortBy[published]=desc` aus, die Reihenfolge, die es schon immer verwendet hat |
-| Neue Installation und Upgrade | unveränderte Reihenfolge; ohne eZ Find oder die Einstellung bleibt die Reihenfolge Neuestes zuerst |
+| Neue Installation und Upgrade | unveränderte Reihenfolge; ohne exp_find oder die Einstellung bleibt die Reihenfolge Neuestes zuerst |
 | Test | `extension/ezjscore/ezjscServerFunctionsJsSearchSortByTest.php` |
 | LoveStack | [`3d2d337b0d`](https://github.com/mugoweb/ezpublish-legacy/commit/3d2d337b0dd44de0be91fc703f21dbd96622f35e), [`3af1ec3aee`](https://github.com/mugoweb/ezpublish-legacy/commit/3af1ec3aeef93ae9da652c13828ccdc92513302d) (2025) |
 | Anleitung | [Die Reihenfolge der Suchergebnisse](../../anleitungen/inhaltsmodell-und-bearbeitung.md#die-reihenfolge-der-suchergebnisse-in-den-dialogen-des-editors) |

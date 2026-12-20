@@ -24,7 +24,7 @@ This page is for the documentation lead, the technical writers and the product o
 | Pages in a clear hierarchy | The content tree and container classes; the demonstration installation has a *Documentation page* class | [Structuring the content tree](../../creators/website-creators/structuring-the-content-tree.md) |
 | Review before release | Drafts, approval workflows, object states | [Approvals and review](../day-to-day/approvals-and-review.md), [Object states](../../../guides/object-states.md) |
 | Knowing what a page said before | Version control | [Publishing and versions](../../publishing-and-versions.md) |
-| Answers found fast | The built in search engine, or Solr through eZ Find where installed | [Site search](../../creators/website-creators/site-search.md), [Search with eZ Find and Solr](../../creators/website-creators/search-with-ezfind-and-solr.md) |
+| Answers found fast | The built in search engine, or Solr through exp_find where installed | [Site search](../../creators/website-creators/site-search.md), [Search with exp_find and Solr](../../creators/website-creators/search-with-ezfind-and-solr.md) |
 | The same page in several languages | Translations of every item | [Languages](../../languages.md), [Translation routine](../day-to-day/translation-routine.md) |
 | Printable manuals | The PDF export (**Setup > PDF export**) | [PDF export](../../../features/6.0/pdf-export.md) |
 | Links that do not break | URL aliases and redirects, link checks | [URLs, redirects and moved pages](../day-to-day/urls-redirects-and-moved-pages.md) |

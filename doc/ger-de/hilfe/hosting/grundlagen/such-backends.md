@@ -3,8 +3,8 @@ title: Such-Backends
 audience: hosting, admin
 category: hosting
 order: 190
-summary: Die Suchoptionen, die ein Hoster für Exponential-Websites anbieten kann - die eingebaute Datenbanksuche mit ihren Grenzen und der verzögerten Indizierung, der Neuaufbau des Index, die optionale Solr-Suche über die Erweiterung eZ Find, der Befehl exp:solr und settings/solr.ini, und was der Betrieb jeweils kostet.
-keywords: Suche, Such-Backend, eZSearchEngine, eingebaute Suche, DelayedIndexing, indexcontent, ezpending_actions, updatesearchindex, Solr, eZ Find, ezfind, solr.ini, exp:solr, SolrSettings, Enabled, Url, BinaryPath, LogSearchStats, personenbezogene Daten, Hosting, Zusatzoption, search, search backend, built-in search, personal data, hosting, add-on
+summary: Die Suchoptionen, die ein Hoster für Exponential-Websites anbieten kann - die eingebaute Datenbanksuche mit ihren Grenzen und der verzögerten Indizierung, der Neuaufbau des Index, die optionale Solr-Suche über die Erweiterung exp_find, der Befehl exp:solr und settings/solr.ini, und was der Betrieb jeweils kostet.
+keywords: Suche, Such-Backend, eZSearchEngine, eingebaute Suche, DelayedIndexing, indexcontent, ezpending_actions, updatesearchindex, Solr, exp_find, eZ Find, ezfind, solr.ini, exp:solr, SolrSettings, Enabled, Url, BinaryPath, LogSearchStats, personenbezogene Daten, Hosting, Zusatzoption, search, search backend, built-in search, personal data, hosting, add-on
 type: help
 ---
 # Such-Backends
@@ -12,7 +12,7 @@ type: help
 Diese Seite ist für Produktmanager und Systemadministratoren bei einem Hosting-Anbieter, die entscheiden, ob
 Exponential-Websites nur die eingebaute Suche oder einen optionalen Solr-Suchserver bekommen, und die das eine oder das
 andere betreiben. Sie beantwortet: wie die eingebaute Suche funktioniert und was sie braucht, wann indiziert wird, wie
-Sie den Index neu aufbauen und was Solr über die Erweiterung eZ Find umfasst. Quellen:
+Sie den Index neu aufbauen und was Solr über die Erweiterung exp_find umfasst. Quellen:
 [Kapitel 10.8](../../../installation/10-nach-der-installation.md#108-suchindex-und-bildverarbeitung),
 `settings/site.ini [SearchSettings]`, `settings/solr.ini` und
 [Befehle zur Serversteuerung](../../../funktionen/6.0/befehle-fuer-webserver-und-solr.md).
@@ -23,7 +23,7 @@ Sie den Index neu aufbauen und was Solr über die Erweiterung eZ Find umfasst. Q
 2. [Die eingebaute Suche](#die-eingebaute-suche)
 3. [Verzögerte Indizierung und Cron](#verzögerte-indizierung-und-cron)
 4. [Den Index neu aufbauen](#den-index-neu-aufbauen)
-5. [Solr über eZ Find](#solr-über-ez-find)
+5. [Solr über exp_find](#solr-über-exp_find)
 6. [Der Befehl exp:solr](#der-befehl-expsolr)
 7. [Suche in einem Tarif anbieten](#suche-in-einem-tarif-anbieten)
 8. [Checkliste](#checkliste)
@@ -31,7 +31,7 @@ Sie den Index neu aufbauen und was Solr über die Erweiterung eZ Find umfasst. Q
 
 ## Die zwei Optionen
 
-| | Eingebaute Suche | Solr über eZ Find |
+| | Eingebaute Suche | Solr über exp_find |
 |---|---|---|
 | Engine | `eZSearchEngine` (`site.ini [SearchSettings] SearchEngine`) | die Erweiterung `ezfind` mit einem Solr-Server |
 | Der Index liegt in | der Datenbank der Website | dem Solr-Server |
@@ -75,25 +75,30 @@ Nach einem Import, einem Datenbankumzug oder wenn Suchergebnisse falsch sind:
 php bin/php/updatesearchindex.php --clean --allow-root-user      # --clean removes the old index first
 ```
 
-Führen Sie es als Benutzer der Website aus, und auf einer großen Website in einer ruhigen Stunde. Mit eZ Find indizieren
+Führen Sie es als Benutzer der Website aus, und auf einer großen Website in einer ruhigen Stunde. Mit exp_find indizieren
 Sie mit den eigenen Werkzeugen der Erweiterung neu ([Kapitel 14](../../../installation/14-migration-von-4x.md)).
 
-## Solr über eZ Find
+## Solr über exp_find
 
-eZ Find, heute exp_find, ist die Solr-Suchmaschine für Exponential, mit viel mehr Funktionen als die eingebaute Suche.
-Jede Installation hat es: `composer.json` verlangt `se7enxweb/exp_find`, das `extension/ezfind` installiert
-([exp_find](https://github.com/se7enxweb/exp_find)). Es bleibt inaktiv, bis eine Website es einschaltet. Ein älteres
+exp_find (bis Release 3.0.20 eZ Find genannt) ist die Solr-Suchmaschine für Exponential, mit viel mehr Funktionen als
+die eingebaute Suche. Es ist neu in Exponential 6.0.15: Jede Standardinstallation hat es, und es ist nicht
+standardmäßig aktiviert. Die `composer.json` verlangt `se7enxweb/exp_find`, das `extension/ezfind` installiert
+([exp_find](https://github.com/se7enxweb/exp_find)). Ein älteres
 Projekt, das es noch nicht hat, fügt es so hinzu:
 
 ```bash
-composer require se7enxweb/exp_find
+composer require se7enxweb/exp_find:^3.0.22
 php bin/php/ezpgenerateautoloads.php -e
 ```
 
 dann `ActiveExtensions[]=ezfind` in `settings/override/site.ini.append.php`, leeren Sie den INI-Cache und starten Sie
 Velocity neu, wenn er die Website ausliefert ([Kapitel 3.5](../../../installation/03-den-code-beschaffen.md#35-extensions-sind-composer-pakete)).
-Dieses Repository gibt nicht an, welche Solr-Versionen eZ Find braucht; entnehmen Sie das dem eigenen Repository der
-Erweiterung, bevor Sie Solr anbieten, statt es anzunehmen.
+exp_find 3.0.21 läuft mit PHP 7.4 und 8.0 bis 8.6 und liefert Apache Solr 4.10.1 mit, das unter Java 8 läuft; ein
+eigener Solr-4.x-Server funktioniert mit der Konfiguration aus `extension/ezfind/java/solr/ezp-default/conf`. Release
+3.0.21 ergänzt das Schema um die eztags-Felder `ezf_df_tags` und `ezf_df_tag_ids`: Kopieren Sie `schema.xml` in Ihren
+Solr-Core, starten Sie Solr neu und indizieren Sie neu. Ein Projekt, das noch `se7enxweb/ezfind` nennt, wechselt mit
+`composer remove se7enxweb/ezfind && composer require se7enxweb/exp_find:^3.0.22`
+([exp_find](../../../funktionen/6.0/erweiterungen/exp_find.md)).
 
 `settings/solr.ini` sagt der Installation, wo Solr ist. Solr ist aus, bis es eingeschaltet wird:
 
@@ -154,7 +159,7 @@ Optionen, aus denen ein Hoster wählen kann:
 
 ## Checkliste
 
-- [ ] Jede Website kennt ihre Engine: `SearchEngine` und, für eZ Find, `[SolrSettings] Enabled`.
+- [ ] Jede Website kennt ihre Engine: `SearchEngine` und, für exp_find, `[SolrSettings] Enabled`.
 - [ ] Cron führt den Standard-Teil aus, wo `DelayedIndexing` an ist.
 - [ ] `LogSearchStats` aus, es sei denn, ein Kunde hat darum gebeten.
 - [ ] Speicher, Festplatte und Backups von Solr geplant, wenn es angeboten wird.

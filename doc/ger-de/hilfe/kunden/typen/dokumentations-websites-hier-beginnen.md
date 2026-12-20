@@ -25,7 +25,7 @@ Dokumentation einstehen.
 | Seiten in einer klaren Hierarchie | Der Inhaltsbaum und Container-Klassen; die Demo-Installation hat eine Klasse *Documentation page* | [Den Inhaltsbaum strukturieren](../../ersteller/website-ersteller/den-inhaltsbaum-strukturieren.md) |
 | Prüfung vor der Freigabe | Entwürfe, Freigabe-Workflows, Objektzustände | [Freigabe und Prüfung](../alltag/freigabe-und-pruefung.md), [Objektzustände](../../../anleitungen/objektzustaende.md) |
 | Wissen, was eine Seite vorher gesagt hat | Versionskontrolle | [Veröffentlichen und Versionen](../../veroeffentlichen-und-versionen.md) |
-| Antworten schnell finden | Die eingebaute Suchmaschine, oder Solr über eZ Find, wo installiert | [Website-Suche](../../ersteller/website-ersteller/suche-auf-der-website.md), [Suche mit eZ Find und Solr](../../ersteller/website-ersteller/suche-mit-ezfind-und-solr.md) |
+| Antworten schnell finden | Die eingebaute Suchmaschine, oder Solr über exp_find, wo installiert | [Website-Suche](../../ersteller/website-ersteller/suche-auf-der-website.md), [Suche mit exp_find und Solr](../../ersteller/website-ersteller/suche-mit-ezfind-und-solr.md) |
 | Dieselbe Seite in mehreren Sprachen | Übersetzungen jedes Elements | [Sprachen](../../sprachen.md), [Übersetzungsroutine](../alltag/uebersetzungsroutine.md) |
 | Druckbare Handbücher | Der PDF-Export (**Setup > PDF export**) | [PDF-Export](../../../funktionen/6.0/pdf-export.md) |
 | Links, die nicht kaputtgehen | URL-Aliase und Weiterleitungen, Linkprüfungen | [URLs, Weiterleitungen und verschobene Seiten](../alltag/urls-weiterleitungen-und-verschobene-seiten.md) |

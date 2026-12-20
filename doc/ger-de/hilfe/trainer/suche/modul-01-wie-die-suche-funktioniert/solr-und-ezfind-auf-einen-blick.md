@@ -4,7 +4,7 @@ audience: trainer, admin, developer
 category: training
 order: 13
 summary: Die Teilnehmenden beschreiben, was die optionale Erweiterung ezfind und ein Solr-Server einer Installation hinzufügen, welche Teile beteiligt sind und wie eine Installation zeigt, welche Suchmaschine sie verwendet. 25 Minuten.
-keywords: suchkurs, Solr, ezfind, eZ Find, ezsolr, solr.ini, exp:solr, relevanz, facetten, optionaler suchserver, search course, relevance, facets, optional search server
+keywords: suchkurs, Solr, ezfind, exp_find, eZ Find, ezsolr, solr.ini, exp:solr, relevanz, facetten, optionaler suchserver, search course, relevance, facets, optional search server
 type: help
 ---
 # Lektion 1.3: Solr und ezfind auf einen Blick
@@ -138,7 +138,7 @@ Verwenden Sie Ihre eigene Schulungsinstallation und ein Terminal in ihrem Wurzel
    ist.
 4. Es heftet ein ausgewähltes Objekt für eine bestimmte Suchanfrage unter die allerersten Ergebnisse.
 5. Im eigenen Repository der Erweiterung; dieses Repository gibt es nicht an
-   ([Such-Backends](../../../hosting/grundlagen/such-backends.md#solr-über-ez-find)).
+   ([Such-Backends](../../../hosting/grundlagen/such-backends.md#solr-über-exp_find)).
 
 </details>
 

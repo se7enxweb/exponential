@@ -69,7 +69,7 @@ attribute's content has the original file name, size and MIME type ([Files and d
 ## Searching inside files
 
 `settings/binaryfile.ini` has handlers that extract text from PDF and Word files for the search index
-(`[PDFHandlerSettings]`, `[WordHandlerSettings]`), using external programs you install; with eZ Find and Solr, file
+(`[PDFHandlerSettings]`, `[WordHandlerSettings]`), using external programs you install; with exp_find and Solr, file
 contents can be indexed too. Without them, only the name and description are searched: write a good description.
 
 ## Related pages

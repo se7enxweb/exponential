@@ -172,7 +172,7 @@ Verwenden Sie Ihre Schulungsinstallation aus Modul 3. Ersetzen Sie `http://127.0
 ## Weiterführende Informationen
 
 - [Links auf Inhalte einer anderen Website einer Multisite-Installation](../../../../funktionen/6.0/websiteuebergreifende-links-im-multisite.md).
-- [Suche mit eZ Find und Solr](../../../ersteller/website-ersteller/suche-mit-ezfind-und-solr.md) und
+- [Suche mit exp_find und Solr](../../../ersteller/website-ersteller/suche-mit-ezfind-und-solr.md) und
   [Website-Suche](../../../ersteller/website-ersteller/suche-auf-der-website.md): wenn Suchergebnisse websiteübergreifend
   verlinken.
 - [Caches](../../../../anleitungen/caches.md): der Template- und der Inhalts-Cache.

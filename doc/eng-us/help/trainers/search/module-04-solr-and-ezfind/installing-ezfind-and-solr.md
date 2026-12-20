@@ -43,12 +43,12 @@ After this lesson, learners can:
 ### How to present it
 
 Source: [Search with ezfind and Solr](../../../creators/website-creators/search-with-ezfind-and-solr.md#switching-it-on),
-[Search backends](../../../hosting/basics/search-backends.md#solr-through-ez-find), and the extension's own
+[Search backends](../../../hosting/basics/search-backends.md#solr-through-exp_find), and the extension's own
 `extension/ezfind/doc/INSTALL.md` once installed.
 
 1. **The package** (2 minutes). ezfind is the Composer package `se7enxweb/exp_find`, required by the installation's
    `composer.json`, so it is already in `extension/ezfind` (an older project adds it with
-   `composer require se7enxweb/exp_find`), then `php bin/php/ezpgenerateautoloads.php -e`.
+   `composer require se7enxweb/exp_find:^3.0.22`), then `php bin/php/ezpgenerateautoloads.php -e`.
 2. **Activation** (2 minutes). `ActiveExtensions[]=ezfind` in `settings/override/site.ini.append.php`. Its own
    `site.ini.append.php` then sets `SearchEngine=ezsolr`. The extension's notes ask for it to be listed before
    design extensions whose templates it should override.
@@ -88,7 +88,7 @@ Use your own training installation on MySQL or PostgreSQL (for example installed
 `php bin/php/console exp:install --apply --db=mysql`, see [Installing from the command line](../../../../install/07-console-install.md)),
 and two terminals in its root. Add `--allow-root-user` only if you work as root.
 
-1. Check the package (an older project without it: `composer require se7enxweb/exp_find`):
+1. Check the package (an older project without it: `composer require se7enxweb/exp_find:^3.0.22`):
 
    ```bash
    composer show se7enxweb/exp_find

@@ -157,6 +157,12 @@ Die vollständige Liste der Endpunkte, die Formen von Anfragen und Antworten sow
 * **1.3.0**: Modulansichten können von einem persistenten PHP-Worker (Velocity) ausgeliefert werden; siehe
   [Velocity-Engines](../../../bc/6.0/velocity-engines.md).
 
+## Releases vom 15. bis 20. Dezember 2026
+
+- [v1.3.47](https://github.com/se7enxweb/explayouts_ui_api/releases/tag/v1.3.47) (2026-12-16): translation endpoints and translation mode in the editor
+
+Jedes Release einer Erweiterung in dieser Woche: [Releases der Erweiterungen vom 15. bis 20. Dezember 2026](../erweiterungs-releases-2026-12.md).
+
 ## Verwandte Seiten
 
 - [explayouts_ui](explayouts_ui.md): die Admin-Seiten von Layouts, die in den Editor verlinken

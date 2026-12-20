@@ -29,7 +29,8 @@ nine different distributions" (`README.md`, "What is Exponential Platform?"). Th
 | Exponential Platform Legacy 5.0.x, 4.6.x, 3.3.x, 2.5.x | "Dual Kernel Symfony CMS which also includes a full copy of Exponential 6" |
 | Exponential Platform 3.2.9 | "Symfony only CMS" |
 | Exponential Platform Nexus 1.3.0.x | The current Nexus line: Platform v5 (DXP 5 OSS) on Symfony 7.4 with Exponential Platform Layouts 2 and SQLite as the zero-configuration default; since 1.3.0.12 (18 December 2026) a dual kernel line with the Exponential 6 kernel through Legacy Bridge 5 and the v5 database translator ([Nexus dual kernel](../../dxp-developers/nexus-dual-kernel/README.md)) |
-| Exponential Platform Nexus 1.2.0.x, 1.1.0.x, 1.0.0.x | Platform v4.x, v3.x and v2.5.x dual kernel lines, each with a full copy of Exponential 6 |
+| Exponential Platform Nexus 6 (v6.0.0.0) | Nexus on Exponential Platform DXP v3.0, Symfony 8 through 7x Synergy 8 and Exponential Platform Layouts 2.0, with the Exponential 6 kernel through Legacy Bridge 6 on one database ([Nexus 6](../../dxp-developers/nexus-6.md)) |
+| Exponential Platform Nexus 1.2.0.x, 1.1.0.x, 1.0.0.x | Platform v4.x, v3.x and v2.5.x dual kernel lines, each with a full copy of Exponential 6; newest v1.2.0.11, v1.1.0.16 and 1.0.0.15, on 7x packages |
 
 ## Dual kernel: Legacy and Nexus
 
@@ -56,18 +57,24 @@ As of the releases of 18 December 2026 ([release notes](../../dxp-developers/nex
 
 | Line | PHP |
 |---|---|
-| Exponential Platform Nexus 1.3.0.x (1.3.0.12, dual kernel) | 8.4 to 8.6 |
+| Exponential Platform Nexus 6 (v6.0.0.0, dual kernel) | 8.4 to 8.6 |
+| Exponential Platform Nexus 1.3.0.x (1.3.0.16, dual kernel, on DXP v0.0.0.8 and 7x Synergy 7.4) | 8.4 to 8.6 |
+| Exponential Platform Nexus 1.2.0.x (v1.2.0.11), 1.1.0.x (v1.1.0.16), 1.0.0.x (1.0.0.15) | 8.2 to 8.6, 8.0 to 8.6, 8.1 to 8.6 |
 | Nexus v5 starter | 8.4 or newer |
 | Exponential Platform DXP v3.0 (skeleton `6.x`, metapackage `6.0`, Platform 6 on Symfony 8; [DXP v3.0](../../dxp-developers/dxp-v3/README.md)) | 8.4 to 8.7 |
-| Exponential Platform DXP v5 (metapackage v0.0.0.6, skeleton v2.0.0.8, the DXP starter 1.x); DXP v3.0: metapackage v6.0.0.1, skeleton v3.0.0.0, starter 2.0.0.0 | 8.3 or newer |
-| Platform core 5.1 (`se7enxweb/exponential-platform-dxp-core` v5.1.2) | 8.3 to 8.6 |
-| Exponential Platform DXP 4.6 lines | tested on 8.0 to 8.6 (the 4.6 skeleton accepts 7.4 to 8.6) |
+| Exponential Platform DXP v3.0: metapackage v6.0.0.2 (7x Synergy 8.2), skeleton v3.0.0.1, starter 2.0.0.0 | 8.4 to 8.7 |
+| Exponential Platform DXP v5 (metapackage v0.0.0.8, 7x packages only on 7x Synergy 7.4; skeleton v2.0.0.10; the DXP starter 1.x) | 8.3 to 8.7 |
+| Platform core (`se7enxweb/exponential-platform-dxp-core`) 6.0.0.4, 5.1.4, 4.6.33.1 | 8.4 to 8.7, 8.3 to 8.6, as DXP 4.6 |
+| Exponential Platform DXP 4.6 (metapackage v4.6.33.1 on 7x Synergy 5.4, v4 skeleton v1.0.0.6; with Legacy Bridge: v1.2.0.0) | 7.4 to 8.7 (tested 7.4 to 8.6) |
+| Exponential Platform DXP 3.3 (v3.3.44.2) and 2.5 (v2.5.32.2) on 7x packages | as their packages; 2.5: 7.4 and 8.x |
+| Exponential Platform DXP v3.0 with Legacy Bridge (v1.5.0.0) | 8.4 to 8.7 |
 | `se7enxweb/site-bundle` 5.1.x (Nexus 1.3) | 8.4 or newer |
 | `se7enxweb/site-bundle` 5.0.x (Platform Legacy 5) | 8.3 |
 | `se7enxweb/legacy-bridge` 5.x (v5.0.15) | `^8.4` |
 | `se7enxweb/legacy-bridge` 4.x (v4.0.0.8, DXP 4.6 with the Legacy Bridge) | `^8.0`, with a session handler for PHP 8.6 |
 
-The older Nexus lines are on [Distributions](../../../DISTRIBUTIONS.md#5-exponential-platform-nexus).
+The older Nexus lines are on [Distributions](../../../DISTRIBUTIONS.md#5-exponential-platform-nexus); every DXP line
+with the version to require is on [The DXP lines on 7x packages](../../dxp-developers/dxp-lines-on-7x-packages.md).
 
 ## The forks underneath
 

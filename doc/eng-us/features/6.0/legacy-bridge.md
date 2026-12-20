@@ -28,9 +28,10 @@ The package has one line per platform generation: the Platform 2.5 line is tagge
 | Branch / tags | Platform | Symfony | PHP | Requires |
 |---|---|---|---|---|
 | `master` (`v2.1.10` to `v2.1.12`, 2025-08 to 2026-04) | eZ Platform 2.5 LTS | 3.4 | 8.x with fixes | the Exponential legacy kernel |
-| `3.x` (`3.0.0.1` to `v3.0.0.37`, 2026-03-25 to 04-11) | eZ Platform 3.3 | 5.4 | `^8.0` | `se7enxweb/exponential ^6.0.12`, `ezsystems/ezplatform-kernel ~1.3` |
-| `4.x` (`v4.0.0.0` to `v4.0.0.8`, 2026-04-06 to 2026-12-18; `v4.0.0.8` adds the PHP 8.6 session handler and image variations) | Ibexa 4.6 compatible installs, DXP 4.6 with the Legacy Bridge | 5.4 | `^8.0` | `se7enxweb/exponential dev-main` |
+| `3.x` (`3.0.0.1` to `v3.0.0.40`, 2026-03-25 to 2026-12-19; `v3.0.0.40` works with a session configured through a storage factory) | eZ Platform 3.3 | 5.4 | `^8.0` | `se7enxweb/exponential ^6.0.12`, `ezsystems/ezplatform-kernel ~1.3` |
+| `4.x` (`v4.0.0.0` to `v4.0.0.9`, 2026-04-06 to 2026-12-20; `v4.0.0.8` adds the PHP 8.6 session handler and image variations, `v4.0.0.9` makes the services of the legacy search plugin public) | Ibexa 4.6 compatible installs, DXP 4.6 with the Legacy Bridge | 5.4 | `^8.0` | `se7enxweb/exponential ^6.0.14` (since `v4.0.0.9`; `dev-main` before) |
 | `5.x` (`v5.0.0.0`, `v5.0.1` to `v5.0.15`) | Platform v5; Exponential Platform Nexus 1.3.0.12 requires `^5.0.15` ([Nexus dual kernel](../../help/dxp-developers/nexus-dual-kernel/README.md)) | 7.4 | `^8.4` | adds `se7enxweb/site-bundle`, `se7enxweb/site-legacy-bundle`, `se7enxweb/ngsymfonytools` |
+| `6.x` (`v6.0.0`, `v6.0.1`, 2026-12-19 and 20) | Platform 6 (DXP v3.0); Exponential Platform Nexus 6 and [Platform Legacy 6](../../help/dxp-developers/platform-legacy-6.md) | 8 (7x Synergy 8.2) | `^8.4` | the se7enxweb 6.x platform packages; `se7enxweb/sevenx_exponential_platform_v5_database_translator ^1.0.2` |
 
 ## Install (Platform 2.5 style projects)
 
@@ -90,6 +91,7 @@ The bridge's six commands were renamed in April 2026, on the `3.x`, `4.x` and `5
 | `4.x` `v4.0.0.0` and `v4.0.0.1` | only the old `ezpublish:*` names |
 | `4.x` from `v4.0.0.2` | `exponential:legacy:*`, with the old names as aliases |
 | `5.x` (all tags) | `exponential:legacy:*`, with the old names as aliases |
+| `6.x` (all tags) | `exponential:legacy:*`, with the old names as aliases |
 
 | Command | Old name (alias) | Does |
 |---|---|---|

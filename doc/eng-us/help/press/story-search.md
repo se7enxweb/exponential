@@ -4,7 +4,7 @@ audience: press
 category: press-media
 order: 66
 summary: A feature story about search in Exponential - the built-in search engine, Solr as an option, the content finder for ids and paths, the hardened administration search and the instant search of the help - with printable facts, sources and the claims to avoid.
-keywords: story, search, built-in search engine, Solr, eZ Find, content finder, administration search, help search, press
+keywords: story, search, built-in search engine, Solr, exp_find, eZ Find, content finder, administration search, help search, press
 type: help
 ---
 # Story: search
