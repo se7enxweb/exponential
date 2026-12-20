@@ -354,6 +354,17 @@ class eZContentClassPackageHandler extends eZPackageHandler
                 continue;
 
             $attributeDatatype = $classAttributeNode->getAttribute( 'datatype' );
+            // An attribute whose datatype this installation does not have (its extension is not installed, for
+            // one not available on the running PHP version) is left out: stored, it would be an attribute no
+            // datatype can read, edit or render. The objects of the package skip its value, as they skip the value
+            // of any attribute their class does not have.
+            if ( !eZDataType::isAvailable( $attributeDatatype ) )
+            {
+                $identifierNode = $classAttributeNode->getElementsByTagName( 'identifier' )->item( 0 );
+                eZDebug::writeWarning( "Class '$classIdentifier': attribute '" . ( $identifierNode ? $identifierNode->textContent : '' ) .
+                                       "' left out, this installation has no datatype '$attributeDatatype'", __METHOD__ );
+                continue;
+            }
             $attributeIsRequired = strtolower( $classAttributeNode->getAttribute( 'required' ) ) == 'true';
             $attributeIsSearchable = strtolower( $classAttributeNode->getAttribute( 'searchable' ) ) == 'true';
             $attributeIsInformationCollector = strtolower( $classAttributeNode->getAttribute( 'information-collector' ) ) == 'true';
@@ -509,6 +520,12 @@ class eZContentClassPackageHandler extends eZPackageHandler
             }
             if ( !$classAttribute )
             {
+                // No datatype on this installation: not added, and nothing written to the error log
+                if ( !eZDataType::isAvailable( $datatype ) )
+                {
+                    $report['datatype_differs'][] = $identifier;
+                    continue;
+                }
                 $nameList->validate();
                 $classAttribute = eZContentClassAttribute::create( $class->attribute( 'id' ), $datatype,
                                                                    $values + array( 'version' => eZContentClass::VERSION_STATUS_DEFINED,
