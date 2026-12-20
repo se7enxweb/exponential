@@ -26620,7 +26620,7 @@ e1b5a430bb122e0862f0be728b7acc70  kernel/classes/ezcontentobject.php
 eb7790a3161235e3137a9d478ab5c9e2  kernel/classes/ezcontentobjectversion.php
 7acd56101c3c0f53787d312e93b9c687  kernel/classes/ezcontentupload.php
 5dd42bf2780031182b4551c7f38a7fc0  kernel/classes/ezcontentuploadhandler.php
-bae0608b9440be2201803e4584f5c0da  kernel/classes/ezdatatype.php
+c57322876f9e6626c0ead066b14d6c57  kernel/classes/ezdatatype.php
 5a661df3efb0a38f9bfa252198829358  kernel/classes/ezdbgarbagecollector.php
 4f145c1b04783e79ea04af8d60e9c135  kernel/classes/ezdiscount.php
 dcb3c12f2fa1b109533de4d1deba5f2d  kernel/classes/ezdiscountrule.php
@@ -27054,7 +27054,7 @@ f2f5c339e139edcd99c734d4114a49f8  kernel/classes/packagecreators/ezcontentclass/
 20172fd548127d03f061d697c5a0a02a  kernel/classes/packagecreators/ezextension/ezextensionpackagecreator.php
 1e0d5b9320101449abd8f51ef95b2d0d  kernel/classes/packagecreators/ezstyle/ezstylepackagecreator.php
 113e60e22a039c24f66ace3ba51d8fbc  kernel/classes/packagehandlers/expstatictarget/expstatictargetpackagehandler.php
-fcf5020da355f9129066e61e09b0054d  kernel/classes/packagehandlers/ezcontentclass/ezcontentclasspackagehandler.php
+512929921c7b402ce7c66648440d861b  kernel/classes/packagehandlers/ezcontentclass/ezcontentclasspackagehandler.php
 67e7dd5577b476d04200b8a67034f5a5  kernel/classes/packagehandlers/ezcontentobject/ezcontentobjectpackagehandler.php
 92599ef3e8bd450cd7810ba6847e47ff  kernel/classes/packagehandlers/ezdb/ezdbpackagehandler.php
 a42714e5d9b868b65cc086dc6a469e57  kernel/classes/packagehandlers/ezextension/ezextensionpackagehandler.php
@@ -29447,7 +29447,7 @@ d41d8cd98f00b204e9800998ecf8427e  openspec/specs/.gitkeep
 cff22610bddd02e8cf7795f65a6e682f  openspec/specs/admin/search-suggestions/spec.md
 60bff9563e6bbb8301cdeb0ba64d8e99  openspec/specs/graphql/package-event-kinds/spec.md
 b30a45607707aac28b209398030287b4  phpcs.xml.dist
-2a1079ac00d3f13bf069c712d59e9fa8  phpstan-baseline.neon
+dff309ceebe6a88777cb6957af0cd2b4  phpstan-baseline.neon
 8ad18cf66b1a56ad660be1d5d76f494b  phpstan.neon.dist
 019a58fdc4b1c4bfd35598106d669a20  phpunit.xml
 c981f3e6ff32017cd87f4b02adc3dfa9  robots.txt
@@ -31604,6 +31604,7 @@ f82d200acfecbea43b1ec8522e462f5f  tests/tests/kernel/classes/expCronjobRunnerSch
 220b5b4afccf8bbcf330a646a21aa7df  tests/tests/kernel/classes/expDataTypeInventoryNodesSqliteTest.php
 0a4dab697ae296b530f72bed85cbdce5  tests/tests/kernel/classes/expDataTypeInventorySqliteTest.php
 e186189281a47a45cd355cd745efea67  tests/tests/kernel/classes/expDataTypeInventoryTest.php
+d799b0ec6413d0ea5103e0cdc9bb39c1  tests/tests/kernel/classes/expDataTypeIsAvailableTest.php
 25524ef249a7dba791fc1d0c12913162  tests/tests/kernel/classes/expDebugReportSharedCacheTest.php
 fb3dc9bf9a9386f3ddad688e6f711fda  tests/tests/kernel/classes/expDependencyOrderTest.php
 864dac10964c6779c8cdff519f44b343  tests/tests/kernel/classes/expEditorPoliciesTest.php
