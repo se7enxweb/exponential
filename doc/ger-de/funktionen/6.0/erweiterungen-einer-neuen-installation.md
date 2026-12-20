@@ -48,6 +48,7 @@ Pakets wurde früher über die Kopie von Composer geschrieben.
 | ezmultiupload | mehrere Dateien auf einmal hochladen | composer.json | Kernel | |
 | eztags | Tags und der Tags-Datentyp | php-floor | Kernel | ja |
 | ezautosave | automatisches Speichern von Entwürfen | composer.json | Kernel | |
+| ezfind | exp_find, die Suchmaschine mit Apache Solr (`se7enxweb/exp_find`, [Seite](erweiterungen/exp_find.md)) | composer.json | nicht standardmäßig: eine Website schaltet sie ein | ja, `ezfind_elevate_configuration`, angelegt, wenn eine Website sie einschaltet |
 | ezownerchange | den Besitzer von Inhalten ändern | php-floor | Kernel | |
 | sevenx_authentication_2fa | Anmeldung in zwei Schritten | php-floor | Kernel | |
 | exp_request_shield | Request Shield vor der Site und **Setup** > **Request Shield** (siehe unten) | composer.json | MS, CJW; sein Filter läuft auf jeder Installation, deren `config.php` den Hook lädt | |

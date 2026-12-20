@@ -68,6 +68,7 @@ their tables come from: [Extensions of a new installation](../extensions-of-a-ne
 
 | Extension | What it is |
 |---|---|
+| [exp_find](exp_find.md) | the Apache Solr search engine (`ezfind`), in every installation since 6.0.15, not activated by default |
 | [ezprestapi](ezprestapi.md) | REST API v1 and v2 |
 | [ezprestapiprovider](ezprestapiprovider.md) | deprecated shim, use ezprestapi |
 | [ezxmlexport](ezxmlexport.md) | XML export |

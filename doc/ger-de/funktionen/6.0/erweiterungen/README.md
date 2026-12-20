@@ -70,6 +70,7 @@ Installation](../erweiterungen-einer-neuen-installation.md).
 
 | Extension | Was sie ist |
 |---|---|
+| [exp_find](exp_find.md) | die Suchmaschine mit Apache Solr (`ezfind`), seit 6.0.15 in jeder Installation, nicht standardmäßig aktiviert |
 | [ezprestapi](ezprestapi.md) | REST API v1 und v2 |
 | [ezprestapiprovider](ezprestapiprovider.md) | veraltete Kompatibilitätsschicht, verwenden Sie ezprestapi |
 | [ezxmlexport](ezxmlexport.md) | XML-Export |
