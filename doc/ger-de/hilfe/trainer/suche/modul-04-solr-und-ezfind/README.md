@@ -38,8 +38,8 @@ kommt.
 - Eine Schulungsinstallation pro Person **auf MySQL oder PostgreSQL** (`exp:install --db=mysql` oder `--db=pgsql`,
   siehe [Installation über die Kommandozeile](../../../../installation/07-installation-ueber-die-konsole.md)): Die Erweiterung liefert für
   ihre Tabelle keine SQLite-Schemadatei mit.
-- Composer und Netzwerkzugang zu Packagist und GitHub auf jedem Rechner, oder das vorab vorbereitete Paket
-  `se7enxweb/ezfind`.
+- Eine mit Composer angelegte Installation, die `se7enxweb/exp_find` bereits in `extension/ezfind` hat (ältere Projekte:
+  Netzwerkzugang zu Packagist und GitHub für `composer require se7enxweb/exp_find`).
 - Eine Java-Laufzeitumgebung, die das in `extension/ezfind/java` mitgelieferte Solr startet. Die Installationshinweise
   der Erweiterung nennen die Java-Version, für die sie geschrieben wurden; proben Sie den Start vor dem Kurs auf einem
   Rechner der Übungsumgebung mit Ihrem Java, und halten Sie ein gemeinsames Solr als Ausweichlösung bereit (dann setzen

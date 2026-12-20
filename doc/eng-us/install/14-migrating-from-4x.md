@@ -740,8 +740,8 @@ trust the old one:
 php bin/php/updatesearchindex.php --clean
 ```
 
-eZ Find (Solr) is suggested in `composer.json` as `se7enxweb/ezfind`; install it as a package and reindex with its own
-tools. `settings/solr.ini` and `php bin/php/console exp:solr` control a Solr server for this installation; it is off
+eZ Find (Solr) is installed with Exponential as `se7enxweb/exp_find` (`extension/ezfind`), inactive until a site
+enables it; enable it and reindex with its own tools. `settings/solr.ini` and `php bin/php/console exp:solr` control a Solr server for this installation; it is off
 until `[SolrSettings] Enabled=true`. Relations are indexed one level deep since 2018 ([relation indexing](../bc/5.90/relation_indexing.md)):
 search results that relied on relations of relations change.
 

@@ -84,7 +84,7 @@ Das Prüfprotokoll zeichnet Handelsereignisse auf: Bestellungen, Zahlungen (nie 
 | `ezpaypal` | Zahlungen mit PayPal | vom `composer.json` des Hauptverzeichnisses verlangt (`se7enxweb/ezpaypal`) |
 | `ezauthorize` | Kartenzahlungen über Authorize.Net | im `composer.json` vorgeschlagen |
 | `ezstarrating` | Sternebewertungen, auch für Produkte | [ezstarrating](../../../funktionen/6.0/erweiterungen/ezstarrating.md) |
-| `ezfind` | Solr-Suche mit Facetten | im `composer.json` vorgeschlagen |
+| `ezfind` | Solr-Suche mit Facetten | installiert (`se7enxweb/exp_find`), inaktiv, bis Sie es einschalten |
 | `cjw_newsletter` | Newsletter an Kunden | [cjw_newsletter](../../../funktionen/6.0/erweiterungen/cjw_newsletter.md) |
 | `xrowmetadata` | Seitenmetadaten und Sitemaps | [xrowmetadata](../../../funktionen/6.0/erweiterungen/xrowmetadata.md) |
 

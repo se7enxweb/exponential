@@ -29,7 +29,7 @@ the extra work of a Solr server through `ezfind` pays off.
 
 | | Built-in engine | Solr through `ezfind` |
 |---|---|---|
-| Installed with the product | Yes (`SearchEngine=eZSearchEngine`) | No: `se7enxweb/ezfind` is a Composer suggestion, plus a separate Solr server |
+| Installed with the product | Yes (`SearchEngine=eZSearchEngine`) | Yes, inactive: `se7enxweb/exp_find` (`extension/ezfind`) is enabled per site, plus a separate Solr server |
 | Find records by words | Yes | Yes |
 | Relevance ranking and boosting | Basic | Yes |
 | Facets (filter by class, tag, date) | No | Yes |

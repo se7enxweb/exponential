@@ -29,7 +29,7 @@ wonach Leser suchen, und wann sich der zusätzliche Aufwand eines Solr-Servers �
 
 | | Eingebaute Suchmaschine | Solr über `ezfind` |
 |---|---|---|
-| Mit dem Produkt installiert | Ja (`SearchEngine=eZSearchEngine`) | Nein: `se7enxweb/ezfind` ist ein Composer-Vorschlag, dazu kommt ein eigener Solr-Server |
+| Mit dem Produkt installiert | Ja (`SearchEngine=eZSearchEngine`) | Ja, inaktiv: `se7enxweb/exp_find` (`extension/ezfind`) wird pro Website eingeschaltet, dazu kommt ein eigener Solr-Server |
 | Einträge nach Wörtern finden | Ja | Ja |
 | Relevanzbewertung und Gewichtung | Einfach | Ja |
 | Facetten (nach Klasse, Tag, Datum filtern) | Nein | Ja |

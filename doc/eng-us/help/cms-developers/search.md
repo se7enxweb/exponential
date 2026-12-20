@@ -31,7 +31,7 @@ relevance tuning, facets or large volumes. The content model decides what is sea
 | Setting | `site.ini [SearchSettings] SearchEngine=eZSearchEngine` (shipped) | the `ezfind` extension active, with a Solr server |
 | Index lives in | the database | the Solr server |
 | Extra service | none | Solr, local or remote |
-| In a new installation | yes | no; `composer.json` suggests `se7enxweb/ezfind` |
+| In a new installation | yes | installed (`se7enxweb/exp_find`), inactive until enabled |
 
 `settings/solr.ini [SolrSettings] Enabled=false` is shipped; `./console exp:solr status` says whether a Solr is
 configured and answers ([Search backends](../hosting/basics/search-backends.md)). This repository does not state which

@@ -68,7 +68,7 @@ a new installation does not have them until you add them:
 |---|---|---|
 | `autorss` | A workflow event that creates an RSS export automatically when you publish | composer package `se7enxweb/autorss`; the built-in RSS exports work without it |
 | `ezpm` | Private messages between members | suggested in `composer.json`, not required |
-| `ezfind` | Solr-based search | suggested; needs a Solr server; the built-in search is enough for a small site |
+| `ezfind` | Solr-based search | installed (`se7enxweb/exp_find`), inactive until enabled; needs a Solr server; the built-in search is enough for a small site |
 
 `syndication`, which is installed, is **not** an RSS tool: it synchronizes content between separate Exponential
 installations over SOAP ([syndication](../../features/6.0/extensions/syndication.md)).

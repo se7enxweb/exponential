@@ -4,7 +4,7 @@ audience: trainer, admin, developer, hosting
 category: training
 order: 41
 summary: Die Teilnehmenden fügen ihrer Schulungsinstallation die Erweiterung ezfind mit Composer hinzu, aktivieren sie, legen ihre Tabelle an, starten den von der Erweiterung mitgelieferten Solr-Server und bestätigen, dass die Website-Suche jetzt über ezsolr läuft. 35 Minuten.
-keywords: suchkurs, ezfind, installieren, composer require, se7enxweb/ezfind, ActiveExtensions, ezfind_elevate_configuration, Solr, start.jar, ezp-default, Java, search course, install
+keywords: suchkurs, ezfind, exp_find, installieren, composer require, se7enxweb/exp_find, ActiveExtensions, ezfind_elevate_configuration, Solr, start.jar, ezp-default, Java, search course, install
 type: help
 ---
 # Lektion 4.1: ezfind und einen Solr-Server installieren
@@ -32,7 +32,7 @@ Autoloads, die Aktivierung, die Tabelle, der Solr-Server, die Caches.
 
 Nach dieser Lektion können die Teilnehmenden:
 
-- die Erweiterung mit `composer require se7enxweb/ezfind:~3.0.7` hinzufügen und die Autoloads neu erzeugen;
+- die Erweiterung in `extension/ezfind` finden (`se7enxweb/exp_find`, von Exponential verlangt) und die Autoloads neu erzeugen;
 - sie mit `exp:ini add` in `[ExtensionSettings] ActiveExtensions[]` aktivieren;
 - die Tabelle der Erweiterung aus ihrer Schemadatei anlegen und sagen, wofür sie dient;
 - den in `extension/ezfind/java` mitgelieferten Solr-Server starten und prüfen, dass er antwortet;
@@ -46,8 +46,9 @@ Quelle: [Suche mit ezfind und Solr](../../../ersteller/website-ersteller/suche-m
 [Such-Backends](../../../hosting/grundlagen/such-backends.md#solr-über-ez-find) und nach der Installation die eigene
 `extension/ezfind/doc/INSTALL.md` der Erweiterung.
 
-1. **Das Paket** (2 Minuten). ezfind ist ein Composer-Paket, das die `composer.json` der Installation vorschlägt:
-   `composer require se7enxweb/ezfind:~3.0.7`, dann `php bin/php/ezpgenerateautoloads.php -e`.
+1. **Das Paket** (2 Minuten). ezfind ist das Composer-Paket `se7enxweb/exp_find`, das die `composer.json` der
+   Installation verlangt; es liegt also schon in `extension/ezfind` (ein älteres Projekt fügt es mit
+   `composer require se7enxweb/exp_find` hinzu), dann `php bin/php/ezpgenerateautoloads.php -e`.
 2. **Aktivierung** (2 Minuten). `ActiveExtensions[]=ezfind` in `settings/override/site.ini.append.php`. Ihre eigene
    `site.ini.append.php` setzt dann `SearchEngine=ezsolr`. Die Hinweise der Erweiterung verlangen, dass sie vor den
    Design-Erweiterungen aufgeführt wird, deren Templates sie überschreiben soll.
@@ -88,10 +89,10 @@ Verwenden Sie Ihre eigene Schulungsinstallation auf MySQL oder PostgreSQL (zum B
 `php bin/php/console exp:install --apply --db=mysql`, siehe [Installation über die Kommandozeile](../../../../installation/07-installation-ueber-die-konsole.md))
 und zwei Terminals in ihrem Wurzelverzeichnis. Fügen Sie `--allow-root-user` nur hinzu, wenn Sie als root arbeiten.
 
-1. Fügen Sie das Paket hinzu:
+1. Prüfen Sie das Paket (ein älteres Projekt ohne es: `composer require se7enxweb/exp_find`):
 
    ```bash
-   composer require se7enxweb/ezfind:~3.0.7
+   composer show se7enxweb/exp_find
    ```
 
 2. Erzeugen Sie die Autoloads der Erweiterungen neu:

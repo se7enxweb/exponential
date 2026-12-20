@@ -49,7 +49,7 @@ Quellen: [Kapitel 15.5](../../../../installation/15-migration-von-5x-legacy.md#1
    Speicher mit demselben Verzeichnisnamen `<site>`, Pakete, `config.php`. Kopieren Sie die Dateien, auf die
    symbolische Links zeigen, nicht die Links (`cp -rL`).
 3. **Eingebaute Erweiterungen** (4 Minuten). Nicht kopiert: Exponential hat eigene. ezjscore, ezoe und ezformtoken
-   liegen im Kernel-Repository; ezflow, ezwebin und andere werden standardmäßig installiert; ezfind wird empfohlen;
+   liegen im Kernel-Repository; ezflow, ezwebin, ezfind (inaktiv, bis es eingeschaltet wird) und andere werden standardmäßig installiert;
    `ez_network` hat keine Entsprechung und wird aus `ActiveExtensions` entfernt.
 4. **Eingespeiste Einstellungen** (7 Minuten). Zeigen Sie die Tabelle aus 15.6: Datenbankverbindung, `VarDir`,
    `AnonymousUserID`, Pfadpräfix und Wurzelknoten, die Liste der Bildvarianten (die YAML-`image_variations` ersetzten

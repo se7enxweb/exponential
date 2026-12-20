@@ -32,7 +32,7 @@ Inhaltsmodell, was durchsuchbar ist.
 | Einstellung | `site.ini [SearchSettings] SearchEngine=eZSearchEngine` (mitgeliefert) | die Erweiterung `ezfind` aktiv, mit einem Solr-Server |
 | Der Index liegt in | der Datenbank | dem Solr-Server |
 | Zusätzlicher Dienst | keiner | Solr, lokal oder entfernt |
-| In einer neuen Installation | ja | nein; `composer.json` schlägt `se7enxweb/ezfind` vor |
+| In einer neuen Installation | ja | installiert (`se7enxweb/exp_find`), inaktiv, bis Sie es einschalten |
 
 `settings/solr.ini [SolrSettings] Enabled=false` wird mitgeliefert; `./console exp:solr status` sagt, ob ein Solr
 konfiguriert ist und antwortet ([Such-Backends](../hosting/grundlagen/such-backends.md)). Dieses Repository gibt nicht an,

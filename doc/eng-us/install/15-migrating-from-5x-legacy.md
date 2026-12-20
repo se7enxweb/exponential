@@ -211,7 +211,8 @@ installed with it (the `require` list of `composer.json`):
 |---|---|
 | `ezjscore`, `ezoe`, `ezformtoken` | in the kernel repository |
 | `ezflow`, `ezodf`, `ezie`, `ezmultiupload`, `ezmbpaex`, `ezprestapiprovider`, `ezwebin`, `ezdemo`, `ezstarrating`, `ezgmaplocation` | installed by default (`se7enxweb/<name>`); in admin4 `expimageeditor` (in the kernel repository) takes the place of `ezie` |
-| `ezfind`, `ezscriptmonitor`, `ezsi` | suggested: `composer require se7enxweb/<name>` |
+| `ezfind` | installed (`se7enxweb/exp_find`), inactive until enabled |
+| `ezscriptmonitor`, `ezsi` | suggested: `composer require se7enxweb/<name>` |
 | `ezcomments` | `composer require se7enxweb/ezcomments` |
 | `ez_network` | no equivalent (it tied the site to the vendor's support service); remove it from `ActiveExtensions` |
 
@@ -658,8 +659,8 @@ clear when: [10.6](10-after-installing.md#106-caches).
 ## 15.15 Search
 
 The 5.x new stack searched through the legacy search tables or, with `ezfind`, through Solr. Exponential searches
-with its built-in engine (`site.ini [SearchSettings] SearchEngine=eZSearchEngine`) until you install `ezfind`
-(`composer require se7enxweb/ezfind`) and switch to it. The search index is rebuilt, not migrated: an index made by
+with its built-in engine (`site.ini [SearchSettings] SearchEngine=eZSearchEngine`) until you enable `ezfind`
+(`se7enxweb/exp_find`, installed with Exponential) and switch to it. The search index is rebuilt, not migrated: an index made by
 the new stack's search engine, or by an old ezfind against an old Solr schema, is not reused.
 
 ```bash
@@ -911,10 +912,10 @@ Exponential:
 - GitHub: [se7enxweb/exponential](https://github.com/se7enxweb/exponential),
   [se7enxweb/legacyBridge](https://github.com/se7enxweb/legacyBridge),
   [se7enxweb/ezflow](https://github.com/se7enxweb/ezflow), [se7enxweb/ezstarrating](https://github.com/se7enxweb/ezstarrating),
-  [se7enxweb/ezfind](https://github.com/se7enxweb/ezfind), [se7enxweb/ezcomments](https://github.com/se7enxweb/ezcomments).
+  [se7enxweb/exp_find](https://github.com/se7enxweb/exp_find), [se7enxweb/ezcomments](https://github.com/se7enxweb/ezcomments).
 - Packagist: [se7enxweb/exponential](https://packagist.org/packages/se7enxweb/exponential),
   [se7enxweb/legacy-bridge](https://packagist.org/packages/se7enxweb/legacy-bridge),
-  [se7enxweb/ezfind](https://packagist.org/packages/se7enxweb/ezfind),
+  [se7enxweb/exp_find](https://packagist.org/packages/se7enxweb/exp_find),
   [se7enxweb/ezcomments](https://packagist.org/packages/se7enxweb/ezcomments),
   [se7enxweb/ezprestapi](https://packagist.org/packages/se7enxweb/ezprestapi).
 

@@ -36,7 +36,7 @@ Sie den Index neu aufbauen und was Solr über die Erweiterung eZ Find umfasst. Q
 | Engine | `eZSearchEngine` (`site.ini [SearchSettings] SearchEngine`) | die Erweiterung `ezfind` mit einem Solr-Server |
 | Der Index liegt in | der Datenbank der Website | dem Solr-Server |
 | Zusätzlich zu betreibender Dienst | keiner | ein Solr-Server, lokal oder entfernt |
-| Standardmäßig installiert | ja | nein: `composer.json` schlägt `se7enxweb/ezfind` vor |
+| Standardmäßig installiert | ja | ja, inaktiv: `se7enxweb/exp_find` in `extension/ezfind`, pro Website eingeschaltet |
 | Auf MongoDB | führen Sie die Cronjobs nach der Installation einmal aus, um den Index aufzubauen | in diesem Repository nicht angegeben |
 
 ## Die eingebaute Suche
@@ -80,11 +80,13 @@ Sie mit den eigenen Werkzeugen der Erweiterung neu ([Kapitel 14](../../../instal
 
 ## Solr über eZ Find
 
-eZ Find ist laut seinem Vorschlag in `composer.json` eine auf Solr basierende erweiterte Suchmaschine für Exponential mit
-viel mehr Funktionen als die eingebaute Suche. Sie fügen es einer Website so hinzu:
+eZ Find, heute exp_find, ist die Solr-Suchmaschine für Exponential, mit viel mehr Funktionen als die eingebaute Suche.
+Jede Installation hat es: `composer.json` verlangt `se7enxweb/exp_find`, das `extension/ezfind` installiert
+([exp_find](https://github.com/se7enxweb/exp_find)). Es bleibt inaktiv, bis eine Website es einschaltet. Ein älteres
+Projekt, das es noch nicht hat, fügt es so hinzu:
 
 ```bash
-composer require se7enxweb/ezfind:~3.0.7
+composer require se7enxweb/exp_find
 php bin/php/ezpgenerateautoloads.php -e
 ```
 

@@ -43,8 +43,8 @@ Source: [Search with ezfind and Solr](../../../creators/website-creators/search-
 [Server control commands](../../../../features/6.0/web-server-and-solr-commands.md#expsolr-an-optional-search-server).
 
 1. **The parts** (5 minutes). Draw three boxes:
-   - `extension/ezfind`: the extension, a Composer package (`se7enxweb/ezfind`, suggested by the installation's
-     `composer.json`). Its `settings/site.ini.append.php` sets `SearchEngine=ezsolr`,
+   - `extension/ezfind`: the extension, a Composer package (`se7enxweb/exp_find`, required by the installation's
+     `composer.json` and inactive until enabled). Its `settings/site.ini.append.php` sets `SearchEngine=ezsolr`,
      `SearchViewHandling=template`, `AllowEmptySearch=enabled` and `EnableWildcard=true`. Its `ezfind.ini` tunes
      relevance and features; its own `solr.ini` block `[SolrBase]` holds `SearchServerURI`, the address ezfind sends
      queries to.

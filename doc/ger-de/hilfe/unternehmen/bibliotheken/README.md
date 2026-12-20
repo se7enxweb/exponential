@@ -33,9 +33,9 @@ Katalogwebsite verbinden, und sagt deutlich, wo weiterhin ein eigenes Bibliothek
 | Ein gedruckter Katalog oder PDF-Katalog | PDF-Exporte eines Knotens oder eines Baums | [PDF- und Druckexporte](pdf-und-druckexporte.md) |
 | „Neu in der Bibliothek“ für Leser und andere Websites | Exporte als RSS 2.0, Atom und weitere Feeds | [Feeds für Neuerwerbungen](feeds-fuer-neuerwerbungen.md) |
 
-All das gehört außer Solr zu einer Standardinstallation: `eztags`, `enhancedezbinaryfile` und `xrowmetadata` stehen im
-Block `require` von `composer.json`, und `se7enxweb/ezfind` steht in dessen Block `suggest` mit dem Hinweis „Install it
-with: composer require se7enxweb/ezfind:~3.0.7“.
+All das gehört zu einer Standardinstallation: `eztags`, `enhancedezbinaryfile`, `xrowmetadata` und die Solr-Suche
+`se7enxweb/exp_find` (`extension/ezfind`) stehen im Block `require` von `composer.json`. exp_find bleibt inaktiv, bis
+die Website es einschaltet, und braucht einen Solr-Server.
 
 ## Was Exponential nicht ist
 

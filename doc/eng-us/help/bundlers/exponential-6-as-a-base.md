@@ -52,8 +52,9 @@ After `composer install`, `composer show` lists what was really installed, with 
 - `require` is installed with the product. Leaving a required package out of your bundle means changing
   `composer.json`; record why ([Adding and removing extensions](adding-and-removing-extensions.md)).
 - `suggest` "is only a hint printed by Composer; you install a suggested package yourself with
-  `composer require se7enxweb/<name>`". Examples from `composer.json`: `se7enxweb/ezfind` (Solr search),
-  `se7enxweb/sevenx_valkey_cache` (Redis/Valkey caches), `se7enxweb/ezauthorize`.
+  `composer require se7enxweb/<name>`". Examples from `composer.json`:
+  `se7enxweb/sevenx_valkey_cache` (Redis/Valkey caches), `se7enxweb/ezauthorize`. The Solr search, `se7enxweb/exp_find`,
+  is in `require`: every installation has it, inactive until a site enables it.
 - The PHP extensions in `suggest` (for example `ext-sqlite3`, `ext-pgsql`, `ext-mysqli`, `ext-gd`) are the ones the
   databases and image handling need. Your runtime decides which of them you ship
   ([Chapter 2.3 PHP extensions](../../install/02-requirements.md#23-php-extensions)).

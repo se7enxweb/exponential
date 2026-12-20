@@ -81,7 +81,8 @@ Große Kataloge und Kunden, die filtern möchten, verlangen nach Solr über die 
 | Dateiinhalte | Handbücher und Datenblätter werden über ihren Text gefunden |
 | Tag-Wolken | Ein visueller Weg in den Katalog |
 
-`ezfind` wird im `composer.json` des Hauptverzeichnisses vorgeschlagen (`se7enxweb/ezfind`) und braucht einen
+`ezfind` kommt mit jeder Installation (`se7enxweb/exp_find` im `composer.json` des Hauptverzeichnisses), ist inaktiv,
+bis die Website es einschaltet, und braucht einen
 Solr-Server, den Ihr Hoster betreibt ([Such-Backends](../../hosting/grundlagen/such-backends.md)). Templates für Facetten
 sind Designarbeit.
 

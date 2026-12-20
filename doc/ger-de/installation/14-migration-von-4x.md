@@ -783,8 +783,8 @@ neu auf, statt dem alten zu vertrauen:
 php bin/php/updatesearchindex.php --clean
 ```
 
-eZ Find (Solr) wird in `composer.json` als `se7enxweb/ezfind` vorgeschlagen; installieren Sie es als Paket und
-indizieren Sie mit seinen eigenen Werkzeugen neu. `settings/solr.ini` und `php bin/php/console exp:solr` steuern einen
+eZ Find (Solr) wird mit Exponential als `se7enxweb/exp_find` (`extension/ezfind`) installiert und ist inaktiv, bis eine
+Website es einschaltet; schalten Sie es ein und indizieren Sie mit seinen eigenen Werkzeugen neu. `settings/solr.ini` und `php bin/php/console exp:solr` steuern einen
 Solr-Server für diese Installation; er ist aus, bis `[SolrSettings] Enabled=true` gesetzt ist. Relationen werden seit
 2018 eine Ebene tief indiziert ([Indizierung von Relationen](../bc/5.90/indizierung-von-beziehungen.md)): Suchergebnisse, die
 sich auf Relationen von Relationen stützten, ändern sich.
