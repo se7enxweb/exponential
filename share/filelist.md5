@@ -33942,7 +33942,7 @@ c87f22924aa887b172d8a647d525e7e8  tests/tests/design/ImageEditUploadFirstTest.ph
 a5b2c9a50b229e566ef1dce63371c93b  tests/tests/kernel/classes/httpcache/ezpHttpCacheAnonymousScopeTest.php
 6d116874b5715d57f8d8e85bf64102cf  doc/eng-us/bc/6.0/request-object-cache.md
 e1a2df1b1a7f3c218dbbcbfc8e39f1a0  doc/eng-us/bc/6.0/velocity-worker-settings-and-translations.md
-5b483bc8812617a7f29ca0419e6aed5a  kernel/classes/exprequestobjectcache.php
+0448d3b1e322df4703d37c746f70bfd0  kernel/classes/exprequestobjectcache.php
 3381eaeb865fe3bf5655666a616e62d4  tests/tests/kernel/classes/expRequestObjectCacheDatabaseTest.php
 7c8e62f496222a33aafad7b8ed148e19  tests/tests/kernel/classes/expRequestObjectCacheTest.php
 46509c0180c91de9cab99c37907bf68f  tests/tests/kernel/classes/expVelocityWorkerSettingsTest.php
