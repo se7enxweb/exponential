@@ -2323,27 +2323,33 @@ class expHandlerWizard extends expExtensionWizard
             case 'basketinfo':
                 return array(
                     array( 'title' => 'What the kernel does',
-                           'what'  => 'The handler is asked after the prices, the tax and the shipping are all known, and may change the totals before anything is shown.',
-                           'code'  => "\$basketInfo = eZShippingManager::updateBasketInfo( \$productCollectionID, \$basketInfo );\n\n"
-                                    . "echo \$basketInfo['total_ex_vat'], ' / ', \$basketInfo['total_inc_vat'];" ),
+                           'what'  => 'The basket asks the handler after the prices, the tax and the shipping are all known. The manager passes the basket\'s array on by reference, so the handler may change the totals before anything is shown.',
+                           'code'  => "// kernel/classes/ezbasket.php, eZBasket::itemsInfo()\n"
+                                    . "eZShippingManager::updatePriceInfo( \$productCollectionID, \$basketInfo );\n\n"
+                                    . "echo \$basketInfo['total_price_info']['total_price_ex_vat'], ' / ',\n"
+                                    . "     \$basketInfo['total_price_info']['total_price_inc_vat'];" ),
                     array( 'title' => 'Changing a total', 'in' => 'class',
-                           'what'  => 'The array is passed by reference: change it in place and give back true. Whatever is left in it is what the basket page, the order and the confirmation email all show, so the three cannot disagree.',
+                           'what'  => 'The array is passed by reference: change it in place and give back true. Whatever is left in it is what the basket page, the order and the confirmation email all show, so the three cannot disagree. Change the line of the tax rate together with the total, or the two stop adding up.',
                            'code'  => "public function updatePriceInfo( \$productCollectionID, &\$basketInfo )\n"
                                     . "{\n"
                                     . "    parent::updatePriceInfo( \$productCollectionID, \$basketInfo );\n\n"
-                                    . "    if ( \$basketInfo['total_ex_vat'] < 25 )\n"
+                                    . "    if ( \$basketInfo['total_price_info']['total_price_ex_vat'] < 25 )\n"
                                     . "    {\n"
-                                    . "        \$basketInfo['total_ex_vat']  += 3.00;\n"
-                                    . "        \$basketInfo['total_inc_vat'] += 3.60;\n"
+                                    . "        // a small order charge of 3.00 at 20% tax\n"
+                                    . "        foreach ( array( &\$basketInfo['total_price_info'], &\$basketInfo['price_info'][20] ) as &\$prices )\n"
+                                    . "        {\n"
+                                    . "            \$prices['total_price_ex_vat']  = ( \$prices['total_price_ex_vat'] ?? 0 ) + 3.00;\n"
+                                    . "            \$prices['total_price_inc_vat'] = ( \$prices['total_price_inc_vat'] ?? 0 ) + 3.60;\n"
+                                    . "            \$prices['total_price_vat']     = ( \$prices['total_price_vat'] ?? 0 ) + 0.60;\n"
+                                    . "        }\n"
                                     . "    }\n\n"
                                     . "    return true;\n"
                                     . "}" ),
                     array( 'title' => 'What is in the array',
-                           'what'  => 'The totals, and the same split by rate of tax. Change a total without changing the list it came from and the two stop adding up, which shows on the invoice and not before.',
-                           'code'  => "// total_ex_vat            the whole basket before tax\n"
-                                    . "// total_inc_vat           and after it\n"
-                                    . "// price_list_ex_vat       per rate of tax, before\n"
-                                    . "// price_list_inc_vat      per rate of tax, after" ) );
+                           'what'  => 'The totals, and the same split by rate of tax. Change a total without changing the line of its rate and the two stop adding up, which shows on the invoice and not before.',
+                           'code'  => "// price_info[<rate>]        per rate of tax: total_price_ex_vat, total_price_inc_vat, total_price_vat\n"
+                                    . "// total_price_info          the whole basket: total_price_ex_vat, total_price_inc_vat, total_price_vat\n"
+                                    . "// additional_info           shipping_items[<rate>], the shipping the default handler added" ) );
 
             case 'exchangerate':
                 return array(
