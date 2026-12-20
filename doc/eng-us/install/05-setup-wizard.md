@@ -812,7 +812,7 @@ far it got.
 
 1. Open the site address in the browser that started the wizard. A plain request always shows the Welcome page; the
    answers of the earlier attempt are gone, because they lived in the page.
-2. If another browser (or the same browser without its cookie) gets "The site is being set up", either wait until 30
+2. If another browser (or the same browser without its cookie) gets "The site is being set up", either wait until 15
    minutes after the last wizard request, or end the hold from a shell:
 
    ```bash

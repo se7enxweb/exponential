@@ -307,6 +307,32 @@ function resetCommandItem()
                           'all' => false );
     return $commandItem;
 }
+
+/**
+ * Reads the argument $argv[$i] given after the install command: --as-drafts, --drafts-existing=update|skip, the
+ * destination node as -d NODE_ID, -dNODE_ID, --destination-node-id NODE_ID or --destination-node-id=NODE_ID,
+ * else the package name. Options end at the command name, so these are read here and not with the options.
+ *
+ * @param array $commandItem the install command, changed in place
+ * @param array $argv
+ * @param int $i
+ * @return int the index of the last argument used (one more than $i when an option took the next one)
+ */
+function expEzpmReadInstallArgument( array &$commandItem, array $argv, $i )
+{
+    $arg = $argv[$i];
+    if ( $arg === '--as-drafts' )
+        $commandItem['as-drafts'] = true;
+    else if ( preg_match( '#^--drafts-existing=(update|skip)$#', $arg, $matches ) )
+        $commandItem['drafts-existing'] = $matches[1];
+    else if ( ( $arg === '-d' || $arg === '--destination-node-id' ) && isset( $argv[$i + 1] ) && ctype_digit( (string)$argv[$i + 1] ) )
+        $commandItem['destination-node-id'] = (int)$argv[++$i];
+    else if ( preg_match( '#^(?:-d|--destination-node-id=)([0-9]+)$#', $arg, $matches ) )
+        $commandItem['destination-node-id'] = (int)$matches[1];
+    else if ( $commandItem['name'] === false && ( $arg === '' || $arg[0] !== '-' ) )
+        $commandItem['name'] = $arg;
+    return $i;
+}
 }
 
 namespace Exponential\Command\Kernel
@@ -596,62 +622,47 @@ class Ezpm extends \Exponential\Runnable\Command
                     }
                     else if ( $flag == 'd' )
                     {
-                        // For the install command, -d is the destination node ID.
-                        // Use --debug for debug output in install commands.
-                        if ( $commandItem['command'] === 'install' )
+                        // Options end at the command name, so -d here, before it, is always debug output. The
+                        // destination node of install (-d NODE_ID) comes after the command: expEzpmReadInstallArgument().
+                        $debugOutput = true;
+                        if ( strlen( $arg ) > 2 )
                         {
-                            if ( strlen( $arg ) > 2 )
+                            $levels = explode( ',', substr( $arg, 2 ) );
+                            $allowedDebugLevels = array();
+                            foreach ( $levels as $level )
                             {
-                                $commandItem['destination-node-id'] = (int)substr( $arg, 2 );
-                            }
-                            else if ( isset( $argv[$i+1] ) && is_numeric( $argv[$i+1] ) )
-                            {
-                                $commandItem['destination-node-id'] = (int)$argv[$i+1];
-                                ++$i;
-                            }
-                        }
-                        else
-                        {
-                            $debugOutput = true;
-                            if ( strlen( $arg ) > 2 )
-                            {
-                                $levels = explode( ',', substr( $arg, 2 ) );
-                                $allowedDebugLevels = array();
-                                foreach ( $levels as $level )
+                                if ( $level == 'all' )
                                 {
-                                    if ( $level == 'all' )
-                                    {
-                                        $useDebugAccumulators = true;
-                                        $allowedDebugLevels = false;
-                                        $useDebugTimingpoints = true;
-                                        break;
-                                    }
-                                    if ( $level == 'accumulator' )
-                                    {
-                                        $useDebugAccumulators = true;
-                                        continue;
-                                    }
-                                    if ( $level == 'timing' )
-                                    {
-                                        $useDebugTimingpoints = true;
-                                        continue;
-                                    }
-                                    if ( $level == 'include' )
-                                    {
-                                        $useIncludeFiles = true;
-                                    }
-                                    if ( $level == 'error' )
-                                        $level = \eZDebug::LEVEL_ERROR;
-                                    else if ( $level == 'warning' )
-                                        $level = \eZDebug::LEVEL_WARNING;
-                                    else if ( $level == 'debug' )
-                                        $level = \eZDebug::LEVEL_DEBUG;
-                                    else if ( $level == 'notice' )
-                                        $level = \eZDebug::LEVEL_NOTICE;
-                                    else if ( $level == 'timing' )
-                                        $level = \eZDebug::LEVEL_TIMING_POINT;
-                                    $allowedDebugLevels[] = $level;
+                                    $useDebugAccumulators = true;
+                                    $allowedDebugLevels = false;
+                                    $useDebugTimingpoints = true;
+                                    break;
                                 }
+                                if ( $level == 'accumulator' )
+                                {
+                                    $useDebugAccumulators = true;
+                                    continue;
+                                }
+                                if ( $level == 'timing' )
+                                {
+                                    $useDebugTimingpoints = true;
+                                    continue;
+                                }
+                                if ( $level == 'include' )
+                                {
+                                    $useIncludeFiles = true;
+                                }
+                                if ( $level == 'error' )
+                                    $level = \eZDebug::LEVEL_ERROR;
+                                else if ( $level == 'warning' )
+                                    $level = \eZDebug::LEVEL_WARNING;
+                                else if ( $level == 'debug' )
+                                    $level = \eZDebug::LEVEL_DEBUG;
+                                else if ( $level == 'notice' )
+                                    $level = \eZDebug::LEVEL_NOTICE;
+                                else if ( $level == 'timing' )
+                                    $level = \eZDebug::LEVEL_TIMING_POINT;
+                                $allowedDebugLevels[] = $level;
                             }
                         }
                     }
@@ -773,12 +784,7 @@ class Ezpm extends \Exponential\Runnable\Command
                     }
                     else if ( $commandItem['command'] == 'install' )
                     {
-                        if ( $arg === '--as-drafts' )
-                            $commandItem['as-drafts'] = true;
-                        else if ( preg_match( '#^--drafts-existing=(update|skip)$#', $arg, $matches ) )
-                            $commandItem['drafts-existing'] = $matches[1];
-                        else if ( $commandItem['name'] === false )
-                            $commandItem['name'] = $arg;
+                        $i = expEzpmReadInstallArgument( $commandItem, $argv, $i );
                     }
                     else if ( $commandItem['command'] == 'export' )
                     {

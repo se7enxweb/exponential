@@ -100,16 +100,23 @@ class Call extends \Exponential\Runnable\ModuleView
         $callType       = isset($Params['type']) ? $Params['type'] : 'call';
         $callFnList     = array();
         $debugOutput    = isset($Params['debug']) ? (bool)$Params['debug'] : false;
-        $callSeparator = '@SEPARATOR$';
+        // one separator for the request and the response, shared with the jQuery plugin
+        // (defined() / method_exists(): a Velocity worker started before they were added keeps the old spelling)
+        $callSeparator = defined( '\ezjscServerRouter::CALL_SEPARATOR' ) ? \ezjscServerRouter::CALL_SEPARATOR : '@SEPARATOR$';
         $streamSeparator = '@END$';
 
         // prefer post parameters, as they are more encoding safe
         if ( $http->hasPostVariable( 'ezjscServer_function_arguments' ) )
-            $callList = explode( $callSeparator, strip_tags( $http->postVariable( 'ezjscServer_function_arguments' ) ) );
+            $callArguments = strip_tags( $http->postVariable( 'ezjscServer_function_arguments' ) );
         else if ( isset( $Params['function_arguments'] ) )
-            $callList = explode( $callSeparator, strip_tags( $Params['function_arguments'] ) );
+            $callArguments = strip_tags( $Params['function_arguments'] );
         else
-            $callList = array();
+            $callArguments = '';
+
+        if ( method_exists( '\ezjscServerRouter', 'splitCallList' ) )
+            $callList = \ezjscServerRouter::splitCallList( $callArguments );
+        else
+            $callList = $callArguments === '' ? array() : explode( $callSeparator, $callArguments );
 
         // Allow get parameter to be set to test in browser
         if ( isset( $_GET['ContentType'] ) )

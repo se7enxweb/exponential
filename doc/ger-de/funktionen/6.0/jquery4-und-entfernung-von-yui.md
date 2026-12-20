@@ -3,8 +3,8 @@
 Diese Seite ist für Administratoren, die eine Installation aktualisieren, und für Entwickler, deren Templates oder
 Extensions JavaScript-Bibliotheken laden. Am 01.10.2026 und 02.10.2026 wechselte die Administrationsoberfläche zu jQuery 4
 und Exponential UI (`exp::*`), und YUI wurde aus den Admin-Designs und aus dem mitgelieferten ezjscore entfernt. Die
-Administrationsoberfläche lädt keine YUI-Anfrage mehr. Das installierte ezjscore ist 1.5.4
-(`extension/ezjscore/ezinfo.php`). Seit dem 23. Oktober 2026 **laden admin4 und admin4l jQuery nur auf den Seiten,
+Administrationsoberfläche lädt keine YUI-Anfrage mehr. YUI entfiel mit ezjscore 1.5.0; das mitgelieferte ezjscore nennt seine Version in
+`extension/ezjscore/ezinfo.php` (1.8.7 zum Zeitpunkt des Schreibens). Seit dem 23. Oktober 2026 **laden admin4 und admin4l jQuery nur auf den Seiten,
 die es anfordern**; die eigenen admin4-Seiten des Kernels fordern keines an (siehe
 [admin4 und admin4l ohne jQuery](#admin4-und-admin4l-ohne-jquery), wo auch die Pakete stehen, die es noch
 mitbringen). Die älteren Admin-Designs und die Website-Designs laden weiterhin jQuery 4.

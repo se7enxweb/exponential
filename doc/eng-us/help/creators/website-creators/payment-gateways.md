@@ -24,7 +24,8 @@ directly) and marks the order paid when the provider confirms.
 ## How payment fits into checkout
 
 1. `settings/paymentgateways.ini [GatewaysSettings] AvailableGateways[]` lists the active gateways;
-   `GatewaysDirectories[]` where their classes are (`kernel/shop/paymentgateways` and extensions).
+   `GatewaysDirectories[]` where their classes are (empty as shipped: the kernel has no gateways of its own, and an
+   extension's gateway is found without it).
 2. A workflow with the payment gateway event is connected to the `shop_checkout` trigger (before)
    ([Workflows](../../../guides/workflows.md)).
 3. At checkout the event runs. A redirect gateway sends the customer to the provider; the provider calls back the site

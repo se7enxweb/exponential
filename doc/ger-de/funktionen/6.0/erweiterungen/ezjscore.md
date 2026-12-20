@@ -43,7 +43,7 @@ grep -rn "ezjsc::yui2\|ezjsc::yui3\|ezjsc::yui3io\|\[YUI3\]" design extension --
 | 1.5.0 | **YUI entfernt**: die Bibliotheken YUI 2 und YUI 3 (`design/standard/lib/yui`), die Packer-Schlüssel `ezjsc::yui2`, `ezjsc::yui3` und `ezjsc::yui3io` und ihre Konfigurationsfunktionen in `ezjscServerFunctionsJs`, die Einstellungen `[YUI3]` und die yui-Einträge in `ExternalScripts`, `LocalScripts` und `LocalScriptBasePath` von `ezjscore.ini`. `PreferredLibrary` ist `jquery`. Das ist eine inkompatible Änderung für Code, der nach YUI fragt. |
 | 1.5.1, 1.5.2 | Kommandozeilenskripte, Cronjob-Teile und Modulansichten sind Klassen, die die Dateien aufrufen; die Copyright-Hinweise und die Info-Seite nennen zuerst 1998 - 2026 7x & Exponential Foundation, über den Hinweisen von eZ Systems; die Extension ist identisch mit der Kopie im Kernel. |
 | 1.5.3, 1.5.4 | Die Serverfunktionen **`expsubitems`** bedienen die **Einstellungen** (Table options) der Unterelementliste der Administrationsoberfläche: registriert als `[ezjscServer_expsubitems]` mit der Klasse, die Exponential 6.0.15 mitliefert, wobei jede Funktion den Zugriff selbst prüft; neue Blöcke für Serverfunktionen in den Einstellungen für die Spalten der Unterelemente. Siehe [Optionen der Unterelementtabelle](../../../bc/6.0/tabellenoptionen-der-unterelemente.md). |
-| 1.5.5 | Der Server-Router lässt Klassen von `expservices` in ihrer **eigenen Hülle** antworten, Fehler eingeschlossen. (Die `extension.xml` des Klons sagt 1.5.5; die hier installierte Kopie liest 1.5.4 in `ezinfo.php`.) |
+| 1.5.5 | Der Server-Router lässt Klassen von `expservices` in ihrer **eigenen Hülle** antworten, Fehler eingeschlossen. |
 
 ## Sprachen
 

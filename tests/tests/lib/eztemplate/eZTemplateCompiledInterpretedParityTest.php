@@ -183,6 +183,52 @@ class eZTemplateCompiledInterpretedParityTest extends PHPUnit\Framework\TestCase
         $this->assertSame( $expected, $output );
     }
 
+    /**
+     * maketime and makedate accept dst and never pass it on to mktime(), which has no such argument since PHP 7.0.
+     * Cases: name => array( template with literal input, template with variable input, variables, expected in UTC ).
+     */
+    public static function makeTimeProvider()
+    {
+        $cases = array(
+            'maketime with dst'    => array( '{maketime(12,30,0,7,13,2025,1)}', '{maketime($h,30,0,7,13,2025,$d)}', array( 'h' => 12, 'd' => 1 ), '1752409800' ),
+            'maketime without dst' => array( '{maketime(12,30,0,7,13,2025)}', '{maketime($h,30,0,7,13,2025)}', array( 'h' => 12 ), '1752409800' ),
+            'makedate with dst'    => array( '{makedate(7,13,2025,0)}', '{makedate($m,13,2025,$d)}', array( 'm' => 7, 'd' => 0 ), '1752364800' ),
+            'makedate without dst' => array( '{makedate(7,13,2025)}', '{makedate($m,13,2025)}', array( 'm' => 7 ), '1752364800' ),
+        );
+        $rows = array();
+        foreach ( $cases as $name => $case )
+        {
+            list( $literal, $withVariables, $variables, $expected ) = $case;
+            foreach ( array( 'interpreted' => false, 'compiled' => true ) as $mode => $compiled )
+            {
+                $rows["$name, literal, $mode"] = array( $literal, array(), $compiled, $expected );
+                $rows["$name, variables, $mode"] = array( $withVariables, $variables, $compiled, $expected );
+            }
+        }
+        return $rows;
+    }
+
+    /**
+     * Rendered in UTC, whatever time zone the machine, the PHP configuration or site.ini gives, so the expected
+     * timestamps are fixed (2025-07-13 12:30 and 00:00 UTC).
+     */
+    #[\PHPUnit\Framework\Attributes\DataProvider('makeTimeProvider')]
+    public function testMakeTimeIgnoresDst( $source, $variables, $compiled, $expected )
+    {
+        $timeZone = date_default_timezone_get();
+        date_default_timezone_set( 'UTC' );
+        try
+        {
+            list( $output, $errors ) = $this->render( $source, $variables, $compiled );
+        }
+        finally
+        {
+            date_default_timezone_set( $timeZone );
+        }
+        $this->assertSame( array(), $errors, 'template errors' );
+        $this->assertSame( $expected, $output );
+    }
+
     public static function sundayProvider()
     {
         $rows = array();

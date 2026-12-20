@@ -30,7 +30,7 @@ where it is documented, so you can judge whether it fits a project.
 |---|---|
 | The `shop` module: basket, checkout, confirm order, order list and view, wish list, VAT, currencies, discounts, statistics | `kernel/shop/` |
 | Settings: currencies, exchange rates, shipping, basket, VAT, order view and receipts | `settings/shop.ini` |
-| Payment gateway framework | `kernel/shop/paymentgateways/`, `settings/paymentgateways.ini` |
+| Payment gateway framework | `kernel/shop/classes/` (`eZPaymentGateway`, `eZRedirectGateway`), the payment gateway workflow event, `settings/paymentgateways.ini` |
 | Price and option datatypes | `ezprice`, `ezmultiprice`, `ezoption`, `ezmultioption`, `ezmultioption2`, `ezrangeoption`, `ezproductcategory` |
 | Shop triggers for workflows | `workflow.ini [OperationSettings]`: `before_shop_confirmorder`, `shop_checkout`, `shop_addtobasket`, `shop_updatebasket` |
 

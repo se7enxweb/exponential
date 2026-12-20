@@ -23,6 +23,60 @@ namespace Exponential\Command\Kernel
 
 class Ezcsvexport extends \Exponential\Runnable\Command
 {
+    /**
+     * The stored file of an attribute that has one, from the attribute's toString(): ezimage gives "path|alternative
+     * text", ezbinaryfile and ezmedia "path|original file name". Returns the path of the stored file (empty when the
+     * attribute has none), the name it is written to in the storage directory, and the value of the CSV column, which
+     * is what ezcsvimport.php reads back (the file name, for an image followed by "|" and its alternative text). Null
+     * for an attribute without a stored file.
+     *
+     * @param string $datatypeString
+     * @param string $string the attribute's toString()
+     * @return array|null array( 'path' => string, 'name' => string, 'value' => string )
+     */
+    public static function storedFile( $datatypeString, $string )
+    {
+        if ( !in_array( $datatypeString, array( 'ezimage', 'ezbinaryfile', 'ezmedia' ), true ) )
+            return null;
+
+        $parts = explode( '|', (string)$string, 2 );
+        $path = $parts[0];
+        $second = isset( $parts[1] ) ? $parts[1] : '';
+
+        if ( $datatypeString === 'ezimage' )
+        {
+            $name = $path === '' ? '' : basename( $path );
+            // the alternative text goes with the image, which ezimage's fromString() reads back
+            $value = ( $name === '' || $second === '' ) ? $name : $name . '|' . $second;
+        }
+        else
+        {
+            $name = $path === '' ? '' : ( $second !== '' ? basename( $second ) : basename( $path ) );
+            $value = $name;
+        }
+        return array( 'path' => $path, 'name' => $name, 'value' => $value );
+    }
+
+    /**
+     * Copies a stored file (var/<site>/storage/...) to $target, through the cluster file handler, so the export also
+     * works when the files are kept in a database or on a DFS mount.
+     *
+     * @param string $path
+     * @param string $target
+     * @return bool
+     */
+    protected static function copyStoredFile( $path, $target )
+    {
+        $file = \eZClusterFileHandler::instance( $path );
+        if ( !$file->exists() )
+            return false;
+        $localPath = $file->fetchUnique();
+        $copied = is_string( $localPath ) && \eZFileHandler::copy( $localPath, $target );
+        if ( is_string( $localPath ) && $localPath !== $path )
+            $file->fileDeleteLocal( $localPath );
+        return (bool)$copied;
+    }
+
     public function run()
     {
         // the script's variables were globals; functions of the script read them with "global"
@@ -123,37 +177,15 @@ class Ezcsvexport extends \Exponential\Runnable\Command
             {
                 $attributeStringContent = $attribute->toString();
 
-                if ( $attributeStringContent != '' )
+                $storedFile = self::storedFile( $attribute->attribute( 'data_type_string' ), $attributeStringContent );
+                if ( $storedFile !== null )
                 {
-                    switch ( $datatypeString = $attribute->attribute( 'data_type_string' ) )
+                    // here it would be nice to add a check if such file allready exists
+                    if ( $storedFile['path'] !== '' && !self::copyStoredFile( $storedFile['path'], $storageDir . '/' . $storedFile['name'] ) )
                     {
-                        case 'ezimage':
-                        {
-                            $imagePathParts = explode( '/', $attributeStringContent );
-                            $imageFile = array_pop( $imagePathParts );
-                            // here it would be nice to add a check if such file allready exists
-                            $success = \eZFileHandler::copy( $attributeStringContent, $storageDir . '/' . $imageFile );
-                            if ( !$success )
-                            {
-                                $status = false;
-                            }
-                            $attributeStringContent = $imageFile;
-                        } break;
-
-                        case 'ezbinaryfile':
-                        case 'ezmedia':
-                        {
-                            $binaryData = explode( '|', $attributeStringContent );
-                            $success = \eZFileHandler::copy( $binaryData[0], $storageDir . '/' . $binaryData[1] );
-                            if ( !$success )
-                            {
-                                $status = false;
-                            }
-                            $attributeStringContent = $binaryData[1];
-                        } break;
-
-                        default:
+                        $status = false;
                     }
+                    $attributeStringContent = $storedFile['value'];
                 }
 
                 $objectData[] = $attributeStringContent;

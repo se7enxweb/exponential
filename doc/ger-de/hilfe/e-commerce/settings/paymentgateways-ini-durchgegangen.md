@@ -25,7 +25,7 @@ Anbieterdateien der beiden Zahlungserweiterungen im Repository.
 | Einstellung | Ausgeliefert | Bedeutung |
 |---|---|---|
 | `AvailableGateways[]` | leer | Namen der Gateways, die aus `GatewaysDirectories[]` geladen werden |
-| `GatewaysDirectories[]` | `kernel/shop/paymentgateways` | Zu durchsuchende Verzeichnisse; dieses Kernel-Verzeichnis wird nicht mitgeliefert, also wird daraus nichts geladen |
+| `GatewaysDirectories[]` | leer | Verzeichnisse, in denen `<Verzeichnis>/<Gateway>/classes/<Gateway>gateway.php` gesucht wird; der Kernel liefert keine eigenen Gateways mit |
 
 Die alte Falschschreibung `GatewaysDerictories` wird weiterhin gelesen, wenn sie vorhanden ist (`eZPaymentGatewayType::loadAndRegisterBuiltInGateways()`).
 
