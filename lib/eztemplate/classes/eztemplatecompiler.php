@@ -48,7 +48,7 @@
 
 class eZTemplateCompiler
 {
-    const CODE_DATE = 1797096673;
+    const CODE_DATE = 1797789474;
 
     /*!
      \static

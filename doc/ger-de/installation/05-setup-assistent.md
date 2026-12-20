@@ -871,7 +871,7 @@ der immer wieder fehlschlägt. Was zu tun ist, hängt davon ab, wie weit er geko
 1. Öffnen Sie die Adresse der Site in dem Browser, der den Assistenten gestartet hat. Eine einfache Anfrage zeigt immer
    die Willkommensseite; die Antworten des früheren Versuchs sind verloren, weil sie in der Seite gespeichert waren.
 2. Erhält ein anderer Browser (oder derselbe Browser ohne sein Cookie) „The site is being set up“, warten Sie entweder,
-   bis 30 Minuten nach der letzten Anfrage an den Assistenten vergangen sind, oder heben Sie die Sperre in einer Shell
+   bis 15 Minuten nach der letzten Anfrage an den Assistenten vergangen sind, oder heben Sie die Sperre in einer Shell
    auf:
 
    ```bash

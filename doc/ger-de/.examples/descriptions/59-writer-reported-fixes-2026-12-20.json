@@ -1,0 +1,6 @@
+{
+    "ini:settings/paymentgateways.ini [GatewaysSettings] GatewaysDirectories": {
+        "en": "Directories searched for <directory>/<gateway>/classes/<gateway>gateway.php, for each\ngateway in AvailableGateways[]. The kernel ships no gateways of its own, so the list is\nempty. An active extension's gateway in extension/<extension>/classes/<extension>gateway.php\nis found without this setting.\nExample: GatewaysDirectories[]=extension/mygateways/paymentgateways",
+        "de": "Verzeichnisse, in denen für jedes Gateway in AvailableGateways[]\n<Verzeichnis>/<Gateway>/classes/<Gateway>gateway.php gesucht wird. Der Kernel liefert keine\neigenen Gateways mit, deshalb ist die Liste leer. Das Gateway einer aktiven Erweiterung in\nextension/<Erweiterung>/classes/<Erweiterung>gateway.php wird ohne diese Einstellung gefunden.\nBeispiel: GatewaysDirectories[]=extension/mygateways/paymentgateways"
+    }
+}

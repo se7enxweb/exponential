@@ -12,11 +12,14 @@ It needs OpenOffice or LibreOffice 2.4 or later for conversions.
 
 ## Use it
 
-| View | Purpose |
-|---|---|
-| `ezodf/import`, `ezodf/upload_import` | Import a Writer document |
-| `ezodf/export`, `ezodf/upload_export` | Export an object to Writer |
-| `ezodf/authenticate` | Sign in for the import and export |
+| View | Policy | Purpose |
+|---|---|---|
+| `ezodf/import` | `ezodf/import` | Import a Writer document, or several documents and folders as one batch |
+| `ezodf/upload` | `ezodf/import` | The uploads of the import page, one step per request, answered as JSON |
+| `ezodf/runs`, `ezodf/batch/<id>`, `ezodf/batchstatus/<id>` | `ezodf/import` | The imports, newest first; one import with the state of each document (retry, cancel); its live state as JSON |
+| `ezodf/export` | `ezodf/export` | Export an object, or a folder, to Writer |
+| `ezodf/exportstatus`, `ezodf/exportfile/<id>` | `ezodf/export` | Whether a folder export still runs; the ZIP of a finished one |
+| `ezodf/converter`, `ezodf/converterstatus`, `ezodf/converterfile/<name>` | `ezodf/converter` | The Document converter page (LibreOffice, the conversion server, limits), its live state, the results of its test conversions |
 
 The toolbar of [ezwt](ezwt.md) shows the import and export buttons for the classes listed in
 `websitetoolbar.ini [WebsiteToolbarSettings] ODFDisplayClasses[]`.

@@ -24,7 +24,8 @@ Anbieter (oder belastet direkt) und markiert die Bestellung als bezahlt, wenn de
 ## Wie sich die Zahlung in die Kasse einfügt
 
 1. `settings/paymentgateways.ini [GatewaysSettings] AvailableGateways[]` listet die aktiven Gateways auf;
-   `GatewaysDirectories[]`, wo ihre Klassen liegen (`kernel/shop/paymentgateways` und Erweiterungen).
+   `GatewaysDirectories[]`, wo ihre Klassen liegen (ausgeliefert leer: Der Kernel hat keine eigenen Gateways, und das
+   Gateway einer Erweiterung wird ohne diese Einstellung gefunden).
 2. Ein Workflow mit dem Ereignis für das Payment-Gateway wird mit dem Trigger `shop_checkout` (davor) verbunden
    ([Workflows](../../../anleitungen/workflows.md)).
 3. An der Kasse läuft das Ereignis. Ein Weiterleitungs-Gateway schickt den Kunden zum Anbieter; der Anbieter ruft die

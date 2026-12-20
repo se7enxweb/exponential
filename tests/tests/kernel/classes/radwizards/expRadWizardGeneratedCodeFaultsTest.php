@@ -227,4 +227,43 @@ class expRadWizardGeneratedCodeFaultsTest extends PHPUnit\Framework\TestCase
         $this->assertStringContainsString( 'return false;', $body );
         $this->assertStringNotContainsString( 'return true;', $body );
     }
+
+    /**
+     * Every kernel method the handler wizard's examples call exists (the basket info example called
+     * eZShippingManager::updateBasketInfo(), which never did).
+     */
+    public function testTheExamplesCallOnlyMethodsThatExist()
+    {
+        $reachedBy = new ReflectionMethod( 'expHandlerWizard', 'reachedBy' );
+        $checked = 0;
+        foreach ( array_keys( expHandlerWizard::kinds() ) as $kind )
+        {
+            $settings = expHandlerWizard::settings( array( 'name' => 'k1e_handler_ext', 'kind' => $kind, 'licence' => 'MIT',
+                                                          'parts' => self::allParts( 'expHandlerWizard' ) ) );
+            foreach ( $reachedBy->invoke( null, $settings, expHandlerWizard::kind( $kind ) ) as $example )
+            {
+                if ( empty( $example['code'] ) || !preg_match_all( '/\b((?:eZ|ezp|ezjsc)[A-Za-z]+)::([A-Za-z_][A-Za-z0-9_]*)\s*\(/', $example['code'], $calls, PREG_SET_ORDER ) )
+                    continue;
+                foreach ( $calls as $call )
+                {
+                    if ( !class_exists( $call[1] ) )
+                        continue;
+                    $this->assertTrue( method_exists( $call[1], $call[2] ), "$kind: {$example['title']} calls {$call[1]}::{$call[2]}(), which does not exist" );
+                    ++$checked;
+                }
+            }
+        }
+        $this->assertGreaterThan( 0, $checked );
+    }
+
+    public function testTheBasketInfoExampleUsesTheKeysOfTheBasketInfoArray()
+    {
+        $reachedBy = new ReflectionMethod( 'expHandlerWizard', 'reachedBy' );
+        $settings = expHandlerWizard::settings( array( 'name' => 'k1e_handler_ext', 'kind' => 'basketinfo', 'licence' => 'MIT',
+                                                      'parts' => self::allParts( 'expHandlerWizard' ) ) );
+        $code = implode( "\n", array_column( $reachedBy->invoke( null, $settings, expHandlerWizard::kind( 'basketinfo' ) ), 'code' ) );
+        $this->assertStringContainsString( 'eZShippingManager::updatePriceInfo(', $code );
+        $this->assertStringContainsString( "['total_price_info']['total_price_ex_vat']", $code );
+        $this->assertStringNotContainsString( "['total_ex_vat']", $code );
+    }
 }

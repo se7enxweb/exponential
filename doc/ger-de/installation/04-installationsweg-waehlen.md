@@ -275,7 +275,7 @@ aktiven Themes), HTTP 503 und einem `Retry-After`-Header, bevor die Einstellunge
   `php bin/php/maintenance.php off` beendet ihn.
 - Der **Assistent** schaltet ihn bei seiner ersten Anfrage ein, für jeden Browser außer seinem eigenen (das Cookie
   `exp_setup_wizard`), und auf seiner Seite „Beendet“ wieder aus; ein verlassener Assistent gibt die Website nach
-  30 Minuten frei ([Kapitel 5](05-setup-assistent.md#52-die-browser-sperre-und-der-wartungsmodus)).
+  15 Minuten frei ([Kapitel 5](05-setup-assistent.md#52-die-browser-sperre-und-der-wartungsmodus)).
 - Ein Probelauf schaltet ihn nicht ein.
 
 ## 4.5 Welche Methode für welche Situation

@@ -7,7 +7,8 @@ eZBinary File Type") is a file upload datatype, shown as **Enhanced File** in th
 It differs from the kernel's `ezbinaryfile` in three ways:
 
 - it keeps uploaded files in a download folder, with a limit;
-- it mails collected information as a multi-part mail when a file is attached;
+- it links to the uploaded file from the collected information page and its mail, through `enhancedezbinaryfile/download/<id>`
+  (policy `enhancedezbinaryfile/download`); the mail carries the link, not the file;
 - it offers a template operator that tests whether the file still exists.
 
 ## Settings
@@ -25,7 +26,11 @@ Test a file before you link to it with the `filecheck` operator:
 {if eq($attribute.data_text|filecheck,true)}...{/if}
 ```
 
-The multi-part mail is sent only when there is an attachment.
+The download folder is not served by the web server (anonymous visitors may upload to it), and no rewrite rule should
+serve it: the link on the collected information page and, with `[Security] FullPathMail=enabled`, in the form mail goes
+through `enhancedezbinaryfile/download/<id>`, which sends the file to users with the policy
+`enhancedezbinaryfile/download`. The form mail has no attachment: Exponential 6 sends it itself
+(`sendCollectedMail()`), and the extension's `collectinformation.php.addition` belongs to the 4.x kernel.
 
 ## What changed in the Exponential 6 releases
 

@@ -40,7 +40,7 @@ Bestellungen an ein ERP übergeben. Der Shop führt seinen Bestellabschluss übe
 
 | Teil | Wo |
 |---|---|
-| Liste der Gateways | `settings/paymentgateways.ini [GatewaysSettings] AvailableGateways[]`, `GatewaysDirectories[]` (Standard `kernel/shop/paymentgateways`) |
+| Liste der Gateways | `settings/paymentgateways.ini [GatewaysSettings] AvailableGateways[]`, `GatewaysDirectories[]` (standardmäßig leer) |
 | Basisklassen | `eZPaymentGateway` und `eZRedirectGateway` (`kernel/shop/classes/`), `eZPaymentCallbackChecker` für den Rückruf des Anbieters |
 | Registrierung | `eZPaymentGatewayType::registerGateway( $gateway, $class_name, $description )` (`kernel/classes/workflowtypes/event/ezpaymentgateway/ezpaymentgatewaytype.php`) |
 | Ein echtes Gateway | `ezpaypal` (erforderlich als `~1.2.3`): `classes/ezpaypalgateway.php` registriert sich mit `registerGateway(...)`; das Modul `paypal` beantwortet den Rückruf unter `/paypal/notify_url` |

@@ -25,7 +25,7 @@ extensions in the repository.
 | Setting | Shipped | Meaning |
 |---|---|---|
 | `AvailableGateways[]` | empty | Names of gateways to load from `GatewaysDirectories[]` |
-| `GatewaysDirectories[]` | `kernel/shop/paymentgateways` | Directories to search; this kernel directory is not shipped, so nothing is loaded from it |
+| `GatewaysDirectories[]` | empty | Directories to search for `<directory>/<gateway>/classes/<gateway>gateway.php`; the kernel ships no gateways of its own |
 
 The old misspelling `GatewaysDerictories` is still read when present (`eZPaymentGatewayType::loadAndRegisterBuiltInGateways()`).
 

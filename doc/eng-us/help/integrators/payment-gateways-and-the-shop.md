@@ -40,7 +40,7 @@ payment is a **workflow event** (*Payment gateway*, `event_ezpaymentgateway`) th
 
 | Part | Where |
 |---|---|
-| Gateway list | `settings/paymentgateways.ini [GatewaysSettings] AvailableGateways[]`, `GatewaysDirectories[]` (default `kernel/shop/paymentgateways`) |
+| Gateway list | `settings/paymentgateways.ini [GatewaysSettings] AvailableGateways[]`, `GatewaysDirectories[]` (empty by default) |
 | Base classes | `eZPaymentGateway` and `eZRedirectGateway` (`kernel/shop/classes/`), `eZPaymentCallbackChecker` for the provider's callback |
 | Registration | `eZPaymentGatewayType::registerGateway( $gateway, $class_name, $description )` (`kernel/classes/workflowtypes/event/ezpaymentgateway/ezpaymentgatewaytype.php`) |
 | A real gateway | `ezpaypal` (required as `~1.2.3`): `classes/ezpaypalgateway.php` registers itself with `registerGateway(...)`; the module `paypal` answers the callback at `/paypal/notify_url` |

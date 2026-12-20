@@ -110,9 +110,11 @@ class ezjscServerFunctionsJs extends ezjscServerFunctions
     public static function jqueryio( $args )
     {
         $rootUrl = self::getIndexDir();
+        // the same separator ezjscore/call splits on (ezjscServerRouter::splitCallList())
+        $separator = ezjscServerRouter::CALL_SEPARATOR;
         return "
 (function($) {
-    var _rootUrl = '$rootUrl', _serverUrl = _rootUrl + 'ezjscore/', _seperator = '@SEPERATOR$',
+    var _rootUrl = '$rootUrl', _serverUrl = _rootUrl + 'ezjscore/', _seperator = '$separator',
         _prefUrl = _rootUrl + 'user/preferences';
 
     // FIX: Ajax is broken on IE8 / IE7 on jQuery 1.4.x as it's trying to use the broken window.XMLHttpRequest object

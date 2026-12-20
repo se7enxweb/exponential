@@ -32,7 +32,13 @@ AvailableGateways[]
 
 ## GatewaysDirectories
 
-Standard: eine Liste mit 1: `kernel/shop/paymentgateways`.
+> Verzeichnisse, in denen für jedes Gateway in AvailableGateways\[\]  
+> <Verzeichnis>/<Gateway>/classes/<Gateway>gateway.php gesucht wird. Der Kernel liefert keine  
+> eigenen Gateways mit, deshalb ist die Liste leer. Das Gateway einer aktiven Erweiterung in  
+> extension/<Erweiterung>/classes/<Erweiterung>gateway.php wird ohne diese Einstellung gefunden.  
+> Beispiel: GatewaysDirectories\[\]=extension/mygateways/paymentgateways  
+
+Standard: eine leere Liste.
 
 ```ini
 <?php /* #?ini charset="utf-8"?
@@ -40,7 +46,6 @@ Standard: eine Liste mit 1: `kernel/shop/paymentgateways`.
 [GatewaysSettings]
 # ein leeres "GatewaysDirectories[]" zuerst ersetzt die ausgelieferte Liste; ohne es werden die Einträge hinzugefügt
 GatewaysDirectories[]
-GatewaysDirectories[]=kernel/shop/paymentgateways
 */ ?>
 ```
 
