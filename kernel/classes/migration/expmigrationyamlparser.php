@@ -25,7 +25,7 @@ class expMigrationYamlParser
 {
     /** The Composer package and the constraint composer.json names. */
     const LIBRARY_PACKAGE = 'symfony/yaml';
-    const LIBRARY_CONSTRAINT = '^5.4 || ^6.4 || ^7.0';
+    const LIBRARY_CONSTRAINT = '^3.4 || ^5.4 || ^6.4 || ^7.0 || ^8.0';
 
     /** The class that tells the component is loaded. */
     const LIBRARY_CLASS = 'Symfony\\Component\\Yaml\\Yaml';
@@ -96,15 +96,51 @@ class expMigrationYamlParser
         }
         $class = self::LIBRARY_CLASS;
         $flags = defined( $class . '::PARSE_EXCEPTION_ON_INVALID_TYPE' ) ? constant( $class . '::PARSE_EXCEPTION_ON_INVALID_TYPE' ) : 0;
+        // symfony/yaml 3.4 (the Symfony of Exponential Platform Legacy 2.5) only reports a duplicate key as a
+        // deprecation and keeps the last value; 4.0 and later throw. The notice is turned into the same error here.
+        $duplicate = null;
+        set_error_handler( function ( $level, $message ) use ( &$duplicate )
+        {
+            if ( strpos( (string)$message, 'Duplicate key' ) !== 0 )
+                return false; // every other notice goes on to the usual handling
+            if ( $duplicate === null )
+                $duplicate = (string)$message;
+            return true;
+        }, E_USER_DEPRECATED );
         try
         {
-            return call_user_func( array( $class, 'parse' ), (string)$text, $flags );
+            $value = call_user_func( array( $class, 'parse' ), (string)$text, $flags );
         }
         catch ( Exception $e )
         {
             $errors[] = self::message( $e );
             return null;
         }
+        finally
+        {
+            restore_error_handler();
+        }
+        if ( $duplicate !== null )
+        {
+            $errors[] = self::duplicateMessage( $duplicate );
+            return null;
+        }
+        return $value;
+    }
+
+    /**
+     * The error for the duplicate key notice of symfony/yaml 3.4 ("Duplicate key "a" detected whilst parsing YAML.
+     * Silent handling of duplicate mapping keys in YAML is deprecated since version 3.2 ... on line 2."), in the form
+     * of message(). Pure.
+     *
+     * @param string $notice
+     * @return string
+     */
+    public static function duplicateMessage( $notice )
+    {
+        $line = preg_match( '/\bon line (\d+)/', $notice, $m ) ? (int)$m[1] : 0;
+        $key = preg_match( '/^Duplicate key "([^"]*)"/', $notice, $k ) ? $k[1] : '';
+        return 'YAML' . ( $line > 0 ? ", line $line" : '' ) . ': Duplicate key "' . $key . '" detected';
     }
 
     /**

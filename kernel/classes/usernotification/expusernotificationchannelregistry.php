@@ -7,6 +7,10 @@
  * available. A channel class that sends out of the site declares a static isOutward() returning true. Channels are
  * constructed with their name. A name that is not registered is unknown.
  *
+ * symfony/notifier is optional (composer.json suggest). Without it no channel is available and nothing is delivered;
+ * notifierInstalled() is the one check, and it runs before any channel class is loaded, because every channel
+ * implements a Notifier interface.
+ *
  * @copyright Copyright CJW Network - Coolscreen.de, JAC Systeme GmbH, Webmanufaktur and Exponential Foundation. All rights reserved.
  * @license GNU General Public License v2.0 (or any later version)
  * @package kernel
@@ -28,6 +32,24 @@ class expUserNotificationChannelRegistry
     /** @var array|null replaces CHANNELS */
     protected static $channels = null;
 
+    /** @var bool|null replaces the check of notifierInstalled() in tests */
+    protected static $notifierInstalled = null;
+
+    /** @return bool whether symfony/notifier is installed, so that the channels and the Notifier can be loaded */
+    public static function notifierInstalled()
+    {
+        if ( self::$notifierInstalled !== null )
+            return self::$notifierInstalled;
+        return interface_exists( 'Symfony\\Component\\Notifier\\Channel\\ChannelInterface' )
+            && class_exists( 'Symfony\\Component\\Notifier\\Notifier' );
+    }
+
+    /** @param bool|null $installed what notifierInstalled() answers; null restores the real check */
+    public static function setNotifierInstalledForTest( $installed )
+    {
+        self::$notifierInstalled = $installed === null ? null : (bool)$installed;
+    }
+
     /** @return string[] the registered channel names */
     public static function names()
     {
@@ -36,13 +58,15 @@ class expUserNotificationChannelRegistry
 
     /**
      * @param string $name
-     * @return array available (bool) and reason ("unknown", "class missing" or the channel's own)
+     * @return array available (bool) and reason ("unknown", "notifier missing", "class missing" or the channel's own)
      */
     public static function availability( $name )
     {
         $map = self::map();
         if ( !is_string( $name ) || !isset( $map[$name] ) )
             return array( 'available' => false, 'reason' => 'unknown' );
+        if ( !self::notifierInstalled() )
+            return array( 'available' => false, 'reason' => 'notifier missing' );
         $class = $map[$name];
         if ( !class_exists( $class ) )
             return array( 'available' => false, 'reason' => 'class missing' );
@@ -60,7 +84,8 @@ class expUserNotificationChannelRegistry
     public static function isOutward( $name )
     {
         $map = self::map();
-        if ( !is_string( $name ) || !isset( $map[$name] ) || !class_exists( $map[$name] ) || !method_exists( $map[$name], 'isOutward' ) )
+        if ( !is_string( $name ) || !isset( $map[$name] ) || !self::notifierInstalled() || !class_exists( $map[$name] )
+             || !method_exists( $map[$name], 'isOutward' ) )
             return false;
         return call_user_func( array( $map[$name], 'isOutward' ) ) === true;
     }
@@ -74,6 +99,8 @@ class expUserNotificationChannelRegistry
      */
     public static function notifier( array $names )
     {
+        if ( !self::notifierInstalled() )
+            throw new RuntimeException( 'symfony/notifier is not installed' );
         $map = self::map();
         $channels = array();
         foreach ( $names as $name )

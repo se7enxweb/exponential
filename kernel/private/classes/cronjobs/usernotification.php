@@ -37,6 +37,11 @@ class Usernotification extends \Exponential\Runnable\CronjobPart
             $cli->output( 'Skipped: the user notification tables are not installed (database update)' );
             return true;
         }
+        if ( !\expUserNotificationChannelRegistry::notifierInstalled() )
+        {
+            $cli->output( 'Skipped: symfony/notifier is not installed, so no delivery can be sent (composer require symfony/notifier)' );
+            return true;
+        }
         $siteAccess = isset( $scope['siteaccess'] ) ? (string)$scope['siteaccess']
                     : ( isset( $GLOBALS['eZCurrentAccess']['name'] ) ? (string)$GLOBALS['eZCurrentAccess']['name'] : '' );
         $batch = $this->setting( $scope, 'BatchSize', 'Delivery', self::DEFAULT_BATCH_SIZE, true );

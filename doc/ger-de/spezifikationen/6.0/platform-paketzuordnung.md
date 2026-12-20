@@ -22,8 +22,8 @@ Ein „-“ bedeutet, dass das Repository für diese Spalte nichts angibt oder k
 | [cjw-exponential-platform-nexus](../../geschichte/oekosystem/cjw-exponential-platform-nexus.md) | `se7enxweb/cjw-exponential-platform-nexus` | `ezsystems/ezpublish-community`, `ezsystems/ezpublish-kernel` | `^7.1.3 \|\| ^7.2 \|\| ^7.4 \|\| ^8.0 \|\| ^8....` | 1.0.0.6 (2026-04-22) |
 | [exponential-legacy-installer](../../geschichte/oekosystem/exponential-legacy-installer.md) | `se7enxweb/exponential-legacy-installer` | `ezsystems/ezpublish-legacy-installer`, `se7enxweb/ezpublish-legacy-installer` | `^7.4 \|\| ^8.1 \|\| ^8.2` | 2.2.3 (2026-06-19) |
 | [exponential-platform](../../geschichte/oekosystem/exponential-platform.md) | `se7enxweb/exponential-platform` | `paragonie/random_compat`, `symfony/polyfill-ctype`, `symfony/polyfill-iconv` (+3) | `^7.3 \|\| ^8.1 \|\| ^8.2 \|\| ^8.3 \|\| ^8.4` | v3.2.9 (2025-09-28) |
-| [exponential-platform-dxp](../../geschichte/oekosystem/exponential-platform-dxp.md) | `se7enxweb/exponential-platform-dxp` | - | `>=8.3` | v0.0.0.2 (2026-03-21) |
-| [exponential-platform-dxp-skeleton](../../geschichte/oekosystem/exponential-platform-dxp-skeleton.md) | `se7enxweb/exponential-platform-dxp-skeleton` | `symfony/polyfill-ctype`, `symfony/polyfill-iconv`, `symfony/polyfill-php72` | `>=8.3` | - |
+| [exponential-platform-dxp](../../geschichte/oekosystem/exponential-platform-dxp.md) | `se7enxweb/exponential-platform-dxp` | - | `>=8.3` (Branch `5.x`); 8.4 bis 8.7 auf Branch `6.0` (DXP v3.0, Symfony 8) | v0.0.0.6 (2026-12-18, 5.x); v6.0.0.1 (2026-12-19, 6.0) |
+| [exponential-platform-dxp-skeleton](../../geschichte/oekosystem/exponential-platform-dxp-skeleton.md) | `se7enxweb/exponential-platform-dxp-skeleton` | `symfony/polyfill-ctype`, `symfony/polyfill-iconv`, `symfony/polyfill-php72` | `>=8.3` (Branch `5.x`); 8.4 bis 8.7 auf Branch `6.x` (DXP v3.0) | v2.0.0.8 (2026-12-19, 5.x); v3.0.0.0 (2026-12-19, 6.x) |
 | [exponential-platform-legacy](../../geschichte/oekosystem/exponential-platform-legacy.md) | `se7enxweb/exponential-platform-legacy` | `ezsystems/ezpublish-community`, `ezsystems/ezpublish-kernel` | `^7.1.3 \|\| ^8.1 \|\| ^8.2` | v5.0.2 (2026-04-16) |
 | [exponential-platform-nexus](../../geschichte/oekosystem/exponential-platform-nexus.md) | `se7enxweb/exponential-platform-nexus` | `ezsystems/ezpublish-community`, `ezsystems/ezpublish-kernel` | `^7.1.3 \|\| ^7.2 \|\| ^7.4 \|\| ^8.0 \|\| ^8....` | 1.3.0.12 (2026-12-18) |
 | [exponential-platform-nexus-starter](../../geschichte/oekosystem/exponential-platform-nexus-starter.md) | `(none declared)` | `symfony/polyfill-ctype`, `symfony/polyfill-iconv`, `symfony/polyfill-php72` | `>=8.4` | 1.0.0.0 (2026-04-26) |
@@ -100,7 +100,7 @@ Ein „-“ bedeutet, dass das Repository für diese Spalte nichts angibt oder k
 | [doctrine-dbal-schema](../../geschichte/oekosystem/doctrine-dbal-schema.md) | `se7enxweb/doctrine-dbal-schema` | `ezsystems/doctrine-dbal-schema` | `^7.1 \|\| ^8.1 \|\| ^8.2` | v4.0.0-alpha2 (2021-10-13) |
 | [DoctrineBundle](../../geschichte/oekosystem/DoctrineBundle.md) | `se7enxweb/doctrine-bundle` | `doctrine/doctrine-bundle` | `^7.1 \|\| ^8.0` | v1.5.2 (2015-08-31) |
 | [PHP-Parser](../../geschichte/oekosystem/PHP-Parser.md) | `se7enxweb/php-parser` | `nikic/php-parser` | `>=5.2` | v5.7.0 (2025-12-06) |
-| [symfony](../../geschichte/oekosystem/symfony.md) | `se7enxweb/synergy` (7x Synergy; vorher `se7enxweb/symfony`, das es ersetzt) | `symfony/asset`, `symfony/browser-kit`, `symfony/cache` (+49) | `^5.5.9\|>=7.0.8` | v3.4.61 (2026-12-18) |
+| [symfony](../../geschichte/oekosystem/symfony.md) | `se7enxweb/synergy` (7x Synergy, früher `se7enxweb/symfony`, das es ersetzt) | `se7enxweb/symfony`, `symfony/asset`, `symfony/browser-kit`, `symfony/cache` (+49) | `^5.5.9\|>=7.0.8` | v3.4.62 (2026-12-19) |
 | [twig](../../geschichte/oekosystem/twig.md) | `se7enxweb/twig` | `twig/twig` | `>=7.1.3` | v3.21.1 (2025-05-03) |
 
 ## Datenbankverwaltung

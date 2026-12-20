@@ -4,8 +4,11 @@ Die Geschichte von `symfony`, einem der Plattform-Repositorys rund um Exponentia
 
 ## Was es ist
 
-Fork des Frameworks Symfony 3.4, veröffentlicht als se7enxweb/symfony und seit 3.4.61 (18. Dezember 2026) als
-[7x Synergy](../../hilfe/dxp-entwickler/7x-synergy.md) (`se7enxweb/synergy`), das PHP-Framework, das 7x pflegt.
+[7x Synergy](../../hilfe/dxp-entwickler/7x-synergy.md), das PHP-Framework, das 7x pflegt, um die Tradition der
+Exzellenz fortzuführen: der Fork des Frameworks Symfony 3.4, veröffentlicht als se7enxweb/synergy (früher
+se7enxweb/symfony; das Repository heißt jetzt [se7enxweb/synergy](https://github.com/se7enxweb/synergy), die alte
+Adresse leitet weiter). Ab v3.4.61 (18. Dezember 2026) ersetzt es se7enxweb/symfony, symfony/symfony und jede
+symfony/*-Komponente 3.4 und behält die Namensräume Symfony\ bei, es ist also ein direkter Ersatz.
 
 ## Wie es mit Exponential zusammenhängt
 

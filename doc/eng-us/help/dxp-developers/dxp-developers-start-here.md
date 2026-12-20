@@ -47,6 +47,7 @@ Platform v5 installation. Where a fact comes from an upstream package, the page 
 | Task | Page |
 |---|---|
 | Decide whether the DXP is the right product | [Choosing DXP, Legacy, Nexus or Exponential 6](choosing-dxp-legacy-nexus-or-exponential-6.md) |
+| Start on Platform 6 and Symfony 8 (DXP v3.0), or move a DXP 2.x project there | [DXP v3.0: start here](dxp-v3/README.md), [Requirements](dxp-v3/requirements-for-dxp-v3.md), [Installing DXP v3.0](dxp-v3/installing-dxp-v3.md), [Upgrading DXP 2.x to 3.0](dxp-v3/upgrading-dxp-2-x-to-3-0.md) |
 | Run Platform 5 and the Exponential 6 kernel in one installation (Nexus 1.3.0.12) | [Nexus dual kernel: start here](nexus-dual-kernel/README.md), [Release notes of 18 December 2026](nexus-dual-kernel/release-notes-2026-12-18.md), [Upgrading Nexus 1.3.0.11 to 1.3.0.12](nexus-dual-kernel/upgrading-nexus-1-3-0-11-to-1-3-0-12.md) |
 | Know exactly what is installed | [Reading the metapackage](reading-the-metapackage.md), [The se7enxweb forks and `replace`](the-se7enxweb-forks-and-replace.md), [7x Synergy](7x-synergy.md) |
 | Install a project | [Versions you need](php-symfony-and-node-versions.md), [Installing with the skeleton](installing-with-the-skeleton.md), [Skeleton v2.0.0.7 and the 5.x branch](skeleton-v2-0-0-7-and-the-5x-branch.md), [Environment variables](environment-variables.md), [Databases](databases-mysql-postgresql-sqlite.md), [File permissions](file-permissions.md), [Web server setup](web-server-setup.md) |

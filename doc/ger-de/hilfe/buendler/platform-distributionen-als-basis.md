@@ -27,7 +27,7 @@ stattdessen [Exponential 6 als Basis](exponential-6-als-basis.md).
 
 | | Legacy | Nexus |
 |---|---|---|
-| Was | "Dual Kernel Symfony CMS which also includes a full copy of Exponential 6": ein Symfony-CMS mit zwei Kerneln, das eine vollständige Kopie von Exponential 6 enthält | ein fertiges Website-Projekt mit Demo-Inhalten, Exponential Layouts, einem Twig-Frontend, einer Administration, REST und GraphQL |
+| Was | "Dual Kernel Symfony CMS which also includes a full copy of Exponential 6": ein Symfony-CMS mit zwei Kerneln, das eine vollständige Kopie von Exponential 6 enthält | ein fertiges Website-Projekt mit Demo-Inhalten, Exponential Platform Layouts, einem Twig-Frontend, einer Administration, REST und GraphQL |
 | Erfordert | `se7enxweb/exponential` und `se7enxweb/legacy-bridge` | je Linie; siehe unten |
 | Für | bestehende Exponential-Websites, die Symfony daneben wollen | Agenturen und Teams, die schnell eine vollständige Website wollen |
 | Quelle | [Wer ist die Exponential Foundation?](../wer-ist-die-exponential-foundation.md#exponential-platform-legacy) | [Exponential Platform Nexus](../../funktionen/6.0/plattform-nexus-starter.md) |
@@ -42,8 +42,8 @@ Aus der `composer.json` und der `composer.lock` jedes Branches und Tags
 | 1.0.0.x | Stack von eZ Platform 2.5, Symfony 3.4, PHP 7.1.3 bis 8.5 | ja |
 | 1.1.0.x | Generation 3.3, Symfony 5.4, PHP `^8.0` | ja |
 | 1.2.0.x | Generation 4.6, Symfony 5.4, PHP 8.2 oder neuer | ja |
-| 1.3.0.x (aktuell) | Platform v5 (DXP 5 OSS), Exponential Layouts 2, SQLite als Standard, Symfony 7.4, PHP 8.4 bis 8.6 | ja, seit 1.3.0.12: Legacy Bridge 5 und der v5-Datenbank-Übersetzer |
-| der v5-Starter | Platform v5 (DXP 5 OSS), Exponential Layouts 2, SQLite als Standard, Symfony 7.4, PHP 8.4 oder neuer | **nein** |
+| 1.3.0.x (aktuell) | Platform v5 (DXP 5 OSS), Exponential Platform Layouts 2, SQLite als Standard, Symfony 7.4, PHP 8.4 bis 8.6 | ja, seit 1.3.0.12: Legacy Bridge 5 und der v5-Datenbank-Übersetzer |
+| der v5-Starter | Platform v5 (DXP 5 OSS), Exponential Platform Layouts 2, SQLite als Standard, Symfony 7.4, PHP 8.4 oder neuer | **nein** |
 
 Ein Bundle, das "Exponential 6 inklusive" verspricht, baut auf jeder Nexus-Linie auf (auf 1.3.0.x ab 1.3.0.12), nicht
 auf dem v5-Starter ([Nexus mit zwei Kerneln](../dxp-entwickler/nexus-zwei-kernel/README.md)).

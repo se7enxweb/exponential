@@ -146,7 +146,9 @@ jobs:
               export PHPUNIT_VERSION="^11.5"
             fi
           fi
-          php -r '$file = getenv("CI_COMPOSER_FILE"); $data = json_decode(file_get_contents($file), true, 512, JSON_THROW_ON_ERROR); if (($phpunit = getenv("PHPUNIT_VERSION")) !== false && $phpunit !== "") { $data["require-dev"]["phpunit/phpunit"] = $phpunit; } $data["require-dev"]["mongodb/mongodb"] = "^1.21 || ^2.0"; file_put_contents($file, json_encode($data, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES) . PHP_EOL);'
+          # Composer runs with --ignore-platform-req=php, so on PHP below 8.4 it would take symfony/yaml 8,
+          # which needs PHP 8.4; the overlay keeps those legs on the 5.4 to 7 lines the kernel also allows.
+          php -r '$file = getenv("CI_COMPOSER_FILE"); $data = json_decode(file_get_contents($file), true, 512, JSON_THROW_ON_ERROR); if (($phpunit = getenv("PHPUNIT_VERSION")) !== false && $phpunit !== "") { $data["require-dev"]["phpunit/phpunit"] = $phpunit; } $data["require-dev"]["mongodb/mongodb"] = "^1.21 || ^2.0"; if (PHP_VERSION_ID < 80400) { $data["require"]["symfony/yaml"] = "^5.4 || ^6.4 || ^7.0"; } file_put_contents($file, json_encode($data, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES) . PHP_EOL);'
           # The overlay's require-dev differs per PHP version, so no committed
           # lock can fit every leg: resolve it fresh from composer.json each run.
           # A committed overlay lock froze every package at the versions of the
@@ -220,6 +222,62 @@ jobs:
       - name: Run the performance guard without Xdebug
         if: matrix.shard == 'other'
         run: php -d xdebug.mode=off vendor/bin/phpunit --colors=always tests/tests/lib/twig/expTwigPerformanceGuardTest.php
+
+      - name: Clean CI Composer overlay
+        if: always()
+        run: rm -f "${CI_COMPOSER_FILE}" "${CI_COMPOSER_FILE%.json}.lock"
+
+  # symfony/yaml 3.4 is the YAML of the Symfony 3.4 that Exponential Platform Legacy 2.5 runs on, and composer.json
+  # allows it so that the kernel installs there. This leg installs that Symfony 3.4 and runs the YAML migration tests on it: the
+  # parser, the documents, the checks, the runner (expMigrationYamlTest) and a run on SQLite (expMigrationYamlSqliteTest).
+  yaml34:
+    name: YAML migrations on symfony/yaml 3.4 (PHP 8.3)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      CI_COMPOSER_FILE: composer.ci-yaml34.json
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 1
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: dom, libxml, mbstring, pcre, json, iconv, reflection, session, spl, simplexml, gd, pdo_sqlite, sqlite3, zip
+          coverage: none
+          tools: composer:v2
+
+      # Every upstream symfony/yaml 3.4 release carries open advisories, so Composer's security blocking refuses
+      # them; Exponential Platform Legacy 2.5 takes symfony/yaml from se7enxweb/synergy, the maintained Symfony 3.4
+      # that replaces it, and lists the advisories that release fixes. The leg installs the same way: synergy as in
+      # the 2.5 line's composer.json, with that file's advisory lists, and without the optional symfony/notifier,
+      # which needs Symfony 5.4 or later.
+      - name: Install dependencies with symfony/yaml 3.4
+        run: |
+          cp composer.json "${CI_COMPOSER_FILE}"
+          curl -fsSL --retry 3 https://raw.githubusercontent.com/se7enxweb/exponential-platform-legacy/master/composer.json -o legacy25.composer.json
+          php -r '$file = getenv("CI_COMPOSER_FILE"); $data = json_decode(file_get_contents($file), true, 512, JSON_THROW_ON_ERROR); $legacy = json_decode(file_get_contents("legacy25.composer.json"), true, 512, JSON_THROW_ON_ERROR); $data["require-dev"]["phpunit/phpunit"] = "^11.5"; unset($data["require-dev"]["symfony/notifier"]); $data["require"]["se7enxweb/synergy"] = $legacy["require"]["se7enxweb/synergy"]; $data["config"]["audit"]["ignore"] = array_merge($data["config"]["audit"]["ignore"] ?? [], $legacy["config"]["audit"]["ignore"] ?? []); $data["config"]["policy"]["advisories"]["ignore-id"] = array_merge($data["config"]["policy"]["advisories"]["ignore-id"] ?? [], $legacy["config"]["policy"]["advisories"]["ignore-id"] ?? []); file_put_contents($file, json_encode($data, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES) . PHP_EOL);'
+          rm -f legacy25.composer.json
+          for attempt in 1 2 3; do
+            COMPOSER="${CI_COMPOSER_FILE}" composer update --with-all-dependencies --prefer-dist --no-progress --no-interaction --ignore-platform-req=php --ignore-platform-req=ext-mongodb && break
+            [ "$attempt" = 3 ] && exit 1
+            echo "::warning::composer update failed (attempt $attempt of 3)"
+            sleep $((attempt * 15))
+          done
+          COMPOSER="${CI_COMPOSER_FILE}" composer show se7enxweb/synergy | grep -E '^versions'
+          test -f vendor/se7enxweb/synergy/src/Symfony/Component/Yaml/Yaml.php
+          php -r 'require "vendor/autoload.php"; $file = (new ReflectionClass("Symfony\\Component\\Yaml\\Yaml"))->getFileName(); echo "Yaml class: $file\n"; exit(strpos($file, "/se7enxweb/synergy/") !== false ? 0 : 1);'
+
+      - name: Generate autoloads
+        run: php bin/php/ezpgenerateautoloads.php -s -e
+
+      - name: Run the YAML migration tests
+        run: |
+          vendor/bin/phpunit --colors=always --fail-on-warning tests/tests/kernel/classes/migration/expMigrationYamlTest.php
+          vendor/bin/phpunit --colors=always --fail-on-warning tests/tests/kernel/classes/migration/expMigrationYamlSqliteTest.php
 
       - name: Clean CI Composer overlay
         if: always()
@@ -345,7 +403,9 @@ jobs:
         run: |
           cp composer.json "${CI_COMPOSER_FILE}"
           export PHPUNIT_VERSION="^11.5"
-          php -r '$file = getenv("CI_COMPOSER_FILE"); $data = json_decode(file_get_contents($file), true, 512, JSON_THROW_ON_ERROR); if (($phpunit = getenv("PHPUNIT_VERSION")) !== false && $phpunit !== "") { $data["require-dev"]["phpunit/phpunit"] = $phpunit; } $data["require-dev"]["mongodb/mongodb"] = "^1.21 || ^2.0"; file_put_contents($file, json_encode($data, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES) . PHP_EOL);'
+          # Composer runs with --ignore-platform-req=php, so on PHP below 8.4 it would take symfony/yaml 8,
+          # which needs PHP 8.4; the overlay keeps those legs on the 5.4 to 7 lines the kernel also allows.
+          php -r '$file = getenv("CI_COMPOSER_FILE"); $data = json_decode(file_get_contents($file), true, 512, JSON_THROW_ON_ERROR); if (($phpunit = getenv("PHPUNIT_VERSION")) !== false && $phpunit !== "") { $data["require-dev"]["phpunit/phpunit"] = $phpunit; } $data["require-dev"]["mongodb/mongodb"] = "^1.21 || ^2.0"; if (PHP_VERSION_ID < 80400) { $data["require"]["symfony/yaml"] = "^5.4 || ^6.4 || ^7.0"; } file_put_contents($file, json_encode($data, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES) . PHP_EOL);'
           # Resolved fresh each run; see the phpunit job.
           # Retried: a Packagist or GitHub hiccup is not a test failure
           for attempt in 1 2 3; do

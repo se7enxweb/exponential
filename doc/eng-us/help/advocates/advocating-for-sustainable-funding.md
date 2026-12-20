@@ -42,7 +42,7 @@ From the se7enxweb profile README, as quoted in the help:
 - **The Foundation**: core library maintenance, API and core documentation, integration layers (GraphQL, REST, Solr),
   community infrastructure, Zeta Components security hardening
   ([What the Foundation funds](../who-is-the-exponential-foundation.md#what-the-foundation-funds)).
-- **7x**: monthly releases, Zeta Components patches, the LegacyBridge, the Symfony fork, the database translator, the
+- **7x**: monthly releases, Zeta Components patches, the LegacyBridge, the Symfony fork 7x Synergy, the database translator, the
   training book mirror ([The Foundation and 7x](../who-is-the-exponential-foundation.md#the-foundation-and-7x)).
 
 ## Making the case

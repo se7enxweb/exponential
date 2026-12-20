@@ -127,7 +127,7 @@ Eine Entscheidungsübung zu zweit, mit geöffnetem Kapitel 16.
 3. Von der Darstellung und dem eigenen Code, nicht von den Inhalten; die Inhaltstabellen werden gemeinsam genutzt
    ([Kapitel 16.2](../../../../installation/16-migration-von-ez-platform-und-ibexa.md#162-einen-weg-wählen)).
 4. Zuerst dieselbe Generation: Nexus `1.2.0.x` (oder das 4.6-Skeleton), danach die Generation wechseln (Kapitel 16.2).
-5. **Falsch.** Nexus baut Seiten mit Exponential Layouts; der Page Builder hat keine Entsprechung (Kapitel 16.1, 16.5.9).
+5. **Falsch.** Nexus baut Seiten mit Exponential Platform Layouts; der Page Builder hat keine Entsprechung (Kapitel 16.1, 16.5.9).
 
 </details>
 

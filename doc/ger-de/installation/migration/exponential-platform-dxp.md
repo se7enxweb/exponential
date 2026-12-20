@@ -15,7 +15,7 @@ beiden Projekt-Skeletons:
 | Name | Repository | Neuestes Release | Generation | Symfony | PHP |
 |---|---|---|---|---|---|
 | DXP 1.x | `se7enxweb/exponential-platform-v4x-dxp-skeleton` | `v1.0.0.2` | 4.6 (`exponential-platform-dxp 4.6.x-dev`) | 5.4 | `^7.4` bis `^8.5` |
-| DXP 2.x | `se7enxweb/exponential-platform-dxp-skeleton` | `v2.0.0.7` | v5 (`exponential-platform-dxp 5.x-dev`) | 7.4 | `>=8.3` |
+| DXP 2.x | `se7enxweb/exponential-platform-dxp-skeleton` | `v2.0.0.9` | v5 (`exponential-platform-dxp 5.x-dev`) | 7.4 | `>=8.3` |
 
 Beide setzen das Metapaket `se7enxweb/exponential-platform-dxp` voraus (Releases `0.0.0.1`, `v0.0.0.2`), dessen Kernel
 `se7enxweb/exponential-platform-dxp-core` ist (`v5.0.9` als neuestes Release; `v4.6.x`-Tags für die Linie 4.6). Eine
@@ -94,7 +94,7 @@ Schemaschritte, kostet aber das Schreiben des Importers und den Verlust der Vers
 | TPL-Templates, Overrides | Twig-Templates, Konfiguration der Inhaltsansichten in YAML (von Hand neu geschrieben, [17.5](../17-migrationsreferenz.md#175-templates-tpl-und-twig)) |
 | INI-Einstellungen | YAML-Konfiguration ([17.4](../17-migrationsreferenz.md#174-einstellungen-ini-und-yaml)) |
 | Extensions, Module | Symfony-Bundles, Controller |
-| Exponential Layouts | in DXP nicht vorhanden; bauen Sie die Seiten neu auf oder nutzen Sie Nexus für Exponential Layouts auf Symfony |
+| Exponential Platform Layouts | in DXP nicht vorhanden; bauen Sie die Seiten neu auf oder nutzen Sie Nexus für Exponential Platform Layouts auf Symfony |
 | URL-Aliase | dieselben Aliase, neu erzeugt durch den Plattform-Befehl (`ibexa:urls:regenerate-aliases` beim Hersteller, [17.9](../17-migrationsreferenz.md#179-werkzeuge-für-migration-und-upgrade)) |
 | REST v1/v2 von `ezprestapi` | REST v2 der Plattform (andere Routen und Medientypen); Clients müssen angepasst werden |
 | Velocity, SQLite, MongoDB, Oracle | ein Webserver mit PHP-FPM; MySQL/MariaDB oder PostgreSQL (SQLite in den Startern) |

@@ -73,7 +73,7 @@ For PostgreSQL read [PostgreSQL notes](postgresql-notes.md) before the first ins
 php bin/console exponential:install exponential-media
 ```
 
-The command creates the Platform schema (`ibexa_*` tables), the demo content of the media site, Exponential Layouts
+The command creates the Platform schema (`ibexa_*` tables), the demo content of the media site, Exponential Platform Layouts
 and the users. The Exponential 6 kernel needs no installer of its own: through the
 [database translator](the-database-translator.md) it works on the tables the command has just created.
 

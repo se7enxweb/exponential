@@ -42,7 +42,7 @@ Aus der Profil-README von se7enxweb, wie sie in der Hilfe zitiert wird:
 - **Die Foundation**: Pflege der Kernbibliotheken, API- und Kerndokumentation, Integrationsschichten (GraphQL, REST,
   Solr), Community-Infrastruktur, Sicherheitshärtung der Zeta Components
   ([Was die Foundation finanziert](../wer-ist-die-exponential-foundation.md#was-die-foundation-finanziert)).
-- **7x**: monatliche Releases, Patches an den Zeta Components, die LegacyBridge, der Symfony-Fork, der
+- **7x**: monatliche Releases, Patches an den Zeta Components, die LegacyBridge, der Symfony-Fork 7x Synergy, der
   Datenbankübersetzer, der Spiegel der Schulungsbücher ([Die Foundation und 7x](../wer-ist-die-exponential-foundation.md#die-foundation-und-7x)).
 
 ## Gute Argumente vorbringen

@@ -1,6 +1,6 @@
 # Layouts auf der Plattform: der Fork von layouts-core
 
-Diese Seite ist für Entwickler von Nexus- und DXP-Projekten auf der Symfony-basierten Plattform, die Exponential Layouts unter
+Diese Seite ist für Entwickler von Nexus- und DXP-Projekten auf der Symfony-basierten Plattform, die Exponential Platform Layouts unter
 PHP 8.4 oder 8.5 verwenden. Der Fork von se7enxweb des Layouts-Kerns lässt Block-Templates, die Parameter lesen, auf
 diesen PHP-Versionen funktionieren.
 

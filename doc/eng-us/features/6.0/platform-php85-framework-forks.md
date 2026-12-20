@@ -20,11 +20,17 @@ Exponential Platform 1.x / 2.5 and Nexus 1.0.0.x run on the Symfony 3.4 generati
 
 ## What each fork fixes
 
-### `se7enxweb/synergy` (Symfony 3.4 monolith, formerly `se7enxweb/symfony`)
+### 7x Synergy, `se7enxweb/synergy` (Symfony 3.4 monolith, formerly `se7enxweb/symfony`)
 
-The fork is named [7x Synergy](../../help/dxp-developers/7x-synergy.md) since release 3.4.61 (18 December 2026): the
-same code and `Symfony\` namespaces under the package name `se7enxweb/synergy`, which replaces `se7enxweb/symfony`.
-Release 3.4.60 of the same day backports 35 CVE fixes from current Symfony to the 3.4 line.
+[7x Synergy](../../help/dxp-developers/7x-synergy.md) is the PHP framework maintained by 7x to continue the tradition
+of excellence. It was published as `se7enxweb/symfony` until v3.4.60; from v3.4.61 (18 December 2026) it is
+`se7enxweb/synergy` (repository [se7enxweb/synergy](https://github.com/se7enxweb/synergy), the old
+`se7enxweb/symfony` address redirects). Synergy replaces `se7enxweb/symfony`, `symfony/symfony` and every `symfony/*`
+3.4 component and keeps the `Symfony\` namespaces, so it is a drop-in change: require `se7enxweb/synergy ~3.4.61` and
+change any path under `vendor/se7enxweb/symfony/` (for example the autoload `files` entry for `dump.php`) to
+`vendor/se7enxweb/synergy/`. Packagist serves every version under both names, so projects that still require
+`se7enxweb/symfony` keep installing. Release 3.4.60 of the same day backports 35 CVE fixes from current Symfony to the
+3.4 line.
 
 | Date | Change | Effect |
 |---|---|---|

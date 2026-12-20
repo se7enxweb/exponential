@@ -186,6 +186,16 @@ class expUserNotificationService
             if ( $remaining === array() )
                 return $result;
 
+            // Without symfony/notifier (optional, see composer.json suggest) nothing can be delivered, and the
+            // message and channel classes cannot even be loaded; every recipient is reported as skipped.
+            if ( !expUserNotificationChannelRegistry::notifierInstalled() )
+            {
+                foreach ( $remaining as $userId )
+                    $result->addSkipped( $userId, 'notifier_missing' );
+                $this->log( 'notify', $source, 'notifier missing' );
+                return $result;
+            }
+
             $resolved = expUserNotificationSubscriptions::resolve( $type );
             // The other channels refer to the stored row, so the system channel goes first.
             if ( in_array( 'system', $resolved['channels'], true ) )

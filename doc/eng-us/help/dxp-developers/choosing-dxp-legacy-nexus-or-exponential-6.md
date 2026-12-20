@@ -27,17 +27,17 @@ four candidates on facts read from their packages and documentation, and gives t
 2. **Is there an Exponential 6 site to keep?** Then the dual-kernel distributions (Legacy, and Nexus on every line, 1.3.0.x since 1.3.0.12)
    keep it running beside Symfony.
 3. **Do editors need to arrange pages with blocks?** The DXP ships only the Layouts core, not an editor. Nexus ships
-   the Exponential Layouts editor for Symfony; Exponential 6 has Exponential Layouts in the legacy kernel.
+   the Exponential Platform Layouts editor for Symfony; Exponential 6 has Exponential Layouts in the legacy kernel.
 
 ## The comparison
 
 | | Exponential Platform DXP | Exponential Platform Legacy | Exponential Platform Nexus | Exponential 6 |
 |---|---|---|---|---|
-| Kernel | Platform v5 | Platform plus the Exponential 6 kernel | Platform plus the Exponential 6 kernel on every line; the current 1.3.0.x line (since 1.3.0.12) is DXP 5 with Exponential Layouts 2, Legacy Bridge 5 and the v5 database translator ([Nexus dual kernel](nexus-dual-kernel/README.md)); the v5 starter is Platform only | Exponential 6 |
+| Kernel | Platform v5; Platform 6 on Symfony 8 with DXP v3.0 ([DXP v3.0](dxp-v3/README.md)) | Platform plus the Exponential 6 kernel | Platform plus the Exponential 6 kernel on every line; the current 1.3.0.x line (since 1.3.0.12) is DXP 5 with Exponential Platform Layouts 2, Legacy Bridge 5 and the v5 database translator ([Nexus dual kernel](nexus-dual-kernel/README.md)); the v5 starter is Platform only | Exponential 6 |
 | Framework | Symfony 7.4 | Symfony (per line) | Symfony (per line; 7.4 for 1.3 and the v5 starter) | none |
 | PHP | 8.3 or newer | per line | 8.4 to 8.6 for 1.3; 8.4 or newer for the v5 starter | see [Getting started](../getting-started.md) |
 | Templates | Twig | Twig and `.tpl` | Twig (and `.tpl` on the dual-kernel lines) | `.tpl` |
-| Page builder | Layouts core only, no editor | per line | Exponential Layouts with its editor | Exponential Layouts |
+| Page builder | Layouts core only, no editor | per line | Exponential Platform Layouts with its editor | Exponential Layouts |
 | Demo content | none | per line | yes | site packages |
 | Start with | [DXP skeleton](../../features/6.0/platform-dxp-skeleton.md) | [Legacy bridge](../../features/6.0/legacy-bridge.md) | [Nexus starter](../../features/6.0/platform-nexus-starter.md) | [Getting started](../getting-started.md) |
 
@@ -50,9 +50,9 @@ Sources: the metapackage requirements, [Exponential Platform Nexus: a finished s
 | Situation | Choose | Why |
 |---|---|---|
 | New project, Symfony team, content through APIs and Twig | DXP | Clean single kernel, REST and GraphQL included |
-| New project, editors must build pages from blocks, Symfony team | Nexus (1.3 or the v5 starter) | Ships the Exponential Layouts editor and a demo site |
+| New project, editors must build pages from blocks, Symfony team | Nexus (1.3 or the v5 starter) | Ships the Exponential Platform Layouts editor and a demo site |
 | An Exponential 6 site that must keep running while a Symfony front end grows | Legacy | The legacy bridge serves both kernels from one database |
-| Both kernels, with the Exponential Layouts editor and a demo site, on Platform v5 | Nexus 1.3.0.12 | Legacy Bridge 5 and the v5 database translator run the Exponential 6 kernel on the Platform database ([Nexus dual kernel](nexus-dual-kernel/README.md)) |
+| Both kernels, with the Exponential Platform Layouts editor and a demo site, on Platform v5 | Nexus 1.3.0.12 | Legacy Bridge 5 and the v5 database translator run the Exponential 6 kernel on the Platform database ([Nexus dual kernel](nexus-dual-kernel/README.md)) |
 | A site on eZ Platform 3.3 or Ibexa OSS 4.6 to modernize | DXP (v5) or the [4.6.x skeleton](the-v4x-skeleton.md) | Same content model lineage ([Coming from Ibexa OSS or eZ Platform](coming-from-ibexa-oss-or-ez-platform.md)) |
 | A CMS with a shop, workflows and multisite on PHP only | Exponential 6 | Those features are in its kernel |
 | Learning, a tiny site | Exponential Basic | [Which product is for you](../who-is-the-exponential-foundation.md#which-product-is-for-you) |

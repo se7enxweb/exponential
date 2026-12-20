@@ -104,7 +104,7 @@ supports direct change within the Exponential Project, Sub Projects, New Feature
 7x" (<https://foundation.exponential.earth/>).
 
 The profile README explains the two sponsorship streams: sponsoring 7x funds "the company that keeps the lights on"
-(monthly releases, Zeta Components patches, the LegacyBridge, the Symfony fork, the database translator, the training
+(monthly releases, Zeta Components patches, the LegacyBridge, the Symfony fork 7x Synergy, the database translator, the training
 book mirror); sponsoring the Foundation funds "the open-source project itself".
 
 ## What the sources do not say
@@ -126,7 +126,7 @@ The "State" column is the state on 18 October 2026, with its source.
 | [Exponential Basic](#exponential-basic) | The simple CMS of the eZ Publish 2 line | Education, personal use, small sites | v2.4.0.3 (repository description) |
 | [Exponential Platform 3.2.9](#exponential-platform-329) | Symfony-only CMS from the last free eZ Platform | Teams on the eZ Platform 3 stack | 3.2.9 (repository description) |
 | [Exponential Platform Legacy](#exponential-platform-legacy) | Symfony platform plus Exponential 6 (dual kernel) | Sites that keep Exponential 6 and add Symfony | 2.5.x to 5.0.x lines (README) |
-| [Exponential Platform Nexus](#exponential-platform-nexus) | Platform plus Exponential 6, Exponential Layouts and Media Site, with demo content | Agencies and teams who want a complete site fast | 1.0.0.x to 1.3.0.x lines (README) |
+| [Exponential Platform Nexus](#exponential-platform-nexus) | Platform plus Exponential 6, Exponential Platform Layouts and Media Site, with demo content | Agencies and teams who want a complete site fast | 1.0.0.x to 1.3.0.x lines (README) |
 | [Exponential Platform DXP](#exponential-platform-dxp) | Symfony-only DXP meta package, the freedom-enabled continuation of Ibexa DXP OSS | New Symfony projects | "Stable; Open Source" (its composer.json) |
 | [Exponential Velocity](#exponential-velocity) | A web and application server written in PHP | Anyone serving Exponential, and other PHP applications | Required at `~0.0.4.57` (README; it runs on PHP 8.0 since release 0.0.4.54) |
 | [Exponential Intelligence](#exponential-intelligence) | A writing assistant in the administration | Editors and the people who manage them | Required since 6.0.15, `~0.0.1.18` in composer.json |
@@ -468,7 +468,7 @@ No events (conferences, meetups) are documented in the sources used for this pag
 | **Legacy** | The Exponential 6 kernel when it runs beside a Symfony platform ("Referred to as `legacy` in Exponential Platform 5.x and Ibexa OSS", README) |
 | **Exponential Platform** | The Symfony based line descending from eZ Platform |
 | **Dual kernel** | A distribution that runs the Symfony platform and Exponential 6 together (Legacy, Nexus) |
-| **Nexus** | The Exponential Platform distribution with Exponential Layouts, Media Site and Exponential 6 |
+| **Nexus** | The Exponential Platform distribution with Exponential Platform Layouts, Media Site and Exponential 6 |
 | **DXP** | Digital Experience Platform; here the Symfony-only Exponential Platform DXP |
 | **Exponential Basic** | The simple CMS of the eZ Publish 2 line |
 | **Velocity** | Exponential's own PHP web and application server (`vc`) |

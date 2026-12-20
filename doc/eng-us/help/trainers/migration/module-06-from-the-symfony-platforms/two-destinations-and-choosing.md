@@ -121,7 +121,7 @@ A decision exercise in pairs, with chapter 16 open.
 3. Of the presentation and the custom code, not of the content; the content tables are shared
    ([chapter 16.2](../../../../install/16-migrating-from-ez-platform-and-ibexa.md#162-choosing-a-path)).
 4. Same generation first: Nexus `1.2.0.x` (or the 4.6 skeleton), then change the generation afterwards (chapter 16.2).
-5. **False.** Nexus builds pages with Exponential Layouts; the Page Builder has no counterpart (chapter 16.1, 16.5.9).
+5. **False.** Nexus builds pages with Exponential Platform Layouts; the Page Builder has no counterpart (chapter 16.1, 16.5.9).
 
 </details>
 

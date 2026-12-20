@@ -29,7 +29,7 @@ Beide Einträge wurden am 18. Oktober 2026 über die GitHub-API gelesen.
 Das Profil-README von se7enxweb erklärt die beiden Ströme (zitiert in
 [Wer ist die Exponential Foundation?](../wer-ist-die-exponential-foundation.md#die-foundation-und-7x)): Ein Sponsoring
 von 7x finanziert „das Unternehmen, das den Betrieb am Laufen hält“ (monatliche Releases, Patches für die Zeta
-Components, die LegacyBridge, den Symfony-Fork, den Datenbank-Übersetzer, den Spiegel des Schulungsbuchs); ein
+Components, die LegacyBridge, den Symfony-Fork 7x Synergy, den Datenbank-Übersetzer, den Spiegel des Schulungsbuchs); ein
 Sponsoring der Foundation finanziert „das Open-Source-Projekt selbst“.
 
 | Sie möchten finanzieren | Wählen Sie |

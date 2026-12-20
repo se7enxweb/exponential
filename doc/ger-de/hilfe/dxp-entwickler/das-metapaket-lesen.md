@@ -56,8 +56,8 @@ werden in getaggten Versionen verlangt, wo es eine gibt (`se7enxweb/admin-ui` `^
 ## Das Skeleton, Abschnitt für Abschnitt
 
 **`require`.** PHP `>=8.3`, die Erweiterungen `ctype`, `iconv`, `gd`, `curl`, `json`, `xsl`, `xml`, `intl`,
-`mbstring`, dann `se7enxweb/exponential-platform-dxp` in `5.x-dev` (seit Skeleton v2.0.0.7,
-[Skeleton v2.0.0.7 und der Branch 5.x](skeleton-v2-0-0-7-und-der-branch-5x.md)), `symfony/flex`, `symfony/runtime` und
+`mbstring`, dann `se7enxweb/exponential-platform-dxp` in `5.x-dev` (der Branch 5.x, bis Dezember 2026 master; seit
+Skeleton v2.0.0.7, [Skeleton v2.0.0.7 und der Branch 5.x](skeleton-v2-0-0-7-und-der-branch-5x.md)), `symfony/flex`, `symfony/runtime` und
 `nyholm/psr7`. **`require-dev`** ergänzt das Debug-Bundle, Stopwatch und den Web Profiler von Symfony.
 
 **`config.allow-plugins`.** Nur `ibexa/post-install`, `symfony/flex` und `symfony/runtime` dürfen als
