@@ -342,7 +342,7 @@ The tilde constraint floats the last position given: `~2.4.11` means `>=2.4.11 <
 its package, then activate it and regenerate the class maps:
 
 ```bash
-composer require se7enxweb/ezfind
+composer require se7enxweb/ezscriptmonitor
 php bin/php/ezpgenerateautoloads.php -e
 ```
 
@@ -357,14 +357,17 @@ ActiveExtensions[]=ezfind
 
 Then clear the INI cache (`php bin/php/ezcache.php --clear-tag=ini`), and restart Velocity if it serves the site.
 
-Two packages of `composer.json` arrive inactive on purpose and are switched on when you want them: the job queue
+The Solr search `se7enxweb/exp_find` (`extension/ezfind`) is required too and arrives inactive: a site enables it
+with `ActiveExtensions[]=ezfind` once a Solr server runs ([exp_find](https://github.com/se7enxweb/exp_find)).
+
+Two more packages of `composer.json` arrive inactive on purpose and are switched on when you want them: the job queue
 `se7enxweb/expqueue` (`extension/expqueue`, [expqueue](../features/6.0/extensions/expqueue.md)) and Exponential
 Intelligence, the writing assistant of the administration, `se7enxweb/expai` (`extension/expai`,
 [expai](../features/6.0/extensions/expai.md)). Both need tables of their own and a cron line; the assistant also a
 provider key in `settings/override/expai.ini.append.php`. [Section 10.13](10-after-installing.md#1013-extension-management)
 has the steps.
 
-`composer.json`'s `suggest` block lists further extensions with a sentence each: `ezsi`, `ezscriptmonitor`, `ezfind`,
+`composer.json`'s `suggest` block lists further extensions with a sentence each: `ezsi`, `ezscriptmonitor`,
 `ezauthorize`, `bcurlaliaswithdash`, `sevenx_valkey`, `sevenx_valkey_cache`, `ezownerchange`, `adminaid`, `ezpm` and
 `hcaptcha` among them. Every extension has its own repository under
 [github.com/se7enxweb](https://github.com/se7enxweb) and carries its version in `ezinfo.php` and `extension.xml`; the

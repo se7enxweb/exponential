@@ -104,7 +104,7 @@ entscheidet also, welche Erweiterungen eine Installation hat und in welchen Vers
 Eine hinzuzufügen sind drei Schritte:
 
 ```bash
-composer require se7enxweb/ezfind
+composer require se7enxweb/ezscriptmonitor
 php bin/php/ezpgenerateautoloads.php -e
 php bin/php/ezcache.php --clear-tag=ini
 ```
@@ -113,7 +113,9 @@ und sie in `[ExtensionSettings] ActiveExtensions[]` zu aktivieren (in der Admini
 oder in `settings/override/site.ini.append.php`); starten Sie Velocity neu, wenn er die Website ausliefert.
 
 Der Block `suggest` von `composer.json` listet optionale Erweiterungen auf, die ein Hoster als Zusatzleistungen anbieten
-kann, darunter `ezfind` (Solr-Suche), `sevenx_valkey_cache` (Cache auf Valkey oder Redis), `ezscriptmonitor` und `hcaptcha`.
+kann, darunter `sevenx_valkey_cache` (Cache auf Valkey oder Redis), `ezscriptmonitor` und `hcaptcha`. Die Solr-Suche
+`ezfind` (`se7enxweb/exp_find`) steht in `require`: Jede Installation hat sie, und eine Website schaltet sie ein, wenn
+ihr Hoster Solr betreibt.
 
 ## Sicher aktualisieren
 

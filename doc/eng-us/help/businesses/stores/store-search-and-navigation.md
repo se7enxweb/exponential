@@ -78,7 +78,8 @@ Large catalogs, and customers who want to filter, call for Solr through the `ezf
 | File contents | Manuals and data sheets found by their text |
 | Tag clouds | A visual way into the catalog |
 
-`ezfind` is suggested in the root `composer.json` (`se7enxweb/ezfind`) and needs a Solr server, which your host runs
+`ezfind` comes with every installation (`se7enxweb/exp_find` in the root `composer.json`), inactive until the site
+enables it, and needs a Solr server, which your host runs
 ([Search backends](../../hosting/basics/search-backends.md)). Facet templates are design work.
 
 ## Ratings and specifications

@@ -101,7 +101,7 @@ decides which extensions an installation has and their versions
 Adding one is three steps:
 
 ```bash
-composer require se7enxweb/ezfind
+composer require se7enxweb/ezscriptmonitor
 php bin/php/ezpgenerateautoloads.php -e
 php bin/php/ezcache.php --clear-tag=ini
 ```
@@ -110,7 +110,8 @@ and activating it in `[ExtensionSettings] ActiveExtensions[]` (in the administra
 in `settings/override/site.ini.append.php`); restart Velocity if it serves the site.
 
 The `suggest` block of `composer.json` lists optional extensions a host may want to offer as add-ons, among them
-`ezfind` (Solr search), `sevenx_valkey_cache` (cache on Valkey or Redis), `ezscriptmonitor` and `hcaptcha`.
+`sevenx_valkey_cache` (cache on Valkey or Redis), `ezscriptmonitor` and `hcaptcha`. The Solr search `ezfind`
+(`se7enxweb/exp_find`) is in `require`: every installation has it, and a site enables it when its host runs Solr.
 
 ## Updating safely
 

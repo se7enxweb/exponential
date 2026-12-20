@@ -48,7 +48,7 @@ Sources: [chapter 15.5](../../../../install/15-migrating-from-5x-legacy.md#155-e
    extensions and designs (not `admin`, `admin2`, `base`, `standard`), the storage with the same `<site>` directory
    name, packages, `config.php`. Copy the files symlinks point at, not the links (`cp -rL`).
 3. **Built-in extensions** (4 minutes). Not copied: Exponential has its own. ezjscore, ezoe and ezformtoken are in the
-   kernel repository; ezflow, ezwebin and others installed by default; ezfind suggested; `ez_network` has no
+   kernel repository; ezflow, ezwebin, ezfind (inactive until enabled) and others installed by default; `ez_network` has no
    equivalent and is removed from `ActiveExtensions`.
 4. **Injected settings** (7 minutes). Show the table of 15.6: database connection, `VarDir`, `AnonymousUserID`, path
    prefix and root node, the image alias list (the YAML `image_variations` replaced the legacy list), ImageMagick
