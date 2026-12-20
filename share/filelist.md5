@@ -3665,7 +3665,7 @@ b2661906876c559f0a805cd1378d55b7  doc/changelogs/4.4/unstable/CHANGELOG-4.4.0bet
 3c780980b22c0994450e0b01f0ca9918  doc/changelogs/6.0/6.0.12.md
 20b7c5140c27148705a8bd11861002ef  doc/changelogs/6.0/6.0.13.md
 ba21ca58f6986ff6840de87589ad6858  doc/changelogs/6.0/6.0.14.md
-eb60c760a27fae38c9c083a65df29f52  doc/changelogs/6.0/6.0.15.md
+b3fe49bda9f6bcd940bb79b0d6999a3b  doc/changelogs/6.0/6.0.15.md
 62a27cc345f6ef69f2f8bc85123ba051  doc/changelogs/6.0/6.0.2.md
 e170c3ef800c56fbe5d1af34b1041349  doc/changelogs/6.0/6.0.3.md
 377335ec93c70a1ae3abf53e956c2bee  doc/changelogs/6.0/6.0.4.md
@@ -3675,14 +3675,6 @@ a4048f8ac59e8dfa64b8412d8b751c1f  doc/changelogs/6.0/6.0.6.md
 47413b72481c822a7a6b621d984e9a62  doc/changelogs/6.0/6.0.8.md
 610b48c7a8a5bad574fbee57d4ec8ea0  doc/changelogs/6.0/6.0.9.md
 406db7d7822370489aedaea8e3e829d0  doc/changelogs/6.0/unreleased/README.md
-fe5006de8222d00761e704ddb66a1527  doc/changelogs/6.0/unreleased/docs-7x-synergy.md
-2c1ff4ed75e44cec95462c61b7d72ca3  doc/changelogs/6.0/unreleased/docs-dxp-v3-0.md
-497ce158e319930e187b45bbd117672c  doc/changelogs/6.0/unreleased/docs-exponential-platform-layouts-name.md
-a2198366f84b8588d77861175bf91305  doc/changelogs/6.0/unreleased/docs-nexus-1-3-dual-kernel.md
-9862fdcdb623fb9ea747399ef1ba7275  doc/changelogs/6.0/unreleased/dxp-5x-branch-references.md
-9693865e1e6b81d7e64af3809e26b143  doc/changelogs/6.0/unreleased/php74-weakmap-fix.md
-7ec18ad714f31dcd208b01715a819b7c  doc/changelogs/6.0/unreleased/require-exp-find.md
-279eafc1671ab1ee63e33393d9afe85d  doc/changelogs/6.0/unreleased/require-replacing-forks.md
 16e70da72703957885d94fd2f97a0a25  doc/changelogs/README.md
 0c1895951409ad84bf2e63a6b5e9822c  doc/changelogs/extensions/AdminAid.md
 783edefb5d438cf48e79587a0e5de7d0  doc/changelogs/extensions/README.md
