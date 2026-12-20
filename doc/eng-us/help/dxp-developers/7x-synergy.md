@@ -3,8 +3,8 @@ title: "7x Synergy: the PHP framework maintained by 7x"
 audience: dxp-developer, developer
 category: dxp-development
 order: 53
-summary: 7x Synergy (se7enxweb/synergy, 3.4.61) is the PHP framework maintained by 7x to continue the tradition of excellence - a drop-in for Symfony with the same Symfony\ namespaces, the successor of se7enxweb/symfony, with the 3.4 line carrying security fixes backported from current Symfony.
-keywords: 7x Synergy, Synergy, se7enxweb/synergy, se7enxweb/symfony, symfony/symfony, Symfony 3.4, drop-in, replace, security backports, CVE, 3.4.60, 3.4.61, prime, primer, framework
+summary: 7x Synergy (se7enxweb/synergy, 3.4.62 to 8.2.5) is the PHP framework maintained by 7x to continue the tradition of excellence - a drop-in for Symfony with the same Symfony\ namespaces, the successor of se7enxweb/symfony, with the 3.4 line carrying security fixes backported from current Symfony.
+keywords: 7x Synergy, Synergy, se7enxweb/synergy, se7enxweb/symfony, symfony/symfony, Symfony 3.4, drop-in, replace, security backports, CVE, 3.4.60, 3.4.61, 3.4.62, 5.4.61, 7.4.29, 8.2.5, prime, primer, framework
 type: help
 ---
 # 7x Synergy: the PHP framework maintained by 7x
@@ -34,20 +34,36 @@ repository is [se7enxweb/synergy](https://github.com/se7enxweb/synergy) and the 
 
 ## Lines and PHP versions
 
+Every line is a branch of [se7enxweb/synergy](https://github.com/se7enxweb/synergy), released as its own version line
+of the one package `se7enxweb/synergy`. The default branch is `8.2`.
+
 | Branch | Line | PHP | Newest release | Status |
 |---|---|---|---|---|
-| `3.4` (default) | Synergy 3.4 (Symfony 3.4 API) | `^5.5.9\|>=7.0.8`, tested on 8.0 to 8.4 | `v3.4.61` (18 December 2026) | maintained by 7x, security fixes backported |
-| `5.4` | Synergy 5.4 (Symfony 5.4 API) | `>=7.2.5` | `v5.4.36` | maintained by 7x |
-| `6.4` | Symfony 6.4 | `>=8.1` | `v6.4.3` | kept in step with upstream Symfony |
-| `7.4` | Symfony 7.4 | `>=8.2` | branch | kept in step with upstream Symfony |
-| `8.0` to `8.3` | Symfony 8 | `>=8.4` | branches | kept in step with upstream Symfony |
+| `3.4` | Synergy 3.4 (Symfony 3.4 API) | `^5.5.9\|>=7.0.8`, tested on 8.0 to 8.4 | `v3.4.62` (19 December 2026) | maintained by 7x, security fixes backported |
+| `5.4` | Synergy 5.4 (Symfony 5.4 API) | `>=7.2.5` | `v5.4.61` (19 December 2026) | maintained by 7x, security fixes backported |
+| `6.4` | Synergy 6.4 (Symfony 6.4 API) | `>=8.1` | `v6.4.54` (19 December 2026) | kept in step with upstream Symfony |
+| `7.3` | Synergy 7.3 (Symfony 7.3 API) | `>=8.2` | `v7.3.12` (19 December 2026) | released by 7x |
+| `7.4` | Synergy 7.4 (Symfony 7.4 API) | `>=8.2` | `v7.4.29` (19 December 2026) | kept in step with upstream Symfony |
+| `8.0` | Synergy 8.0 (Symfony 8.0 API) | `>=8.4` | `v8.0.18` (19 December 2026) | kept in step with upstream Symfony |
+| `8.1` | Synergy 8.1 (Symfony 8.1 API) | `>=8.4.1` | `v8.1.17` (19 December 2026) | kept in step with upstream Symfony |
+| `8.2` (default) | Synergy 8.2 (Symfony 8.2 API) | `>=8.4.1` | `v8.2.5` (19 December 2026) | kept in step with upstream Symfony |
+| `8.3` | Symfony 8.3 | `>=8.4.1` | branch, no release yet | kept in step with upstream Symfony |
+
+The platform generations use 3.4 (Exponential Platform Legacy 2.5), 5.4 (DXP 4.6), 7.4 (DXP 5.x) and 8.2 (DXP 6.0):
+see [7x Synergy in your project](7x-synergy-in-your-project.md#one-line-per-platform-generation). The other version
+numbers on Packagist below these releases (`v4.4.x`, `v7.0.x`, `v6.4.0` to `v6.4.3`, the older `v5.4.x` and `v3.4.x`
+and so on) are the upstream Symfony tags the repository carries from its history.
 
 ## Installing
 
-Releases from 3.4.61 on are published as `se7enxweb/synergy`:
+Releases from 3.4.61 on are published as `se7enxweb/synergy`. Require the line your project builds on, with a
+tilde so it stays on that line:
 
 ```bash
-composer require se7enxweb/synergy:"~3.4.61"
+composer require se7enxweb/synergy:"~3.4.62"   # Symfony 3.4 API
+composer require se7enxweb/synergy:"~5.4.61"   # Symfony 5.4 API
+composer require se7enxweb/synergy:"~7.4.29"   # Symfony 7.4 API
+composer require se7enxweb/synergy:"~8.2.5"    # Symfony 8.2 API
 ```
 
 Every version released as `se7enxweb/symfony`, up to `v3.4.60`, stays on Packagist under that name and keeps
@@ -61,8 +77,9 @@ A project that requires the platform (Exponential Platform Legacy 2.5, Nexus 1.0
 installable. The repository URL `https://github.com/se7enxweb/symfony` redirects to `se7enxweb/synergy`, so clones
 and VCS repository entries keep working.
 
-3.4.61 has the same code as 3.4.60; only the package name is new. To switch a project, replace
-`"se7enxweb/symfony": "~3.4.60"` with `"se7enxweb/synergy": "~3.4.61"` in its `composer.json` and run:
+3.4.61 has the same code as 3.4.60; only the package name is new (3.4.62 adds `se7enxweb/symfony-var-dumper` to the
+names it replaces, with no code changes). To switch a project, replace `"se7enxweb/symfony": "~3.4.60"` with
+`"se7enxweb/synergy": "~3.4.62"` in its `composer.json` and run:
 
 ```bash
 composer update se7enxweb/synergy se7enxweb/symfony
