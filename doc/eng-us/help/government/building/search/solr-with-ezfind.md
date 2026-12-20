@@ -4,7 +4,7 @@ audience: government, admin, website-creator
 category: public-sector
 order: 60
 summary: When a public body should move its site search to Solr with the ezfind extension, what Solr adds (relevance, facets, per-language cores, autocomplete, spell check), what it costs to run, and the steps to switch it on with exp:solr.
-keywords: Solr, ezfind, eZ Find, facets, relevance, exp:solr, solr.ini, SearchEngine ezsolr, autocomplete, spell check, MoreLikeThis, search server
+keywords: Solr, ezfind, exp_find, eZ Find, facets, relevance, exp:solr, solr.ini, SearchEngine ezsolr, autocomplete, spell check, MoreLikeThis, search server
 type: help
 ---
 # Solr with ezfind

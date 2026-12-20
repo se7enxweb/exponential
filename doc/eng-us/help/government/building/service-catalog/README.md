@@ -52,7 +52,7 @@ section. The levels pages describe services for each kind of organization, for e
 | Content classes with required fields | [Content classes for websites](../../../creators/website-creators/content-classes-for-websites.md) |
 | Tags with a tree and synonyms (eztags) | [Tagging with eztags](../../../creators/website-creators/tagging-with-eztags.md) |
 | Relations and several locations per object | [Relations and reuse](../../../creators/website-creators/relations-and-reuse.md) |
-| Built-in search, or eZ Find with Solr | [Site search](../../../creators/website-creators/site-search.md) |
+| Built-in search, or exp_find with Solr | [Site search](../../../creators/website-creators/site-search.md) |
 | Search statistics | **Setup > Search statistics** |
 | Information collector forms | [Forms with the information collector](../../../creators/website-creators/forms-with-the-information-collector.md) |
 

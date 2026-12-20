@@ -4,7 +4,7 @@ audience: mobile-app-developer, app-creator, developer
 category: mobile-apps
 order: 320
 summary: Add search to an app through the expservices search domain, since the REST API has no search route - expsearch::search with text, limit, offset and a JSON filter (class, section, subtree, date), searching below a node or within classes, autocomplete with suggest, the answer and its limits.
-keywords: search, expsearch, search service, filter, class, subtree, section, date, inSubtree, byClass, suggest, autocomplete, stop words, search engine, Solr, eZ Find, mobile app
+keywords: search, expsearch, search service, filter, class, subtree, section, date, inSubtree, byClass, suggest, autocomplete, stop words, search engine, Solr, exp_find, eZ Find, mobile app
 type: help
 ---
 # Searching content
@@ -87,7 +87,7 @@ hit, open it by `node_id` with the REST API ([Reading a node](../rest-api/readin
 - The text must not be empty and may be at most 250 characters; otherwise `400`.
 - If search is disabled on the installation, the service answers `403` "Search is disabled".
 - The quality of results depends on the search engine the installation uses: the built-in engine or Solr through
-  eZ Find ([Search with eZ Find and Solr](../../creators/website-creators/search-with-ezfind-and-solr.md)). Ask which one
+  exp_find ([Search with exp_find and Solr](../../creators/website-creators/search-with-ezfind-and-solr.md)). Ask which one
   yours runs (`expsearch::engine`, for signed-in users).
 - New content is found once it is indexed; with a delayed indexing setup that can take until the next cron run.
 - Show `stop_words` to the user when a search finds nothing because the words were ignored.

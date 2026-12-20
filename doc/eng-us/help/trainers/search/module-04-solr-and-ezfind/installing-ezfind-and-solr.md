@@ -43,7 +43,7 @@ After this lesson, learners can:
 ### How to present it
 
 Source: [Search with ezfind and Solr](../../../creators/website-creators/search-with-ezfind-and-solr.md#switching-it-on),
-[Search backends](../../../hosting/basics/search-backends.md#solr-through-ez-find), and the extension's own
+[Search backends](../../../hosting/basics/search-backends.md#solr-through-exp_find), and the extension's own
 `extension/ezfind/doc/INSTALL.md` once installed.
 
 1. **The package** (2 minutes). ezfind is the Composer package `se7enxweb/exp_find`, required by the installation's

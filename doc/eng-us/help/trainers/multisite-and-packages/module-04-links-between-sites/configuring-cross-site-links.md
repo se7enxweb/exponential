@@ -163,7 +163,7 @@ Use your training installation from module 3. Replace `http://127.0.0.1:8087` wi
 ## Further reading
 
 - [Links to content of another site of a multisite installation](../../../../features/6.0/multisite-cross-site-links.md).
-- [Search with eZ Find and Solr](../../../creators/website-creators/search-with-ezfind-and-solr.md) and
+- [Search with exp_find and Solr](../../../creators/website-creators/search-with-ezfind-and-solr.md) and
   [Site search](../../../creators/website-creators/site-search.md): when search results link across sites.
 - [Caches](../../../../guides/caches.md): the template and content caches.
 

@@ -86,7 +86,7 @@ Each step has its page: [URL aliases and routing](url-aliases-and-routing.md),
 | Site building | designs and override rules, view modes, Exponential Layouts, site packages with demo sites |
 | Users | user accounts as content, groups, roles and policies, registration, two-factor sign-in |
 | Processes | workflows (approval, dated publishing), cronjobs, notifications, information collection, a shop |
-| Delivery | the REST interface (`ezprestapi`), `expservices`, RSS, sitemaps, search (built in, or Solr through eZ Find) |
+| Delivery | the REST interface (`ezprestapi`), `expservices`, RSS, sitemaps, search (built in, or Solr through exp_find) |
 | Operation | the console (`./console`), Velocity, caches at several layers, audit trail, maintenance mode |
 | Databases | SQLite 3, PostgreSQL, MongoDB, MariaDB, Oracle and MySQL ([Database support](../database-support.md)) |
 

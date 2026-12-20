@@ -3,8 +3,8 @@ title: Leistungen finden
 audience: government, website-creator, project-manager
 category: public-sector
 order: 50
-summary: Wie Menschen Leistungen auf einer Exponential-Site finden - aufgabenorientierte Menüs, eine mit einem Fetch erzeugte Liste von A bis Z, die eingebaute Suche oder eZ Find, die Suchstatistik, um zu finden, was Menschen vermissen, und Titel in den Wörtern, die Menschen verwenden.
-keywords: Auffindbarkeit, Navigation, A bis Z, Liste der Leistungen, Suche, Hervorhebung, Suchstatistik, Synonyme, Titel, findability, navigation, A to Z, service list, search, eZ Find, Solr, elevation, search statistics, LogSearchStats, synonyms, titles
+summary: Wie Menschen Leistungen auf einer Exponential-Site finden - aufgabenorientierte Menüs, eine mit einem Fetch erzeugte Liste von A bis Z, die eingebaute Suche oder exp_find, die Suchstatistik, um zu finden, was Menschen vermissen, und Titel in den Wörtern, die Menschen verwenden.
+keywords: Auffindbarkeit, Navigation, A bis Z, Liste der Leistungen, Suche, Hervorhebung, Suchstatistik, Synonyme, Titel, findability, navigation, A to Z, service list, search, exp_find, eZ Find, Solr, elevation, search statistics, LogSearchStats, synonyms, titles
 type: help
 ---
 # Leistungen finden
@@ -60,16 +60,16 @@ einmal zu listen. Legen Sie die Liste in einen Cache-Block, denn ein Baum-Fetch 
 | Suchmaschine | Wann | Lesen |
 |---|---|---|
 | Eingebaute Suche (`eZSearchEngine`) | kleine und mittlere Sites; kein zusätzlicher Server | [Site-Suche](../../../ersteller/website-ersteller/suche-auf-der-website.md) |
-| eZ Find mit Solr | große Sites, Relevanzsortierung, Facetten, Hervorhebung gewählter Ergebnisse | [Suche mit eZ Find und Solr](../../../ersteller/website-ersteller/suche-mit-ezfind-und-solr.md) |
+| exp_find mit Solr | große Sites, Relevanzsortierung, Facetten, Hervorhebung gewählter Ergebnisse | [Suche mit exp_find und Solr](../../../ersteller/website-ersteller/suche-mit-ezfind-und-solr.md) |
 
 Für einen Leistungskatalog:
 
 - markieren Sie den Namen der Leistung und **In Kürze** in der Klasse als durchsuchbar (sie sind die stärksten
   Signale);
-- sortieren Sie mit eZ Find zuerst nach Relevanz; ezjscore liefert `SortBy[published]=desc` für die Dialoge des
+- sortieren Sie mit exp_find zuerst nach Relevanz; ezjscore liefert `SortBy[published]=desc` für die Dialoge des
   Editors mit, und `ezfind.ini [SearchSettings] SortBy[]` ändert es
   ([Inhaltsmodell und Bearbeitung](../../../../anleitungen/inhaltsmodell-und-bearbeitung.md#die-reihenfolge-der-suchergebnisse-in-den-dialogen-des-editors));
-- die Hervorhebung von eZ Find lässt Sie eine Leistung für einen Suchbegriff an die Spitze heften (die View
+- die Hervorhebung von exp_find lässt Sie eine Leistung für einen Suchbegriff an die Spitze heften (die View
   `ezfind/elevate` der Erweiterung ezfind); verwenden Sie sie für die häufigsten Anliegen.
 
 ## Aus Suchen lernen

@@ -4,7 +4,7 @@ audience: trainer, admin, developer
 category: training
 order: 13
 summary: Learners describe what the optional ezfind extension and a Solr server add to an installation, which parts are involved, and how an installation shows which engine it uses. 25 minutes.
-keywords: search course, Solr, ezfind, eZ Find, ezsolr, solr.ini, exp:solr, relevance, facets, optional search server
+keywords: search course, Solr, ezfind, exp_find, eZ Find, ezsolr, solr.ini, exp:solr, relevance, facets, optional search server
 type: help
 ---
 # Lesson 1.3: Solr and ezfind at a glance
@@ -127,7 +127,7 @@ Use your own training installation and a terminal in its root directory.
 3. **False.** The ezfind extension must be active as well; `solr.ini` only tells the installation where Solr is.
 4. It pins a chosen object among the very first results for a given search query.
 5. In the extension's own repository; this repository does not state it
-   ([Search backends](../../../hosting/basics/search-backends.md#solr-through-ez-find)).
+   ([Search backends](../../../hosting/basics/search-backends.md#solr-through-exp_find)).
 
 </details>
 

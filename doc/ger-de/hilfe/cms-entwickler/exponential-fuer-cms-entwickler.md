@@ -89,7 +89,7 @@ Jeder Schritt hat seine Seite: [URL-Aliase und Routing](url-aliase-und-routing.m
 | Website-Bau | Designs und Override-Regeln, Ansichtsmodi, Exponential Layouts, Seitenpakete mit Demo-Websites |
 | Benutzer | Benutzerkonten als Inhalte, Gruppen, Rollen und Richtlinien, Registrierung, Zwei-Faktor-Anmeldung |
 | Abläufe | Workflows (Freigabe, zeitgesteuertes Veröffentlichen), Cronjobs, Benachrichtigungen, Informationssammlung, ein Shop |
-| Auslieferung | die REST-Schnittstelle (`ezprestapi`), `expservices`, RSS, Sitemaps, Suche (eingebaut oder Solr über eZ Find) |
+| Auslieferung | die REST-Schnittstelle (`ezprestapi`), `expservices`, RSS, Sitemaps, Suche (eingebaut oder Solr über exp_find) |
 | Betrieb | die Konsole (`./console`), Velocity, Caches auf mehreren Ebenen, Audit-Trail, Wartungsmodus |
 | Datenbanken | SQLite 3, PostgreSQL, MongoDB, MariaDB, Oracle und MySQL ([Datenbankunterstützung](../datenbankunterstuetzung.md)) |
 

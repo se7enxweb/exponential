@@ -43,7 +43,7 @@ Nach dieser Lektion können die Teilnehmenden:
 ### So präsentieren Sie es
 
 Quelle: [Suche mit ezfind und Solr](../../../ersteller/website-ersteller/suche-mit-ezfind-und-solr.md#einschalten),
-[Such-Backends](../../../hosting/grundlagen/such-backends.md#solr-über-ez-find) und nach der Installation die eigene
+[Such-Backends](../../../hosting/grundlagen/such-backends.md#solr-über-exp_find) und nach der Installation die eigene
 `extension/ezfind/doc/INSTALL.md` der Erweiterung.
 
 1. **Das Paket** (2 Minuten). ezfind ist das Composer-Paket `se7enxweb/exp_find`, das die `composer.json` der

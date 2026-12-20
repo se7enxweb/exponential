@@ -50,7 +50,7 @@ Zum Zurückholen: noch einmal **Verstecken / Zeigen** oder **Auswahl einblenden*
 |---|---|
 | Die Seite und alles darunter | wird Besuchern nicht angezeigt |
 | Menüs und Listen | ausgelassen (Fetches zeigen, was Besucher sehen) |
-| Suche | versteckte Inhalte werden von Besuchern nicht gefunden; mit eZ Find wird der Index benachrichtigt |
+| Suche | versteckte Inhalte werden von Besuchern nicht gefunden; mit exp_find wird der Index benachrichtigt |
 | Downloads von Dateien darin | für Besucher verweigert (ein sichtbarer Ort ist nötig) |
 | Die Administration | angezeigt, als versteckt markiert; Redakteure können weiter bearbeiten |
 

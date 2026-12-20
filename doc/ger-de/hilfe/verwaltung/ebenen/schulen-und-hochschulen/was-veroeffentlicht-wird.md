@@ -55,7 +55,7 @@ Inhalt braucht.
 | Fristen, die Listen steuern | Datumsattribute und Fetches | [Datentypen wählen](../../../ersteller/website-ersteller/datentypen-waehlen.md) |
 | Veranstaltungen mit einem Kalender | die Klassen Event und Event calendar | [Inhaltsmodell](inhaltsmodell.md) |
 | Profile der Beschäftigten an einer Stelle, wiederverwendet | eine Klasse Person (`ng_person` wird mit dem Standardpaket ausgeliefert) und Beziehungen | [Beziehungen und Wiederverwendung](../../../ersteller/website-ersteller/relationen-und-wiederverwendung.md) |
-| Suche über viele Fachbereiche | eingebaute Suche oder eZ Find mit Solr | [Suche mit eZ Find und Solr](../../../ersteller/website-ersteller/suche-mit-ezfind-und-solr.md) |
+| Suche über viele Fachbereiche | eingebaute Suche oder exp_find mit Solr | [Suche mit exp_find und Solr](../../../ersteller/website-ersteller/suche-mit-ezfind-und-solr.md) |
 | Handbücher über mehrere Ebenen | die Klasse Documentation page (`documentation_page`) | [sevenx_classes](../../../seitenpakete/sevenx-multisite/sevenx-classes-das-paket-der-inhaltsklassen.md) |
 
 ## Was in andere Systeme gehört

@@ -13,6 +13,12 @@ Diese Seite richtet sich an Website-Ersteller, deren Website der eingebauten Suc
 verbindet Exponential mit einem Apache-Solr-Server; Solr ist optional, und nichts ändert sich, bis Sie es einschalten
 ([exp:solr](../../../funktionen/6.0/befehle-fuer-webserver-und-solr.md#expsolr-ein-optionaler-suchserver)).
 
+Die Erweiterung `ezfind` ist exp_find (`se7enxweb/exp_find`), neu in Exponential 6.0.15: Jede Standardinstallation
+enthält sie in `extension/ezfind`, und sie ist nicht standardmäßig aktiviert. Release 3.0.21 ist das erste unter dem
+neuen Namen; es ersetzt `se7enxweb/ezfind`, läuft mit PHP 7.4 und 8.0 bis 8.6 und indiziert Tags, sobald das neue
+`schema.xml` in Ihrem Solr-Core liegt. Was neu ist, der Wechsel vom alten Paketnamen und der Schritt für das Schema:
+[exp_find](../../../funktionen/6.0/erweiterungen/exp_find.md).
+
 ## Inhalt
 
 1. [Wann sich Solr lohnt](#wann-sich-solr-lohnt)

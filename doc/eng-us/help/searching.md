@@ -47,7 +47,7 @@ full results page, with the number of matches.
 
 For administrators: the groups, their order, how many entries each shows and the number of characters before the
 list opens are set in `admininterface.ini` `[SearchSuggestSettings]`; `Enabled=false` switches the suggestions off.
-The list is filled by the view `content/suggest`, which uses the search engine of the site (eZ Find when it is
+The list is filled by the view `content/suggest`, which uses the search engine of the site (exp_find when it is
 installed and active, the built-in search otherwise). It needs the policy `content/read`: a role without it gets no
 suggestions, not even the administration's pages. A word is found while it is still being typed ("Oste" finds
 "Ostern") only with `site.ini` `[SearchSettings] EnableWildcard=true` (or `Wildcard=enabled` in
@@ -97,7 +97,7 @@ content type, its translations (each a link to the item in that language) and **
 **Edit selected** to edit several of them in one form. A PDF lists the pages that hold the words, when the deep
 search for documents is installed.
 
-What the filters can do depends on the search engine. With eZ Find all of them are there, with counts next to the
+What the filters can do depends on the search engine. With exp_find all of them are there, with counts next to the
 content types, sections and languages. With the built-in search there is no **Any word**, no **Modified**, no
 **Owner**, no **Language**, no counts and no sorting by relevance, and a search needs words.
 
@@ -144,7 +144,7 @@ of the tree (such as /bold) only the pages of that part are found.
 The site's search page works as the administration's: the words and the filters travel in the address
 (`/content/search/(text)/easter/(class)/16`), so a search can be bookmarked and shared, and a filter bar beside the
 results narrows the search down by content type and changes the sort order. Each active filter is shown as a chip
-above the results; a click on it removes that filter. When eZ Find is the search engine, "Did you mean" offers the
+above the results; a click on it removes that filter. When exp_find is the search engine, "Did you mean" offers the
 same search with corrected words. An old link of the form `/content/search?SearchText=...` opens the empty search
 page.
 

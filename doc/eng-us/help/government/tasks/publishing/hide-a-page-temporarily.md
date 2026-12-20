@@ -46,7 +46,7 @@ To bring it back: **Hide / unhide** again, or **Unhide selected**.
 |---|---|
 | The page and everything below it | not shown to visitors |
 | Menus and lists | left out (fetches show what visitors see) |
-| Search | hidden content is not found by visitors; with eZ Find, the index is told |
+| Search | hidden content is not found by visitors; with exp_find, the index is told |
 | Downloads of files in it | refused to visitors (a visible location is needed) |
 | The administration | shown, marked hidden; editors can still edit |
 

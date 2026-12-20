@@ -135,7 +135,7 @@ Tabelle `ezdbfile`) und `eZFS2FileHandler` gibt es **nicht**: Sie wurden im Janu
 eZFS2 Cluster removed in favor of eZDFS“). Siehe 14.4.
 
 **Suchmaschine.** `[SearchSettings] SearchEngine` in den alten `site.ini`-Overrides: `eZSearchEngine` ist die
-eingebaute; alles andere ist eine Extension wie eZ Find (14.11).
+eingebaute; alles andere ist eine Extension wie exp_find (14.11).
 
 **Größe.** Diese Zahlen bestimmen, wie lange jeder Schritt dauert (14.15):
 
@@ -783,7 +783,7 @@ neu auf, statt dem alten zu vertrauen:
 php bin/php/updatesearchindex.php --clean
 ```
 
-eZ Find (Solr) wird mit Exponential als `se7enxweb/exp_find` (`extension/ezfind`) installiert und ist inaktiv, bis eine
+exp_find (Solr) wird mit Exponential als `se7enxweb/exp_find` (`extension/ezfind`) installiert und ist inaktiv, bis eine
 Website es einschaltet; schalten Sie es ein und indizieren Sie mit seinen eigenen Werkzeugen neu. `settings/solr.ini` und `php bin/php/console exp:solr` steuern einen
 Solr-Server für diese Installation; er ist aus, bis `[SolrSettings] Enabled=true` gesetzt ist. Relationen werden seit
 2018 eine Ebene tief indiziert ([Indizierung von Relationen](../bc/5.90/indizierung-von-beziehungen.md)): Suchergebnisse, die

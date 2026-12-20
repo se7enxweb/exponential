@@ -3,8 +3,8 @@ title: "Lesson 3.3: Search, written test"
 audience: trainer, admin, developer
 category: training
 order: 33
-summary: A twelve-question written test for the end of the Search course, on the quick and advanced search, the content finder, the built-in engine and its limits, delayed indexing and cron, rebuilding the index, Solr through eZ Find and search statistics, with an answer key that cites the documentation. 25 minutes for learners.
-keywords: assessments and practical exercises, search, written test, quick search, advanced search, content finder, eZSearchEngine, delayed indexing, indexcontent, updatesearchindex, Solr, eZ Find, LogSearchStats
+summary: A twelve-question written test for the end of the Search course, on the quick and advanced search, the content finder, the built-in engine and its limits, delayed indexing and cron, rebuilding the index, Solr through exp_find and search statistics, with an answer key that cites the documentation. 25 minutes for learners.
+keywords: assessments and practical exercises, search, written test, quick search, advanced search, content finder, eZSearchEngine, delayed indexing, indexcontent, updatesearchindex, Solr, exp_find, eZ Find, LogSearchStats
 type: help
 ---
 # Lesson 3.3: Search, written test
@@ -35,7 +35,7 @@ Learners who pass this test have shown that they can:
 - explain why an existing item is not found;
 - explain where the built-in index lives and what delayed indexing changes;
 - name the command that rebuilds the index and when to run it;
-- describe what Solr through eZ Find adds and what it needs.
+- describe what Solr through exp_find adds and what it needs.
 
 ## Trainer's notes
 
@@ -69,7 +69,7 @@ personal data; that is why question 10 is in the test.
 8. On a site with delayed indexing, cron has stopped. What do editors notice?
 9. After a database import, search results are wrong. Which command rebuilds the index, and what does `--clean` do?
 10. Why is `LogSearchStats` off as shipped?
-11. What does Solr through eZ Find need that the built-in search does not?
+11. What does Solr through exp_find need that the built-in search does not?
 12. Which command tells you whether a configured Solr answers?
 
 <details>
@@ -93,7 +93,7 @@ personal data; that is why question 10 is in the test.
 10. The statistics store every phrase a visitor typed, which can hold personal data
     ([Search backends](../../../hosting/basics/search-backends.md#the-built-in-search)).
 11. A Solr server, local or remote, the `ezfind` extension, and `[SolrSettings]` in `solr.ini` switched on
-    ([Search backends](../../../hosting/basics/search-backends.md#solr-through-ez-find)).
+    ([Search backends](../../../hosting/basics/search-backends.md#solr-through-exp_find)).
 12. `php bin/php/console exp:solr status` (or `ping`)
     ([Search backends](../../../hosting/basics/search-backends.md#the-expsolr-command)).
 
