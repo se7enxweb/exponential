@@ -31,7 +31,7 @@ ob es zu einem Projekt passt.
 |---|---|
 | Das Modul `shop`: Warenkorb, Kasse, Bestellung bestätigen, Bestellliste und -ansicht, Wunschliste, Mehrwertsteuer, Währungen, Rabatte, Statistik | `kernel/shop/` |
 | Einstellungen: Währungen, Wechselkurse, Versand, Warenkorb, Mehrwertsteuer, Bestellansicht und Belege | `settings/shop.ini` |
-| Rahmenwerk für Zahlungsgateways | `kernel/shop/paymentgateways/`, `settings/paymentgateways.ini` |
+| Rahmenwerk für Zahlungsgateways | `kernel/shop/classes/` (`eZPaymentGateway`, `eZRedirectGateway`), das Workflow-Ereignis für Zahlungsgateways, `settings/paymentgateways.ini` |
 | Datentypen für Preise und Optionen | `ezprice`, `ezmultiprice`, `ezoption`, `ezmultioption`, `ezmultioption2`, `ezrangeoption`, `ezproductcategory` |
 | Shop-Auslöser für Workflows | `workflow.ini [OperationSettings]`: `before_shop_confirmorder`, `shop_checkout`, `shop_addtobasket`, `shop_updatebasket` |
 
