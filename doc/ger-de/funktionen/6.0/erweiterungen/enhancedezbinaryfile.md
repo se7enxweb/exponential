@@ -7,7 +7,8 @@ Diese Seite ist für Website-Entwickler, die Formulare brauchen, an die Besucher
 Er unterscheidet sich in drei Punkten vom `ezbinaryfile` des Kernels:
 
 - Er bewahrt hochgeladene Dateien in einem Download-Ordner auf, mit einer Obergrenze;
-- er versendet gesammelte Informationen als mehrteilige E-Mail, wenn eine Datei angehängt ist;
+- er verlinkt die hochgeladene Datei auf der Seite der gesammelten Informationen und in deren E-Mail, über
+  `enhancedezbinaryfile/download/<id>` (Richtlinie `enhancedezbinaryfile/download`); die E-Mail enthält den Link, nicht die Datei;
 - er bietet einen Template-Operator, der prüft, ob die Datei noch vorhanden ist.
 
 ## Einstellungen
@@ -25,7 +26,11 @@ Prüfen Sie eine Datei mit dem Operator `filecheck`, bevor Sie auf sie verlinken
 {if eq($attribute.data_text|filecheck,true)}...{/if}
 ```
 
-Die mehrteilige E-Mail wird nur versendet, wenn es einen Anhang gibt.
+Der Download-Ordner wird vom Webserver nicht ausgeliefert (anonyme Besucher dürfen hineinladen), und keine Rewrite-Regel
+sollte ihn ausliefern: Der Link auf der Seite der gesammelten Informationen und, mit `[Security] FullPathMail=enabled`, in
+der Formular-E-Mail führt über `enhancedezbinaryfile/download/<id>`, das die Datei an Benutzer mit der Richtlinie
+`enhancedezbinaryfile/download` sendet. Die Formular-E-Mail hat keinen Anhang: Exponential 6 versendet sie selbst
+(`sendCollectedMail()`), und `collectinformation.php.addition` der Erweiterung gehört zum Kernel 4.x.
 
 ## Was sich in den Releases von Exponential 6 geändert hat
 
