@@ -157,6 +157,12 @@ class eZTemplateCompiledInterpretedParityTest extends PHPUnit\Framework\TestCase
             'cond second clause'        => array( '[{cond(false(),1,true(),0,7)}]', '[{cond($c,1,$d,0,7)}]', array( 'c' => false, 'd' => true ), '[0]' ),
             'cond default variable'     => array( '{def $l=cond(false(),array(1),array())}{$l|contains(1)|choose("n","y")}{undef $l}', '{def $l=cond($c,array(1),$e)}{$l|contains(1)|choose("n","y")}{undef $l}', array( 'c' => false, 'e' => array() ), 'n' ),
             'cond first clause'         => array( '[{cond(true(),3,9)}]', '[{cond($c,3,9)}]', array( 'c' => true ), '[3]' ),
+
+            // maketime and makedate accept dst and never pass it on to mktime(), which has no such argument since PHP 7.0
+            'maketime with dst'         => array( '{maketime(12,30,0,7,13,2025,1)}', '{maketime($h,30,0,7,13,2025,$d)}', array( 'h' => 12, 'd' => 1 ), (string)mktime( 12, 30, 0, 7, 13, 2025 ) ),
+            'maketime without dst'      => array( '{maketime(12,30,0,7,13,2025)}', '{maketime($h,30,0,7,13,2025)}', array( 'h' => 12 ), (string)mktime( 12, 30, 0, 7, 13, 2025 ) ),
+            'makedate with dst'         => array( '{makedate(7,13,2025,0)}', '{makedate($m,13,2025,$d)}', array( 'm' => 7, 'd' => 0 ), (string)mktime( 0, 0, 0, 7, 13, 2025 ) ),
+            'makedate without dst'      => array( '{makedate(7,13,2025)}', '{makedate($m,13,2025)}', array( 'm' => 7 ), (string)mktime( 0, 0, 0, 7, 13, 2025 ) ),
         );
     }
 
