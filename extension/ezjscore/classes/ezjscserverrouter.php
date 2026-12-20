@@ -38,6 +38,18 @@
 
 class ezjscServerRouter
 {
+    /**
+     * Joins several calls in one ezjscore/call request, and their answers in its response. The jQuery
+     * plugin ($.ez) and ezjscore/call both read it from here, so the two cannot drift apart again.
+     */
+    const CALL_SEPARATOR = '@SEPARATOR$';
+
+    /**
+     * The separator the jQuery plugin sent up to ezjscore 1.8.7. Still accepted in a request, so a page
+     * or a packed script cached before the update keeps working.
+     */
+    const LEGACY_CALL_SEPARATOR = '@SEPERATOR$';
+
     protected $className = null;
     protected $functionName = null;
     protected $functionArguments = array();
@@ -135,6 +147,23 @@ class ezjscServerRouter
 
         $refusal = null;
         return new ezjscServerRouter( $className, $functionName, $arguments, $isTemplateFunction );
+    }
+
+    /**
+     * Splits the ezjscServer_function_arguments of an ezjscore/call request into its calls. Both
+     * separators are accepted: CALL_SEPARATOR, and LEGACY_CALL_SEPARATOR for clients built before
+     * the two sides were made to agree.
+     *
+     * @param string $arguments
+     * @return string[] one "class::function::arg..." string per call, empty for an empty request
+     */
+    public static function splitCallList( $arguments )
+    {
+        $arguments = (string)$arguments;
+        if ( $arguments === '' )
+            return array();
+
+        return explode( self::CALL_SEPARATOR, str_replace( self::LEGACY_CALL_SEPARATOR, self::CALL_SEPARATOR, $arguments ) );
     }
 
     /**
