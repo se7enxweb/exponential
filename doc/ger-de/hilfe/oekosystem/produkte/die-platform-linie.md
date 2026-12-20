@@ -30,7 +30,8 @@ verschiedenen Distributionen (`README.md`, "What is Exponential Platform?"). Die
 | Exponential Platform Legacy 5.0.x, 4.6.x, 3.3.x, 2.5.x | "Dual Kernel Symfony CMS which also includes a full copy of Exponential 6", ein Dual-Kernel-Symfony-CMS mit einer vollständigen Kopie von Exponential 6 |
 | Exponential Platform 3.2.9 | "Symfony only CMS", ein reines Symfony-CMS |
 | Exponential Platform Nexus 1.3.0.x | Die aktuelle Nexus-Linie: Platform v5 (DXP 5 OSS) auf Symfony 7.4 mit Exponential Platform Layouts 2 und SQLite als Standard ohne Konfiguration; seit 1.3.0.12 (18. Dezember 2026) eine Dual-Kernel-Linie mit dem Kernel von Exponential 6 über Legacy Bridge 5 und den v5-Datenbank-Übersetzer ([Nexus mit zwei Kerneln](../../dxp-entwickler/nexus-zwei-kernel/README.md)) |
-| Exponential Platform Nexus 1.2.0.x, 1.1.0.x, 1.0.0.x | Dual-Kernel-Linien für Platform v4.x, v3.x und v2.5.x, jede mit einer vollständigen Kopie von Exponential 6 |
+| Exponential Platform Nexus 6 (v6.0.0.0) | Nexus auf Exponential Platform DXP v3.0, Symfony 8 über 7x Synergy 8 und Exponential Platform Layouts 2.0, mit dem Kernel von Exponential 6 über Legacy Bridge 6 in einer Datenbank ([Nexus 6](../../dxp-entwickler/nexus-6.md)) |
+| Exponential Platform Nexus 1.2.0.x, 1.1.0.x, 1.0.0.x | Dual-Kernel-Linien für Platform v4.x, v3.x und v2.5.x, jede mit einer vollständigen Kopie von Exponential 6; neueste v1.2.0.9, v1.1.0.15 und 1.0.0.13, auf 7x-Paketen |
 
 ## Dual-Kernel: Legacy und Nexus
 
@@ -60,7 +61,9 @@ Stand der Releases vom 18. Dezember 2026 ([Versionshinweise](../../dxp-entwickle
 
 | Linie | PHP |
 |---|---|
-| Exponential Platform Nexus 1.3.0.x (1.3.0.12, zwei Kernel) | 8.4 bis 8.6 |
+| Exponential Platform Nexus 6 (v6.0.0.0, zwei Kernel) | 8.4 bis 8.6 |
+| Exponential Platform Nexus 1.3.0.x (1.3.0.15, zwei Kernel, auf DXP v0.0.0.8 und 7x Synergy 7.4) | 8.4 bis 8.6 |
+| Exponential Platform Nexus 1.2.0.x (v1.2.0.9), 1.1.0.x (v1.1.0.15), 1.0.0.x (1.0.0.13) | 8.2 bis 8.6, 8.0 bis 8.6, 8.1 bis 8.6 |
 | Nexus-v5-Starter | 8.4 oder neuer |
 | Exponential Platform DXP v3.0 (Skeleton `6.x`, Metapaket `6.0`, Platform 6 auf Symfony 8; [DXP v3.0](../../dxp-entwickler/dxp-v3/README.md)) | 8.4 bis 8.7 |
 | Exponential Platform DXP v3.0: Metapaket v6.0.0.2 (7x Synergy 8.2), Skeleton v3.0.0.1, Starter 2.0.0.0 | 8.4 bis 8.7 |

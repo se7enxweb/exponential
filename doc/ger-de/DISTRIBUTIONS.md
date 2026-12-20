@@ -143,19 +143,24 @@ Administration wollen und sie dann zu ihrer eigenen umbauen.
 
 | Linie | Plattform-Generation | Symfony | PHP | Kernel von Exponential 6 | Neuester Tag |
 |---|---|---|---|---|---|
-| 1.0.0.x | eZ Platform 2.5 | 3.4 | in der Praxis 8.1 oder neuer (das Minimum des Kernels); Composer mit `--ignore-platform-req=php+` | ja | `1.0.0.11` |
-| 1.1.0.x | eZ Platform 3.3 | 5.4 | 8.0 oder neuer, 8.5 empfohlen | ja | `v1.1.0.14` |
-| 1.2.0.x | Ibexa Open Source 4.6 | 5.4 | 8.2 oder neuer, 8.5 empfohlen | ja | `v1.2.0.5` |
-| 1.3.0.x (aktuell) | Plattform v5 (DXP 5 OSS) mit Exponential Platform Layouts 2, SQLite als Standard ohne Konfiguration | 7.4 | 8.4 bis 8.6 | ja, seit `1.3.0.12`: Legacy Bridge 5 (`^5.0.15`) und der v5-Datenbank-Übersetzer 1.0.2 ([Nexus mit zwei Kerneln](hilfe/dxp-entwickler/nexus-zwei-kernel/README.md)) | `1.3.0.12` |
+| 1.0.0.x | eZ Platform 2.5, über Exponential Platform DXP `~2.5.32.1` | 3.4 (7x Synergy) | 8.0 oder neuer, getestet 8.1 bis 8.6 | ja | `1.0.0.13` |
+| 1.1.0.x | eZ Platform 3.3 | 5.4 (7x Synergy) | 8.0 bis 8.6 | ja | `v1.1.0.15` |
+| 1.2.0.x | Ibexa Open Source 4.6, über Exponential Platform DXP `^4.6.33.1` | 5.4 (7x Synergy) | 8.2 bis 8.6 | ja | `v1.2.0.9` |
+| 1.3.0.x (aktuell) | Plattform v5 (DXP 5 OSS) mit Exponential Platform Layouts 2, SQLite als Standard ohne Konfiguration | 7.4 (7x Synergy) | 8.4 bis 8.6 | ja, seit `1.3.0.12`: Legacy Bridge 5 (`^5.0.15`) und der v5-Datenbank-Übersetzer 1.0.2 ([Nexus mit zwei Kerneln](hilfe/dxp-entwickler/nexus-zwei-kernel/README.md)) | `1.3.0.15` |
+| 6.0.0.x (Nexus 6) | Exponential Platform DXP v3.0 (Platform 6) mit Exponential Platform Layouts 2.0 | 8 (7x Synergy 8.2) | 8.4 bis 8.6 | ja: Legacy Bridge 6, eine Datenbank für beide Kernel ([Nexus 6](hilfe/dxp-entwickler/nexus-6.md)) | `v6.0.0.0` |
 
-Der Standard-Branch `master` trägt Tags `v2.5.0.x` im Upstream-Stil (bis `v2.5.0.9`); er ist keine Nexus-Linie und
-nicht der Branch `1.0.0.x`, installieren Sie also nie von ihm. Neue Projekte beginnen auf 1.3.0.x.
+Der Standard-Branch `master` trägt die Tags `v2.5.0.x` der Generation 2.5 (neuester `v2.5.0.11`, der die Plattform
+über Exponential Platform DXP `~2.5.32.1` nimmt); er ist nicht der Branch `1.0.0.x`. Neue Projekte beginnen auf
+1.3.0.x oder auf Nexus 6. Seit den Releases vom 19. und 20. Dezember 2026 installiert sich jede Linie mit der
+Sicherheitssperre von Composer, installiert ihre Demo auf SQLite, MariaDB oder MySQL und PostgreSQL und nimmt die
+7x-Forks der Plattform und der Netgen-Bundles; die Demodaten sind `se7enxweb/media-site-data`
+([jede Nexus-Linie](hilfe/dxp-entwickler/nexus-6.md#jede-nexus-linie)).
 
 - **Datenbanken** (das Buch, Kapitel 2): MySQL 8.0+, MariaDB 10.3+, PostgreSQL 14+ oder SQLite 3.35+ auf 1.1.0.x bis
   1.3.0.x; MySQL 5.7+ oder MariaDB 10.2+, PostgreSQL und SQLite auf 1.0.0.x (der Generation eZ Platform 2.5).
 - **Installieren.** Klonen Sie den Branch und checken Sie den neuesten Tag der Linie aus, oder verwenden Sie
   `composer create-project` und **geben Sie immer eine Version an** (zum Beispiel
-  `se7enxweb/exponential-platform-nexus:1.3.0.12`): Ohne Version installiert Composer die Upstream-Media-Site von
+  `se7enxweb/exponential-platform-nexus:1.3.0.15`): Ohne Version installiert Composer die Upstream-Media-Site von
   Netgen, die Packagist unter demselben Namen führt.
 - **Varianten.**
   - **CJW Exponential Platform Nexus** ([se7enxweb/cjw-exponential-platform-nexus](https://github.com/se7enxweb/cjw-exponential-platform-nexus),
@@ -164,9 +169,9 @@ nicht der Branch `1.0.0.x`, installieren Sie also nie von ihm. Neue Projekte beg
   - **CJW Exponential Platform Nexus Starter** ([se7enxweb/cjw-exponential-platform-nexus-starter](https://github.com/se7enxweb/cjw-exponential-platform-nexus-starter),
     neuester Tag `1.0.0.7`): eine sofort lauffähige Kopie, abgestimmt auf SQLite. Installieren Sie sie mit `git clone`.
   - **Exponential Platform Nexus Starter** ([se7enxweb/exponential-platform-nexus-starter](https://github.com/se7enxweb/exponential-platform-nexus-starter),
-    Tag `1.0.0.0`): die Website auf Plattform v5 als eigenes Repository, ohne den Kernel von Exponential 6, PHP 8.4
-    oder neuer, laut Beschreibung
-    „Currently In Public Beta“. Installieren Sie sie mit `git clone`.
+    neuester Tag `1.0.0.4`): eine sofort lauffähige Kopie, die ein Klon allein mit PHP betreibt, seit `1.0.0.2` mit
+    beiden Kerneln. Der Branch `1.x` folgt Nexus 1.3.0.x (Releases `1.0.0.x`), der Branch `2.x` folgt Nexus 6
+    (Releases `2.0.0.x`). Installieren Sie sie mit `git clone`.
 
 ## 6. Exponential Platform DXP
 
