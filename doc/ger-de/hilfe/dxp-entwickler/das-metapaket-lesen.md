@@ -50,12 +50,14 @@ werden in getaggten Versionen verlangt, wo es eine gibt (`se7enxweb/admin-ui` `^
 
 **`license`.** `(GPL-2.0-or-later or proprietary)` ([Lizenzierung](lizenzierung.md)).
 
-**`extra.branch-alias`.** `dev-master` ist als Alias von `1.3.x-dev` gesetzt.
+**Branch.** Der Entwicklungs-Branch ist `5.x` (bis zum 18. Dezember 2026 `master`); er installiert sich als
+`5.x-dev`, ohne Branch-Alias.
 
 ## Das Skeleton, Abschnitt für Abschnitt
 
 **`require`.** PHP `>=8.3`, die Erweiterungen `ctype`, `iconv`, `gd`, `curl`, `json`, `xsl`, `xml`, `intl`,
-`mbstring`, dann `se7enxweb/exponential-platform-dxp` in `5.x-dev` (der Branch 5.x, bis Dezember 2026 master), `symfony/flex`, `symfony/runtime` und
+`mbstring`, dann `se7enxweb/exponential-platform-dxp` in `5.x-dev` (der Branch 5.x, bis Dezember 2026 master; seit
+Skeleton v2.0.0.7, [Skeleton v2.0.0.7 und der Branch 5.x](skeleton-v2-0-0-7-und-der-branch-5x.md)), `symfony/flex`, `symfony/runtime` und
 `nyholm/psr7`. **`require-dev`** ergänzt das Debug-Bundle, Stopwatch und den Web Profiler von Symfony.
 
 **`config.allow-plugins`.** Nur `ibexa/post-install`, `symfony/flex` und `symfony/runtime` dürfen als

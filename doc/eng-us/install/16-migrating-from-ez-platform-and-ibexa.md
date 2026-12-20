@@ -61,7 +61,7 @@ series; read from the `composer.json` of each release tag:
 
 | Nexus line (tags) | Platform generation | Symfony | PHP (`composer.json`) | Legacy kernel included |
 |---|---|---|---|---|
-| `1.0.0.x` (`v1.0.0.0.1` to `1.0.0.11`) | eZ Platform 2.5 (`se7enxweb/ezpublish-kernel ~7.5.40`) | 3.4 (`se7enxweb/symfony v3.4.55`) | `^7.1.3 \|\| ... \|\| ^8.6` | yes: `se7enxweb/exponential ^6.0.12`, `se7enxweb/legacy-bridge ^2.1` |
+| `1.0.0.x` (`v1.0.0.0.1` to `1.0.0.11`) | eZ Platform 2.5 (`se7enxweb/ezpublish-kernel ~7.5.40`) | 3.4 (`se7enxweb/symfony v3.4.55`; current: [7x Synergy](../help/dxp-developers/7x-synergy.md) `v3.4.61`) | `^7.1.3 \|\| ... \|\| ^8.6` | yes: `se7enxweb/exponential ^6.0.12`, `se7enxweb/legacy-bridge ^2.1` |
 | `1.1.0.x` (`v1.1.0.0` to `v1.1.0.14`) | eZ Platform 3.3 (`se7enxweb/oss ~3.3.0`) | 5.4 | `^8.0` | yes: `se7enxweb/legacy-bridge ^3.0`, `se7enxweb/site-legacy-bundle ^2.0` |
 | `1.2.0.x` (`v1.2.0.0` to `v1.2.0.5`) | Ibexa OSS 4.6 (`se7enxweb/oss ~4.6.0`) | 5.4 | `>=8.2` | yes: `se7enxweb/site-legacy-bundle v2.0.0` pulls in `se7enxweb/ibexa-legacy-bridge` 4.x and `se7enxweb/exponential` (`dev-main` in the lock) |
 | `1.3.0.x`, the current line (`1.3.0.0.0`, `1.3.0.1` to `1.3.0.12`) | Platform v5, DXP 5 OSS (`se7enxweb/exponential-platform-dxp`, Platform core 5.1), Exponential Platform Layouts 2.0, SQLite as the zero-configuration default | 7.4 | `>=8.4` (8.4 to 8.6 tested) | yes, since `1.3.0.12`: `se7enxweb/legacy-bridge ^5.0.15` and the v5 database translator ([Nexus dual kernel](../help/dxp-developers/nexus-dual-kernel/README.md)) |

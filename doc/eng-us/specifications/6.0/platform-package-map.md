@@ -100,7 +100,7 @@ A "-" means the repository declares nothing for that column, or has no tag.
 | [doctrine-dbal-schema](../../history/ecosystem/doctrine-dbal-schema.md) | `se7enxweb/doctrine-dbal-schema` | `ezsystems/doctrine-dbal-schema` | `^7.1 \|\| ^8.1 \|\| ^8.2` | v4.0.0-alpha2 (2021-10-13) |
 | [DoctrineBundle](../../history/ecosystem/DoctrineBundle.md) | `se7enxweb/doctrine-bundle` | `doctrine/doctrine-bundle` | `^7.1 \|\| ^8.0` | v1.5.2 (2015-08-31) |
 | [PHP-Parser](../../history/ecosystem/PHP-Parser.md) | `se7enxweb/php-parser` | `nikic/php-parser` | `>=5.2` | v5.7.0 (2025-12-06) |
-| [symfony](../../history/ecosystem/symfony.md) | `se7enxweb/synergy` (7x Synergy, formerly `se7enxweb/symfony`) | `se7enxweb/symfony`, `symfony/asset`, `symfony/browser-kit`, `symfony/cache` (+49) | `^5.5.9\|>=7.0.8` | vPR12 (2011-04-19) |
+| [symfony](../../history/ecosystem/symfony.md) | `se7enxweb/synergy` (7x Synergy, formerly `se7enxweb/symfony`, which it replaces) | `se7enxweb/symfony`, `symfony/asset`, `symfony/browser-kit`, `symfony/cache` (+49) | `^5.5.9\|>=7.0.8` | v3.4.62 (2026-12-19) |
 | [twig](../../history/ecosystem/twig.md) | `se7enxweb/twig` | `twig/twig` | `>=7.1.3` | v3.21.1 (2025-05-03) |
 
 ## Database administration
