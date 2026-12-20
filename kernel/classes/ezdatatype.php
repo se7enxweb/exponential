@@ -1456,14 +1456,33 @@ class eZDataType
         }
     }
 
-    static function loadAndRegisterType( $type )
+    /**
+     * Whether the installation has the datatype $type: registered already, or its file
+     * (<repository>/<type>/<type>type.php) is in one of the datatype directories of content.ini
+     * [DataTypeSettings]. Unlike create(), it writes nothing to the log when the datatype is missing,
+     * so a caller can leave out what needs it, such as a class attribute of a package whose
+     * extension is not installed.
+     *
+     * @param string $type
+     * @return bool
+     */
+    static function isAvailable( $type )
     {
-        $types =& $GLOBALS["eZDataTypes"];
-        if ( isset( $types[$type] ) )
-        {
-            return false;
-        }
+        if ( isset( $GLOBALS["eZDataTypes"][$type] ) )
+            return true;
+        return self::typeIncludeFile( $type, true ) !== false;
+    }
 
+    /**
+     * The file of the datatype $type in the datatype directories of content.ini, or false.
+     *
+     * @param string $type
+     * @param bool $quiet no warning about an extension directory without a datatypes subdirectory
+     * @param array $triedDirectories set to the directories looked in
+     * @return string|false
+     */
+    private static function typeIncludeFile( $type, $quiet = false, &$triedDirectories = null )
+    {
         $contentINI = eZINI::instance( 'content.ini' );
 
         $extensionDirectories = $contentINI->variable( 'DataTypeSettings', 'ExtensionDirectories' );
@@ -1483,25 +1502,33 @@ class eZDataType
             {
                 $repositoryDirectories[] = $extensionPath;
             }
-            else
+            else if ( !$quiet )
             {
                 eZDebug::writeWarning( "Extension '$extensionDirectory' does not have the subdirectory 'datatypes'\n" .
                                        "Looked for directory '" . $extensionPath . "'\n" .
                                        "Cannot look for datatype '$type' in this extension." );
             }
         }
-        $foundEventType = false;
-        $repositoryDirectories = array_unique( $repositoryDirectories );
-        foreach ( $repositoryDirectories as $repositoryDirectory )
+        foreach ( array_unique( $repositoryDirectories ) as $repositoryDirectory )
         {
             $includeFile = "$repositoryDirectory/$type/" . $type . "type.php";
             if ( file_exists( $includeFile ) )
-            {
-                $foundEventType = true;
-                break;
-            }
+                return $includeFile;
         }
-        if ( !$foundEventType )
+        return false;
+    }
+
+    static function loadAndRegisterType( $type )
+    {
+        $types =& $GLOBALS["eZDataTypes"];
+        if ( isset( $types[$type] ) )
+        {
+            return false;
+        }
+
+        $triedDirectories = array();
+        $includeFile = self::typeIncludeFile( $type, false, $triedDirectories );
+        if ( $includeFile === false )
         {
             eZDebug::writeError( "Datatype not found: '$type', searched in these directories: " . implode( ', ', $triedDirectories ), __METHOD__ );
             return false;
