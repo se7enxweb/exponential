@@ -57,7 +57,7 @@ Ein Projekt, dessen eigene `composer.json` das alte Paket nennt, wechselt zum ne
 composer remove se7enxweb/ezfind && composer require se7enxweb/exp_find:^3.0.21
 ```
 
-Ein älteres Projekt ohne das Paket fügt es mit `composer require se7enxweb/exp_find` hinzu. Leeren Sie danach die
+Ein älteres Projekt ohne das Paket fügt es mit `composer require se7enxweb/exp_find:^3.0.21` hinzu. Leeren Sie danach die
 Caches.
 
 ## Auf 3.0.21 aktualisieren: das Schema für Tags

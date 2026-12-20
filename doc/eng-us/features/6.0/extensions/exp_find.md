@@ -55,7 +55,7 @@ A project whose own `composer.json` names the old package switches to the new na
 composer remove se7enxweb/ezfind && composer require se7enxweb/exp_find:^3.0.21
 ```
 
-An older project without the package adds it with `composer require se7enxweb/exp_find`. Clear the caches afterwards.
+An older project without the package adds it with `composer require se7enxweb/exp_find:^3.0.21`. Clear the caches afterwards.
 
 ## Upgrading to 3.0.21: the schema for tags
 

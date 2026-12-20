@@ -85,7 +85,7 @@ default. `composer.json` requires `se7enxweb/exp_find`, which installs `extensio
 does not have it yet adds it with:
 
 ```bash
-composer require se7enxweb/exp_find
+composer require se7enxweb/exp_find:^3.0.21
 php bin/php/ezpgenerateautoloads.php -e
 ```
 

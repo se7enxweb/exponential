@@ -87,7 +87,7 @@ standardmäßig aktiviert. Die `composer.json` verlangt `se7enxweb/exp_find`, da
 Projekt, das es noch nicht hat, fügt es so hinzu:
 
 ```bash
-composer require se7enxweb/exp_find
+composer require se7enxweb/exp_find:^3.0.21
 php bin/php/ezpgenerateautoloads.php -e
 ```
 
