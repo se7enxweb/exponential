@@ -6,7 +6,8 @@ or 8.5. The se7enxweb fork of the Layouts core makes block templates that read p
 | | |
 |---|---|
 | Repository | `se7enxweb/layouts-core` (fork of the upstream layouts core, `netgen/layouts-core`) |
-| Newest tag | `2.0.0-se7enx.1` (2026-04-19) |
+| Newest releases | `2.0.0` (2026-12-19): the first release of the 2.0 line as `se7enxweb/layouts-core`, which replaces `netgen/layouts-core` at its own version; PHP 8.4 or later with Symfony 7.3 or 8 (7x Synergy 8) and DBAL 3.10 or 4. `1.4.15` (2026-12-19): `se7enxweb/htmlpurifier ~4.19.2`, PHP 8.6 and 8.7. Earlier: `2.0.0-se7enx.1` (2026-04-19) |
+| The 6.x stack | Exponential Platform Nexus 6 and Exponential Platform Legacy 6 use Layouts core 2.0 with `se7enxweb/layouts-ibexa` 3.0.0, its Site API, relation list and Tags query types 3.0.0 (`se7enxweb/layouts-ibexa-site-api`, `-relation-list-query`, `-tags-query`) and `se7enxweb/content-browser-ibexa` 3.0.0 ([Nexus 6](../../help/dxp-developers/nexus-6.md), [Platform Legacy 6](../../help/dxp-developers/platform-legacy-6.md)) |
 | Upstream releases in the history | `1.4.10` (2024-09-06), `1.4.11`, `1.4.12`, `1.4.13` (2025-12-17), `2.0.0` (2026-02-25) |
 | History | [layouts-core](../../history/ecosystem/layouts-core.md): 450 changes, one of them by the se7enxweb team |
 | Counterpart in Exponential 6 | the extensions `explayouts`, `explayouts_ui`, `explayouts_ui_api`; see [Exponential Layouts](../../bc/6.0/LAYOUTS.md) |
