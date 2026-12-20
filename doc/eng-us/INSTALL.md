@@ -21,8 +21,8 @@ site and what to do afterwards. For what Exponential is and how it is served, re
 > **On LiteSpeed or OpenLiteSpeed,** the server's own page cache can also answer anonymous visitors and crawlers without PHP: [Page caching with LiteSpeed and OpenLiteSpeed](guides/litespeed-page-cache.md).
 
 Every command is run from the installation root: the directory that holds `index.php`, `autoload.php`, `bin/`
-and `settings/`. The command console is `bin/php/console`. Many installations add a shortcut to it in the root
-(`ln -s bin/php/console console`), so `./console` and `php bin/php/console` are the same program. When you run
+and `settings/`. The command console is `bin/php/console`, and the shortcut `./console` in the root runs it, so
+`./console` and `php bin/php/console` are the same program. When you run
 a script as `root`, add `--allow-root-user`; the script says so when it is needed.
 
 > **The full book.** This page is the short guide. Each section below has a chapter in the

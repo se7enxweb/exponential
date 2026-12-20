@@ -58,7 +58,7 @@ the administration login and a generated administrator password (also in `var/lo
 by its owner only). Other databases and packages: [The console install](../../install/07-console-install.md). It
 refuses to run over an existing installation unless `--force` is given; never point it at a database that matters.
 
-A shortcut many developers add: `ln -s bin/php/console console`, then `./console list`.
+The shortcut `./console` in the root is `php bin/php/console`: try `./console list`.
 
 ## Step 3: serve it
 

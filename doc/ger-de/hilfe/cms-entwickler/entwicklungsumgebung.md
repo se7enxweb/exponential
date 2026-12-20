@@ -60,7 +60,7 @@ Website, die Anmeldung der Administration und ein erzeugtes Administratorpasswor
 [Die Installation über die Konsole](../../installation/07-installation-ueber-die-konsole.md). Es weigert sich, über eine vorhandene
 Installation zu laufen, sofern nicht `--force` angegeben ist; richten Sie es nie auf eine Datenbank, die wichtig ist.
 
-Eine Abkürzung, die viele Entwickler anlegen: `ln -s bin/php/console console`, dann `./console list`.
+Die Abkürzung `./console` im Wurzelverzeichnis ist `php bin/php/console`: probieren Sie `./console list`.
 
 ## Schritt 3: ausliefern
 

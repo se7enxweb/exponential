@@ -413,6 +413,13 @@ beim Erzeugen der Seite (`image.ini [AliasSettings] AliasGeneration=on-demand`, 
 Sie das Skript dort, wo Skripte im Wurzelverzeichnis aufgelistet sind, und geben Sie Bildern im Request Shield ein
 eigenes Budget. Siehe [Auf Abruf erzeugte Bild-Aliase (BC)](../bc/6.0/bild-aliase-auf-abruf.md).
 
+**Die Abkürzung `./console` wird mitgeliefert (6.0.15).** Im Wurzelverzeichnis der Installation liegt eine Datei
+`console`, die `bin/php/console` startet. Eine Installation, die die Abkürzung selbst angelegt hat
+(`ln -s bin/php/console console` oder eine Kopie), hat an dieser Stelle eine nicht versionierte Datei, und `git pull`
+weigert sich, sie zu überschreiben. `xne upgrade` erkennt eine solche Abkürzung, legt sie in die Sicherung des Upgrades
+und schreibt die mitgelieferte Datei. Wer einen Git-Checkout von Hand aktualisiert, schiebt den Link vorher beiseite
+(`mv console console.mine`), aktualisiert, prüft, dass `./console list` funktioniert, und entfernt dann den alten Link.
+
 ### Schritt 2: das Datenbank-Update anwenden
 
 Die Datei für die Linie ist `update/database/<engine>/6.0/dbupdate-6.0.0-6.0.15.sql`, für MySQL, PostgreSQL und

@@ -63,8 +63,8 @@ php bin/php/console exp:install --dry-run    # checks the configuration, install
 php bin/php/console exp:install --apply              # installs
 ```
 
-- Many installations add the shortcut `ln -s bin/php/console console`, after which `./console exp:install --apply` is the
-  same command; the shortcut is not shipped ([The console install](../../install/07-console-install.md)).
+- `./console exp:install --apply` is the same command: `./console` is the shipped shortcut for `php bin/php/console`
+  ([The console install](../../install/07-console-install.md)).
 - Without options the administrator is `admin` with a generated 24-character password, printed in the summary and
   written to `var/log/initial-admin-password`. **Do not record this summary**: it shows the password.
 - It refuses to run over an existing installation unless you add `--force`.

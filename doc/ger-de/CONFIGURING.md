@@ -8,8 +8,8 @@ voraus. Jeder Abschnitt nennt die Einstellungen, zeigt ein funktionierendes Beis
 allen Einzelheiten. So bleibt diese Seite die Landkarte und die tieferen Seiten bleiben die Referenz.
 
 Jeder Befehl wird im Wurzelverzeichnis der Installation ausgeführt: dem Verzeichnis, das `index.php`, `autoload.php`,
-`bin/` und `settings/` enthält. Die Befehlskonsole ist `bin/php/console`; viele Installationen legen die Verknüpfung
-`./console` an (`ln -s bin/php/console console`). Wenn Sie ein Skript als `root` ausführen, ergänzen Sie
+`bin/` und `settings/` enthält. Die Befehlskonsole ist `bin/php/console`; die Abkürzung `./console` im
+Wurzelverzeichnis startet sie. Wenn Sie ein Skript als `root` ausführen, ergänzen Sie
 `--allow-root-user`; das Skript weist Sie darauf hin, wenn es nötig ist.
 
 > **Ändern Sie nie die Vorgaben.** Die Dateien direkt in `settings/` (`settings/site.ini`, `settings/file.ini` und die

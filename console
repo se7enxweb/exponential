@@ -1,0 +1,16 @@
+#!/usr/bin/env php
+<?php
+/**
+ * ./console: the shortcut for php bin/php/console, so that "./console exp:..." works in every installation as the
+ * documentation writes it. It only runs bin/php/console, which finds the installation from its own place.
+ *
+ * Installations that made the shortcut by hand (ln -s bin/php/console console) get this file instead when they
+ * upgrade: xne moves such a link or copy into the upgrade's backup before the update writes this file
+ * (doc/eng-us/install/11-upgrading.md).
+ *
+ * @copyright Copyright (C) 1998 - 2026 Exponential Foundation and 7x; All rights reserved.
+ * @license GNU General Public License v2.0 (or any later version)
+ * @package kernel
+ */
+
+require __DIR__ . '/bin/php/console';

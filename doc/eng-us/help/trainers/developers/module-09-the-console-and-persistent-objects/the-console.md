@@ -60,7 +60,7 @@ Source: [Exponential Console](../../../../bc/6.0/console.md).
 
 ### Common questions
 
-**Is `./console` the same?** Yes, if you made the link `ln -s bin/php/console console`; it is not shipped.
+**Is `./console` the same?** Yes: the shipped `./console` in the root runs `bin/php/console`.
 
 **Where do descriptions come from?** From a `@description` tag in the script's docblock (lesson 9.2).
 

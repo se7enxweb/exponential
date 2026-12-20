@@ -393,6 +393,13 @@ it, and their headers can carry `s-maxage`. Existing sites keep their (often emp
 set it, as Setup > System information suggests. See
 [Pages that expire on time (BC)](../bc/6.0/cache-until.md).
 
+**The shortcut `./console` is shipped (6.0.15).** The root of the installation has a file `console` that runs
+`bin/php/console`. An installation that made the shortcut by hand (`ln -s bin/php/console console`, or a copy) has an
+untracked file where the update writes this one, and `git pull` refuses to overwrite it. `xne upgrade` recognizes
+such a shortcut, keeps it in the upgrade's backup and writes the shipped file. Updating a Git checkout by hand, move the
+link out of the way first (`mv console console.mine`), update, check that `./console list` works, then remove the old
+link.
+
 ### Step 2: apply the database update
 
 The file for the line is `update/database/<engine>/6.0/dbupdate-6.0.0-6.0.15.sql`, for MySQL, PostgreSQL and SQLite.

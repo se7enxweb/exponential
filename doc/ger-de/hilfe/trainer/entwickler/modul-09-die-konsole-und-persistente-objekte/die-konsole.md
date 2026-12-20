@@ -62,8 +62,7 @@ Quelle: [Exponential Console](../../../../bc/6.0/konsole.md).
 
 ### Häufige Fragen
 
-**Ist `./console` dasselbe?** Ja, wenn Sie den Link `ln -s bin/php/console console` angelegt haben; er wird nicht
-mitgeliefert.
+**Ist `./console` dasselbe?** Ja: Das mitgelieferte `./console` im Wurzelverzeichnis startet `bin/php/console`.
 
 **Woher kommen die Beschreibungen?** Aus einem Tag `@description` im Docblock des Skripts (Lektion 9.2).
 

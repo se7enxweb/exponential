@@ -68,7 +68,6 @@ lesbar). Jede Option und die anderen Datenbanken sind in
 Viele Entwickler legen eine Abkürzung an, damit `./console` im Wurzelverzeichnis funktioniert:
 
 ```bash
-ln -s bin/php/console console
 ./console list | head
 ```
 
