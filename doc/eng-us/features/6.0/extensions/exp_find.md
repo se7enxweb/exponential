@@ -41,6 +41,17 @@ What is new in 3.0.21:
 - **Solr's own messages stay with the tools.** The message of a search Solr refused reaches tools as `error_detail`,
   never site visitors.
 
+## Release 3.0.22
+
+Release 3.0.22 (2026-12-20) fixes the spell check (it uses the spellcheck component of the default request handler,
+which the bundled Solr has), the `facet_dates` of a search result, the `HighLightParams` of a search and distributed
+search across shards. `ezfind.ini [SearchHandler] MaxBooleanClauses` is 10240 by default, the limit of the bundled Solr
+4.10.1; a site on its own Solr 9 or later sets 1024 in an override or raises that Solr's limit.
+
+**Upgrade note:** Solr now escapes search highlights (`hl.encoder=html`, setting `[HighLighting] Encoder`). A site
+template that washes the highlight itself (`$node.highlight|wash`) shows it escaped twice: drop that `|wash`. The
+shipped templates need nothing.
+
 ## Getting the package
 
 On Exponential 6.0.15 and later there is nothing to install: the kernel requires the package.
@@ -52,10 +63,10 @@ composer show se7enxweb/exp_find
 A project whose own `composer.json` names the old package switches to the new name:
 
 ```bash
-composer remove se7enxweb/ezfind && composer require se7enxweb/exp_find:^3.0.21
+composer remove se7enxweb/ezfind && composer require se7enxweb/exp_find:^3.0.22
 ```
 
-An older project without the package adds it with `composer require se7enxweb/exp_find:^3.0.21`. Clear the caches afterwards.
+An older project without the package adds it with `composer require se7enxweb/exp_find:^3.0.22`. Clear the caches afterwards.
 
 ## Upgrading to 3.0.21: the schema for tags
 

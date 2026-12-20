@@ -112,10 +112,10 @@ There is one line per Symfony platform generation. You choose the line; each has
 
 | Line | Branch | Platform kernel | Symfony | Bridge | PHP (`composer.json`) | Newest tag |
 |---|---|---|---|---|---|---|
-| 2.5 | `master` | eZ Platform 2.5 (`se7enxweb/ezpublish-kernel ~7.5`) | 3.4 LTS | `se7enxweb/legacy-bridge ^2.1` | `^7.1.3 \|\| ^8.0`; tested on 8.1 to 8.6 with SQLite, MariaDB and PostgreSQL | `v2.5.0.11` |
-| 3.3 | `3.x` | eZ Platform 3.3 (`se7enxweb/oss ~3.3.0`) | 5.4 | `se7enxweb/legacy-bridge ^3.0` | `^8.0`, tested 8.0 to 8.5 | `v3.3.44.17` |
-| 4.6 | `4.6.x` | Ibexa Open Source 4.6 (`se7enxweb/exponential-platform-dxp ^1.2.0.0`, DXP 4.6 with Legacy Bridge) | 5.4 (7x Synergy) | `se7enxweb/legacy-bridge ^4.0` | 7.4 to 8.6; the release notes: installs on PHP 8.0 to 8.6, usable on 7.4 without support | `v4.6.23.13` |
-| 5.0 | `5.x` | Platform v5 (`se7enxweb/exponential-platform-dxp`) | 7.4 | `se7enxweb/legacy-bridge ^5.0` | 8.3 or later, tested 8.3 to 8.6 | `v5.0.3.11` |
+| 2.5 | `master` | eZ Platform 2.5 (`se7enxweb/ezpublish-kernel ~7.5`) | 3.4 LTS | `se7enxweb/legacy-bridge ^2.1` | `^7.1.3 \|\| ^8.0`; tested on 8.1 to 8.6 with SQLite, MariaDB and PostgreSQL | `v2.5.0.13` |
+| 3.3 | `3.x` | eZ Platform 3.3 (`se7enxweb/oss ~3.3.0`) | 5.4 | `se7enxweb/legacy-bridge ^3.0` | `^8.0`, tested 8.0 to 8.5 | `v3.3.44.19` |
+| 4.6 | `4.6.x` | Ibexa Open Source 4.6 (`se7enxweb/exponential-platform-dxp ^1.2.0.0`, DXP 4.6 with Legacy Bridge) | 5.4 (7x Synergy) | `se7enxweb/legacy-bridge ^4.0` | 7.4 to 8.6; the release notes: installs on PHP 8.0 to 8.6, usable on 7.4 without support | `v4.6.23.14` |
+| 5.0 | `5.x` | Platform v5 (`se7enxweb/exponential-platform-dxp`) | 7.4 | `se7enxweb/legacy-bridge ^5.0` | 8.3 or later, tested 8.3 to 8.6 | `v5.0.3.12` |
 | 6.0 | `6.x` | Platform 6 (`se7enxweb/exponential-platform-dxp ~1.5.0.0`, DXP v3.0 with Legacy Bridge) | 8 (7x Synergy 8.2) | `se7enxweb/legacy-bridge ^6.0.1` | 8.4 to 8.6 tested | `v6.0.0.0` ([Platform Legacy 6](help/dxp-developers/platform-legacy-6.md)) |
 
 - **Exponential Platform Layouts.** The 6.0 and 4.6 lines require it (on 6.0 the Ibexa integration 3.0; on 4.6 `se7enxweb/layouts-core`, `netgen/layouts-ibexa`,
@@ -143,14 +143,14 @@ administration in minutes, and then change it into their own.
 
 | Line | Platform generation | Symfony | PHP | Exponential 6 kernel | Newest tag |
 |---|---|---|---|---|---|
-| 1.0.0.x | eZ Platform 2.5, through Exponential Platform DXP `~2.5.32.1` | 3.4 (7x Synergy) | 8.0 or later, tested 8.1 to 8.6 | yes | `1.0.0.13` |
-| 1.1.0.x | eZ Platform 3.3 | 5.4 (7x Synergy) | 8.0 to 8.6 | yes | `v1.1.0.15` |
-| 1.2.0.x | Ibexa Open Source 4.6, through Exponential Platform DXP `^4.6.33.1` | 5.4 (7x Synergy) | 8.2 to 8.6 | yes | `v1.2.0.9` |
-| 1.3.0.x (current) | Platform v5 (DXP 5 OSS) with Exponential Platform Layouts 2, SQLite as the zero-configuration default | 7.4 (7x Synergy) | 8.4 to 8.6 | yes, since `1.3.0.12`: Legacy Bridge 5 (`^5.0.15`) and the v5 database translator 1.0.2 ([Nexus dual kernel](help/dxp-developers/nexus-dual-kernel/README.md)) | `1.3.0.15` |
-| 6.0.0.x (Nexus 6) | Exponential Platform DXP v3.0 (Platform 6) with Exponential Platform Layouts 2.0 | 8 (7x Synergy 8.2) | 8.4 to 8.6 | yes: Legacy Bridge 6, one database for both kernels ([Nexus 6](help/dxp-developers/nexus-6.md)) | `v6.0.0.0` |
+| 1.0.0.x | eZ Platform 2.5, through Exponential Platform DXP `~2.5.32.2` | 3.4 (7x Synergy) | 8.0 or later, tested 8.1 to 8.6 | yes | `1.0.0.15` |
+| 1.1.0.x | eZ Platform 3.3 | 5.4 (7x Synergy) | 8.0 to 8.6 | yes | `v1.1.0.16` |
+| 1.2.0.x | Ibexa Open Source 4.6, through Exponential Platform DXP `^4.6.33.1` | 5.4 (7x Synergy) | 8.2 to 8.6 | yes | `v1.2.0.11` |
+| 1.3.0.x (current) | Platform v5 (DXP 5 OSS) with Exponential Platform Layouts 2, SQLite as the zero-configuration default | 7.4 (7x Synergy) | 8.4 to 8.6 | yes, since `1.3.0.12`: Legacy Bridge 5 (`^5.0.15`) and the v5 database translator 1.0.2 ([Nexus dual kernel](help/dxp-developers/nexus-dual-kernel/README.md)) | `1.3.0.16` |
+| 6.0.0.x (Nexus 6) | Exponential Platform DXP v3.0 (Platform 6) with Exponential Platform Layouts 2.0 | 8 (7x Synergy 8.2) | 8.4 to 8.6 | yes: Legacy Bridge 6, one database for both kernels ([Nexus 6](help/dxp-developers/nexus-6.md)) | `v6.0.0.1` |
 
-The default branch `master` carries the `v2.5.0.x` tags of the 2.5 generation (newest `v2.5.0.11`, which takes the
-platform through Exponential Platform DXP `~2.5.32.1`); it is not the `1.0.0.x` branch. Start new projects on
+The default branch `master` carries the `v2.5.0.x` tags of the 2.5 generation (newest `v2.5.0.13`, which takes the
+platform through Exponential Platform DXP `~2.5.32.2`); it is not the `1.0.0.x` branch. Start new projects on
 1.3.0.x or on Nexus 6. Since the releases of 19 and 20 December 2026 every line installs with Composer's security
 blocking on, installs its demo on SQLite, MariaDB or MySQL and PostgreSQL, and takes the 7x forks of the platform and
 of the Netgen bundles; the demo data is `se7enxweb/media-site-data` ([every Nexus line](help/dxp-developers/nexus-6.md#every-nexus-line)).
@@ -158,7 +158,7 @@ of the Netgen bundles; the demo data is `se7enxweb/media-site-data` ([every Nexu
 - **Databases** (the book, chapter 2): MySQL 8.0+, MariaDB 10.3+, PostgreSQL 14+ or SQLite 3.35+ on 1.1.0.x to 1.3.0.x;
   MySQL 5.7+ or MariaDB 10.2+, PostgreSQL and SQLite on 1.0.0.x (the eZ Platform 2.5 generation).
 - **Install.** Clone the branch and check out the newest tag of the line, or use `composer create-project` and **always
-  give a version** (for example `se7enxweb/exponential-platform-nexus:1.3.0.15`): without one, Composer installs the
+  give a version** (for example `se7enxweb/exponential-platform-nexus:1.3.0.16`): without one, Composer installs the
   upstream Netgen media site, which Packagist lists under the same name.
 - **Flavors.**
   - **CJW Exponential Platform Nexus** ([se7enxweb/cjw-exponential-platform-nexus](https://github.com/se7enxweb/cjw-exponential-platform-nexus),
@@ -190,16 +190,16 @@ project you create; it requires the metapackage
   DXP OSS 5.0.6. Databases (README): MySQL 8.0+, MariaDB 10.3+, PostgreSQL 14+ and SQLite 3.35+ for development and
   testing.
   Since metapackage `v0.0.0.8` (20 December 2026) the 5.x line installs 7x packages only, on 7x Synergy 7.4 and PHP
-  8.3 to 8.7; new projects come from skeleton `v2.0.0.9`.
+  8.3 to 8.7; new projects come from skeleton `v2.0.0.10`.
 - **4.6.** The branch `4.6` of the metapackage, released as `v4.6.33.1`: Platform v4 OSS on 7x forks of every platform
   package and 7x Synergy 5.4, PHP 7.4 to 8.7 (tested 7.4 to 8.6); projects come from
   `se7enxweb/exponential-platform-v4x-dxp-skeleton` `v1.0.0.6`. It stays on Flysystem 2 (`se7enxweb/flysystem ^2.5`),
   a limit of that generation.
-- **3.3 and 2.5.** The metapackage lines `v3.3.44.1` (the 3.3 packages, 7x Synergy 5.4) and `v2.5.32.1` (the eZ
+- **3.3 and 2.5.** The metapackage lines `v3.3.44.2` (the 3.3 packages, 7x Synergy 5.4) and `v2.5.32.2` (the eZ
   Platform 2.5 packages, 7x Synergy 3.4, PHP 7.4 and 8.x) install 7x packages only.
-- **With Legacy Bridge.** `v1.2.0.0` (branch `4.6.x-LB`) and `v1.5.0.0` (branch `6.x-LB`) add the Exponential 6
-  kernel to DXP 4.6 and DXP v3.0; they are the base of [Exponential Platform Legacy](#4-exponential-platform-legacy)
-  4.6 and 6. Every line, with the version to require: [The DXP lines on 7x packages](help/dxp-developers/dxp-lines-on-7x-packages.md).
+- **With Legacy Bridge.** `v1.2.0.0` (branch `4.6.x-LB`), `v1.4.0.0` (branch `5.x-LB`) and `v1.5.0.0` (branch `6.x-LB`) add the Exponential 6
+  kernel to DXP 4.6, 5.x and v3.0; they are the base of [Exponential Platform Legacy](#4-exponential-platform-legacy)
+  4.6, 5.0 and 6. Every line, with the version to require: [The DXP lines on 7x packages](help/dxp-developers/dxp-lines-on-7x-packages.md).
 - **What it does not ship.** No layouts editor, no approval workflow or scheduler, and no Exponential 6 kernel outside
   the Legacy Bridge lines. For
   Exponential 6 next to Symfony choose [Legacy](#4-exponential-platform-legacy) or [Nexus](#5-exponential-platform-nexus).

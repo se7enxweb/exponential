@@ -87,7 +87,7 @@ standardmäßig aktiviert. Die `composer.json` verlangt `se7enxweb/exp_find`, da
 Projekt, das es noch nicht hat, fügt es so hinzu:
 
 ```bash
-composer require se7enxweb/exp_find:^3.0.21
+composer require se7enxweb/exp_find:^3.0.22
 php bin/php/ezpgenerateautoloads.php -e
 ```
 
@@ -97,7 +97,7 @@ exp_find 3.0.21 läuft mit PHP 7.4 und 8.0 bis 8.6 und liefert Apache Solr 4.10.
 eigener Solr-4.x-Server funktioniert mit der Konfiguration aus `extension/ezfind/java/solr/ezp-default/conf`. Release
 3.0.21 ergänzt das Schema um die eztags-Felder `ezf_df_tags` und `ezf_df_tag_ids`: Kopieren Sie `schema.xml` in Ihren
 Solr-Core, starten Sie Solr neu und indizieren Sie neu. Ein Projekt, das noch `se7enxweb/ezfind` nennt, wechselt mit
-`composer remove se7enxweb/ezfind && composer require se7enxweb/exp_find:^3.0.21`
+`composer remove se7enxweb/ezfind && composer require se7enxweb/exp_find:^3.0.22`
 ([exp_find](../../../funktionen/6.0/erweiterungen/exp_find.md)).
 
 `settings/solr.ini` sagt der Installation, wo Solr ist. Solr ist aus, bis es eingeschaltet wird:

@@ -2,7 +2,7 @@
 
 Diese Seite richtet sich an Website-Ersteller und Administratoren, die die Erweiterungen einer Website mit
 Exponential 6 aktualisieren. Sie führt jedes Release einer Erweiterung von Exponential vom 15. bis 20. Dezember
-2026 auf (29 Releases), mit einem Link zu seinen Release Notes. Aktualisieren Sie eine Erweiterung mit
+2026 auf (30 Releases), mit einem Link zu seinen Release Notes. Aktualisieren Sie eine Erweiterung mit
 `composer update <Paket>` und folgen Sie dann den Schritten, die ihre Release Notes nennen (Autoloads, Caches,
 Datenbank). Erweiterungen mit einer eigenen Seite sind verlinkt; jede andere ist in ihrem Repository beschrieben.
 
@@ -31,6 +31,7 @@ Datenbank). Erweiterungen mit einer eigenen Seite sind verlinkt; jede andere ist
 | [explayouts_ui](erweiterungen/explayouts_ui.md) | `se7enxweb/explayouts-ui` | [v1.3.39](https://github.com/se7enxweb/explayouts_ui/releases/tag/v1.3.39) | 2026-12-16 | Language limitation on the edit policy |
 | [explayouts_ui_api](erweiterungen/explayouts_ui_api.md) | `se7enxweb/explayouts-ui-api` | [v1.3.47](https://github.com/se7enxweb/explayouts_ui_api/releases/tag/v1.3.47) | 2026-12-16 | translation endpoints and translation mode in the editor |
 | `sevenx_themes_media` | `se7enxweb/sevenx-themes-media` | [v1.5.105](https://github.com/se7enxweb/sevenx_themes_media/releases/tag/v1.5.105) | 2026-12-16 | vertical whitespace Mini |
+| [sevenx_themes_simple](erweiterungen/sevenx_themes_simple.md) | `se7enxweb/sevenx_themes_simple` | [v1.0.36](https://github.com/se7enxweb/sevenx_themes_simple/releases/tag/v1.0.36) | 2026-12-20 |  |
 | `sevenx_valkey` | `se7enxweb/sevenx_valkey` | [v1.0.7](https://github.com/se7enxweb/sevenx_valkey/releases/tag/v1.0.7) | 2026-12-16 | one connection layer with TLS, ACL user, password from the environment and cluster mode |
 | `sevenx_valkey` | `se7enxweb/sevenx_valkey` | [v1.0.8](https://github.com/se7enxweb/sevenx_valkey/releases/tag/v1.0.8) | 2026-12-16 | openWith() for settings that do not come from eZINI |
 | [sevenx_valkey_cache](erweiterungen/sevenx_valkey_cache.md) | `se7enxweb/sevenx_valkey_cache` | [v1.0.2.15](https://github.com/se7enxweb/sevenx_valkey_cache/releases/tag/v1.0.2.15) | 2026-12-15 | a content change purges its indexes in three round trips |

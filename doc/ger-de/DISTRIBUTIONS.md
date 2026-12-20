@@ -115,10 +115,10 @@ Es gibt eine Linie je Symfony-Plattform-Generation. Sie wählen die Linie; jede 
 
 | Linie | Branch | Plattform-Kernel | Symfony | Bridge | PHP (`composer.json`) | Neuester Tag |
 |---|---|---|---|---|---|---|
-| 2.5 | `master` | eZ Platform 2.5 (`se7enxweb/ezpublish-kernel ~7.5`) | 3.4 LTS | `se7enxweb/legacy-bridge ^2.1` | `^7.1.3 \|\| ^8.0`; getestet auf 8.1 bis 8.6 mit SQLite, MariaDB und PostgreSQL | `v2.5.0.11` |
-| 3.3 | `3.x` | eZ Platform 3.3 (`se7enxweb/oss ~3.3.0`) | 5.4 | `se7enxweb/legacy-bridge ^3.0` | `^8.0`, getestet 8.0 bis 8.5 | `v3.3.44.17` |
-| 4.6 | `4.6.x` | Ibexa Open Source 4.6 (`se7enxweb/exponential-platform-dxp ^1.2.0.0`, DXP 4.6 mit Legacy Bridge) | 5.4 (7x Synergy) | `se7enxweb/legacy-bridge ^4.0` | 7.4 bis 8.6; die Release Notes: installiert auf PHP 8.0 bis 8.6, auf 7.4 ohne Support nutzbar | `v4.6.23.13` |
-| 5.0 | `5.x` | Plattform v5 (`se7enxweb/exponential-platform-dxp`) | 7.4 | `se7enxweb/legacy-bridge ^5.0` | 8.3 oder neuer, getestet 8.3 bis 8.6 | `v5.0.3.11` |
+| 2.5 | `master` | eZ Platform 2.5 (`se7enxweb/ezpublish-kernel ~7.5`) | 3.4 LTS | `se7enxweb/legacy-bridge ^2.1` | `^7.1.3 \|\| ^8.0`; getestet auf 8.1 bis 8.6 mit SQLite, MariaDB und PostgreSQL | `v2.5.0.13` |
+| 3.3 | `3.x` | eZ Platform 3.3 (`se7enxweb/oss ~3.3.0`) | 5.4 | `se7enxweb/legacy-bridge ^3.0` | `^8.0`, getestet 8.0 bis 8.5 | `v3.3.44.19` |
+| 4.6 | `4.6.x` | Ibexa Open Source 4.6 (`se7enxweb/exponential-platform-dxp ^1.2.0.0`, DXP 4.6 mit Legacy Bridge) | 5.4 (7x Synergy) | `se7enxweb/legacy-bridge ^4.0` | 7.4 bis 8.6; die Release Notes: installiert auf PHP 8.0 bis 8.6, auf 7.4 ohne Support nutzbar | `v4.6.23.14` |
+| 5.0 | `5.x` | Plattform v5 (`se7enxweb/exponential-platform-dxp`) | 7.4 | `se7enxweb/legacy-bridge ^5.0` | 8.3 oder neuer, getestet 8.3 bis 8.6 | `v5.0.3.12` |
 | 6.0 | `6.x` | Platform 6 (`se7enxweb/exponential-platform-dxp ~1.5.0.0`, DXP v3.0 mit Legacy Bridge) | 8 (7x Synergy 8.2) | `se7enxweb/legacy-bridge ^6.0.1` | 8.4 bis 8.6 getestet | `v6.0.0.0` ([Platform Legacy 6](hilfe/dxp-entwickler/platform-legacy-6.md)) |
 
 - **Exponential Platform Layouts.** Die Linien 6.0 und 4.6 verlangen es (auf 6.0 die Ibexa-Integration 3.0; auf 4.6 `se7enxweb/layouts-core`, `netgen/layouts-ibexa`,
@@ -146,14 +146,14 @@ Administration wollen und sie dann zu ihrer eigenen umbauen.
 
 | Linie | Plattform-Generation | Symfony | PHP | Kernel von Exponential 6 | Neuester Tag |
 |---|---|---|---|---|---|
-| 1.0.0.x | eZ Platform 2.5, über Exponential Platform DXP `~2.5.32.1` | 3.4 (7x Synergy) | 8.0 oder neuer, getestet 8.1 bis 8.6 | ja | `1.0.0.13` |
-| 1.1.0.x | eZ Platform 3.3 | 5.4 (7x Synergy) | 8.0 bis 8.6 | ja | `v1.1.0.15` |
-| 1.2.0.x | Ibexa Open Source 4.6, über Exponential Platform DXP `^4.6.33.1` | 5.4 (7x Synergy) | 8.2 bis 8.6 | ja | `v1.2.0.9` |
-| 1.3.0.x (aktuell) | Plattform v5 (DXP 5 OSS) mit Exponential Platform Layouts 2, SQLite als Standard ohne Konfiguration | 7.4 (7x Synergy) | 8.4 bis 8.6 | ja, seit `1.3.0.12`: Legacy Bridge 5 (`^5.0.15`) und der v5-Datenbank-Übersetzer 1.0.2 ([Nexus mit zwei Kerneln](hilfe/dxp-entwickler/nexus-zwei-kernel/README.md)) | `1.3.0.15` |
-| 6.0.0.x (Nexus 6) | Exponential Platform DXP v3.0 (Platform 6) mit Exponential Platform Layouts 2.0 | 8 (7x Synergy 8.2) | 8.4 bis 8.6 | ja: Legacy Bridge 6, eine Datenbank für beide Kernel ([Nexus 6](hilfe/dxp-entwickler/nexus-6.md)) | `v6.0.0.0` |
+| 1.0.0.x | eZ Platform 2.5, über Exponential Platform DXP `~2.5.32.2` | 3.4 (7x Synergy) | 8.0 oder neuer, getestet 8.1 bis 8.6 | ja | `1.0.0.15` |
+| 1.1.0.x | eZ Platform 3.3 | 5.4 (7x Synergy) | 8.0 bis 8.6 | ja | `v1.1.0.16` |
+| 1.2.0.x | Ibexa Open Source 4.6, über Exponential Platform DXP `^4.6.33.1` | 5.4 (7x Synergy) | 8.2 bis 8.6 | ja | `v1.2.0.11` |
+| 1.3.0.x (aktuell) | Plattform v5 (DXP 5 OSS) mit Exponential Platform Layouts 2, SQLite als Standard ohne Konfiguration | 7.4 (7x Synergy) | 8.4 bis 8.6 | ja, seit `1.3.0.12`: Legacy Bridge 5 (`^5.0.15`) und der v5-Datenbank-Übersetzer 1.0.2 ([Nexus mit zwei Kerneln](hilfe/dxp-entwickler/nexus-zwei-kernel/README.md)) | `1.3.0.16` |
+| 6.0.0.x (Nexus 6) | Exponential Platform DXP v3.0 (Platform 6) mit Exponential Platform Layouts 2.0 | 8 (7x Synergy 8.2) | 8.4 bis 8.6 | ja: Legacy Bridge 6, eine Datenbank für beide Kernel ([Nexus 6](hilfe/dxp-entwickler/nexus-6.md)) | `v6.0.0.1` |
 
-Der Standard-Branch `master` trägt die Tags `v2.5.0.x` der Generation 2.5 (neuester `v2.5.0.11`, der die Plattform
-über Exponential Platform DXP `~2.5.32.1` nimmt); er ist nicht der Branch `1.0.0.x`. Neue Projekte beginnen auf
+Der Standard-Branch `master` trägt die Tags `v2.5.0.x` der Generation 2.5 (neuester `v2.5.0.13`, der die Plattform
+über Exponential Platform DXP `~2.5.32.2` nimmt); er ist nicht der Branch `1.0.0.x`. Neue Projekte beginnen auf
 1.3.0.x oder auf Nexus 6. Seit den Releases vom 19. und 20. Dezember 2026 installiert sich jede Linie mit der
 Sicherheitssperre von Composer, installiert ihre Demo auf SQLite, MariaDB oder MySQL und PostgreSQL und nimmt die
 7x-Forks der Plattform und der Netgen-Bundles; die Demodaten sind `se7enxweb/media-site-data`
@@ -163,7 +163,7 @@ Sicherheitssperre von Composer, installiert ihre Demo auf SQLite, MariaDB oder M
   1.3.0.x; MySQL 5.7+ oder MariaDB 10.2+, PostgreSQL und SQLite auf 1.0.0.x (der Generation eZ Platform 2.5).
 - **Installieren.** Klonen Sie den Branch und checken Sie den neuesten Tag der Linie aus, oder verwenden Sie
   `composer create-project` und **geben Sie immer eine Version an** (zum Beispiel
-  `se7enxweb/exponential-platform-nexus:1.3.0.15`): Ohne Version installiert Composer die Upstream-Media-Site von
+  `se7enxweb/exponential-platform-nexus:1.3.0.16`): Ohne Version installiert Composer die Upstream-Media-Site von
   Netgen, die Packagist unter demselben Namen führt.
 - **Varianten.**
   - **CJW Exponential Platform Nexus** ([se7enxweb/cjw-exponential-platform-nexus](https://github.com/se7enxweb/cjw-exponential-platform-nexus),
@@ -197,16 +197,16 @@ Projekt, das Sie anlegen; es verlangt das Metapaket
   Skeletons stellt es Ibexa DXP OSS 5.0.6 bereit. Datenbanken (README): MySQL 8.0+, MariaDB 10.3+, PostgreSQL 14+ und
   SQLite 3.35+ für Entwicklung und Tests.
   Seit Metapaket `v0.0.0.8` (20. Dezember 2026) installiert die Linie 5.x nur 7x-Pakete, auf 7x Synergy 7.4 und PHP
-  8.3 bis 8.7; neue Projekte entstehen aus Skeleton `v2.0.0.9`.
+  8.3 bis 8.7; neue Projekte entstehen aus Skeleton `v2.0.0.10`.
 - **4.6.** Der Branch `4.6` des Metapakets, erschienen als `v4.6.33.1`: Platform v4 OSS auf 7x-Forks jedes
   Plattformpakets und 7x Synergy 5.4, PHP 7.4 bis 8.7 (getestet 7.4 bis 8.6); Projekte entstehen aus
   `se7enxweb/exponential-platform-v4x-dxp-skeleton` `v1.0.0.6`. Er bleibt bei Flysystem 2
   (`se7enxweb/flysystem ^2.5`), eine Grenze dieser Generation.
-- **3.3 und 2.5.** Die Linien `v3.3.44.1` (die 3.3-Pakete, 7x Synergy 5.4) und `v2.5.32.1` (die Pakete von eZ
+- **3.3 und 2.5.** Die Linien `v3.3.44.2` (die 3.3-Pakete, 7x Synergy 5.4) und `v2.5.32.2` (die Pakete von eZ
   Platform 2.5, 7x Synergy 3.4, PHP 7.4 und 8.x) des Metapakets installieren nur 7x-Pakete.
-- **Mit Legacy Bridge.** `v1.2.0.0` (Branch `4.6.x-LB`) und `v1.5.0.0` (Branch `6.x-LB`) ergänzen DXP 4.6 und DXP
+- **Mit Legacy Bridge.** `v1.2.0.0` (Branch `4.6.x-LB`), `v1.4.0.0` (Branch `5.x-LB`) und `v1.5.0.0` (Branch `6.x-LB`) ergänzen DXP 4.6, 5.x und DXP
   v3.0 um den Kernel von Exponential 6; sie sind die Grundlage von
-  [Exponential Platform Legacy](#4-exponential-platform-legacy) 4.6 und 6. Jede Linie mit der zu verlangenden
+  [Exponential Platform Legacy](#4-exponential-platform-legacy) 4.6, 5.0 und 6. Jede Linie mit der zu verlangenden
   Version: [Die DXP-Linien auf 7x-Paketen](hilfe/dxp-entwickler/dxp-linien-auf-7x-paketen.md).
 - **Was es nicht mitbringt.** Keinen Layout-Editor, keinen Freigabe-Workflow oder Zeitplaner und keinen Kernel von
   Exponential 6 außerhalb der Legacy-Bridge-Linien. Für Exponential 6 neben Symfony wählen Sie [Legacy](#4-exponential-platform-legacy) oder

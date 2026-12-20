@@ -43,6 +43,18 @@ Neu in 3.0.21:
 - **Die eigenen Meldungen von Solr bleiben bei den Werkzeugen.** Die Meldung einer von Solr abgelehnten Suche erreicht
   Werkzeuge als `error_detail`, nie die Besucher der Website.
 
+## Release 3.0.22
+
+Release 3.0.22 (2026-12-20) korrigiert die Rechtschreibprüfung (sie nutzt die Spellcheck-Komponente des
+Standard-Request-Handlers, die der mitgelieferte Solr hat), die `facet_dates` eines Suchergebnisses, die
+`HighLightParams` einer Suche und die verteilte Suche über Shards. `ezfind.ini [SearchHandler] MaxBooleanClauses` ist
+standardmäßig 10240, die Grenze des mitgelieferten Solr 4.10.1; eine Website mit eigenem Solr 9 oder neuer setzt 1024
+in einem Override oder erhöht die Grenze dieses Solr.
+
+**Hinweis zum Update:** Solr maskiert Hervorhebungen in Suchergebnissen jetzt selbst (`hl.encoder=html`, Einstellung
+`[HighLighting] Encoder`). Ein Template der Website, das die Hervorhebung selbst maskiert (`$node.highlight|wash`),
+zeigt sie doppelt maskiert: Entfernen Sie dort das `|wash`. Die mitgelieferten Templates brauchen nichts.
+
 ## Das Paket beschaffen
 
 Ab Exponential 6.0.15 ist nichts zu installieren: Der Kernel verlangt das Paket.
@@ -54,10 +66,10 @@ composer show se7enxweb/exp_find
 Ein Projekt, dessen eigene `composer.json` das alte Paket nennt, wechselt zum neuen Namen:
 
 ```bash
-composer remove se7enxweb/ezfind && composer require se7enxweb/exp_find:^3.0.21
+composer remove se7enxweb/ezfind && composer require se7enxweb/exp_find:^3.0.22
 ```
 
-Ein älteres Projekt ohne das Paket fügt es mit `composer require se7enxweb/exp_find:^3.0.21` hinzu. Leeren Sie danach die
+Ein älteres Projekt ohne das Paket fügt es mit `composer require se7enxweb/exp_find:^3.0.22` hinzu. Leeren Sie danach die
 Caches.
 
 ## Auf 3.0.21 aktualisieren: das Schema für Tags

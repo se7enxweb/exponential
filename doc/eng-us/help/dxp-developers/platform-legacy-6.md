@@ -4,7 +4,7 @@ audience: dxp-developer, developer, hosting
 category: dxp-development
 order: 8
 summary: Exponential Platform Legacy 6 (v6.0.0.0, 20 December 2026) - the full Legacy Bridge distribution on the 6.x stack - Exponential Platform DXP v3.0 and the Exponential 6 kernel through Legacy Bridge 6 on one database, Symfony 8 through 7x Synergy 8, Exponential Platform Layouts by default - and the Platform Legacy and Legacy Bridge lines released from 18 to 20 December 2026.
-keywords: Exponential Platform Legacy, Platform Legacy 6, 6.0.0.0, Legacy Bridge 6, se7enxweb/legacy-bridge, site-legacy-bundle, database translator, Exponential Platform DXP v3.0, 1.5.0.0, 7x Synergy 8, Exponential Platform Layouts, 5.0.3.11, 4.6.23.13, 3.3.44.17, 2.5.0.11, ibexa-legacy-bridge
+keywords: Exponential Platform Legacy, Platform Legacy 6, 6.0.0.0, Legacy Bridge 6, se7enxweb/legacy-bridge, site-legacy-bundle, database translator, Exponential Platform DXP v3.0, 1.5.0.0, 7x Synergy 8, Exponential Platform Layouts, 5.0.3.12, 4.6.23.14, 3.3.44.19, 2.5.0.13, ibexa-legacy-bridge
 type: help
 ---
 # Exponential Platform Legacy 6
@@ -91,20 +91,21 @@ and writes content with each kernel and reads it back with the other.
 | Line | Newest release | Platform | Framework | Tested on |
 |---|---|---|---|---|
 | 6.0 | v6.0.0.0 | Exponential Platform DXP v1.5.0.0 (DXP v3.0 with Legacy Bridge) | 7x Synergy 8.2 | PHP 8.4 to 8.6; MariaDB, PostgreSQL, SQLite |
-| 5.0 | v5.0.3.11 | Platform v5, Platform core on its main line (5.1) | 7.4 | PHP 8.3 to 8.6 |
-| 4.6 | v4.6.23.13 | Exponential Platform DXP `^1.2.0.0` (DXP 4.6 with Legacy Bridge) | 7x Synergy 5.4 | PHP 8.0 to 8.5; SQLite, MariaDB, PostgreSQL |
-| 3.3 | v3.3.44.17 | eZ Platform 3.3 | 5.4 | PHP 8.0 to 8.5 |
-| 2.5 | v2.5.0.11 | eZ Platform 2.5 | 3.4 (`se7enxweb/symfony` 3.4.60 and later) | PHP 8.1 to 8.6; SQLite, MariaDB, PostgreSQL |
+| 5.0 | v5.0.3.12 | Exponential Platform DXP `^1.4.0.0` (DXP 5.x with Legacy Bridge) | 7.4 | PHP 8.3 to 8.6 |
+| 4.6 | v4.6.23.14 | Exponential Platform DXP `^1.2.0.0` (DXP 4.6 with Legacy Bridge) | 7x Synergy 5.4 | PHP 8.0 to 8.5; SQLite, MariaDB, PostgreSQL |
+| 3.3 | v3.3.44.19 | eZ Platform 3.3 | 5.4 | PHP 8.0 to 8.5 |
+| 2.5 | v2.5.0.13 | eZ Platform 2.5 | 3.4 (`se7enxweb/symfony` 3.4.60 and later) | PHP 8.1 to 8.6; SQLite, MariaDB, PostgreSQL |
 
-- **4.6.23.13** requires the released Exponential Platform DXP with Legacy Bridge (`^1.2.0.0`), the XmlText field
+- **4.6.23.14** requires the released Exponential Platform DXP with Legacy Bridge (`^1.2.0.0`), the XmlText field
   type `^4.0.0`, `se7enxweb/ezplatformsearch ^2.0.0` (in place of `netgen/ezplatformsearch`) and `se7enxweb/jwt
   ~4.3.1`, and prefers stable releases.
-- **5.0.3.9 to 5.0.3.11** bring Platform core 5.1.1 and Legacy Bridge 5.0.15, Exponential Platform Layouts on PHP
+- **5.0.3.9 to 5.0.3.12** bring Platform core 5.1.1 and Legacy Bridge 5.0.15, Exponential Platform Layouts on PHP
   8.4 and later, `symfony/notifier` for user notifications, and keep the Platform core on its main line when it is
-  updated on its own.
-- **3.3.44.16 and 3.3.44.17** install with Composer's security blocking on (the PSR-7 bridge, GraphQL and Twig forks),
+  updated on its own; 5.0.3.12 is built on the released Exponential Platform DXP `^1.4.0.0` (5.x with Legacy Bridge)
+  and prefers stable releases.
+- **3.3.44.16 to 3.3.44.19** install with Composer's security blocking on (the PSR-7 bridge, GraphQL and Twig forks),
   run on PostgreSQL end to end, and add `symfony/notifier`.
-- **2.5.0.11** installs again on MySQL, MariaDB and PostgreSQL, with the Symfony 3.4 and GraphQL security fixes.
+- **2.5.0.13** installs again on MySQL, MariaDB and PostgreSQL, with the Symfony 3.4 and GraphQL security fixes.
 
 ## The Legacy Bridge lines
 
@@ -113,7 +114,7 @@ and writes content with each kernel and reads it back with the other.
 | `se7enxweb/legacy-bridge` | 6.x | v6.0.1 | the first line for the 6.x stack (Symfony 8 or 7x Synergy 8, PHP 8.4 or later), used by Nexus 6 and Platform Legacy 6; 6.0.1 requires the released database translator `^1.0.2` |
 | `se7enxweb/legacy-bridge` | 5.x | v5.0.15 | Platform v5, the PHP 8.6 session handler and image variations without settings |
 | `se7enxweb/legacy-bridge` | 4.x | v4.0.0.9 | DXP 4.6 with the Legacy Bridge; 4.0.0.9 makes the services the legacy search plugin `se7enxweb/ezplatformsearch` 2.x needs public and requires the released kernel `se7enxweb/exponential ^6.0.14` |
-| `se7enxweb/legacy-bridge` | 3.x | v3.0.0.39 | eZ Platform 3.3; 3.0.0.39 works with a session configured through a storage factory (the default of the Symfony 5.4 and 7x Synergy 5.4 recipes) |
+| `se7enxweb/legacy-bridge` | 3.x | v3.0.0.40 | eZ Platform 3.3; 3.0.0.40 works with a session configured through a storage factory (the default of the Symfony 5.4 and 7x Synergy 5.4 recipes) |
 | `se7enxweb/ibexa-legacy-bridge` | 4.x | v4.0.1 | the 4.x bridge on 7x packages: Platform core `^4.6.33.1`, the 7x XmlText and RichText datatype packages |
 | `se7enxweb/sevenx_exponential_platform_v5_database_translator` | 1.0 | v1.0.2 | PostgreSQL ids from the Platform sequences, `md5()` without pgcrypto |
 | `se7enxweb/site-legacy-bundle` | 6.0, 5.0, 2.1, 2.0, 1.4 | v6.0.1, v5.0.7, v2.1.4, v2.0.0.7, v1.4.10 | the 7x forks of the legacy extensions; 6.0.1 requires `se7enxweb/ezplatformsearch ^2.0.0`; 2.0.0.7 requires expChangeClass and the 7x metadata bundle |

@@ -3,7 +3,7 @@ title: "Die Releases der Plattform-Forks vom 15. bis 20. Dezember 2026"
 audience: dxp-developer, developer
 category: dxp-development
 order: 9
-summary: Jedes Release der se7enxweb-Forks von Plattformpaketen und Bibliotheken vom 15. bis 20. Dezember 2026 (212 Releases), nach Plattformgeneration: die Linie Exponential 6 (DXP v3.0, Nexus 6), die Fork-Linien Ibexa 4.x und 5.x, die Generationen eZ Platform 2.5 und 3.x und die Bibliotheks-Forks.
+summary: Jedes Release der se7enxweb-Forks von Plattformpaketen und Bibliotheken vom 15. bis 20. Dezember 2026 (230 Releases), nach Plattformgeneration: die Linie Exponential 6 (DXP v3.0, Nexus 6), die Fork-Linien Ibexa 4.x und 5.x, die Generationen eZ Platform 2.5 und 3.x und die Bibliotheks-Forks.
 keywords: Forks, se7enxweb, Plattformpakete, Releases, Dezember 2026, Linie Exponential 6, Ibexa 4.x, Ibexa 5.x, eZ Platform 2.5, eZ Platform 3.x, Bibliotheks-Forks, replace
 type: help
 ---
@@ -28,6 +28,7 @@ stehen unter [Die DXP-Linien auf 7x-Paketen](dxp-linien-auf-7x-paketen.md).
 | `se7enxweb/jms-translation-bundle` | [v2.6.2.1](https://github.com/se7enxweb/JMSTranslationBundle/releases/tag/v2.6.2.1) | 2026-12-19 | 7x 5.x line on 7x packages |
 | `se7enxweb/jwt` | [4.3.1](https://github.com/se7enxweb/jwt/releases/tag/4.3.1) | 2026-12-18 | security fixes of lcobucci/jwt 5.6.1/5.6.2 for PHP 7.4 to 8.5 |
 | `se7enxweb/polyfill-php82` | [v1.0.3.1](https://github.com/se7enxweb/polyfill-php82/releases/tag/v1.0.3.1) | 2026-12-19 | 7x 4.6 line on 7x packages |
+| `se7enxweb/psr-http-message-bridge` | [v1.2.1](https://github.com/se7enxweb/psr-http-message-bridge/releases/tag/v1.2.1) | 2026-12-20 |  |
 | `se7enxweb/psr-http-message-bridge` | [v2.3.2](https://github.com/se7enxweb/psr-http-message-bridge/releases/tag/v2.3.2) | 2026-12-18 | fixes CVE-2026-149647 and CVE-2026-149648 on the 2.3 line |
 | `se7enxweb/query-translator` | [1.1.0.1](https://github.com/se7enxweb/query-translator/releases/tag/1.1.0.1) | 2026-12-20 |  |
 | `se7enxweb/recaptcha` | [v1.4.19](https://github.com/se7enxweb/recaptcha/releases/tag/v1.4.19) | 2026-12-18 | the reCAPTCHA script always loads over https |
@@ -210,10 +211,18 @@ stehen unter [Die DXP-Linien auf 7x-Paketen](dxp-linien-auf-7x-paketen.md).
 
 | Paket | Release | Datum | Hinweise |
 |---|---|---|---|
+| `se7enxweb/admin-ui-bundle` | [v2.9.25](https://github.com/se7enxweb/NetgenAdminUIBundle/releases/tag/v2.9.25) | 2026-12-20 |  |
 | `se7enxweb/behat-screenshot-image-driver-cloudinary` | [v1.1.5.1](https://github.com/se7enxweb/behat-screenshot-image-driver-cloudinary/releases/tag/v1.1.5.1) | 2026-12-20 |  |
 | `se7enxweb/behatbundle` | [v7.0.13.1](https://github.com/se7enxweb/BehatBundle/releases/tag/v7.0.13.1) | 2026-12-20 |  |
+| `se7enxweb/behatbundle` | [v7.0.13.2](https://github.com/se7enxweb/BehatBundle/releases/tag/v7.0.13.2) | 2026-12-20 |  |
 | `se7enxweb/birthday-bundle` | [1.3.1.1](https://github.com/se7enxweb/NetgenBirthdayBundle/releases/tag/1.3.1.1) | 2026-12-20 | the eZ Platform 1.x/2.x line as se7enxweb/birthday-bundle |
+| `se7enxweb/cjw-exponential-platform-nexus` | [1.0.0.17](https://github.com/se7enxweb/cjw-exponential-platform-nexus/releases/tag/1.0.0.17) | 2026-12-20 | installs with security blocking on |
 | `se7enxweb/content-type-list-bundle` | [1.3.1.1](https://github.com/se7enxweb/NetgenContentTypeListBundle/releases/tag/1.3.1.1) | 2026-12-20 | the eZ Platform 1.x/2.x line as se7enxweb/content-type-list-bundle |
+| `se7enxweb/cron-cron` | [1.4.3](https://github.com/se7enxweb/cron-cron/releases/tag/1.4.3) | 2026-12-20 |  |
+| `se7enxweb/doctrine-cache-bundle` | [1.4.1](https://github.com/se7enxweb/doctrine-cache-bundle/releases/tag/1.4.1) | 2026-12-20 |  |
+| `se7enxweb/doctrine-dbal-schema` | [v1.0.13](https://github.com/se7enxweb/doctrine-dbal-schema/releases/tag/v1.0.13) | 2026-12-20 |  |
+| `se7enxweb/doctrine-orm` | [2.7.6](https://github.com/se7enxweb/doctrine-orm/releases/tag/2.7.6) | 2026-12-20 |  |
+| `se7enxweb/exponential-platform-legacy` | [1.0.0.3](https://github.com/se7enxweb/exponential-platform-legacy-starter/releases/tag/1.0.0.3) | 2026-12-20 | on DXP 1.4.0.0 and Legacy Bridge 5.0.15 |
 | `se7enxweb/ez-forms-bundle` | [2.0.3.1](https://github.com/se7enxweb/NetgenEzFormsBundle/releases/tag/2.0.3.1) | 2026-12-20 | the eZ Platform 1.x/2.x line as se7enxweb/ez-forms-bundle |
 | `se7enxweb/ezplatform-graphql` | [v2.3.21](https://github.com/se7enxweb/ezplatform-graphql/releases/tag/v2.3.21) | 2026-12-20 | 7x GraphQL library and 7x Synergy |
 | `se7enxweb/ezplatform-matrix-fieldtype` | [v1.0.14](https://github.com/se7enxweb/ezplatform-matrix-fieldtype/releases/tag/v1.0.14) | 2026-12-20 |  |
@@ -224,8 +233,14 @@ stehen unter [Die DXP-Linien auf 7x-Paketen](dxp-linien-auf-7x-paketen.md).
 | `se7enxweb/ezplatformsearch` | [1.2.5](https://github.com/se7enxweb/ezplatformsearch/releases/tag/1.2.5) | 2026-12-19 | published as se7enxweb/ezplatformsearch |
 | `se7enxweb/ezpublish-kernel` | [v7.5.43](https://github.com/se7enxweb/ezpublish-kernel/releases/tag/v7.5.43) | 2026-12-18 | the installer creates the schema on MySQL and MariaDB under PHP 8 |
 | `se7enxweb/ezpublish-kernel` | [v7.5.44](https://github.com/se7enxweb/ezpublish-kernel/releases/tag/v7.5.44) | 2026-12-20 | 7x Synergy 3.4 and templated URI bundle; PHPUnit 8/9-ready test classes |
+| `se7enxweb/friendsofsymfony-http-cache-bundle` | [1.3.17](https://github.com/se7enxweb/friendsofsymfony-http-cache-bundle/releases/tag/1.3.17) | 2026-12-20 |  |
+| `se7enxweb/lexik-translation-bundle` | [v4.0.15](https://github.com/se7enxweb/lexik-translation-bundle/releases/tag/v4.0.15) | 2026-12-20 |  |
+| `se7enxweb/lexik-translation-bundle` | [v4.0.16](https://github.com/se7enxweb/lexik-translation-bundle/releases/tag/v4.0.16) | 2026-12-20 |  |
 | `se7enxweb/metadata-bundle` | [2.0.1.1](https://github.com/se7enxweb/metadata-bundle/releases/tag/2.0.1.1) | 2026-12-20 | the eZ Platform 2.x line as se7enxweb/metadata-bundle |
 | `se7enxweb/open-graph-bundle` | [1.3.2.1](https://github.com/se7enxweb/NetgenOpenGraphBundle/releases/tag/1.3.2.1) | 2026-12-20 | the eZ Platform 1.x/2.x line as se7enxweb/open-graph-bundle |
+| `se7enxweb/prime` | [2.9.0.1](https://github.com/se7enxweb/prime/releases/tag/2.9.0.1) | 2026-12-20 | 7x Prime 2.9.0.1 — PHP 7.4 to 8.6 Support |
+| `se7enxweb/primer` | [v1.5.0.4](https://github.com/se7enxweb/primer/releases/tag/v1.5.0.4) | 2026-12-20 | 7x Primer v1.5.0.4 — PHP 7.4 to 8.6 Support |
+| `se7enxweb/proxy-manager-lts` | [v1.0.19.1](https://github.com/se7enxweb/proxy-manager-lts/releases/tag/v1.0.19.1) | 2026-12-20 |  |
 | `se7enxweb/remote-media-bundle` | [v2.0.6](https://github.com/se7enxweb/NetgenRemoteMediaBundle/releases/tag/v2.0.6) | 2026-12-20 |  |
 | `se7enxweb/richtext-datatype-bundle` | [1.1.1.1](https://github.com/se7enxweb/NetgenRichTextDataTypeBundle/releases/tag/1.1.1.1) | 2026-12-20 | the Exponential legacy (eZ Platform 1.x/2.x era) line as se7enxweb/richtext-datatype-bundle |
 | `se7enxweb/site-bundle` | [v1.7.6](https://github.com/se7enxweb/site-bundle/releases/tag/v1.7.6) | 2026-12-16 |  |
@@ -234,7 +249,9 @@ stehen unter [Die DXP-Linien auf 7x-Paketen](dxp-linien-auf-7x-paketen.md).
 | `se7enxweb/site-bundle` | [2.1.5.5](https://github.com/se7enxweb/site-bundle/releases/tag/2.1.5.5) | 2026-12-20 | requires the 7x forks of the Netgen bundles |
 | `se7enxweb/site-generator-bundle` | [1.5.1.1](https://github.com/se7enxweb/site-generator-bundle/releases/tag/1.5.1.1) | 2026-12-20 |  |
 | `se7enxweb/site-installer-bundle` | [1.3.0.1](https://github.com/se7enxweb/site-installer-bundle/releases/tag/1.3.0.1) | 2026-12-20 |  |
+| `se7enxweb/site-installer-bundle` | [2.1.2.1](https://github.com/se7enxweb/site-installer-bundle/releases/tag/2.1.2.1) | 2026-12-20 |  |
 | `se7enxweb/siteaccess-routes-bundle` | [1.1.0.1](https://github.com/se7enxweb/NetgenSiteAccessRoutesBundle/releases/tag/1.1.0.1) | 2026-12-20 | the eZ Platform 1.x/2.x line as se7enxweb/siteaccess-routes-bundle |
+| `se7enxweb/symfony-cmf-routing` | [2.2.1](https://github.com/se7enxweb/symfony-cmf-routing/releases/tag/2.2.1) | 2026-12-20 |  |
 
 ## Plattform-Forks: die Generation eZ Platform 3.x (DXP 3.3 / Nexus 1.1)
 
@@ -249,6 +266,7 @@ stehen unter [Die DXP-Linien auf 7x-Paketen](dxp-linien-auf-7x-paketen.md).
 | `se7enxweb/ezplatform-kernel` | [v1.3.48](https://github.com/se7enxweb/ezplatform-kernel/releases/tag/v1.3.48) | 2026-12-18 | ezcontentobject_attribute.id is auto-incremented again on MySQL, MariaDB and PostgreSQL |
 | `se7enxweb/ezplatform-site-api` | [3.7.1.1](https://github.com/se7enxweb/ezplatform-site-api/releases/tag/3.7.1.1) | 2026-12-20 |  |
 | `se7enxweb/open-graph-bundle` | [2.0.0.1](https://github.com/se7enxweb/NetgenOpenGraphBundle/releases/tag/2.0.0.1) | 2026-12-20 | the eZ Platform 3 line as se7enxweb/open-graph-bundle |
+| `se7enxweb/richtext-datatype-bundle` | [v3.0.0](https://github.com/se7enxweb/NetgenRichTextDataTypeBundle/releases/tag/v3.0.0) | 2026-12-20 |  |
 | `se7enxweb/site-bundle` | [3.0.7](https://github.com/se7enxweb/site-bundle/releases/tag/3.0.7) | 2026-12-19 | the git profiler works without a .git directory |
 | `se7enxweb/site-bundle` | [3.0.8](https://github.com/se7enxweb/site-bundle/releases/tag/3.0.8) | 2026-12-20 | requires the 7x forks of the Netgen bundles |
 | `se7enxweb/site-bundle` | [v3.2.1.1](https://github.com/se7enxweb/site-bundle/releases/tag/v3.2.1.1) | 2026-12-19 | the git profiler works without a .git directory |

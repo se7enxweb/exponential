@@ -72,6 +72,12 @@ Stylesheets and scripts come from `design.ini` of the extension:
 | 1.0.20 | **YUI removed**: the siteaccess `ezjscore.ini` files carry no YUI library paths, CDN URLs or loader options, the stylesheets no longer style the YUI calendar (date fields use Exponential UI's), and the star rating view loads the jQuery script only. A new `extension.xml` ships |
 | 1.0.21 | The about page names "1998 - 2026 7x & Exponential Foundation" first |
 
+## Releases of 15 to 20 December 2026
+
+- [v1.0.36](https://github.com/se7enxweb/sevenx_themes_simple/releases/tag/v1.0.36) (2026-12-20)
+
+Every extension release of that week: [Extension releases of 15 to 20 December 2026](../extension-releases-2026-12.md).
+
 ## Related pages
 
 - [ezwebin](ezwebin.md), [ezwt](ezwt.md), [ezstarrating](ezstarrating.md)

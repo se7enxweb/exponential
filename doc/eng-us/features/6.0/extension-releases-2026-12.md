@@ -1,7 +1,7 @@
 # Extension releases of 15 to 20 December 2026
 
 This page is for site builders and administrators who update the extensions of an Exponential 6 site. It lists
-every release of an Exponential extension from 15 to 20 December 2026 (29 releases), with a link to its
+every release of an Exponential extension from 15 to 20 December 2026 (30 releases), with a link to its
 release notes. Update an extension with `composer update <package>`, then follow the steps its release notes name
 (autoloads, caches, database). The extensions with a page of their own are linked; every other one is described in
 its repository.
@@ -31,6 +31,7 @@ its repository.
 | [explayouts_ui](extensions/explayouts_ui.md) | `se7enxweb/explayouts-ui` | [v1.3.39](https://github.com/se7enxweb/explayouts_ui/releases/tag/v1.3.39) | 2026-12-16 | Language limitation on the edit policy |
 | [explayouts_ui_api](extensions/explayouts_ui_api.md) | `se7enxweb/explayouts-ui-api` | [v1.3.47](https://github.com/se7enxweb/explayouts_ui_api/releases/tag/v1.3.47) | 2026-12-16 | translation endpoints and translation mode in the editor |
 | `sevenx_themes_media` | `se7enxweb/sevenx-themes-media` | [v1.5.105](https://github.com/se7enxweb/sevenx_themes_media/releases/tag/v1.5.105) | 2026-12-16 | vertical whitespace Mini |
+| [sevenx_themes_simple](extensions/sevenx_themes_simple.md) | `se7enxweb/sevenx_themes_simple` | [v1.0.36](https://github.com/se7enxweb/sevenx_themes_simple/releases/tag/v1.0.36) | 2026-12-20 |  |
 | `sevenx_valkey` | `se7enxweb/sevenx_valkey` | [v1.0.7](https://github.com/se7enxweb/sevenx_valkey/releases/tag/v1.0.7) | 2026-12-16 | one connection layer with TLS, ACL user, password from the environment and cluster mode |
 | `sevenx_valkey` | `se7enxweb/sevenx_valkey` | [v1.0.8](https://github.com/se7enxweb/sevenx_valkey/releases/tag/v1.0.8) | 2026-12-16 | openWith() for settings that do not come from eZINI |
 | [sevenx_valkey_cache](extensions/sevenx_valkey_cache.md) | `se7enxweb/sevenx_valkey_cache` | [v1.0.2.15](https://github.com/se7enxweb/sevenx_valkey_cache/releases/tag/v1.0.2.15) | 2026-12-15 | a content change purges its indexes in three round trips |

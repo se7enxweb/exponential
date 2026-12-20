@@ -4,7 +4,7 @@ audience: dxp-developer, developer, hosting
 category: dxp-development
 order: 6
 summary: Every line of the metapackage se7enxweb/exponential-platform-dxp as released on 19 and 20 December 2026 - 2.5, 3.3, 4.6, 5.x and v3.0 on 7x packages and 7x Synergy, and the Legacy Bridge lines 4.6.x-LB and 6.x-LB - with the version to require, the framework, PHP, the skeleton and the platform core of each.
-keywords: Exponential Platform DXP, se7enxweb/exponential-platform-dxp, metapackage, 7x packages, 7x Synergy, 2.5.32.1, 3.3.44.1, 4.6.33.1, 0.0.0.8, 6.0.0.2, 1.2.0.0, 1.5.0.0, Legacy Bridge, 4.6.x-LB, 6.x-LB, skeleton, exponential-platform-dxp-core
+keywords: Exponential Platform DXP, se7enxweb/exponential-platform-dxp, metapackage, 7x packages, 7x Synergy, 2.5.32.2, 3.3.44.2, 4.6.33.1, 0.0.0.8, 6.0.0.2, 1.2.0.0, 1.5.0.0, Legacy Bridge, 4.6.x-LB, 6.x-LB, skeleton, exponential-platform-dxp-core
 type: help
 ---
 # The Exponential Platform DXP lines on 7x packages
@@ -31,10 +31,11 @@ metapackage, at the version of its line.
 | Line | Branch | Release | Require | Framework | PHP | Project skeleton |
 |---|---|---|---|---|---|---|
 | DXP v3.0 (Platform 6) | `6.0` | v6.0.0.2 | `~6.0.0.2` | 7x Synergy `~8.2.4` | 8.4 to 8.7 (tested to 8.6) | `se7enxweb/exponential-platform-dxp-skeleton` v3.0.0.1 (`^3.0`) |
-| DXP 5.x (Platform 5) | `5.x` | v0.0.0.8 | `5.x-dev` (the skeleton's) or `~0.0.0.8` | 7x Synergy 7.4 | 8.3 to 8.7 | `se7enxweb/exponential-platform-dxp-skeleton` v2.0.0.9 |
+| DXP 5.x (Platform 5) | `5.x` | v0.0.0.8 | `5.x-dev` (the skeleton's) or `~0.0.0.8` | 7x Synergy 7.4 | 8.3 to 8.7 | `se7enxweb/exponential-platform-dxp-skeleton` v2.0.0.10 |
 | DXP 4.6 (Platform v4 OSS) | `4.6` | v4.6.33.1 | `~4.6.33.1` | 7x Synergy `~5.4.61` | 7.4 to 8.7 (tested 7.4 to 8.6) | `se7enxweb/exponential-platform-v4x-dxp-skeleton` v1.0.0.6 |
-| DXP 3.3 | `3.3` | v3.3.44.1 | `~3.3.44.1` | 7x Synergy 5.4 | as the 3.3 packages require | `se7enxweb/oss` 3.3 (v3.3.0.8) is the reference copy |
-| DXP 2.5 | `2.5` | v2.5.32.1 | `~2.5.32.1` | 7x Synergy `~3.4.62`, `se7enxweb/twig ^2.16.6` | 7.4 and 8.x | require the metapackage |
+| DXP 3.3 | `3.3` | v3.3.44.2 | `~3.3.44.2` | 7x Synergy 5.4 | as the 3.3 packages require | `se7enxweb/oss` 3.3 (v3.3.0.8) is the reference copy |
+| DXP 2.5 | `2.5` | v2.5.32.2 | `~2.5.32.2` | 7x Synergy `~3.4.62`, `se7enxweb/twig ^2.16.6` | 7.4 to 8.5, with no ignored platform requirement | require the metapackage |
+| DXP 5.x with Legacy Bridge | `5.x-LB` | v1.4.0.0 | `^1.4.0.0` | 7x Synergy 7.4.29 | as DXP 5.x | the base of Exponential Platform Legacy 5.0.3.12 |
 | DXP 4.6 with Legacy Bridge | `4.6.x-LB` (installs as `1.2.x-dev`) | v1.2.0.0 | `~1.2.0.0` | 7x Synergy `~5.4.61` | 7.4 to 8.7 | the base of Exponential Platform Legacy 4.6 |
 | DXP v3.0 with Legacy Bridge | `6.x-LB` (installs as `1.5.x-dev`) | v1.5.0.0 | `~1.5.0.0` | 7x Synergy 8.2 | 8.4 to 8.7 | the base of Exponential Platform Legacy 6 |
 
@@ -63,7 +64,7 @@ Platform 5 on the branch `5.x` (named `master` until 18 December 2026,
 requires only 7x packages: no `ibexa/*` package, and no Netgen package that has a 7x fork, is installed with it.
 v0.0.0.7 put 7x Synergy 7.4 in place of the `symfony/*` packages, on PHP 8.3 to 8.7. CKEditor 5 is at `^48.5.1`
 through the 5.x recipes, and the browser tests run on Node.js 24, which that release needs. New projects come from
-skeleton v2.0.0.9, which runs on 7x Synergy 7.4.
+skeleton v2.0.0.10, which runs on 7x Synergy 7.4.
 
 ## DXP 4.6
 
@@ -84,7 +85,7 @@ to 8.6 with SQLite, and on PHP 7.4 and 8.6 with MySQL 8.4 and PostgreSQL 17. The
 
 ## DXP 3.3
 
-v3.3.44.1 adds the 3.3 line of the metapackage: the se7enxweb ezplatform packages (kernel 1.3, admin UI, REST, rich
+v3.3.44.2 adds the 3.3 line of the metapackage: the se7enxweb ezplatform packages (kernel 1.3, admin UI, REST, rich
 text, search, Solr, HTTP cache, cron and the rest), `se7enxweb/templated-uri-bundle`, `se7enxweb/ezplatform-graphql`
 2.3.21 with `se7enxweb/graphql-php` 0.13.14, and 7x Synergy 5.4 in place of the separate `symfony/*` packages. An
 install takes no upstream `ezsystems/*` or `ibexa/*` package. `se7enxweb/oss` 3.3 stays the reference copy; projects
@@ -92,22 +93,24 @@ require the metapackage.
 
 ## DXP 2.5
 
-v2.5.32.1 is the first release of the 2.5 line: the 7x eZ Platform 2.5 packages (kernel 7.5.44, admin UI 1.5.34,
+v2.5.32.2 is the first release of the 2.5 line: the 7x eZ Platform 2.5 packages (kernel 7.5.44, admin UI 1.5.34,
 RichText 1.1.17, Matrix 1.0.14, Solr 1.7.15, GraphQL 1.0.14 and the rest) on 7x Synergy `~3.4.62` and
 `se7enxweb/twig ^2.16.6`, for PHP 7.4 and 8.x. A project requires only this package:
 
 ```json
-"se7enxweb/exponential-platform-dxp": "~2.5.32.1"
+"se7enxweb/exponential-platform-dxp": "~2.5.32.2"
 ```
 
 ## The Legacy Bridge lines
 
-Two lines carry everything of a DXP line plus the Exponential 6 kernel through Legacy Bridge. They are the
+Three lines carry everything of a DXP line plus the Exponential 6 kernel through Legacy Bridge; v1.4.0.0 (5.x-LB) is
+the first release of the 5.x line: the released 7x 5.x packages of v0.0.0.8, `se7enxweb/legacy-bridge ^5.0.15` and
+`se7enxweb/exponential-legacy-installer ^2.2.5`, no `ibexa/*` package and no development version. They are the
 metapackages that Exponential Platform Legacy is built on.
 
 - **v1.2.0.0, DXP 4.6 with Legacy Bridge** (branch `4.6.x-LB`, installs as `1.2.x-dev`): the se7enxweb 4.6 platform
   packages at `^4.6.33.1`, 7x Synergy `~5.4.61`, `se7enxweb/legacy-bridge ^4.0.0.8` and
-  `se7enxweb/exponential-legacy-installer ^2.2.5`, on PHP 7.4 to 8.7. Exponential Platform Legacy 4.6.23.13 is built
+  `se7enxweb/exponential-legacy-installer ^2.2.5`, on PHP 7.4 to 8.7. Exponential Platform Legacy 4.6.23.14 is built
   on it. The browser tests pass on PHP 7.4 to 8.6 with SQLite, and on PHP 7.4 and 8.6 with MySQL 8.4 and PostgreSQL 17.
 - **v1.5.0.0, DXP v3.0 with Legacy Bridge** (branch `6.x-LB`, installs as `1.5.x-dev`): the se7enxweb 6.x platform
   packages on 7x Synergy 8.2 and PHP 8.4 to 8.7, with `se7enxweb/legacy-bridge ^6.0.0`,

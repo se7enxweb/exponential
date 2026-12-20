@@ -4,7 +4,7 @@ audience: dxp-developer, developer, website-creator, hosting
 category: dxp-development
 order: 7
 summary: Exponential Platform Nexus 6 (v6.0.0.0, 19. Dezember 2026) - die Media Site von Exponential Platform auf dem 6.x-Stack - Exponential Platform DXP v3.0 auf Symfony 8 über 7x Synergy 8, Exponential Platform Layouts 2.0 und der Kernel von Exponential 6 über Legacy Bridge 6 in einer Datenbank - und die Nexus-Linien, die am 19. und 20. Dezember 2026 erschienen sind.
-keywords: Exponential Platform Nexus, Nexus 6, 6.0.0.0, Exponential Platform DXP v3.0, 7x Synergy 8, Exponential Platform Layouts 2.0, Legacy Bridge 6, zwei Kernel, Media Site, 1.3.0.15, 1.2.0.9, 1.1.0.15, 1.0.0.13, 2.5.0.11, media-site-data, Nexus-Starter
+keywords: Exponential Platform Nexus, Nexus 6, 6.0.0.0, Exponential Platform DXP v3.0, 7x Synergy 8, Exponential Platform Layouts 2.0, Legacy Bridge 6, zwei Kernel, Media Site, 1.3.0.16, 1.2.0.11, 1.1.0.16, 1.0.0.15, 2.5.0.13, media-site-data, Nexus-Starter
 type: help
 ---
 # Exponential Platform Nexus 6
@@ -88,17 +88,17 @@ zurück.
 
 | Linie | Neuestes Release | Aufgebaut auf | Framework | PHP (getestet) |
 |---|---|---|---|---|
-| 6.0.0.x (Nexus 6) | v6.0.0.0 | Exponential Platform DXP v3.0 | 7x Synergy 8.2 | 8.4 bis 8.6 |
-| 1.3.0.x | 1.3.0.15 | Exponential Platform DXP v0.0.0.8 (5.x), Site Bundle 5.1.2, Exponential Platform Layouts 2.0 | 7x Synergy ~7.4.29 | 8.4 bis 8.6 |
-| 1.2.0.x | v1.2.0.9 | Exponential Platform DXP ^4.6.33.1, Site Bundle 3.0.8, Legacy Bridge 4.0.1, Layouts 1.4 | 7x Synergy 5.4 | 8.2 bis 8.6 |
-| 1.1.0.x | v1.1.0.15 | die 3.3-Pakete, Legacy Bridge ^3.0.0.38 | 7x Synergy ~5.4.60 | 8.0 bis 8.6 |
-| 1.0.0.x | 1.0.0.13 | Exponential Platform DXP ~2.5.32.1 | 7x Synergy 3.4 | 8.1 bis 8.6 |
-| 2.5.0.x (Branch `master`) | v2.5.0.11 | Exponential Platform DXP ~2.5.32.1 | 7x Synergy 3.4 | 8.1 bis 8.6 |
+| 6.0.0.x (Nexus 6) | v6.0.0.1 | Exponential Platform DXP v3.0 | 7x Synergy 8.2 | 8.4 bis 8.6 |
+| 1.3.0.x | 1.3.0.16 | Exponential Platform DXP v0.0.0.8 (5.x), Site Bundle 5.1.2, Exponential Platform Layouts 2.0 | 7x Synergy ~7.4.29 | 8.4 bis 8.6 |
+| 1.2.0.x | v1.2.0.11 | Exponential Platform DXP ^4.6.33.1, Site Bundle 3.0.8, Legacy Bridge 4.0.1, Layouts 1.4 | 7x Synergy 5.4 | 8.2 bis 8.6 |
+| 1.1.0.x | v1.1.0.16 | Exponential Platform DXP ^3.3.44.1, Site Bundle 2.1.5.5, eine mitgelieferte Lock-Datei | 7x Synergy ~5.4.60 | 8.0 bis 8.6 |
+| 1.0.0.x | 1.0.0.15 | Exponential Platform DXP ~2.5.32.2 | 7x Synergy 3.4 | 8.1 bis 8.6 |
+| 2.5.0.x (Branch `master`) | v2.5.0.13 | Exponential Platform DXP ~2.5.32.2 | 7x Synergy 3.4 | 8.1 bis 8.6 |
 
 Was diese Releases gemeinsam haben:
 
-- **7x-Pakete.** 1.3.0.15 und v1.2.0.9 installieren kein Paket `ibexa/*` und nehmen den 7x-Fork jedes Netgen-Bundles,
-  für das es einen gibt; 1.0.0.13 und v2.5.0.11 nehmen die Plattform nur über das DXP-2.5-Metapaket, ohne Paket
+- **7x-Pakete.** 1.3.0.16 und v1.2.0.11 installieren kein Paket `ibexa/*` und nehmen den 7x-Fork jedes Netgen-Bundles,
+  für das es einen gibt; 1.0.0.15 und v2.5.0.13 nehmen die Plattform nur über das DXP-2.5-Metapaket, ohne Paket
   `ezsystems/*` oder `ibexa/*`. Auf der Generation 2.5 ersetzt `expChangeClass` in der Legacy-Administration
   `ezchangeclass`.
 - **Sicherheitssperre an.** Jede Linie installiert sich mit der standardmäßigen Sicherheitssperre von Composer. Die
@@ -113,7 +113,7 @@ Was diese Releases gemeinsam haben:
   2.10.15 und `twig/markdown-extra` 3.31.1.
 
 Geben Sie `composer create-project` immer eine Version, zum Beispiel
-`se7enxweb/exponential-platform-nexus:1.3.0.15`: Ohne Version installiert Composer die Upstream-Media-Site, die
+`se7enxweb/exponential-platform-nexus:1.3.0.16`: Ohne Version installiert Composer die Upstream-Media-Site, die
 Packagist unter demselben Namen führt.
 
 ## Der Starter
