@@ -112,19 +112,22 @@ There is one line per Symfony platform generation. You choose the line; each has
 
 | Line | Branch | Platform kernel | Symfony | Bridge | PHP (`composer.json`) | Newest tag |
 |---|---|---|---|---|---|---|
-| 2.5 | `master` | eZ Platform 2.5 (`se7enxweb/ezpublish-kernel ~7.5`) | 3.4 LTS | `se7enxweb/legacy-bridge ^2.1` | `^7.1.3 \|\| ^8.0`; the README: 8.0 or later, 8.0 to 8.2 tested | `v2.5.0.10` |
-| 3.3 | `3.x` | eZ Platform 3.3 (`se7enxweb/oss ~3.3.0`) | 5.4 | `se7enxweb/legacy-bridge ^3.0` | `^8.0` | `v3.3.44.14` |
-| 4.6 | `4.6.x` | Ibexa Open Source 4.6 (`se7enxweb/exponential-platform-dxp` 4.6) | 5.x | `se7enxweb/legacy-bridge ^4.0` | 7.4 to 8.6; the release notes: installs on PHP 8.0 to 8.6, usable on 7.4 without support | `v4.6.23.9` |
-| 5.0 | `5.x` | Platform v5 (`se7enxweb/exponential-platform-dxp`) | 7.4 | `se7enxweb/legacy-bridge ^5.0` | 8.3 or later | `v5.0.3.7` |
+| 2.5 | `master` | eZ Platform 2.5 (`se7enxweb/ezpublish-kernel ~7.5`) | 3.4 LTS | `se7enxweb/legacy-bridge ^2.1` | `^7.1.3 \|\| ^8.0`; tested on 8.1 to 8.6 with SQLite, MariaDB and PostgreSQL | `v2.5.0.11` |
+| 3.3 | `3.x` | eZ Platform 3.3 (`se7enxweb/oss ~3.3.0`) | 5.4 | `se7enxweb/legacy-bridge ^3.0` | `^8.0`, tested 8.0 to 8.5 | `v3.3.44.17` |
+| 4.6 | `4.6.x` | Ibexa Open Source 4.6 (`se7enxweb/exponential-platform-dxp ^1.2.0.0`, DXP 4.6 with Legacy Bridge) | 5.4 (7x Synergy) | `se7enxweb/legacy-bridge ^4.0` | 7.4 to 8.6; the release notes: installs on PHP 8.0 to 8.6, usable on 7.4 without support | `v4.6.23.13` |
+| 5.0 | `5.x` | Platform v5 (`se7enxweb/exponential-platform-dxp`) | 7.4 | `se7enxweb/legacy-bridge ^5.0` | 8.3 or later, tested 8.3 to 8.6 | `v5.0.3.11` |
+| 6.0 | `6.x` | Platform 6 (`se7enxweb/exponential-platform-dxp ~1.5.0.0`, DXP v3.0 with Legacy Bridge) | 8 (7x Synergy 8.2) | `se7enxweb/legacy-bridge ^6.0.1` | 8.4 to 8.6 tested | `v6.0.0.0` ([Platform Legacy 6](help/dxp-developers/platform-legacy-6.md)) |
 
-- **Exponential Platform Layouts.** The 4.6 line requires it (`se7enxweb/layouts-core`, `netgen/layouts-ibexa`,
+- **Exponential Platform Layouts.** The 6.0 and 4.6 lines require it (on 6.0 the Ibexa integration 3.0; on 4.6 `se7enxweb/layouts-core`, `netgen/layouts-ibexa`,
   `netgen/layouts-standard`). On the 5.0 line it is suggested and added by `composer create-project` on PHP 8.4 and
   later; `EXP_WITHOUT_NETGEN_LAYOUTS=1` leaves it out. The 2.5 and 3.3 lines do not ship it.
 - **Databases** (README of the 2.5 line): MySQL 5.7 or later, MariaDB 10.0 or later, PostgreSQL 9.5 or later, and
   SQLite 3.35 or later for development and testing ([SQLite install of the platform](features/6.0/platform-sqlite-install.md)).
 - **Install** (2.5 line, from its README): `composer create-project --ignore-platform-req=php+
   se7enxweb/exponential-platform-legacy:~2.5.0.8 exponential_website`, then the steps of the README. The other lines:
-  the README and the installation guide of their branch.
+  the README and the installation guide of their branch; for 6.0:
+  `composer create-project se7enxweb/exponential-platform-legacy:~6.0.0.0 exponential_website`, then
+  `php bin/console exponential:install exponential-oss` ([Platform Legacy 6](help/dxp-developers/platform-legacy-6.md)).
 
 ## 5. Exponential Platform Nexus
 
