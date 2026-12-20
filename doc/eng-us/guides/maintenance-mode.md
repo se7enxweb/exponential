@@ -412,9 +412,9 @@ bin/php/maintenance.php off ends it)." After a failed step it leaves maintenance
 shown. The page shows such a run as **An installation is running**, with no path open: the administration is
 offline during a kickstarter run too.
 
-**The web setup wizard** switches it on at its first request with reason `setup`, a 30-minute lease and a cookie for
-its own browser. Each wizard request renews the lease; a wizard that is left alone stops holding maintenance after
-30 minutes without anyone deleting anything. Its last page switches maintenance off.
+**The web setup wizard** switches it on at its first request with reason `setup`, a 15-minute lease (`expMaintenance::WIZARD_LEASE`,
+900 seconds) and a cookie for its own browser. Each posted step renews the lease; a wizard that is left alone stops
+holding maintenance after 15 minutes without anyone deleting anything. Its last page switches maintenance off.
 
 **Cronjobs** run in a shell and are not affected: `runcronjobs.php` and the parts started from **Setup > Cronjobs**
 keep running during a window. Stop the crontab yourself when a job must not run while you change the site (an
@@ -571,7 +571,7 @@ After switching off:
 | The site comes back but shows old pages | A cache in front of PHP kept pages from before the window | `./console exp:velocity cache clear --apply --allow-root-user`; purge the CDN; see section 9. |
 | The banner says **Unreadable marker** | `var/maintenance.json` is not valid JSON (edited by hand, disk full while writing) | Switch off, then on again with the values you want. |
 | The banner says **An installation is running** and nothing is installing | A kickstarter run stopped after a failed step and left maintenance on on purpose | Read the setup log, finish or repair the installation, then `php bin/php/maintenance.php off`. |
-| **Setup wizard running** after the wizard was closed | The wizard's lease (30 minutes after its last request) has not run out | Wait for the lease shown in the banner, or switch off. |
+| **Setup wizard running** after the wizard was closed | The wizard's lease (15 minutes after its last request) has not run out | Wait for the lease shown in the banner, or switch off. |
 | The REST API answers 503 | The API is a front controller too | Allow the API clients' addresses, or keep the window short. |
 | Cronjobs failed during the window | They kept running against a site being changed | Stop the crontab for the window (section 10); run the parts again from **Setup > Cronjobs** afterwards. |
 | **Recent changes** says the audit index is not available | The audit index tables are missing or the `frequent` cronjob does not run | See [Audit trail](../features/6.0/audit-trail.md); the console lists the events from the files meanwhile. |

@@ -248,7 +248,7 @@ to the setup wizard (module `setup`, function `init`) instead of the site. The l
 
 While the wizard runs, only the browser that started it gets through (it carries the cookie
 `exp_setup_wizard`); every other visitor sees a "The site is being set up" page (HTTP 503). The hold ends with the
-wizard's last page, or 30 minutes after the wizard's last request (`expMaintenance::WIZARD_LEASE`).
+wizard's last page, or 15 minutes after the wizard's last request (`expMaintenance::WIZARD_LEASE`).
 
 If a `kickstart.ini` is in the installation root, the wizard reads it: steps whose section has `Continue=true` are
 skipped, the others are pre-filled ([section 6](#6-install-with-the-kickstarter)). Remove or move `kickstart.ini`
@@ -826,7 +826,7 @@ the database to the Exponential community and 7x.
 | Symptom | Cause and fix |
 |---|---|
 | Every address shows the setup wizard | `CheckValidity` is still `true`: the install did not finish. Finish the wizard, or run the kickstarter or `exp:install`. |
-| "The site is being set up" (503) | A wizard is running in another browser (the hold ends with its last page or 30 minutes after its last request), or a kickstarter run is rebuilding the database. If nothing is running: `php bin/php/maintenance.php status`, then `off`. |
+| "The site is being set up" (503) | A wizard is running in another browser (the hold ends with its last page or 15 minutes after its last request), or a kickstarter run is rebuilding the database. If nothing is running: `php bin/php/maintenance.php status`, then `off`. |
 | The wizard skips pages or shows values you did not enter | A `kickstart.ini` is in the installation root. Move it away. |
 | The system check fails on directory permissions | Run the `chmod`/`chown` commands the page prints ([Permissions](#permissions)), then **Next**. |
 | `The CreateSites step will modify the database and site settings` | The kickstarter needs `--force` to install. |

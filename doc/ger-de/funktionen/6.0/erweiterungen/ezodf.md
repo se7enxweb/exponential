@@ -12,11 +12,14 @@ Für Konvertierungen braucht es OpenOffice oder LibreOffice 2.4 oder neuer.
 
 ## Verwenden
 
-| Ansicht | Zweck |
-|---|---|
-| `ezodf/import`, `ezodf/upload_import` | Ein Writer-Dokument importieren |
-| `ezodf/export`, `ezodf/upload_export` | Ein Objekt nach Writer exportieren |
-| `ezodf/authenticate` | Für Import und Export anmelden |
+| Ansicht | Richtlinie | Zweck |
+|---|---|---|
+| `ezodf/import` | `ezodf/import` | Ein Writer-Dokument importieren, oder mehrere Dokumente und Ordner als einen Stapel |
+| `ezodf/upload` | `ezodf/import` | Die Uploads der Importseite, ein Schritt pro Anfrage, beantwortet als JSON |
+| `ezodf/runs`, `ezodf/batch/<id>`, `ezodf/batchstatus/<id>` | `ezodf/import` | Die Importe, neueste zuerst; ein Import mit dem Stand jedes Dokuments (wiederholen, abbrechen); sein Live-Stand als JSON |
+| `ezodf/export` | `ezodf/export` | Ein Objekt oder einen Ordner nach Writer exportieren |
+| `ezodf/exportstatus`, `ezodf/exportfile/<id>` | `ezodf/export` | Ob ein Ordnerexport noch läuft; das ZIP eines fertigen |
+| `ezodf/converter`, `ezodf/converterstatus`, `ezodf/converterfile/<name>` | `ezodf/converter` | Die Seite Dokumentkonverter (LibreOffice, der Konvertierungsserver, Grenzen), ihr Live-Stand, die Ergebnisse ihrer Testkonvertierungen |
 
 Die Werkzeugleiste von [ezwt](ezwt.md) zeigt die Schaltflächen für Import und Export bei den Klassen, die in
 `websitetoolbar.ini [WebsiteToolbarSettings] ODFDisplayClasses[]` aufgeführt sind.

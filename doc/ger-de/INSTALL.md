@@ -257,7 +257,7 @@ ausgeliefert.
 
 Während der Assistent läuft, kommt nur der Browser durch, der ihn gestartet hat (er trägt das Cookie
 `exp_setup_wizard`); jeder andere Besucher sieht eine Seite „The site is being set up" (HTTP 503). Diese Sperre endet mit
-der letzten Seite des Assistenten oder 30 Minuten nach seiner letzten Anfrage (`expMaintenance::WIZARD_LEASE`).
+der letzten Seite des Assistenten oder 15 Minuten nach seiner letzten Anfrage (`expMaintenance::WIZARD_LEASE`).
 
 Liegt eine `kickstart.ini` im Wurzelverzeichnis der Installation, liest der Assistent sie: Schritte, deren Abschnitt
 `Continue=true` enthält, werden übersprungen, die anderen sind vorausgefüllt ([Abschnitt 6](#6-installation-mit-dem-kickstarter)).
@@ -852,7 +852,7 @@ von PHP und der Datenbank bis zur Exponential-Gemeinschaft und 7x.
 | Symptom | Ursache und Lösung |
 |---|---|
 | Jede Adresse zeigt den Einrichtungsassistenten | `CheckValidity` ist noch `true`: Die Installation wurde nicht abgeschlossen. Schließen Sie den Assistenten ab oder führen Sie den Kickstarter oder `exp:install` aus. |
-| „The site is being set up" (503) | In einem anderen Browser läuft ein Assistent (die Sperre endet mit seiner letzten Seite oder 30 Minuten nach seiner letzten Anfrage), oder ein Kickstarter-Lauf baut die Datenbank neu auf. Wenn nichts läuft: `php bin/php/maintenance.php status`, dann `off`. |
+| „The site is being set up" (503) | In einem anderen Browser läuft ein Assistent (die Sperre endet mit seiner letzten Seite oder 15 Minuten nach seiner letzten Anfrage), oder ein Kickstarter-Lauf baut die Datenbank neu auf. Wenn nichts läuft: `php bin/php/maintenance.php status`, dann `off`. |
 | Der Assistent überspringt Seiten oder zeigt Werte, die Sie nicht eingegeben haben | Im Wurzelverzeichnis der Installation liegt eine `kickstart.ini`. Verschieben Sie sie. |
 | Die Systemprüfung scheitert an Verzeichnisberechtigungen | Führen Sie die `chmod`-/`chown`-Befehle aus, die die Seite ausgibt ([Berechtigungen](#berechtigungen)), und klicken Sie dann auf **Weiter**. |
 | `The CreateSites step will modify the database and site settings` | Der Kickstarter benötigt `--force`, um zu installieren. |

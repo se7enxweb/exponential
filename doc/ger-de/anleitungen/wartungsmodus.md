@@ -441,8 +441,9 @@ Wartungsmodus eingeschaltet, damit keine halb installierte Site gezeigt wird. Di
 **Eine Installation läuft**, ohne offenen Pfad: Auch die Administration ist während eines Kickstarter-Laufs offline.
 
 **Der Web-Setup-Assistent** schaltet ihn bei seiner ersten Anfrage mit dem Grund `setup`, einer Frist (Lease) von
-30 Minuten und einem Cookie für seinen eigenen Browser ein. Jede Anfrage des Assistenten verlängert die Frist; ein
-Assistent, den niemand mehr bedient, hält den Wartungsmodus nach 30 Minuten nicht mehr, ohne dass jemand etwas löschen
+15 Minuten (`expMaintenance::WIZARD_LEASE`, 900 Sekunden) und einem Cookie für seinen eigenen Browser ein. Jeder
+gesendete Schritt verlängert die Frist; ein Assistent, den niemand mehr bedient, hält den Wartungsmodus nach 15 Minuten
+nicht mehr, ohne dass jemand etwas löschen
 muss. Seine letzte Seite schaltet den Wartungsmodus aus.
 
 **Cronjobs** laufen in einer Shell und sind nicht betroffen: `runcronjobs.php` und die über **Setup > Cronjobs**
@@ -610,7 +611,7 @@ Nach dem Ausschalten:
 | Die Site ist zurück, zeigt aber alte Seiten | Ein Cache vor PHP hat Seiten von vor dem Fenster behalten | `./console exp:velocity cache clear --apply --allow-root-user`; leeren Sie das CDN; siehe Abschnitt 9. |
 | Das Banner sagt **Unlesbare Markierungsdatei** | `var/maintenance.json` ist kein gültiges JSON (von Hand bearbeitet, Festplatte beim Schreiben voll) | Ausschalten, dann mit den gewünschten Werten wieder einschalten. |
 | Das Banner sagt **Eine Installation läuft**, aber nichts wird installiert | Ein Kickstarter-Lauf hat nach einem fehlgeschlagenen Schritt angehalten und den Wartungsmodus absichtlich eingeschaltet gelassen | Lesen Sie das Setup-Log, schließen Sie die Installation ab oder reparieren Sie sie, dann `php bin/php/maintenance.php off`. |
-| **Einrichtungsassistent läuft**, nachdem der Assistent geschlossen wurde | Die Frist des Assistenten (30 Minuten nach seiner letzten Anfrage) ist noch nicht abgelaufen | Warten Sie die im Banner angezeigte Frist ab, oder schalten Sie aus. |
+| **Einrichtungsassistent läuft**, nachdem der Assistent geschlossen wurde | Die Frist des Assistenten (15 Minuten nach seiner letzten Anfrage) ist noch nicht abgelaufen | Warten Sie die im Banner angezeigte Frist ab, oder schalten Sie aus. |
 | Die REST-API antwortet mit 503 | Die API ist ebenfalls ein Front-Controller | Lassen Sie die Adressen der API-Clients zu, oder halten Sie das Fenster kurz. |
 | Cronjobs sind während des Fensters fehlgeschlagen | Sie liefen weiter gegen eine Site, die gerade geändert wurde | Halten Sie die Crontab für das Fenster an (Abschnitt 10); führen Sie die Teile danach über **Setup > Cronjobs** erneut aus. |
 | **Letzte Änderungen** sagt, der Audit-Index sei nicht verfügbar | Die Tabellen des Audit-Index fehlen, oder der Cronjob `frequent` läuft nicht | Siehe [Audit-Protokoll](../funktionen/6.0/pruefprotokoll.md); die Konsole listet die Ereignisse in der Zwischenzeit aus den Dateien auf. |

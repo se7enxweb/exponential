@@ -264,7 +264,7 @@ answer every request with `share/maintenance.html` (or the active theme's `error
 - The **kickstarter** (and so `exp:install`) switches it on when the run begins and off when the installation is
   done. After a failed step it stays on: the run says so, and `php bin/php/maintenance.php off` ends it.
 - The **wizard** switches it on at its first request, for every browser but its own (the cookie
-  `exp_setup_wizard`), and off on its Finished page; a wizard that is left releases the site after 30 minutes
+  `exp_setup_wizard`), and off on its Finished page; a wizard that is left releases the site after 15 minutes
   ([chapter 5](05-setup-wizard.md#52-the-browser-hold-and-maintenance-mode)).
 - A dry run does not switch it on.
 
