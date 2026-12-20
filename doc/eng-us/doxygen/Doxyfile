@@ -25,13 +25,13 @@ DOXYFILE_ENCODING      = UTF-8
 # The PROJECT_NAME tag is a single word (or a sequence of words surrounded
 # by quotes) that should identify the project.
 
-PROJECT_NAME           = "Exponential "
+PROJECT_NAME           = "Exponential"
 
 # The PROJECT_NUMBER tag can be used to enter a project or revision number.
 # This could be handy for archiving the generated documentation or
 # if some version control system is used.
 
-PROJECT_NUMBER         = 5.90.0alpha1
+PROJECT_NUMBER         = 6.0.15
 
 # The OUTPUT_DIRECTORY tag is used to specify the (relative or absolute)
 # base path where the generated documentation will be put.
@@ -495,16 +495,17 @@ WARN_LOGFILE           =
 
 INPUT                  = lib/ezdb/classes \
                          lib/ezdbschema/classes \
+                         lib/ezdiff/classes \
                          lib/ezfile/classes \
                          lib/ezi18n/classes \
                          lib/ezimage/classes \
                          lib/ezlocale/classes \
+                         lib/ezmath/classes \
                          lib/ezpdf/classes \
+                         lib/ezsession/classes \
                          lib/ezsoap/classes \
                          lib/eztemplate/classes \
                          lib/ezutils/classes \
-                         lib/ezwebdav/classes \
-                         lib/ezxml/classes \
                          kernel/classes \
                          kernel/common
 
@@ -513,7 +514,7 @@ INPUT                  = lib/ezdb/classes \
 # input encoding. Doxygen uses libiconv (or the iconv built into libc) for the transcoding.
 # See http://www.gnu.org/software/libiconv for the list of possible encodings.
 
-INPUT_ENCODING         = latin1
+INPUT_ENCODING         = UTF-8
 
 # If the value of the INPUT tag contains directories, you can use the
 # FILE_PATTERNS tag to specify one or more wildcard pattern (like *.cpp
