@@ -340,8 +340,8 @@ bbaf8a3648252c445900da0976d68858  bin/startup/rhel/ezasynchronouspublisher
 48b0a8f89e5095abc1f6a0e056fd3108  bin/startup/rhel/ezasynchronouspublisher.defaults
 b974dde24700fd18ba9d30714509893a  composer.dev.json
 7e531407fc8efd6cf497d4260dd8897c  composer.dev.lock
-06a6e1d928cbe69f1e8a24d5937121a1  composer.json
-c6a8ab130bde48b99099f2ddac0c1720  composer.json.dist
+b1666cb3fb17ecfadb9bffe2cdc8cfd1  composer.json
+4ef96384b8557377fb0f2925c2cf9ced  composer.json.dist
 493b236b88d569268b7381a695b9b22a  config.env.php.example
 41291f5ed06ef9f1031d746a24f7c112  config.php-RECOMMENDED
 19953e0b33f85cb95ca24a27a09509c2  cronjobs/accountdeletions.php
