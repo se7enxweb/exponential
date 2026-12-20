@@ -22,7 +22,7 @@ Release 3.0.21 (2026-12-20) ist das erste Release unter dem neuen Namen.
 | | |
 |---|---|
 | Paket | `se7enxweb/exp_find` ([Packagist](https://packagist.org/packages/se7enxweb/exp_find)) |
-| Repository | [se7enxweb/exp_find](https://github.com/se7enxweb/exp_find) (README, `doc/INSTALL.md`, [Releases](https://github.com/se7enxweb/exp_find/releases)) |
+| Repository | [se7enxweb/exp_find](https://github.com/se7enxweb/exp_find) (README, [Installationsanleitung](https://github.com/se7enxweb/exp_find/blob/master/doc/INSTALL.md), [Releases](https://github.com/se7enxweb/exp_find/releases)) |
 | Ersetzt | `se7enxweb/ezfind`, `se7enxweb/ezfind-ls` und `ezsystems/ezfind-ls`; `se7enxweb/ezfind` ist auf Packagist zugunsten von `se7enxweb/exp_find` als aufgegeben markiert |
 | Installiert nach | `extension/ezfind`, unverändert |
 | Name der Erweiterung und des Moduls | `ezfind`, unverändert: `ActiveExtensions[]=ezfind`, `ezfind.ini`, `solr.ini`, `fetch( 'ezfind', ... )`, die Richtlinie `ezfind/elevate` und die Tabelle `ezfind_elevate_configuration` |
