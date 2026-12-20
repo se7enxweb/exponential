@@ -3675,6 +3675,7 @@ a4048f8ac59e8dfa64b8412d8b751c1f  doc/changelogs/6.0/6.0.6.md
 47413b72481c822a7a6b621d984e9a62  doc/changelogs/6.0/6.0.8.md
 610b48c7a8a5bad574fbee57d4ec8ea0  doc/changelogs/6.0/6.0.9.md
 406db7d7822370489aedaea8e3e829d0  doc/changelogs/6.0/unreleased/README.md
+727f715264d25e3dd411d49965d1d57c  doc/changelogs/6.0/unreleased/docs-7x-synergy-in-your-project.md
 16e70da72703957885d94fd2f97a0a25  doc/changelogs/README.md
 0c1895951409ad84bf2e63a6b5e9822c  doc/changelogs/extensions/AdminAid.md
 783edefb5d438cf48e79587a0e5de7d0  doc/changelogs/extensions/README.md
@@ -9375,7 +9376,8 @@ fa886bd17086af4541c0bc26afe100a0  doc/eng-us/help/designers/theme-design/tutoria
 dbbc8d56c5d3bcdbc44d5b2eb2fa80ea  doc/eng-us/help/designers/theme-design/tutorial-two-sites-two-designs.md
 b2a39a02ab74adc16ef0d4cbd602c3fc  doc/eng-us/help/designers/theme-design/what-a-design-is.md
 6412100644dcf0f7042bb40f65fd2cd7  doc/eng-us/help/develop-with-git.md
-0ee861b59c8701290b08ae98f8097f00  doc/eng-us/help/dxp-developers/7x-synergy.md
+2e8f601c61e0ed560ebbaa86cf8d2783  doc/eng-us/help/dxp-developers/7x-synergy-in-your-project.md
+d13d6506e21f79e63c1b3fc4321945fd  doc/eng-us/help/dxp-developers/7x-synergy.md
 7d0735ca1168bb24f36f9b162e59d291  doc/eng-us/help/dxp-developers/application-cache-and-redis.md
 3c4da8b43248e99c08e44477f5c67e02  doc/eng-us/help/dxp-developers/building-assets-with-yarn-and-encore.md
 31f685523454f6ed2077a5c87bf58067  doc/eng-us/help/dxp-developers/choosing-dxp-legacy-nexus-or-exponential-6.md
@@ -9391,7 +9393,7 @@ b0adc872a03dc4f591990b903be37a59  doc/eng-us/help/dxp-developers/databases-mysql
 beaba05198c5a1d9cbfe9c29208d5759  doc/eng-us/help/dxp-developers/deploying-dxp.md
 7e7f2fdc2983a94fe5c02934a52fa289  doc/eng-us/help/dxp-developers/doctrine-migrations.md
 73c342e3208947b1a17bdec1e190b7a4  doc/eng-us/help/dxp-developers/dxp-developer-faq.md
-6fadec1c8ca1f8d03aae9e0c5b3eadfe  doc/eng-us/help/dxp-developers/dxp-developers-start-here.md
+38faccdcd69256761d345380f6ed0bc9  doc/eng-us/help/dxp-developers/dxp-developers-start-here.md
 4b968ce9ee625b0eef832fca0d8c24f9  doc/eng-us/help/dxp-developers/dxp-project-checklist.md
 d61d7245cf8e6f1a61f2b1c9029903a3  doc/eng-us/help/dxp-developers/dxp-v3/README.md
 26ea26a7d568c1e5861fb93f55cfbe94  doc/eng-us/help/dxp-developers/dxp-v3/installing-dxp-v3.md
@@ -14214,7 +14216,7 @@ d26062d37bb4daac56d6bda8d7a3b115  doc/ger-de/.examples/descriptions/58-docs-catc
 91228801a735cee76a501524af253f71  doc/ger-de/.examples/descriptions/datatypes.json
 d3954e5ea37de996d35592e5aed03999  doc/ger-de/.examples/descriptions/workflow-events.json
 84ecf8b47bf44a9a3d53d86b719e8e1b  doc/ger-de/.examples/strings.json
-b68b4145e1084750aa539c2eb1eada35  doc/ger-de/.paths.json
+d9537447ea9462951e73157554409f64  doc/ger-de/.paths.json
 876fd679378683e2adb1e3705b50ee7a  doc/ger-de/COMMUNITY.md
 04ae4aab99cdae2a54397c67f4f735fb  doc/ger-de/CONFIGURING.md
 4b3130eb0ab9b3d03577ddc6e68bfb1a  doc/ger-de/DISTRIBUTIONS.md
@@ -19738,7 +19740,8 @@ d14e5eaa44dc56a77db5d05b9a56602d  doc/ger-de/hilfe/designer/vorlagen/vollansicht
 c3c578a466434404ce23d6ec16fc6040  doc/ger-de/hilfe/designer/vorlagen/zeichenketten-operatoren.md
 0153881d22db634ff6fc2ea2324ed4e8  doc/ger-de/hilfe/designer/vorlagen/zeilenansicht.md
 441a6781be9dc156e329d86684bdd9fd  doc/ger-de/hilfe/drucken-und-gliederungen.md
-75c8a3e31daca3240f9131502dd3e98a  doc/ger-de/hilfe/dxp-entwickler/7x-synergy.md
+287a4056f94bbbb952f56d670f5cbcea  doc/ger-de/hilfe/dxp-entwickler/7x-synergy-in-ihrem-projekt.md
+756745318b1c55a8d257a87b3c128249  doc/ger-de/hilfe/dxp-entwickler/7x-synergy.md
 098a86704f30fb1479b9cd16bbee8812  doc/ger-de/hilfe/dxp-entwickler/anwendungs-cache-und-redis.md
 ab2e361793af10c43f84aa43c7250665  doc/ger-de/hilfe/dxp-entwickler/assets-mit-yarn-und-encore-bauen.md
 2c25494ec7d6f2885660f9f2c1dc75fa  doc/ger-de/hilfe/dxp-entwickler/aussagen-die-sie-vermeiden-sollten.md
@@ -19759,7 +19762,7 @@ c91d49ef4f11d7f2180299e85c97397b  doc/ger-de/hilfe/dxp-entwickler/die-se7enxweb-
 4476918a946290853b598132d6d003c2  doc/ger-de/hilfe/dxp-entwickler/doctrine-migrationen.md
 f821d9da0a1d752917306ffdc09458e5  doc/ger-de/hilfe/dxp-entwickler/dxp-aktualisieren.md
 93e2ad5b29a8d03332b6ae319de7f2cb  doc/ger-de/hilfe/dxp-entwickler/dxp-bereitstellen.md
-3c49612f434af44b0173a897e8324210  doc/ger-de/hilfe/dxp-entwickler/dxp-entwickler-hier-beginnen.md
+6f35e832024dd741075c4b267aa4030a  doc/ger-de/hilfe/dxp-entwickler/dxp-entwickler-hier-beginnen.md
 7013a74c35893f276f96c0a927b44592  doc/ger-de/hilfe/dxp-entwickler/dxp-legacy-nexus-oder-exponential-6-waehlen.md
 c49b3e2f6a76478140c363485c9e88f4  doc/ger-de/hilfe/dxp-entwickler/dxp-v3/README.md
 bf622292b14e5cd24b741eb2a47045b7  doc/ger-de/hilfe/dxp-entwickler/dxp-v3/der-rezept-slot-6-0.md

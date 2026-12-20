@@ -93,6 +93,8 @@ Die beiden älteren Framework-Generationen gehen in eigenen Repositorys weiter:
 
 ## Verwandte Seiten
 
+- [7x Synergy in Ihrem Projekt](7x-synergy-in-ihrem-projekt.md): welche Linie jede Plattformgeneration verwendet, replace
+  und die Sicherheitssperre von Composer, die Metapakete und `config/packages/synergy.yaml` aus dem Flex-Rezept
 - [Die se7enxweb-Forks und replace](die-se7enxweb-forks-und-replace.md)
 - [PHP 8.4 und 8.5 für den älteren Symfony-Stack: die Framework-Forks](../../funktionen/6.0/plattform-php85-framework-forks.md)
 - [Versionshinweise: die Plattform-Releases vom 18. Dezember 2026](nexus-zwei-kernel/versionshinweise-2026-12-18.md)
