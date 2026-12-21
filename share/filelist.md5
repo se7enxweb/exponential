@@ -32608,7 +32608,7 @@ b10a6c4b58ab316d019c4e394229d74e  tests/tests/kernel/private/restapi/expRestCors
 bdcebf5caff3b4c001246a26f61a2516  tests/tests/kernel/private/restapi/ezpRestRequestTest.php
 f59141a1d201b171371d590ad3175fec  tests/tests/kernel/private/restapi/ezpRestRouteMatchingTest.php
 40ff7534f4854c0b42e0c76bddd5c3b9  tests/tests/kernel/private/restapi/ezpRestRouteSecurityTest.php
-c5cf50e2dafbd336b2aaf23c926e376d  tests/tests/kernel/private/restapi/ezpRestStatusAndErrorTest.php
+ad308bc41d9673419bda2d2204c45534  tests/tests/kernel/private/restapi/ezpRestStatusAndErrorTest.php
 11762f382a1da0d444851c0edf802a59  tests/tests/kernel/private/views/ContentHistoryCompareLanguagesTest.php
 95fccd22c98db01b26be1aa086049f4e  tests/tests/kernel/private/views/ContentHistoryComparedSideTest.php
 c8d476c7f7045bc51ccb870aa1bdf77a  tests/tests/kernel/private/views/PackageViewRedirectTest.php
@@ -33456,7 +33456,7 @@ cf1a6b66e56089599a689061142ce6ec  doc/eng-us/features/6.0/informix-database-driv
 2b722bf205a235558f97d0ce4bb3ff53  doc/ger-de/funktionen/6.0/db2-datenbanktreiber.md
 ba527aa6c72d199aec3117f725a4fcc1  doc/ger-de/funktionen/6.0/informix-datenbanktreiber.md
 6748b3fe4f185332ca504aa20f7d430c  kernel/sql/db2/kernel_schema.sql
-65befff74d55b242d39f2da1580aec9f  kernel/sql/informix/kernel_schema.sql
+92e3b7ade59b26a9dffb1f3aa2d95597  kernel/sql/informix/kernel_schema.sql
 3747a8eeb4643e45216124ce81520044  lib/ezdb/classes/expdb2db.php
 3a4c8081ffa673edbb6cf4d826b5568d  lib/ezdb/classes/expdb2dialect.php
 7e85a9bfac111b1c6dede8be82ae2ba1  lib/ezdb/classes/expdb2ibmdb2transport.php
@@ -34105,7 +34105,7 @@ d7ffc21960131eeb589a50713c8ab5c7  bin/php/expoauthkeys.php
 41719f5ab7165a780fcb400b0c518b13  doc/ger-de/headless/openid-connect.md
 282815ce7a9021fc5969e828ec2af399  kernel/classes/upgrade/steps/expupgradestepoauthopenidconnect.php
 85563ec9eda240f8835350ca0949d654  kernel/private/classes/commands/expoauthkeys.php
-5d4cf1655465b71a4ca29cfd8f1a1c82  kernel/private/modules/oauth/logout.php
+3545b0a957ad6b246c4df184c7cfc9ef  kernel/private/modules/oauth/logout.php
 4283b4bb84391f360e80aaf6707107a0  kernel/private/rest/classes/controllers/oauth_userinfo.php
 efa7691a84474d9efa1320e575e8b48f  kernel/private/rest/classes/oauth/jwt.php
 5131bf66b8a4c50cdc17828564610047  kernel/private/rest/classes/oauth/openid_connect.php
