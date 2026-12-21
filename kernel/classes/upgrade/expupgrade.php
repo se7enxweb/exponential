@@ -476,6 +476,16 @@ class expUpgrade
                                 $entry['messages'] = array_values( (array)$step->apply( $context ) );
                                 expKernelTableSchema::reset();
                                 $after = $step->detect( $context );
+                                // behind a read/write split the detection reads a replica that applies the change a
+                                // moment later: detected again until it shows (expKernelTableSchema::$settleSeconds)
+                                if ( $after['effect'] !== expUpgradeStep::PRESENT && $after['effect'] !== expUpgradeStep::NOT_APPLICABLE )
+                                {
+                                    expKernelTableSchema::settle( function () use ( $step, $context, &$after ) {
+                                        expKernelTableSchema::reset();
+                                        $after = $step->detect( $context );
+                                        return $after['effect'] === expUpgradeStep::PRESENT || $after['effect'] === expUpgradeStep::NOT_APPLICABLE;
+                                    } );
+                                }
                                 if ( $after['effect'] !== expUpgradeStep::PRESENT && $after['effect'] !== expUpgradeStep::NOT_APPLICABLE )
                                     throw new RuntimeException( 'applied, but detection still says ' . $after['effect'] . ': ' . $after['detail'] );
                                 $entry['detail'] = $after['detail'];

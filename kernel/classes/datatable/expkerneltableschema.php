@@ -28,6 +28,14 @@ class expKernelTableSchema
     protected static $known = array();
 
     /**
+     * Seconds a check after a schema change waits for the change to show: behind a read/write split (ProxySQL sending
+     * SELECTs to a replica, as on a second serving node) the catalogue is read from a replica that applies the DDL a
+     * moment later. 0 checks once.
+     * @var float
+     */
+    public static $settleSeconds = 10.0;
+
+    /**
      * The engine of a connection: mysql, postgresql, sqlite, oracle, mongodb, or the driver's own name (pdo_sqlsrv).
      *
      * @param eZDBInterface|null $db
@@ -181,6 +189,46 @@ class expKernelTableSchema
         return $names;
     }
 
+    /**
+     * Calls $check until it returns true or $seconds (default $settleSeconds) have passed, waiting 0.1 s, then twice
+     * as long each time, at most 1 s. Whether it returned true in time.
+     *
+     * @param callable $check
+     * @param float|null $seconds
+     * @return bool
+     */
+    public static function settle( callable $check, $seconds = null )
+    {
+        $seconds = $seconds === null ? (float)self::$settleSeconds : (float)$seconds;
+        $until = microtime( true ) + max( 0.0, $seconds );
+        $wait = 0.1;
+        while ( true )
+        {
+            if ( $check() )
+                return true;
+            $left = $until - microtime( true );
+            if ( $left <= 0 )
+                return false;
+            usleep( (int)( min( $wait, $left ) * 1000000 ) );
+            $wait = min( 1.0, $wait * 2 );
+        }
+    }
+
+    /**
+     * Whether a table exists, read again until it shows or $seconds have passed (after a CREATE TABLE).
+     *
+     * @param string $table
+     * @param eZDBInterface|null $db
+     * @param float|null $seconds
+     * @return bool
+     */
+    public static function existsSettled( $table, $db = null, $seconds = null )
+    {
+        return self::settle( function () use ( $table, $db ) {
+            return self::exists( $table, $db, true ) === true;
+        }, $seconds );
+    }
+
     /** Forgets what exists() found (tests, after install()). */
     public static function reset()
     {
@@ -248,11 +296,34 @@ class expKernelTableSchema
         $all = true;
         foreach ( array_keys( $missing ) as $table )
         {
-            $now = self::exists( $table, $db, true ) === true;
-            $messages[] = $now ? "created $table" : "could not create $table";
+            // read again until it shows: behind a read/write split the catalogue comes from a replica that applies the
+            // CREATE TABLE a moment later (pro.kracker.org on web, 2026-12-20: "could not create" for a table the
+            // writer had created). A failed CREATE needs no wait.
+            $now = $ok !== false ? self::existsSettled( $table, $db ) : self::exists( $table, $db, true ) === true;
+            $messages[] = $now ? "created $table" : "could not create $table" . ( $ok === false && !isset( $e ) ? ' (the schema handler reported a failure: ' . self::lastError( $db ) . ')' : '' );
             $all = $all && $now;
         }
         return $ok !== false && $all;
+    }
+
+    /**
+     * The connection's last error, for a message ('' when it has none or cannot say).
+     *
+     * @param eZDBInterface $db
+     * @return string
+     */
+    protected static function lastError( $db )
+    {
+        try
+        {
+            $text = method_exists( $db, 'errorMessage' ) ? trim( (string)$db->errorMessage() ) : '';
+            $number = method_exists( $db, 'errorNumber' ) ? (int)$db->errorNumber() : 0;
+        }
+        catch ( Throwable $x )
+        {
+            return '';
+        }
+        return $text === '' ? ( $number ? "error $number" : 'no error text' ) : ( $number ? "$number: $text" : $text );
     }
 
     /**
