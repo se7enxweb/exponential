@@ -2,6 +2,9 @@
   "name": "exp-graphql-nuxt",
   "private": true,
   "type": "module",
+  "engines": {
+    "node": ">=22.23.4"
+  },
   "scripts": {
     "dev": "nuxt dev",
     "build": "nuxt build",
@@ -9,7 +12,10 @@
     "preview": "nuxt preview"
   },
   "dependencies": {
-    "nuxt": "^3.13.0",
+    "nuxt": "^4.7.1",
     "vue": "^3.5.0"
+  },
+  "overrides": {
+    "tar": "^8.1.12"
   }
 }
