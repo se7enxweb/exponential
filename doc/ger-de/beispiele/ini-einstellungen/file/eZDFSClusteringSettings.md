@@ -36,33 +36,33 @@ MountPointPath=
 
 ## DBBackend
 
-> Database backend  
-> Available options:  
+> Datenbank-Backend  
+> Verfügbare Optionen:  
 > - MySQLi: eZDFSFileHandlerMySQLiBackend  
-> - PostgreSQL 13 and later: expDFSFileHandlerPostgresqlBackend (in the kernel; the earlier name  
->   eZDFSFileHandlerPostgresqlBackend works too). Set DBPort=5432 and create the tables with  
->   kernel/sql/postgresql/cluster\_dfs\_schema.sql. Optional: DBLockTimeout=<seconds> (default 10), how long  
->   a statement waits for a row lock before the transaction is retried (DBExecuteRetries).  
->   Optional: DBCacheSynchronousCommit=local|off|remote\_write|on|inherit (default local), the synchronous\_commit  
->   of a transaction that writes only the cache table: with a synchronous standby, cache writes then do not wait  
->   for it; a transaction that also writes the storage table always commits with the server's setting.  
->   DBPersistentConnection=enabled keeps one connection per PHP worker between requests (PDO persistent), which  
->   saves the login round trips of every request when the database is on another machine; count the workers of  
->   every node against the server's max\_connections first.  
-> - SQLite 3.24 and later, one machine only (a one-node cluster, tests): expDFSFileHandlerSQLiteBackend (in the  
->   kernel). DBName is the database file (an absolute path, or a name in var/storage/sqlite3); create the tables with  
->   kernel/sql/sqlite/cluster\_dfs\_schema.sql. DBHost, DBPort, DBSocket, DBUser and DBPassword are not used.  
->   Optional: DBLockTimeout=<seconds> (default 10), how long a write waits for the database's lock.  
-> - MongoDB 5.0 and later, one server or a replica set: expDFSFileHandlerMongoDBBackend (in the kernel, only the PHP  
->   extension mongodb). DBHost and DBPort, or DBSocket, or a whole mongodb:// or mongodb+srv:// connection string in  
->   DBHost (a replica set); DBName is the database (DBUser is authenticated against it). Create the collections with  
->   exp:cluster:enable or expDFSFileHandlerMongoDBBackend::createSchema() (kernel/sql/mongodb/cluster\_dfs\_schema.json).  
->   Optional: DBLockTimeout=<seconds> (default 10), how long finding a server may take.  
-> - Oracle 12.1 and later: expDFSFileHandlerOracleBackend (in the kernel, only the PHP extension oci8). DBName is the  
->   connect string (Easy Connect host:port/service, a TNS alias or a descriptor); DBHost, DBPort and DBSocket are not  
->   used. Create the tables with kernel/sql/oracle/cluster\_dfs\_schema.sql (the ezoracle extension's old  
->   eZDFSFileHandlerOracleBackend table: cluster\_dfs\_schema\_upgrade.sql). Optional: DBLockTimeout=<seconds> (default  
->   10), how long a change waits for a row lock; DBPersistentConnection=enabled for oci\_pconnect().  
+> - PostgreSQL 13 und neuer: expDFSFileHandlerPostgresqlBackend (im Kernel; der frühere Name  
+>   eZDFSFileHandlerPostgresqlBackend funktioniert auch). DBPort=5432 setzen und die Tabellen mit  
+>   kernel/sql/postgresql/cluster\_dfs\_schema.sql anlegen. Optional: DBLockTimeout=<seconds> (Standard 10), wie lange  
+>   eine Anweisung auf eine Zeilensperre wartet, bevor die Transaktion wiederholt wird (DBExecuteRetries).  
+>   Optional: DBCacheSynchronousCommit=local|off|remote\_write|on|inherit (Standard local), das synchronous\_commit  
+>   einer Transaktion, die nur die Cache-Tabelle schreibt: Mit einem synchronen Standby warten Cache-Schreibvorgänge dann nicht  
+>   auf ihn; eine Transaktion, die auch die Storage-Tabelle schreibt, committet immer mit der Einstellung des Servers.  
+>   DBPersistentConnection=enabled behält eine Verbindung je PHP-Worker zwischen Anfragen (PDO persistent), was  
+>   die Anmelde-Roundtrips jeder Anfrage spart, wenn die Datenbank auf einem anderen Rechner liegt; zählen Sie die Worker  
+>   jedes Knotens vorher gegen max\_connections des Servers.  
+> - SQLite 3.24 und neuer, nur ein Rechner (ein Cluster mit einem Knoten, Tests): expDFSFileHandlerSQLiteBackend (im  
+>   Kernel). DBName ist die Datenbankdatei (ein absoluter Pfad oder ein Name in var/storage/sqlite3); die Tabellen mit  
+>   kernel/sql/sqlite/cluster\_dfs\_schema.sql anlegen. DBHost, DBPort, DBSocket, DBUser und DBPassword werden nicht verwendet.  
+>   Optional: DBLockTimeout=<seconds> (Standard 10), wie lange ein Schreibvorgang auf die Sperre der Datenbank wartet.  
+> - MongoDB 5.0 und neuer, ein Server oder ein Replica Set: expDFSFileHandlerMongoDBBackend (im Kernel, nur die PHP-  
+>   Erweiterung mongodb). DBHost und DBPort oder DBSocket oder ein ganzer Verbindungsstring mongodb:// oder mongodb+srv:// in  
+>   DBHost (ein Replica Set); DBName ist die Datenbank (DBUser wird gegen sie authentifiziert). Die Sammlungen mit  
+>   exp:cluster:enable oder expDFSFileHandlerMongoDBBackend::createSchema() anlegen (kernel/sql/mongodb/cluster\_dfs\_schema.json).  
+>   Optional: DBLockTimeout=<seconds> (Standard 10), wie lange das Finden eines Servers dauern darf.  
+> - Oracle 12.1 und neuer: expDFSFileHandlerOracleBackend (im Kernel, nur die PHP-Erweiterung oci8). DBName ist der  
+>   Verbindungsstring (Easy Connect host:port/service, ein TNS-Alias oder ein Deskriptor); DBHost, DBPort und DBSocket werden nicht  
+>   verwendet. Die Tabellen mit kernel/sql/oracle/cluster\_dfs\_schema.sql anlegen (die alte Tabelle  
+>   eZDFSFileHandlerOracleBackend der Erweiterung ezoracle: cluster\_dfs\_schema\_upgrade.sql). Optional: DBLockTimeout=<seconds> (Standard  
+>   10), wie lange eine Änderung auf eine Zeilensperre wartet; DBPersistentConnection=enabled für oci\_pconnect().  
 
 Standard: `eZDFSFileHandlerMySQLiBackend`.
 

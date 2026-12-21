@@ -36,10 +36,10 @@ JavaScriptList[]
 ## FrontendJavaScriptList
 
 > JavaScriptList\[\]=tools/ezjsselection.js  
-> Same as above for frontend designs  
-> Swaps the placeholders of image aliases that are still being made for the real images (image.ini \[AliasSettings\]  
-> SwapScript); does nothing on a page without placeholders.  
-> Direct uploads to the bucket of the S3 DFS backend (file.ini \[eZDFSS3Settings\] PresignedUploads); inert while off  
+> Wie oben, für Frontend-Designs  
+> Tauscht die Platzhalter von Bild-Aliasen, die noch erzeugt werden, gegen die echten Bilder aus (image.ini \[AliasSettings\]  
+> SwapScript); tut nichts auf einer Seite ohne Platzhalter.  
+> Direkte Uploads in den Bucket des S3-DFS-Backends (file.ini \[eZDFSS3Settings\] PresignedUploads); wirkungslos, solange aus  
 
 Standard: eine Liste mit 2: `exp_image_swap.js`, `exp_direct_upload.js`.
 
@@ -56,12 +56,12 @@ FrontendJavaScriptList[]=exp_direct_upload.js
 
 ## BackendJavaScriptList
 
-> Same as above for backend (admin) designs. These scripts are on every admin page and run without jQuery: admin4  
-> and admin4l load no jQuery on every page. A template whose scripts need jQuery or Exponential UI (exp::\*) requests  
-> them itself with ezscript\_require, outside any cache-block (doc/eng-us/features/6.0/jquery4-and-yui-removal.md).  
-> Direct uploads to the bucket of the S3 DFS backend (file.ini \[eZDFSS3Settings\] PresignedUploads); inert while off  
-> leftmenu\_widthcontrol.js is the column grip of design/admin, whose page\_leftmenu.tpl loads it itself; admin4 has  
-> its own in ezadmin\_menubar.js and does not ship the file. Do not add it here.  
+> Wie oben für Backend-Designs (Admin). Diese Skripte sind auf jeder Admin-Seite und laufen ohne jQuery: admin4  
+> und admin4l laden auf keiner Seite jQuery. Ein Template, dessen Skripte jQuery oder Exponential UI (exp::\*) brauchen, fordert  
+> sie selbst mit ezscript\_require an, außerhalb jedes cache-block (doc/eng-us/features/6.0/jquery4-and-yui-removal.md).  
+> Direkte Uploads in den Bucket des S3-DFS-Backends (file.ini \[eZDFSS3Settings\] PresignedUploads); wirkungslos, solange aus  
+> leftmenu\_widthcontrol.js ist der Spaltengriff von design/admin, dessen page\_leftmenu.tpl es selbst lädt; admin4 hat  
+> seinen eigenen in ezadmin\_menubar.js und liefert die Datei nicht mit. Hier nicht hinzufügen.  
 
 Standard: eine Liste mit 6: `tools/ezjsselection.js`, `exp_direct_upload.js`, `lib/ezjslibimagepreloader.js`, `popupmenu/ezpopupmenu.js`, `contentstructuremenu_dynamic.js`, `ezadmin_menubar.js`.
 

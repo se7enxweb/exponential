@@ -31,11 +31,11 @@ RouteSettingImpl=ezpRestIniRouteFilter
 
 ## SkipFilter
 
-> Pattern for the skip filter  
+> Muster für den Überspring-Filter  
 > SkipFilter\[\]=controller\_action;version  
-> If the version component is not listed version "1" is assumed.  
-> OpenID Connect: discovery and the signing keys are public; userinfo and token revocation check the token or the  
-> client themselves, with the errors of RFC 6750 and RFC 6749  
+> Ist der Versionsteil nicht angegeben, wird Version "1" angenommen.  
+> OpenID Connect: Discovery und die Signierschlüssel sind öffentlich; userinfo und der Token-Widerruf prüfen das Token oder den  
+> Client selbst, mit den Fehlern von RFC 6750 und RFC 6749  
 
 Standard: eine Liste mit 9: `ezpRestErrorController_show`, `ezpRestAuthController_basicAuth`, `ezpRestAuthController_oauthRequired`, `ezpRestOauthTokenController_handleRequest`, `expOAuthMetadataController_metadata`, `expOAuthMetadataController_openidConfiguration`, `expOAuthMetadataController_jwks`, `expOAuthUserInfoController_userInfo`, `ezpRestOauthTokenController_revoke`.
 

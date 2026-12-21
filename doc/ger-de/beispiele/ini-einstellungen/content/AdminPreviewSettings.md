@@ -19,13 +19,13 @@ Bearbeiten Sie `settings/content.ini` nie selbst: Ein Update ersetzt die Datei. 
 
 ## AttributeTemplates
 
-> A list of templates to include after the label of every field in the default full view of the admin designs  
-> (node/view/admin\_preview.tpl of admin4 and admin), with the field as $attribute and the node as $node: the  
-> counterpart of \[EditSettings\] AttributeTemplates\[\] for marks an extension shows beside a stored value. The  
-> class-specific admin\_preview overrides include the list after each field they show (parts/admin\_preview\_marks.tpl);  
-> an override of your own does the same. The templates are named  
-> without "design:" and found through the design of the siteaccess. The list is read when a template is compiled:  
-> after a change, clear the template cache (php bin/php/ezcache.php --clear-id=template).  
+> Eine Liste von Templates, die in der Standard-Vollansicht der Administrations-Designs nach der Beschriftung jedes Feldes  
+> eingebunden werden (node/view/admin\_preview.tpl von admin4 und admin), mit dem Feld als $attribute und dem Knoten als $node:  
+> das Gegenstück zu \[EditSettings\] AttributeTemplates\[\] für Markierungen, die eine Erweiterung neben einem gespeicherten Wert  
+> zeigt. Die klassenspezifischen admin\_preview-Overrides binden die Liste nach jedem Feld ein, das sie zeigen (parts/admin\_preview\_marks.tpl);  
+> ein eigener Override tut dasselbe. Die Templates  
+> werden ohne "design:" angegeben und über das Design des Siteaccess gefunden. Die Liste wird gelesen, wenn ein Template  
+> kompiliert wird: nach einer Änderung den Template-Cache leeren (php bin/php/ezcache.php --clear-id=template).  
 > AttributeTemplates\[\]=content/view/myextension\_attribute.tpl  
 
 Standard: eine leere Liste.

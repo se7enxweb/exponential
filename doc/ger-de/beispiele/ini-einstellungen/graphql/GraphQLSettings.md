@@ -19,11 +19,11 @@ Bearbeiten Sie `settings/graphql.ini` nie selbst: Ein Update ersetzt die Datei. 
 
 ## Enabled
 
-> enabled (the default) or disabled. On in every siteaccess of SiteAccessList\[\] (empty: every siteaccess), with the  
-> content REST API (rest.ini \[ContentApiSettings\] Enabled=graphql) and the contract documents. Switch it off for every  
-> siteaccess in settings/override or for one in settings/siteaccess/<siteaccess>/graphql.ini.append.php (or with  
-> ./console exp:graphql:disable). Disabled: /api/graphql, the session end point graphql/query, the content API and the  
-> contract documents answer 404, nothing else changes.  
+> enabled (der Standard) oder disabled. Eingeschaltet in jedem Siteaccess von SiteAccessList\[\] (leer: jeder Siteaccess), mit der  
+> Content-REST-API (rest.ini \[ContentApiSettings\] Enabled=graphql) und den Vertragsdokumenten. Schalten Sie es für jeden  
+> Siteaccess in settings/override aus oder für einen in settings/siteaccess/<siteaccess>/graphql.ini.append.php (oder mit  
+> ./console exp:graphql:disable). disabled: /api/graphql, der Sitzungs-Endpunkt graphql/query, die Content-API und die  
+> Vertragsdokumente antworten mit 404, sonst ändert sich nichts.  
 
 Standard: `enabled`.
 
@@ -226,12 +226,12 @@ AnonymousAllowedFieldList[]
 
 ## Introspection
 
-> Introspection (the schema read by a client, as the playground does), and with rest.ini \[ContentApiSettings\]  
-> SchemaAccess=graphql the OpenAPI document and the SDL. Every requester gets only the classes and fields it may read;  
-> a public request (anonymous, a public read key) never the classes of ExcludedClassList\[\]:  
->   enabled    (the default) for every request: anonymous requests read the public contract  
->   signed-in  for a request signed in by a token, a personal API key or a session; refused for anonymous requests  
->   disabled   for none (the console commands still print the schema)  
+> Introspektion (das von einem Client gelesene Schema, wie es der Playground tut) und mit rest.ini \[ContentApiSettings\]  
+> SchemaAccess=graphql das OpenAPI-Dokument und die SDL. Jeder Anfragende erhält nur die Klassen und Felder, die er lesen darf;  
+> eine öffentliche Anfrage (anonym, ein öffentlicher Leseschlüssel) nie die Klassen aus ExcludedClassList\[\]:  
+>   enabled    (der Standard) für jede Anfrage: Anonyme Anfragen lesen den öffentlichen Vertrag  
+>   signed-in  für eine durch ein Token, einen persönlichen API-Schlüssel oder eine Sitzung angemeldete Anfrage; für anonyme Anfragen verweigert  
+>   disabled   für keine (die Konsolenbefehle geben das Schema trotzdem aus)  
 
 Standard: `enabled`.
 

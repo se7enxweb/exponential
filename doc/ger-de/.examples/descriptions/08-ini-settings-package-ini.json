@@ -444,8 +444,8 @@
         "de": "Eigene Filter, die ezpRestResultFilterInterface implementieren und ausgeführt werden,\nnachdem das Ergebnis berechnet wurde."
     },
     "ini:settings/rest.ini [RouteSettings] SkipFilter": {
-        "en": "Pattern for the skip filter\nSkipFilter[]=controller_action;version\nIf the version component is not listed version \"1\" is assumed.",
-        "de": "Muster für den Überspring-Filter\nSkipFilter[]=controller_action;version\nIst der Versionsteil nicht angegeben, wird Version \"1\" angenommen."
+        "en": "Pattern for the skip filter\nSkipFilter[]=controller_action;version\nIf the version component is not listed version \"1\" is assumed.\nOpenID Connect: discovery and the signing keys are public; userinfo and token revocation check the token or the\nclient themselves, with the errors of RFC 6750 and RFC 6749",
+        "de": "Muster für den Überspring-Filter\nSkipFilter[]=controller_action;version\nIst der Versionsteil nicht angegeben, wird Version \"1\" angenommen.\nOpenID Connect: Discovery und die Signierschlüssel sind öffentlich; userinfo und der Token-Widerruf prüfen das Token oder den\nClient selbst, mit den Fehlern von RFC 6750 und RFC 6749"
     },
     "ini:settings/rest.ini [ezp7xRestContentController_viewContent_OutputSettings]": {
         "en": "The same template for the content controller of the ezprestapi extension, which serves the node reads of\nREST API v1 and v2 (the XHTML renderer looks the section up by controller class and action)",
