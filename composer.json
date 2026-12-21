@@ -170,6 +170,24 @@
             "se7enxweb/ezpublish-legacy-installer": true,
             "se7enxweb/exponential-legacy-installer": true,
             "php-http/discovery": true
+        },
+        "policy": {
+            "advisories": {
+                "ignore-id": {
+                    "PKSA-f86z-x44d-xqqr": "CVE-2026-156285 on twig/twig: Fixed in se7enxweb/twig 2.16.7, 3.11.7 and 3.19.4, which backport the upstream fix of Twig 3.32.1 to the 2.x, 3.11 and 3.19 lines they replace twig/twig with (the blocks of a template embedded inside an autoescape tag use the enclosing tag's strategy, not the default one). se7enxweb/exponential-php-floor requires them on PHP 7.4 and 8.0.",
+                    "PKSA-z3tt-2wwq-j9dq": "CVE-2026-156286 on twig/twig: Fixed in se7enxweb/twig 2.16.7, 3.11.7 and 3.19.4, which backport the upstream fix of Twig 3.32.1 to the 2.x, 3.11 and 3.19 lines they replace twig/twig with (macros, and blocks defined in macros, use the strategy of an enclosing autoescape tag). se7enxweb/exponential-php-floor requires them on PHP 7.4 and 8.0.",
+                    "PKSA-rgff-47cp-r7qy": "CVE-2026-156287 on twig/twig: Fixed in se7enxweb/twig 2.16.7, 3.11.7 and 3.19.4, which backport the upstream fix of Twig 3.32.1 to the 2.x, 3.11 and 3.19 lines they replace twig/twig with (the sandbox tag and a sandboxed include() count the sandboxed sections they enter, so an interleaved render leaving its section no longer disables the sandbox for another). se7enxweb/exponential-php-floor requires them on PHP 7.4 and 8.0.",
+                    "PKSA-hw1r-dr9r-zdcm": "CVE-2026-156288 on twig/twig: Fixed in se7enxweb/twig 2.16.7, 3.11.7 and 3.19.4, which backport the upstream fix of Twig 3.32.1 to the 2.x, 3.11 and 3.19 lines they replace twig/twig with (the sandbox checks __toString() on the result of operators that can hold their operands, such as the array union and arithmetic). se7enxweb/exponential-php-floor requires them on PHP 7.4 and 8.0."
+                }
+            }
+        },
+        "audit": {
+            "ignore": {
+                "PKSA-f86z-x44d-xqqr": "CVE-2026-156285 on twig/twig: Fixed in se7enxweb/twig 2.16.7, 3.11.7 and 3.19.4, which backport the upstream fix of Twig 3.32.1 to the 2.x, 3.11 and 3.19 lines they replace twig/twig with (the blocks of a template embedded inside an autoescape tag use the enclosing tag's strategy, not the default one). se7enxweb/exponential-php-floor requires them on PHP 7.4 and 8.0.",
+                "PKSA-z3tt-2wwq-j9dq": "CVE-2026-156286 on twig/twig: Fixed in se7enxweb/twig 2.16.7, 3.11.7 and 3.19.4, which backport the upstream fix of Twig 3.32.1 to the 2.x, 3.11 and 3.19 lines they replace twig/twig with (macros, and blocks defined in macros, use the strategy of an enclosing autoescape tag). se7enxweb/exponential-php-floor requires them on PHP 7.4 and 8.0.",
+                "PKSA-rgff-47cp-r7qy": "CVE-2026-156287 on twig/twig: Fixed in se7enxweb/twig 2.16.7, 3.11.7 and 3.19.4, which backport the upstream fix of Twig 3.32.1 to the 2.x, 3.11 and 3.19 lines they replace twig/twig with (the sandbox tag and a sandboxed include() count the sandboxed sections they enter, so an interleaved render leaving its section no longer disables the sandbox for another). se7enxweb/exponential-php-floor requires them on PHP 7.4 and 8.0.",
+                "PKSA-hw1r-dr9r-zdcm": "CVE-2026-156288 on twig/twig: Fixed in se7enxweb/twig 2.16.7, 3.11.7 and 3.19.4, which backport the upstream fix of Twig 3.32.1 to the 2.x, 3.11 and 3.19 lines they replace twig/twig with (the sandbox checks __toString() on the result of operators that can hold their operands, such as the array union and arithmetic). se7enxweb/exponential-php-floor requires them on PHP 7.4 and 8.0."
+            }
         }
     }
 }
