@@ -237,6 +237,13 @@ Geheimnisspeicher (die Passphrase und der geschützte Schlüssel); ein Knoten ei
 nicht hat, importiert ihn bei der ersten Verwendung. Werte, die für den öffentlichen Schlüssel eines Benutzers
 verschlüsselt sind, kann nur dieser Benutzer lesen, nie der Server.
 
+Seit dem 18.12.2026 trägt der geheime Teil zusätzlich die eigenen Schlüsseldateien von gpg-agent für den Hauptschlüssel
+und den Unterschlüssel (`agent_keys`, geschützt mit der Passphrase des Schlüssels). Ein Knoten ohne den Schlüssel
+schreibt diese Dateien (Modus 0600) und importiert den öffentlichen Teil, sodass gpg-agent den Schlüssel dort nie
+umwandeln muss; diese Umwandlung lehnte unter GnuPG 2.4.8 mit libgcrypt 1.12.0 manche Schlüssel mit "Bad passphrase"
+ab. Der geheime Schlüssel im ASCII-Format bleibt für andere OpenPGP-Programme und für früher erzeugte Schlüssel im
+Speicher und wird nur importiert, wenn `agent_keys` fehlt.
+
 ## SSH-Schlüssel
 
 Der SSH-Treiber verschlüsselt für öffentliche SSH-Schlüssel im Format [age](https://age-encryption.org/v1) und erzeugt

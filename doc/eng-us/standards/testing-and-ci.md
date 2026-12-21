@@ -116,6 +116,11 @@ Common properties, all read from the workflow files:
   three shards per PHP version (`--testsuite kernel-classes`, `--testsuite lib`, and
   `--exclude-testsuite kernel-classes,lib` for every other suite, so a new suite in `phpunit.xml` runs without a
   workflow change). A first-time or outside contributor's pull request waits for approval before any workflow runs.
+- The DB-less PHPUnit shards, every Quality job and CodeQL take their runner from the repository variable
+  `EXP_CI_RUNNER` (since 2026-12-16): unset or `github` runs them on GitHub-hosted `ubuntu-latest`; `self` brings back
+  the project's own runners (labels `self-hosted`, `linux`, `exp-ci`) with doubled time limits and a full-history
+  checkout, never for a pull request from a fork. Switch with `gh variable set EXP_CI_RUNNER --body self` (or
+  `--body github`). The database jobs always run on GitHub-hosted runners, with the databases as service containers.
 - Every job has a timeout (20 or 30 minutes); Composer steps retry three times.
 - The PHPUnit jobs resolve dependencies fresh on every run (`composer.ci-phpunit.json`, not committed), so a new
   dependency release can change a result without a change in the repository.

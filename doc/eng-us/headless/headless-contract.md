@@ -46,6 +46,9 @@ same nullability and the same deprecations. A kernel test proves it for every da
   field stays in both formats for the rest of the release, with its type, deprecated, reading null (or the empty value
   of a type without null). With the next release it is gone, and the contract check accepts that because the field was
   deprecated in the baseline. A site can also deprecate a field on purpose first: graphql.ini `DeprecatedFieldList[]`.
+  The warning, and the record of the removed field, do not depend on the siteaccess of the edit: they apply whenever
+  the contract is served in any siteaccess (`SiteAccessList[]`) and the class is exposed, so they work in the
+  administration too, which is normally not in that list.
 - **Changing** a field's type or nullability, or removing a class, is breaking: `exp:api:contract:check` exits 1. Run it
   in your CI against the document you exported before the change:
 

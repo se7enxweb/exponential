@@ -100,6 +100,9 @@ Stage database     pending (1 pending)
 
 1. The lock `var/<site>/upgrade.lock` is taken: a second run at the same time stops with exit 1. It is the same lock
    a [migration](migrations.md) run takes, so an upgrade and a migration run never write at the same time.
+   A lock file the run cannot open is reported as such, not as another run: "cannot open the lock file ... for
+   writing, owned by root with mode 0644 (this run is <user>)", typically a lock file left by a run as root. Give the
+   file to the user the site runs as, or run as its owner.
 2. Before the first write a caption is taken (below), the point to roll back to; if it fails, nothing is changed.
 3. The pending steps run in order. After each one the step looks at the installation again; only when its effect
    is there now is it recorded as `done`.

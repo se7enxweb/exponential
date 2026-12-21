@@ -96,6 +96,14 @@ ist verfügbar, wenn sich mindestens ein DSN zu einem Transport bauen lässt. Di
 Notifier; ein DSN, dessen Bridge nicht installiert ist, macht den Kanal nicht verfügbar (bei SMS auch ohne `To`).
 Installieren Sie die Bridge, die ein DSN braucht, mit Composer.
 
+Das Paket Symfony Notifier selbst (`symfony/notifier`, ^5.4, ^6.4, ^7.4 oder ^8.0) schlägt der Kernel vor, verlangt es
+aber nicht, damit sich der Kernel weiterhin neben Symfony 3.4 installieren lässt (Exponential Platform Legacy 2.5). Ein
+aus dem Kernel erzeugtes Projekt (`composer create-project`, der Exponential-Installer) verlangt es beim Erzeugen,
+sodass Benachrichtigungen dort sofort funktionieren; anderswo installieren Sie es mit `composer require
+symfony/notifier`. Ohne das Paket meldet jeder Kanal `notifier missing`, nichts Neues wird zugestellt, `notify()`
+meldet jeden Empfänger als übersprungen (`notifier_missing`), und der Cronjob-Teil überspringt mit einer Meldung.
+Vorher gespeicherte Hinweise, die Glocke und die Liste funktionieren weiter.
+
 ## Der Cronjob-Teil
 
 `usernotification.php` ist in `cronjob.ini [CronjobPart-frequent]` aufgeführt und läuft daher mit dem häufigen

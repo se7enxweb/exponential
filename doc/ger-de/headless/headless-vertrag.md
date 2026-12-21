@@ -48,6 +48,9 @@ für jeden Datentyp (`expContentApiOpenApiTest::testBothFormatsAreOneContractSam
   markiert, und liefert null (oder den leeren Wert eines Typs ohne null). Mit dem nächsten Release ist es entfernt, und
   die Vertragsprüfung akzeptiert das, weil das Feld in der Baseline als veraltet markiert war. Eine Website kann ein Feld
   auch vorher bewusst als veraltet markieren: graphql.ini `DeprecatedFieldList[]`.
+  Die Warnung und das Festhalten des entfernten Felds hängen nicht vom Siteaccess der Bearbeitung ab: Sie gelten,
+  sobald der Vertrag in irgendeinem Siteaccess ausgeliefert wird (`SiteAccessList[]`) und die Klasse freigegeben ist,
+  also auch in der Administration, die normalerweise nicht in dieser Liste steht.
 - **Ändern** des Typs oder der Nullbarkeit eines Felds oder das Entfernen einer Klasse ist brechend:
   `exp:api:contract:check` endet mit 1. Führen Sie die Prüfung in Ihrer CI gegen das Dokument aus, das Sie vor der
   Änderung exportiert haben:
