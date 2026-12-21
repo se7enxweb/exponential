@@ -281,7 +281,7 @@ gelten), dürfen Entwürfe schreiben.
 - **Nur Entwürfe.** Er veröffentlicht nie von selbst. „Send for approval“ führt den normalen Veröffentlichungsvorgang
   als der Redakteur aus, sodass ein Freigabe-Workflow die Version für die freigebende Person zurückhält.
 - **Berechtigungen.** Jede Abfrage und jeder Entwurf läuft mit den Inhaltsberechtigungen des Redakteurs; die
-  Funktionen des Assistenten sind eigene Policies (`expai/write`, `expai/vector`, ...), die in einer neuen
+  Funktionen des Assistenten sind eigene Richtlinien (`expai/write`, `expai/vector`, ...), die in einer neuen
   Installation nur die Rolle Administrator hat.
 - **Audit.** Jede Anfrage, jeder Entwurf und jede Zustandsänderung ist ein Ereignis des Audit-Kanals `ai` (Aktionen und
   Metadaten, nie ein Prompt, eine Antwort oder ein Schlüssel), mit eigenem Bereich und Links in der Audit-Konsole.
@@ -296,12 +296,12 @@ gelten), dürfen Entwürfe schreiben.
 ### So schalten Sie es ein
 
 **In einer neuen Installation** ist er für die Administrations-Siteaccesses (admin, editor und adminui) bereits
-aktiv, seine Tabellen existieren, und die Rolle Administrator hat alle seine Policies. Zwei Dinge bleiben Ihnen:
+aktiv, seine Tabellen existieren, und die Rolle Administrator hat alle seine Richtlinien. Zwei Dinge bleiben Ihnen:
 
 1. Tragen Sie den Anbieterschlüssel in `settings/override/expai.ini.append.php` ein (`[AISettings] Enabled=true`,
    `ApiKey=...`), nie in eine eingecheckte Datei. Ohne Schlüssel bleibt er untätig und sendet nichts.
 2. Fügen Sie die Cronjob-Teile `expqueue` und `expai` hinzu (`php runcronjobs.php -q -s <admin siteaccess> expqueue`,
-   jede Minute; `... expai`, alle fünf Minuten), und geben Sie Redakteuren die Policy `expai/write` (und
+   jede Minute; `... expai`, alle fünf Minuten), und geben Sie Redakteuren die Richtlinie `expai/write` (und
    `ezjscore/call`), wenn sie ihn nutzen sollen.
 
 Öffnen Sie dann einen Ordner in der Administration, wählen Sie den Reiter **Intelligence** und bitten Sie um etwas.
@@ -314,7 +314,7 @@ Installationsprogrammen gehörte):
 2. Tragen Sie den Anbieterschlüssel in `settings/override/expai.ini.append.php` ein (`[AISettings] Enabled=true`,
    `ApiKey=...`), nie in eine eingecheckte Datei.
 3. Legen Sie seine Tabellen an: `php extension/expai/bin/php/expaischema.php --install -s <admin siteaccess>`.
-4. Geben Sie Redakteuren die Policy `expai/write` (und `ezjscore/call`), erzeugen Sie die Autoloads neu, leeren Sie
+4. Geben Sie Redakteuren die Richtlinie `expai/write` (und `ezjscore/call`), erzeugen Sie die Autoloads neu, leeren Sie
    die Caches und fügen Sie die Cronjob-Teile `expqueue` und `expai` hinzu.
 5. Öffnen Sie einen Ordner in der Administration, wählen Sie den Reiter **Intelligence** und bitten Sie um etwas.
 
@@ -413,7 +413,7 @@ Inhalt und Design und ihren Einstellungen. Die wichtigsten Teile:
 
 - **Das Inhaltsmodell.** Inhaltsklassen legen die Arten von Inhalten fest (einen Ordner, einen Artikel, ein Produkt)
   und ihre Felder. Jeder Eintrag ist ein Inhaltsobjekt mit Versionen und Übersetzungen, das als ein oder mehrere Knoten
-  im Inhaltsbaum steht. Bereiche (Sections), Objektzustände, Rollen und Policies entscheiden, wer was sehen und ändern
+  im Inhaltsbaum steht. Bereiche (Sections), Objektzustände, Rollen und Richtlinien entscheiden, wer was sehen und ändern
   darf. Siehe [Das Inhaltsmodell und das Bearbeiten von Inhalten](anleitungen/inhaltsmodell-und-bearbeitung.md) und
   [Rollen und Policies](anleitungen/rollen-und-richtlinien.md).
 - **Siteaccesses.** Eine Installation bedient mehrere Oberflächen, jede ein Siteaccess mit eigenen Einstellungen und
@@ -819,7 +819,7 @@ Web.
 
 - **Sicherer von Haus aus**: Abmelden beendet die Sitzung und ihr Cookie wirklich; hochgeladene Bilder und
   Paket-Vorschaubilder werden anhand ihres Inhalts geprüft; Aufrufe für Knotendaten (`ezjscnode`) und die
-  Registrierung können eine Policy verlangen; ein Konto pro Login, mit einem Bericht über Duplikate, bevor der
+  Registrierung können eine Richtlinie verlangen; ein Konto pro Login, mit einem Bericht über Duplikate, bevor der
   eindeutige Index angelegt wird.
 - **Für Redakteure**: ein Knopf Copy in der vollständigen Admin-Ansicht, ein verpflichtender Alternativtext für
   Bildfelder, getrimmte Textzeilenfelder, ein Fenster Locations, das versteckte Orte versteckt hält, versteckte
@@ -838,7 +838,7 @@ Insgesamt 36 Funktionen (L01 bis L36), jede mit ihren Tests.
 
 Auf einer bestehenden Website ändert sich nichts, solange Sie es nicht einschalten, außer reinen Fehlerkorrekturen,
 den neuen Log-Einstellungen und Warnungen, dem Knopf Copy und den Sicherheitsprüfungen für das Abmelden und das
-Hochladen von Bildern. Neue Installationen beginnen außerdem mit den Policies für Knotendaten und Registrierung, dem
+Hochladen von Bildern. Neue Installationen beginnen außerdem mit den Richtlinien für Knotendaten und Registrierung, dem
 eindeutigen Login-Index und den Steuerelementen für Custom Tags. Der Rest ist jeweils eine Einstellung in einer
 Override-Datei, zum Beispiel:
 

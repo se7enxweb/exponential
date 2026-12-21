@@ -12,7 +12,7 @@ generated: exp:help:examples
 
 Die ausgelieferten Einstellungen von `settings/secrets.ini`: 1 Blöcke, 2 Einstellungen.
 
-> Der Secret-Store des Kernels: Passwörter, Tokens und API-Schlüssel der Werkzeuge (Verbindungen von Datentabellen, Importquellen,  
+> Der Geheimnisspeicher des Kernels: Passwörter, Tokens und API-Schlüssel der Werkzeuge (Verbindungen von Datentabellen, Importquellen,  
 > entfernte Server), verschlüsselt in der Tabelle exp\_secret gespeichert. Ein Werkzeug behält den NAMEN eines Secrets, nie seinen Wert.  
 > Siehe doc/eng-us/features/6.0/secret-store.md. Die Administration: Setup > Secrets (Modul secrets, Richtlinie  
 > secrets/manage); sie zeigt nur Namen.  

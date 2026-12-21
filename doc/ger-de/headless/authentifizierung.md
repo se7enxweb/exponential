@@ -276,7 +276,7 @@ in der Administration. Automatisieren Sie die Erinnerung: `exp:graphql:keys --li
 Ablaufdatum jedes Schlüssels.
 
 Das Rotieren des geheimen Schlüssels der Installation (`EXP_SECRET_KEY` oder `var/secrets/exp_secret.key`) berührt
-API-Schlüssel **nicht**; es beendet jedes Vorschau-Token und jedes im Secret Store gespeicherte Geheimnis
+API-Schlüssel **nicht**; es beendet jedes Vorschau-Token und jedes im Geheimnisspeicher gespeicherte Geheimnis
 (Signaturgeheimnisse von Webhooks eingeschlossen).
 
 ## Schlüssel widerrufen und auf Vorfälle reagieren

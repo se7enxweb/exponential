@@ -27,7 +27,7 @@ Bearbeiten Sie `settings/cronjob.ini` nie selbst: Ein Update ersetzt die Datei. 
 > Benachrichtigungen für gespeicherte Suchen der API-Gruppe search: neue Treffer werden zu einer Benutzerbenachrichtigung (rest.ini \[SearchApiSettings\]  
 > SavedSearchAlerts; nichts, solange es ausgeschaltet ist, der Standard; doc/eng-us/headless/search.md)  
 > Benutzer-Auditprotokoll: Zeilen werden nach audit.ini \[UserAuditSettings\] RetentionDays entfernt (doc/eng-us/features/6.0/user-audit.md)  
-> Als Inhalt gepflegte Hilfe: alte Antworten auf "Was this helpful?" werden nach exphelp.ini \[ContentSettings\] FeedbackKeepDays entfernt,  
+> Als Inhalt gepflegte Hilfe: alte Antworten auf "War das hilfreich?" werden nach exphelp.ini \[ContentSettings\] FeedbackKeepDays entfernt,  
 > und mit gesetztem DitaHistoryDirectory wird der DITA-Export der Hilfe in git festgehalten (doc/eng-us/features/6.0/help-content.md)  
 
 Standard: eine Liste mit 9: `basket_cleanup.php`, `directuploadcleanup.php`, `linkcheck.php`, `mailpreferences.php`, `usersessions.php`, `accountdeletions.php`, `searchalerts.php`, `useraudit.php`, `exphelp.php`.

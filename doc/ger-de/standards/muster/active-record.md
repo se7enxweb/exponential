@@ -417,7 +417,7 @@ Eine Klasse, deren Objekte Zeilen einer Datenbanktabelle sind: Sie beschreibt di
 
 | Klasse | Art | Datei | Beschreibung | Erweiterungspunkt |
 | --- | --- | --- | --- | --- |
-| `expSecret` | class extends eZPersistentObject | `kernel/classes/secrets/expsecret.php:18` | Ein Geheimnis des Secret-Stores des Kernels (Tabelle exp_secret): sein Name, das Tool, zu dem es gehört (Scope), eine Beschreibung und sein mit XCh verschlüsselter Wert… | – |
+| `expSecret` | class extends eZPersistentObject | `kernel/classes/secrets/expsecret.php:18` | Ein Geheimnis des Geheimnisspeichers des Kernels (Tabelle exp_secret): sein Name, das Tool, zu dem es gehört (Scope), eine Beschreibung und sein mit XCh verschlüsselter Wert… | – |
 
 ### kernel/classes/subitems (2)
 

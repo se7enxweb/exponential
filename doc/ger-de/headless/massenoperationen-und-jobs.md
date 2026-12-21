@@ -85,11 +85,11 @@ Administration oder die Konsole) seinen Fortschritt ins Ereignisjournal:
 Jedes trägt `data`: `jobId`, `type`, `state`, `done`, `total`, `percent` und `source` (`content`): IDs, Zustände und
 Zahlen, nie Parameter oder Ergebnisse. Sie werden sofort geschrieben, nicht erst am Ende des Workers, so dass ein
 Client, der `eventsFeed` (Bereich `events`), einer Subscription oder einem Webhook folgt, den Job laufen sieht. Wer sie
-hört: die Policy `content/jobs`. Wo niemand zuhört oder der Bereich aus ist, wird nichts vermerkt.
+hört: die Richtlinie `content/jobs`. Wo niemand zuhört oder der Bereich aus ist, wird nichts vermerkt.
 
 ## Migrationen
 
-Der Bereich `migration` (`EnabledSetList[]=migration`, Policy `migration/read`, nie für eine öffentliche Anfrage)
+Der Bereich `migration` (`EnabledSetList[]=migration`, Richtlinie `migration/read`, nie für eine öffentliche Anfrage)
 bringt den Stand der Migrationen in den Vertrag. Er übernimmt die GraphQL-Felder, die der Kernel von Hand definiert
 hatte, unter denselben Namen, Argumenten, Vorgaben und Typen, so dass GraphQL-Clients weiterarbeiten, und ergänzt REST:
 

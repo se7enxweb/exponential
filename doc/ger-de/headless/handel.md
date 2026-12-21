@@ -64,7 +64,7 @@ OpenAPI-Dokument hat für jeden Status eine Antwort mit ihren Codes, und generie
 Warenkorb-Operationen, die einen Warenkorb ändern oder auschecken, teilen die Probleme des Warenkorbs der Anfrage: 401 `basket_token_invalid` (ein gefälschtes Token),
 401 `basket_token_required` (ein anonymer Aufruf ohne Token), 403 `form_token` (eine Änderung am Web-Warenkorb der
 Sitzung ohne ihr Formular-Token), 404 `basket_gone` (abgelaufen, ausgecheckt oder noch
-keiner), 503 `unavailable` (kein Secret Store für die Tokens). `commerce.basket.get` antwortet weder mit 401
+keiner), 503 `unavailable` (kein Geheimnisspeicher für die Tokens). `commerce.basket.get` antwortet weder mit 401
 `basket_token_required` noch mit 404 `basket_gone`: Ohne Token, oder für einen angemeldeten Benutzer ohne Warenkorb,
 antwortet es mit einem leeren Warenkorb. Jede Operation antwortet mit 422 `invalid` auf eine
 Eingabe, die ihr Schema verletzt, und mit 401 `unauthorized`, wenn ihre Richtlinie einen angemeldeten Benutzer braucht.

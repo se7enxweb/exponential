@@ -71,7 +71,7 @@ Seiten werden nie zwischengespeichert.
 
 - Exponential mit den GraphQL-Kontoformularen (`SchemaExtensionList[]=expGraphQLAccountFormsExtension` in
   `graphql.ini`) und, für den Warenkorb, dem Bereich commerce.
-- Für die Anmeldeseite die Policy `graphql/query` für die Rolle Anonymous im Siteaccess.
+- Für die Anmeldeseite die Richtlinie `graphql/query` für die Rolle Anonymous im Siteaccess.
 - Der Request Shield lässt die signierten Aufrufe des Dienstes durch; die Regel, die die eigenen Aufrufe des Browsers
   brauchen, steht unter [Inline-Bearbeitung](inline-bearbeitung.md).
 

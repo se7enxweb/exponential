@@ -68,7 +68,7 @@ derselben Regel.
 
 ## Berechtigungen
 
-| Operation | Policy | Öffentliche Anfrage |
+| Operation | Richtlinie | Öffentliche Anfrage |
 |---|---|---|
 | alle | `collaboration/*` (das Kollaborationsmodul: seine Seiten haben keine eigene Funktion); die Änderungen brauchen zusätzlich den Scope `edit` eines API-Schlüssels | nie (intern) |
 
