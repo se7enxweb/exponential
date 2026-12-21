@@ -29029,7 +29029,7 @@ b4970742c34f13ab1cdc4424eb9d377a  lib/ezutils/classes/ezfunctionhandler.php
 7ea66807a1ccec471cf87a6119e1517d  lib/ezutils/classes/ezhttpfile.php
 ade8ed27f82b48d12a872236bc046e64  lib/ezutils/classes/ezhttppersistence.php
 1e89e31daecfee526b4023f1a7b933b8  lib/ezutils/classes/ezhttptool.php
-7ee1629c7beeaadd098e0f027daba88f  lib/ezutils/classes/ezini.php
+6568e95def8c1cfa9ce106b87ca990c0  lib/ezutils/classes/ezini.php
 6d5c6eca557126e6176f4f537017ea09  lib/ezutils/classes/ezinputvalidator.php
 5a862dffb5e227bcbdf8a6ed57c55a8c  lib/ezutils/classes/ezintegervalidator.php
 00a2ce1b3590db69fd081227cdb66bab  lib/ezutils/classes/ezmail.php
@@ -34113,3 +34113,5 @@ dfffb445b7cfbeb1fd8f4d3c54990360  kernel/private/rest/classes/status/oauth_json.
 8af3276f5fe5d20e704f4ae32a60e9cc  tests/tests/kernel/private/oauth/expOAuthJsonErrorTest.php
 0c4b4b287141057526048dac3b8b8218  tests/tests/kernel/private/oauth/expOAuthOpenIDConnectSchemaTest.php
 2d9df568194202c98306c9d132220faf  tests/tests/kernel/private/oauth/expOAuthOpenIDConnectTest.php
+649f881da8e96405654ee526d74ca64b  doc/changelogs/6.0/unreleased/ezini-instance-recursion-guard.md
+25ff0e85164f6985eafdc9240eb547b9  tests/tests/lib/ezutils/eZINIInstanceReentryTest.php
