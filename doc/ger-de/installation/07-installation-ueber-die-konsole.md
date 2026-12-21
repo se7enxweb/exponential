@@ -64,9 +64,8 @@ php bin/php/console exp:install --dry-run
 php bin/php/install.php --dry-run
 ```
 
-Viele Installationen legen im Wurzelverzeichnis eine Verknüpfung an, `ln -s bin/php/console console`; danach ist
-`./console exp:install --apply` derselbe Befehl. Die Verknüpfung gehört nicht zu den ausgelieferten Dateien; legen Sie sie
-selbst an, wenn Sie sie möchten. Führen Sie die Konsole im Wurzelverzeichnis der Installation aus, also in dem
+Die Abkürzung `./console` im Wurzelverzeichnis startet `bin/php/console`, sodass `./console exp:install --apply`
+derselbe Befehl ist. Führen Sie die Konsole im Wurzelverzeichnis der Installation aus, also in dem
 Verzeichnis, das `index.php` enthält. Mehr dazu: [Die Konsole](../bc/6.0/konsole.md).
 
 ## 7.2 Was `exp:install` tut

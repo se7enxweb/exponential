@@ -8,8 +8,8 @@ and fast. It assumes a working, configured installation from [Installing Exponen
 the page with the full detail, so this page stays the map and the deeper pages stay the reference.
 
 Every command is run from the installation root: the directory that holds `index.php`, `autoload.php`, `bin/` and
-`settings/`. The command console is `bin/php/console`; many installations add the shortcut `./console`
-(`ln -s bin/php/console console`). When you run a script as `root`, add `--allow-root-user`; the script says so when
+`settings/`. The command console is `bin/php/console`; the shortcut `./console` in the root
+runs it. When you run a script as `root`, add `--allow-root-user`; the script says so when
 it is needed. The examples use `https://example.com` for the installation and `site` for its public siteaccess.
 
 > **An integration is a user.** Every way in runs as a user of the installation, and that user's roles and policies

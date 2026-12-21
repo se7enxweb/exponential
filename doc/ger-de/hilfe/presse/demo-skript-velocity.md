@@ -60,8 +60,7 @@ des Control Panels über die Befehlszeile, damit das Passwort nie auf dem Bildsc
 | 5:45 | Terminal | `./console exp:velocity cache clear --apply` | „Nach einer Änderung an einem Template oder Stylesheet leert dies jeden Cache.“ |
 | 6:30 | Titelkarte | | Geschwindigkeit, wie unten. Dann: „Die Befehle und die Methode sind unten verlinkt.“ |
 
-`./console` ist eine Verknüpfung, die Sie mit `ln -s bin/php/console console` anlegen; ohne sie tippen Sie
-`php bin/php/console`.
+`./console` ist die Abkürzung für `php bin/php/console`; beides funktioniert.
 
 ## Über Geschwindigkeit sprechen
 

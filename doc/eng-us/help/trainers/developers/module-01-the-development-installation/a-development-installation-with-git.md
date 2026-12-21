@@ -68,8 +68,8 @@ and [7. The console install](../../../../install/07-console-install.md).
 [7.3 Options](../../../../install/07-console-install.md#73-options). SQLite needs no database server, which keeps a
 classroom simple.
 
-**Why `./console`?** Many developers make a link, `ln -s bin/php/console console`. It is not part of the
-distributed files; this course writes `php bin/php/console` in full.
+**Why `./console`?** It is the shortcut for `php bin/php/console` in the installation root; this course writes
+`php bin/php/console` in full.
 
 ### Pitfalls
 

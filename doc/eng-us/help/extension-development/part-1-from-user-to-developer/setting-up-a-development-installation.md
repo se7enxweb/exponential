@@ -64,7 +64,6 @@ in [The console install](../../../install/07-console-install.md).
 Many developers add a shortcut so that `./console` works from the root:
 
 ```bash
-ln -s bin/php/console console
 ./console list | head
 ```
 

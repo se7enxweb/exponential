@@ -59,7 +59,7 @@ password never appears on screen ([Velocity control panel](../../features/6.0/ve
 | 5:45 | Terminal | `./console exp:velocity cache clear --apply` | "After a template or stylesheet change, this clears every cache." |
 | 6:30 | Title card | | Speed, as below. Then: "The commands and the method are linked below." |
 
-`./console` is a shortcut you create with `ln -s bin/php/console console`; without it, type `php bin/php/console`.
+`./console` is the shortcut for `php bin/php/console`; both work.
 
 ## Talking about speed
 

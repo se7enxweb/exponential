@@ -46,8 +46,8 @@ php bin/php/console --version
 Expected: the first line reads `console (Exponential) 6.0.15stable` (or the version you installed). Write it in your
 [study journal](keeping-a-study-journal.md).
 
-The console is `bin/php/console`. Many installations add a shortcut in the root (`ln -s bin/php/console console`),
-so that `./console` and `php bin/php/console` are the same program ([Installing Exponential 6.0](../../INSTALL.md)).
+The console is `bin/php/console`. The shortcut `./console` in the root runs it, so `./console` and
+`php bin/php/console` are the same program ([Installing Exponential 6.0](../../INSTALL.md)).
 This folder writes `php bin/php/console`, which works everywhere. For the developer path, get the files as Git
 clones instead: [Installing from Git clones for study](installing-from-git-clones-for-study.md).
 

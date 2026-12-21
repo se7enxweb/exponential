@@ -72,8 +72,8 @@ keins.
 [7.3 Optionen](../../../../installation/07-installation-ueber-die-konsole.md#73-optionen). SQLite braucht keinen Datenbankserver, was einen
 Schulungsraum einfach hält.
 
-**Warum `./console`?** Viele Entwickler legen einen Link an, `ln -s bin/php/console console`. Er gehört nicht zu den
-ausgelieferten Dateien; dieser Kurs schreibt `php bin/php/console` vollständig aus.
+**Warum `./console`?** Es ist die Abkürzung für `php bin/php/console` im Wurzelverzeichnis der Installation; dieser
+Kurs schreibt `php bin/php/console` vollständig aus.
 
 ### Stolperfallen
 

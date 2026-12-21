@@ -46,8 +46,8 @@ php bin/php/console --version
 Erwartet: Die erste Zeile lautet `console (Exponential) 6.0.15stable` (oder die Version, die Sie installiert haben).
 Schreiben Sie sie in Ihr [Lerntagebuch](ein-lerntagebuch-fuehren.md).
 
-Die Konsole ist `bin/php/console`. Viele Installationen legen im Wurzelverzeichnis eine Abkürzung an
-(`ln -s bin/php/console console`), sodass `./console` und `php bin/php/console` dasselbe Programm sind
+Die Konsole ist `bin/php/console`. Die Abkürzung `./console` im Wurzelverzeichnis startet sie, sodass
+`./console` und `php bin/php/console` dasselbe Programm sind
 ([Exponential 6.0 installieren](../../INSTALL.md)). Dieser Ordner schreibt `php bin/php/console`, was überall
 funktioniert. Für den Entwicklerpfad holen Sie die Dateien stattdessen als Git-Klone:
 [Aus Git-Klonen zum Lernen installieren](aus-git-klonen-zum-lernen-installieren.md).

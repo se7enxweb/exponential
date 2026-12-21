@@ -22,9 +22,8 @@ nach der Installation finden Sie unter [Erste Schritte](anleitungen/erste-schrit
 > **Unter LiteSpeed oder OpenLiteSpeed** kann zusätzlich der Seiten-Cache des Servers anonyme Besucher und Crawler ohne PHP bedienen: [Seiten-Caching mit LiteSpeed und OpenLiteSpeed](anleitungen/seiten-cache-mit-litespeed.md).
 
 Jeder Befehl wird im Wurzelverzeichnis der Installation ausgeführt: dem Verzeichnis, das `index.php`, `autoload.php`,
-`bin/` und `settings/` enthält. Die Befehlskonsole ist `bin/php/console`. Viele Installationen legen im Wurzelverzeichnis
-eine Verknüpfung darauf an (`ln -s bin/php/console console`), sodass `./console` und `php bin/php/console` dasselbe
-Programm sind. Wenn Sie ein Skript als `root` ausführen, ergänzen Sie `--allow-root-user`; das Skript weist Sie darauf
+`bin/` und `settings/` enthält. Die Befehlskonsole ist `bin/php/console`, und die Abkürzung `./console` im
+Wurzelverzeichnis startet sie, sodass `./console` und `php bin/php/console` dasselbe Programm sind. Wenn Sie ein Skript als `root` ausführen, ergänzen Sie `--allow-root-user`; das Skript weist Sie darauf
 hin, wenn es nötig ist.
 
 > **Das vollständige Buch.** Diese Seite ist die Kurzanleitung. Zu jedem der folgenden Abschnitte gibt es ein Kapitel im

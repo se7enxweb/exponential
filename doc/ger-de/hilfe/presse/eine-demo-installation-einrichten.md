@@ -63,8 +63,8 @@ php bin/php/console exp:install --dry-run    # checks the configuration, install
 php bin/php/console exp:install --apply              # installs
 ```
 
-- Viele Installationen legen die Abkürzung `ln -s bin/php/console console` an, danach ist `./console exp:install --apply`
-  derselbe Befehl; die Abkürzung wird nicht mitgeliefert ([Die Installation über die Konsole](../../installation/07-installation-ueber-die-konsole.md)).
+- `./console exp:install --apply` ist derselbe Befehl: `./console` ist die mitgelieferte Abkürzung für
+  `php bin/php/console` ([Die Installation über die Konsole](../../installation/07-installation-ueber-die-konsole.md)).
 - Ohne Optionen ist der Administrator `admin` mit einem erzeugten Passwort aus 24 Zeichen, das in der Zusammenfassung
   ausgegeben und in `var/log/initial-admin-password` geschrieben wird. **Nehmen Sie diese Zusammenfassung nicht auf**:
   Sie zeigt das Passwort.

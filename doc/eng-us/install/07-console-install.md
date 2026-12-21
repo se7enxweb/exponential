@@ -58,8 +58,8 @@ php bin/php/console exp:install --dry-run
 php bin/php/install.php --dry-run
 ```
 
-Many installations add a shortcut in the root, `ln -s bin/php/console console`, after which `./console exp:install --apply`
-is the same command. The shortcut is not part of the distributed files; create it yourself if you want it. Run the
+The shortcut `./console` in the root runs `bin/php/console`, so `./console exp:install --apply` is the same command.
+Run the
 console from the installation root, the directory that holds `index.php`. More:
 [The console](../bc/6.0/console.md).
 

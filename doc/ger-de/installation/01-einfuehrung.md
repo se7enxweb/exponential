@@ -353,8 +353,8 @@ php bin/php/kickstarter.php run --dry-run
 ```
 
 Shell-Skripte in `bin/shell/` sind die Befehle `shell:<name>`, und Extensions fügen eigene unter
-`ext:<extension>:` hinzu. Viele Installationen legen eine Verknüpfung im Wurzelverzeichnis an
-(`ln -s bin/php/console console`), wonach `./console` dasselbe Programm ist. `php bin/php/console list` listet jeden
+`ext:<extension>:` hinzu. Die Abkürzung `./console` im
+Wurzelverzeichnis ist dasselbe Programm. `php bin/php/console list` listet jeden
 Befehl auf; `php bin/php/console help <command>` erklärt einen. Siehe [Konsole](../bc/6.0/konsole.md).
 
 **Ausführen als root.** Die meisten Kommandozeilenskripte verweigern die Ausführung als Betriebssystembenutzer

@@ -334,8 +334,7 @@ php bin/php/kickstarter.php run --dry-run
 ```
 
 Shell scripts in `bin/shell/` are the commands `shell:<name>`, and extensions add their own under `ext:<extension>:`.
-Many installations add a shortcut in the root (`ln -s bin/php/console console`), after which `./console` is the same
-program. `php bin/php/console list` lists every command; `php bin/php/console help <command>` explains one. See
+The shortcut `./console` in the root is the same program. `php bin/php/console list` lists every command; `php bin/php/console help <command>` explains one. See
 [Console](../bc/6.0/console.md).
 
 **Running as root.** Most command line scripts refuse to run as the operating system user `root`. They stop with
