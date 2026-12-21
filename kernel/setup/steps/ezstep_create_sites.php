@@ -1890,15 +1890,13 @@ language_locale='eng-GB'";
         // The image editor: expimageeditor (admin4), not ezie. Both replace the same include of admin4's image edit
         // template and only one wins, so the wizard activates one. ezie stays installed by composer.json: a site
         // package that lists it (sevenx_multisite) still activates it for the classic admin designs.
-        // sevenx_smarty (composer.json requires it) is the Smarty extension. On this kernel it adds no classes: the
-        // engine is lib/smarty, and .autoloadignore keeps the generator away from the extension's directory.
         // exp_proxy_purge (composer.json requires it) purges Varnish, nginx and CDNs when content changes. Its own
         // default is [GeneralSettings] Enabled=disabled with no Drivers[]: active, it sends, collects and queues
         // nothing until the administrator names a driver and its servers and switches it on.
         foreach (
             array(
                 'expimageeditor', 'ezodf', self::restApiExtension(), 'ezmultiupload', 'eztags',
-                'ezautosave', 'ezownerchange', 'sevenx_smarty', 'exp_proxy_purge', 'ez_network', 'ez_network_demo'
+                'ezautosave', 'ezownerchange', 'exp_proxy_purge', 'ez_network', 'ez_network_demo'
             ) as $extension
         )
         {

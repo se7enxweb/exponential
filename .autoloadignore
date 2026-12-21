@@ -31,11 +31,6 @@ var
 # ezpContentPublishingBehaviour) became kernel overrides and hid the kernel's newer methods
 # ("No method 'fetchViewBookmark' in class 'eZContentFunctionCollection'").
 extension/nxc_powercontent/modules
-#
-# sevenx_smarty is the Smarty extension, installed by default (composer.json). Its engine is lib/smarty in this
-# kernel (same class names), so the generator must never map a copy of it from the extension: with this entry the
-# kernel's classes are the only ones, whatever a release of the extension ships for installations without lib/smarty.
-extension/sevenx_smarty
 
 # exp_request_shield (in the default installation) bundles request-shield as single files in lib/requestshield/,
 # once for PHP 8 and once downgraded for PHP 7.4 (php74/): both declare the same classes, so walking them maps every
