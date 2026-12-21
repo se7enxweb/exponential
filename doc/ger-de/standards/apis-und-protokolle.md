@@ -114,7 +114,9 @@ signiertes JWT) und ein Userinfo-Endpunkt teilen dem Client mit, wer sich angeme
 
 ### Wie Exponential es erfüllt
 
-Der Kernel hat weder einen OpenID-Connect-Provider noch einen OpenID-Connect-Client. Die Extension
+Seit Exponential 6.0.15 (in Entwicklung) ist der OAuth-2.0-Autorisierungsserver des Kernels ein
+OpenID-Connect-Provider: Discovery, signierte ID-Tokens, JWKS mit Schlüsselrotation, Userinfo und Abmeldung
+([OpenID Connect](../headless/openid-connect.md)). Einen OpenID-Connect-Client hat der Kernel nicht. Die Extension
 `sevenx_authentication_2fa`, die die Wurzel-`composer.json` verlangt (`~1.0.12`), fügt **Social Login** als
 OAuth-2.0-Client hinzu:
 
@@ -137,7 +139,8 @@ nur für seinen Userinfo-Endpunkt verwendet.
 - ID-Tokens werden weder angefordert noch validiert (keine Prüfung der JWT-Signatur, kein JWKS); die Identität stammt
   aus dem Userinfo-Aufruf.
 - Kein OpenID Connect Discovery (`/.well-known/openid-configuration`); die Endpunkte werden pro Provider konfiguriert.
-- Exponential kann nicht als OpenID-Connect-Provider für andere Anwendungen auftreten.
+- Diese Lücken betreffen die Client-Seite. Als Provider für andere Anwendungen veröffentlicht Exponential 6.0.15
+  Discovery und JWKS und signiert ID-Tokens ([OpenID Connect](../headless/openid-connect.md)).
 
 ## REST über HTTP
 

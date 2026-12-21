@@ -19,7 +19,7 @@ Bearbeiten Sie `settings/smarty.ini` nie selbst: Ein Update ersetzt die Datei. S
 
 ## LibraryPath
 
-> Wo Smarty 5 liegt, wenn es nicht mit Composer (smarty/smarty ^5) im  
+> Wo Smarty 5 liegt, wenn es nicht mit Composer (smarty/smarty ^5.9.5) im  
 > vendor/ der Installation installiert ist: das Verzeichnis, das src/Smarty.php enthält, relativ zum  
 > Wurzelverzeichnis der Installation oder absolut. Leer: nur das Autoload von Composer.  
 

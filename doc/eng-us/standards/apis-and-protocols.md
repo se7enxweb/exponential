@@ -106,7 +106,10 @@ userinfo endpoint tell the client who signed in.
 
 ### How Exponential complies
 
-The kernel has no OpenID Connect provider and no OpenID Connect client. The `sevenx_authentication_2fa` extension,
+Since Exponential 6.0.15 (in development) the kernel's OAuth 2.0 authorization server is an OpenID Connect
+provider: discovery, signed ID tokens, JWKS with key rotation, userinfo and sign-out
+([OpenID Connect](../headless/openid-connect.md)). The kernel has no OpenID Connect client. The
+`sevenx_authentication_2fa` extension,
 which the root `composer.json` requires (`~1.0.12`), adds **social login** as an OAuth 2.0 client:
 
 - Base class `eZOAuthUser` (`extension/sevenx_authentication_2fa/classes/ezoauthuser.php`): the authorization code
@@ -127,7 +130,8 @@ its userinfo endpoint.
 
 - ID tokens are not requested or validated (no JWT signature check, no JWKS); identity comes from the userinfo call.
 - No OpenID Connect discovery (`/.well-known/openid-configuration`); endpoints are configured per provider.
-- Exponential cannot act as an OpenID Connect provider for other applications.
+- These gaps concern the client side. As a provider for other applications, Exponential 6.0.15 publishes
+  discovery and JWKS and signs ID tokens ([OpenID Connect](../headless/openid-connect.md)).
 
 ## REST over HTTP
 

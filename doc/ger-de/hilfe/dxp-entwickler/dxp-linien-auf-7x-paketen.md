@@ -32,9 +32,9 @@ in der Version seiner Linie.
 |---|---|---|---|---|---|---|
 | DXP v3.0 (Platform 6) | `6.0` | v6.0.0.2 | `~6.0.0.2` | 7x Synergy `~8.2.4` | 8.4 bis 8.7 (getestet bis 8.6) | `se7enxweb/exponential-platform-dxp-skeleton` v3.0.0.1 (`^3.0`) |
 | DXP 5.x (Platform 5) | `5.x` | v0.0.0.8 | `5.x-dev` (wie das Skeleton) oder `~0.0.0.8` | 7x Synergy 7.4 | 8.3 bis 8.7 | `se7enxweb/exponential-platform-dxp-skeleton` v2.0.0.10 |
-| DXP 4.6 (Platform v4 OSS) | `4.6` | v4.6.33.1 | `~4.6.33.1` | 7x Synergy `~5.4.61` | 7.4 bis 8.7 (getestet 7.4 bis 8.6) | `se7enxweb/exponential-platform-v4x-dxp-skeleton` v1.0.0.6 |
-| DXP 3.3 | `3.3` | v3.3.44.2 | `~3.3.44.2` | 7x Synergy 5.4 | wie es die 3.3-Pakete verlangen | `se7enxweb/oss` 3.3 (v3.3.0.8) ist die Referenzkopie |
-| DXP 2.5 | `2.5` | v2.5.32.2 | `~2.5.32.2` | 7x Synergy `~3.4.62`, `se7enxweb/twig ^2.16.6` | 7.4 bis 8.5, ohne ignorierte Plattformanforderung | das Metapaket verlangen |
+| DXP 4.6 (Platform v4 OSS) | `4.6` | v4.6.33.1 | `~4.6.33.1` | 7x Synergy `~5.4.61` | 7.4 bis 8.7 (getestet 7.4 bis 8.6) | `se7enxweb/exponential-platform-v4x-dxp-skeleton` v1.0.0.7 |
+| DXP 3.3 | `3.3` | v3.3.44.4 | `~3.3.44.4` | 7x Synergy 5.4 | wie es die 3.3-Pakete verlangen | `se7enxweb/oss` 3.3 (v3.3.0.8) ist die Referenzkopie |
+| DXP 2.5 | `2.5` | v2.5.32.3 | `~2.5.32.3` | 7x Synergy `~3.4.62`, `se7enxweb/twig ^2.16.7` | 7.4 bis 8.5, ohne ignorierte Plattformanforderung | das Metapaket verlangen |
 | DXP 5.x mit Legacy Bridge | `5.x-LB` | v1.4.0.0 | `^1.4.0.0` | 7x Synergy 7.4.29 | wie DXP 5.x | die Grundlage von Exponential Platform Legacy 5.0.3.12 |
 | DXP 4.6 mit Legacy Bridge | `4.6.x-LB` (installiert als `1.2.x-dev`) | v1.2.0.0 | `~1.2.0.0` | 7x Synergy `~5.4.61` | 7.4 bis 8.7 | die Grundlage von Exponential Platform Legacy 4.6 |
 | DXP v3.0 mit Legacy Bridge | `6.x-LB` (installiert als `1.5.x-dev`) | v1.5.0.0 | `~1.5.0.0` | 7x Synergy 8.2 | 8.4 bis 8.7 | die Grundlage von Exponential Platform Legacy 6 |
