@@ -48,6 +48,11 @@ $def->properties['scope']->columnName   = 'scope';
 $def->properties['scope']->propertyName = 'scope';
 $def->properties['scope']->propertyType = ezcPersistentObjectProperty::PHP_TYPE_STRING;
 
+$def->properties['oidc_auth_time']               = new ezcPersistentObjectProperty();
+$def->properties['oidc_auth_time']->columnName   = 'oidc_auth_time';
+$def->properties['oidc_auth_time']->propertyName = 'oidc_auth_time';
+$def->properties['oidc_auth_time']->propertyType = ezcPersistentObjectProperty::PHP_TYPE_INT;
+
 return $def;
 
 ?>

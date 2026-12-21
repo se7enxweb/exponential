@@ -22,6 +22,13 @@ $ViewList['authorize'] = array(
     'script' => 'authorize.php',
 );
 
+// oauth/logout: the OpenID Connect end-session end point (RP-Initiated Logout). Open to everyone (site.ini
+// [RoleSettings] PolicyOmitList has oauth/logout): it signs out the user of the session, and asks first unless the
+// request carries an ID token of that user.
+$ViewList['logout'] = array(
+    'script' => 'logout.php',
+);
+
 // oauth/authorize: a signed in user may authorize an OAuth client to act on the user's behalf. The view checks it
 // itself (site.ini [RoleSettings] PolicyOmitList has oauth/authorize, so the login form can keep the request's GET
 // parameters), with expOAuthAuthorizePolicy. Limited by siteaccess like user/login.

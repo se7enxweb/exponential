@@ -242,9 +242,10 @@ class expOAuthPublicClientRulesTest extends PHPUnit\Framework\TestCase
         $this->assertSame( 'https://demo.example.com/api/auth/v1/oauth/token', $doc['token_endpoint'] );
         $this->assertSame( array( 'S256' ), $doc['code_challenge_methods_supported'] );
         $this->assertSame( array( 'authorization_code', 'refresh_token' ), $doc['grant_types_supported'] );
-        $this->assertSame( array( 'client_secret_post', 'none' ), $doc['token_endpoint_auth_methods_supported'] );
+        $this->assertSame( array( 'client_secret_basic', 'client_secret_post', 'none' ), $doc['token_endpoint_auth_methods_supported'] );
         $this->assertSame( array( 'code' ), $doc['response_types_supported'], 'the implicit grant is not advertised' );
-        $this->assertArrayNotHasKey( 'scopes_supported', $doc, 'an OAuth token cannot be narrowed to a scope' );
+        // the OpenID Connect scopes (6.0.15): they decide the ID token and userinfo, not the REST API rights
+        $this->assertSame( array( 'openid', 'profile', 'email' ), $doc['scopes_supported'] );
         $this->assertTrue( $doc['exp_pkce_required_for_public_clients'] );
         $this->assertSame( 'public', $doc['exp_refresh_token_reuse_detection'] );
 

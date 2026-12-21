@@ -2465,6 +2465,8 @@ CREATE TABLE ezprest_authcode (
     code_challenge_method character varying(10),
     expirytime bigint DEFAULT '0' NOT NULL,
     id character varying(200) DEFAULT ''::character varying NOT NULL,
+    oidc_auth_time bigint DEFAULT '0' NOT NULL,
+    oidc_nonce character varying(255),
     redirect_uri text,
     scope character varying(200),
     user_id integer DEFAULT 0 NOT NULL
@@ -2513,6 +2515,7 @@ CREATE TABLE ezprest_token (
     client_id character varying(200) DEFAULT ''::character varying NOT NULL,
     expirytime bigint DEFAULT '0' NOT NULL,
     id character varying(200) DEFAULT ''::character varying NOT NULL,
+    oidc_auth_time bigint DEFAULT '0' NOT NULL,
     refresh_token character varying(200) DEFAULT ''::character varying NOT NULL,
     scope character varying(200),
     user_id integer DEFAULT 0 NOT NULL

@@ -62885,6 +62885,49 @@ Bitte folgen Sie den Hinweisen in der Email, um Ihr Konto zu aktivieren.</transl
     </message>
 </context>
 <context>
+    <name>extension/oauth/logout</name>
+    <message>
+        <source>Sign out</source>
+        <translation>Abmelden</translation>
+    </message>
+    <message>
+        <source>The application %application_name% asks to sign you out of this website.</source>
+        <translation>Die Anwendung %application_name% möchte Sie von dieser Website abmelden.</translation>
+    </message>
+    <message>
+        <source>An application asks to sign you out of this website.</source>
+        <translation>Eine Anwendung möchte Sie von dieser Website abmelden.</translation>
+    </message>
+    <message>
+        <source>Stay signed in</source>
+        <translation>Angemeldet bleiben</translation>
+    </message>
+    <message>
+        <source>You are still signed in to this website.</source>
+        <translation>Sie sind weiterhin an dieser Website angemeldet.</translation>
+    </message>
+    <message>
+        <source>You are signed out of this website.</source>
+        <translation>Sie sind von dieser Website abgemeldet.</translation>
+    </message>
+    <message>
+        <source>The sign-out request names an ID token that this site did not issue.</source>
+        <translation>Die Abmeldeanfrage nennt ein ID-Token, das diese Site nicht ausgestellt hat.</translation>
+    </message>
+    <message>
+        <source>The sign-out request names two different applications.</source>
+        <translation>Die Abmeldeanfrage nennt zwei verschiedene Anwendungen.</translation>
+    </message>
+    <message>
+        <source>The application of the sign-out request is not known.</source>
+        <translation>Die Anwendung der Abmeldeanfrage ist nicht bekannt.</translation>
+    </message>
+    <message>
+        <source>The address to return to is not one of the application&apos;s registered addresses.</source>
+        <translation>Die Rücksprungadresse ist keine der registrierten Adressen der Anwendung.</translation>
+    </message>
+</context>
+<context>
     <name>extension/oauthadmin</name>
     <message>
         <source>New REST application</source>
