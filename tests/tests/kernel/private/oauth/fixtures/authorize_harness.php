@@ -12,7 +12,9 @@
  * ({"accessWord": ...}; without it the view stops at "login"), "siteaccess" (the current siteaccess name) and
  * "requirePolicy" (rest.ini [OAuthSettings] AuthorizeRequiresPolicy; not set when missing), "ini" (other settings of
  * [OAuthSettings], name => value) and "authorized" (true: the user has authorized the client, so the view issues the
- * code or token; the stored object is returned as "saved"). "public-client" is a known client without a secret; the
+ * code or token; the stored object is returned as "saved"). "anonymous": the request has no signed in user, and the view
+ * goes on (prompt=none answers it; otherwise the sign-in form is reported as "login"). "session": the session variables
+ * (expAuthTime, the time the user signed in, for prompt=login and max_age). "public-client" is a known client without a secret; the
  * authorization form is reported as "consent" (a public client sees it on every sign-in).
  *
  * @copyright Copyright (C) 1998 - 2026 Exponential Foundation and 7x; All rights reserved.
@@ -24,6 +26,7 @@ $request = json_decode( $argv[1], true );
 $_GET = isset( $request['get'] ) ? $request['get'] : array();
 $_POST = isset( $request['post'] ) ? $request['post'] : array();
 $GLOBALS['harnessRequest'] = $request;
+$_SERVER['REQUEST_URI'] = '/oauth/authorize?' . http_build_query( $_GET );
 $GLOBALS['harnessSession'] = isset( $request['session'] ) ? $request['session'] : array();
 if ( isset( $request['siteaccess'] ) )
     $GLOBALS['eZCurrentAccess'] = array( 'name' => $request['siteaccess'] );
@@ -114,13 +117,13 @@ class ezpRestClient
 
 class ezpRestToken
 {
-    public $id, $refresh_token, $client_id, $user_id, $expirytime, $scope;
+    public $id, $refresh_token, $client_id, $user_id, $expirytime, $scope, $oidc_auth_time = 0, $nonce;
     public static function generateToken( $vary ) { return 'harness-code'; }
 }
 
 class ezpRestAuthcode
 {
-    public $id, $client_id, $user_id, $expirytime, $scope, $code_challenge, $code_challenge_method, $redirect_uri;
+    public $id, $client_id, $user_id, $expirytime, $scope, $code_challenge, $code_challenge_method, $redirect_uri, $oidc_nonce, $oidc_auth_time = 0;
 }
 
 class ezcPersistentSessionInstance
@@ -139,9 +142,18 @@ class eZTemplate
     public function setVariable( $name, $value, $namespace = false ) { $GLOBALS['harnessTemplate'][$name] = $value; }
     public function fetch( $uri )
     {
+        // the sign-in form: an anonymous request ("anonymous"), or a user signed out by prompt=login or max_age
+        if ( $uri === 'design:user/login.tpl' )
+            harnessResult( array( 'reached' => 'login', 'loggedOut' => !empty( $GLOBALS['harnessLoggedOut'] ), 'session' => $GLOBALS['harnessSession'] ) );
         harnessResult( array( 'reached' => 'consent', 'nonce' => $GLOBALS['harnessTemplate']['httpParameters']['ConsentNonce'],
-                              'target' => $GLOBALS['harnessTemplate']['redirect_target'], 'session' => $GLOBALS['harnessSession'] ) );
+                              'target' => $GLOBALS['harnessTemplate']['redirect_target'], 'session' => $GLOBALS['harnessSession'],
+                              'parameters' => $GLOBALS['harnessTemplate']['httpParameters'] ) );
     }
+}
+
+class eZSys
+{
+    public static function indexDir() { return ''; }
 }
 
 class ezpI18n
@@ -158,11 +170,13 @@ class eZUser
 {
     public static function currentUser()
     {
-        if ( !isset( $GLOBALS['harnessRequest']['user'] ) )
+        if ( !isset( $GLOBALS['harnessRequest']['user'] ) && empty( $GLOBALS['harnessRequest']['anonymous'] ) )
             harnessResult( array( 'reached' => 'login' ) );
         return new self();
     }
-    public function isRegistered() { return true; }
+    public function isRegistered() { return empty( $GLOBALS['harnessLoggedOut'] ) && empty( $GLOBALS['harnessRequest']['anonymous'] ); }
+    // prompt=login: the view signs the user out and shows the sign-in form
+    public static function logoutCurrent() { $GLOBALS['harnessLoggedOut'] = true; unset( $GLOBALS['harnessSession']['expAuthTime'] ); }
     public function attribute( $name ) { return 14; }
     public function hasAccessTo( $module, $function )
     {
@@ -179,6 +193,8 @@ require_once dirname( __DIR__, 6 ) . '/kernel/private/rest/classes/oauth/server_
 require_once dirname( __DIR__, 6 ) . '/kernel/private/rest/classes/oauth/refresh_rotation.php';
 require_once dirname( __DIR__, 6 ) . '/kernel/private/rest/classes/oauth/client_policy.php';
 require_once dirname( __DIR__, 6 ) . '/kernel/private/rest/classes/oauth/redirect_uri.php';
+require_once dirname( __DIR__, 6 ) . '/kernel/private/rest/classes/oauth/jwt.php';
+require_once dirname( __DIR__, 6 ) . '/kernel/private/rest/classes/oauth/openid_connect.php';
 
 $Params = array( 'Module' => null );
 require dirname( __DIR__, 6 ) . '/kernel/private/modules/oauth/authorize.php';

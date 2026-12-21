@@ -60,6 +60,16 @@ CREATE TABLE IF NOT EXISTS ezprest_token_rotated (
   PRIMARY KEY (id)
 );
 CREATE INDEX IF NOT EXISTS idx_ezprest_token_rotated_token_rotated_expirytime ON ezprest_token_rotated ( expirytime );
+--
+-- OpenID Connect (6.0.15, doc/eng-us/headless/openid-connect.md): ezprest_authcode.oidc_nonce, the nonce of the
+-- authorization request that the ID token repeats; ezprest_authcode.oidc_auth_time and ezprest_token.oidc_auth_time,
+-- when the user signed in (the auth_time claim, carried to every refresh). Without them no authorization code and
+-- no token can be stored.
+-- Run once; a second run stops at "duplicate column name", which means the columns are there.
+--
+ALTER TABLE ezprest_authcode ADD COLUMN oidc_auth_time integer NOT NULL DEFAULT '0';
+ALTER TABLE ezprest_authcode ADD COLUMN oidc_nonce varchar(255) DEFAULT NULL;
+ALTER TABLE ezprest_token ADD COLUMN oidc_auth_time integer NOT NULL DEFAULT '0';
 
 --
 -- An index on ezcontentobject_trash.trashed_by: the trash view counts the

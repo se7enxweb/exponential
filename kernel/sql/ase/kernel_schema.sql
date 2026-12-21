@@ -1327,6 +1327,8 @@ CREATE TABLE ezprest_authcode (
   code_challenge_method UNIVARCHAR(10) NULL,
   expirytime BIGINT DEFAULT 0 NOT NULL,
   id UNIVARCHAR(200) DEFAULT '' NOT NULL,
+  oidc_auth_time BIGINT DEFAULT 0 NOT NULL,
+  oidc_nonce UNIVARCHAR(255) NULL,
   redirect_uri UNITEXT NULL,
   scope UNIVARCHAR(200) NULL,
   user_id INT DEFAULT 0 NOT NULL
@@ -1372,6 +1374,7 @@ CREATE TABLE ezprest_token (
   client_id UNIVARCHAR(200) DEFAULT '' NOT NULL,
   expirytime BIGINT DEFAULT 0 NOT NULL,
   id UNIVARCHAR(200) DEFAULT '' NOT NULL,
+  oidc_auth_time BIGINT DEFAULT 0 NOT NULL,
   refresh_token UNIVARCHAR(200) DEFAULT '' NOT NULL,
   scope UNIVARCHAR(200) NULL,
   user_id INT DEFAULT 0 NOT NULL

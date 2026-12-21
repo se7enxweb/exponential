@@ -11,6 +11,10 @@
  * @param string $_GET[code_challenge] PKCE challenge (RFC 7636), stored with the authorization code (optional unless
  *                                     rest.ini [OAuthSettings] requires PKCE for the client)
  * @param string $_GET[code_challenge_method] S256, or plain when AllowPlainPkce is enabled
+ * @param string $_GET[nonce] OpenID Connect: a value the ID token repeats (with the scope openid)
+ * @param string $_GET[prompt] OpenID Connect: none (no page: login_required or consent_required instead), login or
+ *                             select_account (sign in again), consent (ask again)
+ * @param string $_GET[max_age] OpenID Connect: the oldest sign-in accepted, in seconds
  *
  * @copyright Copyright (C) 1998 - 2026 Exponential Foundation and 7x; All rights reserved.
  * @copyright Copyright (C) eZ Systems AS. All rights reserved.
@@ -238,10 +242,66 @@ if ( $pResponseType === 'token' && !expOAuthClientPolicy::responseTypeAllowed( $
 // Scope
 $pScope = expModuleViewOauthAuthorizeGetHTTPVariable( 'scope' );
 
+// OpenID Connect (expOpenIDConnect): the scope openid asks for an ID token. The granted scope (openid, profile, email;
+// unknown scopes are left out) is stored with the code and the tokens. nonce is repeated in the ID token; prompt and
+// max_age decide whether the user signs in (again) or sees the consent page. prompt and max_age come from the request
+// and are not carried through the consent form: its POST is the answer to a page they already allowed.
+$oidcEnabled = expOpenIDConnect::enabled( $restINI );
+$pGrantedScope = expOpenIDConnect::grantedScope( $pScope, $oidcEnabled );
+$pOpenID = expOpenIDConnect::hasScope( $pGrantedScope, expOpenIDConnect::SCOPE_OPENID );
+$pNonce = null;
+$pPrompt = array();
+$pMaxAge = null;
+if ( $pOpenID )
+{
+    try
+    {
+        $pNonce = expOpenIDConnect::nonce( expModuleViewOauthAuthorizeGetHTTPVariable( 'nonce' ) );
+        $pPrompt = expOpenIDConnect::prompt( expModuleViewOauthAuthorizeGetHTTPVariable( 'prompt' ) );
+        $pMaxAge = expOpenIDConnect::maxAge( expModuleViewOauthAuthorizeGetHTTPVariable( 'max_age' ) );
+    }
+    catch ( InvalidArgumentException $e )
+    {
+        expModuleViewOauthAuthorizeError( $pRedirectUri, 'invalid_request', $e->getMessage(), $pState );
+    }
+    // the ID token comes from the token end point: OpenID Connect here is the authorization code flow only
+    if ( $pResponseType !== 'code' )
+        expModuleViewOauthAuthorizeError( $pRedirectUri, 'unsupported_response_type', 'OpenID Connect uses response_type=code', $pState );
+}
+
 // @todo The spec mentions (FIXME:chapter) throwing an error if the request has extra parameters. Check this.
 
 // authentication
 $user = eZUser::currentUser();
+
+// prompt=none: no page is shown; a user who is not signed in is sent back with login_required
+if ( in_array( 'none', $pPrompt, true ) && !$user->isRegistered() )
+{
+    expModuleViewOauthAuthorizeError( $pRedirectUri, 'login_required', null, $pState );
+}
+
+// prompt=login or select_account, and max_age: the user signs in again when the sign-in is older than the request
+// (or than max_age seconds). The time of the request is kept in the session, so the sign-in that follows satisfies it.
+if ( $pOpenID && $user->isRegistered() && ( $pMaxAge !== null || in_array( 'login', $pPrompt, true ) || in_array( 'select_account', $pPrompt, true ) ) )
+{
+    $loginKey = expOAuthConsent::key( $pClientId, $pRedirectUri, $pResponseType, $pScope, $pState,
+                                      $pCodeChallenge, $pCodeChallengeMethod, $pNonce === null ? false : $pNonce );
+    $now = time();
+    $requestedAt = in_array( 'login', $pPrompt, true ) || in_array( 'select_account', $pPrompt, true )
+                   ? expOpenIDConnect::loginRequestedAt( $http, $loginKey, $now ) : null;
+    if ( expOpenIDConnect::freshLoginNeeded( $pPrompt, $pMaxAge, expOpenIDConnect::sessionAuthTime( $http ), $now, $requestedAt ) )
+    {
+        if ( in_array( 'none', $pPrompt, true ) )
+            expModuleViewOauthAuthorizeError( $pRedirectUri, 'login_required', null, $pState );
+        // signed out, so the sign-in form below is shown; it comes back to this request
+        eZUser::logoutCurrent();
+        $user = eZUser::currentUser();
+    }
+    else
+    {
+        expOpenIDConnect::forgetLoginRequest( $http, $loginKey );
+    }
+}
 
 // login is like REALLY required here. But we can't use the standard policy check, as it won't redirect w/ GET parameters
 if ( !$user->isRegistered() )
@@ -276,17 +336,21 @@ if ( !expOAuthAuthorizePolicy::userMayAuthorize( $user, expOAuthAuthorizePolicy:
 // A public client is confirmed by the user on every sign-in (rest.ini [OAuthSettings] PublicClientConsent=always, the
 // default): its client_id is no secret and another application on the device can claim its redirect URI, so a code
 // is never handed out without the user seeing the request (RFC 8252, section 8.6).
-$consentEveryTime = expOAuthClientPolicy::consentEveryTime( $application, $restINI );
+$consentEveryTime = expOAuthClientPolicy::consentEveryTime( $application, $restINI ) || in_array( 'consent', $pPrompt, true );
 $alreadyAuthorized = $application->isAuthorizedByUser( $pScope, eZUser::currentUser() );
 if ( $consentEveryTime || !$alreadyAuthorized )
 {
+    // prompt=none: the consent page would have to be shown, so the client gets consent_required instead
+    if ( in_array( 'none', $pPrompt, true ) )
+        expModuleViewOauthAuthorizeError( $pRedirectUri, 'consent_required', null, $pState );
+
     $http = eZHTTPTool::instance();
     $granted = false;
     // the consent form is bound to this request by a one-time value kept in the session: an Authorize POST that did not
     // come from the form shown to this user for these parameters (a page of another site posting it) grants nothing
     // the same key for the shown form (this GET) and its Authorize POST, whatever the app left out (expOAuthConsent)
     $consentKey = expOAuthConsent::key( $pClientId, $pRedirectUri, $pResponseType, $pScope, $pState,
-                                        $pCodeChallenge, $pCodeChallengeMethod );
+                                        $pCodeChallenge, $pCodeChallengeMethod, $pNonce === null ? false : $pNonce );
 
     // authorization denied: redirect
     if ( $http->hasPostVariable( 'DenyButton' ) )
@@ -324,6 +388,8 @@ if ( $consentEveryTime || !$alreadyAuthorized )
             $parameters['code_challenge'] = $pCodeChallenge;
             $parameters['code_challenge_method'] = expOAuthPkce::normalizeMethod( $pCodeChallengeMethod );
         }
+        if ( $pNonce !== null )
+            $parameters['nonce'] = $pNonce;
         $parameters['ConsentNonce'] = expModuleViewOauthAuthorizeConsentNonce( $http, $consentKey );
         $tpl->setVariable( 'httpParameters', $parameters );
 
@@ -353,6 +419,7 @@ if ( $pResponseType == 'token')
     $token->client_id = $pClientId;
     $token->user_id = $user->attribute( 'contentobject_id' );
     $token->expirytime = time() + $tokenTTL;
+    $token->scope = $pGrantedScope !== '' ? $pGrantedScope : null;
 
     $session = ezcPersistentSessionInstance::get();
     $session->save( $token );
@@ -388,6 +455,10 @@ elseif ( $pResponseType ==  'code')
     // the token end point redeems the code only with this redirect_uri (RFC 6749, section 4.1.3): with several
     // redirect URIs, and loopback addresses on any port, "one of the client's" is not enough
     $code->redirect_uri = $pRedirectUri;
+    // the granted scope, and for OpenID Connect the nonce and the time the user signed in, for the ID token
+    $code->scope = $pGrantedScope !== '' ? $pGrantedScope : null;
+    $code->oidc_nonce = $pNonce;
+    $code->oidc_auth_time = (int)expOpenIDConnect::sessionAuthTime( $http );
 
     $session = ezcPersistentSessionInstance::get();
     $session->save( $code );

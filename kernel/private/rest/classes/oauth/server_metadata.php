@@ -22,8 +22,11 @@
  *
  * Everything in the document comes from the settings: grant types (password only with PasswordGrantClients[]), PKCE
  * methods (plain only with AllowPlainPkce) and response types (token only while public clients may use it). There is
- * no scopes_supported: an OAuth token acts with the rights of its user; a token cannot be narrowed to a scope (a
- * personal API key can, see [ApiKeySettings]).
+ * With OpenID Connect (rest.ini [OpenIDConnectSettings] OpenIDConnect, enabled by default) the document also has the
+ * fields of OpenID Connect Discovery 1.0 (expOpenIDConnect::discovery()): the userinfo, JWKS, end-session and revocation
+ * end points, scopes_supported (openid, profile, email) and the ID token's algorithm; the same document is then
+ * served at /.well-known/openid-configuration. The scopes decide what the ID token and userinfo carry; an OAuth token
+ * still acts with the rights of its user in the REST API (a personal API key can be narrowed, see [ApiKeySettings]).
  *
  * No database: tested in tests/tests/kernel/private/oauth/expOAuthServerMetadataTest.php.
  *
@@ -101,14 +104,14 @@ class expOAuthServerMetadata
         // written before, but not offered to new ones (RFC 9700, section 2.1.2)
         $responseTypes = array( 'code' );
 
-        return array(
+        $document = array(
             'issuer' => $issuer,
             'authorization_endpoint' => $authorization !== '' ? $authorization : $issuer . '/oauth/authorize',
             'token_endpoint' => $issuer . $apiPrefix . '/auth/v1/oauth/token',
             'response_types_supported' => $responseTypes,
             'response_modes_supported' => array( 'query' ),
             'grant_types_supported' => $grantTypes,
-            'token_endpoint_auth_methods_supported' => array( 'client_secret_post', 'none' ),
+            'token_endpoint_auth_methods_supported' => array( 'client_secret_basic', 'client_secret_post', 'none' ),
             'code_challenge_methods_supported' => $challengeMethods,
             'authorization_response_iss_parameter_supported' => false,
             // Exponential's own: what an application needs to know besides RFC 8414
@@ -118,6 +121,13 @@ class expOAuthServerMetadata
             'exp_loopback_redirect_any_port' => true,
             'exp_token_scopes' => false,
         );
+        if ( expOpenIDConnect::enabled( $restINI ) )
+        {
+            $document = array_merge( $document, expOpenIDConnect::discovery( $restINI, $issuer, $apiPrefix ) );
+            // the scopes of a grant are stored and decide the ID token and userinfo claims, not the REST API rights
+            $document['exp_token_scopes'] = true;
+        }
+        return $document;
     }
 
     /**

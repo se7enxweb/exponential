@@ -29,9 +29,10 @@ class expOAuthConsent
      * @param mixed $state false when the request has none
      * @param mixed $codeChallenge false when the request has none
      * @param mixed $codeChallengeMethod false when the request has none
+     * @param mixed $nonce the OpenID Connect nonce; false when the request has none
      * @return string 32 hexadecimal characters
      */
-    public static function key( $clientId, $redirectUri, $responseType, $scope, $state, $codeChallenge, $codeChallengeMethod )
+    public static function key( $clientId, $redirectUri, $responseType, $scope, $state, $codeChallenge, $codeChallengeMethod, $nonce = false )
     {
         $parameters = array(
             self::text( $clientId ),
@@ -44,6 +45,9 @@ class expOAuthConsent
             // the form carries the method only with a challenge, normalized (no method = plain)
             $codeChallenge === false || $codeChallenge === null ? false : expOAuthPkce::normalizeMethod( $codeChallengeMethod ),
         );
+        // the nonce only when there is one, so the key of a request without it is the one it had before 6.0.15
+        if ( $nonce !== false && $nonce !== null && $nonce !== '' )
+            $parameters[] = (string)$nonce;
         return substr( hash( 'sha256', json_encode( $parameters ) ), 0, 32 );
     }
 

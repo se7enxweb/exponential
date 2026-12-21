@@ -53,6 +53,22 @@ class ezpRestToken implements ezcPersistentObject
     public $scope;
 
     /**
+     * OpenID Connect: when the user signed in (auth_time), carried from the authorization code to every refresh; 0
+     * when unknown.
+     *
+     * @var int
+     */
+    public $oidc_auth_time = 0;
+
+    /**
+     * OpenID Connect: the nonce of the authorization request the token was issued for. Not stored: only the ID token
+     * of the code's token response carries it.
+     *
+     * @var string|null
+     */
+    public $nonce;
+
+    /**
      * Set the PersistentObject state.
      *
      * @param array(string=>mixed) $state The state to set.
@@ -80,6 +96,7 @@ class ezpRestToken implements ezcPersistentObject
              'client_id' => $this->client_id,
              'user_id' => $this->user_id,
              'scope' => $this->scope,
+             'oidc_auth_time' => (int)$this->oidc_auth_time,
          );
      }
 

@@ -4282,6 +4282,7 @@
     "headless/medien.md": "headless/media.md",
     "headless/mehrere-sites.md": "headless/multi-site.md",
     "headless/oauth-fuer-apps.md": "headless/oauth-for-apps.md",
+    "headless/openid-connect.md": "headless/openid-connect.md",
     "headless/objekte.md": "headless/objects.md",
     "headless/react/README.md": "headless/react/README.md",
     "headless/react/ablehnen-und-rueckfall.md": "headless/react/decline-and-fallback.md",

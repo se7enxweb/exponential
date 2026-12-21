@@ -60,6 +60,16 @@ $def->properties['redirect_uri']->columnName   = 'redirect_uri';
 $def->properties['redirect_uri']->propertyName = 'redirect_uri';
 $def->properties['redirect_uri']->propertyType = ezcPersistentObjectProperty::PHP_TYPE_STRING;
 
+$def->properties['oidc_nonce']               = new ezcPersistentObjectProperty();
+$def->properties['oidc_nonce']->columnName   = 'oidc_nonce';
+$def->properties['oidc_nonce']->propertyName = 'oidc_nonce';
+$def->properties['oidc_nonce']->propertyType = ezcPersistentObjectProperty::PHP_TYPE_STRING;
+
+$def->properties['oidc_auth_time']               = new ezcPersistentObjectProperty();
+$def->properties['oidc_auth_time']->columnName   = 'oidc_auth_time';
+$def->properties['oidc_auth_time']->propertyName = 'oidc_auth_time';
+$def->properties['oidc_auth_time']->propertyType = ezcPersistentObjectProperty::PHP_TYPE_INT;
+
 return $def;
 
 ?>
