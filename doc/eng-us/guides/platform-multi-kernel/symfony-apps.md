@@ -30,8 +30,8 @@ passed on 5.x and 6.x and is on by default there.
 ## Install
 
 ```bash
-composer require se7enxweb/exponential-platform-multi-kernel-bundle:^6.0@dev
-composer require se7enxweb/exponential-platform-symfony-app-bridge:^6.0@dev   # also its profile
+composer require se7enxweb/exponential-platform-multi-kernel-bundle:~1.4.0.0
+composer require se7enxweb/exponential-platform-symfony-app-bridge:~1.4.0.0   # also its profile
 bin/console exponential:kernel:add symfony-app --kernel-version=8 --name=partners --path=/partners --dry-run
 ```
 

@@ -26,7 +26,7 @@ doctor runs and when conformance is checked.
 | [`exponential-platform-multi-kernel-profile-exponential`](https://github.com/se7enxweb/exponential-platform-multi-kernel-profile-exponential) | Exponential and Exponential Platform targets | no |
 | [`exponential-platform-multi-kernel-profile-generic`](https://github.com/se7enxweb/exponential-platform-multi-kernel-profile-generic) | Any HTTP application; reference profiles for WSGI, ASGI, Rack and Plone | no |
 
-All are below `se7enxweb/` on Packagist as `1.x-dev`, with one branch, `1.x`, for every platform line. The package type
+All are below `se7enxweb/` on Packagist, released as 1.0.0.0 (`~1.0.0.0`), with one branch, `1.x`, for every platform line. The package type
 is `exponential-mkb-profile`; the bundle finds installed profiles through Composer's `installed.json`. Each bridge
 requires its profile, so you rarely require one by hand.
 

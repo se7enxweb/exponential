@@ -32,8 +32,8 @@ only in proxy mode. `--mode=proxy` forces it.
 ## Install
 
 ```bash
-composer require se7enxweb/exponential-platform-multi-kernel-bundle:^6.0@dev
-composer require se7enxweb/exponential-platform-wordpress-bridge:^6.0@dev   # also its profile
+composer require se7enxweb/exponential-platform-multi-kernel-bundle:~1.4.0.0
+composer require se7enxweb/exponential-platform-wordpress-bridge:~1.4.0.0   # also its profile
 bin/console exponential:kernel:add wordpress --path=/blog --dry-run
 bin/console exponential:kernel:add wordpress --path=/blog --yes
 ```

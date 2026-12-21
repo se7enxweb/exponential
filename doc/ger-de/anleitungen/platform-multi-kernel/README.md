@@ -49,9 +49,10 @@ visitor --> Exponential Platform (routing, identity, cookies, cache tags)
 ## Status
 
 Das Bundle, die sechs Bridges und die acht Profile sind öffentlich auf GitHub und Packagist als
-**Entwicklungszweige** (`2.x-dev` bis `6.x-dev`, Profile `1.x-dev`); getaggte Releases folgen. Alle 36 Anforderungen
+Releases: **1.4.0.0** für DXP 6.x, **1.3.0.0** für 5.x, **1.2.0.0** für 4.6, **1.1.0.0** für 3.3 und **1.0.0.0**
+für 2.5 (Bundle und Bridges), die Profile **1.0.0.0** für jede Linie; siehe [Installation](installation.md#die-releases). Alle 36 Anforderungen
 des Plans (MKB-R01 bis MKB-R36) sind erfüllt, jede zugeordnet zu Code, Tests und einem festgehaltenen Nachweis in
-`docs/drop-readiness.md` des Bundles. Verlangen Sie die Pakete bis zum ersten Release mit `@dev`.
+`docs/drop-readiness.md` des Bundles.
 
 ## Welche Seite für welches Ziel
 

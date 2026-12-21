@@ -33,8 +33,8 @@ WordPress then fails with "Cannot redeclare __()". The collision scanner moves t
 ## Install
 
 ```bash
-composer require se7enxweb/exponential-platform-multi-kernel-bundle:^6.0@dev
-composer require se7enxweb/exponential-platform-laravel-bridge:^6.0@dev   # also its profile
+composer require se7enxweb/exponential-platform-multi-kernel-bundle:~1.4.0.0
+composer require se7enxweb/exponential-platform-laravel-bridge:~1.4.0.0   # also its profile
 bin/console exponential:kernel:add laravel --kernel-version=13 --name=shop --path=/shop --dry-run
 bin/console exponential:kernel:add laravel --kernel-version=13 --name=shop --path=/shop --pool-user=shop --apply-system --yes
 ```

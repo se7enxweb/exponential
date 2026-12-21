@@ -26,7 +26,7 @@ Instanz hinzugefügt wird, wenn der Doctor läuft und wenn die Konformität gepr
 | [`exponential-platform-multi-kernel-profile-exponential`](https://github.com/se7enxweb/exponential-platform-multi-kernel-profile-exponential) | Exponential- und Exponential-Platform-Ziele | nein |
 | [`exponential-platform-multi-kernel-profile-generic`](https://github.com/se7enxweb/exponential-platform-multi-kernel-profile-generic) | Jede HTTP-Anwendung; Referenzprofile für WSGI, ASGI, Rack und Plone | nein |
 
-Alle liegen unter `se7enxweb/` auf Packagist als `1.x-dev`, mit einem einzigen Branch, `1.x`, für jede Plattformlinie.
+Alle liegen unter `se7enxweb/` auf Packagist, veröffentlicht als 1.0.0.0 (`~1.0.0.0`), mit einem einzigen Branch, `1.x`, für jede Plattformlinie.
 Der Pakettyp ist `exponential-mkb-profile`; das Bundle findet installierte Profile über die `installed.json` von
 Composer. Jede Bridge verlangt ihr Profil, daher müssen Sie selten eines von Hand verlangen.
 

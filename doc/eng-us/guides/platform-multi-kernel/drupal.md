@@ -29,8 +29,8 @@ it fits the 6.x line, and stays proxied there until its own session gate (`drupa
 ## Install
 
 ```bash
-composer require se7enxweb/exponential-platform-multi-kernel-bundle:^6.0@dev
-composer require se7enxweb/exponential-platform-drupal-bridge:^6.0@dev   # also its profile
+composer require se7enxweb/exponential-platform-multi-kernel-bundle:~1.4.0.0
+composer require se7enxweb/exponential-platform-drupal-bridge:~1.4.0.0   # also its profile
 bin/console exponential:kernel:add drupal --kernel-version=11 --name=portal --host=portal.example.com --dry-run
 bin/console exponential:kernel:add drupal --kernel-version=11 --name=portal --host=portal.example.com --yes
 ```

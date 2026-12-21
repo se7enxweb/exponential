@@ -44,10 +44,10 @@ visitor --> Exponential Platform (routing, identity, cookies, cache tags)
 
 ## Status
 
-The bundle, the six bridges and the eight profiles are public on GitHub and on Packagist as **development branches**
-(`2.x-dev` to `6.x-dev`, profiles `1.x-dev`); tagged releases follow. All 36 requirements of the plan (MKB-R01 to
-MKB-R36) are met, each mapped to code, tests and a recorded proof in the bundle's `docs/drop-readiness.md`. Require the
-packages with `@dev` until the first release.
+The bundle, the six bridges and the eight profiles are released on GitHub and Packagist: **1.4.0.0** for DXP 6.x,
+**1.3.0.0** for 5.x, **1.2.0.0** for 4.6, **1.1.0.0** for 3.3 and **1.0.0.0** for 2.5 (bundle and bridges), the
+profiles **1.0.0.0** for every line; see [Installing](installing.md#the-releases). All 36 requirements of the plan (MKB-R01 to
+MKB-R36) are met, each mapped to code, tests and a recorded proof in the bundle's `docs/drop-readiness.md`.
 
 ## Which page for which goal
 
