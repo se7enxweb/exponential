@@ -59,6 +59,8 @@ function expModuleViewOauthLogoutPage( $mode, array $variables = array() )
 }
 }
 
+/** @var array $Params */
+
 $module = $Params['Module'];
 $http = eZHTTPTool::instance();
 $restINI = eZINI::instance( 'rest.ini' );

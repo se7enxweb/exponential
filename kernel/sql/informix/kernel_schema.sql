@@ -1093,7 +1093,7 @@ CREATE TABLE ezprest_authcode (
   id LVARCHAR(800) DEFAULT '' NOT NULL,
   oidc_auth_time BIGINT DEFAULT 0 NOT NULL,
   oidc_nonce LVARCHAR(1020) DEFAULT NULL,
-  redirect_uri LVARCHAR(29006),
+  redirect_uri LVARCHAR(27971),
   scope LVARCHAR(800) DEFAULT NULL,
   user_id INTEGER DEFAULT 0 NOT NULL
 );
