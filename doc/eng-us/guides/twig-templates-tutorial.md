@@ -13,8 +13,8 @@ system on a development installation with the media demo content (node 98 is the
 
 ```
 AVAILABLE    tpl (Exponential templates) Exponential 6.0.15stable
-AVAILABLE    stpl (Smarty templates) Smarty 5.8.5
-AVAILABLE    twig (Twig templates)  Twig 3.30.0
+AVAILABLE    stpl (Smarty templates) Smarty 5.9.5
+AVAILABLE    twig (Twig templates)  Twig 3.32.1
 PASS 3 engines available
 ```
 

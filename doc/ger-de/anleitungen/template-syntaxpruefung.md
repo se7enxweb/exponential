@@ -143,9 +143,9 @@ wird nur nach den anderen Dateien beurteilt).
 $ ./console exp:template:engines
 AVAILABLE    tpl (Exponential templates) Exponential 6.0.15stable
              endings .tpl; settings settings/site.ini [TemplateSettings]; compiled var/cache/template/compiled
-AVAILABLE    stpl (Smarty templates) Smarty 5.8.5
+AVAILABLE    stpl (Smarty templates) Smarty 5.9.5
              endings .stpl; settings settings/smarty.ini [SmartySettings]; security policy on; compiled var/cache/smarty/compile-secure
-AVAILABLE    twig (Twig templates)  Twig 3.30.0
+AVAILABLE    twig (Twig templates)  Twig 3.32.1
              endings .html.twig .twig; settings settings/twig.ini [TwigSettings]; security policy on; compiled var/cache/twig/compile-secure
 PASS 3 engines available
 ```

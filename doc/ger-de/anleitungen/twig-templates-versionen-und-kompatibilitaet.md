@@ -44,8 +44,8 @@ Problem 1
 ```
 
 Der Fork des Projekts, `se7enxweb/twig`, führt die Linie 3.19 für PHP 8.0 (3.19.1 vom 25. Oktober 2026, neuestes Release
-3.19.3 vom 18. Dezember 2026) und die Linie 3.11 für PHP 7.4 (3.11.4 vom 29. Oktober 2026, neuestes Release 3.11.6
-vom 18. Dezember 2026), mit denselben `Twig\`-Klassen. Er erklärt, dass er `twig/twig` ersetzt;
+3.19.4 vom 21. Dezember 2026) und die Linie 3.11 für PHP 7.4 (3.11.4 vom 29. Oktober 2026, neuestes Release 3.11.7
+vom 21. Dezember 2026; beide enthalten die Korrekturen von Twig 3.32.1 (CVE-2026-156285 bis CVE-2026-156288)), mit denselben `Twig\`-Klassen. Er erklärt, dass er `twig/twig` ersetzt;
 der Floor verlangt ihn deshalb nur auf diesen PHP-Linien.
 
 **Fügen Sie einer Installation, die auf PHP 7.4 oder 8.0 läuft, kein `twig/twig` hinzu.** Neben dem Fork verlangt,
@@ -107,8 +107,8 @@ Das Ergebnis prüfen:
 
 ```
 AVAILABLE    tpl (Exponential templates) Exponential 6.0.15stable
-AVAILABLE    stpl (Smarty templates) Smarty 5.8.5
-AVAILABLE    twig (Twig templates)  Twig 3.30.0
+AVAILABLE    stpl (Smarty templates) Smarty 5.9.5
+AVAILABLE    twig (Twig templates)  Twig 3.32.1
              endings .html.twig .twig; settings settings/twig.ini [TwigSettings]; security policy on; compiled var/site/cache/twig/compile-secure
 PASS 3 engines available
 ```

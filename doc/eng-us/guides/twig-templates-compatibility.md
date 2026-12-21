@@ -44,8 +44,8 @@ Problem 1
   - twig/twig[v3.27.0, ..., v3.30.0] require php >=8.1.0 -> your php version (8.0.30) does not satisfy that requirement.
 ```
 
-The project's fork `se7enxweb/twig` carries the 3.19 line for PHP 8.0 (3.19.1 of 25 October 2026, newest 3.19.3 of 18 December
-2026) and the 3.11 line for PHP 7.4 (3.11.4 of 29 October 2026, newest 3.11.6 of 18 December 2026), with the same `Twig\` classes. It declares that it replaces `twig/twig`, so
+The project's fork `se7enxweb/twig` carries the 3.19 line for PHP 8.0 (3.19.1 of 25 October 2026, newest 3.19.4 of 21 December
+2026) and the 3.11 line for PHP 7.4 (3.11.4 of 29 October 2026, newest 3.11.7 of 21 December 2026; both carry the fixes of Twig 3.32.1 (CVE-2026-156285 to CVE-2026-156288)), with the same `Twig\` classes. It declares that it replaces `twig/twig`, so
 the floor requires it on those PHP lines only.
 
 **Do not add `twig/twig` to an installation that runs on PHP 7.4 or 8.0.** Required next to the fork, `twig/twig`
@@ -106,8 +106,8 @@ Check the result:
 
 ```
 AVAILABLE    tpl (Exponential templates) Exponential 6.0.15stable
-AVAILABLE    stpl (Smarty templates) Smarty 5.8.5
-AVAILABLE    twig (Twig templates)  Twig 3.30.0
+AVAILABLE    stpl (Smarty templates) Smarty 5.9.5
+AVAILABLE    twig (Twig templates)  Twig 3.32.1
              endings .html.twig .twig; settings settings/twig.ini [TwigSettings]; security policy on; compiled var/site/cache/twig/compile-secure
 PASS 3 engines available
 ```

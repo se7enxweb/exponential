@@ -34,6 +34,9 @@ stehen unter [Die DXP-Linien auf 7x-Paketen](dxp-linien-auf-7x-paketen.md).
 | `se7enxweb/recaptcha` | [v1.4.19](https://github.com/se7enxweb/recaptcha/releases/tag/v1.4.19) | 2026-12-18 | the reCAPTCHA script always loads over https |
 | `se7enxweb/twig` | [v3.11.6](https://github.com/se7enxweb/Twig/releases/tag/v3.11.6) | 2026-12-18 | PHP 8.5 and 8.6 compatibility |
 | `se7enxweb/twig` | [v3.19.3](https://github.com/se7enxweb/Twig/releases/tag/v3.19.3) | 2026-12-18 | PHP 8.5 and 8.6 compatibility |
+| `se7enxweb/twig` | [v2.16.7](https://github.com/se7enxweb/Twig/releases/tag/v2.16.7) | 2026-12-21 | die Korrekturen von Twig 3.32.1 (CVE-2026-156285 bis CVE-2026-156288) |
+| `se7enxweb/twig` | [v3.11.7](https://github.com/se7enxweb/Twig/releases/tag/v3.11.7) | 2026-12-21 | die Korrekturen von Twig 3.32.1 (CVE-2026-156285 bis CVE-2026-156288) |
+| `se7enxweb/twig` | [v3.19.4](https://github.com/se7enxweb/Twig/releases/tag/v3.19.4) | 2026-12-21 | die Korrekturen von Twig 3.32.1 (CVE-2026-156285 bis CVE-2026-156288) |
 
 ## Plattform-Forks: die Linie Exponential 6 (DXP v3.0 / Nexus 6)
 
