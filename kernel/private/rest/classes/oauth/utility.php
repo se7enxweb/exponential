@@ -268,7 +268,7 @@ class ezpOauthUtility extends ezpRestModel
                     throw self::invalidGrant( 'Specified refresh-token was already used; the sign-in was revoked.' );
                 }
             }
-            throw new ezpOauthInvalidRequestException( "Specified refresh-token does not exist." );
+            throw self::invalidGrant( 'Specified refresh-token does not exist.' );
         }
 
         $refreshInfo = array_shift( $refreshInfo );
@@ -301,7 +301,8 @@ class ezpOauthUtility extends ezpRestModel
 
         if ( !($authorized instanceof ezpRestAuthorizedClient ) )
         {
-            throw new ezpOauthInvalidRequestException( ezpOauthTokenEndpointErrorType::INVALID_CLIENT );
+            // the user withdrew the client's authorization: the grant is no longer valid (RFC 6749, section 5.2)
+            throw self::invalidGrant( 'The user has not authorized the client.' );
         }
 
 
@@ -322,6 +323,9 @@ class ezpOauthUtility extends ezpRestModel
         $newToken->client_id = $clientId;
         $newToken->user_id = $refreshInfo->user_id;
         $newToken->expirytime = time() + $tokenTTL;
+        // the grant goes on: its scope and the time the user signed in (OpenID Connect, auth_time)
+        $newToken->scope = $refreshInfo->scope;
+        $newToken->oidc_auth_time = (int)$refreshInfo->oidc_auth_time;
 
         try
         {
@@ -385,7 +389,7 @@ class ezpOauthUtility extends ezpRestModel
 
         if ( empty( $codeInfo ) )
         {
-            throw new ezpOauthInvalidTokenException( "Specified authorization code does not exist." );
+            throw self::invalidGrant( 'Specified authorization code does not exist.' );
         }
         $codeInfo = array_shift( $codeInfo );
 
@@ -419,7 +423,8 @@ class ezpOauthUtility extends ezpRestModel
 
         if ( !($authorized instanceof ezpRestAuthorizedClient ) )
         {
-            throw new ezpOauthInvalidRequestException( ezpOauthTokenEndpointErrorType::INVALID_CLIENT );
+            // the user withdrew the client's authorization: the grant is no longer valid (RFC 6749, section 5.2)
+            throw self::invalidGrant( 'The user has not authorized the client.' );
         }
 
         // Check expiry of authorization_code
@@ -428,7 +433,7 @@ class ezpOauthUtility extends ezpRestModel
             if ( $codeInfo->expirytime < time() )
             {
                 $d = date( "c", $codeInfo->expirytime );
-                throw new ezpOauthExpiredTokenException( "Authorization code expired on {$d}" );
+                throw self::invalidGrant( "Authorization code expired on {$d}" );
             }
         }
 
@@ -447,12 +452,46 @@ class ezpOauthUtility extends ezpRestModel
         $token->client_id = $clientId;
         $token->user_id = $codeInfo->user_id;
         $token->expirytime = time() + $tokenTTL;
+        // the scope granted at oauth/authorize, and for OpenID Connect the time the user signed in and the nonce of
+        // the request (not stored with the token: only the ID token of this response carries it)
+        $token->scope = $codeInfo->scope;
+        $token->oidc_auth_time = (int)$codeInfo->oidc_auth_time;
+        $token->nonce = $codeInfo->oidc_nonce;
 
         $session = ezcPersistentSessionInstance::get();
         $session->save( $token );
 
 
         return $token;
+    }
+
+    /**
+     * Revokes a token (RFC 7009): the row of an access or refresh token issued to $clientId is removed, which ends
+     * both tokens of the row. A token of another client, or none, changes nothing.
+     *
+     * @param string $clientId the authenticated client
+     * @param mixed $token
+     * @return bool whether a token was revoked
+     */
+    public static function revokeToken( $clientId, $token )
+    {
+        if ( !is_string( $token ) || $token === '' || strlen( $token ) > 200 )
+            return false;
+        $session = ezcPersistentSessionInstance::get();
+        foreach ( array( 'id', 'refresh_token' ) as $column )
+        {
+            $q = $session->createFindQuery( 'ezpRestToken' );
+            $q->where( $q->expr->eq( $column, $q->bindValue( $token ) ) );
+            foreach ( $session->find( $q, 'ezpRestToken' ) as $row )
+            {
+                if ( self::clientMatches( $row->client_id, $clientId ) )
+                {
+                    $session->delete( $row );
+                    return true;
+                }
+            }
+        }
+        return false;
     }
 
     /**

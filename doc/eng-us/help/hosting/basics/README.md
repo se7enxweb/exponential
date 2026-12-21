@@ -55,7 +55,7 @@ Back to the start of the hosting help: [Hosting companies: start here](../hostin
 | [Writable directories and permissions](writable-directories-and-permissions.md) | What must be writable, one user or one group, the hardened file modes |
 | [Sizing memory, CPU and disk](sizing-memory-cpu-and-disk.md) | The figures the repository states, and how to measure the rest |
 | [Image processing and media](image-processing-and-media.md) | GD and ImageMagick, image aliases, accepted upload types |
-| [Search backends](search-backends.md) | The built-in search, delayed indexing, and Solr through eZ Find |
+| [Search backends](search-backends.md) | The built-in search, delayed indexing, and Solr through exp_find |
 
 ## The short version
 

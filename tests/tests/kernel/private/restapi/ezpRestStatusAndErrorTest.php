@@ -282,10 +282,29 @@ class ezpRestStatusAndErrorTest extends PHPUnit\Framework\TestCase
     {
         $provider = new ezpRestAuthProvider();
         $routes = $provider->getRoutes();
-        $this->assertSame( array( 'basicAuth', 'oauthLogin', 'oauthToken', 'oauthMetadata' ), array_keys( $routes ) );
+        $this->assertSame( array( 'basicAuth', 'oauthLogin', 'oauthToken', 'oauthMetadata', 'oidcConfiguration', 'oidcJwks', 'oidcUserInfo', 'oauthRevoke' ),
+                           array_keys( $routes ) );
         $request = new ezpRestRequest( null, 'http-post', '', '/oauth/token' );
         $info = $routes['oauthToken']->matches( $request );
         $this->assertSame( 'ezpRestOauthTokenController', $info->controllerClass );
         $this->assertSame( 'handleRequest', $info->action );
+        // OpenID Connect (6.0.15): userinfo answers GET and POST, revocation POST
+        foreach ( array( array( 'http-get', '/oauth/userinfo', 'expOAuthUserInfoController', 'userInfo' ),
+                         array( 'http-post', '/oauth/userinfo', 'expOAuthUserInfoController', 'userInfo' ),
+                         array( 'http-get', '/oauth/jwks', 'expOAuthMetadataController', 'jwks' ),
+                         array( 'http-get', '/oauth/openid-configuration', 'expOAuthMetadataController', 'openidConfiguration' ),
+                         array( 'http-post', '/oauth/revoke', 'ezpRestOauthTokenController', 'revoke' ) ) as $case )
+        {
+            $info = null;
+            foreach ( $routes as $route )
+            {
+                $info = $route->matches( new ezpRestRequest( null, $case[0], '', $case[1] ) );
+                if ( $info )
+                    break;
+            }
+            $this->assertNotNull( $info, $case[0] . ' ' . $case[1] );
+            $this->assertSame( $case[2], $info->controllerClass );
+            $this->assertSame( $case[3], $info->action );
+        }
     }
 }

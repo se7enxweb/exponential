@@ -68,6 +68,7 @@ their tables come from: [Extensions of a new installation](../extensions-of-a-ne
 
 | Extension | What it is |
 |---|---|
+| [exp_find](exp_find.md) | the Apache Solr search engine (`ezfind`), in every installation since 6.0.15, not activated by default |
 | [ezprestapi](ezprestapi.md) | REST API v1 and v2 |
 | [ezprestapiprovider](ezprestapiprovider.md) | deprecated shim, use ezprestapi |
 | [ezxmlexport](ezxmlexport.md) | XML export |
@@ -107,6 +108,7 @@ their tables come from: [Extensions of a new installation](../extensions-of-a-ne
 
 ## Related pages
 
+- [Extension releases of 15 to 20 December 2026](../extension-releases-2026-12.md)
 - [What a new installation comes with: the default extension distribution](../default-extension-distribution.md)
 - [Extension list: sort, inspect and download any extension](../extension-list-and-downloads.md)
 - [Setup > Extensions: loading order and safe saving](../extension-loading-order.md)

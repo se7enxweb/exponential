@@ -70,7 +70,7 @@ enthält der Inhalt des Attributs den ursprünglichen Dateinamen, die Größe un
 ## In Dateien suchen
 
 `settings/binaryfile.ini` hat Handler, die Text aus PDF- und Word-Dateien für den Suchindex extrahieren
-(`[PDFHandlerSettings]`, `[WordHandlerSettings]`), mit externen Programmen, die Sie installieren; mit eZ Find und Solr
+(`[PDFHandlerSettings]`, `[WordHandlerSettings]`), mit externen Programmen, die Sie installieren; mit exp_find und Solr
 können Dateiinhalte ebenfalls indiziert werden. Ohne sie werden nur Name und Beschreibung durchsucht: Schreiben Sie eine
 gute Beschreibung.
 

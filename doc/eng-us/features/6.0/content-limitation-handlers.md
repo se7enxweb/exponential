@@ -238,7 +238,7 @@ session of the other user is made. `expContentAccessReport::check()` gives the s
 
 ## Searches
 
-A search engine that filters by the policies of the user itself, such as eZ Find with Solr, does not run the SQL of
+A search engine that filters by the policies of the user itself, such as exp_find with Solr, does not run the SQL of
 the fetches. A handler that implements `ezpContentLimitationSolrHandler` as well supplies the filter for it:
 
 ```php
@@ -270,7 +270,7 @@ or throws, for a kernel limitation, and for an answer that is no filter:
   is a name of letters, digits and `_`, the values are scalars in UTF-8 and not empty, `not` is a boolean if it is
   given. No values matches nothing (with `'not' => true`: everything).
 
-The search extension must not leave the policy out instead of joining `DENY_SOLR`: eZ Find filters by nothing at
+The search extension must not leave the policy out instead of joining `DENY_SOLR`: exp_find filters by nothing at
 all when no policy is left, so a user whose only policy has such a limitation would find everything.
 
 ## Limits
@@ -283,7 +283,7 @@ all when no policy is left, so a user whose only policy has such a limitation wo
   for the classes it guards.
 - A search engine that builds its own permission filter asks the handler only if the handler implements
   `ezpContentLimitationSolrHandler` and the search extension calls `ezpContentLimitation::solrFilter()` (see
-  [Searches](#searches)). eZ Find as released leaves a limitation it does not know out of the policy: until it calls
+  [Searches](#searches)). exp_find as released leaves a limitation it does not know out of the policy: until it calls
   `solrFilter()`, a search shows a user with such a policy more than the policy allows. Disable the search for such
   users, or keep the content guarded by the limitation out of the index, until the search extension is changed.
 - The `state/assign` policy (`eZContentObject::allowedAssignStateIDList()`) does not ask handlers yet.

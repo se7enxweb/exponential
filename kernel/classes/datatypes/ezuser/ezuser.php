@@ -1521,6 +1521,10 @@ WHERE user_id = '" . $userID . "' AND
             eZSession::regenerate();
 
         eZSession::set( 'eZUserLoggedInID', $userID );
+        // When the user signed in, for OpenID Connect (the auth_time claim, prompt=login and max_age at oauth/authorize,
+        // expOpenIDConnect::AUTH_TIME_SESSION_VARIABLE); a temporary switch does not touch it
+        if ( !( $flags & self::NO_SESSION_REGENERATE ) )
+            eZSession::set( 'expAuthTime', time() );
         // A sign-in remembers which password it was made with (expPasswordPolicy::stampSession()); a temporary
         // switch does not touch it
         if ( !( $flags & self::NO_SESSION_REGENERATE ) && class_exists( 'expPasswordPolicy' ) )
@@ -1608,6 +1612,9 @@ WHERE user_id = '" . $userID . "' AND
         // the password stamp of the sign-in that ends (expPasswordPolicy::stampSession())
         if ( eZSession::hasStarted() )
             eZSession::unsetkey( 'eZUserPasswordStamp', false );
+        // the sign-in time of the sign-in that ends (OpenID Connect auth_time)
+        if ( eZSession::hasStarted() )
+            eZSession::unsetkey( 'expAuthTime', false );
         // the interface choices of the sign-in that ends (expUISwitch::SESSION_VARIABLE)
         if ( eZSession::hasStarted() )
             eZSession::unsetkey( 'expUISwitch', false );

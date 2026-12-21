@@ -600,12 +600,12 @@ name or a value with a line break is left out with a warning.
 #### L30 — The order of search results in the editors' dialogs
 
 For **administrators**. The ezjscore search (used by the editor's embed and link dialogs and the
-relation search) sorts eZ Find results by the search settings instead of always newest first.
+relation search) sorts exp_find results by the search settings instead of always newest first.
 
 | | |
 |---|---|
 | Settings | `ezfind.ini [SearchSettings] SortBy[]`; ezjscore ships `SortBy[published]=desc`, the order it always used |
-| New installation and upgrade | unchanged order; without eZ Find or the setting the order stays newest first |
+| New installation and upgrade | unchanged order; without exp_find or the setting the order stays newest first |
 | Test | `extension/ezjscore/ezjscServerFunctionsJsSearchSortByTest.php` |
 | LoveStack | [`3d2d337b0d`](https://github.com/mugoweb/ezpublish-legacy/commit/3d2d337b0dd44de0be91fc703f21dbd96622f35e), [`3af1ec3aee`](https://github.com/mugoweb/ezpublish-legacy/commit/3af1ec3aeef93ae9da652c13828ccdc92513302d) (2025) |
 | Guide | [The order of search results](../../guides/content-model-and-editing.md#the-order-of-search-results-in-the-editors-dialogs) |

@@ -3,8 +3,8 @@ title: Finding services
 audience: government, website-creator, project-manager
 category: public-sector
 order: 50
-summary: How people find services on an Exponential site - task-based menus, an A to Z list made with a fetch, the built-in search or eZ Find, search statistics to find what people miss, and titles in the words people use.
-keywords: findability, navigation, A to Z, service list, search, eZ Find, Solr, elevation, search statistics, LogSearchStats, synonyms, titles
+summary: How people find services on an Exponential site - task-based menus, an A to Z list made with a fetch, the built-in search or exp_find, search statistics to find what people miss, and titles in the words people use.
+keywords: findability, navigation, A to Z, service list, search, exp_find, eZ Find, Solr, elevation, search statistics, LogSearchStats, synonyms, titles
 type: help
 ---
 # Finding services
@@ -57,14 +57,14 @@ list in a cache block, because a tree fetch over the whole site is not free
 | Engine | When | Read |
 |---|---|---|
 | Built-in search (`eZSearchEngine`) | small and medium sites; no extra server | [Site search](../../../creators/website-creators/site-search.md) |
-| eZ Find with Solr | large sites, relevance ranking, facets, elevation of chosen results | [Search with eZ Find and Solr](../../../creators/website-creators/search-with-ezfind-and-solr.md) |
+| exp_find with Solr | large sites, relevance ranking, facets, elevation of chosen results | [Search with exp_find and Solr](../../../creators/website-creators/search-with-ezfind-and-solr.md) |
 
 For a service catalog:
 
 - mark the service name and **In short** searchable in the class (they are the strongest signals);
-- with eZ Find, sort by relevance first; ezjscore ships `SortBy[published]=desc` for the editor dialogs, and
+- with exp_find, sort by relevance first; ezjscore ships `SortBy[published]=desc` for the editor dialogs, and
   `ezfind.ini [SearchSettings] SortBy[]` changes it ([Content model and editing](../../../../guides/content-model-and-editing.md#the-order-of-search-results-in-the-editors-dialogs));
-- eZ Find's elevation lets you pin a service to the top for a search phrase (the `ezfind/elevate` view of the
+- exp_find's elevation lets you pin a service to the top for a search phrase (the `ezfind/elevate` view of the
   ezfind extension); use it for the top tasks.
 
 ## Learning from searches

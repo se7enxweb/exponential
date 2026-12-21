@@ -48,7 +48,7 @@ what it asks of the content management system and where Exponential provides it.
 | News feeds for journalists and other sites | RSS exports | [RSS feeds](../../../../guides/rss-feeds.md) |
 | Notifications to subscribers | The notification system and e-mail preferences | [Notifications](../../../../guides/notifications-administrator.md) |
 | Topics that cut across units | Tags with eztags | [Tagging with eztags](../../../creators/website-creators/tagging-with-eztags.md) |
-| Search across a large site | Built-in search, or eZ Find with Solr | [Search with eZ Find and Solr](../../../creators/website-creators/search-with-ezfind-and-solr.md) |
+| Search across a large site | Built-in search, or exp_find with Solr | [Search with exp_find and Solr](../../../creators/website-creators/search-with-ezfind-and-solr.md) |
 | Load peaks | View cache, static cache, Velocity's response cache | [Performance and caching](../../../creators/website-creators/performance-and-caching.md) |
 
 ## Volume and rhythm

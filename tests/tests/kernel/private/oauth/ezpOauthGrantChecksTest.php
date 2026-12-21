@@ -16,6 +16,20 @@ use PHPUnit\Framework\TestCase;
  */
 class ezpOauthGrantChecksTest extends TestCase
 {
+    /**
+     * The error object the token end point answered with (RFC 6749, section 5.2, expOAuthJsonResponse).
+     *
+     * @param ezpRestOauthTokenController $controller
+     * @return array
+     */
+    private function tokenError( ezpRestOauthTokenController $controller )
+    {
+        $result = $controller->doHandleRequest();
+        $this->assertInstanceOf( expOAuthJsonResponse::class, $result->status );
+        $this->assertGreaterThanOrEqual( 400, $result->status->code );
+        return $result->status->data;
+    }
+
     private static function user( $enabled, $id = 42 )
     {
         return new ezpOauthGrantChecksTestUser( $enabled, $id );
@@ -149,9 +163,8 @@ class ezpOauthGrantChecksTest extends TestCase
         $request->post = array( 'grant_type' => 'refresh_token', 'client_secret' => 's', 'refresh_token' => 'r' );
         $controller = new ezpRestOauthTokenController( 'handleRequest', $request );
 
-        $this->expectException( ezpOauthInvalidRequestException::class );
-        $this->expectExceptionMessage( 'Missing client_id parameter.' );
-        $controller->doHandleRequest();
+        // answered as the JSON error object of RFC 6749, section 5.2
+        $this->assertSame( array( 'error' => 'invalid_request', 'error_description' => 'Missing client_id parameter.' ), $this->tokenError( $controller ) );
     }
 
     public function testListParamsAreNamedAsInvalid()
@@ -169,9 +182,8 @@ class ezpOauthGrantChecksTest extends TestCase
         $request->post = array( 'grant_type' => 'refresh_token', 'client_id' => array( 'x' ), 'refresh_token' => 'r' );
         $controller = new ezpRestOauthTokenController( 'handleRequest', $request );
 
-        $this->expectException( ezpOauthInvalidRequestException::class );
-        $this->expectExceptionMessage( 'Invalid client_id parameter.' );
-        $controller->doHandleRequest();
+        // answered as the JSON error object of RFC 6749, section 5.2
+        $this->assertSame( array( 'error' => 'invalid_request', 'error_description' => 'Invalid client_id parameter.' ), $this->tokenError( $controller ) );
     }
 
     public function testRequestWithAListRefreshTokenIsRefusedBeforeAnyLookup()
@@ -180,9 +192,8 @@ class ezpOauthGrantChecksTest extends TestCase
         $request->post = array( 'grant_type' => 'refresh_token', 'client_id' => 'c', 'refresh_token' => array( 'r' ) );
         $controller = new ezpRestOauthTokenController( 'handleRequest', $request );
 
-        $this->expectException( ezpOauthInvalidRequestException::class );
-        $this->expectExceptionMessage( 'Invalid refresh_token parameter.' );
-        $controller->doHandleRequest();
+        // answered as the JSON error object of RFC 6749, section 5.2
+        $this->assertSame( array( 'error' => 'invalid_request', 'error_description' => 'Invalid refresh_token parameter.' ), $this->tokenError( $controller ) );
     }
 
     public function testRequestNamesEveryMissingParameter()
@@ -191,9 +202,8 @@ class ezpOauthGrantChecksTest extends TestCase
         $request->post = array();
         $controller = new ezpRestOauthTokenController( 'handleRequest', $request );
 
-        $this->expectException( ezpOauthInvalidRequestException::class );
-        $this->expectExceptionMessage( 'Missing grant_type, client_id parameters.' );
-        $controller->doHandleRequest();
+        // answered as the JSON error object of RFC 6749, section 5.2
+        $this->assertSame( array( 'error' => 'invalid_request', 'error_description' => 'Missing grant_type, client_id parameters.' ), $this->tokenError( $controller ) );
     }
 }
 

@@ -4,7 +4,7 @@ audience: mobile-app-developer, app-creator, developer
 category: mobile-apps
 order: 320
 summary: Einer App über die Suchdomäne von expservices eine Suche hinzufügen, da die REST-API keine Suchroute hat - expsearch::search mit Text, Limit, Offset und einem JSON-Filter (Klasse, Bereich, Teilbaum, Datum), unterhalb eines Knotens oder innerhalb von Klassen suchen, Autovervollständigung mit suggest, die Antwort und ihre Grenzen.
-keywords: Suche, expsearch, Suchdienst, Filter, Klasse, Teilbaum, Bereich, Datum, inSubtree, byClass, suggest, Autovervollständigung, Stoppwörter, Suchmaschine, Solr, eZ Find, Mobile App, search, search service, filter, class, subtree, section, date, autocomplete, stop words, search engine, mobile app
+keywords: Suche, expsearch, Suchdienst, Filter, Klasse, Teilbaum, Bereich, Datum, inSubtree, byClass, suggest, Autovervollständigung, Stoppwörter, Suchmaschine, Solr, exp_find, eZ Find, Mobile App, search, search service, filter, class, subtree, section, date, autocomplete, stop words, search engine, mobile app
 type: help
 ---
 # Inhalte suchen
@@ -88,7 +88,7 @@ REST-API ([Einen Knoten lesen](../rest-api/einen-knoten-lesen.md)).
 - Der Text darf nicht leer sein und höchstens 250 Zeichen haben; sonst `400`.
 - Ist die Suche auf der Installation deaktiviert, antwortet der Dienst mit `403` „Search is disabled“.
 - Die Qualität der Ergebnisse hängt von der Suchmaschine ab, die die Installation verwendet: der eingebauten Suche oder
-  Solr über eZ Find ([Suche mit eZ Find und Solr](../../ersteller/website-ersteller/suche-mit-ezfind-und-solr.md)).
+  Solr über exp_find ([Suche mit exp_find und Solr](../../ersteller/website-ersteller/suche-mit-ezfind-und-solr.md)).
   Fragen Sie, welche Ihre verwendet (`expsearch::engine`, für angemeldete Benutzer).
 - Neue Inhalte werden gefunden, sobald sie indiziert sind; bei verzögerter Indizierung kann das bis zum nächsten
   Cronjob-Lauf dauern.

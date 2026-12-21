@@ -122,7 +122,7 @@ einzige „Endpoint URI“ als einzige Redirect-URI.
   "exp_refresh_token_rotation": true,
   "exp_refresh_token_reuse_detection": "public",
   "exp_loopback_redirect_any_port": true,
-  "exp_token_scopes": false
+  "exp_token_scopes": true
 }
 ```
 
@@ -136,9 +136,11 @@ einzige „Endpoint URI“ als einzige Redirect-URI.
   `code_challenge_methods_supported` nur mit `AllowPlainPkce=enabled` (und nie für einen öffentlichen Client).
   `response_types_supported` nennt nur `code`: der implizite Grant (`ImplicitGrant`) bleibt für bestehende
   vertrauliche Clients, wird einem öffentlichen Client nie angeboten, solange PKCE verlangt wird, und nicht beworben.
-- Es gibt kein `scopes_supported`: ein OAuth-Token handelt mit den Rechten seiner Person und wird nicht auf einen Scope
-  eingeschränkt (`exp_token_scopes: false`). Ein persönlicher API-Schlüssel lässt sich einschränken
-  ([Authentifizierung, Scopes](authentifizierung.md#scopes)).
+- Mit OpenID Connect (standardmäßig an) nennt das Dokument auch die Endpunkte für Userinfo, JWKS, Abmeldung und
+  Widerruf sowie `scopes_supported` (`openid`, `profile`, `email`) und steht zusätzlich unter
+  `/.well-known/openid-configuration`: siehe [OpenID Connect](openid-connect.md). Der Scope eines Grants bestimmt, was
+  ID-Token und Userinfo enthalten; das Zugriffstoken handelt in der REST-API weiter mit den Rechten seiner Person. Ein
+  persönlicher API-Schlüssel lässt sich einschränken ([Authentifizierung, Scopes](authentifizierung.md#scopes)).
 - `issuer` ist `Issuer`, wenn gesetzt, sonst `site.ini [SiteSettings] SiteURL` mit `https://` davor; nie der Host,
   den eine Anfrage nennt. Ohne beides wird das Dokument nicht ausgeliefert (404 und eine Zeile im Fehlerprotokoll).
 - Ein öffentlicher Client erhält nie den Passwort-Grant, auch wenn `PasswordGrantClients[]` ihn nennt (eine Warnung

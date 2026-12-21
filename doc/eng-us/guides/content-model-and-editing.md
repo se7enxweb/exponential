@@ -88,7 +88,7 @@ tables and lists; double click an embed to edit its view, class, size and alignm
 ### The order of search results in the editor's dialogs
 
 The search tab of the embed and link dialogs, and the relation search of the administration interface, use the
-ezjscore search (`ezjsc::search`). With eZ Find as the search engine, its results come in the order of
+ezjscore search (`ezjsc::search`). With exp_find as the search engine, its results come in the order of
 `ezfind.ini [SearchSettings] SortBy[]`; ezjscore ships `SortBy[published]=desc`, newest first, the order these
 searches always had. To put the best matches first, for example:
 
@@ -104,9 +104,9 @@ SortBy[published]=desc
 */ ?>
 ```
 
-Clear the INI cache afterwards. Each entry is a field of eZ Find's sort (`published`, `modified`, `score`, `name`,
+Clear the INI cache afterwards. Each entry is a field of exp_find's sort (`published`, `modified`, `score`, `name`,
 `class_identifier`, `path`, an attribute as `class/attribute`) with `asc` or `desc`; an entry that is not is left
-out with a warning. Without eZ Find (the built-in search), or without the setting, the order stays newest first.
+out with a warning. Without exp_find (the built-in search), or without the setting, the order stays newest first.
 Nothing changes on an upgrade. With thanks to Mugo Web (LoveStack, commits `3d2d337b0d` and `3af1ec3aee`, 2025).
 
 ### Custom tag controls

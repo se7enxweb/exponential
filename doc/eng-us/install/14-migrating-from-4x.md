@@ -128,7 +128,7 @@ or, with the new code already pointed at the database, `php bin/php/ezconvertmys
 removed in January 2013 (EZP-20288, "eZDB & eZFS2 Cluster removed in favor of eZDFS"). See 14.4.
 
 **Search engine.** `[SearchSettings] SearchEngine` in the old `site.ini` overrides: `eZSearchEngine` is the built-in
-one; anything else is an extension such as eZ Find (14.11).
+one; anything else is an extension such as exp_find (14.11).
 
 **Size.** These numbers drive how long each step takes (14.15):
 
@@ -740,7 +740,7 @@ trust the old one:
 php bin/php/updatesearchindex.php --clean
 ```
 
-eZ Find (Solr) is installed with Exponential as `se7enxweb/exp_find` (`extension/ezfind`), inactive until a site
+exp_find (Solr) is installed with Exponential as `se7enxweb/exp_find` (`extension/ezfind`), inactive until a site
 enables it; enable it and reindex with its own tools. `settings/solr.ini` and `php bin/php/console exp:solr` control a Solr server for this installation; it is off
 until `[SolrSettings] Enabled=true`. Relations are indexed one level deep since 2018 ([relation indexing](../bc/5.90/relation_indexing.md)):
 search results that relied on relations of relations change.

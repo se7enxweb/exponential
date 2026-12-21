@@ -144,6 +144,12 @@ The component usage and shared layout listings read on MongoDB too (1.2.2). The 
 translate were replaced by reads matched in PHP, so screens that used to show nothing now show the 49 components and
 the real reference counts.
 
+## Releases of 15 to 20 December 2026
+
+- [v1.3.39](https://github.com/se7enxweb/explayouts_ui/releases/tag/v1.3.39) (2026-12-16): Language limitation on the edit policy
+
+Every extension release of that week: [Extension releases of 15 to 20 December 2026](../extension-releases-2026-12.md).
+
 ## Related pages
 
 - [explayouts_ui_api: the editor](explayouts_ui_api.md)

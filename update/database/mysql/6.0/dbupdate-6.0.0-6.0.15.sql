@@ -844,6 +844,37 @@ CREATE TABLE IF NOT EXISTS ezprest_token_rotated (
   PRIMARY KEY  (id),
   KEY token_rotated_expirytime (expirytime)
 ) ENGINE=InnoDB;
+--
+-- OpenID Connect (6.0.15, doc/eng-us/headless/openid-connect.md): ezprest_authcode.oidc_nonce, the nonce of the
+-- authorization request that the ID token repeats; ezprest_authcode.oidc_auth_time and ezprest_token.oidc_auth_time,
+-- when the user signed in (the auth_time claim, carried to every refresh). Without them no authorization code and
+-- no token can be stored.
+-- Added only when missing, so the lines can run again; a database without the REST tables gets nothing.
+--
+SET @exp_oidc_sql = IF(
+    ( SELECT COUNT(*) FROM INFORMATION_SCHEMA.TABLES
+      WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'ezprest_authcode' ) = 1
+    AND ( SELECT COUNT(*) FROM INFORMATION_SCHEMA.COLUMNS
+      WHERE TABLE_SCHEMA = DATABASE()
+        AND TABLE_NAME = 'ezprest_authcode'
+        AND COLUMN_NAME = 'oidc_nonce' ) = 0,
+    'ALTER TABLE ezprest_authcode ADD COLUMN oidc_auth_time bigint(20) NOT NULL default ''0'', ADD COLUMN oidc_nonce varchar(255) default NULL',
+    'DO 0' );
+PREPARE exp_oidc_stmt FROM @exp_oidc_sql;
+EXECUTE exp_oidc_stmt;
+DEALLOCATE PREPARE exp_oidc_stmt;
+SET @exp_oidc_sql = IF(
+    ( SELECT COUNT(*) FROM INFORMATION_SCHEMA.TABLES
+      WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'ezprest_token' ) = 1
+    AND ( SELECT COUNT(*) FROM INFORMATION_SCHEMA.COLUMNS
+      WHERE TABLE_SCHEMA = DATABASE()
+        AND TABLE_NAME = 'ezprest_token'
+        AND COLUMN_NAME = 'oidc_auth_time' ) = 0,
+    'ALTER TABLE ezprest_token ADD COLUMN oidc_auth_time bigint(20) NOT NULL default ''0''',
+    'DO 0' );
+PREPARE exp_oidc_stmt FROM @exp_oidc_sql;
+EXECUTE exp_oidc_stmt;
+DEALLOCATE PREPARE exp_oidc_stmt;
 
 -- Passkeys (doc/eng-us/guides/passkeys.md).
 --

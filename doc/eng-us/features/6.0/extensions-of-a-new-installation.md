@@ -46,6 +46,7 @@ copy used to be written over the Composer copy.
 | ezmultiupload | upload several files at once | root composer.json | kernel | |
 | eztags | tags and the tags datatype | php-floor | kernel | yes |
 | ezautosave | automatic saving of drafts | root composer.json | kernel | |
+| ezfind | exp_find, the Apache Solr search engine (`se7enxweb/exp_find`, [page](extensions/exp_find.md)) | root composer.json | not by default: a site enables it | yes, `ezfind_elevate_configuration`, created when a site enables it |
 | ezownerchange | change the owner of content | php-floor | kernel | |
 | sevenx_authentication_2fa | two-step sign-in | php-floor | kernel | |
 | exp_request_shield | request-shield in front of the site, and **Setup** > **Request shield** (see below) | root composer.json | MS, CJW; its filter runs on every installation whose `config.php` loads the hook | |

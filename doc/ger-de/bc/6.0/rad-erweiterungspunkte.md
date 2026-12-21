@@ -328,7 +328,7 @@ SQL-Bedingung für Fetches von Listen und Bäumen. Ohne Handler verweigert die E
 |---|---|
 | Code | `extension/<name>/classes/<class>.php`, z. B. `class myExtLimitationHandler implements ezpContentLimitationHandler`; der Assistent für Einstellungserweiterungen schreibt einen funktionierenden (MaxDepth) mit einem Listener von module/functionlist |
 | Registriert durch | site.ini [RoleSettings] LimitationHandlers[<limitation>]=<class>; die Einschränkung wird einer Funktion über den Filter module/functionlist ([Event] Listeners[]) hinzugefügt |
-| Vertrag | `implements ezpContentLimitationHandler` (`checkAccess()` für Objekte, Knoten und Versionen, `permissionSQL()` für Fetches); `ezpContentLimitationSolrHandler` fügt `solrFilter()` für Suchen hinzu, die selbst nach den Richtlinien filtern (eZ Find) |
+| Vertrag | `implements ezpContentLimitationHandler` (`checkAccess()` für Objekte, Knoten und Versionen, `permissionSQL()` für Fetches); `ezpContentLimitationSolrHandler` fügt `solrFilter()` für Suchen hinzu, die selbst nach den Richtlinien filtern (exp_find) |
 | Mechanismus | handler |
 | Kernel | `kernel/private/classes/ezpcontentlimitation.php` |
 

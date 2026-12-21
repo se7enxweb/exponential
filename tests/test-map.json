@@ -1597,6 +1597,39 @@
     "kernel/private/modules/oauth/authorize.php": [
       "tests/tests/kernel/private/oauth/ezpOauthAuthorizeRedirectTest.php"
     ],
+    "kernel/private/modules/oauth/logout.php": [
+      "tests/tests/kernel/private/oauth/expOAuthOpenIDConnectTest.php"
+    ],
+    "design/standard/templates/oauth/logout.tpl": [
+      "tests/tests/kernel/private/oauth/ezpOauthAuthorizeRedirectTest.php"
+    ],
+    "kernel/private/rest/classes/oauth/jwt.php": [
+      "tests/tests/kernel/private/oauth/expOAuthOpenIDConnectTest.php"
+    ],
+    "kernel/private/rest/classes/oauth/signing_keys.php": [
+      "tests/tests/kernel/private/oauth/expOAuthOpenIDConnectTest.php"
+    ],
+    "kernel/private/rest/classes/oauth/openid_connect.php": [
+      "tests/tests/kernel/private/oauth/expOAuthOpenIDConnectTest.php",
+      "tests/tests/kernel/private/oauth/ezpOauthAuthorizeRedirectTest.php"
+    ],
+    "kernel/private/rest/classes/status/oauth_json.php": [
+      "tests/tests/kernel/private/oauth/expOAuthJsonErrorTest.php"
+    ],
+    "kernel/private/rest/classes/controllers/oauth_userinfo.php": [
+      "tests/tests/kernel/private/oauth/expOAuthOpenIDConnectTest.php",
+      "tests/tests/kernel/private/oauth/expOAuthJsonErrorTest.php"
+    ],
+    "kernel/private/rest/classes/controllers/oauth_metadata.php": [
+      "tests/tests/kernel/private/oauth/expOAuthOpenIDConnectTest.php",
+      "tests/tests/kernel/private/oauth/expOAuthPublicClientRulesTest.php"
+    ],
+    "kernel/private/classes/commands/expoauthkeys.php": [
+      "tests/tests/kernel/private/oauth/expOAuthOpenIDConnectTest.php"
+    ],
+    "kernel/classes/upgrade/steps/expupgradestepoauthopenidconnect.php": [
+      "tests/tests/kernel/private/oauth/expOAuthOpenIDConnectSchemaTest.php"
+    ],
     "kernel/private/rest/classes/oauth/oauth_filter.php": [
       "tests/tests/kernel/private/oauth/ezpOauthGrantChecksTest.php"
     ],
@@ -1605,6 +1638,7 @@
       "tests/tests/kernel/classes/user/expSignInSecondFactorTest.php"
     ],
     "kernel/private/rest/classes/controllers/oauth_token.php": [
+      "tests/tests/kernel/private/oauth/expOAuthJsonErrorTest.php",
       "tests/tests/kernel/private/oauth/expOAuthPasswordGrantTest.php",
       "tests/tests/kernel/private/oauth/ezpOauthGrantChecksTest.php",
       "tests/tests/kernel/classes/user/expSignInSecondFactorTest.php"

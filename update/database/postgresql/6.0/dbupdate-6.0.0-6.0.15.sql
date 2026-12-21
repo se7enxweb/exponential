@@ -981,6 +981,15 @@ CREATE TABLE IF NOT EXISTS ezprest_token_rotated (
     CONSTRAINT ezprest_token_rotated_pkey PRIMARY KEY (id)
 );
 CREATE INDEX IF NOT EXISTS token_rotated_expirytime ON ezprest_token_rotated USING btree (expirytime);
+--
+-- OpenID Connect (6.0.15, doc/eng-us/headless/openid-connect.md): ezprest_authcode.oidc_nonce, the nonce of the
+-- authorization request that the ID token repeats; ezprest_authcode.oidc_auth_time and ezprest_token.oidc_auth_time,
+-- when the user signed in (the auth_time claim, carried to every refresh). Without them no authorization code and
+-- no token can be stored.
+--
+ALTER TABLE ezprest_authcode ADD COLUMN IF NOT EXISTS oidc_auth_time bigint DEFAULT '0' NOT NULL;
+ALTER TABLE ezprest_authcode ADD COLUMN IF NOT EXISTS oidc_nonce character varying(255);
+ALTER TABLE ezprest_token ADD COLUMN IF NOT EXISTS oidc_auth_time bigint DEFAULT '0' NOT NULL;
 
 -- Passkeys (doc/eng-us/guides/passkeys.md).
 --

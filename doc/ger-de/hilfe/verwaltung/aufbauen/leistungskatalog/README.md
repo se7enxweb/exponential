@@ -54,7 +54,7 @@ Verwaltungsebenen beschreiben Leistungen für jede Art von Organisation, zum Bei
 | Inhaltsklassen mit Pflichtfeldern | [Inhaltsklassen für Websites](../../../ersteller/website-ersteller/inhaltsklassen-fuer-websites.md) |
 | Schlagworte mit Baum und Synonymen (eztags) | [Verschlagworten mit eztags](../../../ersteller/website-ersteller/verschlagworten-mit-eztags.md) |
 | Beziehungen und mehrere Orte je Objekt | [Beziehungen und Wiederverwendung](../../../ersteller/website-ersteller/relationen-und-wiederverwendung.md) |
-| Eingebaute Suche, oder eZ Find mit Solr | [Site-Suche](../../../ersteller/website-ersteller/suche-auf-der-website.md) |
+| Eingebaute Suche, oder exp_find mit Solr | [Site-Suche](../../../ersteller/website-ersteller/suche-auf-der-website.md) |
 | Suchstatistik | **Setup > Suchstatistiken** |
 | Formulare mit dem Information Collector | [Formulare mit dem Information Collector](../../../ersteller/website-ersteller/formulare-mit-dem-informationssammler.md) |
 

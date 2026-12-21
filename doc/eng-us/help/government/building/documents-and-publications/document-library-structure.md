@@ -64,8 +64,8 @@ listed under two types gets a second location.
 ## A publications list
 
 A template fetch lists Publication objects below the Publications folder, newest first, and a selection or tag filter
-narrows it (by type, topic or year). With eZ Find, facets do this for search results
-([Search with eZ Find and Solr](../../../creators/website-creators/search-with-ezfind-and-solr.md)). The sub-items
+narrows it (by type, topic or year). With exp_find, facets do this for search results
+([Search with exp_find and Solr](../../../creators/website-creators/search-with-ezfind-and-solr.md)). The sub-items
 table of the administration exports the same list as CSV for an inventory ([Content model and editing, 5](../../../../guides/content-model-and-editing.md#5-the-sub-items-table)).
 
 ## Rules

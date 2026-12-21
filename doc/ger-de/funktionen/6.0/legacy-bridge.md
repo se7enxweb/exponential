@@ -36,9 +36,10 @@ aufgeführt.
 | Branch / Tags | Plattform | Symfony | PHP | Benötigt |
 |---|---|---|---|---|
 | `master` (`v2.1.10` bis `v2.1.12`, 2025-08 bis 2026-04) | eZ Platform 2.5 LTS | 3.4 | 8.x mit Korrekturen | den Legacy-Kernel von Exponential |
-| `3.x` (`3.0.0.1` bis `v3.0.0.37`, 25.03. bis 11.04.2026) | eZ Platform 3.3 | 5.4 | `^8.0` | `se7enxweb/exponential ^6.0.12`, `ezsystems/ezplatform-kernel ~1.3` |
-| `4.x` (`v4.0.0.0` bis `v4.0.0.8`, 06.04. bis 18.12.2026; `v4.0.0.8` bringt den Session-Handler für PHP 8.6 und Bildvariationen) | mit Ibexa 4.6 kompatible Installationen, DXP 4.6 mit der Legacy Bridge | 5.4 | `^8.0` | `se7enxweb/exponential dev-main` |
+| `3.x` (`3.0.0.1` bis `v3.0.0.40`, 25.03. bis 19.12.2026; `v3.0.0.40` funktioniert mit einer über eine Storage Factory konfigurierten Session) | eZ Platform 3.3 | 5.4 | `^8.0` | `se7enxweb/exponential ^6.0.12`, `ezsystems/ezplatform-kernel ~1.3` |
+| `4.x` (`v4.0.0.0` bis `v4.0.0.9`, 06.04. bis 20.12.2026; `v4.0.0.8` bringt den Session-Handler für PHP 8.6 und Bildvariationen, `v4.0.0.9` macht die Dienste des Legacy-Such-Plugins öffentlich) | mit Ibexa 4.6 kompatible Installationen, DXP 4.6 mit der Legacy Bridge | 5.4 | `^8.0` | `se7enxweb/exponential ^6.0.14` (seit `v4.0.0.9`; davor `dev-main`) |
 | `5.x` (`v5.0.0.0`, `v5.0.1` bis `v5.0.15`) | Platform v5; Exponential Platform Nexus 1.3.0.12 verlangt `^5.0.15` ([Nexus mit zwei Kerneln](../../hilfe/dxp-entwickler/nexus-zwei-kernel/README.md)) | 7.4 | `^8.4` | zusätzlich `se7enxweb/site-bundle`, `se7enxweb/site-legacy-bundle`, `se7enxweb/ngsymfonytools` |
+| `6.x` (`v6.0.0`, `v6.0.1`, 19. und 20.12.2026) | Platform 6 (DXP v3.0); Exponential Platform Nexus 6 und [Platform Legacy 6](../../hilfe/dxp-entwickler/platform-legacy-6.md) | 8 (7x Synergy 8.2) | `^8.4` | die 6.x-Plattformpakete von se7enxweb; `se7enxweb/sevenx_exponential_platform_v5_database_translator ^1.0.2` |
 
 ## Installation (Projekte im Stil von Platform 2.5)
 
@@ -109,6 +110,7 @@ alten Namen bleiben dort als veraltete Aliase erhalten, sodass Skripte weiter fu
 | `4.x` `v4.0.0.0` und `v4.0.0.1` | nur die alten Namen `ezpublish:*` |
 | `4.x` ab `v4.0.0.2` | `exponential:legacy:*`, mit den alten Namen als Aliase |
 | `5.x` (alle Tags) | `exponential:legacy:*`, mit den alten Namen als Aliase |
+| `6.x` (alle Tags) | `exponential:legacy:*`, mit den alten Namen als Aliase |
 
 | Befehl | Alter Name (Alias) | Funktion |
 |---|---|---|

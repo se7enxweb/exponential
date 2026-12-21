@@ -16,6 +16,49 @@
  */
 class expOAuthMetadataController extends ezcMvcController
 {
+    /**
+     * OpenID Connect Discovery 1.0: the same document at /.well-known/openid-configuration and
+     * {ApiPrefix}/auth/v1/oauth/openid-configuration, while OpenID Connect is enabled.
+     *
+     * @return ezcMvcResult
+     */
+    public function doOpenidConfiguration()
+    {
+        if ( !expOpenIDConnect::enabled( eZINI::instance( 'rest.ini' ) ) )
+            throw new ezpContentNotFoundException( 'OpenID Connect is not enabled (rest.ini [OpenIDConnectSettings] OpenIDConnect)' );
+        return $this->doMetadata();
+    }
+
+    /**
+     * The JWKS document (RFC 7517) with the public keys of the ID tokens: the active keys and those retired less than
+     * [OpenIDConnectSettings] KeyGracePeriod ago (expOAuthSigningKeys). The first key is made here when there is none,
+     * so a client can fetch the keys before the first sign-in.
+     *
+     * @return ezcMvcResult
+     */
+    public function doJwks()
+    {
+        $restINI = eZINI::instance( 'rest.ini' );
+        if ( !expOpenIDConnect::enabled( $restINI ) )
+            throw new ezpContentNotFoundException( 'OpenID Connect is not enabled (rest.ini [OpenIDConnectSettings] OpenIDConnect)' );
+        $result = new ezcMvcResult();
+        try
+        {
+            $keys = expOAuthSigningKeys::instance( $restINI );
+            $keys->signingKey( expOpenIDConnect::signingAlgorithm( $restINI ) );
+            $jwks = $keys->jwks();
+            $result->variables = $jwks;
+            // a key set changes only on rotation: clients may keep it for an hour
+            $result->status = new expOAuthJsonResponse( 200, $jwks, array( 'Cache-Control' => 'public, max-age=3600' ) );
+        }
+        catch ( RuntimeException $e )
+        {
+            eZDebug::writeError( 'OpenID Connect JWKS: ' . $e->getMessage(), __METHOD__ );
+            $result->status = new expOAuthJsonResponse( 500, array( 'error' => 'server_error' ) );
+        }
+        return $result;
+    }
+
     public function doMetadata()
     {
         $restINI = eZINI::instance( 'rest.ini' );

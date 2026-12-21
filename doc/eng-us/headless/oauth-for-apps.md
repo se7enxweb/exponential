@@ -119,7 +119,7 @@ The token request must repeat the redirect URI of the authorization request exac
   "exp_refresh_token_rotation": true,
   "exp_refresh_token_reuse_detection": "public",
   "exp_loopback_redirect_any_port": true,
-  "exp_token_scopes": false
+  "exp_token_scopes": true
 }
 ```
 
@@ -133,8 +133,11 @@ The token request must repeat the redirect URI of the authorization request exac
   `code_challenge_methods_supported` only with `AllowPlainPkce=enabled` (and never for a public client).
   `response_types_supported` names only `code`: the implicit grant (`ImplicitGrant`) is kept for confidential clients
   written before, never offered to a public client while PKCE is required for it, and not advertised.
-- There is no `scopes_supported`: an OAuth token acts with the rights of its user, and is not narrowed to a scope
-  (`exp_token_scopes: false`). A personal API key can be narrowed ([Authentication, Scopes](authentication.md#scopes)).
+- With OpenID Connect (on by default) the document also names the userinfo, JWKS, end-session and revocation end points
+  and `scopes_supported` (`openid`, `profile`, `email`), and is served at `/.well-known/openid-configuration` as well:
+  see [OpenID Connect](openid-connect.md). The scope of a grant decides what the ID token and userinfo carry; the
+  access token still acts with the rights of its user in the REST API. A personal API key can be narrowed
+  ([Authentication, Scopes](authentication.md#scopes)).
 - `issuer` is `Issuer` when set, otherwise `site.ini [SiteSettings] SiteURL` with `https://` in front; never the host
   a request names. With neither, the document is not served (404, and a line in the error log).
 - A public client never gets the password grant, also when `PasswordGrantClients[]` lists it (a warning is logged).
@@ -243,6 +246,7 @@ only when the person chose to stay signed in, never in `localStorage`.
 ## Related pages
 
 - [Authentication](authentication.md): which credential for which client, keys, scopes, sessions
+- [OpenID Connect](openid-connect.md): ID tokens, userinfo, signing out, for applications that sign users in
 - [PKCE and state for the OAuth server](../bc/6.0/oauth-pkce.md)
 - [The oauth/authorize policy](../bc/6.0/oauth-authorize-policy.md)
 - [CORS, rate limits and the request shield](cors-rate-limits-and-shield.md)

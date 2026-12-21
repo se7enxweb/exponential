@@ -3,8 +3,8 @@ title: Suche
 audience: cms-developer
 category: cms-development
 order: 28
-summary: Für CMS-Entwickler, wie die Suche auf einer Exponential-Website funktioniert. Die Seite behandelt die eingebaute Engine und Solr über eZ Find, was indexiert wird, verzögertes Indexieren und Cron, die Suchseite und ihr Template, die Suche aus Templates und PHP, den Neuaufbau des Index und die Entscheidungen je Projekt.
-keywords: Suche, Website-Suche, eZSearchEngine, eingebaute Suche, Solr, eZ Find, ezfind, solr.ini, exp:solr, durchsuchbares Attribut, DelayedIndexing, indexcontent, updatesearchindex, Such-Template, content/search, Such-Fetch, Suchstatistik, search, site search, built-in search, searchable attribute, search template, search statistics
+summary: Für CMS-Entwickler, wie die Suche auf einer Exponential-Website funktioniert. Die Seite behandelt die eingebaute Engine und Solr über exp_find, was indexiert wird, verzögertes Indexieren und Cron, die Suchseite und ihr Template, die Suche aus Templates und PHP, den Neuaufbau des Index und die Entscheidungen je Projekt.
+keywords: Suche, Website-Suche, eZSearchEngine, eingebaute Suche, Solr, exp_find, eZ Find, ezfind, solr.ini, exp:solr, durchsuchbares Attribut, DelayedIndexing, indexcontent, updatesearchindex, Such-Template, content/search, Such-Fetch, Suchstatistik, search, site search, built-in search, searchable attribute, search template, search statistics
 type: help
 ---
 # Suche
@@ -27,7 +27,7 @@ Inhaltsmodell, was durchsuchbar ist.
 
 ## Zwei Engines
 
-| | Eingebaut | Solr über eZ Find |
+| | Eingebaut | Solr über exp_find |
 |---|---|---|
 | Einstellung | `site.ini [SearchSettings] SearchEngine=eZSearchEngine` (mitgeliefert) | die Erweiterung `ezfind` aktiv, mit einem Solr-Server |
 | Der Index liegt in | der Datenbank | dem Solr-Server |
@@ -35,8 +35,10 @@ Inhaltsmodell, was durchsuchbar ist.
 | In einer neuen Installation | ja | installiert (`se7enxweb/exp_find`), inaktiv, bis Sie es einschalten |
 
 `settings/solr.ini [SolrSettings] Enabled=false` wird mitgeliefert; `./console exp:solr status` sagt, ob ein Solr
-konfiguriert ist und antwortet ([Such-Backends](../hosting/grundlagen/such-backends.md)). Dieses Repository gibt nicht an,
-welche Solr-Versionen eZ Find braucht; entnehmen Sie das dem eigenen Repository der Erweiterung.
+konfiguriert ist und antwortet ([Such-Backends](../hosting/grundlagen/such-backends.md)). exp_find ist neu in
+Exponential 6.0.15, in jeder Installation enthalten und nicht standardmäßig aktiviert; Release 3.0.21 liefert Apache
+Solr 4.10.1 (Java 8) mit und läuft mit PHP 7.4 und 8.0 bis 8.6
+([exp_find](../../funktionen/6.0/erweiterungen/exp_find.md)).
 
 ## Was indexiert wird
 
@@ -93,7 +95,7 @@ Teil der Website beschränkt ist; für Listen ohne Suchtext ist ein Fetch `list`
 ## Suchen aus PHP
 
 `eZSearch::search( $text, $params )` führt die konfigurierte Engine aus; derselbe Code funktioniert also mit der
-eingebauten Engine und mit eZ Find. Prüfen Sie die Parameter, die Ihre Engine annimmt, in ihrer Klasse, bevor Sie sich
+eingebauten Engine und mit exp_find. Prüfen Sie die Parameter, die Ihre Engine annimmt, in ihrer Klasse, bevor Sie sich
 darauf verlassen (`kernel/classes/ezsearch.php`, die von `SearchEngine` genannte Engine-Klasse).
 
 ## Den Index neu aufbauen
@@ -105,16 +107,16 @@ php bin/php/updatesearchindex.php --clean --allow-root-user
 ```
 
 `--clean` leert zuerst den Index. Führen Sie es als Benutzer der Website aus, auf einer großen Website in einer ruhigen
-Stunde. Mit eZ Find indexieren Sie mit den eigenen Werkzeugen der Erweiterung neu.
+Stunde. Mit exp_find indexieren Sie mit den eigenen Werkzeugen der Erweiterung neu.
 
 ## Die Wahl für ein Projekt
 
 | Bedarf | Wahl |
 |---|---|
 | Ein Suchfeld auf einer kleinen oder mittleren Website | die eingebaute Engine |
-| Relevanzabstimmung, Facetten, Rechtschreibvorschläge, viele Sprachen, große Mengen | Solr über eZ Find, nachdem Sie die benötigten Versionen geprüft haben |
+| Relevanzabstimmung, Facetten, Rechtschreibvorschläge, viele Sprachen, große Mengen | Solr über exp_find, nachdem Sie die benötigten Versionen geprüft haben |
 | Nach Feldern gefilterte Listen ohne Suchtext | Fetches, nicht die Suche |
-| Ergebnisse nach bester Übereinstimmung zuerst in den Dialogen der Redakteure | mit eZ Find, `ezfind.ini [SearchSettings] SortBy[]` ([Die Reihenfolge der Suchergebnisse](../../anleitungen/inhaltsmodell-und-bearbeitung.md#die-reihenfolge-der-suchergebnisse-in-den-dialogen-des-editors)) |
+| Ergebnisse nach bester Übereinstimmung zuerst in den Dialogen der Redakteure | mit exp_find, `ezfind.ini [SearchSettings] SortBy[]` ([Die Reihenfolge der Suchergebnisse](../../anleitungen/inhaltsmodell-und-bearbeitung.md#die-reihenfolge-der-suchergebnisse-in-den-dialogen-des-editors)) |
 
 ## Verwandte Seiten
 

@@ -18,7 +18,7 @@
 #[\PHPUnit\Framework\Attributes\Group('oauth')]
 class expOAuthPkceSchemaTest extends PHPUnit\Framework\TestCase
 {
-    private static $columns = array( 'client_id', 'code_challenge', 'code_challenge_method', 'expirytime', 'id', 'redirect_uri', 'scope', 'user_id' );
+    private static $columns = array( 'client_id', 'code_challenge', 'code_challenge_method', 'expirytime', 'id', 'oidc_auth_time', 'oidc_nonce', 'redirect_uri', 'scope', 'user_id' );
 
     private static function root()
     {
@@ -81,7 +81,7 @@ class expOAuthPkceSchemaTest extends PHPUnit\Framework\TestCase
 
         $sql = (string)file_get_contents( self::root() . '/update/database/sqlite/6.0/dbupdate-6.0.0-6.0.15.sql' );
         preg_match_all( '/^ALTER TABLE ezprest_authcode [^;]+;/m', $sql, $statements );
-        $this->assertCount( 3, $statements[0], 'code_challenge, code_challenge_method and (6.0.15, OAuth for apps) redirect_uri' );
+        $this->assertCount( 5, $statements[0], 'code_challenge, code_challenge_method, (6.0.15, OAuth for apps) redirect_uri and (OpenID Connect) oidc_auth_time, oidc_nonce' );
         foreach ( $statements[0] as $statement )
             $pdo->exec( $statement );
 

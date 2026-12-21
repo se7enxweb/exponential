@@ -149,6 +149,14 @@ a page rendered in between from an old view in Valkey is stored in the HTTP cach
 * Entries live in memory: size the server for the number of pages and siteaccesses, and set an eviction policy.
 * A server outage turns into cache misses; the extension decides how errors are reported.
 
+## Releases of 15 to 20 December 2026
+
+- [v1.0.2.15](https://github.com/se7enxweb/sevenx_valkey_cache/releases/tag/v1.0.2.15) (2026-12-15): a content change purges its indexes in three round trips
+- [v1.0.2.16](https://github.com/se7enxweb/sevenx_valkey_cache/releases/tag/v1.0.2.16) (2026-12-16): every cache in Valkey through a cluster file handler, with shared expiry timestamps
+- [v1.0.2.17](https://github.com/se7enxweb/sevenx_valkey_cache/releases/tag/v1.0.2.17) (2026-12-16): cluster mode for the block cache and the INI cache, --purge-old
+
+Every extension release of that week: [Extension releases of 15 to 20 December 2026](../extension-releases-2026-12.md).
+
 ## Related pages
 
 - [Cache clear: rename aside](../cache-clear-rename-aside.md)

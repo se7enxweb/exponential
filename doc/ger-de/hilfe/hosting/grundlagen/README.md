@@ -56,7 +56,7 @@ Zurück zum Anfang der Hilfe zum Hosting: [Hosting-Anbieter: hier beginnen](../h
 | [Beschreibbare Verzeichnisse und Berechtigungen](beschreibbare-verzeichnisse-und-berechtigungen.md) | Was beschreibbar sein muss, ein Benutzer oder eine Gruppe, die gehärteten Dateimodi |
 | [Speicher, CPU und Festplatte dimensionieren](speicher-cpu-und-festplatte-dimensionieren.md) | Die Zahlen, die das Repository nennt, und wie Sie den Rest messen |
 | [Bildverarbeitung und Medien](bildverarbeitung-und-medien.md) | GD und ImageMagick, Bild-Aliase, akzeptierte Upload-Typen |
-| [Such-Backends](such-backends.md) | Die eingebaute Suche, verzögerte Indizierung und Solr über eZ Find |
+| [Such-Backends](such-backends.md) | Die eingebaute Suche, verzögerte Indizierung und Solr über exp_find |
 
 ## Die Kurzfassung
 

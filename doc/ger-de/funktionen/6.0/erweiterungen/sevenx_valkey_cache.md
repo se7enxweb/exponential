@@ -160,6 +160,14 @@ wieder im HTTP-Cache.
   Verdrängungsrichtlinie.
 * Ein Ausfall des Servers wird zu Cache-Fehltreffern; die Extension entscheidet, wie Fehler gemeldet werden.
 
+## Releases vom 15. bis 20. Dezember 2026
+
+- [v1.0.2.15](https://github.com/se7enxweb/sevenx_valkey_cache/releases/tag/v1.0.2.15) (2026-12-15): a content change purges its indexes in three round trips
+- [v1.0.2.16](https://github.com/se7enxweb/sevenx_valkey_cache/releases/tag/v1.0.2.16) (2026-12-16): every cache in Valkey through a cluster file handler, with shared expiry timestamps
+- [v1.0.2.17](https://github.com/se7enxweb/sevenx_valkey_cache/releases/tag/v1.0.2.17) (2026-12-16): cluster mode for the block cache and the INI cache, --purge-old
+
+Jedes Release einer Erweiterung in dieser Woche: [Releases der Erweiterungen vom 15. bis 20. Dezember 2026](../erweiterungs-releases-2026-12.md).
+
 ## Verwandte Seiten
 
 - [Leeren von Caches durch Umbenennen](../cache-leeren-durch-umbenennen.md)

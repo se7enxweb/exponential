@@ -4,7 +4,7 @@ audience: government, admin, website-creator
 category: public-sector
 order: 60
 summary: Wann eine Behörde ihre Site-Suche mit der Erweiterung ezfind auf Solr umstellen sollte, was Solr bringt (Relevanz, Facetten, Cores je Sprache, Autovervollständigung, Rechtschreibprüfung), was der Betrieb kostet und die Schritte zum Einschalten mit exp:solr.
-keywords: Solr, Facetten, Relevanz, Autovervollständigung, Rechtschreibprüfung, Suchserver, ezfind, eZ Find, facets, relevance, exp:solr, solr.ini, SearchEngine ezsolr, autocomplete, spell check, MoreLikeThis, search server
+keywords: Solr, Facetten, Relevanz, Autovervollständigung, Rechtschreibprüfung, Suchserver, ezfind, exp_find, eZ Find, facets, relevance, exp:solr, solr.ini, SearchEngine ezsolr, autocomplete, spell check, MoreLikeThis, search server
 type: help
 ---
 # Solr mit ezfind

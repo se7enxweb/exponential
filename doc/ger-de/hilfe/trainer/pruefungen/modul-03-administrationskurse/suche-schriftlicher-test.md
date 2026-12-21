@@ -3,8 +3,8 @@ title: "Lektion 3.3: Suche, schriftlicher Test"
 audience: trainer, admin, developer
 category: training
 order: 33
-summary: Ein schriftlicher Test mit zwölf Fragen für das Ende des Kurses Suche, zur Schnellsuche und erweiterten Suche, zum Inhaltsfinder, zur eingebauten Suchmaschine und ihren Grenzen, zu verzögerter Indizierung und Cron, zum Neuaufbau des Index, zu Solr über eZ Find und zu Suchstatistiken, mit einem Lösungsschlüssel, der die Dokumentation zitiert. 25 Minuten für die Teilnehmenden.
-keywords: prüfungen und praktische übungen, suche, schriftlicher test, schnellsuche, erweiterte suche, inhaltsfinder, eZSearchEngine, verzögerte indizierung, indexcontent, updatesearchindex, Solr, eZ Find, LogSearchStats, assessments and practical exercises, search, written test, quick search, advanced search, content finder, delayed indexing
+summary: Ein schriftlicher Test mit zwölf Fragen für das Ende des Kurses Suche, zur Schnellsuche und erweiterten Suche, zum Inhaltsfinder, zur eingebauten Suchmaschine und ihren Grenzen, zu verzögerter Indizierung und Cron, zum Neuaufbau des Index, zu Solr über exp_find und zu Suchstatistiken, mit einem Lösungsschlüssel, der die Dokumentation zitiert. 25 Minuten für die Teilnehmenden.
+keywords: prüfungen und praktische übungen, suche, schriftlicher test, schnellsuche, erweiterte suche, inhaltsfinder, eZSearchEngine, verzögerte indizierung, indexcontent, updatesearchindex, Solr, exp_find, eZ Find, LogSearchStats, assessments and practical exercises, search, written test, quick search, advanced search, content finder, delayed indexing
 type: help
 ---
 # Lektion 3.3: Suche, schriftlicher Test
@@ -35,7 +35,7 @@ Wer diesen Test besteht, hat gezeigt, dass er Folgendes kann:
 - erklären, warum ein vorhandenes Element nicht gefunden wird;
 - erklären, wo der eingebaute Index liegt und was die verzögerte Indizierung ändert;
 - den Befehl nennen, der den Index neu aufbaut, und wann er auszuführen ist;
-- beschreiben, was Solr über eZ Find hinzufügt und was es braucht.
+- beschreiben, was Solr über exp_find hinzufügt und was es braucht.
 
 ## Hinweise für Trainer
 
@@ -72,7 +72,7 @@ eingegeben hat, und diese kann personenbezogene Daten enthalten; deshalb steht F
 9. Nach einem Datenbankimport sind die Suchergebnisse falsch. Welcher Befehl baut den Index neu auf, und was bewirkt
    `--clean`?
 10. Warum ist `LogSearchStats` im Auslieferungszustand ausgeschaltet?
-11. Was braucht Solr über eZ Find, was die eingebaute Suche nicht braucht?
+11. Was braucht Solr über exp_find, was die eingebaute Suche nicht braucht?
 12. Welcher Befehl sagt Ihnen, ob ein konfiguriertes Solr antwortet?
 
 <details>
@@ -97,7 +97,7 @@ eingegeben hat, und diese kann personenbezogene Daten enthalten; deshalb steht F
 10. Die Statistik speichert jede Phrase, die ein Besucher eingegeben hat, und diese kann personenbezogene Daten
     enthalten ([Such-Backends](../../../hosting/grundlagen/such-backends.md#die-eingebaute-suche)).
 11. Einen Solr-Server, lokal oder entfernt, die Erweiterung `ezfind` und eingeschaltete `[SolrSettings]` in
-    `solr.ini` ([Such-Backends](../../../hosting/grundlagen/such-backends.md#solr-über-ez-find)).
+    `solr.ini` ([Such-Backends](../../../hosting/grundlagen/such-backends.md#solr-über-exp_find)).
 12. `php bin/php/console exp:solr status` (oder `ping`)
     ([Such-Backends](../../../hosting/grundlagen/such-backends.md#der-befehl-expsolr)).
 

@@ -49,7 +49,7 @@ und wo Exponential es bietet.
 | Nachrichtenfeeds für Medien und andere Websites | RSS-Exporte | [RSS-Feeds](../../../../anleitungen/rss-feeds.md) |
 | Benachrichtigungen an Abonnenten | Das Benachrichtigungssystem und die E-Mail-Einstellungen | [Benachrichtigungen](../../../../anleitungen/benachrichtigungen-administrator.md) |
 | Themen quer über Einheiten | Tags mit eztags | [Verschlagworten mit eztags](../../../ersteller/website-ersteller/verschlagworten-mit-eztags.md) |
-| Suche über eine große Website | Eingebaute Suche oder eZ Find mit Solr | [Suche mit eZ Find und Solr](../../../ersteller/website-ersteller/suche-mit-ezfind-und-solr.md) |
+| Suche über eine große Website | Eingebaute Suche oder exp_find mit Solr | [Suche mit exp_find und Solr](../../../ersteller/website-ersteller/suche-mit-ezfind-und-solr.md) |
 | Lastspitzen | Ansichts-Cache, statischer Cache, Antwort-Cache von Velocity | [Leistung und Caching](../../../ersteller/website-ersteller/leistung-und-caching.md) |
 
 ## Umfang und Rhythmus

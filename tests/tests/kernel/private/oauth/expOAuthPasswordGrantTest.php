@@ -16,6 +16,20 @@ use PHPUnit\Framework\TestCase;
  */
 class expOAuthPasswordGrantTest extends TestCase
 {
+    /**
+     * The error object the token end point answered with (RFC 6749, section 5.2, expOAuthJsonResponse).
+     *
+     * @param ezpRestOauthTokenController $controller
+     * @return array
+     */
+    private function tokenError( ezpRestOauthTokenController $controller )
+    {
+        $result = $controller->doHandleRequest();
+        $this->assertInstanceOf( expOAuthJsonResponse::class, $result->status );
+        $this->assertGreaterThanOrEqual( 400, $result->status->code );
+        return $result->status->data;
+    }
+
     protected $savedClients = null;
 
     protected function setUp(): void
@@ -95,9 +109,8 @@ class expOAuthPasswordGrantTest extends TestCase
         $request->post = array( 'grant_type' => 'password', 'client_id' => 'app1', 'username' => 'u', 'password' => 'p' );
         $controller = new ezpRestOauthTokenController( 'handleRequest', $request );
 
-        $this->expectException( ezpOauthInvalidRequestException::class );
-        $this->expectExceptionMessage( 'unsupported_grant_type' );
-        $controller->doHandleRequest();
+        // answered as the JSON error object of RFC 6749, section 5.2
+        $this->assertSame( array( 'error' => 'unsupported_grant_type' ), $this->tokenError( $controller ) );
     }
 
     public function testPasswordGrantNamesMissingCredentials()
@@ -107,9 +120,8 @@ class expOAuthPasswordGrantTest extends TestCase
         $request->post = array( 'grant_type' => 'password', 'client_id' => 'app1' );
         $controller = new ezpRestOauthTokenController( 'handleRequest', $request );
 
-        $this->expectException( ezpOauthInvalidRequestException::class );
-        $this->expectExceptionMessage( 'Missing username, password parameters.' );
-        $controller->doHandleRequest();
+        // answered as the JSON error object of RFC 6749, section 5.2
+        $this->assertSame( array( 'error' => 'invalid_request', 'error_description' => 'Missing username, password parameters.' ), $this->tokenError( $controller ) );
     }
 
     public function testPasswordGrantRefusesCredentialsPostedAsLists()
@@ -119,9 +131,8 @@ class expOAuthPasswordGrantTest extends TestCase
         $request->post = array( 'grant_type' => 'password', 'client_id' => 'app1', 'username' => array( 'u' ), 'password' => 'p' );
         $controller = new ezpRestOauthTokenController( 'handleRequest', $request );
 
-        $this->expectException( ezpOauthInvalidRequestException::class );
-        $this->expectExceptionMessage( 'Invalid username parameter.' );
-        $controller->doHandleRequest();
+        // answered as the JSON error object of RFC 6749, section 5.2
+        $this->assertSame( array( 'error' => 'invalid_request', 'error_description' => 'Invalid username parameter.' ), $this->tokenError( $controller ) );
     }
 
     public function testRightPasswordOfAnEnabledUserIsAccepted()

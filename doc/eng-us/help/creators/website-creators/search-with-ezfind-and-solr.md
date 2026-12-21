@@ -13,6 +13,12 @@ This page is for website creators whose site outgrows the built-in search. The `
 to an Apache Solr server; Solr is optional and nothing changes until you switch it on
 ([exp:solr](../../../features/6.0/web-server-and-solr-commands.md#expsolr-an-optional-search-server)).
 
+The `ezfind` extension is exp_find (`se7enxweb/exp_find`), new in Exponential 6.0.15: every default installation
+includes it in `extension/ezfind`, and it is not activated by default. Release 3.0.21 is the first under the new
+name; it replaces `se7enxweb/ezfind`, runs on PHP 7.4 and 8.0 to 8.6 and indexes tags once the new `schema.xml` is
+in your Solr core. What is new, the switch from the old package name and the schema step:
+[exp_find](../../../features/6.0/extensions/exp_find.md).
+
 ## Contents
 
 1. [When Solr is worth it](#when-solr-is-worth-it)

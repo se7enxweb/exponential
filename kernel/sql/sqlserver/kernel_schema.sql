@@ -1049,6 +1049,8 @@ CREATE TABLE ezprest_authcode (
   code_challenge_method NVARCHAR(10) CONSTRAINT [DF_ezprest_authcode_code_challenge_method] DEFAULT NULL NULL,
   expirytime BIGINT CONSTRAINT [DF_ezprest_authcode_expirytime] DEFAULT 0 NOT NULL,
   id NVARCHAR(200) CONSTRAINT [DF_ezprest_authcode_id] DEFAULT N'' NOT NULL,
+  oidc_auth_time BIGINT CONSTRAINT [DF_ezprest_authcode_oidc_auth_time] DEFAULT 0 NOT NULL,
+  oidc_nonce NVARCHAR(255) CONSTRAINT [DF_ezprest_authcode_oidc_nonce] DEFAULT NULL NULL,
   redirect_uri NVARCHAR(MAX) NULL,
   scope NVARCHAR(200) CONSTRAINT [DF_ezprest_authcode_scope] DEFAULT NULL NULL,
   user_id INT CONSTRAINT [DF_ezprest_authcode_user_id] DEFAULT 0 NOT NULL
@@ -1085,6 +1087,7 @@ CREATE TABLE ezprest_token (
   client_id NVARCHAR(200) CONSTRAINT [DF_ezprest_token_client_id] DEFAULT N'' NOT NULL,
   expirytime BIGINT CONSTRAINT [DF_ezprest_token_expirytime] DEFAULT 0 NOT NULL,
   id NVARCHAR(200) CONSTRAINT [DF_ezprest_token_id] DEFAULT N'' NOT NULL,
+  oidc_auth_time BIGINT CONSTRAINT [DF_ezprest_token_oidc_auth_time] DEFAULT 0 NOT NULL,
   refresh_token NVARCHAR(200) CONSTRAINT [DF_ezprest_token_refresh_token] DEFAULT N'' NOT NULL,
   scope NVARCHAR(200) CONSTRAINT [DF_ezprest_token_scope] DEFAULT NULL NULL,
   user_id INT CONSTRAINT [DF_ezprest_token_user_id] DEFAULT 0 NOT NULL

@@ -7,7 +7,8 @@ diesen PHP-Versionen funktionieren.
 | | |
 |---|---|
 | Repository | `se7enxweb/layouts-core` (Fork des Upstream-Layouts-Kerns, `netgen/layouts-core`) |
-| Neuestes Tag | `2.0.0-se7enx.1` (19.04.2026) |
+| Neueste Releases | `2.0.0` (19.12.2026): das erste Release der Linie 2.0 als `se7enxweb/layouts-core`, das `netgen/layouts-core` in seiner eigenen Version ersetzt; PHP 8.4 oder neuer mit Symfony 7.3 oder 8 (7x Synergy 8) und DBAL 3.10 oder 4. `1.4.15` (19.12.2026): `se7enxweb/htmlpurifier ~4.19.2`, PHP 8.6 und 8.7. Davor: `2.0.0-se7enx.1` (19.04.2026) |
+| Der 6.x-Stack | Exponential Platform Nexus 6 und Exponential Platform Legacy 6 nutzen Layouts-Core 2.0 mit `se7enxweb/layouts-ibexa` 3.0.0, dessen Query-Typen für Site API, Relationslisten und Tags 3.0.0 (`se7enxweb/layouts-ibexa-site-api`, `-relation-list-query`, `-tags-query`) und `se7enxweb/content-browser-ibexa` 3.0.0 ([Nexus 6](../../hilfe/dxp-entwickler/nexus-6.md), [Platform Legacy 6](../../hilfe/dxp-entwickler/platform-legacy-6.md)) |
 | Upstream-Releases in der Historie | `1.4.10` (06.09.2024), `1.4.11`, `1.4.12`, `1.4.13` (17.12.2025), `2.0.0` (25.02.2026) |
 | Chronik | [layouts-core](../../geschichte/oekosystem/layouts-core.md): 450 Änderungen, eine davon vom Team von se7enxweb |
 | Gegenstück in Exponential 6 | die Extensions `explayouts`, `explayouts_ui`, `explayouts_ui_api`; siehe [Exponential Layouts](../../bc/6.0/layouts.md) |

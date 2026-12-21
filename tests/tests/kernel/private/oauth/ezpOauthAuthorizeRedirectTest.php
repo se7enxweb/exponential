@@ -329,6 +329,128 @@ class ezpOauthAuthorizeRedirectTest extends PHPUnit\Framework\TestCase
         $this->assertStringContainsString( 'value="{$value|wash}"', $tpl );
     }
 
+    /** @return array the query parameters of a redirect's Location */
+    private static function query( array $result )
+    {
+        parse_str( (string)parse_url( (string)$result['location'], PHP_URL_QUERY ), $query );
+        return $query;
+    }
+
+    public function testOpenIDConnectCodeCarriesScopeNonceAndSignInTime()
+    {
+        $result = $this->authorize( self::validRequest() + array( 'scope' => 'openid email profile read', 'nonce' => 'n-0S6_WzA2Mj' ), array(),
+                                    self::signedIn( array( 'session' => array( 'expAuthTime' => 1700000000 ) ) ) );
+        $this->assertSame( '302 Found', $result['status'] );
+        $this->assertSame( 'ezpRestAuthcode', $result['saved']['class'] );
+        // unknown scopes are left out of the grant
+        $this->assertSame( 'openid profile email', $result['saved']['scope'] );
+        $this->assertSame( 'n-0S6_WzA2Mj', $result['saved']['oidc_nonce'] );
+        $this->assertSame( 1700000000, $result['saved']['oidc_auth_time'] );
+    }
+
+    public function testAPlainOAuthCodeHasNoScopeAndNoNonce()
+    {
+        $result = $this->authorize( self::validRequest() + array( 'scope' => 'read', 'nonce' => 'ignored' ), array(), self::signedIn() );
+        $this->assertNull( $result['saved']['scope'] );
+        $this->assertNull( $result['saved']['oidc_nonce'] );
+        $this->assertSame( 0, $result['saved']['oidc_auth_time'] );
+    }
+
+    public function testOpenIDConnectNeedsTheCodeFlow()
+    {
+        $result = $this->authorize( self::validRequest( 'token' ) + array( 'scope' => 'openid', 'state' => 's' ), array(),
+                                    self::signedIn( array( 'ini' => array( 'ImplicitGrant' => 'enabled' ) ) ) );
+        $this->assertSame( array( 'error' => 'unsupported_response_type', 'error_description' => 'OpenID Connect uses response_type=code', 'state' => 's' ),
+                           self::query( $result ) );
+        $this->assertArrayNotHasKey( 'saved', $result );
+    }
+
+    public static function badOpenIDParameterProvider()
+    {
+        return array( 'unknown prompt' => array( array( 'prompt' => 'always' ) ),
+                      'none with login' => array( array( 'prompt' => 'none login' ) ),
+                      'negative max_age' => array( array( 'max_age' => '-5' ) ),
+                      'long nonce' => array( array( 'nonce' => str_repeat( 'x', 300 ) ) ) );
+    }
+
+    #[\PHPUnit\Framework\Attributes\DataProvider('badOpenIDParameterProvider')]
+    public function testABadOpenIDParameterIsAnInvalidRequest( array $parameters )
+    {
+        $result = $this->authorize( self::validRequest() + array( 'scope' => 'openid' ) + $parameters, array(), self::signedIn() );
+        $this->assertSame( 'invalid_request', self::query( $result )['error'] );
+        $this->assertArrayNotHasKey( 'saved', $result );
+    }
+
+    public function testPromptNoneWithoutASignedInUserIsLoginRequired()
+    {
+        $result = $this->authorize( self::validRequest() + array( 'scope' => 'openid', 'prompt' => 'none', 'state' => 'st' ), array(),
+                                    array( 'anonymous' => true ) );
+        $this->assertSame( array( 'error' => 'login_required', 'state' => 'st' ), self::query( $result ) );
+        // without prompt=none the sign-in form is shown, as before
+        $this->assertSame( 'login', $this->authorize( self::validRequest() + array( 'scope' => 'openid' ), array(), array( 'anonymous' => true ) )['reached'] );
+    }
+
+    public function testPromptNoneWhereConsentIsNeededIsConsentRequired()
+    {
+        // a public client is confirmed on every sign-in: with prompt=none it cannot be
+        $result = $this->authorize( array( 'client_id' => 'public-client' ) + self::validRequest() + array( 'scope' => 'openid', 'prompt' => 'none',
+                                    'code_challenge' => self::CHALLENGE, 'code_challenge_method' => 'S256' ), array(), self::signedIn() );
+        $this->assertSame( 'consent_required', self::query( $result )['error'] );
+        // a remembered authorization gives the code without a page
+        $result = $this->authorize( self::validRequest() + array( 'scope' => 'openid', 'prompt' => 'none' ), array(), self::signedIn() );
+        $this->assertSame( 'openid', $result['saved']['scope'] );
+    }
+
+    public function testPromptConsentShowsTheConsentPageWithTheNonce()
+    {
+        $result = $this->authorize( self::validRequest() + array( 'scope' => 'openid', 'prompt' => 'consent', 'nonce' => 'abc' ), array(), self::signedIn() );
+        $this->assertSame( 'consent', $result['reached'] );
+        $this->assertSame( 'abc', $result['parameters']['nonce'] );
+        $this->assertArrayNotHasKey( 'prompt', $result['parameters'], 'prompt is not carried through the form' );
+        // the Authorize POST of that form issues the code with the nonce
+        $posted = $this->authorize( array(), array( 'AuthorizeButton' => '1', 'ConsentNonce' => $result['nonce'] ) + $result['parameters'],
+                                    self::signedIn( array( 'session' => $result['session'] ) ) );
+        $this->assertSame( 'abc', $posted['saved']['oidc_nonce'] );
+        $this->assertSame( 'openid', $posted['saved']['scope'] );
+    }
+
+    public function testPromptLoginSignsTheUserInAgain()
+    {
+        $request = self::validRequest() + array( 'scope' => 'openid', 'prompt' => 'login', 'nonce' => 'n1' );
+        $first = $this->authorize( $request, array(), self::signedIn( array( 'session' => array( 'expAuthTime' => 1000 ) ) ) );
+        $this->assertSame( 'login', $first['reached'] );
+        $this->assertTrue( $first['loggedOut'] );
+        $this->assertArrayNotHasKey( 'expAuthTime', $first['session'] );
+        $requests = $first['session']['ExpOAuthLoginRequests'];
+        $this->assertCount( 1, $requests );
+        $requestedAt = reset( $requests );
+
+        // the sign-in that follows comes back to the same request and is newer: the code is issued, the request forgotten
+        $second = $this->authorize( $request, array(), self::signedIn( array( 'session' => array( 'ExpOAuthLoginRequests' => $requests, 'expAuthTime' => $requestedAt + 1 ) ) ) );
+        $this->assertSame( '302 Found', $second['status'] );
+        $this->assertSame( $requestedAt + 1, $second['saved']['oidc_auth_time'] );
+    }
+
+    public function testMaxAgeSignsAnOldSignInAgain()
+    {
+        $request = self::validRequest() + array( 'scope' => 'openid', 'max_age' => '60' );
+        $this->assertSame( 'login', $this->authorize( $request, array(), self::signedIn( array( 'session' => array( 'expAuthTime' => time() - 3600 ) ) ) )['reached'] );
+        $this->assertSame( 'login', $this->authorize( $request, array(), self::signedIn() )['reached'], 'an unknown sign-in time is too old' );
+        $fresh = $this->authorize( $request, array(), self::signedIn( array( 'session' => array( 'expAuthTime' => time() - 5 ) ) ) );
+        $this->assertSame( '302 Found', $fresh['status'] );
+        // with prompt=none an old sign-in is login_required, never a page
+        $none = $this->authorize( $request + array( 'prompt' => 'none' ), array(), self::signedIn( array( 'session' => array( 'expAuthTime' => time() - 3600 ) ) ) );
+        $this->assertSame( 'login_required', self::query( $none )['error'] );
+    }
+
+    public function testTheLogoutTemplateWritesEveryParameterAsAHiddenField()
+    {
+        $tpl = (string)file_get_contents( dirname( __DIR__, 5 ) . '/design/standard/templates/oauth/logout.tpl' );
+        $this->assertStringContainsString( '{foreach $httpParameters as $name => $value}', $tpl );
+        $this->assertStringContainsString( 'value="{$value|wash}"', $tpl );
+        $this->assertStringNotContainsString( 'style=', $tpl );
+    }
+
     public function testTheAutoloadGeneratorFindsNoClassInTheHarness()
     {
         // the stand-ins carry kernel class names; declared as classes, ezpgenerateautoloads.php -s would map them to

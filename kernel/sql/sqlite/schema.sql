@@ -693,6 +693,8 @@ CREATE TABLE `ezprest_authcode` (
 ,  `code_challenge_method` varchar(10) DEFAULT NULL
 ,  `expirytime` integer NOT NULL DEFAULT '0'
 ,  `id` varchar(200) NOT NULL DEFAULT ''
+,  `oidc_auth_time` integer NOT NULL DEFAULT '0'
+,  `oidc_nonce` varchar(255) DEFAULT NULL
 ,  `redirect_uri` longtext
 ,  `scope` varchar(200) DEFAULT NULL
 ,  `user_id` integer NOT NULL DEFAULT '0'
@@ -722,6 +724,7 @@ CREATE TABLE `ezprest_token` (
   `client_id` varchar(200) NOT NULL DEFAULT ''
 ,  `expirytime` integer NOT NULL DEFAULT '0'
 ,  `id` varchar(200) NOT NULL DEFAULT ''
+,  `oidc_auth_time` integer NOT NULL DEFAULT '0'
 ,  `refresh_token` varchar(200) NOT NULL DEFAULT ''
 ,  `scope` varchar(200) DEFAULT NULL
 ,  `user_id` integer NOT NULL DEFAULT '0'

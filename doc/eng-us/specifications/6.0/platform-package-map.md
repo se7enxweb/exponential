@@ -19,15 +19,15 @@ A "-" means the repository declares nothing for that column, or has no tag.
 
 | Repository | Composer package | Replaces | PHP | Newest tag |
 |---|---|---|---|---|
-| [cjw-exponential-platform-nexus](../../history/ecosystem/cjw-exponential-platform-nexus.md) | `se7enxweb/cjw-exponential-platform-nexus` | `ezsystems/ezpublish-community`, `ezsystems/ezpublish-kernel` | `^7.1.3 \|\| ^7.2 \|\| ^7.4 \|\| ^8.0 \|\| ^8....` | 1.0.0.6 (2026-04-22) |
+| [cjw-exponential-platform-nexus](../../history/ecosystem/cjw-exponential-platform-nexus.md) | `se7enxweb/cjw-exponential-platform-nexus` | `ezsystems/ezpublish-community`, `ezsystems/ezpublish-kernel` | `^7.1.3 \|\| ^7.2 \|\| ^7.4 \|\| ^8.0 \|\| ^8....` | 1.0.0.17 (2026-12-20) |
 | [exponential-legacy-installer](../../history/ecosystem/exponential-legacy-installer.md) | `se7enxweb/exponential-legacy-installer` | `ezsystems/ezpublish-legacy-installer`, `se7enxweb/ezpublish-legacy-installer` | `^7.4 \|\| ^8.1 \|\| ^8.2` | 2.2.3 (2026-06-19) |
-| [exponential-platform](../../history/ecosystem/exponential-platform.md) | `se7enxweb/exponential-platform` | `paragonie/random_compat`, `symfony/polyfill-ctype`, `symfony/polyfill-iconv` (+3) | `^7.3 \|\| ^8.1 \|\| ^8.2 \|\| ^8.3 \|\| ^8.4` | v3.2.9 (2025-09-28) |
-| [exponential-platform-dxp](../../history/ecosystem/exponential-platform-dxp.md) | `se7enxweb/exponential-platform-dxp` | - | `>=8.3` (branch `5.x`); 8.4 to 8.7 on branch `6.0` (DXP v3.0, Symfony 8) | v0.0.0.6 (2026-12-18, 5.x); v6.0.0.1 (2026-12-19, 6.0) |
-| [exponential-platform-dxp-skeleton](../../history/ecosystem/exponential-platform-dxp-skeleton.md) | `se7enxweb/exponential-platform-dxp-skeleton` | `symfony/polyfill-ctype`, `symfony/polyfill-iconv`, `symfony/polyfill-php72` | `>=8.3` (branch `5.x`); 8.4 to 8.7 on branch `6.x` (DXP v3.0) | v2.0.0.8 (2026-12-19, 5.x); v3.0.0.0 (2026-12-19, 6.x) |
-| [exponential-platform-legacy](../../history/ecosystem/exponential-platform-legacy.md) | `se7enxweb/exponential-platform-legacy` | `ezsystems/ezpublish-community`, `ezsystems/ezpublish-kernel` | `^7.1.3 \|\| ^8.1 \|\| ^8.2` | v5.0.2 (2026-04-16) |
-| [exponential-platform-nexus](../../history/ecosystem/exponential-platform-nexus.md) | `se7enxweb/exponential-platform-nexus` | `ezsystems/ezpublish-community`, `ezsystems/ezpublish-kernel` | `^7.1.3 \|\| ^7.2 \|\| ^7.4 \|\| ^8.0 \|\| ^8....` | 1.3.0.12 (2026-12-18) |
+| [exponential-platform](../../history/ecosystem/exponential-platform.md) | `se7enxweb/exponential-platform` | `paragonie/random_compat`, `symfony/polyfill-ctype`, `symfony/polyfill-iconv` (+3) | `^7.3 \|\| ^8.1 \|\| ^8.2 \|\| ^8.3 \|\| ^8.4` | v3.2.12 (2026-12-19) |
+| [exponential-platform-dxp](../../history/ecosystem/exponential-platform-dxp.md) | `se7enxweb/exponential-platform-dxp` | - | `>=8.3` (branch `5.x`); 8.4 to 8.7 on branch `6.0` (DXP v3.0, Symfony 8) | v6.0.0.2 (2026-12-19) |
+| [exponential-platform-dxp-skeleton](../../history/ecosystem/exponential-platform-dxp-skeleton.md) | `se7enxweb/exponential-platform-dxp-skeleton` | `symfony/polyfill-ctype`, `symfony/polyfill-iconv`, `symfony/polyfill-php72` | `>=8.3` (branch `5.x`); 8.4 to 8.7 on branch `6.x` (DXP v3.0) | v3.0.0.1 (2026-12-19) |
+| [exponential-platform-legacy](../../history/ecosystem/exponential-platform-legacy.md) | `se7enxweb/exponential-platform-legacy` | `ezsystems/ezpublish-community`, `ezsystems/ezpublish-kernel` | `^7.1.3 \|\| ^8.1 \|\| ^8.2` | v6.0.0.0 (2026-12-20) |
+| [exponential-platform-nexus](../../history/ecosystem/exponential-platform-nexus.md) | `se7enxweb/exponential-platform-nexus` | `ezsystems/ezpublish-community`, `ezsystems/ezpublish-kernel` | `^7.1.3 \|\| ^7.2 \|\| ^7.4 \|\| ^8.0 \|\| ^8....` | v6.0.0.1 (2026-12-20) |
 | [exponential-platform-nexus-starter](../../history/ecosystem/exponential-platform-nexus-starter.md) | `(none declared)` | `symfony/polyfill-ctype`, `symfony/polyfill-iconv`, `symfony/polyfill-php72` | `>=8.4` | 1.0.0.0 (2026-04-26) |
-| [exponential-platform-v4x-dxp-skeleton](../../history/ecosystem/exponential-platform-v4x-dxp-skeleton.md) | `se7enxweb/exponential-platform-v4x-dxp-skeleton` | `symfony/polyfill-ctype`, `symfony/polyfill-iconv`, `symfony/polyfill-php72` | `^7.4 \|\| ^8.0 \|\| ^8.1 \|\| ^8.2 \|\| ^8.3 ...` | - |
+| [exponential-platform-v4x-dxp-skeleton](../../history/ecosystem/exponential-platform-v4x-dxp-skeleton.md) | `se7enxweb/exponential-platform-v4x-dxp-skeleton` | `symfony/polyfill-ctype`, `symfony/polyfill-iconv`, `symfony/polyfill-php72` | `^7.4 \|\| ^8.0 \|\| ^8.1 \|\| ^8.2 \|\| ^8.3 ...` | v1.0.0.6 (2026-12-20) |
 | [oss](../../history/ecosystem/oss.md) | `se7enxweb/oss` | `ibexa/oss` | `^7.3 \|\| ^8.0 \|\| ^8.1 \|\| ^8.2 \|\| ^8.3 ...` | v4.6.0-beta4 (2023-12-21) |
 | [oss-skeleton](../../history/ecosystem/oss-skeleton.md) | `ibexa/oss-skeleton` | - | `-` | v5.0.3 (2025-10-17) |
 
@@ -44,8 +44,8 @@ A "-" means the repository declares nothing for that column, or has no tag.
 
 | Repository | Composer package | Replaces | PHP | Newest tag |
 |---|---|---|---|---|
-| [admin-ui-7x](../../history/ecosystem/admin-ui-7x.md) | `se7enxweb/admin-ui` | `ibexa/admin-ui`, `ezsystems/ezplatform-admin-ui` | `>=8.3` | v5.0.4 (2026-04-17) |
-| [admin-ui-assets](../../history/ecosystem/admin-ui-assets.md) | `se7enxweb/admin-ui-assets` | `ibexa/admin-ui-assets`, `ezsystems/ezplatform-admin-ui-assets` | `>=8.3` | v5.0.4 (2026-04-14) |
+| [admin-ui-7x](../../history/ecosystem/admin-ui-7x.md) | `se7enxweb/admin-ui` | `ibexa/admin-ui`, `ezsystems/ezplatform-admin-ui` | `>=8.3` | v6.0.0.1 (2026-12-19) |
+| [admin-ui-assets](../../history/ecosystem/admin-ui-assets.md) | `se7enxweb/admin-ui-assets` | `ibexa/admin-ui-assets`, `ezsystems/ezplatform-admin-ui-assets` | `>=8.3` | v6.0.0.1 (2026-12-19) |
 | [ezplatform-admin-ui](../../history/ecosystem/ezplatform-admin-ui.md) | `se7enxweb/ezplatform-admin-ui` | `ezsystems/ezplatform-admin-ui` | `^7.3 \|\| ^8.0 \|\| ^8.1 \|\| ^8.2 \|\| ^8.3 ...` | v4.0.0-alpha2 (2021-10-29) |
 | [ezplatform-admin-ui-assets](../../history/ecosystem/ezplatform-admin-ui-assets.md) | `se7enxweb/ezplatform-admin-ui-assets` | `ezsystems/ezplatform-admin-ui-assets` | `^7.3 \|\| ^8.0` | v6.0.0-alpha3 (2021-10-29) |
 | [ezplatform-alloyeditor-element-width](../../history/ecosystem/ezplatform-alloyeditor-element-width.md) | `se7enxweb/ezplatform-alloyeditor-element-width` | `contextualcode/ezplatform-alloyeditor-element-width` | `-` | v2.0.1 (2020-05-18) |
@@ -59,9 +59,9 @@ A "-" means the repository declares nothing for that column, or has no tag.
 | [ezplatform-matrix-fieldtype](../../history/ecosystem/ezplatform-matrix-fieldtype.md) | `se7enxweb/ezplatform-matrix-fieldtype` | `ezsystems/ezplatform-matrix-fieldtype` | `^7.3 \|\| ^8.0 \|\| ^8.1 \|\| ^8.2 \|\| ^8.3 ...` | v4.0.0-alpha2 (2021-10-29) |
 | [ezplatform-query-fieldtype](../../history/ecosystem/ezplatform-query-fieldtype.md) | `se7enxweb/ezplatform-query-fieldtype` | `ezsystems/ezplatform-query-fieldtype` | `^7.3 \|\| ^8.0 \|\| ^8.1 \|\| ^8.2 \|\| ^8.3 ...` | v4.0.0-alpha2 (2021-10-29) |
 | [ezplatform-richtext](../../history/ecosystem/ezplatform-richtext.md) | `se7enxweb/ezplatform-richtext` | `ezsystems/ezplatform-richtext` | `^7.3 \|\| ^8.0 \|\| ^8.1 \|\| ^8.2 \|\| ^8.3 ...` | v2.3.28 (2026-03-26) |
-| [ezplatform-xmltext-fieldtype](../../history/ecosystem/ezplatform-xmltext-fieldtype.md) | `se7enxweb/ezplatform-xmltext-fieldtype` | `ezsystems/ezplatform-xmltext-fieldtype` | `^7.3 \|\| ^8.0 \|\| ^8.1 \|\| ^8.2 \|\| ^8.3 ...` | v5.0.2 (2026-04-14) |
-| [fieldtype-richtext-ibexa](../../history/ecosystem/fieldtype-richtext-ibexa.md) | `se7enxweb/fieldtype-richtext` | `ibexa/fieldtype-richtext`, `ezsystems/ezplatform-richtext` | `>=8.3` | v5.0.6 (2026-03-05) |
-| [ibexa-xmltext-fieldtype](../../history/ecosystem/ibexa-xmltext-fieldtype.md) | `se7enxweb/ibexa-xmltext-fieldtype` | - | `^7.4 \|\| ^8.1` | - |
+| [ezplatform-xmltext-fieldtype](../../history/ecosystem/ezplatform-xmltext-fieldtype.md) | `se7enxweb/ezplatform-xmltext-fieldtype` | `ezsystems/ezplatform-xmltext-fieldtype` | `^7.3 \|\| ^8.0 \|\| ^8.1 \|\| ^8.2 \|\| ^8.3 ...` | v6.0.0 (2026-12-19) |
+| [fieldtype-richtext-ibexa](../../history/ecosystem/fieldtype-richtext-ibexa.md) | `se7enxweb/fieldtype-richtext` | `ibexa/fieldtype-richtext`, `ezsystems/ezplatform-richtext` | `>=8.3` | v6.0.0.1 (2026-12-19) |
+| [ibexa-xmltext-fieldtype](../../history/ecosystem/ibexa-xmltext-fieldtype.md) | `se7enxweb/ibexa-xmltext-fieldtype` | - | `^7.4 \|\| ^8.1` | 3.0.0.1 (2026-12-20) |
 | [mediata-ezpage-fieldtype-bundle-main](../../history/ecosystem/mediata-ezpage-fieldtype-bundle-main.md) | `se7enxweb/mediata-ezpage-fieldtype-bundle` | - | `^7.4 \|\| ^8.0 \|\| ^8.1 \|\| ^8.2 \|\| ^8.3 ...` | v4.0.0 (2026-03-26) |
 | [metadata-bundle](../../history/ecosystem/metadata-bundle.md) | `se7enxweb/metadata-bundle` | `netgen/metadata-bundle` | `^8.4` | v5.0.0 (2026-04-12) |
 
@@ -82,10 +82,10 @@ A "-" means the repository declares nothing for that column, or has no tag.
 | Repository | Composer package | Replaces | PHP | Newest tag |
 |---|---|---|---|---|
 | [ibexa-legacy-bridge---7x](../../history/ecosystem/ibexa-legacy-bridge---7x.md) | `se7enxweb/ibexa-legacy-bridge` | - | `-` | v6.0.0 (2023-09-01) |
-| [legacyBridge](../../history/ecosystem/legacyBridge.md) | `se7enxweb/legacy-bridge` | - | `^8.0` | v5.0.9 (2026-04-16) |
+| [legacyBridge](../../history/ecosystem/legacyBridge.md) | `se7enxweb/legacy-bridge` | - | `^8.0` | v6.0.1 (2026-12-20) |
 | [ngsymfonytools](../../history/ecosystem/ngsymfonytools.md) | `se7enxweb/ngsymfonytools` | `netgen/ngsymfonytools` | `-` | 4.0.0.0 (2026-04-05) |
-| [site-bundle](../../history/ecosystem/site-bundle.md) | `se7enxweb/site-bundle` | `netgen/site-bundle` | `^8.2` | v5.0.3 (2026-04-19) |
-| [site-legacy-bundle](../../history/ecosystem/site-legacy-bundle.md) | `se7enxweb/site-legacy-bundle` | - | `^7.4 \|\| ^8.1 \|\| ^8.2 \|\| ^8.3 \|\| ^8.4 ...` | v5.0.2 (2026-04-12) |
+| [site-bundle](../../history/ecosystem/site-bundle.md) | `se7enxweb/site-bundle` | `netgen/site-bundle` | `^8.2` | v6.0.0 (2026-12-19) |
+| [site-legacy-bundle](../../history/ecosystem/site-legacy-bundle.md) | `se7enxweb/site-legacy-bundle` | - | `^7.4 \|\| ^8.1 \|\| ^8.2 \|\| ^8.3 \|\| ^8.4 ...` | v6.0.1 (2026-12-20) |
 
 ## Layouts and recipes
 
@@ -100,7 +100,7 @@ A "-" means the repository declares nothing for that column, or has no tag.
 | [doctrine-dbal-schema](../../history/ecosystem/doctrine-dbal-schema.md) | `se7enxweb/doctrine-dbal-schema` | `ezsystems/doctrine-dbal-schema` | `^7.1 \|\| ^8.1 \|\| ^8.2` | v4.0.0-alpha2 (2021-10-13) |
 | [DoctrineBundle](../../history/ecosystem/DoctrineBundle.md) | `se7enxweb/doctrine-bundle` | `doctrine/doctrine-bundle` | `^7.1 \|\| ^8.0` | v1.5.2 (2015-08-31) |
 | [PHP-Parser](../../history/ecosystem/PHP-Parser.md) | `se7enxweb/php-parser` | `nikic/php-parser` | `>=5.2` | v5.7.0 (2025-12-06) |
-| [symfony](../../history/ecosystem/symfony.md) | `se7enxweb/synergy` (7x Synergy, formerly `se7enxweb/symfony`, which it replaces) | `se7enxweb/symfony`, `symfony/asset`, `symfony/browser-kit`, `symfony/cache` (+49) | `^5.5.9\|>=7.0.8` | v3.4.62 (2026-12-19) |
+| [symfony](../../history/ecosystem/symfony.md) | `se7enxweb/synergy` (7x Synergy, formerly `se7enxweb/symfony`, which it replaces) | `se7enxweb/symfony`, `symfony/asset`, `symfony/browser-kit`, `symfony/cache` (+49) | `^5.5.9\|>=7.0.8` | v8.2.5 (2026-12-19) |
 | [twig](../../history/ecosystem/twig.md) | `se7enxweb/twig` | `twig/twig` | `>=7.1.3` | v3.21.1 (2025-05-03) |
 
 ## Database administration
@@ -121,6 +121,7 @@ Not every package carries an se7enxweb name:
 
 ## Related pages
 
+- [The platform fork releases of 15 to 20 December 2026](../../help/dxp-developers/platform-fork-releases-2026-12.md)
 - Specifications: [Platform console command names](platform-console-commands.md), [Platform SQLite installer](platform-sqlite-installer.md), [Legacy bridge bundle](legacy-bridge-bundle.md)
 - Features: [Platform administration interface](../../features/6.0/platform-admin-ui-fork.md), [DXP skeleton](../../features/6.0/platform-dxp-skeleton.md), [Layouts on the platform](../../features/6.0/platform-layouts-core-fork.md), [Nexus starter](../../features/6.0/platform-nexus-starter.md), [PHP 8.5 framework forks](../../features/6.0/platform-php85-framework-forks.md), [Site bundles](../../features/6.0/platform-site-bundles.md), [SQLite for Exponential Platform](../../features/6.0/platform-sqlite-install.md), [Legacy bridge](../../features/6.0/legacy-bridge.md), [AdminNeo database manager](../../features/6.0/adminneo-database-manager.md)
 - Upgrade notes: [Package forks and command renames](../../bc/6.0/platform-package-forks-and-command-renames.md)

@@ -6675,6 +6675,19 @@ $schema = array (
         'not_null' => '1',
         'default' => '',
       ),
+      'oidc_auth_time' =>
+      array (
+        'length' => 20,
+        'type' => 'bigint',
+        'not_null' => '1',
+        'default' => '0',
+      ),
+      'oidc_nonce' =>
+      array (
+        'length' => 255,
+        'type' => 'varchar',
+        'default' => NULL,
+      ),
       'redirect_uri' => 
       array (
         'type' => 'longtext',
@@ -6883,6 +6896,13 @@ $schema = array (
         'type' => 'varchar',
         'not_null' => '1',
         'default' => '',
+      ),
+      'oidc_auth_time' =>
+      array (
+        'length' => 20,
+        'type' => 'bigint',
+        'not_null' => '1',
+        'default' => '0',
       ),
       'refresh_token' => 
       array (

@@ -95,7 +95,7 @@ Ausrichtung zu bearbeiten. Uploads akzeptieren nur die Typen in `UploadFileExten
 ### Die Reihenfolge der Suchergebnisse in den Dialogen des Editors
 
 Der Suchreiter der Einbettungs- und Linkdialoge sowie die Beziehungssuche der Administrationsoberfläche verwenden die
-Suche von ezjscore (`ezjsc::search`). Mit eZ Find als Suchmaschine kommen deren Ergebnisse in der Reihenfolge von
+Suche von ezjscore (`ezjsc::search`). Mit exp_find als Suchmaschine kommen deren Ergebnisse in der Reihenfolge von
 `ezfind.ini [SearchSettings] SortBy[]`; ezjscore liefert `SortBy[published]=desc` mit, das Neueste zuerst, die
 Reihenfolge, die diese Suchen schon immer hatten. Um die besten Treffer nach vorne zu stellen, zum Beispiel:
 
@@ -111,9 +111,9 @@ SortBy[published]=desc
 */ ?>
 ```
 
-Leeren Sie danach den INI-Cache. Jeder Eintrag ist ein Feld der Sortierung von eZ Find (`published`, `modified`,
+Leeren Sie danach den INI-Cache. Jeder Eintrag ist ein Feld der Sortierung von exp_find (`published`, `modified`,
 `score`, `name`, `class_identifier`, `path`, ein Attribut als `class/attribute`) mit `asc` oder `desc`; ein Eintrag,
-der keines ist, wird mit einer Warnung ausgelassen. Ohne eZ Find (die eingebaute Suche) oder ohne die Einstellung
+der keines ist, wird mit einer Warnung ausgelassen. Ohne exp_find (die eingebaute Suche) oder ohne die Einstellung
 bleibt die Reihenfolge „Neueste zuerst“. Bei einem Upgrade ändert sich nichts. Mit Dank an Mugo Web (LoveStack,
 Commits `3d2d337b0d` und `3af1ec3aee`, 2025).
 

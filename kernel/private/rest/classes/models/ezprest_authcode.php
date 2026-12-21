@@ -67,6 +67,20 @@ class ezpRestAuthcode implements ezcPersistentObject
     public $redirect_uri;
 
     /**
+     * OpenID Connect: the nonce of the authorization request, put into the ID token; null without one.
+     *
+     * @var string|null
+     */
+    public $oidc_nonce;
+
+    /**
+     * OpenID Connect: when the user signed in (auth_time), 0 when unknown.
+     *
+     * @var int
+     */
+    public $oidc_auth_time = 0;
+
+    /**
      * Set the PersistentObject state.
      *
      * @param array(string=>mixed) $state The state to set.
@@ -96,6 +110,8 @@ class ezpRestAuthcode implements ezcPersistentObject
              'code_challenge' => $this->code_challenge,
              'code_challenge_method' => $this->code_challenge_method,
              'redirect_uri' => $this->redirect_uri,
+             'oidc_nonce' => $this->oidc_nonce,
+             'oidc_auth_time' => (int)$this->oidc_auth_time,
          );
      }
 }
