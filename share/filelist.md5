@@ -26369,7 +26369,7 @@ be47f2cb1927b29ea041fa88af37f361  kernel/classes/datatable/expdatatablecatalogue
 1f45e671c855697eeafe2b251e3182f2  kernel/classes/datatable/expdatatablerelation.php
 2ec1f578211297081af2d322e12c7341  kernel/classes/datatable/expdatatableschema.php
 91b9df4ebff53c60639bd53d03b05cdc  kernel/classes/datatable/expdatatablewriter.php
-c57119fb19c2e7797ad93cad61160882  kernel/classes/datatable/expkerneltableschema.php
+1de85295083d2bc37de2dd95a622a7c3  kernel/classes/datatable/expkerneltableschema.php
 fbd5d0ee8be70171dc290ba3fd5e9307  kernel/classes/datatable/expodbcplatformreader.php
 7cfd05ade5443f91c9060c2ec2abb3af  kernel/classes/datatable/sync/expdatasync.php
 9cfbf9d290ceee62c9bddb997b1b0cff  kernel/classes/datatable/sync/expdatasyncdefinition.php
@@ -27219,7 +27219,7 @@ f15de844a6f48039d87fced91d51c2c3  kernel/classes/transfer/expkerneltransferrunsc
 7e13a9af23255faac1bcfc8a3d140aa8  kernel/classes/uiswitch/expuiswitchlanguageprovider.php
 f45e34d12ad6a7e1568acf45fa911975  kernel/classes/uiswitch/expuiswitchprovider.php
 4825d31b955a10f61cc0471d83819048  kernel/classes/uiswitch/expuiswitchproviderinterface.php
-3a8b0029c750a91691f7042552baa226  kernel/classes/upgrade/expupgrade.php
+fa431f9af1d2a289779a15bb310b5a38  kernel/classes/upgrade/expupgrade.php
 83a0f152dfdaddb1167fcf37a154e73d  kernel/classes/upgrade/expupgradebackup.php
 db01749d43797cb195a44fad8511aea4  kernel/classes/upgrade/expupgradebasestep.php
 94bb0a92580e87e39256145b525166bd  kernel/classes/upgrade/expupgradecaption.php
@@ -34116,3 +34116,5 @@ dfffb445b7cfbeb1fd8f4d3c54990360  kernel/private/rest/classes/status/oauth_json.
 0c4b4b287141057526048dac3b8b8218  tests/tests/kernel/private/oauth/expOAuthOpenIDConnectSchemaTest.php
 2d9df568194202c98306c9d132220faf  tests/tests/kernel/private/oauth/expOAuthOpenIDConnectTest.php
 25ff0e85164f6985eafdc9240eb547b9  tests/tests/lib/ezutils/eZINIInstanceReentryTest.php
+fe1697b58c4625f2d4b3d55c0bbf2a01  tests/tests/kernel/classes/datatable/expKernelTableSchemaSettleTest.php
+925b52f5eb14fd09b9b94724b89778b2  doc/changelogs/6.0/unreleased/kernel-table-install-replica-lag.md
