@@ -46,7 +46,8 @@ The stub operator can also be called directly from a `.tpl`, with a path relativ
 
 ## 2. Check that Smarty is available
 
-The root `composer.json` requires `smarty/smarty ^5`, so an installation set up with Composer has it in `vendor/`:
+The root `composer.json` requires `smarty/smarty ^5.9.5` (5.9.5 fixes four Smarty security advisories), so an
+installation set up with Composer has it in `vendor/`:
 
 ```bash
 ls vendor/smarty/smarty/src/Smarty.php

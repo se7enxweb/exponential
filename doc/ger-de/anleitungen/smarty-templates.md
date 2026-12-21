@@ -47,8 +47,8 @@ Installation:
 
 ## 2. Prüfen, dass Smarty verfügbar ist
 
-Die `composer.json` im Wurzelverzeichnis verlangt `smarty/smarty ^5`, eine mit Composer eingerichtete Installation hat
-es also in `vendor/`:
+Die `composer.json` im Wurzelverzeichnis verlangt `smarty/smarty ^5.9.5` (5.9.5 behebt vier
+Smarty-Sicherheitshinweise), eine mit Composer eingerichtete Installation hat es also in `vendor/`:
 
 ```bash
 ls vendor/smarty/smarty/src/Smarty.php

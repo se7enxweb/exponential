@@ -56,8 +56,9 @@ The guides go further:
 
 ## How to use it
 
-1. Smarty 5 comes with the installation: the root `composer.json` requires `smarty/smarty ^5`. Without Composer,
-   point `[SmartySettings] LibraryPath` at a Smarty 5 checkout (see [Settings](#settings)).
+1. Smarty 5 comes with the installation: the root `composer.json` requires `smarty/smarty ^5.9.5` (since 20 December
+   2026; 5.9.5 fixes four Smarty security advisories that affect 5.0 to 5.9.4). Without Composer, point
+   `[SmartySettings] LibraryPath` at a checkout of Smarty 5.9.5 or later (see [Settings](#settings)).
 2. Put a `.stpl` in a design and use it through an override rule, for example in
    `settings/siteaccess/<siteaccess>/override.ini.append.php`:
 
