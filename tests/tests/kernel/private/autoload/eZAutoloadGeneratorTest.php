@@ -311,31 +311,21 @@ class eZAutoloadGeneratorTest extends PHPUnit\Framework\TestCase
                            'only the entries of that package' );
     }
 
-    public function testTheDefaultSmartyExtensionNeverShadowsTheKernelEngine()
+    public function testSmartyRunsOnTheKernelsOwnEngineWithoutAnExtension()
     {
-        // composer.json requires sevenx_smarty, the Smarty extension, and the installers activate it. The engine of
-        // this kernel is lib/smarty; a release of the extension that carries the engine for installations without it
-        // (the same class names, also as kernel overrides) must never reach the extension or kernel override arrays.
-        // The installation's own .autoloadignore is what keeps it out, so the test uses that file as it is.
+        // Smarty templates are a kernel feature: the engine is lib/smarty with smarty/smarty from Composer. No
+        // extension is required for it (sevenx_smarty is no longer required), and the kernel autoload maps the
+        // engine's classes to lib/smarty.
         $root = getcwd();
         $composer = json_decode( file_get_contents( "$root/composer.json" ), true );
-        $this->assertArrayHasKey( 'se7enxweb/sevenx_smarty', $composer['require'], 'composer.json requires the extension' );
-        $p = $this->name;
-        $this->file( '.autoloadignore', file_get_contents( "$root/.autoloadignore" ) );
-        $this->file( 'extension/sevenx_smarty/classes/expsmartyrenderer.php', "<?php\nclass expSmartyRenderer {}\n" );
-        $this->file( 'extension/sevenx_smarty/classes/kerneloverride/expsmartyoperator.php', "<?php\nclass expSmartyOperator {}\n" );
-        $this->file( 'extension/other/classes/other.php', "<?php\nclass {$p}Other {}\n" );
-        foreach ( array( eZAutoloadGenerator::MODE_EXTENSION, eZAutoloadGenerator::MODE_KERNEL_OVERRIDE ) as $mode )
-        {
-            $generator = $this->generator();
-            $generator->setMode( $mode );
-            $generator->roots = array( "$this->dir/$p/extension" );
-            $files = $generator->files()[$mode] ?? array();
-            $this->assertSame( array(), array_values( preg_grep( '#sevenx_smarty#', $files ) ), "mode $mode: " . implode( ', ', $files ) );
-            $this->assertNotEmpty( preg_grep( '#extension/other/classes/other\.php$#', $files ), "mode $mode still walks the other extensions" );
-        }
+        $this->assertArrayNotHasKey( 'se7enxweb/sevenx_smarty', $composer['require'], 'no Smarty extension is required' );
+        $this->assertArrayHasKey( 'smarty/smarty', $composer['require'], 'composer.json requires the Smarty library' );
         $kernel = require "$root/autoload/ezp_kernel.php";
-        $this->assertSame( 'lib/smarty/classes/expsmartyrenderer.php', $kernel['expSmartyRenderer'] ?? null, 'the engine is the kernel\'s' );
+        foreach ( array( 'expSmartyRenderer', 'expSmartyOperator', 'expSmartyFunction' ) as $class )
+        {
+            $this->assertSame( 'lib/smarty/classes/' . strtolower( $class ) . '.php', $kernel[$class] ?? null, "$class is the kernel's" );
+            $this->assertFileExists( "$root/lib/smarty/classes/" . strtolower( $class ) . '.php' );
+        }
     }
 
     public function testTestsOfAnExtensionAreLeftOutUnderARelativeExtensionRoot()

@@ -1,4 +1,4 @@
-37ccc61552639c56451659458074954a  .autoloadignore
+2c6ca7d40804f46e0f7f677c5a7e100b  .autoloadignore
 d3c3da531de3f903a6857f522f3ba0db  .gitattributes
 32f48afaec23888d0a87636ff802ab1a  .githooks/check-commit-range
 292f9b52b050864b2fada11c7844c88d  .githooks/commit-msg
@@ -340,8 +340,8 @@ bbaf8a3648252c445900da0976d68858  bin/startup/rhel/ezasynchronouspublisher
 48b0a8f89e5095abc1f6a0e056fd3108  bin/startup/rhel/ezasynchronouspublisher.defaults
 b974dde24700fd18ba9d30714509893a  composer.dev.json
 7e531407fc8efd6cf497d4260dd8897c  composer.dev.lock
-cf5099e502ada03264d29f52fbc8e58d  composer.json
-7d72dfc825de378f33f879f5339d7e31  composer.json.dist
+0674fb7feb076ef0068fb9e0f03e2b11  composer.json
+a5c63f5ad57166d4058ec6a6f3695720  composer.json.dist
 493b236b88d569268b7381a695b9b22a  config.env.php.example
 41291f5ed06ef9f1031d746a24f7c112  config.php-RECOMMENDED
 eadc90645bc73d8eb512c8212bc5a668  console
@@ -3676,6 +3676,7 @@ a4048f8ac59e8dfa64b8412d8b751c1f  doc/changelogs/6.0/6.0.6.md
 47413b72481c822a7a6b621d984e9a62  doc/changelogs/6.0/6.0.8.md
 610b48c7a8a5bad574fbee57d4ec8ea0  doc/changelogs/6.0/6.0.9.md
 406db7d7822370489aedaea8e3e829d0  doc/changelogs/6.0/unreleased/README.md
+b45e5d9ac5aee3b2c67ae0f96d936ce7  doc/changelogs/6.0/unreleased/remove-sevenx-smarty-requirement.md
 16e70da72703957885d94fd2f97a0a25  doc/changelogs/README.md
 0c1895951409ad84bf2e63a6b5e9822c  doc/changelogs/extensions/AdminAid.md
 783edefb5d438cf48e79587a0e5de7d0  doc/changelogs/extensions/README.md
@@ -28589,7 +28590,7 @@ f845266b9343fa9cd8b95eddac15620f  kernel/setup/settingsextension.php
 e1f1e3367eaa39f82acad5c70b42286e  kernel/setup/setupmenu.php
 fe14b77184ccbafe5fdbd76a0bea9428  kernel/setup/sitedata.php
 72be9314636b1a293c5be6efa675cd04  kernel/setup/staticcachestream.php
-a8fcd06365234b91f0ed575f9b1902cd  kernel/setup/steps/ezstep_create_sites.php
+c1e5e749051efacffa88537c66d2fc4a  kernel/setup/steps/ezstep_create_sites.php
 df68e5e07841432d9e6e51b23e5ae234  kernel/setup/steps/ezstep_data.php
 e8b7dc36bcb54bcc32a3e483c4e1ecdc  kernel/setup/steps/ezstep_database_choice.php
 b8dc42a702c3dba1f852d8706fa5ae14  kernel/setup/steps/ezstep_database_init.php
@@ -32511,7 +32512,7 @@ c180086b69ad2bf9f6dbcf2cba9ea491  tests/tests/kernel/logviewer/expLogTailTest.ph
 85bb01b9626567a8d02f7b9f7473e370  tests/tests/kernel/logviewer/expLogViewerTestFixtures.php
 b30d41d661c2cbeecff3207eaaef9812  tests/tests/kernel/logviewer/expLogWebServerFormatsTest.php
 915b0159309b2b0a7d6a3185965ecd2d  tests/tests/kernel/logviewer/expLogWrapPreferenceTest.php
-d137a862389ed379867c163cbc61f47b  tests/tests/kernel/private/autoload/eZAutoloadGeneratorTest.php
+60f59b0e91c37683bb315dd1cf475c05  tests/tests/kernel/private/autoload/eZAutoloadGeneratorTest.php
 3b436289e6603bf3f85dd06a8320c4de  tests/tests/kernel/private/classes/ContentSearchPathPrefixSubTreeTest.php
 5c1e00eecf1f5e6fd36de05512d36fd3  tests/tests/kernel/private/classes/ContentSearchRequestTest.php
 46082e8cfdf366ee3204ae014910258b  tests/tests/kernel/private/classes/WebDAVPathsTest.php
@@ -33666,8 +33667,8 @@ eadfac687b59ef61a11180f5a6f89530  tests/tests/kernel/classes/eZContentObjectTree
 820d20692ddc29aef9e39cb1e426c256  tests/tests/kernel/classes/eZContentObjectTreeNodeDistinctSqliteTest.php
 60e37084c9745228f48903f0441c96a8  tests/tests/kernel/classes/eZContentObjectTreeNodeDistinctTest.php
 6349b6eab86fae32799423a3e1a06717  tests/tests/lib/ezdb/mongodb/eZContentObjectTreeNodeDistinctMongoDBTest.php
-6ec7b24427dd1c8deaa68ea80e3eca6a  doc/eng-us/SUPPORTED_EXTENSIONS.md
-0135e2dd63201db536991bade600ed1f  doc/ger-de/SUPPORTED_EXTENSIONS.md
+9bb0a20d9143ba8db96807b6c0a676fd  doc/eng-us/SUPPORTED_EXTENSIONS.md
+042b5dbeea9f3ffea3ecf37d273e7d03  doc/ger-de/SUPPORTED_EXTENSIONS.md
 11bb6c7b4b027fdcdc7cdf0f8513057e  openspec/changes/archive/2026-12-03-add-graphql-content-classes/.openspec.yaml
 1bf4cf677f2e0b3499eaf79245da6c2b  openspec/changes/archive/2026-12-03-add-graphql-content-classes/design.md
 801ec0c4fe127344346267c6cbd2aa9b  openspec/changes/archive/2026-12-03-add-graphql-content-classes/plan.md
