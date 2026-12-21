@@ -1,8 +1,8 @@
 ---
 title: Die Multi-Kernel Bridge auf jeder Plattformlinie installieren
 audience: developer, admin, hosting
-summary: Wie Sie die Exponential Platform Multi-Kernel Bridge auf DXP 2.5, 3.3, 4.6, 5.x und 6.x installieren - Zweig und PHP-Version pro Linie, Composer-Anforderungen mit @dev, solange es nur Entwicklungszweige gibt, die Registrierung ohne Flex unter 2.5 mit mkb-install, eine erste Instanz hinzufügen und prüfen, die optionale gemeinsame Ebene, eine Instanz entfernen und eine Website auf die nächste Plattformlinie bringen.
-keywords: Installation, installieren, Composer, Packagist, 6.x-dev, 5.x-dev, 4.x-dev, 3.x-dev, 2.x-dev, @dev, minimum-stability, Symfony Flex, AppKernel, mkb-install, ohne Flex, DXP 2.5, DXP 3.3, DXP 4.6, DXP 5.x, DXP 6.x, exponential:kernel:add, exponential:kernel:doctor, kernel:remove, Aktualisierung, Plattformlinie, install, no Flex, upgrade, platform line
+summary: Wie Sie die Exponential Platform Multi-Kernel Bridge auf DXP 2.5, 3.3, 4.6, 5.x und 6.x installieren - Zweig und PHP-Version pro Linie, die Composer-Constraints der ersten Releases (1.0.0.0 auf 2.5 bis 1.4.0.0 auf 6.x, Profile 1.0.0.0), die Registrierung ohne Flex unter 2.5 mit mkb-install, eine erste Instanz hinzufügen und prüfen, die optionale gemeinsame Ebene, eine Instanz entfernen und eine Website auf die nächste Plattformlinie bringen.
+keywords: Installation, installieren, Composer, Packagist, 1.4.0.0, 1.3.0.0, 1.2.0.0, 1.1.0.0, 1.0.0.0, Release, Symfony Flex, AppKernel, mkb-install, ohne Flex, DXP 2.5, DXP 3.3, DXP 4.6, DXP 5.x, DXP 6.x, exponential:kernel:add, exponential:kernel:doctor, kernel:remove, Aktualisierung, Plattformlinie, install, no Flex, upgrade, platform line
 type: guide
 ---
 # Installation auf jeder Plattformlinie
@@ -26,29 +26,42 @@ das kein Symfony Flex hat, registriert das Bundle stattdessen mit einem kleinen 
 
 | Plattformlinie | Bundle und Bridges | Symfony (7x Synergy) | PHP | Registrierung |
 |---|---|---|---|---|
-| DXP 6.x | `^6.0` (Zweig `6.x`, `6.x-dev`) | 8.2 | 8.4+ | Symfony Flex: `config/bundles.php` |
-| DXP 5.x | `^5.0` (Zweig `5.x`, `5.x-dev`) | 7.4 | 8.3+ | Flex |
-| DXP 4.6 | `^4.0` (Zweig `4.x`, `4.x-dev`) | 5.4 | 7.4 bis 8.5 | Flex |
-| DXP 3.3 | `^3.0` (Zweig `3.x`, `3.x-dev`) | 5.4 | 8.0+ | Flex |
-| DXP 2.5 | `^2.0` (Zweig `2.x`, `2.x-dev`) | 3.4 | 7.4+ | ohne Flex: `bin/mkb-install` |
+| DXP 6.x | `~1.4.0.0` (Zweig `6.x`) | 8.2 | 8.4+ | Symfony Flex: `config/bundles.php` |
+| DXP 5.x | `~1.3.0.0` (Zweig `5.x`) | 7.4 | 8.3+ | Flex |
+| DXP 4.6 | `~1.2.0.0` (Zweig `4.x`) | 5.4 | 7.4 bis 8.5 | Flex |
+| DXP 3.3 | `~1.1.0.0` (Zweig `3.x`) | 5.4 | 8.0+ | Flex |
+| DXP 2.5 | `~1.0.0.0` (Zweig `2.x`) | 3.4 | 7.4+ | ohne Flex: `bin/mkb-install` |
 
 Der Zweig `6.x` ist die Referenzimplementierung; `5.x` ist derselbe Code, `4.x` entsteht aus `5.x` durch ein
 automatisches Downgrade, `3.x` ist derselbe Code wie `4.x`, und `2.x` ergänzt die Unterschiede von Symfony 3.4 und den
 Installer ohne Flex. Die Profile haben einen einzigen Zweig, `1.x`, für jede Linie: Sie beschreiben den Upstream, nicht
 die Plattform.
 
+
+### Die Releases
+
+Die ersten Releases tragen für das Bundle und alle sechs Bridges einer Linie dieselbe Nummer; die Tags haben kein `v` davor.
+
+| Plattformlinie | Zweig | Release | Constraint | GitHub-Releases |
+|---|---|---|---|---|
+| DXP 6.x | `6.x` | 1.4.0.0 | `~1.4.0.0` | [bundle](https://github.com/se7enxweb/exponential-platform-multi-kernel-bundle/releases/tag/1.4.0.0), [wordpress](https://github.com/se7enxweb/exponential-platform-wordpress-bridge/releases/tag/1.4.0.0), [laravel](https://github.com/se7enxweb/exponential-platform-laravel-bridge/releases/tag/1.4.0.0), [drupal](https://github.com/se7enxweb/exponential-platform-drupal-bridge/releases/tag/1.4.0.0), [joomla](https://github.com/se7enxweb/exponential-platform-joomla-bridge/releases/tag/1.4.0.0), [symfony-app](https://github.com/se7enxweb/exponential-platform-symfony-app-bridge/releases/tag/1.4.0.0), [codeigniter](https://github.com/se7enxweb/exponential-platform-codeigniter-bridge/releases/tag/1.4.0.0) |
+| DXP 5.x | `5.x` | 1.3.0.0 | `~1.3.0.0` | [bundle](https://github.com/se7enxweb/exponential-platform-multi-kernel-bundle/releases/tag/1.3.0.0), [wordpress](https://github.com/se7enxweb/exponential-platform-wordpress-bridge/releases/tag/1.3.0.0), [laravel](https://github.com/se7enxweb/exponential-platform-laravel-bridge/releases/tag/1.3.0.0), [drupal](https://github.com/se7enxweb/exponential-platform-drupal-bridge/releases/tag/1.3.0.0), [joomla](https://github.com/se7enxweb/exponential-platform-joomla-bridge/releases/tag/1.3.0.0), [symfony-app](https://github.com/se7enxweb/exponential-platform-symfony-app-bridge/releases/tag/1.3.0.0), [codeigniter](https://github.com/se7enxweb/exponential-platform-codeigniter-bridge/releases/tag/1.3.0.0) |
+| DXP 4.6 | `4.x` | 1.2.0.0 | `~1.2.0.0` | [bundle](https://github.com/se7enxweb/exponential-platform-multi-kernel-bundle/releases/tag/1.2.0.0), [wordpress](https://github.com/se7enxweb/exponential-platform-wordpress-bridge/releases/tag/1.2.0.0), [laravel](https://github.com/se7enxweb/exponential-platform-laravel-bridge/releases/tag/1.2.0.0), [drupal](https://github.com/se7enxweb/exponential-platform-drupal-bridge/releases/tag/1.2.0.0), [joomla](https://github.com/se7enxweb/exponential-platform-joomla-bridge/releases/tag/1.2.0.0), [symfony-app](https://github.com/se7enxweb/exponential-platform-symfony-app-bridge/releases/tag/1.2.0.0), [codeigniter](https://github.com/se7enxweb/exponential-platform-codeigniter-bridge/releases/tag/1.2.0.0) |
+| DXP 3.3 | `3.x` | 1.1.0.0 | `~1.1.0.0` | [bundle](https://github.com/se7enxweb/exponential-platform-multi-kernel-bundle/releases/tag/1.1.0.0), [wordpress](https://github.com/se7enxweb/exponential-platform-wordpress-bridge/releases/tag/1.1.0.0), [laravel](https://github.com/se7enxweb/exponential-platform-laravel-bridge/releases/tag/1.1.0.0), [drupal](https://github.com/se7enxweb/exponential-platform-drupal-bridge/releases/tag/1.1.0.0), [joomla](https://github.com/se7enxweb/exponential-platform-joomla-bridge/releases/tag/1.1.0.0), [symfony-app](https://github.com/se7enxweb/exponential-platform-symfony-app-bridge/releases/tag/1.1.0.0), [codeigniter](https://github.com/se7enxweb/exponential-platform-codeigniter-bridge/releases/tag/1.1.0.0) |
+| DXP 2.5 | `2.x` | 1.0.0.0 | `~1.0.0.0` | [bundle](https://github.com/se7enxweb/exponential-platform-multi-kernel-bundle/releases/tag/1.0.0.0), [wordpress](https://github.com/se7enxweb/exponential-platform-wordpress-bridge/releases/tag/1.0.0.0), [laravel](https://github.com/se7enxweb/exponential-platform-laravel-bridge/releases/tag/1.0.0.0), [drupal](https://github.com/se7enxweb/exponential-platform-drupal-bridge/releases/tag/1.0.0.0), [joomla](https://github.com/se7enxweb/exponential-platform-joomla-bridge/releases/tag/1.0.0.0), [symfony-app](https://github.com/se7enxweb/exponential-platform-symfony-app-bridge/releases/tag/1.0.0.0), [codeigniter](https://github.com/se7enxweb/exponential-platform-codeigniter-bridge/releases/tag/1.0.0.0) |
+| jede Linie | `1.x` (Profile) | 1.0.0.0 | `~1.0.0.0` | [wordpress](https://github.com/se7enxweb/exponential-platform-multi-kernel-profile-wordpress/releases/tag/1.0.0.0), [laravel](https://github.com/se7enxweb/exponential-platform-multi-kernel-profile-laravel/releases/tag/1.0.0.0), [drupal](https://github.com/se7enxweb/exponential-platform-multi-kernel-profile-drupal/releases/tag/1.0.0.0), [joomla](https://github.com/se7enxweb/exponential-platform-multi-kernel-profile-joomla/releases/tag/1.0.0.0), [symfony-app](https://github.com/se7enxweb/exponential-platform-multi-kernel-profile-symfony-app/releases/tag/1.0.0.0), [codeigniter](https://github.com/se7enxweb/exponential-platform-multi-kernel-profile-codeigniter/releases/tag/1.0.0.0), [exponential](https://github.com/se7enxweb/exponential-platform-multi-kernel-profile-exponential/releases/tag/1.0.0.0), [generic](https://github.com/se7enxweb/exponential-platform-multi-kernel-profile-generic/releases/tag/1.0.0.0) |
+
 ## Das Bundle und eine Bridge einbinden
 
-Nichts zu konfigurieren: Jedes Paket liegt auf Packagist. Solange es nur Entwicklungszweige gibt, verlangt ein Projekt
-mit `minimum-stability: stable` sie mit `@dev`:
+Nichts zu konfigurieren: Jedes Paket liegt auf Packagist. Verlangen Sie das Release Ihrer Linie:
 
 ```bash
-composer require se7enxweb/exponential-platform-multi-kernel-bundle:^6.0@dev
-composer require se7enxweb/exponential-platform-wordpress-bridge:^6.0@dev   # holt auch sein Profil
+composer require se7enxweb/exponential-platform-multi-kernel-bundle:~1.4.0.0
+composer require se7enxweb/exponential-platform-wordpress-bridge:~1.4.0.0   # holt auch sein Profil
 bin/console exponential:kernel:doctor
 ```
 
-Verwenden Sie die Hauptversion Ihrer Linie (`^5.0@dev` auf 5.x, `^4.0@dev` auf 4.6, `^3.0@dev` auf 3.3, `^2.0@dev` auf
+Verwenden Sie das Release Ihrer Linie (`~1.3.0.0` auf 5.x, `~1.2.0.0` auf 4.6, `~1.1.0.0` auf 3.3, `~1.0.0.0` auf
 2.5). Die Bridges sind `exponential-platform-wordpress-bridge`, `-laravel-bridge`, `-drupal-bridge`, `-joomla-bridge`,
 `-symfony-app-bridge` und `-codeigniter-bridge`, alle unter `se7enxweb/`. Sie brauchen nur die Bridges der Kernel, die
 Sie hinzufügen; die Ziele generic und Exponential brauchen überhaupt keine Bridge.
@@ -65,7 +78,7 @@ dort `bin/mkb-install` (`vendor/bin/mkb-install` mit dem Standard-bin-dir). Es l
 kennt, und ist daher ein einfaches Skript ohne Container.
 
 ```bash
-composer require se7enxweb/exponential-platform-multi-kernel-bundle:^2.0@dev
+composer require se7enxweb/exponential-platform-multi-kernel-bundle:~1.0.0.0
 bin/mkb-install register --dry-run        # zeigt, was hinzugefügt würde
 bin/mkb-install register                  # fügt das Bundle zu app/AppKernel.php hinzu
 bin/mkb-install config                    # app/config/exponential_multi_kernel.yml und sein Import
@@ -164,6 +177,6 @@ Von **2.5 auf 3.3** wechselt die Registrierung von `AppKernel` zu Symfony Flex:
    aus `app/config/config.yml` (vorher wird eine Sicherung angelegt).
 2. Verschieben Sie `app/config/exponential_multi_kernel.yml` nach `config/packages/exponential_multi_kernel.yaml`
    (gleicher Inhalt).
-3. Verlangen Sie das Bundle und die Bridges in `^3.0`; Flex registriert sie in `config/bundles.php`.
+3. Verlangen Sie das Bundle und die Bridges in `~1.1.0.0`; Flex registriert sie in `config/bundles.php`.
 
-Das erste getaggte Release jedes Zweigs wird `<major>.0.0.0` sein; bis dahin sind die Zweige Entwicklungsversionen.
+Die Entwicklungszweige bleiben als `2.x-dev` bis `6.x-dev` (Profile `1.x-dev`) auf Packagist, um Kommendes zu testen.

@@ -2,7 +2,7 @@
 title: Fehlersuche in der Multi-Kernel Bridge
 audience: developer, admin, hosting
 summary: Was zu tun ist, wenn in einer Einrichtung der Multi-Kernel Bridge etwas nicht funktioniert - wo Sie zuerst nachsehen (doctor, status, route:match, die Korrelations-ID) und die bekannten Symptome mit Ursache und Lösung - Composer findet die Pakete nicht, kernel:add weist zurück, Cannot redeclare __(), die gestaltete 502-Seite, ein Benutzer über Proxy ist nicht angemeldet, die Signaturschlüssel werden nicht gelesen, ein Exponential-Ziel verliert seine Sitzung, WordPress antwortet 200 für unbekannte Seiten, Leeren und Events werden zurückgewiesen, der Modus hat sich nach einem Linien-Upgrade geändert, und die Exit-Codes.
-keywords: Fehlersuche, Korrelations-ID, zurückgewiesen, Exit-Code, Kollisionsscanner, Fehlerseite, Circuit Breaker, Pool-PHP, persistente Worker, troubleshooting, kernel:doctor, kernel:status, route:match, correlation id, X-Request-Id, @dev, minimum-stability, refused, exit code 2, Cannot redeclare, collision scanner, 502, circuit breaker, error page, EXP_MKB_KEYS_FILE, env[], JSON quotes, prefix_cookies, eZSESSID, permalinks, 404, webhook 401, 409, --kernel-version, --reconfigure, pool PHP, persistent workers, Velocity, FrankenPHP
+keywords: Fehlersuche, Korrelations-ID, zurückgewiesen, Exit-Code, Kollisionsscanner, Fehlerseite, Circuit Breaker, Pool-PHP, persistente Worker, troubleshooting, kernel:doctor, kernel:status, route:match, correlation id, X-Request-Id, Release, Constraint, minimum-stability, refused, exit code 2, Cannot redeclare, collision scanner, 502, circuit breaker, error page, EXP_MKB_KEYS_FILE, env[], JSON quotes, prefix_cookies, eZSESSID, permalinks, 404, webhook 401, 409, --kernel-version, --reconfigure, pool PHP, persistent workers, Velocity, FrankenPHP
 type: guide
 ---
 # Fehlersuche
@@ -26,7 +26,7 @@ finden.
 
 | Symptom | Ursache | Lösung |
 |---|---|---|
-| Composer findet keine Version des Bundles oder einer Bridge | Bisher gibt es nur Entwicklungs-Branches, und das Projekt hat `minimum-stability: stable` | Mit `@dev` verlangen, zum Beispiel `^6.0@dev` |
+| Composer findet keine Version des Bundles oder einer Bridge | Der Constraint nennt das Release einer anderen Linie | Das Release Ihrer Linie verlangen: `~1.4.0.0` auf DXP 6.x, `~1.3.0.0` auf 5.x, `~1.2.0.0` auf 4.6, `~1.1.0.0` auf 3.3, `~1.0.0.0` auf 2.5 |
 | `kernel:add` meldet, die Version liege außerhalb der unterstützten Versionen | Das installierte Profil markiert sie als entfernt oder führt sie nicht auf | Eine aufgeführte Version verwenden; für neue Upstream-Versionen das Profilpaket mit `composer update` aktualisieren |
 | `kernel:add` weist den Modus im Prozess zurück | Die Matrix gibt für diese Linie, diesen Kernel, diese Datenbank oder dieses PHP Proxy vor (siehe `mode_reason`) | `--mode=auto` belassen oder `--mode=proxy` verwenden; siehe [Kompatibilitätsmatrix](kompatibilitaetsmatrix.md) |
 | `--version` tut etwas anderes | Die Symfony-Konsole behält `--version` für sich | `--kernel-version` verwenden |

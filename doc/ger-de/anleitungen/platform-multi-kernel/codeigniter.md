@@ -33,8 +33,8 @@ die neuere Instanz in den Proxy-Modus.
 ## Installieren
 
 ```bash
-composer require se7enxweb/exponential-platform-multi-kernel-bundle:^6.0@dev
-composer require se7enxweb/exponential-platform-codeigniter-bridge:^6.0@dev   # auch sein Profil
+composer require se7enxweb/exponential-platform-multi-kernel-bundle:~1.4.0.0
+composer require se7enxweb/exponential-platform-codeigniter-bridge:~1.4.0.0   # auch sein Profil
 bin/console exponential:kernel:add codeigniter --name=tools --path=/tools --dry-run
 ```
 

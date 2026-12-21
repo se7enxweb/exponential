@@ -2,7 +2,7 @@
 title: Troubleshooting the Multi-Kernel Bridge
 audience: developer, admin, hosting
 summary: What to do when something in a Multi-Kernel Bridge setup does not work - where to look first (doctor, status, route:match, the correlation id), and the known symptoms with their cause and fix - Composer cannot find the packages, kernel:add refuses, Cannot redeclare __(), the branded 502 page, a proxied user is not signed in, the signing keys are not read, an Exponential target loses its session, WordPress answers 200 for unknown pages, purges and events are refused, the mode changed after a line upgrade, and the exit codes.
-keywords: troubleshooting, kernel:doctor, kernel:status, route:match, correlation id, X-Request-Id, @dev, minimum-stability, refused, exit code 2, Cannot redeclare, collision scanner, 502, circuit breaker, error page, EXP_MKB_KEYS_FILE, env[], JSON quotes, prefix_cookies, eZSESSID, permalinks, 404, webhook 401, 409, --kernel-version, --reconfigure, pool PHP, persistent workers, Velocity, FrankenPHP
+keywords: troubleshooting, kernel:doctor, kernel:status, route:match, correlation id, X-Request-Id, release, constraint, refused, exit code 2, Cannot redeclare, collision scanner, 502, circuit breaker, error page, EXP_MKB_KEYS_FILE, env[], JSON quotes, prefix_cookies, eZSESSID, permalinks, 404, webhook 401, 409, --kernel-version, --reconfigure, pool PHP, persistent workers, Velocity, FrankenPHP
 type: guide
 ---
 # Troubleshooting
@@ -25,7 +25,7 @@ and in the upstream's request (`X-Request-Id`), so you can find the request on b
 
 | Symptom | Cause | Fix |
 |---|---|---|
-| Composer cannot find a version of the bundle or a bridge | Only development branches exist so far, and the project has `minimum-stability: stable` | Require with `@dev`, for example `^6.0@dev` |
+| Composer cannot find a version of the bundle or a bridge | The constraint names another line's release | Require the release of your line: `~1.4.0.0` on DXP 6.x, `~1.3.0.0` on 5.x, `~1.2.0.0` on 4.6, `~1.1.0.0` on 3.3, `~1.0.0.0` on 2.5 |
 | `kernel:add` says the version is outside the supported versions | The installed profile marks it removed or does not list it | Use a listed version; `composer update` the profile package for new upstream versions |
 | `kernel:add` refuses in-process mode | The matrix says proxy for this line, kernel, database or PHP (see `mode_reason`) | Leave `--mode=auto`, or use `--mode=proxy`; see [Compatibility matrix](compatibility-matrix.md) |
 | `--version` does something else | The Symfony console keeps `--version` for itself | Use `--kernel-version` |

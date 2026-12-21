@@ -30,8 +30,8 @@ und Symfony 8.2; es passt auf die Linie 6.x und bleibt dort über Proxy, bis sei
 ## Installation
 
 ```bash
-composer require se7enxweb/exponential-platform-multi-kernel-bundle:^6.0@dev
-composer require se7enxweb/exponential-platform-drupal-bridge:^6.0@dev   # auch sein Profil
+composer require se7enxweb/exponential-platform-multi-kernel-bundle:~1.4.0.0
+composer require se7enxweb/exponential-platform-drupal-bridge:~1.4.0.0   # auch sein Profil
 bin/console exponential:kernel:add drupal --kernel-version=11 --name=portal --host=portal.example.com --dry-run
 bin/console exponential:kernel:add drupal --kernel-version=11 --name=portal --host=portal.example.com --yes
 ```

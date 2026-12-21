@@ -31,8 +31,8 @@ Joomla ist kein Composer-Paket. Die Bridge holt das Release-Archiv aus den Jooml
 wenn seine SHA-256 mit der übereinstimmt, die Sie angeben:
 
 ```bash
-composer require se7enxweb/exponential-platform-multi-kernel-bundle:^6.0@dev
-composer require se7enxweb/exponential-platform-joomla-bridge:^6.0@dev   # auch sein Profil
+composer require se7enxweb/exponential-platform-multi-kernel-bundle:~1.4.0.0
+composer require se7enxweb/exponential-platform-joomla-bridge:~1.4.0.0   # auch sein Profil
 bin/console exponential:kernel:add joomla --kernel-version=6 --name=community --host=community.example.com \
     --set joomla-release=6.2.2 --set joomla-sha256=<sha256 of the release package> --dry-run
 ```
