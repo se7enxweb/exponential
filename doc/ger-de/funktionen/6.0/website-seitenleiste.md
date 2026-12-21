@@ -4,7 +4,7 @@ expwt ist die Verwaltungs-Seitenleiste von Exponential auf der Website: ein schm
 Website, der sich zu einem Bereich öffnet, um die Seite zu bearbeiten, Inhalte anzulegen, sie im Baum zu verschieben
 und das eigene Konto zu verwalten, ohne in die Administration zu wechseln. Sie ersetzt ezwt, die Website-Toolbar. expwt
 ist eine eigene Erweiterung (Paket `se7enxweb/expwt`); diese Seite beschreibt, was der Kernel dafür bereitstellt und wie
-eine Installation von ezwt zu expwt wechselt. Die Anleitung der Erweiterung selbst (Einstellungen, Policies, Bereiche,
+eine Installation von ezwt zu expwt wechselt. Die Anleitung der Erweiterung selbst (Einstellungen, Richtlinien, Bereiche,
 Datenschichten) ist `extension/expwt/doc/ger-de/expwt.md`.
 
 ## Was der Kernel bereitstellt
@@ -32,7 +32,7 @@ Was er tut:
 
 | ezwt | wird |
 |---|---|
-| eine Policy `websitetoolbar/use` oder `websitetoolbar/*` | `expwt/use`, `expwt/edit`, `expwt/create` und `expwt/structure` in derselben Rolle, mit denselben Einschränkungen |
+| eine Richtlinie `websitetoolbar/use` oder `websitetoolbar/*` | `expwt/use`, `expwt/edit`, `expwt/create` und `expwt/structure` in derselben Rolle, mit denselben Einschränkungen |
 | die Rolle Editor | `expwt/use`, `expwt/edit`, `expwt/create`, `expwt/structure`, wo sie ihr fehlen |
 | die Rolle Administrator | `expwt/*`, außer sie hat `*/*` |
 | `websitetoolbar.ini [WebsiteToolbarSettings] HiddenContentClasses[]` (settings/override und jeder Siteaccess) | `expwt.ini [CreateSettings] HiddenClassList[]` daneben |
@@ -41,8 +41,8 @@ Was er tut:
 Eine Rolle mit mehreren Toolbar-Policies bekommt eine expwt-Policy je Funktion, nicht eine je Toolbar-Policy:
 Einschränkungen, die sich nur in den Werten einer einzigen Einschränkung unterscheiden, werden zusammengeführt (zwei
 `Class`-Listen werden eine mit den Klassen beider), denn das erlaubt genau, was die Toolbar-Policies zusammen erlaubten;
-Einschränkungen, die sich so nicht zusammenführen lassen (zwei Klassen in zwei verschiedenen Sektionen oder eine Policy
-mit `Node` und `Subtree`), ergeben je eine expwt-Policy. Eine Policy, die die Rolle schon hat, gleich oder weiter, wird
+Einschränkungen, die sich so nicht zusammenführen lassen (zwei Klassen in zwei verschiedenen Sektionen oder eine Richtlinie
+mit `Node` und `Subtree`), ergeben je eine expwt-Richtlinie. Eine Richtlinie, die die Rolle schon hat, gleich oder weiter, wird
 nicht noch einmal vergeben. Jede Zeile nennt die Werte der Einschränkungen und die Quelle:
 
 ```
@@ -94,10 +94,10 @@ Eintrag wird entfernt, sobald er überführt ist. Ein Eintrag, dessen Entwurf in
 wurde, wird entfernt; einer, dessen Klasse das Datumsfeld fehlt, bleibt, wird als Hinweis aufgeführt und bei einem
 späteren Lauf überführt, sobald die Klasse es hat.
 
-## Jede Aktion prüft zwei Policies
+## Jede Aktion prüft zwei Richtlinien
 
-Die Policies von expwt (`expwt/use`, `edit`, `create`, `structure` sowie `layouts`, `templates`, `shop`, `admin` für
-spätere Bereiche) entscheiden, was die Seitenleiste anbietet. Jede Aktion prüft zusätzlich die Policy des Kernels für
+Die Richtlinien von expwt (`expwt/use`, `edit`, `create`, `structure` sowie `layouts`, `templates`, `shop`, `admin` für
+spätere Bereiche) entscheiden, was die Seitenleiste anbietet. Jede Aktion prüft zusätzlich die Richtlinie des Kernels für
 das, was sie ändert (`content/edit` des Objekts, `content/create` unter dem Elternknoten, `content/hide`,
 `content/remove` ...), über dieselben Operationen wie die Administration, Workflows eingeschlossen. „Bestätigen Sie Ihre
 Identität" fragt bei den Aktionen der Seitenleiste mit denselben Auslösegruppen wie bei den Ansichten der

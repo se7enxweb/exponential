@@ -19,6 +19,6 @@ Jede Klasse, Schnittstelle und jeder Trait von `kernel/classes/secrets` mit den 
 
 | Klasse | Art | Muster | Datei | Beschreibung |
 | --- | --- | --- | --- | --- |
-| `expSecret` | class extends eZPersistentObject | [Active Record (eZPersistentObject)](active-record.md) | `kernel/classes/secrets/expsecret.php:18` | Ein Geheimnis des Secret-Stores des Kernels (Tabelle exp_secret): sein Name, das Tool, zu dem es gehört (Scope), eine Beschreibung und sein mit XCh verschlüsselter Wert… |
-| `expSecretKey` | class | [Hilfsklasse (statische Hilfsfunktionen)](hilfsklasse.md) | `kernel/classes/secrets/expsecretkey.php:31` | Der Schlüssel des Secret Stores des Kernels (expSecrets, doc/eng-us/features/6.0/secret-store.md): |
-| `expSecrets` | class | [Hilfsklasse (statische Hilfsfunktionen)](hilfsklasse.md) | `kernel/classes/secrets/expsecrets.php:34` | Der Secret Store des Kernels (doc/eng-us/features/6.0/secret-store.md): ein Ort für jedes Passwort, jedes Token und jeden API-Schlüssel, den ein Tool braucht (die Datentabellen-Verbindung… |
+| `expSecret` | class extends eZPersistentObject | [Active Record (eZPersistentObject)](active-record.md) | `kernel/classes/secrets/expsecret.php:18` | Ein Geheimnis des Geheimnisspeichers des Kernels (Tabelle exp_secret): sein Name, das Tool, zu dem es gehört (Scope), eine Beschreibung und sein mit XCh verschlüsselter Wert… |
+| `expSecretKey` | class | [Hilfsklasse (statische Hilfsfunktionen)](hilfsklasse.md) | `kernel/classes/secrets/expsecretkey.php:31` | Der Schlüssel des Geheimnisspeichers des Kernels (expSecrets, doc/eng-us/features/6.0/secret-store.md): |
+| `expSecrets` | class | [Hilfsklasse (statische Hilfsfunktionen)](hilfsklasse.md) | `kernel/classes/secrets/expsecrets.php:34` | Der Geheimnisspeicher des Kernels (doc/eng-us/features/6.0/secret-store.md): ein Ort für jedes Passwort, jedes Token und jeden API-Schlüssel, den ein Tool braucht (die Datentabellen-Verbindung… |

@@ -453,7 +453,7 @@ Stunde in der Outbox gewartet hat, trotzdem die Prüfung besteht.
 **Mit Übergangszeit (empfohlen).** `webhooks.secret.rotate` mit `graceSeconds`
 ([Die Webhooks-API](webhooks-api.md#rotation-mit-übergangszeit)) behält das alte Geheimnis neben dem neuen: bis zum
 Ende der Zeit trägt jede Zustellung, auch wartende und Wiederholungen, beide Signaturen (`sha256=<neu>, sha256=<alt>`).
-Der Empfänger kann in dieser Zeit jederzeit auf das neue Geheimnis wechseln; das alte wird am Ende aus dem Secret Store
+Der Empfänger kann in dieser Zeit jederzeit auf das neue Geheimnis wechseln; das alte wird am Ende aus dem Geheimnisspeicher
 entfernt. Die Beispiele oben, `verifyWebhook()` aus `@exponentialcms/client` und `expGraphQLWebhooks::verify()` nehmen
 jeden der beiden Werte an.
 

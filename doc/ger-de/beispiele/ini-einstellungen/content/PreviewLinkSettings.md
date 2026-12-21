@@ -21,7 +21,7 @@ Bearbeiten Sie `settings/content.ini` nie selbst: Ein Update ersetzt die Datei. 
 
 > Links zum Teilen der Vorschau eines Entwurfs (content/sharedpreview/<token>, expContentPreviewLink): Ein  
 > Prüfer ohne Konto sieht diese eine Version über einen signierten, ablaufenden und widerrufbaren Link.  
-> Der Signaturschlüssel ist das Geheimnis content.previewlink.key des Secret-Stores (mit dem ersten  
+> Der Signaturschlüssel ist das Geheimnis content.previewlink.key des Geheimnisspeichers (mit dem ersten  
 > Link angelegt; es auf Setup > Geheimnisse zu entfernen, beendet jeden Link). Anleitung: doc/eng-us/features/6.0/preview-links.md  
 > true oder false  
 

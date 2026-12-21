@@ -467,7 +467,7 @@ Dann:
    bewirkt dasselbe in den Regeln. Ziehen Sie das dem Entfernen des Hooks vor; unter Velocity braucht ein entfernter Hook
    einen Neustart.
 
-Die Admin-Seiten brauchen die Policies `requestshield/read` (Dashboard, Log, Regeln) und `requestshield/manage` (die
+Die Admin-Seiten brauchen die Richtlinien `requestshield/read` (Dashboard, Log, Regeln) und `requestshield/manage` (die
 Schalter); in einer neuen Installation hat sie nur die Rolle Administrator.
 
 ### Was die Exponential-Beispielregeln tun

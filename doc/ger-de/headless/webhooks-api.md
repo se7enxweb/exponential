@@ -30,9 +30,9 @@ EnabledSetList[]=webhooks
 
 Die Änderungen laufen über den Code von Setup > GraphQL (`expGraphQLWebhooks::save()`, `removeEndpoint()`,
 `rotate()`): ein neuer Endpunkt ist eine Zeile der Tabelle `exp_webhook_endpoint` (nächster Abschnitt), sein
-Signaturgeheimnis kommt in den Secret Store (Setup > Secrets) als `graphql.webhook.<name>`. Endpunkte der `graphql.ini`
+Signaturgeheimnis kommt in den Geheimnisspeicher (Setup > Secrets) als `graphql.webhook.<name>`. Endpunkte der `graphql.ini`
 sind hier nur lesbar: `webhooks.update` und `webhooks.delete` antworten 409 `ini_endpoint`; `webhooks.test` und
-`webhooks.secret.rotate` gehen bei beiden Arten, denn das Geheimnis liegt so oder so im Secret Store.
+`webhooks.secret.rotate` gehen bei beiden Arten, denn das Geheimnis liegt so oder so im Geheimnisspeicher.
 
 ## Endpunkte in der Datenbank
 
@@ -42,7 +42,7 @@ Endpunkte liegen an zwei Stellen, und `webhooks.list` zeigt beide mit `source` (
   der Konsole schreibt sie weiter nach `settings/override`. Für die API nur lesbar.
 - **Die Tabelle `exp_webhook_endpoint`**: eine Zeile je Endpunkt mit denselben Feldern: Adresse, die Filter als JSON
   (Ereignisse, Siteaccesses, Klassen, Teilbäume, Payload, Zustellung), der *Name* des Signaturgeheimnisses und ob er an
-  ist. Das Geheimnis selbst steht nie in der Zeile: es bleibt verschlüsselt im Secret Store. `webhooks.create` und
+  ist. Das Geheimnis selbst steht nie in der Zeile: es bleibt verschlüsselt im Geheimnisspeicher. `webhooks.create` und
   Setup > GraphQL legen neue Endpunkte hier an.
 
 Haben beide einen Endpunkt gleichen Namens, gilt der der `graphql.ini`; die Konsole führt die Zeile als verdeckt. Ohne
@@ -92,7 +92,7 @@ mutation { webhooksSecretRotate(name: "front") { secret } }
 
 - `url` ist Schema, Host, Port und Pfad: **Benutzerteil, Query oder Fragment werden nie gezeigt** (ein Token in
   `?token=` bleibt auf dem Server).
-- Das Signaturgeheimnis wird nie geliefert, auch nicht sein Name im Secret Store: nur `secretSet`; ein neues nur
+- Das Signaturgeheimnis wird nie geliefert, auch nicht sein Name im Geheimnisspeicher: nur `secretSet`; ein neues nur
   einmal, vom Aufruf, der es erzeugt hat.
 - Query und Query-Benutzer eines Endpunkts mit `payload: query` werden nicht geliefert.
 - Ein Test liefert Status und Fehler des Empfängers, nicht dessen Antworttext.
@@ -118,11 +118,11 @@ Anfrage gezeigt. `webhooks.test` ist eine Mutation: ein API-Schlüssel braucht d
 | 422 | `invalid` | eine Adresse, Ereignisart, ein Siteaccess oder Name, der nicht funktionieren würde; Rotation eines Geheimnisses aus der Umgebung; ein Replay mit Zustellung und Zeitraum zugleich, ein Zeitraum über 7 Tage, ein `to` vor `from` oder eine Zeit, die nicht ISO 8601 ist |
 | 422 | `recipient_only` | eine Ereignisart für eine einzige Empfängerin |
 | 500 | `not_written` | die Zeile von `exp_webhook_endpoint` konnte nicht geschrieben werden, oder (ohne die Tabelle) die Einstellungsdatei (Rechte von `settings/override`) |
-| 500 | `secret_not_stored` | der Secret Store konnte das Geheimnis nicht ablegen (Setup > Secrets); der Endpunkt ist gespeichert, `webhooks.secret.rotate` erzeugt eines |
+| 500 | `secret_not_stored` | der Geheimnisspeicher konnte das Geheimnis nicht ablegen (Setup > Secrets); der Endpunkt ist gespeichert, `webhooks.secret.rotate` erzeugt eines |
 
 ## Rotation mit Übergangszeit
 
-`webhooks.secret.rotate` mit `graceSeconds` (0 bis 604800, 7 Tage; Standard 0: das alte Geheimnis ist sofort weg) behält das alte Geheimnis im Secret Store als
+`webhooks.secret.rotate` mit `graceSeconds` (0 bis 604800, 7 Tage; Standard 0: das alte Geheimnis ist sofort weg) behält das alte Geheimnis im Geheimnisspeicher als
 `<Name des Geheimnisses>.previous` bis `graceUntil`. Bis dahin trägt jede Anfrage zwei Signaturen, die des neuen
 Geheimnisses zuerst:
 

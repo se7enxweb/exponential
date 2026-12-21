@@ -64,7 +64,7 @@ ExtensionRepositories[]
 > Migrationen: Setup > Migrationen, ihr Stand, Läufe und Rücknahme (doc/eng-us/guides/migrations.md)  
 > Moderation: Dashboard > Neue Inhalte, die neuesten Inhalte mit ihrer Zurückhaltung und Aktionen auf einer Auswahl  
 > (doc/eng-us/features/6.0/moderation.md)  
-> Der Secret-Store des Kernels (doc/eng-us/features/6.0/secret-store.md)  
+> Der Geheimnisspeicher des Kernels (doc/eng-us/features/6.0/secret-store.md)  
 > Statisches Veröffentlichen: Setup > Statisches Veröffentlichen, Ziele, Builds, Vorschau, Veröffentlichung, Verlauf (doc/eng-us/help/static-publishing/README.md)  
 > Die gespeicherten Benachrichtigungen des angemeldeten Benutzers: auflisten, öffnen, Aktion (kernel/classes/usernotification)  
 > Die Richtlinienfunktionen der Webhooks: webhook/read, webhook/manage (keine Ansichten; doc/eng-us/headless/webhooks-api.md)  

@@ -40,7 +40,7 @@ Die Seite selbst ist dieselbe öffentliche Seite, die jeder Besucher bekommt (f�
 
 ## Was der Kernel prüft
 
-- Der Sitzungsendpunkt antwortet nur einer angemeldeten Sitzung mit der Policy `graphql/query`.
+- Der Sitzungsendpunkt antwortet nur einer angemeldeten Sitzung mit der Richtlinie `graphql/query`.
 - Eine Mutation braucht das Formular-Token der Sitzung (`X-CSRF-Token`).
 - Inhalts-Policies gelten wie in der Administration: Ein Redakteur ohne `content/edit` auf dem Knoten bekommt einen
   Fehler.

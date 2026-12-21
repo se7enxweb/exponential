@@ -498,7 +498,7 @@ LinkFigureTemplates[cronjobs]=design:setup/setupmenu_figure.tpl
 > Request Shield (exp\_request\_shield, Teil der Standardpakete): der Filter vor der Site, direkt nach den  
 > Logdateien. Hier genannt, damit er diesen Platz hat; ohne die Erweiterung gibt es ihr Modul nicht, und der Link  
 > fällt weg (\[MenuAccessSettings\] CheckViewAccess). Die eigene menu.ini.append.php der Erweiterung nennt ihn auch, für ältere Kernel,  
-> und ergänzt ihre Policy (PolicyList\_request\_shield\[\]=requestshield/read): ein Kernel-Menü nennt nur die Policies von Kernel-Modulen.  
+> und ergänzt ihre Richtlinie (PolicyList\_request\_shield\[\]=requestshield/read): ein Kernel-Menü nennt nur die Richtlinien von Kernel-Modulen.  
 > Die Seite des Reiters Design (sein URL\[default\]), in der Gruppe, die für den Reiter steht (GroupTabs\[design\]): nur angezeigt,  
 > solange der Reiter nicht im oberen Menü ist  
 > Entfernt seit 4.3. Aktivieren, wenn Sie besondere Anforderungen haben.  
@@ -518,7 +518,7 @@ LinkFigureTemplates[cronjobs]=design:setup/setupmenu_figure.tpl
 > PolicyList\_roles\_and\_policies\[\]=role/\*  
 > Benutzerkonten prüfen (doc/eng-us/features/6.0/user-hygiene.md): nie angemeldet, lange nicht gesehen, deaktiviert, gesperrt,  
 > verwaist, eine gemeinsame E-Mail-Adresse; nur mit user/hygiene. Derselbe Schlüssel steht in \[Leftmenu\_user\].  
-> Die Datentabellen, die benannten Datenbankverbindungen und der Secret-Store (doc/eng-us/features/6.0/data-tables.md,  
+> Die Datentabellen, die benannten Datenbankverbindungen und der Geheimnisspeicher (doc/eng-us/features/6.0/data-tables.md,  
 > doc/eng-us/features/6.0/secret-store.md)  
 > Das Verschlüsselungssystem des Kernels (doc/eng-us/guides/encryption)  
 > Die GraphQL-API (doc/eng-us/features/6.0/graphql.md)  

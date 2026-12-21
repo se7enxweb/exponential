@@ -21,7 +21,7 @@ curl -s -X POST -H "Authorization: Bearer $KEY" -H 'Content-Type: application/js
      -d '{"nodeId":2,"tree":true,"title":"Start"}' https://www.example.com/api/content/v1/export/pdf
 ```
 
-**Rechte.** Die Policy `content/pdf`, für den Knoten mit ihren Limitierungen erneut geprüft (`canPdf()`, die Regel von
+**Rechte.** Die Richtlinie `content/pdf`, für den Knoten mit ihren Limitierungen erneut geprüft (`canPdf()`, die Regel von
 `content/pdf/<Knoten>`), und `content/read` des Knotens. Nur angemeldete Benutzer: ein Job gehört einem Benutzer. Der
 Worker zeichnet das PDF als dieser Benutzer. Job und Download sind für den Besitzer oder `content/jobs`. Die
 Download-Adresse funktioniert ohne Anmeldung `[BulkApiSettings] ExportLinkTTL` Sekunden (600), signiert mit dem Secret

@@ -1088,8 +1088,8 @@ Eine Klasse statischer Funktionen, nach Thema gruppiert; keine Instanzen.
 
 | Klasse | Art | Datei | Beschreibung | Erweiterungspunkt |
 | --- | --- | --- | --- | --- |
-| `expSecretKey` | class | `kernel/classes/secrets/expsecretkey.php:31` | Der Schlüssel des Secret Stores des Kernels (expSecrets, doc/eng-us/features/6.0/secret-store.md): | – |
-| `expSecrets` | class | `kernel/classes/secrets/expsecrets.php:34` | Der Secret Store des Kernels (doc/eng-us/features/6.0/secret-store.md): ein Ort für jedes Passwort, jedes Token und jeden API-Schlüssel, den ein Tool braucht (die Datentabellen-Verbindung… | – |
+| `expSecretKey` | class | `kernel/classes/secrets/expsecretkey.php:31` | Der Schlüssel des Geheimnisspeichers des Kernels (expSecrets, doc/eng-us/features/6.0/secret-store.md): | – |
+| `expSecrets` | class | `kernel/classes/secrets/expsecrets.php:34` | Der Geheimnisspeicher des Kernels (doc/eng-us/features/6.0/secret-store.md): ein Ort für jedes Passwort, jedes Token und jeden API-Schlüssel, den ein Tool braucht (die Datentabellen-Verbindung… | – |
 
 ### kernel/classes/subitems (4)
 

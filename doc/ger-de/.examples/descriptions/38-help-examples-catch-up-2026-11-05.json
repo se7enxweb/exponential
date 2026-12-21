@@ -149,7 +149,7 @@
     },
     "ini:settings/content.ini [PreviewLinkSettings] Enabled": {
         "en": "Share links to the preview of a draft (content/sharedpreview/<token>, expContentPreviewLink): a\nreviewer without an account sees that one version through a signed, expiring and revocable link.\nThe signing key is the secret content.previewlink.key of the secret store (made with the first\nlink; removing it on Setup > Secrets ends every link). Guide: doc/eng-us/features/6.0/preview-links.md\ntrue or false",
-        "de": "Links zum Teilen der Vorschau eines Entwurfs (content/sharedpreview/<token>, expContentPreviewLink): Ein\nPrüfer ohne Konto sieht diese eine Version über einen signierten, ablaufenden und widerrufbaren Link.\nDer Signaturschlüssel ist das Geheimnis content.previewlink.key des Secret-Stores (mit dem ersten\nLink angelegt; es auf Setup > Geheimnisse zu entfernen, beendet jeden Link). Anleitung: doc/eng-us/features/6.0/preview-links.md\ntrue oder false"
+        "de": "Links zum Teilen der Vorschau eines Entwurfs (content/sharedpreview/<token>, expContentPreviewLink): Ein\nPrüfer ohne Konto sieht diese eine Version über einen signierten, ablaufenden und widerrufbaren Link.\nDer Signaturschlüssel ist das Geheimnis content.previewlink.key des Geheimnisspeichers (mit dem ersten\nLink angelegt; es auf Setup > Geheimnisse zu entfernen, beendet jeden Link). Anleitung: doc/eng-us/features/6.0/preview-links.md\ntrue oder false"
     },
     "ini:settings/content.ini [PreviewLinkSettings] MaxActivePerVersion": {
         "en": "Links that work at the same time for one version",

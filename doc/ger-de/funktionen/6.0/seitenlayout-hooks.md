@@ -39,5 +39,5 @@ den Siteaccess, den Knoten, ob der Besucher angemeldet ist, und die Rollen. Was 
 Token, eine Einstellung), holt das Skript des Hooks, nachdem die Seite geladen ist. Ein Hook ohne etwas zu zeigen gibt
 nichts aus, nicht einmal einen Kommentar.
 
-expwt zum Beispiel gibt einem Benutzer mit der Policy `expwt/use` ein Custom Element und ein verzögertes Skript aus und
+expwt zum Beispiel gibt einem Benutzer mit der Richtlinie `expwt/use` ein Custom Element und ein verzögertes Skript aus und
 einem nicht angemeldeten Besucher nichts, solange `ShowToAnonymous` aus ist ([die Website-Seitenleiste](website-seitenleiste.md)).

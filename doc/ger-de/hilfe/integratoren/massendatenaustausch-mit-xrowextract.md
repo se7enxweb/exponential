@@ -114,7 +114,7 @@ an, damit der Export nicht mehr enthalten kann, als er soll.
 - Exporte können personenbezogene Daten enthalten (Benutzerspalten, gesammelte Antworten): Stellen Sie sie nur an Ziele
   zu, die solche Daten halten dürfen, und legen Sie auf der empfangenden Seite eine Aufbewahrungsfrist fest.
 - Beschränken Sie die Richtlinien von `xrowextract` auf die Personen, die den Austausch betreiben; lesen Sie sie im
-  Abschnitt **Policies** der Funktionsseite nach.
+  Abschnitt **Richtlinien** der Funktionsseite nach.
 
 ## xrowextract oder eigener Code
 

@@ -353,7 +353,7 @@
     },
     "ini:settings/secrets.ini": {
         "en": "The kernel's secret store: passwords, tokens and API keys of the tools (data table connections, import sources,\nremote servers), stored encrypted in the table exp_secret. A tool keeps the NAME of a secret, never its value.\nSee doc/eng-us/features/6.0/secret-store.md. The administration: Setup > Secrets (module secrets, policy\nsecrets/manage); it shows names only.",
-        "de": "Der Secret-Store des Kernels: Passwörter, Tokens und API-Schlüssel der Werkzeuge (Verbindungen von Datentabellen, Importquellen,\nentfernte Server), verschlüsselt in der Tabelle exp_secret gespeichert. Ein Werkzeug behält den NAMEN eines Secrets, nie seinen Wert.\nSiehe doc/eng-us/features/6.0/secret-store.md. Die Administration: Setup > Secrets (Modul secrets, Richtlinie\nsecrets/manage); sie zeigt nur Namen."
+        "de": "Der Geheimnisspeicher des Kernels: Passwörter, Tokens und API-Schlüssel der Werkzeuge (Verbindungen von Datentabellen, Importquellen,\nentfernte Server), verschlüsselt in der Tabelle exp_secret gespeichert. Ein Werkzeug behält den NAMEN eines Secrets, nie seinen Wert.\nSiehe doc/eng-us/features/6.0/secret-store.md. Die Administration: Setup > Secrets (Modul secrets, Richtlinie\nsecrets/manage); sie zeigt nur Namen."
     },
     "ini:settings/secrets.ini [SecretSettings] KeyFile": {
         "en": "The key file, used when the environment variable EXP_SECRET_KEY is not set: made on first use (32 random bytes,\nbase64, mode 0600). Relative to the installation, or absolute. It must not be in a path the web server serves.\nA backup of the database alone cannot decrypt the secrets: keep the key file (or EXP_SECRET_KEY) with it.",

@@ -18,7 +18,7 @@ Apps die eigenen Benutzer-Benachrichtigungen des Anfragenden, die der admin4-Glo
 **Zeilen.** Gebaut von `expUserNotificationFeed::row()`, wie Glocke und Listenseite sie bauen: die Texte des Typs, kein
 Link für Inhalte, die weg sind oder die der Anfragende nicht lesen darf.
 
-**Rechte.** Die Policy `usernotification/use`, nur angemeldete Benutzer, nur die eigenen Benachrichtigungen: die eines
+**Rechte.** Die Richtlinie `usernotification/use`, nur angemeldete Benutzer, nur die eigenen Benachrichtigungen: die eines
 anderen ergibt 404 wie eine unbekannte. Als gelesen markieren und entfernen brauchen nur den Schlüssel-Scope `read`.
 
 **Standardmäßig aus.** Je Siteaccess einschalten:
