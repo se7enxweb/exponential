@@ -10,7 +10,7 @@ generated: exp:help:examples
 ---
 # shop.ini
 
-Die ausgelieferten Einstellungen von `settings/shop.ini`: 11 Blöcke, 29 Einstellungen.
+Die ausgelieferten Einstellungen von `settings/shop.ini`: 12 Blöcke, 36 Einstellungen.
 
 > Exponential-Konfigurationsdatei.  
 >
@@ -35,6 +35,7 @@ Die ausgelieferten Einstellungen von `settings/shop.ini`: 11 Blöcke, 29 Einstel
 | [OrderViewSettings](OrderViewSettings.md) | 1 |
 | [MyOrdersSettings](MyOrdersSettings.md) | 1 |
 | [OrderReceiptSettings](OrderReceiptSettings.md) | 2 |
+| [EncryptionSettings](EncryptionSettings.md) | 7 |
 
 - [Alle Beispiele](../../README.md)
 

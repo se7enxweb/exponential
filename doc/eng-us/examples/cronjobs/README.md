@@ -17,7 +17,7 @@ Every cronjob script of the kernel and the bundled extensions and the parts of t
 | Part | Scripts | Run it |
 |---|---|---|
 | (default) | [unpublish.php](unpublish.md), [rssimport.php](rssimport.md), [indexcontent.php](indexcontent.md), [hide.php](hide.md), [internal_drafts_cleanup.php](internal_drafts_cleanup.md) | `php runcronjobs.php` |
-| `infrequent` | [basket_cleanup.php](basket_cleanup.md), [linkcheck.php](linkcheck.md), [mailpreferences.php](mailpreferences.md), [usersessions.php](usersessions.md), [accountdeletions.php](accountdeletions.md), [searchalerts.php](searchalerts.md), [useraudit.php](useraudit.md), [exphelp.php](exphelp.md) | `php runcronjobs.php infrequent` |
+| `infrequent` | [basket_cleanup.php](basket_cleanup.md), [directuploadcleanup.php](directuploadcleanup.md), [linkcheck.php](linkcheck.md), [mailpreferences.php](mailpreferences.md), [usersessions.php](usersessions.md), [accountdeletions.php](accountdeletions.md), [searchalerts.php](searchalerts.md), [useraudit.php](useraudit.md), [exphelp.php](exphelp.md) | `php runcronjobs.php infrequent` |
 | `frequent` | [notification.php](notification.md), [workflow.php](workflow.md), [contentjobs.php](contentjobs.md), [datatablesync.php](datatablesync.md), [audit.php](audit.md), [mailbounces.php](mailbounces.md), [usernotification.php](usernotification.md), [graphqlwebhooks.php](graphqlwebhooks.md), [imagealiasbacklog.php](imagealiasbacklog.md) | `php runcronjobs.php frequent` |
 | `contentcheck` | [contentcheck.php](contentcheck.md) | `php runcronjobs.php contentcheck` |
 | `contentjobs` | [contentjobs.php](contentjobs.md) | `php runcronjobs.php contentjobs` |
@@ -56,6 +56,7 @@ Every cronjob script of the kernel and the bundled extensions and the parts of t
 | [contentcheck.php](contentcheck.md) | Build the reference index of the content checks (unused assets), for installations where a page may not build it (contentcheck.ini BuildOnRequest=false) | contentcheck |
 | [contentjobs.php](contentjobs.md) | Resume content jobs whose worker died and start queued jobs nobody started | frequent, contentjobs |
 | [datatablesync.php](datatablesync.md) | Start the data table synchronisations that are due (scheduled and live, by their interval) | frequent, datatable |
+| [directuploadcleanup.php](directuploadcleanup.md) | Remove direct uploads to the bucket that no form took within a day | infrequent |
 | [exphelp.php](exphelp.md) | Help maintained as content: removes old answers to "Was this helpful?" and records the DITA export of the help in git when exphelp.ini [ContentSettings] DitaHistoryDirectory is set | infrequent, exphelp |
 | [explogrotate.php](explogrotate.md) | Logs: rotate the logs over their MaxSize, prune and compress their archives (off unless a part runs it) | logs |
 | [graphqlwebhooks.php](graphqlwebhooks.md) | GraphQL webhooks: send the events of the journal to the end points that want them, with retries | frequent, graphqlwebhooks |

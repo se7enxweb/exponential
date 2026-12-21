@@ -19,17 +19,18 @@ Bearbeiten Sie `settings/cronjob.ini` nie selbst: Ein Update ersetzt die Datei. 
 
 ## Scripts
 
-> Aufbewahrung der E-Mail-Einstellungen (mailpreferences.ini \[ConsentSettings\], \[SuppressionSettings\])  
-> Angemeldete Sitzungen: abgelaufene enden, beendete werden nach site.ini \[UserSessionSettings\] RetentionDays entfernt  
-> Anträge auf Kontolöschung der API-Gruppe account, deren Bedenkzeit abgelaufen ist (rest.ini \[AccountApiSettings\]  
-> SelfDeletion; nichts, solange es ausgeschaltet ist, der Standard; doc/eng-us/headless/accounts.md)  
-> Benachrichtigungen für gespeicherte Suchen der API-Gruppe search: neue Treffer werden zu einer Benutzerbenachrichtigung (rest.ini \[SearchApiSettings\]  
-> SavedSearchAlerts; nichts, solange es ausgeschaltet ist, der Standard; doc/eng-us/headless/search.md)  
-> Benutzer-Auditprotokoll: Zeilen werden nach audit.ini \[UserAuditSettings\] RetentionDays entfernt (doc/eng-us/features/6.0/user-audit.md)  
-> Als Inhalt gepflegte Hilfe: alte Antworten auf "Was this helpful?" werden nach exphelp.ini \[ContentSettings\] FeedbackKeepDays entfernt,  
-> und mit gesetztem DitaHistoryDirectory wird der DITA-Export der Hilfe in git festgehalten (doc/eng-us/features/6.0/help-content.md)  
+> Direct uploads to the bucket never taken by a form (file.ini \[eZDFSS3Settings\] PresignedUploads; nothing while off)  
+> E-mail preferences retention (mailpreferences.ini \[ConsentSettings\], \[SuppressionSettings\])  
+> Signed-in sessions: expired ones end, ended ones go after site.ini \[UserSessionSettings\] RetentionDays  
+> Account deletion requests of the API set account whose cooling-off period is over (rest.ini \[AccountApiSettings\]  
+> SelfDeletion; nothing while it is disabled, the default; doc/eng-us/headless/accounts.md)  
+> Alerts for saved searches of the API set search: new hits become a user notification (rest.ini \[SearchApiSettings\]  
+> SavedSearchAlerts; nothing while it is disabled, the default; doc/eng-us/headless/search.md)  
+> User audit log: rows go after audit.ini \[UserAuditSettings\] RetentionDays (doc/eng-us/features/6.0/user-audit.md)  
+> Help maintained as content: old answers to "Was this helpful?" go after exphelp.ini \[ContentSettings\] FeedbackKeepDays,  
+> and with DitaHistoryDirectory set the DITA export of the help is recorded in git (doc/eng-us/features/6.0/help-content.md)  
 
-Standard: eine Liste mit 8: `basket_cleanup.php`, `linkcheck.php`, `mailpreferences.php`, `usersessions.php`, `accountdeletions.php`, `searchalerts.php`, `useraudit.php`, `exphelp.php`.
+Standard: eine Liste mit 9: `basket_cleanup.php`, `directuploadcleanup.php`, `linkcheck.php`, `mailpreferences.php`, `usersessions.php`, `accountdeletions.php`, `searchalerts.php`, `useraudit.php`, `exphelp.php`.
 
 ```ini
 <?php /* #?ini charset="utf-8"?
@@ -38,6 +39,7 @@ Standard: eine Liste mit 8: `basket_cleanup.php`, `linkcheck.php`, `mailpreferen
 # ein leeres "Scripts[]" zuerst ersetzt die ausgelieferte Liste; ohne es werden die Einträge hinzugefügt
 Scripts[]
 Scripts[]=basket_cleanup.php
+Scripts[]=directuploadcleanup.php
 Scripts[]=linkcheck.php
 Scripts[]=mailpreferences.php
 Scripts[]=usersessions.php

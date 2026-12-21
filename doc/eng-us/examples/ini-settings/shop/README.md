@@ -10,7 +10,7 @@ generated: exp:help:examples
 ---
 # shop.ini
 
-The shipped settings of `settings/shop.ini`: 11 blocks, 29 settings.
+The shipped settings of `settings/shop.ini`: 12 blocks, 36 settings.
 
 > Exponential configuration file.  
 >
@@ -35,6 +35,7 @@ The shipped settings of `settings/shop.ini`: 11 blocks, 29 settings.
 | [OrderViewSettings](OrderViewSettings.md) | 1 |
 | [MyOrdersSettings](MyOrdersSettings.md) | 1 |
 | [OrderReceiptSettings](OrderReceiptSettings.md) | 2 |
+| [EncryptionSettings](EncryptionSettings.md) | 7 |
 
 - [All examples](../../README.md)
 

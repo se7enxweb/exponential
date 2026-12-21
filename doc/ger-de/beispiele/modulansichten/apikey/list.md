@@ -28,7 +28,7 @@ Die Ansicht nennt keine Richtlinienfunktion, daher braucht der Benutzer eine Ric
 |---|---|
 | Navigationsbereich | `ezmynavigationpart` |
 | Einzelne POST-Aktionen | CreateKeyButton: CreateKey, RevokeKeyButton: RevokeKey, ConfirmRevokeKeyButton: ConfirmRevokeKey |
-| Parameter der POST-Aktionen | CreateKey (Name: ApiKeyName, Scopes: ApiKeyScopes, SiteAccesses: ApiKeySiteAccesses, Expiry: ApiKeyExpiry, Nonce: ApiKeyNonce), RevokeKey (KeyID: RevokeKeyButton), ConfirmRevokeKey (KeyID: RevokeKeyID) |
+| Parameter der POST-Aktionen | CreateKey (Name: ApiKeyName, Scopes: ApiKeyScopes, SiteAccesses: ApiKeySiteAccesses, Classes: ApiKeyClasses, Sections: ApiKeySections, Expiry: ApiKeyExpiry, Nonce: ApiKeyNonce), RevokeKey (KeyID: RevokeKeyButton), ConfirmRevokeKey (KeyID: RevokeKeyID) |
 
 ## Beispiel
 

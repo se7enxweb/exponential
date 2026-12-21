@@ -19,15 +19,18 @@ Bearbeiten Sie `settings/file.ini` nie selbst: Ein Update ersetzt die Datei. Sch
 
 ## FileHandler
 
-> Cluster-Datei-Handler.  
-> Seit 4.1 haben sich die Namen der Datei-Handler geändert  
-> Sie können wählen zwischen:  
+> Cluster file handler.  
+> Since 4.1 name of the filehandlers have changed  
+> you may choose between :  
 > - eZFSFileHandler  
->   Standard-Datei-Handler  
+>   standard file handler  
 > - eZDFSFileHandler  
->   Handler für verteilte Dateisysteme mit einer Datenbankschicht. Erforderlich für NFS-basierte  
->   Architekturen  
-> Groß- und Kleinschreibung wird beachtet  
+>   distributed filesystem handler with a DB overlay. Required for NFS based  
+>   architectures  
+> - expDispatchClusterFileHandler  
+>   sends cache paths to one handler and every other path (stored files) to  
+>   another, see \[DispatchClusteringSettings\]  
+> and it is case sensitive  
 
 Standard: `eZFSFileHandler`.
 

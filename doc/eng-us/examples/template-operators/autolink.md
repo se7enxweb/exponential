@@ -30,7 +30,7 @@ Built from the parameter list above; the values are placeholders (the operator's
 The first use in the templates of this installation, `design/admin/override/templates/admin_preview/comment.tpl` line 14:
 
 ```tpl
-<p>{$node.data_map.message.content|wash(xhtml)|break|wordtoimage|autolink}</p>
+<p>{$node.data_map.message.content|wash(xhtml)|break|wordtoimage|autolink}</p>{include uri='design:parts/admin_preview_marks.tpl' attribute=$node.data_map.message node=$node}
 ```
 
 ## Related

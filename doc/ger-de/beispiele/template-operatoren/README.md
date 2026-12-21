@@ -12,7 +12,7 @@ generated: exp:help:examples
 
 Jeder Operator, den der Kernel, seine Bibliotheken und die mitgelieferten Erweiterungen registrieren (das `$eZTemplateOperatorArray` jeder `eztemplateautoload.php` und `settings/template.ini` `[PHP] PHPOperatorList[]`), mit seinen Parametern und einem Beispiel. „Verwendet in“ gibt an, ob ein ausgeliefertes Template ihn verwendet; seine Seite zitiert die erste Verwendung.
 
-252 Operatoren.
+258 Operatoren.
 
 | Operator | Klasse | Parameter | In einem ausgelieferten Template verwendet |
 |---|---|---|---|
@@ -64,12 +64,18 @@ Jeder Operator, den der Kernel, seine Bibliotheken und die mitgelieferten Erweit
 | [dump](dump.md) | eZTemplateAttributeOperator | 3 |  |
 | [ends_with](ends_with.md) | eZTemplateArrayOperator | 1 |  |
 | [eq](eq.md) | eZTemplateLogicOperator | 0 | ja |
+| [exp_decrypt](exp_decrypt.md) | expEncryptionOperators | 1 |  |
 | [exp_demo_mode](exp_demo_mode.md) | expDemoModeOperator | 0 | ja |
+| [exp_encrypt](exp_encrypt.md) | expEncryptionOperators | 2 |  |
+| [exp_encryption_browser_key](exp_encryption_browser_key.md) | expEncryptionOperators | 0 |  |
+| [exp_encryption_protected](exp_encryption_protected.md) | expEncryptionOperators | 0 |  |
 | [exp_environment](exp_environment.md) | expEnvironmentOperator | 0 |  |
 | [exp_environment_badge](exp_environment_badge.md) | expEnvironmentOperator | 0 | ja |
 | [exp_node_site_url](exp_node_site_url.md) | expNodeSiteURLOperator | 2 |  |
+| [exp_sign](exp_sign.md) | expEncryptionOperators | 1 |  |
 | [exp_smarty_render](exp_smarty_render.md) | expSmartyOperator | 1 |  |
 | [exp_twig_render](exp_twig_render.md) | expTwigOperator | 1 |  |
+| [exp_verify](exp_verify.md) | expEncryptionOperators | 1 |  |
 | [expinfo](expinfo.md) | eZTemplateExpInfoOperator | 0 | ja |
 | [explode](explode.md) | eZTemplateArrayOperator | 1 | ja |
 | [extract](extract.md) | eZTemplateArrayOperator | 2 | ja |

@@ -13,10 +13,10 @@ Registered in `lib/eztemplate/classes/eztemplateautoload.php` by the class `eZTe
 
 ## In a shipped template
 
-The first use in the templates of this installation, `design/admin/override/templates/template_look_edit.tpl` line 6:
+The first use in the templates of this installation, `design/admin/override/templates/admin_preview/article.tpl` line 5:
 
 ```tpl
-{include uri='design:content/edit_menu.tpl'}
+<h1>{$node.data_map.title.content|wash()}</h1>{include uri='design:parts/admin_preview_marks.tpl' attribute=$node.data_map.title node=$node}
 ```
 
 ## Related

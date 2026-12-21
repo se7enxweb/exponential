@@ -30,6 +30,9 @@ new deprecations are listed and pass. Run it before a class change goes live, an
 ./console exp:api:openapi:export --siteaccess=site --output=contract/openapi.json   # the baseline
 ./console exp:api:contract:check --siteaccess=site --against=contract/openapi.json
 
+Two documents, without a site (the core document in CI, a pull request against its base):
+./console exp:api:contract:check --against=base.openapi.json --current=share/api/exponential-core.openapi.json
+
 Exit code: 0 compatible; 1 breaking; 2 wrong options or an unreadable baseline.
 ```
 
@@ -38,6 +41,7 @@ Exit code: 0 compatible; 1 breaking; 2 wrong options or an unreadable baseline.
 | Option | Value | Help |
 |---|---|---|
 | `--against` | required | the last exported OpenAPI document |
+| `--current` | required | compare with this OpenAPI document instead of the contract of the siteaccess |
 | `--json` |  | print JSON |
 
 Read from the option definitions in the code (`startup()`, `getOptions()`, `options()` or `ezcConsoleOption`). Every script also takes the standard options of the script framework (`--help`, `--siteaccess`, `--debug`, `--quiet`, `--allow-root-user` ...).

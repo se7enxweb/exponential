@@ -33,10 +33,10 @@ $result = eZFunctionHandler::execute( 'user', 'can_open', array( 'uri' => 'uri' 
 
 ## In a shipped template
 
-The first use in the templates of this installation, `design/admin/templates/class/templates.tpl` line 26:
+The first use in the templates of this installation, `design/admin/templates/parts/ini_menu.tpl` line 149:
 
 ```tpl
-<td>{if fetch( 'user', 'can_open', hash( 'uri', 'visual/templateedit' ) )}<a class="a4-btn a4-btn-small" href={concat( '/visual/templateedit/', $override.target )|ezurl} title="{'Edit the override template for the <%override_name> override.'|i18n( 'design/admin/class/view',, hash( '%override_name', $override.block ) )|wash}">{'Edit'|i18n( 'design/admin/class/view' )}</a>{/if}</td>
+{set $has_access = fetch( 'user', 'can_open', hash( 'uri', $link_url ) )}
 ```
 
 ## Related

@@ -2,7 +2,7 @@
 title: Erweiterungspunkte in expqueue.ini
 audience: developer, admin
 category: examples
-summary: Einstellungen von expqueue.ini, die Handler, Klassen oder Verzeichnisse auflisten, die eine Erweiterung ergänzen kann (8, am Namen erkannt).
+summary: Einstellungen von expqueue.ini, die Handler, Klassen oder Verzeichnisse auflisten, die eine Erweiterung ergänzen kann (10, am Namen erkannt).
 keywords: Erweiterungspunkt, Erweiterung, expqueue.ini, extension point, handler, extension, hook
 type: generated
 generated: exp:help:examples
@@ -106,6 +106,30 @@ Ausgeliefert: `editorial`. [Die Einstellung](../ini-einstellungen/expqueue/JobTy
 # extension/expexample/settings/expqueue.ini.append.php
 [JobType_graphql.webhook]
 Class=editorial    # durch Ihre Klasse oder Ihren Wert ersetzen
+*/ ?>
+```
+
+## JobType_encryption.reencrypt Handler
+
+Ausgeliefert: `expEncryptionReencryptQueueHandler`. [Die Einstellung](../ini-einstellungen/expqueue/JobType_encryption.reencrypt.md#handler).
+
+```ini
+<?php /* #?ini charset="utf-8"?
+# extension/expexample/settings/expqueue.ini.append.php
+[JobType_encryption.reencrypt]
+Handler=expEncryptionReencryptQueueHandler    # durch Ihre Klasse oder Ihren Wert ersetzen
+*/ ?>
+```
+
+## JobType_encryption.reencrypt Class
+
+Ausgeliefert: `bulk`. [Die Einstellung](../ini-einstellungen/expqueue/JobType_encryption.reencrypt.md#class).
+
+```ini
+<?php /* #?ini charset="utf-8"?
+# extension/expexample/settings/expqueue.ini.append.php
+[JobType_encryption.reencrypt]
+Class=bulk    # durch Ihre Klasse oder Ihren Wert ersetzen
 */ ?>
 ```
 

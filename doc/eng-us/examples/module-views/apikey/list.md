@@ -28,7 +28,7 @@ The view names no policy function, so the user needs a policy for the whole modu
 |---|---|
 | Navigation part | `ezmynavigationpart` |
 | Single POST actions | CreateKeyButton: CreateKey, RevokeKeyButton: RevokeKey, ConfirmRevokeKeyButton: ConfirmRevokeKey |
-| POST action parameters | CreateKey (Name: ApiKeyName, Scopes: ApiKeyScopes, SiteAccesses: ApiKeySiteAccesses, Expiry: ApiKeyExpiry, Nonce: ApiKeyNonce), RevokeKey (KeyID: RevokeKeyButton), ConfirmRevokeKey (KeyID: RevokeKeyID) |
+| POST action parameters | CreateKey (Name: ApiKeyName, Scopes: ApiKeyScopes, SiteAccesses: ApiKeySiteAccesses, Classes: ApiKeyClasses, Sections: ApiKeySections, Expiry: ApiKeyExpiry, Nonce: ApiKeyNonce), RevokeKey (KeyID: RevokeKeyButton), ConfirmRevokeKey (KeyID: RevokeKeyID) |
 
 ## Example
 

@@ -19,17 +19,19 @@ Bearbeiten Sie `settings/graphql.ini` nie selbst: Ein Update ersetzt die Datei. 
 
 ## Enabled
 
-> enabled oder disabled (der Standard). Aus, bis sie eingeschaltet wird, für jeden Siteaccess oder in den  
-> Einstellungen eines einzelnen (settings/siteaccess/<siteaccess>/graphql.ini.append.php). Ausgeschaltet: /api/graphql  
-> antwortet mit 404, der Sitzungs-Endpunkt graphql/query antwortet mit 404, sonst ändert sich nichts.  
+> enabled (the default) or disabled. On in every siteaccess of SiteAccessList\[\] (empty: every siteaccess), with the  
+> content REST API (rest.ini \[ContentApiSettings\] Enabled=graphql) and the contract documents. Switch it off for every  
+> siteaccess in settings/override or for one in settings/siteaccess/<siteaccess>/graphql.ini.append.php (or with  
+> ./console exp:graphql:disable). Disabled: /api/graphql, the session end point graphql/query, the content API and the  
+> contract documents answer 404, nothing else changes.  
 
-Standard: `disabled`.
+Standard: `enabled`.
 
 ```ini
 <?php /* #?ini charset="utf-8"?
 # settings/override/graphql.ini.append.php
 [GraphQLSettings]
-Enabled=disabled
+Enabled=enabled
 */ ?>
 ```
 
@@ -224,19 +226,20 @@ AnonymousAllowedFieldList[]
 
 ## Introspection
 
-> Introspection (das Schema, von einem Client gelesen, wie es der Playground tut):  
->   signed-in  (der Standard) für eine Anfrage, die mit einem Token, einem persönlichen API-Schlüssel oder einer  
->              Sitzung angemeldet ist; für anonyme Anfragen abgelehnt  
->   enabled    für jede Anfrage  
->   disabled   für keine (die Konsolenbefehle geben das Schema trotzdem aus)  
+> Introspection (the schema read by a client, as the playground does), and with rest.ini \[ContentApiSettings\]  
+> SchemaAccess=graphql the OpenAPI document and the SDL. Every requester gets only the classes and fields it may read;  
+> a public request (anonymous, a public read key) never the classes of ExcludedClassList\[\]:  
+>   enabled    (the default) for every request: anonymous requests read the public contract  
+>   signed-in  for a request signed in by a token, a personal API key or a session; refused for anonymous requests  
+>   disabled   for none (the console commands still print the schema)  
 
-Standard: `signed-in`.
+Standard: `enabled`.
 
 ```ini
 <?php /* #?ini charset="utf-8"?
 # settings/override/graphql.ini.append.php
 [GraphQLSettings]
-Introspection=signed-in
+Introspection=enabled
 */ ?>
 ```
 

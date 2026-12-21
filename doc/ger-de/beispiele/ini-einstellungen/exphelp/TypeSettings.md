@@ -22,7 +22,7 @@ Bearbeiten Sie `settings/exphelp.ini` nie selbst: Ein Update ersetzt die Datei. 
 > Welche Art von Seite eine Datei ist: ihr Front Matter (type: guide), sonst die erste passende Regel.  
 > <pattern>;<type>, der erste Treffer gewinnt  
 
-Standard: eine Liste mit 27: `doc/eng-us/help/*;help`, `doc/eng-us/guides/*;guide`, `doc/eng-us/features/*;feature`, `doc/eng-us/bc/*;bc`, `doc/changelogs/*;changelog`, `doc/eng-us/install/*;install`, `doc/eng-us/INTRODUCING.md;guide`, `doc/eng-us/GETTING_STARTED.md;guide`, `doc/eng-us/DATABASES.md;guide`, `doc/eng-us/INSTALL.md;install`, `doc/eng-us/CONFIGURING.md;install`, `doc/eng-us/UPDATE.md;install` ....
+Standard: eine Liste mit 28: `doc/eng-us/help/*;help`, `doc/eng-us/guides/*;guide`, `doc/eng-us/features/*;feature`, `doc/eng-us/bc/*;bc`, `doc/changelogs/*;changelog`, `doc/eng-us/install/*;install`, `doc/eng-us/INTRODUCING.md;guide`, `doc/eng-us/GETTING_STARTED.md;guide`, `doc/eng-us/DATABASES.md;guide`, `doc/eng-us/INSTALL.md;install`, `doc/eng-us/CONFIGURING.md;install`, `doc/eng-us/UPDATE.md;install` ....
 
 ```ini
 <?php /* #?ini charset="utf-8"?
@@ -47,10 +47,10 @@ PathRules[]=doc/eng-us/DISTRIBUTIONS.md;install
 PathRules[]=doc/eng-us/HISTORY.md;guide
 PathRules[]=doc/eng-us/SUPPORT.md;guide
 PathRules[]=doc/eng-us/COMMUNITY.md;guide
+PathRules[]=doc/eng-us/EXPONENTIAL_WORLD.md;guide
 PathRules[]=doc/eng-us/competition/*;guide
 PathRules[]=doc/eng-us/UNINSTALL.md;install
-PathRules[]=doc/eng-us/EXTENDING.md;guide
-# ... 7 weitere in der ausgelieferten Datei
+# ... 8 weitere in der ausgelieferten Datei
 */ ?>
 ```
 

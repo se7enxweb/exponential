@@ -24,6 +24,8 @@ Every module's policy functions and the limitations each can carry, from `$Funct
 | [contentfinder](contentfinder.md) | `delete`, `search` |
 | [csp](csp.md) | (none: `csp/*`) |
 | [datatable](datatable.md) | `connections`, `manage`, `read`, `sync` |
+| [directupload](directupload.md) | `presign` |
+| [encryption](encryption.md) | `audit`, `decrypt`, `manage`, `userkeys` |
 | [error](error.md) | (none: `error/*`) |
 | [exphelp](exphelp.md) | `context`, `feedback`, `read` |
 | [expimageeditor](expimageeditor.md) | `edit` |

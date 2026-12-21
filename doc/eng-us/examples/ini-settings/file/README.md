@@ -10,7 +10,7 @@ generated: exp:help:examples
 ---
 # file.ini
 
-The shipped settings of `settings/file.ini`: 6 blocks, 23 settings.
+The shipped settings of `settings/file.ini`: 8 blocks, 42 settings.
 
 > Exponential configuration file for file handling  
 >
@@ -27,7 +27,9 @@ The shipped settings of `settings/file.ini`: 6 blocks, 23 settings.
 | [BinaryFileSettings](BinaryFileSettings.md) | 1 |
 | [FileSettings](FileSettings.md) | 4 |
 | [ClusteringSettings](ClusteringSettings.md) | 2 |
+| [DispatchClusteringSettings](DispatchClusteringSettings.md) | 3 |
 | [eZDFSClusteringSettings](eZDFSClusteringSettings.md) | 12 |
+| [eZDFSS3Settings](eZDFSS3Settings.md) | 16 |
 | [PassThroughSettings](PassThroughSettings.md) | 2 |
 | [ClusterEventsSettings](ClusterEventsSettings.md) | 2 |
 

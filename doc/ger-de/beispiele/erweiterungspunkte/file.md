@@ -2,7 +2,7 @@
 title: Erweiterungspunkte in file.ini
 audience: developer, admin
 category: examples
-summary: Einstellungen von file.ini, die Handler, Klassen oder Verzeichnisse auflisten, die eine Erweiterung ergänzen kann (5, am Namen erkannt).
+summary: Einstellungen von file.ini, die Handler, Klassen oder Verzeichnisse auflisten, die eine Erweiterung ergänzen kann (7, am Namen erkannt).
 keywords: Erweiterungspunkt, Erweiterung, file.ini, extension point, handler, extension, hook
 type: generated
 generated: exp:help:examples
@@ -58,6 +58,30 @@ Ausgeliefert: `eZFSFileHandler`. [Die Einstellung](../ini-einstellungen/file/Clu
 # extension/expexample/settings/file.ini.append.php
 [ClusteringSettings]
 FileHandler=eZFSFileHandler    # durch Ihre Klasse oder Ihren Wert ersetzen
+*/ ?>
+```
+
+## DispatchClusteringSettings CacheHandler
+
+Ausgeliefert: `eZFSFileHandler`. [Die Einstellung](../ini-einstellungen/file/DispatchClusteringSettings.md#cachehandler).
+
+```ini
+<?php /* #?ini charset="utf-8"?
+# extension/expexample/settings/file.ini.append.php
+[DispatchClusteringSettings]
+CacheHandler=eZFSFileHandler    # durch Ihre Klasse oder Ihren Wert ersetzen
+*/ ?>
+```
+
+## DispatchClusteringSettings StorageHandler
+
+Ausgeliefert: `eZFSFileHandler`. [Die Einstellung](../ini-einstellungen/file/DispatchClusteringSettings.md#storagehandler).
+
+```ini
+<?php /* #?ini charset="utf-8"?
+# extension/expexample/settings/file.ini.append.php
+[DispatchClusteringSettings]
+StorageHandler=eZFSFileHandler    # durch Ihre Klasse oder Ihren Wert ersetzen
 */ ?>
 ```
 

@@ -78,7 +78,7 @@ AllowedMethods[]=DELETE
 
 > The request headers a preflight may ask for (compared without case); a preflight that asks for any other is refused  
 
-Default: a list of 5: `Authorization`, `Content-Type`, `Accept`, `Accept-Language`, `X-Siteaccess`.
+Default: a list of 6: `Authorization`, `Content-Type`, `Accept`, `Accept-Language`, `X-Siteaccess`, `If-None-Match`.
 
 ```ini
 <?php /* #?ini charset="utf-8"?
@@ -91,6 +91,7 @@ AllowedHeaders[]=Content-Type
 AllowedHeaders[]=Accept
 AllowedHeaders[]=Accept-Language
 AllowedHeaders[]=X-Siteaccess
+AllowedHeaders[]=If-None-Match
 */ ?>
 ```
 

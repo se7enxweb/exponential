@@ -2,14 +2,14 @@
 title: exphelp.ini [ContentSettings]
 audience: developer, admin
 category: examples
-summary: "Die Einstellungen von [ContentSettings] in exphelp.ini: Enabled, CachePhpBinary, CacheSiteAccessList, ParentNode, Audiences, PublicAudiences, Platforms, Areas ..."
-keywords: Einstellung, exphelp.ini, ContentSettings, INI, setting, Enabled, CachePhpBinary, CacheSiteAccessList, ParentNode, Audiences, PublicAudiences, Platforms, Areas, AudienceMap, ContextHelpIds, AnonymousContextHelp, EbooksOnRelease, ReviewMaxDays, ReviewListLimit, ReleaseByAuthor, SentenceWordsPublic, SentenceWordsTechnical, ParagraphSentencesPublic, PlainLanguageAudiences, ReviewMonths, ShortReviewMonths, ShortReviewAreas, Feedback, FeedbackKeepDays, AnonymousFeedback, EpubCheckCommand, AceCommand, BookChecks, DitaHistoryDirectory, DitaHistoryLogin
+summary: "Die Einstellungen von [ContentSettings] in exphelp.ini: Enabled, CachePhpBinary, StampCacheSeconds, CacheSiteAccessList, ParentNode, Audiences, PublicAudiences, Platforms ..."
+keywords: Einstellung, exphelp.ini, ContentSettings, INI, setting, Enabled, CachePhpBinary, StampCacheSeconds, CacheSiteAccessList, ParentNode, Audiences, PublicAudiences, Platforms, Areas, AudienceMap, ContextHelpIds, AnonymousContextHelp, EbooksOnRelease, ReviewMaxDays, ReviewListLimit, ReleaseByAuthor, SentenceWordsPublic, SentenceWordsTechnical, ParagraphSentencesPublic, PlainLanguageAudiences, ReviewMonths, ShortReviewMonths, ShortReviewAreas, Feedback, FeedbackKeepDays, AnonymousFeedback, EpubCheckCommand, AceCommand, BookChecks, DitaHistoryDirectory
 type: generated
 generated: exp:help:examples
 ---
 # exphelp.ini [ContentSettings]
 
-Der Block `[ContentSettings]` von `settings/exphelp.ini`, mit 31 Einstellung(en).
+Der Block `[ContentSettings]` von `settings/exphelp.ini`, mit 32 Einstellung(en).
 
 Bearbeiten Sie `settings/exphelp.ini` nie selbst: Ein Update ersetzt die Datei. Schreiben Sie die Einstellungen, die Sie ändern, in ein Override, das Vorrang vor der ausgelieferten Datei hat:
 
@@ -46,6 +46,22 @@ Standard: leer.
 # settings/override/exphelp.ini.append.php
 [ContentSettings]
 CachePhpBinary=
+*/ ?>
+```
+
+## StampCacheSeconds
+
+> Sekunden, die ein Webprozess den Stempel des Hilfe-Teilbaums behält (zwei Abfragen über jedes Hilfeobjekt, ausgeführt von jeder  
+> Hilfeseite): Ein persistenter Worker liest ihn in dieser Zeit höchstens einmal, sodass eine Änderung an der Hilfe spätestens danach sichtbar wird.  
+> 0: bei jeder Anfrage lesen. Befehle lesen ihn immer.  
+
+Standard: `30`.
+
+```ini
+<?php /* #?ini charset="utf-8"?
+# settings/override/exphelp.ini.append.php
+[ContentSettings]
+StampCacheSeconds=30
 */ ?>
 ```
 

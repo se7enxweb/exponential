@@ -10,7 +10,7 @@ generated: exp:help:examples
 ---
 # cronjob.ini
 
-The shipped settings of `settings/cronjob.ini`: 32 blocks, 58 settings.
+The shipped settings of `settings/cronjob.ini`: 32 blocks, 60 settings.
 
 > Exponential configuration file for cronjobs.  
 >
@@ -25,7 +25,7 @@ The shipped settings of `settings/cronjob.ini`: 32 blocks, 58 settings.
 
 | Block | Settings |
 |---|---|
-| [CronjobSettings](CronjobSettings.md) | 4 |
+| [CronjobSettings](CronjobSettings.md) | 6 |
 | [AdminSettings](AdminSettings.md) | 7 |
 | [CrontabSettings](CrontabSettings.md) | 5 |
 | [PauseSettings](PauseSettings.md) | 2 |

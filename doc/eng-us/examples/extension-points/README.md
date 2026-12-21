@@ -26,15 +26,16 @@ Where an extension plugs into the kernel through settings: INI settings that nam
 | [content.ini](content.md) | kernel | 34 | VersionHistoryClass, ExtensionDirectories, ExtensionDirectories, ExtensionDirectories, AvailableClasses, AvailableClasses ... |
 | [contentcheck.ini](contentcheck.md) | kernel | 3 | AssetClassList, StorageParentClassList, Handlers |
 | [contentstructuremenu.ini](contentstructuremenu.md) | kernel | 2 | ShowClasses, ChapterClasses |
-| [cronjob.ini](cronjob.md) | kernel | 1 | ExtensionDirectories |
+| [cronjob.ini](cronjob.md) | kernel | 2 | LockHandler, ExtensionDirectories |
 | [datatable.ini](datatable.md) | kernel | 1 | IgnoreClasses |
 | [dbschema.ini](dbschema.md) | kernel | 1 | SchemaHandlerClasses |
 | [editorpolicies.ini](editorpolicies.md) | kernel | 1 | Classes |
+| [encryption.ini](encryption.md) | kernel | 2 | DriverClass, KmsProvider |
 | [error.ini](error.md) | kernel | 3 | DefaultErrorHandler, ErrorHandler, ErrorHandler |
 | [exphelp.ini](exphelp.md) | kernel | 2 | Providers, BookChecks |
-| [expqueue.ini](expqueue.md) | kernel | 8 | Handler, Class, Handler, Class, Handler, Class ... |
+| [expqueue.ini](expqueue.md) | kernel | 10 | Handler, Class, Handler, Class, Handler, Class ... |
 | [ezxml.ini](ezxml.md) | kernel | 4 | HandlerClass, AliasClasses, HandlerClass, AliasClasses |
-| [file.ini](file.md) | kernel | 5 | Handler, SystemUserCheck, Handlers, FileHandler, Listener |
+| [file.ini](file.md) | kernel | 7 | Handler, SystemUserCheck, Handlers, FileHandler, CacheHandler, StorageHandler ... |
 | [graphql.ini](graphql.md) | kernel | 2 | ClassList, ExcludedClassList |
 | [image.ini](image.md) | kernel | 16 | PreferredConverter, Filters, Filters, Filters, Filters, Filters ... |
 | [ini.ini](ini.md) | kernel | 1 | ScopeProviders |

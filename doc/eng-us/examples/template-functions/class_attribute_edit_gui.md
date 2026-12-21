@@ -32,7 +32,7 @@ The variable name is the rule's `input_name`; the value is a placeholder.
 
 ## In a shipped template
 
-The first use in the templates of this installation, `design/admin/templates/class/edit.tpl` line 212:
+The first use in the templates of this installation, `design/admin/templates/class/edit.tpl` line 232:
 
 ```tpl
 <div class="a4-class-datatype">{class_attribute_edit_gui class_attribute=$Attributes.item}</div>

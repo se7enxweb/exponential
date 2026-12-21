@@ -36,7 +36,7 @@ Der Variablenname ist der `input_name` der Regel; der Wert ist ein Platzhalter.
 Die erste Verwendung in den Templates dieser Installation, `design/admin/override/templates/admin_preview/article.tpl` Zeile 10:
 
 ```tpl
-<p class="author">{attribute_view_gui attribute=$node.data_map.author}</p>
+<p class="author">{attribute_view_gui attribute=$node.data_map.author}</p>{include uri='design:parts/admin_preview_marks.tpl' attribute=$node.data_map.author node=$node}
 ```
 
 ## Siehe auch

@@ -10,7 +10,7 @@ generated: exp:help:examples
 ---
 # file.ini
 
-Die ausgelieferten Einstellungen von `settings/file.ini`: 6 Blöcke, 23 Einstellungen.
+Die ausgelieferten Einstellungen von `settings/file.ini`: 8 Blöcke, 42 Einstellungen.
 
 > Exponential-Konfigurationsdatei für den Umgang mit Dateien  
 >
@@ -27,7 +27,9 @@ Die ausgelieferten Einstellungen von `settings/file.ini`: 6 Blöcke, 23 Einstell
 | [BinaryFileSettings](BinaryFileSettings.md) | 1 |
 | [FileSettings](FileSettings.md) | 4 |
 | [ClusteringSettings](ClusteringSettings.md) | 2 |
+| [DispatchClusteringSettings](DispatchClusteringSettings.md) | 3 |
 | [eZDFSClusteringSettings](eZDFSClusteringSettings.md) | 12 |
+| [eZDFSS3Settings](eZDFSS3Settings.md) | 16 |
 | [PassThroughSettings](PassThroughSettings.md) | 2 |
 | [ClusterEventsSettings](ClusterEventsSettings.md) | 2 |
 

@@ -31,11 +31,13 @@ RouteSettingImpl=ezpRestIniRouteFilter
 
 ## SkipFilter
 
-> Muster für den Überspring-Filter  
+> Pattern for the skip filter  
 > SkipFilter\[\]=controller\_action;version  
-> Ist der Versionsteil nicht angegeben, wird Version "1" angenommen.  
+> If the version component is not listed version "1" is assumed.  
+> OpenID Connect: discovery and the signing keys are public; userinfo and token revocation check the token or the  
+> client themselves, with the errors of RFC 6750 and RFC 6749  
 
-Standard: eine Liste mit 4: `ezpRestErrorController_show`, `ezpRestAuthController_basicAuth`, `ezpRestAuthController_oauthRequired`, `ezpRestOauthTokenController_handleRequest`.
+Standard: eine Liste mit 9: `ezpRestErrorController_show`, `ezpRestAuthController_basicAuth`, `ezpRestAuthController_oauthRequired`, `ezpRestOauthTokenController_handleRequest`, `expOAuthMetadataController_metadata`, `expOAuthMetadataController_openidConfiguration`, `expOAuthMetadataController_jwks`, `expOAuthUserInfoController_userInfo`, `ezpRestOauthTokenController_revoke`.
 
 ```ini
 <?php /* #?ini charset="utf-8"?
@@ -47,6 +49,11 @@ SkipFilter[]=ezpRestErrorController_show
 SkipFilter[]=ezpRestAuthController_basicAuth
 SkipFilter[]=ezpRestAuthController_oauthRequired
 SkipFilter[]=ezpRestOauthTokenController_handleRequest
+SkipFilter[]=expOAuthMetadataController_metadata
+SkipFilter[]=expOAuthMetadataController_openidConfiguration
+SkipFilter[]=expOAuthMetadataController_jwks
+SkipFilter[]=expOAuthUserInfoController_userInfo
+SkipFilter[]=ezpRestOauthTokenController_revoke
 */ ?>
 ```
 

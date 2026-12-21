@@ -50,6 +50,7 @@ Every command of `./console` (`bin/php/console`): each `bin/php/<name>.php` is `
 | [exp:expapioperationsexport](expapioperationsexport.md) | exp:api:operations:export | Write the reference OpenAPI document of the feature sets: the core document of the content API with the operations of every available provider, switched on or not (what @exponentialcms/api is generated from) |
 | [exp:exparangodbimport](exparangodbimport.md) | exp:arangodb:import | Import the document and edge collections of a ArangoDB database into the site's database or a data table connection |
 | [exp:expbackfillordersiteaccess](expbackfillordersiteaccess.md) |  | Infer the siteaccess of orders placed before ezorder.siteaccess was recorded (dry run unless --apply) |
+| [exp:expbuild](expbuild.md) | exp:build | Prepare an installation for a read-only code directory: autoloads, INI and template caches, translations, packed assets, the writable link |
 | [exp:expcassandraimport](expcassandraimport.md) | exp:cassandra:import | Import the tables of an Apache Cassandra or ScyllaDB keyspace into the site's database or a data table connection |
 | [exp:expclustercache](expclustercache.md) | exp:cluster:cache | Clear the caches of this installation on every host of settings/cluster.ini: every cache (with the Valkey keys of the cache clear listeners) and Velocity's response cache |
 | [exp:expclusterdeploy](expclusterdeploy.md) | exp:cluster:deploy | Deploy this installation on every host of settings/cluster.ini: exp:velocity deploy on each, with the host's own options |
@@ -57,6 +58,8 @@ Every command of `./console` (`bin/php/console`): each `bin/php/<name>.php` is `
 | [exp:expclusterenable](expclusterenable.md) | exp:cluster:enable | Make the installation a one-node DFS cluster: the share, the cluster tables, the settings, the files moved in; a dry run unless --apply |
 | [exp:expclusterhosts](expclusterhosts.md) | exp:cluster:hosts | List the hosts of settings/cluster.ini and check their settings; --check also logs in on each |
 | [exp:expclusterrun](expclusterrun.md) | exp:cluster:run | Run a console command (or, with --shell, a command line) in this installation on every host of settings/cluster.ini, over ssh |
+| [exp:expclusters3check](expclusters3check.md) | exp:cluster:s3:check | Check the S3 DFS backend: settings, bucket access (write, read, list, delete a test object), orphans |
+| [exp:expclusters3migrate](expclusters3migrate.md) | exp:cluster:s3:migrate | Copy the files of the cluster metadata from the DFS share (NFS or local) into the S3 bucket; resumable |
 | [exp:expclusterstatus](expclusterstatus.md) | exp:cluster:status | The state of this installation on every host of settings/cluster.ini: version, PHP, git head, maintenance and Velocity |
 | [exp:expcontentjob](expcontentjob.md) |  | Run, list, resume and cancel content jobs: large subtree removes and copies in batches |
 | [exp:expcosmosdbimport](expcosmosdbimport.md) | exp:cosmosdb:import | Import the containers of an Azure Cosmos DB for NoSQL database into the site's database or a data table connection |
@@ -64,6 +67,7 @@ Every command of `./console` (`bin/php/console`): each `bin/php/<name>.php` is `
 | [exp:expcouchdbimport](expcouchdbimport.md) | exp:couchdb:import | Import the documents of an Apache CouchDB database into the site's database or a data table connection |
 | [exp:expdatastoreimport](expdatastoreimport.md) | exp:datastore:import | Import the kinds of Google Cloud Datastore (or Firestore in Datastore mode) into the site's database or a data table connection |
 | [exp:expdynamodbimport](expdynamodbimport.md) | exp:dynamodb:import | Import the tables of an Amazon DynamoDB region into the site's database or a data table connection |
+| [exp:expencryption](expencryption.md) | exp:encryption:status, exp:encryption:selftest, exp:encryption:keys:list, exp:encryption:keys:generate, exp:encryption:keys:import, exp:encryption:keys:export, exp:encryption:keys:rotate, exp:encryption:keys:recover, exp:encryption:encrypt, exp:encryption:decrypt, exp:encryption:reencrypt, exp:encryption:shop:reencrypt, exp:encryption:shop:anonymize, exp:encryption:shop:export | The kernel's encryption system: status, self-test, keys, encrypt and decrypt (stdin to stdout), encrypting the existing values of an attribute |
 | [exp:expfetch](expfetch.md) | exp:info, exp:about | The system card: the Exponential "e" next to the facts of this installation, its engine and its machine, with health hints (exp:info adds an inventory, exp:about the project) |
 | [exp:expfirestoreimport](expfirestoreimport.md) | exp:firestore:import | Import the collections of a Google Cloud Firestore database into the site's database or a data table connection |
 | [exp:expgraphqlbench](expgraphqlbench.md) | exp:graphql:bench | Measure the speed of the GraphQL API against decision 18: cached GET, 304, cached POST, a cached answer through the kernel and an uncached query, N requests each, with median, p95 and max |
@@ -111,9 +115,11 @@ Every command of `./console` (`bin/php/console`): each `bin/php/<name>.php` is `
 | [exp:expneo4jimport](expneo4jimport.md) | exp:neo4j:import | Import the node labels and relationship types of a Neo4j database into the site's database or a data table connection |
 | [exp:expneptuneimport](expneptuneimport.md) | exp:neptune:import | Import the node labels and relationship types of a Amazon Neptune database into the site's database or a data table connection |
 | [exp:expoauthclient](expoauthclient.md) | exp:oauth:client | Register and list OAuth clients: public clients for mobile, desktop and browser applications (PKCE, no secret) and confidential ones, with several redirect URIs |
+| [exp:expoauthkeys](expoauthkeys.md) | exp:oauth:keys | The keys OpenID Connect signs ID tokens with: list them, rotate the active key (the old one stays published for the grace period) or remove expired ones; a dry run unless --apply |
 | [exp:expodbcimport](expodbcimport.md) | exp:odbc:import | Import the tables of an ODBC platform (Snowflake, BigQuery, Databricks, Teradata, OpenEdge, FileMaker, Exasol, Ingres) into the site's database or a data table connection |
 | [exp:exppatterncatalogue](exppatterncatalogue.md) |  |  |
 | [exp:expravendbimport](expravendbimport.md) | exp:ravendb:import | Import the collections of a RavenDB database into the site's database or a data table connection |
+| [exp:expreadonlycheck](expreadonlycheck.md) | exp:readonly:check | List every path the kernel writes to that is not inside the writable directory of a read-only installation |
 | [exp:expredisimport](expredisimport.md) | exp:redis:import | Import the keys of a Redis database (hashes, JSON strings and documents) into the site's database or a data table connection |
 | [exp:exprepair](exprepair.md) |  | Repair queue of the missing-libraries error page: --create-key, --disable, --status, --run |
 | [exp:exprethinkdbimport](exprethinkdbimport.md) | exp:rethinkdb:import | Import the tables of a RethinkDB database into the site's database or a data table connection |

@@ -29,7 +29,7 @@ Die Ansicht nennt keine Richtlinienfunktion, daher braucht der Benutzer eine Ric
 |---|---|
 | Navigationsbereich | `ezsetupnavigationpart` |
 | Einzelne POST-Aktionen | StoreButton: Store, DiscardButton: Discard |
-| Parameter der POST-Aktionen | Store (Name: Name, EndPointURI: EndPointURI, Description: Description) |
+| Parameter der POST-Aktionen | Store (Name: Name, EndPointURI: EndPointURI, RedirectURIs: RedirectURIs, ClientType: ClientType, ClientIdentifier: ClientIdentifier, Description: Description) |
 
 ## Beispiel
 

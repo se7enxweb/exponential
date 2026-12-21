@@ -25,11 +25,14 @@ php bin/php/expapiopenapiexport.php --help
 Write the OpenAPI 3.1 document of the content API (/api/content/v1)
 It is generated from the content classes of the siteaccess, as /api/openapi.json serves it,
 whether or not the API is switched on. --core writes the document without classes: the value
-types, ContentBase, Location, pages and errors (share/api/exponential-core.openapi.json).
+types, ContentBase, Location, pages and errors, and the operations of the feature sets an app
+edits with (share/api/exponential-core.openapi.json); --extended adds every other feature set
+(share/api/exponential-extended.openapi.json).
 
 ./console exp:api:openapi:export --siteaccess=site --output=openapi.json
 ./console exp:api:openapi:export --server-url=https://www.example.com/api/content/v1
 ./console exp:api:openapi:export --core --output=share/api/exponential-core.openapi.json
+./console exp:api:openapi:export --extended --output=share/api/exponential-extended.openapi.json
 
 Exit code: 0 written; 1 the file could not be written; 2 wrong options.
 ```
@@ -41,6 +44,7 @@ Exit code: 0 written; 1 the file could not be written; 2 wrong options.
 | `--output` | required | write to this file instead of the screen |
 | `--server-url` | required | the address of the API in the document (servers) |
 | `--core` |  | the core document, without classes |
+| `--extended` |  | the extended document: the core document and every feature set |
 
 Read from the option definitions in the code (`startup()`, `getOptions()`, `options()` or `ezcConsoleOption`). Every script also takes the standard options of the script framework (`--help`, `--siteaccess`, `--debug`, `--quiet`, `--allow-root-user` ...).
 

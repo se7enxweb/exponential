@@ -11,11 +11,6 @@ generated: exp:help:examples
 
 The block `[PassThroughSettings]` of `settings/file.ini`, with 2 setting(s).
 
-> Optional DB table name caches should be stored to  
-> This is useful for staging use cases where the storage entries and DB are shared  
-> across different Exponential installations, but the caches should not.  
-> MetaDataTableNameCache=  
-
 Never edit `settings/file.ini` itself: an update replaces it. Put the settings you change in an override, which wins over the shipped file:
 
 - `settings/override/file.ini.append.php` for every siteaccess,

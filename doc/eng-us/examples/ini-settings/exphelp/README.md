@@ -10,7 +10,7 @@ generated: exp:help:examples
 ---
 # exphelp.ini
 
-The shipped settings of `settings/exphelp.ini`: 70 blocks, 299 settings.
+The shipped settings of `settings/exphelp.ini`: 70 blocks, 300 settings.
 
 > The help system of the administration: exphelp/dashboard, exphelp/viewer, exphelp/search, exphelp/asset and  
 > exphelp/report (doc/eng-us/features/6.0/help-system.md). It shows the git-tracked text and Markdown files under doc/,  
@@ -89,7 +89,7 @@ The shipped settings of `settings/exphelp.ini`: 70 blocks, 299 settings.
 | [SecuritySettings](SecuritySettings.md) | 3 |
 | [License](License.md) | 17 |
 | [PdfSettings](PdfSettings.md) | 9 |
-| [ContentSettings](ContentSettings.md) | 31 |
+| [ContentSettings](ContentSettings.md) | 32 |
 | [ManualSettings](ManualSettings.md) | 8 |
 
 - [All examples](../../README.md)
