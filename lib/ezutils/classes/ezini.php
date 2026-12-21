@@ -3098,25 +3098,42 @@ class eZINI
         $key = "$rootDir-$fileName-$useLocalOverrides";
         if ( !isset( self::$instances[$key] ) )
         {
-            if ( self::$sharedState !== null )
+            if ( isset( self::$building[$key] ) )
             {
-                // the kernel service container's worker scope: the same file under the same override directories
-                // was built before (by this request or an earlier one of this worker)
-                $state = self::$sharedState;
-                if ( isset( self::$sharedStore->ini[$state][$key] ) )
-                {
-                    self::$instances[$key] = clone self::$sharedStore->ini[$state][$key];
-                    return self::$instances[$key];
-                }
-                $instance = new eZINI( $fileName, $rootDir, $useTextCodec, $useCache, $useLocalOverrides, $directAccess, $addArrayDefinition );
-                self::$instances[$key] = $instance;
-                // building it can have changed the override directories (override.ini prepends the extension
-                // siteaccesses): stored only when the store is still attached to the same state
-                if ( self::$sharedState === $state )
-                    self::$sharedStore->ini[$state][$key] = clone $instance;
-                return $instance;
+                // Asked again for the file it is still building: eZDebug's first write of a log file asks site.ini for
+                // the file permissions, and a text codec reading its settings can ask too. The shared instance does not
+                // exist yet, so this call would build it again, and again (sites kept a patched copy of this file
+                // for it). A copy of its own ends the cycle: not shared, without the text codec, and without the INI
+                // cache, whose directory check asks for site.ini as well (eZDir::directoryPermission()).
+                return new eZINI( $fileName, $rootDir, false, false, $useLocalOverrides );
             }
-            self::$instances[$key] = new eZINI( $fileName, $rootDir, $useTextCodec, $useCache, $useLocalOverrides, $directAccess, $addArrayDefinition );
+            self::$building[$key] = true;
+            try
+            {
+                if ( self::$sharedState !== null )
+                {
+                    // the kernel service container's worker scope: the same file under the same override directories
+                    // was built before (by this request or an earlier one of this worker)
+                    $state = self::$sharedState;
+                    if ( isset( self::$sharedStore->ini[$state][$key] ) )
+                    {
+                        self::$instances[$key] = clone self::$sharedStore->ini[$state][$key];
+                        return self::$instances[$key];
+                    }
+                    $instance = new eZINI( $fileName, $rootDir, $useTextCodec, $useCache, $useLocalOverrides, $directAccess, $addArrayDefinition );
+                    self::$instances[$key] = $instance;
+                    // building it can have changed the override directories (override.ini prepends the extension
+                    // siteaccesses): stored only when the store is still attached to the same state
+                    if ( self::$sharedState === $state )
+                        self::$sharedStore->ini[$state][$key] = clone $instance;
+                    return $instance;
+                }
+                self::$instances[$key] = new eZINI( $fileName, $rootDir, $useTextCodec, $useCache, $useLocalOverrides, $directAccess, $addArrayDefinition );
+            }
+            finally
+            {
+                unset( self::$building[$key] );
+            }
         }
         return self::$instances[$key];
     }
@@ -3563,6 +3580,9 @@ class eZINI
 
     /// When the values were last loaded (time()), 0 before; see storedFilesChanged().
     public $LoadedAt = 0;
+
+    /// The keys of the shared instances instance() is building now (a call re-entered for one gets a copy of its own).
+    private static $building = array();
 
     /// The chain of files whose [Include ...] lines are being read, real paths (recursion guard).
     protected $IncludeStack = array();
