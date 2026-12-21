@@ -14205,9 +14205,9 @@ c7ae3e71cdde7c033d2304017ac19e05  doc/ger-de/.examples/descriptions/01-command-a
 f77e4834fb4986fb36525405afcd34c1  doc/ger-de/.examples/descriptions/02-command-explogs-file.json
 beea2f70d3c26a8de00db397bec85e38  doc/ger-de/.examples/descriptions/03-command-mailconsent-email.json
 8d4edb28f11abb9d3e8b38917ba13fbf  doc/ger-de/.examples/descriptions/04-ini-settings-admininterface-ini-additionalmenusettings-.json
-f3dd44653dfc57b71e5cd62c7b96d113  doc/ger-de/.examples/descriptions/05-ini-settings-content-ini.json
+bc485b679bd419eea2bc5664c985dac9  doc/ger-de/.examples/descriptions/05-ini-settings-content-ini.json
 67cd2c558f8c4284a148133c53cc451f  doc/ger-de/.examples/descriptions/06-ini-settings-debugbar-ini.json
-eb789dd14e9c5b0529b84c086e5c28d7  doc/ger-de/.examples/descriptions/07-ini-settings-image-ini.json
+2dd88e359deadd1c491d39bdec64244b  doc/ger-de/.examples/descriptions/07-ini-settings-image-ini.json
 efce2b9c129c349177f86a3010ce5511  doc/ger-de/.examples/descriptions/08-ini-settings-package-ini.json
 88f8c53592ed6a53b4c9837a193afba9  doc/ger-de/.examples/descriptions/09-ini-settings-site-ini.json
 9f999cf4b2e961102fe9a821f3080a6e  doc/ger-de/.examples/descriptions/10-ini-settings-site-ini-runnablesettings-listeners.json
@@ -14216,7 +14216,7 @@ ed5c1f324557fc5d7a5a91f0c73faeab  doc/ger-de/.examples/descriptions/11-ini-setti
 fd6f22c56fda95c1d7e7e361ba9d2d24  doc/ger-de/.examples/descriptions/13-command-exptemplateconvert.json
 85af8ffdf051840844de4b6bac2787b7  doc/ger-de/.examples/descriptions/13-command-setupfiles-configphp.json
 635e7a11d21f4a7c4a116e47c5a55442  doc/ger-de/.examples/descriptions/13-command-upgrade.json
-e477864d34f95b42a99e3d730f2b2519  doc/ger-de/.examples/descriptions/13-commands-ini-and-cronjobs-2026-10-28.json
+cb8249938446aa6e2f99f15accb6bc76  doc/ger-de/.examples/descriptions/13-commands-ini-and-cronjobs-2026-10-28.json
 1ea2fe6fbdfefb2afbbdc3557e7a356f  doc/ger-de/.examples/descriptions/13-ini-settings-bookmark-ini.json
 0d5d623e07a6f3a7de4d6e0c017f46b7  doc/ger-de/.examples/descriptions/13-passkeys-reauth.json
 f45a78a78b0190153b1ea14d27b8799c  doc/ger-de/.examples/descriptions/14-twig-ini-and-template-bridge-2026-10-29.json
@@ -14254,10 +14254,10 @@ f3b5d80ee09ab898084c12c09f95ac08  doc/ger-de/.examples/descriptions/32-static-pu
 f56beaea3e5d700ac7442b6a68d85cc2  doc/ger-de/.examples/descriptions/35-user-management-console-2026-11-02.json
 5b57924308d0cf60b8d7c50c8028fb91  doc/ger-de/.examples/descriptions/36-view-count-multi-site-2026-11-03.json
 d5481e7bd597218cdc491e7d905b9f58  doc/ger-de/.examples/descriptions/37-help-left-menu-2026-11-04.json
-9a5d57b35ebc9c808b7ff738cf436f0c  doc/ger-de/.examples/descriptions/38-help-examples-catch-up-2026-11-05.json
+04f2d179e642dded2319b69c08b7e797  doc/ger-de/.examples/descriptions/38-help-examples-catch-up-2026-11-05.json
 b77698c6eee8d107b3fef578dca0ea27  doc/ger-de/.examples/descriptions/39-url-map-import-2026-11-05.json
 74241955ebdd7e35369eaee561298f4a  doc/ger-de/.examples/descriptions/40-url-map-helpers-2026-11-06.json
-6d17ce10aad16af20731c4703b7d2409  doc/ger-de/.examples/descriptions/41-image-aliases-on-demand-2026-11-14.json
+a5c4300707446b0ec95e208cea5b24e0  doc/ger-de/.examples/descriptions/41-image-aliases-on-demand-2026-11-14.json
 27cfff59ae453e47c249c18a69040455  doc/ger-de/.examples/descriptions/42-exphelp-pdf-cache-2026-11-14.json
 05a920c0aec069f9d6c8ef23df079f82  doc/ger-de/.examples/descriptions/43-image-alias-backlog-2026-11-15.json
 8082b588d8d330d9dbd60fbdefebf303  doc/ger-de/.examples/descriptions/44-preview-in-owning-siteaccess-2026-11-16.json
@@ -14276,7 +14276,7 @@ d3954e5ea37de996d35592e5aed03999  doc/ger-de/.examples/descriptions/workflow-eve
 84ecf8b47bf44a9a3d53d86b719e8e1b  doc/ger-de/.examples/strings.json
 86e330518d07c6d1c043217619ef33a3  doc/ger-de/.paths.json
 876fd679378683e2adb1e3705b50ee7a  doc/ger-de/COMMUNITY.md
-cc93489b7f32858f64d0ad7465838ccd  doc/ger-de/CONFIGURING.md
+55a534d33abe837326a3273c6e724628  doc/ger-de/CONFIGURING.md
 6847d2456b58134868c82e4614379063  doc/ger-de/DISTRIBUTIONS.md
 f36934c6952f8c82fa5d13a0572bbf5e  doc/ger-de/EXPONENTIAL_WORLD.md
 ca62ffb4a2bc1eee057c7dc3e362c907  doc/ger-de/EXTENDING.md
@@ -15385,7 +15385,7 @@ d0b7039f5981d2b7f13e6d371eac68d7  doc/ger-de/beispiele/ini-einstellungen/content
 74079398d6f555aaa0d7f1b05f665adb  doc/ger-de/beispiele/ini-einstellungen/content/NodeSettings.md
 ed80a53b0471c7a72e5cef1bc6ac41a9  doc/ger-de/beispiele/ini-einstellungen/content/ObjectRelationDataTypeSettings.md
 aaa077a175eb9111ead0db9bb97aeda3  doc/ger-de/beispiele/ini-einstellungen/content/PDFExportSettings.md
-2ce9c9889997098fc45fe35be518bd9c  doc/ger-de/beispiele/ini-einstellungen/content/PreviewLinkSettings.md
+5a82201a5e4916ac6e0459bd34a155a4  doc/ger-de/beispiele/ini-einstellungen/content/PreviewLinkSettings.md
 e2253751a9386d92d48ea3d9d9d26356  doc/ger-de/beispiele/ini-einstellungen/content/PublishingSettings.md
 59cf5abd16d9880cc3f54692e314b07c  doc/ger-de/beispiele/ini-einstellungen/content/README.md
 1cedc56a0cefb24bdc87b1214afefce2  doc/ger-de/beispiele/ini-einstellungen/content/RSSExportSettings.md
@@ -15696,7 +15696,7 @@ b3eb26ec115ee0b05cb39ce870c98c4b  doc/ger-de/beispiele/ini-einstellungen/cronjob
 206c88fd94659dc4d0ecec83d713b47e  doc/ger-de/beispiele/ini-einstellungen/cronjob/CronjobPart-exphelp.md
 0449aa89b49a72e9b1e3a4e2fb332879  doc/ger-de/beispiele/ini-einstellungen/cronjob/CronjobPart-frequent.md
 353abfca0970e85040c0be826a7c8845  doc/ger-de/beispiele/ini-einstellungen/cronjob/CronjobPart-graphqlwebhooks.md
-17f8f79cbc4c72198aa1509866ff1e56  doc/ger-de/beispiele/ini-einstellungen/cronjob/CronjobPart-infrequent.md
+645c7fb31c79df72fc40998d7e6c87bb  doc/ger-de/beispiele/ini-einstellungen/cronjob/CronjobPart-infrequent.md
 b167bfb19531da93c4e0cd68bdd90316  doc/ger-de/beispiele/ini-einstellungen/cronjob/CronjobPart-logs.md
 b37d2b2b2b941cd2eb8182f0b2a9ca99  doc/ger-de/beispiele/ini-einstellungen/cronjob/CronjobPart-mailbounces.md
 de83d3f8410f64e5648c7d96393b99c9  doc/ger-de/beispiele/ini-einstellungen/cronjob/CronjobPart-mailpreferences.md
@@ -16070,7 +16070,7 @@ d44b11fb407fd47d62797d2202985398  doc/ger-de/beispiele/ini-einstellungen/memberm
 0ff79ca90a913634f19c7400234b4599  doc/ger-de/beispiele/ini-einstellungen/menu/Leftmenu_media.md
 45041f2eecffe973674b94018aa81208  doc/ger-de/beispiele/ini-einstellungen/menu/Leftmenu_my.md
 e03b8ba0944cf7c76b4ea71d729ce430  doc/ger-de/beispiele/ini-einstellungen/menu/Leftmenu_my_mega.md
-07e06e1405763854f5336246b33863c9  doc/ger-de/beispiele/ini-einstellungen/menu/Leftmenu_setup.md
+104c85f2f81659cb3aad66a742b85e87  doc/ger-de/beispiele/ini-einstellungen/menu/Leftmenu_setup.md
 67166af0579fa50c6595f27638607701  doc/ger-de/beispiele/ini-einstellungen/menu/Leftmenu_shop.md
 11900e5a765689c8a658b6d3e7bf21b8  doc/ger-de/beispiele/ini-einstellungen/menu/Leftmenu_user.md
 3ec08a96eb839a06614bf1b12fede778  doc/ger-de/beispiele/ini-einstellungen/menu/Leftmenu_user_mega.md
@@ -16298,7 +16298,7 @@ eceb9d826ec46ad242e97da6348403e0  doc/ger-de/beispiele/ini-einstellungen/mime/xp
 245e6f2dedebdc94c8c80e12fb5d0d86  doc/ger-de/beispiele/ini-einstellungen/mime/xyz.md
 c8ff6810087eac511a2b7f2185dc2769  doc/ger-de/beispiele/ini-einstellungen/mime/zip.md
 1de12506cb191df9e35bbc1c1d6acd09  doc/ger-de/beispiele/ini-einstellungen/module/ModuleOverrides.md
-f9784f65b006987de8feca521ff2e2b5  doc/ger-de/beispiele/ini-einstellungen/module/ModuleSettings.md
+3a17a67bfcf0ccc636b1911c23553a51  doc/ger-de/beispiele/ini-einstellungen/module/ModuleSettings.md
 d54580939258ab18c12a30033f52293c  doc/ger-de/beispiele/ini-einstellungen/module/README.md
 513c3c2e9a4469fb3b2e7d3d9402c5bc  doc/ger-de/beispiele/ini-einstellungen/notification/MailSettings.md
 0169016d0860de0830f2e29e2c4cf219  doc/ger-de/beispiele/ini-einstellungen/notification/NotificationEventHandlerSettings.md
@@ -16435,7 +16435,7 @@ cc6b4ae50b55b94c63cedfdbbbda1bee  doc/ger-de/beispiele/ini-einstellungen/rest/ex
 5689668ad9cab48ea8a3bd78fbe9b30a  doc/ger-de/beispiele/ini-einstellungen/rest/ezp7xRestContentController_viewContent_OutputSettings.md
 76fb38351f4284e2cc42e21702a6bc08  doc/ger-de/beispiele/ini-einstellungen/rest/ezpRestContentController_viewContent_OutputSettings.md
 144ef5547b3235d65bf6dedaa37a4e72  doc/ger-de/beispiele/ini-einstellungen/rest/ezpRestOauthTokenController_CacheSettings.md
-0464edf90d283f31e067d801a9e29cab  doc/ger-de/beispiele/ini-einstellungen/secrets/README.md
+c8f0a0fb0b8493ad6e6d9c21359c355e  doc/ger-de/beispiele/ini-einstellungen/secrets/README.md
 7b36d1ad79c1437d4222dce259d74d49  doc/ger-de/beispiele/ini-einstellungen/secrets/SecretSettings.md
 3046a87a3c729806cefbd40f9c6e659d  doc/ger-de/beispiele/ini-einstellungen/setup/DatabaseChoiceSettings.md
 b691af72094b89137052fde3f061f361  doc/ger-de/beispiele/ini-einstellungen/setup/DatabaseChoice_alloydb.md
@@ -18176,7 +18176,7 @@ a59b03c5f1bb37e29dd5e6528d455d6d  doc/ger-de/funktionen/6.0/rss-podcast-und-feed
 79dad83f391c7d0db699e576364523e7  doc/ger-de/funktionen/6.0/schluessel-wert-importe.md
 bd98a387efd760a3fc1103edfd794708  doc/ger-de/funktionen/6.0/seite-abgelaufenes-formular.md
 635d8b95753ad0bbc521b475bea7dfc2  doc/ger-de/funktionen/6.0/seitenaufrufe-ueber-knoten.md
-73fee15ede03bd25402f65d9311e3b22  doc/ger-de/funktionen/6.0/seitenlayout-hooks.md
+61ced34731811e490714c2558281ce52  doc/ger-de/funktionen/6.0/seitenlayout-hooks.md
 03dad300451b8cbeabb109d4e41b1a7d  doc/ger-de/funktionen/6.0/seitenweise-listen-im-admin.md
 cb3e0b5cb1ea2825bc66bc2d92ea9ce7  doc/ger-de/funktionen/6.0/seitenweise-rollenzuweisungen.md
 3eb0430c6a58116d70ee6b782c34b5d0  doc/ger-de/funktionen/6.0/shop-dashboard.md
@@ -18228,7 +18228,7 @@ b2ec6f7c415225178be44e5caeab8388  doc/ger-de/funktionen/6.0/velocity-zeitplaner.
 2b80869ae76e18ff55f9c3df3f17077e  doc/ger-de/funktionen/6.0/vorschau-im-eigenen-siteaccess.md
 33115da642a7e51b0393d1be5624b8ca  doc/ger-de/funktionen/6.0/vorschaulinks.md
 5a82b84fa068555c248d17d1a6d4125f  doc/ger-de/funktionen/6.0/wartungsmodus.md
-0eb69b86b32c2545332f801a64521116  doc/ger-de/funktionen/6.0/website-seitenleiste.md
+a7e3b9a3c25bee04c9d2f49277b4a5f8  doc/ger-de/funktionen/6.0/website-seitenleiste.md
 bea8ea9f00dfc81102f6e376de1bea4e  doc/ger-de/funktionen/6.0/websiteuebergreifende-links-im-multisite.md
 3c2b3930490f58368df9a670f4cf0959  doc/ger-de/funktionen/6.0/zugriffs-und-cache-filter.md
 33e16568cbad1e45fe1e44d083263267  doc/ger-de/funktionen/6.0/zurueckhaltung-zur-pruefung.md
@@ -18570,7 +18570,7 @@ b24fea4973006b0896c1709f46c42007  doc/ger-de/geschichte/velocity/2026-10.md
 1549837b01e8d4331951a6ab40a67e4c  doc/ger-de/geschichte/velocity/README.md
 e462cda8d5b6e1e0d0d0185eecad9e94  doc/ger-de/geschichte/velocity/installer-und-pakete.md
 9559678039aeca6309b5fa1c87814c45  doc/ger-de/glossar.md
-cc3cd8d77a57ffe1f8a5375c08bafcd7  doc/ger-de/headless/benachrichtigungen.md
+1e5338a626810dadabab804c244507c1  doc/ger-de/headless/benachrichtigungen.md
 3ebf6f5385b9182561d7ec8a84afc3b8  doc/ger-de/headless/benutzer.md
 6c31cbf340122c5ec96a0497c4a4f738  doc/ger-de/headless/community.md
 ea4074bdb3a490c3083c4fa6a67c28a6  doc/ger-de/headless/dienste-bruecke.md
@@ -18579,14 +18579,14 @@ a6999a917602510d16c9156bcaf6ab0e  doc/ger-de/headless/feeds.md
 021aaaa6aa4d0106c682a1196938bb49  doc/ger-de/headless/funktionsbereiche.md
 427153c2b19787461f490356d3a36593  doc/ger-de/headless/headless-vertrag.md
 c8fee310eeabb7d9642e8e66163a0667  doc/ger-de/headless/inhaltsklassen.md
-f09277a6026e3652ef09147d999ba1f3  doc/ger-de/headless/kollaboration.md
+a5bbcc083ca15c217903e44ebb99487f  doc/ger-de/headless/kollaboration.md
 550f36db3f1492eae3873819a2f8206b  doc/ger-de/headless/lesezeichen.md
 35641c6a84b6f74f1fb9e584cc810f17  doc/ger-de/headless/links.md
 65d48468019ba02d0c93206fdb3b3fe4  doc/ger-de/headless/mail-einstellungen.md
 1f5fb6fef944245e531a70251d342469  doc/ger-de/headless/navigation.md
 053f1bfcd8fba60bedf6ec430af7acd9  doc/ger-de/headless/oauth-fuer-apps.md
 fc5cc6339d72903faf6d07f022b956a4  doc/ger-de/headless/objekte.md
-8a5264a8607e843de52506ee2866f289  doc/ger-de/headless/pdf-export.md
+44086c76f2cff3d2b9c1d79597bbb1c1  doc/ger-de/headless/pdf-export.md
 b1c97fcc82f1bf31de8d5831d441bb70  doc/ger-de/headless/react/README.md
 8a867d417f22d22d1c0dc532f5315df4  doc/ger-de/headless/react/ablehnen-und-rueckfall.md
 9a1d5987e1d6ba02d835423753378540  doc/ger-de/headless/react/anfrageablauf.md
@@ -18611,7 +18611,7 @@ a9961662a49e65f3e3713fe0f88c96da  doc/ger-de/headless/react/funktionsbereiche-ei
 d5125fd88e4098786ada105437414ce2  doc/ger-de/headless/react/graphql-seitenabfrage.md
 57a77f01aea163151f5e8baf75e3e429  doc/ger-de/headless/react/graphql-sitzungsendpunkt.md
 b444416e6166d7c7a04ad810f5a275ce  doc/ger-de/headless/react/hydration-abweichungen.md
-98ba2baf64c9b50423e91eeee90f8bd4  doc/ger-de/headless/react/inline-bearbeitung.md
+9492dd2586464e714e1cdeecfe4c9408  doc/ger-de/headless/react/inline-bearbeitung.md
 b3aefa8c89cc0c82dd3355059ac00545  doc/ger-de/headless/react/interaktive-teile.md
 9558b7fbe093e63cfe22e0f74c171700  doc/ger-de/headless/react/kernelfehler-und-fehlerseiten.md
 e38912b4ee46447b8e64bafd6d54a4d8  doc/ger-de/headless/react/kontaktformulare.md
@@ -18659,7 +18659,7 @@ deaf70d6336f76c5f0d29217ec0d4d1a  doc/ger-de/headless/react/sicherheitsmodell.md
 6fd414b9f9b2cfcdcf42890c5ee2f9ed  doc/ger-de/headless/react/site-konfiguration.md
 5e5575701ca1da67736ca3951a9288a3  doc/ger-de/headless/react/site-paket.md
 70089fc8fca107b23d3dd12de3353c78  doc/ger-de/headless/react/siteaccess-umschalten.md
-d4af05d0a637da9742227d788cf20d9e  doc/ger-de/headless/react/sitzungsseiten.md
+d7dda8355cc877fc185864a15d3a3376  doc/ger-de/headless/react/sitzungsseiten.md
 fc8c98ab9c56b9f6be2db35e76c26bc6  doc/ger-de/headless/react/ssr-dienst-bauen.md
 7449956512e424c620f8dfa198e348c9  doc/ger-de/headless/react/suchseite-operation.md
 01ba8e997c0a086b1d4c239ee690c013  doc/ger-de/headless/react/suchseite.md
@@ -20862,7 +20862,7 @@ f1b92ac6eaed0dfb755b00066cca05fc  doc/ger-de/hilfe/integratoren/ki-jobwarteschla
 bd691adcd6a344bbbbc979ad0f7b46b5  doc/ger-de/hilfe/integratoren/leistungsbeschreibungen-fuer-integrationen.md
 121d4a4d24632b3457f056c3aae9711a  doc/ger-de/hilfe/integratoren/lesepfad-fuer-integratoren.md
 a7eb7c2ddece2fcfd95ba3e2975ab9f4  doc/ger-de/hilfe/integratoren/login-handler-ldap-und-textdatei.md
-bbff6b558bac0f810861975a818cdd1f  doc/ger-de/hilfe/integratoren/massendatenaustausch-mit-xrowextract.md
+2a6578b6a62acb7bdd4d73689ab51e5b  doc/ger-de/hilfe/integratoren/massendatenaustausch-mit-xrowextract.md
 9e57ea496424991c6460356a29582636  doc/ger-de/hilfe/integratoren/migrationen-in-kundenprojekten.md
 dae96dd9ea1ef2b0a573f300d4176356  doc/ger-de/hilfe/integratoren/oauth-anwendungen-fuer-integrationen.md
 299714a96e5a2a68e180ba2d57b7807a  doc/ger-de/hilfe/integratoren/pakete-importieren-und-exportieren.md
@@ -22017,7 +22017,7 @@ c3b56811a2dda0b6752fd5a0de6b887a  doc/ger-de/hilfe/seitenpakete/sevenx-multisite
 b0200212398d100a07f395dcecc75e21  doc/ger-de/hilfe/seitenpakete/sevenx-multisite/siteaccesses-und-sprachen-von-sevenx-multisite.md
 c3a61289ca948e9b152733bd800f252a  doc/ger-de/hilfe/seitenpakete/sevenx-multisite/was-sie-nach-der-installation-von-sevenx-multisite-haben.md
 27f30d5a9f89ed9593b599f2582c1bdc  doc/ger-de/hilfe/seitenpakete/sevenx-multisite/woraus-sevenx-multisite-besteht.md
-8cbc3874e8747fe374017a878c1e3fca  doc/ger-de/hilfe/sicherheitshaertung.md
+f750540f3de8449531443e0cc1cf5847  doc/ger-de/hilfe/sicherheitshaertung.md
 b4c1283d0577e0edce9352f1ccc280cc  doc/ger-de/hilfe/softwareingenieure/abhaengigkeitsverwaltung-mit-composer.md
 7371224404613a0b3820187286ed456b  doc/ger-de/hilfe/softwareingenieure/anwendungsserver.md
 16ca1b6ae817219cafef0719d6fb6ea3  doc/ger-de/hilfe/softwareingenieure/api-design-rest-ezjscore-headless.md
@@ -24432,7 +24432,7 @@ cb729669e91cc5582fb111bdd4d2699e  doc/ger-de/standards/datenbanken-und-sql.md
 f9920740d4abee06ae934686964a9619  doc/ger-de/standards/internationalisierung.md
 ea1da7df313d79fe60797487451d4584  doc/ger-de/standards/kopfzeile.txt
 cb1b1be62c82c33a8d2e77dc6ef248f4  doc/ger-de/standards/muster/README.md
-007643f0fb6013a35af448ac114bc017  doc/ger-de/standards/muster/active-record.md
+1ca26d77768c489424a847b697d2a270  doc/ger-de/standards/muster/active-record.md
 26af062a8a32786bbd398552a0caad23  doc/ger-de/standards/muster/adapter.md
 d67c00eab3715c8e5784af1ab9e14df4  doc/ger-de/standards/muster/ausnahme.md
 8f45eb6a814a56ed525537a8a09d31a1  doc/ger-de/standards/muster/befehl.md
@@ -24551,7 +24551,7 @@ df2c35e2f2b553db9303f34df54f1769  doc/ger-de/standards/muster/bereich-kernel-cla
 ef0a2d4d5d46391f88441537c378f3a5  doc/ger-de/standards/muster/bereich-kernel-classes-requestclassifier.md
 9744ca14d66f322181e419d953229403  doc/ger-de/standards/muster/bereich-kernel-classes-requestlog.md
 49e9e39c970e44ab24d0f422aa024a70  doc/ger-de/standards/muster/bereich-kernel-classes-role.md
-c25a608cbb49a5ae1493a6136b537a4e  doc/ger-de/standards/muster/bereich-kernel-classes-secrets.md
+cc761083de7111949cec1fc5363bc6c5  doc/ger-de/standards/muster/bereich-kernel-classes-secrets.md
 0dfd62c79f78a24aed958f3af8ca6fd6  doc/ger-de/standards/muster/bereich-kernel-classes-shopaccounthandlers.md
 11082bc8e30527bd12ab75aa8b2d80c3  doc/ger-de/standards/muster/bereich-kernel-classes-subitems.md
 77db30fde701a6b1efffb4f7a3035dc8  doc/ger-de/standards/muster/bereich-kernel-classes-syscard.md
@@ -24600,7 +24600,7 @@ baab14fb811a1e4c320db8d0b5bab637  doc/ger-de/standards/muster/ereignis-hook.md
 13aa777b59562e390f2e53a8548a26b3  doc/ger-de/standards/muster/fassade.md
 d4749025872bb8321a4ab88addb16884  doc/ger-de/standards/muster/fetch-funktion.md
 0dfdc3b94690e69476e33d0d34ab8267  doc/ger-de/standards/muster/front-controller.md
-70463a01d18eacba5aef54c1649ffaa8  doc/ger-de/standards/muster/hilfsklasse.md
+8efae19181ac31313e01d5aec6e14baf  doc/ger-de/standards/muster/hilfsklasse.md
 a675264e135b3b3320be460549502e90  doc/ger-de/standards/muster/ini-plugin-punkt.md
 a1712e7f21d5e302c7e9a172669831b9  doc/ger-de/standards/muster/iterator.md
 21a404f3fb21dfa104e568c8713a4636  doc/ger-de/standards/muster/kette.md
@@ -33736,7 +33736,7 @@ bf7e4d20a6fd3dc07db45af70c600a51  doc/eng-us/GETTING_STARTED.md
 d0540d96ba6f0c40ce0622cc08bff6d3  doc/eng-us/images/readme/admin-content-tree.webp
 884e90d3cc66db03ffb528ec7031a347  doc/eng-us/images/readme/admin-folder-edit.webp
 f7dc8ba13152fd88027da641491ed331  doc/ger-de/GETTING_STARTED.md
-6dd0b509ef0da8760ebf198becd08cd7  doc/ger-de/INTRODUCING.md
+4dd9f1d78d2023b636eea4cf5572dad9  doc/ger-de/INTRODUCING.md
 0c2526d5fe10a7b99ab47b556cd4ad10  tests/toolkit/exptestreleaseclassstatics.php
 3996417b583a22bae24d4dbc73adb16a  doc/eng-us/DATABASES.md
 ad9824fb8b651e1a8cd6a3fdfc9fe2c3  doc/ger-de/DATABASES.md
@@ -33873,12 +33873,12 @@ d77f50c8cc849e4005d268f8130637c2  doc/eng-us/headless/operations.md
 cecaaf8da579eee0fa779ae48bc68a6c  doc/eng-us/headless/media.md
 bff77fe9f7876b56209ddd4dc7e77073  doc/eng-us/headless/multi-site.md
 a2cad5eb0905732826f862c279064290  doc/eng-us/headless/cookbook.md
-08670a437237e53448b078ba0254298c  doc/ger-de/headless/authentifizierung.md
+42e967863c82f09d321dabd98884ef0d  doc/ger-de/headless/authentifizierung.md
 1724db88ae3455aa2b2c62d1762ce1ee  doc/ger-de/headless/betrieb.md
 e129fb1c91974a7d4dae7c893098ae3c  doc/ger-de/headless/caching-und-invalidierung.md
 da10b44b0e3094c9e3ffea99b4092998  doc/ger-de/headless/cors-ratenlimits-und-request-shield.md
 2d219eb473f6c5636bed8913732fecd4  doc/ger-de/headless/datentypen.md
-6de212540a55d5a85e359932cad1e931  doc/ger-de/headless/ereignisse-und-webhooks.md
+ea15aefd9a989b05b49c78743ac8f22f  doc/ger-de/headless/ereignisse-und-webhooks.md
 214318bd4c45fb8856755f4eedc908db  doc/ger-de/headless/graphql-referenz.md
 7d74df52d2c1e46a2c09dc7f95d488ca  doc/ger-de/headless/kompatibilitaet-und-upgrades.md
 86c878524d5d26360493e26882953906  doc/ger-de/headless/konten.md
@@ -33893,7 +33893,7 @@ aa948bd9c810de631efa9e1e35c6a247  doc/ger-de/headless/analyse-und-audit.md
 b4b4c7a12de8f1382cf8b0e8f183353c  doc/ger-de/headless/suche.md
 f81bb9f1cf07b0e236b204500bfb2e2e  doc/ger-de/headless/tron-werkzeuge.md
 9948451d675d9c877bb783e5b268193b  doc/ger-de/headless/ueberblick.md
-01ba09d714a77ca3bb5469da3fcc2d4b  doc/ger-de/headless/webhooks-api.md
+84ff61f1ee4e08b0eb740a34a781c394  doc/ger-de/headless/webhooks-api.md
 a89def77a36cdfe445b58bc2270edf1a  .github/workflows/api-contract.yml
 5edc726a64fb386dca3c3c63a7091ee6  bin/php/expapicontract.php
 92b36a713a0c695bdd3b68d2d510b5b0  bin/php/expapicontractcheck.php
@@ -34028,9 +34028,9 @@ e6b918c8519814a894707d8fe43b2059  doc/eng-us/headless/layouts.md
 22a0654c6e4148873911d7004bddabc0  doc/ger-de/bc/6.0/headless-api.md
 547e2251dcfa1b70aca49a1bbcfcfa31  doc/ger-de/headless/cache.md
 b831a8cfdb7941ef2dca99adb5071c94  doc/ger-de/headless/formulare.md
-e38efb2ddb752911da6dec78bbf332bc  doc/ger-de/headless/handel.md
+d6b1e41c5f13b47b1ae9596db05f8c62  doc/ger-de/headless/handel.md
 4b6832c5412759848257ba8b171c4f11  doc/ger-de/headless/layouts.md
-71fc10fff594a4a8ec1970469a808f3d  doc/ger-de/headless/massenoperationen-und-jobs.md
+2a6a6af90dcca11cb0a2314d9ccaab6a  doc/ger-de/headless/massenoperationen-und-jobs.md
 d2d162a7d71f4dec96fd9bab563de78e  doc/eng-us/headless/view-resolve.md
 4ecd0ef06bd6132381b71e4a25b17e76  doc/ger-de/headless/ansicht-aufloesen.md
 26499ed1133963ee28498cf20eccd5dd  kernel/classes/api/sets/expapiviewoperations.php
