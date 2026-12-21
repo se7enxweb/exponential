@@ -29,7 +29,7 @@ Aus der Parameterliste oben gebildet; die Werte sind Platzhalter (die Template-H
 Die erste Verwendung in den Templates dieser Installation, `design/admin/override/templates/admin_preview/comment.tpl` Zeile 14:
 
 ```tpl
-<p>{$node.data_map.message.content|wash(xhtml)|break|wordtoimage|autolink}</p>
+<p>{$node.data_map.message.content|wash(xhtml)|break|wordtoimage|autolink}</p>{include uri='design:parts/admin_preview_marks.tpl' attribute=$node.data_map.message node=$node}
 ```
 
 ## Siehe auch

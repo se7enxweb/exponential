@@ -2,7 +2,7 @@
 title: Extension points in cronjob.ini
 audience: developer, admin
 category: examples
-summary: Settings of cronjob.ini that list handlers, classes or directories an extension can add to (1, found by name).
+summary: Settings of cronjob.ini that list handlers, classes or directories an extension can add to (2, found by name).
 keywords: cronjob.ini, extension point, handler, extension, hook
 type: generated
 generated: exp:help:examples
@@ -12,6 +12,18 @@ generated: exp:help:examples
 Settings of `settings/cronjob.ini` whose name says they hold handlers, classes, filters, providers or directories that an extension can add to or replace. **Found by the setting's name: a heuristic.** Read the setting's comment (linked) before relying on it.
 
 An extension adds to a list in its own `settings/cronjob.ini.append.php` (active extensions' settings are read after the kernel's and before `settings/override`):
+
+## CronjobSettings LockHandler
+
+Shipped: `mutex`. [The setting](../ini-settings/cronjob/CronjobSettings.md#lockhandler).
+
+```ini
+<?php /* #?ini charset="utf-8"?
+# extension/expexample/settings/cronjob.ini.append.php
+[CronjobSettings]
+LockHandler=mutex    # replace with your class or value
+*/ ?>
+```
 
 ## CronjobSettings ExtensionDirectories
 

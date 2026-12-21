@@ -10,11 +10,12 @@ generated: exp:help:examples
 ---
 # The oauth module
 
-Name `Rest client authorization`, defined in `kernel/private/modules/oauth/module.php`. 1 views.
+Name `Rest client authorization`, defined in `kernel/private/modules/oauth/module.php`. 2 views.
 
 | View | Address | Policy functions |
 |---|---|---|
 | [authorize](authorize.md) | `/oauth/authorize` | (module) |
+| [logout](logout.md) | `/oauth/logout` | (module) |
 
 - [The policies of this module](../../policies/oauth.md)
 

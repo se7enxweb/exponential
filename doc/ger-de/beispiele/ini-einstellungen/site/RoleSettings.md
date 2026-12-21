@@ -172,6 +172,7 @@ PermissionSQLOptimization=enabled
 > Zugriff auf das Modul role verlieren  
 > Sie können auch Ansichten angeben, indem Sie ein / und den Namen der Ansicht anhängen  
 > Dies ist eine scheinbare Auslassung: Wir brauchen eine manuelle Richtlinienprüfung, daher direkt in oauth/authorize.php umgesetzt  
+> Der End-Session-Endpunkt von OpenID Connect: Jeder darf sich abmelden (kernel/private/modules/oauth/logout.php)  
 > Bestellbelege entscheiden selbst: der Kunde, der die Bestellung aufgegeben hat, oder  
 > shop/administrate (eZShopReceipt::canView); alle anderen erhalten das Anmeldeformular.  
 > E-Mail-Einstellungen: settings und export prüfen die Anmeldung selbst, manage,  
@@ -194,7 +195,7 @@ PermissionSQLOptimization=enabled
 > Auf Abruf erzeugte Bild-Aliase (image.ini \[AliasSettings\]): Eine signierte URL ist die Berechtigung, das Bild zu lesen und  
 > den Alias zu erzeugen; eine unsignierte liefert nur einen vorhandenen Alias aus (expImageAliasServer). Es wird keine Sitzung gestartet.  
 
-Standard: eine Liste mit 28: `user/login`, `user/logout`, `user/register`, `user/activate`, `user/success`, `user/forgotpassword`, `layout`, `manual`, `ezinfo`, `paypal/notify_url`, `switchlanguage`, `oauth/authorize` ....
+Standard: eine Liste mit 29: `user/login`, `user/logout`, `user/register`, `user/activate`, `user/success`, `user/forgotpassword`, `layout`, `manual`, `ezinfo`, `paypal/notify_url`, `switchlanguage`, `oauth/authorize` ....
 
 ```ini
 <?php /* #?ini charset="utf-8"?
@@ -214,6 +215,7 @@ PolicyOmitList[]=ezinfo
 PolicyOmitList[]=paypal/notify_url
 PolicyOmitList[]=switchlanguage
 PolicyOmitList[]=oauth/authorize
+PolicyOmitList[]=oauth/logout
 PolicyOmitList[]=shop/orderreceipt
 PolicyOmitList[]=shop/orderreciept
 PolicyOmitList[]=mailpreferences/settings
@@ -221,8 +223,7 @@ PolicyOmitList[]=mailpreferences/manage
 PolicyOmitList[]=mailpreferences/unsubscribe
 PolicyOmitList[]=mailpreferences/confirm
 PolicyOmitList[]=mailpreferences/request
-PolicyOmitList[]=mailpreferences/export
-# ... 8 weitere in der ausgelieferten Datei
+# ... 9 weitere in der ausgelieferten Datei
 */ ?>
 ```
 

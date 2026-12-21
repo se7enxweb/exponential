@@ -109,6 +109,12 @@ Gemeinsame Eigenschaften, alle aus den Workflow-Dateien gelesen:
 - Eine Concurrency-Gruppe je Pull Request (ein neuer Push bricht den alten Durchlauf ab); jeder Push auf `main` behält
   seinen eigenen Durchlauf.
 - Jeder Job hat ein Zeitlimit (20 oder 30 Minuten); Composer-Schritte werden dreimal wiederholt.
+- Die PHPUnit-Shards ohne Datenbank, jeder Quality-Job und CodeQL nehmen ihren Runner aus der Repository-Variable
+  `EXP_CI_RUNNER` (seit 16.12.2026): Ohne Wert oder mit `github` laufen sie auf von GitHub gehosteten
+  `ubuntu-latest`-Runnern; `self` holt die eigenen Runner des Projekts zurück (Labels `self-hosted`, `linux`,
+  `exp-ci`), mit doppelten Zeitlimits und einem Checkout der ganzen Historie, nie für einen Pull Request aus einem
+  Fork. Umschalten mit `gh variable set EXP_CI_RUNNER --body self` (oder `--body github`). Die Datenbank-Jobs laufen
+  immer auf von GitHub gehosteten Runnern, mit den Datenbanken als Service-Container.
 - Die PHPUnit-Jobs lösen die Abhängigkeiten bei jedem Durchlauf neu auf (`composer.ci-phpunit.json`, nicht
   committet), sodass ein neues Release einer Abhängigkeit ein Ergebnis ändern kann, ohne dass sich das Repository
   ändert.

@@ -78,7 +78,7 @@ AllowedMethods[]=DELETE
 
 > Die Anfrage-Header, nach denen ein Preflight fragen darf (ohne Beachtung der Groß- und Kleinschreibung verglichen); ein Preflight, der nach einem anderen fragt, wird abgelehnt  
 
-Standard: eine Liste mit 5: `Authorization`, `Content-Type`, `Accept`, `Accept-Language`, `X-Siteaccess`.
+Standard: eine Liste mit 6: `Authorization`, `Content-Type`, `Accept`, `Accept-Language`, `X-Siteaccess`, `If-None-Match`.
 
 ```ini
 <?php /* #?ini charset="utf-8"?
@@ -91,6 +91,7 @@ AllowedHeaders[]=Content-Type
 AllowedHeaders[]=Accept
 AllowedHeaders[]=Accept-Language
 AllowedHeaders[]=X-Siteaccess
+AllowedHeaders[]=If-None-Match
 */ ?>
 ```
 

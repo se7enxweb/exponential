@@ -32,7 +32,7 @@ Bearbeiten Sie `settings/exphelp.ini` nie selbst: Ein Update ersetzt die Datei. 
 > (expHelpAudience::PAGE\_ORDER).  
 > PageOrder\[<page id>\]=<integer>  
 
-Standard: ein Hash mit 25: `project/README.md=0`, `INTRODUCING.md=2`, `GETTING_STARTED.md=4`, `DATABASES.md=6`, `INSTALL.md=10`, `CONFIGURING.md=11`, `UPDATE.md=12`, `EXTENDING.md=13`, `INTEGRATING.md=14`, `DISTRIBUTIONS.md=15`, `SUPPORT.md=16`, `UNINSTALL.md=18` ....
+Standard: ein Hash mit 26: `project/README.md=0`, `INTRODUCING.md=2`, `GETTING_STARTED.md=4`, `DATABASES.md=6`, `INSTALL.md=10`, `CONFIGURING.md=11`, `UPDATE.md=12`, `EXTENDING.md=13`, `INTEGRATING.md=14`, `DISTRIBUTIONS.md=15`, `SUPPORT.md=16`, `UNINSTALL.md=18` ....
 
 ```ini
 <?php /* #?ini charset="utf-8"?
@@ -58,9 +58,9 @@ PageOrder[branch-overview.md]=30
 PageOrder[release-overview]=40
 PageOrder[project/SECURITY.md]=50
 PageOrder[COMMUNITY.md]=60
+PageOrder[EXPONENTIAL_WORLD.md]=61
 PageOrder[project/CONTRIBUTING.md]=100
-PageOrder[project/CODE_OF_CONDUCT.md]=105
-# ... 5 weitere in der ausgelieferten Datei
+# ... 6 weitere in der ausgelieferten Datei
 */ ?>
 ```
 

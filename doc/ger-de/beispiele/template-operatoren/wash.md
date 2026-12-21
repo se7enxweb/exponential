@@ -33,7 +33,7 @@ Aus der Parameterliste oben gebildet; die Werte sind Platzhalter (die Template-H
 Die erste Verwendung in den Templates dieser Installation, `design/admin/override/templates/admin_preview/article.tpl` Zeile 5:
 
 ```tpl
-<h1>{$node.data_map.title.content|wash()}</h1>
+<h1>{$node.data_map.title.content|wash()}</h1>{include uri='design:parts/admin_preview_marks.tpl' attribute=$node.data_map.title node=$node}
 ```
 
 ## Siehe auch

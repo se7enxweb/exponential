@@ -52,6 +52,8 @@ user or key, a scope the user may not have, a lifetime that is not offered).
 | `--name` | erforderlich | der Name des neuen Schlüssels (Standard: GraphQL) |
 | `--scope` | erforderlich | die Bereiche des neuen Schlüssels, durch Kommas getrennt: graphql:read (der Standard), graphql:write |
 | `--key-siteaccess` | erforderlich | die einzigen Siteaccesses, in denen der neue Schlüssel gilt, durch Kommas getrennt (Standard: jeder Siteaccess) |
+| `--key-class` | erforderlich | die einzigen Inhaltsklassen, die der neue Schlüssel erreicht, Bezeichner, durch Kommas getrennt (Standard: jede Klasse, die sein Besitzer lesen darf) |
+| `--key-section` | erforderlich | die einzigen Sektionen, die der neue Schlüssel erreicht, IDs, durch Kommas getrennt (Standard: jede Sektion, die sein Besitzer lesen darf) |
 | `--public` |  | ein öffentlicher Leseschlüssel, den ein Frontend ausliefern darf: nur graphql:read, mindestens ein --key-siteaccess, ein Besitzer, der nur liest; eine eigene Ratenbegrenzung (graphql.ini RateLimitPublicKey) |
 | `--days` | erforderlich | die Lebensdauer des neuen Schlüssels in Tagen (rest.ini [ApiKeySettings] ExpiryChoices[]; Standard 90) |
 | `--revoke` | erforderlich | den Schlüssel mit diesem Präfix (expk_...) oder dieser ID widerrufen |

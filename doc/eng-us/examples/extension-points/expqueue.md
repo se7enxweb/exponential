@@ -2,7 +2,7 @@
 title: Extension points in expqueue.ini
 audience: developer, admin
 category: examples
-summary: Settings of expqueue.ini that list handlers, classes or directories an extension can add to (8, found by name).
+summary: Settings of expqueue.ini that list handlers, classes or directories an extension can add to (10, found by name).
 keywords: expqueue.ini, extension point, handler, extension, hook
 type: generated
 generated: exp:help:examples
@@ -106,6 +106,30 @@ Shipped: `editorial`. [The setting](../ini-settings/expqueue/JobType_graphql.web
 # extension/expexample/settings/expqueue.ini.append.php
 [JobType_graphql.webhook]
 Class=editorial    # replace with your class or value
+*/ ?>
+```
+
+## JobType_encryption.reencrypt Handler
+
+Shipped: `expEncryptionReencryptQueueHandler`. [The setting](../ini-settings/expqueue/JobType_encryption.reencrypt.md#handler).
+
+```ini
+<?php /* #?ini charset="utf-8"?
+# extension/expexample/settings/expqueue.ini.append.php
+[JobType_encryption.reencrypt]
+Handler=expEncryptionReencryptQueueHandler    # replace with your class or value
+*/ ?>
+```
+
+## JobType_encryption.reencrypt Class
+
+Shipped: `bulk`. [The setting](../ini-settings/expqueue/JobType_encryption.reencrypt.md#class).
+
+```ini
+<?php /* #?ini charset="utf-8"?
+# extension/expexample/settings/expqueue.ini.append.php
+[JobType_encryption.reencrypt]
+Class=bulk    # replace with your class or value
 */ ?>
 ```
 

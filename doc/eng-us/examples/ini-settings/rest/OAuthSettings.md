@@ -2,14 +2,14 @@
 title: rest.ini [OAuthSettings]
 audience: developer, admin
 category: examples
-summary: "The settings of [OAuthSettings] in rest.ini: TokenTTL, RefreshTokenTTL, AllowTokenInQuery, AllowTokenInBody, AuthorizeRequiresPolicy, RequirePkceForPublicClients, RequirePkceForConfidentialClients, AllowPlainPkce ..."
-keywords: rest.ini, OAuthSettings, INI, setting, TokenTTL, RefreshTokenTTL, AllowTokenInQuery, AllowTokenInBody, AuthorizeRequiresPolicy, RequirePkceForPublicClients, RequirePkceForConfidentialClients, AllowPlainPkce, PasswordGrantClients, PasswordGrantMaxFailures, PasswordGrantFailureWindow
+summary: "The settings of [OAuthSettings] in rest.ini: TokenTTL, AuthCodeTTL, RefreshTokenTTL, AllowTokenInQuery, AllowTokenInBody, AuthorizeRequiresPolicy, RequirePkceForPublicClients, RequirePkceForConfidentialClients ..."
+keywords: rest.ini, OAuthSettings, INI, setting, TokenTTL, AuthCodeTTL, RefreshTokenTTL, AllowTokenInQuery, AllowTokenInBody, AuthorizeRequiresPolicy, RequirePkceForPublicClients, RequirePkceForConfidentialClients, AllowPlainPkce, ImplicitGrant, PublicClientConsent, RefreshTokenReuseDetection, ServerMetadata, Issuer, AuthorizationEndpoint, PasswordGrantClients, PasswordGrantMaxFailures, PasswordGrantFailureWindow
 type: generated
 generated: exp:help:examples
 ---
 # rest.ini [OAuthSettings]
 
-The block `[OAuthSettings]` of `settings/rest.ini`, with 11 setting(s).
+The block `[OAuthSettings]` of `settings/rest.ini`, with 18 setting(s).
 
 Never edit `settings/rest.ini` itself: an update replaces it. Put the settings you change in an override, which wins over the shipped file:
 
@@ -29,6 +29,21 @@ Default: `3600`.
 # settings/override/rest.ini.append.php
 [OAuthSettings]
 TokenTTL=3600
+*/ ?>
+```
+
+## AuthCodeTTL
+
+> How long an authorization code of oauth/authorize can be redeemed, in seconds (6.0.15; before, TokenTTL). RFC 6749,  
+> section 4.1.2, recommends at most ten minutes.  
+
+Default: `600`.
+
+```ini
+<?php /* #?ini charset="utf-8"?
+# settings/override/rest.ini.append.php
+[OAuthSettings]
+AuthCodeTTL=600
 */ ?>
 ```
 
@@ -145,6 +160,107 @@ Default: `disabled`.
 # settings/override/rest.ini.append.php
 [OAuthSettings]
 AllowPlainPkce=disabled
+*/ ?>
+```
+
+## ImplicitGrant
+
+> OAuth for public applications (6.0.15): mobile, desktop and browser applications that cannot keep a secret, such as  
+> the Exponential App. Register one in Setup > oAuth admin (client type "Public") or with exp:oauth:client.  
+> doc/eng-us/headless/oauth-for-apps.md  
+> A public client always uses PKCE with S256 (AllowPlainPkce applies to confidential clients only), and its redirect  
+> URIs are https addresses, http on 127.0.0.1 or \[::1\] (any port) or a scheme in reverse domain order.  
+> The implicit grant (response\_type=token at oauth/authorize): enabled or disabled (the default since 6.0.15; before,  
+> it was always on). The token is handed over in the redirect address, where logs, the history and Referer headers  
+> see it (RFC 9700, section 2.1.2); a site whose old clients still use it switches it on. It is never offered to a  
+> public client while RequirePkceForPublicClients is enabled: the token would bypass PKCE.  
+
+Default: `disabled`.
+
+```ini
+<?php /* #?ini charset="utf-8"?
+# settings/override/rest.ini.append.php
+[OAuthSettings]
+ImplicitGrant=disabled
+*/ ?>
+```
+
+## PublicClientConsent
+
+> always (the default) or remembered. always: a public client is confirmed by the user on every sign-in, because  
+> another application on the device can use its client\_id and claim its redirect URI (RFC 8252, section 8.6).  
+> remembered: asked once, as for confidential clients.  
+
+Default: `always`.
+
+```ini
+<?php /* #?ini charset="utf-8"?
+# settings/override/rest.ini.append.php
+[OAuthSettings]
+PublicClientConsent=always
+*/ ?>
+```
+
+## RefreshTokenReuseDetection
+
+> Refresh token reuse detection (RFC 9700, section 4.14.2). Every refresh issues a new refresh token; the one it  
+> replaces is remembered by its hash (ezprest\_token\_rotated) until it would have expired. Presented again, it was  
+> stolen or copied: every token of that client and user is revoked and the user signs in again.  
+> public (the default): for public clients; all: for every client; disabled: not detected (the old token is still  
+> removed on every refresh).  
+
+Default: `public`.
+
+```ini
+<?php /* #?ini charset="utf-8"?
+# settings/override/rest.ini.append.php
+[OAuthSettings]
+RefreshTokenReuseDetection=public
+*/ ?>
+```
+
+## ServerMetadata
+
+> OAuth 2.0 Authorization Server Metadata (RFC 8414) at /.well-known/oauth-authorization-server and at  
+> /api/auth/v1/oauth/metadata: enabled (the default) or disabled.  
+
+Default: `enabled`.
+
+```ini
+<?php /* #?ini charset="utf-8"?
+# settings/override/rest.ini.append.php
+[OAuthSettings]
+ServerMetadata=enabled
+*/ ?>
+```
+
+## Issuer
+
+> The issuer named in the metadata, such as https://www.example.com. Empty (the default): site.ini \[SiteSettings\]  
+> SiteURL with https:// in front, never the Host header of the request. Without either the metadata is not served.  
+
+Default: empty.
+
+```ini
+<?php /* #?ini charset="utf-8"?
+# settings/override/rest.ini.append.php
+[OAuthSettings]
+Issuer=
+*/ ?>
+```
+
+## AuthorizationEndpoint
+
+> The authorization end point named in the metadata. Empty (the default): {issuer}/oauth/authorize. Set it when users  
+> sign in on another siteaccess, such as https://www.example.com/en/oauth/authorize.  
+
+Default: empty.
+
+```ini
+<?php /* #?ini charset="utf-8"?
+# settings/override/rest.ini.append.php
+[OAuthSettings]
+AuthorizationEndpoint=
 */ ?>
 ```
 

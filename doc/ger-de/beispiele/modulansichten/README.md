@@ -24,6 +24,8 @@ Jedes Modul des Kernels und der mitgelieferten Erweiterungen, aus seiner `module
 | [contentfinder](contentfinder/README.md) | 2 | `kernel/contentfinder/module.php` |
 | [csp](csp/README.md) | 1 | `kernel/csp/module.php` |
 | [datatable](datatable/README.md) | 9 | `kernel/datatable/module.php` |
+| [directupload](directupload/README.md) | 1 | `kernel/directupload/module.php` |
+| [encryption](encryption/README.md) | 4 | `kernel/encryption/module.php` |
 | [error](error/README.md) | 1 | `kernel/error/module.php` |
 | [exphelp](exphelp/README.md) | 16 | `kernel/exphelp/module.php` |
 | [expimageeditor](expimageeditor/README.md) | 1 | `extension/expimageeditor/modules/expimageeditor/module.php` |
@@ -38,7 +40,7 @@ Jedes Modul des Kernels und der mitgelieferten Erweiterungen, aus seiner `module
 | [migration](migration/README.md) | 14 | `kernel/migration/module.php` |
 | [moderation](moderation/README.md) | 3 | `kernel/moderation/module.php` |
 | [notification](notification/README.md) | 5 | `kernel/notification/module.php` |
-| [oauth](oauth/README.md) | 1 | `kernel/private/modules/oauth/module.php` |
+| [oauth](oauth/README.md) | 2 | `kernel/private/modules/oauth/module.php` |
 | [oauthadmin](oauthadmin/README.md) | 6 | `kernel/private/modules/oauthadmin/module.php` |
 | [package](package/README.md) | 9 | `kernel/package/module.php` |
 | [pdf](pdf/README.md) | 2 | `kernel/pdf/module.php` |

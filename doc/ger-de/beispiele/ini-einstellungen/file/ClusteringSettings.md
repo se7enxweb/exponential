@@ -27,6 +27,9 @@ Bearbeiten Sie `settings/file.ini` nie selbst: Ein Update ersetzt die Datei. Sch
 > - eZDFSFileHandler  
 >   Handler für verteilte Dateisysteme mit einer Datenbankschicht. Erforderlich für NFS-basierte  
 >   Architekturen  
+> - expDispatchClusterFileHandler  
+>   schickt Cache-Pfade an einen Handler und jeden anderen Pfad (gespeicherte Dateien) an  
+>   einen anderen, siehe \[DispatchClusteringSettings\]  
 > Groß- und Kleinschreibung wird beachtet  
 
 Standard: `eZFSFileHandler`.

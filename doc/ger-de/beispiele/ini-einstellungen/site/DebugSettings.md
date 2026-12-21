@@ -2,20 +2,52 @@
 title: site.ini [DebugSettings]
 audience: developer, admin
 category: examples
-summary: "Die Einstellungen von [DebugSettings] in site.ini: DebugOutput, AlwaysLog, DeprecatedLog, ScriptDebugOutput, DebugByIP, DebugIPList, DebugByUser, DebugUserIDList ..."
-keywords: Einstellung, site.ini, DebugSettings, INI, setting, DebugOutput, AlwaysLog, DeprecatedLog, ScriptDebugOutput, DebugByIP, DebugIPList, DebugByUser, DebugUserIDList, CollectStatsPolicyList, Debug, DebugRedirection, DisplayDebugWarnings, DebugLogOnly, DebugToolbar, DisplayIncludedFiles, QuickSettingsList, UsedTemplateEditUrl
+summary: "Die Einstellungen von [DebugSettings] in site.ini: LogOutput, LogFormat, DebugOutput, AlwaysLog, DeprecatedLog, ScriptDebugOutput, DebugByIP, DebugIPList ..."
+keywords: Einstellung, site.ini, DebugSettings, INI, setting, LogOutput, LogFormat, DebugOutput, AlwaysLog, DeprecatedLog, ScriptDebugOutput, DebugByIP, DebugIPList, DebugByUser, DebugUserIDList, CollectStatsPolicyList, Debug, DebugRedirection, DisplayDebugWarnings, DebugLogOnly, DebugToolbar, DisplayIncludedFiles, QuickSettingsList, UsedTemplateEditUrl
 type: generated
 generated: exp:help:examples
 ---
 # site.ini [DebugSettings]
 
-Der Block `[DebugSettings]` von `settings/site.ini`, mit 17 Einstellung(en).
+Der Block `[DebugSettings]` von `settings/site.ini`, mit 19 Einstellung(en).
 
 Bearbeiten Sie `settings/site.ini` nie selbst: Ein Update ersetzt die Datei. Schreiben Sie die Einstellungen, die Sie ändern, in ein Override, das Vorrang vor der ausgelieferten Datei hat:
 
 - `settings/override/site.ini.append.php` für jeden Siteaccess,
 - `settings/siteaccess/<siteaccess>/site.ini.append.php` für einen Siteaccess,
 - `extension/<extension>/settings/site.ini.append.php` in einer Erweiterung (gelesen, wenn die Erweiterung aktiv ist).
+
+## LogOutput
+
+> Wohin Log-Einträge gehen (#16915): file (die Logdateien, wie bisher), stderr (eine  
+> Zeile pro Eintrag auf der Standardfehlerausgabe, für Container und AWS Lambda; es wird keine Logdatei  
+> geschrieben) oder both. Umfasst jeden eZDebug-Eintrag, der protokolliert wird, und jedes Log  
+> von eZLog (storage, cluster, cronjob, mail ...). Die Umgebungsvariable  
+> EXP\_LOG\_OUTPUT hat Vorrang. LogFormat: json (time, level, log, message, siteaccess,  
+> request\_id) oder text; EXP\_LOG\_FORMAT hat Vorrang. Konfigurierte Passwörter und Schlüssel werden  
+> in Dateien und auf der Standardfehlerausgabe durch \*\*\*\*\*\*\*\* ersetzt.  
+
+Standard: `file`.
+
+```ini
+<?php /* #?ini charset="utf-8"?
+# settings/override/site.ini.append.php
+[DebugSettings]
+LogOutput=file
+*/ ?>
+```
+
+## LogFormat
+
+Standard: `json`.
+
+```ini
+<?php /* #?ini charset="utf-8"?
+# settings/override/site.ini.append.php
+[DebugSettings]
+LogFormat=json
+*/ ?>
+```
 
 ## DebugOutput
 

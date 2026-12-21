@@ -51,7 +51,7 @@ RendererClass[expexample]=expExampleRendererClas    # Schlüssel und Wert wähle
 
 ## RouteSettings SkipFilter
 
-Ausgeliefert: eine Liste mit 4: `ezpRestErrorController_show`, `ezpRestAuthController_basicAuth`, `ezpRestAuthController_oauthRequired`, `ezpRestOauthTokenController_handleRequest`. [Die Einstellung](../ini-einstellungen/rest/RouteSettings.md#skipfilter).
+Ausgeliefert: eine Liste mit 9: `ezpRestErrorController_show`, `ezpRestAuthController_basicAuth`, `ezpRestAuthController_oauthRequired`, `ezpRestOauthTokenController_handleRequest`, `expOAuthMetadataController_metadata`, `expOAuthMetadataController_openidConfiguration`, `expOAuthMetadataController_jwks`, `expOAuthUserInfoController_userInfo`, `ezpRestOauthTokenController_revoke`. [Die Einstellung](../ini-einstellungen/rest/RouteSettings.md#skipfilter).
 
 ```ini
 <?php /* #?ini charset="utf-8"?

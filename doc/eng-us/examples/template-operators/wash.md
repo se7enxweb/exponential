@@ -33,7 +33,7 @@ Built from the parameter list above; the values are placeholders (the operator's
 The first use in the templates of this installation, `design/admin/override/templates/admin_preview/article.tpl` line 5:
 
 ```tpl
-<h1>{$node.data_map.title.content|wash()}</h1>
+<h1>{$node.data_map.title.content|wash()}</h1>{include uri='design:parts/admin_preview_marks.tpl' attribute=$node.data_map.title node=$node}
 ```
 
 ## Related

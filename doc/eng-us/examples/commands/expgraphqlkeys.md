@@ -50,6 +50,8 @@ user or key, a scope the user may not have, a lifetime that is not offered).
 | `--name` | required | the name of the new key (default: GraphQL) |
 | `--scope` | required | the scopes of the new key, comma separated: graphql:read (the default), graphql:write |
 | `--key-siteaccess` | required | the only siteaccesses the new key works in, comma separated (default: every siteaccess) |
+| `--key-class` | required | the only content classes the new key reaches, identifiers, comma separated (default: every class its owner may read) |
+| `--key-section` | required | the only sections the new key reaches, ids, comma separated (default: every section its owner may read) |
 | `--public` |  | a public read key a front end may ship: only graphql:read, at least one --key-siteaccess, an owner who only reads; its own rate limit (graphql.ini RateLimitPublicKey) |
 | `--days` | required | the lifetime of the new key in days (rest.ini [ApiKeySettings] ExpiryChoices[]; default 90) |
 | `--revoke` | required | revoke the key of this prefix (expk_...) or id |

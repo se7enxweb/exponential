@@ -88,6 +88,13 @@ guard test fails on a non-empty DSN or `To` in a versioned file. A channel is av
 built into a transport. The transports come from the Symfony Notifier package; a DSN whose bridge is not installed
 makes the channel unavailable (for SMS also without `To`). Install the bridge a DSN needs with Composer.
 
+The Symfony Notifier package itself (`symfony/notifier`, ^5.4, ^6.4, ^7.4 or ^8.0) is suggested by the kernel, not
+required, so the kernel still installs next to Symfony 3.4 (Exponential Platform Legacy 2.5). A project created from
+the kernel (`composer create-project`, the Exponential installer) requires it on creation, so notifications work out of
+the box there; elsewhere install it with `composer require symfony/notifier`. Without it every channel reports
+`notifier missing`, nothing new is delivered, `notify()` reports each recipient as skipped (`notifier_missing`) and
+the cron part skips with a message. Notices stored before, the bell and the list keep working.
+
 ## The cron part
 
 `usernotification.php` is listed in `cronjob.ini [CronjobPart-frequent]`, so it runs with the frequent cron part. In each

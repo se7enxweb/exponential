@@ -19,6 +19,7 @@ Bearbeiten Sie `settings/cronjob.ini` nie selbst: Ein Update ersetzt die Datei. 
 
 ## Scripts
 
+> Direkte Uploads in den Bucket, die nie von einem Formular übernommen wurden (file.ini \[eZDFSS3Settings\] PresignedUploads; nichts, solange aus)  
 > Aufbewahrung der E-Mail-Einstellungen (mailpreferences.ini \[ConsentSettings\], \[SuppressionSettings\])  
 > Angemeldete Sitzungen: abgelaufene enden, beendete werden nach site.ini \[UserSessionSettings\] RetentionDays entfernt  
 > Anträge auf Kontolöschung der API-Gruppe account, deren Bedenkzeit abgelaufen ist (rest.ini \[AccountApiSettings\]  
@@ -29,7 +30,7 @@ Bearbeiten Sie `settings/cronjob.ini` nie selbst: Ein Update ersetzt die Datei. 
 > Als Inhalt gepflegte Hilfe: alte Antworten auf "Was this helpful?" werden nach exphelp.ini \[ContentSettings\] FeedbackKeepDays entfernt,  
 > und mit gesetztem DitaHistoryDirectory wird der DITA-Export der Hilfe in git festgehalten (doc/eng-us/features/6.0/help-content.md)  
 
-Standard: eine Liste mit 8: `basket_cleanup.php`, `linkcheck.php`, `mailpreferences.php`, `usersessions.php`, `accountdeletions.php`, `searchalerts.php`, `useraudit.php`, `exphelp.php`.
+Standard: eine Liste mit 9: `basket_cleanup.php`, `directuploadcleanup.php`, `linkcheck.php`, `mailpreferences.php`, `usersessions.php`, `accountdeletions.php`, `searchalerts.php`, `useraudit.php`, `exphelp.php`.
 
 ```ini
 <?php /* #?ini charset="utf-8"?
@@ -38,6 +39,7 @@ Standard: eine Liste mit 8: `basket_cleanup.php`, `linkcheck.php`, `mailpreferen
 # ein leeres "Scripts[]" zuerst ersetzt die ausgelieferte Liste; ohne es werden die Einträge hinzugefügt
 Scripts[]
 Scripts[]=basket_cleanup.php
+Scripts[]=directuploadcleanup.php
 Scripts[]=linkcheck.php
 Scripts[]=mailpreferences.php
 Scripts[]=usersessions.php

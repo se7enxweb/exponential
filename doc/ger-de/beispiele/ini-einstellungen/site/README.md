@@ -10,7 +10,7 @@ generated: exp:help:examples
 ---
 # site.ini
 
-Die ausgelieferten Einstellungen von `settings/site.ini`: 93 Blöcke, 807 Einstellungen.
+Die ausgelieferten Einstellungen von `settings/site.ini`: 93 Blöcke, 811 Einstellungen.
 
 > Exponential-Konfigurationsdatei.  
 >
@@ -41,7 +41,7 @@ Die ausgelieferten Einstellungen von `settings/site.ini`: 93 Blöcke, 807 Einste
 | [InformationCollectionSettings](InformationCollectionSettings.md) | 1 |
 | [Session](Session.md) | 14 |
 | [UserSessionSettings](UserSessionSettings.md) | 12 |
-| [DebugSettings](DebugSettings.md) | 17 |
+| [DebugSettings](DebugSettings.md) | 19 |
 | [RequestLogSettings](RequestLogSettings.md) | 4 |
 | [HTMLForms](HTMLForms.md) | 2 |
 | [URLTranslator](URLTranslator.md) | 15 |
@@ -73,7 +73,7 @@ Die ausgelieferten Einstellungen von `settings/site.ini`: 93 Blöcke, 807 Einste
 | [SetupSettings](SetupSettings.md) | 8 |
 | [RegionalSettings](RegionalSettings.md) | 18 |
 | [UnitSettings](UnitSettings.md) | 2 |
-| [FileSettings](FileSettings.md) | 22 |
+| [FileSettings](FileSettings.md) | 24 |
 | [PageLayoutHooks](PageLayoutHooks.md) | 1 |
 | [TemplateSettings](TemplateSettings.md) | 26 |
 | [TemplateBridgeSettings](TemplateBridgeSettings.md) | 4 |

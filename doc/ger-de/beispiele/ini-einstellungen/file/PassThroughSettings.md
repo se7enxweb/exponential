@@ -11,11 +11,6 @@ generated: exp:help:examples
 
 Der Block `[PassThroughSettings]` von `settings/file.ini`, mit 2 Einstellung(en).
 
-> Optionaler Name der Datenbanktabelle, in der Caches gespeichert werden sollen  
-> Nützlich für Staging, wenn Speichereinträge und Datenbank  
-> zwischen verschiedenen Exponential-Installationen geteilt werden, die Caches aber nicht.  
-> MetaDataTableNameCache=  
-
 Bearbeiten Sie `settings/file.ini` nie selbst: Ein Update ersetzt die Datei. Schreiben Sie die Einstellungen, die Sie ändern, in ein Override, das Vorrang vor der ausgelieferten Datei hat:
 
 - `settings/override/file.ini.append.php` für jeden Siteaccess,

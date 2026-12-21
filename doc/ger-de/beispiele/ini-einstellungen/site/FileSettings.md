@@ -3,13 +3,13 @@ title: site.ini [FileSettings]
 audience: developer, admin
 category: examples
 summary: "Die Einstellungen von [FileSettings] in site.ini: RenameBeforeDelete, RenameExpiredCaches, TemporaryDir, TemporaryPermissions, StorageDir, StorageDirPermissions, StorageFilePermissions, LogFilePermissions ..."
-keywords: Einstellung, site.ini, FileSettings, INI, setting, RenameBeforeDelete, RenameExpiredCaches, TemporaryDir, TemporaryPermissions, StorageDir, StorageDirPermissions, StorageFilePermissions, LogFilePermissions, LogFileMaxSize, LogFileRotateCount, LogFileCompress, LogFileMaxAge, DirDepth, VarDir, CacheDir, LogDir, UseGlobalLogDir, LogVarDir, CacheVarDir, ExpiryDir, INICacheDir, AllowedDeletionDirs
+keywords: Einstellung, site.ini, FileSettings, INI, setting, RenameBeforeDelete, RenameExpiredCaches, TemporaryDir, TemporaryPermissions, StorageDir, StorageDirPermissions, StorageFilePermissions, LogFilePermissions, LogFileMaxSize, LogFileRotateCount, LogFileCompress, LogFileMaxAge, DirDepth, VarDir, CacheDir, LogDir, UseGlobalLogDir, LogVarDir, CacheVarDir, ExpiryDir, ExpiryStorage, WritableDir, INICacheDir, AllowedDeletionDirs
 type: generated
 generated: exp:help:examples
 ---
 # site.ini [FileSettings]
 
-Der Block `[FileSettings]` von `settings/site.ini`, mit 22 Einstellung(en).
+Der Block `[FileSettings]` von `settings/site.ini`, mit 24 Einstellung(en).
 
 Bearbeiten Sie `settings/site.ini` nie selbst: Ein Update ersetzt die Datei. Schreiben Sie die Einstellungen, die Sie ändern, in ein Override, das Vorrang vor der ausgelieferten Datei hat:
 
@@ -363,6 +363,43 @@ Standard: leer.
 # settings/override/site.ini.append.php
 [FileSettings]
 ExpiryDir=
+*/ ?>
+```
+
+## ExpiryStorage
+
+> Ein gemeinsamer Speicher für die Ablaufzeitstempel statt expiry.php: die Klasse  
+> eines expExpiryStorage (sevenx\_valkey\_cache: sevenxValkeyExpiryStorage), für  
+> Server oder Funktionsinstanzen, die kein Dateisystem teilen. Jede Aktualisierung ist  
+> im Speicher atomar. Leer: expiry.php mit seiner Dateisperre, wie bisher.  
+
+Standard: leer.
+
+```ini
+<?php /* #?ini charset="utf-8"?
+# settings/override/site.ini.append.php
+[FileSettings]
+ExpiryStorage=
+*/ ?>
+```
+
+## WritableDir
+
+> Ein schreibgeschütztes Code-Verzeichnis (AWS Lambda, gehärtete Container, unveränderliche  
+> Images): der absolute Pfad des einen beschreibbaren Verzeichnisses, z. B. /tmp/exp. Die  
+> Umgebungsvariable EXP\_WRITABLE\_DIR hat Vorrang. Der Build (exp:build  
+> --writable-dir=<dir>) macht var/ zu einem Link auf <dir>/var und hält die Caches, die er  
+> vorbereitet hat, in var-seed/, einmal in ein leeres <dir>/var kopiert. VarDir behält seine  
+> Bedeutung. Setup-Funktionen, die Code oder Einstellungen schreiben, melden, dass sie  
+> nicht verfügbar sind. Prüfen mit exp:readonly:check. Leer: aus, wie bisher.  
+
+Standard: leer.
+
+```ini
+<?php /* #?ini charset="utf-8"?
+# settings/override/site.ini.append.php
+[FileSettings]
+WritableDir=
 */ ?>
 ```
 

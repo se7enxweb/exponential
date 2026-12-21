@@ -2,20 +2,56 @@
 title: cronjob.ini [CronjobSettings]
 audience: developer, admin
 category: examples
-summary: "The settings of [CronjobSettings] in cronjob.ini: ScriptDirectories, Scripts, ExtensionDirectories, MaxScriptExecutionTime"
-keywords: cronjob.ini, CronjobSettings, INI, setting, ScriptDirectories, Scripts, ExtensionDirectories, MaxScriptExecutionTime
+summary: "The settings of [CronjobSettings] in cronjob.ini: LockHandler, Runner, ScriptDirectories, Scripts, ExtensionDirectories, MaxScriptExecutionTime"
+keywords: cronjob.ini, CronjobSettings, INI, setting, LockHandler, Runner, ScriptDirectories, Scripts, ExtensionDirectories, MaxScriptExecutionTime
 type: generated
 generated: exp:help:examples
 ---
 # cronjob.ini [CronjobSettings]
 
-The block `[CronjobSettings]` of `settings/cronjob.ini`, with 4 setting(s).
+The block `[CronjobSettings]` of `settings/cronjob.ini`, with 6 setting(s).
 
 Never edit `settings/cronjob.ini` itself: an update replaces it. Put the settings you change in an override, which wins over the shipped file:
 
 - `settings/override/cronjob.ini.append.php` for every siteaccess,
 - `settings/siteaccess/<siteaccess>/cronjob.ini.append.php` for one siteaccess,
 - `extension/<extension>/settings/cronjob.ini.append.php` in an extension (read when the extension is active).
+
+## LockHandler
+
+> The lock of a part (#16915). mutex: a lock file per script on this host, as  
+> before. database: one lock per part in the table exp\_cron\_lock, shared by  
+> every server and function instance (made on first use). A class implementing  
+> expCronLock may be named too. A single run (runcronjobs.php <part>  
+> --time-budget=<seconds>) always takes a shared lock: exit code 0 done, 3 work  
+> remains, 4 already running, 1 failed.  
+
+Default: `mutex`.
+
+```ini
+<?php /* #?ini charset="utf-8"?
+# settings/override/cronjob.ini.append.php
+[CronjobSettings]
+LockHandler=mutex
+*/ ?>
+```
+
+## Runner
+
+> Who runs the parts. single: the call of runcronjobs.php (a crontab line or a  
+> scheduler's invocation), as before. expqueue: the call only queues the part  
+> as an expqueue job (type cronjob\_part, handler expCronPartQueueHandler) and  
+> the queue's workers run it with a time budget.  
+
+Default: `single`.
+
+```ini
+<?php /* #?ini charset="utf-8"?
+# settings/override/cronjob.ini.append.php
+[CronjobSettings]
+Runner=single
+*/ ?>
+```
 
 ## ScriptDirectories
 

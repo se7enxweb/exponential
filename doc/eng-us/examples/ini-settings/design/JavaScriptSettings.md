@@ -39,8 +39,9 @@ JavaScriptList[]
 > Same as above for frontend designs  
 > Swaps the placeholders of image aliases that are still being made for the real images (image.ini \[AliasSettings\]  
 > SwapScript); does nothing on a page without placeholders.  
+> Direct uploads to the bucket of the S3 DFS backend (file.ini \[eZDFSS3Settings\] PresignedUploads); inert while off  
 
-Default: a list of 1: `exp_image_swap.js`.
+Default: a list of 2: `exp_image_swap.js`, `exp_direct_upload.js`.
 
 ```ini
 <?php /* #?ini charset="utf-8"?
@@ -49,6 +50,7 @@ Default: a list of 1: `exp_image_swap.js`.
 # an empty "FrontendJavaScriptList[]" first replaces the shipped list; without it the items are added
 FrontendJavaScriptList[]
 FrontendJavaScriptList[]=exp_image_swap.js
+FrontendJavaScriptList[]=exp_direct_upload.js
 */ ?>
 ```
 
@@ -57,10 +59,11 @@ FrontendJavaScriptList[]=exp_image_swap.js
 > Same as above for backend (admin) designs. These scripts are on every admin page and run without jQuery: admin4  
 > and admin4l load no jQuery on every page. A template whose scripts need jQuery or Exponential UI (exp::\*) requests  
 > them itself with ezscript\_require, outside any cache-block (doc/eng-us/features/6.0/jquery4-and-yui-removal.md).  
+> Direct uploads to the bucket of the S3 DFS backend (file.ini \[eZDFSS3Settings\] PresignedUploads); inert while off  
 > leftmenu\_widthcontrol.js is the column grip of design/admin, whose page\_leftmenu.tpl loads it itself; admin4 has  
 > its own in ezadmin\_menubar.js and does not ship the file. Do not add it here.  
 
-Default: a list of 5: `tools/ezjsselection.js`, `lib/ezjslibimagepreloader.js`, `popupmenu/ezpopupmenu.js`, `contentstructuremenu_dynamic.js`, `ezadmin_menubar.js`.
+Default: a list of 6: `tools/ezjsselection.js`, `exp_direct_upload.js`, `lib/ezjslibimagepreloader.js`, `popupmenu/ezpopupmenu.js`, `contentstructuremenu_dynamic.js`, `ezadmin_menubar.js`.
 
 ```ini
 <?php /* #?ini charset="utf-8"?
@@ -69,6 +72,7 @@ Default: a list of 5: `tools/ezjsselection.js`, `lib/ezjslibimagepreloader.js`, 
 # an empty "BackendJavaScriptList[]" first replaces the shipped list; without it the items are added
 BackendJavaScriptList[]
 BackendJavaScriptList[]=tools/ezjsselection.js
+BackendJavaScriptList[]=exp_direct_upload.js
 BackendJavaScriptList[]=lib/ezjslibimagepreloader.js
 BackendJavaScriptList[]=popupmenu/ezpopupmenu.js
 BackendJavaScriptList[]=contentstructuremenu_dynamic.js

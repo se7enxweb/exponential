@@ -1,0 +1,550 @@
+{
+    "command:expapicontractcheck --current": {
+        "en": "compare with this OpenAPI document instead of the contract of the siteaccess",
+        "de": "mit diesem OpenAPI-Dokument vergleichen statt mit dem Vertrag des Siteaccess"
+    },
+    "command:expapiopenapiexport --extended": {
+        "en": "the extended document: the core document and every feature set",
+        "de": "das erweiterte Dokument: das Kerndokument und jedes Feature-Set"
+    },
+    "command:expbuild": {
+        "en": "Prepare an installation for a read-only code directory: autoloads, INI and template caches, translations, packed assets, the writable link",
+        "de": "Eine Installation für ein schreibgeschütztes Code-Verzeichnis vorbereiten: Autoloads, INI- und Template-Caches, Übersetzungen, gepackte Assets, der beschreibbare Link"
+    },
+    "command:expbuild --dry-run": {
+        "en": "List the steps and siteaccesses, change nothing",
+        "de": "Die Schritte und Siteaccesses auflisten, nichts ändern"
+    },
+    "command:expbuild --image-aliases": {
+        "en": "Also generate the image aliases of every stored image",
+        "de": "Auch die Bildaliase jedes gespeicherten Bildes erzeugen"
+    },
+    "command:expbuild --only": {
+        "en": "Run only these steps, comma separated",
+        "de": "Nur diese Schritte ausführen, durch Kommas getrennt"
+    },
+    "command:expbuild --siteaccess-list": {
+        "en": "Siteaccesses to build, comma separated (default: AvailableSiteAccessList)",
+        "de": "Zu erstellende Siteaccesses, durch Kommas getrennt (Standard: AvailableSiteAccessList)"
+    },
+    "command:expbuild --skip": {
+        "en": "Skip these steps, comma separated",
+        "de": "Diese Schritte überspringen, durch Kommas getrennt"
+    },
+    "command:expbuild --step": {
+        "en": "Internal: one step for the siteaccess of --siteaccess (run in a process of its own)",
+        "de": "Intern: ein Schritt für den Siteaccess von --siteaccess (läuft in einem eigenen Prozess)"
+    },
+    "command:expbuild --writable-dir": {
+        "en": "The writable directory at runtime (EXP_WRITABLE_DIR): var/ becomes a link to <dir>/var",
+        "de": "Das beschreibbare Verzeichnis zur Laufzeit (EXP_WRITABLE_DIR): var/ wird ein Link auf <dir>/var"
+    },
+    "command:expclusters3check": {
+        "en": "Check the S3 DFS backend: settings, bucket access (write, read, list, delete a test object), orphans",
+        "de": "Das S3-DFS-Backend prüfen: Einstellungen, Bucket-Zugriff (ein Testobjekt schreiben, lesen, auflisten, löschen), verwaiste Objekte"
+    },
+    "command:expclusters3check --delete-orphans": {
+        "en": "With --orphans: delete the listed objects",
+        "de": "Mit --orphans: die aufgelisteten Objekte löschen"
+    },
+    "command:expclusters3check --limit": {
+        "en": "With --orphans: stop after this many orphans (--limit=1000)",
+        "de": "Mit --orphans: nach so vielen verwaisten Objekten anhalten (--limit=1000)"
+    },
+    "command:expclusters3check --orphans": {
+        "en": "List objects below the prefix without a metadata row (reads the whole prefix)",
+        "de": "Objekte unterhalb des Präfixes ohne Metadatenzeile auflisten (liest das ganze Präfix)"
+    },
+    "command:expclusters3migrate": {
+        "en": "Copy the files of the cluster metadata from the DFS share (NFS or local) into the S3 bucket; resumable",
+        "de": "Die Dateien der Cluster-Metadaten von der DFS-Freigabe (NFS oder lokal) in den S3-Bucket kopieren; fortsetzbar"
+    },
+    "command:expclusters3migrate --dry-run": {
+        "en": "List what would be copied; write nothing",
+        "de": "Auflisten, was kopiert würde; nichts schreiben"
+    },
+    "command:expclusters3migrate --from-mount": {
+        "en": "The share to copy from (--from-mount=/mnt/nfs); default: file.ini MountPointPath",
+        "de": "Die Freigabe, von der kopiert wird (--from-mount=/mnt/nfs); Standard: file.ini MountPointPath"
+    },
+    "command:expclusters3migrate --path": {
+        "en": "Only names starting with this path (--path=var/site/storage)",
+        "de": "Nur Namen, die mit diesem Pfad beginnen (--path=var/site/storage)"
+    },
+    "command:expencryption": {
+        "en": "The kernel's encryption system: status, self-test, keys, encrypt and decrypt (stdin to stdout), encrypting the existing values of an attribute",
+        "de": "Das Verschlüsselungssystem des Kernels: Status, Selbsttest, Schlüssel, Ver- und Entschlüsseln (stdin nach stdout), Verschlüsseln der vorhandenen Werte eines Attributs"
+    },
+    "command:expencryption --apply": {
+        "en": "reencrypt: write (without it: count only)",
+        "de": "reencrypt: schreiben (ohne die Option: nur zählen)"
+    },
+    "command:expencryption --batch": {
+        "en": "reencrypt: values per batch (default encryption.ini BatchSize)",
+        "de": "reencrypt: Werte pro Stapel (Standard encryption.ini BatchSize)"
+    },
+    "command:expencryption --class-attribute": {
+        "en": "reencrypt: the class attribute whose stored values are rewritten",
+        "de": "reencrypt: das Klassenattribut, dessen gespeicherte Werte neu geschrieben werden"
+    },
+    "command:expencryption --context": {
+        "en": "encrypt/decrypt: the context bound into the value (cca:<class attribute id> for content)",
+        "de": "encrypt/decrypt: der in den Wert eingebundene Kontext (cca:<class attribute id> für Inhalte)"
+    },
+    "command:expencryption --driver": {
+        "en": "keys:generate: the driver (default: encryption.ini DefaultDriver)",
+        "de": "keys:generate: der Treiber (Standard: encryption.ini DefaultDriver)"
+    },
+    "command:expencryption --email": {
+        "en": "shop:anonymize, shop:export: the customer's e-mail address",
+        "de": "shop:anonymize, shop:export: die E-Mail-Adresse des Kunden"
+    },
+    "command:expencryption --key": {
+        "en": "encrypt: the key id (default: the site key)",
+        "de": "encrypt: die Schlüssel-ID (Standard: der Website-Schlüssel)"
+    },
+    "command:expencryption --kind": {
+        "en": "keys:generate: secret (default), box (encrypt-only key pair) or sign",
+        "de": "keys:generate: secret (Standard), box (Schlüsselpaar nur zum Verschlüsseln) oder sign"
+    },
+    "command:expencryption --label": {
+        "en": "keys:generate: a label for the key",
+        "de": "keys:generate: eine Bezeichnung für den Schlüssel"
+    },
+    "command:expencryption --owner": {
+        "en": "keys:import: whose key it is (user:<id>, form:<id>)",
+        "de": "keys:import: wem der Schlüssel gehört (user:<id>, form:<id>)"
+    },
+    "command:expencryption --shop": {
+        "en": "shop:*: the shop siteaccess",
+        "de": "shop:*: der Shop-Siteaccess"
+    },
+    "command:expencryption --user": {
+        "en": "shop:anonymize: the customer's user id",
+        "de": "shop:anonymize: die Benutzer-ID des Kunden"
+    },
+    "command:expgraphqlkeys --key-class": {
+        "en": "the only content classes the new key reaches, identifiers, comma separated (default: every class its owner may read)",
+        "de": "die einzigen Inhaltsklassen, die der neue Schlüssel erreicht, Bezeichner, durch Kommas getrennt (Standard: jede Klasse, die sein Besitzer lesen darf)"
+    },
+    "command:expgraphqlkeys --key-section": {
+        "en": "the only sections the new key reaches, ids, comma separated (default: every section its owner may read)",
+        "de": "die einzigen Sektionen, die der neue Schlüssel erreicht, IDs, durch Kommas getrennt (Standard: jede Sektion, die sein Besitzer lesen darf)"
+    },
+    "command:expoauthclient": {
+        "en": "Register and list OAuth clients: public clients for mobile, desktop and browser applications (PKCE, no secret) and confidential ones, with several redirect URIs",
+        "de": "OAuth-Clients registrieren und auflisten: öffentliche Clients für Mobil-, Desktop- und Browser-Anwendungen (PKCE, kein Geheimnis) und vertrauliche, mit mehreren Weiterleitungs-URIs"
+    },
+    "command:expoauthclient --client-id": {
+        "en": "create: a fixed client identifier (3 to 64 of A-Z a-z 0-9 . _ -); random without it",
+        "de": "create: ein fester Client-Bezeichner (3 bis 64 Zeichen aus A-Z a-z 0-9 . _ -); ohne die Option zufällig"
+    },
+    "command:expoauthclient --description": {
+        "en": "create: a description",
+        "de": "create: eine Beschreibung"
+    },
+    "command:expoauthclient --name": {
+        "en": "create: the name users see when the application asks for authorization",
+        "de": "create: der Name, den Benutzer sehen, wenn die Anwendung um Autorisierung bittet"
+    },
+    "command:expoauthclient --owner": {
+        "en": "create: the user ID of the owner (default: the administrator, 14)",
+        "de": "create: die Benutzer-ID des Besitzers (Standard: der Administrator, 14)"
+    },
+    "command:expoauthclient --public": {
+        "en": "create: a public client, without a secret (PKCE with S256)",
+        "de": "create: ein öffentlicher Client, ohne Geheimnis (PKCE mit S256)"
+    },
+    "command:expoauthclient --redirect-uri": {
+        "en": "create, redirect-uris: a redirect URI; may be repeated",
+        "de": "create, redirect-uris: eine Weiterleitungs-URI; kann wiederholt werden"
+    },
+    "command:expoauthkeys": {
+        "en": "The keys OpenID Connect signs ID tokens with: list them, rotate the active key (the old one stays published for the grace period) or remove expired ones; a dry run unless --apply",
+        "de": "Die Schlüssel, mit denen OpenID Connect ID-Tokens signiert: sie auflisten, den aktiven Schlüssel rotieren (der alte bleibt für die Übergangsfrist veröffentlicht) oder abgelaufene entfernen; ein Probelauf ohne --apply"
+    },
+    "command:expoauthkeys --alg": {
+        "en": "the algorithm of --rotate: RS256 or ES256 (default: [OpenIDConnectSettings] SigningAlgorithm)",
+        "de": "der Algorithmus von --rotate: RS256 oder ES256 (Standard: [OpenIDConnectSettings] SigningAlgorithm)"
+    },
+    "command:expoauthkeys --purge": {
+        "en": "remove the keys whose grace period is over",
+        "de": "die Schlüssel entfernen, deren Übergangsfrist vorbei ist"
+    },
+    "command:expoauthkeys --rotate": {
+        "en": "make a new key and retire the active one",
+        "de": "einen neuen Schlüssel anlegen und den aktiven außer Dienst stellen"
+    },
+    "command:expreadonlycheck": {
+        "en": "List every path the kernel writes to that is not inside the writable directory of a read-only installation",
+        "de": "Jeden Pfad auflisten, in den der Kernel schreibt und der nicht im beschreibbaren Verzeichnis einer schreibgeschützten Installation liegt"
+    },
+    "command:expreadonlycheck --siteaccess-list": {
+        "en": "Siteaccesses to check, comma separated (default: AvailableSiteAccessList)",
+        "de": "Zu prüfende Siteaccesses, durch Kommas getrennt (Standard: AvailableSiteAccessList)"
+    },
+    "command:expreadonlycheck --step-one": {
+        "en": "Internal: check the siteaccess of --siteaccess only",
+        "de": "Intern: nur den Siteaccess von --siteaccess prüfen"
+    },
+    "cronjob:directuploadcleanup.php": {
+        "en": "Remove direct uploads to the bucket that no form took within a day",
+        "de": "Direkte Uploads in den Bucket entfernen, die innerhalb eines Tages kein Formular übernommen hat"
+    },
+    "cronjob:directuploadcleanup.php docblock": {
+        "en": "The code of cronjobs/directuploadcleanup.php: staging objects of direct uploads (expDirectUpload) older than one day\nare removed from the bucket. Nothing while direct uploads are off. Redmine #16915.",
+        "de": "Der Code von cronjobs/directuploadcleanup.php: Staging-Objekte direkter Uploads (expDirectUpload), die älter als ein Tag\nsind, werden aus dem Bucket entfernt. Nichts, solange direkte Uploads ausgeschaltet sind. Redmine #16915."
+    },
+    "ini:settings/content.ini [AdminPreviewSettings] AttributeTemplates": {
+        "en": "A list of templates to include after the label of every field in the default full view of the admin designs\n(node/view/admin_preview.tpl of admin4 and admin), with the field as $attribute and the node as $node: the\ncounterpart of [EditSettings] AttributeTemplates[] for marks an extension shows beside a stored value. The\nclass-specific admin_preview overrides include the list after each field they show (parts/admin_preview_marks.tpl);\nan override of your own does the same. The templates are named\nwithout \"design:\" and found through the design of the siteaccess. The list is read when a template is compiled:\nafter a change, clear the template cache (php bin/php/ezcache.php --clear-id=template).\nAttributeTemplates[]=content/view/myextension_attribute.tpl",
+        "de": "Eine Liste von Templates, die in der Standard-Vollansicht der Admin-Designs nach der Beschriftung jedes Feldes eingebunden werden\n(node/view/admin_preview.tpl von admin4 und admin), mit dem Feld als $attribute und dem Knoten als $node: das\nGegenstück zu [EditSettings] AttributeTemplates[] für Markierungen, die eine Erweiterung neben einem gespeicherten Wert zeigt. Die\nklassenspezifischen admin_preview-Overrides binden die Liste nach jedem Feld ein, das sie zeigen (parts/admin_preview_marks.tpl);\nein eigenes Override tut dasselbe. Die Templates werden\nohne \"design:\" benannt und über das Design des Siteaccess gefunden. Die Liste wird gelesen, wenn ein Template kompiliert wird:\nLeeren Sie nach einer Änderung den Template-Cache (php bin/php/ezcache.php --clear-id=template).\nAttributeTemplates[]=content/view/myextension_attribute.tpl"
+    },
+    "ini:settings/content.ini [HistorySettings] VersionRowTemplates": {
+        "en": "A list of templates to include in each row of the version list of the admin4 design (content/history.tpl), inside\nthe row's badge list, with the row as $row, the object as $object and the version numbers shown on the page as\n$versions: an extension shows a badge of its own beside the status (one <li class=\"a4-badge ...\"> per badge, escaped\nby the template). $versions lets the template look all rows of the page up at once. The templates are named without\n\"design:\" and found through the design of the siteaccess. The list is read when a template is compiled: after a\nchange, clear the template cache (php bin/php/ezcache.php --clear-id=template).\nVersionRowTemplates[]=content/history/myextension_badge.tpl",
+        "de": "Eine Liste von Templates, die in jeder Zeile der Versionsliste des Designs admin4 (content/history.tpl) eingebunden werden, innerhalb\nder Badge-Liste der Zeile, mit der Zeile als $row, dem Objekt als $object und den auf der Seite gezeigten Versionsnummern als\n$versions: Eine Erweiterung zeigt neben dem Status ein eigenes Badge (ein <li class=\"a4-badge ...\"> pro Badge, vom\nTemplate maskiert). Mit $versions kann das Template alle Zeilen der Seite auf einmal nachschlagen. Die Templates werden ohne\n\"design:\" benannt und über das Design des Siteaccess gefunden. Die Liste wird gelesen, wenn ein Template kompiliert wird: Leeren Sie nach einer\nÄnderung den Template-Cache (php bin/php/ezcache.php --clear-id=template).\nVersionRowTemplates[]=content/history/myextension_badge.tpl"
+    },
+    "ini:settings/cronjob.ini [CronjobPart-infrequent] Scripts": {
+        "en": "Direct uploads to the bucket never taken by a form (file.ini [eZDFSS3Settings] PresignedUploads; nothing while off)\nE-mail preferences retention (mailpreferences.ini [ConsentSettings], [SuppressionSettings])\nSigned-in sessions: expired ones end, ended ones go after site.ini [UserSessionSettings] RetentionDays\nAccount deletion requests of the API set account whose cooling-off period is over (rest.ini [AccountApiSettings]\nSelfDeletion; nothing while it is disabled, the default; doc/eng-us/headless/accounts.md)\nAlerts for saved searches of the API set search: new hits become a user notification (rest.ini [SearchApiSettings]\nSavedSearchAlerts; nothing while it is disabled, the default; doc/eng-us/headless/search.md)\nUser audit log: rows go after audit.ini [UserAuditSettings] RetentionDays (doc/eng-us/features/6.0/user-audit.md)\nHelp maintained as content: old answers to \"Was this helpful?\" go after exphelp.ini [ContentSettings] FeedbackKeepDays,\nand with DitaHistoryDirectory set the DITA export of the help is recorded in git (doc/eng-us/features/6.0/help-content.md)",
+        "de": "Direkte Uploads in den Bucket, die nie von einem Formular übernommen wurden (file.ini [eZDFSS3Settings] PresignedUploads; nichts, solange aus)\nAufbewahrung der E-Mail-Einstellungen (mailpreferences.ini [ConsentSettings], [SuppressionSettings])\nAngemeldete Sitzungen: Abgelaufene enden, beendete werden nach site.ini [UserSessionSettings] RetentionDays entfernt\nKontolöschungsanfragen des API-Sets account, deren Bedenkzeit vorbei ist (rest.ini [AccountApiSettings]\nSelfDeletion; nichts, solange es deaktiviert ist, der Standard; doc/eng-us/headless/accounts.md)\nBenachrichtigungen für gespeicherte Suchen des API-Sets search: Neue Treffer werden zu einer Benutzerbenachrichtigung (rest.ini [SearchApiSettings]\nSavedSearchAlerts; nichts, solange es deaktiviert ist, der Standard; doc/eng-us/headless/search.md)\nBenutzer-Audit-Log: Zeilen werden nach audit.ini [UserAuditSettings] RetentionDays entfernt (doc/eng-us/features/6.0/user-audit.md)\nAls Inhalt gepflegte Hilfe: Alte Antworten auf \"War das hilfreich?\" werden nach exphelp.ini [ContentSettings] FeedbackKeepDays entfernt,\nund mit gesetztem DitaHistoryDirectory wird der DITA-Export der Hilfe in git festgehalten (doc/eng-us/features/6.0/help-content.md)"
+    },
+    "ini:settings/cronjob.ini [CronjobSettings] LockHandler": {
+        "en": "The lock of a part (#16915). mutex: a lock file per script on this host, as\nbefore. database: one lock per part in the table exp_cron_lock, shared by\nevery server and function instance (made on first use). A class implementing\nexpCronLock may be named too. A single run (runcronjobs.php <part>\n--time-budget=<seconds>) always takes a shared lock: exit code 0 done, 3 work\nremains, 4 already running, 1 failed.",
+        "de": "Die Sperre eines Teils (#16915). mutex: eine Sperrdatei pro Skript auf diesem Host, wie\nbisher. database: eine Sperre pro Teil in der Tabelle exp_cron_lock, gemeinsam für\njeden Server und jede Funktionsinstanz (beim ersten Gebrauch angelegt). Auch eine Klasse, die\nexpCronLock implementiert, kann genannt werden. Ein einzelner Lauf (runcronjobs.php <part>\n--time-budget=<seconds>) nimmt immer eine gemeinsame Sperre: Exit-Code 0 fertig, 3 Arbeit\nbleibt, 4 läuft bereits, 1 fehlgeschlagen."
+    },
+    "ini:settings/cronjob.ini [CronjobSettings] Runner": {
+        "en": "Who runs the parts. single: the call of runcronjobs.php (a crontab line or a\nscheduler's invocation), as before. expqueue: the call only queues the part\nas an expqueue job (type cronjob_part, handler expCronPartQueueHandler) and\nthe queue's workers run it with a time budget.",
+        "de": "Wer die Teile ausführt. single: der Aufruf von runcronjobs.php (eine Crontab-Zeile oder der\nAufruf eines Schedulers), wie bisher. expqueue: Der Aufruf stellt den Teil nur\nals expqueue-Job ein (Typ cronjob_part, Handler expCronPartQueueHandler), und\ndie Worker der Warteschlange führen ihn mit einem Zeitbudget aus."
+    },
+    "ini:settings/design.ini [JavaScriptSettings] BackendJavaScriptList": {
+        "en": "Same as above for backend (admin) designs. These scripts are on every admin page and run without jQuery: admin4\nand admin4l load no jQuery on every page. A template whose scripts need jQuery or Exponential UI (exp::*) requests\nthem itself with ezscript_require, outside any cache-block (doc/eng-us/features/6.0/jquery4-and-yui-removal.md).\nDirect uploads to the bucket of the S3 DFS backend (file.ini [eZDFSS3Settings] PresignedUploads); inert while off\nleftmenu_widthcontrol.js is the column grip of design/admin, whose page_leftmenu.tpl loads it itself; admin4 has\nits own in ezadmin_menubar.js and does not ship the file. Do not add it here.",
+        "de": "Wie oben für Backend-Designs (Admin). Diese Skripte sind auf jeder Admin-Seite und laufen ohne jQuery: admin4\nund admin4l laden jQuery nicht auf jeder Seite. Ein Template, dessen Skripte jQuery oder Exponential UI (exp::*) brauchen, fordert\nsie selbst mit ezscript_require an, außerhalb jedes cache-block (doc/eng-us/features/6.0/jquery4-and-yui-removal.md).\nDirekte Uploads in den Bucket des S3-DFS-Backends (file.ini [eZDFSS3Settings] PresignedUploads); wirkungslos, solange aus\nleftmenu_widthcontrol.js ist der Spaltengriff von design/admin, dessen page_leftmenu.tpl ihn selbst lädt; admin4 hat\nseinen eigenen in ezadmin_menubar.js und liefert die Datei nicht mit. Fügen Sie sie hier nicht hinzu."
+    },
+    "ini:settings/design.ini [JavaScriptSettings] FrontendJavaScriptList": {
+        "en": "JavaScriptList[]=tools/ezjsselection.js\nSame as above for frontend designs\nSwaps the placeholders of image aliases that are still being made for the real images (image.ini [AliasSettings]\nSwapScript); does nothing on a page without placeholders.\nDirect uploads to the bucket of the S3 DFS backend (file.ini [eZDFSS3Settings] PresignedUploads); inert while off",
+        "de": "JavaScriptList[]=tools/ezjsselection.js\nWie oben für Frontend-Designs\nErsetzt die Platzhalter von Bildaliasen, die noch erzeugt werden, durch die echten Bilder (image.ini [AliasSettings]\nSwapScript); tut nichts auf einer Seite ohne Platzhalter.\nDirekte Uploads in den Bucket des S3-DFS-Backends (file.ini [eZDFSS3Settings] PresignedUploads); wirkungslos, solange aus"
+    },
+    "ini:settings/encryption.ini": {
+        "en": "The kernel's encryption system, expEncryption (doc/eng-us/guides/encryption). It protects content attributes (the\n\"Encrypt\" checkbox of a class attribute), and with the later parts form submissions, outgoing mail and files.\nPolicies: encryption/decrypt (limitations Class, Section, Subtree), encryption/manage, encryption/userkeys,\nencryption/audit. Command line: ./console exp:encryption:status, exp:encryption:selftest, exp:encryption:keys:*.\n\nKeys: what a key is and its public part are in the table exp_encryption_key; its secret part is in the kernel's\nsecret store (secrets.ini, Setup > Secrets), encrypted with the store's key, which every node holds and the database\ndoes not. Losing the secret store's key (EXP_SECRET_KEY or var/secrets/exp_secret.key) loses every encrypted value:\nback it up with the database.",
+        "de": "Das Verschlüsselungssystem des Kernels, expEncryption (doc/eng-us/guides/encryption). Es schützt Inhaltsattribute (die\nCheckbox \"Encrypt\" eines Klassenattributs) und mit den späteren Teilen Formulareinsendungen, ausgehende E-Mails und Dateien.\nRichtlinien: encryption/decrypt (Einschränkungen Class, Section, Subtree), encryption/manage, encryption/userkeys,\nencryption/audit. Kommandozeile: ./console exp:encryption:status, exp:encryption:selftest, exp:encryption:keys:*.\n\nSchlüssel: Was ein Schlüssel ist und sein öffentlicher Teil stehen in der Tabelle exp_encryption_key; sein geheimer Teil liegt im\nGeheimnisspeicher des Kernels (secrets.ini, Setup > Secrets), verschlüsselt mit dem Schlüssel des Speichers, den jeder Knoten hat und die Datenbank\nnicht. Geht der Schlüssel des Geheimnisspeichers verloren (EXP_SECRET_KEY oder var/secrets/exp_secret.key), ist jeder verschlüsselte Wert verloren:\nSichern Sie ihn zusammen mit der Datenbank."
+    },
+    "ini:settings/encryption.ini [AuditSettings] Decrypt": {
+        "en": "Decryption: summary (one record per request), each (one per value), off",
+        "de": "Entschlüsselung: summary (ein Eintrag pro Anfrage), each (einer pro Wert), off"
+    },
+    "ini:settings/encryption.ini [AuditSettings] Log": {
+        "en": "The log file in var/log (rotated like every log); disabled: none",
+        "de": "Die Logdatei in var/log (rotiert wie jedes Log); disabled: keine"
+    },
+    "ini:settings/encryption.ini [AuditSettings] Table": {
+        "en": "The table exp_encryption_audit; disabled: none",
+        "de": "Die Tabelle exp_encryption_audit; disabled: keine"
+    },
+    "ini:settings/encryption.ini [ContentSettings] DefaultSearchMode": {
+        "en": "What the search index gets of a newly encrypted attribute: none, blind (exact match by an HMAC), plain (the value)",
+        "de": "Was der Suchindex von einem neu verschlüsselten Attribut erhält: none, blind (exakte Übereinstimmung über einen HMAC), plain (der Wert)"
+    },
+    "ini:settings/encryption.ini [ContentSettings] StringBackedDatatypes": {
+        "en": "Datatypes that keep a plain string in data_text: the \"Encrypt\" checkbox works for them without datatype code",
+        "de": "Datentypen, die einen einfachen String in data_text halten: Die Checkbox \"Encrypt\" funktioniert für sie ohne Datentyp-Code"
+    },
+    "ini:settings/encryption.ini [DriverSettings] DriverList": {
+        "en": "The drivers; an extension adds its own here (its class implements expEncryptionDriver)",
+        "de": "Die Treiber; eine Erweiterung fügt hier ihren eigenen hinzu (ihre Klasse implementiert expEncryptionDriver)"
+    },
+    "ini:settings/encryption.ini [EncryptionSettings] AutoCreateSiteKey": {
+        "en": "The first encryption without a key makes the site key (sodium) in the secret store, with a notice to back the\nstore's key up. disabled: encryption fails until a key is made (./console exp:encryption:keys:generate)",
+        "de": "Die erste Verschlüsselung ohne Schlüssel legt den Website-Schlüssel (sodium) im Geheimnisspeicher an, mit einem Hinweis, den\nSchlüssel des Speichers zu sichern. disabled: Die Verschlüsselung schlägt fehl, bis ein Schlüssel angelegt ist (./console exp:encryption:keys:generate)"
+    },
+    "ini:settings/encryption.ini [EncryptionSettings] CacheMode": {
+        "en": "A page that shows a decrypted value: never (no cache keeps it: no view cache, Cache-Control: private, no-store,\nexphttpcache, Velocity, LiteSpeed and Varnish skip it), private (the browser only), normal (as any page)",
+        "de": "Eine Seite, die einen entschlüsselten Wert zeigt: never (kein Cache hält sie: kein View-Cache, Cache-Control: private, no-store,\nexphttpcache, Velocity, LiteSpeed und Varnish lassen sie aus), private (nur der Browser), normal (wie jede Seite)"
+    },
+    "ini:settings/encryption.ini [EncryptionSettings] DecryptMode": {
+        "en": "Who decrypts: server (the server holds the keys and decrypts by policy), recipients (values are encrypted to the\nrecipients' public keys only, the server cannot read them), choice (per use). The later parts add recipients/choice.",
+        "de": "Wer entschlüsselt: server (der Server hält die Schlüssel und entschlüsselt nach Richtlinie), recipients (Werte werden nur für die\nöffentlichen Schlüssel der Empfänger verschlüsselt, der Server kann sie nicht lesen), choice (je Verwendung). Die späteren Teile fügen recipients/choice hinzu."
+    },
+    "ini:settings/encryption.ini [EncryptionSettings] DefaultDriver": {
+        "en": "The driver of new values and of the site key",
+        "de": "Der Treiber neuer Werte und des Website-Schlüssels"
+    },
+    "ini:settings/encryption.ini [EncryptionSettings] Enabled": {
+        "en": "disabled: nothing new is encrypted (stored envelopes are still read)",
+        "de": "disabled: Nichts Neues wird verschlüsselt (gespeicherte Umschläge werden weiterhin gelesen)"
+    },
+    "ini:settings/encryption.ini [KeySettings] KeyringDirectory": {
+        "en": "The directory of the drivers that keep key files (GnuPG's home): relative to the installation or absolute, never in\na path the web server serves",
+        "de": "Das Verzeichnis der Treiber, die Schlüsseldateien halten (das Home-Verzeichnis von GnuPG): relativ zur Installation oder absolut, nie in\neinem Pfad, den der Webserver ausliefert"
+    },
+    "ini:settings/encryption.ini [KeySettings] KmsProvider": {
+        "en": "A KMS/HSM that wraps the secret parts of new keys (a class implementing expEncryptionKmsProvider), e.g.\nexpEncryptionKmsCommandProvider with [KmsCommandSettings]; empty: the secret store alone",
+        "de": "Ein KMS/HSM, das die geheimen Teile neuer Schlüssel umhüllt (eine Klasse, die expEncryptionKmsProvider implementiert), z. B.\nexpEncryptionKmsCommandProvider mit [KmsCommandSettings]; leer: der Geheimnisspeicher allein"
+    },
+    "ini:settings/encryption.ini [KeySettings] RecoveryKey": {
+        "en": "Escrow (off by default; read the guide first): the id of a sodium key pair or public key whose secret part is kept\nOFFLINE by the owner. Every new key's secret part is also kept sealed to it, so a lost secret store key can be\nrecovered (./console exp:encryption:keys:recover). Whoever holds the recovery key can read everything.",
+        "de": "Treuhand (standardmäßig aus; lesen Sie zuerst die Anleitung): die ID eines sodium-Schlüsselpaars oder öffentlichen Schlüssels, dessen geheimer Teil\nOFFLINE beim Besitzer verwahrt wird. Der geheime Teil jedes neuen Schlüssels wird zusätzlich für ihn versiegelt aufbewahrt, sodass ein verlorener Schlüssel\ndes Geheimnisspeichers wiederhergestellt werden kann (./console exp:encryption:keys:recover). Wer den Wiederherstellungsschlüssel hat, kann alles lesen."
+    },
+    "ini:settings/encryption.ini [KmsCommandSettings] WrapCommand": {
+        "en": "expEncryptionKmsCommandProvider: argument lists of the commands that wrap and unwrap (stdin to stdout, base64 of the\nsecret part); {key} is the key id",
+        "de": "expEncryptionKmsCommandProvider: Argumentlisten der Befehle, die umhüllen und auspacken (stdin nach stdout, base64 des\ngeheimen Teils); {key} ist die Schlüssel-ID"
+    },
+    "ini:settings/encryption.ini [MailSettings] Format": {
+        "en": "Encrypted mail: pgpmime (OpenPGP, RFC 3156) or smime (X.509 certificates, CMS)",
+        "de": "Verschlüsselte E-Mail: pgpmime (OpenPGP, RFC 3156) oder smime (X.509-Zertifikate, CMS)"
+    },
+    "ini:settings/encryption.ini [MailSettings] MissingKeyFallback": {
+        "en": "A mail that leaves the site with encrypted values (the mail of a form submission) when its recipients have no key:\nnotice (a notice and a link to read them after signing in), plain (the values), refuse (nothing)",
+        "de": "Eine E-Mail, die die Website mit verschlüsselten Werten verlässt (die E-Mail einer Formulareinsendung), wenn ihre Empfänger keinen Schlüssel haben:\nnotice (ein Hinweis und ein Link, um sie nach der Anmeldung zu lesen), plain (die Werte), refuse (nichts)"
+    },
+    "ini:settings/encryption.ini [MailSettings] RecipientKeys": {
+        "en": "Keys of receivers who are no users (or whose key is not in their profile): RecipientKeys[<e-mail>]=<key id>",
+        "de": "Schlüssel von Empfängern, die keine Benutzer sind (oder deren Schlüssel nicht in ihrem Profil steht): RecipientKeys[<e-mail>]=<key id>"
+    },
+    "ini:settings/encryption.ini [OpenPGPSettings] Binary": {
+        "en": "gpg (GnuPG 2.1 or later): a name looked up on the PATH, or a full path; Gpg4win on Windows. Not found: the PATH.",
+        "de": "gpg (GnuPG 2.1 oder neuer): ein Name, der im PATH gesucht wird, oder ein vollständiger Pfad; Gpg4win unter Windows. Nicht gefunden: der PATH."
+    },
+    "ini:settings/encryption.ini [OpenPGPSettings] KeyAlgorithm": {
+        "en": "New keys: an Ed25519 primary key (sign) with a Curve25519 subkey (encrypt)",
+        "de": "Neue Schlüssel: ein Ed25519-Primärschlüssel (signieren) mit einem Curve25519-Unterschlüssel (verschlüsseln)"
+    },
+    "ini:settings/encryption.ini [PerformanceSettings] BatchSize": {
+        "en": "Values per batch of the re-encryption",
+        "de": "Werte pro Stapel der Neuverschlüsselung"
+    },
+    "ini:settings/encryption.ini [PerformanceSettings] RequestCache": {
+        "en": "Decrypted values kept in memory for the request (never on disk)",
+        "de": "Entschlüsselte Werte, die für die Anfrage im Speicher gehalten werden (nie auf der Festplatte)"
+    },
+    "ini:settings/encryption.ini [PerformanceSettings] SyncLimit": {
+        "en": "Without expqueue, a class store rewrites at most this many values at once; more wait for\n./console exp:encryption:reencrypt (an audit record \"pending\" says so)",
+        "de": "Ohne expqueue schreibt das Speichern einer Klasse höchstens so viele Werte auf einmal neu; weitere warten auf\n./console exp:encryption:reencrypt (ein Audit-Eintrag \"pending\" sagt das)"
+    },
+    "ini:settings/encryption.ini [SSHSettings] OpenSSLBinary": {
+        "en": "ssh-rsa recipients (RSA-OAEP with SHA-256) need the openssl binary; ssh-ed25519 and signatures need nothing",
+        "de": "ssh-rsa-Empfänger (RSA-OAEP mit SHA-256) brauchen das Programm openssl; ssh-ed25519 und Signaturen brauchen nichts"
+    },
+    "ini:settings/encryption.ini [SearchSettings] BlindIndexLength": {
+        "en": "Hex characters of a blind index token (8 to 64)",
+        "de": "Hex-Zeichen eines Blind-Index-Tokens (8 bis 64)"
+    },
+    "ini:settings/encryption.ini [SodiumSettings] Algorithm": {
+        "en": "xchacha20poly1305 (secret key), sealedbox-x25519 (to a public key), ed25519 (signatures)",
+        "de": "xchacha20poly1305 (geheimer Schlüssel), sealedbox-x25519 (an einen öffentlichen Schlüssel), ed25519 (Signaturen)"
+    },
+    "ini:settings/encryption.ini [X509Settings] KeyType": {
+        "en": "New keys: ec (P-256, the default) or rsa",
+        "de": "Neue Schlüssel: ec (P-256, der Standard) oder rsa"
+    },
+    "ini:settings/encryption.ini [X509Settings] OpenSSLConfig": {
+        "en": "An openssl.cnf for openssl_csr_new() where PHP finds none (Windows), else empty",
+        "de": "Eine openssl.cnf für openssl_csr_new(), wo PHP keine findet (Windows), sonst leer"
+    },
+    "ini:settings/encryption.ini [X509Settings] ValidDays": {
+        "en": "Validity of the self-signed certificate of a new key",
+        "de": "Gültigkeit des selbstsignierten Zertifikats eines neuen Schlüssels"
+    },
+    "ini:settings/exphelp.ini [ContentSettings] StampCacheSeconds": {
+        "en": "Seconds a web process keeps the stamp of the help subtree (two queries over every help object, run by every help\npage): a persistent worker reads it at most once in that time, so a change to the help shows after it at the latest.\n0: read it on every request. Commands always read it.",
+        "de": "Sekunden, die ein Webprozess den Stempel des Hilfe-Teilbaums behält (zwei Abfragen über jedes Hilfeobjekt, ausgeführt von jeder\nHilfeseite): Ein persistenter Worker liest ihn in dieser Zeit höchstens einmal, sodass eine Änderung an der Hilfe spätestens danach sichtbar wird.\n0: bei jeder Anfrage lesen. Befehle lesen ihn immer."
+    },
+    "ini:settings/expqueue.ini [JobType_encryption.reencrypt]": {
+        "en": "The encryption system (expEncryption): the stored values of a class attribute encrypted after its \"Encrypt\" was\nturned on (or decrypted after it was turned off), every version, draft and translation, in batches with progress",
+        "de": "Das Verschlüsselungssystem (expEncryption): die gespeicherten Werte eines Klassenattributs, verschlüsselt, nachdem sein \"Encrypt\"\neingeschaltet wurde (oder entschlüsselt, nachdem es ausgeschaltet wurde), jede Version, jeder Entwurf und jede Übersetzung, in Stapeln mit Fortschrittsanzeige"
+    },
+    "ini:settings/file.ini [ClusteringSettings] FileHandler": {
+        "en": "Cluster file handler.\nSince 4.1 name of the filehandlers have changed\nyou may choose between :\n- eZFSFileHandler\n  standard file handler\n- eZDFSFileHandler\n  distributed filesystem handler with a DB overlay. Required for NFS based\n  architectures\n- expDispatchClusterFileHandler\n  sends cache paths to one handler and every other path (stored files) to\n  another, see [DispatchClusteringSettings]\nand it is case sensitive",
+        "de": "Cluster-Datei-Handler.\nSeit 4.1 haben sich die Namen der Datei-Handler geändert\nSie können wählen zwischen:\n- eZFSFileHandler\n  Standard-Datei-Handler\n- eZDFSFileHandler\n  Handler für verteilte Dateisysteme mit einer DB-Schicht. Erforderlich für NFS-basierte\n  Architekturen\n- expDispatchClusterFileHandler\n  schickt Cache-Pfade an einen Handler und jeden anderen Pfad (gespeicherte Dateien) an\n  einen anderen, siehe [DispatchClusteringSettings]\nund die Groß-/Kleinschreibung wird beachtet"
+    },
+    "ini:settings/file.ini [DispatchClusteringSettings]": {
+        "en": "FileHandler=expDispatchClusterFileHandler: caches in one handler, stored\nfiles (images, uploads, image aliases) in another. A cache path lies below the\ncache directory of a siteaccess or below var/cache; the public caches browsers\nfetch by URL (PublicCacheDirectories, folders of the cache directory) stay\nwith the storage handler. Typical: caches in Valkey, files in the DFS cluster\n(doc/eng-us/features/6.0/dispatch-cluster-file-handler.md).",
+        "de": "FileHandler=expDispatchClusterFileHandler: Caches in einem Handler, gespeicherte\nDateien (Bilder, Uploads, Bildaliase) in einem anderen. Ein Cache-Pfad liegt unterhalb des\nCache-Verzeichnisses eines Siteaccess oder unterhalb von var/cache; die öffentlichen Caches, die Browser\nper URL abrufen (PublicCacheDirectories, Ordner des Cache-Verzeichnisses), bleiben\nbeim Storage-Handler. Typisch: Caches in Valkey, Dateien im DFS-Cluster\n(doc/eng-us/features/6.0/dispatch-cluster-file-handler.md)."
+    },
+    "ini:settings/file.ini [eZDFSClusteringSettings] DBBackend": {
+        "en": "Database backend\nAvailable options:\n- MySQLi: eZDFSFileHandlerMySQLiBackend\n- PostgreSQL 13 and later: expDFSFileHandlerPostgresqlBackend (in the kernel; the earlier name\n  eZDFSFileHandlerPostgresqlBackend works too). Set DBPort=5432 and create the tables with\n  kernel/sql/postgresql/cluster_dfs_schema.sql. Optional: DBLockTimeout=<seconds> (default 10), how long\n  a statement waits for a row lock before the transaction is retried (DBExecuteRetries).\n  Optional: DBCacheSynchronousCommit=local|off|remote_write|on|inherit (default local), the synchronous_commit\n  of a transaction that writes only the cache table: with a synchronous standby, cache writes then do not wait\n  for it; a transaction that also writes the storage table always commits with the server's setting.\n  DBPersistentConnection=enabled keeps one connection per PHP worker between requests (PDO persistent), which\n  saves the login round trips of every request when the database is on another machine; count the workers of\n  every node against the server's max_connections first.\n- SQLite 3.24 and later, one machine only (a one-node cluster, tests): expDFSFileHandlerSQLiteBackend (in the\n  kernel). DBName is the database file (an absolute path, or a name in var/storage/sqlite3); create the tables with\n  kernel/sql/sqlite/cluster_dfs_schema.sql. DBHost, DBPort, DBSocket, DBUser and DBPassword are not used.\n  Optional: DBLockTimeout=<seconds> (default 10), how long a write waits for the database's lock.\n- MongoDB 5.0 and later, one server or a replica set: expDFSFileHandlerMongoDBBackend (in the kernel, only the PHP\n  extension mongodb). DBHost and DBPort, or DBSocket, or a whole mongodb:// or mongodb+srv:// connection string in\n  DBHost (a replica set); DBName is the database (DBUser is authenticated against it). Create the collections with\n  exp:cluster:enable or expDFSFileHandlerMongoDBBackend::createSchema() (kernel/sql/mongodb/cluster_dfs_schema.json).\n  Optional: DBLockTimeout=<seconds> (default 10), how long finding a server may take.\n- Oracle 12.1 and later: expDFSFileHandlerOracleBackend (in the kernel, only the PHP extension oci8). DBName is the\n  connect string (Easy Connect host:port/service, a TNS alias or a descriptor); DBHost, DBPort and DBSocket are not\n  used. Create the tables with kernel/sql/oracle/cluster_dfs_schema.sql (the ezoracle extension's old\n  eZDFSFileHandlerOracleBackend table: cluster_dfs_schema_upgrade.sql). Optional: DBLockTimeout=<seconds> (default\n  10), how long a change waits for a row lock; DBPersistentConnection=enabled for oci_pconnect().",
+        "de": "Datenbank-Backend\nVerfügbare Optionen:\n- MySQLi: eZDFSFileHandlerMySQLiBackend\n- PostgreSQL 13 und neuer: expDFSFileHandlerPostgresqlBackend (im Kernel; der frühere Name\n  eZDFSFileHandlerPostgresqlBackend funktioniert ebenfalls). Setzen Sie DBPort=5432 und legen Sie die Tabellen mit\n  kernel/sql/postgresql/cluster_dfs_schema.sql an. Optional: DBLockTimeout=<seconds> (Standard 10), wie lange\n  eine Anweisung auf eine Zeilensperre wartet, bevor die Transaktion wiederholt wird (DBExecuteRetries).\n  Optional: DBCacheSynchronousCommit=local|off|remote_write|on|inherit (Standard local), das synchronous_commit\n  einer Transaktion, die nur die Cache-Tabelle schreibt: Mit einem synchronen Standby warten Cache-Schreibvorgänge dann nicht\n  auf ihn; eine Transaktion, die auch die Storage-Tabelle schreibt, committet immer mit der Einstellung des Servers.\n  DBPersistentConnection=enabled hält eine Verbindung pro PHP-Worker zwischen Anfragen (PDO persistent), was\n  die Anmelde-Roundtrips jeder Anfrage spart, wenn die Datenbank auf einer anderen Maschine liegt; rechnen Sie zuerst die Worker\n  jedes Knotens gegen max_connections des Servers.\n- SQLite 3.24 und neuer, nur eine Maschine (ein Ein-Knoten-Cluster, Tests): expDFSFileHandlerSQLiteBackend (im\n  Kernel). DBName ist die Datenbankdatei (ein absoluter Pfad oder ein Name in var/storage/sqlite3); legen Sie die Tabellen mit\n  kernel/sql/sqlite/cluster_dfs_schema.sql an. DBHost, DBPort, DBSocket, DBUser und DBPassword werden nicht verwendet.\n  Optional: DBLockTimeout=<seconds> (Standard 10), wie lange ein Schreibvorgang auf die Sperre der Datenbank wartet.\n- MongoDB 5.0 und neuer, ein Server oder ein Replica Set: expDFSFileHandlerMongoDBBackend (im Kernel, nur die PHP-Erweiterung\n  mongodb). DBHost und DBPort, oder DBSocket, oder ein ganzer mongodb://- oder mongodb+srv://-Verbindungsstring in\n  DBHost (ein Replica Set); DBName ist die Datenbank (DBUser wird gegen sie authentifiziert). Legen Sie die Collections mit\n  exp:cluster:enable oder expDFSFileHandlerMongoDBBackend::createSchema() an (kernel/sql/mongodb/cluster_dfs_schema.json).\n  Optional: DBLockTimeout=<seconds> (Standard 10), wie lange das Finden eines Servers dauern darf.\n- Oracle 12.1 und neuer: expDFSFileHandlerOracleBackend (im Kernel, nur die PHP-Erweiterung oci8). DBName ist der\n  Connect-String (Easy Connect host:port/service, ein TNS-Alias oder ein Deskriptor); DBHost, DBPort und DBSocket werden nicht\n  verwendet. Legen Sie die Tabellen mit kernel/sql/oracle/cluster_dfs_schema.sql an (die alte Tabelle\n  eZDFSFileHandlerOracleBackend der Erweiterung ezoracle: cluster_dfs_schema_upgrade.sql). Optional: DBLockTimeout=<seconds> (Standard\n  10), wie lange eine Änderung auf eine Zeilensperre wartet; DBPersistentConnection=enabled für oci_pconnect()."
+    },
+    "ini:settings/file.ini [eZDFSClusteringSettings] DFSBackend": {
+        "en": "File backend, where the files themselves are kept (the metadata stays in DBBackend's database)\n- eZDFSFileHandlerDFSBackend (default): the NFS share or local directory of MountPointPath\n- expDFSFileHandlerS3Backend: an Amazon S3 bucket or an S3-compatible store (MinIO, STACKIT, Open Telekom Cloud OBS,\n  Google Cloud Storage XML API), configured in [eZDFSS3Settings] below; MountPointPath is not used. Needs the\n  Composer package aws/aws-sdk-php. Check with exp:cluster:s3:check, copy an existing share with\n  exp:cluster:s3:migrate (doc/eng-us/features/6.0/dfs-s3-backend.md).",
+        "de": "Datei-Backend, in dem die Dateien selbst liegen (die Metadaten bleiben in der Datenbank von DBBackend)\n- eZDFSFileHandlerDFSBackend (Standard): die NFS-Freigabe oder das lokale Verzeichnis von MountPointPath\n- expDFSFileHandlerS3Backend: ein Amazon-S3-Bucket oder ein S3-kompatibler Speicher (MinIO, STACKIT, Open Telekom Cloud OBS,\n  Google Cloud Storage XML API), konfiguriert in [eZDFSS3Settings] unten; MountPointPath wird nicht verwendet. Braucht das\n  Composer-Paket aws/aws-sdk-php. Prüfen mit exp:cluster:s3:check, eine vorhandene Freigabe kopieren mit\n  exp:cluster:s3:migrate (doc/eng-us/features/6.0/dfs-s3-backend.md)."
+    },
+    "ini:settings/file.ini [eZDFSS3Settings] Bucket": {
+        "en": "The object store of DFSBackend=expDFSFileHandlerS3Backend (doc/eng-us/features/6.0/dfs-s3-backend.md).\nBucket name and region; both required. An S3-compatible store accepts any region (us-east-1).",
+        "de": "Der Objektspeicher von DFSBackend=expDFSFileHandlerS3Backend (doc/eng-us/features/6.0/dfs-s3-backend.md).\nBucket-Name und Region; beide erforderlich. Ein S3-kompatibler Speicher akzeptiert jede Region (us-east-1)."
+    },
+    "ini:settings/file.ini [eZDFSS3Settings] ConnectTimeout": {
+        "en": "Seconds to wait for a connection; seconds a request may take (0: no limit)",
+        "de": "Sekunden, die auf eine Verbindung gewartet wird; Sekunden, die eine Anfrage dauern darf (0: keine Grenze)"
+    },
+    "ini:settings/file.ini [eZDFSS3Settings] Endpoint": {
+        "en": "S3-compatible store: its address (https://s3.example.com) and, for MinIO and most others, path-style addressing",
+        "de": "S3-kompatibler Speicher: seine Adresse (https://s3.example.com) und, für MinIO und die meisten anderen, Path-Style-Adressierung"
+    },
+    "ini:settings/file.ini [eZDFSS3Settings] MultipartThreshold": {
+        "en": "Files larger than MultipartThreshold MB are uploaded in parts of PartSize MB (at least 5)",
+        "de": "Dateien, die größer als MultipartThreshold MB sind, werden in Teilen von PartSize MB (mindestens 5) hochgeladen"
+    },
+    "ini:settings/file.ini [eZDFSS3Settings] Prefix": {
+        "en": "Key prefix, so several installations can share one bucket (e.g. site-a/). Empty: the DFS paths are the keys.",
+        "de": "Schlüsselpräfix, damit sich mehrere Installationen einen Bucket teilen können (z. B. site-a/). Leer: Die DFS-Pfade sind die Schlüssel."
+    },
+    "ini:settings/file.ini [eZDFSS3Settings] PresignedUploads": {
+        "en": "enabled: uploads (admin file, image and media fields, front-end forms, the REST and headless APIs) go from the\nbrowser straight to the bucket with a presigned address valid for PresignedUploadTTL seconds, up to\nPresignedUploadMaxSize MB, instead of through PHP (policy directupload/presign; expDirectUpload). Needs the bucket's\nCORS rule for PUT from the site's address (doc/eng-us/features/6.0/dfs-s3-backend.md).",
+        "de": "enabled: Uploads (Datei-, Bild- und Medienfelder der Administration, Frontend-Formulare, die REST- und Headless-APIs) gehen vom\nBrowser direkt in den Bucket, mit einer vorsignierten Adresse, die PresignedUploadTTL Sekunden gültig ist, bis zu\nPresignedUploadMaxSize MB, statt durch PHP (Richtlinie directupload/presign; expDirectUpload). Braucht die\nCORS-Regel des Buckets für PUT von der Adresse der Website (doc/eng-us/features/6.0/dfs-s3-backend.md)."
+    },
+    "ini:settings/file.ini [eZDFSS3Settings] Profile": {
+        "en": "Credentials. Empty (recommended on AWS): the AWS SDK's default provider chain - environment variables\nAWS_ACCESS_KEY_ID/AWS_SECRET_ACCESS_KEY/AWS_SESSION_TOKEN, web identity, the shared profile, the ECS task role,\nthe EC2 instance profile or the Lambda execution role. Profile names a profile of the shared credentials file.\nOutside AWS, name two secrets of the kernel's secret store (Setup > Secrets): env:<VARIABLE> for an environment\nvariable or the name of a stored secret. Never write a key itself into an INI file.",
+        "de": "Zugangsdaten. Leer (auf AWS empfohlen): die Standard-Provider-Kette des AWS SDK - Umgebungsvariablen\nAWS_ACCESS_KEY_ID/AWS_SECRET_ACCESS_KEY/AWS_SESSION_TOKEN, Web Identity, das gemeinsame Profil, die ECS-Task-Rolle,\ndas EC2-Instanzprofil oder die Lambda-Ausführungsrolle. Profile nennt ein Profil der gemeinsamen Credentials-Datei.\nAußerhalb von AWS nennen Sie zwei Geheimnisse des Geheimnisspeichers des Kernels (Setup > Secrets): env:<VARIABLE> für eine\nUmgebungsvariable oder den Namen eines gespeicherten Geheimnisses. Schreiben Sie nie einen Schlüssel selbst in eine INI-Datei."
+    },
+    "ini:settings/file.ini [eZDFSS3Settings] PublicBaseUrl": {
+        "en": "Address files are served from: a CDN (CloudFront with origin access to the bucket) or the bucket's own address.\nImage and file URLs then point there and never pass through PHP. Empty: URLs stay as with the NFS backend.",
+        "de": "Adresse, von der Dateien ausgeliefert werden: ein CDN (CloudFront mit Origin Access auf den Bucket) oder die eigene Adresse des Buckets.\nBild- und Datei-URLs zeigen dann dorthin und gehen nie durch PHP. Leer: URLs bleiben wie beim NFS-Backend."
+    },
+    "ini:settings/graphql.ini [GraphQLSettings] Enabled": {
+        "en": "enabled (the default) or disabled. On in every siteaccess of SiteAccessList[] (empty: every siteaccess), with the\ncontent REST API (rest.ini [ContentApiSettings] Enabled=graphql) and the contract documents. Switch it off for every\nsiteaccess in settings/override or for one in settings/siteaccess/<siteaccess>/graphql.ini.append.php (or with\n./console exp:graphql:disable). Disabled: /api/graphql, the session end point graphql/query, the content API and the\ncontract documents answer 404, nothing else changes.",
+        "de": "enabled (der Standard) oder disabled. Eingeschaltet in jedem Siteaccess von SiteAccessList[] (leer: jeder Siteaccess), mit der\nContent-REST-API (rest.ini [ContentApiSettings] Enabled=graphql) und den Vertragsdokumenten. Schalten Sie es für jeden\nSiteaccess in settings/override aus oder für einen in settings/siteaccess/<siteaccess>/graphql.ini.append.php (oder mit\n./console exp:graphql:disable). disabled: /api/graphql, der Sitzungsendpunkt graphql/query, die Content-API und die\nVertragsdokumente antworten mit 404, sonst ändert sich nichts."
+    },
+    "ini:settings/graphql.ini [GraphQLSettings] Introspection": {
+        "en": "Introspection (the schema read by a client, as the playground does), and with rest.ini [ContentApiSettings]\nSchemaAccess=graphql the OpenAPI document and the SDL. Every requester gets only the classes and fields it may read;\na public request (anonymous, a public read key) never the classes of ExcludedClassList[]:\n  enabled    (the default) for every request: anonymous requests read the public contract\n  signed-in  for a request signed in by a token, a personal API key or a session; refused for anonymous requests\n  disabled   for none (the console commands still print the schema)",
+        "de": "Introspektion (das von einem Client gelesene Schema, wie es der Playground tut) und mit rest.ini [ContentApiSettings]\nSchemaAccess=graphql das OpenAPI-Dokument und die SDL. Jeder Anfragende erhält nur die Klassen und Felder, die er lesen darf;\neine öffentliche Anfrage (anonym, ein öffentlicher Leseschlüssel) nie die Klassen aus ExcludedClassList[]:\n  enabled    (der Standard) für jede Anfrage: Anonyme Anfragen lesen den öffentlichen Vertrag\n  signed-in  für eine durch ein Token, einen persönlichen API-Schlüssel oder eine Sitzung angemeldete Anfrage; für anonyme Anfragen verweigert\n  disabled   für keine (die Konsolenbefehle geben das Schema weiterhin aus)"
+    },
+    "ini:settings/menu.ini [Leftmenu_setup] Links": {
+        "en": "No PolicyList_overview[]: the view opens with any one of the setup module's functions (kernel/setup/module.php),\nwhich one PolicyList entry cannot say; CheckViewAccess asks the view itself.\nSetup > Image aliases (expImageAliasAdmin): the image aliases made on demand, their settings, bulk runs as jobs, the\ntest tools and the run history; seeing it needs setup/aliases, changing anything setup/managealiases\nStatic publishing (module staticpublish): a site published as static files to GitHub Pages or any git host\n(doc/eng-us/help/static-publishing/README.md)\nThe audit settings and archives (doc/eng-us/bc/6.0/audit.md, \"Placement\"), only with audit/manage\nThe datatypes (class/datatype): every registered datatype, its provider and how the content model uses it\nThe content finder (doc/eng-us/features/6.0/content-finder.md): find content by id or path, only with contentfinder/search\nThe content checks (doc/eng-us/features/6.0/content-checks.md): unreferenced objects and broken relations, each only\nwith its policy\nThe cronjobs console. LinkNames is what the entry reads as: without it the\nmenu falls back to the key, and \"cronjobs\" is not a label.\nMigrations (module migration): the migrations of the site and its extensions, their runs, a run or a rollback in\nthe background, the log of each run\nThe log viewer (doc/eng-us/features/6.0/log-viewer.md): follow, search and cross-reference the log files, only with setup/logs\nRequest shield (exp_request_shield, part of the default packages): the filter in front of the site, right after the\nlog files. Named here so it has this place; without the extension its module does not exist and the link is left\nout ([MenuAccessSettings] CheckViewAccess). The extension's own menu.ini.append.php names it too, for older kernels,\nand adds its policy (PolicyList_request_shield[]=requestshield/read): a kernel menu names kernel modules' policies only.\nThe Design tab's page (its URL[default]), in the group that stands for the tab (GroupTabs[design]): shown only\nwhile the tab is not in the top menu\nRemoved from 4.3. Enable if you have special requirements.\nLinks[global_setting]=content/edit/52\nPolicyList_global_setting[]=54\nThe translation fallbacks of every interface language (doc/eng-us/languages.md), read only\nThe e-mail preferences for administrators: status, categories, suppression list, consent log\nRemoved from 4.3. Enable if you have special requirements.\nLinks[look_and_feel]=content/edit/54\nPolicyList_look_and_feel[]=56\nThe menus of the classic site designs (visual/menuconfig) are a link of the Design menu ([Leftmenu_design])\nThe notification status (pending events, digest messages, the last runs of the notification cronjob, problems)\nPreload Sites, RSS and Packages open the group \"Site and URLs\" (GroupLinks_site[]), RAD closes it: a group draws its\nlinks in the order of Links[], so their order here is the order of the group\nDisabled by default in 4.3 as it is also present in user account tab.\nLinks[roles_and_policies]=role/list\nPolicyList_roles_and_policies[]=role/*\nCheck user accounts (doc/eng-us/features/6.0/user-hygiene.md): never signed in, not seen for long, disabled, locked,\norphaned, a shared e-mail address; only with user/hygiene. The same key is in [Leftmenu_user].\nThe data tables, the named database connections and the secret store (doc/eng-us/features/6.0/data-tables.md,\ndoc/eng-us/features/6.0/secret-store.md)\nThe kernel's encryption system (doc/eng-us/guides/encryption)\nThe GraphQL API (doc/eng-us/features/6.0/graphql.md)\nThe rows of ezsite_data, read only (Setup > Site data)\nThe Help center, the start page of the help (exphelp/dashboard)\nRemoved from 4.3. Enable if you have special requirements.\nLinks[templates]=visual/templatelist\nPolicyList_templates[]=visual/*\nRemoved from 4.3. Enable if you have special requirements.\nLinks[toolbar_management]=visual/toolbarlist\nPolicyList_toolbar_management[]=visual/*\nRAD closes the group \"Site and URLs\"",
+        "de": "Kein PolicyList_overview[]: Die Ansicht öffnet sich mit jeder beliebigen Funktion des Moduls setup (kernel/setup/module.php),\nwas ein einzelner PolicyList-Eintrag nicht ausdrücken kann; CheckViewAccess fragt die Ansicht selbst.\nSetup > Image aliases (expImageAliasAdmin): die bei Bedarf erzeugten Bildaliase, ihre Einstellungen, Massenläufe als Jobs, die\nTestwerkzeuge und der Laufverlauf; Ansehen braucht setup/aliases, jede Änderung setup/managealiases\nStatisches Veröffentlichen (Modul staticpublish): eine Website, als statische Dateien auf GitHub Pages oder einem beliebigen Git-Host veröffentlicht\n(doc/eng-us/help/static-publishing/README.md)\nDie Audit-Einstellungen und -Archive (doc/eng-us/bc/6.0/audit.md, \"Placement\"), nur mit audit/manage\nDie Datentypen (class/datatype): jeder registrierte Datentyp, sein Anbieter und wie das Inhaltsmodell ihn verwendet\nDer Content Finder (doc/eng-us/features/6.0/content-finder.md): Inhalte nach ID oder Pfad finden, nur mit contentfinder/search\nDie Inhaltsprüfungen (doc/eng-us/features/6.0/content-checks.md): nicht referenzierte Objekte und defekte Relationen, jeweils nur\nmit ihrer Richtlinie\nDie Cronjob-Konsole. LinkNames ist das, was der Eintrag anzeigt: Ohne es greift das\nMenü auf den Schlüssel zurück, und \"cronjobs\" ist keine Beschriftung.\nMigrationen (Modul migration): die Migrationen der Website und ihrer Erweiterungen, ihre Läufe, ein Lauf oder ein Rollback im\nHintergrund, das Log jedes Laufs\nDer Log-Viewer (doc/eng-us/features/6.0/log-viewer.md): die Logdateien verfolgen, durchsuchen und querverweisen, nur mit setup/logs\nRequest Shield (exp_request_shield, Teil der Standardpakete): der Filter vor der Website, direkt nach den\nLogdateien. Hier genannt, damit er diesen Platz hat; ohne die Erweiterung existiert ihr Modul nicht, und der Link wird\nweggelassen ([MenuAccessSettings] CheckViewAccess). Die eigene menu.ini.append.php der Erweiterung nennt ihn ebenfalls, für ältere Kernel,\nund fügt ihre Richtlinie hinzu (PolicyList_request_shield[]=requestshield/read): Ein Kernel-Menü nennt nur Richtlinien von Kernel-Modulen.\nDie Seite des Reiters Design (seine URL[default]), in der Gruppe, die für den Reiter steht (GroupTabs[design]): nur angezeigt,\nsolange der Reiter nicht im oberen Menü ist\nSeit 4.3 entfernt. Aktivieren Sie es, wenn Sie besondere Anforderungen haben.\nLinks[global_setting]=content/edit/52\nPolicyList_global_setting[]=54\nDie Übersetzungs-Fallbacks jeder Oberflächensprache (doc/eng-us/languages.md), nur lesend\nDie E-Mail-Einstellungen für Administratoren: Status, Kategorien, Sperrliste, Einwilligungsprotokoll\nSeit 4.3 entfernt. Aktivieren Sie es, wenn Sie besondere Anforderungen haben.\nLinks[look_and_feel]=content/edit/54\nPolicyList_look_and_feel[]=56\nDie Menüs der klassischen Website-Designs (visual/menuconfig) sind ein Link des Menüs Design ([Leftmenu_design])\nDer Benachrichtigungsstatus (ausstehende Ereignisse, Sammelnachrichten, die letzten Läufe des Benachrichtigungs-Cronjobs, Probleme)\nPreload Sites, RSS und Packages öffnen die Gruppe \"Site and URLs\" (GroupLinks_site[]), RAD schließt sie: Eine Gruppe zeichnet ihre\nLinks in der Reihenfolge von Links[], daher ist ihre Reihenfolge hier die Reihenfolge der Gruppe\nSeit 4.3 standardmäßig deaktiviert, da es auch im Reiter Benutzerkonto vorhanden ist.\nLinks[roles_and_policies]=role/list\nPolicyList_roles_and_policies[]=role/*\nBenutzerkonten prüfen (doc/eng-us/features/6.0/user-hygiene.md): nie angemeldet, lange nicht gesehen, deaktiviert, gesperrt,\nverwaist, eine gemeinsam genutzte E-Mail-Adresse; nur mit user/hygiene. Derselbe Schlüssel steht in [Leftmenu_user].\nDie Datentabellen, die benannten Datenbankverbindungen und der Geheimnisspeicher (doc/eng-us/features/6.0/data-tables.md,\ndoc/eng-us/features/6.0/secret-store.md)\nDas Verschlüsselungssystem des Kernels (doc/eng-us/guides/encryption)\nDie GraphQL-API (doc/eng-us/features/6.0/graphql.md)\nDie Zeilen von ezsite_data, nur lesend (Setup > Site data)\nDas Help Center, die Startseite der Hilfe (exphelp/dashboard)\nSeit 4.3 entfernt. Aktivieren Sie es, wenn Sie besondere Anforderungen haben.\nLinks[templates]=visual/templatelist\nPolicyList_templates[]=visual/*\nSeit 4.3 entfernt. Aktivieren Sie es, wenn Sie besondere Anforderungen haben.\nLinks[toolbar_management]=visual/toolbarlist\nPolicyList_toolbar_management[]=visual/*\nRAD schließt die Gruppe \"Site and URLs\""
+    },
+    "ini:settings/module.ini [ModuleSettings] ModuleList": {
+        "en": "An array of known modules in the system, extensions should\nappend to this array.\nThis is currently used to avoid URL aliases overriding\nexisting module names\nThe data tables and the named database connections (doc/eng-us/features/6.0/data-tables.md)\nThe kernel's encryption system: its policies (expEncryption, doc/eng-us/guides/encryption)\nThe GraphQL API with the session of the web interface (doc/eng-us/features/6.0/graphql.md)\nMigrations: Setup > Migrations, their state, runs and rollback (doc/eng-us/guides/migrations.md)\nModeration: Dashboard > Recent content, the newest content with its hold and actions on a selection\n(doc/eng-us/features/6.0/moderation.md)\nThe kernel's secret store (doc/eng-us/features/6.0/secret-store.md)\nStatic publishing: Setup > Static publishing, targets, builds, preview, publish, history (doc/eng-us/help/static-publishing/README.md)\nThe signed in user's stored notifications: list, open, action (kernel/classes/usernotification)\nThe policy functions of the webhooks: webhook/read, webhook/manage (no views; doc/eng-us/headless/webhooks-api.md)",
+        "de": "Ein Array der bekannten Module im System, Erweiterungen sollten\nan dieses Array anhängen.\nEs wird derzeit verwendet, um zu verhindern, dass URL-Aliase\nvorhandene Modulnamen überschreiben\nDie Datentabellen und die benannten Datenbankverbindungen (doc/eng-us/features/6.0/data-tables.md)\nDas Verschlüsselungssystem des Kernels: seine Richtlinien (expEncryption, doc/eng-us/guides/encryption)\nDie GraphQL-API mit der Sitzung der Weboberfläche (doc/eng-us/features/6.0/graphql.md)\nMigrationen: Setup > Migrations, ihr Stand, Läufe und Rollback (doc/eng-us/guides/migrations.md)\nModeration: Dashboard > Recent content, die neuesten Inhalte mit ihrer Zurückhaltung und Aktionen auf einer Auswahl\n(doc/eng-us/features/6.0/moderation.md)\nDer Geheimnisspeicher des Kernels (doc/eng-us/features/6.0/secret-store.md)\nStatisches Veröffentlichen: Setup > Static publishing, Ziele, Builds, Vorschau, Veröffentlichen, Verlauf (doc/eng-us/help/static-publishing/README.md)\nDie gespeicherten Benachrichtigungen des angemeldeten Benutzers: auflisten, öffnen, Aktion (kernel/classes/usernotification)\nDie Richtlinienfunktionen der Webhooks: webhook/read, webhook/manage (keine Ansichten; doc/eng-us/headless/webhooks-api.md)"
+    },
+    "ini:settings/rest.ini [OAuthSettings] AuthCodeTTL": {
+        "en": "How long an authorization code of oauth/authorize can be redeemed, in seconds (6.0.15; before, TokenTTL). RFC 6749,\nsection 4.1.2, recommends at most ten minutes.",
+        "de": "Wie lange ein Autorisierungscode von oauth/authorize eingelöst werden kann, in Sekunden (6.0.15; vorher TokenTTL). RFC 6749,\nAbschnitt 4.1.2, empfiehlt höchstens zehn Minuten."
+    },
+    "ini:settings/rest.ini [OAuthSettings] AuthorizationEndpoint": {
+        "en": "The authorization end point named in the metadata. Empty (the default): {issuer}/oauth/authorize. Set it when users\nsign in on another siteaccess, such as https://www.example.com/en/oauth/authorize.",
+        "de": "Der in den Metadaten genannte Autorisierungsendpunkt. Leer (der Standard): {issuer}/oauth/authorize. Setzen Sie ihn, wenn sich Benutzer\nin einem anderen Siteaccess anmelden, etwa https://www.example.com/en/oauth/authorize."
+    },
+    "ini:settings/rest.ini [OAuthSettings] ImplicitGrant": {
+        "en": "OAuth for public applications (6.0.15): mobile, desktop and browser applications that cannot keep a secret, such as\nthe Exponential App. Register one in Setup > oAuth admin (client type \"Public\") or with exp:oauth:client.\ndoc/eng-us/headless/oauth-for-apps.md\nA public client always uses PKCE with S256 (AllowPlainPkce applies to confidential clients only), and its redirect\nURIs are https addresses, http on 127.0.0.1 or [::1] (any port) or a scheme in reverse domain order.\nThe implicit grant (response_type=token at oauth/authorize): enabled or disabled (the default since 6.0.15; before,\nit was always on). The token is handed over in the redirect address, where logs, the history and Referer headers\nsee it (RFC 9700, section 2.1.2); a site whose old clients still use it switches it on. It is never offered to a\npublic client while RequirePkceForPublicClients is enabled: the token would bypass PKCE.",
+        "de": "OAuth für öffentliche Anwendungen (6.0.15): Mobil-, Desktop- und Browser-Anwendungen, die kein Geheimnis bewahren können, etwa\ndie Exponential App. Registrieren Sie eine unter Setup > oAuth admin (Client-Typ \"Public\") oder mit exp:oauth:client.\ndoc/eng-us/headless/oauth-for-apps.md\nEin öffentlicher Client verwendet immer PKCE mit S256 (AllowPlainPkce gilt nur für vertrauliche Clients), und seine\nWeiterleitungs-URIs sind https-Adressen, http auf 127.0.0.1 oder [::1] (beliebiger Port) oder ein Schema in umgekehrter Domain-Reihenfolge.\nDer Implicit Grant (response_type=token bei oauth/authorize): enabled oder disabled (der Standard seit 6.0.15; vorher\nwar er immer eingeschaltet). Das Token wird in der Weiterleitungsadresse übergeben, wo Logs, der Verlauf und Referer-Header\nes sehen (RFC 9700, Abschnitt 2.1.2); eine Website, deren alte Clients ihn noch verwenden, schaltet ihn ein. Er wird einem\nöffentlichen Client nie angeboten, solange RequirePkceForPublicClients aktiviert ist: Das Token würde PKCE umgehen."
+    },
+    "ini:settings/rest.ini [OAuthSettings] Issuer": {
+        "en": "The issuer named in the metadata, such as https://www.example.com. Empty (the default): site.ini [SiteSettings]\nSiteURL with https:// in front, never the Host header of the request. Without either the metadata is not served.",
+        "de": "Der in den Metadaten genannte Aussteller, etwa https://www.example.com. Leer (der Standard): site.ini [SiteSettings]\nSiteURL mit vorangestelltem https://, nie der Host-Header der Anfrage. Ohne beides werden die Metadaten nicht ausgeliefert."
+    },
+    "ini:settings/rest.ini [OAuthSettings] PublicClientConsent": {
+        "en": "always (the default) or remembered. always: a public client is confirmed by the user on every sign-in, because\nanother application on the device can use its client_id and claim its redirect URI (RFC 8252, section 8.6).\nremembered: asked once, as for confidential clients.",
+        "de": "always (der Standard) oder remembered. always: Ein öffentlicher Client wird vom Benutzer bei jeder Anmeldung bestätigt, weil\neine andere Anwendung auf dem Gerät seine client_id verwenden und seine Weiterleitungs-URI beanspruchen kann (RFC 8252, Abschnitt 8.6).\nremembered: einmal gefragt, wie bei vertraulichen Clients."
+    },
+    "ini:settings/rest.ini [OAuthSettings] RefreshTokenReuseDetection": {
+        "en": "Refresh token reuse detection (RFC 9700, section 4.14.2). Every refresh issues a new refresh token; the one it\nreplaces is remembered by its hash (ezprest_token_rotated) until it would have expired. Presented again, it was\nstolen or copied: every token of that client and user is revoked and the user signs in again.\npublic (the default): for public clients; all: for every client; disabled: not detected (the old token is still\nremoved on every refresh).",
+        "de": "Erkennung wiederverwendeter Refresh-Tokens (RFC 9700, Abschnitt 4.14.2). Jede Erneuerung gibt ein neues Refresh-Token aus; das\nersetzte wird anhand seines Hashes (ezprest_token_rotated) gemerkt, bis es abgelaufen wäre. Wird es erneut vorgelegt, wurde es\ngestohlen oder kopiert: Jedes Token dieses Clients und Benutzers wird widerrufen, und der Benutzer meldet sich erneut an.\npublic (der Standard): für öffentliche Clients; all: für jeden Client; disabled: nicht erkannt (das alte Token wird weiterhin\nbei jeder Erneuerung entfernt)."
+    },
+    "ini:settings/rest.ini [OAuthSettings] ServerMetadata": {
+        "en": "OAuth 2.0 Authorization Server Metadata (RFC 8414) at /.well-known/oauth-authorization-server and at\n/api/auth/v1/oauth/metadata: enabled (the default) or disabled.",
+        "de": "OAuth 2.0 Authorization Server Metadata (RFC 8414) unter /.well-known/oauth-authorization-server und unter\n/api/auth/v1/oauth/metadata: enabled (der Standard) oder disabled."
+    },
+    "ini:settings/rest.ini [OpenIDConnectSettings]": {
+        "en": "OpenID Connect 1.0 on the OAuth server (6.0.15, doc/eng-us/headless/openid-connect.md): an application that asks\noauth/authorize for the scope openid (with profile and email for the user's name and address) gets a signed ID token\nfrom the token end point, reads the claims at /api/auth/v1/oauth/userinfo and signs the user out at oauth/logout.\nDiscovery: /.well-known/openid-configuration (and the RFC 8414 document above); keys: /api/auth/v1/oauth/jwks.",
+        "de": "OpenID Connect 1.0 auf dem OAuth-Server (6.0.15, doc/eng-us/headless/openid-connect.md): Eine Anwendung, die\noauth/authorize nach dem Scope openid fragt (mit profile und email für Name und Adresse des Benutzers), erhält ein signiertes ID-Token\nvom Token-Endpunkt, liest die Claims unter /api/auth/v1/oauth/userinfo und meldet den Benutzer unter oauth/logout ab.\nDiscovery: /.well-known/openid-configuration (und das RFC-8414-Dokument oben); Schlüssel: /api/auth/v1/oauth/jwks."
+    },
+    "ini:settings/rest.ini [OpenIDConnectSettings] EmailVerified": {
+        "en": "email_verified of the email scope: auto (the default: true when site.ini [UserSettings] VerifyUserType is email,\nso every account confirmed its address at registration), true, or false.",
+        "de": "email_verified des Scopes email: auto (der Standard: true, wenn site.ini [UserSettings] VerifyUserType email ist,\nsodass jedes Konto seine Adresse bei der Registrierung bestätigt hat), true oder false."
+    },
+    "ini:settings/rest.ini [OpenIDConnectSettings] EndSessionEndpoint": {
+        "en": "The end-session end point named in the discovery document. Empty (the default): {issuer}/oauth/logout. Set it when\nusers sign in on another siteaccess, as AuthorizationEndpoint.",
+        "de": "Der im Discovery-Dokument genannte End-Session-Endpunkt. Leer (der Standard): {issuer}/oauth/logout. Setzen Sie ihn, wenn sich\nBenutzer in einem anderen Siteaccess anmelden, wie AuthorizationEndpoint."
+    },
+    "ini:settings/rest.ini [OpenIDConnectSettings] GivenNameAttribute": {
+        "en": "The attributes of the user class with the given and family name (profile scope: given_name, family_name).",
+        "de": "Die Attribute der Benutzerklasse mit Vor- und Nachnamen (Scope profile: given_name, family_name)."
+    },
+    "ini:settings/rest.ini [OpenIDConnectSettings] IdTokenTTL": {
+        "en": "How long an ID token is valid, in seconds.",
+        "de": "Wie lange ein ID-Token gültig ist, in Sekunden."
+    },
+    "ini:settings/rest.ini [OpenIDConnectSettings] KeyGracePeriod": {
+        "en": "The signing keys are made on first use and kept in the secret store (Setup > Secrets, oauth.oidc.signing_keys).\n\"./console exp:oauth:keys --rotate --apply\" makes a new key; the one it replaces stays in the JWKS document for\nKeyGracePeriod seconds (7 days by default), so tokens signed with it still verify, and is removed after that.\nKeyRotationDays: a key older than this many days is rotated when the next ID token is signed; 0 (the default) = only\nby the command.",
+        "de": "Die Signierschlüssel werden beim ersten Gebrauch angelegt und im Geheimnisspeicher gehalten (Setup > Secrets, oauth.oidc.signing_keys).\n\"./console exp:oauth:keys --rotate --apply\" legt einen neuen Schlüssel an; der ersetzte bleibt für\nKeyGracePeriod Sekunden (standardmäßig 7 Tage) im JWKS-Dokument, sodass damit signierte Tokens weiterhin geprüft werden können, und wird danach entfernt.\nKeyRotationDays: Ein Schlüssel, der älter als so viele Tage ist, wird rotiert, wenn das nächste ID-Token signiert wird; 0 (der Standard) = nur\nüber den Befehl."
+    },
+    "ini:settings/rest.ini [OpenIDConnectSettings] OpenIDConnect": {
+        "en": "enabled (the default) or disabled. Disabled: the scope openid is ignored as before, discovery, JWKS and userinfo\nanswer 404.",
+        "de": "enabled (der Standard) oder disabled. disabled: Der Scope openid wird wie bisher ignoriert, Discovery, JWKS und userinfo\nantworten mit 404."
+    },
+    "ini:settings/rest.ini [OpenIDConnectSettings] SigningAlgorithm": {
+        "en": "The algorithm ID tokens are signed with: RS256 (the default; every client library supports it) or ES256.",
+        "de": "Der Algorithmus, mit dem ID-Tokens signiert werden: RS256 (der Standard; jede Client-Bibliothek unterstützt ihn) oder ES256."
+    },
+    "ini:settings/rest.ini [RouteSettings] SkipFilter": {
+        "en": "Pattern for the skip filter\nSkipFilter[]=controller_action;version\nIf the version component is not listed version \"1\" is assumed.\nOpenID Connect: discovery and the signing keys are public; userinfo and token revocation check the token or the\nclient themselves, with the errors of RFC 6750 and RFC 6749",
+        "de": "Muster für den Skip-Filter\nSkipFilter[]=controller_action;version\nIst die Versionskomponente nicht angegeben, wird Version \"1\" angenommen.\nOpenID Connect: Discovery und die Signierschlüssel sind öffentlich; userinfo und der Token-Widerruf prüfen das Token oder den\nClient selbst, mit den Fehlern von RFC 6750 und RFC 6749"
+    },
+    "ini:settings/rest.ini [WellKnownSettings]": {
+        "en": "Well-known URIs (RFC 8615) answered by the REST kernel: /.well-known/<name> is routed to the REST route (below\n[System] ApiPrefix) that Map[<name>] names; every other name is not found. A file below /.well-known on disk (an ACME\nchallenge, security.txt) is served by the web server first (.htaccess_root, the nginx example). An extension adds\nits own names in its settings/rest.ini.append.php, with a route of its own REST provider (doc/eng-us/headless/oauth-for-apps.md).",
+        "de": "Well-known-URIs (RFC 8615), die der REST-Kernel beantwortet: /.well-known/<name> wird zur REST-Route (unterhalb von\n[System] ApiPrefix) geleitet, die Map[<name>] nennt; jeder andere Name wird nicht gefunden. Eine Datei unterhalb von /.well-known auf der Festplatte (eine\nACME-Challenge, security.txt) liefert zuerst der Webserver aus (.htaccess_root, das nginx-Beispiel). Eine Erweiterung fügt\nihre eigenen Namen in ihrer settings/rest.ini.append.php hinzu, mit einer Route ihres eigenen REST-Providers (doc/eng-us/headless/oauth-for-apps.md)."
+    },
+    "ini:settings/rest.ini [WellKnownSettings] Map": {
+        "en": "OAuth 2.0 Authorization Server Metadata (RFC 8414), [OAuthSettings] ServerMetadata\nOpenID Connect Discovery 1.0, [OpenIDConnectSettings] OpenIDConnect",
+        "de": "OAuth 2.0 Authorization Server Metadata (RFC 8414), [OAuthSettings] ServerMetadata\nOpenID Connect Discovery 1.0, [OpenIDConnectSettings] OpenIDConnect"
+    },
+    "ini:settings/rest.ini [expOAuthMetadataController_CacheSettings]": {
+        "en": "Nor the OAuth server metadata: it names the host of the request when [OAuthSettings] Issuer is empty",
+        "de": "Auch nicht die Metadaten des OAuth-Servers: Sie nennen den Host der Anfrage, wenn [OAuthSettings] Issuer leer ist"
+    },
+    "ini:settings/rest.ini [expOAuthUserInfoController_CacheSettings]": {
+        "en": "Nor the OpenID Connect userinfo: the claims of the user of the request's access token",
+        "de": "Auch nicht userinfo von OpenID Connect: die Claims des Benutzers des Access-Tokens der Anfrage"
+    },
+    "ini:settings/rest.ini [ezpRestOauthTokenController_CacheSettings]": {
+        "en": "Nor the token end point and token revocation",
+        "de": "Auch nicht der Token-Endpunkt und der Token-Widerruf"
+    },
+    "ini:settings/shop.ini [EncryptionSettings] Enabled": {
+        "en": "Shop encryption (expEncryption, doc/eng-us/guides/encryption): the personal data of the orders of this siteaccess\nstored encrypted under a key of its own (owner shop:<siteaccess>). Off by default; set it in the shop siteaccess's\nshop.ini.append.php. Who reads them: the customer of an order, or shop/administrate together with\nencryption/decrypt (limitation SiteAccess).",
+        "de": "Shop-Verschlüsselung (expEncryption, doc/eng-us/guides/encryption): die personenbezogenen Daten der Bestellungen dieses Siteaccess,\nverschlüsselt gespeichert unter einem eigenen Schlüssel (Besitzer shop:<siteaccess>). Standardmäßig aus; setzen Sie es in der\nshop.ini.append.php des Shop-Siteaccess. Wer sie liest: der Kunde einer Bestellung oder shop/administrate zusammen mit\nencryption/decrypt (Einschränkung SiteAccess)."
+    },
+    "ini:settings/shop.ini [EncryptionSettings] FieldList": {
+        "en": "The fields: account (ezorder.data_text_1, the account XML), account_extra (ezorder.data_text_2), item_options (the\noption texts of basket and order items, off by default). Amounts and totals stay readable: they are numbers in\nnumeric columns that statistics and accounting add up.",
+        "de": "Die Felder: account (ezorder.data_text_1, das Konto-XML), account_extra (ezorder.data_text_2), item_options (die\nOptionstexte von Warenkorb- und Bestellpositionen, standardmäßig aus). Beträge und Summen bleiben lesbar: Sie sind Zahlen in\nnumerischen Spalten, die Statistik und Buchhaltung aufsummieren."
+    },
+    "ini:settings/shop.ini [EncryptionSettings] KeyId": {
+        "en": "A key id of exp:encryption:keys:list instead of the siteaccess's own key (made on first use); empty: its own",
+        "de": "Eine Schlüssel-ID aus exp:encryption:keys:list statt des eigenen Schlüssels des Siteaccess (beim ersten Gebrauch angelegt); leer: sein eigener"
+    },
+    "ini:settings/shop.ini [EncryptionSettings] MailMode": {
+        "en": "Order mails (confirmation, status) to a receiver without a key: notice (the order number and a link to read it after\nsigning in, the default), plain (as rendered). A receiver with a key gets the mail encrypted (encryption.ini\n[MailSettings] Format).",
+        "de": "Bestell-E-Mails (Bestätigung, Status) an einen Empfänger ohne Schlüssel: notice (die Bestellnummer und ein Link, um sie nach der\nAnmeldung zu lesen, der Standard), plain (wie gerendert). Ein Empfänger mit Schlüssel erhält die E-Mail verschlüsselt (encryption.ini\n[MailSettings] Format)."
+    },
+    "ini:settings/shop.ini [EncryptionSettings] OrderKeys": {
+        "en": "One data key per order, wrapped by the siteaccess's key, so the data of one order can be destroyed on its own\n(crypto-shredding, by retention or erasure); disabled: every order under the siteaccess's key",
+        "de": "Ein Datenschlüssel pro Bestellung, umhüllt vom Schlüssel des Siteaccess, sodass die Daten einer Bestellung einzeln vernichtet werden können\n(Crypto-Shredding, durch Aufbewahrungsfrist oder Löschung); disabled: jede Bestellung unter dem Schlüssel des Siteaccess"
+    },
+    "ini:settings/shop.ini [EncryptionSettings] RetentionDays": {
+        "en": "Retention: the personal data of orders older than this many days is removed by the cronjob part or\n./console exp:encryption:shop:anonymize (the order, its items and totals stay); 0: kept",
+        "de": "Aufbewahrung: Die personenbezogenen Daten von Bestellungen, die älter als so viele Tage sind, entfernt der Cronjob-Teil oder\n./console exp:encryption:shop:anonymize (die Bestellung, ihre Positionen und Summen bleiben); 0: behalten"
+    },
+    "ini:settings/shop.ini [EncryptionSettings] SearchMode": {
+        "en": "blind: the e-mail column keeps a keyed hash (the customer list and exact lookups keep working); none: empty",
+        "de": "blind: Die E-Mail-Spalte hält einen Hash mit Schlüssel (die Kundenliste und exakte Suchen funktionieren weiter); none: leer"
+    },
+    "ini:settings/site.ini [DebugSettings] LogOutput": {
+        "en": "Where log entries go (#16915): file (the log files, as before), stderr (one\nline per entry on standard error, for containers and AWS Lambda; no log file\nis written) or both. Covers every eZDebug entry that is logged and every log\nof eZLog (storage, cluster, cronjob, mail ...). The environment variable\nEXP_LOG_OUTPUT wins. LogFormat: json (time, level, log, message, siteaccess,\nrequest_id) or text; EXP_LOG_FORMAT wins. Configured passwords and keys are\nreplaced by ******** in files and on standard error.",
+        "de": "Wohin Log-Einträge gehen (#16915): file (die Logdateien, wie bisher), stderr (eine\nZeile pro Eintrag auf der Standardfehlerausgabe, für Container und AWS Lambda; es wird keine Logdatei\ngeschrieben) oder both. Umfasst jeden eZDebug-Eintrag, der protokolliert wird, und jedes Log\nvon eZLog (storage, cluster, cronjob, mail ...). Die Umgebungsvariable\nEXP_LOG_OUTPUT hat Vorrang. LogFormat: json (time, level, log, message, siteaccess,\nrequest_id) oder text; EXP_LOG_FORMAT hat Vorrang. Konfigurierte Passwörter und Schlüssel werden\nin Dateien und auf der Standardfehlerausgabe durch ******** ersetzt."
+    },
+    "ini:settings/site.ini [FileSettings] ExpiryStorage": {
+        "en": "A shared store for the expiry timestamps instead of expiry.php: the class of\nan expExpiryStorage (sevenx_valkey_cache: sevenxValkeyExpiryStorage), for\nservers or function instances that share no file system. Every update is\natomic in the store. Empty: expiry.php with its file lock, as before.",
+        "de": "Ein gemeinsamer Speicher für die Ablaufzeitstempel statt expiry.php: die Klasse\neines expExpiryStorage (sevenx_valkey_cache: sevenxValkeyExpiryStorage), für\nServer oder Funktionsinstanzen, die kein Dateisystem teilen. Jede Aktualisierung ist\nim Speicher atomar. Leer: expiry.php mit seiner Dateisperre, wie bisher."
+    },
+    "ini:settings/site.ini [FileSettings] WritableDir": {
+        "en": "A read-only code directory (AWS Lambda, hardened containers, immutable\nimages): the absolute path of the one writable directory, e.g. /tmp/exp. The\nenvironment variable EXP_WRITABLE_DIR wins. The build (exp:build\n--writable-dir=<dir>) makes var/ a link to <dir>/var and keeps the caches it\nprepared in var-seed/, copied once into an empty <dir>/var. VarDir keeps its\nmeaning. Setup functions that write code or settings say they are\nunavailable. Check with exp:readonly:check. Empty: off, as before.",
+        "de": "Ein schreibgeschütztes Code-Verzeichnis (AWS Lambda, gehärtete Container, unveränderliche\nImages): der absolute Pfad des einen beschreibbaren Verzeichnisses, z. B. /tmp/exp. Die\nUmgebungsvariable EXP_WRITABLE_DIR hat Vorrang. Der Build (exp:build\n--writable-dir=<dir>) macht var/ zu einem Link auf <dir>/var und hält die Caches, die er\nvorbereitet hat, in var-seed/, einmal in ein leeres <dir>/var kopiert. VarDir behält seine\nBedeutung. Setup-Funktionen, die Code oder Einstellungen schreiben, melden, dass sie\nnicht verfügbar sind. Prüfen mit exp:readonly:check. Leer: aus, wie bisher."
+    },
+    "ini:settings/site.ini [RoleSettings] PolicyOmitList": {
+        "en": "A list of modules to omit policy checking on,\nYou should add 'role' to the list if you loose\naccess to the role module\nYou can also specify views by adding a / and the viewname\nThis is a fake omission: we need a manual policy check, therefore implemented directly in oauth/authorize.php\nThe OpenID Connect end-session end point: everyone may sign out (kernel/private/modules/oauth/logout.php)\nOrder receipts decide for themselves: the customer who placed the order, or\nshop/administrate (eZShopReceipt::canView); everyone else gets the login form.\nE-mail preferences: settings and export check the login themselves, manage,\nunsubscribe and confirm work with a signed link, request sends one.\nAPI access: apikey/list checks for itself (signed in to see and revoke one's own keys,\napikey/create to make one).\nadmin4's mega menu: user/megamenu checks for itself (a signed-in user who may log in to the\nsiteaccess, user/login with its SiteAccess limitation, and the tab open to that user), so every\nrefusal is a bare 403 for its script instead of a page.\nThe reports of the Content Security Policy come from browsers, signed in or not; csp/report protects itself\n(content types, size, rate limits, masked log lines).\nThe signed HTTP trigger of a deploy over FTP: the signature, the source address and the nonce are the permission\n(expMigrationTrigger, migration.ini [TriggerSettings]).\nThe preview of a draft through a share link: the signed, expiring token is the permission\n(expContentPreviewLink); without a valid one the page says the link does not work.\nThe preview of a version on the host of its siteaccess: a signed one-time token from the administration is the\npermission for that one version (expContentHostPreview, [SiteAccessSettings] PreviewOnOwningHost).\nThe form endpoint of static publishing: the visitors of a static copy post its forms here, signed in or not;\nstaticpublish/form checks the origin, the token signed at build time and the rate itself (expStaticFormEndpoint).\nImage aliases made on demand (image.ini [AliasSettings]): a signed URL is the permission to read the image and to\nmake the alias; an unsigned one only serves an alias that exists (expImageAliasServer). No session is started.",
+        "de": "Eine Liste von Modulen, für die die Richtlinienprüfung ausgelassen wird,\nSie sollten 'role' zur Liste hinzufügen, wenn Sie den\nZugriff auf das Modul role verlieren\nSie können auch Ansichten angeben, indem Sie ein / und den Ansichtsnamen anfügen\nDies ist eine Scheinauslassung: Wir brauchen eine manuelle Richtlinienprüfung, daher direkt in oauth/authorize.php implementiert\nDer End-Session-Endpunkt von OpenID Connect: Jeder darf sich abmelden (kernel/private/modules/oauth/logout.php)\nBestellbelege entscheiden selbst: der Kunde, der die Bestellung aufgegeben hat, oder\nshop/administrate (eZShopReceipt::canView); alle anderen erhalten das Anmeldeformular.\nE-Mail-Einstellungen: settings und export prüfen die Anmeldung selbst, manage,\nunsubscribe und confirm funktionieren mit einem signierten Link, request sendet einen.\nAPI-Zugang: apikey/list prüft selbst (angemeldet, um die eigenen Schlüssel zu sehen und zu widerrufen,\napikey/create, um einen anzulegen).\nDas Mega-Menü von admin4: user/megamenu prüft selbst (ein angemeldeter Benutzer, der sich am\nSiteaccess anmelden darf, user/login mit seiner Einschränkung SiteAccess, und der für diesen Benutzer geöffnete Reiter), sodass jede\nAblehnung ein bloßes 403 für sein Skript ist statt einer Seite.\nDie Berichte der Content Security Policy kommen von Browsern, angemeldet oder nicht; csp/report schützt sich selbst\n(Inhaltstypen, Größe, Ratenbegrenzungen, maskierte Logzeilen).\nDer signierte HTTP-Trigger eines Deployments über FTP: Die Signatur, die Quelladresse und die Nonce sind die Berechtigung\n(expMigrationTrigger, migration.ini [TriggerSettings]).\nDie Vorschau eines Entwurfs über einen Freigabelink: Das signierte, ablaufende Token ist die Berechtigung\n(expContentPreviewLink); ohne ein gültiges sagt die Seite, dass der Link nicht funktioniert.\nDie Vorschau einer Version auf dem Host ihres Siteaccess: Ein signiertes Einmal-Token aus der Administration ist die\nBerechtigung für genau diese Version (expContentHostPreview, [SiteAccessSettings] PreviewOnOwningHost).\nDer Formular-Endpunkt des statischen Veröffentlichens: Die Besucher einer statischen Kopie senden ihre Formulare hierher, angemeldet oder nicht;\nstaticpublish/form prüft den Ursprung, das beim Build signierte Token und die Rate selbst (expStaticFormEndpoint).\nBei Bedarf erzeugte Bildaliase (image.ini [AliasSettings]): Eine signierte URL ist die Berechtigung, das Bild zu lesen und\nden Alias zu erzeugen; eine unsignierte liefert nur einen vorhandenen Alias aus (expImageAliasServer). Es wird keine Sitzung gestartet."
+    },
+    "ini:settings/upgrade.ini [UpgradeSettings] StepList": {
+        "en": "The kernel's upgrade steps, class names (expUpgradeStep). Each step belongs to a stage\n(code, libraries, database, scripts, finish); they run by stage, then by version, then in\nthe order listed here, after the steps they name in after().\nstage code: the git checkouts, fast-forward only, through git_manager\nstage libraries: Composer (an update only when asked with --update, then install from composer.lock)\nstage database: schema and data, every engine (step 0 first: the record table exp_migration)\nthe older record expupgrade_step of a pre-release of 6.0.15: its rows copied into exp_migration, then dropped\nSQLite only: the tables the .dba keys on more than one column (ezcontentobject_attribute on id, version) get that key\nThe encryption system: its keys, the settings of encrypted attributes and its audit (expEncryption)\nevery other table of the kernel schema the database lacks (an old database that never got one); before the\nscripts stage, which relies on them\nthe tables of every active extension that ships a share/db_schema.dba, where missing (no data loaded)\nstage scripts: the PHP upgrade steps, through the classes of the scripts and setup commands\nstage finish: make the changes live and check the site (only when the run changed something)",
+        "de": "Die Upgrade-Schritte des Kernels, Klassennamen (expUpgradeStep). Jeder Schritt gehört zu einer Stufe\n(code, libraries, database, scripts, finish); sie laufen nach Stufe, dann nach Version, dann in\nder hier aufgeführten Reihenfolge, nach den Schritten, die sie in after() nennen.\nStufe code: die Git-Checkouts, nur Fast-Forward, über git_manager\nStufe libraries: Composer (ein Update nur auf Anforderung mit --update, dann install aus composer.lock)\nStufe database: Schema und Daten, jede Engine (Schritt 0 zuerst: die Protokolltabelle exp_migration)\ndie ältere Protokolltabelle expupgrade_step einer Vorabversion von 6.0.15: ihre Zeilen in exp_migration kopiert, dann entfernt\nNur SQLite: die Tabellen, deren Schlüssel die .dba auf mehr als eine Spalte legt (ezcontentobject_attribute auf id, version), erhalten diesen Schlüssel\nDas Verschlüsselungssystem: seine Schlüssel, die Einstellungen verschlüsselter Attribute und sein Audit (expEncryption)\njede andere Tabelle des Kernel-Schemas, die der Datenbank fehlt (eine alte Datenbank, die nie eine bekam); vor der\nStufe scripts, die sich auf sie verlässt\ndie Tabellen jeder aktiven Erweiterung, die eine share/db_schema.dba mitliefert, wo sie fehlen (keine Daten geladen)\nStufe scripts: die PHP-Upgrade-Schritte, über die Klassen der Skripte und Setup-Befehle\nStufe finish: die Änderungen live schalten und die Website prüfen (nur wenn der Lauf etwas geändert hat)"
+    }
+}

@@ -43,6 +43,9 @@ MountPointPath=
 >   eZDFSFileHandlerPostgresqlBackend funktioniert auch). DBPort=5432 setzen und die Tabellen mit  
 >   kernel/sql/postgresql/cluster\_dfs\_schema.sql anlegen. Optional: DBLockTimeout=<seconds> (Standard 10), wie lange  
 >   eine Anweisung auf eine Zeilensperre wartet, bevor die Transaktion wiederholt wird (DBExecuteRetries).  
+>   Optional: DBCacheSynchronousCommit=local|off|remote\_write|on|inherit (Standard local), das synchronous\_commit  
+>   einer Transaktion, die nur die Cache-Tabelle schreibt: Mit einem synchronen Standby warten Cache-Schreibvorgänge dann nicht  
+>   auf ihn; eine Transaktion, die auch die Storage-Tabelle schreibt, committet immer mit der Einstellung des Servers.  
 >   DBPersistentConnection=enabled behält eine Verbindung je PHP-Worker zwischen Anfragen (PDO persistent), was  
 >   die Anmelde-Roundtrips jeder Anfrage spart, wenn die Datenbank auf einem anderen Rechner liegt; zählen Sie die Worker  
 >   jedes Knotens vorher gegen max\_connections des Servers.  
@@ -72,6 +75,13 @@ DBBackend=eZDFSFileHandlerMySQLiBackend
 ```
 
 ## DFSBackend
+
+> Datei-Backend, in dem die Dateien selbst liegen (die Metadaten bleiben in der Datenbank von DBBackend)  
+> - eZDFSFileHandlerDFSBackend (Standard): die NFS-Freigabe oder das lokale Verzeichnis von MountPointPath  
+> - expDFSFileHandlerS3Backend: ein Amazon-S3-Bucket oder ein S3-kompatibler Speicher (MinIO, STACKIT, Open Telekom Cloud OBS,  
+>   Google Cloud Storage XML API), konfiguriert in \[eZDFSS3Settings\] unten; MountPointPath wird nicht verwendet. Braucht das  
+>   Composer-Paket aws/aws-sdk-php. Prüfen mit exp:cluster:s3:check, eine vorhandene Freigabe kopieren mit  
+>   exp:cluster:s3:migrate (doc/eng-us/features/6.0/dfs-s3-backend.md).  
 
 Standard: `eZDFSFileHandlerDFSBackend`.
 

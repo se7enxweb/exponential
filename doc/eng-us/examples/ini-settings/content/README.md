@@ -10,7 +10,7 @@ generated: exp:help:examples
 ---
 # content.ini
 
-The shipped settings of `settings/content.ini`: 58 blocks, 155 settings.
+The shipped settings of `settings/content.ini`: 59 blocks, 156 settings.
 
 > Exponential configuration file for content module  
 >
@@ -29,6 +29,7 @@ The shipped settings of `settings/content.ini`: 58 blocks, 155 settings.
 | [VersionManagement](VersionManagement.md) | 7 |
 | [EditSettings](EditSettings.md) | 3 |
 | [AdminPreviewSettings](AdminPreviewSettings.md) | 1 |
+| [HistorySettings](HistorySettings.md) | 1 |
 | [DataTypeSettings](DataTypeSettings.md) | 4 |
 | [ActionSettings](ActionSettings.md) | 1 |
 | [CustomTagSettings](CustomTagSettings.md) | 3 |

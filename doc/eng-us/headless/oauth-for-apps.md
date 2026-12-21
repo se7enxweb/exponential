@@ -129,6 +129,9 @@ The token request must repeat the redirect URI of the authorization request exac
   [the nginx example](../examples/web-servers/nginx.md)). The REST kernel answers the names of `rest.ini
   [WellKnownSettings] Map[]` and 404 for any other; an extension adds its own (such as `assetlinks.json`) with
   `Map[<name>]=<route below the API prefix>` and a route of its REST provider.
+  Where the web server's rules predate that rewrite and send `/.well-known/<name>` to `index.php`, `index.php` hands
+  every such name (one segment) to the REST kernel without reading a setting, so the names an extension maps answer
+  there too; deeper paths (ACME) and dot names stay with the web server and the site.
 - `password` appears in `grant_types_supported` only while `PasswordGrantClients[]` names a client; `plain` in
   `code_challenge_methods_supported` only with `AllowPlainPkce=enabled` (and never for a public client).
   `response_types_supported` names only `code`: the implicit grant (`ImplicitGrant`) is kept for confidential clients
@@ -239,6 +242,10 @@ only when the person chose to stay signed in, never in `localStorage`.
 - Every consent form carries a one-time value bound to the session and to the request's parameters: an Authorize POST
   that did not come from the form shown to that person grants nothing. The page names where the person is sent (the
   host, or "an app on this device").
+- `scope` is optional; the Exponential App sends none. The one-time value is computed from the parameters as the
+  consent form posts them back, so a missing `scope` counts as empty and a missing `code_challenge_method` as the
+  method it stands for. A different client, redirect URI, scope, state or challenge still gives a different value.
+  (Until 18 December 2026 a request without `scope` showed the consent page again after every Authorize.)
 - An authorization code is used once (removed before the tokens are issued) and lives `AuthCodeTTL` seconds (600).
 - Refresh token reuse is decided on a duplicate key only; another database error is an error, not a revocation. A
   request that won a race with a reused token withdraws its new token when the loser revoked the sign-in meanwhile.

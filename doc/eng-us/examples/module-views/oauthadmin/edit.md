@@ -29,7 +29,7 @@ The view names no policy function, so the user needs a policy for the whole modu
 |---|---|
 | Navigation part | `ezsetupnavigationpart` |
 | Single POST actions | StoreButton: Store, DiscardButton: Discard |
-| POST action parameters | Store (Name: Name, EndPointURI: EndPointURI, Description: Description) |
+| POST action parameters | Store (Name: Name, EndPointURI: EndPointURI, RedirectURIs: RedirectURIs, ClientType: ClientType, ClientIdentifier: ClientIdentifier, Description: Description) |
 
 ## Example
 

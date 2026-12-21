@@ -27,6 +27,9 @@ Never edit `settings/file.ini` itself: an update replaces it. Put the settings y
 > - eZDFSFileHandler  
 >   distributed filesystem handler with a DB overlay. Required for NFS based  
 >   architectures  
+> - expDispatchClusterFileHandler  
+>   sends cache paths to one handler and every other path (stored files) to  
+>   another, see \[DispatchClusteringSettings\]  
 > and it is case sensitive  
 
 Default: `eZFSFileHandler`.

@@ -218,6 +218,12 @@ A key's secret part is kept in the node's keyring, protected by a random passphr
 passphrase and the protected key); a node of a cluster whose keyring lacks it imports it on first use. Values
 encrypted to a user's public key can be read only by that user, never by the server.
 
+Since 18 December 2026 the secret part also carries gpg-agent's own key files of the primary key and the subkey
+(`agent_keys`, protected with the key's passphrase). A node without the key writes those files (mode 0600) and imports
+the public part, so gpg-agent never has to convert the key there; that conversion refused some keys with "Bad
+passphrase" under GnuPG 2.4.8 with libgcrypt 1.12.0. The armored secret key stays in the store for other OpenPGP
+programs and for keys made earlier, and is imported only when `agent_keys` is missing.
+
 ## SSH keys
 
 The SSH driver encrypts to SSH public keys in the [age](https://age-encryption.org/v1) format and makes SSH

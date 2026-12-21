@@ -10,7 +10,7 @@ generated: exp:help:examples
 ---
 # cronjob.ini
 
-Die ausgelieferten Einstellungen von `settings/cronjob.ini`: 32 Blöcke, 58 Einstellungen.
+Die ausgelieferten Einstellungen von `settings/cronjob.ini`: 32 Blöcke, 60 Einstellungen.
 
 > Exponential-Konfigurationsdatei für Cronjobs.  
 >
@@ -25,7 +25,7 @@ Die ausgelieferten Einstellungen von `settings/cronjob.ini`: 32 Blöcke, 58 Eins
 
 | Block | Einstellungen |
 |---|---|
-| [CronjobSettings](CronjobSettings.md) | 4 |
+| [CronjobSettings](CronjobSettings.md) | 6 |
 | [AdminSettings](AdminSettings.md) | 7 |
 | [CrontabSettings](CrontabSettings.md) | 5 |
 | [PauseSettings](PauseSettings.md) | 2 |

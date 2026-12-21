@@ -34,7 +34,7 @@ $result = eZFunctionHandler::execute( 'content', 'locale', array( 'locale_code' 
 
 ## In einem ausgelieferten Template
 
-Die erste Verwendung in den Templates dieser Installation, `design/admin/templates/class/edit.tpl` Zeile 73:
+Die erste Verwendung in den Templates dieser Installation, `design/admin/templates/class/edit.tpl` Zeile 80:
 
 ```tpl
 {def $locale = fetch( 'content', 'locale', hash( 'locale_code', $language_code ) )}

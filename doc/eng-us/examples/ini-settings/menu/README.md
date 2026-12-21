@@ -10,7 +10,7 @@ generated: exp:help:examples
 ---
 # menu.ini
 
-The shipped settings of `settings/menu.ini`: 29 blocks, 240 settings.
+The shipped settings of `settings/menu.ini`: 29 blocks, 241 settings.
 
 > Exponential configuration file.  
 >
@@ -44,7 +44,7 @@ The shipped settings of `settings/menu.ini`: 29 blocks, 240 settings.
 | [Leftmenu_my](Leftmenu_my.md) | 18 |
 | [Leftmenu_audit](Leftmenu_audit.md) | 13 |
 | [Leftmenu_help](Leftmenu_help.md) | 8 |
-| [Leftmenu_setup](Leftmenu_setup.md) | 70 |
+| [Leftmenu_setup](Leftmenu_setup.md) | 71 |
 | [Leftmenu_shop](Leftmenu_shop.md) | 3 |
 | [Leftmenu_user](Leftmenu_user.md) | 10 |
 | [Leftmenu_user_mega](Leftmenu_user_mega.md) | 12 |

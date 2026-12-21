@@ -406,6 +406,9 @@ Anfrage:
   werden nur die Objekte neu gelesen, deren eigene Signatur sich geändert hat; die anderen werden aus der Datei
   übernommen. Eine Änderung einer Hilfeklasse oder einer Sektion liest jedes Objekt neu. Ein Prozess liest, während
   die anderen auf seine Datei warten (eine Sperre daneben).
+  Ein Webprozess behält den Stempel selbst für `exphelp.ini [ContentSettings] StampCacheSeconds` Sekunden (Standard
+  30; 0 fragt bei jeder Anfrage), sodass ein dauerhafter Worker von Exponential Velocity in dieser Zeit höchstens
+  einmal fragt und eine Änderung der Hilfe spätestens nach 30 Sekunden erscheint. Befehle fragen immer.
 - **Wer was sieht**, wird aus den Zeilen entschieden (`expHelpContentAccess`): Klasse, Sektion, Besitzer, Zustände und
   Orte des Objekts gegen die Richtlinien `content/read` und `content/edit` des Benutzers, so wie
   `eZContentObject::checkAccess()` sie vergleicht (Class, ParentClass, ParentDepth, Section, User_Section, Language,

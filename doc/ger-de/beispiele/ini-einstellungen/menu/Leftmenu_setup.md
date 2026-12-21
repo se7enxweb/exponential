@@ -9,7 +9,7 @@ generated: exp:help:examples
 ---
 # menu.ini [Leftmenu_setup]
 
-Der Block `[Leftmenu_setup]` von `settings/menu.ini`, mit 70 Einstellung(en).
+Der Block `[Leftmenu_setup]` von `settings/menu.ini`, mit 71 Einstellung(en).
 
 Bearbeiten Sie `settings/menu.ini` nie selbst: Ein Update ersetzt die Datei. Schreiben Sie die Einstellungen, die Sie ändern, in ein Override, das Vorrang vor der ausgelieferten Datei hat:
 
@@ -237,7 +237,7 @@ GroupLinks_users[]=audit
 
 ## GroupLinks_data
 
-Standard: eine Liste mit 5: `datatables`, `data_connections`, `secrets`, `graphql`, `data_syncs`.
+Standard: eine Liste mit 6: `datatables`, `data_connections`, `secrets`, `encryption`, `graphql`, `data_syncs`.
 
 ```ini
 <?php /* #?ini charset="utf-8"?
@@ -248,6 +248,7 @@ GroupLinks_data[]
 GroupLinks_data[]=datatables
 GroupLinks_data[]=data_connections
 GroupLinks_data[]=secrets
+GroupLinks_data[]=encryption
 GroupLinks_data[]=graphql
 GroupLinks_data[]=data_syncs
 */ ?>
@@ -391,7 +392,7 @@ MegaMenuLinks[]=git_manager
 >                                   figure\_key=<key> nur für eine angezeigte Kachel eingebunden; leer oder nicht design: zeichnet keine  
 > Eine Erweiterung setzt sie für ihren eigenen Link in ihrer menu.ini.append.php (doc/eng-us/features/6.0/admin4-design.md).  
 
-Standard: ein Hash mit 64: `audit=journal-check`, `broken_relations=exclamation-diamond`, `storage_files=files`, `cache=arrow-clockwise`, `image_aliases=images`, `classes=diagram-3`, `datatypes=ui-radios`, `collected=inbox`, `contentfinder=search`, `cronjobs=clock`, `design_node=brush`, `dse=database` ....
+Standard: ein Hash mit 65: `audit=journal-check`, `broken_relations=exclamation-diamond`, `storage_files=files`, `cache=arrow-clockwise`, `image_aliases=images`, `classes=diagram-3`, `datatypes=ui-radios`, `collected=inbox`, `contentfinder=search`, `cronjobs=clock`, `design_node=brush`, `dse=database` ....
 
 ```ini
 <?php /* #?ini charset="utf-8"?
@@ -419,13 +420,13 @@ LinkIcons[extensions]=puzzle
 LinkIcons[ezupdate]=cloud-arrow-down
 LinkIcons[git_manager]=git
 LinkIcons[git_manager_backup]=archive
-# ... 44 weitere in der ausgelieferten Datei
+# ... 45 weitere in der ausgelieferten Datei
 */ ?>
 ```
 
 ## LinkDescriptions
 
-Standard: ein Hash mit 64: `audit=Who changed what: the audit settings and archives.`, `broken_relations=Visible content that links to deleted, hidden or trashed content.`, `storage_files=Files in the storage that nothing uses, and files with the wrong owner or mode.`, `cache=Clear or regenerate the caches.`, `image_aliases=See how image aliases are made, run bulk jobs, test images and sources, and change their settings.`, `classes=The content classes and their attributes.`, `datatypes=Every datatype of the kernel and the extensions, and how the classes and content use it.`, `collected=What visitors sent through forms.`, `contentfinder=Find content by its id, remote id or path.`, `cronjobs=The cronjob parts, their scripts and last runs.`, `design_node=The design's top node and the objects below it.`, `dse=Browse and query the database directly.` ....
+Standard: ein Hash mit 65: `audit=Who changed what: the audit settings and archives.`, `broken_relations=Visible content that links to deleted, hidden or trashed content.`, `storage_files=Files in the storage that nothing uses, and files with the wrong owner or mode.`, `cache=Clear or regenerate the caches.`, `image_aliases=See how image aliases are made, run bulk jobs, test images and sources, and change their settings.`, `classes=The content classes and their attributes.`, `datatypes=Every datatype of the kernel and the extensions, and how the classes and content use it.`, `collected=What visitors sent through forms.`, `contentfinder=Find content by its id, remote id or path.`, `cronjobs=The cronjob parts, their scripts and last runs.`, `design_node=The design's top node and the objects below it.`, `dse=Browse and query the database directly.` ....
 
 ```ini
 <?php /* #?ini charset="utf-8"?
@@ -453,7 +454,7 @@ LinkDescriptions[extensions]=Activate and deactivate extensions.
 LinkDescriptions[ezupdate]=Packages with a newer release, and their updates.
 LinkDescriptions[git_manager]=The Git checkout of the installation and its updates.
 LinkDescriptions[git_manager_backup]=Make, download and remove backups.
-# ... 44 weitere in der ausgelieferten Datei
+# ... 45 weitere in der ausgelieferten Datei
 */ ?>
 ```
 
@@ -496,9 +497,8 @@ LinkFigureTemplates[cronjobs]=design:setup/setupmenu_figure.tpl
 > Der Log-Viewer (doc/eng-us/features/6.0/log-viewer.md): Logdateien verfolgen, durchsuchen und querverweisen, nur mit setup/logs  
 > Request Shield (exp\_request\_shield, Teil der Standardpakete): der Filter vor der Site, direkt nach den  
 > Logdateien. Hier genannt, damit er diesen Platz hat; ohne die Erweiterung gibt es ihr Modul nicht, und der Link  
-> fällt weg (\[MenuAccessSettings\] CheckViewAccess). Die eigene menu.ini.append.php der Erweiterung nennt ihn auch, für  
-> ältere Kernel, und ergänzt ihre Policy (PolicyList\_request\_shield\[\]=requestshield/read): ein Kernel-Menü nennt nur  
-> die Policies von Kernel-Modulen.  
+> fällt weg (\[MenuAccessSettings\] CheckViewAccess). Die eigene menu.ini.append.php der Erweiterung nennt ihn auch, für ältere Kernel,  
+> und ergänzt ihre Policy (PolicyList\_request\_shield\[\]=requestshield/read): ein Kernel-Menü nennt nur die Policies von Kernel-Modulen.  
 > Die Seite des Reiters Design (sein URL\[default\]), in der Gruppe, die für den Reiter steht (GroupTabs\[design\]): nur angezeigt,  
 > solange der Reiter nicht im oberen Menü ist  
 > Entfernt seit 4.3. Aktivieren, wenn Sie besondere Anforderungen haben.  
@@ -520,6 +520,7 @@ LinkFigureTemplates[cronjobs]=design:setup/setupmenu_figure.tpl
 > verwaist, eine gemeinsame E-Mail-Adresse; nur mit user/hygiene. Derselbe Schlüssel steht in \[Leftmenu\_user\].  
 > Die Datentabellen, die benannten Datenbankverbindungen und der Secret-Store (doc/eng-us/features/6.0/data-tables.md,  
 > doc/eng-us/features/6.0/secret-store.md)  
+> Das Verschlüsselungssystem des Kernels (doc/eng-us/guides/encryption)  
 > Die GraphQL-API (doc/eng-us/features/6.0/graphql.md)  
 > Die Zeilen von ezsite\_data, nur lesbar (Setup > Site-Daten)  
 > Das Hilfe-Center, die Startseite der Hilfe (exphelp/dashboard)  
@@ -531,7 +532,7 @@ LinkFigureTemplates[cronjobs]=design:setup/setupmenu_figure.tpl
 > PolicyList\_toolbar\_management\[\]=visual/\*  
 > RAD schließt die Gruppe „Site und URLs“  
 
-Standard: ein Hash mit 51: `overview=setup/menu`, `cache=setup/cache`, `image_aliases=setup/aliases`, `static_publishing=staticpublish/dashboard`, `audit=audit/settings`, `classes=class/grouplist`, `datatypes=class/datatype/list`, `collected=infocollector/overview`, `contentfinder=contentfinder/search`, `unreferenced_objects=contentcheck/unreferenced`, `broken_relations=contentcheck/brokenrelations`, `storage_files=contentcheck/storage` ....
+Standard: ein Hash mit 52: `overview=setup/menu`, `cache=setup/cache`, `image_aliases=setup/aliases`, `static_publishing=staticpublish/dashboard`, `audit=audit/settings`, `classes=class/grouplist`, `datatypes=class/datatype/list`, `collected=infocollector/overview`, `contentfinder=contentfinder/search`, `unreferenced_objects=contentcheck/unreferenced`, `broken_relations=contentcheck/brokenrelations`, `storage_files=contentcheck/storage` ....
 
 ```ini
 <?php /* #?ini charset="utf-8"?
@@ -559,13 +560,13 @@ Links[logs]=setup/logs
 Links[request_shield]=requestshield/dashboard
 Links[extensions]=setup/extensions
 Links[design_node]=content/view/full/58
-# ... 31 weitere in der ausgelieferten Datei
+# ... 32 weitere in der ausgelieferten Datei
 */ ?>
 ```
 
 ## LinkNames
 
-Standard: ein Hash mit 25: `image_aliases=Image aliases`, `static_publishing=Static publishing`, `audit=Audit`, `datatypes=Datatypes`, `contentfinder=Content finder`, `unreferenced_objects=Unreferenced objects`, `broken_relations=Broken relations`, `storage_files=Storage files`, `maintenance=Maintenance`, `telemetry=Telemetry`, `migrations=Migrations`, `cronjobs=Cronjobs` ....
+Standard: ein Hash mit 26: `image_aliases=Image aliases`, `static_publishing=Static publishing`, `audit=Audit`, `datatypes=Datatypes`, `contentfinder=Content finder`, `unreferenced_objects=Unreferenced objects`, `broken_relations=Broken relations`, `storage_files=Storage files`, `maintenance=Maintenance`, `telemetry=Telemetry`, `migrations=Migrations`, `cronjobs=Cronjobs` ....
 
 ```ini
 <?php /* #?ini charset="utf-8"?
@@ -593,7 +594,7 @@ LinkNames[preload]=Preload Sites
 LinkNames[user_hygiene]=Check user accounts
 LinkNames[datatables]=Data tables
 LinkNames[data_connections]=Connections
-# ... 5 weitere in der ausgelieferten Datei
+# ... 6 weitere in der ausgelieferten Datei
 */ ?>
 ```
 
@@ -1056,6 +1057,20 @@ Standard: eine Liste mit 1: `secrets/manage`.
 # ein leeres "PolicyList_secrets[]" zuerst ersetzt die ausgelieferte Liste; ohne es werden die Einträge hinzugefügt
 PolicyList_secrets[]
 PolicyList_secrets[]=secrets/manage
+*/ ?>
+```
+
+## PolicyList_encryption
+
+Standard: eine Liste mit 1: `encryption/manage`.
+
+```ini
+<?php /* #?ini charset="utf-8"?
+# settings/override/menu.ini.append.php
+[Leftmenu_setup]
+# ein leeres "PolicyList_encryption[]" zuerst ersetzt die ausgelieferte Liste; ohne es werden die Einträge hinzugefügt
+PolicyList_encryption[]
+PolicyList_encryption[]=encryption/manage
 */ ?>
 ```
 

@@ -103,6 +103,10 @@ Stage database     pending (1 pending)
 1. Die Sperre `var/<site>/upgrade.lock` wird genommen: Ein zweiter Lauf zur selben Zeit endet mit Exit-Code 1. Es ist
    dieselbe Sperre, die ein Lauf von [Migrationen](migrationen.md) nimmt, sodass ein Upgrade und ein Migrationslauf
    nie gleichzeitig schreiben.
+   Eine Sperrdatei, die der Lauf nicht öffnen kann, wird als solche gemeldet, nicht als ein anderer Lauf: "cannot open
+   the lock file ... for writing, owned by root with mode 0644 (this run is <user>)", meist eine Sperrdatei, die ein
+   Lauf als root hinterlassen hat. Geben Sie die Datei dem Benutzer, unter dem die Website läuft, oder starten Sie den
+   Lauf als ihr Besitzer.
 2. Vor dem ersten Schreiben wird ein Sicherungspunkt angelegt (siehe unten), der Punkt zum Zurückrollen; scheitert
    er, wird nichts geändert.
 3. Die offenen Schritte laufen der Reihe nach. Nach jedem sieht der Schritt erneut in der Installation nach; nur wenn

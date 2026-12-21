@@ -10,7 +10,7 @@ generated: exp:help:examples
 ---
 # site.ini
 
-The shipped settings of `settings/site.ini`: 93 blocks, 807 settings.
+The shipped settings of `settings/site.ini`: 93 blocks, 811 settings.
 
 > Exponential configuration file.  
 >
@@ -41,7 +41,7 @@ The shipped settings of `settings/site.ini`: 93 blocks, 807 settings.
 | [InformationCollectionSettings](InformationCollectionSettings.md) | 1 |
 | [Session](Session.md) | 14 |
 | [UserSessionSettings](UserSessionSettings.md) | 12 |
-| [DebugSettings](DebugSettings.md) | 17 |
+| [DebugSettings](DebugSettings.md) | 19 |
 | [RequestLogSettings](RequestLogSettings.md) | 4 |
 | [HTMLForms](HTMLForms.md) | 2 |
 | [URLTranslator](URLTranslator.md) | 15 |
@@ -73,7 +73,7 @@ The shipped settings of `settings/site.ini`: 93 blocks, 807 settings.
 | [SetupSettings](SetupSettings.md) | 8 |
 | [RegionalSettings](RegionalSettings.md) | 18 |
 | [UnitSettings](UnitSettings.md) | 2 |
-| [FileSettings](FileSettings.md) | 22 |
+| [FileSettings](FileSettings.md) | 24 |
 | [PageLayoutHooks](PageLayoutHooks.md) | 1 |
 | [TemplateSettings](TemplateSettings.md) | 26 |
 | [TemplateBridgeSettings](TemplateBridgeSettings.md) | 4 |

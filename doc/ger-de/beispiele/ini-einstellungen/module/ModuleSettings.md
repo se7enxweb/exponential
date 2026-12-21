@@ -59,6 +59,7 @@ ExtensionRepositories[]
 > Das wird derzeit verwendet, damit URL-Aliase keine  
 > bestehenden Modulnamen überschreiben  
 > Die Datentabellen und die benannten Datenbankverbindungen (doc/eng-us/features/6.0/data-tables.md)  
+> Das Verschlüsselungssystem des Kernels: seine Richtlinien (expEncryption, doc/eng-us/guides/encryption)  
 > Die GraphQL-API mit der Sitzung der Weboberfläche (doc/eng-us/features/6.0/graphql.md)  
 > Migrationen: Setup > Migrationen, ihr Stand, Läufe und Rücknahme (doc/eng-us/guides/migrations.md)  
 > Moderation: Dashboard > Neue Inhalte, die neuesten Inhalte mit ihrer Zurückhaltung und Aktionen auf einer Auswahl  
@@ -68,7 +69,7 @@ ExtensionRepositories[]
 > Die gespeicherten Benachrichtigungen des angemeldeten Benutzers: auflisten, öffnen, Aktion (kernel/classes/usernotification)  
 > Die Richtlinienfunktionen der Webhooks: webhook/read, webhook/manage (keine Ansichten; doc/eng-us/headless/webhooks-api.md)  
 
-Standard: eine Liste mit 43: `analytics`, `apikey`, `audit`, `class`, `collaboration`, `contentcheck`, `csp`, `contentfinder`, `content`, `datatable`, `error`, `exphelp` ....
+Standard: eine Liste mit 45: `analytics`, `apikey`, `audit`, `class`, `collaboration`, `contentcheck`, `csp`, `contentfinder`, `content`, `datatable`, `encryption`, `error` ....
 
 ```ini
 <?php /* #?ini charset="utf-8"?
@@ -86,6 +87,7 @@ ModuleList[]=csp
 ModuleList[]=contentfinder
 ModuleList[]=content
 ModuleList[]=datatable
+ModuleList[]=encryption
 ModuleList[]=error
 ModuleList[]=exphelp
 ModuleList[]=graphql
@@ -95,8 +97,7 @@ ModuleList[]=layout
 ModuleList[]=mailpreferences
 ModuleList[]=migration
 ModuleList[]=moderation
-ModuleList[]=notification
-# ... 23 weitere in der ausgelieferten Datei
+# ... 25 weitere in der ausgelieferten Datei
 */ ?>
 ```
 

@@ -10,11 +10,12 @@ generated: exp:help:examples
 ---
 # Das Modul oauth
 
-Name `Rest client authorization`, definiert in `kernel/private/modules/oauth/module.php`. 1 Ansichten.
+Name `Rest client authorization`, definiert in `kernel/private/modules/oauth/module.php`. 2 Ansichten.
 
 | Ansicht | Adresse | Richtlinienfunktionen |
 |---|---|---|
 | [authorize](authorize.md) | `/oauth/authorize` | (Modul) |
+| [logout](logout.md) | `/oauth/logout` | (Modul) |
 
 - [Die Richtlinien dieses Moduls](../../richtlinien/oauth.md)
 

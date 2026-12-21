@@ -27,11 +27,14 @@ Was `--help` ausgibt, so wie der Befehl es schreibt:
 Write the OpenAPI 3.1 document of the content API (/api/content/v1)
 It is generated from the content classes of the siteaccess, as /api/openapi.json serves it,
 whether or not the API is switched on. --core writes the document without classes: the value
-types, ContentBase, Location, pages and errors (share/api/exponential-core.openapi.json).
+types, ContentBase, Location, pages and errors, and the operations of the feature sets an app
+edits with (share/api/exponential-core.openapi.json); --extended adds every other feature set
+(share/api/exponential-extended.openapi.json).
 
 ./console exp:api:openapi:export --siteaccess=site --output=openapi.json
 ./console exp:api:openapi:export --server-url=https://www.example.com/api/content/v1
 ./console exp:api:openapi:export --core --output=share/api/exponential-core.openapi.json
+./console exp:api:openapi:export --extended --output=share/api/exponential-extended.openapi.json
 
 Exit code: 0 written; 1 the file could not be written; 2 wrong options.
 ```
@@ -43,6 +46,7 @@ Exit code: 0 written; 1 the file could not be written; 2 wrong options.
 | `--output` | erforderlich | in diese Datei schreiben statt auf den Bildschirm |
 | `--server-url` | erforderlich | die Adresse der API im Dokument (servers) |
 | `--core` |  | das Kerndokument, ohne Klassen |
+| `--extended` |  | das erweiterte Dokument: das Kerndokument und jedes Feature-Set |
 
 Aus den Optionsdefinitionen im Code gelesen (`startup()`, `getOptions()`, `options()` oder `ezcConsoleOption`). Jedes Skript nimmt außerdem die Standardoptionen des Skript-Frameworks (`--help`, `--siteaccess`, `--debug`, `--quiet`, `--allow-root-user` ...).
 

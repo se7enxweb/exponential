@@ -2,20 +2,56 @@
 title: cronjob.ini [CronjobSettings]
 audience: developer, admin
 category: examples
-summary: "Die Einstellungen von [CronjobSettings] in cronjob.ini: ScriptDirectories, Scripts, ExtensionDirectories, MaxScriptExecutionTime"
-keywords: Einstellung, cronjob.ini, CronjobSettings, INI, setting, ScriptDirectories, Scripts, ExtensionDirectories, MaxScriptExecutionTime
+summary: "Die Einstellungen von [CronjobSettings] in cronjob.ini: LockHandler, Runner, ScriptDirectories, Scripts, ExtensionDirectories, MaxScriptExecutionTime"
+keywords: Einstellung, cronjob.ini, CronjobSettings, INI, setting, LockHandler, Runner, ScriptDirectories, Scripts, ExtensionDirectories, MaxScriptExecutionTime
 type: generated
 generated: exp:help:examples
 ---
 # cronjob.ini [CronjobSettings]
 
-Der Block `[CronjobSettings]` von `settings/cronjob.ini`, mit 4 Einstellung(en).
+Der Block `[CronjobSettings]` von `settings/cronjob.ini`, mit 6 Einstellung(en).
 
 Bearbeiten Sie `settings/cronjob.ini` nie selbst: Ein Update ersetzt die Datei. Schreiben Sie die Einstellungen, die Sie ändern, in ein Override, das Vorrang vor der ausgelieferten Datei hat:
 
 - `settings/override/cronjob.ini.append.php` für jeden Siteaccess,
 - `settings/siteaccess/<siteaccess>/cronjob.ini.append.php` für einen Siteaccess,
 - `extension/<extension>/settings/cronjob.ini.append.php` in einer Erweiterung (gelesen, wenn die Erweiterung aktiv ist).
+
+## LockHandler
+
+> Die Sperre eines Teils (#16915). mutex: eine Sperrdatei pro Skript auf diesem Host, wie  
+> bisher. database: eine Sperre pro Teil in der Tabelle exp\_cron\_lock, gemeinsam für  
+> jeden Server und jede Funktionsinstanz (beim ersten Gebrauch angelegt). Auch eine Klasse, die  
+> expCronLock implementiert, kann genannt werden. Ein einzelner Lauf (runcronjobs.php <part>  
+> --time-budget=<seconds>) nimmt immer eine gemeinsame Sperre: Exit-Code 0 fertig, 3 Arbeit  
+> bleibt, 4 läuft bereits, 1 fehlgeschlagen.  
+
+Standard: `mutex`.
+
+```ini
+<?php /* #?ini charset="utf-8"?
+# settings/override/cronjob.ini.append.php
+[CronjobSettings]
+LockHandler=mutex
+*/ ?>
+```
+
+## Runner
+
+> Wer die Teile ausführt. single: der Aufruf von runcronjobs.php (eine Crontab-Zeile oder der  
+> Aufruf eines Schedulers), wie bisher. expqueue: Der Aufruf stellt den Teil nur  
+> als expqueue-Job ein (Typ cronjob\_part, Handler expCronPartQueueHandler), und  
+> die Worker der Warteschlange führen ihn mit einem Zeitbudget aus.  
+
+Standard: `single`.
+
+```ini
+<?php /* #?ini charset="utf-8"?
+# settings/override/cronjob.ini.append.php
+[CronjobSettings]
+Runner=single
+*/ ?>
+```
 
 ## ScriptDirectories
 

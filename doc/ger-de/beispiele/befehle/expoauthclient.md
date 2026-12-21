@@ -2,14 +2,14 @@
 title: exp:expoauthclient
 audience: developer, admin
 category: examples
-summary: "Register and list OAuth clients: public clients for mobile, desktop and browser applications (PKCE, no secret) and confidential ones, with several redirect URIs."
+summary: "OAuth-Clients registrieren und auflisten: öffentliche Clients für Mobil-, Desktop- und Browser-Anwendungen (PKCE, kein Geheimnis) und vertrauliche, mit mehreren Weiterleitungs-URIs."
 keywords: Konsole, Befehl, exp:expoauthclient, expoauthclient, console, command, CLI, expoauthclient.php, exp:oauth:client
 type: generated
 generated: exp:help:examples
 ---
 # exp:expoauthclient
 
-Register and list OAuth clients: public clients for mobile, desktop and browser applications (PKCE, no secret) and confidential ones, with several redirect URIs.
+OAuth-Clients registrieren und auflisten: öffentliche Clients für Mobil-, Desktop- und Browser-Anwendungen (PKCE, kein Geheimnis) und vertrauliche, mit mehreren Weiterleitungs-URIs.
 
 Skript `bin/php/expoauthclient.php`, Code in `kernel/private/classes/commands/expoauthclient.php`. Führen Sie es im Wurzelverzeichnis der Installation aus, als der Benutzer, unter dem der Webserver läuft:
 
@@ -45,13 +45,13 @@ Exit code: 0 done; 1 refused (the reasons are printed); 2 wrong arguments.
 
 | Option | Wert | Hilfe |
 |---|---|---|
-| `--name` | erforderlich | create: the name users see when the application asks for authorization |
-| `--description` | erforderlich | create: a description |
-| `--public` |  | create: a public client, without a secret (PKCE with S256) |
-| `--client-id` | erforderlich | create: a fixed client identifier (3 to 64 of A-Z a-z 0-9 . _ -); random without it |
-| `--redirect-uri` | erforderlich | create, redirect-uris: a redirect URI; may be repeated |
-| `--owner` | erforderlich | create: the user ID of the owner (default: the administrator, 14) |
-| `--json` |  | print JSON |
+| `--name` | erforderlich | create: der Name, den Benutzer sehen, wenn die Anwendung um Autorisierung bittet |
+| `--description` | erforderlich | create: eine Beschreibung |
+| `--public` |  | create: ein öffentlicher Client, ohne Geheimnis (PKCE mit S256) |
+| `--client-id` | erforderlich | create: ein fester Client-Bezeichner (3 bis 64 Zeichen aus A-Z a-z 0-9 . _ -); ohne die Option zufällig |
+| `--redirect-uri` | erforderlich | create, redirect-uris: eine Weiterleitungs-URI; kann wiederholt werden |
+| `--owner` | erforderlich | create: die Benutzer-ID des Besitzers (Standard: der Administrator, 14) |
+| `--json` |  | JSON ausgeben |
 
 Aus den Optionsdefinitionen im Code gelesen (`startup()`, `getOptions()`, `options()` oder `ezcConsoleOption`). Jedes Skript nimmt außerdem die Standardoptionen des Skript-Frameworks (`--help`, `--siteaccess`, `--debug`, `--quiet`, `--allow-root-user` ...).
 

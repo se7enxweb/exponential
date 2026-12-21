@@ -12,6 +12,7 @@ registers a type that says how it reads. This guide shows both.
 | Emit | `expUserNotificationService::notify( string $type, int[] $recipientUserIds, array $data = [], array $options = [] ): expUserNotificationResult` |
 | Options | `source` (string, the extension, e.g. `newsletter`), `reference` (string up to 100, e.g. `edition:12`), `eventKey` (string up to 64, idempotency), `contentObjectId` (int), `actorId` (int, excluded unless `notifyActor`), `notifyActor` (bool), `outward` (bool; only `true` lets the event go to chat, sms or push, missing means no), `siteaccess` (string) |
 | Result | `expUserNotificationResult::storedIds()`, `queued()`, `skipped()` (code per recipient/channel) |
+| Symfony Notifier | `symfony/notifier` (^5.4, ^6.4, ^7.4 or ^8.0) is suggested, not required; `expUserNotificationChannelRegistry::notifierInstalled()` says whether it is there. Without it `notify()` delivers nothing and skips each recipient with `notifier_missing` |
 | Type contract | interface `expUserNotificationType`; base class `expUserNotificationBaseType` (implement `label()`, `title()`, `text()`, `url()`, `outwardText()`) |
 | View passed to a type | `expUserNotificationView` (`viewerId()`, `state( $objectId )`, `objectName( $objectId )`, `mayLink( $objectId )`, `stateNote( $objectId )`); a type's `url()` returns a path of this site **with a leading `/`** (`/acme/order/12`), anything else is dropped |
 | Type registration | in the extension's `settings/usernotification.ini.append.php`: `[Types] List[]=<id>`, `[Type_<id>] Class=...`, `MailCategory=...` |

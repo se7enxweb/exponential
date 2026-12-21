@@ -19,6 +19,7 @@ Never edit `settings/cronjob.ini` itself: an update replaces it. Put the setting
 
 ## Scripts
 
+> Direct uploads to the bucket never taken by a form (file.ini \[eZDFSS3Settings\] PresignedUploads; nothing while off)  
 > E-mail preferences retention (mailpreferences.ini \[ConsentSettings\], \[SuppressionSettings\])  
 > Signed-in sessions: expired ones end, ended ones go after site.ini \[UserSessionSettings\] RetentionDays  
 > Account deletion requests of the API set account whose cooling-off period is over (rest.ini \[AccountApiSettings\]  
@@ -29,7 +30,7 @@ Never edit `settings/cronjob.ini` itself: an update replaces it. Put the setting
 > Help maintained as content: old answers to "Was this helpful?" go after exphelp.ini \[ContentSettings\] FeedbackKeepDays,  
 > and with DitaHistoryDirectory set the DITA export of the help is recorded in git (doc/eng-us/features/6.0/help-content.md)  
 
-Default: a list of 8: `basket_cleanup.php`, `linkcheck.php`, `mailpreferences.php`, `usersessions.php`, `accountdeletions.php`, `searchalerts.php`, `useraudit.php`, `exphelp.php`.
+Default: a list of 9: `basket_cleanup.php`, `directuploadcleanup.php`, `linkcheck.php`, `mailpreferences.php`, `usersessions.php`, `accountdeletions.php`, `searchalerts.php`, `useraudit.php`, `exphelp.php`.
 
 ```ini
 <?php /* #?ini charset="utf-8"?
@@ -38,6 +39,7 @@ Default: a list of 8: `basket_cleanup.php`, `linkcheck.php`, `mailpreferences.ph
 # an empty "Scripts[]" first replaces the shipped list; without it the items are added
 Scripts[]
 Scripts[]=basket_cleanup.php
+Scripts[]=directuploadcleanup.php
 Scripts[]=linkcheck.php
 Scripts[]=mailpreferences.php
 Scripts[]=usersessions.php

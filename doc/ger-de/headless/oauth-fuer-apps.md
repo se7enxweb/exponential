@@ -132,6 +132,10 @@ einzige „Endpoint URI“ als einzige Redirect-URI.
   REST-Kernel (siehe [das nginx-Beispiel](../beispiele/webserver/nginx.md)). Der REST-Kernel beantwortet die Namen
   von `rest.ini [WellKnownSettings] Map[]` und für jeden anderen 404; eine Erweiterung ergänzt eigene (etwa
   `assetlinks.json`) mit `Map[<name>]=<Route unter dem API-Präfix>` und einer Route ihres REST-Providers.
+  Wo die Regeln des Webservers älter sind als diese Umleitung und `/.well-known/<name>` an `index.php` schicken, gibt
+  `index.php` jeden solchen Namen (ein Segment) ohne Lesen einer Einstellung an den REST-Kernel weiter, sodass auch die
+  Namen antworten, die eine Erweiterung einträgt; tiefere Pfade (ACME) und Punktnamen bleiben beim Webserver und der
+  Website.
 - `password` steht nur in `grant_types_supported`, solange `PasswordGrantClients[]` einen Client nennt; `plain` in
   `code_challenge_methods_supported` nur mit `AllowPlainPkce=enabled` (und nie für einen öffentlichen Client).
   `response_types_supported` nennt nur `code`: der implizite Grant (`ImplicitGrant`) bleibt für bestehende
@@ -250,6 +254,11 @@ nur, wenn die Person angemeldet bleiben wollte, nie in `localStorage`.
 - Jedes Zustimmungsformular trägt einen Einmalwert, gebunden an die Session und die Parameter der Anfrage: ein
   Authorize-POST, der nicht aus dem dieser Person gezeigten Formular kommt, gewährt nichts. Die Seite nennt, wohin die
   Person geschickt wird (den Host oder „eine App auf diesem Gerät“).
+- `scope` ist optional; die Exponential App sendet keinen. Der Einmalwert wird aus den Parametern berechnet, so wie
+  das Zustimmungsformular sie zurücksendet: Ein fehlender `scope` zählt als leer, eine fehlende
+  `code_challenge_method` als die Methode, für die sie steht. Ein anderer Client, eine andere Weiterleitungs-URI, ein
+  anderer Scope, State oder Challenge ergibt weiterhin einen anderen Wert. (Bis zum 18.12.2026 zeigte eine Anfrage
+  ohne `scope` nach jedem Authorize erneut die Zustimmungsseite.)
 - Ein Autorisierungscode wird einmal verwendet (vor dem Ausstellen der Token entfernt) und gilt `AuthCodeTTL` Sekunden
   (600).
 - Wiederverwendung eines Refresh-Tokens wird nur an einem doppelten Schlüssel erkannt; ein anderer Datenbankfehler ist

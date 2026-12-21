@@ -172,6 +172,7 @@ PermissionSQLOptimization=enabled
 > access to the role module  
 > You can also specify views by adding a / and the viewname  
 > This is a fake omission: we need a manual policy check, therefore implemented directly in oauth/authorize.php  
+> The OpenID Connect end-session end point: everyone may sign out (kernel/private/modules/oauth/logout.php)  
 > Order receipts decide for themselves: the customer who placed the order, or  
 > shop/administrate (eZShopReceipt::canView); everyone else gets the login form.  
 > E-mail preferences: settings and export check the login themselves, manage,  
@@ -194,7 +195,7 @@ PermissionSQLOptimization=enabled
 > Image aliases made on demand (image.ini \[AliasSettings\]): a signed URL is the permission to read the image and to  
 > make the alias; an unsigned one only serves an alias that exists (expImageAliasServer). No session is started.  
 
-Default: a list of 28: `user/login`, `user/logout`, `user/register`, `user/activate`, `user/success`, `user/forgotpassword`, `layout`, `manual`, `ezinfo`, `paypal/notify_url`, `switchlanguage`, `oauth/authorize` ....
+Default: a list of 29: `user/login`, `user/logout`, `user/register`, `user/activate`, `user/success`, `user/forgotpassword`, `layout`, `manual`, `ezinfo`, `paypal/notify_url`, `switchlanguage`, `oauth/authorize` ....
 
 ```ini
 <?php /* #?ini charset="utf-8"?
@@ -214,6 +215,7 @@ PolicyOmitList[]=ezinfo
 PolicyOmitList[]=paypal/notify_url
 PolicyOmitList[]=switchlanguage
 PolicyOmitList[]=oauth/authorize
+PolicyOmitList[]=oauth/logout
 PolicyOmitList[]=shop/orderreceipt
 PolicyOmitList[]=shop/orderreciept
 PolicyOmitList[]=mailpreferences/settings
@@ -221,8 +223,7 @@ PolicyOmitList[]=mailpreferences/manage
 PolicyOmitList[]=mailpreferences/unsubscribe
 PolicyOmitList[]=mailpreferences/confirm
 PolicyOmitList[]=mailpreferences/request
-PolicyOmitList[]=mailpreferences/export
-# ... 8 more in the shipped file
+# ... 9 more in the shipped file
 */ ?>
 ```
 

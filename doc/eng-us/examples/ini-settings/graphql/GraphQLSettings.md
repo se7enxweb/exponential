@@ -19,17 +19,19 @@ Never edit `settings/graphql.ini` itself: an update replaces it. Put the setting
 
 ## Enabled
 
-> enabled or disabled (the default). Off until it is switched on, for every siteaccess or in the settings of one  
-> (settings/siteaccess/<siteaccess>/graphql.ini.append.php). Disabled: /api/graphql answers 404, the session end  
-> point graphql/query answers 404, nothing else changes.  
+> enabled (the default) or disabled. On in every siteaccess of SiteAccessList\[\] (empty: every siteaccess), with the  
+> content REST API (rest.ini \[ContentApiSettings\] Enabled=graphql) and the contract documents. Switch it off for every  
+> siteaccess in settings/override or for one in settings/siteaccess/<siteaccess>/graphql.ini.append.php (or with  
+> ./console exp:graphql:disable). Disabled: /api/graphql, the session end point graphql/query, the content API and the  
+> contract documents answer 404, nothing else changes.  
 
-Default: `disabled`.
+Default: `enabled`.
 
 ```ini
 <?php /* #?ini charset="utf-8"?
 # settings/override/graphql.ini.append.php
 [GraphQLSettings]
-Enabled=disabled
+Enabled=enabled
 */ ?>
 ```
 
@@ -224,19 +226,20 @@ AnonymousAllowedFieldList[]
 
 ## Introspection
 
-> Introspection (the schema read by a client, as the playground does):  
->   signed-in  (the default) for a request signed in by a token, a personal API key or a session; refused for  
->              anonymous requests  
->   enabled    for every request  
+> Introspection (the schema read by a client, as the playground does), and with rest.ini \[ContentApiSettings\]  
+> SchemaAccess=graphql the OpenAPI document and the SDL. Every requester gets only the classes and fields it may read;  
+> a public request (anonymous, a public read key) never the classes of ExcludedClassList\[\]:  
+>   enabled    (the default) for every request: anonymous requests read the public contract  
+>   signed-in  for a request signed in by a token, a personal API key or a session; refused for anonymous requests  
 >   disabled   for none (the console commands still print the schema)  
 
-Default: `signed-in`.
+Default: `enabled`.
 
 ```ini
 <?php /* #?ini charset="utf-8"?
 # settings/override/graphql.ini.append.php
 [GraphQLSettings]
-Introspection=signed-in
+Introspection=enabled
 */ ?>
 ```
 

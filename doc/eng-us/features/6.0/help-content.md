@@ -385,6 +385,9 @@ The help objects are read from the database once and kept as plain rows in the c
   removal, a state or section change) only the objects whose own signature changed are read again; the others are
   taken from the file. A change of a help class or a section reads every object again. One process reads while the
   others wait for its file (a lock next to it).
+  A web process keeps the stamp itself for `exphelp.ini [ContentSettings] StampCacheSeconds` seconds (default 30; 0
+  asks on every request), so a persistent worker of Exponential Velocity asks at most once in that time and a change
+  to the help shows after 30 seconds at the latest. Commands always ask.
 - **Who sees what** is decided from the rows (`expHelpContentAccess`): the object's class, section, owner, states and
   locations against the user's `content/read` and `content/edit` policies, the way `eZContentObject::checkAccess()`
   compares them (Class, ParentClass, ParentDepth, Section, User_Section, Language, Owner, ParentOwner, State,
