@@ -11,7 +11,9 @@ type: help
 
 Diese Seite richtet sich an Integratoren, die Benutzer sich "einmal anmelden" lassen sollen, mit einem
 Identitätsanbieter des Unternehmens oder mit einem sozialen Konto. Exponential hat einen Hook für Single Sign-on und
-eine Erweiterung für Social Login; es hat **keine SAML-Umsetzung und keinen OpenID-Connect-Anbieter**. Diese Seite
+eine Erweiterung für Social Login; es hat **keine SAML-Umsetzung**, und seit
+Exponential 6.0.15 (in Entwicklung) ist sein OAuth-Server ein **OpenID-Connect-Anbieter**
+([OpenID Connect](../../headless/openid-connect.md)). Diese Seite
 erklärt, was vorhanden ist, die übliche Architektur, die die Lücke füllt, und wie Sie sie sicher bauen.
 
 ## Inhalt
@@ -31,7 +33,7 @@ erklärt, was vorhanden ist, die übliche Architektur, die die Lücke füllt, un
 | Anmeldung mit Google, Facebook, Meta, Instagram, Twitter, ID.me | Ja, als OAuth-2.0-Client mit `state` und PKCE | `sevenx_authentication_2fa` (`login_handler/`) |
 | SAML-2.0-Service-Provider | Nein | Ein identitätsbewusster Proxy davor oder eigene Entwicklung |
 | OpenID-Connect-Client mit Prüfung des ID-Tokens | Nein (in den sozialen Handlern nur Userinfo) | Proxy oder eigene Entwicklung |
-| Exponential als Identitätsanbieter für andere Anwendungen | Nur als OAuth-2.0-Autorisierungsserver für seine REST-API | [OAuth-Anwendungen](oauth-anwendungen-fuer-integrationen.md) |
+| Exponential als Identitätsanbieter für andere Anwendungen | Ja, als OpenID-Connect-Anbieter (seit 6.0.15) und als OAuth-2.0-Autorisierungsserver für seine REST-API | [OpenID Connect](../../headless/openid-connect.md), [OAuth-Anwendungen](oauth-anwendungen-fuer-integrationen.md) |
 
 ## Der Hook für Single Sign-on
 

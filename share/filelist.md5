@@ -11625,7 +11625,7 @@ b1de9c73b6f0fe50dd4a946d4b3d12b2  doc/eng-us/help/integrators/rss-atom-and-opml-
 30d105ef14dd10f06d72057da9a69125  doc/eng-us/help/integrators/search-engine-integration.md
 1167ddb20bf0aa93f9359d898684e290  doc/eng-us/help/integrators/security-for-integrations.md
 caf919549e5121886d7611ffd2e15129  doc/eng-us/help/integrators/service-accounts-roles-and-policies.md
-be2f436bcaf7b3060333270610f3bee6  doc/eng-us/help/integrators/single-sign-on-and-social-login.md
+85a80a76e47d3e6f45d2fb52187436b0  doc/eng-us/help/integrators/single-sign-on-and-social-login.md
 e37232e565c99985c1df10f87433d8d9  doc/eng-us/help/integrators/statements-of-work-for-integrations.md
 db0a06c91e2fdfca8c8f5dde799cff37  doc/eng-us/help/integrators/syndication-between-installations.md
 09d924e598a90d4c808fd3b26dc9c803  doc/eng-us/help/integrators/testing-integrations.md
@@ -14014,7 +14014,7 @@ de3f065548897d491a4f68b3db36b749  doc/eng-us/specifications/6.0/xrowextract.md
 3776e41e02736ef2a668d89f556dc372  doc/eng-us/specifications/trunk/webdav/testing.txt
 4283b436a52ce19f8703ab633cb14f06  doc/eng-us/standards/README.md
 252df4ad929147a4f4291beb83c99f09  doc/eng-us/standards/accessibility.md
-74d1cbbc634220c728dfae2fcbb43e08  doc/eng-us/standards/apis-and-protocols.md
+cf9de1f9a615da45836f781d4267d654  doc/eng-us/standards/apis-and-protocols.md
 39949cf066422cd612cb27af3147ffb3  doc/eng-us/standards/architecture/compatibility-releases-deployment.md
 cb656231284cc62aab9930e9704740fa  doc/eng-us/standards/architecture/kernel-architecture.md
 c82ccb5029181dda770339fe7005bf37  doc/eng-us/standards/architecture/layering-and-naming.md
@@ -20906,7 +20906,7 @@ bbfd66970f1b397389e7213b14e83aef  doc/ger-de/hilfe/integratoren/playbook-fuer-in
 8d122bb4db2861b42bb427725f650215  doc/ger-de/hilfe/integratoren/rss-atom-und-opml-feeds.md
 7082a5d44727e3ace7f0abfdd97f05dd  doc/ger-de/hilfe/integratoren/sicherheit-fuer-integrationen.md
 d48b613ee00f01eecf62a1d709a16fea  doc/ger-de/hilfe/integratoren/sicherheits-checkliste-fuer-integrationen.md
-bc9dab2ea23607a96822057e0093dbe2  doc/ger-de/hilfe/integratoren/single-sign-on-und-social-login.md
+80f02b1f936d551391e898f91c89ee87  doc/ger-de/hilfe/integratoren/single-sign-on-und-social-login.md
 200cd61d697bd7c602120c3c0fbf965c  doc/ger-de/hilfe/integratoren/statisches-hosting-fuer-ihre-kunden-anbieten.md
 2249edef0f3239157556c120e510cad5  doc/ger-de/hilfe/integratoren/syndizierung-zwischen-installationen.md
 355a1e638e1404e5a83cde5f7d3c86f2  doc/ger-de/hilfe/integratoren/uebergabe-einer-integration.md
@@ -24454,7 +24454,7 @@ abde9c42a1d4341895fe65062fdf54ff  doc/ger-de/spezifikationen/trunk/webdav/design
 51bc2087567b61328ee13ab371704a59  doc/ger-de/spezifikationen/trunk/webdav/testing.txt
 b3497ad5bfe283bba71726be60f7504d  doc/ger-de/sprachen.md
 646670ae34963ff3e0c2c29b89df73d0  doc/ger-de/standards/README.md
-aa6410529e6e248086ac638655440bc5  doc/ger-de/standards/apis-und-protokolle.md
+4da5d1193233e0620584fcac83818576  doc/ger-de/standards/apis-und-protokolle.md
 0b0f0ca714c2ab620eab9538302ed3dc  doc/ger-de/standards/architektur/kernel-architektur.md
 488a11fe18dca7eb3c19888ee630eee6  doc/ger-de/standards/architektur/kompatibilitaet-releases-deployment.md
 43a2f1d024a49dcd7669c76add1cc44a  doc/ger-de/standards/architektur/schichten-und-benennung.md

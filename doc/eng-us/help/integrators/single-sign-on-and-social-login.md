@@ -10,8 +10,9 @@ type: help
 # Single sign-on and social login
 
 This page is for integrators asked to let users "sign in once" with a corporate identity provider or with a social
-account. Exponential has a hook for single sign-on and a social login extension; it has **no SAML implementation and
-no OpenID Connect provider**. This page explains what is there, the common architecture that fills the gap, and how
+account. Exponential has a hook for single sign-on and a social login extension; it has **no SAML implementation**,
+and since Exponential 6.0.15 (in development) its OAuth server is an **OpenID Connect provider**
+([OpenID Connect](../../headless/openid-connect.md)). This page explains what is there, the common architecture that fills the gap, and how
 to build it safely.
 
 ## Contents
@@ -31,7 +32,7 @@ to build it safely.
 | Sign in with Google, Facebook, Meta, Instagram, Twitter, ID.me | Yes, as an OAuth 2.0 client with `state` and PKCE | `sevenx_authentication_2fa` (`login_handler/`) |
 | SAML 2.0 service provider | No | An identity-aware proxy in front, or custom work |
 | OpenID Connect client with ID token validation | No (userinfo only in the social handlers) | Proxy, or custom work |
-| Exponential as identity provider for other applications | Only as an OAuth 2.0 authorization server for its REST API | [OAuth applications](oauth-applications-for-integrations.md) |
+| Exponential as identity provider for other applications | Yes, as an OpenID Connect provider (since 6.0.15) and as an OAuth 2.0 authorization server for its REST API | [OpenID Connect](../../headless/openid-connect.md), [OAuth applications](oauth-applications-for-integrations.md) |
 
 ## The single sign-on hook
 
