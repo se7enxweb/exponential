@@ -7593,7 +7593,7 @@ cdac22058aa72ebee655751b3f933e83  doc/eng-us/guides/finding-an-error-by-its-refe
 c690e4c835b4e22552064ed34d2157ac  doc/eng-us/guides/from-static-html-to-exponential-and-back.md
 996ecbfce279c75c2c2fdfdd94d6a171  doc/eng-us/guides/getting-started.md
 f7352a34a1031d780b6996c1dab0204a  doc/eng-us/guides/graphql-recipes.md
-39b2ec78e026ac8f19a5466682cc008a  doc/eng-us/guides/graphql-walkthrough.md
+ebfe07e310b48c35636b010bb4b2c67c  doc/eng-us/guides/graphql-walkthrough.md
 c6d6c3ec9e40bd5b09cdf510dd1d45bf  doc/eng-us/guides/haproxy/README.md
 cda40e06502f39544310267e0a79a25b  doc/eng-us/guides/haproxy/example-configurations.md
 92fd11333bcfc4c1fef8226e545df9c6  doc/eng-us/guides/haproxy/health-checks.md
@@ -14216,7 +14216,7 @@ fa9c3a0063330326492d2e26107df05b  doc/eng-us/standards/security.md
 965ab8e3c5a29dc3c29e89f7f5a9c31c  doc/eng-us/standards/source-control-and-releases.md
 d36f429bf540bec4d0f02b1a03c8e737  doc/eng-us/standards/testing-and-ci.md
 da415c78bc129f763956051975d39df0  doc/eng-us/standards/web-platform.md
-6e2756d4851ba22736b6eb05ecc99781  doc/eng-us/translation-waves.md
+4aace922021b02afd83795097b1b401b  doc/eng-us/translation-waves.md
 b5d6163edf1cbc5156a229c0c81b18a6  doc/ger-de/.dirnames.json
 c7ae3e71cdde7c033d2304017ac19e05  doc/ger-de/.examples/descriptions/01-command-accesscheck.json
 f77e4834fb4986fb36525405afcd34c1  doc/ger-de/.examples/descriptions/02-command-explogs-file.json
@@ -14385,7 +14385,7 @@ df3154102d4ccbaaf89b86f7fc6d13a7  doc/ger-de/anleitungen/fehler-anhand-der-refer
 39479349a6e96790cb24c0ee820f573d  doc/ger-de/anleitungen/forken-mit-fork-exponential.md
 01c462f0c79a43b1f70a945e62a60dd8  doc/ger-de/anleitungen/gesammelte-informationen.md
 8cbb1f7ebb059884890299f06405994b  doc/ger-de/anleitungen/graphql-rezepte.md
-f237d7f079e85e2a79062ff79b40ca29  doc/ger-de/anleitungen/graphql-schritt-fuer-schritt.md
+b535d28653e076a29df16a04770cb687  doc/ger-de/anleitungen/graphql-schritt-fuer-schritt.md
 31276bda428b3c52a6d240baba26ba9a  doc/ger-de/anleitungen/haproxy/README.md
 06f2fc153a6f9ebce4bb2898bd348cdf  doc/ger-de/anleitungen/haproxy/beispielkonfigurationen.md
 eecf3305c25fe9d41113789b73796679  doc/ger-de/anleitungen/haproxy/fehlersuche-und-checkliste.md
@@ -24657,7 +24657,7 @@ c14434c498b33fd33143ddec39a92283  doc/ger-de/standards/sicherheit.md
 2e72d88a464eb72944b7cc94d0cc2b17  doc/ger-de/standards/tests-und-ci.md
 f1b4a7cf645fcdcd0e1f0c602ecdd3b5  doc/ger-de/standards/versionsverwaltung-und-releases.md
 e7ccb3978c61a327f7b4476323ef77ac  doc/ger-de/standards/webplattform.md
-3f0235668f0e29367043ffceae41736b  doc/ger-de/uebersetzungswellen.md
+cf911389056bc637e8c2e8f113fb95b9  doc/ger-de/uebersetzungswellen.md
 76f008d3210ea04134eb2cdd97114e19  doc/ger-de/wettbewerb/README.md
 8d3cd5e943f1c380226f1da2ccc1808f  doc/ger-de/wettbewerb/andere-sprachen.md
 2305f3b9ca92652ba7583ceae2a4ec7d  doc/ger-de/wettbewerb/php-cms-und-frameworks.md
@@ -26893,7 +26893,7 @@ fb7ab462eee187b720174d0e7e71c7ca  kernel/classes/graphql/expgraphqlschemaextensi
 86fa1f269b0ebe9baafe51426c644c61  kernel/classes/graphql/expgraphqlsearchconnection.php
 a7ecbab72255010f88b501ad6e21c06a  kernel/classes/graphql/expgraphqlserver.php
 7f9ba76368ed1a4e84eee5f9663c91d0  kernel/classes/graphql/expgraphqlsetup.php
-788aaf9a86b5351bc5340a1e7ba20a30  kernel/classes/graphql/expgraphqlstarter.php
+43e81caf55496c127f18548249613211  kernel/classes/graphql/expgraphqlstarter.php
 b67fc8e6a30a8e1a8c08a38e0be4769c  kernel/classes/graphql/expgraphqlsubscriptions.php
 9d282682f8bc0ecee5f7f7fd6a7f68c1  kernel/classes/graphql/expgraphqltypes.php
 1e7dd40ab8fb7c80e3268cdbe2ef37ba  kernel/classes/graphql/expgraphqlupload.php
@@ -29744,10 +29744,10 @@ eaa7db664afb110a64363237774df335  share/codepages/windows-1256
 e09ea6080b30bd37271947416c3bde63  share/codepages/windows-1258
 053cfdf49209e96211d5a977c233e1e2  share/db_data.dba
 b131d17a52609f79ed7e88211af58102  share/db_schema.dba
-a053460928304f8f2beb6a8903551954  share/graphql/starters/astro/README.md
+c407cbe33e07a0bc9fedc30e41929f62  share/graphql/starters/astro/README.md
 9c5fe3be955c8a73d36f804d2542a088  share/graphql/starters/astro/_env
 7fc461a54ac538970c597a60c3be8367  share/graphql/starters/astro/astro.config.mjs
-a3c2c81639033237e19c757366dbe6d0  share/graphql/starters/astro/package.json
+16ca9ba20a5a2bac26d468a4d804728e  share/graphql/starters/astro/package.json
 2016a47d6e3f661e03bf66f428d541ac  share/graphql/starters/astro/src/components/Field.astro
 d388620e80092dcf28442f3ddf667e96  share/graphql/starters/astro/src/lib/graphql.ts
 2c7f8ce5d4251d7135bc3f0fbb471f9d  share/graphql/starters/astro/src/pages/[...path].astro
@@ -29770,13 +29770,13 @@ b4e74f301d2a06b809655b039bc94cce  share/graphql/starters/html/index.html
 99f24df5924b5c37f5aa6729ee4d805d  share/graphql/starters/next/lib/graphql.ts
 81ea6cc2ba243272a3da7b1881a1cdc3  share/graphql/starters/next/package.json
 1857ee948b3fccb4dac2deb602f970d0  share/graphql/starters/next/tsconfig.json
-506cb01d979f2d828e7382db105ff322  share/graphql/starters/nuxt/README.md
+ada67889dc8d6dba8198fe19279956aa  share/graphql/starters/nuxt/README.md
 ec14caffe2a26b92359d5306d9beb084  share/graphql/starters/nuxt/_env
 cff6a208acacc9a2112d7677abbe5000  share/graphql/starters/nuxt/app.vue
 28da3588b8faa90f1bff938e1f2e167f  share/graphql/starters/nuxt/components/Field.vue
 c42cc2482574c3c8126658a62e12948b  share/graphql/starters/nuxt/composables/useGraphQL.ts
-f8e9b9a2c3cd11b57893f8187477ab00  share/graphql/starters/nuxt/nuxt.config.ts
-c90804e5afe9eca5f47b2c44f25c27f7  share/graphql/starters/nuxt/package.json
+49dbeec5e4b7a5ee84c35b6c0b1ce7f4  share/graphql/starters/nuxt/nuxt.config.ts
+e73714bcb671aa2571bc2859ccb16734  share/graphql/starters/nuxt/package.json
 f06d0a10f8f6802ff0c3b8455c26a7a1  share/graphql/starters/nuxt/pages/[...path].vue
 609c231e15e804f5121fe19370ed717d  share/graphql/starters/nuxt/server/api/graphql.post.ts
 0d2dc77620a59815f0f637d7099cc90b  share/help/seed-glossary.json
