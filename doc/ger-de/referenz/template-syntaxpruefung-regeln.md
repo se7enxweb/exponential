@@ -20,6 +20,7 @@ Die Ausgaben unten stammen aus Läufen auf einer Entwicklungsinstallation. Die m
 | [TPL-STRICT-INCLUDE-MISSING](#tpl-strict-include-missing) | ERROR | tpl | `strict`, `--includes` |
 | [TPL-STRICT-UNKNOWN-OPERATOR](#tpl-strict-unknown-operator) | WARN | tpl | `strict` |
 | [STPL-SYNTAX-001](#stpl-syntax-001) | ERROR | stpl | jede Stufe |
+| [STPL-INACTIVE-EXTENSION-OPERATOR](#stpl-inactive-extension-operator) | NOTE | stpl | jede Stufe |
 | [STPL-COMPILE-001](#stpl-compile-001) | ERROR | stpl | `compile`, `strict` |
 | [STPL-SECURITY-001](#stpl-security-001) | ERROR | stpl | jede Stufe, mit `smarty.ini Security=enabled` |
 | [STPL-STRICT-INCLUDE-MISSING](#stpl-strict-include-missing) | ERROR | stpl | `strict`, `--includes` |
@@ -155,6 +156,22 @@ ERROR  stpl  var/tmp/check-docs/design/templates/broken.stpl:3
 ```
 
 Gut: `{/if}` nach der Überschrift.
+
+## STPL-INACTIVE-EXTENSION-OPERATOR
+
+**NOTE**, Smarty-Templates, jede Stufe. Die `.stpl` verwendet einen Template-Operator, den nur eine hier nicht aktive
+Erweiterung registriert (ihre `autoloads/eztemplateautoload.php` nennt den Operator, die Erweiterung steht aber nicht in
+`ActiveExtensions`). Das Template gehört zu den Designs dieser Erweiterung und funktioniert dort, wo sie aktiv ist; es
+wird daher gemeldet, aber nicht als Fehler gezählt. Ein typischer Fall: das Design `smarty_media` von
+`sevenx_themes_media` auf einer Installation, die das Theme auf der Platte hat, ohne es zu aktivieren.
+
+```text
+NOTE   stpl  extension/sevenx_themes_media/design/smarty_media/override/templates/embed/image.stpl:5
+       unknown modifier 'ng_render_field': the template operator of the extension sevenx_themes_media, which is not active here (ActiveExtensions) [STPL-INACTIVE-EXTENSION-OPERATOR]
+```
+
+Um ein solches Template so zu prüfen, wie es verwendet wird, prüfen Sie den Siteaccess, der sein Design verwendet:
+`--siteaccess=<siteaccess>` oder `--all-siteaccesses`. Ein Operator, den keine Erweiterung hat, bleibt `STPL-SYNTAX-001`.
 
 ## STPL-COMPILE-001
 

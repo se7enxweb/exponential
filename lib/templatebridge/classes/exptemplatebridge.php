@@ -284,6 +284,39 @@ class expTemplateBridge
     }
 
     /**
+     * The extension (its folder name) whose autoloads/eztemplateautoload.php lists the template operator $name while it
+     * is not active here (not in ActiveExtensions): the template system of this siteaccess does not know the operator,
+     * so a template that uses it only works where that extension is active (sevenx_themes_media's ng_render_field in the
+     * smarty_media design on installations that do not activate the theme). Read as text, never included. null: no
+     * inactive extension has it.
+     *
+     * @param string $name
+     * @param string|null $extensionDir the extension directory (default: eZExtension::baseDirectory())
+     * @param array|null $active the active extensions (default: eZExtension::activeExtensions())
+     * @return string|null
+     */
+    public static function inactiveExtensionOperator( $name, $extensionDir = null, ?array $active = null )
+    {
+        if ( !preg_match( '/^[A-Za-z0-9_]+$/', (string)$name ) )
+            return null;
+        $extensionDir = $extensionDir !== null ? $extensionDir : eZExtension::baseDirectory();
+        $active = $active !== null ? $active : eZExtension::activeExtensions();
+        $files = glob( rtrim( $extensionDir, '/' ) . '/*/autoloads/eztemplateautoload.php' );
+        sort( $files );
+        foreach ( $files ?: array() as $file )
+        {
+            $extension = basename( dirname( dirname( $file ) ) );
+            if ( in_array( $extension, $active, true ) )
+                continue;
+            $text = @file_get_contents( $file );
+            if ( is_string( $text ) && strpos( $text, 'operator_names' ) !== false &&
+                 preg_match( '/[\'"]' . preg_quote( $name, '/' ) . '[\'"]/', $text ) )
+                return $extension;
+        }
+        return null;
+    }
+
+    /**
      * @param string $name
      * @return bool whether the template system has a template function of that name
      */

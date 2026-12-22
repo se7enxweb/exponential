@@ -36,8 +36,16 @@ class expSmartyTemplateChecker implements expTemplateEngineChecker
                 preg_replace( '/^Syntax error in template .*?(?=\bon line \d+ ")/s', '', $message ) :
                 preg_replace( '/^Syntax error in template "[^"]*"\s*/', '', $message );
             $line = self::line( $e, $message );
-            $findings[] = expTplTemplateChecker::finding( self::isSecurity( $message ) ? 'STPL-SECURITY-001' : 'STPL-SYNTAX-001', 'ERROR', $line, 0,
-                                                          self::message( $message, $text, $line ) );
+            $inactive = self::inactiveExtensionOf( $message );
+            if ( $inactive !== null )
+                // an operator of an extension that is not active here: the template belongs to that extension's
+                // designs and works where it is active; reported, not counted as an error (owner, 2026-12-22)
+                $findings[] = expTplTemplateChecker::finding( 'STPL-INACTIVE-EXTENSION-OPERATOR', 'NOTE', $line, 0,
+                                                              self::message( $message, $text, $line ) . ": the template operator of the extension {$inactive[1]}, which is not active here (ActiveExtensions)",
+                                                              "the template is used where {$inactive[1]} is active; check it with --siteaccess=<a siteaccess that uses it>" );
+            else
+                $findings[] = expTplTemplateChecker::finding( self::isSecurity( $message ) ? 'STPL-SECURITY-001' : 'STPL-SYNTAX-001', 'ERROR', $line, 0,
+                                                              self::message( $message, $text, $line ) );
         }
         if ( !empty( $context['includes'] ) && isset( $context['resolve'] ) &&
              preg_match_all( "/\\{expinclude\\s+uri=(['\"])(design:[A-Za-z0-9_.\\/-]+)\\1/", $text, $matches, PREG_OFFSET_CAPTURE ) )
@@ -50,6 +58,18 @@ class expSmartyTemplateChecker implements expTemplateEngineChecker
             }
         }
         return $findings;
+    }
+
+    /**
+     * For Smarty's "unknown modifier 'x'" or "unknown function 'x'": array( x, the inactive extension that lists x as a
+     * template operator ) (expTemplateBridge::inactiveExtensionOperator()), else null.
+     */
+    public static function inactiveExtensionOf( $message, $extensionDir = null, ?array $active = null )
+    {
+        if ( !preg_match( "/unknown (?:modifier|function|tag) '([A-Za-z0-9_]+)'/i", (string)$message, $m ) )
+            return null;
+        $extension = expTemplateBridge::inactiveExtensionOperator( $m[1], $extensionDir, $active );
+        return $extension === null ? null : array( $m[1], $extension );
     }
 
     /** Whether a Smarty message is the security policy's ("... not allowed by security setting", "... disabled by security setting"). */
