@@ -12,7 +12,7 @@ front ends are in [GraphQL recipes](graphql-recipes.md).
 | | |
 |---|---|
 | Time | 20 minutes, plus `npm install` |
-| You need | Exponential 6.0.15, `webonyx/graphql-php` 15 (optional; installed by the kernel's own Composer set-up, see [The library](../features/6.0/graphql.md#the-library)), a shell in the installation root, Node.js 20 or later for the JavaScript kits |
+| You need | Exponential 6.0.15, `webonyx/graphql-php` 15 (optional; installed by the kernel's own Composer set-up, see [The library](../features/6.0/graphql.md#the-library)), a shell in the installation root, Node.js 20 or later for the JavaScript kits (22.23.4 or later for the Astro and Nuxt kits) |
 | You get | an end point at `https://<your site>/api/graphql`, a personal API key, a Next.js, Nuxt, Astro, plain HTML or Expo project reading the site |
 
 ## Contents
@@ -157,7 +157,7 @@ curl -s https://www.example.com/api/graphql \
 |---|---|---|
 | `html` | a page without a build step | in the browser (needs `--origin` of step 2) |
 | `next` | Next.js 15, App Router | on the server (React server components) |
-| `nuxt` | Nuxt 3 | on the server (the app's own `/api/graphql` route adds the key) |
+| `nuxt` | Nuxt 4 | on the server (the app's own `/api/graphql` route adds the key) |
 | `astro` | a static site | at build time |
 | `expo` | an iOS, Android and web app (React Native) | in the app |
 

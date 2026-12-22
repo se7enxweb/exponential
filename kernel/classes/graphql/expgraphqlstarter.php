@@ -7,7 +7,7 @@
  *
  *   html    plain HTML and JavaScript, no build step
  *   next    Next.js (App Router, server components)
- *   nuxt    Nuxt 3
+ *   nuxt    Nuxt 4
  *   astro   Astro, a static build
  *   expo    React Native with Expo
  *
@@ -38,7 +38,7 @@ class expGraphQLStarter
     const KITS = array(
         'html' => array( 'label' => 'Plain HTML and JavaScript, no build step', 'queries' => 'queries.js', 'language' => 'browser' ),
         'next' => array( 'label' => 'Next.js (App Router)', 'queries' => 'lib/queries.ts', 'language' => 'ts' ),
-        'nuxt' => array( 'label' => 'Nuxt 3', 'queries' => 'utils/queries.ts', 'language' => 'ts' ),
+        'nuxt' => array( 'label' => 'Nuxt 4', 'queries' => 'utils/queries.ts', 'language' => 'ts' ),
         'astro' => array( 'label' => 'Astro, a static build', 'queries' => 'src/lib/queries.ts', 'language' => 'ts' ),
         'expo' => array( 'label' => 'React Native with Expo', 'queries' => 'lib/queries.ts', 'language' => 'ts' ),
     );

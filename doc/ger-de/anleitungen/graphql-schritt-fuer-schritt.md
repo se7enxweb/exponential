@@ -14,7 +14,7 @@ Referenz für alles, was hier verwendet wird, ist [Die GraphQL-API](../funktione
 | | |
 |---|---|
 | Zeit | 20 Minuten, dazu `npm install` |
-| Sie brauchen | Exponential 6.0.15, `webonyx/graphql-php` 15 (optional; installiert von der eigenen Composer-Einrichtung des Kernels, siehe [Die Bibliothek](../funktionen/6.0/graphql.md#die-bibliothek)), eine Shell im Wurzelverzeichnis der Installation, Node.js 20 oder neuer für die JavaScript-Kits |
+| Sie brauchen | Exponential 6.0.15, `webonyx/graphql-php` 15 (optional; installiert von der eigenen Composer-Einrichtung des Kernels, siehe [Die Bibliothek](../funktionen/6.0/graphql.md#die-bibliothek)), eine Shell im Wurzelverzeichnis der Installation, Node.js 20 oder neuer für die JavaScript-Kits (22.23.4 oder neuer für die Kits Astro und Nuxt) |
 | Sie bekommen | einen Endpunkt unter `https://<Ihre Site>/api/graphql`, einen persönlichen API-Schlüssel, ein Next.js-, Nuxt-, Astro-, HTML- oder Expo-Projekt, das die Site liest |
 
 ## Inhalt
@@ -161,7 +161,7 @@ Benutzer (`anonymous`), und das Schema (Introspection) bleibt ihr verschlossen.
 |---|---|---|
 | `html` | eine Seite ohne Build-Schritt | im Browser (braucht `--origin` aus Schritt 2) |
 | `next` | Next.js 15, App Router | auf dem Server (React Server Components) |
-| `nuxt` | Nuxt 3 | auf dem Server (die eigene Route `/api/graphql` der App fügt den Schlüssel hinzu) |
+| `nuxt` | Nuxt 4 | auf dem Server (die eigene Route `/api/graphql` der App fügt den Schlüssel hinzu) |
 | `astro` | eine statische Site | beim Build |
 | `expo` | eine App für iOS, Android und das Web (React Native) | in der App |
 
