@@ -370,7 +370,7 @@ class myExtJobHideSubtree implements expContentJobType
                                   WHERE path_string LIKE '" . $db->escapeString( $params['path'] ) . "%' AND is_hidden = 0
                                   ORDER BY depth DESC, node_id", array( 'limit' => (int) $batchSize ) );
         foreach ( $rows as $row )
-            eZContentObjectTreeNode::hideSubtree( eZContentObjectTreeNode::fetch( (int) $row['node_id'] ) );
+            eZContentObjectTreeNode::hideSubTree( eZContentObjectTreeNode::fetch( (int) $row['node_id'] ) );
         $checkpoint =& $job->checkpoint();
         $checkpoint['hidden'] += count( $rows );
         return array( 'done' => count( $rows ), 'finished' => count( $rows ) < (int) $batchSize,

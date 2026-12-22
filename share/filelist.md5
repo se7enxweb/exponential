@@ -3820,7 +3820,7 @@ b0d4715eb86a053a631f7b9121082359  doc/eng-us/bc/6.0/ci.md
 1edcedf4239312c7eed442ee0d3c59eb  doc/eng-us/bc/6.0/console-exp-ini.md
 0df0598e09eb5156d92d8d949f7d1755  doc/eng-us/bc/6.0/console.md
 f504dbb0bd1d30709cde9b7def0b1c52  doc/eng-us/bc/6.0/content-export-menu.md
-cc90672fddc8e975d7107993d9b1cb59  doc/eng-us/bc/6.0/content-jobs.md
+fa2befe196056ece077e9b715235ec94  doc/eng-us/bc/6.0/content-jobs.md
 ec94f35b9c29418f1c35fe46d54a157f  doc/eng-us/bc/6.0/content-object-fallback-locale.md
 1d05a9ab833bfa41d6090b818e119a2a  doc/eng-us/bc/6.0/content-removal-checks.md
 cd1045675ccede895995c5f9a4e7e4e5  doc/eng-us/bc/6.0/content-writer-and-rest-writes.md
@@ -3873,7 +3873,7 @@ f054a9274f0d3b50ef6c1d5f52e2dac0  doc/eng-us/bc/6.0/mail-preferences.md
 3d45c53c2a2042c728464efc1b060838  doc/eng-us/bc/6.0/mail-transport-hardening.md
 f6a9d147d841d381621bd07436774c95  doc/eng-us/bc/6.0/member-management.md
 abb94091360a905fee43c0792bbf9d39  doc/eng-us/bc/6.0/middle-out-compression.md
-aaff735877086adc9c6cbbd34c86a4ee  doc/eng-us/bc/6.0/multi-node-edit.md
+292a9966e43e3be656a9412a26f52841  doc/eng-us/bc/6.0/multi-node-edit.md
 e5667e060274ef92f4b29dd702774e4c  doc/eng-us/bc/6.0/notification-ui-and-commands.md
 b4320043ff15f8f8443b7ebcd6259fa9  doc/eng-us/bc/6.0/oauth-authorize-policy.md
 5915e407aa7a9cce550d626cc726e267  doc/eng-us/bc/6.0/oauth-pkce.md
@@ -14590,7 +14590,7 @@ cf889b0a0d4dd069a1e712446b41dc27  doc/ger-de/bc/6.0/hilfeinhalte-dita-ebooks-rev
 43d676b154295b51022f71acc225fb5f  doc/ger-de/bc/6.0/http2-und-cache-vorwaermen.md
 22e6a65a0824f3fe81539a3c166c1f7a  doc/ger-de/bc/6.0/httpcache.md
 4403130fa41612b509a226976f28e138  doc/ger-de/bc/6.0/inhalte-entfernen-pruefungen.md
-f7afe9eda5b02d1cb4e810857a818dd0  doc/ger-de/bc/6.0/inhaltsjobs.md
+8107aa0cf2211154ed82e4dabc525a55  doc/ger-de/bc/6.0/inhaltsjobs.md
 8f0969a969c6db8b47b441c1ae4bd03b  doc/ger-de/bc/6.0/kernel-dienste.md
 197db39abf7f4ea2eeb9a260a803daee  doc/ger-de/bc/6.0/kickstartercli.md
 4390f7ad1e2b180e62754a6ef1678e89  doc/ger-de/bc/6.0/kompilierte-templates-wie-interpretierte.md
@@ -14613,7 +14613,7 @@ bbd4e4dff7b127bf8b85cbfe86ca2eda  doc/ger-de/bc/6.0/love/testen.md
 8cc58833bc6336ea3bf9d93ba1455d23  doc/ger-de/bc/6.0/love/zuordnung-der-tests.md
 a9daea473b7c6269b716cd066866dac4  doc/ger-de/bc/6.0/lovestack.md
 cb393fa38f17ab5883f9c26f0549c35d  doc/ger-de/bc/6.0/mail-transport-haertung.md
-d7f5ce4b51c75152afaa5ff7563a5b7c  doc/ger-de/bc/6.0/mehrere-elemente-bearbeiten.md
+412f3b8d875bb57424e00c2c207a5d77  doc/ger-de/bc/6.0/mehrere-elemente-bearbeiten.md
 d5c8b87ad96b7a1bb586d0719143abce  doc/ger-de/bc/6.0/menue-inhalte-exportieren.md
 4f12263b8a31f5bf2435964918d4c6f6  doc/ger-de/bc/6.0/middle-out-kompression.md
 57074aec3b49928fbf55386379a52c4d  doc/ger-de/bc/6.0/mitgliederverwaltung.md
@@ -33929,7 +33929,7 @@ aa948bd9c810de631efa9e1e35c6a247  doc/ger-de/headless/analyse-und-audit.md
 9f6466990e01f58690e4173e3e0620ec  doc/ger-de/headless/rezepte.md
 103c405b90514d5df26419904c1961eb  doc/ger-de/headless/seo-und-routing.md
 7667c45dc184549427c2ac7d12cecd3d  doc/ger-de/headless/sprachen-i18n.md
-b4b4c7a12de8f1382cf8b0e8f183353c  doc/ger-de/headless/suche.md
+de9e19340933b65330a2dd8c040465e4  doc/ger-de/headless/suche.md
 f81bb9f1cf07b0e236b204500bfb2e2e  doc/ger-de/headless/tron-werkzeuge.md
 9948451d675d9c877bb783e5b268193b  doc/ger-de/headless/ueberblick.md
 84ff61f1ee4e08b0eb740a34a781c394  doc/ger-de/headless/webhooks-api.md
@@ -33940,7 +33940,7 @@ a89def77a36cdfe445b58bc2270edf1a  .github/workflows/api-contract.yml
 212d15d29613d1bfaa8afac7e26370fd  bin/php/expgraphqlschemaexport.php
 a55c3bc8c5ea5bf3f6e33f5e38f6517c  doc/eng-us/headless/astro-react-in-10-minutes.md
 3daa78a649c181c789d8f17aaeb984ff  doc/eng-us/headless/rest-and-openapi.md
-256277a8fba6cd619b358c91e44e3a15  doc/eng-us/headless/search.md
+80688754d1927911691dff72daeb69da  doc/eng-us/headless/search.md
 8ea11da1801df3accd8dc0741d4ab75d  doc/eng-us/headless/seo-and-routing.md
 13832fb28e4a4c712fcde8c41f98da08  doc/ger-de/headless/astro-react-in-10-minuten.md
 35ece150bd9d5127ac97e95fb5798ece  doc/ger-de/headless/rest-und-openapi.md

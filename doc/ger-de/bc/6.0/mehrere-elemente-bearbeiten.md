@@ -10,7 +10,7 @@ Ausgewählte bearbeiten** und **Mehrere neu anlegen**) und über die Suchergebni
 
 | | |
 |---|---|
-| Was sich geändert hat | Neue View `content/multiedit` (Richtlinie `content/edit`, jedes Objekt mit `can_edit` geprüft). Suchergebnisse in der Administration erhalten eine Spalte mit Kästchen und **Ausgewählte bearbeiten**; die Liste der Unterelemente erhält **Ausgewählte bearbeiten** und **Mehrere neu anlegen**. Entwürfe werden mit den Einstellungen von `ezautosave` automatisch gespeichert. |
+| Was sich geändert hat | Neue View `content/multiedit` (Richtlinie `content/edit`, jedes Objekt mit `editAccess()` geprüft). Suchergebnisse in der Administration erhalten eine Spalte mit Kästchen und **Ausgewählte bearbeiten**; die Liste der Unterelemente erhält **Ausgewählte bearbeiten** und **Mehrere neu anlegen**. Entwürfe werden mit den Einstellungen von `ezautosave` automatisch gespeichert. |
 | Wer betroffen ist | Overrides von `content/searchresult.tpl`, `children_detailed.tpl`, `ezajaxsubitems_expdatatable.js` und `admin_datatable.css` (admin und admin4) zeigen die neuen Bedienelemente nicht. Erweiterungen mit Edit-Handlern: Ihre Handler laufen jetzt auch hier, pro Objekt. Datentypen brauchen keine Änderung. |
 | Wie Sie es prüfen | `grep -n -A8 "multiedit" kernel/content/module.php` |
 | Wie Sie es beheben | Führen Sie Ihre Overrides mit den unter [Dateien](#dateien) aufgeführten ausgelieferten Dateien zusammen. Sonst nichts. |
@@ -223,7 +223,7 @@ Der Hinweis „Sie haben einen Entwurf“ des gewöhnlichen Editors lässt Sie j
 
 - **50 Objekte** pro Formular (`eZMultiEdit::MAX_OBJECTS`). Darüber hinaus wird die Auswahl abgeschnitten: Jedes Objekt
   ist ein Entwurf, ein Abschnitt im Formular und ein Veröffentlichen.
-- Die View verlangt die Richtlinie `content/edit`, und **jedes Objekt wird einzeln** mit `can_edit` geprüft. Objekte,
+- Die View verlangt die Richtlinie `content/edit`, und **jedes Objekt wird einzeln** mit `editAccess()` geprüft. Objekte,
   die Sie nicht bearbeiten dürfen, werden gemeldet, nicht versteckt.
 - `MultiEditReturnURI` wird nur beachtet, wenn es ein relativer Pfad der Website ist, sodass ein gesendetes Feld nicht
   anderswohin weiterleiten kann.
@@ -247,7 +247,7 @@ ausnutzbar war, nichts Hypothetisches.
 alle erforderlich:
 
 1. die Version ist ein Entwurf (nie eine veröffentlichte),
-2. der Leser darf das Objekt bearbeiten (`can_edit` - die Richtlinie `content/edit` des Moduls sagt nur, dass er
+2. der Leser darf das Objekt bearbeiten (`editAccess()` - die Richtlinie `content/edit` des Moduls sagt nur, dass er
    *irgendetwas* bearbeiten darf),
 3. die `creator_id` der Version ist der aktuelle Benutzer.
 
