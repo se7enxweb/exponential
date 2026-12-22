@@ -9,7 +9,7 @@ items list (**More actions → Edit selected**, and **Create multiple new**) and
 
 | | |
 |---|---|
-| What changed | New view `content/multiedit` (policy `content/edit`, each object checked with `can_edit`). Search results in the admin get a checkbox column and **Edit selected**; the sub items list gets **Edit selected** and **Create multiple new**. Drafts autosave on the `ezautosave` settings. |
+| What changed | New view `content/multiedit` (policy `content/edit`, each object checked with `editAccess()`). Search results in the admin get a checkbox column and **Edit selected**; the sub items list gets **Edit selected** and **Create multiple new**. Drafts autosave on the `ezautosave` settings. |
 | Who is affected | Overrides of `content/searchresult.tpl`, `children_detailed.tpl`, `ezajaxsubitems_expdatatable.js` and `admin_datatable.css` (admin and admin4) do not show the new controls. Extensions with edit handlers: their handlers now also run here, per object. Datatypes need no change. |
 | How to check | `grep -n -A8 "multiedit" kernel/content/module.php` |
 | How to fix | Merge your overrides with the shipped files listed under [Files](#files). Nothing else. |
@@ -241,7 +241,7 @@ The ordinary editor's "you have a draft" notice lets you discard each one.
   selection is truncated: every object is a draft, a form section and a
   publish.
 - The view requires the `content/edit` policy, and **each object is checked
-  individually** with `can_edit`. Objects you may not edit are reported, not
+  individually** with `editAccess()`. Objects you may not edit are reported, not
   hidden.
 - `MultiEditReturnURI` is only honoured when it is a site relative path, so a
   posted field cannot redirect elsewhere.
@@ -266,7 +266,7 @@ not a hypothetical.
 conditions, all required:
 
 1. the version is a draft (never a published one),
-2. the reader may edit the object (`can_edit` - the module's `content/edit`
+2. the reader may edit the object (`editAccess()` - the module's `content/edit`
    policy only says they may edit *something*),
 3. the version's `creator_id` is the current user.
 

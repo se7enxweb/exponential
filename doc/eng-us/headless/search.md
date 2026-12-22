@@ -164,7 +164,7 @@ scope `read`: they change only the requester's bookmarks.
 ### Alerts
 
 With alerts switched on, a user asks to be told when a saved search finds something new. The cronjob
-`searchalerts.php` (part of the default cron run; on its own: `php runcronjobs.php searchalerts`) runs each due alert
+`searchalerts.php` (part of the infrequent cron run, `php runcronjobs.php infrequent`; on its own: `php runcronjobs.php searchalerts`) runs each due alert
 **as its user**, with that user's read rights and the classes the contract shows that user, and asks only for hits
 published after the last notice. New hits become a user notification of the type `search.saved_matched` (the bell,
 `notifications.list`, and the channels `usernotification.ini` gives the type) and the event `search.saved.matched`

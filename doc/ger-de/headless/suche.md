@@ -139,7 +139,7 @@ Nur angemeldete Benutzer, nur die eigenen Suchen (die eines anderen ergibt 404).
 ### Benachrichtigungen
 
 Sind Benachrichtigungen eingeschaltet, lässt sich ein Benutzer melden, wenn eine gespeicherte Suche Neues findet. Der
-Cronjob `searchalerts.php` (Teil des normalen Cron-Laufs; einzeln: `php runcronjobs.php searchalerts`) führt jede
+Cronjob `searchalerts.php` (Teil des seltenen Cron-Laufs, `php runcronjobs.php infrequent`; einzeln: `php runcronjobs.php searchalerts`) führt jede
 fällige Suche **als ihr Benutzer** aus, mit dessen Leserechten und den Klassen, die der Vertrag ihm zeigt, und fragt
 nur nach Treffern, die nach der letzten Meldung veröffentlicht wurden. Neue Treffer werden eine Benutzer-Benachrichtigung
 vom Typ `search.saved_matched` (die Glocke, `notifications.list` und die Kanäle, die `usernotification.ini` dem Typ
