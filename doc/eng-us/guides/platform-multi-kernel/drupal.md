@@ -77,4 +77,17 @@ bin/console exponential:kernel:remove portal --purge --yes --confirm-name=portal
 The tables of the database `EXP_MKB_<NAME>_DB_URL` names are dumped into the backup, then dropped; never the platform's
 own. A web root outside the project loses `settings.mkb.php` and the companion module.
 
+## Migrating from Drupal
+
+The whole procedure, with checks and rollback at every stage: [Migrating an existing site](migrating-an-existing-site.md).
+
+1. [Stage A1](migrating-an-existing-site.md#stage-a1--run-the-existing-site-unchanged-behind-exponential-platform), unchanged behind the platform: `exponential:kernel:add drupal --mode=proxy ... --dry-run`, or the running site unchanged with `exponential:kernel:add generic --upstream-url=...`.
+2. [Stage A2](migrating-an-existing-site.md#stage-a2--import-the-content-into-exponential-in-repeatable-stages), content into Exponential with 7x SQLI Import in an Exponential 6.0.15 siteaccess: source `drupal`: the site over JSON:API (`/jsonapi/node/<type>`), with includes, filters and paging.
+   `./console ext:sqliimport:run <import> --dry-run --wait -s <siteaccess>`, then the run; `undo <run>` takes a stage back.
+3. [Stage A3](migrating-an-existing-site.md#stage-a3--pure-exponential-mkb-no-longer-required), pure Exponential: `exponential:kernel:remove <name> --dry-run`, then `--yes` or `--purge`.
+
+## New install
+
+A new project with Drupal next to the platform from day one: [New site installation](new-site-installation.md).
+
 Related: [Identity](identity.md) · [Compatibility matrix](compatibility-matrix.md)

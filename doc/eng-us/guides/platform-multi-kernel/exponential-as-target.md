@@ -96,4 +96,17 @@ platform, prefixed cookies, a stopped target answered with the branded 502 while
 front of 2.5, 4.6 in front of 6.x and 5.x in front of 3.3, with the platform identity into a 2.5 target and a purge
 round trip.
 
+## Migrating from an older Exponential site
+
+The whole procedure, with checks and rollback at every stage: [Migrating an existing site](migrating-an-existing-site.md).
+
+1. [Stage A1](migrating-an-existing-site.md#stage-a1--run-the-existing-site-unchanged-behind-exponential-platform), unchanged behind the platform: `exponential:kernel:add exponential --name=<name> --mode=proxy --upstream-url=<its address> --dry-run`, with `prefix_cookies: true`.
+2. [Stage A2](migrating-an-existing-site.md#stage-a2--import-the-content-into-exponential-in-repeatable-stages), content into Exponential with 7x SQLI Import in an Exponential 6.0.15 siteaccess: source `exponential_site` (its REST API, down a subtree, keeping remote IDs) or `ezpkg` (an Exponential package).
+   `./console ext:sqliimport:run <import> --dry-run --wait -s <siteaccess>`, then the run; `undo <run>` takes a stage back.
+3. [Stage A3](migrating-an-existing-site.md#stage-a3--pure-exponential-mkb-no-longer-required), pure Exponential: `exponential:kernel:remove <name> --dry-run`, then `--yes` or `--purge`.
+
+## New install
+
+A new project with an older Exponential site next to the platform from day one: [New site installation](new-site-installation.md).
+
 Related: [Identity](identity.md) · [Caching and purge](caching-and-purge.md) · [Security](security.md#cookie-isolation)
