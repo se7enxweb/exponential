@@ -104,7 +104,7 @@ extension of Exponential 6 (legacy). Its precondition, stated plainly:
   5.0) or an **Exponential Platform Nexus** line that includes Exponential 6 (1.2.0.x or earlier), or run the imports
   in a plain Exponential 6.0.15 install on the same database.
 
-#### Set up the import siteaccess (numbered, once, before the first import)
+### Set up the import siteaccess (numbered, once, before the first import)
 
 1. **Have the Exponential 6 kernel in the project.** Platform Legacy projects require `se7enxweb/exponential` through
    `se7enxweb/legacy-bridge` (`^2.1` on 2.5, `^3.0` on 3.3, `^4.0` on 4.6, `^5.0` on 5.0). Move it to the 6.0.15 line:
@@ -138,7 +138,7 @@ All SQLi Import commands are `./console ext:sqliimport:<name>` from the Exponent
 to the site's user. Exit codes: `0` success, `1` failure, `2` nothing to do.
 
 
-### Stage A1 — run the existing site unchanged behind Exponential Platform
+## Stage A1 — run the existing site unchanged behind Exponential Platform
 
 Goal: the platform becomes the front door (routing, signed identity, cookie isolation, one purge); the existing site
 keeps running as it is, in its own process.
@@ -212,7 +212,7 @@ or the HTTP address it answers on) and its document root.
 
 You may stay on Stage A1 indefinitely: it is a supported end state.
 
-### Stage A2 — import the content into Exponential, in repeatable stages
+## Stage A2 — import the content into Exponential, in repeatable stages
 
 Goal: move the content section by section into Exponential, check each section, switch its route to the platform,
 and be able to take each stage back. Precondition: the **import siteaccess** set up above (Exponential 6.0.15,
@@ -284,7 +284,7 @@ transform (`expImportTransformInterface`), as described in [handlers.md](https:/
 
 You may stay on Stage A2 indefinitely: some sections in Exponential, the rest still served by the old site.
 
-### Stage A3 — pure Exponential, MKB no longer required
+## Stage A3 — pure Exponential, MKB no longer required
 
 When every section is served by Exponential:
 

@@ -88,7 +88,7 @@ Exponential 6. Die Voraussetzung, klar gesagt:
   2.5, 3.3, 4.6, 5.0) oder eine Nexus-Linie mit Exponential 6 (1.2.0.x oder älter), oder Sie führen die Importe in
   einer eigenständigen Exponential-6.0.15-Installation auf derselben Datenbank aus.
 
-#### Den Import-Siteaccess einrichten
+### Den Import-Siteaccess einrichten
 
 Einmal, vor dem ersten Import:
 
