@@ -3676,6 +3676,7 @@ a4048f8ac59e8dfa64b8412d8b751c1f  doc/changelogs/6.0/6.0.6.md
 47413b72481c822a7a6b621d984e9a62  doc/changelogs/6.0/6.0.8.md
 610b48c7a8a5bad574fbee57d4ec8ea0  doc/changelogs/6.0/6.0.9.md
 406db7d7822370489aedaea8e3e829d0  doc/changelogs/6.0/unreleased/README.md
+af8cae296ec85c9b238ad5ce71868e69  doc/changelogs/6.0/unreleased/checker-inactive-extension-operators.md
 16e70da72703957885d94fd2f97a0a25  doc/changelogs/README.md
 0c1895951409ad84bf2e63a6b5e9822c  doc/changelogs/extensions/AdminAid.md
 783edefb5d438cf48e79587a0e5de7d0  doc/changelogs/extensions/README.md
@@ -13928,7 +13929,7 @@ e9e96bfe1a547715698636f3b5ca4a07  doc/eng-us/install/migration/other-application
 77086c0914a9e5e8d960262ffd85eccc  doc/eng-us/install/migration/symfony-apps.md
 470354c857d794827531e5cf374d7859  doc/eng-us/install/migration/wordpress.md
 834c58f505af9dbd7e2c83f30690baea  doc/eng-us/languages.md
-a01cfab17abd8fe9afb536c336665f82  doc/eng-us/reference/template-check-rules.md
+8358d33a85c6c0e8c8519a78746c38c9  doc/eng-us/reference/template-check-rules.md
 7fd547b3e5bba61137f6fd583ac6b6c1  doc/eng-us/reference/template-check-schema.json
 5ca19bde368970c0a22a6a314de2c9af  doc/eng-us/release-overview
 81b7485665e49e6de38b6e8a216c7136  doc/eng-us/shop/classeshierarchy.html
@@ -24390,7 +24391,7 @@ c74c61782aae1da372a0885d9225ed72  doc/ger-de/installation/migration/shopify.md
 370891338e6b7eecbc0ccf974791157b  doc/ger-de/installation/migration/symfony-anwendungen.md
 7afe7da9a50da9a5b91d6b6f220248fb  doc/ger-de/installation/migration/website-baukaesten.md
 f4364e8ca67a26c8ba3463b279f83d39  doc/ger-de/installation/migration/wordpress.md
-f5a0ec96388ed0733fe5ee82e29a7dc0  doc/ger-de/referenz/template-syntaxpruefung-regeln.md
+7985bd2cc2f3a3f14a074b70fb4e8407  doc/ger-de/referenz/template-syntaxpruefung-regeln.md
 abceba16150291ddac80de97169a6d84  doc/ger-de/release-uebersicht
 5e54836de92d9096ad547fca51eec6e6  doc/ger-de/spezifikationen/3.10/dynamic_content_structure_menu/functional_requirements.txt
 c955febb3d5eca12a81886d4bff990c5  doc/ger-de/spezifikationen/3.10/dynamic_content_structure_menu/technical_specification.txt
@@ -29210,13 +29211,13 @@ f4f00881c180c18463dfd95a16864725  lib/smarty/classes/expsmartyreverseconverter.p
 5dc397b06aad5ac2c3f9b4ca78cd82e6  lib/smarty/classes/expsmartysecurity.php
 bd0414aea94d956d6a49564a1b2602ae  lib/smarty/classes/expsmartysetblock.php
 95dc6560afb2a2b6237d38959a4fcdaf  lib/smarty/classes/expsmartysetfunction.php
-3a59f2502b0bda90da70576761d6f5a5  lib/smarty/classes/expsmartytemplatechecker.php
+4b2c7926f3cf52f42c33821c2d528625  lib/smarty/classes/expsmartytemplatechecker.php
 080011e698c52c746b5117ab04e921b4  lib/smarty/classes/expsmartyundefallfunction.php
 d0da0f82c287c316c9de3c8d9f1e11d7  lib/smarty/classes/expsmartyvoid.php
 2df1458824bfad0dc09512b844c41f21  lib/smarty/classes/eztemplateautoload.php
-317a45b4ea384f912830db2a5ed8cbaf  lib/templatebridge/classes/exptemplatebridge.php
+e61ce8b927c01d502a32d1a03a27ff23  lib/templatebridge/classes/exptemplatebridge.php
 c1d6a7039a5a9bad2b31e5058902c8c3  lib/templatebridge/classes/exptemplatechainconverter.php
-b95eecf89fe6787cf7b4cc85d671e13a  lib/templatebridge/classes/exptemplatechecker.php
+b77c6b7720b94bf4beab3db67397bf3e  lib/templatebridge/classes/exptemplatechecker.php
 4fbba930e130e769b6648fea60312ec8  lib/templatebridge/classes/exptemplatecheckformatter.php
 3f6bdc4f0f530e1fdd1d740df7a1d6f3  lib/templatebridge/classes/exptemplatedesignconverter.php
 e793f8be5507f7e6959067d883ab57f1  lib/templatebridge/classes/exptemplateenginechecker.php
@@ -32660,7 +32661,7 @@ e1e270e031c477d7123339996f981cf7  tests/tests/kernel/private/classes/commands/ex
 778b73da577caa311402fd8f210170ec  tests/tests/kernel/private/classes/commands/expMailBounceOutputsDelayedTest.php
 26804c6539bf98169df9447040f63b00  tests/tests/kernel/private/classes/commands/expRootConsoleShortcutTest.php
 4e8edb344bd305e467fd56a4526705c9  tests/tests/kernel/private/classes/commands/expSetupFilesAndConfigPhpCommandsTest.php
-967fabb233910df4ee7e01c4854718c9  tests/tests/kernel/private/classes/commands/expTemplateCommandContractTest.php
+9fa1dd5972e499f556734e3708f39f51  tests/tests/kernel/private/classes/commands/expTemplateCommandContractTest.php
 c242e4aaf263732fd2c68f93ec0f615b  tests/tests/kernel/private/classes/commands/expTemplateConvertCommandTest.php
 cf5f4aef4e807daf591cb070704c5517  tests/tests/kernel/private/classes/commands/expTrashpurgeTrashedDaysTest.php
 0c0148ff204a6e05c54f398cbad7e569  tests/tests/kernel/private/classes/commands/ezcsvexportStoredFileTest.php
@@ -33295,6 +33296,7 @@ e7a16ed76a9a07e94c84d901f9ed710c  tests/tests/lib/ezutils/server/vh/view/winvist
 396c7f051228e91763360e7151f0a148  tests/tests/lib/ezversion/ExponentialSDKAndPhpCompatTest.php
 ecba496b84cc725e8644f5e6be11d0d2  tests/tests/lib/ezversion/ExponentialSDKPackageServerPathTest.php
 63f99e424ca44eb992757f04298ae506  tests/tests/lib/smarty/expSmartyDebugBarTest.php
+8c1f07f727e038c4e0b775f29c7fe9ff  tests/tests/lib/smarty/expSmartyInactiveExtensionOperatorTest.php
 7dab1c65abc966371f5fc77fcd16581e  tests/tests/lib/smarty/expSmartyOperatorParityTest.php
 db27c87be6b63de41bcc9fb049b27347  tests/tests/lib/smarty/expSmartyParameterOperatorTest.php
 2ed39971c7a5905e86f9dbc7a69f63bd  tests/tests/lib/smarty/expSmartyReverseConverterTest.php

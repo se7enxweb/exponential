@@ -18,6 +18,7 @@ The outputs below come from running the check on a development installation. The
 | [TPL-STRICT-INCLUDE-MISSING](#tpl-strict-include-missing) | ERROR | tpl | `strict`, `--includes` |
 | [TPL-STRICT-UNKNOWN-OPERATOR](#tpl-strict-unknown-operator) | WARN | tpl | `strict` |
 | [STPL-SYNTAX-001](#stpl-syntax-001) | ERROR | stpl | every level |
+| [STPL-INACTIVE-EXTENSION-OPERATOR](#stpl-inactive-extension-operator) | NOTE | stpl | every level |
 | [STPL-COMPILE-001](#stpl-compile-001) | ERROR | stpl | `compile`, `strict` |
 | [STPL-SECURITY-001](#stpl-security-001) | ERROR | stpl | every level, with `smarty.ini Security=enabled` |
 | [STPL-STRICT-INCLUDE-MISSING](#stpl-strict-include-missing) | ERROR | stpl | `strict`, `--includes` |
@@ -150,6 +151,22 @@ ERROR  stpl  var/tmp/check-docs/design/templates/broken.stpl:3
 ```
 
 Good: `{/if}` after the heading.
+
+## STPL-INACTIVE-EXTENSION-OPERATOR
+
+**NOTE**, Smarty templates, every level. The `.stpl` uses a template operator that only an extension which is not
+active here registers (its `autoloads/eztemplateautoload.php` lists the operator, but the extension is not in
+`ActiveExtensions`). The template belongs to that extension's designs and works where the extension is active, so it is
+reported, not counted as an error. A typical case: the `smarty_media` design of `sevenx_themes_media` on an
+installation that has the theme on disk without activating it.
+
+```text
+NOTE   stpl  extension/sevenx_themes_media/design/smarty_media/override/templates/embed/image.stpl:5
+       unknown modifier 'ng_render_field': the template operator of the extension sevenx_themes_media, which is not active here (ActiveExtensions) [STPL-INACTIVE-EXTENSION-OPERATOR]
+```
+
+To check such a template as it is used, check the siteaccess that uses its design: `--siteaccess=<siteaccess>` or
+`--all-siteaccesses`. An operator that no extension has stays `STPL-SYNTAX-001`.
 
 ## STPL-COMPILE-001
 

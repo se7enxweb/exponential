@@ -43,6 +43,7 @@ class expTemplateChecker
         'TPL-STRICT-INCLUDE-MISSING' => array( 'ERROR', 'An {include uri=\'design:...\'} names a template that no design of the chain has.' ),
         'STPL-SYNTAX-001' => array( 'ERROR', 'Smarty 5 cannot compile the .stpl with the bridge (unknown tag, unclosed block, bad expression).' ),
         'STPL-COMPILE-001' => array( 'ERROR', 'The PHP Smarty compiled from the .stpl is not valid.' ),
+        'STPL-INACTIVE-EXTENSION-OPERATOR' => array( 'NOTE', 'The .stpl uses a template operator that only an extension which is not active here registers: the template works where that extension is active.' ),
         'STPL-SECURITY-001' => array( 'ERROR', 'The Smarty security policy (smarty.ini Security) refuses a construct of the .stpl.' ),
         'STPL-STRICT-INCLUDE-MISSING' => array( 'ERROR', 'An {expinclude uri=\'design:...\'} names a template that no design of the chain has.' ),
         'TPL-STRICT-UNKNOWN-OPERATOR' => array( 'WARN', 'An operator of the .tpl is not registered: the template system passes its input through and writes a warning (strict).' ),
