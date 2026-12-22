@@ -99,4 +99,17 @@ Aufgezeichnete Paare: ein DXP-6.x-Host vor einem reinen Legacy-Exponential 6.0.1
 Routen weiter auslieferten), 6.x vor 2.5, 4.6 vor 6.x und 5.x vor 3.3, mit der Plattform-Identität in ein 2.5-Ziel und
 einem vollständigen Durchlauf des Leerens.
 
+## Migration von einer älteren Exponential-Website
+
+Der ganze Ablauf mit Prüfungen und Rückweg in jeder Stufe: [Eine bestehende Website migrieren](bestehende-site-migrieren.md).
+
+1. [Stufe A1](bestehende-site-migrieren.md#stufe-a1-die-website-unverändert-hinter-exponential-platform-betreiben), unverändert hinter der Plattform: `exponential:kernel:add exponential --name=<name> --mode=proxy --upstream-url=<ihre Adresse> --dry-run`, mit `prefix_cookies: true`.
+2. [Stufe A2](bestehende-site-migrieren.md#stufe-a2-inhalte-in-wiederholbaren-stufen-nach-exponential-importieren), Inhalte mit 7x SQLI Import in einem Exponential-6.0.15-Siteaccess: Quelle `exponential_site` (REST, Remote-IDs bleiben) oder `ezpkg` (Exponential-Paket).
+   `./console ext:sqliimport:run <import> --dry-run --wait -s <siteaccess>`, dann der Lauf; `undo <lauf>` nimmt eine Stufe zurück.
+3. [Stufe A3](bestehende-site-migrieren.md#stufe-a3-reines-exponential-die-mkb-wird-nicht-mehr-gebraucht), reines Exponential: `exponential:kernel:remove <name> --dry-run`, dann `--yes` oder `--purge`.
+
+## Neuinstallation
+
+Ein neues Projekt mit einer älteren Exponential-Website neben der Plattform vom ersten Tag an: [Eine neue Website installieren](neue-site-installieren.md).
+
 Siehe auch: [Identität](identitaet.md) · [Caching und Leeren](caching-und-leeren.md) · [Sicherheit](sicherheit.md#cookie-trennung)

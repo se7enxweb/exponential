@@ -25,6 +25,24 @@ visitor --> Exponential Platform (routing, identity, cookies, cache tags)
               '-- fallback chain ... ending in Exponential legacy
 ```
 
+## Hier beginnen: welcher Pfad ist Ihrer?
+
+| Sie haben heute | Sie möchten | Lesen Sie |
+|---|---|---|
+| Eine laufende Website in WordPress, Drupal, Joomla, Laravel, CodeIgniter, einer Symfony-Anwendung, Plone, Python, Ruby, irgendeine HTTP-Anwendung oder eine ältere Exponential-Website | Exponential Platform jetzt davor, die Inhalte Schritt für Schritt in Exponential und am Ende (wenn Sie wollen) reines Exponential ohne MKB | **[Pfad A: eine bestehende Website migrieren](bestehende-site-migrieren.md)** |
+| Noch nichts | Eine neue Exponential-Platform-Website mit MKB und fremden Kerneln vom ersten Tag an | **[Pfad B: eine neue Website installieren](neue-site-installieren.md)** |
+| Ein bestehendes Exponential-Platform-Projekt | Einen fremden Kernel hinzufügen | [Pfad B](neue-site-installieren.md), ab Schritt 3 |
+
+Pfad A hat drei Stufen, jede mit nummerierten Schritten, Prüfungen und Rückweg, und auf jeder dürfen Sie bleiben:
+
+1. **[Die Website unverändert betreiben](bestehende-site-migrieren.md#stufe-a1-die-website-unverändert-hinter-exponential-platform-betreiben)** hinter Exponential Platform, über ihre Bridge und ihr Profil
+   (`exponential:kernel:add ... --mode=proxy`).
+2. **[Inhalte in Stufen importieren](bestehende-site-migrieren.md#stufe-a2-inhalte-in-wiederholbaren-stufen-nach-exponential-importieren)** mit 7x SQLI Import in einem Exponential-6.0.15-Siteaccess: Probelauf,
+   Lauf, Bericht, Wiederholen und Rückgängig als Rückweg; dann übergibt `exponential:kernel:route:remove` jeden
+   fertigen Abschnitt an Exponential.
+3. **[Reines Exponential](bestehende-site-migrieren.md#stufe-a3-reines-exponential-die-mkb-wird-nicht-mehr-gebraucht)**: `exponential:kernel:remove`, `composer remove` für Bridge und Bundle. Die MKB wird
+   nicht mehr gebraucht.
+
 ## Kurz gesagt
 
 - **Freiwillig, Konsole zuerst.** Kein Plattform-Release verlangt das Bundle oder einen fremden Kernel. Eine Website
@@ -58,6 +76,8 @@ des Plans (MKB-R01 bis MKB-R36) sind erfüllt, jede zugeordnet zu Code, Tests un
 
 | Ihr Ziel | Lesen Sie | Zeit |
 |---|---|---|
+| Eine bestehende Website unter Exponential bringen, ihre Inhalte importieren, bei reinem Exponential ankommen | [Eine bestehende Website migrieren](bestehende-site-migrieren.md) | 30 Minuten |
+| Eine neue Website mit MKB vom ersten Tag an | [Eine neue Website installieren](neue-site-installieren.md) | 20 Minuten |
 | Das Bundle auf Ihrer Plattformlinie installieren und einen ersten Kernel hinzufügen | [Installation auf jeder Plattformlinie](installation.md) | 20 Minuten |
 | Jeden `exponential:kernel:*`-Befehl mit Optionen und Exit-Codes kennen | [Konsolenbefehle](konsolenbefehle.md) | Referenz |
 | WordPress 6 oder 7 neben der Plattform betreiben | [WordPress](wordpress.md) | 15 Minuten |

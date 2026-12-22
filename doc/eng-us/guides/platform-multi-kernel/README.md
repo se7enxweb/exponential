@@ -25,6 +25,24 @@ visitor --> Exponential Platform (routing, identity, cookies, cache tags)
               '-- fallback chain ... ending in Exponential legacy
 ```
 
+## Start here: which path are you on?
+
+| You have today | You want | Read |
+|---|---|---|
+| A running site in WordPress, Drupal, Joomla, Laravel, CodeIgniter, a Symfony app, Plone, a Python or Ruby app, any HTTP app, or an older Exponential site | Exponential Platform in front of it now, its content in Exponential step by step, and in the end (optionally) pure Exponential without the MKB | **[Path A: migrate an existing site](migrating-an-existing-site.md)** |
+| Nothing yet | A new Exponential Platform site with the MKB and one or more foreign kernels from day one | **[Path B: new site installation](new-site-installation.md)** |
+| An existing Exponential Platform project | Add a foreign kernel to it | [Path B](new-site-installation.md), from step 3 |
+
+Path A has three stages, each with numbered steps, checks and a rollback, and each a place you may stay:
+
+1. **[Run the existing site unchanged](migrating-an-existing-site.md#stage-a1--run-the-existing-site-unchanged-behind-exponential-platform)**
+   behind Exponential Platform, through its bridge and profile (`exponential:kernel:add ... --mode=proxy`).
+2. **[Import its content in stages](migrating-an-existing-site.md#stage-a2--import-the-content-into-exponential-in-repeatable-stages)**
+   with 7x SQLI Import inside an Exponential 6.0.15 siteaccess: dry run, run, report, retry, and undo as the rollback;
+   then `exponential:kernel:route:remove` hands each finished section to Exponential.
+3. **[Pure Exponential](migrating-an-existing-site.md#stage-a3--pure-exponential-mkb-no-longer-required)**:
+   `exponential:kernel:remove`, `composer remove` the bridge and the bundle. The MKB is no longer required.
+
 ## In short
 
 - **Opt-in, console first.** No platform release requires the bundle or any foreign kernel. A site opts in with
@@ -53,6 +71,8 @@ MKB-R36) are met, each mapped to code, tests and a recorded proof in the bundle'
 
 | Your goal | Read | Time |
 |---|---|---|
+| Move an existing site under Exponential, import its content, end on pure Exponential | [Migrating an existing site](migrating-an-existing-site.md) | 30 minutes |
+| Start a new site with the MKB from day one | [New site installation](new-site-installation.md) | 20 minutes |
 | Install the bundle on your platform line and add a first kernel | [Installing on each platform line](installing.md) | 20 minutes |
 | Know every `exponential:kernel:*` command, its options and exit codes | [Console commands](console-commands.md) | reference |
 | Run WordPress 6 or 7 next to the platform | [WordPress](wordpress.md) | 15 minutes |

@@ -128,4 +128,17 @@ bin/console exponential:kernel:remove blog --purge --yes --confirm-name=blog    
 Mit `--db-mode=separate` werden die Tabellen der Instanz in ihrer eigenen Datenbank in die Sicherung gedumpt und dann
 gelöscht; in der Datenbank der Plattform übernimmt das das Bundle.
 
+## Migration von WordPress
+
+Der ganze Ablauf mit Prüfungen und Rückweg in jeder Stufe: [Eine bestehende Website migrieren](bestehende-site-migrieren.md).
+
+1. [Stufe A1](bestehende-site-migrieren.md#stufe-a1-die-website-unverändert-hinter-exponential-platform-betreiben), unverändert hinter der Plattform: `exponential:kernel:add wordpress --name=blog --path=/blog --mode=proxy --table-prefix=<sein Präfix> --set reconfigure=1 --no-composer --dry-run` (nutzt seine Tabellen; `--db-mode=separate` für eine eigene Datenbank).
+2. [Stufe A2](bestehende-site-migrieren.md#stufe-a2-inhalte-in-wiederholbaren-stufen-nach-exponential-importieren), Inhalte mit 7x SQLI Import in einem Exponential-6.0.15-Siteaccess: Quelle `wxr`: die WordPress-Exportdatei (Werkzeuge, Exportieren).
+   `./console ext:sqliimport:run <import> --dry-run --wait -s <siteaccess>`, dann der Lauf; `undo <lauf>` nimmt eine Stufe zurück.
+3. [Stufe A3](bestehende-site-migrieren.md#stufe-a3-reines-exponential-die-mkb-wird-nicht-mehr-gebraucht), reines Exponential: `exponential:kernel:remove <name> --dry-run`, dann `--yes` oder `--purge`.
+
+## Neuinstallation
+
+Ein neues Projekt mit WordPress neben der Plattform vom ersten Tag an: [Eine neue Website installieren](neue-site-installieren.md).
+
 Verwandt: [Identität](identitaet.md) · [Caching und Leeren](caching-und-leeren.md) · [Kompatibilitätsmatrix](kompatibilitaetsmatrix.md)

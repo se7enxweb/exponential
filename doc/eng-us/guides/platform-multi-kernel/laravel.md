@@ -80,4 +80,17 @@ bin/console exponential:kernel:remove shop --purge --yes --confirm-name=shop --a
 A purge dumps the tables of the database the application's `.env` names (MySQL or MariaDB; `DB_PREFIX` narrows it) into
 the backup, then drops them; other database drivers are named in the plan and left alone.
 
+## Migrating from Laravel
+
+The whole procedure, with checks and rollback at every stage: [Migrating an existing site](migrating-an-existing-site.md).
+
+1. [Stage A1](migrating-an-existing-site.md#stage-a1--run-the-existing-site-unchanged-behind-exponential-platform), unchanged behind the platform: `exponential:kernel:add laravel --mode=proxy ... --dry-run`, or the running application unchanged with `exponential:kernel:add generic --upstream-url=...`.
+2. [Stage A2](migrating-an-existing-site.md#stage-a2--import-the-content-into-exponential-in-repeatable-stages), content into Exponential with 7x SQLI Import in an Exponential 6.0.15 siteaccess: source no Laravel-specific source: `sql` (a query against its database), `rest_api` or `json` (its API), `csv` (an export).
+   `./console ext:sqliimport:run <import> --dry-run --wait -s <siteaccess>`, then the run; `undo <run>` takes a stage back.
+3. [Stage A3](migrating-an-existing-site.md#stage-a3--pure-exponential-mkb-no-longer-required), pure Exponential: `exponential:kernel:remove <name> --dry-run`, then `--yes` or `--purge`.
+
+## New install
+
+A new project with Laravel next to the platform from day one: [New site installation](new-site-installation.md).
+
 Related: [Identity](identity.md) · [Compatibility matrix](compatibility-matrix.md) · [Troubleshooting](troubleshooting.md)

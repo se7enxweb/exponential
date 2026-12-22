@@ -71,4 +71,17 @@ no hop-by-hop headers, cookies scoped to the public path, no internal redirects,
 budget). Recorded runs: WSGI, ASGI and Rack fixture applications passed 12 checks each, and a real Plone 6.1 site passed
 14 of 14, with the anonymous redirect to Plone's login rewritten to the public host.
 
+## Migrating from a generic, Python, Ruby or Plone site
+
+The whole procedure, with checks and rollback at every stage: [Migrating an existing site](migrating-an-existing-site.md).
+
+1. [Stage A1](migrating-an-existing-site.md#stage-a1--run-the-existing-site-unchanged-behind-exponential-platform), unchanged behind the platform: `exponential:kernel:add generic --name=<name> --upstream-url=<its address> --dry-run` (`plone` for Plone): the site keeps running as it is.
+2. [Stage A2](migrating-an-existing-site.md#stage-a2--import-the-content-into-exponential-in-repeatable-stages), content into Exponential with 7x SQLI Import in an Exponential 6.0.15 siteaccess: source `rest_api` or `json` (its API), `sitemap` with `webpage` (its pages by its sitemap).
+   `./console ext:sqliimport:run <import> --dry-run --wait -s <siteaccess>`, then the run; `undo <run>` takes a stage back.
+3. [Stage A3](migrating-an-existing-site.md#stage-a3--pure-exponential-mkb-no-longer-required), pure Exponential: `exponential:kernel:remove <name> --dry-run`, then `--yes` or `--purge`.
+
+## New install
+
+A new project with a generic, Python, Ruby or Plone site next to the platform from day one: [New site installation](new-site-installation.md).
+
 Related: [Profiles and conformance](profiles-and-conformance.md) · [Security](security.md)

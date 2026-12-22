@@ -79,4 +79,17 @@ bin/console exponential:kernel:remove tools --yes
 bin/console exponential:kernel:remove tools --purge --yes --confirm-name=tools --apply-system
 ```
 
+## Migration von CodeIgniter
+
+Der ganze Ablauf mit Prüfungen und Rückweg in jeder Stufe: [Eine bestehende Website migrieren](bestehende-site-migrieren.md).
+
+1. [Stufe A1](bestehende-site-migrieren.md#stufe-a1-die-website-unverändert-hinter-exponential-platform-betreiben), unverändert hinter der Plattform: `exponential:kernel:add codeigniter --mode=proxy ... --dry-run`, oder unverändert mit `exponential:kernel:add generic --upstream-url=...`.
+2. [Stufe A2](bestehende-site-migrieren.md#stufe-a2-inhalte-in-wiederholbaren-stufen-nach-exponential-importieren), Inhalte mit 7x SQLI Import in einem Exponential-6.0.15-Siteaccess: Quelle keine eigene Quelle: `sql`, `rest_api`, `json` oder `csv`.
+   `./console ext:sqliimport:run <import> --dry-run --wait -s <siteaccess>`, dann der Lauf; `undo <lauf>` nimmt eine Stufe zurück.
+3. [Stufe A3](bestehende-site-migrieren.md#stufe-a3-reines-exponential-die-mkb-wird-nicht-mehr-gebraucht), reines Exponential: `exponential:kernel:remove <name> --dry-run`, dann `--yes` oder `--purge`.
+
+## Neuinstallation
+
+Ein neues Projekt mit CodeIgniter neben der Plattform vom ersten Tag an: [Eine neue Website installieren](neue-site-installieren.md).
+
 Siehe auch: [Identität](identitaet.md#rollenzuordnungen) · [Kompatibilitätsmatrix](kompatibilitaetsmatrix.md)

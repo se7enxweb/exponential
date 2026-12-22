@@ -83,4 +83,17 @@ bin/console exponential:kernel:remove shop --purge --yes --confirm-name=shop --a
 Ein Purge dumpt die Tabellen der Datenbank, die die `.env` der Anwendung nennt (MySQL oder MariaDB; `DB_PREFIX` grenzt
 sie ein), in die Sicherung und löscht sie dann; andere Datenbanktreiber werden im Plan genannt und bleiben unberührt.
 
+## Migration von Laravel
+
+Der ganze Ablauf mit Prüfungen und Rückweg in jeder Stufe: [Eine bestehende Website migrieren](bestehende-site-migrieren.md).
+
+1. [Stufe A1](bestehende-site-migrieren.md#stufe-a1-die-website-unverändert-hinter-exponential-platform-betreiben), unverändert hinter der Plattform: `exponential:kernel:add laravel --mode=proxy ... --dry-run`, oder die laufende Anwendung unverändert mit `exponential:kernel:add generic --upstream-url=...`.
+2. [Stufe A2](bestehende-site-migrieren.md#stufe-a2-inhalte-in-wiederholbaren-stufen-nach-exponential-importieren), Inhalte mit 7x SQLI Import in einem Exponential-6.0.15-Siteaccess: Quelle keine eigene Quelle: `sql`, `rest_api`, `json` oder `csv`.
+   `./console ext:sqliimport:run <import> --dry-run --wait -s <siteaccess>`, dann der Lauf; `undo <lauf>` nimmt eine Stufe zurück.
+3. [Stufe A3](bestehende-site-migrieren.md#stufe-a3-reines-exponential-die-mkb-wird-nicht-mehr-gebraucht), reines Exponential: `exponential:kernel:remove <name> --dry-run`, dann `--yes` oder `--purge`.
+
+## Neuinstallation
+
+Ein neues Projekt mit Laravel neben der Plattform vom ersten Tag an: [Eine neue Website installieren](neue-site-installieren.md).
+
 Verwandt: [Identität](identitaet.md) · [Kompatibilitätsmatrix](kompatibilitaetsmatrix.md) · [Fehlersuche](fehlersuche.md)

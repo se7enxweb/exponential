@@ -72,4 +72,17 @@ Weiterleitungen, eine fehlende Seite bleibt ein 404, ein p95-Budget). Aufgezeich
 WSGI, ASGI und Rack bestanden je 12 Prüfungen, und eine echte Plone-6.1-Site bestand 14 von 14, wobei die anonyme
 Weiterleitung auf den Login von Plone auf den öffentlichen Host umgeschrieben wurde.
 
+## Migration von einer generischen, Python-, Ruby- oder Plone-Website
+
+Der ganze Ablauf mit Prüfungen und Rückweg in jeder Stufe: [Eine bestehende Website migrieren](bestehende-site-migrieren.md).
+
+1. [Stufe A1](bestehende-site-migrieren.md#stufe-a1-die-website-unverändert-hinter-exponential-platform-betreiben), unverändert hinter der Plattform: `exponential:kernel:add generic --name=<name> --upstream-url=<ihre Adresse> --dry-run` (`plone` für Plone): die Website läuft weiter wie bisher.
+2. [Stufe A2](bestehende-site-migrieren.md#stufe-a2-inhalte-in-wiederholbaren-stufen-nach-exponential-importieren), Inhalte mit 7x SQLI Import in einem Exponential-6.0.15-Siteaccess: Quelle `rest_api` oder `json`, `sitemap` mit `webpage`.
+   `./console ext:sqliimport:run <import> --dry-run --wait -s <siteaccess>`, dann der Lauf; `undo <lauf>` nimmt eine Stufe zurück.
+3. [Stufe A3](bestehende-site-migrieren.md#stufe-a3-reines-exponential-die-mkb-wird-nicht-mehr-gebraucht), reines Exponential: `exponential:kernel:remove <name> --dry-run`, dann `--yes` oder `--purge`.
+
+## Neuinstallation
+
+Ein neues Projekt mit einer generischen, Python-, Ruby- oder Plone-Website neben der Plattform vom ersten Tag an: [Eine neue Website installieren](neue-site-installieren.md).
+
 Siehe auch: [Profile und Konformität](profile-und-konformitaet.md) · [Sicherheit](sicherheit.md)
