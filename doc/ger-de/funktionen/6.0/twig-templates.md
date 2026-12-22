@@ -94,20 +94,20 @@ Die Dateiendungen aller Engines und die Klasse, die jede rendert, stehen in `set
 ## Twig installieren
 
 Twig 3 kommt mit einer Composer-Installation, über das Metapaket `se7enxweb/exponential-php-floor`, das der Kernel
-verlangt (`~1.0.3 || ~1.1.4 || ~1.2.3 || ~1.3.3`). Es installiert das Twig-3-Release, das zu der PHP-Version passt, mit
+verlangt (`~1.0.9 || ~1.1.16 || ~1.2.16 || ~1.3.17`). Es installiert das Twig-3-Release, das zu der PHP-Version passt, mit
 der Composer läuft:
 
 | PHP | Floor-Version | Twig-Paket |
 |---|---|---|
-| 7.4 | 1.0.3 | `se7enxweb/twig` `~3.11.4` |
-| 8.0 | 1.1.4 | `se7enxweb/twig` `~3.19.1` |
-| 8.1 bis 8.3 | 1.2.3 | `twig/twig` `^3.27` |
-| 8.4 und später | 1.3.3 | `twig/twig` `^3.27` |
+| 7.4 | 1.0.12 | `se7enxweb/twig` `~2.16.7 \|\| ~3.11.7` (installiert 3.11.7) |
+| 8.0 | 1.1.19 | `se7enxweb/twig` `~2.16.7 \|\| ~3.19.4` (installiert 3.19.4) |
+| 8.1 bis 8.3 | 1.2.18 | `twig/twig` `^2.16.6 \|\| ^3.31.1 \|\| ~3.19.2` (installiert 3.32.1) |
+| 8.4 und später | 1.3.20 | `twig/twig` `^2.16.6 \|\| ^3.31.1 \|\| ~3.19.2` (installiert 3.32.1) |
 
-Die `composer.json` des Kernels verlangt `twig/twig` nicht selbst. Das Upstream-Paket `twig/twig` bis 3.26 ist von
-Sicherheitshinweisen betroffen, und 3.27 und später brauchen PHP 8.1; mit eingeschalteter Sicherheitssperre von
-Composer installiert sich daher keine einzelne `twig/twig`-Anforderung unter PHP 7.4 und 8.0. `se7enxweb/twig` stellt
-dort dieselben `Twig\`-Klassen bereit. Es ersetzt `twig/twig`; fügen Sie einer Installation, die unter PHP 7.4 oder 8.0
+Die `composer.json` des Kernels verlangt `twig/twig` nicht selbst. Das Upstream-Paket `twig/twig` vor 3.32.1 ist von
+Sicherheitshinweisen betroffen, und die Releases, die sie beheben, brauchen PHP 8.1; mit eingeschalteter Sicherheitssperre von
+Composer installiert sich daher keine einzelne `twig/twig`-Anforderung unter PHP 7.4 und 8.0. `se7enxweb/twig` (3.11.7, 3.19.4 und 2.16.7, mit den
+Korrekturen von Twig 3.32.1) stellt dort dieselben `Twig\`-Klassen bereit. Es ersetzt `twig/twig`; fügen Sie einer Installation, die unter PHP 7.4 oder 8.0
 läuft, also keine `twig/twig`-Anforderung hinzu: Composer würde dann die Sicherheitshinweise zu `twig/twig` auf
 `se7enxweb/twig` anwenden und die Installation verweigern. Nach `composer update` ist nichts weiter nötig.
 

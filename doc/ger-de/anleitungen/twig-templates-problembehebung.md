@@ -61,8 +61,8 @@ Twig 3 not found: install twig/twig with Composer or set [TwigSettings] LibraryP
 ```
 
 Der Composer-Autoload der Installation hat kein Twig 3. Führen Sie `composer update` mit der `composer.json` der
-Installation aus: Sie verlangt `se7enxweb/exponential-php-floor` `~1.0.3 || ~1.1.4 || ~1.2.3 || ~1.3.3`, was auf PHP
-8.1 und neuer `twig/twig` `^3.27` installiert und auf PHP 7.4 und 8.0 `se7enxweb/twig` (ein Floor älter als x.y.3
+Installation aus: Sie verlangt `se7enxweb/exponential-php-floor` `~1.0.9 || ~1.1.16 || ~1.2.16 || ~1.3.17`, was auf PHP
+8.1 und neuer `twig/twig` 3.32.1 installiert und auf PHP 7.4 und 8.0 `se7enxweb/twig` (ein Floor älter als x.y.3
 installiert kein Twig). Oder installieren Sie Twig in ein eigenes Verzeichnis und setzen Sie `LibraryPath`
 ([Twig installieren](../funktionen/6.0/twig-templates.md#twig-installieren)). `./console exp:template:engines` zeigt, ob
 Twig verfügbar ist.

@@ -92,19 +92,20 @@ The file endings of all engines and the class that renders each are in `settings
 ## Installing Twig
 
 Twig 3 comes with a Composer installation, through the metapackage `se7enxweb/exponential-php-floor` that the
-kernel requires (`~1.0.3 || ~1.1.4 || ~1.2.3 || ~1.3.3`). It installs the Twig 3 release that matches the PHP
+kernel requires (`~1.0.9 || ~1.1.16 || ~1.2.16 || ~1.3.17`). It installs the Twig 3 release that matches the PHP
 version Composer runs with:
 
 | PHP | Floor version | Twig package |
 |---|---|---|
-| 7.4 | 1.0.3 | `se7enxweb/twig` `~3.11.4` |
-| 8.0 | 1.1.4 | `se7enxweb/twig` `~3.19.1` |
-| 8.1 to 8.3 | 1.2.3 | `twig/twig` `^3.27` |
-| 8.4 and later | 1.3.3 | `twig/twig` `^3.27` |
+| 7.4 | 1.0.12 | `se7enxweb/twig` `~2.16.7 \|\| ~3.11.7` (installs 3.11.7) |
+| 8.0 | 1.1.19 | `se7enxweb/twig` `~2.16.7 \|\| ~3.19.4` (installs 3.19.4) |
+| 8.1 to 8.3 | 1.2.18 | `twig/twig` `^2.16.6 \|\| ^3.31.1 \|\| ~3.19.2` (installs 3.32.1) |
+| 8.4 and later | 1.3.20 | `twig/twig` `^2.16.6 \|\| ^3.31.1 \|\| ~3.19.2` (installs 3.32.1) |
 
-The kernel's `composer.json` does not require `twig/twig` itself. Upstream `twig/twig` up to 3.26 is affected
-by security advisories, and 3.27 and later need PHP 8.1, so with Composer's security blocking on, no single
-`twig/twig` requirement installs on PHP 7.4 and 8.0. `se7enxweb/twig` provides the same `Twig\` classes there.
+The kernel's `composer.json` does not require `twig/twig` itself. Upstream `twig/twig` before 3.32.1 is affected
+by security advisories, and the releases that fix them need PHP 8.1, so with Composer's security blocking on, no single
+`twig/twig` requirement installs on PHP 7.4 and 8.0. `se7enxweb/twig` (3.11.7, 3.19.4 and 2.16.7, with the fixes of
+Twig 3.32.1) provides the same `Twig\` classes there.
 It replaces `twig/twig`, so do not add a `twig/twig` requirement to an installation that runs on PHP 7.4 or 8.0:
 Composer would then apply the `twig/twig` advisories to `se7enxweb/twig` and refuse to install.
 After `composer update`, nothing else is needed.
