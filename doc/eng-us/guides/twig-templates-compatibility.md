@@ -3,40 +3,45 @@
 This page is for operators and site builders who install, upgrade or move an installation that uses `.twig`
 templates. It says which Twig 3 version runs on which PHP version, what Composer installs, what happens when Twig is
 missing, what to watch when Twig or PHP is upgraded, and what is special under Exponential Velocity. Everything was
-checked on 29 October 2026 against Packagist's package data, Composer, and a development installation; where
-something was not run, the page says so.
+checked on 22 December 2026 against Packagist's package data and Composer 2.11.4 (earlier checks of 29 October 2026
+against a development installation are marked); where something was not run, the page says so.
 
 ## Which Twig for which PHP
 
 Composer installs Twig 3 with the rest of the installation, through the metapackage
-`se7enxweb/exponential-php-floor` that the kernel's `composer.json` requires (`~1.0.3 || ~1.1.4 || ~1.2.3 ||
-~1.3.3`). Composer picks the floor release that matches the PHP version it runs with, and that release requires the
-Twig 3 package for that PHP line:
+`se7enxweb/exponential-php-floor` that the kernel's `composer.json` requires (`~1.0.9 || ~1.1.16 || ~1.2.16 ||
+~1.3.17`). Composer picks the floor release that matches the PHP version it runs with, and that release requires the
+Twig package for that PHP line:
 
-| PHP | Exponential | Floor release | Twig package | Twig installed on 29 October 2026 |
+| PHP | Exponential | Floor release | Twig package | Installed on 22 December 2026 |
 |---|---|---|---|---|
-| 8.4 and later | supported | 1.3.5 (1.3.3 and later) | `twig/twig` `^3.27 \|\| ~3.19.1` (1.3.3 and 1.3.4: `^3.27`) | 3.30.0 |
-| 8.1 to 8.3 | supported | 1.2.5 (1.2.3 and later) | `twig/twig` `^3.27 \|\| ~3.19.1` (1.2.3 and 1.2.4: `^3.27`) | 3.30.0 |
-| 8.0 | supported | 1.1.4 | `se7enxweb/twig` `~3.19.1` | 3.19.1 |
-| 7.4 | usable without support | 1.0.3 | `se7enxweb/twig` `~3.11.4` | 3.11.4 |
+| 8.4 and later | supported | 1.3.20 | `twig/twig` `^2.16.6 \|\| ^3.31.1 \|\| ~3.19.2` | `twig/twig` 3.32.1 |
+| 8.1 to 8.3 | supported | 1.2.18 | `twig/twig` `^2.16.6 \|\| ^3.31.1 \|\| ~3.19.2` | `twig/twig` 3.32.1 |
+| 8.0 | supported | 1.1.19 | `se7enxweb/twig` `~2.16.7 \|\| ~3.19.4` | `se7enxweb/twig` 3.19.4 |
+| 7.4 | usable without support | 1.0.12 | `se7enxweb/twig` `~2.16.7 \|\| ~3.11.7` | `se7enxweb/twig` 3.11.7 |
 
-An installation with Composer's security blocking on (the default, which the project keeps on for every PHP version)
-was checked with this set-up on PHP 7.4.33, 8.0.30, 8.3.36 and 8.5.12: each installed, and `Twig\Environment` and
-Smarty loaded from `vendor/`. A floor release older than x.y.3 installs no Twig; `composer update` moves to the
-current one.
+Every version in the last column carries the fixes of Twig 3.32.1 for the four advisories published on 21 December
+2026 (CVE-2026-156285 to CVE-2026-156288: the `autoescape` strategy of embedded blocks and of macros, and two sandbox
+fixes). Composer's security blocking stays on (the default, which the project keeps on for every PHP version): the
+kernel's `composer.json` records the four advisories with the 7x fork releases that fix them
+(`config.policy.advisories.ignore-id`, `config.audit.ignore`), and Composer refuses every earlier Twig. Checked on 22
+December 2026 with Composer 2.11.4 and the kernel's own `composer.json`, resolved under each PHP from 7.4 to 8.6: the
+versions above, and Smarty 5.9.5 on every one. A floor release older than x.y.3 installs no Twig; `composer update`
+moves to the current one.
 
 **Why `twig/twig` is not in the kernel's own `composer.json`.** Each upstream Twig line states the PHP it needs
-(Packagist's data for `twig/twig`, read 29 October 2026):
+(Packagist's data for `twig/twig`, read 22 December 2026):
 
 | Twig line | Needs PHP | Newest release of the line |
 |---|---|---|
 | 3.0 to 3.11 | 7.2.5 or later | 3.11.3 (7 November 2024) |
 | 3.12 to 3.19 | 8.0.2 or later | 3.19.0 (29 January 2025) |
-| 3.20 to 3.30 | 8.1 or later | 3.30.0 (25 September 2026) |
+| 3.20 to 3.32 | 8.1 or later | 3.32.1 (21 December 2026) |
 
-Upstream `twig/twig` up to 3.26 is affected by security advisories, and 3.27 and later need PHP 8.1. With security
+Upstream `twig/twig` before 3.32.1 is affected by security advisories, and every release that fixes them needs PHP
+8.1. With security
 blocking on, a single `twig/twig` requirement therefore finds nothing to install on PHP 8.0 and 7.4. Composer said so
-on PHP 8.0.30 for `twig/twig` `^3`:
+on PHP 8.0.30 for `twig/twig` `^3` (29 October 2026, when 3.30.0 was the newest release):
 
 ```
 Problem 1
@@ -44,37 +49,48 @@ Problem 1
   - twig/twig[v3.27.0, ..., v3.30.0] require php >=8.1.0 -> your php version (8.0.30) does not satisfy that requirement.
 ```
 
-The project's fork `se7enxweb/twig` carries the 3.19 line for PHP 8.0 (3.19.1 of 25 October 2026, newest 3.19.4 of 21 December
-2026) and the 3.11 line for PHP 7.4 (3.11.4 of 29 October 2026, newest 3.11.7 of 21 December 2026; both carry the fixes of Twig 3.32.1 (CVE-2026-156285 to CVE-2026-156288)), with the same `Twig\` classes. It declares that it replaces `twig/twig`, so
-the floor requires it on those PHP lines only.
+The project's fork `se7enxweb/twig` carries three lines, each with the fixes of Twig 3.32.1 (CVE-2026-156285 to
+CVE-2026-156288) backported together with the upstream regression tests, and the same `Twig\` classes:
+
+| Fork line | For | Newest release |
+|---|---|---|
+| 3.19 | PHP 8.0 and later | 3.19.4 (21 December 2026) |
+| 3.11 | PHP 7.2.5 to 7.4 | 3.11.7 (21 December 2026) |
+| 2.16 | the Twig 2 line of the Exponential Platform 2.5 generation | 2.16.7 (21 December 2026) |
+
+It declares that it replaces `twig/twig`, so the floor requires it on PHP 7.4 and 8.0 only; on PHP 8.1 and later the
+floor installs upstream `twig/twig`.
 
 **Do not add `twig/twig` to an installation that runs on PHP 7.4 or 8.0.** Required next to the fork, `twig/twig`
 makes Composer apply the `twig/twig` advisories to `se7enxweb/twig`, and the installation no longer resolves:
 
 ```
 Problem 1
-  - Root composer.json requires se7enxweb/twig ~3.19.1, found se7enxweb/twig[v3.19.1] but these were not loaded, because they are affected by security advisories (...)
+  - Root composer.json requires se7enxweb/twig ~3.19.4, found se7enxweb/twig[v3.19.4] but these were not loaded, because they are affected by security advisories (...)
 ```
 
-On PHP 8.1 and later, a `twig/twig` requirement of your own is harmless as long as it allows `^3.27`.
+On PHP 8.1 and later, a `twig/twig` requirement of your own is harmless as long as it allows `^3.32.1`.
 
 **Platforms that keep the fork on PHP 8.1 and later.** Exponential Platform Legacy 3.x requires `se7enxweb/twig`
-`~3.19.1` on every PHP version, and 4.6.x allows it (`~3.11.4 || ~3.19.1`). Floor 1.2.3, 1.2.4, 1.3.3 and 1.3.4
+`~3.19.4` on every PHP version (since 3.3.44.22), and 4.6.x allows it (`~3.11.7 || ~3.19.4`, since 4.6.23.15); the 2.5
+generation takes `se7enxweb/twig` `^2.16.7`. The history of the floor and these platforms: Floor 1.2.3, 1.2.4, 1.3.3 and 1.3.4
 required `twig/twig` `^3.27` only, which the fork cannot meet, so Composer fell back to the kernel release v6.0.14 for
 3.x on PHP 8.1 to 8.3 and found no installable set for 3.x or 4.6.x on PHP 8.4 and later. Floor 1.2.5 and 1.3.5
 require `twig/twig` `^3.27 || ~3.19.1`: the fork, which replaces `twig/twig` 3.19.1, meets the second half; upstream
 `twig/twig` 3.19 never does, as its security advisories block it. Without such a platform Composer still installs
 `twig/twig` 3.27 or later. Checked with Composer 2.10.3, security blocking on, on 31 October 2026: the kernel alone on
-PHP 8.1 to 8.6 installs `twig/twig` 3.30.0; 3.x on PHP 8.1 installs the kernel's current code with `se7enxweb/twig`
-3.19.1.
+PHP 8.1 to 8.6 installed `twig/twig` 3.30.0, and 3.x on PHP 8.1 the kernel's current code with `se7enxweb/twig` 3.19.1.
+Floor 1.2.13 and 1.3.13 and later require `^2.16.6 || ^3.31.1 || ~3.19.2`; since the advisories of 21 December 2026
+that resolves to `twig/twig` 3.32.1 or a fixed fork release.
 
 The bridge compiles templates in Twig's `use_yield` mode and marks its nodes as yield-ready, which Twig offers from
 3.9 on, so it needs Twig 3.9 or later; every Twig the floor installs is later than that.
 
-What was run for this page: rendering `.twig` on PHP 8.5 with Twig 3.30.0 (every example of these guides); `php -l`
-of every file of the Twig bridge (`lib/twig/classes/`, `lib/templatebridge/classes/`) on PHP 7.4.33 and 8.0.30, which
-passed; installing the fork on both, alone and next to `twig/twig` (the second fails as shown). The installation
-through the floor on the four PHP versions above was checked when the floor releases were published.
+What was run for this page: rendering `.twig` on PHP 8.5 with Twig 3.30.0 (every example of these guides, 29 October
+2026); `php -l` of every file of the Twig bridge (`lib/twig/classes/`, `lib/templatebridge/classes/`) on PHP 7.4.33 and
+8.0.30, which passed; installing the fork on both, alone and next to `twig/twig` (the second fails as shown); on 22
+December 2026, the kernel's `composer.json` resolved with Composer 2.11.4 under PHP 7.4, 8.0, 8.1, 8.2, 8.3, 8.4, 8.5
+and 8.6 (the table above). `./console exp:template:engines` reports Twig 3.32.1 on PHP 8.5.
 
 ## Installing Twig in its own directory
 
@@ -83,9 +99,9 @@ own and tell the bridge where it is:
 
 ```bash
 mkdir -p var/lib/twig-vendor && cd var/lib/twig-vendor
-composer require twig/twig:^3.27            # PHP 8.1 and later
-# composer require se7enxweb/twig:~3.19.1   # PHP 8.0 (the fork alone, without twig/twig)
-# composer require se7enxweb/twig:~3.11.4   # PHP 7.4
+composer require twig/twig:^3.32.1          # PHP 8.1 and later
+# composer require se7enxweb/twig:~3.19.4   # PHP 8.0 (the fork alone, without twig/twig)
+# composer require se7enxweb/twig:~3.11.7   # PHP 7.4
 ```
 
 ```ini

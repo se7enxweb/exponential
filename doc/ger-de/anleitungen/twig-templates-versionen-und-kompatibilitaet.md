@@ -3,39 +3,46 @@
 Diese Seite ist für Betreiber und Site-Builder, die eine Installation mit `.twig`-Templates installieren, aktualisieren
 oder umziehen. Sie sagt, welche Twig-3-Version auf welcher PHP-Version läuft, was Composer installiert, was geschieht,
 wenn Twig fehlt, worauf beim Upgrade von Twig oder PHP zu achten ist und was unter Exponential Velocity besonders ist.
-Alles wurde am 29. Oktober 2026 gegen die Paketdaten von Packagist, Composer und eine Entwicklungsinstallation geprüft;
-wo etwas nicht ausgeführt wurde, sagt die Seite es.
+Alles wurde am 22. Dezember 2026 gegen die Paketdaten von Packagist und Composer 2.11.4 geprüft (frühere Prüfungen vom
+29. Oktober 2026 gegen eine Entwicklungsinstallation sind gekennzeichnet); wo etwas nicht ausgeführt wurde, sagt die
+Seite es.
 
 ## Welches Twig für welches PHP
 
 Composer installiert Twig 3 mit dem Rest der Installation, über das Metapaket `se7enxweb/exponential-php-floor`, das
-die `composer.json` des Kernels verlangt (`~1.0.3 || ~1.1.4 || ~1.2.3 || ~1.3.3`). Composer wählt das Floor-Release,
-das zu der PHP-Version passt, mit der es läuft, und dieses Release verlangt das Twig-3-Paket für diese PHP-Linie:
+die `composer.json` des Kernels verlangt (`~1.0.9 || ~1.1.16 || ~1.2.16 || ~1.3.17`). Composer wählt das
+Floor-Release, das zu der PHP-Version passt, mit der es läuft, und dieses Release verlangt das Twig-Paket für diese
+PHP-Linie:
 
-| PHP | Exponential | Floor-Release | Twig-Paket | Installiertes Twig am 29. Oktober 2026 |
+| PHP | Exponential | Floor-Release | Twig-Paket | Installiert am 22. Dezember 2026 |
 |---|---|---|---|---|
-| 8.4 und neuer | unterstützt | 1.3.5 (1.3.3 und neuer) | `twig/twig` `^3.27 \|\| ~3.19.1` (1.3.3 und 1.3.4: `^3.27`) | 3.30.0 |
-| 8.1 bis 8.3 | unterstützt | 1.2.5 (1.2.3 und neuer) | `twig/twig` `^3.27 \|\| ~3.19.1` (1.2.3 und 1.2.4: `^3.27`) | 3.30.0 |
-| 8.0 | unterstützt | 1.1.4 | `se7enxweb/twig` `~3.19.1` | 3.19.1 |
-| 7.4 | nutzbar ohne Unterstützung | 1.0.3 | `se7enxweb/twig` `~3.11.4` | 3.11.4 |
+| 8.4 und neuer | unterstützt | 1.3.20 | `twig/twig` `^2.16.6 \|\| ^3.31.1 \|\| ~3.19.2` | `twig/twig` 3.32.1 |
+| 8.1 bis 8.3 | unterstützt | 1.2.18 | `twig/twig` `^2.16.6 \|\| ^3.31.1 \|\| ~3.19.2` | `twig/twig` 3.32.1 |
+| 8.0 | unterstützt | 1.1.19 | `se7enxweb/twig` `~2.16.7 \|\| ~3.19.4` | `se7enxweb/twig` 3.19.4 |
+| 7.4 | nutzbar ohne Unterstützung | 1.0.12 | `se7enxweb/twig` `~2.16.7 \|\| ~3.11.7` | `se7enxweb/twig` 3.11.7 |
 
-Eine Installation mit eingeschalteter Sicherheitssperre von Composer (der Standard, den das Projekt auf jeder
-PHP-Version eingeschaltet lässt) wurde mit dieser Einrichtung auf PHP 7.4.33, 8.0.30, 8.3.36 und 8.5.12 geprüft: Jede
-installierte sich, und `Twig\Environment` und Smarty wurden aus `vendor/` geladen. Ein Floor-Release älter als x.y.3
-installiert kein Twig; `composer update` wechselt auf das aktuelle.
+Jede Version der letzten Spalte enthält die Korrekturen von Twig 3.32.1 für die vier am 21. Dezember 2026
+veröffentlichten Sicherheitshinweise (CVE-2026-156285 bis CVE-2026-156288: die `autoescape`-Strategie eingebetteter
+Blöcke und von Makros sowie zwei Korrekturen der Sandbox). Die Sicherheitssperre von Composer bleibt eingeschaltet (der
+Standard, den das Projekt auf jeder PHP-Version eingeschaltet lässt): Die `composer.json` des Kernels hält die vier
+Hinweise mit den 7x-Fork-Releases fest, die sie beheben (`config.policy.advisories.ignore-id`, `config.audit.ignore`),
+und Composer lehnt jedes ältere Twig ab. Geprüft am 22. Dezember 2026 mit Composer 2.11.4 und der eigenen
+`composer.json` des Kernels, aufgelöst unter jedem PHP von 7.4 bis 8.6: die Versionen oben, und Smarty 5.9.5 auf jeder.
+Ein Floor-Release älter als x.y.3 installiert kein Twig; `composer update` wechselt auf das aktuelle.
 
 **Warum `twig/twig` nicht in der eigenen `composer.json` des Kernels steht.** Jede Twig-Linie von upstream nennt das
-PHP, das sie braucht (Packagist-Daten für `twig/twig`, gelesen am 29. Oktober 2026):
+PHP, das sie braucht (Packagist-Daten für `twig/twig`, gelesen am 22. Dezember 2026):
 
 | Twig-Linie | Braucht PHP | Neuestes Release der Linie |
 |---|---|---|
 | 3.0 bis 3.11 | 7.2.5 oder neuer | 3.11.3 (7. November 2024) |
 | 3.12 bis 3.19 | 8.0.2 oder neuer | 3.19.0 (29. Januar 2025) |
-| 3.20 bis 3.30 | 8.1 oder neuer | 3.30.0 (25. September 2026) |
+| 3.20 bis 3.32 | 8.1 oder neuer | 3.32.1 (21. Dezember 2026) |
 
-`twig/twig` von upstream ist bis 3.26 von Sicherheitshinweisen betroffen, und 3.27 und neuer brauchen PHP 8.1. Mit
+`twig/twig` von upstream ist vor 3.32.1 von Sicherheitshinweisen betroffen, und jedes Release, das sie behebt, braucht
+PHP 8.1. Mit
 eingeschalteter Sicherheitssperre findet eine einzelne Anforderung von `twig/twig` auf PHP 8.0 und 7.4 also nichts zu
-installieren. Composer sagte das auf PHP 8.0.30 für `twig/twig` `^3`:
+installieren. Composer sagte das auf PHP 8.0.30 für `twig/twig` `^3` (29. Oktober 2026, als 3.30.0 das neueste Release war):
 
 ```
 Problem 1
@@ -43,10 +50,18 @@ Problem 1
   - twig/twig[v3.27.0, ..., v3.30.0] require php >=8.1.0 -> your php version (8.0.30) does not satisfy that requirement.
 ```
 
-Der Fork des Projekts, `se7enxweb/twig`, führt die Linie 3.19 für PHP 8.0 (3.19.1 vom 25. Oktober 2026, neuestes Release
-3.19.4 vom 21. Dezember 2026) und die Linie 3.11 für PHP 7.4 (3.11.4 vom 29. Oktober 2026, neuestes Release 3.11.7
-vom 21. Dezember 2026; beide enthalten die Korrekturen von Twig 3.32.1 (CVE-2026-156285 bis CVE-2026-156288)), mit denselben `Twig\`-Klassen. Er erklärt, dass er `twig/twig` ersetzt;
-der Floor verlangt ihn deshalb nur auf diesen PHP-Linien.
+Der Fork des Projekts, `se7enxweb/twig`, führt drei Linien, jede mit den Korrekturen von Twig 3.32.1
+(CVE-2026-156285 bis CVE-2026-156288), zurückportiert zusammen mit den Regressionstests von upstream, und denselben
+`Twig\`-Klassen:
+
+| Fork-Linie | Für | Neuestes Release |
+|---|---|---|
+| 3.19 | PHP 8.0 und neuer | 3.19.4 (21. Dezember 2026) |
+| 3.11 | PHP 7.2.5 bis 7.4 | 3.11.7 (21. Dezember 2026) |
+| 2.16 | die Twig-2-Linie der Generation Exponential Platform 2.5 | 2.16.7 (21. Dezember 2026) |
+
+Er erklärt, dass er `twig/twig` ersetzt; der Floor verlangt ihn deshalb nur auf PHP 7.4 und 8.0, auf PHP 8.1 und neuer
+installiert der Floor `twig/twig` von upstream.
 
 **Fügen Sie einer Installation, die auf PHP 7.4 oder 8.0 läuft, kein `twig/twig` hinzu.** Neben dem Fork verlangt,
 lässt `twig/twig` Composer die Sicherheitshinweise von `twig/twig` auf `se7enxweb/twig` anwenden, und die Installation
@@ -54,28 +69,33 @@ löst sich nicht mehr auf:
 
 ```
 Problem 1
-  - Root composer.json requires se7enxweb/twig ~3.19.1, found se7enxweb/twig[v3.19.1] but these were not loaded, because they are affected by security advisories (...)
+  - Root composer.json requires se7enxweb/twig ~3.19.4, found se7enxweb/twig[v3.19.4] but these were not loaded, because they are affected by security advisories (...)
 ```
 
-Auf PHP 8.1 und neuer schadet eine eigene Anforderung von `twig/twig` nicht, solange sie `^3.27` zulässt.
+Auf PHP 8.1 und neuer schadet eine eigene Anforderung von `twig/twig` nicht, solange sie `^3.32.1` zulässt.
 
 **Plattformen, die den Fork auch auf PHP 8.1 und neuer behalten.** Exponential Platform Legacy 3.x verlangt
-`se7enxweb/twig` `~3.19.1` auf jeder PHP-Version, und 4.6.x lässt ihn zu (`~3.11.4 || ~3.19.1`). Floor 1.2.3, 1.2.4,
+`se7enxweb/twig` `~3.19.4` auf jeder PHP-Version (seit 3.3.44.22), und 4.6.x lässt ihn zu (`~3.11.7 || ~3.19.4`, seit
+4.6.23.15); die Generation 2.5 nimmt `se7enxweb/twig` `^2.16.7`. Die Geschichte des Floors und dieser Plattformen: Floor 1.2.3, 1.2.4,
 1.3.3 und 1.3.4 verlangten nur `twig/twig` `^3.27`, was der Fork nicht erfüllen kann; Composer wich deshalb für 3.x auf
 PHP 8.1 bis 8.3 auf das Kernel-Release v6.0.14 aus und fand für 3.x und 4.6.x auf PHP 8.4 und neuer keine installierbare
 Menge. Floor 1.2.5 und 1.3.5 verlangen `twig/twig` `^3.27 || ~3.19.1`: Der Fork, der `twig/twig` 3.19.1 ersetzt,
 erfüllt die zweite Hälfte; `twig/twig` 3.19 von upstream nie, da seine Sicherheitshinweise es sperren. Ohne eine solche
 Plattform installiert Composer weiterhin `twig/twig` 3.27 oder neuer. Geprüft mit Composer 2.10.3 und eingeschalteter
-Sicherheitssperre am 31. Oktober 2026: Der Kernel allein installiert auf PHP 8.1 bis 8.6 `twig/twig` 3.30.0; 3.x auf
-PHP 8.1 installiert den aktuellen Code des Kernels mit `se7enxweb/twig` 3.19.1.
+Sicherheitssperre am 31. Oktober 2026: Der Kernel allein installierte auf PHP 8.1 bis 8.6 `twig/twig` 3.30.0, 3.x auf
+PHP 8.1 den damals aktuellen Code des Kernels mit `se7enxweb/twig` 3.19.1. Floor 1.2.13 und 1.3.13 und neuer verlangen
+`^2.16.6 || ^3.31.1 || ~3.19.2`; seit den Sicherheitshinweisen vom 21. Dezember 2026 ergibt das `twig/twig` 3.32.1
+oder ein korrigiertes Fork-Release.
 
 Die Brücke kompiliert Templates im Modus `use_yield` von Twig und kennzeichnet ihre Knoten als yield-fähig, was Twig ab
 3.9 bietet; sie braucht also Twig 3.9 oder neuer, und jedes Twig, das der Floor installiert, ist neuer.
 
-Was für diese Seite ausgeführt wurde: `.twig` rendern auf PHP 8.5 mit Twig 3.30.0 (jedes Beispiel dieser Anleitungen);
-`php -l` für jede Datei der Twig-Brücke (`lib/twig/classes/`, `lib/templatebridge/classes/`) auf PHP 7.4.33 und 8.0.30,
-ohne Fehler; die Installation des Forks auf beiden, allein und neben `twig/twig` (das zweite scheitert wie gezeigt). Die
-Installation über den Floor auf den vier PHP-Versionen oben wurde geprüft, als die Floor-Releases veröffentlicht wurden.
+Was für diese Seite ausgeführt wurde: `.twig` rendern auf PHP 8.5 mit Twig 3.30.0 (jedes Beispiel dieser Anleitungen,
+29. Oktober 2026); `php -l` für jede Datei der Twig-Brücke (`lib/twig/classes/`, `lib/templatebridge/classes/`) auf
+PHP 7.4.33 und 8.0.30, ohne Fehler; die Installation des Forks auf beiden, allein und neben `twig/twig` (das zweite
+scheitert wie gezeigt); am 22. Dezember 2026 die `composer.json` des Kernels, aufgelöst mit Composer 2.11.4 unter PHP
+7.4, 8.0, 8.1, 8.2, 8.3, 8.4, 8.5 und 8.6 (die Tabelle oben). `./console exp:template:engines` meldet auf PHP 8.5 Twig
+3.32.1.
 
 ## Twig in einem eigenen Verzeichnis installieren
 
@@ -84,9 +104,9 @@ Sie es in einem eigenen Verzeichnis und sagen der Brücke, wo es liegt:
 
 ```bash
 mkdir -p var/lib/twig-vendor && cd var/lib/twig-vendor
-composer require twig/twig:^3.27            # PHP 8.1 und neuer
-# composer require se7enxweb/twig:~3.19.1   # PHP 8.0 (der Fork allein, ohne twig/twig)
-# composer require se7enxweb/twig:~3.11.4   # PHP 7.4
+composer require twig/twig:^3.32.1          # PHP 8.1 und neuer
+# composer require se7enxweb/twig:~3.19.4   # PHP 8.0 (der Fork allein, ohne twig/twig)
+# composer require se7enxweb/twig:~3.11.7   # PHP 7.4
 ```
 
 ```ini
