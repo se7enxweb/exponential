@@ -186,7 +186,7 @@ class eZTemplateCacheBlock
         // Perform an extra check if the DB handler is in use,
         // get the modified_subnode value from the specified node ($nodeID)
         // and use it as an extra expiry value.
-        if ( $cacheHandler instanceof eZDFSFileHandler )
+        if ( self::expiresBySubtreeModification( $cacheHandler ) )
         {
             $subtreeExpiry = eZTemplateCacheBlock::getSubtreeModification( $nodeID );
         }
@@ -222,6 +222,20 @@ class eZTemplateCacheBlock
         // by the handler handle() returned: a nested block has its own, while the compiled code's $cachePath is shared
         if ( ( !empty( $GLOBALS['eZDebugEnabled'] ) || !empty( $GLOBALS['eZDebugCollect'] ) ) && class_exists( 'expRenderStats' ) )
             expRenderStats::noteCacheBlockStored( spl_object_id( $cacheHandler ), strlen( (string)$cachedText ) );
+    }
+
+    /**
+     * Whether a cache-block with subtree_expiry expires by the modified_subnode of its node (looked up in the
+     * database) rather than by the deletion of its file. eZSubtreeCache deletes subtree caches on publish only when
+     * the cluster file handler is an eZFSFileHandler; with the DFS handler, and with expDispatchClusterFileHandler
+     * whatever its cache side is, nothing is deleted, so modified_subnode is the only expiry such a block has.
+     *
+     * @param eZClusterFileHandlerInterface $cacheHandler the handler of the block's cache path
+     * @return bool
+     */
+    static function expiresBySubtreeModification( $cacheHandler )
+    {
+        return $cacheHandler instanceof eZDFSFileHandler || $cacheHandler instanceof expDispatchClusterFileHandler;
     }
 
     /*!
