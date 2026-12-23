@@ -28976,7 +28976,7 @@ b049d743765da36d20bc366807a9ead2  lib/ezdb/classes/ezdbquerycache.php
 f23bc6203fe8986719ddb0ba848d9cb6  lib/ezdb/classes/ezmysqlcharset.php
 865a294aaa8ab5a61012c9920b5493ac  lib/ezdb/classes/ezmysqlidb.php
 1294af6ed556779b6624f3decf5476d4  lib/ezdb/classes/eznulldb.php
-0823d95a5d62d20013f612b3f66815f4  lib/ezdb/classes/ezpostgresqldb.php
+27d043a2142aa5b1bab02f0e5a1146a0  lib/ezdb/classes/ezpostgresqldb.php
 2bd6a83efe655951f798c95312dec4bf  lib/ezdb/classes/ezsqlite3db.php
 8de2833250fe99e27233516b9af41c27  lib/ezdbschema/classes/expclickhouseschema.php
 a1148e1a871658c38a4db6cf518b76e8  lib/ezdbschema/classes/expmonetdbschema.php
@@ -34261,3 +34261,6 @@ dfffb445b7cfbeb1fd8f4d3c54990360  kernel/private/rest/classes/status/oauth_json.
 2d9df568194202c98306c9d132220faf  tests/tests/kernel/private/oauth/expOAuthOpenIDConnectTest.php
 25ff0e85164f6985eafdc9240eb547b9  tests/tests/lib/ezutils/eZINIInstanceReentryTest.php
 fe1697b58c4625f2d4b3d55c0bbf2a01  tests/tests/kernel/classes/datatable/expKernelTableSchemaSettleTest.php
+bb8f77fa2c4829482401d8828c54f4ed  doc/changelogs/6.0/unreleased/fix-postgresql-single-statement.md
+e5cd4ce8734c4e8079f9f8aee51c10c9  tests/tests/lib/ezdb/eZPostgreSQLDBSingleStatementLiveTest.php
+b677ec4d4834e653b2de28f88f60f752  tests/tests/lib/ezdb/eZPostgreSQLDBSingleStatementTest.php
