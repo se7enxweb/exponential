@@ -333,6 +333,40 @@ class eZDBInterface
     }
 
     /**
+     * Whether the connection is usable at the start of a request, opened again when the server ended it while a
+     * persistent worker was idle (eZPostgreSQLDB: [DatabaseSettings] ReconnectOnLoss). A driver that cannot tell
+     * answers true and sends nothing.
+     *
+     * @return bool
+     * @since 6.0.15
+     */
+    public function ensureConnectionAlive()
+    {
+        return true;
+    }
+
+    /**
+     * The request reset hook (expKernelServiceScope 'dbconnection'): checks the connection of the current database,
+     * if there is one yet (in PHP-FPM there is none when a request starts; a persistent Velocity worker keeps its
+     * own). Never throws: a connection that cannot be opened fails the request's first statement as before.
+     *
+     * @since 6.0.15
+     */
+    public static function checkConnectionRequest()
+    {
+        if ( !isset( $GLOBALS['eZDBGlobalInstance'] ) || !( $GLOBALS['eZDBGlobalInstance'] instanceof eZDBInterface ) )
+            return;
+        try
+        {
+            $GLOBALS['eZDBGlobalInstance']->ensureConnectionAlive();
+        }
+        catch ( Throwable $e )
+        {
+            eZDebug::writeWarning( 'The database connection check at the start of the request failed: ' . $e->getMessage(), __METHOD__ );
+        }
+    }
+
+    /**
      * Records one statement for the profile (see $SQLProfileOn). What a query
      * cache would save shows as the repeats: a SELECT whose exact text came
      * earlier in the same request, and the time those took. One line per
