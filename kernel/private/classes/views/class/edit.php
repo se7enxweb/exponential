@@ -615,7 +615,7 @@ class Edit extends \Exponential\Runnable\ModuleView
 
             $db = \eZDB::instance();
             $db->begin();
-            $classCount = $db->arrayQuery( "SELECT COUNT(*) AS count FROM ezcontentclass WHERE  identifier='$classIdentifier' AND version=" . \eZContentClass::VERSION_STATUS_DEFINED . " AND id <> $classID" );
+            $classCount = $db->arrayQuery( "SELECT COUNT(*) AS count FROM ezcontentclass WHERE  identifier='" . $db->escapeString( $classIdentifier ) . "' AND version=" . \eZContentClass::VERSION_STATUS_DEFINED . " AND id <> " . (int)$classID );
             if ( $classCount[0]['count'] > 0 )
             {
                 $validation['class_errors'][] = array( 'text' => \ezpI18n::tr( 'kernel/class', 'There is a class already having the same identifier.' ) );

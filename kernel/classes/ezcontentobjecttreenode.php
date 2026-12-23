@@ -681,6 +681,13 @@ class eZContentObjectTreeNode extends eZPersistentObject
                             $classAttributeID = $sortBy[2];
                             if ( !is_numeric( $classAttributeID ) )
                                 $classAttributeID = eZContentObjectTreeNode::classAttributeIDByIdentifier( $classAttributeID );
+                            // an id, never text of its own; an unknown attribute sorts nothing
+                            $classAttributeID = (int)$classAttributeID;
+                            if ( $classAttributeID <= 0 )
+                            {
+                                eZDebug::writeWarning( 'Unknown sort attribute: ' . var_export( $sortBy[2], true ), __METHOD__ );
+                                continue 2;
+                            }
 
 
                             $contentAttributeTableAlias = "a$attributeJoinCount";
@@ -749,6 +756,7 @@ class eZContentObjectTreeNode extends eZPersistentObject
                                     continue 2;
                                 }
                             }
+                            $stateGroupID = (int)$stateGroupID;
 
                             $stateAlias = "s$stateJoinCount";
                             $stateLinkAlias = "sl$stateJoinCount";

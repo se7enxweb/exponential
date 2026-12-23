@@ -26,7 +26,7 @@ class eZClassFunctionCollection
         if ( is_array( $groupFilter ) && count( $groupFilter ) > 0 )
         {
             $db = eZDB::instance();
-            $groupFilter = $db->generateSQLINStatement( $groupFilter, 'ccg.group_id', $notIn );
+            $groupFilter = $db->generateSQLINStatement( $groupFilter, 'ccg.group_id', $notIn, true, 'int' );
 
             $classNameFilter = eZContentClassName::sqlFilter( 'cc' );
             $version = eZContentClass::VERSION_STATUS_DEFINED;
