@@ -34,7 +34,7 @@ b7540fdcef018ec86a7185ccc734ac2f  Makefile
 46d7c5927b660b8e28c605d18208b235  README.md
 edc8679bb8f166efb213766609d84034  SECURITY.md
 8025001109447b28cbca68c761ad0c51  autoload.php
-235b68bfcc6b0565c11eea1e1cc7965b  autoload/ezp_kernel.php
+23d88b358989b0de5eb8f8eee30dde0a  autoload/ezp_kernel.php
 4f5aae97c4777e3d9fe309fc409be8d6  benchmarks/classes/ezbenchmark.php
 9c88f2cf9ede23d32cabee36659239f2  benchmarks/classes/ezbenchmarkcase.php
 dbc264cff80d6c4b0b5fd393d1b45297  benchmarks/classes/ezbenchmarkclirunner.php
@@ -3666,7 +3666,7 @@ b2661906876c559f0a805cd1378d55b7  doc/changelogs/4.4/unstable/CHANGELOG-4.4.0bet
 3c780980b22c0994450e0b01f0ca9918  doc/changelogs/6.0/6.0.12.md
 20b7c5140c27148705a8bd11861002ef  doc/changelogs/6.0/6.0.13.md
 ba21ca58f6986ff6840de87589ad6858  doc/changelogs/6.0/6.0.14.md
-a97b3b053b49c500c987e87ca9cf27f3  doc/changelogs/6.0/6.0.15.md
+5ca46ca641be0c001955bdd2c548dba3  doc/changelogs/6.0/6.0.15.md
 62a27cc345f6ef69f2f8bc85123ba051  doc/changelogs/6.0/6.0.2.md
 e170c3ef800c56fbe5d1af34b1041349  doc/changelogs/6.0/6.0.3.md
 377335ec93c70a1ae3abf53e956c2bee  doc/changelogs/6.0/6.0.4.md
@@ -3871,6 +3871,7 @@ c2bffe740a12a7a45e748735a9ff0ed6  doc/eng-us/bc/6.0/love/README.md
 48ba59bb55eaa657110144bf513a5489  doc/eng-us/bc/6.0/lovestack.md
 f054a9274f0d3b50ef6c1d5f52e2dac0  doc/eng-us/bc/6.0/mail-preferences.md
 3d45c53c2a2042c728464efc1b060838  doc/eng-us/bc/6.0/mail-transport-hardening.md
+862811be286eadd17a2588a14b88aef9  doc/eng-us/bc/6.0/member-ezjscore-call.md
 f6a9d147d841d381621bd07436774c95  doc/eng-us/bc/6.0/member-management.md
 abb94091360a905fee43c0792bbf9d39  doc/eng-us/bc/6.0/middle-out-compression.md
 292a9966e43e3be656a9412a26f52841  doc/eng-us/bc/6.0/multi-node-edit.md
@@ -14219,7 +14220,7 @@ fa9c3a0063330326492d2e26107df05b  doc/eng-us/standards/security.md
 965ab8e3c5a29dc3c29e89f7f5a9c31c  doc/eng-us/standards/source-control-and-releases.md
 d36f429bf540bec4d0f02b1a03c8e737  doc/eng-us/standards/testing-and-ci.md
 da415c78bc129f763956051975d39df0  doc/eng-us/standards/web-platform.md
-47f0a0c0f1864e468ee076f14676ffac  doc/eng-us/translation-waves.md
+a773b4a6d39a24fcf297ea5b6daddd0b  doc/eng-us/translation-waves.md
 b5d6163edf1cbc5156a229c0c81b18a6  doc/ger-de/.dirnames.json
 c7ae3e71cdde7c033d2304017ac19e05  doc/ger-de/.examples/descriptions/01-command-accesscheck.json
 f77e4834fb4986fb36525405afcd34c1  doc/ger-de/.examples/descriptions/02-command-explogs-file.json
@@ -24663,7 +24664,7 @@ c14434c498b33fd33143ddec39a92283  doc/ger-de/standards/sicherheit.md
 2e72d88a464eb72944b7cc94d0cc2b17  doc/ger-de/standards/tests-und-ci.md
 f1b4a7cf645fcdcd0e1f0c602ecdd3b5  doc/ger-de/standards/versionsverwaltung-und-releases.md
 e7ccb3978c61a327f7b4476323ef77ac  doc/ger-de/standards/webplattform.md
-b42de9b91466dc83e4a0c02d8e970abb  doc/ger-de/uebersetzungswellen.md
+1d5f6fc2e38545a4987c051428e65732  doc/ger-de/uebersetzungswellen.md
 76f008d3210ea04134eb2cdd97114e19  doc/ger-de/wettbewerb/README.md
 8d3cd5e943f1c380226f1da2ccc1808f  doc/ger-de/wettbewerb/andere-sprachen.md
 2305f3b9ca92652ba7583ceae2a4ec7d  doc/ger-de/wettbewerb/php-cms-und-frameworks.md
@@ -26674,6 +26675,7 @@ dc5941ee663454a06845a8ee18bda97e  kernel/classes/explinkcheck.php
 0e7f961116e0722f10ded1ecd4ccdd35  kernel/classes/explovestack.php
 ef6cb5a7dce04db68d46316fb119f31f  kernel/classes/expmaintenance.php
 33cc85b93a8d82398aa5c08ad830cb3c  kernel/classes/expmanagedconfiguration.php
+b98366817d54195276362f49be8aa525  kernel/classes/expmemberezjscorecall.php
 d80536b118335fd846908026045f1669  kernel/classes/expmembermanagement.php
 965ac362303065fc0fbdc3ea90bfa8d1  kernel/classes/expnamepatternresolverinterface.php
 19b0dc5db2b6505b2e5ec4a04ee82589  kernel/classes/expnodequickpick.php
@@ -27399,6 +27401,7 @@ a12f73e377039f5765628fb412d8e2b3  kernel/classes/upgrade/steps/expupgradestephel
 636a0578270c61cc1ad48e82db857280  kernel/classes/upgrade/steps/expupgradesteplibrariesinstall.php
 9a9fc2539b5b36ea0454c4fcfa2c660f  kernel/classes/upgrade/steps/expupgradesteplibrariesupdate.php
 3aac35c10fb1cd8cc89fc9998a6ca34c  kernel/classes/upgrade/steps/expupgradestepmailpreferencetables.php
+3418fa51b5b6d596c7959bf27ccf3a48  kernel/classes/upgrade/steps/expupgradestepmemberezjscorecall.php
 09eafe6e4474e8a26bdffa1ab5014440  kernel/classes/upgrade/steps/expupgradestepmembermanagement.php
 727744fda343cf1ac9b6d303fef91f16  kernel/classes/upgrade/steps/expupgradestepmigrationdeploytables.php
 ccdb9dabcb0e26218c1b322dc3eb2bd1  kernel/classes/upgrade/steps/expupgradestepmigrationrecordingtables.php
@@ -28730,7 +28733,7 @@ f845266b9343fa9cd8b95eddac15620f  kernel/setup/settingsextension.php
 e1f1e3367eaa39f82acad5c70b42286e  kernel/setup/setupmenu.php
 fe14b77184ccbafe5fdbd76a0bea9428  kernel/setup/sitedata.php
 72be9314636b1a293c5be6efa675cd04  kernel/setup/staticcachestream.php
-c1e5e749051efacffa88537c66d2fc4a  kernel/setup/steps/ezstep_create_sites.php
+174802c63f223f70d31093af67c60449  kernel/setup/steps/ezstep_create_sites.php
 df68e5e07841432d9e6e51b23e5ae234  kernel/setup/steps/ezstep_data.php
 e8b7dc36bcb54bcc32a3e483c4e1ecdc  kernel/setup/steps/ezstep_database_choice.php
 b8dc42a702c3dba1f852d8706fa5ae14  kernel/setup/steps/ezstep_database_init.php
@@ -29691,7 +29694,7 @@ af0b62d748bba41c371d96991d3aea96  settings/transfer.ini
 c80250dec48448bcda0865588dfc740c  settings/twig.ini
 074de6a07b41cfcc25307f4e9156daa6  settings/uiswitch.ini
 f23fe66b3019c3e623ade3854c3af1c5  settings/units.ini
-c9040a14cc984ae03cd8d1ed6fb3d5a0  settings/upgrade.ini
+d18066c0d4642ba0efa94a79b8765a5d  settings/upgrade.ini
 a053b7b38c86a24626be0de5c4370c9c  settings/upload.ini
 afcfaf8a2c01707a9cd2d9376fbd85d0  settings/velocity.ini
 99ba14e3ae84b81321aa9670447764e8  settings/viewcache.ini
@@ -31780,6 +31783,7 @@ eb5ede2f1f22091144e17b8eab5ab340  tests/tests/kernel/classes/expLoveStackCheckTe
 39155d63b7181ecef4415f2cfeafe3dc  tests/tests/kernel/classes/expLoveStackFixture.php
 bb087ff368d3ec9232bb91f42e56da4a  tests/tests/kernel/classes/expLoveStackMigrateTest.php
 b6fb3eef1ef18a9c5a6b7ae4c671681c  tests/tests/kernel/classes/expManagedConfigurationTest.php
+0ebf210c2b3bf701452a15bb059a6093  tests/tests/kernel/classes/expMemberEzjscoreCallTest.php
 d7b0029b7be937a0d7a34cd5f7fd8d99  tests/tests/kernel/classes/expMemberManagementTest.php
 fa4be235087e08f315c772b37b91af33  tests/tests/kernel/classes/expNodeQuickPickTest.php
 db6adf853cd2bd4b62fa94a3f5524555  tests/tests/kernel/classes/expOwnRequestsSignedForTheShieldTest.php
