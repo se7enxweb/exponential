@@ -843,7 +843,7 @@ class eZContentObjectTreeNode extends eZPersistentObject
                 }
                 if ( is_numeric( $classID ) )
                 {
-                    $classIDArray[] = $classID;
+                    $classIDArray[] = (int)$classID;
                 }
                 else
                 {
@@ -1483,7 +1483,7 @@ class eZContentObjectTreeNode extends eZPersistentObject
         $notEqParentString  = '';
         if( !$depth || $depthOperator == 'le' || $depthOperator == 'lt' )
         {
-            $notEqParentString  = "ezcontentobject_tree.node_id != $nodeID AND";
+            $notEqParentString  = "ezcontentobject_tree.node_id != " . (int)$nodeID . " AND";
         }
 
         return $notEqParentString;
@@ -1588,6 +1588,7 @@ class eZContentObjectTreeNode extends eZPersistentObject
 
                 foreach ( $nodeIDList as $nodeID )
                 {
+                    $nodeID         = (int)$nodeID;
                     $node           = eZContentObjectTreeNode::fetch( $nodeID, false, false );
                     if ( !is_array( $node ) )
                         return false;
@@ -3047,6 +3048,11 @@ class eZContentObjectTreeNode extends eZPersistentObject
         {
             return null;
         }
+        // node ids are numbers, never text of their own
+        if ( is_array( $nodeID ) )
+        {
+            $nodeID = array_map( 'intval', $nodeID );
+        }
 
         if ( $params === false )
         {
@@ -3699,6 +3705,11 @@ class eZContentObjectTreeNode extends eZPersistentObject
         {
             return null;
         }
+        // node ids are numbers, never text of their own
+        if ( is_array( $nodeID ) )
+        {
+            $nodeID = array_map( 'intval', $nodeID );
+        }
 
         $language = ( isset( $params['Language'] ) ) ? $params['Language'] : false;
 
@@ -3754,7 +3765,7 @@ class eZContentObjectTreeNode extends eZPersistentObject
                 }
                 if ( is_numeric( $classID ) )
                 {
-                    $classIDArray[] = $classID;
+                    $classIDArray[] = (int)$classID;
                 }
                 else
                 {
