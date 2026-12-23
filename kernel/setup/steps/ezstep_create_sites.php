@@ -2240,6 +2240,15 @@ language_locale='eng-GB'";
             eZDebug::writeNotice( expAnonymousPublicPolicies::ensure(), __METHOD__ );
         }
 
+        // The site packages give the role Member ezjscore/call with no limitation, which passes the Functions[] check
+        // of every ezjscore server function group (those meant for editors and administrators too) for every member,
+        // and with open registration for every visitor who registers. Limited here to the front end's functions,
+        // after the package's roles, whatever the package gave (doc/eng-us/bc/6.0/member-ezjscore-call.md).
+        if ( class_exists( 'expMemberEzjscoreCall' ) )
+        {
+            eZDebug::writeNotice( expMemberEzjscoreCall::ensure(), __METHOD__ );
+        }
+
         // The site packages replace the Editor role's content/* with single functions and leave out hiding, the trash,
         // the list of what uses an object and the multi-upload; plain_site gives the Editors group no role for the
         // own account and keeps the base data's content/*, which is replaced by the same single functions first.
