@@ -1791,9 +1791,12 @@ class eZContentObjectTreeNode extends eZPersistentObject
      * Anything else that adds a table can give a node more rows, and keeps DISTINCT: a sort that joins a table (an
      * attribute, the class name, an object state), an attribute filter that joins one (an attribute, the class
      * name), an extended attribute filter (its tables, joins, columns or GROUP BY), a permission condition that joins
-     * (a Group limitation's temporary table, StateGroup limitations) and a GROUP BY. Conditions in the WHERE clause
-     * (node and object columns, path, depth, class, section, owner, visibility, main node only, name filter, the
-     * Subtree, Node, Class, Section and Owner limitations) never add a row and do not count.
+     * (a Group limitation's temporary table, StateGroup limitations) and a GROUP BY. StateGroup limitations no longer
+     * join (EXISTS conditions, permissionStateIDList()) but keep DISTINCT ('distinct' of the permission part): with
+     * the joins of before, DISTINCT decided the order of nodes with the same sort value, and pages of a list keep it.
+     * Conditions in the WHERE clause (node and object columns, path, depth, class, section, owner, visibility, main
+     * node only, name filter, the Subtree, Node, Class, Section and Owner limitations) never add a row and do not
+     * count.
      *
      * @param array $parts the parts of the query as the builders return them, all optional:
      *                     'sorting' (createSortingSQLStrings()), 'attribute_filter' (createAttributeFilterSQLStrings()),
@@ -1817,7 +1820,7 @@ class eZContentObjectTreeNode extends eZPersistentObject
             'sorting'                   => array( 'attributeFromSQL', 'attributeTargetSQL', 'attributeWhereSQL' ),
             'attribute_filter'          => array( 'from' ),
             'extended_attribute_filter' => array( 'tables', 'joins', 'columns', 'group_by' ),
-            'permission'                => array( 'from', 'temp_tables' ),
+            'permission'                => array( 'from', 'temp_tables', 'distinct' ),
         );
         foreach ( $joining as $part => $keys )
         {
@@ -1873,6 +1876,55 @@ class eZContentObjectTreeNode extends eZPersistentObject
         }
 
         return self::permissionSQLOr( $groups );
+    }
+
+    /**
+     * The ids of the states of the object state group with the identifier given, for the condition of a StateGroup_
+     * limitation (createPermissionCheckingSQL()).
+     *
+     * The condition joined three tables for a state group: ezcobj_state_link, ezcobj_state_group (by its identifier)
+     * and ezcobj_state (the state of the link, of that group), and asked for the id of the joined state. With the ids
+     * of the group's states known, no table is joined: the whole condition asks that the object has a state link of
+     * the group (EXISTS, what the inner join asked of every policy) and a policy that it has a link to one of its
+     * states (EXISTS; a value that is no state of the group matched no joined state, and is left out). The nodes are
+     * the same, and so is their order: the list keeps DISTINCT, which decides the order of nodes with the same sort
+     * value (nodeListNeedsDistinct()).
+     *
+     * PostgreSQL searches the order of every joined table at each statement: the node list of an anonymous visitor
+     * with a state limitation and 15 subtrees (seven tables) took 45 to 110 ms to plan and 1 to 19 ms to run; without
+     * the three tables it takes 6 to 18 ms to plan (a count 2 to 3 ms instead of 6 to 16) and 1 to 9 ms to run.
+     *
+     * The ids are read once per request (expRequestObjectCache, forgotten at every write to a state table).
+     *
+     * @param string $groupIdentifier
+     * @return int[]|bool The ids, sorted; an empty array when there is no such group or it has no state; false when
+     *         they could not be read (the caller then joins the three tables)
+     */
+    static function permissionStateIDList( $groupIdentifier )
+    {
+        $db = eZDB::instance();
+        if ( $db->databaseName() === 'mongo' )
+        {
+            return false;
+        }
+        return expRequestObjectCache::remember( 'permission_state_ids', (string)$groupIdentifier, function() use ( $db, $groupIdentifier )
+        {
+            $rows = $db->arrayQuery( 'SELECT ezcobj_state.id FROM ezcobj_state, ezcobj_state_group ' .
+                                     'WHERE ezcobj_state.group_id = ezcobj_state_group.id ' .
+                                     "AND ezcobj_state_group.identifier = '" . $db->escapeString( (string)$groupIdentifier ) . "'" );
+            if ( !is_array( $rows ) )
+            {
+                return false;
+            }
+            $ids = array();
+            foreach ( $rows as $row )
+            {
+                $ids[] = (int)( isset( $row['id'] ) ? $row['id'] : reset( $row ) );
+            }
+            $ids = array_values( array_unique( $ids ) );
+            sort( $ids );
+            return $ids;
+        } );
     }
 
     /**
@@ -2154,7 +2206,8 @@ class eZContentObjectTreeNode extends eZPersistentObject
      * @param string $treeTableName
      * @param string $tableAliasName
      * @param array $fetchScope What the fetch tells about its nodes, from permissionFetchScope()
-     * @return array 'from', 'where' and 'temp_tables'
+     * @return array 'from', 'where' and 'temp_tables'; 'distinct' (true) when the list keeps DISTINCT without a join
+     *         (StateGroup limitations, see nodeListNeedsDistinct())
      */
     static function createPermissionCheckingSQL( $limitationList, $treeTableName = 'ezcontentobject_tree', $tableAliasName = 'ezcontentobject_tree', $fetchScope = array() )
     {
@@ -2171,6 +2224,8 @@ class eZContentObjectTreeNode extends eZPersistentObject
         $sqlPermissionTempTables = array();
         $groupPermTempTable = false;
         $createdStateAliases = array();
+        $stateGroupStates = array();
+        $stateExistsConditions = array();
 
         $optimized = false;
         $prunedPolicies = false;
@@ -2311,21 +2366,53 @@ class eZContentObjectTreeNode extends eZPersistentObject
                                     $createdStateAliases[$stateIdentifier] = $stateIndex;
                                     $stateLinkTable =  "ezcobj_state_lnk_{$stateIndex}_perm";
                                     $stateGroupTable = "ezcobj_state_grp_{$stateIndex}_perm";
-                                    $stateAliasTables[$stateIdentifier] = $stateTable;
 
-                                    $sqlPermissionCheckingFrom .=
-                                        " INNER JOIN ezcobj_state_link $stateLinkTable ON ($stateLinkTable.contentobject_id = ezcontentobject.id) " .
-                                        " INNER JOIN ezcobj_state_group $stateGroupTable ON ($stateGroupTable.identifier = '" . $db->escapeString( $stateIdentifier ) . "') " .
-                                        " INNER JOIN ezcobj_state $stateTable ON ($stateTable.id = $stateLinkTable.contentobject_state_id AND $stateTable.group_id = $stateGroupTable.id) ";
+                                    // The states of the group as numbers: no joined table at all (permissionStateIDList());
+                                    // the three tables are joined as before when they cannot be read
+                                    $stateIDList = $optimized ? self::permissionStateIDList( $stateIdentifier ) : false;
+                                    $stateGroupStates[$stateIdentifier] = $stateIDList;
+                                    if ( is_array( $stateIDList ) )
+                                    {
+                                        // the object has a state of the group: what the inner join asked of every node
+                                        $stateExistsConditions[] = count( $stateIDList ) > 0
+                                            ? "EXISTS (SELECT 1 FROM ezcobj_state_link $stateLinkTable WHERE $stateLinkTable.contentobject_id = ezcontentobject.id AND " .
+                                              $db->generateSQLINStatement( $stateIDList, "$stateLinkTable.contentobject_state_id", false, true, 'int' ) . ')'
+                                            : '0 = 1';
+                                    }
+                                    else
+                                    {
+                                        $sqlPermissionCheckingFrom .=
+                                            " INNER JOIN ezcobj_state_link $stateLinkTable ON ($stateLinkTable.contentobject_id = ezcontentobject.id) " .
+                                            " INNER JOIN ezcobj_state_group $stateGroupTable ON ($stateGroupTable.identifier = '" . $db->escapeString( $stateIdentifier ) . "') " .
+                                            " INNER JOIN ezcobj_state $stateTable ON ($stateTable.id = $stateLinkTable.contentobject_state_id AND $stateTable.group_id = $stateGroupTable.id) ";
+                                    }
                                 }
 
-                                if ( count( $limitationArray[$ident] ) > 1 )
+                                $stateValues = array_map( 'intval', $limitationArray[$ident] );
+                                if ( is_array( $stateGroupStates[$stateIdentifier] ) )
                                 {
-                                    $sqlPartPart[] = $db->generateSQLINStatement( array_map( 'intval', $limitationArray[$ident] ), "$stateTable.id" );
+                                    // a state of the object in the group that is one of the values; a value of another
+                                    // group never matched the joined state, and is left out
+                                    $stateValues = array_values( array_intersect( array_unique( $stateValues ), $stateGroupStates[$stateIdentifier] ) );
+                                    if ( count( $stateValues ) == 0 )
+                                    {
+                                        $sqlPartPart[] = '1 = 0';
+                                    }
+                                    else
+                                    {
+                                        $sqlPartPart[] = "EXISTS (SELECT 1 FROM ezcobj_state_link $stateTable WHERE $stateTable.contentobject_id = ezcontentobject.id AND " .
+                                                         ( count( $stateValues ) > 1
+                                                             ? $db->generateSQLINStatement( $stateValues, "$stateTable.contentobject_state_id" )
+                                                             : "$stateTable.contentobject_state_id = " . $stateValues[0] ) . ')';
+                                    }
+                                }
+                                else if ( count( $stateValues ) > 1 )
+                                {
+                                    $sqlPartPart[] = $db->generateSQLINStatement( $stateValues, "$stateTable.id" );
                                 }
                                 else
                                 {
-                                    $sqlPartPart[] = "$stateTable.id = " . (int)$limitationArray[$ident][0];
+                                    $sqlPartPart[] = "$stateTable.id = " . ( count( $stateValues ) > 0 ? $stateValues[0] : 0 );
                                 }
                             }
                             // A limitation of an extension: the condition of its handler. Without one the policy
@@ -2365,6 +2452,11 @@ class eZContentObjectTreeNode extends eZPersistentObject
                 {
                     $sqlPermissionCheckingWhere .= ' AND ((' . implode( ") OR (", $sqlParts ) . ')) ';
                 }
+                // ANDed with the whole condition, as the inner joins of before limited every policy
+                if ( $stateExistsConditions )
+                {
+                    $sqlPermissionCheckingWhere = ' AND ' . implode( ' AND ', $stateExistsConditions ) . $sqlPermissionCheckingWhere;
+                }
             }
             else if ( $prunedPolicies )
             {
@@ -2378,6 +2470,12 @@ class eZContentObjectTreeNode extends eZPersistentObject
         $sqlPermissionChecking = array( 'from' => $sqlPermissionCheckingFrom,
                                         'where' => $sqlPermissionCheckingWhere,
                                         'temp_tables' => $sqlPermissionTempTables );
+        if ( $stateExistsConditions && $sqlPermissionCheckingWhere !== '' )
+        {
+            // The EXISTS conditions add no row, but the joins they replace made the lists DISTINCT, and DISTINCT
+            // decides the order of nodes with the same sort value: it stays, so a list and its pages stay as they were
+            $sqlPermissionChecking['distinct'] = true;
+        }
 
         return $sqlPermissionChecking;
     }
