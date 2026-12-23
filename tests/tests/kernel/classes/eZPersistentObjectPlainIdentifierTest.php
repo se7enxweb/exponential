@@ -264,6 +264,13 @@ class eZPersistentObjectPlainIdentifierTest extends PHPUnit\Framework\TestCase
         $this->assertSame( " WHERE  1=0",
                            eZPersistentObject::conditionTextByRow( array( 'id OR 1' ), array( 'id OR 1' => 2 ) ) );
         $this->assertTrue( eZPersistentObject::isConditionColumn( 'upper(ezuser.email)' ) );
+        // eZUser::fetchByName() and fetchByEmail(), and the tag suggestions of eztags (ezjscTags)
+        foreach ( array( 'LOWER( login )', 'LOWER( email )', 'LOWER( eztags_keyword.keyword )' ) as $column )
+        {
+            $this->assertTrue( eZPersistentObject::isConditionColumn( $column ), $column );
+        }
+        $this->assertSame( " WHERE  LOWER( eztags_keyword.keyword ) like 'foo%'",
+                           eZPersistentObject::conditionText( array( 'LOWER( eztags_keyword.keyword )' => array( 'like', 'foo%' ) ) ) );
         $this->assertFalse( eZPersistentObject::isConditionColumn( 'LOWER( login ) OR 1' ) );
     }
 
