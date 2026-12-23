@@ -3666,7 +3666,7 @@ b2661906876c559f0a805cd1378d55b7  doc/changelogs/4.4/unstable/CHANGELOG-4.4.0bet
 3c780980b22c0994450e0b01f0ca9918  doc/changelogs/6.0/6.0.12.md
 20b7c5140c27148705a8bd11861002ef  doc/changelogs/6.0/6.0.13.md
 ba21ca58f6986ff6840de87589ad6858  doc/changelogs/6.0/6.0.14.md
-6da5a070456b7912c247a90dc711f7fe  doc/changelogs/6.0/6.0.15.md
+280822eb0d637a7cb998f39185054c48  doc/changelogs/6.0/6.0.15.md
 62a27cc345f6ef69f2f8bc85123ba051  doc/changelogs/6.0/6.0.2.md
 e170c3ef800c56fbe5d1af34b1041349  doc/changelogs/6.0/6.0.3.md
 377335ec93c70a1ae3abf53e956c2bee  doc/changelogs/6.0/6.0.4.md
@@ -7462,7 +7462,7 @@ ea892a7dd66289afbed4e138a690d8c5  doc/eng-us/features/6.0/page-anchors.md
 a05225d17abf65b608e1de98d82edced  doc/eng-us/features/6.0/pagelayout-hooks.md
 e14272d00b63fa9eb5ae016d2fe21511  doc/eng-us/features/6.0/password-change-at-next-sign-in.md
 580586e719e07c4425de56df825af3e9  doc/eng-us/features/6.0/pdf-export.md
-8e2819456b4dc80af070fe35b03512fc  doc/eng-us/features/6.0/permission-checks-for-many-assignments.md
+6eae171e1fe57fe10bc60a31bac80a08  doc/eng-us/features/6.0/permission-checks-for-many-assignments.md
 7b116c074d8bb99c35b82b78674ac1ad  doc/eng-us/features/6.0/platform-admin-ui-fork.md
 e526ceefccfa455b7334571910522b2a  doc/eng-us/features/6.0/platform-dxp-skeleton.md
 b1720409c8734b617997021aaab346e6  doc/eng-us/features/6.0/platform-layouts-core-fork.md
@@ -14219,7 +14219,7 @@ fa9c3a0063330326492d2e26107df05b  doc/eng-us/standards/security.md
 965ab8e3c5a29dc3c29e89f7f5a9c31c  doc/eng-us/standards/source-control-and-releases.md
 d36f429bf540bec4d0f02b1a03c8e737  doc/eng-us/standards/testing-and-ci.md
 da415c78bc129f763956051975d39df0  doc/eng-us/standards/web-platform.md
-83e1e3b8a1f2d9b5df3708787466d8b6  doc/eng-us/translation-waves.md
+4ad1a815615b2bd2f384b8f22e400d67  doc/eng-us/translation-waves.md
 b5d6163edf1cbc5156a229c0c81b18a6  doc/ger-de/.dirnames.json
 c7ae3e71cdde7c033d2304017ac19e05  doc/ger-de/.examples/descriptions/01-command-accesscheck.json
 f77e4834fb4986fb36525405afcd34c1  doc/ger-de/.examples/descriptions/02-command-explogs-file.json
@@ -24663,7 +24663,7 @@ c14434c498b33fd33143ddec39a92283  doc/ger-de/standards/sicherheit.md
 2e72d88a464eb72944b7cc94d0cc2b17  doc/ger-de/standards/tests-und-ci.md
 f1b4a7cf645fcdcd0e1f0c602ecdd3b5  doc/ger-de/standards/versionsverwaltung-und-releases.md
 e7ccb3978c61a327f7b4476323ef77ac  doc/ger-de/standards/webplattform.md
-ab0307ce3a5a1d12a1f31caae636d79f  doc/ger-de/uebersetzungswellen.md
+f75fdef56af1932d026edd2e32c35fdd  doc/ger-de/uebersetzungswellen.md
 76f008d3210ea04134eb2cdd97114e19  doc/ger-de/wettbewerb/README.md
 8d3cd5e943f1c380226f1da2ccc1808f  doc/ger-de/wettbewerb/andere-sprachen.md
 2305f3b9ca92652ba7583ceae2a4ec7d  doc/ger-de/wettbewerb/php-cms-und-frameworks.md
@@ -26770,7 +26770,7 @@ e1b5a430bb122e0862f0be728b7acc70  kernel/classes/ezcontentobject.php
 8f7544be47cae4af37cb84d75fff631a  kernel/classes/ezcontentobjectoperations.php
 3e181e965109cb4dfeff2a196257e5aa  kernel/classes/ezcontentobjecttranslation.php
 289ed6141ab064a8fc009619b45d0257  kernel/classes/ezcontentobjecttrashnode.php
-5a10e6339e6903adc3817d9f2a8d39c0  kernel/classes/ezcontentobjecttreenode.php
+6058eb95d1043d4dd888a77673197174  kernel/classes/ezcontentobjecttreenode.php
 73e995e1b07be58c724e350c61038af3  kernel/classes/ezcontentobjecttreenodeoperations.php
 eb7790a3161235e3137a9d478ab5c9e2  kernel/classes/ezcontentobjectversion.php
 7acd56101c3c0f53787d312e93b9c687  kernel/classes/ezcontentupload.php
@@ -29670,7 +29670,7 @@ f7103c5bfddb7fcd5cbd36dc6cab1df1  settings/requestrules.ini
 b3347a6b52997f38df6a69248ff11a94  settings/setup.ini
 d3baeb5d1e66f3b37ee970b66409ffa4  settings/shop.ini
 536ebb4ea06f8573c443632e889207d9  settings/shopaccount.ini
-584a28a7bffeaed80453d0953261a097  settings/site.ini
+5e90ffc18dadd2086534e902b8c81f63  settings/site.ini
 6ab42322e9bd79fffa4d3ff3e7876b61  settings/siteaccess/mysite/override.ini.append
 2f9737c378b44049bb74006cdbae6bb9  settings/siteaccess/mysite/site.ini.append
 459570c4f6e440a4f8fdc53cc37675b2  settings/siteaccess/plain/override.ini.append
@@ -32221,7 +32221,7 @@ a4a426a5e65c3df348ca61d36b6c3caf  tests/tests/kernel/classes/passkey/expPasskeyP
 bea47d27f446e7455ab5beb703382eb6  tests/tests/kernel/classes/permissions/eZContentNodePathConditionTest.php
 925ab8ee78f83703b6c5ad8b29e074aa  tests/tests/kernel/classes/permissions/eZContentPermissionSQLOptimizationLiveTest.php
 96dc0a89ef3aba7e452a50dc12c6c4ee  tests/tests/kernel/classes/permissions/eZContentPermissionSQLOptimizationTest.php
-be35ff6ea9cbe8a2786922d18a1b2118  tests/tests/kernel/classes/permissions/eZContentPermissionSQLTest.php
+0135ee7957b9806980699536094c036b  tests/tests/kernel/classes/permissions/eZContentPermissionSQLTest.php
 49833e7c7afee3d319c2359e1a3c6dde  tests/tests/kernel/classes/permissions/eZPackagePolicyTest.php
 a7d8fcfc34b2e31cac080e604e2abf84  tests/tests/kernel/classes/permissions/eZPolicyLimitationLabelsAndValuesTest.php
 8e06c3424ef6eb3f37ae5ef9353da0b1  tests/tests/kernel/classes/permissions/eZPolicyPrefetchedAccessArrayTest.php
@@ -32229,7 +32229,7 @@ fc460c7b983e3d9bed6149086dbd747d  tests/tests/kernel/classes/permissions/eZUserA
 74fbb24e375f2e3ab3fd3a487b05d079  tests/tests/kernel/classes/permissions/expPermissionHooksTest.php
 09b8a6062b7d219ac80db59a85a99ee3  tests/tests/kernel/classes/permissions/ezpContentLimitationSolrTest.php
 0707d1537b9f819a3efe1f564257dbf9  tests/tests/kernel/classes/permissions/ezpContentLimitationTest.php
-0b7e6eb37d1654962f68ac2efe2ab0fc  tests/tests/kernel/classes/permissions/fixtures/ezcontentpermissionsqltestdb.php
+591db277e3fbdf5249306cc2608a6e1a  tests/tests/kernel/classes/permissions/fixtures/ezcontentpermissionsqltestdb.php
 801ad2b43b5cd8d525554d9a3f33c6bf  tests/tests/kernel/classes/permissions/fixtures/modules/k1perm/module.php
 4c0540f423291d58a5c7f35f4bda12e4  tests/tests/kernel/classes/preload/expPreloadAddressTest.php
 7fad40ba0f77defbfd3272bcb7a45a81  tests/tests/kernel/classes/preload/expPreloadLockAndHistoryTest.php
