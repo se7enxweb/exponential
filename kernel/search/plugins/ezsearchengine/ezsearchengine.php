@@ -1531,7 +1531,14 @@ class eZSearchEngine implements ezpSearchEngine
                                 $sortClassID = eZContentObjectTreeNode::classAttributeIDByIdentifier( $sortClassID );
                             }
 
-                            $sortDataType = $sortClassID === false ? false : eZContentObjectTreeNode::sortKeyByClassAttributeID( $sortClassID );
+                            // an id, never text of its own; an unknown attribute sorts nothing
+                            $sortClassID = (int)$sortClassID;
+                            if ( $sortClassID <= 0 )
+                            {
+                                eZDebug::writeWarning( 'Unknown sort attribute: ' . var_export( $sortBy[2], true ), __METHOD__ );
+                                continue 2;
+                            }
+                            $sortDataType = eZContentObjectTreeNode::sortKeyByClassAttributeID( $sortClassID );
 
                             $sortKey = false;
                             if ( $sortDataType == 'string' )
