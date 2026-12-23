@@ -34,7 +34,7 @@ Class=ezjscServerFunctionsAjaxUploader
 > Every call checks the upload handler's canUpload(): content/create, the attribute's class constraints and,  
 > before a file is stored, that the user edits the attribute's draft (its own draft of an object it may edit).  
 > RequirePolicy=enabled (the default since 6.0.15) also asks for ezjscore/call with the function list  
-> ezajaxuploader: Administrator holds it with \*/\*, the Editor role of a new installation is given it  
+> ezajaxuploader: Administrators have it through full access, the Editor role of a new installation is given it  
 > (bin/php/addeditorpolicies.php --apply adds it to an existing one). Grant it to every other role that uploads  
 > through the AJAX uploader, or set RequirePolicy=disabled in settings/override/ezjscore.ini.append.php.  
 

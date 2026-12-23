@@ -5237,7 +5237,7 @@ b0e45b08b6576733dc2b3495a7f3f6b7  doc/eng-us/examples/ini-settings/ezjscore-ezjs
 e2e3d986b053775d45c23c419ce0a66c  doc/eng-us/examples/ini-settings/ezjscore-ezjscore/ezjscServer.md
 acb0d1e05ee16a3bba16c8e2978c1df4  doc/eng-us/examples/ini-settings/ezjscore-ezjscore/ezjscServer_expdebugbar.md
 3a141d7897f326ceed2bc54119e7931c  doc/eng-us/examples/ini-settings/ezjscore-ezjscore/ezjscServer_expsubitems.md
-dc775e8ed47de175521a0efbc571bf2b  doc/eng-us/examples/ini-settings/ezjscore-ezjscore/ezjscServer_ezajaxuploader.md
+c9cc0e24ae983aa418a5aa1f5e907019  doc/eng-us/examples/ini-settings/ezjscore-ezjscore/ezjscServer_ezajaxuploader.md
 828fb53f3a49858016e4392680b5020e  doc/eng-us/examples/ini-settings/ezjscore-ezjscore/ezjscServer_ezjsc.md
 2c099c1cb0c829177687068a5e26bf08  doc/eng-us/examples/ini-settings/ezjscore-ezjscore/ezjscServer_ezjscnode.md
 bf0dfbb3d1b5900aefb5f45efd1e0194  doc/eng-us/examples/ini-settings/ezjscore-ezjscore/ezjscServer_ezjsctemplate.md
@@ -25562,7 +25562,7 @@ f8ef528613a2c84fbffb7ae5bf65437d  extension/ezjscore/modules/ezjscore/module.php
 eed35dfec723848e2735ca9320288107  extension/ezjscore/modules/ezjscore/run.php
 cd79b07cce2bbd4e295736ff7c4d9bea  extension/ezjscore/settings/design.ini.append.php
 8db36481e5d6f0b49507c6531cc3639c  extension/ezjscore/settings/ezfind.ini.append.php
-246e776d11a4ec068063231674d5992d  extension/ezjscore/settings/ezjscore.ini
+146532478ebb23985d62021035c2f8e1  extension/ezjscore/settings/ezjscore.ini
 a13eb1cb59361c9f259aa92f7a3b995b  extension/ezjscore/settings/module.ini.append.php
 6e26cbc62f8879008cd08f31618c3043  extension/ezjscore/settings/rad.ini.append.php
 19d8d99d2c6b702dc9cfdcc2a6fd244e  extension/ezjscore/settings/site.ini.append.php
@@ -26205,7 +26205,7 @@ ee93a1db21ef9f92cc86476737275ba3  extension/ezoe/modules/ezoe/relations.php
 ddbd8bb6073d636e28f3a13a50dc0b05  extension/ezoe/settings/content.ini.append.php
 0d9ca8185059a2156f5f03e2ff6c8d6f  extension/ezoe/settings/debugbar.ini.append.php
 0ea023f7c14946314bd9378e2d852bbb  extension/ezoe/settings/design.ini.append.php
-99387ac6cfd27b510eabdfb036b2534f  extension/ezoe/settings/ezjscore.ini.append.php
+d785e15a78953a73210bfc8d6612cd45  extension/ezoe/settings/ezjscore.ini.append.php
 98ce606513ef738ce8ff4775643d8d91  extension/ezoe/settings/ezoe.ini
 9319f1ac3f64704e50b2256afa058b92  extension/ezoe/settings/ezoe_attributes.ini
 f3cc73ac008d6dbc08c5be61fac64520  extension/ezoe/settings/ezxml.ini.append.php
