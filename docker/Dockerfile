@@ -17,7 +17,7 @@ ARG PHP_VERSION=8.6
 ARG DEBIAN=bookworm
 
 FROM composer:2.11.2 AS composer
-FROM mlocati/php-extension-installer:2.13.1 AS extension-installer
+FROM mlocati/php-extension-installer:2.13.4 AS extension-installer
 
 # ---------------------------------------------------------------------------
 # base: PHP-FPM, Apache and every PHP extension Exponential and Velocity use
@@ -52,9 +52,11 @@ RUN set -eux; \
         done; \
         docker-php-ext-enable apcu redis; \
     else \
+        # phpredis 6.4.0 added a configure prompt (phpser serializer) that the installer answers yes, and configure
+        # then stops at "Cannot find php_phpser_api.h": stay on 6.3.0, the last release that builds, until it does.
         install-php-extensions \
             apcu bcmath exif gd intl mysqli opcache pcntl pdo_mysql pdo_pgsql pgsql \
-            redis sockets soap xsl zip; \
+            redis-6.3.0 sockets soap xsl zip; \
     fi; \
     php -m | grep -qi '^apcu$'; php -m | grep -qi '^redis$'; php -m | grep -qi '^mbstring$'; \
     php -m | grep -qi '^xsl$'; \
