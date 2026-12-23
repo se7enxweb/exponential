@@ -237,7 +237,7 @@ API-Token; siehe die Abschnitte zur Authentifizierung.
 
 | Aufruf | Zugriff | Schreiben | Zusammenfassung |
 |---|---|---|---|
-| `expsession::login::<username>::<password>` | public |  | Meldet mit POST username und password an; das Sitzungs-Cookie der Antwort ist die Sitzung |
+| `expsession::login::<username>::<password>` | public |  | Meldet mit POST username und password an; das Sitzungs-Cookie der Antwort ist die Sitzung. Eine Browser-Anfrage von einer anderen Website (`Sec-Fetch-Site: cross-site` oder ein `Origin` außer diesem Host und `[Login] TrustedOrigins[]`) braucht das Formular-Token ihrer Sitzung (403 `cross_site_login`) |
 | `expsession::logout` | user | POST | Meldet ab (POST mit dem Formular-Token) |
 | `expsession::whoami` | public |  | Der aktuelle Benutzer: ID, Anmeldename, Name, E-Mail, registriert, Gruppen |
 | `expsession::token` | public |  | Das Formular-Token dieser Sitzung für Schreibvorgänge (Feld ezxform_token oder Header X-CSRF-Token) |
@@ -255,7 +255,7 @@ Was die Installation ist und worauf sie läuft; die Geheimnisse der Installation
 
 | Aufruf | Zugriff | Schreiben | Zusammenfassung |
 |---|---|---|---|
-| `expsystem::version` | public |  | Die Version von Exponential, Release, Zustand und die PHP-Version |
+| `expsystem::version` | public |  | Die Version von Exponential, Release, Zustand und (mit setup/system_info) die PHP-Version |
 | `expsystem::info` | setup/system_info |  | Name der Website, URLs, Siteaccess, Datenbanktyp, Locale |
 | `expsystem::settings` | public |  | Die öffentlichen Einstellungen der Website: Name der Website, Standardzugang, Locale, Design |
 | `expsystem::time` | public |  | Die Serverzeit, die Zeitzone und die Zeit der Anfrage |
@@ -1335,7 +1335,7 @@ Aus großer Macht folgt große Verantwortung.
 | `expuser::fetch` | user |  | id:int | Ein Benutzer nach ID des Inhaltsobjekts; Anmeldename, E-Mail-Adresse und Zustand nur für einen selbst oder für Benutzer, die der Aufrufer bearbeiten darf |
 | `expuser::byLogin` | user |  | login:string | Ein Benutzer nach Anmeldename |
 | `expuser::byEmail` | user |  | email:string | Ein Benutzer nach E-Mail-Adresse, nur wenn der Aufrufer die privaten Daten dieses Benutzers sehen darf |
-| `expuser::exists` | public |  | login:string | Ob ein Anmeldename vergeben ist |
+| `expuser::exists` | user |  | login:string | Ob ein Anmeldename vergeben ist (angemeldete Benutzer) |
 | `expuser::search` | user |  | query:string, limit:int, offset:int | Benutzer nach Anmeldename oder Name suchen (2 Zeichen oder mehr) |
 | `expuser::listAll` | user |  | limit:int, offset:int | Alle Benutzer, seitenweise |
 | `expuser::count` | user |  |  | Die Zahl der Benutzer |
@@ -1357,7 +1357,7 @@ Aus großer Macht folgt große Verantwortung.
 | `expuser::lastVisit` | user |  | id:int | Der letzte Besuch eines Benutzers |
 | `expuser::settings` | user |  | id:int | Kontoeinstellungen: aktiviert und die Höchstzahl der Anmeldungen |
 | `expuser::setMaxLogin` | user | POST | id:int, max_login:int | Die Höchstzahl gleichzeitiger Anmeldungen ändern (POST id, max_login) |
-| `expuser::validateLogin` | public |  | login:string | Einen Anmeldenamen gegen die Validierungsregeln prüfen und ob er vergeben ist |
+| `expuser::validateLogin` | public |  | login:string | Einen Anmeldenamen gegen die Validierungsregeln prüfen und ob er verwendet werden kann; nicht angemeldete Besucher erhalten für ungültige und vergebene Namen dieselbe Antwort (`taken` ist null), höchstens `[Throttle] LoginCheckLimit` je Client-Adresse (danach 429) |
 | `expuser::validatePassword` | public |  | password:string | Ein Passwort gegen die Längenregel prüfen |
 | `expuser::passwordPolicy` | public |  |  | Die Regeln der Website für Passwörter und E-Mail-Adressen |
 | `expuser::generatePassword` | user |  | length:int | Ein generiertes Passwort |

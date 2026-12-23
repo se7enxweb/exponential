@@ -11,7 +11,7 @@
 class expSessionServices extends expServiceBase
 {
     public static $services = array(
-        'login' => array( 'summary' => 'Signs in with POST username and password; the session cookie of the response is the session',
+        'login' => array( 'summary' => 'Signs in with POST username and password; the session cookie of the response is the session. A browser request from another site (Sec-Fetch-Site cross-site, or an Origin other than this host and [Login] TrustedOrigins[]) needs the form token of its session',
             'access' => 'public', 'write' => false, 'args' => array( 'username' => 'string (POST)', 'password' => 'string (POST)',
                                                                      'otp' => 'string (POST, optional): the code of the authenticator app, for an account that needs a second sign-in step (or the header X-Exp-OTP)' ),
             'returns' => 'the user (whoami) and the form token for writes' ),
@@ -67,6 +67,8 @@ class expSessionServices extends expServiceBase
             if ( self::$trustRequest !== true )
                 throw new expServiceException( 'Signing in is sent with POST (username, password)', 403 );
         }
+        // a page on another site must not sign the visitor in to an account of its choice (login CSRF)
+        self::refuseCrossSiteLogin();
         $username = self::post( 'username', 'string' );
         $password = self::post( 'password', 'string' );
         $user = eZUser::loginUser( $username, $password );

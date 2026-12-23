@@ -218,7 +218,7 @@ Remote clients sign in once and keep the session cookie, or use a personal API t
 
 | Call | Access | Write | Summary |
 |---|---|---|---|
-| `expsession::login::<username>::<password>` | public |  | Signs in with POST username and password; the session cookie of the response is the session |
+| `expsession::login::<username>::<password>` | public |  | Signs in with POST username and password; the session cookie of the response is the session. A browser request from another site (`Sec-Fetch-Site: cross-site`, or an `Origin` other than this host and `[Login] TrustedOrigins[]`) needs the form token of its session (403 `cross_site_login`) |
 | `expsession::logout` | user | POST | Signs out (POST with the form token) |
 | `expsession::whoami` | public |  | The current user: id, login, name, email, registered, groups |
 | `expsession::token` | public |  | The form token of this session for writes (field ezxform_token or header X-CSRF-Token) |
@@ -236,7 +236,7 @@ What the installation is and runs on; the secrets of the installation are never 
 
 | Call | Access | Write | Summary |
 |---|---|---|---|
-| `expsystem::version` | public |  | The Exponential version, release, state and the PHP version |
+| `expsystem::version` | public |  | The Exponential version, release, state and (with setup/system_info) the PHP version |
 | `expsystem::info` | setup/system_info |  | Site name, URLs, siteaccess, database type, locale |
 | `expsystem::settings` | public |  | The public site settings: site name, default access, locale, design |
 | `expsystem::time` | public |  | The server time, time zone and the time of the request |
@@ -1251,7 +1251,7 @@ With great power comes great responsibility.
 | `expuser::fetch` | user |  | id:int | A user by content object id; login, e-mail and state only for oneself or users the caller may edit |
 | `expuser::byLogin` | user |  | login:string | A user by login name |
 | `expuser::byEmail` | user |  | email:string | A user by e-mail address, only when the caller may see that user's private data |
-| `expuser::exists` | public |  | login:string | Whether a login name is taken |
+| `expuser::exists` | user |  | login:string | Whether a login name is taken (signed-in users) |
 | `expuser::search` | user |  | query:string, limit:int, offset:int | Search users by login or name (2 characters or more) |
 | `expuser::listAll` | user |  | limit:int, offset:int | All users, paged |
 | `expuser::count` | user |  |  | The number of users |
@@ -1273,7 +1273,7 @@ With great power comes great responsibility.
 | `expuser::lastVisit` | user |  | id:int | The last visit of a user |
 | `expuser::settings` | user |  | id:int | Account settings: enabled and the maximum number of logins |
 | `expuser::setMaxLogin` | user | POST | id:int, max_login:int | Change the maximum number of simultaneous logins (POST id, max_login) |
-| `expuser::validateLogin` | public |  | login:string | Check a login name against the validation rules and whether it is taken |
+| `expuser::validateLogin` | public |  | login:string | Check a login name against the validation rules and whether it can be used; visitors who are not signed in get one answer for invalid and taken names (`taken` is null), at most `[Throttle] LoginCheckLimit` per client address (429 after) |
 | `expuser::validatePassword` | public |  | password:string | Check a password against the length rule |
 | `expuser::passwordPolicy` | public |  |  | The password and e-mail rules of the site |
 | `expuser::generatePassword` | user |  | length:int | A generated password |

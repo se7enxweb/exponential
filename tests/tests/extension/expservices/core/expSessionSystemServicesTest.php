@@ -124,6 +124,71 @@ class expSessionSystemServicesTest extends expServicesCoreTestCase
         $this->assertError( $this->call( self::SES, 'login' ), 401 );
     }
 
+    public function testLoginFromAnotherSiteIsRefused()
+    {
+        $_SERVER['REQUEST_METHOD'] = 'POST';
+        $saved = array_intersect_key( $_SERVER, array_flip( array( 'HTTP_HOST', 'HTTP_ORIGIN', 'HTTP_SEC_FETCH_SITE' ) ) );
+        try
+        {
+            $_SERVER['HTTP_HOST'] = 'www.example.com';
+            expServiceBase::$postData = array( 'username' => 'no-such-user-' . uniqid(), 'password' => 'x' . uniqid() );
+            // a form on another site: refused before the credentials are looked at
+            $_SERVER['HTTP_ORIGIN'] = 'https://evil.example.net';
+            $r = $this->call( self::SES, 'login' );
+            $this->assertError( $r, 403 );
+            $this->assertSame( 'cross_site_login', $r['error']['reason'] );
+            unset( $_SERVER['HTTP_ORIGIN'] );
+            $_SERVER['HTTP_SEC_FETCH_SITE'] = 'cross-site';
+            $this->assertError( $this->call( self::SES, 'login' ), 403 );
+            $_SERVER['HTTP_ORIGIN'] = 'null';
+            $this->assertError( $this->call( self::SES, 'login' ), 403 );
+            // the same site, and a client that is no browser (neither header), reach the credentials check
+            $_SERVER['HTTP_SEC_FETCH_SITE'] = 'same-origin';
+            $_SERVER['HTTP_ORIGIN'] = 'https://www.example.com';
+            $this->assertError( $this->call( self::SES, 'login' ), 401 );
+            unset( $_SERVER['HTTP_ORIGIN'], $_SERVER['HTTP_SEC_FETCH_SITE'] );
+            $this->assertError( $this->call( self::SES, 'login' ), 401 );
+            // a cross-site request with the right form token of its session passes too
+            $token = expServiceBase::formToken();
+            if ( $token !== null )
+            {
+                $_SERVER['HTTP_ORIGIN'] = 'https://evil.example.net';
+                expServiceBase::$postData['ezxform_token'] = $token;
+                $this->assertError( $this->call( self::SES, 'login' ), 401 );
+            }
+        }
+        finally
+        {
+            unset( $_SERVER['HTTP_HOST'], $_SERVER['HTTP_ORIGIN'], $_SERVER['HTTP_SEC_FETCH_SITE'] );
+            $_SERVER = array_merge( $_SERVER, $saved );
+        }
+    }
+
+    public function testTrustedOrigin()
+    {
+        $saved = isset( $_SERVER['HTTP_HOST'] ) ? $_SERVER['HTTP_HOST'] : null;
+        $_SERVER['HTTP_HOST'] = 'www.example.com';
+        try
+        {
+            $this->assertTrue( expServiceBase::isTrustedOrigin( 'https://www.example.com' ) );
+            $this->assertTrue( expServiceBase::isTrustedOrigin( 'HTTPS://WWW.EXAMPLE.COM/' ) );
+            $this->assertFalse( expServiceBase::isTrustedOrigin( 'https://www.example.com.evil.net' ) );
+            $this->assertFalse( expServiceBase::isTrustedOrigin( 'https://evil.net' ) );
+            $this->assertFalse( expServiceBase::isTrustedOrigin( 'null' ) );
+            $this->assertFalse( expServiceBase::isTrustedOrigin( '' ) );
+            $_SERVER['HTTP_HOST'] = 'www.example.com:8443';
+            $this->assertTrue( expServiceBase::isTrustedOrigin( 'https://www.example.com:8443' ) );
+            $this->assertFalse( expServiceBase::isTrustedOrigin( 'https://www.example.com:9443' ) );
+        }
+        finally
+        {
+            if ( $saved === null )
+                unset( $_SERVER['HTTP_HOST'] );
+            else
+                $_SERVER['HTTP_HOST'] = $saved;
+        }
+    }
+
     public function testLogoutNeedsPostAndLogin()
     {
         $this->assertError( $this->call( self::SES, 'logout' ), 403 );
@@ -159,7 +224,10 @@ class expSessionSystemServicesTest extends expServicesCoreTestCase
     public function testVersionIsPublic()
     {
         $this->loginAnonymous();
-        $this->assertTrue( $this->call( self::SYS, 'version' )['ok'] );
+        $r = $this->call( self::SYS, 'version' );
+        $this->assertTrue( $r['ok'] );
+        $this->assertSame( eZPublishSDK::version(), $r['data']['version'] );
+        $this->assertNull( $r['data']['php'], 'the PHP version is only for setup/system_info' );
     }
 
     public function testInfoNeedsPolicy()

@@ -68,6 +68,45 @@ class expUserServicesTest extends expUsersTestCase
         $this->assertFalse( $this->okCall( 'expUserServices', 'exists', array( 'no-such-login-exptest' ) )['exists'] );
     }
 
+    public function testExistsNeedsLogin()
+    {
+        $this->loginAnonymous();
+        $this->assertError( $this->call( 'expUserServices', 'exists', array( 'admin' ) ), 401 );
+    }
+
+    public function testValidateLoginTellsVisitorsOnlyWhetherANameCanBeUsed()
+    {
+        $dir = sys_get_temp_dir() . '/exptest-throttle-' . uniqid();
+        expServiceBase::$throttleDirectory = $dir;
+        try
+        {
+            $this->loginAnonymous();
+            $taken = $this->okCall( 'expUserServices', 'validateLogin', array( 'admin' ) );
+            $this->assertNull( $taken['taken'] );
+            $this->assertFalse( $taken['available'] );
+            $this->assertFalse( $taken['valid'] );
+            $this->assertSame( 'This login name cannot be used', $taken['error'] );
+            $free = $this->okCall( 'expUserServices', 'validateLogin', array( 'no-such-login-exptest' ) );
+            $this->assertTrue( $free['available'] );
+            $this->assertNull( $free['taken'] );
+            // the answers are counted per client address: over [Throttle] LoginCheckLimit the visitor gets 429
+            $limit = (int)eZINI::instance( 'expservices.ini' )->variable( 'Throttle', 'LoginCheckLimit' );
+            $this->assertGreaterThan( 0, $limit );
+            for ( $i = 2; $i < $limit; $i++ )
+                $this->call( 'expUserServices', 'validateLogin', array( 'no-such-login-exptest' ) );
+            $this->assertError( $this->call( 'expUserServices', 'validateLogin', array( 'admin' ) ), 429 );
+            // a signed-in user is not counted and still sees whether a name is taken
+            $this->loginAdmin();
+            $this->assertTrue( $this->okCall( 'expUserServices', 'validateLogin', array( 'admin' ) )['taken'] );
+        }
+        finally
+        {
+            expServiceBase::$throttleDirectory = null;
+            if ( is_dir( $dir ) )
+                eZDir::recursiveDelete( $dir );
+        }
+    }
+
     public function testSearch()
     {
         $r = $this->call( 'expUserServices', 'search', array( 'admin' ) );
