@@ -17,7 +17,8 @@ ARG PHP_VERSION=8.6
 ARG DEBIAN=bookworm
 
 FROM composer:2.11.2 AS composer
-FROM mlocati/php-extension-installer:2.13.1 AS extension-installer
+# 2.13.3 or later: it answers the phpser prompt that phpredis 6.4 added (older ones answer it yes, and the build stops)
+FROM mlocati/php-extension-installer:2.13.4 AS extension-installer
 
 # ---------------------------------------------------------------------------
 # base: PHP-FPM, Apache and every PHP extension Exponential and Velocity use
