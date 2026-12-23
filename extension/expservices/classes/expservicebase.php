@@ -380,6 +380,91 @@ abstract class expServiceBase extends ezjscServerFunctions
         return ezxFormToken::getToken();
     }
 
+    /** The form token the request carries (field ezxform_token or header X-CSRF-Token), '' when none. */
+    protected static function presentedFormToken()
+    {
+        $source = self::$postData !== null ? self::$postData : $_POST;
+        if ( isset( $source['ezxform_token'] ) && is_string( $source['ezxform_token'] ) && $source['ezxform_token'] !== '' )
+            return $source['ezxform_token'];
+        return isset( $_SERVER['HTTP_X_CSRF_TOKEN'] ) && is_string( $_SERVER['HTTP_X_CSRF_TOKEN'] ) ? $_SERVER['HTTP_X_CSRF_TOKEN'] : '';
+    }
+
+    /**
+     * Refuses a sign-in that a browser sends from another site (login CSRF: a page elsewhere signing the visitor in
+     * to an account of the attacker). A request with the right form token of its session always passes. Otherwise
+     * the Fetch Metadata header Sec-Fetch-Site must not be cross-site, and an Origin header must name the host that
+     * was asked or one of expservices.ini [Login] TrustedOrigins[]. Clients that are not browsers send neither
+     * header and pass.
+     *
+     * @throws expServiceException 403
+     */
+    protected static function refuseCrossSiteLogin()
+    {
+        if ( self::$trustRequest === true )
+            return;
+        $given = self::presentedFormToken();
+        if ( $given !== '' )
+        {
+            $expected = self::formToken();
+            if ( $expected !== null && hash_equals( (string)$expected, $given ) )
+                return;
+        }
+        $fetchSite = isset( $_SERVER['HTTP_SEC_FETCH_SITE'] ) ? strtolower( trim( (string)$_SERVER['HTTP_SEC_FETCH_SITE'] ) ) : '';
+        $origin = isset( $_SERVER['HTTP_ORIGIN'] ) ? trim( (string)$_SERVER['HTTP_ORIGIN'] ) : '';
+        if ( $origin !== '' && self::isTrustedOrigin( $origin ) )
+            return;
+        if ( $fetchSite === 'cross-site' || $origin !== '' )
+            throw new expServiceException( 'Signing in from another site is refused: send the request from this site, or with the form token of the session (expsession::token)', 403, null, 'cross_site_login' );
+    }
+
+    /**
+     * Whether an Origin header names the host the request was sent to, or one of [Login] TrustedOrigins[].
+     *
+     * @param string $origin scheme://host[:port], or 'null'
+     * @return bool
+     */
+    public static function isTrustedOrigin( $origin )
+    {
+        $origin = strtolower( rtrim( trim( (string)$origin ), '/' ) );
+        $parts = parse_url( $origin );
+        if ( $origin === 'null' || !is_array( $parts ) || empty( $parts['host'] ) || empty( $parts['scheme'] ) )
+            return false;
+        $host = isset( $_SERVER['HTTP_HOST'] ) ? strtolower( trim( (string)$_SERVER['HTTP_HOST'] ) ) : '';
+        $originHost = $parts['host'] . ( isset( $parts['port'] ) ? ':' . $parts['port'] : '' );
+        if ( $host !== '' && ( $originHost === $host || preg_replace( '/:(80|443)$/', '', $host ) === $originHost ) )
+            return true;
+        $ini = eZINI::instance( 'expservices.ini' );
+        if ( $ini->hasVariable( 'Login', 'TrustedOrigins' ) )
+            foreach ( (array)$ini->variable( 'Login', 'TrustedOrigins' ) as $trusted )
+                if ( is_string( $trusted ) && $trusted !== '' && strtolower( rtrim( trim( $trusted ), '/' ) ) === $origin )
+                    return true;
+        return false;
+    }
+
+    /** @var string|null Directory of the throttle counters (tests); null: var/cache/expservices/rate of the site */
+    public static $throttleDirectory = null;
+
+    /**
+     * Counts a request of the client address against expservices.ini [Throttle] <name>Limit per <name>Window
+     * seconds.
+     *
+     * @param string $name LoginCheck
+     * @throws expServiceException 429 when the client is over the limit
+     */
+    protected static function throttle( $name )
+    {
+        $ini = eZINI::instance( 'expservices.ini' );
+        $limit = $ini->hasVariable( 'Throttle', $name . 'Limit' ) ? (int)$ini->variable( 'Throttle', $name . 'Limit' ) : 30;
+        $window = $ini->hasVariable( 'Throttle', $name . 'Window' ) ? (int)$ini->variable( 'Throttle', $name . 'Window' ) : 600;
+        if ( $limit <= 0 || !class_exists( 'expGraphQLRateLimiter' ) )
+            return;
+        $dir = self::$throttleDirectory !== null ? self::$throttleDirectory : eZSys::cacheDirectory() . '/expservices/rate';
+        $ip = eZSys::clientIP();
+        $hit = ( new expGraphQLRateLimiter( $dir ) )->hit( strtolower( $name ) . ':' . ( $ip ? $ip : 'unknown' ), $limit, $window );
+        if ( empty( $hit['allowed'] ) )
+            throw new expServiceException( 'Too many requests; try again in ' . (int)$hit['reset'] . ' seconds', 429, null, 'rate_limited' );
+    }
+
     /** Records the audit event of a write: service.<domain>.<method>. */
     protected static function audit( $name, array $event )
     {

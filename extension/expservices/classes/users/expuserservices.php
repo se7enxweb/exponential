@@ -22,7 +22,7 @@ class expUserServices extends expUsersBase
         'fetch' => array( 'summary' => 'A user by content object id; login, e-mail and state only for oneself or users the caller may edit', 'access' => 'user', 'write' => false, 'args' => array( 'id' => 'int' ), 'returns' => 'user' ),
         'byLogin' => array( 'summary' => 'A user by login name', 'access' => 'user', 'write' => false, 'args' => array( 'login' => 'string' ), 'returns' => 'user' ),
         'byEmail' => array( 'summary' => 'A user by e-mail address, only when the caller may see that user\'s private data', 'access' => 'user', 'write' => false, 'args' => array( 'email' => 'string' ), 'returns' => 'user' ),
-        'exists' => array( 'summary' => 'Whether a login name is taken', 'access' => 'public', 'write' => false, 'args' => array( 'login' => 'string' ), 'returns' => 'exists' ),
+        'exists' => array( 'summary' => 'Whether a login name is taken (signed-in users)', 'access' => 'user', 'write' => false, 'args' => array( 'login' => 'string' ), 'returns' => 'exists' ),
         'search' => array( 'summary' => 'Search users by login or name (2 characters or more)', 'access' => 'user', 'write' => false, 'args' => array( 'query' => 'string', 'limit' => 'int', 'offset' => 'int' ), 'returns' => 'paged users' ),
         'listAll' => array( 'summary' => 'All users, paged', 'access' => 'user', 'write' => false, 'args' => array( 'limit' => 'int', 'offset' => 'int' ), 'returns' => 'paged users' ),
         'count' => array( 'summary' => 'The number of users', 'access' => 'user', 'write' => false, 'args' => array(), 'returns' => 'count' ),
@@ -44,7 +44,7 @@ class expUserServices extends expUsersBase
         'lastVisit' => array( 'summary' => 'The last visit of a user', 'access' => 'user', 'write' => false, 'args' => array( 'id' => 'int' ), 'returns' => 'last_visit' ),
         'settings' => array( 'summary' => 'Account settings: enabled and the maximum number of logins', 'access' => 'user', 'write' => false, 'args' => array( 'id' => 'int' ), 'returns' => 'is_enabled, max_login' ),
         'setMaxLogin' => array( 'summary' => 'Change the maximum number of simultaneous logins (POST id, max_login)', 'access' => 'user', 'write' => true, 'args' => array( 'id' => 'int', 'max_login' => 'int' ), 'returns' => 'max_login' ),
-        'validateLogin' => array( 'summary' => 'Check a login name against the validation rules and whether it is taken', 'access' => 'public', 'write' => false, 'args' => array( 'login' => 'string' ), 'returns' => 'valid, error, taken' ),
+        'validateLogin' => array( 'summary' => 'Check a login name against the validation rules and whether it can be used; visitors who are not signed in get one answer for invalid and taken names, at most [Throttle] LoginCheckLimit per client address', 'access' => 'public', 'write' => false, 'args' => array( 'login' => 'string' ), 'returns' => 'valid, available, error, taken (null for visitors who are not signed in)' ),
         'validatePassword' => array( 'summary' => 'Check a password against the password rules (length, [PasswordSettings], well-known passwords)', 'access' => 'public', 'write' => false, 'args' => array( 'password' => 'string' ), 'returns' => 'valid' ),
         'passwordPolicy' => array( 'summary' => 'The password and e-mail rules of the site', 'access' => 'public', 'write' => false, 'args' => array(), 'returns' => 'min_length, generated_length, unique_email' ),
         'generatePassword' => array( 'summary' => 'A generated password', 'access' => 'user', 'write' => false, 'args' => array( 'length' => 'int' ), 'returns' => 'password' ),
@@ -411,8 +411,18 @@ class expUserServices extends expUsersBase
         self::guard( 'validateLogin' );
         $login = self::arg( $a, 0, 'string' );
         $error = '';
-        $valid = eZUser::validateLoginName( $login, $error );
-        return self::ok( array( 'valid' => (bool)$valid, 'error' => (string)$error, 'taken' => eZUser::fetchByName( $login ) instanceof eZUser ) );
+        $valid = (bool)eZUser::validateLoginName( $login, $error );
+        if ( eZUser::currentUser()->isRegistered() )
+        {
+            $taken = eZUser::fetchByName( $login ) instanceof eZUser;
+            return self::ok( array( 'valid' => $valid, 'available' => $valid && !$taken, 'error' => (string)$error, 'taken' => $taken ) );
+        }
+        // A visitor learns only whether the name can be used, a limited number of times per address: the registration
+        // form needs that much, a list of the site's login names must not come out of it
+        self::throttle( 'LoginCheck' );
+        $available = $valid && !( eZUser::fetchByName( $login ) instanceof eZUser );
+        return self::ok( array( 'valid' => $available, 'available' => $available,
+                                'error' => $available ? '' : ( $valid ? 'This login name cannot be used' : (string)$error ), 'taken' => null ) );
     }
 
     public static function validatePassword( array $a = array() )

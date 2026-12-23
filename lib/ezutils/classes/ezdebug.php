@@ -2309,7 +2309,10 @@ class eZDebug
         // that matched is kept for the debug bar.
         if ( class_exists( 'expDebugBarIPList' ) )
         {
-            $match = expDebugBarIPList::match( $ipAddress ? $ipAddress : null, $allowedIpList, null, eZSys::isShellExecution() );
+            // 'commandline' is for scripts run from a shell: a web request that reached PHP without an address (a
+            // server on the command line SAPI behind a Unix socket) has a request method and never matches it
+            $isShell = eZSys::isShellExecution() && empty( $_SERVER['REQUEST_METHOD'] );
+            $match = expDebugBarIPList::match( $ipAddress ? $ipAddress : null, $allowedIpList, null, $isShell );
             $GLOBALS['eZDebugIPMatch'] = $match;
             return $match !== null;
         }

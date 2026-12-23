@@ -171,6 +171,13 @@ class expDebugBarIPListTest extends PHPUnit\Framework\TestCase
         $empty = expDebugBarIPList::analyse( array( 'commandline' ), '203.0.113.5', $this->now );
         $this->assertSame( array( 'empty' ), $codes( $empty ) );
 
+        // the server's own address: behind a local proxy that does not pass the visitor's address it lets everybody in
+        $loop = expDebugBarIPList::analyse( array( '203.0.113.5', '127.0.0.1 ; local', '::1', '127.0.0.0/8', '10.0.0.1' ), '203.0.113.5', $this->now );
+        $this->assertSame( array( 'loopback', 'loopback', 'loopback' ), $codes( $loop ) );
+        $this->assertSame( array(), $codes( expDebugBarIPList::analyse( array( '203.0.113.5', '2001:db8::1' ), '203.0.113.5', $this->now ) ) );
+        $this->assertTrue( expDebugBarIPList::coversLoopback( expDebugBarIPList::parseEntry( '127.0.0.1/32 ; Laptop', $this->now ) ) );
+        $this->assertFalse( expDebugBarIPList::coversLoopback( expDebugBarIPList::parseEntry( 'commandline', $this->now ) ) );
+
         $this->assertTrue( expDebugBarIPList::isOpen( array( '::/0' ), $this->now ) );
         $this->assertFalse( expDebugBarIPList::isOpen( array( '::/0 ; expires=2020-01-01T00:00' ), $this->now ) );
     }
