@@ -35,6 +35,33 @@ class eZPostgreSQLDB extends eZDBInterface
     const MIN_INT = -2147483648;
 
     /**
+     * The SQLSTATEs of a connection the server ended or that broke: 57P01 administrator command, 57P02 crash shutdown,
+     * 57P03 cannot connect now, 57P05 idle_session_timeout (PostgreSQL 14+), 08xxx connection exceptions.
+     *
+     * @since 6.0.15
+     */
+    const RECONNECT_SQLSTATES = array( '57P01', '57P02', '57P03', '57P05', '08000', '08003', '08006', '08001', '08004' );
+
+    /**
+     * [DatabaseSettings] ReconnectOnLoss: a statement that failed because the connection was lost is sent once more
+     * on a new connection, outside a transaction only; a persistent worker checks its connection at the start of a
+     * request (ensureConnectionAlive()).
+     *
+     * @var bool
+     * @since 6.0.15
+     */
+    public $ReconnectOnLoss = true;
+
+    /** @var int how often the connection was opened again since this driver was made (lost connections) */
+    public $Reconnects = 0;
+
+    /** @var bool the connection was lost and could not be opened again; the next request start tries again */
+    protected $LostConnection = false;
+
+    /** @var bool connect() opens a new connection even where PHP would give back an open one of the same string */
+    protected $ForceNewConnection = false;
+
+    /**
      * Creates a new eZPostgreSQLDB object and connects to the database.
      *
      * @param array $parameters
@@ -60,97 +87,63 @@ class eZPostgreSQLDB extends eZDBInterface
         eZDebug::createAccumulatorGroup( 'postgresql_total', 'Postgresql Total' );
 
         $ini = eZINI::instance();
+        $this->ReconnectOnLoss = !$ini->hasVariable( 'DatabaseSettings', 'ReconnectOnLoss' )
+                              || $ini->variable( 'DatabaseSettings', 'ReconnectOnLoss' ) !== 'disabled';
 
-        $server = $this->Server;
-        $port = $this->Port;
-        $db = $this->DB;
-        $user = $this->User;
-        $password = $this->Password;
-
-        $connectString = self::connectString( $this->Server, $this->Port, $this->DB, $this->User, $this->Password );
-
-        if ( $ini->variable( "DatabaseSettings", "UsePersistentConnection" ) == "enabled" &&  function_exists( "pg_pconnect" ))
+        if ( !function_exists( 'pg_pconnect' ) && !function_exists( 'pg_connect' ) )
         {
-            eZDebugSetting::writeDebug( 'kernel-db-postgresql', $ini->variable( "DatabaseSettings", "UsePersistentConnection" ), "using persistent connection" );
+            $this->IsConnected = false;
+            eZDebug::writeError( "PostgreSQL support not compiled into PHP, contact your system administrator", "eZPostgreSQLDB" );
+            return;
+        }
 
+        $this->DBConnection = $this->connect();
+        if ( !$this->DBConnection )
+            throw new eZDBNoConnectionException( $this->Server, $this->ErrorMessage, $this->ErrorNumber );
+        $this->IsConnected = true;
+        $this->setErrorVerbosity();
+    }
+
+    /**
+     * Opens the connection: pg_pconnect() with [DatabaseSettings] UsePersistentConnection=enabled, pg_connect()
+     * otherwise; ConnectRetries more attempts, ConnectRetryWaitTime seconds apart, when it fails.
+     *
+     * @return resource|object|false the connection, or false
+     * @since 6.0.15
+     */
+    protected function connect()
+    {
+        $connectString = self::connectString( $this->Server, $this->Port, $this->DB, $this->User, $this->Password );
+        $persistent = eZINI::instance()->variable( 'DatabaseSettings', 'UsePersistentConnection' ) == 'enabled' && function_exists( 'pg_pconnect' );
+        if ( $persistent )
+            eZDebugSetting::writeDebug( 'kernel-db-postgresql', 'enabled', "using persistent connection" );
+        else
+            eZDebugSetting::writeDebug( 'kernel-db-postgresql', "using real connection",  "using real connection" );
+
+        $maxAttempts = $this->connectRetryCount();
+        $waitTime = $this->connectRetryWaitTime();
+        $connection = false;
+        for ( $attempt = 0; $attempt <= $maxAttempts && !$connection; $attempt++ )
+        {
+            if ( $attempt > 0 )
+                sleep( $waitTime );
             // avoid automatic SQL errors
             $oldHandling = eZDebug::setHandleType( eZDebug::HANDLE_EXCEPTION );
             eZDebug::accumulatorStart( 'postgresql_connection', 'postgresql_total', 'Database connection'  );
             try {
-                $this->DBConnection = pg_pconnect( $connectString );
-            } catch( ErrorException $e ) {}
+                if ( $persistent )
+                    $connection = pg_pconnect( $connectString );
+                else if ( $this->ForceNewConnection )
+                    $connection = pg_connect( $connectString, PGSQL_CONNECT_FORCE_NEW );
+                else
+                    $connection = pg_connect( $connectString );
+            } catch( ErrorException $e ) {
+                $connection = false;
+            }
             eZDebug::accumulatorStop( 'postgresql_connection' );
             eZDebug::setHandleType( $oldHandling );
-
-            $maxAttempts = $this->connectRetryCount();
-            $waitTime = $this->connectRetryWaitTime();
-            $numAttempts = 1;
-            while ( $this->DBConnection == false and $numAttempts <= $maxAttempts )
-            {
-                sleep( $waitTime );
-                $oldHandling = eZDebug::setHandleType( eZDebug::HANDLE_EXCEPTION );
-                eZDebug::accumulatorStart( 'postgresql_connection', 'postgresql_total', 'Database connection'  );
-                try {
-                    $this->DBConnection = pg_pconnect( $connectString );
-                } catch( ErrorException $e ) {}
-                eZDebug::accumulatorStop( 'postgresql_connection' );
-                eZDebug::setHandleType( $oldHandling );
-                $numAttempts++;
-            }
-            if ( $this->DBConnection )
-            {
-                $this->IsConnected = true;
-                $this->setErrorVerbosity();
-            }
-            else
-            {
-                throw new eZDBNoConnectionException( $server, $this->ErrorMessage, $this->ErrorNumber );
-            }
         }
-        else if ( function_exists( "pg_connect" ) )
-        {
-            eZDebugSetting::writeDebug( 'kernel-db-postgresql', "using real connection",  "using real connection" );
-
-            $oldHandling = eZDebug::setHandleType( eZDebug::HANDLE_EXCEPTION );
-            eZDebug::accumulatorStart( 'postgresql_connection', 'postgresql_total', 'Database connection'  );
-            try {
-                $this->DBConnection = pg_connect( $connectString );
-            } catch( ErrorException $e ) {}
-            eZDebug::accumulatorStop( 'postgresql_connection' );
-            eZDebug::setHandleType( $oldHandling );
-
-            $maxAttempts = $this->connectRetryCount();
-            $waitTime = $this->connectRetryWaitTime();
-            $numAttempts = 1;
-            while ( $this->DBConnection == false and $numAttempts <= $maxAttempts )
-            {
-                sleep( $waitTime );
-                $oldHandling = eZDebug::setHandleType( eZDebug::HANDLE_EXCEPTION );
-                eZDebug::accumulatorStart( 'postgresql_connection', 'postgresql_total', 'Database connection'  );
-                try {
-                    $this->DBConnection = pg_connect( $connectString );
-                } catch( ErrorException $e ) {}
-                eZDebug::accumulatorStop( 'postgresql_connection' );
-                eZDebug::setHandleType( $oldHandling );
-                $numAttempts++;
-            }
-            if ( $this->DBConnection )
-            {
-                $this->IsConnected = true;
-                $this->setErrorVerbosity();
-            }
-            else
-            {
-                $this->setError();
-                throw new eZDBNoConnectionException( $server, $this->ErrorMessage, $this->ErrorNumber );
-            }
-        }
-        else
-        {
-            $this->IsConnected = false;
-            eZDebug::writeError( "PostgreSQL support not compiled into PHP, contact your system administrator", "eZPostgreSQLDB" );
-
-        }
+        return $connection;
     }
 
     public static function connectString( $server = null, $port = null, $db = null, $user = null, $password = null )
@@ -282,8 +275,8 @@ class eZPostgreSQLDB extends eZDBInterface
             if ( !$result )
             {
                 $this->setError();
-                // A driver for a database of the PostgreSQL protocol may send the statement again (a serialization
-                // failure, a lost connection): expPostgreSQLWireDB
+                // A lost connection outside a transaction: opened again and the statement sent once more
+                // (ReconnectOnLoss); expPostgreSQLWireDB also after a serialization failure
                 $retried = $this->retryFailedQuery( $sql, $server );
                 if ( $retried )
                     $result = $retried;
@@ -309,9 +302,12 @@ class eZPostgreSQLDB extends eZDBInterface
 
 
     /**
-     * A failed statement's second chance: the result of running it again, or false. PostgreSQL itself gives none
-     * (an error there is the statement's); expPostgreSQLWireDB repeats a statement outside a transaction after a
-     * serialization failure or a lost connection. setError() has run: ErrorNumber is the SQLSTATE.
+     * A failed statement's second chance: the result of running it again, or false. A statement that failed because
+     * the connection was lost (the server ended an idle session, a restart, a network break) is sent once more on a
+     * new connection, when [DatabaseSettings] ReconnectOnLoss is enabled and no transaction is open; inside a
+     * transaction nothing is repeated, the transaction is lost as a whole. Any other error is the statement's.
+     * expPostgreSQLWireDB also repeats a statement after a serialization failure. setError() has run: ErrorNumber
+     * is the SQLSTATE.
      *
      * @param string $sql
      * @param int|bool $server
@@ -320,7 +316,215 @@ class eZPostgreSQLDB extends eZDBInterface
      */
     protected function retryFailedQuery( $sql, $server )
     {
-        return false;
+        if ( (int)$this->TransactionCounter > 0 || !$this->reconnectOnLossEnabled() )
+            return false;
+        if ( !$this->connectionLost() )
+            return false;
+        if ( !$this->reconnect( 'a statement failed on the lost connection (' . $this->ErrorNumber . ')' ) )
+            return false;
+        return $this->sendAgain( $sql );
+    }
+
+    /**
+     * Whether a lost connection may be opened again ([DatabaseSettings] ReconnectOnLoss).
+     *
+     * @return bool
+     * @since 6.0.15
+     */
+    protected function reconnectOnLossEnabled()
+    {
+        return (bool)$this->ReconnectOnLoss;
+    }
+
+    /**
+     * Whether the last error says the connection is gone (its SQLSTATE or message), or libpq says so.
+     *
+     * @return bool
+     * @since 6.0.15
+     */
+    protected function connectionLost()
+    {
+        return self::isConnectionLost( (string)$this->ErrorNumber, (string)$this->ErrorMessage ) || !$this->connectionAlive();
+    }
+
+    /**
+     * Whether an error is a lost connection: one of RECONNECT_SQLSTATES, or a message of libpq that says the server
+     * closed or broke the connection (libpq gives no SQLSTATE then: ErrorNumber is 1).
+     *
+     * @param string $sqlState
+     * @param string $message
+     * @return bool
+     * @since 6.0.15
+     */
+    public static function isConnectionLost( $sqlState, $message = '' )
+    {
+        if ( in_array( (string)$sqlState, self::RECONNECT_SQLSTATES, true ) )
+            return true;
+        return (bool)preg_match( '/server closed the connection unexpectedly|no connection to the server|connection (?:to server )?.*(?:lost|reset|refused)|SSL SYSCALL error|could not receive data from server|could not send data to server|terminating connection due to (?:administrator command|idle-session timeout)/i', (string)$message );
+    }
+
+    /**
+     * Whether the connection still answers (libpq's view of it; no statement is sent).
+     *
+     * @return bool
+     * @since 6.0.15
+     */
+    protected function connectionAlive()
+    {
+        return $this->DBConnection && @pg_connection_status( $this->DBConnection ) === PGSQL_CONNECTION_OK;
+    }
+
+    /**
+     * Opens the connection again after it was lost: the old one is closed, connect() opens a new one, the session is
+     * set up as after the first connect. A notice says why. When no connection can be made the driver is left
+     * unconnected (statements fail) and the next request start tries again (ensureConnectionAlive()).
+     *
+     * @param string $why
+     * @return bool whether there is a connection again
+     * @since 6.0.15
+     */
+    protected function reconnect( $why )
+    {
+        eZDebug::writeNotice( 'The PostgreSQL connection was lost, ' . $why . ': connecting again', __METHOD__ );
+        if ( $this->DBConnection )
+        {
+            // a connection the server ended may already count as closed: pg_close() then throws
+            try
+            {
+                @pg_close( $this->DBConnection );
+            }
+            catch ( Throwable $e )
+            {
+            }
+        }
+        $this->DBConnection = false;
+        $this->ForceNewConnection = true;
+        try
+        {
+            $connection = $this->connect();
+        }
+        finally
+        {
+            $this->ForceNewConnection = false;
+        }
+        if ( !$connection )
+        {
+            $this->IsConnected = false;
+            $this->LostConnection = true;
+            eZDebug::writeError( 'The PostgreSQL connection could not be opened again: ' . $this->ErrorMessage, __METHOD__ );
+            return false;
+        }
+        $this->DBConnection = $connection;
+        $this->IsConnected = true;
+        $this->LostConnection = false;
+        $this->Reconnects++;
+        $this->setErrorVerbosity();
+        $this->connectionOpenedAgain();
+        return true;
+    }
+
+    /**
+     * Runs after the connection was opened again (a new server session): a driver that sets session state when it
+     * connects sets it again here.
+     *
+     * @since 6.0.15
+     */
+    protected function connectionOpenedAgain()
+    {
+    }
+
+    /**
+     * One more attempt at a statement on the primary; setError() on failure.
+     *
+     * @param string $sql
+     * @return resource|object|false
+     * @since 6.0.15
+     */
+    protected function sendAgain( $sql )
+    {
+        $oldHandling = eZDebug::setHandleType( eZDebug::HANDLE_EXCEPTION );
+        try
+        {
+            $result = @pg_query( $this->DBConnection, $sql );
+        }
+        catch ( Throwable $e )
+        {
+            $result = false;
+        }
+        eZDebug::setHandleType( $oldHandling );
+        if ( !$result )
+            $this->setError();
+        return $result;
+    }
+
+    /**
+     * The request start check of a persistent worker (reset hook "dbconnection", eZDBInterface::checkConnectionRequest()):
+     * a connection the server ended while the worker was idle (idle_session_timeout, a restart) is opened again
+     * before the request's first statement. No statement is sent while the connection is healthy: libpq's status
+     * is read, and the socket is asked, without waiting, whether the server sent something while nobody asked
+     * (the server's goodbye: libpq's status still says OK until it reads). Only then pg_ping() asks the server,
+     * which also resets a broken connection; when that fails the connection is opened anew. Not inside an open
+     * transaction (the request start rolls it back first), and not when ReconnectOnLoss is disabled.
+     *
+     * @return bool whether the connection is usable
+     * @since 6.0.15
+     */
+    public function ensureConnectionAlive()
+    {
+        if ( !$this->reconnectOnLossEnabled() || (int)$this->TransactionCounter > 0 )
+            return (bool)$this->DBConnection;
+        if ( !$this->DBConnection )
+            return $this->LostConnection ? $this->reconnect( 'it could not be opened again before' ) : false;
+        if ( $this->connectionAlive() && !$this->serverSentWhileIdle() )
+            return true;
+        $answer = $this->pingConnection();
+        if ( $answer === 'reset' )
+        {
+            // pg_ping() reset the connection: a new server session
+            eZDebug::writeNotice( 'The PostgreSQL connection was lost while the worker was idle: reset by pg_ping()', __METHOD__ );
+            $this->Reconnects++;
+            $this->LostConnection = false;
+            $this->setErrorVerbosity();
+            $this->connectionOpenedAgain();
+        }
+        if ( $answer !== false )
+            return true;
+        return $this->reconnect( 'it did not answer at the start of the request' );
+    }
+
+    /**
+     * Asks the server (pg_ping(), which resets a broken connection, as libpq's PQreset()).
+     *
+     * @return string|bool 'same': it answered on the same session; 'reset': it answered on a new session; false: no answer
+     * @since 6.0.15
+     */
+    protected function pingConnection()
+    {
+        $pid = @pg_get_pid( $this->DBConnection );
+        if ( !@pg_ping( $this->DBConnection ) || @pg_connection_status( $this->DBConnection ) !== PGSQL_CONNECTION_OK )
+            return false;
+        return @pg_get_pid( $this->DBConnection ) === $pid ? 'same' : 'reset';
+    }
+
+    /**
+     * Whether the server sent something on the idle connection (a select() on its socket that does not wait). An
+     * idle session gets nothing unasked except a notification of LISTEN, which the kernel does not use, and the
+     * message the server sends when it ends the session.
+     *
+     * @return bool
+     * @since 6.0.15
+     */
+    protected function serverSentWhileIdle()
+    {
+        if ( !function_exists( 'pg_socket' ) )
+            return false;
+        $socket = @pg_socket( $this->DBConnection );
+        if ( !$socket )
+            return false;
+        $read = array( $socket );
+        $write = null;
+        $except = null;
+        return (int)@stream_select( $read, $write, $except, 0, 0 ) > 0;
     }
 
     function arrayQuery( $sql, $params = array(), $server = false )
@@ -743,6 +947,7 @@ class eZPostgreSQLDB extends eZDBInterface
             pg_close( $this->DBConnection );
         $this->DBConnection = false;
         $this->IsConnected = false;
+        $this->LostConnection = false;
         if ( $this->ReplicaConnection )
             @pg_close( $this->ReplicaConnection );
         $this->ReplicaConnection = false;

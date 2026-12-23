@@ -19,11 +19,12 @@ of its own, and it is tested in CI on every push.
 2. [Requirements](#requirements)
 3. [PHP extension](#php-extension)
 4. [Settings](#settings)
-5. [Installing a site](#installing-a-site)
-6. [Limits](#limits)
-7. [Tested versions](#tested-versions)
-8. [Databases that speak PostgreSQL's protocol](#databases-that-speak-postgresqls-protocol)
-9. [Related pages](#related-pages)
+5. [Lost connections](#lost-connections)
+6. [Installing a site](#installing-a-site)
+7. [Limits](#limits)
+8. [Tested versions](#tested-versions)
+9. [Databases that speak PostgreSQL's protocol](#databases-that-speak-postgresqls-protocol)
+10. [Related pages](#related-pages)
 
 ## Support level
 
@@ -71,6 +72,32 @@ UsePersistentConnection=disabled
 (`php bin/php/ezcache.php --clear-tag=ini`). Read replicas: `UseSlaveServer=enabled` with `SlaveServerArray[]`; only
 plain SELECTs of anonymous GET and HEAD requests go to a replica, and only to one that is current
 ([Read replicas](../../bc/6.0/postgresql-read-replica.md)).
+
+## Lost connections
+
+The server can end a connection on its own: `idle_session_timeout` ends a session that sat idle too long (PostgreSQL
+14 and later), and a restart, a failover or `pg_terminate_backend()` end every session. The driver opens the
+connection again by itself (`[DatabaseSettings] ReconnectOnLoss=enabled`, the default):
+
+- A statement that fails because the connection is gone (SQLSTATE `57P01`, `57P02`, `57P03`, `57P05`, `08xxx`, or
+  libpq's "server closed the connection unexpectedly") is sent once more on a new connection, and a notice in the
+  debug output says so. This happens only **outside a transaction**. Inside one, the statement fails as before:
+  the work done so far in that transaction is gone with the session and is never repeated in part.
+- A persistent worker (Velocity) keeps its connection from one request to the next. At the start of every request
+  (the reset hook `dbconnection`) it checks that connection: libpq's status, and whether the server sent something
+  on the idle socket, which is how a server's goodbye arrives (libpq still reports the connection as OK until it
+  reads). Neither sends anything to the server, so a healthy connection costs no round trip. Only when one of them
+  says the connection is gone does `pg_ping()` ask the server; it resets a broken connection, and when that fails
+  a new connection is opened. PHP-FPM opens its connection anew for each request, so the check has nothing to do
+  there.
+
+With `UsePersistentConnection=enabled` the same happens: `pg_pconnect()` hands back the reset connection.
+`ReconnectOnLoss=disabled` restores the behavior before 6.0.15 (a lost connection fails the statement; a persistent
+worker stays without a connection until it is restarted). The databases of PostgreSQL's protocol have the same
+behavior under their own `[PostgreSQLWireSettings] ReconnectOnLoss` ([wire databases](postgresql-wire-databases.md)).
+
+With this, an `idle_session_timeout` on the server, or on the site's role, is safe for an Exponential site. Set it
+only in agreement with whoever runs the site.
 
 ## Installing a site
 

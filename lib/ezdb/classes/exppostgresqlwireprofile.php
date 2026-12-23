@@ -61,7 +61,7 @@ class expPostgreSQLWireProfile
      * connect now, connection failure / exception / does not exist; after which a statement outside a transaction is
      * sent again on a new connection.
      */
-    const RECONNECT_SQLSTATES = array( '57P01', '57P02', '57P03', '08000', '08003', '08006', '08001', '08004' );
+    const RECONNECT_SQLSTATES = eZPostgreSQLDB::RECONNECT_SQLSTATES;
 
     /**
      * Every profile, by name.
@@ -534,9 +534,8 @@ class expPostgreSQLWireProfile
      */
     public static function isConnectionLost( $sqlState, $message = '' )
     {
-        if ( in_array( (string)$sqlState, self::RECONNECT_SQLSTATES, true ) )
-            return true;
-        return (bool)preg_match( '/server closed the connection unexpectedly|no connection to the server|connection (?:to server )?.*(?:lost|reset|refused)|SSL SYSCALL error|could not receive data from server|terminating connection due to administrator command/i', (string)$message );
+        // one list for PostgreSQL and every database of its protocol
+        return eZPostgreSQLDB::isConnectionLost( $sqlState, $message );
     }
 
     /**

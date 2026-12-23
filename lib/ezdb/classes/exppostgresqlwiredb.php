@@ -313,23 +313,12 @@ class expPostgreSQLWireDB extends eZPostgreSQLDB
             return false;
         $settings = $this->Profile['settings'];
         $state = (string)$this->ErrorNumber;
-        $lost = expPostgreSQLWireProfile::isConnectionLost( $state, (string)$this->ErrorMessage ) || !$this->connectionAlive();
-        if ( $lost )
+        if ( $this->connectionLost() )
         {
-            if ( !$settings['ReconnectOnLoss'] )
+            if ( !$this->reconnectOnLossEnabled() )
                 return false;
-            eZDebug::writeWarning( $this->Profile['label'] . ': the connection was lost (' . $state . '), connecting again', __METHOD__ );
-            if ( $this->DBConnection )
-                @pg_close( $this->DBConnection );
-            $this->DBConnection = $this->connect();
-            if ( !$this->DBConnection )
-            {
-                $this->IsConnected = false;
+            if ( !$this->reconnect( $this->Profile['label'] . ': a statement failed on the lost connection (' . $state . ')' ) )
                 return false;
-            }
-            $this->IsConnected = true;
-            $this->setErrorVerbosity();
-            $this->startSession();
             $this->Retries++;
             return $this->sendAgain( $sql );
         }
@@ -349,36 +338,21 @@ class expPostgreSQLWireDB extends eZPostgreSQLDB
     }
 
     /**
-     * Whether the connection still answers (libpq's view of it; no statement is sent).
+     * [PostgreSQLWireSettings] ReconnectOnLoss of the profile.
      *
      * @return bool
      */
-    protected function connectionAlive()
+    protected function reconnectOnLossEnabled()
     {
-        return $this->DBConnection && @pg_connection_status( $this->DBConnection ) === PGSQL_CONNECTION_OK;
+        return !empty( $this->Profile['settings']['ReconnectOnLoss'] );
     }
 
     /**
-     * One more attempt at a statement on the primary; setError() on failure.
-     *
-     * @param string $sql
-     * @return resource|object|false
+     * A new server session after a lost connection gets the profile's session statements again.
      */
-    protected function sendAgain( $sql )
+    protected function connectionOpenedAgain()
     {
-        $oldHandling = eZDebug::setHandleType( eZDebug::HANDLE_EXCEPTION );
-        try
-        {
-            $result = @pg_query( $this->DBConnection, $sql );
-        }
-        catch ( Throwable $e )
-        {
-            $result = false;
-        }
-        eZDebug::setHandleType( $oldHandling );
-        if ( !$result )
-            $this->setError();
-        return $result;
+        $this->startSession();
     }
 
     /**

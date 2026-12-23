@@ -53,6 +53,9 @@ class expKernelServiceScope
         'sqlprofile'  => array( 'eZDBInterface', 'resetSQLProfile' ),
         // the read replica (UseSlaveServer: PostgreSQL, MySQL/MariaDB, Oracle): the request decides again and starts unpinned
         'dbreplica'   => array( 'eZDBInterface', 'resetReplicaRequest' ),
+        // the connection a persistent worker kept: opened again when the server ended it while the worker was idle
+        // (PostgreSQL's idle_session_timeout, a restart; [DatabaseSettings] ReconnectOnLoss); nothing is sent while it is healthy
+        'dbconnection' => array( 'eZDBInterface', 'checkConnectionRequest' ),
         // the Content Security Policy nonce of the request before is not reused
         'csp'         => array( 'expContentSecurityPolicy', 'reset' ),
         // the audit: what a previous request left is flushed, then its buffer, request id, open parent events and
