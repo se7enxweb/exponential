@@ -134,7 +134,8 @@ class expApiEzjscoreInventory
 
     /**
      * @param string $class
-     * @return string[] the public static methods a request may call (those of ezjscServerFunctions itself left out)
+     * @return string[] the public static methods a request may call: those the class declares itself, as
+     *                  ezjscServerRouter::staticHasFunction() decides (an inherited one is not callable)
      */
     public function methodsOf( $class )
     {
@@ -142,7 +143,7 @@ class expApiEzjscoreInventory
         $reflection = new ReflectionClass( $class );
         foreach ( $reflection->getMethods( ReflectionMethod::IS_PUBLIC ) as $method )
         {
-            if ( !$method->isStatic() || $method->getDeclaringClass()->getName() === 'ezjscServerFunctions' || strpos( $method->getName(), '__' ) === 0 )
+            if ( !$method->isStatic() || $method->getDeclaringClass()->getName() !== $reflection->getName() || strpos( $method->getName(), '__' ) === 0 )
                 continue;
             if ( in_array( $method->getName(), array( 'getCacheTime' ), true ) )
                 continue;

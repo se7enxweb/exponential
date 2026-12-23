@@ -215,6 +215,36 @@ policy *ezjscore / call* with the function list **ezjscnode**; a request whose c
   and clear the INI cache. The shipped designs do not call `ezjscnode` for anonymous visitors; a site's own
   JavaScript that does would need the policy for the Anonymous role.
 
+**The editing calls: the AJAX uploader and the Online Editor's dialogs.** From 6.0.15 on
+`ezjscore/call/ezajaxuploader::*` (uploading into a relation attribute from the edit form) and
+`ezjscore/call/ezoe::browse` and `::bookmarks` (the link and embed dialogs of the Online Editor) need *ezjscore /
+call* with the function list **ezajaxuploader** and **ezoe**: `RequirePolicy=enabled` is the shipped value of both
+groups, on new and upgraded sites, and a request whose calls are all refused is answered with 403 Forbidden.
+`ezoe::i18n` (the editor's translations, which the script packer generates) stays public. The uploader also stores
+a file only for the user's own draft of an object the user may edit (the check of `content/edit`).
+
+- Administrators have both through full access. A role that holds *ezjscore / call* without a limitation (the
+  **Editor** and **Member** roles of the site packages) has them already.
+- New installations give the **Editor** role *ezjscore / call* with the function lists `ezjscnode`,
+  `ezajaxuploader`, `ezoe` and `ezautosave` (and `ezjsctags`, `ezjsctagschildren` where eztags is installed) when
+  neither it nor a role of the same users and groups holds them. On an upgraded site the upgrade step
+  *6.0.15-editor-policies*, or `php bin/php/addeditorpolicies.php` (a dry run) and then with `--apply`, adds the
+  same policy to the Editor role.
+- Upgrade note: give *ezjscore / call* with `ezajaxuploader` and `ezoe` to every other role whose users upload from
+  the edit form or insert links and embedded objects with the Online Editor without full access. To keep the old
+  behavior for a while, add to `settings/override/ezjscore.ini.append.php`:
+
+  ```ini
+  [ezjscServer_ezajaxuploader]
+  RequirePolicy=disabled
+
+  [ezjscServer_ezoe]
+  RequirePolicy=disabled
+  ```
+
+  and clear the INI cache. Anonymous visitors of a site whose public forms use the Online Editor can no longer
+  browse the content tree from its link dialog; they can still type a link.
+
 ## 9. Decide who may authorize OAuth clients
 
 An application registered at **Setup > oAuth admin** sends users to `oauth/authorize`, where they allow it to act for

@@ -1,4 +1,14 @@
 # 1.8.8 (unreleased)
+- Fixed: ezjscore/call and the packer run only a public static method the configured class declares itself
+  (ezjscServerRouter::staticHasFunction()); a public static method inherited from a base class and getCacheTime() are
+  not server functions. The services of expservices stay the methods of their $services list.
+- Fixed: a stream (ezjscore/call/<calls>/stream/<interval>) needs a signed-in user, runs its calls at most once a
+  second (the minimum was 50 ms) and stops after 29 seconds or as many rounds as fit into them.
+- Fixed: the AJAX uploader stores a file only for the user's own draft of an object the user may edit (asked by the
+  relation handlers' canUpload() before the file is stored).
+- Updated: [ezjscServer_ezajaxuploader] RequirePolicy=enabled: the AJAX uploader needs ezjscore/call with the
+  function list ezajaxuploader.
+- Added: the group setting PublicFunctions[], functions of a group that Functions[] does not apply to.
 - Fixed: several server calls in one ezjscore/call request work again. The jQuery plugin ($.ez) joined the calls with
   "@SEPERATOR$" while ezjscore/call split on "@SEPARATOR$", so the request arrived as one call with a broken name.
   Both sides now read ezjscServerRouter::CALL_SEPARATOR, and ezjscServerRouter::splitCallList() still accepts the old

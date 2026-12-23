@@ -35,6 +35,12 @@ The block `[ezjscServer_ezjsc]` of `extension/ezjscore/settings/ezjscore.ini` (e
 > # with its error text (as before). disabled: not checked. enabled: checked, and a request whose  
 > # calls are all refused is answered with 403 Forbidden.  
 > RequirePolicy=enabled  
+> # Optional, functions of the group Functions\[\] is not checked for (public data the packer also  
+> # generates for visitors, such as translations). Default: none  
+> PublicFunctions\[\]=i18n  
+> #  
+> # A server function is a public static method declared by the class itself: a public static  
+> # method it inherits from a base class is not callable through ezjscore/call or the packer.  
 >
 > Definition of use in template:  
 > {ezscript('<custom\_server>::<funtion\_name>\[::arg1\[::arg2\]\]')}  

@@ -24,7 +24,7 @@ Never edit `extension/ezjscore/settings/ezjscore.ini` itself: an update replaces
 
 > List of permission functions as used by the Exponential permission system  
 > ezjscnode::load, ::subtree and ::updatepriority, when \[ezjscServer\_ezjscnode\] RequirePolicy=enabled  
-> ezajaxuploader (the AJAX uploader of relation attributes), when \[ezjscServer\_ezajaxuploader\] RequirePolicy=enabled  
+> ezajaxuploader (the AJAX uploader of relation attributes), checked since \[ezjscServer\_ezajaxuploader\] RequirePolicy=enabled  
 > usernotification::notices (the feed of the notification bell), for policies limited to a function list  
 
 Default: a list of 4: `ezjsctemplate`, `ezjscnode`, `ezajaxuploader`, `usernotification`.
