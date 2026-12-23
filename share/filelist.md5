@@ -3666,7 +3666,7 @@ b2661906876c559f0a805cd1378d55b7  doc/changelogs/4.4/unstable/CHANGELOG-4.4.0bet
 3c780980b22c0994450e0b01f0ca9918  doc/changelogs/6.0/6.0.12.md
 20b7c5140c27148705a8bd11861002ef  doc/changelogs/6.0/6.0.13.md
 ba21ca58f6986ff6840de87589ad6858  doc/changelogs/6.0/6.0.14.md
-280822eb0d637a7cb998f39185054c48  doc/changelogs/6.0/6.0.15.md
+a97b3b053b49c500c987e87ca9cf27f3  doc/changelogs/6.0/6.0.15.md
 62a27cc345f6ef69f2f8bc85123ba051  doc/changelogs/6.0/6.0.2.md
 e170c3ef800c56fbe5d1af34b1041349  doc/changelogs/6.0/6.0.3.md
 377335ec93c70a1ae3abf53e956c2bee  doc/changelogs/6.0/6.0.4.md
@@ -7470,7 +7470,7 @@ a992bdabb2558475a7dd7c0e30e59789  doc/eng-us/features/6.0/platform-nexus-starter
 28dddff073d8decf6c4b85e541d264a6  doc/eng-us/features/6.0/platform-php85-framework-forks.md
 cb0153220c0728b0df4f98f3577ff7cf  doc/eng-us/features/6.0/platform-site-bundles.md
 2e6216a45844e2f3da0b09fbbea87102  doc/eng-us/features/6.0/platform-sqlite-install.md
-72b8c2e2dae9db20380f70e5fd79d93b  doc/eng-us/features/6.0/postgresql-database.md
+22c2c7f475e7012c77a2305184c4b7b1  doc/eng-us/features/6.0/postgresql-database.md
 f6b6fc0904203e1c656e6cc1afb4b50a  doc/eng-us/features/6.0/postgresql-dfs-cluster.md
 6194c3997e860a2b324d409baa38acb5  doc/eng-us/features/6.0/postgresql-wire-databases.md
 90c5f27d343a57526bf016d4e13900ef  doc/eng-us/features/6.0/preload-sites-view.md
@@ -14219,7 +14219,7 @@ fa9c3a0063330326492d2e26107df05b  doc/eng-us/standards/security.md
 965ab8e3c5a29dc3c29e89f7f5a9c31c  doc/eng-us/standards/source-control-and-releases.md
 d36f429bf540bec4d0f02b1a03c8e737  doc/eng-us/standards/testing-and-ci.md
 da415c78bc129f763956051975d39df0  doc/eng-us/standards/web-platform.md
-4ad1a815615b2bd2f384b8f22e400d67  doc/eng-us/translation-waves.md
+ce49ed34e42c80bb42436faa6231c914  doc/eng-us/translation-waves.md
 b5d6163edf1cbc5156a229c0c81b18a6  doc/ger-de/.dirnames.json
 c7ae3e71cdde7c033d2304017ac19e05  doc/ger-de/.examples/descriptions/01-command-accesscheck.json
 f77e4834fb4986fb36525405afcd34c1  doc/ger-de/.examples/descriptions/02-command-explogs-file.json
@@ -24663,7 +24663,7 @@ c14434c498b33fd33143ddec39a92283  doc/ger-de/standards/sicherheit.md
 2e72d88a464eb72944b7cc94d0cc2b17  doc/ger-de/standards/tests-und-ci.md
 f1b4a7cf645fcdcd0e1f0c602ecdd3b5  doc/ger-de/standards/versionsverwaltung-und-releases.md
 e7ccb3978c61a327f7b4476323ef77ac  doc/ger-de/standards/webplattform.md
-f75fdef56af1932d026edd2e32c35fdd  doc/ger-de/uebersetzungswellen.md
+673f5b438d9af4f8a300e7c780ede622  doc/ger-de/uebersetzungswellen.md
 76f008d3210ea04134eb2cdd97114e19  doc/ger-de/wettbewerb/README.md
 8d3cd5e943f1c380226f1da2ccc1808f  doc/ger-de/wettbewerb/andere-sprachen.md
 2305f3b9ca92652ba7583ceae2a4ec7d  doc/ger-de/wettbewerb/php-cms-und-frameworks.md
@@ -26664,7 +26664,7 @@ f25c71773a0ecf45509a6d1c608bf545  kernel/classes/expjsonschemavalidator.php
 7260b77ba1d4ae2c0331d4929ddfec10  kernel/classes/expkernelservicecompiler.php
 60c04f07be339082218f1fbef2172539  kernel/classes/expkernelservicecontainer.php
 cdd3a2311c169a18185dc2ac4bcd3727  kernel/classes/expkernelservices.php
-e52aa31324746ee499e7ca800ecd6016  kernel/classes/expkernelservicescope.php
+192db648235100e3366901e48baa3312  kernel/classes/expkernelservicescope.php
 decdb82869bcf81d3bdbe8fc0c67607b  kernel/classes/expkickstarter.php
 444b42e5222a4d611ce9c94d1d11df52  kernel/classes/expkickstarterini.php
 0f22d480c1cd0e47fc8f0f291ce597f9  kernel/classes/explayoutset.php
@@ -28956,8 +28956,8 @@ bdab2f7297bb8bad2aeb09516eb5eed3  lib/ezdb/classes/expodbcnativeconnection.php
 e33f2a55ab114df5a4901624dff6bac0  lib/ezdb/classes/exppdodb.php
 2592aad9b6de7e06eb6ff83b9b4fec10  lib/ezdb/classes/expperconadb.php
 a364a9b0d499956b9abbc4fce52a94ae  lib/ezdb/classes/expperconaxtradbclusterdb.php
-b358f02ad13c8694e7a9d2a5303bf271  lib/ezdb/classes/exppostgresqlwiredb.php
-e6eb1bb9ba081179de5e55061f2a3e1c  lib/ezdb/classes/exppostgresqlwireprofile.php
+185c45f271bde794f50c82ce40e68522  lib/ezdb/classes/exppostgresqlwiredb.php
+ea6909dcb91a6d808370046169cdd337  lib/ezdb/classes/exppostgresqlwireprofile.php
 fd1c8576538037dab8a7ca0a1f318394  lib/ezdb/classes/expsinglestoredb.php
 a91e4d1e4d31f8a94b68b386bd7500dc  lib/ezdb/classes/expspannerpgdb.php
 ef0a43872826657374b54c210499f609  lib/ezdb/classes/expstarrocksdb.php
@@ -28970,13 +28970,13 @@ cf770a21f2421d6963c230bca65552e0  lib/ezdb/classes/exptursodb.php
 b0ec48eddd6650b3be7b84dd6ebd2e7b  lib/ezdb/classes/expxpanddb.php
 f43f382da35a63493ef1772e1f3fbe0e  lib/ezdb/classes/expyugabytedb.php
 cb00203f753364ef5deb1ab8fd4b90ec  lib/ezdb/classes/ezdb.php
-84a30e81b76b5780c4a47491f843b3db  lib/ezdb/classes/ezdbinterface.php
+1013bd70a9d978711fb0368e68ab08cd  lib/ezdb/classes/ezdbinterface.php
 b049d743765da36d20bc366807a9ead2  lib/ezdb/classes/ezdbquerycache.php
 99c3359017655e38dd2900a8a09c982b  lib/ezdb/classes/ezdbtool.php
 f23bc6203fe8986719ddb0ba848d9cb6  lib/ezdb/classes/ezmysqlcharset.php
 865a294aaa8ab5a61012c9920b5493ac  lib/ezdb/classes/ezmysqlidb.php
 1294af6ed556779b6624f3decf5476d4  lib/ezdb/classes/eznulldb.php
-ed83878545577cf81c1a401a91ee4a6d  lib/ezdb/classes/ezpostgresqldb.php
+0823d95a5d62d20013f612b3f66815f4  lib/ezdb/classes/ezpostgresqldb.php
 2bd6a83efe655951f798c95312dec4bf  lib/ezdb/classes/ezsqlite3db.php
 8de2833250fe99e27233516b9af41c27  lib/ezdbschema/classes/expclickhouseschema.php
 a1148e1a871658c38a4db6cf518b76e8  lib/ezdbschema/classes/expmonetdbschema.php
@@ -29670,7 +29670,7 @@ f7103c5bfddb7fcd5cbd36dc6cab1df1  settings/requestrules.ini
 b3347a6b52997f38df6a69248ff11a94  settings/setup.ini
 d3baeb5d1e66f3b37ee970b66409ffa4  settings/shop.ini
 536ebb4ea06f8573c443632e889207d9  settings/shopaccount.ini
-5e90ffc18dadd2086534e902b8c81f63  settings/site.ini
+ae8b1fbb02d878592fa6b85c1dbac499  settings/site.ini
 6ab42322e9bd79fffa4d3ff3e7876b61  settings/siteaccess/mysite/override.ini.append
 2f9737c378b44049bb74006cdbae6bb9  settings/siteaccess/mysite/site.ini.append
 459570c4f6e440a4f8fdc53cc37675b2  settings/siteaccess/plain/override.ini.append
@@ -31771,7 +31771,7 @@ f4ec99026acb00f655dc8cfbeacbeb61  tests/tests/kernel/classes/expHtaccessLiteSpee
 1ab49c3b80250ec7737e74a528d47ed5  tests/tests/kernel/classes/expInstallDefaultExtensionsTest.php
 678c65717156beebc86b7da3a2ae8151  tests/tests/kernel/classes/expKernelCallFixesTest.php
 04f1209a704a2a07e178efbda02901d6  tests/tests/kernel/classes/expKernelServiceScopeMemoTest.php
-e4b581fadf317a728b14adb7d9faa93e  tests/tests/kernel/classes/expKernelServicesTest.php
+484337a16050b4ff9327e1b5a0bf809e  tests/tests/kernel/classes/expKernelServicesTest.php
 e94c5d2ddecef57d2a93a12d71fc14b0  tests/tests/kernel/classes/expKernelTransferRegistryTest.php
 39b9585e67ff669df4e25290133f3d75  tests/tests/kernel/classes/expLegacyForkFixesTest.php
 a2ecdcfbca7058c86360a5d4f550bfaa  tests/tests/kernel/classes/expLinkCheckTest.php
@@ -32964,6 +32964,8 @@ e5778683e27e4b94d836fa3e237dd3e7  tests/tests/lib/ezdb/eZDBQueryCacheTest.php
 dfcaea93fe1264998b71e46cee9923a1  tests/tests/lib/ezdb/eZMySQLiDBFKTest.php
 6e11be816b30c6ebce2ef593985efdef  tests/tests/lib/ezdb/eZMySQLiDBFailedQueryLogTest.php
 41dfc36a75f4b474368f3b90c179d72a  tests/tests/lib/ezdb/eZPostgreSQLDBEscapeStringNullTest.php
+797f0c7320c081eedb567d64552f82ac  tests/tests/lib/ezdb/eZPostgreSQLDBReconnectOnLossLiveTest.php
+e813e4ea19131ec4026b6088cbc606fa  tests/tests/lib/ezdb/eZPostgreSQLDBReconnectOnLossTest.php
 55228c796fd9f425e55224f024ad960e  tests/tests/lib/ezdb/eZPostgreSQLDBTest.php
 ec6975d166e93c71e5c6961ce14bc2fa  tests/tests/lib/ezdb/eZSQLite3BackgroundWriterHandoffTest.php
 3ae660be97d7e33a079390cb937e8362  tests/tests/lib/ezdb/eZSQLite3BusyWaitTest.php
