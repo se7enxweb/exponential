@@ -3666,7 +3666,7 @@ b2661906876c559f0a805cd1378d55b7  doc/changelogs/4.4/unstable/CHANGELOG-4.4.0bet
 3c780980b22c0994450e0b01f0ca9918  doc/changelogs/6.0/6.0.12.md
 20b7c5140c27148705a8bd11861002ef  doc/changelogs/6.0/6.0.13.md
 ba21ca58f6986ff6840de87589ad6858  doc/changelogs/6.0/6.0.14.md
-1c956d494e188cb819c12c484c37bf37  doc/changelogs/6.0/6.0.15.md
+6da5a070456b7912c247a90dc711f7fe  doc/changelogs/6.0/6.0.15.md
 62a27cc345f6ef69f2f8bc85123ba051  doc/changelogs/6.0/6.0.2.md
 e170c3ef800c56fbe5d1af34b1041349  doc/changelogs/6.0/6.0.3.md
 377335ec93c70a1ae3abf53e956c2bee  doc/changelogs/6.0/6.0.4.md
@@ -7552,7 +7552,7 @@ e750a5596ec2e9f45eb3fda888997faf  doc/eng-us/features/6.0/web-server-and-solr-co
 9a239d46246c4ca0e1d8f6ddd3bf6a24  doc/eng-us/features/6.0/website-sidebar.md
 d402589ef88c8816aa7ed29ee68112a1  doc/eng-us/glossary.md
 f753db68ddb71a186a195a96bd705b9d  doc/eng-us/goals.md
-f1f8d7b74bb58b100f00fa687002a4ed  doc/eng-us/guides/README.md
+62a8abadb9e3ef2e7b4492c73ac3365e  doc/eng-us/guides/README.md
 c3cd4759e8cbd9569458f6ad5c01021a  doc/eng-us/guides/a-static-blog-with-exponential.md
 cb328df2d889368b2297e4864f4c9c19  doc/eng-us/guides/a-static-documentation-site.md
 f3821be18d7d1deb97ea9ddfec7b7065  doc/eng-us/guides/api-keys.md
@@ -7666,6 +7666,7 @@ d30b0ccef46c35f44f6750f1e60a0fc0  doc/eng-us/guides/migrations-tutorial.md
 77cc26914c45d16beb2a74edf90fe046  doc/eng-us/guides/migrations-yaml-steps.md
 e7789680bbe704595ff5a67d1353d0fd  doc/eng-us/guides/migrations.md
 46f099e91bd4cae7971e6299f172f341  doc/eng-us/guides/missing-files.md
+6477c61a852fd6926117dee78d9defb4  doc/eng-us/guides/moving-caches-out-of-the-dfs-cluster-into-valkey.md
 c16f7bb9ba5be0218ef063840c48580c  doc/eng-us/guides/notifications-administrator.md
 4b2e10355b9cc27306b9e84fe619b288  doc/eng-us/guides/notifications-developer.md
 ddbe1a76e85453bb67b54a60ac50b4c3  doc/eng-us/guides/object-states.md
@@ -14218,7 +14219,7 @@ fa9c3a0063330326492d2e26107df05b  doc/eng-us/standards/security.md
 965ab8e3c5a29dc3c29e89f7f5a9c31c  doc/eng-us/standards/source-control-and-releases.md
 d36f429bf540bec4d0f02b1a03c8e737  doc/eng-us/standards/testing-and-ci.md
 da415c78bc129f763956051975d39df0  doc/eng-us/standards/web-platform.md
-ce602305f43301b3d75af8f8bd4c1c01  doc/eng-us/translation-waves.md
+83e1e3b8a1f2d9b5df3708787466d8b6  doc/eng-us/translation-waves.md
 b5d6163edf1cbc5156a229c0c81b18a6  doc/ger-de/.dirnames.json
 c7ae3e71cdde7c033d2304017ac19e05  doc/ger-de/.examples/descriptions/01-command-accesscheck.json
 f77e4834fb4986fb36525405afcd34c1  doc/ger-de/.examples/descriptions/02-command-explogs-file.json
@@ -14293,7 +14294,7 @@ d26062d37bb4daac56d6bda8d7a3b115  doc/ger-de/.examples/descriptions/58-docs-catc
 91228801a735cee76a501524af253f71  doc/ger-de/.examples/descriptions/datatypes.json
 d3954e5ea37de996d35592e5aed03999  doc/ger-de/.examples/descriptions/workflow-events.json
 84ecf8b47bf44a9a3d53d86b719e8e1b  doc/ger-de/.examples/strings.json
-fc4db117ecc7d85870cf827b1e13ce67  doc/ger-de/.paths.json
+86b58ddb270c90195fcef96d3e56d00c  doc/ger-de/.paths.json
 876fd679378683e2adb1e3705b50ee7a  doc/ger-de/COMMUNITY.md
 55a534d33abe837326a3273c6e724628  doc/ger-de/CONFIGURING.md
 6847d2456b58134868c82e4614379063  doc/ger-de/DISTRIBUTIONS.md
@@ -14307,7 +14308,7 @@ b7a81df7be7b8219e79a2e3208318402  doc/ger-de/INTEGRATING.md
 2ef20e0784ad2e895a1a9e3d3d3d51fd  doc/ger-de/SUPPORT.md
 35f2e2b3176ed05cb4e6cd1a8e7adf0f  doc/ger-de/UNINSTALL.md
 1909feb3e32cc14d20faf0a302e0925d  doc/ger-de/UPDATE.md
-3246baa1ba71068a66fda5ef1a952ce0  doc/ger-de/anleitungen/README.md
+84904a953713c8794e85f3456d70d0f0  doc/ger-de/anleitungen/README.md
 e51774a8fc977edcb933fc40fb884cc7  doc/ger-de/anleitungen/aktualisieren-mit-der-konsole.md
 41198e6ca8edd196a14ae48310f8f3d5  doc/ger-de/anleitungen/aktualisieren-mit-xne.md
 001c98f331e4718ed8451d4a9a715414  doc/ger-de/anleitungen/aktualisieren.md
@@ -14359,6 +14360,7 @@ d8812c18820e2cd52bb9fdd4bc3da57c  doc/ger-de/anleitungen/bilder/object-states/gr
 21b1c05ddc210e33d3e43655c0079514  doc/ger-de/anleitungen/bilder/workflows/controls.png
 5706cb4155636711c9e9cbdd85117885  doc/ger-de/anleitungen/bilder/workflows/process-card.png
 e61ac02a2c33d3cf125d4ffdde64ac2b  doc/ger-de/anleitungen/bilder/workflows/status-and-overview.png
+2ec3572f9405e3a3b654a086a90870f0  doc/ger-de/anleitungen/caches-aus-dem-dfs-cluster-nach-valkey.md
 d9f88b7cb92763306aaf6698466b5796  doc/ger-de/anleitungen/caches-vorwaermen.md
 021efc231578fd646542bbdd6ead29b6  doc/ger-de/anleitungen/caches.md
 f689f5c0b205e9432f965dc948034732  doc/ger-de/anleitungen/cloudflare/README.md
@@ -24661,7 +24663,7 @@ c14434c498b33fd33143ddec39a92283  doc/ger-de/standards/sicherheit.md
 2e72d88a464eb72944b7cc94d0cc2b17  doc/ger-de/standards/tests-und-ci.md
 f1b4a7cf645fcdcd0e1f0c602ecdd3b5  doc/ger-de/standards/versionsverwaltung-und-releases.md
 e7ccb3978c61a327f7b4476323ef77ac  doc/ger-de/standards/webplattform.md
-ef5774be8355932a96b14106b793f6bc  doc/ger-de/uebersetzungswellen.md
+ab0307ce3a5a1d12a1f31caae636d79f  doc/ger-de/uebersetzungswellen.md
 76f008d3210ea04134eb2cdd97114e19  doc/ger-de/wettbewerb/README.md
 8d3cd5e943f1c380226f1da2ccc1808f  doc/ger-de/wettbewerb/andere-sprachen.md
 2305f3b9ca92652ba7583ceae2a4ec7d  doc/ger-de/wettbewerb/php-cms-und-frameworks.md
