@@ -340,8 +340,8 @@ bbaf8a3648252c445900da0976d68858  bin/startup/rhel/ezasynchronouspublisher
 48b0a8f89e5095abc1f6a0e056fd3108  bin/startup/rhel/ezasynchronouspublisher.defaults
 b974dde24700fd18ba9d30714509893a  composer.dev.json
 7e531407fc8efd6cf497d4260dd8897c  composer.dev.lock
-9b8f81eddebb4cccf9d52c97be780e1e  composer.json
-4d7727caed0287e6d73a7c0db2fe6354  composer.json.dist
+60f190ec6088c59e3565543ff862acb4  composer.json
+381037d77f58a75e7979bbc296c184cf  composer.json.dist
 493b236b88d569268b7381a695b9b22a  config.env.php.example
 41291f5ed06ef9f1031d746a24f7c112  config.php-RECOMMENDED
 eadc90645bc73d8eb512c8212bc5a668  console

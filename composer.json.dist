@@ -87,7 +87,7 @@
         "se7enxweb/ezupdate": "~1.1.33",
         "se7enxweb/ngclasslist": "~1.1.9",
         "se7enxweb/expui": "~1.0.0.22",
-        "se7enxweb/exp_request_shield": "~0.0.1.23",
+        "se7enxweb/exp_request_shield": "~0.0.1.25",
         "se7enxweb/exp_proxy_purge": "~1.0.2",
         "se7enxweb/exp_find": "^3.0.21",
         "se7enxweb/tron": "~0.0.0.19",
