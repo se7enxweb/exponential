@@ -124,6 +124,26 @@ class expVelocity
     }
 
     /**
+     * The cluster file handler that keeps the stored files and the public caches: file.ini [ClusteringSettings]
+     * FileHandler, or with expDispatchClusterFileHandler its [DispatchClusteringSettings] StorageHandler (the public
+     * caches stay with the storage side there, so they are on the DFS mount as before).
+     *
+     * @param eZINI $fileIni
+     * @return string
+     */
+    public static function storageHandler( eZINI $fileIni )
+    {
+        $handler = trim( (string)$fileIni->variable( 'ClusteringSettings', 'FileHandler' ) );
+        if ( $handler === 'expDispatchClusterFileHandler' )
+        {
+            $handler = $fileIni->hasVariable( 'DispatchClusteringSettings', 'StorageHandler' )
+                ? trim( (string)$fileIni->variable( 'DispatchClusteringSettings', 'StorageHandler' ) )
+                : 'eZFSFileHandler';
+        }
+        return $handler;
+    }
+
+    /**
      * Q.web.static.roots: directories laid out like the document root where a static path is looked for when the
      * document root does not have it (an engine from v0.0.4.65; older ones ignore the key).
      *
@@ -138,7 +158,7 @@ class expVelocity
     {
         $roots = array();
         $fileIni = eZINI::instance( 'file.ini' );
-        if ( $fileIni->variable( 'ClusteringSettings', 'FileHandler' ) === 'eZDFSFileHandler'
+        if ( self::storageHandler( $fileIni ) === 'eZDFSFileHandler'
              && $fileIni->hasVariable( 'eZDFSClusteringSettings', 'MountPointPath' ) )
         {
             $mount = rtrim( trim( (string)$fileIni->variable( 'eZDFSClusteringSettings', 'MountPointPath' ) ), '/' );

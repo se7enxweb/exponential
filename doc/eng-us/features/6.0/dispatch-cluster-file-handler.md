@@ -34,6 +34,10 @@ the other. `getFileList()` and `purge()` ask both handlers.
 
 Clear all caches after switching, and again when switching back.
 
+Cache-blocks with `subtree_expiry` expire by the `modified_subnode` of their node, as on the DFS handler: subtree
+caches are never deleted on publish behind this handler. Velocity serves the public caches from the DFS mount when
+`StorageHandler` is `eZDFSFileHandler`, as it does without the dispatcher.
+
 ## Expiry timestamps in a shared store
 
 The timestamps that decide whether caches are valid (`content-view-cache`, `template-block-cache`, `user-info-cache`

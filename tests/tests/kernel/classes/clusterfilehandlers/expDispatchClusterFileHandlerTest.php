@@ -231,6 +231,37 @@ class expDispatchClusterFileHandlerTest extends ezpTestCase
         $this->assertSame( array( 'delete var/site/storage/images/a' ), expDispatchTestStorageHandler::$calls );
     }
 
+    public function testSubtreeCacheBlocksExpireByTheSubtreeModification()
+    {
+        // eZSubtreeCache deletes subtree caches only through an eZFSFileHandler, so with the dispatcher (whatever
+        // its cache side) a subtree_expiry block has only modified_subnode to expire by, as on the DFS handler
+        $handler = eZClusterFileHandler::instance( eZSys::cacheDirectory() . '/template-block/subtree/2/x.cache' );
+        $this->assertInstanceOf( 'expDispatchClusterFileHandler', $handler );
+        $this->assertTrue( eZTemplateCacheBlock::expiresBySubtreeModification( $handler ) );
+        $this->assertFalse( eZTemplateCacheBlock::expiresBySubtreeModification( new eZFSFileHandler( 'var/x.cache' ) ) );
+    }
+
+    public function testTheStorageHandlerDecidesWhereThePublicCachesAre()
+    {
+        $this->assertSame( 'expDispatchTestStorageHandler', expVelocity::storageHandler( eZINI::instance( 'file.ini' ) ) );
+        ezpINIHelper::setINISetting( 'file.ini', 'DispatchClusteringSettings', 'StorageHandler', 'eZDFSFileHandler' );
+        $this->assertSame( 'eZDFSFileHandler', expVelocity::storageHandler( eZINI::instance( 'file.ini' ) ) );
+        ezpINIHelper::setINISetting( 'file.ini', 'ClusteringSettings', 'FileHandler', 'eZDFSFileHandler' );
+        $this->assertSame( 'eZDFSFileHandler', expVelocity::storageHandler( eZINI::instance( 'file.ini' ) ) );
+        ezpINIHelper::setINISetting( 'file.ini', 'ClusteringSettings', 'FileHandler', 'eZFSFileHandler' );
+        $this->assertSame( 'eZFSFileHandler', expVelocity::storageHandler( eZINI::instance( 'file.ini' ) ) );
+    }
+
+    public function testVelocityServesThePublicCachesFromTheMountBehindTheDispatcher()
+    {
+        $mount = getcwd() . '/' . $this->varDir . '/mount';
+        eZDir::mkdir( $mount, false, true );
+        ezpINIHelper::setINISetting( 'file.ini', 'DispatchClusteringSettings', 'StorageHandler', 'eZDFSFileHandler' );
+        ezpINIHelper::setINISetting( 'file.ini', 'eZDFSClusteringSettings', 'MountPointPath', $mount );
+        $dirs = array_column( ( new expVelocity() )->staticRoots(), 'dir' );
+        $this->assertContains( $mount, $dirs );
+    }
+
     public function testAHandlerNamingItselfIsRefused()
     {
         ezpINIHelper::setINISetting( 'file.ini', 'DispatchClusteringSettings', 'CacheHandler', 'expDispatchClusterFileHandler' );
