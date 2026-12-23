@@ -764,13 +764,13 @@ class cjwNewsletterEditorialTest extends cjwNewsletterTestCase
         $base = 'ContentObjectAttribute_CjwNewsletterList_';
         $id = '_' . $attribute->attribute( 'id' );
         $_POST = array();
-        $this->assertSame( array(), CjwNewsletterEditorialHooks::listAttributeInput( $list, eZHTTPTool::instance(), 'ContentObjectAttribute', '', $attribute ), 'no part posted: nothing changes' );
+        $this->assertSame( array(), CjwNewsletterEditorialHooks::listAttributeInput( $list, eZHTTPTool::instance(), $base, $id, $attribute ), 'no part posted: nothing changes' );
         $_POST = array( $base . 'EditorialPart' . $id => 1, $base . 'ApprovalRequired' . $id => '1', $base . 'ArticlePoolId' . $id => (string)$pool->attribute( 'id' ) );
-        $this->assertSame( array(), CjwNewsletterEditorialHooks::listAttributeInput( $list, eZHTTPTool::instance(), 'ContentObjectAttribute', '', $attribute ) );
+        $this->assertSame( array(), CjwNewsletterEditorialHooks::listAttributeInput( $list, eZHTTPTool::instance(), $base, $id, $attribute ) );
         $this->assertSame( 1, (int)$list->attribute( 'approval_required' ) );
         $this->assertSame( (int)$pool->attribute( 'id' ), (int)$list->attribute( 'article_pool_id' ) );
         $_POST = array( $base . 'EditorialPart' . $id => 1, $base . 'ArticlePoolId' . $id => '999999999' );
-        $this->assertCount( 1, CjwNewsletterEditorialHooks::listAttributeInput( $list, eZHTTPTool::instance(), 'ContentObjectAttribute', '', $attribute ) );
+        $this->assertCount( 1, CjwNewsletterEditorialHooks::listAttributeInput( $list, eZHTTPTool::instance(), $base, $id, $attribute ) );
         $this->assertSame( 0, (int)$list->attribute( 'approval_required' ) );
         $_POST = array();
     }
