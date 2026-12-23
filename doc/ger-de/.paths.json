@@ -134,6 +134,7 @@
     "anleitungen/seitenanker-testen-und-fehlersuche.md": "guides/page-anchors-testing-and-troubleshooting.md",
     "anleitungen/seitenanker.md": "guides/page-anchors.md",
     "anleitungen/seitenaufrufe-im-cluster.md": "guides/view-count-in-a-cluster.md",
+    "anleitungen/caches-aus-dem-dfs-cluster-nach-valkey.md": "guides/moving-caches-out-of-the-dfs-cluster-into-valkey.md",
     "anleitungen/seitenaufrufe-zaehlen.md": "guides/view-count-statistics.md",
     "anleitungen/sektionen.md": "guides/sections.md",
     "anleitungen/serverless/README.md": "guides/serverless/README.md",
