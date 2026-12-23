@@ -83,6 +83,17 @@ What the pruning never does:
    subtrees of a merged policy, the policies of the condition) in parenthesised groups of 100, and the groups in
    groups again. Up to 100 parts nothing changes in the SQL; a million parts stay below 400 levels.
 
+5. **Object states without joins.** A read policy with an object state limitation (`StateGroup_<group>`) joined
+   three tables to every fetch of the user: `ezcobj_state_link`, `ezcobj_state_group` (by its identifier) and
+   `ezcobj_state`. A node list then had seven tables, and PostgreSQL searches the best order of every joined table
+   for each statement: for the anonymous visitor of a site with 15 subtrees and a state limitation in its read
+   policies, 45 to 110 ms of planning for a statement that ran in 1 to 19 ms; now 6 to 18 ms of planning (a count
+   2 to 3 ms) and 1 to 9 ms of running. `permissionStateIDList()` now reads the ids of the group's states once per
+   request (kept by the request cache, forgotten at every write to a state table), and the condition asks with `EXISTS` instead of joining: the object has a state link of the group (what
+   the inner join asked of every policy) and, in a policy, a link to one of its states that belongs to the group.
+   The nodes are the same; the list keeps `DISTINCT`, which decides the order of nodes with the same sort value, so
+   the order and the pages stay as well. When the states cannot be read the three tables are joined as before.
+
 ## Measurements
 
 On a copy of a local installation (SQLite, PHP 8.4) with 120 teamrooms of 261 nodes each (a teamroom folder with 10

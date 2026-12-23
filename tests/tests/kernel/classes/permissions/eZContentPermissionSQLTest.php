@@ -3,7 +3,8 @@
  * Tests of the SQL the tree node fetches add for the content/read limitations of a user, without the database:
  * eZContentObjectTreeNode::createPermissionCheckingSQL() (one OR group per policy, the limitations of a policy
  * joined by AND, Node and Subtree as alternatives of each other, User_Subtree and User_Section from limited role
- * assignments, object state groups joined once per group, the condition of the handler of an extension limitation
+ * assignments, object state groups joined once per group (one table, the link limited to the states of the group, with
+ * the same nodes as the three-table join of before), the condition of the handler of an extension limitation
  * and no access for one without handler) and createShowInvisibleSQLString().
  *
  * A database handler that only escapes stands in for the real one while a test runs.
@@ -149,6 +150,149 @@ class eZContentPermissionSQLTest extends PHPUnit\Framework\TestCase
     {
         $sql = eZContentObjectTreeNode::createPermissionCheckingSQL( array( array( "StateGroup_a'b" => array( 1 ) ) ) );
         $this->assertStringContainsString( "identifier = 'a\\'b'", $sql['from'] );
+    }
+
+    /**
+     * The tables of object states, filled: group 1 'lock' (states 1, 2), group 2 'help' (states 3, 4, 5), group 3
+     * 'empty' without states. Objects 1 to 6, each on its node; object 4 has no state of 'help', object 5 none at
+     * all, object 6 two states of 'help' (which the kernel never writes; the old join gave it two rows).
+     *
+     * @return PDO
+     */
+    private function statePDO()
+    {
+        if ( !extension_loaded( 'pdo_sqlite' ) )
+        {
+            $this->markTestSkipped( 'pdo_sqlite is not loaded' );
+        }
+        $pdo = new PDO( 'sqlite::memory:' );
+        $pdo->setAttribute( PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION );
+        $pdo->exec( 'CREATE TABLE ezcontentobject_tree ( node_id INTEGER, contentobject_id INTEGER, path_string TEXT )' );
+        $pdo->exec( 'CREATE TABLE ezcontentobject ( id INTEGER, contentclass_id INTEGER, section_id INTEGER, owner_id INTEGER )' );
+        $pdo->exec( 'CREATE TABLE ezcobj_state_group ( id INTEGER, identifier TEXT )' );
+        $pdo->exec( 'CREATE TABLE ezcobj_state ( id INTEGER, group_id INTEGER, identifier TEXT )' );
+        $pdo->exec( 'CREATE TABLE ezcobj_state_link ( contentobject_id INTEGER, contentobject_state_id INTEGER )' );
+        $pdo->exec( "INSERT INTO ezcobj_state_group VALUES ( 1, 'lock' ), ( 2, 'help' ), ( 3, 'empty' )" );
+        $pdo->exec( "INSERT INTO ezcobj_state VALUES ( 1, 1, 'a' ), ( 2, 1, 'b' ), ( 3, 2, 'c' ), ( 4, 2, 'd' ), ( 5, 2, 'e' )" );
+        $links = array( 1 => array( 1, 3 ), 2 => array( 2, 4 ), 3 => array( 1, 5 ), 4 => array( 2 ), 5 => array(), 6 => array( 1, 3, 4 ) );
+        foreach ( $links as $objectID => $stateIDs )
+        {
+            $pdo->exec( "INSERT INTO ezcontentobject_tree VALUES ( $objectID, $objectID, '/1/2/$objectID/' )" );
+            $pdo->exec( "INSERT INTO ezcontentobject VALUES ( $objectID, 2, " . ( $objectID % 2 ? 1 : 3 ) . ", 14 )" );
+            foreach ( $stateIDs as $stateID )
+            {
+                $pdo->exec( "INSERT INTO ezcobj_state_link VALUES ( $objectID, $stateID )" );
+            }
+        }
+        return $pdo;
+    }
+
+    /** The node ids a condition lets through, as the node list query asks for them (with DISTINCT when it keeps it) */
+    private function nodeIDs( PDO $pdo, array $sql )
+    {
+        $distinct = eZContentObjectTreeNode::nodeListNeedsDistinct( array( 'permission' => $sql ), 'auto' ) ? 'DISTINCT ' : '';
+        $query = "SELECT $distinct ezcontentobject_tree.node_id FROM ezcontentobject_tree " .
+                 'INNER JOIN ezcontentobject ON ezcontentobject.id = ezcontentobject_tree.contentobject_id ' .
+                 $sql['from'] . ' WHERE 1 = 1 ' . $sql['where'] . ' ORDER BY 1';
+        return array_map( 'intval', $pdo->query( $query )->fetchAll( PDO::FETCH_COLUMN ) );
+    }
+
+    /**
+     * With the states of the group read (as numbers, once per group), no table is joined: the whole condition asks
+     * for a state link of each group, a policy for a link to one of its states of that group
+     */
+    public function testAStateGroupJoinsNoTableWhenItsStatesAreKnown()
+    {
+        $db = new eZContentPermissionSQLTestDB( $this->statePDO() );
+        eZDB::setInstance( $db );
+        $sql = eZContentObjectTreeNode::createPermissionCheckingSQL( array(
+            'p_1' => array( 'StateGroup_lock' => array( 1 ), 'StateGroup_help' => array( 3, 5, 3 ) ),
+            'p_2' => array( 'StateGroup_lock' => array( 2, 4 ) ),
+            'p_3' => array( 'Section' => array( 2 ), 'StateGroup_help' => array( 1 ) ),
+        ) );
+        $this->assertSame( '', $sql['from'] );
+        $this->assertSame( array(), $sql['temp_tables'] );
+        $this->assertSame( ' AND EXISTS (SELECT 1 FROM ezcobj_state_link ezcobj_state_lnk_0_perm WHERE ezcobj_state_lnk_0_perm.contentobject_id = ezcontentobject.id AND ezcobj_state_lnk_0_perm.contentobject_state_id IN ( 1, 2 ))' .
+                           ' AND EXISTS (SELECT 1 FROM ezcobj_state_link ezcobj_state_lnk_1_perm WHERE ezcobj_state_lnk_1_perm.contentobject_id = ezcontentobject.id AND ezcobj_state_lnk_1_perm.contentobject_state_id IN ( 3, 4, 5 ))' .
+                           ' AND ((EXISTS (SELECT 1 FROM ezcobj_state_link ezcobj_state_0_perm WHERE ezcobj_state_0_perm.contentobject_id = ezcontentobject.id AND ezcobj_state_0_perm.contentobject_state_id = 1)' .
+                           ' AND EXISTS (SELECT 1 FROM ezcobj_state_link ezcobj_state_1_perm WHERE ezcobj_state_1_perm.contentobject_id = ezcontentobject.id AND ezcobj_state_1_perm.contentobject_state_id IN ( 3, 5 )))' .
+                           ' OR (EXISTS (SELECT 1 FROM ezcobj_state_link ezcobj_state_0_perm WHERE ezcobj_state_0_perm.contentobject_id = ezcontentobject.id AND ezcobj_state_0_perm.contentobject_state_id = 2))' .
+                           ' OR (ezcontentobject.section_id in (2) AND 1 = 0)) ',
+                           $sql['where'] );
+        $this->assertCount( 2, $db->queries );
+        // No join, but the list keeps DISTINCT, which decides the order of nodes with the same sort value
+        $this->assertTrue( $sql['distinct'] );
+        $this->assertTrue( eZContentObjectTreeNode::nodeListNeedsDistinct( array( 'permission' => $sql ), 'auto' ) );
+    }
+
+    /**
+     * The condition without joins lets through the same nodes as the three-table join of before
+     * (PermissionSQLOptimization disabled), for the policies of a visitor role and an editor role, an unknown group, a
+     * group without states and values of another group: objects without a state of the group stay out, as before,
+     * also for the policies without a state limitation
+     */
+    public function testTheStateJoinLetsThroughTheNodesOfTheThreeTableJoin()
+    {
+        $pdo = $this->statePDO();
+        eZDB::setInstance( new eZContentPermissionSQLTestDB( $pdo ) );
+        $lists = array(
+            'visitor' => array( 'p_1' => array( 'Section' => array( 1 ), 'Node' => array( 2 ), 'Subtree' => array( '/1/2/3/', '/1/5/' ) ),
+                                'p_2' => array( 'Section' => array( 3 ), 'StateGroup_help' => array( 4 ) ),
+                                'p_3' => array( 'Node' => array( 6 ) ) ),
+            'editor'  => array( 'p_1' => array( 'Section' => array( 1, 3 ), 'User_Subtree' => array( '/1/2/' ) ),
+                                'p_2' => array( 'StateGroup_help' => array( 3, 5 ), 'StateGroup_lock' => array( 1 ) ) ),
+            'unknown' => array( 'p_1' => array( 'StateGroup_nosuchgroup' => array( 1 ) ), 'p_2' => array( 'Section' => array( 1 ) ) ),
+            'empty'   => array( 'p_1' => array( 'StateGroup_empty' => array( 1 ) ), 'p_2' => array( 'Section' => array( 3 ) ) ),
+            'other'   => array( 'p_1' => array( 'StateGroup_help' => array( 1, 2 ) ) ),
+            'mixed'   => array( 'p_1' => array( 'StateGroup_help' => array( 1, 4 ), 'StateGroup_lock' => array( 1, 2 ) ),
+                                'p_2' => array( 'StateGroup_help' => array( 3 ), 'Section' => array( 1 ) ) ),
+        );
+        $expected = array( 'visitor' => array( 2, 3, 6 ), 'editor' => array( 1, 2, 3, 6 ), 'unknown' => array(), 'empty' => array(),
+                           'other' => array(), 'mixed' => array( 1, 2, 6 ) );
+        foreach ( $lists as $name => $list )
+        {
+            ezpINIHelper::setINISetting( 'site.ini', 'RoleSettings', 'PermissionSQLOptimization', 'disabled' );
+            $before = eZContentObjectTreeNode::createPermissionCheckingSQL( $list );
+            $this->assertStringContainsString( 'INNER JOIN ezcobj_state_group', $before['from'], $name );
+            ezpINIHelper::setINISetting( 'site.ini', 'RoleSettings', 'PermissionSQLOptimization', 'enabled' );
+            $now = eZContentObjectTreeNode::createPermissionCheckingSQL( $list );
+            $this->assertSame( '', $now['from'], $name );
+            $this->assertSame( $expected[$name], $this->nodeIDs( $pdo, $before ), "$name before" );
+            $this->assertSame( $expected[$name], $this->nodeIDs( $pdo, $now ), "$name now" );
+        }
+        $this->assertStringStartsWith( ' AND 0 = 1 AND ', eZContentObjectTreeNode::createPermissionCheckingSQL( $lists['unknown'] )['where'] );
+    }
+
+    /** A state limitation without values gives its policy no access, with the states of the group read or not */
+    public function testAStateLimitationWithoutValuesGivesNoAccess()
+    {
+        eZDB::setInstance( new eZContentPermissionSQLTestDB( $this->statePDO() ) );
+        $sql = eZContentObjectTreeNode::createPermissionCheckingSQL( array( array( 'StateGroup_lock' => array() ) ) );
+        $this->assertStringEndsWith( ' AND ((1 = 0)) ', $sql['where'] );
+        eZDB::setInstance( new eZContentPermissionSQLTestDB() );
+        $sql = eZContentObjectTreeNode::createPermissionCheckingSQL( array( array( 'StateGroup_lock' => array() ) ) );
+        $this->assertSame( ' AND ((ezcobj_state_0_perm.id = 0)) ', $sql['where'] );
+    }
+
+    /** When the states of the group cannot be read, the three tables are joined as before */
+    public function testTheThreeTableJoinWhenTheStatesCannotBeRead()
+    {
+        $db = new eZContentPermissionSQLTestDB();
+        eZDB::setInstance( $db );
+        $sql = eZContentObjectTreeNode::createPermissionCheckingSQL( array( array( 'StateGroup_lock' => array( 1 ) ) ) );
+        $this->assertSame( 1, count( $db->queries ) );
+        $this->assertStringContainsString( "INNER JOIN ezcobj_state_group ezcobj_state_grp_0_perm ON (ezcobj_state_grp_0_perm.identifier = 'lock')", $sql['from'] );
+        $this->assertSame( ' AND ((ezcobj_state_0_perm.id = 1)) ', $sql['where'] );
+    }
+
+    /** The identifier is escaped in the query that reads the states of its group */
+    public function testTheGroupIdentifierIsEscapedInTheStateQuery()
+    {
+        $db = new eZContentPermissionSQLTestDB();
+        eZDB::setInstance( $db );
+        eZContentObjectTreeNode::createPermissionCheckingSQL( array( array( "StateGroup_a'b" => array( 1 ) ) ) );
+        $this->assertCount( 1, $db->queries );
+        $this->assertStringContainsString( "ezcobj_state_group.identifier = 'a\\'b'", $db->queries[0] );
     }
 
     public function testKernelLimitationsOfOtherFunctionsAreIgnored()
