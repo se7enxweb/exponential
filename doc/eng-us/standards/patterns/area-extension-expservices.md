@@ -96,7 +96,7 @@ Every class, interface and trait of `extension/expservices` with the patterns it
 | `expVelocityServices` | class extends expServiceBase | [INI plugin point (extension point)](ini-plugin-point.md), [Utility (static helper)](utility.md) | `extension/expservices/classes/expvelocityservices.php:10` | expvelocity: the Velocity server's state, read-only (setup/system_info). |
 | `expVersionServices` | class extends expContentServiceBase | [Factory and static factory methods](factory.md), [INI plugin point (extension point)](ini-plugin-point.md), [Utility (static helper)](utility.md) | `extension/expservices/classes/content/expversionservices.php:13` | Version services: ezjscore/call/expversion::[::arg...] |
 | `expWishlistServices` | class extends expServiceBase | [INI plugin point (extension point)](ini-plugin-point.md), [Utility (static helper)](utility.md) | `extension/expservices/classes/commerce/expwishlistservices.php:11` | ezjscore/call/expwishlist::: the wish list of the logged-in user, and for shop administrators the wish lists of all users. |
-| `expWorkflowServices` | class extends expServiceBase | [INI plugin point (extension point)](ini-plugin-point.md), [Utility (static helper)](utility.md) | `extension/expservices/classes/expworkflowservices.php:10` | expworkflow: workflows, their events, triggers and processes, read-only (setup/administrate). |
+| `expWorkflowServices` | class extends expServiceBase | [INI plugin point (extension point)](ini-plugin-point.md), [Utility (static helper)](utility.md) | `extension/expservices/classes/expworkflowservices.php:10` | expkernelworkflow (ezjscore/call/expkernelworkflow::<method>): the kernel's workflows, their events, triggers and processes,… |
 
 ## Event hooks (12)
 
@@ -128,7 +128,7 @@ Every class, interface and trait of `extension/expservices` with the patterns it
 | `[ezjscServer_expcronjob] Class` | `expCronjobServices` | `extension/expservices/settings/ezjscore.ini.append.php:22` |
 | `[ezjscServer_expextension] Class` | `expExtensionServices` | `extension/expservices/settings/ezjscore.ini.append.php:25` |
 | `[ezjscServer_exppackage] Class` | `expPackageServices` | `extension/expservices/settings/ezjscore.ini.append.php:28` |
-| `[ezjscServer_expworkflow] Class` | `expWorkflowServices` | `extension/expservices/settings/ezjscore.ini.append.php:31` |
+| `[ezjscServer_expkernelworkflow] Class` | `expWorkflowServices` | `extension/expservices/settings/ezjscore.ini.append.php:31` |
 | `[ezjscServer_expvelocity] Class` | `expVelocityServices` | `extension/expservices/settings/ezjscore.ini.append.php:34` |
 | `[ezjscServer_exprad] Class` | `expRadServices` | `extension/expservices/settings/ezjscore.ini.append.php:37` |
 | `[ezjscServer_expdebug] Class` | `expDebugServices` | `extension/expservices/settings/ezjscore.ini.append.php:40` |

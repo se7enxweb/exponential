@@ -499,6 +499,40 @@ class ezoeServerFunctions extends ezjscServerFunctions
     }
 
     /**
+     * The sort order of a browse list from the request's SortBy: a field name ("published"), a pair
+     * (array( "published", "0" )) or a list of pairs. Only the plain sort fields of a node are taken, the
+     * direction is a boolean (ascending unless "0", "false" or "desc"); anything else gives $default (the
+     * parent node's own sort order).
+     *
+     * @param mixed $value
+     * @param array $default
+     * @return array
+     */
+    protected static function browseSortBy( $value, $default )
+    {
+        $fields = array( 'path', 'path_string', 'published', 'modified', 'modified_subnode', 'section', 'depth',
+                         'class_identifier', 'class_name', 'priority', 'name', 'node_id', 'contentobject_id' );
+        if ( is_string( $value ) )
+            $value = array( $value );
+        if ( !is_array( $value ) || !$value )
+            return $default;
+        $pairs = is_array( reset( $value ) ) ? array_values( $value ) : array( array_values( $value ) );
+        if ( count( $pairs ) > 5 )
+            return $default;
+        $sortBy = array();
+        foreach ( $pairs as $pair )
+        {
+            if ( !is_array( $pair ) || !isset( $pair[0] ) || !is_string( $pair[0] ) || !in_array( $pair[0], $fields, true ) )
+                return $default;
+            $direction = isset( $pair[1] ) ? $pair[1] : true;
+            if ( is_string( $direction ) )
+                $direction = !in_array( strtolower( $direction ), array( '0', 'false', 'desc', '' ), true );
+            $sortBy[] = array( $pair[0], (bool)$direction );
+        }
+        return count( $sortBy ) === 1 ? $sortBy[0] : $sortBy;
+    }
+
+    /**
      * Gets current users bookmarks by offset and limit
      *
      * @param array $args  0 => node id:1, 1 => offset:0, 2 => limit:10
@@ -543,7 +577,7 @@ class ezoeServerFunctions extends ezjscServerFunctions
 
         if ( $http->hasPostVariable( 'SortBy' ) && $http->postVariable( 'SortBy' ) !== '' )
         {
-            $params['SortBy'] = $http->postVariable( 'SortBy' );
+            $params['SortBy'] = self::browseSortBy( $http->postVariable( 'SortBy' ), $params['SortBy'] );
         }
 
         // fetch nodes and total node count
