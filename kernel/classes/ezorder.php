@@ -468,7 +468,8 @@ class eZOrder extends eZPersistentObject implements expPersistentStoreHooks
             $db_params = array();
             $db_params["offset"] =(int) $offset;
             $db_params["limit"] =(int) $limit;
-            $sortOrder = $db->escapeString( $sortOrder );
+            // a direction, never text of its own
+            $sortOrder = strtolower( (string)$sortOrder ) === 'desc' ? 'DESC' : 'ASC';
 
             $query = "SELECT ezorder.*
                       FROM

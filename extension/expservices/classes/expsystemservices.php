@@ -10,8 +10,8 @@
 class expSystemServices extends expServiceBase
 {
     public static $services = array(
-        'version' => array( 'summary' => 'The Exponential version, release, state and the PHP version',
-            'access' => 'public', 'write' => false, 'args' => array(), 'returns' => 'version, major, minor, release, state, php' ),
+        'version' => array( 'summary' => 'The Exponential version, release, state and (with setup/system_info) the PHP version',
+            'access' => 'public', 'write' => false, 'args' => array(), 'returns' => 'version, major, minor, release, state, php (null without setup/system_info)' ),
         'info' => array( 'summary' => 'Site name, URLs, siteaccess, database type, locale',
             'access' => array( 'setup', 'system_info' ), 'write' => false, 'args' => array(), 'returns' => 'installation overview' ),
         'settings' => array( 'summary' => 'The public site settings: site name, default access, locale, design',
@@ -55,7 +55,9 @@ class expSystemServices extends expServiceBase
         self::guard( __FUNCTION__ );
         return self::ok( array(
             'version' => eZPublishSDK::version(), 'major' => eZPublishSDK::majorVersion(), 'minor' => eZPublishSDK::minorVersion(),
-            'release' => eZPublishSDK::release(), 'state' => eZPublishSDK::state(), 'php' => PHP_VERSION ) );
+            'release' => eZPublishSDK::release(), 'state' => eZPublishSDK::state(),
+            // the PHP version tells an attacker which known PHP flaws to try: only for who may read the system info
+            'php' => self::can( 'setup', 'system_info' ) ? PHP_VERSION : null ) );
     }
 
     public static function info( $args )

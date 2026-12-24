@@ -216,6 +216,133 @@ class eZPersistentObject
     }
 
     /**
+     * The pattern of a plain column name, optionally qualified by its table: name or table.name. D: $ matches only at
+     * the very end, not before a trailing newline.
+     */
+    const PLAIN_IDENTIFIER_PATTERN = '/^[A-Za-z_][A-Za-z0-9_]*(\.[A-Za-z_][A-Za-z0-9_]*)?$/D';
+
+    /**
+     * Whether $name may be written into a query as a column name (ORDER BY, GROUP BY, a condition, an alias): a
+     * field of the definition, by its long or its short name, alone or as table.field, or a plain identifier
+     * (letters, digits and underscores, not starting with a digit), optionally qualified by a table name.
+     *
+     * Anything else (an expression, a function, a second statement, a comment) is refused: sort keys and the like
+     * come from code, and a caller that passes a value it was given (a request parameter) must not be able to put
+     * SQL of its own into the query.
+     *
+     * @param mixed $name
+     * @param array $fieldDefs The fields of the definition ($def['fields']), or none
+     * @return bool
+     */
+    public static function isPlainIdentifier( $name, array $fieldDefs = array() )
+    {
+        if ( !is_string( $name ) || $name === '' )
+        {
+            return false;
+        }
+        if ( preg_match( self::PLAIN_IDENTIFIER_PATTERN, $name ) )
+        {
+            return true;
+        }
+        if ( !$fieldDefs )
+        {
+            return false;
+        }
+
+        // a field of the definition whose name is not a plain identifier, alone or behind a plain table name
+        $field = $name;
+        $dot = strpos( $name, '.' );
+        if ( $dot !== false )
+        {
+            if ( !preg_match( '/^[A-Za-z_][A-Za-z0-9_]*$/D', substr( $name, 0, $dot ) ) )
+            {
+                return false;
+            }
+            $field = substr( $name, $dot + 1 );
+        }
+        if ( array_key_exists( $field, $fieldDefs ) )
+        {
+            return true;
+        }
+        foreach ( $fieldDefs as $fieldDef )
+        {
+            if ( is_array( $fieldDef ) && isset( $fieldDef['short_name'] ) && $fieldDef['short_name'] === $field )
+            {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /**
+     * Whether $name may be written into a WHERE condition as its left side: a plain column name (see
+     * isPlainIdentifier()), or one wrapped in LOWER() or UPPER(), as eZUser::fetchByName() does.
+     *
+     * @param mixed $name
+     * @return bool
+     */
+    public static function isConditionColumn( $name )
+    {
+        if ( self::isPlainIdentifier( $name ) )
+        {
+            return true;
+        }
+        return is_string( $name )
+            && (bool)preg_match( '/^\s*(LOWER|UPPER)\s*\(\s*[A-Za-z_][A-Za-z0-9_]*(\.[A-Za-z_][A-Za-z0-9_]*)?\s*\)\s*$/iD', $name );
+    }
+
+    /**
+     * The ORDER BY clause of a sort list, field => direction (" ORDER BY a ASC, b DESC"), or '' when nothing is
+     * left to sort by.
+     *
+     * A sort key is written only when it is a field of the definition or a plain identifier
+     * (isPlainIdentifier()); any other key is left out with an error in the debug output, so the page still renders.
+     * The direction is DESC for "desc" (in any case) and for true, as before, and ASC for anything else.
+     *
+     * @param array $sortList field => direction
+     * @param array $fieldDefs The fields of the definition ($def['fields'])
+     * @return string
+     */
+    public static function sortText( array $sortList, array $fieldDefs = array() )
+    {
+        $parts = array();
+        foreach ( $sortList as $sortID => $sortType )
+        {
+            if ( !self::isPlainIdentifier( $sortID, $fieldDefs ) )
+            {
+                eZDebug::writeError( 'Sort key refused, not a column name: ' . var_export( $sortID, true ), __METHOD__ );
+                continue;
+            }
+            $descending = $sortType === true || ( is_string( $sortType ) && strtolower( $sortType ) === 'desc' );
+            $parts[] = $sortID . ( $descending ? ' DESC' : ' ASC' );
+        }
+        return $parts ? ' ORDER BY ' . implode( ', ', $parts ) : '';
+    }
+
+    /**
+     * The GROUP BY clause of a list of fields (" GROUP BY a, b"), or '' when nothing is left to group by. A field
+     * that is not a field of the definition or a plain identifier is left out with an error, as in sortText().
+     *
+     * @param array $groupingList
+     * @param array $fieldDefs The fields of the definition ($def['fields'])
+     * @return string
+     */
+    public static function groupingText( array $groupingList, array $fieldDefs = array() )
+    {
+        $parts = array();
+        foreach ( $groupingList as $groupingID )
+        {
+            if ( !self::isPlainIdentifier( $groupingID, $fieldDefs ) )
+            {
+                eZDebug::writeError( 'Grouping key refused, not a column name: ' . var_export( $groupingID, true ), __METHOD__ );
+                continue;
+            }
+            $parts[] = $groupingID;
+        }
+        return $parts ? ' GROUP BY ' . implode( ', ', $parts ) : '';
+    }
+
+    /**
      * Fetches the number of rows by using the object definition.
      *
      * Uses fetchObjectList for the actual SQL handling.
@@ -231,6 +358,13 @@ class eZPersistentObject
     {
         if ( !isset( $field ) )
         {
+            $field = '*';
+        }
+        else if ( $field !== '*' && !self::isPlainIdentifier( $field, $def['fields'] )
+                  && !( is_string( $field ) && preg_match( '/^DISTINCT\s+(.+)$/iD', $field, $distinct )
+                        && self::isPlainIdentifier( $distinct[1], $def['fields'] ) ) )
+        {
+            eZDebug::writeError( 'Count field refused, not a column name: ' . var_export( $field, true ), __METHOD__ );
             $field = '*';
         }
         $customFields = array( array( 'operation' => 'COUNT( ' . $field . ' )', 'name' => 'row_count' ) );
@@ -965,6 +1099,16 @@ class eZPersistentObject
             {
                 if ( $i > 0 )
                     $where_text .= " AND ";
+                // the left side is a column name, never SQL: a condition on anything else matches no row (a dropped
+                // condition would match more rows than asked for, and remove() would remove them)
+                $column = is_array( $row ) ? $cond : $id;
+                if ( !self::isConditionColumn( $column ) )
+                {
+                    eZDebug::writeError( 'Condition refused, not a column name: ' . var_export( $column, true ), __METHOD__ );
+                    $where_text .= "1=0";
+                    ++$i;
+                    continue;
+                }
                 if ( is_array( $row ) )
                 {
                     $where_text .= $cond . "='" . $db->escapeString( $row[$cond] ) . "'";
@@ -1174,6 +1318,12 @@ class eZPersistentObject
                         if ( isset( $custom_field["name"] ) )
                         {
                             $field_name = $custom_field["name"];
+                            // the operation is SQL by design (code only); its name is a plain alias
+                            if ( !self::isPlainIdentifier( $field_name ) || strpos( $field_name, '.' ) !== false )
+                            {
+                                eZDebug::writeError( 'Custom field refused, its name is not an identifier: ' . var_export( $field_name, true ), __METHOD__ );
+                                continue;
+                            }
                             $custom_text .= " AS $field_name";
                         }
                     }
@@ -1215,20 +1365,10 @@ class eZPersistentObject
                     $sort_list = $def["sort"];
                 }
                 eZPersistentObject::replaceFieldsWithShortNames( $db, $fields, $sort_list );
-                if ( count( $sort_list ) > 0 )
+                // only fields and plain column names, never SQL text (sortText())
+                if ( is_array( $sort_list ) && count( $sort_list ) > 0 )
                 {
-                    $sort_text = " ORDER BY ";
-                    $i = 0;
-                    foreach ( $sort_list as $sort_id => $sort_type )
-                    {
-                        if ( $i > 0 )
-                            $sort_text .= ", ";
-                        if ( $sort_type == "desc" )
-                            $sort_text .= "$sort_id DESC";
-                        else
-                            $sort_text .= "$sort_id ASC";
-                        ++$i;
-                    }
+                    $sort_text = eZPersistentObject::sortText( $sort_list, $fields );
                 }
             }
 
@@ -1239,17 +1379,10 @@ class eZPersistentObject
                 if ( is_array( $grouping ) )
                     $grouping_list = $grouping;
                 eZPersistentObject::replaceFieldsWithShortNames( $db, $fields, $grouping_list );
-                if ( count( $grouping_list ) > 0 )
+                // only fields and plain column names, never SQL text (groupingText())
+                if ( is_array( $grouping_list ) && count( $grouping_list ) > 0 )
                 {
-                    $grouping_text = " GROUP BY ";
-                    $i = 0;
-                    foreach ( $grouping_list as $grouping_id )
-                    {
-                        if ( $i > 0 )
-                            $grouping_text .= ", ";
-                        $grouping_text .= "$grouping_id";
-                        ++$i;
-                    }
+                    $grouping_text = eZPersistentObject::groupingText( $grouping_list, $fields );
                 }
             }
 
@@ -1326,6 +1459,11 @@ class eZPersistentObject
                         // As the SQL path above, with its loose comparison: "desc" (and true, which equals any
                         // string) sorts descending, false and "asc" ascending. Reading false as descending listed
                         // the order statuses backwards.
+                        if ( !self::isPlainIdentifier( $sField, $fields ) )
+                        {
+                            eZDebug::writeError( 'Sort key refused, not a column name: ' . var_export( $sField, true ), __METHOD__ );
+                            continue;
+                        }
                         $sortStage[$sField] = ( is_string( $sDir ) ? strtolower( $sDir ) : $sDir ) == "desc" ? -1 : 1;
                     }
                     if ( !empty( $sortStage ) )
@@ -1499,6 +1637,11 @@ class eZPersistentObject
             } );
         $table = $def["name"];
         $keys = $def["keys"];
+        if ( !self::isPlainIdentifier( $orderField, $def['fields'] ) )
+        {
+            eZDebug::writeError( 'Order field refused, not a column name: ' . var_export( $orderField, true ), __METHOD__ );
+            return 1;
+        }
 
         if ( $db->databaseName() === 'mongo' )
         {
@@ -1562,6 +1705,11 @@ class eZPersistentObject
         reset( $orderField );
         $order_id = key( $orderField );
         $order_val = $orderField[$order_id];
+        if ( !self::isPlainIdentifier( $order_id, $def['fields'] ) )
+        {
+            eZDebug::writeError( 'Order field refused, not a column name: ' . var_export( $order_id, true ), __METHOD__ );
+            return;
+        }
         if ( $down )
         {
             $order_operator = ">=";

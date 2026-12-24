@@ -345,6 +345,9 @@ class expDebugBarIPList
                 $expired++;
             if ( $entry['valid'] && !$entry['expired'] && $entry['prefix'] === 0 )
                 $warnings[] = array( 'code' => 'open', 'message' => "'{$entry['line']}' opens debug to every IPv{$entry['family']} address" );
+            else if ( $entry['valid'] && !$entry['expired'] && $entry['special'] === null
+                      && self::coversLoopback( $entry ) )
+                $warnings[] = array( 'code' => 'loopback', 'message' => "'{$entry['line']}' includes this server's own address: behind a proxy on this server that does not pass the visitor's address ([HTTPHeaderSettings] ClientIpByCustomHTTPHeader, TrustedProxies[]), every visitor would get debug output" );
             $entries[] = $entry;
         }
         if ( $expired )
@@ -355,6 +358,20 @@ class expDebugBarIPList
         else if ( $ip !== null && $ip !== '' && $matched === null )
             $warnings[] = array( 'code' => 'lockout', 'message' => "This list does not include your address $ip: with DebugByIP enabled you would no longer see debug output" );
         return array( 'entries' => $entries, 'matched' => $matched, 'allowed' => $matched !== null, 'warnings' => $warnings );
+    }
+
+    /**
+     * Whether a parsed entry covers the loopback address of its family (127.0.0.1 or ::1).
+     *
+     * @param array $entry parseEntry()
+     * @return bool
+     */
+    public static function coversLoopback( array $entry )
+    {
+        $net = array( 'packed' => @inet_pton( (string)$entry['network'] ), 'prefix' => $entry['prefix'] );
+        if ( $net['packed'] === false )
+            return false;
+        return self::contains( $net, '127.0.0.1' ) || self::contains( $net, '::1' );
     }
 
     /**
