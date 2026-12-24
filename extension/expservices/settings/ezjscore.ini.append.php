@@ -27,7 +27,8 @@ Class=expExtensionServices
 [ezjscServer_exppackage]
 Class=expPackageServices
 
-[ezjscServer_expworkflow]
+# the kernel's workflows (read-only); the group expworkflow belongs to the expworkflow extension's designer
+[ezjscServer_expkernelworkflow]
 Class=expWorkflowServices
 
 [ezjscServer_expvelocity]

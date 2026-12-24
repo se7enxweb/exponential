@@ -129,7 +129,7 @@ class expServicesCatalogTest extends expServicesCoreTestCase
         $byDomain = array();
         foreach ( $r['data'] as $d )
             $byDomain[$d['domain']] = $d;
-        foreach ( array( 'session', 'system', 'ini', 'cache', 'cronjob', 'extension', 'package', 'workflow', 'velocity', 'rad', 'debug', 'services' ) as $core )
+        foreach ( array( 'session', 'system', 'ini', 'cache', 'cronjob', 'extension', 'package', 'kernelworkflow', 'velocity', 'rad', 'debug', 'services' ) as $core )
             $this->assertArrayHasKey( $core, $byDomain, "domain $core" );
     }
 
@@ -176,7 +176,7 @@ class expServicesCatalogTest extends expServicesCoreTestCase
     public function testTotalServicesOfTheCoreDomains()
     {
         $n = 0;
-        foreach ( array( 'session', 'system', 'ini', 'cache', 'cronjob', 'extension', 'package', 'workflow', 'velocity', 'rad', 'debug', 'services' ) as $d )
+        foreach ( array( 'session', 'system', 'ini', 'cache', 'cronjob', 'extension', 'package', 'kernelworkflow', 'velocity', 'rad', 'debug', 'services' ) as $d )
             $n += count( expServicesCatalog::all( $d ) );
         $this->assertGreaterThanOrEqual( 80, $n );
     }

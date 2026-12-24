@@ -1,6 +1,7 @@
 <?php
 /**
- * expworkflow: workflows, their events, triggers and processes, read-only (setup/administrate).
+ * expkernelworkflow (ezjscore/call/expkernelworkflow::<method>): the kernel's workflows, their events, triggers and processes,
+ * read-only (setup/administrate). The group expworkflow is the expworkflow extension's designer.
  *
  * @copyright Copyright (C) 1998 - 2026 Exponential Foundation and 7x; All rights reserved.
  * @license GNU General Public License v2.0 (or any later version)
