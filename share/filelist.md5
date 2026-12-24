@@ -14063,7 +14063,7 @@ e4b062aebe8a7423f62737d5a786a50b  doc/eng-us/standards/patterns/area-extension-e
 3ce930e74c45a71205b731770ed00bb3  doc/eng-us/standards/patterns/area-extension-explayouts.md
 ed17797359df06ce200f4958b3f7d178  doc/eng-us/standards/patterns/area-extension-expquery-translator.md
 638a1d2db2e484bfb1bce8fe57b6574c  doc/eng-us/standards/patterns/area-extension-expqueue.md
-be3604ee2901ad294e0542e84d643edc  doc/eng-us/standards/patterns/area-extension-expservices.md
+f58ebd32ebd0ec921cdda5262131db49  doc/eng-us/standards/patterns/area-extension-expservices.md
 44df4b47ae102da8a2f38b6bdcca3d2d  doc/eng-us/standards/patterns/area-extension-expsite-api.md
 348e998244681d7cb7a28cf309388aa0  doc/eng-us/standards/patterns/area-extension-expsite-app.md
 4ae759e657c9b4c50cb91d0954659921  doc/eng-us/standards/patterns/area-extension-expsite-core.md
@@ -24970,7 +24970,7 @@ d5ed667845e71734d531110d44eb05e2  extension/expservices/classes/expservicetoken.
 3b39e64adbaf280324defb5788f215f7  extension/expservices/classes/expsessionservices.php
 215f669d68feb19964371ea0f77fc3bf  extension/expservices/classes/expsystemservices.php
 0b7b6446faca82fb2f266a39da56174b  extension/expservices/classes/expvelocityservices.php
-80c2116d58bb99a36540b3a71534c038  extension/expservices/classes/expworkflowservices.php
+a3a320e56e636c86d71f78e1ca3b82a7  extension/expservices/classes/expworkflowservices.php
 10ee4dd99c23bce5b342fa0e790cd12f  extension/expservices/classes/media/expattrservicebase.php
 fb8406440d6165864e523b4fa3dc980a  extension/expservices/classes/media/expfileservices.php
 68d2499e91008cf2a58438a1aadf89a9  extension/expservices/classes/media/expimageservices.php
@@ -25043,7 +25043,7 @@ db560ae8ec8e1011cc3180713ef54490  extension/expservices/extension.xml
 187c339ef03fd21551ea8df7363f2065  extension/expservices/settings/design.ini.append.php
 6323a70ff83d0ff383da2b77168aff18  extension/expservices/settings/expportal.ini
 c603e20d47071e24b868a9cfc1221e45  extension/expservices/settings/expservices.ini
-2a04614e3d398cc18020dfa168599904  extension/expservices/settings/ezjscore.ini.append.php
+99c62a9904d441f1b3a8fe51ea29d334  extension/expservices/settings/ezjscore.ini.append.php
 373dcd7dd7638a994d6c3df0fee0a850  extension/expservices/share/db_schema.dba
 69b2573111b55f50398ba0fd31ab2e41  extension/expservices/sql/mysql/schema.sql
 08e40274a6363a7b3807a6831af1f3f8  extension/expservices/sql/postgresql/schema.sql
@@ -25740,7 +25740,7 @@ f4b3ef5b0f67e7c9f3a335cb68e01e63  extension/ezoe/classes/expoetinymce3engine.php
 f0f97b7e9cea01b2574156117abcfbe3  extension/ezoe/classes/expoetinymce8engine.php
 d3a6515a6e926d192ddbbbdb5c8228e7  extension/ezoe/classes/expoeurlexception.php
 ad1d9e024e1722de5996585ac3148fda  extension/ezoe/classes/expoeurlfetcher.php
-5ecc06a8821da67636db405c5fb89e3f  extension/ezoe/classes/ezoeserverfunctions.php
+e9d6e08d4671a9f6ff95e50d4d350302  extension/ezoe/classes/ezoeserverfunctions.php
 98f19cad31fa30e8db390293bea76904  extension/ezoe/classes/runnable/views/ezoe/dialog.php
 ea437e7be02cdf619991e0632c319cc0  extension/ezoe/classes/runnable/views/ezoe/embed_view.php
 681c052ee9f666c32ace9864641c503d  extension/ezoe/classes/runnable/views/ezoe/load.php
@@ -31286,7 +31286,7 @@ eda365ac165f53e660be5a5b22b050ab  tests/tests/extension/expservices/content/expV
 42a9efc3528a142dc3d02c1c60151f09  tests/tests/extension/expservices/core/expApiTokenTest.php
 f937c8a01d9ac6e6896f6225a93a2bf2  tests/tests/extension/expservices/core/expIniCacheServicesTest.php
 a12bfe19be4d9372406d7eb9bbaf3e43  tests/tests/extension/expservices/core/expServiceBaseTest.php
-34baecca536824a4a98e1cdc3c6544ab  tests/tests/extension/expservices/core/expServicesCatalogTest.php
+7731da6b701f70897fef89e9ddaf66b1  tests/tests/extension/expservices/core/expServicesCatalogTest.php
 d30b0fb5f4d3ca8977bde22399233db1  tests/tests/extension/expservices/core/expServicesCoreTestCase.php
 afbb513a3aa0cfc1c66f1c614e72e526  tests/tests/extension/expservices/core/expSessionSystemServicesTest.php
 54a9642d1374adac3a2dfe45237a6233  tests/tests/extension/expservices/core/expSystemDomainsServicesTest.php
@@ -34271,3 +34271,6 @@ b677ec4d4834e653b2de28f88f60f752  tests/tests/lib/ezdb/eZPostgreSQLDBSingleState
 29fadf9c14ab24b93a472f963f2fbb41  doc/changelogs/6.0/unreleased/fix-ezjscore-call-access.md
 aedeb063cccdac8b289b3bb79708ba9b  tests/tests/extension/ezjscore/ezjscServerRouterDeclaredFunctionTest.php
 122380e2b431ff3e0fb1687d00a32f92  tests/tests/extension/ezjscore/ezjscServerShippedPoliciesTest.php
+8d3d48bbdf27354693edcfbd5f8ea3e1  doc/changelogs/6.0/unreleased/fix-ezoe-browse-sort-and-workflow-group.md
+308f8497df5108cc05061ace8a9ff23e  tests/tests/extension/ezjscore/ezjscServerGroupsAreUniqueTest.php
+151202f6b6af0a804e058871ee75ab48  tests/tests/extension/ezoe/ezoeBrowseSortByTest.php
