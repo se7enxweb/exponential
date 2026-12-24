@@ -1371,6 +1371,7 @@ return array(
       'expBookmarkView'                                              => 'kernel/classes/expbookmarkview.php',
       'expCacheCatalogue'                                            => 'kernel/classes/expcachecatalogue.php',
       'expCacheClearListener'                                        => 'kernel/private/interfaces/expcacheclearlistener.php',
+      'expCacheStoreGuard'                                           => 'kernel/classes/expcachestoreguard.php',
       'expCacheManager'                                              => 'kernel/classes/expcachemanager.php',
       'expCacheUntil'                                                => 'kernel/classes/expcacheuntil.php',
       'expCacheUntilOperator'                                        => 'kernel/common/expcacheuntiloperator.php',

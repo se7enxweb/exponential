@@ -422,7 +422,11 @@ class eZFSFileHandler implements eZClusterFileHandlerInterface
                     $this->_freeExclusiveLock( 'storeCache' );
                     throw $e;
                 }
-                return $this->storeCache( $fileData, $storeCache );
+                $result = $this->storeCache( $fileData, $storeCache );
+                // rendered while the database failed: not stored (storeCache()), and the previous copy, expired not
+                // long ago, is shown instead when there is one (expCacheStoreGuard, stale-if-error)
+                $stale = expCacheStoreGuard::staleCopy( $this, $retrieveCallback, $ttl, $expiry, $extraData );
+                return $stale !== null ? $stale : $result;
             }
 
             break;
@@ -540,6 +544,10 @@ class eZFSFileHandler implements eZClusterFileHandlerInterface
             $result = $binaryData;
         else
             $result = $fileContent;
+
+        // Not stored either: what was rendered while the database failed, or a blank cache-block when that is refused
+        if ( $store && !expCacheStoreGuard::allowStore( $fname, $scope, $binaryData ) )
+            $store = false;
 
         // Check if we are allowed to store the data, if not just return the result
         if ( !$store )

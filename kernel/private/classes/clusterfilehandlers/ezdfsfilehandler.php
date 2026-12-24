@@ -726,7 +726,11 @@ class eZDFSFileHandler implements eZClusterFileHandlerInterface, ezpDatabaseBase
                     if ( $extraData !== null )
                         $args[] = $extraData;
                     $fileData = call_user_func_array( $generateCallback, $args );
-                    return $this->storeCache( $fileData );
+                    $result = $this->storeCache( $fileData );
+                    // rendered while the database failed: not stored (storeCache()), and the previous local copy,
+                    // expired not long ago, is shown instead when there is one (expCacheStoreGuard, stale-if-error)
+                    $stale = expCacheStoreGuard::staleCopy( $this, $retrieveCallback, $ttl, $expiry, $extraData );
+                    return $stale !== null ? $stale : $result;
                 }
             }
 
@@ -844,6 +848,11 @@ class eZDFSFileHandler implements eZClusterFileHandlerInterface, ezpDatabaseBase
         $generating = $this->realFilePath !== null;
         if ( $store and $generating and $this->checkCacheGenerationTimeout() )
             $storeCache = true;
+        // Not stored, nor written as the local stale file: what was rendered while the database failed, or a blank
+        // cache-block when that is refused (expCacheStoreGuard)
+        if ( $storeCache && ( $binaryData !== null || $fileContent !== null ) && $this->filePath &&
+             !expCacheStoreGuard::allowStore( $this->filePath, $scope, $binaryData !== null ? $binaryData : $fileContent ) )
+            $storeCache = false;
 
         $result = null;
         if ( $binaryData === null &&

@@ -212,7 +212,7 @@ class expKernelServicesTest extends PHPUnit\Framework\TestCase
     /** KS-05 */
     public function testRequestResetHooks()
     {
-        $this->assertSame( array( 'querycache', 'objectcache', 'sqlprofile', 'dbreplica', 'dbconnection', 'csp', 'audit', 'renderstats', 'requestlog', 'classifier', 'userapproval', 'staticbuild', 'urlredirect', 'cacheuntil', 'encryption', 'httpcache', 'user' ),
+        $this->assertSame( array( 'querycache', 'objectcache', 'sqlprofile', 'dbreplica', 'degradedrender', 'dbconnection', 'csp', 'audit', 'renderstats', 'requestlog', 'classifier', 'userapproval', 'staticbuild', 'urlredirect', 'cacheuntil', 'encryption', 'httpcache', 'user' ),
                            array_keys( expKernelServiceScope::DEFAULT_RESET_HOOKS ) );
         $this->assertSame( array( 'eZDBQueryCache', 'resetRequest' ), expKernelServiceScope::DEFAULT_RESET_HOOKS['querycache'] );
         $this->assertSame( array( 'expRequestClassifier', 'reset' ), expKernelServiceScope::DEFAULT_RESET_HOOKS['classifier'] );

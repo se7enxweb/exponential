@@ -40,8 +40,9 @@ class expSmartyCacheBlock implements \Smarty\BlockHandler\BlockHandlerInterface
         }
 
         $handler = array_pop( self::$open );
+        // the previous copy instead, when the block was rendered while the database failed (stale-if-error)
         if ( $handler )
-            eZTemplateCacheBlock::store( $handler, $content );
+            $content = eZTemplateCacheBlock::store( $handler, $content );
         return $content;
     }
 
