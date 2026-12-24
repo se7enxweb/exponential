@@ -23,6 +23,7 @@ class expTestReleaseClassStatics implements PHPUnit\Runner\Extension\Extension
                                PHPUnit\Runner\Extension\ParameterCollection $parameters ): void
     {
         $facade->registerSubscriber( new expTestReleaseClassStaticsSubscriber() );
+        $facade->registerSubscriber( new expTestResetDegradedRenderSubscriber() );
     }
 
     /**
@@ -66,3 +67,18 @@ class expTestReleaseClassStaticsSubscriber implements PHPUnit\Event\TestSuite\Fi
             expTestReleaseClassStatics::release( $suite->className() );
     }
 }
+
+/**
+ * After each test: the database errors a test caused (on purpose, or a test without a database) are forgotten, as at
+ * the start of a web request (expDegradedRender, reset hook 'degradedrender'). Otherwise every later test of the run
+ * would render as if the database failed, and no cache would store anything.
+ */
+class expTestResetDegradedRenderSubscriber implements PHPUnit\Event\Test\FinishedSubscriber
+{
+    public function notify( PHPUnit\Event\Test\Finished $event ): void
+    {
+        if ( class_exists( 'expDegradedRender', false ) )
+            expDegradedRender::reset();
+    }
+}
+
