@@ -202,6 +202,9 @@ class eZTemplateCacheBlock
         // meanwhile is the block's expiry as well (lib/ does not need the kernel)
         if ( $content instanceof eZClusterFileFailure && class_exists( 'expCacheUntil' ) )
             self::$cacheUntilScopes[spl_object_id( $cacheHandler )] = expCacheUntil::beginScope();
+        // what store() needs to find the previous copy when the block is rendered while the database fails
+        if ( $content instanceof eZClusterFileFailure )
+            self::$missExpiries[spl_object_id( $cacheHandler )] = array( $ttl, $globalExpiryTime );
         if ( $noted )
         {
             $hit = !( $content instanceof eZClusterFileFailure );
@@ -215,13 +218,28 @@ class eZTemplateCacheBlock
      \static
      Stores the content a cache-block generated; called by the compiled code after the block was not found in the
      cache. Notes the time since handle() and the size for the debug bar's Rendering tab.
+
+     Returns the text the page shows: $cachedText, or, when the block was rendered while the database failed the
+     request, the previous copy of the block if it expired not long ago (expCacheStoreGuard::staleCopy(),
+     [DegradedRenderSettings] StaleIfError). What was rendered then is not stored (the handler's storeCache()).
      */
     static function store( $cacheHandler, $cachedText )
     {
+        $id = spl_object_id( $cacheHandler );
         $cacheHandler->storeCache( self::storeData( self::endCacheUntilScope( $cacheHandler ), $cachedText ) );
         // by the handler handle() returned: a nested block has its own, while the compiled code's $cachePath is shared
         if ( ( !empty( $GLOBALS['eZDebugEnabled'] ) || !empty( $GLOBALS['eZDebugCollect'] ) ) && class_exists( 'expRenderStats' ) )
-            expRenderStats::noteCacheBlockStored( spl_object_id( $cacheHandler ), strlen( (string)$cachedText ) );
+            expRenderStats::noteCacheBlockStored( $id, strlen( (string)$cachedText ) );
+
+        $expiries = isset( self::$missExpiries[$id] ) ? self::$missExpiries[$id] : null;
+        unset( self::$missExpiries[$id] );
+        if ( $expiries !== null && class_exists( 'expCacheStoreGuard' ) )
+        {
+            $stale = expCacheStoreGuard::staleCopy( $cacheHandler, array( 'eZTemplateCacheBlock', 'retrieveContent' ), $expiries[0], $expiries[1] );
+            if ( is_string( $stale ) )
+                return $stale;
+        }
+        return $cachedText;
     }
 
     /**
@@ -511,6 +529,9 @@ class eZTemplateCacheBlock
 
     /** @var array spl_object_id of a handler handle() returned on a miss => the expCacheUntil scope of its block */
     protected static $cacheUntilScopes = array();
+
+    /** @var array spl_object_id of a handler handle() returned on a miss => array( ttl, global expiry ) of its block */
+    protected static $missExpiries = array();
 }
 
 ?>

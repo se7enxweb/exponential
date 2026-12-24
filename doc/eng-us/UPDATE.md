@@ -186,6 +186,13 @@ role-aware HTTP cache now keeps such pages for the time that is left (clear it o
 `settings/override/site.ini.append.php` (the update does not change it). See
 [Pages that expire on time (BC)](bc/6.0/cache-until.md).
 
+**Updating to 6.0.15 or later: no cache entries from a failing database.** What a request renders after the database
+failed it (a statement that timed out, a lost connection) is no longer stored in the caches, and while the database
+fails, a cache-block or view whose previous copy expired less than a day ago is shown from that copy. Nothing to do;
+clear the template compile cache once (`php bin/php/ezcache.php --clear-id=template`). `site.ini
+[DegradedRenderSettings] StoreOnDatabaseError=enabled` restores the old behavior. See
+[No cache entries from a failing database (BC)](bc/6.0/degraded-render-cache.md).
+
 **Updating to 6.0.15 or later: page anchors.** Headings and sections can get ids and `#` links, and a followed link
 stops below the site's header. It is off by default: nothing changes until a siteaccess sets `site.ini
 [PageAnchorSettings] PageAnchors=enabled`. A backport carried in a design extension steps aside by itself. See

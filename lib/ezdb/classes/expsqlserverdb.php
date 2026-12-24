@@ -386,6 +386,7 @@ class expSQLServerDB extends eZDBInterface
     {
         if ( !$this->IsConnected || !$this->Transport )
         {
+            self::noteDegraded( 'a statement ran without a connection' );
             eZDebug::writeError( 'Trying to do a query without being connected to a database!', __CLASS__ );
             return false;
         }
@@ -428,6 +429,7 @@ class expSQLServerDB extends eZDBInterface
                      && !$this->TempTables && expSQLServerDialect::flag( $this->Settings['ReconnectOnLoss'] ) )
                 {
                     $reconnected = true;
+                    self::noteDegraded( 'the connection was lost during the request' );
                     if ( $this->reconnect() )
                     {
                         $prepared = $this->prepareStatement( $sql );

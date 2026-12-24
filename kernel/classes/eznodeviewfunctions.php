@@ -397,7 +397,8 @@ class eZNodeviewfunctions
      * false when it is not stored at all.
      *
      * Not stored: a render that may not be kept ('store' false: the cache said no_cache, or the view cache was
-     * cleared during the render), a view whose template set cache_ttl=0 (no_cache), and a view whose expiry
+     * cleared during the render), a view rendered while the database failed the request (expCacheStoreGuard), a
+     * view whose template set cache_ttl=0 (no_cache), and a view whose expiry
      * ({cache_until()}, cache_expires) has already come. A positive cache_ttl is the lifetime, otherwise
      * $default; an earlier cache_expires shortens it.
      *
@@ -409,6 +410,9 @@ class eZNodeviewfunctions
     static function sharedViewCacheLifetime( $data, $now, $default = 3600 )
     {
         if ( !is_array( $data ) || empty( $data['store'] ) || !isset( $data['content'] ) || !is_array( $data['content'] ) )
+            return false;
+        // a view rendered while the database failed the request may lack parts: never kept (expCacheStoreGuard)
+        if ( class_exists( 'expCacheStoreGuard' ) && !expCacheStoreGuard::allowStore( 'viewcache', 'viewcache', $data['content'] ) )
             return false;
         $result = $data['content'];
         if ( !empty( $result['no_cache'] ) )

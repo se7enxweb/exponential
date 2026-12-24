@@ -53,7 +53,7 @@ class eZDFSFileHandlerDFSBackend implements eZDFSFileHandlerDFSBackendInterface
         $dstFilePath = $this->makeDFSPath( $dstFilePath );
         if ( file_exists( dirname( $dstFilePath ) ) )
         {
-            $ret = copy( $srcFilePath, $dstFilePath );
+            $ret = $this->copyAtomic( $srcFilePath, $dstFilePath );
             if ( $ret )
                 $this->fixPermissions( $dstFilePath );
         }
@@ -87,7 +87,7 @@ class eZDFSFileHandlerDFSBackend implements eZDFSFileHandlerDFSBackendInterface
 
         if ( file_exists( dirname( $dstFilePath ) ) )
         {
-            $ret = copy( $srcFilePath, $dstFilePath );
+            $ret = $this->copyAtomic( $srcFilePath, $dstFilePath );
             if ( $ret )
                 $this->fixPermissions( $dstFilePath );
         }
@@ -356,6 +356,28 @@ class eZDFSFileHandlerDFSBackend implements eZDFSFileHandlerDFSBackendInterface
         }
 
         return touch( $dstFilePath, $originalTimestamp);
+    }
+
+    /**
+     * Copies $srcFilePath to $dstFilePath through a temporary file in the destination's directory that is renamed
+     * into place: a process killed during the copy (or a copy that stops short) never leaves a part of the file
+     * under its name, where the local cache would take it for a complete one.
+     *
+     * @param string $srcFilePath
+     * @param string $dstFilePath
+     * @return bool
+     * @since 6.0.15
+     */
+    protected function copyAtomic( $srcFilePath, $dstFilePath )
+    {
+        $tmpFilePath = dirname( $dstFilePath ) . '/ezfile-tmp.' . md5( $dstFilePath . getmypid() . mt_rand() );
+        if ( !copy( $srcFilePath, $tmpFilePath ) )
+        {
+            if ( file_exists( $tmpFilePath ) )
+                unlink( $tmpFilePath );
+            return false;
+        }
+        return eZFile::rename( $tmpFilePath, $dstFilePath, false, eZFile::CLEAN_ON_FAILURE );
     }
 
     protected function createFile( $filePath, $contents, $atomic = true )

@@ -317,6 +317,7 @@ class expPostgreSQLWireDB extends eZPostgreSQLDB
         {
             if ( !$this->reconnectOnLossEnabled() )
                 return false;
+            self::noteDegraded( 'the connection was lost during the request (' . $state . ')' );
             if ( !$this->reconnect( $this->Profile['label'] . ': a statement failed on the lost connection (' . $state . ')' ) )
                 return false;
             $this->Retries++;

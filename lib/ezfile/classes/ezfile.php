@@ -210,6 +210,9 @@ class eZFile
         if ( $file )
         {
 //             eZDebugSetting::writeNotice( 'ezfile-create', "Created file $filepath", 'eZFile::create' );
+            // A write that stops short (a full disk, a quota) leaves an incomplete file: it is never renamed into
+            // place, so a reader sees the previous file or none, never a part of the new one
+            $complete = true;
             if ( $data )
             {
                 if ( is_resource( $data ) )
@@ -217,14 +220,36 @@ class eZFile
                     // block-copy source $data to new $file in 1MB chunks
                     while ( !feof( $data ) )
                     {
-                        fwrite( $file, fread( $data, 1048576 ) );
+                        $chunk = fread( $data, 1048576 );
+                        if ( $chunk === false )
+                        {
+                            $complete = false;
+                            break;
+                        }
+                        if ( $chunk !== '' && fwrite( $file, $chunk ) !== strlen( $chunk ) )
+                        {
+                            $complete = false;
+                            break;
+                        }
                     }
                     fclose( $data );
                 }
                 else
-                    fwrite( $file, $data );
+                {
+                    $data = (string)$data;
+                    $complete = fwrite( $file, $data ) === strlen( $data );
+                }
             }
+            // what fclose() returns is not checked: a stream wrapper without stream_flush() makes it false on PHP 8.6
             fclose( $file );
+
+            if ( !$complete )
+            {
+                eZDebug::writeError( "Writing $filepath stopped short, the file is not created", __METHOD__ );
+                if ( $atomic && file_exists( $filepath ) )
+                    unlink( $filepath );
+                return false;
+            }
 
             if ( $atomic )
             {

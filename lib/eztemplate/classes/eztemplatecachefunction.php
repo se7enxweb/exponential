@@ -172,7 +172,8 @@ class eZTemplateCacheFunction
 
         $code =
             "\$cacheHandler_{$codePlacementHash} = array_pop( \$cacheBlockHandlerStack_{$codePlacementHash} );\n" .
-            "eZTemplateCacheBlock::store( \$cacheHandler_{$codePlacementHash}, \$cachedText );\n";
+            // the text shown: what was rendered, or the previous copy when it was rendered while the database failed
+            "\$cachedText = eZTemplateCacheBlock::store( \$cacheHandler_{$codePlacementHash}, \$cachedText );\n";
 
         $newNodes[] = eZTemplateNodeTool::createCodePieceNode( $code, array( 'spacing' => 4 ) );
         $newNodes[] = eZTemplateNodeTool::createOutputVariableDecreaseNode( array( 'spacing' => 4 ) );

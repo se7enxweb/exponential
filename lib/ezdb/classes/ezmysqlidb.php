@@ -563,6 +563,7 @@ class eZMySQLiDB extends eZDBInterface
         }
         else
         {
+            self::noteDegraded( 'a statement ran without a connection' );
             eZDebug::writeError( "Trying to do a query without being connected to a database!", __CLASS__ );
         }
 

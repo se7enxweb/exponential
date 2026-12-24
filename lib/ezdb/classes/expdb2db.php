@@ -350,6 +350,7 @@ class expDb2DB extends eZDBInterface
     {
         if ( !$this->IsConnected || !$this->Transport )
         {
+            self::noteDegraded( 'a statement ran without a connection' );
             eZDebug::writeError( 'Trying to do a query without being connected to a database!', __CLASS__ );
             return false;
         }
@@ -378,6 +379,7 @@ class expDb2DB extends eZDBInterface
                  && $dialect::flag( $this->Settings['ReconnectOnLoss'] ) )
             {
                 $reconnected = true;
+                self::noteDegraded( 'the connection was lost during the request' );
                 if ( $this->reconnect() )
                     continue;
                 $error = $this->Transport->error() ?: $error;
