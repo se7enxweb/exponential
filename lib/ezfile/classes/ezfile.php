@@ -240,8 +240,8 @@ class eZFile
                     $complete = fwrite( $file, $data ) === strlen( $data );
                 }
             }
-            if ( !fclose( $file ) )
-                $complete = false;
+            // what fclose() returns is not checked: a stream wrapper without stream_flush() makes it false on PHP 8.6
+            fclose( $file );
 
             if ( !$complete )
             {
