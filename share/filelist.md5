@@ -34,7 +34,7 @@ b7540fdcef018ec86a7185ccc734ac2f  Makefile
 46d7c5927b660b8e28c605d18208b235  README.md
 edc8679bb8f166efb213766609d84034  SECURITY.md
 8025001109447b28cbca68c761ad0c51  autoload.php
-235b68bfcc6b0565c11eea1e1cc7965b  autoload/ezp_kernel.php
+23d88b358989b0de5eb8f8eee30dde0a  autoload/ezp_kernel.php
 4f5aae97c4777e3d9fe309fc409be8d6  benchmarks/classes/ezbenchmark.php
 9c88f2cf9ede23d32cabee36659239f2  benchmarks/classes/ezbenchmarkcase.php
 dbc264cff80d6c4b0b5fd393d1b45297  benchmarks/classes/ezbenchmarkclirunner.php
@@ -3666,7 +3666,7 @@ b2661906876c559f0a805cd1378d55b7  doc/changelogs/4.4/unstable/CHANGELOG-4.4.0bet
 3c780980b22c0994450e0b01f0ca9918  doc/changelogs/6.0/6.0.12.md
 20b7c5140c27148705a8bd11861002ef  doc/changelogs/6.0/6.0.13.md
 ba21ca58f6986ff6840de87589ad6858  doc/changelogs/6.0/6.0.14.md
-a97b3b053b49c500c987e87ca9cf27f3  doc/changelogs/6.0/6.0.15.md
+d5c060d6f4dc21c11efaf9c7fa6cc4fe  doc/changelogs/6.0/6.0.15.md
 62a27cc345f6ef69f2f8bc85123ba051  doc/changelogs/6.0/6.0.2.md
 e170c3ef800c56fbe5d1af34b1041349  doc/changelogs/6.0/6.0.3.md
 377335ec93c70a1ae3abf53e956c2bee  doc/changelogs/6.0/6.0.4.md
@@ -3871,6 +3871,7 @@ c2bffe740a12a7a45e748735a9ff0ed6  doc/eng-us/bc/6.0/love/README.md
 48ba59bb55eaa657110144bf513a5489  doc/eng-us/bc/6.0/lovestack.md
 f054a9274f0d3b50ef6c1d5f52e2dac0  doc/eng-us/bc/6.0/mail-preferences.md
 3d45c53c2a2042c728464efc1b060838  doc/eng-us/bc/6.0/mail-transport-hardening.md
+862811be286eadd17a2588a14b88aef9  doc/eng-us/bc/6.0/member-ezjscore-call.md
 f6a9d147d841d381621bd07436774c95  doc/eng-us/bc/6.0/member-management.md
 abb94091360a905fee43c0792bbf9d39  doc/eng-us/bc/6.0/middle-out-compression.md
 292a9966e43e3be656a9412a26f52841  doc/eng-us/bc/6.0/multi-node-edit.md
@@ -5234,11 +5235,11 @@ b0e45b08b6576733dc2b3495a7f3f6b7  doc/eng-us/examples/ini-settings/ezjscore-ezjs
 894697040acde2d34d2dcc42a89b0934  doc/eng-us/examples/ini-settings/ezjscore-ezjscore/Packer.md
 01eea3361a6f3ced1e2229884c2c1c01  doc/eng-us/examples/ini-settings/ezjscore-ezjscore/README.md
 357ce0b8d5486d0ecaa5aba843497a9c  doc/eng-us/examples/ini-settings/ezjscore-ezjscore/eZJSCore.md
-910ad14625883a328fd0defd6eff2065  doc/eng-us/examples/ini-settings/ezjscore-ezjscore/ezjscServer.md
+e2e3d986b053775d45c23c419ce0a66c  doc/eng-us/examples/ini-settings/ezjscore-ezjscore/ezjscServer.md
 acb0d1e05ee16a3bba16c8e2978c1df4  doc/eng-us/examples/ini-settings/ezjscore-ezjscore/ezjscServer_expdebugbar.md
 3a141d7897f326ceed2bc54119e7931c  doc/eng-us/examples/ini-settings/ezjscore-ezjscore/ezjscServer_expsubitems.md
-f60c2fb6dc4c457eff39b48bd99188b1  doc/eng-us/examples/ini-settings/ezjscore-ezjscore/ezjscServer_ezajaxuploader.md
-37c89b0d49ef65557ebd1890b1268155  doc/eng-us/examples/ini-settings/ezjscore-ezjscore/ezjscServer_ezjsc.md
+c9cc0e24ae983aa418a5aa1f5e907019  doc/eng-us/examples/ini-settings/ezjscore-ezjscore/ezjscServer_ezajaxuploader.md
+828fb53f3a49858016e4392680b5020e  doc/eng-us/examples/ini-settings/ezjscore-ezjscore/ezjscServer_ezjsc.md
 2c099c1cb0c829177687068a5e26bf08  doc/eng-us/examples/ini-settings/ezjscore-ezjscore/ezjscServer_ezjscnode.md
 bf0dfbb3d1b5900aefb5f45efd1e0194  doc/eng-us/examples/ini-settings/ezjscore-ezjscore/ezjscServer_ezjsctemplate.md
 f93e118939721fe60aa9ee4c55c4c0e3  doc/eng-us/examples/ini-settings/ezjscore-ezjscore/ezjscServer_ezpublishingqueue.md
@@ -6699,7 +6700,7 @@ cfe02eeaad7061acafdb5345ff965ce4  doc/eng-us/examples/policies/error.md
 757cd993ffc80806b40b30b902c8073f  doc/eng-us/examples/policies/expimageeditor.md
 e70f328cb5780fa3deb943afdd5bd9f3  doc/eng-us/examples/policies/expworkflow.md
 9144d7efd9e1cd3a30ca18dcb618b4be  doc/eng-us/examples/policies/ezinfo.md
-c4b2020d66ab290b10e11fe8906f6768  doc/eng-us/examples/policies/ezjscore.md
+98d53f63ba89e14ba742a0658aa5e776  doc/eng-us/examples/policies/ezjscore.md
 a38a2809f56141f2e50c63775ea38c90  doc/eng-us/examples/policies/ezoe.md
 b0cf6bed6076e56c69cafd75c491f8a7  doc/eng-us/examples/policies/graphql.md
 d504a2276d957d6bad5038d2c69f55e8  doc/eng-us/examples/policies/infocollector.md
@@ -7700,7 +7701,7 @@ f2a5a38aa054a26eec28886ade18b85c  doc/eng-us/guides/preloading-caches.md
 a18d1933d4f72ad93e278381d78e827f  doc/eng-us/guides/remote-services-and-apps.md
 cf712157689b46d6ffc906a503d24855  doc/eng-us/guides/request-shield.md
 b85ae42d455d4f8a7eb92aade012bacb  doc/eng-us/guides/rest-api-v1-and-v2.md
-cd91a7c1c714e9d97dac609915a069f2  doc/eng-us/guides/roles-and-policies.md
+23abe64ba127c0e9b594b26638eac549  doc/eng-us/guides/roles-and-policies.md
 9db0f1fd0d7b1aa542d56df32da11dac  doc/eng-us/guides/rss-feeds.md
 95673ee9935e9be417754641a1ca13dc  doc/eng-us/guides/sections.md
 b463889508136182598d71961b0464d9  doc/eng-us/guides/security-and-audit.md
@@ -14062,7 +14063,7 @@ e4b062aebe8a7423f62737d5a786a50b  doc/eng-us/standards/patterns/area-extension-e
 3ce930e74c45a71205b731770ed00bb3  doc/eng-us/standards/patterns/area-extension-explayouts.md
 ed17797359df06ce200f4958b3f7d178  doc/eng-us/standards/patterns/area-extension-expquery-translator.md
 638a1d2db2e484bfb1bce8fe57b6574c  doc/eng-us/standards/patterns/area-extension-expqueue.md
-f58ebd32ebd0ec921cdda5262131db49  doc/eng-us/standards/patterns/area-extension-expservices.md
+be3604ee2901ad294e0542e84d643edc  doc/eng-us/standards/patterns/area-extension-expservices.md
 44df4b47ae102da8a2f38b6bdcca3d2d  doc/eng-us/standards/patterns/area-extension-expsite-api.md
 348e998244681d7cb7a28cf309388aa0  doc/eng-us/standards/patterns/area-extension-expsite-app.md
 4ae759e657c9b4c50cb91d0954659921  doc/eng-us/standards/patterns/area-extension-expsite-core.md
@@ -14219,7 +14220,7 @@ fa9c3a0063330326492d2e26107df05b  doc/eng-us/standards/security.md
 965ab8e3c5a29dc3c29e89f7f5a9c31c  doc/eng-us/standards/source-control-and-releases.md
 d36f429bf540bec4d0f02b1a03c8e737  doc/eng-us/standards/testing-and-ci.md
 da415c78bc129f763956051975d39df0  doc/eng-us/standards/web-platform.md
-ce49ed34e42c80bb42436faa6231c914  doc/eng-us/translation-waves.md
+a773b4a6d39a24fcf297ea5b6daddd0b  doc/eng-us/translation-waves.md
 b5d6163edf1cbc5156a229c0c81b18a6  doc/ger-de/.dirnames.json
 c7ae3e71cdde7c033d2304017ac19e05  doc/ger-de/.examples/descriptions/01-command-accesscheck.json
 f77e4834fb4986fb36525405afcd34c1  doc/ger-de/.examples/descriptions/02-command-explogs-file.json
@@ -24663,7 +24664,7 @@ c14434c498b33fd33143ddec39a92283  doc/ger-de/standards/sicherheit.md
 2e72d88a464eb72944b7cc94d0cc2b17  doc/ger-de/standards/tests-und-ci.md
 f1b4a7cf645fcdcd0e1f0c602ecdd3b5  doc/ger-de/standards/versionsverwaltung-und-releases.md
 e7ccb3978c61a327f7b4476323ef77ac  doc/ger-de/standards/webplattform.md
-673f5b438d9af4f8a300e7c780ede622  doc/ger-de/uebersetzungswellen.md
+1d5f6fc2e38545a4987c051428e65732  doc/ger-de/uebersetzungswellen.md
 76f008d3210ea04134eb2cdd97114e19  doc/ger-de/wettbewerb/README.md
 8d3cd5e943f1c380226f1da2ccc1808f  doc/ger-de/wettbewerb/andere-sprachen.md
 2305f3b9ca92652ba7583ceae2a4ec7d  doc/ger-de/wettbewerb/php-cms-und-frameworks.md
@@ -24969,7 +24970,7 @@ d5ed667845e71734d531110d44eb05e2  extension/expservices/classes/expservicetoken.
 3b39e64adbaf280324defb5788f215f7  extension/expservices/classes/expsessionservices.php
 215f669d68feb19964371ea0f77fc3bf  extension/expservices/classes/expsystemservices.php
 0b7b6446faca82fb2f266a39da56174b  extension/expservices/classes/expvelocityservices.php
-a3a320e56e636c86d71f78e1ca3b82a7  extension/expservices/classes/expworkflowservices.php
+80c2116d58bb99a36540b3a71534c038  extension/expservices/classes/expworkflowservices.php
 10ee4dd99c23bce5b342fa0e790cd12f  extension/expservices/classes/media/expattrservicebase.php
 fb8406440d6165864e523b4fa3dc980a  extension/expservices/classes/media/expfileservices.php
 68d2499e91008cf2a58438a1aadf89a9  extension/expservices/classes/media/expimageservices.php
@@ -25042,7 +25043,7 @@ db560ae8ec8e1011cc3180713ef54490  extension/expservices/extension.xml
 187c339ef03fd21551ea8df7363f2065  extension/expservices/settings/design.ini.append.php
 6323a70ff83d0ff383da2b77168aff18  extension/expservices/settings/expportal.ini
 c603e20d47071e24b868a9cfc1221e45  extension/expservices/settings/expservices.ini
-99c62a9904d441f1b3a8fe51ea29d334  extension/expservices/settings/ezjscore.ini.append.php
+2a04614e3d398cc18020dfa168599904  extension/expservices/settings/ezjscore.ini.append.php
 373dcd7dd7638a994d6c3df0fee0a850  extension/expservices/share/db_schema.dba
 69b2573111b55f50398ba0fd31ab2e41  extension/expservices/sql/mysql/schema.sql
 08e40274a6363a7b3807a6831af1f3f8  extension/expservices/sql/postgresql/schema.sql
@@ -25517,7 +25518,7 @@ e9d30140fbd42f2815532e7daf033609  extension/ezformtoken/README.rst
 d5afc55f60c268bd17b2e7b1602b2bd7  extension/ezformtoken/extension.xml
 d026b4b6493a2fbdafad45ce440bcce2  extension/ezformtoken/settings/debug.ini.append.php
 904cefcac39deefdc471b89751b82a85  extension/ezformtoken/settings/site.ini.append.php
-1f2c7ff59c54ba01372c0945673b24bd  extension/ezjscore/CHANGELOG
+7e4ffcfb49394fbf93f4ed053173d72c  extension/ezjscore/CHANGELOG
 0636e73ff0215e8d672dc4c32c317bb3  extension/ezjscore/LICENSE
 d41d8cd98f00b204e9800998ecf8427e  extension/ezjscore/README
 7990697ef6973d796164853626de310f  extension/ezjscore/autoloads/ezjscaccesstemplatefunctions.php
@@ -25525,8 +25526,8 @@ d41d8cd98f00b204e9800998ecf8427e  extension/ezjscore/README
 059c6aeac72f741f729d51dd7c2fe0c0  extension/ezjscore/autoloads/ezjscpackertemplatefunctions.php
 eb4821be993923e989e8e373f47ed141  extension/ezjscore/autoloads/eztemplateautoload.php
 085f0c74fcd47634d69afe00cb78f6e3  extension/ezjscore/classes/ajaxuploader/ezpajaxuploaderhandlerinterface.php
-de0f7b4808cdb175c7e8d387a1ef9869  extension/ezjscore/classes/ajaxuploader/ezprelationajaxuploader.php
-60250f0b9bafe2588d91d0ac69ddbcfd  extension/ezjscore/classes/ajaxuploader/ezprelationlistajaxuploader.php
+f8016a0d147e70b8062bea20dbf5a033  extension/ezjscore/classes/ajaxuploader/ezprelationajaxuploader.php
+b4bfad8b2ca1ede89f1ebac2864da828  extension/ezjscore/classes/ajaxuploader/ezprelationlistajaxuploader.php
 27a2399e397ef639a0d4ec357e4648c8  extension/ezjscore/classes/ezjscajaxcontent.php
 086708e7b7c35ad13cbd799aba3cfbbf  extension/ezjscore/classes/ezjsccachemanager.php
 8fa24023960ca540de1c6f051f8f6973  extension/ezjscore/classes/ezjsccssoptimizer.php
@@ -25537,8 +25538,8 @@ b1fc3cc2d0e269bfc038591848077e6a  extension/ezjscore/classes/ezjscserverfunction
 181268324bae7e7ed4ee9fd1c3df39b0  extension/ezjscore/classes/ezjscserverfunctionsjs.php
 b61b8ef29eeb39f6f37731393ecd1059  extension/ezjscore/classes/ezjscserverfunctionsnode.php
 aa0fde4917fb3abe16a75cb3f1c71817  extension/ezjscore/classes/ezjscserverfunctionspublishingqueue.php
-1d3326b794bedf541990982a48225000  extension/ezjscore/classes/ezjscserverrouter.php
-e3c85533c953971ac77582a96f161c26  extension/ezjscore/classes/runnable/views/ezjscore/call.php
+ec9ad7cff8a0123fa40830c3adbbcc96  extension/ezjscore/classes/ezjscserverrouter.php
+970ea686cd58f5e45fb53135599efbf3  extension/ezjscore/classes/runnable/views/ezjscore/call.php
 2ba6dd2c3fd90f468906864def9aa167  extension/ezjscore/classes/runnable/views/ezjscore/hello.php
 80d5077bd0daa2c37eec06ec49821ce9  extension/ezjscore/classes/runnable/views/ezjscore/run.php
 e508de5f04fd71f04d1d4ce30045b933  extension/ezjscore/design/standard/javascript/LICENSE-jquery-migrate.txt
@@ -25562,7 +25563,7 @@ f8ef528613a2c84fbffb7ae5bf65437d  extension/ezjscore/modules/ezjscore/module.php
 eed35dfec723848e2735ca9320288107  extension/ezjscore/modules/ezjscore/run.php
 cd79b07cce2bbd4e295736ff7c4d9bea  extension/ezjscore/settings/design.ini.append.php
 8db36481e5d6f0b49507c6531cc3639c  extension/ezjscore/settings/ezfind.ini.append.php
-f8d0431cefb8324d96095c6da4756d51  extension/ezjscore/settings/ezjscore.ini
+146532478ebb23985d62021035c2f8e1  extension/ezjscore/settings/ezjscore.ini
 a13eb1cb59361c9f259aa92f7a3b995b  extension/ezjscore/settings/module.ini.append.php
 6e26cbc62f8879008cd08f31618c3043  extension/ezjscore/settings/rad.ini.append.php
 19d8d99d2c6b702dc9cfdcc2a6fd244e  extension/ezjscore/settings/site.ini.append.php
@@ -25739,7 +25740,7 @@ f4b3ef5b0f67e7c9f3a335cb68e01e63  extension/ezoe/classes/expoetinymce3engine.php
 f0f97b7e9cea01b2574156117abcfbe3  extension/ezoe/classes/expoetinymce8engine.php
 d3a6515a6e926d192ddbbbdb5c8228e7  extension/ezoe/classes/expoeurlexception.php
 ad1d9e024e1722de5996585ac3148fda  extension/ezoe/classes/expoeurlfetcher.php
-e9d6e08d4671a9f6ff95e50d4d350302  extension/ezoe/classes/ezoeserverfunctions.php
+5ecc06a8821da67636db405c5fb89e3f  extension/ezoe/classes/ezoeserverfunctions.php
 98f19cad31fa30e8db390293bea76904  extension/ezoe/classes/runnable/views/ezoe/dialog.php
 ea437e7be02cdf619991e0632c319cc0  extension/ezoe/classes/runnable/views/ezoe/embed_view.php
 681c052ee9f666c32ace9864641c503d  extension/ezoe/classes/runnable/views/ezoe/load.php
@@ -26205,7 +26206,7 @@ ee93a1db21ef9f92cc86476737275ba3  extension/ezoe/modules/ezoe/relations.php
 ddbd8bb6073d636e28f3a13a50dc0b05  extension/ezoe/settings/content.ini.append.php
 0d9ca8185059a2156f5f03e2ff6c8d6f  extension/ezoe/settings/debugbar.ini.append.php
 0ea023f7c14946314bd9378e2d852bbb  extension/ezoe/settings/design.ini.append.php
-fb62ab1a4f8fd741f07e8d2094e2c6df  extension/ezoe/settings/ezjscore.ini.append.php
+d785e15a78953a73210bfc8d6612cd45  extension/ezoe/settings/ezjscore.ini.append.php
 98ce606513ef738ce8ff4775643d8d91  extension/ezoe/settings/ezoe.ini
 9319f1ac3f64704e50b2256afa058b92  extension/ezoe/settings/ezoe_attributes.ini
 f3cc73ac008d6dbc08c5be61fac64520  extension/ezoe/settings/ezxml.ini.append.php
@@ -26335,7 +26336,7 @@ b377db5b5ab19edd60b1559cec33b61b  kernel/classes/api/expapioperationeventprovide
 41700b8aa041a0fd691ee711ed82c2fd  kernel/classes/api/expapioperationprovider.php
 a113b8595eb6cdbe6df38da3ce135e2c  kernel/classes/api/expapiproblem.php
 dc9b8b5fcb15eea42b27934e259a672d  kernel/classes/api/ezjscore/expapiezjscorebridge.php
-7e2aa7406e3b47e5550fae25ea00af9a  kernel/classes/api/ezjscore/expapiezjscoreinventory.php
+74ac68a27cd59c35609f66e88ae4ba8b  kernel/classes/api/ezjscore/expapiezjscoreinventory.php
 2ccb6de477fe027ea04ac3de2f6d4e55  kernel/classes/api/ezjscore/expapiezjscoreschemas.php
 4bfaea2e407e437ee6c7787c2ecc50dc  kernel/classes/api/ezjscore/expapifunction.php
 3085bf37995a441ee922c5063f523476  kernel/classes/api/rest/expapioperationrestcontroller.php
@@ -26650,7 +26651,7 @@ e38a7708accf924a0339e8af773e36ef  kernel/classes/expcontentobjectactions.php
 421faae3619d42ae540ca6989516e566  kernel/classes/expdatatypeinventory.php
 b7ec59bb6abf71de32133230f3aee695  kernel/classes/expdemomode.php
 a9741884137525706fd62ba0107c030a  kernel/classes/expdependencyorder.php
-bef11634f62efdebc69d62ec8778d0d3  kernel/classes/expeditorpolicies.php
+1b36c49ec9b2598b66a1daba154826ad  kernel/classes/expeditorpolicies.php
 c04f469f0b649830344878219a4d50c3  kernel/classes/experrorheaderlist.php
 7470cb9344c2937fae7d8ac41fb7186f  kernel/classes/expextensioncatalogue.php
 95d110ddd4ec5f9f668e39123c93df3b  kernel/classes/expextensionchangeplan.php
@@ -26674,6 +26675,7 @@ dc5941ee663454a06845a8ee18bda97e  kernel/classes/explinkcheck.php
 0e7f961116e0722f10ded1ecd4ccdd35  kernel/classes/explovestack.php
 ef6cb5a7dce04db68d46316fb119f31f  kernel/classes/expmaintenance.php
 33cc85b93a8d82398aa5c08ad830cb3c  kernel/classes/expmanagedconfiguration.php
+b98366817d54195276362f49be8aa525  kernel/classes/expmemberezjscorecall.php
 d80536b118335fd846908026045f1669  kernel/classes/expmembermanagement.php
 965ac362303065fc0fbdc3ea90bfa8d1  kernel/classes/expnamepatternresolverinterface.php
 19b0dc5db2b6505b2e5ec4a04ee82589  kernel/classes/expnodequickpick.php
@@ -27399,6 +27401,7 @@ a12f73e377039f5765628fb412d8e2b3  kernel/classes/upgrade/steps/expupgradestephel
 636a0578270c61cc1ad48e82db857280  kernel/classes/upgrade/steps/expupgradesteplibrariesinstall.php
 9a9fc2539b5b36ea0454c4fcfa2c660f  kernel/classes/upgrade/steps/expupgradesteplibrariesupdate.php
 3aac35c10fb1cd8cc89fc9998a6ca34c  kernel/classes/upgrade/steps/expupgradestepmailpreferencetables.php
+3418fa51b5b6d596c7959bf27ccf3a48  kernel/classes/upgrade/steps/expupgradestepmemberezjscorecall.php
 09eafe6e4474e8a26bdffa1ab5014440  kernel/classes/upgrade/steps/expupgradestepmembermanagement.php
 727744fda343cf1ac9b6d303fef91f16  kernel/classes/upgrade/steps/expupgradestepmigrationdeploytables.php
 ccdb9dabcb0e26218c1b322dc3eb2bd1  kernel/classes/upgrade/steps/expupgradestepmigrationrecordingtables.php
@@ -28730,7 +28733,7 @@ f845266b9343fa9cd8b95eddac15620f  kernel/setup/settingsextension.php
 e1f1e3367eaa39f82acad5c70b42286e  kernel/setup/setupmenu.php
 fe14b77184ccbafe5fdbd76a0bea9428  kernel/setup/sitedata.php
 72be9314636b1a293c5be6efa675cd04  kernel/setup/staticcachestream.php
-c1e5e749051efacffa88537c66d2fc4a  kernel/setup/steps/ezstep_create_sites.php
+174802c63f223f70d31093af67c60449  kernel/setup/steps/ezstep_create_sites.php
 df68e5e07841432d9e6e51b23e5ae234  kernel/setup/steps/ezstep_data.php
 e8b7dc36bcb54bcc32a3e483c4e1ecdc  kernel/setup/steps/ezstep_database_choice.php
 b8dc42a702c3dba1f852d8706fa5ae14  kernel/setup/steps/ezstep_database_init.php
@@ -28976,7 +28979,7 @@ b049d743765da36d20bc366807a9ead2  lib/ezdb/classes/ezdbquerycache.php
 f23bc6203fe8986719ddb0ba848d9cb6  lib/ezdb/classes/ezmysqlcharset.php
 865a294aaa8ab5a61012c9920b5493ac  lib/ezdb/classes/ezmysqlidb.php
 1294af6ed556779b6624f3decf5476d4  lib/ezdb/classes/eznulldb.php
-0823d95a5d62d20013f612b3f66815f4  lib/ezdb/classes/ezpostgresqldb.php
+27d043a2142aa5b1bab02f0e5a1146a0  lib/ezdb/classes/ezpostgresqldb.php
 2bd6a83efe655951f798c95312dec4bf  lib/ezdb/classes/ezsqlite3db.php
 8de2833250fe99e27233516b9af41c27  lib/ezdbschema/classes/expclickhouseschema.php
 a1148e1a871658c38a4db6cf518b76e8  lib/ezdbschema/classes/expmonetdbschema.php
@@ -29691,7 +29694,7 @@ af0b62d748bba41c371d96991d3aea96  settings/transfer.ini
 c80250dec48448bcda0865588dfc740c  settings/twig.ini
 074de6a07b41cfcc25307f4e9156daa6  settings/uiswitch.ini
 f23fe66b3019c3e623ade3854c3af1c5  settings/units.ini
-c9040a14cc984ae03cd8d1ed6fb3d5a0  settings/upgrade.ini
+d18066c0d4642ba0efa94a79b8765a5d  settings/upgrade.ini
 a053b7b38c86a24626be0de5c4370c9c  settings/upload.ini
 afcfaf8a2c01707a9cd2d9376fbd85d0  settings/velocity.ini
 99ba14e3ae84b81321aa9670447764e8  settings/viewcache.ini
@@ -31283,7 +31286,7 @@ eda365ac165f53e660be5a5b22b050ab  tests/tests/extension/expservices/content/expV
 42a9efc3528a142dc3d02c1c60151f09  tests/tests/extension/expservices/core/expApiTokenTest.php
 f937c8a01d9ac6e6896f6225a93a2bf2  tests/tests/extension/expservices/core/expIniCacheServicesTest.php
 a12bfe19be4d9372406d7eb9bbaf3e43  tests/tests/extension/expservices/core/expServiceBaseTest.php
-7731da6b701f70897fef89e9ddaf66b1  tests/tests/extension/expservices/core/expServicesCatalogTest.php
+34baecca536824a4a98e1cdc3c6544ab  tests/tests/extension/expservices/core/expServicesCatalogTest.php
 d30b0fb5f4d3ca8977bde22399233db1  tests/tests/extension/expservices/core/expServicesCoreTestCase.php
 afbb513a3aa0cfc1c66f1c614e72e526  tests/tests/extension/expservices/core/expSessionSystemServicesTest.php
 54a9642d1374adac3a2dfe45237a6233  tests/tests/extension/expservices/core/expSystemDomainsServicesTest.php
@@ -31765,7 +31768,7 @@ e186189281a47a45cd355cd745efea67  tests/tests/kernel/classes/expDataTypeInventor
 d799b0ec6413d0ea5103e0cdc9bb39c1  tests/tests/kernel/classes/expDataTypeIsAvailableTest.php
 25524ef249a7dba791fc1d0c12913162  tests/tests/kernel/classes/expDebugReportSharedCacheTest.php
 fb3dc9bf9a9386f3ddad688e6f711fda  tests/tests/kernel/classes/expDependencyOrderTest.php
-864dac10964c6779c8cdff519f44b343  tests/tests/kernel/classes/expEditorPoliciesTest.php
+920d11022d04ad648f187ee624409384  tests/tests/kernel/classes/expEditorPoliciesTest.php
 bc101de3faa3eadc41f6585f92d263bf  tests/tests/kernel/classes/expEntryScriptRenameRulesTest.php
 f4ec99026acb00f655dc8cfbeacbeb61  tests/tests/kernel/classes/expHtaccessLiteSpeedNoAbortTest.php
 7a1051029cd7e73569dbc3c1413e3a2f  tests/tests/kernel/classes/expImageUploadValidatorTest.php
@@ -31780,6 +31783,7 @@ eb5ede2f1f22091144e17b8eab5ab340  tests/tests/kernel/classes/expLoveStackCheckTe
 39155d63b7181ecef4415f2cfeafe3dc  tests/tests/kernel/classes/expLoveStackFixture.php
 bb087ff368d3ec9232bb91f42e56da4a  tests/tests/kernel/classes/expLoveStackMigrateTest.php
 b6fb3eef1ef18a9c5a6b7ae4c671681c  tests/tests/kernel/classes/expManagedConfigurationTest.php
+0ebf210c2b3bf701452a15bb059a6093  tests/tests/kernel/classes/expMemberEzjscoreCallTest.php
 d7b0029b7be937a0d7a34cd5f7fd8d99  tests/tests/kernel/classes/expMemberManagementTest.php
 fa4be235087e08f315c772b37b91af33  tests/tests/kernel/classes/expNodeQuickPickTest.php
 db6adf853cd2bd4b62fa94a3f5524555  tests/tests/kernel/classes/expOwnRequestsSignedForTheShieldTest.php
@@ -34262,6 +34266,8 @@ dfffb445b7cfbeb1fd8f4d3c54990360  kernel/private/rest/classes/status/oauth_json.
 2d9df568194202c98306c9d132220faf  tests/tests/kernel/private/oauth/expOAuthOpenIDConnectTest.php
 25ff0e85164f6985eafdc9240eb547b9  tests/tests/lib/ezutils/eZINIInstanceReentryTest.php
 fe1697b58c4625f2d4b3d55c0bbf2a01  tests/tests/kernel/classes/datatable/expKernelTableSchemaSettleTest.php
-8d3d48bbdf27354693edcfbd5f8ea3e1  doc/changelogs/6.0/unreleased/fix-ezoe-browse-sort-and-workflow-group.md
-308f8497df5108cc05061ace8a9ff23e  tests/tests/extension/ezjscore/ezjscServerGroupsAreUniqueTest.php
-151202f6b6af0a804e058871ee75ab48  tests/tests/extension/ezoe/ezoeBrowseSortByTest.php
+e5cd4ce8734c4e8079f9f8aee51c10c9  tests/tests/lib/ezdb/eZPostgreSQLDBSingleStatementLiveTest.php
+b677ec4d4834e653b2de28f88f60f752  tests/tests/lib/ezdb/eZPostgreSQLDBSingleStatementTest.php
+29fadf9c14ab24b93a472f963f2fbb41  doc/changelogs/6.0/unreleased/fix-ezjscore-call-access.md
+aedeb063cccdac8b289b3bb79708ba9b  tests/tests/extension/ezjscore/ezjscServerRouterDeclaredFunctionTest.php
+122380e2b431ff3e0fb1687d00a32f92  tests/tests/extension/ezjscore/ezjscServerShippedPoliciesTest.php

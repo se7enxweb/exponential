@@ -50,6 +50,18 @@ class ezjscServerRouter
      */
     const LEGACY_CALL_SEPARATOR = '@SEPERATOR$';
 
+    /**
+     * ezjscore/call/<calls>/stream/<interval>: the shortest interval between two rounds of the calls, in
+     * milliseconds (a smaller or missing interval is raised to it), and how long one stream runs at most, in seconds.
+     */
+    const STREAM_MIN_INTERVAL = 1000;
+    const STREAM_MAX_DURATION = 29;
+
+    /**
+     * Public static methods a server function class has for the router itself, never called as a server function.
+     */
+    const NOT_CALLABLE = array( 'getcachetime' );
+
     protected $className = null;
     protected $functionName = null;
     protected $functionArguments = array();
@@ -115,6 +127,13 @@ class ezjscServerRouter
                     $permissionFunctions = false;
                 $requirePolicy = $requirePolicy === 'enabled';
            }
+
+           // PublicFunctions[]: functions of the group that Functions[] does not apply to (public data such as
+           // the translations of a script, which the packer also generates for visitors without the policy)
+           if ( $permissionFunctions !== false
+             && $ezjscoreIni->hasVariable( 'ezjscServer_' . $callClassName, 'PublicFunctions' )
+             && in_array( $functionName, (array)$ezjscoreIni->variable( 'ezjscServer_' . $callClassName, 'PublicFunctions' ), true ) )
+                $permissionFunctions = false;
 
            // check permissions
            if ( $ezjscoreIni->hasVariable( 'ezjscServer_' . $callClassName, 'PermissionPrFunction' ) )
@@ -258,6 +277,15 @@ class ezjscServerRouter
     /**
      * Checks if function actually exits on the requested ezjscServerFunctions
      *
+     * A server function is a public static method declared by the configured class itself (or by a trait it uses).
+     * A public static method it inherits, such as a helper of a base class, is not one, and neither is
+     * getCacheTime(), which the router and the packer ask for themselves. The services of expservices
+     * (expServiceBase) are the methods their class declares in its $services list, which
+     * expServiceBase::invoke() enforces.
+     *
+     * @param string $className
+     * @param string $functionName
+     * @param bool $isTemplateFunction
      * @return bool
      */
     public static function staticHasFunction( $className, $functionName, $isTemplateFunction = false )
@@ -266,10 +294,76 @@ class ezjscServerRouter
         {
             return true;//@todo: find a way to look for templates
         }
-        else
+        if ( !is_string( $className ) || !is_string( $functionName ) || $functionName === '' || !class_exists( $className ) )
         {
-            return is_callable( array( $className, $functionName ) );
+            return false;
         }
+        if ( in_array( strtolower( $functionName ), self::NOT_CALLABLE, true ) )
+        {
+            return false;
+        }
+        if ( class_exists( 'expServiceBase' ) && is_subclass_of( $className, 'expServiceBase' ) )
+        {
+            return isset( $className::$services ) && is_array( $className::$services )
+                && isset( $className::$services[$functionName] ) && is_callable( array( $className, $functionName ) );
+        }
+        try
+        {
+            $class = new ReflectionClass( $className );
+            if ( !$class->hasMethod( $functionName ) )
+            {
+                return false;
+            }
+            $method = $class->getMethod( $functionName );
+        }
+        catch ( ReflectionException $e )
+        {
+            return false;
+        }
+        return $method->isPublic() && $method->isStatic() && !$method->isAbstract()
+            && $method->getDeclaringClass()->getName() === $class->getName();
+    }
+
+    /**
+     * The interval between two rounds of a stream (ezjscore/call/<calls>/stream/<interval>), in milliseconds: the
+     * requested one when it is a number from STREAM_MIN_INTERVAL to the whole STREAM_MAX_DURATION, else
+     * STREAM_MIN_INTERVAL (a smaller one or none) or STREAM_MAX_DURATION (a larger one).
+     *
+     * @param mixed $requested
+     * @return int
+     */
+    public static function streamInterval( $requested )
+    {
+        if ( !is_numeric( $requested ) || (float)$requested < self::STREAM_MIN_INTERVAL )
+        {
+            return self::STREAM_MIN_INTERVAL;
+        }
+        return (int)min( (float)$requested, self::STREAM_MAX_DURATION * 1000 );
+    }
+
+    /**
+     * How many rounds a stream with this interval runs at most: as many as fit into STREAM_MAX_DURATION.
+     *
+     * @param int $interval milliseconds, as streamInterval() returns it
+     * @return int
+     */
+    public static function streamRounds( $interval )
+    {
+        $interval = max( self::STREAM_MIN_INTERVAL, (int)$interval );
+        return max( 1, (int)floor( self::STREAM_MAX_DURATION * 1000 / $interval ) );
+    }
+
+    /**
+     * Whether the current user may open a stream: a registered (signed-in) user only. A stream repeats every call
+     * of the request for up to STREAM_MAX_DURATION seconds on one connection.
+     *
+     * @param eZUser|null $user null for the current user
+     * @return bool
+     */
+    public static function canStream( $user = null )
+    {
+        $user = $user ?: eZUser::currentUser();
+        return $user instanceof eZUser && $user->isRegistered();
     }
 
     /**

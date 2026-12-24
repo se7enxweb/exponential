@@ -269,6 +269,48 @@ class expEditorPoliciesTest extends PHPUnit\Framework\TestCase
         $this->assertContains( 'edit', $plan['add'] );
     }
 
+    /**
+     * ezjscore/call with the function lists of the editing (ezjscnode, ezajaxuploader, ezoe, ...): nothing for a role
+     * that holds ezjscore/call without limitations (the site packages' Editor) or whose Member role does; every list
+     * for the base data's Editor (plain_site); only the missing names next to a limited policy.
+     */
+    public function testCallFunctionListsForTheEditing()
+    {
+        $modules = array( 'content', 'ezjscore', 'ezoe', 'tags' );
+        $all = array( 'ezjscnode', 'ezajaxuploader', 'ezoe', 'ezautosave', 'ezjsctags', 'ezjsctagschildren' );
+        $this->assertSame( array(), expEditorPolicies::callFunctionPlan( self::packageEditor(), $modules ) );
+        $this->assertSame( array(), expEditorPolicies::callFunctionPlan( self::policies( array( 'content/*', 'user/login' ) ), $modules, self::packageMember() ) );
+        $this->assertSame( array(), expEditorPolicies::callFunctionPlan( self::policies( array( '*/*' ) ), $modules ) );
+        $this->assertSame( array(), expEditorPolicies::callFunctionPlan( self::policies( array( 'ezjscore/*' ) ), $modules ) );
+
+        $baseData = self::policies( array( 'content/*', 'user/login', 'ezoe/*', 'uiswitch/language' ) );
+        $this->assertSame( $all, expEditorPolicies::callFunctionPlan( $baseData, $modules ) );
+        // a list only where its module exists
+        $this->assertSame( array( 'ezjscnode', 'ezajaxuploader', 'ezautosave' ), expEditorPolicies::callFunctionPlan( $baseData, array( 'content', 'ezjscore' ) ) );
+
+        $limited = array_merge( $baseData, array( array( 'module' => 'ezjscore', 'function' => 'call', 'limited' => true,
+                                                         'limitations' => array( 'FunctionList' => array( 'ezjscnode', 'ezoe' ) ) ) ) );
+        $this->assertSame( array( 'ezajaxuploader', 'ezautosave', 'ezjsctags', 'ezjsctagschildren' ), expEditorPolicies::callFunctionPlan( $limited, $modules ) );
+        // a Member role limited the same way counts too
+        $this->assertSame( array( 'ezautosave', 'ezjsctags', 'ezjsctagschildren' ),
+                           expEditorPolicies::callFunctionPlan( $limited, $modules, array( array( 'module' => 'ezjscore', 'function' => 'call', 'limited' => true,
+                                                                                                  'limitations' => array( 'FunctionList' => array( 'ezajaxuploader' ) ) ) ) ) );
+        // a policy with another limitation is the site's choice and grants nothing here
+        $other = array_merge( $baseData, array( array( 'module' => 'ezjscore', 'function' => 'call', 'limited' => true,
+                                                       'limitations' => array( 'SiteAccess' => array( '1' ) ) ) ) );
+        $this->assertSame( $all, expEditorPolicies::callFunctionPlan( $other, $modules ) );
+
+        foreach ( expEditorPolicies::callFunctionDefinitions() as $definition )
+            $this->assertNotSame( '', $definition['reason'] );
+    }
+
+    /** The setup step and the upgrade step add the lists through completeClassesAndDuplicates(). */
+    public function testCallFunctionListsAreAddedWithTheClassSets()
+    {
+        $code = (string)file_get_contents( dirname( __DIR__, 4 ) . '/kernel/classes/expeditorpolicies.php' );
+        $this->assertMatchesRegularExpression( '/function completeClassesAndDuplicates[\s\S]*callFunctionPlan\([\s\S]*appendPolicy\( \'ezjscore\', \'call\', array\( \'FunctionList\' => \$calls \) \)/', $code );
+    }
+
     public function testDefinitionsAreUniqueAndExplained()
     {
         $seen = array();

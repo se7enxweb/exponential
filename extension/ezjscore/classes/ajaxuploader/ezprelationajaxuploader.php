@@ -30,7 +30,7 @@ class ezpRelationAjaxUploader extends ezpRelationListAjaxUploader
         {
             return false;
         }
-        return true;
+        return $this->canEditTarget();
     }
 
 }

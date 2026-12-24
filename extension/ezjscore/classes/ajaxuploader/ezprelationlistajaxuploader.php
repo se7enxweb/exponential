@@ -59,6 +59,10 @@ class ezpRelationListAjaxUploader implements ezpAjaxUploaderHandlerInterface
         {
             return false;
         }
+        if ( !$this->canEditTarget() )
+        {
+            return false;
+        }
         $ini = eZINI::instance( 'upload.ini' );
         $uploadableClassList = $ini->variable( 'CreateSettings', 'MimeClassMap' );
         $uploadableClassList[] = $ini->variable( 'CreateSettings', 'DefaultClass' );
@@ -71,6 +75,45 @@ class ezpRelationListAjaxUploader implements ezpAjaxUploaderHandlerInterface
         }
         return true;
     }
+    /**
+     * Whether the current user edits the draft the attribute belongs to: a draft (or internal draft) of its own,
+     * of an object it may edit (eZContentObject::editAccess(), the check of content/edit). Asked before an
+     * uploaded file is stored, so nobody can fill the storage through an attribute of somebody else's object.
+     *
+     * @return bool
+     */
+    protected function canEditTarget()
+    {
+        $object = $this->attribute->attribute( 'object' );
+        if ( !$object instanceof eZContentObject )
+        {
+            return false;
+        }
+        $version = $object->version( (int)$this->attribute->attribute( 'version' ) );
+        if ( !$version instanceof eZContentObjectVersion )
+        {
+            return false;
+        }
+        $status = (int)$version->attribute( 'status' );
+        if ( $status !== eZContentObjectVersion::STATUS_DRAFT && $status !== eZContentObjectVersion::STATUS_INTERNAL_DRAFT )
+        {
+            return false;
+        }
+        if ( (int)$version->attribute( 'creator_id' ) !== $this->currentUserID() )
+        {
+            return false;
+        }
+        return method_exists( $object, 'editAccess' ) ? (bool)$object->editAccess( $version ) : (bool)$object->canEdit();
+    }
+
+    /**
+     * @return int the current user
+     */
+    protected function currentUserID()
+    {
+        return (int)eZUser::currentUserID();
+    }
+
     /**
      * Returns infos on the uploaded file
      *

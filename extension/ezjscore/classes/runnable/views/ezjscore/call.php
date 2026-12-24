@@ -192,23 +192,26 @@ class Call extends \Exponential\Runnable\ModuleView
 
         $callFnListCount = count( $callFnList ) -1;
 
+        // A stream repeats every call of the request on one connection: only for a signed-in user, at most once a
+        // second and for at most 29 seconds (ezjscServerRouter::STREAM_*)
+        $streamGuard = method_exists( '\ezjscServerRouter', 'canStream' );
+        if ( $callType === 'stream' && $streamGuard && !\ezjscServerRouter::canStream() )
+        {
+            header( $_SERVER['SERVER_PROTOCOL'] . ' 403 Forbidden' );
+            $response = array( 'error_text' => 'Access denied', 'content' => '' );
+            echo \ezjscAjaxContent::autoEncode( $response, $contentType );
+            \eZExecution::cleanExit();
+            return $this->viewResult( isset( $Result ) ? $Result : null, null );
+        }
+
         // do calls
         if ( $callType === 'stream' )
         {
-            if ( isset( $Params['interval'] )
-              && is_numeric( $Params['interval'] )
-              && $Params['interval'] > 49 )
-            {
-                // intervall in milliseconds, minimum is 0.05 seconds
-                $callInterval = $Params['interval'] * 1000;
-            } 
-            else
-            {
-                // default interval is every 0.5 seconds
-                $callInterval = 500 * 1000;
-            }
+            $intervalMs = $streamGuard ? \ezjscServerRouter::streamInterval( isset( $Params['interval'] ) ? $Params['interval'] : null ) : 1000;
+            $callInterval = $intervalMs * 1000;
+            $rounds = $streamGuard ? \ezjscServerRouter::streamRounds( $intervalMs ) : 29;
 
-            $endTime = time() + 29;
+            $endTime = time() + ( $streamGuard ? \ezjscServerRouter::STREAM_MAX_DURATION : 29 );
             while ( @ob_end_clean() );
             // flush 256 bytes first to force IE to not buffer the stream
             if ( strpos( \eZSys::serverVariable( 'HTTP_USER_AGENT' ), 'MSIE' ) !== false )
@@ -220,11 +223,12 @@ class Call extends \Exponential\Runnable\ModuleView
                 echo "                                                  \n";
             }
             // set_time_limit(65);
-            while( time() < $endTime )
+            while( $rounds-- > 0 && time() < $endTime )
             {
                 echo $streamSeparator . implode( $callSeparator, expModuleViewEzjscoreCallMultipleServerCalls( $callFnList, $contentType ) );
                 flush();
-                usleep( $callInterval );
+                if ( $rounds > 0 )
+                    usleep( $callInterval );
             }
         }
         else

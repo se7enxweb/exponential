@@ -219,6 +219,83 @@ class eZPostgreSQLDB extends eZDBInterface
         return $value;
     }
 
+    /**
+     * Sends one statement on $connection and returns its result (false on failure, with the warning PHP gives).
+     *
+     * Through the extended query protocol (pg_query_params() without parameters): the server parses the text as one
+     * statement and refuses a text with several ("cannot insert multiple commands into a prepared statement",
+     * SQLSTATE 42601), so a value that got into a statement unescaped cannot add a statement of its own (an UPDATE
+     * after a SELECT). Transactions, LOCK, SET, DDL and dollar-quoted function bodies are single statements and run
+     * there as well. Only a text without any ";" (so one statement in any case) that holds a parameter placeholder
+     * ($1 ...), which the extended protocol would read as a parameter that was not given, goes through the simple
+     * protocol (pg_query()) as before. A script of several statements is sent with queryScript().
+     *
+     * @param resource|object $connection
+     * @param string $sql
+     * @return resource|object|false
+     * @since 6.0.15
+     */
+    protected function sendStatement( $connection, $sql )
+    {
+        if ( self::needsSimpleProtocol( $sql ) )
+            return pg_query( $connection, $sql );
+        return pg_query_params( $connection, $sql, array() );
+    }
+
+    /**
+     * Whether a statement goes through the simple query protocol (see sendStatement()): it holds something the
+     * extended protocol reads as a parameter placeholder ($1, $2 ...; also inside a string, where it would be
+     * harmless, as no SQL is parsed here) and no ";" apart from trailing ones, so it cannot be more than one statement.
+     *
+     * @param string $sql
+     * @return bool
+     * @since 6.0.15
+     */
+    public static function needsSimpleProtocol( $sql )
+    {
+        $sql = rtrim( (string)$sql, " \t\r\n;" );
+        return strpos( $sql, ';' ) === false && preg_match( '/\$[0-9]/', $sql ) === 1;
+    }
+
+    /**
+     * Runs a script of several statements separated by ";" in one call, through the simple query protocol, on the
+     * primary. For SQL the code itself carries (an upgrade or schema script), never for a statement built from a
+     * request: query() and arrayQuery() run one statement only. The statements run in one implicit transaction
+     * unless the script has its own. Errors are handled as by query().
+     *
+     * @param string $sql
+     * @return bool
+     * @since 6.0.15
+     */
+    function queryScript( $sql )
+    {
+        if ( !$this->isConnected() )
+            return false;
+        $this->notePrimaryStatement( $sql );
+        $oldHandling = eZDebug::setHandleType( eZDebug::HANDLE_EXCEPTION );
+        try
+        {
+            $result = @pg_query( $this->DBConnection, $sql );
+        }
+        catch ( Throwable $e )
+        {
+            $result = false;
+        }
+        eZDebug::setHandleType( $oldHandling );
+        if ( !$result )
+        {
+            $this->setError();
+            $this->ErrorMessage = self::reasonWithoutValues( $this->ErrorMessage );
+            eZDebug::writeError( self::failedQueryMessage( $this->ErrorMessage, $sql, 2000, $this->readsBackslashEscapes() ), "eZPostgreSQLDB" );
+            if ( $this->errorHandling == eZDB::ERROR_HANDLING_EXCEPTIONS )
+                throw new eZDBException( $this->ErrorMessage, $this->ErrorNumber );
+            $this->reportError();
+            return false;
+        }
+        eZDBQueryCache::noteWrite( $this, $sql );
+        return true;
+    }
+
     function query( $sql, $server = false )
     {
         if ( $this->isConnected() )
@@ -242,7 +319,7 @@ class eZPostgreSQLDB extends eZDBInterface
             {
                 $oldHandling = eZDebug::setHandleType( eZDebug::HANDLE_EXCEPTION );
                 try {
-                    $result = pg_query( $this->DBConnection, $sql );
+                    $result = $this->sendStatement( $this->DBConnection, $sql );
                 } catch( ErrorException $e ) {
                     $result = false;
                 }
@@ -254,7 +331,7 @@ class eZPostgreSQLDB extends eZDBInterface
                 set_error_handler( static function () { return true; }, E_WARNING );
                 try
                 {
-                    $result = pg_query( $this->DBConnection, $sql );
+                    $result = $this->sendStatement( $this->DBConnection, $sql );
                 }
                 finally
                 {
@@ -445,7 +522,7 @@ class eZPostgreSQLDB extends eZDBInterface
         $oldHandling = eZDebug::setHandleType( eZDebug::HANDLE_EXCEPTION );
         try
         {
-            $result = @pg_query( $this->DBConnection, $sql );
+            $result = @$this->sendStatement( $this->DBConnection, $sql );
         }
         catch ( Throwable $e )
         {
@@ -867,7 +944,7 @@ class eZPostgreSQLDB extends eZDBInterface
         if ( $this->isConnected() )
         {
             $sql = "SELECT currval( '{$table}_{$column}_seq' )";
-            $result = pg_query( $this->DBConnection, $sql );
+            $result = $this->sendStatement( $this->DBConnection, $sql );
             if ( !$result )
             {
                 eZDebug::writeError( self::failedQueryMessage( pg_last_error( $this->DBConnection ), $sql, 2000, $this->readsBackslashEscapes() ), "eZPostgreSQLDB" );
@@ -1192,7 +1269,7 @@ class eZPostgreSQLDB extends eZDBInterface
     {
         $oldHandling = eZDebug::setHandleType( eZDebug::HANDLE_EXCEPTION );
         try {
-            $result = @pg_query( $replica, $sql );
+            $result = @$this->sendStatement( $replica, $sql );
         } catch ( Throwable $e ) {
             $result = false;
         }
