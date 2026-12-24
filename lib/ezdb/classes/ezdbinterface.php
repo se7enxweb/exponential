@@ -1536,6 +1536,9 @@ class eZDBInterface
      */
     function reportError()
     {
+        // what this request renders from now on may lack what the statement should have read: it is not cached
+        self::noteDegraded( 'a statement failed (' . $this->ErrorNumber . ')', $this->ErrorNumber );
+
         // If we have a running transaction we must mark as invalid
         // in which case a call to commit() will perform a rollback
         if ( $this->TransactionCounter > 0 )
@@ -1881,6 +1884,22 @@ class eZDBInterface
             $sql = substr( $sql, 0, $max ) . " ... ($length characters in all)";
         $reason = trim( self::reasonWithoutValues( trim( (string)$reason ) ) );
         return 'Query failed: ' . ( $reason !== '' ? $reason : 'no reason given by the database' ) . "\nQuery: " . $sql;
+    }
+
+    /**
+     * Notes that the database failed the current request (a statement, a connection, a reconnect): what the request
+     * renders from now on is not stored in the caches (expDegradedRender, expCacheStoreGuard). Drivers call it from
+     * their error paths; reportError() calls it for every failed statement of the drivers that use it.
+     *
+     * @param string $reason a short text for the log, without the values of a statement
+     * @param int|string|null $code the driver's error number; one of [DegradedRenderSettings] IgnoreErrorCodes[]
+     *                              (a duplicate key the code expects and handles) does not count
+     * @since 6.0.15
+     */
+    public static function noteDegraded( $reason, $code = null )
+    {
+        if ( class_exists( 'expDegradedRender' ) )
+            expDegradedRender::mark( $reason, $code );
     }
 
     /**

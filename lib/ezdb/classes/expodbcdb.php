@@ -644,6 +644,7 @@ class expODBCDB extends expPDODB
     {
         if ( !$this->IsConnected )
         {
+            self::noteDegraded( 'a statement ran without a connection' );
             eZDebug::writeError( 'Trying to do a query without being connected to a database!', __CLASS__ );
             return false;
         }
@@ -678,6 +679,7 @@ class expODBCDB extends expPDODB
     {
         if ( !$this->IsConnected )
         {
+            self::noteDegraded( 'a statement ran without a connection' );
             eZDebug::writeError( 'Trying to do a query without being connected to a database!', __CLASS__ );
             return array();
         }

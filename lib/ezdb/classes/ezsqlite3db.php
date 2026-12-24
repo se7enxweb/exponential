@@ -611,6 +611,7 @@ class eZSQLite3DB extends eZDBInterface
         }
         else
         {
+            self::noteDegraded( 'a statement ran without a connection' );
             eZDebug::writeError( "Trying to do a query without being connected to a database!", "eZSQLite3DB"  );
         }
 

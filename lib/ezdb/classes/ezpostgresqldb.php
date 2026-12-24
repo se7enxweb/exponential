@@ -397,6 +397,8 @@ class eZPostgreSQLDB extends eZDBInterface
             return false;
         if ( !$this->connectionLost() )
             return false;
+        // even when the statement succeeds on the new connection, others of the request may have failed before
+        self::noteDegraded( 'the connection was lost during the request (' . $this->ErrorNumber . ')' );
         if ( !$this->reconnect( 'a statement failed on the lost connection (' . $this->ErrorNumber . ')' ) )
             return false;
         return $this->sendAgain( $sql );

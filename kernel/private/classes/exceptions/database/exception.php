@@ -40,6 +40,10 @@ class eZDBException extends ezcBaseException
     {
         $this->originalMessage = $message;
         $this->code = $code;
+        // a failed statement in exception mode, a connection that could not be opened (eZDBNoConnectionException):
+        // what the request renders now is not stored in the caches (expDegradedRender)
+        if ( class_exists( 'expDegradedRender' ) )
+            expDegradedRender::mark( get_class( $this ) . ( $code ? ' (' . $code . ')' : '' ), $code ? $code : null );
 
         if ( php_sapi_name() == 'cli' )
         {
