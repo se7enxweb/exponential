@@ -103,6 +103,67 @@ class expEditorPolicies
     }
 
     /**
+     * The function lists of ezjscore/call (FunctionList limitation) the administration's editing asks for, where the
+     * server functions check the policy (Functions[] with RequirePolicy=enabled in ezjscore.ini). 'needs' names the
+     * policy module that must exist; '' for none.
+     *
+     * @return array each: name, needs, reason
+     */
+    public static function callFunctionDefinitions()
+    {
+        return array(
+            array( 'name' => 'ezjscnode', 'needs' => 'ezjscore',
+                   'reason' => 'the sub items list, the node data and the priorities (ezjscnode::subtree, ::load, ::updatepriority)' ),
+            array( 'name' => 'ezajaxuploader', 'needs' => 'ezjscore',
+                   'reason' => 'uploading into a relation attribute from the edit form (the AJAX uploader)' ),
+            array( 'name' => 'ezoe', 'needs' => 'ezoe',
+                   'reason' => 'the link and embed dialogs of the Online Editor (ezoe::browse, ezoe::bookmarks)' ),
+            array( 'name' => 'ezautosave', 'needs' => '',
+                   'reason' => 'saving the draft while editing (ezautosave::saveDraft, where ezautosave is installed)' ),
+            array( 'name' => 'ezjsctags', 'needs' => 'tags',
+                   'reason' => 'the tag suggestions and the tag tree of the edit form (eztags)' ),
+            array( 'name' => 'ezjsctagschildren', 'needs' => 'tags',
+                   'reason' => 'the child tags list of the tags administration (eztags)' ),
+        );
+    }
+
+    /**
+     * The function lists of callFunctionDefinitions() the role and the roles held alongside it do not grant yet.
+     * ezjscore/call (or ezjscore/*, or * / *) without limitations grants every list; a policy limited to a function
+     * list grants the names it lists. A policy with any other limitation is the site's choice and grants nothing here.
+     *
+     * @param array $policies the role's policies (policiesOf(), with limitations)
+     * @param string[] $modules the policy modules that exist on the installation
+     * @param array $alongside the policies of the other roles of the same users and groups (heldAlongside())
+     * @return string[] the missing names, in the order of callFunctionDefinitions()
+     */
+    public static function callFunctionPlan( array $policies, array $modules, array $alongside = array() )
+    {
+        $held = array();
+        foreach ( array_merge( $policies, $alongside ) as $policy )
+        {
+            $grants = $policy['module'] === '*'
+                || ( $policy['module'] === 'ezjscore' && ( $policy['function'] === '*' || $policy['function'] === 'call' ) );
+            if ( !$grants )
+                continue;
+            $limitations = isset( $policy['limitations'] ) ? (array)$policy['limitations'] : array();
+            if ( !$limitations && empty( $policy['limited'] ) )
+                return array();
+            if ( array_keys( $limitations ) === array( 'FunctionList' ) )
+                $held = array_merge( $held, array_map( 'strval', (array)$limitations['FunctionList'] ) );
+        }
+        $missing = array();
+        foreach ( self::callFunctionDefinitions() as $definition )
+        {
+            if ( $definition['needs'] !== '' && !in_array( $definition['needs'], $modules, true ) )
+                continue;
+            if ( !in_array( $definition['name'], $held, true ) )
+                $missing[] = $definition['name'];
+        }
+        return $missing;
+    }
+
+    /**
      * Functions an editor role should not hold: they act on the whole installation, not on the content the role's
      * assignment limits it to, or they belong to the administration. Reported by the command, never removed.
      *
@@ -447,7 +508,7 @@ class expEditorPolicies
     public static function setupModules( array $modules, $extensionRoot, $activeExtensions = null )
     {
         $checkActive = is_array( $activeExtensions ) && count( $activeExtensions ) > 0;
-        foreach ( self::definitions() as $definition )
+        foreach ( array_merge( self::definitions(), self::callFunctionDefinitions() ) as $definition )
         {
             $needs = $definition['needs'];
             if ( $needs === '' || in_array( $needs, $modules, true ) )
@@ -763,7 +824,7 @@ class expEditorPolicies
      * @param string[] $skipSets
      * @param bool $dedupe
      * @param string[]|null $modules the policy modules (availableModules() when null)
-     * @return array duplicates (duplicates()), classes (classPlan()), lines (what happened, for a log)
+     * @return array duplicates (duplicates()), classes (classPlan()), calls (callFunctionPlan()), lines (what happened, for a log)
      */
     public static function completeClassesAndDuplicates( $role, $apply, array $skipSets = array(), $dedupe = true, $modules = null )
     {
@@ -797,8 +858,16 @@ class expEditorPolicies
             if ( $apply )
                 self::applyClassEntry( $role, $entry );
         }
+        // ezjscore/call with the function lists of the editing (one policy for every missing name)
+        $calls = self::callFunctionPlan( $policies, $modules === null ? self::availableModules() : $modules, self::heldAlongside( $role ) );
+        if ( $calls )
+        {
+            $lines[] = ( $apply ? 'added' : 'add' ) . ' ezjscore/call ' . self::describeLimitations( array( 'FunctionList' => $calls ) );
+            if ( $apply )
+                $role->appendPolicy( 'ezjscore', 'call', array( 'FunctionList' => $calls ) );
+        }
         if ( $apply )
             eZRole::expireCache();
-        return array( 'duplicates' => $duplicates, 'classes' => $classes, 'lines' => $lines );
+        return array( 'duplicates' => $duplicates, 'classes' => $classes, 'calls' => $calls, 'lines' => $lines );
     }
 }
