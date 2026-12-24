@@ -3666,7 +3666,7 @@ b2661906876c559f0a805cd1378d55b7  doc/changelogs/4.4/unstable/CHANGELOG-4.4.0bet
 3c780980b22c0994450e0b01f0ca9918  doc/changelogs/6.0/6.0.12.md
 20b7c5140c27148705a8bd11861002ef  doc/changelogs/6.0/6.0.13.md
 ba21ca58f6986ff6840de87589ad6858  doc/changelogs/6.0/6.0.14.md
-d5c060d6f4dc21c11efaf9c7fa6cc4fe  doc/changelogs/6.0/6.0.15.md
+bba1e0c67ab86899c1cabe42e92ed6bc  doc/changelogs/6.0/6.0.15.md
 62a27cc345f6ef69f2f8bc85123ba051  doc/changelogs/6.0/6.0.2.md
 e170c3ef800c56fbe5d1af34b1041349  doc/changelogs/6.0/6.0.3.md
 377335ec93c70a1ae3abf53e956c2bee  doc/changelogs/6.0/6.0.4.md
@@ -14220,7 +14220,7 @@ fa9c3a0063330326492d2e26107df05b  doc/eng-us/standards/security.md
 965ab8e3c5a29dc3c29e89f7f5a9c31c  doc/eng-us/standards/source-control-and-releases.md
 d36f429bf540bec4d0f02b1a03c8e737  doc/eng-us/standards/testing-and-ci.md
 da415c78bc129f763956051975d39df0  doc/eng-us/standards/web-platform.md
-a773b4a6d39a24fcf297ea5b6daddd0b  doc/eng-us/translation-waves.md
+a6b6f6a72d150c90b30ae712bd81c7be  doc/eng-us/translation-waves.md
 b5d6163edf1cbc5156a229c0c81b18a6  doc/ger-de/.dirnames.json
 c7ae3e71cdde7c033d2304017ac19e05  doc/ger-de/.examples/descriptions/01-command-accesscheck.json
 f77e4834fb4986fb36525405afcd34c1  doc/ger-de/.examples/descriptions/02-command-explogs-file.json
@@ -24664,7 +24664,7 @@ c14434c498b33fd33143ddec39a92283  doc/ger-de/standards/sicherheit.md
 2e72d88a464eb72944b7cc94d0cc2b17  doc/ger-de/standards/tests-und-ci.md
 f1b4a7cf645fcdcd0e1f0c602ecdd3b5  doc/ger-de/standards/versionsverwaltung-und-releases.md
 e7ccb3978c61a327f7b4476323ef77ac  doc/ger-de/standards/webplattform.md
-1d5f6fc2e38545a4987c051428e65732  doc/ger-de/uebersetzungswellen.md
+75cf3bbd2781fa39178c6e59de6d29f3  doc/ger-de/uebersetzungswellen.md
 76f008d3210ea04134eb2cdd97114e19  doc/ger-de/wettbewerb/README.md
 8d3cd5e943f1c380226f1da2ccc1808f  doc/ger-de/wettbewerb/andere-sprachen.md
 2305f3b9ca92652ba7583ceae2a4ec7d  doc/ger-de/wettbewerb/php-cms-und-frameworks.md
@@ -34268,6 +34268,5 @@ dfffb445b7cfbeb1fd8f4d3c54990360  kernel/private/rest/classes/status/oauth_json.
 fe1697b58c4625f2d4b3d55c0bbf2a01  tests/tests/kernel/classes/datatable/expKernelTableSchemaSettleTest.php
 e5cd4ce8734c4e8079f9f8aee51c10c9  tests/tests/lib/ezdb/eZPostgreSQLDBSingleStatementLiveTest.php
 b677ec4d4834e653b2de28f88f60f752  tests/tests/lib/ezdb/eZPostgreSQLDBSingleStatementTest.php
-29fadf9c14ab24b93a472f963f2fbb41  doc/changelogs/6.0/unreleased/fix-ezjscore-call-access.md
 aedeb063cccdac8b289b3bb79708ba9b  tests/tests/extension/ezjscore/ezjscServerRouterDeclaredFunctionTest.php
 122380e2b431ff3e0fb1687d00a32f92  tests/tests/extension/ezjscore/ezjscServerShippedPoliciesTest.php
