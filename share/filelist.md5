@@ -34,7 +34,7 @@ b7540fdcef018ec86a7185ccc734ac2f  Makefile
 46d7c5927b660b8e28c605d18208b235  README.md
 edc8679bb8f166efb213766609d84034  SECURITY.md
 8025001109447b28cbca68c761ad0c51  autoload.php
-23d88b358989b0de5eb8f8eee30dde0a  autoload/ezp_kernel.php
+b836c780c696ecccd3a6a100d75e6884  autoload/ezp_kernel.php
 4f5aae97c4777e3d9fe309fc409be8d6  benchmarks/classes/ezbenchmark.php
 9c88f2cf9ede23d32cabee36659239f2  benchmarks/classes/ezbenchmarkcase.php
 dbc264cff80d6c4b0b5fd393d1b45297  benchmarks/classes/ezbenchmarkclirunner.php
@@ -3666,7 +3666,7 @@ b2661906876c559f0a805cd1378d55b7  doc/changelogs/4.4/unstable/CHANGELOG-4.4.0bet
 3c780980b22c0994450e0b01f0ca9918  doc/changelogs/6.0/6.0.12.md
 20b7c5140c27148705a8bd11861002ef  doc/changelogs/6.0/6.0.13.md
 ba21ca58f6986ff6840de87589ad6858  doc/changelogs/6.0/6.0.14.md
-8255b354b79a8fb99c7068e4ce525957  doc/changelogs/6.0/6.0.15.md
+5f6d4083f690a3ff347284ab4259aef0  doc/changelogs/6.0/6.0.15.md
 62a27cc345f6ef69f2f8bc85123ba051  doc/changelogs/6.0/6.0.2.md
 e170c3ef800c56fbe5d1af34b1041349  doc/changelogs/6.0/6.0.3.md
 377335ec93c70a1ae3abf53e956c2bee  doc/changelogs/6.0/6.0.4.md
@@ -3777,7 +3777,7 @@ a22d0be1ce2284b67950a4d1673dd1b0  doc/eng-us/LICENSE-GFDL-1.3.txt
 e94bf215ce25a360619c5214ddb267df  doc/eng-us/README-LICENSE.md
 8285cb495a0778621e3c2e97738fb78e  doc/eng-us/SUPPORT.md
 0ad9c5cf443537f4044d6148bd6729f8  doc/eng-us/UNINSTALL.md
-ddd462de2cb7daf498e2d7409c7b7ae8  doc/eng-us/UPDATE.md
+5638362b4dbc329ef31f71f5ab3edd90  doc/eng-us/UPDATE.md
 18eb180621655795c488a99d85dd26f0  doc/eng-us/bc/4.1/changes-4.1.0.txt
 23d0e20abd1918e03ad0770ee403ff66  doc/eng-us/bc/4.2/changes-4.2.0.txt
 21caf491f15ecab82c5915c46c526f3c  doc/eng-us/bc/4.3/changes-4.3.0.txt
@@ -3825,6 +3825,7 @@ ec94f35b9c29418f1c35fe46d54a157f  doc/eng-us/bc/6.0/content-object-fallback-loca
 1d05a9ab833bfa41d6090b818e119a2a  doc/eng-us/bc/6.0/content-removal-checks.md
 cd1045675ccede895995c5f9a4e7e4e5  doc/eng-us/bc/6.0/content-writer-and-rest-writes.md
 59ae062cb17c3b2828764e9778396f4e  doc/eng-us/bc/6.0/debug-bar.md
+7a23712ef0c6bc7345522188a1c51c44  doc/eng-us/bc/6.0/degraded-render-cache.md
 dd5a75132053a4ed2a80e386eebe7f04  doc/eng-us/bc/6.0/demo-mode.md
 68ca2915c347f13a647afb19d14748d0  doc/eng-us/bc/6.0/draft-edit-access.md
 b0fbba2abe4abadee42e57cebb5388fd  doc/eng-us/bc/6.0/eZINI_PRESERVES_COMMENTS.md
@@ -14220,7 +14221,7 @@ fa9c3a0063330326492d2e26107df05b  doc/eng-us/standards/security.md
 965ab8e3c5a29dc3c29e89f7f5a9c31c  doc/eng-us/standards/source-control-and-releases.md
 d36f429bf540bec4d0f02b1a03c8e737  doc/eng-us/standards/testing-and-ci.md
 da415c78bc129f763956051975d39df0  doc/eng-us/standards/web-platform.md
-a44f259d6e8f047022815e41eec4f434  doc/eng-us/translation-waves.md
+7e82812d9c7f27bb0dbd6616caf4566d  doc/eng-us/translation-waves.md
 b5d6163edf1cbc5156a229c0c81b18a6  doc/ger-de/.dirnames.json
 c7ae3e71cdde7c033d2304017ac19e05  doc/ger-de/.examples/descriptions/01-command-accesscheck.json
 f77e4834fb4986fb36525405afcd34c1  doc/ger-de/.examples/descriptions/02-command-explogs-file.json
@@ -24664,7 +24665,7 @@ c14434c498b33fd33143ddec39a92283  doc/ger-de/standards/sicherheit.md
 2e72d88a464eb72944b7cc94d0cc2b17  doc/ger-de/standards/tests-und-ci.md
 f1b4a7cf645fcdcd0e1f0c602ecdd3b5  doc/ger-de/standards/versionsverwaltung-und-releases.md
 e7ccb3978c61a327f7b4476323ef77ac  doc/ger-de/standards/webplattform.md
-8d49b6947bce7aaa2809497a93a78ab3  doc/ger-de/uebersetzungswellen.md
+5a6630d7bb05e35786c7ca48a5633964  doc/ger-de/uebersetzungswellen.md
 76f008d3210ea04134eb2cdd97114e19  doc/ger-de/wettbewerb/README.md
 8d3cd5e943f1c380226f1da2ccc1808f  doc/ger-de/wettbewerb/andere-sprachen.md
 2305f3b9ca92652ba7583ceae2a4ec7d  doc/ger-de/wettbewerb/php-cms-und-frameworks.md
@@ -26452,7 +26453,7 @@ dca63696f6279b3c4056f72e6ef5ec24  kernel/classes/cloudnosql/expdynamodbreader.ph
 2a7cda0fa245290702db44efc40dc3ec  kernel/classes/cluster/expclusters3tools.php
 30436ff8b268174eb27e0a0a694353f2  kernel/classes/cluster/expclustersetup.php
 6b7db9abd89a682ec3b07f4d40e464a2  kernel/classes/clusterfilehandlers/dbbackends/mysqlbackenderror.php
-921123380760cdabf435b849eea631a4  kernel/classes/clusterfilehandlers/ezfsfilehandler.php
+baca712b41e28d928f6ae077cb1d88ff  kernel/classes/clusterfilehandlers/ezfsfilehandler.php
 0deba96dbc910731e6709e1f00b3336d  kernel/classes/collaborationhandlers/ezapprove/ezapprovecollaborationhandler.php
 85f35bd1c80c995f0e9f7f615a3199c5  kernel/classes/confirmorderhandlers/ezdefaultconfirmorderhandler.php
 83d722d3968a33c1861dc46cfb5cc634  kernel/classes/contentapi/expcontentapiretiredfields.php
@@ -26627,6 +26628,7 @@ cd2c0a14b06c6ddeb3546a1709b8aaf2  kernel/classes/expbookmarktypesearch.php
 2afeb2862d9ee03dc553582ec6c787bc  kernel/classes/expbookmarkview.php
 61ecd93163ea2aa5d062904c584b2392  kernel/classes/expcachecatalogue.php
 2c2d02d529f85b09b5e553c125828470  kernel/classes/expcachemanager.php
+f6dfd3277c0a7b603f7a0317261ec573  kernel/classes/expcachestoreguard.php
 c0dc0b97fed4661fb024b25f2074be9c  kernel/classes/expcacheuntil.php
 d6859163df05b73368a26adcce9445d7  kernel/classes/expcachewarm.php
 736400e351b66168a072a2bb604125a5  kernel/classes/expcleanuprss.php
@@ -26665,7 +26667,7 @@ f25c71773a0ecf45509a6d1c608bf545  kernel/classes/expjsonschemavalidator.php
 7260b77ba1d4ae2c0331d4929ddfec10  kernel/classes/expkernelservicecompiler.php
 60c04f07be339082218f1fbef2172539  kernel/classes/expkernelservicecontainer.php
 cdd3a2311c169a18185dc2ac4bcd3727  kernel/classes/expkernelservices.php
-192db648235100e3366901e48baa3312  kernel/classes/expkernelservicescope.php
+375236cdf582724048d2a5a7d86694cc  kernel/classes/expkernelservicescope.php
 decdb82869bcf81d3bdbe8fc0c67607b  kernel/classes/expkickstarter.php
 444b42e5222a4d611ce9c94d1d11df52  kernel/classes/expkickstarterini.php
 0f22d480c1cd0e47fc8f0f291ce597f9  kernel/classes/explayoutset.php
@@ -26790,7 +26792,7 @@ ae35e432b5aed1bf80f6ca47efbbaad8  kernel/classes/ezinformationcollectionattribut
 e30a7ef167021bdff442cf3638f53a0a  kernel/classes/eznamepatternresolver.php
 38d4654a32facadae6e482e52f67f9d3  kernel/classes/eznavigationpart.php
 0456af9cb3776943727e133078d57a57  kernel/classes/eznodeassignment.php
-5184028215db677062992802825da656  kernel/classes/eznodeviewfunctions.php
+ef9c35f85e2646c68ce3406c795e5d95  kernel/classes/eznodeviewfunctions.php
 9eace7f8f3251a0ef85786ec8287179f  kernel/classes/ezorder.php
 003c52d73b1fe83286b216ff1931cb81  kernel/classes/ezorderitem.php
 2f83f9c2e4865f0edd8161a17aed4a61  kernel/classes/ezorderstatus.php
@@ -27773,7 +27775,7 @@ bca4f692cb75ff635f418d04bfd15533  kernel/private/api/interfaces/content_criteria
 e8d03dc981d7a15cd63274e251ca0a96  kernel/private/api/location.php
 fcc9f1b4179355bf0cfac6e7c2980b0f  kernel/private/classes/asynchronouspublisheroutput/cli.php
 358d452dfbafd56bfe21e9a142745061  kernel/private/classes/asynchronouspublisheroutput/log.php
-39eeee0beccafd3ab69feec2bef13462  kernel/private/classes/clusterfilehandlers/dfsbackends/dfs.php
+55caec0bc471996a6d8874c8729cfb8b  kernel/private/classes/clusterfilehandlers/dfsbackends/dfs.php
 1a26996747a107dcac6378a9f35b79e3  kernel/private/classes/clusterfilehandlers/dfsbackends/dfs_filter_iterator.php
 d6eb5f9f1690a1805b9b4b3cecf2d107  kernel/private/classes/clusterfilehandlers/dfsbackends/ezdfsfilehandlerbackendexception.php
 ea9acb58d3cf0c28796b66e64f804943  kernel/private/classes/clusterfilehandlers/dfsbackends/ezdfsfilehandlerdfsbackendfactoryinterface.php
@@ -27789,7 +27791,7 @@ dac580b4158491013f6f7f2de3815ee8  kernel/private/classes/clusterfilehandlers/dfs
 16c13b5601d954938e70cbde3f266562  kernel/private/classes/clusterfilehandlers/expdispatchclusterfilehandler.php
 1d2a02084bbe8251c4d660992efe5497  kernel/private/classes/clusterfilehandlers/ezclustereventloggerezdebug.php
 5f76d7cb2f248dec171568254fe14a9e  kernel/private/classes/clusterfilehandlers/ezclustereventloggerphp.php
-f4e6a7ee7f8bdc2eabd9ff030748a69b  kernel/private/classes/clusterfilehandlers/ezdfsfilehandler.php
+9a598f4caf3e828aef2c30c05ae69ad0  kernel/private/classes/clusterfilehandlers/ezdfsfilehandler.php
 46ad0c8b59f86a10837629641b093f69  kernel/private/classes/clusterfilehandlers/ezdfsfilehandlerbackendfactory.php
 a2398a0243c77d3ec010d63bd968998f  kernel/private/classes/clusterfilehandlers/interfaces/expdfsfilehandlerdbbackendinterface.php
 294257bde72134c3b93ea99bb41701ee  kernel/private/classes/clusterfilehandlers/interfaces/ezclustereventlistener.php
@@ -28082,7 +28084,7 @@ b9506dfba7533e2189360ad31ac04132  kernel/private/classes/exceptions/cluster/moun
 717f4d1bb6351a6348b8b0b5fd14b81e  kernel/private/classes/exceptions/cluster/noconnection.php
 3c4da5c7ea6dce264f63b0f1afbdb379  kernel/private/classes/exceptions/cluster/nodatabase.php
 aac5dd70bfccd4f7dfdc73465953dc45  kernel/private/classes/exceptions/cluster/table_not_found.php
-36db98c997c7b05ea8ea44e0e008ac5e  kernel/private/classes/exceptions/database/exception.php
+3ad8eea5c784dc1e8033cf7e046e020f  kernel/private/classes/exceptions/database/exception.php
 109814e5627a8175a46c675519215067  kernel/private/classes/exceptions/database/noconnection.php
 ba9c82fdd82038cc77f8fe51597e756c  kernel/private/classes/exceptions/kernel/accessdenied.php
 e6562603967606368501a3fcb111c5fe  kernel/private/classes/exceptions/kernel/formtoken.php
@@ -28926,6 +28928,7 @@ d24666ee463d329e56d79ccab42e3928  lib/ezdb/classes/expclickhousedialect.php
 a3d00a905b7384364752840a746976a9  lib/ezdb/classes/expcypherstore.php
 d3b3cc96820c0e4630d0f05e27fc21bf  lib/ezdb/classes/expdbinlist.php
 13493200fa1e3c5cb49613ca1b0bb108  lib/ezdb/classes/expdbunsupportedexception.php
+2a2ae9c45ea318a12dadc655d6592197  lib/ezdb/classes/expdegradedrender.php
 fc6ae08351f129941dccc240b8bcf5de  lib/ezdb/classes/expdocumentdb.php
 0fc8dc7875341cabefecf813c67ee821  lib/ezdb/classes/expdoltdb.php
 b3b8903d9422debfef67565d2725ea8b  lib/ezdb/classes/expdorisdb.php
@@ -28953,13 +28956,13 @@ e5eaa5e86c41bd1d62765ef7b3b980f2  lib/ezdb/classes/expmysqlwiredb.php
 7b10fc5cc34bf03b25414c38a765758c  lib/ezdb/classes/expneptunedb.php
 f1f678a19b2cf0153c2ec9af7a012382  lib/ezdb/classes/expneptunestore.php
 8d61332da5e55e84654128a05c10cee5  lib/ezdb/classes/expoceanbasedb.php
-70239f3dc6be81d7cb7ca9f658327e9a  lib/ezdb/classes/expodbcdb.php
+7929fd42d7ab2979cdc7777b4adc2f2a  lib/ezdb/classes/expodbcdb.php
 bdab2f7297bb8bad2aeb09516eb5eed3  lib/ezdb/classes/expodbcnativeconnection.php
 09a522806cc349fb1d0905afa0f37806  lib/ezdb/classes/expodbcplatforms.php
-e33f2a55ab114df5a4901624dff6bac0  lib/ezdb/classes/exppdodb.php
+631232232ac5944da0287c66bbf801ff  lib/ezdb/classes/exppdodb.php
 2592aad9b6de7e06eb6ff83b9b4fec10  lib/ezdb/classes/expperconadb.php
 a364a9b0d499956b9abbc4fce52a94ae  lib/ezdb/classes/expperconaxtradbclusterdb.php
-185c45f271bde794f50c82ce40e68522  lib/ezdb/classes/exppostgresqlwiredb.php
+bc3b88fbed53d8f975f7abae2da2fa5d  lib/ezdb/classes/exppostgresqlwiredb.php
 ea6909dcb91a6d808370046169cdd337  lib/ezdb/classes/exppostgresqlwireprofile.php
 fd1c8576538037dab8a7ca0a1f318394  lib/ezdb/classes/expsinglestoredb.php
 a91e4d1e4d31f8a94b68b386bd7500dc  lib/ezdb/classes/expspannerpgdb.php
@@ -28973,14 +28976,14 @@ cf770a21f2421d6963c230bca65552e0  lib/ezdb/classes/exptursodb.php
 b0ec48eddd6650b3be7b84dd6ebd2e7b  lib/ezdb/classes/expxpanddb.php
 f43f382da35a63493ef1772e1f3fbe0e  lib/ezdb/classes/expyugabytedb.php
 cb00203f753364ef5deb1ab8fd4b90ec  lib/ezdb/classes/ezdb.php
-1013bd70a9d978711fb0368e68ab08cd  lib/ezdb/classes/ezdbinterface.php
+83af7a1189e6cc64665efa959391ea66  lib/ezdb/classes/ezdbinterface.php
 b049d743765da36d20bc366807a9ead2  lib/ezdb/classes/ezdbquerycache.php
 99c3359017655e38dd2900a8a09c982b  lib/ezdb/classes/ezdbtool.php
 f23bc6203fe8986719ddb0ba848d9cb6  lib/ezdb/classes/ezmysqlcharset.php
-865a294aaa8ab5a61012c9920b5493ac  lib/ezdb/classes/ezmysqlidb.php
+8006c69c6c177b75117d239a3e7aa4a7  lib/ezdb/classes/ezmysqlidb.php
 1294af6ed556779b6624f3decf5476d4  lib/ezdb/classes/eznulldb.php
-27d043a2142aa5b1bab02f0e5a1146a0  lib/ezdb/classes/ezpostgresqldb.php
-2bd6a83efe655951f798c95312dec4bf  lib/ezdb/classes/ezsqlite3db.php
+633a2840304e459067abb6287ade1f7c  lib/ezdb/classes/ezpostgresqldb.php
+c722c43a1cf305176eaaa1cee27310d9  lib/ezdb/classes/ezsqlite3db.php
 8de2833250fe99e27233516b9af41c27  lib/ezdbschema/classes/expclickhouseschema.php
 a1148e1a871658c38a4db6cf518b76e8  lib/ezdbschema/classes/expmonetdbschema.php
 9561fc6ac0e0eed841ab406e0b80ac4e  lib/ezdbschema/classes/expmongoschema.php
@@ -29006,7 +29009,7 @@ b533f8ceea04347c045ff5a2c1ab164e  lib/ezfile/classes/explogstream.php
 fb4a22f8b7ffe9bc58cd65caaba2753f  lib/ezfile/classes/ezbzip2compressionhandler.php
 4bcfa40b90f429e4ff5a1be8b66d115a  lib/ezfile/classes/ezcompressionhandler.php
 bf9eb59928d06d662e4dd93df70fd2e7  lib/ezfile/classes/ezdir.php
-bcb05b285f8f35d2fca3cc94d45fb990  lib/ezfile/classes/ezfile.php
+50e3b7aec4d6b4dd2e4fef56c2429dfd  lib/ezfile/classes/ezfile.php
 7699b5202049ea78f247c046ae5372eb  lib/ezfile/classes/ezfilehandler.php
 2e82b94d85a43e683d12f1b1836c1a06  lib/ezfile/classes/ezforwardcompressionhandler.php
 3299c0f59fad392cd17fc4421d9cd631  lib/ezfile/classes/ezgzipcompressionhandler.php
@@ -29106,8 +29109,8 @@ cb662a42fd5af75408a959289674629e  lib/ezsoap/classes/ezsoapparameter.php
 7bc76c069e32c75bfb28cf253797b413  lib/eztemplate/classes/eztemplateattributeoperator.php
 7a920a662d0cd238a8d32b7b7ec41b54  lib/eztemplate/classes/eztemplateautoload.php
 27a6652f272755386d5e80d83aa885a9  lib/eztemplate/classes/eztemplateblockfunction.php
-30501271bb56472263ab9a0d946812ef  lib/eztemplate/classes/eztemplatecacheblock.php
-d3e083d653a702ba56fd112537680a63  lib/eztemplate/classes/eztemplatecachefunction.php
+0aee03f827c01d95e3ad5b06dc30c005  lib/eztemplate/classes/eztemplatecacheblock.php
+a9eb3e0494db50c4337be34e2ea85f76  lib/eztemplate/classes/eztemplatecachefunction.php
 5382aa3431183614cc51ca9ae5ae110a  lib/eztemplate/classes/eztemplatecompiledloop.php
 25622261bc878470aee2c68eb9d82620  lib/eztemplate/classes/eztemplatecompiler.php
 3b221f26dcc3da702bcc6d5f8b766f27  lib/eztemplate/classes/eztemplatecontroloperator.php
@@ -29205,7 +29208,7 @@ d5fc9f4fc7dd0899a9a4f734786d8d6c  lib/ezutils/classes/ezwizardbase.php
 262c473b8696721dc60497213b095909  lib/ezutils/classes/ezwizardbaseclassloader.php
 d55ca5223dd74675c586fdda8b923e4f  lib/phpcompat.php
 c4a03e5f701b63398f3194a39b8e9ace  lib/smarty/classes/expsmartyblockfunction.php
-b57a4ee58728a44384f8accf2a97f2ae  lib/smarty/classes/expsmartycacheblock.php
+c42e50d449f270e0389b281db6c3b0a0  lib/smarty/classes/expsmartycacheblock.php
 277240c53f9ba1962aa24b4ddafc6af7  lib/smarty/classes/expsmartyconverter.php
 b12f25dbac689b3a7e394c256680eaa4  lib/smarty/classes/expsmartyextension.php
 6420ed4b14a423bd95a0201be2df3cb1  lib/smarty/classes/expsmartyfetchfunction.php
@@ -29673,7 +29676,7 @@ f7103c5bfddb7fcd5cbd36dc6cab1df1  settings/requestrules.ini
 b3347a6b52997f38df6a69248ff11a94  settings/setup.ini
 d3baeb5d1e66f3b37ee970b66409ffa4  settings/shop.ini
 536ebb4ea06f8573c443632e889207d9  settings/shopaccount.ini
-ae8b1fbb02d878592fa6b85c1dbac499  settings/site.ini
+9e5f698e61177fce855a5cd3616c5aa6  settings/site.ini
 6ab42322e9bd79fffa4d3ff3e7876b61  settings/siteaccess/mysite/override.ini.append
 2f9737c378b44049bb74006cdbae6bb9  settings/siteaccess/mysite/site.ini.append
 459570c4f6e440a4f8fdc53cc37675b2  settings/siteaccess/plain/override.ini.append
@@ -31767,6 +31770,7 @@ f82d200acfecbea43b1ec8522e462f5f  tests/tests/kernel/classes/expCronjobRunnerSch
 e186189281a47a45cd355cd745efea67  tests/tests/kernel/classes/expDataTypeInventoryTest.php
 d799b0ec6413d0ea5103e0cdc9bb39c1  tests/tests/kernel/classes/expDataTypeIsAvailableTest.php
 25524ef249a7dba791fc1d0c12913162  tests/tests/kernel/classes/expDebugReportSharedCacheTest.php
+eab9656c345ee5521236ea8866d68cd0  tests/tests/kernel/classes/expDegradedRenderCacheTest.php
 fb3dc9bf9a9386f3ddad688e6f711fda  tests/tests/kernel/classes/expDependencyOrderTest.php
 920d11022d04ad648f187ee624409384  tests/tests/kernel/classes/expEditorPoliciesTest.php
 bc101de3faa3eadc41f6585f92d263bf  tests/tests/kernel/classes/expEntryScriptRenameRulesTest.php
@@ -31775,7 +31779,7 @@ f4ec99026acb00f655dc8cfbeacbeb61  tests/tests/kernel/classes/expHtaccessLiteSpee
 1ab49c3b80250ec7737e74a528d47ed5  tests/tests/kernel/classes/expInstallDefaultExtensionsTest.php
 678c65717156beebc86b7da3a2ae8151  tests/tests/kernel/classes/expKernelCallFixesTest.php
 04f1209a704a2a07e178efbda02901d6  tests/tests/kernel/classes/expKernelServiceScopeMemoTest.php
-484337a16050b4ff9327e1b5a0bf809e  tests/tests/kernel/classes/expKernelServicesTest.php
+e753a8c0caaa9d5c7d2fd61b85dae7e8  tests/tests/kernel/classes/expKernelServicesTest.php
 e94c5d2ddecef57d2a93a12d71fc14b0  tests/tests/kernel/classes/expKernelTransferRegistryTest.php
 39b9585e67ff669df4e25290133f3d75  tests/tests/kernel/classes/expLegacyForkFixesTest.php
 a2ecdcfbca7058c86360a5d4f550bfaa  tests/tests/kernel/classes/expLinkCheckTest.php
@@ -33532,7 +33536,7 @@ c340048a526f280af2dab23022d0d7aa  lib/ezdb/classes/expsqlserverdialect.php
 8a34de47e3797638588dea10ac89d187  lib/ezdb/classes/expsqlservertransport.php
 34f2353594836b59ffd13c07b9e1f2fd  lib/ezdb/classes/expsqlserversqlsrvtransport.php
 4e1a5ddd5d4cfd4e9c3cda20ef807ff9  lib/ezdb/classes/expsqlserverpdotransport.php
-686a9161f7d952f1f705ae3a9044e408  lib/ezdb/classes/expsqlserverdb.php
+dd290ae1e7e5d6145a95ba0878640874  lib/ezdb/classes/expsqlserverdb.php
 be62a65d4c5289ab435621db7099b28b  tests/tests/lib/ezdb/sqlserver/expSQLServerBuilderPropertyTest.php
 189f984d06ddbc46d342a7b20def5760  tests/tests/lib/ezdb/sqlserver/expSQLServerConnectionSettingsTest.php
 433c12ac2c361d7016cb1a7c6efee570  tests/tests/lib/ezdb/sqlserver/expSQLServerDBTest.php
@@ -33568,7 +33572,7 @@ e7db846eee724c360f88cc47a4dfac19  tests/tests/kernel/classes/clusterfilehandlers
 88ed0f818b84e52a26d9500a00593745  doc/ger-de/funktionen/6.0/firebird-datenbanktreiber.md
 b82ce7e2eb8836a245236a445e574f63  doc/ger-de/funktionen/6.0/duckdb-datenbanktreiber.md
 6a2eedd78e79edcfe6f383cb1c71b734  kernel/sql/firebird/kernel_schema.sql
-2590eaf14b409aabc9f62a9180433a76  lib/ezdb/classes/expfirebirddb.php
+f8df3e315567737d58b9f83fc8333463  lib/ezdb/classes/expfirebirddb.php
 354f06b4537aa64055468e79453411d6  lib/ezdb/classes/expfirebirddialect.php
 3e43cb66c0e0ca3c0e14008ea42a1182  lib/ezdb/classes/expfirebirdpdotransport.php
 357fc9b6c95ba895ffe4dc9b92cffc9f  lib/ezdb/classes/expfirebirdtransport.php
@@ -33608,7 +33612,7 @@ cf1a6b66e56089599a689061142ce6ec  doc/eng-us/features/6.0/informix-database-driv
 ba527aa6c72d199aec3117f725a4fcc1  doc/ger-de/funktionen/6.0/informix-datenbanktreiber.md
 6748b3fe4f185332ca504aa20f7d430c  kernel/sql/db2/kernel_schema.sql
 92e3b7ade59b26a9dffb1f3aa2d95597  kernel/sql/informix/kernel_schema.sql
-3747a8eeb4643e45216124ce81520044  lib/ezdb/classes/expdb2db.php
+819b778a913440e3da0dd7e24f87c85a  lib/ezdb/classes/expdb2db.php
 3a4c8081ffa673edbb6cf4d826b5568d  lib/ezdb/classes/expdb2dialect.php
 7e85a9bfac111b1c6dede8be82ae2ba1  lib/ezdb/classes/expdb2ibmdb2transport.php
 c608db106beffc03cf3c21488dc2f00b  lib/ezdb/classes/expdb2pdotransport.php
@@ -33628,7 +33632,7 @@ ddb1c25847d0fb652a11b0b36684443e  tests/tests/lib/ezdbschema/expDb2SchemaTest.ph
 de5c062d4d9ce27407be342426272ac1  doc/ger-de/funktionen/6.0/cassandra-scylladb-treiber.md
 013bc5463f88ce2b99aa9e5b0eeb1219  kernel/classes/cassandra/expcassandrareader.php
 e9cd3ab5470ef80fce9e40afcb8c7a87  kernel/private/classes/commands/expcassandraimport.php
-e46fc99627b2b9edaaf4fb4072db96e9  lib/ezdb/classes/expcassandradb.php
+91d55cd1db8d15aca672d64aafac4268  lib/ezdb/classes/expcassandradb.php
 0bbd8a5955a107b6f0371b36e0cb0ab4  lib/ezdb/classes/expcassandradialect.php
 89f4ea339f9c4cffbc05cb5a7bb61d0a  lib/ezdb/classes/expcassandraphptransport.php
 5b4ab4504ae521e0b8ffbe4152809f6d  lib/ezdb/classes/expcassandratransport.php
@@ -33681,7 +33685,7 @@ aa58aefa262473b186cc13479f8dbb8b  doc/ger-de/funktionen/6.0/hana-datenbanktreibe
 689f7e24d0e98c993a9725ec93a525af  lib/ezdb/classes/expasedb.php
 fb37a1864fc304db7942c08a825913e0  lib/ezdb/classes/expasedialect.php
 0f17e7646964a58c30650054ee1bc675  lib/ezdb/classes/expasepdotransport.php
-b45db5e02c789248545f2746f6fbc9c1  lib/ezdb/classes/exphanadb.php
+535c0495eea09d0191811b1671eac77b  lib/ezdb/classes/exphanadb.php
 54f0c1fb2d5553ba165e8305c22b0185  lib/ezdb/classes/exphanadialect.php
 9430d0b9b95fecbc51797fdc8ac7a2bf  lib/ezdb/classes/exphanaodbctransport.php
 1876693762f270e1b711f7a8227e9a48  lib/ezdb/classes/exphanatransport.php
@@ -33785,7 +33789,7 @@ d0540d96ba6f0c40ce0622cc08bff6d3  doc/eng-us/images/readme/admin-content-tree.we
 884e90d3cc66db03ffb528ec7031a347  doc/eng-us/images/readme/admin-folder-edit.webp
 f7dc8ba13152fd88027da641491ed331  doc/ger-de/GETTING_STARTED.md
 4dd9f1d78d2023b636eea4cf5572dad9  doc/ger-de/INTRODUCING.md
-0c2526d5fe10a7b99ab47b556cd4ad10  tests/toolkit/exptestreleaseclassstatics.php
+ecb3cd27e3fa3fe38c351166d0abdb60  tests/toolkit/exptestreleaseclassstatics.php
 3996417b583a22bae24d4dbc73adb16a  doc/eng-us/DATABASES.md
 ad9824fb8b651e1a8cd6a3fdfc9fe2c3  doc/ger-de/DATABASES.md
 d3d4b0dbbef88ef2a1deb86b30005bdd  doc/eng-us/help/businesses/newsletters/ai-assist-for-editions.md
