@@ -68,4 +68,6 @@ siteaccess:
 - `eZTemplateCacheBlock::store()` returns the text to show (the rendered text, or the stale copy); compiled templates
   output what it returns.
 - The flag is cleared at the start of each request (reset hook `degradedrender` of `expKernelServiceScope`), also in a
-  persistent Velocity worker.
+  persistent Velocity worker. A command-line script is one request from start to end: a long script that renders and
+  caches pages after it handled a database error calls `expCacheStoreGuard::resetRequest()` once the database is
+  healthy again. The PHPUnit extension of the test suite clears it after each test.
