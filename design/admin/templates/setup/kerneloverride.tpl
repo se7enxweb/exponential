@@ -52,15 +52,15 @@
 
 <div class="a4-card">
 <h2>{'Which class'|i18n( 'design/admin/setup/rad/override' )}</h2>
-<span class="a4-meta">{'%count classes in this kernel. Type part of a name or a path; every word has to match.'|i18n( 'design/admin/setup/rad/override',, hash( '%count', $wizard_class_count ) )}</span>
+<span class="a4-meta">{'%count kernel classes and %vendor Composer classes in this installation. Type part of a name or a path, or an exact namespaced class name; every word has to match.'|i18n( 'design/admin/setup/rad/override',, hash( '%count', $wizard_class_count, '%vendor', $wizard_vendor_count ) )}</span>
 
 <div class="a4-field">
-    <input type="text" name="find" value="{$wizard_settings.find|wash}" placeholder="{'ezcontentobject, or classes/datatypes'|i18n( 'design/admin/setup/rad/override' )}" autocomplete="off" />
+    <input type="text" name="find" value="{$wizard_settings.find|wash}" placeholder="{'ezcontentobject, classes/datatypes, or a vendor class'|i18n( 'design/admin/setup/rad/override' )}" autocomplete="off" />
 </div>
 
 {if ne( $wizard_settings.find, '' )}
     {if $wizard_match_count|eq( 0 )}
-    <p class="a4-meta">{'No class in this kernel matches that.'|i18n( 'design/admin/setup/rad/override' )}</p>
+    <p class="a4-meta">{'No kernel or Composer class in this installation matches that.'|i18n( 'design/admin/setup/rad/override' )}</p>
     {else}
     <h3>{'%count found'|i18n( 'design/admin/setup/rad/override',, hash( '%count', $wizard_match_count ) )}</h3>
     {foreach $wizard_matches as $ko_match}
@@ -75,8 +75,8 @@
 
 {if ne( $wizard_settings.class, '' )}
 <h3>{'Chosen'|i18n( 'design/admin/setup/rad/override' )}</h3>
-<p><code>{$wizard_settings.class|wash}</code><br />
-<span class="a4-meta">{$wizard_settings.source|wash}<br />{'md5 %wizard_checksum'|i18n( 'design/admin/setup/rad/override',, hash( '%wizard_checksum', $wizard_checksum|wash ) )}</span></p>
+<p><code>{$wizard_settings.class|wash}</code> <span class="a4-tag {if eq( $wizard_settings.kind, 'vendor' )}is-info{else}is-accent{/if}">{if eq( $wizard_settings.kind, 'vendor' )}{'Composer class'|i18n( 'design/admin/setup/rad/override' )}{else}{'Kernel class'|i18n( 'design/admin/setup/rad/override' )}{/if}</span><br />
+<span class="a4-meta">{$wizard_settings.source|wash}<br />{'Copied to %path in the extension'|i18n( 'design/admin/setup/rad/override',, hash( '%path', $wizard_override_path|wash ) )}<br />{'md5 %wizard_checksum'|i18n( 'design/admin/setup/rad/override',, hash( '%wizard_checksum', $wizard_checksum|wash ) )}</span></p>
 <span class="a4-meta">{'That checksum goes into the copy and into the drift check, so the day the kernel changes this file, the check says so.'|i18n( 'design/admin/setup/rad/override' )}</span>
 {/if}
 </div>
@@ -158,11 +158,30 @@ php bin/php/ezcache.php --clear-all</pre>
 
 <div class="a4-card">
 <h2>{'After every upgrade'|i18n( 'design/admin/setup/rad/override' )}</h2>
-<span class="a4-meta">{'The check the extension ships. Exit status 1 means the kernel changed the file this was copied from and somebody has to decide which of those changes this override needs. Worth failing a build on.'|i18n( 'design/admin/setup/rad/override' )}</span>
+<span class="a4-meta">{'The override doctor checks every override of this installation: what each one replaces, the copies it skipped, and whether a replaced file changed since the last generation. A skipped copy or a changed file is a notice or a warning, never a failure.'|i18n( 'design/admin/setup/rad/override' )}</span>
+<pre>./console exp:autoload:overrides check</pre>
 {if ne( $wizard_settings.name, '' )}
+<span class="a4-meta">{'The check the extension ships compares the copy with the checksum taken today. Exit status 1 means the file it was copied from changed.'|i18n( 'design/admin/setup/rad/override' )}</span>
 <pre>php extension/{$wizard_settings.name|wash}/bin/checkdrift.php</pre>
 {/if}
 </div>
+
+{if $wizard_doctor.findings|count|gt( 0 )}
+<div class="a4-card">
+<h2>{'The override doctor now'|i18n( 'design/admin/setup/rad/override' )} <span class="a4-tag {if eq( $wizard_doctor.status, 'FAIL' )}is-bad{else}is-ok{/if}">{$wizard_doctor.status|wash}</span></h2>
+<span class="a4-meta">{'Without the scan of inactive extensions; the console command runs that too.'|i18n( 'design/admin/setup/rad/override' )}</span>
+<div class="a4-table-wrap">
+<table class="a4-table">
+<thead><tr><th scope="col">{'Level'|i18n( 'design/admin/setup/rad/override' )}</th><th scope="col">{'Check'|i18n( 'design/admin/setup/rad/override' )}</th><th scope="col">{'Finding'|i18n( 'design/admin/setup/rad/override' )}</th></tr></thead>
+<tbody>
+{foreach $wizard_doctor.findings as $ko_finding}
+<tr><td><span class="a4-tag {$ko_finding.tone|wash}">{$ko_finding.level|wash}</span></td><td><code>{$ko_finding.check|wash}</code></td><td>{$ko_finding.message|wash}</td></tr>
+{/foreach}
+</tbody>
+</table>
+</div>
+</div>
+{/if}
 
 </div>
 </div>
