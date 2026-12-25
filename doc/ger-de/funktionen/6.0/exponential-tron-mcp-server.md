@@ -3,7 +3,7 @@
 Diese Seite ist für Administratoren, die einen KI-Agenten über das Model Context Protocol (MCP) in einer
 Exponential-Installation arbeiten lassen wollen, für Redakteure, die einen Agenten Inhalte für sich schreiben lassen
 wollen, und für Extension-Entwickler, die ihre eigenen Daten als MCP-Werkzeuge anbieten wollen. Sie folgt tron
-**0.0.0.22** (23. Dezember 2026).
+**0.0.0.24** (25. Dezember 2026).
 
 **Stand.** Exponential Tron ist eine öffentliche Vorschau. Die Root-`composer.json` von Exponential verlangt das Paket
 `se7enxweb/tron`, also hat jede mit Composer erstellte Installation der Linie 6.0.15 es in `extension/tron` (die
@@ -101,6 +101,7 @@ spricht Trons eigene Protokollschicht dieselben Versionen. Tron steht unter GPL-
    | jeder Agent | `tron/use` |
    | Inhalte schreiben | `content/read`, `content/create`, `content/edit` (Einschränkungen nach Klasse, Sektion, Teilbaum oder Sprache gelten genau wie in der Administration); `content/publish`, wo ein Workflow Versionen zur Prüfung zurückhält |
    | Tickets und Entscheidungen | `tron/centre_read`, `tron/centre_write`, `tron/centre_decide` |
+   | Layouts bauen | `explayouts/read`, `explayouts/edit` |
    | Benutzer und Gruppen lesen | `tron/users` |
    | der Betriebs-Endpunkt | `tron/admin` |
 
@@ -305,7 +306,7 @@ jedes neuere Programm hat seine eigene Seite unter `extension/tron/doc/programs/
 | `translation` | die Inhaltssprachen, Inhalte ohne Übersetzung |
 | `ini` | der Wert einer Einstellung und die Datei, die ihn liefert, der Unterschied zwischen Siteaccesses oder Dateien |
 | `tpl` | die Override-Kette einer View oder eines Templates, die Syntaxprüfung, der Text eines Templates |
-| `layout` | Exponential Layouts: Layouts, Zonen und Blöcke, Regeln, welches Layout eine Seite bekommt, Blocktypen |
+| `layout` | Exponential Layouts: Layouts, Zonen, Blöcke, Regeln und Blocktypen lesen und wie der Layout-Editor bauen: anlegen, kopieren, Zonen verknüpfen, Blöcke hinzufügen, veröffentlichen, Regeln anlegen und einschalten, löschen; jede Änderung zuerst ein Probelauf |
 | `role` | die Richtlinien und Zuweisungen einer Rolle, Benutzer nach Login oder Name |
 | `skill` | geprüfte Ketten von Units als Werkzeuge und Prompts: Katalog, ausführen, entwerfen, prüfen, abzweigen |
 | `system` | die ganze Installation über allgemeine Werkzeuge: Fetch-Funktionen, Operatoren, Modul-Views, freigegebene Befehle, der API-Katalog |
@@ -486,10 +487,138 @@ Audit zeigt jeden Probelauf (`dry-run`) und jedes Anwenden (`started`, dann `ok`
 
 ## Layouts anlegen
 
-> **Ausstehend: tron 0.0.0.23.** Das Anlegen von Layouts (Layoutentwürfe, Zonen und Blöcke hinzufügen, Regeln,
-> veröffentlichen) kommt mit tron 0.0.0.23 in das Programm `layout`. Dieser Abschnitt wird aus `doc/programs/layout.md`
-> dieses Releases gefüllt, sobald es veröffentlicht ist. Bis dahin liest das Programm `layout`: Layouts, Zonen und
-> Blöcke, Regeln, welches Layout eine Seite bekommt, und die Blocktypen.
+Seit tron 0.0.0.23 baut das Programm `layout` Exponential Layouts so, wie der Layout-Editor es tut: zuerst ein
+Entwurf, Zonen mit geteilten Layouts verknüpft (Kopf- und Fußbereich), Blöcke mit geprüften Parametern, dann
+veröffentlichen; Regeln geben Seiten das veröffentlichte Layout. Jeder Schreibvorgang ist zuerst ein berechneter
+Probelauf mit `tron_plan`, angewendet mit `tron_apply`; ein Layout-Schreibvorgang, der direkt ohne seinen Plan
+aufgerufen wird, wird abgelehnt. Die Richtlinie ist `explayouts/edit` (Einschränkungen sind erlaubt) für
+Schreibvorgänge und `explayouts/read` für die Lesewerkzeuge.
+
+| Werkzeug | Tut |
+|---|---|
+| `layout_list`, `layout_read` | veröffentlichte Layouts (Entwürfe mit `drafts=true`), ein Layout mit seinen Zonen, Verknüpfungen und Blöcken |
+| `layout_block_definitions` | die Blocktypen mit ihren View-Typen, Item-View-Typen und Parametern |
+| `layout_rule_list`, `layout_rule_resolve` | die Regeln nach Priorität; welches Layout ein Knoten oder URL-Pfad bekommt, und über welche Regel |
+| `layout_create` | ein neues Layout eines Layouttyps (`[LayoutType_*]` in explayouts.ini) als Entwurf, mit seinen Zonen und ohne Blöcke |
+| `layout_draft_create` | ein Entwurf eines veröffentlichten Layouts (Blöcke, Parameter und Verknüpfungen kopiert), oder der Entwurf, den es schon hat |
+| `layout_draft_publish` | veröffentlicht den Entwurf; er ersetzt das veröffentlichte Layout und behält dessen ID |
+| `layout_draft_discard` | *destruktiv*: entfernt den Entwurf; ein nie veröffentlichtes Layout geht mit |
+| `layout_zone_link`, `layout_zone_unlink` | eine Zone des Entwurfs zeigt die Blöcke einer Zone eines veröffentlichten geteilten Layouts, oder wieder ihre eigenen |
+| `layout_block_add`, `layout_block_update`, `layout_block_move` | ein Block eines Blocktyps in einer Zone; ihn ändern; ihn an eine andere Position oder Zone verschieben |
+| `layout_block_remove` | *destruktiv*: der Block, mit den Blöcken darin und seinen Sammlungen |
+| `layout_rule_add`, `layout_rule_update` | eine Regel für ein veröffentlichtes Layout (Ziele, Bedingungen, Priorität), abgeschaltet angelegt, außer mit `enabled=true` |
+| `layout_rule_enable`, `layout_rule_disable` | schaltet eine Regel ein oder aus |
+| `layout_rule_remove` | *destruktiv*: die Regel |
+
+Der Ablauf unten baut eine Landingpage, wie in Trons Anleitung `doc/programs/layout.md`. Auf jedes `tron_plan` folgt
+`tron_apply {"plan_id": "<seine Plan-ID>", "tool": "<dasselbe Werkzeug>", "arguments": { dieselben }}`. Im Gespräch
+bittet man zum Beispiel: „Bau eine Landingpage für den Frühjahrsverkauf mit dem Kopf- und Fußbereich der Site, einem
+Titel und einem Raster der Produkte, und zeig sie unter /Spring-Sale. Zeig mir vorher jeden Plan."
+
+**1. Ansehen, was es gibt.**
+
+```
+layout_list              {"shared": true}            -> header_footer (2), prefooter (7)
+layout_block_definitions {}                          -> title, list, html ... mit View-Typen und Parametern
+layout_rule_resolve      {"path": "Spring-Sale"}     -> das Standardlayout, keine Regel passt
+```
+
+**2. Das Layout anlegen**, als Entwurf eines Layouttyps, mit seinen Zonen und ohne Blöcke:
+
+```json
+tron_plan {"tool": "layout_create", "arguments": {"identifier": "spring_sale", "name": "Spring sale", "layout_type": "layout_2"}}
+-> {"plan_id": "...", "changes": [{"kind": "layout", "op": "create", "target": "layout spring_sale", "status": "draft"},
+                                  {"kind": "zone", "op": "create", "zone": "header"}, {"...": "main"}, {"...": "footer"}],
+    "effects": ["a new layout draft with the 3 zones of layout_2 and no blocks; no page shows it until it is published and a rule gives it to pages"]}
+tron_apply ...
+-> {"op": "create", "layout_id": 41, "identifier": "spring_sale", "status": "draft", "layout": {"zones": [ ... ]}}
+```
+
+**3. Kopf- und Fußbereich** mit dem geteilten Layout verknüpfen, damit die Seite die der Site hat:
+
+```json
+tron_plan {"tool": "layout_zone_link", "arguments": {"layout_id": 41, "zone": "header", "shared_layout": "header_footer"}}
+tron_plan {"tool": "layout_zone_link", "arguments": {"layout_id": 41, "zone": "footer", "shared_layout": "header_footer"}}
+```
+
+**4. Blöcke hinzufügen** in die Hauptzone. View-Typen und Parameter werden gegen den Blocktyp geprüft; ein unbekannter
+Parameter wird mit der Liste der bekannten abgelehnt, und ein Knotenparameter muss ein Knoten sein, den der Benutzer
+lesen darf:
+
+```json
+tron_plan {"tool": "layout_block_add", "arguments": {"layout_id": 41, "zone": "main", "definition": "title", "name": "Hero",
+           "parameters": {"title": "Spring sale", "level": 1}}}
+tron_plan {"tool": "layout_block_add", "arguments": {"layout_id": 41, "zone": "main", "definition": "list", "view_type": "grid",
+           "parameters": {"parent_node": 61, "columns": 3}}}
+```
+
+`layout_block_move {"block_id": ..., "position": 1}` (oder `"zone"`) verschiebt einen Block, `layout_block_update`
+ändert ihn, `layout_block_remove` entfernt ihn.
+
+**5. Veröffentlichen.** Der Plan sagt, was was ersetzt und welche eingeschalteten Regeln das Layout zu zeigen beginnen:
+
+```json
+tron_plan {"tool": "layout_draft_publish", "arguments": {"layout_id": 41}}
+-> {"changes": [{"kind": "layout", "op": "publish"}], "effects": ["the draft becomes the published layout (id 41)"]}
+```
+
+**6. Eine Regel anlegen, prüfen, einschalten.** Eine Regel wird abgeschaltet angelegt, außer mit `enabled=true`:
+
+```json
+tron_plan {"tool": "layout_rule_add", "arguments": {"layout_id": 41, "targets": [{"type": "path", "value": "Spring-Sale"}]}}
+-> ... {"op": "add", "rule_id": 12, "enabled": false}
+layout_rule_list {"layout_id": 41}
+tron_plan {"tool": "layout_rule_enable", "arguments": {"rule_id": 12}}
+layout_rule_resolve {"path": "Spring-Sale"}          -> spring_sale über Regel 12
+```
+
+**Später ändern.** `layout_draft_create {"layout_id": 41}` macht einen Entwurf des veröffentlichten Layouts mit seinen
+Blöcken und Verknüpfungen; den Entwurf ändern, dann veröffentlichen oder mit `layout_draft_discard` verwerfen. Das
+veröffentlichte Layout behält seine ID, also zeigen die Regeln weiter darauf.
+
+**Layouts löschen und kopieren (tron 0.0.0.24).** Vier weitere Schreibvorgänge, jeder wieder `tron_plan`, dann
+`tron_apply`:
+
+| Werkzeug | Tut |
+|---|---|
+| `layout_copy` | ein veröffentlichtes Layout als neuer Entwurf mit neuem Bezeichner und Namen kopiert (Zonen, Verknüpfungen, Blöcke, Parameter, Sammlungen; nicht seine Regeln) |
+| `layout_update` | benennt den Entwurf des Layouts um (der Bezeichner ändert sich nie) |
+| `layout_shared_set` | markiert den Entwurf als geteilt oder nicht geteilt; nicht geteilt wird abgelehnt, solange Zonen anderer Layouts darauf verweisen |
+| `layout_delete` | *destruktiv*: entfernt das Layout endgültig, veröffentlichte Zeile und Entwurf, mit Zonen, Blöcken, Parametern, Übersetzungen und Sammlungen |
+
+```json
+tron_plan {"tool": "layout_copy", "arguments": {"layout_id": 41, "new_identifier": "summer_sale", "name": "Summer sale"}}
+tron_plan {"tool": "layout_delete", "arguments": {"layout_id": 41}}
+-> error: The layout 'spring_sale' is given to pages by the rule(s) 12: give them another layout (layout_rule_update),
+   remove them, or delete with with_rules=true to remove them in the same plan
+tron_plan {"tool": "layout_delete", "arguments": {"layout_id": 41, "with_rules": true}}
+-> {"changes": [{"kind": "rule", "op": "remove", "target": "rule 12"},
+                {"kind": "layout", "op": "delete", "layout_id": 41, "status": "published", "zones": 3, "blocks": 2,
+                 "parameters": 5, "translations": 0, "collections": 1, "items": 3}],
+    "effects": ["the layout spring_sale is removed for good (published 41); ...",
+                "the pages of the enabled rule(s) 12 get the next matching rule's layout, or the default layout"]}
+```
+
+Der Probelauf des Löschens nennt alles, was geht, mit Anzahlen, und jede Regel und Verknüpfung, die das Layout hält.
+Er wird abgelehnt, solange Regeln auf das Layout zeigen (`with_rules=true` entfernt sie im selben Plan), solange Zonen
+anderer Layouts darauf verweisen (`unlink_zones=true` löst sie im selben Plan) und für das Rückfall-Layout des
+Resolvers (`DefaultLayout` in explayouts.ini). Um nur einen Entwurf zu verwerfen und das veröffentlichte Layout zu
+behalten, dient `layout_draft_discard`. Das Paket `layouts-and-blocks` (0.0.0.3) bringt die planenden Skills
+`layout.copy` und `layout.delete` mit.
+
+**Was abgelehnt wird.** Nur ein Entwurf ändert sich: Zonen und Blöcke werden nie auf die veröffentlichten Zeilen
+geschrieben, und ein Layout ohne Entwurf wird mit dem Hinweis beantwortet, einen anzulegen. Die Blöcke eines
+veröffentlichten geteilten Layouts werden nicht direkt geschrieben (stattdessen das geteilte Layout als Entwurf
+bearbeiten), und eine mit einem geteilten Layout verknüpfte Zone hat keine eigenen Blöcke zum Hinzufügen, Verschieben
+oder Entfernen. Regelziele sind `path`, `path_prefix` (ein URL-Alias ohne führenden Schrägstrich), `path_info_prefix`,
+`path_regex`, `node`, `subtree`, `route`, `module` und `module_view`; Bedingungen sind `siteaccess`, `class`,
+`content_type`, `query_parameter`, `route_parameter` und `time`. Eine Regel zeigt nur auf ein veröffentlichtes Layout.
+Ein Plan wird abgelehnt, wenn jemand seit dem Probelauf das Layout oder die Regeln geändert hat: neu planen.
+
+**Skills.** Das Paket `layouts-and-blocks` (0.0.0.2) hat Skills für diese Schritte (`layout.new`,
+`layout.draft-start`, `layout.zone-link`, `layout.block-add`, `layout.publish`, `layout.rule-for-path`,
+`layout.rule-switch-on`). Jeder führt seinen Schreibschritt nur als Probelauf aus und antwortet mit dem Plan; der
+Aufrufer wendet ihn mit `tron_apply` an.
 
 ## Was einen Agenten in Schach hält
 
@@ -621,10 +750,10 @@ Jede Diagnose mit `tron.php status` und `tron.php audit:tail --limit=20` beginne
 
 - Release-Notizen: [github.com/se7enxweb/tron/releases](https://github.com/se7enxweb/tron/releases), und pro Version im
   Paket unter `extension/tron/doc/changelog/` (0.0.0.20 benannte Endpunkte und Annotationen, 0.0.0.21 die Programme
-  content, class, user, richtext, seo und translation, 0.0.0.22 die Request-Shield-Regeln für benannte Endpunkte).
+  content, class, user, richtext, seo und translation, 0.0.0.22 die Request-Shield-Regeln für benannte Endpunkte, 0.0.0.23 Layouts bauen mit dem Programm `layout`, 0.0.0.24 Layouts löschen, kopieren, umbenennen und teilen).
 - Trons eigene Dokumentation, im Paket und auf [github.com/se7enxweb/tron](https://github.com/se7enxweb/tron)
   (Englisch): `README.md`, `doc/index.md`, `doc/connect-a-client.md`, `doc/endpoints.md`, `doc/dry-run.md`,
-  `doc/programs/content.md`, `doc/tokens.md`, `doc/permissions.md`, `doc/troubleshooting.md`.
+  `doc/programs/content.md`, `doc/programs/layout.md`, `doc/tokens.md`, `doc/permissions.md`, `doc/troubleshooting.md`.
 - Der Community-Artikel in eZpedia: [Exponential Tron](https://ezpedia.exponential.earth/en/exp/exponential_tron)
   (Englisch).
 - [KI-Provider, die Jobwarteschlange und MCP](../../hilfe/integratoren/ki-jobwarteschlange-und-mcp.md) (für
