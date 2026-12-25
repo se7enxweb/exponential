@@ -303,6 +303,8 @@ class eZAutoloadGeneratorTest extends PHPUnit\Framework\TestCase
             $generator = $this->generator();
             $generator->setMode( $mode );
             $generator->roots = array( "$this->dir/$p/extension" );
+            // the override scan walks active extensions only
+            $generator->active = array( 'own', 'linked', 'whole' );
             $files = array_map( 'basename', $generator->files()[$mode] );
             sort( $files );
             $this->assertSame( array( 'keep.php', 'own.php' ), $files, "mode $mode: " . implode( ', ', $generator->files()[$mode] ) );
@@ -340,6 +342,7 @@ class eZAutoloadGeneratorTest extends PHPUnit\Framework\TestCase
             $generator->setMode( $mode );
             // A relative root, as the default "extension" is.
             $generator->roots = array( $this->dir );
+            $generator->active = array( $this->name );
             $files = $generator->files();
             $this->assertSame( array( "$this->name/classes/keep.php" ), $files[$mode], "mode $mode" );
         }
@@ -359,6 +362,7 @@ class eZAutoloadGeneratorTest extends PHPUnit\Framework\TestCase
             $generator = $this->generator( array( 'basePath' => $this->dir ) );
             $generator->setMode( $mode );
             $generator->roots = array( $this->dir );
+            $generator->active = array( $p );
             $files = $generator->files()[$mode];
             sort( $files );
             $this->assertSame( array( "$p/classes/keep.php", "$p/classes/tests/helper.php", "$p/tests.php",
@@ -675,11 +679,29 @@ class eZAutoloadGeneratorTest extends PHPUnit\Framework\TestCase
                         $this->assertStringContainsString( "extension/$other/classes/dup.php", (string)$summary );
                     $this->assertSame( $summary, $generator->getWarnings()[count( $generator->getWarnings() ) - 1], 'reported as the last warning' );
                 }
+                else if ( $active === array() )
+                {
+                    // no active extension: the override scan walks none (never every folder)
+                    $this->assertSame( array(), $classes );
+                    $this->assertSame( array(), $files );
+                }
                 else
                 {
-                    $expected = $winner === 'mid' ? 'zeta' : $winner; // mid has no override: the next active one
-                    $this->assertSame( array( 'eZINI' => "extension/$expected/classes/kerneloverride/ezini.php" ), $classes );
-                    $this->assertStringContainsString( "  eZINI: kept extension/$expected/classes/kerneloverride/ezini.php; left out ", (string)$summary );
+                    // mid has no override: the next active one; an inactive extension's copy is never taken
+                    $this->assertSame( array( 'eZINI' => "extension/zeta/classes/kerneloverride/ezini.php" ), $classes );
+                    if ( $active === array( 'mid', 'zeta' ) )
+                    {
+                        // two active extensions declare {$p}Dup: the first registered (mid) wins, resolved by the
+                        // extension array, and zeta's copy is skipped with a notice
+                        $state = $generator->overrideState();
+                        $this->assertSame( 'extension', $state['overrides']["{$p}Dup"]['kind'] );
+                        $this->assertSame( "extension/mid/classes/dup.php", $state['overrides']["{$p}Dup"]['file'] );
+                        $this->assertStringContainsString( "  {$p}Dup: kept extension/mid/classes/dup.php; left out extension/zeta/classes/dup.php", (string)$summary );
+                    }
+                    else
+                    {
+                        $this->assertNull( $summary, 'one active copy of each class: nothing skipped' );
+                    }
                 }
             }
         }

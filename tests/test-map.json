@@ -2288,7 +2288,8 @@
     ],
     "autoload.php": [
       "tests/tests/kernel/private/classes/commands/expSetupFilesAndConfigPhpCommandsTest.php",
-      "tests/tests/kernel/private/autoload/eZAutoloadGeneratorTest.php"
+      "tests/tests/kernel/private/autoload/eZAutoloadGeneratorTest.php",
+      "tests/tests/kernel/private/autoload/expAutoloadOverridesTest.php"
     ],
     "kernel/private/classes/runnable/command.php": [
       "tests/tests/kernel/private/classes/commands/expApplyFlagCommandsTest.php"
@@ -2318,7 +2319,8 @@
       "tests/tests/kernel/private/classes/commands/expApplyFlagDeployCommandsTest.php",
       "tests/tests/kernel/classes/expVelocityDeployCachePlanTest.php",
       "tests/tests/kernel/classes/help/expHelpIndexBackgroundBuildTest.php",
-      "tests/tests/kernel/classes/migration/expMigrationCacheSearchAutoloadStepsTest.php"
+      "tests/tests/kernel/classes/migration/expMigrationCacheSearchAutoloadStepsTest.php",
+      "tests/tests/kernel/private/autoload/expAutoloadOverridesTest.php"
     ],
     "lib/smarty/classes/*": [
       "tests/tests/lib/smarty/expSmartyTemplateRenderTest.php",
@@ -3853,6 +3855,19 @@
     ],
     "kernel/classes/ezorder.php": [
       "tests/tests/kernel/classes/encryption/expEncryptionShopSqliteTest.php"
+    ],
+    "kernel/private/classes/ezautoloadgenerator.php": [
+      "tests/tests/kernel/private/autoload/eZAutoloadGeneratorTest.php",
+      "tests/tests/kernel/private/autoload/expAutoloadOverridesTest.php"
+    ],
+    "kernel/private/classes/expautoloadoverridesdoctor.php": [
+      "tests/tests/kernel/private/autoload/expAutoloadOverridesTest.php"
+    ],
+    "kernel/private/classes/commands/autoloadoverrides.php": [
+      "tests/tests/kernel/private/autoload/expAutoloadOverridesTest.php"
+    ],
+    "bin/php/autoloadoverrides.php": [
+      "tests/tests/kernel/private/autoload/expAutoloadOverridesTest.php"
     ]
   },
   "generated": {

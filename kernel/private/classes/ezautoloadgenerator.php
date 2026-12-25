@@ -119,6 +119,65 @@ class eZAutoloadGenerator
     protected $skipStandInFiles = true;
 
     /**
+     * The order the extensions are registered in, the one that decides which of two copies of a class wins: the
+     * global active extensions (eZExtension::activeExtensions()), then the ActiveAccessExtensions of each siteaccess in
+     * AvailableSiteAccessList order, an extension already seen keeping its earlier place. null until needed.
+     *
+     * @var array|null
+     */
+    protected $extensionOrder = null;
+
+    /**
+     * The global active extensions (activeExtensionNames()) as extensionOrder() read them.
+     *
+     * @var array
+     */
+    protected $globalExtensions = array();
+
+    /**
+     * Every extension package collectExtensionPackages() found: name => real path. Tells which extension a file
+     * belongs to (the override scan, the state file).
+     *
+     * @var array
+     */
+    protected $packagePaths = array();
+
+    /**
+     * The declarations the override scan (MODE_KERNEL_OVERRIDE) found, in the order the active extensions are
+     * registered: class name (namespace separator doubled, as written) => list of array( file, unconditional ).
+     *
+     * @var array
+     */
+    protected $overrideCopies = array();
+
+    /**
+     * What the last override scan found (overrideState()): the overrides, the copies it skipped, the hash of the map.
+     * null before a scan.
+     *
+     * @var array|null
+     */
+    protected $overrideState = null;
+
+    /**
+     * Composer's generated maps, read once per run (composerMap()): name => contents.
+     *
+     * @var array
+     */
+    protected $composerMaps = array();
+
+    /**
+     * The longest PSR-4 and PSR-0 prefixes first, prepared once from Composer's maps.
+     *
+     * @var array|null
+     */
+    protected $composerPrefixes = null;
+
+    /**
+     * Version of the format of var/autoload/ezp_override_state.php.
+     */
+    const OVERRIDE_STATE_VERSION = 1;
+
+    /**
      * Bitmask for searching in no files.
      */
     const MODE_NONE = 0;
@@ -243,6 +302,14 @@ class eZAutoloadGenerator
             }
         }
 
+        if ( array_key_exists( self::MODE_KERNEL_OVERRIDE, $phpFiles ) )
+        {
+            // no active extension, or none with a PHP file: the state says so too
+            if ( $this->overrideState === null )
+                $this->resolveOverrides( array() );
+            $this->compareOverrideState();
+        }
+
         $maxClassNameLength = $this->checkMaxClassLength( $phpClasses );
         $this->autoloadArrays = $this->dumpArray( $phpClasses, $maxClassNameLength );
 
@@ -315,37 +382,60 @@ class eZAutoloadGenerator
             $filename = $this->nameTable( $location );
             $filePath = $targetBasedir . DIRECTORY_SEPARATOR . $filename;
 
-             // Written beside the target and renamed over it: every PHP process that includes the array while it
-             // is regenerated (a web request during a deploy, another test process of the same tree) reads the
-             // old file or the new one whole, never a truncated one.
-             $tempPath = $filePath . '.' . getmypid() . '.' . bin2hex( random_bytes( 4 ) ) . '.tmp';
-             $file = fopen( $tempPath, "w" );
-             if ( $file )
+             $this->writeGeneratedFile( $filePath, $this->dumpArrayStart( $location ) . $data . $this->dumpArrayEnd(),
+                                        $this->autoloadFileMode( $location ) );
+
+             // the state of the override scan, next to the override array
+             if ( $location === self::MODE_KERNEL_OVERRIDE && $this->overrideState !== null )
              {
-                 $written = fwrite( $file, $this->dumpArrayStart( $location ) . $data . $this->dumpArrayEnd() );
-                 fclose( $file );
-                 // Within EZP_FILE_MODE_MAX
-                 chmod( $tempPath, eZFile::fileMode( $this->autoloadFileMode( $location ) ) );
-                 // The renamed file keeps the owner and group the old one had, as the file rewritten in place
-                 // did (a run as root must not leave the site user with an array it cannot rewrite)
-                 if ( is_file( $filePath ) && ( $stat = @stat( $filePath ) ) )
-                 {
-                     @chown( $tempPath, $stat['uid'] );
-                     @chgrp( $tempPath, $stat['gid'] );
-                 }
-                 if ( $written === false || !rename( $tempPath, $filePath ) )
-                 {
-                     @unlink( $tempPath );
-                     throw new Exception( __METHOD__ . ": The file {$filePath} could not be written." );
-                 }
-                 if ( function_exists( 'opcache_invalidate' ) )
-                     @opcache_invalidate( $filePath, true );
-             }
-             else
-             {
-                 throw new Exception( __METHOD__ . ": The file {$filePath} is not writable by the system." );
+                 $this->writeGeneratedFile( $targetBasedir . DIRECTORY_SEPARATOR . 'ezp_override_state.php',
+                                            $this->overrideStateSource(), $this->autoloadFileMode( $location ), $filePath );
              }
          }
+    }
+
+    /**
+     * Writes one generated file. Written beside the target and renamed over it: every PHP process that includes the
+     * array while it is regenerated (a web request during a deploy, another test process of the same tree) reads the
+     * old file or the new one whole, never a truncated one.
+     *
+     * @param string $filePath
+     * @param string $content
+     * @param int $mode before EZP_FILE_MODE_MAX applies
+     * @param string|null $ownerFrom a new file gets the owner and group of this one (the array it belongs with)
+     * @return void
+     * @throws Exception when the file cannot be written
+     */
+    protected function writeGeneratedFile( $filePath, $content, $mode, $ownerFrom = null )
+    {
+        $tempPath = $filePath . '.' . getmypid() . '.' . bin2hex( random_bytes( 4 ) ) . '.tmp';
+        $file = fopen( $tempPath, "w" );
+        if ( $file )
+        {
+            $written = fwrite( $file, $content );
+            fclose( $file );
+            // Within EZP_FILE_MODE_MAX
+            chmod( $tempPath, eZFile::fileMode( $mode ) );
+            // The renamed file keeps the owner and group the old one had, as the file rewritten in place
+            // did (a run as root must not leave the site user with an array it cannot rewrite)
+            $ownerOf = is_file( $filePath ) ? $filePath : ( $ownerFrom !== null && is_file( $ownerFrom ) ? $ownerFrom : null );
+            if ( $ownerOf !== null && ( $stat = @stat( $ownerOf ) ) )
+            {
+                @chown( $tempPath, $stat['uid'] );
+                @chgrp( $tempPath, $stat['gid'] );
+            }
+            if ( $written === false || !rename( $tempPath, $filePath ) )
+            {
+                @unlink( $tempPath );
+                throw new Exception( 'eZAutoloadGenerator::writeAutoloadFiles' . ": The file {$filePath} could not be written." );
+            }
+            if ( function_exists( 'opcache_invalidate' ) )
+                @opcache_invalidate( $filePath, true );
+        }
+        else
+        {
+            throw new Exception( 'eZAutoloadGenerator::writeAutoloadFiles' . ": The file {$filePath} is not writable by the system." );
+        }
     }
 
     /**
@@ -438,6 +528,79 @@ class eZAutoloadGenerator
      */
     protected function collectExtensionPackages()
     {
+        $packages = $this->allExtensionPackages();
+        return self::orderExtensionPackages( $packages, $this->extensionOrder() );
+    }
+
+    /**
+     * The ActiveAccessExtensions of every siteaccess, in AvailableSiteAccessList order, each list as written in the
+     * siteaccess's own site.ini.append(.php); an empty array when the settings cannot be read. Only the files the
+     * installation already has are read; no setting of its own is involved.
+     *
+     * @return array
+     */
+    protected function siteAccessExtensionNames()
+    {
+        if ( !class_exists( 'eZINI' ) || !class_exists( 'eZSiteAccess' ) || !class_exists( 'eZExtension' ) )
+            return array();
+        try
+        {
+            $names = array();
+            foreach ( (array)eZINI::instance()->variable( 'SiteAccessSettings', 'AvailableSiteAccessList' ) as $siteAccess )
+            {
+                if ( !is_string( $siteAccess ) || $siteAccess === '' )
+                    continue;
+                $path = eZSiteAccess::findPathToSiteAccess( $siteAccess );
+                $file = file_exists( "$path/site.ini.append.php" ) ? 'site.ini.append.php' : ( file_exists( "$path/site.ini.append" ) ? 'site.ini.append' : null );
+                if ( $file === null )
+                    continue;
+                $ini = eZINI::getSiteAccessIni( $siteAccess, $file );
+                if ( !$ini->hasVariable( 'ExtensionSettings', 'ActiveAccessExtensions' ) )
+                    continue;
+                foreach ( (array)$ini->variable( 'ExtensionSettings', 'ActiveAccessExtensions' ) as $name )
+                {
+                    if ( is_string( $name ) && $name !== '' )
+                        $names[] = eZExtension::extensionName( $name );
+                }
+            }
+            return $names;
+        }
+        catch ( Throwable $e )
+        {
+            return array();
+        }
+    }
+
+    /**
+     * The order the extensions are registered in (see $extensionOrder): activeExtensionNames(), then
+     * siteAccessExtensionNames(), first occurrence kept. Empty when the active extensions cannot be read.
+     *
+     * @return array
+     */
+    public function extensionOrder()
+    {
+        if ( $this->extensionOrder === null )
+        {
+            $global = $this->activeExtensionNames();
+            $this->globalExtensions = $global;
+            $order = array();
+            foreach ( $global ? array_merge( $global, $this->siteAccessExtensionNames() ) : array() as $name )
+            {
+                if ( is_string( $name ) && $name !== '' && !in_array( $name, $order, true ) )
+                    $order[] = $name;
+            }
+            $this->extensionOrder = $order;
+        }
+        return $this->extensionOrder;
+    }
+
+    /**
+     * Every extension package directory across the configured roots, later roots winning, by name (byte order).
+     *
+     * @return array Extension name => path
+     */
+    protected function allExtensionPackages()
+    {
         $roots = $this->getExtensionRoots();
         $packages = array();
         foreach ( $roots as $root )
@@ -470,7 +633,14 @@ class eZAutoloadGenerator
                 }
             }
         }
-        return self::orderExtensionPackages( $packages, $this->activeExtensionNames() );
+        ksort( $packages, SORT_STRING );
+        foreach ( $packages as $name => $path )
+        {
+            $real = realpath( $path );
+            if ( $real !== false )
+                $this->packagePaths[$name] = strtr( $real, '\\', '/' );
+        }
+        return $packages;
     }
 
     /**
@@ -509,10 +679,24 @@ class eZAutoloadGenerator
      * @param array $extraExcludeDirs
      * @return array
      */
-    protected function buildExtensionFileList( array $extraExcludeDirs )
+    protected function buildExtensionFileList( array $extraExcludeDirs, $mode = self::MODE_EXTENSION )
     {
         $files = array();
-        foreach ( $this->collectExtensionPackages() as $packagePath )
+        $packages = $this->collectExtensionPackages();
+        if ( $mode === self::MODE_KERNEL_OVERRIDE )
+        {
+            // Overrides come from the active extensions only, in the order they are registered: a copy of a class left
+            // in an extension nobody uses never replaces anything. When the active extensions cannot be read, no
+            // extension is walked (never every folder, as before).
+            $order = $this->extensionOrder();
+            if ( !$order )
+            {
+                $this->logWarning( "The active extensions could not be read from the settings: no overrides were generated. "
+                                   . "The override scan reads active extensions only and never falls back to every extension folder." );
+            }
+            $packages = array_intersect_key( $packages, array_flip( $order ) );
+        }
+        foreach ( $packages as $packagePath )
         {
             // buildFileList() reports the files under the real path of the package, so the exclusions are anchored
             // there too: with a relative extension root (the default "extension") an expression built from the path
@@ -522,9 +706,17 @@ class eZAutoloadGenerator
                 continue;
             $extraExcludeExtensionDirs = array_merge( $extraExcludeDirs, self::testsExclusions( self::exclusionBase( $packagePath ) ),
                                                       self::linkedPackageExclusions( $packagePath, $this->options->basePath, $this->excludeEntries ) );
+            // An extension's own vendor/ holds libraries bundled with it, often the same packages as the root
+            // vendor/: never an override of a root class or of another extension's class (they stay in the
+            // extension array, -e)
+            if ( $mode === self::MODE_KERNEL_OVERRIDE )
+                $extraExcludeExtensionDirs[] = '@^' . self::exclusionBase( $packagePath ) . self::EXCLUSION_SEPARATOR . 'vendor($|' . self::EXCLUSION_SEPARATOR . ')@';
             $packageFiles = $this->buildFileList( $packagePath, $extraExcludeExtensionDirs );
             if ( is_array( $packageFiles ) )
             {
+                // the files of one package in byte order: of two files of one extension that declare the same class
+                // the lower path wins, whatever order the file system lists them in
+                sort( $packageFiles, SORT_STRING );
                 $files = array_merge( $files, $packageFiles );
             }
         }
@@ -745,7 +937,7 @@ class eZAutoloadGenerator
 
                 case self::MODE_EXTENSION:
                 case self::MODE_KERNEL_OVERRIDE:
-                    $retFiles[$modusOperandi] = $this->buildExtensionFileList( $extraExcludeDirs );
+                    $retFiles[$modusOperandi] = $this->buildExtensionFileList( $extraExcludeDirs, $modusOperandi );
                     break;
 
                 case self::MODE_TESTS:
@@ -1170,6 +1362,14 @@ class eZAutoloadGenerator
                 {
                     list( $className, $filePath ) = $declaration;
 
+                    // The override scan collects every copy first and decides once all active extensions are read
+                    // (resolveOverrides()): which class is an override depends on all the copies, not the first one
+                    if ( $mode === self::MODE_KERNEL_OVERRIDE )
+                    {
+                        $this->overrideCopies[$className][] = array( $filePath, (bool)$declaration[2] );
+                        continue;
+                    }
+
                     // Here there are two code paths.
                     // MODE_KERNEL_OVERRIDE will only add a class if
                     // it exists in the MODE_KERNEL autoload array.
@@ -1188,11 +1388,23 @@ class eZAutoloadGenerator
                 }
             }
 
+            if ( $mode === self::MODE_KERNEL_OVERRIDE )
+            {
+                $retArray = $this->resolveOverrides( $this->overrideCopies );
+                foreach ( $retArray as $unused )
+                    $this->incrementProgressStat( self::OUTPUT_PROGRESS_PHASE2, 'classAdded' );
+            }
+
             $this->stopProgressOutput( self::OUTPUT_PROGRESS_PHASE2 );
             $summary = $this->duplicatesWarning( $mode );
             if ( $summary !== null )
             {
-                $this->logWarning( $summary );
+                // Two copies of one override are not an error: the first registered wins and the others are skipped,
+                // reported as a notice (the state file and the doctor keep the list)
+                if ( $mode === self::MODE_KERNEL_OVERRIDE )
+                    $this->log( $summary );
+                else
+                    $this->logWarning( $summary );
             }
             // Byte order of the class names (SORT_STRING), so the order never depends on how PHP compares
             // two names that look numeric, and a regenerated file is byte-identical to the committed one
@@ -1496,6 +1708,530 @@ END;
     }
 
     /**
+     * Decides, from every copy the override scan found, which classes are overrides and which copy wins.
+     *
+     * A class declared in an active extension is an override when its name is in the kernel array, when Composer
+     * knows it (class map, PSR-4, PSR-0; composerFile()), or when more than one active extension declares it. The
+     * first registered copy wins: the copies come in the order the extensions are registered (extensionOrder()), the
+     * files of one extension in byte order. The later copies are skipped and listed as a notice, never an error.
+     *
+     *  - kernel: as before; any declaration counts, the kernel class is replaced.
+     *  - vendor: Composer knows the class and resolves it outside the extension that declares it (an extension
+     *    installed by Composer whose own autoload names the class does not override itself). Only unconditional
+     *    declarations count, so a polyfill (if ( !class_exists( ... ) ) { class ... }) never replaces a library.
+     *  - extension: two or more active extensions declare a class neither the kernel nor Composer has. The extension
+     *    array (-e) walks the active extensions in the same order, so it already names the winner; the class is not
+     *    repeated in the override array, which keeps the override loader out of every request that needs no override.
+     *
+     * Fills overrideState() and the duplicate list (duplicatesWarning()).
+     *
+     * @param array $copies class name as written => list of array( file, unconditional )
+     * @return array class name as written => the winning file, for the override array (kernel and vendor overrides)
+     */
+    protected function resolveOverrides( array $copies )
+    {
+        $kernel = is_array( $this->existingAutoloadArrays[self::MODE_KERNEL] ) ? $this->existingAutoloadArrays[self::MODE_KERNEL] : array();
+        if ( !$kernel )
+        {
+            $this->logWarning( "No existing kernel autoload array found. Please generate kernel autoloads first." );
+        }
+
+        $map = array();
+        $overrides = array();
+        $this->duplicates[self::MODE_KERNEL_OVERRIDE] = array();
+        foreach ( $copies as $written => $list )
+        {
+            $class = str_replace( '\\\\', '\\', $written );
+
+            // one entry per file: a file that declares the class twice (if/else) is one copy
+            $byFile = array();
+            foreach ( $list as $copy )
+            {
+                $byFile[$copy[0]] = isset( $byFile[$copy[0]] ) ? ( $byFile[$copy[0]] || $copy[1] ) : $copy[1];
+            }
+            $entries = array();
+            foreach ( $byFile as $file => $unconditional )
+            {
+                $entries[] = array( 'file' => $file, 'extension' => $this->extensionOfFile( $file ), 'unconditional' => $unconditional );
+            }
+
+            $kind = null;
+            $replaced = null;
+            if ( isset( $kernel[$class] ) )
+            {
+                $kind = 'kernel';
+                $replaced = $kernel[$class];
+            }
+            else
+            {
+                $entries = array_values( array_filter( $entries, function ( $entry ) { return $entry['unconditional']; } ) );
+                if ( !$entries )
+                    continue;
+                $composerFile = $this->composerFile( $class );
+                if ( $composerFile !== null )
+                {
+                    $own = $this->extensionOfFile( $composerFile );
+                    $foreign = array_filter( $entries, function ( $entry ) use ( $own ) { return $own === null || $entry['extension'] !== $own; } );
+                    // not an override of itself: the only copies are in the extension Composer loads the class from
+                    if ( !$foreign )
+                        continue;
+                    if ( $own !== null && $entries[0]['extension'] === $own )
+                    {
+                        // the extension Composer loads it from is registered first: it wins and Composer already
+                        // loads it; the other copies are skipped
+                        $kind = 'extension';
+                        $replaced = $entries[1]['file'];
+                    }
+                    else
+                    {
+                        $kind = 'vendor';
+                        $replaced = $composerFile;
+                    }
+                }
+                else if ( count( $entries ) > 1 )
+                {
+                    $kind = 'extension';
+                    $replaced = $entries[1]['file'];
+                }
+                else
+                {
+                    continue;
+                }
+            }
+
+            $winner = $entries[0];
+            $skipped = array();
+            foreach ( array_slice( $entries, 1 ) as $entry )
+            {
+                $skipped[] = array( 'file' => $entry['file'], 'extension' => $entry['extension'],
+                                    'rule' => $this->decidingRule( $winner, $entry ) );
+            }
+            if ( $skipped )
+            {
+                $this->duplicates[self::MODE_KERNEL_OVERRIDE][$written] = array_merge( array( $winner['file'] ),
+                    array_map( function ( $entry ) { return $entry['file']; }, $skipped ) );
+            }
+
+            $package = $this->packageOfFile( $replaced );
+            $overrides[$class] = array(
+                'kind' => $kind,
+                'file' => $winner['file'],
+                'extension' => $winner['extension'],
+                'replaced' => $replaced,
+                'replaced_sha1' => $this->fileChecksum( $replaced ),
+                'package' => $package[0],
+                'version' => $package[1],
+                'skipped' => $skipped,
+            );
+
+            if ( $kind === 'extension' )
+                continue;
+            $map[$written] = $winner['file'];
+            if ( $kind === 'kernel' )
+                $this->log( "Class {$class} in file {$winner['file']} will override:\n{$replaced} ({$this->targetTable( self::MODE_KERNEL )}/{$this->nameTable( self::MODE_KERNEL )})" );
+            else
+                $this->log( "Class {$class} in file {$winner['file']} will override the Composer class file:\n{$replaced}"
+                            . ( $package[0] !== null ? " ({$package[0]}" . ( $package[1] !== null ? " {$package[1]}" : '' ) . ")" : '' ) );
+        }
+
+        ksort( $map, SORT_STRING );
+        ksort( $overrides, SORT_STRING );
+        $runtimeMap = array();
+        foreach ( $map as $written => $file )
+            $runtimeMap[str_replace( '\\\\', '\\', $written )] = $file;
+        $this->overrideState = array(
+            'version' => self::OVERRIDE_STATE_VERSION,
+            'hash' => self::overrideMapHash( $runtimeMap ),
+            'order' => $this->extensionOrder(),
+            'overrides' => $overrides,
+            'replaced_changed' => array(),
+            'winner_changed' => array(),
+        );
+        return $map;
+    }
+
+    /**
+     * The hash of an override map as autoload.php reads it (class => file), the same however the array is ordered.
+     * The state file keeps it, so a long-lived process (Velocity) can tell that the map it loaded is not the current
+     * one (expOverrideAutoloader::hash()).
+     *
+     * @param array $map
+     * @return string
+     */
+    public static function overrideMapHash( array $map )
+    {
+        ksort( $map, SORT_STRING );
+        return sha1( serialize( $map ) );
+    }
+
+    /**
+     * Why $winner was chosen over $skipped, in words.
+     *
+     * @param array $winner
+     * @param array $skipped
+     * @return string
+     */
+    protected function decidingRule( array $winner, array $skipped )
+    {
+        if ( $winner['extension'] !== null && $winner['extension'] === $skipped['extension'] )
+            return "the lower path in byte order within the extension {$winner['extension']}";
+        $this->extensionOrder();
+        $global = $this->globalExtensions;
+        $winnerGlobal = in_array( $winner['extension'], $global, true );
+        $skippedGlobal = in_array( $skipped['extension'], $global, true );
+        if ( $winnerGlobal && $skippedGlobal )
+            return "{$winner['extension']} comes before {$skipped['extension']} in the active extensions";
+        if ( $winnerGlobal )
+            return "{$winner['extension']} is a global active extension, {$skipped['extension']} only a siteaccess's ActiveAccessExtensions";
+        return "{$winner['extension']} comes first in the ActiveAccessExtensions of the siteaccesses, in AvailableSiteAccessList order";
+    }
+
+    /**
+     * What the last override scan found: version, hash (of the override map), order (the extension order used),
+     * overrides (class => kind, file, extension, replaced, replaced_sha1, package, version, skipped), and what changed
+     * since the state file the scan found (replaced_changed, winner_changed). null before a scan.
+     *
+     * @return array|null
+     */
+    public function overrideState()
+    {
+        return $this->overrideState;
+    }
+
+    /**
+     * The path of the override state file, next to the override array.
+     *
+     * @return string
+     */
+    public function overrideStatePath()
+    {
+        $dir = $this->options->outputDir ? rtrim( $this->options->outputDir, "/\\" ) : $this->targetTable( self::MODE_KERNEL_OVERRIDE );
+        return $dir . DIRECTORY_SEPARATOR . 'ezp_override_state.php';
+    }
+
+    /**
+     * Compares the state of this scan with the one written by the last (the state file, when there is one): a file an
+     * override replaces whose checksum changed is a warning, a class whose winning copy changed a notice. Neither stops
+     * anything. Both are kept in the new state (replaced_changed, winner_changed) for the doctor.
+     *
+     * @return void
+     */
+    protected function compareOverrideState()
+    {
+        $path = $this->overrideStatePath();
+        $previous = is_file( $path ) ? @include $path : null;
+        if ( !is_array( $previous ) || !isset( $previous['overrides'] ) || !is_array( $previous['overrides'] ) )
+            return;
+        foreach ( $this->overrideState['overrides'] as $class => $override )
+        {
+            if ( !isset( $previous['overrides'][$class] ) )
+                continue;
+            $old = $previous['overrides'][$class];
+            if ( isset( $old['file'] ) && $old['file'] !== $override['file'] )
+            {
+                $this->overrideState['winner_changed'][$class] = array( 'old' => $old['file'], 'new' => $override['file'] );
+                $this->log( "The winning copy of {$class} changed since the last generation: {$old['file']} -> {$override['file']}" );
+            }
+            if ( isset( $old['replaced'], $old['replaced_sha1'] ) && $old['replaced'] === $override['replaced']
+                 && $old['replaced_sha1'] !== $override['replaced_sha1'] )
+            {
+                $oldVersion = isset( $old['version'] ) ? (string)$old['version'] : '';
+                $this->overrideState['replaced_changed'][$class] = array(
+                    'replaced' => $override['replaced'], 'old_sha1' => $old['replaced_sha1'], 'new_sha1' => $override['replaced_sha1'],
+                    'old_version' => $oldVersion, 'new_version' => (string)$override['version'] );
+                $this->logWarning( "The file the override of {$class} replaces has changed since the last generation: review the override.\n"
+                                   . "  override: {$override['file']}\n  replaced: {$override['replaced']}"
+                                   . ( $oldVersion !== '' || (string)$override['version'] !== '' ? " (version {$oldVersion} -> {$override['version']})" : '' ) );
+            }
+        }
+    }
+
+    /**
+     * The PHP source of the override state file.
+     *
+     * @return string
+     */
+    protected function overrideStateSource()
+    {
+        return "<?php\n/**\n * What the override scan found (bin/php/ezpgenerateautoloads.php -o): the overrides of the active extensions, the\n"
+             . " * file each one replaces with its checksum, the copies that were skipped, and the hash of var/autoload/ezp_override.php.\n"
+             . " * Generated: every run of the scan writes it again. Do not edit. ./console exp:autoload:overrides check reads it.\n */\n\n"
+             . "return " . var_export( $this->overrideState, true ) . ";\n";
+    }
+
+    /**
+     * The extension a file belongs to, by the packages collectExtensionPackages() found; null for a file outside them.
+     *
+     * @param string $file relative to the base path, or absolute
+     * @return string|null
+     */
+    protected function extensionOfFile( $file )
+    {
+        $real = realpath( $this->absolutePath( $file ) );
+        if ( $real === false )
+            return null;
+        $real = strtr( $real, '\\', '/' );
+        $found = null;
+        $length = 0;
+        foreach ( $this->packagePaths as $name => $path )
+        {
+            if ( strpos( $real, $path . '/' ) === 0 && strlen( $path ) > $length )
+            {
+                $found = (string)$name;
+                $length = strlen( $path );
+            }
+        }
+        return $found;
+    }
+
+    /**
+     * $file resolved against the base path when it is relative.
+     *
+     * @param string $file
+     * @return string
+     */
+    protected function absolutePath( $file )
+    {
+        $file = (string)$file;
+        if ( $file !== '' && ( $file[0] === '/' || $file[0] === '\\' || preg_match( '@^[A-Za-z]:[\\\\/]@', $file ) ) )
+            return $file;
+        return rtrim( $this->options->basePath, '/\\' ) . '/' . $file;
+    }
+
+    /**
+     * $file relative to the base path when it lies inside it, else as given (with "/" separators).
+     *
+     * @param string $file
+     * @return string
+     */
+    protected function relativeToBase( $file )
+    {
+        $real = realpath( $file );
+        $base = realpath( $this->options->basePath );
+        if ( $real === false || $base === false )
+            return strtr( $file, '\\', '/' );
+        $real = strtr( $real, '\\', '/' );
+        $base = rtrim( strtr( $base, '\\', '/' ), '/' );
+        return strpos( $real, $base . '/' ) === 0 ? substr( $real, strlen( $base ) + 1 ) : $real;
+    }
+
+    /**
+     * The SHA-1 of a file, null when it cannot be read.
+     *
+     * @param string $file
+     * @return string|null
+     */
+    protected function fileChecksum( $file )
+    {
+        $sum = @sha1_file( $this->absolutePath( $file ) );
+        return $sum === false ? null : $sum;
+    }
+
+    /**
+     * The package that owns a file, for the report only: array( name, version ). A file of the kernel or lib/ belongs to
+     * se7enxweb/exponential at the version of this installation, a vendor file to the package installed.json names for
+     * its folder, an extension file to the extension (version from its extension.xml). array( null, null ) otherwise.
+     *
+     * @param string $file
+     * @return array
+     */
+    protected function packageOfFile( $file )
+    {
+        $relative = strtr( (string)$file, '\\', '/' );
+        if ( strpos( $relative, 'kernel/' ) === 0 || strpos( $relative, 'lib/' ) === 0 )
+            return array( 'se7enxweb/exponential', class_exists( 'ExponentialSDK' ) ? ExponentialSDK::version() : null );
+
+        $extension = $this->extensionOfFile( $file );
+        if ( $extension !== null )
+        {
+            $version = null;
+            $xml = $this->packagePaths[$extension] . '/extension.xml';
+            if ( is_file( $xml ) && preg_match( '@<version>\s*([^<\s]+)\s*</version>@', (string)file_get_contents( $xml ), $m ) )
+                $version = $m[1];
+            return array( 'extension/' . $extension, $version );
+        }
+
+        $real = realpath( $this->absolutePath( $file ) );
+        $dir = $this->composerDirectory();
+        if ( $real === false || $dir === null )
+            return array( null, null );
+        $installed = $this->composerMap( 'installed.json' );
+        $packages = isset( $installed['packages'] ) && is_array( $installed['packages'] ) ? $installed['packages'] : $installed;
+        $real = strtr( $real, '\\', '/' );
+        $found = array( null, null );
+        $length = 0;
+        foreach ( (array)$packages as $package )
+        {
+            if ( !is_array( $package ) || !isset( $package['name'], $package['install-path'] ) )
+                continue;
+            $path = realpath( $dir . '/' . $package['install-path'] );
+            if ( $path === false )
+                continue;
+            $path = strtr( $path, '\\', '/' );
+            if ( strpos( $real, $path . '/' ) === 0 && strlen( $path ) > $length )
+            {
+                $found = array( (string)$package['name'], isset( $package['version'] ) ? (string)$package['version'] : null );
+                $length = strlen( $path );
+            }
+        }
+        return $found;
+    }
+
+    /**
+     * The vendor/composer directory of the installation, the one autoload.php loads Composer from: its own vendor/,
+     * else ../vendor/ (the legacy folder of a Platform project). null without one.
+     *
+     * @return string|null
+     */
+    public function composerDirectory()
+    {
+        $base = rtrim( $this->options->basePath, '/\\' );
+        foreach ( array( "$base/vendor", "$base/../vendor" ) as $vendor )
+        {
+            if ( is_file( "$vendor/autoload.php" ) && is_dir( "$vendor/composer" ) )
+                return "$vendor/composer";
+        }
+        return null;
+    }
+
+    /**
+     * One of Composer's generated files, read once per run and only read: autoload_classmap.php, autoload_psr4.php,
+     * autoload_namespaces.php, autoload_real.php (as text) or installed.json. An empty array (an empty string for
+     * autoload_real.php) when it is not there. No other Composer file is ever read, and none is written.
+     *
+     * @param string $name
+     * @return array|string
+     */
+    protected function composerMap( $name )
+    {
+        if ( !array_key_exists( $name, $this->composerMaps ) )
+        {
+            $dir = $this->composerDirectory();
+            $this->composerMaps[$name] = $dir === null ? ( $name === 'autoload_real.php' ? '' : array() ) : $this->readComposerFile( $dir . '/' . $name );
+        }
+        return $this->composerMaps[$name];
+    }
+
+    /**
+     * Reads one of Composer's generated files (see composerMap()).
+     *
+     * @param string $path
+     * @return array|string
+     */
+    protected function readComposerFile( $path )
+    {
+        $name = basename( $path );
+        if ( !is_file( $path ) )
+            return $name === 'autoload_real.php' ? '' : array();
+        if ( $name === 'autoload_real.php' )
+            return (string)file_get_contents( $path );
+        if ( $name === 'installed.json' )
+        {
+            $data = json_decode( (string)file_get_contents( $path ), true );
+            return is_array( $data ) ? $data : array();
+        }
+        $data = include $path;
+        return is_array( $data ) ? $data : array();
+    }
+
+    /**
+     * The file Composer would load $class from, the way Composer's ClassLoader finds it: the class map; then, unless
+     * the class map is authoritative, the PSR-4 prefixes from the longest to the shortest (each directory of a prefix
+     * in order, the first file that exists), the PSR-4 fallback directories, and the same for PSR-0. Relative to the
+     * base path when the file lies inside it. null when Composer does not know the class.
+     *
+     * @param string $class with single namespace separators
+     * @return string|null
+     */
+    public function composerFile( $class )
+    {
+        $classMap = $this->composerMap( 'autoload_classmap.php' );
+        if ( isset( $classMap[$class] ) )
+            return $this->relativeToBase( $classMap[$class] );
+
+        // An authoritative class map (composer dump-autoload --classmap-authoritative) holds every class Composer can
+        // load: what it does not list, Composer never loads
+        if ( strpos( preg_replace( '/\s+/', '', (string)$this->composerMap( 'autoload_real.php' ) ), 'setClassMapAuthoritative(true)' ) !== false )
+            return null;
+
+        if ( $this->composerPrefixes === null )
+        {
+            $this->composerPrefixes = array();
+            foreach ( array( 'psr4' => 'autoload_psr4.php', 'psr0' => 'autoload_namespaces.php' ) as $type => $mapName )
+            {
+                $prefixes = $this->composerMap( $mapName );
+                uksort( $prefixes, function ( $a, $b ) {
+                    return strlen( $b ) - strlen( $a ) ?: strcmp( $a, $b );
+                } );
+                $this->composerPrefixes[$type] = $prefixes;
+            }
+        }
+
+        foreach ( $this->composerPrefixes['psr4'] as $prefix => $dirs )
+        {
+            $prefix = (string)$prefix;
+            if ( $prefix !== '' && strncmp( $class, $prefix, strlen( $prefix ) ) !== 0 )
+                continue;
+            $logical = strtr( substr( $class, strlen( $prefix ) ), '\\', '/' ) . '.php';
+            foreach ( (array)$dirs as $dir )
+            {
+                if ( is_file( $dir . '/' . $logical ) )
+                    return $this->relativeToBase( $dir . '/' . $logical );
+            }
+        }
+
+        $position = strrpos( $class, '\\' );
+        $logical = $position !== false
+            ? strtr( substr( $class, 0, $position + 1 ), '\\', '/' ) . strtr( substr( $class, $position + 1 ), '_', '/' ) . '.php'
+            : strtr( $class, '_', '/' ) . '.php';
+        foreach ( $this->composerPrefixes['psr0'] as $prefix => $dirs )
+        {
+            $prefix = (string)$prefix;
+            if ( $prefix !== '' && strpos( $class, $prefix ) !== 0 )
+                continue;
+            foreach ( (array)$dirs as $dir )
+            {
+                if ( is_file( $dir . '/' . $logical ) )
+                    return $this->relativeToBase( $dir . '/' . $logical );
+            }
+        }
+        return null;
+    }
+
+    /**
+     * The overrides the active-only scan no longer takes: kernel and Composer classes declared in extensions that are
+     * not active, as the doctor reports them (an upgrade turned them off). Nothing is written.
+     *
+     * @return array class => array( file, extension, kind, replaced )
+     */
+    public function inactiveOverrides()
+    {
+        $all = $this->allExtensionPackages();
+        $inactive = array_keys( array_diff_key( $all, array_flip( $this->extensionOrder() ) ) );
+        if ( !$inactive )
+            return array();
+        $scan = clone $this;
+        $scan->outputCallback = null;
+        $scan->output = null;
+        $scan->overrideCopies = array();
+        $scan->overrideState = null;
+        $scan->duplicates = array();
+        $scan->extensionOrder = $inactive;
+        $scan->mask = self::MODE_KERNEL_OVERRIDE;
+        $files = $scan->fetchFiles();
+        $scan->getClassFileList( isset( $files[self::MODE_KERNEL_OVERRIDE] ) ? $files[self::MODE_KERNEL_OVERRIDE] : array(), self::MODE_KERNEL_OVERRIDE );
+        $found = array();
+        foreach ( (array)( $scan->overrideState ? $scan->overrideState['overrides'] : array() ) as $class => $override )
+        {
+            if ( $override['kind'] === 'extension' )
+                continue;
+            $found[$class] = array( 'file' => $override['file'], 'extension' => $override['extension'],
+                                    'kind' => $override['kind'], 'replaced' => $override['replaced'] );
+        }
+        return $found;
+    }
+
+    /**
      * Determines if a class can be added to the autoload array.
      *
      * 1. When regenerating array for MODE, do not check for existance of
@@ -1612,8 +2348,12 @@ END;
             $kept = array_shift( $files );
             $lines[] = '  ' . str_replace( '\\\\', '\\', $class ) . ": kept {$kept}; left out " . implode( ', ', $files );
         }
+        if ( $mode === self::MODE_KERNEL_OVERRIDE )
+            return count( $list ) . " override(s) found in more than one copy; the first registered copy wins and the others are skipped "
+                   . "(the active extensions in order, then the ActiveAccessExtensions of each siteaccess in AvailableSiteAccessList order, then by path):\n"
+                   . implode( "\n", $lines );
         return count( $list ) . " class name(s) declared more than once in the {$this->nameTable( $mode )} array; "
-               . "the first file wins (active extensions in ActiveExtensions order, then the other extensions by name, then by path):\n"
+               . "the first file wins (active extensions, then each siteaccess's ActiveAccessExtensions, then the other extensions by name, then by path):\n"
                . implode( "\n", $lines );
     }
 
