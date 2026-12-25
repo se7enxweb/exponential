@@ -3666,7 +3666,7 @@ b2661906876c559f0a805cd1378d55b7  doc/changelogs/4.4/unstable/CHANGELOG-4.4.0bet
 3c780980b22c0994450e0b01f0ca9918  doc/changelogs/6.0/6.0.12.md
 20b7c5140c27148705a8bd11861002ef  doc/changelogs/6.0/6.0.13.md
 ba21ca58f6986ff6840de87589ad6858  doc/changelogs/6.0/6.0.14.md
-b847187359066a973c2641dffee7582a  doc/changelogs/6.0/6.0.15.md
+67774ffb1f4047242d30b710bd8902d9  doc/changelogs/6.0/6.0.15.md
 62a27cc345f6ef69f2f8bc85123ba051  doc/changelogs/6.0/6.0.2.md
 e170c3ef800c56fbe5d1af34b1041349  doc/changelogs/6.0/6.0.3.md
 377335ec93c70a1ae3abf53e956c2bee  doc/changelogs/6.0/6.0.4.md
@@ -14221,7 +14221,7 @@ fa9c3a0063330326492d2e26107df05b  doc/eng-us/standards/security.md
 965ab8e3c5a29dc3c29e89f7f5a9c31c  doc/eng-us/standards/source-control-and-releases.md
 d36f429bf540bec4d0f02b1a03c8e737  doc/eng-us/standards/testing-and-ci.md
 da415c78bc129f763956051975d39df0  doc/eng-us/standards/web-platform.md
-c100cc81c841db1beb847b5fde2f9aab  doc/eng-us/translation-waves.md
+22cace3c81504fa133315b83297b3e9b  doc/eng-us/translation-waves.md
 b5d6163edf1cbc5156a229c0c81b18a6  doc/ger-de/.dirnames.json
 c7ae3e71cdde7c033d2304017ac19e05  doc/ger-de/.examples/descriptions/01-command-accesscheck.json
 f77e4834fb4986fb36525405afcd34c1  doc/ger-de/.examples/descriptions/02-command-explogs-file.json
@@ -24665,7 +24665,7 @@ c14434c498b33fd33143ddec39a92283  doc/ger-de/standards/sicherheit.md
 2e72d88a464eb72944b7cc94d0cc2b17  doc/ger-de/standards/tests-und-ci.md
 f1b4a7cf645fcdcd0e1f0c602ecdd3b5  doc/ger-de/standards/versionsverwaltung-und-releases.md
 e7ccb3978c61a327f7b4476323ef77ac  doc/ger-de/standards/webplattform.md
-e609d94a275deed881d1d89004f215d3  doc/ger-de/uebersetzungswellen.md
+d06874675843e1169297f7c8082b5c23  doc/ger-de/uebersetzungswellen.md
 76f008d3210ea04134eb2cdd97114e19  doc/ger-de/wettbewerb/README.md
 8d3cd5e943f1c380226f1da2ccc1808f  doc/ger-de/wettbewerb/andere-sprachen.md
 2305f3b9ca92652ba7583ceae2a4ec7d  doc/ger-de/wettbewerb/php-cms-und-frameworks.md
@@ -34277,7 +34277,6 @@ aedeb063cccdac8b289b3bb79708ba9b  tests/tests/extension/ezjscore/ezjscServerRout
 308f8497df5108cc05061ace8a9ff23e  tests/tests/extension/ezjscore/ezjscServerGroupsAreUniqueTest.php
 151202f6b6af0a804e058871ee75ab48  tests/tests/extension/ezoe/ezoeBrowseSortByTest.php
 12ac744b52d1ce23dc78f2cf967742f0  bin/php/autoloadoverrides.php
-65b77d32d1166c98f3b8e10246570325  doc/changelogs/6.0/unreleased/autoload-overrides-phase1.md
 70481a743fed184a934da9e32d008866  doc/eng-us/bc/6.0/autoload-overrides.md
 9a7e3ea42379abd6da3972c17e3c2bd0  doc/eng-us/features/6.0/autoload-overrides.md
 11ea45d12cfd7000a0a0010dccefa180  kernel/private/classes/commands/autoloadoverrides.php
