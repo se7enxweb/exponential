@@ -187,6 +187,44 @@ class expLayoutSetPage
     }
 
     /**
+     * Keeps the page of this request out of every cache: the template-block cache of the {cache-block} it is called
+     * in and the caches in front of the site (Velocity, the front nginx, a CDN), and writes a warning.
+     *
+     * A layout set calls it when a page whose layout has blocks could not be drawn from its layout: the layout or a
+     * block failed to load for a moment (a database or cluster file system that did not answer), so the page has no
+     * body. Without it the empty page was kept as if it were the page, and every visitor got an empty sheet, an
+     * empty outline or an outline with no items for the lifetime of each cache. The next request draws it again.
+     *
+     * @param int $nodeId the page's node, for the warning
+     * @param string $layoutSet the layout set, for the warning
+     * @return bool true when the response headers could still be changed
+     */
+    public static function keepPageOutOfCaches( $nodeId = 0, $layoutSet = '' )
+    {
+        if ( class_exists( 'expCacheUntil' ) )
+            expCacheUntil::limit( 0, 'layout set ' . $layoutSet . ': page body not drawn' );
+        eZDebug::writeWarning( 'The layout of node ' . (int)$nodeId . ' gave no page body for the layout set "' . $layoutSet
+                               . '"; the page is not kept in any cache', __METHOD__ );
+        if ( headers_sent() )
+            return false;
+        header( 'Cache-Control: private, no-store', true );
+        header( 'Pragma: no-cache', true );
+        return true;
+    }
+
+    /**
+     * fetch( 'layout', 'page_not_kept', hash( 'node_id', <id>, 'layout_set', <name> ) ): keepPageOutOfCaches().
+     *
+     * @param int $nodeId
+     * @param string|false $layoutSet
+     * @return array( 'result' => bool )
+     */
+    public static function fetchPageNotKept( $nodeId = 0, $layoutSet = false )
+    {
+        return array( 'result' => self::keepPageOutOfCaches( $nodeId, $layoutSet === false || $layoutSet === null ? '' : (string)$layoutSet ) );
+    }
+
+    /**
      * fetch( 'layout', 'page_layout', hash( 'node_id', <id>, 'view_mode', 'full', 'layout_set', <name>, 'values', true() ) )
      *
      * @param int $nodeId

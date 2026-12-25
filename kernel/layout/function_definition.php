@@ -38,4 +38,20 @@ $FunctionList['page_layout'] = array( 'name' => 'page_layout',
                                                                     'type' => 'boolean',
                                                                     'required' => false,
                                                                     'default' => true ) ) );
+
+// Keeps the page out of every cache when its layout gave no page body for a moment (expLayoutSetPage::keepPageOutOfCaches(),
+// design:layout_set/page_body.tpl)
+$FunctionList['page_not_kept'] = array( 'name' => 'page_not_kept',
+                                        'operation_types' => array( 'read' ),
+                                        'call_method' => array( 'class' => 'expLayoutSetPage',
+                                                                'method' => 'fetchPageNotKept' ),
+                                        'parameter_type' => 'standard',
+                                        'parameters' => array( array( 'name' => 'node_id',
+                                                                      'type' => 'integer',
+                                                                      'required' => false,
+                                                                      'default' => 0 ),
+                                                               array( 'name' => 'layout_set',
+                                                                      'type' => 'string',
+                                                                      'required' => false,
+                                                                      'default' => false ) ) );
 ?>

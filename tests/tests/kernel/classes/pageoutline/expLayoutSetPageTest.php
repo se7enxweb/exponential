@@ -168,4 +168,17 @@ class expLayoutSetPageTest extends PHPUnit\Framework\TestCase
         $ini->setVariable( 'LayoutSetSettings', 'PageLayouts', 'disabled' );
         $this->assertFalse( expLayoutSetPage::layoutForNode( 2, 'full', 'print' ) );
     }
+
+    public function testAPageWithoutBodyIsNotKept()
+    {
+        // a page whose layout gave no body (a block or the layout could not be loaded for a moment) must not be kept
+        // by the template-block cache or a page cache: the request's expiry becomes 0
+        expCacheUntil::reset();
+        $this->assertNull( expCacheUntil::expires() );
+        $result = expLayoutSetPage::fetchPageNotKept( 2, 'print' );
+        $this->assertArrayHasKey( 'result', $result );
+        $this->assertIsBool( $result['result'] );
+        $this->assertSame( 0, expCacheUntil::expires() );
+        expCacheUntil::reset();
+    }
 }
