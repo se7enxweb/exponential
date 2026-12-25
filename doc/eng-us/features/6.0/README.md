@@ -174,6 +174,7 @@ nginx with PHP-FPM keep working as before.
 
 - [RAD tools: extension wizards, catalogue, survey and health check](rad-tools.md)
 - [Extensions in more than one folder](additional-extension-directories.md)
+- [Class overrides from extensions: kernel, Composer and extension classes](autoload-overrides.md)
 - [Setup > Extensions: loading order and safe saving](extension-loading-order.md)
 - [Extension list: sort, inspect and download any extension](extension-list-and-downloads.md)
 - [An extension can replace a kernel module](extension-module-override.md)

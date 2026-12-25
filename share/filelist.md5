@@ -33,8 +33,8 @@ b1661dde33431f1db0841cd01357015b  .github/workflows/serverless-deploy.yml
 b7540fdcef018ec86a7185ccc734ac2f  Makefile
 46d7c5927b660b8e28c605d18208b235  README.md
 edc8679bb8f166efb213766609d84034  SECURITY.md
-8025001109447b28cbca68c761ad0c51  autoload.php
-b836c780c696ecccd3a6a100d75e6884  autoload/ezp_kernel.php
+424494e9b02d8daf17b2bc61e946183c  autoload.php
+076189bafe6c902ad834e35625339196  autoload/ezp_kernel.php
 4f5aae97c4777e3d9fe309fc409be8d6  benchmarks/classes/ezbenchmark.php
 9c88f2cf9ede23d32cabee36659239f2  benchmarks/classes/ezbenchmarkcase.php
 dbc264cff80d6c4b0b5fd393d1b45297  benchmarks/classes/ezbenchmarkclirunner.php
@@ -3769,7 +3769,7 @@ bbcfbb1065eefc4a3f53987a1bad5fb1  doc/changelogs/extensions/xrowmetadata.md
 3006c71e654fec0874e5feb055cd2101  doc/eng-us/CONFIGURING.md
 ca2fd187fc38c1a85b1db747913fb559  doc/eng-us/DISTRIBUTIONS.md
 194ccdb8124602f41e166134633141d7  doc/eng-us/EXPONENTIAL_WORLD.md
-1324bd03908c742fd21a0406c3594b08  doc/eng-us/EXTENDING.md
+1a0f9a488eebafbe02f267758e268563  doc/eng-us/EXTENDING.md
 ba34fdb46710aeaf4d07089fce9a4354  doc/eng-us/HISTORY.md
 4cb13e05296602943b5f74e0d61264c4  doc/eng-us/INSTALL.md
 a380925ee61c7241b4f04ced540c371e  doc/eng-us/INTEGRATING.md
@@ -7294,7 +7294,7 @@ f5132156a14ca2bfc828685864f93610  doc/eng-us/features/5.4/configurable_dfs_clust
 c1e6f7140df76368c9e37c8e9cd04636  doc/eng-us/features/5.4/event.txt
 f419d28c3a4373456e07228fe7a92255  doc/eng-us/features/5.90/README.md
 79726a141ab55b1f07b48c692d681dd3  doc/eng-us/features/5.90/event.md
-77ad338575bcca4fec2adff122d53921  doc/eng-us/features/6.0/README.md
+2b8d859b22824140b1253f194dbaf211  doc/eng-us/features/6.0/README.md
 f55de11d14ed02bbc6737bf957afba48  doc/eng-us/features/6.0/about-and-package-pages.md
 36a71395fa49ed9a5d57c795b275c841  doc/eng-us/features/6.0/access-and-cache-filters.md
 c8c82226e2ad84aaddb04a5964a53c40  doc/eng-us/features/6.0/access-array-prefetch.md
@@ -26720,7 +26720,7 @@ a6b32c02eac02ad5e5f60eeebec0f065  kernel/classes/expuserloginintegrity.php
 6fb8f6b64b7e60deac1a6bebb78502f4  kernel/classes/expvelocity.php
 19e11caccded54f40d509fb860ec029e  kernel/classes/expvelocityconfig.php
 c6d0dd156c86b1fa03d195490e8603ba  kernel/classes/expvelocityconfiglayout.php
-54ac3475ee67a4c5b1881b7f60c213d1  kernel/classes/expvelocitydeploy.php
+9a87b3a968f4bd7ba47320e3ac39aed5  kernel/classes/expvelocitydeploy.php
 d4a33999bc67e09109fbc95799795fe4  kernel/classes/expvelocityfrankenphp.php
 5651f9df3e33e698bd1dd080c379ef12  kernel/classes/expvelocityfrankenphpinstaller.php
 e390716f8c889a9f43929c077f85fe9f  kernel/classes/expvelocitymarkers.php
@@ -28098,7 +28098,7 @@ fa761a40fe7d41e91ba862bc49165f1b  kernel/private/classes/expcontentsecuritypolic
 593e066cdddeeb429a9d16958b69be48  kernel/private/classes/expcontentsecuritypolicyreport.php
 99a7be417851b08224e1c53742d69089  kernel/private/classes/expfileconsistencyreport.php
 67612bbc46d1919f3e46ee71c78b349b  kernel/private/classes/expschemaconsistencyreport.php
-3826391a552d25f8c88fbbd0fc740d1f  kernel/private/classes/ezautoloadgenerator.php
+8193b6b93699a60b0aa853393bbd9ec6  kernel/private/classes/ezautoloadgenerator.php
 522b28d8908980ff18d5908c5fb9cbc1  kernel/private/classes/ezcontentobjectstate.php
 5982b092a5a3773cf3392220e3331d45  kernel/private/classes/ezcontentobjectstategroup.php
 1a263ba37101496deadc693df037a8d6  kernel/private/classes/ezcontentobjectstategrouplanguage.php
@@ -31044,7 +31044,7 @@ bbf1056a2362f3aa6c8cceea081afffb  tests/runtests.php
 f6aad95f969453408005cbbf976919be  tests/settings/test_ezmail_plain.ini
 ebbc3ce510ff4a7c98c5587991dac113  tests/settings/test_ezmail_ssl.ini
 433535bbea030ca66be73ed16d242a2e  tests/suite.php
-339f364131863389f2ca7190d0323f2e  tests/test-map.json
+6b4c005372d6cd95aa99235f54ef039b  tests/test-map.json
 afd064bd1aec4edd6a967a1e00e11387  tests/tests/bin/CiWorkflowPullRequestTest.php
 aab68864c45774a2a976dbdc7ba53f78  tests/tests/bin/ConsoleExtensionAliasTest.php
 b93b286979fa3eef6b6b03fd1197dd31  tests/tests/bin/CopyrightNoticeTest.php
@@ -32661,7 +32661,7 @@ c180086b69ad2bf9f6dbcf2cba9ea491  tests/tests/kernel/logviewer/expLogTailTest.ph
 85bb01b9626567a8d02f7b9f7473e370  tests/tests/kernel/logviewer/expLogViewerTestFixtures.php
 b30d41d661c2cbeecff3207eaaef9812  tests/tests/kernel/logviewer/expLogWebServerFormatsTest.php
 915b0159309b2b0a7d6a3185965ecd2d  tests/tests/kernel/logviewer/expLogWrapPreferenceTest.php
-60f59b0e91c37683bb315dd1cf475c05  tests/tests/kernel/private/autoload/eZAutoloadGeneratorTest.php
+bd97dd43898f421775ec3776fe6aee52  tests/tests/kernel/private/autoload/eZAutoloadGeneratorTest.php
 3b436289e6603bf3f85dd06a8320c4de  tests/tests/kernel/private/classes/ContentSearchPathPrefixSubTreeTest.php
 5c1e00eecf1f5e6fd36de05512d36fd3  tests/tests/kernel/private/classes/ContentSearchRequestTest.php
 46082e8cfdf366ee3204ae014910258b  tests/tests/kernel/private/classes/WebDAVPathsTest.php
@@ -34276,3 +34276,10 @@ aedeb063cccdac8b289b3bb79708ba9b  tests/tests/extension/ezjscore/ezjscServerRout
 122380e2b431ff3e0fb1687d00a32f92  tests/tests/extension/ezjscore/ezjscServerShippedPoliciesTest.php
 308f8497df5108cc05061ace8a9ff23e  tests/tests/extension/ezjscore/ezjscServerGroupsAreUniqueTest.php
 151202f6b6af0a804e058871ee75ab48  tests/tests/extension/ezoe/ezoeBrowseSortByTest.php
+12ac744b52d1ce23dc78f2cf967742f0  bin/php/autoloadoverrides.php
+65b77d32d1166c98f3b8e10246570325  doc/changelogs/6.0/unreleased/autoload-overrides-phase1.md
+70481a743fed184a934da9e32d008866  doc/eng-us/bc/6.0/autoload-overrides.md
+9a7e3ea42379abd6da3972c17e3c2bd0  doc/eng-us/features/6.0/autoload-overrides.md
+11ea45d12cfd7000a0a0010dccefa180  kernel/private/classes/commands/autoloadoverrides.php
+19222392f1486c08856c6e6e4368ebc8  kernel/private/classes/expautoloadoverridesdoctor.php
+6563690383c12b187eaa50b9db03a192  tests/tests/kernel/private/autoload/expAutoloadOverridesTest.php

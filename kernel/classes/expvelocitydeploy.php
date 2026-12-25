@@ -32,6 +32,10 @@
  *
  *   1  extension autoloads             bin/php/ezpgenerateautoloads.php -e
  *   2  kernel autoloads (--kernel)     bin/php/ezpgenerateautoloads.php -k, kernel/ and lib/ only
+ *  2a  override autoloads              bin/php/ezpgenerateautoloads.php -o (active extensions only), then
+ *                                      bin/php/autoloadoverrides.php check --quick: a FAIL stops the
+ *                                      deploy, a warning does not (SKIP when
+ *                                      EZP_AUTOLOAD_ALLOW_KERNEL_OVERRIDE is off)
  *   3  INI caches                      bin/php/ezcache.php --clear-tag=ini; its last item,
  *                                      kernelservices, compiles the kernel service
  *                                      container again (exp:services:compile)
@@ -126,6 +130,14 @@ class expVelocityDeploy
             $steps[] = $this->commandStep( 'autoload-kernel', 'kernel autoloads (kernel/ and lib/)',
                 array( 'bin/php/ezpgenerateautoloads.php', '-k', '-q', '--exclude=' . implode( ',', $this->kernelExcludes() ) ),
                 $noAutoload, 'autoload/ezp_kernel.php' );
+
+        // The overrides of the active extensions (kernel, Composer and other extensions' classes), after the kernel
+        // array they are compared with, then the doctor: a FAIL stops the deploy, a skipped copy or a replaced file
+        // that changed is a warning in its output and never stops it
+        $noOverrides = $noAutoload !== '' ? $noAutoload : ( self::overridesEnabled() ? '' : 'overrides off (EZP_AUTOLOAD_ALLOW_KERNEL_OVERRIDE in config.php)' );
+        $steps[] = $this->commandStep( 'autoload-overrides', 'override autoloads (active extensions)',
+            array( 'bin/php/ezpgenerateautoloads.php', '-o', '-q' ), $noOverrides, 'var/autoload/ezp_override.php' );
+        $steps[] = $this->overridesCheckStep( $noOverrides );
 
         $plan = $this->cachePlan();
         $ini = $this->commandStep( 'ini', 'INI caches',
@@ -819,6 +831,44 @@ class expVelocityDeploy
                     return array( true, $writes . ' written' );
                 }
                 return array( true, $tail );
+            },
+        );
+    }
+
+    /**
+     * Whether the installation loads overrides (EZP_AUTOLOAD_ALLOW_KERNEL_OVERRIDE in config.php).
+     *
+     * @return bool
+     */
+    public static function overridesEnabled()
+    {
+        return defined( 'EZP_AUTOLOAD_ALLOW_KERNEL_OVERRIDE' ) && EZP_AUTOLOAD_ALLOW_KERNEL_OVERRIDE;
+    }
+
+    /**
+     * The doctor of the overrides (./console exp:autoload:overrides check --quick): FAIL only when it exits 1, which
+     * it does only for a FAIL finding. Its warnings (a replaced file that changed) are shown, never a failure.
+     *
+     * @param string $skip
+     * @return array
+     */
+    protected function overridesCheckStep( $skip )
+    {
+        $self = $this;
+        $args = array( 'bin/php/autoloadoverrides.php', 'check', '--quick', '--allow-root-user' );
+        return array(
+            'id' => 'autoload-overrides-check', 'label' => 'override check', 'skip' => $skip,
+            'command' => 'php ' . implode( ' ', $args ),
+            'dry' => function () use ( $args ) { return 'php ' . implode( ' ', $args ); },
+            'run' => function () use ( $self, $args ) {
+                list( $code, $output ) = $self->runCommand( array_merge( array( PHP_BINARY ), $args ) );
+                $problems = array_values( preg_grep( '/^(FAIL|WARNING)\s/', $output ) );
+                $message = $problems ? implode( ' | ', array_slice( $problems, 0, 3 ) ) : trim( (string)end( $output ) );
+                if ( $code === 1 )
+                    return array( false, $message );
+                if ( $code !== 0 )
+                    return array( false, 'exit ' . $code . ': ' . trim( implode( ' ', array_slice( $output, -3 ) ) ) );
+                return array( true, $message );
             },
         );
     }

@@ -198,6 +198,131 @@ if ( !defined( 'EZCBASE_ENABLED' ) )
     }
 }
 
+// The override loader: the classes the override scan (bin/php/ezpgenerateautoloads.php -o) found in the active
+// extensions -- copies of kernel classes and of Composer classes -- loaded before Composer and the kernel can answer
+// for them. Registered in front of every loader (prepended) once Composer is in place, and only when
+// EZP_AUTOLOAD_ALLOW_KERNEL_OVERRIDE is true and var/autoload/ezp_override.php names a class: an installation without
+// overrides keeps exactly the loaders it had. See doc/eng-us/features/6.0/autoload-overrides.md.
+if ( !class_exists( 'expOverrideAutoloader', false ) )
+{
+    /**
+     * Loads the classes of the override array, ahead of Composer.
+     *
+     * @package kernel
+     */
+    class expOverrideAutoloader
+    {
+        /** class name => file relative to the installation root */
+        protected static $map = array();
+
+        /** the installation root the paths are relative to */
+        protected static $root = '';
+
+        /** whether load() is registered */
+        protected static $registered = false;
+
+        /**
+         * Registers the loader in front of the others when overrides are switched on (EZP_AUTOLOAD_ALLOW_KERNEL_OVERRIDE)
+         * and the override array of $root names at least one class. Does nothing otherwise.
+         *
+         * @param string $root the installation root
+         * @return bool whether it is registered
+         */
+        public static function registerFor( $root )
+        {
+            if ( !defined( 'EZP_AUTOLOAD_ALLOW_KERNEL_OVERRIDE' ) || !EZP_AUTOLOAD_ALLOW_KERNEL_OVERRIDE )
+                return false;
+            $file = $root . '/var/autoload/ezp_override.php';
+            if ( !file_exists( $file ) )
+                return false;
+            $map = include $file;
+            if ( !is_array( $map ) || !$map )
+                return false;
+            return self::register( $map, $root );
+        }
+
+        /**
+         * Registers the loader for $map (class => path relative to $root), in front of every loader registered so far.
+         *
+         * @param array $map
+         * @param string $root
+         * @return bool
+         */
+        public static function register( array $map, $root )
+        {
+            self::$map = $map;
+            self::$root = rtrim( (string)$root, '/\\' );
+            if ( self::$registered )
+                spl_autoload_unregister( array( __CLASS__, 'load' ) );
+            self::$registered = spl_autoload_register( array( __CLASS__, 'load' ), true, true );
+            return self::$registered;
+        }
+
+        /**
+         * Takes the loader out of the queue and forgets its map.
+         *
+         * @return void
+         */
+        public static function unregister()
+        {
+            if ( self::$registered )
+                spl_autoload_unregister( array( __CLASS__, 'load' ) );
+            self::$registered = false;
+            self::$map = array();
+        }
+
+        /**
+         * Loads $className from the override array; returns at once for any other class. Always from disk, never from
+         * an engine archive: an override lives in an extension, outside the archive.
+         *
+         * @param string $className
+         * @return void
+         */
+        public static function load( $className )
+        {
+            if ( isset( self::$map[$className] ) )
+            {
+                require self::$root . '/' . self::$map[$className];
+            }
+        }
+
+        /**
+         * The map in use: class => file.
+         *
+         * @return array
+         */
+        public static function map()
+        {
+            return self::$map;
+        }
+
+        /**
+         * Whether the loader is registered.
+         *
+         * @return bool
+         */
+        public static function isRegistered()
+        {
+            return self::$registered;
+        }
+
+        /**
+         * The hash of the map in use, as the generator writes it into var/autoload/ezp_override_state.php
+         * (eZAutoloadGenerator::overrideMapHash()): a long-lived process whose hash differs runs an old map.
+         *
+         * @return string
+         */
+        public static function hash()
+        {
+            $map = self::$map;
+            ksort( $map, SORT_STRING );
+            return sha1( serialize( $map ) );
+        }
+    }
+
+    expOverrideAutoloader::registerFor( __DIR__ );
+}
+
 // Check if ezpAutoloader exists because it can be already declared if running in the Symfony context (e.g. CLI scripts)
 if ( !class_exists( 'ezpAutoloader', false ) )
 {
