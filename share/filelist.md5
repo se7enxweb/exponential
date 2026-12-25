@@ -290,7 +290,7 @@ ae520ee82f3fac3724a7f019fc6f1900  bin/php/upgradescripts.php
 26b3edf9dc109ee43f6a9e6d5ff25996  bin/php/userlogincheck.php
 52d30c019216fe59c64b106ccf6c0b15  bin/php/userpasswordchangerequired.php
 e080ea17a43ea7eb305f29d7c179cd68  bin/php/velocity-router.php
-ea95eaa63fc88e965305e25abcd4f11a  bin/php/velocity-warmup.php
+407f1d828cbaaa8e22feb8d9cee0d5e1  bin/php/velocity-warmup.php
 9fd024d34d9d17d6ffff78250d2251c2  bin/php/velocity.php
 afb7b4a8732cfa88c232882d2918a85a  bin/php/verify_aliases.php
 746c2a1c074d2ebed2968bba8603808a  bin/php/warm.php
@@ -959,8 +959,8 @@ c254aa5b740c924280c4fa4d4e8e2abc  design/admin/templates/setup/cronjobs.tpl
 afea2c896730f8b9142080fee6e1ebdd  design/admin/templates/setup/designextension.tpl
 11f0aa0693cddbf698731e7dc5e1e576  design/admin/templates/setup/extensions.tpl
 e7c49888f84d392e3d9c0fac2a8ed395  design/admin/templates/setup/handlerextension.tpl
-b9b8e8c4f8e887168403979804033f3c  design/admin/templates/setup/info.tpl
-b6cd17ce32f4503e4efa3de4023ae532  design/admin/templates/setup/kerneloverride.tpl
+f469ada847d9ad82317fd42a6bde7a22  design/admin/templates/setup/info.tpl
+8c8ee22d6e9973940b6d220cae6c4169  design/admin/templates/setup/kerneloverride.tpl
 eacee175f5e07d58189157eaa7467993  design/admin/templates/setup/languages.tpl
 ca6112f52c0a55fa42d0d6ac29be1376  design/admin/templates/setup/logs.tpl
 df09b89f8f579b2d6f7ce1395b00a615  design/admin/templates/setup/logs_confirm.tpl
@@ -1846,8 +1846,8 @@ bcc6fac52cd63e0ba2bcce141517af36  design/admin4/templates/setup/cronjobs.tpl
 a315b9c16918314f9c19ab0edd9f8b90  design/admin4/templates/setup/designextension.tpl
 01afcceb996d6f653f6599ae71f13b89  design/admin4/templates/setup/extensions.tpl
 b9cd4ebc6b5eb9bb5812b3a9c372f58b  design/admin4/templates/setup/handlerextension.tpl
-7f69ce215d01929ac91ec64d405c594c  design/admin4/templates/setup/info.tpl
-9fc1feee567245ebce4be0498505942e  design/admin4/templates/setup/kerneloverride.tpl
+0056f2cfdae7430ca4e8a407b986f909  design/admin4/templates/setup/info.tpl
+2600b3f99e8eaf8868621b7eb22b5ead  design/admin4/templates/setup/kerneloverride.tpl
 eacee175f5e07d58189157eaa7467993  design/admin4/templates/setup/languages.tpl
 ca6112f52c0a55fa42d0d6ac29be1376  design/admin4/templates/setup/logs.tpl
 df09b89f8f579b2d6f7ce1395b00a615  design/admin4/templates/setup/logs_confirm.tpl
@@ -18021,7 +18021,7 @@ acc487d9c36faff1bcb4a95e881e5d84  doc/ger-de/funktionen/5.3/shop_product_datatyp
 81a06529aa5a114c917bea48b5ff371a  doc/ger-de/funktionen/5.4/konfigurierbares-dfs-cluster-backend.md
 9b3af7c6cb2607f23f4c8b1838cc9833  doc/ger-de/funktionen/5.90/README.md
 7ca840569dd5972d84638922dc92a457  doc/ger-de/funktionen/5.90/ereignis.md
-b5807864afebe411e07b11db939ae87a  doc/ger-de/funktionen/6.0/README.md
+2da9ed4b5951737f4ee8cd3ae5f6b0fa  doc/ger-de/funktionen/6.0/README.md
 2d9cc7c3abc590659a8e6237312d408e  doc/ger-de/funktionen/6.0/admin-links-der-registrierung.md
 c42f6063193b16db2d02b1241393196b  doc/ger-de/funktionen/6.0/admin-links-folgen-den-berechtigungen.md
 bb1cb6cf268ab524e4a3ea1fd0eef9f6  doc/ger-de/funktionen/6.0/admin3-responsives-admin.md
@@ -28354,8 +28354,8 @@ b3bdcdc24bb02063bdaa0029435ade1c  kernel/private/classes/views/setup/cachetoolba
 00e81dd6654ca58068a8749a822ad504  kernel/private/classes/views/setup/extensions.php
 508f3b67693fe326ad283ce37440dfc2  kernel/private/classes/views/setup/ezsetup.php
 ae11e7010436d30804244b58f892c156  kernel/private/classes/views/setup/handlerextension.php
-173c6b2e523487c5fe12068cbe95c023  kernel/private/classes/views/setup/info.php
-145b00435bed599bec736dee0133ebc6  kernel/private/classes/views/setup/kerneloverride.php
+05210e21cc4f0ea80dc4b70bbbe2acb6  kernel/private/classes/views/setup/info.php
+a176bb2192ed91b15c9620ab19dc59b8  kernel/private/classes/views/setup/kerneloverride.php
 a6f073316218a9374b38119f3c9db570  kernel/private/classes/views/setup/languages.php
 f7105672fc2f37d05e44bb8d48832dbf  kernel/private/classes/views/setup/logs.php
 47ac27509cfdcff5cf527c84496eafb4  kernel/private/classes/views/setup/logsaction.php
@@ -28686,7 +28686,7 @@ a73da593c1c2fd19ce9b804b4dd0d58c  kernel/setup/expcontentextensionwizard.php
 5b77405d6917901664bc192651f66d23  kernel/setup/expdesignextensionwizard.php
 135997b8406347e7904ab0766e4bb752  kernel/setup/expextensionwizard.php
 7badb755c70d53b3672683b3d0a47b52  kernel/setup/exphandlerwizard.php
-45dfc714dc8403f525b5dae61ff9b9d8  kernel/setup/expkerneloverridewizard.php
+93bbfbe4a4bdd7a9261ad9a671a008c2  kernel/setup/expkerneloverridewizard.php
 b3a74fa8e0832a2c512b61fcfb54ec0d  kernel/setup/expmoduleextensionwizard.php
 63c862328e81c6cdacd8c319fdc0976f  kernel/setup/expmoduletablecode.php
 cfb9cc3c1bf7c603910c143db3b0bb31  kernel/setup/expmoduletablewizard.php
@@ -30737,7 +30737,7 @@ d1edfc6fda691f10cf3306642f0eb98f  share/translations/dut-NL/GUIDE.md
 27c0828353fe98bea13c97a1d808551c  share/translations/ell-GR/GUIDE.md
 84f9db1cb2d8476786c8b93c2430ef50  share/translations/ell-GR/translation.ts
 9e0805e9fa1981df041b5c8ce4a6aebe  share/translations/eng-AU/translation.ts
-7b3719fd1a94c9f9fa257e36273606c4  share/translations/eng-US/translation.ts
+810676ba9bdef2ca1f7bf58dd4ff430f  share/translations/eng-US/translation.ts
 c4aefd9911e5b7b7646f05df605f6902  share/translations/epo-EO/GUIDE.md
 3bf18cbf1beb0c6a79dab74b33582815  share/translations/epo-EO/translation.ts
 efca7798a9e1f1f216aa838154d35110  share/translations/esl-ES/GUIDE.md
@@ -30769,7 +30769,7 @@ fb67098f82a0860622e081095315b416  share/translations/ful-SN/translation.ts
 ccf8758ef6ea0b6f639323dd1573c204  share/translations/ger-DE/GUIDE.md
 109960e8e1491b81891da3dcce66c170  share/translations/ger-DE/phrasebook.qph
 f5931abbf601f1654073a3de6f2bbc0d  share/translations/ger-DE/readme.txt
-4b9f5335c9fcfaa72d7a6232901a9075  share/translations/ger-DE/translation.ts
+de9983068f714fa5c86a908dcac0e94d  share/translations/ger-DE/translation.ts
 1663811be417a845709468b796268b8e  share/translations/gla-GB/GUIDE.md
 2de613b9e4d4c87e6ad3708fd4ee06b9  share/translations/gla-GB/translation.ts
 c9c96be6fea59b4e6e70919f636e2de8  share/translations/gle-IE/GUIDE.md
@@ -30966,7 +30966,7 @@ eb2e90cf474d53d970e2cd3e12e1ac35  share/translations/tur-TR/translation.ts
 8b26a8d47d928d0b0bd5c6885bd87f3f  share/translations/ukr-UA/GUIDE.md
 ba25c4ee8af65e0d2b48f0d401755279  share/translations/ukr-UA/translation.ts
 0b1b76b5ad6b2f923afd6fd9a9937a8b  share/translations/untranslated/readme.txt
-b5282d8aaa014e6b29fa6052b914aa53  share/translations/untranslated/translation.ts
+ea4d5021694c30f0d3add46f1d948ead  share/translations/untranslated/translation.ts
 50c0423066d265dc70107a85555ec431  share/translations/urd-PK/GUIDE.md
 3dff3763b4c69d5656133fa6cb5438b6  share/translations/urd-PK/translation.ts
 9e9e7eefce4bcdac8cdf37ea44206f6e  share/translations/uzb-UZ/GUIDE.md
@@ -32252,7 +32252,7 @@ de9111a81ec80d9f0c79000d96768d6c  tests/tests/kernel/classes/radwizards/expModul
 a5e9511411952917c069bbff3b45e10c  tests/tests/kernel/classes/radwizards/expRadSurveyHelpersTest.php
 3593eb352d806df16f3c525381ac6e00  tests/tests/kernel/classes/radwizards/expRadWizardFirstVisitProblemsTest.php
 2a7cc12da135f65e9dffe6ba7975f371  tests/tests/kernel/classes/radwizards/expRadWizardGeneratedCodeFaultsTest.php
-a051d05a8295ecc10464aef8bf6ff973  tests/tests/kernel/classes/radwizards/expRadWizardListsTest.php
+d0a5e668572d6926990564db7616a58e  tests/tests/kernel/classes/radwizards/expRadWizardListsTest.php
 d593807262e9c50c47fd0b4ce5d598bf  tests/tests/kernel/classes/radwizards/expRadWizardPaymentGatewayIsFoundTest.php
 ff3d86c40226f8a24064fc4c6f52c070  tests/tests/kernel/classes/radwizards/expRadWizardTestHelper.php
 c4a51a8bca4060ef783044428234190e  tests/tests/kernel/classes/radwizards/expRadWizardsGeneratedFilesTest.php
@@ -34278,7 +34278,9 @@ aedeb063cccdac8b289b3bb79708ba9b  tests/tests/extension/ezjscore/ezjscServerRout
 151202f6b6af0a804e058871ee75ab48  tests/tests/extension/ezoe/ezoeBrowseSortByTest.php
 12ac744b52d1ce23dc78f2cf967742f0  bin/php/autoloadoverrides.php
 70481a743fed184a934da9e32d008866  doc/eng-us/bc/6.0/autoload-overrides.md
-9a7e3ea42379abd6da3972c17e3c2bd0  doc/eng-us/features/6.0/autoload-overrides.md
-11ea45d12cfd7000a0a0010dccefa180  kernel/private/classes/commands/autoloadoverrides.php
+91498a90ffeeaad5a60bd8b531f10bc3  doc/eng-us/features/6.0/autoload-overrides.md
+8d48e2aaf65eeb55d2b47a15dd3d72ef  kernel/private/classes/commands/autoloadoverrides.php
 19222392f1486c08856c6e6e4368ebc8  kernel/private/classes/expautoloadoverridesdoctor.php
 6563690383c12b187eaa50b9db03a192  tests/tests/kernel/private/autoload/expAutoloadOverridesTest.php
+452559463d98320861b73fdbfb44bb16  doc/changelogs/6.0/unreleased/autoload-overrides-phase1-rest.md
+e8bef6f03a2aaa045ca11d235985f015  doc/ger-de/funktionen/6.0/klassen-overrides-aus-erweiterungen.md
