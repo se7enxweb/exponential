@@ -6,6 +6,21 @@ laufen im selben Template-System, sehen dieselben Variablen, können jeden Opera
 Template-Funktion aufrufen und lassen sich in einem Design und auf einer Seite mischen. Was sich unterscheidet, sind die
 Sprache, ihre Werkzeuge und wer sie schon kennt.
 
+## Unterstützte Template-Sprachen
+
+Exponential unterstützt genau drei Template-Sprachen, alle im Kernel integriert und alle ohne Einschalten in jedem
+Siteaccess verfügbar. Templates jeder Sprache liegen an denselben Orten, in den Ordnern `templates/` und
+`override/templates/` eines Designs, und die Dateiendung wählt die Engine.
+
+- **Exponential-Templates (`.tpl`)**: die eigene Template-Sprache von Exponential und der Standard jedes Designs;
+  eingerichtet in `settings/template.ini`.
+- **Smarty 5 (`.stpl`)**: von Smarty gerendert, mit den Einstellungen in `settings/smarty.ini` (`[SmartySettings]`);
+  siehe [Smarty-Templates](../funktionen/6.0/smarty-templates.md).
+- **Twig 3 (`.twig`, `.html.twig`)**: von Twig gerendert, mit den Einstellungen in `settings/twig.ini`
+  (`[TwigSettings]`); siehe [Twig-Templates](../funktionen/6.0/twig-templates.md).
+
+Volt (die Template-Sprache des Frameworks Phalcon) wird nicht unterstützt.
+
 ## Auf einen Blick
 
 | | `.tpl` | `.stpl` | `.twig` |

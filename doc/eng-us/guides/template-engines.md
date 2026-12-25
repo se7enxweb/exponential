@@ -5,6 +5,21 @@ Exponential templates (`.tpl`), Smarty templates (`.stpl`) and Twig templates (`
 the same template system, see the same variables, can call every operator, fetch function and template function, and
 can be mixed in one design and one page. What differs is the language, its tools and who already knows it.
 
+## Supported template languages
+
+Exponential supports exactly three template languages, all integrated in the kernel and all working in every
+siteaccess without being switched on. Templates of every language live in the same places, a design's `templates/`
+and `override/templates/` folders, and the file ending picks the engine.
+
+- **Exponential templates (`.tpl`)**: Exponential's own template language and the default of every design; set up
+  in `settings/template.ini`.
+- **Smarty 5 (`.stpl`)**: rendered by Smarty with the settings in `settings/smarty.ini` (`[SmartySettings]`); see
+  [Smarty templates](../features/6.0/smarty-templates.md).
+- **Twig 3 (`.twig`, `.html.twig`)**: rendered by Twig with the settings in `settings/twig.ini` (`[TwigSettings]`);
+  see [Twig templates](../features/6.0/twig-templates.md).
+
+Volt (the Phalcon framework's template language) is not supported.
+
 ## At a glance
 
 | | `.tpl` | `.stpl` | `.twig` |
