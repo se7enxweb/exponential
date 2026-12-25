@@ -172,6 +172,9 @@
             </ol>
         </div>
         {/if}
+        {if is_set( $autoload_overrides )}
+        <p class="a4-help">{'Class overrides of the active extensions: %count in the override array, %skipped skipped copies.'|i18n( 'design/admin/setup/info',, hash( '%count', $autoload_overrides.count, '%skipped', $autoload_overrides.skipped ) )} {if $autoload_overrides.enabled}<span class="a4-tag is-ok">{'Overrides on'|i18n( 'design/admin/setup/info' )}</span>{else}<span class="a4-tag">{'Overrides off'|i18n( 'design/admin/setup/info' )}</span>{/if} <a href={'/setup/kerneloverride'|ezurl}>{'Override wizard and doctor'|i18n( 'design/admin/setup/info' )}</a></p>
+        {/if}
         <p class="a4-help">{'The full PHP configuration of this server process, without the request and the environment (they carry the sign-in and the session cookie):'|i18n( 'design/admin/setup/info' )} <a href={'/setup/info/php'|ezurl} rel="nofollow">{'PHP details (phpinfo)'|i18n( 'design/admin/setup/info' )}</a></p>
     </div>
 </details>
