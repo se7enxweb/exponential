@@ -62,5 +62,14 @@ $GLOBALS['root'] = $root;
 
 require $root . '/autoload.php';
 
+// The class override array is read once, here, and every worker inherits it: when it is generated again and the
+// server is not restarted, Velocity logs "warm-up stale" (engines that have Q_WebServer_WarmupStamp). Also when it
+// does not exist yet: one generated after the warm-up is reported too.
+if ( class_exists( 'Q_WebServer_WarmupStamp', false ) )
+{
+    Q_WebServer_WarmupStamp::watch( $root . '/var/autoload/ezp_override.php',
+        'the class override array (exp:velocity deploy, or exp:velocity restart)' );
+}
+
 // The code is in kernel/private/classes/commands/velocity-warmup.php (#207); this file is the entry point.
 \Exponential\Command\Kernel\VelocityWarmup::main( __FILE__ );
