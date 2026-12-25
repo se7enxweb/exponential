@@ -453,6 +453,57 @@ class expRadWizardListsTest extends PHPUnit\Framework\TestCase
             $this->assertStringContainsString( 'EZP_AUTOLOAD_ALLOW_KERNEL_OVERRIDE', $readiness['message'] );
     }
 
+    public function testKernelOverrideOfAComposerClass()
+    {
+        $kernel = expKernelOverrideWizard::kernelClasses();
+        $vendor = expKernelOverrideWizard::vendorClasses();
+        foreach ( $vendor as $name => $path )
+        {
+            $this->assertStringStartsWith( 'vendor/', $path, $name );
+            $this->assertStringStartsNotWith( 'vendor/composer/', $path, $name );
+            $this->assertArrayNotHasKey( $name, $kernel );
+        }
+
+        $this->assertSame( array( 'path' => 'lib/ezutils/classes/ezuri.php', 'kind' => 'kernel' ), expKernelOverrideWizard::resolve( 'eZURI' ) );
+        $this->assertNull( expKernelOverrideWizard::resolve( 'No\\Such\\K1eClass' ) );
+        $this->assertNull( expKernelOverrideWizard::resolve( 'not a class' ) );
+
+        $kernelSettings = expKernelOverrideWizard::settings( array( 'name' => 'k1e_override_ext', 'class' => 'eZURI', 'reason' => 'Testing.' ) );
+        $this->assertSame( 'kernel', $kernelSettings['kind'] );
+        $this->assertSame( 'kernel_override/ezuri.php', expKernelOverrideWizard::overridePath( $kernelSettings ) );
+
+        if ( !$vendor )
+            $this->markTestSkipped( 'No Composer class map in this tree' );
+
+        $class = key( $vendor );
+        $this->assertSame( array( 'path' => $vendor[$class], 'kind' => 'vendor' ), expKernelOverrideWizard::resolve( '\\' . $class ) );
+
+        $settings = expKernelOverrideWizard::settings( array( 'name' => 'k1e_vendor_override_ext', 'class' => $class, 'reason' => 'Testing.' ) );
+        $this->assertSame( $class, $settings['class'] );
+        $this->assertSame( 'vendor', $settings['kind'] );
+        $this->assertSame( 'Replaces ' . $class . ' of a Composer package.', $settings['summary'] );
+        $path = expKernelOverrideWizard::overridePath( $settings );
+        $this->assertSame( 'vendor_override/' . substr( $vendor[$class], strlen( 'vendor/' ) ), $path );
+
+        $files = expKernelOverrideWizard::files( $settings );
+        $this->assertArrayHasKey( $path, $files );
+        $this->assertStringContainsString( 'VENDOR OVERRIDE', $files[$path] );
+        $this->assertStringContainsString( 'exp:autoload:overrides check', $files[$path] );
+        $this->assertStringContainsString( var_export( $path, true ), $files['bin/checkdrift.php'] );
+
+        $found = expKernelOverrideWizard::matching( $class );
+        $this->assertSame( $vendor[$class], reset( $found ) );
+    }
+
+    public function testKernelOverrideDoctorReport()
+    {
+        $report = expKernelOverrideWizard::doctorReport();
+        $this->assertSame( array( 'status', 'findings' ), array_keys( $report ) );
+        $this->assertContains( $report['status'], array( 'PASS', 'FAIL' ) );
+        foreach ( $report['findings'] as $finding )
+            $this->assertSame( array( 'level', 'check', 'message', 'tone' ), array_keys( $finding ) );
+    }
+
     // ---------------------------------------------------------------- datatype and design wizards
 
     public function testDatatypeColumnsAndMethods()

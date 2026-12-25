@@ -82,6 +82,115 @@ class expKernelOverrideWizard extends expExtensionWizard
     }
 
     /**
+     * Every Composer class of Composer's class map that could be overridden, and where it lives.
+     *
+     * Only files under vendor/ of this installation: a class Composer loads from an extension is that extension's,
+     * and one the kernel array also names is the kernel's. A class reached only through PSR-4 or PSR-0 is not
+     * listed (it would mean walking vendor/), but its exact name is found by resolve().
+     *
+     * @return array class name to path, relative to the installation root
+     */
+    public static function vendorClasses()
+    {
+        static $classes = null;
+
+        if ( $classes !== null )
+            return $classes;
+
+        $classes = array();
+        $root    = str_replace( '\\', '/', getcwd() ) . '/';
+        $kernel  = self::kernelClasses();
+        $map     = is_file( 'vendor/composer/autoload_classmap.php' ) ? @include 'vendor/composer/autoload_classmap.php' : false;
+
+        if ( !is_array( $map ) )
+            return $classes;
+
+        foreach ( $map as $name => $path )
+        {
+            $name = (string) $name;
+            $path = str_replace( '\\', '/', (string) $path );
+
+            if ( strpos( $path, $root ) === 0 )
+                $path = substr( $path, strlen( $root ) );
+
+            if ( strpos( $path, 'vendor/' ) !== 0 || strpos( $path, 'vendor/composer/' ) === 0 || isset( $kernel[$name] ) )
+                continue;
+
+            if ( !preg_match( '/^[A-Za-z_][A-Za-z0-9_]*(\\\\[A-Za-z_][A-Za-z0-9_]*)*$/', $name ) )
+                continue;
+
+            $classes[$name] = $path;
+        }
+
+        ksort( $classes );
+
+        return $classes;
+    }
+
+    /**
+     * Where a class this wizard can override lives, and what kind it is: the kernel array first, then Composer's
+     * class map, then the same PSR-4 and PSR-0 lookup the autoload scan makes. null for any other name.
+     *
+     * @param string $class
+     * @return array|null with keys path and kind (kernel or vendor)
+     */
+    public static function resolve( $class )
+    {
+        $class = ltrim( (string) $class, '\\' );
+
+        if ( $class === '' || !preg_match( '/^[A-Za-z_][A-Za-z0-9_]*(\\\\[A-Za-z_][A-Za-z0-9_]*)*$/', $class ) )
+            return null;
+
+        $kernel = self::kernelClasses();
+        if ( isset( $kernel[$class] ) )
+            return array( 'path' => $kernel[$class], 'kind' => 'kernel' );
+
+        $vendor = self::vendorClasses();
+        if ( isset( $vendor[$class] ) )
+            return array( 'path' => $vendor[$class], 'kind' => 'vendor' );
+
+        if ( strpos( $class, '\\' ) === false || !class_exists( 'eZAutoloadGenerator' ) )
+            return null;
+
+        $generator = new eZAutoloadGenerator( new ezpAutoloadGeneratorOptions(
+            array( 'basePath' => getcwd(), 'searchKernelOverride' => true, 'writeFiles' => false ) ) );
+        $path = $generator->composerFile( $class );
+
+        if ( $path === null )
+            return null;
+
+        $path = str_replace( '\\', '/', $path );
+        if ( strpos( $path, 'vendor/' ) !== 0 || strpos( $path, 'vendor/composer/' ) === 0 )
+            return null;
+
+        return array( 'path' => $path, 'kind' => 'vendor' );
+    }
+
+    /**
+     * What the doctor (./console exp:autoload:overrides check) says about this installation's overrides, without
+     * the scan of inactive extensions so the page stays quick.
+     *
+     * @return array with keys status and findings (list of array( level, check, message ))
+     */
+    public static function doctorReport()
+    {
+        if ( !class_exists( 'expAutoloadOverridesDoctor' ) )
+            return array( 'status' => '', 'findings' => array() );
+
+        $doctor   = new expAutoloadOverridesDoctor( getcwd(), null, array( 'scanInactive' => false ) );
+        $raw      = $doctor->check();
+        $findings = array();
+
+        foreach ( $raw as $finding )
+            $findings[] = array( 'level' => $finding[0], 'check' => $finding[1], 'message' => $finding[2],
+                                 'tone' => $finding[0] === expAutoloadOverridesDoctor::FAIL ? 'is-bad'
+                                         : ( $finding[0] === expAutoloadOverridesDoctor::WARNING ? 'is-warn'
+                                         : ( $finding[0] === expAutoloadOverridesDoctor::PASS ? 'is-ok' : 'is-info' ) ) );
+
+        return array( 'status' => expAutoloadOverridesDoctor::status( $raw ), 'findings' => $findings );
+    }
+
+    /**
      * The ones whose name contains all of these words.
      *
      * @param string $query
@@ -98,7 +207,11 @@ class expKernelOverrideWizard extends expExtensionWizard
         $words = preg_split( '/\s+/', strtolower( $query ) );
         $found = array();
 
-        foreach ( self::kernelClasses() as $name => $path )
+        // An exact class name, also one Composer reaches only through PSR-4 or PSR-0
+        if ( count( $words ) === 1 && ( $exact = self::resolve( $query ) ) !== null )
+            $found[ltrim( $query, '\\' )] = $exact['path'];
+
+        foreach ( self::kernelClasses() + self::vendorClasses() as $name => $path )
         {
             $against = strtolower( $name . ' ' . $path );
 
@@ -207,17 +320,19 @@ class expKernelOverrideWizard extends expExtensionWizard
             'find'     => self::text( isset( $input['find'] ) ? $input['find'] : '', 60 ),
             'class'    => '',
             'source'   => '',
+            'kind'     => '',
         );
 
-        // The class has to be one this kernel really has. Anything else is not
-        // an override of anything.
-        $wanted = isset( $input['class'] ) && is_string( $input['class'] ) ? $input['class'] : '';
-        $kernel = self::kernelClasses();
+        // The class has to be one this kernel, or Composer, really has. Anything
+        // else is not an override of anything.
+        $wanted = isset( $input['class'] ) && is_string( $input['class'] ) ? ltrim( $input['class'], '\\' ) : '';
+        $found  = $wanted !== '' ? self::resolve( $wanted ) : null;
 
-        if ( $wanted !== '' && isset( $kernel[$wanted] ) )
+        if ( $found !== null )
         {
             $settings['class']  = $wanted;
-            $settings['source'] = $kernel[$wanted];
+            $settings['source'] = $found['path'];
+            $settings['kind']   = $found['kind'];
         }
 
         if ( $settings['title'] === '' && $settings['class'] !== '' )
@@ -229,7 +344,7 @@ class expKernelOverrideWizard extends expExtensionWizard
         if ( $settings['vendor'] === '' )
             $settings['vendor'] = 'exponential';
         if ( $settings['summary'] === '' && $settings['class'] !== '' )
-            $settings['summary'] = 'Replaces ' . $settings['class'] . ' in the kernel.';
+            $settings['summary'] = 'Replaces ' . $settings['class'] . ( $settings['kind'] === 'vendor' ? ' of a Composer package.' : ' in the kernel.' );
 
         $chosen = isset( $input['parts'] ) && is_array( $input['parts'] ) ? $input['parts'] : null;
         foreach ( self::parts() as $key => $part )
@@ -257,7 +372,7 @@ class expKernelOverrideWizard extends expExtensionWizard
             $problems['exists'] = ezpI18n::tr( 'kernel/setup/rad', 'extension/%name already exists. Choose another name, or remove it first.', null, array( '%name' => $settings['name'] ) );
 
         if ( $settings['class'] === '' )
-            $problems[] = ezpI18n::tr( 'kernel/setup/rad', 'Choose a kernel class to override. It has to be one this kernel really has: an override of a name nothing uses is a file nothing loads.' );
+            $problems[] = ezpI18n::tr( 'kernel/setup/rad', 'Choose a kernel class or a Composer class to override. It has to be one this installation really has: an override of a name nothing uses is a file nothing loads.' );
 
         if ( $settings['class'] !== '' && !is_file( $settings['source'] ) )
             $problems[] = ezpI18n::tr( 'kernel/setup/rad', 'The autoload map says %class is in %file and that file is not there. Regenerate the autoloads before overriding anything.', null,
@@ -266,11 +381,10 @@ class expKernelOverrideWizard extends expExtensionWizard
         if ( $settings['reason'] === '' )
             $problems[] = ezpI18n::tr( 'kernel/setup/rad', 'Say why this has to be an override. Whoever meets it at the next upgrade will want to know whether it is still needed, and by then nobody will remember.' );
 
-        // Somebody else overriding the same class is the one failure mode this
-        // mechanism has no defence against: two files, one name, and whichever
-        // the generator found last wins.
+        // Somebody else overriding the same class: two files, one name. They do
+        // not combine; the first registered wins and the other is skipped.
         foreach ( self::alreadyOverridden( $settings ) as $where )
-            $problems[] = ezpI18n::tr( 'kernel/setup/rad', '%class is already overridden by %where. Two overrides of one class do not combine - whichever the autoload generator finds last wins, and nothing reports the other. Change that one instead.', null,
+            $problems[] = ezpI18n::tr( 'kernel/setup/rad', '%class is already overridden by %where. Two overrides of one class do not combine: the one in the extension that comes first in the active extension order wins, and the autoload generator skips the other and reports it. Change that one instead.', null,
                                        array( '%class' => $settings['class'], '%where' => $where ) );
 
         // The licence is a strict choice from package.ini [LicenseSettings], checked here as well
@@ -318,7 +432,7 @@ class expKernelOverrideWizard extends expExtensionWizard
         $files = array();
 
         if ( $parts['override'] )
-            $files['kernel_override/' . basename( $settings['source'] )] = self::override( $settings );
+            $files[self::overridePath( $settings )] = self::override( $settings );
 
         if ( $parts['check'] )
             $files['bin/checkdrift.php'] = self::driftCheck( $settings );
@@ -347,6 +461,22 @@ class expKernelOverrideWizard extends expExtensionWizard
         }
 
         return $files;
+    }
+
+    /**
+     * Where the copy goes inside the extension: kernel_override/<file> for a kernel class, and for a Composer class
+     * vendor_override/ followed by its path under vendor/, so two classes with the same file name never collide.
+     * Never under the extension's own vendor/, which the autoload scan leaves out of overrides.
+     *
+     * @param array $settings
+     * @return string
+     */
+    public static function overridePath( array $settings )
+    {
+        if ( isset( $settings['kind'] ) && $settings['kind'] === 'vendor' )
+            return 'vendor_override/' . substr( $settings['source'], strlen( 'vendor/' ) );
+
+        return 'kernel_override/' . basename( $settings['source'] );
     }
 
     /**
@@ -385,7 +515,9 @@ class expKernelOverrideWizard extends expExtensionWizard
 
         $header  = "<?php\n/**\n";
         $header .= " * ###########################################################################\n";
-        $header .= " * ##  KERNEL OVERRIDE - this file replaces a kernel class                  ##\n";
+        $header .= $settings['kind'] === 'vendor'
+                   ? " * ##  VENDOR OVERRIDE - this file replaces a Composer class                ##\n"
+                   : " * ##  KERNEL OVERRIDE - this file replaces a kernel class                  ##\n";
         $header .= " * ###########################################################################\n *\n";
         $header .= " * " . self::commentText( $settings['class'] ) . ", copied from\n";
         $header .= " *\n";
@@ -401,8 +533,10 @@ class expKernelOverrideWizard extends expExtensionWizard
         $header .= " * being done here.\n *\n";
         $header .= " * Which means every fix the kernel makes to that class from now on is a fix\n";
         $header .= " * this site does not get, until somebody notices and copies it across. That\n";
-        $header .= " * is what bin/checkdrift.php is for. Run it after every upgrade:\n *\n";
-        $header .= " *     php extension/" . self::commentText( $settings['name'] ) . "/bin/checkdrift.php\n *\n";
+        $header .= " * is what the override doctor is for. Run it after every upgrade:\n *\n";
+        $header .= " *     ./console exp:autoload:overrides check\n *\n";
+        $header .= " * It warns when the file this one replaces has changed since the last\n";
+        $header .= " * generation of the override array.\n *\n";
         $header .= " * ── Keep the changes findable ─────────────────────────────────────────────\n *\n";
         $header .= " * Mark every line you change, so that the next person can tell your work\n";
         $header .= " * from the kernel's without a diff:\n *\n";
@@ -442,7 +576,8 @@ class expKernelOverrideWizard extends expExtensionWizard
         $php .= "const KERNEL_FILE = " . self::quoted( $settings['source'] ) . ";\n";
         $php .= "const TAKEN_MD5   = " . self::quoted( self::checksum( $settings ) ) . ";\n";
         $php .= "const TAKEN_ON    = " . self::quoted( date( 'Y-m-d' ) ) . ";\n";
-        $php .= "const CLASS_NAME  = " . self::quoted( $settings['class'] ) . ";\n\n";
+        $php .= "const CLASS_NAME  = " . self::quoted( $settings['class'] ) . ";\n";
+        $php .= "const COPY_FILE   = " . self::quoted( self::overridePath( $settings ) ) . ";\n\n";
 
         $php .= "// Run from the installation root, whichever directory this was called from.\n";
         $php .= "\$root = dirname( dirname( dirname( __DIR__ ) ) );\n";
@@ -471,8 +606,7 @@ class expKernelOverrideWizard extends expExtensionWizard
         $php .= "fwrite( STDERR, \"\\nWhat changed in the kernel:\\n\\n\" );\n";
         $php .= "fwrite( STDERR, '  git -C ' . \$root . ' log --oneline -- ' . KERNEL_FILE . \"\\n\" );\n";
         $php .= "fwrite( STDERR, \"\\nWhat this override changed:\\n\\n\" );\n";
-        $php .= "fwrite( STDERR, '  diff -u ' . \$path . ' ' . __DIR__ . '/../kernel_override/'\n";
-        $php .= "                . basename( KERNEL_FILE ) . \"\\n\" );\n";
+        $php .= "fwrite( STDERR, '  diff -u ' . \$path . ' ' . __DIR__ . '/../' . COPY_FILE . \"\\n\" );\n";
         $php .= "fwrite( STDERR, \"\\nDecide which of the kernel's changes this override needs, take them\\n\" );\n";
         $php .= "fwrite( STDERR, \"across, and update TAKEN_MD5 above to the new one.\\n\" );\n\n";
         $php .= "exit( 1 );\n\n";
@@ -518,6 +652,11 @@ class expKernelOverrideWizard extends expExtensionWizard
         $readme .= "not usually wrong when they are written; they go wrong by sitting there.\n\n";
 
         $readme .= "## After every upgrade\n\n";
+        $readme .= "```\n./console exp:autoload:overrides check\n```\n\n";
+        $readme .= "The override doctor. It warns when the file this override replaces has\n";
+        $readme .= "changed since the override array was last generated, and lists every\n";
+        $readme .= "override of the installation. The check this extension ships compares\n";
+        $readme .= "against the checksum taken when the copy was made:\n\n";
         $readme .= "```\nphp extension/" . $settings['name'] . "/bin/checkdrift.php\n```\n\n";
         $readme .= "Exit status 0 means the kernel file is as it was. 1 means it has changed\n";
         $readme .= "and somebody has to decide which of those changes this override needs. 2\n";

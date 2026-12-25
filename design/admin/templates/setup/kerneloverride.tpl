@@ -52,7 +52,7 @@
 
 <div class="a4-card">
 <h2>{'Which class'|i18n( 'design/admin/setup/rad/override' )}</h2>
-<span class="a4-meta">{'%count classes in this kernel. Type part of a name or a path; every word has to match.'|i18n( 'design/admin/setup/rad/override',, hash( '%count', $wizard_class_count ) )}</span>
+<span class="a4-meta">{'%count classes in this kernel. Type part of a name or a path; every word has to match.'|i18n( 'design/admin/setup/rad/override',, hash( '%count', $wizard_class_count ) )} {'%vendor Composer classes, and any other by its exact namespaced name.'|i18n( 'design/admin/setup/rad/override',, hash( '%vendor', $wizard_vendor_count ) )}</span>
 
 <div class="a4-field">
     <input type="text" name="find" value="{$wizard_settings.find|wash}" placeholder="{'ezcontentobject, or classes/datatypes'|i18n( 'design/admin/setup/rad/override' )}" autocomplete="off" />
@@ -76,7 +76,7 @@
 {if ne( $wizard_settings.class, '' )}
 <h3>{'Chosen'|i18n( 'design/admin/setup/rad/override' )}</h3>
 <p><code>{$wizard_settings.class|wash}</code><br />
-<span class="a4-meta">{$wizard_settings.source|wash}<br />{'md5 %wizard_checksum'|i18n( 'design/admin/setup/rad/override',, hash( '%wizard_checksum', $wizard_checksum|wash ) )}</span></p>
+<span class="a4-meta">{$wizard_settings.source|wash} &rarr; <code>{$wizard_override_path|wash}</code><br />{'md5 %wizard_checksum'|i18n( 'design/admin/setup/rad/override',, hash( '%wizard_checksum', $wizard_checksum|wash ) )}</span></p>
 <span class="a4-meta">{'That checksum goes into the copy and into the drift check, so the day the kernel changes this file, the check says so.'|i18n( 'design/admin/setup/rad/override' )}</span>
 {/if}
 </div>
@@ -159,8 +159,15 @@ php bin/php/ezcache.php --clear-all</pre>
 <div class="a4-card">
 <h2>{'After every upgrade'|i18n( 'design/admin/setup/rad/override' )}</h2>
 <span class="a4-meta">{'The check the extension ships. Exit status 1 means the kernel changed the file this was copied from and somebody has to decide which of those changes this override needs. Worth failing a build on.'|i18n( 'design/admin/setup/rad/override' )}</span>
-{if ne( $wizard_settings.name, '' )}
-<pre>php extension/{$wizard_settings.name|wash}/bin/checkdrift.php</pre>
+<pre>./console exp:autoload:overrides check{if ne( $wizard_settings.name, '' )}
+php extension/{$wizard_settings.name|wash}/bin/checkdrift.php{/if}</pre>
+{if $wizard_doctor.findings|count|gt( 0 )}
+<ul>
+{foreach $wizard_doctor.findings as $ko_finding}
+<li><span class="a4-tag {$ko_finding.tone|wash}">{$ko_finding.level|wash}</span> <code>{$ko_finding.check|wash}</code> <span class="a4-meta">{$ko_finding.message|wash}</span></li>
+{/foreach}
+</ul>
+<p><span class="a4-tag {if eq( $wizard_doctor.status, 'FAIL' )}is-bad{else}is-ok{/if}">{$wizard_doctor.status|wash}</span></p>
 {/if}
 </div>
 
