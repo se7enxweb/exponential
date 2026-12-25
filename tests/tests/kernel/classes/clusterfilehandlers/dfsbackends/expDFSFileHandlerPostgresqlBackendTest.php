@@ -35,6 +35,62 @@ class expDFSFileHandlerPostgresqlBackendTest extends ezpTestCase
         $this->assertSame( '', expDFSFileHandlerPostgresqlBackend::sqlStateOf( new RuntimeException( 'x', 5 ) ) );
     }
 
+    public function testConnectionLost()
+    {
+        $lost = function ( $state, $message )
+        {
+            $e = new PDOException( $message );
+            $e->errorInfo = array( $state, 7, $message );
+            return $e;
+        };
+        $this->assertTrue( expDFSFileHandlerPostgresqlBackend::isConnectionLost( $lost( 'HY000', 'SQLSTATE[HY000]: General error: 7 no connection to the server' ) ) );
+        $this->assertTrue( expDFSFileHandlerPostgresqlBackend::isConnectionLost( $lost( 'HY000', 'SQLSTATE[HY000]: General error: 7 server closed the connection unexpectedly' ) ) );
+        $this->assertTrue( expDFSFileHandlerPostgresqlBackend::isConnectionLost( $lost( '08006', 'connection failure' ) ) );
+        $this->assertTrue( expDFSFileHandlerPostgresqlBackend::isConnectionLost( $lost( '57P01', 'terminating connection due to administrator command' ) ) );
+        // a deadlock, a missing table, a syntax error and anything but a PDOException are not
+        $this->assertFalse( expDFSFileHandlerPostgresqlBackend::isConnectionLost( $lost( '40P01', 'deadlock detected' ) ) );
+        $this->assertFalse( expDFSFileHandlerPostgresqlBackend::isConnectionLost( $lost( '42P01', 'relation "ezdfsfile" does not exist' ) ) );
+        $this->assertFalse( expDFSFileHandlerPostgresqlBackend::isConnectionLost( $lost( '42601', 'syntax error' ) ) );
+        $this->assertFalse( expDFSFileHandlerPostgresqlBackend::isConnectionLost( new RuntimeException( 'no connection to the server' ) ) );
+    }
+
+    /**
+     * A statement on a connection the server ended (a persistent worker kept it) opens it again and runs once more;
+     * inside a transaction it fails as before; a connection that cannot be opened again is tried once per handler.
+     */
+    public function testALostConnectionIsOpenedAgain()
+    {
+        if ( !in_array( 'sqlite', PDO::getAvailableDrivers(), true ) )
+            $this->markTestSkipped( 'pdo_sqlite stands in for the server' );
+
+        $probe = new expDFSPostgresqlLostConnectionProbe( 1 );
+        $this->assertInstanceOf( 'PDOStatement', $probe->select( 'SELECT name FROM ezdfsfile_cache' ) );
+        $this->assertSame( 1, $probe->connects );
+        $this->assertSame( array( 'SELECT name FROM ezdfsfile_cache' ), $probe->ranOnTheNewConnection() );
+        $this->assertNull( $probe->lastSqlState() );
+
+        // in a transaction: no second try, the transaction fails (and _protect() runs it again)
+        $probe = new expDFSPostgresqlLostConnectionProbe( 1 );
+        $probe->inTransaction();
+        $this->assertFalse( $probe->select( 'SELECT 1' ) );
+        $this->assertSame( 0, $probe->connects );
+        $this->assertSame( 'HY000', $probe->lastSqlState() );
+
+        // the server is away: one try to open it again, then every statement fails at once
+        $probe = new expDFSPostgresqlLostConnectionProbe( 1, false );
+        $this->assertFalse( $probe->select( 'SELECT 1' ) );
+        $this->assertFalse( $probe->select( 'SELECT 2' ) );
+        $this->assertSame( 1, $probe->connects );
+        $this->assertSame( '08003', $probe->lastSqlState() );
+
+        // a BEGIN on the lost connection: opened again, and the transaction counted once
+        $probe = new expDFSPostgresqlLostConnectionProbe( 0 );
+        $probe->loseConnection();
+        $probe->begin();
+        $this->assertSame( 1, $probe->connects );
+        $this->assertSame( 1, $probe->transactions() );
+    }
+
     public function testDsn()
     {
         $this->assertSame( 'pgsql:host=db.example;port=5433;dbname=cluster;connect_timeout=10',
@@ -470,5 +526,97 @@ class expDFSPostgresqlCacheCommitProbe extends expDFSFileHandlerPostgresqlBacken
             return false;
         }
         return $this->statement;
+    }
+}
+
+/**
+ * The PostgreSQL backend on a connection that is lost after $lost statements; pdo_sqlite stands in for the server.
+ */
+class expDFSPostgresqlLostConnectionProbe extends expDFSFileHandlerPostgresqlBackend
+{
+    public $connects = 0;
+    private $reconnects;
+
+    public function __construct( $lost, $reconnects = true )
+    {
+        self::$dbparams = array( 'max_execute_tries' => 3, 'sql_output' => false, 'cache_generation_timeout' => 60 );
+        $this->db = new expDFSPostgresqlLosingPdo( $lost );
+        $this->reconnects = $reconnects;
+    }
+
+    public function _connect()
+    {
+        ++$this->connects;
+        $this->db = null;
+        if ( !$this->reconnects )
+            throw new eZClusterHandlerDBNoConnectionException( 'pgsql:host=probe', 'probe', '', 'Connection refused' );
+        $this->db = new expDFSPostgresqlLosingPdo( 0 );
+        $this->transactionCount = 0;
+        $this->transactionFailed = false;
+    }
+
+    public function select( $sql )
+    {
+        return $this->_query( $sql, 'probe', false );
+    }
+
+    public function inTransaction()
+    {
+        $this->transactionCount = 1;
+    }
+
+    public function loseConnection()
+    {
+        $this->db = null;
+    }
+
+    public function begin()
+    {
+        $this->_begin( 'probe' );
+    }
+
+    public function transactions()
+    {
+        return $this->transactionCount;
+    }
+
+    public function lastSqlState()
+    {
+        return $this->lastError === null ? null : $this->lastError[0];
+    }
+
+    public function ranOnTheNewConnection()
+    {
+        return $this->db->ran;
+    }
+}
+
+/**
+ * A connection whose first $lost statements fail as libpq fails them on a connection the server ended.
+ */
+class expDFSPostgresqlLosingPdo extends PDO
+{
+    public $ran = array();
+    private $lost;
+
+    public function __construct( $lost )
+    {
+        parent::__construct( 'sqlite::memory:' );
+        $this->setAttribute( PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION );
+        $this->lost = $lost;
+    }
+
+    #[\ReturnTypeWillChange]
+    public function query( $query, $fetchMode = null, ...$fetchModeArgs )
+    {
+        if ( $this->lost > 0 )
+        {
+            --$this->lost;
+            $e = new PDOException( 'SQLSTATE[HY000]: General error: 7 no connection to the server' );
+            $e->errorInfo = array( 'HY000', 7, 'no connection to the server' );
+            throw $e;
+        }
+        $this->ran[] = $query;
+        return parent::query( 'SELECT 1' );
     }
 }

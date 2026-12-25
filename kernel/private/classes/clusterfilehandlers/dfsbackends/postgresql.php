@@ -139,6 +139,34 @@ class expDFSFileHandlerPostgresqlBackend implements eZClusterEventNotifier, expD
     }
 
     /**
+     * Whether a failed statement says the connection to the server is gone: the connection exception class (SQLSTATE
+     * 08xxx), the server ending the session (57P01 administrator command, 57P02 crash, 57P03 cannot connect now), or
+     * libpq's own words for a connection that was open and is not any more (it reports those as HY000). The server,
+     * a pooler in front of it or the network can end a connection a persistent PHP worker (Exponential Velocity)
+     * keeps between statements; then every statement on it fails the same way.
+     *
+     * @param Throwable|Exception $e
+     * @return bool
+     * @since 6.0.15
+     */
+    public static function isConnectionLost( $e )
+    {
+        if ( !$e instanceof PDOException )
+            return false;
+        $sqlState = self::sqlStateOf( $e );
+        if ( strncmp( $sqlState, '08', 2 ) === 0 || in_array( $sqlState, array( '57P01', '57P02', '57P03' ), true ) )
+            return true;
+        $message = strtolower( $e->getMessage() );
+        foreach ( array( 'no connection to the server', 'server closed the connection unexpectedly',
+                         'terminating connection due to administrator command', 'connection to server was lost' ) as $words )
+        {
+            if ( strpos( $message, $words ) !== false )
+                return true;
+        }
+        return false;
+    }
+
+    /**
      * The PDO DSN for the connection parameters (host, port, socket, dbname). A socket is the directory of
      * PostgreSQL's Unix socket and takes the place of the host; an empty port is PostgreSQL's 5432.
      *
@@ -1472,14 +1500,31 @@ class expDFSFileHandlerPostgresqlBackend implements eZClusterEventNotifier, expD
             $this->transactionFailed = false;
             $this->commitRelaxed = false;
             $this->storageWritten = false;
-            try
+            // nothing ran in the transaction yet: a connection that is gone is opened again, once (_query())
+            for ( $attempt = 1; ; ++$attempt )
             {
-                $this->db->beginTransaction();
-            }
-            catch ( PDOException $e )
-            {
-                $this->recordError( $e );
-                $this->_error( 'BEGIN', $fname ? "$fname::_begin" : "_begin" );
+                try
+                {
+                    if ( !$this->db instanceof PDO )
+                    {
+                        $e = new PDOException( 'SQLSTATE[08003]: no connection to the server' );
+                        $e->errorInfo = array( '08003', null, 'no connection to the server' );
+                        throw $e;
+                    }
+                    $this->db->beginTransaction();
+                }
+                catch ( PDOException $e )
+                {
+                    if ( $attempt === 1 && self::isConnectionLost( $e ) && $this->reconnect( $e ) )
+                    {
+                        // _connect() starts the count again
+                        $this->transactionCount = 1;
+                        continue;
+                    }
+                    $this->recordError( $e );
+                    $this->_error( 'BEGIN', $fname ? "$fname::_begin" : "_begin" );
+                }
+                break;
             }
         }
     }
@@ -1802,24 +1847,40 @@ class expDFSFileHandlerPostgresqlBackend implements eZClusterEventNotifier, expD
         $time = microtime( true );
 
         $this->lastError = null;
-        try
+        // A connection that is gone (isConnectionLost()) is opened again and the statement run once more, outside a
+        // transaction only: inside one, what the transaction did before is lost with the connection, and the
+        // transaction fails as before (_protect() runs it again).
+        for ( $attempt = 1; ; ++$attempt )
         {
-            if ( $params )
+            try
             {
-                $stmt = $this->db->prepare( $query );
-                foreach ( $params as $name => $value )
-                    $stmt->bindValue( $name, $value, is_int( $value ) ? PDO::PARAM_INT : ( $value === null ? PDO::PARAM_NULL : PDO::PARAM_STR ) );
-                $stmt->execute();
+                if ( !$this->db instanceof PDO )
+                {
+                    // an earlier statement of this request lost the connection and could not open it again
+                    $e = new PDOException( 'SQLSTATE[08003]: no connection to the server' );
+                    $e->errorInfo = array( '08003', null, 'no connection to the server' );
+                    throw $e;
+                }
+                if ( $params )
+                {
+                    $stmt = $this->db->prepare( $query );
+                    foreach ( $params as $name => $value )
+                        $stmt->bindValue( $name, $value, is_int( $value ) ? PDO::PARAM_INT : ( $value === null ? PDO::PARAM_NULL : PDO::PARAM_STR ) );
+                    $stmt->execute();
+                }
+                else
+                {
+                    $stmt = $this->db->query( $query );
+                }
             }
-            else
+            catch ( PDOException $e )
             {
-                $stmt = $this->db->query( $query );
+                $stmt = false;
+                if ( $attempt === 1 && $this->transactionCount === 0 && self::isConnectionLost( $e ) && $this->reconnect( $e ) )
+                    continue;
+                $this->recordError( $e );
             }
-        }
-        catch ( PDOException $e )
-        {
-            $stmt = false;
-            $this->recordError( $e );
+            break;
         }
 
         $time = microtime( true ) - $time;
@@ -1837,6 +1898,40 @@ class expDFSFileHandlerPostgresqlBackend implements eZClusterEventNotifier, expD
 
         $this->_report( $query, $fname, $time, $stmt->rowCount() );
         return $stmt;
+    }
+
+    /**
+     * Whether opening a lost connection again failed once already (reconnect()).
+     *
+     * @var bool
+     */
+    protected $reconnectFailed = false;
+
+    /**
+     * Opens the connection again after it was lost (_query()). The listeners of the backend stay registered.
+     *
+     * @param PDOException $lost what the statement on the lost connection said
+     * @return bool false when the connection cannot be opened (the statement then fails with what it said)
+     */
+    protected function reconnect( PDOException $lost )
+    {
+        // one failed attempt is enough for this handler: with the server away, every statement of the request would
+        // otherwise wait for its own connect timeout
+        if ( $this->reconnectFailed )
+            return false;
+        eZDebug::writeWarning( 'The cluster database connection was lost (' . $lost->getMessage() . '), opening it again', __METHOD__ );
+        try
+        {
+            $this->_connect();
+            return true;
+        }
+        catch ( Exception $e )
+        {
+            eZDebug::writeError( 'The cluster database connection could not be opened again: ' . $e->getMessage(), __METHOD__ );
+            $this->db = null;
+            $this->reconnectFailed = true;
+            return false;
+        }
     }
 
     /**
