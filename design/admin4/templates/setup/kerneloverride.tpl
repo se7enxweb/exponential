@@ -158,8 +158,8 @@ php bin/php/ezcache.php --clear-all</pre>
 <div class="a4-card">
 <h2>{'After every upgrade'|i18n( 'design/admin/setup/rad/override' )}</h2>
 <span class="a4-meta">{'The check the extension ships. Exit status 1 means the kernel changed the file this was copied from and somebody has to decide which of those changes this override needs. Worth failing a build on.'|i18n( 'design/admin/setup/rad/override' )}</span>
-<pre>./console exp:autoload:overrides check{if ne( $wizard_settings.name, '' )}
-php extension/{$wizard_settings.name|wash}/bin/checkdrift.php{/if}</pre>
+<pre>./console exp:autoload:overrides check
+{if ne( $wizard_settings.name, '' )}php extension/{$wizard_settings.name|wash}/bin/checkdrift.php{/if}</pre>
 {if $wizard_doctor.findings|count|gt( 0 )}
 <ul>
 {foreach $wizard_doctor.findings as $ko_finding}

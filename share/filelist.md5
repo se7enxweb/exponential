@@ -960,7 +960,7 @@ afea2c896730f8b9142080fee6e1ebdd  design/admin/templates/setup/designextension.t
 11f0aa0693cddbf698731e7dc5e1e576  design/admin/templates/setup/extensions.tpl
 e7c49888f84d392e3d9c0fac2a8ed395  design/admin/templates/setup/handlerextension.tpl
 b4e0f4a1650f7155e90d111ff3475179  design/admin/templates/setup/info.tpl
-a0ce234eefe2f87eed704d44ace7f439  design/admin/templates/setup/kerneloverride.tpl
+a12701bca195d676d793bc9819e8a71e  design/admin/templates/setup/kerneloverride.tpl
 eacee175f5e07d58189157eaa7467993  design/admin/templates/setup/languages.tpl
 ca6112f52c0a55fa42d0d6ac29be1376  design/admin/templates/setup/logs.tpl
 df09b89f8f579b2d6f7ce1395b00a615  design/admin/templates/setup/logs_confirm.tpl
@@ -1847,7 +1847,7 @@ a315b9c16918314f9c19ab0edd9f8b90  design/admin4/templates/setup/designextension.
 01afcceb996d6f653f6599ae71f13b89  design/admin4/templates/setup/extensions.tpl
 b9cd4ebc6b5eb9bb5812b3a9c372f58b  design/admin4/templates/setup/handlerextension.tpl
 420e9bb0b03545be2aff54337e8aa2ea  design/admin4/templates/setup/info.tpl
-75d91ccf98e14ff4b78d8a1cbce53a7c  design/admin4/templates/setup/kerneloverride.tpl
+a52e8228b4eeadc3f799a6885b96fbe2  design/admin4/templates/setup/kerneloverride.tpl
 eacee175f5e07d58189157eaa7467993  design/admin4/templates/setup/languages.tpl
 ca6112f52c0a55fa42d0d6ac29be1376  design/admin4/templates/setup/logs.tpl
 df09b89f8f579b2d6f7ce1395b00a615  design/admin4/templates/setup/logs_confirm.tpl
