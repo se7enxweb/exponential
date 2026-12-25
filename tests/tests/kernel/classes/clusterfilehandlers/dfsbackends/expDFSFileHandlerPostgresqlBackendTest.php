@@ -606,7 +606,8 @@ class expDFSPostgresqlLosingPdo extends PDO
         $this->lost = $lost;
     }
 
-    public function query( string $query, ?int $fetchMode = null, mixed ...$fetchModeArgs ): PDOStatement|false
+    #[\ReturnTypeWillChange]
+    public function query( $query, $fetchMode = null, ...$fetchModeArgs )
     {
         if ( $this->lost > 0 )
         {
