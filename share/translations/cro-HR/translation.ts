@@ -25323,6 +25323,10 @@ Napomena: paketi neće biti deinstalirani.</translation>
         <source>Writes could not take the state lock (last %date): each one made every cached result stale. %file must be writable by every user the site runs as; on NFS it needs NFSv4 or lockd.</source>
         <translation>Upisi nisu mogli preuzeti zaključavanje stanja (posljednji put %date): svaki je učinio zastarjelima sve rezultate iz predmemorije. %file mora biti zapisiv za svakog korisnika pod kojim mjesto radi; na NFS-u treba NFSv4 ili lockd.</translation>
     </message>
+    <message>
+        <source>Class overrides: %count, skipped copies: %skipped</source>
+        <translation>Zamjene klasa: %count, preskočene kopije: %skipped</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/setup/operatorcode</name>
@@ -57046,6 +57050,10 @@ Klasu čvora morat ćete promijeniti pomoću funkcije zamjene.</translation>
     <message>
         <source>ezinfo.php</source>
         <translation>ezinfo.php</translation>
+    </message>
+    <message>
+        <source>%vendor Composer classes, and any other by its exact namespaced name.</source>
+        <translation>%vendor Composer klasa, i bilo koja druga po točnom imenu s imenskim prostorom.</translation>
     </message>
 </context>
 <context>

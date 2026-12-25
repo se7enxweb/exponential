@@ -435,6 +435,22 @@ class Info extends \Exponential\Runnable\ModuleView
         }
         $tpl->setVariable( 'autoload_functions', $autoloadFunctions );
 
+        // The class overrides of the active extensions (var/autoload/ezp_override.php and its state file), as counts
+        $overrideDoctor = new \expAutoloadOverridesDoctor( getcwd() );
+        $overrideMap = $overrideDoctor->map();
+        $overrideState = $overrideDoctor->state();
+        $overrideSkipped = 0;
+        if ( $overrideState !== null && is_array( $overrideState['overrides'] ) )
+        {
+            foreach ( $overrideState['overrides'] as $override )
+                $overrideSkipped += isset( $override['skipped'] ) && is_array( $override['skipped'] ) ? count( $override['skipped'] ) : 0;
+        }
+        $tpl->setVariable( 'autoload_overrides', array(
+            'count'   => count( $overrideMap ),
+            'skipped' => $overrideSkipped,
+            'enabled' => defined( 'EZP_AUTOLOAD_ALLOW_KERNEL_OVERRIDE' ) && EZP_AUTOLOAD_ALLOW_KERNEL_OVERRIDE ? 1 : 0,
+        ) );
+
         // Workaround until ezcTemplate
         // The new system info class uses properties instead of attributes, so the
         // values are not immediately available in the old template engine.

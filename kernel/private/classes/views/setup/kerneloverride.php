@@ -98,6 +98,10 @@ class Kerneloverride extends \Exponential\Runnable\ModuleView
         $tpl->setVariable( 'wizard_matches', $matches );
         $tpl->setVariable( 'wizard_match_count', count( $matches ) );
         $tpl->setVariable( 'wizard_class_count', count( \expKernelOverrideWizard::kernelClasses() ) );
+        $tpl->setVariable( 'wizard_vendor_count', count( \expKernelOverrideWizard::vendorClasses() ) );
+        $tpl->setVariable( 'wizard_override_path', $settings['class'] !== '' ? \expKernelOverrideWizard::overridePath( $settings ) : '' );
+        // The override doctor's report (./console exp:autoload:overrides check), the record of every override
+        $tpl->setVariable( 'wizard_doctor', \expKernelOverrideWizard::doctorReport() );
         $tpl->setVariable( 'wizard_readiness', \expKernelOverrideWizard::readiness() );
         $tpl->setVariable( 'wizard_checksum', \expKernelOverrideWizard::checksum( $settings ) );
         // Shown once the form has been sent: a first visit is not a list of errors

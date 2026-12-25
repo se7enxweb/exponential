@@ -26167,6 +26167,10 @@ Cathetan: Paket ora bakal dicopot pasangane.</translation>
         <source>Writes could not take the state lock (last %date): each one made every cached result stale. %file must be writable by every user the site runs as; on NFS it needs NFSv4 or lockd.</source>
         <translation>Panulisan ora bisa njupuk kunci status (pungkasan %date): saben panulisan nggawe kabeh asil sing di-cache dadi lawas. %file kudu bisa ditulis dening saben pangguna sing nglakokake situs; ing NFS butuh NFSv4 utawa lockd.</translation>
     </message>
+    <message>
+        <source>Class overrides: %count, skipped copies: %skipped</source>
+        <translation>Panggantos kelas: %count, salinan sing diliwati: %skipped</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/setup/maintenance</name>
@@ -31931,6 +31935,10 @@ Cathetan: Paket ora bakal dicopot pasangane.</translation>
     <message>
         <source>ezinfo.php</source>
         <translation>ezinfo.php</translation>
+    </message>
+    <message>
+        <source>%vendor Composer classes, and any other by its exact namespaced name.</source>
+        <translation>%vendor kelas Composer, lan kelas liyane liwat jeneng persis kanthi namespace.</translation>
     </message>
 </context>
 <context>

@@ -25421,6 +25421,10 @@ Obs: Paketen avinstalleras inte.</translation>
         <source>Writes could not take the state lock (last %date): each one made every cached result stale. %file must be writable by every user the site runs as; on NFS it needs NFSv4 or lockd.</source>
         <translation>Skrivningar kunde inte ta tillståndslåset (senast %date): var och en gjorde alla cachade resultat inaktuella. %file måste vara skrivbar för varje användare som webbplatsen körs som; på NFS krävs NFSv4 eller lockd.</translation>
     </message>
+    <message>
+        <source>Class overrides: %count, skipped copies: %skipped</source>
+        <translation>Klassöverskrivningar: %count, överhoppade kopior: %skipped</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/setup/operatorcode</name>
@@ -57296,6 +57300,10 @@ Du måste ändra nodens klass med hjälp av bytesfunktionen.</translation>
     <message>
         <source>ezinfo.php</source>
         <translation>ezinfo.php</translation>
+    </message>
+    <message>
+        <source>%vendor Composer classes, and any other by its exact namespaced name.</source>
+        <translation>%vendor Composer-klasser, och vilken annan som helst via dess exakta namn med namnrymd.</translation>
     </message>
 </context>
 <context>

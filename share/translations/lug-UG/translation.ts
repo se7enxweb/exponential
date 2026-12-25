@@ -26167,6 +26167,10 @@ Jjukira: Pakeeji tezijja kusimbulwa.</translation>
         <source>Writes could not take the state lock (last %date): each one made every cached result stale. %file must be writable by every user the site runs as; on NFS it needs NFSv4 or lockd.</source>
         <translation>Okuwandiika tekwasobodde kukwata kkufulu y&apos;embeera (omulundi ogusembayo %date): buli kumu kwafuula ebivudde mu byonna ebyaterekebwa okuba eby&apos;edda. %file erina okuba nga buli mukozesa omukutu gwe gukozesa asobola okugiwandiikamu; ku NFS yeetaaga NFSv4 oba lockd.</translation>
     </message>
+    <message>
+        <source>Class overrides: %count, skipped copies: %skipped</source>
+        <translation>Okukyusa kalaasi: %count, kkopi ezabuuse: %skipped</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/setup/maintenance</name>
@@ -31931,6 +31935,10 @@ Jjukira: Pakeeji tezijja kusimbulwa.</translation>
     <message>
         <source>ezinfo.php</source>
         <translation>ezinfo.php</translation>
+    </message>
+    <message>
+        <source>%vendor Composer classes, and any other by its exact namespaced name.</source>
+        <translation>Kalaasi za Composer %vendor, n&apos;endala yonna ng&apos;oyita erinnya lyayo ddala n&apos;ekifo ky&apos;amannya.</translation>
     </message>
 </context>
 <context>

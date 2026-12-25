@@ -26386,6 +26386,10 @@ Exponential-version</translation>
         <source>Writes could not take the state lock (last %date): each one made every cached result stale. %file must be writable by every user the site runs as; on NFS it needs NFSv4 or lockd.</source>
         <translation>Skrivninger kunne ikke tage tilstandslåsen (senest %date): hver af dem gjorde alle cachelagrede resultater forældede. %file skal være skrivbar for hver bruger, webstedet kører som; på NFS kræver den NFSv4 eller lockd.</translation>
     </message>
+    <message>
+        <source>Class overrides: %count, skipped copies: %skipped</source>
+        <translation>Klasseoverskrivninger: %count, oversprungne kopier: %skipped</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/setup/maintenance</name>
@@ -32150,6 +32154,10 @@ Exponential-version</translation>
     <message>
         <source>ezinfo.php</source>
         <translation>ezinfo.php</translation>
+    </message>
+    <message>
+        <source>%vendor Composer classes, and any other by its exact namespaced name.</source>
+        <translation>%vendor Composer-klasser og enhver anden efter dens præcise navn med navnerum.</translation>
     </message>
 </context>
 <context>

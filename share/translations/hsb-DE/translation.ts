@@ -26167,6 +26167,10 @@ Pokazka: pakety so njewotinstaluja.</translation>
         <source>Writes could not take the state lock (last %date): each one made every cached result stale. %file must be writable by every user the site runs as; on NFS it needs NFSv4 or lockd.</source>
         <translation>Pisanja njemóžachu stawowu zawěru dóstać (posledni raz %date): kóžde je wšě wuslědki w pufrowaku zestarjene činiło. %file dyrbi za kóždeho wužiwarja pisajomny być, pod kotrymž sydło běži; na NFS trjeba NFSv4 abo lockd.</translation>
     </message>
+    <message>
+        <source>Class overrides: %count, skipped copies: %skipped</source>
+        <translation>Přepisanja klasow: %count, přeskočene kopije: %skipped</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/setup/maintenance</name>
@@ -31931,6 +31935,10 @@ Pokazka: pakety so njewotinstaluja.</translation>
     <message>
         <source>ezinfo.php</source>
         <translation>ezinfo.php</translation>
+    </message>
+    <message>
+        <source>%vendor Composer classes, and any other by its exact namespaced name.</source>
+        <translation>%vendor Composer-klasow a kóždu druhu po jeje eksaktnym mjenje z mjenowym rumom.</translation>
     </message>
 </context>
 <context>

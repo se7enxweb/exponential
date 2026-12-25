@@ -26106,6 +26106,10 @@ Nóta: Ní dhíshuiteálfar na pacáistí.</translation>
         <source>Writes could not take the state lock (last %date): each one made every cached result stale. %file must be writable by every user the site runs as; on NFS it needs NFSv4 or lockd.</source>
         <translation>Níorbh fhéidir le scríbhinní glas an staid a fháil (an uair dheireanach %date): rinne gach ceann acu gach toradh i dtaisce as dáta. Ní mór %file a bheith inscríofa do gach úsáideoir a ritheann an suíomh mar; ar NFS teastaíonn NFSv4 nó lockd.</translation>
     </message>
+    <message>
+        <source>Class overrides: %count, skipped copies: %skipped</source>
+        <translation>Sáruithe aicme: %count, cóipeanna scipeáilte: %skipped</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/setup/maintenance</name>
@@ -31870,6 +31874,10 @@ Nóta: Ní dhíshuiteálfar na pacáistí.</translation>
     <message>
         <source>ezinfo.php</source>
         <translation>ezinfo.php</translation>
+    </message>
+    <message>
+        <source>%vendor Composer classes, and any other by its exact namespaced name.</source>
+        <translation>%vendor aicme Composer, agus aon cheann eile de réir a ainm chruinn le hainmspás.</translation>
     </message>
 </context>
 <context>

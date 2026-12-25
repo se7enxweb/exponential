@@ -26109,6 +26109,10 @@ Nota: institutio sarcinarum non revocabitur.</translation>
         <source>Writes could not take the state lock (last %date): each one made every cached result stale. %file must be writable by every user the site runs as; on NFS it needs NFSv4 or lockd.</source>
         <translation>Scriptiones seram status capere non potuerunt (ultimum %date): quaeque omnes eventus in cella servatos obsoletos fecit. %file ab omni usore, sub quo situs currit, scribi debet; in NFS NFSv4 aut lockd requirit.</translation>
     </message>
+    <message>
+        <source>Class overrides: %count, skipped copies: %skipped</source>
+        <translation>Classes substitutae: %count, exemplaria omissa: %skipped</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/setup/maintenance</name>
@@ -31873,6 +31877,10 @@ Nota: institutio sarcinarum non revocabitur.</translation>
     <message>
         <source>ezinfo.php</source>
         <translation>ezinfo.php</translation>
+    </message>
+    <message>
+        <source>%vendor Composer classes, and any other by its exact namespaced name.</source>
+        <translation>Classes Composer: %vendor, et quaelibet alia per nomen accuratum cum spatio nominum.</translation>
     </message>
 </context>
 <context>

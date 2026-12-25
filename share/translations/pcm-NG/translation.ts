@@ -26167,6 +26167,10 @@ Note: Dem no go uninstall di packages.</translation>
         <source>Writes could not take the state lock (last %date): each one made every cached result stale. %file must be writable by every user the site runs as; on NFS it needs NFSv4 or lockd.</source>
         <translation>Di writes no fit take di state lock (di last one %date): each one make all di cached result old. %file must dey writable for every user wey di site dey run as; for NFS e need NFSv4 or lockd.</translation>
     </message>
+    <message>
+        <source>Class overrides: %count, skipped copies: %skipped</source>
+        <translation>Class override dem: %count, copy wey dem skip: %skipped</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/setup/maintenance</name>
@@ -31931,6 +31935,10 @@ Note: Dem no go uninstall di packages.</translation>
     <message>
         <source>ezinfo.php</source>
         <translation>ezinfo.php</translation>
+    </message>
+    <message>
+        <source>%vendor Composer classes, and any other by its exact namespaced name.</source>
+        <translation>%vendor Composer class dem, and any oda one by im correct name wey get namespace.</translation>
     </message>
 </context>
 <context>

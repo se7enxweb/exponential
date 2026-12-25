@@ -26167,6 +26167,10 @@ Xamal ne: paket yi dootuñu ñu dindi samp.</translation>
         <source>Writes could not take the state lock (last %date): each one made every cached result stale. %file must be writable by every user the site runs as; on NFS it needs NFSv4 or lockd.</source>
         <translation>Bind yi mënuñu jël caabiy anam bi (mujj %date): ku nekk def na ba njureef yépp yu ñu denc màggat. %file war na mën a bindu ci jëfandikukat bu nekk bu dal bi di dox ci turam; ci NFS dafa soxla NFSv4 walla lockd.</translation>
     </message>
+    <message>
+        <source>Class overrides: %count, skipped copies: %skipped</source>
+        <translation>Soppi klaas yi: %count, kopi yi ñu tëb: %skipped</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/setup/maintenance</name>
@@ -31931,6 +31935,10 @@ Xamal ne: paket yi dootuñu ñu dindi samp.</translation>
     <message>
         <source>ezinfo.php</source>
         <translation>ezinfo.php</translation>
+    </message>
+    <message>
+        <source>%vendor Composer classes, and any other by its exact namespaced name.</source>
+        <translation>%vendor klaas yu Composer, ak beneen bu nekk ci turam bu wóor ak namespace.</translation>
     </message>
 </context>
 <context>

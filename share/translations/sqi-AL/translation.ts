@@ -26106,6 +26106,10 @@ Shënim: paketat nuk do të çinstalohen.</translation>
         <source>Writes could not take the state lock (last %date): each one made every cached result stale. %file must be writable by every user the site runs as; on NFS it needs NFSv4 or lockd.</source>
         <translation>Shkrimet nuk mundën të merrnin kyçjen e gjendjes (herën e fundit %date): secili e bëri të vjetëruar çdo rezultat në fshehtinë. %file duhet të jetë i shkrueshëm për çdo përdorues me të cilin punon sajti; në NFS i duhet NFSv4 ose lockd.</translation>
     </message>
+    <message>
+        <source>Class overrides: %count, skipped copies: %skipped</source>
+        <translation>Mbishkrimet e klasave: %count, kopje të anashkaluara: %skipped</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/setup/maintenance</name>
@@ -31870,6 +31874,10 @@ Shënim: paketat nuk do të çinstalohen.</translation>
     <message>
         <source>ezinfo.php</source>
         <translation>ezinfo.php</translation>
+    </message>
+    <message>
+        <source>%vendor Composer classes, and any other by its exact namespaced name.</source>
+        <translation>%vendor klasa Composer dhe çdo tjetër me emrin e saj të saktë me hapësirë emrash.</translation>
     </message>
 </context>
 <context>

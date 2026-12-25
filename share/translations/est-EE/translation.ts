@@ -26106,6 +26106,10 @@ Märkus: pakette ei desinstallita.</translation>
         <source>Writes could not take the state lock (last %date): each one made every cached result stale. %file must be writable by every user the site runs as; on NFS it needs NFSv4 or lockd.</source>
         <translation>Kirjutused ei saanud olekulukku võtta (viimati %date): igaüks muutis kõik vahemälus olevad tulemused aegunuks. %file peab olema kirjutatav igale kasutajale, kellena sait töötab; NFS-il on vaja NFSv4 või lockd.</translation>
     </message>
+    <message>
+        <source>Class overrides: %count, skipped copies: %skipped</source>
+        <translation>Klasside asendused: %count, vahele jäetud koopiad: %skipped</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/setup/maintenance</name>
@@ -31870,6 +31874,10 @@ Märkus: pakette ei desinstallita.</translation>
     <message>
         <source>ezinfo.php</source>
         <translation>ezinfo.php</translation>
+    </message>
+    <message>
+        <source>%vendor Composer classes, and any other by its exact namespaced name.</source>
+        <translation>%vendor Composeri klassi ja mis tahes muu täpse nimeruumiga nime järgi.</translation>
     </message>
 </context>
 <context>

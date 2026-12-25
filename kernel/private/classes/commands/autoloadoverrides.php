@@ -28,7 +28,7 @@ class Autoloadoverrides extends \Exponential\Runnable\Command
                            . "copies of kernel classes, of Composer classes and of another extension's classes. Nothing has to be declared.",
             'use-session' => false,
             'use-modules' => false,
-            'use-extensions' => false,
+            'use-extensions' => true,
         ) );
         $options = $this->startup(
             '[json][quick]',

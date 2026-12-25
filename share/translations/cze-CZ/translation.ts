@@ -25402,6 +25402,10 @@ Exponential verze</translation>
         <source>Writes could not take the state lock (last %date): each one made every cached result stale. %file must be writable by every user the site runs as; on NFS it needs NFSv4 or lockd.</source>
         <translation>Zápisy nemohly získat zámek stavu (naposledy %date): každý z nich zneplatnil všechny výsledky v mezipaměti. %file musí být zapisovatelný pro každého uživatele, pod kterým web běží; na NFS vyžaduje NFSv4 nebo lockd.</translation>
     </message>
+    <message>
+        <source>Class overrides: %count, skipped copies: %skipped</source>
+        <translation>Přepisy tříd: %count, přeskočené kopie: %skipped</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/setup/operatorcode</name>
@@ -57275,6 +57279,10 @@ Třídu uzlu musíte změnit pomocí funkce záměny.</translation>
     <message>
         <source>ezinfo.php</source>
         <translation>ezinfo.php</translation>
+    </message>
+    <message>
+        <source>%vendor Composer classes, and any other by its exact namespaced name.</source>
+        <translation>%vendor tříd Composeru a jakákoli jiná podle přesného názvu s jmenným prostorem.</translation>
     </message>
 </context>
 <context>

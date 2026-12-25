@@ -172,6 +172,9 @@
             </ol>
         </div>
         {/if}
+        {if is_set( $autoload_overrides )}
+        <p class="a4-help">{'Class overrides: %count, skipped copies: %skipped'|i18n( 'design/admin/setup/info',, hash( '%count', $autoload_overrides.count, '%skipped', $autoload_overrides.skipped ) )} <span class="a4-tag{if $autoload_overrides.enabled} is-ok{/if}">{if $autoload_overrides.enabled}{'on'|i18n( 'design/admin/setup/info' )}{else}{'off'|i18n( 'design/admin/setup/info' )}{/if}</span> <a href={'/setup/kerneloverride'|ezurl}>{'Open'|i18n( 'design/admin/setup/info' )}</a></p>
+        {/if}
         <p class="a4-help">{'The full PHP configuration of this server process, without the request and the environment (they carry the sign-in and the session cookie):'|i18n( 'design/admin/setup/info' )} <a href={'/setup/info/php'|ezurl} rel="nofollow">{'PHP details (phpinfo)'|i18n( 'design/admin/setup/info' )}</a></p>
     </div>
 </details>

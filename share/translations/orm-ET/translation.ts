@@ -26167,6 +26167,10 @@ Yaadannoo: Paakeejiiwwan diriirsi isaanii hin haqamu.</translation>
         <source>Writes could not take the state lock (last %date): each one made every cached result stale. %file must be writable by every user the site runs as; on NFS it needs NFSv4 or lockd.</source>
         <translation>Barreeffamoonni cufaa haalaa fudhachuu hin dandeenye (dhuma %date): tokkoon tokkoon isaanii bu&apos;aa kuufame hunda moofaa godhe. %file fayyadamaa marsariitiin maqaa isaatiin hojjetu hundaaf kan barreeffamu ta&apos;uu qaba; NFS irratti NFSv4 ykn lockd barbaachisa.</translation>
     </message>
+    <message>
+        <source>Class overrides: %count, skipped copies: %skipped</source>
+        <translation>Bakka buusii kutaa: %count, garagalchaa darbaman: %skipped</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/setup/maintenance</name>
@@ -31931,6 +31935,10 @@ Yaadannoo: Paakeejiiwwan diriirsi isaanii hin haqamu.</translation>
     <message>
         <source>ezinfo.php</source>
         <translation>ezinfo.php</translation>
+    </message>
+    <message>
+        <source>%vendor Composer classes, and any other by its exact namespaced name.</source>
+        <translation>Kutaalee Composer %vendor, fi kan biroo kamiyyuu maqaa isaa sirrii namespace qabuun.</translation>
     </message>
 </context>
 <context>

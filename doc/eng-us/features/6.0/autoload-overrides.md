@@ -88,6 +88,15 @@ An installation without overrides has no step 1: the loader is registered only w
 
 `EZP_AUTOLOAD_ALLOW_KERNEL_OVERRIDE` must be `true` in `config.php` for overrides to load (section 8).
 
+**In the admin:** Setup, RAD tools, Kernel override wizard (`setup/kerneloverride`) writes a complete override
+extension. It finds kernel classes and Composer classes: the classes of Composer's class map by part of their name or
+path, and any other Composer class by its exact namespaced name (the same PSR-4 and PSR-0 lookup as the scan). A
+kernel class goes to `kernel_override/<file>`, a Composer class to `vendor_override/` followed by its path under
+`vendor/`, never to the extension's own `vendor/`. The page shows the doctor's report (section 6) for the
+installation. Setup, System information shows the number of overrides and skipped copies.
+
+German version: [Klassen-Overrides aus Erweiterungen](../../../ger-de/funktionen/6.0/klassen-overrides-aus-erweiterungen.md).
+
 ## 3. What counts as an override
 
 The scan reads the **active extensions only**: the global `ActiveExtensions` (with the required extensions and the
@@ -187,9 +196,12 @@ it was written against the old file. A warning never stops the generator, the de
 
 ## 7. Velocity, the engine archive and OPcache
 
-- **Velocity** loads the override array once, when a worker starts, as it does every autoload array. After a change,
-  restart it; `exp:velocity deploy` does. The doctor prints the hash of the array, and
-  `expOverrideAutoloader::hash()` gives the hash a running process loaded.
+- **Velocity** loads the override array once, in the parent's warm-up, as it does every autoload array, and every
+  worker inherits it. After a change, restart it; `exp:velocity deploy` does. The doctor prints the hash of the
+  array, and `expOverrideAutoloader::hash()` gives the hash a running process loaded. Exponential's warm-up registers
+  `var/autoload/ezp_override.php` with Velocity: when the file is rewritten after the warm-up and the server is not
+  restarted, Velocity logs `warm-up stale: ...` (checked every ten seconds, at most once per new content) until it is
+  restarted.
 - **The engine archive** (`EXP_ENGINE_PHAR`) holds `kernel/`, `lib/` and `autoload/` only. Overrides live in extensions
   and are always loaded from disk, so they work under the archive. A kernel class replaced by an override is never
   read from the archive.

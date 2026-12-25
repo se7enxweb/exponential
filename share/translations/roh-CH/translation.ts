@@ -26167,6 +26167,10 @@ Avertiment: Ils pachets na vegnan betg deinstallads.</translation>
         <source>Writes could not take the state lock (last %date): each one made every cached result stale. %file must be writable by every user the site runs as; on NFS it needs NFSv4 or lockd.</source>
         <translation>Las scrittiras n&apos;han betg pudì prender la serrada dal stadi (l&apos;ultima giada %date): mintgina ha fatg veglias tut ils resultats en il cache. %file sto esser scrivibel per mintga utilisader sut il qual la website funcziuna; sin NFS dovra quai NFSv4 u lockd.</translation>
     </message>
+    <message>
+        <source>Class overrides: %count, skipped copies: %skipped</source>
+        <translation>Substituziuns da classas: %count, copias sursiglidas: %skipped</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/setup/maintenance</name>
@@ -31931,6 +31935,10 @@ Avertiment: Ils pachets na vegnan betg deinstallads.</translation>
     <message>
         <source>ezinfo.php</source>
         <translation>ezinfo.php</translation>
+    </message>
+    <message>
+        <source>%vendor Composer classes, and any other by its exact namespaced name.</source>
+        <translation>%vendor classas da Composer, e mintga autra tras ses num exact cun spazi da nums.</translation>
     </message>
 </context>
 <context>

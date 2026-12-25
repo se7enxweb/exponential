@@ -26165,6 +26165,10 @@ Lura: Ba za a cire shigarwar fakitin ba.</translation>
         <source>Writes could not take the state lock (last %date): each one made every cached result stale. %file must be writable by every user the site runs as; on NFS it needs NFSv4 or lockd.</source>
         <translation>Rubuce-rubuce sun kasa ɗaukar makullin yanayi (na ƙarshe %date): kowanne ya sa duk sakamakon da aka adana ya tsufa. Dole %file ya zama mai iya rubutawa ga kowane mai amfani da shafin ke aiki da shi; a kan NFS yana buƙatar NFSv4 ko lockd.</translation>
     </message>
+    <message>
+        <source>Class overrides: %count, skipped copies: %skipped</source>
+        <translation>Maye gurbin aji: %count, kwafin da aka tsallake: %skipped</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/setup/maintenance</name>
@@ -31929,6 +31933,10 @@ Lura: Ba za a cire shigarwar fakitin ba.</translation>
     <message>
         <source>ezinfo.php</source>
         <translation>ezinfo.php</translation>
+    </message>
+    <message>
+        <source>%vendor Composer classes, and any other by its exact namespaced name.</source>
+        <translation>Ajin Composer %vendor, da kowane wani ta ainihin sunansa tare da namespace.</translation>
     </message>
 </context>
 <context>

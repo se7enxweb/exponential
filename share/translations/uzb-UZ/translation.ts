@@ -26167,6 +26167,10 @@ Eslatma: paketlar oʻchirib tashlanmaydi.</translation>
         <source>Writes could not take the state lock (last %date): each one made every cached result stale. %file must be writable by every user the site runs as; on NFS it needs NFSv4 or lockd.</source>
         <translation>Yozuvlar holat qulfini ola olmadi (oxirgi marta %date): har biri keshdagi barcha natijalarni eskirtirdi. %file sayt ishlaydigan har bir foydalanuvchi uchun yoziladigan bo‘lishi kerak; NFS da NFSv4 yoki lockd kerak.</translation>
     </message>
+    <message>
+        <source>Class overrides: %count, skipped copies: %skipped</source>
+        <translation>Sinf almashtirishlari: %count, oʻtkazib yuborilgan nusxalar: %skipped</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/setup/maintenance</name>
@@ -31931,6 +31935,10 @@ Eslatma: paketlar oʻchirib tashlanmaydi.</translation>
     <message>
         <source>ezinfo.php</source>
         <translation>ezinfo.php</translation>
+    </message>
+    <message>
+        <source>%vendor Composer classes, and any other by its exact namespaced name.</source>
+        <translation>%vendor ta Composer sinfi va boshqa har qandayi nomlar fazosi bilan aniq nomi orqali.</translation>
     </message>
 </context>
 <context>

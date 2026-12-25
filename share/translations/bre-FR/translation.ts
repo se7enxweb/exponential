@@ -26167,6 +26167,10 @@ Notenn: ne vo ket distaliet ar pakadoù.</translation>
         <source>Writes could not take the state lock (last %date): each one made every cached result stale. %file must be writable by every user the site runs as; on NFS it needs NFSv4 or lockd.</source>
         <translation>N&apos;eo ket bet gouest ar skrivadurioù da gemer prenn ar stad (ar wech diwezhañ %date): pep hini en deus lakaet an holl disoc&apos;hoù er grubuilh da vezañ diamzeret. %file a rank bezañ skrivus evit pep implijer a laka al lec&apos;hienn da dreiñ; war NFS ez eus ezhomm eus NFSv4 pe lockd.</translation>
     </message>
+    <message>
+        <source>Class overrides: %count, skipped copies: %skipped</source>
+        <translation>Erlec&apos;hiadurioù klasoù: %count, eilskridoù lamet: %skipped</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/setup/maintenance</name>
@@ -31931,6 +31935,10 @@ Notenn: ne vo ket distaliet ar pakadoù.</translation>
     <message>
         <source>ezinfo.php</source>
         <translation>ezinfo.php</translation>
+    </message>
+    <message>
+        <source>%vendor Composer classes, and any other by its exact namespaced name.</source>
+        <translation>%vendor klas Composer, ha forzh pe hini all dre e anv resis gant e esaouenn anvioù.</translation>
     </message>
 </context>
 <context>

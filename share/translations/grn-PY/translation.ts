@@ -26163,6 +26163,10 @@ Pakete okañýta opa árape g̃uarã.
         <source>Writes could not take the state lock (last %date): each one made every cached result stale. %file must be writable by every user the site runs as; on NFS it needs NFSv4 or lockd.</source>
         <translation>Jehai ndaikatúi ohupyty teko ñemboty (paha %date): peteĩteĩ ombotuja opaite rembiapokue kachímepe. %file ikatuvaerã ojehai opaite puruhára tenda oikohápe; NFS-pe oikotevẽ NFSv4 térã lockd.</translation>
     </message>
+    <message>
+        <source>Class overrides: %count, skipped copies: %skipped</source>
+        <translation>Clase ñemyengovia: %count, kópia ojepo&apos;ẽva: %skipped</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/setup/maintenance</name>
@@ -31927,6 +31931,10 @@ Pakete okañýta opa árape g̃uarã.
     <message>
         <source>ezinfo.php</source>
         <translation>ezinfo.php</translation>
+    </message>
+    <message>
+        <source>%vendor Composer classes, and any other by its exact namespaced name.</source>
+        <translation>%vendor clase Composer-pegua, ha ambue ijéra hekopete namespace reheve.</translation>
     </message>
 </context>
 <context>

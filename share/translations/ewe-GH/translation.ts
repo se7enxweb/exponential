@@ -26167,6 +26167,10 @@ Nyabiala: Womaɖe agbawo ɖa le ɖoɖoɖi me o.</translation>
         <source>Writes could not take the state lock (last %date): each one made every cached result stale. %file must be writable by every user the site runs as; on NFS it needs NFSv4 or lockd.</source>
         <translation>Nuŋɔŋlɔwo mete ŋu xɔ nɔnɔme ƒe safui o (mamlɛtɔ %date): wo dometɔ ɖe sia ɖe na be emetsonu siwo wodzra ɖo la katã nye xoxo. Ele be %file nanye nusi zãla ɖe sia ɖe si ŋkɔ me nyatakakadzraɖoƒe la wɔa dɔ le la nate ŋu aŋlɔ ɖe eme; le NFS dzi ehiã NFSv4 alo lockd.</translation>
     </message>
+    <message>
+        <source>Class overrides: %count, skipped copies: %skipped</source>
+        <translation>Klass ɖɔlilɔwo: %count, kɔpi siwo wogbe: %skipped</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/setup/maintenance</name>
@@ -31931,6 +31935,10 @@ Nyabiala: Womaɖe agbawo ɖa le ɖoɖoɖi me o.</translation>
     <message>
         <source>ezinfo.php</source>
         <translation>ezinfo.php</translation>
+    </message>
+    <message>
+        <source>%vendor Composer classes, and any other by its exact namespaced name.</source>
+        <translation>Composer klass %vendor, kple bubu ɖesiaɖe to eƒe ŋkɔ si me namespace le pɛpɛpɛ dzi.</translation>
     </message>
 </context>
 <context>
