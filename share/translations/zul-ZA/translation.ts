@@ -26165,6 +26165,10 @@ Isaziso: Amaphakheji ngeke akhishwe.</translation>
         <source>Writes could not take the state lock (last %date): each one made every cached result stale. %file must be writable by every user the site runs as; on NFS it needs NFSv4 or lockd.</source>
         <translation>Ukubhala akukwazanga ukuthatha ukhiye wesimo (okokugcina %date): ngakunye kwenza yonke imiphumela egcinwe kunqolobane ibe yindala. %file kumele ibhaleke yiwo wonke umsebenzisi isayithi elisebenza njengaye; ku-NFS idinga i-NFSv4 noma i-lockd.</translation>
     </message>
+    <message>
+        <source>Class overrides: %count, skipped copies: %skipped</source>
+        <translation>Ukushintshwa kwamakilasi: %count, amakhophi eqiwe: %skipped</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/setup/maintenance</name>
@@ -31929,6 +31933,10 @@ Isaziso: Amaphakheji ngeke akhishwe.</translation>
     <message>
         <source>ezinfo.php</source>
         <translation>ezinfo.php</translation>
+    </message>
+    <message>
+        <source>%vendor Composer classes, and any other by its exact namespaced name.</source>
+        <translation>Amakilasi e-Composer angu-%vendor, nanoma iyiphi enye ngegama layo eliqondile elinendawo yamagama.</translation>
     </message>
 </context>
 <context>

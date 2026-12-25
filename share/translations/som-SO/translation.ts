@@ -26165,6 +26165,10 @@ Fiiro gaar ah: Xirmooyinka lama saari doono rakibaaddooda.</translation>
         <source>Writes could not take the state lock (last %date): each one made every cached result stale. %file must be writable by every user the site runs as; on NFS it needs NFSv4 or lockd.</source>
         <translation>Qoraallada ma qaadan karin quful xaaladda (markii ugu dambeysay %date): mid kastaa wuxuu duugoobay dhammaan natiijooyinka la kaydiyay. %file waa inuu u qoran karaa isticmaale kasta oo goobta ay ku shaqeyso; NFS waxay u baahan tahay NFSv4 ama lockd.</translation>
     </message>
+    <message>
+        <source>Class overrides: %count, skipped copies: %skipped</source>
+        <translation>Beddelaadda fasallada: %count, nuqulo la booday: %skipped</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/setup/maintenance</name>
@@ -31929,6 +31933,10 @@ Fiiro gaar ah: Xirmooyinka lama saari doono rakibaaddooda.</translation>
     <message>
         <source>ezinfo.php</source>
         <translation>ezinfo.php</translation>
+    </message>
+    <message>
+        <source>%vendor Composer classes, and any other by its exact namespaced name.</source>
+        <translation>%vendor fasal oo Composer ah, iyo mid kasta oo kale magaciisa saxda ah ee leh namespace.</translation>
     </message>
 </context>
 <context>

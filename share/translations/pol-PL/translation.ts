@@ -25401,6 +25401,10 @@ Uwaga: pakiety nie zostaną odinstalowane.</translation>
         <source>Writes could not take the state lock (last %date): each one made every cached result stale. %file must be writable by every user the site runs as; on NFS it needs NFSv4 or lockd.</source>
         <translation>Zapisy nie mogły uzyskać blokady stanu (ostatnio %date): każdy z nich unieważnił wszystkie wyniki w pamięci podręcznej. %file musi być zapisywalny dla każdego użytkownika, jako który działa witryna; na NFS wymaga NFSv4 lub lockd.</translation>
     </message>
+    <message>
+        <source>Class overrides: %count, skipped copies: %skipped</source>
+        <translation>Nadpisania klas: %count, pominięte kopie: %skipped</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/setup/operatorcode</name>
@@ -57205,6 +57209,10 @@ Należy zmienić klasę węzła za pomocą funkcji zamiany.</translation>
     <message>
         <source>ezinfo.php</source>
         <translation>ezinfo.php</translation>
+    </message>
+    <message>
+        <source>%vendor Composer classes, and any other by its exact namespaced name.</source>
+        <translation>%vendor klas Composera oraz każda inna po dokładnej nazwie z przestrzenią nazw.</translation>
     </message>
 </context>
 <context>

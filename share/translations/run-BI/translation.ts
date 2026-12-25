@@ -26167,6 +26167,10 @@ Ikitonderwa: Amapaki ntazokurwamwo.</translation>
         <source>Writes could not take the state lock (last %date): each one made every cached result stale. %file must be writable by every user the site runs as; on NFS it needs NFSv4 or lockd.</source>
         <translation>Ivyanditswe ntivyashoboye gufata ugufunga kw&apos;imimerere (ubwa nyuma %date): kimwe cose catumye inyishu zose zibitswe ziba izakera. %file itegerezwa kwandikwamwo na buri mukoresha urubuga rukorera mw&apos;izina ryiwe; kuri NFS ikenera NFSv4 canke lockd.</translation>
     </message>
+    <message>
+        <source>Class overrides: %count, skipped copies: %skipped</source>
+        <translation>Isubirizwa ry&apos;imirwi: %count, kopi zasimbuwe: %skipped</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/setup/maintenance</name>
@@ -31931,6 +31935,10 @@ Ikitonderwa: Amapaki ntazokurwamwo.</translation>
     <message>
         <source>ezinfo.php</source>
         <translation>ezinfo.php</translation>
+    </message>
+    <message>
+        <source>%vendor Composer classes, and any other by its exact namespaced name.</source>
+        <translation>Imirwi %vendor ya Composer, n&apos;iyindi yose ukoresheje izina ryayo nyaryo rifise namespace.</translation>
     </message>
 </context>
 <context>

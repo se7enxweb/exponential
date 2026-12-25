@@ -26167,6 +26167,10 @@ Nota: Pakej tersebut tidak akan dinyahpasang.</translation>
         <source>Writes could not take the state lock (last %date): each one made every cached result stale. %file must be writable by every user the site runs as; on NFS it needs NFSv4 or lockd.</source>
         <translation>Penulisan tidak dapat mengambil kunci keadaan (kali terakhir %date): setiap satu menjadikan semua hasil cache lapuk. %file mesti boleh ditulis oleh setiap pengguna yang menjalankan tapak; pada NFS ia memerlukan NFSv4 atau lockd.</translation>
     </message>
+    <message>
+        <source>Class overrides: %count, skipped copies: %skipped</source>
+        <translation>Penggantian kelas: %count, salinan yang dilangkau: %skipped</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/setup/maintenance</name>
@@ -31931,6 +31935,10 @@ Nota: Pakej tersebut tidak akan dinyahpasang.</translation>
     <message>
         <source>ezinfo.php</source>
         <translation>ezinfo.php</translation>
+    </message>
+    <message>
+        <source>%vendor Composer classes, and any other by its exact namespaced name.</source>
+        <translation>%vendor kelas Composer, dan mana-mana kelas lain melalui nama tepatnya dengan ruang nama.</translation>
     </message>
 </context>
 <context>

@@ -26167,6 +26167,10 @@ Qeyd: Paketlərin quraşdırılması silinməyəcək.</translation>
         <source>Writes could not take the state lock (last %date): each one made every cached result stale. %file must be writable by every user the site runs as; on NFS it needs NFSv4 or lockd.</source>
         <translation>Yazmalar vəziyyət kilidini ala bilmədi (sonuncu %date): hər biri keşdəki bütün nəticələri köhnəltdi. %file saytın işlədiyi hər istifadəçi üçün yazıla bilən olmalıdır; NFS-də NFSv4 və ya lockd lazımdır.</translation>
     </message>
+    <message>
+        <source>Class overrides: %count, skipped copies: %skipped</source>
+        <translation>Sinif əvəzləmələri: %count, buraxılmış nüsxələr: %skipped</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/setup/maintenance</name>
@@ -31931,6 +31935,10 @@ Qeyd: Paketlərin quraşdırılması silinməyəcək.</translation>
     <message>
         <source>ezinfo.php</source>
         <translation>ezinfo.php</translation>
+    </message>
+    <message>
+        <source>%vendor Composer classes, and any other by its exact namespaced name.</source>
+        <translation>%vendor Composer sinfi və hər hansı digəri dəqiq ad sahəli adı ilə.</translation>
     </message>
 </context>
 <context>

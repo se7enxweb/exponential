@@ -26167,6 +26167,10 @@ An aire: Cha tèid na pacaidean a dhì-stàladh.</translation>
         <source>Writes could not take the state lock (last %date): each one made every cached result stale. %file must be writable by every user the site runs as; on NFS it needs NFSv4 or lockd.</source>
         <translation>Cha b&apos; urrainn do sgrìobhaidhean glas na staid a ghabhail (an turas mu dheireadh %date): rinn gach fear dhiubh a h-uile toradh san tasgadan seann-fhasanta. Feumaidh %file a bhith so-sgrìobhte do gach cleachdaiche fon ruith an làrach; air NFS feumaidh e NFSv4 no lockd.</translation>
     </message>
+    <message>
+        <source>Class overrides: %count, skipped copies: %skipped</source>
+        <translation>Tar-sgrìobhaidhean chlasaichean: %count, lethbhreacan air an leum: %skipped</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/setup/maintenance</name>
@@ -31931,6 +31935,10 @@ An aire: Cha tèid na pacaidean a dhì-stàladh.</translation>
     <message>
         <source>ezinfo.php</source>
         <translation>ezinfo.php</translation>
+    </message>
+    <message>
+        <source>%vendor Composer classes, and any other by its exact namespaced name.</source>
+        <translation>%vendor clasaichean Composer, agus clas sam bith eile leis an dearbh ainm aige le ainm-spàs.</translation>
     </message>
 </context>
 <context>

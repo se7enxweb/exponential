@@ -26167,6 +26167,10 @@ Fanamarihana: Tsy hesorina ny fametrahan'ny fonosana.</translation>
         <source>Writes could not take the state lock (last %date): each one made every cached result stale. %file must be writable by every user the site runs as; on NFS it needs NFSv4 or lockd.</source>
         <translation>Tsy afaka naka ny hidin&apos;ny toe-javatra ny fanoratana (farany %date): samy nahatonga ny valiny voatahiry rehetra ho lany andro izy ireo. Tsy maintsy azon&apos;ny mpampiasa rehetra iasan&apos;ny tranonkala soratana ny %file; amin&apos;ny NFS dia mila NFSv4 na lockd izy.</translation>
     </message>
+    <message>
+        <source>Class overrides: %count, skipped copies: %skipped</source>
+        <translation>Fanoloana kilasy: %count, dika nodinganina: %skipped</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/setup/maintenance</name>
@@ -31931,6 +31935,10 @@ Fanamarihana: Tsy hesorina ny fametrahan'ny fonosana.</translation>
     <message>
         <source>ezinfo.php</source>
         <translation>ezinfo.php</translation>
+    </message>
+    <message>
+        <source>%vendor Composer classes, and any other by its exact namespaced name.</source>
+        <translation>Kilasy Composer %vendor, ary izay hafa rehetra amin&apos;ny anarany marina miaraka amin&apos;ny namespace.</translation>
     </message>
 </context>
 <context>

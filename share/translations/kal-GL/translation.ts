@@ -26106,6 +26106,10 @@ Malugiuk: Poortukkat ikkussinerat piiarneqassanngilaq.</translation>
         <source>Writes could not take the state lock (last %date): each one made every cached result stale. %file must be writable by every user the site runs as; on NFS it needs NFSv4 or lockd.</source>
         <translation>Allannerit killiffiup parnaarunnera tigusinnaasimanngilaat (kingullermik %date): tamarmik inernerit toqqortat tamaasa pisoqalisippai. %file atuisumit tamanit, nittartagaq atuuffigisaanit, allaffigineqarsinnaassaaq; NFS-imi NFSv4 imaluunniit lockd pisariaqarpoq.</translation>
     </message>
+    <message>
+        <source>Class overrides: %count, skipped copies: %skipped</source>
+        <translation>Klassit taarserneqartut: %count, assilineqartut qaangerneqartut: %skipped</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/setup/maintenance</name>
@@ -31870,6 +31874,10 @@ Malugiuk: Poortukkat ikkussinerat piiarneqassanngilaq.</translation>
     <message>
         <source>ezinfo.php</source>
         <translation>ezinfo.php</translation>
+    </message>
+    <message>
+        <source>%vendor Composer classes, and any other by its exact namespaced name.</source>
+        <translation>Composer-ip klassii %vendor, aamma allat sorliit atiata eqqortup aqqit namespace-qartup atorlugu.</translation>
     </message>
 </context>
 <context>

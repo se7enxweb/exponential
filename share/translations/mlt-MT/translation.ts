@@ -26106,6 +26106,10 @@ Nota: il-pakketti mhux se jiġu ddiżinstallati.</translation>
         <source>Writes could not take the state lock (last %date): each one made every cached result stale. %file must be writable by every user the site runs as; on NFS it needs NFSv4 or lockd.</source>
         <translation>Il-kitbiet ma setgħux jieħdu s-serratura tal-istat (l-aħħar darba %date): kull waħda għamlet skaduti r-riżultati kollha fil-cache. %file irid ikun jista&apos; jinkiteb minn kull utent li bih jaħdem is-sit; fuq NFS jeħtieġ NFSv4 jew lockd.</translation>
     </message>
+    <message>
+        <source>Class overrides: %count, skipped copies: %skipped</source>
+        <translation>Sostituzzjonijiet tal-klassijiet: %count, kopji maqbuża: %skipped</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/setup/maintenance</name>
@@ -31870,6 +31874,10 @@ Nota: il-pakketti mhux se jiġu ddiżinstallati.</translation>
     <message>
         <source>ezinfo.php</source>
         <translation>ezinfo.php</translation>
+    </message>
+    <message>
+        <source>%vendor Composer classes, and any other by its exact namespaced name.</source>
+        <translation>%vendor klassijiet ta&apos; Composer, u kwalunkwe oħra bl-isem eżatt tagħha b&apos;namespace.</translation>
     </message>
 </context>
 <context>

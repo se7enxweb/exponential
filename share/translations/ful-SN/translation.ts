@@ -26167,6 +26167,10 @@ Maandu: Paketji ɗin ittaaka aafugo maɓɓe.</translation>
         <source>Writes could not take the state lock (last %date): each one made every cached result stale. %file must be writable by every user the site runs as; on NFS it needs NFSv4 or lockd.</source>
         <translation>Binndi ngalɗi waawaa jogaade uddorde ngonka nde (sakket %date): kala gooto e majji waɗii jaabawuuji ndesaaɗi fof ɓooyɗi. %file ena haani winndeede kala huutoroowo mo lowre nde golloto e innde makko; e NFS ena soklii NFSv4 walla lockd.</translation>
     </message>
+    <message>
+        <source>Class overrides: %count, skipped copies: %skipped</source>
+        <translation>Ƴeewtagol kalasi: %count, nokkuuje ɓe ñaaw: %skipped</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/setup/maintenance</name>
@@ -31931,6 +31935,10 @@ Maandu: Paketji ɗin ittaaka aafugo maɓɓe.</translation>
     <message>
         <source>ezinfo.php</source>
         <translation>ezinfo.php</translation>
+    </message>
+    <message>
+        <source>%vendor Composer classes, and any other by its exact namespaced name.</source>
+        <translation>Kalasi Composer %vendor, e goo kala goo e innde mum timmunde e namespace.</translation>
     </message>
 </context>
 <context>

@@ -26167,6 +26167,10 @@ Note: The packages will not be uninstalled.</source>
         <source>Writes could not take the state lock (last %date): each one made every cached result stale. %file must be writable by every user the site runs as; on NFS it needs NFSv4 or lockd.</source>
         <translation>การเขียนไม่สามารถรับล็อกสถานะได้ (ครั้งล่าสุด %date): แต่ละครั้งทำให้ผลลัพธ์ที่แคชไว้ทั้งหมดล้าสมัย %file ต้องเขียนได้โดยผู้ใช้ทุกคนที่ไซต์ทำงานในนาม บน NFS ต้องใช้ NFSv4 หรือ lockd</translation>
     </message>
+    <message>
+        <source>Class overrides: %count, skipped copies: %skipped</source>
+        <translation>การแทนที่คลาส: %count, สำเนาที่ข้าม: %skipped</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/setup/maintenance</name>
@@ -31931,6 +31935,10 @@ Note: The packages will not be uninstalled.</source>
     <message>
         <source>ezinfo.php</source>
         <translation>ezinfo.php</translation>
+    </message>
+    <message>
+        <source>%vendor Composer classes, and any other by its exact namespaced name.</source>
+        <translation>คลาส Composer %vendor คลาส และคลาสอื่นใดก็ได้ตามชื่อที่แน่นอนพร้อมเนมสเปซ</translation>
     </message>
 </context>
 <context>

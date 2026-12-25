@@ -26167,6 +26167,10 @@ Nkomba: Ba-paquet ekolongolama na système te.</translation>
         <source>Writes could not take the state lock (last %date): each one made every cached result stale. %file must be writable by every user the site runs as; on NFS it needs NFSv4 or lockd.</source>
         <translation>Bokomi ekokaki kozwa fungola ya ezalela te (ya nsuka %date): mokomi na mokomi asalaki ete mbano nyonso ebombami ekoma ya kala. %file esengeli kokomama na mosaleli nyonso oyo site esalaka na nkombo na ye; na NFS esengeli NFSv4 to lockd.</translation>
     </message>
+    <message>
+        <source>Class overrides: %count, skipped copies: %skipped</source>
+        <translation>Bobongoli ya kalasi: %count, bakopi oyo balekaki: %skipped</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/setup/maintenance</name>
@@ -31931,6 +31935,10 @@ Nkomba: Ba-paquet ekolongolama na système te.</translation>
     <message>
         <source>ezinfo.php</source>
         <translation>ezinfo.php</translation>
+    </message>
+    <message>
+        <source>%vendor Composer classes, and any other by its exact namespaced name.</source>
+        <translation>Kalasi %vendor ya Composer, mpe mosusu nyonso na nkombo na yango ya solo na namespace.</translation>
     </message>
 </context>
 <context>

@@ -26167,6 +26167,10 @@ Rũmbũiya: Ikĩohe ndigaruta mũingĩrĩrie.</translation>
         <source>Writes could not take the state lock (last %date): each one made every cached result stale. %file must be writable by every user the site runs as; on NFS it needs NFSv4 or lockd.</source>
         <translation>Maandĩko matiahotire kuoya kĩhingo kĩa ũrĩa maũndũ matariĩ (rĩa kũrigĩrĩria %date): o rĩmwe nĩrĩatũmire maciaro mothe marĩa maigĩtwo matuĩke ma tene. %file no nginya ĩandĩkĩke nĩ o mũhũthĩri ũrĩa site ĩrutaga wĩra ta we; kũrĩ NFS nĩĩbataraga NFSv4 kana lockd.</translation>
     </message>
+    <message>
+        <source>Class overrides: %count, skipped copies: %skipped</source>
+        <translation>Mĩgarũrĩro ya kĩlathi: %count, kobĩ iria ciatigwo: %skipped</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/setup/maintenance</name>
@@ -31931,6 +31935,10 @@ Rũmbũiya: Ikĩohe ndigaruta mũingĩrĩrie.</translation>
     <message>
         <source>ezinfo.php</source>
         <translation>ezinfo.php</translation>
+    </message>
+    <message>
+        <source>%vendor Composer classes, and any other by its exact namespaced name.</source>
+        <translation>Kĩlathi %vendor cia Composer, na ĩngĩ o yothe na rĩĩtwa rĩayo rĩa ma rĩrĩ na namespace.</translation>
     </message>
 </context>
 <context>

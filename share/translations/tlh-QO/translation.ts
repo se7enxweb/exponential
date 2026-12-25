@@ -26109,6 +26109,10 @@ yIqaw: &apos;aplo&apos;mey jomHa&apos;lu&apos;be&apos;.</translation>
         <source>Writes could not take the state lock (last %date): each one made every cached result stale. %file must be writable by every user the site runs as; on NFS it needs NFSv4 or lockd.</source>
         <translation>ghItlhmeH Dotlh ngaQHa&apos;moHwI&apos; lughaj ghItlhmey (Qav %date): Hoch pollu&apos;pu&apos;bogh ghot ngo&apos;moH Hoch ghItlh. Hoch lo&apos;wI&apos; %file ghItlhlaH net poQ; NFS Daq NFSv4 pagh lockd poQ.</translation>
     </message>
+    <message>
+        <source>Class overrides: %count, skipped copies: %skipped</source>
+        <translation>buv tamwI&apos;mey: %count, velqa&apos; lumIjpu&apos;bogh: %skipped</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/setup/maintenance</name>
@@ -31873,6 +31877,10 @@ yIqaw: &apos;aplo&apos;mey jomHa&apos;lu&apos;be&apos;.</translation>
     <message>
         <source>ezinfo.php</source>
         <translation>ezinfo.php</translation>
+    </message>
+    <message>
+        <source>%vendor Composer classes, and any other by its exact namespaced name.</source>
+        <translation>Composer buv %vendor, latlh buv Hoch pong qar&apos;a&apos; namespace ghajbogh lo&apos;.</translation>
     </message>
 </context>
 <context>

@@ -26165,6 +26165,10 @@ Not: Paketler sistemden kaldırılmayacak (yüklemeleri geri alınmayacak).</tra
         <source>Writes could not take the state lock (last %date): each one made every cached result stale. %file must be writable by every user the site runs as; on NFS it needs NFSv4 or lockd.</source>
         <translation>Yazmalar durum kilidini alamadı (en son %date): her biri önbellekteki tüm sonuçları eskitti. %file, sitenin çalıştığı her kullanıcı için yazılabilir olmalıdır; NFS&apos;de NFSv4 veya lockd gerekir.</translation>
     </message>
+    <message>
+        <source>Class overrides: %count, skipped copies: %skipped</source>
+        <translation>Sınıf geçersiz kılmaları: %count, atlanan kopyalar: %skipped</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/setup/maintenance</name>
@@ -31929,6 +31933,10 @@ Not: Paketler sistemden kaldırılmayacak (yüklemeleri geri alınmayacak).</tra
     <message>
         <source>ezinfo.php</source>
         <translation>ezinfo.php</translation>
+    </message>
+    <message>
+        <source>%vendor Composer classes, and any other by its exact namespaced name.</source>
+        <translation>%vendor Composer sınıfı ve diğerleri, ad alanıyla birlikte tam adıyla.</translation>
     </message>
 </context>
 <context>

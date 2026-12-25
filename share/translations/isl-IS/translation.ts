@@ -26106,6 +26106,10 @@ Athugaðu: uppsetning pakkanna verður ekki fjarlægð.</translation>
         <source>Writes could not take the state lock (last %date): each one made every cached result stale. %file must be writable by every user the site runs as; on NFS it needs NFSv4 or lockd.</source>
         <translation>Skrif gátu ekki tekið stöðulásinn (síðast %date): hvert þeirra gerði allar skyndiminnisniðurstöður úreltar. %file verður að vera skrifanleg fyrir hvern notanda sem vefurinn keyrir sem; á NFS þarf NFSv4 eða lockd.</translation>
     </message>
+    <message>
+        <source>Class overrides: %count, skipped copies: %skipped</source>
+        <translation>Yfirskrifanir klasa: %count, slepptu afrit: %skipped</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/setup/maintenance</name>
@@ -31870,6 +31874,10 @@ Athugaðu: uppsetning pakkanna verður ekki fjarlægð.</translation>
     <message>
         <source>ezinfo.php</source>
         <translation>ezinfo.php</translation>
+    </message>
+    <message>
+        <source>%vendor Composer classes, and any other by its exact namespaced name.</source>
+        <translation>%vendor Composer-klasar, og hver annar eftir nákvæmu nafni sínu með nafnrými.</translation>
     </message>
 </context>
 <context>

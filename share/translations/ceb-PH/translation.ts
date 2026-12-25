@@ -26167,6 +26167,10 @@ Hinumdomi: Dili i-uninstall ang mga pakete.</translation>
         <source>Writes could not take the state lock (last %date): each one made every cached result stale. %file must be writable by every user the site runs as; on NFS it needs NFSv4 or lockd.</source>
         <translation>Ang mga pagsulat wala makakuha sa lock sa kahimtang (katapusan %date): matag usa naghimo nga daan sa tanang na-cache nga resulta. Ang %file kinahanglang masulatan sa matag user nga gigamit sa site; sa NFS kinahanglan kini og NFSv4 o lockd.</translation>
     </message>
+    <message>
+        <source>Class overrides: %count, skipped copies: %skipped</source>
+        <translation>Mga override sa klase: %count, gilaktawan nga kopya: %skipped</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/setup/maintenance</name>
@@ -31931,6 +31935,10 @@ Hinumdomi: Dili i-uninstall ang mga pakete.</translation>
     <message>
         <source>ezinfo.php</source>
         <translation>ezinfo.php</translation>
+    </message>
+    <message>
+        <source>%vendor Composer classes, and any other by its exact namespaced name.</source>
+        <translation>%vendor ka klase sa Composer, ug bisan unsa pa pinaagi sa eksaktong ngalan niini nga adunay namespace.</translation>
     </message>
 </context>
 <context>

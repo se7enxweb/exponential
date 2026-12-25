@@ -29386,6 +29386,10 @@ Hinweis: Die Pakete werden nicht deinstalliert.</translation>
         <source>Writes could not take the state lock (last %date): each one made every cached result stale. %file must be writable by every user the site runs as; on NFS it needs NFSv4 or lockd.</source>
         <translation>Schreibvorgänge konnten die Sperre des Zustands nicht nehmen (zuletzt %date): Jeder hat alle gecachten Ergebnisse veralten lassen. %file muss für jeden Benutzer beschreibbar sein, unter dem die Website läuft; auf NFS braucht sie NFSv4 oder lockd.</translation>
     </message>
+    <message>
+        <source>Class overrides: %count, skipped copies: %skipped</source>
+        <translation>Klassen-Overrides: %count, übersprungene Kopien: %skipped</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/setup/maintenance</name>
@@ -34524,6 +34528,10 @@ Hinweis: Die Pakete werden nicht deinstalliert.</translation>
     <message>
         <source>ezinfo.php</source>
         <translation>ezinfo.php</translation>
+    </message>
+    <message>
+        <source>%vendor Composer classes, and any other by its exact namespaced name.</source>
+        <translation>%vendor Composer-Klassen, und jede andere über ihren genauen Namen mit Namensraum.</translation>
     </message>
 </context>
 <context>

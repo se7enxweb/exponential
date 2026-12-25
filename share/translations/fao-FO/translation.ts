@@ -26167,6 +26167,10 @@ Ivasamt: Pakkarnir verða ikki avinnlagdir.</translation>
         <source>Writes could not take the state lock (last %date): each one made every cached result stale. %file must be writable by every user the site runs as; on NFS it needs NFSv4 or lockd.</source>
         <translation>Skrivingar fingu ikki tikið støðulásin (seinast %date): hvør teirra gjørdi øll goymd úrslit forelda. %file má vera skrivilig fyri hvønn brúkara, ið heimasíðan koyrir sum; á NFS krevur hon NFSv4 ella lockd.</translation>
     </message>
+    <message>
+        <source>Class overrides: %count, skipped copies: %skipped</source>
+        <translation>Flokkayvirskrivingar: %count, yvirlopin avrit: %skipped</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/setup/maintenance</name>
@@ -31931,6 +31935,10 @@ Ivasamt: Pakkarnir verða ikki avinnlagdir.</translation>
     <message>
         <source>ezinfo.php</source>
         <translation>ezinfo.php</translation>
+    </message>
+    <message>
+        <source>%vendor Composer classes, and any other by its exact namespaced name.</source>
+        <translation>%vendor Composer-flokkar, og hvør annar við sínum neva navni við navnarúmi.</translation>
     </message>
 </context>
 <context>

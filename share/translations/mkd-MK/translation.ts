@@ -26167,6 +26167,10 @@ Note: The packages will not be uninstalled.</source>
         <source>Writes could not take the state lock (last %date): each one made every cached result stale. %file must be writable by every user the site runs as; on NFS it needs NFSv4 or lockd.</source>
         <translation>Запишувањата не можеа да го земат заклучувањето на состојбата (последно %date): секое од нив ги направи застарени сите кеширани резултати. %file мора да може да се запишува од секој корисник под кој работи сајтот; на NFS му треба NFSv4 или lockd.</translation>
     </message>
+    <message>
+        <source>Class overrides: %count, skipped copies: %skipped</source>
+        <translation>Препокривања на класи: %count, прескокнати копии: %skipped</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/setup/maintenance</name>
@@ -31931,6 +31935,10 @@ Note: The packages will not be uninstalled.</source>
     <message>
         <source>ezinfo.php</source>
         <translation>ezinfo.php</translation>
+    </message>
+    <message>
+        <source>%vendor Composer classes, and any other by its exact namespaced name.</source>
+        <translation>%vendor класи на Composer и која било друга според точното име со именски простор.</translation>
     </message>
 </context>
 <context>

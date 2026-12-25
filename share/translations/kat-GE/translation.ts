@@ -26167,6 +26167,10 @@ Note: The packages will not be uninstalled.</source>
         <source>Writes could not take the state lock (last %date): each one made every cached result stale. %file must be writable by every user the site runs as; on NFS it needs NFSv4 or lockd.</source>
         <translation>ჩანაწერებმა ვერ აიღეს მდგომარეობის ჩაკეტვა (ბოლოს %date): თითოეულმა ყველა ქეშირებული შედეგი მოძველებულად აქცია. %file ჩაწერადი უნდა იყოს ყველა მომხმარებლისთვის, ვის სახელითაც საიტი მუშაობს; NFS-ზე საჭიროა NFSv4 ან lockd.</translation>
     </message>
+    <message>
+        <source>Class overrides: %count, skipped copies: %skipped</source>
+        <translation>კლასების ჩანაცვლებები: %count, გამოტოვებული ასლები: %skipped</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/setup/maintenance</name>
@@ -31931,6 +31935,10 @@ Note: The packages will not be uninstalled.</source>
     <message>
         <source>ezinfo.php</source>
         <translation>ezinfo.php</translation>
+    </message>
+    <message>
+        <source>%vendor Composer classes, and any other by its exact namespaced name.</source>
+        <translation>Composer-ის %vendor კლასი და ნებისმიერი სხვა მისი ზუსტი, სახელთა სივრცით სახელით.</translation>
     </message>
 </context>
 <context>

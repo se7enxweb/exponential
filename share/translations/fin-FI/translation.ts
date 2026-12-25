@@ -26106,6 +26106,10 @@ Huomautus: pakettien asennusta ei poisteta.</translation>
         <source>Writes could not take the state lock (last %date): each one made every cached result stale. %file must be writable by every user the site runs as; on NFS it needs NFSv4 or lockd.</source>
         <translation>Kirjoitukset eivät saaneet tilan lukkoa (viimeksi %date): jokainen niistä vanhensi kaikki välimuistin tulokset. Kunkin käyttäjän, jona sivusto toimii, on voitava kirjoittaa tiedostoon %file; NFS:ssä se vaatii NFSv4:n tai lockd:n.</translation>
     </message>
+    <message>
+        <source>Class overrides: %count, skipped copies: %skipped</source>
+        <translation>Luokkien korvaukset: %count, ohitetut kopiot: %skipped</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/setup/maintenance</name>
@@ -31870,6 +31874,10 @@ Huomautus: pakettien asennusta ei poisteta.</translation>
     <message>
         <source>ezinfo.php</source>
         <translation>ezinfo.php</translation>
+    </message>
+    <message>
+        <source>%vendor Composer classes, and any other by its exact namespaced name.</source>
+        <translation>%vendor Composer-luokkaa, ja mikä tahansa muu tarkalla nimiavaruuden sisältävällä nimellään.</translation>
     </message>
 </context>
 <context>

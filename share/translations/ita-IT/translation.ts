@@ -25508,6 +25508,10 @@ Nota: I pacchetti non verranno disinstallati.</translation>
         <source>Writes could not take the state lock (last %date): each one made every cached result stale. %file must be writable by every user the site runs as; on NFS it needs NFSv4 or lockd.</source>
         <translation>Le scritture non hanno potuto prendere il blocco dello stato (ultima volta %date): ognuna ha reso obsoleti tutti i risultati in cache. %file deve essere scrivibile da ogni utente con cui gira il sito; su NFS servono NFSv4 o lockd.</translation>
     </message>
+    <message>
+        <source>Class overrides: %count, skipped copies: %skipped</source>
+        <translation>Sostituzioni di classi: %count, copie saltate: %skipped</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/setup/operatorcode</name>
@@ -57400,6 +57404,10 @@ Devi cambiare la classe del nodo usando la funzione di scambio.</translation>
     <message>
         <source>ezinfo.php</source>
         <translation>ezinfo.php</translation>
+    </message>
+    <message>
+        <source>%vendor Composer classes, and any other by its exact namespaced name.</source>
+        <translation>%vendor classi Composer, e qualsiasi altra tramite il nome esatto con namespace.</translation>
     </message>
 </context>
 <context>

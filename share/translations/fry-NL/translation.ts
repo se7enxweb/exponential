@@ -26167,6 +26167,10 @@ Let op: de pakketten wurde net de-ynstallearre.</translation>
         <source>Writes could not take the state lock (last %date): each one made every cached result stale. %file must be writable by every user the site runs as; on NFS it needs NFSv4 or lockd.</source>
         <translation>Skriuwaksjes koene de steatsfergrendeling net krije (lêst %date): elk makke alle bewarre resultaten ferâldere. %file moat skriuwber wêze foar elke brûker dêr&apos;t de side ûnder draait; op NFS is NFSv4 of lockd nedich.</translation>
     </message>
+    <message>
+        <source>Class overrides: %count, skipped copies: %skipped</source>
+        <translation>Klasse-oerskriuwingen: %count, oerslein kopyen: %skipped</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/setup/maintenance</name>
@@ -31931,6 +31935,10 @@ Let op: de pakketten wurde net de-ynstallearre.</translation>
     <message>
         <source>ezinfo.php</source>
         <translation>ezinfo.php</translation>
+    </message>
+    <message>
+        <source>%vendor Composer classes, and any other by its exact namespaced name.</source>
+        <translation>%vendor Composer-klassen, en elke oare troch de krekte namme mei nammeromte.</translation>
     </message>
 </context>
 <context>

@@ -26167,6 +26167,10 @@ Kia mōhio: kāore e tangohia te tāutanga o ngā mōkihi.</translation>
         <source>Writes could not take the state lock (last %date): each one made every cached result stale. %file must be writable by every user the site runs as; on NFS it needs NFSv4 or lockd.</source>
         <translation>Kāore i taea e ngā tuhinga te tango i te raka tūnga (te wā whakamutunga %date): nā ia tuhinga i tawhito ai ngā hua katoa kua keteroki. Me taea e ia kaiwhakamahi e rere ai te pae te tuhi ki %file; i runga NFS me whai NFSv4, lockd rānei.</translation>
     </message>
+    <message>
+        <source>Class overrides: %count, skipped copies: %skipped</source>
+        <translation>Ngā tukunga akomanga: %count, ngā tārua i peke: %skipped</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/setup/maintenance</name>
@@ -31931,6 +31935,10 @@ Kia mōhio: kāore e tangohia te tāutanga o ngā mōkihi.</translation>
     <message>
         <source>ezinfo.php</source>
         <translation>{"t": "ezinfo.php", "identical_ok": "file name"}</translation>
+    </message>
+    <message>
+        <source>%vendor Composer classes, and any other by its exact namespaced name.</source>
+        <translation>%vendor akomanga Composer, ā, tētahi atu mā tōna ingoa tika me te mokowā ingoa.</translation>
     </message>
 </context>
 <context>

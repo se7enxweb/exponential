@@ -26106,6 +26106,10 @@ Opomba: namestitev paketov ne bo odstranjena.</translation>
         <source>Writes could not take the state lock (last %date): each one made every cached result stale. %file must be writable by every user the site runs as; on NFS it needs NFSv4 or lockd.</source>
         <translation>Zapisi niso mogli pridobiti zaklepa stanja (nazadnje %date): vsak je zastaral vse predpomnjene rezultate. %file mora biti zapisljiv za vsakega uporabnika, pod katerim teče spletno mesto; na NFS potrebuje NFSv4 ali lockd.</translation>
     </message>
+    <message>
+        <source>Class overrides: %count, skipped copies: %skipped</source>
+        <translation>Preglasitve razredov: %count, preskočene kopije: %skipped</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/setup/maintenance</name>
@@ -31870,6 +31874,10 @@ Opomba: namestitev paketov ne bo odstranjena.</translation>
     <message>
         <source>ezinfo.php</source>
         <translation>ezinfo.php</translation>
+    </message>
+    <message>
+        <source>%vendor Composer classes, and any other by its exact namespaced name.</source>
+        <translation>%vendor razredov Composer in kateri koli drug po natančnem imenu z imenskim prostorom.</translation>
     </message>
 </context>
 <context>

@@ -26167,6 +26167,10 @@ Note: The packages will not be uninstalled.</source>
         <source>Writes could not take the state lock (last %date): each one made every cached result stale. %file must be writable by every user the site runs as; on NFS it needs NFSv4 or lockd.</source>
         <translation>쓰기가 상태 잠금을 얻지 못했습니다(마지막 %date): 쓰기마다 캐쉬된 모든 결과를 낡게 만들었습니다. %file 파일은 싸이트가 실행되는 모든 사용자가 쓸 수 있어야 합니다. NFS에서는 NFSv4 또는 lockd가 필요합니다.</translation>
     </message>
+    <message>
+        <source>Class overrides: %count, skipped copies: %skipped</source>
+        <translation>클라스 재정의: %count, 건너뛴 사본: %skipped</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/setup/maintenance</name>
@@ -31931,6 +31935,10 @@ Note: The packages will not be uninstalled.</source>
     <message>
         <source>ezinfo.php</source>
         <translation>ezinfo.php</translation>
+    </message>
+    <message>
+        <source>%vendor Composer classes, and any other by its exact namespaced name.</source>
+        <translation>Composer 클라스 %vendor 개, 다른 클라스는 이름공간을 포함한 정확한 이름으로 찾습니다.</translation>
     </message>
 </context>
 <context>
