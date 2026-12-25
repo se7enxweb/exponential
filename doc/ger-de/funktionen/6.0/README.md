@@ -187,6 +187,7 @@ nginx mit PHP-FPM funktionieren weiter wie bisher.
 
 - [RAD-Werkzeuge: Assistenten für Erweiterungen, Katalog, Bestandsaufnahme und Zustandsprüfung](rad-werkzeuge.md)
 - [Erweiterungen in mehr als einem Ordner](zusaetzliche-extension-verzeichnisse.md)
+- [Klassen-Overrides aus Erweiterungen: Kernel-, Composer- und Erweiterungsklassen](klassen-overrides-aus-erweiterungen.md)
 - [Setup > Extensions: Ladereihenfolge und sicheres Speichern](ladereihenfolge-der-extensions.md)
 - [Liste der Erweiterungen: jede Erweiterung sortieren, untersuchen und herunterladen](extension-liste-und-downloads.md)
 - [Eine Erweiterung kann ein Modul des Kernels ersetzen](modulueberschreibung-durch-extensions.md)
