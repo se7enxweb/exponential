@@ -2,7 +2,7 @@
 
 This page is for administrators who want to let an AI agent work inside an Exponential installation through the Model
 Context Protocol (MCP), for editors who want an agent to write content for them, and for extension developers who want
-to offer their own data as MCP tools. It follows tron **0.0.0.23** (25 December 2026).
+to offer their own data as MCP tools. It follows tron **0.0.0.24** (25 December 2026).
 
 **Status.** Exponential Tron is a public preview. The root `composer.json` of Exponential requires `se7enxweb/tron`, so
 every installation made with Composer from the 6.0.15 line has it in `extension/tron` (the `~` constraint lets
@@ -297,7 +297,7 @@ page under `extension/tron/doc/programs/`.
 | `translation` | the content languages, content without a translation |
 | `ini` | a setting's value and the file that gives it, the difference between siteaccesses or files |
 | `tpl` | the override chain of a view or template, the template syntax check, a template's text |
-| `layout` | Exponential Layouts: read layouts, zones, blocks, rules and block types, and build them like the layout editor: create, link zones, add blocks, publish, add and enable rules; every change a dry run first |
+| `layout` | Exponential Layouts: read layouts, zones, blocks, rules and block types, and build them like the layout editor: create, copy, link zones, add blocks, publish, add and enable rules, delete; every change a dry run first |
 | `role` | a role's policies and assignments, users by login or name |
 | `skill` | reviewed chains of units as tools and prompts: catalog, run, draft, validate, fork |
 | `system` | the whole installation through generic tools: fetch functions, operators, module views, allowlisted commands, the API catalog |
@@ -560,6 +560,35 @@ layout_rule_resolve {"path": "Spring-Sale"}          -> spring_sale through rule
 links; change the draft, then publish it or throw it away with `layout_draft_discard`. The published layout keeps its
 id, so the rules keep pointing to it.
 
+**Deleting and copying layouts (tron 0.0.0.24).** Four more writes, each again a `tron_plan` then `tron_apply`:
+
+| Tool | Does |
+|---|---|
+| `layout_copy` | a published layout copied to a new draft with a new identifier and name (zones, links, blocks, parameters, collections; not its rules) |
+| `layout_update` | renames the layout's draft (the identifier never changes) |
+| `layout_shared_set` | marks the draft shared or not shared; not shared is refused while zones of other layouts link to it |
+| `layout_delete` | *destructive*: removes the layout for good, published row and draft, with zones, blocks, parameters, translations and collections |
+
+```json
+tron_plan {"tool": "layout_copy", "arguments": {"layout_id": 41, "new_identifier": "summer_sale", "name": "Summer sale"}}
+tron_plan {"tool": "layout_delete", "arguments": {"layout_id": 41}}
+-> error: The layout 'spring_sale' is given to pages by the rule(s) 12: give them another layout (layout_rule_update),
+   remove them, or delete with with_rules=true to remove them in the same plan
+tron_plan {"tool": "layout_delete", "arguments": {"layout_id": 41, "with_rules": true}}
+-> {"changes": [{"kind": "rule", "op": "remove", "target": "rule 12"},
+                {"kind": "layout", "op": "delete", "layout_id": 41, "status": "published", "zones": 3, "blocks": 2,
+                 "parameters": 5, "translations": 0, "collections": 1, "items": 3}],
+    "effects": ["the layout spring_sale is removed for good (published 41); ...",
+                "the pages of the enabled rule(s) 12 get the next matching rule's layout, or the default layout"]}
+```
+
+The delete's dry run lists everything that goes, with counts, and every rule and link that holds the layout. It is
+refused while rules point to the layout (`with_rules=true` removes them in the same plan), while zones of other layouts
+link to it (`unlink_zones=true` unlinks them in the same plan), and for the resolver's fallback layout
+(`DefaultLayout` in explayouts.ini). To throw away only a draft and keep the published layout, use
+`layout_draft_discard`. The pack `layouts-and-blocks` (0.0.0.3) adds the planning skills `layout.copy` and
+`layout.delete`.
+
 **What is refused.** Only a draft changes: zones and blocks are never written on the published rows, and a layout
 without a draft is answered with the hint to make one. A published shared layout's blocks are not written directly
 (draft the shared layout instead), and a zone linked to a shared layout has no blocks of its own to add, move or
@@ -700,7 +729,7 @@ Start every diagnosis with `tron.php status` and `tron.php audit:tail --limit=20
 
 - Release notes: [github.com/se7enxweb/tron/releases](https://github.com/se7enxweb/tron/releases), and per version in
   the package under `extension/tron/doc/changelog/` (0.0.0.20 named endpoints and annotations, 0.0.0.21 the programs
-  content, class, user, richtext, seo and translation, 0.0.0.22 the request shield rules for named endpoints, 0.0.0.23 building layouts with the program `layout`).
+  content, class, user, richtext, seo and translation, 0.0.0.22 the request shield rules for named endpoints, 0.0.0.23 building layouts with the program `layout`, 0.0.0.24 deleting, copying, renaming and sharing layouts).
 - Tron's own documentation, in the package and on [github.com/se7enxweb/tron](https://github.com/se7enxweb/tron):
   `README.md`, `doc/index.md`, `doc/connect-a-client.md`, `doc/endpoints.md`, `doc/dry-run.md`, `doc/programs/content.md`, `doc/programs/layout.md`,
   `doc/tokens.md`, `doc/permissions.md`, `doc/troubleshooting.md`.
