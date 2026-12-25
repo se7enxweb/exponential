@@ -147,6 +147,11 @@ class:
 php bin/php/ezpgenerateautoloads.php -e
 ```
 
+**Overrides.** An active extension can replace a class it does not own: a kernel class, a class installed by Composer
+in `vendor/`, or a class of another extension. Put a copy of the class, with the same name, in the extension's
+`classes/`; the autoload scan finds it. Nothing is declared, no `composer.json` and no settings file change. When two
+extensions carry the same class, the one registered first wins. Details: [Class overrides from extensions](features/6.0/autoload-overrides.md).
+
 **Deploy.** `./console exp:velocity deploy --allow-root-user` then runs every step a PHP change needs, in order:
 the autoloads, the INI cache, the template caches, a reload of PHP-FPM, a restart of Velocity and the content
 caches. It prints PASS, FAIL or SKIP for each step and stops at the first failure. Add `--packer` when stylesheets or
