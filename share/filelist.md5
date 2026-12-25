@@ -3666,7 +3666,7 @@ b2661906876c559f0a805cd1378d55b7  doc/changelogs/4.4/unstable/CHANGELOG-4.4.0bet
 3c780980b22c0994450e0b01f0ca9918  doc/changelogs/6.0/6.0.12.md
 20b7c5140c27148705a8bd11861002ef  doc/changelogs/6.0/6.0.13.md
 ba21ca58f6986ff6840de87589ad6858  doc/changelogs/6.0/6.0.14.md
-c94326048277dce108f0e6461723dfb5  doc/changelogs/6.0/6.0.15.md
+b847187359066a973c2641dffee7582a  doc/changelogs/6.0/6.0.15.md
 62a27cc345f6ef69f2f8bc85123ba051  doc/changelogs/6.0/6.0.2.md
 e170c3ef800c56fbe5d1af34b1041349  doc/changelogs/6.0/6.0.3.md
 377335ec93c70a1ae3abf53e956c2bee  doc/changelogs/6.0/6.0.4.md
@@ -7736,7 +7736,7 @@ c8c423b5cf4afb376cf4ea6209f73f6d  doc/eng-us/guides/static-publishing.md
 0e616e641c81de1e6783d78293e100f6  doc/eng-us/guides/system-information.md
 d035e16cb63dcde8ecc14a1d2866bd78  doc/eng-us/guides/template-conversion.md
 d1b8c66ba0a9cc758c55c45be1bb8bc6  doc/eng-us/guides/template-engines-speed.md
-db684d3e399d6ea8583eb57d60902070  doc/eng-us/guides/template-engines.md
+e22e5a601876a28a5d943f0c81a98d28  doc/eng-us/guides/template-engines.md
 1cc07b4cbf4a786a14f20af6fa46d986  doc/eng-us/guides/template-syntax-check.md
 9e4779ad88a9e6f97b461ce60bc4e584  doc/eng-us/guides/templates-and-design.md
 af191104f2cf6e5332c98ab91d6b2bd7  doc/eng-us/guides/test-language-lorem-ipsum.md
@@ -14221,7 +14221,7 @@ fa9c3a0063330326492d2e26107df05b  doc/eng-us/standards/security.md
 965ab8e3c5a29dc3c29e89f7f5a9c31c  doc/eng-us/standards/source-control-and-releases.md
 d36f429bf540bec4d0f02b1a03c8e737  doc/eng-us/standards/testing-and-ci.md
 da415c78bc129f763956051975d39df0  doc/eng-us/standards/web-platform.md
-14398fe5e2a773259d7936967c2dccb6  doc/eng-us/translation-waves.md
+c100cc81c841db1beb847b5fde2f9aab  doc/eng-us/translation-waves.md
 b5d6163edf1cbc5156a229c0c81b18a6  doc/ger-de/.dirnames.json
 c7ae3e71cdde7c033d2304017ac19e05  doc/ger-de/.examples/descriptions/01-command-accesscheck.json
 f77e4834fb4986fb36525405afcd34c1  doc/ger-de/.examples/descriptions/02-command-explogs-file.json
@@ -14493,7 +14493,7 @@ e0ae991ca3d22de9371e2f23ca4e32c1  doc/ger-de/anleitungen/statisches-veroeffentli
 2c4a0da979c9fe4b31551304699ab49f  doc/ger-de/anleitungen/statisches-veroeffentlichen.md
 5cde673181ca9270862809be220cfb98  doc/ger-de/anleitungen/systeminformationen.md
 e2353a9acc40010bfb026b399ea3a82d  doc/ger-de/anleitungen/template-engines-geschwindigkeit.md
-91adfda50b6efac9ff12b189945e1d14  doc/ger-de/anleitungen/template-engines.md
+407b9138169ad595669eb294e8044a25  doc/ger-de/anleitungen/template-engines.md
 e7be92b09a1fa57489bf3f6b2642ba21  doc/ger-de/anleitungen/template-konvertierung.md
 c08d044e21f85bd27a05875f8af957aa  doc/ger-de/anleitungen/template-syntaxpruefung.md
 e4973164f23eded49f23e96f6b2e8fa1  doc/ger-de/anleitungen/templates-und-design.md
@@ -24665,7 +24665,7 @@ c14434c498b33fd33143ddec39a92283  doc/ger-de/standards/sicherheit.md
 2e72d88a464eb72944b7cc94d0cc2b17  doc/ger-de/standards/tests-und-ci.md
 f1b4a7cf645fcdcd0e1f0c602ecdd3b5  doc/ger-de/standards/versionsverwaltung-und-releases.md
 e7ccb3978c61a327f7b4476323ef77ac  doc/ger-de/standards/webplattform.md
-1d539c9e4d836863831b4bdd1168433c  doc/ger-de/uebersetzungswellen.md
+e609d94a275deed881d1d89004f215d3  doc/ger-de/uebersetzungswellen.md
 76f008d3210ea04134eb2cdd97114e19  doc/ger-de/wettbewerb/README.md
 8d3cd5e943f1c380226f1da2ccc1808f  doc/ger-de/wettbewerb/andere-sprachen.md
 2305f3b9ca92652ba7583ceae2a4ec7d  doc/ger-de/wettbewerb/php-cms-und-frameworks.md
