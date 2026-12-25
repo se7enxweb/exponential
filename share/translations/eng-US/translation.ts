@@ -26510,6 +26510,22 @@ Note: The packages will not be uninstalled.</translation>
         <source>Writes could not take the state lock (last %date): each one made every cached result stale. %file must be writable by every user the site runs as; on NFS it needs NFSv4 or lockd.</source>
         <translation>Writes could not take the state lock (last %date): each one made every cached result stale. %file must be writable by every user the site runs as; on NFS it needs NFSv4 or lockd.</translation>
     </message>
+    <message>
+        <source>Class overrides of the active extensions: %count in the override array, %skipped skipped copies.</source>
+        <translation>Class overrides of the active extensions: %count in the override array, %skipped skipped copies.</translation>
+    </message>
+    <message>
+        <source>Overrides on</source>
+        <translation>Overrides on</translation>
+    </message>
+    <message>
+        <source>Overrides off</source>
+        <translation>Overrides off</translation>
+    </message>
+    <message>
+        <source>Override wizard and doctor</source>
+        <translation>Override wizard and doctor</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/setup/maintenance</name>
@@ -32274,6 +32290,58 @@ Note: The packages will not be uninstalled.</translation>
     <message>
         <source>ezinfo.php</source>
         <translation>ezinfo.php</translation>
+    </message>
+    <message>
+        <source>%count kernel classes and %vendor Composer classes in this installation. Type part of a name or a path, or an exact namespaced class name; every word has to match.</source>
+        <translation>%count kernel classes and %vendor Composer classes in this installation. Type part of a name or a path, or an exact namespaced class name; every word has to match.</translation>
+    </message>
+    <message>
+        <source>ezcontentobject, classes/datatypes, or a vendor class</source>
+        <translation>ezcontentobject, classes/datatypes, or a vendor class</translation>
+    </message>
+    <message>
+        <source>No kernel or Composer class in this installation matches that.</source>
+        <translation>No kernel or Composer class in this installation matches that.</translation>
+    </message>
+    <message>
+        <source>Composer class</source>
+        <translation>Composer class</translation>
+    </message>
+    <message>
+        <source>Kernel class</source>
+        <translation>Kernel class</translation>
+    </message>
+    <message>
+        <source>Copied to %path in the extension</source>
+        <translation>Copied to %path in the extension</translation>
+    </message>
+    <message>
+        <source>The override doctor checks every override of this installation: what each one replaces, the copies it skipped, and whether a replaced file changed since the last generation. A skipped copy or a changed file is a notice or a warning, never a failure.</source>
+        <translation>The override doctor checks every override of this installation: what each one replaces, the copies it skipped, and whether a replaced file changed since the last generation. A skipped copy or a changed file is a notice or a warning, never a failure.</translation>
+    </message>
+    <message>
+        <source>The check the extension ships compares the copy with the checksum taken today. Exit status 1 means the file it was copied from changed.</source>
+        <translation>The check the extension ships compares the copy with the checksum taken today. Exit status 1 means the file it was copied from changed.</translation>
+    </message>
+    <message>
+        <source>The override doctor now</source>
+        <translation>The override doctor now</translation>
+    </message>
+    <message>
+        <source>Without the scan of inactive extensions; the console command runs that too.</source>
+        <translation>Without the scan of inactive extensions; the console command runs that too.</translation>
+    </message>
+    <message>
+        <source>Level</source>
+        <translation>Level</translation>
+    </message>
+    <message>
+        <source>Check</source>
+        <translation>Check</translation>
+    </message>
+    <message>
+        <source>Finding</source>
+        <translation>Finding</translation>
     </message>
 </context>
 <context>

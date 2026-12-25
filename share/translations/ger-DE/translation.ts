@@ -29386,6 +29386,22 @@ Hinweis: Die Pakete werden nicht deinstalliert.</translation>
         <source>Writes could not take the state lock (last %date): each one made every cached result stale. %file must be writable by every user the site runs as; on NFS it needs NFSv4 or lockd.</source>
         <translation>Schreibvorgänge konnten die Sperre des Zustands nicht nehmen (zuletzt %date): Jeder hat alle gecachten Ergebnisse veralten lassen. %file muss für jeden Benutzer beschreibbar sein, unter dem die Website läuft; auf NFS braucht sie NFSv4 oder lockd.</translation>
     </message>
+    <message>
+        <source>Class overrides of the active extensions: %count in the override array, %skipped skipped copies.</source>
+        <translation>Klassen-Overrides der aktiven Erweiterungen: %count im Override-Array, %skipped übersprungene Kopien.</translation>
+    </message>
+    <message>
+        <source>Overrides on</source>
+        <translation>Overrides an</translation>
+    </message>
+    <message>
+        <source>Overrides off</source>
+        <translation>Overrides aus</translation>
+    </message>
+    <message>
+        <source>Override wizard and doctor</source>
+        <translation>Override-Assistent und Doktor</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/setup/maintenance</name>
@@ -34524,6 +34540,58 @@ Hinweis: Die Pakete werden nicht deinstalliert.</translation>
     <message>
         <source>ezinfo.php</source>
         <translation>ezinfo.php</translation>
+    </message>
+    <message>
+        <source>%count kernel classes and %vendor Composer classes in this installation. Type part of a name or a path, or an exact namespaced class name; every word has to match.</source>
+        <translation>%count Kernel-Klassen und %vendor Composer-Klassen in dieser Installation. Geben Sie einen Teil eines Namens oder Pfads ein, oder einen genauen Klassennamen mit Namensraum; jedes Wort muss passen.</translation>
+    </message>
+    <message>
+        <source>ezcontentobject, classes/datatypes, or a vendor class</source>
+        <translation>ezcontentobject, classes/datatypes oder eine Vendor-Klasse</translation>
+    </message>
+    <message>
+        <source>No kernel or Composer class in this installation matches that.</source>
+        <translation>Keine Kernel- oder Composer-Klasse dieser Installation passt dazu.</translation>
+    </message>
+    <message>
+        <source>Composer class</source>
+        <translation>Composer-Klasse</translation>
+    </message>
+    <message>
+        <source>Kernel class</source>
+        <translation>Kernel-Klasse</translation>
+    </message>
+    <message>
+        <source>Copied to %path in the extension</source>
+        <translation>Kopiert nach %path in der Erweiterung</translation>
+    </message>
+    <message>
+        <source>The override doctor checks every override of this installation: what each one replaces, the copies it skipped, and whether a replaced file changed since the last generation. A skipped copy or a changed file is a notice or a warning, never a failure.</source>
+        <translation>Der Override-Doktor prüft jeden Override dieser Installation: was er ersetzt, welche Kopien übersprungen wurden und ob sich eine ersetzte Datei seit der letzten Erzeugung geändert hat. Eine übersprungene Kopie oder eine geänderte Datei ist ein Hinweis oder eine Warnung, nie ein Fehler.</translation>
+    </message>
+    <message>
+        <source>The check the extension ships compares the copy with the checksum taken today. Exit status 1 means the file it was copied from changed.</source>
+        <translation>Die Prüfung, die die Erweiterung mitbringt, vergleicht die Kopie mit der heute genommenen Prüfsumme. Exit-Status 1 heißt, dass sich die Datei geändert hat, aus der sie kopiert wurde.</translation>
+    </message>
+    <message>
+        <source>The override doctor now</source>
+        <translation>Der Override-Doktor jetzt</translation>
+    </message>
+    <message>
+        <source>Without the scan of inactive extensions; the console command runs that too.</source>
+        <translation>Ohne den Scan der inaktiven Erweiterungen; der Konsolenbefehl führt ihn ebenfalls aus.</translation>
+    </message>
+    <message>
+        <source>Level</source>
+        <translation>Stufe</translation>
+    </message>
+    <message>
+        <source>Check</source>
+        <translation>Prüfung</translation>
+    </message>
+    <message>
+        <source>Finding</source>
+        <translation>Befund</translation>
     </message>
 </context>
 <context>

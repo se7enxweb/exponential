@@ -26154,6 +26154,22 @@ Note: The packages will not be uninstalled.</source>
         <source>Writes could not take the state lock (last %date): each one made every cached result stale. %file must be writable by every user the site runs as; on NFS it needs NFSv4 or lockd.</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <source>Class overrides of the active extensions: %count in the override array, %skipped skipped copies.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Overrides on</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Overrides off</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Override wizard and doctor</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>design/admin/setup/maintenance</name>
@@ -31917,6 +31933,58 @@ Note: The packages will not be uninstalled.</source>
     </message>
     <message>
         <source>ezinfo.php</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>%count kernel classes and %vendor Composer classes in this installation. Type part of a name or a path, or an exact namespaced class name; every word has to match.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>ezcontentobject, classes/datatypes, or a vendor class</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>No kernel or Composer class in this installation matches that.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Composer class</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Kernel class</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Copied to %path in the extension</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The override doctor checks every override of this installation: what each one replaces, the copies it skipped, and whether a replaced file changed since the last generation. A skipped copy or a changed file is a notice or a warning, never a failure.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The check the extension ships compares the copy with the checksum taken today. Exit status 1 means the file it was copied from changed.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The override doctor now</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Without the scan of inactive extensions; the console command runs that too.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Level</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Check</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Finding</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
