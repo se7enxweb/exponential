@@ -2,7 +2,7 @@
 
 This page is for administrators who want to let an AI agent work inside an Exponential installation through the Model
 Context Protocol (MCP), for editors who want an agent to write content for them, and for extension developers who want
-to offer their own data as MCP tools. It follows tron **0.0.0.22** (23 December 2026).
+to offer their own data as MCP tools. It follows tron **0.0.0.23** (25 December 2026).
 
 **Status.** Exponential Tron is a public preview. The root `composer.json` of Exponential requires `se7enxweb/tron`, so
 every installation made with Composer from the 6.0.15 line has it in `extension/tron` (the `~` constraint lets
@@ -98,6 +98,7 @@ Tron's own protocol layer speaks the same versions. Tron is GPL-2.0-or-later.
    | every agent | `tron/use` |
    | writing content | `content/read`, `content/create`, `content/edit` (limitations by class, section, subtree or language apply exactly as in the administration); `content/publish` where a workflow holds versions for review |
    | tickets and decisions | `tron/centre_read`, `tron/centre_write`, `tron/centre_decide` |
+   | building layouts | `explayouts/read`, `explayouts/edit` |
    | user and group reads | `tron/users` |
    | the operator endpoint | `tron/admin` |
 
@@ -296,7 +297,7 @@ page under `extension/tron/doc/programs/`.
 | `translation` | the content languages, content without a translation |
 | `ini` | a setting's value and the file that gives it, the difference between siteaccesses or files |
 | `tpl` | the override chain of a view or template, the template syntax check, a template's text |
-| `layout` | Exponential Layouts: layouts, zones and blocks, rules, which layout a page gets, block types |
+| `layout` | Exponential Layouts: read layouts, zones, blocks, rules and block types, and build them like the layout editor: create, link zones, add blocks, publish, add and enable rules; every change a dry run first |
 | `role` | a role's policies and assignments, users by login or name |
 | `skill` | reviewed chains of units as tools and prompts: catalog, run, draft, validate, fork |
 | `system` | the whole installation through generic tools: fetch functions, operators, module views, allowlisted commands, the API catalog |
@@ -472,10 +473,104 @@ that user, and the audit shows each dry run (`dry-run`) and each apply (`started
 
 ## Creating layouts
 
-> **Pending: tron 0.0.0.23.** Layout creation (drafting layouts, adding zones and blocks, rules, publishing) comes to
-> the program `layout` with tron 0.0.0.23. This section is filled in from that release's `doc/programs/layout.md` as
-> soon as it is published. Until then the program `layout` reads: layouts, zones and blocks, rules, which layout a page
-> gets and the block types.
+Since tron 0.0.0.23 the program `layout` builds Exponential Layouts the way the layout editor does: a draft first,
+zones linked to shared layouts (header, footer), blocks with checked parameters, then publish; rules give pages the
+published layout. Every write is a computed dry run first with `tron_plan`, applied with `tron_apply`; a layout write
+called directly, without its plan, is refused. The policy is `explayouts/edit` (limited is fine) for writes and
+`explayouts/read` for the read tools.
+
+| Tool | Does |
+|---|---|
+| `layout_list`, `layout_read` | published layouts (drafts with `drafts=true`), one layout with its zones, links and blocks |
+| `layout_block_definitions` | the block types with their view types, item view types and parameters |
+| `layout_rule_list`, `layout_rule_resolve` | the rules by priority; which layout a node or URL path gets, and through which rule |
+| `layout_create` | a new layout of a layout type (`[LayoutType_*]` in explayouts.ini) as a draft, with its zones and no blocks |
+| `layout_draft_create` | a draft of a published layout (blocks, parameters and links copied), or the draft it already has |
+| `layout_draft_publish` | publishes the draft; it replaces the published layout and keeps its id |
+| `layout_draft_discard` | *destructive*: removes the draft; a layout never published goes with it |
+| `layout_zone_link`, `layout_zone_unlink` | a zone of the draft shows the blocks of a zone of a published shared layout, or its own again |
+| `layout_block_add`, `layout_block_update`, `layout_block_move` | a block of a block type in a zone; change it; move it to another position or zone |
+| `layout_block_remove` | *destructive*: the block, with the blocks inside it and its collections |
+| `layout_rule_add`, `layout_rule_update` | a rule for a published layout (targets, conditions, priority), added disabled unless `enabled=true` |
+| `layout_rule_enable`, `layout_rule_disable` | switches a rule on or off |
+| `layout_rule_remove` | *destructive*: the rule |
+
+The flow below builds a landing page, as in tron's guide `doc/programs/layout.md`. Every `tron_plan` is followed by
+`tron_apply {"plan_id": "<its plan id>", "tool": "<the same tool>", "arguments": { the same }}`. In a conversation you
+ask, for example: "Build a landing page for the spring sale with the site's header and footer, a title and a grid of
+the products, and show it at /Spring-Sale. Show me every plan first."
+
+**1. Look at what exists.**
+
+```
+layout_list              {"shared": true}            -> header_footer (2), prefooter (7)
+layout_block_definitions {}                          -> title, list, html ... with view types and parameters
+layout_rule_resolve      {"path": "Spring-Sale"}     -> the default layout, no rule matched
+```
+
+**2. Create the layout** as a draft of a layout type, with its zones and no blocks:
+
+```json
+tron_plan {"tool": "layout_create", "arguments": {"identifier": "spring_sale", "name": "Spring sale", "layout_type": "layout_2"}}
+-> {"plan_id": "...", "changes": [{"kind": "layout", "op": "create", "target": "layout spring_sale", "status": "draft"},
+                                  {"kind": "zone", "op": "create", "zone": "header"}, {"...": "main"}, {"...": "footer"}],
+    "effects": ["a new layout draft with the 3 zones of layout_2 and no blocks; no page shows it until it is published and a rule gives it to pages"]}
+tron_apply ...
+-> {"op": "create", "layout_id": 41, "identifier": "spring_sale", "status": "draft", "layout": {"zones": [ ... ]}}
+```
+
+**3. Link the header and footer** to the shared layout, so the page has the site's own:
+
+```json
+tron_plan {"tool": "layout_zone_link", "arguments": {"layout_id": 41, "zone": "header", "shared_layout": "header_footer"}}
+tron_plan {"tool": "layout_zone_link", "arguments": {"layout_id": 41, "zone": "footer", "shared_layout": "header_footer"}}
+```
+
+**4. Add blocks** to the main zone. View types and parameters are checked against the block type; an unknown
+parameter is refused with the list of known ones, and a node parameter must be a node the user may read:
+
+```json
+tron_plan {"tool": "layout_block_add", "arguments": {"layout_id": 41, "zone": "main", "definition": "title", "name": "Hero",
+           "parameters": {"title": "Spring sale", "level": 1}}}
+tron_plan {"tool": "layout_block_add", "arguments": {"layout_id": 41, "zone": "main", "definition": "list", "view_type": "grid",
+           "parameters": {"parent_node": 61, "columns": 3}}}
+```
+
+`layout_block_move {"block_id": ..., "position": 1}` (or `"zone"`) moves a block, `layout_block_update` changes it,
+`layout_block_remove` removes it.
+
+**5. Publish.** The plan says what replaces what, and which enabled rules start showing the layout:
+
+```json
+tron_plan {"tool": "layout_draft_publish", "arguments": {"layout_id": 41}}
+-> {"changes": [{"kind": "layout", "op": "publish"}], "effects": ["the draft becomes the published layout (id 41)"]}
+```
+
+**6. Add a rule, check it, switch it on.** A rule is added disabled unless `enabled=true`:
+
+```json
+tron_plan {"tool": "layout_rule_add", "arguments": {"layout_id": 41, "targets": [{"type": "path", "value": "Spring-Sale"}]}}
+-> ... {"op": "add", "rule_id": 12, "enabled": false}
+layout_rule_list {"layout_id": 41}
+tron_plan {"tool": "layout_rule_enable", "arguments": {"rule_id": 12}}
+layout_rule_resolve {"path": "Spring-Sale"}          -> spring_sale through rule 12
+```
+
+**Change it later.** `layout_draft_create {"layout_id": 41}` makes a draft of the published layout with its blocks and
+links; change the draft, then publish it or throw it away with `layout_draft_discard`. The published layout keeps its
+id, so the rules keep pointing to it.
+
+**What is refused.** Only a draft changes: zones and blocks are never written on the published rows, and a layout
+without a draft is answered with the hint to make one. A published shared layout's blocks are not written directly
+(draft the shared layout instead), and a zone linked to a shared layout has no blocks of its own to add, move or
+remove. Rule targets are `path`, `path_prefix` (a URL alias without the leading slash), `path_info_prefix`,
+`path_regex`, `node`, `subtree`, `route`, `module` and `module_view`; conditions are `siteaccess`, `class`,
+`content_type`, `query_parameter`, `route_parameter` and `time`. A rule only points to a published layout. A plan is
+refused when someone changed the layout or the rules since the dry run: plan again.
+
+**Skills.** The pack `layouts-and-blocks` (0.0.0.2) has skills for these steps (`layout.new`, `layout.draft-start`,
+`layout.zone-link`, `layout.block-add`, `layout.publish`, `layout.rule-for-path`, `layout.rule-switch-on`). Each runs
+its write step as a dry run only and answers the plan; the caller applies it with `tron_apply`.
 
 ## What keeps an agent in check
 
@@ -605,9 +700,9 @@ Start every diagnosis with `tron.php status` and `tron.php audit:tail --limit=20
 
 - Release notes: [github.com/se7enxweb/tron/releases](https://github.com/se7enxweb/tron/releases), and per version in
   the package under `extension/tron/doc/changelog/` (0.0.0.20 named endpoints and annotations, 0.0.0.21 the programs
-  content, class, user, richtext, seo and translation, 0.0.0.22 the request shield rules for named endpoints).
+  content, class, user, richtext, seo and translation, 0.0.0.22 the request shield rules for named endpoints, 0.0.0.23 building layouts with the program `layout`).
 - Tron's own documentation, in the package and on [github.com/se7enxweb/tron](https://github.com/se7enxweb/tron):
-  `README.md`, `doc/index.md`, `doc/connect-a-client.md`, `doc/endpoints.md`, `doc/dry-run.md`, `doc/programs/content.md`,
+  `README.md`, `doc/index.md`, `doc/connect-a-client.md`, `doc/endpoints.md`, `doc/dry-run.md`, `doc/programs/content.md`, `doc/programs/layout.md`,
   `doc/tokens.md`, `doc/permissions.md`, `doc/troubleshooting.md`.
 - The community article on eZpedia: [Exponential Tron](https://ezpedia.exponential.earth/en/exp/exponential_tron).
 - [AI providers, the job queue and MCP](../../help/integrators/ai-job-queue-and-mcp.md) (for integrators),
