@@ -34312,7 +34312,7 @@ f9c6ee6c6294d55c1f1405be006e3855  design/standard/templates/content/datatype/vie
 61689a75e034af242e2aaeb9ee95e596  design/standard/templates/content/datatype/view/ezxmltags/customtag/fallback.tpl
 82b5545bd78d019e760a34140fbb42c1  design/standard/templates/content/datatype/view/ezxmltags/email/collapsible_section.tpl
 65af17977526aa9b2b2cf42762a9365e  design/standard/templates/content/datatype/view/ezxmltags/video_player.tpl
-a7cd3b1d874533f74b23e9187964ac96  doc/changelogs/6.0/unreleased/custom-tags-system-core.md
+0d9b50b52505f643ec5b9d99cda5ca08  doc/changelogs/6.0/unreleased/custom-tags-system-core.md
 f3bd1d5b57382e1d3c957b394aa2f72b  doc/eng-us/bc/6.0/custom-tag-library.md
 c6a380fc03c89c72b5dd735afd7f70ab  doc/eng-us/customtags/README.md
 eb864a001bb3f2a54d0a936dc1617685  doc/eng-us/customtags/callout.md
