@@ -96324,6 +96324,14 @@ Sie müssen die Klasse des Knotens mit der Tauschfunktion ändern.</translation>
         <translation>%1 Tage Geld-zurück-Garantie</translation>
     </message>
     <message>
+        <source>%1-year warranty</source>
+        <translation>%1 Jahre Garantie</translation>
+    </message>
+    <message>
+        <source>%2 monthly payments of %1</source>
+        <translation>%2 Monatsraten zu je %1</translation>
+    </message>
+    <message>
         <source>%d days, %h hours and %m minutes left</source>
         <translation>Noch %d Tage, %h Stunden und %m Minuten</translation>
     </message>
@@ -96344,6 +96352,10 @@ Sie müssen die Klasse des Knotens mit der Tauschfunktion ändern.</translation>
         <translation>Auf den Wunschzettel</translation>
     </message>
     <message>
+        <source>Address</source>
+        <translation>Adresse</translation>
+    </message>
+    <message>
         <source>Advertisement</source>
         <translation>Werbung</translation>
     </message>
@@ -96352,16 +96364,36 @@ Sie müssen die Klasse des Knotens mit der Tauschfunktion ändern.</translation>
         <translation>Alle Bewertungen</translation>
     </message>
     <message>
+        <source>Amount</source>
+        <translation>Betrag</translation>
+    </message>
+    <message>
+        <source>Annual percentage rate</source>
+        <translation>Effektiver Jahreszins</translation>
+    </message>
+    <message>
         <source>Apple Pay</source>
         <translation>Apple Pay</translation>
+    </message>
+    <message>
+        <source>Autumn</source>
+        <translation>Herbst</translation>
     </message>
     <message>
         <source>Available for pre-order</source>
         <translation>Vorbestellbar</translation>
     </message>
     <message>
+        <source>Available from %1</source>
+        <translation>Erhältlich ab %1</translation>
+    </message>
+    <message>
         <source>Available on back order</source>
         <translation>Nachbestellbar</translation>
+    </message>
+    <message>
+        <source>Back to school</source>
+        <translation>Schulanfang</translation>
     </message>
     <message>
         <source>Bank transfer</source>
@@ -96372,12 +96404,40 @@ Sie müssen die Klasse des Knotens mit der Tauschfunktion ändern.</translation>
         <translation>Bestseller</translation>
     </message>
     <message>
+        <source>Black Friday</source>
+        <translation>Black Friday</translation>
+    </message>
+    <message>
         <source>Bluesky</source>
         <translation>Bluesky</translation>
     </message>
     <message>
+        <source>Book an appointment</source>
+        <translation>Termin buchen</translation>
+    </message>
+    <message>
+        <source>Book early</source>
+        <translation>Früh buchen</translation>
+    </message>
+    <message>
+        <source>Book now</source>
+        <translation>Jetzt buchen</translation>
+    </message>
+    <message>
         <source>Brand</source>
         <translation>Marke</translation>
+    </message>
+    <message>
+        <source>Buy %1, get %2 free</source>
+        <translation>Kaufe %1, erhalte %2 gratis</translation>
+    </message>
+    <message>
+        <source>Buy a gift card</source>
+        <translation>Gutschein kaufen</translation>
+    </message>
+    <message>
+        <source>Buy now</source>
+        <translation>Jetzt kaufen</translation>
     </message>
     <message>
         <source>Cash on delivery</source>
@@ -96388,8 +96448,16 @@ Sie müssen die Klasse des Knotens mit der Tauschfunktion ändern.</translation>
         <translation>Zertifiziert</translation>
     </message>
     <message>
+        <source>Change your preferences</source>
+        <translation>Einstellungen ändern</translation>
+    </message>
+    <message>
         <source>Choose this plan</source>
         <translation>Diesen Tarif wählen</translation>
+    </message>
+    <message>
+        <source>Claim your cashback</source>
+        <translation>Cashback sichern</translation>
     </message>
     <message>
         <source>Close</source>
@@ -96408,6 +96476,10 @@ Sie müssen die Klasse des Knotens mit der Tauschfunktion ändern.</translation>
         <translation>Nachteile</translation>
     </message>
     <message>
+        <source>Contact us</source>
+        <translation>Kontakt aufnehmen</translation>
+    </message>
+    <message>
         <source>Copy code</source>
         <translation>Code kopieren</translation>
     </message>
@@ -96418,6 +96490,10 @@ Sie müssen die Klasse des Knotens mit der Tauschfunktion ändern.</translation>
     <message>
         <source>Cryptocurrency</source>
         <translation>Kryptowährung</translation>
+    </message>
+    <message>
+        <source>Cyber Monday</source>
+        <translation>Cyber Monday</translation>
     </message>
     <message>
         <source>Date</source>
@@ -96440,12 +96516,24 @@ Sie müssen die Klasse des Knotens mit der Tauschfunktion ändern.</translation>
         <translation>Rabatt:</translation>
     </message>
     <message>
+        <source>Duration</source>
+        <translation>Dauer</translation>
+    </message>
+    <message>
         <source>E-mail</source>
         <translation>E-Mail</translation>
     </message>
     <message>
         <source>E-mail address</source>
         <translation>E-Mail-Adresse</translation>
+    </message>
+    <message>
+        <source>Earn %1 points</source>
+        <translation>%1 Punkte sammeln</translation>
+    </message>
+    <message>
+        <source>Easter</source>
+        <translation>Ostern</translation>
     </message>
     <message>
         <source>Eco</source>
@@ -96460,8 +96548,16 @@ Sie müssen die Klasse des Knotens mit der Tauschfunktion ändern.</translation>
         <translation>Endet am</translation>
     </message>
     <message>
+        <source>Enter now</source>
+        <translation>Jetzt teilnehmen</translation>
+    </message>
+    <message>
         <source>Exclusive</source>
         <translation>Exklusiv</translation>
+    </message>
+    <message>
+        <source>Expected back on %1</source>
+        <translation>Voraussichtlich wieder ab %1</translation>
     </message>
     <message>
         <source>Facebook</source>
@@ -96476,6 +96572,10 @@ Sie müssen die Klasse des Knotens mit der Tauschfunktion ändern.</translation>
         <translation>Dateigröße</translation>
     </message>
     <message>
+        <source>Forward to a friend</source>
+        <translation>An Freunde weiterleiten</translation>
+    </message>
+    <message>
         <source>Free returns: no</source>
         <translation>Kostenlose Rücksendung: nein</translation>
     </message>
@@ -96486,6 +96586,14 @@ Sie müssen die Klasse des Knotens mit der Tauschfunktion ändern.</translation>
     <message>
         <source>Free shipping on orders from %1</source>
         <translation>Kostenloser Versand ab %1 Bestellwert</translation>
+    </message>
+    <message>
+        <source>Free with orders from %1</source>
+        <translation>Gratis ab %1 Bestellwert</translation>
+    </message>
+    <message>
+        <source>Get %1 back</source>
+        <translation>%1 zurück erhalten</translation>
     </message>
     <message>
         <source>Get it free</source>
@@ -96500,8 +96608,16 @@ Sie müssen die Klasse des Knotens mit der Tauschfunktion ändern.</translation>
         <translation>Zum Angebot</translation>
     </message>
     <message>
+        <source>Get the student discount</source>
+        <translation>Rabatt sichern</translation>
+    </message>
+    <message>
         <source>GitHub</source>
         <translation>GitHub</translation>
+    </message>
+    <message>
+        <source>Give monthly</source>
+        <translation>Monatlich spenden</translation>
     </message>
     <message>
         <source>Google Pay</source>
@@ -96510,6 +96626,10 @@ Sie müssen die Klasse des Knotens mit der Tauschfunktion ändern.</translation>
     <message>
         <source>Guarantee</source>
         <translation>Garantie</translation>
+    </message>
+    <message>
+        <source>Holiday season</source>
+        <translation>Festtage</translation>
     </message>
     <message>
         <source>In stock</source>
@@ -96528,8 +96648,28 @@ Sie müssen die Klasse des Knotens mit der Tauschfunktion ändern.</translation>
         <translation>Instagram</translation>
     </message>
     <message>
+        <source>Interest rate in percent</source>
+        <translation>Zinssatz in Prozent</translation>
+    </message>
+    <message>
+        <source>Invite friends</source>
+        <translation>Freunde einladen</translation>
+    </message>
+    <message>
         <source>Invoice</source>
         <translation>Rechnung</translation>
+    </message>
+    <message>
+        <source>Items left</source>
+        <translation>Verbleibende Stück</translation>
+    </message>
+    <message>
+        <source>Join now</source>
+        <translation>Jetzt mitmachen</translation>
+    </message>
+    <message>
+        <source>Join the waiting list</source>
+        <translation>Auf die Warteliste</translation>
     </message>
     <message>
         <source>Klarna</source>
@@ -96548,6 +96688,10 @@ Sie müssen die Klasse des Knotens mit der Tauschfunktion ändern.</translation>
         <translation>Begrenzt verfügbar</translation>
     </message>
     <message>
+        <source>Limited to %1 pieces</source>
+        <translation>Limitiert auf %1 Stück</translation>
+    </message>
+    <message>
         <source>LinkedIn</source>
         <translation>LinkedIn</translation>
     </message>
@@ -96558,6 +96702,14 @@ Sie müssen die Klasse des Knotens mit der Tauschfunktion ändern.</translation>
     <message>
         <source>Mastodon</source>
         <translation>Mastodon</translation>
+    </message>
+    <message>
+        <source>Member price: %1</source>
+        <translation>Mitgliederpreis: %1</translation>
+    </message>
+    <message>
+        <source>Minimum order value: %1</source>
+        <translation>Mindestbestellwert: %1</translation>
     </message>
     <message>
         <source>More information</source>
@@ -96572,12 +96724,32 @@ Sie müssen die Klasse des Knotens mit der Tauschfunktion ändern.</translation>
         <translation>Neu</translation>
     </message>
     <message>
+        <source>New Year</source>
+        <translation>Neujahr</translation>
+    </message>
+    <message>
+        <source>No</source>
+        <translation>Nein</translation>
+    </message>
+    <message>
         <source>No VAT charged under the small business rule</source>
         <translation>Kein Ausweis der Umsatzsteuer nach der Kleinunternehmerregelung</translation>
     </message>
     <message>
+        <source>Notify me</source>
+        <translation>Benachrichtigen</translation>
+    </message>
+    <message>
+        <source>Opening hours</source>
+        <translation>Öffnungszeiten</translation>
+    </message>
+    <message>
         <source>Order this product in our shop.</source>
         <translation>Bestellen Sie dieses Produkt in unserem Shop.</translation>
+    </message>
+    <message>
+        <source>Organizer</source>
+        <translation>Veranstalter</translation>
     </message>
     <message>
         <source>Out of stock</source>
@@ -96592,8 +96764,16 @@ Sie müssen die Klasse des Knotens mit der Tauschfunktion ändern.</translation>
         <translation>PayPal</translation>
     </message>
     <message>
+        <source>Phone number</source>
+        <translation>Telefonnummer</translation>
+    </message>
+    <message>
         <source>Pixelfed</source>
         <translation>Pixelfed</translation>
+    </message>
+    <message>
+        <source>Pre-order now</source>
+        <translation>Jetzt vorbestellen</translation>
     </message>
     <message>
         <source>Previous price:</source>
@@ -96602,6 +96782,10 @@ Sie müssen die Klasse des Knotens mit der Tauschfunktion ändern.</translation>
     <message>
         <source>Privacy protected</source>
         <translation>Datenschutz geprüft</translation>
+    </message>
+    <message>
+        <source>Prize</source>
+        <translation>Gewinn</translation>
     </message>
     <message>
         <source>Product provided free of charge</source>
@@ -96632,6 +96816,22 @@ Sie müssen die Klasse des Knotens mit der Tauschfunktion ändern.</translation>
         <translation>Region</translation>
     </message>
     <message>
+        <source>Register now</source>
+        <translation>Jetzt anmelden</translation>
+    </message>
+    <message>
+        <source>Request a call back</source>
+        <translation>Rückruf anfordern</translation>
+    </message>
+    <message>
+        <source>Request a demo</source>
+        <translation>Demo anfragen</translation>
+    </message>
+    <message>
+        <source>Request a quote</source>
+        <translation>Angebot anfordern</translation>
+    </message>
+    <message>
         <source>Returns within %1 days</source>
         <translation>Rückgabe innerhalb von %1 Tagen</translation>
     </message>
@@ -96656,8 +96856,16 @@ Sie müssen die Klasse des Knotens mit der Tauschfunktion ändern.</translation>
         <translation>Sichere Zahlung</translation>
     </message>
     <message>
+        <source>Secure yours</source>
+        <translation>Jetzt sichern</translation>
+    </message>
+    <message>
         <source>See the offers</source>
         <translation>Zu den Angeboten</translation>
+    </message>
+    <message>
+        <source>Set a price alert</source>
+        <translation>Preisalarm setzen</translation>
     </message>
     <message>
         <source>Share this page</source>
@@ -96672,28 +96880,60 @@ Sie müssen die Klasse des Knotens mit der Tauschfunktion ändern.</translation>
         <translation>Jetzt einkaufen</translation>
     </message>
     <message>
+        <source>Shop the offer</source>
+        <translation>Zum Angebot</translation>
+    </message>
+    <message>
         <source>Shop the sale</source>
         <translation>Zum Sale</translation>
+    </message>
+    <message>
+        <source>Signal</source>
+        <translation>Signal</translation>
     </message>
     <message>
         <source>Sponsored</source>
         <translation>Gesponsert</translation>
     </message>
     <message>
+        <source>Spring</source>
+        <translation>Frühling</translation>
+    </message>
+    <message>
         <source>Subscribe</source>
         <translation>Abonnieren</translation>
+    </message>
+    <message>
+        <source>Summer</source>
+        <translation>Sommer</translation>
     </message>
     <message>
         <source>TWINT</source>
         <translation>TWINT</translation>
     </message>
     <message>
+        <source>Take the survey</source>
+        <translation>Zur Umfrage</translation>
+    </message>
+    <message>
         <source>Telegram</source>
         <translation>Telegram</translation>
     </message>
     <message>
+        <source>Term in months</source>
+        <translation>Laufzeit in Monaten</translation>
+    </message>
+    <message>
         <source>Terms and conditions</source>
         <translation>Bedingungen</translation>
+    </message>
+    <message>
+        <source>Terms of this promotion</source>
+        <translation>Bedingungen dieser Aktion</translation>
+    </message>
+    <message>
+        <source>Text message</source>
+        <translation>SMS</translation>
     </message>
     <message>
         <source>This offer has ended.</source>
@@ -96708,20 +96948,60 @@ Sie müssen die Klasse des Knotens mit der Tauschfunktion ändern.</translation>
         <translation>Threads</translation>
     </message>
     <message>
+        <source>Time</source>
+        <translation>Uhrzeit</translation>
+    </message>
+    <message>
+        <source>Unsubscribe</source>
+        <translation>Abmelden</translation>
+    </message>
+    <message>
+        <source>Up to %1 credit</source>
+        <translation>Bis zu %1 Guthaben</translation>
+    </message>
+    <message>
+        <source>Valentine's Day</source>
+        <translation>Valentinstag</translation>
+    </message>
+    <message>
         <source>Valid until</source>
         <translation>Gültig bis</translation>
+    </message>
+    <message>
+        <source>Value your device</source>
+        <translation>Gerät bewerten</translation>
+    </message>
+    <message>
+        <source>Values from %1 to %2</source>
+        <translation>Werte von %1 bis %2</translation>
     </message>
     <message>
         <source>Verified shop</source>
         <translation>Geprüfter Shop</translation>
     </message>
     <message>
+        <source>View at the shop</source>
+        <translation>Zum Shop</translation>
+    </message>
+    <message>
         <source>View product</source>
         <translation>Zum Produkt</translation>
     </message>
     <message>
+        <source>View this e-mail in your browser</source>
+        <translation>Diese E-Mail im Browser ansehen</translation>
+    </message>
+    <message>
+        <source>What it achieves</source>
+        <translation>Was es bewirkt</translation>
+    </message>
+    <message>
         <source>WhatsApp</source>
         <translation>WhatsApp</translation>
+    </message>
+    <message>
+        <source>Winter</source>
+        <translation>Winter</translation>
     </message>
     <message>
         <source>Write a review</source>
@@ -96736,8 +97016,24 @@ Sie müssen die Klasse des Knotens mit der Tauschfunktion ändern.</translation>
         <translation>XING</translation>
     </message>
     <message>
+        <source>Yes</source>
+        <translation>Ja</translation>
+    </message>
+    <message>
+        <source>You can withdraw from this contract within %1 days without giving a reason.</source>
+        <translation>Sie können diesen Vertrag innerhalb von %1 Tagen ohne Angabe von Gründen widerrufen.</translation>
+    </message>
+    <message>
+        <source>You can withdraw your consent at any time.</source>
+        <translation>Sie können Ihre Einwilligung jederzeit widerrufen.</translation>
+    </message>
+    <message>
         <source>YouTube</source>
         <translation>YouTube</translation>
+    </message>
+    <message>
+        <source>Your order and payment are sent encrypted.</source>
+        <translation>Ihre Bestellung und Zahlung werden verschlüsselt übertragen.</translation>
     </message>
     <message>
         <source>excl. VAT</source>

@@ -56,5 +56,55 @@ Tags mit „Standard“ sind im kuratierten Standardsatz (`LibraryTagSet=default
 | [`pros_and_cons`](pros_and_cons.md) | Vor- und Nachteile | Die Vor- und Nachteile eines Produkts oder einer Option in zwei Listen. | ja |
 | [`shipping_info`](shipping_info.md) | Versandinformationen | Wie und wie schnell der Shop versendet, was es kostet und ab wann es kostenlos ist. | ja |
 | [`returns_policy_box`](returns_policy_box.md) | Rückgabebedingungen | Wie viele Tage der Leser hat, ein Produkt zurückzugeben, und ob die Rücksendung kostenlos ist. | ja |
+| [`withdrawal_notice`](withdrawal_notice.md) | Widerrufsbelehrung | Das Recht des Verbrauchers, einen Fernabsatzvertrag innerhalb einer Frist zu widerrufen, mit Link zum vollständigen Text. |  |
+| [`warranty_info`](warranty_info.md) | Garantieinformationen | Die Gewährleistung oder Garantie eines Produkts: wie viele Jahre sie gilt und wo die Bedingungen stehen. |  |
+| [`delivery_estimate`](delivery_estimate.md) | Lieferzeit | Die voraussichtliche Lieferzeit in Werktagen im Satz. | ja |
+| [`delivery_options`](delivery_options.md) | Liefermöglichkeiten | Die Wege, auf denen der Leser eine Bestellung erhält, etwa Lieferung, Express oder Abholung. |  |
+| [`shipping_rates`](shipping_rates.md) | Versandkosten | Eine Tabelle der Versandkosten nach Land, Gewicht oder Versandart. |  |
+| [`minimum_order_note`](minimum_order_note.md) | Mindestbestellwert | Der Mindestbestellwert des Shops im Satz. |  |
+| [`secure_checkout_note`](secure_checkout_note.md) | Hinweis auf sicheren Bestellvorgang | Ein kurzer Hinweis, dass Bestellung und Zahlung verschlüsselt und sicher sind, mit Link zu den Details. |  |
+| [`support_contact`](support_contact.md) | Kontakt zum Kundenservice | Wie der Kundenservice erreichbar ist: Telefon, E-Mail, Servicezeiten und eine Kontaktseite. | ja |
+| [`click_to_call`](click_to_call.md) | Anruf-Link | Eine Telefonnummer im Satz, die beim Antippen einen Anruf startet. | ja |
+| [`chat_link`](chat_link.md) | Chat-Link | Ein Link im Satz, der einen Chat bei WhatsApp, Signal, Telegram oder per SMS öffnet, ohne Tracking-Skript. |  |
+| [`appointment_cta`](appointment_cta.md) | Terminbuchung | Eine Einladung, ein Gespräch oder eine Beratung zu buchen, mit Dauer und Buchungslink. |  |
+| [`book_now_button`](book_now_button.md) | Jetzt-buchen-Schaltfläche | Eine Schaltfläche, die zur Buchung eines Zimmers, Tisches, Tickets oder einer Leistung führt, optional mit Preis ab. |  |
+| [`demo_request`](demo_request.md) | Demo-Anfrage | Eine Einladung, eine Produktvorführung anzufragen, mit Link zum Anfrageformular. |  |
+| [`quote_request`](quote_request.md) | Angebotsanfrage | Eine Einladung, ein Preisangebot anzufragen, per Formular oder per E-Mail. |  |
+| [`callback_request`](callback_request.md) | Rückrufbitte | Eine Einladung, um einen Rückruf zu bitten, mit der Hotline und einem Link zum Anfrageformular. |  |
+| [`waitlist_signup`](waitlist_signup.md) | Anmeldung zur Warteliste | Ein Formular, um sich auf die Warteliste für ein noch nicht verfügbares Produkt oder Angebot zu setzen. |  |
+| [`webinar_signup`](webinar_signup.md) | Webinar-Anmeldung | Eine Online-Veranstaltung mit Datum, Uhrzeit und Dauer und einem Link zur Anmeldung. |  |
+| [`survey_invite`](survey_invite.md) | Umfrageeinladung | Eine Einladung zur Teilnahme an einer Umfrage, mit Dauer und Link. |  |
+| [`customer_feedback_prompt`](customer_feedback_prompt.md) | Feedback-Frage | Eine kurze Frage wie „War das hilfreich?“ mit einem Ja- und einem Nein-Link. |  |
+| [`marketing_consent_notice`](marketing_consent_notice.md) | Hinweis zur Werbeeinwilligung | Der Einwilligungstext an einem Anmeldeformular: wozu der Leser einwilligt und wie er widerruft. |  |
+| [`unsubscribe_notice`](unsubscribe_notice.md) | Abmeldehinweis | Die Abmeldezeile eines Newsletters mit dem Abmeldelink. |  |
+| [`email_web_version_link`](email_web_version_link.md) | Link zur Webversion | Der Link oben in einem Newsletter zu seiner Webversion. |  |
+| [`email_preheader`](email_preheader.md) | E-Mail-Vorschautext | Der verborgene Vorschautext eines Newsletters, den Mailprogramme nach dem Betreff zeigen. |  |
+| [`sender_address`](sender_address.md) | Absenderadresse | Die Postanschrift des Absenders, die Werbe-E-Mails zeigen müssen. |  |
+| [`forward_to_friend`](forward_to_friend.md) | An Freunde weiterleiten | Ein Link im Newsletter, mit dem der Leser ihn weiterempfehlen kann. |  |
+| [`subscription_preferences`](subscription_preferences.md) | Link zu den Abo-Einstellungen | Ein Link im Newsletter, um Themen und Häufigkeit der Zusendungen zu ändern. |  |
+| [`referral_link`](referral_link.md) | Empfehlungsprogramm | Ein Freunde-werben-Angebot mit der Prämie und einem persönlichen Code zum Kopieren. |  |
+| [`loyalty_points`](loyalty_points.md) | Treuepunkte | Wie viele Treuepunkte ein Kauf bringt, im Satz. |  |
+| [`loyalty_program`](loyalty_program.md) | Treueprogramm | Ein Treueprogramm mit seinen Vorteilen und einem Link zur Teilnahme. |  |
+| [`gift_card`](gift_card.md) | Geschenkgutschein | Ein Geschenkgutschein mit Wertspanne, Bild und Kauflink. |  |
+| [`buy_x_get_y`](buy_x_get_y.md) | Kaufe-X-erhalte-Y-Angebot | Ein Mengenangebot wie „kaufe zwei, erhalte eins gratis“. |  |
+| [`free_gift_offer`](free_gift_offer.md) | Gratis-Zugabe | Ein Gratisgeschenk zur Bestellung, ab einem Mindestbestellwert. |  |
+| [`buy_now_button`](buy_now_button.md) | Sofort-kaufen-Schaltfläche | Eine Schaltfläche, die ein Produkt des Shops in den Warenkorb legt und den Warenkorb zur Bestellung öffnet. |  |
+| [`launch_countdown`](launch_countdown.md) | Countdown zum Start | Die verbleibende Zeit bis zum Start eines Produkts oder Angebots, mit Link zur Benachrichtigung. |  |
+| [`countdown_offer`](countdown_offer.md) | Angebot mit Countdown | Ein reduzierter Preis, der bis zu einem Datum gilt, mit der verbleibenden Zeit, etwa ein Frühbucherangebot. |  |
+| [`student_discount`](student_discount.md) | Studierendenrabatt | Ein Rabatt für Studierende, mit dem Nachweis des Status und einem Link zum Angebot. |  |
+| [`member_price`](member_price.md) | Mitgliederpreis | Ein Preis nur für Mitglieder im Satz, mit Link zur Mitgliedschaft. |  |
+| [`affiliate_product_box`](affiliate_product_box.md) | Affiliate-Produktbox | Ein empfohlenes Produkt mit Links zu Partnershops, als Werbung gekennzeichnet. |  |
+| [`recurring_giving_cta`](recurring_giving_cta.md) | Einladung zur regelmäßigen Spende | Eine Einladung, monatlich statt einmal zu spenden, mit dem, was es bewirkt. |  |
+| [`seasonal_banner`](seasonal_banner.md) | Saisonaktion | Eine Aktion zu einer Saison oder einem Anlass wie Black Friday, Ostern oder Schulanfang. |  |
+| [`limited_edition`](limited_edition.md) | Limitierte Auflage | Ein Produkt in begrenzter Stückzahl, mit Auflage und verbleibenden Stück. |  |
+| [`pre_order_notice`](pre_order_notice.md) | Vorbestellhinweis | Ein vorbestellbares Produkt mit Erscheinungsdatum und Preis. |  |
+| [`back_in_stock_alert`](back_in_stock_alert.md) | Wieder-verfügbar-Hinweis | Ein Hinweis, dass ein ausverkauftes Produkt wiederkommt, mit Link zur Benachrichtigung. |  |
+| [`price_drop_alert`](price_drop_alert.md) | Preisalarm | Ein Link, über den der Leser benachrichtigt wird, wenn ein Preis sinkt. |  |
+| [`cashback_offer`](cashback_offer.md) | Cashback-Angebot | Geld zurück nach einem Kauf, mit Betrag, Frist und Bedingungen. |  |
+| [`trade_in_offer`](trade_in_offer.md) | Inzahlungnahme | Ein Angebot, ein altes Gerät oder Produkt gegen Guthaben in Zahlung zu geben, bis zu einem Betrag. |  |
+| [`contest_entry`](contest_entry.md) | Gewinnspiel | Ein Gewinnspiel mit Preis, Einsendeschluss und Teilnahmebedingungen. |  |
+| [`promotion_terms`](promotion_terms.md) | Aktionsbedingungen | Die Bedingungen einer Aktion in einem Abschnitt, den der Leser aufklappt. |  |
+| [`installment_info`](installment_info.md) | Ratenpreis | Ein Preis in monatlichen Raten, im Satz. |  |
+| [`financing_offer`](financing_offer.md) | Finanzierungsangebot | Ein Finanzierungsangebot mit effektivem Jahreszins, Sollzins, Laufzeit und dem gesetzlichen Beispiel. |  |
 
-50 Tags.
+100 Tags.

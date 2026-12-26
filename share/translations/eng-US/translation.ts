@@ -88755,6 +88755,14 @@ You will need to change the class of the node by using the swap functionality.</
         <translation>%1-day money-back guarantee</translation>
     </message>
     <message>
+        <source>%1-year warranty</source>
+        <translation>%1-year warranty</translation>
+    </message>
+    <message>
+        <source>%2 monthly payments of %1</source>
+        <translation>%2 monthly payments of %1</translation>
+    </message>
+    <message>
         <source>%d days, %h hours and %m minutes left</source>
         <translation>%d days, %h hours and %m minutes left</translation>
     </message>
@@ -88775,6 +88783,10 @@ You will need to change the class of the node by using the swap functionality.</
         <translation>Add to wish list</translation>
     </message>
     <message>
+        <source>Address</source>
+        <translation>Address</translation>
+    </message>
+    <message>
         <source>Advertisement</source>
         <translation>Advertisement</translation>
     </message>
@@ -88783,16 +88795,36 @@ You will need to change the class of the node by using the swap functionality.</
         <translation>All reviews</translation>
     </message>
     <message>
+        <source>Amount</source>
+        <translation>Amount</translation>
+    </message>
+    <message>
+        <source>Annual percentage rate</source>
+        <translation>Annual percentage rate</translation>
+    </message>
+    <message>
         <source>Apple Pay</source>
         <translation>Apple Pay</translation>
+    </message>
+    <message>
+        <source>Autumn</source>
+        <translation>Autumn</translation>
     </message>
     <message>
         <source>Available for pre-order</source>
         <translation>Available for pre-order</translation>
     </message>
     <message>
+        <source>Available from %1</source>
+        <translation>Available from %1</translation>
+    </message>
+    <message>
         <source>Available on back order</source>
         <translation>Available on back order</translation>
+    </message>
+    <message>
+        <source>Back to school</source>
+        <translation>Back to school</translation>
     </message>
     <message>
         <source>Bank transfer</source>
@@ -88803,12 +88835,40 @@ You will need to change the class of the node by using the swap functionality.</
         <translation>Bestseller</translation>
     </message>
     <message>
+        <source>Black Friday</source>
+        <translation>Black Friday</translation>
+    </message>
+    <message>
         <source>Bluesky</source>
         <translation>Bluesky</translation>
     </message>
     <message>
+        <source>Book an appointment</source>
+        <translation>Book an appointment</translation>
+    </message>
+    <message>
+        <source>Book early</source>
+        <translation>Book early</translation>
+    </message>
+    <message>
+        <source>Book now</source>
+        <translation>Book now</translation>
+    </message>
+    <message>
         <source>Brand</source>
         <translation>Brand</translation>
+    </message>
+    <message>
+        <source>Buy %1, get %2 free</source>
+        <translation>Buy %1, get %2 free</translation>
+    </message>
+    <message>
+        <source>Buy a gift card</source>
+        <translation>Buy a gift card</translation>
+    </message>
+    <message>
+        <source>Buy now</source>
+        <translation>Buy now</translation>
     </message>
     <message>
         <source>Cash on delivery</source>
@@ -88819,8 +88879,16 @@ You will need to change the class of the node by using the swap functionality.</
         <translation>Certified</translation>
     </message>
     <message>
+        <source>Change your preferences</source>
+        <translation>Change your preferences</translation>
+    </message>
+    <message>
         <source>Choose this plan</source>
         <translation>Choose this plan</translation>
+    </message>
+    <message>
+        <source>Claim your cashback</source>
+        <translation>Claim your cashback</translation>
     </message>
     <message>
         <source>Close</source>
@@ -88839,6 +88907,10 @@ You will need to change the class of the node by using the swap functionality.</
         <translation>Cons</translation>
     </message>
     <message>
+        <source>Contact us</source>
+        <translation>Contact us</translation>
+    </message>
+    <message>
         <source>Copy code</source>
         <translation>Copy code</translation>
     </message>
@@ -88849,6 +88921,10 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>Cryptocurrency</source>
         <translation>Cryptocurrency</translation>
+    </message>
+    <message>
+        <source>Cyber Monday</source>
+        <translation>Cyber Monday</translation>
     </message>
     <message>
         <source>Date</source>
@@ -88871,12 +88947,24 @@ You will need to change the class of the node by using the swap functionality.</
         <translation>Discount:</translation>
     </message>
     <message>
+        <source>Duration</source>
+        <translation>Duration</translation>
+    </message>
+    <message>
         <source>E-mail</source>
         <translation>E-mail</translation>
     </message>
     <message>
         <source>E-mail address</source>
         <translation>E-mail address</translation>
+    </message>
+    <message>
+        <source>Earn %1 points</source>
+        <translation>Earn %1 points</translation>
+    </message>
+    <message>
+        <source>Easter</source>
+        <translation>Easter</translation>
     </message>
     <message>
         <source>Eco</source>
@@ -88891,8 +88979,16 @@ You will need to change the class of the node by using the swap functionality.</
         <translation>Ends on</translation>
     </message>
     <message>
+        <source>Enter now</source>
+        <translation>Enter now</translation>
+    </message>
+    <message>
         <source>Exclusive</source>
         <translation>Exclusive</translation>
+    </message>
+    <message>
+        <source>Expected back on %1</source>
+        <translation>Expected back on %1</translation>
     </message>
     <message>
         <source>Facebook</source>
@@ -88907,6 +89003,10 @@ You will need to change the class of the node by using the swap functionality.</
         <translation>File size</translation>
     </message>
     <message>
+        <source>Forward to a friend</source>
+        <translation>Forward to a friend</translation>
+    </message>
+    <message>
         <source>Free returns: no</source>
         <translation>Free returns: no</translation>
     </message>
@@ -88917,6 +89017,14 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>Free shipping on orders from %1</source>
         <translation>Free shipping on orders from %1</translation>
+    </message>
+    <message>
+        <source>Free with orders from %1</source>
+        <translation>Free with orders from %1</translation>
+    </message>
+    <message>
+        <source>Get %1 back</source>
+        <translation>Get %1 back</translation>
     </message>
     <message>
         <source>Get it free</source>
@@ -88931,8 +89039,16 @@ You will need to change the class of the node by using the swap functionality.</
         <translation>Get the offer</translation>
     </message>
     <message>
+        <source>Get the student discount</source>
+        <translation>Get the student discount</translation>
+    </message>
+    <message>
         <source>GitHub</source>
         <translation>GitHub</translation>
+    </message>
+    <message>
+        <source>Give monthly</source>
+        <translation>Give monthly</translation>
     </message>
     <message>
         <source>Google Pay</source>
@@ -88941,6 +89057,10 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>Guarantee</source>
         <translation>Guarantee</translation>
+    </message>
+    <message>
+        <source>Holiday season</source>
+        <translation>Holiday season</translation>
     </message>
     <message>
         <source>In stock</source>
@@ -88959,8 +89079,28 @@ You will need to change the class of the node by using the swap functionality.</
         <translation>Instagram</translation>
     </message>
     <message>
+        <source>Interest rate in percent</source>
+        <translation>Interest rate in percent</translation>
+    </message>
+    <message>
+        <source>Invite friends</source>
+        <translation>Invite friends</translation>
+    </message>
+    <message>
         <source>Invoice</source>
         <translation>Invoice</translation>
+    </message>
+    <message>
+        <source>Items left</source>
+        <translation>Items left</translation>
+    </message>
+    <message>
+        <source>Join now</source>
+        <translation>Join now</translation>
+    </message>
+    <message>
+        <source>Join the waiting list</source>
+        <translation>Join the waiting list</translation>
     </message>
     <message>
         <source>Klarna</source>
@@ -88979,6 +89119,10 @@ You will need to change the class of the node by using the swap functionality.</
         <translation>Limited availability</translation>
     </message>
     <message>
+        <source>Limited to %1 pieces</source>
+        <translation>Limited to %1 pieces</translation>
+    </message>
+    <message>
         <source>LinkedIn</source>
         <translation>LinkedIn</translation>
     </message>
@@ -88989,6 +89133,14 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>Mastodon</source>
         <translation>Mastodon</translation>
+    </message>
+    <message>
+        <source>Member price: %1</source>
+        <translation>Member price: %1</translation>
+    </message>
+    <message>
+        <source>Minimum order value: %1</source>
+        <translation>Minimum order value: %1</translation>
     </message>
     <message>
         <source>More information</source>
@@ -89003,12 +89155,32 @@ You will need to change the class of the node by using the swap functionality.</
         <translation>New</translation>
     </message>
     <message>
+        <source>New Year</source>
+        <translation>New Year</translation>
+    </message>
+    <message>
+        <source>No</source>
+        <translation>No</translation>
+    </message>
+    <message>
         <source>No VAT charged under the small business rule</source>
         <translation>No VAT charged under the small business rule</translation>
     </message>
     <message>
+        <source>Notify me</source>
+        <translation>Notify me</translation>
+    </message>
+    <message>
+        <source>Opening hours</source>
+        <translation>Opening hours</translation>
+    </message>
+    <message>
         <source>Order this product in our shop.</source>
         <translation>Order this product in our shop.</translation>
+    </message>
+    <message>
+        <source>Organizer</source>
+        <translation>Organizer</translation>
     </message>
     <message>
         <source>Out of stock</source>
@@ -89023,8 +89195,16 @@ You will need to change the class of the node by using the swap functionality.</
         <translation>PayPal</translation>
     </message>
     <message>
+        <source>Phone number</source>
+        <translation>Phone number</translation>
+    </message>
+    <message>
         <source>Pixelfed</source>
         <translation>Pixelfed</translation>
+    </message>
+    <message>
+        <source>Pre-order now</source>
+        <translation>Pre-order now</translation>
     </message>
     <message>
         <source>Previous price:</source>
@@ -89033,6 +89213,10 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>Privacy protected</source>
         <translation>Privacy protected</translation>
+    </message>
+    <message>
+        <source>Prize</source>
+        <translation>Prize</translation>
     </message>
     <message>
         <source>Product provided free of charge</source>
@@ -89063,6 +89247,22 @@ You will need to change the class of the node by using the swap functionality.</
         <translation>Region</translation>
     </message>
     <message>
+        <source>Register now</source>
+        <translation>Register now</translation>
+    </message>
+    <message>
+        <source>Request a call back</source>
+        <translation>Request a call back</translation>
+    </message>
+    <message>
+        <source>Request a demo</source>
+        <translation>Request a demo</translation>
+    </message>
+    <message>
+        <source>Request a quote</source>
+        <translation>Request a quote</translation>
+    </message>
+    <message>
         <source>Returns within %1 days</source>
         <translation>Returns within %1 days</translation>
     </message>
@@ -89087,8 +89287,16 @@ You will need to change the class of the node by using the swap functionality.</
         <translation>Secure payment</translation>
     </message>
     <message>
+        <source>Secure yours</source>
+        <translation>Secure yours</translation>
+    </message>
+    <message>
         <source>See the offers</source>
         <translation>See the offers</translation>
+    </message>
+    <message>
+        <source>Set a price alert</source>
+        <translation>Set a price alert</translation>
     </message>
     <message>
         <source>Share this page</source>
@@ -89103,28 +89311,60 @@ You will need to change the class of the node by using the swap functionality.</
         <translation>Shop now</translation>
     </message>
     <message>
+        <source>Shop the offer</source>
+        <translation>Shop the offer</translation>
+    </message>
+    <message>
         <source>Shop the sale</source>
         <translation>Shop the sale</translation>
+    </message>
+    <message>
+        <source>Signal</source>
+        <translation>Signal</translation>
     </message>
     <message>
         <source>Sponsored</source>
         <translation>Sponsored</translation>
     </message>
     <message>
+        <source>Spring</source>
+        <translation>Spring</translation>
+    </message>
+    <message>
         <source>Subscribe</source>
         <translation>Subscribe</translation>
+    </message>
+    <message>
+        <source>Summer</source>
+        <translation>Summer</translation>
     </message>
     <message>
         <source>TWINT</source>
         <translation>TWINT</translation>
     </message>
     <message>
+        <source>Take the survey</source>
+        <translation>Take the survey</translation>
+    </message>
+    <message>
         <source>Telegram</source>
         <translation>Telegram</translation>
     </message>
     <message>
+        <source>Term in months</source>
+        <translation>Term in months</translation>
+    </message>
+    <message>
         <source>Terms and conditions</source>
         <translation>Terms and conditions</translation>
+    </message>
+    <message>
+        <source>Terms of this promotion</source>
+        <translation>Terms of this promotion</translation>
+    </message>
+    <message>
+        <source>Text message</source>
+        <translation>Text message</translation>
     </message>
     <message>
         <source>This offer has ended.</source>
@@ -89139,20 +89379,60 @@ You will need to change the class of the node by using the swap functionality.</
         <translation>Threads</translation>
     </message>
     <message>
+        <source>Time</source>
+        <translation>Time</translation>
+    </message>
+    <message>
+        <source>Unsubscribe</source>
+        <translation>Unsubscribe</translation>
+    </message>
+    <message>
+        <source>Up to %1 credit</source>
+        <translation>Up to %1 credit</translation>
+    </message>
+    <message>
+        <source>Valentine's Day</source>
+        <translation>Valentine's Day</translation>
+    </message>
+    <message>
         <source>Valid until</source>
         <translation>Valid until</translation>
+    </message>
+    <message>
+        <source>Value your device</source>
+        <translation>Value your device</translation>
+    </message>
+    <message>
+        <source>Values from %1 to %2</source>
+        <translation>Values from %1 to %2</translation>
     </message>
     <message>
         <source>Verified shop</source>
         <translation>Verified shop</translation>
     </message>
     <message>
+        <source>View at the shop</source>
+        <translation>View at the shop</translation>
+    </message>
+    <message>
         <source>View product</source>
         <translation>View product</translation>
     </message>
     <message>
+        <source>View this e-mail in your browser</source>
+        <translation>View this e-mail in your browser</translation>
+    </message>
+    <message>
+        <source>What it achieves</source>
+        <translation>What it achieves</translation>
+    </message>
+    <message>
         <source>WhatsApp</source>
         <translation>WhatsApp</translation>
+    </message>
+    <message>
+        <source>Winter</source>
+        <translation>Winter</translation>
     </message>
     <message>
         <source>Write a review</source>
@@ -89167,8 +89447,24 @@ You will need to change the class of the node by using the swap functionality.</
         <translation>XING</translation>
     </message>
     <message>
+        <source>Yes</source>
+        <translation>Yes</translation>
+    </message>
+    <message>
+        <source>You can withdraw from this contract within %1 days without giving a reason.</source>
+        <translation>You can withdraw from this contract within %1 days without giving a reason.</translation>
+    </message>
+    <message>
+        <source>You can withdraw your consent at any time.</source>
+        <translation>You can withdraw your consent at any time.</translation>
+    </message>
+    <message>
         <source>YouTube</source>
         <translation>YouTube</translation>
+    </message>
+    <message>
+        <source>Your order and payment are sent encrypted.</source>
+        <translation>Your order and payment are sent encrypted.</translation>
     </message>
     <message>
         <source>excl. VAT</source>
