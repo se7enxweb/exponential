@@ -233,4 +233,4 @@ erzeugen Sie neu (`php bin/php/ezpgenerateautoloads.php -o`, oder deployen Sie).
 Siehe auch: [Erweiterungen in mehr als einem Ordner](zusaetzliche-extension-verzeichnisse.md),
 [Setup > Extensions: Ladereihenfolge](ladereihenfolge-der-extensions.md),
 [Exponential erweitern](../../EXTENDING.md),
-[was sich für bestehende Installationen ändert](../../../eng-us/bc/6.0/autoload-overrides.md).
+[was sich für bestehende Installationen ändert](../../bc/6.0/klassen-overrides-aus-erweiterungen.md).

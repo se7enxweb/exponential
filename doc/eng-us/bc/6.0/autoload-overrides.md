@@ -5,6 +5,8 @@ installation. The guide is [Class overrides from extensions](../../features/6.0/
 installation that has no override, nothing changes: the arrays it generates are the same, and the autoloader queue is
 the same.
 
+German: [Klassen-Overrides aus Erweiterungen: was sich für bestehende Installationen ändert](../../../ger-de/bc/6.0/klassen-overrides-aus-erweiterungen.md).
+
 ## What changed
 
 1. **The override scan reads active extensions only.** Before, it read every folder under the extension roots, active

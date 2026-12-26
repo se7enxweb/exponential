@@ -3,7 +3,7 @@ title: Choosing DXP, Legacy, Nexus or Exponential 6
 audience: dxp-developer
 category: dxp-development
 order: 4
-summary: A decision guide for developers - which product of the Exponential family fits a project, with the questions to ask, a comparison table read from each distribution's packages, and the traps (the Nexus v5 starter has no legacy kernel while Nexus 1.3.0.12 has both kernels, the DXP has no layouts editor).
+summary: A decision guide for developers - which product of the Exponential family fits a project, with the questions to ask, a comparison table read from each distribution's packages, and the traps (Nexus has five lines, from 1.0.0.x to Nexus 6, each with both kernels; the DXP has no layouts editor).
 keywords: choose, comparison, DXP, Legacy, Nexus, Exponential 6, dual kernel, legacy bridge, Symfony, layouts, which product, decision
 type: help
 ---
@@ -33,7 +33,7 @@ four candidates on facts read from their packages and documentation, and gives t
 
 | | Exponential Platform DXP | Exponential Platform Legacy | Exponential Platform Nexus | Exponential 6 |
 |---|---|---|---|---|
-| Kernel | Platform v5; Platform 6 on Symfony 8 with DXP v3.0 ([DXP v3.0](dxp-v3/README.md)) | Platform plus the Exponential 6 kernel | Platform plus the Exponential 6 kernel on every line; the current 1.3.0.x line (since 1.3.0.12) is DXP 5 with Exponential Platform Layouts 2, Legacy Bridge 5 and the v5 database translator ([Nexus dual kernel](nexus-dual-kernel/README.md)); the v5 starter is Platform only | Exponential 6 |
+| Kernel | Platform v5; Platform 6 on Symfony 8 with DXP v3.0 ([DXP v3.0](dxp-v3/README.md)) | Platform plus the Exponential 6 kernel | Platform plus the Exponential 6 kernel on every line; the current 1.3.0.x line (since 1.3.0.12) is DXP 5 with Exponential Platform Layouts 2, Legacy Bridge 5 and the v5 database translator ([Nexus dual kernel](nexus-dual-kernel/README.md)); Nexus 6 (6.0.0.x) runs on DXP v3.0 and Symfony 8 with Legacy Bridge 6 ([Nexus 6](nexus-6.md)); the ready-to-run starter carries both kernels since 1.0.0.2 | Exponential 6 |
 | Framework | Symfony 7.4 | Symfony (per line) | Symfony (per line; 7.4 for 1.3 and the v5 starter) | none |
 | PHP | 8.3 or newer | per line | 8.4 to 8.6 for 1.3; 8.4 or newer for the v5 starter | see [Getting started](../getting-started.md) |
 | Templates | Twig | Twig and `.tpl` | Twig (and `.tpl` on the dual-kernel lines) | `.tpl` |
@@ -59,16 +59,18 @@ Sources: the metapackage requirements, [Exponential Platform Nexus: a finished s
 
 ## Traps
 
-- **"Every Nexus is the same."** Nexus 1.3.0.12 and later run Platform v5 and the Exponential 6 kernel side by side; the
-  v5 starter runs Platform v5 alone ([Nexus dual kernel: start here](nexus-dual-kernel/README.md)). Pick by what you need.
+- **"Every Nexus is the same."** Every line runs the Exponential 6 kernel next to the platform (1.3.0.x since 1.3.0.12,
+  Nexus 6 through Legacy Bridge 6), but the lines differ in platform generation, Symfony and PHP
+  ([Nexus dual kernel: start here](nexus-dual-kernel/README.md), [every Nexus line](nexus-6.md#every-nexus-line)). Pick by what you need.
 - **"The DXP has a layouts editor."** It does not. `se7enxweb/layouts-core` is the model and rendering core
   ([Layouts core in the DXP](layouts-core-in-dxp.md)).
 - **"Legacy means old."** "Legacy" is the Exponential 6 kernel running beside a Symfony platform; Exponential 6 itself
   is the maintained line ([Knowing the product family](../advocates/knowing-the-product-family.md#common-mix-ups)).
-- **Version numbers.** Nexus has four lines, `1.0.0.x` to `1.3.0.x`; `1.3.0.x` (newest `1.3.0.12`) is the current
-  one and the place to start. The `v2.5.0.x` tags GitHub shows as "Latest" belong to `master`, which is not a Nexus
-  line. Always name a version when you create a Nexus project
-  (`composer create-project se7enxweb/exponential-platform-nexus:1.3.0.12 nexus`); without one, Composer can pick an
+- **Version numbers.** Nexus has five lines, one per platform generation: `1.0.0.x` (newest `1.0.0.18`), `1.1.0.x`
+  (`v1.1.0.17`), `1.2.0.x` (`v1.2.0.11`), `1.3.0.x` (`1.3.0.16`) and Nexus 6 (`6.0.0.x`, `v6.0.0.1`). Start new
+  projects on `1.3.0.x` or on Nexus 6. The `v2.5.0.x` tags on `master` (newest `v2.5.0.14`) belong to the 2.5
+  generation. Always name a version when you create a Nexus project
+  (`composer create-project se7enxweb/exponential-platform-nexus:1.3.0.16 nexus`); without one, Composer can pick an
   upstream tag ([Nexus starter](../../features/6.0/platform-nexus-starter.md#what-it-is)).
 
 ## Changing your mind later
