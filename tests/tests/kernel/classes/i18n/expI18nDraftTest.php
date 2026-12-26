@@ -124,14 +124,11 @@ class expI18nDraftTest extends PHPUnit\Framework\TestCase
             'identical' => array( 'Price table', 'Price table', array( 'identical to the English source' ) ),
             'identical, kept term and placeholder only' => array( 'CSV %n', 'CSV %n', array() ),
             'kept term translated' => array( 'Exponential editor', 'Exponentieller Editor', array( 'kept term Exponential missing' ) ),
-            'too long' => array( 'Tone', str_repeat( 'Farbton ', 10 ), array( 'too long' ) ),
+            'too long' => array( 'Tone', trim( str_repeat( 'Farbton ', 10 ) ), array( 'too long' ) ),
             'too short' => array( 'The video loads only after the visitor gives consent.', 'Video.', array( 'too short' ) ),
         );
     }
 
-    /**
-     * @dataProvider problemProvider
-     */
     #[\PHPUnit\Framework\Attributes\DataProvider('problemProvider')]
     public function testProblems( $source, $translation, array $expected )
     {
@@ -236,12 +233,12 @@ class expI18nDraftTest extends PHPUnit\Framework\TestCase
         $this->assertStringContainsString( 'German (Deutsch, locale ger-DE)', $request['system'] );
         $this->assertStringContainsString( 'preset => saved values', $request['system'] );
         $sent = json_decode( $request['messages'][0]['content'], true );
-        $this->assertSame( array( '1', '2' ), array_keys( $sent ) );
+        $this->assertSame( array( 1, 2 ), array_keys( $sent ) );
         $this->assertSame( 'attribute label', $sent['2']['comment'] );
 
         $engine->translate( $worklist, array( 1 => array( 'empty' ) ) );
         $retry = json_decode( $provider->requests[1]['messages'][0]['content'], true );
-        $this->assertSame( array( '2' ), array_keys( $retry ) );
+        $this->assertSame( array( 2 ), array_keys( $retry ) );
         $this->assertStringContainsString( 'empty', $retry['2']['fix'] );
 
         $this->assertSame( array(), expI18nDraftEngineExpai::parse( 'no json', 2 ) );
