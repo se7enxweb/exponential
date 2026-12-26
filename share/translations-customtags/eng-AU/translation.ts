@@ -75,5 +75,3165 @@
         <source>Start at (seconds)</source>
         <translation>Start at (seconds)</translation>
     </message>
+    <message>
+        <source>Advertising disclosure</source>
+        <translation>Advertising disclosure</translation>
+    </message>
+    <message>
+        <source>A clear notice that content is advertising, sponsored, contains affiliate links or was a gift.</source>
+        <translation>A clear notice that content is advertising, sponsored, contains affiliate links or was a gift.</translation>
+    </message>
+    <message>
+        <source>Advertisement</source>
+        <translation>Advertisement</translation>
+    </message>
+    <message>
+        <source>Sponsored</source>
+        <translation>Sponsored</translation>
+    </message>
+    <message>
+        <source>This text contains affiliate links</source>
+        <translation>This text contains affiliate links</translation>
+    </message>
+    <message>
+        <source>Product provided free of charge</source>
+        <translation>Product provided free of charge</translation>
+    </message>
+    <message>
+        <source>Paid partnership</source>
+        <translation>Paid partnership</translation>
+    </message>
+    <message>
+        <source>Add to basket button</source>
+        <translation>Add to basket button</translation>
+    </message>
+    <message>
+        <source>A button that puts a product of the shop into the basket.</source>
+        <translation>A button that puts a product of the shop into the basket.</translation>
+    </message>
+    <message>
+        <source>Product object ID</source>
+        <translation>Product object ID</translation>
+    </message>
+    <message>
+        <source>Quantity</source>
+        <translation>Quantity</translation>
+    </message>
+    <message>
+        <source>Button text</source>
+        <translation>Button text</translation>
+    </message>
+    <message>
+        <source>Add to wish list button</source>
+        <translation>Add to wish list button</translation>
+    </message>
+    <message>
+        <source>A button that puts a product of the shop on the reader's wish list.</source>
+        <translation>A button that puts a product of the shop on the reader's wish list.</translation>
+    </message>
+    <message>
+        <source>Affiliate link</source>
+        <translation>Affiliate link</translation>
+    </message>
+    <message>
+        <source>A link to a partner shop inside a sentence, marked as an advertising link.</source>
+        <translation>A link to a partner shop inside a sentence, marked as an advertising link.</translation>
+    </message>
+    <message>
+        <source>Link address</source>
+        <translation>Link address</translation>
+    </message>
+    <message>
+        <source>Shop</source>
+        <translation>Shop</translation>
+    </message>
+    <message>
+        <source>Affiliate product box</source>
+        <translation>Affiliate product box</translation>
+    </message>
+    <message>
+        <source>A product recommended with links to partner shops, marked as advertising.</source>
+        <translation>A product recommended with links to partner shops, marked as advertising.</translation>
+    </message>
+    <message>
+        <source>Name</source>
+        <translation>Name</translation>
+    </message>
+    <message>
+        <source>Image address</source>
+        <translation>Image address</translation>
+    </message>
+    <message>
+        <source>Image description</source>
+        <translation>Image description</translation>
+    </message>
+    <message>
+        <source>Price</source>
+        <translation>Price</translation>
+    </message>
+    <message>
+        <source>Currency</source>
+        <translation>Currency</translation>
+    </message>
+    <message>
+        <source>EUR</source>
+        <translation>EUR</translation>
+    </message>
+    <message>
+        <source>USD</source>
+        <translation>USD</translation>
+    </message>
+    <message>
+        <source>GBP</source>
+        <translation>GBP</translation>
+    </message>
+    <message>
+        <source>CHF</source>
+        <translation>CHF</translation>
+    </message>
+    <message>
+        <source>JPY</source>
+        <translation>JPY</translation>
+    </message>
+    <message>
+        <source>CAD</source>
+        <translation>CAD</translation>
+    </message>
+    <message>
+        <source>AUD</source>
+        <translation>AUD</translation>
+    </message>
+    <message>
+        <source>SEK</source>
+        <translation>SEK</translation>
+    </message>
+    <message>
+        <source>NOK</source>
+        <translation>NOK</translation>
+    </message>
+    <message>
+        <source>DKK</source>
+        <translation>DKK</translation>
+    </message>
+    <message>
+        <source>PLN</source>
+        <translation>PLN</translation>
+    </message>
+    <message>
+        <source>CZK</source>
+        <translation>CZK</translation>
+    </message>
+    <message>
+        <source>INR</source>
+        <translation>INR</translation>
+    </message>
+    <message>
+        <source>CNY</source>
+        <translation>CNY</translation>
+    </message>
+    <message>
+        <source>BRL</source>
+        <translation>BRL</translation>
+    </message>
+    <message>
+        <source>Second link address</source>
+        <translation>Second link address</translation>
+    </message>
+    <message>
+        <source>Second button text</source>
+        <translation>Second button text</translation>
+    </message>
+    <message>
+        <source>Affiliate program invitation</source>
+        <translation>Affiliate program invitation</translation>
+    </message>
+    <message>
+        <source>An invitation to join the affiliate program with the commission and a link to apply.</source>
+        <translation>An invitation to join the affiliate program with the commission and a link to apply.</translation>
+    </message>
+    <message>
+        <source>Commission in percent</source>
+        <translation>Commission in percent</translation>
+    </message>
+    <message>
+        <source>Text</source>
+        <translation>Text</translation>
+    </message>
+    <message>
+        <source>Age restriction notice</source>
+        <translation>Age restriction notice</translation>
+    </message>
+    <message>
+        <source>A notice that a product is sold only to people of a minimum age.</source>
+        <translation>A notice that a product is sold only to people of a minimum age.</translation>
+    </message>
+    <message>
+        <source>Minimum age</source>
+        <translation>Minimum age</translation>
+    </message>
+    <message>
+        <source>Alcohol content</source>
+        <translation>Alcohol content</translation>
+    </message>
+    <message>
+        <source>The alcohol by volume of a drink inside a sentence.</source>
+        <translation>The alcohol by volume of a drink inside a sentence.</translation>
+    </message>
+    <message>
+        <source>Alcohol by volume in percent</source>
+        <translation>Alcohol by volume in percent</translation>
+    </message>
+    <message>
+        <source>Allergen notice</source>
+        <translation>Allergen notice</translation>
+    </message>
+    <message>
+        <source>The allergens a food contains, from the 14 that must be declared.</source>
+        <translation>The allergens a food contains, from the 14 that must be declared.</translation>
+    </message>
+    <message>
+        <source>Allergens (separated by ;)</source>
+        <translation>Allergens (separated by ;)</translation>
+    </message>
+    <message>
+        <source>Amenities</source>
+        <translation>Amenities</translation>
+    </message>
+    <message>
+        <source>The amenities of a hotel, room, flat or venue.</source>
+        <translation>The amenities of a hotel, room, flat or venue.</translation>
+    </message>
+    <message>
+        <source>Announcement</source>
+        <translation>Announcement</translation>
+    </message>
+    <message>
+        <source>An announcement such as a new feature or product, with date and a link to learn more.</source>
+        <translation>An announcement such as a new feature or product, with date and a link to learn more.</translation>
+    </message>
+    <message>
+        <source>Date</source>
+        <translation>Date</translation>
+    </message>
+    <message>
+        <source>App promotion</source>
+        <translation>App promotion</translation>
+    </message>
+    <message>
+        <source>A promotion for the mobile app with links to the App Store and Google Play, without store badges loaded from elsewhere.</source>
+        <translation>A promotion for the mobile app with links to the App Store and Google Play, without store badges loaded from elsewhere.</translation>
+    </message>
+    <message>
+        <source>App Store address</source>
+        <translation>App Store address</translation>
+    </message>
+    <message>
+        <source>Google Play address</source>
+        <translation>Google Play address</translation>
+    </message>
+    <message>
+        <source>Appointment booking</source>
+        <translation>Appointment booking</translation>
+    </message>
+    <message>
+        <source>An invitation to book a meeting or consultation, with its length and a booking link.</source>
+        <translation>An invitation to book a meeting or consultation, with its length and a booking link.</translation>
+    </message>
+    <message>
+        <source>Duration</source>
+        <translation>Duration</translation>
+    </message>
+    <message>
+        <source>Press mentions</source>
+        <translation>Press mentions</translation>
+    </message>
+    <message>
+        <source>A list of publications that wrote about the company, often titled "As seen in".</source>
+        <translation>A list of publications that wrote about the company, often titled "As seen in".</translation>
+    </message>
+    <message>
+        <source>Auction lot</source>
+        <translation>Auction lot</translation>
+    </message>
+    <message>
+        <source>An item at auction with its current bid, number of bids and the time left.</source>
+        <translation>An item at auction with its current bid, number of bids and the time left.</translation>
+    </message>
+    <message>
+        <source>Current bid</source>
+        <translation>Current bid</translation>
+    </message>
+    <message>
+        <source>Bids</source>
+        <translation>Bids</translation>
+    </message>
+    <message>
+        <source>Ends on</source>
+        <translation>Ends on</translation>
+    </message>
+    <message>
+        <source>Award badge</source>
+        <translation>Award badge</translation>
+    </message>
+    <message>
+        <source>An award or prize won by the company or product, with year and issuer.</source>
+        <translation>An award or prize won by the company or product, with year and issuer.</translation>
+    </message>
+    <message>
+        <source>Year</source>
+        <translation>Year</translation>
+    </message>
+    <message>
+        <source>Awarded by</source>
+        <translation>Awarded by</translation>
+    </message>
+    <message>
+        <source>More information address</source>
+        <translation>More information address</translation>
+    </message>
+    <message>
+        <source>Business customers only notice</source>
+        <translation>Business customers only notice</translation>
+    </message>
+    <message>
+        <source>A notice that the shop sells only to businesses and prices exclude VAT.</source>
+        <translation>A notice that the shop sells only to businesses and prices exclude VAT.</translation>
+    </message>
+    <message>
+        <source>Back in stock notice</source>
+        <translation>Back in stock notice</translation>
+    </message>
+    <message>
+        <source>A notice that a sold-out product returns, with a link to be notified.</source>
+        <translation>A notice that a sold-out product returns, with a link to be notified.</translation>
+    </message>
+    <message>
+        <source>Battery disposal notice</source>
+        <translation>Battery disposal notice</translation>
+    </message>
+    <message>
+        <source>The notice that used batteries must not go in household waste and where they are taken back.</source>
+        <translation>The notice that used batteries must not go in household waste and where they are taken back.</translation>
+    </message>
+    <message>
+        <source>Benefit list</source>
+        <translation>Benefit list</translation>
+    </message>
+    <message>
+        <source>A list of the benefits a customer gets, each with a check mark.</source>
+        <translation>A list of the benefits a customer gets, each with a check mark.</translation>
+    </message>
+    <message>
+        <source>Book now button</source>
+        <translation>Book now button</translation>
+    </message>
+    <message>
+        <source>A button that leads to booking a room, table, ticket or service, with an optional price from.</source>
+        <translation>A button that leads to booking a room, table, ticket or service, with an optional price from.</translation>
+    </message>
+    <message>
+        <source>Brand story</source>
+        <translation>Brand story</translation>
+    </message>
+    <message>
+        <source>The story of a brand: where it comes from and what it stands for.</source>
+        <translation>The story of a brand: where it comes from and what it stands for.</translation>
+    </message>
+    <message>
+        <source>Bulk order inquiry</source>
+        <translation>Bulk order inquiry</translation>
+    </message>
+    <message>
+        <source>An invitation to ask for prices of large quantities, from a minimum quantity.</source>
+        <translation>An invitation to ask for prices of large quantities, from a minimum quantity.</translation>
+    </message>
+    <message>
+        <source>E-mail address</source>
+        <translation>E-mail address</translation>
+    </message>
+    <message>
+        <source>Buy now button</source>
+        <translation>Buy now button</translation>
+    </message>
+    <message>
+        <source>A button that puts a product of the shop in the basket and opens the basket to check out.</source>
+        <translation>A button that puts a product of the shop in the basket and opens the basket to check out.</translation>
+    </message>
+    <message>
+        <source>Buy X get Y offer</source>
+        <translation>Buy X get Y offer</translation>
+    </message>
+    <message>
+        <source>A quantity offer such as buy two, get one free.</source>
+        <translation>A quantity offer such as buy two, get one free.</translation>
+    </message>
+    <message>
+        <source>Items to buy</source>
+        <translation>Items to buy</translation>
+    </message>
+    <message>
+        <source>Items free</source>
+        <translation>Items free</translation>
+    </message>
+    <message>
+        <source>Terms and conditions address</source>
+        <translation>Terms and conditions address</translation>
+    </message>
+    <message>
+        <source>Callback request</source>
+        <translation>Callback request</translation>
+    </message>
+    <message>
+        <source>An invitation to ask for a call back, with the hotline and a link to the request form.</source>
+        <translation>An invitation to ask for a call back, with the hotline and a link to the request form.</translation>
+    </message>
+    <message>
+        <source>Phone number</source>
+        <translation>Phone number</translation>
+    </message>
+    <message>
+        <source>Opening hours</source>
+        <translation>Opening hours</translation>
+    </message>
+    <message>
+        <source>Cancel contract button</source>
+        <translation>Cancel contract button</translation>
+    </message>
+    <message>
+        <source>The button that leads to cancelling a contract online, as consumer law requires.</source>
+        <translation>The button that leads to cancelling a contract online, as consumer law requires.</translation>
+    </message>
+    <message>
+        <source>Cancellation policy</source>
+        <translation>Cancellation policy</translation>
+    </message>
+    <message>
+        <source>Until when a booking can be cancelled free of charge, and the fees after that.</source>
+        <translation>Until when a booking can be cancelled free of charge, and the fees after that.</translation>
+    </message>
+    <message>
+        <source>Days</source>
+        <translation>Days</translation>
+    </message>
+    <message>
+        <source>Fee</source>
+        <translation>Fee</translation>
+    </message>
+    <message>
+        <source>Vehicle listing</source>
+        <translation>Vehicle listing</translation>
+    </message>
+    <message>
+        <source>A car or other vehicle for sale with make, model, year, mileage, fuel and price.</source>
+        <translation>A car or other vehicle for sale with make, model, year, mileage, fuel and price.</translation>
+    </message>
+    <message>
+        <source>Make</source>
+        <translation>Make</translation>
+    </message>
+    <message>
+        <source>Model</source>
+        <translation>Model</translation>
+    </message>
+    <message>
+        <source>Mileage in km</source>
+        <translation>Mileage in km</translation>
+    </message>
+    <message>
+        <source>Fuel</source>
+        <translation>Fuel</translation>
+    </message>
+    <message>
+        <source>Petrol</source>
+        <translation>Petrol</translation>
+    </message>
+    <message>
+        <source>Diesel</source>
+        <translation>Diesel</translation>
+    </message>
+    <message>
+        <source>Electric</source>
+        <translation>Electric</translation>
+    </message>
+    <message>
+        <source>Hybrid</source>
+        <translation>Hybrid</translation>
+    </message>
+    <message>
+        <source>LPG</source>
+        <translation>LPG</translation>
+    </message>
+    <message>
+        <source>Hydrogen</source>
+        <translation>Hydrogen</translation>
+    </message>
+    <message>
+        <source>Condition</source>
+        <translation>Condition</translation>
+    </message>
+    <message>
+        <source>New</source>
+        <translation>New</translation>
+    </message>
+    <message>
+        <source>Used</source>
+        <translation>Used</translation>
+    </message>
+    <message>
+        <source>Refurbished</source>
+        <translation>Refurbished</translation>
+    </message>
+    <message>
+        <source>Climate note on shipping</source>
+        <translation>Climate note on shipping</translation>
+    </message>
+    <message>
+        <source>A note on how the shop reduces or offsets the emissions of shipping, with a link to the details.</source>
+        <translation>A note on how the shop reduces or offsets the emissions of shipping, with a link to the details.</translation>
+    </message>
+    <message>
+        <source>Care instructions</source>
+        <translation>Care instructions</translation>
+    </message>
+    <message>
+        <source>How to wash, clean and look after a product.</source>
+        <translation>How to wash, clean and look after a product.</translation>
+    </message>
+    <message>
+        <source>Cashback offer</source>
+        <translation>Cashback offer</translation>
+    </message>
+    <message>
+        <source>Money back after a purchase, with the amount, deadline and terms.</source>
+        <translation>Money back after a purchase, with the amount, deadline and terms.</translation>
+    </message>
+    <message>
+        <source>Amount</source>
+        <translation>Amount</translation>
+    </message>
+    <message>
+        <source>Catalogue download</source>
+        <translation>Catalogue download</translation>
+    </message>
+    <message>
+        <source>A download of the product catalogue as a file, with format and size.</source>
+        <translation>A download of the product catalogue as a file, with format and size.</translation>
+    </message>
+    <message>
+        <source>File format</source>
+        <translation>File format</translation>
+    </message>
+    <message>
+        <source>File size</source>
+        <translation>File size</translation>
+    </message>
+    <message>
+        <source>Certifications</source>
+        <translation>Certifications</translation>
+    </message>
+    <message>
+        <source>The certifications and standards a company or product meets.</source>
+        <translation>The certifications and standards a company or product meets.</translation>
+    </message>
+    <message>
+        <source>Charity registration number</source>
+        <translation>Charity registration number</translation>
+    </message>
+    <message>
+        <source>The registration number of a charity and the register it is listed in.</source>
+        <translation>The registration number of a charity and the register it is listed in.</translation>
+    </message>
+    <message>
+        <source>Registration number</source>
+        <translation>Registration number</translation>
+    </message>
+    <message>
+        <source>Register</source>
+        <translation>Register</translation>
+    </message>
+    <message>
+        <source>Chat link</source>
+        <translation>Chat link</translation>
+    </message>
+    <message>
+        <source>A link inside a sentence that opens a chat on WhatsApp, Signal, Telegram or by text message, with no tracking script.</source>
+        <translation>A link inside a sentence that opens a chat on WhatsApp, Signal, Telegram or by text message, with no tracking script.</translation>
+    </message>
+    <message>
+        <source>Messaging service</source>
+        <translation>Messaging service</translation>
+    </message>
+    <message>
+        <source>WhatsApp</source>
+        <translation>WhatsApp</translation>
+    </message>
+    <message>
+        <source>Signal</source>
+        <translation>Signal</translation>
+    </message>
+    <message>
+        <source>Text message</source>
+        <translation>Text message</translation>
+    </message>
+    <message>
+        <source>Telegram</source>
+        <translation>Telegram</translation>
+    </message>
+    <message>
+        <source>Phone number with country code, digits only</source>
+        <translation>Phone number with country code, digits only</translation>
+    </message>
+    <message>
+        <source>User name</source>
+        <translation>User name</translation>
+    </message>
+    <message>
+        <source>Check-in and check-out times</source>
+        <translation>Check-in and check-out times</translation>
+    </message>
+    <message>
+        <source>When guests can check in and must check out.</source>
+        <translation>When guests can check in and must check out.</translation>
+    </message>
+    <message>
+        <source>Check-in from</source>
+        <translation>Check-in from</translation>
+    </message>
+    <message>
+        <source>Check-out until</source>
+        <translation>Check-out until</translation>
+    </message>
+    <message>
+        <source>Classified ad</source>
+        <translation>Classified ad</translation>
+    </message>
+    <message>
+        <source>A small ad with item, price, condition, location and contact.</source>
+        <translation>A small ad with item, price, condition, location and contact.</translation>
+    </message>
+    <message>
+        <source>Location</source>
+        <translation>Location</translation>
+    </message>
+    <message>
+        <source>Click and collect</source>
+        <translation>Click and collect</translation>
+    </message>
+    <message>
+        <source>Ordering online and collecting in a store, with how soon the order is ready.</source>
+        <translation>Ordering online and collecting in a store, with how soon the order is ready.</translation>
+    </message>
+    <message>
+        <source>Store</source>
+        <translation>Store</translation>
+    </message>
+    <message>
+        <source>Ready for pickup in</source>
+        <translation>Ready for pickup in</translation>
+    </message>
+    <message>
+        <source>Click to call</source>
+        <translation>Click to call</translation>
+    </message>
+    <message>
+        <source>A phone number inside a sentence that starts a call when tapped.</source>
+        <translation>A phone number inside a sentence that starts a call when tapped.</translation>
+    </message>
+    <message>
+        <source>Agent commission notice</source>
+        <translation>Agent commission notice</translation>
+    </message>
+    <message>
+        <source>The commission a buyer or tenant pays to the estate agent.</source>
+        <translation>The commission a buyer or tenant pays to the estate agent.</translation>
+    </message>
+    <message>
+        <source>Community invitation</source>
+        <translation>Community invitation</translation>
+    </message>
+    <message>
+        <source>An invitation to join a community, forum or group, with members and a link.</source>
+        <translation>An invitation to join a community, forum or group, with members and a link.</translation>
+    </message>
+    <message>
+        <source>Platform</source>
+        <translation>Platform</translation>
+    </message>
+    <message>
+        <source>Members</source>
+        <translation>Members</translation>
+    </message>
+    <message>
+        <source>Company boilerplate</source>
+        <translation>Company boilerplate</translation>
+    </message>
+    <message>
+        <source>The standard paragraph about the company at the end of a press release.</source>
+        <translation>The standard paragraph about the company at the end of a press release.</translation>
+    </message>
+    <message>
+        <source>Company</source>
+        <translation>Company</translation>
+    </message>
+    <message>
+        <source>Comparison award</source>
+        <translation>Comparison award</translation>
+    </message>
+    <message>
+        <source>An editorial award in a comparison, such as best overall or best value, inside a sentence.</source>
+        <translation>An editorial award in a comparison, such as best overall or best value, inside a sentence.</translation>
+    </message>
+    <message>
+        <source>Award</source>
+        <translation>Award</translation>
+    </message>
+    <message>
+        <source>Best overall</source>
+        <translation>Best overall</translation>
+    </message>
+    <message>
+        <source>Best value</source>
+        <translation>Best value</translation>
+    </message>
+    <message>
+        <source>Budget pick</source>
+        <translation>Budget pick</translation>
+    </message>
+    <message>
+        <source>Premium pick</source>
+        <translation>Premium pick</translation>
+    </message>
+    <message>
+        <source>Editors' choice</source>
+        <translation>Editors' choice</translation>
+    </message>
+    <message>
+        <source>Compatibility note</source>
+        <translation>Compatibility note</translation>
+    </message>
+    <message>
+        <source>Which models or devices a part or accessory fits, inside a sentence.</source>
+        <translation>Which models or devices a part or accessory fits, inside a sentence.</translation>
+    </message>
+    <message>
+        <source>Compatible with</source>
+        <translation>Compatible with</translation>
+    </message>
+    <message>
+        <source>Giveaway</source>
+        <translation>Giveaway</translation>
+    </message>
+    <message>
+        <source>A contest or sweepstakes with its prize, closing date and terms of participation.</source>
+        <translation>A contest or sweepstakes with its prize, closing date and terms of participation.</translation>
+    </message>
+    <message>
+        <source>Prize</source>
+        <translation>Prize</translation>
+    </message>
+    <message>
+        <source>Contract summary</source>
+        <translation>Contract summary</translation>
+    </message>
+    <message>
+        <source>The key terms of a contract before it is signed: price, term, notice period and renewal.</source>
+        <translation>The key terms of a contract before it is signed: price, term, notice period and renewal.</translation>
+    </message>
+    <message>
+        <source>Billing period</source>
+        <translation>Billing period</translation>
+    </message>
+    <message>
+        <source>per month</source>
+        <translation>per month</translation>
+    </message>
+    <message>
+        <source>per year</source>
+        <translation>per year</translation>
+    </message>
+    <message>
+        <source>per week</source>
+        <translation>per week</translation>
+    </message>
+    <message>
+        <source>per day</source>
+        <translation>per day</translation>
+    </message>
+    <message>
+        <source>one-time</source>
+        <translation>one-time</translation>
+    </message>
+    <message>
+        <source>Term in months</source>
+        <translation>Term in months</translation>
+    </message>
+    <message>
+        <source>Notice period</source>
+        <translation>Notice period</translation>
+    </message>
+    <message>
+        <source>Renews automatically</source>
+        <translation>Renews automatically</translation>
+    </message>
+    <message>
+        <source>Offer with countdown</source>
+        <translation>Offer with countdown</translation>
+    </message>
+    <message>
+        <source>A reduced price that is valid until a date, with the time left, such as an early bird offer.</source>
+        <translation>A reduced price that is valid until a date, with the time left, such as an early bird offer.</translation>
+    </message>
+    <message>
+        <source>Previous price</source>
+        <translation>Previous price</translation>
+    </message>
+    <message>
+        <source>Country of origin</source>
+        <translation>Country of origin</translation>
+    </message>
+    <message>
+        <source>Where a product was made, inside a sentence.</source>
+        <translation>Where a product was made, inside a sentence.</translation>
+    </message>
+    <message>
+        <source>Country</source>
+        <translation>Country</translation>
+    </message>
+    <message>
+        <source>Coupon</source>
+        <translation>Coupon</translation>
+    </message>
+    <message>
+        <source>A discount code the reader can copy, with what it gives and until when it is valid.</source>
+        <translation>A discount code the reader can copy, with what it gives and until when it is valid.</translation>
+    </message>
+    <message>
+        <source>Code</source>
+        <translation>Code</translation>
+    </message>
+    <message>
+        <source>Discount in percent</source>
+        <translation>Discount in percent</translation>
+    </message>
+    <message>
+        <source>Valid until</source>
+        <translation>Valid until</translation>
+    </message>
+    <message>
+        <source>Coupon collection</source>
+        <translation>Coupon collection</translation>
+    </message>
+    <message>
+        <source>Several coupons shown together.</source>
+        <translation>Several coupons shown together.</translation>
+    </message>
+    <message>
+        <source>Course offer</source>
+        <translation>Course offer</translation>
+    </message>
+    <message>
+        <source>A course with start date, length, level, free seats, price and a link to enrol.</source>
+        <translation>A course with start date, length, level, free seats, price and a link to enrol.</translation>
+    </message>
+    <message>
+        <source>Organizer</source>
+        <translation>Organizer</translation>
+    </message>
+    <message>
+        <source>Start</source>
+        <translation>Start</translation>
+    </message>
+    <message>
+        <source>Level</source>
+        <translation>Level</translation>
+    </message>
+    <message>
+        <source>Beginner</source>
+        <translation>Beginner</translation>
+    </message>
+    <message>
+        <source>Intermediate</source>
+        <translation>Intermediate</translation>
+    </message>
+    <message>
+        <source>Advanced</source>
+        <translation>Advanced</translation>
+    </message>
+    <message>
+        <source>Seats available</source>
+        <translation>Seats available</translation>
+    </message>
+    <message>
+        <source>Related products</source>
+        <translation>Related products</translation>
+    </message>
+    <message>
+        <source>Products that go with the one shown, such as accessories.</source>
+        <translation>Products that go with the one shown, such as accessories.</translation>
+    </message>
+    <message>
+        <source>Crowdfunding reward</source>
+        <translation>Crowdfunding reward</translation>
+    </message>
+    <message>
+        <source>A reward tier of a crowdfunding campaign with pledge, estimated delivery, backers and items left.</source>
+        <translation>A reward tier of a crowdfunding campaign with pledge, estimated delivery, backers and items left.</translation>
+    </message>
+    <message>
+        <source>Pledge amount</source>
+        <translation>Pledge amount</translation>
+    </message>
+    <message>
+        <source>Backers</source>
+        <translation>Backers</translation>
+    </message>
+    <message>
+        <source>Items left</source>
+        <translation>Items left</translation>
+    </message>
+    <message>
+        <source>Call to action</source>
+        <translation>Call to action</translation>
+    </message>
+    <message>
+        <source>A headline with a short text and one or two buttons that ask the reader to act.</source>
+        <translation>A headline with a short text and one or two buttons that ask the reader to act.</translation>
+    </message>
+    <message>
+        <source>Headline</source>
+        <translation>Headline</translation>
+    </message>
+    <message>
+        <source>Color</source>
+        <translation>Color</translation>
+    </message>
+    <message>
+        <source>Call to action banner</source>
+        <translation>Call to action banner</translation>
+    </message>
+    <message>
+        <source>A wide banner that promotes a campaign, product or page, with image and button.</source>
+        <translation>A wide banner that promotes a campaign, product or page, with image and button.</translation>
+    </message>
+    <message>
+        <source>Subtitle</source>
+        <translation>Subtitle</translation>
+    </message>
+    <message>
+        <source>Call to action button</source>
+        <translation>Call to action button</translation>
+    </message>
+    <message>
+        <source>A single prominent button that links to the next step.</source>
+        <translation>A single prominent button that links to the next step.</translation>
+    </message>
+    <message>
+        <source>Emphasis</source>
+        <translation>Emphasis</translation>
+    </message>
+    <message>
+        <source>Primary</source>
+        <translation>Primary</translation>
+    </message>
+    <message>
+        <source>Secondary</source>
+        <translation>Secondary</translation>
+    </message>
+    <message>
+        <source>Outline</source>
+        <translation>Outline</translation>
+    </message>
+    <message>
+        <source>Size</source>
+        <translation>Size</translation>
+    </message>
+    <message>
+        <source>Medium</source>
+        <translation>Medium</translation>
+    </message>
+    <message>
+        <source>Small</source>
+        <translation>Small</translation>
+    </message>
+    <message>
+        <source>Large</source>
+        <translation>Large</translation>
+    </message>
+    <message>
+        <source>Currency notice</source>
+        <translation>Currency notice</translation>
+    </message>
+    <message>
+        <source>A note that prices are shown in one currency and charged in another.</source>
+        <translation>A note that prices are shown in one currency and charged in another.</translation>
+    </message>
+    <message>
+        <source>Feedback prompt</source>
+        <translation>Feedback prompt</translation>
+    </message>
+    <message>
+        <source>A short question such as "Was this helpful?" with a yes and a no link.</source>
+        <translation>A short question such as "Was this helpful?" with a yes and a no link.</translation>
+    </message>
+    <message>
+        <source>Question</source>
+        <translation>Question</translation>
+    </message>
+    <message>
+        <source>Address for yes</source>
+        <translation>Address for yes</translation>
+    </message>
+    <message>
+        <source>Address for no</source>
+        <translation>Address for no</translation>
+    </message>
+    <message>
+        <source>Customer logos</source>
+        <translation>Customer logos</translation>
+    </message>
+    <message>
+        <source>A row of logos of customers or clients.</source>
+        <translation>A row of logos of customers or clients.</translation>
+    </message>
+    <message>
+        <source>Customer review</source>
+        <translation>Customer review</translation>
+    </message>
+    <message>
+        <source>A review of a product or service by a customer, with rating, author and date.</source>
+        <translation>A review of a product or service by a customer, with rating, author and date.</translation>
+    </message>
+    <message>
+        <source>Rating out of 5</source>
+        <translation>Rating out of 5</translation>
+    </message>
+    <message>
+        <source>Author</source>
+        <translation>Author</translation>
+    </message>
+    <message>
+        <source>Reviewed product</source>
+        <translation>Reviewed product</translation>
+    </message>
+    <message>
+        <source>Case study teaser</source>
+        <translation>Case study teaser</translation>
+    </message>
+    <message>
+        <source>A short teaser of a customer success story with the key result and a link to the full story.</source>
+        <translation>A short teaser of a customer success story with the key result and a link to the full story.</translation>
+    </message>
+    <message>
+        <source>Key result</source>
+        <translation>Key result</translation>
+    </message>
+    <message>
+        <source>Daily special</source>
+        <translation>Daily special</translation>
+    </message>
+    <message>
+        <source>The dish or offer of the day of a restaurant or café.</source>
+        <translation>The dish or offer of the day of a restaurant or café.</translation>
+    </message>
+    <message>
+        <source>Hazard warning</source>
+        <translation>Hazard warning</translation>
+    </message>
+    <message>
+        <source>The signal word and hazard statements of a dangerous product.</source>
+        <translation>The signal word and hazard statements of a dangerous product.</translation>
+    </message>
+    <message>
+        <source>Signal word</source>
+        <translation>Signal word</translation>
+    </message>
+    <message>
+        <source>Deal box</source>
+        <translation>Deal box</translation>
+    </message>
+    <message>
+        <source>A special offer with its price, validity, terms and a link to it.</source>
+        <translation>A special offer with its price, validity, terms and a link to it.</translation>
+    </message>
+    <message>
+        <source>Delivery area</source>
+        <translation>Delivery area</translation>
+    </message>
+    <message>
+        <source>Where the shop delivers, inside a notice.</source>
+        <translation>Where the shop delivers, inside a notice.</translation>
+    </message>
+    <message>
+        <source>Region</source>
+        <translation>Region</translation>
+    </message>
+    <message>
+        <source>Delivery estimate</source>
+        <translation>Delivery estimate</translation>
+    </message>
+    <message>
+        <source>The expected delivery time in working days inside a sentence.</source>
+        <translation>The expected delivery time in working days inside a sentence.</translation>
+    </message>
+    <message>
+        <source>Fewest days</source>
+        <translation>Fewest days</translation>
+    </message>
+    <message>
+        <source>Most days</source>
+        <translation>Most days</translation>
+    </message>
+    <message>
+        <source>Delivery options</source>
+        <translation>Delivery options</translation>
+    </message>
+    <message>
+        <source>The ways a reader can receive an order, such as delivery, express or pickup.</source>
+        <translation>The ways a reader can receive an order, such as delivery, express or pickup.</translation>
+    </message>
+    <message>
+        <source>Demo request</source>
+        <translation>Demo request</translation>
+    </message>
+    <message>
+        <source>An invitation to request a product demonstration, with a link to the request form.</source>
+        <translation>An invitation to request a product demonstration, with a link to the request form.</translation>
+    </message>
+    <message>
+        <source>Deposit return note</source>
+        <translation>Deposit return note</translation>
+    </message>
+    <message>
+        <source>The deposit charged on bottles or containers, refunded on return.</source>
+        <translation>The deposit charged on bottles or containers, refunded on return.</translation>
+    </message>
+    <message>
+        <source>Digital download</source>
+        <translation>Digital download</translation>
+    </message>
+    <message>
+        <source>A digital product such as an e-book or software, with format, file size, price and download link.</source>
+        <translation>A digital product such as an e-book or software, with format, file size, price and download link.</translation>
+    </message>
+    <message>
+        <source>Discount badge</source>
+        <translation>Discount badge</translation>
+    </message>
+    <message>
+        <source>A discount in percent, such as minus 20 percent, inside a sentence or on a product.</source>
+        <translation>A discount in percent, such as minus 20 percent, inside a sentence or on a product.</translation>
+    </message>
+    <message>
+        <source>Donate button</source>
+        <translation>Donate button</translation>
+    </message>
+    <message>
+        <source>A button that leads to the donation page.</source>
+        <translation>A button that leads to the donation page.</translation>
+    </message>
+    <message>
+        <source>Donation amounts</source>
+        <translation>Donation amounts</translation>
+    </message>
+    <message>
+        <source>Preset donation amounts the reader picks, each a link to the donation page with that amount.</source>
+        <translation>Preset donation amounts the reader picks, each a link to the donation page with that amount.</translation>
+    </message>
+    <message>
+        <source>Amounts (separated by ;)</source>
+        <translation>Amounts (separated by ;)</translation>
+    </message>
+    <message>
+        <source>Fundraising goal</source>
+        <translation>Fundraising goal</translation>
+    </message>
+    <message>
+        <source>A fundraising goal with the amount raised so far as a progress bar and a link to give.</source>
+        <translation>A fundraising goal with the amount raised so far as a progress bar and a link to give.</translation>
+    </message>
+    <message>
+        <source>Goal</source>
+        <translation>Goal</translation>
+    </message>
+    <message>
+        <source>Raised so far</source>
+        <translation>Raised so far</translation>
+    </message>
+    <message>
+        <source>Duties and customs note</source>
+        <translation>Duties and customs note</translation>
+    </message>
+    <message>
+        <source>A note on import duties and taxes for orders shipped abroad.</source>
+        <translation>A note on import duties and taxes for orders shipped abroad.</translation>
+    </message>
+    <message>
+        <source>Editorial rating</source>
+        <translation>Editorial rating</translation>
+    </message>
+    <message>
+        <source>The rating of a product by the editors, with an overall score and room for criteria.</source>
+        <translation>The rating of a product by the editors, with an overall score and room for criteria.</translation>
+    </message>
+    <message>
+        <source>E-mail preheader</source>
+        <translation>E-mail preheader</translation>
+    </message>
+    <message>
+        <source>The hidden preview text of a newsletter that mail programs show after the subject.</source>
+        <translation>The hidden preview text of a newsletter that mail programs show after the subject.</translation>
+    </message>
+    <message>
+        <source>E-mail this page</source>
+        <translation>E-mail this page</translation>
+    </message>
+    <message>
+        <source>A link inside a sentence that opens a new e-mail with the address of the page.</source>
+        <translation>A link inside a sentence that opens a new e-mail with the address of the page.</translation>
+    </message>
+    <message>
+        <source>Text to share</source>
+        <translation>Text to share</translation>
+    </message>
+    <message>
+        <source>View in browser link</source>
+        <translation>View in browser link</translation>
+    </message>
+    <message>
+        <source>The link at the top of a newsletter to its web version.</source>
+        <translation>The link at the top of a newsletter to its web version.</translation>
+    </message>
+    <message>
+        <source>Embargo notice</source>
+        <translation>Embargo notice</translation>
+    </message>
+    <message>
+        <source>A notice that a press release may not be published before a date.</source>
+        <translation>A notice that a press release may not be published before a date.</translation>
+    </message>
+    <message>
+        <source>Time</source>
+        <translation>Time</translation>
+    </message>
+    <message>
+        <source>Endorsement</source>
+        <translation>Endorsement</translation>
+    </message>
+    <message>
+        <source>A recommendation by an expert or known person, with photo and role.</source>
+        <translation>A recommendation by an expert or known person, with photo and role.</translation>
+    </message>
+    <message>
+        <source>Quote</source>
+        <translation>Quote</translation>
+    </message>
+    <message>
+        <source>Job title</source>
+        <translation>Job title</translation>
+    </message>
+    <message>
+        <source>Energy performance certificate</source>
+        <translation>Energy performance certificate</translation>
+    </message>
+    <message>
+        <source>The energy performance of a building as real estate ads must state: class, demand and certificate type.</source>
+        <translation>The energy performance of a building as real estate ads must state: class, demand and certificate type.</translation>
+    </message>
+    <message>
+        <source>Energy class of the building</source>
+        <translation>Energy class of the building</translation>
+    </message>
+    <message>
+        <source>A+</source>
+        <translation>A+</translation>
+    </message>
+    <message>
+        <source>A</source>
+        <translation>A</translation>
+    </message>
+    <message>
+        <source>B</source>
+        <translation>B</translation>
+    </message>
+    <message>
+        <source>C</source>
+        <translation>C</translation>
+    </message>
+    <message>
+        <source>D</source>
+        <translation>D</translation>
+    </message>
+    <message>
+        <source>E</source>
+        <translation>E</translation>
+    </message>
+    <message>
+        <source>F</source>
+        <translation>F</translation>
+    </message>
+    <message>
+        <source>G</source>
+        <translation>G</translation>
+    </message>
+    <message>
+        <source>H</source>
+        <translation>H</translation>
+    </message>
+    <message>
+        <source>Energy demand in kWh/(m²·a)</source>
+        <translation>Energy demand in kWh/(m²·a)</translation>
+    </message>
+    <message>
+        <source>Energy label</source>
+        <translation>Energy label</translation>
+    </message>
+    <message>
+        <source>The EU energy efficiency class of a product with a link to the product data sheet.</source>
+        <translation>The EU energy efficiency class of a product with a link to the product data sheet.</translation>
+    </message>
+    <message>
+        <source>Energy efficiency class</source>
+        <translation>Energy efficiency class</translation>
+    </message>
+    <message>
+        <source>Event promotion</source>
+        <translation>Event promotion</translation>
+    </message>
+    <message>
+        <source>A promotion of an event with date, place, image and a link to it.</source>
+        <translation>A promotion of an event with date, place, image and a link to it.</translation>
+    </message>
+    <message>
+        <source>Ticket offer</source>
+        <translation>Ticket offer</translation>
+    </message>
+    <message>
+        <source>Tickets for an event with date, place, price, availability and a link to buy.</source>
+        <translation>Tickets for an event with date, place, price, availability and a link to buy.</translation>
+    </message>
+    <message>
+        <source>Availability</source>
+        <translation>Availability</translation>
+    </message>
+    <message>
+        <source>In stock</source>
+        <translation>In stock</translation>
+    </message>
+    <message>
+        <source>Out of stock</source>
+        <translation>Out of stock</translation>
+    </message>
+    <message>
+        <source>Available for pre-order</source>
+        <translation>Available for pre-order</translation>
+    </message>
+    <message>
+        <source>Available on back order</source>
+        <translation>Available on back order</translation>
+    </message>
+    <message>
+        <source>Limited availability</source>
+        <translation>Limited availability</translation>
+    </message>
+    <message>
+        <source>Discontinued</source>
+        <translation>Discontinued</translation>
+    </message>
+    <message>
+        <source>Rating platform badge</source>
+        <translation>Rating platform badge</translation>
+    </message>
+    <message>
+        <source>The rating on a review platform, as text with a link, without a widget of the platform.</source>
+        <translation>The rating on a review platform, as text with a link, without a widget of the platform.</translation>
+    </message>
+    <message>
+        <source>Number of reviews</source>
+        <translation>Number of reviews</translation>
+    </message>
+    <message>
+        <source>Feature comparison</source>
+        <translation>Feature comparison</translation>
+    </message>
+    <message>
+        <source>Two options side by side, such as us and them, each with a name and a short text.</source>
+        <translation>Two options side by side, such as us and them, each with a name and a short text.</translation>
+    </message>
+    <message>
+        <source>First option</source>
+        <translation>First option</translation>
+    </message>
+    <message>
+        <source>Text of the first option</source>
+        <translation>Text of the first option</translation>
+    </message>
+    <message>
+        <source>Second option</source>
+        <translation>Second option</translation>
+    </message>
+    <message>
+        <source>Text of the second option</source>
+        <translation>Text of the second option</translation>
+    </message>
+    <message>
+        <source>Product highlight</source>
+        <translation>Product highlight</translation>
+    </message>
+    <message>
+        <source>One outstanding feature of a product with image and text.</source>
+        <translation>One outstanding feature of a product with image and text.</translation>
+    </message>
+    <message>
+        <source>Financing offer</source>
+        <translation>Financing offer</translation>
+    </message>
+    <message>
+        <source>A financing offer with annual percentage rate, interest rate, term and the legal example.</source>
+        <translation>A financing offer with annual percentage rate, interest rate, term and the legal example.</translation>
+    </message>
+    <message>
+        <source>Annual percentage rate</source>
+        <translation>Annual percentage rate</translation>
+    </message>
+    <message>
+        <source>Interest rate in percent</source>
+        <translation>Interest rate in percent</translation>
+    </message>
+    <message>
+        <source>Flash sale countdown</source>
+        <translation>Flash sale countdown</translation>
+    </message>
+    <message>
+        <source>The time left until a sale ends, with the end date shown without JavaScript.</source>
+        <translation>The time left until a sale ends, with the end date shown without JavaScript.</translation>
+    </message>
+    <message>
+        <source>Food business operator</source>
+        <translation>Food business operator</translation>
+    </message>
+    <message>
+        <source>The name and address of the business responsible for a food, as food labelling rules require.</source>
+        <translation>The name and address of the business responsible for a food, as food labelling rules require.</translation>
+    </message>
+    <message>
+        <source>Responsible business</source>
+        <translation>Responsible business</translation>
+    </message>
+    <message>
+        <source>Address</source>
+        <translation>Address</translation>
+    </message>
+    <message>
+        <source>Forward to a friend</source>
+        <translation>Forward to a friend</translation>
+    </message>
+    <message>
+        <source>A link in a newsletter that lets the reader recommend it to someone else.</source>
+        <translation>A link in a newsletter that lets the reader recommend it to someone else.</translation>
+    </message>
+    <message>
+        <source>Free gift offer</source>
+        <translation>Free gift offer</translation>
+    </message>
+    <message>
+        <source>A free gift with an order, from a minimum order value.</source>
+        <translation>A free gift with an order, from a minimum order value.</translation>
+    </message>
+    <message>
+        <source>Minimum order value</source>
+        <translation>Minimum order value</translation>
+    </message>
+    <message>
+        <source>Free shipping bar</source>
+        <translation>Free shipping bar</translation>
+    </message>
+    <message>
+        <source>A bar that tells the reader shipping is free from a given order value.</source>
+        <translation>A bar that tells the reader shipping is free from a given order value.</translation>
+    </message>
+    <message>
+        <source>Free from order value</source>
+        <translation>Free from order value</translation>
+    </message>
+    <message>
+        <source>Gift card</source>
+        <translation>Gift card</translation>
+    </message>
+    <message>
+        <source>A gift card offer with its value range, image and a link to buy it.</source>
+        <translation>A gift card offer with its value range, image and a link to buy it.</translation>
+    </message>
+    <message>
+        <source>Price from</source>
+        <translation>Price from</translation>
+    </message>
+    <message>
+        <source>Price up to</source>
+        <translation>Price up to</translation>
+    </message>
+    <message>
+        <source>Gift option</source>
+        <translation>Gift option</translation>
+    </message>
+    <message>
+        <source>A note that an order can be gift wrapped or sent with a message, and what it costs.</source>
+        <translation>A note that an order can be gift wrapped or sent with a message, and what it costs.</translation>
+    </message>
+    <message>
+        <source>Money-back guarantee</source>
+        <translation>Money-back guarantee</translation>
+    </message>
+    <message>
+        <source>A money-back guarantee for a number of days, with a link to its terms.</source>
+        <translation>A money-back guarantee for a number of days, with a link to its terms.</translation>
+    </message>
+    <message>
+        <source>Happy hour</source>
+        <translation>Happy hour</translation>
+    </message>
+    <message>
+        <source>A daily time with lower prices, with the times and the discount.</source>
+        <translation>A daily time with lower prices, with the times and the discount.</translation>
+    </message>
+    <message>
+        <source>Campaign hashtag</source>
+        <translation>Campaign hashtag</translation>
+    </message>
+    <message>
+        <source>The hashtag of a campaign inside a sentence, optionally linked.</source>
+        <translation>The hashtag of a campaign inside a sentence, optionally linked.</translation>
+    </message>
+    <message>
+        <source>Hashtag</source>
+        <translation>Hashtag</translation>
+    </message>
+    <message>
+        <source>Holiday closure notice</source>
+        <translation>Holiday closure notice</translation>
+    </message>
+    <message>
+        <source>A notice that the shop or store is closed from one date to another.</source>
+        <translation>A notice that the shop or store is closed from one date to another.</translation>
+    </message>
+    <message>
+        <source>End</source>
+        <translation>End</translation>
+    </message>
+    <message>
+        <source>Donation impact</source>
+        <translation>Donation impact</translation>
+    </message>
+    <message>
+        <source>What a donation of a given amount achieves.</source>
+        <translation>What a donation of a given amount achieves.</translation>
+    </message>
+    <message>
+        <source>What it achieves</source>
+        <translation>What it achieves</translation>
+    </message>
+    <message>
+        <source>Ingredients</source>
+        <translation>Ingredients</translation>
+    </message>
+    <message>
+        <source>The list of ingredients of a food or cosmetic product.</source>
+        <translation>The list of ingredients of a food or cosmetic product.</translation>
+    </message>
+    <message>
+        <source>Installment price</source>
+        <translation>Installment price</translation>
+    </message>
+    <message>
+        <source>A price paid in monthly installments, inside a sentence.</source>
+        <translation>A price paid in monthly installments, inside a sentence.</translation>
+    </message>
+    <message>
+        <source>Number of installments</source>
+        <translation>Number of installments</translation>
+    </message>
+    <message>
+        <source>Insurance offer</source>
+        <translation>Insurance offer</translation>
+    </message>
+    <message>
+        <source>An insurance added to a purchase, such as device or travel insurance, with provider and price.</source>
+        <translation>An insurance added to a purchase, such as device or travel insurance, with provider and price.</translation>
+    </message>
+    <message>
+        <source>Provider</source>
+        <translation>Provider</translation>
+    </message>
+    <message>
+        <source>Integrations</source>
+        <translation>Integrations</translation>
+    </message>
+    <message>
+        <source>The tools and services a product works with.</source>
+        <translation>The tools and services a product works with.</translation>
+    </message>
+    <message>
+        <source>Number of integrations</source>
+        <translation>Number of integrations</translation>
+    </message>
+    <message>
+        <source>Launch countdown</source>
+        <translation>Launch countdown</translation>
+    </message>
+    <message>
+        <source>The time left until a product or service launches, with a link to be notified.</source>
+        <translation>The time left until a product or service launches, with a link to be notified.</translation>
+    </message>
+    <message>
+        <source>Lead magnet</source>
+        <translation>Lead magnet</translation>
+    </message>
+    <message>
+        <source>A free download such as a guide or checklist that the reader gets in exchange for signing up.</source>
+        <translation>A free download such as a guide or checklist that the reader gets in exchange for signing up.</translation>
+    </message>
+    <message>
+        <source>License key</source>
+        <translation>License key</translation>
+    </message>
+    <message>
+        <source>A software license key the customer can copy, with the product and version.</source>
+        <translation>A software license key the customer can copy, with the product and version.</translation>
+    </message>
+    <message>
+        <source>Version</source>
+        <translation>Version</translation>
+    </message>
+    <message>
+        <source>Limited edition</source>
+        <translation>Limited edition</translation>
+    </message>
+    <message>
+        <source>A product made in a limited number, with the edition size and the items left.</source>
+        <translation>A product made in a limited number, with the edition size and the items left.</translation>
+    </message>
+    <message>
+        <source>Edition size</source>
+        <translation>Edition size</translation>
+    </message>
+    <message>
+        <source>Low stock notice</source>
+        <translation>Low stock notice</translation>
+    </message>
+    <message>
+        <source>How many items of a product are left.</source>
+        <translation>How many items of a product are left.</translation>
+    </message>
+    <message>
+        <source>Loan payment calculator</source>
+        <translation>Loan payment calculator</translation>
+    </message>
+    <message>
+        <source>A calculator for the monthly payment of a loan.</source>
+        <translation>A calculator for the monthly payment of a loan.</translation>
+    </message>
+    <message>
+        <source>Lowest previous price</source>
+        <translation>Lowest previous price</translation>
+    </message>
+    <message>
+        <source>The lowest price of the last 30 days before a price reduction, as EU price rules require.</source>
+        <translation>The lowest price of the last 30 days before a price reduction, as EU price rules require.</translation>
+    </message>
+    <message>
+        <source>Loyalty points</source>
+        <translation>Loyalty points</translation>
+    </message>
+    <message>
+        <source>How many loyalty points a purchase earns, inside a sentence.</source>
+        <translation>How many loyalty points a purchase earns, inside a sentence.</translation>
+    </message>
+    <message>
+        <source>Points</source>
+        <translation>Points</translation>
+    </message>
+    <message>
+        <source>Loyalty program</source>
+        <translation>Loyalty program</translation>
+    </message>
+    <message>
+        <source>A loyalty program with its benefits and a link to join.</source>
+        <translation>A loyalty program with its benefits and a link to join.</translation>
+    </message>
+    <message>
+        <source>Loyalty tier</source>
+        <translation>Loyalty tier</translation>
+    </message>
+    <message>
+        <source>A tier of a loyalty program with its benefits.</source>
+        <translation>A tier of a loyalty program with its benefits.</translation>
+    </message>
+    <message>
+        <source>Tier</source>
+        <translation>Tier</translation>
+    </message>
+    <message>
+        <source>Bronze</source>
+        <translation>Bronze</translation>
+    </message>
+    <message>
+        <source>Silver</source>
+        <translation>Silver</translation>
+    </message>
+    <message>
+        <source>Gold</source>
+        <translation>Gold</translation>
+    </message>
+    <message>
+        <source>Platinum</source>
+        <translation>Platinum</translation>
+    </message>
+    <message>
+        <source>Marketing consent notice</source>
+        <translation>Marketing consent notice</translation>
+    </message>
+    <message>
+        <source>The consent text next to a sign-up form: what the reader agrees to and how to withdraw consent.</source>
+        <translation>The consent text next to a sign-up form: what the reader agrees to and how to withdraw consent.</translation>
+    </message>
+    <message>
+        <source>Marketplace notice</source>
+        <translation>Marketplace notice</translation>
+    </message>
+    <message>
+        <source>A notice that an item is sold and shipped by another seller, not by the shop itself.</source>
+        <translation>A notice that an item is sold and shipped by another seller, not by the shop itself.</translation>
+    </message>
+    <message>
+        <source>Matching gift</source>
+        <translation>Matching gift</translation>
+    </message>
+    <message>
+        <source>A campaign in which a sponsor doubles every donation until a date or amount.</source>
+        <translation>A campaign in which a sponsor doubles every donation until a date or amount.</translation>
+    </message>
+    <message>
+        <source>Press kit</source>
+        <translation>Press kit</translation>
+    </message>
+    <message>
+        <source>A download of logos, photos and facts for journalists.</source>
+        <translation>A download of logos, photos and facts for journalists.</translation>
+    </message>
+    <message>
+        <source>Member price</source>
+        <translation>Member price</translation>
+    </message>
+    <message>
+        <source>A members-only price inside a sentence, with a link to join.</source>
+        <translation>A members-only price inside a sentence, with a link to join.</translation>
+    </message>
+    <message>
+        <source>Membership invitation</source>
+        <translation>Membership invitation</translation>
+    </message>
+    <message>
+        <source>An invitation to become a member, with the price and the benefits.</source>
+        <translation>An invitation to become a member, with the price and the benefits.</translation>
+    </message>
+    <message>
+        <source>Menu item</source>
+        <translation>Menu item</translation>
+    </message>
+    <message>
+        <source>A dish or drink on a menu with its price, description and allergens.</source>
+        <translation>A dish or drink on a menu with its price, description and allergens.</translation>
+    </message>
+    <message>
+        <source>The minimum order value of the shop inside a sentence.</source>
+        <translation>The minimum order value of the shop inside a sentence.</translation>
+    </message>
+    <message>
+        <source>Mortgage calculator</source>
+        <translation>Mortgage calculator</translation>
+    </message>
+    <message>
+        <source>A calculator for the monthly payment of a mortgage from price, deposit, rate and years.</source>
+        <translation>A calculator for the monthly payment of a mortgage from price, deposit, rate and years.</translation>
+    </message>
+    <message>
+        <source>Deposit</source>
+        <translation>Deposit</translation>
+    </message>
+    <message>
+        <source>Years</source>
+        <translation>Years</translation>
+    </message>
+    <message>
+        <source>Newsletter signup</source>
+        <translation>Newsletter signup</translation>
+    </message>
+    <message>
+        <source>A sign-up form for a newsletter of the site, with a link to the full form in e-mail.</source>
+        <translation>A sign-up form for a newsletter of the site, with a link to the full form in e-mail.</translation>
+    </message>
+    <message>
+        <source>Newsletter list ID</source>
+        <translation>Newsletter list ID</translation>
+    </message>
+    <message>
+        <source>Net promoter score</source>
+        <translation>Net promoter score</translation>
+    </message>
+    <message>
+        <source>The net promoter score of a company with the number of responses and the date.</source>
+        <translation>The net promoter score of a company with the number of responses and the date.</translation>
+    </message>
+    <message>
+        <source>Score</source>
+        <translation>Score</translation>
+    </message>
+    <message>
+        <source>Responses</source>
+        <translation>Responses</translation>
+    </message>
+    <message>
+        <source>Nutrition facts</source>
+        <translation>Nutrition facts</translation>
+    </message>
+    <message>
+        <source>The nutrition values of a food per 100 g or per serving.</source>
+        <translation>The nutrition values of a food per 100 g or per serving.</translation>
+    </message>
+    <message>
+        <source>Serving size</source>
+        <translation>Serving size</translation>
+    </message>
+    <message>
+        <source>Energy in kcal</source>
+        <translation>Energy in kcal</translation>
+    </message>
+    <message>
+        <source>Fat in g</source>
+        <translation>Fat in g</translation>
+    </message>
+    <message>
+        <source>Carbohydrates in g</source>
+        <translation>Carbohydrates in g</translation>
+    </message>
+    <message>
+        <source>Sugar in g</source>
+        <translation>Sugar in g</translation>
+    </message>
+    <message>
+        <source>Protein in g</source>
+        <translation>Protein in g</translation>
+    </message>
+    <message>
+        <source>Salt in g</source>
+        <translation>Salt in g</translation>
+    </message>
+    <message>
+        <source>Open house</source>
+        <translation>Open house</translation>
+    </message>
+    <message>
+        <source>A viewing date of a property with time, address and a link to register.</source>
+        <translation>A viewing date of a property with time, address and a link to register.</translation>
+    </message>
+    <message>
+        <source>Order deadline notice</source>
+        <translation>Order deadline notice</translation>
+    </message>
+    <message>
+        <source>The last day to order for delivery before a holiday or date.</source>
+        <translation>The last day to order for delivery before a holiday or date.</translation>
+    </message>
+    <message>
+        <source>Order tracking link</source>
+        <translation>Order tracking link</translation>
+    </message>
+    <message>
+        <source>A link to track an order or parcel.</source>
+        <translation>A link to track an order or parcel.</translation>
+    </message>
+    <message>
+        <source>Packaging information</source>
+        <translation>Packaging information</translation>
+    </message>
+    <message>
+        <source>What a product is packed in and how to dispose of the packaging.</source>
+        <translation>What a product is packed in and how to dispose of the packaging.</translation>
+    </message>
+    <message>
+        <source>Composition</source>
+        <translation>Composition</translation>
+    </message>
+    <message>
+        <source>Partner badge</source>
+        <translation>Partner badge</translation>
+    </message>
+    <message>
+        <source>A badge that shows an official partnership and its level.</source>
+        <translation>A badge that shows an official partnership and its level.</translation>
+    </message>
+    <message>
+        <source>Partner</source>
+        <translation>Partner</translation>
+    </message>
+    <message>
+        <source>Pay later notice</source>
+        <translation>Pay later notice</translation>
+    </message>
+    <message>
+        <source>A note that the reader can pay within a number of days, with the provider and terms.</source>
+        <translation>A note that the reader can pay within a number of days, with the provider and terms.</translation>
+    </message>
+    <message>
+        <source>Payment methods</source>
+        <translation>Payment methods</translation>
+    </message>
+    <message>
+        <source>The payment methods the shop accepts, as a list of names.</source>
+        <translation>The payment methods the shop accepts, as a list of names.</translation>
+    </message>
+    <message>
+        <source>Payment methods (separated by ;)</source>
+        <translation>Payment methods (separated by ;)</translation>
+    </message>
+    <message>
+        <source>Members-only content notice</source>
+        <translation>Members-only content notice</translation>
+    </message>
+    <message>
+        <source>A notice that the rest of a text is for subscribers, with links to subscribe and sign in.</source>
+        <translation>A notice that the rest of a text is for subscribers, with links to subscribe and sign in.</translation>
+    </message>
+    <message>
+        <source>Plan comparison</source>
+        <translation>Plan comparison</translation>
+    </message>
+    <message>
+        <source>A table that compares the features of plans, row by row.</source>
+        <translation>A table that compares the features of plans, row by row.</translation>
+    </message>
+    <message>
+        <source>Plan feature</source>
+        <translation>Plan feature</translation>
+    </message>
+    <message>
+        <source>One feature of a plan, marked as included or not included.</source>
+        <translation>One feature of a plan, marked as included or not included.</translation>
+    </message>
+    <message>
+        <source>Included</source>
+        <translation>Included</translation>
+    </message>
+    <message>
+        <source>Pre-order notice</source>
+        <translation>Pre-order notice</translation>
+    </message>
+    <message>
+        <source>A product that can be pre-ordered, with its release date and price.</source>
+        <translation>A product that can be pre-ordered, with its release date and price.</translation>
+    </message>
+    <message>
+        <source>Pre-sale access</source>
+        <translation>Pre-sale access</translation>
+    </message>
+    <message>
+        <source>Early access to a sale or tickets for members, with the start date and an access code.</source>
+        <translation>Early access to a sale or tickets for members, with the start date and an access code.</translation>
+    </message>
+    <message>
+        <source>Press contact</source>
+        <translation>Press contact</translation>
+    </message>
+    <message>
+        <source>The contact for journalists: name, phone and e-mail.</source>
+        <translation>The contact for journalists: name, phone and e-mail.</translation>
+    </message>
+    <message>
+        <source>Press quote</source>
+        <translation>Press quote</translation>
+    </message>
+    <message>
+        <source>A quote from a newspaper, magazine or review site, with source and link.</source>
+        <translation>A quote from a newspaper, magazine or review site, with source and link.</translation>
+    </message>
+    <message>
+        <source>Source</source>
+        <translation>Source</translation>
+    </message>
+    <message>
+        <source>Price change notice</source>
+        <translation>Price change notice</translation>
+    </message>
+    <message>
+        <source>A notice that prices change on a date, with a link to the details.</source>
+        <translation>A notice that prices change on a date, with a link to the details.</translation>
+    </message>
+    <message>
+        <source>Price disclaimer</source>
+        <translation>Price disclaimer</translation>
+    </message>
+    <message>
+        <source>A note that prices may have changed since a date, as used on comparison and affiliate pages.</source>
+        <translation>A note that prices may have changed since a date, as used on comparison and affiliate pages.</translation>
+    </message>
+    <message>
+        <source>Price drop alert</source>
+        <translation>Price drop alert</translation>
+    </message>
+    <message>
+        <source>A link the reader follows to be told when a price falls.</source>
+        <translation>A link the reader follows to be told when a price falls.</translation>
+    </message>
+    <message>
+        <source>Price list</source>
+        <translation>Price list</translation>
+    </message>
+    <message>
+        <source>A list of services or items with their prices, such as at a salon or workshop.</source>
+        <translation>A list of services or items with their prices, such as at a salon or workshop.</translation>
+    </message>
+    <message>
+        <source>Price list item</source>
+        <translation>Price list item</translation>
+    </message>
+    <message>
+        <source>One line of a price list: name, price and a short note.</source>
+        <translation>One line of a price list: name, price and a short note.</translation>
+    </message>
+    <message>
+        <source>Price match promise</source>
+        <translation>Price match promise</translation>
+    </message>
+    <message>
+        <source>A promise to match a lower price found elsewhere, with its conditions.</source>
+        <translation>A promise to match a lower price found elsewhere, with its conditions.</translation>
+    </message>
+    <message>
+        <source>Price on request</source>
+        <translation>Price on request</translation>
+    </message>
+    <message>
+        <source>A "price on request" note inside a sentence that links to the inquiry.</source>
+        <translation>A "price on request" note inside a sentence that links to the inquiry.</translation>
+    </message>
+    <message>
+        <source>Price range</source>
+        <translation>Price range</translation>
+    </message>
+    <message>
+        <source>A price range from the lowest to the highest price inside a sentence.</source>
+        <translation>A price range from the lowest to the highest price inside a sentence.</translation>
+    </message>
+    <message>
+        <source>A price inside a sentence, with its currency and billing period.</source>
+        <translation>A price inside a sentence, with its currency and billing period.</translation>
+    </message>
+    <message>
+        <source>Pricing plan</source>
+        <translation>Pricing plan</translation>
+    </message>
+    <message>
+        <source>One plan with its price, billing period, features and a button to choose it.</source>
+        <translation>One plan with its price, billing period, features and a button to choose it.</translation>
+    </message>
+    <message>
+        <source>Recommended</source>
+        <translation>Recommended</translation>
+    </message>
+    <message>
+        <source>Price table</source>
+        <translation>Price table</translation>
+    </message>
+    <message>
+        <source>A table of plans with their prices and a call to action.</source>
+        <translation>A table of plans with their prices and a call to action.</translation>
+    </message>
+    <message>
+        <source>Print this page</source>
+        <translation>Print this page</translation>
+    </message>
+    <message>
+        <source>A button inside a sentence that opens the print dialog for the page.</source>
+        <translation>A button inside a sentence that opens the print dialog for the page.</translation>
+    </message>
+    <message>
+        <source>Product badge</source>
+        <translation>Product badge</translation>
+    </message>
+    <message>
+        <source>A short label on a product, such as new, bestseller or limited.</source>
+        <translation>A short label on a product, such as new, bestseller or limited.</translation>
+    </message>
+    <message>
+        <source>Bestseller</source>
+        <translation>Bestseller</translation>
+    </message>
+    <message>
+        <source>Limited</source>
+        <translation>Limited</translation>
+    </message>
+    <message>
+        <source>Exclusive</source>
+        <translation>Exclusive</translation>
+    </message>
+    <message>
+        <source>Eco</source>
+        <translation>Eco</translation>
+    </message>
+    <message>
+        <source>Sale</source>
+        <translation>Sale</translation>
+    </message>
+    <message>
+        <source>Product bundle</source>
+        <translation>Product bundle</translation>
+    </message>
+    <message>
+        <source>Several products sold together at one price, with the saving.</source>
+        <translation>Several products sold together at one price, with the saving.</translation>
+    </message>
+    <message>
+        <source>Product card</source>
+        <translation>Product card</translation>
+    </message>
+    <message>
+        <source>A product with image, price, availability and a link to buy it.</source>
+        <translation>A product with image, price, availability and a link to buy it.</translation>
+    </message>
+    <message>
+        <source>Brand</source>
+        <translation>Brand</translation>
+    </message>
+    <message>
+        <source>SKU</source>
+        <translation>SKU</translation>
+    </message>
+    <message>
+        <source>Product features</source>
+        <translation>Product features</translation>
+    </message>
+    <message>
+        <source>A list of the key features of a product, each marked with a check.</source>
+        <translation>A list of the key features of a product, each marked with a check.</translation>
+    </message>
+    <message>
+        <source>Product identifiers</source>
+        <translation>Product identifiers</translation>
+    </message>
+    <message>
+        <source>The article number, GTIN and manufacturer part number of a product, inside a sentence.</source>
+        <translation>The article number, GTIN and manufacturer part number of a product, inside a sentence.</translation>
+    </message>
+    <message>
+        <source>GTIN</source>
+        <translation>GTIN</translation>
+    </message>
+    <message>
+        <source>Manufacturer part number</source>
+        <translation>Manufacturer part number</translation>
+    </message>
+    <message>
+        <source>Product link</source>
+        <translation>Product link</translation>
+    </message>
+    <message>
+        <source>A link to a product inside a sentence, with its price.</source>
+        <translation>A link to a product inside a sentence, with its price.</translation>
+    </message>
+    <message>
+        <source>Sale price</source>
+        <translation>Sale price</translation>
+    </message>
+    <message>
+        <source>A reduced price inside a sentence, with the previous price struck through.</source>
+        <translation>A reduced price inside a sentence, with the previous price struck through.</translation>
+    </message>
+    <message>
+        <source>Product rating</source>
+        <translation>Product rating</translation>
+    </message>
+    <message>
+        <source>The average rating of a product with the number of reviews and a link to them.</source>
+        <translation>The average rating of a product with the number of reviews and a link to them.</translation>
+    </message>
+    <message>
+        <source>Product recall notice</source>
+        <translation>Product recall notice</translation>
+    </message>
+    <message>
+        <source>A recall of a product with the affected items, what to do and a hotline.</source>
+        <translation>A recall of a product with the affected items, what to do and a hotline.</translation>
+    </message>
+    <message>
+        <source>Product reviews</source>
+        <translation>Product reviews</translation>
+    </message>
+    <message>
+        <source>A list of customer reviews of a product, with the average rating on top.</source>
+        <translation>A list of customer reviews of a product, with the average rating on top.</translation>
+    </message>
+    <message>
+        <source>Product safety information</source>
+        <translation>Product safety information</translation>
+    </message>
+    <message>
+        <source>The manufacturer, its address and contact, and the safety warnings of a product, as EU product safety rules require.</source>
+        <translation>The manufacturer, its address and contact, and the safety warnings of a product, as EU product safety rules require.</translation>
+    </message>
+    <message>
+        <source>Manufacturer</source>
+        <translation>Manufacturer</translation>
+    </message>
+    <message>
+        <source>Specification comparison</source>
+        <translation>Specification comparison</translation>
+    </message>
+    <message>
+        <source>A table that compares the specifications of products side by side.</source>
+        <translation>A table that compares the specifications of products side by side.</translation>
+    </message>
+    <message>
+        <source>Product specifications</source>
+        <translation>Product specifications</translation>
+    </message>
+    <message>
+        <source>The technical data of a product, as a table or a list.</source>
+        <translation>The technical data of a product, as a table or a list.</translation>
+    </message>
+    <message>
+        <source>Product variants</source>
+        <translation>Product variants</translation>
+    </message>
+    <message>
+        <source>The colors, sizes or versions in which a product is available.</source>
+        <translation>The colors, sizes or versions in which a product is available.</translation>
+    </message>
+    <message>
+        <source>Promotion bar</source>
+        <translation>Promotion bar</translation>
+    </message>
+    <message>
+        <source>A slim bar at the top of the page with a short promotion that the reader can close.</source>
+        <translation>A slim bar at the top of the page with a short promotion that the reader can close.</translation>
+    </message>
+    <message>
+        <source>Promo code</source>
+        <translation>Promo code</translation>
+    </message>
+    <message>
+        <source>A promotion code inside a sentence, with a button that copies it.</source>
+        <translation>A promotion code inside a sentence, with a button that copies it.</translation>
+    </message>
+    <message>
+        <source>Promotion terms</source>
+        <translation>Promotion terms</translation>
+    </message>
+    <message>
+        <source>The terms of a promotion in a section the reader opens.</source>
+        <translation>The terms of a promotion in a section the reader opens.</translation>
+    </message>
+    <message>
+        <source>Property listing</source>
+        <translation>Property listing</translation>
+    </message>
+    <message>
+        <source>A house or flat for sale or rent with price, rooms, living area, location and image.</source>
+        <translation>A house or flat for sale or rent with price, rooms, living area, location and image.</translation>
+    </message>
+    <message>
+        <source>Offer type</source>
+        <translation>Offer type</translation>
+    </message>
+    <message>
+        <source>For sale</source>
+        <translation>For sale</translation>
+    </message>
+    <message>
+        <source>For rent</source>
+        <translation>For rent</translation>
+    </message>
+    <message>
+        <source>Rooms</source>
+        <translation>Rooms</translation>
+    </message>
+    <message>
+        <source>Living area in m²</source>
+        <translation>Living area in m²</translation>
+    </message>
+    <message>
+        <source>Pros and cons</source>
+        <translation>Pros and cons</translation>
+    </message>
+    <message>
+        <source>The advantages and disadvantages of a product or option in two lists.</source>
+        <translation>The advantages and disadvantages of a product or option in two lists.</translation>
+    </message>
+    <message>
+        <source>Pros (separated by ;)</source>
+        <translation>Pros (separated by ;)</translation>
+    </message>
+    <message>
+        <source>Cons (separated by ;)</source>
+        <translation>Cons (separated by ;)</translation>
+    </message>
+    <message>
+        <source>Quantity discount note</source>
+        <translation>Quantity discount note</translation>
+    </message>
+    <message>
+        <source>A discount from a quantity, such as 10 percent off from three items, inside a sentence.</source>
+        <translation>A discount from a quantity, such as 10 percent off from three items, inside a sentence.</translation>
+    </message>
+    <message>
+        <source>Quote request</source>
+        <translation>Quote request</translation>
+    </message>
+    <message>
+        <source>An invitation to ask for a price quote, by form or by e-mail.</source>
+        <translation>An invitation to ask for a price quote, by form or by e-mail.</translation>
+    </message>
+    <message>
+        <source>Rating criterion</source>
+        <translation>Rating criterion</translation>
+    </message>
+    <message>
+        <source>One criterion of an editorial rating with its score.</source>
+        <translation>One criterion of an editorial rating with its score.</translation>
+    </message>
+    <message>
+        <source>Monthly giving invitation</source>
+        <translation>Monthly giving invitation</translation>
+    </message>
+    <message>
+        <source>An invitation to give a monthly amount instead of once, with what it achieves.</source>
+        <translation>An invitation to give a monthly amount instead of once, with what it achieves.</translation>
+    </message>
+    <message>
+        <source>Referral offer</source>
+        <translation>Referral offer</translation>
+    </message>
+    <message>
+        <source>A refer-a-friend offer with the reward and a personal code to copy.</source>
+        <translation>A refer-a-friend offer with the reward and a personal code to copy.</translation>
+    </message>
+    <message>
+        <source>Reward</source>
+        <translation>Reward</translation>
+    </message>
+    <message>
+        <source>Renewal reminder</source>
+        <translation>Renewal reminder</translation>
+    </message>
+    <message>
+        <source>A reminder that a subscription or license ends on a date, with a link to renew.</source>
+        <translation>A reminder that a subscription or license ends on a date, with a link to renew.</translation>
+    </message>
+    <message>
+        <source>Rental offer</source>
+        <translation>Rental offer</translation>
+    </message>
+    <message>
+        <source>Something to rent with its price per day, week or month and the deposit.</source>
+        <translation>Something to rent with its price per day, week or month and the deposit.</translation>
+    </message>
+    <message>
+        <source>Repairability score</source>
+        <translation>Repairability score</translation>
+    </message>
+    <message>
+        <source>The repairability score of a device out of 10, with a link to the details.</source>
+        <translation>The repairability score of a device out of 10, with a link to the details.</translation>
+    </message>
+    <message>
+        <source>Repairability score out of 10</source>
+        <translation>Repairability score out of 10</translation>
+    </message>
+    <message>
+        <source>Reservation deposit</source>
+        <translation>Reservation deposit</translation>
+    </message>
+    <message>
+        <source>The deposit needed to reserve, and whether it is refunded.</source>
+        <translation>The deposit needed to reserve, and whether it is refunded.</translation>
+    </message>
+    <message>
+        <source>Refundable</source>
+        <translation>Refundable</translation>
+    </message>
+    <message>
+        <source>Return policy</source>
+        <translation>Return policy</translation>
+    </message>
+    <message>
+        <source>How many days the reader has to return a product and whether returns are free.</source>
+        <translation>How many days the reader has to return a product and whether returns are free.</translation>
+    </message>
+    <message>
+        <source>Free returns</source>
+        <translation>Free returns</translation>
+    </message>
+    <message>
+        <source>Review request</source>
+        <translation>Review request</translation>
+    </message>
+    <message>
+        <source>A request to the customer to review a product they bought, with a link to the review form.</source>
+        <translation>A request to the customer to review a product they bought, with a link to the review form.</translation>
+    </message>
+    <message>
+        <source>Review summary</source>
+        <translation>Review summary</translation>
+    </message>
+    <message>
+        <source>The average rating and number of reviews, with room for a breakdown and a link to all reviews.</source>
+        <translation>The average rating and number of reviews, with room for a breakdown and a link to all reviews.</translation>
+    </message>
+    <message>
+        <source>Return on investment calculator</source>
+        <translation>Return on investment calculator</translation>
+    </message>
+    <message>
+        <source>A calculator for the return on an investment in percent.</source>
+        <translation>A calculator for the return on an investment in percent.</translation>
+    </message>
+    <message>
+        <source>Investment</source>
+        <translation>Investment</translation>
+    </message>
+    <message>
+        <source>Return</source>
+        <translation>Return</translation>
+    </message>
+    <message>
+        <source>Hotel room offer</source>
+        <translation>Hotel room offer</translation>
+    </message>
+    <message>
+        <source>A hotel room with its rate per night, guests and a link to book.</source>
+        <translation>A hotel room with its rate per night, guests and a link to book.</translation>
+    </message>
+    <message>
+        <source>Guests</source>
+        <translation>Guests</translation>
+    </message>
+    <message>
+        <source>Recommended retail price</source>
+        <translation>Recommended retail price</translation>
+    </message>
+    <message>
+        <source>A price compared with the manufacturer's recommended retail price, inside a sentence.</source>
+        <translation>A price compared with the manufacturer's recommended retail price, inside a sentence.</translation>
+    </message>
+    <message>
+        <source>Sale banner</source>
+        <translation>Sale banner</translation>
+    </message>
+    <message>
+        <source>A banner for a sale with its discount, end date and a link to the offers.</source>
+        <translation>A banner for a sale with its discount, end date and a link to the offers.</translation>
+    </message>
+    <message>
+        <source>Same-day delivery</source>
+        <translation>Same-day delivery</translation>
+    </message>
+    <message>
+        <source>A note that orders placed before a time arrive the same day, in a region.</source>
+        <translation>A note that orders placed before a time arrive the same day, in a region.</translation>
+    </message>
+    <message>
+        <source>Order by</source>
+        <translation>Order by</translation>
+    </message>
+    <message>
+        <source>Free sample request</source>
+        <translation>Free sample request</translation>
+    </message>
+    <message>
+        <source>An invitation to request a free sample of a product.</source>
+        <translation>An invitation to request a free sample of a product.</translation>
+    </message>
+    <message>
+        <source>Savings badge</source>
+        <translation>Savings badge</translation>
+    </message>
+    <message>
+        <source>The amount the reader saves, such as save 20 EUR, inside a sentence.</source>
+        <translation>The amount the reader saves, such as save 20 EUR, inside a sentence.</translation>
+    </message>
+    <message>
+        <source>Savings calculator</source>
+        <translation>Savings calculator</translation>
+    </message>
+    <message>
+        <source>A calculator for the balance of a monthly saving plan with interest.</source>
+        <translation>A calculator for the balance of a monthly saving plan with interest.</translation>
+    </message>
+    <message>
+        <source>Monthly saving</source>
+        <translation>Monthly saving</translation>
+    </message>
+    <message>
+        <source>Seasonal promotion</source>
+        <translation>Seasonal promotion</translation>
+    </message>
+    <message>
+        <source>A campaign for a season or occasion such as Black Friday, Easter or back to school.</source>
+        <translation>A campaign for a season or occasion such as Black Friday, Easter or back to school.</translation>
+    </message>
+    <message>
+        <source>Season or occasion</source>
+        <translation>Season or occasion</translation>
+    </message>
+    <message>
+        <source>Spring</source>
+        <translation>Spring</translation>
+    </message>
+    <message>
+        <source>Summer</source>
+        <translation>Summer</translation>
+    </message>
+    <message>
+        <source>Autumn</source>
+        <translation>Autumn</translation>
+    </message>
+    <message>
+        <source>Winter</source>
+        <translation>Winter</translation>
+    </message>
+    <message>
+        <source>Holiday season</source>
+        <translation>Holiday season</translation>
+    </message>
+    <message>
+        <source>Black Friday</source>
+        <translation>Black Friday</translation>
+    </message>
+    <message>
+        <source>Cyber Monday</source>
+        <translation>Cyber Monday</translation>
+    </message>
+    <message>
+        <source>New Year</source>
+        <translation>New Year</translation>
+    </message>
+    <message>
+        <source>Valentine's Day</source>
+        <translation>Valentine's Day</translation>
+    </message>
+    <message>
+        <source>Easter</source>
+        <translation>Easter</translation>
+    </message>
+    <message>
+        <source>Back to school</source>
+        <translation>Back to school</translation>
+    </message>
+    <message>
+        <source>Secure checkout note</source>
+        <translation>Secure checkout note</translation>
+    </message>
+    <message>
+        <source>A short note that ordering and payment are encrypted and safe, with a link to the details.</source>
+        <translation>A short note that ordering and payment are encrypted and safe, with a link to the details.</translation>
+    </message>
+    <message>
+        <source>Seller information</source>
+        <translation>Seller information</translation>
+    </message>
+    <message>
+        <source>The seller of a marketplace offer with rating, location and a link to the seller.</source>
+        <translation>The seller of a marketplace offer with rating, location and a link to the seller.</translation>
+    </message>
+    <message>
+        <source>Sender address</source>
+        <translation>Sender address</translation>
+    </message>
+    <message>
+        <source>The postal address of the sender that marketing e-mails must show.</source>
+        <translation>The postal address of the sender that marketing e-mails must show.</translation>
+    </message>
+    <message>
+        <source>Service card</source>
+        <translation>Service card</translation>
+    </message>
+    <message>
+        <source>A service the business offers, with what it includes, the area served and a link.</source>
+        <translation>A service the business offers, with what it includes, the area served and a link.</translation>
+    </message>
+    <message>
+        <source>Service package</source>
+        <translation>Service package</translation>
+    </message>
+    <message>
+        <source>A package of services with what it includes and its price.</source>
+        <translation>A package of services with what it includes and its price.</translation>
+    </message>
+    <message>
+        <source>Shipping delay notice</source>
+        <translation>Shipping delay notice</translation>
+    </message>
+    <message>
+        <source>A notice that orders ship later than usual, for example before holidays.</source>
+        <translation>A notice that orders ship later than usual, for example before holidays.</translation>
+    </message>
+    <message>
+        <source>Shipping information</source>
+        <translation>Shipping information</translation>
+    </message>
+    <message>
+        <source>How and how fast the shop ships, what it costs and from when it is free.</source>
+        <translation>How and how fast the shop ships, what it costs and from when it is free.</translation>
+    </message>
+    <message>
+        <source>Shipping rates</source>
+        <translation>Shipping rates</translation>
+    </message>
+    <message>
+        <source>A table of shipping costs by country, weight or method.</source>
+        <translation>A table of shipping costs by country, weight or method.</translation>
+    </message>
+    <message>
+        <source>Size guide</source>
+        <translation>Size guide</translation>
+    </message>
+    <message>
+        <source>A size table that helps the reader choose the right size.</source>
+        <translation>A size table that helps the reader choose the right size.</translation>
+    </message>
+    <message>
+        <source>Text message signup</source>
+        <translation>Text message signup</translation>
+    </message>
+    <message>
+        <source>How to sign up for text message offers: the keyword to send and the short number.</source>
+        <translation>How to sign up for text message offers: the keyword to send and the short number.</translation>
+    </message>
+    <message>
+        <source>Keyword</source>
+        <translation>Keyword</translation>
+    </message>
+    <message>
+        <source>Short number</source>
+        <translation>Short number</translation>
+    </message>
+    <message>
+        <source>Social follow links</source>
+        <translation>Social follow links</translation>
+    </message>
+    <message>
+        <source>Links to the organization's profiles on social networks.</source>
+        <translation>Links to the organization's profiles on social networks.</translation>
+    </message>
+    <message>
+        <source>Mastodon profile</source>
+        <translation>Mastodon profile</translation>
+    </message>
+    <message>
+        <source>Bluesky profile</source>
+        <translation>Bluesky profile</translation>
+    </message>
+    <message>
+        <source>LinkedIn profile</source>
+        <translation>LinkedIn profile</translation>
+    </message>
+    <message>
+        <source>Instagram profile</source>
+        <translation>Instagram profile</translation>
+    </message>
+    <message>
+        <source>YouTube channel</source>
+        <translation>YouTube channel</translation>
+    </message>
+    <message>
+        <source>Facebook page</source>
+        <translation>Facebook page</translation>
+    </message>
+    <message>
+        <source>GitHub profile</source>
+        <translation>GitHub profile</translation>
+    </message>
+    <message>
+        <source>Pixelfed profile</source>
+        <translation>Pixelfed profile</translation>
+    </message>
+    <message>
+        <source>Social proof figure</source>
+        <translation>Social proof figure</translation>
+    </message>
+    <message>
+        <source>One figure that shows trust, such as the number of customers, with a caption.</source>
+        <translation>One figure that shows trust, such as the number of customers, with a caption.</translation>
+    </message>
+    <message>
+        <source>Number</source>
+        <translation>Number</translation>
+    </message>
+    <message>
+        <source>Suffix</source>
+        <translation>Suffix</translation>
+    </message>
+    <message>
+        <source>Caption</source>
+        <translation>Caption</translation>
+    </message>
+    <message>
+        <source>Social share links</source>
+        <translation>Social share links</translation>
+    </message>
+    <message>
+        <source>Links to share the page on social networks and by e-mail, with no trackers and no third-party scripts.</source>
+        <translation>Links to share the page on social networks and by e-mail, with no trackers and no third-party scripts.</translation>
+    </message>
+    <message>
+        <source>Networks (separated by ;)</source>
+        <translation>Networks (separated by ;)</translation>
+    </message>
+    <message>
+        <source>Software license offer</source>
+        <translation>Software license offer</translation>
+    </message>
+    <message>
+        <source>A software license with the number of seats, the period and the price.</source>
+        <translation>A software license with the number of seats, the period and the price.</translation>
+    </message>
+    <message>
+        <source>Sponsors</source>
+        <translation>Sponsors</translation>
+    </message>
+    <message>
+        <source>The sponsors of an event, project or organization, with thanks.</source>
+        <translation>The sponsors of an event, project or organization, with thanks.</translation>
+    </message>
+    <message>
+        <source>Stamp card</source>
+        <translation>Stamp card</translation>
+    </message>
+    <message>
+        <source>A loyalty stamp card with the stamps collected and the stamps needed for the reward.</source>
+        <translation>A loyalty stamp card with the stamps collected and the stamps needed for the reward.</translation>
+    </message>
+    <message>
+        <source>Stamps needed</source>
+        <translation>Stamps needed</translation>
+    </message>
+    <message>
+        <source>Stamps collected</source>
+        <translation>Stamps collected</translation>
+    </message>
+    <message>
+        <source>Sticky call to action bar</source>
+        <translation>Sticky call to action bar</translation>
+    </message>
+    <message>
+        <source>A bar with a call to action that stays at the bottom or top of the screen while the reader scrolls, until closed.</source>
+        <translation>A bar with a call to action that stays at the bottom or top of the screen while the reader scrolls, until closed.</translation>
+    </message>
+    <message>
+        <source>Position</source>
+        <translation>Position</translation>
+    </message>
+    <message>
+        <source>Bottom</source>
+        <translation>Bottom</translation>
+    </message>
+    <message>
+        <source>Top</source>
+        <translation>Top</translation>
+    </message>
+    <message>
+        <source>Stock status</source>
+        <translation>Stock status</translation>
+    </message>
+    <message>
+        <source>Whether a product is in stock, on pre-order or sold out, and from when it is available.</source>
+        <translation>Whether a product is in stock, on pre-order or sold out, and from when it is available.</translation>
+    </message>
+    <message>
+        <source>Store hours</source>
+        <translation>Store hours</translation>
+    </message>
+    <message>
+        <source>The opening hours of a store, with a note on holidays.</source>
+        <translation>The opening hours of a store, with a note on holidays.</translation>
+    </message>
+    <message>
+        <source>Store location</source>
+        <translation>Store location</translation>
+    </message>
+    <message>
+        <source>A store with its address, phone, opening hours and a link to directions.</source>
+        <translation>A store with its address, phone, opening hours and a link to directions.</translation>
+    </message>
+    <message>
+        <source>Student discount</source>
+        <translation>Student discount</translation>
+    </message>
+    <message>
+        <source>A discount for students, with how to verify status and a link to the offer.</source>
+        <translation>A discount for students, with how to verify status and a link to the offer.</translation>
+    </message>
+    <message>
+        <source>Subscription offer</source>
+        <translation>Subscription offer</translation>
+    </message>
+    <message>
+        <source>A recurring subscription with its price, billing period and trial.</source>
+        <translation>A recurring subscription with its price, billing period and trial.</translation>
+    </message>
+    <message>
+        <source>Trial days</source>
+        <translation>Trial days</translation>
+    </message>
+    <message>
+        <source>Subscription preferences link</source>
+        <translation>Subscription preferences link</translation>
+    </message>
+    <message>
+        <source>A link in a newsletter to change the topics and frequency the reader receives.</source>
+        <translation>A link in a newsletter to change the topics and frequency the reader receives.</translation>
+    </message>
+    <message>
+        <source>Customer service contact</source>
+        <translation>Customer service contact</translation>
+    </message>
+    <message>
+        <source>How to reach customer service: phone, e-mail, opening hours and a contact page.</source>
+        <translation>How to reach customer service: phone, e-mail, opening hours and a contact page.</translation>
+    </message>
+    <message>
+        <source>Survey invitation</source>
+        <translation>Survey invitation</translation>
+    </message>
+    <message>
+        <source>An invitation to take part in a survey, with how long it takes and a link to it.</source>
+        <translation>An invitation to take part in a survey, with how long it takes and a link to it.</translation>
+    </message>
+    <message>
+        <source>Sustainability label</source>
+        <translation>Sustainability label</translation>
+    </message>
+    <message>
+        <source>An environmental or social certification of a product, with a link to the certifier.</source>
+        <translation>An environmental or social certification of a product, with a link to the certifier.</translation>
+    </message>
+    <message>
+        <source>Certification</source>
+        <translation>Certification</translation>
+    </message>
+    <message>
+        <source>System requirements</source>
+        <translation>System requirements</translation>
+    </message>
+    <message>
+        <source>The hardware and software a product needs.</source>
+        <translation>The hardware and software a product needs.</translation>
+    </message>
+    <message>
+        <source>Table reservation</source>
+        <translation>Table reservation</translation>
+    </message>
+    <message>
+        <source>An invitation to reserve a table, with phone, opening hours and a booking link.</source>
+        <translation>An invitation to reserve a table, with phone, opening hours and a booking link.</translation>
+    </message>
+    <message>
+        <source>Tax-free shopping</source>
+        <translation>Tax-free shopping</translation>
+    </message>
+    <message>
+        <source>A note that travellers from outside a country can get the VAT refunded, with a link to the conditions.</source>
+        <translation>A note that travellers from outside a country can get the VAT refunded, with a link to the conditions.</translation>
+    </message>
+    <message>
+        <source>Tax-deductible note</source>
+        <translation>Tax-deductible note</translation>
+    </message>
+    <message>
+        <source>A note that donations are tax deductible and receipts are sent.</source>
+        <translation>A note that donations are tax deductible and receipts are sent.</translation>
+    </message>
+    <message>
+        <source>Testimonial slider</source>
+        <translation>Testimonial slider</translation>
+    </message>
+    <message>
+        <source>Several testimonials side by side that the reader scrolls through.</source>
+        <translation>Several testimonials side by side that the reader scrolls through.</translation>
+    </message>
+    <message>
+        <source>Textile composition</source>
+        <translation>Textile composition</translation>
+    </message>
+    <message>
+        <source>The fibre composition of a textile product in percent.</source>
+        <translation>The fibre composition of a textile product in percent.</translation>
+    </message>
+    <message>
+        <source>Business account invitation</source>
+        <translation>Business account invitation</translation>
+    </message>
+    <message>
+        <source>An invitation for businesses to open a trade account with its benefits.</source>
+        <translation>An invitation for businesses to open a trade account with its benefits.</translation>
+    </message>
+    <message>
+        <source>Trade-in offer</source>
+        <translation>Trade-in offer</translation>
+    </message>
+    <message>
+        <source>An offer to trade in an old device or item for credit, up to an amount.</source>
+        <translation>An offer to trade in an old device or item for credit, up to an amount.</translation>
+    </message>
+    <message>
+        <source>Travel package</source>
+        <translation>Travel package</translation>
+    </message>
+    <message>
+        <source>A trip with destination, nights, start date, price and a link to book.</source>
+        <translation>A trip with destination, nights, start date, price and a link to book.</translation>
+    </message>
+    <message>
+        <source>Destination</source>
+        <translation>Destination</translation>
+    </message>
+    <message>
+        <source>Nights</source>
+        <translation>Nights</translation>
+    </message>
+    <message>
+        <source>Free trial offer</source>
+        <translation>Free trial offer</translation>
+    </message>
+    <message>
+        <source>A free trial for a number of days, and whether payment details are needed.</source>
+        <translation>A free trial for a number of days, and whether payment details are needed.</translation>
+    </message>
+    <message>
+        <source>Payment details required</source>
+        <translation>Payment details required</translation>
+    </message>
+    <message>
+        <source>Trust badge</source>
+        <translation>Trust badge</translation>
+    </message>
+    <message>
+        <source>A badge for secure payment, encryption, a certificate or a guarantee, with a link to the details.</source>
+        <translation>A badge for secure payment, encryption, a certificate or a guarantee, with a link to the details.</translation>
+    </message>
+    <message>
+        <source>Secure payment</source>
+        <translation>Secure payment</translation>
+    </message>
+    <message>
+        <source>Encrypted connection</source>
+        <translation>Encrypted connection</translation>
+    </message>
+    <message>
+        <source>Verified shop</source>
+        <translation>Verified shop</translation>
+    </message>
+    <message>
+        <source>Certified</source>
+        <translation>Certified</translation>
+    </message>
+    <message>
+        <source>Guarantee</source>
+        <translation>Guarantee</translation>
+    </message>
+    <message>
+        <source>Privacy protected</source>
+        <translation>Privacy protected</translation>
+    </message>
+    <message>
+        <source>Trust badges</source>
+        <translation>Trust badges</translation>
+    </message>
+    <message>
+        <source>A row of short promises such as free shipping, easy returns and secure payment.</source>
+        <translation>A row of short promises such as free shipping, easy returns and secure payment.</translation>
+    </message>
+    <message>
+        <source>What is in the box</source>
+        <translation>What is in the box</translation>
+    </message>
+    <message>
+        <source>The list of everything that comes in the box with a product.</source>
+        <translation>The list of everything that comes in the box with a product.</translation>
+    </message>
+    <message>
+        <source>Unit price</source>
+        <translation>Unit price</translation>
+    </message>
+    <message>
+        <source>The price per unit of measure, such as per kilogram or litre, as price rules require.</source>
+        <translation>The price per unit of measure, such as per kilogram or litre, as price rules require.</translation>
+    </message>
+    <message>
+        <source>Reference quantity</source>
+        <translation>Reference quantity</translation>
+    </message>
+    <message>
+        <source>Unit</source>
+        <translation>Unit</translation>
+    </message>
+    <message>
+        <source>Unit price calculator</source>
+        <translation>Unit price calculator</translation>
+    </message>
+    <message>
+        <source>A calculator for the price per unit from a total price and a quantity.</source>
+        <translation>A calculator for the price per unit from a total price and a quantity.</translation>
+    </message>
+    <message>
+        <source>Unsubscribe notice</source>
+        <translation>Unsubscribe notice</translation>
+    </message>
+    <message>
+        <source>The unsubscribe line of a newsletter with the link to unsubscribe.</source>
+        <translation>The unsubscribe line of a newsletter with the link to unsubscribe.</translation>
+    </message>
+    <message>
+        <source>Upgrade offer</source>
+        <translation>Upgrade offer</translation>
+    </message>
+    <message>
+        <source>A better version of a product or plan offered as an upgrade.</source>
+        <translation>A better version of a product or plan offered as an upgrade.</translation>
+    </message>
+    <message>
+        <source>Campaign link</source>
+        <translation>Campaign link</translation>
+    </message>
+    <message>
+        <source>A link inside a sentence with campaign parameters (source, medium, name) added to its address.</source>
+        <translation>A link inside a sentence with campaign parameters (source, medium, name) added to its address.</translation>
+    </message>
+    <message>
+        <source>Campaign source</source>
+        <translation>Campaign source</translation>
+    </message>
+    <message>
+        <source>Campaign medium</source>
+        <translation>Campaign medium</translation>
+    </message>
+    <message>
+        <source>Campaign name</source>
+        <translation>Campaign name</translation>
+    </message>
+    <message>
+        <source>Value proposition</source>
+        <translation>Value proposition</translation>
+    </message>
+    <message>
+        <source>The main promise of a product or company in a headline, a short text and a button.</source>
+        <translation>The main promise of a product or company in a headline, a short text and a button.</translation>
+    </message>
+    <message>
+        <source>VAT notice</source>
+        <translation>VAT notice</translation>
+    </message>
+    <message>
+        <source>The legal note next to a price: VAT included or excluded, plus shipping, or free shipping.</source>
+        <translation>The legal note next to a price: VAT included or excluded, plus shipping, or free shipping.</translation>
+    </message>
+    <message>
+        <source>incl. VAT</source>
+        <translation>incl. VAT</translation>
+    </message>
+    <message>
+        <source>excl. VAT</source>
+        <translation>excl. VAT</translation>
+    </message>
+    <message>
+        <source>incl. VAT, plus shipping</source>
+        <translation>incl. VAT, plus shipping</translation>
+    </message>
+    <message>
+        <source>incl. VAT, free shipping</source>
+        <translation>incl. VAT, free shipping</translation>
+    </message>
+    <message>
+        <source>No VAT charged under the small business rule</source>
+        <translation>No VAT charged under the small business rule</translation>
+    </message>
+    <message>
+        <source>Verified purchase badge</source>
+        <translation>Verified purchase badge</translation>
+    </message>
+    <message>
+        <source>A mark that a review comes from a customer who bought the product, inside a sentence.</source>
+        <translation>A mark that a review comes from a customer who bought the product, inside a sentence.</translation>
+    </message>
+    <message>
+        <source>Voucher instructions</source>
+        <translation>Voucher instructions</translation>
+    </message>
+    <message>
+        <source>The steps to redeem a voucher or gift card, with its code.</source>
+        <translation>The steps to redeem a voucher or gift card, with its code.</translation>
+    </message>
+    <message>
+        <source>Waiting list signup</source>
+        <translation>Waiting list signup</translation>
+    </message>
+    <message>
+        <source>A form to join the waiting list for a product or service that is not available yet.</source>
+        <translation>A form to join the waiting list for a product or service that is not available yet.</translation>
+    </message>
+    <message>
+        <source>Warranty extension offer</source>
+        <translation>Warranty extension offer</translation>
+    </message>
+    <message>
+        <source>An offer to extend the warranty of a product by years, with price.</source>
+        <translation>An offer to extend the warranty of a product by years, with price.</translation>
+    </message>
+    <message>
+        <source>Warranty information</source>
+        <translation>Warranty information</translation>
+    </message>
+    <message>
+        <source>The warranty or guarantee of a product: how many years it runs and where the terms are.</source>
+        <translation>The warranty or guarantee of a product: how many years it runs and where the terms are.</translation>
+    </message>
+    <message>
+        <source>Webinar registration</source>
+        <translation>Webinar registration</translation>
+    </message>
+    <message>
+        <source>An online event with date, time and length, and a link to register.</source>
+        <translation>An online event with date, time and length, and a link to register.</translation>
+    </message>
+    <message>
+        <source>Electrical waste notice</source>
+        <translation>Electrical waste notice</translation>
+    </message>
+    <message>
+        <source>The take-back of old electrical devices that sellers of electrical goods must explain.</source>
+        <translation>The take-back of old electrical devices that sellers of electrical goods must explain.</translation>
+    </message>
+    <message>
+        <source>Tiered pricing</source>
+        <translation>Tiered pricing</translation>
+    </message>
+    <message>
+        <source>Prices that fall with the quantity ordered, as a table.</source>
+        <translation>Prices that fall with the quantity ordered, as a table.</translation>
+    </message>
+    <message>
+        <source>Winner announcement</source>
+        <translation>Winner announcement</translation>
+    </message>
+    <message>
+        <source>The announcement of the winners of a giveaway, with the date.</source>
+        <translation>The announcement of the winners of a giveaway, with the date.</translation>
+    </message>
+    <message>
+        <source>Right of withdrawal</source>
+        <translation>Right of withdrawal</translation>
+    </message>
+    <message>
+        <source>The consumer's right to withdraw from a distance contract within a number of days, with a link to the full text.</source>
+        <translation>The consumer's right to withdraw from a distance contract within a number of days, with a link to the full text.</translation>
+    </message>
 </context>
 </TS>

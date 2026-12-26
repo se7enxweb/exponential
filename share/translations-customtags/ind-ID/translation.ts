@@ -75,5 +75,3149 @@
         <source>Start at (seconds)</source>
         <translation>Mulai dari (detik)</translation>
     </message>
+    <message>
+        <source>Advertising disclosure</source>
+        <translation>Pernyataan iklan</translation>
+    </message>
+    <message>
+        <source>A clear notice that content is advertising, sponsored, contains affiliate links or was a gift.</source>
+        <translation>Pemberitahuan yang jelas bahwa konten merupakan iklan, disponsori, berisi tautan afiliasi, atau diberikan sebagai hadiah.</translation>
+    </message>
+    <message>
+        <source>Advertisement</source>
+        <translation>Iklan</translation>
+    </message>
+    <message>
+        <source>Sponsored</source>
+        <translation>Disponsori</translation>
+    </message>
+    <message>
+        <source>This text contains affiliate links</source>
+        <translation>Teks ini berisi tautan afiliasi</translation>
+    </message>
+    <message>
+        <source>Product provided free of charge</source>
+        <translation>Produk diberikan secara gratis</translation>
+    </message>
+    <message>
+        <source>Paid partnership</source>
+        <translation>Kemitraan berbayar</translation>
+    </message>
+    <message>
+        <source>Add to basket button</source>
+        <translation>Tombol tambah ke keranjang</translation>
+    </message>
+    <message>
+        <source>A button that puts a product of the shop into the basket.</source>
+        <translation>Tombol yang memasukkan produk dari toko ke dalam keranjang.</translation>
+    </message>
+    <message>
+        <source>Product object ID</source>
+        <translation>ID objek produk</translation>
+    </message>
+    <message>
+        <source>Quantity</source>
+        <translation>Jumlah</translation>
+    </message>
+    <message>
+        <source>Button text</source>
+        <translation>Teks tombol</translation>
+    </message>
+    <message>
+        <source>Add to wish list button</source>
+        <translation>Tombol tambah ke daftar keinginan</translation>
+    </message>
+    <message>
+        <source>A button that puts a product of the shop on the reader's wish list.</source>
+        <translation>Tombol yang menambahkan produk dari toko ke daftar keinginan pembaca.</translation>
+    </message>
+    <message>
+        <source>Affiliate link</source>
+        <translation>Tautan afiliasi</translation>
+    </message>
+    <message>
+        <source>A link to a partner shop inside a sentence, marked as an advertising link.</source>
+        <translation>Tautan ke toko mitra di dalam kalimat, ditandai sebagai tautan iklan.</translation>
+    </message>
+    <message>
+        <source>Link address</source>
+        <translation>Alamat tautan</translation>
+    </message>
+    <message>
+        <source>Shop</source>
+        <translation>Toko</translation>
+    </message>
+    <message>
+        <source>Affiliate product box</source>
+        <translation>Kotak produk afiliasi</translation>
+    </message>
+    <message>
+        <source>A product recommended with links to partner shops, marked as advertising.</source>
+        <translation>Produk yang direkomendasikan dengan tautan ke toko mitra, ditandai sebagai iklan.</translation>
+    </message>
+    <message>
+        <source>Name</source>
+        <translation>Nama</translation>
+    </message>
+    <message>
+        <source>Image address</source>
+        <translation>Alamat gambar</translation>
+    </message>
+    <message>
+        <source>Image description</source>
+        <translation>Deskripsi gambar</translation>
+    </message>
+    <message>
+        <source>Price</source>
+        <translation>Harga</translation>
+    </message>
+    <message>
+        <source>Currency</source>
+        <translation>Mata uang</translation>
+    </message>
+    <message>
+        <source>EUR</source>
+        <translation>EUR</translation>
+    </message>
+    <message>
+        <source>USD</source>
+        <translation>USD</translation>
+    </message>
+    <message>
+        <source>GBP</source>
+        <translation>GBP</translation>
+    </message>
+    <message>
+        <source>CHF</source>
+        <translation>CHF</translation>
+    </message>
+    <message>
+        <source>JPY</source>
+        <translation>JPY</translation>
+    </message>
+    <message>
+        <source>CAD</source>
+        <translation>CAD</translation>
+    </message>
+    <message>
+        <source>AUD</source>
+        <translation>AUD</translation>
+    </message>
+    <message>
+        <source>SEK</source>
+        <translation>SEK</translation>
+    </message>
+    <message>
+        <source>NOK</source>
+        <translation>NOK</translation>
+    </message>
+    <message>
+        <source>DKK</source>
+        <translation>DKK</translation>
+    </message>
+    <message>
+        <source>PLN</source>
+        <translation>PLN</translation>
+    </message>
+    <message>
+        <source>CZK</source>
+        <translation>CZK</translation>
+    </message>
+    <message>
+        <source>INR</source>
+        <translation>INR</translation>
+    </message>
+    <message>
+        <source>CNY</source>
+        <translation>CNY</translation>
+    </message>
+    <message>
+        <source>BRL</source>
+        <translation>BRL</translation>
+    </message>
+    <message>
+        <source>Second link address</source>
+        <translation>Alamat tautan kedua</translation>
+    </message>
+    <message>
+        <source>Second button text</source>
+        <translation>Teks tombol kedua</translation>
+    </message>
+    <message>
+        <source>Affiliate program invitation</source>
+        <translation>Undangan program afiliasi</translation>
+    </message>
+    <message>
+        <source>An invitation to join the affiliate program with the commission and a link to apply.</source>
+        <translation>Undangan untuk bergabung dengan program afiliasi beserta komisi dan tautan untuk mendaftar.</translation>
+    </message>
+    <message>
+        <source>Commission in percent</source>
+        <translation>Komisi dalam persen</translation>
+    </message>
+    <message>
+        <source>Text</source>
+        <translation>Teks</translation>
+    </message>
+    <message>
+        <source>Age restriction notice</source>
+        <translation>Pemberitahuan batas usia</translation>
+    </message>
+    <message>
+        <source>A notice that a product is sold only to people of a minimum age.</source>
+        <translation>Pemberitahuan bahwa produk hanya dijual kepada orang dengan usia minimum tertentu.</translation>
+    </message>
+    <message>
+        <source>Minimum age</source>
+        <translation>Usia minimum</translation>
+    </message>
+    <message>
+        <source>Alcohol content</source>
+        <translation>Kadar alkohol</translation>
+    </message>
+    <message>
+        <source>The alcohol by volume of a drink inside a sentence.</source>
+        <translation>Kadar alkohol berdasarkan volume dari sebuah minuman di dalam kalimat.</translation>
+    </message>
+    <message>
+        <source>Alcohol by volume in percent</source>
+        <translation>Kadar alkohol berdasarkan volume dalam persen</translation>
+    </message>
+    <message>
+        <source>Allergen notice</source>
+        <translation>Pemberitahuan alergen</translation>
+    </message>
+    <message>
+        <source>The allergens a food contains, from the 14 that must be declared.</source>
+        <translation>Alergen yang terkandung dalam makanan, dari 14 alergen yang wajib dicantumkan.</translation>
+    </message>
+    <message>
+        <source>Allergens (separated by ;)</source>
+        <translation>Alergen (dipisahkan dengan ;)</translation>
+    </message>
+    <message>
+        <source>Amenities</source>
+        <translation>Fasilitas</translation>
+    </message>
+    <message>
+        <source>The amenities of a hotel, room, flat or venue.</source>
+        <translation>Fasilitas hotel, kamar, apartemen, atau tempat acara.</translation>
+    </message>
+    <message>
+        <source>Announcement</source>
+        <translation>Pengumuman</translation>
+    </message>
+    <message>
+        <source>An announcement such as a new feature or product, with date and a link to learn more.</source>
+        <translation>Pengumuman seperti fitur atau produk baru, dengan tanggal dan tautan untuk informasi lebih lanjut.</translation>
+    </message>
+    <message>
+        <source>Date</source>
+        <translation>Tanggal</translation>
+    </message>
+    <message>
+        <source>App promotion</source>
+        <translation>Promosi aplikasi</translation>
+    </message>
+    <message>
+        <source>A promotion for the mobile app with links to the App Store and Google Play, without store badges loaded from elsewhere.</source>
+        <translation>Promosi aplikasi seluler dengan tautan ke App Store dan Google Play, tanpa lencana toko yang dimuat dari tempat lain.</translation>
+    </message>
+    <message>
+        <source>App Store address</source>
+        <translation>Alamat App Store</translation>
+    </message>
+    <message>
+        <source>Google Play address</source>
+        <translation>Alamat Google Play</translation>
+    </message>
+    <message>
+        <source>Appointment booking</source>
+        <translation>Pemesanan janji temu</translation>
+    </message>
+    <message>
+        <source>An invitation to book a meeting or consultation, with its length and a booking link.</source>
+        <translation>Undangan untuk memesan pertemuan atau konsultasi, dengan durasinya dan tautan pemesanan.</translation>
+    </message>
+    <message>
+        <source>Duration</source>
+        <translation>Durasi</translation>
+    </message>
+    <message>
+        <source>Press mentions</source>
+        <translation>Liputan media</translation>
+    </message>
+    <message>
+        <source>A list of publications that wrote about the company, often titled "As seen in".</source>
+        <translation>Daftar publikasi yang menulis tentang perusahaan, sering berjudul "As seen in".</translation>
+    </message>
+    <message>
+        <source>Auction lot</source>
+        <translation>Lot lelang</translation>
+    </message>
+    <message>
+        <source>An item at auction with its current bid, number of bids and the time left.</source>
+        <translation>Item lelang dengan penawaran saat ini, jumlah penawaran, dan sisa waktu.</translation>
+    </message>
+    <message>
+        <source>Current bid</source>
+        <translation>Penawaran saat ini</translation>
+    </message>
+    <message>
+        <source>Bids</source>
+        <translation>Penawaran</translation>
+    </message>
+    <message>
+        <source>Ends on</source>
+        <translation>Berakhir pada</translation>
+    </message>
+    <message>
+        <source>Award badge</source>
+        <translation>Lencana penghargaan</translation>
+    </message>
+    <message>
+        <source>An award or prize won by the company or product, with year and issuer.</source>
+        <translation>Penghargaan atau hadiah yang dimenangkan perusahaan atau produk, dengan tahun dan pemberinya.</translation>
+    </message>
+    <message>
+        <source>Year</source>
+        <translation>Tahun</translation>
+    </message>
+    <message>
+        <source>Awarded by</source>
+        <translation>Diberikan oleh</translation>
+    </message>
+    <message>
+        <source>More information address</source>
+        <translation>Alamat informasi lebih lanjut</translation>
+    </message>
+    <message>
+        <source>Business customers only notice</source>
+        <translation>Pemberitahuan khusus pelanggan bisnis</translation>
+    </message>
+    <message>
+        <source>A notice that the shop sells only to businesses and prices exclude VAT.</source>
+        <translation>Pemberitahuan bahwa toko hanya menjual kepada bisnis dan harga belum termasuk PPN.</translation>
+    </message>
+    <message>
+        <source>Back in stock notice</source>
+        <translation>Pemberitahuan stok tersedia kembali</translation>
+    </message>
+    <message>
+        <source>A notice that a sold-out product returns, with a link to be notified.</source>
+        <translation>Pemberitahuan bahwa produk yang habis terjual akan tersedia kembali, dengan tautan untuk mendapatkan pemberitahuan.</translation>
+    </message>
+    <message>
+        <source>Battery disposal notice</source>
+        <translation>Pemberitahuan pembuangan baterai</translation>
+    </message>
+    <message>
+        <source>The notice that used batteries must not go in household waste and where they are taken back.</source>
+        <translation>Pemberitahuan bahwa baterai bekas tidak boleh dibuang bersama sampah rumah tangga dan tempat pengembaliannya.</translation>
+    </message>
+    <message>
+        <source>Benefit list</source>
+        <translation>Daftar keuntungan</translation>
+    </message>
+    <message>
+        <source>A list of the benefits a customer gets, each with a check mark.</source>
+        <translation>Daftar keuntungan yang didapat pelanggan, masing-masing dengan tanda centang.</translation>
+    </message>
+    <message>
+        <source>Book now button</source>
+        <translation>Tombol pesan sekarang</translation>
+    </message>
+    <message>
+        <source>A button that leads to booking a room, table, ticket or service, with an optional price from.</source>
+        <translation>Tombol yang mengarah ke pemesanan kamar, meja, tiket, atau layanan, dengan harga mulai dari yang opsional.</translation>
+    </message>
+    <message>
+        <source>Brand story</source>
+        <translation>Kisah merek</translation>
+    </message>
+    <message>
+        <source>The story of a brand: where it comes from and what it stands for.</source>
+        <translation>Kisah sebuah merek: asal-usulnya dan nilai yang diusungnya.</translation>
+    </message>
+    <message>
+        <source>Bulk order inquiry</source>
+        <translation>Permintaan pesanan dalam jumlah besar</translation>
+    </message>
+    <message>
+        <source>An invitation to ask for prices of large quantities, from a minimum quantity.</source>
+        <translation>Ajakan untuk menanyakan harga dalam jumlah besar, mulai dari jumlah minimum.</translation>
+    </message>
+    <message>
+        <source>E-mail address</source>
+        <translation>Alamat email</translation>
+    </message>
+    <message>
+        <source>Buy now button</source>
+        <translation>Tombol beli sekarang</translation>
+    </message>
+    <message>
+        <source>A button that puts a product of the shop in the basket and opens the basket to check out.</source>
+        <translation>Tombol yang memasukkan produk toko ke keranjang dan membuka keranjang untuk pembayaran.</translation>
+    </message>
+    <message>
+        <source>Buy X get Y offer</source>
+        <translation>Penawaran beli X dapat Y</translation>
+    </message>
+    <message>
+        <source>A quantity offer such as buy two, get one free.</source>
+        <translation>Penawaran jumlah seperti beli dua, gratis satu.</translation>
+    </message>
+    <message>
+        <source>Items to buy</source>
+        <translation>Item yang dibeli</translation>
+    </message>
+    <message>
+        <source>Items free</source>
+        <translation>Item gratis</translation>
+    </message>
+    <message>
+        <source>Terms and conditions address</source>
+        <translation>Alamat syarat dan ketentuan</translation>
+    </message>
+    <message>
+        <source>Callback request</source>
+        <translation>Permintaan panggilan balik</translation>
+    </message>
+    <message>
+        <source>An invitation to ask for a call back, with the hotline and a link to the request form.</source>
+        <translation>Ajakan untuk meminta dihubungi kembali, dengan hotline dan tautan ke formulir permintaan.</translation>
+    </message>
+    <message>
+        <source>Phone number</source>
+        <translation>Nomor telepon</translation>
+    </message>
+    <message>
+        <source>Opening hours</source>
+        <translation>Jam buka</translation>
+    </message>
+    <message>
+        <source>Cancel contract button</source>
+        <translation>Tombol batalkan kontrak</translation>
+    </message>
+    <message>
+        <source>The button that leads to cancelling a contract online, as consumer law requires.</source>
+        <translation>Tombol yang mengarah ke pembatalan kontrak secara online, sebagaimana diwajibkan oleh hukum konsumen.</translation>
+    </message>
+    <message>
+        <source>Cancellation policy</source>
+        <translation>Kebijakan pembatalan</translation>
+    </message>
+    <message>
+        <source>Until when a booking can be cancelled free of charge, and the fees after that.</source>
+        <translation>Batas waktu pemesanan dapat dibatalkan tanpa biaya, dan biaya setelahnya.</translation>
+    </message>
+    <message>
+        <source>Days</source>
+        <translation>Hari</translation>
+    </message>
+    <message>
+        <source>Fee</source>
+        <translation>Biaya</translation>
+    </message>
+    <message>
+        <source>Vehicle listing</source>
+        <translation>Daftar kendaraan</translation>
+    </message>
+    <message>
+        <source>A car or other vehicle for sale with make, model, year, mileage, fuel and price.</source>
+        <translation>Mobil atau kendaraan lain yang dijual dengan merek, model, tahun, jarak tempuh, bahan bakar, dan harga.</translation>
+    </message>
+    <message>
+        <source>Make</source>
+        <translation>Merek</translation>
+    </message>
+    <message>
+        <source>Mileage in km</source>
+        <translation>Jarak tempuh dalam km</translation>
+    </message>
+    <message>
+        <source>Fuel</source>
+        <translation>Bahan bakar</translation>
+    </message>
+    <message>
+        <source>Petrol</source>
+        <translation>Bensin</translation>
+    </message>
+    <message>
+        <source>Electric</source>
+        <translation>Listrik</translation>
+    </message>
+    <message>
+        <source>Hybrid</source>
+        <translation>Hibrida</translation>
+    </message>
+    <message>
+        <source>LPG</source>
+        <translation>LPG</translation>
+    </message>
+    <message>
+        <source>Hydrogen</source>
+        <translation>Hidrogen</translation>
+    </message>
+    <message>
+        <source>Condition</source>
+        <translation>Kondisi</translation>
+    </message>
+    <message>
+        <source>New</source>
+        <translation>Baru</translation>
+    </message>
+    <message>
+        <source>Used</source>
+        <translation>Bekas</translation>
+    </message>
+    <message>
+        <source>Refurbished</source>
+        <translation>Diperbarui</translation>
+    </message>
+    <message>
+        <source>Climate note on shipping</source>
+        <translation>Catatan iklim tentang pengiriman</translation>
+    </message>
+    <message>
+        <source>A note on how the shop reduces or offsets the emissions of shipping, with a link to the details.</source>
+        <translation>Catatan tentang cara toko mengurangi atau mengimbangi emisi pengiriman, dengan tautan ke rinciannya.</translation>
+    </message>
+    <message>
+        <source>Care instructions</source>
+        <translation>Petunjuk perawatan</translation>
+    </message>
+    <message>
+        <source>How to wash, clean and look after a product.</source>
+        <translation>Cara mencuci, membersihkan, dan merawat produk.</translation>
+    </message>
+    <message>
+        <source>Cashback offer</source>
+        <translation>Penawaran cashback</translation>
+    </message>
+    <message>
+        <source>Money back after a purchase, with the amount, deadline and terms.</source>
+        <translation>Uang kembali setelah pembelian, dengan jumlah, batas waktu, dan ketentuannya.</translation>
+    </message>
+    <message>
+        <source>Amount</source>
+        <translation>Jumlah</translation>
+    </message>
+    <message>
+        <source>Catalogue download</source>
+        <translation>Unduhan katalog</translation>
+    </message>
+    <message>
+        <source>A download of the product catalogue as a file, with format and size.</source>
+        <translation>Unduhan katalog produk sebagai berkas, dengan format dan ukuran.</translation>
+    </message>
+    <message>
+        <source>File format</source>
+        <translation>Format berkas</translation>
+    </message>
+    <message>
+        <source>File size</source>
+        <translation>Ukuran berkas</translation>
+    </message>
+    <message>
+        <source>Certifications</source>
+        <translation>Sertifikasi</translation>
+    </message>
+    <message>
+        <source>The certifications and standards a company or product meets.</source>
+        <translation>Sertifikasi dan standar yang dipenuhi oleh perusahaan atau produk.</translation>
+    </message>
+    <message>
+        <source>Charity registration number</source>
+        <translation>Nomor registrasi lembaga amal</translation>
+    </message>
+    <message>
+        <source>The registration number of a charity and the register it is listed in.</source>
+        <translation>Nomor registrasi lembaga amal dan daftar tempat lembaga itu terdaftar.</translation>
+    </message>
+    <message>
+        <source>Registration number</source>
+        <translation>Nomor registrasi</translation>
+    </message>
+    <message>
+        <source>Register</source>
+        <translation>Daftar</translation>
+    </message>
+    <message>
+        <source>Chat link</source>
+        <translation>Tautan obrolan</translation>
+    </message>
+    <message>
+        <source>A link inside a sentence that opens a chat on WhatsApp, Signal, Telegram or by text message, with no tracking script.</source>
+        <translation>Tautan di dalam kalimat yang membuka obrolan di WhatsApp, Signal, Telegram, atau lewat pesan teks, tanpa skrip pelacakan.</translation>
+    </message>
+    <message>
+        <source>Messaging service</source>
+        <translation>Layanan pesan</translation>
+    </message>
+    <message>
+        <source>WhatsApp</source>
+        <translation>WhatsApp</translation>
+    </message>
+    <message>
+        <source>Signal</source>
+        <translation>Signal</translation>
+    </message>
+    <message>
+        <source>Text message</source>
+        <translation>Pesan teks</translation>
+    </message>
+    <message>
+        <source>Telegram</source>
+        <translation>Telegram</translation>
+    </message>
+    <message>
+        <source>Phone number with country code, digits only</source>
+        <translation>Nomor telepon dengan kode negara, hanya angka</translation>
+    </message>
+    <message>
+        <source>User name</source>
+        <translation>Nama pengguna</translation>
+    </message>
+    <message>
+        <source>Check-in and check-out times</source>
+        <translation>Waktu check-in dan check-out</translation>
+    </message>
+    <message>
+        <source>When guests can check in and must check out.</source>
+        <translation>Kapan tamu dapat check-in dan harus check-out.</translation>
+    </message>
+    <message>
+        <source>Check-in from</source>
+        <translation>Check-in mulai</translation>
+    </message>
+    <message>
+        <source>Check-out until</source>
+        <translation>Check-out paling lambat</translation>
+    </message>
+    <message>
+        <source>Classified ad</source>
+        <translation>Iklan baris</translation>
+    </message>
+    <message>
+        <source>A small ad with item, price, condition, location and contact.</source>
+        <translation>Iklan kecil dengan item, harga, kondisi, lokasi, dan kontak.</translation>
+    </message>
+    <message>
+        <source>Location</source>
+        <translation>Lokasi</translation>
+    </message>
+    <message>
+        <source>Click and collect</source>
+        <translation>Pesan online, ambil di toko</translation>
+    </message>
+    <message>
+        <source>Ordering online and collecting in a store, with how soon the order is ready.</source>
+        <translation>Memesan secara online dan mengambil di toko, beserta perkiraan kapan pesanan siap.</translation>
+    </message>
+    <message>
+        <source>Store</source>
+        <translation>Toko</translation>
+    </message>
+    <message>
+        <source>Ready for pickup in</source>
+        <translation>Siap diambil dalam</translation>
+    </message>
+    <message>
+        <source>Click to call</source>
+        <translation>Klik untuk menelepon</translation>
+    </message>
+    <message>
+        <source>A phone number inside a sentence that starts a call when tapped.</source>
+        <translation>Nomor telepon di dalam kalimat yang memulai panggilan saat diketuk.</translation>
+    </message>
+    <message>
+        <source>Agent commission notice</source>
+        <translation>Pemberitahuan komisi agen</translation>
+    </message>
+    <message>
+        <source>The commission a buyer or tenant pays to the estate agent.</source>
+        <translation>Komisi yang dibayarkan pembeli atau penyewa kepada agen properti.</translation>
+    </message>
+    <message>
+        <source>Community invitation</source>
+        <translation>Undangan komunitas</translation>
+    </message>
+    <message>
+        <source>An invitation to join a community, forum or group, with members and a link.</source>
+        <translation>Undangan untuk bergabung dengan komunitas, forum atau grup, lengkap dengan anggota dan tautan.</translation>
+    </message>
+    <message>
+        <source>Members</source>
+        <translation>Anggota</translation>
+    </message>
+    <message>
+        <source>Company boilerplate</source>
+        <translation>Profil standar perusahaan</translation>
+    </message>
+    <message>
+        <source>The standard paragraph about the company at the end of a press release.</source>
+        <translation>Paragraf standar tentang perusahaan di akhir siaran pers.</translation>
+    </message>
+    <message>
+        <source>Company</source>
+        <translation>Perusahaan</translation>
+    </message>
+    <message>
+        <source>Comparison award</source>
+        <translation>Penghargaan perbandingan</translation>
+    </message>
+    <message>
+        <source>An editorial award in a comparison, such as best overall or best value, inside a sentence.</source>
+        <translation>Penghargaan editorial dalam suatu perbandingan, seperti terbaik secara keseluruhan atau nilai terbaik, di dalam kalimat.</translation>
+    </message>
+    <message>
+        <source>Award</source>
+        <translation>Penghargaan</translation>
+    </message>
+    <message>
+        <source>Best overall</source>
+        <translation>Terbaik secara keseluruhan</translation>
+    </message>
+    <message>
+        <source>Best value</source>
+        <translation>Nilai terbaik</translation>
+    </message>
+    <message>
+        <source>Budget pick</source>
+        <translation>Pilihan hemat</translation>
+    </message>
+    <message>
+        <source>Premium pick</source>
+        <translation>Pilihan premium</translation>
+    </message>
+    <message>
+        <source>Editors' choice</source>
+        <translation>Pilihan editor</translation>
+    </message>
+    <message>
+        <source>Compatibility note</source>
+        <translation>Catatan kompatibilitas</translation>
+    </message>
+    <message>
+        <source>Which models or devices a part or accessory fits, inside a sentence.</source>
+        <translation>Model atau perangkat mana yang cocok dengan suatu komponen atau aksesori, di dalam kalimat.</translation>
+    </message>
+    <message>
+        <source>Compatible with</source>
+        <translation>Kompatibel dengan</translation>
+    </message>
+    <message>
+        <source>Giveaway</source>
+        <translation>Hadiah undian</translation>
+    </message>
+    <message>
+        <source>A contest or sweepstakes with its prize, closing date and terms of participation.</source>
+        <translation>Kontes atau undian beserta hadiah, tanggal penutupan, dan ketentuan partisipasi.</translation>
+    </message>
+    <message>
+        <source>Prize</source>
+        <translation>Hadiah</translation>
+    </message>
+    <message>
+        <source>Contract summary</source>
+        <translation>Ringkasan kontrak</translation>
+    </message>
+    <message>
+        <source>The key terms of a contract before it is signed: price, term, notice period and renewal.</source>
+        <translation>Ketentuan utama kontrak sebelum ditandatangani: harga, jangka waktu, masa pemberitahuan, dan perpanjangan.</translation>
+    </message>
+    <message>
+        <source>Billing period</source>
+        <translation>Periode penagihan</translation>
+    </message>
+    <message>
+        <source>per month</source>
+        <translation>per bulan</translation>
+    </message>
+    <message>
+        <source>per year</source>
+        <translation>per tahun</translation>
+    </message>
+    <message>
+        <source>per week</source>
+        <translation>per minggu</translation>
+    </message>
+    <message>
+        <source>per day</source>
+        <translation>per hari</translation>
+    </message>
+    <message>
+        <source>one-time</source>
+        <translation>sekali bayar</translation>
+    </message>
+    <message>
+        <source>Term in months</source>
+        <translation>Jangka waktu dalam bulan</translation>
+    </message>
+    <message>
+        <source>Notice period</source>
+        <translation>Masa pemberitahuan</translation>
+    </message>
+    <message>
+        <source>Renews automatically</source>
+        <translation>Diperpanjang otomatis</translation>
+    </message>
+    <message>
+        <source>Offer with countdown</source>
+        <translation>Penawaran dengan hitung mundur</translation>
+    </message>
+    <message>
+        <source>A reduced price that is valid until a date, with the time left, such as an early bird offer.</source>
+        <translation>Harga diskon yang berlaku hingga tanggal tertentu, dengan sisa waktu, seperti penawaran early bird.</translation>
+    </message>
+    <message>
+        <source>Previous price</source>
+        <translation>Harga sebelumnya</translation>
+    </message>
+    <message>
+        <source>Country of origin</source>
+        <translation>Negara asal</translation>
+    </message>
+    <message>
+        <source>Where a product was made, inside a sentence.</source>
+        <translation>Tempat produk dibuat, di dalam kalimat.</translation>
+    </message>
+    <message>
+        <source>Country</source>
+        <translation>Negara</translation>
+    </message>
+    <message>
+        <source>Coupon</source>
+        <translation>Kupon</translation>
+    </message>
+    <message>
+        <source>A discount code the reader can copy, with what it gives and until when it is valid.</source>
+        <translation>Kode diskon yang dapat disalin pembaca, beserta manfaatnya dan batas waktu berlakunya.</translation>
+    </message>
+    <message>
+        <source>Code</source>
+        <translation>Kode</translation>
+    </message>
+    <message>
+        <source>Discount in percent</source>
+        <translation>Diskon dalam persen</translation>
+    </message>
+    <message>
+        <source>Valid until</source>
+        <translation>Berlaku hingga</translation>
+    </message>
+    <message>
+        <source>Coupon collection</source>
+        <translation>Koleksi kupon</translation>
+    </message>
+    <message>
+        <source>Several coupons shown together.</source>
+        <translation>Beberapa kupon yang ditampilkan bersama.</translation>
+    </message>
+    <message>
+        <source>Course offer</source>
+        <translation>Penawaran kursus</translation>
+    </message>
+    <message>
+        <source>A course with start date, length, level, free seats, price and a link to enrol.</source>
+        <translation>Kursus dengan tanggal mulai, durasi, tingkat, kursi kosong, harga, dan tautan untuk mendaftar.</translation>
+    </message>
+    <message>
+        <source>Organizer</source>
+        <translation>Penyelenggara</translation>
+    </message>
+    <message>
+        <source>Start</source>
+        <translation>Mulai</translation>
+    </message>
+    <message>
+        <source>Level</source>
+        <translation>Tingkat</translation>
+    </message>
+    <message>
+        <source>Beginner</source>
+        <translation>Pemula</translation>
+    </message>
+    <message>
+        <source>Intermediate</source>
+        <translation>Menengah</translation>
+    </message>
+    <message>
+        <source>Advanced</source>
+        <translation>Lanjutan</translation>
+    </message>
+    <message>
+        <source>Seats available</source>
+        <translation>Kursi tersedia</translation>
+    </message>
+    <message>
+        <source>Related products</source>
+        <translation>Produk terkait</translation>
+    </message>
+    <message>
+        <source>Products that go with the one shown, such as accessories.</source>
+        <translation>Produk yang cocok dengan produk yang ditampilkan, seperti aksesori.</translation>
+    </message>
+    <message>
+        <source>Crowdfunding reward</source>
+        <translation>Hadiah crowdfunding</translation>
+    </message>
+    <message>
+        <source>A reward tier of a crowdfunding campaign with pledge, estimated delivery, backers and items left.</source>
+        <translation>Tingkat hadiah dari kampanye crowdfunding dengan jumlah dukungan, perkiraan pengiriman, pendukung, dan item tersisa.</translation>
+    </message>
+    <message>
+        <source>Pledge amount</source>
+        <translation>Jumlah dukungan</translation>
+    </message>
+    <message>
+        <source>Backers</source>
+        <translation>Pendukung</translation>
+    </message>
+    <message>
+        <source>Items left</source>
+        <translation>Item tersisa</translation>
+    </message>
+    <message>
+        <source>Call to action</source>
+        <translation>Ajakan bertindak</translation>
+    </message>
+    <message>
+        <source>A headline with a short text and one or two buttons that ask the reader to act.</source>
+        <translation>Judul utama dengan teks singkat dan satu atau dua tombol yang mengajak pembaca bertindak.</translation>
+    </message>
+    <message>
+        <source>Headline</source>
+        <translation>Judul utama</translation>
+    </message>
+    <message>
+        <source>Color</source>
+        <translation>Warna</translation>
+    </message>
+    <message>
+        <source>Call to action banner</source>
+        <translation>Banner ajakan bertindak</translation>
+    </message>
+    <message>
+        <source>A wide banner that promotes a campaign, product or page, with image and button.</source>
+        <translation>Banner lebar yang mempromosikan kampanye, produk, atau halaman, dengan gambar dan tombol.</translation>
+    </message>
+    <message>
+        <source>Subtitle</source>
+        <translation>Subjudul</translation>
+    </message>
+    <message>
+        <source>Call to action button</source>
+        <translation>Tombol ajakan bertindak</translation>
+    </message>
+    <message>
+        <source>A single prominent button that links to the next step.</source>
+        <translation>Satu tombol menonjol yang menautkan ke langkah berikutnya.</translation>
+    </message>
+    <message>
+        <source>Emphasis</source>
+        <translation>Penekanan</translation>
+    </message>
+    <message>
+        <source>Primary</source>
+        <translation>Utama</translation>
+    </message>
+    <message>
+        <source>Secondary</source>
+        <translation>Sekunder</translation>
+    </message>
+    <message>
+        <source>Outline</source>
+        <translation>Garis tepi</translation>
+    </message>
+    <message>
+        <source>Size</source>
+        <translation>Ukuran</translation>
+    </message>
+    <message>
+        <source>Medium</source>
+        <translation>Sedang</translation>
+    </message>
+    <message>
+        <source>Small</source>
+        <translation>Kecil</translation>
+    </message>
+    <message>
+        <source>Large</source>
+        <translation>Besar</translation>
+    </message>
+    <message>
+        <source>Currency notice</source>
+        <translation>Pemberitahuan mata uang</translation>
+    </message>
+    <message>
+        <source>A note that prices are shown in one currency and charged in another.</source>
+        <translation>Catatan bahwa harga ditampilkan dalam satu mata uang dan ditagihkan dalam mata uang lain.</translation>
+    </message>
+    <message>
+        <source>Feedback prompt</source>
+        <translation>Permintaan umpan balik</translation>
+    </message>
+    <message>
+        <source>A short question such as "Was this helpful?" with a yes and a no link.</source>
+        <translation>Pertanyaan singkat seperti "Apakah ini membantu?" dengan tautan ya dan tidak.</translation>
+    </message>
+    <message>
+        <source>Question</source>
+        <translation>Pertanyaan</translation>
+    </message>
+    <message>
+        <source>Address for yes</source>
+        <translation>Alamat untuk ya</translation>
+    </message>
+    <message>
+        <source>Address for no</source>
+        <translation>Alamat untuk tidak</translation>
+    </message>
+    <message>
+        <source>Customer logos</source>
+        <translation>Logo pelanggan</translation>
+    </message>
+    <message>
+        <source>A row of logos of customers or clients.</source>
+        <translation>Deretan logo pelanggan atau klien.</translation>
+    </message>
+    <message>
+        <source>Customer review</source>
+        <translation>Ulasan pelanggan</translation>
+    </message>
+    <message>
+        <source>A review of a product or service by a customer, with rating, author and date.</source>
+        <translation>Ulasan atas produk atau layanan oleh pelanggan, dengan penilaian, penulis, dan tanggal.</translation>
+    </message>
+    <message>
+        <source>Rating out of 5</source>
+        <translation>Penilaian dari 5</translation>
+    </message>
+    <message>
+        <source>Author</source>
+        <translation>Penulis</translation>
+    </message>
+    <message>
+        <source>Reviewed product</source>
+        <translation>Produk yang diulas</translation>
+    </message>
+    <message>
+        <source>Case study teaser</source>
+        <translation>Cuplikan studi kasus</translation>
+    </message>
+    <message>
+        <source>A short teaser of a customer success story with the key result and a link to the full story.</source>
+        <translation>Cuplikan singkat kisah sukses pelanggan dengan hasil utama dan tautan ke kisah lengkapnya.</translation>
+    </message>
+    <message>
+        <source>Key result</source>
+        <translation>Hasil utama</translation>
+    </message>
+    <message>
+        <source>Daily special</source>
+        <translation>Menu spesial harian</translation>
+    </message>
+    <message>
+        <source>The dish or offer of the day of a restaurant or café.</source>
+        <translation>Hidangan atau penawaran hari ini dari sebuah restoran atau kafe.</translation>
+    </message>
+    <message>
+        <source>Hazard warning</source>
+        <translation>Peringatan bahaya</translation>
+    </message>
+    <message>
+        <source>The signal word and hazard statements of a dangerous product.</source>
+        <translation>Kata sinyal dan pernyataan bahaya dari produk berbahaya.</translation>
+    </message>
+    <message>
+        <source>Signal word</source>
+        <translation>Kata sinyal</translation>
+    </message>
+    <message>
+        <source>Deal box</source>
+        <translation>Kotak penawaran</translation>
+    </message>
+    <message>
+        <source>A special offer with its price, validity, terms and a link to it.</source>
+        <translation>Penawaran khusus dengan harga, masa berlaku, syarat, dan tautan ke penawaran tersebut.</translation>
+    </message>
+    <message>
+        <source>Delivery area</source>
+        <translation>Area pengiriman</translation>
+    </message>
+    <message>
+        <source>Where the shop delivers, inside a notice.</source>
+        <translation>Lokasi yang dilayani pengiriman oleh toko, di dalam sebuah pemberitahuan.</translation>
+    </message>
+    <message>
+        <source>Region</source>
+        <translation>Wilayah</translation>
+    </message>
+    <message>
+        <source>Delivery estimate</source>
+        <translation>Perkiraan pengiriman</translation>
+    </message>
+    <message>
+        <source>The expected delivery time in working days inside a sentence.</source>
+        <translation>Perkiraan waktu pengiriman dalam hari kerja di dalam sebuah kalimat.</translation>
+    </message>
+    <message>
+        <source>Fewest days</source>
+        <translation>Jumlah hari tercepat</translation>
+    </message>
+    <message>
+        <source>Most days</source>
+        <translation>Jumlah hari terlama</translation>
+    </message>
+    <message>
+        <source>Delivery options</source>
+        <translation>Opsi pengiriman</translation>
+    </message>
+    <message>
+        <source>The ways a reader can receive an order, such as delivery, express or pickup.</source>
+        <translation>Cara pembaca dapat menerima pesanan, seperti pengiriman, ekspres, atau pengambilan sendiri.</translation>
+    </message>
+    <message>
+        <source>Demo request</source>
+        <translation>Permintaan demo</translation>
+    </message>
+    <message>
+        <source>An invitation to request a product demonstration, with a link to the request form.</source>
+        <translation>Ajakan untuk meminta demonstrasi produk, dengan tautan ke formulir permintaan.</translation>
+    </message>
+    <message>
+        <source>Deposit return note</source>
+        <translation>Catatan pengembalian deposit</translation>
+    </message>
+    <message>
+        <source>The deposit charged on bottles or containers, refunded on return.</source>
+        <translation>Deposit yang dikenakan pada botol atau kontainer, dikembalikan saat barang dikembalikan.</translation>
+    </message>
+    <message>
+        <source>Digital download</source>
+        <translation>Unduhan digital</translation>
+    </message>
+    <message>
+        <source>A digital product such as an e-book or software, with format, file size, price and download link.</source>
+        <translation>Produk digital seperti e-book atau perangkat lunak, dengan format, ukuran berkas, harga, dan tautan unduh.</translation>
+    </message>
+    <message>
+        <source>Discount badge</source>
+        <translation>Lencana diskon</translation>
+    </message>
+    <message>
+        <source>A discount in percent, such as minus 20 percent, inside a sentence or on a product.</source>
+        <translation>Diskon dalam persen, misalnya minus 20 persen, di dalam kalimat atau pada produk.</translation>
+    </message>
+    <message>
+        <source>Donate button</source>
+        <translation>Tombol donasi</translation>
+    </message>
+    <message>
+        <source>A button that leads to the donation page.</source>
+        <translation>Tombol yang mengarah ke halaman donasi.</translation>
+    </message>
+    <message>
+        <source>Donation amounts</source>
+        <translation>Jumlah donasi</translation>
+    </message>
+    <message>
+        <source>Preset donation amounts the reader picks, each a link to the donation page with that amount.</source>
+        <translation>Jumlah donasi yang telah ditetapkan untuk dipilih pembaca, masing-masing berupa tautan ke halaman donasi dengan jumlah tersebut.</translation>
+    </message>
+    <message>
+        <source>Amounts (separated by ;)</source>
+        <translation>Jumlah (dipisahkan dengan ;)</translation>
+    </message>
+    <message>
+        <source>Fundraising goal</source>
+        <translation>Target penggalangan dana</translation>
+    </message>
+    <message>
+        <source>A fundraising goal with the amount raised so far as a progress bar and a link to give.</source>
+        <translation>Target penggalangan dana dengan jumlah yang terkumpul sejauh ini berupa bilah kemajuan dan tautan untuk berdonasi.</translation>
+    </message>
+    <message>
+        <source>Goal</source>
+        <translation>Target</translation>
+    </message>
+    <message>
+        <source>Raised so far</source>
+        <translation>Terkumpul sejauh ini</translation>
+    </message>
+    <message>
+        <source>Duties and customs note</source>
+        <translation>Catatan bea dan cukai</translation>
+    </message>
+    <message>
+        <source>A note on import duties and taxes for orders shipped abroad.</source>
+        <translation>Catatan tentang bea impor dan pajak untuk pesanan yang dikirim ke luar negeri.</translation>
+    </message>
+    <message>
+        <source>Editorial rating</source>
+        <translation>Penilaian redaksi</translation>
+    </message>
+    <message>
+        <source>The rating of a product by the editors, with an overall score and room for criteria.</source>
+        <translation>Penilaian suatu produk oleh redaksi, dengan skor keseluruhan dan ruang untuk kriteria.</translation>
+    </message>
+    <message>
+        <source>E-mail preheader</source>
+        <translation>Preheader email</translation>
+    </message>
+    <message>
+        <source>The hidden preview text of a newsletter that mail programs show after the subject.</source>
+        <translation>Teks pratinjau tersembunyi dari sebuah newsletter yang ditampilkan program email setelah subjek.</translation>
+    </message>
+    <message>
+        <source>E-mail this page</source>
+        <translation>Kirim halaman ini lewat email</translation>
+    </message>
+    <message>
+        <source>A link inside a sentence that opens a new e-mail with the address of the page.</source>
+        <translation>Tautan di dalam kalimat yang membuka email baru dengan alamat halaman tersebut.</translation>
+    </message>
+    <message>
+        <source>Text to share</source>
+        <translation>Teks untuk dibagikan</translation>
+    </message>
+    <message>
+        <source>View in browser link</source>
+        <translation>Tautan lihat di browser</translation>
+    </message>
+    <message>
+        <source>The link at the top of a newsletter to its web version.</source>
+        <translation>Tautan di bagian atas newsletter menuju versi webnya.</translation>
+    </message>
+    <message>
+        <source>Embargo notice</source>
+        <translation>Pemberitahuan embargo</translation>
+    </message>
+    <message>
+        <source>A notice that a press release may not be published before a date.</source>
+        <translation>Pemberitahuan bahwa siaran pers tidak boleh dipublikasikan sebelum tanggal tertentu.</translation>
+    </message>
+    <message>
+        <source>Time</source>
+        <translation>Waktu</translation>
+    </message>
+    <message>
+        <source>Endorsement</source>
+        <translation>Testimoni</translation>
+    </message>
+    <message>
+        <source>A recommendation by an expert or known person, with photo and role.</source>
+        <translation>Rekomendasi dari seorang pakar atau tokoh terkenal, dengan foto dan peran.</translation>
+    </message>
+    <message>
+        <source>Quote</source>
+        <translation>Kutipan</translation>
+    </message>
+    <message>
+        <source>Job title</source>
+        <translation>Jabatan</translation>
+    </message>
+    <message>
+        <source>Energy performance certificate</source>
+        <translation>Sertifikat kinerja energi</translation>
+    </message>
+    <message>
+        <source>The energy performance of a building as real estate ads must state: class, demand and certificate type.</source>
+        <translation>Kinerja energi suatu bangunan sebagaimana wajib dicantumkan dalam iklan properti: kelas, kebutuhan, dan tipe sertifikat.</translation>
+    </message>
+    <message>
+        <source>Energy class of the building</source>
+        <translation>Kelas energi bangunan</translation>
+    </message>
+    <message>
+        <source>A+</source>
+        <translation>A+</translation>
+    </message>
+    <message>
+        <source>A</source>
+        <translation>A</translation>
+    </message>
+    <message>
+        <source>B</source>
+        <translation>B</translation>
+    </message>
+    <message>
+        <source>C</source>
+        <translation>C</translation>
+    </message>
+    <message>
+        <source>D</source>
+        <translation>D</translation>
+    </message>
+    <message>
+        <source>E</source>
+        <translation>E</translation>
+    </message>
+    <message>
+        <source>F</source>
+        <translation>F</translation>
+    </message>
+    <message>
+        <source>G</source>
+        <translation>G</translation>
+    </message>
+    <message>
+        <source>H</source>
+        <translation>H</translation>
+    </message>
+    <message>
+        <source>Energy demand in kWh/(m²·a)</source>
+        <translation>Kebutuhan energi dalam kWh/(m²·a)</translation>
+    </message>
+    <message>
+        <source>Energy label</source>
+        <translation>Label energi</translation>
+    </message>
+    <message>
+        <source>The EU energy efficiency class of a product with a link to the product data sheet.</source>
+        <translation>Kelas efisiensi energi UE dari sebuah produk dengan tautan ke lembar data produk.</translation>
+    </message>
+    <message>
+        <source>Energy efficiency class</source>
+        <translation>Kelas efisiensi energi</translation>
+    </message>
+    <message>
+        <source>Event promotion</source>
+        <translation>Promosi peristiwa</translation>
+    </message>
+    <message>
+        <source>A promotion of an event with date, place, image and a link to it.</source>
+        <translation>Promosi sebuah peristiwa dengan tanggal, tempat, gambar, dan tautan ke peristiwa tersebut.</translation>
+    </message>
+    <message>
+        <source>Ticket offer</source>
+        <translation>Penawaran tiket</translation>
+    </message>
+    <message>
+        <source>Tickets for an event with date, place, price, availability and a link to buy.</source>
+        <translation>Tiket untuk sebuah peristiwa dengan tanggal, tempat, harga, ketersediaan, dan tautan untuk membeli.</translation>
+    </message>
+    <message>
+        <source>Availability</source>
+        <translation>Ketersediaan</translation>
+    </message>
+    <message>
+        <source>In stock</source>
+        <translation>Tersedia</translation>
+    </message>
+    <message>
+        <source>Out of stock</source>
+        <translation>Stok habis</translation>
+    </message>
+    <message>
+        <source>Available for pre-order</source>
+        <translation>Tersedia untuk pra-pesan</translation>
+    </message>
+    <message>
+        <source>Available on back order</source>
+        <translation>Tersedia untuk pesanan tertunda</translation>
+    </message>
+    <message>
+        <source>Limited availability</source>
+        <translation>Ketersediaan terbatas</translation>
+    </message>
+    <message>
+        <source>Discontinued</source>
+        <translation>Dihentikan</translation>
+    </message>
+    <message>
+        <source>Rating platform badge</source>
+        <translation>Lencana platform penilaian</translation>
+    </message>
+    <message>
+        <source>The rating on a review platform, as text with a link, without a widget of the platform.</source>
+        <translation>Penilaian pada platform ulasan, berupa teks dengan tautan, tanpa widget dari platform tersebut.</translation>
+    </message>
+    <message>
+        <source>Number of reviews</source>
+        <translation>Jumlah ulasan</translation>
+    </message>
+    <message>
+        <source>Feature comparison</source>
+        <translation>Perbandingan fitur</translation>
+    </message>
+    <message>
+        <source>Two options side by side, such as us and them, each with a name and a short text.</source>
+        <translation>Dua opsi berdampingan, seperti kami dan mereka, masing-masing dengan nama dan teks singkat.</translation>
+    </message>
+    <message>
+        <source>First option</source>
+        <translation>Opsi pertama</translation>
+    </message>
+    <message>
+        <source>Text of the first option</source>
+        <translation>Teks opsi pertama</translation>
+    </message>
+    <message>
+        <source>Second option</source>
+        <translation>Opsi kedua</translation>
+    </message>
+    <message>
+        <source>Text of the second option</source>
+        <translation>Teks opsi kedua</translation>
+    </message>
+    <message>
+        <source>Product highlight</source>
+        <translation>Sorotan produk</translation>
+    </message>
+    <message>
+        <source>One outstanding feature of a product with image and text.</source>
+        <translation>Satu fitur unggulan dari sebuah produk dengan gambar dan teks.</translation>
+    </message>
+    <message>
+        <source>Financing offer</source>
+        <translation>Penawaran pembiayaan</translation>
+    </message>
+    <message>
+        <source>A financing offer with annual percentage rate, interest rate, term and the legal example.</source>
+        <translation>Penawaran pembiayaan dengan suku bunga tahunan efektif, suku bunga, jangka waktu, dan contoh sesuai ketentuan hukum.</translation>
+    </message>
+    <message>
+        <source>Annual percentage rate</source>
+        <translation>Suku bunga tahunan efektif</translation>
+    </message>
+    <message>
+        <source>Interest rate in percent</source>
+        <translation>Suku bunga dalam persen</translation>
+    </message>
+    <message>
+        <source>Flash sale countdown</source>
+        <translation>Hitung mundur flash sale</translation>
+    </message>
+    <message>
+        <source>The time left until a sale ends, with the end date shown without JavaScript.</source>
+        <translation>Waktu yang tersisa hingga penjualan berakhir, dengan tanggal berakhir yang ditampilkan tanpa JavaScript.</translation>
+    </message>
+    <message>
+        <source>Food business operator</source>
+        <translation>Pelaku usaha pangan</translation>
+    </message>
+    <message>
+        <source>The name and address of the business responsible for a food, as food labelling rules require.</source>
+        <translation>Nama dan alamat usaha yang bertanggung jawab atas suatu pangan, sebagaimana disyaratkan oleh aturan pelabelan pangan.</translation>
+    </message>
+    <message>
+        <source>Responsible business</source>
+        <translation>Bisnis yang bertanggung jawab</translation>
+    </message>
+    <message>
+        <source>Address</source>
+        <translation>Alamat</translation>
+    </message>
+    <message>
+        <source>Forward to a friend</source>
+        <translation>Teruskan ke teman</translation>
+    </message>
+    <message>
+        <source>A link in a newsletter that lets the reader recommend it to someone else.</source>
+        <translation>Tautan di dalam newsletter e-mail yang memungkinkan pembaca merekomendasikannya kepada orang lain.</translation>
+    </message>
+    <message>
+        <source>Free gift offer</source>
+        <translation>Penawaran hadiah gratis</translation>
+    </message>
+    <message>
+        <source>A free gift with an order, from a minimum order value.</source>
+        <translation>Hadiah gratis untuk pesanan, mulai dari nilai pesanan minimum tertentu.</translation>
+    </message>
+    <message>
+        <source>Minimum order value</source>
+        <translation>Nilai pesanan minimum</translation>
+    </message>
+    <message>
+        <source>Free shipping bar</source>
+        <translation>Bilah gratis ongkos kirim</translation>
+    </message>
+    <message>
+        <source>A bar that tells the reader shipping is free from a given order value.</source>
+        <translation>Bilah yang memberi tahu pembaca bahwa ongkos kirim gratis mulai dari nilai pesanan tertentu.</translation>
+    </message>
+    <message>
+        <source>Free from order value</source>
+        <translation>Gratis mulai dari nilai pesanan</translation>
+    </message>
+    <message>
+        <source>Gift card</source>
+        <translation>Kartu hadiah</translation>
+    </message>
+    <message>
+        <source>A gift card offer with its value range, image and a link to buy it.</source>
+        <translation>Penawaran kartu hadiah dengan rentang nilai, gambar, dan tautan untuk membelinya.</translation>
+    </message>
+    <message>
+        <source>Price from</source>
+        <translation>Harga mulai dari</translation>
+    </message>
+    <message>
+        <source>Price up to</source>
+        <translation>Harga hingga</translation>
+    </message>
+    <message>
+        <source>Gift option</source>
+        <translation>Opsi hadiah</translation>
+    </message>
+    <message>
+        <source>A note that an order can be gift wrapped or sent with a message, and what it costs.</source>
+        <translation>Catatan bahwa pesanan dapat dibungkus sebagai hadiah atau dikirim dengan pesan, beserta biayanya.</translation>
+    </message>
+    <message>
+        <source>Money-back guarantee</source>
+        <translation>Garansi uang kembali</translation>
+    </message>
+    <message>
+        <source>A money-back guarantee for a number of days, with a link to its terms.</source>
+        <translation>Garansi uang kembali selama beberapa hari, dengan tautan ke syarat dan ketentuannya.</translation>
+    </message>
+    <message>
+        <source>Happy hour</source>
+        <translation>Jam promo</translation>
+    </message>
+    <message>
+        <source>A daily time with lower prices, with the times and the discount.</source>
+        <translation>Waktu harian dengan harga lebih murah, beserta jam dan diskonnya.</translation>
+    </message>
+    <message>
+        <source>Campaign hashtag</source>
+        <translation>Hashtag kampanye</translation>
+    </message>
+    <message>
+        <source>The hashtag of a campaign inside a sentence, optionally linked.</source>
+        <translation>Hashtag sebuah kampanye di dalam kalimat, dapat disertai tautan.</translation>
+    </message>
+    <message>
+        <source>Hashtag</source>
+        <translation>Tagar</translation>
+    </message>
+    <message>
+        <source>Holiday closure notice</source>
+        <translation>Pemberitahuan tutup libur</translation>
+    </message>
+    <message>
+        <source>A notice that the shop or store is closed from one date to another.</source>
+        <translation>Pemberitahuan bahwa toko tutup dari satu tanggal hingga tanggal lainnya.</translation>
+    </message>
+    <message>
+        <source>End</source>
+        <translation>Akhir</translation>
+    </message>
+    <message>
+        <source>Donation impact</source>
+        <translation>Dampak donasi</translation>
+    </message>
+    <message>
+        <source>What a donation of a given amount achieves.</source>
+        <translation>Apa yang dicapai oleh donasi dengan jumlah tertentu.</translation>
+    </message>
+    <message>
+        <source>What it achieves</source>
+        <translation>Apa yang dicapai</translation>
+    </message>
+    <message>
+        <source>Ingredients</source>
+        <translation>Bahan-bahan</translation>
+    </message>
+    <message>
+        <source>The list of ingredients of a food or cosmetic product.</source>
+        <translation>Daftar bahan dari produk makanan atau kosmetik.</translation>
+    </message>
+    <message>
+        <source>Installment price</source>
+        <translation>Harga cicilan</translation>
+    </message>
+    <message>
+        <source>A price paid in monthly installments, inside a sentence.</source>
+        <translation>Harga yang dibayar dengan cicilan bulanan, di dalam kalimat.</translation>
+    </message>
+    <message>
+        <source>Number of installments</source>
+        <translation>Jumlah cicilan</translation>
+    </message>
+    <message>
+        <source>Insurance offer</source>
+        <translation>Penawaran asuransi</translation>
+    </message>
+    <message>
+        <source>An insurance added to a purchase, such as device or travel insurance, with provider and price.</source>
+        <translation>Asuransi yang ditambahkan pada pembelian, seperti asuransi perangkat atau perjalanan, dengan penyedia dan harga.</translation>
+    </message>
+    <message>
+        <source>Provider</source>
+        <translation>Penyedia</translation>
+    </message>
+    <message>
+        <source>Integrations</source>
+        <translation>Integrasi</translation>
+    </message>
+    <message>
+        <source>The tools and services a product works with.</source>
+        <translation>Alat dan layanan yang dapat digunakan bersama produk.</translation>
+    </message>
+    <message>
+        <source>Number of integrations</source>
+        <translation>Jumlah integrasi</translation>
+    </message>
+    <message>
+        <source>Launch countdown</source>
+        <translation>Hitung mundur peluncuran</translation>
+    </message>
+    <message>
+        <source>The time left until a product or service launches, with a link to be notified.</source>
+        <translation>Waktu yang tersisa hingga sebuah produk atau layanan diluncurkan, dengan tautan untuk mendapatkan pemberitahuan.</translation>
+    </message>
+    <message>
+        <source>Lead magnet</source>
+        <translation>Magnet prospek</translation>
+    </message>
+    <message>
+        <source>A free download such as a guide or checklist that the reader gets in exchange for signing up.</source>
+        <translation>Unduhan gratis seperti panduan atau daftar periksa yang diterima pembaca sebagai imbalan atas pendaftaran.</translation>
+    </message>
+    <message>
+        <source>License key</source>
+        <translation>Kunci lisensi</translation>
+    </message>
+    <message>
+        <source>A software license key the customer can copy, with the product and version.</source>
+        <translation>Kunci lisensi perangkat lunak yang dapat disalin oleh pelanggan, beserta produk dan versinya.</translation>
+    </message>
+    <message>
+        <source>Version</source>
+        <translation>Versi</translation>
+    </message>
+    <message>
+        <source>Limited edition</source>
+        <translation>Edisi terbatas</translation>
+    </message>
+    <message>
+        <source>A product made in a limited number, with the edition size and the items left.</source>
+        <translation>Produk yang dibuat dalam jumlah terbatas, dengan ukuran edisi dan item yang tersisa.</translation>
+    </message>
+    <message>
+        <source>Edition size</source>
+        <translation>Ukuran edisi</translation>
+    </message>
+    <message>
+        <source>Low stock notice</source>
+        <translation>Pemberitahuan stok menipis</translation>
+    </message>
+    <message>
+        <source>How many items of a product are left.</source>
+        <translation>Berapa banyak item suatu produk yang tersisa.</translation>
+    </message>
+    <message>
+        <source>Loan payment calculator</source>
+        <translation>Kalkulator cicilan pinjaman</translation>
+    </message>
+    <message>
+        <source>A calculator for the monthly payment of a loan.</source>
+        <translation>Kalkulator untuk cicilan bulanan sebuah pinjaman.</translation>
+    </message>
+    <message>
+        <source>Lowest previous price</source>
+        <translation>Harga terendah sebelumnya</translation>
+    </message>
+    <message>
+        <source>The lowest price of the last 30 days before a price reduction, as EU price rules require.</source>
+        <translation>Harga terendah dalam 30 hari terakhir sebelum penurunan harga, sebagaimana disyaratkan oleh aturan harga Uni Eropa.</translation>
+    </message>
+    <message>
+        <source>Loyalty points</source>
+        <translation>Poin loyalitas</translation>
+    </message>
+    <message>
+        <source>How many loyalty points a purchase earns, inside a sentence.</source>
+        <translation>Berapa banyak poin loyalitas yang diperoleh dari sebuah pembelian, di dalam kalimat.</translation>
+    </message>
+    <message>
+        <source>Points</source>
+        <translation>Poin</translation>
+    </message>
+    <message>
+        <source>Loyalty program</source>
+        <translation>Program loyalitas</translation>
+    </message>
+    <message>
+        <source>A loyalty program with its benefits and a link to join.</source>
+        <translation>Program loyalitas beserta manfaatnya dan tautan untuk bergabung.</translation>
+    </message>
+    <message>
+        <source>Loyalty tier</source>
+        <translation>Tingkat loyalitas</translation>
+    </message>
+    <message>
+        <source>A tier of a loyalty program with its benefits.</source>
+        <translation>Satu tingkat dari program loyalitas beserta manfaatnya.</translation>
+    </message>
+    <message>
+        <source>Tier</source>
+        <translation>Tingkat</translation>
+    </message>
+    <message>
+        <source>Bronze</source>
+        <translation>Perunggu</translation>
+    </message>
+    <message>
+        <source>Silver</source>
+        <translation>Perak</translation>
+    </message>
+    <message>
+        <source>Gold</source>
+        <translation>Emas</translation>
+    </message>
+    <message>
+        <source>Marketing consent notice</source>
+        <translation>Pemberitahuan persetujuan pemasaran</translation>
+    </message>
+    <message>
+        <source>The consent text next to a sign-up form: what the reader agrees to and how to withdraw consent.</source>
+        <translation>Teks persetujuan di samping formulir pendaftaran: hal yang disetujui pembaca dan cara menarik persetujuan.</translation>
+    </message>
+    <message>
+        <source>Marketplace notice</source>
+        <translation>Pemberitahuan marketplace</translation>
+    </message>
+    <message>
+        <source>A notice that an item is sold and shipped by another seller, not by the shop itself.</source>
+        <translation>Pemberitahuan bahwa sebuah item dijual dan dikirim oleh penjual lain, bukan oleh toko itu sendiri.</translation>
+    </message>
+    <message>
+        <source>Matching gift</source>
+        <translation>Donasi pendamping</translation>
+    </message>
+    <message>
+        <source>A campaign in which a sponsor doubles every donation until a date or amount.</source>
+        <translation>Kampanye di mana seorang sponsor menggandakan setiap donasi hingga tanggal atau jumlah tertentu.</translation>
+    </message>
+    <message>
+        <source>Press kit</source>
+        <translation>Kit pers</translation>
+    </message>
+    <message>
+        <source>A download of logos, photos and facts for journalists.</source>
+        <translation>Unduhan logo, foto, dan fakta untuk jurnalis.</translation>
+    </message>
+    <message>
+        <source>Member price</source>
+        <translation>Harga anggota</translation>
+    </message>
+    <message>
+        <source>A members-only price inside a sentence, with a link to join.</source>
+        <translation>Harga khusus anggota di dalam kalimat, dengan tautan untuk bergabung.</translation>
+    </message>
+    <message>
+        <source>Membership invitation</source>
+        <translation>Undangan keanggotaan</translation>
+    </message>
+    <message>
+        <source>An invitation to become a member, with the price and the benefits.</source>
+        <translation>Undangan untuk menjadi anggota, beserta harga dan manfaatnya.</translation>
+    </message>
+    <message>
+        <source>Menu item</source>
+        <translation>Item menu</translation>
+    </message>
+    <message>
+        <source>A dish or drink on a menu with its price, description and allergens.</source>
+        <translation>Hidangan atau minuman dalam menu beserta harga, deskripsi, dan alergennya.</translation>
+    </message>
+    <message>
+        <source>The minimum order value of the shop inside a sentence.</source>
+        <translation>Nilai pesanan minimum toko di dalam kalimat.</translation>
+    </message>
+    <message>
+        <source>Mortgage calculator</source>
+        <translation>Kalkulator KPR</translation>
+    </message>
+    <message>
+        <source>A calculator for the monthly payment of a mortgage from price, deposit, rate and years.</source>
+        <translation>Kalkulator cicilan bulanan KPR berdasarkan harga, uang muka, suku bunga, dan jangka waktu dalam tahun.</translation>
+    </message>
+    <message>
+        <source>Deposit</source>
+        <translation>Uang muka</translation>
+    </message>
+    <message>
+        <source>Years</source>
+        <translation>Tahun</translation>
+    </message>
+    <message>
+        <source>Newsletter signup</source>
+        <translation>Pendaftaran newsletter</translation>
+    </message>
+    <message>
+        <source>A sign-up form for a newsletter of the site, with a link to the full form in e-mail.</source>
+        <translation>Formulir pendaftaran newsletter situs, dengan tautan ke formulir lengkap dalam email.</translation>
+    </message>
+    <message>
+        <source>Newsletter list ID</source>
+        <translation>ID daftar newsletter</translation>
+    </message>
+    <message>
+        <source>Net promoter score</source>
+        <translation>Skor promotor bersih (Net Promoter Score)</translation>
+    </message>
+    <message>
+        <source>The net promoter score of a company with the number of responses and the date.</source>
+        <translation>Net promoter score sebuah perusahaan beserta jumlah tanggapan dan tanggalnya.</translation>
+    </message>
+    <message>
+        <source>Score</source>
+        <translation>Skor</translation>
+    </message>
+    <message>
+        <source>Responses</source>
+        <translation>Tanggapan</translation>
+    </message>
+    <message>
+        <source>Nutrition facts</source>
+        <translation>Informasi nilai gizi</translation>
+    </message>
+    <message>
+        <source>The nutrition values of a food per 100 g or per serving.</source>
+        <translation>Nilai gizi suatu makanan per 100 g atau per porsi.</translation>
+    </message>
+    <message>
+        <source>Serving size</source>
+        <translation>Ukuran porsi</translation>
+    </message>
+    <message>
+        <source>Energy in kcal</source>
+        <translation>Energi dalam kkal</translation>
+    </message>
+    <message>
+        <source>Fat in g</source>
+        <translation>Lemak dalam g</translation>
+    </message>
+    <message>
+        <source>Carbohydrates in g</source>
+        <translation>Karbohidrat dalam g</translation>
+    </message>
+    <message>
+        <source>Sugar in g</source>
+        <translation>Gula dalam g</translation>
+    </message>
+    <message>
+        <source>Protein in g</source>
+        <translation>Protein dalam g</translation>
+    </message>
+    <message>
+        <source>Salt in g</source>
+        <translation>Garam dalam g</translation>
+    </message>
+    <message>
+        <source>Open house</source>
+        <translation>Open house (hari terbuka)</translation>
+    </message>
+    <message>
+        <source>A viewing date of a property with time, address and a link to register.</source>
+        <translation>Jadwal kunjungan properti dengan waktu, alamat, dan tautan untuk mendaftar.</translation>
+    </message>
+    <message>
+        <source>Order deadline notice</source>
+        <translation>Pemberitahuan batas waktu pemesanan</translation>
+    </message>
+    <message>
+        <source>The last day to order for delivery before a holiday or date.</source>
+        <translation>Hari terakhir untuk memesan agar dapat dikirim sebelum hari libur atau tanggal tertentu.</translation>
+    </message>
+    <message>
+        <source>Order tracking link</source>
+        <translation>Tautan pelacakan pesanan</translation>
+    </message>
+    <message>
+        <source>A link to track an order or parcel.</source>
+        <translation>Tautan untuk melacak pesanan atau paket.</translation>
+    </message>
+    <message>
+        <source>Packaging information</source>
+        <translation>Informasi kemasan</translation>
+    </message>
+    <message>
+        <source>What a product is packed in and how to dispose of the packaging.</source>
+        <translation>Bahan kemasan produk dan cara membuang kemasannya.</translation>
+    </message>
+    <message>
+        <source>Composition</source>
+        <translation>Komposisi</translation>
+    </message>
+    <message>
+        <source>Partner badge</source>
+        <translation>Lencana mitra</translation>
+    </message>
+    <message>
+        <source>A badge that shows an official partnership and its level.</source>
+        <translation>Lencana yang menunjukkan kemitraan resmi beserta tingkatnya.</translation>
+    </message>
+    <message>
+        <source>Partner</source>
+        <translation>Mitra</translation>
+    </message>
+    <message>
+        <source>Pay later notice</source>
+        <translation>Pemberitahuan bayar nanti</translation>
+    </message>
+    <message>
+        <source>A note that the reader can pay within a number of days, with the provider and terms.</source>
+        <translation>Catatan bahwa pembaca dapat membayar dalam beberapa hari, beserta penyedia dan ketentuannya.</translation>
+    </message>
+    <message>
+        <source>Payment methods</source>
+        <translation>Metode pembayaran</translation>
+    </message>
+    <message>
+        <source>The payment methods the shop accepts, as a list of names.</source>
+        <translation>Metode pembayaran yang diterima toko, berupa daftar nama.</translation>
+    </message>
+    <message>
+        <source>Payment methods (separated by ;)</source>
+        <translation>Metode pembayaran (dipisahkan dengan ;)</translation>
+    </message>
+    <message>
+        <source>Members-only content notice</source>
+        <translation>Pemberitahuan konten khusus anggota</translation>
+    </message>
+    <message>
+        <source>A notice that the rest of a text is for subscribers, with links to subscribe and sign in.</source>
+        <translation>Pemberitahuan bahwa sisa teks hanya untuk pelanggan, dengan tautan untuk berlangganan dan masuk.</translation>
+    </message>
+    <message>
+        <source>Plan comparison</source>
+        <translation>Perbandingan paket</translation>
+    </message>
+    <message>
+        <source>A table that compares the features of plans, row by row.</source>
+        <translation>Tabel yang membandingkan fitur-fitur paket, baris demi baris.</translation>
+    </message>
+    <message>
+        <source>Plan feature</source>
+        <translation>Fitur paket</translation>
+    </message>
+    <message>
+        <source>One feature of a plan, marked as included or not included.</source>
+        <translation>Satu fitur dari sebuah paket, ditandai sebagai termasuk atau tidak termasuk.</translation>
+    </message>
+    <message>
+        <source>Included</source>
+        <translation>Termasuk</translation>
+    </message>
+    <message>
+        <source>Pre-order notice</source>
+        <translation>Pemberitahuan pra-pesan</translation>
+    </message>
+    <message>
+        <source>A product that can be pre-ordered, with its release date and price.</source>
+        <translation>Produk yang dapat dipesan di muka, dengan tanggal rilis dan harganya.</translation>
+    </message>
+    <message>
+        <source>Pre-sale access</source>
+        <translation>Akses pra-penjualan</translation>
+    </message>
+    <message>
+        <source>Early access to a sale or tickets for members, with the start date and an access code.</source>
+        <translation>Akses awal ke penjualan atau tiket untuk anggota, dengan tanggal mulai dan kode akses.</translation>
+    </message>
+    <message>
+        <source>Press contact</source>
+        <translation>Kontak pers</translation>
+    </message>
+    <message>
+        <source>The contact for journalists: name, phone and e-mail.</source>
+        <translation>Kontak untuk jurnalis: nama, telepon, dan email.</translation>
+    </message>
+    <message>
+        <source>Press quote</source>
+        <translation>Kutipan pers</translation>
+    </message>
+    <message>
+        <source>A quote from a newspaper, magazine or review site, with source and link.</source>
+        <translation>Kutipan dari surat kabar, majalah, atau situs ulasan, dengan sumber dan tautan.</translation>
+    </message>
+    <message>
+        <source>Source</source>
+        <translation>Sumber</translation>
+    </message>
+    <message>
+        <source>Price change notice</source>
+        <translation>Pemberitahuan perubahan harga</translation>
+    </message>
+    <message>
+        <source>A notice that prices change on a date, with a link to the details.</source>
+        <translation>Pemberitahuan bahwa harga berubah pada tanggal tertentu, dengan tautan ke rinciannya.</translation>
+    </message>
+    <message>
+        <source>Price disclaimer</source>
+        <translation>Penafian harga</translation>
+    </message>
+    <message>
+        <source>A note that prices may have changed since a date, as used on comparison and affiliate pages.</source>
+        <translation>Catatan bahwa harga mungkin telah berubah sejak tanggal tertentu, seperti yang digunakan pada halaman perbandingan dan afiliasi.</translation>
+    </message>
+    <message>
+        <source>Price drop alert</source>
+        <translation>Peringatan penurunan harga</translation>
+    </message>
+    <message>
+        <source>A link the reader follows to be told when a price falls.</source>
+        <translation>Tautan yang diikuti pembaca untuk diberi tahu saat harga turun.</translation>
+    </message>
+    <message>
+        <source>Price list</source>
+        <translation>Daftar harga</translation>
+    </message>
+    <message>
+        <source>A list of services or items with their prices, such as at a salon or workshop.</source>
+        <translation>Daftar layanan atau item beserta harganya, misalnya di salon atau bengkel.</translation>
+    </message>
+    <message>
+        <source>Price list item</source>
+        <translation>Item daftar harga</translation>
+    </message>
+    <message>
+        <source>One line of a price list: name, price and a short note.</source>
+        <translation>Satu baris dari daftar harga: nama, harga, dan catatan singkat.</translation>
+    </message>
+    <message>
+        <source>Price match promise</source>
+        <translation>Janji kesamaan harga</translation>
+    </message>
+    <message>
+        <source>A promise to match a lower price found elsewhere, with its conditions.</source>
+        <translation>Janji untuk menyamai harga lebih rendah yang ditemukan di tempat lain, beserta ketentuannya.</translation>
+    </message>
+    <message>
+        <source>Price on request</source>
+        <translation>Harga sesuai permintaan</translation>
+    </message>
+    <message>
+        <source>A "price on request" note inside a sentence that links to the inquiry.</source>
+        <translation>Catatan "harga sesuai permintaan" di dalam kalimat yang menaut ke formulir pertanyaan.</translation>
+    </message>
+    <message>
+        <source>Price range</source>
+        <translation>Kisaran harga</translation>
+    </message>
+    <message>
+        <source>A price range from the lowest to the highest price inside a sentence.</source>
+        <translation>Kisaran harga dari harga terendah hingga tertinggi di dalam kalimat.</translation>
+    </message>
+    <message>
+        <source>A price inside a sentence, with its currency and billing period.</source>
+        <translation>Harga di dalam kalimat, beserta mata uang dan periode penagihannya.</translation>
+    </message>
+    <message>
+        <source>Pricing plan</source>
+        <translation>Paket harga</translation>
+    </message>
+    <message>
+        <source>One plan with its price, billing period, features and a button to choose it.</source>
+        <translation>Satu paket beserta harga, periode penagihan, fitur, dan tombol untuk memilihnya.</translation>
+    </message>
+    <message>
+        <source>Recommended</source>
+        <translation>Direkomendasikan</translation>
+    </message>
+    <message>
+        <source>Price table</source>
+        <translation>Tabel harga</translation>
+    </message>
+    <message>
+        <source>A table of plans with their prices and a call to action.</source>
+        <translation>Tabel paket beserta harganya dan ajakan bertindak.</translation>
+    </message>
+    <message>
+        <source>Print this page</source>
+        <translation>Cetak halaman ini</translation>
+    </message>
+    <message>
+        <source>A button inside a sentence that opens the print dialog for the page.</source>
+        <translation>Tombol di dalam kalimat yang membuka dialog cetak untuk halaman.</translation>
+    </message>
+    <message>
+        <source>Product badge</source>
+        <translation>Lencana produk</translation>
+    </message>
+    <message>
+        <source>A short label on a product, such as new, bestseller or limited.</source>
+        <translation>Label singkat pada produk, seperti baru, terlaris, atau terbatas.</translation>
+    </message>
+    <message>
+        <source>Bestseller</source>
+        <translation>Terlaris</translation>
+    </message>
+    <message>
+        <source>Limited</source>
+        <translation>Terbatas</translation>
+    </message>
+    <message>
+        <source>Exclusive</source>
+        <translation>Eksklusif</translation>
+    </message>
+    <message>
+        <source>Eco</source>
+        <translation>Ramah lingkungan</translation>
+    </message>
+    <message>
+        <source>Sale</source>
+        <translation>Obral</translation>
+    </message>
+    <message>
+        <source>Product bundle</source>
+        <translation>Paket produk</translation>
+    </message>
+    <message>
+        <source>Several products sold together at one price, with the saving.</source>
+        <translation>Beberapa produk yang dijual bersama dengan satu harga, beserta penghematannya.</translation>
+    </message>
+    <message>
+        <source>Product card</source>
+        <translation>Kartu produk</translation>
+    </message>
+    <message>
+        <source>A product with image, price, availability and a link to buy it.</source>
+        <translation>Produk dengan gambar, harga, ketersediaan, dan tautan untuk membelinya.</translation>
+    </message>
+    <message>
+        <source>Brand</source>
+        <translation>Merek</translation>
+    </message>
+    <message>
+        <source>SKU</source>
+        <translation>SKU</translation>
+    </message>
+    <message>
+        <source>Product features</source>
+        <translation>Fitur produk</translation>
+    </message>
+    <message>
+        <source>A list of the key features of a product, each marked with a check.</source>
+        <translation>Daftar fitur utama sebuah produk, masing-masing ditandai dengan centang.</translation>
+    </message>
+    <message>
+        <source>Product identifiers</source>
+        <translation>Pengenal produk</translation>
+    </message>
+    <message>
+        <source>The article number, GTIN and manufacturer part number of a product, inside a sentence.</source>
+        <translation>Nomor artikel, GTIN, dan nomor komponen produsen dari sebuah produk, di dalam kalimat.</translation>
+    </message>
+    <message>
+        <source>GTIN</source>
+        <translation>GTIN</translation>
+    </message>
+    <message>
+        <source>Manufacturer part number</source>
+        <translation>Nomor komponen produsen</translation>
+    </message>
+    <message>
+        <source>Product link</source>
+        <translation>Tautan produk</translation>
+    </message>
+    <message>
+        <source>A link to a product inside a sentence, with its price.</source>
+        <translation>Tautan ke sebuah produk di dalam kalimat, beserta harganya.</translation>
+    </message>
+    <message>
+        <source>Sale price</source>
+        <translation>Harga obral</translation>
+    </message>
+    <message>
+        <source>A reduced price inside a sentence, with the previous price struck through.</source>
+        <translation>Harga yang dikurangi di dalam kalimat, dengan harga sebelumnya dicoret.</translation>
+    </message>
+    <message>
+        <source>Product rating</source>
+        <translation>Peringkat produk</translation>
+    </message>
+    <message>
+        <source>The average rating of a product with the number of reviews and a link to them.</source>
+        <translation>Peringkat rata-rata sebuah produk dengan jumlah ulasan dan tautan ke ulasan tersebut.</translation>
+    </message>
+    <message>
+        <source>Product recall notice</source>
+        <translation>Pemberitahuan penarikan produk</translation>
+    </message>
+    <message>
+        <source>A recall of a product with the affected items, what to do and a hotline.</source>
+        <translation>Penarikan sebuah produk beserta item yang terdampak, tindakan yang harus dilakukan, dan saluran bantuan.</translation>
+    </message>
+    <message>
+        <source>Product reviews</source>
+        <translation>Ulasan produk</translation>
+    </message>
+    <message>
+        <source>A list of customer reviews of a product, with the average rating on top.</source>
+        <translation>Daftar ulasan pelanggan tentang sebuah produk, dengan peringkat rata-rata di bagian atas.</translation>
+    </message>
+    <message>
+        <source>Product safety information</source>
+        <translation>Informasi keamanan produk</translation>
+    </message>
+    <message>
+        <source>The manufacturer, its address and contact, and the safety warnings of a product, as EU product safety rules require.</source>
+        <translation>Produsen, alamat dan kontaknya, serta peringatan keselamatan sebuah produk, sebagaimana disyaratkan oleh peraturan keamanan produk Uni Eropa.</translation>
+    </message>
+    <message>
+        <source>Manufacturer</source>
+        <translation>Produsen</translation>
+    </message>
+    <message>
+        <source>Specification comparison</source>
+        <translation>Perbandingan spesifikasi</translation>
+    </message>
+    <message>
+        <source>A table that compares the specifications of products side by side.</source>
+        <translation>Tabel yang membandingkan spesifikasi produk secara berdampingan.</translation>
+    </message>
+    <message>
+        <source>Product specifications</source>
+        <translation>Spesifikasi produk</translation>
+    </message>
+    <message>
+        <source>The technical data of a product, as a table or a list.</source>
+        <translation>Data teknis sebuah produk, dalam bentuk tabel atau daftar.</translation>
+    </message>
+    <message>
+        <source>Product variants</source>
+        <translation>Varian produk</translation>
+    </message>
+    <message>
+        <source>The colors, sizes or versions in which a product is available.</source>
+        <translation>Warna, ukuran, atau versi yang tersedia untuk sebuah produk.</translation>
+    </message>
+    <message>
+        <source>Promotion bar</source>
+        <translation>Bilah promosi</translation>
+    </message>
+    <message>
+        <source>A slim bar at the top of the page with a short promotion that the reader can close.</source>
+        <translation>Bilah tipis di bagian atas halaman dengan promosi singkat yang dapat ditutup oleh pembaca.</translation>
+    </message>
+    <message>
+        <source>Promo code</source>
+        <translation>Kode promo</translation>
+    </message>
+    <message>
+        <source>A promotion code inside a sentence, with a button that copies it.</source>
+        <translation>Kode promosi di dalam kalimat, dengan tombol untuk menyalinnya.</translation>
+    </message>
+    <message>
+        <source>Promotion terms</source>
+        <translation>Syarat promosi</translation>
+    </message>
+    <message>
+        <source>The terms of a promotion in a section the reader opens.</source>
+        <translation>Syarat dan ketentuan sebuah promosi dalam seksi yang dapat dibuka pembaca.</translation>
+    </message>
+    <message>
+        <source>Property listing</source>
+        <translation>Daftar properti</translation>
+    </message>
+    <message>
+        <source>A house or flat for sale or rent with price, rooms, living area, location and image.</source>
+        <translation>Rumah atau apartemen untuk dijual atau disewakan dengan harga, jumlah kamar, luas hunian, lokasi, dan gambar.</translation>
+    </message>
+    <message>
+        <source>Offer type</source>
+        <translation>Tipe penawaran</translation>
+    </message>
+    <message>
+        <source>For sale</source>
+        <translation>Dijual</translation>
+    </message>
+    <message>
+        <source>For rent</source>
+        <translation>Disewakan</translation>
+    </message>
+    <message>
+        <source>Rooms</source>
+        <translation>Kamar</translation>
+    </message>
+    <message>
+        <source>Living area in m²</source>
+        <translation>Luas hunian dalam m²</translation>
+    </message>
+    <message>
+        <source>Pros and cons</source>
+        <translation>Kelebihan dan kekurangan</translation>
+    </message>
+    <message>
+        <source>The advantages and disadvantages of a product or option in two lists.</source>
+        <translation>Kelebihan dan kekurangan sebuah produk atau pilihan dalam dua daftar.</translation>
+    </message>
+    <message>
+        <source>Pros (separated by ;)</source>
+        <translation>Kelebihan (dipisahkan dengan ;)</translation>
+    </message>
+    <message>
+        <source>Cons (separated by ;)</source>
+        <translation>Kekurangan (dipisahkan dengan ;)</translation>
+    </message>
+    <message>
+        <source>Quantity discount note</source>
+        <translation>Catatan diskon jumlah</translation>
+    </message>
+    <message>
+        <source>A discount from a quantity, such as 10 percent off from three items, inside a sentence.</source>
+        <translation>Diskon berdasarkan jumlah, misalnya diskon 10 persen mulai dari tiga item, di dalam kalimat.</translation>
+    </message>
+    <message>
+        <source>Quote request</source>
+        <translation>Permintaan penawaran</translation>
+    </message>
+    <message>
+        <source>An invitation to ask for a price quote, by form or by e-mail.</source>
+        <translation>Ajakan untuk meminta penawaran harga, melalui formulir atau email.</translation>
+    </message>
+    <message>
+        <source>Rating criterion</source>
+        <translation>Kriteria penilaian</translation>
+    </message>
+    <message>
+        <source>One criterion of an editorial rating with its score.</source>
+        <translation>Satu kriteria dari penilaian redaksi beserta skornya.</translation>
+    </message>
+    <message>
+        <source>Monthly giving invitation</source>
+        <translation>Ajakan donasi bulanan</translation>
+    </message>
+    <message>
+        <source>An invitation to give a monthly amount instead of once, with what it achieves.</source>
+        <translation>Ajakan untuk berdonasi dengan jumlah bulanan, bukan sekali saja, beserta dampak yang dicapai.</translation>
+    </message>
+    <message>
+        <source>Referral offer</source>
+        <translation>Penawaran referral</translation>
+    </message>
+    <message>
+        <source>A refer-a-friend offer with the reward and a personal code to copy.</source>
+        <translation>Penawaran ajak teman dengan hadiah dan kode pribadi yang dapat disalin.</translation>
+    </message>
+    <message>
+        <source>Reward</source>
+        <translation>Hadiah</translation>
+    </message>
+    <message>
+        <source>Renewal reminder</source>
+        <translation>Pengingat perpanjangan</translation>
+    </message>
+    <message>
+        <source>A reminder that a subscription or license ends on a date, with a link to renew.</source>
+        <translation>Pengingat bahwa langganan atau lisensi berakhir pada tanggal tertentu, dengan tautan untuk memperpanjang.</translation>
+    </message>
+    <message>
+        <source>Rental offer</source>
+        <translation>Penawaran sewa</translation>
+    </message>
+    <message>
+        <source>Something to rent with its price per day, week or month and the deposit.</source>
+        <translation>Sesuatu untuk disewa dengan harga per hari, minggu, atau bulan dan uang jaminan.</translation>
+    </message>
+    <message>
+        <source>Repairability score</source>
+        <translation>Skor kemudahan perbaikan</translation>
+    </message>
+    <message>
+        <source>The repairability score of a device out of 10, with a link to the details.</source>
+        <translation>Skor kemudahan perbaikan sebuah perangkat dari 10, dengan tautan ke detailnya.</translation>
+    </message>
+    <message>
+        <source>Repairability score out of 10</source>
+        <translation>Skor kemudahan perbaikan dari 10</translation>
+    </message>
+    <message>
+        <source>Reservation deposit</source>
+        <translation>Uang muka reservasi</translation>
+    </message>
+    <message>
+        <source>The deposit needed to reserve, and whether it is refunded.</source>
+        <translation>Uang muka yang diperlukan untuk memesan, dan apakah dapat dikembalikan.</translation>
+    </message>
+    <message>
+        <source>Refundable</source>
+        <translation>Dapat dikembalikan</translation>
+    </message>
+    <message>
+        <source>Return policy</source>
+        <translation>Kebijakan pengembalian</translation>
+    </message>
+    <message>
+        <source>How many days the reader has to return a product and whether returns are free.</source>
+        <translation>Berapa hari pembaca dapat mengembalikan produk dan apakah pengembalian gratis.</translation>
+    </message>
+    <message>
+        <source>Free returns</source>
+        <translation>Pengembalian gratis</translation>
+    </message>
+    <message>
+        <source>Review request</source>
+        <translation>Permintaan ulasan</translation>
+    </message>
+    <message>
+        <source>A request to the customer to review a product they bought, with a link to the review form.</source>
+        <translation>Permintaan kepada pelanggan untuk mengulas produk yang telah dibeli, dengan tautan ke formulir ulasan.</translation>
+    </message>
+    <message>
+        <source>Review summary</source>
+        <translation>Ringkasan ulasan</translation>
+    </message>
+    <message>
+        <source>The average rating and number of reviews, with room for a breakdown and a link to all reviews.</source>
+        <translation>Peringkat rata-rata dan jumlah ulasan, dengan ruang untuk rincian dan tautan ke semua ulasan.</translation>
+    </message>
+    <message>
+        <source>Return on investment calculator</source>
+        <translation>Kalkulator laba atas investasi</translation>
+    </message>
+    <message>
+        <source>A calculator for the return on an investment in percent.</source>
+        <translation>Kalkulator untuk menghitung laba atas investasi dalam persen.</translation>
+    </message>
+    <message>
+        <source>Investment</source>
+        <translation>Investasi</translation>
+    </message>
+    <message>
+        <source>Return</source>
+        <translation>Laba</translation>
+    </message>
+    <message>
+        <source>Hotel room offer</source>
+        <translation>Penawaran kamar hotel</translation>
+    </message>
+    <message>
+        <source>A hotel room with its rate per night, guests and a link to book.</source>
+        <translation>Kamar hotel dengan tarif per malam, jumlah tamu, dan tautan untuk memesan.</translation>
+    </message>
+    <message>
+        <source>Guests</source>
+        <translation>Tamu</translation>
+    </message>
+    <message>
+        <source>Recommended retail price</source>
+        <translation>Harga eceran yang direkomendasikan</translation>
+    </message>
+    <message>
+        <source>A price compared with the manufacturer's recommended retail price, inside a sentence.</source>
+        <translation>Harga yang dibandingkan dengan harga eceran yang direkomendasikan produsen, di dalam kalimat.</translation>
+    </message>
+    <message>
+        <source>Sale banner</source>
+        <translation>Spanduk obral</translation>
+    </message>
+    <message>
+        <source>A banner for a sale with its discount, end date and a link to the offers.</source>
+        <translation>Spanduk untuk obral dengan diskon, tanggal berakhir, dan tautan ke penawaran.</translation>
+    </message>
+    <message>
+        <source>Same-day delivery</source>
+        <translation>Pengiriman di hari yang sama</translation>
+    </message>
+    <message>
+        <source>A note that orders placed before a time arrive the same day, in a region.</source>
+        <translation>Catatan bahwa pesanan yang dibuat sebelum waktu tertentu tiba di hari yang sama, di suatu wilayah.</translation>
+    </message>
+    <message>
+        <source>Order by</source>
+        <translation>Pesan sebelum</translation>
+    </message>
+    <message>
+        <source>Free sample request</source>
+        <translation>Permintaan sampel gratis</translation>
+    </message>
+    <message>
+        <source>An invitation to request a free sample of a product.</source>
+        <translation>Ajakan untuk meminta sampel gratis dari sebuah produk.</translation>
+    </message>
+    <message>
+        <source>Savings badge</source>
+        <translation>Lencana penghematan</translation>
+    </message>
+    <message>
+        <source>The amount the reader saves, such as save 20 EUR, inside a sentence.</source>
+        <translation>Jumlah yang dihemat pembaca, seperti hemat 20 EUR, di dalam kalimat.</translation>
+    </message>
+    <message>
+        <source>Savings calculator</source>
+        <translation>Kalkulator tabungan</translation>
+    </message>
+    <message>
+        <source>A calculator for the balance of a monthly saving plan with interest.</source>
+        <translation>Kalkulator untuk saldo rencana tabungan bulanan dengan bunga.</translation>
+    </message>
+    <message>
+        <source>Monthly saving</source>
+        <translation>Tabungan bulanan</translation>
+    </message>
+    <message>
+        <source>Seasonal promotion</source>
+        <translation>Promosi musiman</translation>
+    </message>
+    <message>
+        <source>A campaign for a season or occasion such as Black Friday, Easter or back to school.</source>
+        <translation>Kampanye untuk suatu musim atau momen seperti Black Friday, Paskah, atau tahun ajaran baru.</translation>
+    </message>
+    <message>
+        <source>Season or occasion</source>
+        <translation>Musim atau momen</translation>
+    </message>
+    <message>
+        <source>Spring</source>
+        <translation>Musim semi</translation>
+    </message>
+    <message>
+        <source>Summer</source>
+        <translation>Musim panas</translation>
+    </message>
+    <message>
+        <source>Autumn</source>
+        <translation>Musim gugur</translation>
+    </message>
+    <message>
+        <source>Winter</source>
+        <translation>Musim dingin</translation>
+    </message>
+    <message>
+        <source>Holiday season</source>
+        <translation>Musim liburan</translation>
+    </message>
+    <message>
+        <source>Black Friday</source>
+        <translation>Black Friday</translation>
+    </message>
+    <message>
+        <source>Cyber Monday</source>
+        <translation>Cyber Monday</translation>
+    </message>
+    <message>
+        <source>New Year</source>
+        <translation>Tahun Baru</translation>
+    </message>
+    <message>
+        <source>Valentine's Day</source>
+        <translation>Hari Valentine</translation>
+    </message>
+    <message>
+        <source>Easter</source>
+        <translation>Paskah</translation>
+    </message>
+    <message>
+        <source>Back to school</source>
+        <translation>Tahun ajaran baru</translation>
+    </message>
+    <message>
+        <source>Secure checkout note</source>
+        <translation>Catatan pembayaran aman</translation>
+    </message>
+    <message>
+        <source>A short note that ordering and payment are encrypted and safe, with a link to the details.</source>
+        <translation>Catatan singkat bahwa pemesanan dan pembayaran dienkripsi dan aman, dengan tautan ke rincian.</translation>
+    </message>
+    <message>
+        <source>Seller information</source>
+        <translation>Informasi penjual</translation>
+    </message>
+    <message>
+        <source>The seller of a marketplace offer with rating, location and a link to the seller.</source>
+        <translation>Penjual dari sebuah penawaran di marketplace dengan peringkat, lokasi, dan tautan ke penjual.</translation>
+    </message>
+    <message>
+        <source>Sender address</source>
+        <translation>Alamat pengirim</translation>
+    </message>
+    <message>
+        <source>The postal address of the sender that marketing e-mails must show.</source>
+        <translation>Alamat pos pengirim yang harus dicantumkan dalam email pemasaran.</translation>
+    </message>
+    <message>
+        <source>Service card</source>
+        <translation>Kartu layanan</translation>
+    </message>
+    <message>
+        <source>A service the business offers, with what it includes, the area served and a link.</source>
+        <translation>Layanan yang ditawarkan bisnis, berisi cakupannya, wilayah layanan, dan sebuah tautan.</translation>
+    </message>
+    <message>
+        <source>Service package</source>
+        <translation>Paket layanan</translation>
+    </message>
+    <message>
+        <source>A package of services with what it includes and its price.</source>
+        <translation>Paket layanan beserta cakupannya dan harganya.</translation>
+    </message>
+    <message>
+        <source>Shipping delay notice</source>
+        <translation>Pemberitahuan keterlambatan pengiriman</translation>
+    </message>
+    <message>
+        <source>A notice that orders ship later than usual, for example before holidays.</source>
+        <translation>Pemberitahuan bahwa pesanan dikirim lebih lambat dari biasanya, misalnya menjelang hari libur.</translation>
+    </message>
+    <message>
+        <source>Shipping information</source>
+        <translation>Informasi pengiriman</translation>
+    </message>
+    <message>
+        <source>How and how fast the shop ships, what it costs and from when it is free.</source>
+        <translation>Cara dan kecepatan pengiriman toko, biayanya, dan mulai kapan gratis.</translation>
+    </message>
+    <message>
+        <source>Shipping rates</source>
+        <translation>Tarif pengiriman</translation>
+    </message>
+    <message>
+        <source>A table of shipping costs by country, weight or method.</source>
+        <translation>Tabel biaya pengiriman berdasarkan negara, berat, atau metode.</translation>
+    </message>
+    <message>
+        <source>Size guide</source>
+        <translation>Panduan ukuran</translation>
+    </message>
+    <message>
+        <source>A size table that helps the reader choose the right size.</source>
+        <translation>Tabel ukuran yang membantu pembaca memilih ukuran yang tepat.</translation>
+    </message>
+    <message>
+        <source>Text message signup</source>
+        <translation>Pendaftaran pesan teks</translation>
+    </message>
+    <message>
+        <source>How to sign up for text message offers: the keyword to send and the short number.</source>
+        <translation>Cara mendaftar untuk penawaran melalui pesan teks: kata kunci yang dikirim dan nomor singkat.</translation>
+    </message>
+    <message>
+        <source>Keyword</source>
+        <translation>Kata kunci</translation>
+    </message>
+    <message>
+        <source>Short number</source>
+        <translation>Nomor singkat</translation>
+    </message>
+    <message>
+        <source>Social follow links</source>
+        <translation>Tautan ikuti media sosial</translation>
+    </message>
+    <message>
+        <source>Links to the organization's profiles on social networks.</source>
+        <translation>Tautan ke profil organisasi di jejaring sosial.</translation>
+    </message>
+    <message>
+        <source>Mastodon profile</source>
+        <translation>Profil Mastodon</translation>
+    </message>
+    <message>
+        <source>Bluesky profile</source>
+        <translation>Profil Bluesky</translation>
+    </message>
+    <message>
+        <source>LinkedIn profile</source>
+        <translation>Profil LinkedIn</translation>
+    </message>
+    <message>
+        <source>Instagram profile</source>
+        <translation>Profil Instagram</translation>
+    </message>
+    <message>
+        <source>YouTube channel</source>
+        <translation>Kanal YouTube</translation>
+    </message>
+    <message>
+        <source>Facebook page</source>
+        <translation>Halaman Facebook</translation>
+    </message>
+    <message>
+        <source>GitHub profile</source>
+        <translation>Profil GitHub</translation>
+    </message>
+    <message>
+        <source>Pixelfed profile</source>
+        <translation>Profil Pixelfed</translation>
+    </message>
+    <message>
+        <source>Social proof figure</source>
+        <translation>Angka bukti sosial</translation>
+    </message>
+    <message>
+        <source>One figure that shows trust, such as the number of customers, with a caption.</source>
+        <translation>Satu angka yang menunjukkan kepercayaan, seperti jumlah pelanggan, beserta keterangan.</translation>
+    </message>
+    <message>
+        <source>Number</source>
+        <translation>Angka</translation>
+    </message>
+    <message>
+        <source>Suffix</source>
+        <translation>Akhiran</translation>
+    </message>
+    <message>
+        <source>Caption</source>
+        <translation>Keterangan</translation>
+    </message>
+    <message>
+        <source>Social share links</source>
+        <translation>Tautan bagikan ke media sosial</translation>
+    </message>
+    <message>
+        <source>Links to share the page on social networks and by e-mail, with no trackers and no third-party scripts.</source>
+        <translation>Tautan untuk membagikan halaman di jejaring sosial dan melalui email, tanpa pelacak dan tanpa skrip pihak ketiga.</translation>
+    </message>
+    <message>
+        <source>Networks (separated by ;)</source>
+        <translation>Jejaring (dipisahkan dengan ;)</translation>
+    </message>
+    <message>
+        <source>Software license offer</source>
+        <translation>Penawaran lisensi perangkat lunak</translation>
+    </message>
+    <message>
+        <source>A software license with the number of seats, the period and the price.</source>
+        <translation>Lisensi perangkat lunak beserta jumlah pengguna, periode, dan harganya.</translation>
+    </message>
+    <message>
+        <source>Sponsors</source>
+        <translation>Sponsor</translation>
+    </message>
+    <message>
+        <source>The sponsors of an event, project or organization, with thanks.</source>
+        <translation>Para sponsor suatu peristiwa, proyek, atau organisasi, disertai ucapan terima kasih.</translation>
+    </message>
+    <message>
+        <source>Stamp card</source>
+        <translation>Kartu stempel</translation>
+    </message>
+    <message>
+        <source>A loyalty stamp card with the stamps collected and the stamps needed for the reward.</source>
+        <translation>Kartu stempel loyalitas dengan stempel yang terkumpul dan stempel yang dibutuhkan untuk hadiah.</translation>
+    </message>
+    <message>
+        <source>Stamps needed</source>
+        <translation>Stempel yang dibutuhkan</translation>
+    </message>
+    <message>
+        <source>Stamps collected</source>
+        <translation>Stempel terkumpul</translation>
+    </message>
+    <message>
+        <source>Sticky call to action bar</source>
+        <translation>Bilah ajakan bertindak tetap</translation>
+    </message>
+    <message>
+        <source>A bar with a call to action that stays at the bottom or top of the screen while the reader scrolls, until closed.</source>
+        <translation>Bilah dengan ajakan bertindak yang tetap berada di bagian bawah atau atas layar saat pembaca menggulir, sampai ditutup.</translation>
+    </message>
+    <message>
+        <source>Position</source>
+        <translation>Posisi</translation>
+    </message>
+    <message>
+        <source>Bottom</source>
+        <translation>Bawah</translation>
+    </message>
+    <message>
+        <source>Top</source>
+        <translation>Atas</translation>
+    </message>
+    <message>
+        <source>Stock status</source>
+        <translation>Status stok</translation>
+    </message>
+    <message>
+        <source>Whether a product is in stock, on pre-order or sold out, and from when it is available.</source>
+        <translation>Apakah produk tersedia, dalam pra-pesanan, atau habis terjual, dan sejak kapan produk tersedia.</translation>
+    </message>
+    <message>
+        <source>Store hours</source>
+        <translation>Jam buka toko</translation>
+    </message>
+    <message>
+        <source>The opening hours of a store, with a note on holidays.</source>
+        <translation>Jam buka sebuah toko, dengan catatan tentang hari libur.</translation>
+    </message>
+    <message>
+        <source>Store location</source>
+        <translation>Lokasi toko</translation>
+    </message>
+    <message>
+        <source>A store with its address, phone, opening hours and a link to directions.</source>
+        <translation>Sebuah toko dengan alamat, telepon, jam buka, dan tautan petunjuk arah.</translation>
+    </message>
+    <message>
+        <source>Student discount</source>
+        <translation>Diskon pelajar</translation>
+    </message>
+    <message>
+        <source>A discount for students, with how to verify status and a link to the offer.</source>
+        <translation>Diskon untuk pelajar, beserta cara memverifikasi status dan tautan ke penawarannya.</translation>
+    </message>
+    <message>
+        <source>Subscription offer</source>
+        <translation>Penawaran langganan</translation>
+    </message>
+    <message>
+        <source>A recurring subscription with its price, billing period and trial.</source>
+        <translation>Langganan berulang dengan harga, periode penagihan, dan masa percobaan.</translation>
+    </message>
+    <message>
+        <source>Trial days</source>
+        <translation>Hari percobaan</translation>
+    </message>
+    <message>
+        <source>Subscription preferences link</source>
+        <translation>Tautan preferensi langganan</translation>
+    </message>
+    <message>
+        <source>A link in a newsletter to change the topics and frequency the reader receives.</source>
+        <translation>Tautan dalam email newsletter untuk mengubah topik dan frekuensi yang diterima pembaca.</translation>
+    </message>
+    <message>
+        <source>Customer service contact</source>
+        <translation>Kontak layanan pelanggan</translation>
+    </message>
+    <message>
+        <source>How to reach customer service: phone, e-mail, opening hours and a contact page.</source>
+        <translation>Cara menghubungi layanan pelanggan: telepon, email, jam buka, dan halaman kontak.</translation>
+    </message>
+    <message>
+        <source>Survey invitation</source>
+        <translation>Undangan survei</translation>
+    </message>
+    <message>
+        <source>An invitation to take part in a survey, with how long it takes and a link to it.</source>
+        <translation>Undangan untuk mengikuti survei, beserta lama pengisiannya dan tautan ke survei tersebut.</translation>
+    </message>
+    <message>
+        <source>Sustainability label</source>
+        <translation>Label keberlanjutan</translation>
+    </message>
+    <message>
+        <source>An environmental or social certification of a product, with a link to the certifier.</source>
+        <translation>Sertifikasi lingkungan atau sosial untuk sebuah produk, dengan tautan ke lembaga penerbit sertifikat.</translation>
+    </message>
+    <message>
+        <source>Certification</source>
+        <translation>Sertifikasi</translation>
+    </message>
+    <message>
+        <source>System requirements</source>
+        <translation>Persyaratan sistem</translation>
+    </message>
+    <message>
+        <source>The hardware and software a product needs.</source>
+        <translation>Perangkat keras dan perangkat lunak yang dibutuhkan sebuah produk.</translation>
+    </message>
+    <message>
+        <source>Table reservation</source>
+        <translation>Reservasi meja</translation>
+    </message>
+    <message>
+        <source>An invitation to reserve a table, with phone, opening hours and a booking link.</source>
+        <translation>Undangan untuk memesan meja, dengan telepon, jam buka, dan tautan pemesanan.</translation>
+    </message>
+    <message>
+        <source>Tax-free shopping</source>
+        <translation>Belanja bebas pajak</translation>
+    </message>
+    <message>
+        <source>A note that travellers from outside a country can get the VAT refunded, with a link to the conditions.</source>
+        <translation>Catatan bahwa wisatawan dari luar negara tersebut dapat memperoleh pengembalian PPN, dengan tautan ke syarat dan ketentuan.</translation>
+    </message>
+    <message>
+        <source>Tax-deductible note</source>
+        <translation>Catatan pengurang pajak</translation>
+    </message>
+    <message>
+        <source>A note that donations are tax deductible and receipts are sent.</source>
+        <translation>Catatan bahwa donasi dapat dikurangkan dari pajak dan tanda terima dikirim.</translation>
+    </message>
+    <message>
+        <source>Testimonial slider</source>
+        <translation>Penggeser testimoni</translation>
+    </message>
+    <message>
+        <source>Several testimonials side by side that the reader scrolls through.</source>
+        <translation>Beberapa testimoni berdampingan yang dapat digulir oleh pembaca.</translation>
+    </message>
+    <message>
+        <source>Textile composition</source>
+        <translation>Komposisi tekstil</translation>
+    </message>
+    <message>
+        <source>The fibre composition of a textile product in percent.</source>
+        <translation>Komposisi serat produk tekstil dalam persen.</translation>
+    </message>
+    <message>
+        <source>Business account invitation</source>
+        <translation>Undangan akun bisnis</translation>
+    </message>
+    <message>
+        <source>An invitation for businesses to open a trade account with its benefits.</source>
+        <translation>Undangan bagi pelaku usaha untuk membuka akun dagang beserta manfaatnya.</translation>
+    </message>
+    <message>
+        <source>Trade-in offer</source>
+        <translation>Penawaran tukar tambah</translation>
+    </message>
+    <message>
+        <source>An offer to trade in an old device or item for credit, up to an amount.</source>
+        <translation>Penawaran untuk menukar perangkat atau item lama dengan kredit, hingga jumlah tertentu.</translation>
+    </message>
+    <message>
+        <source>Travel package</source>
+        <translation>Paket perjalanan</translation>
+    </message>
+    <message>
+        <source>A trip with destination, nights, start date, price and a link to book.</source>
+        <translation>Perjalanan dengan tujuan, jumlah malam, tanggal mulai, harga, dan tautan untuk memesan.</translation>
+    </message>
+    <message>
+        <source>Destination</source>
+        <translation>Tujuan</translation>
+    </message>
+    <message>
+        <source>Nights</source>
+        <translation>Malam</translation>
+    </message>
+    <message>
+        <source>Free trial offer</source>
+        <translation>Penawaran uji coba gratis</translation>
+    </message>
+    <message>
+        <source>A free trial for a number of days, and whether payment details are needed.</source>
+        <translation>Uji coba gratis selama beberapa hari, dan apakah data pembayaran diperlukan.</translation>
+    </message>
+    <message>
+        <source>Payment details required</source>
+        <translation>Data pembayaran wajib</translation>
+    </message>
+    <message>
+        <source>Trust badge</source>
+        <translation>Lencana kepercayaan</translation>
+    </message>
+    <message>
+        <source>A badge for secure payment, encryption, a certificate or a guarantee, with a link to the details.</source>
+        <translation>Lencana untuk pembayaran aman, enkripsi, sertifikat, atau garansi, dengan tautan ke rinciannya.</translation>
+    </message>
+    <message>
+        <source>Secure payment</source>
+        <translation>Pembayaran aman</translation>
+    </message>
+    <message>
+        <source>Encrypted connection</source>
+        <translation>Koneksi terenkripsi</translation>
+    </message>
+    <message>
+        <source>Verified shop</source>
+        <translation>Toko terverifikasi</translation>
+    </message>
+    <message>
+        <source>Certified</source>
+        <translation>Bersertifikat</translation>
+    </message>
+    <message>
+        <source>Guarantee</source>
+        <translation>Garansi</translation>
+    </message>
+    <message>
+        <source>Privacy protected</source>
+        <translation>Privasi terlindungi</translation>
+    </message>
+    <message>
+        <source>Trust badges</source>
+        <translation>Lencana kepercayaan</translation>
+    </message>
+    <message>
+        <source>A row of short promises such as free shipping, easy returns and secure payment.</source>
+        <translation>Deretan janji singkat seperti pengiriman gratis, pengembalian mudah, dan pembayaran aman.</translation>
+    </message>
+    <message>
+        <source>What is in the box</source>
+        <translation>Isi dalam kotak</translation>
+    </message>
+    <message>
+        <source>The list of everything that comes in the box with a product.</source>
+        <translation>Daftar semua yang disertakan dalam kotak bersama produk.</translation>
+    </message>
+    <message>
+        <source>Unit price</source>
+        <translation>Harga satuan</translation>
+    </message>
+    <message>
+        <source>The price per unit of measure, such as per kilogram or litre, as price rules require.</source>
+        <translation>Harga per satuan ukuran, seperti per kilogram atau liter, sesuai aturan harga.</translation>
+    </message>
+    <message>
+        <source>Reference quantity</source>
+        <translation>Kuantitas acuan</translation>
+    </message>
+    <message>
+        <source>Unit</source>
+        <translation>Satuan</translation>
+    </message>
+    <message>
+        <source>Unit price calculator</source>
+        <translation>Kalkulator harga satuan</translation>
+    </message>
+    <message>
+        <source>A calculator for the price per unit from a total price and a quantity.</source>
+        <translation>Kalkulator harga per satuan dari harga total dan kuantitas.</translation>
+    </message>
+    <message>
+        <source>Unsubscribe notice</source>
+        <translation>Pemberitahuan berhenti berlangganan</translation>
+    </message>
+    <message>
+        <source>The unsubscribe line of a newsletter with the link to unsubscribe.</source>
+        <translation>Baris berhenti berlangganan pada e-mail newsletter beserta tautan untuk berhenti berlangganan.</translation>
+    </message>
+    <message>
+        <source>Upgrade offer</source>
+        <translation>Penawaran peningkatan</translation>
+    </message>
+    <message>
+        <source>A better version of a product or plan offered as an upgrade.</source>
+        <translation>Versi produk atau paket yang lebih baik yang ditawarkan sebagai peningkatan.</translation>
+    </message>
+    <message>
+        <source>Campaign link</source>
+        <translation>Tautan kampanye</translation>
+    </message>
+    <message>
+        <source>A link inside a sentence with campaign parameters (source, medium, name) added to its address.</source>
+        <translation>Tautan di dalam kalimat dengan parameter kampanye (sumber, media, nama) yang ditambahkan pada alamatnya.</translation>
+    </message>
+    <message>
+        <source>Campaign source</source>
+        <translation>Sumber kampanye</translation>
+    </message>
+    <message>
+        <source>Campaign medium</source>
+        <translation>Media kampanye</translation>
+    </message>
+    <message>
+        <source>Campaign name</source>
+        <translation>Nama kampanye</translation>
+    </message>
+    <message>
+        <source>Value proposition</source>
+        <translation>Proposisi nilai</translation>
+    </message>
+    <message>
+        <source>The main promise of a product or company in a headline, a short text and a button.</source>
+        <translation>Janji utama sebuah produk atau perusahaan dalam judul, teks singkat, dan tombol.</translation>
+    </message>
+    <message>
+        <source>VAT notice</source>
+        <translation>Pemberitahuan PPN</translation>
+    </message>
+    <message>
+        <source>The legal note next to a price: VAT included or excluded, plus shipping, or free shipping.</source>
+        <translation>Catatan hukum di samping harga: termasuk atau tidak termasuk PPN, ditambah ongkos kirim, atau gratis ongkos kirim.</translation>
+    </message>
+    <message>
+        <source>incl. VAT</source>
+        <translation>termasuk PPN</translation>
+    </message>
+    <message>
+        <source>excl. VAT</source>
+        <translation>tidak termasuk PPN</translation>
+    </message>
+    <message>
+        <source>incl. VAT, plus shipping</source>
+        <translation>termasuk PPN, ditambah ongkos kirim</translation>
+    </message>
+    <message>
+        <source>incl. VAT, free shipping</source>
+        <translation>termasuk PPN, gratis ongkos kirim</translation>
+    </message>
+    <message>
+        <source>No VAT charged under the small business rule</source>
+        <translation>Tidak dikenakan PPN berdasarkan ketentuan usaha kecil</translation>
+    </message>
+    <message>
+        <source>Verified purchase badge</source>
+        <translation>Lencana pembelian terverifikasi</translation>
+    </message>
+    <message>
+        <source>A mark that a review comes from a customer who bought the product, inside a sentence.</source>
+        <translation>Tanda bahwa sebuah ulasan berasal dari pelanggan yang membeli produk tersebut, di dalam kalimat.</translation>
+    </message>
+    <message>
+        <source>Voucher instructions</source>
+        <translation>Petunjuk penggunaan voucher</translation>
+    </message>
+    <message>
+        <source>The steps to redeem a voucher or gift card, with its code.</source>
+        <translation>Langkah-langkah untuk menukarkan voucher atau kartu hadiah, beserta kodenya.</translation>
+    </message>
+    <message>
+        <source>Waiting list signup</source>
+        <translation>Pendaftaran daftar tunggu</translation>
+    </message>
+    <message>
+        <source>A form to join the waiting list for a product or service that is not available yet.</source>
+        <translation>Formulir untuk bergabung dalam daftar tunggu produk atau layanan yang belum tersedia.</translation>
+    </message>
+    <message>
+        <source>Warranty extension offer</source>
+        <translation>Penawaran perpanjangan garansi</translation>
+    </message>
+    <message>
+        <source>An offer to extend the warranty of a product by years, with price.</source>
+        <translation>Penawaran untuk memperpanjang garansi produk selama beberapa tahun, beserta harga.</translation>
+    </message>
+    <message>
+        <source>Warranty information</source>
+        <translation>Informasi garansi</translation>
+    </message>
+    <message>
+        <source>The warranty or guarantee of a product: how many years it runs and where the terms are.</source>
+        <translation>Garansi produk: berapa tahun berlakunya dan di mana syarat-syaratnya.</translation>
+    </message>
+    <message>
+        <source>Webinar registration</source>
+        <translation>Pendaftaran webinar</translation>
+    </message>
+    <message>
+        <source>An online event with date, time and length, and a link to register.</source>
+        <translation>Peristiwa daring dengan tanggal, waktu, dan durasi, serta tautan untuk mendaftar.</translation>
+    </message>
+    <message>
+        <source>Electrical waste notice</source>
+        <translation>Pemberitahuan limbah elektronik</translation>
+    </message>
+    <message>
+        <source>The take-back of old electrical devices that sellers of electrical goods must explain.</source>
+        <translation>Pengambilan kembali perangkat listrik lama yang wajib dijelaskan oleh penjual barang elektronik.</translation>
+    </message>
+    <message>
+        <source>Tiered pricing</source>
+        <translation>Harga bertingkat</translation>
+    </message>
+    <message>
+        <source>Prices that fall with the quantity ordered, as a table.</source>
+        <translation>Harga yang turun sesuai jumlah pesanan, dalam bentuk tabel.</translation>
+    </message>
+    <message>
+        <source>Winner announcement</source>
+        <translation>Pengumuman pemenang</translation>
+    </message>
+    <message>
+        <source>The announcement of the winners of a giveaway, with the date.</source>
+        <translation>Pengumuman pemenang undian berhadiah, beserta tanggalnya.</translation>
+    </message>
+    <message>
+        <source>Right of withdrawal</source>
+        <translation>Hak pembatalan</translation>
+    </message>
+    <message>
+        <source>The consumer's right to withdraw from a distance contract within a number of days, with a link to the full text.</source>
+        <translation>Hak konsumen untuk membatalkan kontrak jarak jauh dalam beberapa hari, dengan tautan ke teks lengkapnya.</translation>
+    </message>
 </context>
 </TS>
