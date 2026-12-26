@@ -209,7 +209,7 @@ show only what the reader may read and are cached with the page's view cache lik
 - [Survey results](survey_results.md) (`survey_results`): The answers to one survey question as bars with their share, the number of respondents and the question asked.
 - [Vote results](vote_results.md) (`vote_results`): The result of a vote or election: votes per option or candidate, their share, the turnout and whether a majority was reached.
 - [Statistical figure](statistical_observation.md) (`statistical_observation`): One official statistical figure with what was measured, where, when and by whom, marked up as a schema.org Observation.
-- [Energy label](energy_label.md) (`energy_label`): The EU energy efficiency class of a product from A to G with its yearly consumption, the class named in text beside the colored scale.
+- [Air quality](air_quality.md) (`air_quality`): The air quality at a measuring station: the level in words, the index and the pollutant that sets it, with the time of the reading.
 - [Chemical element](periodic_element.md) (`periodic_element`): The data of a chemical element: symbol, atomic number, atomic mass, group, period, category and state.
 - [Celestial body](celestial_body.md) (`celestial_body`): The data of a planet, moon, star or other body: type, mass, radius, distance, orbital period and discovery.
 - [Significance test](significance_test.md) (`significance_test`): The result of a statistical test: the test used, statistic, degrees of freedom, p-value, effect size and whether it is significant at the level chosen.
@@ -294,7 +294,7 @@ show only what the reader may read and are cached with the page's view cache lik
 
 - [Software application](software_application.md) (`software_application`): An application with its category, operating systems, version, license and price, marked up as a schema.org SoftwareApplication.
 - [Software release](software_release.md) (`software_release`): A release of a software with version, date, stability and download, and its notes inside.
-- [System requirements](system_requirements.md) (`system_requirements`): The minimum and recommended requirements of a software: system, processor, memory, disk and more.
+- [Command-line command](cli_command.md) (`cli_command`): Documents one command of a command-line tool: what to type, its options and what each does.
 - [API endpoint](api_endpoint.md) (`api_endpoint`): Documents one endpoint of a web API: method, path, authentication, parameters and an example response.
 - [Keyboard shortcuts](shortcut_list.md) (`shortcut_list`): A table of keyboard shortcuts with their keys and what they do, with separate keys for macOS if wanted.
 - [Error codes](error_codes.md) (`error_codes`): A reference table of error codes with their meaning and what to do, such as for an API or a device.

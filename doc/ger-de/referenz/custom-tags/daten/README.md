@@ -210,7 +210,7 @@ Sie zeigen nur, was der Leser lesen darf, und werden wie jeder Inhalt mit dem Vi
 - [Umfrageergebnis](survey_results.md) (`survey_results`): Die Antworten auf eine Umfragefrage als Balken mit ihrem Anteil, der Zahl der Befragten und der gestellten Frage.
 - [Abstimmungsergebnis](vote_results.md) (`vote_results`): Das Ergebnis einer Abstimmung oder Wahl: Stimmen je Option oder Kandidat, ihr Anteil, die Beteiligung und ob eine Mehrheit erreicht wurde.
 - [Statistische Angabe](statistical_observation.md) (`statistical_observation`): Eine amtliche statistische Zahl mit dem Gemessenen, Ort, Zeitpunkt und Quelle, als schema.org-Observation ausgezeichnet.
-- [Energielabel](energy_label.md) (`energy_label`): Die EU-Energieeffizienzklasse eines Produkts von A bis G mit dem Jahresverbrauch, die Klasse im Text neben der farbigen Skala.
+- [Luftqualität](air_quality.md) (`air_quality`): Die Luftqualität an einer Messstation: die Stufe in Worten, der Index und der Schadstoff, der sie bestimmt, mit dem Zeitpunkt der Messung.
 - [Chemisches Element](periodic_element.md) (`periodic_element`): Die Daten eines chemischen Elements: Symbol, Ordnungszahl, Atommasse, Gruppe, Periode, Kategorie und Aggregatzustand.
 - [Himmelskörper](celestial_body.md) (`celestial_body`): Die Daten eines Planeten, Mondes, Sterns oder anderen Körpers: Art, Masse, Radius, Entfernung, Umlaufzeit und Entdeckung.
 - [Signifikanztest](significance_test.md) (`significance_test`): Das Ergebnis eines statistischen Tests: Verfahren, Teststatistik, Freiheitsgrade, p-Wert, Effektstärke und ob er auf dem gewählten Niveau signifikant ist.
@@ -295,7 +295,7 @@ Sie zeigen nur, was der Leser lesen darf, und werden wie jeder Inhalt mit dem Vi
 
 - [Anwendung](software_application.md) (`software_application`): Eine Anwendung mit Kategorie, Betriebssystemen, Version, Lizenz und Preis, als schema.org-SoftwareApplication ausgezeichnet.
 - [Softwareversion](software_release.md) (`software_release`): Eine Version einer Software mit Versionsnummer, Datum, Stabilität und Download, mit den Hinweisen darin.
-- [Systemanforderungen](system_requirements.md) (`system_requirements`): Die minimalen und empfohlenen Anforderungen einer Software: System, Prozessor, Arbeitsspeicher, Speicherplatz und mehr.
+- [Kommandozeilenbefehl](cli_command.md) (`cli_command`): Dokumentiert einen Befehl eines Kommandozeilenwerkzeugs: was einzugeben ist, seine Optionen und was jede bewirkt.
 - [API-Endpunkt](api_endpoint.md) (`api_endpoint`): Dokumentiert einen Endpunkt einer Web-API: Methode, Pfad, Authentifizierung, Parameter und eine Beispielantwort.
 - [Tastenkürzel](shortcut_list.md) (`shortcut_list`): Eine Tabelle von Tastenkürzeln mit Tasten und Wirkung, auf Wunsch mit eigenen Tasten für macOS.
 - [Fehlercodes](error_codes.md) (`error_codes`): Eine Referenztabelle von Fehlercodes mit Bedeutung und Abhilfe, etwa für eine API oder ein Gerät.
