@@ -574,6 +574,8 @@ class eZXHTMLXMLOutput extends eZXMLOutputHandler
         }
         // A library tag (or a stored alias of one) gets its typed, escaped $customtag variable and the template of
         // the output context; any other tag is rendered exactly as before (expCustomTagRenderer)
+        // the attribute id numbers the heading anchors (initHandlerHeader); expCustomTagHeadings links to them
+        $this->CustomTagState['attribute_id'] = (int)$this->ObjectAttributeID;
         $library = expCustomTagRenderer::prepare( $name, $attributes, $element, $this->CustomTagState, null, $this->customTagContext() );
         if ( $library !== null )
             return $library;

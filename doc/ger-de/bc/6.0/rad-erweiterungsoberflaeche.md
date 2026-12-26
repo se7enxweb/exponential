@@ -2569,7 +2569,7 @@ In dieser Installation deklariert:
 
 | Deklariert von | Registries |
 | --- | --- |
-| Kernel (`settings/rad.ini`) | Event-Listener (`site.ini [Event] Listeners[]`, `[RunnableSettings] Listeners[]`), Skripte von Cronjob-Teilen (aufgeführt, nicht hinzugezählt), Quellen der Audit-Konsole (`audit.ini [AuditSourceSettings] Sources[]`) |
+| Kernel (`settings/rad.ini`) | Event-Listener (`site.ini [Event] Listeners[]`, `[RunnableSettings] Listeners[]`), Skripte von Cronjob-Teilen (aufgeführt, nicht hinzugezählt), Quellen der Audit-Konsole (`audit.ini [AuditSourceSettings] Sources[]`), und seit 6.0.15 die Custom-Tag-Bibliothek: Bibliothekstags (`content.ini [<tag>] Label`), ihre Aliase (`Aliases[]`), Ausgabe-Templates (`Outputs[]`), schema.org-Typen (`SchemaType`), Skriptmodule (`JavaScript[]`) und Arten der Einwilligungsfassade (`[CustomTagSettings] ConsentHandlers[]`, implementieren `expCustomTagConsentHandler`); siehe [Custom Tags: die Entwickleranleitung](../../anleitungen/custom-tags-entwickler.md) |
 | ezjscore | Server-Funktionen (`ezjscore.ini [ezjscServer_<name>] Class=`) und daraus die Remote-Dienste (expservices) |
 | ezoe | Engines des Online-Editors (`ezoe.ini [EditorSettings] Engines[<id>]=`, die `expOEEditorEngine` implementieren; tinymce3, tinymce8 und tiptap von exp_oe_tiptap) |
 | expai | Provider-Typen, Provider, Modelle, Batch-APIs, Lanes, Werkzeuge, Provider für die Websuche, MCP-Server, Werkzeuge der MCP-Brücke (aufgeführt, nicht hinzugezählt), Dienstwerkzeuge (aufgeführt, nicht hinzugezählt), Ketten, Kettenschritte, Feldaktionen, Voreinstellungen, Anwender von Anfragen, Diff-Segmentierer, Abschnitte und Bereiche des Panels, Verlaufs-Repositorys, Regeln der Datenrichtlinie, Veto-Regeln für Anfragen |

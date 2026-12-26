@@ -28746,6 +28746,18 @@ Note: The packages will not be uninstalled.</source>
         <source>ezinfo.php</source>
         <translation>ezinfo.php</translation>
     </message>
+    <message>
+        <source>Library tags: type an attribute as name:type (text, number, url, color, node, image, select, boolean, date).</source>
+        <translation>লাইব্রেরী ট্যাগশিং: মখোয়-খুদিংমক অমা name:type হায়না ইপা (text, number, url, color, node, image, select, boolean, date)।</translation>
+    </message>
+    <message>
+        <source>Mark a required attribute with !, give options with =a|b or a range with =0..10.</source>
+        <translation>়مখোয়-খুদিংমক অমা ! না পাম্বা হায়না লোয়নশিনবা, বিকল্পশিং =a|b না পীবা নত্ত্রগা =0..10 না অমুং অমা পীবা।</translation>
+    </message>
+    <message>
+        <source>Tag settings: label=, family=, alias=, contains=, outputs=email|print, consent=video, schema= or interactive. Every output gets its template.</source>
+        <translation>ট্যাগ সেটিংশিং: label=, family=, alias=, contains=, outputs=email|print, consent=video, schema= নত্ত্রগা interactive। ওসি আউটপুত খুদিংমকনা মহাক্কী টেম্প্লেট লৌবা।</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/setup/rad/datatype</name>

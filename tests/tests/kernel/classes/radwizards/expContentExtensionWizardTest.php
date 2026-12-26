@@ -111,11 +111,14 @@ class expContentExtensionWizardTest extends PHPUnit\Framework\TestCase
     public function testTagList()
     {
         $tags = expContentExtensionWizard::tagList( "note: tone, size, tone, inline\nquote\n: nothing\nBad Name!: Some Attr" );
+        $short = array_map( function ( $tag ) { return array( 'name' => $tag['name'], 'inline' => $tag['inline'], 'attributes' => $tag['attributes'] ); }, $tags );
         $this->assertSame( array(
             array( 'name' => 'note', 'inline' => true, 'attributes' => array( 'tone', 'size' ) ),
             array( 'name' => 'quote', 'inline' => false, 'attributes' => array() ),
             array( 'name' => 'bad_name', 'inline' => false, 'attributes' => array( 'some_attr' ) ),
-        ), $tags );
+        ), $short );
+        // a plain attribute is a text attribute of a library tag (expCustomTagScaffold, shared with exp:customtag:create)
+        $this->assertSame( 'text', $tags[0]['types']['tone']['type'] );
         $this->assertSame( array(), expContentExtensionWizard::tagList( null ) );
         $this->assertCount( 30, expContentExtensionWizard::tagList( implode( "\n", array_map( function ( $i ) { return "t$i"; }, range( 1, 40 ) ) ) ) );
     }

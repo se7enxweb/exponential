@@ -2565,7 +2565,7 @@ Declared on this installation:
 
 | Declared by | Registries |
 | --- | --- |
-| kernel (`settings/rad.ini`) | event listeners (`site.ini [Event] Listeners[]`, `[RunnableSettings] Listeners[]`), cronjob part scripts (listed, not added), audit console sources (`audit.ini [AuditSourceSettings] Sources[]`) |
+| kernel (`settings/rad.ini`) | event listeners (`site.ini [Event] Listeners[]`, `[RunnableSettings] Listeners[]`), cronjob part scripts (listed, not added), audit console sources (`audit.ini [AuditSourceSettings] Sources[]`), and since 6.0.15 the custom tag library: library tags (`content.ini [<tag>] Label`), their aliases (`Aliases[]`), output templates (`Outputs[]`), schema.org types (`SchemaType`), script modules (`JavaScript[]`) and consent facade kinds (`[CustomTagSettings] ConsentHandlers[]`, implementing `expCustomTagConsentHandler`); see [Custom tags: the developer guide](../../guides/custom-tags-developer.md) |
 | ezjscore | server functions (`ezjscore.ini [ezjscServer_<name>] Class=`), and from them the remote services (expservices) |
 | ezoe | online editor engines (`ezoe.ini [EditorSettings] Engines[<id>]=`, implementing `expOEEditorEngine`; tinymce3, tinymce8, and exp_oe_tiptap's tiptap) |
 | expai | provider types, providers, models, batch APIs, lanes, tools, web search providers, MCP servers, MCP bridge tools (listed, not added), service tools (listed, not added), chains, chain steps, field actions, presets, request appliers, diff segmenters, panel sections and panes, history repositories, data policy rules, request veto rules |

@@ -307,6 +307,10 @@ Outputs[]=email
   `tests/tests/kernel/classes/customtags/expCustomTagLibraryRenderTest.php`.
 - The input checks of §13 hold: a missing required value, a value of the wrong type and an unknown attribute are
   refused for a new tag, and a stored tag is kept unchanged.
+- Its family's gallery page passes axe-core's WCAG 2.2 AA rules in light and dark mode, its `Label`, `Description`
+  and `AttributeLabel[]` are translated in every required locale, and the library still passes the 45,000-tag smoke
+  test. CI runs all of it in its own workflow, for the changed families on a pull request and for the whole library
+  every night: see [The custom tag library in CI](../features/6.0/custom-tag-library-ci.md).
 
 ## 12. The stored form (ezxml)
 
@@ -427,3 +431,11 @@ the RAD wizard) writes them for a new tag as `doc/customtags/<id>.md`:
 5. **Inserting it with the online editor**: the steps, the dialog fields of its attributes, and a screenshot of the
    dialog (`images/<id>-dialog.png`, 1440 px wide, light mode; the 6.0.15 tags get theirs once a site runs 6.0.15).
 6. **Outputs**: the HTML of web, e-mail and print, and the API structure (`customTags`).
+
+## 16. Exponential Platform
+
+Exponential Platform has a separate custom tag library with its own definitions
+(`se7enxweb/exponential-platform-custom-tags-bundle`). `./console exp:customtag:export` writes the definitions of this
+reference as a manifest (`share/customtags/manifest.json` for the kernel's own tags), from which the Platform side
+drafts its entries, and `./console exp:customtag:parity` compares the two libraries. Keys, type mapping and the
+release order: [Custom tags on Exponential Platform](../guides/custom-tags-platform-library.md).

@@ -128,13 +128,90 @@ class expRADCatalogue
 
         'customtag' => array(
             'group' => 'content',
-            'title' => 'XML custom tag',
-            'what'  => 'A tag authors can use in rich text, with its own attributes and its own template.',
-            'register' => ezpI18n::tr( 'design/admin/setup/rad', 'content.ini [CustomTagSettings] AvailableCustomTags[] and a [<tag>] section' ),
-            'where' => 'extension/<name>/design/standard/templates/content/datatype/view/ezxmltags/<tag>.tpl',
-            'contract' => ezpI18n::tr( 'design/admin/setup/rad', 'A template, plus ini describing the attributes' ),
+            'title' => 'XML custom tag (library tag)',
+            'what'  => 'A tag authors can use in rich text. A section with a Label makes it a library tag: typed and validated attributes, nesting rules, an English id with aliases for old ids, a template for every output on the shared base templates, schema.org and search index declarations, and switched on per site, class attribute or role. The wizard writes it with expCustomTagScaffold, the generator the console scaffold shares.',
+            'register' => ezpI18n::tr( 'design/admin/setup/rad', 'content.ini [CustomTagSettings] AvailableCustomTags[] and a [<tag>] section with Label, AttributeType[], Contains and the rest of the library keys' ),
+            'where' => 'extension/<name>/design/<design>/templates/content/datatype/view/ezxmltags/<tag>.tpl',
+            'contract' => ezpI18n::tr( 'design/admin/setup/rad', 'A template reading $customtag (escaped by default), plus ini describing the tag' ),
             'mechanism' => 'design',
-            'source' => 'settings/content.ini',
+            'source' => 'kernel/classes/customtags/expcustomtagregistry.php',
+            'tool'  => 'setup/contentextension' ),
+
+        'customtag_output' => array(
+            'group' => 'content',
+            'title' => 'Custom tag output template',
+            'what'  => 'The form of a library tag in one output other than the web page: e-mail (static, for newsletters), print, feed or api. Listed in the tag\'s Outputs[]; without one, an interactive tag falls back to the shared static template.',
+            'register' => ezpI18n::tr( 'design/admin/setup/rad', 'content.ini [<tag>] Outputs[]=email|print|feed|api' ),
+            'where' => 'extension/<name>/design/<design>/templates/content/datatype/view/ezxmltags/<output>/<tag>.tpl',
+            'contract' => ezpI18n::tr( 'design/admin/setup/rad', 'A template reading $customtag and $content; static outputs use no script and no style sheet' ),
+            'mechanism' => 'design',
+            'source' => 'kernel/classes/customtags/expcustomtagrenderer.php',
+            'tool'  => 'setup/contentextension' ),
+
+        'customtag_base' => array(
+            'group' => 'templates',
+            'title' => 'Custom tag shared base template',
+            'what'  => 'The templates library tags are built on: the consent facade of third-party tags and the static fallback of interactive tags in e-mail and print. A design replaces one to change every tag that uses it.',
+            'register' => ezpI18n::tr( 'design/admin/setup/rad', 'Nothing: a design that has the template replaces the standard one' ),
+            'where' => 'extension/<name>/design/<design>/templates/content/datatype/view/ezxmltags/customtag/consent.tpl and fallback.tpl',
+            'contract' => ezpI18n::tr( 'design/admin/setup/rad', 'A template reading $customtag and $content' ),
+            'mechanism' => 'design',
+            'source' => 'design/standard/templates/content/datatype/view/ezxmltags/customtag/consent.tpl',
+            'tool'  => 'setup/designextension' ),
+
+        'customtag_alias' => array(
+            'group' => 'content',
+            'title' => 'Custom tag alias',
+            'what'  => 'An old or translated tag id that keeps rendering through a library tag, with its old attribute names mapped to the new ones. Stored content is never rewritten; a site that still defines the old id keeps its own tag.',
+            'register' => ezpI18n::tr( 'design/admin/setup/rad', 'content.ini [<tag>] Aliases[]=<old id> and AttributeAliases[<old attribute>]=<attribute>' ),
+            'where' => 'extension/<name>/settings/content.ini.append.php',
+            'contract' => ezpI18n::tr( 'design/admin/setup/rad', 'Settings only' ),
+            'mechanism' => 'ini',
+            'source' => 'kernel/classes/customtags/expcustomtagcompiler.php',
+            'tool'  => 'setup/contentextension' ),
+
+        'customtag_enabling' => array(
+            'group' => 'access',
+            'title' => 'Custom tag enabling and policies',
+            'what'  => 'Which library tags editors are offered for new content: the curated default set, all or none, more or fewer per siteaccess, a list per class attribute, and the role policies customtag/use and customtag/trusted (raw HTML). Stored tags always render.',
+            'register' => ezpI18n::tr( 'design/admin/setup/rad', 'content.ini [CustomTagSettings] LibraryTagSet, EnabledLibraryTags[], DisabledLibraryTags[], ClassAttributeLibraryTags[], LibraryRolePolicy; [<tag>] InDefaultSet, Trusted' ),
+            'where' => 'settings/siteaccess/<siteaccess>/content.ini.append.php or extension/<name>/settings/content.ini.append.php',
+            'contract' => ezpI18n::tr( 'design/admin/setup/rad', 'Settings and role policies' ),
+            'mechanism' => 'ini',
+            'source' => 'kernel/customtag/module.php',
+            'tool'  => 'setup/settingsextension' ),
+
+        'customtag_consent' => array(
+            'group' => 'content',
+            'title' => 'Custom tag consent facade kind',
+            'what'  => 'A kind of third-party content (video, maps, posts) a library tag shows behind the consent facade: the page loads nothing from the provider until the reader chooses to, and only from allowed hosts.',
+            'register' => ezpI18n::tr( 'design/admin/setup/rad', 'content.ini [CustomTagSettings] ConsentHandlers[<kind>]=<class> and ConsentFrameHosts[]; a tag uses it with Consent=<kind>' ),
+            'where' => 'extension/<name>/classes/<class>.php',
+            'contract' => ezpI18n::tr( 'design/admin/setup/rad', 'implements expCustomTagConsentHandler' ),
+            'mechanism' => 'autoload',
+            'source' => 'kernel/classes/customtags/expcustomtagconsenthandler.php',
+            'tool'  => false ),
+
+        'customtag_schema' => array(
+            'group' => 'content',
+            'title' => 'Custom tag schema.org and search mapping',
+            'what'  => 'What a library tag tells search engines and the search index: a schema.org JSON-LD type with properties taken from its attributes, its text or its consent facade, and the attributes the search index gets.',
+            'register' => ezpI18n::tr( 'design/admin/setup/rad', 'content.ini [<tag>] SchemaType, SchemaProperty[<property>]=<attribute>|@content|@link|@frame, SearchText[]' ),
+            'where' => 'extension/<name>/settings/content.ini.append.php',
+            'contract' => ezpI18n::tr( 'design/admin/setup/rad', 'Settings only' ),
+            'mechanism' => 'ini',
+            'source' => 'kernel/classes/customtags/expcustomtagrenderer.php',
+            'tool'  => 'setup/contentextension' ),
+
+        'customtag_script' => array(
+            'group' => 'templates',
+            'title' => 'Custom tag script module',
+            'what'  => 'The vanilla JavaScript of an interactive library tag (no jQuery), linked as a module through the ezjscore packer only on pages that render the tag. The tag should work without it where it can.',
+            'register' => ezpI18n::tr( 'design/admin/setup/rad', 'content.ini [<tag>] Interactive=true and JavaScript[]=customtags/<tag>.js' ),
+            'where' => 'extension/<name>/design/<design>/javascript/customtags/<tag>.js',
+            'contract' => ezpI18n::tr( 'design/admin/setup/rad', 'A script that runs once per page and finds its tags by data-exp-tag' ),
+            'mechanism' => 'design',
+            'source' => 'kernel/classes/customtags/expcustomtagassets.php',
             'tool'  => 'setup/contentextension' ),
 
         'xmlinput' => array(

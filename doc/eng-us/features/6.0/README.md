@@ -280,6 +280,7 @@ nginx with PHP-FPM keep working as before.
 - [Publish without notification](publish-without-notification.md)
 - [The online editor on TinyMCE 8 (opt-in, next to TinyMCE 3)](online-editor-tinymce8.md)
 - [The custom tag library: typed custom tags with a template per output](custom-tag-library.md)
+- [The custom tag library in CI: sharded tests, WCAG 2.2 AA, translations and a 45,000-tag smoke test](custom-tag-library-ci.md)
 - [The custom tag catalog in the editors: search, favorites, live preview, typed widgets, slash insert](custom-tag-editors.md)
 - [The custom tag gallery and roadmap](custom-tag-gallery.md)
 - [Rich text: characters above U+FFFF and TeX source in custom tags](rich-text-supplementary-characters-and-tex-source.md)

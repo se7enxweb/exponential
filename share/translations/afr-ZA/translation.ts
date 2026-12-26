@@ -28685,6 +28685,18 @@ Let wel: Die pakkette sal nie gedeïnstalleer word nie.</translation>
         <source>ezinfo.php</source>
         <translation>ezinfo.php</translation>
     </message>
+    <message>
+        <source>Library tags: type an attribute as name:type (text, number, url, color, node, image, select, boolean, date).</source>
+        <translation>Biblioteekmerkers: tik 'n attribuut as name:type (text, number, url, color, node, image, select, boolean, date).</translation>
+    </message>
+    <message>
+        <source>Mark a required attribute with !, give options with =a|b or a range with =0..10.</source>
+        <translation>Merk 'n vereiste attribuut met !, gee opsies met =a|b of 'n reeks met =0..10.</translation>
+    </message>
+    <message>
+        <source>Tag settings: label=, family=, alias=, contains=, outputs=email|print, consent=video, schema= or interactive. Every output gets its template.</source>
+        <translation>Merkerinstellings: label=, family=, alias=, contains=, outputs=email|print, consent=video, schema= of interactive. Elke uitvoer kry sy eie sjabloon.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/setup/rad/datatype</name>

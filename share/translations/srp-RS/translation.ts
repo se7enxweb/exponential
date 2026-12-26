@@ -28685,6 +28685,18 @@ Note: The packages will not be uninstalled.</source>
         <source>ezinfo.php</source>
         <translation>ezinfo.php</translation>
     </message>
+    <message>
+        <source>Library tags: type an attribute as name:type (text, number, url, color, node, image, select, boolean, date).</source>
+        <translation>Ознаке библиотеке: унесите атрибут у облику name:type (text, number, url, color, node, image, select, boolean, date).</translation>
+    </message>
+    <message>
+        <source>Mark a required attribute with !, give options with =a|b or a range with =0..10.</source>
+        <translation>Обележите обавезан атрибут са !, наведите опције помоћу =a|b или опсег помоћу =0..10.</translation>
+    </message>
+    <message>
+        <source>Tag settings: label=, family=, alias=, contains=, outputs=email|print, consent=video, schema= or interactive. Every output gets its template.</source>
+        <translation>Подешавања ознаке: label=, family=, alias=, contains=, outputs=email|print, consent=video, schema= или interactive. Сваки излаз добија свој шаблон.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/setup/rad/datatype</name>

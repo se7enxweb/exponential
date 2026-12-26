@@ -28746,6 +28746,18 @@ Kia mōhio: kāore e tangohia te tāutanga o ngā mōkihi.</translation>
         <source>ezinfo.php</source>
         <translation>{"t": "ezinfo.php", "identical_ok": "file name"}</translation>
     </message>
+    <message>
+        <source>Library tags: type an attribute as name:type (text, number, url, color, node, image, select, boolean, date).</source>
+        <translation>Tūtohu papakaipāpāho: patohia tētahi āhuatanga he name:type (text, number, url, color, node, image, select, boolean, date).</translation>
+    </message>
+    <message>
+        <source>Mark a required attribute with !, give options with =a|b or a range with =0..10.</source>
+        <translation>Tohia he āhuatanga e hiahiatia ana ki te !, homai ngā kōwhiringa ki te =a|b, he tiro rānei ki te =0..10.</translation>
+    </message>
+    <message>
+        <source>Tag settings: label=, family=, alias=, contains=, outputs=email|print, consent=video, schema= or interactive. Every output gets its template.</source>
+        <translation>Tautuhinga tūtohu: label=, family=, alias=, contains=, outputs=email|print, consent=video, schema=, interactive rānei. Ka whiwhi tēnā putanga i tōna tātauira.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/setup/rad/datatype</name>

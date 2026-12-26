@@ -118,7 +118,7 @@ class expCustomTagRenderer
             'consent' => $consent,
             'consent_unavailable' => $definition->get( 'consent' ) !== '' ? expCustomTagConsent::text( 'This content cannot be shown.' ) : '',
             'interactive' => $definition->isInteractive(),
-            'data' => self::providedData( $definition, $typedValues, $context ),
+            'data' => self::withCurrent( $element, $state, function () use ( $definition, $typedValues, $context ) { return self::providedData( $definition, $typedValues, $context ); } ),
         );
 
         if ( $context !== 'web' && in_array( $context, $definition->get( 'outputs', array() ), true ) )
@@ -129,6 +129,44 @@ class expCustomTagRenderer
             $template = $tag;
 
         return array( 'template_name' => $template, 'tpl_vars' => array( 'customtag' => $customtag ) );
+    }
+
+    /** @var array|null the element and attribute id of the tag a data provider is called for */
+    protected static $current = null;
+
+    /**
+     * Runs a data provider with the tag's element and the id of its content object attribute available through
+     * currentElement() and currentAttributeID() (expCustomTagHeadings reads the text's headings that way).
+     *
+     * @param DOMElement|null $element
+     * @param array $state the render state (attribute_id set by eZXHTMLXMLOutput)
+     * @param callable $call
+     * @return mixed
+     */
+    protected static function withCurrent( $element, array $state, $call )
+    {
+        $previous = self::$current;
+        self::$current = array( 'element' => $element, 'attribute_id' => isset( $state['attribute_id'] ) ? (int)$state['attribute_id'] : 0 );
+        try
+        {
+            return $call();
+        }
+        finally
+        {
+            self::$current = $previous;
+        }
+    }
+
+    /** @return DOMElement|null the <custom> element a data provider is called for */
+    public static function currentElement()
+    {
+        return self::$current !== null ? self::$current['element'] : null;
+    }
+
+    /** @return int the id of the content object attribute of the text being rendered, 0 when not known */
+    public static function currentAttributeID()
+    {
+        return self::$current !== null ? self::$current['attribute_id'] : 0;
     }
 
     /**

@@ -28746,6 +28746,18 @@ Note: The packages will not be uninstalled.</source>
         <source>ezinfo.php</source>
         <translation>ezinfo.php</translation>
     </message>
+    <message>
+        <source>Library tags: type an attribute as name:type (text, number, url, color, node, image, select, boolean, date).</source>
+        <translation>पुस्तकालयसङ्केतपदानि: गुणधर्मं name:type इति रूपेण टङ्कयन्तु (text, number, url, color, node, image, select, boolean, date)।</translation>
+    </message>
+    <message>
+        <source>Mark a required attribute with !, give options with =a|b or a range with =0..10.</source>
+        <translation>अनिवार्यं गुणधर्मं ! इत्यनेन चिह्नीकुर्वन्तु, विकल्पान् =a|b इत्यनेन ददन्तु अथवा परिसरम् =0..10 इत्यनेन।</translation>
+    </message>
+    <message>
+        <source>Tag settings: label=, family=, alias=, contains=, outputs=email|print, consent=video, schema= or interactive. Every output gets its template.</source>
+        <translation>सङ्केतपदविन्यासः: label=, family=, alias=, contains=, outputs=email|print, consent=video, schema= अथवा interactive। प्रत्येकं निर्गमः तस्य प्रतिमानं प्राप्नोति।</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/setup/rad/datatype</name>
