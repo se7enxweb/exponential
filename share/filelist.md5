@@ -33107,7 +33107,7 @@ bb57993b1d110100fe1526d2b9a985de  tests/tests/lib/ezi18n/expChineseHongKongFallb
 497722a5fd5f8624049db3bea0d408b7  tests/tests/lib/ezi18n/expSpanishTuFormTest.php
 14eed42a0ea619cad59fa62d1fba8146  tests/tests/lib/ezi18n/expTranslationMeaningTest.php
 7141a8a790cca80a49d609168a123b40  tests/tests/lib/ezi18n/expTranslationQualityTest.php
-037f7e73c433e0b613f7fd97fac95757  tests/tests/lib/ezi18n/translation-identical-allowlist.json
+de69c49036a820ea55875474e83a1f6f  tests/tests/lib/ezi18n/translation-identical-allowlist.json
 99d562ea5691945a73f1649c6b7cc76b  tests/tests/lib/ezimage/data/andernach.jpg
 e20e34d1b6a2efc798e50ebbabee680d  tests/tests/lib/ezimage/data/svg/badge.svg
 b8c98ff2af8dc8e9def7bfe094faeb8b  tests/tests/lib/ezimage/data/svg/chart.svg
@@ -34298,10 +34298,10 @@ fc5f9617a90c7bd56e241c8b11d56e8b  doc/eng-us/translation-drafts.md
 8d799d365d781184d915027606d48cfe  doc/ger-de/uebersetzungsentwuerfe.md
 168bd61c02919c47218745f941ccbc15  kernel/classes/i18n/expi18ndraft.php
 f8f100bd61de10b9cc5e2caccc7dd804  kernel/classes/i18n/expi18ndraftengine.php
-9eb2223a2378e4f359e3077d21579e6b  kernel/classes/i18n/expi18ndraftengineexpai.php
+7df1ef5fcdc8fadd28b6e75d3157a834  kernel/classes/i18n/expi18ndraftengineexpai.php
 f4ea7861640ebc5c811a6d4dbf365363  kernel/private/classes/commands/expi18ndraft.php
 3aed8071917021d44c0f6ba960897583  share/translations/glossary.json
-6e0cc2012e58917b34009acb5db23993  tests/tests/kernel/classes/i18n/expI18nDraftTest.php
+a20aaa0a5b364847a046670ee98490f2  tests/tests/kernel/classes/i18n/expI18nDraftTest.php
 93b81e1bb828ccd24223a48a007f1b27  bin/php/expcustomtagscan.php
 07e87caee79e4ad5be0c670c5e2e26a8  design/standard/javascript/customtags/exp-consent-facade.js
 8c0d72cba7b5e13be7a6674cf4559294  design/standard/stylesheets/customtags.css
@@ -34312,7 +34312,7 @@ f9c6ee6c6294d55c1f1405be006e3855  design/standard/templates/content/datatype/vie
 61689a75e034af242e2aaeb9ee95e596  design/standard/templates/content/datatype/view/ezxmltags/customtag/fallback.tpl
 82b5545bd78d019e760a34140fbb42c1  design/standard/templates/content/datatype/view/ezxmltags/email/collapsible_section.tpl
 65af17977526aa9b2b2cf42762a9365e  design/standard/templates/content/datatype/view/ezxmltags/video_player.tpl
-a7cd3b1d874533f74b23e9187964ac96  doc/changelogs/6.0/unreleased/custom-tags-system-core.md
+0d9b50b52505f643ec5b9d99cda5ca08  doc/changelogs/6.0/unreleased/custom-tags-system-core.md
 f3bd1d5b57382e1d3c957b394aa2f72b  doc/eng-us/bc/6.0/custom-tag-library.md
 c6a380fc03c89c72b5dd735afd7f70ab  doc/eng-us/customtags/README.md
 eb864a001bb3f2a54d0a936dc1617685  doc/eng-us/customtags/callout.md
@@ -35303,3 +35303,4 @@ cbc9c9c1a6b071d61553125135275e93  doc/ger-de/referenz/custom-tags/handel/webinar
 4b8656805199d569f81c962beec2da52  doc/ger-de/referenz/custom-tags/handel/wholesale_price_table.md
 e097a344bfe871dff58330762bc8d4ad  doc/ger-de/referenz/custom-tags/handel/winner_announcement.md
 be7f665085cf50a227e76307b5a51b21  doc/ger-de/referenz/custom-tags/handel/withdrawal_notice.md
+7c861542d05bffd2481fec01e5b0459e  doc/changelogs/6.0/unreleased/i18n-draft-answers-as-objects.md
