@@ -1,0 +1,314 @@
+name: Custom tags
+
+# The gates of the kernel's custom tag library (settings/content.ini, doc/eng-us/features/6.0/custom-tag-library.md).
+# The library grows to thousands of tags, so its generated tests run here, apart from the PHPUnit workflow, and only
+# as much as a change needs. See doc/eng-us/features/6.0/custom-tag-library-ci.md.
+#
+#   select           chooses what to test: on a pull request the families its change touches (a change to a shared
+#                    part -- the registry, the base templates, customtags.css, the rich text handlers, these tests --
+#                    tests every family); on main, the nightly schedule and a manual run the whole library.
+#                    .github/scripts/customtag_select.py
+#   library (n/N)    expCustomTagLibraryRenderTest of the chosen families, sharded (CUSTOMTAG_SHARD=n/N, about 500
+#                    tags per shard, at most 8 shards on a pull request and 16 otherwise)
+#   accessibility    a gallery page per family (every tag rendered with its defaults), checked with axe-core against
+#                    WCAG 2.2 AA in light and in dark mode; the pages and the report are kept as an artifact
+#   translations     every Label, Description and AttributeLabel in every admin locale (context content/customtags):
+#                    the locales of the repository variable CUSTOMTAG_TRANSLATIONS_REQUIRED (default ger-DE; "all"
+#                    once the translation pipeline covers every admin language) fail the check, the others are
+#                    counted. A pull request checks the tags whose sections it adds or changes.
+#   performance      the 45,000-tag smoke test (compile, cache, a page view, parsing the settings) against generous
+#                    budgets; on a pull request only when a shared part changed
+#
+# None of these jobs needs a database. Every job has a time limit well under the slowest job of the PHPUnit
+# workflow; a pull request that changes no custom tag runs only select and translations (seconds).
+on:
+  push:
+    branches: [ main, master, 'integration/**' ]
+  pull_request:
+    branches: [ main, master ]
+  schedule:
+    - cron: '23 3 * * *'   # nightly: the whole library, 03:23 UTC
+  workflow_dispatch:
+    inputs:
+      families:
+        description: 'Families to test, comma separated (empty: every family)'
+        required: false
+        default: ''
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name != 'schedule' && github.ref != 'refs/heads/main' }}
+
+env:
+  EXP_TELEMETRY_CHANNEL_INTERNAL: "1"
+  COMPOSER_ROOT_VERSION: dev-main
+  CI_COMPOSER_FILE: composer.ci-customtags.json
+
+jobs:
+  select:
+    name: Custom tags (select)
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      families: ${{ steps.select.outputs.families }}
+      family_list: ${{ steps.select.outputs.family_list }}
+      run: ${{ steps.select.outputs.run }}
+      shards: ${{ steps.select.outputs.shards }}
+      everything: ${{ steps.select.outputs.families == 'all' }}
+      translation_scope: ${{ steps.select.outputs.translation_scope }}
+      changed_tags: ${{ steps.select.outputs.changed_tags }}
+    steps:
+      # A pull request is checked out as the merge commit, whose first parent is the base branch: HEAD^1..HEAD is
+      # exactly the change, so a depth of 2 is enough
+      - name: Checkout code
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 2
+
+      - name: Choose the families
+        id: select
+        env:
+          FAMILIES: ${{ github.event.inputs.families }}
+        run: |
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            python3 .github/scripts/customtag_select.py --base HEAD^1 --tags-per-shard 500 --max-shards 8 --github-output "$GITHUB_OUTPUT"
+          else
+            python3 .github/scripts/customtag_select.py --all --tags-per-shard 500 --max-shards 16 --github-output "$GITHUB_OUTPUT"
+            if [ -n "$FAMILIES" ]; then
+              # a manual run for some families: the same shards, only those families
+              sed -i '/^families=/d' "$GITHUB_OUTPUT"
+              echo "families=$FAMILIES" >> "$GITHUB_OUTPUT"
+            fi
+          fi
+          {
+            echo '### Custom tags: what this run tests'
+            echo
+            grep -E '^(families|tag_count|shards|reason|translation_scope)=' "$GITHUB_OUTPUT" | sed 's/^/- /'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  library:
+    name: Custom tags (library ${{ matrix.shard }})
+    needs: select
+    if: needs.select.outputs.run == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: ${{ fromJSON(needs.select.outputs.shards) }}
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.5'
+          extensions: dom, libxml, mbstring, pcre, json, iconv, reflection, session, spl, simplexml, gd, zip, opcache
+          ini-values: opcache.enable_cli=1, opcache.validate_timestamps=1, opcache.revalidate_freq=0, opcache.memory_consumption=256, opcache.interned_strings_buffer=32, opcache.max_accelerated_files=40000, opcache.jit=disable, opcache.jit_buffer_size=0, memory_limit=1G
+          coverage: none
+          tools: composer:v2
+
+      - name: Get Composer cache directory
+        id: composer-cache
+        run: echo "dir=$(composer config cache-files-dir)" >> "$GITHUB_OUTPUT"
+
+      - name: Cache Composer downloads
+        uses: actions/cache@v6
+        with:
+          path: ${{ steps.composer-cache.outputs.dir }}
+          key: ${{ runner.os }}-composer-customtags-${{ hashFiles('composer.json') }}
+          restore-keys: ${{ runner.os }}-composer-
+
+      # As the PHPUnit workflow: the overlay is resolved fresh from composer.json, retried on a Packagist hiccup
+      - name: Install dependencies
+        run: |
+          cp composer.json "${CI_COMPOSER_FILE}"
+          for attempt in 1 2 3; do
+            COMPOSER="${CI_COMPOSER_FILE}" composer update --with-all-dependencies --prefer-dist --no-progress --no-interaction --ignore-platform-req=php --ignore-platform-req=ext-mongodb && break
+            [ "$attempt" = 3 ] && exit 1
+            echo "::warning::composer update failed (attempt $attempt of 3)"
+            sleep $((attempt * 15))
+          done
+          test -x vendor/bin/phpunit
+
+      - name: Generate autoloads
+        run: php bin/php/ezpgenerateautoloads.php -s -e
+
+      - name: Run the library tests
+        env:
+          CUSTOMTAG_SHARD: ${{ matrix.shard }}
+          CUSTOMTAG_FAMILY: ${{ needs.select.outputs.families }}
+        run: |
+          vendor/bin/phpunit --colors=always --display-warnings --group customtag-library \
+            tests/tests/kernel/classes/customtags/expCustomTagLibraryRenderTest.php
+
+  accessibility:
+    name: Custom tags (WCAG 2.2 AA)
+    needs: select
+    if: needs.select.outputs.run == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.5'
+          extensions: dom, libxml, mbstring, pcre, json, iconv, reflection, session, spl, simplexml, gd, zip
+          ini-values: memory_limit=1G
+          coverage: none
+          tools: composer:v2
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+
+      - name: Get Composer cache directory
+        id: composer-cache
+        run: echo "dir=$(composer config cache-files-dir)" >> "$GITHUB_OUTPUT"
+
+      - name: Cache Composer downloads
+        uses: actions/cache@v6
+        with:
+          path: ${{ steps.composer-cache.outputs.dir }}
+          key: ${{ runner.os }}-composer-customtags-${{ hashFiles('composer.json') }}
+          restore-keys: ${{ runner.os }}-composer-
+
+      - name: Install dependencies
+        run: |
+          cp composer.json "${CI_COMPOSER_FILE}"
+          for attempt in 1 2 3; do
+            COMPOSER="${CI_COMPOSER_FILE}" composer update --with-all-dependencies --prefer-dist --no-progress --no-interaction --ignore-platform-req=php --ignore-platform-req=ext-mongodb && break
+            [ "$attempt" = 3 ] && exit 1
+            echo "::warning::composer update failed (attempt $attempt of 3)"
+            sleep $((attempt * 15))
+          done
+
+      - name: Generate autoloads
+        run: php bin/php/ezpgenerateautoloads.php -s -e
+
+      - name: Write the gallery pages
+        env:
+          CUSTOMTAG_GALLERY_DIR: var/tmp/customtag-gallery
+          CUSTOMTAG_FAMILY: ${{ needs.select.outputs.families }}
+        run: |
+          vendor/bin/phpunit --colors=always --group customtag-gallery tests/tests/kernel/classes/customtags/expCustomTagGalleryWriterTest.php
+          ls -l var/tmp/customtag-gallery
+
+      # The check's own tools, next to the script and never a dependency of the kernel
+      - name: Install axe-core and the browser
+        run: |
+          npm install --prefix tests/customtags --no-save --no-package-lock --no-audit --no-fund playwright@1 axe-core@4
+          tests/customtags/node_modules/.bin/playwright install --with-deps chromium-headless-shell
+
+      # Served over HTTP from the installation's root, so the style sheets the tags link load as on a site
+      - name: Check WCAG 2.2 AA in light and dark mode
+        run: |
+          php -S 127.0.0.1:8099 -t . > "$RUNNER_TEMP/php-server.log" 2>&1 &
+          for i in $(seq 1 20); do curl -fs -o /dev/null http://127.0.0.1:8099/tests/customtags/gallery.css && break; sleep 0.5; done
+          node tests/customtags/axe-gallery.mjs --base http://127.0.0.1:8099/var/tmp/customtag-gallery \
+            --index var/tmp/customtag-gallery/index.json --report var/tmp/customtag-gallery/axe-report.json \
+            --summary "$GITHUB_STEP_SUMMARY"
+
+      - name: Keep the gallery and the report
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: customtag-gallery
+          path: var/tmp/customtag-gallery/
+          if-no-files-found: ignore
+          retention-days: 14
+
+  translations:
+    name: Custom tags (translations)
+    needs: select
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      - name: Check the labels and help texts in every admin locale
+        env:
+          CUSTOMTAG_TRANSLATIONS_REQUIRED: ${{ vars.CUSTOMTAG_TRANSLATIONS_REQUIRED || 'ger-DE' }}
+          SCOPE: ${{ needs.select.outputs.translation_scope }}
+          TAGS: ${{ needs.select.outputs.changed_tags }}
+        run: |
+          if [ "$SCOPE" = "tags" ]; then
+            if [ -z "$TAGS" ]; then
+              echo "This change adds or changes no library tag section: nothing to check." | tee -a "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+            python3 .github/scripts/customtag_translations.py --tags "$TAGS" --summary "$GITHUB_STEP_SUMMARY"
+          else
+            python3 .github/scripts/customtag_translations.py --summary "$GITHUB_STEP_SUMMARY"
+          fi
+
+  performance:
+    name: Custom tags (45,000-tag smoke test)
+    needs: select
+    if: needs.select.outputs.everything == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      # OPcache off for the CLI: the budgets are for the worst case, the first request after a settings change
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.5'
+          extensions: dom, libxml, mbstring, pcre, json, iconv, reflection, session, spl, simplexml
+          ini-values: opcache.enable_cli=0, memory_limit=2G
+          coverage: none
+          tools: composer:v2
+
+      - name: Get Composer cache directory
+        id: composer-cache
+        run: echo "dir=$(composer config cache-files-dir)" >> "$GITHUB_OUTPUT"
+
+      - name: Cache Composer downloads
+        uses: actions/cache@v6
+        with:
+          path: ${{ steps.composer-cache.outputs.dir }}
+          key: ${{ runner.os }}-composer-customtags-${{ hashFiles('composer.json') }}
+          restore-keys: ${{ runner.os }}-composer-
+
+      - name: Install dependencies
+        run: |
+          cp composer.json "${CI_COMPOSER_FILE}"
+          for attempt in 1 2 3; do
+            COMPOSER="${CI_COMPOSER_FILE}" composer update --with-all-dependencies --prefer-dist --no-progress --no-interaction --ignore-platform-req=php --ignore-platform-req=ext-mongodb && break
+            [ "$attempt" = 3 ] && exit 1
+            echo "::warning::composer update failed (attempt $attempt of 3)"
+            sleep $((attempt * 15))
+          done
+
+      - name: Generate autoloads
+        run: php bin/php/ezpgenerateautoloads.php -s -e
+
+      - name: Compile, cache and read 45,000 tags
+        env:
+          CUSTOMTAG_SCALE_INI: "1"
+          CUSTOMTAG_SCALE_REPORT: ${{ runner.temp }}/customtag-scale.json
+        run: |
+          vendor/bin/phpunit --colors=always --group customtag-scale tests/tests/kernel/classes/customtags/expCustomTagLibraryScaleTest.php
+
+      - name: Summary
+        if: always()
+        run: |
+          {
+            echo '### Custom tags: 45,000-tag smoke test'
+            echo
+            echo '```json'
+            cat "$RUNNER_TEMP/customtag-scale.json" 2>/dev/null || echo '(no report)'
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"

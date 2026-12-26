@@ -1,0 +1,46 @@
+/*
+ * The page frame of the custom tag gallery pages the accessibility check reads (tests/customtags/axe-gallery.mjs):
+ * the page background and text a site's design gives the tags, in light and dark mode, so the tags' own colors are
+ * checked against the background they are made for. Only the frame: the tags keep customtags.css and their family
+ * style sheets.
+ *
+ * Copyright (C) 1998 - 2026 Exponential Foundation and 7x; GNU General Public License v2.0 (or any later version)
+ */
+:root {
+    --exp-gallery-page: #ffffff;
+    --exp-gallery-text: #1f2933;
+    color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --exp-gallery-page: #111827;
+        --exp-gallery-text: #e4e7eb;
+        color-scheme: dark;
+    }
+}
+
+html[data-theme="dark"] {
+    --exp-gallery-page: #111827;
+    --exp-gallery-text: #e4e7eb;
+    color-scheme: dark;
+}
+
+body {
+    margin: 0;
+    background: var(--exp-gallery-page);
+    color: var(--exp-gallery-text);
+    font-family: system-ui, sans-serif;
+    line-height: 1.5;
+}
+
+main {
+    max-width: 60rem;
+    margin: 0 auto;
+    padding: 1rem;
+}
+
+.exp-gallery-item {
+    padding: 1rem 0;
+    border-top: 1px solid currentColor;
+}
