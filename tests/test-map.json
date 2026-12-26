@@ -2592,6 +2592,7 @@
     ],
     "kernel/classes/expvelocity.php": [
       "tests/tests/kernel/classes/expVelocityEngineRunArchiveTest.php",
+      "tests/tests/kernel/classes/expVelocityStartTimeoutTest.php",
       "tests/tests/kernel/classes/imagealias/expImageAliasWebServersTest.php"
     ],
     "kernel/private/classes/httpcache/exprenderswitch.php": [
