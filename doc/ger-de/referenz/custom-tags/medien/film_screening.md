@@ -1,12 +1,12 @@
-# Spielfilm (`movie`)
+# Filmvorführung (`film_screening`)
 
-Ein Film mit Plakat, Regie, Jahr, Laufzeit, Altersfreigabe und Trailer-Link.
+Eine Filmvorführung mit Plakat, Datum, Beginn, Ort, Sprachfassung und Ticketlink.
 
 [Alle Medien-Tags](index.md) · [Definition eines Custom Tags](../../custom-tag-definition.md)
 
 | | |
 | --- | --- |
-| Tag-ID | `movie` |
+| Tag-ID | `film_screening` |
 | Familie | media |
 | Seit | 6.0.15 |
 | Platzierung | Block |
@@ -15,8 +15,8 @@ Ein Film mit Plakat, Regie, Jahr, Laufzeit, Altersfreigabe und Trailer-Link.
 | Symbol im Editor | `film` |
 | JavaScript | nein |
 | Ausgaben | web |
-| schema.org | `Movie` (JSON-LD) |
-| Suchindex | `title`, `director` |
+| schema.org | `ScreeningEvent` (JSON-LD) |
+| Suchindex | `title`, `venue` |
 
 ## Attribute
 
@@ -24,18 +24,18 @@ Ein Film mit Plakat, Regie, Jahr, Laufzeit, Altersfreigabe und Trailer-Link.
 | --- | --- | --- | --- | --- | --- |
 | `title` | Titel | Text | ja |  | höchstens 200 Zeichen |
 | `image` | Posterbild | Bild (Knoten) | nein |  |  |
-| `director` | Regie | Text | nein |  | höchstens 200 Zeichen |
-| `year` | Jahr | Zahl | nein |  | 1880 - 3000 |
-| `runtime` | Laufzeit (Minuten) | Zahl | nein |  | 1 - 1000 |
-| `rating` | Altersfreigabe | Text | nein |  | höchstens 20 Zeichen |
-| `trailer` | Trailer-Adresse | Adresse (URL) | nein |  | nur https |
+| `date` | Datum | Datum | ja |  |  |
+| `time` | Beginn | Text | nein |  | höchstens 20 Zeichen |
+| `venue` | Spielort | Text | ja |  | höchstens 200 Zeichen |
+| `version` | Sprachfassung | Text | nein |  | höchstens 80 Zeichen |
+| `url` | Ticketadresse | Adresse (URL) | nein |  | nur https |
 
 ## Beispiel
 
 Die gespeicherte Form (der Editor schreibt sie für Sie):
 
 ```xml
-<paragraph><custom name="movie" custom:title="Example"><paragraph>Text inside the tag.</paragraph></custom></paragraph>
+<paragraph><custom name="film_screening" custom:title="Example" custom:date="2026-12-26" custom:venue="Example" custom:url="https://www.example.org/"><paragraph>Text inside the tag.</paragraph></custom></paragraph>
 ```
 
 ## Barrierefreiheit
@@ -44,4 +44,4 @@ Native Elemente (figure, video, audio, details, Listen); Bilder haben eine Texta
 
 ## Vorlagen
 
-`design/standard/templates/content/datatype/view/ezxmltags/movie.tpl`. Ein Design überschreibt jede davon mit einer Datei gleichen Namens; Stile kommen aus `stylesheets/customtags/media.css` und den Design-Tokens (heller und dunkler Modus).
+`design/standard/templates/content/datatype/view/ezxmltags/film_screening.tpl`. Ein Design überschreibt jede davon mit einer Datei gleichen Namens; Stile kommen aus `stylesheets/customtags/media.css` und den Design-Tokens (heller und dunkler Modus).

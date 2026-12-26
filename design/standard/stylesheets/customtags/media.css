@@ -389,9 +389,10 @@
 
 /* --- players, playlists, pairs --- */
 .exp-tag-audio__player,
+.exp-tag-voice-message__player,
 .exp-tag-podcast-episode__player,
 .exp-tag-playlist__player,
-.exp-tag-music-track__player,
+.exp-tag-album-track__player,
 .exp-tag-radio-player__player,
 .exp-tag-audiobook__player,
 .exp-tag-podcast-episode-list__player { width: 100%; }
@@ -488,11 +489,13 @@ html[data-theme="dark"] .exp-tag-icon__image, html[data-a4-theme="dark"] .exp-ta
 .exp-tag-podcast-episode__meta { margin: 0; color: var(--exp-tag-neutral); }
 .exp-tag-podcast-subscribe__list { grid-auto-flow: column; justify-content: start; }
 .exp-tag-podcast-subscribe__link { color: var(--exp-tag-link); display: inline-block; padding: 0.4em 0.9em; border: 1px solid var(--exp-tag-border); border-radius: 999px; }
-.exp-tag-music-track__line { display: flex; flex-wrap: wrap; gap: 0.5em; margin: 0; }
-.exp-tag-music-track__title { font-weight: bold; }
-.exp-tag-music-track__artist,
-.exp-tag-music-track__album,
-.exp-tag-music-track__duration { color: var(--exp-tag-neutral); }
+.exp-tag-album-track__line { display: flex; flex-wrap: wrap; gap: 0.5em; margin: 0; }
+.exp-tag-album-track__title { font-weight: bold; }
+.exp-tag-album-track__artist,
+.exp-tag-album-track__number,
+.exp-tag-album-track__duration { color: var(--exp-tag-neutral); }
+.exp-tag-voice-message__speaker { font-weight: bold; }
+.exp-tag-voice-message__date { color: var(--exp-tag-neutral); }
 .exp-tag-lyrics__credit { display: block; font-size: 0.85em; }
 .exp-tag-lyrics__text { white-space: pre-line; }
 .exp-tag-chord-chart__text,
@@ -540,7 +543,6 @@ html[data-theme="dark"] .exp-tag-icon__image, html[data-a4-theme="dark"] .exp-ta
 .exp-tag-scrollytelling--ready .exp-tag-scrollytelling-step { min-height: 60vh; padding-inline-start: var(--exp-tag-space); border-inline-start: 0.25rem solid transparent; }
 .exp-tag-scrollytelling--ready .exp-tag-scrollytelling-step[data-exp-current] { border-inline-start-color: var(--exp-tag-accent); }
 @media (max-width: 48em) { .exp-tag-scrollytelling--ready { display: block; } .exp-tag-scrollytelling--ready .exp-tag-scrollytelling-step__media { display: block; } .exp-tag-scrollytelling__sticky { display: none; } }
-.exp-tag-world-clock__time { font-variant-numeric: tabular-nums; }
 .exp-tag-read-aloud__controls { margin-bottom: var(--exp-tag-media-gap); }
 
 /* --- e-mail and print templates use no classes for meaning; these keep the web preview of them tidy --- */

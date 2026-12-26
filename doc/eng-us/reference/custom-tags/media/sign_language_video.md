@@ -27,7 +27,7 @@ A video file with a sign language interpreter video shown beside it and kept in 
 | `title` | Title | text | yes |  | at most 200 characters |
 | `poster` | Poster image | image (node) | no |  |  |
 | `captions` | Captions | node | no |  |  |
-| `language` | Language | text | no |  | at most 35 characters |
+| `language` | Language | text | no |  | at most 35 characters; format checked |
 
 ## Example
 

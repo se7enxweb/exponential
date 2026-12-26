@@ -1,12 +1,12 @@
-# Music track (`music_track`)
+# Album track (`album_track`)
 
-A music track with its artist, album, duration and an optional player.
+One track of an album track list with its number, artist, duration and an optional player.
 
 [All media tags](index.md) · [Custom tag definition reference](../../custom-tag-definition.md)
 
 | | |
 | --- | --- |
-| Tag id | `music_track` |
+| Tag id | `album_track` |
 | Family | media |
 | Since | 6.0.15 |
 | Placement | block |
@@ -16,15 +16,15 @@ A music track with its artist, album, duration and an optional player.
 | JavaScript | no |
 | Outputs | web |
 | schema.org | `MusicRecording` (JSON-LD) |
-| Search index | `title`, `artist`, `album` |
+| Search index | `title`, `artist` |
 
 ## Attributes
 
 | Attribute | Label | Type | Required | Default | Values |
 | --- | --- | --- | --- | --- | --- |
 | `title` | Title | text | yes |  | at most 200 characters |
+| `number` | Track number | number | no |  | 1 - 999 |
 | `artist` | Artist | text | no |  | at most 200 characters |
-| `album` | Album | text | no |  | at most 200 characters |
 | `duration` | Duration | text | no |  | at most 12 characters; format checked |
 | `file` | Audio file | node | no |  |  |
 
@@ -33,7 +33,7 @@ A music track with its artist, album, duration and an optional player.
 The stored form (the editor writes it for you):
 
 ```xml
-<paragraph><custom name="music_track" custom:title="Example"></custom></paragraph>
+<paragraph><custom name="album_track" custom:title="Example"></custom></paragraph>
 ```
 
 ## Accessibility
@@ -42,4 +42,4 @@ Native elements (figure, video, audio, details, lists); images have a text alter
 
 ## Templates
 
-`design/standard/templates/content/datatype/view/ezxmltags/music_track.tpl`. A design overrides any of them with a file of the same name; styles come from `stylesheets/customtags/media.css` and the design tokens (light and dark mode).
+`design/standard/templates/content/datatype/view/ezxmltags/album_track.tpl`. A design overrides any of them with a file of the same name; styles come from `stylesheets/customtags/media.css` and the design tokens (light and dark mode).

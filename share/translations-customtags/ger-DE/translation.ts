@@ -3183,17 +3183,108 @@
         <source>per year</source>
         <translation>pro Jahr</translation>
     </message>
+    <message>
+        <source>A film screening with its poster, date, start time, venue, language version and a ticket link.</source>
+        <translation>Eine Filmvorführung mit Plakat, Datum, Beginn, Ort, Sprachfassung und Ticketlink.</translation>
+    </message>
+    <message>
+        <source>A radio show with its station, host, airtime, picture and a link to listen.</source>
+        <translation>Eine Radiosendung mit Sender, Moderation, Sendezeit, Bild und einem Link zum Anhören.</translation>
+    </message>
+    <message>
+        <source>A recorded voice message with its speaker, date, player and a transcript to open.</source>
+        <translation>Eine aufgenommene Sprachnachricht mit sprechender Person, Datum, Player und aufklappbarem Transkript.</translation>
+    </message>
+    <message>
+        <source>A vinyl record with its cover, artist, record label, catalog number, size, speed and year.</source>
+        <translation>Eine Schallplatte mit Cover, Künstler, Plattenfirma, Katalognummer, Größe, Drehzahl und Jahr.</translation>
+    </message>
+    <message>
+        <source>Admission</source>
+        <translation>Eintritt</translation>
+    </message>
+    <message>
+        <source>Airtime</source>
+        <translation>Sendezeit</translation>
+    </message>
+    <message>
+        <source>Album track</source>
+        <translation>Album-Einzeltitel</translation>
+    </message>
+    <message>
+        <source>Broadcast</source>
+        <translation>Sendung</translation>
+    </message>
+    <message>
+        <source>Buy tickets</source>
+        <translation>Tickets kaufen</translation>
+    </message>
+    <message>
+        <source>Catalog number</source>
+        <translation>Katalognummer</translation>
+    </message>
+    <message>
+        <source>Film screening</source>
+        <translation>Filmvorführung</translation>
+    </message>
+    <message>
+        <source>Language version</source>
+        <translation>Sprachfassung</translation>
+    </message>
+    <message>
+        <source>One track of an album track list with its number, artist, duration and an optional player.</source>
+        <translation>Ein Titel einer Album-Titelliste mit Nummer, Künstler, Dauer und optionalem Player.</translation>
+    </message>
+    <message>
+        <source>Radio show</source>
+        <translation>Radiosendung</translation>
+    </message>
+    <message>
+        <source>Record label</source>
+        <translation>Plattenfirma</translation>
+    </message>
+    <message>
+        <source>Show address</source>
+        <translation>Adresse der Sendung</translation>
+    </message>
+    <message>
+        <source>Size (inches)</source>
+        <translation>Größe (Zoll)</translation>
+    </message>
+    <message>
+        <source>Speaker</source>
+        <translation>Sprechende Person</translation>
+    </message>
+    <message>
+        <source>Speed (rpm)</source>
+        <translation>Drehzahl (U/min)</translation>
+    </message>
+    <message>
+        <source>Start time</source>
+        <translation>Beginn</translation>
+    </message>
+    <message>
+        <source>Ticket address</source>
+        <translation>Ticketadresse</translation>
+    </message>
+    <message>
+        <source>Track number</source>
+        <translation>Titelnummer</translation>
+    </message>
+    <message>
+        <source>Vinyl record</source>
+        <translation>Schallplatte</translation>
+    </message>
+    <message>
+        <source>Voice message</source>
+        <translation>Sprachnachricht</translation>
+    </message>
 </context>
-<!-- Custom tag family: media -->
 <context>
     <name>content/customtags</name>
     <message>
         <source>%count images</source>
         <translation>%count Bilder</translation>
-    </message>
-    <message>
-        <source>%n min</source>
-        <translation>%n Min.</translation>
     </message>
     <message>
         <source>%n of %count</source>
@@ -3416,10 +3507,6 @@
         <translation>Ein TIDAL-Titel, -Album, eine Playlist oder ein Video, erst nach Zustimmung geladen.</translation>
     </message>
     <message>
-        <source>A TV series with its network, seasons, years and poster.</source>
-        <translation>Eine Fernsehserie mit Sender, Staffeln, Jahren und Plakat.</translation>
-    </message>
-    <message>
         <source>A Threads post that loads only after the reader chose to.</source>
         <translation>Ein Threads-Beitrag, der erst nach Zustimmung lädt.</translation>
     </message>
@@ -3504,10 +3591,6 @@
         <translation>Eine aus OneDrive geteilte Datei, die erst nach Zustimmung lädt.</translation>
     </message>
     <message>
-        <source>A film with its poster, director, year, runtime, rating and a trailer link.</source>
-        <translation>Ein Film mit Plakat, Regie, Jahr, Laufzeit, Altersfreigabe und Trailer-Link.</translation>
-    </message>
-    <message>
         <source>A film, recording or book from the Internet Archive that loads only after the reader chose to.</source>
         <translation>Ein Film, eine Aufnahme oder ein Buch aus dem Internet Archive, erst nach Zustimmung geladen.</translation>
     </message>
@@ -3574,10 +3657,6 @@
     <message>
         <source>A map picture from the media library with a link to the place on OpenStreetMap, with no third-party requests.</source>
         <translation>Ein Kartenbild aus der Mediathek mit Link zum Ort auf OpenStreetMap, ohne Anfragen an Dritte.</translation>
-    </message>
-    <message>
-        <source>A music track with its artist, album, duration and an optional player.</source>
-        <translation>Ein Musiktitel mit Künstler, Album, Dauer und optionalem Player.</translation>
     </message>
     <message>
         <source>A muted, looping video behind a section of text, with a pause button and a still image for reduced motion.</source>
@@ -4000,10 +4079,6 @@
         <translation>Beschriftung nachher</translation>
     </message>
     <message>
-        <source>Album</source>
-        <translation>Albumtitel</translation>
-    </message>
-    <message>
         <source>Album track list</source>
         <translation>Album-Titelliste</translation>
     </message>
@@ -4086,10 +4161,6 @@
     <message>
         <source>An audiobook with its author, narrator, duration, cover and a sample to listen to.</source>
         <translation>Ein Hörbuch mit Autor, Sprecher, Dauer, Cover und einer Hörprobe.</translation>
-    </message>
-    <message>
-        <source>An episode of a TV series with its season, number, air date and summary.</source>
-        <translation>Eine Folge einer Fernsehserie mit Staffel, Nummer, Sendetermin und Zusammenfassung.</translation>
     </message>
     <message>
         <source>An icon from the icon set of the site, decorative or with a label for screen readers.</source>
@@ -4440,10 +4511,6 @@
         <translation>Eine Wegbeschreibung von einem Ort zu einem anderen auf Google Maps, erst nach Zustimmung geladen.</translation>
     </message>
     <message>
-        <source>Director</source>
-        <translation>Regie</translation>
-    </message>
-    <message>
         <source>Document address</source>
         <translation>Dokumentadresse</translation>
     </message>
@@ -4498,10 +4565,6 @@
     <message>
         <source>End at (seconds)</source>
         <translation>Ende bei (Sekunden)</translation>
-    </message>
-    <message>
-        <source>Episode</source>
-        <translation>Folge</translation>
     </message>
     <message>
         <source>Episode %n</source>
@@ -4562,14 +4625,6 @@
     <message>
         <source>File list</source>
         <translation>Dateiliste</translation>
-    </message>
-    <message>
-        <source>Film</source>
-        <translation>Spielfilm</translation>
-    </message>
-    <message>
-        <source>First aired</source>
-        <translation>Erstausstrahlung</translation>
     </message>
     <message>
         <source>Flickr photo</source>
@@ -5036,10 +5091,6 @@
         <translation>Musik von</translation>
     </message>
     <message>
-        <source>Music track</source>
-        <translation>Musiktitel</translation>
-    </message>
-    <message>
         <source>Music:</source>
         <translation>Musik:</translation>
     </message>
@@ -5058,10 +5109,6 @@
     <message>
         <source>Narrator</source>
         <translation>Sprecher</translation>
-    </message>
-    <message>
-        <source>Network</source>
-        <translation>Sender</translation>
     </message>
     <message>
         <source>Next</source>
@@ -5316,10 +5363,6 @@
         <translation>Radiostream</translation>
     </message>
     <message>
-        <source>Rating</source>
-        <translation>Altersfreigabe</translation>
-    </message>
-    <message>
         <source>Read aloud</source>
         <translation>Vorlesen</translation>
     </message>
@@ -5350,14 +5393,6 @@
     <message>
         <source>Rumble video</source>
         <translation>Rumble-Video</translation>
-    </message>
-    <message>
-        <source>Runtime</source>
-        <translation>Laufzeit</translation>
-    </message>
-    <message>
-        <source>Runtime (minutes)</source>
-        <translation>Laufzeit (Minuten)</translation>
     </message>
     <message>
         <source>Rutube video</source>
@@ -5396,10 +5431,6 @@
         <translation>Staffel %n</translation>
     </message>
     <message>
-        <source>Seasons</source>
-        <translation>Staffeln</translation>
-    </message>
-    <message>
         <source>Second video</source>
         <translation>Zweites Video</translation>
     </message>
@@ -5410,10 +5441,6 @@
     <message>
         <source>Sensitive media</source>
         <translation>Sensible Medien</translation>
-    </message>
-    <message>
-        <source>Series</source>
-        <translation>Serie</translation>
     </message>
     <message>
         <source>Service</source>
@@ -5632,14 +5659,6 @@
         <translation>TIDAL-Player</translation>
     </message>
     <message>
-        <source>TV episode</source>
-        <translation>Fernsehfolge</translation>
-    </message>
-    <message>
-        <source>TV series</source>
-        <translation>Fernsehserie</translation>
-    </message>
-    <message>
         <source>Target media</source>
         <translation>Zielmedium</translation>
     </message>
@@ -5666,10 +5685,6 @@
     <message>
         <source>The content is shown on the web page.</source>
         <translation>Der Inhalt wird auf der Webseite gezeigt.</translation>
-    </message>
-    <message>
-        <source>The current local time of a place in another time zone.</source>
-        <translation>Die aktuelle Ortszeit eines Ortes in einer anderen Zeitzone.</translation>
     </message>
     <message>
         <source>The episodes in a podcast folder, newest first, each with a player.</source>
@@ -5728,10 +5743,6 @@
         <translation>Zeit (Sekunden)</translation>
     </message>
     <message>
-        <source>Time zone</source>
-        <translation>Zeitzone</translation>
-    </message>
-    <message>
         <source>Tinkercad design</source>
         <translation>Tinkercad-Entwurf</translation>
     </message>
@@ -5742,14 +5753,6 @@
     <message>
         <source>Tour address</source>
         <translation>Touradresse</translation>
-    </message>
-    <message>
-        <source>Trailer</source>
-        <translation>Vorschau</translation>
-    </message>
-    <message>
-        <source>Trailer address</source>
-        <translation>Trailer-Adresse</translation>
     </message>
     <message>
         <source>Transcript</source>
@@ -5908,10 +5911,6 @@
         <translation>Ansehen</translation>
     </message>
     <message>
-        <source>Watch the trailer</source>
-        <translation>Trailer ansehen</translation>
-    </message>
-    <message>
         <source>Weather map</source>
         <translation>Wetterkarte</translation>
     </message>
@@ -5934,10 +5933,6 @@
     <message>
         <source>Wistia video</source>
         <translation>Wistia-Video</translation>
-    </message>
-    <message>
-        <source>World clock</source>
-        <translation>Weltuhr</translation>
     </message>
     <message>
         <source>X post</source>
@@ -6032,7 +6027,6 @@
         <translation>uMap-Karte</translation>
     </message>
 </context>
-<!-- End of custom tag family: media -->
 <context>
     <name>design/standard/content/datatype/customtag</name>
     <message>

@@ -1,39 +1,39 @@
-# Fernsehserie (`tv_series`)
+# Album-Einzeltitel (`album_track`)
 
-Eine Fernsehserie mit Sender, Staffeln, Jahren und Plakat.
+Ein Titel einer Album-Titelliste mit Nummer, Künstler, Dauer und optionalem Player.
 
 [Alle Medien-Tags](index.md) · [Definition eines Custom Tags](../../custom-tag-definition.md)
 
 | | |
 | --- | --- |
-| Tag-ID | `tv_series` |
+| Tag-ID | `album_track` |
 | Familie | media |
 | Seit | 6.0.15 |
 | Platzierung | Block |
-| Inhalt | Absätze, Listen, Tabellen und Block-Tags |
+| Inhalt | nichts (leer) |
 | Im Standardsatz | nein |
-| Symbol im Editor | `display` |
+| Symbol im Editor | `file-earmark-music` |
 | JavaScript | nein |
 | Ausgaben | web |
-| schema.org | `TVSeries` (JSON-LD) |
-| Suchindex | `title`, `network` |
+| schema.org | `MusicRecording` (JSON-LD) |
+| Suchindex | `title`, `artist` |
 
 ## Attribute
 
 | Attribut | Beschriftung | Typ | Pflicht | Standard | Werte |
 | --- | --- | --- | --- | --- | --- |
 | `title` | Titel | Text | ja |  | höchstens 200 Zeichen |
-| `network` | Sender | Text | nein |  | höchstens 120 Zeichen |
-| `seasons` | Staffeln | Zahl | nein |  | 1 - 1000 |
-| `year` | Jahr | Text | nein |  | höchstens 20 Zeichen |
-| `image` | Posterbild | Bild (Knoten) | nein |  |  |
+| `number` | Titelnummer | Zahl | nein |  | 1 - 999 |
+| `artist` | Künstler | Text | nein |  | höchstens 200 Zeichen |
+| `duration` | Dauer | Text | nein |  | höchstens 12 Zeichen; Format geprüft |
+| `file` | Audiodatei | Knoten | nein |  |  |
 
 ## Beispiel
 
 Die gespeicherte Form (der Editor schreibt sie für Sie):
 
 ```xml
-<paragraph><custom name="tv_series" custom:title="Example"><paragraph>Text inside the tag.</paragraph></custom></paragraph>
+<paragraph><custom name="album_track" custom:title="Example"></custom></paragraph>
 ```
 
 ## Barrierefreiheit
@@ -42,4 +42,4 @@ Native Elemente (figure, video, audio, details, Listen); Bilder haben eine Texta
 
 ## Vorlagen
 
-`design/standard/templates/content/datatype/view/ezxmltags/tv_series.tpl`. Ein Design überschreibt jede davon mit einer Datei gleichen Namens; Stile kommen aus `stylesheets/customtags/media.css` und den Design-Tokens (heller und dunkler Modus).
+`design/standard/templates/content/datatype/view/ezxmltags/album_track.tpl`. Ein Design überschreibt jede davon mit einer Datei gleichen Namens; Stile kommen aus `stylesheets/customtags/media.css` und den Design-Tokens (heller und dunkler Modus).

@@ -27,7 +27,7 @@ Eine Videodatei mit einem Gebärdensprachvideo daneben, das synchron läuft.
 | `title` | Titel | Text | ja |  | höchstens 200 Zeichen |
 | `poster` | Posterbild | Bild (Knoten) | nein |  |  |
 | `captions` | Untertitel | Knoten | nein |  |  |
-| `language` | Sprache | Text | nein |  | höchstens 35 Zeichen |
+| `language` | Sprache | Text | nein |  | höchstens 35 Zeichen; Format geprüft |
 
 ## Beispiel
 

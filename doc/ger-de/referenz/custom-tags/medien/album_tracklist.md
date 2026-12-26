@@ -15,7 +15,7 @@ Ein Album mit Cover, Künstler, Jahr und der Liste seiner Titel.
 | Symbol im Editor | `list-ul` |
 | JavaScript | nein |
 | Ausgaben | web |
-| Erlaubte Kind-Tags | [`music_track`](music_track.md) |
+| Erlaubte Kind-Tags | [`album_track`](album_track.md) |
 | schema.org | `MusicAlbum` (JSON-LD) |
 | Suchindex | `title`, `artist` |
 
@@ -33,7 +33,7 @@ Ein Album mit Cover, Künstler, Jahr und der Liste seiner Titel.
 Die gespeicherte Form (der Editor schreibt sie für Sie):
 
 ```xml
-<paragraph><custom name="album_tracklist" custom:title="Example"><custom name="music_track" custom:title="Example"></custom></custom></paragraph>
+<paragraph><custom name="album_tracklist" custom:title="Example"><custom name="album_track" custom:title="Example"></custom></custom></paragraph>
 ```
 
 ## Barrierefreiheit

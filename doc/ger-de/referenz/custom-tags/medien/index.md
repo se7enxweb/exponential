@@ -52,12 +52,12 @@ Die Familie Medien der Custom-Tag-Bibliothek des Kernels (Exponential 6.0.15): B
 | [Kunstwerk](artwork.md) `artwork` | Ein Kunstwerk mit Künstler, Titel, Jahr, Technik und Maßen, wie ein Museumsschild. |  |
 | [Bild mit Tiefenzoom](deep_zoom_image.md) `deep_zoom_image` | Ein großes Bild zum Hineinzoomen und Verschieben, für Karten, Pläne und Kunstwerke. |  |
 | [Statische Karte](static_map.md) `static_map` | Ein Kartenbild aus der Mediathek mit Link zum Ort auf OpenStreetMap, ohne Anfragen an Dritte. | ja |
-| [Weltuhr](world_clock.md) `world_clock` | Die aktuelle Ortszeit eines Ortes in einer anderen Zeitzone. |  |
+| [Sprachnachricht](voice_message.md) `voice_message` | Eine aufgenommene Sprachnachricht mit sprechender Person, Datum, Player und aufklappbarem Transkript. |  |
 | [Beschriftetes Bild](annotated_image.md) `annotated_image` | Ein Bild mit nummerierten Markierungen und einer passenden Liste von Anmerkungen darunter. |  |
 | [360-Grad-Produktdrehung](image_spin.md) `image_spin` | Ein Objekt, das man durch Ziehen oder mit einem Regler dreht, aus einem Ordner rundum aufgenommener Fotos. |  |
 | [Bildwechsel](image_hover_swap.md) `image_hover_swap` | Ein Bild, das zu einem zweiten wechselt, wenn man darauf zeigt, es fokussiert oder eine Schaltfläche drückt. |  |
 | [Social-Media-Karte](social_post_card.md) `social_post_card` | Ein Beitrag aus einem sozialen Netzwerk als statische Karte mit Link, ohne Anfragen an Dritte. |  |
-| [Musiktitel](music_track.md) `music_track` | Ein Musiktitel mit Künstler, Album, Dauer und optionalem Player. |  |
+| [Album-Einzeltitel](album_track.md) `album_track` | Ein Titel einer Album-Titelliste mit Nummer, Künstler, Dauer und optionalem Player. |  |
 | [Album-Titelliste](album_tracklist.md) `album_tracklist` | Ein Album mit Cover, Künstler, Jahr und der Liste seiner Titel. |  |
 | [Radiostream](radio_player.md) `radio_player` | Ein Live-Internetradio mit Start- und Stopptaste, das bis zum Abspielen nichts lädt. |  |
 | [Hintergrundklang](ambient_sound_toggle.md) `ambient_sound_toggle` | Optionaler Hintergrundklang, der aus ist, bis man ihn einschaltet. |  |
@@ -76,9 +76,9 @@ Die Familie Medien der Custom-Tag-Bibliothek des Kernels (Exponential 6.0.15): B
 | [Vorlesen](read_aloud.md) `read_aloud` | Eine Schaltfläche, die den Text im Tag mit der Stimme des Browsers vorliest. |  |
 | [Fotodetails](photo_metadata.md) `photo_metadata` | Kamera, Objektiv und Belichtungswerte eines Fotos, wie Fotografen sie angeben. |  |
 | [Bild-Download](image_download.md) `image_download` | Ein Bild zum Download in mehreren Größen, etwa ein Pressefoto oder Hintergrundbild. |  |
-| [Spielfilm](movie.md) `movie` | Ein Film mit Plakat, Regie, Jahr, Laufzeit, Altersfreigabe und Trailer-Link. |  |
-| [Fernsehfolge](tv_episode.md) `tv_episode` | Eine Folge einer Fernsehserie mit Staffel, Nummer, Sendetermin und Zusammenfassung. |  |
-| [Fernsehserie](tv_series.md) `tv_series` | Eine Fernsehserie mit Sender, Staffeln, Jahren und Plakat. |  |
+| [Filmvorführung](film_screening.md) `film_screening` | Eine Filmvorführung mit Plakat, Datum, Beginn, Ort, Sprachfassung und Ticketlink. |  |
+| [Schallplatte](vinyl_record.md) `vinyl_record` | Eine Schallplatte mit Cover, Künstler, Plattenfirma, Katalognummer, Größe, Drehzahl und Jahr. |  |
+| [Radiosendung](radio_show.md) `radio_show` | Eine Radiosendung mit Sender, Moderation, Sendezeit, Bild und einem Link zum Anhören. |  |
 | [Hörbuch](audiobook.md) `audiobook` | Ein Hörbuch mit Autor, Sprecher, Dauer, Cover und einer Hörprobe. |  |
 | [Podcast-Sendung](podcast_series.md) `podcast_series` | Eine Podcast-Sendung mit Cover, Moderation, Beschreibung und Feed-Adresse. |  |
 | [Podcast-Abo-Links](podcast_subscribe.md) `podcast_subscribe` | Links zum Abonnieren eines Podcasts in der eigenen App: Apple Podcasts, Spotify, eine weitere App und der RSS-Feed. |  |

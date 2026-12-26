@@ -52,12 +52,12 @@ The media family of the kernel custom tag library (Exponential 6.0.15): images a
 | [Artwork](artwork.md) `artwork` | A work of art with the artist, title, year, medium and dimensions, like a museum label. |  |
 | [Deep zoom image](deep_zoom_image.md) `deep_zoom_image` | A large image the reader zooms into and pans around, for maps, plans and artworks. |  |
 | [Static map](static_map.md) `static_map` | A map picture from the media library with a link to the place on OpenStreetMap, with no third-party requests. | yes |
-| [World clock](world_clock.md) `world_clock` | The current local time of a place in another time zone. |  |
+| [Voice message](voice_message.md) `voice_message` | A recorded voice message with its speaker, date, player and a transcript to open. |  |
 | [Annotated image](annotated_image.md) `annotated_image` | An image with numbered markers and a matching list of notes below it. |  |
 | [360 product spin](image_spin.md) `image_spin` | An object turned around by dragging or with a slider, from a folder of photos taken in a circle. |  |
 | [Image swap](image_hover_swap.md) `image_hover_swap` | An image that changes to a second one when the reader points at it, focuses it or presses a button. |  |
 | [Social post card](social_post_card.md) `social_post_card` | A post from a social network shown as a static card with a link, with no third-party requests. |  |
-| [Music track](music_track.md) `music_track` | A music track with its artist, album, duration and an optional player. |  |
+| [Album track](album_track.md) `album_track` | One track of an album track list with its number, artist, duration and an optional player. |  |
 | [Album track list](album_tracklist.md) `album_tracklist` | An album with its cover, artist, year and the list of its tracks. |  |
 | [Radio stream](radio_player.md) `radio_player` | A live internet radio stream with a play and stop button that loads nothing until played. |  |
 | [Ambient sound](ambient_sound_toggle.md) `ambient_sound_toggle` | Optional background sound that is off until the reader switches it on. |  |
@@ -76,9 +76,9 @@ The media family of the kernel custom tag library (Exponential 6.0.15): images a
 | [Read aloud](read_aloud.md) `read_aloud` | A button that reads the text inside the tag aloud with the browser voice. |  |
 | [Photo details](photo_metadata.md) `photo_metadata` | The camera, lens and exposure settings of a photo, as photographers note them. |  |
 | [Image download](image_download.md) `image_download` | An image offered for download in several sizes, such as a press photo or wallpaper. |  |
-| [Film](movie.md) `movie` | A film with its poster, director, year, runtime, rating and a trailer link. |  |
-| [TV episode](tv_episode.md) `tv_episode` | An episode of a TV series with its season, number, air date and summary. |  |
-| [TV series](tv_series.md) `tv_series` | A TV series with its network, seasons, years and poster. |  |
+| [Film screening](film_screening.md) `film_screening` | A film screening with its poster, date, start time, venue, language version and a ticket link. |  |
+| [Vinyl record](vinyl_record.md) `vinyl_record` | A vinyl record with its cover, artist, record label, catalog number, size, speed and year. |  |
+| [Radio show](radio_show.md) `radio_show` | A radio show with its station, host, airtime, picture and a link to listen. |  |
 | [Audiobook](audiobook.md) `audiobook` | An audiobook with its author, narrator, duration, cover and a sample to listen to. |  |
 | [Podcast](podcast_series.md) `podcast_series` | A podcast show with its cover, host, description and feed address. |  |
 | [Podcast subscribe links](podcast_subscribe.md) `podcast_subscribe` | Links to follow a podcast in the reader's app: Apple Podcasts, Spotify, another app and the RSS feed. |  |

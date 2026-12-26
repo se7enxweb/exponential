@@ -637,6 +637,100 @@
                 }
             }
         },
+        "album_track": {
+            "id": "album_track",
+            "label": "Album track",
+            "description": "One track of an album track list with its number, artist, duration and an optional player.",
+            "family": "media",
+            "since": "6.0.15",
+            "icon": "file-earmark-music",
+            "inline": false,
+            "in_default_set": false,
+            "aliases": [],
+            "attribute_aliases": [],
+            "contains": "none",
+            "allowed_children": [],
+            "trusted": false,
+            "interactive": false,
+            "consent": "",
+            "schema_type": "MusicRecording",
+            "schema_properties": {
+                "byArtist": "artist",
+                "name": "title"
+            },
+            "search_text": [
+                "title",
+                "artist"
+            ],
+            "outputs": [],
+            "javascript": [],
+            "stylesheets": [
+                "customtags/media.css"
+            ],
+            "data_provider": "",
+            "attributes": {
+                "title": {
+                    "type": "text",
+                    "required": true,
+                    "default": null,
+                    "min": null,
+                    "max": 200,
+                    "options": [],
+                    "pattern": "",
+                    "schemes": [],
+                    "label": "Title",
+                    "option_labels": []
+                },
+                "number": {
+                    "type": "number",
+                    "required": false,
+                    "default": null,
+                    "min": 1,
+                    "max": 999,
+                    "options": [],
+                    "pattern": "",
+                    "schemes": [],
+                    "label": "Track number",
+                    "option_labels": []
+                },
+                "artist": {
+                    "type": "text",
+                    "required": false,
+                    "default": null,
+                    "min": null,
+                    "max": 200,
+                    "options": [],
+                    "pattern": "",
+                    "schemes": [],
+                    "label": "Artist",
+                    "option_labels": []
+                },
+                "duration": {
+                    "type": "text",
+                    "required": false,
+                    "default": null,
+                    "min": null,
+                    "max": 12,
+                    "options": [],
+                    "pattern": "^(?:[0-9]{1,2}:)?[0-5]?[0-9]:[0-5][0-9]$",
+                    "schemes": [],
+                    "label": "Duration",
+                    "option_labels": []
+                },
+                "file": {
+                    "type": "node",
+                    "required": false,
+                    "default": null,
+                    "min": null,
+                    "max": null,
+                    "options": [],
+                    "pattern": "",
+                    "schemes": [],
+                    "label": "Audio file",
+                    "option_labels": []
+                }
+            }
+        },
         "album_tracklist": {
             "id": "album_tracklist",
             "label": "Album track list",
@@ -650,7 +744,7 @@
             "attribute_aliases": [],
             "contains": "block",
             "allowed_children": [
-                "music_track"
+                "album_track"
             ],
             "trusted": false,
             "interactive": false,
@@ -12873,6 +12967,129 @@
                 }
             }
         },
+        "film_screening": {
+            "id": "film_screening",
+            "label": "Film screening",
+            "description": "A film screening with its poster, date, start time, venue, language version and a ticket link.",
+            "family": "media",
+            "since": "6.0.15",
+            "icon": "film",
+            "inline": false,
+            "in_default_set": false,
+            "aliases": [],
+            "attribute_aliases": [],
+            "contains": "block",
+            "allowed_children": [],
+            "trusted": false,
+            "interactive": false,
+            "consent": "",
+            "schema_type": "ScreeningEvent",
+            "schema_properties": {
+                "description": "@content",
+                "location": "venue",
+                "name": "title",
+                "startDate": "date",
+                "url": "url"
+            },
+            "search_text": [
+                "title",
+                "venue"
+            ],
+            "outputs": [],
+            "javascript": [],
+            "stylesheets": [
+                "customtags/media.css"
+            ],
+            "data_provider": "",
+            "attributes": {
+                "title": {
+                    "type": "text",
+                    "required": true,
+                    "default": null,
+                    "min": null,
+                    "max": 200,
+                    "options": [],
+                    "pattern": "",
+                    "schemes": [],
+                    "label": "Title",
+                    "option_labels": []
+                },
+                "image": {
+                    "type": "image",
+                    "required": false,
+                    "default": null,
+                    "min": null,
+                    "max": null,
+                    "options": [],
+                    "pattern": "",
+                    "schemes": [],
+                    "label": "Poster image",
+                    "option_labels": []
+                },
+                "date": {
+                    "type": "date",
+                    "required": true,
+                    "default": null,
+                    "min": null,
+                    "max": null,
+                    "options": [],
+                    "pattern": "",
+                    "schemes": [],
+                    "label": "Date",
+                    "option_labels": []
+                },
+                "time": {
+                    "type": "text",
+                    "required": false,
+                    "default": null,
+                    "min": null,
+                    "max": 20,
+                    "options": [],
+                    "pattern": "",
+                    "schemes": [],
+                    "label": "Start time",
+                    "option_labels": []
+                },
+                "venue": {
+                    "type": "text",
+                    "required": true,
+                    "default": null,
+                    "min": null,
+                    "max": 200,
+                    "options": [],
+                    "pattern": "",
+                    "schemes": [],
+                    "label": "Venue",
+                    "option_labels": []
+                },
+                "version": {
+                    "type": "text",
+                    "required": false,
+                    "default": null,
+                    "min": null,
+                    "max": 80,
+                    "options": [],
+                    "pattern": "",
+                    "schemes": [],
+                    "label": "Language version",
+                    "option_labels": []
+                },
+                "url": {
+                    "type": "url",
+                    "required": false,
+                    "default": null,
+                    "min": null,
+                    "max": null,
+                    "options": [],
+                    "pattern": "",
+                    "schemes": [
+                        "https"
+                    ],
+                    "label": "Ticket address",
+                    "option_labels": []
+                }
+            }
+        },
         "financing_offer": {
             "id": "financing_offer",
             "label": "Financing offer",
@@ -22222,223 +22439,6 @@
                 }
             }
         },
-        "movie": {
-            "id": "movie",
-            "label": "Film",
-            "description": "A film with its poster, director, year, runtime, rating and a trailer link.",
-            "family": "media",
-            "since": "6.0.15",
-            "icon": "film",
-            "inline": false,
-            "in_default_set": false,
-            "aliases": [],
-            "attribute_aliases": [],
-            "contains": "block",
-            "allowed_children": [],
-            "trusted": false,
-            "interactive": false,
-            "consent": "",
-            "schema_type": "Movie",
-            "schema_properties": {
-                "description": "@content",
-                "director": "director",
-                "name": "title"
-            },
-            "search_text": [
-                "title",
-                "director"
-            ],
-            "outputs": [],
-            "javascript": [],
-            "stylesheets": [
-                "customtags/media.css"
-            ],
-            "data_provider": "",
-            "attributes": {
-                "title": {
-                    "type": "text",
-                    "required": true,
-                    "default": null,
-                    "min": null,
-                    "max": 200,
-                    "options": [],
-                    "pattern": "",
-                    "schemes": [],
-                    "label": "Title",
-                    "option_labels": []
-                },
-                "image": {
-                    "type": "image",
-                    "required": false,
-                    "default": null,
-                    "min": null,
-                    "max": null,
-                    "options": [],
-                    "pattern": "",
-                    "schemes": [],
-                    "label": "Poster image",
-                    "option_labels": []
-                },
-                "director": {
-                    "type": "text",
-                    "required": false,
-                    "default": null,
-                    "min": null,
-                    "max": 200,
-                    "options": [],
-                    "pattern": "",
-                    "schemes": [],
-                    "label": "Director",
-                    "option_labels": []
-                },
-                "year": {
-                    "type": "number",
-                    "required": false,
-                    "default": null,
-                    "min": 1880,
-                    "max": 3000,
-                    "options": [],
-                    "pattern": "",
-                    "schemes": [],
-                    "label": "Year",
-                    "option_labels": []
-                },
-                "runtime": {
-                    "type": "number",
-                    "required": false,
-                    "default": null,
-                    "min": 1,
-                    "max": 1000,
-                    "options": [],
-                    "pattern": "",
-                    "schemes": [],
-                    "label": "Runtime (minutes)",
-                    "option_labels": []
-                },
-                "rating": {
-                    "type": "text",
-                    "required": false,
-                    "default": null,
-                    "min": null,
-                    "max": 20,
-                    "options": [],
-                    "pattern": "",
-                    "schemes": [],
-                    "label": "Rating",
-                    "option_labels": []
-                },
-                "trailer": {
-                    "type": "url",
-                    "required": false,
-                    "default": null,
-                    "min": null,
-                    "max": null,
-                    "options": [],
-                    "pattern": "",
-                    "schemes": [
-                        "https"
-                    ],
-                    "label": "Trailer address",
-                    "option_labels": []
-                }
-            }
-        },
-        "music_track": {
-            "id": "music_track",
-            "label": "Music track",
-            "description": "A music track with its artist, album, duration and an optional player.",
-            "family": "media",
-            "since": "6.0.15",
-            "icon": "file-earmark-music",
-            "inline": false,
-            "in_default_set": false,
-            "aliases": [],
-            "attribute_aliases": [],
-            "contains": "none",
-            "allowed_children": [],
-            "trusted": false,
-            "interactive": false,
-            "consent": "",
-            "schema_type": "MusicRecording",
-            "schema_properties": {
-                "byArtist": "artist",
-                "inAlbum": "album",
-                "name": "title"
-            },
-            "search_text": [
-                "title",
-                "artist",
-                "album"
-            ],
-            "outputs": [],
-            "javascript": [],
-            "stylesheets": [
-                "customtags/media.css"
-            ],
-            "data_provider": "",
-            "attributes": {
-                "title": {
-                    "type": "text",
-                    "required": true,
-                    "default": null,
-                    "min": null,
-                    "max": 200,
-                    "options": [],
-                    "pattern": "",
-                    "schemes": [],
-                    "label": "Title",
-                    "option_labels": []
-                },
-                "artist": {
-                    "type": "text",
-                    "required": false,
-                    "default": null,
-                    "min": null,
-                    "max": 200,
-                    "options": [],
-                    "pattern": "",
-                    "schemes": [],
-                    "label": "Artist",
-                    "option_labels": []
-                },
-                "album": {
-                    "type": "text",
-                    "required": false,
-                    "default": null,
-                    "min": null,
-                    "max": 200,
-                    "options": [],
-                    "pattern": "",
-                    "schemes": [],
-                    "label": "Album",
-                    "option_labels": []
-                },
-                "duration": {
-                    "type": "text",
-                    "required": false,
-                    "default": null,
-                    "min": null,
-                    "max": 12,
-                    "options": [],
-                    "pattern": "^(?:[0-9]{1,2}:)?[0-5]?[0-9]:[0-5][0-9]$",
-                    "schemes": [],
-                    "label": "Duration",
-                    "option_labels": []
-                },
-                "file": {
-                    "type": "node",
-                    "required": false,
-                    "default": null,
-                    "min": null,
-                    "max": null,
-                    "options": [],
-                    "pattern": "",
-                    "schemes": [],
-                    "label": "Audio file",
-                    "option_labels": []
-                }
-            }
-        },
         "mux_video": {
             "id": "mux_video",
             "label": "Mux video",
@@ -29012,6 +29012,116 @@
                     "pattern": "",
                     "schemes": [],
                     "label": "Station",
+                    "option_labels": []
+                }
+            }
+        },
+        "radio_show": {
+            "id": "radio_show",
+            "label": "Radio show",
+            "description": "A radio show with its station, host, airtime, picture and a link to listen.",
+            "family": "media",
+            "since": "6.0.15",
+            "icon": "megaphone",
+            "inline": false,
+            "in_default_set": false,
+            "aliases": [],
+            "attribute_aliases": [],
+            "contains": "block",
+            "allowed_children": [],
+            "trusted": false,
+            "interactive": false,
+            "consent": "",
+            "schema_type": "RadioSeries",
+            "schema_properties": {
+                "description": "@content",
+                "name": "title",
+                "url": "url"
+            },
+            "search_text": [
+                "title",
+                "station",
+                "host"
+            ],
+            "outputs": [],
+            "javascript": [],
+            "stylesheets": [
+                "customtags/media.css"
+            ],
+            "data_provider": "",
+            "attributes": {
+                "title": {
+                    "type": "text",
+                    "required": true,
+                    "default": null,
+                    "min": null,
+                    "max": 200,
+                    "options": [],
+                    "pattern": "",
+                    "schemes": [],
+                    "label": "Title",
+                    "option_labels": []
+                },
+                "station": {
+                    "type": "text",
+                    "required": true,
+                    "default": null,
+                    "min": null,
+                    "max": 120,
+                    "options": [],
+                    "pattern": "",
+                    "schemes": [],
+                    "label": "Station",
+                    "option_labels": []
+                },
+                "host": {
+                    "type": "text",
+                    "required": false,
+                    "default": null,
+                    "min": null,
+                    "max": 200,
+                    "options": [],
+                    "pattern": "",
+                    "schemes": [],
+                    "label": "Host",
+                    "option_labels": []
+                },
+                "airtime": {
+                    "type": "text",
+                    "required": false,
+                    "default": null,
+                    "min": null,
+                    "max": 120,
+                    "options": [],
+                    "pattern": "",
+                    "schemes": [],
+                    "label": "Airtime",
+                    "option_labels": []
+                },
+                "url": {
+                    "type": "url",
+                    "required": false,
+                    "default": null,
+                    "min": null,
+                    "max": null,
+                    "options": [],
+                    "pattern": "",
+                    "schemes": [
+                        "https"
+                    ],
+                    "label": "Show address",
+                    "option_labels": []
+                },
+                "image": {
+                    "type": "image",
+                    "required": false,
+                    "default": null,
+                    "min": null,
+                    "max": null,
+                    "options": [],
+                    "pattern": "",
+                    "schemes": [],
+                    "label": "Image",
                     "option_labels": []
                 }
             }
@@ -38935,208 +39045,6 @@
                 }
             }
         },
-        "tv_episode": {
-            "id": "tv_episode",
-            "label": "TV episode",
-            "description": "An episode of a TV series with its season, number, air date and summary.",
-            "family": "media",
-            "since": "6.0.15",
-            "icon": "display",
-            "inline": false,
-            "in_default_set": false,
-            "aliases": [],
-            "attribute_aliases": [],
-            "contains": "block",
-            "allowed_children": [],
-            "trusted": false,
-            "interactive": false,
-            "consent": "",
-            "schema_type": "TVEpisode",
-            "schema_properties": {
-                "datePublished": "date",
-                "description": "@content",
-                "episodeNumber": "episode",
-                "name": "title"
-            },
-            "search_text": [
-                "title",
-                "series"
-            ],
-            "outputs": [],
-            "javascript": [],
-            "stylesheets": [
-                "customtags/media.css"
-            ],
-            "data_provider": "",
-            "attributes": {
-                "title": {
-                    "type": "text",
-                    "required": true,
-                    "default": null,
-                    "min": null,
-                    "max": 200,
-                    "options": [],
-                    "pattern": "",
-                    "schemes": [],
-                    "label": "Title",
-                    "option_labels": []
-                },
-                "series": {
-                    "type": "text",
-                    "required": true,
-                    "default": null,
-                    "min": null,
-                    "max": 200,
-                    "options": [],
-                    "pattern": "",
-                    "schemes": [],
-                    "label": "Series",
-                    "option_labels": []
-                },
-                "season": {
-                    "type": "number",
-                    "required": false,
-                    "default": null,
-                    "min": 0,
-                    "max": 1000,
-                    "options": [],
-                    "pattern": "",
-                    "schemes": [],
-                    "label": "Season",
-                    "option_labels": []
-                },
-                "episode": {
-                    "type": "number",
-                    "required": false,
-                    "default": null,
-                    "min": 0,
-                    "max": 10000,
-                    "options": [],
-                    "pattern": "",
-                    "schemes": [],
-                    "label": "Episode number",
-                    "option_labels": []
-                },
-                "date": {
-                    "type": "date",
-                    "required": false,
-                    "default": null,
-                    "min": null,
-                    "max": null,
-                    "options": [],
-                    "pattern": "",
-                    "schemes": [],
-                    "label": "Date",
-                    "option_labels": []
-                },
-                "image": {
-                    "type": "image",
-                    "required": false,
-                    "default": null,
-                    "min": null,
-                    "max": null,
-                    "options": [],
-                    "pattern": "",
-                    "schemes": [],
-                    "label": "Image",
-                    "option_labels": []
-                }
-            }
-        },
-        "tv_series": {
-            "id": "tv_series",
-            "label": "TV series",
-            "description": "A TV series with its network, seasons, years and poster.",
-            "family": "media",
-            "since": "6.0.15",
-            "icon": "display",
-            "inline": false,
-            "in_default_set": false,
-            "aliases": [],
-            "attribute_aliases": [],
-            "contains": "block",
-            "allowed_children": [],
-            "trusted": false,
-            "interactive": false,
-            "consent": "",
-            "schema_type": "TVSeries",
-            "schema_properties": {
-                "description": "@content",
-                "name": "title"
-            },
-            "search_text": [
-                "title",
-                "network"
-            ],
-            "outputs": [],
-            "javascript": [],
-            "stylesheets": [
-                "customtags/media.css"
-            ],
-            "data_provider": "",
-            "attributes": {
-                "title": {
-                    "type": "text",
-                    "required": true,
-                    "default": null,
-                    "min": null,
-                    "max": 200,
-                    "options": [],
-                    "pattern": "",
-                    "schemes": [],
-                    "label": "Title",
-                    "option_labels": []
-                },
-                "network": {
-                    "type": "text",
-                    "required": false,
-                    "default": null,
-                    "min": null,
-                    "max": 120,
-                    "options": [],
-                    "pattern": "",
-                    "schemes": [],
-                    "label": "Network",
-                    "option_labels": []
-                },
-                "seasons": {
-                    "type": "number",
-                    "required": false,
-                    "default": null,
-                    "min": 1,
-                    "max": 1000,
-                    "options": [],
-                    "pattern": "",
-                    "schemes": [],
-                    "label": "Seasons",
-                    "option_labels": []
-                },
-                "year": {
-                    "type": "text",
-                    "required": false,
-                    "default": null,
-                    "min": null,
-                    "max": 20,
-                    "options": [],
-                    "pattern": "",
-                    "schemes": [],
-                    "label": "Year",
-                    "option_labels": []
-                },
-                "image": {
-                    "type": "image",
-                    "required": false,
-                    "default": null,
-                    "min": null,
-                    "max": null,
-                    "options": [],
-                    "pattern": "",
-                    "schemes": [],
-                    "label": "Poster image",
-                    "option_labels": []
-                }
-            }
-        },
         "twitch_channel": {
             "id": "twitch_channel",
             "label": "Twitch live channel",
@@ -41612,6 +41520,149 @@
                 }
             }
         },
+        "vinyl_record": {
+            "id": "vinyl_record",
+            "label": "Vinyl record",
+            "description": "A vinyl record with its cover, artist, record label, catalog number, size, speed and year.",
+            "family": "media",
+            "since": "6.0.15",
+            "icon": "collection-play",
+            "inline": false,
+            "in_default_set": false,
+            "aliases": [],
+            "attribute_aliases": [],
+            "contains": "block",
+            "allowed_children": [],
+            "trusted": false,
+            "interactive": false,
+            "consent": "",
+            "schema_type": "MusicRelease",
+            "schema_properties": {
+                "catalogNumber": "catalog",
+                "creditedTo": "artist",
+                "description": "@content",
+                "name": "title",
+                "recordLabel": "publisher"
+            },
+            "search_text": [
+                "title",
+                "artist",
+                "publisher",
+                "catalog"
+            ],
+            "outputs": [],
+            "javascript": [],
+            "stylesheets": [
+                "customtags/media.css"
+            ],
+            "data_provider": "",
+            "attributes": {
+                "title": {
+                    "type": "text",
+                    "required": true,
+                    "default": null,
+                    "min": null,
+                    "max": 200,
+                    "options": [],
+                    "pattern": "",
+                    "schemes": [],
+                    "label": "Title",
+                    "option_labels": []
+                },
+                "artist": {
+                    "type": "text",
+                    "required": true,
+                    "default": null,
+                    "min": null,
+                    "max": 200,
+                    "options": [],
+                    "pattern": "",
+                    "schemes": [],
+                    "label": "Artist",
+                    "option_labels": []
+                },
+                "publisher": {
+                    "type": "text",
+                    "required": false,
+                    "default": null,
+                    "min": null,
+                    "max": 200,
+                    "options": [],
+                    "pattern": "",
+                    "schemes": [],
+                    "label": "Record label",
+                    "option_labels": []
+                },
+                "catalog": {
+                    "type": "text",
+                    "required": false,
+                    "default": null,
+                    "min": null,
+                    "max": 60,
+                    "options": [],
+                    "pattern": "",
+                    "schemes": [],
+                    "label": "Catalog number",
+                    "option_labels": []
+                },
+                "size": {
+                    "type": "select",
+                    "required": false,
+                    "default": "12",
+                    "min": null,
+                    "max": null,
+                    "options": [
+                        "7",
+                        "10",
+                        "12"
+                    ],
+                    "pattern": "",
+                    "schemes": [],
+                    "label": "Size (inches)",
+                    "option_labels": []
+                },
+                "speed": {
+                    "type": "select",
+                    "required": false,
+                    "default": "33",
+                    "min": null,
+                    "max": null,
+                    "options": [
+                        "33",
+                        "45",
+                        "78"
+                    ],
+                    "pattern": "",
+                    "schemes": [],
+                    "label": "Speed (rpm)",
+                    "option_labels": []
+                },
+                "year": {
+                    "type": "number",
+                    "required": false,
+                    "default": null,
+                    "min": 1880,
+                    "max": 3000,
+                    "options": [],
+                    "pattern": "",
+                    "schemes": [],
+                    "label": "Year",
+                    "option_labels": []
+                },
+                "image": {
+                    "type": "image",
+                    "required": false,
+                    "default": null,
+                    "min": null,
+                    "max": null,
+                    "options": [],
+                    "pattern": "",
+                    "schemes": [],
+                    "label": "Cover image",
+                    "option_labels": []
+                }
+            }
+        },
         "visme_project": {
             "id": "visme_project",
             "label": "Visme project",
@@ -41879,6 +41930,78 @@
                     "pattern": "",
                     "schemes": [],
                     "label": "Preview image (e-mail)",
+                    "option_labels": []
+                }
+            }
+        },
+        "voice_message": {
+            "id": "voice_message",
+            "label": "Voice message",
+            "description": "A recorded voice message with its speaker, date, player and a transcript to open.",
+            "family": "media",
+            "since": "6.0.15",
+            "icon": "chat-left-dots",
+            "inline": false,
+            "in_default_set": false,
+            "aliases": [],
+            "attribute_aliases": [],
+            "contains": "block",
+            "allowed_children": [],
+            "trusted": false,
+            "interactive": false,
+            "consent": "",
+            "schema_type": "AudioObject",
+            "schema_properties": {
+                "name": "speaker",
+                "transcript": "@content",
+                "uploadDate": "date"
+            },
+            "search_text": [
+                "speaker"
+            ],
+            "outputs": [
+                "email"
+            ],
+            "javascript": [],
+            "stylesheets": [
+                "customtags/media.css"
+            ],
+            "data_provider": "",
+            "attributes": {
+                "file": {
+                    "type": "node",
+                    "required": true,
+                    "default": null,
+                    "min": null,
+                    "max": null,
+                    "options": [],
+                    "pattern": "",
+                    "schemes": [],
+                    "label": "Audio file",
+                    "option_labels": []
+                },
+                "speaker": {
+                    "type": "text",
+                    "required": true,
+                    "default": null,
+                    "min": null,
+                    "max": 120,
+                    "options": [],
+                    "pattern": "",
+                    "schemes": [],
+                    "label": "Speaker",
+                    "option_labels": []
+                },
+                "date": {
+                    "type": "date",
+                    "required": false,
+                    "default": null,
+                    "min": null,
+                    "max": null,
+                    "options": [],
+                    "pattern": "",
+                    "schemes": [],
+                    "label": "Date",
                     "option_labels": []
                 }
             }
@@ -43102,62 +43225,6 @@
                     "pattern": "",
                     "schemes": [],
                     "label": "More information address",
-                    "option_labels": []
-                }
-            }
-        },
-        "world_clock": {
-            "id": "world_clock",
-            "label": "World clock",
-            "description": "The current local time of a place in another time zone.",
-            "family": "media",
-            "since": "6.0.15",
-            "icon": "clock",
-            "inline": true,
-            "in_default_set": false,
-            "aliases": [],
-            "attribute_aliases": [],
-            "contains": "none",
-            "allowed_children": [],
-            "trusted": false,
-            "interactive": true,
-            "consent": "",
-            "schema_type": "",
-            "schema_properties": [],
-            "search_text": [
-                "label"
-            ],
-            "outputs": [],
-            "javascript": [
-                "customtags/exp-media-clock.js"
-            ],
-            "stylesheets": [
-                "customtags/media.css"
-            ],
-            "data_provider": "",
-            "attributes": {
-                "timezone": {
-                    "type": "text",
-                    "required": true,
-                    "default": "UTC",
-                    "min": null,
-                    "max": 60,
-                    "options": [],
-                    "pattern": "^(?:UTC|[A-Z][A-Za-z_]+(?:/[A-Za-z0-9_+-]+){1,2})$",
-                    "schemes": [],
-                    "label": "Time zone",
-                    "option_labels": []
-                },
-                "label": {
-                    "type": "text",
-                    "required": false,
-                    "default": null,
-                    "min": null,
-                    "max": 80,
-                    "options": [],
-                    "pattern": "",
-                    "schemes": [],
-                    "label": "Name",
                     "option_labels": []
                 }
             }

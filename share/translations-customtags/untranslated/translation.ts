@@ -3183,16 +3183,107 @@
         <source>per year</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <source>A film screening with its poster, date, start time, venue, language version and a ticket link.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A radio show with its station, host, airtime, picture and a link to listen.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A recorded voice message with its speaker, date, player and a transcript to open.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A vinyl record with its cover, artist, record label, catalog number, size, speed and year.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Admission</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Airtime</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Album track</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Broadcast</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Buy tickets</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Catalog number</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Film screening</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Language version</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>One track of an album track list with its number, artist, duration and an optional player.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Radio show</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Record label</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Show address</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Size (inches)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Speaker</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Speed (rpm)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Start time</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Ticket address</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Track number</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Vinyl record</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Voice message</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
-<!-- Custom tag family: media -->
 <context>
     <name>content/customtags</name>
     <message>
         <source>%count images</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>%n min</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -3416,10 +3507,6 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>A TV series with its network, seasons, years and poster.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>A Threads post that loads only after the reader chose to.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3504,10 +3591,6 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>A film with its poster, director, year, runtime, rating and a trailer link.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>A film, recording or book from the Internet Archive that loads only after the reader chose to.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3573,10 +3656,6 @@
     </message>
     <message>
         <source>A map picture from the media library with a link to the place on OpenStreetMap, with no third-party requests.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>A music track with its artist, album, duration and an optional player.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -4000,10 +4079,6 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Album</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>Album track list</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4085,10 +4160,6 @@
     </message>
     <message>
         <source>An audiobook with its author, narrator, duration, cover and a sample to listen to.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>An episode of a TV series with its season, number, air date and summary.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -4440,10 +4511,6 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Director</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>Document address</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4497,10 +4564,6 @@
     </message>
     <message>
         <source>End at (seconds)</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Episode</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -4561,14 +4624,6 @@
     </message>
     <message>
         <source>File list</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Film</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>First aired</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -5036,10 +5091,6 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Music track</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>Music:</source>
         <translation type="unfinished"></translation>
     </message>
@@ -5057,10 +5108,6 @@
     </message>
     <message>
         <source>Narrator</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Network</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -5316,10 +5363,6 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Rating</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>Read aloud</source>
         <translation type="unfinished"></translation>
     </message>
@@ -5349,14 +5392,6 @@
     </message>
     <message>
         <source>Rumble video</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Runtime</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Runtime (minutes)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -5396,10 +5431,6 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Seasons</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>Second video</source>
         <translation type="unfinished"></translation>
     </message>
@@ -5409,10 +5440,6 @@
     </message>
     <message>
         <source>Sensitive media</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Series</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -5632,14 +5659,6 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>TV episode</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>TV series</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>Target media</source>
         <translation type="unfinished"></translation>
     </message>
@@ -5665,10 +5684,6 @@
     </message>
     <message>
         <source>The content is shown on the web page.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>The current local time of a place in another time zone.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -5728,10 +5743,6 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Time zone</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>Tinkercad design</source>
         <translation type="unfinished"></translation>
     </message>
@@ -5741,14 +5752,6 @@
     </message>
     <message>
         <source>Tour address</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Trailer</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Trailer address</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -5908,10 +5911,6 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Watch the trailer</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>Weather map</source>
         <translation type="unfinished"></translation>
     </message>
@@ -5933,10 +5932,6 @@
     </message>
     <message>
         <source>Wistia video</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>World clock</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -6032,7 +6027,6 @@
         <translation type="unfinished"></translation>
     </message>
 </context>
-<!-- End of custom tag family: media -->
 <context>
     <name>design/standard/content/datatype/customtag</name>
     <message>
