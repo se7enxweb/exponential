@@ -27,10 +27,12 @@ class expVelocityDeploySiteServersTest extends ezpTestCase
         // the installation, a second host of it (a directory of links into it), and another installation
         @mkdir( $this->dir . '/install', 0775, true );
         file_put_contents( $this->dir . '/install/index.php', "<?php\n" );
-        @mkdir( $this->dir . '/edit', 0775, true );
-        symlink( '../install/index.php', $this->dir . '/edit/index.php' );
         @mkdir( $this->dir . '/other', 0775, true );
         file_put_contents( $this->dir . '/other/index.php', "<?php\n" );
+        if ( PHP_OS_FAMILY === 'Windows' )
+            return;
+        @mkdir( $this->dir . '/edit', 0775, true );
+        symlink( '../install/index.php', $this->dir . '/edit/index.php' );
         symlink( 'install', $this->dir . '/install-link' );
     }
 
@@ -83,6 +85,8 @@ class expVelocityDeploySiteServersTest extends ezpTestCase
 
     public function testServesRootByDirectoryOrIndexLink()
     {
+        if ( PHP_OS_FAMILY === 'Windows' )
+            self::markTestSkipped( 'needs symbolic links; the step is skipped on Windows' );
         $root = $this->dir . '/install';
         self::assertTrue( expVelocityDeploy::servesRoot( $root, $root ) );
         self::assertTrue( expVelocityDeploy::servesRoot( $this->dir . '/install-link', $root ), 'a link to the installation' );
@@ -94,6 +98,8 @@ class expVelocityDeploySiteServersTest extends ezpTestCase
 
     public function testServersOfThisInstallationOnlyEachServiceOnce()
     {
+        if ( PHP_OS_FAMILY === 'Windows' )
+            self::markTestSkipped( 'needs symbolic links; the step is skipped on Windows' );
         $root = $this->dir . '/install';
         $own = $root . '/var/vc/run/server.pid';
         $alpha = $this->siteFile( 'vc', 'alpha-exp1', array( 'admin.alpha.example' => 'alpha.example', 'alpha.example' => $root ) );
