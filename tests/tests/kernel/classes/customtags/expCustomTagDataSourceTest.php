@@ -105,4 +105,26 @@ class expCustomTagDataSourceTest extends PHPUnit\Framework\TestCase
         $this->assertNotSame( '', expCustomTagDataSource::load( 'https://data.example.org/a.json', 'xml' )['error'], 'unknown format' );
         $this->assertSame( array( 'result' => expCustomTagDataSource::load( 'javascript:x' ) ), expCustomTagDataSource::fetchData( 'javascript:x' ) );
     }
+
+    public function testContentAvailableFollowsTheDatabase()
+    {
+        $saved = $GLOBALS['eZDBGlobalInstance'] ?? null;
+        try
+        {
+            $db = $this->createStub( 'eZDBInterface' );
+            $db->method( 'isConnected' )->willReturnOnConsecutiveCalls( false, true );
+            eZDB::setInstance( $db );
+            $this->assertSame( array( 'result' => false ), expCustomTagDataSource::fetchContentAvailable(), 'no connection: the tags show their empty state' );
+            $this->assertSame( array( 'result' => true ), expCustomTagDataSource::fetchContentAvailable() );
+            unset( $GLOBALS['eZDBGlobalInstance'] );
+            $this->assertSame( array( 'result' => false ), expCustomTagDataSource::fetchContentAvailable(), 'no database object at all' );
+        }
+        finally
+        {
+            if ( $saved === null )
+                unset( $GLOBALS['eZDBGlobalInstance'] );
+            else
+                eZDB::setInstance( $saved );
+        }
+    }
 }

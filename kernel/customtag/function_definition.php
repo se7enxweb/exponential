@@ -7,6 +7,10 @@
  *       the server through expCustomTagDataSource: https only, hosts of content.ini [CustomTagDataSettings]
  *       AllowedHosts[] only, with a timeout, a size limit and a cache (doc/eng-us/reference/custom-tags/data/README.md)
  *
+ *   fetch( 'customtag', 'content_available' )
+ *       true when the content fetch functions can answer (the database is connected); the tags that list the
+ *       site's own content ask it first and show their empty state otherwise
+ *
  * @copyright Copyright (C) 1998 - 2026 Exponential Foundation and 7x; All rights reserved.
  * @license GNU General Public License v2.0 (or any later version)
  * @package kernel
@@ -33,5 +37,11 @@ $FunctionList['data'] = array( 'name' => 'data',
                                                              'type' => 'integer',
                                                              'required' => false,
                                                              'default' => 0 ) ) );
+
+$FunctionList['content_available'] = array( 'name' => 'content_available',
+                                            'call_method' => array( 'class' => 'expCustomTagDataSource',
+                                                                    'method' => 'fetchContentAvailable' ),
+                                            'parameter_type' => 'standard',
+                                            'parameters' => array() );
 
 ?>

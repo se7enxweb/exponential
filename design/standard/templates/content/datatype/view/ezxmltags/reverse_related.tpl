@@ -2,7 +2,7 @@
    Values come from $customtag, escaped (doc/eng-us/reference/custom-tags/data/reverse_related.md). Override per design. *}
 <section class="exp-tag exp-tag-reverse-related exp-tag-data exp-tag-data--list{if $customtag.attr.layout|ne( '' )} exp-tag-reverse-related--{$customtag.attr.layout}{/if}" data-exp-tag="reverse_related"{if $customtag.attr.title|ne( '' )} aria-labelledby="{$customtag.id}"{/if}>
 {if $customtag.attr.title|ne( '' )}<h3 class="exp-tag-data__title" id="{$customtag.id}">{$customtag.attr.title}</h3>{/if}
-{def $cl_nodes=array() $cl_obj=false()}{if $customtag.value.node}{set $cl_obj=fetch( 'content', 'node', hash( 'node_id', $customtag.value.node ) )}{/if}
+{def $cl_nodes=array() $cl_obj=false()}{if and( $customtag.value.node, fetch( 'customtag', 'content_available' ) )}{set $cl_obj=fetch( 'content', 'node', hash( 'node_id', $customtag.value.node ) )}{/if}
 {if $cl_obj}{foreach fetch( 'content', 'reverse_related_objects', hash( 'object_id', $cl_obj.contentobject_id, 'all_relations', true() ) ) as $cl_o max $customtag.value.limit}{if $cl_o.main_node}{set $cl_nodes=$cl_nodes|append( $cl_o.main_node )}{/if}{/foreach}{/if}
 {include uri='design:content/datatype/view/ezxmltags/customtag/data/content_items.tpl' customtag=$customtag nodes=$cl_nodes layout=$customtag.value.layout show_date=$customtag.value.show_date show_intro=$customtag.value.show_intro show_author=false() date_field='published'}
 {if $content|trim|ne( '' )}<div class="exp-tag-data__note">{$content}</div>{/if}{undef $cl_nodes $cl_obj}

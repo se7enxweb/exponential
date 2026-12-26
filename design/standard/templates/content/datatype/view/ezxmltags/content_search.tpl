@@ -5,7 +5,7 @@
 <form class="exp-tag-data__search" method="get" action={'/content/search'|ezurl}>
 <label for="{$customtag.id}-q">{'Search in this section'|i18n( 'content/customtags' )}</label>
 <input type="search" id="{$customtag.id}-q" name="SearchText"{if $customtag.attr.placeholder|ne( '' )} placeholder="{$customtag.attr.placeholder}"{/if}>
-{if $customtag.value.node}<input type="hidden" name="SubTreeArray[]" value="{$customtag.value.node}">{/if}
+{if and( $customtag.value.node, fetch( 'customtag', 'content_available' ) )}<input type="hidden" name="SubTreeArray[]" value="{$customtag.value.node}">{/if}
 <button type="submit">{'Search'|i18n( 'content/customtags' )}</button>
 </form>
 </search>{$customtag.assets}

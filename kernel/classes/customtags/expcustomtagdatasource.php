@@ -41,6 +41,20 @@ class expCustomTagDataSource
     }
 
     /**
+     * Whether the content fetch functions can answer: the database is connected. The data family's tags that list
+     * the site's own content ask this first and show their empty state otherwise, rather than fail.
+     *
+     * @return array array( 'result' => bool )
+     */
+    public static function fetchContentAvailable()
+    {
+        $available = false;
+        if ( class_exists( 'eZDB' ) && eZDB::hasInstance() )
+            $available = (bool)eZDB::instance()->isConnected();
+        return array( 'result' => $available );
+    }
+
+    /**
      * The rows of an address, from the cache when it is fresh.
      *
      * @param string $url
