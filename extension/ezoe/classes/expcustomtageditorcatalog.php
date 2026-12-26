@@ -13,9 +13,10 @@
  * typed attributes. Optional content.ini keys read here only:
  *
  *   [<tag>] AttributeHelp[<attribute>]=One English sentence shown below the field.
- *   [<tag>] AttributeOptionLabels[<attribute>]=value=Label;value=Label   English labels of select options
  *
- * Every label is translated in the context content/customtags.
+ * Select options are labeled by the library's AttributeOptionLabel[<attribute>/<value>] (the value in words when a
+ * tag gives none). Every text is translated in the context content/customtags (expCustomTagTranslations: the custom
+ * tag catalogues, then the regular ones).
  *
  * @copyright Copyright (C) 1998 - 2026 Exponential Foundation and 7x; All rights reserved.
  * @license GNU General Public License v2.0 (or any later version)
@@ -40,7 +41,7 @@ class expCustomTagEditorCatalog
      * The catalog of one field.
      *
      * @param string|null $classAttribute <class identifier>/<attribute identifier> of the edited field
-     * @return array { tags: [ ... ], families: [ { id, label } ], color_tokens: [ { value, label } ] }
+     * @return array { tags: [ ... ], families: [ { id, label } ], color_tokens: [ { value, label } ], aliases: { old id: tag } }
      */
     public static function build( $classAttribute = null )
     {
@@ -66,7 +67,7 @@ class expCustomTagEditorCatalog
      *
      * @param array $legacy eZOEXMLInput::getCustomTagDefinitions()
      * @param expCustomTagRegistry|null $registry
-     * @param callable $extra function( $tag, $key ) => array, the raw AttributeHelp[] / AttributeOptionLabels[] map
+     * @param callable $extra function( $tag, $key ) => array, the raw AttributeHelp[] map
      * @param callable $translate function( $text ) => translated text
      * @return array
      */
@@ -98,13 +99,14 @@ class expCustomTagEditorCatalog
                 'allowed_children' => $library ? array_values( (array)$library->get( 'allowed_children', array() ) ) : array(),
                 'since' => $library ? (string)$library->get( 'since', '' ) : '',
                 'interactive' => $library ? $library->isInteractive() : false,
+                // stored attribute name => attribute (AttributeAliases[]), for editing a tag stored under old names
+                'attribute_aliases' => $library ? (object)(array)$library->get( 'attribute_aliases', array() ) : (object)array(),
                 'attributes' => array(),
             );
 
             $help = $library ? (array)call_user_func( $extra, $name, 'AttributeHelp' ) : array();
-            $optionLabels = $library ? (array)call_user_func( $extra, $name, 'AttributeOptionLabels' ) : array();
             foreach ( $definition['attributes'] as $attributeDefinition )
-                $tag['attributes'][] = self::attribute( $attributeDefinition, $library, $help, $optionLabels, $translate );
+                $tag['attributes'][] = self::attribute( $attributeDefinition, $library, $help, $translate );
 
             $families[$tag['family']] = true;
             $tags[] = $tag;
@@ -120,14 +122,16 @@ class expCustomTagEditorCatalog
         foreach ( class_exists( 'expCustomTagAttribute' ) ? expCustomTagAttribute::colorTokens() : array() as $token )
             $tokens[] = array( 'value' => $token, 'label' => call_user_func( $translate, self::humanize( $token ) ) );
 
-        return array( 'tags' => $tags, 'families' => $familyList, 'color_tokens' => $tokens );
+        // old tag ids (Aliases[]) => tag, so a tag stored under an old id opens as its library tag
+        $aliases = $registry ? $registry->aliases() : array();
+        return array( 'tags' => $tags, 'families' => $familyList, 'color_tokens' => $tokens, 'aliases' => (object)$aliases );
     }
 
     /**
      * One attribute of a tag for the widgets: the typed attribute of a library tag, else what ezoe_attributes.ini
      * says (the old dialog's types become text, number, boolean, select or textarea).
      */
-    protected static function attribute( array $definition, $library, array $help, array $optionLabels, $translate )
+    protected static function attribute( array $definition, $library, array $help, $translate )
     {
         $name = (string)$definition['id'];
         $typed = $library ? $library->attribute( $name ) : null;
@@ -164,12 +168,13 @@ class expCustomTagEditorCatalog
                 $attribute['help'] = call_user_func( $translate, trim( (string)$help[$name] ) );
             if ( $typed->type === 'select' )
             {
-                $labels = self::optionLabels( isset( $optionLabels[$name] ) ? (string)$optionLabels[$name] : '' );
+                // AttributeOptionLabel[<attribute>/<value>] of the library, else the value in words
+                $labels = is_array( $typed->optionLabels ) ? $typed->optionLabels : array();
                 foreach ( $typed->options as $option )
                 {
                     $attribute['options'][] = array(
                         'value' => (string)$option,
-                        'label' => call_user_func( $translate, isset( $labels[$option] ) ? $labels[$option] : self::humanize( $option ) ),
+                        'label' => call_user_func( $translate, isset( $labels[$option] ) && $labels[$option] !== '' ? $labels[$option] : self::humanize( $option ) ),
                     );
                 }
             }
@@ -186,24 +191,6 @@ class expCustomTagEditorCatalog
                 $attribute['options'][] = array( 'value' => $value === '-0-' ? '' : (string)$value, 'label' => (string)$label );
         }
         return $attribute;
-    }
-
-    /**
-     * AttributeOptionLabels[<a>]=value=Label;value=Label as value => label.
-     *
-     * @param string $setting
-     * @return array
-     */
-    public static function optionLabels( $setting )
-    {
-        $labels = array();
-        foreach ( explode( ';', $setting ) as $pair )
-        {
-            $pos = strpos( $pair, '=' );
-            if ( $pos > 0 )
-                $labels[trim( substr( $pair, 0, $pos ) )] = trim( substr( $pair, $pos + 1 ) );
-        }
-        return $labels;
     }
 
     /**
@@ -224,6 +211,8 @@ class expCustomTagEditorCatalog
      */
     public static function translate( $text )
     {
+        if ( class_exists( 'expCustomTagTranslations' ) )
+            return expCustomTagTranslations::tr( $text );
         return class_exists( 'ezpI18n' ) ? ezpI18n::tr( self::CONTEXT, $text ) : $text;
     }
 

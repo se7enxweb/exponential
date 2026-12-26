@@ -3,8 +3,8 @@
  * The editors' custom tag catalog (expCustomTagEditorCatalog, expCustomTagServerFunctions, the shared catalog script
  * and the engine plugins of TinyMCE 3 and TinyMCE 8). No database.
  *
- *  CC-01 - a library tag comes with its translated label, description, family, nesting and typed attributes; select
- *          options carry translated labels (AttributeOptionLabels[] or the readable value); help is translated
+ *  CC-01 - a library tag comes with its translated label, description, family, nesting, aliases and typed attributes; select
+ *          options carry translated labels (AttributeOptionLabel[] or the readable value); help is translated
  *  CC-02 - a tag that is not a library tag keeps the ezoe_attributes.ini types (int => number, checkbox => boolean,
  *          select with its selection, link => url); sub and sup are never offered; hidden tags are marked
  *  CC-03 - the stored XML of a preview is built with DOM: hostile values stay values, undeclared attributes are left
@@ -46,6 +46,8 @@ class expOECustomTagCatalogTest extends PHPUnit\Framework\TestCase
                 'Family' => 'layout',
                 'Since' => '6.0.15',
                 'Icon' => 'square',
+                'Aliases' => array( 'Kiste' ),
+                'AttributeAliases' => array( 'Name' => 'title' ),
                 'Contains' => 'block',
                 'AllowedChildren' => array( 'factbox' ),
                 'CustomAttributes' => array( 'title', 'variant', 'link', 'target' ),
@@ -54,6 +56,7 @@ class expOECustomTagCatalogTest extends PHPUnit\Framework\TestCase
                 'AttributeMax' => array( 'title' => '20' ),
                 'AttributeOptions' => array( 'variant' => 'info;left_side' ),
                 'AttributeLabel' => array( 'title' => 'Title' ),
+                'AttributeOptionLabel' => array( 'variant/info' => 'Information' ),
             ),
             'factbox' => array( 'CustomAttributes' => array( 'title' ) ),
         );
@@ -83,8 +86,6 @@ class expOECustomTagCatalogTest extends PHPUnit\Framework\TestCase
         $extra = function ( $tag, $key ) {
             if ( $tag === 'box' && $key === 'AttributeHelp' )
                 return array( 'title' => 'Shown above the box.' );
-            if ( $tag === 'box' && $key === 'AttributeOptionLabels' )
-                return array( 'variant' => 'info=Information' );
             return array();
         };
         return expCustomTagEditorCatalog::fromDefinitions( self::legacy(), expCustomTagRegistry::fromBlocks( self::blocks() ), $extra,
@@ -123,6 +124,8 @@ class expOECustomTagCatalogTest extends PHPUnit\Framework\TestCase
         $this->assertSame( 'url', $attributes['link']['type'] );
         $this->assertSame( 'node', $attributes['target']['type'] );
         $this->assertContains( array( 'id' => 'layout', 'label' => '[Layout]' ), $catalog['families'] );
+        $this->assertEquals( (object)array( 'Kiste' => 'box' ), $catalog['aliases'] );
+        $this->assertEquals( (object)array( 'Name' => 'title' ), $box['attribute_aliases'] );
     }
 
     /** CC-02 */
@@ -176,7 +179,6 @@ class expOECustomTagCatalogTest extends PHPUnit\Framework\TestCase
         $this->assertArrayHasKey( 'title', $errors );
         $this->assertArrayHasKey( 'link', $errors );
         $this->assertSame( array(), expCustomTagEditorCatalog::validate( $tags['box'], array( 'title' => 'Fine', 'link' => 'https://example.com/' ), $registry ) );
-        $this->assertSame( array( 'a' => 'Label', 'b' => 'Two words' ), expCustomTagEditorCatalog::optionLabels( 'a=Label; b = Two words;bad' ) );
         $this->assertSame( 'Left side', expCustomTagEditorCatalog::humanize( 'left_side' ) );
         $this->assertNull( expCustomTagEditorCatalog::validClassAttribute( '../x' ) );
         $this->assertSame( 'article/body', expCustomTagEditorCatalog::validClassAttribute( 'article/body' ) );

@@ -345,9 +345,29 @@
         return this.loading;
     };
 
+    /** The tag of that name, or the library tag an old id (Aliases[]) stands for */
     Client.prototype.tag = function ( name ) {
-        return this.catalog ? this.catalog.tags.filter( function ( t ) { return t.name === name; } )[0] || null : null;
+        if ( !this.catalog )
+            return null;
+        var find = function ( tags, n ) { return tags.filter( function ( t ) { return t.name === n; } )[0] || null; };
+        var aliases = this.catalog.aliases || {};
+        return find( this.catalog.tags, name ) ||
+               ( Object.prototype.hasOwnProperty.call( aliases, name ) ? find( this.catalog.tags, aliases[name] ) : null );
     };
+
+    /** Stored values with the attribute names of the tag (AttributeAliases[]: a value under the new name wins) */
+    function mapAttributeAliases( tag, values ) {
+        var aliases = tag.attribute_aliases || {}, result = {};
+        Object.keys( values || {} ).forEach( function ( name ) {
+            if ( Object.prototype.hasOwnProperty.call( aliases, name ) ) {
+                if ( !Object.prototype.hasOwnProperty.call( values, aliases[name] ) )
+                    result[aliases[name]] = values[name];
+            } else {
+                result[name] = values[name];
+            }
+        } );
+        return result;
+    }
 
     Client.prototype.preview = function ( name, values, text ) {
         return this.call( 'expcustomtag::preview' + this.fieldArguments(), { tag: name, values: JSON.stringify( values || {} ), text: text || '' } );
@@ -394,7 +414,7 @@
                     return { name: name, type: 'text', label: name, required: false, 'default': '', options: [] };
                 } ) };
             }
-            dialog.showForm( tag, { values: request.values || {}, edit: true, text: request.text || '', onSubmit: request.onSubmit, onCancel: request.onCancel } );
+            dialog.showForm( tag, { values: mapAttributeAliases( tag, request.values || {} ), edit: true, text: request.text || '', onSubmit: request.onSubmit, onCancel: request.onCancel } );
         }, function ( error ) {
             dialog.showError( self.texts.loadFailed + ' ' + error.message );
         } );
@@ -727,8 +747,15 @@
             fields.appendChild( widget.node );
         } );
 
+        var declared = {};
+        tag.attributes.forEach( function ( attribute ) { declared[attribute.name] = true; } );
         var collect = function () {
             var result = {};
+            // stored attributes the tag does not declare are kept as they are
+            Object.keys( values ).forEach( function ( name ) {
+                if ( !declared[name] && values[name] !== undefined && values[name] !== null && values[name] !== '' )
+                    result[name] = String( values[name] );
+            } );
             // hidden attributes keep their stored value or default
             tag.attributes.forEach( function ( attribute ) {
                 if ( attribute.hidden ) {
