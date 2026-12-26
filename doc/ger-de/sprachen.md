@@ -1829,6 +1829,12 @@ verschlüsselt).
    (oder die Einstellung eines Benutzers) mit `Locale=<code>`, nachdem der Übersetzungs-Cache geleert wurde
    (`php bin/php/ezcache.php --clear-tag=i18n --allow-root-user`).
 
+**Neue Texte in jeder Sprache auf einmal.** `./console exp:i18n:draft translate --input=<strings.json>` bringt eine Liste
+neuer Texte (Beschriftungen und Hilfe von Custom-Tags, eigene Texte einer Website) in jeden Katalog: maschinell entworfen
+mit dem gemeinsamen Glossar (`share/translations/glossary.json`) und dem `GUIDE.md` jeder Sprache, nach den Regeln unten
+geprüft, in die Vorlage, die englischen und jeden anderen Katalog geschrieben. `status --check` ist die Prüfung. Siehe
+[Übersetzungsentwürfe](uebersetzungsentwuerfe.md).
+
 **Übersetzungsleitfäden.** `share/translations/TRANSLATING.md` enthält die Regeln, die für jede Sprache gelten
 (Platzhalter, Markup, Wörter, die ihren Kontext brauchen, Prüfen); jede vollständige Sprache hat neben ihrem Katalog
 eine `GUIDE.md` (`share/translations/<code>/GUIDE.md`) mit ihrer Anrede, Schrift und Typografie und einem Glossar,
