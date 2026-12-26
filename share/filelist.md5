@@ -34349,7 +34349,7 @@ ef56bbb6037e77e217539c68c18dc37a  kernel/classes/customtags/expcustomtagdataprov
 1c1e8dff9eb023ce11fbab228db9b65c  tests/tests/kernel/classes/customtags/expCustomTagAttributeTest.php
 6e444063618fa0062b4d7c5fe8ceee50  tests/tests/kernel/classes/customtags/expCustomTagInputCompatibilityTest.php
 4683b0d76f920db972e114a84826490b  tests/tests/kernel/classes/customtags/expCustomTagLibraryRenderTest.php
-767276e640513173311ba5ce80389279  tests/tests/kernel/classes/customtags/expCustomTagRegistryTest.php
+d99ac0ff7f6a76ff21b8f7e6c7a8c538  tests/tests/kernel/classes/customtags/expCustomTagRegistryTest.php
 51781ea64437bcb830ce771da0620db4  tests/tests/kernel/classes/customtags/expCustomTagRendererTest.php
 638ceee8817816ce781be9cf5586d6c8  tests/tests/kernel/classes/customtags/expCustomTagSafetyTest.php
 dd72df69c8aed6989c67727b75a2ce20  tests/tests/kernel/classes/customtags/expCustomTagScaffoldTest.php

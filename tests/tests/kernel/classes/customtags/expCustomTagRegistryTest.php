@@ -13,7 +13,7 @@
  *  CR-08  the kernel's content.ini: the three sample tags are library tags, the alias of the starter content, the
  *         existing tags (factbox, quote, strike, sub, sup) are not library tags
  *  CR-09  settings changed in memory (setVariable) are never written to or read from the compiled cache
- * *
+ *
  * @copyright Copyright (C) 1998 - 2026 Exponential Foundation and 7x; All rights reserved.
  * @license GNU General Public License v2.0 (or any later version)
  * @package tests
