@@ -369,7 +369,7 @@ class expCustomTagRegistry
         $registry = self::instance();
         $values = array();
         foreach ( $registry->libraryDefinitions() as $definition )
-            $values[] = array( 'name' => $definition->label() . ' (' . $definition->name() . ')', 'id' => $definition->name() );
+            $values[] = array( 'name' => $definition->translatedLabel() . ' (' . $definition->name() . ')', 'id' => $definition->name() );
         usort( $values, function ( $a, $b ) { return strcmp( $a['name'], $b['name'] ); } );
         return $values;
     }

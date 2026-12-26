@@ -305,7 +305,7 @@ class eZOEXMLInput extends eZXMLInputHandler
             $inline = self::customTagIsInline( $tagName );
             $definition = array(
                 'name'       => $tagName,
-                'title'      => isset( $descriptions[$tagName] ) ? $descriptions[$tagName] : $tagName,
+                'title'      => isset( $descriptions[$tagName] ) ? $descriptions[$tagName] : self::customTagTitle( $tagName ),
                 'inline'     => is_string( $inline ) ? 'image' : $inline,
                 'icon'       => is_string( $inline ) ? self::getDesignFile( $inline ) : '',
                 'hidden'     => in_array( (string)$tagName, $hidden, true ),
@@ -315,6 +315,21 @@ class eZOEXMLInput extends eZXMLInputHandler
             $definitions[] = $definition;
         }
         return $definitions;
+    }
+
+    /**
+     * The title of a custom tag in the editor's list without an ezoe.ini CustomTagsDescription[]: the translated label
+     * of a library tag, else the tag name.
+     *
+     * @param string $tagName
+     * @return string
+     */
+    public static function customTagTitle( $tagName )
+    {
+        if ( !class_exists( 'expCustomTagRegistry' ) )
+            return (string)$tagName;
+        $definition = expCustomTagRegistry::instance()->definition( (string)$tagName );
+        return $definition && $definition->isLibrary() ? $definition->translatedLabel() : (string)$tagName;
     }
 
      /**
@@ -462,7 +477,7 @@ class eZOEXMLInput extends eZXMLInputHandler
             }
             $attributes[] = array(
                 'id'         => $attributeName,
-                'name'       => $setting( 'Name', isset( $labels[$attributeName] ) ? $labels[$attributeName] : ( $typed ? $typed->label : ucfirst( $attributeName ) ) ),
+                'name'       => $setting( 'Name', isset( $labels[$attributeName] ) ? $labels[$attributeName] : ( $typed ? $typed->translatedLabel() : ucfirst( $attributeName ) ) ),
                 'title'      => $setting( 'Title' ),
                 'type'       => $setting( 'Type', $typed ? $typed->editorType() : 'text' ),
                 'default'    => $setting( 'Default', isset( $defaults[$attributeName] ) ? $defaults[$attributeName] : ( $typed && $typed->default !== null ? $typed->default : '' ) ),
