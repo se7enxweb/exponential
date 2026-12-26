@@ -4,7 +4,7 @@
    draws the chart named by $mode with server-side SVG: no JavaScript, no inline style. The figure's numbers are
    always in the table below it, so the chart is a picture of data the reader can also read.
    Parameters: $customtag, $mode (hbar, vbar, line, pie, scatter, heat), $layout (single, grouped, stacked,
-   percent), $style (a style of the mode), $dataonly (true: only the table, for e-mail). *}
+   percent), $look (a style of the mode), $dataonly (true: only the table, for e-mail). *}
 {def $exp_l=array() $exp_raw=array() $exp_v=array() $exp_k=0 $exp_n=0 $exp_parts=array() $exp_cells=array()
 $exp_err='' $exp_when=0 $exp_lf='' $exp_vf=array() $exp_src='' $exp_x=0 $exp_series=array() $exp_txt=''}
 {if and( is_set( $customtag.value.source ), $customtag.value.source|ne( '' ) )}
@@ -59,7 +59,7 @@ $exp_err='' $exp_when=0 $exp_lf='' $exp_vf=array() $exp_src='' $exp_x=0 $exp_ser
 {include uri='design:content/datatype/view/ezxmltags/customtag/data/chart_histogram.tpl' customtag=$customtag values=$exp_v bins=cond( is_set( $customtag.value.bins ), $customtag.value.bins, 10 )}
 {else}
 {if $dataonly|not}
-{include uri=concat( 'design:content/datatype/view/ezxmltags/customtag/data/chart_', $mode, '.tpl' ) customtag=$customtag labels=$exp_l values=$exp_v k=$exp_k n=$exp_n series=$exp_series layout=$layout style=$style}
+{include uri=concat( 'design:content/datatype/view/ezxmltags/customtag/data/chart_', $mode, '.tpl' ) customtag=$customtag labels=$exp_l values=$exp_v k=$exp_k n=$exp_n series=$exp_series layout=$layout look=$look}
 <details class="exp-tag-chart__data"><summary>{'Show the data'|i18n( 'content/customtags' )}</summary>
 {/if}
 {include uri='design:content/datatype/view/ezxmltags/customtag/data/table.tpl' customtag=$customtag labels=$exp_l values=$exp_v raw=$exp_raw k=$exp_k series=$exp_series}

@@ -1,6 +1,6 @@
 {* Vertical columns of the data family's charts (included by chart.tpl). $layout: single, grouped, stacked, percent,
    waterfall (each value a change from the running total; a row labelled "=" style totals are drawn from zero when
-   $style is total-last), pareto (columns sorted as given plus the running share as a line), candle (open, high, low,
+   $look is total-last), pareto (columns sorted as given plus the running share as a line), candle (open, high, low,
    close per row). The labels are text below the plot; the numbers are in the table under the chart. *}
 {def $v_scale=0 $v_min=0 $v_sum=0 $v_i=0 $v_v=0 $v_y=0 $v_h=0 $v_w=0 $v_run=0 $v_top=0 $v_bot=0 $v_total=0 $v_pts='' $v_o=0 $v_c=0 $v_hi=0 $v_lo=0 $v_cols=$n}
 {if $layout|eq( 'grouped' )}{set $v_cols=mul( $n, $k )}{/if}

@@ -2,7 +2,7 @@
    $layout: single (the first value), grouped (a bar per value), stacked (the values end to end), percent (stacked,
    as shares of the row), span (from the first value to the second: ranges, schedules), diverging (the first half
    of the values to the left of the middle, the rest to the right: population pyramids, survey scales).
-   $style: bar, lollipop, dot, funnel (bars centred). Shapes are SVG attributes, never inline style. *}
+   $look: bar, lollipop, dot, funnel (bars centred). Shapes are SVG attributes, never inline style. *}
 {def $h_scale=0 $h_min=0 $h_max=0 $h_sum=0 $h_i=0 $h_v=0 $h_x=0 $h_w=0 $h_half=0 $h_left=0 $h_right=0 $h_ys=1 $h_unit='' $h_x2=0}
 {if is_set( $customtag.attr.unit )}{set $h_unit=$customtag.attr.unit}{/if}
 {set $h_half=cond( $layout|eq( 'diverging' ), floor( div( $k, 2 ) ), 0 )}
@@ -25,7 +25,7 @@
 {if $layout|eq( 'span' )}{set $h_scale=sub( $h_max, $h_min )}{/if}
 {if $h_scale|le( 0 )}{set $h_scale=1}{/if}
 {if $layout|eq( 'grouped' )}{set $h_ys=$k}{/if}
-<ul class="exp-tag-chart__bars exp-tag-chart__bars--{$layout} exp-tag-chart__bars--{$style}">
+<ul class="exp-tag-chart__bars exp-tag-chart__bars--{$layout} exp-tag-chart__bars--{$look}">
 {foreach $labels as $h_r => $h_label}
 {set $h_sum=0 $h_x=0 $h_left=0 $h_right=0}
 {for 0 to sub( $k, 1 ) as $h_s}{set $h_i=sum( mul( $h_r, $k ), $h_s )}{set $h_sum=sum( $h_sum, max( 0, $values[$h_i] ) )}{/for}
@@ -34,9 +34,9 @@
 {for 0 to sub( $k, 1 ) as $h_s}
 {set $h_i=sum( mul( $h_r, $k ), $h_s ) $h_v=max( 0, $values[$h_i] )}
 {if $layout|eq( 'single' )}{if $h_s|eq( 0 )}{set $h_w=div( mul( $h_v, 100 ), $h_scale )}
-{if $style|eq( 'funnel' )}<rect class="exp-tag-chart__bar exp-tag-chart__seg--0" x="{div( sub( 100, $h_w ), 2 )}" y="0" width="{$h_w}" height="10"/>
-{elseif $style|eq( 'lollipop' )}<line class="exp-tag-chart__stem" x1="0" y1="5" x2="{$h_w}" y2="5"/><rect class="exp-tag-chart__dot exp-tag-chart__seg--0" x="{max( 0, sub( $h_w, 2 ) )}" y="2" width="2" height="6" rx="1"/>
-{elseif $style|eq( 'dot' )}<line class="exp-tag-chart__stem exp-tag-chart__stem--light" x1="0" y1="5" x2="100" y2="5"/><rect class="exp-tag-chart__dot exp-tag-chart__seg--0" x="{max( 0, sub( $h_w, 2 ) )}" y="2" width="2" height="6" rx="1"/>
+{if $look|eq( 'funnel' )}<rect class="exp-tag-chart__bar exp-tag-chart__seg--0" x="{div( sub( 100, $h_w ), 2 )}" y="0" width="{$h_w}" height="10"/>
+{elseif $look|eq( 'lollipop' )}<line class="exp-tag-chart__stem" x1="0" y1="5" x2="{$h_w}" y2="5"/><rect class="exp-tag-chart__dot exp-tag-chart__seg--0" x="{max( 0, sub( $h_w, 2 ) )}" y="2" width="2" height="6" rx="1"/>
+{elseif $look|eq( 'dot' )}<line class="exp-tag-chart__stem exp-tag-chart__stem--light" x1="0" y1="5" x2="100" y2="5"/><rect class="exp-tag-chart__dot exp-tag-chart__seg--0" x="{max( 0, sub( $h_w, 2 ) )}" y="2" width="2" height="6" rx="1"/>
 {else}<rect class="exp-tag-chart__bar exp-tag-chart__seg--0" x="0" y="0" width="{$h_w}" height="10"/>{/if}{/if}
 {elseif $layout|eq( 'grouped' )}<rect class="exp-tag-chart__bar exp-tag-chart__seg--{mod( $h_s, 8 )}" x="0" y="{mul( $h_s, 10 )}" width="{div( mul( $h_v, 100 ), $h_scale )}" height="9"/>
 {elseif $layout|eq( 'span' )}{if $h_s|eq( 0 )}{set $h_x=div( mul( sub( $values[$h_i], $h_min ), 100 ), $h_scale )}{if $k|gt( 1 )}{set $h_x2=sum( $h_i, 1 )}{set $h_w=div( mul( sub( $values[$h_x2], $values[$h_i] ), 100 ), $h_scale )}{else}{set $h_w=1}{/if}<rect class="exp-tag-chart__bar exp-tag-chart__seg--0" x="{$h_x}" y="1" width="{max( 1, $h_w )}" height="8" rx="1"/>{/if}

@@ -1,2 +1,2 @@
 {* Library tag benchmark_results in e-mail: a static form without script or SVG. *}
-<div class="exp-tag-data exp-tag-data--chart">{if $customtag.attr.title|ne( '' )}<p><strong>{$customtag.attr.title}</strong></p>{/if}{include uri='design:content/datatype/view/ezxmltags/customtag/data/chart.tpl' customtag=$customtag mode='table' layout='single' style='bar' dataonly=true()}{$content}</div>
+<div class="exp-tag-data exp-tag-data--chart">{if $customtag.attr.title|ne( '' )}<p><strong>{$customtag.attr.title}</strong></p>{/if}{include uri='design:content/datatype/view/ezxmltags/customtag/data/chart.tpl' customtag=$customtag mode='table' layout='single' look='bar' dataonly=true()}{$content}</div>
