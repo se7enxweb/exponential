@@ -6121,6 +6121,1238 @@
         <translation>Project website</translation>
     </message>
     <message>
+        <source>Book</source>
+        <translation>Book</translation>
+    </message>
+    <message>
+        <source>A book with author, publisher, year, ISBN, pages and edition, marked up as a schema.org Book.</source>
+        <translation>A book with author, publisher, year, ISBN, pages and edition, marked up as a schema.org Book.</translation>
+    </message>
+    <message>
+        <source>Edition</source>
+        <translation>Edition</translation>
+    </message>
+    <message>
+        <source>Genre</source>
+        <translation>Genre</translation>
+    </message>
+    <message>
+        <source>Movie</source>
+        <translation>Movie</translation>
+    </message>
+    <message>
+        <source>A film with director, year, running time, cast, country and age rating, marked up as a schema.org Movie.</source>
+        <translation>A film with director, year, running time, cast, country and age rating, marked up as a schema.org Movie.</translation>
+    </message>
+    <message>
+        <source>Director</source>
+        <translation>Director</translation>
+    </message>
+    <message>
+        <source>Running time</source>
+        <translation>Running time</translation>
+    </message>
+    <message>
+        <source>Starring</source>
+        <translation>Starring</translation>
+    </message>
+    <message>
+        <source>Age rating</source>
+        <translation>Age rating</translation>
+    </message>
+    <message>
+        <source>TV series</source>
+        <translation>TV series</translation>
+    </message>
+    <message>
+        <source>A TV series with network, years, seasons and episodes, marked up as a schema.org TVSeries.</source>
+        <translation>A TV series with network, years, seasons and episodes, marked up as a schema.org TVSeries.</translation>
+    </message>
+    <message>
+        <source>Network or service</source>
+        <translation>Network or service</translation>
+    </message>
+    <message>
+        <source>First aired</source>
+        <translation>First aired</translation>
+    </message>
+    <message>
+        <source>Last aired</source>
+        <translation>Last aired</translation>
+    </message>
+    <message>
+        <source>Seasons</source>
+        <translation>Seasons</translation>
+    </message>
+    <message>
+        <source>Episodes</source>
+        <translation>Episodes</translation>
+    </message>
+    <message>
+        <source>Created by</source>
+        <translation>Created by</translation>
+    </message>
+    <message>
+        <source>TV episode</source>
+        <translation>TV episode</translation>
+    </message>
+    <message>
+        <source>One episode of a TV series with its season, number, air date and director, marked up as a schema.org TVEpisode.</source>
+        <translation>One episode of a TV series with its season, number, air date and director, marked up as a schema.org TVEpisode.</translation>
+    </message>
+    <message>
+        <source>Series</source>
+        <translation>Series</translation>
+    </message>
+    <message>
+        <source>Season</source>
+        <translation>Season</translation>
+    </message>
+    <message>
+        <source>Music album</source>
+        <translation>Music album</translation>
+    </message>
+    <message>
+        <source>A music album with artist, label, release year, tracks and running time, marked up as a schema.org MusicAlbum.</source>
+        <translation>A music album with artist, label, release year, tracks and running time, marked up as a schema.org MusicAlbum.</translation>
+    </message>
+    <message>
+        <source>Artist</source>
+        <translation>Artist</translation>
+    </message>
+    <message>
+        <source>Tracks</source>
+        <translation>Tracks</translation>
+    </message>
+    <message>
+        <source>Music track</source>
+        <translation>Music track</translation>
+    </message>
+    <message>
+        <source>One track of an album or playlist with its number, artist and length.</source>
+        <translation>One track of an album or playlist with its number, artist and length.</translation>
+    </message>
+    <message>
+        <source>Length</source>
+        <translation>Length</translation>
+    </message>
+    <message>
+        <source>Playlist</source>
+        <translation>Playlist</translation>
+    </message>
+    <message>
+        <source>A list of music tracks in order, such as a radio show or an event set, marked up as a schema.org MusicPlaylist.</source>
+        <translation>A list of music tracks in order, such as a radio show or an event set, marked up as a schema.org MusicPlaylist.</translation>
+    </message>
+    <message>
+        <source>Video game</source>
+        <translation>Video game</translation>
+    </message>
+    <message>
+        <source>A video game with developer, publisher, platforms, year and age rating, marked up as a schema.org VideoGame.</source>
+        <translation>A video game with developer, publisher, platforms, year and age rating, marked up as a schema.org VideoGame.</translation>
+    </message>
+    <message>
+        <source>Developer</source>
+        <translation>Developer</translation>
+    </message>
+    <message>
+        <source>Platforms</source>
+        <translation>Platforms</translation>
+    </message>
+    <message>
+        <source>Players</source>
+        <translation>Players</translation>
+    </message>
+    <message>
+        <source>Board game</source>
+        <translation>Board game</translation>
+    </message>
+    <message>
+        <source>A board or card game with players, playing time, age, designer and publisher.</source>
+        <translation>A board or card game with players, playing time, age, designer and publisher.</translation>
+    </message>
+    <message>
+        <source>Playing time</source>
+        <translation>Playing time</translation>
+    </message>
+    <message>
+        <source>Age from</source>
+        <translation>Age from</translation>
+    </message>
+    <message>
+        <source>Designer</source>
+        <translation>Designer</translation>
+    </message>
+    <message>
+        <source>Artwork</source>
+        <translation>Artwork</translation>
+    </message>
+    <message>
+        <source>The label of an artwork: artist, year, medium, dimensions, collection and inventory number, marked up as a schema.org VisualArtwork.</source>
+        <translation>The label of an artwork: artist, year, medium, dimensions, collection and inventory number, marked up as a schema.org VisualArtwork.</translation>
+    </message>
+    <message>
+        <source>Dimensions</source>
+        <translation>Dimensions</translation>
+    </message>
+    <message>
+        <source>Collection</source>
+        <translation>Collection</translation>
+    </message>
+    <message>
+        <source>Inventory number</source>
+        <translation>Inventory number</translation>
+    </message>
+    <message>
+        <source>Credit line</source>
+        <translation>Credit line</translation>
+    </message>
+    <message>
+        <source>Describes a series of books, films or events: its number of parts, years and the reading order.</source>
+        <translation>Describes a series of books, films or events: its number of parts, years and the reading order.</translation>
+    </message>
+    <message>
+        <source>Parts</source>
+        <translation>Parts</translation>
+    </message>
+    <message>
+        <source>Publication issue</source>
+        <translation>Publication issue</translation>
+    </message>
+    <message>
+        <source>One issue of a magazine or journal with volume, number, date and pages, marked up as a schema.org PublicationIssue.</source>
+        <translation>One issue of a magazine or journal with volume, number, date and pages, marked up as a schema.org PublicationIssue.</translation>
+    </message>
+    <message>
+        <source>Magazine or journal</source>
+        <translation>Magazine or journal</translation>
+    </message>
+    <message>
+        <source>Volume</source>
+        <translation>Volume</translation>
+    </message>
+    <message>
+        <source>Issue</source>
+        <translation>Issue</translation>
+    </message>
+    <message>
+        <source>Archive record</source>
+        <translation>Archive record</translation>
+    </message>
+    <message>
+        <source>An archival record with its reference code, dates, extent, creator and access conditions, after ISAD(G).</source>
+        <translation>An archival record with its reference code, dates, extent, creator and access conditions, after ISAD(G).</translation>
+    </message>
+    <message>
+        <source>Reference code</source>
+        <translation>Reference code</translation>
+    </message>
+    <message>
+        <source>Dates</source>
+        <translation>Dates</translation>
+    </message>
+    <message>
+        <source>Extent</source>
+        <translation>Extent</translation>
+    </message>
+    <message>
+        <source>Creator</source>
+        <translation>Creator</translation>
+    </message>
+    <message>
+        <source>Held by</source>
+        <translation>Held by</translation>
+    </message>
+    <message>
+        <source>Access</source>
+        <translation>Access</translation>
+    </message>
+    <message>
+        <source>Closed</source>
+        <translation>Closed</translation>
+    </message>
+    <message>
+        <source>Software application</source>
+        <translation>Software application</translation>
+    </message>
+    <message>
+        <source>An application with its category, operating systems, version, license and price, marked up as a schema.org SoftwareApplication.</source>
+        <translation>An application with its category, operating systems, version, license and price, marked up as a schema.org SoftwareApplication.</translation>
+    </message>
+    <message>
+        <source>Business</source>
+        <translation>Business</translation>
+    </message>
+    <message>
+        <source>Development</source>
+        <translation>Development</translation>
+    </message>
+    <message>
+        <source>Education</source>
+        <translation>Education</translation>
+    </message>
+    <message>
+        <source>Game</source>
+        <translation>Game</translation>
+    </message>
+    <message>
+        <source>Multimedia</source>
+        <translation>Multimedia</translation>
+    </message>
+    <message>
+        <source>Utility</source>
+        <translation>Utility</translation>
+    </message>
+    <message>
+        <source>Operating systems</source>
+        <translation>Operating systems</translation>
+    </message>
+    <message>
+        <source>Download or website</source>
+        <translation>Download or website</translation>
+    </message>
+    <message>
+        <source>Software release</source>
+        <translation>Software release</translation>
+    </message>
+    <message>
+        <source>A release of a software with version, date, stability and download, and its notes inside.</source>
+        <translation>A release of a software with version, date, stability and download, and its notes inside.</translation>
+    </message>
+    <message>
+        <source>Product</source>
+        <translation>Product</translation>
+    </message>
+    <message>
+        <source>Released</source>
+        <translation>Released</translation>
+    </message>
+    <message>
+        <source>Long-term support</source>
+        <translation>Long-term support</translation>
+    </message>
+    <message>
+        <source>Beta</source>
+        <translation>Beta</translation>
+    </message>
+    <message>
+        <source>Alpha</source>
+        <translation>Alpha</translation>
+    </message>
+    <message>
+        <source>Supported until</source>
+        <translation>Supported until</translation>
+    </message>
+    <message>
+        <source>Download</source>
+        <translation>Download</translation>
+    </message>
+    <message>
+        <source>Command-line command</source>
+        <translation>Command-line command</translation>
+    </message>
+    <message>
+        <source>Documents one command of a command-line tool: what to type, its options and what each does.</source>
+        <translation>Documents one command of a command-line tool: what to type, its options and what each does.</translation>
+    </message>
+    <message>
+        <source>Command</source>
+        <translation>Command</translation>
+    </message>
+    <message>
+        <source>Usage</source>
+        <translation>Usage</translation>
+    </message>
+    <message>
+        <source>Options: option=description</source>
+        <translation>Options: option=description</translation>
+    </message>
+    <message>
+        <source>API endpoint</source>
+        <translation>API endpoint</translation>
+    </message>
+    <message>
+        <source>Documents one endpoint of a web API: method, path, authentication, parameters and an example response.</source>
+        <translation>Documents one endpoint of a web API: method, path, authentication, parameters and an example response.</translation>
+    </message>
+    <message>
+        <source>GET</source>
+        <translation>GET</translation>
+    </message>
+    <message>
+        <source>POST</source>
+        <translation>POST</translation>
+    </message>
+    <message>
+        <source>PUT</source>
+        <translation>PUT</translation>
+    </message>
+    <message>
+        <source>PATCH</source>
+        <translation>PATCH</translation>
+    </message>
+    <message>
+        <source>DELETE</source>
+        <translation>DELETE</translation>
+    </message>
+    <message>
+        <source>Path</source>
+        <translation>Path</translation>
+    </message>
+    <message>
+        <source>Authentication</source>
+        <translation>Authentication</translation>
+    </message>
+    <message>
+        <source>Bearer token</source>
+        <translation>Bearer token</translation>
+    </message>
+    <message>
+        <source>OAuth 2</source>
+        <translation>OAuth 2</translation>
+    </message>
+    <message>
+        <source>Basic</source>
+        <translation>Basic</translation>
+    </message>
+    <message>
+        <source>Parameters: type, required, description</source>
+        <translation>Parameters: type, required, description</translation>
+    </message>
+    <message>
+        <source>Keyboard shortcuts</source>
+        <translation>Keyboard shortcuts</translation>
+    </message>
+    <message>
+        <source>A table of keyboard shortcuts with their keys and what they do, with separate keys for macOS if wanted.</source>
+        <translation>A table of keyboard shortcuts with their keys and what they do, with separate keys for macOS if wanted.</translation>
+    </message>
+    <message>
+        <source>Actions with keys</source>
+        <translation>Actions with keys</translation>
+    </message>
+    <message>
+        <source>Error codes</source>
+        <translation>Error codes</translation>
+    </message>
+    <message>
+        <source>A reference table of error codes with their meaning and what to do, such as for an API or a device.</source>
+        <translation>A reference table of error codes with their meaning and what to do, such as for an API or a device.</translation>
+    </message>
+    <message>
+        <source>Codes: meaning, remedy</source>
+        <translation>Codes: meaning, remedy</translation>
+    </message>
+    <message>
+        <source>Sports team</source>
+        <translation>Sports team</translation>
+    </message>
+    <message>
+        <source>A team with its sport, league, home ground, coach and founding year, marked up as a schema.org SportsTeam.</source>
+        <translation>A team with its sport, league, home ground, coach and founding year, marked up as a schema.org SportsTeam.</translation>
+    </message>
+    <message>
+        <source>Sport</source>
+        <translation>Sport</translation>
+    </message>
+    <message>
+        <source>League</source>
+        <translation>League</translation>
+    </message>
+    <message>
+        <source>Home ground</source>
+        <translation>Home ground</translation>
+    </message>
+    <message>
+        <source>Coach</source>
+        <translation>Coach</translation>
+    </message>
+    <message>
+        <source>Match result</source>
+        <translation>Match result</translation>
+    </message>
+    <message>
+        <source>The result of a match: both teams, the score, date, venue and competition, marked up as a schema.org SportsEvent.</source>
+        <translation>The result of a match: both teams, the score, date, venue and competition, marked up as a schema.org SportsEvent.</translation>
+    </message>
+    <message>
+        <source>Home team</source>
+        <translation>Home team</translation>
+    </message>
+    <message>
+        <source>Away team</source>
+        <translation>Away team</translation>
+    </message>
+    <message>
+        <source>Home score</source>
+        <translation>Home score</translation>
+    </message>
+    <message>
+        <source>Away score</source>
+        <translation>Away score</translation>
+    </message>
+    <message>
+        <source>Venue</source>
+        <translation>Venue</translation>
+    </message>
+    <message>
+        <source>Competition</source>
+        <translation>Competition</translation>
+    </message>
+    <message>
+        <source>Fixture list</source>
+        <translation>Fixture list</translation>
+    </message>
+    <message>
+        <source>The coming matches of a team or competition with date, time, opponent and venue.</source>
+        <translation>The coming matches of a team or competition with date, time, opponent and venue.</translation>
+    </message>
+    <message>
+        <source>Fixtures: time, match, venue</source>
+        <translation>Fixtures: time, match, venue</translation>
+    </message>
+    <message>
+        <source>Athlete profile</source>
+        <translation>Athlete profile</translation>
+    </message>
+    <message>
+        <source>The key facts of an athlete: sport, team, position, nationality, height and major achievements.</source>
+        <translation>The key facts of an athlete: sport, team, position, nationality, height and major achievements.</translation>
+    </message>
+    <message>
+        <source>Team</source>
+        <translation>Team</translation>
+    </message>
+    <message>
+        <source>Nationality</source>
+        <translation>Nationality</translation>
+    </message>
+    <message>
+        <source>Height</source>
+        <translation>Height</translation>
+    </message>
+    <message>
+        <source>cm</source>
+        <translation>cm</translation>
+    </message>
+    <message>
+        <source>Achievements</source>
+        <translation>Achievements</translation>
+    </message>
+    <message>
+        <source>Race results</source>
+        <translation>Race results</translation>
+    </message>
+    <message>
+        <source>The finishing order of a race with times, gaps and points, such as a marathon or a motor race.</source>
+        <translation>The finishing order of a race with times, gaps and points, such as a marathon or a motor race.</translation>
+    </message>
+    <message>
+        <source>Finishers: time, team or country</source>
+        <translation>Finishers: time, team or country</translation>
+    </message>
+    <message>
+        <source>Medical condition</source>
+        <translation>Medical condition</translation>
+    </message>
+    <message>
+        <source>Describes a condition: other names, symptoms, causes, risk factors, diagnosis and treatment, marked up as a schema.org MedicalCondition.</source>
+        <translation>Describes a condition: other names, symptoms, causes, risk factors, diagnosis and treatment, marked up as a schema.org MedicalCondition.</translation>
+    </message>
+    <message>
+        <source>ICD code</source>
+        <translation>ICD code</translation>
+    </message>
+    <message>
+        <source>Symptoms</source>
+        <translation>Symptoms</translation>
+    </message>
+    <message>
+        <source>Causes</source>
+        <translation>Causes</translation>
+    </message>
+    <message>
+        <source>Risk factors</source>
+        <translation>Risk factors</translation>
+    </message>
+    <message>
+        <source>Treatment</source>
+        <translation>Treatment</translation>
+    </message>
+    <message>
+        <source>Medicine</source>
+        <translation>Medicine</translation>
+    </message>
+    <message>
+        <source>The key facts of a medicine: active substance, form, strength, prescription status and manufacturer, marked up as a schema.org Drug.</source>
+        <translation>The key facts of a medicine: active substance, form, strength, prescription status and manufacturer, marked up as a schema.org Drug.</translation>
+    </message>
+    <message>
+        <source>Active substance</source>
+        <translation>Active substance</translation>
+    </message>
+    <message>
+        <source>Form</source>
+        <translation>Form</translation>
+    </message>
+    <message>
+        <source>Strength</source>
+        <translation>Strength</translation>
+    </message>
+    <message>
+        <source>Prescription</source>
+        <translation>Prescription</translation>
+    </message>
+    <message>
+        <source>Over the counter</source>
+        <translation>Over the counter</translation>
+    </message>
+    <message>
+        <source>Pharmacy only</source>
+        <translation>Pharmacy only</translation>
+    </message>
+    <message>
+        <source>Prescription only</source>
+        <translation>Prescription only</translation>
+    </message>
+    <message>
+        <source>ATC code</source>
+        <translation>ATC code</translation>
+    </message>
+    <message>
+        <source>Exercise plan</source>
+        <translation>Exercise plan</translation>
+    </message>
+    <message>
+        <source>A training plan with its goal, level and frequency; the exercises are listed inside.</source>
+        <translation>A training plan with its goal, level and frequency; the exercises are listed inside.</translation>
+    </message>
+    <message>
+        <source>Sessions per week</source>
+        <translation>Sessions per week</translation>
+    </message>
+    <message>
+        <source>Exercise</source>
+        <translation>Exercise</translation>
+    </message>
+    <message>
+        <source>One exercise of a training plan with sets, repetitions, load and rest.</source>
+        <translation>One exercise of a training plan with sets, repetitions, load and rest.</translation>
+    </message>
+    <message>
+        <source>Sets</source>
+        <translation>Sets</translation>
+    </message>
+    <message>
+        <source>Repetitions</source>
+        <translation>Repetitions</translation>
+    </message>
+    <message>
+        <source>Load</source>
+        <translation>Load</translation>
+    </message>
+    <message>
+        <source>Rest in seconds</source>
+        <translation>Rest in seconds</translation>
+    </message>
+    <message>
+        <source>Diet plan</source>
+        <translation>Diet plan</translation>
+    </message>
+    <message>
+        <source>A diet plan with its purpose, daily energy and duration; the meals or rules are listed inside.</source>
+        <translation>A diet plan with its purpose, daily energy and duration; the meals or rules are listed inside.</translation>
+    </message>
+    <message>
+        <source>Purpose</source>
+        <translation>Purpose</translation>
+    </message>
+    <message>
+        <source>Energy per day</source>
+        <translation>Energy per day</translation>
+    </message>
+    <message>
+        <source>Duration in weeks</source>
+        <translation>Duration in weeks</translation>
+    </message>
+    <message>
+        <source>Clinical trial</source>
+        <translation>Clinical trial</translation>
+    </message>
+    <message>
+        <source>A clinical trial with registry number, phase, condition, status, sponsor and enrollment, marked up as a schema.org MedicalTrial.</source>
+        <translation>A clinical trial with registry number, phase, condition, status, sponsor and enrollment, marked up as a schema.org MedicalTrial.</translation>
+    </message>
+    <message>
+        <source>Registry number</source>
+        <translation>Registry number</translation>
+    </message>
+    <message>
+        <source>Phase</source>
+        <translation>Phase</translation>
+    </message>
+    <message>
+        <source>Phase 1</source>
+        <translation>Phase 1</translation>
+    </message>
+    <message>
+        <source>Phase 2</source>
+        <translation>Phase 2</translation>
+    </message>
+    <message>
+        <source>Phase 3</source>
+        <translation>Phase 3</translation>
+    </message>
+    <message>
+        <source>Phase 4</source>
+        <translation>Phase 4</translation>
+    </message>
+    <message>
+        <source>Recruiting</source>
+        <translation>Recruiting</translation>
+    </message>
+    <message>
+        <source>Active</source>
+        <translation>Active</translation>
+    </message>
+    <message>
+        <source>Terminated</source>
+        <translation>Terminated</translation>
+    </message>
+    <message>
+        <source>Sponsor</source>
+        <translation>Sponsor</translation>
+    </message>
+    <message>
+        <source>Participants</source>
+        <translation>Participants</translation>
+    </message>
+    <message>
+        <source>Registry entry</source>
+        <translation>Registry entry</translation>
+    </message>
+    <message>
+        <source>Species profile</source>
+        <translation>Species profile</translation>
+    </message>
+    <message>
+        <source>The profile of a species: scientific name, family, distribution, habitat, size and conservation status.</source>
+        <translation>The profile of a species: scientific name, family, distribution, habitat, size and conservation status.</translation>
+    </message>
+    <message>
+        <source>Common name</source>
+        <translation>Common name</translation>
+    </message>
+    <message>
+        <source>Scientific name</source>
+        <translation>Scientific name</translation>
+    </message>
+    <message>
+        <source>Family</source>
+        <translation>Family</translation>
+    </message>
+    <message>
+        <source>Distribution</source>
+        <translation>Distribution</translation>
+    </message>
+    <message>
+        <source>Habitat</source>
+        <translation>Habitat</translation>
+    </message>
+    <message>
+        <source>Conservation status</source>
+        <translation>Conservation status</translation>
+    </message>
+    <message>
+        <source>Least concern</source>
+        <translation>Least concern</translation>
+    </message>
+    <message>
+        <source>Near threatened</source>
+        <translation>Near threatened</translation>
+    </message>
+    <message>
+        <source>Vulnerable</source>
+        <translation>Vulnerable</translation>
+    </message>
+    <message>
+        <source>Endangered</source>
+        <translation>Endangered</translation>
+    </message>
+    <message>
+        <source>Critically endangered</source>
+        <translation>Critically endangered</translation>
+    </message>
+    <message>
+        <source>Extinct in the wild</source>
+        <translation>Extinct in the wild</translation>
+    </message>
+    <message>
+        <source>Extinct</source>
+        <translation>Extinct</translation>
+    </message>
+    <message>
+        <source>Data deficient</source>
+        <translation>Data deficient</translation>
+    </message>
+    <message>
+        <source>Chemical substance</source>
+        <translation>Chemical substance</translation>
+    </message>
+    <message>
+        <source>The key data of a substance: formula, CAS number, molar mass, melting and boiling point, density and hazards.</source>
+        <translation>The key data of a substance: formula, CAS number, molar mass, melting and boiling point, density and hazards.</translation>
+    </message>
+    <message>
+        <source>CAS number</source>
+        <translation>CAS number</translation>
+    </message>
+    <message>
+        <source>Molar mass</source>
+        <translation>Molar mass</translation>
+    </message>
+    <message>
+        <source>g/mol</source>
+        <translation>g/mol</translation>
+    </message>
+    <message>
+        <source>Melting point</source>
+        <translation>Melting point</translation>
+    </message>
+    <message>
+        <source>Boiling point</source>
+        <translation>Boiling point</translation>
+    </message>
+    <message>
+        <source>Density</source>
+        <translation>Density</translation>
+    </message>
+    <message>
+        <source>g/cm³</source>
+        <translation>g/cm³</translation>
+    </message>
+    <message>
+        <source>Hazards</source>
+        <translation>Hazards</translation>
+    </message>
+    <message>
+        <source>Gene</source>
+        <translation>Gene</translation>
+    </message>
+    <message>
+        <source>The key data of a gene: symbol, full name, organism, chromosome location and the protein it encodes, marked up as a schema.org Gene.</source>
+        <translation>The key data of a gene: symbol, full name, organism, chromosome location and the protein it encodes, marked up as a schema.org Gene.</translation>
+    </message>
+    <message>
+        <source>Full name</source>
+        <translation>Full name</translation>
+    </message>
+    <message>
+        <source>Organism</source>
+        <translation>Organism</translation>
+    </message>
+    <message>
+        <source>Encodes</source>
+        <translation>Encodes</translation>
+    </message>
+    <message>
+        <source>Database id</source>
+        <translation>Database id</translation>
+    </message>
+    <message>
+        <source>Reference range</source>
+        <translation>Reference range</translation>
+    </message>
+    <message>
+        <source>A table of laboratory or measured values with their normal ranges, such as blood values, with values outside marked.</source>
+        <translation>A table of laboratory or measured values with their normal ranges, such as blood values, with values outside marked.</translation>
+    </message>
+    <message>
+        <source>Values: measured, low, high, unit</source>
+        <translation>Values: measured, low, high, unit</translation>
+    </message>
+    <message>
+        <source>Public service</source>
+        <translation>Public service</translation>
+    </message>
+    <message>
+        <source>A public service with the office responsible, who may apply, fees, processing time and the documents needed, marked up as a schema.org GovernmentService.</source>
+        <translation>A public service with the office responsible, who may apply, fees, processing time and the documents needed, marked up as a schema.org GovernmentService.</translation>
+    </message>
+    <message>
+        <source>Responsible office</source>
+        <translation>Responsible office</translation>
+    </message>
+    <message>
+        <source>Who may apply</source>
+        <translation>Who may apply</translation>
+    </message>
+    <message>
+        <source>Processing time</source>
+        <translation>Processing time</translation>
+    </message>
+    <message>
+        <source>Documents needed</source>
+        <translation>Documents needed</translation>
+    </message>
+    <message>
+        <source>Apply online</source>
+        <translation>Apply online</translation>
+    </message>
+    <message>
+        <source>Legal reference</source>
+        <translation>Legal reference</translation>
+    </message>
+    <message>
+        <source>An inline reference to a law or regulation and its section, such as § 5 TMG or Art. 6 GDPR, linked to its official text.</source>
+        <translation>An inline reference to a law or regulation and its section, such as § 5 TMG or Art. 6 GDPR, linked to its official text.</translation>
+    </message>
+    <message>
+        <source>Act</source>
+        <translation>Act</translation>
+    </message>
+    <message>
+        <source>Section</source>
+        <translation>Section</translation>
+    </message>
+    <message>
+        <source>Official text</source>
+        <translation>Official text</translation>
+    </message>
+    <message>
+        <source>Public notice</source>
+        <translation>Public notice</translation>
+    </message>
+    <message>
+        <source>An official notice with its issuing authority, reference, date of publication and the period it is displayed.</source>
+        <translation>An official notice with its issuing authority, reference, date of publication and the period it is displayed.</translation>
+    </message>
+    <message>
+        <source>Reference</source>
+        <translation>Reference</translation>
+    </message>
+    <message>
+        <source>Published on</source>
+        <translation>Published on</translation>
+    </message>
+    <message>
+        <source>Displayed until</source>
+        <translation>Displayed until</translation>
+    </message>
+    <message>
+        <source>Candidate</source>
+        <translation>Candidate</translation>
+    </message>
+    <message>
+        <source>A candidate in an election with party, constituency, list position, profession and age.</source>
+        <translation>A candidate in an election with party, constituency, list position, profession and age.</translation>
+    </message>
+    <message>
+        <source>Party</source>
+        <translation>Party</translation>
+    </message>
+    <message>
+        <source>Constituency</source>
+        <translation>Constituency</translation>
+    </message>
+    <message>
+        <source>List position</source>
+        <translation>List position</translation>
+    </message>
+    <message>
+        <source>Profession</source>
+        <translation>Profession</translation>
+    </message>
+    <message>
+        <source>Year of birth</source>
+        <translation>Year of birth</translation>
+    </message>
+    <message>
+        <source>An inline reference to a technical standard such as ISO 9001:2015 or EN 301 549, with its title and status.</source>
+        <translation>An inline reference to a technical standard such as ISO 9001:2015 or EN 301 549, with its title and status.</translation>
+    </message>
+    <message>
+        <source>Current</source>
+        <translation>Current</translation>
+    </message>
+    <message>
+        <source>Patent</source>
+        <translation>Patent</translation>
+    </message>
+    <message>
+        <source>A patent with its number, title, inventors, holder, filing and grant dates and status.</source>
+        <translation>A patent with its number, title, inventors, holder, filing and grant dates and status.</translation>
+    </message>
+    <message>
+        <source>Patent number</source>
+        <translation>Patent number</translation>
+    </message>
+    <message>
+        <source>Inventors</source>
+        <translation>Inventors</translation>
+    </message>
+    <message>
+        <source>Holder</source>
+        <translation>Holder</translation>
+    </message>
+    <message>
+        <source>Filed</source>
+        <translation>Filed</translation>
+    </message>
+    <message>
+        <source>Granted</source>
+        <translation>Granted</translation>
+    </message>
+    <message>
+        <source>Pending</source>
+        <translation>Pending</translation>
+    </message>
+    <message>
+        <source>Expired</source>
+        <translation>Expired</translation>
+    </message>
+    <message>
+        <source>Register entry</source>
+        <translation>Register entry</translation>
+    </message>
+    <message>
+        <source>Attraction</source>
+        <translation>Attraction</translation>
+    </message>
+    <message>
+        <source>A place to visit with address, opening hours, admission, accessibility and website, marked up as a schema.org TouristAttraction.</source>
+        <translation>A place to visit with address, opening hours, admission, accessibility and website, marked up as a schema.org TouristAttraction.</translation>
+    </message>
+    <message>
+        <source>Wheelchair accessible</source>
+        <translation>Wheelchair accessible</translation>
+    </message>
+    <message>
+        <source>Itinerary</source>
+        <translation>Itinerary</translation>
+    </message>
+    <message>
+        <source>The course of a trip day by day, each stop with its place, time and activities.</source>
+        <translation>The course of a trip day by day, each stop with its place, time and activities.</translation>
+    </message>
+    <message>
+        <source>Total distance</source>
+        <translation>Total distance</translation>
+    </message>
+    <message>
+        <source>Itinerary stop</source>
+        <translation>Itinerary stop</translation>
+    </message>
+    <message>
+        <source>One stop or day of an itinerary with day, place, overnight stay and distance.</source>
+        <translation>One stop or day of an itinerary with day, place, overnight stay and distance.</translation>
+    </message>
+    <message>
+        <source>Day</source>
+        <translation>Day</translation>
+    </message>
+    <message>
+        <source>Overnight stay</source>
+        <translation>Overnight stay</translation>
+    </message>
+    <message>
+        <source>Distance</source>
+        <translation>Distance</translation>
+    </message>
+    <message>
+        <source>Flight</source>
+        <translation>Flight</translation>
+    </message>
+    <message>
+        <source>A flight with its number, airline, departure and arrival airports and times, and terminal.</source>
+        <translation>A flight with its number, airline, departure and arrival airports and times, and terminal.</translation>
+    </message>
+    <message>
+        <source>Flight number</source>
+        <translation>Flight number</translation>
+    </message>
+    <message>
+        <source>Airline</source>
+        <translation>Airline</translation>
+    </message>
+    <message>
+        <source>Departs</source>
+        <translation>Departs</translation>
+    </message>
+    <message>
+        <source>Arrives</source>
+        <translation>Arrives</translation>
+    </message>
+    <message>
+        <source>Terminal</source>
+        <translation>Terminal</translation>
+    </message>
+    <message>
+        <source>Transit connection</source>
+        <translation>Transit connection</translation>
+    </message>
+    <message>
+        <source>A public transport connection with its legs: lines, departure and arrival times and changes.</source>
+        <translation>A public transport connection with its legs: lines, departure and arrival times and changes.</translation>
+    </message>
+    <message>
+        <source>Legs: departs, arrives, line, to</source>
+        <translation>Legs: departs, arrives, line, to</translation>
+    </message>
+    <message>
+        <source>Trail</source>
+        <translation>Trail</translation>
+    </message>
+    <message>
+        <source>A hiking or cycling route with length, ascent, duration, difficulty, start and finish.</source>
+        <translation>A hiking or cycling route with length, ascent, duration, difficulty, start and finish.</translation>
+    </message>
+    <message>
+        <source>km</source>
+        <translation>km</translation>
+    </message>
+    <message>
+        <source>Ascent</source>
+        <translation>Ascent</translation>
+    </message>
+    <message>
+        <source>m</source>
+        <translation>m</translation>
+    </message>
+    <message>
+        <source>Difficulty</source>
+        <translation>Difficulty</translation>
+    </message>
+    <message>
+        <source>Easy</source>
+        <translation>Easy</translation>
+    </message>
+    <message>
+        <source>Moderate</source>
+        <translation>Moderate</translation>
+    </message>
+    <message>
+        <source>Difficult</source>
+        <translation>Difficult</translation>
+    </message>
+    <message>
+        <source>Finish</source>
+        <translation>Finish</translation>
+    </message>
+    <message>
+        <source>Circular</source>
+        <translation>Circular</translation>
+    </message>
+    <message>
+        <source>Estimate</source>
+        <translation>Estimate</translation>
+    </message>
+    <message>
+        <source>An inline estimated value with its range or margin, such as 1.2 million (1.0 to 1.4) or 42 ± 3.</source>
+        <translation>An inline estimated value with its range or margin, such as 1.2 million (1.0 to 1.4) or 42 ± 3.</translation>
+    </message>
+    <message>
+        <source>Low</source>
+        <translation>Low</translation>
+    </message>
+    <message>
+        <source>High</source>
+        <translation>High</translation>
+    </message>
+    <message>
+        <source>Margin (±)</source>
+        <translation>Margin (±)</translation>
+    </message>
+    <message>
+        <source>Checksum</source>
+        <translation>Checksum</translation>
+    </message>
+    <message>
+        <source>The checksum of a download, such as SHA-256, shown in full with a button to copy it.</source>
+        <translation>The checksum of a download, such as SHA-256, shown in full with a button to copy it.</translation>
+    </message>
+    <message>
+        <source>Algorithm</source>
+        <translation>Algorithm</translation>
+    </message>
+    <message>
+        <source>SHA-256</source>
+        <translation>SHA-256</translation>
+    </message>
+    <message>
+        <source>SHA-512</source>
+        <translation>SHA-512</translation>
+    </message>
+    <message>
+        <source>SHA-1</source>
+        <translation>SHA-1</translation>
+    </message>
+    <message>
+        <source>MD5</source>
+        <translation>MD5</translation>
+    </message>
+    <message>
+        <source>File</source>
+        <translation>File</translation>
+    </message>
+    <message>
+        <source>Dependencies</source>
+        <translation>Dependencies</translation>
+    </message>
+    <message>
+        <source>A table of the packages a software depends on, with version constraint, license and purpose.</source>
+        <translation>A table of the packages a software depends on, with version constraint, license and purpose.</translation>
+    </message>
+    <message>
+        <source>Packages: version, license, purpose</source>
+        <translation>Packages: version, license, purpose</translation>
+    </message>
+    <message>
+        <source>Configuration reference</source>
+        <translation>Configuration reference</translation>
+    </message>
+    <message>
+        <source>A reference table of configuration settings with their type, default and description.</source>
+        <translation>A reference table of configuration settings with their type, default and description.</translation>
+    </message>
+    <message>
+        <source>Settings: type, default, description</source>
+        <translation>Settings: type, default, description</translation>
+    </message>
+    <message>
+        <source>Vehicle specifications</source>
+        <translation>Vehicle specifications</translation>
+    </message>
+    <message>
+        <source>The specifications of a vehicle: make, model, year, drive, power, consumption, range and seats, marked up as a schema.org Vehicle.</source>
+        <translation>The specifications of a vehicle: make, model, year, drive, power, consumption, range and seats, marked up as a schema.org Vehicle.</translation>
+    </message>
+    <message>
+        <source>Drive</source>
+        <translation>Drive</translation>
+    </message>
+    <message>
+        <source>Power</source>
+        <translation>Power</translation>
+    </message>
+    <message>
+        <source>kW</source>
+        <translation>kW</translation>
+    </message>
+    <message>
+        <source>Consumption</source>
+        <translation>Consumption</translation>
+    </message>
+    <message>
+        <source>Range</source>
+        <translation>Range</translation>
+    </message>
+    <message>
+        <source>Seats</source>
+        <translation>Seats</translation>
+    </message>
+    <message>
         <source>There is no data to show.</source>
         <translation>There is no data to show.</translation>
     </message>
@@ -6135,10 +7367,6 @@
     <message>
         <source>Data as of %date</source>
         <translation>Data as of %date</translation>
-    </message>
-    <message>
-        <source>Range</source>
-        <translation>Range</translation>
     </message>
     <message>
         <source>Count</source>
@@ -6243,10 +7471,6 @@
     <message>
         <source>Rank</source>
         <translation>Rank</translation>
-    </message>
-    <message>
-        <source>Team</source>
-        <translation>Team</translation>
     </message>
     <message>
         <source>Played</source>
@@ -6463,6 +7687,66 @@
     <message>
         <source>Contact</source>
         <translation>Contact</translation>
+    </message>
+    <message>
+        <source>Parameter</source>
+        <translation>Parameter</translation>
+    </message>
+    <message>
+        <source>Action</source>
+        <translation>Action</translation>
+    </message>
+    <message>
+        <source>Keys</source>
+        <translation>Keys</translation>
+    </message>
+    <message>
+        <source>Meaning</source>
+        <translation>Meaning</translation>
+    </message>
+    <message>
+        <source>What to do</source>
+        <translation>What to do</translation>
+    </message>
+    <message>
+        <source>Match</source>
+        <translation>Match</translation>
+    </message>
+    <message>
+        <source>%count sessions per week</source>
+        <translation>%count sessions per week</translation>
+    </message>
+    <message>
+        <source>Rest</source>
+        <translation>Rest</translation>
+    </message>
+    <message>
+        <source>outside the range</source>
+        <translation>outside the range</translation>
+    </message>
+    <message>
+        <source>Day %n</source>
+        <translation>Day %n</translation>
+    </message>
+    <message>
+        <source>Overnight</source>
+        <translation>Overnight</translation>
+    </message>
+    <message>
+        <source>estimate</source>
+        <translation>estimate</translation>
+    </message>
+    <message>
+        <source>Package</source>
+        <translation>Package</translation>
+    </message>
+    <message>
+        <source>Setting</source>
+        <translation>Setting</translation>
+    </message>
+    <message>
+        <source>Default</source>
+        <translation>Default</translation>
     </message>
     <!-- End of custom tag family: data -->
 </context>

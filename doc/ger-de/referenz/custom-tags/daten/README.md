@@ -55,7 +55,7 @@ Sie zeigen nur, was der Leser lesen darf, und werden wie jeder Inhalt mit dem Vi
 - Skripte sind Vanilla-Module, die nur die Tags laden, die sie brauchen; ohne Skript bleiben die Tags lesbar.
 - E-Mails erhalten statische Formen: Diagramme werden zu ihren Tabellen, interaktive Tags zur gemeinsamen Ersatzform.
 
-## Die Tags (151)
+## Die Tags (202)
 
 ### Diagramme
 
@@ -161,6 +161,9 @@ Sie zeigen nur, was der Leser lesen darf, und werden wie jeder Inhalt mit dem Vi
 - [Glossar](glossary.md) (`glossary`): Eine Liste von Begriffen mit ihren Definitionen, als schema.org-DefinedTermSet ausgezeichnet.
 - [Glossareintrag](glossary_entry.md) (`glossary_entry`): Ein Begriff eines Glossars mit seiner Definition, Abkürzung und weiteren Bezeichnungen.
 - [Definierter Begriff](defined_term.md) (`defined_term`): Markiert die Stelle im Text, an der ein Begriff definiert wird, auf Wunsch mit seiner Glossarseite verlinkt.
+- [Schätzung](estimate.md) (`estimate`): Ein geschätzter Wert im Text mit Spanne oder Fehler, etwa 1,2 Millionen (1,0 bis 1,4) oder 42 ± 3.
+- [Prüfsumme](checksum.md) (`checksum`): Die Prüfsumme eines Downloads, etwa SHA-256, vollständig gezeigt, mit einer Schaltfläche zum Kopieren.
+- [Fahrzeugdaten](vehicle_specs.md) (`vehicle_specs`): Die Daten eines Fahrzeugs: Hersteller, Modell, Baujahr, Antrieb, Leistung, Verbrauch, Reichweite und Sitzplätze, als schema.org-Vehicle.
 
 ### Datum, Zeit und Verlauf
 
@@ -249,3 +252,69 @@ Sie zeigen nur, was der Leser lesen darf, und werden wie jeder Inhalt mit dem Vi
 - [Auszeichnung](award_entry.md) (`award_entry`): Eine Auszeichnung mit Jahr, Kategorie und verleihender Stelle.
 - [Förderung](grant_info.md) (`grant_info`): Nennt die Förderung eines Projekts: Förderer, Programm, Förderkennzeichen, Betrag und Laufzeit, als schema.org-Grant ausgezeichnet.
 - [Forschungsprojekt](research_project.md) (`research_project`): Ein Forschungsprojekt mit Leitung, Partnern, Laufzeit, Status und Förderung, als schema.org-ResearchProject ausgezeichnet.
+
+### Bücher, Film, Musik und Kultur
+
+- [Buch](book.md) (`book`): Ein Buch mit Autor, Verlag, Jahr, ISBN, Seitenzahl und Auflage, als schema.org-Book ausgezeichnet.
+- [Film](movie.md) (`movie`): Ein Film mit Regie, Jahr, Laufzeit, Besetzung, Land und Altersfreigabe, als schema.org-Movie ausgezeichnet.
+- [Fernsehserie](tv_series.md) (`tv_series`): Eine Fernsehserie mit Sender, Jahren, Staffeln und Folgen, als schema.org-TVSeries ausgezeichnet.
+- [Fernsehfolge](tv_episode.md) (`tv_episode`): Eine Folge einer Fernsehserie mit Staffel, Nummer, Sendedatum und Regie, als schema.org-TVEpisode ausgezeichnet.
+- [Musikalbum](music_album.md) (`music_album`): Ein Musikalbum mit Künstler, Label, Erscheinungsjahr, Titelzahl und Spielzeit, als schema.org-MusicAlbum ausgezeichnet.
+- [Musiktitel](music_track.md) (`music_track`): Ein Titel eines Albums oder einer Playlist mit Nummer, Künstler und Länge.
+- [Playlist](music_playlist.md) (`music_playlist`): Eine Liste von Musiktiteln in ihrer Reihenfolge, etwa eine Radiosendung oder ein Set, als schema.org-MusicPlaylist ausgezeichnet.
+- [Videospiel](video_game.md) (`video_game`): Ein Videospiel mit Entwickler, Publisher, Plattformen, Jahr und Altersfreigabe, als schema.org-VideoGame ausgezeichnet.
+- [Brettspiel](board_game.md) (`board_game`): Ein Brett- oder Kartenspiel mit Spielerzahl, Spieldauer, Alter, Autor und Verlag.
+- [Kunstwerk](artwork_info.md) (`artwork_info`): Die Beschriftung eines Kunstwerks: Künstler, Jahr, Technik, Maße, Sammlung und Inventarnummer, als schema.org-VisualArtwork.
+- [Reihe](series_info.md) (`series_info`): Beschreibt eine Reihe von Büchern, Filmen oder Veranstaltungen: Zahl der Teile, Jahre und Reihenfolge.
+- [Ausgabe](publication_issue.md) (`publication_issue`): Eine Ausgabe einer Zeitschrift mit Jahrgang, Nummer, Datum und Seitenzahl, als schema.org-PublicationIssue ausgezeichnet.
+- [Archivale](archive_record.md) (`archive_record`): Eine Archivale mit Signatur, Laufzeit, Umfang, Provenienz und Zugangsbedingungen, nach ISAD(G).
+
+### Software und Betrieb
+
+- [Anwendung](software_application.md) (`software_application`): Eine Anwendung mit Kategorie, Betriebssystemen, Version, Lizenz und Preis, als schema.org-SoftwareApplication ausgezeichnet.
+- [Softwareversion](software_release.md) (`software_release`): Eine Version einer Software mit Versionsnummer, Datum, Stabilität und Download, mit den Hinweisen darin.
+- [Systemanforderungen](system_requirements.md) (`system_requirements`): Die minimalen und empfohlenen Anforderungen einer Software: System, Prozessor, Arbeitsspeicher, Speicherplatz und mehr.
+- [API-Endpunkt](api_endpoint.md) (`api_endpoint`): Dokumentiert einen Endpunkt einer Web-API: Methode, Pfad, Authentifizierung, Parameter und eine Beispielantwort.
+- [Tastenkürzel](shortcut_list.md) (`shortcut_list`): Eine Tabelle von Tastenkürzeln mit Tasten und Wirkung, auf Wunsch mit eigenen Tasten für macOS.
+- [Fehlercodes](error_codes.md) (`error_codes`): Eine Referenztabelle von Fehlercodes mit Bedeutung und Abhilfe, etwa für eine API oder ein Gerät.
+- [Abhängigkeiten](dependency_list.md) (`dependency_list`): Eine Tabelle der Pakete, von denen eine Software abhängt, mit Versionsbedingung, Lizenz und Zweck.
+- [Konfigurationsreferenz](config_reference.md) (`config_reference`): Eine Referenztabelle von Konfigurationseinstellungen mit Typ, Standardwert und Beschreibung.
+
+### Sport
+
+- [Sportmannschaft](sports_team.md) (`sports_team`): Eine Mannschaft mit Sportart, Liga, Spielstätte, Trainer und Gründungsjahr, als schema.org-SportsTeam ausgezeichnet.
+- [Spielergebnis](match_result.md) (`match_result`): Das Ergebnis eines Spiels: beide Mannschaften, Spielstand, Datum, Ort und Wettbewerb, als schema.org-SportsEvent ausgezeichnet.
+- [Spielplan](fixture_list.md) (`fixture_list`): Die kommenden Spiele einer Mannschaft oder eines Wettbewerbs mit Datum, Uhrzeit, Gegner und Ort.
+- [Sportlerprofil](athlete_profile.md) (`athlete_profile`): Die Eckdaten eines Sportlers: Sportart, Verein, Position, Nationalität, Größe und größte Erfolge.
+- [Rennergebnis](race_results.md) (`race_results`): Die Zieleinlaufliste eines Rennens mit Zeiten, Abständen und Punkten, etwa eines Marathons oder Autorennens.
+
+### Gesundheit und Lebenswissenschaften
+
+- [Erkrankung](medical_condition.md) (`medical_condition`): Beschreibt eine Erkrankung: weitere Namen, Symptome, Ursachen, Risikofaktoren, Diagnose und Behandlung, als schema.org-MedicalCondition.
+- [Arzneimittel](drug_info.md) (`drug_info`): Die Eckdaten eines Arzneimittels: Wirkstoff, Darreichungsform, Stärke, Verschreibungspflicht und Hersteller, als schema.org-Drug.
+- [Trainingsplan](exercise_plan.md) (`exercise_plan`): Ein Trainingsplan mit Ziel, Niveau und Häufigkeit; die Übungen stehen darin.
+- [Übung](workout_set.md) (`workout_set`): Eine Übung eines Trainingsplans mit Sätzen, Wiederholungen, Gewicht und Pause.
+- [Ernährungsplan](diet_plan.md) (`diet_plan`): Ein Ernährungsplan mit Zweck, täglicher Energiemenge und Dauer; Mahlzeiten oder Regeln stehen darin.
+- [Klinische Studie](clinical_trial.md) (`clinical_trial`): Eine klinische Studie mit Registernummer, Phase, Erkrankung, Status, Sponsor und Teilnehmerzahl, als schema.org-MedicalTrial.
+- [Artensteckbrief](species_profile.md) (`species_profile`): Der Steckbrief einer Art: wissenschaftlicher Name, Familie, Verbreitung, Lebensraum, Größe und Gefährdungsstatus.
+- [Chemischer Stoff](chemical_substance.md) (`chemical_substance`): Die Eckdaten eines Stoffes: Formel, CAS-Nummer, molare Masse, Schmelz- und Siedepunkt, Dichte und Gefahren.
+- [Gen](gene_info.md) (`gene_info`): Die Eckdaten eines Gens: Symbol, voller Name, Organismus, Lage auf dem Chromosom und das codierte Protein, als schema.org-Gene.
+- [Referenzbereich](reference_range.md) (`reference_range`): Eine Tabelle von Labor- oder Messwerten mit ihren Normalbereichen, etwa Blutwerte, Werte außerhalb markiert.
+
+### Öffentlicher Sektor und Recht
+
+- [Verwaltungsleistung](government_service.md) (`government_service`): Eine Verwaltungsleistung mit zuständiger Stelle, Berechtigten, Gebühren, Bearbeitungszeit und benötigten Unterlagen, als schema.org-GovernmentService.
+- [Rechtsnorm](legislation_reference.md) (`legislation_reference`): Ein Verweis im Text auf ein Gesetz oder eine Verordnung und deren Abschnitt, etwa § 5 TMG oder Art. 6 DSGVO, mit dem amtlichen Text verlinkt.
+- [Amtliche Bekanntmachung](public_notice.md) (`public_notice`): Eine amtliche Bekanntmachung mit erlassender Behörde, Aktenzeichen, Veröffentlichungsdatum und Aushangfrist.
+- [Kandidat](election_candidate.md) (`election_candidate`): Ein Kandidat einer Wahl mit Partei, Wahlkreis, Listenplatz, Beruf und Alter.
+- [Norm](standard_reference.md) (`standard_reference`): Ein Verweis im Text auf eine technische Norm wie ISO 9001:2015 oder EN 301 549, mit Titel und Status.
+- [Patent](patent_info.md) (`patent_info`): Ein Patent mit Nummer, Titel, Erfindern, Inhaber, Anmelde- und Erteilungsdatum und Status.
+
+### Reisen, Orte und Wetter
+
+- [Sehenswürdigkeit](tourist_attraction.md) (`tourist_attraction`): Ein Ausflugsziel mit Adresse, Öffnungszeiten, Eintritt, Barrierefreiheit und Website, als schema.org-TouristAttraction ausgezeichnet.
+- [Reiseverlauf](travel_itinerary.md) (`travel_itinerary`): Der Verlauf einer Reise Tag für Tag, jede Station mit Ort, Zeit und Programm.
+- [Reisestation](itinerary_stop.md) (`itinerary_stop`): Eine Station oder ein Tag eines Reiseverlaufs mit Tag, Ort, Übernachtung und Strecke.
+- [Flug](flight_info.md) (`flight_info`): Ein Flug mit Flugnummer, Fluggesellschaft, Abflug- und Zielflughafen, Zeiten und Terminal.
+- [Verbindung](transit_connection.md) (`transit_connection`): Eine Verbindung im öffentlichen Verkehr mit ihren Abschnitten: Linien, Abfahrts- und Ankunftszeiten und Umstiegen.
+- [Wanderweg](trail_info.md) (`trail_info`): Eine Wander- oder Radroute mit Länge, Anstieg, Dauer, Schwierigkeit, Start und Ziel.

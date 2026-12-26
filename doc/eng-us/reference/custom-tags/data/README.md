@@ -54,7 +54,7 @@ show only what the reader may read and are cached with the page's view cache lik
 - Scripts are vanilla modules loaded only by the tags that need them, and the tags read well without them.
 - E-mail gets static forms: charts become their tables, interactive tags the shared fallback.
 
-## The tags (151)
+## The tags (202)
 
 ### Charts
 
@@ -160,6 +160,9 @@ show only what the reader may read and are cached with the page's view cache lik
 - [Glossary](glossary.md) (`glossary`): A list of terms with their definitions, marked up as a schema.org DefinedTermSet.
 - [Glossary entry](glossary_entry.md) (`glossary_entry`): One term of a glossary with its definition, abbreviation and other names.
 - [Defined term](defined_term.md) (`defined_term`): Marks the place in the text where a term is defined, optionally linked to its glossary page.
+- [Estimate](estimate.md) (`estimate`): An inline estimated value with its range or margin, such as 1.2 million (1.0 to 1.4) or 42 ± 3.
+- [Checksum](checksum.md) (`checksum`): The checksum of a download, such as SHA-256, shown in full with a button to copy it.
+- [Vehicle specifications](vehicle_specs.md) (`vehicle_specs`): The specifications of a vehicle: make, model, year, drive, power, consumption, range and seats, marked up as a schema.org Vehicle.
 
 ### Dates, times and history
 
@@ -248,3 +251,69 @@ show only what the reader may read and are cached with the page's view cache lik
 - [Award](award_entry.md) (`award_entry`): One award with its year, category and the body that gave it.
 - [Grant](grant_info.md) (`grant_info`): States the funding of a project: funder, program, grant number, amount and period, marked up as a schema.org Grant.
 - [Research project](research_project.md) (`research_project`): A research project with its lead, partners, period, status and funding, marked up as a schema.org ResearchProject.
+
+### Books, film, music and culture
+
+- [Book](book.md) (`book`): A book with author, publisher, year, ISBN, pages and edition, marked up as a schema.org Book.
+- [Movie](movie.md) (`movie`): A film with director, year, running time, cast, country and age rating, marked up as a schema.org Movie.
+- [TV series](tv_series.md) (`tv_series`): A TV series with network, years, seasons and episodes, marked up as a schema.org TVSeries.
+- [TV episode](tv_episode.md) (`tv_episode`): One episode of a TV series with its season, number, air date and director, marked up as a schema.org TVEpisode.
+- [Music album](music_album.md) (`music_album`): A music album with artist, label, release year, tracks and running time, marked up as a schema.org MusicAlbum.
+- [Music track](music_track.md) (`music_track`): One track of an album or playlist with its number, artist and length.
+- [Playlist](music_playlist.md) (`music_playlist`): A list of music tracks in order, such as a radio show or an event set, marked up as a schema.org MusicPlaylist.
+- [Video game](video_game.md) (`video_game`): A video game with developer, publisher, platforms, year and age rating, marked up as a schema.org VideoGame.
+- [Board game](board_game.md) (`board_game`): A board or card game with players, playing time, age, designer and publisher.
+- [Artwork](artwork_info.md) (`artwork_info`): The label of an artwork: artist, year, medium, dimensions, collection and inventory number, marked up as a schema.org VisualArtwork.
+- [Series](series_info.md) (`series_info`): Describes a series of books, films or events: its number of parts, years and the reading order.
+- [Publication issue](publication_issue.md) (`publication_issue`): One issue of a magazine or journal with volume, number, date and pages, marked up as a schema.org PublicationIssue.
+- [Archive record](archive_record.md) (`archive_record`): An archival record with its reference code, dates, extent, creator and access conditions, after ISAD(G).
+
+### Software and operations
+
+- [Software application](software_application.md) (`software_application`): An application with its category, operating systems, version, license and price, marked up as a schema.org SoftwareApplication.
+- [Software release](software_release.md) (`software_release`): A release of a software with version, date, stability and download, and its notes inside.
+- [System requirements](system_requirements.md) (`system_requirements`): The minimum and recommended requirements of a software: system, processor, memory, disk and more.
+- [API endpoint](api_endpoint.md) (`api_endpoint`): Documents one endpoint of a web API: method, path, authentication, parameters and an example response.
+- [Keyboard shortcuts](shortcut_list.md) (`shortcut_list`): A table of keyboard shortcuts with their keys and what they do, with separate keys for macOS if wanted.
+- [Error codes](error_codes.md) (`error_codes`): A reference table of error codes with their meaning and what to do, such as for an API or a device.
+- [Dependencies](dependency_list.md) (`dependency_list`): A table of the packages a software depends on, with version constraint, license and purpose.
+- [Configuration reference](config_reference.md) (`config_reference`): A reference table of configuration settings with their type, default and description.
+
+### Sports
+
+- [Sports team](sports_team.md) (`sports_team`): A team with its sport, league, home ground, coach and founding year, marked up as a schema.org SportsTeam.
+- [Match result](match_result.md) (`match_result`): The result of a match: both teams, the score, date, venue and competition, marked up as a schema.org SportsEvent.
+- [Fixture list](fixture_list.md) (`fixture_list`): The coming matches of a team or competition with date, time, opponent and venue.
+- [Athlete profile](athlete_profile.md) (`athlete_profile`): The key facts of an athlete: sport, team, position, nationality, height and major achievements.
+- [Race results](race_results.md) (`race_results`): The finishing order of a race with times, gaps and points, such as a marathon or a motor race.
+
+### Health and life sciences
+
+- [Medical condition](medical_condition.md) (`medical_condition`): Describes a condition: other names, symptoms, causes, risk factors, diagnosis and treatment, marked up as a schema.org MedicalCondition.
+- [Medicine](drug_info.md) (`drug_info`): The key facts of a medicine: active substance, form, strength, prescription status and manufacturer, marked up as a schema.org Drug.
+- [Exercise plan](exercise_plan.md) (`exercise_plan`): A training plan with its goal, level and frequency; the exercises are listed inside.
+- [Exercise](workout_set.md) (`workout_set`): One exercise of a training plan with sets, repetitions, load and rest.
+- [Diet plan](diet_plan.md) (`diet_plan`): A diet plan with its purpose, daily energy and duration; the meals or rules are listed inside.
+- [Clinical trial](clinical_trial.md) (`clinical_trial`): A clinical trial with registry number, phase, condition, status, sponsor and enrollment, marked up as a schema.org MedicalTrial.
+- [Species profile](species_profile.md) (`species_profile`): The profile of a species: scientific name, family, distribution, habitat, size and conservation status.
+- [Chemical substance](chemical_substance.md) (`chemical_substance`): The key data of a substance: formula, CAS number, molar mass, melting and boiling point, density and hazards.
+- [Gene](gene_info.md) (`gene_info`): The key data of a gene: symbol, full name, organism, chromosome location and the protein it encodes, marked up as a schema.org Gene.
+- [Reference range](reference_range.md) (`reference_range`): A table of laboratory or measured values with their normal ranges, such as blood values, with values outside marked.
+
+### Public sector and law
+
+- [Public service](government_service.md) (`government_service`): A public service with the office responsible, who may apply, fees, processing time and the documents needed, marked up as a schema.org GovernmentService.
+- [Legal reference](legislation_reference.md) (`legislation_reference`): An inline reference to a law or regulation and its section, such as § 5 TMG or Art. 6 GDPR, linked to its official text.
+- [Public notice](public_notice.md) (`public_notice`): An official notice with its issuing authority, reference, date of publication and the period it is displayed.
+- [Candidate](election_candidate.md) (`election_candidate`): A candidate in an election with party, constituency, list position, profession and age.
+- [Standard](standard_reference.md) (`standard_reference`): An inline reference to a technical standard such as ISO 9001:2015 or EN 301 549, with its title and status.
+- [Patent](patent_info.md) (`patent_info`): A patent with its number, title, inventors, holder, filing and grant dates and status.
+
+### Travel, places and weather
+
+- [Attraction](tourist_attraction.md) (`tourist_attraction`): A place to visit with address, opening hours, admission, accessibility and website, marked up as a schema.org TouristAttraction.
+- [Itinerary](travel_itinerary.md) (`travel_itinerary`): The course of a trip day by day, each stop with its place, time and activities.
+- [Itinerary stop](itinerary_stop.md) (`itinerary_stop`): One stop or day of an itinerary with day, place, overnight stay and distance.
+- [Flight](flight_info.md) (`flight_info`): A flight with its number, airline, departure and arrival airports and times, and terminal.
+- [Transit connection](transit_connection.md) (`transit_connection`): A public transport connection with its legs: lines, departure and arrival times and changes.
+- [Trail](trail_info.md) (`trail_info`): A hiking or cycling route with length, ascent, duration, difficulty, start and finish.

@@ -3101,6 +3101,1290 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>Book</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A book with author, publisher, year, ISBN, pages and edition, marked up as a schema.org Book.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Edition</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Genre</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Movie</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A film with director, year, running time, cast, country and age rating, marked up as a schema.org Movie.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Director</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Running time</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Starring</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Country</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Age rating</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>TV series</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A TV series with network, years, seasons and episodes, marked up as a schema.org TVSeries.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Network or service</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>First aired</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Last aired</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Seasons</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Episodes</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Created by</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>TV episode</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>One episode of a TV series with its season, number, air date and director, marked up as a schema.org TVEpisode.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Series</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Season</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Music album</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A music album with artist, label, release year, tracks and running time, marked up as a schema.org MusicAlbum.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Artist</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Tracks</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Music track</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>One track of an album or playlist with its number, artist and length.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Length</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Playlist</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A list of music tracks in order, such as a radio show or an event set, marked up as a schema.org MusicPlaylist.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Video game</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A video game with developer, publisher, platforms, year and age rating, marked up as a schema.org VideoGame.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Developer</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Platforms</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Players</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Board game</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A board or card game with players, playing time, age, designer and publisher.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Playing time</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Age from</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Designer</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Artwork</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The label of an artwork: artist, year, medium, dimensions, collection and inventory number, marked up as a schema.org VisualArtwork.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Medium</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Dimensions</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Collection</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Inventory number</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Credit line</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Describes a series of books, films or events: its number of parts, years and the reading order.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Parts</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Publication issue</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>One issue of a magazine or journal with volume, number, date and pages, marked up as a schema.org PublicationIssue.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Magazine or journal</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Volume</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Issue</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Archive record</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>An archival record with its reference code, dates, extent, creator and access conditions, after ISAD(G).</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Reference code</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Dates</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Extent</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Creator</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Held by</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Access</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Closed</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Software application</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>An application with its category, operating systems, version, license and price, marked up as a schema.org SoftwareApplication.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Business</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Development</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Education</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Game</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Multimedia</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Utility</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Operating systems</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Download or website</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Software release</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A release of a software with version, date, stability and download, and its notes inside.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Product</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Released</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Long-term support</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Beta</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Alpha</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Supported until</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Download</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Command-line command</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Documents one command of a command-line tool: what to type, its options and what each does.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Command</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Usage</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Options: option=description</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>API endpoint</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Documents one endpoint of a web API: method, path, authentication, parameters and an example response.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>GET</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>POST</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>PUT</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>PATCH</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>DELETE</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Path</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Authentication</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Bearer token</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>OAuth 2</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Basic</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Parameters: type, required, description</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Keyboard shortcuts</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A table of keyboard shortcuts with their keys and what they do, with separate keys for macOS if wanted.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Actions with keys</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Error codes</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A reference table of error codes with their meaning and what to do, such as for an API or a device.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Codes: meaning, remedy</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Sports team</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A team with its sport, league, home ground, coach and founding year, marked up as a schema.org SportsTeam.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Sport</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>League</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Home ground</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Coach</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Match result</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The result of a match: both teams, the score, date, venue and competition, marked up as a schema.org SportsEvent.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Home team</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Away team</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Home score</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Away score</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Venue</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Competition</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Fixture list</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The coming matches of a team or competition with date, time, opponent and venue.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Fixtures: time, match, venue</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Athlete profile</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The key facts of an athlete: sport, team, position, nationality, height and major achievements.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Team</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Position</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Nationality</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Height</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>cm</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Achievements</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Race results</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The finishing order of a race with times, gaps and points, such as a marathon or a motor race.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Finishers: time, team or country</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Medical condition</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Describes a condition: other names, symptoms, causes, risk factors, diagnosis and treatment, marked up as a schema.org MedicalCondition.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>ICD code</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Symptoms</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Causes</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Risk factors</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Treatment</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Medicine</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The key facts of a medicine: active substance, form, strength, prescription status and manufacturer, marked up as a schema.org Drug.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Active substance</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Form</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Strength</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Prescription</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Over the counter</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Pharmacy only</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Prescription only</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Manufacturer</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>ATC code</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Exercise plan</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A training plan with its goal, level and frequency; the exercises are listed inside.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Sessions per week</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Exercise</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>One exercise of a training plan with sets, repetitions, load and rest.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Sets</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Repetitions</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Load</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Rest in seconds</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Diet plan</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A diet plan with its purpose, daily energy and duration; the meals or rules are listed inside.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Purpose</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Energy per day</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Duration in weeks</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Clinical trial</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A clinical trial with registry number, phase, condition, status, sponsor and enrollment, marked up as a schema.org MedicalTrial.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Registry number</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Phase</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Phase 1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Phase 2</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Phase 3</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Phase 4</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Recruiting</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Active</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Terminated</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Sponsor</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Participants</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Registry entry</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Species profile</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The profile of a species: scientific name, family, distribution, habitat, size and conservation status.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Common name</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Scientific name</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Family</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Distribution</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Habitat</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Conservation status</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Least concern</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Near threatened</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Vulnerable</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Endangered</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Critically endangered</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Extinct in the wild</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Extinct</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Data deficient</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Chemical substance</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The key data of a substance: formula, CAS number, molar mass, melting and boiling point, density and hazards.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>CAS number</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Molar mass</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>g/mol</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Melting point</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Boiling point</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Density</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>g/cm³</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Hazards</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Gene</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The key data of a gene: symbol, full name, organism, chromosome location and the protein it encodes, marked up as a schema.org Gene.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Full name</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Organism</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Location</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Encodes</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Database id</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Reference range</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A table of laboratory or measured values with their normal ranges, such as blood values, with values outside marked.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Values: measured, low, high, unit</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Public service</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A public service with the office responsible, who may apply, fees, processing time and the documents needed, marked up as a schema.org GovernmentService.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Responsible office</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Who may apply</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Fee</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Processing time</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Documents needed</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Apply online</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Legal reference</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>An inline reference to a law or regulation and its section, such as § 5 TMG or Art. 6 GDPR, linked to its official text.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Act</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Section</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Official text</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Public notice</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>An official notice with its issuing authority, reference, date of publication and the period it is displayed.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Reference</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Published on</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Displayed until</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Candidate</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A candidate in an election with party, constituency, list position, profession and age.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Party</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Constituency</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>List position</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Profession</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Year of birth</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>An inline reference to a technical standard such as ISO 9001:2015 or EN 301 549, with its title and status.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Current</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Patent</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A patent with its number, title, inventors, holder, filing and grant dates and status.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Patent number</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Inventors</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Holder</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Filed</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Granted</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Pending</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Expired</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Register entry</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Attraction</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A place to visit with address, opening hours, admission, accessibility and website, marked up as a schema.org TouristAttraction.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Opening hours</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Wheelchair accessible</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Itinerary</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The course of a trip day by day, each stop with its place, time and activities.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Total distance</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Itinerary stop</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>One stop or day of an itinerary with day, place, overnight stay and distance.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Day</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Overnight stay</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Distance</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Flight</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A flight with its number, airline, departure and arrival airports and times, and terminal.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Flight number</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Airline</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Departs</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Arrives</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Terminal</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Transit connection</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A public transport connection with its legs: lines, departure and arrival times and changes.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Legs: departs, arrives, line, to</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Trail</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A hiking or cycling route with length, ascent, duration, difficulty, start and finish.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>km</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Ascent</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>m</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Difficulty</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Easy</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Moderate</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Difficult</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Finish</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Circular</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Estimate</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>An inline estimated value with its range or margin, such as 1.2 million (1.0 to 1.4) or 42 ± 3.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Low</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>High</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Margin (±)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Checksum</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The checksum of a download, such as SHA-256, shown in full with a button to copy it.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Algorithm</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>SHA-256</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>SHA-512</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>SHA-1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>MD5</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>File</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Dependencies</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A table of the packages a software depends on, with version constraint, license and purpose.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Packages: version, license, purpose</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Configuration reference</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A reference table of configuration settings with their type, default and description.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Settings: type, default, description</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Vehicle specifications</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The specifications of a vehicle: make, model, year, drive, power, consumption, range and seats, marked up as a schema.org Vehicle.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Model</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Make</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Drive</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Electric</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Petrol</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Diesel</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Hydrogen</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Power</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>kW</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Consumption</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Range</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Seats</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>There is no data to show.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3114,10 +4398,6 @@
     </message>
     <message>
         <source>Data as of %date</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Range</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -3222,10 +4502,6 @@
     </message>
     <message>
         <source>Rank</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Team</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -3446,6 +4722,70 @@
     </message>
     <message>
         <source>Contact</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Parameter</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Action</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Keys</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Code</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Meaning</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>What to do</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Match</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>%count sessions per week</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Rest</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>outside the range</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Day %n</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Overnight</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>estimate</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Package</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Setting</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Default</source>
         <translation type="unfinished"></translation>
     </message>
     <!-- End of custom tag family: data -->

@@ -3101,6 +3101,1290 @@
         <translation>Projektwebsite</translation>
     </message>
     <message>
+        <source>Book</source>
+        <translation>Buch</translation>
+    </message>
+    <message>
+        <source>A book with author, publisher, year, ISBN, pages and edition, marked up as a schema.org Book.</source>
+        <translation>Ein Buch mit Autor, Verlag, Jahr, ISBN, Seitenzahl und Auflage, als schema.org-Book ausgezeichnet.</translation>
+    </message>
+    <message>
+        <source>Edition</source>
+        <translation>Auflage</translation>
+    </message>
+    <message>
+        <source>Genre</source>
+        <translation>Genre</translation>
+    </message>
+    <message>
+        <source>Movie</source>
+        <translation>Film</translation>
+    </message>
+    <message>
+        <source>A film with director, year, running time, cast, country and age rating, marked up as a schema.org Movie.</source>
+        <translation>Ein Film mit Regie, Jahr, Laufzeit, Besetzung, Land und Altersfreigabe, als schema.org-Movie ausgezeichnet.</translation>
+    </message>
+    <message>
+        <source>Director</source>
+        <translation>Regie</translation>
+    </message>
+    <message>
+        <source>Running time</source>
+        <translation>Laufzeit</translation>
+    </message>
+    <message>
+        <source>Starring</source>
+        <translation>Mit</translation>
+    </message>
+    <message>
+        <source>Country</source>
+        <translation>Land</translation>
+    </message>
+    <message>
+        <source>Age rating</source>
+        <translation>Altersfreigabe</translation>
+    </message>
+    <message>
+        <source>TV series</source>
+        <translation>Fernsehserie</translation>
+    </message>
+    <message>
+        <source>A TV series with network, years, seasons and episodes, marked up as a schema.org TVSeries.</source>
+        <translation>Eine Fernsehserie mit Sender, Jahren, Staffeln und Folgen, als schema.org-TVSeries ausgezeichnet.</translation>
+    </message>
+    <message>
+        <source>Network or service</source>
+        <translation>Sender oder Dienst</translation>
+    </message>
+    <message>
+        <source>First aired</source>
+        <translation>Erstausstrahlung</translation>
+    </message>
+    <message>
+        <source>Last aired</source>
+        <translation>Letzte Ausstrahlung</translation>
+    </message>
+    <message>
+        <source>Seasons</source>
+        <translation>Staffeln</translation>
+    </message>
+    <message>
+        <source>Episodes</source>
+        <translation>Folgen</translation>
+    </message>
+    <message>
+        <source>Created by</source>
+        <translation>Erfunden von</translation>
+    </message>
+    <message>
+        <source>TV episode</source>
+        <translation>Fernsehfolge</translation>
+    </message>
+    <message>
+        <source>One episode of a TV series with its season, number, air date and director, marked up as a schema.org TVEpisode.</source>
+        <translation>Eine Folge einer Fernsehserie mit Staffel, Nummer, Sendedatum und Regie, als schema.org-TVEpisode ausgezeichnet.</translation>
+    </message>
+    <message>
+        <source>Series</source>
+        <translation>Serie</translation>
+    </message>
+    <message>
+        <source>Season</source>
+        <translation>Staffel</translation>
+    </message>
+    <message>
+        <source>Music album</source>
+        <translation>Musikalbum</translation>
+    </message>
+    <message>
+        <source>A music album with artist, label, release year, tracks and running time, marked up as a schema.org MusicAlbum.</source>
+        <translation>Ein Musikalbum mit Künstler, Label, Erscheinungsjahr, Titelzahl und Spielzeit, als schema.org-MusicAlbum ausgezeichnet.</translation>
+    </message>
+    <message>
+        <source>Artist</source>
+        <translation>Künstler</translation>
+    </message>
+    <message>
+        <source>Tracks</source>
+        <translation>Titel</translation>
+    </message>
+    <message>
+        <source>Music track</source>
+        <translation>Musiktitel</translation>
+    </message>
+    <message>
+        <source>One track of an album or playlist with its number, artist and length.</source>
+        <translation>Ein Titel eines Albums oder einer Playlist mit Nummer, Künstler und Länge.</translation>
+    </message>
+    <message>
+        <source>Length</source>
+        <translation>Länge</translation>
+    </message>
+    <message>
+        <source>Playlist</source>
+        <translation>Playlist</translation>
+    </message>
+    <message>
+        <source>A list of music tracks in order, such as a radio show or an event set, marked up as a schema.org MusicPlaylist.</source>
+        <translation>Eine Liste von Musiktiteln in ihrer Reihenfolge, etwa eine Radiosendung oder ein Set, als schema.org-MusicPlaylist ausgezeichnet.</translation>
+    </message>
+    <message>
+        <source>Video game</source>
+        <translation>Videospiel</translation>
+    </message>
+    <message>
+        <source>A video game with developer, publisher, platforms, year and age rating, marked up as a schema.org VideoGame.</source>
+        <translation>Ein Videospiel mit Entwickler, Publisher, Plattformen, Jahr und Altersfreigabe, als schema.org-VideoGame ausgezeichnet.</translation>
+    </message>
+    <message>
+        <source>Developer</source>
+        <translation>Entwickler</translation>
+    </message>
+    <message>
+        <source>Platforms</source>
+        <translation>Plattformen</translation>
+    </message>
+    <message>
+        <source>Players</source>
+        <translation>Spieler</translation>
+    </message>
+    <message>
+        <source>Board game</source>
+        <translation>Brettspiel</translation>
+    </message>
+    <message>
+        <source>A board or card game with players, playing time, age, designer and publisher.</source>
+        <translation>Ein Brett- oder Kartenspiel mit Spielerzahl, Spieldauer, Alter, Autor und Verlag.</translation>
+    </message>
+    <message>
+        <source>Playing time</source>
+        <translation>Spieldauer</translation>
+    </message>
+    <message>
+        <source>Age from</source>
+        <translation>Alter ab</translation>
+    </message>
+    <message>
+        <source>Designer</source>
+        <translation>Autor</translation>
+    </message>
+    <message>
+        <source>Artwork</source>
+        <translation>Kunstwerk</translation>
+    </message>
+    <message>
+        <source>The label of an artwork: artist, year, medium, dimensions, collection and inventory number, marked up as a schema.org VisualArtwork.</source>
+        <translation>Die Beschriftung eines Kunstwerks: Künstler, Jahr, Technik, Maße, Sammlung und Inventarnummer, als schema.org-VisualArtwork.</translation>
+    </message>
+    <message>
+        <source>Medium</source>
+        <translation>Technik</translation>
+    </message>
+    <message>
+        <source>Dimensions</source>
+        <translation>Maße</translation>
+    </message>
+    <message>
+        <source>Collection</source>
+        <translation>Sammlung</translation>
+    </message>
+    <message>
+        <source>Inventory number</source>
+        <translation>Inventarnummer</translation>
+    </message>
+    <message>
+        <source>Credit line</source>
+        <translation>Provenienzangabe</translation>
+    </message>
+    <message>
+        <source>Describes a series of books, films or events: its number of parts, years and the reading order.</source>
+        <translation>Beschreibt eine Reihe von Büchern, Filmen oder Veranstaltungen: Zahl der Teile, Jahre und Reihenfolge.</translation>
+    </message>
+    <message>
+        <source>Parts</source>
+        <translation>Teile</translation>
+    </message>
+    <message>
+        <source>Publication issue</source>
+        <translation>Ausgabe</translation>
+    </message>
+    <message>
+        <source>One issue of a magazine or journal with volume, number, date and pages, marked up as a schema.org PublicationIssue.</source>
+        <translation>Eine Ausgabe einer Zeitschrift mit Jahrgang, Nummer, Datum und Seitenzahl, als schema.org-PublicationIssue ausgezeichnet.</translation>
+    </message>
+    <message>
+        <source>Magazine or journal</source>
+        <translation>Zeitschrift</translation>
+    </message>
+    <message>
+        <source>Volume</source>
+        <translation>Jahrgang</translation>
+    </message>
+    <message>
+        <source>Issue</source>
+        <translation>Heft</translation>
+    </message>
+    <message>
+        <source>Archive record</source>
+        <translation>Archivale</translation>
+    </message>
+    <message>
+        <source>An archival record with its reference code, dates, extent, creator and access conditions, after ISAD(G).</source>
+        <translation>Eine Archivale mit Signatur, Laufzeit, Umfang, Provenienz und Zugangsbedingungen, nach ISAD(G).</translation>
+    </message>
+    <message>
+        <source>Reference code</source>
+        <translation>Signatur</translation>
+    </message>
+    <message>
+        <source>Dates</source>
+        <translation>Laufzeit</translation>
+    </message>
+    <message>
+        <source>Extent</source>
+        <translation>Umfang</translation>
+    </message>
+    <message>
+        <source>Creator</source>
+        <translation>Provenienz</translation>
+    </message>
+    <message>
+        <source>Held by</source>
+        <translation>Verwahrt von</translation>
+    </message>
+    <message>
+        <source>Access</source>
+        <translation>Zugang</translation>
+    </message>
+    <message>
+        <source>Closed</source>
+        <translation>Gesperrt</translation>
+    </message>
+    <message>
+        <source>Software application</source>
+        <translation>Anwendung</translation>
+    </message>
+    <message>
+        <source>An application with its category, operating systems, version, license and price, marked up as a schema.org SoftwareApplication.</source>
+        <translation>Eine Anwendung mit Kategorie, Betriebssystemen, Version, Lizenz und Preis, als schema.org-SoftwareApplication ausgezeichnet.</translation>
+    </message>
+    <message>
+        <source>Business</source>
+        <translation>Geschäftlich</translation>
+    </message>
+    <message>
+        <source>Development</source>
+        <translation>Entwicklung</translation>
+    </message>
+    <message>
+        <source>Education</source>
+        <translation>Bildung</translation>
+    </message>
+    <message>
+        <source>Game</source>
+        <translation>Spiel</translation>
+    </message>
+    <message>
+        <source>Multimedia</source>
+        <translation>Multimedia</translation>
+    </message>
+    <message>
+        <source>Utility</source>
+        <translation>Werkzeug</translation>
+    </message>
+    <message>
+        <source>Operating systems</source>
+        <translation>Betriebssysteme</translation>
+    </message>
+    <message>
+        <source>Download or website</source>
+        <translation>Download oder Website</translation>
+    </message>
+    <message>
+        <source>Software release</source>
+        <translation>Softwareversion</translation>
+    </message>
+    <message>
+        <source>A release of a software with version, date, stability and download, and its notes inside.</source>
+        <translation>Eine Version einer Software mit Versionsnummer, Datum, Stabilität und Download, mit den Hinweisen darin.</translation>
+    </message>
+    <message>
+        <source>Product</source>
+        <translation>Produkt</translation>
+    </message>
+    <message>
+        <source>Released</source>
+        <translation>Veröffentlicht</translation>
+    </message>
+    <message>
+        <source>Long-term support</source>
+        <translation>Langzeitunterstützung</translation>
+    </message>
+    <message>
+        <source>Beta</source>
+        <translation>Beta</translation>
+    </message>
+    <message>
+        <source>Alpha</source>
+        <translation>Alpha</translation>
+    </message>
+    <message>
+        <source>Supported until</source>
+        <translation>Unterstützt bis</translation>
+    </message>
+    <message>
+        <source>Download</source>
+        <translation>Download</translation>
+    </message>
+    <message>
+        <source>Command-line command</source>
+        <translation>Kommandozeilenbefehl</translation>
+    </message>
+    <message>
+        <source>Documents one command of a command-line tool: what to type, its options and what each does.</source>
+        <translation>Dokumentiert einen Befehl eines Kommandozeilenwerkzeugs: was einzugeben ist, seine Optionen und was jede bewirkt.</translation>
+    </message>
+    <message>
+        <source>Command</source>
+        <translation>Befehl</translation>
+    </message>
+    <message>
+        <source>Usage</source>
+        <translation>Aufruf</translation>
+    </message>
+    <message>
+        <source>Options: option=description</source>
+        <translation>Optionen: Option=Beschreibung</translation>
+    </message>
+    <message>
+        <source>API endpoint</source>
+        <translation>API-Endpunkt</translation>
+    </message>
+    <message>
+        <source>Documents one endpoint of a web API: method, path, authentication, parameters and an example response.</source>
+        <translation>Dokumentiert einen Endpunkt einer Web-API: Methode, Pfad, Authentifizierung, Parameter und eine Beispielantwort.</translation>
+    </message>
+    <message>
+        <source>GET</source>
+        <translation>GET</translation>
+    </message>
+    <message>
+        <source>POST</source>
+        <translation>POST</translation>
+    </message>
+    <message>
+        <source>PUT</source>
+        <translation>PUT</translation>
+    </message>
+    <message>
+        <source>PATCH</source>
+        <translation>PATCH</translation>
+    </message>
+    <message>
+        <source>DELETE</source>
+        <translation>DELETE</translation>
+    </message>
+    <message>
+        <source>Path</source>
+        <translation>Pfad</translation>
+    </message>
+    <message>
+        <source>Authentication</source>
+        <translation>Authentifizierung</translation>
+    </message>
+    <message>
+        <source>Bearer token</source>
+        <translation>Bearer-Token</translation>
+    </message>
+    <message>
+        <source>OAuth 2</source>
+        <translation>OAuth 2</translation>
+    </message>
+    <message>
+        <source>Basic</source>
+        <translation>Basic</translation>
+    </message>
+    <message>
+        <source>Parameters: type, required, description</source>
+        <translation>Parameter: Typ, Pflicht, Beschreibung</translation>
+    </message>
+    <message>
+        <source>Keyboard shortcuts</source>
+        <translation>Tastenkürzel</translation>
+    </message>
+    <message>
+        <source>A table of keyboard shortcuts with their keys and what they do, with separate keys for macOS if wanted.</source>
+        <translation>Eine Tabelle von Tastenkürzeln mit Tasten und Wirkung, auf Wunsch mit eigenen Tasten für macOS.</translation>
+    </message>
+    <message>
+        <source>Actions with keys</source>
+        <translation>Aktionen mit Tasten</translation>
+    </message>
+    <message>
+        <source>Error codes</source>
+        <translation>Fehlercodes</translation>
+    </message>
+    <message>
+        <source>A reference table of error codes with their meaning and what to do, such as for an API or a device.</source>
+        <translation>Eine Referenztabelle von Fehlercodes mit Bedeutung und Abhilfe, etwa für eine API oder ein Gerät.</translation>
+    </message>
+    <message>
+        <source>Codes: meaning, remedy</source>
+        <translation>Codes: Bedeutung, Abhilfe</translation>
+    </message>
+    <message>
+        <source>Sports team</source>
+        <translation>Sportmannschaft</translation>
+    </message>
+    <message>
+        <source>A team with its sport, league, home ground, coach and founding year, marked up as a schema.org SportsTeam.</source>
+        <translation>Eine Mannschaft mit Sportart, Liga, Spielstätte, Trainer und Gründungsjahr, als schema.org-SportsTeam ausgezeichnet.</translation>
+    </message>
+    <message>
+        <source>Sport</source>
+        <translation>Sportart</translation>
+    </message>
+    <message>
+        <source>League</source>
+        <translation>Liga</translation>
+    </message>
+    <message>
+        <source>Home ground</source>
+        <translation>Spielstätte</translation>
+    </message>
+    <message>
+        <source>Coach</source>
+        <translation>Trainer</translation>
+    </message>
+    <message>
+        <source>Match result</source>
+        <translation>Spielergebnis</translation>
+    </message>
+    <message>
+        <source>The result of a match: both teams, the score, date, venue and competition, marked up as a schema.org SportsEvent.</source>
+        <translation>Das Ergebnis eines Spiels: beide Mannschaften, Spielstand, Datum, Ort und Wettbewerb, als schema.org-SportsEvent ausgezeichnet.</translation>
+    </message>
+    <message>
+        <source>Home team</source>
+        <translation>Heimmannschaft</translation>
+    </message>
+    <message>
+        <source>Away team</source>
+        <translation>Gastmannschaft</translation>
+    </message>
+    <message>
+        <source>Home score</source>
+        <translation>Tore Heim</translation>
+    </message>
+    <message>
+        <source>Away score</source>
+        <translation>Tore Gast</translation>
+    </message>
+    <message>
+        <source>Venue</source>
+        <translation>Spielort</translation>
+    </message>
+    <message>
+        <source>Competition</source>
+        <translation>Wettbewerb</translation>
+    </message>
+    <message>
+        <source>Fixture list</source>
+        <translation>Spielplan</translation>
+    </message>
+    <message>
+        <source>The coming matches of a team or competition with date, time, opponent and venue.</source>
+        <translation>Die kommenden Spiele einer Mannschaft oder eines Wettbewerbs mit Datum, Uhrzeit, Gegner und Ort.</translation>
+    </message>
+    <message>
+        <source>Fixtures: time, match, venue</source>
+        <translation>Spiele: Uhrzeit, Begegnung, Ort</translation>
+    </message>
+    <message>
+        <source>Athlete profile</source>
+        <translation>Sportlerprofil</translation>
+    </message>
+    <message>
+        <source>The key facts of an athlete: sport, team, position, nationality, height and major achievements.</source>
+        <translation>Die Eckdaten eines Sportlers: Sportart, Verein, Position, Nationalität, Größe und größte Erfolge.</translation>
+    </message>
+    <message>
+        <source>Team</source>
+        <translation>Verein</translation>
+    </message>
+    <message>
+        <source>Position</source>
+        <translation>Position</translation>
+    </message>
+    <message>
+        <source>Nationality</source>
+        <translation>Nationalität</translation>
+    </message>
+    <message>
+        <source>Height</source>
+        <translation>Größe</translation>
+    </message>
+    <message>
+        <source>cm</source>
+        <translation>cm</translation>
+    </message>
+    <message>
+        <source>Achievements</source>
+        <translation>Erfolge</translation>
+    </message>
+    <message>
+        <source>Race results</source>
+        <translation>Rennergebnis</translation>
+    </message>
+    <message>
+        <source>The finishing order of a race with times, gaps and points, such as a marathon or a motor race.</source>
+        <translation>Die Zieleinlaufliste eines Rennens mit Zeiten, Abständen und Punkten, etwa eines Marathons oder Autorennens.</translation>
+    </message>
+    <message>
+        <source>Finishers: time, team or country</source>
+        <translation>Teilnehmer: Zeit, Team oder Land</translation>
+    </message>
+    <message>
+        <source>Medical condition</source>
+        <translation>Erkrankung</translation>
+    </message>
+    <message>
+        <source>Describes a condition: other names, symptoms, causes, risk factors, diagnosis and treatment, marked up as a schema.org MedicalCondition.</source>
+        <translation>Beschreibt eine Erkrankung: weitere Namen, Symptome, Ursachen, Risikofaktoren, Diagnose und Behandlung, als schema.org-MedicalCondition.</translation>
+    </message>
+    <message>
+        <source>ICD code</source>
+        <translation>ICD-Code</translation>
+    </message>
+    <message>
+        <source>Symptoms</source>
+        <translation>Symptome</translation>
+    </message>
+    <message>
+        <source>Causes</source>
+        <translation>Ursachen</translation>
+    </message>
+    <message>
+        <source>Risk factors</source>
+        <translation>Risikofaktoren</translation>
+    </message>
+    <message>
+        <source>Treatment</source>
+        <translation>Behandlung</translation>
+    </message>
+    <message>
+        <source>Medicine</source>
+        <translation>Arzneimittel</translation>
+    </message>
+    <message>
+        <source>The key facts of a medicine: active substance, form, strength, prescription status and manufacturer, marked up as a schema.org Drug.</source>
+        <translation>Die Eckdaten eines Arzneimittels: Wirkstoff, Darreichungsform, Stärke, Verschreibungspflicht und Hersteller, als schema.org-Drug.</translation>
+    </message>
+    <message>
+        <source>Active substance</source>
+        <translation>Wirkstoff</translation>
+    </message>
+    <message>
+        <source>Form</source>
+        <translation>Darreichungsform</translation>
+    </message>
+    <message>
+        <source>Strength</source>
+        <translation>Stärke</translation>
+    </message>
+    <message>
+        <source>Prescription</source>
+        <translation>Verschreibung</translation>
+    </message>
+    <message>
+        <source>Over the counter</source>
+        <translation>Rezeptfrei</translation>
+    </message>
+    <message>
+        <source>Pharmacy only</source>
+        <translation>Apothekenpflichtig</translation>
+    </message>
+    <message>
+        <source>Prescription only</source>
+        <translation>Verschreibungspflichtig</translation>
+    </message>
+    <message>
+        <source>Manufacturer</source>
+        <translation>Hersteller</translation>
+    </message>
+    <message>
+        <source>ATC code</source>
+        <translation>ATC-Code</translation>
+    </message>
+    <message>
+        <source>Exercise plan</source>
+        <translation>Trainingsplan</translation>
+    </message>
+    <message>
+        <source>A training plan with its goal, level and frequency; the exercises are listed inside.</source>
+        <translation>Ein Trainingsplan mit Ziel, Niveau und Häufigkeit; die Übungen stehen darin.</translation>
+    </message>
+    <message>
+        <source>Sessions per week</source>
+        <translation>Einheiten pro Woche</translation>
+    </message>
+    <message>
+        <source>Exercise</source>
+        <translation>Übung</translation>
+    </message>
+    <message>
+        <source>One exercise of a training plan with sets, repetitions, load and rest.</source>
+        <translation>Eine Übung eines Trainingsplans mit Sätzen, Wiederholungen, Gewicht und Pause.</translation>
+    </message>
+    <message>
+        <source>Sets</source>
+        <translation>Sätze</translation>
+    </message>
+    <message>
+        <source>Repetitions</source>
+        <translation>Wiederholungen</translation>
+    </message>
+    <message>
+        <source>Load</source>
+        <translation>Gewicht</translation>
+    </message>
+    <message>
+        <source>Rest in seconds</source>
+        <translation>Pause in Sekunden</translation>
+    </message>
+    <message>
+        <source>Diet plan</source>
+        <translation>Ernährungsplan</translation>
+    </message>
+    <message>
+        <source>A diet plan with its purpose, daily energy and duration; the meals or rules are listed inside.</source>
+        <translation>Ein Ernährungsplan mit Zweck, täglicher Energiemenge und Dauer; Mahlzeiten oder Regeln stehen darin.</translation>
+    </message>
+    <message>
+        <source>Purpose</source>
+        <translation>Zweck</translation>
+    </message>
+    <message>
+        <source>Energy per day</source>
+        <translation>Energie pro Tag</translation>
+    </message>
+    <message>
+        <source>Duration in weeks</source>
+        <translation>Dauer in Wochen</translation>
+    </message>
+    <message>
+        <source>Clinical trial</source>
+        <translation>Klinische Studie</translation>
+    </message>
+    <message>
+        <source>A clinical trial with registry number, phase, condition, status, sponsor and enrollment, marked up as a schema.org MedicalTrial.</source>
+        <translation>Eine klinische Studie mit Registernummer, Phase, Erkrankung, Status, Sponsor und Teilnehmerzahl, als schema.org-MedicalTrial.</translation>
+    </message>
+    <message>
+        <source>Registry number</source>
+        <translation>Registernummer</translation>
+    </message>
+    <message>
+        <source>Phase</source>
+        <translation>Phase</translation>
+    </message>
+    <message>
+        <source>Phase 1</source>
+        <translation>Phase 1</translation>
+    </message>
+    <message>
+        <source>Phase 2</source>
+        <translation>Phase 2</translation>
+    </message>
+    <message>
+        <source>Phase 3</source>
+        <translation>Phase 3</translation>
+    </message>
+    <message>
+        <source>Phase 4</source>
+        <translation>Phase 4</translation>
+    </message>
+    <message>
+        <source>Recruiting</source>
+        <translation>Rekrutierend</translation>
+    </message>
+    <message>
+        <source>Active</source>
+        <translation>Laufend</translation>
+    </message>
+    <message>
+        <source>Terminated</source>
+        <translation>Abgebrochen</translation>
+    </message>
+    <message>
+        <source>Sponsor</source>
+        <translation>Sponsor</translation>
+    </message>
+    <message>
+        <source>Participants</source>
+        <translation>Teilnehmende</translation>
+    </message>
+    <message>
+        <source>Registry entry</source>
+        <translation>Registereintrag</translation>
+    </message>
+    <message>
+        <source>Species profile</source>
+        <translation>Artensteckbrief</translation>
+    </message>
+    <message>
+        <source>The profile of a species: scientific name, family, distribution, habitat, size and conservation status.</source>
+        <translation>Der Steckbrief einer Art: wissenschaftlicher Name, Familie, Verbreitung, Lebensraum, Größe und Gefährdungsstatus.</translation>
+    </message>
+    <message>
+        <source>Common name</source>
+        <translation>Trivialname</translation>
+    </message>
+    <message>
+        <source>Scientific name</source>
+        <translation>Wissenschaftlicher Name</translation>
+    </message>
+    <message>
+        <source>Family</source>
+        <translation>Familie</translation>
+    </message>
+    <message>
+        <source>Distribution</source>
+        <translation>Verbreitung</translation>
+    </message>
+    <message>
+        <source>Habitat</source>
+        <translation>Lebensraum</translation>
+    </message>
+    <message>
+        <source>Conservation status</source>
+        <translation>Gefährdungsstatus</translation>
+    </message>
+    <message>
+        <source>Least concern</source>
+        <translation>Nicht gefährdet</translation>
+    </message>
+    <message>
+        <source>Near threatened</source>
+        <translation>Potenziell gefährdet</translation>
+    </message>
+    <message>
+        <source>Vulnerable</source>
+        <translation>Gefährdet</translation>
+    </message>
+    <message>
+        <source>Endangered</source>
+        <translation>Stark gefährdet</translation>
+    </message>
+    <message>
+        <source>Critically endangered</source>
+        <translation>Vom Aussterben bedroht</translation>
+    </message>
+    <message>
+        <source>Extinct in the wild</source>
+        <translation>In der Natur ausgestorben</translation>
+    </message>
+    <message>
+        <source>Extinct</source>
+        <translation>Ausgestorben</translation>
+    </message>
+    <message>
+        <source>Data deficient</source>
+        <translation>Unzureichende Datenlage</translation>
+    </message>
+    <message>
+        <source>Chemical substance</source>
+        <translation>Chemischer Stoff</translation>
+    </message>
+    <message>
+        <source>The key data of a substance: formula, CAS number, molar mass, melting and boiling point, density and hazards.</source>
+        <translation>Die Eckdaten eines Stoffes: Formel, CAS-Nummer, molare Masse, Schmelz- und Siedepunkt, Dichte und Gefahren.</translation>
+    </message>
+    <message>
+        <source>CAS number</source>
+        <translation>CAS-Nummer</translation>
+    </message>
+    <message>
+        <source>Molar mass</source>
+        <translation>Molare Masse</translation>
+    </message>
+    <message>
+        <source>g/mol</source>
+        <translation>g/mol</translation>
+    </message>
+    <message>
+        <source>Melting point</source>
+        <translation>Schmelzpunkt</translation>
+    </message>
+    <message>
+        <source>Boiling point</source>
+        <translation>Siedepunkt</translation>
+    </message>
+    <message>
+        <source>Density</source>
+        <translation>Dichte</translation>
+    </message>
+    <message>
+        <source>g/cm³</source>
+        <translation>g/cm³</translation>
+    </message>
+    <message>
+        <source>Hazards</source>
+        <translation>Gefahren</translation>
+    </message>
+    <message>
+        <source>Gene</source>
+        <translation>Gen</translation>
+    </message>
+    <message>
+        <source>The key data of a gene: symbol, full name, organism, chromosome location and the protein it encodes, marked up as a schema.org Gene.</source>
+        <translation>Die Eckdaten eines Gens: Symbol, voller Name, Organismus, Lage auf dem Chromosom und das codierte Protein, als schema.org-Gene.</translation>
+    </message>
+    <message>
+        <source>Full name</source>
+        <translation>Voller Name</translation>
+    </message>
+    <message>
+        <source>Organism</source>
+        <translation>Organismus</translation>
+    </message>
+    <message>
+        <source>Location</source>
+        <translation>Lage</translation>
+    </message>
+    <message>
+        <source>Encodes</source>
+        <translation>Codiert</translation>
+    </message>
+    <message>
+        <source>Database id</source>
+        <translation>Datenbankkennung</translation>
+    </message>
+    <message>
+        <source>Reference range</source>
+        <translation>Referenzbereich</translation>
+    </message>
+    <message>
+        <source>A table of laboratory or measured values with their normal ranges, such as blood values, with values outside marked.</source>
+        <translation>Eine Tabelle von Labor- oder Messwerten mit ihren Normalbereichen, etwa Blutwerte, Werte außerhalb markiert.</translation>
+    </message>
+    <message>
+        <source>Values: measured, low, high, unit</source>
+        <translation>Werte: gemessen, untere, obere Grenze, Einheit</translation>
+    </message>
+    <message>
+        <source>Public service</source>
+        <translation>Verwaltungsleistung</translation>
+    </message>
+    <message>
+        <source>A public service with the office responsible, who may apply, fees, processing time and the documents needed, marked up as a schema.org GovernmentService.</source>
+        <translation>Eine Verwaltungsleistung mit zuständiger Stelle, Berechtigten, Gebühren, Bearbeitungszeit und benötigten Unterlagen, als schema.org-GovernmentService.</translation>
+    </message>
+    <message>
+        <source>Responsible office</source>
+        <translation>Zuständige Stelle</translation>
+    </message>
+    <message>
+        <source>Who may apply</source>
+        <translation>Berechtigte</translation>
+    </message>
+    <message>
+        <source>Fee</source>
+        <translation>Gebühr</translation>
+    </message>
+    <message>
+        <source>Processing time</source>
+        <translation>Bearbeitungszeit</translation>
+    </message>
+    <message>
+        <source>Documents needed</source>
+        <translation>Benötigte Unterlagen</translation>
+    </message>
+    <message>
+        <source>Apply online</source>
+        <translation>Online beantragen</translation>
+    </message>
+    <message>
+        <source>Legal reference</source>
+        <translation>Rechtsnorm</translation>
+    </message>
+    <message>
+        <source>An inline reference to a law or regulation and its section, such as § 5 TMG or Art. 6 GDPR, linked to its official text.</source>
+        <translation>Ein Verweis im Text auf ein Gesetz oder eine Verordnung und deren Abschnitt, etwa § 5 TMG oder Art. 6 DSGVO, mit dem amtlichen Text verlinkt.</translation>
+    </message>
+    <message>
+        <source>Act</source>
+        <translation>Gesetz</translation>
+    </message>
+    <message>
+        <source>Section</source>
+        <translation>Abschnitt</translation>
+    </message>
+    <message>
+        <source>Official text</source>
+        <translation>Amtlicher Text</translation>
+    </message>
+    <message>
+        <source>Public notice</source>
+        <translation>Amtliche Bekanntmachung</translation>
+    </message>
+    <message>
+        <source>An official notice with its issuing authority, reference, date of publication and the period it is displayed.</source>
+        <translation>Eine amtliche Bekanntmachung mit erlassender Behörde, Aktenzeichen, Veröffentlichungsdatum und Aushangfrist.</translation>
+    </message>
+    <message>
+        <source>Reference</source>
+        <translation>Aktenzeichen</translation>
+    </message>
+    <message>
+        <source>Published on</source>
+        <translation>Veröffentlicht am</translation>
+    </message>
+    <message>
+        <source>Displayed until</source>
+        <translation>Aushang bis</translation>
+    </message>
+    <message>
+        <source>Candidate</source>
+        <translation>Kandidat</translation>
+    </message>
+    <message>
+        <source>A candidate in an election with party, constituency, list position, profession and age.</source>
+        <translation>Ein Kandidat einer Wahl mit Partei, Wahlkreis, Listenplatz, Beruf und Alter.</translation>
+    </message>
+    <message>
+        <source>Party</source>
+        <translation>Partei</translation>
+    </message>
+    <message>
+        <source>Constituency</source>
+        <translation>Wahlkreis</translation>
+    </message>
+    <message>
+        <source>List position</source>
+        <translation>Listenplatz</translation>
+    </message>
+    <message>
+        <source>Profession</source>
+        <translation>Beruf</translation>
+    </message>
+    <message>
+        <source>Year of birth</source>
+        <translation>Geburtsjahr</translation>
+    </message>
+    <message>
+        <source>An inline reference to a technical standard such as ISO 9001:2015 or EN 301 549, with its title and status.</source>
+        <translation>Ein Verweis im Text auf eine technische Norm wie ISO 9001:2015 oder EN 301 549, mit Titel und Status.</translation>
+    </message>
+    <message>
+        <source>Current</source>
+        <translation>Gültig</translation>
+    </message>
+    <message>
+        <source>Patent</source>
+        <translation>Patent</translation>
+    </message>
+    <message>
+        <source>A patent with its number, title, inventors, holder, filing and grant dates and status.</source>
+        <translation>Ein Patent mit Nummer, Titel, Erfindern, Inhaber, Anmelde- und Erteilungsdatum und Status.</translation>
+    </message>
+    <message>
+        <source>Patent number</source>
+        <translation>Patentnummer</translation>
+    </message>
+    <message>
+        <source>Inventors</source>
+        <translation>Erfinder</translation>
+    </message>
+    <message>
+        <source>Holder</source>
+        <translation>Inhaber</translation>
+    </message>
+    <message>
+        <source>Filed</source>
+        <translation>Angemeldet</translation>
+    </message>
+    <message>
+        <source>Granted</source>
+        <translation>Erteilt</translation>
+    </message>
+    <message>
+        <source>Pending</source>
+        <translation>Angemeldet</translation>
+    </message>
+    <message>
+        <source>Expired</source>
+        <translation>Erloschen</translation>
+    </message>
+    <message>
+        <source>Register entry</source>
+        <translation>Registereintrag</translation>
+    </message>
+    <message>
+        <source>Attraction</source>
+        <translation>Sehenswürdigkeit</translation>
+    </message>
+    <message>
+        <source>A place to visit with address, opening hours, admission, accessibility and website, marked up as a schema.org TouristAttraction.</source>
+        <translation>Ein Ausflugsziel mit Adresse, Öffnungszeiten, Eintritt, Barrierefreiheit und Website, als schema.org-TouristAttraction ausgezeichnet.</translation>
+    </message>
+    <message>
+        <source>Opening hours</source>
+        <translation>Öffnungszeiten</translation>
+    </message>
+    <message>
+        <source>Wheelchair accessible</source>
+        <translation>Rollstuhlgerecht</translation>
+    </message>
+    <message>
+        <source>Itinerary</source>
+        <translation>Reiseverlauf</translation>
+    </message>
+    <message>
+        <source>The course of a trip day by day, each stop with its place, time and activities.</source>
+        <translation>Der Verlauf einer Reise Tag für Tag, jede Station mit Ort, Zeit und Programm.</translation>
+    </message>
+    <message>
+        <source>Total distance</source>
+        <translation>Gesamtstrecke</translation>
+    </message>
+    <message>
+        <source>Itinerary stop</source>
+        <translation>Reisestation</translation>
+    </message>
+    <message>
+        <source>One stop or day of an itinerary with day, place, overnight stay and distance.</source>
+        <translation>Eine Station oder ein Tag eines Reiseverlaufs mit Tag, Ort, Übernachtung und Strecke.</translation>
+    </message>
+    <message>
+        <source>Day</source>
+        <translation>Tag</translation>
+    </message>
+    <message>
+        <source>Overnight stay</source>
+        <translation>Übernachtung</translation>
+    </message>
+    <message>
+        <source>Distance</source>
+        <translation>Strecke</translation>
+    </message>
+    <message>
+        <source>Flight</source>
+        <translation>Flug</translation>
+    </message>
+    <message>
+        <source>A flight with its number, airline, departure and arrival airports and times, and terminal.</source>
+        <translation>Ein Flug mit Flugnummer, Fluggesellschaft, Abflug- und Zielflughafen, Zeiten und Terminal.</translation>
+    </message>
+    <message>
+        <source>Flight number</source>
+        <translation>Flugnummer</translation>
+    </message>
+    <message>
+        <source>Airline</source>
+        <translation>Fluggesellschaft</translation>
+    </message>
+    <message>
+        <source>Departs</source>
+        <translation>Abflug</translation>
+    </message>
+    <message>
+        <source>Arrives</source>
+        <translation>Ankunft</translation>
+    </message>
+    <message>
+        <source>Terminal</source>
+        <translation>Terminal</translation>
+    </message>
+    <message>
+        <source>Transit connection</source>
+        <translation>Verbindung</translation>
+    </message>
+    <message>
+        <source>A public transport connection with its legs: lines, departure and arrival times and changes.</source>
+        <translation>Eine Verbindung im öffentlichen Verkehr mit ihren Abschnitten: Linien, Abfahrts- und Ankunftszeiten und Umstiegen.</translation>
+    </message>
+    <message>
+        <source>Legs: departs, arrives, line, to</source>
+        <translation>Abschnitte: Abfahrt, Ankunft, Linie, nach</translation>
+    </message>
+    <message>
+        <source>Trail</source>
+        <translation>Wanderweg</translation>
+    </message>
+    <message>
+        <source>A hiking or cycling route with length, ascent, duration, difficulty, start and finish.</source>
+        <translation>Eine Wander- oder Radroute mit Länge, Anstieg, Dauer, Schwierigkeit, Start und Ziel.</translation>
+    </message>
+    <message>
+        <source>km</source>
+        <translation>km</translation>
+    </message>
+    <message>
+        <source>Ascent</source>
+        <translation>Anstieg</translation>
+    </message>
+    <message>
+        <source>m</source>
+        <translation>m</translation>
+    </message>
+    <message>
+        <source>Difficulty</source>
+        <translation>Schwierigkeit</translation>
+    </message>
+    <message>
+        <source>Easy</source>
+        <translation>Leicht</translation>
+    </message>
+    <message>
+        <source>Moderate</source>
+        <translation>Mittel</translation>
+    </message>
+    <message>
+        <source>Difficult</source>
+        <translation>Schwer</translation>
+    </message>
+    <message>
+        <source>Finish</source>
+        <translation>Ziel</translation>
+    </message>
+    <message>
+        <source>Circular</source>
+        <translation>Rundweg</translation>
+    </message>
+    <message>
+        <source>Estimate</source>
+        <translation>Schätzung</translation>
+    </message>
+    <message>
+        <source>An inline estimated value with its range or margin, such as 1.2 million (1.0 to 1.4) or 42 ± 3.</source>
+        <translation>Ein geschätzter Wert im Text mit Spanne oder Fehler, etwa 1,2 Millionen (1,0 bis 1,4) oder 42 ± 3.</translation>
+    </message>
+    <message>
+        <source>Low</source>
+        <translation>Untere Grenze</translation>
+    </message>
+    <message>
+        <source>High</source>
+        <translation>Obere Grenze</translation>
+    </message>
+    <message>
+        <source>Margin (±)</source>
+        <translation>Fehler (±)</translation>
+    </message>
+    <message>
+        <source>Checksum</source>
+        <translation>Prüfsumme</translation>
+    </message>
+    <message>
+        <source>The checksum of a download, such as SHA-256, shown in full with a button to copy it.</source>
+        <translation>Die Prüfsumme eines Downloads, etwa SHA-256, vollständig gezeigt, mit einer Schaltfläche zum Kopieren.</translation>
+    </message>
+    <message>
+        <source>Algorithm</source>
+        <translation>Verfahren</translation>
+    </message>
+    <message>
+        <source>SHA-256</source>
+        <translation>SHA-256</translation>
+    </message>
+    <message>
+        <source>SHA-512</source>
+        <translation>SHA-512</translation>
+    </message>
+    <message>
+        <source>SHA-1</source>
+        <translation>SHA-1</translation>
+    </message>
+    <message>
+        <source>MD5</source>
+        <translation>MD5</translation>
+    </message>
+    <message>
+        <source>File</source>
+        <translation>Datei</translation>
+    </message>
+    <message>
+        <source>Dependencies</source>
+        <translation>Abhängigkeiten</translation>
+    </message>
+    <message>
+        <source>A table of the packages a software depends on, with version constraint, license and purpose.</source>
+        <translation>Eine Tabelle der Pakete, von denen eine Software abhängt, mit Versionsbedingung, Lizenz und Zweck.</translation>
+    </message>
+    <message>
+        <source>Packages: version, license, purpose</source>
+        <translation>Pakete: Version, Lizenz, Zweck</translation>
+    </message>
+    <message>
+        <source>Configuration reference</source>
+        <translation>Konfigurationsreferenz</translation>
+    </message>
+    <message>
+        <source>A reference table of configuration settings with their type, default and description.</source>
+        <translation>Eine Referenztabelle von Konfigurationseinstellungen mit Typ, Standardwert und Beschreibung.</translation>
+    </message>
+    <message>
+        <source>Settings: type, default, description</source>
+        <translation>Einstellungen: Typ, Standard, Beschreibung</translation>
+    </message>
+    <message>
+        <source>Vehicle specifications</source>
+        <translation>Fahrzeugdaten</translation>
+    </message>
+    <message>
+        <source>The specifications of a vehicle: make, model, year, drive, power, consumption, range and seats, marked up as a schema.org Vehicle.</source>
+        <translation>Die Daten eines Fahrzeugs: Hersteller, Modell, Baujahr, Antrieb, Leistung, Verbrauch, Reichweite und Sitzplätze, als schema.org-Vehicle.</translation>
+    </message>
+    <message>
+        <source>Model</source>
+        <translation>Modell</translation>
+    </message>
+    <message>
+        <source>Make</source>
+        <translation>Hersteller</translation>
+    </message>
+    <message>
+        <source>Drive</source>
+        <translation>Antrieb</translation>
+    </message>
+    <message>
+        <source>Electric</source>
+        <translation>Elektrisch</translation>
+    </message>
+    <message>
+        <source>Petrol</source>
+        <translation>Benzin</translation>
+    </message>
+    <message>
+        <source>Diesel</source>
+        <translation>Diesel</translation>
+    </message>
+    <message>
+        <source>Hydrogen</source>
+        <translation>Wasserstoff</translation>
+    </message>
+    <message>
+        <source>Power</source>
+        <translation>Leistung</translation>
+    </message>
+    <message>
+        <source>kW</source>
+        <translation>kW</translation>
+    </message>
+    <message>
+        <source>Consumption</source>
+        <translation>Verbrauch</translation>
+    </message>
+    <message>
+        <source>Range</source>
+        <translation>Reichweite</translation>
+    </message>
+    <message>
+        <source>Seats</source>
+        <translation>Sitzplätze</translation>
+    </message>
+    <message>
         <source>There is no data to show.</source>
         <translation>Es gibt keine Daten zum Anzeigen.</translation>
     </message>
@@ -3115,10 +4399,6 @@
     <message>
         <source>Data as of %date</source>
         <translation>Datenstand %date</translation>
-    </message>
-    <message>
-        <source>Range</source>
-        <translation>Bereich</translation>
     </message>
     <message>
         <source>Count</source>
@@ -3223,10 +4503,6 @@
     <message>
         <source>Rank</source>
         <translation>Platz</translation>
-    </message>
-    <message>
-        <source>Team</source>
-        <translation>Team</translation>
     </message>
     <message>
         <source>Played</source>
@@ -3447,6 +4723,70 @@
     <message>
         <source>Contact</source>
         <translation>Kontakt</translation>
+    </message>
+    <message>
+        <source>Parameter</source>
+        <translation>Parameter</translation>
+    </message>
+    <message>
+        <source>Action</source>
+        <translation>Aktion</translation>
+    </message>
+    <message>
+        <source>Keys</source>
+        <translation>Tasten</translation>
+    </message>
+    <message>
+        <source>Code</source>
+        <translation>Code</translation>
+    </message>
+    <message>
+        <source>Meaning</source>
+        <translation>Bedeutung</translation>
+    </message>
+    <message>
+        <source>What to do</source>
+        <translation>Abhilfe</translation>
+    </message>
+    <message>
+        <source>Match</source>
+        <translation>Begegnung</translation>
+    </message>
+    <message>
+        <source>%count sessions per week</source>
+        <translation>%count Einheiten pro Woche</translation>
+    </message>
+    <message>
+        <source>Rest</source>
+        <translation>Pause</translation>
+    </message>
+    <message>
+        <source>outside the range</source>
+        <translation>außerhalb des Bereichs</translation>
+    </message>
+    <message>
+        <source>Day %n</source>
+        <translation>Tag %n</translation>
+    </message>
+    <message>
+        <source>Overnight</source>
+        <translation>Übernachtung</translation>
+    </message>
+    <message>
+        <source>estimate</source>
+        <translation>Schätzung</translation>
+    </message>
+    <message>
+        <source>Package</source>
+        <translation>Paket</translation>
+    </message>
+    <message>
+        <source>Setting</source>
+        <translation>Einstellung</translation>
+    </message>
+    <message>
+        <source>Default</source>
+        <translation>Standard</translation>
     </message>
     <!-- End of custom tag family: data -->
 
