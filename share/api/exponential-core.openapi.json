@@ -3,12 +3,12 @@
     "info": {
         "title": "Exponential content API",
         "description": "The content REST API of an Exponential site, generated from its content classes. Version 1 of the API; the build metadata of info.version is the schema hash.",
-        "version": "1.0.0+07edff7616e8",
+        "version": "1.0.0+2d23bd247fa3",
         "license": {
             "name": "GPL-2.0-or-later",
             "identifier": "GPL-2.0-or-later"
         },
-        "x-exponential-schema-hash": "07edff7616e8"
+        "x-exponential-schema-hash": "2d23bd247fa3"
     },
     "security": [
         {},
@@ -7036,7 +7036,8 @@
                     "html",
                     "text",
                     "xml",
-                    "links"
+                    "links",
+                    "customTags"
                 ],
                 "properties": {
                     "html": {
@@ -7066,6 +7067,94 @@
                             "$ref": "#/components/schemas/RichTextLink"
                         },
                         "description": "Every link of the stored XML, in the order of the document, with the address the site links to (resolved with the reader's rights; at most 500 links are resolved, the others have href null). The same as RichText.links in GraphQL."
+                    },
+                    "customTags": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/RichTextCustomTag"
+                        },
+                        "description": "The custom tags of the stored XML as data, in the order of the document. The same as RichText.customTags in GraphQL."
+                    }
+                }
+            },
+            "RichTextCustomTag": {
+                "type": "object",
+                "description": "A custom tag of a rich text field (a <custom> of the stored XML): typed attributes for a library tag.",
+                "required": [
+                    "name",
+                    "tag",
+                    "library",
+                    "inline",
+                    "attributes",
+                    "errors",
+                    "text",
+                    "children"
+                ],
+                "properties": {
+                    "name": {
+                        "type": "string",
+                        "description": "The name as stored (an alias for an old tag id)."
+                    },
+                    "tag": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "description": "The tag the name stands for; null for a tag the site does not define."
+                    },
+                    "library": {
+                        "type": "boolean"
+                    },
+                    "inline": {
+                        "type": "boolean"
+                    },
+                    "attributes": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/RichTextCustomTagAttribute"
+                        }
+                    },
+                    "errors": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        }
+                    },
+                    "text": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "children": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/RichTextCustomTag"
+                        }
+                    }
+                }
+            },
+            "RichTextCustomTagAttribute": {
+                "type": "object",
+                "description": "An attribute of a custom tag.",
+                "required": [
+                    "name",
+                    "type",
+                    "value"
+                ],
+                "properties": {
+                    "name": {
+                        "type": "string"
+                    },
+                    "type": {
+                        "type": "string"
+                    },
+                    "value": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "description": "The value (true/false, an ISO date, a number as text); the default for an invalid stored value."
                     }
                 }
             },
