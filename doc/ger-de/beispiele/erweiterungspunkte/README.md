@@ -37,6 +37,7 @@ Wo eine Erweiterung sich über Einstellungen in den Kernel einklinkt: INI-Einste
 | [ezxml.ini](ezxml.md) | Kernel | 4 | HandlerClass, AliasClasses, HandlerClass, AliasClasses |
 | [file.ini](file.md) | Kernel | 7 | Handler, SystemUserCheck, Handlers, FileHandler, CacheHandler, StorageHandler ... |
 | [graphql.ini](graphql.md) | Kernel | 2 | ClassList, ExcludedClassList |
+| [i18n.ini](i18n.md) | Kernel | 1 | EngineClass |
 | [image.ini](image.md) | Kernel | 16 | PreferredConverter, Filters, Filters, Filters, Filters, Filters ... |
 | [ini.ini](ini.md) | Kernel | 1 | ScopeProviders |
 | [kernelservices.ini](kernelservices.md) | Kernel | 25 | Class, Factory, Class, Factory, Class, Factory ... |

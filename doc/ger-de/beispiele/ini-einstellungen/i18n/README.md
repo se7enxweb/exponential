@@ -10,7 +10,7 @@ generated: exp:help:examples
 ---
 # i18n.ini
 
-Die ausgelieferten Einstellungen von `settings/i18n.ini`: 2 Blöcke, 9 Einstellungen.
+Die ausgelieferten Einstellungen von `settings/i18n.ini`: 3 Blöcke, 15 Einstellungen.
 
 > Exponential-Konfigurationsdatei für die Internationalisierung (i18n).  
 > Wird für die Standards der internen Kodierung und der Umwandlung von Codepages verwendet.  
@@ -36,6 +36,7 @@ Die ausgelieferten Einstellungen von `settings/i18n.ini`: 2 Blöcke, 9 Einstellu
 |---|---|
 | [CharacterSettings](CharacterSettings.md) | 3 |
 | [TranslationSettings](TranslationSettings.md) | 6 |
+| [TranslationDraftSettings](TranslationDraftSettings.md) | 6 |
 
 - [Alle Beispiele](../../README.md)
 

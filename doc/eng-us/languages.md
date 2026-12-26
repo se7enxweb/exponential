@@ -1770,6 +1770,12 @@ cache needs clearing (the choice's catalogue is keyed by the names, sizes and ti
    preference) with `Locale=<code>`, after clearing the translation cache
    (`php bin/php/ezcache.php --clear-tag=i18n --allow-root-user`).
 
+**New strings in every language at once.** `./console exp:i18n:draft translate --input=<strings.json>` brings a list
+of new strings (custom tag labels and help, a site's own strings) into every catalogue: drafted by a machine engine with
+the shared glossary (`share/translations/glossary.json`) and each language's `GUIDE.md`, checked by the rules below,
+written into the template, the English and every other catalogue. `status --check` is the gate. See
+[Translation drafts](translation-drafts.md).
+
 **Translation guides.** `share/translations/TRANSLATING.md` holds the rules every language shares (placeholders,
 markup, words that need their context, checking); each complete language has a `GUIDE.md` next to its catalogue
 (`share/translations/<code>/GUIDE.md`) with its form of address, script and typography and a glossary that binds
