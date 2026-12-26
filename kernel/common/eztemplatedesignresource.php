@@ -1081,7 +1081,7 @@ class eZTemplateDesignResource extends eZTemplateFileResource
     }
 
     /**
-     * Clear in memory cache (design settings and override cache)
+     * Clear in memory cache (design settings, the design bases of the current siteaccess and override cache)
      *
      * @static
      * @since 4.4
@@ -1089,6 +1089,8 @@ class eZTemplateDesignResource extends eZTemplateFileResource
     static public function clearInMemoryCache( )
     {
         $GLOBALS['eZTemplateDesignSetting'] = array();
+        // built from the design settings: eZSiteAccess::load() would else keep the designs of the siteaccess before
+        unset( $GLOBALS['eZTemplateDesignResourceBases'] );
         self::clearInMemoryOverrideArray();
     }
 
