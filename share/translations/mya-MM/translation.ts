@@ -28746,6 +28746,18 @@ Note: The packages will not be uninstalled.</source>
         <source>ezinfo.php</source>
         <translation>ezinfo.php</translation>
     </message>
+    <message>
+        <source>Library tags: type an attribute as name:type (text, number, url, color, node, image, select, boolean, date).</source>
+        <translation>စာကြည့်တဂ်များ- ဂုဏ်ရည်တစ်ခုကို name:type (text, number, url, color, node, image, select, boolean, date) အဖြစ် ရိုက်ထည့်ပါ။</translation>
+    </message>
+    <message>
+        <source>Mark a required attribute with !, give options with =a|b or a range with =0..10.</source>
+        <translation>မဖြစ်မနေ လိုအပ်သော ဂုဏ်ရည်ကို ! ဖြင့် မှတ်သားပါ၊ ရွေးချယ်စရာများကို =a|b ဖြင့် သတ်မှတ်ပါ သို့မဟုတ် အပိုင်အခြားကို =0..10 ဖြင့် ပေးပါ။</translation>
+    </message>
+    <message>
+        <source>Tag settings: label=, family=, alias=, contains=, outputs=email|print, consent=video, schema= or interactive. Every output gets its template.</source>
+        <translation>တဂ် ဆက်တင်များ- label=, family=, alias=, contains=, outputs=email|print, consent=video, schema= သို့မဟုတ် interactive။ အထွက်ရလဒ်တိုင်းသည် ၎င်း၏ ပုံစံပြားကို ရရှိသည်။</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/setup/rad/datatype</name>

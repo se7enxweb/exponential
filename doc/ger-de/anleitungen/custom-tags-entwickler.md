@@ -55,6 +55,18 @@ und sein Template `design/<design>/templates/content/datatype/view/ezxmltags/pro
 Leeren Sie den INI-Cache (`php bin/php/ezcache.php --clear-tag=ini`; er leert auch den kompilierten Tag-Cache), und
 der Tag steht im Online-Editor, mit einem Pflicht-Textfeld und einer Liste.
 
+Am schnellsten schreiben Sie das alles mit dem Assistenten für Inhaltserweiterungen (Setup, RAD, Inhaltserweiterung),
+mit einer Zeile pro Tag:
+
+```
+promo_box: title:text!, tone:select=calm|loud, family=commerce, label=Promo box, search=title, default=true
+```
+
+Die Zeilensyntax: `id: attribute[:type][!][=a|b, =min..max oder =default], ...` und die Wörter und Schlüssel `inline`,
+`interactive`, `trusted`, `label=`, `family=`, `contains=`, `alias=a|b`, `consent=`, `schema=`, `search=a|b`,
+`outputs=email|print|feed|api` und `default=true`. Der Assistent und das Konsolengerüst verwenden denselben Generator
+(`expCustomTagScaffold`), sodass beide dieselben Einstellungen und Templates schreiben.
+
 ## Die Schlüssel eines Tag-Abschnitts
 
 | Schlüssel | Bedeutung |

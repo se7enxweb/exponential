@@ -28746,6 +28746,18 @@ Note: The packages will not be uninstalled.</source>
         <source>ezinfo.php</source>
         <translation>ezinfo.php</translation>
     </message>
+    <message>
+        <source>Library tags: type an attribute as name:type (text, number, url, color, node, image, select, boolean, date).</source>
+        <translation>ბიბლიოთეკის ტეგები: ატრიბუტი ჩაწერეთ name:type სახით (text, number, url, color, node, image, select, boolean, date).</translation>
+    </message>
+    <message>
+        <source>Mark a required attribute with !, give options with =a|b or a range with =0..10.</source>
+        <translation>აუცილებელი ატრიბუტი მონიშნეთ !-ით, ვარიანტები მიუთითეთ =a|b, დიაპაზონი კი =0..10 სახით.</translation>
+    </message>
+    <message>
+        <source>Tag settings: label=, family=, alias=, contains=, outputs=email|print, consent=video, schema= or interactive. Every output gets its template.</source>
+        <translation>ტეგის პარამეტრები: label=, family=, alias=, contains=, outputs=email|print, consent=video, schema= ან interactive. თითოეულ გამოტყორცნას თავისი შაბლონი ეძლევა.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/setup/rad/datatype</name>

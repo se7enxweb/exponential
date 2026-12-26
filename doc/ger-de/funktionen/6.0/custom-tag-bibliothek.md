@@ -146,6 +146,15 @@ nicht mehr mit der Bibliothek wachsen.
   `<figure>`), behalten den Fokusrahmen, respektieren `prefers-reduced-motion`, und das gemeinsame Stylesheet folgt
   den Tokens des Designs im hellen und dunklen Modus.
 
+## Die RAD-Werkzeuge
+
+Der Assistent für Inhaltserweiterungen (Setup, RAD, Inhaltserweiterung) schreibt Bibliothekstags: eine Zeile pro Tag
+wie `callout: title:text!, variant:select=info|warning, family=layout`. Er verwendet denselben Generator wie der
+kommende Konsolenbefehl `exp:customtag:create`, sodass beide dieselben Einstellungen und Templates schreiben. Der
+RAD-Katalog listet jeden Erweiterungspunkt der Bibliothek auf (die Tag-Definition, Templates pro Ausgabe, die
+gemeinsamen Basis-Templates, Aliase, Freischaltung, Anbieter der Einwilligungsfassade, schema.org-Zuordnungen und
+Skripte), und die Übersicht (Setup, RAD-Übersicht) zählt sie.
+
 ## Siehe auch
 
 - [Die Custom-Tag-Bibliothek in der CI](custom-tag-bibliothek-ci.md): die Tests in Shards, die Prüfung auf WCAG 2.2 AA,

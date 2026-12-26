@@ -28746,6 +28746,18 @@ Qeyd: Paketlərin quraşdırılması silinməyəcək.</translation>
         <source>ezinfo.php</source>
         <translation>ezinfo.php</translation>
     </message>
+    <message>
+        <source>Library tags: type an attribute as name:type (text, number, url, color, node, image, select, boolean, date).</source>
+        <translation>Kitabxana teqləri: atributu name:type kimi yazın (text, number, url, color, node, image, select, boolean, date).</translation>
+    </message>
+    <message>
+        <source>Mark a required attribute with !, give options with =a|b or a range with =0..10.</source>
+        <translation>Mütləq atributu ! işarəsi ilə göstərin, seçimləri =a|b, diapazonu isə =0..10 kimi verin.</translation>
+    </message>
+    <message>
+        <source>Tag settings: label=, family=, alias=, contains=, outputs=email|print, consent=video, schema= or interactive. Every output gets its template.</source>
+        <translation>Teq parametrləri: label=, family=, alias=, contains=, outputs=email|print, consent=video, schema= və ya interactive. Hər çıxış öz şablonunu alır.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/setup/rad/datatype</name>
