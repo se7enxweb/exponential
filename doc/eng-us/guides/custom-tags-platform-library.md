@@ -14,8 +14,8 @@ Platform rich text renders the same on both sides. Three commands keep them in s
 
 ```bash
 ./console exp:customtag:export --output=manifest.json
-./console exp:customtag:export --labels --output=share/customtags/manifest.json
-./console exp:customtag:export --labels --check=share/customtags/manifest.json
+./console exp:customtag:export --output=share/customtags/manifest.json
+./console exp:customtag:export --check=share/customtags/manifest.json
 ```
 
 writes every library tag of the siteaccess as one JSON document (schema `exponential-custom-tags-manifest/1`):
@@ -33,7 +33,8 @@ writes every library tag of the siteaccess as one JSON document (schema `exponen
 `--labels` adds the translated labels of every language that has them: the custom tag catalogue
 `share/translations-customtags/<locale>/translation.ts` first, `share/translations/<locale>/translation.ts` as its
 fallback (context `content/customtags`; only finished translations; option labels from `AttributeOptionLabel[]`). The document has no timestamp: the same library always
-gives the same bytes. `share/customtags/manifest.json` is the manifest of the library the kernel ships; the kernel's
+gives the same bytes. `share/customtags/manifest.json` is the manifest of the library the kernel ships, without
+labels (they are in the catalogues, and every language's would make it many megabytes); the kernel's
 tests fail when it is out of date (`--check` says the same on the console).
 
 ## Drafts on the Platform side

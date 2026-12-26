@@ -15574,6 +15574,14 @@ Note: The packages will not be uninstalled.</source>
         <source>Encryption</source>
         <translation>סטמא</translation>
     </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>אתותא דמפלחנא</translation>
+    </message>
+    <message>
+        <source>Browse, preview and switch the custom tags of rich text.</source>
+        <translation>ܦܫܦܫ، ܚܙܝ ܘܦܥܠ ܐܘ ܒܛܠ ܐܬܘܬܐ ܕܡܦܠܚܢܐ ܕܟܬܝܒܬܐ ܥܬܝܪܬܐ.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>
@@ -88632,6 +88640,632 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>Your order %number was received. Its details are kept encrypted; read them after signing in: %url</source>
         <translation>טלבתא דילך %number אתקבלת. פרישותה נטירא סטימתא; קרי לה בתר דעללת: %url</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/customtag</name>
+    <message>
+        <source>Switched on</source>
+        <translation>פעילא</translation>
+    </message>
+    <message>
+        <source>Switched off</source>
+        <translation>בטיל</translation>
+    </message>
+    <message>
+        <source>In the default set</source>
+        <translation>בכנשא עידיא</translation>
+    </message>
+    <message>
+        <source>Used in content</source>
+        <translation>אתפלח במליותא</translation>
+    </message>
+    <message>
+        <source>Not used</source>
+        <translation>לא אשתמש</translation>
+    </message>
+    <message>
+        <source>Every state</source>
+        <translation>כל אסכמא</translation>
+    </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>אתותא דמפלחנא</translation>
+    </message>
+    <message>
+        <source>Presets</source>
+        <translation>תוקנא קדמיא</translation>
+    </message>
+    <message>
+        <source>A preset is a named set of attribute values of one tag, such as a warning callout. Editors find it next to the tag; the stored text keeps the tag and its values, so removing a preset changes no text.</source>
+        <translation>תוקנא קדמיא הו כנשא משמהא דטימא דדיליותא דחדא אתא, איך תיבותא דזוהרא. סדורא משכחין לה לות אתא; כתיבתא דנטירא נטרא לאתא ולטימיה, והכנא שקלא דתוקנא קדמיא לא משחלף כתיבתא.</translation>
+    </message>
+    <message>
+        <source>Settings of</source>
+        <translation>טויבא ד</translation>
+    </message>
+    <message>
+        <source>Every siteaccess (settings/override)</source>
+        <translation>כל siteaccess (settings/override)</translation>
+    </message>
+    <message>
+        <source>Show</source>
+        <translation>מחויא</translation>
+    </message>
+    <message>
+        <source>Presets (%count)</source>
+        <translation>תוקנא קדמיא (%count)</translation>
+    </message>
+    <message>
+        <source>Only the tag %tag.</source>
+        <translation>בלחוד אתא %tag.</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>כל</translation>
+    </message>
+    <message>
+        <source>Preset</source>
+        <translation>תוקנא קדמיא</translation>
+    </message>
+    <message>
+        <source>Tag</source>
+        <translation>סימנא</translation>
+    </message>
+    <message>
+        <source>Values</source>
+        <translation>טימא</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>שקלא</translation>
+    </message>
+    <message>
+        <source>No preset yet.</source>
+        <translation>עדכיל לית תוקנא קדמיא.</translation>
+    </message>
+    <message>
+        <source>Add or replace a preset</source>
+        <translation>מוספא או חלופא דתוקנא קדמיא</translation>
+    </message>
+    <message>
+        <source>Id</source>
+        <translation>הויא</translation>
+    </message>
+    <message>
+        <source>Lowercase letters, digits and underscores; an existing id is replaced.</source>
+        <translation>אתותא זעוריתא, מניינא וסורטא תחתיא; הויא דאיתיה מתחלפא.</translation>
+    </message>
+    <message>
+        <source>Label</source>
+        <translation>אתא</translation>
+    </message>
+    <message>
+        <source>Description</source>
+        <translation>תחויתא</translation>
+    </message>
+    <message>
+        <source>Attribute values</source>
+        <translation>טימא דדיליותא</translation>
+    </message>
+    <message>
+        <source>One name=value per line, for example variant=warning. Each value is checked against its attribute.</source>
+        <translation>חד name=value בכל סורטא, איך variant=warning. כל טימא מתבדק לות דיליותה.</translation>
+    </message>
+    <message>
+        <source>Saved in content.ini of the chosen settings. You are asked to verify it is you before anything is written.</source>
+        <translation>מתנטר ב content.ini דטויבא דאתגביו. מתבעא מנך דתשרר דאנת הו קדם כל מדם דמתכתב.</translation>
+    </message>
+    <message>
+        <source>Save the preset</source>
+        <translation>נטרא דתוקנא קדמיא</translation>
+    </message>
+    <message>
+        <source>What was written</source>
+        <translation>מה דאתכתב</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>פעילא</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>בטיל</translation>
+    </message>
+    <message>
+        <source>Live preview</source>
+        <translation>חזיא קדמיא חיא</translation>
+    </message>
+    <message>
+        <source>Rendered with the templates and style sheets of the siteaccess. Nothing is stored.</source>
+        <translation>מתחזא בטופסא ובגליוני סטיל ד siteaccess. לא מתנטר מדם.</translation>
+    </message>
+    <message>
+        <source>Design of</source>
+        <translation>תצביתא ד</translation>
+    </message>
+    <message>
+        <source>Yes</source>
+        <translation>אין</translation>
+    </message>
+    <message>
+        <source>No</source>
+        <translation>לא</translation>
+    </message>
+    <message>
+        <source>Text inside the tag</source>
+        <translation>כתיבתא בגו אתא</translation>
+    </message>
+    <message>
+        <source>Show the preview</source>
+        <translation>מחויא דחזיא קדמיא</translation>
+    </message>
+    <message>
+        <source>Preview in light mode</source>
+        <translation>חזיא קדמיא באסכמא נהירא</translation>
+    </message>
+    <message>
+        <source>Light</source>
+        <translation>נהירא</translation>
+    </message>
+    <message>
+        <source>Preview in dark mode</source>
+        <translation>חזיא קדמיא באסכמא חשוכא</translation>
+    </message>
+    <message>
+        <source>Dark</source>
+        <translation>חשוכא</translation>
+    </message>
+    <message>
+        <source>Definition</source>
+        <translation>תחומא</translation>
+    </message>
+    <message>
+        <source>Family</source>
+        <translation>שרבתא</translation>
+    </message>
+    <message>
+        <source>Since</source>
+        <translation>מן</translation>
+    </message>
+    <message>
+        <source>Placement</source>
+        <translation>דוכתא</translation>
+    </message>
+    <message>
+        <source>inline</source>
+        <translation>בגו סורטא</translation>
+    </message>
+    <message>
+        <source>block</source>
+        <translation>בלוק</translation>
+    </message>
+    <message>
+        <source>contains: %contains</source>
+        <translation>אית בה: %contains</translation>
+    </message>
+    <message>
+        <source>Default set</source>
+        <translation>כנשא עידיא</translation>
+    </message>
+    <message>
+        <source>Outputs</source>
+        <translation>מפקנא</translation>
+    </message>
+    <message>
+        <source>Also stored as</source>
+        <translation>אף מתנטר איך</translation>
+    </message>
+    <message>
+        <source>Consent facade</source>
+        <translation>אפי שלמותא</translation>
+    </message>
+    <message>
+        <source>Trusted</source>
+        <translation>מהימנא</translation>
+    </message>
+    <message>
+        <source>Writes raw HTML; storing it needs customtag/trusted.</source>
+        <translation>כתב HTML חיא; לנטרה מתבעא customtag/trusted.</translation>
+    </message>
+    <message>
+        <source>Attribute</source>
+        <translation>דיליותא</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>גנסא</translation>
+    </message>
+    <message>
+        <source>Default</source>
+        <translation>עידיא</translation>
+    </message>
+    <message>
+        <source>required</source>
+        <translation>אלציא</translation>
+    </message>
+    <message>
+        <source>Switch on and off</source>
+        <translation>פעל ובטל</translation>
+    </message>
+    <message>
+        <source>Switch off for these settings</source>
+        <translation>בטל לטויבא הלין</translation>
+    </message>
+    <message>
+        <source>Switch on for these settings</source>
+        <translation>פעל לטויבא הלין</translation>
+    </message>
+    <message>
+        <source>Class attribute</source>
+        <translation>דיליותא דזנא</translation>
+    </message>
+    <message>
+        <source>allowed</source>
+        <translation>מפסא</translation>
+    </message>
+    <message>
+        <source>not offered</source>
+        <translation>לא מתקרב</translation>
+    </message>
+    <message>
+        <source>Allow here</source>
+        <translation>הפס הרכא</translation>
+    </message>
+    <message>
+        <source>Do not offer here</source>
+        <translation>לא תקרב הרכא</translation>
+    </message>
+    <message>
+        <source>A class attribute without a list is offered every tag of the site. Not offering a tag in it starts its list with the other tags the site offers.</source>
+        <translation>דיליותא דזנא דלא רשימא מתקרב לה כל אתא דאתרא. דלא לקרבו אתא בה משרא רשימתה באתותא אחרניתא דאתרא מקרב.</translation>
+    </message>
+    <message>
+        <source>Written to content.ini of the chosen settings through the INI editor, after you verified it is you.</source>
+        <translation>מתכתב ב content.ini דטויבא דאתגביו ביד סדורא ד INI, בתר דשררת דאנת הו.</translation>
+    </message>
+    <message>
+        <source>Roles</source>
+        <translation>דורא</translation>
+    </message>
+    <message>
+        <source>Editors are offered this tag only when one of their roles grants it.</source>
+        <translation>לסדורא מתקרבא אתא הדא בלחוד כד חד מן דוריהון יהב לה.</translation>
+    </message>
+    <message>
+        <source>The roles do not decide which tags editors are offered (the choice for the site is off).</source>
+        <translation>דורא לא פסקין אילין אתותא מתקרבן לסדורא (גביתא דאתרא בטילא).</translation>
+    </message>
+    <message>
+        <source>Role</source>
+        <translation>דורא</translation>
+    </message>
+    <message>
+        <source>Policy</source>
+        <translation>פוקדנא</translation>
+    </message>
+    <message>
+        <source>Grants this tag</source>
+        <translation>יהב אתא הדא</translation>
+    </message>
+    <message>
+        <source>Tag: %tags</source>
+        <translation>אתא: %tags</translation>
+    </message>
+    <message>
+        <source>No role has a customtag policy.</source>
+        <translation>לית דורא דאית לה פוקדנא ד customtag.</translation>
+    </message>
+    <message>
+        <source>Roles and policies</source>
+        <translation>דורא ופוקדנא</translation>
+    </message>
+    <message>
+        <source>No preset for this tag.</source>
+        <translation>לית תוקנא קדמיא לאתא הדא.</translation>
+    </message>
+    <message>
+        <source>Manage the presets</source>
+        <translation>דבר תוקנא קדמיא</translation>
+    </message>
+    <message>
+        <source>Uses</source>
+        <translation>מפלחנא</translation>
+    </message>
+    <message>
+        <source>%count uses in %objects objects.</source>
+        <translation>%count מפלחנא ב %objects צבותא.</translation>
+    </message>
+    <message>
+        <source>Not used in the content of the last scan.</source>
+        <translation>לא אתפלח במליותא דבציא אחריא.</translation>
+    </message>
+    <message>
+        <source>No usage scan yet.</source>
+        <translation>עדכיל לית בציא דמפלחנותא.</translation>
+    </message>
+    <message>
+        <source>Usage report</source>
+        <translation>דוחא דמפלחנותא</translation>
+    </message>
+    <message>
+        <source>Layout and text</source>
+        <translation>סדירותא וכתיבתא</translation>
+    </message>
+    <message>
+        <source>Media</source>
+        <translation>מידיא</translation>
+    </message>
+    <message>
+        <source>Data and content</source>
+        <translation>ידעתא ומליותא</translation>
+    </message>
+    <message>
+        <source>Commerce and marketing</source>
+        <translation>תגורתא ומודעותא</translation>
+    </message>
+    <message>
+        <source>Other</source>
+        <translation>אחרנא</translation>
+    </message>
+    <message>
+        <source>The library of custom tags editors insert into rich text. Switch a tag on or off for a siteaccess, a class attribute or a role; stored content always renders and stays editable.</source>
+        <translation>ארכא דאתותא דמפלחנא דסדורא מעלין בכתיבתא עתירתא. פעל או בטל אתא ל siteaccess, לדיליותא דזנא או לדורא; מליותא דנטירא תמיד מתחזא ומתתקנא.</translation>
+    </message>
+    <message>
+        <source>Usage</source>
+        <translation>מפלחנותא</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>בציא</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>אסכמא</translation>
+    </message>
+    <message>
+        <source>Filter</source>
+        <translation>מצללנא</translation>
+    </message>
+    <message>
+        <source>Families</source>
+        <translation>שרבתא</translation>
+    </message>
+    <message>
+        <source>All (%count)</source>
+        <translation>כל (%count)</translation>
+    </message>
+    <message>
+        <source>%count tags, %on switched on</source>
+        <translation>%count אתותא, %on פעילן</translation>
+    </message>
+    <message>
+        <source>Uses from the scan of %date.</source>
+        <translation>מפלחנא מן בציא ד %date.</translation>
+    </message>
+    <message>
+        <source>Kind</source>
+        <translation>אדשא</translation>
+    </message>
+    <message>
+        <source>Switch</source>
+        <translation>שוחלפא</translation>
+    </message>
+    <message>
+        <source>Also stored as %aliases</source>
+        <translation>אף מתנטר איך %aliases</translation>
+    </message>
+    <message>
+        <source>default set</source>
+        <translation>כנשא עידיא</translation>
+    </message>
+    <message>
+        <source>trusted</source>
+        <translation>מהימנא</translation>
+    </message>
+    <message>
+        <source>consent</source>
+        <translation>שלמותא</translation>
+    </message>
+    <message>
+        <source>script</source>
+        <translation>סקריפט</translation>
+    </message>
+    <message>
+        <source>Switch off</source>
+        <translation>בטל</translation>
+    </message>
+    <message>
+        <source>Switch on</source>
+        <translation>פעל</translation>
+    </message>
+    <message>
+        <source>No tag matches the filter.</source>
+        <translation>לית אתא דשלמא למצללנא.</translation>
+    </message>
+    <message>
+        <source>This siteaccess has no library tag.</source>
+        <translation>להנא siteaccess לית אתא דארכא.</translation>
+    </message>
+    <message>
+        <source>Choices for the site</source>
+        <translation>גביתא דאתרא</translation>
+    </message>
+    <message>
+        <source>Library tags offered to editors</source>
+        <translation>אתותא דארכא דמתקרבן לסדורא</translation>
+    </message>
+    <message>
+        <source>The curated default set, with the tags switched on and off here</source>
+        <translation>כנשא עידיא גביא, עם אתותא דאתפעל ואתבטל הרכא</translation>
+    </message>
+    <message>
+        <source>Every library tag, but the tags switched off here</source>
+        <translation>כל אתא דארכא, לבר מן אתותא דאתבטל הרכא</translation>
+    </message>
+    <message>
+        <source>No library tag</source>
+        <translation>לית אתא דארכא</translation>
+    </message>
+    <message>
+        <source>Offer editors only the tags their roles grant (customtag/use)</source>
+        <translation>קרב לסדורא בלחוד אתותא דדוריהון יהבין (customtag/use)</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>נטרא</translation>
+    </message>
+    <message>
+        <source>Which custom tags the published content uses. The scan reads the current version of every rich text and changes nothing.</source>
+        <translation>אילין אתותא דמפלחנא מפלחא מליותא דאתפרסא. בציא קרא שחלפא דהשא דכל כתיבתא עתירתא ולא משחלף מדם.</translation>
+    </message>
+    <message>
+        <source>Scan now</source>
+        <translation>בצא השא</translation>
+    </message>
+    <message>
+        <source>uses</source>
+        <translation>מפלחנא</translation>
+    </message>
+    <message>
+        <source>tags used</source>
+        <translation>אתותא דאתפלח</translation>
+    </message>
+    <message>
+        <source>of %count rich texts</source>
+        <translation>מן %count כתיבתא עתירתא</translation>
+    </message>
+    <message>
+        <source>unknown</source>
+        <translation>לא ידיע</translation>
+    </message>
+    <message>
+        <source>used but switched off</source>
+        <translation>אתפלח אלא בטילא</translation>
+    </message>
+    <message>
+        <source>Tags content.ini does not define</source>
+        <translation>אתותא ד content.ini לא מתחם</translation>
+    </message>
+    <message>
+        <source>They render as plain text: an extension that was removed, or a name that changed. Add an alias or the definition. %names</source>
+        <translation>מתחזין איך כתיבתא פשיטתא: מוספנותא דאשתקלת, או שמא דאשתחלף. אוסף שמא אחרנא או תחומא. %names</translation>
+    </message>
+    <message>
+        <source>Used but switched off</source>
+        <translation>אתפלח אלא בטילא</translation>
+    </message>
+    <message>
+        <source>What is stored still renders and stays editable; editors are only no longer offered these tags for new content. %names</source>
+        <translation>מה דנטיר עדכיל מתחזא ומתתקנא; בלחוד אתותא הלין לא מתקרבן לסדורא למליותא חדתא. %names</translation>
+    </message>
+    <message>
+        <source>Tags</source>
+        <translation>אתותא</translation>
+    </message>
+    <message>
+        <source>Scanned %date.</source>
+        <translation>אתבצי %date.</translation>
+    </message>
+    <message>
+        <source>Objects</source>
+        <translation>צבותא</translation>
+    </message>
+    <message>
+        <source>alias of %tag</source>
+        <translation>שמא אחרנא ד %tag</translation>
+    </message>
+    <message>
+        <source>library</source>
+        <translation>ארכא</translation>
+    </message>
+    <message>
+        <source>switched off</source>
+        <translation>בטילא</translation>
+    </message>
+    <message>
+        <source>The content uses no custom tag.</source>
+        <translation>מליותא לא מפלחא אתא דמפלחנא.</translation>
+    </message>
+    <message>
+        <source>No scan yet. Scan now, or run ./console exp:customtag:scan --save.</source>
+        <translation>עדכיל לית בציא. בצא השא, או הרט ./console exp:customtag:scan --save.</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/customtag</name>
+    <message>
+        <source>The choices for the site were saved.</source>
+        <translation>גביתא דאתרא אתנטרי.</translation>
+    </message>
+    <message>
+        <source>Unknown library tag.</source>
+        <translation>אתא דארכא לא ידיעתא.</translation>
+    </message>
+    <message>
+        <source>With "No library tag" for the site no tag can be switched on alone. Choose the default set or every tag first.</source>
+        <translation>כד "לית אתא דארכא" לאתרא, לא משכחא אתא חדא לאתפעלו בלחודיה. גבי קדמאית כנשא עידיא או כל אתותא.</translation>
+    </message>
+    <message>
+        <source>%tag is switched on.</source>
+        <translation>%tag אתפעלת.</translation>
+    </message>
+    <message>
+        <source>%tag is switched off.</source>
+        <translation>%tag אתבטלת.</translation>
+    </message>
+    <message>
+        <source>The content was scanned: %attributes rich text attributes, %uses uses of custom tags.</source>
+        <translation>מליותא אתבציאת: %attributes דיליותא דכתיבתא עתירתא, %uses מפלחנא דאתותא דמפלחנא.</translation>
+    </message>
+    <message>
+        <source>The report could not be kept in %file.</source>
+        <translation>דוחא לא אשכח לאתנטרו ב %file.</translation>
+    </message>
+    <message>
+        <source>Usage</source>
+        <translation>משוחתא דמפלחנותא</translation>
+    </message>
+    <message>
+        <source>Choose a class attribute.</source>
+        <translation>גבי דיליותא דזנא.</translation>
+    </message>
+    <message>
+        <source>%tag is allowed in %attribute.</source>
+        <translation>%tag מפסא ב %attribute.</translation>
+    </message>
+    <message>
+        <source>%tag is no longer offered in %attribute.</source>
+        <translation>%tag לא תוב מתקרבא ב %attribute.</translation>
+    </message>
+    <message>
+        <source>The preset %id was removed.</source>
+        <translation>תוקנא קדמיא %id אשתקל.</translation>
+    </message>
+    <message>
+        <source>The preset %id was saved.</source>
+        <translation>תוקנא קדמיא %id אתנטר.</translation>
+    </message>
+    <message>
+        <source>Presets</source>
+        <translation>טויבא קדמיא</translation>
+    </message>
+    <message>
+        <source>Nothing was written: %reason</source>
+        <translation>לא אתכתב מדם: %reason</translation>
+    </message>
+    <message>
+        <source>The settings already said so; nothing was written.</source>
+        <translation>טויבא כבר אמרו הכן; לא אתכתב מדם.</translation>
+    </message>
+    <message>
+        <source>%done Written to %file.</source>
+        <translation>%done אתכתב ב %file.</translation>
+    </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>אתותא דילנאיתא</translation>
     </message>
 </context>
 </TS>

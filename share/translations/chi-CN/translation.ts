@@ -15571,6 +15571,14 @@ Note: The packages will not be uninstalled.</source>
         <source>Encryption</source>
         <translation>加密</translation>
     </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>自定义标签</translation>
+    </message>
+    <message>
+        <source>Browse, preview and switch the custom tags of rich text.</source>
+        <translation>浏览、预览并启用或停用富文本的自定义标签。</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>
@@ -88621,6 +88629,632 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>Your order %number was received. Its details are kept encrypted; read them after signing in: %url</source>
         <translation>您的订单 %number 已收到。其详情以加密方式保存；请登录后查看：%url</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/customtag</name>
+    <message>
+        <source>Switched on</source>
+        <translation>已启用</translation>
+    </message>
+    <message>
+        <source>Switched off</source>
+        <translation>已停用</translation>
+    </message>
+    <message>
+        <source>In the default set</source>
+        <translation>在默认集合中</translation>
+    </message>
+    <message>
+        <source>Used in content</source>
+        <translation>内容中已使用</translation>
+    </message>
+    <message>
+        <source>Not used</source>
+        <translation>未使用</translation>
+    </message>
+    <message>
+        <source>Every state</source>
+        <translation>所有状态</translation>
+    </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>自定义标签</translation>
+    </message>
+    <message>
+        <source>Presets</source>
+        <translation>预设</translation>
+    </message>
+    <message>
+        <source>A preset is a named set of attribute values of one tag, such as a warning callout. Editors find it next to the tag; the stored text keeps the tag and its values, so removing a preset changes no text.</source>
+        <translation>预设是某个标签的一组命名属性值，例如警告提示框。编辑人员可在标签旁找到它；保存的文本保留标签及其值，因此删除预设不会更改任何文本。</translation>
+    </message>
+    <message>
+        <source>Settings of</source>
+        <translation>设置范围：</translation>
+    </message>
+    <message>
+        <source>Every siteaccess (settings/override)</source>
+        <translation>所有站点访问（settings/override）</translation>
+    </message>
+    <message>
+        <source>Show</source>
+        <translation>显示</translation>
+    </message>
+    <message>
+        <source>Presets (%count)</source>
+        <translation>预设（%count）</translation>
+    </message>
+    <message>
+        <source>Only the tag %tag.</source>
+        <translation>仅标签 %tag 。</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>全部</translation>
+    </message>
+    <message>
+        <source>Preset</source>
+        <translation>预设</translation>
+    </message>
+    <message>
+        <source>Tag</source>
+        <translation>标签</translation>
+    </message>
+    <message>
+        <source>Values</source>
+        <translation>值</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>删除</translation>
+    </message>
+    <message>
+        <source>No preset yet.</source>
+        <translation>还没有预设。</translation>
+    </message>
+    <message>
+        <source>Add or replace a preset</source>
+        <translation>添加或替换预设</translation>
+    </message>
+    <message>
+        <source>Id</source>
+        <translation>标识符</translation>
+    </message>
+    <message>
+        <source>Lowercase letters, digits and underscores; an existing id is replaced.</source>
+        <translation>小写字母、数字和下划线；已存在的标识符将被替换。</translation>
+    </message>
+    <message>
+        <source>Label</source>
+        <translation>显示名称</translation>
+    </message>
+    <message>
+        <source>Description</source>
+        <translation>描述</translation>
+    </message>
+    <message>
+        <source>Attribute values</source>
+        <translation>属性值</translation>
+    </message>
+    <message>
+        <source>One name=value per line, for example variant=warning. Each value is checked against its attribute.</source>
+        <translation>每行一个 name=value ，例如 variant=warning 。每个值都会按其属性进行检查。</translation>
+    </message>
+    <message>
+        <source>Saved in content.ini of the chosen settings. You are asked to verify it is you before anything is written.</source>
+        <translation>保存到所选设置的 content.ini 中。写入任何内容之前，系统会要求您验证身份。</translation>
+    </message>
+    <message>
+        <source>Save the preset</source>
+        <translation>保存预设</translation>
+    </message>
+    <message>
+        <source>What was written</source>
+        <translation>写入的内容</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>开</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>关</translation>
+    </message>
+    <message>
+        <source>Live preview</source>
+        <translation>实时预览</translation>
+    </message>
+    <message>
+        <source>Rendered with the templates and style sheets of the siteaccess. Nothing is stored.</source>
+        <translation>使用该站点访问的模板和样式表呈现。不会保存任何内容。</translation>
+    </message>
+    <message>
+        <source>Design of</source>
+        <translation>设计：</translation>
+    </message>
+    <message>
+        <source>Yes</source>
+        <translation>是</translation>
+    </message>
+    <message>
+        <source>No</source>
+        <translation>否</translation>
+    </message>
+    <message>
+        <source>Text inside the tag</source>
+        <translation>标签内的文本</translation>
+    </message>
+    <message>
+        <source>Show the preview</source>
+        <translation>显示预览</translation>
+    </message>
+    <message>
+        <source>Preview in light mode</source>
+        <translation>浅色模式预览</translation>
+    </message>
+    <message>
+        <source>Light</source>
+        <translation>浅色</translation>
+    </message>
+    <message>
+        <source>Preview in dark mode</source>
+        <translation>深色模式预览</translation>
+    </message>
+    <message>
+        <source>Dark</source>
+        <translation>深色</translation>
+    </message>
+    <message>
+        <source>Definition</source>
+        <translation>定义</translation>
+    </message>
+    <message>
+        <source>Family</source>
+        <translation>系列</translation>
+    </message>
+    <message>
+        <source>Since</source>
+        <translation>起始版本</translation>
+    </message>
+    <message>
+        <source>Placement</source>
+        <translation>放置方式</translation>
+    </message>
+    <message>
+        <source>inline</source>
+        <translation>行内</translation>
+    </message>
+    <message>
+        <source>block</source>
+        <translation>块级</translation>
+    </message>
+    <message>
+        <source>contains: %contains</source>
+        <translation>包含： %contains</translation>
+    </message>
+    <message>
+        <source>Default set</source>
+        <translation>默认集合</translation>
+    </message>
+    <message>
+        <source>Outputs</source>
+        <translation>输出</translation>
+    </message>
+    <message>
+        <source>Also stored as</source>
+        <translation>也可存储为</translation>
+    </message>
+    <message>
+        <source>Consent facade</source>
+        <translation>同意占位界面</translation>
+    </message>
+    <message>
+        <source>Trusted</source>
+        <translation>受信任</translation>
+    </message>
+    <message>
+        <source>Writes raw HTML; storing it needs customtag/trusted.</source>
+        <translation>写入原始 HTML；保存它需要 customtag/trusted 权限。</translation>
+    </message>
+    <message>
+        <source>Attribute</source>
+        <translation>属性</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>类型</translation>
+    </message>
+    <message>
+        <source>Default</source>
+        <translation>默认</translation>
+    </message>
+    <message>
+        <source>required</source>
+        <translation>必填</translation>
+    </message>
+    <message>
+        <source>Switch on and off</source>
+        <translation>启用和停用</translation>
+    </message>
+    <message>
+        <source>Switch off for these settings</source>
+        <translation>对这些设置停用</translation>
+    </message>
+    <message>
+        <source>Switch on for these settings</source>
+        <translation>对这些设置启用</translation>
+    </message>
+    <message>
+        <source>Class attribute</source>
+        <translation>类属性</translation>
+    </message>
+    <message>
+        <source>allowed</source>
+        <translation>允许</translation>
+    </message>
+    <message>
+        <source>not offered</source>
+        <translation>未提供</translation>
+    </message>
+    <message>
+        <source>Allow here</source>
+        <translation>在此允许</translation>
+    </message>
+    <message>
+        <source>Do not offer here</source>
+        <translation>不在此提供</translation>
+    </message>
+    <message>
+        <source>A class attribute without a list is offered every tag of the site. Not offering a tag in it starts its list with the other tags the site offers.</source>
+        <translation>没有列表的类属性会提供站点的所有标签。若在其中不提供某个标签，其列表将以站点提供的其他标签开始。</translation>
+    </message>
+    <message>
+        <source>Written to content.ini of the chosen settings through the INI editor, after you verified it is you.</source>
+        <translation>在您验证身份后，通过 INI 编辑器写入所选设置的 content.ini 。</translation>
+    </message>
+    <message>
+        <source>Roles</source>
+        <translation>角色</translation>
+    </message>
+    <message>
+        <source>Editors are offered this tag only when one of their roles grants it.</source>
+        <translation>仅当编辑人员的某个角色授予此标签时，才向其提供。</translation>
+    </message>
+    <message>
+        <source>The roles do not decide which tags editors are offered (the choice for the site is off).</source>
+        <translation>角色不决定向编辑人员提供哪些标签（该站点的此选项已关闭）。</translation>
+    </message>
+    <message>
+        <source>Role</source>
+        <translation>角色</translation>
+    </message>
+    <message>
+        <source>Policy</source>
+        <translation>策略</translation>
+    </message>
+    <message>
+        <source>Grants this tag</source>
+        <translation>授予此标签</translation>
+    </message>
+    <message>
+        <source>Tag: %tags</source>
+        <translation>标签： %tags</translation>
+    </message>
+    <message>
+        <source>No role has a customtag policy.</source>
+        <translation>没有任何角色具有 customtag 策略。</translation>
+    </message>
+    <message>
+        <source>Roles and policies</source>
+        <translation>角色和策略</translation>
+    </message>
+    <message>
+        <source>No preset for this tag.</source>
+        <translation>此标签没有预设。</translation>
+    </message>
+    <message>
+        <source>Manage the presets</source>
+        <translation>管理预设</translation>
+    </message>
+    <message>
+        <source>Uses</source>
+        <translation>使用情况</translation>
+    </message>
+    <message>
+        <source>%count uses in %objects objects.</source>
+        <translation>在 %objects 个对象中使用 %count 次。</translation>
+    </message>
+    <message>
+        <source>Not used in the content of the last scan.</source>
+        <translation>上次扫描的内容中未使用。</translation>
+    </message>
+    <message>
+        <source>No usage scan yet.</source>
+        <translation>尚未进行使用情况扫描。</translation>
+    </message>
+    <message>
+        <source>Usage report</source>
+        <translation>使用情况报告</translation>
+    </message>
+    <message>
+        <source>Layout and text</source>
+        <translation>版式和文本</translation>
+    </message>
+    <message>
+        <source>Media</source>
+        <translation>媒体</translation>
+    </message>
+    <message>
+        <source>Data and content</source>
+        <translation>数据和内容</translation>
+    </message>
+    <message>
+        <source>Commerce and marketing</source>
+        <translation>商务和营销</translation>
+    </message>
+    <message>
+        <source>Other</source>
+        <translation>其他</translation>
+    </message>
+    <message>
+        <source>The library of custom tags editors insert into rich text. Switch a tag on or off for a siteaccess, a class attribute or a role; stored content always renders and stays editable.</source>
+        <translation>编辑人员插入富文本的自定义标签库。可针对站点访问、类属性或角色启用或停用标签；已保存的内容始终会呈现并保持可编辑。</translation>
+    </message>
+    <message>
+        <source>Usage</source>
+        <translation>使用情况</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>搜索</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>状态</translation>
+    </message>
+    <message>
+        <source>Filter</source>
+        <translation>筛选</translation>
+    </message>
+    <message>
+        <source>Families</source>
+        <translation>系列</translation>
+    </message>
+    <message>
+        <source>All (%count)</source>
+        <translation>全部（%count）</translation>
+    </message>
+    <message>
+        <source>%count tags, %on switched on</source>
+        <translation>%count 个标签，已启用 %on 个</translation>
+    </message>
+    <message>
+        <source>Uses from the scan of %date.</source>
+        <translation>使用次数来自 %date 的扫描。</translation>
+    </message>
+    <message>
+        <source>Kind</source>
+        <translation>种类</translation>
+    </message>
+    <message>
+        <source>Switch</source>
+        <translation>开关</translation>
+    </message>
+    <message>
+        <source>Also stored as %aliases</source>
+        <translation>也可存储为 %aliases</translation>
+    </message>
+    <message>
+        <source>default set</source>
+        <translation>默认集合</translation>
+    </message>
+    <message>
+        <source>trusted</source>
+        <translation>受信任</translation>
+    </message>
+    <message>
+        <source>consent</source>
+        <translation>同意</translation>
+    </message>
+    <message>
+        <source>script</source>
+        <translation>脚本</translation>
+    </message>
+    <message>
+        <source>Switch off</source>
+        <translation>停用</translation>
+    </message>
+    <message>
+        <source>Switch on</source>
+        <translation>启用</translation>
+    </message>
+    <message>
+        <source>No tag matches the filter.</source>
+        <translation>没有与筛选条件匹配的标签。</translation>
+    </message>
+    <message>
+        <source>This siteaccess has no library tag.</source>
+        <translation>此站点访问没有任何库标签。</translation>
+    </message>
+    <message>
+        <source>Choices for the site</source>
+        <translation>站点选项</translation>
+    </message>
+    <message>
+        <source>Library tags offered to editors</source>
+        <translation>向编辑人员提供的库标签</translation>
+    </message>
+    <message>
+        <source>The curated default set, with the tags switched on and off here</source>
+        <translation>精选的默认集合，以及在此启用和停用的标签</translation>
+    </message>
+    <message>
+        <source>Every library tag, but the tags switched off here</source>
+        <translation>所有库标签，但在此停用的标签除外</translation>
+    </message>
+    <message>
+        <source>No library tag</source>
+        <translation>不使用库标签</translation>
+    </message>
+    <message>
+        <source>Offer editors only the tags their roles grant (customtag/use)</source>
+        <translation>仅向编辑人员提供其角色授予的标签（customtag/use）</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>保存</translation>
+    </message>
+    <message>
+        <source>Which custom tags the published content uses. The scan reads the current version of every rich text and changes nothing.</source>
+        <translation>已发布内容使用了哪些自定义标签。扫描会读取每个富文本的当前版本，不做任何更改。</translation>
+    </message>
+    <message>
+        <source>Scan now</source>
+        <translation>立即扫描</translation>
+    </message>
+    <message>
+        <source>uses</source>
+        <translation>次使用</translation>
+    </message>
+    <message>
+        <source>tags used</source>
+        <translation>个标签被使用</translation>
+    </message>
+    <message>
+        <source>of %count rich texts</source>
+        <translation>共 %count 个富文本</translation>
+    </message>
+    <message>
+        <source>unknown</source>
+        <translation>未知</translation>
+    </message>
+    <message>
+        <source>used but switched off</source>
+        <translation>已使用但已停用</translation>
+    </message>
+    <message>
+        <source>Tags content.ini does not define</source>
+        <translation>content.ini 未定义的标签</translation>
+    </message>
+    <message>
+        <source>They render as plain text: an extension that was removed, or a name that changed. Add an alias or the definition. %names</source>
+        <translation>它们会呈现为纯文本：扩展已被删除，或名称已更改。请添加别名或定义。 %names</translation>
+    </message>
+    <message>
+        <source>Used but switched off</source>
+        <translation>已使用但已停用</translation>
+    </message>
+    <message>
+        <source>What is stored still renders and stays editable; editors are only no longer offered these tags for new content. %names</source>
+        <translation>已保存的内容仍会呈现并可编辑；只是不再向编辑人员提供这些标签用于新内容。 %names</translation>
+    </message>
+    <message>
+        <source>Tags</source>
+        <translation>标签</translation>
+    </message>
+    <message>
+        <source>Scanned %date.</source>
+        <translation>扫描时间： %date 。</translation>
+    </message>
+    <message>
+        <source>Objects</source>
+        <translation>对象</translation>
+    </message>
+    <message>
+        <source>alias of %tag</source>
+        <translation>%tag 的别名</translation>
+    </message>
+    <message>
+        <source>library</source>
+        <translation>库</translation>
+    </message>
+    <message>
+        <source>switched off</source>
+        <translation>已停用</translation>
+    </message>
+    <message>
+        <source>The content uses no custom tag.</source>
+        <translation>内容未使用任何自定义标签。</translation>
+    </message>
+    <message>
+        <source>No scan yet. Scan now, or run ./console exp:customtag:scan --save.</source>
+        <translation>尚未扫描。请立即扫描，或运行 ./console exp:customtag:scan --save 。</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/customtag</name>
+    <message>
+        <source>The choices for the site were saved.</source>
+        <translation>站点选项已保存。</translation>
+    </message>
+    <message>
+        <source>Unknown library tag.</source>
+        <translation>未知的库标签。</translation>
+    </message>
+    <message>
+        <source>With "No library tag" for the site no tag can be switched on alone. Choose the default set or every tag first.</source>
+        <translation>站点设置为“不使用库标签”时，无法单独启用标签。请先选择默认集合或全部标签。</translation>
+    </message>
+    <message>
+        <source>%tag is switched on.</source>
+        <translation>%tag 已启用。</translation>
+    </message>
+    <message>
+        <source>%tag is switched off.</source>
+        <translation>%tag 已停用。</translation>
+    </message>
+    <message>
+        <source>The content was scanned: %attributes rich text attributes, %uses uses of custom tags.</source>
+        <translation>内容已扫描：%attributes 个富文本属性，自定义标签使用 %uses 次。</translation>
+    </message>
+    <message>
+        <source>The report could not be kept in %file.</source>
+        <translation>无法将报告保存到 %file 。</translation>
+    </message>
+    <message>
+        <source>Usage</source>
+        <translation>使用情况</translation>
+    </message>
+    <message>
+        <source>Choose a class attribute.</source>
+        <translation>请选择一个类属性。</translation>
+    </message>
+    <message>
+        <source>%tag is allowed in %attribute.</source>
+        <translation>%tag 在 %attribute 中已允许。</translation>
+    </message>
+    <message>
+        <source>%tag is no longer offered in %attribute.</source>
+        <translation>%tag 不再在 %attribute 中提供。</translation>
+    </message>
+    <message>
+        <source>The preset %id was removed.</source>
+        <translation>预设 %id 已删除。</translation>
+    </message>
+    <message>
+        <source>The preset %id was saved.</source>
+        <translation>预设 %id 已保存。</translation>
+    </message>
+    <message>
+        <source>Presets</source>
+        <translation>预设</translation>
+    </message>
+    <message>
+        <source>Nothing was written: %reason</source>
+        <translation>未写入任何内容： %reason</translation>
+    </message>
+    <message>
+        <source>The settings already said so; nothing was written.</source>
+        <translation>设置原本就是如此；未写入任何内容。</translation>
+    </message>
+    <message>
+        <source>%done Written to %file.</source>
+        <translation>%done 已写入 %file 。</translation>
+    </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>自定义标签</translation>
     </message>
 </context>
 </TS>

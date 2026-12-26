@@ -242,6 +242,8 @@ class expI18nDraftTest extends PHPUnit\Framework\TestCase
         $this->assertStringContainsString( 'empty', $retry['2']['fix'] );
 
         $this->assertSame( array(), expI18nDraftEngineExpai::parse( 'no json', 2 ) );
+        // an answer that repeats the shape of the question
+        $this->assertSame( array( 0 => 'Preis', 1 => 'Name' ), expI18nDraftEngineExpai::parse( '{"1":{"source":"Price","translation":"Preis"},"2":"Name","3":{"x":"y"}}', 3 ) );
     }
 }
 

@@ -29,8 +29,8 @@ class Expcustomtagexport extends \Exponential\Runnable\Command
                                                "output has no timestamp: the same library always gives the same bytes.\n" .
                                                "\n" .
                                                "./console exp:customtag:export --output=manifest.json\n" .
-                                               "./console exp:customtag:export --labels --output=share/customtags/manifest.json\n" .
-                                               "./console exp:customtag:export --check=share/customtags/manifest.json --labels\n" .
+                                               "./console exp:customtag:export --output=share/customtags/manifest.json\n" .
+                                               "./console exp:customtag:export --check=share/customtags/manifest.json\n" .
                                                "\n" .
                                                "Exit code: 0 written (or --check: current); 1 not written (or --check: out of date); 2 wrong options.",
                               'use-session' => false,

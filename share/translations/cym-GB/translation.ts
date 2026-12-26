@@ -15573,6 +15573,14 @@ Sylwer: ni fydd y pecynnau'n cael eu dadosod.</translation>
         <source>Encryption</source>
         <translation>Amgryptio</translation>
     </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Tagiau personol</translation>
+    </message>
+    <message>
+        <source>Browse, preview and switch the custom tags of rich text.</source>
+        <translation>Porwch drwy dagiau personol testun cyfoethog, rhagolygwch nhw a'u troi ymlaen neu eu diffodd.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>
@@ -88623,6 +88631,632 @@ Bydd angen i chi newid dosbarth y nod gan ddefnyddio'r swyddogaeth cyfnewid.</tr
     <message>
         <source>Your order %number was received. Its details are kept encrypted; read them after signing in: %url</source>
         <translation>Derbyniwyd eich archeb %number. Cedwir ei manylion wedi'u hamgryptio; darllenwch nhw ar ôl mewngofnodi: %url</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/customtag</name>
+    <message>
+        <source>Switched on</source>
+        <translation>Wedi'i droi ymlaen</translation>
+    </message>
+    <message>
+        <source>Switched off</source>
+        <translation>Wedi'i ddiffodd</translation>
+    </message>
+    <message>
+        <source>In the default set</source>
+        <translation>Yn y set ragosodedig</translation>
+    </message>
+    <message>
+        <source>Used in content</source>
+        <translation>Wedi'i ddefnyddio yn y cynnwys</translation>
+    </message>
+    <message>
+        <source>Not used</source>
+        <translation>Heb ei ddefnyddio</translation>
+    </message>
+    <message>
+        <source>Every state</source>
+        <translation>Pob cyflwr</translation>
+    </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Tagiau personol</translation>
+    </message>
+    <message>
+        <source>Presets</source>
+        <translation>Rhagosodiadau</translation>
+    </message>
+    <message>
+        <source>A preset is a named set of attribute values of one tag, such as a warning callout. Editors find it next to the tag; the stored text keeps the tag and its values, so removing a preset changes no text.</source>
+        <translation>Set wedi'i henwi o werthoedd priodoledd un tag yw rhagosodiad, fel blwch rhybudd. Mae golygyddion yn dod o hyd iddo wrth ymyl y tag; mae'r testun a gadwyd yn cadw'r tag a'i werthoedd, felly nid yw tynnu rhagosodiad yn newid unrhyw destun.</translation>
+    </message>
+    <message>
+        <source>Settings of</source>
+        <translation>Gosodiadau ar gyfer</translation>
+    </message>
+    <message>
+        <source>Every siteaccess (settings/override)</source>
+        <translation>Pob mynediad i'r wefan (settings/override)</translation>
+    </message>
+    <message>
+        <source>Show</source>
+        <translation>Dangos</translation>
+    </message>
+    <message>
+        <source>Presets (%count)</source>
+        <translation>Rhagosodiadau (%count)</translation>
+    </message>
+    <message>
+        <source>Only the tag %tag.</source>
+        <translation>Y tag %tag yn unig.</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Pob un</translation>
+    </message>
+    <message>
+        <source>Preset</source>
+        <translation>Rhagosodiad</translation>
+    </message>
+    <message>
+        <source>Tag</source>
+        <translation>Tag</translation>
+    </message>
+    <message>
+        <source>Values</source>
+        <translation>Gwerthoedd</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Tynnu</translation>
+    </message>
+    <message>
+        <source>No preset yet.</source>
+        <translation>Dim rhagosodiad eto.</translation>
+    </message>
+    <message>
+        <source>Add or replace a preset</source>
+        <translation>Ychwanegu neu amnewid rhagosodiad</translation>
+    </message>
+    <message>
+        <source>Id</source>
+        <translation>ID</translation>
+    </message>
+    <message>
+        <source>Lowercase letters, digits and underscores; an existing id is replaced.</source>
+        <translation>Llythrennau bach, digidau a thanlinellau; caiff id sy'n bodoli ei amnewid.</translation>
+    </message>
+    <message>
+        <source>Label</source>
+        <translation>Label</translation>
+    </message>
+    <message>
+        <source>Description</source>
+        <translation>Disgrifiad</translation>
+    </message>
+    <message>
+        <source>Attribute values</source>
+        <translation>Gwerthoedd priodoledd</translation>
+    </message>
+    <message>
+        <source>One name=value per line, for example variant=warning. Each value is checked against its attribute.</source>
+        <translation>Un name=value fesul llinell, er enghraifft variant=warning. Caiff pob gwerth ei wirio yn erbyn ei briodoledd.</translation>
+    </message>
+    <message>
+        <source>Saved in content.ini of the chosen settings. You are asked to verify it is you before anything is written.</source>
+        <translation>Cedwir yn content.ini y gosodiadau a ddewiswyd. Gofynnir i chi wirio mai chi sydd yno cyn ysgrifennu dim.</translation>
+    </message>
+    <message>
+        <source>Save the preset</source>
+        <translation>Cadw'r rhagosodiad</translation>
+    </message>
+    <message>
+        <source>What was written</source>
+        <translation>Yr hyn a ysgrifennwyd</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>Ymlaen</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>Wedi diffodd</translation>
+    </message>
+    <message>
+        <source>Live preview</source>
+        <translation>Rhagolwg byw</translation>
+    </message>
+    <message>
+        <source>Rendered with the templates and style sheets of the siteaccess. Nothing is stored.</source>
+        <translation>Wedi'i rendro â thempledi a thaflenni arddull mynediad y wefan. Ni chedwir dim.</translation>
+    </message>
+    <message>
+        <source>Design of</source>
+        <translation>Dyluniad</translation>
+    </message>
+    <message>
+        <source>Yes</source>
+        <translation>Ie</translation>
+    </message>
+    <message>
+        <source>No</source>
+        <translation>Na</translation>
+    </message>
+    <message>
+        <source>Text inside the tag</source>
+        <translation>Testun y tu mewn i'r tag</translation>
+    </message>
+    <message>
+        <source>Show the preview</source>
+        <translation>Dangos y rhagolwg</translation>
+    </message>
+    <message>
+        <source>Preview in light mode</source>
+        <translation>Rhagolwg yn y modd golau</translation>
+    </message>
+    <message>
+        <source>Light</source>
+        <translation>Golau</translation>
+    </message>
+    <message>
+        <source>Preview in dark mode</source>
+        <translation>Rhagolwg yn y modd tywyll</translation>
+    </message>
+    <message>
+        <source>Dark</source>
+        <translation>Tywyll</translation>
+    </message>
+    <message>
+        <source>Definition</source>
+        <translation>Diffiniad</translation>
+    </message>
+    <message>
+        <source>Family</source>
+        <translation>Teulu</translation>
+    </message>
+    <message>
+        <source>Since</source>
+        <translation>Ers</translation>
+    </message>
+    <message>
+        <source>Placement</source>
+        <translation>Lleoliad</translation>
+    </message>
+    <message>
+        <source>inline</source>
+        <translation>mewnlin</translation>
+    </message>
+    <message>
+        <source>block</source>
+        <translation>bloc</translation>
+    </message>
+    <message>
+        <source>contains: %contains</source>
+        <translation>yn cynnwys: %contains</translation>
+    </message>
+    <message>
+        <source>Default set</source>
+        <translation>Set ragosodedig</translation>
+    </message>
+    <message>
+        <source>Outputs</source>
+        <translation>Allbynnau</translation>
+    </message>
+    <message>
+        <source>Also stored as</source>
+        <translation>Hefyd wedi'i storio fel</translation>
+    </message>
+    <message>
+        <source>Consent facade</source>
+        <translation>Ffasâd caniatâd</translation>
+    </message>
+    <message>
+        <source>Trusted</source>
+        <translation>Dibynadwy</translation>
+    </message>
+    <message>
+        <source>Writes raw HTML; storing it needs customtag/trusted.</source>
+        <translation>Yn ysgrifennu HTML crai; mae angen customtag/trusted i'w gadw.</translation>
+    </message>
+    <message>
+        <source>Attribute</source>
+        <translation>Priodoledd</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>Math</translation>
+    </message>
+    <message>
+        <source>Default</source>
+        <translation>Rhagosodedig</translation>
+    </message>
+    <message>
+        <source>required</source>
+        <translation>gofynnol</translation>
+    </message>
+    <message>
+        <source>Switch on and off</source>
+        <translation>Troi ymlaen a diffodd</translation>
+    </message>
+    <message>
+        <source>Switch off for these settings</source>
+        <translation>Diffodd ar gyfer y gosodiadau hyn</translation>
+    </message>
+    <message>
+        <source>Switch on for these settings</source>
+        <translation>Troi ymlaen ar gyfer y gosodiadau hyn</translation>
+    </message>
+    <message>
+        <source>Class attribute</source>
+        <translation>Priodoledd dosbarth</translation>
+    </message>
+    <message>
+        <source>allowed</source>
+        <translation>caniateir</translation>
+    </message>
+    <message>
+        <source>not offered</source>
+        <translation>ni chynigir</translation>
+    </message>
+    <message>
+        <source>Allow here</source>
+        <translation>Caniatáu yma</translation>
+    </message>
+    <message>
+        <source>Do not offer here</source>
+        <translation>Peidio â chynnig yma</translation>
+    </message>
+    <message>
+        <source>A class attribute without a list is offered every tag of the site. Not offering a tag in it starts its list with the other tags the site offers.</source>
+        <translation>Cynigir pob tag ar y safle i briodoledd dosbarth heb restr. Mae peidio â chynnig tag ynddi yn dechrau ei rhestr gyda'r tagiau eraill y mae'r safle yn eu cynnig.</translation>
+    </message>
+    <message>
+        <source>Written to content.ini of the chosen settings through the INI editor, after you verified it is you.</source>
+        <translation>Wedi'i ysgrifennu i content.ini y gosodiadau a ddewiswyd drwy'r golygydd INI, ar ôl i chi wirio mai chi sydd yno.</translation>
+    </message>
+    <message>
+        <source>Roles</source>
+        <translation>Rolau</translation>
+    </message>
+    <message>
+        <source>Editors are offered this tag only when one of their roles grants it.</source>
+        <translation>Dim ond pan fydd un o'u rolau yn ei ganiatáu y cynigir y tag hwn i olygyddion.</translation>
+    </message>
+    <message>
+        <source>The roles do not decide which tags editors are offered (the choice for the site is off).</source>
+        <translation>Nid yw'r rolau yn penderfynu pa dagiau a gynigir i olygyddion (mae'r dewis ar gyfer y safle wedi'i ddiffodd).</translation>
+    </message>
+    <message>
+        <source>Role</source>
+        <translation>Rôl</translation>
+    </message>
+    <message>
+        <source>Policy</source>
+        <translation>Polisi</translation>
+    </message>
+    <message>
+        <source>Grants this tag</source>
+        <translation>Yn caniatáu'r tag hwn</translation>
+    </message>
+    <message>
+        <source>No role has a customtag policy.</source>
+        <translation>Nid oes gan unrhyw rôl bolisi customtag.</translation>
+    </message>
+    <message>
+        <source>Roles and policies</source>
+        <translation>Rolau a pholisïau</translation>
+    </message>
+    <message>
+        <source>No preset for this tag.</source>
+        <translation>Dim rhagosodiad ar gyfer y tag hwn.</translation>
+    </message>
+    <message>
+        <source>Manage the presets</source>
+        <translation>Rheoli'r rhagosodiadau</translation>
+    </message>
+    <message>
+        <source>Uses</source>
+        <translation>Defnyddiau</translation>
+    </message>
+    <message>
+        <source>%count uses in %objects objects.</source>
+        <translation>%count defnydd mewn %objects gwrthrych.</translation>
+    </message>
+    <message>
+        <source>Not used in the content of the last scan.</source>
+        <translation>Heb ei ddefnyddio yng nghynnwys y sgan diwethaf.</translation>
+    </message>
+    <message>
+        <source>No usage scan yet.</source>
+        <translation>Dim sgan defnydd eto.</translation>
+    </message>
+    <message>
+        <source>Usage report</source>
+        <translation>Adroddiad defnydd</translation>
+    </message>
+    <message>
+        <source>Layout and text</source>
+        <translation>Cynllun a thestun</translation>
+    </message>
+    <message>
+        <source>Media</source>
+        <translation>Cyfryngau</translation>
+    </message>
+    <message>
+        <source>Data and content</source>
+        <translation>Data a chynnwys</translation>
+    </message>
+    <message>
+        <source>Commerce and marketing</source>
+        <translation>Masnach a marchnata</translation>
+    </message>
+    <message>
+        <source>Other</source>
+        <translation>Arall</translation>
+    </message>
+    <message>
+        <source>The library of custom tags editors insert into rich text. Switch a tag on or off for a siteaccess, a class attribute or a role; stored content always renders and stays editable.</source>
+        <translation>Llyfrgell y tagiau personol y mae golygyddion yn eu mewnosod mewn testun cyfoethog. Trowch dag ymlaen neu ei ddiffodd ar gyfer mynediad i'r wefan, priodoledd dosbarth neu rôl; mae cynnwys a gadwyd bob amser yn rendro ac yn aros yn olygadwy.</translation>
+    </message>
+    <message>
+        <source>Usage</source>
+        <translation>Defnydd</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Chwilio</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Cyflwr</translation>
+    </message>
+    <message>
+        <source>Filter</source>
+        <translation>Hidlo</translation>
+    </message>
+    <message>
+        <source>Families</source>
+        <translation>Teuluoedd</translation>
+    </message>
+    <message>
+        <source>All (%count)</source>
+        <translation>Pob un (%count)</translation>
+    </message>
+    <message>
+        <source>%count tags, %on switched on</source>
+        <translation>%count tag, %on wedi'u troi ymlaen</translation>
+    </message>
+    <message>
+        <source>Uses from the scan of %date.</source>
+        <translation>Defnyddiau o sgan %date.</translation>
+    </message>
+    <message>
+        <source>Kind</source>
+        <translation>Math o beth</translation>
+    </message>
+    <message>
+        <source>Switch</source>
+        <translation>Switsh</translation>
+    </message>
+    <message>
+        <source>Also stored as %aliases</source>
+        <translation>Hefyd wedi'i storio fel %aliases</translation>
+    </message>
+    <message>
+        <source>default set</source>
+        <translation>set ragosodedig</translation>
+    </message>
+    <message>
+        <source>trusted</source>
+        <translation>dibynadwy</translation>
+    </message>
+    <message>
+        <source>consent</source>
+        <translation>caniatâd</translation>
+    </message>
+    <message>
+        <source>script</source>
+        <translation>sgript</translation>
+    </message>
+    <message>
+        <source>Switch off</source>
+        <translation>Diffodd</translation>
+    </message>
+    <message>
+        <source>Switch on</source>
+        <translation>Troi ymlaen</translation>
+    </message>
+    <message>
+        <source>No tag matches the filter.</source>
+        <translation>Nid oes tag sy'n cyfateb i'r hidlydd.</translation>
+    </message>
+    <message>
+        <source>This siteaccess has no library tag.</source>
+        <translation>Nid oes tag llyfrgell gan y mynediad hwn i'r wefan.</translation>
+    </message>
+    <message>
+        <source>Choices for the site</source>
+        <translation>Dewisiadau ar gyfer y safle</translation>
+    </message>
+    <message>
+        <source>Library tags offered to editors</source>
+        <translation>Tagiau llyfrgell a gynigir i olygyddion</translation>
+    </message>
+    <message>
+        <source>The curated default set, with the tags switched on and off here</source>
+        <translation>Y set ragosodedig wedi'i churadu, gyda'r tagiau a drowyd ymlaen a'u diffodd yma</translation>
+    </message>
+    <message>
+        <source>Every library tag, but the tags switched off here</source>
+        <translation>Pob tag llyfrgell, ac eithrio'r tagiau a ddiffoddwyd yma</translation>
+    </message>
+    <message>
+        <source>No library tag</source>
+        <translation>Dim tag llyfrgell</translation>
+    </message>
+    <message>
+        <source>Offer editors only the tags their roles grant (customtag/use)</source>
+        <translation>Cynnig i olygyddion y tagiau y mae eu rolau yn eu caniatáu yn unig (customtag/use)</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Cadw</translation>
+    </message>
+    <message>
+        <source>Which custom tags the published content uses. The scan reads the current version of every rich text and changes nothing.</source>
+        <translation>Pa dagiau personol y mae'r cynnwys cyhoeddedig yn eu defnyddio. Mae'r sgan yn darllen fersiwn gyfredol pob testun cyfoethog ac nid yw'n newid dim.</translation>
+    </message>
+    <message>
+        <source>Scan now</source>
+        <translation>Sganio nawr</translation>
+    </message>
+    <message>
+        <source>uses</source>
+        <translation>defnydd</translation>
+    </message>
+    <message>
+        <source>tags used</source>
+        <translation>tag a ddefnyddir</translation>
+    </message>
+    <message>
+        <source>of %count rich texts</source>
+        <translation>o %count testun cyfoethog</translation>
+    </message>
+    <message>
+        <source>unknown</source>
+        <translation>anhysbys</translation>
+    </message>
+    <message>
+        <source>used but switched off</source>
+        <translation>yn cael ei ddefnyddio ond wedi'i ddiffodd</translation>
+    </message>
+    <message>
+        <source>Tags content.ini does not define</source>
+        <translation>Tagiau nad yw content.ini yn eu diffinio</translation>
+    </message>
+    <message>
+        <source>They render as plain text: an extension that was removed, or a name that changed. Add an alias or the definition. %names</source>
+        <translation>Maent yn rendro fel testun plaen: estyniad a dynnwyd, neu enw a newidiodd. Ychwanegwch alias neu'r diffiniad. %names</translation>
+    </message>
+    <message>
+        <source>Used but switched off</source>
+        <translation>Yn cael eu defnyddio ond wedi'u diffodd</translation>
+    </message>
+    <message>
+        <source>What is stored still renders and stays editable; editors are only no longer offered these tags for new content. %names</source>
+        <translation>Mae'r hyn a gadwyd yn dal i rendro ac yn aros yn olygadwy; nid yw'r tagiau hyn yn cael eu cynnig mwyach i olygyddion ar gyfer cynnwys newydd. %names</translation>
+    </message>
+    <message>
+        <source>Tags</source>
+        <translation>Tagiau</translation>
+    </message>
+    <message>
+        <source>Scanned %date.</source>
+        <translation>Sganiwyd %date.</translation>
+    </message>
+    <message>
+        <source>Objects</source>
+        <translation>Gwrthrychau</translation>
+    </message>
+    <message>
+        <source>alias of %tag</source>
+        <translation>alias o %tag</translation>
+    </message>
+    <message>
+        <source>library</source>
+        <translation>llyfrgell</translation>
+    </message>
+    <message>
+        <source>switched off</source>
+        <translation>wedi'i ddiffodd</translation>
+    </message>
+    <message>
+        <source>The content uses no custom tag.</source>
+        <translation>Nid yw'r cynnwys yn defnyddio unrhyw dag personol.</translation>
+    </message>
+    <message>
+        <source>No scan yet. Scan now, or run ./console exp:customtag:scan --save.</source>
+        <translation>Dim sgan eto. Sganiwch nawr, neu rhedwch ./console exp:customtag:scan --save.</translation>
+    </message>
+    <message>
+        <source>Tag: %tags</source>
+        <translation>Tag: %tags</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/customtag</name>
+    <message>
+        <source>The choices for the site were saved.</source>
+        <translation>Cadwyd y dewisiadau ar gyfer y safle.</translation>
+    </message>
+    <message>
+        <source>Unknown library tag.</source>
+        <translation>Tag llyfrgell anhysbys.</translation>
+    </message>
+    <message>
+        <source>With "No library tag" for the site no tag can be switched on alone. Choose the default set or every tag first.</source>
+        <translation>Gyda "Dim tag llyfrgell" ar gyfer y safle ni ellir troi un tag ymlaen ar ei ben ei hun. Dewiswch y set ragosodedig neu bob tag yn gyntaf.</translation>
+    </message>
+    <message>
+        <source>%tag is switched on.</source>
+        <translation>Mae %tag wedi'i droi ymlaen.</translation>
+    </message>
+    <message>
+        <source>%tag is switched off.</source>
+        <translation>Mae %tag wedi'i ddiffodd.</translation>
+    </message>
+    <message>
+        <source>The content was scanned: %attributes rich text attributes, %uses uses of custom tags.</source>
+        <translation>Sganiwyd y cynnwys: %attributes priodoledd testun cyfoethog, %uses defnydd o dagiau personol.</translation>
+    </message>
+    <message>
+        <source>The report could not be kept in %file.</source>
+        <translation>Nid oedd modd cadw'r adroddiad yn %file.</translation>
+    </message>
+    <message>
+        <source>Usage</source>
+        <translation>Defnydd</translation>
+    </message>
+    <message>
+        <source>Choose a class attribute.</source>
+        <translation>Dewiswch briodoledd dosbarth.</translation>
+    </message>
+    <message>
+        <source>%tag is allowed in %attribute.</source>
+        <translation>Caniateir %tag yn %attribute.</translation>
+    </message>
+    <message>
+        <source>%tag is no longer offered in %attribute.</source>
+        <translation>Ni chynigir %tag yn %attribute mwyach.</translation>
+    </message>
+    <message>
+        <source>The preset %id was removed.</source>
+        <translation>Tynnwyd y rhagosodiad %id.</translation>
+    </message>
+    <message>
+        <source>The preset %id was saved.</source>
+        <translation>Cadwyd y rhagosodiad %id.</translation>
+    </message>
+    <message>
+        <source>Presets</source>
+        <translation>Rhagosodiadau</translation>
+    </message>
+    <message>
+        <source>Nothing was written: %reason</source>
+        <translation>Ni ysgrifennwyd dim: %reason</translation>
+    </message>
+    <message>
+        <source>The settings already said so; nothing was written.</source>
+        <translation>Roedd y gosodiadau eisoes yn dweud hynny; ni ysgrifennwyd dim.</translation>
+    </message>
+    <message>
+        <source>%done Written to %file.</source>
+        <translation>%done Ysgrifennwyd i %file.</translation>
+    </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Tagiau personol</translation>
     </message>
 </context>
 </TS>

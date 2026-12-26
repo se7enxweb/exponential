@@ -15512,6 +15512,14 @@ Poznámka: Balíky sa neodinštalujú.</translation>
         <source>Encryption</source>
         <translation>Šifrovanie</translation>
     </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Vlastné značky</translation>
+    </message>
+    <message>
+        <source>Browse, preview and switch the custom tags of rich text.</source>
+        <translation>Prehliadajte vlastné značky formátovaného textu, zobrazujte ich náhľad a zapínajte alebo vypínajte ich.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>
@@ -88653,6 +88661,632 @@ Triedu uzla budete musieť zmeniť pomocou funkcie výmeny.</translation>
     <message>
         <source>Your order %number was received. Its details are kept encrypted; read them after signing in: %url</source>
         <translation>Vaša objednávka %number bola prijatá. Jej podrobnosti sú uložené šifrovane; prečítajte si ich po prihlásení: %url</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/customtag</name>
+    <message>
+        <source>Switched on</source>
+        <translation>Zapnuté</translation>
+    </message>
+    <message>
+        <source>Switched off</source>
+        <translation>Vypnuté</translation>
+    </message>
+    <message>
+        <source>In the default set</source>
+        <translation>V predvolenej sade</translation>
+    </message>
+    <message>
+        <source>Used in content</source>
+        <translation>Použité v obsahu</translation>
+    </message>
+    <message>
+        <source>Not used</source>
+        <translation>Nepoužité</translation>
+    </message>
+    <message>
+        <source>Every state</source>
+        <translation>Všetky stavy</translation>
+    </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Vlastné značky</translation>
+    </message>
+    <message>
+        <source>Presets</source>
+        <translation>Predvoľby</translation>
+    </message>
+    <message>
+        <source>A preset is a named set of attribute values of one tag, such as a warning callout. Editors find it next to the tag; the stored text keeps the tag and its values, so removing a preset changes no text.</source>
+        <translation>Predvoľba je pomenovaná sada hodnôt atribútov jednej značky, napríklad rámček s upozornením. Redaktori ju nájdu pri značke; uložený text si ponecháva značku a jej hodnoty, takže odstránenie predvoľby nezmení žiadny text.</translation>
+    </message>
+    <message>
+        <source>Settings of</source>
+        <translation>Nastavenia pre</translation>
+    </message>
+    <message>
+        <source>Every siteaccess (settings/override)</source>
+        <translation>Všetky prístupy k lokalite (settings/override)</translation>
+    </message>
+    <message>
+        <source>Show</source>
+        <translation>Zobraziť</translation>
+    </message>
+    <message>
+        <source>Presets (%count)</source>
+        <translation>Predvoľby (%count)</translation>
+    </message>
+    <message>
+        <source>Only the tag %tag.</source>
+        <translation>Iba značka %tag.</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Všetko</translation>
+    </message>
+    <message>
+        <source>Preset</source>
+        <translation>Predvoľba</translation>
+    </message>
+    <message>
+        <source>Tag</source>
+        <translation>Značka</translation>
+    </message>
+    <message>
+        <source>Values</source>
+        <translation>Hodnoty</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Odstrániť</translation>
+    </message>
+    <message>
+        <source>No preset yet.</source>
+        <translation>Zatiaľ žiadna predvoľba.</translation>
+    </message>
+    <message>
+        <source>Add or replace a preset</source>
+        <translation>Pridať alebo nahradiť predvoľbu</translation>
+    </message>
+    <message>
+        <source>Id</source>
+        <translation>ID</translation>
+    </message>
+    <message>
+        <source>Lowercase letters, digits and underscores; an existing id is replaced.</source>
+        <translation>Malé písmená, číslice a podčiarkovníky; existujúci identifikátor sa nahradí.</translation>
+    </message>
+    <message>
+        <source>Label</source>
+        <translation>Označenie</translation>
+    </message>
+    <message>
+        <source>Description</source>
+        <translation>Popis</translation>
+    </message>
+    <message>
+        <source>Attribute values</source>
+        <translation>Hodnoty atribútov</translation>
+    </message>
+    <message>
+        <source>One name=value per line, for example variant=warning. Each value is checked against its attribute.</source>
+        <translation>Jeden pár name=value na riadok, napríklad variant=warning. Každá hodnota sa overí voči svojmu atribútu.</translation>
+    </message>
+    <message>
+        <source>Saved in content.ini of the chosen settings. You are asked to verify it is you before anything is written.</source>
+        <translation>Uloží sa do content.ini zvolených nastavení. Pred akýmkoľvek zápisom budete požiadaní o overenie, že ste to vy.</translation>
+    </message>
+    <message>
+        <source>Save the preset</source>
+        <translation>Uložiť predvoľbu</translation>
+    </message>
+    <message>
+        <source>What was written</source>
+        <translation>Čo bolo zapísané</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>Zap.</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>Vyp.</translation>
+    </message>
+    <message>
+        <source>Live preview</source>
+        <translation>Živá ukážka</translation>
+    </message>
+    <message>
+        <source>Rendered with the templates and style sheets of the siteaccess. Nothing is stored.</source>
+        <translation>Vykreslené šablónami a štýlmi prístupu k lokalite. Nič sa neukladá.</translation>
+    </message>
+    <message>
+        <source>Design of</source>
+        <translation>Vzhľad pre</translation>
+    </message>
+    <message>
+        <source>Yes</source>
+        <translation>Áno</translation>
+    </message>
+    <message>
+        <source>No</source>
+        <translation>Nie</translation>
+    </message>
+    <message>
+        <source>Text inside the tag</source>
+        <translation>Text vnútri značky</translation>
+    </message>
+    <message>
+        <source>Show the preview</source>
+        <translation>Zobraziť ukážku</translation>
+    </message>
+    <message>
+        <source>Preview in light mode</source>
+        <translation>Ukážka v svetlom režime</translation>
+    </message>
+    <message>
+        <source>Light</source>
+        <translation>Svetlý</translation>
+    </message>
+    <message>
+        <source>Preview in dark mode</source>
+        <translation>Ukážka v tmavom režime</translation>
+    </message>
+    <message>
+        <source>Dark</source>
+        <translation>Tmavý</translation>
+    </message>
+    <message>
+        <source>Definition</source>
+        <translation>Definícia</translation>
+    </message>
+    <message>
+        <source>Family</source>
+        <translation>Rodina</translation>
+    </message>
+    <message>
+        <source>Since</source>
+        <translation>Od</translation>
+    </message>
+    <message>
+        <source>Placement</source>
+        <translation>Umiestnenie</translation>
+    </message>
+    <message>
+        <source>inline</source>
+        <translation>v riadku</translation>
+    </message>
+    <message>
+        <source>block</source>
+        <translation>blok</translation>
+    </message>
+    <message>
+        <source>contains: %contains</source>
+        <translation>obsahuje: %contains</translation>
+    </message>
+    <message>
+        <source>Default set</source>
+        <translation>Predvolená sada</translation>
+    </message>
+    <message>
+        <source>Outputs</source>
+        <translation>Výstupy</translation>
+    </message>
+    <message>
+        <source>Also stored as</source>
+        <translation>Ukladá sa aj ako</translation>
+    </message>
+    <message>
+        <source>Consent facade</source>
+        <translation>Zástupný prvok so súhlasom</translation>
+    </message>
+    <message>
+        <source>Trusted</source>
+        <translation>Dôveryhodná</translation>
+    </message>
+    <message>
+        <source>Writes raw HTML; storing it needs customtag/trusted.</source>
+        <translation>Zapisuje surové HTML; na jeho uloženie je potrebné customtag/trusted.</translation>
+    </message>
+    <message>
+        <source>Attribute</source>
+        <translation>Atribút</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>Typ</translation>
+    </message>
+    <message>
+        <source>Default</source>
+        <translation>Predvolené</translation>
+    </message>
+    <message>
+        <source>required</source>
+        <translation>povinné</translation>
+    </message>
+    <message>
+        <source>Switch on and off</source>
+        <translation>Zapnutie a vypnutie</translation>
+    </message>
+    <message>
+        <source>Switch off for these settings</source>
+        <translation>Vypnúť pre tieto nastavenia</translation>
+    </message>
+    <message>
+        <source>Switch on for these settings</source>
+        <translation>Zapnúť pre tieto nastavenia</translation>
+    </message>
+    <message>
+        <source>Class attribute</source>
+        <translation>Atribút triedy</translation>
+    </message>
+    <message>
+        <source>allowed</source>
+        <translation>povolená</translation>
+    </message>
+    <message>
+        <source>not offered</source>
+        <translation>neponúka sa</translation>
+    </message>
+    <message>
+        <source>Allow here</source>
+        <translation>Povoliť tu</translation>
+    </message>
+    <message>
+        <source>Do not offer here</source>
+        <translation>Tu neponúkať</translation>
+    </message>
+    <message>
+        <source>A class attribute without a list is offered every tag of the site. Not offering a tag in it starts its list with the other tags the site offers.</source>
+        <translation>Atribútu triedy bez zoznamu sa ponúkajú všetky značky lokality. Ak v ňom niektorú značku neponúknete, jeho zoznam sa začne ostatnými značkami, ktoré lokalita ponúka.</translation>
+    </message>
+    <message>
+        <source>Written to content.ini of the chosen settings through the INI editor, after you verified it is you.</source>
+        <translation>Zapísané do content.ini zvolených nastavení cez editor INI po overení, že ste to vy.</translation>
+    </message>
+    <message>
+        <source>Roles</source>
+        <translation>Roly</translation>
+    </message>
+    <message>
+        <source>Editors are offered this tag only when one of their roles grants it.</source>
+        <translation>Redaktorom sa táto značka ponúka iba vtedy, keď im ju udeľuje niektorá z ich rolí.</translation>
+    </message>
+    <message>
+        <source>The roles do not decide which tags editors are offered (the choice for the site is off).</source>
+        <translation>Roly nerozhodujú o tom, ktoré značky sa redaktorom ponúkajú (voľba pre lokalitu je vypnutá).</translation>
+    </message>
+    <message>
+        <source>Role</source>
+        <translation>Rola</translation>
+    </message>
+    <message>
+        <source>Policy</source>
+        <translation>Politika</translation>
+    </message>
+    <message>
+        <source>Grants this tag</source>
+        <translation>Udeľuje túto značku</translation>
+    </message>
+    <message>
+        <source>Tag: %tags</source>
+        <translation>Značka: %tags</translation>
+    </message>
+    <message>
+        <source>No role has a customtag policy.</source>
+        <translation>Žiadna rola nemá politiku customtag.</translation>
+    </message>
+    <message>
+        <source>Roles and policies</source>
+        <translation>Roly a politiky</translation>
+    </message>
+    <message>
+        <source>No preset for this tag.</source>
+        <translation>Pre túto značku nie je predvoľba.</translation>
+    </message>
+    <message>
+        <source>Manage the presets</source>
+        <translation>Spravovať predvoľby</translation>
+    </message>
+    <message>
+        <source>Uses</source>
+        <translation>Použitia</translation>
+    </message>
+    <message>
+        <source>%count uses in %objects objects.</source>
+        <translation>%count použití v %objects objektoch.</translation>
+    </message>
+    <message>
+        <source>Not used in the content of the last scan.</source>
+        <translation>V obsahu pri poslednom skenovaní sa nepoužíva.</translation>
+    </message>
+    <message>
+        <source>No usage scan yet.</source>
+        <translation>Zatiaľ neprebehlo skenovanie použitia.</translation>
+    </message>
+    <message>
+        <source>Usage report</source>
+        <translation>Správa o použití</translation>
+    </message>
+    <message>
+        <source>Layout and text</source>
+        <translation>Rozloženie a text</translation>
+    </message>
+    <message>
+        <source>Media</source>
+        <translation>Médiá</translation>
+    </message>
+    <message>
+        <source>Data and content</source>
+        <translation>Údaje a obsah</translation>
+    </message>
+    <message>
+        <source>Commerce and marketing</source>
+        <translation>Obchod a marketing</translation>
+    </message>
+    <message>
+        <source>Other</source>
+        <translation>Ostatné</translation>
+    </message>
+    <message>
+        <source>The library of custom tags editors insert into rich text. Switch a tag on or off for a siteaccess, a class attribute or a role; stored content always renders and stays editable.</source>
+        <translation>Knižnica vlastných značiek, ktoré redaktori vkladajú do formátovaného textu. Značku zapnite alebo vypnite pre prístup k lokalite, atribút triedy alebo rolu; uložený obsah sa vždy vykreslí a dá sa upravovať.</translation>
+    </message>
+    <message>
+        <source>Usage</source>
+        <translation>Použitie</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Hľadať</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Stav</translation>
+    </message>
+    <message>
+        <source>Filter</source>
+        <translation>Filtrovať</translation>
+    </message>
+    <message>
+        <source>Families</source>
+        <translation>Rodiny</translation>
+    </message>
+    <message>
+        <source>All (%count)</source>
+        <translation>Všetky (%count)</translation>
+    </message>
+    <message>
+        <source>%count tags, %on switched on</source>
+        <translation>%count značiek, %on zapnutých</translation>
+    </message>
+    <message>
+        <source>Uses from the scan of %date.</source>
+        <translation>Použitia zo skenovania zo dňa %date.</translation>
+    </message>
+    <message>
+        <source>Kind</source>
+        <translation>Druh</translation>
+    </message>
+    <message>
+        <source>Switch</source>
+        <translation>Prepínač</translation>
+    </message>
+    <message>
+        <source>Also stored as %aliases</source>
+        <translation>Ukladá sa aj ako %aliases</translation>
+    </message>
+    <message>
+        <source>default set</source>
+        <translation>predvolená sada</translation>
+    </message>
+    <message>
+        <source>trusted</source>
+        <translation>dôveryhodná</translation>
+    </message>
+    <message>
+        <source>consent</source>
+        <translation>súhlas</translation>
+    </message>
+    <message>
+        <source>script</source>
+        <translation>skript</translation>
+    </message>
+    <message>
+        <source>Switch off</source>
+        <translation>Vypnúť</translation>
+    </message>
+    <message>
+        <source>Switch on</source>
+        <translation>Zapnúť</translation>
+    </message>
+    <message>
+        <source>No tag matches the filter.</source>
+        <translation>Filtru nezodpovedá žiadna značka.</translation>
+    </message>
+    <message>
+        <source>This siteaccess has no library tag.</source>
+        <translation>Tento prístup k lokalite nemá žiadnu značku z knižnice.</translation>
+    </message>
+    <message>
+        <source>Choices for the site</source>
+        <translation>Voľby pre lokalitu</translation>
+    </message>
+    <message>
+        <source>Library tags offered to editors</source>
+        <translation>Značky z knižnice ponúkané redaktorom</translation>
+    </message>
+    <message>
+        <source>The curated default set, with the tags switched on and off here</source>
+        <translation>Vybraná predvolená sada so značkami zapnutými a vypnutými tu</translation>
+    </message>
+    <message>
+        <source>Every library tag, but the tags switched off here</source>
+        <translation>Všetky značky z knižnice okrem tu vypnutých</translation>
+    </message>
+    <message>
+        <source>No library tag</source>
+        <translation>Žiadna značka z knižnice</translation>
+    </message>
+    <message>
+        <source>Offer editors only the tags their roles grant (customtag/use)</source>
+        <translation>Ponúkať redaktorom iba značky, ktoré im udeľujú ich roly (customtag/use)</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Uložiť</translation>
+    </message>
+    <message>
+        <source>Which custom tags the published content uses. The scan reads the current version of every rich text and changes nothing.</source>
+        <translation>Ktoré vlastné značky používa publikovaný obsah. Skenovanie číta aktuálnu verziu každého formátovaného textu a nič nemení.</translation>
+    </message>
+    <message>
+        <source>Scan now</source>
+        <translation>Skenovať teraz</translation>
+    </message>
+    <message>
+        <source>uses</source>
+        <translation>použitia</translation>
+    </message>
+    <message>
+        <source>tags used</source>
+        <translation>použité značky</translation>
+    </message>
+    <message>
+        <source>of %count rich texts</source>
+        <translation>z %count formátovaných textov</translation>
+    </message>
+    <message>
+        <source>unknown</source>
+        <translation>neznáme</translation>
+    </message>
+    <message>
+        <source>used but switched off</source>
+        <translation>použité, ale vypnuté</translation>
+    </message>
+    <message>
+        <source>Tags content.ini does not define</source>
+        <translation>Značky, ktoré content.ini nedefinuje</translation>
+    </message>
+    <message>
+        <source>They render as plain text: an extension that was removed, or a name that changed. Add an alias or the definition. %names</source>
+        <translation>Vykresľujú sa ako obyčajný text: rozšírenie bolo odstránené alebo sa zmenil názov. Pridajte alias alebo definíciu. %names</translation>
+    </message>
+    <message>
+        <source>Used but switched off</source>
+        <translation>Použité, ale vypnuté</translation>
+    </message>
+    <message>
+        <source>What is stored still renders and stays editable; editors are only no longer offered these tags for new content. %names</source>
+        <translation>Uložený obsah sa stále vykresľuje a dá sa upravovať; redaktorom sa tieto značky už len neponúkajú pre nový obsah. %names</translation>
+    </message>
+    <message>
+        <source>Tags</source>
+        <translation>Značky</translation>
+    </message>
+    <message>
+        <source>Scanned %date.</source>
+        <translation>Skenované %date.</translation>
+    </message>
+    <message>
+        <source>Objects</source>
+        <translation>Objekty</translation>
+    </message>
+    <message>
+        <source>alias of %tag</source>
+        <translation>alias značky %tag</translation>
+    </message>
+    <message>
+        <source>library</source>
+        <translation>knižnica</translation>
+    </message>
+    <message>
+        <source>switched off</source>
+        <translation>vypnutá</translation>
+    </message>
+    <message>
+        <source>The content uses no custom tag.</source>
+        <translation>Obsah nepoužíva žiadnu vlastnú značku.</translation>
+    </message>
+    <message>
+        <source>No scan yet. Scan now, or run ./console exp:customtag:scan --save.</source>
+        <translation>Zatiaľ neprebehlo skenovanie. Spustite ho teraz alebo vykonajte ./console exp:customtag:scan --save.</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/customtag</name>
+    <message>
+        <source>The choices for the site were saved.</source>
+        <translation>Voľby pre lokalitu boli uložené.</translation>
+    </message>
+    <message>
+        <source>Unknown library tag.</source>
+        <translation>Neznáma značka z knižnice.</translation>
+    </message>
+    <message>
+        <source>With "No library tag" for the site no tag can be switched on alone. Choose the default set or every tag first.</source>
+        <translation>Pri voľbe „Žiadna značka z knižnice“ pre lokalitu nemožno zapnúť jednotlivú značku. Najprv zvoľte predvolenú sadu alebo všetky značky.</translation>
+    </message>
+    <message>
+        <source>%tag is switched on.</source>
+        <translation>Značka %tag je zapnutá.</translation>
+    </message>
+    <message>
+        <source>%tag is switched off.</source>
+        <translation>Značka %tag je vypnutá.</translation>
+    </message>
+    <message>
+        <source>The content was scanned: %attributes rich text attributes, %uses uses of custom tags.</source>
+        <translation>Obsah bol preskenovaný: %attributes atribútov formátovaného textu, %uses použití vlastných značiek.</translation>
+    </message>
+    <message>
+        <source>The report could not be kept in %file.</source>
+        <translation>Správu sa nepodarilo uchovať v súbore %file.</translation>
+    </message>
+    <message>
+        <source>Usage</source>
+        <translation>Využitie</translation>
+    </message>
+    <message>
+        <source>Choose a class attribute.</source>
+        <translation>Vyberte atribút triedy.</translation>
+    </message>
+    <message>
+        <source>%tag is allowed in %attribute.</source>
+        <translation>Značka %tag je v %attribute povolená.</translation>
+    </message>
+    <message>
+        <source>%tag is no longer offered in %attribute.</source>
+        <translation>Značka %tag sa už v %attribute neponúka.</translation>
+    </message>
+    <message>
+        <source>The preset %id was removed.</source>
+        <translation>Predvoľba %id bola odstránená.</translation>
+    </message>
+    <message>
+        <source>The preset %id was saved.</source>
+        <translation>Predvoľba %id bola uložená.</translation>
+    </message>
+    <message>
+        <source>Presets</source>
+        <translation>Predvoľby</translation>
+    </message>
+    <message>
+        <source>Nothing was written: %reason</source>
+        <translation>Nič sa nezapísalo: %reason</translation>
+    </message>
+    <message>
+        <source>The settings already said so; nothing was written.</source>
+        <translation>Nastavenia to už uvádzali; nič sa nezapísalo.</translation>
+    </message>
+    <message>
+        <source>%done Written to %file.</source>
+        <translation>%done Zapísané do %file.</translation>
+    </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Vlastné značky</translation>
     </message>
 </context>
 </TS>

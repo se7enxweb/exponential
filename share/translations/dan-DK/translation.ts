@@ -15781,6 +15781,14 @@ Navigeringsdel</translation>
         <source>Encryption</source>
         <translation>Kryptering</translation>
     </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Brugerdefinerede tags</translation>
+    </message>
+    <message>
+        <source>Browse, preview and switch the custom tags of rich text.</source>
+        <translation>Gennemse, forhåndsvis og slå de brugerdefinerede tags i rig tekst til eller fra.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>
@@ -89303,6 +89311,632 @@ Du skal ændre knudens klasse med ombytningsfunktionen.</translation>
     <message>
         <source>Your order %number was received. Its details are kept encrypted; read them after signing in: %url</source>
         <translation>Din ordre %number er modtaget. Dens detaljer opbevares krypteret; læs dem, når du har logget ind: %url</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/customtag</name>
+    <message>
+        <source>Switched on</source>
+        <translation>Slået til</translation>
+    </message>
+    <message>
+        <source>Switched off</source>
+        <translation>Slået fra</translation>
+    </message>
+    <message>
+        <source>In the default set</source>
+        <translation>I standardsættet</translation>
+    </message>
+    <message>
+        <source>Used in content</source>
+        <translation>Bruges i indhold</translation>
+    </message>
+    <message>
+        <source>Not used</source>
+        <translation>Ikke brugt</translation>
+    </message>
+    <message>
+        <source>Every state</source>
+        <translation>Alle tilstande</translation>
+    </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Brugerdefinerede tags</translation>
+    </message>
+    <message>
+        <source>Presets</source>
+        <translation>Forudindstillinger</translation>
+    </message>
+    <message>
+        <source>A preset is a named set of attribute values of one tag, such as a warning callout. Editors find it next to the tag; the stored text keeps the tag and its values, so removing a preset changes no text.</source>
+        <translation>En forudindstilling er et navngivet sæt attributværdier for ét tag, for eksempel en advarselsboks. Redaktører finder den ved siden af tagget; den gemte tekst beholder tagget og dets værdier, så hvis du fjerner en forudindstilling, ændres ingen tekst.</translation>
+    </message>
+    <message>
+        <source>Settings of</source>
+        <translation>Indstillinger for</translation>
+    </message>
+    <message>
+        <source>Every siteaccess (settings/override)</source>
+        <translation>Alle siteaccesses (settings/override)</translation>
+    </message>
+    <message>
+        <source>Show</source>
+        <translation>Vis</translation>
+    </message>
+    <message>
+        <source>Presets (%count)</source>
+        <translation>Forudindstillinger (%count)</translation>
+    </message>
+    <message>
+        <source>Only the tag %tag.</source>
+        <translation>Kun tagget %tag.</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Alle</translation>
+    </message>
+    <message>
+        <source>Preset</source>
+        <translation>Forudindstilling</translation>
+    </message>
+    <message>
+        <source>Tag</source>
+        <translation>Tag</translation>
+    </message>
+    <message>
+        <source>Values</source>
+        <translation>Værdier</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Fjern</translation>
+    </message>
+    <message>
+        <source>No preset yet.</source>
+        <translation>Ingen forudindstilling endnu.</translation>
+    </message>
+    <message>
+        <source>Add or replace a preset</source>
+        <translation>Tilføj eller erstat en forudindstilling</translation>
+    </message>
+    <message>
+        <source>Id</source>
+        <translation>ID</translation>
+    </message>
+    <message>
+        <source>Lowercase letters, digits and underscores; an existing id is replaced.</source>
+        <translation>Små bogstaver, tal og understregninger; et eksisterende id erstattes.</translation>
+    </message>
+    <message>
+        <source>Label</source>
+        <translation>Etiket</translation>
+    </message>
+    <message>
+        <source>Description</source>
+        <translation>Beskrivelse</translation>
+    </message>
+    <message>
+        <source>Attribute values</source>
+        <translation>Attributværdier</translation>
+    </message>
+    <message>
+        <source>One name=value per line, for example variant=warning. Each value is checked against its attribute.</source>
+        <translation>Ét name=value pr. linje, for eksempel variant=warning. Hver værdi kontrolleres mod sin attribut.</translation>
+    </message>
+    <message>
+        <source>Saved in content.ini of the chosen settings. You are asked to verify it is you before anything is written.</source>
+        <translation>Gemmes i content.ini for de valgte indstillinger. Du bliver bedt om at bekræfte, at det er dig, før noget skrives.</translation>
+    </message>
+    <message>
+        <source>Save the preset</source>
+        <translation>Gem forudindstillingen</translation>
+    </message>
+    <message>
+        <source>What was written</source>
+        <translation>Hvad der blev skrevet</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>Til</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>Fra</translation>
+    </message>
+    <message>
+        <source>Live preview</source>
+        <translation>Direkte forhåndsvisning</translation>
+    </message>
+    <message>
+        <source>Rendered with the templates and style sheets of the siteaccess. Nothing is stored.</source>
+        <translation>Gengives med skabelonerne og typografiarkene fra siteaccessen. Intet gemmes.</translation>
+    </message>
+    <message>
+        <source>Design of</source>
+        <translation>Design for</translation>
+    </message>
+    <message>
+        <source>Yes</source>
+        <translation>Ja</translation>
+    </message>
+    <message>
+        <source>No</source>
+        <translation>Nej</translation>
+    </message>
+    <message>
+        <source>Text inside the tag</source>
+        <translation>Tekst inde i tagget</translation>
+    </message>
+    <message>
+        <source>Show the preview</source>
+        <translation>Vis forhåndsvisningen</translation>
+    </message>
+    <message>
+        <source>Preview in light mode</source>
+        <translation>Forhåndsvisning i lys tilstand</translation>
+    </message>
+    <message>
+        <source>Light</source>
+        <translation>Lys</translation>
+    </message>
+    <message>
+        <source>Preview in dark mode</source>
+        <translation>Forhåndsvisning i mørk tilstand</translation>
+    </message>
+    <message>
+        <source>Dark</source>
+        <translation>Mørk</translation>
+    </message>
+    <message>
+        <source>Family</source>
+        <translation>Familie</translation>
+    </message>
+    <message>
+        <source>Since</source>
+        <translation>Siden</translation>
+    </message>
+    <message>
+        <source>Placement</source>
+        <translation>Placering</translation>
+    </message>
+    <message>
+        <source>inline</source>
+        <translation>i linjen</translation>
+    </message>
+    <message>
+        <source>block</source>
+        <translation>blok</translation>
+    </message>
+    <message>
+        <source>contains: %contains</source>
+        <translation>indeholder: %contains</translation>
+    </message>
+    <message>
+        <source>Default set</source>
+        <translation>Standardsæt</translation>
+    </message>
+    <message>
+        <source>Outputs</source>
+        <translation>Uddata</translation>
+    </message>
+    <message>
+        <source>Also stored as</source>
+        <translation>Gemmes også som</translation>
+    </message>
+    <message>
+        <source>Consent facade</source>
+        <translation>Pladsholder for samtykke</translation>
+    </message>
+    <message>
+        <source>Trusted</source>
+        <translation>Betroet</translation>
+    </message>
+    <message>
+        <source>Writes raw HTML; storing it needs customtag/trusted.</source>
+        <translation>Skriver rå HTML; at gemme det kræver customtag/trusted.</translation>
+    </message>
+    <message>
+        <source>Attribute</source>
+        <translation>Attribut</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>Type</translation>
+    </message>
+    <message>
+        <source>Default</source>
+        <translation>Standard</translation>
+    </message>
+    <message>
+        <source>required</source>
+        <translation>påkrævet</translation>
+    </message>
+    <message>
+        <source>Switch on and off</source>
+        <translation>Slå til og fra</translation>
+    </message>
+    <message>
+        <source>Switch off for these settings</source>
+        <translation>Slå fra for disse indstillinger</translation>
+    </message>
+    <message>
+        <source>Switch on for these settings</source>
+        <translation>Slå til for disse indstillinger</translation>
+    </message>
+    <message>
+        <source>Class attribute</source>
+        <translation>Klasseattribut</translation>
+    </message>
+    <message>
+        <source>allowed</source>
+        <translation>tilladt</translation>
+    </message>
+    <message>
+        <source>not offered</source>
+        <translation>tilbydes ikke</translation>
+    </message>
+    <message>
+        <source>Allow here</source>
+        <translation>Tillad her</translation>
+    </message>
+    <message>
+        <source>Do not offer here</source>
+        <translation>Tilbyd ikke her</translation>
+    </message>
+    <message>
+        <source>A class attribute without a list is offered every tag of the site. Not offering a tag in it starts its list with the other tags the site offers.</source>
+        <translation>En klasseattribut uden liste får tilbudt alle tags på sitet. Hvis et tag ikke tilbydes i den, starter dens liste med de øvrige tags, sitet tilbyder.</translation>
+    </message>
+    <message>
+        <source>Written to content.ini of the chosen settings through the INI editor, after you verified it is you.</source>
+        <translation>Skrives til content.ini for de valgte indstillinger gennem INI-editoren, efter at du har bekræftet, at det er dig.</translation>
+    </message>
+    <message>
+        <source>Roles</source>
+        <translation>Roller</translation>
+    </message>
+    <message>
+        <source>Editors are offered this tag only when one of their roles grants it.</source>
+        <translation>Redaktører får kun tilbudt dette tag, når en af deres roller giver adgang til det.</translation>
+    </message>
+    <message>
+        <source>The roles do not decide which tags editors are offered (the choice for the site is off).</source>
+        <translation>Rollerne bestemmer ikke, hvilke tags redaktører får tilbudt (valget for sitet er slået fra).</translation>
+    </message>
+    <message>
+        <source>Role</source>
+        <translation>Rolle</translation>
+    </message>
+    <message>
+        <source>Policy</source>
+        <translation>Politik</translation>
+    </message>
+    <message>
+        <source>Grants this tag</source>
+        <translation>Giver dette tag</translation>
+    </message>
+    <message>
+        <source>No role has a customtag policy.</source>
+        <translation>Ingen rolle har en customtag-politik.</translation>
+    </message>
+    <message>
+        <source>Roles and policies</source>
+        <translation>Roller og politikker</translation>
+    </message>
+    <message>
+        <source>No preset for this tag.</source>
+        <translation>Ingen forudindstilling for dette tag.</translation>
+    </message>
+    <message>
+        <source>Manage the presets</source>
+        <translation>Administrer forudindstillingerne</translation>
+    </message>
+    <message>
+        <source>Uses</source>
+        <translation>Anvendelser</translation>
+    </message>
+    <message>
+        <source>%count uses in %objects objects.</source>
+        <translation>%count anvendelser i %objects objekter.</translation>
+    </message>
+    <message>
+        <source>Not used in the content of the last scan.</source>
+        <translation>Ikke brugt i indholdet ved den seneste scanning.</translation>
+    </message>
+    <message>
+        <source>No usage scan yet.</source>
+        <translation>Ingen brugsscanning endnu.</translation>
+    </message>
+    <message>
+        <source>Usage report</source>
+        <translation>Brugsrapport</translation>
+    </message>
+    <message>
+        <source>Layout and text</source>
+        <translation>Layout og tekst</translation>
+    </message>
+    <message>
+        <source>Media</source>
+        <translation>Medier</translation>
+    </message>
+    <message>
+        <source>Data and content</source>
+        <translation>Data og indhold</translation>
+    </message>
+    <message>
+        <source>Commerce and marketing</source>
+        <translation>Handel og markedsføring</translation>
+    </message>
+    <message>
+        <source>Other</source>
+        <translation>Andet</translation>
+    </message>
+    <message>
+        <source>The library of custom tags editors insert into rich text. Switch a tag on or off for a siteaccess, a class attribute or a role; stored content always renders and stays editable.</source>
+        <translation>Biblioteket af brugerdefinerede tags, som redaktører indsætter i rig tekst. Slå et tag til eller fra for en siteaccess, en klasseattribut eller en rolle; gemt indhold gengives altid og kan stadig redigeres.</translation>
+    </message>
+    <message>
+        <source>Usage</source>
+        <translation>Brug</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Søg</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Tilstand</translation>
+    </message>
+    <message>
+        <source>Filter</source>
+        <translation>Filtrer</translation>
+    </message>
+    <message>
+        <source>Families</source>
+        <translation>Familier</translation>
+    </message>
+    <message>
+        <source>All (%count)</source>
+        <translation>Alle (%count)</translation>
+    </message>
+    <message>
+        <source>%count tags, %on switched on</source>
+        <translation>%count tags, %on slået til</translation>
+    </message>
+    <message>
+        <source>Uses from the scan of %date.</source>
+        <translation>Anvendelser fra scanningen %date.</translation>
+    </message>
+    <message>
+        <source>Kind</source>
+        <translation>Slags</translation>
+    </message>
+    <message>
+        <source>Switch</source>
+        <translation>Kontakt</translation>
+    </message>
+    <message>
+        <source>Also stored as %aliases</source>
+        <translation>Gemmes også som %aliases</translation>
+    </message>
+    <message>
+        <source>default set</source>
+        <translation>standardsæt</translation>
+    </message>
+    <message>
+        <source>trusted</source>
+        <translation>betroet</translation>
+    </message>
+    <message>
+        <source>consent</source>
+        <translation>samtykke</translation>
+    </message>
+    <message>
+        <source>Switch off</source>
+        <translation>Slå fra</translation>
+    </message>
+    <message>
+        <source>Switch on</source>
+        <translation>Slå til</translation>
+    </message>
+    <message>
+        <source>No tag matches the filter.</source>
+        <translation>Ingen tags matcher filteret.</translation>
+    </message>
+    <message>
+        <source>This siteaccess has no library tag.</source>
+        <translation>Denne siteaccess har intet tag fra biblioteket.</translation>
+    </message>
+    <message>
+        <source>Choices for the site</source>
+        <translation>Valg for sitet</translation>
+    </message>
+    <message>
+        <source>Library tags offered to editors</source>
+        <translation>Bibliotekstags, der tilbydes redaktører</translation>
+    </message>
+    <message>
+        <source>The curated default set, with the tags switched on and off here</source>
+        <translation>Det udvalgte standardsæt med de tags, der er slået til og fra her</translation>
+    </message>
+    <message>
+        <source>Every library tag, but the tags switched off here</source>
+        <translation>Alle bibliotekstags undtagen dem, der er slået fra her</translation>
+    </message>
+    <message>
+        <source>No library tag</source>
+        <translation>Ingen bibliotekstags</translation>
+    </message>
+    <message>
+        <source>Offer editors only the tags their roles grant (customtag/use)</source>
+        <translation>Tilbyd kun redaktører de tags, deres roller giver adgang til (customtag/use)</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Gem</translation>
+    </message>
+    <message>
+        <source>Which custom tags the published content uses. The scan reads the current version of every rich text and changes nothing.</source>
+        <translation>Hvilke brugerdefinerede tags det udgivne indhold bruger. Scanningen læser den aktuelle version af hver rig tekst og ændrer intet.</translation>
+    </message>
+    <message>
+        <source>Scan now</source>
+        <translation>Scan nu</translation>
+    </message>
+    <message>
+        <source>uses</source>
+        <translation>anvendelser</translation>
+    </message>
+    <message>
+        <source>tags used</source>
+        <translation>tags i brug</translation>
+    </message>
+    <message>
+        <source>of %count rich texts</source>
+        <translation>af %count rige tekster</translation>
+    </message>
+    <message>
+        <source>unknown</source>
+        <translation>ukendt</translation>
+    </message>
+    <message>
+        <source>used but switched off</source>
+        <translation>bruges, men er slået fra</translation>
+    </message>
+    <message>
+        <source>Tags content.ini does not define</source>
+        <translation>Tags, som content.ini ikke definerer</translation>
+    </message>
+    <message>
+        <source>They render as plain text: an extension that was removed, or a name that changed. Add an alias or the definition. %names</source>
+        <translation>De gengives som almindelig tekst: en udvidelse, der er fjernet, eller et navn, der er ændret. Tilføj et alias eller definitionen. %names</translation>
+    </message>
+    <message>
+        <source>Used but switched off</source>
+        <translation>Bruges, men er slået fra</translation>
+    </message>
+    <message>
+        <source>What is stored still renders and stays editable; editors are only no longer offered these tags for new content. %names</source>
+        <translation>Det gemte gengives stadig og kan fortsat redigeres; redaktører får blot ikke længere tilbudt disse tags til nyt indhold. %names</translation>
+    </message>
+    <message>
+        <source>Tags</source>
+        <translation>Tags</translation>
+    </message>
+    <message>
+        <source>Scanned %date.</source>
+        <translation>Scannet %date.</translation>
+    </message>
+    <message>
+        <source>Objects</source>
+        <translation>Objekter</translation>
+    </message>
+    <message>
+        <source>alias of %tag</source>
+        <translation>alias for %tag</translation>
+    </message>
+    <message>
+        <source>library</source>
+        <translation>bibliotek</translation>
+    </message>
+    <message>
+        <source>switched off</source>
+        <translation>slået fra</translation>
+    </message>
+    <message>
+        <source>The content uses no custom tag.</source>
+        <translation>Indholdet bruger ingen brugerdefinerede tags.</translation>
+    </message>
+    <message>
+        <source>No scan yet. Scan now, or run ./console exp:customtag:scan --save.</source>
+        <translation>Ingen scanning endnu. Scan nu, eller kør ./console exp:customtag:scan --save.</translation>
+    </message>
+    <message>
+        <source>Definition</source>
+        <translation>Definition</translation>
+    </message>
+    <message>
+        <source>Tag: %tags</source>
+        <translation>Tag: %tags</translation>
+    </message>
+    <message>
+        <source>script</source>
+        <translation>script</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/customtag</name>
+    <message>
+        <source>The choices for the site were saved.</source>
+        <translation>Valgene for sitet blev gemt.</translation>
+    </message>
+    <message>
+        <source>Unknown library tag.</source>
+        <translation>Ukendt bibliotekstag.</translation>
+    </message>
+    <message>
+        <source>With "No library tag" for the site no tag can be switched on alone. Choose the default set or every tag first.</source>
+        <translation>Med "Ingen bibliotekstags" for sitet kan intet tag slås til alene. Vælg først standardsættet eller alle tags.</translation>
+    </message>
+    <message>
+        <source>%tag is switched on.</source>
+        <translation>%tag er slået til.</translation>
+    </message>
+    <message>
+        <source>%tag is switched off.</source>
+        <translation>%tag er slået fra.</translation>
+    </message>
+    <message>
+        <source>The content was scanned: %attributes rich text attributes, %uses uses of custom tags.</source>
+        <translation>Indholdet blev scannet: %attributes attributter med rig tekst, %uses anvendelser af brugerdefinerede tags.</translation>
+    </message>
+    <message>
+        <source>The report could not be kept in %file.</source>
+        <translation>Rapporten kunne ikke gemmes i %file.</translation>
+    </message>
+    <message>
+        <source>Usage</source>
+        <translation>Brug</translation>
+    </message>
+    <message>
+        <source>Choose a class attribute.</source>
+        <translation>Vælg en klasseattribut.</translation>
+    </message>
+    <message>
+        <source>%tag is allowed in %attribute.</source>
+        <translation>%tag er tilladt i %attribute.</translation>
+    </message>
+    <message>
+        <source>%tag is no longer offered in %attribute.</source>
+        <translation>%tag tilbydes ikke længere i %attribute.</translation>
+    </message>
+    <message>
+        <source>The preset %id was removed.</source>
+        <translation>Forudindstillingen %id blev fjernet.</translation>
+    </message>
+    <message>
+        <source>The preset %id was saved.</source>
+        <translation>Forudindstillingen %id blev gemt.</translation>
+    </message>
+    <message>
+        <source>Presets</source>
+        <translation>Forudindstillinger</translation>
+    </message>
+    <message>
+        <source>Nothing was written: %reason</source>
+        <translation>Intet blev skrevet: %reason</translation>
+    </message>
+    <message>
+        <source>The settings already said so; nothing was written.</source>
+        <translation>Indstillingerne sagde allerede dette; intet blev skrevet.</translation>
+    </message>
+    <message>
+        <source>%done Written to %file.</source>
+        <translation>%done Skrevet til %file.</translation>
+    </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Brugerdefinerede tags</translation>
     </message>
 </context>
 </TS>

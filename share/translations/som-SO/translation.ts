@@ -15571,6 +15571,14 @@ Fiiro gaar ah: Xirmooyinka lama saari doono rakibaaddooda.</translation>
         <source>Encryption</source>
         <translation>Sir-gelin</translation>
     </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Tag-yada gaarka ah</translation>
+    </message>
+    <message>
+        <source>Browse, preview and switch the custom tags of rich text.</source>
+        <translation>Daalaco, sii eeg oo shid ama dami tag-yada gaarka ah ee qoraalka hodanka ah.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>
@@ -88621,6 +88629,632 @@ Waxaad u baahan doontaa inaad beddesho fasalka Node-ka adigoo isticmaalaya shaqa
     <message>
         <source>Your order %number was received. Its details are kept encrypted; read them after signing in: %url</source>
         <translation>Dalabkaaga %number waa la helay. Faahfaahintiisa waxaa loo hayaa sir-galsan; akhri kadib markaad gasho: %url</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/customtag</name>
+    <message>
+        <source>Switched on</source>
+        <translation>Waa la shiday</translation>
+    </message>
+    <message>
+        <source>Switched off</source>
+        <translation>Waa la damiyay</translation>
+    </message>
+    <message>
+        <source>In the default set</source>
+        <translation>Ku jira kooxda caadiga ah</translation>
+    </message>
+    <message>
+        <source>Used in content</source>
+        <translation>Lagu isticmaalay nuxurka</translation>
+    </message>
+    <message>
+        <source>Not used</source>
+        <translation>Lama isticmaalin</translation>
+    </message>
+    <message>
+        <source>Every state</source>
+        <translation>Xaalad kasta</translation>
+    </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Tag-yada gaarka ah</translation>
+    </message>
+    <message>
+        <source>Presets</source>
+        <translation>Habayn hore</translation>
+    </message>
+    <message>
+        <source>A preset is a named set of attribute values of one tag, such as a warning callout. Editors find it next to the tag; the stored text keeps the tag and its values, so removing a preset changes no text.</source>
+        <translation>Habayn hore waa koox magac leh oo qiimayaal sifo oo hal tag ah, sida sanduuq digniin. Tafatirayaashu waxay ka helaan tag-ga agtiisa; qoraalka la kaydiyay wuxuu hayaa tag-ga iyo qiimihiisa, marka ka saarista habayn hore wax qoraal ah ma beddesho.</translation>
+    </message>
+    <message>
+        <source>Settings of</source>
+        <translation>Dejinta</translation>
+    </message>
+    <message>
+        <source>Every siteaccess (settings/override)</source>
+        <translation>Dhammaan gelitaannada goobta (settings/override)</translation>
+    </message>
+    <message>
+        <source>Show</source>
+        <translation>Muuji</translation>
+    </message>
+    <message>
+        <source>Presets (%count)</source>
+        <translation>Habayn hore (%count)</translation>
+    </message>
+    <message>
+        <source>Only the tag %tag.</source>
+        <translation>Tag-ga %tag oo keliya.</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Dhammaan</translation>
+    </message>
+    <message>
+        <source>Preset</source>
+        <translation>Habaynta hore</translation>
+    </message>
+    <message>
+        <source>Tag</source>
+        <translation>Tag-ga</translation>
+    </message>
+    <message>
+        <source>Values</source>
+        <translation>Qiimayaal</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Ka saar</translation>
+    </message>
+    <message>
+        <source>No preset yet.</source>
+        <translation>Weli ma jiro habayn hore.</translation>
+    </message>
+    <message>
+        <source>Add or replace a preset</source>
+        <translation>Ku dar ama beddel habayn hore</translation>
+    </message>
+    <message>
+        <source>Id</source>
+        <translation>Aqoonsi</translation>
+    </message>
+    <message>
+        <source>Lowercase letters, digits and underscores; an existing id is replaced.</source>
+        <translation>Xarfaha yaryar, tirooyin iyo xariiqyo hoose; aqoonsi jira waa la beddelayaa.</translation>
+    </message>
+    <message>
+        <source>Label</source>
+        <translation>Calaamad</translation>
+    </message>
+    <message>
+        <source>Description</source>
+        <translation>Sharaxaad</translation>
+    </message>
+    <message>
+        <source>Attribute values</source>
+        <translation>Qiimayaasha sifooyinka</translation>
+    </message>
+    <message>
+        <source>One name=value per line, for example variant=warning. Each value is checked against its attribute.</source>
+        <translation>Hal name=value sadarkiiba, tusaale variant=warning. Qiime kasta waxaa lagu hubiyaa sifadiisa.</translation>
+    </message>
+    <message>
+        <source>Saved in content.ini of the chosen settings. You are asked to verify it is you before anything is written.</source>
+        <translation>Waxaa lagu kaydiyaa content.ini ee dejinta la doortay. Waxaa lagaa codsanayaa inaad xaqiijiso inaad adigu tahay ka hor inta aan waxba la qorin.</translation>
+    </message>
+    <message>
+        <source>Save the preset</source>
+        <translation>Kaydi habaynta hore</translation>
+    </message>
+    <message>
+        <source>What was written</source>
+        <translation>Waxa la qoray</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>Shidan</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>Daman</translation>
+    </message>
+    <message>
+        <source>Live preview</source>
+        <translation>Horu-eeg toos ah</translation>
+    </message>
+    <message>
+        <source>Rendered with the templates and style sheets of the siteaccess. Nothing is stored.</source>
+        <translation>Waxaa lagu soo bandhigay template-yada iyo xaashiyaha qaabka ee gelitaanka goobta. Waxba lama kaydiyo.</translation>
+    </message>
+    <message>
+        <source>Design of</source>
+        <translation>Naqshadda</translation>
+    </message>
+    <message>
+        <source>Yes</source>
+        <translation>Haa</translation>
+    </message>
+    <message>
+        <source>No</source>
+        <translation>Maya</translation>
+    </message>
+    <message>
+        <source>Text inside the tag</source>
+        <translation>Qoraalka ku jira tag-ga</translation>
+    </message>
+    <message>
+        <source>Show the preview</source>
+        <translation>Muuji horu-eegga</translation>
+    </message>
+    <message>
+        <source>Preview in light mode</source>
+        <translation>Horu-eeg hab iftiin ah</translation>
+    </message>
+    <message>
+        <source>Light</source>
+        <translation>Iftiin</translation>
+    </message>
+    <message>
+        <source>Preview in dark mode</source>
+        <translation>Horu-eeg hab mugdi ah</translation>
+    </message>
+    <message>
+        <source>Dark</source>
+        <translation>Mugdi</translation>
+    </message>
+    <message>
+        <source>Definition</source>
+        <translation>Qeexid</translation>
+    </message>
+    <message>
+        <source>Family</source>
+        <translation>Qoys</translation>
+    </message>
+    <message>
+        <source>Since</source>
+        <translation>Tan iyo</translation>
+    </message>
+    <message>
+        <source>Placement</source>
+        <translation>Meelaynta</translation>
+    </message>
+    <message>
+        <source>inline</source>
+        <translation>sadarka dhexdiisa</translation>
+    </message>
+    <message>
+        <source>block</source>
+        <translation>baloog</translation>
+    </message>
+    <message>
+        <source>contains: %contains</source>
+        <translation>waxaa ku jira: %contains</translation>
+    </message>
+    <message>
+        <source>Default set</source>
+        <translation>Kooxda caadiga ah</translation>
+    </message>
+    <message>
+        <source>Outputs</source>
+        <translation>Waxa soo baxa</translation>
+    </message>
+    <message>
+        <source>Also stored as</source>
+        <translation>Sidoo kale loo kaydiyo</translation>
+    </message>
+    <message>
+        <source>Consent facade</source>
+        <translation>Daboolka oggolaanshaha</translation>
+    </message>
+    <message>
+        <source>Trusted</source>
+        <translation>La aaminay</translation>
+    </message>
+    <message>
+        <source>Writes raw HTML; storing it needs customtag/trusted.</source>
+        <translation>Wuxuu qoraa HTML cayriin ah; kaydintiisu waxay u baahan tahay customtag/trusted.</translation>
+    </message>
+    <message>
+        <source>Attribute</source>
+        <translation>Sifo</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>Nooc</translation>
+    </message>
+    <message>
+        <source>Default</source>
+        <translation>Caadi</translation>
+    </message>
+    <message>
+        <source>required</source>
+        <translation>waa loo baahan yahay</translation>
+    </message>
+    <message>
+        <source>Switch on and off</source>
+        <translation>Shid oo dami</translation>
+    </message>
+    <message>
+        <source>Switch off for these settings</source>
+        <translation>U dami dejintan</translation>
+    </message>
+    <message>
+        <source>Switch on for these settings</source>
+        <translation>U shid dejintan</translation>
+    </message>
+    <message>
+        <source>Class attribute</source>
+        <translation>Sifada fasalka</translation>
+    </message>
+    <message>
+        <source>allowed</source>
+        <translation>la oggol yahay</translation>
+    </message>
+    <message>
+        <source>not offered</source>
+        <translation>lama bixiyo</translation>
+    </message>
+    <message>
+        <source>Allow here</source>
+        <translation>Halkan ka oggolow</translation>
+    </message>
+    <message>
+        <source>Do not offer here</source>
+        <translation>Halkan ha ku bixin</translation>
+    </message>
+    <message>
+        <source>A class attribute without a list is offered every tag of the site. Not offering a tag in it starts its list with the other tags the site offers.</source>
+        <translation>Sifada fasal ee aan liis lahayn waxaa loo bixiyaa tag kasta oo goobta. Haddii aad tag ku bixin weydo, liiskeedu wuxuu ka bilaabmaa tag-yada kale ee goobtu bixiso.</translation>
+    </message>
+    <message>
+        <source>Written to content.ini of the chosen settings through the INI editor, after you verified it is you.</source>
+        <translation>Waxaa lagu qoray content.ini ee dejinta la doortay iyada oo loo marayo tafatiraha INI, kadib markaad xaqiijisay inaad adigu tahay.</translation>
+    </message>
+    <message>
+        <source>Roles</source>
+        <translation>Doorar</translation>
+    </message>
+    <message>
+        <source>Editors are offered this tag only when one of their roles grants it.</source>
+        <translation>Tafatirayaasha waxaa loo bixiyaa tag-gan oo keliya marka mid ka mid ah doorarkoodu oggolaado.</translation>
+    </message>
+    <message>
+        <source>The roles do not decide which tags editors are offered (the choice for the site is off).</source>
+        <translation>Doorarku ma go'aamiyaan tag-yada tafatirayaasha loo bixiyo (doorashada goobtu way daman tahay).</translation>
+    </message>
+    <message>
+        <source>Role</source>
+        <translation>Door</translation>
+    </message>
+    <message>
+        <source>Policy</source>
+        <translation>Siyaasad</translation>
+    </message>
+    <message>
+        <source>Grants this tag</source>
+        <translation>Wuxuu bixiyaa tag-gan</translation>
+    </message>
+    <message>
+        <source>Tag: %tags</source>
+        <translation>Tag-yada: %tags</translation>
+    </message>
+    <message>
+        <source>No role has a customtag policy.</source>
+        <translation>Ma jiro door leh siyaasad customtag.</translation>
+    </message>
+    <message>
+        <source>Roles and policies</source>
+        <translation>Doorar iyo siyaasado</translation>
+    </message>
+    <message>
+        <source>No preset for this tag.</source>
+        <translation>Tag-gan habayn hore ma leh.</translation>
+    </message>
+    <message>
+        <source>Manage the presets</source>
+        <translation>Maamul habaynta hore</translation>
+    </message>
+    <message>
+        <source>Uses</source>
+        <translation>Isticmaallo</translation>
+    </message>
+    <message>
+        <source>%count uses in %objects objects.</source>
+        <translation>%count isticmaal oo ku jira %objects walxood.</translation>
+    </message>
+    <message>
+        <source>Not used in the content of the last scan.</source>
+        <translation>Kuma isticmaalna nuxurka baaritaankii u dambeeyay.</translation>
+    </message>
+    <message>
+        <source>No usage scan yet.</source>
+        <translation>Weli ma jiro baaritaan isticmaal.</translation>
+    </message>
+    <message>
+        <source>Usage report</source>
+        <translation>Warbixinta isticmaalka</translation>
+    </message>
+    <message>
+        <source>Layout and text</source>
+        <translation>Qaab-dhismeed iyo qoraal</translation>
+    </message>
+    <message>
+        <source>Media</source>
+        <translation>Warbaahin</translation>
+    </message>
+    <message>
+        <source>Data and content</source>
+        <translation>Xog iyo nuxur</translation>
+    </message>
+    <message>
+        <source>Commerce and marketing</source>
+        <translation>Ganacsi iyo suuqgeyn</translation>
+    </message>
+    <message>
+        <source>Other</source>
+        <translation>Kale</translation>
+    </message>
+    <message>
+        <source>The library of custom tags editors insert into rich text. Switch a tag on or off for a siteaccess, a class attribute or a role; stored content always renders and stays editable.</source>
+        <translation>Maktabadda tag-yada gaarka ah ee tafatirayaashu geliyaan qoraalka hodanka ah. Tag u shid ama u dami gelitaan goob, sifo fasal ama door; nuxurka kaydsan mar walba waa la soo bandhigaa waana la tafatiri karaa.</translation>
+    </message>
+    <message>
+        <source>Usage</source>
+        <translation>Isticmaalka</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Raadi</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Xaalad</translation>
+    </message>
+    <message>
+        <source>Filter</source>
+        <translation>Shaandhee</translation>
+    </message>
+    <message>
+        <source>Families</source>
+        <translation>Qoysas</translation>
+    </message>
+    <message>
+        <source>All (%count)</source>
+        <translation>Dhammaan (%count)</translation>
+    </message>
+    <message>
+        <source>%count tags, %on switched on</source>
+        <translation>%count tag, %on waa shidan</translation>
+    </message>
+    <message>
+        <source>Uses from the scan of %date.</source>
+        <translation>Isticmaallo laga helay baaritaankii %date.</translation>
+    </message>
+    <message>
+        <source>Kind</source>
+        <translation>Jaad</translation>
+    </message>
+    <message>
+        <source>Switch</source>
+        <translation>Furaha</translation>
+    </message>
+    <message>
+        <source>Also stored as %aliases</source>
+        <translation>Sidoo kale loo kaydiyo %aliases</translation>
+    </message>
+    <message>
+        <source>default set</source>
+        <translation>kooxda caadiga ah</translation>
+    </message>
+    <message>
+        <source>trusted</source>
+        <translation>la aaminay</translation>
+    </message>
+    <message>
+        <source>consent</source>
+        <translation>oggolaansho</translation>
+    </message>
+    <message>
+        <source>script</source>
+        <translation>qoraal-fulin</translation>
+    </message>
+    <message>
+        <source>Switch off</source>
+        <translation>Dami</translation>
+    </message>
+    <message>
+        <source>Switch on</source>
+        <translation>Shid</translation>
+    </message>
+    <message>
+        <source>No tag matches the filter.</source>
+        <translation>Ma jiro tag u dhigma shaandhada.</translation>
+    </message>
+    <message>
+        <source>This siteaccess has no library tag.</source>
+        <translation>Gelitaankan goobtu ma laha tag maktabadeed.</translation>
+    </message>
+    <message>
+        <source>Choices for the site</source>
+        <translation>Doorashooyinka goobta</translation>
+    </message>
+    <message>
+        <source>Library tags offered to editors</source>
+        <translation>Tag-yada maktabadda ee tafatirayaasha loo bixiyo</translation>
+    </message>
+    <message>
+        <source>The curated default set, with the tags switched on and off here</source>
+        <translation>Kooxda caadiga ah ee la xulay, oo leh tag-yada halkan laga shiday lagana damiyay</translation>
+    </message>
+    <message>
+        <source>Every library tag, but the tags switched off here</source>
+        <translation>Dhammaan tag-yada maktabadda, marka laga reebo kuwa halkan laga damiyay</translation>
+    </message>
+    <message>
+        <source>No library tag</source>
+        <translation>Tag maktabadeed ma jiro</translation>
+    </message>
+    <message>
+        <source>Offer editors only the tags their roles grant (customtag/use)</source>
+        <translation>Tafatirayaasha u bixi kaliya tag-yada doorarkoodu siiyaan (customtag/use)</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Kaydi</translation>
+    </message>
+    <message>
+        <source>Which custom tags the published content uses. The scan reads the current version of every rich text and changes nothing.</source>
+        <translation>Tag-yada gaarka ah ee nuxurka la daabacay isticmaalo. Baaritaanku wuxuu akhriyaa nuqulka hadda ee qoraal kasta oo hodan ah waxbana ma beddelo.</translation>
+    </message>
+    <message>
+        <source>Scan now</source>
+        <translation>Hadda baar</translation>
+    </message>
+    <message>
+        <source>uses</source>
+        <translation>isticmaal</translation>
+    </message>
+    <message>
+        <source>tags used</source>
+        <translation>tag la isticmaalay</translation>
+    </message>
+    <message>
+        <source>of %count rich texts</source>
+        <translation>%count qoraal oo hodan ah</translation>
+    </message>
+    <message>
+        <source>unknown</source>
+        <translation>lama yaqaan</translation>
+    </message>
+    <message>
+        <source>used but switched off</source>
+        <translation>la isticmaalo laakiin daman</translation>
+    </message>
+    <message>
+        <source>Tags content.ini does not define</source>
+        <translation>Tag-yada aan content.ini qeexin</translation>
+    </message>
+    <message>
+        <source>They render as plain text: an extension that was removed, or a name that changed. Add an alias or the definition. %names</source>
+        <translation>Waxay u soo baxaan qoraal caadi ah: kordhin la saaray, ama magac isbeddelay. Ku dar magac kale ama qeexidda. %names</translation>
+    </message>
+    <message>
+        <source>Used but switched off</source>
+        <translation>La isticmaalo laakiin daman</translation>
+    </message>
+    <message>
+        <source>What is stored still renders and stays editable; editors are only no longer offered these tags for new content. %names</source>
+        <translation>Waxa kaydsan weli waa la soo bandhigaa waana la tafatiri karaa; tafatirayaasha kaliya looma sii bixinayo tag-yadan nuxur cusub. %names</translation>
+    </message>
+    <message>
+        <source>Tags</source>
+        <translation>Tag-yada</translation>
+    </message>
+    <message>
+        <source>Scanned %date.</source>
+        <translation>Waxaa la baaray %date.</translation>
+    </message>
+    <message>
+        <source>Objects</source>
+        <translation>Walxaha</translation>
+    </message>
+    <message>
+        <source>alias of %tag</source>
+        <translation>magaca kale ee %tag</translation>
+    </message>
+    <message>
+        <source>library</source>
+        <translation>maktabad</translation>
+    </message>
+    <message>
+        <source>switched off</source>
+        <translation>la damiyay</translation>
+    </message>
+    <message>
+        <source>The content uses no custom tag.</source>
+        <translation>Nuxurku ma isticmaalo tag gaar ah.</translation>
+    </message>
+    <message>
+        <source>No scan yet. Scan now, or run ./console exp:customtag:scan --save.</source>
+        <translation>Weli baaritaan ma jiro. Hadda baar, ama socodsii ./console exp:customtag:scan --save.</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/customtag</name>
+    <message>
+        <source>The choices for the site were saved.</source>
+        <translation>Doorashooyinka goobta waa la kaydiyay.</translation>
+    </message>
+    <message>
+        <source>Unknown library tag.</source>
+        <translation>Tag maktabadeed oo aan la aqoon.</translation>
+    </message>
+    <message>
+        <source>With "No library tag" for the site no tag can be switched on alone. Choose the default set or every tag first.</source>
+        <translation>Marka goobtu leedahay "Tag maktabadeed ma jiro" tag keligiis lama shidi karo. Marka hore dooro kooxda caadiga ah ama dhammaan tag-yada.</translation>
+    </message>
+    <message>
+        <source>%tag is switched on.</source>
+        <translation>%tag waa la shiday.</translation>
+    </message>
+    <message>
+        <source>%tag is switched off.</source>
+        <translation>%tag waa la damiyay.</translation>
+    </message>
+    <message>
+        <source>The content was scanned: %attributes rich text attributes, %uses uses of custom tags.</source>
+        <translation>Nuxurka waa la baaray: %attributes sifo qoraal hodan ah, %uses isticmaal oo tag-yo gaar ah.</translation>
+    </message>
+    <message>
+        <source>The report could not be kept in %file.</source>
+        <translation>Warbixinta laguma hayn karin %file .</translation>
+    </message>
+    <message>
+        <source>Usage</source>
+        <translation>Adeegsiga</translation>
+    </message>
+    <message>
+        <source>Choose a class attribute.</source>
+        <translation>Dooro sifo fasal.</translation>
+    </message>
+    <message>
+        <source>%tag is allowed in %attribute.</source>
+        <translation>%tag waa loo oggol yahay %attribute .</translation>
+    </message>
+    <message>
+        <source>%tag is no longer offered in %attribute.</source>
+        <translation>%tag dib looguma bixiyo %attribute .</translation>
+    </message>
+    <message>
+        <source>The preset %id was removed.</source>
+        <translation>Habaynta hore %id waa la saaray.</translation>
+    </message>
+    <message>
+        <source>The preset %id was saved.</source>
+        <translation>Habaynta hore %id waa la kaydiyay.</translation>
+    </message>
+    <message>
+        <source>Presets</source>
+        <translation>Habayn hore</translation>
+    </message>
+    <message>
+        <source>Nothing was written: %reason</source>
+        <translation>Waxba lama qorin: %reason</translation>
+    </message>
+    <message>
+        <source>The settings already said so; nothing was written.</source>
+        <translation>Dejintu horeba sidaas ayay tiri; waxba lama qorin.</translation>
+    </message>
+    <message>
+        <source>%done Written to %file.</source>
+        <translation>%done Waxaa lagu qoray %file .</translation>
+    </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Tag-yada gaarka ah</translation>
     </message>
 </context>
 </TS>

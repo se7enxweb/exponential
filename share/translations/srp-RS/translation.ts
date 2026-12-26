@@ -15512,6 +15512,14 @@ Note: The packages will not be uninstalled.</source>
         <source>Encryption</source>
         <translation>Шифровање</translation>
     </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Прилагођене ознаке</translation>
+    </message>
+    <message>
+        <source>Browse, preview and switch the custom tags of rich text.</source>
+        <translation>Прегледајте, унапред прикажите и укључујте или искључујте прилагођене ознаке обогаћеног текста.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>
@@ -88653,6 +88661,632 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>Your order %number was received. Its details are kept encrypted; read them after signing in: %url</source>
         <translation>Ваша поруџбина %number је примљена. Њени детаљи се чувају шифровано; прочитајте их након пријаве: %url</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/customtag</name>
+    <message>
+        <source>Switched on</source>
+        <translation>Укључено</translation>
+    </message>
+    <message>
+        <source>Switched off</source>
+        <translation>Искључено</translation>
+    </message>
+    <message>
+        <source>In the default set</source>
+        <translation>У подразумеваном скупу</translation>
+    </message>
+    <message>
+        <source>Used in content</source>
+        <translation>Користи се у садржају</translation>
+    </message>
+    <message>
+        <source>Not used</source>
+        <translation>Не користи се</translation>
+    </message>
+    <message>
+        <source>Every state</source>
+        <translation>Свако стање</translation>
+    </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Прилагођене ознаке</translation>
+    </message>
+    <message>
+        <source>Presets</source>
+        <translation>Предефинисане поставке</translation>
+    </message>
+    <message>
+        <source>A preset is a named set of attribute values of one tag, such as a warning callout. Editors find it next to the tag; the stored text keeps the tag and its values, so removing a preset changes no text.</source>
+        <translation>Предефинисана поставка је именовани скуп вредности атрибута једне ознаке, на пример оквир са упозорењем. Уредници је налазе поред ознаке; сачувани текст задржава ознаку и њене вредности, па уклањање поставке не мења ниједан текст.</translation>
+    </message>
+    <message>
+        <source>Settings of</source>
+        <translation>Подешавања за</translation>
+    </message>
+    <message>
+        <source>Every siteaccess (settings/override)</source>
+        <translation>Сваки приступ сајту (settings/override)</translation>
+    </message>
+    <message>
+        <source>Show</source>
+        <translation>Прикажи</translation>
+    </message>
+    <message>
+        <source>Presets (%count)</source>
+        <translation>Предефинисане поставке (%count)</translation>
+    </message>
+    <message>
+        <source>Only the tag %tag.</source>
+        <translation>Само ознака %tag.</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Све</translation>
+    </message>
+    <message>
+        <source>Preset</source>
+        <translation>Поставка</translation>
+    </message>
+    <message>
+        <source>Tag</source>
+        <translation>Ознака</translation>
+    </message>
+    <message>
+        <source>Values</source>
+        <translation>Вредности</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Уклони</translation>
+    </message>
+    <message>
+        <source>No preset yet.</source>
+        <translation>Још нема поставке.</translation>
+    </message>
+    <message>
+        <source>Add or replace a preset</source>
+        <translation>Додај или замени поставку</translation>
+    </message>
+    <message>
+        <source>Id</source>
+        <translation>ИД</translation>
+    </message>
+    <message>
+        <source>Lowercase letters, digits and underscores; an existing id is replaced.</source>
+        <translation>Мала слова, цифре и доње црте; постојећи идентификатор се замењује.</translation>
+    </message>
+    <message>
+        <source>Label</source>
+        <translation>Натпис</translation>
+    </message>
+    <message>
+        <source>Description</source>
+        <translation>Опис</translation>
+    </message>
+    <message>
+        <source>Attribute values</source>
+        <translation>Вредности атрибута</translation>
+    </message>
+    <message>
+        <source>One name=value per line, for example variant=warning. Each value is checked against its attribute.</source>
+        <translation>Један пар name=value по реду, на пример variant=warning. Свака вредност се проверава према свом атрибуту.</translation>
+    </message>
+    <message>
+        <source>Saved in content.ini of the chosen settings. You are asked to verify it is you before anything is written.</source>
+        <translation>Чува се у content.ini изабраних подешавања. Пре било каквог уписа од вас ће се тражити да потврдите да сте то ви.</translation>
+    </message>
+    <message>
+        <source>Save the preset</source>
+        <translation>Сачувај поставку</translation>
+    </message>
+    <message>
+        <source>What was written</source>
+        <translation>Шта је уписано</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>Укљ.</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>Искљ.</translation>
+    </message>
+    <message>
+        <source>Live preview</source>
+        <translation>Преглед уживо</translation>
+    </message>
+    <message>
+        <source>Rendered with the templates and style sheets of the siteaccess. Nothing is stored.</source>
+        <translation>Приказано шаблонима и стиловима приступа сајту. Ништа се не чува.</translation>
+    </message>
+    <message>
+        <source>Design of</source>
+        <translation>Дизајн за</translation>
+    </message>
+    <message>
+        <source>Yes</source>
+        <translation>Да</translation>
+    </message>
+    <message>
+        <source>No</source>
+        <translation>Не</translation>
+    </message>
+    <message>
+        <source>Text inside the tag</source>
+        <translation>Текст унутар ознаке</translation>
+    </message>
+    <message>
+        <source>Show the preview</source>
+        <translation>Прикажи преглед</translation>
+    </message>
+    <message>
+        <source>Preview in light mode</source>
+        <translation>Преглед у светлом режиму</translation>
+    </message>
+    <message>
+        <source>Light</source>
+        <translation>Светло</translation>
+    </message>
+    <message>
+        <source>Preview in dark mode</source>
+        <translation>Преглед у тамном режиму</translation>
+    </message>
+    <message>
+        <source>Dark</source>
+        <translation>Тамно</translation>
+    </message>
+    <message>
+        <source>Definition</source>
+        <translation>Дефиниција</translation>
+    </message>
+    <message>
+        <source>Family</source>
+        <translation>Породица</translation>
+    </message>
+    <message>
+        <source>Since</source>
+        <translation>Од</translation>
+    </message>
+    <message>
+        <source>Placement</source>
+        <translation>Смештај</translation>
+    </message>
+    <message>
+        <source>inline</source>
+        <translation>у реду</translation>
+    </message>
+    <message>
+        <source>block</source>
+        <translation>блок</translation>
+    </message>
+    <message>
+        <source>contains: %contains</source>
+        <translation>садржи: %contains</translation>
+    </message>
+    <message>
+        <source>Default set</source>
+        <translation>Подразумевани скуп</translation>
+    </message>
+    <message>
+        <source>Outputs</source>
+        <translation>Излази</translation>
+    </message>
+    <message>
+        <source>Also stored as</source>
+        <translation>Чува се и као</translation>
+    </message>
+    <message>
+        <source>Consent facade</source>
+        <translation>Заменски приказ за пристанак</translation>
+    </message>
+    <message>
+        <source>Trusted</source>
+        <translation>Поуздана</translation>
+    </message>
+    <message>
+        <source>Writes raw HTML; storing it needs customtag/trusted.</source>
+        <translation>Уписује сирови HTML; за његово чување потребно је customtag/trusted.</translation>
+    </message>
+    <message>
+        <source>Attribute</source>
+        <translation>Атрибут</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>Тип</translation>
+    </message>
+    <message>
+        <source>Default</source>
+        <translation>Подразумевано</translation>
+    </message>
+    <message>
+        <source>required</source>
+        <translation>обавезно</translation>
+    </message>
+    <message>
+        <source>Switch on and off</source>
+        <translation>Укључивање и искључивање</translation>
+    </message>
+    <message>
+        <source>Switch off for these settings</source>
+        <translation>Искључи за ова подешавања</translation>
+    </message>
+    <message>
+        <source>Switch on for these settings</source>
+        <translation>Укључи за ова подешавања</translation>
+    </message>
+    <message>
+        <source>Class attribute</source>
+        <translation>Атрибут класе</translation>
+    </message>
+    <message>
+        <source>allowed</source>
+        <translation>дозвољена</translation>
+    </message>
+    <message>
+        <source>not offered</source>
+        <translation>није понуђена</translation>
+    </message>
+    <message>
+        <source>Allow here</source>
+        <translation>Дозволи овде</translation>
+    </message>
+    <message>
+        <source>Do not offer here</source>
+        <translation>Не нуди овде</translation>
+    </message>
+    <message>
+        <source>A class attribute without a list is offered every tag of the site. Not offering a tag in it starts its list with the other tags the site offers.</source>
+        <translation>Атрибуту класе без списка нуди се свака ознака сајта. Ако у њему не понудите неку ознаку, његов списак почиње осталим ознакама које сајт нуди.</translation>
+    </message>
+    <message>
+        <source>Written to content.ini of the chosen settings through the INI editor, after you verified it is you.</source>
+        <translation>Уписано у content.ini изабраних подешавања преко INI уређивача, након што сте потврдили да сте то ви.</translation>
+    </message>
+    <message>
+        <source>Roles</source>
+        <translation>Улоге</translation>
+    </message>
+    <message>
+        <source>Editors are offered this tag only when one of their roles grants it.</source>
+        <translation>Уредницима се ова ознака нуди само када је додељује нека од њихових улога.</translation>
+    </message>
+    <message>
+        <source>The roles do not decide which tags editors are offered (the choice for the site is off).</source>
+        <translation>Улоге не одлучују које се ознаке нуде уредницима (избор за сајт је искључен).</translation>
+    </message>
+    <message>
+        <source>Role</source>
+        <translation>Улога</translation>
+    </message>
+    <message>
+        <source>Policy</source>
+        <translation>Правило</translation>
+    </message>
+    <message>
+        <source>Grants this tag</source>
+        <translation>Додељује ову ознаку</translation>
+    </message>
+    <message>
+        <source>Tag: %tags</source>
+        <translation>Ознака: %tags</translation>
+    </message>
+    <message>
+        <source>No role has a customtag policy.</source>
+        <translation>Ниједна улога нема customtag правило.</translation>
+    </message>
+    <message>
+        <source>Roles and policies</source>
+        <translation>Улоге и правила</translation>
+    </message>
+    <message>
+        <source>No preset for this tag.</source>
+        <translation>Нема поставке за ову ознаку.</translation>
+    </message>
+    <message>
+        <source>Manage the presets</source>
+        <translation>Управљај поставкама</translation>
+    </message>
+    <message>
+        <source>Uses</source>
+        <translation>Употребе</translation>
+    </message>
+    <message>
+        <source>%count uses in %objects objects.</source>
+        <translation>%count употреба у %objects објеката.</translation>
+    </message>
+    <message>
+        <source>Not used in the content of the last scan.</source>
+        <translation>Не користи се у садржају последњег скенирања.</translation>
+    </message>
+    <message>
+        <source>No usage scan yet.</source>
+        <translation>Још нема скенирања употребе.</translation>
+    </message>
+    <message>
+        <source>Usage report</source>
+        <translation>Извештај о употреби</translation>
+    </message>
+    <message>
+        <source>Layout and text</source>
+        <translation>Распоред и текст</translation>
+    </message>
+    <message>
+        <source>Media</source>
+        <translation>Медији</translation>
+    </message>
+    <message>
+        <source>Data and content</source>
+        <translation>Подаци и садржај</translation>
+    </message>
+    <message>
+        <source>Commerce and marketing</source>
+        <translation>Трговина и маркетинг</translation>
+    </message>
+    <message>
+        <source>Other</source>
+        <translation>Остало</translation>
+    </message>
+    <message>
+        <source>The library of custom tags editors insert into rich text. Switch a tag on or off for a siteaccess, a class attribute or a role; stored content always renders and stays editable.</source>
+        <translation>Библиотека прилагођених ознака које уредници убацују у обогаћени текст. Укључите или искључите ознаку за приступ сајту, атрибут класе или улогу; сачувани садржај се увек приказује и може да се уређује.</translation>
+    </message>
+    <message>
+        <source>Usage</source>
+        <translation>Употреба</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Претрага</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Стање</translation>
+    </message>
+    <message>
+        <source>Filter</source>
+        <translation>Филтрирај</translation>
+    </message>
+    <message>
+        <source>Families</source>
+        <translation>Породице</translation>
+    </message>
+    <message>
+        <source>All (%count)</source>
+        <translation>Све (%count)</translation>
+    </message>
+    <message>
+        <source>%count tags, %on switched on</source>
+        <translation>%count ознака, %on укључено</translation>
+    </message>
+    <message>
+        <source>Uses from the scan of %date.</source>
+        <translation>Употребе из скенирања од %date.</translation>
+    </message>
+    <message>
+        <source>Kind</source>
+        <translation>Врста</translation>
+    </message>
+    <message>
+        <source>Switch</source>
+        <translation>Прекидач</translation>
+    </message>
+    <message>
+        <source>Also stored as %aliases</source>
+        <translation>Чува се и као %aliases</translation>
+    </message>
+    <message>
+        <source>default set</source>
+        <translation>подразумевани скуп</translation>
+    </message>
+    <message>
+        <source>trusted</source>
+        <translation>поуздана</translation>
+    </message>
+    <message>
+        <source>consent</source>
+        <translation>пристанак</translation>
+    </message>
+    <message>
+        <source>script</source>
+        <translation>скрипта</translation>
+    </message>
+    <message>
+        <source>Switch off</source>
+        <translation>Искључи</translation>
+    </message>
+    <message>
+        <source>Switch on</source>
+        <translation>Укључи</translation>
+    </message>
+    <message>
+        <source>No tag matches the filter.</source>
+        <translation>Ниједна ознака не одговара филтеру.</translation>
+    </message>
+    <message>
+        <source>This siteaccess has no library tag.</source>
+        <translation>Овај приступ сајту нема ниједну ознаку из библиотеке.</translation>
+    </message>
+    <message>
+        <source>Choices for the site</source>
+        <translation>Избори за сајт</translation>
+    </message>
+    <message>
+        <source>Library tags offered to editors</source>
+        <translation>Ознаке из библиотеке понуђене уредницима</translation>
+    </message>
+    <message>
+        <source>The curated default set, with the tags switched on and off here</source>
+        <translation>Одабрани подразумевани скуп, са ознакама укљученим и искљученим овде</translation>
+    </message>
+    <message>
+        <source>Every library tag, but the tags switched off here</source>
+        <translation>Свака ознака из библиотеке, осим овде искључених</translation>
+    </message>
+    <message>
+        <source>No library tag</source>
+        <translation>Ниједна ознака из библиотеке</translation>
+    </message>
+    <message>
+        <source>Offer editors only the tags their roles grant (customtag/use)</source>
+        <translation>Нуди уредницима само ознаке које додељују њихове улоге (customtag/use)</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Сачувај</translation>
+    </message>
+    <message>
+        <source>Which custom tags the published content uses. The scan reads the current version of every rich text and changes nothing.</source>
+        <translation>Које прилагођене ознаке користи објављени садржај. Скенирање чита тренутну верзију сваког обогаћеног текста и ништа не мења.</translation>
+    </message>
+    <message>
+        <source>Scan now</source>
+        <translation>Скенирај сада</translation>
+    </message>
+    <message>
+        <source>uses</source>
+        <translation>употребе</translation>
+    </message>
+    <message>
+        <source>tags used</source>
+        <translation>коришћене ознаке</translation>
+    </message>
+    <message>
+        <source>of %count rich texts</source>
+        <translation>од %count обогаћених текстова</translation>
+    </message>
+    <message>
+        <source>unknown</source>
+        <translation>непознато</translation>
+    </message>
+    <message>
+        <source>used but switched off</source>
+        <translation>користи се, али је искључено</translation>
+    </message>
+    <message>
+        <source>Tags content.ini does not define</source>
+        <translation>Ознаке које content.ini не дефинише</translation>
+    </message>
+    <message>
+        <source>They render as plain text: an extension that was removed, or a name that changed. Add an alias or the definition. %names</source>
+        <translation>Приказују се као обичан текст: уклоњена екстензија или промењено име. Додајте алијас или дефиницију. %names</translation>
+    </message>
+    <message>
+        <source>Used but switched off</source>
+        <translation>Користи се, али је искључено</translation>
+    </message>
+    <message>
+        <source>What is stored still renders and stays editable; editors are only no longer offered these tags for new content. %names</source>
+        <translation>Сачувано се и даље приказује и може да се уређује; уредницима се ове ознаке само више не нуде за нови садржај. %names</translation>
+    </message>
+    <message>
+        <source>Tags</source>
+        <translation>Ознаке</translation>
+    </message>
+    <message>
+        <source>Scanned %date.</source>
+        <translation>Скенирано %date.</translation>
+    </message>
+    <message>
+        <source>Objects</source>
+        <translation>Објекти</translation>
+    </message>
+    <message>
+        <source>alias of %tag</source>
+        <translation>алијас за %tag</translation>
+    </message>
+    <message>
+        <source>library</source>
+        <translation>библиотека</translation>
+    </message>
+    <message>
+        <source>switched off</source>
+        <translation>искључена</translation>
+    </message>
+    <message>
+        <source>The content uses no custom tag.</source>
+        <translation>Садржај не користи ниједну прилагођену ознаку.</translation>
+    </message>
+    <message>
+        <source>No scan yet. Scan now, or run ./console exp:customtag:scan --save.</source>
+        <translation>Још нема скенирања. Скенирајте сада или покрените ./console exp:customtag:scan --save.</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/customtag</name>
+    <message>
+        <source>The choices for the site were saved.</source>
+        <translation>Избори за сајт су сачувани.</translation>
+    </message>
+    <message>
+        <source>Unknown library tag.</source>
+        <translation>Непозната ознака из библиотеке.</translation>
+    </message>
+    <message>
+        <source>With "No library tag" for the site no tag can be switched on alone. Choose the default set or every tag first.</source>
+        <translation>Уз избор „Ниједна ознака из библиотеке” за сајт не може се укључити појединачна ознака. Најпре изаберите подразумевани скуп или све ознаке.</translation>
+    </message>
+    <message>
+        <source>%tag is switched on.</source>
+        <translation>Ознака %tag је укључена.</translation>
+    </message>
+    <message>
+        <source>%tag is switched off.</source>
+        <translation>Ознака %tag је искључена.</translation>
+    </message>
+    <message>
+        <source>The content was scanned: %attributes rich text attributes, %uses uses of custom tags.</source>
+        <translation>Садржај је скениран: %attributes атрибута обогаћеног текста, %uses употреба прилагођених ознака.</translation>
+    </message>
+    <message>
+        <source>The report could not be kept in %file.</source>
+        <translation>Извештај није могао да се сачува у %file .</translation>
+    </message>
+    <message>
+        <source>Usage</source>
+        <translation>Коришћење</translation>
+    </message>
+    <message>
+        <source>Choose a class attribute.</source>
+        <translation>Изаберите атрибут класе.</translation>
+    </message>
+    <message>
+        <source>%tag is allowed in %attribute.</source>
+        <translation>Ознака %tag је дозвољена у %attribute .</translation>
+    </message>
+    <message>
+        <source>%tag is no longer offered in %attribute.</source>
+        <translation>Ознака %tag се више не нуди у %attribute .</translation>
+    </message>
+    <message>
+        <source>The preset %id was removed.</source>
+        <translation>Поставка %id је уклоњена.</translation>
+    </message>
+    <message>
+        <source>The preset %id was saved.</source>
+        <translation>Поставка %id је сачувана.</translation>
+    </message>
+    <message>
+        <source>Presets</source>
+        <translation>Предефинисане поставке</translation>
+    </message>
+    <message>
+        <source>Nothing was written: %reason</source>
+        <translation>Ништа није уписано: %reason</translation>
+    </message>
+    <message>
+        <source>The settings already said so; nothing was written.</source>
+        <translation>Подешавања су то већ садржала; ништа није уписано.</translation>
+    </message>
+    <message>
+        <source>%done Written to %file.</source>
+        <translation>%done Уписано у %file .</translation>
+    </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Прилагођене ознаке</translation>
     </message>
 </context>
 </TS>

@@ -95,6 +95,11 @@ erneut. Importe, die Content-APIs und Skripte schreiben ihn als XML:
 drei Formen und seine Ausgabe: [die Custom Tags](../../customtags/README.md); die Regeln stehen in der
 [Definitionsreferenz](../../referenz/custom-tag-definition.md#12-die-gespeicherte-form-ezxml).
 
+Dieselben Einstellungen schreibt **Setup > Custom Tags** (`customtag/catalog`, Richtlinie `customtag/manage`): die
+Tags nach Familie durchblättern, jeden im Design der Site hell und dunkel ansehen, ihn pro Siteaccess, Klassenattribut
+oder Rolle ein- oder ausschalten, sehen, welche Tags der Inhalt verwendet (`./console exp:customtag:scan`), und Presets
+verwalten. Siehe [Setup > Custom Tags](custom-tag-verwaltung.md).
+
 ## Ausgaben
 
 Derselbe gespeicherte Tag wird für verschiedene Leser dargestellt. Der Ausgabekontext entscheidet, welches Template
@@ -159,6 +164,7 @@ Skripte), und die Übersicht (Setup, RAD-Übersicht) zählt sie.
 
 - [Die Custom-Tag-Bibliothek in der CI](custom-tag-bibliothek-ci.md): die Tests in Shards, die Prüfung auf WCAG 2.2 AA,
   die Übersetzungsprüfung und der 45.000-Tag-Rauchtest
+- [Setup > Custom Tags: Katalog, Live-Vorschau, Schalten, Verwendung und Presets](custom-tag-verwaltung.md)
 - [Referenz der Custom-Tag-Definition](../../referenz/custom-tag-definition.md)
 - [Die Custom Tags, eine Seite pro Tag](../../customtags/README.md)
 - [Custom Tags: die Entwickleranleitung](../../anleitungen/custom-tags-entwickler.md)

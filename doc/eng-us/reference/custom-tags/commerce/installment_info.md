@@ -1,0 +1,40 @@
+# Installment price (`installment_info`)
+
+A price paid in monthly installments, inside a sentence.
+
+A tag of the custom tag library, family **commerce** (commerce and marketing), since 6.0.15. The format is the [custom tag definition reference](../../custom-tag-definition.md); every tag of the family is in the [overview](README.md).
+
+| Property | Value |
+| --- | --- |
+| Id | `installment_info` |
+| In the default set | no |
+| Inline | yes |
+| Contains | `none` |
+| Icon | `calendar_month` |
+| Outputs | web, e-mail, print, feed, api |
+
+## Attributes
+
+| Attribute | Label | Type | Required | Default | Values |
+| --- | --- | --- | --- | --- | --- |
+| `price` | Price | number | yes |  | 0 to 1000000000 |
+| `currency` | Currency | select | no | `eur` | `eur`, `usd`, `gbp`, `chf`, `jpy`, `cad`, `aud`, `sek`, `nok`, `dkk`, `pln`, `czk`, `inr`, `cny`, `brl` |
+| `installments` | Number of installments | number | yes |  | 2 to 120 |
+
+## Example
+
+The tag as the editor stores it in the XML text (ezxmltext):
+
+```xml
+<paragraph>Our price: <custom name="installment_info" custom:price="49.90" custom:installments="2"></custom></paragraph>
+```
+
+## Output
+
+- Web: `design/standard/templates/content/datatype/view/ezxmltags/installment_info.tpl`, root element `<span class="exp-tag exp-tag-installment-info">` with `data-exp-tag="installment_info"`; styles from `stylesheets/customtags/commerce.css` on the design tokens, light and dark mode.
+- E-mail, print, feeds: the same template without scripts or style sheet links.
+- Every value is escaped for its context; addresses only with allowed schemes.
+
+## Accessibility
+
+Native elements (`<span>`), a title names the region through `aria-labelledby`, visible focus ring, targets of at least 24 × 24 pixels, WCAG 2.2 AA contrast in light and dark mode, no motion under `prefers-reduced-motion`. Meaning never depends on color alone.

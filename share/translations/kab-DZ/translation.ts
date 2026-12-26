@@ -15573,6 +15573,14 @@ Azen: ikemmusen ur ttwakksen ara asebded-nsen.</translation>
         <source>Encryption</source>
         <translation>Awgelhen</translation>
     </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Tibzimin tudmawanin</translation>
+    </message>
+    <message>
+        <source>Browse, preview and switch the custom tags of rich text.</source>
+        <translation>Snirem, sken s uzar, teremdeḍ neɣ tsensed tibzimin tudmawanin n uḍris anesbaɣur.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>
@@ -88623,6 +88631,632 @@ Yessefk ad tbeddleḍ asmil n tkerrist s useqdec n tawuri n ubeddel.</translatio
     <message>
         <source>Your order %number was received. Its details are kept encrypted; read them after signing in: %url</source>
         <translation>Taladna-ik %number tewweḍ-d. Talqayt-is tettwaḥrez s uwgelhen; ɣer-itt mi ara teqqneḍ: %url</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/customtag</name>
+    <message>
+        <source>Switched on</source>
+        <translation>Yermed</translation>
+    </message>
+    <message>
+        <source>Switched off</source>
+        <translation>Yensa</translation>
+    </message>
+    <message>
+        <source>In the default set</source>
+        <translation>Deg ugraw amezwer</translation>
+    </message>
+    <message>
+        <source>Used in content</source>
+        <translation>Yettwaseqdec deg ugbur</translation>
+    </message>
+    <message>
+        <source>Not used</source>
+        <translation>Ur yettwaseqdec ara</translation>
+    </message>
+    <message>
+        <source>Every state</source>
+        <translation>Yal addad</translation>
+    </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Tibzimin tudmawanin</translation>
+    </message>
+    <message>
+        <source>Presets</source>
+        <translation>Iɣewwaren uzwiren</translation>
+    </message>
+    <message>
+        <source>A preset is a named set of attribute values of one tag, such as a warning callout. Editors find it next to the tag; the stored text keeps the tag and its values, so removing a preset changes no text.</source>
+        <translation>Aɣewwaṛ uzwir d agraw s yisem n wazalen n waylaten n yiwet n tebzimt, am tenkult n walɣu. Imaẓragen ad t-afen ɣer tama n tebzimt; aḍris yettwakelsen ad iḥrez tabzimt d wazalen-is, ihi tukksa n uɣewwaṛ ur ttbeddil ara aḍris.</translation>
+    </message>
+    <message>
+        <source>Settings of</source>
+        <translation>Iɣewwaren n</translation>
+    </message>
+    <message>
+        <source>Every siteaccess (settings/override)</source>
+        <translation>Yal anekcum ɣer usmel (settings/override)</translation>
+    </message>
+    <message>
+        <source>Show</source>
+        <translation>Sken</translation>
+    </message>
+    <message>
+        <source>Presets (%count)</source>
+        <translation>Iɣewwaren uzwiren (%count)</translation>
+    </message>
+    <message>
+        <source>Only the tag %tag.</source>
+        <translation>Ala tabzimt %tag.</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Akk</translation>
+    </message>
+    <message>
+        <source>Preset</source>
+        <translation>Aɣewwaṛ uzwir</translation>
+    </message>
+    <message>
+        <source>Tag</source>
+        <translation>Tabzimt</translation>
+    </message>
+    <message>
+        <source>Values</source>
+        <translation>Azalen</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Kkes</translation>
+    </message>
+    <message>
+        <source>No preset yet.</source>
+        <translation>Ulac aɣewwaṛ uzwir akka tura.</translation>
+    </message>
+    <message>
+        <source>Add or replace a preset</source>
+        <translation>Rnu neɣ semselsi aɣewwaṛ uzwir</translation>
+    </message>
+    <message>
+        <source>Id</source>
+        <translation>Asulay</translation>
+    </message>
+    <message>
+        <source>Lowercase letters, digits and underscores; an existing id is replaced.</source>
+        <translation>Isekkilen imecṭuḥen, izwilen d yijerriḍen n ddaw; asulay yellan ad yettwasemselsi.</translation>
+    </message>
+    <message>
+        <source>Label</source>
+        <translation>Tabzimt n uɣawas</translation>
+    </message>
+    <message>
+        <source>Description</source>
+        <translation>Aglam</translation>
+    </message>
+    <message>
+        <source>Attribute values</source>
+        <translation>Azalen n waylaten</translation>
+    </message>
+    <message>
+        <source>One name=value per line, for example variant=warning. Each value is checked against its attribute.</source>
+        <translation>Yiwen name=value deg yal izirig, amedya variant=warning. Yal azal yettwasenqed s wayla-s.</translation>
+    </message>
+    <message>
+        <source>Saved in content.ini of the chosen settings. You are asked to verify it is you before anything is written.</source>
+        <translation>Yettwakles deg content.ini n yiɣewwaren yettwafernen. Ad k-d-nessuter ad tsentmeḍ d kečč send ad yettwaru kra.</translation>
+    </message>
+    <message>
+        <source>Save the preset</source>
+        <translation>Sekles aɣewwaṛ uzwir</translation>
+    </message>
+    <message>
+        <source>What was written</source>
+        <translation>Ayen yettwarun</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>Yermed</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>Yensa</translation>
+    </message>
+    <message>
+        <source>Live preview</source>
+        <translation>Taskant tusridt</translation>
+    </message>
+    <message>
+        <source>Rendered with the templates and style sheets of the siteaccess. Nothing is stored.</source>
+        <translation>Yettwaskan s tmudmiwin d yiferkiyen n uɣanib n unekcum ɣer usmel. Ulac ayen yettwakelsen.</translation>
+    </message>
+    <message>
+        <source>Design of</source>
+        <translation>Aɣanib n</translation>
+    </message>
+    <message>
+        <source>Yes</source>
+        <translation>Ih</translation>
+    </message>
+    <message>
+        <source>No</source>
+        <translation>Uhu</translation>
+    </message>
+    <message>
+        <source>Text inside the tag</source>
+        <translation>Aḍris deg tebzimt</translation>
+    </message>
+    <message>
+        <source>Show the preview</source>
+        <translation>Sken taskant</translation>
+    </message>
+    <message>
+        <source>Preview in light mode</source>
+        <translation>Taskant deg uskar aceɛlan</translation>
+    </message>
+    <message>
+        <source>Light</source>
+        <translation>Aceɛlan</translation>
+    </message>
+    <message>
+        <source>Preview in dark mode</source>
+        <translation>Taskant deg uskar ubrik</translation>
+    </message>
+    <message>
+        <source>Dark</source>
+        <translation>Ubrik</translation>
+    </message>
+    <message>
+        <source>Definition</source>
+        <translation>Tabadut</translation>
+    </message>
+    <message>
+        <source>Family</source>
+        <translation>Tawacult</translation>
+    </message>
+    <message>
+        <source>Since</source>
+        <translation>Seg</translation>
+    </message>
+    <message>
+        <source>Placement</source>
+        <translation>Asers</translation>
+    </message>
+    <message>
+        <source>inline</source>
+        <translation>deg yizirig</translation>
+    </message>
+    <message>
+        <source>block</source>
+        <translation>iḥder</translation>
+    </message>
+    <message>
+        <source>contains: %contains</source>
+        <translation>yegber: %contains</translation>
+    </message>
+    <message>
+        <source>Default set</source>
+        <translation>Agraw amezwer</translation>
+    </message>
+    <message>
+        <source>Outputs</source>
+        <translation>Tuffɣiwin</translation>
+    </message>
+    <message>
+        <source>Also stored as</source>
+        <translation>Yettwakles daɣen s yisem</translation>
+    </message>
+    <message>
+        <source>Consent facade</source>
+        <translation>Amkan n umsisi</translation>
+    </message>
+    <message>
+        <source>Trusted</source>
+        <translation>Yettwaman</translation>
+    </message>
+    <message>
+        <source>Writes raw HTML; storing it needs customtag/trusted.</source>
+        <translation>Yettaru HTML aneqsi; akles-is yesra customtag/trusted.</translation>
+    </message>
+    <message>
+        <source>Attribute</source>
+        <translation>Ayla</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>Anaw</translation>
+    </message>
+    <message>
+        <source>Default</source>
+        <translation>Amezwer</translation>
+    </message>
+    <message>
+        <source>required</source>
+        <translation>ilaq</translation>
+    </message>
+    <message>
+        <source>Switch on and off</source>
+        <translation>Rmed neɣ sens</translation>
+    </message>
+    <message>
+        <source>Switch off for these settings</source>
+        <translation>Sens i yiɣewwaren-a</translation>
+    </message>
+    <message>
+        <source>Switch on for these settings</source>
+        <translation>Rmed i yiɣewwaren-a</translation>
+    </message>
+    <message>
+        <source>Class attribute</source>
+        <translation>Ayla n usmil</translation>
+    </message>
+    <message>
+        <source>allowed</source>
+        <translation>yettusireg</translation>
+    </message>
+    <message>
+        <source>not offered</source>
+        <translation>ur yettwasumer ara</translation>
+    </message>
+    <message>
+        <source>Allow here</source>
+        <translation>Sireg dagi</translation>
+    </message>
+    <message>
+        <source>Do not offer here</source>
+        <translation>Ur d-sumur ara dagi</translation>
+    </message>
+    <message>
+        <source>A class attribute without a list is offered every tag of the site. Not offering a tag in it starts its list with the other tags the site offers.</source>
+        <translation>Ayla n usmil war tabdart yettwasumer-as-d yal tabzimt n usmel. Ma ur d-tsumreḍ ara tabzimt deg-s, tabdart-is ad tebdu s tebzimin-nniḍen i d-yessumur usmel.</translation>
+    </message>
+    <message>
+        <source>Written to content.ini of the chosen settings through the INI editor, after you verified it is you.</source>
+        <translation>Yettwaru deg content.ini n yiɣewwaren yettwafernen s umaẓrag INI, mbeɛd mi tsentmeḍ d kečč.</translation>
+    </message>
+    <message>
+        <source>Roles</source>
+        <translation>Timlilin</translation>
+    </message>
+    <message>
+        <source>Editors are offered this tag only when one of their roles grants it.</source>
+        <translation>Imaẓragen ad d-ttwasumren tabzimt-a ala mi ara tt-tefk yiwet n temlilin-nsen.</translation>
+    </message>
+    <message>
+        <source>The roles do not decide which tags editors are offered (the choice for the site is off).</source>
+        <translation>Timlilin ur ttextirint ara tibzimin i d-yettwasumren i yimaẓragen (afran n usmel yensa).</translation>
+    </message>
+    <message>
+        <source>Role</source>
+        <translation>Tamlilt</translation>
+    </message>
+    <message>
+        <source>Policy</source>
+        <translation>Tasertit</translation>
+    </message>
+    <message>
+        <source>Grants this tag</source>
+        <translation>Tettak tabzimt-a</translation>
+    </message>
+    <message>
+        <source>Tag: %tags</source>
+        <translation>Tabzimt: %tags</translation>
+    </message>
+    <message>
+        <source>No role has a customtag policy.</source>
+        <translation>Ulac tamlilt ɣer tella tsertit customtag.</translation>
+    </message>
+    <message>
+        <source>Roles and policies</source>
+        <translation>Timlilin d tsertiyin</translation>
+    </message>
+    <message>
+        <source>No preset for this tag.</source>
+        <translation>Ulac aɣewwaṛ uzwir i tebzimt-a.</translation>
+    </message>
+    <message>
+        <source>Manage the presets</source>
+        <translation>Sefrek iɣewwaren uzwiren</translation>
+    </message>
+    <message>
+        <source>Uses</source>
+        <translation>Iseqdacen</translation>
+    </message>
+    <message>
+        <source>%count uses in %objects objects.</source>
+        <translation>%count n useqdec deg %objects n tɣawsiwin.</translation>
+    </message>
+    <message>
+        <source>Not used in the content of the last scan.</source>
+        <translation>Ur yettwaseqdec ara deg ugbur n unadi aneggaru.</translation>
+    </message>
+    <message>
+        <source>No usage scan yet.</source>
+        <translation>Mazal ur yelli unadi n useqdec.</translation>
+    </message>
+    <message>
+        <source>Usage report</source>
+        <translation>Aneqqis n useqdec</translation>
+    </message>
+    <message>
+        <source>Layout and text</source>
+        <translation>Asiskel d uḍris</translation>
+    </message>
+    <message>
+        <source>Media</source>
+        <translation>Imidyaten</translation>
+    </message>
+    <message>
+        <source>Data and content</source>
+        <translation>Isefka d ugbur</translation>
+    </message>
+    <message>
+        <source>Commerce and marketing</source>
+        <translation>Tasenzit d ssuq</translation>
+    </message>
+    <message>
+        <source>Other</source>
+        <translation>Wayeḍ</translation>
+    </message>
+    <message>
+        <source>The library of custom tags editors insert into rich text. Switch a tag on or off for a siteaccess, a class attribute or a role; stored content always renders and stays editable.</source>
+        <translation>Tamkarḍit n tebzimin tudmawanin i sseqdacen imaẓragen deg uḍris anesbaɣur. Rmed neɣ sens tabzimt i unekcum ɣer usmel, ayla n usmil neɣ tamlilt; agbur yettwakelsen yettwaskan yal tikkelt yerna yettwabeddal.</translation>
+    </message>
+    <message>
+        <source>Usage</source>
+        <translation>Aseqdec</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Nadi</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Addad</translation>
+    </message>
+    <message>
+        <source>Filter</source>
+        <translation>Sizdeg</translation>
+    </message>
+    <message>
+        <source>Families</source>
+        <translation>Tiwaculin</translation>
+    </message>
+    <message>
+        <source>All (%count)</source>
+        <translation>Akk (%count)</translation>
+    </message>
+    <message>
+        <source>%count tags, %on switched on</source>
+        <translation>%count n tebzimin, %on yermden</translation>
+    </message>
+    <message>
+        <source>Uses from the scan of %date.</source>
+        <translation>Iseqdacen seg unadi n %date.</translation>
+    </message>
+    <message>
+        <source>Kind</source>
+        <translation>Ṣṣenf</translation>
+    </message>
+    <message>
+        <source>Switch</source>
+        <translation>Abeddal</translation>
+    </message>
+    <message>
+        <source>Also stored as %aliases</source>
+        <translation>Yettwakles daɣen s yisem %aliases</translation>
+    </message>
+    <message>
+        <source>default set</source>
+        <translation>agraw amezwer</translation>
+    </message>
+    <message>
+        <source>trusted</source>
+        <translation>yettwaman</translation>
+    </message>
+    <message>
+        <source>consent</source>
+        <translation>amsisi</translation>
+    </message>
+    <message>
+        <source>script</source>
+        <translation>asekript</translation>
+    </message>
+    <message>
+        <source>Switch off</source>
+        <translation>Sens</translation>
+    </message>
+    <message>
+        <source>Switch on</source>
+        <translation>Rmed</translation>
+    </message>
+    <message>
+        <source>No tag matches the filter.</source>
+        <translation>Ulac tabzimt yemṣadan d yimsizdeg.</translation>
+    </message>
+    <message>
+        <source>This siteaccess has no library tag.</source>
+        <translation>Anekcum-a ɣer usmel ur yesɛi ara tabzimt n temkarḍit.</translation>
+    </message>
+    <message>
+        <source>Choices for the site</source>
+        <translation>Ifranen n usmel</translation>
+    </message>
+    <message>
+        <source>Library tags offered to editors</source>
+        <translation>Tibzimin n temkarḍit i d-yettwasumren i yimaẓragen</translation>
+    </message>
+    <message>
+        <source>The curated default set, with the tags switched on and off here</source>
+        <translation>Agraw amezwer yettwafernen, s tebzimin yermden d yensan dagi</translation>
+    </message>
+    <message>
+        <source>Every library tag, but the tags switched off here</source>
+        <translation>Yal tabzimt n temkarḍit, ala tid yensan dagi</translation>
+    </message>
+    <message>
+        <source>No library tag</source>
+        <translation>Ulac tabzimt n temkarḍit</translation>
+    </message>
+    <message>
+        <source>Offer editors only the tags their roles grant (customtag/use)</source>
+        <translation>Sumer-d i yimaẓragen ala tibzimin i fkant temlilin-nsen (customtag/use)</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Sekles</translation>
+    </message>
+    <message>
+        <source>Which custom tags the published content uses. The scan reads the current version of every rich text and changes nothing.</source>
+        <translation>Anti tibzimin tudmawanin i yesseqdac ugbur i d-yeffɣen. Anadi yeɣɣar lqem amiran n yal aḍris anesbaɣur yerna ur yettbeddil acemma.</translation>
+    </message>
+    <message>
+        <source>Scan now</source>
+        <translation>Nadi tura</translation>
+    </message>
+    <message>
+        <source>uses</source>
+        <translation>iseqdacen</translation>
+    </message>
+    <message>
+        <source>tags used</source>
+        <translation>tibzimin yettwaseqdcen</translation>
+    </message>
+    <message>
+        <source>of %count rich texts</source>
+        <translation>seg %count n yiḍrisen inesbuɣar</translation>
+    </message>
+    <message>
+        <source>unknown</source>
+        <translation>arussin</translation>
+    </message>
+    <message>
+        <source>used but switched off</source>
+        <translation>yettwaseqdec maca yensa</translation>
+    </message>
+    <message>
+        <source>Tags content.ini does not define</source>
+        <translation>Tibzimin ur d-yesbadu ara content.ini</translation>
+    </message>
+    <message>
+        <source>They render as plain text: an extension that was removed, or a name that changed. Add an alias or the definition. %names</source>
+        <translation>Ttwaskanent d aḍris aḥerfi: asiɣzef yettwakksen, neɣ isem yettubeddlen. Rnu isem-nniḍen neɣ tabadut. %names</translation>
+    </message>
+    <message>
+        <source>Used but switched off</source>
+        <translation>Yettwaseqdec maca yensa</translation>
+    </message>
+    <message>
+        <source>What is stored still renders and stays editable; editors are only no longer offered these tags for new content. %names</source>
+        <translation>Ayen yettwakelsen mazal yettwaskan yerna yettwabeddal; imaẓragen kan ur d-ttwasumrent ara tebzimin-a i ugbur amaynut. %names</translation>
+    </message>
+    <message>
+        <source>Tags</source>
+        <translation>Tibzimin</translation>
+    </message>
+    <message>
+        <source>Scanned %date.</source>
+        <translation>Yettwanda ass n %date.</translation>
+    </message>
+    <message>
+        <source>Objects</source>
+        <translation>Tiɣawsiwin</translation>
+    </message>
+    <message>
+        <source>alias of %tag</source>
+        <translation>isem-nniḍen n %tag</translation>
+    </message>
+    <message>
+        <source>library</source>
+        <translation>tamkarḍit</translation>
+    </message>
+    <message>
+        <source>switched off</source>
+        <translation>yensa</translation>
+    </message>
+    <message>
+        <source>The content uses no custom tag.</source>
+        <translation>Agbur ur yesseqdac ara tabzimt tudmawant.</translation>
+    </message>
+    <message>
+        <source>No scan yet. Scan now, or run ./console exp:customtag:scan --save.</source>
+        <translation>Mazal ur yelli unadi. Nadi tura, neɣ sedu ./console exp:customtag:scan --save.</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/customtag</name>
+    <message>
+        <source>The choices for the site were saved.</source>
+        <translation>Ifranen n usmel ttwakelsen.</translation>
+    </message>
+    <message>
+        <source>Unknown library tag.</source>
+        <translation>Tabzimt n temkarḍit tarussint.</translation>
+    </message>
+    <message>
+        <source>With "No library tag" for the site no tag can be switched on alone. Choose the default set or every tag first.</source>
+        <translation>Ma yella "Ulac tabzimt n temkarḍit" i usmel, ur tezmireḍ ara ad termedeḍ tabzimt weḥd-s. Fren deg tazwara agraw amezwer neɣ yal tabzimt.</translation>
+    </message>
+    <message>
+        <source>%tag is switched on.</source>
+        <translation>%tag yermed.</translation>
+    </message>
+    <message>
+        <source>%tag is switched off.</source>
+        <translation>%tag yensa.</translation>
+    </message>
+    <message>
+        <source>The content was scanned: %attributes rich text attributes, %uses uses of custom tags.</source>
+        <translation>Agbur yettwanda: %attributes n waylaten n uḍris anesbaɣur, %uses n useqdec n tebzimin tudmawanin.</translation>
+    </message>
+    <message>
+        <source>The report could not be kept in %file.</source>
+        <translation>Ur yezmir ara ad yettwaḥrez uneqqis deg %file.</translation>
+    </message>
+    <message>
+        <source>Usage</source>
+        <translation>Aseqdec</translation>
+    </message>
+    <message>
+        <source>Choose a class attribute.</source>
+        <translation>Fren ayla n usmil.</translation>
+    </message>
+    <message>
+        <source>%tag is allowed in %attribute.</source>
+        <translation>%tag yettusireg deg %attribute.</translation>
+    </message>
+    <message>
+        <source>%tag is no longer offered in %attribute.</source>
+        <translation>%tag ur yettwasumer ara tura deg %attribute.</translation>
+    </message>
+    <message>
+        <source>The preset %id was removed.</source>
+        <translation>Aɣewwaṛ uzwir %id yettwakkes.</translation>
+    </message>
+    <message>
+        <source>The preset %id was saved.</source>
+        <translation>Aɣewwaṛ uzwir %id yettwakles.</translation>
+    </message>
+    <message>
+        <source>Presets</source>
+        <translation>Iɣewwaren uzwiren</translation>
+    </message>
+    <message>
+        <source>Nothing was written: %reason</source>
+        <translation>Ulac ayen yettwarun: %reason</translation>
+    </message>
+    <message>
+        <source>The settings already said so; nothing was written.</source>
+        <translation>Iɣewwaren nnan yakan akka; ulac ayen yettwarun.</translation>
+    </message>
+    <message>
+        <source>%done Written to %file.</source>
+        <translation>%done Yettwaru deg %file.</translation>
+    </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Tibzimin tudmawanin</translation>
     </message>
 </context>
 </TS>

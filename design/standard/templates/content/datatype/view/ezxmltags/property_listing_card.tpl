@@ -1,0 +1,12 @@
+{* Library tag property_listing_card (content.ini [property_listing_card]). A house or flat for sale or rent with price, rooms, living area, location and image.
+   Commerce family layout (stylesheets/customtags/commerce.css); every value comes escaped from $customtag.
+   Override this template per design. *}
+<article class="exp-tag exp-tag-property-listing-card exp-cm exp-cm--block" data-exp-tag="property_listing_card"{if $customtag.attr.title|ne( '' )} aria-labelledby="{$customtag.id}"{/if}>
+{if $customtag.attr.image|ne( '' )}<img class="exp-cm__image" src="{$customtag.attr.image}" alt="{$customtag.attr.alt}" loading="lazy" decoding="async">{/if}
+{if $customtag.attr.title|ne( '' )}<h3 class="exp-cm__title exp-tag-property-listing-card__title" id="{$customtag.id}">{$customtag.attr.title}</h3>{/if}
+<p class="exp-cm__badges"><span class="exp-cm__status exp-cm__status--{$customtag.attr.offer}">{if eq( $customtag.attr.offer, 'for_sale' )}{'For sale'|i18n( 'design/standard/content/datatype/customtag' )}{elseif eq( $customtag.attr.offer, 'for_rent' )}{'For rent'|i18n( 'design/standard/content/datatype/customtag' )}{/if}</span></p>
+{if $customtag.attr.price|ne( '' )}<p class="exp-cm__price"><data class="exp-cm__amount" value="{$customtag.attr.price}">{$customtag.attr.price}</data> <span class="exp-cm__currency">{$customtag.attr.currency|upcase}</span></p>{/if}
+{if or( $customtag.attr.rooms|ne( '' ), $customtag.attr.area|ne( '' ), $customtag.attr.location|ne( '' ) )}<dl class="exp-cm__facts">{if $customtag.attr.rooms|ne( '' )}<div class="exp-cm__fact"><dt>{'Rooms'|i18n( 'design/standard/content/datatype/customtag' )}</dt><dd>{$customtag.attr.rooms}</dd></div>{/if}{if $customtag.attr.area|ne( '' )}<div class="exp-cm__fact"><dt>{'Living area in m²'|i18n( 'design/standard/content/datatype/customtag' )}</dt><dd>{$customtag.attr.area}</dd></div>{/if}{if $customtag.attr.location|ne( '' )}<div class="exp-cm__fact"><dt>{'Location'|i18n( 'design/standard/content/datatype/customtag' )}</dt><dd>{$customtag.attr.location}</dd></div>{/if}</dl>{/if}
+{if $content|trim|ne( '' )}<div class="exp-cm__body">{$content}</div>{/if}
+{if $customtag.attr.url|ne( '' )}<p class="exp-cm__actions"><a class="exp-cm__action" href="{$customtag.attr.url}">{if $customtag.attr.label|ne( '' )}{$customtag.attr.label}{else}{'View the property'|i18n( 'design/standard/content/datatype/customtag' )}{/if}</a></p>{/if}
+</article>{$customtag.jsonld}{$customtag.assets}

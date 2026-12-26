@@ -82,7 +82,7 @@ class expI18nDraftEngineExpai implements expI18nDraftEngine
             '- Never translate product names, formats, file names, settings, code, or text in backticks or quotes that is code.',
             '- Labels, buttons and titles stay short; help texts are full sentences in the formal register usual for software in this language.',
             '- The context (a path) and the comment tell what a string is; use them to choose the meaning.',
-            '- Answer with one JSON object and nothing else: the number of each string as the key, its translation as the value.',
+            '- Answer with one JSON object and nothing else: the number of each string as the key, its translation as a plain string (not an object) as the value.',
         );
         if ( !empty( $worklist['glossary']['keep'] ) )
             $lines[] = 'Never translate these terms; write them exactly so: ' . implode( ', ', $worklist['glossary']['keep'] ) . '.';
@@ -153,6 +153,9 @@ class expI18nDraftEngineExpai implements expI18nDraftEngine
         foreach ( is_array( $data ) ? $data : array() as $key => $value )
         {
             $n = (int) $key;
+            // Some answers repeat the shape of the question: { "1": { "source": "...", "translation": "..." } }
+            if ( is_array( $value ) && isset( $value['translation'] ) )
+                $value = $value['translation'];
             if ( (string) $n === (string) $key && $n >= 1 && $n <= $count && is_string( $value ) )
                 $out[$n - 1] = $value;
         }

@@ -15573,6 +15573,14 @@ Yaadannoo: Paakeejiiwwan diriirsi isaanii hin haqamu.</translation>
         <source>Encryption</source>
         <translation>Icciitiin dhoksuu</translation>
     </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Mallattoowwan addaa</translation>
+    </message>
+    <message>
+        <source>Browse, preview and switch the custom tags of rich text.</source>
+        <translation>Mallattoowwan addaa barreeffama sooressaa sakatta'i, dursii ilaali, akkasumas bani yookiin cufi.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>
@@ -88623,6 +88631,632 @@ Gita noodii hojii jijjiiruu fayyadamuun jijjiiruu qabdu.</translation>
     <message>
         <source>Your order %number was received. Its details are kept encrypted; read them after signing in: %url</source>
         <translation>Ajajni kee %number fudhatameera. Bal'inni isaa icciitiin dhokfamee kuufama; erga seentee booda dubbisi: %url</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/customtag</name>
+    <message>
+        <source>Switched on</source>
+        <translation>Banameera</translation>
+    </message>
+    <message>
+        <source>Switched off</source>
+        <translation>Cufameera</translation>
+    </message>
+    <message>
+        <source>In the default set</source>
+        <translation>Tuuta durtii keessa jira</translation>
+    </message>
+    <message>
+        <source>Used in content</source>
+        <translation>Qabiyyee keessatti fayyadame</translation>
+    </message>
+    <message>
+        <source>Not used</source>
+        <translation>Hin fayyadamne</translation>
+    </message>
+    <message>
+        <source>Every state</source>
+        <translation>Haala hunda</translation>
+    </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Mallattoowwan addaa</translation>
+    </message>
+    <message>
+        <source>Presets</source>
+        <translation>Qindaa'inoota qophaa'an</translation>
+    </message>
+    <message>
+        <source>A preset is a named set of attribute values of one tag, such as a warning callout. Editors find it next to the tag; the stored text keeps the tag and its values, so removing a preset changes no text.</source>
+        <translation>Qindaa'inni dursee qophaa'e tuuta gatiiwwan amala mallattoo tokkoo maqaa qabu dha, fakkeenyaaf saanduqa akeekkachiisaa. Gulaaltonni mallattoo biratti argatu; barreeffamni kuufame mallattoo fi gatiiwwan isaa qabata, kanaaf qindaa'ina baasuun barreeffama kamiyyuu hin jijjiiru.</translation>
+    </message>
+    <message>
+        <source>Settings of</source>
+        <translation>Qindaa'ina</translation>
+    </message>
+    <message>
+        <source>Every siteaccess (settings/override)</source>
+        <translation>Seensa marsariitii hunda (settings/override)</translation>
+    </message>
+    <message>
+        <source>Show</source>
+        <translation>Agarsiisi</translation>
+    </message>
+    <message>
+        <source>Presets (%count)</source>
+        <translation>Qindaa'ina qophaa'e (%count)</translation>
+    </message>
+    <message>
+        <source>Only the tag %tag.</source>
+        <translation>Mallattoo %tag qofa.</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Hunda</translation>
+    </message>
+    <message>
+        <source>Preset</source>
+        <translation>Qindaa'ina qophaa'e</translation>
+    </message>
+    <message>
+        <source>Tag</source>
+        <translation>Mallattoo</translation>
+    </message>
+    <message>
+        <source>Values</source>
+        <translation>Gatiiwwan</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Baasi</translation>
+    </message>
+    <message>
+        <source>No preset yet.</source>
+        <translation>Qindaa'inni qophaa'e ammatti hin jiru.</translation>
+    </message>
+    <message>
+        <source>Add or replace a preset</source>
+        <translation>Qindaa'ina qophaa'e ida'i yookiin bakka buusi</translation>
+    </message>
+    <message>
+        <source>Id</source>
+        <translation>ID</translation>
+    </message>
+    <message>
+        <source>Lowercase letters, digits and underscores; an existing id is replaced.</source>
+        <translation>Qubee xixiqqaa, lakkoofsota fi sarara jalaa; ID jiru ni bakka bu'ama.</translation>
+    </message>
+    <message>
+        <source>Label</source>
+        <translation>Moggaasa</translation>
+    </message>
+    <message>
+        <source>Description</source>
+        <translation>Ibsa</translation>
+    </message>
+    <message>
+        <source>Attribute values</source>
+        <translation>Gatiiwwan amalaa</translation>
+    </message>
+    <message>
+        <source>One name=value per line, for example variant=warning. Each value is checked against its attribute.</source>
+        <translation>Sarara tokko irratti name=value tokko, fakkeenyaaf variant=warning. Gatiin hundi amala isaa waliin ni mirkanaa'a.</translation>
+    </message>
+    <message>
+        <source>Saved in content.ini of the chosen settings. You are asked to verify it is you before anything is written.</source>
+        <translation>content.ini qindaa'ina filatame keessatti kuufama. Wanti tokkoyyuu osoo hin barreeffamin dura eenyummaa kee akka mirkaneessitu ni gaafatamta.</translation>
+    </message>
+    <message>
+        <source>Save the preset</source>
+        <translation>Qindaa'ina qophaa'e olkaa'i</translation>
+    </message>
+    <message>
+        <source>What was written</source>
+        <translation>Wanta barreeffame</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>Banaa</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>Cufaa</translation>
+    </message>
+    <message>
+        <source>Live preview</source>
+        <translation>Dursee ilaaluu kallattii</translation>
+    </message>
+    <message>
+        <source>Rendered with the templates and style sheets of the siteaccess. Nothing is stored.</source>
+        <translation>Unkawwan fi xaa'ii akkaataa seensa marsariitiitiin agarsiifame. Wanti kuufame hin jiru.</translation>
+    </message>
+    <message>
+        <source>Design of</source>
+        <translation>Dizaayinii</translation>
+    </message>
+    <message>
+        <source>Yes</source>
+        <translation>Eeyyee</translation>
+    </message>
+    <message>
+        <source>No</source>
+        <translation>Lakki</translation>
+    </message>
+    <message>
+        <source>Text inside the tag</source>
+        <translation>Barreeffama mallattoo keessa jiru</translation>
+    </message>
+    <message>
+        <source>Show the preview</source>
+        <translation>Dursee ilaaluu agarsiisi</translation>
+    </message>
+    <message>
+        <source>Preview in light mode</source>
+        <translation>Haala ifaatti dursee ilaali</translation>
+    </message>
+    <message>
+        <source>Light</source>
+        <translation>Ifaa</translation>
+    </message>
+    <message>
+        <source>Preview in dark mode</source>
+        <translation>Haala dukkanaatti dursee ilaali</translation>
+    </message>
+    <message>
+        <source>Dark</source>
+        <translation>Dukkana</translation>
+    </message>
+    <message>
+        <source>Definition</source>
+        <translation>Hiika</translation>
+    </message>
+    <message>
+        <source>Family</source>
+        <translation>Maatii</translation>
+    </message>
+    <message>
+        <source>Since</source>
+        <translation>Irraa eegalee</translation>
+    </message>
+    <message>
+        <source>Placement</source>
+        <translation>Teessuma</translation>
+    </message>
+    <message>
+        <source>inline</source>
+        <translation>sarara keessa</translation>
+    </message>
+    <message>
+        <source>block</source>
+        <translation>bulookii</translation>
+    </message>
+    <message>
+        <source>contains: %contains</source>
+        <translation>of keessaa qaba: %contains</translation>
+    </message>
+    <message>
+        <source>Default set</source>
+        <translation>Tuuta durtii</translation>
+    </message>
+    <message>
+        <source>Outputs</source>
+        <translation>Ba'iiwwan</translation>
+    </message>
+    <message>
+        <source>Also stored as</source>
+        <translation>Akka kanaattis kuufama</translation>
+    </message>
+    <message>
+        <source>Consent facade</source>
+        <translation>Haguugduu hayyamaa</translation>
+    </message>
+    <message>
+        <source>Trusted</source>
+        <translation>Amanamaa</translation>
+    </message>
+    <message>
+        <source>Writes raw HTML; storing it needs customtag/trusted.</source>
+        <translation>HTML dheedhii barreessa; kuusuuf customtag/trusted barbaachisa.</translation>
+    </message>
+    <message>
+        <source>Attribute</source>
+        <translation>Amala</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>Gosa</translation>
+    </message>
+    <message>
+        <source>Default</source>
+        <translation>Durtii</translation>
+    </message>
+    <message>
+        <source>required</source>
+        <translation>dirqama</translation>
+    </message>
+    <message>
+        <source>Switch on and off</source>
+        <translation>Bani fi cufi</translation>
+    </message>
+    <message>
+        <source>Switch off for these settings</source>
+        <translation>Qindaa'ina kanaaf cufi</translation>
+    </message>
+    <message>
+        <source>Switch on for these settings</source>
+        <translation>Qindaa'ina kanaaf bani</translation>
+    </message>
+    <message>
+        <source>Class attribute</source>
+        <translation>Amala gitaa</translation>
+    </message>
+    <message>
+        <source>allowed</source>
+        <translation>hayyamameera</translation>
+    </message>
+    <message>
+        <source>not offered</source>
+        <translation>hin dhiyaatu</translation>
+    </message>
+    <message>
+        <source>Allow here</source>
+        <translation>Asitti hayyami</translation>
+    </message>
+    <message>
+        <source>Do not offer here</source>
+        <translation>Asitti hin dhiyeessin</translation>
+    </message>
+    <message>
+        <source>A class attribute without a list is offered every tag of the site. Not offering a tag in it starts its list with the other tags the site offers.</source>
+        <translation>Amalli gitaa tarree hin qabne mallattoo marsariitii hunda isaaf dhiyaata. Mallattoo tokko keessatti dhiyeessuu dhiisuun tarree isaa mallattoowwan marsariitiin dhiyeessu kanneen biroo wajjin jalqaba.</translation>
+    </message>
+    <message>
+        <source>Written to content.ini of the chosen settings through the INI editor, after you verified it is you.</source>
+        <translation>Eenyummaa kee erga mirkaneessitee booda, gulaalaa INI fayyadamuun content.ini qindaa'ina filatame keessatti barreeffama.</translation>
+    </message>
+    <message>
+        <source>Roles</source>
+        <translation>Gaheewwan</translation>
+    </message>
+    <message>
+        <source>Editors are offered this tag only when one of their roles grants it.</source>
+        <translation>Gulaaltonni mallattoo kana kan argatan gahee isaanii keessaa tokko yoo hayyame qofa.</translation>
+    </message>
+    <message>
+        <source>The roles do not decide which tags editors are offered (the choice for the site is off).</source>
+        <translation>Mallattoo gulaaltotaaf dhiyaatu gaheewwan hin murteessan (filannoon marsariitii cufaa dha).</translation>
+    </message>
+    <message>
+        <source>Role</source>
+        <translation>Gahee</translation>
+    </message>
+    <message>
+        <source>Policy</source>
+        <translation>Imaammata</translation>
+    </message>
+    <message>
+        <source>Grants this tag</source>
+        <translation>Mallattoo kana ni hayyama</translation>
+    </message>
+    <message>
+        <source>Tag: %tags</source>
+        <translation>Mallattoo: %tags</translation>
+    </message>
+    <message>
+        <source>No role has a customtag policy.</source>
+        <translation>Gaheen imaammata customtag qabu hin jiru.</translation>
+    </message>
+    <message>
+        <source>Roles and policies</source>
+        <translation>Gaheewwan fi imaammata</translation>
+    </message>
+    <message>
+        <source>No preset for this tag.</source>
+        <translation>Mallattoo kanaaf qindaa'inni qophaa'e hin jiru.</translation>
+    </message>
+    <message>
+        <source>Manage the presets</source>
+        <translation>Qindaa'inoota qophaa'an bulchi</translation>
+    </message>
+    <message>
+        <source>Uses</source>
+        <translation>Itti fayyadama</translation>
+    </message>
+    <message>
+        <source>%count uses in %objects objects.</source>
+        <translation>Wantoota %objects keessatti fayyadama %count.</translation>
+    </message>
+    <message>
+        <source>Not used in the content of the last scan.</source>
+        <translation>Qabiyyee sakatta'iinsa isa dhumaa keessatti hin fayyadamne.</translation>
+    </message>
+    <message>
+        <source>No usage scan yet.</source>
+        <translation>Sakatta'iinsi itti fayyadamaa ammatti hin jiru.</translation>
+    </message>
+    <message>
+        <source>Usage report</source>
+        <translation>Gabaasa itti fayyadamaa</translation>
+    </message>
+    <message>
+        <source>Layout and text</source>
+        <translation>Caasaa fuulaa fi barreeffama</translation>
+    </message>
+    <message>
+        <source>Media</source>
+        <translation>Miidiyaa</translation>
+    </message>
+    <message>
+        <source>Data and content</source>
+        <translation>Daataa fi qabiyyee</translation>
+    </message>
+    <message>
+        <source>Commerce and marketing</source>
+        <translation>Daldalaa fi gabaa</translation>
+    </message>
+    <message>
+        <source>Other</source>
+        <translation>Kan biraa</translation>
+    </message>
+    <message>
+        <source>The library of custom tags editors insert into rich text. Switch a tag on or off for a siteaccess, a class attribute or a role; stored content always renders and stays editable.</source>
+        <translation>Kuusaa mallattoowwan addaa gulaaltonni barreeffama sooressaa keessatti galchan. Mallattoo seensa marsariitii, amala gitaa yookiin gahee tokkoof bani yookiin cufi; qabiyyeen kuufame yeroo hunda ni agarsiifama, gulaalamuus ni danda'a.</translation>
+    </message>
+    <message>
+        <source>Usage</source>
+        <translation>Itti fayyadama</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Barbaadi</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Haala</translation>
+    </message>
+    <message>
+        <source>Filter</source>
+        <translation>Calaqqisi</translation>
+    </message>
+    <message>
+        <source>Families</source>
+        <translation>Maatiiwwan</translation>
+    </message>
+    <message>
+        <source>All (%count)</source>
+        <translation>Hunda (%count)</translation>
+    </message>
+    <message>
+        <source>%count tags, %on switched on</source>
+        <translation>Mallattoo %count, %on banaa dha</translation>
+    </message>
+    <message>
+        <source>Uses from the scan of %date.</source>
+        <translation>Itti fayyadama sakatta'iinsa %date irraa.</translation>
+    </message>
+    <message>
+        <source>Kind</source>
+        <translation>Akaakuu</translation>
+    </message>
+    <message>
+        <source>Switch</source>
+        <translation>Jijjiiri</translation>
+    </message>
+    <message>
+        <source>Also stored as %aliases</source>
+        <translation>Akka %aliases jedhamuunis kuufama</translation>
+    </message>
+    <message>
+        <source>default set</source>
+        <translation>tuuta durtii</translation>
+    </message>
+    <message>
+        <source>trusted</source>
+        <translation>amanamaa</translation>
+    </message>
+    <message>
+        <source>consent</source>
+        <translation>hayyama</translation>
+    </message>
+    <message>
+        <source>script</source>
+        <translation>iskiriptii</translation>
+    </message>
+    <message>
+        <source>Switch off</source>
+        <translation>Cufi</translation>
+    </message>
+    <message>
+        <source>Switch on</source>
+        <translation>Bani</translation>
+    </message>
+    <message>
+        <source>No tag matches the filter.</source>
+        <translation>Mallattoon calalaa wajjin walsimu hin jiru.</translation>
+    </message>
+    <message>
+        <source>This siteaccess has no library tag.</source>
+        <translation>Seensi marsariitii kun mallattoo kuusaa hin qabu.</translation>
+    </message>
+    <message>
+        <source>Choices for the site</source>
+        <translation>Filannoowwan marsariitii</translation>
+    </message>
+    <message>
+        <source>Library tags offered to editors</source>
+        <translation>Mallattoowwan kuusaa gulaaltotaaf dhiyaatan</translation>
+    </message>
+    <message>
+        <source>The curated default set, with the tags switched on and off here</source>
+        <translation>Tuuta durtii filatame, mallattoowwan asitti banamanii fi cufaman wajjin</translation>
+    </message>
+    <message>
+        <source>Every library tag, but the tags switched off here</source>
+        <translation>Mallattoowwan asitti cufaman malee mallattoo kuusaa hunda</translation>
+    </message>
+    <message>
+        <source>No library tag</source>
+        <translation>Mallattoo kuusaa tokkoyyuu miti</translation>
+    </message>
+    <message>
+        <source>Offer editors only the tags their roles grant (customtag/use)</source>
+        <translation>Gulaaltotaaf mallattoowwan gaheen isaanii hayyamu qofa dhiyeessi (customtag/use)</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Olkaa'i</translation>
+    </message>
+    <message>
+        <source>Which custom tags the published content uses. The scan reads the current version of every rich text and changes nothing.</source>
+        <translation>Mallattoowwan addaa qabiyyeen maxxanfame fayyadamu. Sakatta'iinsi fooyya'iinsa ammaa barreeffama sooressaa hunda dubbisa, homaa hin jijjiiru.</translation>
+    </message>
+    <message>
+        <source>Scan now</source>
+        <translation>Amma sakatta'i</translation>
+    </message>
+    <message>
+        <source>uses</source>
+        <translation>fayyadama</translation>
+    </message>
+    <message>
+        <source>tags used</source>
+        <translation>mallattoowwan fayyadaman</translation>
+    </message>
+    <message>
+        <source>of %count rich texts</source>
+        <translation>barreeffama sooressaa %count keessaa</translation>
+    </message>
+    <message>
+        <source>unknown</source>
+        <translation>hin beekamu</translation>
+    </message>
+    <message>
+        <source>used but switched off</source>
+        <translation>fayyadameera garuu cufaa dha</translation>
+    </message>
+    <message>
+        <source>Tags content.ini does not define</source>
+        <translation>Mallattoowwan content.ini hin ibsine</translation>
+    </message>
+    <message>
+        <source>They render as plain text: an extension that was removed, or a name that changed. Add an alias or the definition. %names</source>
+        <translation>Akka barreeffama salphaatti agarsiifamu: dabalata baafame, yookiin maqaa jijjiirame. Maqaa biraa yookiin hiika ida'i. %names</translation>
+    </message>
+    <message>
+        <source>Used but switched off</source>
+        <translation>Fayyadameera garuu cufaa</translation>
+    </message>
+    <message>
+        <source>What is stored still renders and stays editable; editors are only no longer offered these tags for new content. %names</source>
+        <translation>Wanti kuufame ammallee ni agarsiifama, gulaalamuus ni danda'a; qabiyyee haaraaf qofa mallattoowwan kun gulaaltotaaf hin dhiyaatan. %names</translation>
+    </message>
+    <message>
+        <source>Tags</source>
+        <translation>Mallattoowwan</translation>
+    </message>
+    <message>
+        <source>Scanned %date.</source>
+        <translation>Sakatta'ame: %date.</translation>
+    </message>
+    <message>
+        <source>Objects</source>
+        <translation>Wantoota</translation>
+    </message>
+    <message>
+        <source>alias of %tag</source>
+        <translation>maqaa biraa %tag</translation>
+    </message>
+    <message>
+        <source>library</source>
+        <translation>kuusaa</translation>
+    </message>
+    <message>
+        <source>switched off</source>
+        <translation>cufameera</translation>
+    </message>
+    <message>
+        <source>The content uses no custom tag.</source>
+        <translation>Qabiyyeen mallattoo addaa hin fayyadamu.</translation>
+    </message>
+    <message>
+        <source>No scan yet. Scan now, or run ./console exp:customtag:scan --save.</source>
+        <translation>Sakatta'iinsi ammatti hin jiru. Amma sakatta'i, yookiin ./console exp:customtag:scan --save hojjechiisi.</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/customtag</name>
+    <message>
+        <source>The choices for the site were saved.</source>
+        <translation>Filannoowwan marsariitii olkaa'amaniiru.</translation>
+    </message>
+    <message>
+        <source>Unknown library tag.</source>
+        <translation>Mallattoo kuusaa hin beekamne.</translation>
+    </message>
+    <message>
+        <source>With "No library tag" for the site no tag can be switched on alone. Choose the default set or every tag first.</source>
+        <translation>Marsariitiif "Mallattoo kuusaa tokkoyyuu miti" yoo ta'e mallattoon kophaatti banamuu hin danda'u. Dursa tuuta durtii yookiin mallattoo hunda filadhu.</translation>
+    </message>
+    <message>
+        <source>%tag is switched on.</source>
+        <translation>%tag banameera.</translation>
+    </message>
+    <message>
+        <source>%tag is switched off.</source>
+        <translation>%tag cufameera.</translation>
+    </message>
+    <message>
+        <source>The content was scanned: %attributes rich text attributes, %uses uses of custom tags.</source>
+        <translation>Qabiyyeen sakatta'ameera: amaloota barreeffama sooressaa %attributes, fayyadama mallattoowwan addaa %uses.</translation>
+    </message>
+    <message>
+        <source>The report could not be kept in %file.</source>
+        <translation>Gabaasni %file keessatti kaa'amuu hin dandeenye.</translation>
+    </message>
+    <message>
+        <source>Usage</source>
+        <translation>Itti fayyadama</translation>
+    </message>
+    <message>
+        <source>Choose a class attribute.</source>
+        <translation>Amala gitaa filadhu.</translation>
+    </message>
+    <message>
+        <source>%tag is allowed in %attribute.</source>
+        <translation>%tag %attribute keessatti hayyamameera.</translation>
+    </message>
+    <message>
+        <source>%tag is no longer offered in %attribute.</source>
+        <translation>%tag %attribute keessatti kana booda hin dhiyaatu.</translation>
+    </message>
+    <message>
+        <source>The preset %id was removed.</source>
+        <translation>Qindaa'inni qophaa'e %id baafameera.</translation>
+    </message>
+    <message>
+        <source>The preset %id was saved.</source>
+        <translation>Qindaa'inni qophaa'e %id olkaa'ameera.</translation>
+    </message>
+    <message>
+        <source>Presets</source>
+        <translation>Qindaa'inoota qophaa'an</translation>
+    </message>
+    <message>
+        <source>Nothing was written: %reason</source>
+        <translation>Homtuu hin barreeffamne: %reason</translation>
+    </message>
+    <message>
+        <source>The settings already said so; nothing was written.</source>
+        <translation>Qindaa'inni duraanuu akkas jedha; homtuu hin barreeffamne.</translation>
+    </message>
+    <message>
+        <source>%done Written to %file.</source>
+        <translation>%done %file keessatti barreeffame.</translation>
+    </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Mallattoowwan addaa</translation>
     </message>
 </context>
 </TS>
