@@ -4509,32 +4509,36 @@
         <translation>Kontakt für Fragen</translation>
     </message>
     <message>
-        <source>Road closure</source>
-        <translation>Straßensperrung</translation>
+        <source>Product recall</source>
+        <translation>Produktrückruf</translation>
     </message>
     <message>
-        <source>Announces the closure of a road or path: the section, from when until when, the reason and the detour.</source>
-        <translation>Kündigt die Sperrung einer Straße oder eines Wegs an: Abschnitt, von wann bis wann, Grund und Umleitung.</translation>
+        <source>A product recall with the product, batch numbers, period sold, the hazard and what customers should do.</source>
+        <translation>Ein Produktrückruf mit Produkt, Chargennummern, Verkaufszeitraum, Gefahr und dem, was Kunden tun sollen.</translation>
     </message>
     <message>
-        <source>Road</source>
-        <translation>Straße</translation>
+        <source>Batch numbers</source>
+        <translation>Chargennummern</translation>
     </message>
     <message>
-        <source>Closed from</source>
-        <translation>Gesperrt ab</translation>
+        <source>Sold between</source>
+        <translation>Verkauft im Zeitraum</translation>
     </message>
     <message>
-        <source>Closed until</source>
-        <translation>Gesperrt bis</translation>
+        <source>Hazard</source>
+        <translation>Gefahr</translation>
     </message>
     <message>
-        <source>Reason</source>
-        <translation>Grund</translation>
+        <source>What to do</source>
+        <translation>Was zu tun ist</translation>
     </message>
     <message>
-        <source>Detour</source>
-        <translation>Umleitung</translation>
+        <source>Recall date</source>
+        <translation>Datum des Rückrufs</translation>
+    </message>
+    <message>
+        <source>Hotline</source>
+        <translation>Hotline</translation>
     </message>
     <message>
         <source>Incident report</source>
@@ -4757,12 +4761,20 @@
         <translation>Fällig</translation>
     </message>
     <message>
-        <source>UV index</source>
-        <translation>UV-Index</translation>
+        <source>Allergen information</source>
+        <translation>Allergenkennzeichnung</translation>
     </message>
     <message>
-        <source>The UV index of a place and day with its level and the sun protection it calls for, the level named in text.</source>
-        <translation>Der UV-Index eines Orts und Tages mit seiner Stufe und dem Sonnenschutz, den sie verlangt, die Stufe im Text genannt.</translation>
+        <source>Marks which of the 14 major food allergens a dish or product contains or may contain, in text and not by symbol alone.</source>
+        <translation>Kennzeichnet, welche der 14 Hauptallergene ein Gericht oder Produkt enthält oder enthalten kann, im Text und nicht nur mit Symbolen.</translation>
+    </message>
+    <message>
+        <source>Contains</source>
+        <translation>Enthält</translation>
+    </message>
+    <message>
+        <source>May contain traces of</source>
+        <translation>Kann Spuren enthalten von</translation>
     </message>
     <message>
         <source>Air quality</source>
@@ -5741,10 +5753,6 @@
         <translation>Bedeutung</translation>
     </message>
     <message>
-        <source>What to do</source>
-        <translation>Abhilfe</translation>
-    </message>
-    <message>
         <source>Match</source>
         <translation>Begegnung</translation>
     </message>
@@ -5845,32 +5853,60 @@
         <translation>fällig am %date</translation>
     </message>
     <message>
-        <source>Extreme</source>
-        <translation>Extrem</translation>
+        <source>Cereals containing gluten</source>
+        <translation>Glutenhaltiges Getreide</translation>
     </message>
     <message>
-        <source>Very high</source>
-        <translation>Sehr hoch</translation>
+        <source>Crustaceans</source>
+        <translation>Krebstiere</translation>
     </message>
     <message>
-        <source>Avoid the sun around midday, stay in the shade and protect skin and eyes fully.</source>
-        <translation>Meiden Sie die Mittagssonne, bleiben Sie im Schatten und schützen Sie Haut und Augen vollständig.</translation>
+        <source>Eggs</source>
+        <translation>Eier</translation>
     </message>
     <message>
-        <source>Avoid the sun around midday and wear a shirt, hat, sunglasses and sunscreen.</source>
-        <translation>Meiden Sie die Mittagssonne und tragen Sie Hemd, Hut, Sonnenbrille und Sonnenschutz.</translation>
+        <source>Fish</source>
+        <translation>Fisch</translation>
     </message>
     <message>
-        <source>Seek shade around midday and wear a hat, sunglasses and sunscreen.</source>
-        <translation>Suchen Sie mittags den Schatten und tragen Sie Hut, Sonnenbrille und Sonnenschutz.</translation>
+        <source>Peanuts</source>
+        <translation>Erdnüsse</translation>
     </message>
     <message>
-        <source>Seek shade around midday and use sunscreen.</source>
-        <translation>Suchen Sie mittags den Schatten und verwenden Sie Sonnenschutz.</translation>
+        <source>Soybeans</source>
+        <translation>Soja</translation>
     </message>
     <message>
-        <source>No protection needed for most people.</source>
-        <translation>Für die meisten Menschen ist kein Schutz nötig.</translation>
+        <source>Milk</source>
+        <translation>Milch</translation>
+    </message>
+    <message>
+        <source>Tree nuts</source>
+        <translation>Schalenfrüchte</translation>
+    </message>
+    <message>
+        <source>Celery</source>
+        <translation>Sellerie</translation>
+    </message>
+    <message>
+        <source>Mustard</source>
+        <translation>Senf</translation>
+    </message>
+    <message>
+        <source>Sesame</source>
+        <translation>Sesam</translation>
+    </message>
+    <message>
+        <source>Sulphites</source>
+        <translation>Sulfite</translation>
+    </message>
+    <message>
+        <source>Lupin</source>
+        <translation>Lupinen</translation>
+    </message>
+    <message>
+        <source>Molluscs</source>
+        <translation>Weichtiere</translation>
     </message>
     <message>
         <source>Index %value</source>

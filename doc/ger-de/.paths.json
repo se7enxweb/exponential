@@ -10260,5 +10260,7 @@
     "referenz/custom-tags/daten/record_list.md": "reference/custom-tags/data/record_list.md",
     "referenz/custom-tags/daten/tender_notice.md": "reference/custom-tags/data/tender_notice.md",
     "referenz/custom-tags/daten/office_holder.md": "reference/custom-tags/data/office_holder.md",
-    "referenz/custom-tags/daten/cast_list.md": "reference/custom-tags/data/cast_list.md"
+    "referenz/custom-tags/daten/cast_list.md": "reference/custom-tags/data/cast_list.md",
+    "referenz/custom-tags/daten/recall_notice.md": "reference/custom-tags/data/recall_notice.md",
+    "referenz/custom-tags/daten/allergen_info.md": "reference/custom-tags/data/allergen_info.md"
 }

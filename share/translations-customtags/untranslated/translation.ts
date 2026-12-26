@@ -4509,31 +4509,35 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Road closure</source>
+        <source>Product recall</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Announces the closure of a road or path: the section, from when until when, the reason and the detour.</source>
+        <source>A product recall with the product, batch numbers, period sold, the hazard and what customers should do.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Road</source>
+        <source>Batch numbers</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Closed from</source>
+        <source>Sold between</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Closed until</source>
+        <source>Hazard</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Reason</source>
+        <source>What to do</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Detour</source>
+        <source>Recall date</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Hotline</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -4757,11 +4761,19 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>UV index</source>
+        <source>Allergen information</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>The UV index of a place and day with its level and the sun protection it calls for, the level named in text.</source>
+        <source>Marks which of the 14 major food allergens a dish or product contains or may contain, in text and not by symbol alone.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Contains</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>May contain traces of</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -5741,10 +5753,6 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>What to do</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>Match</source>
         <translation type="unfinished"></translation>
     </message>
@@ -5845,31 +5853,59 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Extreme</source>
+        <source>Cereals containing gluten</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Very high</source>
+        <source>Crustaceans</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Avoid the sun around midday, stay in the shade and protect skin and eyes fully.</source>
+        <source>Eggs</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Avoid the sun around midday and wear a shirt, hat, sunglasses and sunscreen.</source>
+        <source>Fish</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Seek shade around midday and wear a hat, sunglasses and sunscreen.</source>
+        <source>Peanuts</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Seek shade around midday and use sunscreen.</source>
+        <source>Soybeans</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>No protection needed for most people.</source>
+        <source>Milk</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Tree nuts</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Celery</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Mustard</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Sesame</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Sulphites</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Lupin</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Molluscs</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
