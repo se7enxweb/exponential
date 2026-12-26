@@ -15383,6 +15383,14 @@ Note: The packages will not be uninstalled.</translation>
 <context>
     <name>design/admin/parts/setup/menu</name>
     <message>
+        <source>Custom tags</source>
+        <translation>Custom tags</translation>
+    </message>
+    <message>
+        <source>Browse, preview and switch the custom tags of rich text.</source>
+        <translation>Browse, preview and switch the custom tags of rich text.</translation>
+    </message>
+    <message>
         <source>Who changed what: the audit settings and archives.</source>
         <translation>Who changed what: the audit settings and archives.</translation>
     </message>
@@ -88733,6 +88741,632 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>Option texts of basket and order items (e.g. an engraving)</source>
         <translation>Option texts of basket and order items (e.g. an engraving)</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/customtag</name>
+    <message>
+        <source>Switched on</source>
+        <translation>Switched on</translation>
+    </message>
+    <message>
+        <source>Switched off</source>
+        <translation>Switched off</translation>
+    </message>
+    <message>
+        <source>In the default set</source>
+        <translation>In the default set</translation>
+    </message>
+    <message>
+        <source>Used in content</source>
+        <translation>Used in content</translation>
+    </message>
+    <message>
+        <source>Not used</source>
+        <translation>Not used</translation>
+    </message>
+    <message>
+        <source>Every state</source>
+        <translation>Every state</translation>
+    </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Custom tags</translation>
+    </message>
+    <message>
+        <source>Presets</source>
+        <translation>Presets</translation>
+    </message>
+    <message>
+        <source>A preset is a named set of attribute values of one tag, such as a warning callout. Editors find it next to the tag; the stored text keeps the tag and its values, so removing a preset changes no text.</source>
+        <translation>A preset is a named set of attribute values of one tag, such as a warning callout. Editors find it next to the tag; the stored text keeps the tag and its values, so removing a preset changes no text.</translation>
+    </message>
+    <message>
+        <source>Settings of</source>
+        <translation>Settings of</translation>
+    </message>
+    <message>
+        <source>Every siteaccess (settings/override)</source>
+        <translation>Every siteaccess (settings/override)</translation>
+    </message>
+    <message>
+        <source>Show</source>
+        <translation>Show</translation>
+    </message>
+    <message>
+        <source>Presets (%count)</source>
+        <translation>Presets (%count)</translation>
+    </message>
+    <message>
+        <source>Only the tag %tag.</source>
+        <translation>Only the tag %tag.</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>All</translation>
+    </message>
+    <message>
+        <source>Preset</source>
+        <translation>Preset</translation>
+    </message>
+    <message>
+        <source>Tag</source>
+        <translation>Tag</translation>
+    </message>
+    <message>
+        <source>Values</source>
+        <translation>Values</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Remove</translation>
+    </message>
+    <message>
+        <source>No preset yet.</source>
+        <translation>No preset yet.</translation>
+    </message>
+    <message>
+        <source>Add or replace a preset</source>
+        <translation>Add or replace a preset</translation>
+    </message>
+    <message>
+        <source>Id</source>
+        <translation>Id</translation>
+    </message>
+    <message>
+        <source>Lowercase letters, digits and underscores; an existing id is replaced.</source>
+        <translation>Lowercase letters, digits and underscores; an existing id is replaced.</translation>
+    </message>
+    <message>
+        <source>Label</source>
+        <translation>Label</translation>
+    </message>
+    <message>
+        <source>Description</source>
+        <translation>Description</translation>
+    </message>
+    <message>
+        <source>Attribute values</source>
+        <translation>Attribute values</translation>
+    </message>
+    <message>
+        <source>One name=value per line, for example variant=warning. Each value is checked against its attribute.</source>
+        <translation>One name=value per line, for example variant=warning. Each value is checked against its attribute.</translation>
+    </message>
+    <message>
+        <source>Saved in content.ini of the chosen settings. You are asked to verify it is you before anything is written.</source>
+        <translation>Saved in content.ini of the chosen settings. You are asked to verify it is you before anything is written.</translation>
+    </message>
+    <message>
+        <source>Save the preset</source>
+        <translation>Save the preset</translation>
+    </message>
+    <message>
+        <source>What was written</source>
+        <translation>What was written</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>On</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>Off</translation>
+    </message>
+    <message>
+        <source>Live preview</source>
+        <translation>Live preview</translation>
+    </message>
+    <message>
+        <source>Rendered with the templates and style sheets of the siteaccess. Nothing is stored.</source>
+        <translation>Rendered with the templates and style sheets of the siteaccess. Nothing is stored.</translation>
+    </message>
+    <message>
+        <source>Design of</source>
+        <translation>Design of</translation>
+    </message>
+    <message>
+        <source>Yes</source>
+        <translation>Yes</translation>
+    </message>
+    <message>
+        <source>No</source>
+        <translation>No</translation>
+    </message>
+    <message>
+        <source>Text inside the tag</source>
+        <translation>Text inside the tag</translation>
+    </message>
+    <message>
+        <source>Show the preview</source>
+        <translation>Show the preview</translation>
+    </message>
+    <message>
+        <source>Preview in light mode</source>
+        <translation>Preview in light mode</translation>
+    </message>
+    <message>
+        <source>Light</source>
+        <translation>Light</translation>
+    </message>
+    <message>
+        <source>Preview in dark mode</source>
+        <translation>Preview in dark mode</translation>
+    </message>
+    <message>
+        <source>Dark</source>
+        <translation>Dark</translation>
+    </message>
+    <message>
+        <source>Definition</source>
+        <translation>Definition</translation>
+    </message>
+    <message>
+        <source>Family</source>
+        <translation>Family</translation>
+    </message>
+    <message>
+        <source>Since</source>
+        <translation>Since</translation>
+    </message>
+    <message>
+        <source>Placement</source>
+        <translation>Placement</translation>
+    </message>
+    <message>
+        <source>inline</source>
+        <translation>inline</translation>
+    </message>
+    <message>
+        <source>block</source>
+        <translation>block</translation>
+    </message>
+    <message>
+        <source>contains: %contains</source>
+        <translation>contains: %contains</translation>
+    </message>
+    <message>
+        <source>Default set</source>
+        <translation>Default set</translation>
+    </message>
+    <message>
+        <source>Outputs</source>
+        <translation>Outputs</translation>
+    </message>
+    <message>
+        <source>Also stored as</source>
+        <translation>Also stored as</translation>
+    </message>
+    <message>
+        <source>Consent facade</source>
+        <translation>Consent facade</translation>
+    </message>
+    <message>
+        <source>Trusted</source>
+        <translation>Trusted</translation>
+    </message>
+    <message>
+        <source>Writes raw HTML; storing it needs customtag/trusted.</source>
+        <translation>Writes raw HTML; storing it needs customtag/trusted.</translation>
+    </message>
+    <message>
+        <source>Attribute</source>
+        <translation>Attribute</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>Type</translation>
+    </message>
+    <message>
+        <source>Default</source>
+        <translation>Default</translation>
+    </message>
+    <message>
+        <source>required</source>
+        <translation>required</translation>
+    </message>
+    <message>
+        <source>Switch on and off</source>
+        <translation>Switch on and off</translation>
+    </message>
+    <message>
+        <source>Switch off for these settings</source>
+        <translation>Switch off for these settings</translation>
+    </message>
+    <message>
+        <source>Switch on for these settings</source>
+        <translation>Switch on for these settings</translation>
+    </message>
+    <message>
+        <source>Class attribute</source>
+        <translation>Class attribute</translation>
+    </message>
+    <message>
+        <source>allowed</source>
+        <translation>allowed</translation>
+    </message>
+    <message>
+        <source>not offered</source>
+        <translation>not offered</translation>
+    </message>
+    <message>
+        <source>Allow here</source>
+        <translation>Allow here</translation>
+    </message>
+    <message>
+        <source>Do not offer here</source>
+        <translation>Do not offer here</translation>
+    </message>
+    <message>
+        <source>A class attribute without a list is offered every tag of the site. Not offering a tag in it starts its list with the other tags the site offers.</source>
+        <translation>A class attribute without a list is offered every tag of the site. Not offering a tag in it starts its list with the other tags the site offers.</translation>
+    </message>
+    <message>
+        <source>Written to content.ini of the chosen settings through the INI editor, after you verified it is you.</source>
+        <translation>Written to content.ini of the chosen settings through the INI editor, after you verified it is you.</translation>
+    </message>
+    <message>
+        <source>Roles</source>
+        <translation>Roles</translation>
+    </message>
+    <message>
+        <source>Editors are offered this tag only when one of their roles grants it.</source>
+        <translation>Editors are offered this tag only when one of their roles grants it.</translation>
+    </message>
+    <message>
+        <source>The roles do not decide which tags editors are offered (the choice for the site is off).</source>
+        <translation>The roles do not decide which tags editors are offered (the choice for the site is off).</translation>
+    </message>
+    <message>
+        <source>Role</source>
+        <translation>Role</translation>
+    </message>
+    <message>
+        <source>Policy</source>
+        <translation>Policy</translation>
+    </message>
+    <message>
+        <source>Grants this tag</source>
+        <translation>Grants this tag</translation>
+    </message>
+    <message>
+        <source>Tag: %tags</source>
+        <translation>Tag: %tags</translation>
+    </message>
+    <message>
+        <source>No role has a customtag policy.</source>
+        <translation>No role has a customtag policy.</translation>
+    </message>
+    <message>
+        <source>Roles and policies</source>
+        <translation>Roles and policies</translation>
+    </message>
+    <message>
+        <source>No preset for this tag.</source>
+        <translation>No preset for this tag.</translation>
+    </message>
+    <message>
+        <source>Manage the presets</source>
+        <translation>Manage the presets</translation>
+    </message>
+    <message>
+        <source>Uses</source>
+        <translation>Uses</translation>
+    </message>
+    <message>
+        <source>%count uses in %objects objects.</source>
+        <translation>%count uses in %objects objects.</translation>
+    </message>
+    <message>
+        <source>Not used in the content of the last scan.</source>
+        <translation>Not used in the content of the last scan.</translation>
+    </message>
+    <message>
+        <source>No usage scan yet.</source>
+        <translation>No usage scan yet.</translation>
+    </message>
+    <message>
+        <source>Usage report</source>
+        <translation>Usage report</translation>
+    </message>
+    <message>
+        <source>Layout and text</source>
+        <translation>Layout and text</translation>
+    </message>
+    <message>
+        <source>Media</source>
+        <translation>Media</translation>
+    </message>
+    <message>
+        <source>Data and content</source>
+        <translation>Data and content</translation>
+    </message>
+    <message>
+        <source>Commerce and marketing</source>
+        <translation>Commerce and marketing</translation>
+    </message>
+    <message>
+        <source>Other</source>
+        <translation>Other</translation>
+    </message>
+    <message>
+        <source>The library of custom tags editors insert into rich text. Switch a tag on or off for a siteaccess, a class attribute or a role; stored content always renders and stays editable.</source>
+        <translation>The library of custom tags editors insert into rich text. Switch a tag on or off for a siteaccess, a class attribute or a role; stored content always renders and stays editable.</translation>
+    </message>
+    <message>
+        <source>Usage</source>
+        <translation>Usage</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Search</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>State</translation>
+    </message>
+    <message>
+        <source>Filter</source>
+        <translation>Filter</translation>
+    </message>
+    <message>
+        <source>Families</source>
+        <translation>Families</translation>
+    </message>
+    <message>
+        <source>All (%count)</source>
+        <translation>All (%count)</translation>
+    </message>
+    <message>
+        <source>%count tags, %on switched on</source>
+        <translation>%count tags, %on switched on</translation>
+    </message>
+    <message>
+        <source>Uses from the scan of %date.</source>
+        <translation>Uses from the scan of %date.</translation>
+    </message>
+    <message>
+        <source>Kind</source>
+        <translation>Kind</translation>
+    </message>
+    <message>
+        <source>Switch</source>
+        <translation>Switch</translation>
+    </message>
+    <message>
+        <source>Also stored as %aliases</source>
+        <translation>Also stored as %aliases</translation>
+    </message>
+    <message>
+        <source>default set</source>
+        <translation>default set</translation>
+    </message>
+    <message>
+        <source>trusted</source>
+        <translation>trusted</translation>
+    </message>
+    <message>
+        <source>consent</source>
+        <translation>consent</translation>
+    </message>
+    <message>
+        <source>script</source>
+        <translation>script</translation>
+    </message>
+    <message>
+        <source>Switch off</source>
+        <translation>Switch off</translation>
+    </message>
+    <message>
+        <source>Switch on</source>
+        <translation>Switch on</translation>
+    </message>
+    <message>
+        <source>No tag matches the filter.</source>
+        <translation>No tag matches the filter.</translation>
+    </message>
+    <message>
+        <source>This siteaccess has no library tag.</source>
+        <translation>This siteaccess has no library tag.</translation>
+    </message>
+    <message>
+        <source>Choices for the site</source>
+        <translation>Choices for the site</translation>
+    </message>
+    <message>
+        <source>Library tags offered to editors</source>
+        <translation>Library tags offered to editors</translation>
+    </message>
+    <message>
+        <source>The curated default set, with the tags switched on and off here</source>
+        <translation>The curated default set, with the tags switched on and off here</translation>
+    </message>
+    <message>
+        <source>Every library tag, but the tags switched off here</source>
+        <translation>Every library tag, but the tags switched off here</translation>
+    </message>
+    <message>
+        <source>No library tag</source>
+        <translation>No library tag</translation>
+    </message>
+    <message>
+        <source>Offer editors only the tags their roles grant (customtag/use)</source>
+        <translation>Offer editors only the tags their roles grant (customtag/use)</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Save</translation>
+    </message>
+    <message>
+        <source>Which custom tags the published content uses. The scan reads the current version of every rich text and changes nothing.</source>
+        <translation>Which custom tags the published content uses. The scan reads the current version of every rich text and changes nothing.</translation>
+    </message>
+    <message>
+        <source>Scan now</source>
+        <translation>Scan now</translation>
+    </message>
+    <message>
+        <source>uses</source>
+        <translation>uses</translation>
+    </message>
+    <message>
+        <source>tags used</source>
+        <translation>tags used</translation>
+    </message>
+    <message>
+        <source>of %count rich texts</source>
+        <translation>of %count rich texts</translation>
+    </message>
+    <message>
+        <source>unknown</source>
+        <translation>unknown</translation>
+    </message>
+    <message>
+        <source>used but switched off</source>
+        <translation>used but switched off</translation>
+    </message>
+    <message>
+        <source>Tags content.ini does not define</source>
+        <translation>Tags content.ini does not define</translation>
+    </message>
+    <message>
+        <source>They render as plain text: an extension that was removed, or a name that changed. Add an alias or the definition. %names</source>
+        <translation>They render as plain text: an extension that was removed, or a name that changed. Add an alias or the definition. %names</translation>
+    </message>
+    <message>
+        <source>Used but switched off</source>
+        <translation>Used but switched off</translation>
+    </message>
+    <message>
+        <source>What is stored still renders and stays editable; editors are only no longer offered these tags for new content. %names</source>
+        <translation>What is stored still renders and stays editable; editors are only no longer offered these tags for new content. %names</translation>
+    </message>
+    <message>
+        <source>Tags</source>
+        <translation>Tags</translation>
+    </message>
+    <message>
+        <source>Scanned %date.</source>
+        <translation>Scanned %date.</translation>
+    </message>
+    <message>
+        <source>Objects</source>
+        <translation>Objects</translation>
+    </message>
+    <message>
+        <source>alias of %tag</source>
+        <translation>alias of %tag</translation>
+    </message>
+    <message>
+        <source>library</source>
+        <translation>library</translation>
+    </message>
+    <message>
+        <source>switched off</source>
+        <translation>switched off</translation>
+    </message>
+    <message>
+        <source>The content uses no custom tag.</source>
+        <translation>The content uses no custom tag.</translation>
+    </message>
+    <message>
+        <source>No scan yet. Scan now, or run ./console exp:customtag:scan --save.</source>
+        <translation>No scan yet. Scan now, or run ./console exp:customtag:scan --save.</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/customtag</name>
+    <message>
+        <source>The choices for the site were saved.</source>
+        <translation>The choices for the site were saved.</translation>
+    </message>
+    <message>
+        <source>Unknown library tag.</source>
+        <translation>Unknown library tag.</translation>
+    </message>
+    <message>
+        <source>With &quot;No library tag&quot; for the site no tag can be switched on alone. Choose the default set or every tag first.</source>
+        <translation>With &quot;No library tag&quot; for the site no tag can be switched on alone. Choose the default set or every tag first.</translation>
+    </message>
+    <message>
+        <source>%tag is switched on.</source>
+        <translation>%tag is switched on.</translation>
+    </message>
+    <message>
+        <source>%tag is switched off.</source>
+        <translation>%tag is switched off.</translation>
+    </message>
+    <message>
+        <source>The content was scanned: %attributes rich text attributes, %uses uses of custom tags.</source>
+        <translation>The content was scanned: %attributes rich text attributes, %uses uses of custom tags.</translation>
+    </message>
+    <message>
+        <source>The report could not be kept in %file.</source>
+        <translation>The report could not be kept in %file.</translation>
+    </message>
+    <message>
+        <source>Usage</source>
+        <translation>Usage</translation>
+    </message>
+    <message>
+        <source>Choose a class attribute.</source>
+        <translation>Choose a class attribute.</translation>
+    </message>
+    <message>
+        <source>%tag is allowed in %attribute.</source>
+        <translation>%tag is allowed in %attribute.</translation>
+    </message>
+    <message>
+        <source>%tag is no longer offered in %attribute.</source>
+        <translation>%tag is no longer offered in %attribute.</translation>
+    </message>
+    <message>
+        <source>The preset %id was removed.</source>
+        <translation>The preset %id was removed.</translation>
+    </message>
+    <message>
+        <source>The preset %id was saved.</source>
+        <translation>The preset %id was saved.</translation>
+    </message>
+    <message>
+        <source>Presets</source>
+        <translation>Presets</translation>
+    </message>
+    <message>
+        <source>Nothing was written: %reason</source>
+        <translation>Nothing was written: %reason</translation>
+    </message>
+    <message>
+        <source>The settings already said so; nothing was written.</source>
+        <translation>The settings already said so; nothing was written.</translation>
+    </message>
+    <message>
+        <source>%done Written to %file.</source>
+        <translation>%done Written to %file.</translation>
+    </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Custom tags</translation>
     </message>
 </context>
 </TS>
