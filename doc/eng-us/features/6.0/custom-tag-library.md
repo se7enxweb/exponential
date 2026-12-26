@@ -145,3 +145,4 @@ only when it is used once a site lists more than 1,000 tags, so its cost no long
 - [Upgrade notes: the custom tag library](../../bc/6.0/custom-tag-library.md)
 - [Templates for custom tags](../../help/designers/templates/custom-tags-templates.md)
 - [Rich text for CMS developers](../../help/cms-developers/rich-text.md)
+- [The custom tag gallery and roadmap](custom-tag-gallery.md): every tag rendered live, and the planned tags
