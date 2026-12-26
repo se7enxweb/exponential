@@ -1,0 +1,2 @@
+{* deep_zoom_image in e-mail: the image as a link to the full image. *}
+{def $img=fetch( 'customtag', 'media_image', hash( 'node_id', $customtag.value.image, 'alias', 'medium' ) )}{def $alt=$customtag.attr.alt}{if and( $alt|eq( '' ), $img )}{set $alt=$img.alt|wash}{/if}<p class="exp-tag-email" data-exp-tag="deep_zoom_image">{if $img}<a href="{$img.full_url|wash}"><img src="{$img.url|wash}" width="{$img.width}" alt="{$alt}" /></a>{/if}</p>{$content}{undef $img $alt}

@@ -1,0 +1,2 @@
+{* Library tag photo_credit (content.ini [photo_credit], family media): a short credit line for a photo or other media. *}
+{def $mt=fetch( 'customtag', 'media_texts' )}<small class="exp-tag exp-tag-photo-credit" data-exp-tag="photo_credit">{$mt['Photo:']} {if $customtag.attr.url|ne( '' )}<a href="{$customtag.attr.url}">{$customtag.attr.name}</a>{else}{$customtag.attr.name}{/if}{if $customtag.attr.source|ne( '' )} / {$customtag.attr.source}{/if}</small>{$customtag.assets}{undef $mt}

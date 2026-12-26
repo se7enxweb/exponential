@@ -4,7 +4,8 @@ Das genaue Format eines Bibliothekstags in Exponential 6.0.15: die Schlüssel in
 annimmt, die Templates und ihre Variablen. Schreiben Sie Kernel-Tags und Site-Tags nach dieser Seite. Die Einführung
 ist die [Entwickleranleitung](../anleitungen/custom-tags-entwickler.md); was die Bibliothek ist, beschreibt die
 [Funktionsseite](../funktionen/6.0/custom-tag-bibliothek.md). Die Tags der Kernel-Bibliothek, Familie für Familie:
-[Handel und Marketing](custom-tags/handel/README.md).
+[Handel und Marketing](custom-tags/handel/README.md),
+[Medien](custom-tags/medien/index.md).
 
 Wie ein Tag im gespeicherten Rich Text aussieht, wie er von Hand geschrieben und wie er mit dem Online-Editor
 eingefügt wird: [§12](#12-die-gespeicherte-form-ezxml), [§13](#13-einen-tag-von-hand-schreiben) und
@@ -58,8 +59,8 @@ deklarierten Tag.
 | `ColorTokens[]` | die Werte eines `color`-Attributs | `accent`, `neutral`, `info`, `success`, `warning`, `danger` |
 | `SharedStyleSheets[]` | Stylesheets, die mit jedem Bibliothekstag im Web eingebunden werden | `customtags.css` |
 | `AssetPackLevel` | Stufe des ezjscore-Packers für die Assets der Tags | `2` |
-| `ConsentHandlers[<kind>]` | Klasse, die `expCustomTagConsentHandler` implementiert | `video=expCustomTagConsentVideo` |
-| `ConsentFrameHosts[]` | die einzigen Hosts, von denen eine Einwilligungsfassade einen Frame lädt | `www.youtube-nocookie.com`, `player.vimeo.com` |
+| `ConsentHandlers[<kind>]` | Klasse, die `expCustomTagConsentHandler` implementiert | `video=expCustomTagConsentVideo`, `embed=expCustomTagConsentEmbed`, `frame=expCustomTagConsentFrame`, `map=expCustomTagConsentMap`, `route=expCustomTagConsentRoute`, `street_view=expCustomTagConsentStreetView`, `weather=expCustomTagConsentWeather` |
+| `ConsentFrameHosts[]` | die einzigen Hosts, von denen eine Einwilligungsfassade einen Frame lädt | `www.youtube-nocookie.com`, `player.vimeo.com` und die Hosts der Anbieter der Familie Medien (auf der Seite jedes Tags genannt) |
 | `AttributeTypeHandlers[<type>]` | Klasse, die `expCustomTagAttributeType` implementiert: ein Attributtyp aus einer Erweiterung (§4.2) | |
 
 ## 4. Die Schlüssel eines Tag-Abschnitts `[<id>]`
@@ -142,7 +143,7 @@ ID. Gespeicherte Texte behalten ihre Form; jede ältere Form (`yes`, `on`, `1`, 
 | `Interactive` | `true` | Braucht JavaScript. E-Mail und Druck verwenden das Template unter `email/`/`print/` oder die gemeinsame Ersatzform. |
 | `JavaScript[]` | `customtags/<id>.js` (unter `javascript/` eines Designs) | Vanilla, ohne jQuery, `<script type="module">`, einmal pro Text, nur im Web. |
 | `StyleSheets[]` | `customtags/<name>.css` (unter `stylesheets/`) | Zusätzlich zu `SharedStyleSheets[]`, nur im Web. |
-| `Consent` | eine Art aus `ConsentHandlers[]`: `video` | Der Tag stellt die Einwilligungsfassade dar; ergänzen Sie `JavaScript[]=customtags/exp-consent-facade.js`. |
+| `Consent` | eine Art aus `ConsentHandlers[]`: `video`, `embed` (Attribute `provider` und `url`, ein Anbieter aus `expCustomTagMediaProviders`), `frame` (`url`, eine beliebige Seite auf einem erlaubten Host), `map`, `route`, `street_view`, `weather` (`latitude`, `longitude` und die eigenen Attribute der Art) | Der Tag stellt die Einwilligungsfassade dar; ergänzen Sie `JavaScript[]=customtags/exp-consent-facade.js`. |
 | `DataProvider` | eine Klasse, die `expCustomTagDataProvider` implementiert | Ihr `provide( $definition, $values, $context )` liefert `$customtag.data`: Daten über die Attribute des Tags hinaus (der Name eines Knotens, ein Preis). Sie holt nur, was der aktuelle Benutzer lesen darf, und liefert reine Daten, nie Markup; das Ergebnis wird mit dem dargestellten Text gecacht. |
 
 ### 4.5 Ausgaben, schema.org und Suche
@@ -204,6 +205,20 @@ Template `pdf/ezxmltags/customtag/fallback.tpl`.
 | --- | --- |
 | `ezxmltags/customtag/consent.tpl` | Die Einwilligungsfassade. Das Web-Template eines Einwilligungs-Tags ist `{include uri='design:content/datatype/view/ezxmltags/customtag/consent.tpl' content=$content customtag=$customtag}`. |
 | `ezxmltags/customtag/fallback.tpl` | Die statische Form eines interaktiven Tags (ein Link zum Inhalt oder sein Titel, dann der Text). |
+| `ezxmltags/customtag/media_email_link.tpl` | Die E-Mail-Form eines Einwilligungs- oder Player-Tags der Familie Medien: Vorschaubild (Attribut `poster`) und Titel als Links. |
+| `ezxmltags/customtag/media_email_images.tpl`, `media_email_files.tpl` | Die E-Mail-Form von Bildsammlungen (das erste Bild und die Anzahl) und von Playern (jede Datei als Link). |
+| `ezxmltags/customtag/media_license.tpl`, `media_file_row.tpl`, `media_labels.tpl` | Eine Lizenz mit Link; eine Datei mit Typ und Größe; die Beschriftungen, die die Medien-Skripte lesen. |
+
+Medien aus der Mediathek werden mit den Fetch-Funktionen des Moduls `customtag` gelesen, nie mit
+`fetch( 'content', ... )`: Sie liefern nur, was die aktuelle Leserin oder der aktuelle Leser sehen darf, und ohne
+Datenbankverbindung false oder eine leere Liste (der Render-Test hat keine).
+
+| Fetch | Parameter | Ergebnis |
+| --- | --- | --- |
+| `fetch( 'customtag', 'media_image', hash( 'node_id', $id, 'alias', 'large' ) )` | ein Bildknoten; Alias `reference`, `small`, `tiny`, `medium`, `large` oder `original` | `url`, `width`, `height`, `full_url`, `alt`, `name`, `node_url` oder false |
+| `fetch( 'customtag', 'media_images', hash( 'parent_node_id', $id, 'alias', 'medium', 'limit', 24 ) )` | der Ordner; höchstens 100 | eine Liste davon, in der Sortierung des Ordners |
+| `fetch( 'customtag', 'media_file', hash( 'node_id', $id ) )` | ein Datei-, Video- oder Audioknoten | `url` (der Download), `name`, `filename`, `mime`, `size`, `node_url`, `poster` oder false |
+| `fetch( 'customtag', 'media_files', hash( 'parent_node_id', $id, 'kind', 'audio', 'limit', 50 ) )` | Art `audio`, `video`, `image`, `pdf` oder leer für alle | eine Liste davon |
 
 ## 8. Template-Regeln für jeden Tag
 

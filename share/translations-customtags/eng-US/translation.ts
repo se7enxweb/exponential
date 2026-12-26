@@ -5763,6 +5763,2734 @@
         <source>A formula on its own line with a number that the text can refer to.</source>
         <translation>A formula on its own line with a number that the text can refer to.</translation>
     </message>
+    <message>
+        <source>%count images</source>
+        <translation>%count images</translation>
+    </message>
+    <message>
+        <source>%n of %count</source>
+        <translation>%n of %count</translation>
+    </message>
+    <message>
+        <source>360 panorama</source>
+        <translation>360 panorama</translation>
+    </message>
+    <message>
+        <source>360 product spin</source>
+        <translation>360 product spin</translation>
+    </message>
+    <message>
+        <source>A Bandcamp album or track that loads only after the reader chose to.</source>
+        <translation>A Bandcamp album or track that loads only after the reader chose to.</translation>
+    </message>
+    <message>
+        <source>A Behance portfolio project that loads only after the reader chose to.</source>
+        <translation>A Behance portfolio project that loads only after the reader chose to.</translation>
+    </message>
+    <message>
+        <source>A Bilibili video that loads only after the reader chose to.</source>
+        <translation>A Bilibili video that loads only after the reader chose to.</translation>
+    </message>
+    <message>
+        <source>A Bluesky post that loads only after the reader chose to.</source>
+        <translation>A Bluesky post that loads only after the reader chose to.</translation>
+    </message>
+    <message>
+        <source>A CloudPano virtual tour that loads only after the reader chose to.</source>
+        <translation>A CloudPano virtual tour that loads only after the reader chose to.</translation>
+    </message>
+    <message>
+        <source>A CodePen demo that loads only after the reader chose to.</source>
+        <translation>A CodePen demo that loads only after the reader chose to.</translation>
+    </message>
+    <message>
+        <source>A CodeSandbox project that loads only after the reader chose to.</source>
+        <translation>A CodeSandbox project that loads only after the reader chose to.</translation>
+    </message>
+    <message>
+        <source>A Dailymotion video that loads only after the reader chose to.</source>
+        <translation>A Dailymotion video that loads only after the reader chose to.</translation>
+    </message>
+    <message>
+        <source>A Deezer track, album, playlist or podcast that loads only after the reader chose to.</source>
+        <translation>A Deezer track, album, playlist or podcast that loads only after the reader chose to.</translation>
+    </message>
+    <message>
+        <source>A Felt map that loads only after the reader chose to.</source>
+        <translation>A Felt map that loads only after the reader chose to.</translation>
+    </message>
+    <message>
+        <source>A Figma design, prototype or board that loads only after the reader chose to.</source>
+        <translation>A Figma design, prototype or board that loads only after the reader chose to.</translation>
+    </message>
+    <message>
+        <source>A Flickr photo that loads only after the reader chose to.</source>
+        <translation>A Flickr photo that loads only after the reader chose to.</translation>
+    </message>
+    <message>
+        <source>A Gamma presentation or document that loads only after the reader chose to.</source>
+        <translation>A Gamma presentation or document that loads only after the reader chose to.</translation>
+    </message>
+    <message>
+        <source>A GeoGebra math applet that loads only after the reader chose to.</source>
+        <translation>A GeoGebra math applet that loads only after the reader chose to.</translation>
+    </message>
+    <message>
+        <source>A IIIF manifest of a museum or library object, shown in a viewer after the reader chose to.</source>
+        <translation>A IIIF manifest of a museum or library object, shown in a viewer after the reader chose to.</translation>
+    </message>
+    <message>
+        <source>A JS Bin demo that loads only after the reader chose to.</source>
+        <translation>A JS Bin demo that loads only after the reader chose to.</translation>
+    </message>
+    <message>
+        <source>A JSFiddle demo that loads only after the reader chose to.</source>
+        <translation>A JSFiddle demo that loads only after the reader chose to.</translation>
+    </message>
+    <message>
+        <source>A Kuula 360-degree photo or tour that loads only after the reader chose to.</source>
+        <translation>A Kuula 360-degree photo or tour that loads only after the reader chose to.</translation>
+    </message>
+    <message>
+        <source>A LearningApps exercise that loads only after the reader chose to.</source>
+        <translation>A LearningApps exercise that loads only after the reader chose to.</translation>
+    </message>
+    <message>
+        <source>A Loom screen recording that loads only after the reader chose to.</source>
+        <translation>A Loom screen recording that loads only after the reader chose to.</translation>
+    </message>
+    <message>
+        <source>A Lucidchart or Lucidspark diagram that loads only after the reader chose to.</source>
+        <translation>A Lucidchart or Lucidspark diagram that loads only after the reader chose to.</translation>
+    </message>
+    <message>
+        <source>A Luma AI 3D capture that loads only after the reader chose to.</source>
+        <translation>A Luma AI 3D capture that loads only after the reader chose to.</translation>
+    </message>
+    <message>
+        <source>A Matterport 3D walk-through of a space, loaded only after the reader chose to.</source>
+        <translation>A Matterport 3D walk-through of a space, loaded only after the reader chose to.</translation>
+    </message>
+    <message>
+        <source>A Microsoft Sway story or presentation that loads only after the reader chose to.</source>
+        <translation>A Microsoft Sway story or presentation that loads only after the reader chose to.</translation>
+    </message>
+    <message>
+        <source>A Miro whiteboard that loads only after the reader chose to.</source>
+        <translation>A Miro whiteboard that loads only after the reader chose to.</translation>
+    </message>
+    <message>
+        <source>A Mixcloud mix or radio show that loads only after the reader chose to.</source>
+        <translation>A Mixcloud mix or radio show that loads only after the reader chose to.</translation>
+    </message>
+    <message>
+        <source>A Momento360 360-degree photo that loads only after the reader chose to.</source>
+        <translation>A Momento360 360-degree photo that loads only after the reader chose to.</translation>
+    </message>
+    <message>
+        <source>A Niconico video that loads only after the reader chose to.</source>
+        <translation>A Niconico video that loads only after the reader chose to.</translation>
+    </message>
+    <message>
+        <source>A PDF file from the media library shown in the page, with a download link that always works.</source>
+        <translation>A PDF file from the media library shown in the page, with a download link that always works.</translation>
+    </message>
+    <message>
+        <source>A PhET science or math simulation that loads only after the reader chose to.</source>
+        <translation>A PhET science or math simulation that loads only after the reader chose to.</translation>
+    </message>
+    <message>
+        <source>A Piktochart infographic or report that loads only after the reader chose to.</source>
+        <translation>A Piktochart infographic or report that loads only after the reader chose to.</translation>
+    </message>
+    <message>
+        <source>A Pinterest pin that loads only after the reader chose to.</source>
+        <translation>A Pinterest pin that loads only after the reader chose to.</translation>
+    </message>
+    <message>
+        <source>A Pitch presentation that loads only after the reader chose to.</source>
+        <translation>A Pitch presentation that loads only after the reader chose to.</translation>
+    </message>
+    <message>
+        <source>A Polycam 3D scan that loads only after the reader chose to.</source>
+        <translation>A Polycam 3D scan that loads only after the reader chose to.</translation>
+    </message>
+    <message>
+        <source>A Prezi presentation that loads only after the reader chose to.</source>
+        <translation>A Prezi presentation that loads only after the reader chose to.</translation>
+    </message>
+    <message>
+        <source>A Reddit post that loads only after the reader chose to.</source>
+        <translation>A Reddit post that loads only after the reader chose to.</translation>
+    </message>
+    <message>
+        <source>A Replit project that loads only after the reader chose to.</source>
+        <translation>A Replit project that loads only after the reader chose to.</translation>
+    </message>
+    <message>
+        <source>A Roundme 360-degree tour that loads only after the reader chose to.</source>
+        <translation>A Roundme 360-degree tour that loads only after the reader chose to.</translation>
+    </message>
+    <message>
+        <source>A Rumble video that loads only after the reader chose to.</source>
+        <translation>A Rumble video that loads only after the reader chose to.</translation>
+    </message>
+    <message>
+        <source>A Rutube video that loads only after the reader chose to.</source>
+        <translation>A Rutube video that loads only after the reader chose to.</translation>
+    </message>
+    <message>
+        <source>A Scratch project that loads only after the reader chose to.</source>
+        <translation>A Scratch project that loads only after the reader chose to.</translation>
+    </message>
+    <message>
+        <source>A Scribd document that loads only after the reader chose to.</source>
+        <translation>A Scribd document that loads only after the reader chose to.</translation>
+    </message>
+    <message>
+        <source>A Shadertoy shader that loads paused, only after the reader chose to.</source>
+        <translation>A Shadertoy shader that loads paused, only after the reader chose to.</translation>
+    </message>
+    <message>
+        <source>A Sketchfab 3D model that loads only after the reader chose to.</source>
+        <translation>A Sketchfab 3D model that loads only after the reader chose to.</translation>
+    </message>
+    <message>
+        <source>A SlideShare presentation that loads only after the reader chose to.</source>
+        <translation>A SlideShare presentation that loads only after the reader chose to.</translation>
+    </message>
+    <message>
+        <source>A SoundCloud track or set that loads only after the reader chose to.</source>
+        <translation>A SoundCloud track or set that loads only after the reader chose to.</translation>
+    </message>
+    <message>
+        <source>A Speaker Deck presentation that loads only after the reader chose to.</source>
+        <translation>A Speaker Deck presentation that loads only after the reader chose to.</translation>
+    </message>
+    <message>
+        <source>A Spotify track, album, playlist or podcast that loads only after the reader chose to.</source>
+        <translation>A Spotify track, album, playlist or podcast that loads only after the reader chose to.</translation>
+    </message>
+    <message>
+        <source>A StackBlitz project that loads only after the reader chose to.</source>
+        <translation>A StackBlitz project that loads only after the reader chose to.</translation>
+    </message>
+    <message>
+        <source>A StreamYard live or recorded broadcast that loads only after the reader chose to.</source>
+        <translation>A StreamYard live or recorded broadcast that loads only after the reader chose to.</translation>
+    </message>
+    <message>
+        <source>A TED talk that loads only after the reader chose to.</source>
+        <translation>A TED talk that loads only after the reader chose to.</translation>
+    </message>
+    <message>
+        <source>A TIDAL track, album, playlist or video that loads only after the reader chose to.</source>
+        <translation>A TIDAL track, album, playlist or video that loads only after the reader chose to.</translation>
+    </message>
+    <message>
+        <source>A Threads post that loads only after the reader chose to.</source>
+        <translation>A Threads post that loads only after the reader chose to.</translation>
+    </message>
+    <message>
+        <source>A TikTok video that loads only after the reader chose to.</source>
+        <translation>A TikTok video that loads only after the reader chose to.</translation>
+    </message>
+    <message>
+        <source>A Tinkercad 3D design or circuit that loads only after the reader chose to.</source>
+        <translation>A Tinkercad 3D design or circuit that loads only after the reader chose to.</translation>
+    </message>
+    <message>
+        <source>A VK video that loads only after the reader chose to.</source>
+        <translation>A VK video that loads only after the reader chose to.</translation>
+    </message>
+    <message>
+        <source>A Vectary 3D model that loads only after the reader chose to.</source>
+        <translation>A Vectary 3D model that loads only after the reader chose to.</translation>
+    </message>
+    <message>
+        <source>A VideoPress video that loads only after the reader chose to.</source>
+        <translation>A VideoPress video that loads only after the reader chose to.</translation>
+    </message>
+    <message>
+        <source>A Vimeo live event that loads only after the reader chose to.</source>
+        <translation>A Vimeo live event that loads only after the reader chose to.</translation>
+    </message>
+    <message>
+        <source>A Vimeo showcase of several videos that loads only after the reader chose to.</source>
+        <translation>A Vimeo showcase of several videos that loads only after the reader chose to.</translation>
+    </message>
+    <message>
+        <source>A Visme presentation or infographic that loads only after the reader chose to.</source>
+        <translation>A Visme presentation or infographic that loads only after the reader chose to.</translation>
+    </message>
+    <message>
+        <source>A Whimsical flowchart, wireframe or board that loads only after the reader chose to.</source>
+        <translation>A Whimsical flowchart, wireframe or board that loads only after the reader chose to.</translation>
+    </message>
+    <message>
+        <source>A YouTube playlist that loads from youtube-nocookie.com only after the reader chose to.</source>
+        <translation>A YouTube playlist that loads from youtube-nocookie.com only after the reader chose to.</translation>
+    </message>
+    <message>
+        <source>A button that reads the text inside the tag aloud with the browser voice.</source>
+        <translation>A button that reads the text inside the tag aloud with the browser voice.</translation>
+    </message>
+    <message>
+        <source>A collage of images from a folder in a fixed pattern of large and small tiles.</source>
+        <translation>A collage of images from a folder in a fixed pattern of large and small tiles.</translation>
+    </message>
+    <message>
+        <source>A color sample with its name and value, inside the text.</source>
+        <translation>A color sample with its name and value, inside the text.</translation>
+    </message>
+    <message>
+        <source>A comic strip of panels from a folder, read in order with a text version of each panel.</source>
+        <translation>A comic strip of panels from a folder, read in order with a text version of each panel.</translation>
+    </message>
+    <message>
+        <source>A custom OpenStreetMap map made with uMap, loaded only after the reader chose to.</source>
+        <translation>A custom OpenStreetMap map made with uMap, loaded only after the reader chose to.</translation>
+    </message>
+    <message>
+        <source>A custom map made with Google My Maps, loaded only after the reader chose to.</source>
+        <translation>A custom map made with Google My Maps, loaded only after the reader chose to.</translation>
+    </message>
+    <message>
+        <source>A cycling route or ride from Ride with GPS, loaded only after the reader chose to.</source>
+        <translation>A cycling route or ride from Ride with GPS, loaded only after the reader chose to.</translation>
+    </message>
+    <message>
+        <source>A file from the media library with its type, size and a download link.</source>
+        <translation>A file from the media library with its type, size and a download link.</translation>
+    </message>
+    <message>
+        <source>A file or folder shared from Box that loads only after the reader chose to.</source>
+        <translation>A file or folder shared from Box that loads only after the reader chose to.</translation>
+    </message>
+    <message>
+        <source>A file shared from OneDrive that loads only after the reader chose to.</source>
+        <translation>A file shared from OneDrive that loads only after the reader chose to.</translation>
+    </message>
+    <message>
+        <source>A film, recording or book from the Internet Archive that loads only after the reader chose to.</source>
+        <translation>A film, recording or book from the Internet Archive that loads only after the reader chose to.</translation>
+    </message>
+    <message>
+        <source>A grid of buttons that each play one of the sounds in a folder.</source>
+        <translation>A grid of buttons that each play one of the sounds in a folder.</translation>
+    </message>
+    <message>
+        <source>A grid of images from a folder or from the images placed inside it, opened large in a lightbox.</source>
+        <translation>A grid of images from a folder or from the images placed inside it, opened large in a lightbox.</translation>
+    </message>
+    <message>
+        <source>A grid of the videos in a folder, each shown with its poster and opened in a dialog.</source>
+        <translation>A grid of the videos in a folder, each shown with its poster and opened in a dialog.</translation>
+    </message>
+    <message>
+        <source>A grid or scrolling row of client or partner logos from a folder.</source>
+        <translation>A grid or scrolling row of client or partner logos from a folder.</translation>
+    </message>
+    <message>
+        <source>A hiking or cycling tour from komoot that loads only after the reader chose to.</source>
+        <translation>A hiking or cycling tour from komoot that loads only after the reader chose to.</translation>
+    </message>
+    <message>
+        <source>A horizontal strip of short vertical videos from a folder that play when chosen.</source>
+        <translation>A horizontal strip of short vertical videos from a folder that play when chosen.</translation>
+    </message>
+    <message>
+        <source>A large image the reader zooms into and pans around, for maps, plans and artworks.</source>
+        <translation>A large image the reader zooms into and pans around, for maps, plans and artworks.</translation>
+    </message>
+    <message>
+        <source>A license badge for media, such as a Creative Commons license, linked to the license text.</source>
+        <translation>A license badge for media, such as a Creative Commons license, linked to the license text.</translation>
+    </message>
+    <message>
+        <source>A list of the files in a folder with their types, sizes and download links.</source>
+        <translation>A list of the files in a folder with their types, sizes and download links.</translation>
+    </message>
+    <message>
+        <source>A list of the people and sources behind the images, video and sound of a page.</source>
+        <translation>A list of the people and sources behind the images, video and sound of a page.</translation>
+    </message>
+    <message>
+        <source>A live internet radio stream with a play and stop button that loads nothing until played.</source>
+        <translation>A live internet radio stream with a play and stop button that loads nothing until played.</translation>
+    </message>
+    <message>
+        <source>A live weather map around a place from Windy, loaded only after the reader chose to.</source>
+        <translation>A live weather map around a place from Windy, loaded only after the reader chose to.</translation>
+    </message>
+    <message>
+        <source>A loose collage of images, color swatches and notes for a design idea.</source>
+        <translation>A loose collage of images, color swatches and notes for a design idea.</translation>
+    </message>
+    <message>
+        <source>A magazine from Yumpu that loads only after the reader chose to.</source>
+        <translation>A magazine from Yumpu that loads only after the reader chose to.</translation>
+    </message>
+    <message>
+        <source>A magazine or catalog from Issuu that loads only after the reader chose to.</source>
+        <translation>A magazine or catalog from Issuu that loads only after the reader chose to.</translation>
+    </message>
+    <message>
+        <source>A map picture from the media library with a link to the place on OpenStreetMap, with no third-party requests.</source>
+        <translation>A map picture from the media library with a link to the place on OpenStreetMap, with no third-party requests.</translation>
+    </message>
+    <message>
+        <source>A muted, looping video behind a section of text, with a pause button and a still image for reduced motion.</source>
+        <translation>A muted, looping video behind a section of text, with a pause button and a still image for reduced motion.</translation>
+    </message>
+    <message>
+        <source>A p3d.in 3D model that loads only after the reader chose to.</source>
+        <translation>A p3d.in 3D model that loads only after the reader chose to.</translation>
+    </message>
+    <message>
+        <source>A p5.js sketch that loads only after the reader chose to.</source>
+        <translation>A p5.js sketch that loads only after the reader chose to.</translation>
+    </message>
+    <message>
+        <source>A page from a site the administrator allowed, in a frame that loads only after the reader chose to.</source>
+        <translation>A page from a site the administrator allowed, in a frame that loads only after the reader chose to.</translation>
+    </message>
+    <message>
+        <source>A page-turning flipbook from Heyzine that loads only after the reader chose to.</source>
+        <translation>A page-turning flipbook from Heyzine that loads only after the reader chose to.</translation>
+    </message>
+    <message>
+        <source>A part of a longer video file, from a start time to an end time.</source>
+        <translation>A part of a longer video file, from a start time to an end time.</translation>
+    </message>
+    <message>
+        <source>A photo from the free Getty Images embed program, loaded only after the reader chose to.</source>
+        <translation>A photo from the free Getty Images embed program, loaded only after the reader chose to.</translation>
+    </message>
+    <message>
+        <source>A photo post from a Pixelfed server the site allows, loaded only after the reader chose to.</source>
+        <translation>A photo post from a Pixelfed server the site allows, loaded only after the reader chose to.</translation>
+    </message>
+    <message>
+        <source>A place on OpenStreetMap or Google Maps that loads only after the reader chose to, with a link that always works.</source>
+        <translation>A place on OpenStreetMap or Google Maps that loads only after the reader chose to, with a link that always works.</translation>
+    </message>
+    <message>
+        <source>A player for the video files in a folder with a list to choose the next one.</source>
+        <translation>A player for the video files in a folder with a list to choose the next one.</translation>
+    </message>
+    <message>
+        <source>A playlist of the audio files in a folder, played one after the other.</source>
+        <translation>A playlist of the audio files in a folder, played one after the other.</translation>
+    </message>
+    <message>
+        <source>A podcast episode hosted on ART19 that loads only after the reader chose to.</source>
+        <translation>A podcast episode hosted on ART19 that loads only after the reader chose to.</translation>
+    </message>
+    <message>
+        <source>A podcast episode hosted on Acast that loads only after the reader chose to.</source>
+        <translation>A podcast episode hosted on Acast that loads only after the reader chose to.</translation>
+    </message>
+    <message>
+        <source>A podcast episode hosted on Audioboom that loads only after the reader chose to.</source>
+        <translation>A podcast episode hosted on Audioboom that loads only after the reader chose to.</translation>
+    </message>
+    <message>
+        <source>A podcast episode hosted on Buzzsprout that loads only after the reader chose to.</source>
+        <translation>A podcast episode hosted on Buzzsprout that loads only after the reader chose to.</translation>
+    </message>
+    <message>
+        <source>A podcast episode hosted on Captivate that loads only after the reader chose to.</source>
+        <translation>A podcast episode hosted on Captivate that loads only after the reader chose to.</translation>
+    </message>
+    <message>
+        <source>A podcast episode hosted on Libsyn that loads only after the reader chose to.</source>
+        <translation>A podcast episode hosted on Libsyn that loads only after the reader chose to.</translation>
+    </message>
+    <message>
+        <source>A podcast episode hosted on Megaphone that loads only after the reader chose to.</source>
+        <translation>A podcast episode hosted on Megaphone that loads only after the reader chose to.</translation>
+    </message>
+    <message>
+        <source>A podcast episode hosted on Omny Studio that loads only after the reader chose to.</source>
+        <translation>A podcast episode hosted on Omny Studio that loads only after the reader chose to.</translation>
+    </message>
+    <message>
+        <source>A podcast episode hosted on Podbean that loads only after the reader chose to.</source>
+        <translation>A podcast episode hosted on Podbean that loads only after the reader chose to.</translation>
+    </message>
+    <message>
+        <source>A podcast episode hosted on RSS.com that loads only after the reader chose to.</source>
+        <translation>A podcast episode hosted on RSS.com that loads only after the reader chose to.</translation>
+    </message>
+    <message>
+        <source>A podcast episode hosted on RedCircle that loads only after the reader chose to.</source>
+        <translation>A podcast episode hosted on RedCircle that loads only after the reader chose to.</translation>
+    </message>
+    <message>
+        <source>A podcast episode hosted on Simplecast that loads only after the reader chose to.</source>
+        <translation>A podcast episode hosted on Simplecast that loads only after the reader chose to.</translation>
+    </message>
+    <message>
+        <source>A podcast episode hosted on Spreaker that loads only after the reader chose to.</source>
+        <translation>A podcast episode hosted on Spreaker that loads only after the reader chose to.</translation>
+    </message>
+    <message>
+        <source>A podcast episode hosted on Transistor that loads only after the reader chose to.</source>
+        <translation>A podcast episode hosted on Transistor that loads only after the reader chose to.</translation>
+    </message>
+    <message>
+        <source>A podcast episode with its player, number, date and show notes.</source>
+        <translation>A podcast episode with its player, number, date and show notes.</translation>
+    </message>
+    <message>
+        <source>A podcast from iHeart that loads only after the reader chose to.</source>
+        <translation>A podcast from iHeart that loads only after the reader chose to.</translation>
+    </message>
+    <message>
+        <source>A podcast hosted on Ausha that loads only after the reader chose to.</source>
+        <translation>A podcast hosted on Ausha that loads only after the reader chose to.</translation>
+    </message>
+    <message>
+        <source>A podcast or episode from Apple Podcasts that loads only after the reader chose to.</source>
+        <translation>A podcast or episode from Apple Podcasts that loads only after the reader chose to.</translation>
+    </message>
+    <message>
+        <source>A podcast show with its cover, host, description and feed address.</source>
+        <translation>A podcast show with its cover, host, description and feed address.</translation>
+    </message>
+    <message>
+        <source>A post from X (formerly Twitter) that loads only after the reader chose to.</source>
+        <translation>A post from X (formerly Twitter) that loads only after the reader chose to.</translation>
+    </message>
+    <message>
+        <source>A post from a Mastodon server the site allows, loaded only after the reader chose to.</source>
+        <translation>A post from a Mastodon server the site allows, loaded only after the reader chose to.</translation>
+    </message>
+    <message>
+        <source>A post from a public Telegram channel, loaded only after the reader chose to.</source>
+        <translation>A post from a public Telegram channel, loaded only after the reader chose to.</translation>
+    </message>
+    <message>
+        <source>A post from a social network shown as a static card with a link, with no third-party requests.</source>
+        <translation>A post from a social network shown as a static card with a link, with no third-party requests.</translation>
+    </message>
+    <message>
+        <source>A poster image with a play button that opens a video file in a dialog.</source>
+        <translation>A poster image with a play button that opens a video file in a dialog.</translation>
+    </message>
+    <message>
+        <source>A public Facebook post that loads only after the reader chose to.</source>
+        <translation>A public Facebook post that loads only after the reader chose to.</translation>
+    </message>
+    <message>
+        <source>A public Facebook video that loads only after the reader chose to.</source>
+        <translation>A public Facebook video that loads only after the reader chose to.</translation>
+    </message>
+    <message>
+        <source>A public LinkedIn post that loads only after the reader chose to.</source>
+        <translation>A public LinkedIn post that loads only after the reader chose to.</translation>
+    </message>
+    <message>
+        <source>A public Word, Excel or PowerPoint file shown in the Microsoft viewer after the reader chose to.</source>
+        <translation>A public Word, Excel or PowerPoint file shown in the Microsoft viewer after the reader chose to.</translation>
+    </message>
+    <message>
+        <source>A public draw.io diagram file shown in the diagrams.net viewer after the reader chose to.</source>
+        <translation>A public draw.io diagram file shown in the diagrams.net viewer after the reader chose to.</translation>
+    </message>
+    <message>
+        <source>A publication from Calameo that loads only after the reader chose to.</source>
+        <translation>A publication from Calameo that loads only after the reader chose to.</translation>
+    </message>
+    <message>
+        <source>A published Coda doc that loads only after the reader chose to.</source>
+        <translation>A published Coda doc that loads only after the reader chose to.</translation>
+    </message>
+    <message>
+        <source>A radio station from TuneIn that loads only after the reader chose to.</source>
+        <translation>A radio station from TuneIn that loads only after the reader chose to.</translation>
+    </message>
+    <message>
+        <source>A recorded Twitch broadcast that loads only after the reader chose to.</source>
+        <translation>A recorded Twitch broadcast that loads only after the reader chose to.</translation>
+    </message>
+    <message>
+        <source>A recording shared from Descript that loads only after the reader chose to.</source>
+        <translation>A recording shared from Descript that loads only after the reader chose to.</translation>
+    </message>
+    <message>
+        <source>A round portrait of a person or a placeholder with their initials, inside the text.</source>
+        <translation>A round portrait of a person or a placeholder with their initials, inside the text.</translation>
+    </message>
+    <message>
+        <source>A row of color swatches that shows a color palette.</source>
+        <translation>A row of color swatches that shows a color palette.</translation>
+    </message>
+    <message>
+        <source>A row of images from a folder that the reader moves through with buttons, swiping or the arrow keys.</source>
+        <translation>A row of images from a folder that the reader moves through with buttons, swiping or the arrow keys.</translation>
+    </message>
+    <message>
+        <source>A runnable Trinket code project that loads only after the reader chose to.</source>
+        <translation>A runnable Trinket code project that loads only after the reader chose to.</translation>
+    </message>
+    <message>
+        <source>A sample of a font family in several sizes with its name.</source>
+        <translation>A sample of a font family in several sizes with its name.</translation>
+    </message>
+    <message>
+        <source>A screen recording shared from Tella that loads only after the reader chose to.</source>
+        <translation>A screen recording shared from Tella that loads only after the reader chose to.</translation>
+    </message>
+    <message>
+        <source>A screenshot shown inside a browser, phone, tablet or laptop frame.</source>
+        <translation>A screenshot shown inside a browser, phone, tablet or laptop frame.</translation>
+    </message>
+    <message>
+        <source>A sequence of large images from a folder, each with its caption, told as a story.</source>
+        <translation>A sequence of large images from a folder, each with its caption, told as a story.</translation>
+    </message>
+    <message>
+        <source>A shared Canva design or presentation that loads only after the reader chose to.</source>
+        <translation>A shared Canva design or presentation that loads only after the reader chose to.</translation>
+    </message>
+    <message>
+        <source>A shared Google Slides presentation that loads only after the reader chose to.</source>
+        <translation>A shared Google Slides presentation that loads only after the reader chose to.</translation>
+    </message>
+    <message>
+        <source>A shared or published Google Docs document that loads only after the reader chose to.</source>
+        <translation>A shared or published Google Docs document that loads only after the reader chose to.</translation>
+    </message>
+    <message>
+        <source>A shared video, PDF or other file from Google Drive that loads only after the reader chose to.</source>
+        <translation>A shared video, PDF or other file from Google Drive that loads only after the reader chose to.</translation>
+    </message>
+    <message>
+        <source>A short Twitch clip that loads only after the reader chose to.</source>
+        <translation>A short Twitch clip that loads only after the reader chose to.</translation>
+    </message>
+    <message>
+        <source>A short credit line for a photo or other media, with an optional link to the creator.</source>
+        <translation>A short credit line for a photo or other media, with an optional link to the creator.</translation>
+    </message>
+    <message>
+        <source>A short silent video clip that loops like an animated image, with a pause button.</source>
+        <translation>A short silent video clip that loops like an animated image, with a pause button.</translation>
+    </message>
+    <message>
+        <source>A short sound inside a line of text, played with a small button.</source>
+        <translation>A short sound inside a line of text, played with a small button.</translation>
+    </message>
+    <message>
+        <source>A short video hosted on Streamable that loads only after the reader chose to.</source>
+        <translation>A short video hosted on Streamable that loads only after the reader chose to.</translation>
+    </message>
+    <message>
+        <source>A small image from the media library inside a line of text, decorative or with a text alternative.</source>
+        <translation>A small image from the media library inside a line of text, decorative or with a text alternative.</translation>
+    </message>
+    <message>
+        <source>A small image that opens large in a lightbox, with its caption.</source>
+        <translation>A small image that opens large in a lightbox, with its caption.</translation>
+    </message>
+    <message>
+        <source>A song, album or playlist from Apple Music that loads only after the reader chose to.</source>
+        <translation>A song, album or playlist from Apple Music that loads only after the reader chose to.</translation>
+    </message>
+    <message>
+        <source>A sound from Freesound that loads only after the reader chose to.</source>
+        <translation>A sound from Freesound that loads only after the reader chose to.</translation>
+    </message>
+    <message>
+        <source>A source document from DocumentCloud that loads only after the reader chose to.</source>
+        <translation>A source document from DocumentCloud that loads only after the reader chose to.</translation>
+    </message>
+    <message>
+        <source>A story where an image stays in view and changes as the reader scrolls through the text steps.</source>
+        <translation>A story where an image stays in view and changes as the reader scrolls through the text steps.</translation>
+    </message>
+    <message>
+        <source>A street-level image from Mapillary that loads only after the reader chose to.</source>
+        <translation>A street-level image from Mapillary that loads only after the reader chose to.</translation>
+    </message>
+    <message>
+        <source>A street-level view of a place on Google Street View, loaded only after the reader chose to.</source>
+        <translation>A street-level view of a place on Google Street View, loaded only after the reader chose to.</translation>
+    </message>
+    <message>
+        <source>A terminal session recorded with asciinema, loaded only after the reader chose to.</source>
+        <translation>A terminal session recorded with asciinema, loaded only after the reader chose to.</translation>
+    </message>
+    <message>
+        <source>A time in the text, such as 12:30, that jumps to that moment in a video or audio player on the page.</source>
+        <translation>A time in the text, such as 12:30, that jumps to that moment in a video or audio player on the page.</translation>
+    </message>
+    <message>
+        <source>A trail from Wikiloc that loads only after the reader chose to.</source>
+        <translation>A trail from Wikiloc that loads only after the reader chose to.</translation>
+    </message>
+    <message>
+        <source>A trail map from AllTrails that loads only after the reader chose to.</source>
+        <translation>A trail map from AllTrails that loads only after the reader chose to.</translation>
+    </message>
+    <message>
+        <source>A video file from the media library with a poster image and captions, played in the browser.</source>
+        <translation>A video file from the media library with a poster image and captions, played in the browser.</translation>
+    </message>
+    <message>
+        <source>A video file with a list of chapters that jump to their place in the video.</source>
+        <translation>A video file with a list of chapters that jump to their place in the video.</translation>
+    </message>
+    <message>
+        <source>A video file with a sign language interpreter video shown beside it and kept in step.</source>
+        <translation>A video file with a sign language interpreter video shown beside it and kept in step.</translation>
+    </message>
+    <message>
+        <source>A video file with a switch to a version that has an audio description for blind and partially sighted readers.</source>
+        <translation>A video file with a switch to a version that has an audio description for blind and partially sighted readers.</translation>
+    </message>
+    <message>
+        <source>A video file with an interactive transcript that follows the video and jumps to a line when chosen.</source>
+        <translation>A video file with an interactive transcript that follows the video and jumps to a line when chosen.</translation>
+    </message>
+    <message>
+        <source>A video from Bunny Stream that loads only after the reader chose to.</source>
+        <translation>A video from Bunny Stream that loads only after the reader chose to.</translation>
+    </message>
+    <message>
+        <source>A video from Cloudflare Stream that loads only after the reader chose to.</source>
+        <translation>A video from Cloudflare Stream that loads only after the reader chose to.</translation>
+    </message>
+    <message>
+        <source>A video from OK that loads only after the reader chose to.</source>
+        <translation>A video from OK that loads only after the reader chose to.</translation>
+    </message>
+    <message>
+        <source>A video from a Brightcove account that loads only after the reader chose to.</source>
+        <translation>A video from a Brightcove account that loads only after the reader chose to.</translation>
+    </message>
+    <message>
+        <source>A video from a JW Player library that loads only after the reader chose to.</source>
+        <translation>A video from a JW Player library that loads only after the reader chose to.</translation>
+    </message>
+    <message>
+        <source>A video from a Kaltura account that loads only after the reader chose to.</source>
+        <translation>A video from a Kaltura account that loads only after the reader chose to.</translation>
+    </message>
+    <message>
+        <source>A video from a PeerTube instance the site allows, loaded only after the reader chose to.</source>
+        <translation>A video from a PeerTube instance the site allows, loaded only after the reader chose to.</translation>
+    </message>
+    <message>
+        <source>A video hosted on Gumlet that loads only after the reader chose to.</source>
+        <translation>A video hosted on Gumlet that loads only after the reader chose to.</translation>
+    </message>
+    <message>
+        <source>A video hosted on Kinescope that loads only after the reader chose to.</source>
+        <translation>A video hosted on Kinescope that loads only after the reader chose to.</translation>
+    </message>
+    <message>
+        <source>A video hosted on SproutVideo that loads only after the reader chose to.</source>
+        <translation>A video hosted on SproutVideo that loads only after the reader chose to.</translation>
+    </message>
+    <message>
+        <source>A video hosted on Vidyard that loads only after the reader chose to.</source>
+        <translation>A video hosted on Vidyard that loads only after the reader chose to.</translation>
+    </message>
+    <message>
+        <source>A video hosted on Wistia that loads only after the reader chose to.</source>
+        <translation>A video hosted on Wistia that loads only after the reader chose to.</translation>
+    </message>
+    <message>
+        <source>A video hosted on api.video that loads only after the reader chose to.</source>
+        <translation>A video hosted on api.video that loads only after the reader chose to.</translation>
+    </message>
+    <message>
+        <source>A video made with Synthesia that loads only after the reader chose to.</source>
+        <translation>A video made with Synthesia that loads only after the reader chose to.</translation>
+    </message>
+    <message>
+        <source>A video or sound file from Wikimedia Commons that loads only after the reader chose to.</source>
+        <translation>A video or sound file from Wikimedia Commons that loads only after the reader chose to.</translation>
+    </message>
+    <message>
+        <source>A video streamed by Mux that loads only after the reader chose to.</source>
+        <translation>A video streamed by Mux that loads only after the reader chose to.</translation>
+    </message>
+    <message>
+        <source>A voice recording from Vocaroo that loads only after the reader chose to.</source>
+        <translation>A voice recording from Vocaroo that loads only after the reader chose to.</translation>
+    </message>
+    <message>
+        <source>A wide or 360-degree panorama the reader pans by dragging, scrolling or with buttons.</source>
+        <translation>A wide or 360-degree panorama the reader pans by dragging, scrolling or with buttons.</translation>
+    </message>
+    <message>
+        <source>A word with its phonetic spelling and a recording of how it is said.</source>
+        <translation>A word with its phonetic spelling and a recording of how it is said.</translation>
+    </message>
+    <message>
+        <source>A work of art with the artist, title, year, medium and dimensions, like a museum label.</source>
+        <translation>A work of art with the artist, title, year, medium and dimensions, like a museum label.</translation>
+    </message>
+    <message>
+        <source>ART19 episode</source>
+        <translation>ART19 episode</translation>
+    </message>
+    <message>
+        <source>Acast episode</source>
+        <translation>Acast episode</translation>
+    </message>
+    <message>
+        <source>Across (%)</source>
+        <translation>Across (%)</translation>
+    </message>
+    <message>
+        <source>After image</source>
+        <translation>After image</translation>
+    </message>
+    <message>
+        <source>After label</source>
+        <translation>After label</translation>
+    </message>
+    <message>
+        <source>Album track list</source>
+        <translation>Album track list</translation>
+    </message>
+    <message>
+        <source>All rights reserved</source>
+        <translation>All rights reserved</translation>
+    </message>
+    <message>
+        <source>AllTrails trail</source>
+        <translation>AllTrails trail</translation>
+    </message>
+    <message>
+        <source>Alternative text</source>
+        <translation>Alternative text</translation>
+    </message>
+    <message>
+        <source>Ambient sound</source>
+        <translation>Ambient sound</translation>
+    </message>
+    <message>
+        <source>An ArcGIS StoryMap that loads only after the reader chose to.</source>
+        <translation>An ArcGIS StoryMap that loads only after the reader chose to.</translation>
+    </message>
+    <message>
+        <source>An ArcGIS web map that loads only after the reader chose to.</source>
+        <translation>An ArcGIS web map that loads only after the reader chose to.</translation>
+    </message>
+    <message>
+        <source>An Audiomack song, album or playlist that loads only after the reader chose to.</source>
+        <translation>An Audiomack song, album or playlist that loads only after the reader chose to.</translation>
+    </message>
+    <message>
+        <source>An Audius track, album or playlist that loads only after the reader chose to.</source>
+        <translation>An Audius track, album or playlist that loads only after the reader chose to.</translation>
+    </message>
+    <message>
+        <source>An Edpuzzle video lesson with questions that loads only after the reader chose to.</source>
+        <translation>An Edpuzzle video lesson with questions that loads only after the reader chose to.</translation>
+    </message>
+    <message>
+        <source>An Imgur image or album that loads only after the reader chose to.</source>
+        <translation>An Imgur image or album that loads only after the reader chose to.</translation>
+    </message>
+    <message>
+        <source>An Instagram post or reel that loads only after the reader chose to.</source>
+        <translation>An Instagram post or reel that loads only after the reader chose to.</translation>
+    </message>
+    <message>
+        <source>An Odysee video that loads only after the reader chose to.</source>
+        <translation>An Odysee video that loads only after the reader chose to.</translation>
+    </message>
+    <message>
+        <source>An SVG drawing from the media library, shown as an image with a text alternative.</source>
+        <translation>An SVG drawing from the media library, shown as an image with a text alternative.</translation>
+    </message>
+    <message>
+        <source>An album with its cover, artist, year and the list of its tracks.</source>
+        <translation>An album with its cover, artist, year and the list of its tracks.</translation>
+    </message>
+    <message>
+        <source>An animated GIF or WebP that starts still and plays only when the reader chooses to.</source>
+        <translation>An animated GIF or WebP that starts still and plays only when the reader chooses to.</translation>
+    </message>
+    <message>
+        <source>An animation from GIPHY that loads only after the reader chose to.</source>
+        <translation>An animation from GIPHY that loads only after the reader chose to.</translation>
+    </message>
+    <message>
+        <source>An animation from Tenor that loads only after the reader chose to.</source>
+        <translation>An animation from Tenor that loads only after the reader chose to.</translation>
+    </message>
+    <message>
+        <source>An audio file from the media library with a player, a title and a link to its transcript.</source>
+        <translation>An audio file from the media library with a player, a title and a link to its transcript.</translation>
+    </message>
+    <message>
+        <source>An audiobook with its author, narrator, duration, cover and a sample to listen to.</source>
+        <translation>An audiobook with its author, narrator, duration, cover and a sample to listen to.</translation>
+    </message>
+    <message>
+        <source>An icon from the icon set of the site, decorative or with a label for screen readers.</source>
+        <translation>An icon from the icon set of the site, decorative or with a label for screen readers.</translation>
+    </message>
+    <message>
+        <source>An image from the media library with a caption, credit and license.</source>
+        <translation>An image from the media library with a caption, credit and license.</translation>
+    </message>
+    <message>
+        <source>An image offered for download in several sizes, such as a press photo or wallpaper.</source>
+        <translation>An image offered for download in several sizes, such as a press photo or wallpaper.</translation>
+    </message>
+    <message>
+        <source>An image that changes to a second one when the reader points at it, focuses it or presses a button.</source>
+        <translation>An image that changes to a second one when the reader points at it, focuses it or presses a button.</translation>
+    </message>
+    <message>
+        <source>An image whose text alternative every reader can open and read below it.</source>
+        <translation>An image whose text alternative every reader can open and read below it.</translation>
+    </message>
+    <message>
+        <source>An image with a different crop or picture for small screens.</source>
+        <translation>An image with a different crop or picture for small screens.</translation>
+    </message>
+    <message>
+        <source>An image with a magnifier that shows details when the reader points at it or presses a button.</source>
+        <translation>An image with a magnifier that shows details when the reader points at it or presses a button.</translation>
+    </message>
+    <message>
+        <source>An image with a second version that is shown when the reader uses dark mode.</source>
+        <translation>An image with a second version that is shown when the reader uses dark mode.</translation>
+    </message>
+    <message>
+        <source>An image with numbered markers and a matching list of notes below it.</source>
+        <translation>An image with numbered markers and a matching list of notes below it.</translation>
+    </message>
+    <message>
+        <source>An image with numbered points that open a short note when chosen.</source>
+        <translation>An image with numbered points that open a short note when chosen.</translation>
+    </message>
+    <message>
+        <source>An infographic or chart image with a full text version the reader can open.</source>
+        <translation>An infographic or chart image with a full text version the reader can open.</translation>
+    </message>
+    <message>
+        <source>An interactive Genially presentation or game that loads only after the reader chose to.</source>
+        <translation>An interactive Genially presentation or game that loads only after the reader chose to.</translation>
+    </message>
+    <message>
+        <source>An interactive Spline 3D scene that loads only after the reader chose to.</source>
+        <translation>An interactive Spline 3D scene that loads only after the reader chose to.</translation>
+    </message>
+    <message>
+        <source>An interactive ThingLink image, video or tour that loads only after the reader chose to.</source>
+        <translation>An interactive ThingLink image, video or tour that loads only after the reader chose to.</translation>
+    </message>
+    <message>
+        <source>An object turned around by dragging or with a slider, from a folder of photos taken in a circle.</source>
+        <translation>An object turned around by dragging or with a slider, from a folder of photos taken in a circle.</translation>
+    </message>
+    <message>
+        <source>An organization logo from the media library with a link to its website.</source>
+        <translation>An organization logo from the media library with a link to its website.</translation>
+    </message>
+    <message>
+        <source>Animated image</source>
+        <translation>Animated image</translation>
+    </message>
+    <message>
+        <source>Animated image player</source>
+        <translation>Animated image player</translation>
+    </message>
+    <message>
+        <source>Annotated image</source>
+        <translation>Annotated image</translation>
+    </message>
+    <message>
+        <source>Annotations</source>
+        <translation>Annotations</translation>
+    </message>
+    <message>
+        <source>Aperture</source>
+        <translation>Aperture</translation>
+    </message>
+    <message>
+        <source>Apple Music player</source>
+        <translation>Apple Music player</translation>
+    </message>
+    <message>
+        <source>Apple Podcasts address</source>
+        <translation>Apple Podcasts address</translation>
+    </message>
+    <message>
+        <source>Apple Podcasts player</source>
+        <translation>Apple Podcasts player</translation>
+    </message>
+    <message>
+        <source>ArcGIS StoryMap</source>
+        <translation>ArcGIS StoryMap</translation>
+    </message>
+    <message>
+        <source>ArcGIS web map</source>
+        <translation>ArcGIS web map</translation>
+    </message>
+    <message>
+        <source>Art-directed picture</source>
+        <translation>Art-directed picture</translation>
+    </message>
+    <message>
+        <source>Artist</source>
+        <translation>Artist</translation>
+    </message>
+    <message>
+        <source>Artwork</source>
+        <translation>Artwork</translation>
+    </message>
+    <message>
+        <source>Audio address</source>
+        <translation>Audio address</translation>
+    </message>
+    <message>
+        <source>Audio comparison</source>
+        <translation>Audio comparison</translation>
+    </message>
+    <message>
+        <source>Audio file</source>
+        <translation>Audio file</translation>
+    </message>
+    <message>
+        <source>Audio player</source>
+        <translation>Audio player</translation>
+    </message>
+    <message>
+        <source>Audio playlist</source>
+        <translation>Audio playlist</translation>
+    </message>
+    <message>
+        <source>Audiobook</source>
+        <translation>Audiobook</translation>
+    </message>
+    <message>
+        <source>Audioboom episode</source>
+        <translation>Audioboom episode</translation>
+    </message>
+    <message>
+        <source>Audiomack player</source>
+        <translation>Audiomack player</translation>
+    </message>
+    <message>
+        <source>Audius player</source>
+        <translation>Audius player</translation>
+    </message>
+    <message>
+        <source>Ausha podcast</source>
+        <translation>Ausha podcast</translation>
+    </message>
+    <message>
+        <source>Avatar</source>
+        <translation>Avatar</translation>
+    </message>
+    <message>
+        <source>Background video</source>
+        <translation>Background video</translation>
+    </message>
+    <message>
+        <source>Bandcamp player</source>
+        <translation>Bandcamp player</translation>
+    </message>
+    <message>
+        <source>Before image</source>
+        <translation>Before image</translation>
+    </message>
+    <message>
+        <source>Before label</source>
+        <translation>Before label</translation>
+    </message>
+    <message>
+        <source>Behance project</source>
+        <translation>Behance project</translation>
+    </message>
+    <message>
+        <source>Bilibili video</source>
+        <translation>Bilibili video</translation>
+    </message>
+    <message>
+        <source>Bluesky post</source>
+        <translation>Bluesky post</translation>
+    </message>
+    <message>
+        <source>Board address</source>
+        <translation>Board address</translation>
+    </message>
+    <message>
+        <source>Box shared file</source>
+        <translation>Box shared file</translation>
+    </message>
+    <message>
+        <source>Brightcove video</source>
+        <translation>Brightcove video</translation>
+    </message>
+    <message>
+        <source>Bunny Stream video</source>
+        <translation>Bunny Stream video</translation>
+    </message>
+    <message>
+        <source>Buzzsprout episode</source>
+        <translation>Buzzsprout episode</translation>
+    </message>
+    <message>
+        <source>Calameo publication</source>
+        <translation>Calameo publication</translation>
+    </message>
+    <message>
+        <source>Camera</source>
+        <translation>Camera</translation>
+    </message>
+    <message>
+        <source>Canva design</source>
+        <translation>Canva design</translation>
+    </message>
+    <message>
+        <source>Capo %n</source>
+        <translation>Capo %n</translation>
+    </message>
+    <message>
+        <source>Capo (fret)</source>
+        <translation>Capo (fret)</translation>
+    </message>
+    <message>
+        <source>Captions</source>
+        <translation>Captions</translation>
+    </message>
+    <message>
+        <source>Captivate episode</source>
+        <translation>Captivate episode</translation>
+    </message>
+    <message>
+        <source>Chapters</source>
+        <translation>Chapters</translation>
+    </message>
+    <message>
+        <source>Chord chart</source>
+        <translation>Chord chart</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Close</translation>
+    </message>
+    <message>
+        <source>CloudPano virtual tour</source>
+        <translation>CloudPano virtual tour</translation>
+    </message>
+    <message>
+        <source>Cloudflare Stream video</source>
+        <translation>Cloudflare Stream video</translation>
+    </message>
+    <message>
+        <source>Coda doc</source>
+        <translation>Coda doc</translation>
+    </message>
+    <message>
+        <source>CodePen demo</source>
+        <translation>CodePen demo</translation>
+    </message>
+    <message>
+        <source>CodeSandbox project</source>
+        <translation>CodeSandbox project</translation>
+    </message>
+    <message>
+        <source>Color palette</source>
+        <translation>Color palette</translation>
+    </message>
+    <message>
+        <source>Color swatch</source>
+        <translation>Color swatch</translation>
+    </message>
+    <message>
+        <source>Comic strip</source>
+        <translation>Comic strip</translation>
+    </message>
+    <message>
+        <source>Composer</source>
+        <translation>Composer</translation>
+    </message>
+    <message>
+        <source>Cover image</source>
+        <translation>Cover image</translation>
+    </message>
+    <message>
+        <source>Credit</source>
+        <translation>Credit</translation>
+    </message>
+    <message>
+        <source>Crop to the same shape</source>
+        <translation>Crop to the same shape</translation>
+    </message>
+    <message>
+        <source>Dailymotion video</source>
+        <translation>Dailymotion video</translation>
+    </message>
+    <message>
+        <source>Dark mode image</source>
+        <translation>Dark mode image</translation>
+    </message>
+    <message>
+        <source>Deep zoom image</source>
+        <translation>Deep zoom image</translation>
+    </message>
+    <message>
+        <source>Deezer player</source>
+        <translation>Deezer player</translation>
+    </message>
+    <message>
+        <source>Descript recording</source>
+        <translation>Descript recording</translation>
+    </message>
+    <message>
+        <source>Description of the image</source>
+        <translation>Description of the image</translation>
+    </message>
+    <message>
+        <source>Dimensions</source>
+        <translation>Dimensions</translation>
+    </message>
+    <message>
+        <source>Directions from one place to another on Google Maps, loaded only after the reader chose to.</source>
+        <translation>Directions from one place to another on Google Maps, loaded only after the reader chose to.</translation>
+    </message>
+    <message>
+        <source>Document address</source>
+        <translation>Document address</translation>
+    </message>
+    <message>
+        <source>DocumentCloud document</source>
+        <translation>DocumentCloud document</translation>
+    </message>
+    <message>
+        <source>Down (%)</source>
+        <translation>Down (%)</translation>
+    </message>
+    <message>
+        <source>Download sizes</source>
+        <translation>Download sizes</translation>
+    </message>
+    <message>
+        <source>Download the PDF (%size)</source>
+        <translation>Download the PDF (%size)</translation>
+    </message>
+    <message>
+        <source>Download the audio file</source>
+        <translation>Download the audio file</translation>
+    </message>
+    <message>
+        <source>Download the publication</source>
+        <translation>Download the publication</translation>
+    </message>
+    <message>
+        <source>Download the score</source>
+        <translation>Download the score</translation>
+    </message>
+    <message>
+        <source>Download the slides</source>
+        <translation>Download the slides</translation>
+    </message>
+    <message>
+        <source>Download the video</source>
+        <translation>Download the video</translation>
+    </message>
+    <message>
+        <source>Edpuzzle video lesson</source>
+        <translation>Edpuzzle video lesson</translation>
+    </message>
+    <message>
+        <source>Embedded page</source>
+        <translation>Embedded page</translation>
+    </message>
+    <message>
+        <source>End at (seconds)</source>
+        <translation>End at (seconds)</translation>
+    </message>
+    <message>
+        <source>Episode %n</source>
+        <translation>Episode %n</translation>
+    </message>
+    <message>
+        <source>Episode file</source>
+        <translation>Episode file</translation>
+    </message>
+    <message>
+        <source>Episode number</source>
+        <translation>Episode number</translation>
+    </message>
+    <message>
+        <source>Exposure</source>
+        <translation>Exposure</translation>
+    </message>
+    <message>
+        <source>Facebook page timeline</source>
+        <translation>Facebook page timeline</translation>
+    </message>
+    <message>
+        <source>Facebook post</source>
+        <translation>Facebook post</translation>
+    </message>
+    <message>
+        <source>Facebook video</source>
+        <translation>Facebook video</translation>
+    </message>
+    <message>
+        <source>Feed</source>
+        <translation>Feed</translation>
+    </message>
+    <message>
+        <source>Feed address</source>
+        <translation>Feed address</translation>
+    </message>
+    <message>
+        <source>Felt map</source>
+        <translation>Felt map</translation>
+    </message>
+    <message>
+        <source>Figma file</source>
+        <translation>Figma file</translation>
+    </message>
+    <message>
+        <source>Figure</source>
+        <translation>Figure</translation>
+    </message>
+    <message>
+        <source>File</source>
+        <translation>File</translation>
+    </message>
+    <message>
+        <source>File attachment</source>
+        <translation>File attachment</translation>
+    </message>
+    <message>
+        <source>File list</source>
+        <translation>File list</translation>
+    </message>
+    <message>
+        <source>Flickr photo</source>
+        <translation>Flickr photo</translation>
+    </message>
+    <message>
+        <source>Flipbook</source>
+        <translation>Flipbook</translation>
+    </message>
+    <message>
+        <source>Focal length</source>
+        <translation>Focal length</translation>
+    </message>
+    <message>
+        <source>Folder</source>
+        <translation>Folder</translation>
+    </message>
+    <message>
+        <source>Follow the podcast</source>
+        <translation>Follow the podcast</translation>
+    </message>
+    <message>
+        <source>Font family</source>
+        <translation>Font family</translation>
+    </message>
+    <message>
+        <source>Font specimen</source>
+        <translation>Font specimen</translation>
+    </message>
+    <message>
+        <source>Frame</source>
+        <translation>Frame</translation>
+    </message>
+    <message>
+        <source>Framed screenshot</source>
+        <translation>Framed screenshot</translation>
+    </message>
+    <message>
+        <source>Frames folder</source>
+        <translation>Frames folder</translation>
+    </message>
+    <message>
+        <source>Freesound sound</source>
+        <translation>Freesound sound</translation>
+    </message>
+    <message>
+        <source>Full-height images from a folder that the reader taps through one by one, like social media stories.</source>
+        <translation>Full-height images from a folder that the reader taps through one by one, like social media stories.</translation>
+    </message>
+    <message>
+        <source>GIPHY animation</source>
+        <translation>GIPHY animation</translation>
+    </message>
+    <message>
+        <source>Gamma presentation</source>
+        <translation>Gamma presentation</translation>
+    </message>
+    <message>
+        <source>Genially creation</source>
+        <translation>Genially creation</translation>
+    </message>
+    <message>
+        <source>GeoGebra applet</source>
+        <translation>GeoGebra applet</translation>
+    </message>
+    <message>
+        <source>Getty Images photo</source>
+        <translation>Getty Images photo</translation>
+    </message>
+    <message>
+        <source>Google Docs document</source>
+        <translation>Google Docs document</translation>
+    </message>
+    <message>
+        <source>Google Drive file</source>
+        <translation>Google Drive file</translation>
+    </message>
+    <message>
+        <source>Google Drive folder</source>
+        <translation>Google Drive folder</translation>
+    </message>
+    <message>
+        <source>Google My Maps map</source>
+        <translation>Google My Maps map</translation>
+    </message>
+    <message>
+        <source>Google Slides presentation</source>
+        <translation>Google Slides presentation</translation>
+    </message>
+    <message>
+        <source>Guitar or bass tablature in a fixed-width block with its tuning.</source>
+        <translation>Guitar or bass tablature in a fixed-width block with its tuning.</translation>
+    </message>
+    <message>
+        <source>Guitar tablature</source>
+        <translation>Guitar tablature</translation>
+    </message>
+    <message>
+        <source>Gumlet video</source>
+        <translation>Gumlet video</translation>
+    </message>
+    <message>
+        <source>H5P content</source>
+        <translation>H5P content</translation>
+    </message>
+    <message>
+        <source>Heading (degrees)</source>
+        <translation>Heading (degrees)</translation>
+    </message>
+    <message>
+        <source>Heyzine flipbook</source>
+        <translation>Heyzine flipbook</translation>
+    </message>
+    <message>
+        <source>Host</source>
+        <translation>Host</translation>
+    </message>
+    <message>
+        <source>Hotspot</source>
+        <translation>Hotspot</translation>
+    </message>
+    <message>
+        <source>IIIF viewer</source>
+        <translation>IIIF viewer</translation>
+    </message>
+    <message>
+        <source>ISO</source>
+        <translation>ISO</translation>
+    </message>
+    <message>
+        <source>Icon</source>
+        <translation>Icon</translation>
+    </message>
+    <message>
+        <source>Icon name</source>
+        <translation>Icon name</translation>
+    </message>
+    <message>
+        <source>Image</source>
+        <translation>Image</translation>
+    </message>
+    <message>
+        <source>Image carousel</source>
+        <translation>Image carousel</translation>
+    </message>
+    <message>
+        <source>Image comparison</source>
+        <translation>Image comparison</translation>
+    </message>
+    <message>
+        <source>Image download</source>
+        <translation>Image download</translation>
+    </message>
+    <message>
+        <source>Image folder</source>
+        <translation>Image folder</translation>
+    </message>
+    <message>
+        <source>Image gallery</source>
+        <translation>Image gallery</translation>
+    </message>
+    <message>
+        <source>Image mosaic</source>
+        <translation>Image mosaic</translation>
+    </message>
+    <message>
+        <source>Image on hover</source>
+        <translation>Image on hover</translation>
+    </message>
+    <message>
+        <source>Image swap</source>
+        <translation>Image swap</translation>
+    </message>
+    <message>
+        <source>Image time-lapse</source>
+        <translation>Image time-lapse</translation>
+    </message>
+    <message>
+        <source>Image with hotspots</source>
+        <translation>Image with hotspots</translation>
+    </message>
+    <message>
+        <source>Image with visible description</source>
+        <translation>Image with visible description</translation>
+    </message>
+    <message>
+        <source>Images or video hidden behind a content warning until the reader chooses to see them.</source>
+        <translation>Images or video hidden behind a content warning until the reader chooses to see them.</translation>
+    </message>
+    <message>
+        <source>Imgur post</source>
+        <translation>Imgur post</translation>
+    </message>
+    <message>
+        <source>Infographic</source>
+        <translation>Infographic</translation>
+    </message>
+    <message>
+        <source>Inline image</source>
+        <translation>Inline image</translation>
+    </message>
+    <message>
+        <source>Instagram post</source>
+        <translation>Instagram post</translation>
+    </message>
+    <message>
+        <source>Instrument</source>
+        <translation>Instrument</translation>
+    </message>
+    <message>
+        <source>Interactive H5P learning content from h5p.org, loaded only after the reader chose to.</source>
+        <translation>Interactive H5P learning content from h5p.org, loaded only after the reader chose to.</translation>
+    </message>
+    <message>
+        <source>Internet Archive item</source>
+        <translation>Internet Archive item</translation>
+    </message>
+    <message>
+        <source>Issuu publication</source>
+        <translation>Issuu publication</translation>
+    </message>
+    <message>
+        <source>JS Bin demo</source>
+        <translation>JS Bin demo</translation>
+    </message>
+    <message>
+        <source>JSFiddle demo</source>
+        <translation>JSFiddle demo</translation>
+    </message>
+    <message>
+        <source>JW Player video</source>
+        <translation>JW Player video</translation>
+    </message>
+    <message>
+        <source>Kaltura video</source>
+        <translation>Kaltura video</translation>
+    </message>
+    <message>
+        <source>Key: %key</source>
+        <translation>Key: %key</translation>
+    </message>
+    <message>
+        <source>Kick live channel</source>
+        <translation>Kick live channel</translation>
+    </message>
+    <message>
+        <source>Kinescope video</source>
+        <translation>Kinescope video</translation>
+    </message>
+    <message>
+        <source>Kuula 360 tour</source>
+        <translation>Kuula 360 tour</translation>
+    </message>
+    <message>
+        <source>Label A</source>
+        <translation>Label A</translation>
+    </message>
+    <message>
+        <source>Label B</source>
+        <translation>Label B</translation>
+    </message>
+    <message>
+        <source>Label for screen readers</source>
+        <translation>Label for screen readers</translation>
+    </message>
+    <message>
+        <source>Large (%w x %h pixels)</source>
+        <translation>Large (%w x %h pixels)</translation>
+    </message>
+    <message>
+        <source>Latitude</source>
+        <translation>Latitude</translation>
+    </message>
+    <message>
+        <source>Layer</source>
+        <translation>Layer</translation>
+    </message>
+    <message>
+        <source>LearningApps exercise</source>
+        <translation>LearningApps exercise</translation>
+    </message>
+    <message>
+        <source>Lens</source>
+        <translation>Lens</translation>
+    </message>
+    <message>
+        <source>Libsyn episode</source>
+        <translation>Libsyn episode</translation>
+    </message>
+    <message>
+        <source>License</source>
+        <translation>License</translation>
+    </message>
+    <message>
+        <source>Light and dark image</source>
+        <translation>Light and dark image</translation>
+    </message>
+    <message>
+        <source>Lightbox image</source>
+        <translation>Lightbox image</translation>
+    </message>
+    <message>
+        <source>Link</source>
+        <translation>Link</translation>
+    </message>
+    <message>
+        <source>LinkedIn post</source>
+        <translation>LinkedIn post</translation>
+    </message>
+    <message>
+        <source>Links to follow a podcast in the reader's app: Apple Podcasts, Spotify, another app and the RSS feed.</source>
+        <translation>Links to follow a podcast in the reader's app: Apple Podcasts, Spotify, another app and the RSS feed.</translation>
+    </message>
+    <message>
+        <source>Listen</source>
+        <translation>Listen</translation>
+    </message>
+    <message>
+        <source>Listen to a sample</source>
+        <translation>Listen to a sample</translation>
+    </message>
+    <message>
+        <source>Listen to the pronunciation</source>
+        <translation>Listen to the pronunciation</translation>
+    </message>
+    <message>
+        <source>Listen to the stream</source>
+        <translation>Listen to the stream</translation>
+    </message>
+    <message>
+        <source>Logo</source>
+        <translation>Logo</translation>
+    </message>
+    <message>
+        <source>Logo wall</source>
+        <translation>Logo wall</translation>
+    </message>
+    <message>
+        <source>Longitude</source>
+        <translation>Longitude</translation>
+    </message>
+    <message>
+        <source>Look left</source>
+        <translation>Look left</translation>
+    </message>
+    <message>
+        <source>Look right</source>
+        <translation>Look right</translation>
+    </message>
+    <message>
+        <source>Loom recording</source>
+        <translation>Loom recording</translation>
+    </message>
+    <message>
+        <source>Loop</source>
+        <translation>Loop</translation>
+    </message>
+    <message>
+        <source>Lucid diagram</source>
+        <translation>Lucid diagram</translation>
+    </message>
+    <message>
+        <source>Luma 3D capture</source>
+        <translation>Luma 3D capture</translation>
+    </message>
+    <message>
+        <source>Lyrics by</source>
+        <translation>Lyrics by</translation>
+    </message>
+    <message>
+        <source>Lyrics:</source>
+        <translation>Lyrics:</translation>
+    </message>
+    <message>
+        <source>Map</source>
+        <translation>Map</translation>
+    </message>
+    <message>
+        <source>Map address</source>
+        <translation>Map address</translation>
+    </message>
+    <message>
+        <source>Mapillary street image</source>
+        <translation>Mapillary street image</translation>
+    </message>
+    <message>
+        <source>Mastodon post</source>
+        <translation>Mastodon post</translation>
+    </message>
+    <message>
+        <source>Matterport 3D tour</source>
+        <translation>Matterport 3D tour</translation>
+    </message>
+    <message>
+        <source>Media credits</source>
+        <translation>Media credits</translation>
+    </message>
+    <message>
+        <source>Media license</source>
+        <translation>Media license</translation>
+    </message>
+    <message>
+        <source>Media timestamp</source>
+        <translation>Media timestamp</translation>
+    </message>
+    <message>
+        <source>Megaphone episode</source>
+        <translation>Megaphone episode</translation>
+    </message>
+    <message>
+        <source>Microsoft Sway</source>
+        <translation>Microsoft Sway</translation>
+    </message>
+    <message>
+        <source>Miro board</source>
+        <translation>Miro board</translation>
+    </message>
+    <message>
+        <source>Mixcloud show</source>
+        <translation>Mixcloud show</translation>
+    </message>
+    <message>
+        <source>Model address</source>
+        <translation>Model address</translation>
+    </message>
+    <message>
+        <source>Momento360 photo</source>
+        <translation>Momento360 photo</translation>
+    </message>
+    <message>
+        <source>Mood board</source>
+        <translation>Mood board</translation>
+    </message>
+    <message>
+        <source>Music by</source>
+        <translation>Music by</translation>
+    </message>
+    <message>
+        <source>Music:</source>
+        <translation>Music:</translation>
+    </message>
+    <message>
+        <source>Muted</source>
+        <translation>Muted</translation>
+    </message>
+    <message>
+        <source>Mux video</source>
+        <translation>Mux video</translation>
+    </message>
+    <message>
+        <source>Narrator</source>
+        <translation>Narrator</translation>
+    </message>
+    <message>
+        <source>Next</source>
+        <translation>Next</translation>
+    </message>
+    <message>
+        <source>Niconico video</source>
+        <translation>Niconico video</translation>
+    </message>
+    <message>
+        <source>Number of items</source>
+        <translation>Number of items</translation>
+    </message>
+    <message>
+        <source>OK video</source>
+        <translation>OK video</translation>
+    </message>
+    <message>
+        <source>Odysee video</source>
+        <translation>Odysee video</translation>
+    </message>
+    <message>
+        <source>Office document preview</source>
+        <translation>Office document preview</translation>
+    </message>
+    <message>
+        <source>Omny Studio episode</source>
+        <translation>Omny Studio episode</translation>
+    </message>
+    <message>
+        <source>One point on an image with hotspots, with a title and a note.</source>
+        <translation>One point on an image with hotspots, with a title and a note.</translation>
+    </message>
+    <message>
+        <source>One step of a scrollytelling story: an image and the text shown next to it.</source>
+        <translation>One step of a scrollytelling story: an image and the text shown next to it.</translation>
+    </message>
+    <message>
+        <source>OneDrive file</source>
+        <translation>OneDrive file</translation>
+    </message>
+    <message>
+        <source>Open in a lightbox</source>
+        <translation>Open in a lightbox</translation>
+    </message>
+    <message>
+        <source>Open the full image</source>
+        <translation>Open the full image</translation>
+    </message>
+    <message>
+        <source>Open the large image</source>
+        <translation>Open the large image</translation>
+    </message>
+    <message>
+        <source>Optional background sound that is off until the reader switches it on.</source>
+        <translation>Optional background sound that is off until the reader switches it on.</translation>
+    </message>
+    <message>
+        <source>Original size</source>
+        <translation>Original size</translation>
+    </message>
+    <message>
+        <source>Other app</source>
+        <translation>Other app</translation>
+    </message>
+    <message>
+        <source>Other app address</source>
+        <translation>Other app address</translation>
+    </message>
+    <message>
+        <source>PDF viewer</source>
+        <translation>PDF viewer</translation>
+    </message>
+    <message>
+        <source>Page %n</source>
+        <translation>Page %n</translation>
+    </message>
+    <message>
+        <source>Page address</source>
+        <translation>Page address</translation>
+    </message>
+    <message>
+        <source>Pages folder</source>
+        <translation>Pages folder</translation>
+    </message>
+    <message>
+        <source>Panels per row</source>
+        <translation>Panels per row</translation>
+    </message>
+    <message>
+        <source>Panorama, scroll to look around</source>
+        <translation>Panorama, scroll to look around</translation>
+    </message>
+    <message>
+        <source>Pattern</source>
+        <translation>Pattern</translation>
+    </message>
+    <message>
+        <source>Pause</source>
+        <translation>Pause</translation>
+    </message>
+    <message>
+        <source>PeerTube video</source>
+        <translation>PeerTube video</translation>
+    </message>
+    <message>
+        <source>PhET simulation</source>
+        <translation>PhET simulation</translation>
+    </message>
+    <message>
+        <source>Phonetic spelling</source>
+        <translation>Phonetic spelling</translation>
+    </message>
+    <message>
+        <source>Photo credit</source>
+        <translation>Photo credit</translation>
+    </message>
+    <message>
+        <source>Photo details</source>
+        <translation>Photo details</translation>
+    </message>
+    <message>
+        <source>Photo essay</source>
+        <translation>Photo essay</translation>
+    </message>
+    <message>
+        <source>Photo:</source>
+        <translation>Photo:</translation>
+    </message>
+    <message>
+        <source>Photographer</source>
+        <translation>Photographer</translation>
+    </message>
+    <message>
+        <source>Photos of the same place over time from a folder, moved through with a time slider.</source>
+        <translation>Photos of the same place over time from a folder, moved through with a time slider.</translation>
+    </message>
+    <message>
+        <source>Piktochart visual</source>
+        <translation>Piktochart visual</translation>
+    </message>
+    <message>
+        <source>Pinterest pin</source>
+        <translation>Pinterest pin</translation>
+    </message>
+    <message>
+        <source>Pitch presentation</source>
+        <translation>Pitch presentation</translation>
+    </message>
+    <message>
+        <source>Pixelfed post</source>
+        <translation>Pixelfed post</translation>
+    </message>
+    <message>
+        <source>Play</source>
+        <translation>Play</translation>
+    </message>
+    <message>
+        <source>Play automatically</source>
+        <translation>Play automatically</translation>
+    </message>
+    <message>
+        <source>Play the animation</source>
+        <translation>Play the animation</translation>
+    </message>
+    <message>
+        <source>Play the video: %title</source>
+        <translation>Play the video: %title</translation>
+    </message>
+    <message>
+        <source>Play: %label</source>
+        <translation>Play: %label</translation>
+    </message>
+    <message>
+        <source>Podbean episode</source>
+        <translation>Podbean episode</translation>
+    </message>
+    <message>
+        <source>Podcast</source>
+        <translation>Podcast</translation>
+    </message>
+    <message>
+        <source>Podcast episode</source>
+        <translation>Podcast episode</translation>
+    </message>
+    <message>
+        <source>Podcast episode list</source>
+        <translation>Podcast episode list</translation>
+    </message>
+    <message>
+        <source>Podcast subscribe links</source>
+        <translation>Podcast subscribe links</translation>
+    </message>
+    <message>
+        <source>Polycam 3D capture</source>
+        <translation>Polycam 3D capture</translation>
+    </message>
+    <message>
+        <source>Post address</source>
+        <translation>Post address</translation>
+    </message>
+    <message>
+        <source>Poster image</source>
+        <translation>Poster image</translation>
+    </message>
+    <message>
+        <source>Presentation slides, exported as images into a folder, shown one at a time with slide numbers.</source>
+        <translation>Presentation slides, exported as images into a folder, shown one at a time with slide numbers.</translation>
+    </message>
+    <message>
+        <source>Preview image (e-mail)</source>
+        <translation>Preview image (e-mail)</translation>
+    </message>
+    <message>
+        <source>Previous</source>
+        <translation>Previous</translation>
+    </message>
+    <message>
+        <source>Prezi presentation</source>
+        <translation>Prezi presentation</translation>
+    </message>
+    <message>
+        <source>Project address</source>
+        <translation>Project address</translation>
+    </message>
+    <message>
+        <source>Pronunciation</source>
+        <translation>Pronunciation</translation>
+    </message>
+    <message>
+        <source>RSS feed</source>
+        <translation>RSS feed</translation>
+    </message>
+    <message>
+        <source>RSS.com episode</source>
+        <translation>RSS.com episode</translation>
+    </message>
+    <message>
+        <source>Radio stream</source>
+        <translation>Radio stream</translation>
+    </message>
+    <message>
+        <source>Read aloud</source>
+        <translation>Read aloud</translation>
+    </message>
+    <message>
+        <source>RedCircle episode</source>
+        <translation>RedCircle episode</translation>
+    </message>
+    <message>
+        <source>Reddit post</source>
+        <translation>Reddit post</translation>
+    </message>
+    <message>
+        <source>Replit project</source>
+        <translation>Replit project</translation>
+    </message>
+    <message>
+        <source>Ride with GPS route</source>
+        <translation>Ride with GPS route</translation>
+    </message>
+    <message>
+        <source>Roundme tour</source>
+        <translation>Roundme tour</translation>
+    </message>
+    <message>
+        <source>Route map</source>
+        <translation>Route map</translation>
+    </message>
+    <message>
+        <source>Rumble video</source>
+        <translation>Rumble video</translation>
+    </message>
+    <message>
+        <source>Rutube video</source>
+        <translation>Rutube video</translation>
+    </message>
+    <message>
+        <source>Sample text</source>
+        <translation>Sample text</translation>
+    </message>
+    <message>
+        <source>Scratch project</source>
+        <translation>Scratch project</translation>
+    </message>
+    <message>
+        <source>Scribd document</source>
+        <translation>Scribd document</translation>
+    </message>
+    <message>
+        <source>Scrollytelling</source>
+        <translation>Scrollytelling</translation>
+    </message>
+    <message>
+        <source>Scrollytelling step</source>
+        <translation>Scrollytelling step</translation>
+    </message>
+    <message>
+        <source>Season</source>
+        <translation>Season</translation>
+    </message>
+    <message>
+        <source>Season %n</source>
+        <translation>Season %n</translation>
+    </message>
+    <message>
+        <source>Second video</source>
+        <translation>Second video</translation>
+    </message>
+    <message>
+        <source>Seconds per slide</source>
+        <translation>Seconds per slide</translation>
+    </message>
+    <message>
+        <source>Sensitive media</source>
+        <translation>Sensitive media</translation>
+    </message>
+    <message>
+        <source>Service</source>
+        <translation>Service</translation>
+    </message>
+    <message>
+        <source>Setlist</source>
+        <translation>Setlist</translation>
+    </message>
+    <message>
+        <source>Shadertoy shader</source>
+        <translation>Shadertoy shader</translation>
+    </message>
+    <message>
+        <source>Sheet music</source>
+        <translation>Sheet music</translation>
+    </message>
+    <message>
+        <source>Sheet music as an image or PDF, with the composer, key and instrument.</source>
+        <translation>Sheet music as an image or PDF, with the composer, key and instrument.</translation>
+    </message>
+    <message>
+        <source>Short video strip</source>
+        <translation>Short video strip</translation>
+    </message>
+    <message>
+        <source>Show in grayscale</source>
+        <translation>Show in grayscale</translation>
+    </message>
+    <message>
+        <source>Show position dots</source>
+        <translation>Show position dots</translation>
+    </message>
+    <message>
+        <source>Show size</source>
+        <translation>Show size</translation>
+    </message>
+    <message>
+        <source>Show the content</source>
+        <translation>Show the content</translation>
+    </message>
+    <message>
+        <source>Show the other image</source>
+        <translation>Show the other image</translation>
+    </message>
+    <message>
+        <source>Sign language interpretation</source>
+        <translation>Sign language interpretation</translation>
+    </message>
+    <message>
+        <source>Sign language video</source>
+        <translation>Sign language video</translation>
+    </message>
+    <message>
+        <source>Simplecast episode</source>
+        <translation>Simplecast episode</translation>
+    </message>
+    <message>
+        <source>Sketchfab 3D model</source>
+        <translation>Sketchfab 3D model</translation>
+    </message>
+    <message>
+        <source>Slide %n of %count</source>
+        <translation>Slide %n of %count</translation>
+    </message>
+    <message>
+        <source>Slide deck</source>
+        <translation>Slide deck</translation>
+    </message>
+    <message>
+        <source>SlideShare presentation</source>
+        <translation>SlideShare presentation</translation>
+    </message>
+    <message>
+        <source>Small screen image</source>
+        <translation>Small screen image</translation>
+    </message>
+    <message>
+        <source>Social post card</source>
+        <translation>Social post card</translation>
+    </message>
+    <message>
+        <source>Song lyrics</source>
+        <translation>Song lyrics</translation>
+    </message>
+    <message>
+        <source>Song text with chords above the words, kept in their place on every screen.</source>
+        <translation>Song text with chords above the words, kept in their place on every screen.</translation>
+    </message>
+    <message>
+        <source>Sound A</source>
+        <translation>Sound A</translation>
+    </message>
+    <message>
+        <source>Sound B</source>
+        <translation>Sound B</translation>
+    </message>
+    <message>
+        <source>Sound clip</source>
+        <translation>Sound clip</translation>
+    </message>
+    <message>
+        <source>Sound off</source>
+        <translation>Sound off</translation>
+    </message>
+    <message>
+        <source>Sound on</source>
+        <translation>Sound on</translation>
+    </message>
+    <message>
+        <source>SoundCloud track</source>
+        <translation>SoundCloud track</translation>
+    </message>
+    <message>
+        <source>Soundboard</source>
+        <translation>Soundboard</translation>
+    </message>
+    <message>
+        <source>Speaker Deck presentation</source>
+        <translation>Speaker Deck presentation</translation>
+    </message>
+    <message>
+        <source>Spline 3D scene</source>
+        <translation>Spline 3D scene</translation>
+    </message>
+    <message>
+        <source>Spotify address</source>
+        <translation>Spotify address</translation>
+    </message>
+    <message>
+        <source>Spotify player</source>
+        <translation>Spotify player</translation>
+    </message>
+    <message>
+        <source>Spreaker episode</source>
+        <translation>Spreaker episode</translation>
+    </message>
+    <message>
+        <source>SproutVideo video</source>
+        <translation>SproutVideo video</translation>
+    </message>
+    <message>
+        <source>StackBlitz project</source>
+        <translation>StackBlitz project</translation>
+    </message>
+    <message>
+        <source>Standard version</source>
+        <translation>Standard version</translation>
+    </message>
+    <message>
+        <source>Start position (%)</source>
+        <translation>Start position (%)</translation>
+    </message>
+    <message>
+        <source>Static map</source>
+        <translation>Static map</translation>
+    </message>
+    <message>
+        <source>Station</source>
+        <translation>Station</translation>
+    </message>
+    <message>
+        <source>Sticky side</source>
+        <translation>Sticky side</translation>
+    </message>
+    <message>
+        <source>Still image</source>
+        <translation>Still image</translation>
+    </message>
+    <message>
+        <source>Stop</source>
+        <translation>Stop</translation>
+    </message>
+    <message>
+        <source>Stories viewer</source>
+        <translation>Stories viewer</translation>
+    </message>
+    <message>
+        <source>Stream address</source>
+        <translation>Stream address</translation>
+    </message>
+    <message>
+        <source>StreamYard broadcast</source>
+        <translation>StreamYard broadcast</translation>
+    </message>
+    <message>
+        <source>Streamable video</source>
+        <translation>Streamable video</translation>
+    </message>
+    <message>
+        <source>Street View</source>
+        <translation>Street View</translation>
+    </message>
+    <message>
+        <source>Synthesia video</source>
+        <translation>Synthesia video</translation>
+    </message>
+    <message>
+        <source>TED talk</source>
+        <translation>TED talk</translation>
+    </message>
+    <message>
+        <source>TIDAL player</source>
+        <translation>TIDAL player</translation>
+    </message>
+    <message>
+        <source>Target media</source>
+        <translation>Target media</translation>
+    </message>
+    <message>
+        <source>Telegram post</source>
+        <translation>Telegram post</translation>
+    </message>
+    <message>
+        <source>Tella recording</source>
+        <translation>Tella recording</translation>
+    </message>
+    <message>
+        <source>Tenor animation</source>
+        <translation>Tenor animation</translation>
+    </message>
+    <message>
+        <source>Text version</source>
+        <translation>Text version</translation>
+    </message>
+    <message>
+        <source>The camera, lens and exposure settings of a photo, as photographers note them.</source>
+        <translation>The camera, lens and exposure settings of a photo, as photographers note them.</translation>
+    </message>
+    <message>
+        <source>The content is shown on the web page.</source>
+        <translation>The content is shown on the web page.</translation>
+    </message>
+    <message>
+        <source>The episodes in a podcast folder, newest first, each with a player.</source>
+        <translation>The episodes in a podcast folder, newest first, each with a player.</translation>
+    </message>
+    <message>
+        <source>The file list of a shared Google Drive folder, loaded only after the reader chose to.</source>
+        <translation>The file list of a shared Google Drive folder, loaded only after the reader chose to.</translation>
+    </message>
+    <message>
+        <source>The live stream of a Kick channel, loaded only after the reader chose to.</source>
+        <translation>The live stream of a Kick channel, loaded only after the reader chose to.</translation>
+    </message>
+    <message>
+        <source>The live stream of a Twitch channel, loaded only after the reader chose to.</source>
+        <translation>The live stream of a Twitch channel, loaded only after the reader chose to.</translation>
+    </message>
+    <message>
+        <source>The lyrics of a song with its verses and chorus, and who wrote them.</source>
+        <translation>The lyrics of a song with its verses and chorus, and who wrote them.</translation>
+    </message>
+    <message>
+        <source>The pages of a magazine or brochure from a folder of page images, turned one spread at a time.</source>
+        <translation>The pages of a magazine or brochure from a folder of page images, turned one spread at a time.</translation>
+    </message>
+    <message>
+        <source>The songs played at a concert, in order, with the venue and date.</source>
+        <translation>The songs played at a concert, in order, with the venue and date.</translation>
+    </message>
+    <message>
+        <source>The timeline of a public Facebook page, loaded only after the reader chose to.</source>
+        <translation>The timeline of a public Facebook page, loaded only after the reader chose to.</translation>
+    </message>
+    <message>
+        <source>ThingLink scene</source>
+        <translation>ThingLink scene</translation>
+    </message>
+    <message>
+        <source>This content cannot be shown.</source>
+        <translation>This content cannot be shown.</translation>
+    </message>
+    <message>
+        <source>Threads post</source>
+        <translation>Threads post</translation>
+    </message>
+    <message>
+        <source>TikTok video</source>
+        <translation>TikTok video</translation>
+    </message>
+    <message>
+        <source>Time (seconds)</source>
+        <translation>Time (seconds)</translation>
+    </message>
+    <message>
+        <source>Tinkercad design</source>
+        <translation>Tinkercad design</translation>
+    </message>
+    <message>
+        <source>Tour address</source>
+        <translation>Tour address</translation>
+    </message>
+    <message>
+        <source>Transcript</source>
+        <translation>Transcript</translation>
+    </message>
+    <message>
+        <source>Transistor episode</source>
+        <translation>Transistor episode</translation>
+    </message>
+    <message>
+        <source>Travel mode</source>
+        <translation>Travel mode</translation>
+    </message>
+    <message>
+        <source>Trinket project</source>
+        <translation>Trinket project</translation>
+    </message>
+    <message>
+        <source>TuneIn radio station</source>
+        <translation>TuneIn radio station</translation>
+    </message>
+    <message>
+        <source>Tuning</source>
+        <translation>Tuning</translation>
+    </message>
+    <message>
+        <source>Tuning: %tuning</source>
+        <translation>Tuning: %tuning</translation>
+    </message>
+    <message>
+        <source>Turn</source>
+        <translation>Turn</translation>
+    </message>
+    <message>
+        <source>Twitch clip</source>
+        <translation>Twitch clip</translation>
+    </message>
+    <message>
+        <source>Twitch live channel</source>
+        <translation>Twitch live channel</translation>
+    </message>
+    <message>
+        <source>Twitch video</source>
+        <translation>Twitch video</translation>
+    </message>
+    <message>
+        <source>Two images of the same view, before and after, compared with a slider.</source>
+        <translation>Two images of the same view, before and after, compared with a slider.</translation>
+    </message>
+    <message>
+        <source>Two recordings, such as before and after, switched at the same moment to hear the difference.</source>
+        <translation>Two recordings, such as before and after, switched at the same moment to hear the difference.</translation>
+    </message>
+    <message>
+        <source>Two video files side by side that play, pause and seek together, for before and after.</source>
+        <translation>Two video files side by side that play, pause and seek together, for before and after.</translation>
+    </message>
+    <message>
+        <source>VK video</source>
+        <translation>VK video</translation>
+    </message>
+    <message>
+        <source>Value</source>
+        <translation>Value</translation>
+    </message>
+    <message>
+        <source>Vectary 3D model</source>
+        <translation>Vectary 3D model</translation>
+    </message>
+    <message>
+        <source>Vector image</source>
+        <translation>Vector image</translation>
+    </message>
+    <message>
+        <source>Venue</source>
+        <translation>Venue</translation>
+    </message>
+    <message>
+        <source>Version with audio description</source>
+        <translation>Version with audio description</translation>
+    </message>
+    <message>
+        <source>Video clip</source>
+        <translation>Video clip</translation>
+    </message>
+    <message>
+        <source>Video comparison</source>
+        <translation>Video comparison</translation>
+    </message>
+    <message>
+        <source>Video file</source>
+        <translation>Video file</translation>
+    </message>
+    <message>
+        <source>Video grid</source>
+        <translation>Video grid</translation>
+    </message>
+    <message>
+        <source>Video loop</source>
+        <translation>Video loop</translation>
+    </message>
+    <message>
+        <source>Video playlist</source>
+        <translation>Video playlist</translation>
+    </message>
+    <message>
+        <source>Video pop-up</source>
+        <translation>Video pop-up</translation>
+    </message>
+    <message>
+        <source>Video with audio description</source>
+        <translation>Video with audio description</translation>
+    </message>
+    <message>
+        <source>Video with chapters</source>
+        <translation>Video with chapters</translation>
+    </message>
+    <message>
+        <source>Video with transcript</source>
+        <translation>Video with transcript</translation>
+    </message>
+    <message>
+        <source>VideoPress video</source>
+        <translation>VideoPress video</translation>
+    </message>
+    <message>
+        <source>Vidyard video</source>
+        <translation>Vidyard video</translation>
+    </message>
+    <message>
+        <source>View the original post</source>
+        <translation>View the original post</translation>
+    </message>
+    <message>
+        <source>Vimeo live event</source>
+        <translation>Vimeo live event</translation>
+    </message>
+    <message>
+        <source>Vimeo showcase</source>
+        <translation>Vimeo showcase</translation>
+    </message>
+    <message>
+        <source>Visme project</source>
+        <translation>Visme project</translation>
+    </message>
+    <message>
+        <source>Vocaroo voice recording</source>
+        <translation>Vocaroo voice recording</translation>
+    </message>
+    <message>
+        <source>Voice speed</source>
+        <translation>Voice speed</translation>
+    </message>
+    <message>
+        <source>Watch</source>
+        <translation>Watch</translation>
+    </message>
+    <message>
+        <source>Weather map</source>
+        <translation>Weather map</translation>
+    </message>
+    <message>
+        <source>Website</source>
+        <translation>Website</translation>
+    </message>
+    <message>
+        <source>Whimsical board</source>
+        <translation>Whimsical board</translation>
+    </message>
+    <message>
+        <source>Wikiloc trail</source>
+        <translation>Wikiloc trail</translation>
+    </message>
+    <message>
+        <source>Wikimedia Commons media file</source>
+        <translation>Wikimedia Commons media file</translation>
+    </message>
+    <message>
+        <source>Wistia video</source>
+        <translation>Wistia video</translation>
+    </message>
+    <message>
+        <source>X post</source>
+        <translation>X post</translation>
+    </message>
+    <message>
+        <source>YouTube playlist</source>
+        <translation>YouTube playlist</translation>
+    </message>
+    <message>
+        <source>Your browser cannot show the PDF here.</source>
+        <translation>Your browser cannot show the PDF here.</translation>
+    </message>
+    <message>
+        <source>Yumpu publication</source>
+        <translation>Yumpu publication</translation>
+    </message>
+    <message>
+        <source>Zoom factor</source>
+        <translation>Zoom factor</translation>
+    </message>
+    <message>
+        <source>Zoom in</source>
+        <translation>Zoom in</translation>
+    </message>
+    <message>
+        <source>Zoom level</source>
+        <translation>Zoom level</translation>
+    </message>
+    <message>
+        <source>Zoom out</source>
+        <translation>Zoom out</translation>
+    </message>
+    <message>
+        <source>Zoomable image</source>
+        <translation>Zoomable image</translation>
+    </message>
+    <message>
+        <source>api.video video</source>
+        <translation>api.video video</translation>
+    </message>
+    <message>
+        <source>asciinema terminal recording</source>
+        <translation>asciinema terminal recording</translation>
+    </message>
+    <message>
+        <source>carousel</source>
+        <translation>carousel</translation>
+    </message>
+    <message>
+        <source>draw.io diagram</source>
+        <translation>draw.io diagram</translation>
+    </message>
+    <message>
+        <source>iHeart podcast</source>
+        <translation>iHeart podcast</translation>
+    </message>
+    <message>
+        <source>komoot tour</source>
+        <translation>komoot tour</translation>
+    </message>
+    <message>
+        <source>map on OpenStreetMap</source>
+        <translation>map on OpenStreetMap</translation>
+    </message>
+    <message>
+        <source>p3d.in 3D model</source>
+        <translation>p3d.in 3D model</translation>
+    </message>
+    <message>
+        <source>p5.js sketch</source>
+        <translation>p5.js sketch</translation>
+    </message>
+    <message>
+        <source>slide</source>
+        <translation>slide</translation>
+    </message>
+    <message>
+        <source>slide deck</source>
+        <translation>slide deck</translation>
+    </message>
+    <message>
+        <source>uMap map</source>
+        <translation>uMap map</translation>
+    </message>
+    <message>
+        <source>A film screening with its poster, date, start time, venue, language version and a ticket link.</source>
+        <translation>A film screening with its poster, date, start time, venue, language version and a ticket link.</translation>
+    </message>
+    <message>
+        <source>A radio show with its station, host, airtime, picture and a link to listen.</source>
+        <translation>A radio show with its station, host, airtime, picture and a link to listen.</translation>
+    </message>
+    <message>
+        <source>A recorded voice message with its speaker, date, player and a transcript to open.</source>
+        <translation>A recorded voice message with its speaker, date, player and a transcript to open.</translation>
+    </message>
+    <message>
+        <source>A vinyl record with its cover, artist, record label, catalog number, size, speed and year.</source>
+        <translation>A vinyl record with its cover, artist, record label, catalog number, size, speed and year.</translation>
+    </message>
+    <message>
+        <source>Admission</source>
+        <translation>Admission</translation>
+    </message>
+    <message>
+        <source>Airtime</source>
+        <translation>Airtime</translation>
+    </message>
+    <message>
+        <source>Album track</source>
+        <translation>Album track</translation>
+    </message>
+    <message>
+        <source>Broadcast</source>
+        <translation>Broadcast</translation>
+    </message>
+    <message>
+        <source>Buy tickets</source>
+        <translation>Buy tickets</translation>
+    </message>
+    <message>
+        <source>Catalog number</source>
+        <translation>Catalog number</translation>
+    </message>
+    <message>
+        <source>Film screening</source>
+        <translation>Film screening</translation>
+    </message>
+    <message>
+        <source>Language version</source>
+        <translation>Language version</translation>
+    </message>
+    <message>
+        <source>One track of an album track list with its number, artist, duration and an optional player.</source>
+        <translation>One track of an album track list with its number, artist, duration and an optional player.</translation>
+    </message>
+    <message>
+        <source>Radio show</source>
+        <translation>Radio show</translation>
+    </message>
+    <message>
+        <source>Record label</source>
+        <translation>Record label</translation>
+    </message>
+    <message>
+        <source>Show address</source>
+        <translation>Show address</translation>
+    </message>
+    <message>
+        <source>Size (inches)</source>
+        <translation>Size (inches)</translation>
+    </message>
+    <message>
+        <source>Speed (rpm)</source>
+        <translation>Speed (rpm)</translation>
+    </message>
+    <message>
+        <source>Start time</source>
+        <translation>Start time</translation>
+    </message>
+    <message>
+        <source>Ticket address</source>
+        <translation>Ticket address</translation>
+    </message>
+    <message>
+        <source>Track number</source>
+        <translation>Track number</translation>
+    </message>
+    <message>
+        <source>Vinyl record</source>
+        <translation>Vinyl record</translation>
+    </message>
+    <message>
+        <source>Voice message</source>
+        <translation>Voice message</translation>
+    </message>
 </context>
 <context>
     <name>design/standard/content/datatype/customtag</name>

@@ -1,0 +1,2 @@
+{* Library tag media_credits (content.ini [media_credits], family media): the credits of the media of a page (the content of the tag, best as a list). *}
+{def $mt=fetch( 'customtag', 'media_texts' )}<aside class="exp-tag exp-tag-media-credits" data-exp-tag="media_credits" aria-labelledby="{$customtag.id}"><h3 class="exp-tag-media-credits__title" id="{$customtag.id}">{if $customtag.attr.title|ne( '' )}{$customtag.attr.title}{else}{$mt['Media credits']}{/if}</h3>{$content}</aside>{$customtag.assets}{undef $mt}
