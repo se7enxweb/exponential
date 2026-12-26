@@ -3,7 +3,8 @@
  * Vanilla JavaScript, loaded as a module only by the tags that need it (content.ini JavaScript[]). The tag reads well
  * without it; motion is left out when the reader prefers reduced motion.
  *
- * Copyright (C) 1998 - 2026 Exponential Foundation and 7x; GNU General Public License v2.0 (or any later version)
+ * Copyright (C) 1998 - 2026 Exponential Foundation and 7x; All rights reserved.
+ * License: GNU General Public License v2.0 (or any later version)
  */
 (function () {
     'use strict';

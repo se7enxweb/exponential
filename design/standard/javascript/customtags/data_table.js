@@ -2,7 +2,8 @@
  * data_table (content.ini [data_table]): sorting by column and filtering of rows, added to the server-rendered table.
  * Vanilla JavaScript, loaded as a module only by the tags that need it. The table is complete without it.
  *
- * Copyright (C) 1998 - 2026 Exponential Foundation and 7x; GNU General Public License v2.0 (or any later version)
+ * Copyright (C) 1998 - 2026 Exponential Foundation and 7x; All rights reserved.
+ * License: GNU General Public License v2.0 (or any later version)
  */
 (function () {
     'use strict';
